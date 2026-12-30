@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Module Algebra Polynomial IntermediateField
 open TensorProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [norm_eq_det_leftMulMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma norm_eq_det_leftMulMatrix
+private lemma main
   [CommRing A]
   [CommRing B]
   [Algebra A B]
@@ -21,11 +24,17 @@ lemma norm_eq_det_leftMulMatrix
 -- proof
   Algebra.norm_eq_matrix_det basis b
 
+
+/--
+[norm_eq_det_leftMulMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev norm_eq_det_leftMulMatrix := @_root_.main
+
 /--
 [trace_eq_trace_leftMulMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma trace_eq_trace_leftMulMatrix
+private lemma trace_eq_trace_leftMulMatrix_path
   [CommRing A]
   [CommRing B]
   [Algebra A B]
@@ -43,11 +52,17 @@ variable {A A' : Type*} [CommRing A] [CommRing A'] [Algebra A A']
 variable {B : Type*} [CommRing B] [Algebra A B]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+
+/--
+[trace_eq_trace_leftMulMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev trace_eq_trace_leftMulMatrix := @_root_.trace_eq_trace_leftMulMatrix_path
+
 /--
 [leftMulMatrix_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma leftMulMatrix_baseChange
+private lemma leftMulMatrix_baseChange_path
   (bB : Basis ι A B)
   (b : B) :
 -- imply
@@ -59,11 +74,17 @@ lemma leftMulMatrix_baseChange
     Algebra.coe_lmul_eq_mul, LinearMap.mul_apply', TensorProduct.tmul_mul_tmul, mul_one,
     Basis.baseChange_repr_tmul, Algebra.algebraMap_eq_smul_one, mul_one]
 
+
+/--
+[leftMulMatrix_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev leftMulMatrix_baseChange := @_root_.leftMulMatrix_baseChange_path
+
 /--
 [norm_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma norm_baseChange
+private lemma norm_baseChange_path
   {bB : Basis ι A B}
   {b : B} :
 -- imply
@@ -72,13 +93,19 @@ lemma norm_baseChange
   rw [Algebra.norm_eq_matrix_det bB,
     @Algebra.norm_eq_matrix_det A' (A' ⊗[A] B) _ _ (Algebra.TensorProduct.leftAlgebra) ι _ _
       (bB.baseChange A'),
-    leftMulMatrix_baseChange bB b, RingHom.map_det]
+    leftMulMatrix_baseChange_path bB b, RingHom.map_det]
+
+
+/--
+[norm_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev norm_baseChange := @_root_.norm_baseChange_path
 
 /--
 [trace_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma trace_baseChange
+private lemma trace_baseChange_path
   {bB : Basis ι A B}
   {b : B} :
 -- imply
@@ -87,30 +114,42 @@ lemma trace_baseChange
   rw [Algebra.trace_eq_matrix_trace bB,
     @Algebra.trace_eq_matrix_trace A' (A' ⊗[A] B) _ _ (Algebra.TensorProduct.leftAlgebra) ι _ _
       (bB.baseChange A'),
-    leftMulMatrix_baseChange bB b]
+    leftMulMatrix_baseChange_path bB b]
   simp only [RingHom.mapMatrix_apply]
   exact AddMonoidHom.map_trace (algebraMap A A') _
+
+
+/--
+[trace_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev trace_baseChange := @_root_.trace_baseChange_path
 
 /--
 [free_norm_trace_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma free_norm_trace_baseChange
+private lemma free_norm_trace_baseChange_path
   {bB : Basis ι A B} :
 -- imply
   Nonempty (Basis ι A' (A' ⊗[A] B)) ∧ (∀ b : B, algebraMap A A' (Algebra.norm A b) = @Algebra.norm A' (A' ⊗[A] B) _ _ (Algebra.TensorProduct.leftAlgebra) (Algebra.TensorProduct.includeRight b)) ∧ (∀ b : B, algebraMap A A' (Algebra.trace A B b) = @Algebra.trace A' (A' ⊗[A] B) _ _ (Algebra.TensorProduct.leftAlgebra) (Algebra.TensorProduct.includeRight b)) :=
 -- proof
-  ⟨⟨bB.baseChange A'⟩, fun _ => norm_baseChange (bB := bB), fun _ => trace_baseChange (bB := bB)⟩
+  ⟨⟨bB.baseChange A'⟩, fun _ => norm_baseChange_path (bB := bB), fun _ => trace_baseChange_path (bB := bB)⟩
 end NormTraceBaseChange
 section NormTraceEmbeddings
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 variable (E : Type*) [Field E] [Algebra K E]
 
+
+/--
+[free_norm_trace_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev free_norm_trace_baseChange := @_root_.free_norm_trace_baseChange_path
+
 /--
 [norm_eq_prod_embeddings'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma norm_eq_prod_embeddings'
+private lemma norm_eq_prod_embeddings'_path
   {E : Type*}
   [Field E]
   [Algebra K E]
@@ -123,11 +162,17 @@ lemma norm_eq_prod_embeddings'
 -- proof
   Algebra.norm_eq_prod_embeddings K E x
 
+
+/--
+[norm_eq_prod_embeddings'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev norm_eq_prod_embeddings' := @_root_.norm_eq_prod_embeddings'_path
+
 /--
 [trace_eq_sum_embeddings'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma trace_eq_sum_embeddings'
+private lemma trace_eq_sum_embeddings'_path
   {E : Type*}
   [Field E]
   [Algebra K E]
@@ -142,11 +187,17 @@ lemma trace_eq_sum_embeddings'
 end NormTraceEmbeddings
 noncomputable section
 
+
+/--
+[trace_eq_sum_embeddings'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev trace_eq_sum_embeddings' := @_root_.trace_eq_sum_embeddings'_path
+
 /--
 [norm_eq_prod_roots_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma norm_eq_prod_roots_pow
+private lemma norm_eq_prod_roots_pow_path
   [Field K]
   [Field L]
   [Algebra K L]
@@ -161,11 +212,17 @@ lemma norm_eq_prod_roots_pow
 -- proof
   Algebra.norm_eq_prod_roots F hF
 
+
+/--
+[norm_eq_prod_roots_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev norm_eq_prod_roots_pow := @_root_.norm_eq_prod_roots_pow_path
+
 /--
 [trace_eq_smul_sum_roots](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma trace_eq_smul_sum_roots
+private lemma trace_eq_smul_sum_roots_path
   [Field K]
   [Field L]
   [Algebra K L]
@@ -180,11 +237,17 @@ lemma trace_eq_smul_sum_roots
 -- proof
   trace_eq_sum_roots hF
 
+
+/--
+[trace_eq_smul_sum_roots](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev trace_eq_smul_sum_roots := @_root_.trace_eq_smul_sum_roots_path
+
 /--
 [norm_eq_neg_one_pow_mul_coeff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma norm_eq_neg_one_pow_mul_coeff_zero
+private lemma norm_eq_neg_one_pow_mul_coeff_zero_path
   [Field K]
   [Field L]
   [Algebra K L]
@@ -200,11 +263,17 @@ lemma norm_eq_neg_one_pow_mul_coeff_zero
     IntermediateField.minpoly_gen] at key
   rw [key, mul_pow, ← pow_mul]
 
+
+/--
+[norm_eq_neg_one_pow_mul_coeff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev norm_eq_neg_one_pow_mul_coeff_zero := @_root_.norm_eq_neg_one_pow_mul_coeff_zero_path
+
 /--
 [trace_eq_neg_finrank_mul_nextCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma trace_eq_neg_finrank_mul_nextCoeff
+private lemma trace_eq_neg_finrank_mul_nextCoeff_path
   [Field K]
   [Field L]
   [Algebra K L]
@@ -223,11 +292,17 @@ variable {K : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
 variable {L : Type*} [Field L] [Algebra K L] [FiniteDimensional K L]
 variable [Algebra A L] [IsScalarTower A K L]
 
+
+/--
+[trace_eq_neg_finrank_mul_nextCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev trace_eq_neg_finrank_mul_nextCoeff := @_root_.trace_eq_neg_finrank_mul_nextCoeff_path
+
 /--
 [norm_mem_of_isIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma norm_mem_of_isIntegral
+private lemma norm_mem_of_isIntegral_path
   {x : L}
 -- given
   (hx : IsIntegral A x) :
@@ -236,11 +311,17 @@ lemma norm_mem_of_isIntegral
 -- proof
   IsIntegrallyClosed.isIntegral_iff.mp (Algebra.isIntegral_norm K hx)
 
+
+/--
+[norm_mem_of_isIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev norm_mem_of_isIntegral := @_root_.norm_mem_of_isIntegral_path
+
 /--
 [trace_mem_of_isIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma trace_mem_of_isIntegral
+private lemma trace_mem_of_isIntegral_path
   {x : L}
 -- given
   (hx : IsIntegral A x) :
@@ -251,11 +332,17 @@ lemma trace_mem_of_isIntegral
 end NormTraceIntegrality
 section NormTraceTransitivity
 
+
+/--
+[trace_mem_of_isIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev trace_mem_of_isIntegral := @_root_.trace_mem_of_isIntegral_path
+
 /--
 [norm_tower](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma norm_tower
+private lemma norm_tower_path
   [CommRing A]
   [CommRing B]
   [Ring D]
@@ -271,11 +358,17 @@ lemma norm_tower
 -- proof
   Algebra.norm_norm
 
+
+/--
+[norm_tower](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
+-/
+public abbrev norm_tower := @_root_.norm_tower_path
+
 /--
 [trace_tower](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/NormTrace.lean)
 -/
 @[path]
-lemma trace_tower
+private lemma trace_tower_path
   [CommRing A]
   [CommRing B]
   [CommRing D]
@@ -297,3 +390,4 @@ end
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.PolarBody
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.PolarBody
 open RealInnerProductSpace ConvexGeometry
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ConvexGeometry
 
 /--
 [subset_polarBody_polarBody](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PolarBody.lean)
 -/
 @[path]
-lemma subset_polarBody_polarBody
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {K : Set E} :
@@ -21,15 +22,19 @@ lemma subset_polarBody_polarBody
   rw [real_inner_comm]
   exact hy x hx
 
-end ConvexGeometry
 
-namespace ConvexGeometry
+/--
+[subset_polarBody_polarBody](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PolarBody.lean)
+-/
+public abbrev ConvexGeometry.subset_polarBody_polarBody := @_root_.main
+
+
 
 /--
 [polarBody_polarBody_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PolarBody.lean)
 -/
 @[path]
-lemma polarBody_polarBody_eq
+private lemma polarBody_polarBody_eq_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [CompleteSpace E]
@@ -41,7 +46,7 @@ lemma polarBody_polarBody_eq
 -- imply
   polarBody (polarBody K) = K := by
 -- proof
-  refine Set.Subset.antisymm ?_ (subset_polarBody_polarBody (K := K))
+  refine Set.Subset.antisymm ?_ (main (K := K))
   intro y hy
   by_contra h
   obtain ⟨f, u, hfK, hfy⟩ := geometric_hahn_banach_closed_point hK_convex hK_closed h
@@ -69,7 +74,6 @@ lemma polarBody_polarBody_eq
   have := real_inner_comm (u⁻¹ • v) y
   linarith
 
-end ConvexGeometry
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

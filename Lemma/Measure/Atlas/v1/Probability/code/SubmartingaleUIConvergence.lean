@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.SubmartingaleUIConvergence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.SubmartingaleUIConvergence
 open MeasureTheory Filter
 open scoped MeasureTheory NNReal ENNReal Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [tendsto_integral_norm_zero_of_tendsto_eLpNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleUIConvergence.lean)
 -/
 @[path]
-lemma tendsto_integral_norm_zero_of_tendsto_eLpNorm
+private lemma main
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   {f : ℕ → Ω → ℝ}
@@ -35,11 +38,17 @@ lemma tendsto_integral_norm_zero_of_tendsto_eLpNorm
     ext; simp [Pi.sub_apply]
   simp_rw [this]; linarith
 
+
+/--
+[tendsto_integral_norm_zero_of_tendsto_eLpNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleUIConvergence.lean)
+-/
+public abbrev tendsto_integral_norm_zero_of_tendsto_eLpNorm := @_root_.main
+
 /--
 [tendsto_eLpNorm_of_tendsto_integral_norm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleUIConvergence.lean)
 -/
 @[path]
-lemma tendsto_eLpNorm_of_tendsto_integral_norm_zero
+private lemma tendsto_eLpNorm_of_tendsto_integral_norm_zero_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   {f : ℕ → Ω → ℝ}
@@ -58,11 +67,17 @@ lemma tendsto_eLpNorm_of_tendsto_integral_norm_zero
   rw [heq, show (0 : ENNReal) = ENNReal.ofReal 0 from by simp]
   exact ENNReal.tendsto_ofReal h
 
+
+/--
+[tendsto_eLpNorm_of_tendsto_integral_norm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleUIConvergence.lean)
+-/
+public abbrev tendsto_eLpNorm_of_tendsto_integral_norm_zero := @_root_.tendsto_eLpNorm_of_tendsto_integral_norm_zero_path
+
 /--
 [eLpNorm_bound_of_L1_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleUIConvergence.lean)
 -/
 @[path]
-lemma eLpNorm_bound_of_L1_tendsto
+private lemma eLpNorm_bound_of_L1_tendsto_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   {f : ℕ → Ω → ℝ}
@@ -97,11 +112,17 @@ lemma eLpNorm_bound_of_L1_tendsto
       _ = ↑Ctail := by push_cast; rfl
       _ ≤ ↑(Cinit ⊔ Ctail) := ENNReal.coe_le_coe.mpr le_sup_right
 
+
+/--
+[eLpNorm_bound_of_L1_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleUIConvergence.lean)
+-/
+public abbrev eLpNorm_bound_of_L1_tendsto := @_root_.eLpNorm_bound_of_L1_tendsto_path
+
 /--
 [submartingale_ui_convergence_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleUIConvergence.lean)
 -/
 @[path]
-lemma submartingale_ui_convergence_equiv
+private lemma submartingale_ui_convergence_equiv_path
   {m0 : MeasurableSpace Ω}
   {μ : MeasureTheory.Measure Ω}
   [MeasureTheory.IsProbabilityMeasure μ]
@@ -122,7 +143,7 @@ lemma submartingale_ui_convergence_equiv
     have hae := hsub.ae_tendsto_limitProcess_of_uniformIntegrable hUI
     have hL1 := hsub.tendsto_eLpNorm_one_limitProcess hUI
     exact ⟨X_inf, hint_lim, hae,
-      tendsto_integral_norm_zero_of_tendsto_eLpNorm
+      main
         (fun n => (hsub.integrable n).sub hint_lim) hL1⟩
   tfae_have 2 → 3 := by
     rintro ⟨X_inf, hint, _, hL1⟩
@@ -134,10 +155,11 @@ lemma submartingale_ui_convergence_equiv
     have hMemLp_inf : MemLp X_inf 1 μ := memLp_one_iff_integrable.mpr hint
     have hint_sub : ∀ n, Integrable (X n - X_inf) μ := fun n =>
       (hsub.integrable n).sub hint
-    have heLpNorm := tendsto_eLpNorm_of_tendsto_integral_norm_zero hint_sub hL1
+    have heLpNorm := tendsto_eLpNorm_of_tendsto_integral_norm_zero_path hint_sub hL1
     exact ⟨unifIntegrable_of_tendsto_Lp le_rfl ENNReal.one_ne_top hMemLp_n hMemLp_inf heLpNorm,
-      eLpNorm_bound_of_L1_tendsto hMemLp_n hMemLp_inf heLpNorm⟩
+      eLpNorm_bound_of_L1_tendsto_path hMemLp_n hMemLp_inf heLpNorm⟩
   tfae_finish
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

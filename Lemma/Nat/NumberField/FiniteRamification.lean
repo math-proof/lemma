@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open IsDedekindDomain
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace NumberField
 
 /--
 [finite_ramified_primes](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/FiniteRamification.lean)
 -/
 @[path]
-lemma finite_ramified_primes
+private lemma main
   [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] :
 -- imply
   {p : HeightOneSpectrum (NumberField.RingOfIntegers K) |
@@ -43,8 +44,6 @@ lemma finite_ramified_primes
   · apply HeightOneSpectrum.ext
     exact Ideal.LiesOver.over.symm
 
-end NumberField
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

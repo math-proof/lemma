@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraNotes.code.AdjointOperators
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraNotes.code.AdjointOperators
 open AdjointOperators
 open scoped InnerProductSpace ComplexConjugate
 open LinearMap Submodule
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AdjointOperators
 
 /--
 [adjoint_inner_right_property](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AdjointOperators.lean)
 -/
 @[path]
-lemma adjoint_inner_right_property
+private lemma main
   [RCLike 𝕜]
   [NormedAddCommGroup E]
   [InnerProductSpace 𝕜 E]
@@ -24,15 +25,19 @@ lemma adjoint_inner_right_property
 -- proof
   (LinearMap.adjoint_inner_right T v w).symm
 
-end AdjointOperators
 
-namespace AdjointOperators
+/--
+[adjoint_inner_right_property](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AdjointOperators.lean)
+-/
+public abbrev AdjointOperators.adjoint_inner_right_property := @_root_.main
+
+
 
 /--
 [adjoint_maps_orthogonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AdjointOperators.lean)
 -/
 @[path]
-lemma adjoint_maps_orthogonal
+private lemma adjoint_maps_orthogonal_path
   [RCLike 𝕜]
   [NormedAddCommGroup E]
   [InnerProductSpace 𝕜 E]
@@ -50,15 +55,19 @@ lemma adjoint_maps_orthogonal
   rw [LinearMap.adjoint_inner_left]
   exact hu (T w) (hW w hw)
 
-end AdjointOperators
 
-namespace AdjointOperators
+/--
+[adjoint_maps_orthogonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AdjointOperators.lean)
+-/
+public abbrev AdjointOperators.adjoint_maps_orthogonal := @_root_.adjoint_maps_orthogonal_path
+
+
 
 /--
 [norm_apply_eq_norm_adjoint_of_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AdjointOperators.lean)
 -/
 @[path]
-lemma norm_apply_eq_norm_adjoint_of_normal
+private lemma norm_apply_eq_norm_adjoint_of_normal_path
   [RCLike 𝕜]
   [NormedAddCommGroup E]
   [InnerProductSpace 𝕜 E]
@@ -82,17 +91,21 @@ lemma norm_apply_eq_norm_adjoint_of_normal
   nlinarith [norm_nonneg (T v), norm_nonneg (LinearMap.adjoint T v),
     sq_nonneg (‖T v‖ - ‖LinearMap.adjoint T v‖)]
 
-end AdjointOperators
 
-namespace AdjointOperators
 
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 400000 in
+
+
+/--
+[norm_apply_eq_norm_adjoint_of_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AdjointOperators.lean)
+-/
+public abbrev AdjointOperators.norm_apply_eq_norm_adjoint_of_normal := @_root_.norm_apply_eq_norm_adjoint_of_normal_path
 /--
 [normal_adjoint_eigenvalue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/AdjointOperators.lean)
 -/
 @[path]
-lemma normal_adjoint_eigenvalue
+private lemma normal_adjoint_eigenvalue_path
   [RCLike 𝕜]
   [NormedAddCommGroup E]
   [InnerProductSpace 𝕜 E]
@@ -139,14 +152,13 @@ lemma normal_adjoint_eigenvalue
     simp only [smul_sub, smul_smul, mul_comm μ (conj μ)]
     abel
   have hSadj_v : LinearMap.adjoint S v = 0 := by
-    have h_norm := norm_apply_eq_norm_adjoint_of_normal (v := v) hS_normal
+    have h_norm := norm_apply_eq_norm_adjoint_of_normal_path (v := v) hS_normal
     rw [hSv, norm_zero] at h_norm
     exact norm_eq_zero.mp h_norm.symm
   rw [hSadj] at hSadj_v
   simp only [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply] at hSadj_v
   exact sub_eq_zero.mp hSadj_v
 
-end AdjointOperators
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

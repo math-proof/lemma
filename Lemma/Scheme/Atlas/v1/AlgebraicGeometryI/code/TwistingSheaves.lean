@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.TwistingSheaves
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.TwistingSheaves
 open CategoryTheory Limits TopologicalSpace AlgebraicGeometry
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [twistingSheaf_eq_tildeProj_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TwistingSheaves.lean)
 -/
 @[path]
-lemma twistingSheaf_eq_tildeProj_shift
+private lemma main
   {A : Type u}
   [CommRing A]
   {σ : Type u}
@@ -19,11 +22,17 @@ lemma twistingSheaf_eq_tildeProj_shift
 -- proof
   rfl
 
+
+/--
+[twistingSheaf_eq_tildeProj_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TwistingSheaves.lean)
+-/
+public abbrev twistingSheaf_eq_tildeProj_shift := @_root_.main
+
 /--
 [cor18_coherent_quotient_of_twistingSheaf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TwistingSheaves.lean)
 -/
 @[path]
-lemma cor18_coherent_quotient_of_twistingSheaf
+private lemma cor18_coherent_quotient_of_twistingSheaf_path
   {A : Type u}
   [CommRing A]
   {σ : Type u}
@@ -38,3 +47,4 @@ lemma cor18_coherent_quotient_of_twistingSheaf
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

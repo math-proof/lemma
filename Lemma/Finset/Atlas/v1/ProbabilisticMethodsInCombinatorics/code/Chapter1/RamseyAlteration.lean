@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.RamseyAlteration
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.RamseyAlteration
 open RamseyAlteration
 open Finset Fintype RamseyLowerBound
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RamseyAlteration
 
 /--
 [exists_le_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
 -/
 @[path]
-lemma exists_le_div
+private lemma main
   [Fintype α]
   [Nonempty α]
   {f : α → ℕ}
@@ -34,15 +35,18 @@ lemma exists_le_div
     linarith
   linarith
 
-end RamseyAlteration
 
-namespace RamseyAlteration
+/--
+[exists_le_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
+-/
+public abbrev RamseyAlteration.exists_le_div := @_root_.main
+
 
 /--
 [sum_indicator_eq_monoSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
 -/
 @[path]
-lemma sum_indicator_eq_monoSet
+private lemma sum_indicator_eq_monoSet_path
   {n : ℕ}
   {S : Finset (Fin n)}
   {b : Bool} :
@@ -54,15 +58,18 @@ lemma sum_indicator_eq_monoSet
     rw [Finset.card_filter]
   rw [h, card_monoSet]
 
-end RamseyAlteration
 
-namespace RamseyAlteration
+/--
+[sum_indicator_eq_monoSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
+-/
+public abbrev RamseyAlteration.sum_indicator_eq_monoSet := @_root_.sum_indicator_eq_monoSet_path
+
 
 /--
 [total_div_card_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
 -/
 @[path]
-lemma total_div_card_eq
+private lemma total_div_card_eq_path
   {n k : ℕ}
 -- given
   (hkn : k ≤ n) :
@@ -75,15 +82,18 @@ lemma total_div_card_eq
     rw [← pow_add, Nat.add_sub_cancel' (Nat.choose_le_choose 2 hkn)]]
   exact Nat.mul_div_mul_right _ _ (Nat.pos_of_ne_zero (by positivity))
 
-end RamseyAlteration
 
-namespace RamseyAlteration
+/--
+[total_div_card_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
+-/
+public abbrev RamseyAlteration.total_div_card_eq := @_root_.total_div_card_eq_path
+
 
 /--
 [exists_coloring_few_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
 -/
 @[path]
-lemma exists_coloring_few_mono
+private lemma exists_coloring_few_mono_path
   {n k : ℕ}
 -- given
   (hk : 2 ≤ k)
@@ -122,27 +132,30 @@ lemma exists_coloring_few_mono
         apply Finset.sum_congr rfl
         intro S hS
         rw [Finset.sum_add_distrib,
-          sum_indicator_eq_monoSet n S true,
-          sum_indicator_eq_monoSet n S false,
+          sum_indicator_eq_monoSet_path n S true,
+          sum_indicator_eq_monoSet_path n S false,
           (mem_powersetCard.mp hS).2, two_mul]
       _ = n.choose k * (2 * 2 ^ (n.choose 2 - k.choose 2)) := by
         rw [Finset.sum_const, card_powersetCard, smul_eq_mul]
         simp [Finset.card_univ, Fintype.card_fin]
       _ = n.choose k * 2 * 2 ^ (n.choose 2 - k.choose 2) := by ring
   have hne : Nonempty (Edge n → Bool) := ⟨fun _ => true⟩
-  obtain ⟨c, hc⟩ := exists_le_div monoCount _ hsum
-  rw [total_div_card_eq n k hkn] at hc
+  obtain ⟨c, hc⟩ := main monoCount _ hsum
+  rw [total_div_card_eq_path n k hkn] at hc
   exact ⟨c, hc⟩
 
-end RamseyAlteration
 
-namespace RamseyAlteration
+/--
+[exists_coloring_few_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
+-/
+public abbrev RamseyAlteration.exists_coloring_few_mono := @_root_.exists_coloring_few_mono_path
+
 
 /--
 [ramsey_alteration_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyAlteration.lean)
 -/
 @[path]
-lemma ramsey_alteration_bound
+private lemma ramsey_alteration_bound_path
   {n k : ℕ}
 -- given
   (hk : 2 ≤ k)
@@ -151,7 +164,7 @@ lemma ramsey_alteration_bound
   ∃ (m : ℕ), m ≥ n - alterationBound n k ∧ ∃ G : SimpleGraph (Fin m), G.CliqueFree k ∧ Gᶜ.CliqueFree k := by
 -- proof
   classical
-  obtain ⟨c, hc⟩ := exists_coloring_few_mono n k hk hkn
+  obtain ⟨c, hc⟩ := exists_coloring_few_mono_path n k hk hkn
   set mono := ((Finset.univ : Finset (Fin n)).powersetCard k).filter (fun S =>
     (∀ e ∈ edgesWithin n S, c e = true) ∨
     (∀ e ∈ edgesWithin n S, c e = false)) with mono_def
@@ -233,7 +246,6 @@ lemma ramsey_alteration_bound
       rw [← hi_eq]; exact hemb_mem i
     exact absurd hpick_bad (Finset.mem_sdiff.mp hpick_good).2
 
-end RamseyAlteration
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

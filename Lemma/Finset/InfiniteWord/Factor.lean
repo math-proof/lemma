@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.InfiniteWord.Factor
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.InfiniteWord.Factor
 open InfiniteWord
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace InfiniteWord
 
 /--
 [factor_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma factor_apply
+private lemma main
   {u : ℕ → α}
   {k i : ℕ}
   {s : Fin k} :
@@ -19,15 +20,18 @@ lemma factor_apply
 -- proof
   rfl
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[factor_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.factor_apply := @_root_.main
+
 
 /--
 [mem_factorSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma mem_factorSet
+private lemma mem_factorSet_path
   {u : ℕ → α}
   {k : ℕ}
   {v : Fin k → α} :
@@ -36,15 +40,18 @@ lemma mem_factorSet
 -- proof
   Iff.rfl
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[mem_factorSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.mem_factorSet := @_root_.mem_factorSet_path
+
 
 /--
 [initial_eq_factor_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma initial_eq_factor_zero
+private lemma initial_eq_factor_zero_path
   {u : ℕ → α}
   {k : ℕ} :
 -- imply
@@ -52,15 +59,18 @@ lemma initial_eq_factor_zero
 -- proof
   rfl
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[initial_eq_factor_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.initial_eq_factor_zero := @_root_.initial_eq_factor_zero_path
+
 
 /--
 [initial_mem_factorSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma initial_mem_factorSet
+private lemma initial_mem_factorSet_path
   {u : ℕ → α}
   {k : ℕ} :
 -- imply
@@ -68,15 +78,18 @@ lemma initial_mem_factorSet
 -- proof
   ⟨0, rfl⟩
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[initial_mem_factorSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.initial_mem_factorSet := @_root_.initial_mem_factorSet_path
+
 
 /--
 [finite_factorSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma finite_factorSet
+private lemma finite_factorSet_path
   [Finite α]
   {u : ℕ → α}
   {k : ℕ} :
@@ -85,15 +98,18 @@ lemma finite_factorSet
 -- proof
   Set.toFinite _
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[finite_factorSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.finite_factorSet := @_root_.finite_factorSet_path
+
 
 /--
 [factorList_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma factorList_length
+private lemma factorList_length_path
   {u : ℕ → α}
   {k i : ℕ} :
 -- imply
@@ -101,15 +117,18 @@ lemma factorList_length
 -- proof
   simp [factorList]
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[factorList_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.factorList_length := @_root_.factorList_length_path
+
 
 /--
 [isFactor_iff_exists_factorList](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma isFactor_iff_exists_factorList
+private lemma isFactor_iff_exists_factorList_path
   {w : List α}
   {u : ℕ → α} :
 -- imply
@@ -117,15 +136,18 @@ lemma isFactor_iff_exists_factorList
 -- proof
   Iff.rfl
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[isFactor_iff_exists_factorList](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.isFactor_iff_exists_factorList := @_root_.isFactor_iff_exists_factorList_path
+
 
 /--
 [isNonemptyFactor_iff_exists_factorList](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma isNonemptyFactor_iff_exists_factorList
+private lemma isNonemptyFactor_iff_exists_factorList_path
   {w : List α}
   {u : ℕ → α} :
 -- imply
@@ -139,13 +161,13 @@ lemma isNonemptyFactor_iff_exists_factorList
     · simp
     · intro n h1 h2
       have hn : n < w.length := h2
-      simp only [factorList, List.getElem_ofFn, factor_apply, hi n hn]
+      simp only [factorList, List.getElem_ofFn, main, hi n hn]
   · rintro ⟨hne, i, hi⟩
     refine ⟨hne, i, fun j hj => ?_⟩
     have h_congr : (factorList u w.length i)[j]? = w[j]? :=
       congrArg (fun l : List α => l[j]?) hi
     have h_factor : (factorList u w.length i)[j]? = some (u (i + j)) := by
-      simp [factorList, hj, factor_apply]
+      simp [factorList, hj, main]
     have h_w : w[j]? = some (w[j]'hj) := by
       simp [hj]
     have h_opt : some (w[j]'hj) = some (u (i + j)) := by
@@ -155,68 +177,80 @@ lemma isNonemptyFactor_iff_exists_factorList
         _ = some (u (i + j)) := h_factor
     exact Option.some_inj.mp h_opt
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[isNonemptyFactor_iff_exists_factorList](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.isNonemptyFactor_iff_exists_factorList := @_root_.isNonemptyFactor_iff_exists_factorList_path
+
 
 /--
 [isNonemptyFactor_iff_isFactor_and_ne_nil](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma isNonemptyFactor_iff_isFactor_and_ne_nil
+private lemma isNonemptyFactor_iff_isFactor_and_ne_nil_path
   {w : List α}
   {u : ℕ → α} :
 -- imply
   IsNonemptyFactor w u ↔ w ≠ [] ∧ IsFactor w u := by
 -- proof
-  rw [isNonemptyFactor_iff_exists_factorList, isFactor_iff_exists_factorList]
+  rw [isNonemptyFactor_iff_exists_factorList_path, isFactor_iff_exists_factorList_path]
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[isNonemptyFactor_iff_isFactor_and_ne_nil](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.isNonemptyFactor_iff_isFactor_and_ne_nil := @_root_.isNonemptyFactor_iff_isFactor_and_ne_nil_path
+
 
 /--
 [isFactor_nil](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma isFactor_nil
+private lemma isFactor_nil_path
   {u : ℕ → α} :
 -- imply
   IsFactor [] u :=
 -- proof
 ⟨0, by simp [factorList]⟩
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[isFactor_nil](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.isFactor_nil := @_root_.isFactor_nil_path
+
 
 /--
 [not_isNonemptyFactor_nil](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma not_isNonemptyFactor_nil
+private lemma not_isNonemptyFactor_nil_path
   {u : ℕ → α} :
 -- imply
   ¬IsNonemptyFactor [] u := by
 -- proof
   simp [IsNonemptyFactor]
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[not_isNonemptyFactor_nil](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
+-/
+public abbrev InfiniteWord.not_isNonemptyFactor_nil := @_root_.not_isNonemptyFactor_nil_path
+
 
 /--
 [isFactor_ofFn_iff_mem_factorSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Factor.lean)
 -/
 @[path]
-lemma isFactor_ofFn_iff_mem_factorSet
+private lemma isFactor_ofFn_iff_mem_factorSet_path
   {k : ℕ}
   {v : Fin k → α}
   {u : ℕ → α} :
 -- imply
   IsFactor (List.ofFn v) u ↔ v ∈ factorSet u k := by
 -- proof
-  rw [isFactor_iff_exists_factorList, mem_factorSet]
+  rw [isFactor_iff_exists_factorList_path, mem_factorSet_path]
   constructor
   · rintro ⟨i, hi⟩
     refine ⟨i, ?_⟩
@@ -231,8 +265,6 @@ lemma isFactor_ofFn_iff_mem_factorSet
       exact hi
     simpa [factorList] using congrArg List.ofFn hi'
 
-end InfiniteWord
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

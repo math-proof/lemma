@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.Varieties.Part9
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.Varieties.Part9
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [IsAffineVariety.isAlgebraicSubset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma IsAffineVariety.isAlgebraicSubset
+private lemma main
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -19,11 +22,17 @@ lemma IsAffineVariety.isAlgebraicSubset
 -- proof
   h.1
 
+
+/--
+[IsAffineVariety.isAlgebraicSubset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev IsAffineVariety.isAlgebraicSubset := @_root_.main
+
 /--
 [IsAffineVariety.nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma IsAffineVariety.nonempty
+private lemma nonempty_path
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -35,11 +44,17 @@ lemma IsAffineVariety.nonempty
 -- proof
   h.2.1
 
+
+/--
+[IsAffineVariety.nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev IsAffineVariety.nonempty := @_root_.nonempty_path
+
 /--
 [isClosed_zariskiTopology_iff_isAlgebraicSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma isClosed_zariskiTopology_iff_isAlgebraicSet
+private lemma isClosed_zariskiTopology_iff_isAlgebraicSet_path
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -57,11 +72,17 @@ lemma isClosed_zariskiTopology_iff_isAlgebraicSet
 noncomputable section
 
 variable (k : Type*) [Field k]
+
+
+/--
+[isClosed_zariskiTopology_iff_isAlgebraicSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev isClosed_zariskiTopology_iff_isAlgebraicSet := @_root_.isClosed_zariskiTopology_iff_isAlgebraicSet_path
 /--
 [eval_bind₁_eq_eval_polyMapEval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma eval_bind₁_eq_eval_polyMapEval {m n : ℕ} (P : AffineSpace_k k m)
+private lemma eval_bind₁_eq_eval_polyMapEval_path {m n : ℕ} (P : AffineSpace_k k m)
   (f : Fin n → MvPolynomial (Fin m) (AlgebraicClosure k))
   (g : MvPolynomial (Fin n) (AlgebraicClosure k)) :
   MvPolynomial.eval P (MvPolynomial.bind₁ f g) =
@@ -72,23 +93,35 @@ lemma eval_bind₁_eq_eval_polyMapEval {m n : ℕ} (P : AffineSpace_k k m)
   congr 1
 
 variable (k : Type*) [Field k]
+
+
+/--
+[eval_bind₁_eq_eval_polyMapEval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev eval_bind₁_eq_eval_polyMapEval := @_root_.eval_bind₁_eq_eval_polyMapEval_path
 /--
 [polyMapEval_bind₁](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma polyMapEval_bind₁ {m n r : ℕ} (P : AffineSpace_k k m)
+private lemma polyMapEval_bind₁_path {m n r : ℕ} (P : AffineSpace_k k m)
   (f : Fin n → MvPolynomial (Fin m) (AlgebraicClosure k))
   (g : Fin r → MvPolynomial (Fin n) (AlgebraicClosure k)) :
   polyMapEval k m r (fun j => MvPolynomial.bind₁ f (g j)) P =
   polyMapEval k n r g (polyMapEval k m n f P) := by
   ext j
-  exact eval_bind₁_eq_eval_polyMapEval k P f (g j)
+  exact eval_bind₁_eq_eval_polyMapEval_path k P f (g j)
+
+
+/--
+[polyMapEval_bind₁](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev polyMapEval_bind₁ := @_root_.polyMapEval_bind₁_path
 
 /--
 [AffineMorphism.image_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma AffineMorphism.image_mem
+private lemma image_mem_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -103,11 +136,17 @@ lemma AffineMorphism.image_mem
 -- proof
   φ.maps_to P hP
 
+
+/--
+[AffineMorphism.image_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev AffineMorphism.image_mem := @_root_.image_mem_path
+
 /--
 [ratMapDom_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma ratMapDom_subset
+private lemma ratMapDom_subset_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -118,11 +157,17 @@ lemma ratMapDom_subset
 -- proof
   fun _ h => h.1
 
+
+/--
+[ratMapDom_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev ratMapDom_subset := @_root_.ratMapDom_subset_path
+
 /--
 [RationalMap.image_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma RationalMap.image_mem
+private lemma image_mem_path2
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -137,11 +182,17 @@ lemma RationalMap.image_mem
 -- proof
   φ.maps_to P hP
 
+
+/--
+[RationalMap.image_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev RationalMap.image_mem := @_root_.image_mem_path2
+
 /--
 [AffineMorphism.toRationalMap_dom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma AffineMorphism.toRationalMap_dom
+private lemma toRationalMap_dom_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -153,11 +204,17 @@ lemma AffineMorphism.toRationalMap_dom
 -- proof
   simp [RationalMap.dom, AffineMorphism.toRationalMap, ratMapDom_of_denom_one]
 
+
+/--
+[AffineMorphism.toRationalMap_dom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev AffineMorphism.toRationalMap_dom := @_root_.toRationalMap_dom_path
+
 /--
 [AffineMorphism.toRationalMap_isRegular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma AffineMorphism.toRationalMap_isRegular
+private lemma toRationalMap_isRegular_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -167,13 +224,19 @@ lemma AffineMorphism.toRationalMap_isRegular
 -- imply
   (φ.toRationalMap k).IsRegular := by
 -- proof
-  simp [RationalMap.IsRegular, AffineMorphism.toRationalMap_dom]
+  simp [RationalMap.IsRegular, toRationalMap_dom_path]
+
+
+/--
+[AffineMorphism.toRationalMap_isRegular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev AffineMorphism.toRationalMap_isRegular := @_root_.toRationalMap_isRegular_path
 
 /--
 [AffineMorphism.toRationalMap_toFun_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma AffineMorphism.toRationalMap_toFun_eq
+private lemma toRationalMap_toFun_eq_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -188,11 +251,17 @@ lemma AffineMorphism.toRationalMap_toFun_eq
   simp [RationalMap.toFun, ratMapEval, ratFunEval, AffineMorphism.toRationalMap,
     AffineMorphism.toFun, polyMapEval, map_one, div_one]
 
+
+/--
+[AffineMorphism.toRationalMap_toFun_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev AffineMorphism.toRationalMap_toFun_eq := @_root_.toRationalMap_toFun_eq_path
+
 /--
 [regular_rational_function_is_polynomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma regular_rational_function_is_polynomial
+private lemma regular_rational_function_is_polynomial_path
   {k : Type*}
   [Field k]
   {k : Type*}
@@ -258,11 +327,17 @@ lemma regular_rational_function_is_polynomial
   rw [mul_assoc, mul_comm (MvPolynomial.eval P num) (MvPolynomial.eval P denom),
     ← mul_assoc, heval', one_mul]
 
+
+/--
+[regular_rational_function_is_polynomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev regular_rational_function_is_polynomial := @_root_.regular_rational_function_is_polynomial_path
+
 /--
 [regular_rational_map_is_morphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-lemma regular_rational_map_is_morphism
+private lemma regular_rational_map_is_morphism_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -283,7 +358,7 @@ lemma regular_rational_map_is_morphism
     ∀ P ∈ X, MvPolynomial.eval P poly =
       MvPolynomial.eval P (φ.nums j) / MvPolynomial.eval P (φ.denoms j) := by
     intro j
-    exact regular_rational_function_is_polynomial k hX (φ.nums j) (φ.denoms j)
+    exact regular_rational_function_is_polynomial_path k hX (φ.nums j) (φ.denoms j)
       (φ.denoms_ne_zero j) (hdenom_nonvanishing j)
   choose polys hpolys using hpoly
   have hpolys_eq : ∀ P ∈ X, polyMapEval k m n polys P = ratMapEval k m n φ.nums φ.denoms P := by
@@ -294,11 +369,17 @@ lemma regular_rational_map_is_morphism
   show polyMapEval k m n polys P = ratMapEval k m n φ.nums φ.denoms P
   exact hpolys_eq P hP
 
+
+/--
+[regular_rational_map_is_morphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev regular_rational_map_is_morphism := @_root_.regular_rational_map_is_morphism_path
+
 /--
 [coordinateRingBar_isDomain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma coordinateRingBar_isDomain_eq
+private lemma coordinateRingBar_isDomain_eq_path
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -310,11 +391,17 @@ private lemma coordinateRingBar_isDomain_eq
 -- proof
   apply coordinateRingBar_isDomain k hV
 
+
+/--
+[coordinateRingBar_isDomain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev coordinateRingBar_isDomain_eq := @_root_.coordinateRingBar_isDomain_eq_path
+
 /--
 [algebraicSetsCollection_empty_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma algebraicSetsCollection_empty_mem_eq
+private lemma algebraicSetsCollection_empty_mem_eq_path
   {k : Type*}
   [Field k]
   {n : ℕ} :
@@ -323,11 +410,17 @@ private lemma algebraicSetsCollection_empty_mem_eq
 -- proof
   apply algebraicSetsCollection_empty_mem k n
 
+
+/--
+[algebraicSetsCollection_empty_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev algebraicSetsCollection_empty_mem_eq := @_root_.algebraicSetsCollection_empty_mem_eq_path
+
 /--
 [algebraicSetsCollection_sInter_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma algebraicSetsCollection_sInter_mem_eq
+private lemma algebraicSetsCollection_sInter_mem_eq_path
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -339,11 +432,17 @@ private lemma algebraicSetsCollection_sInter_mem_eq
 -- proof
   apply algebraicSetsCollection_sInter_mem k n A hA
 
+
+/--
+[algebraicSetsCollection_sInter_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev algebraicSetsCollection_sInter_mem_eq := @_root_.algebraicSetsCollection_sInter_mem_eq_path
+
 /--
 [algebraicSetsCollection_union_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma algebraicSetsCollection_union_mem_eq
+private lemma algebraicSetsCollection_union_mem_eq_path
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -357,11 +456,17 @@ private lemma algebraicSetsCollection_union_mem_eq
 -- proof
   apply algebraicSetsCollection_union_mem k n A hA B hB
 
+
+/--
+[algebraicSetsCollection_union_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev algebraicSetsCollection_union_mem_eq := @_root_.algebraicSetsCollection_union_mem_eq_path
+
 /--
 [eval_bind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma eval_bind_eq
+private lemma eval_bind_eq_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -373,11 +478,17 @@ private lemma eval_bind_eq
 -- proof
   apply eval_bind k P f g
 
+
+/--
+[eval_bind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev eval_bind_eq := @_root_.eval_bind_eq_path
+
 /--
 [polyMapEval_bind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma polyMapEval_bind_eq
+private lemma polyMapEval_bind_eq_path
   {k : Type*}
   [Field k]
   {m n r : ℕ}
@@ -389,11 +500,17 @@ private lemma polyMapEval_bind_eq
 -- proof
   apply polyMapEval_bind k P f g
 
+
+/--
+[polyMapEval_bind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev polyMapEval_bind_eq := @_root_.polyMapEval_bind_eq_path
+
 /--
 [AffineMorphism.toFun_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma toFun_id_eq
+private lemma toFun_id_eq_path
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -404,11 +521,17 @@ private lemma toFun_id_eq
 -- proof
   apply AffineMorphism.toFun_id k P
 
+
+/--
+[AffineMorphism.toFun_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev toFun_id_eq := @_root_.toFun_id_eq_path
+
 /--
 [AffineMorphism.toFun_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma toFun_comp_eq
+private lemma toFun_comp_eq_path
   {k : Type*}
   [Field k]
   {m n r : ℕ}
@@ -423,11 +546,17 @@ private lemma toFun_comp_eq
 -- proof
   apply AffineMorphism.toFun_comp k g f P
 
+
+/--
+[AffineMorphism.toFun_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev toFun_comp_eq := @_root_.toFun_comp_eq_path
+
 /--
 [ratMapEval_eq_polyMapEval_of_denom_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma ratMapEval_eq_polyMapEval_of_denom_one_eq
+private lemma ratMapEval_eq_polyMapEval_of_denom_one_eq_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -438,11 +567,17 @@ private lemma ratMapEval_eq_polyMapEval_of_denom_one_eq
 -- proof
   apply ratMapEval_eq_polyMapEval_of_denom_one k polys P
 
+
+/--
+[ratMapEval_eq_polyMapEval_of_denom_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
+-/
+public abbrev ratMapEval_eq_polyMapEval_of_denom_one_eq := @_root_.ratMapEval_eq_polyMapEval_of_denom_one_eq_path
+
 /--
 [ratMapDom_of_denom_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Varieties.lean)
 -/
 @[path]
-private lemma ratMapDom_of_denom_one_eq
+private lemma ratMapDom_of_denom_one_eq_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -454,3 +589,4 @@ private lemma ratMapDom_of_denom_one_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Complex Metric Set Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [ball_subset_cthickening_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture19.lean)
 -/
 @[path]
-lemma ball_subset_cthickening_of_mem
+private lemma main
   [PseudoMetricSpace X]
   {K : Set X}
   {z : X}
@@ -20,11 +23,17 @@ lemma ball_subset_cthickening_of_mem
   fun _ hw => thickening_subset_cthickening _ _
     (mem_thickening_iff.mpr ⟨z, hz, mem_ball.mp hw⟩)
 
+
+/--
+[ball_subset_cthickening_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture19.lean)
+-/
+public abbrev ball_subset_cthickening_of_mem := @_root_.main
+
 /--
 [lipschitz_quarter_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture19.lean)
 -/
 @[path]
-lemma lipschitz_quarter_ball
+private lemma lipschitz_quarter_ball_path
   {R M : ℝ}
   {f : ℂ → ℂ}
   {c : ℂ}
@@ -62,11 +71,17 @@ lemma lipschitz_quarter_ball
       Complex.dist_le_div_mul_dist_of_mapsTo_ball (hf.mono hball_sub) hmaps (mem_ball.mpr hdist)
     _ = 4 * M / R * dist z₂ z₁ := by ring
 
+
+/--
+[lipschitz_quarter_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture19.lean)
+-/
+public abbrev lipschitz_quarter_ball := @_root_.lipschitz_quarter_ball_path
+
 /--
 [diagonal_extraction_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture19.lean)
 -/
 @[path]
-lemma diagonal_extraction_nat
+private lemma diagonal_extraction_nat_path
   {x : ℕ → ℕ → ℂ}
 -- given
   (hbdd : ∀ k, ∃ M, ∀ n, ‖x n k‖ ≤ M) :
@@ -127,11 +142,17 @@ lemma diagonal_extraction_nat
     rw [hfact n]
     exact hN (τ n) (le_trans (le_of_max_le_right hn) (hτ.id_le n))
 
+
+/--
+[diagonal_extraction_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture19.lean)
+-/
+public abbrev diagonal_extraction_nat := @_root_.diagonal_extraction_nat_path
+
 /--
 [montel_normal_families](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture19.lean)
 -/
 @[path]
-lemma montel_normal_families
+private lemma montel_normal_families_path
   {Ω : Set ℂ}
   {f : ℕ → ℂ → ℂ}
 -- given
@@ -151,7 +172,7 @@ lemma montel_normal_families
     · obtain ⟨Mb, hMb⟩ := hbdd {(ζ k).val} (singleton_subset_iff.mpr hzk) isCompact_singleton
       exact ⟨Mb, fun n => by simp only [x, ite_eq_left hzk]; exact hMb n _ (mem_singleton _)⟩
     · exact ⟨0, fun n => by simp only [x, ite_eq_right hzk, norm_zero]; exact le_refl 0⟩
-  obtain ⟨φ, hφ_mono, hφ_conv⟩ := diagonal_extraction_nat hbdd_pts
+  obtain ⟨φ, hφ_mono, hφ_conv⟩ := diagonal_extraction_nat_path hbdd_pts
   have hconv_D : ∀ d ∈ D, d ∈ Ω → ∃ a, Tendsto (fun n => f (φ n) d) atTop (nhds a) := by
     intro d hd hdΩ
     obtain ⟨k, hk⟩ := hζ_surj ⟨d, hd⟩
@@ -225,12 +246,12 @@ lemma montel_normal_families
     have hdp_q : dp z_c ∈ ball z_c (δ / 4) :=
       mem_ball.mpr (by rw [dist_comm]; exact lt_of_lt_of_le (hdp_dist z_c hz_c_S) (min_le_right _ _))
     have hball_Ω : ball z_c δ ⊆ Ω :=
-      (ball_subset_cthickening_of_mem (hSK hz_c_S)).trans hδK
+      (main (hSK hz_c_S)).trans hδK
     have hfn_bnd : ∀ w ∈ ball z_c δ, ∀ k, ‖f k w‖ ≤ M :=
-      fun w hw k => hM k w (ball_subset_cthickening_of_mem (hSK hz_c_S) hw)
+      fun w hw k => hM k w (main (hSK hz_c_S) hw)
     have h_lip_z_dp : ∀ k, dist (f k z) (f k (dp z_c)) ≤ |L| * (2 * η) := by
       intro k
-      have hLip := lipschitz_quarter_ball hδ ((hf k).mono hball_Ω)
+      have hLip := lipschitz_quarter_ball_path hδ ((hf k).mono hball_Ω)
         (fun w hw => hfn_bnd w hw k) hz_q hdp_q
       have hdist_dp_z : dist (dp z_c) z < 2 * η := calc
         dist (dp z_c) z ≤ dist (dp z_c) z_c + dist z_c z := dist_triangle _ _ _
@@ -283,4 +304,4 @@ lemma montel_normal_families
 
 
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

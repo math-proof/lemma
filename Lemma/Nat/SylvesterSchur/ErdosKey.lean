@@ -1,27 +1,28 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.NumberTheory.SylvesterSchur.ResidualLarge
-import Def.NumberTheory.SylvesterSchur.ResidualLargeCertificates
-import Lemma.Nat.SylvesterSchur.BlockReductions
-import Lemma.Nat.SylvesterSchur.Conditional
-import Lemma.Nat.SylvesterSchur.ErdosLayers
-import Lemma.Nat.SylvesterSchur.ErdosPowerBounds
-import Lemma.Nat.SylvesterSchur.ResidualFinite
-import Lemma.Nat.SylvesterSchur.ResidualLarge.CentralOffsetBound
-import Lemma.Nat.SylvesterSchur.ResidualLarge.ScaledTernaryBound
-import Lemma.Nat.SylvesterSchur.ResidualLarge.TinyPrimeCountingBound
-import Lemma.Nat.SylvesterSchur.ResidualLargeCertificates
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.NumberTheory.SylvesterSchur.ResidualLarge
+public import Def.NumberTheory.SylvesterSchur.ResidualLargeCertificates
+public import Lemma.Nat.SylvesterSchur.BlockReductions
+public import Lemma.Nat.SylvesterSchur.Conditional
+public import Lemma.Nat.SylvesterSchur.ErdosLayers
+public import Lemma.Nat.SylvesterSchur.ErdosPowerBounds
+public import Lemma.Nat.SylvesterSchur.ResidualFinite
+public import Lemma.Nat.SylvesterSchur.ResidualLarge.CentralOffsetBound
+public import Lemma.Nat.SylvesterSchur.ResidualLarge.ScaledTernaryBound
+public import Lemma.Nat.SylvesterSchur.ResidualLarge.TinyPrimeCountingBound
+public import Lemma.Nat.SylvesterSchur.ResidualLargeCertificates
 open Nat Nat.SylvesterSchur
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [scaled_ternary_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma scaled_ternary_choose {N r : ℕ} (hr : 4 ≤ r) (hrN : 3 * r ≤ N)
+private lemma main {N r : ℕ} (hr : 4 ≤ r) (hrN : 3 * r ≤ N)
   (hbound :
     r * (2 ^ r * ((3 * r) ^ r *
       4 ^ (r + Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) <
@@ -29,15 +30,18 @@ private lemma scaled_ternary_choose {N r : ℕ} (hr : 4 ≤ r) (hrN : 3 * r ≤ 
   ∃ p, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r :=
   exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound hr hrN hbound
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[scaled_ternary_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.scaled_ternary_choose := @_root_.main
+
 
 /--
 [central_offset_div_three_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma central_offset_div_three_choose {N r i : ℕ}
+private lemma central_offset_div_three_choose_path {N r i : ℕ}
   (hr : 4 ≤ r) (hi : i ≤ r) (hN : N = 2 * r + i) (hN6 : 6 ≤ N)
   (hbound :
     r * (2 ^ i *
@@ -49,28 +53,34 @@ private lemma central_offset_div_three_choose {N r i : ℕ}
   exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound
     hr hi hN hN6 hbound
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[central_offset_div_three_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.central_offset_div_three_choose := @_root_.central_offset_div_three_choose_path
+
 
 /--
 [exists_prime_dvd_choose_of_block_interval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma exists_prime_dvd_choose_of_block_interval {n k p : ℕ}
+private lemma exists_prime_dvd_choose_of_block_interval_path {n k p : ℕ}
   (hp : p.Prime) (hp_gt : n < p) (hp_ge : k ≤ p) (hp_le : p ≤ k + n - 1) :
   ∃ q, q.Prime ∧ n < q ∧ q ∣ Nat.choose (k + n - 1) n :=
   ⟨p, hp, hp_gt, prime_dvd_choose_of_mem_interval hp hp_gt hp_ge hp_le⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_dvd_choose_of_block_interval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_dvd_choose_of_block_interval := @_root_.exists_prime_dvd_choose_of_block_interval_path
+
 
 /--
 [erdos_choose_prime_factor_gt_small_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_small_length
+private lemma erdos_choose_prime_factor_gt_small_length_path
   (n : ℕ) (hn : 2 ≤ n) (hn6 : n ≤ 6) (k : ℕ) (hk : n + 3 ≤ k) :
   ∃ p : ℕ, p.Prime ∧ n < p ∧ p ∣ Nat.choose (k + n - 1) n := by
   interval_cases n
@@ -85,28 +95,34 @@ private lemma erdos_choose_prime_factor_gt_small_length
   · exact exists_prime_dvd_choose_of_large_prime_dvd_block
       (consecutive_six (k := k) (by omega))
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_small_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_small_length := @_root_.erdos_choose_prime_factor_gt_small_length_path
+
 
 /--
 [erdos_choose_prime_factor_gt_length_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_length_one (k : ℕ) (hk : 1 < k) :
+private lemma erdos_choose_prime_factor_gt_length_one_path (k : ℕ) (hk : 1 < k) :
   ∃ p : ℕ, p.Prime ∧ 1 < p ∧ p ∣ Nat.choose (k + 1 - 1) 1 := by
   obtain ⟨p, hp, hp_dvd⟩ := Nat.exists_prime_and_dvd (by omega : k ≠ 1)
   exact ⟨p, hp, by linarith [hp.two_le], by simp [Nat.choose_one_right, hp_dvd]⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_length_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_length_one := @_root_.erdos_choose_prime_factor_gt_length_one_path
+
 
 /--
 [erdos_choose_prime_factor_gt_base_start](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_base_start (n : ℕ) (hn : 1 ≤ n) :
+private lemma erdos_choose_prime_factor_gt_base_start_path (n : ℕ) (hn : 1 ≤ n) :
   ∃ p : ℕ, p.Prime ∧ n < p ∧ p ∣ Nat.choose (n + 1 + n - 1) n := by
   obtain ⟨q, hq_prime, hq_gt, hq_le⟩ :=
     Nat.exists_prime_lt_and_le_two_mul n (Nat.one_le_iff_ne_zero.mp hn)
@@ -115,15 +131,18 @@ private lemma erdos_choose_prime_factor_gt_base_start (n : ℕ) (hn : 1 ≤ n) :
   exact ⟨q, hq_prime, hq_gt, by
     rwa [show n + (n + 1 - 1) = n + 1 + n - 1 from by omega] at hq_dvd⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_base_start](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_base_start := @_root_.erdos_choose_prime_factor_gt_base_start_path
+
 
 /--
 [erdos_choose_prime_factor_gt_second_start](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_second_start (n : ℕ) (hn : 2 ≤ n) :
+private lemma erdos_choose_prime_factor_gt_second_start_path (n : ℕ) (hn : 2 ≤ n) :
   ∃ p : ℕ, p.Prime ∧ n < p ∧ p ∣ Nat.choose (n + 2 + n - 1) n := by
   obtain ⟨p, hp, hp_gt, hp_le⟩ :=
     Nat.exists_prime_lt_and_le_two_mul (n + 1) (Nat.succ_ne_zero n)
@@ -131,17 +150,20 @@ private lemma erdos_choose_prime_factor_gt_second_start (n : ℕ) (hn : 2 ≤ n)
     obtain heq | hlt := Nat.eq_or_lt_of_le hp_le
     · exact absurd (heq ▸ hp) (Nat.not_prime_mul (by omega) (by omega))
     · omega
-  exact exists_prime_dvd_choose_of_block_interval hp (by omega) (by omega) hp_le_bd
+  exact exists_prime_dvd_choose_of_block_interval_path hp (by omega) (by omega) hp_le_bd
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_second_start](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_second_start := @_root_.erdos_choose_prime_factor_gt_second_start_path
+
 
 /--
 [erdos_choose_prime_factor_gt_bound_dispatch_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_bound_dispatch_tail (n k : ℕ)
+private lemma erdos_choose_prime_factor_gt_bound_dispatch_tail_path (n k : ℕ)
   (hn : 7 ≤ n) (hk : n + 3 ≤ k)
   (hblock_large : ¬ ∃ i < n, ∃ p : ℕ, p.Prime ∧ n < p ∧ p ∣ k + i)
   (hprimeCounting_lower : k ^ n ≤ n ! * (k + n - 1) ^ Nat.primeCounting n)
@@ -166,15 +188,18 @@ private lemma erdos_choose_prime_factor_gt_bound_dispatch_tail (n k : ℕ)
       (by omega) (by omega) herdos_four
   exact hfallback hprimeCounting_lower hk_le_quadratic_start_bound
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_bound_dispatch_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_bound_dispatch_tail := @_root_.erdos_choose_prime_factor_gt_bound_dispatch_tail_path
+
 
 /--
 [erdos_choose_prime_factor_gt_bound_dispatch_core](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_bound_dispatch_core (n k : ℕ)
+private lemma erdos_choose_prime_factor_gt_bound_dispatch_core_path (n k : ℕ)
   (hn : 7 ≤ n) (hk : n + 3 ≤ k)
   (hfallback :
     k ^ n ≤ n ! * (k + n - 1) ^ Nat.primeCounting n →
@@ -209,18 +234,21 @@ private lemma erdos_choose_prime_factor_gt_bound_dispatch_core (n k : ℕ)
   · exact exists_prime_dvd_choose_of_half_bound (by omega) (by omega) hhalf
   by_cases hlarge : n ! * 2 ^ (n - 1) < k
   · exact exists_prime_dvd_choose_of_large_start (by omega) (by omega) hlarge
-  exact erdos_choose_prime_factor_gt_bound_dispatch_tail n k hn hk hblock_large
+  exact erdos_choose_prime_factor_gt_bound_dispatch_tail_path n k hn hk hblock_large
     (le_of_not_gt hprimeCounting) hfallback
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_bound_dispatch_core](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_bound_dispatch_core := @_root_.erdos_choose_prime_factor_gt_bound_dispatch_core_path
+
 
 /--
 [erdos_choose_prime_factor_gt_second_residual_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_second_residual_large (n k : ℕ)
+private lemma erdos_choose_prime_factor_gt_second_residual_large_path (n k : ℕ)
   (hn945 : 945 ≤ n) (hk : n + 3 ≤ k)
   (hscaled_ternary :
     ¬ (3 * n ≤ k + n - 1 ∧
@@ -246,15 +274,18 @@ private lemma erdos_choose_prime_factor_gt_second_residual_large (n k : ℕ)
   exact False.elim <| hcentral_offset ⟨by omega,
     second_residual_large_central_offset_bound hn945 (by omega) (by omega)⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_second_residual_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_second_residual_large := @_root_.erdos_choose_prime_factor_gt_second_residual_large_path
+
 
 /--
 [erdos_choose_prime_factor_gt_second_residual_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_second_residual_finite (n k : ℕ)
+private lemma erdos_choose_prime_factor_gt_second_residual_finite_path (n k : ℕ)
   (hn : 7 ≤ n) (hk : n + 3 ≤ k) (hnlt945 : n < 945)
   (hprimeCounting_lower : k ^ n ≤ n ! * (k + n - 1) ^ Nat.primeCounting n) :
   ∃ p : ℕ, p.Prime ∧ n < p ∧ p ∣ Nat.choose (k + n - 1) n := by
@@ -273,15 +304,18 @@ private lemma erdos_choose_prime_factor_gt_second_residual_finite (n k : ℕ)
   exact exists_prime_dvd_choose_of_large_prime_dvd_block
     (second_residual_tiny_has_large_prime_factor hn hnlt38 (by omega) hklt100)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_second_residual_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_second_residual_finite := @_root_.erdos_choose_prime_factor_gt_second_residual_finite_path
+
 
 /--
 [erdos_choose_prime_factor_gt_second_residual](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_second_residual (n k : ℕ)
+private lemma erdos_choose_prime_factor_gt_second_residual_path (n k : ℕ)
   (hn : 7 ≤ n) (hk : n + 3 ≤ k)
   (hprimeCounting_lower : k ^ n ≤ n ! * (k + n - 1) ^ Nat.primeCounting n)
   (hk_le_quadratic_start_bound : 38 ≤ n → k ≤ n ^ 2) :
@@ -293,7 +327,7 @@ private lemma erdos_choose_prime_factor_gt_second_residual (n k : ℕ)
           Nat.nthRoot 3 (k + n - 1) * Nat.log 2 (k + n - 1)))) <
       3 ^ n * 4 ^ n * (k + n - 1) ^ n
   · obtain ⟨hN3, hscaled_bound⟩ := hscaled_ternary
-    exact scaled_ternary_choose (N := k + n - 1) (r := n) (by omega) hN3 hscaled_bound
+    exact main (N := k + n - 1) (r := n) (by omega) hN3 hscaled_bound
   by_cases hcentral_offset :
     k + n - 1 < 3 * n ∧
       n * (2 ^ (k - n - 1) *
@@ -302,24 +336,27 @@ private lemma erdos_choose_prime_factor_gt_second_residual (n k : ℕ)
           else primorial (Nat.nthRoot (j + 1) (k + n - 1)))) <
       3 ^ (k - n - 1) * 4 ^ n
   · obtain ⟨hcentral_range, hcentral_bound⟩ := hcentral_offset
-    exact central_offset_div_three_choose (N := k + n - 1) (r := n) (i := k - n - 1)
+    exact central_offset_div_three_choose_path (N := k + n - 1) (r := n) (i := k - n - 1)
       (by omega) (by omega) (by omega) (by omega) hcentral_bound
   by_cases hn945 : 945 ≤ n
-  · exact erdos_choose_prime_factor_gt_second_residual_large n k hn945 hk
+  · exact erdos_choose_prime_factor_gt_second_residual_large_path n k hn945 hk
       hscaled_ternary hcentral_offset hk_le_quadratic_start_bound
   have hnlt945 : n < 945 := by omega
-  exact erdos_choose_prime_factor_gt_second_residual_finite n k hn hk hnlt945
+  exact erdos_choose_prime_factor_gt_second_residual_finite_path n k hn hk hnlt945
     hprimeCounting_lower
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_second_residual](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_second_residual := @_root_.erdos_choose_prime_factor_gt_second_residual_path
+
 
 /--
 [erdos_choose_prime_factor_gt_of_bertrand_overshoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_of_bertrand_overshoot (n k t : ℕ)
+private lemma erdos_choose_prime_factor_gt_of_bertrand_overshoot_path (n k t : ℕ)
   (hn : 7 ≤ n) (hk : n + 3 ≤ k) (ht : t.Prime)
   (ht_ge : t ≥ k) (ht_not_range : ¬ t ≤ k + n - 1)
   (ht_le : t ≤ 2 * (n + 2)) :
@@ -340,21 +377,24 @@ private lemma erdos_choose_prime_factor_gt_of_bertrand_overshoot (n k t : ℕ)
   simpa [gt_iff_lt, show n + 3 + n - 1 = 2 * n + 2 by omega] using
     exists_prime_dvd_choose_two_mul_add_two_small hn (by omega : n < 512)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[erdos_choose_prime_factor_gt_of_bertrand_overshoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_of_bertrand_overshoot := @_root_.erdos_choose_prime_factor_gt_of_bertrand_overshoot_path
+
 
 /--
 [erdos_choose_prime_factor_gt_bertrand_steps](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-private lemma erdos_choose_prime_factor_gt_bertrand_steps (n k : ℕ)
+private lemma erdos_choose_prime_factor_gt_bertrand_steps_path (n k : ℕ)
   (hn : 7 ≤ n) (hk : n + 3 ≤ k) :
   ∃ p : ℕ, p.Prime ∧ n < p ∧ p ∣ Nat.choose (k + n - 1) n := by
   obtain ⟨r, hr, hr_gt, hr_le⟩ :=
     Nat.exists_prime_lt_and_le_two_mul (n + 1) (Nat.succ_ne_zero n)
   by_cases hr_gek : r ≥ k
-  · exact exists_prime_dvd_choose_of_block_interval hr (by omega) hr_gek (by omega)
+  · exact exists_prime_dvd_choose_of_block_interval_path hr (by omega) hr_gek (by omega)
   by_cases hr_easy : r = n + 2 ∧ ¬ r ∣ k - 1 ∧ ¬ r ∣ k - 2
   · obtain ⟨hr_n2, hr_not_one, hr_not_two⟩ := hr_easy
     obtain ⟨i, hi, hr_dvd⟩ :=
@@ -365,43 +405,46 @@ private lemma erdos_choose_prime_factor_gt_bertrand_steps (n k : ℕ)
     Nat.exists_prime_lt_and_le_two_mul (n + 2) (Nat.succ_ne_zero (n + 1))
   by_cases ht_gek : t ≥ k
   · by_cases ht_range : t ≤ k + n - 1
-    · exact exists_prime_dvd_choose_of_block_interval ht (by omega) ht_gek ht_range
-    exact erdos_choose_prime_factor_gt_of_bertrand_overshoot
+    · exact exists_prime_dvd_choose_of_block_interval_path ht (by omega) ht_gek ht_range
+    exact erdos_choose_prime_factor_gt_of_bertrand_overshoot_path
       n k t hn hk ht ht_gek ht_range ht_le
   obtain ⟨B, hB, hB_gt, hB_le⟩ :=
     Nat.exists_prime_lt_and_le_two_mul (k - 1) (by omega)
   by_cases hB_range : B ≤ k + n - 1
-  · exact exists_prime_dvd_choose_of_block_interval hB (by omega) (by omega) hB_range
-  exact erdos_choose_prime_factor_gt_bound_dispatch_core n k hn hk
-    (erdos_choose_prime_factor_gt_second_residual n k hn hk)
+  · exact exists_prime_dvd_choose_of_block_interval_path hB (by omega) (by omega) hB_range
+  exact erdos_choose_prime_factor_gt_bound_dispatch_core_path n k hn hk
+    (erdos_choose_prime_factor_gt_second_residual_path n k hn hk)
 
-end Nat.SylvesterSchur.Internal
-
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [erdos_choose_prime_factor_gt_hard](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 `Nat.choose (k + n - 1) n` has a prime factor greater than `n`.
 This packages the small-length cases, Bertrand steps, and residual estimates needed after
 the direct absorption cases have been eliminated. -/
+
+
+/--
+[erdos_choose_prime_factor_gt_bertrand_steps](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_bertrand_steps := @_root_.erdos_choose_prime_factor_gt_bertrand_steps_path
 @[path]
-private lemma erdos_choose_prime_factor_gt_hard
+private lemma erdos_choose_prime_factor_gt_hard_path
   (n : ℕ) (hn : 2 ≤ n) (k : ℕ) (hk : n + 3 ≤ k) :
   ∃ p : ℕ, p.Prime ∧ n < p ∧ p ∣ Nat.choose (k + n - 1) n := by
   by_cases hn6 : n ≤ 6
-  · exact erdos_choose_prime_factor_gt_small_length n hn hn6 k hk
+  · exact erdos_choose_prime_factor_gt_small_length_path n hn hn6 k hk
   have hn7 : 7 ≤ n := by omega
-  exact erdos_choose_prime_factor_gt_bertrand_steps n k hn7 hk
+  exact erdos_choose_prime_factor_gt_bertrand_steps_path n k hn7 hk
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+public abbrev Nat.SylvesterSchur.Internal.erdos_choose_prime_factor_gt_hard := @_root_.erdos_choose_prime_factor_gt_hard_path
+
 
 /--
 [erdos_choose_prime_factor_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosKey.lean)
 -/
 @[path]
-lemma erdos_choose_prime_factor_gt
+private lemma erdos_choose_prime_factor_gt_path
   (n : ℕ)
 -- given
   (hn : 1 ≤ n)
@@ -412,18 +455,16 @@ lemma erdos_choose_prime_factor_gt
 -- proof
   by_cases hn1 : n = 1
   · subst hn1
-    exact erdos_choose_prime_factor_gt_length_one k hk
+    exact erdos_choose_prime_factor_gt_length_one_path k hk
   have hn2 : 2 ≤ n := by omega
   by_cases hkn1 : k = n + 1
   · subst hkn1
-    exact erdos_choose_prime_factor_gt_base_start n hn
+    exact erdos_choose_prime_factor_gt_base_start_path n hn
   by_cases hkn2 : k = n + 2
   · subst hkn2
-    exact erdos_choose_prime_factor_gt_second_start n hn2
-  exact erdos_choose_prime_factor_gt_hard n hn2 k (by omega)
-
-end Nat.SylvesterSchur.Internal
+    exact erdos_choose_prime_factor_gt_second_start_path n hn2
+  exact erdos_choose_prime_factor_gt_hard_path n hn2 k (by omega)
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

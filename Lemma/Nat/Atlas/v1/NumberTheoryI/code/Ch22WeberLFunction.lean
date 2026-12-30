@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.NumberTheoryI.code.Ch22WeberLFunction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.NumberTheoryI.code.Ch22WeberLFunction
 open RayClassField
 open scoped NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RayClassField
 
 /--
 [RayClassChar.norm_evalIdealC_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
 -/
 @[path]
-lemma RayClassChar.norm_evalIdealC_le_one
+private lemma main
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -32,15 +33,18 @@ lemma RayClassChar.norm_evalIdealC_le_one
   have hcard : Fintype.card (RayClassGroup K 𝔪) ≠ 0 := Fintype.card_ne_zero
   linarith [Complex.norm_eq_one_of_pow_eq_one hpow_c hcard]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[RayClassChar.norm_evalIdealC_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
+-/
+public abbrev RayClassField.RayClassChar.norm_evalIdealC_le_one := @_root_.main
+
 
 /--
 [RayClassChar.norm_evalPrime_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
 -/
 @[path]
-lemma RayClassChar.norm_evalPrime_le_one
+private lemma norm_evalPrime_le_one_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -55,15 +59,18 @@ lemma RayClassChar.norm_evalPrime_le_one
   · exact χ.norm_evalIdealC_le_one (primeToFracIdealsCoprime K 𝔪 𝔭 h)
   · simp
 
-end RayClassField
 
-namespace RayClassField
+/--
+[RayClassChar.norm_evalPrime_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
+-/
+public abbrev RayClassField.RayClassChar.norm_evalPrime_le_one := @_root_.norm_evalPrime_le_one_path
+
 
 /--
 [card_primes_le_card_ideals](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
 -/
 @[path]
-lemma card_primes_le_card_ideals
+private lemma card_primes_le_card_ideals_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -77,15 +84,18 @@ lemma card_primes_le_card_ideals
       simp only [Subtype.mk.injEq] at h
       exact Subtype.ext (IsDedekindDomain.HeightOneSpectrum.ext h))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[card_primes_le_card_ideals](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
+-/
+public abbrev RayClassField.card_primes_le_card_ideals := @_root_.card_primes_le_card_ideals_path
+
 
 /--
 [ideal_count_rpow_summable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
 -/
 @[path]
-lemma ideal_count_rpow_summable
+private lemma ideal_count_rpow_summable_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -120,15 +130,18 @@ lemma ideal_count_rpow_summable
     · rw [Complex.norm_natCast, Complex.ofReal_re, div_eq_mul_inv,
       ← Real.rpow_neg (Nat.cast_nonneg n)])
 
-end RayClassField
 
-namespace RayClassField
+/--
+[ideal_count_rpow_summable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
+-/
+public abbrev RayClassField.ideal_count_rpow_summable := @_root_.ideal_count_rpow_summable_path
+
 
 /--
 [summable_primeIdeal_absNorm_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
 -/
 @[path]
-lemma summable_primeIdeal_absNorm_rpow
+private lemma summable_primeIdeal_absNorm_rpow_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -150,18 +163,21 @@ lemma summable_primeIdeal_absNorm_rpow
     simp_rw [tsum_const, nsmul_eq_mul]
     exact Summable.of_nonneg_of_le (fun n => by positivity)
       (fun n => mul_le_mul_of_nonneg_right
-        (by exact_mod_cast card_primes_le_card_ideals K n) (by positivity))
-      (ideal_count_rpow_summable K σ hσ)⟩
+        (by exact_mod_cast card_primes_le_card_ideals_path K n) (by positivity))
+      (ideal_count_rpow_summable_path K σ hσ)⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[summable_primeIdeal_absNorm_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
+-/
+public abbrev RayClassField.summable_primeIdeal_absNorm_rpow := @_root_.summable_primeIdeal_absNorm_rpow_path
+
 
 /--
 [norm_inv_one_sub_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22WeberLFunction.lean)
 -/
 @[path]
-private lemma norm_inv_one_sub_sub_one {a : ℂ} (ha : ‖a‖ ≤ 1 / 2) :
+private lemma norm_inv_one_sub_sub_one_path {a : ℂ} (ha : ‖a‖ ≤ 1 / 2) :
   ‖(1 - a)⁻¹ - 1‖ ≤ 2 * ‖a‖ := by
   by_cases ha0 : a = 0; · simp [ha0]
   have ha1 : ‖a‖ < 1 := by linarith
@@ -180,7 +196,6 @@ private lemma norm_inv_one_sub_sub_one {a : ℂ} (ha : ‖a‖ ≤ 1 / 2) :
         (inv_anti₀ (by linarith : (0 : ℝ) < 1 / 2) (by linarith)) (norm_nonneg a)
     _ = 2 * ‖a‖ := by ring
 
-end RayClassField
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

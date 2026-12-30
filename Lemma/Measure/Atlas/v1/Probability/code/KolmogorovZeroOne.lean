@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.Probability.code.TailSigmaAlgebra
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.Probability.code.TailSigmaAlgebra
 open MeasureTheory MeasurableSpace ProbabilityTheory Filter
 open scoped ENNReal MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [tailMeasurableSpace_eq_limsup_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovZeroOne.lean)
 -/
 @[path]
-lemma tailMeasurableSpace_eq_limsup_atTop
+private lemma main
   {𝓐 : ℕ → MeasurableSpace Ω} :
 -- imply
   tailMeasurableSpace 𝓐 = limsup 𝓐 atTop := by
@@ -17,11 +20,17 @@ lemma tailMeasurableSpace_eq_limsup_atTop
   simp only [tailMeasurableSpace, tailMeasurableSpaceFrom]
   rw [limsup_eq_iInf_iSup_of_nat]
 
+
+/--
+[tailMeasurableSpace_eq_limsup_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovZeroOne.lean)
+-/
+public abbrev tailMeasurableSpace_eq_limsup_atTop := @_root_.main
+
 /--
 [kolmogorov_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovZeroOne.lean)
 -/
 @[path]
-lemma kolmogorov_zero_one
+private lemma kolmogorov_zero_one_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   {𝓐 : ℕ → MeasurableSpace Ω}
@@ -33,14 +42,20 @@ lemma kolmogorov_zero_one
 -- imply
   μ A = 0 ∨ μ A = 1 := by
 -- proof
-  rw [tailMeasurableSpace_eq_limsup_atTop] at hA
+  rw [main] at hA
   exact measure_zero_or_one_of_measurableSet_limsup_atTop h_le h_indep hA
+
+
+/--
+[kolmogorov_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovZeroOne.lean)
+-/
+public abbrev kolmogorov_zero_one := @_root_.kolmogorov_zero_one_path
 
 /--
 [kolmogorov_zero_one_fun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovZeroOne.lean)
 -/
 @[path]
-lemma kolmogorov_zero_one_fun
+private lemma kolmogorov_zero_one_fun_path
   [mβ : MeasurableSpace β]
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -54,13 +69,19 @@ lemma kolmogorov_zero_one_fun
   μ A = 0 ∨ μ A = 1 := by
 -- proof
   have hA' : MeasurableSet[tailMeasurableSpace (fun n => MeasurableSpace.comap (X n) mβ)] A := hA
-  exact kolmogorov_zero_one (𝓐 := fun n => MeasurableSpace.comap (X n) mβ) h_le h_indep hA'
+  exact kolmogorov_zero_one_path (𝓐 := fun n => MeasurableSpace.comap (X n) mβ) h_le h_indep hA'
+
+
+/--
+[kolmogorov_zero_one_fun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovZeroOne.lean)
+-/
+public abbrev kolmogorov_zero_one_fun := @_root_.kolmogorov_zero_one_fun_path
 
 /--
 [kolmogorov_zero_one_of_iIndepFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovZeroOne.lean)
 -/
 @[path]
-lemma kolmogorov_zero_one_of_iIndepFun
+private lemma kolmogorov_zero_one_of_iIndepFun_path
   [mβ : MeasurableSpace β]
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -73,7 +94,8 @@ lemma kolmogorov_zero_one_of_iIndepFun
 -- imply
   μ A = 0 ∨ μ A = 1 :=
 -- proof
-  kolmogorov_zero_one_fun h_le h_indep.iIndep hA
+  kolmogorov_zero_one_fun_path h_le h_indep.iIndep hA
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Real_Analysis
 
 /--
 [cauchy_seq_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Cauchy.lean)
 -/
 @[path]
-lemma cauchy_seq_iff
+private lemma main
   {x : ℕ → ℝ} :
 -- imply
   CauchySeq x ↔ ∀ ε > 0, ∃ M : ℕ, ∀ n k, n ≥ M → k ≥ M → |x n - x k| < ε := by
@@ -22,15 +23,19 @@ lemma cauchy_seq_iff
     obtain ⟨M, hM⟩ := h ε hε
     exact ⟨M, fun m hm n hn => by rw [Real.dist_eq]; exact hM m n hm hn⟩
 
-end Real_Analysis
 
-namespace Real_Analysis
+/--
+[cauchy_seq_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Cauchy.lean)
+-/
+public abbrev Real_Analysis.cauchy_seq_iff := @_root_.main
+
+
 
 /--
 [cauchy_iff_convergent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Cauchy.lean)
 -/
 @[path]
-lemma cauchy_iff_convergent
+private lemma cauchy_iff_convergent_path
   {x : ℕ → ℝ} :
 -- imply
   CauchySeq x ↔ ∃ L : ℝ, Filter.Tendsto x Filter.atTop (nhds L) := by
@@ -40,7 +45,6 @@ lemma cauchy_iff_convergent
   · rintro ⟨L, hL⟩
     exact hL.cauchySeq
 
-end Real_Analysis
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

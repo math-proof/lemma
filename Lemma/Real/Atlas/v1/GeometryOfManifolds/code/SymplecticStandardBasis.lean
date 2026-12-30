@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.GeometryOfManifolds.code.SymplecticStandardBasis
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.SymplecticStandardBasis
 open Module FiniteDimensional SymplecticLinearAlgebra
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [exists_symplectic_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticStandardBasis.lean)
 -/
 @[path]
-private lemma exists_symplectic_pair_eq
+private lemma main
   [AddCommGroup V]
   [Module ℝ V]
   [FiniteDimensional ℝ V]
@@ -21,11 +24,17 @@ private lemma exists_symplectic_pair_eq
 -- proof
   apply SymplecticLinearAlgebra.exists_symplectic_pair hΩ hne
 
+
+/--
+[exists_symplectic_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticStandardBasis.lean)
+-/
+public abbrev exists_symplectic_pair_eq := @_root_.main
+
 /--
 [restrict_symplecticOrtho_symplectic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticStandardBasis.lean)
 -/
 @[path]
-private lemma restrict_symplecticOrtho_symplectic_eq
+private lemma restrict_symplecticOrtho_symplectic_eq_path
   [AddCommGroup V]
   [Module ℝ V]
   [FiniteDimensional ℝ V]
@@ -39,11 +48,17 @@ private lemma restrict_symplecticOrtho_symplectic_eq
 -- proof
   apply SymplecticLinearAlgebra.restrict_symplecticOrtho_symplectic hΩ hCompl
 
+
+/--
+[restrict_symplecticOrtho_symplectic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticStandardBasis.lean)
+-/
+public abbrev restrict_symplecticOrtho_symplectic_eq := @_root_.restrict_symplecticOrtho_symplectic_eq_path
+
 /--
 [ortho_of_mem_symplecticOrtho](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticStandardBasis.lean)
 -/
 @[path]
-private lemma ortho_of_mem_symplecticOrtho_eq
+private lemma ortho_of_mem_symplecticOrtho_eq_path
   [AddCommGroup V]
   [Module ℝ V]
   [FiniteDimensional ℝ V]
@@ -60,11 +75,17 @@ private lemma ortho_of_mem_symplecticOrtho_eq
 -- proof
   apply SymplecticLinearAlgebra.ortho_of_mem_symplecticOrtho hΩ hu hp
 
+
+/--
+[ortho_of_mem_symplecticOrtho](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticStandardBasis.lean)
+-/
+public abbrev ortho_of_mem_symplecticOrtho_eq := @_root_.ortho_of_mem_symplecticOrtho_eq_path
+
 /--
 [symplectic_standard_basis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticStandardBasis.lean)
 -/
 @[path]
-private lemma symplectic_standard_basis_eq
+private lemma symplectic_standard_basis_eq_path
   [AddCommGroup V]
   [Module ℝ V]
   [FiniteDimensional ℝ V]
@@ -78,3 +99,4 @@ private lemma symplectic_standard_basis_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

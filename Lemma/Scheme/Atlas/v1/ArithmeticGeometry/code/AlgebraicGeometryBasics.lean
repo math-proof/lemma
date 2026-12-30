@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.ArithmeticGeometry.code.AlgebraicGeometryBasics
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.ArithmeticGeometry.code.AlgebraicGeometryBasics
 open Cardinal Order
 open Order
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [transcendence_basis_lift_cardinalMk_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AlgebraicGeometryBasics.lean)
 -/
 @[path]
-lemma transcendence_basis_lift_cardinalMk_eq
+private lemma main
   [Field k]
   [Field L]
   [Algebra k L]
@@ -27,3 +30,4 @@ lemma transcendence_basis_lift_cardinalMk_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

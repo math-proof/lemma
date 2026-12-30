@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM17.Schrodinger
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM17.Schrodinger
 open MeasureTheory Complex FourierTransform SchrodingerEquation
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SchrodingerEquation
 
 /--
 [schrodingerKernel_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma schrodingerKernel_norm
+private lemma main
   {n : ℕ}
   {t : ℝ}
   {x : Rn n}
@@ -33,15 +34,18 @@ lemma schrodingerKernel_norm
     rw [Real.norm_of_nonneg (le_of_lt ht)]
   rw [hnorm]
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[schrodingerKernel_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.schrodingerKernel_norm := @_root_.main
+
 
 /--
 [schrodingerKernel1D_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma schrodingerKernel1D_norm
+private lemma schrodingerKernel1D_norm_path
   {t : ℝ}
   {x : ℝ}
 -- given
@@ -68,15 +72,18 @@ lemma schrodingerKernel1D_norm
   rw [← Real.sqrt_eq_rpow]
   rw [one_div]
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[schrodingerKernel1D_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.schrodingerKernel1D_norm := @_root_.schrodingerKernel1D_norm_path
+
 
 /--
 [schrodingerKernel1D_time_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma schrodingerKernel1D_time_deriv
+private lemma schrodingerKernel1D_time_deriv_path
   {t x : ℝ}
 -- given
   (ht : t > 0) :
@@ -135,15 +142,18 @@ lemma schrodingerKernel1D_time_deriv
   push_cast
   ring_nf
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[schrodingerKernel1D_time_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.schrodingerKernel1D_time_deriv := @_root_.schrodingerKernel1D_time_deriv_path
+
 
 /--
 [schrodingerKernel1D_laplacian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma schrodingerKernel1D_laplacian
+private lemma schrodingerKernel1D_laplacian_path
   {t x : ℝ}
 -- given
   (ht : t > 0) :
@@ -187,31 +197,37 @@ lemma schrodingerKernel1D_laplacian
   field_simp
   ring
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[schrodingerKernel1D_laplacian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.schrodingerKernel1D_laplacian := @_root_.schrodingerKernel1D_laplacian_path
+
 
 /--
 [lemma_2_0_2_K_solves_schrodinger](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma lemma_2_0_2_K_solves_schrodinger :
+private lemma lemma_2_0_2_K_solves_schrodinger_path :
 -- imply
   IsFreeSchrodingerSolution (fun t x => schrodingerKernel1D t x) := by
 -- proof
   intro t ht x
-  rw [schrodingerKernel1D_time_deriv t x ht, schrodingerKernel1D_laplacian t x ht]
+  rw [schrodingerKernel1D_time_deriv_path t x ht, schrodingerKernel1D_laplacian_path t x ht]
   ring
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[lemma_2_0_2_K_solves_schrodinger](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.lemma_2_0_2_K_solves_schrodinger := @_root_.lemma_2_0_2_K_solves_schrodinger_path
+
 
 /--
 [schrodingerKernel_time_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma schrodingerKernel_time_deriv
+private lemma schrodingerKernel_time_deriv_path
   {n : ℕ}
   {t : ℝ}
   {x : Rn n}
@@ -276,15 +292,18 @@ lemma schrodingerKernel_time_deriv
   push_cast
   ring_nf
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[schrodingerKernel_time_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.schrodingerKernel_time_deriv := @_root_.schrodingerKernel_time_deriv_path
+
 
 /--
 [theorem_2_1_dispersive_estimate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma theorem_2_1_dispersive_estimate
+private lemma theorem_2_1_dispersive_estimate_path
   {φ : ℝ → ℂ}
   {t : ℝ}
   {x : ℝ}
@@ -301,19 +320,22 @@ lemma theorem_2_1_dispersive_estimate
       congr 1; ext y; exact norm_mul _ _
     _ = ∫ y : ℝ, (1 / √(2 * Real.pi * t)) * ‖φ y‖ := by
       congr 1; ext y
-      rw [schrodingerKernel1D_norm t (x - y) ht]
+      rw [schrodingerKernel1D_norm_path t (x - y) ht]
     _ = (1 / √(2 * Real.pi * t)) * ∫ y : ℝ, ‖φ y‖ :=
       integral_const_mul _ _
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[theorem_2_1_dispersive_estimate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.theorem_2_1_dispersive_estimate := @_root_.theorem_2_1_dispersive_estimate_path
+
 
 /--
 [theorem_2_1_dispersive_estimate_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma theorem_2_1_dispersive_estimate_nD
+private lemma theorem_2_1_dispersive_estimate_nD_path
   {n : ℕ}
   {φ : Rn n → ℂ}
   {t : ℝ}
@@ -331,19 +353,22 @@ lemma theorem_2_1_dispersive_estimate_nD
       congr 1; ext y; exact norm_mul _ _
     _ = ∫ y : Rn n, (2 * Real.pi * t) ^ (-(↑n : ℝ) / 2) * ‖φ y‖ := by
       congr 1; ext y
-      rw [schrodingerKernel_norm t (x - y) ht]
+      rw [main t (x - y) ht]
     _ = (2 * Real.pi * t) ^ (-(↑n : ℝ) / 2) * ∫ y : Rn n, ‖φ y‖ :=
       integral_const_mul _ _
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[theorem_2_1_dispersive_estimate_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.theorem_2_1_dispersive_estimate_nD := @_root_.theorem_2_1_dispersive_estimate_nD_path
+
 
 /--
 [fourier_solution_norm_sq_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma fourier_solution_norm_sq_eq
+private lemma fourier_solution_norm_sq_eq_path
   {φ : ℝ → ℂ}
   {t ξ : ℝ} :
 -- imply
@@ -353,15 +378,18 @@ lemma fourier_solution_norm_sq_eq
   rw [norm_mul]
   simp only [fundamentalSolutionFT, norm_exp_ofReal_mul_I, one_mul]
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[fourier_solution_norm_sq_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.fourier_solution_norm_sq_eq := @_root_.fourier_solution_norm_sq_eq_path
+
 
 /--
 [fourierTransform_eq_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma fourierTransform_eq_fourier
+private lemma fourierTransform_eq_fourier_path
   {f : ℝ → ℂ}
   {ξ : ℝ} :
 -- imply
@@ -370,15 +398,18 @@ lemma fourierTransform_eq_fourier
   CM16.fourierTransform_eq_mathlib_fourier f ξ
 set_option maxHeartbeats 400000
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[fourierTransform_eq_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.fourierTransform_eq_fourier := @_root_.fourierTransform_eq_fourier_path
+
 
 /--
 [plancherel_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma plancherel_theorem
+private lemma plancherel_theorem_path
   {f : ℝ → ℂ}
 -- given
   (hf_smooth : ContDiff ℝ ⊤ f)
@@ -394,20 +425,23 @@ lemma plancherel_theorem
     congr 1; ext ξ
     show ‖𝓕 (⇑sf) ξ‖ ^ 2 = ‖CM16.fourierTransform f ξ‖ ^ 2
     rw [show (⇑sf : ℝ → ℂ) = f from funext h_eq_f,
-      show 𝓕 f ξ = CM16.fourierTransform f ξ from (fourierTransform_eq_fourier f ξ).symm]
+      show 𝓕 f ξ = CM16.fourierTransform f ξ from (fourierTransform_eq_fourier_path f ξ).symm]
   have hrhs : ∫ x : ℝ, ‖sf x‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
     apply integral_congr_ae; filter_upwards with x; rw [h_eq_f x]
   linarith
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[plancherel_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.plancherel_theorem := @_root_.plancherel_theorem_path
+
 
 /--
 [fourier_solution_norm_sq_eq_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma fourier_solution_norm_sq_eq_nD
+private lemma fourier_solution_norm_sq_eq_nD_path
   {n : ℕ}
   {φ : Rn n → ℂ}
   {t : ℝ}
@@ -419,15 +453,18 @@ lemma fourier_solution_norm_sq_eq_nD
   rw [norm_mul]
   simp only [fundamentalSolutionFT_nD, norm_exp_ofReal_mul_I, one_mul]
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[fourier_solution_norm_sq_eq_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.fourier_solution_norm_sq_eq_nD := @_root_.fourier_solution_norm_sq_eq_nD_path
+
 
 /--
 [fourierTransformRn_eq_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma fourierTransformRn_eq_fourier
+private lemma fourierTransformRn_eq_fourier_path
   {n : ℕ}
   {f : Rn n → ℂ}
   {ξ : Rn n} :
@@ -440,15 +477,18 @@ lemma fourierTransformRn_eq_fourier
   congr 1; rw [real_inner_comm ξ x]
 set_option maxHeartbeats 400000
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[fourierTransformRn_eq_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.fourierTransformRn_eq_fourier := @_root_.fourierTransformRn_eq_fourier_path
+
 
 /--
 [plancherel_compact_support_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma plancherel_compact_support_nD
+private lemma plancherel_compact_support_nD_path
   {n : ℕ}
   {f : Rn n → ℂ}
 -- given
@@ -465,20 +505,23 @@ lemma plancherel_compact_support_nD
     congr 1; ext ξ
     show ‖𝓕 (⇑sf) ξ‖ ^ 2 = ‖fourierTransformRn f ξ‖ ^ 2
     rw [show (⇑sf : Rn n → ℂ) = f from funext h_eq_f,
-      show 𝓕 f ξ = fourierTransformRn f ξ from (fourierTransformRn_eq_fourier f ξ).symm]
+      show 𝓕 f ξ = fourierTransformRn f ξ from (fourierTransformRn_eq_fourier_path f ξ).symm]
   have hrhs : ∫ x : Rn n, ‖sf x‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
     apply integral_congr_ae; filter_upwards with x; rw [h_eq_f x]
   linarith
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[plancherel_compact_support_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.plancherel_compact_support_nD := @_root_.plancherel_compact_support_nD_path
+
 
 /--
 [FT_kernel_translation_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma FT_kernel_translation_nD
+private lemma FT_kernel_translation_nD_path
   {n : ℕ}
   {t : ℝ}
   {ξ y : Rn n}
@@ -524,15 +567,18 @@ lemma FT_kernel_translation_nD
   rw [integral_smul, smul_eq_mul]
   rfl
 
-end SchrodingerEquation
 
-namespace SchrodingerEquation
+/--
+[FT_kernel_translation_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
+-/
+public abbrev SchrodingerEquation.FT_kernel_translation_nD := @_root_.FT_kernel_translation_nD_path
+
 
 /--
 [norm_sq_eq_sum_sq_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Schrodinger.lean)
 -/
 @[path]
-lemma norm_sq_eq_sum_sq_real
+private lemma norm_sq_eq_sum_sq_real_path
   {n : ℕ}
   {ξ : Rn n} :
 -- imply
@@ -545,7 +591,6 @@ lemma norm_sq_eq_sum_sq_real
 -- $\frac{1}{(2\pi i t)^{1/2}} e^{i u^2 / (2t)}$ at frequency $\xi$ equals
 -- $e^{-2\pi^2 i t \xi^2}$.
 
-end SchrodingerEquation
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

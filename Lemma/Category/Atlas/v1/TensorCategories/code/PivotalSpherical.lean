@@ -1,23 +1,24 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
-import Mathlib.CategoryTheory.Preadditive.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
-import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
-import Structure.TensorCategories.Proposition_1_37_3.All_Eq_AddLeftQuantumTraceS.All_Eq_AddRightQuantumTraceS
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Preadditive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Structure.TensorCategories.Proposition_1_37_3.All_Eq_AddLeftQuantumTraceS.All_Eq_AddRightQuantumTraceS
 open CategoryTheory MonoidalCategory Category Limits TensorCategories
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TensorCategories
 
 /--
 [leftTrace_eq_rightTrace_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
 -/
 @[path]
-lemma leftTrace_eq_rightTrace_dual
+private lemma main
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -34,15 +35,19 @@ lemma leftTrace_eq_rightTrace_dual
     _ = (η_ ((Vᘁ)ᘁ) (((Vᘁ)ᘁ)ᘁ) ≫ ((Vᘁ)ᘁ) ◁ (aᘁ)) ≫ ε_ Vᘁ (Vᘁ)ᘁ := by rw [h]
     _ = η_ ((Vᘁ)ᘁ) (((Vᘁ)ᘁ)ᘁ) ≫ ((Vᘁ)ᘁ) ◁ (aᘁ) ≫ ε_ Vᘁ (Vᘁ)ᘁ := by rw [assoc]
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[leftTrace_eq_rightTrace_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
+-/
+public abbrev TensorCategories.leftTrace_eq_rightTrace_dual := @_root_.main
+
+
 
 /--
 [leftTrace_comp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
 -/
 @[path]
-lemma leftTrace_comp_eq
+private lemma leftTrace_comp_eq_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -72,15 +77,19 @@ lemma leftTrace_comp_eq
     _ = η_ V Vᘁ ≫ a ▷ Vᘁ ≫ ((cᘁ)ᘁ ▷ Vᘁ ≫ ε_ Vᘁ (Vᘁ)ᘁ) := by rw [step3]
     _ = η_ V Vᘁ ≫ a ▷ Vᘁ ≫ (cᘁ)ᘁ ▷ Vᘁ ≫ ε_ Vᘁ (Vᘁ)ᘁ := by rfl
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[leftTrace_comp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
+-/
+public abbrev TensorCategories.leftTrace_comp_eq := @_root_.leftTrace_comp_eq_path
+
+
 
 /--
 [rightTrace_comp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
 -/
 @[path]
-lemma rightTrace_comp_eq
+private lemma rightTrace_comp_eq_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -115,15 +124,19 @@ lemma rightTrace_comp_eq
       ((leftAdjointMate c) ▷ (ᘁ(ᘁV) : C) ≫ ε_ (ᘁ(ᘁV)) (ᘁV)) from by simp only [assoc]]
   rw [step3]
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[rightTrace_comp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
+-/
+public abbrev TensorCategories.rightTrace_comp_eq := @_root_.rightTrace_comp_eq_path
+
+
 
 /--
 [pivotalTrace_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
 -/
 @[path]
-lemma pivotalTrace_id
+private lemma pivotalTrace_id_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -136,15 +149,19 @@ lemma pivotalTrace_id
   unfold pivotalTrace pivotalDimension
   simp
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[pivotalTrace_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
+-/
+public abbrev TensorCategories.pivotalTrace_id := @_root_.pivotalTrace_id_path
+
+
 
 /--
 [pivotalDimension_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PivotalSpherical.lean)
 -/
 @[path]
-lemma pivotalDimension_unit
+private lemma pivotalDimension_unit_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -155,7 +172,6 @@ lemma pivotalDimension_unit
 -- proof
   PivotalCategory.dimUnit (C := C)
 
-end TensorCategories
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.Portmanteau
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.Portmanteau
 open MeasureTheory Filter ProbabilityTheory Set Function
 open scoped Topology BoundedContinuousFunction ENNReal NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProbabilityTheory
 
 /--
 [cdf_continuousAt_singleton_null](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
 -/
 @[path]
-lemma cdf_continuousAt_singleton_null
+private lemma main
   {μ : Measure ℝ}
   [IsProbabilityMeasure μ]
   {x : ℝ}
@@ -26,15 +27,19 @@ lemma cdf_continuousAt_singleton_null
     rwa [StieltjesFunction.rightLim_eq] at this
   linarith
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[cdf_continuousAt_singleton_null](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
+-/
+public abbrev ProbabilityTheory.cdf_continuousAt_singleton_null := @_root_.main
+
+
 
 /--
 [cdf_continuousAt_frontier_Iic_null](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
 -/
 @[path]
-lemma cdf_continuousAt_frontier_Iic_null
+private lemma cdf_continuousAt_frontier_Iic_null_path
   {μ : Measure ℝ}
   [IsProbabilityMeasure μ]
   {x : ℝ}
@@ -44,17 +49,21 @@ lemma cdf_continuousAt_frontier_Iic_null
   μ (frontier (Iic x)) = 0 := by
 -- proof
   rw [frontier_Iic]
-  exact cdf_continuousAt_singleton_null hx
+  exact main hx
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[cdf_continuousAt_frontier_Iic_null](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
+-/
+public abbrev ProbabilityTheory.cdf_continuousAt_frontier_Iic_null := @_root_.cdf_continuousAt_frontier_Iic_null_path
+
+
 
 /--
 [probMeasure_Ioc_eq_toNNReal_cdf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
 -/
 @[path]
-lemma probMeasure_Ioc_eq_toNNReal_cdf
+private lemma probMeasure_Ioc_eq_toNNReal_cdf_path
   {ν : ProbabilityMeasure ℝ}
   {a b : ℝ} :
 -- imply
@@ -65,15 +74,19 @@ lemma probMeasure_Ioc_eq_toNNReal_cdf
   rw [StieltjesFunction.measure_Ioc]
   exact NNReal.eq rfl
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[probMeasure_Ioc_eq_toNNReal_cdf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
+-/
+public abbrev ProbabilityTheory.probMeasure_Ioc_eq_toNNReal_cdf := @_root_.probMeasure_Ioc_eq_toNNReal_cdf_path
+
+
 
 /--
 [dense_cdf_continuityPoints](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
 -/
 @[path]
-lemma dense_cdf_continuityPoints
+private lemma dense_cdf_continuityPoints_path
   {μ : Measure ℝ}
   [IsProbabilityMeasure μ] :
 -- imply
@@ -85,15 +98,19 @@ lemma dense_cdf_continuityPoints
   rw [compl_setOf] at hd
   exact hd.mono fun x hx => not_not.mp hx
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[dense_cdf_continuityPoints](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
+-/
+public abbrev ProbabilityTheory.dense_cdf_continuityPoints := @_root_.dense_cdf_continuityPoints_path
+
+
 
 /--
 [weakConvergence_iff_bounded_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/Portmanteau.lean)
 -/
 @[path]
-lemma weakConvergence_iff_bounded_continuous
+private lemma weakConvergence_iff_bounded_continuous_path
   {μs : ℕ → ProbabilityMeasure ℝ}
   {μ : ProbabilityMeasure ℝ} :
 -- imply
@@ -101,7 +118,6 @@ lemma weakConvergence_iff_bounded_continuous
 -- proof
   ProbabilityMeasure.tendsto_iff_forall_integral_tendsto
 
-end ProbabilityTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

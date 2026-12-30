@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.BAryBinomialCoefficient
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.BAryBinomialCoefficient
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [bAryBinomialCoefficient_eq_prod_getD](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/BAryBinomialCoefficient.lean)
 -/
 @[path]
-lemma bAryBinomialCoefficient_eq_prod_getD
+private lemma main
   {b n k L : ℕ}
 -- given
   (hb : 2 ≤ b)
@@ -25,8 +26,6 @@ lemma bAryBinomialCoefficient_eq_prod_getD
   rw [Finset.mem_range, not_lt, max_le_iff] at hi
   rw [List.getD_eq_default _ _ hi.1, List.getD_eq_default _ _ hi.2, Nat.choose_self]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

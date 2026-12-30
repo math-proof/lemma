@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.CoxeterGroup.ExchangeConditionGenuine
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.Buildings.code.CoxeterGroup.ExchangeConditionGenuine
 open Finset BigOperators CoxeterExchangeGenuine
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace CoxeterExchangeGenuine
 
 /--
 [exchange_from_bridge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
 -/
 @[path]
-private lemma exchange_from_bridge
+private lemma main
   [DecidableEq B]
   [Fintype B]
   [Group W]
@@ -26,13 +25,18 @@ private lemma exchange_from_bridge
   exact bridge.sign_change_exchange word s hred
     (bridge.length_decrease_negative word s hred hlen)
 
-end CoxeterExchangeGenuine
+
+/--
+[exchange_from_bridge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
+-/
+public abbrev CoxeterExchangeGenuine.exchange_from_bridge := @_root_.main
+
 
 /--
 [bilinForm_neg_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
 -/
 @[path]
-private lemma bilinForm_neg_left
+private lemma bilinForm_neg_left_path
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -45,13 +49,18 @@ private lemma bilinForm_neg_left
   ring
 
 
-namespace CoxeterExchangeGenuine
+/--
+[bilinForm_neg_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
+-/
+public abbrev bilinForm_neg_left := @_root_.bilinForm_neg_left_path
+
+
 
 /--
 [e_self_coord_positive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
 -/
 @[path]
-private lemma e_self_coord_positive
+private lemma e_self_coord_positive_path
   [DecidableEq B]
   [Fintype B]
   {s : B} :
@@ -60,15 +69,19 @@ private lemma e_self_coord_positive
 -- proof
   simp [CoxeterGroup.e]
 
-end CoxeterExchangeGenuine
 
-namespace CoxeterExchangeGenuine
+/--
+[e_self_coord_positive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
+-/
+public abbrev CoxeterExchangeGenuine.e_self_coord_positive := @_root_.e_self_coord_positive_path
+
+
 
 /--
 [exists_sign_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
 -/
 @[path]
-private lemma exists_sign_change
+private lemma exists_sign_change_path
   [DecidableEq B]
   [Fintype B]
   {f : ℕ → ℝ}
@@ -90,15 +103,19 @@ private lemma exists_sign_change
       exact h m (by omega) (ih (by omega))
   linarith [this n le_rfl]
 
-end CoxeterExchangeGenuine
 
-namespace CoxeterExchangeGenuine
+/--
+[exists_sign_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
+-/
+public abbrev CoxeterExchangeGenuine.exists_sign_change := @_root_.exists_sign_change_path
+
+
 
 /--
 [exists_sign_change'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
 -/
 @[path]
-private lemma exists_sign_change'
+private lemma exists_sign_change'_path
   [DecidableEq B]
   [Fintype B]
   {f : ℕ → ℝ}
@@ -120,7 +137,6 @@ private lemma exists_sign_change'
       exact h m (by omega) (ih (by omega))
   linarith [this n le_rfl]
 
-end CoxeterExchangeGenuine
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

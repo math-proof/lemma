@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DominatedConvergence
 
 /--
 [dominated_convergence_integrable_and_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/DominatedConvergence.lean)
 -/
 @[path]
-lemma dominated_convergence_integrable_and_tendsto
+private lemma main
   {m : MeasurableSpace α}
   {μ : MeasureTheory.Measure α}
   {F : ℕ → α → ℝ}
@@ -37,7 +38,6 @@ lemma dominated_convergence_integrable_and_tendsto
     exact MeasureTheory.tendsto_integral_of_dominated_convergence g hF_meas hg_integrable
       h_bound h_lim
 
-end DominatedConvergence
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Problem_1_2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Problem_1_2
 open ProbabilityTheory hiding stdGaussian
 open MeasureTheory Real Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [problem_1_2a_mgf_chi_squared](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-private lemma problem_1_2a_mgf_chi_squared
+private lemma main
   {n : ℕ}
   {s : ℝ}
 -- given
@@ -42,11 +45,17 @@ private lemma problem_1_2a_mgf_chi_squared
   have hsqrt_1m2s_ne : √(1 - 2 * s) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr h_pos)
   field_simp
 
+
+/--
+[problem_1_2a_mgf_chi_squared](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
+-/
+public abbrev problem_1_2a_mgf_chi_squared := @_root_.main
+
 /--
 [deriv_helper_p12b](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-private lemma deriv_helper_p12b
+private lemma deriv_helper_p12b_path
   {n : ℕ}
   {x : ℝ}
 -- given
@@ -72,11 +81,17 @@ private lemma deriv_helper_p12b
   · ext s; simp only [Pi.add_apply, id_eq]
   · field_simp [h1]; ring
 
+
+/--
+[deriv_helper_p12b](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
+-/
+public abbrev deriv_helper_p12b := @_root_.deriv_helper_p12b_path
+
 /--
 [problem_1_2b_mgf_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-private lemma problem_1_2b_mgf_bound
+private lemma problem_1_2b_mgf_bound_path
   {n : ℕ}
   {s : ℝ}
 -- given
@@ -106,11 +121,11 @@ private lemma problem_1_2b_mgf_bound
       (by
         intro x hx
         rw [interior_Icc] at hx
-        exact (deriv_helper_p12b (n := n) (x := x) (by linarith [hx.2])).differentiableAt.differentiableWithinAt)
+        exact (deriv_helper_p12b_path (n := n) (x := x) (by linarith [hx.2])).differentiableAt.differentiableWithinAt)
       (by
         intro x hx
         rw [interior_Icc] at hx
-        rw [(deriv_helper_p12b (n := n) (x := x) (by linarith [hx.2])).deriv]
+        rw [(deriv_helper_p12b_path (n := n) (x := x) (by linarith [hx.2])).deriv]
         exact div_nonneg (mul_nonneg (by positivity) (sq_nonneg x)) (sq_nonneg _)))
       (left_mem_Icc.mpr hs_pos.le) (right_mem_Icc.mpr hs_pos.le) hs_pos.le
   have hsqrt : √(1 - 2 * s) = Real.exp (1/2 * Real.log (1 - 2 * s)) := by
@@ -125,11 +140,17 @@ private lemma problem_1_2b_mgf_bound
   rw [h1]
   exact Real.exp_le_exp.mpr hkey
 
+
+/--
+[problem_1_2b_mgf_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
+-/
+public abbrev problem_1_2b_mgf_bound := @_root_.problem_1_2b_mgf_bound_path
+
 /--
 [problem_1_2c_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-private lemma problem_1_2c_tail_bound
+private lemma problem_1_2c_tail_bound_path
   {n : ℕ}
   {t : ℝ}
 -- given
@@ -184,7 +205,7 @@ private lemma problem_1_2c_tail_bound
       exact integrable_exp_neg_mul_sq (by linarith)
     exact measure_ge_le_exp_mul_mgf u hs₀_pos.le hint
   have hmgf : mgf (fun x => x ^ 2 - 1) stdGaussianMeasure s₀ =
-    rexp (-s₀) / √(1 - 2 * s₀) := problem_1_2a_mgf_chi_squared (n := n) hs₀_lt
+    rexp (-s₀) / √(1 - 2 * s₀) := main (n := n) hs₀_lt
   have h_s0_times_up1 : s₀ * (u + 1) = t + √t := by
     rw [hs₀_def]; field_simp
   have h_1m2s : 1 - 2 * s₀ = 1 / (u + 1) := by
@@ -217,11 +238,17 @@ private lemma problem_1_2c_tail_bound
         _ = rexp (-(t + √t) + √t) := (Real.exp_add _ _).symm
         _ = rexp (-t) := by ring_nf
 
+
+/--
+[problem_1_2c_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
+-/
+public abbrev problem_1_2c_tail_bound := @_root_.problem_1_2c_tail_bound_path
+
 /--
 [problem_1_2d_chi_squared_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-private lemma problem_1_2d_chi_squared_concentration
+private lemma problem_1_2d_chi_squared_concentration_path
   {n : ℕ}
   {_ : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -351,9 +378,9 @@ private lemma problem_1_2d_chi_squared_concentration
       exact h2
     exact congr_fun (mgf_congr_identDistrib hident) s
   have hmgf_val : mgf (fun x : ℝ => x ^ 2 - 1) stdGaussianMeasure s =
-    rexp (-s) / √(1 - 2 * s) := problem_1_2a_mgf_chi_squared (n := n) hs_lt
+    rexp (-s) / √(1 - 2 * s) := main (n := n) hs_lt
   have hmgf_bound : rexp (-s) / √(1 - 2 * s) ≤ rexp (s ^ 2 / (1 - 2 * s)) :=
-    problem_1_2b_mgf_bound (n := n) hs_pos hs_lt
+    problem_1_2b_mgf_bound_path (n := n) hs_pos hs_lt
   have hmgf_sum_bound : mgf (fun ω => ∑ i, Y i ω) μ s ≤
     rexp ((n : ℝ) * s ^ 2 / (1 - 2 * s)) := by
     rw [hmgf_factor]
@@ -395,4 +422,4 @@ private lemma problem_1_2d_chi_squared_concentration
 
 
 -- created on 2026-10-23
--- updated on 2026-12-09
+-- updated on 2026-12-30

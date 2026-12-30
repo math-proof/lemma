@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Filter Topology Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [integrableOn_g_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168LowerBound.lean)
 -/
 @[path]
-lemma integrableOn_g_Ioc
+private lemma main
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -45,11 +48,17 @@ lemma integrableOn_g_Ioc
     _ ≤ (|f a| + |f b| + b) / a ^ 2 :=
       div_le_div_of_nonneg_right hnum (le_of_lt (sq_pos_of_pos ha))
 
+
+/--
+[integrableOn_g_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168LowerBound.lean)
+-/
+public abbrev integrableOn_g_Ioc := @_root_.main
+
 /--
 [setIntegral_Ioc_split](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168LowerBound.lean)
 -/
 @[path]
-lemma setIntegral_Ioc_split
+private lemma setIntegral_Ioc_split_path
   {g : ℝ → ℝ}
   {a b c : ℝ}
 -- given
@@ -65,3 +74,4 @@ lemma setIntegral_Ioc_split
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

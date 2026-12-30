@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.CoxeterGroup.BruhatOrder
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.BruhatOrder
 open CoxeterBruhat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace CoxeterBruhat
 
 /--
 [simple_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma simple_sq
+private lemma main
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -22,15 +21,19 @@ private lemma simple_sq
 -- proof
   have h := cs.simple_mul_simple_cancel_left (w := 1) i; rwa [mul_one] at h
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[simple_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.simple_sq := @_root_.main
+
+
 
 /--
 [simple_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma simple_inv
+private lemma simple_inv_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -38,17 +41,21 @@ private lemma simple_inv
 -- imply
   (cs.simple i)⁻¹ = cs.simple i :=
 -- proof
-  inv_eq_of_mul_eq_one_right (simple_sq (cs := cs) (i := i))
+  inv_eq_of_mul_eq_one_right (main (cs := cs) (i := i))
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[simple_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.simple_inv := @_root_.simple_inv_path
+
+
 
 /--
 [reflection_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma reflection_sq
+private lemma reflection_sq_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -61,17 +68,21 @@ private lemma reflection_sq
   obtain ⟨w, i, rfl⟩ := ht
   have h1 : (w * cs.simple i * w⁻¹) * (w * cs.simple i * w⁻¹)
       = w * (cs.simple i * cs.simple i) * w⁻¹ := by group
-  rw [h1, simple_sq (cs := cs) (i := i)]; group
+  rw [h1, main (cs := cs) (i := i)]; group
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[reflection_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.reflection_sq := @_root_.reflection_sq_path
+
+
 
 /--
 [reflection_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma reflection_inv
+private lemma reflection_inv_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -81,17 +92,21 @@ private lemma reflection_inv
 -- imply
   t⁻¹ = t :=
 -- proof
-  inv_eq_of_mul_eq_one_right (reflection_sq (cs := cs) ht)
+  inv_eq_of_mul_eq_one_right (reflection_sq_path (cs := cs) ht)
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[reflection_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.reflection_inv := @_root_.reflection_inv_path
+
+
 
 /--
 [simple_mem_reflections](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma simple_mem_reflections
+private lemma simple_mem_reflections_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -101,15 +116,19 @@ private lemma simple_mem_reflections
 -- proof
   ⟨1, i, by simp⟩
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[simple_mem_reflections](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.simple_mem_reflections := @_root_.simple_mem_reflections_path
+
+
 
 /--
 [simple_conj_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma simple_conj_reflection
+private lemma simple_conj_reflection_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -122,17 +141,21 @@ private lemma simple_conj_reflection
 -- proof
   obtain ⟨w, j, rfl⟩ := ht
   refine ⟨cs.simple i * w, j, ?_⟩
-  rw [mul_inv_rev, simple_inv (cs := cs) (i := i)]; group
+  rw [mul_inv_rev, simple_inv_path (cs := cs) (i := i)]; group
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[simple_conj_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.simple_conj_reflection := @_root_.simple_conj_reflection_path
+
+
 
 /--
 [mul_simple_conj_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma mul_simple_conj_eq
+private lemma mul_simple_conj_eq_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -146,17 +169,21 @@ private lemma mul_simple_conj_eq
 -- proof
   have : v * cs.simple i * (cs.simple i * t * cs.simple i)
       = v * (cs.simple i * cs.simple i) * t * cs.simple i := by group
-  rw [this, simple_sq (cs := cs) (i := i), mul_one, ← hvw]
+  rw [this, main (cs := cs) (i := i), mul_one, ← hvw]
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[mul_simple_conj_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.mul_simple_conj_eq := @_root_.mul_simple_conj_eq_path
+
+
 
 /--
 [mul_reflection_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma mul_reflection_reverse
+private lemma mul_reflection_reverse_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -168,17 +195,21 @@ private lemma mul_reflection_reverse
 -- imply
   b * t = a := by
 -- proof
-  rw [← h, mul_assoc, reflection_sq (cs := cs) ht, mul_one]
+  rw [← h, mul_assoc, reflection_sq_path (cs := cs) ht, mul_one]
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[mul_reflection_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.mul_reflection_reverse := @_root_.mul_reflection_reverse_path
+
+
 
 /--
 [reflection_length_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma reflection_length_odd
+private lemma reflection_length_odd_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -196,15 +227,19 @@ private lemma reflection_length_odd
     have := Multiplicative.ofAdd.injective h; simpa using this
   rw [ZMod.natCast_eq_natCast_iff'] at h1
   exact h1
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+
+/--
+[reflection_length_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.reflection_length_odd := @_root_.reflection_length_odd_path
+
 
 /--
 [length_parity_ne_of_mul_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma length_parity_ne_of_mul_reflection
+private lemma length_parity_ne_of_mul_reflection_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -216,17 +251,21 @@ private lemma length_parity_ne_of_mul_reflection
   cs.length v % 2 ≠ cs.length w % 2 := by
 -- proof
   have h1 := cs.length_mul_mod_two v t; rw [hvw] at h1
-  have h2 := reflection_length_odd (cs := cs) ht; omega
+  have h2 := reflection_length_odd_path (cs := cs) ht; omega
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[length_parity_ne_of_mul_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.length_parity_ne_of_mul_reflection := @_root_.length_parity_ne_of_mul_reflection_path
+
+
 
 /--
 [bruhatStep_length_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhatStep_length_lt
+private lemma bruhatStep_length_lt_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -238,15 +277,19 @@ private lemma bruhatStep_length_lt
 -- proof
   obtain ⟨_, _, _, hlen⟩ := h; exact hlen
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhatStep_length_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhatStep_length_lt := @_root_.bruhatStep_length_lt_path
+
+
 
 /--
 [bruhatLE_length_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhatLE_length_le
+private lemma bruhatLE_length_le_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -258,17 +301,21 @@ private lemma bruhatLE_length_le
 -- proof
   induction h with
   | refl => exact Nat.le_refl _
-  | @tail _ c _ hbc ih => exact le_of_lt (lt_of_le_of_lt ih (bruhatStep_length_lt (cs := cs) hbc))
+  | @tail _ c _ hbc ih => exact le_of_lt (lt_of_le_of_lt ih (bruhatStep_length_lt_path (cs := cs) hbc))
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhatLE_length_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhatLE_length_le := @_root_.bruhatLE_length_le_path
+
+
 
 /--
 [bruhatLE_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhatLE_refl
+private lemma bruhatLE_refl_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -278,15 +325,19 @@ private lemma bruhatLE_refl
 -- proof
   Relation.ReflTransGen.refl
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhatLE_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhatLE_refl := @_root_.bruhatLE_refl_path
+
+
 
 /--
 [bruhatLE_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhatLE_trans
+private lemma bruhatLE_trans_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -299,15 +350,19 @@ private lemma bruhatLE_trans
 -- proof
   h0.trans h1
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhatLE_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhatLE_trans := @_root_.bruhatLE_trans_path
+
+
 
 /--
 [bruhatLE_of_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhatLE_of_step
+private lemma bruhatLE_of_step_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -319,15 +374,19 @@ private lemma bruhatLE_of_step
 -- proof
   Relation.ReflTransGen.single h
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhatLE_of_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhatLE_of_step := @_root_.bruhatLE_of_step_path
+
+
 
 /--
 [bruhatStep_mul_simple_descent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhatStep_mul_simple_descent
+private lemma bruhatStep_mul_simple_descent_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -338,18 +397,22 @@ private lemma bruhatStep_mul_simple_descent
 -- imply
   BruhatStep cs (v * cs.simple i) v :=
 -- proof
-  ⟨cs.simple i, simple_mem_reflections (cs := cs) (i := i),
-    by rw [mul_assoc, simple_sq (cs := cs) (i := i), mul_one], h⟩
+  ⟨cs.simple i, simple_mem_reflections_path (cs := cs) (i := i),
+    by rw [mul_assoc, main (cs := cs) (i := i), mul_one], h⟩
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhatStep_mul_simple_descent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhatStep_mul_simple_descent := @_root_.bruhatStep_mul_simple_descent_path
+
+
 
 /--
 [bruhatLE_eq_of_length_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhatLE_eq_of_length_eq
+private lemma bruhatLE_eq_of_length_eq_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -363,19 +426,23 @@ private lemma bruhatLE_eq_of_length_eq
   induction h with
   | refl => rfl
   | @tail _ c _ hbc ih =>
-    have hlen_bc := bruhatStep_length_lt (cs := cs) hbc
-    have hlen_vb := bruhatLE_length_le (cs := cs) (by assumption)
+    have hlen_bc := bruhatStep_length_lt_path (cs := cs) hbc
+    have hlen_vb := bruhatLE_length_le_path (cs := cs) (by assumption)
     omega
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhatLE_eq_of_length_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhatLE_eq_of_length_eq := @_root_.bruhatLE_eq_of_length_eq_path
+
+
 
 /--
 [bruhat_lifting_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhat_lifting_lemma
+private lemma bruhat_lifting_lemma_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -401,19 +468,23 @@ private lemma bruhat_lifting_lemma
   ·
     rw [CoxeterSystem.not_isRightDescent_iff] at hv_up hw_up
     exact ⟨cs.simple i * t * cs.simple i,
-           simple_conj_reflection (cs := cs) ht (i := i),
-           mul_simple_conj_eq (cs := cs) hvt (i := i),
+           simple_conj_reflection_path (cs := cs) ht (i := i),
+           mul_simple_conj_eq_path (cs := cs) hvt (i := i),
            by rw [hv_up, hw_up]; omega⟩
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhat_lifting_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhat_lifting_lemma := @_root_.bruhat_lifting_lemma_path
+
+
 
 /--
 [bruhatStep_right_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhatStep_right_mul
+private lemma bruhatStep_right_mul_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -430,8 +501,8 @@ private lemma bruhatStep_right_mul
   by_cases hv : cs.IsRightDescent v i
   ·
     left
-    exact (bruhatLE_of_step (cs := cs) (bruhatStep_mul_simple_descent (cs := cs) (i := i) hv)).trans
-          (bruhatLE_of_step (cs := cs) ⟨t, ht, hvt, hlen⟩)
+    exact (bruhatLE_of_step_path (cs := cs) (bruhatStep_mul_simple_descent_path (cs := cs) (i := i) hv)).trans
+          (bruhatLE_of_step_path (cs := cs) ⟨t, ht, hvt, hlen⟩)
   ·
     rw [CoxeterSystem.not_isRightDescent_iff] at hv
 
@@ -440,12 +511,12 @@ private lemma bruhatStep_right_mul
       rw [cs.isRightDescent_iff] at hw
 
       have ht' : cs.simple i * t * cs.simple i ∈ reflections M cs :=
-        simple_conj_reflection (cs := cs) ht (i := i)
+        simple_conj_reflection_path (cs := cs) ht (i := i)
       have hvs_ws : (v * cs.simple i) * (cs.simple i * t * cs.simple i) =
-          w * cs.simple i := mul_simple_conj_eq (cs := cs) hvt (i := i)
+          w * cs.simple i := mul_simple_conj_eq_path (cs := cs) hvt (i := i)
       by_cases heq : v * cs.simple i = w
       ·
-        left; rw [heq]; exact bruhatLE_refl (cs := cs) (w := w)
+        left; rw [heq]; exact bruhatLE_refl_path (cs := cs) (w := w)
       ·
         by_cases hgap : cs.length v + 1 = cs.length w
         ·
@@ -454,33 +525,37 @@ private lemma bruhatStep_right_mul
             (by rwa [CoxeterSystem.not_isRightDescent_iff])
             (by rwa [cs.isRightDescent_iff]))
         ·
-          have hparity := length_parity_ne_of_mul_reflection (cs := cs) ht hvt
+          have hparity := length_parity_ne_of_mul_reflection_path (cs := cs) ht hvt
 
           have hgap' : cs.length w ≥ cs.length v + 3 := by omega
 
           have h_lt : cs.length (v * cs.simple i) < cs.length (w * cs.simple i) := by
             rw [hv]; omega
           right
-          exact bruhatLE_of_step (cs := cs) ⟨cs.simple i * t * cs.simple i, ht', hvs_ws, h_lt⟩
+          exact bruhatLE_of_step_path (cs := cs) ⟨cs.simple i * t * cs.simple i, ht', hvs_ws, h_lt⟩
     ·
       rw [CoxeterSystem.not_isRightDescent_iff] at hw
 
       right
       have h_lt : cs.length (v * cs.simple i) < cs.length (w * cs.simple i) := by
         rw [hv, hw]; exact Nat.add_lt_add_right hlen 1
-      exact bruhatLE_of_step (cs := cs)
-        ⟨cs.simple i * t * cs.simple i, simple_conj_reflection (cs := cs) ht (i := i),
-         mul_simple_conj_eq (cs := cs) hvt (i := i), h_lt⟩
+      exact bruhatLE_of_step_path (cs := cs)
+        ⟨cs.simple i * t * cs.simple i, simple_conj_reflection_path (cs := cs) ht (i := i),
+         mul_simple_conj_eq_path (cs := cs) hvt (i := i), h_lt⟩
 
-end CoxeterBruhat
 
-namespace CoxeterBruhat
+/--
+[bruhatStep_right_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
+-/
+public abbrev CoxeterBruhat.bruhatStep_right_mul := @_root_.bruhatStep_right_mul_path
+
+
 
 /--
 [bruhat_right_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BruhatOrder.lean)
 -/
 @[path]
-private lemma bruhat_right_mul
+private lemma bruhat_right_mul_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -493,17 +568,16 @@ private lemma bruhat_right_mul
   BruhatLE cs (v * cs.simple i) w ∨ BruhatLE cs (v * cs.simple i) (w * cs.simple i) := by
 -- proof
   induction hvw with
-  | refl => right; exact bruhatLE_refl (cs := cs)
+  | refl => right; exact bruhatLE_refl_path (cs := cs)
   | @tail b c _ hbc ih =>
     rcases ih with ih_left | ih_right
     ·
-      left; exact ih_left.trans (bruhatLE_of_step (cs := cs) hbc)
+      left; exact ih_left.trans (bruhatLE_of_step_path (cs := cs) hbc)
     ·
-      rcases bruhatStep_right_mul (cs := cs) hSEC hbc (i := i) with hbc_left | hbc_right
+      rcases bruhatStep_right_mul_path (cs := cs) hSEC hbc (i := i) with hbc_left | hbc_right
       · left; exact ih_right.trans hbc_left
       · right; exact ih_right.trans hbc_right
 
-end CoxeterBruhat
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

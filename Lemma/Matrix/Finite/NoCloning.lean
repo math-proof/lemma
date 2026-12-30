@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped InnerProductSpace TensorProduct
 open TensorProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.QuantumInformation.Finite.NoCloning
 
 /--
 [no_cloning_two_state](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/QuantumInformation/Finite/NoCloning.lean)
 -/
 @[path]
-lemma no_cloning_two_state
+private lemma main
   [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   {ψ φ b : H}
 -- given
@@ -41,8 +42,6 @@ lemma no_cloning_two_state
     rw [h1, norm_one] at hlt
     exact lt_irrefl _ hlt
 
-end MathlibExt.QuantumInformation.Finite.NoCloning
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

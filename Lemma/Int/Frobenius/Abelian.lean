@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.RingTheory.Frobenius.Abelian
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.RingTheory.Frobenius.Abelian
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [arithFrobAt_eq_of_under_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Abelian.lean)
 -/
 @[path]
-lemma arithFrobAt_eq_of_under_eq
+private lemma main
   [CommRing R] [CommRing S] [Algebra R S] [Group G] [MulSemiringAction G S] [SMulCommClass G R S] [Finite G] [Algebra.IsInvariant R S G] [IsMulCommutative G]
   {Q Q' : Ideal S} [Q.IsPrime] [Finite (S ⧸ Q)] [Q'.IsPrime] [Finite (S ⧸ Q')]
 -- given
@@ -24,4 +27,4 @@ lemma arithFrobAt_eq_of_under_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

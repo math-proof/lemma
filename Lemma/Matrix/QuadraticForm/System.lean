@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.QuadraticForm.System
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.QuadraticForm.System
 open QuadraticForm
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace QuadraticForm
 
 /--
 [systemOrthogonalSum_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/QuadraticForm/System.lean)
 -/
 @[path]
-lemma systemOrthogonalSum_apply
+private lemma main
   [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
   {Q : ι → QuadraticForm R M}
   {Q' : ι → QuadraticForm R N}
@@ -21,15 +22,18 @@ lemma systemOrthogonalSum_apply
 -- proof
   simp [systemOrthogonalSum]
 
-end QuadraticForm
 
-namespace QuadraticForm
+/--
+[systemOrthogonalSum_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/QuadraticForm/System.lean)
+-/
+public abbrev QuadraticForm.systemOrthogonalSum_apply := @_root_.main
+
 
 /--
 [systemOrthogonalSum_inl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/QuadraticForm/System.lean)
 -/
 @[path]
-lemma systemOrthogonalSum_inl
+private lemma systemOrthogonalSum_inl_path
   [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
   {Q : ι → QuadraticForm R M}
   {Q' : ι → QuadraticForm R N}
@@ -40,15 +44,18 @@ lemma systemOrthogonalSum_inl
 -- proof
   simp [systemOrthogonalSum]
 
-end QuadraticForm
 
-namespace QuadraticForm
+/--
+[systemOrthogonalSum_inl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/QuadraticForm/System.lean)
+-/
+public abbrev QuadraticForm.systemOrthogonalSum_inl := @_root_.systemOrthogonalSum_inl_path
+
 
 /--
 [systemOrthogonalSum_inr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/QuadraticForm/System.lean)
 -/
 @[path]
-lemma systemOrthogonalSum_inr
+private lemma systemOrthogonalSum_inr_path
   [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
   {Q : ι → QuadraticForm R M}
   {Q' : ι → QuadraticForm R N}
@@ -59,8 +66,6 @@ lemma systemOrthogonalSum_inr
 -- proof
   simp [systemOrthogonalSum]
 
-end QuadraticForm
-
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

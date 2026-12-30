@@ -6,7 +6,7 @@ public import Def.v1.Atlas.BooleanFunctions.code.GaussianStability.Part2
 public import Def.v1.Atlas.BooleanFunctions.code.InfluenceFourier
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/MajorityStablest.lean -/
 /-

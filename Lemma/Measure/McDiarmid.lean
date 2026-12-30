@@ -1,9 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Finset BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Probability.McDiarmid
 
 /--
 [prod_weight_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
@@ -11,7 +12,7 @@ namespace MathlibExt.Probability.McDiarmid
 Product weights are nonnegative.
 -/
 @[path]
-private lemma prod_weight_nonneg
+private lemma main
   {α : Type*}
   {n : ℕ}
   (p : α → ℝ)
@@ -20,15 +21,21 @@ private lemma prod_weight_nonneg
   0 ≤ ∏ i : Fin n, p (x i) :=
   Finset.prod_nonneg fun _ _ => hp_nonneg _
 
-end MathlibExt.Probability.McDiarmid
 
-namespace MathlibExt.Probability.McDiarmid
+/--
+[prod_weight_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
+# McDiarmid bounded-differences
+Product weights are nonnegative.
+-/
+public abbrev MathlibExt.Probability.McDiarmid.prod_weight_nonneg := @_root_.main
+
+
 
 /--
 [prod_weight_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
 -/
 @[path]
-private lemma prod_weight_sum
+private lemma prod_weight_sum_path
   {α : Type*} [Fintype α]
   {n : ℕ}
   (p : α → ℝ)
@@ -38,15 +45,19 @@ private lemma prod_weight_sum
     (Fintype.prod_sum fun _ a => p a).symm
   rw [h, hp_sum, Finset.prod_const_one]
 
-end MathlibExt.Probability.McDiarmid
 
-namespace MathlibExt.Probability.McDiarmid
+/--
+[prod_weight_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
+-/
+public abbrev MathlibExt.Probability.McDiarmid.prod_weight_sum := @_root_.prod_weight_sum_path
+
+
 
 /--
 [hoeffding_fin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
 -/
 @[path]
-private lemma hoeffding_fin
+private lemma hoeffding_fin_path
   {α : Type*} [Fintype α] [Nonempty α]
   (p : α → ℝ)
   (hp_nonneg : ∀ a, 0 ≤ p a)
@@ -102,15 +113,19 @@ private lemma hoeffding_fin
     rw [Set.mem_Icc] at h0
     linarith
 
-end MathlibExt.Probability.McDiarmid
 
-namespace MathlibExt.Probability.McDiarmid
+/--
+[hoeffding_fin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
+-/
+public abbrev MathlibExt.Probability.McDiarmid.hoeffding_fin := @_root_.hoeffding_fin_path
+
+
 
 /--
 [chernoff_fin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
 -/
 @[path]
-private lemma chernoff_fin
+private lemma chernoff_fin_path
   {α : Type*} [Fintype α]
   {n : ℕ}
   (p : α → ℝ)
@@ -151,15 +166,19 @@ private lemma chernoff_fin
       exact Finset.sum_le_univ_sum_of_nonneg fun x =>
         mul_nonneg (hw x) (Real.exp_pos _).le
 
-end MathlibExt.Probability.McDiarmid
 
-namespace MathlibExt.Probability.McDiarmid
+/--
+[chernoff_fin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
+-/
+public abbrev MathlibExt.Probability.McDiarmid.chernoff_fin := @_root_.chernoff_fin_path
+
+
 
 /--
 [mgf_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
 -/
 @[path]
-private lemma mgf_bound
+private lemma mgf_bound_path
   {α : Type*} [Fintype α] [Nonempty α]
   (p : α → ℝ)
   (hp_nonneg : ∀ a, 0 ≤ p a)
@@ -271,7 +290,7 @@ private lemma mgf_bound
           · obtain ⟨k, rfl⟩ := Fin.exists_succ_eq_of_ne_zero hj0
             simp only [Fin.cons_succ]
         _ = c 0 := by
-          rw [← Finset.sum_mul, prod_weight_sum p hp_sum, one_mul]
+          rw [← Finset.sum_mul, prod_weight_sum_path p hp_sum, one_mul]
     -- minimizer of slice means, giving an interval of length `c 0`
     have hstar : ∃ a_star : α, ∀ a : α,
       (∑ y : Fin n → α, (∏ i, p (y i)) * f (Fin.cons a_star y))
@@ -301,7 +320,7 @@ private lemma mgf_bound
       ((∑ y : Fin n → α, (∏ i, p (y i)) * f (Fin.cons a y))
         - ∑ a' : α, p a' * (∑ y : Fin n → α, (∏ i, p (y i)) * f (Fin.cons a' y)))))
       ≤ Real.exp (s ^ 2 * (c 0) ^ 2 / 8) := by
-      have h := hoeffding_fin p hp_nonneg hp_sum
+      have h := hoeffding_fin_path p hp_nonneg hp_sum
         (fun a => ∑ y : Fin n → α, (∏ i, p (y i)) * f (Fin.cons a y))
         _ _ hmem s
       have hba : ((∑ y : Fin n → α, (∏ i, p (y i)) * f (Fin.cons a_star y)) + c 0)
@@ -363,15 +382,19 @@ private lemma mgf_bound
         rw [hS]
         ring
 
-end MathlibExt.Probability.McDiarmid
 
-namespace MathlibExt.Probability.McDiarmid
+/--
+[mgf_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
+-/
+public abbrev MathlibExt.Probability.McDiarmid.mgf_bound := @_root_.mgf_bound_path
+
+
 
 /--
 [mcdiarmid_one_sided_finite_iid_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
 -/
 @[path]
-lemma mcdiarmid_one_sided_finite_iid_general
+private lemma mcdiarmid_one_sided_finite_iid_general_path
   [Fintype α] [Nonempty α]
   {n : ℕ}
   {p : α → ℝ}
@@ -394,8 +417,8 @@ lemma mcdiarmid_one_sided_finite_iid_general
   let prob := ∑ x ∈ Finset.univ.filter (fun x => decide (t ≤ f x - mu)), ∏ i : Fin n, p (x i)
   have hs_nonneg : 0 ≤ 4 * t / ∑ i : Fin n, c i ^ 2 :=
     div_nonneg (mul_nonneg (by norm_num) ht.le) hc_pos.le
-  have hcher := chernoff_fin p hp_nonneg f mu t (4 * t / ∑ i : Fin n, c i ^ 2) hs_nonneg
-  have hmgf := mgf_bound p hp_nonneg hp_sum n f c hc_nonneg hbd
+  have hcher := chernoff_fin_path p hp_nonneg f mu t (4 * t / ∑ i : Fin n, c i ^ 2) hs_nonneg
+  have hmgf := mgf_bound_path p hp_nonneg hp_sum n f c hc_nonneg hbd
     (4 * t / ∑ i : Fin n, c i ^ 2)
   calc prob ≤ Real.exp (-(4 * t / ∑ i : Fin n, c i ^ 2) * t) *
     Real.exp ((4 * t / ∑ i : Fin n, c i ^ 2) ^ 2 * (∑ i : Fin n, c i ^ 2) / 8) :=
@@ -407,15 +430,19 @@ lemma mcdiarmid_one_sided_finite_iid_general
       field_simp
       ring
 
-end MathlibExt.Probability.McDiarmid
 
-namespace MathlibExt.Probability.McDiarmid
+/--
+[mcdiarmid_one_sided_finite_iid_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
+-/
+public abbrev MathlibExt.Probability.McDiarmid.mcdiarmid_one_sided_finite_iid_general := @_root_.mcdiarmid_one_sided_finite_iid_general_path
+
+
 
 /--
 [mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
 -/
 @[path]
-lemma mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero
+private lemma mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero_path
   [Fintype α] [Nonempty α]
   {n : ℕ}
   {p : α → ℝ}
@@ -439,24 +466,28 @@ lemma mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero
       (∑ x ∈ Finset.univ.filter (fun x => decide (t ≤ f x - mu)), ∏ i : Fin n, p (x i))
         ≤ Real.exp (-s * t) := by
     intro s hs
-    have h := (chernoff_fin p hp_nonneg f mu t s hs).trans (mul_le_mul_of_nonneg_left
-      (mgf_bound p hp_nonneg hp_sum n f c hc_nonneg hbd s) (Real.exp_pos _).le)
+    have h := (chernoff_fin_path p hp_nonneg f mu t s hs).trans (mul_le_mul_of_nonneg_left
+      (mgf_bound_path p hp_nonneg hp_sum n f c hc_nonneg hbd s) (Real.exp_pos _).le)
     rwa [hc_zero, mul_zero, zero_div, Real.exp_zero, mul_one] at h
   have htend : Filter.Tendsto (fun s : ℝ => Real.exp (-s * t)) Filter.atTop (nhds 0) := by
     simpa only [neg_mul, Function.comp_def, id] using
       Real.tendsto_exp_neg_atTop_nhds_zero.comp (Filter.tendsto_id.atTop_mul_const ht)
   exact le_antisymm (ge_of_tendsto htend ((Filter.eventually_ge_atTop 0).mono hle))
-    (Finset.sum_nonneg fun x _ => prod_weight_nonneg p hp_nonneg x)
+    (Finset.sum_nonneg fun x _ => main p hp_nonneg x)
 
-end MathlibExt.Probability.McDiarmid
 
-namespace MathlibExt.Probability.McDiarmid
+/--
+[mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
+-/
+public abbrev MathlibExt.Probability.McDiarmid.mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero := @_root_.mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero_path
+
+
 
 /--
 [mcdiarmid_one_sided_finite_iid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/McDiarmid.lean)
 -/
 @[path]
-lemma mcdiarmid_one_sided_finite_iid
+private lemma mcdiarmid_one_sided_finite_iid_path
   [Fintype α] [DecidableEq α] [Nonempty α]
   {n : ℕ}
   {p : α → ℝ}
@@ -475,12 +506,10 @@ lemma mcdiarmid_one_sided_finite_iid
     ≤ Real.exp (-2 * t ^ 2 / ∑ i : Fin n, c i ^ 2) := by
 -- proof
   obtain hS | hS := (Finset.sum_nonneg fun i _ => sq_nonneg (c i)).eq_or_lt
-  · exact (mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero hp_nonneg hp_sum hc_nonneg
+  · exact (mcdiarmid_one_sided_finite_iid_of_sum_sq_eq_zero_path hp_nonneg hp_sum hc_nonneg
     hS.symm ht hbd).le.trans (Real.exp_pos _).le
-  · exact mcdiarmid_one_sided_finite_iid_general hp_nonneg hp_sum hc_nonneg hS ht hbd
-
-end MathlibExt.Probability.McDiarmid
+  · exact mcdiarmid_one_sided_finite_iid_general_path hp_nonneg hp_sum hc_nonneg hS ht hbd
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

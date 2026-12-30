@@ -1,35 +1,39 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.Ramanujan.Part1Ch7Entry13Bernoullirecurrence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.Ramanujan.Part1Ch7Entry13Bernoullirecurrence
 open scoped Nat Real BigOperators Interval ContDiff
 open Asymptotics Filter Finset Complex Topology MeasureTheory
 open Entry13Bernoullipolyadd (chapter7StieltjesApprox)
 open MathlibExt.Analysis.Ramanujan.Part1Ch7
 open Entry13Bernoullirecurrence
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
 /--
 [auxNatCpowHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxNatCpowHasDerivAt (n : ℕ) (hn : n ≠ 0) (s : ℂ) :
+private lemma main (n : ℕ) (hn : n ≠ 0) (s : ℂ) :
   HasDerivAt (fun u : ℂ => ((n : ℂ) ^ (-u))) (((n : ℂ) ^ (-s)) * Complex.log n * (-1)) s := by
   have h1 : HasDerivAt (fun u : ℂ => -u) (-1) s := (hasDerivAt_id s).neg
   have h2 := HasDerivAt.const_cpow (c := (n : ℂ)) (f := fun u : ℂ => -u) h1
     (Or.inl (Nat.cast_ne_zero.mpr hn))
   simpa [mul_comm] using h2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxNatCpowHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxNatCpowHasDerivAt := @_root_.main
+
 
 /--
 [auxNatCpowIterDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxNatCpowIterDeriv (n : ℕ) (hn : n ≠ 0) (k : ℕ) (s : ℂ) :
+private lemma auxNatCpowIterDeriv_path (n : ℕ) (hn : n ≠ 0) (k : ℕ) (s : ℂ) :
   iteratedDeriv k (fun u : ℂ => ((n : ℂ) ^ (-u))) s
     = ((-Complex.log (n : ℂ)) ^ k) * ((n : ℂ) ^ (-s)) := by
   induction k generalizing s with
@@ -38,7 +42,7 @@ private lemma auxNatCpowIterDeriv (n : ℕ) (hn : n ≠ 0) (k : ℕ) (s : ℂ) :
     rw [iteratedDeriv_succ]
     have hder : HasDerivAt (fun u : ℂ => ((-Complex.log (n : ℂ)) ^ k) * ((n : ℂ) ^ (-u)))
       (((-Complex.log (n : ℂ)) ^ k) * ((((n : ℂ) ^ (-s)) * Complex.log n * (-1)))) s :=
-      HasDerivAt.const_mul _ (auxNatCpowHasDerivAt n hn s)
+      HasDerivAt.const_mul _ (main n hn s)
     have hfun : (fun u : ℂ => ((-Complex.log (n : ℂ)) ^ k) * ((n : ℂ) ^ (-u)))
       = iteratedDeriv k (fun u : ℂ => ((n : ℂ) ^ (-u))) := by
       funext u
@@ -47,19 +51,22 @@ private lemma auxNatCpowIterDeriv (n : ℕ) (hn : n ≠ 0) (k : ℕ) (s : ℂ) :
     rw [hder.deriv]
     ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxNatCpowIterDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxNatCpowIterDeriv := @_root_.auxNatCpowIterDeriv_path
+
 
 /--
 [auxNatCpowIterDerivAtOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxNatCpowIterDerivAtOne (n : ℕ) (hn : 1 ≤ n) (k : ℕ) :
+private lemma auxNatCpowIterDerivAtOne_path (n : ℕ) (hn : 1 ≤ n) (k : ℕ) :
   iteratedDeriv k (fun u : ℂ => ((n : ℂ) ^ (-u))) 1
     = (-1 : ℂ) ^ k * (((Real.log (n : ℝ)) : ℝ) : ℂ) ^ k / (n : ℂ) := by
   have hn0 : n ≠ 0 := by omega
-  rw [auxNatCpowIterDeriv n hn0 k 1]
+  rw [auxNatCpowIterDeriv_path n hn0 k 1]
   have hlog : Complex.log (n : ℂ) = ((((Real.log (n : ℝ))) : ℝ) : ℂ) := by
     rw [Complex.natCast_log]
   have hcpow : ((n : ℂ) ^ (-(1 : ℂ))) = ((n : ℂ))⁻¹ := by
@@ -70,44 +77,53 @@ private lemma auxNatCpowIterDerivAtOne (n : ℕ) (hn : 1 ≤ n) (k : ℕ) :
   rw [div_eq_mul_inv]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxNatCpowIterDerivAtOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxNatCpowIterDerivAtOne := @_root_.auxNatCpowIterDerivAtOne_path
+
 
 /--
 [auxNatCpowDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxNatCpowDifferentiable (n : ℕ) (hn : n ≠ 0) :
+private lemma auxNatCpowDifferentiable_path (n : ℕ) (hn : n ≠ 0) :
   Differentiable ℂ (fun s : ℂ => ((n : ℂ) ^ (-s))) := by
   apply Differentiable.const_cpow _ (Or.inl (Nat.cast_ne_zero.mpr hn))
   exact differentiable_id.neg
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxNatCpowDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxNatCpowDifferentiable := @_root_.auxNatCpowDifferentiable_path
+
 
 /--
 [auxNatCpowIterDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxNatCpowIterDifferentiable (n : ℕ) (hn : n ≠ 0) (k : ℕ) :
+private lemma auxNatCpowIterDifferentiable_path (n : ℕ) (hn : n ≠ 0) (k : ℕ) :
   Differentiable ℂ (iteratedDeriv k (fun s : ℂ => ((n : ℂ) ^ (-s)))) := by
   have hform : iteratedDeriv k (fun s : ℂ => ((n : ℂ) ^ (-s)))
     = fun s => ((-Complex.log (n : ℂ)) ^ k) * ((n : ℂ) ^ (-s)) :=
-    funext (auxNatCpowIterDeriv n hn k)
+    funext (auxNatCpowIterDeriv_path n hn k)
   rw [hform]
-  exact (auxNatCpowDifferentiable n hn).const_mul _
+  exact (auxNatCpowDifferentiable_path n hn).const_mul _
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxNatCpowIterDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxNatCpowIterDifferentiable := @_root_.auxNatCpowIterDifferentiable_path
+
 
 /--
 [auxSumCommFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxSumCommFun (ι : Type*) (s : Finset ι) (F : ι → ℂ → ℂ) (k : ℕ)
+private lemma auxSumCommFun_path (ι : Type*) (s : Finset ι) (F : ι → ℂ → ℂ) (k : ℕ)
   (hF : ∀ i ∈ s, Differentiable ℂ (F i)) :
   iteratedDeriv k (fun z => ∑ i ∈ s, F i z)
     = (fun z => ∑ i ∈ s, iteratedDeriv k (F i) z) := by
@@ -128,50 +144,59 @@ private lemma auxSumCommFun (ι : Type*) (s : Finset ι) (F : ι → ℂ → ℂ
     intro i _
     rw [iteratedDeriv_succ]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxSumCommFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxSumCommFun := @_root_.auxSumCommFun_path
+
 
 /--
 [auxSumComm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxSumComm (ι : Type*) (s : Finset ι) (F : ι → ℂ → ℂ) (k : ℕ)
+private lemma auxSumComm_path (ι : Type*) (s : Finset ι) (F : ι → ℂ → ℂ) (k : ℕ)
   (hF : ∀ i ∈ s, Differentiable ℂ (F i)) (x : ℂ) :
   iteratedDeriv k (fun z => ∑ i ∈ s, F i z) x
     = ∑ i ∈ s, iteratedDeriv k (F i) x := by
-  have h := auxSumCommFun ι s F k hF
+  have h := auxSumCommFun_path ι s F k hF
   exact congrFun h x
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxSumComm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxSumComm := @_root_.auxSumComm_path
+
 
 /--
 [auxFinsetSumDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxFinsetSumDeriv (m k : ℕ) :
+private lemma auxFinsetSumDeriv_path (m k : ℕ) :
   iteratedDeriv k (fun s : ℂ => ∑ n ∈ Finset.Icc 1 m, ((n : ℂ) ^ (-s))) 1
     = (-1 : ℂ) ^ k * ∑ n ∈ Finset.Icc 1 m, ((((Real.log (n : ℝ))) : ℝ) : ℂ) ^ k / (n : ℂ) := by
   have hF : ∀ i ∈ Finset.Icc 1 m, Differentiable ℂ (fun s : ℂ => ((i : ℂ) ^ (-s))) := by
     intro n hn
-    apply auxNatCpowDifferentiable
+    apply auxNatCpowDifferentiable_path
     have h1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
     omega
-  rw [auxSumComm _ _ _ _ hF 1, Finset.mul_sum]
+  rw [auxSumComm_path _ _ _ _ hF 1, Finset.mul_sum]
   exact Finset.sum_congr rfl (fun n hn => by
-    rw [auxNatCpowIterDerivAtOne n (Finset.mem_Icc.mp hn).1 k]; ring)
+    rw [auxNatCpowIterDerivAtOne_path n (Finset.mem_Icc.mp hn).1 k]; ring)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxFinsetSumDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxFinsetSumDeriv := @_root_.auxFinsetSumDeriv_path
+
 
 /--
 [auxRealCpowHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxRealCpowHasDerivAt (t : ℝ) (ht : t ≠ 0) (s : ℂ) :
+private lemma auxRealCpowHasDerivAt_path (t : ℝ) (ht : t ≠ 0) (s : ℂ) :
   HasDerivAt (fun u : ℂ => ((t : ℂ) ^ (-u)))
     (((t : ℂ) ^ (-s)) * Complex.log (t : ℂ) * (-1)) s := by
   have h1 : HasDerivAt (fun u : ℂ => -u) (-1) s := (hasDerivAt_id s).neg
@@ -179,19 +204,22 @@ private lemma auxRealCpowHasDerivAt (t : ℝ) (ht : t ≠ 0) (s : ℂ) :
   have h2 := HasDerivAt.const_cpow (c := (t : ℂ)) (f := fun u : ℂ => -u) h1 (Or.inl hne)
   simpa [mul_comm] using h2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxRealCpowHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxRealCpowHasDerivAt := @_root_.auxRealCpowHasDerivAt_path
+
 
 /--
 [auxIntegrandHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIntegrandHasDerivAt (t : ℝ) (ht : 0 < t) (j : ℕ) (x : ℂ) :
+private lemma auxIntegrandHasDerivAt_path (t : ℝ) (ht : 0 < t) (j : ℕ) (x : ℂ) :
   HasDerivAt (fun u : ℂ => ((-(Real.log t : ℂ)) ^ j * ((t : ℂ) ^ (-u))))
     ((-(Real.log t : ℂ)) ^ (j + 1) * ((t : ℂ) ^ (-x))) x := by
   have ht0 : t ≠ 0 := ne_of_gt ht
-  have hbase := auxRealCpowHasDerivAt t ht0 x
+  have hbase := auxRealCpowHasDerivAt_path t ht0 x
   have hlog : Complex.log (t : ℂ) = ((Real.log t : ℝ) : ℂ) :=
     (Complex.ofReal_log (le_of_lt ht)).symm
   have hmul := HasDerivAt.const_mul ((-(Real.log t : ℂ)) ^ j) hbase
@@ -202,51 +230,60 @@ private lemma auxIntegrandHasDerivAt (t : ℝ) (ht : 0 < t) (j : ℕ) (x : ℂ) 
     ring
   rwa [heq] at hmul
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIntegrandHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIntegrandHasDerivAt := @_root_.auxIntegrandHasDerivAt_path
+
 
 /--
 [auxUiccPos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxUiccPos (m : ℕ) (hm : 1 ≤ m) (t : ℝ) (ht : t ∈ Set.uIcc (1 : ℝ) (m : ℝ)) :
+private lemma auxUiccPos_path (m : ℕ) (hm : 1 ≤ m) (t : ℝ) (ht : t ∈ Set.uIcc (1 : ℝ) (m : ℝ)) :
   0 < t := by
   have h1m : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
   rw [Set.uIcc_of_le h1m, Set.mem_Icc] at ht
   linarith [ht.1]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxUiccPos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxUiccPos := @_root_.auxUiccPos_path
+
 
 /--
 [auxCpowContOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxCpowContOn (m : ℕ) (hm : 1 ≤ m) (s : ℂ) :
+private lemma auxCpowContOn_path (m : ℕ) (hm : 1 ≤ m) (s : ℂ) :
   ContinuousOn (fun t : ℝ => ((t : ℂ) ^ (-s))) (Set.uIcc (1 : ℝ) (m : ℝ)) := by
   have hbase : ContinuousOn (fun t : ℝ => (t : ℂ)) (Set.uIcc (1 : ℝ) (m : ℝ)) :=
     Complex.continuous_ofReal.continuousOn
   apply ContinuousOn.cpow_const hbase
   intro t ht
-  have hpos : 0 < t := auxUiccPos m hm t ht
+  have hpos : 0 < t := auxUiccPos_path m hm t ht
   exact Complex.ofReal_mem_slitPlane.mpr hpos
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxCpowContOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxCpowContOn := @_root_.auxCpowContOn_path
+
 
 /--
 [auxLogPowContOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxLogPowContOn (m j : ℕ) (hm : 1 ≤ m) :
+private lemma auxLogPowContOn_path (m j : ℕ) (hm : 1 ≤ m) :
   ContinuousOn (fun t : ℝ => ((-(Real.log t : ℂ)) ^ j)) (Set.uIcc (1 : ℝ) (m : ℝ)) := by
   have hsub : Set.uIcc (1 : ℝ) (m : ℝ) ⊆ {0}ᶜ := by
     intro t ht
     simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-    exact ne_of_gt (auxUiccPos m hm t ht)
+    exact ne_of_gt (auxUiccPos_path m hm t ht)
   have hlog : ContinuousOn Real.log (Set.uIcc (1 : ℝ) (m : ℝ)) :=
     Real.continuousOn_log.mono hsub
   have hcast : ContinuousOn (fun t : ℝ => (Real.log t : ℂ)) (Set.uIcc (1 : ℝ) (m : ℝ)) :=
@@ -255,28 +292,34 @@ private lemma auxLogPowContOn (m j : ℕ) (hm : 1 ≤ m) :
     hcast.neg
   exact hneg.pow j
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxLogPowContOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxLogPowContOn := @_root_.auxLogPowContOn_path
+
 
 /--
 [auxIntegrandContOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIntegrandContOn (m j : ℕ) (hm : 1 ≤ m) (s : ℂ) :
+private lemma auxIntegrandContOn_path (m j : ℕ) (hm : 1 ≤ m) (s : ℂ) :
   ContinuousOn (fun t : ℝ => ((-(Real.log t : ℂ)) ^ j * ((t : ℂ) ^ (-s))))
     (Set.uIcc (1 : ℝ) (m : ℝ)) :=
-  (auxLogPowContOn m j hm).mul (auxCpowContOn m hm s)
+  (auxLogPowContOn_path m j hm).mul (auxCpowContOn_path m hm s)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIntegrandContOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIntegrandContOn := @_root_.auxIntegrandContOn_path
+
 
 /--
 [auxDomBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxDomBound (m j : ℕ) (hm : 1 ≤ m) (s x : ℂ)
+private lemma auxDomBound_path (m j : ℕ) (hm : 1 ≤ m) (s x : ℂ)
   (hx : x ∈ Metric.ball s 1) (t : ℝ) (ht : t ∈ Set.uIoc (1 : ℝ) (m : ℝ)) :
   ‖(-(Real.log t : ℂ)) ^ (j + 1) * ((t : ℂ) ^ (-x))‖ ≤
     (Real.log (m : ℝ)) ^ (j + 1) * max 1 (((m : ℝ)) ^ ((1 : ℝ) - s.re)) := by
@@ -325,15 +368,18 @@ private lemma auxDomBound (m j : ℕ) (hm : 1 ≤ m) (s x : ℂ)
     _ ≤ (Real.log (m : ℝ)) ^ (j + 1) * max 1 (((m : ℝ)) ^ ((1 : ℝ) - s.re)) :=
       mul_le_mul hpow_le hcpow_le hnonneg2 hnonneg3
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxDomBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxDomBound := @_root_.auxDomBound_path
+
 
 /--
 [auxJHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxJHasDerivAt (m j : ℕ) (hm : 1 ≤ m) (s : ℂ) :
+private lemma auxJHasDerivAt_path (m j : ℕ) (hm : 1 ≤ m) (s : ℂ) :
   HasDerivAt (JFun j m) (JFun (j + 1) m s) s := by
   have h1m : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
   set C : ℝ := (Real.log (m : ℝ)) ^ (j + 1) * max 1 (((m : ℝ)) ^ ((1 : ℝ) - s.re)) with hC
@@ -342,17 +388,17 @@ private lemma auxJHasDerivAt (m j : ℕ) (hm : 1 ≤ m) (s : ℂ) :
     AEStronglyMeasurable (fun t : ℝ => ((-(Real.log t : ℂ)) ^ j * ((t : ℂ) ^ (-x))))
       (MeasureTheory.volume.restrict (Set.uIoc (1 : ℝ) (m : ℝ))) := by
     filter_upwards with x
-    have hcont := auxIntegrandContOn m j hm x
+    have hcont := auxIntegrandContOn_path m j hm x
     have hsub : Set.uIoc (1 : ℝ) (m : ℝ) ⊆ Set.uIcc (1 : ℝ) (m : ℝ) := Set.uIoc_subset_uIcc
     exact (hcont.mono hsub).aestronglyMeasurable measurableSet_uIoc
   have hF_int : IntervalIntegrable
     (fun t : ℝ => ((-(Real.log t : ℂ)) ^ j * ((t : ℂ) ^ (-s))))
     MeasureTheory.volume (1 : ℝ) (m : ℝ) :=
-    (auxIntegrandContOn m j hm s).intervalIntegrable
+    (auxIntegrandContOn_path m j hm s).intervalIntegrable
   have hF'_meas : AEStronglyMeasurable
     (fun t : ℝ => ((-(Real.log t : ℂ)) ^ (j + 1) * ((t : ℂ) ^ (-s))))
     (MeasureTheory.volume.restrict (Set.uIoc (1 : ℝ) (m : ℝ))) := by
-    have hcont := auxIntegrandContOn m (j + 1) hm s
+    have hcont := auxIntegrandContOn_path m (j + 1) hm s
     have hsub : Set.uIoc (1 : ℝ) (m : ℝ) ⊆ Set.uIcc (1 : ℝ) (m : ℝ) := Set.uIoc_subset_uIcc
     exact (hcont.mono hsub).aestronglyMeasurable measurableSet_uIoc
   have h_bound : ∀ᵐ t ∂MeasureTheory.volume,
@@ -360,7 +406,7 @@ private lemma auxJHasDerivAt (m j : ℕ) (hm : 1 ≤ m) (s : ℂ) :
       ∀ x ∈ Metric.ball s 1,
         ‖(-(Real.log t : ℂ)) ^ (j + 1) * ((t : ℂ) ^ (-x))‖ ≤ (fun _ : ℝ => C) t := by
     refine Filter.Eventually.of_forall (fun t ht x hx => ?_)
-    exact auxDomBound m j hm s x hx t ht
+    exact auxDomBound_path m j hm s x hx t ht
   have h_bound_int : IntervalIntegrable (fun _ : ℝ => C) MeasureTheory.volume
     (1 : ℝ) (m : ℝ) := intervalIntegrable_const
   have h_diff : ∀ᵐ t ∂MeasureTheory.volume,
@@ -372,7 +418,7 @@ private lemma auxJHasDerivAt (m j : ℕ) (hm : 1 ≤ m) (s : ℂ) :
     have hpos : 0 < t := by
       rw [Set.uIoc_of_le h1m, Set.mem_Ioc] at ht
       exact lt_trans (by norm_num) ht.1
-    exact auxIntegrandHasDerivAt t hpos j x
+    exact auxIntegrandHasDerivAt_path t hpos j x
   have hmain := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (F := fun u : ℂ => fun t : ℝ => ((-(Real.log t : ℂ)) ^ j * ((t : ℂ) ^ (-u))))
     (F' := fun u : ℂ => fun t : ℝ => ((-(Real.log t : ℂ)) ^ (j + 1) * ((t : ℂ) ^ (-u))))
@@ -381,59 +427,71 @@ private lemma auxJHasDerivAt (m j : ℕ) (hm : 1 ≤ m) (s : ℂ) :
     hs hF_meas hF_int hF'_meas h_bound h_bound_int h_diff
   exact hmain.2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxJHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxJHasDerivAt := @_root_.auxJHasDerivAt_path
+
 
 /--
 [auxJZeroEqI](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxJZeroEqI (m : ℕ) : JFun 0 m = IFun m := by
+private lemma auxJZeroEqI_path (m : ℕ) : JFun 0 m = IFun m := by
   funext s
   simp only [JFun, IFun, pow_zero, one_mul]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxJZeroEqI](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxJZeroEqI := @_root_.auxJZeroEqI_path
+
 
 /--
 [auxIDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIDifferentiable (m : ℕ) (hm : 1 ≤ m) : Differentiable ℂ (IFun m) := by
-  have heq : IFun m = JFun 0 m := (auxJZeroEqI m).symm
+private lemma auxIDifferentiable_path (m : ℕ) (hm : 1 ≤ m) : Differentiable ℂ (IFun m) := by
+  have heq : IFun m = JFun 0 m := (auxJZeroEqI_path m).symm
   rw [heq]
-  exact fun s => (auxJHasDerivAt m 0 hm s).differentiableAt
+  exact fun s => (auxJHasDerivAt_path m 0 hm s).differentiableAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIDifferentiable := @_root_.auxIDifferentiable_path
+
 
 /--
 [auxIterDerivI](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIterDerivI (m k : ℕ) (hm : 1 ≤ m) :
+private lemma auxIterDerivI_path (m k : ℕ) (hm : 1 ≤ m) :
   iteratedDeriv k (IFun m) = JFun k m := by
   induction k with
   | zero =>
     simp only [iteratedDeriv_zero]
-    exact (auxJZeroEqI m).symm
+    exact (auxJZeroEqI_path m).symm
   | succ k ih =>
     rw [iteratedDeriv_succ, ih]
     funext s
-    exact (auxJHasDerivAt m k hm s).deriv
+    exact (auxJHasDerivAt_path m k hm s).deriv
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIterDerivI](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIterDerivI := @_root_.auxIterDerivI_path
+
 
 /--
 [auxRealHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxRealHasDerivAt (k : ℕ) (x : ℝ) (hx : x ≠ 0) :
+private lemma auxRealHasDerivAt_path (k : ℕ) (x : ℝ) (hx : x ≠ 0) :
   HasDerivAt (fun y : ℝ => Real.log y ^ (k + 1) / ((k : ℝ) + 1))
     (Real.log x ^ k / x) x := by
   have hlog : HasDerivAt Real.log x⁻¹ x := Real.hasDerivAt_log hx
@@ -455,56 +513,65 @@ private lemma auxRealHasDerivAt (k : ℕ) (x : ℝ) (hx : x ≠ 0) :
     field_simp
   rwa [hfun, hval]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxRealHasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxRealHasDerivAt := @_root_.auxRealHasDerivAt_path
+
 
 /--
 [auxRealFunContOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxRealFunContOn (k : ℕ) (m : ℕ) (hm : 1 ≤ m) :
+private lemma auxRealFunContOn_path (k : ℕ) (m : ℕ) (hm : 1 ≤ m) :
   ContinuousOn (fun x : ℝ => Real.log x ^ k / x) (Set.uIcc (1 : ℝ) (m : ℝ)) := by
   have hpos : ∀ x ∈ Set.uIcc (1 : ℝ) (m : ℝ), x ≠ 0 := by
     intro x hx
-    exact ne_of_gt (auxUiccPos m hm x hx)
+    exact ne_of_gt (auxUiccPos_path m hm x hx)
   refine ContinuousOn.div ?_ continuousOn_id (fun x hx => hpos x hx)
   exact (Real.continuousOn_log.mono (fun x hx => by simpa using hpos x hx)).pow k
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxRealFunContOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxRealFunContOn := @_root_.auxRealFunContOn_path
+
 
 /--
 [auxRealInt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxRealInt (k m : ℕ) (hm : 1 ≤ m) :
+private lemma auxRealInt_path (k m : ℕ) (hm : 1 ≤ m) :
   (∫ x in (1 : ℝ)..(m : ℝ), (Real.log x ^ k / x)) =
     Real.log (m : ℝ) ^ (k + 1) / ((k : ℝ) + 1) := by
   have hderiv : ∀ x ∈ Set.uIcc (1 : ℝ) (m : ℝ),
     HasDerivAt (fun y : ℝ => Real.log y ^ (k + 1) / ((k : ℝ) + 1))
       (Real.log x ^ k / x) x := by
     intro x hx
-    exact auxRealHasDerivAt k x (ne_of_gt (auxUiccPos m hm x hx))
+    exact auxRealHasDerivAt_path k x (ne_of_gt (auxUiccPos_path m hm x hx))
   have hint : IntervalIntegrable (fun x : ℝ => Real.log x ^ k / x)
     MeasureTheory.volume (1 : ℝ) (m : ℝ) :=
-    (auxRealFunContOn k m hm).intervalIntegrable
+    (auxRealFunContOn_path k m hm).intervalIntegrable
   have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint
   have h1 : Real.log (1 : ℝ) ^ (k + 1) / ((k : ℝ) + 1) = 0 := by
     simp
   rw [hftc]
   simp only [h1, sub_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxRealInt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxRealInt := @_root_.auxRealInt_path
+
 
 /--
 [auxJAtOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxJAtOne (k m : ℕ) (hm : 1 ≤ m) :
+private lemma auxJAtOne_path (k m : ℕ) (hm : 1 ≤ m) :
   JFun k m 1 = (-1 : ℂ) ^ k * (((Real.log (m : ℝ) ^ (k + 1) / ((k : ℝ) + 1) : ℝ) : ℂ)) := by
   have hpoint : ∀ t : ℝ,
     ((-(Real.log t : ℂ)) ^ k * ((t : ℂ) ^ (-(1 : ℂ)))) =
@@ -530,46 +597,55 @@ private lemma auxJAtOne (k m : ℕ) (hm : 1 ≤ m) :
     intro t _
     exact hpoint t
   rw [hJ, intervalIntegral.integral_const_mul, intervalIntegral.integral_ofReal,
-    auxRealInt k m hm]
+    auxRealInt_path k m hm]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxJAtOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxJAtOne := @_root_.auxJAtOne_path
+
 
 /--
 [auxSDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxSDifferentiable (m : ℕ) : Differentiable ℂ (SFun m) := by
+private lemma auxSDifferentiable_path (m : ℕ) : Differentiable ℂ (SFun m) := by
   have hF : ∀ n ∈ Finset.Icc 1 m, Differentiable ℂ (fun s : ℂ => ((n : ℂ) ^ (-s))) := by
     intro n hn
-    apply auxNatCpowDifferentiable
+    apply auxNatCpowDifferentiable_path
     have h1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
     omega
   exact Differentiable.fun_sum hF
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxSDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxSDifferentiable := @_root_.auxSDifferentiable_path
+
 
 /--
 [auxEDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxEDifferentiable (m : ℕ) (hm : 1 ≤ m) : Differentiable ℂ (EFun m) := by
-  have hS := auxSDifferentiable m
-  have hI := auxIDifferentiable m hm
+private lemma auxEDifferentiable_path (m : ℕ) (hm : 1 ≤ m) : Differentiable ℂ (EFun m) := by
+  have hS := auxSDifferentiable_path m
+  have hI := auxIDifferentiable_path m hm
   exact hS.sub hI
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxEDifferentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxEDifferentiable := @_root_.auxEDifferentiable_path
+
 
 /--
 [auxIterDerivSub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIterDerivSub (f g : ℂ → ℂ) (hf : Differentiable ℂ f)
+private lemma auxIterDerivSub_path (f g : ℂ → ℂ) (hf : Differentiable ℂ f)
   (hg : Differentiable ℂ g) (k : ℕ) :
   iteratedDeriv k (fun s => f s - g s) =
     fun s => iteratedDeriv k f s - iteratedDeriv k g s := by
@@ -590,15 +666,18 @@ private lemma auxIterDerivSub (f g : ℂ → ℂ) (hf : Differentiable ℂ f)
     rw [hsub]
     simp only [iteratedDeriv_succ]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIterDerivSub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIterDerivSub := @_root_.auxIterDerivSub_path
+
 
 /--
 [auxSumComplexEqReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxSumComplexEqReal (k m : ℕ) :
+private lemma auxSumComplexEqReal_path (k m : ℕ) :
   (∑ n ∈ Finset.Icc 1 m, ((((Real.log (n : ℝ))) : ℂ) ^ k / (n : ℂ))) =
     (((∑ j ∈ Finset.Icc 1 m, Real.log (j : ℝ) ^ k / (j : ℝ) : ℝ)) : ℂ) := by
   rw [Complex.ofReal_sum]
@@ -609,30 +688,33 @@ private lemma auxSumComplexEqReal (k m : ℕ) :
     (Complex.ofReal_pow _ _).symm
   rw [hn, hpow, ← Complex.ofReal_div]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxSumComplexEqReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxSumComplexEqReal := @_root_.auxSumComplexEqReal_path
+
 
 /--
 [auxIterDerivE](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIterDerivE (k m : ℕ) (hm : 1 ≤ m) :
+private lemma auxIterDerivE_path (k m : ℕ) (hm : 1 ≤ m) :
   iteratedDeriv k (EFun m) 1 = (-1 : ℂ) ^ k * (((chapter7StieltjesApprox k m : ℝ)) : ℂ) := by
-  have hS := auxSDifferentiable m
-  have hI := auxIDifferentiable m hm
-  have hsub := auxIterDerivSub (SFun m) (IFun m) hS hI k
+  have hS := auxSDifferentiable_path m
+  have hI := auxIDifferentiable_path m hm
+  have hsub := auxIterDerivSub_path (SFun m) (IFun m) hS hI k
   have hEfun : EFun m = fun s => SFun m s - IFun m s := rfl
   have hE : iteratedDeriv k (EFun m) 1 =
     iteratedDeriv k (SFun m) 1 - iteratedDeriv k (IFun m) 1 := by
     rw [hEfun, hsub]
   have hS1 : iteratedDeriv k (SFun m) 1 =
     (-1 : ℂ) ^ k * ∑ n ∈ Finset.Icc 1 m, ((((Real.log (n : ℝ))) : ℂ) ^ k / (n : ℂ)) :=
-    auxFinsetSumDeriv m k
+    auxFinsetSumDeriv_path m k
   have hI1 : iteratedDeriv k (IFun m) 1 = JFun k m 1 := by
-    have h := auxIterDerivI m k hm
+    have h := auxIterDerivI_path m k hm
     exact congrFun h 1
-  rw [hE, hS1, hI1, auxJAtOne k m hm, auxSumComplexEqReal k m]
+  rw [hE, hS1, hI1, auxJAtOne_path k m hm, auxSumComplexEqReal_path k m]
   have happrox : (chapter7StieltjesApprox k m : ℝ) =
     (∑ j ∈ Finset.Icc 1 m, Real.log (j : ℝ) ^ k / (j : ℝ)) -
       Real.log (m : ℝ) ^ (k + 1) / ((k : ℝ) + 1) := by
@@ -640,15 +722,18 @@ private lemma auxIterDerivE (k m : ℕ) (hm : 1 ≤ m) :
   rw [happrox, Complex.ofReal_sub]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIterDerivE](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIterDerivE := @_root_.auxIterDerivE_path
+
 
 /--
 [auxCpowContOnIcc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxCpowContOnIcc (a b : ℝ) (ha : 0 < a) (hab : a ≤ b) (s : ℂ) :
+private lemma auxCpowContOnIcc_path (a b : ℝ) (ha : 0 < a) (hab : a ≤ b) (s : ℂ) :
   ContinuousOn (fun t : ℝ => ((t : ℂ) ^ (-s))) (Set.uIcc a b) := by
   have hbase : ContinuousOn (fun t : ℝ => (t : ℂ)) (Set.uIcc a b) :=
     Complex.continuous_ofReal.continuousOn
@@ -662,15 +747,18 @@ private lemma auxCpowContOnIcc (a b : ℝ) (ha : 0 < a) (hab : a ≤ b) (s : ℂ
     linarith
   exact Complex.ofReal_mem_slitPlane.mpr hpos
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxCpowContOnIcc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxCpowContOnIcc := @_root_.auxCpowContOnIcc_path
+
 
 /--
 [auxIncrementEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIncrementEq (m : ℕ) (hm : 1 ≤ m) (s : ℂ) :
+private lemma auxIncrementEq_path (m : ℕ) (hm : 1 ≤ m) (s : ℂ) :
   EFun (m + 1) s - EFun m s =
     ∫ t in (m : ℝ)..((m + 1 : ℕ) : ℝ), ((((m + 1 : ℕ) : ℂ) ^ (-s)) - ((t : ℂ) ^ (-s))) := by
   have hsum : SFun (m + 1) s - SFun m s = (((m + 1 : ℕ) : ℂ) ^ (-s)) := by
@@ -684,11 +772,11 @@ private lemma auxIncrementEq (m : ℕ) (hm : 1 ≤ m) (s : ℂ) :
   have h1m1 : (1 : ℝ) ≤ ((m + 1 : ℕ) : ℝ) := le_trans h1m hm1
   have hcont1 : ContinuousOn (fun t : ℝ => ((t : ℂ) ^ (-s)))
     (Set.uIcc (1 : ℝ) (m : ℝ)) :=
-    auxCpowContOnIcc 1 (m : ℝ) (by norm_num) h1m s
+    auxCpowContOnIcc_path 1 (m : ℝ) (by norm_num) h1m s
   have hcont2 : ContinuousOn (fun t : ℝ => ((t : ℂ) ^ (-s)))
     (Set.uIcc (m : ℝ) (((m + 1 : ℕ)) : ℝ)) := by
     have hpos : 0 < (m : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num) hm)
-    exact auxCpowContOnIcc (m : ℝ) (((m + 1 : ℕ)) : ℝ) hpos hm1 s
+    exact auxCpowContOnIcc_path (m : ℝ) (((m + 1 : ℕ)) : ℝ) hpos hm1 s
   have hint1 : IntervalIntegrable (fun t : ℝ => ((t : ℂ) ^ (-s)))
     MeasureTheory.volume (1 : ℝ) (m : ℝ) := hcont1.intervalIntegrable
   have hint2 : IntervalIntegrable (fun t : ℝ => ((t : ℂ) ^ (-s)))
@@ -718,15 +806,18 @@ private lemma auxIncrementEq (m : ℕ) (hm : 1 ≤ m) (s : ℂ) :
   simp only [EFun]
   linear_combination hsum - hI
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIncrementEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIncrementEq := @_root_.auxIncrementEq_path
+
 
 /--
 [auxRealDerivBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxRealDerivBound (m : ℕ) (hm : 1 ≤ m) (s : ℂ) (hs : 0 < s.re)
+private lemma auxRealDerivBound_path (m : ℕ) (hm : 1 ≤ m) (s : ℂ) (hs : 0 < s.re)
   (t : ℝ) (ht : t ∈ Set.Icc (m : ℝ) (((m + 1 : ℕ)) : ℝ)) :
   HasDerivWithinAt (fun y : ℝ => ((y : ℂ) ^ (-s))) ((-s) * ((t : ℂ) ^ (-s - 1)))
     (Set.Icc (m : ℝ) (((m + 1 : ℕ)) : ℝ)) t ∧
@@ -759,17 +850,20 @@ private lemma auxRealDerivBound (m : ℕ) (hm : 1 ≤ m) (s : ℂ) (hs : 0 < s.r
     mul_le_mul_of_nonneg_left hrpow_le (norm_nonneg s)
   exact ⟨hwithin, by rw [hnorm]; exact hle⟩
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxRealDerivBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxRealDerivBound := @_root_.auxRealDerivBound_path
+
 
 /--
 [auxIncrementBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIncrementBound (m : ℕ) (hm : 1 ≤ m) (s : ℂ) (hs : 0 < s.re) :
+private lemma auxIncrementBound_path (m : ℕ) (hm : 1 ≤ m) (s : ℂ) (hs : 0 < s.re) :
   ‖EFun (m + 1) s - EFun m s‖ ≤ ‖s‖ * ((m : ℝ) ^ (-s.re - 1)) := by
-  have hEq := auxIncrementEq m hm s
+  have hEq := auxIncrementEq_path m hm s
   rw [hEq]
   set C : ℝ := ‖s‖ * ((m : ℝ) ^ (-s.re - 1)) with hC
   have hCnonneg : 0 ≤ C := by
@@ -783,11 +877,11 @@ private lemma auxIncrementBound (m : ℕ) (hm : 1 ≤ m) (s : ℂ) (hs : 0 < s.r
     HasDerivWithinAt (fun y : ℝ => ((y : ℂ) ^ (-s))) ((-s) * ((x : ℂ) ^ (-s - 1)))
       (Set.Icc (m : ℝ) (((m + 1 : ℕ)) : ℝ)) x := by
     intro x hx
-    exact (auxRealDerivBound m hm s hs x hx).1
+    exact (auxRealDerivBound_path m hm s hs x hx).1
   have hbound : ∀ x ∈ Set.Icc (m : ℝ) (((m + 1 : ℕ)) : ℝ),
     ‖(-s) * ((x : ℂ) ^ (-s - 1))‖ ≤ C := by
     intro x hx
-    exact (auxRealDerivBound m hm s hs x hx).2
+    exact (auxRealDerivBound_path m hm s hs x hx).2
   have hM1 : ((m + 1 : ℕ) : ℝ) ∈ Set.Icc (m : ℝ) (((m + 1 : ℕ)) : ℝ) :=
     Set.mem_Icc.mpr ⟨hm1, le_rfl⟩
   have hpoint : ∀ t ∈ Set.uIoc (m : ℝ) (((m + 1 : ℕ)) : ℝ),
@@ -827,72 +921,90 @@ private lemma auxIncrementBound (m : ℕ) (hm : 1 ≤ m) (s : ℂ) (hs : 0 < s.r
     rw [hsub, abs_one]
   rwa [habs, mul_one] at hIntBound
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIncrementBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIncrementBound := @_root_.auxIncrementBound_path
+
 
 /--
 [auxUOpen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxUOpen : IsOpen USet := by
+private lemma auxUOpen_path : IsOpen USet := by
   have h : USet = { s : ℂ | (0 : ℝ) < s.re } := rfl
   rw [h]
   exact isOpen_lt continuous_const Complex.continuous_re
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxUOpen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxUOpen := @_root_.auxUOpen_path
+
 
 /--
 [auxUConvex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxUConvex : Convex ℝ USet :=
+private lemma auxUConvex_path : Convex ℝ USet :=
   convex_halfSpace_re_gt 0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxUConvex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxUConvex := @_root_.auxUConvex_path
+
 
 /--
 [auxUPreconnected](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxUPreconnected : IsPreconnected USet :=
+private lemma auxUPreconnected_path : IsPreconnected USet :=
   auxUConvex.isPreconnected
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxUPreconnected](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxUPreconnected := @_root_.auxUPreconnected_path
+
 
 /--
 [auxMemUOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxMemUOne : (1 : ℂ) ∈ USet := by
+private lemma auxMemUOne_path : (1 : ℂ) ∈ USet := by
   simp [USet]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxMemUOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxMemUOne := @_root_.auxMemUOne_path
+
 
 /--
 [auxMemUTwo](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxMemUTwo : (2 : ℂ) ∈ USet := by
+private lemma auxMemUTwo_path : (2 : ℂ) ∈ USet := by
   simp [USet]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxMemUTwo](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxMemUTwo := @_root_.auxMemUTwo_path
+
 
 /--
 [auxUniformOnCompact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxUniformOnCompact (K : Set ℂ) (hKU : K ⊆ USet) (hK : IsCompact K) :
+private lemma auxUniformOnCompact_path (K : Set ℂ) (hKU : K ⊆ USet) (hK : IsCompact K) :
   TendstoUniformlyOn HFun GFun atTop K := by
   obtain rfl | hne := K.eq_empty_or_nonempty
   · exact tendstoUniformlyOn_empty
@@ -919,7 +1031,7 @@ private lemma auxUniformOnCompact (K : Set ℂ) (hKU : K ⊆ USet) (hK : IsCompa
       have hm : 1 ≤ n + 1 := Nat.le_add_left 1 n
       have hsU : s ∈ USet := hKU hs
       have hsre : 0 < s.re := hsU
-      have hinc := auxIncrementBound (n + 1) hm s hsre
+      have hinc := auxIncrementBound_path (n + 1) hm s hsre
       have hδs : δ ≤ s.re := hδle s hs
       have hRs : ‖s‖ ≤ R := hRle s hs
       have hexp_le : -s.re - 1 ≤ -1 - δ := by linarith
@@ -970,51 +1082,63 @@ private lemma auxUniformOnCompact (K : Set ℂ) (hKU : K ⊆ USet) (hK : IsCompa
     rw [hdist]
     exact hN s hs
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxUniformOnCompact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxUniformOnCompact := @_root_.auxUniformOnCompact_path
+
 
 /--
 [auxHToGLocallyUniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxHToGLocallyUniform :
+private lemma auxHToGLocallyUniform_path :
   TendstoLocallyUniformlyOn HFun GFun atTop USet :=
-  (tendstoLocallyUniformlyOn_iff_forall_isCompact auxUOpen).mpr auxUniformOnCompact
+  (tendstoLocallyUniformlyOn_iff_forall_isCompact auxUOpen_path).mpr auxUniformOnCompact_path
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxHToGLocallyUniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxHToGLocallyUniform := @_root_.auxHToGLocallyUniform_path
+
 
 /--
 [auxHDifferentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxHDifferentiableOn :
+private lemma auxHDifferentiableOn_path :
   ∀ᶠ n in atTop, DifferentiableOn ℂ (HFun n) USet :=
   Filter.Eventually.of_forall
-    (fun n => (auxEDifferentiable (n + 1) (Nat.le_add_left 1 n)).differentiableOn)
+    (fun n => (auxEDifferentiable_path (n + 1) (Nat.le_add_left 1 n)).differentiableOn)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxHDifferentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxHDifferentiableOn := @_root_.auxHDifferentiableOn_path
+
 
 /--
 [auxGDifferentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxGDifferentiableOn : DifferentiableOn ℂ GFun USet :=
-  auxHToGLocallyUniform.differentiableOn auxHDifferentiableOn auxUOpen
+private lemma auxGDifferentiableOn_path : DifferentiableOn ℂ GFun USet :=
+  auxHToGLocallyUniform.differentiableOn auxHDifferentiableOn_path auxUOpen_path
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxGDifferentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxGDifferentiableOn := @_root_.auxGDifferentiableOn_path
+
 
 /--
 [auxSumIccEqRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxSumIccEqRange (f : ℕ → ℂ) (m : ℕ) :
+private lemma auxSumIccEqRange_path (f : ℕ → ℂ) (m : ℕ) :
   ∑ n ∈ Finset.Icc 1 m, f n = ∑ n ∈ Finset.range m, f (n + 1) := by
   induction m with
   | zero =>
@@ -1023,15 +1147,18 @@ private lemma auxSumIccEqRange (f : ℕ → ℂ) (m : ℕ) :
   | succ m ih =>
     rw [Finset.sum_Icc_succ_top (by omega : 1 ≤ m + 1), Finset.sum_range_succ, ih]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxSumIccEqRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxSumIccEqRange := @_root_.auxSumIccEqRange_path
+
 
 /--
 [auxSToZeta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxSToZeta (s : ℂ) (hs : 1 < s.re) :
+private lemma auxSToZeta_path (s : ℂ) (hs : 1 < s.re) :
   Tendsto (fun m : ℕ => SFun (m + 1) s) atTop (𝓝 (riemannZeta s)) := by
   have hzeta0 := zeta_eq_tsum_one_div_nat_add_one_cpow hs
   have hcast : ∀ n : ℕ, ((((n + 1 : ℕ)) : ℂ)) = ((n : ℂ) + 1) := by
@@ -1062,21 +1189,24 @@ private lemma auxSToZeta (s : ℂ) (hs : 1 < s.re) :
     ∑ n ∈ Finset.range (m + 1), (1 / ((((n + 1 : ℕ)) : ℂ) ^ s)) := by
     intro m
     simp only [SFun]
-    rw [auxSumIccEqRange (fun n : ℕ => ((n : ℂ) ^ (-s))) (m + 1)]
+    rw [auxSumIccEqRange_path (fun n : ℕ => ((n : ℂ) ^ (-s))) (m + 1)]
     apply Finset.sum_congr rfl
     intro n _
     rw [Complex.cpow_neg, one_div]
   simpa [heq] using hshift
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxSToZeta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxSToZeta := @_root_.auxSToZeta_path
+
 
 /--
 [auxIToInv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxIToInv (s : ℂ) (hs : 1 < s.re) :
+private lemma auxIToInv_path (s : ℂ) (hs : 1 < s.re) :
   Tendsto (fun m : ℕ => IFun (m + 1) s) atTop (𝓝 (1 / (s - 1))) := by
   have hsne1 : s ≠ 1 := by
     intro h
@@ -1145,22 +1275,25 @@ private lemma auxIToInv (s : ℂ) (hs : 1 < s.re) :
   rw [heq2] at hlim
   simpa [hIF] using hlim
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxIToInv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxIToInv := @_root_.auxIToInv_path
+
 
 /--
 [auxHToZeta0OnGtOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxHToZeta0OnGtOne (s : ℂ) (hs : 1 < s.re) :
+private lemma auxHToZeta0OnGtOne_path (s : ℂ) (hs : 1 < s.re) :
   Tendsto (fun m : ℕ => HFun m s) atTop (𝓝 (riemannZeta₀ s)) := by
   have hsne1 : s ≠ 1 := by
     intro h
     rw [h] at hs
     simp at hs
-  have hS := auxSToZeta s hs
-  have hI := auxIToInv s hs
+  have hS := auxSToZeta_path s hs
+  have hI := auxIToInv_path s hs
   have hsub := hS.sub hI
   have heq : riemannZeta s - 1 / (s - 1) = riemannZeta₀ s := by
     rw [riemannZeta_eq_inv_sub_add hsne1, one_div, add_sub_cancel_left]
@@ -1170,85 +1303,97 @@ private lemma auxHToZeta0OnGtOne (s : ℂ) (hs : 1 < s.re) :
     rfl
   rwa [hfun] at hsub
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxHToZeta0OnGtOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxHToZeta0OnGtOne := @_root_.auxHToZeta0OnGtOne_path
+
 
 /--
 [auxGEqZeta0OnGtOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxGEqZeta0OnGtOne : Set.EqOn GFun riemannZeta₀ { s : ℂ | 1 < s.re } := by
+private lemma auxGEqZeta0OnGtOne_path : Set.EqOn GFun riemannZeta₀ { s : ℂ | 1 < s.re } := by
   intro s hs
   simp only [Set.mem_ofPred_eq] at hs
   have hsU : s ∈ USet := by
     simp only [USet, Set.mem_ofPred_eq]
     linarith
   have hG := auxHToGLocallyUniform.tendsto_at hsU
-  have hZ := auxHToZeta0OnGtOne s hs
+  have hZ := auxHToZeta0OnGtOne_path s hs
   exact tendsto_nhds_unique hG hZ
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxGEqZeta0OnGtOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxGEqZeta0OnGtOne := @_root_.auxGEqZeta0OnGtOne_path
+
 
 /--
 [auxGEqZeta0OnU](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxGEqZeta0OnU : Set.EqOn GFun riemannZeta₀ USet := by
+private lemma auxGEqZeta0OnU_path : Set.EqOn GFun riemannZeta₀ USet := by
   have hGana : AnalyticOnNhd ℂ GFun USet :=
-    auxGDifferentiableOn.analyticOnNhd auxUOpen
+    auxGDifferentiableOn.analyticOnNhd auxUOpen_path
   have hZana : AnalyticOnNhd ℂ riemannZeta₀ USet :=
-    differentiable_riemannZeta₀.differentiableOn.analyticOnNhd auxUOpen
+    differentiable_riemannZeta₀.differentiableOn.analyticOnNhd auxUOpen_path
   have hVopen : IsOpen { s : ℂ | (1 : ℝ) < s.re } :=
     isOpen_lt continuous_const Complex.continuous_re
   have h2memV : (2 : ℂ) ∈ { s : ℂ | (1 : ℝ) < s.re } := by simp
   have hVmem : { s : ℂ | (1 : ℝ) < s.re } ∈ 𝓝 (2 : ℂ) := hVopen.mem_nhds h2memV
   have hev : GFun =ᶠ[𝓝 (2 : ℂ)] riemannZeta₀ := by
     filter_upwards [hVmem] with s hs
-    exact auxGEqZeta0OnGtOne hs
+    exact auxGEqZeta0OnGtOne_path hs
   exact AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq hGana hZana
-    auxUPreconnected auxMemUTwo hev
+    auxUPreconnected_path auxMemUTwo_path hev
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxGEqZeta0OnU](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxGEqZeta0OnU := @_root_.auxGEqZeta0OnU_path
+
 
 /--
 [auxHToZeta0LocallyUniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxHToZeta0LocallyUniform :
+private lemma auxHToZeta0LocallyUniform_path :
   TendstoLocallyUniformlyOn HFun riemannZeta₀ atTop USet :=
-  auxHToGLocallyUniform.congr_right auxGEqZeta0OnU
+  auxHToGLocallyUniform.congr_right auxGEqZeta0OnU_path
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxHToZeta0LocallyUniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxHToZeta0LocallyUniform := @_root_.auxHToZeta0LocallyUniform_path
+
 
 /--
 [auxDerivIterConverge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxDerivIterConverge (j : ℕ) :
+private lemma auxDerivIterConverge_path (j : ℕ) :
   TendstoLocallyUniformlyOn (fun m : ℕ => deriv^[j] (HFun m))
     (deriv^[j] riemannZeta₀) atTop USet := by
   induction j with
   | zero =>
-    simpa [Function.iterate_zero] using auxHToZeta0LocallyUniform
+    simpa [Function.iterate_zero] using auxHToZeta0LocallyUniform_path
   | succ j ih =>
     have hF : ∀ᶠ n in atTop, DifferentiableOn ℂ (deriv^[j] (HFun n)) USet := by
       refine Filter.Eventually.of_forall (fun n => ?_)
       have hdiff : Differentiable ℂ (HFun n) :=
-        auxEDifferentiable (n + 1) (Nat.le_add_left 1 n)
+        auxEDifferentiable_path (n + 1) (Nat.le_add_left 1 n)
       have hCD : ContDiff ℂ ⊤ (HFun n) := hdiff.contDiff
       have hiter : Differentiable ℂ (iteratedDeriv j (HFun n)) :=
         hCD.differentiable_iteratedDeriv j (by simp)
       have heq : deriv^[j] (HFun n) = iteratedDeriv j (HFun n) :=
         (iteratedDeriv_eq_iterate).symm
       rwa [heq]
-    have hderiv := ih.deriv hF auxUOpen
+    have hderiv := ih.deriv hF auxUOpen_path
     have heqF : (deriv ∘ (fun m : ℕ => deriv^[j] (HFun m))) =
       (fun m : ℕ => deriv^[j + 1] (HFun m)) := by
       funext m
@@ -1260,19 +1405,22 @@ private lemma auxDerivIterConverge (j : ℕ) :
       rfl
     rwa [heqF, heqLim] at hderiv
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxDerivIterConverge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxDerivIterConverge := @_root_.auxDerivIterConverge_path
+
 
 /--
 [auxCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxCoeff (c : ℕ → ℝ)
+private lemma auxCoeff_path (c : ℕ → ℝ)
   (hc : ∀ k : ℕ, Tendsto (chapter7StieltjesApprox k) atTop (𝓝 (c k))) (k : ℕ) :
   iteratedDeriv k riemannZeta₀ 1 = (-1 : ℂ) ^ k * (c k : ℂ) := by
-  have hconv := auxDerivIterConverge k
-  have hAt := hconv.tendsto_at auxMemUOne
+  have hconv := auxDerivIterConverge_path k
+  have hAt := hconv.tendsto_at auxMemUOne_path
   have heqIter : ∀ f : ℂ → ℂ, ∀ x : ℂ, deriv^[k] f x = iteratedDeriv k f x := by
     intro f x
     exact congrFun (iteratedDeriv_eq_iterate).symm x
@@ -1286,7 +1434,7 @@ private lemma auxCoeff (c : ℕ → ℝ)
       rw [heqIter]
       have hH : HFun m = EFun (m + 1) := rfl
       rw [hH]
-      exact auxIterDerivE k (m + 1) (Nat.le_add_left 1 m)
+      exact auxIterDerivE_path k (m + 1) (Nat.le_add_left 1 m)
     have heq2 : deriv^[k] riemannZeta₀ 1 = iteratedDeriv k riemannZeta₀ 1 := heqIter _ _
     rw [heq2] at h1
     exact h1.congr (fun m => heq1 m)
@@ -1300,15 +1448,18 @@ private lemma auxCoeff (c : ℕ → ℝ)
     Filter.Tendsto.const_mul ((-1 : ℂ) ^ k) hOfReal
   exact tendsto_nhds_unique hleft hright
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxCoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxCoeff := @_root_.auxCoeff_path
+
 
 /--
 [auxStep0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-private lemma auxStep0 (c : ℕ → ℝ)
+private lemma auxStep0_path (c : ℕ → ℝ)
   (hcoeff : ∀ k : ℕ, iteratedDeriv k riemannZeta₀ 1 = (-1 : ℂ) ^ k * (c k : ℂ))
   (s : ℂ) (hs : s ≠ 1) :
   HasSum (chapter7StieltjesLaurentTerm c s) (riemannZeta s - 1 / (s - 1)) := by
@@ -1322,15 +1473,18 @@ private lemma auxStep0 (c : ℕ → ℝ)
   simp [chapter7StieltjesLaurentTerm, smul_eq_mul]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence
+/--
+[auxStep0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullirecurrence.auxStep0 := @_root_.auxStep0_path
+
 
 /--
 [ramanujan_part1_ch7_entry13_bernoullirecurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullirecurrence.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch7_entry13_bernoullirecurrence
+private lemma ramanujan_part1_ch7_entry13_bernoullirecurrence_path
   {c : ℕ → ℝ}
 -- given
   (hc : ∀ k : ℕ, Tendsto (chapter7StieltjesApprox k) atTop (𝓝 (c k))) :
@@ -1341,11 +1495,9 @@ lemma ramanujan_part1_ch7_entry13_bernoullirecurrence
 -- proof
   intro s hs
   have hcoeff : ∀ k : ℕ, iteratedDeriv k riemannZeta₀ 1 = (-1 : ℂ) ^ k * (c k : ℂ) :=
-    auxCoeff c hc
-  exact auxStep0 c hcoeff s hs
-end
-
+    auxCoeff_path c hc
+  exact auxStep0_path c hcoeff s hs
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

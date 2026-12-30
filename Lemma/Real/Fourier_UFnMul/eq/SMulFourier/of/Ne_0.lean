@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.Fourier.Scaling.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.Fourier.Scaling.Part2
 open scoped FourierTransform
 open MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Real
 
 /--
 [Scaling](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Fourier/Scaling.lean)
 -/
 @[path]
-lemma fourier_comp_mul_left
+private lemma main
 -- given
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {a : ℝ}
@@ -33,7 +34,6 @@ lemma fourier_comp_mul_left
   simp_rw [← hg]
   rw [Measure.integral_comp_mul_left g a, abs_inv]
 
-end Real
 
 -- created on 2026-10-10
--- updated on 2026-10-26
+-- updated on 2026-12-30

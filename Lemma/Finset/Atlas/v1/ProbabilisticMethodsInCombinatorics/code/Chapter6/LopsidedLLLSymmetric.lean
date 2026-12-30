@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.LopsidedLLL
-import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.LopsidedLLL
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.LopsidedLLL
+public import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.LopsidedLLL
 open MeasureTheory ProbabilityTheory ENNReal Set Finset Real
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LopsidedLLL
 
 /--
 [exp_neg_inv_le_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/LopsidedLLLSymmetric.lean)
 -/
 @[path]
-lemma exp_neg_inv_le_real
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -27,15 +28,18 @@ lemma exp_neg_inv_le_real
     linarith [Real.add_one_le_exp (1 / (m : ℝ))]
   rwa [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by positivity), inv_div]
 
-end LopsidedLLL
 
-namespace LopsidedLLL
+/--
+[exp_neg_inv_le_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/LopsidedLLLSymmetric.lean)
+-/
+public abbrev LopsidedLLL.exp_neg_inv_le_real := @_root_.main
+
 
 /--
 [one_sub_inv_pow_ge_inv_exp_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/LopsidedLLLSymmetric.lean)
 -/
 @[path]
-lemma one_sub_inv_pow_ge_inv_exp_real
+private lemma one_sub_inv_pow_ge_inv_exp_real_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -51,17 +55,20 @@ lemma one_sub_inv_pow_ge_inv_exp_real
     calc rexp (-1) = rexp ((m : ℕ) * (-(1 / (m : ℝ)))) := by congr 1; field_simp
       _ = rexp (-(1 / (m : ℝ))) ^ (m : ℕ) := by rw [Real.exp_nat_mul]
       _ ≤ ((m : ℝ) / ((m : ℝ) + 1)) ^ m :=
-        pow_le_pow_left₀ (le_of_lt (Real.exp_pos _)) (exp_neg_inv_le_real m hm_pos) m
+        pow_le_pow_left₀ (le_of_lt (Real.exp_pos _)) (main m hm_pos) m
 
-end LopsidedLLL
 
-namespace LopsidedLLL
+/--
+[one_sub_inv_pow_ge_inv_exp_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/LopsidedLLLSymmetric.lean)
+-/
+public abbrev LopsidedLLL.one_sub_inv_pow_ge_inv_exp_real := @_root_.one_sub_inv_pow_ge_inv_exp_real_path
+
 
 /--
 [ennreal_one_sub_inv_pow_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/LopsidedLLLSymmetric.lean)
 -/
 @[path]
-lemma ennreal_one_sub_inv_pow_ge
+private lemma ennreal_one_sub_inv_pow_ge_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -79,17 +86,20 @@ lemma ennreal_one_sub_inv_pow_ge
     rw [ENNReal.toReal_sub_of_le hd1 one_ne_top, ENNReal.toReal_one, ENNReal.toReal_inv]
     simp [ENNReal.toReal_add, ENNReal.toReal_natCast]
   rw [h_toReal]
-  exact one_sub_inv_pow_ge_inv_exp_real d
+  exact one_sub_inv_pow_ge_inv_exp_real_path d
 
-end LopsidedLLL
 
-namespace LopsidedLLL
+/--
+[ennreal_one_sub_inv_pow_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/LopsidedLLLSymmetric.lean)
+-/
+public abbrev LopsidedLLL.ennreal_one_sub_inv_pow_ge := @_root_.ennreal_one_sub_inv_pow_ge_path
+
 
 /--
 [lopsided_local_lemma_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/LopsidedLLLSymmetric.lean)
 -/
 @[path]
-lemma lopsided_local_lemma_symmetric
+private lemma lopsided_local_lemma_symmetric_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -154,7 +164,7 @@ lemma lopsided_local_lemma_symmetric
       calc μ (A i) ≤ p := hprob i
         _ ≤ ((d : ENNReal) + 1)⁻¹ * ENNReal.ofReal (Real.exp (-1)) := hp_bound
         _ ≤ ((d : ENNReal) + 1)⁻¹ * (1 - ((d : ENNReal) + 1)⁻¹) ^ d :=
-          mul_le_mul' le_rfl (ennreal_one_sub_inv_pow_ge d)
+          mul_le_mul' le_rfl (ennreal_one_sub_inv_pow_ge_path d)
         _ ≤ ((d : ENNReal) + 1)⁻¹ * (1 - ((d : ENNReal) + 1)⁻¹) ^ (N i).card :=
           mul_le_mul' le_rfl (pow_le_pow_of_le_one (zero_le _) tsub_le_self (hNd i))
     have hlll := lopsided_local_lemma A hA N x hx_lt hlop hbound
@@ -162,7 +172,6 @@ lemma lopsided_local_lemma_symmetric
       pos_iff_ne_zero.mpr (prod_one_sub_ne_zero Finset.univ x (fun i _ => hx_lt i))
     exact lt_of_lt_of_le hprod_pos hlll
 
-end LopsidedLLL
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

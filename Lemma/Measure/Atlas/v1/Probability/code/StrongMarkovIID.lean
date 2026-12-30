@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.StrongMarkovIID
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.StrongMarkovIID
 open MeasureTheory ProbabilityTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [identDistrib_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma identDistrib_tail
+private lemma main
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -21,11 +24,17 @@ lemma identDistrib_tail
 -- proof
   hX_id (n + k + 1) 0
 
+
+/--
+[identDistrib_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev identDistrib_tail := @_root_.main
+
 /--
 [indep_stopping_time_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma indep_stopping_time_tail
+private lemma indep_stopping_time_tail_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -70,11 +79,17 @@ lemma indep_stopping_time_tail
     exact hle' _ hcomap
   exact (hindep.indepSet_of_measurableSet hTn_meas hA_meas).measure_inter_eq_mul
 
+
+/--
+[indep_stopping_time_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev indep_stopping_time_tail := @_root_.indep_stopping_time_tail_path
+
 /--
 [measurableSet_stoppingTime_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma measurableSet_stoppingTime_eq
+private lemma measurableSet_stoppingTime_eq_path
   {m : MeasurableSpace Ω}
   {f : Filtration ℕ m}
   {T : Ω → ℕ}
@@ -88,11 +103,17 @@ lemma measurableSet_stoppingTime_eq
   have : {ω : Ω | T ω = n} = {ω : Ω | (T ω : ℕ∞) = ↑n} := by ext ω; simp [Nat.cast_inj]
   rw [this]; exact (f.le n) _ h
 
+
+/--
+[measurableSet_stoppingTime_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev measurableSet_stoppingTime_eq := @_root_.measurableSet_stoppingTime_eq_path
+
 /--
 [aemeasurable_postStoppingTimeSeq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma aemeasurable_postStoppingTimeSeq
+private lemma aemeasurable_postStoppingTimeSeq_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -132,11 +153,17 @@ lemma aemeasurable_postStoppingTimeSeq
   filter_upwards [hall] with ω hω
   exact hω (T ω + k + 1)
 
+
+/--
+[aemeasurable_postStoppingTimeSeq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev aemeasurable_postStoppingTimeSeq := @_root_.aemeasurable_postStoppingTimeSeq_path
+
 /--
 [strong_markov_iid_identDistrib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma strong_markov_iid_identDistrib
+private lemma strong_markov_iid_identDistrib_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -154,7 +181,7 @@ lemma strong_markov_iid_identDistrib
 -- imply
   IdentDistrib (postStoppingTimeSeq X T k) (X 0) μ μ := by
 -- proof
-  have haem := aemeasurable_postStoppingTimeSeq
+  have haem := aemeasurable_postStoppingTimeSeq_path
     (fun i => (hX_id i 0).aemeasurable_fst) hT (k := k)
   refine ⟨haem, (hX_id 0 0).aemeasurable_fst, ?_⟩
   apply Measure.ext
@@ -176,31 +203,37 @@ lemma strong_markov_iid_identDistrib
     ({ω | T ω = n} ∩ (X (n + k + 1)) ⁻¹' A) μ := by
     intro n
     have hTset : MeasurableSet {ω | T ω = n} :=
-      measurableSet_stoppingTime_eq (n := n) hT
+      measurableSet_stoppingTime_eq_path (n := n) hT
     have hXset : MeasurableSet ((X (n + k + 1)) ⁻¹' A) := hX_meas (n + k + 1) hA
     exact (hTset.inter hXset).nullMeasurableSet
   rw [measure_iUnion₀ (fun i j hij => (hdisj hij).aedisjoint) hnull]
   have key : ∀ n, μ ({ω | T ω = n} ∩ (X (n + k + 1)) ⁻¹' A) =
     μ {ω | T ω = n} * μ ((X 0) ⁻¹' A) := by
     intro n
-    have h1 := indep_stopping_time_tail (X := X) (f := f) (T := T) (n := n) (k := k) (A := A) hX_ind hX_meas hT hfX hA
-    have h2 := (identDistrib_tail (n := n) (k := k) hX_id).measure_preimage_eq hA
+    have h1 := indep_stopping_time_tail_path (X := X) (f := f) (T := T) (n := n) (k := k) (A := A) hX_ind hX_meas hT hfX hA
+    have h2 := (main (n := n) (k := k) hX_id).measure_preimage_eq hA
     rw [h1, h2]
   simp_rw [key, ENNReal.tsum_mul_right]
   have hsum : ∑' n, μ {ω | T ω = n} = 1 := by
     rw [← measure_iUnion (fun i j hij => by
       simp only [Function.onFun, Set.disjoint_left, Set.mem_setOf_eq]
       intro ω hi hj; exact hij (hi.symm.trans hj))
-      (fun n => measurableSet_stoppingTime_eq (n := n) hT)]
+      (fun n => measurableSet_stoppingTime_eq_path (n := n) hT)]
     have : ⋃ n, {ω : Ω | T ω = n} = Set.univ := by ext ω; simp [Set.mem_iUnion]
     rw [this]; exact measure_univ
   rw [hsum, one_mul]
+
+
+/--
+[strong_markov_iid_identDistrib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev strong_markov_iid_identDistrib := @_root_.strong_markov_iid_identDistrib_path
 
 /--
 [indep_stopping_time_tail_finset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma indep_stopping_time_tail_finset
+private lemma indep_stopping_time_tail_finset_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -252,11 +285,17 @@ lemma indep_stopping_time_tail_finset
     exact hX_ind.precomp hinj
   exact htail.measure_inter_preimage_eq_mul SF (fun k hk => hsets k hk)
 
+
+/--
+[indep_stopping_time_tail_finset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev indep_stopping_time_tail_finset := @_root_.indep_stopping_time_tail_finset_path
+
 /--
 [postStoppingTimeSeq_preimage_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma postStoppingTimeSeq_preimage_eq
+private lemma postStoppingTimeSeq_preimage_eq_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -286,28 +325,34 @@ lemma postStoppingTimeSeq_preimage_eq
   rw [measure_iUnion₀ (fun i j hij => (Disjoint.aedisjoint (by
     simp only [Set.disjoint_left, Set.mem_inter_iff, Set.mem_setOf_eq]
     intro ω ⟨hi, _⟩ ⟨hj, _⟩; exact hij (hi.symm.trans hj))))
-    (fun n => ((measurableSet_stoppingTime_eq (n := n) hT).nullMeasurableSet).inter
+    (fun n => ((measurableSet_stoppingTime_eq_path (n := n) hT).nullMeasurableSet).inter
       ((hX_meas (n + k + 1) hA).nullMeasurableSet))]
   have key : ∀ n, μ ({ω | T ω = n} ∩ (X (n + k + 1)) ⁻¹' A) =
     μ {ω | T ω = n} * μ ((X 0) ⁻¹' A) := by
     intro n
-    rw [indep_stopping_time_tail (X := X) (f := f) (T := T) (n := n) (k := k) (A := A) hX_ind hX_meas hT hfX hA]
+    rw [indep_stopping_time_tail_path (X := X) (f := f) (T := T) (n := n) (k := k) (A := A) hX_ind hX_meas hT hfX hA]
     congr 1; exact (hX_id (n + k + 1) 0).measure_preimage_eq hA
   simp_rw [key, ENNReal.tsum_mul_right]
   have hsum : ∑' n, μ {ω | T ω = n} = 1 := by
     rw [← measure_iUnion (fun i j hij => by
       simp only [Function.onFun, Set.disjoint_left, Set.mem_setOf_eq]
       intro ω hi hj; exact hij (hi.symm.trans hj))
-      (fun n => measurableSet_stoppingTime_eq (n := n) hT)]
+      (fun n => measurableSet_stoppingTime_eq_path (n := n) hT)]
     have : ⋃ n, {ω : Ω | T ω = n} = Set.univ := by ext ω; simp [Set.mem_iUnion]
     rw [this]; exact measure_univ
   rw [hsum, one_mul]
+
+
+/--
+[postStoppingTimeSeq_preimage_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev postStoppingTimeSeq_preimage_eq := @_root_.postStoppingTimeSeq_preimage_eq_path
 
 /--
 [strong_markov_iid_iIndepFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma strong_markov_iid_iIndepFun
+private lemma strong_markov_iid_iIndepFun_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -344,14 +389,14 @@ lemma strong_markov_iid_iIndepFun
     ({ω | T ω = n} ∩ ⋂ k ∈ SF, (X (n + k + 1)) ⁻¹' sets k) μ := by
     intro n
     apply NullMeasurableSet.inter
-    · exact (measurableSet_stoppingTime_eq (n := n) hT).nullMeasurableSet
+    · exact (measurableSet_stoppingTime_eq_path (n := n) hT).nullMeasurableSet
     · exact (MeasurableSet.biInter (Finset.countable_toSet SF)
       (fun k hk => hX_meas (n + k + 1) (hsets k hk))).nullMeasurableSet
   rw [measure_iUnion₀ (fun i j hij => (hdisj hij).aedisjoint) hnull]
   have key : ∀ n, μ ({ω | T ω = n} ∩ ⋂ k ∈ SF, (X (n + k + 1)) ⁻¹' sets k) =
     μ {ω | T ω = n} * ∏ k ∈ SF, μ ((X 0) ⁻¹' sets k) := by
     intro n
-    rw [indep_stopping_time_tail_finset (X := X) (f := f) (T := T) (n := n) (SF := SF) (sets := sets) hX_ind hX_meas hT hfX hsets]
+    rw [indep_stopping_time_tail_finset_path (X := X) (f := f) (T := T) (n := n) (SF := SF) (sets := sets) hX_ind hX_meas hT hfX hsets]
     congr 1
     apply Finset.prod_congr rfl
     intro k hk
@@ -361,19 +406,25 @@ lemma strong_markov_iid_iIndepFun
     rw [← measure_iUnion (fun i j hij => by
       simp only [Function.onFun, Set.disjoint_left, Set.mem_setOf_eq]
       intro ω hi hj; exact hij (hi.symm.trans hj))
-      (fun n => measurableSet_stoppingTime_eq (n := n) hT)]
+      (fun n => measurableSet_stoppingTime_eq_path (n := n) hT)]
     have : ⋃ n, {ω : Ω | T ω = n} = Set.univ := by ext ω; simp [Set.mem_iUnion]
     rw [this]; exact measure_univ
   rw [hsum, one_mul]
   apply Finset.prod_congr rfl
   intro k hk
-  exact (postStoppingTimeSeq_preimage_eq (k := k) (A := sets k) hX_id hX_ind hX_meas hT hfX (hsets k hk)).symm
+  exact (postStoppingTimeSeq_preimage_eq_path (k := k) (A := sets k) hX_id hX_ind hX_meas hT hfX (hsets k hk)).symm
+
+
+/--
+[strong_markov_iid_iIndepFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev strong_markov_iid_iIndepFun := @_root_.strong_markov_iid_iIndepFun_path
 
 /--
 [measurableSet_FT_inter_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma measurableSet_FT_inter_eq
+private lemma measurableSet_FT_inter_eq_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -397,11 +448,17 @@ lemma measurableSet_FT_inter_eq
   rw [heq]
   exact (hA2 n).inter (hT.measurableSet_eq n)
 
+
+/--
+[measurableSet_FT_inter_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev measurableSet_FT_inter_eq := @_root_.measurableSet_FT_inter_eq_path
+
 /--
 [indep_fn_tail_finset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma indep_fn_tail_finset
+private lemma indep_fn_tail_finset_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -450,11 +507,17 @@ lemma indep_fn_tail_finset
     exact hX_ind.precomp hinj
   exact htail.measure_inter_preimage_eq_mul SF (fun k hk => hsets k hk)
 
+
+/--
+[indep_fn_tail_finset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev indep_fn_tail_finset := @_root_.indep_fn_tail_finset_path
+
 /--
 [strong_markov_iid_indep_past](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma strong_markov_iid_indep_past
+private lemma strong_markov_iid_indep_past_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -484,7 +547,7 @@ lemma strong_markov_iid_indep_past
       exact ⟨fun h => ⟨T ω, rfl, h⟩, fun ⟨n, hn, h⟩ => hn ▸ h⟩
     rw [this]
     exact MeasurableSet.iUnion fun n =>
-      (measurableSet_stoppingTime_eq (n := n) hT).inter (hX_meas (n + k + 1) hs)
+      (measurableSet_stoppingTime_eq_path (n := n) hT).inter (hX_meas (n + k + 1) hs)
   have hgen1 : hT.measurableSpace = MeasurableSpace.generateFrom p1 :=
     (@MeasurableSpace.generateFrom_measurableSet Ω hT.measurableSpace).symm
   have hgen2 : ⨆ k, m_Y k = MeasurableSpace.generateFrom p2 := by
@@ -541,12 +604,12 @@ lemma strong_markov_iid_indep_past
     have hA_m : MeasurableSet A := h1 _ hA
     have hnull_AB n : NullMeasurableSet
       ((A ∩ {ω | T ω = n}) ∩ ⋂ k ∈ SF, (X (n + k + 1)) ⁻¹' C k) μ :=
-      (hA_m.inter (measurableSet_stoppingTime_eq (n := n) hT)).nullMeasurableSet |>.inter
+      (hA_m.inter (measurableSet_stoppingTime_eq_path (n := n) hT)).nullMeasurableSet |>.inter
         ((MeasurableSet.biInter (Finset.countable_toSet SF)
           (fun k hk => hX_meas (n + k + 1) (hC_meas k hk))).nullMeasurableSet)
     have hnull_B n : NullMeasurableSet
       ({ω | T ω = n} ∩ ⋂ k ∈ SF, (X (n + k + 1)) ⁻¹' C k) μ :=
-      ((measurableSet_stoppingTime_eq (n := n) hT).nullMeasurableSet).inter
+      ((measurableSet_stoppingTime_eq_path (n := n) hT).nullMeasurableSet).inter
         ((MeasurableSet.biInter (Finset.countable_toSet SF)
           (fun k hk => hX_meas (n + k + 1) (hC_meas k hk))).nullMeasurableSet)
     rw [decomp_AB, measure_iUnion₀ (fun i j hij => (hdisj_AB hij).aedisjoint) hnull_AB]
@@ -555,13 +618,13 @@ lemma strong_markov_iid_indep_past
       μ (A ∩ {ω | T ω = n}) * ∏ k ∈ SF, μ ((X (n + k + 1)) ⁻¹' C k) := by
       intro n
       have hA_fn : MeasurableSet[f n] (A ∩ {ω | T ω = n}) :=
-        measurableSet_FT_inter_eq (m := m) (μ := μ) (S := S) (f := f) (T := T) (A := A) (n := n) hT hA
-      exact indep_fn_tail_finset (m := m) (μ := μ) (X := X) (f := f) (n := n)
+        measurableSet_FT_inter_eq_path (m := m) (μ := μ) (S := S) (f := f) (T := T) (A := A) (n := n) hT hA
+      exact indep_fn_tail_finset_path (m := m) (μ := μ) (X := X) (f := f) (n := n)
         (A := A ∩ {ω | T ω = n}) (SF := SF) (sets := C)
         hX_ind hX_meas hfX hA_fn (fun k hk => hC_meas k hk)
     have key_B : ∀ n, μ ({ω | T ω = n} ∩ ⋂ k ∈ SF, (X (n + k + 1)) ⁻¹' C k) =
       μ {ω | T ω = n} * ∏ k ∈ SF, μ ((X (n + k + 1)) ⁻¹' C k) :=
-      fun n => indep_stopping_time_tail_finset (X := X) (f := f) (T := T) (n := n) (SF := SF) (sets := C)
+      fun n => indep_stopping_time_tail_finset_path (X := X) (f := f) (T := T) (n := n) (SF := SF) (sets := C)
         hX_ind hX_meas hT hfX (fun k hk => hC_meas k hk)
     have hprod_const : ∀ n, ∏ k ∈ SF, μ ((X (n + k + 1)) ⁻¹' C k) =
       ∏ k ∈ SF, μ ((X 0) ⁻¹' C k) := by
@@ -572,7 +635,7 @@ lemma strong_markov_iid_indep_past
       rw [← measure_iUnion (fun i j hij => by
         simp only [Function.onFun, Set.disjoint_left, Set.mem_setOf_eq]
         intro ω hi hj; exact hij (hi.symm.trans hj))
-        (fun n => measurableSet_stoppingTime_eq (n := n) hT)]
+        (fun n => measurableSet_stoppingTime_eq_path (n := n) hT)]
       have : ⋃ n, {ω : Ω | T ω = n} = Set.univ := by ext ω; simp [Set.mem_iUnion]
       rw [this]; exact measure_univ
     have hsum_A : ∑' n, μ (A ∩ {ω | T ω = n}) = μ A := by
@@ -580,18 +643,24 @@ lemma strong_markov_iid_indep_past
         exact (Disjoint.aedisjoint (by
           simp only [Set.disjoint_left, Set.mem_inter_iff, Set.mem_setOf_eq]
           intro ω ⟨_, hi⟩ ⟨_, hj⟩; exact hij (hi.symm.trans hj))))
-        (fun n => (hA_m.inter (measurableSet_stoppingTime_eq (n := n) hT)).nullMeasurableSet)]
+        (fun n => (hA_m.inter (measurableSet_stoppingTime_eq_path (n := n) hT)).nullMeasurableSet)]
       congr 1; ext ω; simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
       exact ⟨fun ⟨_, ⟨h, _⟩⟩ => h, fun h => ⟨T ω, ⟨h, rfl⟩⟩⟩
     rw [hsum_A, hsum, one_mul]
     exact Filter.Eventually.of_forall fun _ => rfl
   exact hindep_sets.indep h1 h2 hp1 hp2 hgen1 hgen2
 
+
+/--
+[strong_markov_iid_indep_past](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
+-/
+public abbrev strong_markov_iid_indep_past := @_root_.strong_markov_iid_indep_past_path
+
 /--
 [strong_markov_iid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovIID.lean)
 -/
 @[path]
-lemma strong_markov_iid
+private lemma strong_markov_iid_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [MeasurableSpace S]
@@ -608,9 +677,10 @@ lemma strong_markov_iid
 -- imply
   (∀ k, IdentDistrib (postStoppingTimeSeq X T k) (X 0) μ μ) ∧ iIndepFun (m := fun _ => ‹MeasurableSpace S›) (postStoppingTimeSeq X T) μ ∧ Indep (hT.measurableSpace) (⨆ k, MeasurableSpace.comap (postStoppingTimeSeq X T k) ‹MeasurableSpace S›) (μ := μ) :=
 -- proof
-  ⟨fun k => strong_markov_iid_identDistrib (k := k) hX_id hX_ind hX_meas hT hfX,
-    strong_markov_iid_iIndepFun hX_id hX_ind hX_meas hT hfX,
-    strong_markov_iid_indep_past hX_id hX_ind hX_meas hT hfX⟩
+  ⟨fun k => strong_markov_iid_identDistrib_path (k := k) hX_id hX_ind hX_meas hT hfX,
+    strong_markov_iid_iIndepFun_path hX_id hX_ind hX_meas hT hfX,
+    strong_markov_iid_indep_past_path hX_id hX_ind hX_meas hT hfX⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

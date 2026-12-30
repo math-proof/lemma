@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.PicardGroup
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.PicardGroup
 open Theorem19_14
 open CurveWithOrd CurveWithConstants
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Theorem19_14
 
 /--
 [exact_at_functionField_mathlib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PicardGroup.lean)
 -/
 @[path]
-lemma exact_at_functionField_mathlib
+private lemma main
   {C : Type*}
   {k : Type*}
   {F : Type*}
@@ -23,15 +24,18 @@ lemma exact_at_functionField_mathlib
   intro f
   exact CurveWithConstants.exact_at_functionField (C := C) (k := k) f
 
-end Theorem19_14
 
-namespace Theorem19_14
+/--
+[exact_at_functionField_mathlib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PicardGroup.lean)
+-/
+public abbrev Theorem19_14.exact_at_functionField_mathlib := @_root_.main
+
 
 /--
 [exact_at_DivGroup_mathlib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PicardGroup.lean)
 -/
 @[path]
-lemma exact_at_DivGroup_mathlib
+private lemma exact_at_DivGroup_mathlib_path
   {C : Type*}
   {k : Type*}
   {F : Type*}
@@ -54,15 +58,18 @@ lemma exact_at_DivGroup_mathlib
       rwa [toPicMap, QuotientAddGroup.ker_mk']
     exact AddMonoidHom.mem_ker.mp hker
 
-end Theorem19_14
 
-namespace Theorem19_14
+/--
+[exact_at_DivGroup_mathlib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PicardGroup.lean)
+-/
+public abbrev Theorem19_14.exact_at_DivGroup_mathlib := @_root_.exact_at_DivGroup_mathlib_path
+
 
 /--
 [toPicMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PicardGroup.lean)
 -/
 @[path]
-lemma toPicMap_surjective
+private lemma toPicMap_surjective_path
   {C : Type*}
   {k : Type*}
   {F : Type*}
@@ -73,15 +80,18 @@ lemma toPicMap_surjective
 -- proof
   QuotientAddGroup.mk'_surjective principalDivisors
 
-end Theorem19_14
 
-namespace Theorem19_14
+/--
+[toPicMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PicardGroup.lean)
+-/
+public abbrev Theorem19_14.toPicMap_surjective := @_root_.toPicMap_surjective_path
+
 
 /--
 [picard_exact_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PicardGroup.lean)
 -/
 @[path]
-lemma picard_exact_sequence
+private lemma picard_exact_sequence_path
   {C : Type*}
   {k : Type*}
   {F : Type*}
@@ -91,11 +101,10 @@ lemma picard_exact_sequence
   Function.Injective (constantsEmb (k := k) (F := F)) ∧ Function.Exact (constantsEmb (k := k) (F := F)) (divMap C k F) ∧ Function.Exact (divMap C k F) (toPicMap C k F) ∧ Function.Surjective (toPicMap C k F) :=
 -- proof
   ⟨CurveWithConstants.constantsEmb_injective,
-    exact_at_functionField_mathlib C k F,
-    exact_at_DivGroup_mathlib C k F,
-    toPicMap_surjective C k F⟩
-
-end Theorem19_14
+    main C k F,
+    exact_at_DivGroup_mathlib_path C k F,
+    toPicMap_surjective_path C k F⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

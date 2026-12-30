@@ -1,13 +1,17 @@
-import Syntax.Order.Sup
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Syntax.Order.Sup
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Submodule
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [zorns_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HahnBanach.lean)
 -/
 @[path]
-lemma zorns_lemma
+private lemma main
   [Preorder α]
 -- given
   (h : ∀ c : Set α, IsChain (· ≤ ·) c → (sup[z | z ∈ c] z < ∞)) :
@@ -17,11 +21,17 @@ lemma zorns_lemma
   simp only [Set.image_id'] at h
   exact zorn_le h
 
+
+/--
+[zorns_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HahnBanach.lean)
+-/
+public abbrev zorns_lemma := @_root_.main
+
 /--
 [hahn_banach_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HahnBanach.lean)
 -/
 @[path]
-lemma hahn_banach_theorem
+private lemma hahn_banach_theorem_path
   {𝕜 : Type*}
   [RCLike 𝕜]
   {E : Type*}
@@ -34,11 +44,17 @@ lemma hahn_banach_theorem
 -- proof
   exists_extension_norm_eq M f
 
+
+/--
+[hahn_banach_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HahnBanach.lean)
+-/
+public abbrev hahn_banach_theorem := @_root_.hahn_banach_theorem_path
+
 /--
 [exists_norm_one_functional_achieving_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HahnBanach.lean)
 -/
 @[path]
-lemma exists_norm_one_functional_achieving_norm
+private lemma exists_norm_one_functional_achieving_norm_path
   {𝕜 : Type*}
   [RCLike 𝕜]
   {V : Type*}
@@ -52,11 +68,17 @@ lemma exists_norm_one_functional_achieving_norm
 -- proof
   exists_dual_vector 𝕜 v (norm_ne_zero_iff.mpr hv)
 
+
+/--
+[exists_norm_one_functional_achieving_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HahnBanach.lean)
+-/
+public abbrev exists_norm_one_functional_achieving_norm := @_root_.exists_norm_one_functional_achieving_norm_path
+
 /--
 [hahn_banach_one_step_extension_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HahnBanach.lean)
 -/
 @[path]
-lemma hahn_banach_one_step_extension_bound
+private lemma hahn_banach_one_step_extension_bound_path
   {𝕜 : Type*}
   [RCLike 𝕜]
   {E : Type*}
@@ -100,4 +122,4 @@ lemma hahn_banach_one_step_extension_bound
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

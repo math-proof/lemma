@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.PiFieldQuotient
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.PiFieldQuotient
 open PiFieldQuotient
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PiFieldQuotient
 
 /--
 [restrict_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
 -/
 @[path]
-lemma restrict_apply
+private lemma main
   {K : Type u} [Field K]
   {F : ι → Type v} [∀ i, Field (F i)] [∀ i, Algebra K (F i)]
   {B : Type w} [CommRing B] [Algebra K B]
@@ -23,15 +24,18 @@ lemma restrict_apply
 -- proof
   rfl
 
-end PiFieldQuotient
 
-namespace PiFieldQuotient
+/--
+[restrict_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
+-/
+public abbrev PiFieldQuotient.restrict_apply := @_root_.main
+
 
 /--
 [restrict_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
 -/
 @[path]
-lemma restrict_surjective
+private lemma restrict_surjective_path
   {K : Type u} [Field K]
   {F : ι → Type v} [∀ i, Field (F i)] [∀ i, Algebra K (F i)]
   {B : Type w} [CommRing B] [Algebra K B]
@@ -45,15 +49,18 @@ lemma restrict_surjective
   ext s
   simp only [restrict, AlgHom.pi_apply, Pi.evalAlgHom_apply, dite_eq_left s.property]
 
-end PiFieldQuotient
 
-namespace PiFieldQuotient
+/--
+[restrict_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
+-/
+public abbrev PiFieldQuotient.restrict_surjective := @_root_.restrict_surjective_path
+
 
 /--
 [mem_ker_restrict_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
 -/
 @[path]
-lemma mem_ker_restrict_iff
+private lemma mem_ker_restrict_iff_path
   {K : Type u} [Field K]
   {F : ι → Type v} [∀ i, Field (F i)] [∀ i, Algebra K (F i)]
   {B : Type w} [CommRing B] [Algebra K B]
@@ -68,20 +75,23 @@ lemma mem_ker_restrict_iff
     have h2 : restrict (K := K) (F := F) S x ⟨i, hi⟩ = 0 := by
       rw [h]
       rfl
-    rwa [restrict_apply] at h2
+    rwa [main] at h2
   · intro h
     ext s
     simpa using h s.val s.property
 
-end PiFieldQuotient
 
-namespace PiFieldQuotient
+/--
+[mem_ker_restrict_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
+-/
+public abbrev PiFieldQuotient.mem_ker_restrict_iff := @_root_.mem_ker_restrict_iff_path
+
 
 /--
 [mem_selected](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
 -/
 @[path]
-lemma mem_selected
+private lemma mem_selected_path
   [Finite ι]
   {K : Type u} [Field K]
   {F : ι → Type v} [∀ i, Field (F i)] [∀ i, Algebra K (F i)]
@@ -95,15 +105,18 @@ lemma mem_selected
   unfold selected
   simp
 
-end PiFieldQuotient
 
-namespace PiFieldQuotient
+/--
+[mem_selected](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
+-/
+public abbrev PiFieldQuotient.mem_selected := @_root_.mem_selected_path
+
 
 /--
 [mem_ker_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
 -/
 @[path]
-lemma mem_ker_iff
+private lemma mem_ker_iff_path
   [Finite ι]
   {K : Type u} [Field K]
   {F : ι → Type v} [∀ i, Field (F i)] [∀ i, Algebra K (F i)]
@@ -125,15 +138,18 @@ lemma mem_ker_iff
   conv_lhs => rw [← RingHom.mem_ker, ← hker_pi]
   exact Ideal.mem_pi _ x
 
-end PiFieldQuotient
 
-namespace PiFieldQuotient
+/--
+[mem_ker_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
+-/
+public abbrev PiFieldQuotient.mem_ker_iff := @_root_.mem_ker_iff_path
+
 
 /--
 [exists_algEquiv_restrict](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
 -/
 @[path]
-lemma exists_algEquiv_restrict
+private lemma exists_algEquiv_restrict_path
   [Finite ι]
   {K : Type u} [Field K]
   {F : ι → Type v} [∀ i, Field (F i)] [∀ i, Algebra K (F i)]
@@ -150,22 +166,22 @@ lemma exists_algEquiv_restrict
     RingHom.ker (restrict (K := K) (F := F) (selected φ)) := by
     ext x
     simp only [RingHom.mem_ker]
-    rw [mem_ker_iff φ x, mem_ker_restrict_iff]
+    rw [mem_ker_iff_path φ x, mem_ker_restrict_iff_path]
     constructor
     · intro h i hi
       have hJi : Ideal.map (Pi.evalRingHom _ i) (RingHom.ker φ) = ⊥ :=
-        (mem_selected φ i).mp hi
+        (mem_selected_path φ i).mp hi
       have hi2 := h i
       rw [hJi] at hi2
       exact (Submodule.mem_bot _).mp hi2
     · intro h i
       by_cases hi : i ∈ selected φ
       · have hJi : Ideal.map (Pi.evalRingHom _ i) (RingHom.ker φ) = ⊥ :=
-        (mem_selected φ i).mp hi
+        (mem_selected_path φ i).mp hi
         rw [hJi]
         exact (Submodule.mem_bot _).mpr (h i hi)
       · have hne : Ideal.map (Pi.evalRingHom _ i) (RingHom.ker φ) ≠ ⊥ :=
-        fun hbot => hi ((mem_selected φ i).mpr hbot)
+        fun hbot => hi ((mem_selected_path φ i).mpr hbot)
         rcases Ideal.eq_bot_or_top
           (Ideal.map (Pi.evalRingHom F i) (RingHom.ker φ)) with hbot | htop
         · exact (hne hbot).elim
@@ -175,12 +191,12 @@ lemma exists_algEquiv_restrict
     (Ideal.quotientKerAlgEquivOfSurjective hφ).symm.trans
       ((Ideal.quotientEquivAlgOfEq K hker).trans
         (Ideal.quotientKerAlgEquivOfSurjective
-          (restrict_surjective (selected φ)))),
+          (restrict_surjective_path (selected φ)))),
     ?_⟩
   have hcomm : ((Ideal.quotientKerAlgEquivOfSurjective hφ).symm.trans
     ((Ideal.quotientEquivAlgOfEq K hker).trans
       (Ideal.quotientKerAlgEquivOfSurjective
-        (restrict_surjective (selected φ))))).toAlgHom.comp φ =
+        (restrict_surjective_path (selected φ))))).toAlgHom.comp φ =
     restrict (K := K) (F := F) (selected φ) := by
     ext x s
     rw [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, AlgEquiv.trans_apply,
@@ -188,15 +204,18 @@ lemma exists_algEquiv_restrict
       Ideal.quotientEquivAlgOfEq_mk, Ideal.quotientKerAlgEquivOfSurjective_mk]
   exact hcomm
 
-end PiFieldQuotient
 
-namespace PiFieldQuotient
+/--
+[exists_algEquiv_restrict](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
+-/
+public abbrev PiFieldQuotient.exists_algEquiv_restrict := @_root_.exists_algEquiv_restrict_path
+
 
 /--
 [exists_algEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PiFieldQuotient.lean)
 -/
 @[path]
-lemma exists_algEquiv
+private lemma exists_algEquiv_path
   [Finite ι]
   {K : Type u} [Field K]
   {F : ι → Type v} [∀ i, Field (F i)] [∀ i, Algebra K (F i)]
@@ -207,11 +226,9 @@ lemma exists_algEquiv
 -- imply
   ∃ S : Finset ι, Nonempty (B ≃ₐ[K] (∀ i : S, F i)) := by
 -- proof
-  obtain ⟨S, e, -⟩ := exists_algEquiv_restrict φ hφ
+  obtain ⟨S, e, -⟩ := exists_algEquiv_restrict_path φ hφ
   exact ⟨S, ⟨e⟩⟩
-
-end PiFieldQuotient
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.NumberTheory.WieferichPrime
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.NumberTheory.WieferichPrime
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [isWieferichPrime_iff_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/WieferichPrime.lean)
 -/
 @[path]
-lemma isWieferichPrime_iff_modEq
+private lemma main
   {p : ℕ} :
 -- imply
   p.IsWieferichPrime ↔ p.Prime ∧ 2 ^ (p - 1) ≡ 1 [MOD p ^ 2] := by
@@ -18,20 +19,23 @@ lemma isWieferichPrime_iff_modEq
   rw [IsWieferichPrime, Nat.ModEq.comm,
     Nat.modEq_iff_dvd' (Nat.one_le_pow (p - 1) 2 (by decide))]
 
-end Nat
 
-namespace Nat
+/--
+[isWieferichPrime_iff_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/WieferichPrime.lean)
+-/
+public abbrev Nat.isWieferichPrime_iff_modEq := @_root_.main
+
 
 /--
 [isWieferichPrime_iff_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/WieferichPrime.lean)
 -/
 @[path]
-lemma isWieferichPrime_iff_mod
+private lemma isWieferichPrime_iff_mod_path
   {p : ℕ} :
 -- imply
   p.IsWieferichPrime ↔ p.Prime ∧ 2 ^ (p - 1) % (p ^ 2) = 1 := by
 -- proof
-  rw [isWieferichPrime_iff_modEq, Nat.ModEq]
+  rw [main, Nat.ModEq]
   constructor
   · rintro ⟨hp, h⟩
     have hp_sq : 1 < p ^ 2 := Nat.one_lt_pow (by decide) hp.one_lt
@@ -40,8 +44,6 @@ lemma isWieferichPrime_iff_mod
     have hp_sq : 1 < p ^ 2 := Nat.one_lt_pow (by decide) hp.one_lt
     exact ⟨hp, by simpa [Nat.mod_eq_of_lt hp_sq] using h⟩
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

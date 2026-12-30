@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.NumberTheory.Padics.Digits.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.NumberTheory.Padics.Digits.Part2
 open PadicInt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PadicInt
 
 /--
 [padicDigit_mul_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
 -/
 @[path]
-lemma padicDigit_mul_pow
+private lemma main
   {p : Nat} [hp : Fact p.Prime]
   (a : ℤ_[p])
   (n : Nat) :
@@ -20,15 +21,18 @@ lemma padicDigit_mul_pow
   unfold padicDigit
   exact Nat.div_mul_cancel (dvd_appr_sub_appr a n (n + 1) (Nat.le_succ n))
 
-end PadicInt
 
-namespace PadicInt
+/--
+[padicDigit_mul_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
+-/
+public abbrev PadicInt.padicDigit_mul_pow := @_root_.main
+
 
 /--
 [appr_succ_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
 -/
 @[path]
-lemma appr_succ_eq
+private lemma appr_succ_eq_path
   {p : Nat} [hp : Fact p.Prime]
   (a : ℤ_[p])
   (n : Nat) :
@@ -36,35 +40,41 @@ lemma appr_succ_eq
   a.appr (n + 1) = a.appr n + padicDigit a n * p ^ n := by
 -- proof
   have hle : a.appr n ≤ a.appr (n + 1) := appr_mono a (Nat.le_succ n)
-  have h := padicDigit_mul_pow a n
+  have h := main a n
   omega
 
-end PadicInt
 
-namespace PadicInt
+/--
+[appr_succ_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
+-/
+public abbrev PadicInt.appr_succ_eq := @_root_.appr_succ_eq_path
+
 
 /--
 [appr_succ_eq_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
 -/
 @[path]
-lemma appr_succ_eq_val
+private lemma appr_succ_eq_val_path
   {p : Nat} [hp : Fact p.Prime]
   {a : ℤ_[p]}
   {n : Nat} :
 -- imply
   a.appr (n + 1) = a.appr n + (padicExpansion a n).val * p ^ n := by
 -- proof
-  simpa using appr_succ_eq a n
+  simpa using appr_succ_eq_path a n
 
-end PadicInt
 
-namespace PadicInt
+/--
+[appr_succ_eq_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
+-/
+public abbrev PadicInt.appr_succ_eq_val := @_root_.appr_succ_eq_val_path
+
 
 /--
 [appr_eq_sum_padicDigit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
 -/
 @[path]
-lemma appr_eq_sum_padicDigit
+private lemma appr_eq_sum_padicDigit_path
   {p : Nat} [hp : Fact p.Prime]
   (a : ℤ_[p])
   (n : Nat) :
@@ -74,32 +84,40 @@ lemma appr_eq_sum_padicDigit
   induction n with
   | zero => simp [appr]
   | succ n ih =>
-    rw [Finset.sum_range_succ, ← ih, appr_succ_eq]
+    rw [Finset.sum_range_succ, ← ih, appr_succ_eq_path]
 
-end PadicInt
 
-namespace PadicInt
+/--
+[appr_eq_sum_padicDigit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
+-/
+public abbrev PadicInt.appr_eq_sum_padicDigit := @_root_.appr_eq_sum_padicDigit_path
+
 
 /--
 [appr_eq_sum_expansion_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
 -/
 @[path]
-lemma appr_eq_sum_expansion_val
+private lemma appr_eq_sum_expansion_val_path
   {p : Nat} [hp : Fact p.Prime]
   {a : ℤ_[p]}
   {n : Nat} :
 -- imply
   a.appr n = ∑ k ∈ Finset.range n, (padicExpansion a k).val * p ^ k := by
 -- proof
-  simpa using appr_eq_sum_padicDigit a n
+  simpa using appr_eq_sum_padicDigit_path a n
 
-end PadicInt
+
+/--
+[appr_eq_sum_expansion_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
+-/
+public abbrev PadicInt.appr_eq_sum_expansion_val := @_root_.appr_eq_sum_expansion_val_path
+
 
 /--
 [padicDigit_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
 -/
 @[path]
-private lemma padicDigit_lt_eq
+private lemma padicDigit_lt_eq_path
   {p : Nat} [hp : Fact p.Prime]
   {a : ℤ_[p]}
   {n : Nat} :
@@ -108,11 +126,17 @@ private lemma padicDigit_lt_eq
 -- proof
   apply PadicInt.padicDigit_lt a n
 
+
+/--
+[padicDigit_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
+-/
+public abbrev padicDigit_lt_eq := @_root_.padicDigit_lt_eq_path
+
 /--
 [padicExpansion_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Digits.lean)
 -/
 @[path]
-private lemma padicExpansion_val_eq
+private lemma padicExpansion_val_eq_path
   {p : Nat} [hp : Fact p.Prime]
   {a : ℤ_[p]}
   {n : Nat} :
@@ -123,4 +147,4 @@ private lemma padicExpansion_val_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

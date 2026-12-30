@@ -1,18 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Cheeger
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Cheeger
 open Cheeger
-
-
 set_option linter.style.haveILetI false
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-namespace Cheeger
 
 /--
 [quadForm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma quadForm_nonneg
+private lemma main
   {n : ℕ}
   (edges : Finset (Fin n × Fin n))
   (f : Fin n → ℝ) :
@@ -23,15 +23,19 @@ lemma quadForm_nonneg
   apply Finset.sum_nonneg
   intros; positivity
 
-end Cheeger
 
-namespace Cheeger
+/--
+[quadForm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.quadForm_nonneg := @_root_.main
+
+
 
 /--
 [quadForm_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma quadForm_shift
+private lemma quadForm_shift_path
   {n : ℕ}
   (edges : Finset (Fin n × Fin n))
   (x : Fin n → ℝ)
@@ -42,15 +46,19 @@ lemma quadForm_shift
   unfold quadForm
   congr 1; ext e; ring
 
-end Cheeger
 
-namespace Cheeger
+/--
+[quadForm_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.quadForm_shift := @_root_.quadForm_shift_path
+
+
 
 /--
 [sqNorm_shift_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma sqNorm_shift_ge
+private lemma sqNorm_shift_ge_path
   {n : ℕ}
 -- given
   (x : Fin n → ℝ)
@@ -72,15 +80,19 @@ lemma sqNorm_shift_ge
   have hnn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
   nlinarith [sq_nonneg c]
 
-end Cheeger
 
-namespace Cheeger
+/--
+[sqNorm_shift_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.sqNorm_shift_ge := @_root_.sqNorm_shift_ge_path
+
+
 
 /--
 [claim6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma claim6
+private lemma claim6_path
   {n : ℕ}
   {edges : Finset (Fin n × Fin n)}
   {x : Fin n → ℝ}
@@ -92,21 +104,25 @@ lemma claim6
   quadForm edges (fun i => x i - c) / sqNorm (fun i => x i - c) ≤ quadForm edges x / sqNorm x := by
 -- proof
   have hnum : quadForm edges x = quadForm edges (fun i => x i - c) :=
-    quadForm_shift edges x c
+    quadForm_shift_path edges x c
   have hdenom : sqNorm x ≤ sqNorm (fun i => x i - c) :=
-    sqNorm_shift_ge x c hx
+    sqNorm_shift_ge_path x c hx
   rw [hnum]
-  exact div_le_div_of_nonneg_left (quadForm_nonneg edges _) hxn hdenom
+  exact div_le_div_of_nonneg_left (main edges _) hxn hdenom
 
-end Cheeger
 
-namespace Cheeger
+/--
+[claim6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.claim6 := @_root_.claim6_path
+
+
 
 /--
 [quadForm_ge_splitQuadForm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma quadForm_ge_splitQuadForm
+private lemma quadForm_ge_splitQuadForm_path
   {n : ℕ}
   {crossing : Finset (Fin n × Fin n)}
   {y : Fin n → ℝ}
@@ -125,15 +141,19 @@ lemma quadForm_ge_splitQuadForm
   have expand : (y e.1 - y e.2) ^ 2 = y e.1 ^ 2 - 2 * (y e.1 * y e.2) + y e.2 ^ 2 := by ring
   linarith
 
-end Cheeger
 
-namespace Cheeger
+/--
+[quadForm_ge_splitQuadForm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.quadForm_ge_splitQuadForm := @_root_.quadForm_ge_splitQuadForm_path
+
+
 
 /--
 [claim7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma claim7
+private lemma claim7_path
   {n : ℕ}
   {noncrossing crossing : Finset (Fin n × Fin n)}
   {y : Fin n → ℝ}
@@ -147,22 +167,26 @@ lemma claim7
   (quadForm noncrossing y + splitQuadForm crossing y m) / sqNorm y ≤ quadForm (noncrossing ∪ crossing) y / sqNorm y := by
 -- proof
   apply div_le_div_of_nonneg_right _ (le_of_lt hd)
-  have hqsplit := quadForm_ge_splitQuadForm hm hcross
+  have hqsplit := quadForm_ge_splitQuadForm_path hm hcross
   have hunion : quadForm (noncrossing ∪ crossing) y =
       quadForm noncrossing y + quadForm crossing y := by
     unfold quadForm
     rw [Finset.sum_union hdisjoint]
   linarith
 
-end Cheeger
 
-namespace Cheeger
+/--
+[claim7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.claim7 := @_root_.claim7_path
+
+
 
 /--
 [abel_summation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma abel_summation
+private lemma abel_summation_path
   {m : ℕ}
   {a : ℕ → ℝ} :
 -- imply
@@ -174,15 +198,19 @@ lemma abel_summation
     rw [Finset.sum_range_succ, ih, Finset.sum_range_succ]
     push_cast; ring
 
-end Cheeger
 
-namespace Cheeger
+/--
+[abel_summation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.abel_summation := @_root_.abel_summation_path
+
+
 
 /--
 [lemma8_summation_by_parts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma lemma8_summation_by_parts
+private lemma lemma8_summation_by_parts_path
   {m : ℕ}
   {z : ℕ → ℝ}
   {φ : ℝ}
@@ -203,7 +231,7 @@ lemma lemma8_summation_by_parts
     _ = φ * ((m : ℝ) * z m - ∑ k ∈ Finset.range m, z k) := by
         rw [hzm, mul_zero, zero_sub]
     _ = φ * (∑ k ∈ Finset.range m, ((k : ℝ) + 1) * (z (k + 1) - z k)) := by
-        rw [← abel_summation]
+        rw [← abel_summation_path]
     _ = ∑ k ∈ Finset.range m, (φ * ((k : ℝ) + 1)) * (z (k + 1) - z k) := by
         rw [Finset.mul_sum]; congr 1; ext k; ring
     _ ≤ ∑ k ∈ Finset.range m, C k * (z (k + 1) - z k) := by
@@ -212,15 +240,19 @@ lemma lemma8_summation_by_parts
         rw [Finset.mem_range] at hk
         exact mul_le_mul_of_nonneg_right (hC k hk) (hincr k hk)
 
-end Cheeger
 
-namespace Cheeger
+/--
+[lemma8_summation_by_parts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.lemma8_summation_by_parts := @_root_.lemma8_summation_by_parts_path
+
+
 
 /--
 [lemma8_summation_by_parts_abs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma lemma8_summation_by_parts_abs
+private lemma lemma8_summation_by_parts_abs_path
   {m : ℕ}
   {z : ℕ → ℝ}
   {φ : ℝ}
@@ -240,17 +272,21 @@ lemma lemma8_summation_by_parts_abs
       linarith
     exact abs_of_nonpos hle
   rw [Finset.sum_congr rfl habs_eq]
-  exact lemma8_summation_by_parts hmono hzm hC
+  exact lemma8_summation_by_parts_path hmono hzm hC
 
-end Cheeger
 
-namespace Cheeger
+/--
+[lemma8_summation_by_parts_abs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.lemma8_summation_by_parts_abs := @_root_.lemma8_summation_by_parts_abs_path
+
+
 
 /--
 [crossing_number_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma crossing_number_decomposition
+private lemma crossing_number_decomposition_path
   {m : ℕ}
   {z : ℕ → ℝ}
   {edges : Finset (ℕ × ℕ)}
@@ -285,15 +321,19 @@ lemma crossing_number_decomposition
   rw [← Finset.sum_filter]
   simp only [Finset.sum_const, nsmul_eq_mul]
 
-end Cheeger
 
-namespace Cheeger
+/--
+[crossing_number_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.crossing_number_decomposition := @_root_.crossing_number_decomposition_path
+
+
 
 /--
 [lemma8_summation_by_parts_edges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma lemma8_summation_by_parts_edges
+private lemma lemma8_summation_by_parts_edges_path
   {m : ℕ}
   {z : ℕ → ℝ}
   {φ : ℝ}
@@ -314,19 +354,23 @@ lemma lemma8_summation_by_parts_edges
     exact abs_of_nonneg (sub_nonneg.mpr (hmono e.1 e.2 hlt.le hle))
   rw [Finset.sum_congr rfl habs_edge]
 
-  rw [crossing_number_decomposition hedge]
+  rw [crossing_number_decomposition_path hedge]
 
-  exact lemma8_summation_by_parts_abs hmono hzm hC
+  exact lemma8_summation_by_parts_abs_path hmono hzm hC
 
-end Cheeger
 
-namespace Cheeger
+/--
+[lemma8_summation_by_parts_edges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.lemma8_summation_by_parts_edges := @_root_.lemma8_summation_by_parts_edges_path
+
+
 
 /--
 [indicatorVec_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma indicatorVec_sum
+private lemma indicatorVec_sum_path
   {n : ℕ}
   {S : Finset (Fin n)} :
 -- imply
@@ -339,15 +383,19 @@ lemma indicatorVec_sum
     congr 1; ext x; simp [Finset.mem_compl]
   rw [h]; ring
 
-end Cheeger
 
-namespace Cheeger
+/--
+[indicatorVec_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.indicatorVec_sum := @_root_.indicatorVec_sum_path
+
+
 
 /--
 [sqNorm_indicatorVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma sqNorm_indicatorVec
+private lemma sqNorm_indicatorVec_path
   {n : ℕ}
   {S : Finset (Fin n)} :
 -- imply
@@ -366,15 +414,19 @@ lemma sqNorm_indicatorVec
     have hh := Finset.card_add_card_compl S; rw [Fintype.card_fin] at hh; push_cast [← hh]; ring
   rw [hn]; ring
 
-end Cheeger
 
-namespace Cheeger
+/--
+[sqNorm_indicatorVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.sqNorm_indicatorVec := @_root_.sqNorm_indicatorVec_path
+
+
 
 /--
 [sqNorm_indicatorVec_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma sqNorm_indicatorVec_pos
+private lemma sqNorm_indicatorVec_pos_path
   {n : ℕ}
   {S : Finset (Fin n)}
 -- given
@@ -383,7 +435,7 @@ lemma sqNorm_indicatorVec_pos
 -- imply
   0 < sqNorm (indicatorVec S) := by
 -- proof
-  rw [sqNorm_indicatorVec]
+  rw [sqNorm_indicatorVec_path]
   have hs : (0 : ℝ) < (S.card : ℝ) := by exact_mod_cast hS.card_pos
   have hsc : (0 : ℝ) < (Sᶜ.card : ℝ) := by exact_mod_cast hSc.card_pos
   have hn : (0 : ℝ) < (n : ℝ) := by
@@ -392,15 +444,19 @@ lemma sqNorm_indicatorVec_pos
     linarith
   positivity
 
-end Cheeger
 
-namespace Cheeger
+/--
+[sqNorm_indicatorVec_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.sqNorm_indicatorVec_pos := @_root_.sqNorm_indicatorVec_pos_path
+
+
 
 /--
 [prefixCutRatio_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma prefixCutRatio_nonneg
+private lemma prefixCutRatio_nonneg_path
   {n : ℕ}
   {edges : Finset (Fin n × Fin n)}
   {i : ℕ}
@@ -414,15 +470,19 @@ lemma prefixCutRatio_nonneg
   apply le_of_lt; apply lt_min (Nat.cast_pos.mpr hi)
   have : (i : ℝ) < (n : ℝ) := Nat.cast_lt.mpr hin; linarith
 
-end Cheeger
 
-namespace Cheeger
+/--
+[prefixCutRatio_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.prefixCutRatio_nonneg := @_root_.prefixCutRatio_nonneg_path
+
+
 
 /--
 [sum_fst_fiber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma sum_fst_fiber
+private lemma sum_fst_fiber_path
   {n : ℕ}
   {edges : Finset (Fin n × Fin n)}
   {f : Fin n → ℝ} :
@@ -434,15 +494,19 @@ lemma sum_fst_fiber
   rw [Finset.sum_congr rfl (fun e he => by rw [(Finset.mem_filter.mp he).2])]
   rw [Finset.sum_const, nsmul_eq_mul]
 
-end Cheeger
 
-namespace Cheeger
+/--
+[sum_fst_fiber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.sum_fst_fiber := @_root_.sum_fst_fiber_path
+
+
 
 /--
 [sum_endpoints_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma sum_endpoints_sq_le
+private lemma sum_endpoints_sq_le_path
   {n : ℕ}
   {edges : Finset (Fin n × Fin n)}
   {x : Fin n → ℝ}
@@ -455,7 +519,7 @@ lemma sum_endpoints_sq_le
 -- proof
   have h_split : ∑ e ∈ edges, (x e.1 ^ 2 + x e.2 ^ 2) =
       ∑ e ∈ edges, x e.1 ^ 2 + ∑ e ∈ edges, x e.2 ^ 2 := Finset.sum_add_distrib
-  have h_fst := sum_fst_fiber (edges := edges) (f := fun v => x v ^ 2)
+  have h_fst := sum_fst_fiber_path (edges := edges) (f := fun v => x v ^ 2)
   have h_snd : ∑ e ∈ edges, x e.2 ^ 2 =
       ∑ v : Fin n, ((edges.filter (fun e => e.2 = v)).card : ℝ) * x v ^ 2 := by
     have := (Finset.sum_fiberwise (g := fun e => e.2) edges (fun e => x e.2 ^ 2)).symm
@@ -485,15 +549,19 @@ lemma sum_endpoints_sq_le
         mul_le_mul_of_nonneg_right (hd v) (sq_nonneg _)
     _ = dmax * sqNorm x := by unfold sqNorm; rw [Finset.mul_sum]
 
-end Cheeger
 
-namespace Cheeger
+/--
+[sum_endpoints_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.sum_endpoints_sq_le := @_root_.sum_endpoints_sq_le_path
+
+
 
 /--
 [degree_bound_sum_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma degree_bound_sum_add_sq
+private lemma degree_bound_sum_add_sq_path
   {n : ℕ}
   {edges : Finset (Fin n × Fin n)}
   {x : Fin n → ℝ}
@@ -510,19 +578,23 @@ lemma degree_bound_sum_add_sq
       ≤ ∑ e ∈ edges, (2 * (x e.1 ^ 2 + x e.2 ^ 2)) := Finset.sum_le_sum h_ineq
     _ = 2 * ∑ e ∈ edges, (x e.1 ^ 2 + x e.2 ^ 2) := by rw [Finset.mul_sum]
     _ ≤ 2 * (dmax * sqNorm x) := by
-        apply mul_le_mul_of_nonneg_left (sum_endpoints_sq_le hno hd)
+        apply mul_le_mul_of_nonneg_left (sum_endpoints_sq_le_path hno hd)
           (by norm_num : (0:ℝ) ≤ 2)
     _ = 2 * dmax * sqNorm x := by ring
 
-end Cheeger
 
-namespace Cheeger
+/--
+[degree_bound_sum_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.degree_bound_sum_add_sq := @_root_.degree_bound_sum_add_sq_path
+
+
 
 /--
 [theorem5_sorted_rayleigh_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma theorem5_sorted_rayleigh_bound
+private lemma theorem5_sorted_rayleigh_bound_path
   {n : ℕ}
   {edges : Finset (Fin n × Fin n)}
   {x : Fin n → ℝ}
@@ -549,7 +621,7 @@ lemma theorem5_sorted_rayleigh_bound
   ∃ i : ℕ, 0 < i ∧ i < n ∧ prefixCutRatio edges i ^ 2 / (2 * dmax) ≤ quadForm edges x / sqNorm x := by
 -- proof
 
-  have hφ := prefixCutRatio_nonneg (edges := edges) hi₀_pos hi₀_lt
+  have hφ := prefixCutRatio_nonneg_path (edges := edges) hi₀_pos hi₀_lt
   have hno_selfloop : ∀ e ∈ edges, e.1 ≠ e.2 := by
     intro e he; have := h_edges_sorted e he; exact Fin.ne_of_val_ne (by omega)
   have h_lem8 : prefixCutRatio edges i₀ * sqNorm x ≤
@@ -582,7 +654,7 @@ lemma theorem5_sorted_rayleigh_bound
       _ ≤ ∑ k, x k ^ 2 := Finset.single_le_sum (fun k _ => sq_nonneg (x k)) (Finset.mem_univ j)
   refine ⟨i₀, hi₀_pos, hi₀_lt, ?_⟩
   have h2d : (0 : ℝ) < 2 * dmax := by linarith
-  have h_deg := degree_bound_sum_add_sq (x := x) hno_selfloop hdmax_bound
+  have h_deg := degree_bound_sum_add_sq_path (x := x) hno_selfloop hdmax_bound
   rw [div_le_div_iff₀ h2d hx_pos]
   have h_sq : (prefixCutRatio edges i₀ * sqNorm x) ^ 2 ≤
       (∑ e ∈ edges, |x e.1 ^ 2 - x e.2 ^ 2|) ^ 2 :=
@@ -609,15 +681,19 @@ lemma theorem5_sorted_rayleigh_bound
           mul_le_mul_of_nonneg_left h_deg hqf_nn
   nlinarith [sq_nonneg (prefixCutRatio edges i₀), sq_nonneg (sqNorm x)]
 
-end Cheeger
 
-namespace Cheeger
+/--
+[theorem5_sorted_rayleigh_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.theorem5_sorted_rayleigh_bound := @_root_.theorem5_sorted_rayleigh_bound_path
+
+
 
 /--
 [dirEdges_filter_cut](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma dirEdges_filter_cut
+private lemma dirEdges_filter_cut_path
   {n : ℕ}
   {G : SimpleGraph (Fin n)}
   [DecidableRel G.Adj]
@@ -631,15 +707,19 @@ lemma dirEdges_filter_cut
   tauto
 
 
-end Cheeger
+/--
+[dirEdges_filter_cut](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
+-/
+public abbrev Cheeger.dirEdges_filter_cut := @_root_.dirEdges_filter_cut_path
 
-namespace Cheeger
+
+
 
 /--
 [normalized_rayleigh_indicatorVec_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Cheeger.lean)
 -/
 @[path]
-lemma normalized_rayleigh_indicatorVec_le
+private lemma normalized_rayleigh_indicatorVec_le_path
   {n : ℕ}
   {G : SimpleGraph (Fin n)}
   [DecidableRel G.Adj]
@@ -656,7 +736,7 @@ lemma normalized_rayleigh_indicatorVec_le
   have hn : (n : ℝ) = (S.card : ℝ) + (Sᶜ.card : ℝ) := by
     have hh := Finset.card_add_card_compl S; rw [Fintype.card_fin] at hh; push_cast [← hh]; ring
   have hn_pos : (0 : ℝ) < (n : ℝ) := by linarith
-  have hsqnorm_pos := sqNorm_indicatorVec_pos hS hSc
+  have hsqnorm_pos := sqNorm_indicatorVec_pos_path hS hSc
   have h2sqnorm_pos : (0 : ℝ) < 2 * sqNorm (indicatorVec S) := by linarith
 
 
@@ -684,7 +764,7 @@ lemma normalized_rayleigh_indicatorVec_le
     · simp only [Finset.sum_const, nsmul_eq_mul]
 
       have hf1 : (dirEdges G).filter (fun e => e.1 ∈ S ∧ e.2 ∉ S) = G.interedges S Sᶜ :=
-        dirEdges_filter_cut
+        dirEdges_filter_cut_path
       have hf2 : (dirEdges G).filter (fun e => e.1 ∉ S ∧ e.2 ∈ S) = G.interedges Sᶜ S := by
         ext e
         simp only [dirEdges, Finset.mem_filter, Finset.mem_univ, true_and,
@@ -708,7 +788,7 @@ lemma normalized_rayleigh_indicatorVec_le
 
   have hlhs : quadForm (dirEdges G) (indicatorVec S) / (2 * sqNorm (indicatorVec S)) =
       (G.edgeCut S : ℝ) * (n : ℝ) / ((S.card : ℝ) * (Sᶜ.card : ℝ)) := by
-    rw [hqf_val, sqNorm_indicatorVec]
+    rw [hqf_val, sqNorm_indicatorVec_path]
     field_simp
 
   rw [hlhs]
@@ -741,8 +821,5 @@ lemma normalized_rayleigh_indicatorVec_le
     nlinarith
 
 
-end Cheeger
-
-
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

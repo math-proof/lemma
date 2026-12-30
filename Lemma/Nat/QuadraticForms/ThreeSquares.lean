@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.QuadraticForms.ThreeSquares
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.QuadraticForms.ThreeSquares
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [threeSquareRepresentationCount_eq_zero_of_mod_eight_eq_seven](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/ThreeSquares.lean)
 -/
 @[path]
-lemma threeSquareRepresentationCount_eq_zero_of_mod_eight_eq_seven
+private lemma main
   {n : ℕ}
 -- given
   (hn : 0 < n)
@@ -44,15 +45,19 @@ lemma threeSquareRepresentationCount_eq_zero_of_mod_eight_eq_seven
   unfold threeSquareRepresentationCount
   rw [hempty, Finset.card_empty]
 
-end Nat
 
-namespace Nat
+/--
+[threeSquareRepresentationCount_eq_zero_of_mod_eight_eq_seven](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/ThreeSquares.lean)
+-/
+public abbrev Nat.threeSquareRepresentationCount_eq_zero_of_mod_eight_eq_seven := @_root_.main
+
+
 
 /--
 [threeSquareRepresentationCount_eq_threeSquareRepresentationCount_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/ThreeSquares.lean)
 -/
 @[path]
-lemma threeSquareRepresentationCount_eq_threeSquareRepresentationCount_div_four
+private lemma threeSquareRepresentationCount_eq_threeSquareRepresentationCount_div_four_path
   {n : ℕ}
 -- given
   (hn : 0 < n)
@@ -191,8 +196,6 @@ lemma threeSquareRepresentationCount_eq_threeSquareRepresentationCount_div_four
     · change ((2 * a', 2 * b'), 2 * c') = q
       rw [← ha', ← hb', ← hc']
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

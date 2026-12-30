@@ -1,31 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Recurrences.HonsbergerFibonacciP
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Recurrences.HonsbergerFibonacciP
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [fibonacciP_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-lemma fibonacciP_zero
+private lemma main
   {p : ℕ} :
 -- imply
   fibonacciP p 0 = 0 := by
 -- proof
   rw [fibonacciP]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[fibonacciP_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.fibonacciP_zero := @_root_.main
+
 
 /--
 [fibonacciP_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-lemma fibonacciP_eq_one
+private lemma fibonacciP_eq_one_path
   {p r : ℕ}
 -- given
   (hr : 1 ≤ r)
@@ -37,15 +41,18 @@ lemma fibonacciP_eq_one
   | zero => omega
   | succ r => simp [fibonacciP, hrp]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[fibonacciP_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.fibonacciP_eq_one := @_root_.fibonacciP_eq_one_path
+
 
 /--
 [fibonacciP_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-lemma fibonacciP_rec
+private lemma fibonacciP_rec_path
   (p r : ℕ)
 -- given
   (hpr : p < r) :
@@ -59,15 +66,18 @@ lemma fibonacciP_rec
     have hsub : r + 1 - p - 1 = r - p := by omega
     simp [fibonacciP, hnot, hsub]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[fibonacciP_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.fibonacciP_rec := @_root_.fibonacciP_rec_path
+
 
 /--
 [fibonacciP_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-lemma fibonacciP_one
+private lemma fibonacciP_one_path
   {n : ℕ} :
 -- imply
   fibonacciP 1 n = Nat.fib n := by
@@ -75,27 +85,30 @@ lemma fibonacciP_one
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     cases n with
-    | zero => simp [fibonacciP_zero]
+    | zero => simp [main]
     | succ n =>
       cases n with
       | zero => simp [fibonacciP]
       | succ n =>
         change fibonacciP 1 (n + 2) = Nat.fib (n + 2)
-        rw [fibonacciP_rec 1 (n + 2) (by omega)]
+        rw [fibonacciP_rec_path 1 (n + 2) (by omega)]
         rw [show n + 2 - 1 = n + 1 by omega]
         rw [show n + 1 - 1 = n by omega]
         rw [ih (n + 1) (by omega), ih n (by omega), Nat.fib_add_two]
         omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[fibonacciP_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.fibonacciP_one := @_root_.fibonacciP_one_path
+
 
 /--
 [honsberger_uniform_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-private lemma honsberger_uniform_recurrence
+private lemma honsberger_uniform_recurrence_path
   (p : ℕ) (f : ℕ → ℕ)
   (hzero : f 0 = 0)
   (hone : ∀ r, 1 ≤ r → r ≤ p → f r = 1)
@@ -112,15 +125,18 @@ private lemma honsberger_uniform_recurrence
     have hsub : r + 1 - p - 1 = r - p := by omega
     rw [hpred, hsub]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[honsberger_uniform_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.honsberger_uniform_recurrence := @_root_.honsberger_uniform_recurrence_path
+
 
 /--
 [honsberger_telescope](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-private lemma honsberger_telescope
+private lemma honsberger_telescope_path
   (p n k : ℕ) (f : ℕ → ℕ)
   (hzero : f 0 = 0)
   (hone : ∀ r, 1 ≤ r → r ≤ p → f r = 1)
@@ -130,18 +146,21 @@ private lemma honsberger_telescope
   | zero => simp
   | succ k ih =>
     rw [Finset.sum_range_succ, ← add_assoc, ih]
-    rw [← honsberger_uniform_recurrence p f hzero hone hrec (n + k + 2) (by omega)]
+    rw [← honsberger_uniform_recurrence_path p f hzero hone hrec (n + k + 2) (by omega)]
     congr 1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[honsberger_telescope](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.honsberger_telescope := @_root_.honsberger_telescope_path
+
 
 /--
 [honsberger_base](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-private lemma honsberger_base
+private lemma honsberger_base_path
   (p m n : ℕ) (f : ℕ → ℕ) (hp : 0 < p)
   (hzero : f 0 = 0)
   (hone : ∀ r, 1 ≤ r → r ≤ p → f r = 1)
@@ -155,7 +174,7 @@ private lemma honsberger_base
     · exact hone (m + 1) (by omega) (by omega)
     · have hmp_eq : m = p := by omega
       subst m
-      rw [honsberger_uniform_recurrence p f hzero hone hrec p hp]
+      rw [honsberger_uniform_recurrence_path p f hzero hone hrec p hp]
       rw [hone p hp le_rfl, Nat.sub_self, hzero]
   have hsubset : Finset.range m ⊆ Finset.range p := by
     intro j hj
@@ -186,19 +205,22 @@ private lemma honsberger_base
         have hsecond : n + (j + 1) + 1 - p = n + j + 2 - p := by omega
         rw [hfirst, hone (m - j) hpos hle, one_mul, hsecond]
   rw [hfm1, one_mul, hsum]
-  rw [honsberger_telescope p n m f hzero hone hrec]
+  rw [honsberger_telescope_path p n m f hzero hone hrec]
   congr 1
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[honsberger_base](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.honsberger_base := @_root_.honsberger_base_path
+
 
 /--
 [honsberger_induction_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-private lemma honsberger_induction_step
+private lemma honsberger_induction_step_path
   (p m n : ℕ) (f : ℕ → ℕ)
   (hzero : f 0 = 0)
   (hone : ∀ r, 1 ≤ r → r ≤ p → f r = 1)
@@ -218,7 +240,7 @@ private lemma honsberger_induction_step
     ∑ j ∈ Finset.range p,
       f (m + 1 - (j + 1)) * f (n + (j + 1) + 1 - p) =
     f (m + n + 2) := by
-  have hfm := honsberger_uniform_recurrence p f hzero hone hrec m (by omega)
+  have hfm := honsberger_uniform_recurrence_path p f hzero hone hrec m (by omega)
   have hsum :
       (∑ j ∈ Finset.range p,
           f (m + 1 - (j + 1)) * f (n + (j + 1) + 1 - p)) =
@@ -234,7 +256,7 @@ private lemma honsberger_induction_step
     have hleft : m + 1 - (j + 1) = (m - 1 - j) + 1 := by omega
     have hprev_index : (m - 1) + 1 - (j + 1) = m - 1 - j := by omega
     have hback_index : (m - p - 1) + 1 - (j + 1) = m - 1 - j - p := by omega
-    rw [hleft, honsberger_uniform_recurrence p f hzero hone hrec (m - 1 - j) hr]
+    rw [hleft, honsberger_uniform_recurrence_path p f hzero hone hrec (m - 1 - j) hr]
     rw [add_mul, hprev_index, hback_index]
   have hm_prev_index : m = (m - 1) + 1 := by omega
   have hm_back_index : m - p = (m - p - 1) + 1 := by omega
@@ -247,21 +269,24 @@ private lemma honsberger_induction_step
   rw [hprev_result] at hprev'
   rw [hback_result] at hback'
   have hfinal :=
-    honsberger_uniform_recurrence p f hzero hone hrec (m + n + 1) (by omega)
+    honsberger_uniform_recurrence_path p f hzero hone hrec (m + n + 1) (by omega)
   have hfinal_index : m + n + 1 + 1 = m + n + 2 := by omega
   rw [hfinal_index] at hfinal
   rw [hfm, hsum, add_mul, hfm_prev, hfm_back]
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[honsberger_induction_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.honsberger_induction_step := @_root_.honsberger_induction_step_path
+
 
 /--
 [honsberger_generic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-private lemma honsberger_generic
+private lemma honsberger_generic_path
   (p m n : ℕ) (f : ℕ → ℕ) (hp : 0 < p)
   (hzero : f 0 = 0)
   (hone : ∀ r, 1 ≤ r → r ≤ p → f r = 1)
@@ -273,19 +298,22 @@ private lemma honsberger_generic
   induction m using Nat.strong_induction_on with
   | _ m ih =>
     by_cases hm : m ≤ p
-    · exact honsberger_base p m n f hp hzero hone hrec hm
-    · exact honsberger_induction_step p m n f hzero hone hrec (by omega)
+    · exact honsberger_base_path p m n f hp hzero hone hrec hm
+    · exact honsberger_induction_step_path p m n f hzero hone hrec (by omega)
         (ih (m - 1) (by omega)) (ih (m - p - 1) (by omega))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[honsberger_generic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
+-/
+public abbrev MetaMathlibExt.honsberger_generic := @_root_.honsberger_generic_path
+
 
 /--
 [honsberger_fibonacciP](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/HonsbergerFibonacciP.lean)
 -/
 @[path]
-lemma honsberger_fibonacciP
+private lemma honsberger_fibonacciP_path
   {p m n : ℕ}
 -- given
   (hp : 0 < p)
@@ -306,10 +334,8 @@ lemma honsberger_fibonacciP
     fibonacciP p (m + n + 2) := by
 -- proof
   intro hzero hone hrec
-  exact honsberger_generic p m n (fibonacciP p) hp hzero hone hrec
-
-end MetaMathlibExt
+  exact honsberger_generic_path p m n (fibonacciP p) hp hzero hone hrec
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

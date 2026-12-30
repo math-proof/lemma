@@ -1,14 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Set Filter Topology ENNReal
 open ENNReal
 open MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [measurableSpace_isSetAlgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma measurableSpace_isSetAlgebra
+private lemma main
   {α : Type*}
   [m : MeasurableSpace α] :
 -- imply
@@ -17,11 +21,17 @@ lemma measurableSpace_isSetAlgebra
     compl_mem := fun {s} (hs : MeasurableSet s) => hs.compl
     union_mem := fun {s t} (hs : MeasurableSet s) (ht : MeasurableSet t) => hs.union ht
 
+
+/--
+[measurableSpace_isSetAlgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
+-/
+public abbrev measurableSpace_isSetAlgebra := @_root_.main
+
 /--
 [sigmaAlgebra_finite_union_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma sigmaAlgebra_finite_union_mem
+private lemma sigmaAlgebra_finite_union_mem_path
   [MeasurableSpace α]
   {f : ι → Set α}
   {S : Finset ι}
@@ -32,11 +42,17 @@ lemma sigmaAlgebra_finite_union_mem
 -- proof
   S.measurableSet_biUnion hf
 
+
+/--
+[sigmaAlgebra_finite_union_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
+-/
+public abbrev sigmaAlgebra_finite_union_mem := @_root_.sigmaAlgebra_finite_union_mem_path
+
 /--
 [exists_disjoint_seq_with_same_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma exists_disjoint_seq_with_same_union
+private lemma exists_disjoint_seq_with_same_union_path
   [MeasurableSpace α]
   {E : ℕ → Set α}
 -- given
@@ -49,21 +65,33 @@ lemma exists_disjoint_seq_with_same_union
     disjoint_disjointed E,
     iUnion_disjointed⟩
 
+
+/--
+[exists_disjoint_seq_with_same_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
+-/
+public abbrev exists_disjoint_seq_with_same_union := @_root_.exists_disjoint_seq_with_same_union_path
+
 /--
 [lebesgue_measurableSet_sigmaAlgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma lebesgue_measurableSet_sigmaAlgebra :
+private lemma lebesgue_measurableSet_sigmaAlgebra_path :
 -- imply
   (NullMeasurableSet (∅ : Set ℝ) volume) ∧ (∀ s : Set ℝ, NullMeasurableSet s volume → NullMeasurableSet sᶜ volume) ∧ (∀ f : ℕ → Set ℝ, (∀ n, NullMeasurableSet (f n) volume) → NullMeasurableSet (⋃ n, f n) volume) :=
 -- proof
   ⟨nullMeasurableSet_empty, fun _ hs => hs.compl, fun _ hf => .iUnion hf⟩
 
+
+/--
+[lebesgue_measurableSet_sigmaAlgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
+-/
+public abbrev lebesgue_measurableSet_sigmaAlgebra := @_root_.lebesgue_measurableSet_sigmaAlgebra_path
+
 /--
 [continuity_measure_increasing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma continuity_measure_increasing
+private lemma continuity_measure_increasing_path
   [MeasurableSpace α]
   {μ : Measure α}
   {E : ℕ → Set α}
@@ -74,11 +102,17 @@ lemma continuity_measure_increasing
 -- proof
   tendsto_measure_iUnion_atTop hE
 
+
+/--
+[continuity_measure_increasing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
+-/
+public abbrev continuity_measure_increasing := @_root_.continuity_measure_increasing_path
+
 /--
 [measurable_of_pointwise_limit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma measurable_of_pointwise_limit
+private lemma measurable_of_pointwise_limit_path
   [MeasurableSpace α]
   {f : ℕ → α → EReal}
   {g : α → EReal}
@@ -92,11 +126,17 @@ lemma measurable_of_pointwise_limit
     TopologicalSpace.PseudoMetrizableSpace.of_regularSpace_secondCountableTopology EReal
   exact measurable_of_tendsto_metrizable hf (tendsto_pi_nhds.mpr hlim)
 
+
+/--
+[measurable_of_pointwise_limit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
+-/
+public abbrev measurable_of_pointwise_limit := @_root_.measurable_of_pointwise_limit_path
+
 /--
 [simpleFunc_closed_scalar_add_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma simpleFunc_closed_scalar_add_mul
+private lemma simpleFunc_closed_scalar_add_mul_path
   [MeasurableSpace α]
   [AddCommMonoid β]
   [Mul β]
@@ -106,15 +146,20 @@ lemma simpleFunc_closed_scalar_add_mul
 -- proof
   ⟨fun c f => ⟨c • f, rfl⟩, fun f g => ⟨f + g, rfl⟩, fun f g => ⟨f * g, rfl⟩⟩
 
-namespace MeasureTheory.SimpleFunc
 
 open MeasureTheory.SimpleFunc
+
+
+/--
+[simpleFunc_closed_scalar_add_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
+-/
+public abbrev simpleFunc_closed_scalar_add_mul := @_root_.simpleFunc_closed_scalar_add_mul_path
 
 /--
 [exists_monotone_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma exists_monotone_tendsto
+private lemma exists_monotone_tendsto_path
   [MeasurableSpace α]
   {f : α → ENNReal}
 -- given
@@ -193,14 +238,19 @@ lemma exists_monotone_tendsto
         rw [← ENNReal.ofReal_sub _ (show (0 : ℝ) ≤ ↑j * (q : ℝ) from by positivity)]
         exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by linarith)).mpr h_diff_lt
       _ < ε := hq_lt_ε
-end MeasureTheory.SimpleFunc
 open ENNReal
+
+
+/--
+[exists_monotone_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
+-/
+public abbrev MeasureTheory.SimpleFunc.exists_monotone_tendsto := @_root_.exists_monotone_tendsto_path
 
 /--
 [measurableSet_Ioi_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/MeasureTheory.lean)
 -/
 @[path]
-lemma measurableSet_Ioi_real
+private lemma measurableSet_Ioi_real_path
   {a : ℝ} :
 -- imply
   MeasurableSet (Set.Ioi a) :=
@@ -209,4 +259,4 @@ lemma measurableSet_Ioi_real
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

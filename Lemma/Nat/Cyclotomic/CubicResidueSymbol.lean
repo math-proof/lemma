@@ -1,18 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Cyclotomic.CubicResidueSymbol
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Cyclotomic.CubicResidueSymbol
 open MetaMathlibExt
 open Ideal NumberField
-
-
-namespace MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [primeIdealValidCubicSymbol_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma primeIdealValidCubicSymbol_mem
+private lemma main
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -31,15 +31,19 @@ lemma primeIdealValidCubicSymbol_mem
   (Classical.choose_spec
     (exists_cubic_root_eq_pow hZeta P a hPprime hPbot hNormCoprime ha)).1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[primeIdealValidCubicSymbol_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.primeIdealValidCubicSymbol_mem := @_root_.main
+
+
 
 /--
 [primeIdealValidCubicSymbol_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma primeIdealValidCubicSymbol_spec
+private lemma primeIdealValidCubicSymbol_spec_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -58,15 +62,19 @@ lemma primeIdealValidCubicSymbol_spec
   (Classical.choose_spec
     (exists_cubic_root_eq_pow hZeta P a hPprime hPbot hNormCoprime ha)).2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[primeIdealValidCubicSymbol_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.primeIdealValidCubicSymbol_spec := @_root_.primeIdealValidCubicSymbol_spec_path
+
+
 
 /--
 [omegaQuotient_isPrimitiveRoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma omegaQuotient_isPrimitiveRoot
+private lemma omegaQuotient_isPrimitiveRoot_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -88,15 +96,19 @@ lemma omegaQuotient_isPrimitiveRoot
   have _ : P ≠ ⊥ := hNeBot
   exact hZeta.toInteger_isPrimitiveRoot.idealQuotient_mk hAbsNeOne hNormCoprime
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[omegaQuotient_isPrimitiveRoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.omegaQuotient_isPrimitiveRoot := @_root_.omegaQuotient_isPrimitiveRoot_path
+
+
 
 /--
 [mk_one_ne_mk_omega](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma mk_one_ne_mk_omega
+private lemma mk_one_ne_mk_omega_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -112,20 +124,24 @@ lemma mk_one_ne_mk_omega
 -- proof
   intro hEq
   have hPrim :=
-    omegaQuotient_isPrimitiveRoot (K := K) hZeta hPprime hPbot hNormCoprime
+    omegaQuotient_isPrimitiveRoot_path (K := K) hZeta hPprime hPbot hNormCoprime
   have hOne : Ideal.Quotient.mk P (omega (K := K) hZeta) = 1 := by
     rw [← hEq, map_one]
   exact hPrim.ne_one (by norm_num) hOne
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[mk_one_ne_mk_omega](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.mk_one_ne_mk_omega := @_root_.mk_one_ne_mk_omega_path
+
+
 
 /--
 [mk_one_ne_mk_omega_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma mk_one_ne_mk_omega_sq
+private lemma mk_one_ne_mk_omega_sq_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -141,7 +157,7 @@ lemma mk_one_ne_mk_omega_sq
 -- proof
   intro hEq
   have hPrim :=
-    omegaQuotient_isPrimitiveRoot (K := K) hZeta hPprime hPbot hNormCoprime
+    omegaQuotient_isPrimitiveRoot_path (K := K) hZeta hPprime hPbot hNormCoprime
   have hPow2 :
       (Ideal.Quotient.mk P (omega (K := K) hZeta)) ^ 2 = 1 := by
     rw [← map_pow, ← hEq, map_one]
@@ -150,15 +166,19 @@ lemma mk_one_ne_mk_omega_sq
     hPrim.pow_ne_one_of_pos_of_lt (by norm_num) (by norm_num)
   exact hNe hPow2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[mk_one_ne_mk_omega_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.mk_one_ne_mk_omega_sq := @_root_.mk_one_ne_mk_omega_sq_path
+
+
 
 /--
 [mk_omega_ne_mk_omega_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma mk_omega_ne_mk_omega_sq
+private lemma mk_omega_ne_mk_omega_sq_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -174,7 +194,7 @@ lemma mk_omega_ne_mk_omega_sq
 -- proof
   intro hEq
   have hPrim :=
-    omegaQuotient_isPrimitiveRoot (K := K) hZeta hPprime hPbot hNormCoprime
+    omegaQuotient_isPrimitiveRoot_path (K := K) hZeta hPprime hPbot hNormCoprime
   have hMkNeZero :
       Ideal.Quotient.mk P (omega (K := K) hZeta) ≠ 0 := by
     intro hZero
@@ -217,15 +237,19 @@ lemma mk_omega_ne_mk_omega_sq
       rw [h2, hSubZero, sub_zero]
     exact hPrim.ne_one (by norm_num) hEqOne
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[mk_omega_ne_mk_omega_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.mk_omega_ne_mk_omega_sq := @_root_.mk_omega_ne_mk_omega_sq_path
+
+
 
 /--
 [cubicRoot_quotient_pairwise_distinct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicRoot_quotient_pairwise_distinct
+private lemma cubicRoot_quotient_pairwise_distinct_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -239,19 +263,23 @@ lemma cubicRoot_quotient_pairwise_distinct
 -- imply
   Ideal.Quotient.mk P (1 : NumberField.RingOfIntegers K) ≠ Ideal.Quotient.mk P (omega (K := K) hZeta) ∧ Ideal.Quotient.mk P (1 : NumberField.RingOfIntegers K) ≠ Ideal.Quotient.mk P (omega (K := K) hZeta ^ 2) ∧ Ideal.Quotient.mk P (omega (K := K) hZeta) ≠ Ideal.Quotient.mk P (omega (K := K) hZeta ^ 2) :=
 -- proof
-  ⟨mk_one_ne_mk_omega hZeta hPprime hPbot hNormCoprime,
-    mk_one_ne_mk_omega_sq hZeta hPprime hPbot hNormCoprime,
-    mk_omega_ne_mk_omega_sq hZeta hPprime hPbot hNormCoprime⟩
+  ⟨mk_one_ne_mk_omega_path hZeta hPprime hPbot hNormCoprime,
+    mk_one_ne_mk_omega_sq_path hZeta hPprime hPbot hNormCoprime,
+    mk_omega_ne_mk_omega_sq_path hZeta hPprime hPbot hNormCoprime⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicRoot_quotient_pairwise_distinct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicRoot_quotient_pairwise_distinct := @_root_.cubicRoot_quotient_pairwise_distinct_path
+
+
 
 /--
 [primeIdealValidCubicSymbol_unique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma primeIdealValidCubicSymbol_unique
+private lemma primeIdealValidCubicSymbol_unique_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -270,9 +298,9 @@ lemma primeIdealValidCubicSymbol_unique
   c = primeIdealValidCubicSymbol hZeta P a hPprime hPbot hNormCoprime ha := by
 -- proof
   have hValidMem :=
-    primeIdealValidCubicSymbol_mem hZeta hPprime hPbot hNormCoprime ha
+    main hZeta hPprime hPbot hNormCoprime ha
   have hValidSpec :=
-    primeIdealValidCubicSymbol_spec hZeta hPprime hPbot hNormCoprime ha
+    primeIdealValidCubicSymbol_spec_path hZeta hPprime hPbot hNormCoprime ha
   have hEq :
       Ideal.Quotient.mk P c =
         Ideal.Quotient.mk P
@@ -280,7 +308,7 @@ lemma primeIdealValidCubicSymbol_unique
             hNormCoprime ha) := by
     rw [hcSpec, hValidSpec]
   have hPair :=
-    cubicRoot_quotient_pairwise_distinct (K := K) hZeta hPprime hPbot
+    cubicRoot_quotient_pairwise_distinct_path (K := K) hZeta hPprime hPbot
       hNormCoprime
   have h1neW := hPair.1
   have h1neW2 := hPair.2.1
@@ -330,15 +358,19 @@ lemma primeIdealValidCubicSymbol_unique
       exact hWneW2 this.symm
     · exact hV.symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[primeIdealValidCubicSymbol_unique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.primeIdealValidCubicSymbol_unique := @_root_.primeIdealValidCubicSymbol_unique_path
+
+
 
 /--
 [primeIdealValidCubicSymbol_characterization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma primeIdealValidCubicSymbol_characterization
+private lemma primeIdealValidCubicSymbol_characterization_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -357,23 +389,27 @@ lemma primeIdealValidCubicSymbol_characterization
   constructor
   · intro hEq
     rw [hEq]
-    exact ⟨primeIdealValidCubicSymbol_mem hZeta hPprime hPbot hNormCoprime ha,
-      primeIdealValidCubicSymbol_spec hZeta hPprime hPbot hNormCoprime ha⟩
+    exact ⟨main hZeta hPprime hPbot hNormCoprime ha,
+      primeIdealValidCubicSymbol_spec_path hZeta hPprime hPbot hNormCoprime ha⟩
   · intro ⟨hMem, hSpec⟩
-    exact primeIdealValidCubicSymbol_unique hZeta hPprime hPbot
+    exact primeIdealValidCubicSymbol_unique_path hZeta hPprime hPbot
       hNormCoprime ha hMem hSpec
 
 open Classical
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[primeIdealValidCubicSymbol_characterization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.primeIdealValidCubicSymbol_characterization := @_root_.primeIdealValidCubicSymbol_characterization_path
+
+
 
 /--
 [primeIdealCubicSymbolFactorRaw_of_not_isPrime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma primeIdealCubicSymbolFactorRaw_of_not_isPrime
+private lemma primeIdealCubicSymbolFactorRaw_of_not_isPrime_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -388,15 +424,19 @@ lemma primeIdealCubicSymbolFactorRaw_of_not_isPrime
 -- proof
   simp [primeIdealCubicSymbolFactorRaw, hNotPrime]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[primeIdealCubicSymbolFactorRaw_of_not_isPrime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.primeIdealCubicSymbolFactorRaw_of_not_isPrime := @_root_.primeIdealCubicSymbolFactorRaw_of_not_isPrime_path
+
+
 
 /--
 [primeIdealCubicSymbolFactorRaw_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma primeIdealCubicSymbolFactorRaw_bot
+private lemma primeIdealCubicSymbolFactorRaw_bot_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -409,15 +449,19 @@ lemma primeIdealCubicSymbolFactorRaw_bot
 -- proof
   simp [primeIdealCubicSymbolFactorRaw]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[primeIdealCubicSymbolFactorRaw_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.primeIdealCubicSymbolFactorRaw_bot := @_root_.primeIdealCubicSymbolFactorRaw_bot_path
+
+
 
 /--
 [primeIdealCubicSymbolFactorRaw_of_not_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma primeIdealCubicSymbolFactorRaw_of_not_coprime
+private lemma primeIdealCubicSymbolFactorRaw_of_not_coprime_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -434,15 +478,19 @@ lemma primeIdealCubicSymbolFactorRaw_of_not_coprime
 -- proof
   simp [primeIdealCubicSymbolFactorRaw, hPprime, hPbot, hNotCop]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[primeIdealCubicSymbolFactorRaw_of_not_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.primeIdealCubicSymbolFactorRaw_of_not_coprime := @_root_.primeIdealCubicSymbolFactorRaw_of_not_coprime_path
+
+
 
 /--
 [primeIdealCubicSymbolFactorRaw_eq_one_of_isPrime_of_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma primeIdealCubicSymbolFactorRaw_eq_one_of_isPrime_of_bot
+private lemma primeIdealCubicSymbolFactorRaw_eq_one_of_isPrime_of_bot_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -461,15 +509,19 @@ lemma primeIdealCubicSymbolFactorRaw_eq_one_of_isPrime_of_bot
 
 open Classical
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[primeIdealCubicSymbolFactorRaw_eq_one_of_isPrime_of_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.primeIdealCubicSymbolFactorRaw_eq_one_of_isPrime_of_bot := @_root_.primeIdealCubicSymbolFactorRaw_eq_one_of_isPrime_of_bot_path
+
+
 
 /--
 [cubicResidueSymbolRaw_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbolRaw_unit
+private lemma cubicResidueSymbolRaw_unit_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -496,15 +548,19 @@ lemma cubicResidueSymbolRaw_unit
     exact UniqueFactorizationMonoid.normalizedFactors_of_isUnit hIsUnitIdeal
   simp [hFacs]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbolRaw_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbolRaw_unit := @_root_.cubicResidueSymbolRaw_unit_path
+
+
 
 /--
 [cubicResidueSymbolRaw_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbolRaw_mul
+private lemma cubicResidueSymbolRaw_mul_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -541,15 +597,19 @@ lemma cubicResidueSymbolRaw_mul
     exact UniqueFactorizationMonoid.normalizedFactors_mul hmBot hnBot
   simp only [hFacMul, Multiset.map_add, Multiset.prod_add]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbolRaw_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbolRaw_mul := @_root_.cubicResidueSymbolRaw_mul_path
+
+
 
 /--
 [cubicResidueSymbolRaw_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbolRaw_prime
+private lemma cubicResidueSymbolRaw_prime_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -583,15 +643,19 @@ lemma cubicResidueSymbolRaw_prime
       normalize_eq]
   simp [hFac]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbolRaw_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbolRaw_prime := @_root_.cubicResidueSymbolRaw_prime_path
+
+
 
 /--
 [cubicResidueSymbolRaw_prime_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbolRaw_prime_dvd
+private lemma cubicResidueSymbolRaw_prime_dvd_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -606,7 +670,7 @@ lemma cubicResidueSymbolRaw_prime_dvd
 -- imply
   cubicResidueSymbolRaw hZeta a p = 0 := by
 -- proof
-  rw [cubicResidueSymbolRaw_prime hZeta hpPrime hpNeZero]
+  rw [cubicResidueSymbolRaw_prime_path hZeta hpPrime hpNeZero]
   have hSpanPrime :
       (Ideal.span ({p} : Set (NumberField.RingOfIntegers K))).IsPrime :=
     Ideal.isPrime_span_singleton_of_prime hpPrime
@@ -619,15 +683,19 @@ lemma cubicResidueSymbolRaw_prime_dvd
   simp only [primeIdealCubicSymbolFactorRaw,
     dite_eq_left hSpanPrime, dite_eq_left hSpanNeBot, dite_eq_left hNormCop, dite_eq_left hMem]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbolRaw_prime_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbolRaw_prime_dvd := @_root_.cubicResidueSymbolRaw_prime_dvd_path
+
+
 
 /--
 [cubicResidueSymbolRaw_prime_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbolRaw_prime_not_dvd
+private lemma cubicResidueSymbolRaw_prime_not_dvd_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -645,7 +713,7 @@ lemma cubicResidueSymbolRaw_prime_not_dvd
   have hNotMem :
       a ∉ Ideal.span ({p} : Set (NumberField.RingOfIntegers K)) := by
     rwa [Ideal.mem_span_singleton]
-  rw [cubicResidueSymbolRaw_prime hZeta hpPrime hpNeZero]
+  rw [cubicResidueSymbolRaw_prime_path hZeta hpPrime hpNeZero]
   have hSpanPrime :
       (Ideal.span ({p} : Set (NumberField.RingOfIntegers K))).IsPrime :=
     Ideal.isPrime_span_singleton_of_prime hpPrime
@@ -661,20 +729,24 @@ lemma cubicResidueSymbolRaw_prime_not_dvd
       dite_eq_right hNotMem]
   rw [hEq]
   constructor
-  · exact primeIdealValidCubicSymbol_mem hZeta
+  · exact main hZeta
       hSpanPrime hSpanNeBot hNormCop hNotMem
-  · exact primeIdealValidCubicSymbol_spec hZeta
+  · exact primeIdealValidCubicSymbol_spec_path hZeta
       hSpanPrime hSpanNeBot hNormCop hNotMem
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbolRaw_prime_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbolRaw_prime_not_dvd := @_root_.cubicResidueSymbolRaw_prime_not_dvd_path
+
+
 
 /--
 [cubicResidueSymbol_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbol_unit
+private lemma cubicResidueSymbol_unit_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -687,17 +759,21 @@ lemma cubicResidueSymbol_unit
 -- imply
   cubicResidueSymbol hZeta a u hValid = 1 := by
 -- proof
-  simpa [cubicResidueSymbol] using cubicResidueSymbolRaw_unit hZeta hu
+  simpa [cubicResidueSymbol] using cubicResidueSymbolRaw_unit_path hZeta hu
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbol_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbol_unit := @_root_.cubicResidueSymbol_unit_path
+
+
 
 /--
 [cubicResidueSymbol_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbol_mul
+private lemma cubicResidueSymbol_mul_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -712,17 +788,21 @@ lemma cubicResidueSymbol_mul
   cubicResidueSymbol hZeta a (m * n) hmnValid = cubicResidueSymbol hZeta a m hmValid * cubicResidueSymbol hZeta a n hnValid := by
 -- proof
   simpa [cubicResidueSymbol] using
-    cubicResidueSymbolRaw_mul hZeta hmValid.1 hnValid.1
+    cubicResidueSymbolRaw_mul_path hZeta hmValid.1 hnValid.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbol_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbol_mul := @_root_.cubicResidueSymbol_mul_path
+
+
 
 /--
 [cubicResidueSymbol_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbol_prime
+private lemma cubicResidueSymbol_prime_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -736,17 +816,21 @@ lemma cubicResidueSymbol_prime
   cubicResidueSymbol hZeta a p hpValid = primeIdealCubicSymbol hZeta (Ideal.span {p}) a (Ideal.isPrime_span_singleton_of_prime hpPrime) (by simpa [Ne, Ideal.span_singleton_eq_bot] using hpValid.1) hpValid.2 := by
 -- proof
   simpa [cubicResidueSymbol, primeIdealCubicSymbol] using
-    cubicResidueSymbolRaw_prime hZeta hpPrime hpValid.1
+    cubicResidueSymbolRaw_prime_path hZeta hpPrime hpValid.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbol_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbol_prime := @_root_.cubicResidueSymbol_prime_path
+
+
 
 /--
 [cubicResidueSymbol_prime_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbol_prime_dvd
+private lemma cubicResidueSymbol_prime_dvd_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -761,18 +845,22 @@ lemma cubicResidueSymbol_prime_dvd
   cubicResidueSymbol hZeta a p hpValid = 0 := by
 -- proof
   simpa [cubicResidueSymbol] using
-    cubicResidueSymbolRaw_prime_dvd
+    cubicResidueSymbolRaw_prime_dvd_path
       hZeta hpPrime hpValid.1 hpValid.2 hdvd
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[cubicResidueSymbol_prime_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbol_prime_dvd := @_root_.cubicResidueSymbol_prime_dvd_path
+
+
 
 /--
 [cubicResidueSymbol_prime_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-lemma cubicResidueSymbol_prime_not_dvd
+private lemma cubicResidueSymbol_prime_not_dvd_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -787,16 +875,21 @@ lemma cubicResidueSymbol_prime_not_dvd
   cubicResidueSymbol hZeta a p hpValid ∈ ({(1 : NumberField.RingOfIntegers K), omega hZeta, omega hZeta ^ 2} : Set _) ∧ Ideal.Quotient.mk (Ideal.span {p}) (cubicResidueSymbol hZeta a p hpValid) = Ideal.Quotient.mk (Ideal.span {p}) a ^ ((Ideal.absNorm (Ideal.span {p}) - 1) / 3) := by
 -- proof
   simpa [cubicResidueSymbol] using
-    cubicResidueSymbolRaw_prime_not_dvd
+    cubicResidueSymbolRaw_prime_not_dvd_path
       hZeta hpPrime hpValid.1 hpValid.2 hndvd
 
-end MetaMathlibExt
+
+/--
+[cubicResidueSymbol_prime_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
+-/
+public abbrev MetaMathlibExt.cubicResidueSymbol_prime_not_dvd := @_root_.cubicResidueSymbol_prime_not_dvd_path
+
 
 /--
 [exists_cubic_root_eq_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Cyclotomic/CubicResidueSymbol.lean)
 -/
 @[path]
-private lemma exists_cubic_root_eq_pow_eq
+private lemma exists_cubic_root_eq_pow_eq_path
   [Field K]
   [NumberField K]
   [IsCyclotomicExtension {3} ℚ K]
@@ -816,4 +909,4 @@ private lemma exists_cubic_root_eq_pow_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

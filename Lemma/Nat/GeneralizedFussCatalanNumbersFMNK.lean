@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.GeneralizedFussCatalanNumbersFMNK
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.GeneralizedFussCatalanNumbersFMNK
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [generalizedFussCatalanNumber_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedFussCatalanNumbersFMNK.lean)
 -/
 @[path]
-lemma generalizedFussCatalanNumber_eq
+private lemma main
   {m n k : ℕ} :
 -- imply
   generalizedFussCatalanNumber m n k =
@@ -18,15 +19,18 @@ lemma generalizedFussCatalanNumber_eq
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[generalizedFussCatalanNumber_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedFussCatalanNumbersFMNK.lean)
+-/
+public abbrev MetaMathlibExt.generalizedFussCatalanNumber_eq := @_root_.main
+
 
 /--
 [generalizedFussCatalanNumber_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedFussCatalanNumbersFMNK.lean)
 -/
 @[path]
-lemma generalizedFussCatalanNumber_one
+private lemma generalizedFussCatalanNumber_one_path
   {m k : ℕ} :
 -- imply
   generalizedFussCatalanNumber m 1 k = k := by
@@ -40,8 +44,6 @@ lemma generalizedFussCatalanNumber_one
   · have hpos : 0 < m + k := by omega
     exact Nat.mul_div_cancel k hpos
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

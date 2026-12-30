@@ -1,16 +1,17 @@
-import Syntax.Order.Sup
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Syntax.Order.Sup
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Filter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Sequences
 
 /--
 [limsup_eq_lim_sup_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/LimSupInf.lean)
 -/
 @[path]
-lemma limsup_eq_lim_sup_tail
+private lemma main
   {x : ℕ → ℝ}
 -- given
   (hb : (sup[i] x i < ∞))
@@ -53,15 +54,19 @@ lemma limsup_eq_lim_sup_tail
       ≤ ⨆ i, x (i + N) := ciInf_le hbdd_below_sups N
       _ ≤ b := ciSup_le (fun i => hN (i + N) (Nat.le_add_left N i))
 
-end Sequences
 
-namespace Sequences
+/--
+[limsup_eq_lim_sup_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/LimSupInf.lean)
+-/
+public abbrev Sequences.limsup_eq_lim_sup_tail := @_root_.main
+
+
 
 /--
 [convergent_iff_limsup_eq_liminf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/LimSupInf.lean)
 -/
 @[path]
-lemma convergent_iff_limsup_eq_liminf
+private lemma convergent_iff_limsup_eq_liminf_path
   {x : ℕ → ℝ}
 -- given
   (hbdd : (sup[i] x i < ∞) ∧ BddBelow (Set.range x)) :
@@ -81,7 +86,6 @@ lemma convergent_iff_limsup_eq_liminf
         (hbdd.1.isBoundedUnder_of_range)
         (hbdd.2.isBoundedUnder_of_range)⟩
 
-end Sequences
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

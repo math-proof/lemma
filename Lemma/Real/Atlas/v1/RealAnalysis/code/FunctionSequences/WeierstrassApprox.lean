@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Filter Topology Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [weierstrass_approximation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/FunctionSequences/WeierstrassApprox.lean)
 -/
 @[path]
-lemma weierstrass_approximation
+private lemma main
   {a b : ℝ}
   {f : C(Set.Icc a b, ℝ)} :
 -- imply
@@ -44,3 +47,4 @@ lemma weierstrass_approximation
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

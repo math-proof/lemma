@@ -1,32 +1,36 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.BertiniVeronese.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.BertiniVeronese.Part3
 open MvPolynomial Finset sets where a specified monomial coefficient is nonzero. -/ BertiniVeronese
 open sets where a specified monomial coefficient is nonzero. -/
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace BertiniVeronese
 
 /--
 [veroneseMonomialCount_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma veroneseMonomialCount_pos
+private lemma main
   {n d : ℕ} :
 -- imply
   0 < veroneseMonomialCount n d :=
 -- proof
   Nat.choose_pos (Nat.le_add_left d n)
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[veroneseMonomialCount_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.veroneseMonomialCount_pos := @_root_.main
+
 
 /--
 [choose_two_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma choose_two_ge
+private lemma choose_two_ge_path
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
@@ -42,15 +46,18 @@ lemma choose_two_ge
   simp at h4
   exact h4
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[choose_two_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.choose_two_ge := @_root_.choose_two_ge_path
+
 
 /--
 [choose_add_ge_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma choose_add_ge_succ
+private lemma choose_add_ge_succ_path
   {n d : ℕ}
 -- given
   (hd : 1 ≤ d) :
@@ -71,15 +78,18 @@ lemma choose_add_ge_succ
     rw [← h, Nat.choose_one_right]
   omega
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[choose_add_ge_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.choose_add_ge_succ := @_root_.choose_add_ge_succ_path
+
 
 /--
 [choose_add_ge_add_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma choose_add_ge_add_two
+private lemma choose_add_ge_add_two_path
   {n d : ℕ}
 -- given
   (hd : 2 ≤ d)
@@ -98,18 +108,21 @@ lemma choose_add_ge_add_two
     have h := Nat.choose_symm (show n ≤ n + 2 by omega)
     have hnn : n + 2 - n = 2 := by omega
     rwa [hnn] at h
-  have h3 := choose_two_ge n hn
+  have h3 := choose_two_ge_path n hn
   omega
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[choose_add_ge_add_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.choose_add_ge_add_two := @_root_.choose_add_ge_add_two_path
+
 
 /--
 [veroneseEmbedDim_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma veroneseEmbedDim_ge
+private lemma veroneseEmbedDim_ge_path
   {n d : ℕ}
 -- given
   (hd : 1 ≤ d) :
@@ -117,33 +130,39 @@ lemma veroneseEmbedDim_ge
   n ≤ veroneseEmbedDim n d := by
 -- proof
   unfold veroneseEmbedDim
-  have := choose_add_ge_succ n d hd
+  have := choose_add_ge_succ_path n d hd
   omega
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[veroneseEmbedDim_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.veroneseEmbedDim_ge := @_root_.veroneseEmbedDim_ge_path
+
 
 /--
 [veronese_hypersurface_is_hyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma veronese_hypersurface_is_hyperplane
+private lemma veronese_hypersurface_is_hyperplane_path
   {n d : ℕ} :
 -- imply
   hypersurfaceParamDim n d = veroneseEmbedDim n d :=
 -- proof
   rfl
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[veronese_hypersurface_is_hyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.veronese_hypersurface_is_hyperplane := @_root_.veronese_hypersurface_is_hyperplane_path
+
 
 /--
 [bertini_veronese_dimension_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma bertini_veronese_dimension_count
+private lemma bertini_veronese_dimension_count_path
   {n d : ℕ}
 -- given
   (hd : 2 ≤ d)
@@ -152,18 +171,21 @@ lemma bertini_veronese_dimension_count
   smoothnessConditionCount n ≤ hypersurfaceParamDim n d := by
 -- proof
   unfold smoothnessConditionCount hypersurfaceParamDim
-  have := choose_add_ge_add_two n d hd hn
+  have := choose_add_ge_add_two_path n d hd hn
   omega
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[bertini_veronese_dimension_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.bertini_veronese_dimension_count := @_root_.bertini_veronese_dimension_count_path
+
 
 /--
 [incidence_variety_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma incidence_variety_dim
+private lemma incidence_variety_dim_path
   {n d : ℕ}
 -- given
   (hd : 2 ≤ d)
@@ -172,18 +194,21 @@ lemma incidence_variety_dim
   n + (hypersurfaceParamDim n d - smoothnessConditionCount n) < veroneseMonomialCount n d := by
 -- proof
   unfold hypersurfaceParamDim smoothnessConditionCount veroneseMonomialCount
-  have := choose_add_ge_add_two n d hd hn
+  have := choose_add_ge_add_two_path n d hd hn
   omega
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[incidence_variety_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.incidence_variety_dim := @_root_.incidence_variety_dim_path
+
 
 /--
 [generic_hypersurface_smooth_codim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma generic_hypersurface_smooth_codim
+private lemma generic_hypersurface_smooth_codim_path
   {n d : ℕ}
 -- given
   (hd : 2 ≤ d)
@@ -192,18 +217,21 @@ lemma generic_hypersurface_smooth_codim
   n + (hypersurfaceParamDim n d - smoothnessConditionCount n) + 1 ≤ hypersurfaceParamDim n d := by
 -- proof
   unfold hypersurfaceParamDim smoothnessConditionCount
-  have := choose_add_ge_add_two n d hd hn
+  have := choose_add_ge_add_two_path n d hd hn
   omega
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[generic_hypersurface_smooth_codim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.generic_hypersurface_smooth_codim := @_root_.generic_hypersurface_smooth_codim_path
+
 
 /--
 [discriminant_codimension_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma discriminant_codimension_pos
+private lemma discriminant_codimension_pos_path
   {n d : ℕ}
 -- given
   (hd : 2 ≤ d)
@@ -212,18 +240,21 @@ lemma discriminant_codimension_pos
   1 ≤ hypersurfaceParamDim n d - (n + (hypersurfaceParamDim n d - smoothnessConditionCount n)) := by
 -- proof
   unfold hypersurfaceParamDim smoothnessConditionCount
-  have := choose_add_ge_add_two n d hd hn
+  have := choose_add_ge_add_two_path n d hd hn
   omega
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[discriminant_codimension_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.discriminant_codimension_pos := @_root_.discriminant_codimension_pos_path
+
 
 /--
 [generic_section_smooth_codim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma generic_section_smooth_codim
+private lemma generic_section_smooth_codim_path
   {n d k : ℕ}
 -- given
   (hd : 2 ≤ d)
@@ -233,18 +264,21 @@ lemma generic_section_smooth_codim
   k + (hypersurfaceParamDim n d - (k + 1)) + 1 ≤ hypersurfaceParamDim n d := by
 -- proof
   unfold hypersurfaceParamDim
-  have := choose_add_ge_add_two n d hd hn
+  have := choose_add_ge_add_two_path n d hd hn
   omega
 
-end BertiniVeronese
 
-namespace BertiniVeronese
+/--
+[generic_section_smooth_codim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.generic_section_smooth_codim := @_root_.generic_section_smooth_codim_path
+
 
 /--
 [veronese_bertini_summary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma veronese_bertini_summary
+private lemma veronese_bertini_summary_path
   {n d : ℕ}
 -- given
   (hd : 2 ≤ d)
@@ -252,17 +286,22 @@ lemma veronese_bertini_summary
 -- imply
   n + (Nat.choose (n + d) d - 1 - (n + 1)) < Nat.choose (n + d) d - 1 ∧ Nat.choose (n + d) d - 1 = veroneseEmbedDim n d ∧ n + 1 ≤ Nat.choose (n + d) d := by
 -- proof
-  refine ⟨?_, rfl, choose_add_ge_succ n d (by omega)⟩
-  have := choose_add_ge_add_two n d hd hn
+  refine ⟨?_, rfl, choose_add_ge_succ_path n d (by omega)⟩
+  have := choose_add_ge_add_two_path n d hd hn
   omega
 
-end BertiniVeronese
+
+/--
+[veronese_bertini_summary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev BertiniVeronese.veronese_bertini_summary := @_root_.veronese_bertini_summary_path
+
 
 /--
 [smooth_hypersurface_implies_smooth_intersection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma smooth_hypersurface_implies_smooth_intersection
+private lemma smooth_hypersurface_implies_smooth_intersection_path
   {k : Type}
   [Field k]
   {n : ℕ}
@@ -278,11 +317,17 @@ lemma smooth_hypersurface_implies_smooth_intersection
   push Not at h_all_vanish
   exact absurd hx_vanish (hf x hx_ne h_all_vanish)
 
+
+/--
+[smooth_hypersurface_implies_smooth_intersection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
+-/
+public abbrev smooth_hypersurface_implies_smooth_intersection := @_root_.smooth_hypersurface_implies_smooth_intersection_path
+
 /--
 [veroneseMonomialCount_ge_two_for_bertini](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniVeronese.lean)
 -/
 @[path]
-lemma veroneseMonomialCount_ge_two_for_bertini
+private lemma veroneseMonomialCount_ge_two_for_bertini_path
   {n d : ℕ}
 -- given
   (hd : 1 ≤ d)
@@ -291,10 +336,11 @@ lemma veroneseMonomialCount_ge_two_for_bertini
   2 ≤ BertiniVeronese.veroneseMonomialCount n d := by
 -- proof
   unfold BertiniVeronese.veroneseMonomialCount
-  have : n + 1 ≤ Nat.choose (n + d) d := BertiniVeronese.choose_add_ge_succ n d hd
+  have : n + 1 ≤ Nat.choose (n + d) d := choose_add_ge_succ_path n d hd
   omega
 /-- Corollary 28 (a), Lec 22: over an algebraically closed field, the generic degree-`d`
 hypersurface in `ℙⁿ` is smooth, for any `d ≥ 1` and `n ≥ 1`. -/
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

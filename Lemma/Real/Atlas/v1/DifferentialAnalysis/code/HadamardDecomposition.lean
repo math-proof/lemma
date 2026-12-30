@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.HadamardDecomposition
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.HadamardDecomposition
 open HadamardDecomposition
 open scoped SchwartzMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HadamardDecomposition
 
 /--
 [coordFun_eq_coordCLM](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HadamardDecomposition.lean)
 -/
 @[path]
-lemma coordFun_eq_coordCLM
+private lemma main
   {n : ℕ}
   {j : Fin n} :
 -- imply
@@ -19,23 +20,26 @@ lemma coordFun_eq_coordCLM
 -- proof
   ext x; simp [coordFun, coordCLM, EuclideanSpace.proj]
 
-end HadamardDecomposition
 
-namespace HadamardDecomposition
+/--
+[coordFun_eq_coordCLM](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HadamardDecomposition.lean)
+-/
+public abbrev HadamardDecomposition.coordFun_eq_coordCLM := @_root_.main
+
+
 
 /--
 [coordFun_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HadamardDecomposition.lean)
 -/
 @[path]
-lemma coordFun_hasTemperateGrowth
+private lemma coordFun_hasTemperateGrowth_path
   {n : ℕ}
   {j : Fin n} :
 -- imply
   Function.HasTemperateGrowth (coordFun n j) := by
 -- proof
-  rw [coordFun_eq_coordCLM]; exact ContinuousLinearMap.hasTemperateGrowth _
-
-end HadamardDecomposition
+  rw [main]; exact ContinuousLinearMap.hasTemperateGrowth _
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

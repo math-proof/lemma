@@ -1,49 +1,56 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.MedianGenocchiNumber
-import Lemma.Finset.Enumerative.MedianGenocchiNumber
-import Lemma.Nat.GenocchiNumber
-import Def.NumberTheory.GenocchiNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.MedianGenocchiNumber
+public import Lemma.Finset.Enumerative.MedianGenocchiNumber
+public import Lemma.Nat.GenocchiNumber
+public import Def.NumberTheory.GenocchiNumber
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [exp_sub_one_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GenocchiBernoulli.lean)
 -/
 @[path]
-private lemma exp_sub_one_ne_zero : PowerSeries.exp ℚ - 1 ≠ 0 := by
+private lemma main : PowerSeries.exp ℚ - 1 ≠ 0 := by
   intro h0
   have hc : (PowerSeries.coeff 1) (PowerSeries.exp ℚ - 1) = 0 := by
     rw [h0]
     simp
   simp [map_sub, PowerSeries.coeff_exp] at hc
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[exp_sub_one_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GenocchiBernoulli.lean)
+-/
+public abbrev MetaMathlibExt.exp_sub_one_ne_zero := @_root_.main
+
 
 /--
 [exp_add_one_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GenocchiBernoulli.lean)
 -/
 @[path]
-private lemma exp_add_one_ne_zero : PowerSeries.exp ℚ + 1 ≠ 0 := by
+private lemma exp_add_one_ne_zero_path : PowerSeries.exp ℚ + 1 ≠ 0 := by
   intro h0
   have hc : PowerSeries.constantCoeff (PowerSeries.exp ℚ + 1) = 0 := by
     rw [h0]
     simp
   simp [map_add, PowerSeries.constantCoeff_exp] at hc
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [genocchiPowerSeries_eq_bernoulli](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GenocchiBernoulli.lean)
 `2 * x / (exp x - 1) - 4 * x / (exp (2 * x) - 1)`, i.e. `2 • B(x) - 2 • B(2 * x)` for the
 Bernoulli power series `B`. -/
+
+
+/--
+[exp_add_one_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GenocchiBernoulli.lean)
+-/
+public abbrev MetaMathlibExt.exp_add_one_ne_zero := @_root_.exp_add_one_ne_zero_path
 @[path]
-private lemma genocchiPowerSeries_eq_bernoulli :
+private lemma genocchiPowerSeries_eq_bernoulli_path :
   genocchiPowerSeries =
     2 • bernoulliPowerSeries ℚ - 2 • (PowerSeries.rescale 2) (bernoulliPowerSeries ℚ) := by
   have hB : bernoulliPowerSeries ℚ * (PowerSeries.exp ℚ - 1) = PowerSeries.X :=
@@ -66,9 +73,9 @@ private lemma genocchiPowerSeries_eq_bernoulli :
     rw [genocchiPowerSeries_eq, mul_assoc, PowerSeries.inv_mul_cancel]
     · ring
     · simp [map_add, PowerSeries.constantCoeff_exp]
-  apply mul_right_cancel₀ exp_add_one_ne_zero
+  apply mul_right_cancel₀ exp_add_one_ne_zero_path
   rw [hG]
-  apply mul_right_cancel₀ exp_sub_one_ne_zero
+  apply mul_right_cancel₀ main
   calc 2 * PowerSeries.X * (PowerSeries.exp ℚ - 1)
       = 2 • (bernoulliPowerSeries ℚ * (PowerSeries.exp ℚ - 1)) * (PowerSeries.exp ℚ + 1)
         - 2 • ((PowerSeries.rescale 2) (bernoulliPowerSeries ℚ) *
@@ -80,43 +87,44 @@ private lemma genocchiPowerSeries_eq_bernoulli :
         simp only [nsmul_eq_mul, Nat.cast_ofNat]
         ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+public abbrev MetaMathlibExt.genocchiPowerSeries_eq_bernoulli := @_root_.genocchiPowerSeries_eq_bernoulli_path
+
 
 /--
 [genocchiNumber_eq_bernoulli](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GenocchiBernoulli.lean)
 -/
 @[path]
-lemma genocchiNumber_eq_bernoulli
+private lemma genocchiNumber_eq_bernoulli_path
   (n : ℕ) :
 -- imply
   genocchiNumber n = 2 * (1 - (2 : ℚ) ^ n) * bernoulli n := by
 -- proof
   have hf : (n.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
-  rw [genocchiNumber_eq, genocchiPowerSeries_eq_bernoulli, map_sub, map_nsmul, map_nsmul,
+  rw [genocchiNumber_eq, genocchiPowerSeries_eq_bernoulli_path, map_sub, map_nsmul, map_nsmul,
     PowerSeries.coeff_rescale]
   simp only [bernoulliPowerSeries, PowerSeries.coeff_mk, nsmul_eq_mul, Nat.cast_ofNat,
     Algebra.algebraMap_self, RingHom.id_apply]
   field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[genocchiNumber_eq_bernoulli](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GenocchiBernoulli.lean)
+-/
+public abbrev MetaMathlibExt.genocchiNumber_eq_bernoulli := @_root_.genocchiNumber_eq_bernoulli_path
+
 
 /--
 [genocchiNumberViaBernoulli_eq_genocchiNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GenocchiBernoulli.lean)
 -/
 @[path]
-lemma genocchiNumberViaBernoulli_eq_genocchiNumber
+private lemma genocchiNumberViaBernoulli_eq_genocchiNumber_path
   {n : ℕ} :
 -- imply
   genocchiNumberViaBernoulli n = genocchiNumber n :=
 -- proof
-  (genocchiNumber_eq_bernoulli n).symm
-
-end MetaMathlibExt
+  (genocchiNumber_eq_bernoulli_path n).symm
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_17
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_17
 open Set Metric
 open scoped NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace IsEpsilonNet
 
 /--
 [empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Def_1_17.lean)
 -/
 @[path]
-lemma empty
+private lemma main
   [PseudoMetricSpace α]
   {K N : Set α}
   {ε : ℝ}
@@ -21,15 +22,19 @@ lemma empty
 -- proof
   ⟨Subset.rfl, fun _ hz => absurd hz (by simp)⟩
 
-end IsEpsilonNet
 
-namespace IsEpsilonNet
+/--
+[empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Def_1_17.lean)
+-/
+public abbrev IsEpsilonNet.empty := @_root_.main
+
+
 
 /--
 [subset_set](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Def_1_17.lean)
 -/
 @[path]
-lemma subset_set
+private lemma subset_set_path
   [PseudoMetricSpace α]
   {K N : Set α}
   {ε : ℝ}
@@ -40,15 +45,19 @@ lemma subset_set
 -- proof
   h.1
 
-end IsEpsilonNet
 
-namespace IsEpsilonNet
+/--
+[subset_set](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Def_1_17.lean)
+-/
+public abbrev IsEpsilonNet.subset_set := @_root_.subset_set_path
+
+
 
 /--
 [exists_dist_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Def_1_17.lean)
 -/
 @[path]
-lemma exists_dist_le
+private lemma exists_dist_le_path
   [PseudoMetricSpace α]
   {K N : Set α}
   {ε : ℝ}
@@ -61,15 +70,19 @@ lemma exists_dist_le
 -- proof
   h.2 z hz
 
-end IsEpsilonNet
 
-namespace IsEpsilonNet
+/--
+[exists_dist_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Def_1_17.lean)
+-/
+public abbrev IsEpsilonNet.exists_dist_le := @_root_.exists_dist_le_path
+
+
 
 /--
 [anti](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Def_1_17.lean)
 -/
 @[path]
-lemma anti
+private lemma anti_path
   [PseudoMetricSpace α]
   {K N : Set α}
   {ε : ℝ}
@@ -83,7 +96,6 @@ lemma anti
 -- proof
   ⟨hN, fun z hz => h.2 z (hK' hz)⟩
 
-end IsEpsilonNet
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

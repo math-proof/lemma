@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.ArithmeticGeometry.code.VarietyAlgebraEquiv.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.ArithmeticGeometry.code.VarietyAlgebraEquiv.Part2
 open MvPolynomial
-
-
 variable (k : Type*) [Field k]
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
+
 /--
 [bind₁_mem_idealOfAlgebraicSet_of_maps_to](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
 -/
 @[path]
-lemma bind₁_mem_idealOfAlgebraicSet_of_maps_to {m n : ℕ}
+private lemma main {m n : ℕ}
   {X : Set (AffineSpace_k k m)} {Y : Set (AffineSpace_k k n)}
   (polys : Fin n → MvPolynomial (Fin m) (AlgebraicClosure k))
   (hmaps : ∀ P ∈ X, polyMapEval k m n polys P ∈ Y)
@@ -24,11 +27,17 @@ lemma bind₁_mem_idealOfAlgebraicSet_of_maps_to {m n : ℕ}
   rw [key]
   exact hf _ (hmaps P hP)
 
+
+/--
+[bind₁_mem_idealOfAlgebraicSet_of_maps_to](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
+-/
+public abbrev bind₁_mem_idealOfAlgebraicSet_of_maps_to := @_root_.main
+
 /--
 [AffineMorphism.pullback_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
 -/
 @[path]
-lemma AffineMorphism.pullback_eval
+private lemma pullback_eval_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -46,11 +55,17 @@ lemma AffineMorphism.pullback_eval
   simp only [MvPolynomial.eval, MvPolynomial.eval₂Hom_bind₁]
   rfl
 
+
+/--
+[AffineMorphism.pullback_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
+-/
+public abbrev AffineMorphism.pullback_eval := @_root_.pullback_eval_path
+
 /--
 [evalOnCoordRing_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
 -/
 @[path]
-private lemma evalOnCoordRing_mk_eq
+private lemma evalOnCoordRing_mk_eq_path
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -64,11 +79,17 @@ private lemma evalOnCoordRing_mk_eq
 -- proof
   apply evalOnCoordRing_mk k X P hP g
 
+
+/--
+[evalOnCoordRing_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
+-/
+public abbrev evalOnCoordRing_mk_eq := @_root_.evalOnCoordRing_mk_eq_path
+
 /--
 [bind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
 -/
 @[path]
-private lemma bind_eq
+private lemma bind_eq_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -84,11 +105,17 @@ private lemma bind_eq
 -- proof
   apply bind k polys hmaps hf
 
+
+/--
+[bind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
+-/
+public abbrev bind_eq := @_root_.bind_eq_path
+
 /--
 [AffineMorphism.pullback_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
 -/
 @[path]
-private lemma pullback_mk_eq
+private lemma pullback_mk_eq_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -101,11 +128,17 @@ private lemma pullback_mk_eq
 -- proof
   apply AffineMorphism.pullback_mk k φ g
 
+
+/--
+[AffineMorphism.pullback_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
+-/
+public abbrev pullback_mk_eq := @_root_.pullback_mk_eq_path
+
 /--
 [ringHom_eq_eval_of_alg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
 -/
 @[path]
-private lemma ringHom_eq_eval_of_alg_eq
+private lemma ringHom_eq_eval_of_alg_eq_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -123,11 +156,17 @@ private lemma ringHom_eq_eval_of_alg_eq
 -- proof
   apply ringHom_eq_eval_of_alg k θ hθ_alg polys hpolys P hP
 
+
+/--
+[ringHom_eq_eval_of_alg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
+-/
+public abbrev ringHom_eq_eval_of_alg_eq := @_root_.ringHom_eq_eval_of_alg_eq_path
+
 /--
 [algebraHom_induces_morphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
 -/
 @[path]
-private lemma algebraHom_induces_morphism_eq
+private lemma algebraHom_induces_morphism_eq_path
   {k : Type*}
   [Field k]
   {m n : ℕ}
@@ -142,11 +181,17 @@ private lemma algebraHom_induces_morphism_eq
 -- proof
   apply algebraHom_induces_morphism k hY θ hθ_alg
 
+
+/--
+[algebraHom_induces_morphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
+-/
+public abbrev algebraHom_induces_morphism_eq := @_root_.algebraHom_induces_morphism_eq_path
+
 /--
 [AffineMorphism.pullback_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/VarietyAlgebraEquiv.lean)
 -/
 @[path]
-private lemma pullback_comp_eq
+private lemma pullback_comp_eq_path
   {k : Type*}
   [Field k]
   {m n r : ℕ}
@@ -162,3 +207,4 @@ private lemma pullback_comp_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

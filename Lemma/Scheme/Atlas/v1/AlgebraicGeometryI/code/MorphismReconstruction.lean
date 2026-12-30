@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.MorphismReconstruction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.MorphismReconstruction
 open AlgebraicGeometry CategoryTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [normal_variety_is_integral_closure_of_function_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MorphismReconstruction.lean)
 -/
 @[path]
-lemma normal_variety_is_integral_closure_of_function_field
+private lemma main
   {B A : Type*}
   [CommRing B]
   [IsDomain B]
@@ -35,11 +38,17 @@ lemma normal_variety_is_integral_closure_of_function_field
       rintro ⟨y, rfl⟩
       exact (Algebra.IsIntegral.isIntegral (R := B) y).algebraMap
 
+
+/--
+[normal_variety_is_integral_closure_of_function_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MorphismReconstruction.lean)
+-/
+public abbrev normal_variety_is_integral_closure_of_function_field := @_root_.main
+
 /--
 [normal_variety_reconstruction_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MorphismReconstruction.lean)
 -/
 @[path]
-lemma normal_variety_reconstruction_unique
+private lemma normal_variety_reconstruction_unique_path
   {B A A' K : Type*}
   [CommRing B]
   [IsDomain B]
@@ -84,11 +93,17 @@ lemma normal_variety_reconstruction_unique
         exact (Algebra.IsIntegral.isIntegral (R := B) y).algebraMap
   exact ⟨IsIntegralClosure.equiv B A K A'⟩
 
+
+/--
+[normal_variety_reconstruction_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MorphismReconstruction.lean)
+-/
+public abbrev normal_variety_reconstruction_unique := @_root_.normal_variety_reconstruction_unique_path
+
 /--
 [corollary22_scheme_iso_over_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MorphismReconstruction.lean)
 -/
 @[path]
-lemma corollary22_scheme_iso_over_base
+private lemma corollary22_scheme_iso_over_base_path
   {B A A' K : Type}
   [CommRing B]
   [IsDomain B]
@@ -125,3 +140,4 @@ lemma corollary22_scheme_iso_over_base
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

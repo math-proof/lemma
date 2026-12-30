@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.OrdinaryRiordanPascalLikeMatrix
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.Matrix.OrdinaryRiordanPascalLikeMatrix
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [ordinaryRiordanPascalLikeMatrix_def](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/OrdinaryRiordanPascalLikeMatrix.lean)
 -/
 @[path]
-lemma ordinaryRiordanPascalLikeMatrix_def
+private lemma main
   {n k : ℕ}
   {r : ℤ} :
 -- imply
@@ -20,8 +21,6 @@ lemma ordinaryRiordanPascalLikeMatrix_def
 -- proof
   rfl
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

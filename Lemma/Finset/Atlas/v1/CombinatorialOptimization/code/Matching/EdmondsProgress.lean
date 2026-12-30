@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.CombinatorialOptimization.code.Matching.EdmondsProgress
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.CombinatorialOptimization.code.Matching.EdmondsProgress
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [walk_level_induction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsProgress.lean)
 -/
 @[path]
-lemma walk_level_induction
+private lemma main
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -66,15 +67,18 @@ lemma walk_level_induction
       · intro h_succ_odd
         exact absurd h_succ_odd (Nat.not_odd_iff_even.mpr (hk_odd.add_one))
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[walk_level_induction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsProgress.lean)
+-/
+public abbrev SimpleGraph.walk_level_induction := @_root_.main
+
 
 /--
 [no_augmenting_path_of_saturated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsProgress.lean)
 -/
 @[path]
-lemma no_augmenting_path_of_saturated
+private lemma no_augmenting_path_of_saturated_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -95,7 +99,7 @@ lemma no_augmenting_path_of_saturated
     cases p with
     | nil => exact absurd rfl hst
     | cons _ _ => exact Nat.succ_pos _
-  have ht_info := walk_level_induction M F hsat p halt hs_forest hs_even p.length (le_refl _)
+  have ht_info := main M F hsat p halt hs_forest hs_even p.length (le_refl _)
   rw [Walk.getVert_length] at ht_info
   obtain ⟨_, ht_even_imp, ht_odd_imp⟩ := ht_info
   by_cases h_len_even : Even p.length
@@ -117,15 +121,18 @@ lemma no_augmenting_path_of_saturated
     have h_len_odd : Odd p.length := Nat.not_even_iff_odd.mp h_len_even
     exact ht_unmatched (F.odd_level_matched t ht_forest (ht_odd_imp h_len_odd))
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[no_augmenting_path_of_saturated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsProgress.lean)
+-/
+public abbrev SimpleGraph.no_augmenting_path_of_saturated := @_root_.no_augmenting_path_of_saturated_path
+
 
 /--
 [edmonds_progress](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsProgress.lean)
 -/
 @[path]
-lemma edmonds_progress
+private lemma edmonds_progress_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -140,7 +147,7 @@ lemma edmonds_progress
   by_cases h : ∀ u v, G.Adj u v → F.isEvenLevel u → v ∈ F.forestVerts ∧ Odd (F.level v)
   ·
     right; right; right
-    exact (berge_lemma M hM (Set.toFinite _)).mpr (no_augmenting_path_of_saturated M F h)
+    exact (berge_lemma M hM (Set.toFinite _)).mpr (no_augmenting_path_of_saturated_path M F h)
   ·
     push_neg at h
     obtain ⟨u, v, hadj, heven_u, hv⟩ := h
@@ -160,7 +167,6 @@ lemma edmonds_progress
       left
       exact ⟨u, v, hadj, heven_u, hv_mem⟩
 
-end SimpleGraph
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

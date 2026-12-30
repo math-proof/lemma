@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Dynamics.Ergodic.Birkhoff
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Dynamics.Ergodic.Birkhoff
 open MeasureTheory
 open MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
 /--
 [maximal_ergodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-lemma maximal_ergodic
+private lemma main
   [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ]
   {T : α → α}
@@ -171,15 +172,18 @@ lemma maximal_ergodic
   rw [hunion] at hlim
   exact ge_of_tendsto hlim (Filter.Eventually.of_forall hper)
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[maximal_ergodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.maximal_ergodic := @_root_.main
+
 
 /--
 [dick_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-lemma dick_measurable
+private lemma dick_measurable_path
   [MeasurableSpace α]
   {μ : Measure α}
   {T : α → α}
@@ -203,15 +207,18 @@ lemma dick_measurable
   intro j _
   exact hg.comp ((hT.iterate j).measurable)
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_measurable := @_root_.dick_measurable_path
+
 
 /--
 [dick_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-lemma dick_mem
+private lemma dick_mem_path
   [MeasurableSpace α]
   {T : α → α}
   {g : α → ℝ}
@@ -224,15 +231,18 @@ lemma dick_mem
   unfold DickSet
   simp only [Set.mem_iUnion, Set.mem_iInter, Set.mem_ofPred_eq, exists_prop]
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_mem := @_root_.dick_mem_path
+
 
 /--
 [large_n_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-private lemma large_n_pos (d B : ℝ) (hd : 0 < d) :
+private lemma large_n_pos_path (d B : ℝ) (hd : 0 < d) :
   ∃ K : ℕ, ∀ n : ℕ, K ≤ n → 0 < (n : ℝ) * d + B := by
   obtain ⟨K, hK⟩ := exists_nat_gt ((-B + 1) / d)
   refine ⟨K, fun n hn => ?_⟩
@@ -244,23 +254,26 @@ private lemma large_n_pos (d B : ℝ) (hd : 0 < d) :
     mul_le_mul_of_nonneg_right hnR hd.le
   linarith
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[large_n_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.large_n_pos := @_root_.large_n_pos_path
+
 
 /--
 [dick_fwd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-private lemma dick_fwd {α : Type*} [MeasurableSpace α]
+private lemma dick_fwd_path {α : Type*} [MeasurableSpace α]
   {T : α → α} {g : α → ℝ} {c : ℝ}
   {x : α} (hx : x ∈ DickSet T g c) : T x ∈ DickSet T g c := by
-  rw [dick_mem] at hx ⊢
+  rw [dick_mem_path] at hx ⊢
   obtain ⟨q, hcq, hfreq⟩ := hx
   obtain ⟨q', hcq', hqq'⟩ := exists_rat_btwn hcq
   refine ⟨q', hcq', fun N => ?_⟩
   have hd : (0 : ℝ) < (q : ℝ) - (q' : ℝ) := sub_pos.mpr hqq'
-  obtain ⟨K, hK⟩ := large_n_pos ((q : ℝ) - (q' : ℝ)) ((q : ℝ) - g x) hd
+  obtain ⟨K, hK⟩ := large_n_pos_path ((q : ℝ) - (q' : ℝ)) ((q : ℝ) - g x) hd
   obtain ⟨m, hmN, hm⟩ := hfreq (N + K + 1)
   have hm0 : m ≠ 0 := by
     intro hmm
@@ -281,23 +294,26 @@ private lemma dick_fwd {α : Type*} [MeasurableSpace α]
   rw [hST]
   nlinarith [hm', hpos, hS]
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_fwd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_fwd := @_root_.dick_fwd_path
+
 
 /--
 [dick_bwd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-private lemma dick_bwd {α : Type*} [MeasurableSpace α]
+private lemma dick_bwd_path {α : Type*} [MeasurableSpace α]
   {T : α → α} {g : α → ℝ} {c : ℝ}
   {x : α} (hx : T x ∈ DickSet T g c) : x ∈ DickSet T g c := by
-  rw [dick_mem] at hx ⊢
+  rw [dick_mem_path] at hx ⊢
   obtain ⟨q, hcq, hfreq⟩ := hx
   obtain ⟨q', hcq', hqq'⟩ := exists_rat_btwn hcq
   refine ⟨q', hcq', fun N => ?_⟩
   have hd : (0 : ℝ) < (q : ℝ) - (q' : ℝ) := sub_pos.mpr hqq'
-  obtain ⟨K, hK⟩ := large_n_pos ((q : ℝ) - (q' : ℝ)) (g x - (q' : ℝ)) hd
+  obtain ⟨K, hK⟩ := large_n_pos_path ((q : ℝ) - (q' : ℝ)) (g x - (q' : ℝ)) hd
   obtain ⟨n, hnNK, hn⟩ := hfreq (N + K)
   have hnK : K ≤ n := by omega
   have hnN : N ≤ n + 1 := by omega
@@ -309,15 +325,18 @@ private lemma dick_bwd {α : Type*} [MeasurableSpace α]
   push_cast
   nlinarith [hn, hpos, hS]
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_bwd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_bwd := @_root_.dick_bwd_path
+
 
 /--
 [dick_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-lemma dick_inv
+private lemma dick_inv_path
   [MeasurableSpace α]
   {T : α → α}
   {g : α → ℝ}
@@ -327,30 +346,36 @@ lemma dick_inv
 -- proof
   ext y
   rw [Set.mem_preimage]
-  exact ⟨fun h => dick_bwd h, fun h => dick_fwd h⟩
+  exact ⟨fun h => dick_bwd_path h, fun h => dick_fwd_path h⟩
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_inv := @_root_.dick_inv_path
+
 
 /--
 [dick_step_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-private lemma dick_step_iff {α : Type*} [MeasurableSpace α]
+private lemma dick_step_iff_path {α : Type*} [MeasurableSpace α]
   {T : α → α} {g : α → ℝ} {c : ℝ} {x : α} :
   (T x ∈ DickSet T g c) ↔ (x ∈ DickSet T g c) :=
-  ⟨dick_bwd, dick_fwd⟩
+  ⟨dick_bwd_path, dick_fwd_path⟩
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_step_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_step_iff := @_root_.dick_step_iff_path
+
 
 /--
 [dick_iter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-lemma dick_iter
+private lemma dick_iter_path
   [MeasurableSpace α]
   {T : α → α}
   {g : α → ℝ}
@@ -364,17 +389,20 @@ lemma dick_iter
   | zero => simp
   | succ k ih =>
     rw [Function.iterate_succ_apply]
-    exact Iff.trans (ih (T x)) dick_step_iff
+    exact Iff.trans (ih (T x)) dick_step_iff_path
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_iter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_iter := @_root_.dick_iter_path
+
 
 /--
 [dick_sum_in](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-lemma dick_sum_in
+private lemma dick_sum_in_path
   [MeasurableSpace α]
   {T : α → α}
   {g : α → ℝ}
@@ -398,15 +426,18 @@ lemma dick_sum_in
   rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, Finset.sum_const,
     Finset.card_range, nsmul_eq_mul]
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_sum_in](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_sum_in := @_root_.dick_sum_in_path
+
 
 /--
 [dick_sum_out](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-lemma dick_sum_out
+private lemma dick_sum_out_path
   [MeasurableSpace α]
   {T : α → α}
   {g : α → ℝ}
@@ -429,15 +460,18 @@ lemma dick_sum_out
   apply Set.indicator_of_notMem
   exact fun hmem => hx ((hiter k x).mp hmem)
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_sum_out](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_sum_out := @_root_.dick_sum_out_path
+
 
 /--
 [dick_null](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-private lemma dick_null
+private lemma dick_null_path
   {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ]
   [IsProbabilityMeasure μ]
   {T : α → α} (hT : Ergodic T μ)
@@ -445,10 +479,10 @@ private lemma dick_null
   {c : ℝ} (hc : ∫ y, g y ∂μ < c) :
   μ (DickSet T g c) = 0 := by
   have hmp := hT.toMeasurePreserving
-  have hDmeas : MeasurableSet (DickSet T g c) := dick_measurable hmp hg c
-  have hinv : T ⁻¹' DickSet T g c = DickSet T g c := dick_inv
+  have hDmeas : MeasurableSet (DickSet T g c) := dick_measurable_path hmp hg c
+  have hinv : T ⁻¹' DickSet T g c = DickSet T g c := dick_inv_path
   have hiter : ∀ (k : ℕ) (x : α),
-    (T^[k] x ∈ DickSet T g c) ↔ (x ∈ DickSet T g c) := fun k x => dick_iter k x
+    (T^[k] x ∈ DickSet T g c) ↔ (x ∈ DickSet T g c) := fun k x => dick_iter_path k x
   set hfun : α → ℝ := (DickSet T g c).indicator (fun y => g y - c) with hfundef
   have hm_h : Measurable hfun := Measurable.indicator (hg.sub measurable_const) hDmeas
   have hi_h : Integrable hfun μ :=
@@ -457,10 +491,10 @@ private lemma dick_null
     hfun y = (DickSet T g c).indicator (fun y => g y - c) y := fun y => rfl
   have hsum_in : ∀ x : α, x ∈ DickSet T g c → ∀ n : ℕ,
     birkhoffSum T hfun n x = birkhoffSum T g n x - n * c :=
-    fun x hx n => dick_sum_in _ hiter hfun hfundef' x hx n
+    fun x hx n => dick_sum_in_path _ hiter hfun hfundef' x hx n
   have hsum_out : ∀ x : α, x ∉ DickSet T g c → ∀ n : ℕ,
     birkhoffSum T hfun n x = 0 :=
-    fun x hx n => dick_sum_out _ hiter hfun hfundef' x hx n
+    fun x hx n => dick_sum_out_path _ hiter hfun hfundef' x hx n
   have hE : {x | ∃ n, 0 < birkhoffSum T hfun n x} = DickSet T g c := by
     ext x
     constructor
@@ -471,7 +505,7 @@ private lemma dick_null
       exact lt_irrefl 0 hn
     · intro hx
       have hxD : x ∈ DickSet T g c := hx
-      rw [dick_mem] at hx
+      rw [dick_mem_path] at hx
       obtain ⟨q, hcq, hfreq⟩ := hx
       obtain ⟨n, hn1, hnq⟩ := hfreq 1
       refine ⟨n, ?_⟩
@@ -483,7 +517,7 @@ private lemma dick_null
       have hmul : (0 : ℝ) < (n : ℝ) * ((q : ℝ) - c) := mul_pos hnpos hqc
       have heq : (n : ℝ) * (q : ℝ) - (n : ℝ) * c = (n : ℝ) * ((q : ℝ) - c) := by ring
       linarith
-  have hmax := maximal_ergodic hmp hm_h hi_h
+  have hmax := main hmp hm_h hi_h
   rw [hE] at hmax
   have hcongr : ∫ x in DickSet T g c, hfun x ∂μ = ∫ x in DickSet T g c, (g x - c) ∂μ := by
     apply setIntegral_congr_ae hDmeas
@@ -506,15 +540,18 @@ private lemma dick_null
       linarith [hadd, hcompl, hint]
     linarith
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[dick_null](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.dick_null := @_root_.dick_null_path
+
 
 /--
 [upper_of_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-private lemma upper_of_not_mem
+private lemma upper_of_not_mem_path
   {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {T : α → α} {g : α → ℝ}
   {x : α} (hx : ∀ r : ℚ, (∫ y, g y ∂μ) < (r : ℝ) → x ∉ DickSet T g (r : ℝ))
@@ -523,7 +560,7 @@ private lemma upper_of_not_mem
   obtain ⟨c, hc1, hc2⟩ := exists_rat_btwn hb
   obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hc2
   have hxD : x ∉ DickSet T g (c : ℝ) := hx c hc1
-  rw [dick_mem, not_exists] at hxD
+  rw [dick_mem_path, not_exists] at hxD
   have hxq : ¬ ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ (n : ℝ) * (q : ℝ) < birkhoffSum T g n x :=
     not_and.mp (hxD q) hq1
   rw [not_forall] at hxq
@@ -552,15 +589,18 @@ private lemma upper_of_not_mem
     _ = (q : ℝ) := inv_mul_cancel_left₀ hnpos _
     _ < b := hq2
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[upper_of_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.upper_of_not_mem := @_root_.upper_of_not_mem_path
+
 
 /--
 [birkhoff_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-private lemma birkhoff_measurable
+private lemma birkhoff_measurable_path
   {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ]
   {T : α → α} (hT : Ergodic T μ)
   {g : α → ℝ} (hg : Measurable g) (hgi : Integrable g μ) :
@@ -570,7 +610,7 @@ private lemma birkhoff_measurable
     intro q
     by_cases h : (∫ y, g y ∂μ) < (q : ℝ)
     · rw [ite_eq_left h]
-      exact dick_null hT hg hgi h
+      exact dick_null_path hT hg hgi h
     · rw [ite_eq_right h]
       exact measure_empty
   have hnullL : ∀ q : ℚ, μ (if (∫ y, -g y ∂μ) < (q : ℝ) then DickSet T (-g) (q : ℝ) else ∅) =
@@ -578,7 +618,7 @@ private lemma birkhoff_measurable
     intro q
     by_cases h : (∫ y, -g y ∂μ) < (q : ℝ)
     · rw [ite_eq_left h]
-      exact dick_null hT hg.neg hgi.neg h
+      exact dick_null_path hT hg.neg hgi.neg h
     · rw [ite_eq_right h]
       exact measure_empty
   have hU : ∀ᵐ x ∂μ, ∀ q : ℚ, x ∉ (if (∫ y, g y ∂μ) < (q : ℝ) then DickSet T g (q : ℝ) else ∅) := by
@@ -607,22 +647,25 @@ private lemma birkhoff_measurable
     have hb : ∫ y, -g y ∂μ < -a := by
       rw [hineg]
       exact neg_lt_neg ha
-    have hev := upper_of_not_mem (g := -g) hxL' hb
+    have hev := upper_of_not_mem_path (g := -g) hxL' hb
     filter_upwards [hev] with n hn
     rw [birkhoffAverage_neg_apply] at hn
     exact neg_lt_neg_iff.mp hn
   · intro b hb
-    exact upper_of_not_mem hxU' hb
+    exact upper_of_not_mem_path hxU' hb
 
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
 
-namespace MathlibExt.Dynamics.Ergodic.BirkhoffWanted
+/--
+[birkhoff_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
+-/
+public abbrev MathlibExt.Dynamics.Ergodic.BirkhoffWanted.birkhoff_measurable := @_root_.birkhoff_measurable_path
+
 
 /--
 [birkhoff_pointwise_ergodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/Ergodic/Birkhoff.lean)
 -/
 @[path]
-lemma birkhoff_pointwise_ergodic
+private lemma birkhoff_pointwise_ergodic_path
   [MeasurableSpace α]
   {μ : Measure α} [IsProbabilityMeasure μ]
   {T : α → α}
@@ -642,7 +685,7 @@ lemma birkhoff_pointwise_ergodic
   have hqmp := hT.toMeasurePreserving.quasiMeasurePreserving
   have havg : ∀ n : ℕ, birkhoffAverage ℝ T g n =ᵐ[μ] birkhoffAverage ℝ T g' n :=
     fun n => Measure.QuasiMeasurePreserving.birkhoffAverage_ae_eq_of_ae_eq ℝ hqmp hae n
-  have hmain := birkhoff_measurable hT hm_g' hi_g'
+  have hmain := birkhoff_measurable_path hT hm_g' hi_g'
   have hall : ∀ᵐ x ∂μ, ∀ n : ℕ, birkhoffAverage ℝ T g n x = birkhoffAverage ℝ T g' n x := by
     rw [ae_all_iff]
     intro n
@@ -650,9 +693,7 @@ lemma birkhoff_pointwise_ergodic
   filter_upwards [hmain, hall] with x hx hallx
   rw [← hint_eq]
   exact hx.congr (fun n => (hallx n).symm)
-end MathlibExt.Dynamics.Ergodic.BirkhoffWanted
-
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

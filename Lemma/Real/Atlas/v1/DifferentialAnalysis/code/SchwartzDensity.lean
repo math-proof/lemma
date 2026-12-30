@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzDensity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzDensity
 open SchwartzDensity
 open scoped ENNReal
 open MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SchwartzDensity
 
 /--
 [schwartz_dense_Lp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzDensity.lean)
 -/
 @[path]
-lemma schwartz_dense_Lp
+private lemma main
   {n : ℕ}
   {p : ENNReal}
   [Fact (1 ≤ p)]
@@ -22,8 +23,7 @@ lemma schwartz_dense_Lp
   DenseRange (SchwartzMap.toLpCLM (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin n)) ℂ p volume) :=
 -- proof
   SchwartzMap.denseRange_toLpCLM hp
-end SchwartzDensity
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

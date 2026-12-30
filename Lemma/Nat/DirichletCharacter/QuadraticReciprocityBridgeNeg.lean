@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.DirichletCharacter.Quadratic
-import Lemma.Nat.DirichletCharacter.QuadraticCharacterAux
-import Lemma.Nat.DirichletCharacter.QuadraticReciprocityBridge
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.DirichletCharacter.Quadratic
+public import Lemma.Nat.DirichletCharacter.QuadraticCharacterAux
+public import Lemma.Nat.DirichletCharacter.QuadraticReciprocityBridge
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/QuadraticReciprocityBridgeNeg.lean)
 -/
 @[path]
-lemma jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_neg
+private lemma main
   (D : ℤ)
   (p : ℕ)
 -- given
@@ -85,15 +86,18 @@ lemma jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_neg
       decide
   rw [hKR, hDsplit, hneg1, hrec, ← mul_assoc, hcancel, one_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/QuadraticReciprocityBridgeNeg.lean)
+-/
+public abbrev MetaMathlibExt.jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_neg := @_root_.main
+
 
 /--
 [jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/QuadraticReciprocityBridgeNeg.lean)
 -/
 @[path]
-lemma jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four
+private lemma jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_path
   (D : ℤ)
   (p : ℕ)
 -- given
@@ -104,14 +108,12 @@ lemma jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four
   jacobiSym (p : ℤ) D.natAbs = kroneckerSym D p := by
 -- proof
   rcases lt_trichotomy D 0 with hneg | rfl | hpos
-  · exact jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_neg
+  · exact main
       D p hp hp2 hneg h0
   · omega
   · exact jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_pos
       D p hp hp2 hpos h0
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-29
+-- updated on 2026-12-30

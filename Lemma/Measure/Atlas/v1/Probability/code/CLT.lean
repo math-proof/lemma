@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.CLT
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.CLT
 open MeasureTheory ProbabilityTheory Filter
 open scoped Topology ENNReal NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [central_limit_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/CLT.lean)
 -/
 @[path]
-lemma central_limit_theorem
+private lemma main
   [MeasurableSpace Ω]
   {P : Measure Ω}
   [IsProbabilityMeasure P]
@@ -75,3 +78,4 @@ lemma central_limit_theorem
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

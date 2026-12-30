@@ -1,14 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.IntroductionToFunctionalAnalysis.code.OpenMapping
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.IntroductionToFunctionalAnalysis.code.OpenMapping
 open Function
 open OpenMapping
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [open_mapping_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/OpenMapping.lean)
 -/
 @[path]
-lemma open_mapping_theorem
+private lemma main
   [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup V]
   [NormedSpace 𝕜 V]
@@ -24,11 +28,17 @@ lemma open_mapping_theorem
 -- proof
   T.isOpenMap hT
 
+
+/--
+[open_mapping_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/OpenMapping.lean)
+-/
+public abbrev open_mapping_theorem := @_root_.main
+
 /--
 [bijective_bounded_inverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/OpenMapping.lean)
 -/
 @[path]
-lemma bijective_bounded_inverse
+private lemma bijective_bounded_inverse_path
   [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup V]
   [NormedSpace 𝕜 V]
@@ -49,4 +59,4 @@ lemma bijective_bounded_inverse
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

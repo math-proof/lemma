@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Filter Set Topology
 open scoped RestrictedProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [proposition_25_6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop256.lean)
 -/
 @[path]
-lemma proposition_25_6
+private lemma main
   {X : ι → Type*}
   [∀ i, TopologicalSpace (X i)]
   [∀ i, WeaklyLocallyCompactSpace (X i)]
@@ -23,3 +26,4 @@ lemma proposition_25_6
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

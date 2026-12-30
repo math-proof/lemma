@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.GaugeAction.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.GaugeAction.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [gauge_action_preserves_solutions](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/GaugeAction.lean)
 -/
 @[path]
-lemma gauge_action_preserves_solutions
+private lemma main
   [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
   [AddCommGroup Ω1]
@@ -40,3 +43,4 @@ lemma gauge_action_preserves_solutions
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.HormanderFundamental
-import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.HormanderFundamental
-import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.ConvolutionTheorem
-import Def.v1.Atlas.DifferentialAnalysis.code.ConvolutionTheorem
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.HormanderFundamental
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.HormanderFundamental
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.ConvolutionTheorem
+public import Def.v1.Atlas.DifferentialAnalysis.code.ConvolutionTheorem
 open MeasureTheory Filter Topology
 open scoped SchwartzMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DifferentialOperators
 
 /--
 [tempered_distribution_of_polynomial_growth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/LaplacianExistence.lean)
 -/
 @[path]
-lemma tempered_distribution_of_polynomial_growth
+private lemma main
   {n : ℕ}
   {n : ℕ}
   {g : EuclideanSpace ℝ (Fin n) → ℂ}
@@ -105,7 +106,6 @@ lemma tempered_distribution_of_polynomial_growth
 -- produces a smooth solution `u` vanishing at infinity together with all its derivatives, together
 -- with the corresponding tempered distribution `u_td` satisfying `Δ u_td = f`.
 
-end DifferentialOperators
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

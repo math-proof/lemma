@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.DoubleCountingReal.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.DoubleCountingReal.Part3
 open Finset BigOperators ProjectionTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProjectionTheory
 
 /--
 [double_counting_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/DoubleCountingReal.lean)
 -/
 @[path]
-lemma double_counting_real
+private lemma main
   {setup : DoubleCountingRealSetup}
   {collisionCount : ℝ}
 -- given
@@ -42,7 +43,6 @@ lemma double_counting_real
     c₂ * (setup.S : ℝ) * (dyadicSum setup : ℝ) / (c₁ * (setup.cardX : ℝ)) from by ring]
   exact (le_div_iff₀ hc₁X_pos).mpr hkey
 
-end ProjectionTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

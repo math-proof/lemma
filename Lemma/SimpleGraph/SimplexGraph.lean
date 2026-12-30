@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.SimplexGraph
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.SimplexGraph
 open scoped symmDiff
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [adj_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SimplexGraph.lean)
 -/
 @[path]
-lemma adj_iff
+private lemma main
   [DecidableEq V]
   {G : SimpleGraph V}
   {x y : SimplexVertex G} :
@@ -20,15 +21,18 @@ lemma adj_iff
 -- proof
   Iff.rfl
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[adj_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SimplexGraph.lean)
+-/
+public abbrev SimpleGraph.adj_iff := @_root_.main
+
 
 /--
 [empty_adj_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SimplexGraph.lean)
 -/
 @[path]
-lemma empty_adj_singleton
+private lemma empty_adj_singleton_path
   [DecidableEq V]
   {G : SimpleGraph V}
   {v : V} :
@@ -39,8 +43,6 @@ lemma empty_adj_singleton
   rw [Finset.symmDiff_def]
   simp
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

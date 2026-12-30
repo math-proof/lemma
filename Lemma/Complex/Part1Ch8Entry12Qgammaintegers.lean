@@ -1,17 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.Part1Ch8Entry12Qgammaintegers
-
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.Part1Ch8Entry12Qgammaintegers
 open MeasureTheory
 open scoped Interval
 open Ramanujan.Part1Ch8.Entry12Qgammaintegers hiding aux_denom chapter8UnitPow_eq_cpow aux_norm aux_kernel0 aux_kernel1 aux_kernel_ne aux_kernel_form aux_term aux_Fterm_eq aux_hasSum aux_zre aux_normF aux_bound_summable aux_bound_tsum aux_expand aux_intcpow aux_termintegral aux_memIoo aux_h01 aux_expansion_integrable aux_Fintegrable aux_hmeas aux_closedIntegrable aux_boundtsum_integrable aux_tsumF_integrable aux_kernel_intervalIntegrable ramanujan_part1_ch8_entry12_qgammaintegers_cpow ramanujan_part1_ch8_entry12_qgammaintegers
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [aux_denom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_denom (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
+private lemma main (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
   let k : ℂ := j + 1
   (k * x) ^ 3 - k * x ≠ 0 := by
   intro k
@@ -44,10 +46,16 @@ private lemma aux_denom (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
 
 
 /--
+[aux_denom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_denom := @_root_.main
+
+
+/--
 [Part1Ch8Entry12Qgammaintegers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-lemma chapter8UnitPow_eq_cpow
+private lemma chapter8UnitPow_eq_cpow_path
 -- given
   (x : ℂ)
   (u : ℝ)
@@ -65,10 +73,16 @@ lemma chapter8UnitPow_eq_cpow
 
 
 /--
+[Part1Ch8Entry12Qgammaintegers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev chapter8UnitPow_eq_cpow := @_root_.chapter8UnitPow_eq_cpow_path
+
+
+/--
 [aux_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_norm (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
+private lemma aux_norm_path (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
   ‖(u : ℂ) ^ x‖ < 1 := by
   obtain ⟨hu0, hu1⟩ := hu
   rw [Complex.norm_cpow_eq_rpow_re_of_pos hu0]
@@ -77,10 +91,31 @@ private lemma aux_norm (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0
 
 
 /--
+[aux_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_norm := @_root_.aux_norm_path
+
+
+/--
 [aux_kernel0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_kernel0 (x : ℂ) : chapter8Entry12Kernel x 0 = 0 := by
+private lemma aux_kernel0_path (x : ℂ) : chapter8Entry12Kernel x 0 = 0 := by
+  unfold chapter8Entry12Kernel
+  simp
+
+
+/--
+[aux_kernel0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_kernel0 := @_root_.aux_kernel0_path
+
+
+/--
+[aux_kernel1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+@[path]
+private lemma aux_kernel1_path (x : ℂ) : chapter8Entry12Kernel x 1 = 0 := by
   unfold chapter8Entry12Kernel
   simp
 
@@ -88,19 +123,16 @@ private lemma aux_kernel0 (x : ℂ) : chapter8Entry12Kernel x 0 = 0 := by
 /--
 [aux_kernel1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
-@[path]
-private lemma aux_kernel1 (x : ℂ) : chapter8Entry12Kernel x 1 = 0 := by
-  unfold chapter8Entry12Kernel
-  simp
+public abbrev aux_kernel1 := @_root_.aux_kernel1_path
 
 
 /--
 [aux_kernel_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_kernel_ne (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
+private lemma aux_kernel_ne_path (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
   1 - (u : ℂ) ^ x ≠ 0 := by
-  have hnorm := aux_norm x hx u hu
+  have hnorm := aux_norm_path x hx u hu
   intro h
   have hq : (u : ℂ) ^ x = 1 := (sub_eq_zero.mp h).symm
   rw [hq, norm_one] at hnorm
@@ -108,24 +140,36 @@ private lemma aux_kernel_ne (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.
 
 
 /--
+[aux_kernel_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_kernel_ne := @_root_.aux_kernel_ne_path
+
+
+/--
 [aux_kernel_form](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_kernel_form (x : ℂ) (u : ℝ) (hu : 0 < u) (hu1 : u ≠ 1) :
+private lemma aux_kernel_form_path (x : ℂ) (u : ℝ) (hu : 0 < u) (hu1 : u ≠ 1) :
   chapter8Entry12Kernel x u =
     (u : ℂ) ^ (x - 2) * ((1 - u : ℝ) : ℂ) ^ 2 /
       (1 - (u : ℂ) ^ x) := by
   have hu0 : u ≠ 0 := ne_of_gt hu
   unfold chapter8Entry12Kernel
-  rw [ite_eq_right hu0, ite_eq_right hu1, chapter8UnitPow_eq_cpow (x - 2) u hu,
-    chapter8UnitPow_eq_cpow x u hu]
+  rw [ite_eq_right hu0, ite_eq_right hu1, chapter8UnitPow_eq_cpow_path (x - 2) u hu,
+    chapter8UnitPow_eq_cpow_path x u hu]
+
+
+/--
+[aux_kernel_form](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_kernel_form := @_root_.aux_kernel_form_path
 
 
 /--
 [aux_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_term (x : ℂ) (u : ℝ) (hu : 0 < u) (j : ℕ) :
+private lemma aux_term_path (x : ℂ) (u : ℝ) (hu : 0 < u) (j : ℕ) :
   (u : ℂ) ^ (x - 2) * ((u : ℂ) ^ x) ^ j =
     (u : ℂ) ^ ((((j + 1 : ℕ)) : ℂ) * x - 2) := by
   have hcu : (u : ℂ) ≠ 0 := by exact_mod_cast ne_of_gt hu
@@ -136,43 +180,61 @@ private lemma aux_term (x : ℂ) (u : ℝ) (hu : 0 < u) (j : ℕ) :
 
 
 /--
+[aux_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_term := @_root_.aux_term_path
+
+
+/--
 [aux_Fterm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_Fterm_eq (x : ℂ) (u : ℝ) (hu : 0 < u) (j : ℕ) :
+private lemma aux_Fterm_eq_path (x : ℂ) (u : ℝ) (hu : 0 < u) (j : ℕ) :
   chapter8Fterm x j u =
     (u : ℂ) ^ (x - 2) * ((u : ℂ) ^ x) ^ j * (((1 - u : ℝ)) : ℂ) ^ 2 := by
-  have ht := aux_term x u hu j
+  have ht := aux_term_path x u hu j
   unfold chapter8Fterm
   rw [← ht]
+
+
+/--
+[aux_Fterm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_Fterm_eq := @_root_.aux_Fterm_eq_path
 
 
 /--
 [aux_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_hasSum (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
+private lemma aux_hasSum_path (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
   HasSum (fun j => chapter8Fterm x j u) (chapter8Entry12Kernel x u) := by
   have hu0 : 0 < u := hu.1
   have hu1 : u < 1 := hu.2
   have hun1 : u ≠ 1 := ne_of_lt hu1
-  have hnorm : ‖(u : ℂ) ^ x‖ < 1 := aux_norm x hx u hu
+  have hnorm : ‖(u : ℂ) ^ x‖ < 1 := aux_norm_path x hx u hu
   have hgeom := hasSum_geometric_of_norm_lt_one hnorm
   have hker : chapter8Entry12Kernel x u =
     (u : ℂ) ^ (x - 2) * (((1 - u : ℝ)) : ℂ) ^ 2 * (1 - (u : ℂ) ^ x)⁻¹ := by
-    rw [aux_kernel_form x u hu0 hun1, div_eq_mul_inv]
+    rw [aux_kernel_form_path x u hu0 hun1, div_eq_mul_inv]
   have hmul := hgeom.mul_left ((u : ℂ) ^ (x - 2) * (((1 - u : ℝ)) : ℂ) ^ 2)
   rw [← hker] at hmul
   refine hmul.congr_fun (fun j => ?_)
-  rw [aux_Fterm_eq x u hu0 j]
+  rw [aux_Fterm_eq_path x u hu0 j]
   ring
+
+
+/--
+[aux_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_hasSum := @_root_.aux_hasSum_path
 
 
 /--
 [aux_zre](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_zre (x : ℂ) (j : ℕ) :
+private lemma aux_zre_path (x : ℂ) (j : ℕ) :
   ((((j + 1 : ℕ)) : ℂ) * x - 2).re = (x.re - 2) + (j : ℝ) * x.re := by
   have h2 : (2:ℂ).re = (2:ℝ) := by simp
   rw [Complex.sub_re, Complex.mul_re, h2]
@@ -182,10 +244,16 @@ private lemma aux_zre (x : ℂ) (j : ℕ) :
 
 
 /--
+[aux_zre](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_zre := @_root_.aux_zre_path
+
+
+/--
 [aux_normF](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_normF (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) (j : ℕ) :
+private lemma aux_normF_path (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) (j : ℕ) :
   ‖chapter8Fterm x j u‖ ≤ chapter8Bound x j u := by
   have hu0 : 0 < u := hu.1
   have hu1 : u < 1 := hu.2
@@ -201,7 +269,7 @@ private lemma aux_normF (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 
   rw [hnorm]
   unfold chapter8Bound
   have hle : u ^ ((((j + 1 : ℕ)) : ℂ) * x - 2).re ≤ u ^ (x.re - 2) * u ^ ((j : ℝ)) := by
-    rw [aux_zre, Real.rpow_add hu0]
+    rw [aux_zre_path, Real.rpow_add hu0]
     apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg (le_of_lt hu0) _)
     apply Real.rpow_le_rpow_of_exponent_ge hu0 (le_of_lt hu1)
     calc (j:ℝ) = (j:ℝ) * 1 := by ring
@@ -213,10 +281,16 @@ private lemma aux_normF (x : ℂ) (hx : 1 < x.re) (u : ℝ) (hu : u ∈ Set.Ioo 
 
 
 /--
+[aux_normF](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_normF := @_root_.aux_normF_path
+
+
+/--
 [aux_bound_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_bound_summable (x : ℂ) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
+private lemma aux_bound_summable_path (x : ℂ) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
   Summable (fun j => chapter8Bound x j u) := by
   have hu0 : 0 < u := hu.1
   have hu1 : u < 1 := hu.2
@@ -234,10 +308,16 @@ private lemma aux_bound_summable (x : ℂ) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
 
 
 /--
+[aux_bound_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_bound_summable := @_root_.aux_bound_summable_path
+
+
+/--
 [aux_bound_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_bound_tsum (x : ℂ) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
+private lemma aux_bound_tsum_path (x : ℂ) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
   ∑' j, chapter8Bound x j u = u ^ (x.re - 2) * (1 - u) := by
   have hu0 : 0 < u := hu.1
   have hu1 : u < 1 := hu.2
@@ -256,10 +336,16 @@ private lemma aux_bound_tsum (x : ℂ) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
 
 
 /--
+[aux_bound_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_bound_tsum := @_root_.aux_bound_tsum_path
+
+
+/--
 [aux_expand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_expand (z : ℂ) (u : ℝ) (hu : u ≠ 0) :
+private lemma aux_expand_path (z : ℂ) (u : ℝ) (hu : u ≠ 0) :
   ((u : ℂ) ^ (z - 2)) * (((1 - u : ℝ)) : ℂ) ^ 2 =
     (u : ℂ) ^ (z - 2) - 2 * (u : ℂ) ^ (z - 1) + (u : ℂ) ^ z := by
   have hcu : (u : ℂ) ≠ 0 := by exact_mod_cast hu
@@ -285,10 +371,16 @@ private lemma aux_expand (z : ℂ) (u : ℝ) (hu : u ≠ 0) :
 
 
 /--
+[aux_expand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_expand := @_root_.aux_expand_path
+
+
+/--
 [aux_intcpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_intcpow (w : ℂ) (hw : -1 < w.re) :
+private lemma aux_intcpow_path (w : ℂ) (hw : -1 < w.re) :
   (∫ u in (0:ℝ)..1, ((u : ℂ) ^ w)) = 1 / (w + 1) := by
   rw [integral_cpow (Or.inl hw)]
   have h1 : ((1 : ℝ) : ℂ) ^ (w + 1) = 1 := by exact_mod_cast Complex.one_cpow (w+1)
@@ -302,10 +394,16 @@ private lemma aux_intcpow (w : ℂ) (hw : -1 < w.re) :
 
 
 /--
+[aux_intcpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_intcpow := @_root_.aux_intcpow_path
+
+
+/--
 [aux_termintegral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_termintegral (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
+private lemma aux_termintegral_path (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
   (∫ u in (0:ℝ)..1, chapter8Fterm x j u) = chapter8PhiTerm x j := by
   set z : ℂ := (((j + 1 : ℕ)) : ℂ) * x with hz
   have hj1 : (1:ℝ) ≤ ((j + 1 : ℕ) : ℝ) := by
@@ -333,7 +431,7 @@ private lemma aux_termintegral (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
     filter_upwards [hne] with u hu _hmem
     unfold chapter8Fterm
     rw [hz]
-    exact aux_expand _ _ hu
+    exact aux_expand_path _ _ hu
   rw [intervalIntegral.integral_congr_ae hae]
   have i1 : IntervalIntegrable (fun u : ℝ => (u:ℂ)^(z-2)) volume 0 1 :=
     intervalIntegral.intervalIntegrable_cpow' h1
@@ -350,8 +448,8 @@ private lemma aux_termintegral (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
     · exact i3
   rw [intervalIntegral.integral_add (IntervalIntegrable.sub i1 (i2.const_mul 2)) i3,
     intervalIntegral.integral_sub i1 (i2.const_mul 2)]
-  rw [intervalIntegral.integral_const_mul, aux_intcpow _ h1, aux_intcpow _ h2,
-    aux_intcpow _ h3]
+  rw [intervalIntegral.integral_const_mul, aux_intcpow_path _ h1, aux_intcpow_path _ h2,
+    aux_intcpow_path _ h3]
   have e1 : z - 2 + 1 = z - 1 := by ring
   have e2 : z - 1 + 1 = z := by ring
   rw [e1, e2]
@@ -376,20 +474,32 @@ private lemma aux_termintegral (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
 
 
 /--
+[aux_termintegral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_termintegral := @_root_.aux_termintegral_path
+
+
+/--
 [aux_memIoo](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_memIoo (u : ℝ) (huI : u ∈ Ι (0 : ℝ) 1) (hu1 : u ≠ 1) :
+private lemma aux_memIoo_path (u : ℝ) (huI : u ∈ Ι (0 : ℝ) 1) (hu1 : u ≠ 1) :
   u ∈ Set.Ioo 0 1 := by
   rw [Set.uIoc_of_le (by norm_num : (0:ℝ) ≤ 1)] at huI
   exact ⟨huI.1, lt_of_le_of_ne huI.2 hu1⟩
 
 
 /--
+[aux_memIoo](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_memIoo := @_root_.aux_memIoo_path
+
+
+/--
 [aux_h01](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_h01 : ∀ᵐ u ∂(volume : Measure ℝ), u ≠ 0 ∧ u ≠ 1 := by
+private lemma aux_h01_path : ∀ᵐ u ∂(volume : Measure ℝ), u ≠ 0 ∧ u ≠ 1 := by
   have h0 : ∀ᵐ u ∂(volume : Measure ℝ), u ≠ 0 := by
     rw [ae_iff]; simp
   have h1 : ∀ᵐ u ∂(volume : Measure ℝ), u ≠ 1 := by
@@ -398,10 +508,16 @@ private lemma aux_h01 : ∀ᵐ u ∂(volume : Measure ℝ), u ≠ 0 ∧ u ≠ 1 
 
 
 /--
+[aux_h01](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_h01 := @_root_.aux_h01_path
+
+
+/--
 [aux_expansion_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_expansion_integrable (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
+private lemma aux_expansion_integrable_path (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
   IntervalIntegrable
     (fun u : ℝ => ((u:ℂ)^((((j+1:ℕ)):ℂ) * x - 2) - 2*(u:ℂ)^((((j+1:ℕ)):ℂ) * x - 1)
       + (u:ℂ)^((((j+1:ℕ)):ℂ) * x)))
@@ -432,33 +548,51 @@ private lemma aux_expansion_integrable (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
 
 
 /--
+[aux_expansion_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_expansion_integrable := @_root_.aux_expansion_integrable_path
+
+
+/--
 [aux_Fintegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_Fintegrable (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
+private lemma aux_Fintegrable_path (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
   IntervalIntegrable (chapter8Fterm x j) volume 0 1 := by
-  apply IntervalIntegrable.congr_ae (aux_expansion_integrable x hx j)
+  apply IntervalIntegrable.congr_ae (aux_expansion_integrable_path x hx j)
   refine (ae_restrict_iff' measurableSet_uIoc).mpr ?_
-  filter_upwards [aux_h01] with u ⟨hu0, _⟩
+  filter_upwards [aux_h01_path] with u ⟨hu0, _⟩
   intro _
   unfold chapter8Fterm
-  exact (aux_expand _ _ hu0).symm
+  exact (aux_expand_path _ _ hu0).symm
+
+
+/--
+[aux_Fintegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_Fintegrable := @_root_.aux_Fintegrable_path
 
 
 /--
 [aux_hmeas](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_hmeas (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
+private lemma aux_hmeas_path (x : ℂ) (hx : 1 < x.re) (j : ℕ) :
   AEStronglyMeasurable (chapter8Fterm x j) (volume.restrict (Ι (0:ℝ) 1)) :=
-  Integrable.aestronglyMeasurable (intervalIntegrable_iff.mp (aux_Fintegrable x hx j))
+  Integrable.aestronglyMeasurable (intervalIntegrable_iff.mp (aux_Fintegrable_path x hx j))
+
+
+/--
+[aux_hmeas](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_hmeas := @_root_.aux_hmeas_path
 
 
 /--
 [aux_closedIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_closedIntegrable (x : ℂ) (hx : 1 < x.re) :
+private lemma aux_closedIntegrable_path (x : ℂ) (hx : 1 < x.re) :
   IntervalIntegrable (fun u : ℝ => u ^ (x.re - 2) * (1 - u)) volume 0 1 := by
   have hbase : IntervalIntegrable (fun u : ℝ => u ^ (x.re - 2)) volume 0 1 :=
     intervalIntegral.intervalIntegrable_rpow' (by linarith : (-1:ℝ) < x.re - 2)
@@ -468,49 +602,67 @@ private lemma aux_closedIntegrable (x : ℂ) (hx : 1 < x.re) :
 
 
 /--
+[aux_closedIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_closedIntegrable := @_root_.aux_closedIntegrable_path
+
+
+/--
 [aux_boundtsum_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_boundtsum_integrable (x : ℂ) (hx : 1 < x.re) :
+private lemma aux_boundtsum_integrable_path (x : ℂ) (hx : 1 < x.re) :
   IntervalIntegrable (fun u => ∑' j, chapter8Bound x j u) volume 0 1 := by
-  apply IntervalIntegrable.congr_ae (aux_closedIntegrable x hx)
+  apply IntervalIntegrable.congr_ae (aux_closedIntegrable_path x hx)
   refine (ae_restrict_iff' measurableSet_uIoc).mpr ?_
-  filter_upwards [aux_h01] with u ⟨hu0, hu1⟩
+  filter_upwards [aux_h01_path] with u ⟨hu0, hu1⟩
   intro huI
-  exact (aux_bound_tsum x u (aux_memIoo u huI hu1)).symm
+  exact (aux_bound_tsum_path x u (aux_memIoo_path u huI hu1)).symm
+
+
+/--
+[aux_boundtsum_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_boundtsum_integrable := @_root_.aux_boundtsum_integrable_path
 
 
 /--
 [aux_tsumF_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_tsumF_integrable (x : ℂ) (hx : 1 < x.re) :
+private lemma aux_tsumF_integrable_path (x : ℂ) (hx : 1 < x.re) :
   Integrable (fun u => ∑' j, chapter8Fterm x j u) (volume.restrict (Ι (0:ℝ) 1)) := by
-  apply Integrable.mono' (intervalIntegrable_iff.mp (aux_boundtsum_integrable x hx))
-  · exact AEStronglyMeasurable.tsum (fun j => aux_hmeas x hx j)
+  apply Integrable.mono' (intervalIntegrable_iff.mp (aux_boundtsum_integrable_path x hx))
+  · exact AEStronglyMeasurable.tsum (fun j => aux_hmeas_path x hx j)
   · refine (ae_restrict_iff' measurableSet_uIoc).mpr ?_
-    filter_upwards [aux_h01] with u ⟨hu0, hu1⟩
+    filter_upwards [aux_h01_path] with u ⟨hu0, hu1⟩
     intro huI
-    have hu := aux_memIoo u huI hu1
+    have hu := aux_memIoo_path u huI hu1
     have hnorms : Summable (fun j => ‖chapter8Fterm x j u‖) :=
-      Summable.of_nonneg_of_le (fun j => norm_nonneg _) (fun j => aux_normF x hx u hu j)
-        (aux_bound_summable x u hu)
+      Summable.of_nonneg_of_le (fun j => norm_nonneg _) (fun j => aux_normF_path x hx u hu j)
+        (aux_bound_summable_path x u hu)
     calc ‖∑' j, chapter8Fterm x j u‖ ≤ ∑' j, ‖chapter8Fterm x j u‖ :=
       norm_tsum_le_tsum_norm hnorms
       _ ≤ ∑' j, chapter8Bound x j u :=
-        Summable.tsum_le_tsum (fun j => aux_normF x hx u hu j) hnorms
-          (aux_bound_summable x u hu)
+        Summable.tsum_le_tsum (fun j => aux_normF_path x hx u hu j) hnorms
+          (aux_bound_summable_path x u hu)
+
+
+/--
+[aux_tsumF_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_tsumF_integrable := @_root_.aux_tsumF_integrable_path
 
 
 /--
 [aux_kernel_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-private lemma aux_kernel_intervalIntegrable (x : ℂ) (hx : 1 < x.re) :
+private lemma aux_kernel_intervalIntegrable_path (x : ℂ) (hx : 1 < x.re) :
   IntervalIntegrable (chapter8Entry12Kernel x) volume 0 1 := by
   have hInt : IntervalIntegrable (fun u => ∑' j, chapter8Fterm x j u) volume 0 1 := by
     rw [intervalIntegrable_iff]
-    exact aux_tsumF_integrable x hx
+    exact aux_tsumF_integrable_path x hx
   apply IntervalIntegrable.congr_ae hInt
   refine (ae_restrict_iff' measurableSet_uIoc).mpr ?_
   refine Filter.Eventually.of_forall (fun u huI => ?_)
@@ -523,16 +675,22 @@ private lemma aux_kernel_intervalIntegrable (x : ℂ) (hx : 1 < x.re) :
       push_cast
       simp
     change ∑' j, chapter8Fterm x j (1:ℝ) = chapter8Entry12Kernel x 1
-    rw [tsum_congr h0, tsum_zero, aux_kernel1 x]
+    rw [tsum_congr h0, tsum_zero, aux_kernel1_path x]
   · have hu : u ∈ Set.Ioo 0 1 := ⟨huI.1, lt_of_le_of_ne huI.2 hu1⟩
-    exact HasSum.tsum_eq (aux_hasSum x hx u hu)
+    exact HasSum.tsum_eq (aux_hasSum_path x hx u hu)
+
+
+/--
+[aux_kernel_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
+public abbrev aux_kernel_intervalIntegrable := @_root_.aux_kernel_intervalIntegrable_path
 
 
 /--
 [Part1Ch8Entry12Qgammaintegers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch8_entry12_qgammaintegers_cpow
+private lemma ramanujan_part1_ch8_entry12_qgammaintegers_cpow_path
 -- given
   (x : ℂ)
   (hx : 1 < x.re) :
@@ -557,29 +715,29 @@ lemma ramanujan_part1_ch8_entry12_qgammaintegers_cpow
     refine intervalIntegral.hasSum_integral_of_dominated_convergence
       (fun j u => chapter8Bound x j u) ?_ ?_ ?_ ?_ ?_
     · intro j
-      exact aux_hmeas x hx j
+      exact aux_hmeas_path x hx j
     · intro j
-      filter_upwards [aux_h01] with u ⟨hu0, hu1⟩
+      filter_upwards [aux_h01_path] with u ⟨hu0, hu1⟩
       intro huI
-      exact aux_normF x hx u (aux_memIoo u huI hu1) j
-    · filter_upwards [aux_h01] with u ⟨hu0, hu1⟩
+      exact aux_normF_path x hx u (aux_memIoo_path u huI hu1) j
+    · filter_upwards [aux_h01_path] with u ⟨hu0, hu1⟩
       intro huI
-      exact aux_bound_summable x u (aux_memIoo u huI hu1)
-    · exact aux_boundtsum_integrable x hx
-    · filter_upwards [aux_h01] with u ⟨hu0, hu1⟩
+      exact aux_bound_summable_path x u (aux_memIoo_path u huI hu1)
+    · exact aux_boundtsum_integrable_path x hx
+    · filter_upwards [aux_h01_path] with u ⟨hu0, hu1⟩
       intro huI
-      exact aux_hasSum x hx u (aux_memIoo u huI hu1)
+      exact aux_hasSum_path x hx u (aux_memIoo_path u huI hu1)
   have hmain2 : HasSum (chapter8PhiTerm x)
     (∫ u in (0:ℝ)..1, chapter8Entry12Kernel x u) := by
     have heq : (fun j => ∫ u in (0:ℝ)..1, chapter8Fterm x j u) = chapter8PhiTerm x := by
       funext j
-      exact aux_termintegral x hx j
+      exact aux_termintegral_path x hx j
     rwa [heq] at hmain
-  refine ⟨fun j => aux_denom x hx j, hmain2.summable, aux_kernel0 x, aux_kernel1 x, ?_,
-    aux_kernel_intervalIntegrable x hx, ?_⟩
+  refine ⟨fun j => main x hx j, hmain2.summable, aux_kernel0_path x, aux_kernel1_path x, ?_,
+    aux_kernel_intervalIntegrable_path x hx, ?_⟩
   · intro u hu
-    exact ⟨aux_kernel_ne x hx u hu,
-      aux_kernel_form x u hu.1 (ne_of_lt hu.2)⟩
+    exact ⟨aux_kernel_ne_path x hx u hu,
+      aux_kernel_form_path x u hu.1 (ne_of_lt hu.2)⟩
   · have htsum := HasSum.tsum_eq hmain2
     unfold chapter8Phi
     rw [htsum]
@@ -589,8 +747,14 @@ lemma ramanujan_part1_ch8_entry12_qgammaintegers_cpow
 /--
 [Part1Ch8Entry12Qgammaintegers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
 -/
+public abbrev ramanujan_part1_ch8_entry12_qgammaintegers_cpow := @_root_.ramanujan_part1_ch8_entry12_qgammaintegers_cpow_path
+
+
+/--
+[Part1Ch8Entry12Qgammaintegers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry12Qgammaintegers.lean)
+-/
 @[path]
-lemma ramanujan_part1_ch8_entry12_qgammaintegers
+private lemma ramanujan_part1_ch8_entry12_qgammaintegers_path
 -- given
   (x : ℂ)
   (hx : 1 < x.re) :
@@ -611,14 +775,14 @@ lemma ramanujan_part1_ch8_entry12_qgammaintegers
       chapter8Phi x - 1 := by
 -- proof
   obtain ⟨hdenom, hsum, hk0, hk1, hker, hint, hval⟩ :=
-    ramanujan_part1_ch8_entry12_qgammaintegers_cpow x hx
+    ramanujan_part1_ch8_entry12_qgammaintegers_cpow_path x hx
   refine ⟨hdenom, hsum, hk0, hk1, ?_, hint, hval⟩
   intro u hu
   obtain ⟨hne, hform⟩ := hker u hu
-  rw [← chapter8UnitPow_eq_cpow x u hu.1] at hne
-  rw [← chapter8UnitPow_eq_cpow x u hu.1, ← chapter8UnitPow_eq_cpow (x - 2) u hu.1] at hform
+  rw [← chapter8UnitPow_eq_cpow_path x u hu.1] at hne
+  rw [← chapter8UnitPow_eq_cpow_path x u hu.1, ← chapter8UnitPow_eq_cpow_path (x - 2) u hu.1] at hform
   exact ⟨hne, hform⟩
 
 
 -- created on 2026-10-10
--- updated on 2026-11-22
+-- updated on 2026-12-30

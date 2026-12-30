@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open CategoryTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [proposition_23_57](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2357.lean)
 -/
 @[path]
-lemma proposition_23_57
+private lemma main
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -21,11 +24,17 @@ lemma proposition_23_57
   ⟨⟨ProjectiveResolution.lift f P Q, ProjectiveResolution.lift_commutes f P Q⟩,
     fun g h hg hh => ⟨ProjectiveResolution.liftHomotopy f g h hg hh⟩⟩
 
+
+/--
+[proposition_23_57](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2357.lean)
+-/
+public abbrev proposition_23_57 := @_root_.main
+
 /--
 [proposition_23_57_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2357.lean)
 -/
 @[path]
-lemma proposition_23_57_injective
+private lemma proposition_23_57_injective_path
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -39,11 +48,17 @@ lemma proposition_23_57_injective
   ⟨⟨InjectiveResolution.desc f J I, InjectiveResolution.desc_commutes f J I⟩,
     fun g h hg hh => ⟨InjectiveResolution.descHomotopy f g h hg hh⟩⟩
 
+
+/--
+[proposition_23_57_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2357.lean)
+-/
+public abbrev proposition_23_57_injective := @_root_.proposition_23_57_injective_path
+
 /--
 [resolution_comparison_unique_up_to_homotopy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2357.lean)
 -/
 @[path]
-lemma resolution_comparison_unique_up_to_homotopy
+private lemma resolution_comparison_unique_up_to_homotopy_path
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -56,7 +71,8 @@ lemma resolution_comparison_unique_up_to_homotopy
 -- imply
   ((∃ α : P.complex ⟶ Q.complex, α ≫ Q.π = P.π ≫ (ChainComplex.single₀ C).map f) ∧ (∀ (g h : P.complex ⟶ Q.complex), g ≫ Q.π = P.π ≫ (ChainComplex.single₀ C).map f → h ≫ Q.π = P.π ≫ (ChainComplex.single₀ C).map f → Nonempty (Homotopy g h))) ∧ ((∃ α : I.cocomplex ⟶ J.cocomplex, I.ι ≫ α = (CochainComplex.single₀ C).map f ≫ J.ι) ∧ (∀ (g h : I.cocomplex ⟶ J.cocomplex), I.ι ≫ g = (CochainComplex.single₀ C).map f ≫ J.ι → I.ι ≫ h = (CochainComplex.single₀ C).map f ≫ J.ι → Nonempty (Homotopy g h))) :=
 -- proof
-  ⟨proposition_23_57 f P Q, proposition_23_57_injective f I J⟩
+  ⟨main f P Q, proposition_23_57_injective_path f I J⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

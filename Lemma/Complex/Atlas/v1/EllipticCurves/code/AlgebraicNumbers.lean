@@ -1,32 +1,36 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.AlgebraicNumbers
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.AlgebraicNumbers
 open AlgebraicNumber
 open NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AlgebraicNumber
 
 /--
 [isAlgebraicNumber_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/AlgebraicNumbers.lean)
 -/
 @[path]
-lemma isAlgebraicNumber_iff
+private lemma main
   {α : ℂ} :
 -- imply
   IsAlgebraicNumber α ↔ IsAlgebraic ℚ α :=
 -- proof
   Iff.rfl
 
-end AlgebraicNumber
 
-namespace AlgebraicNumber
+/--
+[isAlgebraicNumber_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/AlgebraicNumbers.lean)
+-/
+public abbrev AlgebraicNumber.isAlgebraicNumber_iff := @_root_.main
+
 
 /--
 [isAlgebraicInteger_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/AlgebraicNumbers.lean)
 -/
 @[path]
-lemma isAlgebraicInteger_iff
+private lemma isAlgebraicInteger_iff_path
   {α : ℂ} :
 -- imply
   IsAlgebraicInteger α ↔ IsIntegral ℤ α :=
@@ -34,15 +38,18 @@ lemma isAlgebraicInteger_iff
   Iff.rfl
 open NumberField
 
-end AlgebraicNumber
 
-namespace AlgebraicNumber
+/--
+[isAlgebraicInteger_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/AlgebraicNumbers.lean)
+-/
+public abbrev AlgebraicNumber.isAlgebraicInteger_iff := @_root_.isAlgebraicInteger_iff_path
+
 
 /--
 [ringOfIntegers_isMaximalOrder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/AlgebraicNumbers.lean)
 -/
 @[path]
-lemma ringOfIntegers_isMaximalOrder
+private lemma ringOfIntegers_isMaximalOrder_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -54,7 +61,6 @@ lemma ringOfIntegers_isMaximalOrder
   intro x hx
   exact (IsIntegral.of_finite ℤ (⟨x, hx⟩ : O)).algebraMap
 
-end AlgebraicNumber
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

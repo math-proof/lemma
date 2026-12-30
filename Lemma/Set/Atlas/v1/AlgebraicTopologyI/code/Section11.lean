@@ -1,30 +1,37 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 open Set Topology MayerVietoris
 open Function
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [isCover_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
 @[path]
-lemma isCover_iff
+private lemma main
   [TopologicalSpace X]
   {𝒜 : Set (Set X)} :
 -- imply
   IsCover 𝒜 ↔ ∀ x : X, ∃ A ∈ 𝒜, x ∈ interior A := by
 -- proof
   simp [IsCover, Set.eq_univ_iff_forall]
-namespace AlgebraicTopologyI
 
-namespace MayerVietoris
+
+/--
+[isCover_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
+-/
+public abbrev isCover_iff := @_root_.main
+
 
 /--
 [exact_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
 @[path]
-lemma exact_sequence
+private lemma exact_sequence_path
   [TopologicalSpace X]
   [AddCommGroup Aprev]
   [AddCommGroup Bprev]
@@ -68,13 +75,18 @@ lemma exact_sequence
     exact_at_C' jprev dprev k' d'prev h gprev
       exact_jprev_dprev exact_d'prev_k' comm_dg⟩
 
-end MayerVietoris
+
+/--
+[exact_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
+-/
+public abbrev AlgebraicTopologyI.MayerVietoris.exact_sequence := @_root_.exact_sequence_path
+
 
 /--
 [exact_at_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
 @[path]
-private lemma exact_at_prod_eq
+private lemma exact_at_prod_eq_path
   [TopologicalSpace X]
   [AddCommGroup A]
   [AddCommGroup B]
@@ -107,11 +119,17 @@ private lemma exact_at_prod_eq
 -- proof
   apply MayerVietoris.exact_at_prod k j k' j' h f g dprev d'prev gprev exact_A_top exact_A'_bot exact_C_top exact_C'_bot comm1 comm2 comm_prev
 
+
+/--
+[exact_at_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
+-/
+public abbrev AlgebraicTopologyI.exact_at_prod_eq := @_root_.exact_at_prod_eq_path
+
 /--
 [exact_at_A](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
 @[path]
-private lemma exact_at_A_eq
+private lemma exact_at_A_eq_path
   [TopologicalSpace X]
   [AddCommGroup A]
   [AddCommGroup B]
@@ -134,11 +152,17 @@ private lemma exact_at_A_eq
 -- proof
   apply MayerVietoris.exact_at_A k j j' d' f g exact_A_top exact_B'_bot comm2
 
+
+/--
+[exact_at_A](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
+-/
+public abbrev AlgebraicTopologyI.exact_at_A_eq := @_root_.exact_at_A_eq_path
+
 /--
 [exact_at_C'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
 @[path]
-private lemma exact_at_C'_eq
+private lemma exact_at_C'_eq_path
   [TopologicalSpace X]
   [AddCommGroup A]
   [AddCommGroup B]
@@ -163,3 +187,4 @@ private lemma exact_at_C'_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

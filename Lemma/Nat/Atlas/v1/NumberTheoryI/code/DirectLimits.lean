@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.DirectLimits.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.DirectLimits.Part2
 open TopologicalSpace TopologicalSpace.DirectLimit
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TopologicalSpace.DirectLimit
 
 /--
 [of_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirectLimits.lean)
 -/
 @[path]
-lemma of_continuous
+private lemma main
   [Preorder ι]
   {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
   {f : ∀ i j, i ≤ j → X i → X j}
@@ -20,15 +21,19 @@ lemma of_continuous
 -- proof
   continuous_quotient_mk'.comp continuous_sigmaMk
 
-end TopologicalSpace.DirectLimit
 
-namespace TopologicalSpace.DirectLimit
+/--
+[of_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirectLimits.lean)
+-/
+public abbrev TopologicalSpace.DirectLimit.of_continuous := @_root_.main
+
+
 
 /--
 [of_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirectLimits.lean)
 -/
 @[path]
-lemma of_comp
+private lemma of_comp_path
   [Preorder ι]
   {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
   {f : ∀ i j, i ≤ j → X i → X j}
@@ -42,15 +47,19 @@ lemma of_comp
   apply @Quotient.sound' _ (directLimitSetoid X f)
   exact (Relation.EqvGen.rel _ _ ⟨i, j, h, x, rfl, rfl⟩).symm
 
-end TopologicalSpace.DirectLimit
 
-namespace TopologicalSpace.DirectLimit
+/--
+[of_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirectLimits.lean)
+-/
+public abbrev TopologicalSpace.DirectLimit.of_comp := @_root_.of_comp_path
+
+
 
 /--
 [lift_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirectLimits.lean)
 -/
 @[path]
-lemma lift_continuous
+private lemma lift_continuous_path
   [Preorder ι]
   [TopologicalSpace Y]
   {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
@@ -65,8 +74,6 @@ lemma lift_continuous
   unfold lift
   exact (continuous_sigma fun i => hψ_cont i).quotient_lift _
 
-end TopologicalSpace.DirectLimit
-
 
 -- created on 2026-10-23
--- updated on 2026-10-29
+-- updated on 2026-12-30

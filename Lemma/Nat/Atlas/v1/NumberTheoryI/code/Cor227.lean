@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.Cor227.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.NumberTheoryI.code.Cor227.Part2
 open RayClassField
 open scoped NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RayClassField
 
 /--
 [Modulus.dvd_trans'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma Modulus.dvd_trans'
+private lemma main
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -24,15 +25,18 @@ lemma Modulus.dvd_trans'
 -- proof
   fun v => le_trans (h₁₂ v) (h₂₃ v)
 
-end RayClassField
 
-namespace RayClassField
+/--
+[Modulus.dvd_trans'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.Modulus.dvd_trans' := @_root_.main
+
 
 /--
 [Modulus.dvd_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma Modulus.dvd_refl
+private lemma dvd_refl_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -42,15 +46,18 @@ lemma Modulus.dvd_refl
 -- proof
   fun _ => le_refl _
 
-end RayClassField
 
-namespace RayClassField
+/--
+[Modulus.dvd_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.Modulus.dvd_refl := @_root_.dvd_refl_path
+
 
 /--
 [CongruenceSubgroupPair.isEquiv_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma CongruenceSubgroupPair.isEquiv_refl
+private lemma isEquiv_refl_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -60,15 +67,18 @@ lemma CongruenceSubgroupPair.isEquiv_refl
 -- proof
   rfl
 
-end RayClassField
 
-namespace RayClassField
+/--
+[CongruenceSubgroupPair.isEquiv_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.CongruenceSubgroupPair.isEquiv_refl := @_root_.isEquiv_refl_path
+
 
 /--
 [CongruenceSubgroupPair.IsEquiv.symm'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma CongruenceSubgroupPair.IsEquiv.symm'
+private lemma symm'_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -80,15 +90,18 @@ lemma CongruenceSubgroupPair.IsEquiv.symm'
 -- proof
   h.symm
 
-end RayClassField
 
-namespace RayClassField
+/--
+[CongruenceSubgroupPair.IsEquiv.symm'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.CongruenceSubgroupPair.IsEquiv.symm' := @_root_.symm'_path
+
 
 /--
 [CongruenceSubgroupPair.IsEquiv.trans_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma CongruenceSubgroupPair.IsEquiv.trans_of_dvd
+private lemma trans_of_dvd_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -128,15 +141,18 @@ lemma CongruenceSubgroupPair.IsEquiv.trans_of_dvd
     have hxB₃ := (Subgroup.mem_inf.mp (h₂₃.symm ▸ Subgroup.mem_inf.mpr ⟨hxA₃, hxB₂⟩)).2
     exact ⟨hxA₁, hxB₃⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[CongruenceSubgroupPair.IsEquiv.trans_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.CongruenceSubgroupPair.IsEquiv.trans_of_dvd := @_root_.trans_of_dvd_path
+
 
 /--
 [isEquiv_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma isEquiv_chain
+private lemma isEquiv_chain_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -175,15 +191,18 @@ lemma isEquiv_chain
     have hxB₃ := (Subgroup.mem_inf.mp (h₂₃.symm ▸ Subgroup.mem_inf.mpr ⟨hxA₃, hxB₂⟩)).2
     exact ⟨hxA₁, hxB₃⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[isEquiv_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.isEquiv_chain := @_root_.isEquiv_chain_path
+
 
 /--
 [IsRayGenerator_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma IsRayGenerator_of_dvd
+private lemma IsRayGenerator_of_dvd_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -212,15 +231,18 @@ lemma IsRayGenerator_of_dvd
   · intro w hw
     exact hsign w (fun h0 => hw (Nat.eq_zero_of_le_zero (h0 ▸ h (Place.infinite w))))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[IsRayGenerator_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.IsRayGenerator_of_dvd := @_root_.IsRayGenerator_of_dvd_path
+
 
 /--
 [RayGroup_inclusion_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma RayGroup_inclusion_le
+private lemma RayGroup_inclusion_le_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -241,17 +263,20 @@ lemma RayGroup_inclusion_le
   rw [hrw]
   apply Subgroup.closure_mono
   rintro _ ⟨I, hI, rfl⟩
-  exact IsRayGenerator_of_dvd 𝔪₁ 𝔪₂ h I hI
+  exact IsRayGenerator_of_dvd_path 𝔪₁ 𝔪₂ h I hI
 
-end RayClassField
 
-namespace RayClassField
+/--
+[RayGroup_inclusion_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.RayGroup_inclusion_le := @_root_.RayGroup_inclusion_le_path
+
 
 /--
 [RayGroup_toAmbientSubgroup_antitone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma RayGroup_toAmbientSubgroup_antitone
+private lemma RayGroup_toAmbientSubgroup_antitone_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -267,19 +292,22 @@ lemma RayGroup_toAmbientSubgroup_antitone
   intro x hx
   obtain ⟨y, hy, rfl⟩ := Subgroup.mem_map.mp hx
   let y₁ := Subgroup.inclusion (FracIdealsCoprime_subgroup_mono h) y
-  have hy₁ : y₁ ∈ RayGroup K 𝔪₁ := RayGroup_inclusion_le 𝔪₁ 𝔪₂ h y hy
+  have hy₁ : y₁ ∈ RayGroup K 𝔪₁ := RayGroup_inclusion_le_path 𝔪₁ 𝔪₂ h y hy
   apply Subgroup.mem_map.mpr
   exact ⟨y₁, hy₁, by simp only [Subgroup.subtype_apply]; rfl⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[RayGroup_toAmbientSubgroup_antitone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.RayGroup_toAmbientSubgroup_antitone := @_root_.RayGroup_toAmbientSubgroup_antitone_path
+
 
 /--
 [trans_of_dvd_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma trans_of_dvd_reverse
+private lemma trans_of_dvd_reverse_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -311,9 +339,9 @@ lemma trans_of_dvd_reverse
   have hA₂_le_A₃ : FracIdealsCoprime_subgroup K 𝔪₂ ≤ FracIdealsCoprime_subgroup K 𝔪₃ :=
     FracIdealsCoprime_subgroup_mono hdvd₃
   have hR₁₃_le_R₁ : RayGroup.toAmbientSubgroup K 𝔪₁₃ ≤ RayGroup.toAmbientSubgroup K 𝔪₁ :=
-    RayGroup_toAmbientSubgroup_antitone K hdvd_lcm₁
+    RayGroup_toAmbientSubgroup_antitone_path K hdvd_lcm₁
   have hR₁₃_le_R₃ : RayGroup.toAmbientSubgroup K 𝔪₁₃ ≤ RayGroup.toAmbientSubgroup K 𝔪₃ :=
-    RayGroup_toAmbientSubgroup_antitone K hdvd_lcm₃
+    RayGroup_toAmbientSubgroup_antitone_path K hdvd_lcm₃
   have hR₁₃_le_B₁ : RayGroup.toAmbientSubgroup K 𝔪₁₃ ≤ p₁.toAmbientSubgroup := by
     intro y hy
     have hyR₁ := hR₁₃_le_R₁ hy
@@ -406,15 +434,18 @@ lemma trans_of_dvd_reverse
     rw [← hab]
     exact mul_mem haB₃ hbB₃
 
-end RayClassField
 
-namespace RayClassField
+/--
+[trans_of_dvd_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.trans_of_dvd_reverse := @_root_.trans_of_dvd_reverse_path
+
 
 /--
 [CongruenceSubgroupPair.IsEquiv.trans'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-lemma CongruenceSubgroupPair.IsEquiv.trans'
+private lemma trans'_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -439,25 +470,30 @@ lemma CongruenceSubgroupPair.IsEquiv.trans'
   have hs_dvd₃ : s.modulus.dvd p₃.modulus := by
     rw [hs_mod]; exact Modulus.gcd_dvd_right p₂.modulus p₃.modulus
   have h_r_s : r.IsEquiv s :=
-    trans_of_dvd_reverse hr_p₂.symm' hs_p₂ hr_dvd₂ hs_dvd₂
+    trans_of_dvd_reverse_path hr_p₂.symm' hs_p₂ hr_dvd₂ hs_dvd₂
   obtain ⟨t, ht_mod, ht_r, ht_s⟩ := proposition_22_6 r s h_r_s
   have ht_dvd_r : t.modulus.dvd r.modulus := by
     rw [ht_mod]; exact Modulus.gcd_dvd_left r.modulus s.modulus
   have ht_dvd_s : t.modulus.dvd s.modulus := by
     rw [ht_mod]; exact Modulus.gcd_dvd_right r.modulus s.modulus
-  have ht_dvd₁ : t.modulus.dvd p₁.modulus := Modulus.dvd_trans' ht_dvd_r hr_dvd₁
-  have ht_dvd₃ : t.modulus.dvd p₃.modulus := Modulus.dvd_trans' ht_dvd_s hs_dvd₃
-  have hp₁_t : p₁.IsEquiv t := isEquiv_chain hr_p₁ ht_r hr_dvd₁ ht_dvd_r
-  have hp₃_t : p₃.IsEquiv t := isEquiv_chain hs_p₃ ht_s hs_dvd₃ ht_dvd_s
+  have ht_dvd₁ : t.modulus.dvd p₁.modulus := main ht_dvd_r hr_dvd₁
+  have ht_dvd₃ : t.modulus.dvd p₃.modulus := main ht_dvd_s hs_dvd₃
+  have hp₁_t : p₁.IsEquiv t := isEquiv_chain_path hr_p₁ ht_r hr_dvd₁ ht_dvd_r
+  have hp₃_t : p₃.IsEquiv t := isEquiv_chain_path hs_p₃ ht_s hs_dvd₃ ht_dvd_s
   exact hp₁_t.trans_of_dvd hp₃_t.symm' ht_dvd₁ ht_dvd₃
 
-end RayClassField
+
+/--
+[CongruenceSubgroupPair.IsEquiv.trans'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev RayClassField.CongruenceSubgroupPair.IsEquiv.trans' := @_root_.trans'_path
+
 
 /--
 [Modulus.dvd_antisymm'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-private lemma dvd_antisymm'_eq
+private lemma dvd_antisymm'_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -470,11 +506,17 @@ private lemma dvd_antisymm'_eq
 -- proof
   apply RayClassField.Modulus.dvd_antisymm' h₁ h₂
 
+
+/--
+[Modulus.dvd_antisymm'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev dvd_antisymm'_eq := @_root_.dvd_antisymm'_eq_path
+
 /--
 [Modulus.gcd_weight_lt_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-private lemma gcd_weight_lt_of_not_dvd_eq
+private lemma gcd_weight_lt_of_not_dvd_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -486,11 +528,17 @@ private lemma gcd_weight_lt_of_not_dvd_eq
 -- proof
   apply RayClassField.Modulus.gcd_weight_lt_of_not_dvd h
 
+
+/--
+[Modulus.gcd_weight_lt_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev gcd_weight_lt_of_not_dvd_eq := @_root_.gcd_weight_lt_of_not_dvd_eq_path
+
 /--
 [corollary_22_7_existence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-private lemma corollary_22_7_existence_eq
+private lemma corollary_22_7_existence_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -500,11 +548,17 @@ private lemma corollary_22_7_existence_eq
 -- proof
   apply RayClassField.corollary_22_7_existence p
 
+
+/--
+[corollary_22_7_existence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev corollary_22_7_existence_eq := @_root_.corollary_22_7_existence_eq_path
+
 /--
 [corollary_22_7_modulus_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-private lemma corollary_22_7_modulus_unique_eq
+private lemma corollary_22_7_modulus_unique_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -519,11 +573,17 @@ private lemma corollary_22_7_modulus_unique_eq
 -- proof
   apply RayClassField.corollary_22_7_modulus_unique p p₀ p₀' hp₀ hp₀_min hp₀' hp₀'_min
 
+
+/--
+[corollary_22_7_modulus_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
+-/
+public abbrev corollary_22_7_modulus_unique_eq := @_root_.corollary_22_7_modulus_unique_eq_path
+
 /--
 [corollary_22_7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor227.lean)
 -/
 @[path]
-private lemma corollary_22_7_eq
+private lemma corollary_22_7_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -535,3 +595,4 @@ private lemma corollary_22_7_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

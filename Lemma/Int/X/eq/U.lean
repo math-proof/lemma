@@ -1,20 +1,22 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Notation.LocalGL2_Kirillov
-import Def.LocalGL2_Kirillov
-import Def.AutomorphicForm_ConstantTerm
-import Instance.NumberField_Completion_Finite
-import Lemma.Int.U.in.UmV.is.UFnSub.lt.WithZero_Multiplicative
-import Lemma.Nat.VU.eq.One
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Notation.LocalGL2_Kirillov
+public import Def.LocalGL2_Kirillov
+public import Def.AutomorphicForm_ConstantTerm
+public import Instance.NumberField_Completion_Finite
+public import Lemma.Int.U.in.UmV.is.UFnSub.lt.WithZero_Multiplicative
+public import Lemma.Nat.VU.eq.One
 open scoped Classical LocalGL2_Kirillov
 open AutomorphicForm IsDedekindDomain NumberField
 open Int
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 noncomputable section
 
-namespace LocalGL2.Kirillov
 
 variable {K : Type} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
@@ -34,9 +36,9 @@ private lemma main
     rw [mul_sub, h1, Subgroup.coe_mul, Units.val_mul]
   rwa [e, map_mul, Nat.VU.eq.One, one_mul, Valuation.map_sub_swap]
 
-end LocalGL2.Kirillov
 
 end
 
 
 -- created on 2026-10-25
+-- updated on 2026-12-30

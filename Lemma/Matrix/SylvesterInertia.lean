@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [sylvesterInertia_toQuadraticForm'_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
 -/
 @[path]
-private lemma sylvesterInertia_toQuadraticForm'_congr
+private lemma main
   {n : Type*} [Fintype n] [DecidableEq n] (A P : Matrix n n ℝ) (x : n → ℝ) :
   (P.transpose * A * P).toQuadraticForm' x =
     A.toQuadraticForm' (P.mulVec x) := by
@@ -17,15 +18,19 @@ private lemma sylvesterInertia_toQuadraticForm'_congr
   rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec,
     Matrix.vecMul_transpose]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sylvesterInertia_toQuadraticForm'_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
+-/
+public abbrev MetaMathlibExt.sylvesterInertia_toQuadraticForm'_congr := @_root_.main
+
+
 
 /--
 [sylvesterInertia_congr_equivalent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
 -/
 @[path]
-private lemma sylvesterInertia_congr_equivalent
+private lemma sylvesterInertia_congr_equivalent_path
   {n : Type*} [Fintype n] [DecidableEq n] (A P : Matrix n n ℝ)
   (hP : IsUnit P.det) :
   QuadraticMap.Equivalent (P.transpose * A * P).toQuadraticForm'
@@ -35,17 +40,21 @@ private lemma sylvesterInertia_congr_equivalent
   intro x
   simpa [Matrix.toLinearEquiv_apply, Matrix.toLin_eq_toLin',
     Matrix.toLin'_apply] using
-    (sylvesterInertia_toQuadraticForm'_congr A P x).symm
+    (main A P x).symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sylvesterInertia_congr_equivalent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
+-/
+public abbrev MetaMathlibExt.sylvesterInertia_congr_equivalent := @_root_.sylvesterInertia_congr_equivalent_path
+
+
 
 /--
 [sylvesterInertia_spectral_comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
 -/
 @[path]
-private lemma sylvesterInertia_spectral_comp
+private lemma sylvesterInertia_spectral_comp_path
   {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ}
   (hA : A.IsHermitian) :
   A.toQuadraticForm'.comp (Matrix.UnitaryGroup.toLin' hA.eigenvectorUnitary) =
@@ -75,45 +84,57 @@ private lemma sylvesterInertia_spectral_comp
   intro i _
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sylvesterInertia_spectral_comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
+-/
+public abbrev MetaMathlibExt.sylvesterInertia_spectral_comp := @_root_.sylvesterInertia_spectral_comp_path
+
+
 
 /--
 [sylvesterInertia_spectral_equivalent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
 -/
 @[path]
-private lemma sylvesterInertia_spectral_equivalent
+private lemma sylvesterInertia_spectral_equivalent_path
   {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ}
   (hA : A.IsHermitian) :
   QuadraticMap.Equivalent A.toQuadraticForm'
     (QuadraticMap.weightedSumSquares ℝ hA.eigenvalues) := by
-  rw [← sylvesterInertia_spectral_comp hA]
+  rw [← sylvesterInertia_spectral_comp_path hA]
   exact ⟨QuadraticMap.isometryEquivOfCompLinearEquiv A.toQuadraticForm'
     (Matrix.UnitaryGroup.toLinearEquiv hA.eigenvectorUnitary)⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sylvesterInertia_spectral_equivalent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
+-/
+public abbrev MetaMathlibExt.sylvesterInertia_spectral_equivalent := @_root_.sylvesterInertia_spectral_equivalent_path
+
+
 
 /--
 [sylvesterInertia_ncard_setOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
 -/
 @[path]
-private lemma sylvesterInertia_ncard_setOf
+private lemma sylvesterInertia_ncard_setOf_path
   {n : Type*} [Fintype n] (p : n → Prop) [DecidablePred p] :
   {i | p i}.ncard = (Finset.univ.filter p).card := by
   simpa using (Set.ncard_coe_finset (Finset.univ.filter p))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sylvesterInertia_ncard_setOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
+-/
+public abbrev MetaMathlibExt.sylvesterInertia_ncard_setOf := @_root_.sylvesterInertia_ncard_setOf_path
+
+
 
 /--
 [sylvesterInertia_card_signs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
 -/
 @[path]
-private lemma sylvesterInertia_card_signs
+private lemma sylvesterInertia_card_signs_path
   {n : Type*} [Fintype n] (w : n → ℝ) :
   (Finset.univ.filter (fun i => 0 < w i)).card +
     (Finset.univ.filter (fun i => w i < 0)).card +
@@ -149,15 +170,19 @@ private lemma sylvesterInertia_card_signs
   simp only [Finset.card_univ] at hp
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sylvesterInertia_card_signs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
+-/
+public abbrev MetaMathlibExt.sylvesterInertia_card_signs := @_root_.sylvesterInertia_card_signs_path
+
+
 
 /--
 [sylvester_law_of_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/SylvesterInertia.lean)
 -/
 @[path]
-lemma sylvester_law_of_inertia
+private lemma sylvester_law_of_inertia_path
   [Fintype n] [DecidableEq n]
   {A B P : Matrix n n ℝ}
 -- given
@@ -175,15 +200,15 @@ lemma sylvester_law_of_inertia
 -- proof
   have hBA : QuadraticMap.Equivalent B.toQuadraticForm' A.toQuadraticForm' := by
     rw [hcong]
-    exact sylvesterInertia_congr_equivalent A P hP
+    exact sylvesterInertia_congr_equivalent_path A P hP
   have hPosA := QuadraticForm.sigPos_of_equiv_weightedSumSquares
-    (sylvesterInertia_spectral_equivalent hA)
+    (sylvesterInertia_spectral_equivalent_path hA)
   have hPosB := QuadraticForm.sigPos_of_equiv_weightedSumSquares
-    (sylvesterInertia_spectral_equivalent hB)
+    (sylvesterInertia_spectral_equivalent_path hB)
   have hNegA := QuadraticForm.sigNeg_of_equiv_weightedSumSquares
-    (sylvesterInertia_spectral_equivalent hA)
+    (sylvesterInertia_spectral_equivalent_path hA)
   have hNegB := QuadraticForm.sigNeg_of_equiv_weightedSumSquares
-    (sylvesterInertia_spectral_equivalent hB)
+    (sylvesterInertia_spectral_equivalent_path hB)
   have hPosSet :
     {i | 0 < hA.eigenvalues i}.ncard =
       {i | 0 < hB.eigenvalues i}.ncard := by
@@ -201,18 +226,16 @@ lemma sylvester_law_of_inertia
   have hPos :
     (Finset.univ.filter (fun i => 0 < hA.eigenvalues i)).card =
       (Finset.univ.filter (fun i => 0 < hB.eigenvalues i)).card := by
-    rwa [← sylvesterInertia_ncard_setOf, ← sylvesterInertia_ncard_setOf]
+    rwa [← sylvesterInertia_ncard_setOf_path, ← sylvesterInertia_ncard_setOf_path]
   have hNeg :
     (Finset.univ.filter (fun i => hA.eigenvalues i < 0)).card =
       (Finset.univ.filter (fun i => hB.eigenvalues i < 0)).card := by
-    rwa [← sylvesterInertia_ncard_setOf, ← sylvesterInertia_ncard_setOf]
+    rwa [← sylvesterInertia_ncard_setOf_path, ← sylvesterInertia_ncard_setOf_path]
   refine ⟨hPos, hNeg, ?_⟩
-  have hTotalA := sylvesterInertia_card_signs hA.eigenvalues
-  have hTotalB := sylvesterInertia_card_signs hB.eigenvalues
+  have hTotalA := sylvesterInertia_card_signs_path hA.eigenvalues
+  have hTotalB := sylvesterInertia_card_signs_path hB.eigenvalues
   omega
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

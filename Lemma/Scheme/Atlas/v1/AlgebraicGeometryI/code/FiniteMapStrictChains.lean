@@ -1,12 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [finite_map_strict_chains](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMapStrictChains.lean)
 -/
 @[path]
-lemma finite_map_strict_chains
+private lemma main
   {A B : Type*}
   [CommRing A]
   [CommRing B]
@@ -26,3 +29,4 @@ lemma finite_map_strict_chains
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

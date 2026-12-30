@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.NarayanaNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.NarayanaNumber
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [narayana_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/NarayanaNumber.lean)
 -/
 @[path]
-lemma narayana_eq
+private lemma main
   {n k : {n : ℕ // 0 < n}} :
 -- imply
   narayana n k
@@ -18,15 +19,18 @@ lemma narayana_eq
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[narayana_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/NarayanaNumber.lean)
+-/
+public abbrev MetaMathlibExt.narayana_eq := @_root_.main
+
 
 /--
 [narayana_eq_second](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/NarayanaNumber.lean)
 -/
 @[path]
-lemma narayana_eq_second
+private lemma narayana_eq_second_path
   {n k : {n : ℕ // 0 < n}} :
 -- imply
   narayana n k
@@ -97,8 +101,6 @@ lemma narayana_eq_second
     _ = (Nat.choose m j * Nat.choose (m + 1) j) / (j + 1) := by
       rw [Nat.mul_div_mul_right _ _ hpos1]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

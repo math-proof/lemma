@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.EulerSeidelMatrix
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.EulerSeidelMatrix
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [eulerSeidelMatrix_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/EulerSeidelMatrix.lean)
 -/
 @[path]
-lemma eulerSeidelMatrix_eq_sum
+private lemma main
   [AddCommMonoid M]
   {a : ℕ → M}
   {n k : ℕ} :
@@ -58,8 +59,6 @@ lemma eulerSeidelMatrix_eq_sum
     rw [hdef, ih, ih, hT, hsplit, hS1, hM1, hM2]
     ac_rfl
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Class.TensorCategories.HasDerivationFromExtension.Type.Field.Type.Category.FiniteRingCategory.SimpleTensorUnit
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Class.TensorCategories.HasDerivationFromExtension.Type.Field.Type.Category.FiniteRingCategory.SimpleTensorUnit
 open CategoryTheory MonoidalCategory Category Limits TensorCategories
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TensorCategories
 
 /--
 [Ext1Vanishes.exists_section](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
 -/
 @[path]
-lemma Ext1Vanishes.exists_section
+private lemma main
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -28,15 +29,18 @@ lemma Ext1Vanishes.exists_section
   obtain ⟨spl⟩ := h V f g hfg hse
   exact ⟨spl.s, spl.s_g⟩
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[Ext1Vanishes.exists_section](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
+-/
+public abbrev TensorCategories.Ext1Vanishes.exists_section := @_root_.main
+
 
 /--
 [Ext1Vanishes.exists_retraction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
 -/
 @[path]
-lemma Ext1Vanishes.exists_retraction
+private lemma exists_retraction_path
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -54,15 +58,18 @@ lemma Ext1Vanishes.exists_retraction
   obtain ⟨spl⟩ := h V f g hfg hse
   exact ⟨spl.r, spl.f_r⟩
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[Ext1Vanishes.exists_retraction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
+-/
+public abbrev TensorCategories.Ext1Vanishes.exists_retraction := @_root_.exists_retraction_path
+
 
 /--
 [Ext1Vanishes.full_splitting](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
 -/
 @[path]
-lemma Ext1Vanishes.full_splitting
+private lemma full_splitting_path
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -80,15 +87,18 @@ lemma Ext1Vanishes.full_splitting
   obtain ⟨spl⟩ := h V f g hfg hse
   exact ⟨spl.r, spl.s, spl.f_r, spl.s_g, spl.id⟩
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[Ext1Vanishes.full_splitting](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
+-/
+public abbrev TensorCategories.Ext1Vanishes.full_splitting := @_root_.full_splitting_path
+
 
 /--
 [Ext1Vanishes.splitting](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
 -/
 @[path]
-lemma Ext1Vanishes.splitting
+private lemma splitting_path
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -105,15 +115,18 @@ lemma Ext1Vanishes.splitting
   subst hX; subst hY
   exact h S.X₂ S.f S.g S.zero hse
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[Ext1Vanishes.splitting](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
+-/
+public abbrev TensorCategories.Ext1Vanishes.splitting := @_root_.splitting_path
+
 
 /--
 [FiniteRingCategory.enough_projectives](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
 -/
 @[path]
-lemma FiniteRingCategory.enough_projectives
+private lemma enough_projectives_path
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -127,15 +140,18 @@ lemma FiniteRingCategory.enough_projectives
 -- proof
   FiniteRingCategory.enoughProj k
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[FiniteRingCategory.enough_projectives](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
+-/
+public abbrev TensorCategories.FiniteRingCategory.enough_projectives := @_root_.enough_projectives_path
+
 
 /--
 [FiniteRingCategory.hom_finite_dimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
 -/
 @[path]
-lemma FiniteRingCategory.hom_finite_dimensional
+private lemma hom_finite_dimensional_path
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -150,15 +166,18 @@ lemma FiniteRingCategory.hom_finite_dimensional
 -- proof
   FiniteRingCategory.homFiniteDim X Y
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[FiniteRingCategory.hom_finite_dimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
+-/
+public abbrev TensorCategories.FiniteRingCategory.hom_finite_dimensional := @_root_.hom_finite_dimensional_path
+
 
 /--
 [ext1Vanishes_unit_unit_of_charZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Ext1UnitVanishing.lean)
 -/
 @[path]
-lemma ext1Vanishes_unit_unit_of_charZero
+private lemma ext1Vanishes_unit_unit_of_charZero_path
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -182,7 +201,6 @@ lemma ext1Vanishes_unit_unit_of_charZero
   exact hne (@HasHigherDerivationContradiction.higher_derivation_vanishes
     k _ _ _ A instR instA instFD ε hds)
 
-end TensorCategories
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

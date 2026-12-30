@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.EllipticLowerBound
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.EllipticLowerBound
 open TemperedDistribution MvPolynomial Metric DifferentialOperators
 open scoped SchwartzMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DifferentialOperators
 
 /--
 [continuous_evalPrincipalSymbolReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
 -/
 @[path]
-lemma continuous_evalPrincipalSymbolReal
+private lemma main
   {n : ℕ}
   {m : ℕ}
   {P : MvPolynomial (Fin n) ℂ} :
@@ -23,15 +24,18 @@ lemma continuous_evalPrincipalSymbolReal
   exact (MvPolynomial.continuous_eval (principalSymbol n m P)).comp
     (continuous_pi fun i => Complex.continuous_ofReal.comp (continuous_apply i))
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[continuous_evalPrincipalSymbolReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
+-/
+public abbrev DifferentialOperators.continuous_evalPrincipalSymbolReal := @_root_.main
+
 
 /--
 [eval_homogeneous_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
 -/
 @[path]
-lemma eval_homogeneous_smul
+private lemma eval_homogeneous_smul_path
   {n : ℕ}
   {m : ℕ}
   {P : MvPolynomial (Fin n) ℂ}
@@ -51,15 +55,18 @@ lemma eval_homogeneous_smul
   rw [hQ_hom.degree_eq_sum_deg_support hd]
   ring
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[eval_homogeneous_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
+-/
+public abbrev DifferentialOperators.eval_homogeneous_smul := @_root_.eval_homogeneous_smul_path
+
 
 /--
 [sphere_nonempty_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
 -/
 @[path]
-lemma sphere_nonempty_of_pos
+private lemma sphere_nonempty_of_pos_path
   {n : ℕ}
 -- given
   (hn : 0 < n) :
@@ -69,15 +76,18 @@ lemma sphere_nonempty_of_pos
   haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   exact NormedSpace.sphere_nonempty.mpr (le_of_lt one_pos)
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[sphere_nonempty_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
+-/
+public abbrev DifferentialOperators.sphere_nonempty_of_pos := @_root_.sphere_nonempty_of_pos_path
+
 
 /--
 [elliptic_lower_bound_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
 -/
 @[path]
-lemma elliptic_lower_bound_sphere
+private lemma elliptic_lower_bound_sphere_path
   {n : ℕ}
   {m : ℕ}
   {P : MvPolynomial (Fin n) ℂ}
@@ -88,10 +98,10 @@ lemma elliptic_lower_bound_sphere
   ∃ c : ℝ, 0 < c ∧ ∀ ξ : Fin n → ℝ, ‖ξ‖ = 1 → c ≤ ‖evalPrincipalSymbolReal m P ξ‖ := by
 -- proof
   have hS : IsCompact (Metric.sphere (0 : Fin n → ℝ) 1) := isCompact_sphere 0 1
-  have hne := sphere_nonempty_of_pos hn
+  have hne := sphere_nonempty_of_pos_path hn
   have hcont : ContinuousOn (fun ξ : Fin n → ℝ => ‖evalPrincipalSymbolReal m P ξ‖)
     (Metric.sphere (0 : Fin n → ℝ) 1) :=
-    (continuous_norm.comp (continuous_evalPrincipalSymbolReal m P)).continuousOn
+    (continuous_norm.comp (main m P)).continuousOn
   obtain ⟨ξ₀, hξ₀_mem, hξ₀_min⟩ := hS.exists_isMinOn hne hcont
   have hξ₀_norm : ‖ξ₀‖ = 1 := by rwa [Metric.mem_sphere, dist_zero_right] at hξ₀_mem
   have hξ₀_ne : ξ₀ ≠ 0 := by intro h; rw [h] at hξ₀_norm; simp at hξ₀_norm
@@ -99,15 +109,18 @@ lemma elliptic_lower_bound_sphere
   exact ⟨‖evalPrincipalSymbolReal m P ξ₀‖, norm_pos_iff.mpr heval_ne, fun ξ hξ =>
     hξ₀_min (by rwa [Metric.mem_sphere, dist_zero_right])⟩
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[elliptic_lower_bound_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
+-/
+public abbrev DifferentialOperators.elliptic_lower_bound_sphere := @_root_.elliptic_lower_bound_sphere_path
+
 
 /--
 [elliptic_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/EllipticLowerBound.lean)
 -/
 @[path]
-lemma elliptic_lower_bound
+private lemma elliptic_lower_bound_path
   {n : ℕ}
   {m : ℕ}
   {P : MvPolynomial (Fin n) ℂ}
@@ -117,7 +130,7 @@ lemma elliptic_lower_bound
 -- imply
   ∃ c : ℝ, 0 < c ∧ ∀ ξ : Fin n → ℝ, c * ‖ξ‖ ^ m ≤ ‖evalPrincipalSymbolReal m P ξ‖ := by
 -- proof
-  obtain ⟨c, hc_pos, hc_bound⟩ := elliptic_lower_bound_sphere m P hP hn
+  obtain ⟨c, hc_pos, hc_bound⟩ := elliptic_lower_bound_sphere_path m P hP hn
   refine ⟨c, hc_pos, fun ξ => ?_⟩
   by_cases hξ : ξ = 0
   · subst hξ
@@ -125,13 +138,13 @@ lemma elliptic_lower_bound
     ·
       subst hm
       simp only [pow_zero, mul_one]
-      obtain ⟨ξ₁, hξ₁⟩ := sphere_nonempty_of_pos hn
+      obtain ⟨ξ₁, hξ₁⟩ := sphere_nonempty_of_pos_path hn
       rw [Metric.mem_sphere, dist_zero_right] at hξ₁
       have h0 : evalPrincipalSymbolReal 0 P 0 = evalPrincipalSymbolReal 0 P ξ₁ := by
         unfold evalPrincipalSymbolReal
         have heq : (fun i : Fin n => ((0 : Fin n → ℝ) i : ℂ)) =
           (fun i => (0 : ℂ) * (ξ₁ i : ℂ)) := by ext i; simp
-        rw [heq, eval_homogeneous_smul 0 P 0 (fun i => (ξ₁ i : ℂ))]
+        rw [heq, eval_homogeneous_smul_path 0 P 0 (fun i => (ξ₁ i : ℂ))]
         simp
       rw [h0]; exact hc_bound ξ₁ hξ₁
     ·
@@ -153,12 +166,11 @@ lemma elliptic_lower_bound
         simp only [ξhat_def]
         push_cast
         rw [mul_div_cancel₀ _ (by exact_mod_cast hξ_norm_ne)]
-      rw [htx, eval_homogeneous_smul]
+      rw [htx, eval_homogeneous_smul_path]
     rw [h_homog, norm_mul, norm_pow, Complex.norm_real,
       Real.norm_of_nonneg (norm_nonneg ξ), mul_comm]
     exact mul_le_mul_of_nonneg_left h_sphere (pow_nonneg (norm_nonneg _) _)
-end DifferentialOperators
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

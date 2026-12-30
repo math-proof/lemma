@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.Ch22NormGroup.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.NumberTheoryI.code.Ch22NormGroup.Part4
 open Classical RayClassField
 open scoped NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RayClassField
 
 /--
 [fracRelNorm_coeIdeal_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-lemma fracRelNorm_coeIdeal_eq
+private lemma main
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -47,15 +48,18 @@ lemma fracRelNorm_coeIdeal_eq
       mul_inv_cancel₀ hx, FractionalIdeal.spanSingleton_one]
   rw [mul_assoc, mul_comm b c, ← mul_assoc, hac, one_mul]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[fracRelNorm_coeIdeal_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev RayClassField.fracRelNorm_coeIdeal_eq := @_root_.main
+
 
 /--
 [fracIdealNorm_prime_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-lemma fracIdealNorm_prime_eq
+private lemma fracIdealNorm_prime_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -72,7 +76,7 @@ lemma fracIdealNorm_prime_eq
   simp only [Units.val_pow_eq_pow_val, primeAsUnitFracIdeal_val,
     show (fracIdealNorm K L (primeAsUnitFracIdeal L 𝔮)).val =
       fracRelNorm K L (primeAsUnitFracIdeal L 𝔮).val from rfl]
-  rw [fracRelNorm_coeIdeal_eq]
+  rw [main]
   have hlo : 𝔮.asIdeal.LiesOver (lyingUnder K L 𝔮).asIdeal := by
     rw [Ideal.liesOver_iff, lyingUnder, IsDedekindDomain.HeightOneSpectrum.under_asIdeal]
   haveI := hlo
@@ -81,15 +85,18 @@ lemma fracIdealNorm_prime_eq
   rw [Ideal.relNorm_eq_pow_of_isMaximal 𝔮.asIdeal (lyingUnder K L 𝔮).asIdeal]
   simp only [FractionalIdeal.coeIdeal_pow, inertiaDegree']
 
-end RayClassField
 
-namespace RayClassField
+/--
+[fracIdealNorm_prime_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev RayClassField.fracIdealNorm_prime_eq := @_root_.fracIdealNorm_prime_eq_path
+
 
 /--
 [idealNormMap_range_le_normGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-lemma idealNormMap_range_le_normGroup
+private lemma idealNormMap_range_le_normGroup_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -104,13 +111,18 @@ lemma idealNormMap_range_le_normGroup
 -- proof
   le_sup_right
 
-end RayClassField
+
+/--
+[idealNormMap_range_le_normGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev RayClassField.idealNormMap_range_le_normGroup := @_root_.idealNormMap_range_le_normGroup_path
+
 
 /--
 [fiber_under_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma fiber_under_finite_eq
+private lemma fiber_under_finite_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -124,11 +136,17 @@ private lemma fiber_under_finite_eq
 -- proof
   apply RayClassField.fiber_under_finite K L 𝔭
 
+
+/--
+[fiber_under_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev fiber_under_finite_eq := @_root_.fiber_under_finite_eq_path
+
 /--
 [extendModulus_finite_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma extendModulus_finite_support_eq
+private lemma extendModulus_finite_support_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -142,11 +160,17 @@ private lemma extendModulus_finite_support_eq
 -- proof
   apply RayClassField.extendModulus_finite_support K L 𝔪
 
+
+/--
+[extendModulus_finite_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev extendModulus_finite_support_eq := @_root_.extendModulus_finite_support_eq_path
+
 /--
 [cgwz_rearrange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma cgwz_rearrange_eq
+private lemma cgwz_rearrange_eq_path
   [CommGroupWithZero α]
   {a b c d e f : α}
 -- given
@@ -159,11 +183,17 @@ private lemma cgwz_rearrange_eq
 -- proof
   apply RayClassField.cgwz_rearrange ha hd he h
 
+
+/--
+[cgwz_rearrange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev cgwz_rearrange_eq := @_root_.cgwz_rearrange_eq_path
+
 /--
 [algMap_intNorm_den_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma algMap_intNorm_den_ne_zero_eq
+private lemma algMap_intNorm_den_ne_zero_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -177,11 +207,17 @@ private lemma algMap_intNorm_den_ne_zero_eq
 -- proof
   apply RayClassField.algMap_intNorm_den_ne_zero K L I
 
+
+/--
+[algMap_intNorm_den_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev algMap_intNorm_den_ne_zero_eq := @_root_.algMap_intNorm_den_ne_zero_eq_path
+
 /--
 [spanSingleton_intNorm_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma spanSingleton_intNorm_ne_zero_eq
+private lemma spanSingleton_intNorm_ne_zero_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -195,11 +231,17 @@ private lemma spanSingleton_intNorm_ne_zero_eq
 -- proof
   apply RayClassField.spanSingleton_intNorm_ne_zero K L I
 
+
+/--
+[spanSingleton_intNorm_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev spanSingleton_intNorm_ne_zero_eq := @_root_.spanSingleton_intNorm_ne_zero_eq_path
+
 /--
 [ramificationIndex'_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma ramificationIndex'_pos_eq
+private lemma ramificationIndex'_pos_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -213,11 +255,17 @@ private lemma ramificationIndex'_pos_eq
 -- proof
   apply RayClassField.ramificationIndex'_pos K L 𝔮
 
+
+/--
+[ramificationIndex'_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev ramificationIndex'_pos_eq := @_root_.ramificationIndex'_pos_eq_path
+
 /--
 [norm_trivialValuation_of_all_lying_over](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma norm_trivialValuation_of_all_lying_over_eq
+private lemma norm_trivialValuation_of_all_lying_over_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -236,11 +284,17 @@ private lemma norm_trivialValuation_of_all_lying_over_eq
 -- proof
   apply RayClassField.norm_trivialValuation_of_all_lying_over K L x v hx hw
 
+
+/--
+[norm_trivialValuation_of_all_lying_over](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev norm_trivialValuation_of_all_lying_over_eq := @_root_.norm_trivialValuation_of_all_lying_over_eq_path
+
 /--
 [fracIdeal_exists_simultaneous_trivialValuation_finset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma fracIdeal_exists_simultaneous_trivialValuation_finset_eq
+private lemma fracIdeal_exists_simultaneous_trivialValuation_finset_eq_path
   {L : Type u}
   [Field L]
   [NumberField L]
@@ -253,11 +307,17 @@ private lemma fracIdeal_exists_simultaneous_trivialValuation_finset_eq
 -- proof
   apply RayClassField.fracIdeal_exists_simultaneous_trivialValuation_finset I S hI
 
+
+/--
+[fracIdeal_exists_simultaneous_trivialValuation_finset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev fracIdeal_exists_simultaneous_trivialValuation_finset_eq := @_root_.fracIdeal_exists_simultaneous_trivialValuation_finset_eq_path
+
 /--
 [exists_simultaneous_trivialValuation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma exists_simultaneous_trivialValuation_eq
+private lemma exists_simultaneous_trivialValuation_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -275,11 +335,17 @@ private lemma exists_simultaneous_trivialValuation_eq
 -- proof
   apply RayClassField.exists_simultaneous_trivialValuation K L I v hI
 
+
+/--
+[exists_simultaneous_trivialValuation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev exists_simultaneous_trivialValuation_eq := @_root_.exists_simultaneous_trivialValuation_eq_path
+
 /--
 [norm_mem_fracRelNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma norm_mem_fracRelNorm_eq
+private lemma norm_mem_fracRelNorm_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -297,11 +363,17 @@ private lemma norm_mem_fracRelNorm_eq
 -- proof
   apply RayClassField.norm_mem_fracRelNorm K L I x hx
 
+
+/--
+[norm_mem_fracRelNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev norm_mem_fracRelNorm_eq := @_root_.norm_mem_fracRelNorm_eq_path
+
 /--
 [hasTrivialValuation_fracIdealNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma hasTrivialValuation_fracIdealNorm_eq
+private lemma hasTrivialValuation_fracIdealNorm_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -319,11 +391,17 @@ private lemma hasTrivialValuation_fracIdealNorm_eq
 -- proof
   apply RayClassField.hasTrivialValuation_fracIdealNorm K L I v hI
 
+
+/--
+[hasTrivialValuation_fracIdealNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev hasTrivialValuation_fracIdealNorm_eq := @_root_.hasTrivialValuation_fracIdealNorm_eq_path
+
 /--
 [fracIdealNorm_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma fracIdealNorm_coprime_eq
+private lemma fracIdealNorm_coprime_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -341,11 +419,17 @@ private lemma fracIdealNorm_coprime_eq
 -- proof
   apply RayClassField.fracIdealNorm_coprime K L 𝔪 I hI
 
+
+/--
+[fracIdealNorm_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
+-/
+public abbrev fracIdealNorm_coprime_eq := @_root_.fracIdealNorm_coprime_eq_path
+
 /--
 [rayGroup_le_normGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ch22NormGroup.lean)
 -/
 @[path]
-private lemma rayGroup_le_normGroup_eq
+private lemma rayGroup_le_normGroup_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -362,3 +446,4 @@ private lemma rayGroup_le_normGroup_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

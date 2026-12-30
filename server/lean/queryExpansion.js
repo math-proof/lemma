@@ -1,3 +1,44 @@
+// Only interval endpoints are generalized. The predicate's constants (for
+// example the zero in f''(t) < 0) and all existing variable IDs stay fixed.
+export function intervalExpansion(tree) {
+  const used = new Set();
+  function collect(node) {
+    if (typeof node === 'string') used.add(node);
+    else if (node && typeof node === 'object') Object.values(node).forEach(collect);
+  }
+  collect(tree);
+  const digits = new Map();
+  let next = 1;
+  function rewrite(node, endpoint = false) {
+    if (endpoint && typeof node === 'string' && /^\d+$/.test(node)) {
+      if (!digits.has(node)) {
+        while (used.has('$' + next)) next++;
+        digits.set(node, '$' + next++);
+      }
+      return digits.get(node);
+    }
+    if (Array.isArray(node)) return node.map(child => rewrite(child));
+    if (!node || typeof node !== 'object') return node;
+    return Object.fromEntries(Object.entries(node).map(([head, args]) => {
+      const interval = /^I[oc][oc]$/.test(head) && Array.isArray(args) && args.length === 2;
+      return [head, interval ? args.map(arg => rewrite(arg, true)) : rewrite(args)];
+    }));
+  }
+  const json = rewrite(tree);
+  if (!digits.size) return null;
+  function accepts(env) {
+    const assigned = new Set();
+    for (const [literal, variable] of digits) {
+      const value = env.get(variable);
+      if (value === literal) continue;
+      if (typeof value !== 'string' || !/^\$\d+$/.test(value) || assigned.has(value)) return false;
+      assigned.add(value);
+    }
+    return true;
+  }
+  return {json, accepts};
+}
+
 // Rewrite only the proposition, leaving binder domains and indices intact.
 export function inequalityVariants(tree) {
   if (!tree || typeof tree !== 'object' || Array.isArray(tree)) return [];

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.SphericalBuilding.LagrangianExtension
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.SphericalBuilding.LagrangianExtension
 open Oriflamme
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Oriflamme
 
 /--
 [extend_lagrangian_auto_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/LagrangianExtension.lean)
 -/
 @[path]
-lemma extend_lagrangian_auto_det
+private lemma main
   [Field k]
   [AddCommGroup U] [Module k U]
   [AddCommGroup U'] [Module k U']
@@ -32,15 +33,19 @@ lemma extend_lagrangian_auto_det
   rw [LinearMap.det_conj]
   exact LinearMap.det_prodMap α.toLinearMap β.toLinearMap
 
-end Oriflamme
 
-namespace Oriflamme
+/--
+[extend_lagrangian_auto_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/LagrangianExtension.lean)
+-/
+public abbrev Oriflamme.extend_lagrangian_auto_det := @_root_.main
+
+
 
 /--
 [extend_lagrangian_auto_det_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/LagrangianExtension.lean)
 -/
 @[path]
-lemma extend_lagrangian_auto_det_one
+private lemma extend_lagrangian_auto_det_one_path
   [Field k]
   [AddCommGroup U] [Module k U]
   [AddCommGroup U'] [Module k U']
@@ -61,18 +66,22 @@ lemma extend_lagrangian_auto_det_one
 -- proof
   show LinearMap.det (e.toLinearMap ∘ₗ (α.toLinearMap.prodMap β.toLinearMap) ∘ₗ
       e.symm.toLinearMap) = 1
-  rw [extend_lagrangian_auto_det, hβ]
+  rw [main, hβ]
   exact mul_inv_cancel₀ (by rw [← LinearEquiv.coe_det]; exact Units.ne_zero _)
 
-end Oriflamme
 
-namespace Oriflamme
+/--
+[extend_lagrangian_auto_det_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/LagrangianExtension.lean)
+-/
+public abbrev Oriflamme.extend_lagrangian_auto_det_one := @_root_.extend_lagrangian_auto_det_one_path
+
+
 
 /--
 [extend_lagrangian_auto_restricts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/LagrangianExtension.lean)
 -/
 @[path]
-lemma extend_lagrangian_auto_restricts
+private lemma extend_lagrangian_auto_restricts_path
   [Field k]
   [AddCommGroup U] [Module k U]
   [AddCommGroup U'] [Module k U']
@@ -91,15 +100,19 @@ lemma extend_lagrangian_auto_restricts
   simp only [LinearMap.comp_apply, LinearEquiv.symm_apply_apply, LinearMap.prodMap_apply,
     LinearEquiv.coe_coe, map_zero]
 
-end Oriflamme
 
-namespace Oriflamme
+/--
+[extend_lagrangian_auto_restricts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/LagrangianExtension.lean)
+-/
+public abbrev Oriflamme.extend_lagrangian_auto_restricts := @_root_.extend_lagrangian_auto_restricts_path
+
+
 
 /--
 [extend_lagrangian_auto_isometry](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/LagrangianExtension.lean)
 -/
 @[path]
-lemma extend_lagrangian_auto_isometry
+private lemma extend_lagrangian_auto_isometry_path
   [Field k]
   [AddCommGroup U] [Module k U]
   [AddCommGroup U'] [Module k U']
@@ -141,8 +154,6 @@ lemma extend_lagrangian_auto_isometry
     hU'_iso (β p.2) (β q.2), hU'_iso p.2 q.2,
     hadj p.1 q.2, hadj' p.2 q.1]
 
-end Oriflamme
-
 
 -- created on 2026-10-23
--- updated on 2026-11-16
+-- updated on 2026-12-30

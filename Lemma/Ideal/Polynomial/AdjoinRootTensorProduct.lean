@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.Polynomial.AdjoinRootTensorProduct
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.Polynomial.AdjoinRootTensorProduct
 open scoped TensorProduct
 open Ideal
 open AdjoinRoot
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Ideal
 
 /--
 [quotientInfAlgEquivPiQuotient_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
 -/
 @[path]
-lemma quotientInfAlgEquivPiQuotient_mk
+private lemma main
   [CommSemiring K] [CommRing R] [Algebra K R] [Finite ι]
   {I : ι → Ideal R}
   {r : R}
@@ -23,16 +24,19 @@ lemma quotientInfAlgEquivPiQuotient_mk
     fun i ↦ Ideal.Quotient.mk (I i) r :=
 -- proof
   rfl
-end Ideal
 
 
-namespace AdjoinRoot
+/--
+[quotientInfAlgEquivPiQuotient_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
+-/
+public abbrev Ideal.quotientInfAlgEquivPiQuotient_mk := @_root_.main
+
 
 /--
 [prodAlgEquiv_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
 -/
 @[path]
-lemma prodAlgEquiv_mk
+private lemma prodAlgEquiv_mk_path
   [Field K] [Fintype ι]
   {g : ι → Polynomial K}
   {p : Polynomial K}
@@ -44,15 +48,18 @@ lemma prodAlgEquiv_mk
   classical
   rfl
 
-end AdjoinRoot
 
-namespace AdjoinRoot
+/--
+[prodAlgEquiv_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
+-/
+public abbrev AdjoinRoot.prodAlgEquiv_mk := @_root_.prodAlgEquiv_mk_path
+
 
 /--
 [prodAlgEquiv_root](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
 -/
 @[path]
-lemma prodAlgEquiv_root
+private lemma prodAlgEquiv_root_path
   [Field K] [Fintype ι]
   {g : ι → Polynomial K}
 -- given
@@ -63,17 +70,20 @@ lemma prodAlgEquiv_root
   classical
   change prodAlgEquiv g hcop (AdjoinRoot.mk _ Polynomial.X) =
     fun i ↦ AdjoinRoot.mk (g i) Polynomial.X
-  exact prodAlgEquiv_mk g hcop Polynomial.X
+  exact prodAlgEquiv_mk_path g hcop Polynomial.X
 
-end AdjoinRoot
 
-namespace AdjoinRoot
+/--
+[prodAlgEquiv_root](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
+-/
+public abbrev AdjoinRoot.prodAlgEquiv_root := @_root_.prodAlgEquiv_root_path
+
 
 /--
 [tensorProductAlgEquiv_mk_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
 -/
 @[path]
-lemma tensorProductAlgEquiv_mk_tmul
+private lemma tensorProductAlgEquiv_mk_tmul_path
   [Field K] [Field K'] [Algebra K K']
   {f p : Polynomial K}
   {c : K'} :
@@ -82,15 +92,18 @@ lemma tensorProductAlgEquiv_mk_tmul
 -- proof
   rfl
 
-end AdjoinRoot
 
-namespace AdjoinRoot
+/--
+[tensorProductAlgEquiv_mk_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
+-/
+public abbrev AdjoinRoot.tensorProductAlgEquiv_mk_tmul := @_root_.tensorProductAlgEquiv_mk_tmul_path
+
 
 /--
 [tensorProductAlgEquiv_root_tmul_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
 -/
 @[path]
-lemma tensorProductAlgEquiv_root_tmul_one
+private lemma tensorProductAlgEquiv_root_tmul_one_path
   [Field K] [Field K'] [Algebra K K']
   {f : Polynomial K} :
 -- imply
@@ -98,17 +111,20 @@ lemma tensorProductAlgEquiv_root_tmul_one
 -- proof
   change tensorProductAlgEquiv f (AdjoinRoot.mk f Polynomial.X ⊗ₜ[K] (1 : K')) =
     AdjoinRoot.mk (Polynomial.map (algebraMap K K') f) Polynomial.X
-  rw [tensorProductAlgEquiv_mk_tmul, one_smul, Polynomial.map_X]
+  rw [tensorProductAlgEquiv_mk_tmul_path, one_smul, Polynomial.map_X]
 
-end AdjoinRoot
 
-namespace AdjoinRoot
+/--
+[tensorProductAlgEquiv_root_tmul_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
+-/
+public abbrev AdjoinRoot.tensorProductAlgEquiv_root_tmul_one := @_root_.tensorProductAlgEquiv_root_tmul_one_path
+
 
 /--
 [tensorProductAlgEquivPi_mk_tmul_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
 -/
 @[path]
-lemma tensorProductAlgEquivPi_mk_tmul_apply
+private lemma tensorProductAlgEquivPi_mk_tmul_apply_path
   [Field K] [Field K'] [Algebra K K'] [Fintype ι]
   {f p : Polynomial K}
   {g : ι → Polynomial K'}
@@ -124,15 +140,18 @@ lemma tensorProductAlgEquivPi_mk_tmul_apply
   classical
   rfl
 
-end AdjoinRoot
 
-namespace AdjoinRoot
+/--
+[tensorProductAlgEquivPi_mk_tmul_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
+-/
+public abbrev AdjoinRoot.tensorProductAlgEquivPi_mk_tmul_apply := @_root_.tensorProductAlgEquivPi_mk_tmul_apply_path
+
 
 /--
 [tensorProductAlgEquivPi_root_tmul_one_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/AdjoinRootTensorProduct.lean)
 -/
 @[path]
-lemma tensorProductAlgEquivPi_root_tmul_one_apply
+private lemma tensorProductAlgEquivPi_root_tmul_one_apply_path
   [Field K] [Field K'] [Algebra K K'] [Fintype ι]
   {f : Polynomial K}
   {g : ι → Polynomial K'}
@@ -147,10 +166,8 @@ lemma tensorProductAlgEquivPi_root_tmul_one_apply
   change tensorProductAlgEquivPi f g hirr hne hprod
     (AdjoinRoot.mk f Polynomial.X ⊗ₜ[K] (1 : K')) i =
     AdjoinRoot.mk (g i) Polynomial.X
-  rw [tensorProductAlgEquivPi_mk_tmul_apply, one_smul, Polynomial.map_X]
-
-end AdjoinRoot
+  rw [tensorProductAlgEquivPi_mk_tmul_apply_path, one_smul, Polynomial.map_X]
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

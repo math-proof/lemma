@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ErdosKoRado
 
 /--
 [erdos_ko_rado_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/ErdosKoRado.lean)
 -/
 @[path]
-lemma erdos_ko_rado_theorem
+private lemma main
   {n k : ℕ}
   {F : Finset (Finset (Fin n))}
 -- given
@@ -21,7 +22,6 @@ lemma erdos_ko_rado_theorem
 -- proof
   Finset.erdos_ko_rado hF_int hF_sized (by omega)
 
-end ErdosKoRado
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

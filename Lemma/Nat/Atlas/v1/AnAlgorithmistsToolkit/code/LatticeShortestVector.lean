@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LatticeShortestVector
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LatticeShortestVector
 open InnerProductSpace Finset LatticeShortestVector
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LatticeShortestVector
 
 /--
 [lattice_vector_norm_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeShortestVector.lean)
 -/
 @[path]
-lemma lattice_vector_norm_bound
+private lemma main
   {_n : ℕ}
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
@@ -108,9 +109,7 @@ lemma lattice_vector_norm_bound
   have h_iInf_le : ⨅ i : Fin n, ‖gs i‖ ≤ ‖gs j‖ :=
     ciInf_le (Finite.bddBelow_range (fun i => ‖gs i‖)) j
   linarith
-end LatticeShortestVector
-
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.ArithmeticGeometry.code.Lemma22_13
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.ArithmeticGeometry.code.Lemma22_13
 open FunctionFieldAdeleRing DiscreteValuationFamily
 open scoped RestrictedProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [weilDifferentials_dim_eq_indexOfSpeciality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Lemma22_13.lean)
 -/
 @[path]
-lemma weilDifferentials_dim_eq_indexOfSpeciality
+private lemma main
   [Field F]
   [DecidableEq P]
   {D : P →₀ ℤ} :
@@ -27,3 +30,4 @@ lemma weilDifferentials_dim_eq_indexOfSpeciality
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

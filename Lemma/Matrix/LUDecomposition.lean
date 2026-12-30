@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
 /--
 [lu_lower_mul_apply_diag](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_lower_mul_apply_diag {n : ℕ} {M N : Matrix (Fin n) (Fin n) K}
+private lemma main {n : ℕ} {M N : Matrix (Fin n) (Fin n) K}
   (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) (i : Fin n) :
   (M * N) i i = M i i * N i i := by
   rw [Matrix.mul_apply]
@@ -21,67 +22,83 @@ private lemma lu_lower_mul_apply_diag {n : ℕ} {M N : Matrix (Fin n) (Fin n) K}
     · rw [hM hji, zero_mul]
   · simp
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_lower_mul_apply_diag](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_lower_mul_apply_diag := @_root_.main
 /--
 [lu_det_eq_one_of_lower_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_det_eq_one_of_lower_unit {n : ℕ} (L : Matrix (Fin n) (Fin n) K)
+private lemma lu_det_eq_one_of_lower_unit_path {n : ℕ} (L : Matrix (Fin n) (Fin n) K)
   (hL : L.IsLowerTriangular) (hdiag : ∀ i, L i i = 1) : L.det = 1 := by
   rw [Matrix.det_of_isLowerTriangular L hL]
   simp [hdiag]
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_det_eq_one_of_lower_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_det_eq_one_of_lower_unit := @_root_.lu_det_eq_one_of_lower_unit_path
 /--
 [lu_lower_inv_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_lower_inv_unit {n : ℕ} (L : Matrix (Fin n) (Fin n) K)
+private lemma lu_lower_inv_unit_path {n : ℕ} (L : Matrix (Fin n) (Fin n) K)
   (hL : L.IsLowerTriangular) (hdiag : ∀ i, L i i = 1) :
   L⁻¹.IsLowerTriangular ∧ ∀ i, L⁻¹ i i = 1 := by
   have hdet : IsUnit L.det := by
-    rw [lu_det_eq_one_of_lower_unit L hL hdiag]
+    rw [lu_det_eq_one_of_lower_unit_path L hL hdiag]
     exact isUnit_one
   let hInv : Invertible L := Matrix.invertibleOfIsUnitDet L hdet
   have hinv : L⁻¹.IsLowerTriangular :=
     @Matrix.blockTriangular_inv_of_blockTriangular _ _ _ L _ _ _ _ _ hInv hL
   refine ⟨hinv, fun i ↦ ?_⟩
   have hi := congr_fun (congr_fun (Matrix.nonsing_inv_mul L hdet) i) i
-  rw [lu_lower_mul_apply_diag hinv hL i, hdiag i] at hi
+  rw [main hinv hL i, hdiag i] at hi
   simpa using hi
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_lower_inv_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_lower_inv_unit := @_root_.lu_lower_inv_unit_path
 /--
 [lu_upper_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_upper_inv {n : ℕ} (U : Matrix (Fin n) (Fin n) K)
+private lemma lu_upper_inv_path {n : ℕ} (U : Matrix (Fin n) (Fin n) K)
   (hU : U.IsUpperTriangular) (hdet : IsUnit U.det) : U⁻¹.IsUpperTriangular := by
   let hInv : Invertible U := Matrix.invertibleOfIsUnitDet U hdet
   exact @Matrix.blockTriangular_inv_of_blockTriangular _ _ _ U _ _ _ _ _ hInv hU
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_upper_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_upper_inv := @_root_.lu_upper_inv_path
 /--
 [lu_lower_upper_unit_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_lower_upper_unit_eq_one {n : ℕ} (M : Matrix (Fin n) (Fin n) K)
+private lemma lu_lower_upper_unit_eq_one_path {n : ℕ} (M : Matrix (Fin n) (Fin n) K)
   (hLower : M.IsLowerTriangular) (hUpper : M.IsUpperTriangular)
   (hdiag : ∀ i, M i i = 1) : M = 1 := by
   ext i j
@@ -92,23 +109,27 @@ private lemma lu_lower_upper_unit_eq_one {n : ℕ} (M : Matrix (Fin n) (Fin n) K
   · rw [hUpper hji]
     simp [hji.ne']
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_lower_upper_unit_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_lower_upper_unit_eq_one := @_root_.lu_lower_upper_unit_eq_one_path
 /--
 [lu_unique_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_unique_aux (n : ℕ) (A L₁ L₂ U₁ U₂ : Matrix (Fin n) (Fin n) K)
+private lemma lu_unique_aux_path (n : ℕ) (A L₁ L₂ U₁ U₂ : Matrix (Fin n) (Fin n) K)
   (hA : IsUnit A.det)
   (hL₁ : L₁.IsLowerTriangular) (hU₁ : U₁.IsUpperTriangular) (hd₁ : ∀ i, L₁ i i = 1)
   (hL₂ : L₂.IsLowerTriangular) (hU₂ : U₂.IsUpperTriangular) (hd₂ : ∀ i, L₂ i i = 1)
   (e₁ : A = L₁ * U₁) (e₂ : A = L₂ * U₂) :
   L₁ = L₂ ∧ U₁ = U₂ := by
-  have hdetL₁ : L₁.det = 1 := lu_det_eq_one_of_lower_unit L₁ hL₁ hd₁
-  have hdetL₂ : L₂.det = 1 := lu_det_eq_one_of_lower_unit L₂ hL₂ hd₂
+  have hdetL₁ : L₁.det = 1 := lu_det_eq_one_of_lower_unit_path L₁ hL₁ hd₁
+  have hdetL₂ : L₂.det = 1 := lu_det_eq_one_of_lower_unit_path L₂ hL₂ hd₂
   have hunitL₂ : IsUnit L₂.det := by
     rw [hdetL₂]
     exact isUnit_one
@@ -116,8 +137,8 @@ private lemma lu_unique_aux (n : ℕ) (A L₁ L₂ U₁ U₂ : Matrix (Fin n) (F
     rw [e₁, Matrix.det_mul, hdetL₁, one_mul]
   have hunitU₁ : IsUnit U₁.det := by
     rwa [hdetU₁]
-  obtain ⟨hL₂inv, hdL₂inv⟩ := lu_lower_inv_unit L₂ hL₂ hd₂
-  have hU₁inv : U₁⁻¹.IsUpperTriangular := lu_upper_inv U₁ hU₁ hunitU₁
+  obtain ⟨hL₂inv, hdL₂inv⟩ := lu_lower_inv_unit_path L₂ hL₂ hd₂
+  have hU₁inv : U₁⁻¹.IsUpperTriangular := lu_upper_inv_path U₁ hU₁ hunitU₁
   have hfac : L₁ * U₁ = L₂ * U₂ := e₁.symm.trans e₂
   have he := congrArg (fun M ↦ L₂⁻¹ * M * U₁⁻¹) hfac
   have hcommon : L₂⁻¹ * L₁ = U₂ * U₁⁻¹ := by
@@ -134,9 +155,9 @@ private lemma lu_unique_aux (n : ℕ) (A L₁ L₂ U₁ U₂ : Matrix (Fin n) (F
     exact hU₂.mul hU₁inv
   have hcommonDiag : ∀ i, (L₂⁻¹ * L₁) i i = 1 := by
     intro i
-    rw [lu_lower_mul_apply_diag hL₂inv hL₁ i, hdL₂inv i, hd₁ i, one_mul]
+    rw [main hL₂inv hL₁ i, hdL₂inv i, hd₁ i, one_mul]
   have hcommonOne : L₂⁻¹ * L₁ = 1 :=
-    lu_lower_upper_unit_eq_one _ hcommonLower hcommonUpper hcommonDiag
+    lu_lower_upper_unit_eq_one_path _ hcommonLower hcommonUpper hcommonDiag
   have hL : L₁ = L₂ := by
     calc
       L₁ = 1 * L₁ := (Matrix.one_mul L₁).symm
@@ -154,16 +175,20 @@ private lemma lu_unique_aux (n : ℕ) (A L₁ L₂ U₁ U₂ : Matrix (Fin n) (F
       _ = U₁ := Matrix.one_mul _
   exact ⟨hL, hU.symm⟩
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_unique_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_unique_aux := @_root_.lu_unique_aux_path
 /--
 [lu_fromBlocks_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_fromBlocks_lower {n : ℕ} (L : Matrix (Fin n) (Fin n) K)
+private lemma lu_fromBlocks_lower_path {n : ℕ} (L : Matrix (Fin n) (Fin n) K)
   (C : Matrix (Fin 1) (Fin n) K) (D : Matrix (Fin 1) (Fin 1) K)
   (hL : L.IsLowerTriangular) :
   (Matrix.fromBlocks L 0 C D).BlockTriangular
@@ -182,16 +207,20 @@ private lemma lu_fromBlocks_lower {n : ℕ} (L : Matrix (Fin n) (Fin n) K)
     fin_cases j
     exact (lt_irrefl _ hij).elim
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_fromBlocks_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_fromBlocks_lower := @_root_.lu_fromBlocks_lower_path
 /--
 [lu_fromBlocks_upper](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_fromBlocks_upper {n : ℕ} (U : Matrix (Fin n) (Fin n) K)
+private lemma lu_fromBlocks_upper_path {n : ℕ} (U : Matrix (Fin n) (Fin n) K)
   (B : Matrix (Fin n) (Fin 1) K) (D : Matrix (Fin 1) (Fin 1) K)
   (hU : U.IsUpperTriangular) :
   (Matrix.fromBlocks U B 0 D).BlockTriangular
@@ -209,16 +238,20 @@ private lemma lu_fromBlocks_upper {n : ℕ} (U : Matrix (Fin n) (Fin n) K)
     fin_cases j
     exact (lt_irrefl _ hij).elim
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_fromBlocks_upper](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_fromBlocks_upper := @_root_.lu_fromBlocks_upper_path
 /--
 [lu_block_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_block_factor {n : ℕ}
+private lemma lu_block_factor_path {n : ℕ}
   (A : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) K)
   (L₀ U₀ : Matrix (Fin n) (Fin n) K)
   (hL₀ : L₀.IsLowerTriangular) (hU₀ : U₀.IsUpperTriangular)
@@ -230,7 +263,7 @@ private lemma lu_block_factor {n : ℕ}
         ((finSumFinEquiv : Fin n ⊕ Fin 1 ≃ Fin (n + 1)) i)) ∧
       U.BlockTriangular (finSumFinEquiv : Fin n ⊕ Fin 1 ≃ Fin (n + 1)) ∧
       (∀ i, L i i = 1) ∧ A = L * U := by
-  have hdetL₀ : L₀.det = 1 := lu_det_eq_one_of_lower_unit L₀ hL₀ hd₀
+  have hdetL₀ : L₀.det = 1 := lu_det_eq_one_of_lower_unit_path L₀ hL₀ hd₀
   have hunitL₀ : IsUnit L₀.det := by
     rw [hdetL₀]
     exact isUnit_one
@@ -244,8 +277,8 @@ private lemma lu_block_factor {n : ℕ}
   let Z := A.toBlocks₂₂ - X * Y
   let L := Matrix.fromBlocks L₀ 0 X (1 : Matrix (Fin 1) (Fin 1) K)
   let U := Matrix.fromBlocks U₀ Y 0 Z
-  refine ⟨L, U, lu_fromBlocks_lower L₀ X 1 hL₀,
-    lu_fromBlocks_upper U₀ Y Z hU₀, ?_, ?_⟩
+  refine ⟨L, U, lu_fromBlocks_lower_path L₀ X 1 hL₀,
+    lu_fromBlocks_upper_path U₀ Y Z hU₀, ?_, ?_⟩
   · intro i
     obtain i | i := i
     · exact hd₀ i
@@ -261,17 +294,21 @@ private lemma lu_block_factor {n : ℕ}
       (Matrix.nonsing_inv_mul_cancel_right U₀ A.toBlocks₂₁ hunitU₀).symm
     · simp [Z]
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
 omit [Field K] in
+
+
+/--
+[lu_block_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_block_factor := @_root_.lu_block_factor_path
 /--
 [lu_reindexed_topLeft](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_reindexed_topLeft {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
+private lemma lu_reindexed_topLeft_path {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
   (Matrix.reindex finSumFinEquiv.symm finSumFinEquiv.symm A).toBlocks₁₁ =
     A.submatrix Fin.castSucc Fin.castSucc := by
   ext i j
@@ -283,16 +320,20 @@ private lemma lu_reindexed_topLeft {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n +
   have hj : Fin.castAdd 1 j = j.castSucc := Fin.ext rfl
   rw [finSumFinEquiv_apply_left, finSumFinEquiv_apply_left, hi, hj]
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_reindexed_topLeft](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_reindexed_topLeft := @_root_.lu_reindexed_topLeft_path
 /--
 [lu_leading_topLeft_nonzero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_leading_topLeft_nonzero {n : ℕ}
+private lemma lu_leading_topLeft_nonzero_path {n : ℕ}
   (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K)
   (h : ∀ (k : ℕ) (hk : k ≤ n + 1),
     Matrix.det (A.submatrix (Fin.castLE hk) (Fin.castLE hk)) ≠ 0) :
@@ -303,16 +344,20 @@ private lemma lu_leading_topLeft_nonzero {n : ℕ}
   simpa only [Matrix.submatrix_submatrix, Function.comp_def, Fin.castSucc_castLE] using
     h k (Nat.le.step hk)
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
 variable [Field K]
+
+
+/--
+[lu_leading_topLeft_nonzero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_leading_topLeft_nonzero := @_root_.lu_leading_topLeft_nonzero_path
 /--
 [lu_exists_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-private lemma lu_exists_aux (n : ℕ) (A : Matrix (Fin n) (Fin n) K)
+private lemma lu_exists_aux_path (n : ℕ) (A : Matrix (Fin n) (Fin n) K)
   (h : ∀ (k : ℕ) (hk : k ≤ n),
     Matrix.det (A.submatrix (Fin.castLE hk) (Fin.castLE hk)) ≠ 0) :
   ∃ L U : Matrix (Fin n) (Fin n) K,
@@ -329,12 +374,12 @@ private lemma lu_exists_aux (n : ℕ) (A : Matrix (Fin n) (Fin n) K)
     have h₀ : ∀ (k : ℕ) (hk : k ≤ n),
       Matrix.det (A₀.submatrix (Fin.castLE hk) (Fin.castLE hk)) ≠ 0 := by
       dsimp [A₀]
-      exact lu_leading_topLeft_nonzero A h
+      exact lu_leading_topLeft_nonzero_path A h
     obtain ⟨L₀, U₀, hL₀, hU₀, hd₀, hfac₀⟩ := ih A₀ h₀
     let A' := Matrix.reindex finSumFinEquiv.symm finSumFinEquiv.symm A
     have htop : A'.toBlocks₁₁ = A₀ := by
       dsimp [A']
-      exact lu_reindexed_topLeft A
+      exact lu_reindexed_topLeft_path A
     have hfac : A'.toBlocks₁₁ = L₀ * U₀ := htop.trans hfac₀
     have hdetA₀ : A₀.det ≠ 0 := by
       have hc : Fin.castLE (Nat.le_succ n) = Fin.castSucc := by
@@ -345,7 +390,7 @@ private lemma lu_exists_aux (n : ℕ) (A : Matrix (Fin n) (Fin n) K)
     have hdet : A'.toBlocks₁₁.det ≠ 0 := by
       rwa [htop]
     obtain ⟨L', U', hL', hU', hd', hfac'⟩ :=
-      lu_block_factor A' L₀ U₀ hL₀ hU₀ hd₀ hfac hdet
+      lu_block_factor_path A' L₀ U₀ hL₀ hU₀ hd₀ hfac hdet
     let L := Matrix.reindex finSumFinEquiv finSumFinEquiv L'
     let U := Matrix.reindex finSumFinEquiv finSumFinEquiv U'
     have hL : L.IsLowerTriangular := by
@@ -379,15 +424,19 @@ private lemma lu_exists_aux (n : ℕ) (A : Matrix (Fin n) (Fin n) K)
     exact hback.symm.trans ((congrArg
       (fun M ↦ Matrix.reindex finSumFinEquiv finSumFinEquiv M) hfac').trans hmul)
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
+/--
+[lu_exists_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.lu_exists_aux := @_root_.lu_exists_aux_path
+
+
 
 /--
 [exists_lu_decomposition_of_minors_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-lemma exists_lu_decomposition_of_minors_ne_zero
+private lemma exists_lu_decomposition_of_minors_ne_zero_path
   [Field K]
   {n : ℕ}
   {A : Matrix (Fin n) (Fin n) K}
@@ -397,17 +446,21 @@ lemma exists_lu_decomposition_of_minors_ne_zero
   ∃ L U : Matrix (Fin n) (Fin n) K,
     L.IsLowerTriangular ∧ U.IsUpperTriangular ∧ (∀ i, L i i = 1) ∧ A = L * U :=
 -- proof
-lu_exists_aux n A h
+lu_exists_aux_path n A h
 
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
+/--
+[exists_lu_decomposition_of_minors_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted.exists_lu_decomposition_of_minors_ne_zero := @_root_.exists_lu_decomposition_of_minors_ne_zero_path
+
+
 
 /--
 [lu_decomposition_unique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LUDecomposition.lean)
 -/
 @[path]
-lemma lu_decomposition_unique
+private lemma lu_decomposition_unique_path
   [Field K]
   {n : ℕ}
   {A L₁ L₂ U₁ U₂ : Matrix (Fin n) (Fin n) K}
@@ -424,10 +477,8 @@ lemma lu_decomposition_unique
 -- imply
   L₁ = L₂ ∧ U₁ = U₂ := by
 -- proof
-  exact lu_unique_aux n A L₁ L₂ U₁ U₂ hA hL₁ hU₁ hd₁ hL₂ hU₂ hd₂ e₁ e₂
-
-end MathlibExt.LinearAlgebra.Matrix.LUDecompositionWanted
+  exact lu_unique_aux_path n A L₁ L₂ U₁ U₂ hA hL₁ hU₁ hd₁ hL₂ hU₂ hd₂ e₁ e₂
 
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

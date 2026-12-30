@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.BasedRings
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.BasedRings
 open Finset FusionRing
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FusionRing
 
 /--
 [duality_trace_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-lemma duality_trace_singleton
+private lemma main
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -24,15 +25,19 @@ lemma duality_trace_singleton
   exact propext ⟨fun h => by rw [h, R.star_star],
     fun h => by rw [h, R.star_star]⟩
 
-end FusionRing
 
-namespace FusionRing
+/--
+[duality_trace_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev FusionRing.duality_trace_singleton := @_root_.main
+
+
 
 /--
 [star_anti_involution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-lemma star_anti_involution
+private lemma star_anti_involution_path
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -60,15 +65,19 @@ lemma star_anti_involution
     exact R.N_star_transpose j (R.star k) (R.star i)
   linarith [step1, step2]
 
-end FusionRing
 
-namespace FusionRing
+/--
+[star_anti_involution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev FusionRing.star_anti_involution := @_root_.star_anti_involution_path
+
+
 
 /--
 [toMultifusionRingDef_isFusionRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-lemma toMultifusionRingDef_isFusionRing
+private lemma toMultifusionRingDef_isFusionRing_path
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι} :
@@ -77,13 +86,18 @@ lemma toMultifusionRingDef_isFusionRing
 -- proof
   ⟨R.unit, rfl⟩
 
-end FusionRing
+
+/--
+[toMultifusionRingDef_isFusionRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev FusionRing.toMultifusionRingDef_isFusionRing := @_root_.toMultifusionRingDef_isFusionRing_path
+
 
 /--
 [Proposition_1_42_4_fusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-lemma Proposition_1_42_4_fusion
+private lemma Proposition_1_42_4_fusion_path
   [Field κ]
   [CategoryTheory.Category C]
   [CategoryTheory.Preadditive C]
@@ -101,11 +115,17 @@ lemma Proposition_1_42_4_fusion
     rfl, rfl, rfl,
     (CategoricalFusionData.toFusionRing).toMultifusionRingDef_isFusionRing⟩
 
+
+/--
+[Proposition_1_42_4_fusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev Proposition_1_42_4_fusion := @_root_.Proposition_1_42_4_fusion_path
+
 /--
 [Proposition_1_42_4_based](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-lemma Proposition_1_42_4_based
+private lemma Proposition_1_42_4_based_path
   [Field κ]
   [CategoryTheory.Category C]
   [CategoryTheory.Preadditive C]
@@ -121,11 +141,17 @@ lemma Proposition_1_42_4_based
 -- proof
   ⟨(CategoricalFusionData.toFusionRing).toMultifusionRingDef, rfl, rfl⟩
 
+
+/--
+[Proposition_1_42_4_based](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev Proposition_1_42_4_based := @_root_.Proposition_1_42_4_based_path
+
 /--
 [Proposition_1_42_4_unital](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-lemma Proposition_1_42_4_unital
+private lemma Proposition_1_42_4_unital_path
   [Field κ]
   [CategoryTheory.Category C]
   [CategoryTheory.Preadditive C]
@@ -142,13 +168,18 @@ lemma Proposition_1_42_4_unital
   ⟨(CategoricalFusionData.toFusionRing).toMultifusionRingDef,
     rfl, rfl, (CategoricalFusionData.toFusionRing).toMultifusionRingDef_isFusionRing⟩
 
-namespace FusionRing
+
+/--
+[Proposition_1_42_4_unital](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev Proposition_1_42_4_unital := @_root_.Proposition_1_42_4_unital_path
+
 
 /--
 [groupRingFusionRing_isFusionRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-lemma groupRingFusionRing_isFusionRing
+private lemma groupRingFusionRing_isFusionRing_path
   {G : Type*}
   [DecidableEq G]
   [Fintype G]
@@ -158,13 +189,18 @@ lemma groupRingFusionRing_isFusionRing
 -- proof
   (groupRingFusionRing G).toMultifusionRingDef_isFusionRing
 
-end FusionRing
+
+/--
+[groupRingFusionRing_isFusionRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev FusionRing.groupRingFusionRing_isFusionRing := @_root_.groupRingFusionRing_isFusionRing_path
+
 
 /--
 [Proposition_1_42_9_VecGomega_is_categorification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-lemma Proposition_1_42_9_VecGomega_is_categorification
+private lemma Proposition_1_42_9_VecGomega_is_categorification_path
   {G : Type*}
   [DecidableEq G]
   [Fintype G]
@@ -177,11 +213,17 @@ lemma Proposition_1_42_9_VecGomega_is_categorification
 -- proof
 ⟨fun g h => rfl, rfl, fun g => rfl⟩
 
+
+/--
+[Proposition_1_42_9_VecGomega_is_categorification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev Proposition_1_42_9_VecGomega_is_categorification := @_root_.Proposition_1_42_9_VecGomega_is_categorification_path
+
 /--
 [cocycleCohomologous_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-private lemma cocycleCohomologous_refl_eq
+private lemma cocycleCohomologous_refl_eq_path
   [Group G]
   [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A} :
@@ -190,11 +232,17 @@ private lemma cocycleCohomologous_refl_eq
 -- proof
   apply cocycleCohomologous_refl ω
 
+
+/--
+[cocycleCohomologous_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev cocycleCohomologous_refl_eq := @_root_.cocycleCohomologous_refl_eq_path
+
 /--
 [cocycleCohomologous_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-private lemma cocycleCohomologous_symm_eq
+private lemma cocycleCohomologous_symm_eq_path
   [Group G]
   [CommGroup A]
   {ω₁ ω₂ : NormalizedGroupCocycle3 G A}
@@ -205,11 +253,17 @@ private lemma cocycleCohomologous_symm_eq
 -- proof
   apply cocycleCohomologous_symm h
 
+
+/--
+[cocycleCohomologous_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
+-/
+public abbrev cocycleCohomologous_symm_eq := @_root_.cocycleCohomologous_symm_eq_path
+
 /--
 [cocycleCohomologous_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/BasedRings.lean)
 -/
 @[path]
-private lemma cocycleCohomologous_trans_eq
+private lemma cocycleCohomologous_trans_eq_path
   [Group G]
   [CommGroup A]
   {ω₁ ω₂ ω₃ : NormalizedGroupCocycle3 G A}
@@ -223,3 +277,4 @@ private lemma cocycleCohomologous_trans_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

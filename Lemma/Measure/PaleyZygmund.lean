@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory
 open scoped ENNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProbabilityTheory
 
 /--
 [paley_zygmund](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/PaleyZygmund.lean)
 -/
 @[path]
-lemma paley_zygmund
+private lemma main
   {Ω : Type*} [MeasurableSpace Ω]
   {μ : Measure Ω} [IsProbabilityMeasure μ]
   {Z : Ω → ℝ}
@@ -68,8 +69,6 @@ lemma paley_zygmund
       pow_le_pow_left₀ (mul_nonneg (sub_nonneg.mpr hθ1) hZ_int_nn) h_lower 2
     _ ≤ (∫ ω, Z ω ^ 2 ∂μ ) * (μ S).toReal:= h_cs
 
-end ProbabilityTheory
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.RealAnalysis.code.FunctionSequences.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.RealAnalysis.code.FunctionSequences.Basic
 open Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [uniform_convergence_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/FunctionSequences/Basic.lean)
 -/
 @[path]
-lemma uniform_convergence_iff
+private lemma main
   {f : ℕ → ℝ → ℝ}
   {g : ℝ → ℝ}
   {S : Set ℝ} :
@@ -26,11 +29,17 @@ lemma uniform_convergence_iff
     rw [Filter.eventually_atTop]
     exact ⟨M, fun n hn x hx => by rw [Real.dist_eq, ← abs_sub_comm]; exact hM n hn x hx⟩
 
+
+/--
+[uniform_convergence_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/FunctionSequences/Basic.lean)
+-/
+public abbrev uniform_convergence_iff := @_root_.main
+
 /--
 [weierstrass_m_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/FunctionSequences/Basic.lean)
 -/
 @[path]
-lemma weierstrass_m_test
+private lemma weierstrass_m_test_path
   {f : ℕ → ℝ → ℝ}
   {M : ℕ → ℝ}
   {S : Set ℝ}
@@ -50,3 +59,4 @@ lemma weierstrass_m_test
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

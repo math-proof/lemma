@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.InvertTransform
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.InvertTransform
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [invertTransform_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/InvertTransform.lean)
 -/
 @[path]
-lemma invertTransform_spec
+private lemma main
   {a : ℕ → ℤ} :
 -- imply
   (1 - PowerSeries.X * PowerSeries.mk a) *
@@ -39,8 +40,6 @@ lemma invertTransform_spec
         rw [h_eq]
     _ = 1 := PowerSeries.mul_invOfUnit _ _ hφ
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

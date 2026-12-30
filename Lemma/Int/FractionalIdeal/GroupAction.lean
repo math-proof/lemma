@@ -1,19 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.RingTheory.FractionalIdeal.GroupAction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.RingTheory.FractionalIdeal.GroupAction
 open scoped nonZeroDivisors
 open scoped Pointwise
 open scoped FractionalIdealUnits
 open FractionalIdeal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FractionalIdeal
 
 /--
 [units_smul_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
 -/
 @[path]
-lemma units_smul_val
+private lemma main
   [CommRing R] [IsDomain R] [CommRing K] [Algebra R K] [IsFractionRing R K] [Group G] [MulSemiringAction G R]
   {g : G}
   {I : (FractionalIdeal R⁰ K)ˣ} :
@@ -23,15 +24,19 @@ lemma units_smul_val
 -- proof
   rfl
 
-end FractionalIdeal
 
-namespace FractionalIdeal
+/--
+[units_smul_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
+-/
+public abbrev FractionalIdeal.units_smul_val := @_root_.main
+
+
 
 /--
 [smul_def](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
 -/
 @[path]
-lemma smul_def
+private lemma smul_def_path
   [CommRing R] [IsDomain R] [CommRing K] [Algebra R K] [IsFractionRing R K] [Group G] [MulSemiringAction G R]
   {g : G}
   {I : FractionalIdeal R⁰ K} :
@@ -42,15 +47,19 @@ lemma smul_def
 -- proof
   rfl
 
-end FractionalIdeal
 
-namespace FractionalIdeal
+/--
+[smul_def](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
+-/
+public abbrev FractionalIdeal.smul_def := @_root_.smul_def_path
+
+
 
 /--
 [mem_smul_iff_exists](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
 -/
 @[path]
-lemma mem_smul_iff_exists
+private lemma mem_smul_iff_exists_path
   [CommRing R] [IsDomain R] [CommRing K] [Algebra R K] [IsFractionRing R K] [Group G] [MulSemiringAction G R]
   {g : G}
   {I : FractionalIdeal R⁰ K}
@@ -60,7 +69,7 @@ lemma mem_smul_iff_exists
     IsFractionRing.ringEquivOfRingEquiv
     (MulSemiringAction.toRingAut G R g) y = x := by
 -- proof
-  rw [smul_def]
+  rw [smul_def_path]
   change x ∈ (ringEquivOfRingEquiv K K (MulSemiringAction.toRingAut G R g) I).val ↔ _
   rw [FractionalIdeal.ringEquivOfRingEquiv_apply_val, Submodule.mem_map]
   constructor
@@ -69,15 +78,19 @@ lemma mem_smul_iff_exists
   · rintro ⟨y, hy, rfl⟩
     exact ⟨y, hy, rfl⟩
 
-end FractionalIdeal
 
-namespace FractionalIdeal
+/--
+[mem_smul_iff_exists](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
+-/
+public abbrev FractionalIdeal.mem_smul_iff_exists := @_root_.mem_smul_iff_exists_path
+
+
 
 /--
 [mem_smul_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
 -/
 @[path]
-lemma mem_smul_iff
+private lemma mem_smul_iff_path
   [CommRing R] [IsDomain R] [CommRing K] [Algebra R K] [IsFractionRing R K] [Group G] [MulSemiringAction G R]
   {g : G}
   {I : FractionalIdeal R⁰ K}
@@ -89,22 +102,26 @@ lemma mem_smul_iff
 -- proof
   let F := IsFractionRing.ringEquivOfRingEquiv (K := K) (L := K)
     (MulSemiringAction.toRingAut G R g)
-  rw [mem_smul_iff_exists (R := R) (K := K)]
+  rw [mem_smul_iff_exists_path (R := R) (K := K)]
   constructor
   · rintro ⟨y, hy, h⟩
     rwa [← h, F.symm_apply_apply]
   · intro hx
     exact ⟨F.symm x, hx, F.apply_symm_apply x⟩
 
-end FractionalIdeal
 
-namespace FractionalIdeal
+/--
+[mem_smul_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
+-/
+public abbrev FractionalIdeal.mem_smul_iff := @_root_.mem_smul_iff_path
+
+
 
 /--
 [smul_coeIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/GroupAction.lean)
 -/
 @[path]
-lemma smul_coeIdeal
+private lemma smul_coeIdeal_path
   [CommRing R] [IsDomain R] [CommRing K] [Algebra R K] [IsFractionRing R K] [Group G] [MulSemiringAction G R]
   {g : G}
   {I : Ideal R} :
@@ -113,7 +130,7 @@ lemma smul_coeIdeal
     ((g • I : Ideal R) : FractionalIdeal R⁰ K) := by
 -- proof
   ext x
-  simp only [mem_smul_iff_exists, mem_coeIdeal]
+  simp only [mem_smul_iff_exists_path, mem_coeIdeal]
   constructor
   · rintro ⟨y, ⟨a, ha, rfl⟩, hx⟩
     have h : IsFractionRing.ringEquivOfRingEquiv
@@ -134,8 +151,6 @@ lemma smul_coeIdeal
       exact smul_inv_smul g b
     exact ⟨_, ⟨_, hb, rfl⟩, h⟩
 
-end FractionalIdeal
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Building.ChamberCompactClosure
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Building.ChamberCompactClosure
 open Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [isCompact_closure_image_of_isometry](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/ChamberCompactClosure.lean)
 -/
 @[path]
-lemma isCompact_closure_image_of_isometry
+private lemma main
   [MetricSpace X]
   {f : X → X}
   {s : Set X}
@@ -28,11 +31,17 @@ variable {E : Type*} [MetricSpace E]
 variable {W : Type*} [Group W]
 variable (action : W → E → E)
 
+
+/--
+[isCompact_closure_image_of_isometry](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/ChamberCompactClosure.lean)
+-/
+public abbrev isCompact_closure_image_of_isometry := @_root_.main
+
 /--
 [chamber_compact_closure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/ChamberCompactClosure.lean)
 -/
 @[path]
-lemma chamber_compact_closure
+private lemma chamber_compact_closure_path
   [MetricSpace E]
   [Group W]
   {action : W → E → E}
@@ -45,13 +54,19 @@ lemma chamber_compact_closure
 -- imply
   IsCompact (closure (orbitSet action w σ)) :=
 -- proof
-  isCompact_closure_image_of_isometry (hiso w) hσ
+  main (hiso w) hσ
+
+
+/--
+[chamber_compact_closure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/ChamberCompactClosure.lean)
+-/
+public abbrev chamber_compact_closure := @_root_.chamber_compact_closure_path
 
 /--
 [chamber_isBounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/ChamberCompactClosure.lean)
 -/
 @[path]
-lemma chamber_isBounded
+private lemma chamber_isBounded_path
   [MetricSpace E]
   [Group W]
   {action : W → E → E}
@@ -64,13 +79,19 @@ lemma chamber_isBounded
 -- imply
   Bornology.IsBounded (orbitSet action w σ) :=
 -- proof
-  (chamber_compact_closure hiso hσ w).isBounded.subset subset_closure
+  (chamber_compact_closure_path hiso hσ w).isBounded.subset subset_closure
+
+
+/--
+[chamber_isBounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/ChamberCompactClosure.lean)
+-/
+public abbrev chamber_isBounded := @_root_.chamber_isBounded_path
 
 /--
 [chamber_diam_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/ChamberCompactClosure.lean)
 -/
 @[path]
-lemma chamber_diam_eq
+private lemma chamber_diam_eq_path
   [MetricSpace E]
   [Group W]
   {action : W → E → E}
@@ -87,3 +108,4 @@ end ChamberCompactClosure
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

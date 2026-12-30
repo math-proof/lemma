@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.Buildings.code.GeometricAlgebra.SemidirectExistenceInstance
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.Buildings.code.GeometricAlgebra.SemidirectExistenceInstance
 open GeometricAlgebra
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [semidirect_existence_compl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistenceInstance.lean)
 -/
 @[path]
-private lemma semidirect_existence_compl_eq
+private lemma main
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -28,3 +31,4 @@ private lemma semidirect_existence_compl_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

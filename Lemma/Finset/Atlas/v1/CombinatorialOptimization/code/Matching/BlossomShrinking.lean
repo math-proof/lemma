@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.CombinatorialOptimization.code.Matching.BlossomShrinking.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.CombinatorialOptimization.code.Matching.BlossomShrinking.Part2
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [blossomContractMap_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma blossomContractMap_mem
+private lemma main
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -25,15 +26,18 @@ lemma blossomContractMap_mem
 -- proof
   simp [blossomContractMap, hv]
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[blossomContractMap_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.blossomContractMap_mem := @_root_.main
+
 
 /--
 [blossomContractMap_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma blossomContractMap_not_mem
+private lemma blossomContractMap_not_mem_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -48,15 +52,18 @@ lemma blossomContractMap_not_mem
 -- proof
   simp [blossomContractMap, hv]
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[blossomContractMap_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.blossomContractMap_not_mem := @_root_.blossomContractMap_not_mem_path
+
 
 /--
 [inducedMatchingSubgraph_isMatching](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma inducedMatchingSubgraph_isMatching
+private lemma inducedMatchingSubgraph_isMatching_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -77,7 +84,7 @@ lemma inducedMatchingSubgraph_isMatching
   by_cases haB : a ∈ B
   ·
     subst ha_eq
-    rw [blossomContractMap_mem B base a haB]
+    rw [main B base a haB]
     obtain ⟨w_stem, hw_stem_notB, hw_stem_adj⟩ := hB.stem
     have hbase_mem : base ∈ M.verts := M.edge_vert hw_stem_adj
     obtain ⟨w_base, hw_base_adj, hw_base_unique⟩ := hM hbase_mem
@@ -85,23 +92,23 @@ lemma inducedMatchingSubgraph_isMatching
     use blossomContractMap B base w_stem
     constructor
     · constructor
-      · rw [blossomContractMap_not_mem B base w_stem hw_stem_notB]
+      · rw [blossomContractMap_not_mem_path B base w_stem hw_stem_notB]
         rw [contractBlossom, map_adj']
         refine ⟨?_, base, w_stem, M.adj_sub hw_stem_adj,
-          blossomContractMap_mem B base base hB.base_mem,
-          blossomContractMap_not_mem B base w_stem hw_stem_notB⟩
+          main B base base hB.base_mem,
+          blossomContractMap_not_mem_path B base w_stem hw_stem_notB⟩
         intro h
         exact hw_stem_notB (h ▸ hB.base_mem)
-      · exact ⟨base, w_stem, blossomContractMap_mem B base base hB.base_mem,
+      · exact ⟨base, w_stem, main B base base hB.base_mem,
         rfl, hw_stem_adj, fun ⟨_, hw⟩ => hw_stem_notB hw⟩
     · intro y ⟨_, c, d, hcu, hdv, hcd_adj, hcd_notB⟩
       have hcB : c ∈ B := by
         by_contra hc
-        simp [blossomContractMap_not_mem B base c hc] at hcu
+        simp [blossomContractMap_not_mem_path B base c hc] at hcu
         exact hc (hcu ▸ hB.base_mem)
       have hdnotB : d ∉ B := fun hd => hcd_notB ⟨hcB, hd⟩
-      rw [blossomContractMap_not_mem B base d hdnotB] at hdv
-      rw [← hdv, blossomContractMap_not_mem B base w_stem hw_stem_notB]
+      rw [blossomContractMap_not_mem_path B base d hdnotB] at hdv
+      rw [← hdv, blossomContractMap_not_mem_path B base w_stem hw_stem_notB]
       by_cases hc_base : c = base
       · subst hc_base
         exact (hw_stem_eq ▸ hw_base_unique d hcd_adj)
@@ -114,7 +121,7 @@ lemma inducedMatchingSubgraph_isMatching
         exact hdnotB (hd_eq ▸ hw'_eq ▸ hw'B)
   ·
     subst ha_eq
-    rw [blossomContractMap_not_mem B base a haB]
+    rw [blossomContractMap_not_mem_path B base a haB]
     use blossomContractMap B base w
     constructor
     · constructor
@@ -122,34 +129,37 @@ lemma inducedMatchingSubgraph_isMatching
         constructor
         · intro h
           by_cases hwB : w ∈ B
-          · rw [blossomContractMap_mem B base w hwB] at h
+          · rw [main B base w hwB] at h
             exact haB (h ▸ hB.base_mem)
-          · rw [blossomContractMap_not_mem B base w hwB] at h
+          · rw [blossomContractMap_not_mem_path B base w hwB] at h
             exact (M.adj_sub hw_adj).ne h
         · exact ⟨a, w, M.adj_sub hw_adj,
-          blossomContractMap_not_mem B base a haB, rfl⟩
-      · exact ⟨a, w, blossomContractMap_not_mem B base a haB, rfl, hw_adj,
+          blossomContractMap_not_mem_path B base a haB, rfl⟩
+      · exact ⟨a, w, blossomContractMap_not_mem_path B base a haB, rfl, hw_adj,
         fun ⟨ha', _⟩ => haB ha'⟩
     · intro y ⟨_, c, d, hcu, hdv, hcd_adj, hcd_notB⟩
       have hcB_or : c = a := by
         by_cases hcB : c ∈ B
-        · rw [blossomContractMap_mem B base c hcB] at hcu
+        · rw [main B base c hcB] at hcu
           exact absurd (hcu ▸ hB.base_mem) haB
-        · rwa [blossomContractMap_not_mem B base c hcB] at hcu
+        · rwa [blossomContractMap_not_mem_path B base c hcB] at hcu
       subst hcB_or
       have : d = w := hw_unique d hcd_adj
       subst this
       exact hdv.symm
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[inducedMatchingSubgraph_isMatching](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.inducedMatchingSubgraph_isMatching := @_root_.inducedMatchingSubgraph_isMatching_path
+
 
 /--
 [blossom_verts_in_M_verts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma blossom_verts_in_M_verts
+private lemma blossom_verts_in_M_verts_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -169,15 +179,18 @@ lemma blossom_verts_in_M_verts
   · obtain ⟨w, _, _, hw_adj⟩ := hB.matched_internal v hv h
     exact M.edge_vert hw_adj
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[blossom_verts_in_M_verts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.blossom_verts_in_M_verts := @_root_.blossom_verts_in_M_verts_path
+
 
 /--
 [odd_cycle_matching_avoiding_any_vertex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma odd_cycle_matching_avoiding_any_vertex
+private lemma odd_cycle_matching_avoiding_any_vertex_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -304,15 +317,18 @@ lemma odd_cycle_matching_avoiding_any_vertex
     · exact absurd (hinj h_i2 h_j1 h) (by omega)
     · exact absurd (hinj h_i2 h_j2 h) (by omega)
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[odd_cycle_matching_avoiding_any_vertex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.odd_cycle_matching_avoiding_any_vertex := @_root_.odd_cycle_matching_avoiding_any_vertex_path
+
 
 /--
 [induced_matching_edgeSet_ncard](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma induced_matching_edgeSet_ncard
+private lemma induced_matching_edgeSet_ncard_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -330,11 +346,11 @@ lemma induced_matching_edgeSet_ncard
   have hM'_fin : (inducedMatchingSubgraph M B base).edgeSet.Finite :=
     Set.Finite.subset Set.finite_univ (Set.subset_univ _)
   have hM' : (inducedMatchingSubgraph M B base).IsMatching :=
-    inducedMatchingSubgraph_isMatching M hM B base hB
+    inducedMatchingSubgraph_isMatching_path M hM B base hB
   have hM_eq := matching_verts_twice_edges hM hM_fin
   have hM'_eq := matching_verts_twice_edges hM' hM'_fin
   have hB_sub : (↑B : Set V) ⊆ M.verts :=
-    fun v hv => blossom_verts_in_M_verts M B base hB v hv
+    fun v hv => blossom_verts_in_M_verts_path M B base hB v hv
   have hM_verts_fin : M.verts.Finite := Set.Finite.subset Set.finite_univ (Set.subset_univ _)
   have h_M_decomp : M.verts.ncard = (M.verts \ ↑B).ncard + B.card := by
     have := Set.ncard_diff_add_ncard_of_subset hB_sub hM_verts_fin
@@ -366,15 +382,18 @@ lemma induced_matching_edgeSet_ncard
   obtain ⟨k, hk⟩ := hB.card_odd
   omega
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[induced_matching_edgeSet_ncard](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.induced_matching_edgeSet_ncard := @_root_.induced_matching_edgeSet_ncard_path
+
 
 /--
 [walk_edges_in_contractBlossom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma walk_edges_in_contractBlossom
+private lemma walk_edges_in_contractBlossom_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -402,15 +421,18 @@ lemma walk_edges_in_contractBlossom
   rw [contractBlossom, map_adj']
   exact ⟨hadj.ne, a, b, hadj, by simp [blossomContractMap, ha], by simp [blossomContractMap, hb]⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[walk_edges_in_contractBlossom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.walk_edges_in_contractBlossom := @_root_.walk_edges_in_contractBlossom_path
+
 
 /--
 [inducedMatching_adj_iff_of_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma inducedMatching_adj_iff_of_not_mem
+private lemma inducedMatching_adj_iff_of_not_mem_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -444,15 +466,18 @@ lemma inducedMatching_adj_iff_of_not_mem
     · simp [blossomContractMap, ha]
     · simp [blossomContractMap, hb]
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[inducedMatching_adj_iff_of_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.inducedMatching_adj_iff_of_not_mem := @_root_.inducedMatching_adj_iff_of_not_mem_path
+
 
 /--
 [inducedMatching_edgeSet_iff_of_support_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma inducedMatching_edgeSet_iff_of_support_disjoint
+private lemma inducedMatching_edgeSet_iff_of_support_disjoint_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -480,17 +505,20 @@ lemma inducedMatching_edgeSet_iff_of_support_disjoint
     have := p.edges_subset_edgeSet he
     rwa [SimpleGraph.mem_edgeSet] at this
   rw [Subgraph.mem_edgeSet, Subgraph.mem_edgeSet]
-  exact inducedMatching_adj_iff_of_not_mem M B base hbase ha hb hadj_G
+  exact inducedMatching_adj_iff_of_not_mem_path M B base hbase ha hb hadj_G
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[inducedMatching_edgeSet_iff_of_support_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
+-/
+public abbrev SimpleGraph.inducedMatching_edgeSet_iff_of_support_disjoint := @_root_.inducedMatching_edgeSet_iff_of_support_disjoint_path
+
 
 /--
 [unmatched_not_in_induced_verts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/BlossomShrinking.lean)
 -/
 @[path]
-lemma unmatched_not_in_induced_verts
+private lemma unmatched_not_in_induced_verts_path
   [DecidableEq V]
   [Fintype V]
   {G : SimpleGraph V}
@@ -516,7 +544,6 @@ lemma unmatched_not_in_induced_verts
   · simp [blossomContractMap, haB] at ha_eq
     exact hw (ha_eq ▸ ha_mem)
 
-end SimpleGraph
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

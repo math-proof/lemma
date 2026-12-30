@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.TotienomialCoefficient
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.TotienomialCoefficient
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [generalizedFactorial_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/TotienomialCoefficient.lean)
 -/
 @[path]
-lemma generalizedFactorial_pos
+private lemma main
   {f : ℕ → ℕ}
   {n : ℕ}
 -- given
@@ -22,15 +23,18 @@ lemma generalizedFactorial_pos
   intro i hi
   exact hf i (Finset.mem_Icc.mp hi).1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[generalizedFactorial_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/TotienomialCoefficient.lean)
+-/
+public abbrev MetaMathlibExt.generalizedFactorial_pos := @_root_.main
+
 
 /--
 [generalizedBinomialCoefficient_mul_denominator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/TotienomialCoefficient.lean)
 -/
 @[path]
-lemma generalizedBinomialCoefficient_mul_denominator
+private lemma generalizedBinomialCoefficient_mul_denominator_path
   {f : ℕ → ℕ}
   {n m : ℕ}
 -- given
@@ -42,11 +46,9 @@ lemma generalizedBinomialCoefficient_mul_denominator
 -- proof
   apply div_mul_cancel₀
   exact mul_ne_zero
-    (Nat.cast_ne_zero.mpr (Nat.ne_of_gt (generalizedFactorial_pos hf n)))
-    (Nat.cast_ne_zero.mpr (Nat.ne_of_gt (generalizedFactorial_pos hf m)))
-
-end MetaMathlibExt
+    (Nat.cast_ne_zero.mpr (Nat.ne_of_gt (main hf n)))
+    (Nat.cast_ne_zero.mpr (Nat.ne_of_gt (main hf m)))
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

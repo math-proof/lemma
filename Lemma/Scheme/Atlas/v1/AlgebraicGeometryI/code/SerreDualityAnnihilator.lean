@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraicGeometryI.code.SerreDualityAnnihilator
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.SerreDualityAnnihilator
 open SerreDualityAnnihilator
 open SerreDualityTate SerreDualityCurves
 open CanonicalSheafCurves RiemannRochCurves SerreDualityP1
 open SheafCohCurvesFiniteness CohomologyP1 SheafCohomology
 open Module FiniteDimensional Submodule
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SerreDualityAnnihilator
 
 /--
 [annihilator_nonneg_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma annihilator_nonneg_reverse
+private lemma main
   [Field k]
   {f : ℤ →₀ k} :
 -- imply
@@ -29,32 +30,38 @@ lemma annihilator_nonneg_reverse
     have h_neg : -1 - j < 0 := by omega
     simp [hg (-1 - j) h_neg]
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[annihilator_nonneg_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.annihilator_nonneg_reverse := @_root_.main
+
 
 /--
 [annihilator_nonneg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma annihilator_nonneg_iff
+private lemma annihilator_nonneg_iff_path
   [Field k]
   {f : ℤ →₀ k} :
 -- imply
   (∀ g : ℤ →₀ k, (∀ (i : ℤ), i < 0 → g i = 0) → (∑ j ∈ f.support, f j * g (-1 - j)) = 0) ↔ (∀ (i : ℤ), i < 0 → f i = 0) :=
 -- proof
   ⟨SerreDualityTate.lattice_annihilator_nonneg f,
-    annihilator_nonneg_reverse f⟩
+    main f⟩
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[annihilator_nonneg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.annihilator_nonneg_iff := @_root_.annihilator_nonneg_iff_path
+
 
 /--
 [strictly_neg_annihilates_strictly_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma strictly_neg_annihilates_strictly_neg
+private lemma strictly_neg_annihilates_strictly_neg_path
   [Field k]
   {f : ℤ →₀ k}
 -- given
@@ -71,15 +78,18 @@ lemma strictly_neg_annihilates_strictly_neg
     have h_nonneg : 0 ≤ -1 - j := by omega
     simp [hf (-1 - j) h_nonneg]
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[strictly_neg_annihilates_strictly_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.strictly_neg_annihilates_strictly_neg := @_root_.strictly_neg_annihilates_strictly_neg_path
+
 
 /--
 [annihilator_strictly_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma annihilator_strictly_neg
+private lemma annihilator_strictly_neg_path
   [Field k]
   {f : ℤ →₀ k} :
 -- imply
@@ -98,35 +108,43 @@ lemma annihilator_strictly_neg
     show (-1 : ℤ) - (-1 - i) = i from by omega] at hpair
   exact hpair
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[annihilator_strictly_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.annihilator_strictly_neg := @_root_.annihilator_strictly_neg_path
+
 
 /--
 [annihilator_strictly_neg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma annihilator_strictly_neg_iff
+private lemma annihilator_strictly_neg_iff_path
   [Field k]
   {f : ℤ →₀ k} :
 -- imply
   (∀ g : ℤ →₀ k, (∀ (i : ℤ), 0 ≤ i → g i = 0) → (∑ j ∈ g.support, g j * f (-1 - j)) = 0) ↔ (∀ (i : ℤ), 0 ≤ i → f i = 0) :=
 -- proof
-  ⟨annihilator_strictly_neg f,
-    strictly_neg_annihilates_strictly_neg f⟩
+  ⟨annihilator_strictly_neg_path f,
+    strictly_neg_annihilates_strictly_neg_path f⟩
 section TateDualitySelfDual
 variable {k : Type*} [Field k]
 open Module FiniteDimensional Submodule
 
 end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+
+/--
+[annihilator_strictly_neg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.annihilator_strictly_neg_iff := @_root_.annihilator_strictly_neg_iff_path
+
 
 /--
 [tate_duality_via_pairing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma tate_duality_via_pairing
+private lemma tate_duality_via_pairing_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -149,15 +167,18 @@ lemma tate_duality_via_pairing
   have h_quot := Submodule.finrank_quotient_add_finrank (W₁ ⊔ W₂)
   omega
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[tate_duality_via_pairing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.tate_duality_via_pairing := @_root_.tate_duality_via_pairing_path
+
 
 /--
 [tate_duality_via_self_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma tate_duality_via_self_duality
+private lemma tate_duality_via_self_duality_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -171,17 +192,20 @@ lemma tate_duality_via_self_duality
   finrank k ↥(W₁' ⊓ W₂') = finrank k (V ⧸ (W₁ ⊔ W₂)) := by
 -- proof
   subst h₁; subst h₂
-  exact tate_duality_via_pairing B W₁ W₂
+  exact tate_duality_via_pairing_path B W₁ W₂
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[tate_duality_via_self_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.tate_duality_via_self_duality := @_root_.tate_duality_via_self_duality_path
+
 
 /--
 [tate_euler_char_self_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma tate_euler_char_self_dual
+private lemma tate_euler_char_self_dual_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -194,15 +218,18 @@ lemma tate_euler_char_self_dual
   have hq := Submodule.finrank_quotient_add_finrank (W₁ ⊔ W₂)
   omega
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[tate_euler_char_self_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.tate_euler_char_self_dual := @_root_.tate_euler_char_self_dual_path
+
 
 /--
 [tate_duality_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma tate_duality_symmetric
+private lemma tate_duality_symmetric_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -215,19 +242,22 @@ lemma tate_duality_symmetric
 -- imply
   (finrank k ↥(W₁ ⊓ W₂) : ℤ) + finrank k ↥(W₁' ⊓ W₂') = finrank k W₁ + finrank k W₂ - finrank k V + 2 * finrank k (V ⧸ (W₁ ⊔ W₂)) := by
 -- proof
-  have htate := tate_duality_via_self_duality B W₁ W₂ W₁' W₂' h₁ h₂
-  have heuler := tate_euler_char_self_dual W₁ W₂
+  have htate := tate_duality_via_self_duality_path B W₁ W₂ W₁' W₂' h₁ h₂
+  have heuler := tate_euler_char_self_dual_path W₁ W₂
   omega
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[tate_duality_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.tate_duality_symmetric := @_root_.tate_duality_symmetric_path
+
 
 /--
 [shift_realizes_tate_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma shift_realizes_tate_duality
+private lemma shift_realizes_tate_duality_path
   {k : Type}
   [Field k]
   {n : ℤ}
@@ -238,15 +268,18 @@ lemma shift_realizes_tate_duality
 -- proof
   SerreDualityP1.serre_duality_finrank k n hn
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[shift_realizes_tate_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.shift_realizes_tate_duality := @_root_.shift_realizes_tate_duality_path
+
 
 /--
 [serre_duality_P1_both_directions](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma serre_duality_P1_both_directions
+private lemma serre_duality_P1_both_directions_path
   {k : Type}
   [Field k]
   {n : ℤ} :
@@ -259,15 +292,18 @@ lemma serre_duality_P1_both_directions
     have heq : -2 - (-2 - n) = n := by omega
     rwa [heq] at h
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[serre_duality_P1_both_directions](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.serre_duality_P1_both_directions := @_root_.serre_duality_P1_both_directions_path
+
 
 /--
 [serre_duality_chain_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma serre_duality_chain_P1
+private lemma serre_duality_chain_P1_path
   {k : Type}
   [Field k]
   {n : ℤ} :
@@ -275,19 +311,22 @@ lemma serre_duality_chain_P1
   RiemannRoch.dimH1 k n = RiemannRoch.dimH0 k (-2 - n) ∧ RiemannRoch.dimH0 k n = RiemannRoch.dimH1 k (-2 - n) ∧ (RiemannRoch.dimH0 k n : ℤ) - (RiemannRoch.dimH1 k n : ℤ) = n + 1 := by
 -- proof
   refine ⟨?_, ?_, ?_⟩
-  · exact (serre_duality_P1_both_directions k n).1
-  · exact (serre_duality_P1_both_directions k n).2
+  · exact (serre_duality_P1_both_directions_path k n).1
+  · exact (serre_duality_P1_both_directions_path k n).2
   · exact RiemannRoch.riemann_roch_P1 k n
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[serre_duality_chain_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.serre_duality_chain_P1 := @_root_.serre_duality_chain_P1_path
+
 
 /--
 [serre_duality_general_strategy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma serre_duality_general_strategy
+private lemma serre_duality_general_strategy_path
   {C : SmoothCompleteCurve}
   {d : ℤ} :
 -- imply
@@ -295,15 +334,18 @@ lemma serre_duality_general_strategy
 -- proof
   SerreDualityCurves.serre_duality_chi_rank1 C d
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[serre_duality_general_strategy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.serre_duality_general_strategy := @_root_.serre_duality_general_strategy_path
+
 
 /--
 [abstract_matches_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma abstract_matches_P1
+private lemma abstract_matches_P1_path
   {k : Type}
   [Field k]
   {n : ℤ} :
@@ -312,15 +354,18 @@ lemma abstract_matches_P1
 -- proof
   (RiemannRoch.serre_duality_P1 k n).symm
 
-end SerreDualityAnnihilator
 
-namespace SerreDualityAnnihilator
+/--
+[abstract_matches_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
+-/
+public abbrev SerreDualityAnnihilator.SerreDualityAnnihilator.abstract_matches_P1 := @_root_.abstract_matches_P1_path
+
 
 /--
 [tate_applied_to_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityAnnihilator.lean)
 -/
 @[path]
-lemma tate_applied_to_P1
+private lemma tate_applied_to_P1_path
   {k : Type}
   [Field k]
   {n : ℤ}
@@ -330,8 +375,7 @@ lemma tate_applied_to_P1
   Module.finrank k (SerreDualityTate.cechSetup_P1 k n).cechH1 = Module.finrank k ↥(CechH0 k (-2 - n)) :=
 -- proof
   SerreDualityP1.serre_duality_finrank k n hn
-end SerreDualityAnnihilator
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

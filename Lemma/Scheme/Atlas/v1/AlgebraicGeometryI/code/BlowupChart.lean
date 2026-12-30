@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.BlowupChart
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.BlowupChart
 open Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [blowupChartMap_eq_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupChart.lean)
 -/
 @[path]
-lemma blowupChartMap_eq_comp
+private lemma main
   {k : Type*}
   [CommRing k]
   {p : Polynomial (Polynomial k)} :
@@ -17,11 +20,17 @@ lemma blowupChartMap_eq_comp
 -- proof
   simp [blowupChartMap, comp]
 
+
+/--
+[blowupChartMap_eq_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupChart.lean)
+-/
+public abbrev blowupChartMap_eq_comp := @_root_.main
+
 /--
 [blowupChartMap_X](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupChart.lean)
 -/
 @[path]
-lemma blowupChartMap_X
+private lemma blowupChartMap_X_path
   {k : Type*}
   [CommRing k] :
 -- imply
@@ -29,11 +38,17 @@ lemma blowupChartMap_X
 -- proof
   simp [blowupChartMap]
 
+
+/--
+[blowupChartMap_X](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupChart.lean)
+-/
+public abbrev blowupChartMap_X := @_root_.blowupChartMap_X_path
+
 /--
 [blowupChartMap_C](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupChart.lean)
 -/
 @[path]
-lemma blowupChartMap_C
+private lemma blowupChartMap_C_path
   {k : Type*}
   [CommRing k]
   {a : Polynomial k} :
@@ -42,11 +57,17 @@ lemma blowupChartMap_C
 -- proof
   simp [blowupChartMap]
 
+
+/--
+[blowupChartMap_C](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupChart.lean)
+-/
+public abbrev blowupChartMap_C := @_root_.blowupChartMap_C_path
+
 /--
 [blowupChartMap_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BlowupChart.lean)
 -/
 @[path]
-lemma blowupChartMap_injective
+private lemma blowupChartMap_injective_path
   {k : Type*}
   [CommRing k]
   [IsDomain k] :
@@ -56,7 +77,7 @@ lemma blowupChartMap_injective
   intro p q hpq
   rw [← sub_eq_zero]
   have h : blowupChartMap k (p - q) = 0 := by rw [map_sub, sub_eq_zero, hpq]
-  rw [blowupChartMap_eq_comp] at h
+  rw [main] at h
   rw [comp_eq_zero_iff] at h
   obtain h1 | ⟨_, hq⟩ := h
   · exact h1
@@ -72,3 +93,4 @@ lemma blowupChartMap_injective
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Additive.ThreeSumset.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Additive.ThreeSumset.Part3
 open scoped Pointwise
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [mem_reps_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
 -/
 @[path]
-private lemma mem_reps_iff {G : Type*} [DecidableEq G] [Add G]
+private lemma main {G : Type*} [DecidableEq G] [Add G]
   {A B C : Finset G} {s : G} {r : LexTriple G} :
   r ∈ reps A B C s ↔
     (ofLexTriple r).1 ∈ A ∧ (ofLexTriple r).2.1 ∈ B ∧
@@ -29,43 +30,52 @@ private lemma mem_reps_iff {G : Type*} [DecidableEq G] [Add G]
     exact Finset.mem_filter.2 ⟨Finset.mem_product.2
       ⟨hr.1, Finset.mem_product.2 ⟨hr.2.1, hr.2.2.1⟩⟩, hr.2.2.2⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[mem_reps_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
+-/
+public abbrev MetaMathlibExt.mem_reps_iff := @_root_.main
+
 
 /--
 [canonicalRep_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
 -/
 @[path]
-private lemma canonicalRep_mem {G : Type*} [DecidableEq G] [AddSemigroup G]
+private lemma canonicalRep_mem_path {G : Type*} [DecidableEq G] [AddSemigroup G]
   [LinearOrder G] [Inhabited G] {A B C : Finset G} {s : G} (hs : s ∈ A + B + C) :
   canonicalRep A B C s ∈ reps A B C s := by
   simp only [canonicalRep, dite_eq_left hs]
   exact Finset.min'_mem _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[canonicalRep_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
+-/
+public abbrev MetaMathlibExt.canonicalRep_mem := @_root_.canonicalRep_mem_path
+
 
 /--
 [canonicalRep_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
 -/
 @[path]
-private lemma canonicalRep_le {G : Type*} [DecidableEq G] [AddSemigroup G]
+private lemma canonicalRep_le_path {G : Type*} [DecidableEq G] [AddSemigroup G]
   [LinearOrder G] [Inhabited G] {A B C : Finset G} {s : G} (hs : s ∈ A + B + C)
   {r : LexTriple G} (hr : r ∈ reps A B C s) : canonicalRep A B C s ≤ r := by
   simp only [canonicalRep, dite_eq_left hs]
   exact Finset.min'_le _ _ hr
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[canonicalRep_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
+-/
+public abbrev MetaMathlibExt.canonicalRep_le := @_root_.canonicalRep_le_path
+
 
 /--
 [card_sq_le_card_projections](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
 -/
 @[path]
-private lemma card_sq_le_card_projections
+private lemma card_sq_le_card_projections_path
   {α β γ : Type*} [DecidableEq α] [DecidableEq β] [DecidableEq γ]
   (S : Finset (α × (β × γ))) :
   S.card ^ 2 ≤
@@ -125,15 +135,18 @@ private lemma card_sq_le_card_projections
   rw [← hS, ← h12, ← Finset.mul_sum, ← h13] at hcs
   simpa [P12, P23, P13, mul_assoc] using hcs
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[card_sq_le_card_projections](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
+-/
+public abbrev MetaMathlibExt.card_sq_le_card_projections := @_root_.card_sq_le_card_projections_path
+
 
 /--
 [three_sumset_card_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
 -/
 @[path]
-private lemma three_sumset_card_sq_le {G : Type*} [AddCommGroup G] [LinearOrder G]
+private lemma three_sumset_card_sq_le_path {G : Type*} [AddCommGroup G] [LinearOrder G]
   [DecidableEq G] [Inhabited G] (A B C : Finset G) :
   ((A + B + C).card : ℕ) ^ 2 ≤ (A + B).card * (B + C).card * (C + A).card := by
   let T := A + B + C
@@ -142,7 +155,7 @@ private lemma three_sumset_card_sq_le {G : Type*} [AddCommGroup G] [LinearOrder 
   have hf (s : G) (hs : s ∈ T) :
     (f s).1 ∈ A ∧ (f s).2.1 ∈ B ∧ (f s).2.2 ∈ C ∧
       (f s).1 + (f s).2.1 + (f s).2.2 = s := by
-    exact mem_reps_iff.1 (canonicalRep_mem (by simpa [T] using hs))
+    exact mem_reps_iff.1 (canonicalRep_mem_path (by simpa [T] using hs))
   have hcard : S.card = T.card := by
     apply (Finset.card_image_iff.mpr ?_)
     intro s hs t ht hst
@@ -176,8 +189,8 @@ private lemma three_sumset_card_sq_le {G : Type*} [AddCommGroup G] [LinearOrder 
         simp only [altT, ofLexTriple_toLexTriple]
         refine ⟨hfs.1, hfs.2.1, hft.2.2.1, ?_⟩
         exact (congrArg (· + (f t).2.2) hxy).trans hft.2.2.2
-      have hleS := canonicalRep_le (by simpa [T] using hs) haltS
-      have hleT := canonicalRep_le (by simpa [T] using ht) haltT
+      have hleS := canonicalRep_le_path (by simpa [T] using hs) haltS
+      have hleT := canonicalRep_le_path (by simpa [T] using ht) haltT
       have hcanS : toLexTriple (f s) = canonicalRep A B C s := by simp [f]
       have hcanT : toLexTriple (f t) = canonicalRep A B C t := by simp [f]
       rw [← hcanS] at hleS
@@ -237,8 +250,8 @@ private lemma three_sumset_card_sq_le {G : Type*} [AddCommGroup G] [LinearOrder 
             congrArg ((f t).1 + ·) hxy
           _ = (f t).1 + (f t).2.1 + (f t).2.2 := (add_assoc _ _ _).symm
           _ = t := hft.2.2.2
-      have hleS := canonicalRep_le (by simpa [T] using hs) haltS
-      have hleT := canonicalRep_le (by simpa [T] using ht) haltT
+      have hleS := canonicalRep_le_path (by simpa [T] using hs) haltS
+      have hleT := canonicalRep_le_path (by simpa [T] using ht) haltT
       have hcanS : toLexTriple (f s) = canonicalRep A B C s := by simp [f]
       have hcanT : toLexTriple (f t) = canonicalRep A B C t := by simp [f]
       rw [← hcanS] at hleS
@@ -296,8 +309,8 @@ private lemma three_sumset_card_sq_le {G : Type*} [AddCommGroup G] [LinearOrder 
             congrArg (· + (f t).2.1) hac
           _ = (f t).1 + (f t).2.1 + (f t).2.2 := by ac_rfl
           _ = t := hft.2.2.2
-      have hleS := canonicalRep_le (by simpa [T] using hs) haltS
-      have hleT := canonicalRep_le (by simpa [T] using ht) haltT
+      have hleS := canonicalRep_le_path (by simpa [T] using hs) haltS
+      have hleT := canonicalRep_le_path (by simpa [T] using ht) haltT
       have hcanS : toLexTriple (f s) = canonicalRep A B C s := by simp [f]
       have hcanT : toLexTriple (f t) = canonicalRep A B C t := by simp [f]
       rw [← hcanS] at hleS
@@ -315,7 +328,7 @@ private lemma three_sumset_card_sq_le {G : Type*} [AddCommGroup G] [LinearOrder 
       have haeq : (f s).1 = (f t).1 := le_antisymm ha hat
       rw [haeq] at hac
       rw [haeq, add_left_cancel hac]
-  have hproj := card_sq_le_card_projections S
+  have hproj := card_sq_le_card_projections_path S
   calc
     T.card ^ 2 = S.card ^ 2 := by rw [hcard]
     _ ≤ (S.image fun x => (x.1, x.2.1)).card *
@@ -324,15 +337,18 @@ private lemma three_sumset_card_sq_le {G : Type*} [AddCommGroup G] [LinearOrder 
       Nat.mul_le_mul (Nat.mul_le_mul h12 h23) h13
     _ = (A + B).card * (B + C).card * (C + A).card := rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[three_sumset_card_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
+-/
+public abbrev MetaMathlibExt.three_sumset_card_sq_le := @_root_.three_sumset_card_sq_le_path
+
 
 /--
 [gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
 -/
 @[path]
-private lemma gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux (p : ℕ) (hp : Nat.Prime p)
+private lemma gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux_path (p : ℕ) (hp : Nat.Prime p)
   (_hodd : Odd p) (A B C : Finset (ZMod p)) :
   ((A + B + C).card : ℕ) ^ 2 ≤ (A + B).card * (B + C).card * (C + A).card := by
   let ABC := A + B + C
@@ -345,17 +361,20 @@ private lemma gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux (p : ℕ) (hp : Nat.Pr
   let ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin (ZMod p)
   let _ : LinearOrder (ZMod p) := LinearOrder.lift' e e.injective
   let _ : DecidableEq (ZMod p) := oldDecEq
-  exact three_sumset_card_sq_le A B C
+  exact three_sumset_card_sq_le_path A B C
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
+-/
+public abbrev MetaMathlibExt.gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux := @_root_.gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux_path
+
 
 /--
 [gyarmatiMatolcsiRuzsa_three_sumset_zmod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/ThreeSumset.lean)
 -/
 @[path]
-lemma gyarmatiMatolcsiRuzsa_three_sumset_zmod
+private lemma gyarmatiMatolcsiRuzsa_three_sumset_zmod_path
   {p : ℕ}
   {A B C : Finset (ZMod p)}
 -- given
@@ -364,10 +383,8 @@ lemma gyarmatiMatolcsiRuzsa_three_sumset_zmod
 -- imply
   ((A + B + C).card : ℕ) ^ 2 ≤ (A + B).card * (B + C).card * (C + A).card :=
 -- proof
-  gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux p hp hodd A B C
-
-end MetaMathlibExt
+  gyarmatiMatolcsiRuzsa_three_sumset_zmod_aux_path p hp hodd A B C
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

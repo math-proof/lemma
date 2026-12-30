@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.FourierAffinePlane
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.FourierAffinePlane
 open Finset hiding card Fintype (card) FourierFF
 open Fintype (card)
 open scoped BigOperators Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FourierFF
 
 /--
 [norm_dft_cosetIndicator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/FourierAffinePlane.lean)
 -/
 @[path]
-lemma norm_dft_cosetIndicator
+private lemma main
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {d : ℕ}
@@ -79,7 +80,6 @@ lemma norm_dft_cosetIndicator
       exact hdp
     rw [AddChar.sum_eq_zero_iff_ne_zero.mpr hne, norm_zero]
 
-end FourierFF
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

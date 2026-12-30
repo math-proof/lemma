@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.PushforwardExactAffine
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.PushforwardExactAffine
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits PushforwardExactAffine
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PushforwardExactAffine
 
 /--
 [restrictScalars_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PushforwardExactAffine.lean)
 -/
 @[path]
-lemma restrictScalars_exact
+private lemma main
   {R S : Type v}
   [CommRing R]
   [CommRing S]
@@ -20,7 +21,6 @@ lemma restrictScalars_exact
 -- proof
   ⟨inferInstance, inferInstance⟩
 
-end PushforwardExactAffine
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.FastEuclidDiv
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.FastEuclidDiv
 open IntegerLongDivision
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [testBit_toNat_eq_mod_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
 -/
 @[path]
-lemma testBit_toNat_eq_mod_two
+private lemma main
   {n k : ℕ} :
 -- imply
   (n.testBit k).toNat = n / 2 ^ k % 2 := by
@@ -19,24 +22,36 @@ lemma testBit_toNat_eq_mod_two
 
 
 /--
+[testBit_toNat_eq_mod_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
+-/
+public abbrev testBit_toNat_eq_mod_two := @_root_.main
+
+
+/--
 [div_pow_two_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
 -/
 @[path]
-lemma div_pow_two_step
+private lemma div_pow_two_step_path
   {a k : ℕ} :
 -- imply
   a / 2 ^ k = 2 * (a / 2 ^ (k + 1)) + (a.testBit k).toNat := by
 -- proof
-  rw [testBit_toNat_eq_mod_two]
+  rw [main]
   have : a / 2 ^ (k + 1) = a / 2 ^ k / 2 := by rw [pow_succ, Nat.div_div_eq_div_mul]
   rw [this]; omega
+
+
+/--
+[div_pow_two_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
+-/
+public abbrev div_pow_two_step := @_root_.div_pow_two_step_path
 
 
 /--
 [longDivStep_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
 -/
 @[path]
-lemma longDivStep_invariant
+private lemma longDivStep_invariant_path
   {b : ℕ}
   {bit : Bool}
   {q r : ℕ}
@@ -57,10 +72,16 @@ lemma longDivStep_invariant
 
 
 /--
+[longDivStep_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
+-/
+public abbrev longDivStep_invariant := @_root_.longDivStep_invariant_path
+
+
+/--
 [longDivLoop_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
 -/
 @[path]
-lemma longDivLoop_invariant
+private lemma longDivLoop_invariant_path
   {a b m : ℕ}
 -- given
   (hb : 0 < b)
@@ -74,27 +95,33 @@ lemma longDivLoop_invariant
     induction k with
     | zero =>
       simp only [longDivLoop, Nat.sub_zero]
-      obtain ⟨heq, hr⟩ := longDivStep_invariant (b := b) (bit := a.testBit m) (q := 0) (r := 0) hb
+      obtain ⟨heq, hr⟩ := longDivStep_invariant_path (b := b) (bit := a.testBit m) (q := 0) (r := 0) hb
       simp at heq
       refine ⟨?_, hr⟩
-      rw [heq, div_pow_two_step (a := a) (k := m), Nat.div_eq_of_lt ham]; ring
+      rw [heq, div_pow_two_step_path (a := a) (k := m), Nat.div_eq_of_lt ham]; ring
     | succ k ih =>
       simp only [longDivLoop]
       obtain ⟨heq, hr⟩ := ih (by omega : k ≤ m)
-      obtain ⟨heq2, hr2⟩ := longDivStep_invariant hr
+      obtain ⟨heq2, hr2⟩ := longDivStep_invariant_path hr
       refine ⟨?_, hr2⟩
       rw [heq2, heq]
       have hmk : m - (k + 1) = m - k - 1 := by omega
-      rw [hmk, div_pow_two_step (a := a) (k := m - k - 1)]
+      rw [hmk, div_pow_two_step_path (a := a) (k := m - k - 1)]
       have : m - k - 1 + 1 = m - k := by omega
       rw [this]
+
+
+/--
+[longDivLoop_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
+-/
+public abbrev longDivLoop_invariant := @_root_.longDivLoop_invariant_path
 
 
 /--
 [long_division_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/FastEuclidDiv.lean)
 -/
 @[path]
-lemma long_division_correct
+private lemma long_division_correct_path
   {a b m : ℕ}
 -- given
   (hb : 0 < b)
@@ -104,11 +131,10 @@ lemma long_division_correct
   a = res.1 * b + res.2 ∧ res.2 < b := by
 -- proof
   simp only [longDiv]
-  obtain ⟨heq, hr⟩ := longDivLoop_invariant hb ham m le_rfl
+  obtain ⟨heq, hr⟩ := longDivLoop_invariant_path hb ham m le_rfl
   simp only [Nat.sub_self, pow_zero, Nat.div_one] at heq
   exact ⟨heq.symm, hr⟩
 
 
-
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

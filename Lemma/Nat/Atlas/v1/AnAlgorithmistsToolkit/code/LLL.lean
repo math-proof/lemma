@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LLL.Part2
-import Structure.LLL.IsReducedBasis.IsSizeReduced.SatisfiesLovászOriginal
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LLL.Part2
+public import Structure.LLL.IsReducedBasis.IsSizeReduced.SatisfiesLovászOriginal
 open InnerProductSpace Finset LLL
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LLL
 
 /--
 [gramSchmidtVec_norm_sq_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LLL.lean)
 -/
 @[path]
-lemma gramSchmidtVec_norm_sq_half
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   (b : Fin n → E)
@@ -42,15 +43,19 @@ lemma gramSchmidtVec_norm_sq_half
   rw [hexpand] at hlov
   nlinarith [sq_nonneg (‖bstar_i‖)]
 
-end LLL
 
-namespace LLL
+/--
+[gramSchmidtVec_norm_sq_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LLL.lean)
+-/
+public abbrev LLL.gramSchmidtVec_norm_sq_half := @_root_.main
+
+
 
 /--
 [gramSchmidtVec_norm_sq_geometric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LLL.lean)
 -/
 @[path]
-lemma gramSchmidtVec_norm_sq_geometric
+private lemma gramSchmidtVec_norm_sq_geometric_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {n : ℕ}
@@ -66,22 +71,26 @@ lemma gramSchmidtVec_norm_sq_geometric
   | zero => simp
   | succ k ih =>
     have hk : k < n + 1 := by omega
-    have h_half := gramSchmidtVec_norm_sq_half b hred ⟨k, hk⟩ (by omega)
+    have h_half := main b hred ⟨k, hk⟩ (by omega)
     have h_ih := ih hk
     calc ‖gramSchmidtVec b ⟨k + 1, hj⟩‖ ^ 2
       ≥ 1 / 2 * ‖gramSchmidtVec b ⟨k, hk⟩‖ ^ 2 := h_half
       _ ≥ 1 / 2 * ((1 / 2 : ℝ) ^ k * ‖gramSchmidtVec b 0‖ ^ 2) := by gcongr
       _ = (1 / 2 : ℝ) ^ (k + 1) * ‖gramSchmidtVec b 0‖ ^ 2 := by rw [pow_succ]; ring
 
-end LLL
 
-namespace LLL
+/--
+[gramSchmidtVec_norm_sq_geometric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LLL.lean)
+-/
+public abbrev LLL.gramSchmidtVec_norm_sq_geometric := @_root_.gramSchmidtVec_norm_sq_geometric_path
+
+
 
 /--
 [gramSchmidtVec_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LLL.lean)
 -/
 @[path]
-lemma gramSchmidtVec_zero
+private lemma gramSchmidtVec_zero_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {n : ℕ}
@@ -92,7 +101,6 @@ lemma gramSchmidtVec_zero
   unfold gramSchmidtVec
   exact gramSchmidt_bot ℝ b
 
-end LLL
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

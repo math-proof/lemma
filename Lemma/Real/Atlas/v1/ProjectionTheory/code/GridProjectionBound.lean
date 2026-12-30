@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProjectionTheory
 
 /--
 [grid_projection_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/GridProjectionBound.lean)
 -/
 @[path]
-lemma grid_projection_bound
+private lemma main
   {N M : ℕ}
   {a b : ℤ}
 -- given
@@ -58,7 +59,6 @@ lemma grid_projection_bound
     rw [Finset.not_nonempty_iff_eq_empty.mp hS, Finset.card_empty]
     exact Nat.zero_le _
 
-end ProjectionTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

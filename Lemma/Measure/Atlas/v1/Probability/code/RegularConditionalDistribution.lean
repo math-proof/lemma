@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Probability.code.RegularConditionalDistribution
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.Probability.code.RegularConditionalDistribution
 open MeasureTheory ProbabilityTheory MeasureTheory.Measure
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProbabilityTheory
 
 /--
 [condDistrib_isRegularConditionalDistribution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RegularConditionalDistribution.lean)
 -/
 @[path]
-lemma condDistrib_isRegularConditionalDistribution
+private lemma main
   [MeasurableSpace Ω]
   [StandardBorelSpace Ω]
   [Nonempty Ω]
@@ -27,8 +28,7 @@ lemma condDistrib_isRegularConditionalDistribution
   IsRegularConditionalDistribution (condDistrib Y X μ) Y X μ where
     isMarkovKernel := inferInstance
     ae_eq_condExp := fun hs => condDistrib_ae_eq_condExp hX hY hs
-end ProbabilityTheory
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

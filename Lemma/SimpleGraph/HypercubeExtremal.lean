@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.HypercubeExtremal
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.HypercubeExtremal
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [hypercubeGraph_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma hypercubeGraph_adj
+private lemma main
   {n : ℕ}
   {x y : Fin n → Bool} :
 -- imply
@@ -29,48 +30,57 @@ lemma hypercubeGraph_adj
       exact fun heq => hi (congrFun heq i)
     exact ⟨hne, Or.inl h⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[hypercubeGraph_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
+-/
+public abbrev SimpleGraph.hypercubeGraph_adj := @_root_.main
+
 
 /--
 [hypercubeGraph_zero_not_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma hypercubeGraph_zero_not_adj
+private lemma hypercubeGraph_zero_not_adj_path
   {x y : Fin 0 → Bool} :
 -- imply
   ¬ (hypercubeGraph 0).Adj x y := by
 -- proof
-  rw [hypercubeGraph_adj]
+  rw [main]
   rintro ⟨i, _, _⟩
   exact Fin.elim0 i
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[hypercubeGraph_zero_not_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
+-/
+public abbrev SimpleGraph.hypercubeGraph_zero_not_adj := @_root_.hypercubeGraph_zero_not_adj_path
+
 
 /--
 [hypercubeGraph_one_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma hypercubeGraph_one_adj
+private lemma hypercubeGraph_one_adj_path
   :
 -- imply
   (hypercubeGraph 1).Adj (fun _ => true) (fun _ => false) := by
 -- proof
-  rw [hypercubeGraph_adj]
+  rw [main]
   exact ⟨0, by simp, fun j _ => Subsingleton.elim j 0⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[hypercubeGraph_one_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
+-/
+public abbrev SimpleGraph.hypercubeGraph_one_adj := @_root_.hypercubeGraph_one_adj_path
+
 
 /--
 [hypercubeGraph_zero_edgeSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma hypercubeGraph_zero_edgeSet
+private lemma hypercubeGraph_zero_edgeSet_path
   :
 -- imply
   (hypercubeGraph 0).edgeSet = ∅ := by
@@ -78,19 +88,22 @@ lemma hypercubeGraph_zero_edgeSet
   rw [SimpleGraph.edgeSet_eq_empty]
   ext x y
   constructor
-  · exact hypercubeGraph_zero_not_adj x y
+  · exact hypercubeGraph_zero_not_adj_path x y
   · intro h
     simp at h
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[hypercubeGraph_zero_edgeSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
+-/
+public abbrev SimpleGraph.hypercubeGraph_zero_edgeSet := @_root_.hypercubeGraph_zero_edgeSet_path
+
 
 /--
 [hypercubeGraph_subgraph_edgeSet_ncard_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma hypercubeGraph_subgraph_edgeSet_ncard_le
+private lemma hypercubeGraph_subgraph_edgeSet_ncard_le_path
   {n : ℕ}
   {S : Subgraph (hypercubeGraph n)} :
 -- imply
@@ -98,15 +111,18 @@ lemma hypercubeGraph_subgraph_edgeSet_ncard_le
 -- proof
   Set.ncard_le_ncard S.edgeSet_subset (Set.toFinite _)
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[hypercubeGraph_subgraph_edgeSet_ncard_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
+-/
+public abbrev SimpleGraph.hypercubeGraph_subgraph_edgeSet_ncard_le := @_root_.hypercubeGraph_subgraph_edgeSet_ncard_le_path
+
 
 /--
 [le_hypercubeTuranNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma le_hypercubeTuranNumber
+private lemma le_hypercubeTuranNumber_path
   {n : ℕ}
   {H : SimpleGraph W}
   {S : Subgraph (hypercubeGraph n)}
@@ -121,19 +137,22 @@ lemma le_hypercubeTuranNumber
     ((Finset.range ((hypercubeGraph n).edgeSet.ncard + 1)).filter
       (fun m => ∃ S : Subgraph (hypercubeGraph n), H.Free S.coe ∧ S.edgeSet.ncard = m)) := by
     rw [Finset.mem_filter, Finset.mem_range]
-    exact ⟨Nat.lt_succ_of_le (hypercubeGraph_subgraph_edgeSet_ncard_le n S), S, hfree, rfl⟩
+    exact ⟨Nat.lt_succ_of_le (hypercubeGraph_subgraph_edgeSet_ncard_le_path n S), S, hfree, rfl⟩
   have h := Finset.le_sup hmem (f := id)
   simpa using h
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[le_hypercubeTuranNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
+-/
+public abbrev SimpleGraph.le_hypercubeTuranNumber := @_root_.le_hypercubeTuranNumber_path
+
 
 /--
 [hypercubeTuranNumber_le_edgeSet_ncard](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma hypercubeTuranNumber_le_edgeSet_ncard
+private lemma hypercubeTuranNumber_le_edgeSet_ncard_path
   {n : ℕ}
   {H : SimpleGraph W} :
 -- imply
@@ -145,17 +164,20 @@ lemma hypercubeTuranNumber_le_edgeSet_ncard
   intro m hm
   simp only [Finset.mem_filter, Finset.mem_range] at hm
   obtain ⟨_, S, _, rfl⟩ := hm
-  simpa using hypercubeGraph_subgraph_edgeSet_ncard_le n S
+  simpa using hypercubeGraph_subgraph_edgeSet_ncard_le_path n S
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[hypercubeTuranNumber_le_edgeSet_ncard](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
+-/
+public abbrev SimpleGraph.hypercubeTuranNumber_le_edgeSet_ncard := @_root_.hypercubeTuranNumber_le_edgeSet_ncard_path
+
 
 /--
 [exists_attains_hypercubeTuranNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma exists_attains_hypercubeTuranNumber
+private lemma exists_attains_hypercubeTuranNumber_path
   {n : ℕ}
   {H : SimpleGraph W}
 -- given
@@ -171,7 +193,7 @@ lemma exists_attains_hypercubeTuranNumber
       (fun m => ∃ S : Subgraph (hypercubeGraph n),
         H.Free S.coe ∧ S.edgeSet.ncard = m)) := by
     rw [Finset.mem_filter, Finset.mem_range]
-    exact ⟨Nat.lt_succ_of_le (hypercubeGraph_subgraph_edgeSet_ncard_le n S₀), S₀, hfree₀, rfl⟩
+    exact ⟨Nat.lt_succ_of_le (hypercubeGraph_subgraph_edgeSet_ncard_le_path n S₀), S₀, hfree₀, rfl⟩
   have hne' : (((Finset.range ((hypercubeGraph n).edgeSet.ncard + 1)).filter
     (fun m => ∃ S : Subgraph (hypercubeGraph n),
       H.Free S.coe ∧ S.edgeSet.ncard = m)) : Finset ℕ).Nonempty :=
@@ -181,25 +203,26 @@ lemma exists_attains_hypercubeTuranNumber
   obtain ⟨_, S, hfree, rfl⟩ := hm
   exact ⟨S, hfree, hsup.symm⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[exists_attains_hypercubeTuranNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
+-/
+public abbrev SimpleGraph.exists_attains_hypercubeTuranNumber := @_root_.exists_attains_hypercubeTuranNumber_path
+
 
 /--
 [hypercubeTuranNumber_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HypercubeExtremal.lean)
 -/
 @[path]
-lemma hypercubeTuranNumber_zero
+private lemma hypercubeTuranNumber_zero_path
   {H : SimpleGraph W} :
 -- imply
   hypercubeTuranNumber 0 H = 0 := by
 -- proof
-  have h := hypercubeTuranNumber_le_edgeSet_ncard 0 H
-  rw [hypercubeGraph_zero_edgeSet, Set.ncard_empty] at h
+  have h := hypercubeTuranNumber_le_edgeSet_ncard_path 0 H
+  rw [hypercubeGraph_zero_edgeSet_path, Set.ncard_empty] at h
   exact Nat.le_zero.mp h
-
-end SimpleGraph
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

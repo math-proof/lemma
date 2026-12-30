@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.CombinatorialOptimization.code.Matching.MatchingCharacterization
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.CombinatorialOptimization.code.Matching.MatchingCharacterization
 open MatchingPolytope
 open SimpleGraph Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MatchingPolytope
 
 /--
 [indicator_is_matching](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/MatchingCharacterization.lean)
 -/
 @[path]
-lemma indicator_is_matching
+private lemma main
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -52,7 +53,6 @@ lemma indicator_is_matching
             (fun _ _ _ => Nat.zero_le _)
     linarith [hdeg v]
 
-end MatchingPolytope
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

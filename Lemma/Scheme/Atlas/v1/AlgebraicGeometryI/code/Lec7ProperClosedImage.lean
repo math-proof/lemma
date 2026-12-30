@@ -1,12 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [closedSubset_compactSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProperClosedImage.lean)
 -/
 @[path]
-lemma closedSubset_compactSpace
+private lemma main
   [TopologicalSpace X]
   [TopologicalSpace Y]
   [CompactSpace X]
@@ -18,11 +21,17 @@ lemma closedSubset_compactSpace
 -- proof
   isCompact_iff_compactSpace.mp hZ.isCompact
 
+
+/--
+[closedSubset_compactSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProperClosedImage.lean)
+-/
+public abbrev closedSubset_compactSpace := @_root_.main
+
 /--
 [isClosed_image_of_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProperClosedImage.lean)
 -/
 @[path]
-lemma isClosed_image_of_complete
+private lemma isClosed_image_of_complete_path
   [TopologicalSpace X]
   [TopologicalSpace Y]
   [CompactSpace X]
@@ -37,11 +46,17 @@ lemma isClosed_image_of_complete
 -- proof
   hf.isProperMap.isClosedMap Z hZ
 
+
+/--
+[isClosed_image_of_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProperClosedImage.lean)
+-/
+public abbrev isClosed_image_of_complete := @_root_.isClosed_image_of_complete_path
+
 /--
 [isClosed_range_of_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProperClosedImage.lean)
 -/
 @[path]
-lemma isClosed_range_of_complete
+private lemma isClosed_range_of_complete_path
   [TopologicalSpace X]
   [TopologicalSpace Y]
   [CompactSpace X]
@@ -53,13 +68,19 @@ lemma isClosed_range_of_complete
   IsClosed (Set.range f) := by
 -- proof
   rw [← Set.image_univ]
-  exact isClosed_image_of_complete hf isClosed_univ
+  exact isClosed_image_of_complete_path hf isClosed_univ
+
+
+/--
+[isClosed_range_of_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProperClosedImage.lean)
+-/
+public abbrev isClosed_range_of_complete := @_root_.isClosed_range_of_complete_path
 
 /--
 [prod_compactSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProperClosedImage.lean)
 -/
 @[path]
-lemma prod_compactSpace
+private lemma prod_compactSpace_path
   [TopologicalSpace X]
   [TopologicalSpace Y]
   [CompactSpace X]
@@ -71,3 +92,4 @@ lemma prod_compactSpace
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Padic
 
 /--
 [strassmann_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Strassmann.lean)
 -/
 @[path]
-private lemma strassmann_factor (p : ℕ) [Fact p.Prime] (b : ℕ → ℚ_[p])
+private lemma main (p : ℕ) [Fact p.Prime] (b : ℕ → ℚ_[p])
   (hb : Filter.Tendsto b Filter.cofinite (nhds 0))
   (α y : ℚ_[p]) (hα : ‖α‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
   (∑' m, b m * y ^ m - ∑' m, b m * α ^ m
@@ -278,15 +279,19 @@ private lemma strassmann_factor (p : ℕ) [Fact p.Prime] (b : ℕ → ℚ_[p])
     exact Filter.eventually_cofinite.mpr
       (Set.Finite.subset (Finset.finite_toSet _) hsub)
 
-end Padic
 
-namespace Padic
+/--
+[strassmann_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Strassmann.lean)
+-/
+public abbrev Padic.strassmann_factor := @_root_.main
+
+
 
 /--
 [strassmann_gap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Strassmann.lean)
 -/
 @[path]
-private lemma strassmann_gap (p : ℕ) [Fact p.Prime] (b : ℕ → ℚ_[p]) (N : ℕ)
+private lemma strassmann_gap_path (p : ℕ) [Fact p.Prime] (b : ℕ → ℚ_[p]) (N : ℕ)
   (hb : Filter.Tendsto b Filter.cofinite (nhds 0))
   (hlt : ∀ m > N, ‖b m‖ < ‖b N‖) :
   ∃ C, C < ‖b N‖ ∧ ∀ m > N, ‖b m‖ ≤ C := by
@@ -321,15 +326,19 @@ private lemma strassmann_gap (p : ℕ) [Fact p.Prime] (b : ℕ → ℚ_[p]) (N :
         Finset.mem_union.mpr (Or.inl (Finset.mem_image.mpr ⟨m, hmT, rfl⟩))
       exact Finset.le_max' U _ hUmem
 
-end Padic
 
-namespace Padic
+/--
+[strassmann_gap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Strassmann.lean)
+-/
+public abbrev Padic.strassmann_gap := @_root_.strassmann_gap_path
+
+
 
 /--
 [strassmann](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Strassmann.lean)
 -/
 @[path]
-lemma strassmann
+private lemma strassmann_path
   {p : ℕ} [Fact p.Prime]
   {b : ℕ → ℚ_[p]}
 -- given
@@ -347,11 +356,11 @@ lemma strassmann
     induction N with
     | zero =>
       intro c hc hc0 hle hlt
-      obtain ⟨C, hClt, hCbound⟩ := strassmann_gap p c 0 hc hlt
+      obtain ⟨C, hClt, hCbound⟩ := strassmann_gap_path p c 0 hc hlt
       have hC0 : 0 ≤ C := le_trans (norm_nonneg _) (hCbound 1 one_pos)
       have hno : ∀ y : ℚ_[p], ‖y‖ ≤ 1 → ∑' m, c m * y ^ m ≠ 0 := by
         intro y hy
-        obtain ⟨hfac, hcb, -⟩ := strassmann_factor p c hc 0 y
+        obtain ⟨hfac, hcb, -⟩ := main p c hc 0 y
           (by rw [norm_zero]; exact zero_le_one) hy
         have h0sum : (∑' m, c m * (0 : ℚ_[p]) ^ m) = c 0 := by
           have hsupp : ∀ m ∉ ({0} : Finset ℕ), c m * (0 : ℚ_[p]) ^ m = 0 := by
@@ -406,8 +415,8 @@ lemma strassmann
       intro c hc hcSN hle hlt
       by_cases hzero : ∃ y : ℚ_[p], ‖y‖ ≤ 1 ∧ ∑' m, c m * y ^ m = 0
       · obtain ⟨α₀, hα₀, hα₀z⟩ := hzero
-        obtain ⟨-, hcb, hclim⟩ := strassmann_factor p c hc α₀ α₀ hα₀ hα₀
-        obtain ⟨C, hClt, hCbound⟩ := strassmann_gap p c (N + 1) hc hlt
+        obtain ⟨-, hcb, hclim⟩ := main p c hc α₀ α₀ hα₀ hα₀
+        obtain ⟨C, hClt, hCbound⟩ := strassmann_gap_path p c (N + 1) hc hlt
         have hC0 : 0 ≤ C :=
           le_trans (norm_nonneg _) (hCbound (N + 2) (by omega))
         have hc_le : ∀ i, ‖∑' m, c (m + (i + 1)) * α₀ ^ m‖ ≤ ‖c (N + 1)‖ :=
@@ -540,7 +549,7 @@ lemma strassmann
         by_cases heq : y = α₀
         · subst heq
           exact Set.mem_insert_iff.mpr (Or.inl rfl)
-        · have hfac_y := (strassmann_factor p c hc α₀ y hα₀ hyy).1
+        · have hfac_y := (main p c hc α₀ y hα₀ hyy).1
           rw [hyz, hα₀z] at hfac_y
           have hT0 : (∑' i, (∑' m, c (m + (i + 1)) * α₀ ^ m) * y ^ i) = 0 := by
             have hne' : y - α₀ ≠ 0 := sub_ne_zero.mpr heq
@@ -616,8 +625,6 @@ lemma strassmann
     omega
   exact key N b hb hNe (fun m => by rw [hNbN]; exact hglob m) hNmax
 
-end Padic
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

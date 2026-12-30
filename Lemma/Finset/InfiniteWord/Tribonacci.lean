@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.InfiniteWord.Tribonacci.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.InfiniteWord.Tribonacci.Part2
 open InfiniteWord
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace InfiniteWord
 
 /--
 [tribonacciWordApprox_prefix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
 -/
 @[path]
-lemma tribonacciWordApprox_prefix
+private lemma main
   {m n : Nat}
 -- given
   (h : m ≤ n) :
@@ -34,32 +35,38 @@ lemma tribonacciWordApprox_prefix
   rw [← hidx]
   exact hadd (n - m)
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[tribonacciWordApprox_prefix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
+-/
+public abbrev InfiniteWord.tribonacciWordApprox_prefix := @_root_.main
+
 
 /--
 [tribonacciWordApprox_length_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
 -/
 @[path]
-lemma tribonacciWordApprox_length_mono
+private lemma tribonacciWordApprox_length_mono_path
   {m n : Nat}
 -- given
   (h : m ≤ n) :
 -- imply
   (tribonacciWordApprox m).length ≤ (tribonacciWordApprox n).length :=
 -- proof
-  (tribonacciWordApprox_prefix h).length_le
+  (main h).length_le
 
-end InfiniteWord
 
-namespace InfiniteWord
+/--
+[tribonacciWordApprox_length_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
+-/
+public abbrev InfiniteWord.tribonacciWordApprox_length_mono := @_root_.tribonacciWordApprox_length_mono_path
+
 
 /--
 [tribonacciWord_eq_getElem_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
 -/
 @[path]
-lemma tribonacciWord_eq_getElem_of_le
+private lemma tribonacciWord_eq_getElem_of_le_path
   {k n : Nat}
 -- given
   (hkn : k ≤ n)
@@ -68,17 +75,22 @@ lemma tribonacciWord_eq_getElem_of_le
   (tribonacciWordApprox n)[k]'hk = tribonacciWord k := by
 -- proof
   unfold tribonacciWord
-  exact ((tribonacciWordApprox_prefix hkn).getElem (by
+  exact ((main hkn).getElem (by
     have h := tribonacciWordApprox_length_ge k
     omega)).symm
 
-end InfiniteWord
+
+/--
+[tribonacciWord_eq_getElem_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
+-/
+public abbrev InfiniteWord.tribonacciWord_eq_getElem_of_le := @_root_.tribonacciWord_eq_getElem_of_le_path
+
 
 /--
 [tribonacciWordApprox_add_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
 -/
 @[path]
-private lemma tribonacciWordApprox_add_three_eq
+private lemma tribonacciWordApprox_add_three_eq_path
   {n : Nat} :
 -- imply
   tribonacciWordApprox (n + 3) =
@@ -87,11 +99,17 @@ private lemma tribonacciWordApprox_add_three_eq
 -- proof
   apply InfiniteWord.tribonacciWordApprox_add_three n
 
+
+/--
+[tribonacciWordApprox_add_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
+-/
+public abbrev tribonacciWordApprox_add_three_eq := @_root_.tribonacciWordApprox_add_three_eq_path
+
 /--
 [tribonacciWordApprox_length_add_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
 -/
 @[path]
-private lemma tribonacciWordApprox_length_add_three_eq
+private lemma tribonacciWordApprox_length_add_three_eq_path
   {n : Nat} :
 -- imply
   (tribonacciWordApprox (n + 3)).length =
@@ -100,22 +118,34 @@ private lemma tribonacciWordApprox_length_add_three_eq
 -- proof
   apply InfiniteWord.tribonacciWordApprox_length_add_three n
 
+
+/--
+[tribonacciWordApprox_length_add_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
+-/
+public abbrev tribonacciWordApprox_length_add_three_eq := @_root_.tribonacciWordApprox_length_add_three_eq_path
+
 /--
 [tribonacciWordApprox_length_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
 -/
 @[path]
-private lemma tribonacciWordApprox_length_ge_eq
+private lemma tribonacciWordApprox_length_ge_eq_path
   {n : Nat} :
 -- imply
   n + 1 ≤ (tribonacciWordApprox n).length := by
 -- proof
   apply InfiniteWord.tribonacciWordApprox_length_ge n
 
+
+/--
+[tribonacciWordApprox_length_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
+-/
+public abbrev tribonacciWordApprox_length_ge_eq := @_root_.tribonacciWordApprox_length_ge_eq_path
+
 /--
 [tribonacciWordApprox_prefix_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/Tribonacci.lean)
 -/
 @[path]
-private lemma tribonacciWordApprox_prefix_succ_eq
+private lemma tribonacciWordApprox_prefix_succ_eq_path
   :
 -- imply
   ∀ n : Nat,
@@ -129,4 +159,4 @@ private lemma tribonacciWordApprox_prefix_succ_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

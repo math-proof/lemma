@@ -1,12 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [lemma_23_58](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem2358.lean)
 -/
 @[path]
-lemma lemma_23_58
+private lemma main
   {R : Type u}
   [CommRing R]
   {M N P : Type u}
@@ -97,3 +100,4 @@ lemma lemma_23_58
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

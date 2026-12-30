@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.HurwitzTransform
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.HurwitzTransform
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [hurwitzEntry_eq_zero_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
 -/
 @[path]
-lemma hurwitzEntry_eq_zero_of_le
+private lemma main
   [CommRing R]
   {a b : ℕ → R}
   {i j : ℕ}
@@ -21,15 +22,19 @@ lemma hurwitzEntry_eq_zero_of_le
 -- proof
   simp [hurwitzEntry, h]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hurwitzEntry_eq_zero_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
+-/
+public abbrev MetaMathlibExt.hurwitzEntry_eq_zero_of_le := @_root_.main
+
+
 
 /--
 [hurwitzEntry_of_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
 -/
 @[path]
-lemma hurwitzEntry_of_even
+private lemma hurwitzEntry_of_even_path
   [CommRing R]
   {a b : ℕ → R}
   {i j : ℕ}
@@ -41,15 +46,19 @@ lemma hurwitzEntry_of_even
 -- proof
   simp [hurwitzEntry, h, he]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hurwitzEntry_of_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
+-/
+public abbrev MetaMathlibExt.hurwitzEntry_of_even := @_root_.hurwitzEntry_of_even_path
+
+
 
 /--
 [hurwitzEntry_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
 -/
 @[path]
-lemma hurwitzEntry_of_odd
+private lemma hurwitzEntry_of_odd_path
   [CommRing R]
   {a b : ℕ → R}
   {i j : ℕ}
@@ -61,15 +70,19 @@ lemma hurwitzEntry_of_odd
 -- proof
   simp [hurwitzEntry, h, ho]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hurwitzEntry_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
+-/
+public abbrev MetaMathlibExt.hurwitzEntry_of_odd := @_root_.hurwitzEntry_of_odd_path
+
+
 
 /--
 [hurwitz_half_le_of_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
 -/
 @[path]
-lemma hurwitz_half_le_of_even
+private lemma hurwitz_half_le_of_even_path
   [CommRing R]
   {i j : ℕ}
 -- given
@@ -80,15 +93,19 @@ lemma hurwitz_half_le_of_even
 -- proof
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hurwitz_half_le_of_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
+-/
+public abbrev MetaMathlibExt.hurwitz_half_le_of_even := @_root_.hurwitz_half_le_of_even_path
+
+
 
 /--
 [hurwitz_pred_half_le_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
 -/
 @[path]
-lemma hurwitz_pred_half_le_of_odd
+private lemma hurwitz_pred_half_le_of_odd_path
   [CommRing R]
   {i j : ℕ}
 -- given
@@ -99,15 +116,19 @@ lemma hurwitz_pred_half_le_of_odd
 -- proof
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hurwitz_pred_half_le_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
+-/
+public abbrev MetaMathlibExt.hurwitz_pred_half_le_of_odd := @_root_.hurwitz_pred_half_le_of_odd_path
+
+
 
 /--
 [hurwitzTransform_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
 -/
 @[path]
-lemma hurwitzTransform_zero
+private lemma hurwitzTransform_zero_path
   [CommRing R]
   {a b : ℕ → R} :
 -- imply
@@ -117,15 +138,19 @@ lemma hurwitzTransform_zero
   rw [Matrix.det_fin_one]
   simp [Matrix.of_apply, hurwitzEntry]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hurwitzTransform_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
+-/
+public abbrev MetaMathlibExt.hurwitzTransform_zero := @_root_.hurwitzTransform_zero_path
+
+
 
 /--
 [hurwitzTransform_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/HurwitzTransform.lean)
 -/
 @[path]
-lemma hurwitzTransform_one
+private lemma hurwitzTransform_one_path
   [CommRing R]
   {a b : ℕ → R} :
 -- imply
@@ -135,8 +160,6 @@ lemma hurwitzTransform_one
   rw [Matrix.det_fin_two]
   simp [Matrix.of_apply, hurwitzEntry]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

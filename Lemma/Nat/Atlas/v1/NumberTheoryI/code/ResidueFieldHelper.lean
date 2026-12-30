@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.ResidueFieldHelper
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.NumberTheoryI.code.ResidueFieldHelper
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [ker_completionResidueMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldHelper.lean)
 -/
 @[path]
-private lemma ker_completionResidueMap_eq
+private lemma main
   [CommRing A]
   [IsDedekindDomain A]
   [Field K]
@@ -20,11 +23,17 @@ private lemma ker_completionResidueMap_eq
 -- proof
   apply IsDedekindDomain.HeightOneSpectrum.ker_completionResidueMap 𝔭
 
+
+/--
+[ker_completionResidueMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldHelper.lean)
+-/
+public abbrev ker_completionResidueMap_eq := @_root_.main
+
 /--
 [exists_mul_sub_mem_of_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldHelper.lean)
 -/
 @[path]
-private lemma exists_mul_sub_mem_of_not_mem_eq
+private lemma exists_mul_sub_mem_of_not_mem_eq_path
   [CommRing A]
   [IsDedekindDomain A]
   [Field K]
@@ -39,11 +48,17 @@ private lemma exists_mul_sub_mem_of_not_mem_eq
 -- proof
   apply IsDedekindDomain.HeightOneSpectrum.exists_mul_sub_mem_of_not_mem 𝔭 b hb
 
+
+/--
+[exists_mul_sub_mem_of_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldHelper.lean)
+-/
+public abbrev exists_mul_sub_mem_of_not_mem_eq := @_root_.exists_mul_sub_mem_of_not_mem_eq_path
+
 /--
 [surj_completionResidueMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldHelper.lean)
 -/
 @[path]
-private lemma surj_completionResidueMap_eq
+private lemma surj_completionResidueMap_eq_path
   [CommRing A]
   [IsDedekindDomain A]
   [Field K]
@@ -57,3 +72,4 @@ private lemma surj_completionResidueMap_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

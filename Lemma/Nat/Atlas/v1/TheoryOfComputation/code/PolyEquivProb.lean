@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TheoryOfComputation.code.PolyEquivProb
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TheoryOfComputation.code.PolyEquivProb
 open PolyEquivProb
 open Finset MvPolynomial Fintype
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PolyEquivProb
 
 /--
 [equiv_agreement_prob_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma equiv_agreement_prob_eq_one
+private lemma main
   [CommRing F]
   [IsDomain F]
   [Fintype F]
@@ -32,15 +33,18 @@ lemma equiv_agreement_prob_eq_one
   push_cast
   exact div_self (by positivity)
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[equiv_agreement_prob_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.equiv_agreement_prob_eq_one := @_root_.main
+
 
 /--
 [nonequiv_agreement_prob_le_third](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma nonequiv_agreement_prob_le_third
+private lemma nonequiv_agreement_prob_le_third_path
   [CommRing F]
   [IsDomain F]
   [Fintype F]
@@ -92,15 +96,18 @@ lemma nonequiv_agreement_prob_le_third
       calc (m : NNRat) * 3 = ((3 * m : ℕ) : NNRat) := by push_cast; ring
         _ ≤ (Fintype.card F : NNRat) := Nat.cast_le.mpr hF
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[nonequiv_agreement_prob_le_third](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.nonequiv_agreement_prob_le_third := @_root_.nonequiv_agreement_prob_le_third_path
+
 
 /--
 [indicator_eval_eq_ite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma indicator_eval_eq_ite
+private lemma indicator_eval_eq_ite_path
   {m : ℕ}
   [CommRing F]
   {S : Finset (Fin m)}
@@ -131,15 +138,18 @@ lemma indicator_eval_eq_ite
       exact mul_eq_zero_of_right _ (Finset.prod_eq_zero
         (Finset.mem_sdiff.mpr ⟨Finset.mem_univ i, hi_nS⟩) (by simp [hvi]))
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[indicator_eval_eq_ite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.indicator_eval_eq_ite := @_root_.indicator_eval_eq_ite_path
+
 
 /--
 [boolVec_boolSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma boolVec_boolSupport
+private lemma boolVec_boolSupport_path
   {m : ℕ}
   {v : Fin m → Bool} :
 -- imply
@@ -149,15 +159,18 @@ lemma boolVec_boolSupport
   simp only [boolSupport, Finset.mem_filter, Finset.mem_univ, true_and]
   cases v i <;> simp
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[boolVec_boolSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.boolVec_boolSupport := @_root_.boolVec_boolSupport_path
+
 
 /--
 [eval_multilinearExtension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma eval_multilinearExtension
+private lemma eval_multilinearExtension_path
   {m : ℕ}
   [CommRing F]
   {f : (Fin m → Bool) → F}
@@ -171,20 +184,23 @@ lemma eval_multilinearExtension
   conv_lhs =>
     arg 2; ext S
     rw [mul_assoc]
-  simp_rw [indicator_eval_eq_ite]
+  simp_rw [indicator_eval_eq_ite_path]
   simp only [mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_eq']
-  simp [boolVec_boolSupport]
+  simp [boolVec_boolSupport_path]
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[eval_multilinearExtension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.eval_multilinearExtension := @_root_.eval_multilinearExtension_path
+
 
 /--
 [degreeOf_indicator_term_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma degreeOf_indicator_term_le
+private lemma degreeOf_indicator_term_le_path
   {m : ℕ}
   [CommRing F]
   [IsDomain F]
@@ -229,15 +245,18 @@ lemma degreeOf_indicator_term_le
     _ ≤ 1 := by
       by_cases hn : n ∈ S <;> simp_all [Finset.mem_sdiff]
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[degreeOf_indicator_term_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.degreeOf_indicator_term_le := @_root_.degreeOf_indicator_term_le_path
+
 
 /--
 [multilinearExtension_degreeOf_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma multilinearExtension_degreeOf_le
+private lemma multilinearExtension_degreeOf_le_path
   {m : ℕ}
   [CommRing F]
   [IsDomain F]
@@ -253,17 +272,20 @@ lemma multilinearExtension_degreeOf_le
       (∏ i ∈ S, (X i : MvPolynomial (Fin m) F)) *
       (∏ i ∈ Finset.univ \ S, ((1 : MvPolynomial (Fin m) F) - X i)))) :=
       degreeOf_sum_le _ _ _
-    _ ≤ 1 := Finset.sup_le (fun S _ => degreeOf_indicator_term_le S n _)
+    _ ≤ 1 := Finset.sup_le (fun S _ => degreeOf_indicator_term_le_path S n _)
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[multilinearExtension_degreeOf_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.multilinearExtension_degreeOf_le := @_root_.multilinearExtension_degreeOf_le_path
+
 
 /--
 [arithmetize_eq_of_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma arithmetize_eq_of_equiv
+private lemma arithmetize_eq_of_equiv_path
   {m : ℕ}
   [CommRing F]
   {bp₁ bp₂ : BranchingPrograms.BranchingProgram m}
@@ -277,15 +299,18 @@ lemma arithmetize_eq_of_equiv
   funext v
   rw [h v]
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[arithmetize_eq_of_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.arithmetize_eq_of_equiv := @_root_.arithmetize_eq_of_equiv_path
+
 
 /--
 [equiv_of_arithmetize_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma equiv_of_arithmetize_eq
+private lemma equiv_of_arithmetize_eq_path
   {m : ℕ}
   [CommRing F]
   [IsDomain F]
@@ -296,8 +321,8 @@ lemma equiv_of_arithmetize_eq
   BranchingPrograms.BPEquiv bp₁ bp₂ := by
 -- proof
   intro v
-  have h1 := eval_multilinearExtension (F := F) (fun w => if bp₁.eval w then (1 : F) else 0) v
-  have h2 := eval_multilinearExtension (F := F) (fun w => if bp₂.eval w then (1 : F) else 0) v
+  have h1 := eval_multilinearExtension_path (F := F) (fun w => if bp₁.eval w then (1 : F) else 0) v
+  have h2 := eval_multilinearExtension_path (F := F) (fun w => if bp₂.eval w then (1 : F) else 0) v
   have heq : MvPolynomial.eval (boolToField v) (arithmetize (F := F) bp₁) =
     MvPolynomial.eval (boolToField v) (arithmetize (F := F) bp₂) := by
     rw [h]
@@ -314,15 +339,18 @@ lemma equiv_of_arithmetize_eq
       cases bp₂.eval v <;> simp_all
     simp [this] at heq
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[equiv_of_arithmetize_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.equiv_of_arithmetize_eq := @_root_.equiv_of_arithmetize_eq_path
+
 
 /--
 [arithmetize_ne_of_not_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma arithmetize_ne_of_not_equiv
+private lemma arithmetize_ne_of_not_equiv_path
   {m : ℕ}
   [CommRing F]
   [IsDomain F]
@@ -332,17 +360,20 @@ lemma arithmetize_ne_of_not_equiv
 -- imply
   arithmetize (F := F) bp₁ ≠ arithmetize bp₂ :=
 -- proof
-  fun heq => h (equiv_of_arithmetize_eq bp₁ bp₂ heq)
+  fun heq => h (equiv_of_arithmetize_eq_path bp₁ bp₂ heq)
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[arithmetize_ne_of_not_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.arithmetize_ne_of_not_equiv := @_root_.arithmetize_ne_of_not_equiv_path
+
 
 /--
 [arithmetize_degreeOf_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma arithmetize_degreeOf_le
+private lemma arithmetize_degreeOf_le_path
   {m : ℕ}
   [CommRing F]
   [IsDomain F]
@@ -351,17 +382,20 @@ lemma arithmetize_degreeOf_le
 -- imply
   (arithmetize (F := F) bp).degreeOf n ≤ 1 :=
 -- proof
-  multilinearExtension_degreeOf_le _ n
+  multilinearExtension_degreeOf_le_path _ n
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[arithmetize_degreeOf_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.arithmetize_degreeOf_le := @_root_.arithmetize_degreeOf_le_path
+
 
 /--
 [arithmetize_diff_degreeOf_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma arithmetize_diff_degreeOf_le
+private lemma arithmetize_diff_degreeOf_le_path
   {m : ℕ}
   [CommRing F]
   [IsDomain F]
@@ -373,18 +407,21 @@ lemma arithmetize_diff_degreeOf_le
   calc (arithmetize (F := F) bp₁ - arithmetize bp₂).degreeOf n
     ≤ max ((arithmetize (F := F) bp₁).degreeOf n) ((arithmetize (F := F) bp₂).degreeOf n) :=
       MvPolynomial.degreeOf_sub_le _ _ _
-    _ ≤ max 1 1 := max_le_max (arithmetize_degreeOf_le bp₁ n) (arithmetize_degreeOf_le bp₂ n)
+    _ ≤ max 1 1 := max_le_max (arithmetize_degreeOf_le_path bp₁ n) (arithmetize_degreeOf_le_path bp₂ n)
     _ = 1 := by simp
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[arithmetize_diff_degreeOf_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.arithmetize_diff_degreeOf_le := @_root_.arithmetize_diff_degreeOf_le_path
+
 
 /--
 [equiv_robp_agreement_prob_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma equiv_robp_agreement_prob_eq_one
+private lemma equiv_robp_agreement_prob_eq_one_path
   [CommRing F]
   [IsDomain F]
   [Fintype F]
@@ -396,17 +433,20 @@ lemma equiv_robp_agreement_prob_eq_one
 -- imply
   agreementProb (arithmetize (F := F) bp₁) (arithmetize bp₂) = 1 :=
 -- proof
-  equiv_agreement_prob_eq_one _ _ (arithmetize_eq_of_equiv bp₁ bp₂ hequiv)
+  main _ _ (arithmetize_eq_of_equiv_path bp₁ bp₂ hequiv)
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[equiv_robp_agreement_prob_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.equiv_robp_agreement_prob_eq_one := @_root_.equiv_robp_agreement_prob_eq_one_path
+
 
 /--
 [nonequiv_robp_agreement_prob_le_third](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma nonequiv_robp_agreement_prob_le_third
+private lemma nonequiv_robp_agreement_prob_le_third_path
   [CommRing F]
   [IsDomain F]
   [Fintype F]
@@ -419,20 +459,23 @@ lemma nonequiv_robp_agreement_prob_le_third
 -- imply
   agreementProb (arithmetize (F := F) bp₁) (arithmetize bp₂) ≤ 1 / 3 :=
 -- proof
-  nonequiv_agreement_prob_le_third _ _
-    (arithmetize_ne_of_not_equiv bp₁ bp₂ hne)
-    (arithmetize_diff_degreeOf_le bp₁ bp₂)
+  nonequiv_agreement_prob_le_third_path _ _
+    (arithmetize_ne_of_not_equiv_path bp₁ bp₂ hne)
+    (arithmetize_diff_degreeOf_le_path bp₁ bp₂)
     hF
 
-end PolyEquivProb
 
-namespace PolyEquivProb
+/--
+[nonequiv_robp_agreement_prob_le_third](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
+-/
+public abbrev PolyEquivProb.nonequiv_robp_agreement_prob_le_third := @_root_.nonequiv_robp_agreement_prob_le_third_path
+
 
 /--
 [robp_agreement_claim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/PolyEquivProb.lean)
 -/
 @[path]
-lemma robp_agreement_claim
+private lemma robp_agreement_claim_path
   [CommRing F]
   [IsDomain F]
   [Fintype F]
@@ -444,10 +487,9 @@ lemma robp_agreement_claim
 -- imply
   (BranchingPrograms.BPEquiv bp₁ bp₂ → agreementProb (arithmetize (F := F) bp₁) (arithmetize bp₂) = 1) ∧ (¬BranchingPrograms.BPEquiv bp₁ bp₂ → agreementProb (arithmetize (F := F) bp₁) (arithmetize bp₂) ≤ 1 / 3) :=
 -- proof
-  ⟨fun hequiv => equiv_robp_agreement_prob_eq_one bp₁ bp₂ hequiv,
-    fun hne => nonequiv_robp_agreement_prob_le_third bp₁ bp₂ hne hF⟩
-
-end PolyEquivProb
+  ⟨fun hequiv => equiv_robp_agreement_prob_eq_one_path bp₁ bp₂ hequiv,
+    fun hne => nonequiv_robp_agreement_prob_le_third_path bp₁ bp₂ hne hF⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,32 +1,37 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.MedianGenocchiNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.MedianGenocchiNumber
 open scoped BigOperators
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [medianGenocchiOdd_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MedianGenocchiNumber.lean)
 -/
 @[path]
-lemma medianGenocchiOdd_zero
+private lemma main
   :
 -- imply
   medianGenocchiOdd 0 = 1 := by
 -- proof
   simp [medianGenocchiOdd]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[medianGenocchiOdd_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MedianGenocchiNumber.lean)
+-/
+public abbrev MetaMathlibExt.medianGenocchiOdd_zero := @_root_.main
+
+
 
 /--
 [medianGenocchiOdd_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MedianGenocchiNumber.lean)
 -/
 @[path]
-lemma medianGenocchiOdd_one
+private lemma medianGenocchiOdd_one_path
   :
 -- imply
   medianGenocchiOdd 1 = -1 := by
@@ -36,8 +41,6 @@ lemma medianGenocchiOdd_one
     norm_num
   simp [medianGenocchiOdd, h]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

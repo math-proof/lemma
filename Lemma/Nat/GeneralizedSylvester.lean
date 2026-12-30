@@ -1,31 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.GeneralizedSylvester
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.GeneralizedSylvester
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [generalizedSylvester_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedSylvester.lean)
 -/
 @[path]
-lemma generalizedSylvester_zero
+private lemma main
   {n : ℕ} :
 -- imply
   generalizedSylvester n 0 = n + 1 :=
 -- proof
   rfl
 
-end Nat
 
-namespace Nat
+/--
+[generalizedSylvester_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedSylvester.lean)
+-/
+public abbrev Nat.generalizedSylvester_zero := @_root_.main
+
 
 /--
 [generalizedSylvester_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedSylvester.lean)
 -/
 @[path]
-lemma generalizedSylvester_succ
+private lemma generalizedSylvester_succ_path
   {n k : ℕ} :
 -- imply
   generalizedSylvester n (k + 1) =
@@ -33,15 +37,18 @@ lemma generalizedSylvester_succ
 -- proof
   rfl
 
-end Nat
 
-namespace Nat
+/--
+[generalizedSylvester_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedSylvester.lean)
+-/
+public abbrev Nat.generalizedSylvester_succ := @_root_.generalizedSylvester_succ_path
+
 
 /--
 [generalizedSylvester_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedSylvester.lean)
 -/
 @[path]
-lemma generalizedSylvester_pos
+private lemma generalizedSylvester_pos_path
   {n k : ℕ} :
 -- imply
   0 < generalizedSylvester n k := by
@@ -56,8 +63,6 @@ lemma generalizedSylvester_pos
       exact Nat.le_mul_self _
     omega
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.HenselDefs
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.HenselDefs
 open Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [formalDerivative_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselDefs.lean)
 -/
 @[path]
-lemma formalDerivative_linear
+private lemma main
   [CommRing R]
   {a b : R}
   {f g : R[X]} :
@@ -19,11 +22,17 @@ lemma formalDerivative_linear
 section TaylorExpansion
 variable {R : Type*} [CommRing R]
 
+
+/--
+[formalDerivative_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselDefs.lean)
+-/
+public abbrev formalDerivative_linear := @_root_.main
+
 /--
 [taylor_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselDefs.lean)
 -/
 @[path]
-lemma taylor_expansion
+private lemma taylor_expansion_path
   [CommRing R]
   {f : R[X]}
   {a : R} :
@@ -56,3 +65,4 @@ variable {R : Type*} [CommRing R]
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Combinatorics.EndpointMapMultigraph
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Combinatorics.EndpointMapMultigraph
 open EndpointMapMultigraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace EndpointMapMultigraph
 
 /--
 [incident_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma incident_swap
+private lemma main
   {end₁ end₂ : E → V}
   {v : V}
   {F : Finset E} :
@@ -21,15 +22,18 @@ lemma incident_swap
   ext e
   simp [or_comm]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[incident_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.incident_swap := @_root_.main
+
 
 /--
 [degreeWithin_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma degreeWithin_swap
+private lemma degreeWithin_swap_path
   {end₁ end₂ : E → V}
   {F : Finset E}
   {v : V} :
@@ -43,15 +47,18 @@ lemma degreeWithin_swap
   classical
   simp [support]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[degreeWithin_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.degreeWithin_swap := @_root_.degreeWithin_swap_path
+
 
 /--
 [support_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma support_swap
+private lemma support_swap_path
   {end₁ end₂ : E → V}
   {F : Finset E} :
 -- imply
@@ -60,15 +67,18 @@ lemma support_swap
   ext v
   simp [or_comm]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[support_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.support_swap := @_root_.support_swap_path
+
 
 /--
 [adjacentUsing_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma adjacentUsing_symm
+private lemma adjacentUsing_symm_path
   {end₁ end₂ : E → V}
   {F : Finset E}
   {u v : V} :
@@ -78,15 +88,18 @@ lemma adjacentUsing_symm
   classical
   simp [AdjacentUsing, and_comm, or_comm]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[adjacentUsing_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.adjacentUsing_symm := @_root_.adjacentUsing_symm_path
+
 
 /--
 [adjacentUsing_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma adjacentUsing_swap
+private lemma adjacentUsing_swap_path
   {end₁ end₂ : E → V}
   {F : Finset E}
   {u v : V} :
@@ -96,15 +109,18 @@ lemma adjacentUsing_swap
   classical
   simp [AdjacentUsing, and_comm, or_comm]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[adjacentUsing_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.adjacentUsing_swap := @_root_.adjacentUsing_swap_path
+
 
 /--
 [isConnectedOnSupport_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma isConnectedOnSupport_swap
+private lemma isConnectedOnSupport_swap_path
   {end₁ end₂ : E → V}
   {F : Finset E} :
 -- imply
@@ -112,34 +128,40 @@ lemma isConnectedOnSupport_swap
 -- proof
   have hadj : AdjacentUsing end₂ end₁ F = AdjacentUsing end₁ end₂ F := by
     funext u v
-    exact propext (adjacentUsing_swap end₁ end₂ F u v)
-  rw [IsConnectedOnSupport, IsConnectedOnSupport, support_swap, hadj]
+    exact propext (adjacentUsing_swap_path end₁ end₂ F u v)
+  rw [IsConnectedOnSupport, IsConnectedOnSupport, support_swap_path, hadj]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[isConnectedOnSupport_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.isConnectedOnSupport_swap := @_root_.isConnectedOnSupport_swap_path
+
 
 /--
 [isCircuit_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma isCircuit_swap
+private lemma isCircuit_swap_path
   {end₁ end₂ : E → V}
   {F : Finset E} :
 -- imply
   IsCircuit end₂ end₁ F ↔ IsCircuit end₁ end₂ F := by
 -- proof
-  simp only [IsCircuit, support_swap, degreeWithin_swap, isConnectedOnSupport_swap]
+  simp only [IsCircuit, support_swap_path, degreeWithin_swap_path, isConnectedOnSupport_swap_path]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[isCircuit_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.isCircuit_swap := @_root_.isCircuit_swap_path
+
 
 /--
 [degreeWithin_eq_card_incident_of_loopless](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma degreeWithin_eq_card_incident_of_loopless
+private lemma degreeWithin_eq_card_incident_of_loopless_path
   {end₁ end₂ : E → V}
   {F : Finset E}
   {v : V}
@@ -169,15 +191,18 @@ lemma degreeWithin_eq_card_incident_of_loopless
   classical
   simp [cut]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[degreeWithin_eq_card_incident_of_loopless](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.degreeWithin_eq_card_incident_of_loopless := @_root_.degreeWithin_eq_card_incident_of_loopless_path
+
 
 /--
 [cut_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma cut_swap
+private lemma cut_swap_path
   [Fintype E]
   {end₁ end₂ : E → V}
   {X : Finset V} :
@@ -188,15 +213,18 @@ lemma cut_swap
   simp only [mem_cut]
   exact ne_comm
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[cut_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.cut_swap := @_root_.cut_swap_path
+
 
 /--
 [degreeWithin_singleton_loop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma degreeWithin_singleton_loop
+private lemma degreeWithin_singleton_loop_path
   {end₁ end₂ : E → V}
   {e : E}
 -- given
@@ -208,15 +236,18 @@ lemma degreeWithin_singleton_loop
   rw [degreeWithin, Finset.filter_singleton, Finset.filter_singleton]
   simp [h.symm]
 
-end EndpointMapMultigraph
 
-namespace EndpointMapMultigraph
+/--
+[degreeWithin_singleton_loop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.degreeWithin_singleton_loop := @_root_.degreeWithin_singleton_loop_path
+
 
 /--
 [loop_not_mem_cut](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-lemma loop_not_mem_cut
+private lemma loop_not_mem_cut_path
   [Fintype E]
   {end₁ end₂ : E → V}
   {X : Finset V}
@@ -235,13 +266,18 @@ lemma loop_not_mem_cut
   ¬IsCircuit end₁ end₂ (∅ : Finset E) := by
   simp [IsCircuit]
 
-end EndpointMapMultigraph
+
+/--
+[loop_not_mem_cut](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev EndpointMapMultigraph.loop_not_mem_cut := @_root_.loop_not_mem_cut_path
+
 
 /--
 [mem_incident](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-private lemma mem_incident_eq
+private lemma mem_incident_eq_path
   {end₁ end₂ : E → V}
   {v : V}
   {F : Finset E}
@@ -251,11 +287,17 @@ private lemma mem_incident_eq
 -- proof
   apply EndpointMapMultigraph.mem_incident end₁ end₂ v F e
 
+
+/--
+[mem_incident](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev mem_incident_eq := @_root_.mem_incident_eq_path
+
 /--
 [mem_support](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-private lemma mem_support_eq
+private lemma mem_support_eq_path
   {end₁ end₂ : E → V}
   {F : Finset E}
   {v : V} :
@@ -264,11 +306,17 @@ private lemma mem_support_eq
 -- proof
   apply EndpointMapMultigraph.mem_support end₁ end₂ F v
 
+
+/--
+[mem_support](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev mem_support_eq := @_root_.mem_support_eq_path
+
 /--
 [mem_cut](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-private lemma mem_cut_eq
+private lemma mem_cut_eq_path
   [Fintype E]
   {end₁ end₂ : E → V}
   {X : Finset V}
@@ -278,22 +326,34 @@ private lemma mem_cut_eq
 -- proof
   apply EndpointMapMultigraph.mem_cut end₁ end₂ X e
 
+
+/--
+[mem_cut](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev mem_cut_eq := @_root_.mem_cut_eq_path
+
 /--
 [isConnectedOnSupport_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-private lemma isConnectedOnSupport_empty_eq
+private lemma isConnectedOnSupport_empty_eq_path
   {end₁ end₂ : E → V} :
 -- imply
   IsConnectedOnSupport end₁ end₂ (∅ : Finset E) := by
 -- proof
   apply EndpointMapMultigraph.isConnectedOnSupport_empty end₁ end₂
 
+
+/--
+[isConnectedOnSupport_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
+-/
+public abbrev isConnectedOnSupport_empty_eq := @_root_.isConnectedOnSupport_empty_eq_path
+
 /--
 [not_isCircuit_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/EndpointMapMultigraph.lean)
 -/
 @[path]
-private lemma not_isCircuit_empty_eq
+private lemma not_isCircuit_empty_eq_path
   {end₁ end₂ : E → V} :
 -- imply
   ¬IsCircuit end₁ end₂ (∅ : Finset E) := by
@@ -302,4 +362,4 @@ private lemma not_isCircuit_empty_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

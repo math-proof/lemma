@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.Complex.Hurwitz.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.Complex.Hurwitz.Part2
 open Filter Metric Set
 open scoped Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [TendstoLocallyUniformlyOn.eqOn_zero_or_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Hurwitz.lean)
 -/
 @[path]
-private lemma eqOn_zero_or_ne_zero_eq
+private lemma main
 -- given
   {α : Type*} {F : α → ℂ → ℂ} {f : ℂ → ℂ} {φ : Filter α} {U : Set ℂ}
   [φ.NeBot]
@@ -22,11 +25,17 @@ private lemma eqOn_zero_or_ne_zero_eq
 -- proof
   hf.eqOn_zero_or_ne_zero hF hU hUc hF_ne
 
+
+/--
+[TendstoLocallyUniformlyOn.eqOn_zero_or_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Hurwitz.lean)
+-/
+public abbrev eqOn_zero_or_ne_zero_eq := @_root_.main
+
 /--
 [TendstoLocallyUniformlyOn.ne_zero_of_exists_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Hurwitz.lean)
 -/
 @[path]
-private lemma ne_zero_of_exists_ne_zero_eq
+private lemma ne_zero_of_exists_ne_zero_eq_path
 -- given
   {α : Type*} {F : α → ℂ → ℂ} {f : ℂ → ℂ} {φ : Filter α} {U : Set ℂ}
   [φ.NeBot]
@@ -42,4 +51,4 @@ private lemma ne_zero_of_exists_ne_zero_eq
 
 
 -- created on 2026-10-09
--- updated on 2026-10-26
+-- updated on 2026-12-30

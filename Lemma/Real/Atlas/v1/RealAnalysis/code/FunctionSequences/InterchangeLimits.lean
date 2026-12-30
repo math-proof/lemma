@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Filter Topology Set MeasureTheory intervalIntegral
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [uniform_limit_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/FunctionSequences/InterchangeLimits.lean)
 -/
 @[path]
-lemma uniform_limit_derivative
+private lemma main
   {f : ℕ → ℝ → ℝ}
   {g : ℝ → ℝ}
   {f' : ℕ → ℝ → ℝ}
@@ -94,3 +97,4 @@ lemma uniform_limit_derivative
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

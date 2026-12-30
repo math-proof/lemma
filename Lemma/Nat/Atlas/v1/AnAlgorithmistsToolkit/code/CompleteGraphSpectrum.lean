@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.CompleteGraphSpectrum
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.CompleteGraphSpectrum
 open CompleteGraphSpectrum
 open Matrix SimpleGraph Finset BigOperators Module
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CompleteGraphSpectrum
 
 /--
 [lapMatrix_completeGraph_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
 -/
 @[path]
-lemma lapMatrix_completeGraph_apply
+private lemma main
   {n : ℕ}
   {i j : Fin n} :
 -- imply
@@ -30,22 +31,25 @@ lemma lapMatrix_completeGraph_apply
     have hadj : (completeGraph (Fin n)).Adj i j := h
     simp [adjMatrix_apply, hadj]
 
-end CompleteGraphSpectrum
 
-namespace CompleteGraphSpectrum
+/--
+[lapMatrix_completeGraph_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
+-/
+public abbrev CompleteGraphSpectrum.lapMatrix_completeGraph_apply := @_root_.main
+
 
 /--
 [lapMatrix_completeGraph_mulVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
 -/
 @[path]
-lemma lapMatrix_completeGraph_mulVec
+private lemma lapMatrix_completeGraph_mulVec_path
   {n : ℕ}
   {v : Fin n → ℝ} :
 -- imply
   ((completeGraph (Fin n)).lapMatrix ℝ).mulVec v = fun i => (n : ℝ) * v i - ∑ j, v j := by
 -- proof
   ext i
-  simp only [mulVec, dotProduct, lapMatrix_completeGraph_apply]
+  simp only [mulVec, dotProduct, main]
   conv_lhs =>
     arg 2; ext j
     rw [show (if i = j then (n : ℝ) - 1 else -1) * v j =
@@ -54,15 +58,18 @@ lemma lapMatrix_completeGraph_mulVec
   congr 1
   simp [Finset.sum_ite_eq, Finset.mem_univ]
 
-end CompleteGraphSpectrum
 
-namespace CompleteGraphSpectrum
+/--
+[lapMatrix_completeGraph_mulVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
+-/
+public abbrev CompleteGraphSpectrum.lapMatrix_completeGraph_mulVec := @_root_.lapMatrix_completeGraph_mulVec_path
+
 
 /--
 [eigenspace_n_eq_ker_sumFunctional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
 -/
 @[path]
-lemma eigenspace_n_eq_ker_sumFunctional
+private lemma eigenspace_n_eq_ker_sumFunctional_path
   {n : ℕ} :
 -- imply
   (completeGraphLapEnd n).eigenspace (n : ℝ) = LinearMap.ker (sumFunctional n) := by
@@ -75,25 +82,28 @@ lemma eigenspace_n_eq_ker_sumFunctional
     · subst hn; simp [sumFunctional]
     · have ⟨i⟩ : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
       have := congr_fun h i
-      simp only [completeGraphLapEnd, Matrix.toLin'_apply, lapMatrix_completeGraph_mulVec,
+      simp only [completeGraphLapEnd, Matrix.toLin'_apply, lapMatrix_completeGraph_mulVec_path,
         Pi.smul_apply, smul_eq_mul] at this
       simp only [sumFunctional, LinearMap.coe_mk, AddHom.coe_mk]
       linarith
   · intro hv
     simp only [sumFunctional, LinearMap.coe_mk, AddHom.coe_mk] at hv
     ext i
-    simp only [completeGraphLapEnd, Matrix.toLin'_apply, lapMatrix_completeGraph_mulVec,
+    simp only [completeGraphLapEnd, Matrix.toLin'_apply, lapMatrix_completeGraph_mulVec_path,
       Pi.smul_apply, smul_eq_mul, hv, sub_zero]
 
-end CompleteGraphSpectrum
 
-namespace CompleteGraphSpectrum
+/--
+[eigenspace_n_eq_ker_sumFunctional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
+-/
+public abbrev CompleteGraphSpectrum.eigenspace_n_eq_ker_sumFunctional := @_root_.eigenspace_n_eq_ker_sumFunctional_path
+
 
 /--
 [eigenspace_zero_eq_span_ones](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
 -/
 @[path]
-lemma eigenspace_zero_eq_span_ones
+private lemma eigenspace_zero_eq_span_ones_path
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
@@ -108,7 +118,7 @@ lemma eigenspace_zero_eq_span_ones
     have key : ∀ i : Fin n, (n : ℝ) * v i = ∑ j, v j := by
       intro i
       have := congr_fun h i
-      simp only [completeGraphLapEnd, Matrix.toLin'_apply, lapMatrix_completeGraph_mulVec,
+      simp only [completeGraphLapEnd, Matrix.toLin'_apply, lapMatrix_completeGraph_mulVec_path,
         Pi.zero_apply] at this
       linarith
     refine ⟨v ⟨0, by omega⟩, ?_⟩
@@ -121,20 +131,23 @@ lemma eigenspace_zero_eq_span_ones
   · intro ⟨c, hc⟩
     rw [← hc]
     ext i
-    simp only [completeGraphLapEnd, Matrix.toLin'_apply, lapMatrix_completeGraph_mulVec,
+    simp only [completeGraphLapEnd, Matrix.toLin'_apply, lapMatrix_completeGraph_mulVec_path,
       Pi.zero_apply, Pi.smul_apply, smul_eq_mul, mul_one, Finset.sum_const,
       Finset.card_fin]
     ring
 
-end CompleteGraphSpectrum
 
-namespace CompleteGraphSpectrum
+/--
+[eigenspace_zero_eq_span_ones](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
+-/
+public abbrev CompleteGraphSpectrum.eigenspace_zero_eq_span_ones := @_root_.eigenspace_zero_eq_span_ones_path
+
 
 /--
 [sumFunctional_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
 -/
 @[path]
-lemma sumFunctional_surjective
+private lemma sumFunctional_surjective_path
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
@@ -145,69 +158,77 @@ lemma sumFunctional_surjective
   exact ⟨fun i => if i = ⟨0, by omega⟩ then r else 0,
     by simp [sumFunctional, Finset.sum_ite_eq', Finset.mem_univ]⟩
 
-end CompleteGraphSpectrum
 
-namespace CompleteGraphSpectrum
+/--
+[sumFunctional_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
+-/
+public abbrev CompleteGraphSpectrum.sumFunctional_surjective := @_root_.sumFunctional_surjective_path
+
 
 /--
 [finrank_eigenspace_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
 -/
 @[path]
-lemma finrank_eigenspace_n
+private lemma finrank_eigenspace_n_path
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
 -- imply
   finrank ℝ ((completeGraphLapEnd n).eigenspace (n : ℝ)) = n - 1 := by
 -- proof
-  rw [eigenspace_n_eq_ker_sumFunctional]
+  rw [eigenspace_n_eq_ker_sumFunctional_path]
   have hrn := LinearMap.finrank_range_add_finrank_ker (sumFunctional n)
   rw [Module.finrank_fin_fun] at hrn
   have hrange : LinearMap.range (sumFunctional n) = ⊤ :=
-    LinearMap.range_eq_top.mpr (sumFunctional_surjective n hn)
+    LinearMap.range_eq_top.mpr (sumFunctional_surjective_path n hn)
   rw [hrange, finrank_top, finrank_self] at hrn
   omega
 
-end CompleteGraphSpectrum
 
-namespace CompleteGraphSpectrum
+/--
+[finrank_eigenspace_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
+-/
+public abbrev CompleteGraphSpectrum.finrank_eigenspace_n := @_root_.finrank_eigenspace_n_path
+
 
 /--
 [finrank_eigenspace_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
 -/
 @[path]
-lemma finrank_eigenspace_zero
+private lemma finrank_eigenspace_zero_path
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
 -- imply
   finrank ℝ ((completeGraphLapEnd n).eigenspace 0) = 1 := by
 -- proof
-  rw [eigenspace_zero_eq_span_ones n hn]
+  rw [eigenspace_zero_eq_span_ones_path n hn]
   exact finrank_span_singleton (show (fun _ : Fin n => (1 : ℝ)) ≠ 0 by
     intro h; exact absurd (congr_fun h ⟨0, by omega⟩) one_ne_zero)
 
-end CompleteGraphSpectrum
 
-namespace CompleteGraphSpectrum
+/--
+[finrank_eigenspace_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
+-/
+public abbrev CompleteGraphSpectrum.finrank_eigenspace_zero := @_root_.finrank_eigenspace_zero_path
+
 
 /--
 [lemma15_complete_graph_spectrum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CompleteGraphSpectrum.lean)
 -/
 @[path]
-lemma lemma15_complete_graph_spectrum
+private lemma lemma15_complete_graph_spectrum_path
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
 -- imply
   finrank ℝ ((completeGraphLapEnd n).eigenspace 0) = 1 ∧ (completeGraphLapEnd n).eigenspace 0 = ℝ ∙ (fun _ : Fin n => (1 : ℝ)) ∧ finrank ℝ ((completeGraphLapEnd n).eigenspace (n : ℝ)) = n - 1 ∧ (completeGraphLapEnd n).eigenspace (n : ℝ) = LinearMap.ker (sumFunctional n) :=
 -- proof
-  ⟨finrank_eigenspace_zero n hn,
-    eigenspace_zero_eq_span_ones n hn,
-    finrank_eigenspace_n n hn,
-    eigenspace_n_eq_ker_sumFunctional n⟩
-
-end CompleteGraphSpectrum
+  ⟨finrank_eigenspace_zero_path n hn,
+    eigenspace_zero_eq_span_ones_path n hn,
+    finrank_eigenspace_n_path n hn,
+    eigenspace_n_eq_ker_sumFunctional_path n⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

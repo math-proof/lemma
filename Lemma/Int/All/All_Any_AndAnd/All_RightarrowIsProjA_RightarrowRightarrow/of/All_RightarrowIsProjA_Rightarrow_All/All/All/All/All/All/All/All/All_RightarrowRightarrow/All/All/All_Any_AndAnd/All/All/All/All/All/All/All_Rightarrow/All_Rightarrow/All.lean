@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.LieGroups.code.BernsteinGelfandEquivalence.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.LieGroups.code.BernsteinGelfandEquivalence.Part3
 open TensorProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [proposition_25_10](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma proposition_25_10
+private lemma main
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -104,11 +107,17 @@ lemma proposition_25_10
 section Theorem25_8
 variable {D : TriangularDecomposition R g}
 
+
+/--
+[proposition_25_10](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev proposition_25_10 := @_root_.main
+
 /--
 [LieModuleMor.ext'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma LieModuleMor.ext'
+private lemma ext'_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -129,11 +138,17 @@ lemma LieModuleMor.ext'
 -- proof
   cases f; cases g'; simp only [LieModuleMor.mk.injEq] at *; exact h
 
+
+/--
+[LieModuleMor.ext'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev LieModuleMor.ext' := @_root_.ext'_path
+
 /--
 [Tlambda_functorial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma Tlambda_functorial
+private lemma Tlambda_functorial_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -153,16 +168,22 @@ lemma Tlambda_functorial
 -- imply
   TlambdaMapBundled Tl (HCThetaOne_comp g' f) = LieModuleMor_comp (TlambdaMapBundled Tl g') (TlambdaMapBundled Tl f) := by
 -- proof
-  apply LieModuleMor.ext'
+  apply ext'_path
   show (Tl.applyHom (HCThetaOne_comp g' f)).toLinearMap =
     (Tl.applyHom g').toLinearMap.comp (Tl.applyHom f).toLinearMap
   exact Tl.applyHom_comp g' f (HCThetaOne_comp g' f) rfl
+
+
+/--
+[Tlambda_functorial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev Tlambda_functorial := @_root_.Tlambda_functorial_path
 
 /--
 [Tlambda_preserves_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma Tlambda_preserves_id
+private lemma Tlambda_preserves_id_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -180,15 +201,21 @@ lemma Tlambda_preserves_id
 -- imply
   TlambdaMapBundled Tl (HCThetaOne_id A) = LieModuleMor_id (TlambdaObjBundled Tl A) := by
 -- proof
-  apply LieModuleMor.ext'
+  apply ext'_path
   show (Tl.applyHom (HCThetaOne_id A)).toLinearMap = LinearMap.id
   exact Tl.applyHom_id (HCThetaOne_id A) rfl
+
+
+/--
+[Tlambda_preserves_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev Tlambda_preserves_id := @_root_.Tlambda_preserves_id_path
 
 /--
 [HCThetaOne_enough_proj_cover](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma HCThetaOne_enough_proj_cover
+private lemma HCThetaOne_enough_proj_cover_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -210,11 +237,17 @@ lemma HCThetaOne_enough_proj_cover
   obtain ⟨P, hP, hProj, π, hSurj⟩ := hc_theta_one_enough_projectives theta X.1 X.2
   exact ⟨⟨P, hP⟩, hProj, π, hSurj⟩
 
+
+/--
+[HCThetaOne_enough_proj_cover](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev HCThetaOne_enough_proj_cover := @_root_.HCThetaOne_enough_proj_cover_path
+
 /--
 [HCThetaOne_kernel_in_category](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma HCThetaOne_kernel_in_category
+private lemma HCThetaOne_kernel_in_category_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -317,11 +350,17 @@ lemma HCThetaOne_kernel_in_category
     fun ⟨m, hm⟩ => hm,
     fun m hm => ⟨⟨m, by rwa [LinearMap.mem_ker]⟩, rfl⟩⟩
 
+
+/--
+[HCThetaOne_kernel_in_category](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev HCThetaOne_kernel_in_category := @_root_.HCThetaOne_kernel_in_category_path
+
 /--
 [HCThetaOne_enough_proj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma HCThetaOne_enough_proj
+private lemma HCThetaOne_enough_proj_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -341,9 +380,9 @@ lemma HCThetaOne_enough_proj
   ∀ X : HCThetaOneObj.{u_R, u_g, u_mod} R g theta, ∃ (P₀ P₁ : HCThetaOneObj.{u_R, u_g, u_mod} R g theta), IsProjHCBundled theta P₀ ∧ IsProjHCBundled theta P₁ ∧ ∃ (p₁ : HCThetaOneHomBundled theta P₁ P₀) (p₀ : HCThetaOneHomBundled theta P₀ X), IsPresentationHC p₁ p₀ := by
 -- proof
   intro X
-  obtain ⟨P₀, hP₀_proj, p₀, hp₀_surj⟩ := HCThetaOne_enough_proj_cover X
-  obtain ⟨K, ι, _, hι_comp, hι_exact⟩ := HCThetaOne_kernel_in_category p₀
-  obtain ⟨P₁, hP₁_proj, s, hs_surj⟩ := HCThetaOne_enough_proj_cover K
+  obtain ⟨P₀, hP₀_proj, p₀, hp₀_surj⟩ := HCThetaOne_enough_proj_cover_path X
+  obtain ⟨K, ι, _, hι_comp, hι_exact⟩ := HCThetaOne_kernel_in_category_path p₀
+  obtain ⟨P₁, hP₁_proj, s, hs_surj⟩ := HCThetaOne_enough_proj_cover_path K
   let p₁ : HCThetaOneHomBundled theta P₁ P₀ :=
     { toLinearMap := ι.toLinearMap.comp s.toLinearMap
       left_compat := fun u m => by
@@ -366,11 +405,17 @@ lemma HCThetaOne_enough_proj
     obtain ⟨k, hk⟩ := hs_surj n
     exact ⟨k, by show ι.toLinearMap (s.toLinearMap k) = m; rw [hk, hn]⟩
 
+
+/--
+[HCThetaOne_enough_proj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev HCThetaOne_enough_proj := @_root_.HCThetaOne_enough_proj_path
+
 /--
 [Tlambda_right_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma Tlambda_right_exact
+private lemma Tlambda_right_exact_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -403,11 +448,17 @@ lemma Tlambda_right_exact
   · intro m hm
     exact (hex_T m).mp hm
 
+
+/--
+[Tlambda_right_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev Tlambda_right_exact := @_root_.Tlambda_right_exact_path
+
 /--
 [HCThetaOne_lift_through_pres](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma HCThetaOne_lift_through_pres
+private lemma HCThetaOne_lift_through_pres_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -436,7 +487,7 @@ lemma HCThetaOne_lift_through_pres
   rename_i hp hp' hP₀ hP₁
   intro a
   obtain ⟨a₀_lift, ha₀⟩ := hP₀ P₀'.1 X'.1 P₀'.2 X'.2 p₀' (HCThetaOne_comp a p₀) hp'.1
-  obtain ⟨K, ι, hι_inj, hK_incl, hK_surj⟩ := HCThetaOne_kernel_in_category p₀'
+  obtain ⟨K, ι, hι_inj, hK_incl, hK_surj⟩ := HCThetaOne_kernel_in_category_path p₀'
   have h_comp_zero : ∀ m : P₁.1.carrier,
     p₀'.toLinearMap (a₀_lift.toLinearMap (p₁.toLinearMap m)) = 0 := by
     intro m
@@ -557,11 +608,17 @@ lemma HCThetaOne_lift_through_pres
     show a₀_lift.toLinearMap (p₁.toLinearMap m) = p₁'.toLinearMap (a₁_lift.toLinearMap m)
     exact hι.symm
 
+
+/--
+[HCThetaOne_lift_through_pres](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev HCThetaOne_lift_through_pres := @_root_.HCThetaOne_lift_through_pres_path
+
 /--
 [LieModuleMor_corestrToKer_surj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma LieModuleMor_corestrToKer_surj
+private lemma LieModuleMor_corestrToKer_surj_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -582,11 +639,17 @@ lemma LieModuleMor_corestrToKer_surj
   obtain ⟨n, hn⟩ := hexact m hm
   exact ⟨n, Subtype.ext (by show q₁.toLinearMap n = m; exact hn)⟩
 
+
+/--
+[LieModuleMor_corestrToKer_surj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev LieModuleMor_corestrToKer_surj := @_root_.LieModuleMor_corestrToKer_surj_path
+
 /--
 [O_lift_through_pres](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma O_lift_through_pres
+private lemma O_lift_through_pres_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -625,26 +688,32 @@ lemma O_lift_through_pres
       intro m; show q₀'.toLinearMap (b₀.toLinearMap (q₁.toLinearMap m)) = 0
       exact hb₀q₁_in_ker m)
   let q₁'_to_ker := LieModuleMor_corestrToKer q₁' q₀' hq₀'q₁'_zero
-  have hq₁'_to_ker_surj := LieModuleMor_corestrToKer_surj q₁' q₀' hq₀'q₁'_zero hq₀'_exact
+  have hq₁'_to_ker_surj := LieModuleMor_corestrToKer_surj_path q₁' q₀' hq₀'q₁'_zero hq₀'_exact
   obtain ⟨b₁, hb₁⟩ := hproj₁ Q₁' (LieModuleMor_kerObj q₀') q₁'_to_ker b₀q₁_to_ker hq₁'_to_ker_surj
   refine ⟨b₀, b₁, ?_, ?_⟩
   ·
-    apply LieModuleMor.ext'; ext m
+    apply ext'_path; ext m
     show q₀'.toLinearMap (b₀.toLinearMap m) = b.toLinearMap (q₀.toLinearMap m)
     exact hb₀ m
   ·
-    apply LieModuleMor.ext'; ext m
+    apply ext'_path; ext m
     show b₀.toLinearMap (q₁.toLinearMap m) = q₁'.toLinearMap (b₁.toLinearMap m)
     have h := hb₁ m
     have h' := congr_arg Subtype.val h
     change q₁'.toLinearMap (b₁.toLinearMap m) = b₀.toLinearMap (q₁.toLinearMap m) at h'
     exact h'.symm
 
+
+/--
+[O_lift_through_pres](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev O_lift_through_pres := @_root_.O_lift_through_pres_path
+
 /--
 [HCThetaOne_pres_epi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma HCThetaOne_pres_epi
+private lemma HCThetaOne_pres_epi_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -675,11 +744,17 @@ lemma HCThetaOne_pres_epi
     exact this
   cases f'; cases g'; congr 1
 
+
+/--
+[HCThetaOne_pres_epi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev HCThetaOne_pres_epi := @_root_.HCThetaOne_pres_epi_path
+
 /--
 [O_pres_epi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma O_pres_epi
+private lemma O_pres_epi_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -709,11 +784,17 @@ lemma O_pres_epi
     exact this
   cases f'; cases g'; congr 1
 
+
+/--
+[O_pres_epi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev O_pres_epi := @_root_.O_pres_epi_path
+
 /--
 [HCThetaOne_descent_through_pres](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma HCThetaOne_descent_through_pres
+private lemma HCThetaOne_descent_through_pres_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -786,11 +867,17 @@ lemma HCThetaOne_descent_through_pres
   show p₀'.toLinearMap (a₀.toLinearMap m) = aLinMap (p₀.toLinearMap m)
   exact (hfact m).symm
 
+
+/--
+[HCThetaOne_descent_through_pres](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev HCThetaOne_descent_through_pres := @_root_.HCThetaOne_descent_through_pres_path
+
 /--
 [HCThetaOne_cokernel_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma HCThetaOne_cokernel_exists
+private lemma HCThetaOne_cokernel_exists_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -926,11 +1013,17 @@ lemma HCThetaOne_cokernel_exists
       rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at this
       exact this⟩
 
+
+/--
+[HCThetaOne_cokernel_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev HCThetaOne_cokernel_exists := @_root_.HCThetaOne_cokernel_exists_path
+
 /--
 [O_cokernel_unique_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma O_cokernel_unique_iso
+private lemma O_cokernel_unique_iso_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -1071,11 +1164,17 @@ lemma O_cokernel_unique_iso
     exact (hψ_exists z).choose_spec
   exact ⟨ϕ_mor, ψ_mor, h_left_inv, h_right_inv⟩
 
+
+/--
+[O_cokernel_unique_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev O_cokernel_unique_iso := @_root_.O_cokernel_unique_iso_path
+
 /--
 [O_cokernel_in_image](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma O_cokernel_in_image
+private lemma O_cokernel_in_image_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -1095,20 +1194,26 @@ lemma O_cokernel_in_image
   IsProjHCBundled theta P₀ → IsProjHCBundled theta P₁ → ∀ (Y : LieModuleObj.{u_R, u_g, u_mod} R g) (f₀ : LieModuleMor R g (TlambdaObjBundled Tl P₀) Y), IsPresentationO (TlambdaMapBundled Tl g') f₀ → ∃ (X : HCThetaOneObj.{u_R, u_g, u_mod} R g theta) (iso : LieModuleMor R g (TlambdaObjBundled Tl X) Y), IsIsoO iso := by
 -- proof
   intro _hP₀ _hP₁ Y f₀ hpresY
-  obtain ⟨X, p₀, hpresX⟩ := HCThetaOne_cokernel_exists g'
+  obtain ⟨X, p₀, hpresX⟩ := HCThetaOne_cokernel_exists_path g'
   have hpresO : IsPresentationO (TlambdaMapBundled Tl g') (TlambdaMapBundled Tl p₀) :=
-    Tlambda_right_exact Tl g' p₀ hpresX
-  obtain ⟨iso, hiso⟩ := O_cokernel_unique_iso (TlambdaMapBundled Tl g')
+    Tlambda_right_exact_path Tl g' p₀ hpresX
+  obtain ⟨iso, hiso⟩ := O_cokernel_unique_iso_path (TlambdaMapBundled Tl g')
     (TlambdaMapBundled Tl p₀) f₀ hpresO hpresY
   exact ⟨X, iso, hiso⟩
 end Theorem25_8
 section Corollary25_11
 
+
+/--
+[O_cokernel_in_image](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev O_cokernel_in_image := @_root_.O_cokernel_in_image_path
+
 /--
 [corollary_6_13_sub_realizable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-lemma corollary_6_13_sub_realizable
+private lemma corollary_6_13_sub_realizable_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -1165,11 +1270,17 @@ lemma corollary_6_13_sub_realizable
   }⟩
 end Corollary25_11
 
+
+/--
+[corollary_6_13_sub_realizable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev corollary_6_13_sub_realizable := @_root_.corollary_6_13_sub_realizable_path
+
 /--
 [vermaCarrier_central_character](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-private lemma vermaCarrier_central_character_eq
+private lemma vermaCarrier_central_character_eq_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -1191,11 +1302,17 @@ private lemma vermaCarrier_central_character_eq
 -- proof
   apply vermaCarrier_central_character wg wt z m
 
+
+/--
+[vermaCarrier_central_character](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev vermaCarrier_central_character_eq := @_root_.vermaCarrier_central_character_eq_path
+
 /--
 [homFinBimodule_vermaCarrier_isHC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-private lemma homFinBimodule_vermaCarrier_isHC_eq
+private lemma homFinBimodule_vermaCarrier_isHC_eq_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -1220,11 +1337,17 @@ private lemma homFinBimodule_vermaCarrier_isHC_eq
 -- proof
   apply homFinBimodule_vermaCarrier_isHC wt N
 
+
+/--
+[homFinBimodule_vermaCarrier_isHC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
+-/
+public abbrev homFinBimodule_vermaCarrier_isHC_eq := @_root_.homFinBimodule_vermaCarrier_isHC_eq_path
+
 /--
 [homFinBimodule_right_character](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean)
 -/
 @[path]
-private lemma homFinBimodule_right_character_eq
+private lemma homFinBimodule_right_character_eq_path
   {R : Type u_R}
   [CommRing R]
   {g : Type u_g}
@@ -1251,3 +1374,4 @@ private lemma homFinBimodule_right_character_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

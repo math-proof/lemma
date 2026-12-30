@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Recurrences.DresdenDuSimplifiedBinet
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Recurrences.DresdenDuSimplifiedBinet
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [alpha_gt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 contains the terms `1` and `α`, so `α ^ k > 1`, forcing `α > 1`. -/
 @[path]
-private lemma alpha_gt_one (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hαpos : 0 < α)
+private lemma main (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hαpos : 0 < α)
   (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i) : 1 < α := by
   by_contra h
   push Not at h
@@ -32,15 +33,15 @@ private lemma alpha_gt_one (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hαpos : 0 < α)
     linarith
   linarith [hαroot]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [alpha_key_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 `α ^ k * (2 - α) = 1`. -/
+
+
+public abbrev MetaMathlibExt.alpha_gt_one := @_root_.main
 @[path]
-private lemma alpha_key_identity (k : ℕ) (α : ℝ) (hα1 : 1 < α)
+private lemma alpha_key_identity_path (k : ℕ) (α : ℝ) (hα1 : 1 < α)
   (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i) :
   α ^ k * (2 - α) = 1 := by
   have hne : α - 1 ≠ 0 := sub_ne_zero.mpr (ne_of_gt hα1)
@@ -49,15 +50,15 @@ private lemma alpha_key_identity (k : ℕ) (α : ℝ) (hα1 : 1 < α)
   have h2 : α ^ k * (α - 2) = -1 := by linarith
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+public abbrev MetaMathlibExt.alpha_key_identity := @_root_.alpha_key_identity_path
+
 
 /--
 [alpha_lt_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma alpha_lt_two (k : ℕ) (α : ℝ) (hαpos : 0 < α)
+private lemma alpha_lt_two_path (k : ℕ) (α : ℝ) (hαpos : 0 < α)
   (hkey : α ^ k * (2 - α) = 1) : α < 2 := by
   by_contra h
   push Not at h
@@ -67,15 +68,18 @@ private lemma alpha_lt_two (k : ℕ) (α : ℝ) (hαpos : 0 < α)
     linarith
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[alpha_lt_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.alpha_lt_two := @_root_.alpha_lt_two_path
+
 
 /--
 [alpha_pow_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma alpha_pow_ge (k : ℕ) (α : ℝ) (hα1 : 1 < α)
+private lemma alpha_pow_ge_path (k : ℕ) (α : ℝ) (hα1 : 1 < α)
   (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i) : (k : ℝ) ≤ α ^ k := by
   rw [hαroot]
   calc (k : ℝ) = ∑ _i ∈ Finset.range k, (1 : ℝ) := by simp
@@ -84,15 +88,18 @@ private lemma alpha_pow_ge (k : ℕ) (α : ℝ) (hα1 : 1 < α)
         intro i _
         exact one_le_pow₀ hα1.le
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[alpha_pow_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.alpha_pow_ge := @_root_.alpha_pow_ge_path
+
 
 /--
 [ddb_alpha_pow_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_alpha_pow_gt (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
+private lemma ddb_alpha_pow_gt_path (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
   (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i) : (k : ℝ) < α ^ k := by
   rw [hαroot]
   calc
@@ -104,15 +111,18 @@ private lemma ddb_alpha_pow_gt (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < �
       · refine ⟨1, by simp; omega, ?_⟩
         simpa using hα1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_alpha_pow_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_alpha_pow_gt := @_root_.ddb_alpha_pow_gt_path
+
 
 /--
 [ddb_alpha_pow_pred_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_alpha_pow_pred_gt (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
+private lemma ddb_alpha_pow_pred_gt_path (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
   (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i) :
   ((k : ℝ) + 1) / 2 < α ^ (k - 1) := by
   rcases eq_or_lt_of_le hk with rfl | hk3
@@ -149,15 +159,18 @@ private lemma ddb_alpha_pow_pred_gt (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 
       mul_nonneg (sub_nonneg.mpr hk3r) (by linarith)
     nlinarith
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [denom_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 `2 - α = 1 / α ^ k`, and `(k + 1) / α ^ k ≤ (k + 1) / k ≤ 3 / 2 < 2`. -/
+
+
+/--
+[ddb_alpha_pow_pred_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_alpha_pow_pred_gt := @_root_.ddb_alpha_pow_pred_gt_path
 @[path]
-private lemma denom_pos (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
+private lemma denom_pos_path (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
   (hkey : α ^ k * (2 - α) = 1) (hge : (k : ℝ) ≤ α ^ k) :
   0 < 2 + ((k : ℝ) + 1) * (α - 2) := by
   have hαk : (0 : ℝ) < α ^ k := by positivity
@@ -179,29 +192,32 @@ private lemma denom_pos (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
     linarith
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+public abbrev MetaMathlibExt.denom_pos := @_root_.denom_pos_path
+
 
 /--
 [c_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma c_pos (k : ℕ) (α : ℝ) (hα1 : 1 < α)
+private lemma c_pos_path (k : ℕ) (α : ℝ) (hα1 : 1 < α)
   (hden : 0 < 2 + ((k : ℝ) + 1) * (α - 2)) :
   0 < (α - 1) / (2 + ((k : ℝ) + 1) * (α - 2)) := by
   apply div_pos _ hden
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[c_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.c_pos := @_root_.c_pos_path
+
 
 /--
 [ddb_c_gt_half](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_c_gt_half (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hαlt : α < 2)
+private lemma ddb_c_gt_half_path (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hαlt : α < 2)
   (hden : 0 < 2 + ((k : ℝ) + 1) * (α - 2)) :
   (1 : ℝ) / 2 < (α - 1) / (2 + ((k : ℝ) + 1) * (α - 2)) := by
   rw [lt_div_iff₀ hden]
@@ -210,15 +226,18 @@ private lemma ddb_c_gt_half (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hαlt : α < 2)
     mul_pos (sub_pos.mpr hk1) (sub_pos.mpr hαlt)
   nlinarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_c_gt_half](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_c_gt_half := @_root_.ddb_c_gt_half_path
+
 
 /--
 [ddb_c_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_c_lt_one (k : ℕ) (α : ℝ) (hαlt : α < 2)
+private lemma ddb_c_lt_one_path (k : ℕ) (α : ℝ) (hαlt : α < 2)
   (hkey : α ^ k * (2 - α) = 1) (hpow : (k : ℝ) < α ^ k)
   (hden : 0 < 2 + ((k : ℝ) + 1) * (α - 2)) :
   (α - 1) / (2 + ((k : ℝ) + 1) * (α - 2)) < 1 := by
@@ -228,15 +247,18 @@ private lemma ddb_c_lt_one (k : ℕ) (α : ℝ) (hαlt : α < 2)
   rw [hkey] at hmul
   nlinarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_c_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_c_lt_one := @_root_.ddb_c_lt_one_path
+
 
 /--
 [ddb_c_div_alpha_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_c_div_alpha_lt_half (k : ℕ) (hk : 2 ≤ k) (α : ℝ)
+private lemma ddb_c_div_alpha_lt_half_path (k : ℕ) (hk : 2 ≤ k) (α : ℝ)
   (hαpos : 0 < α) (hαlt : α < 2) (hkey : α ^ k * (2 - α) = 1)
   (hpred : ((k : ℝ) + 1) / 2 < α ^ (k - 1))
   (hden : 0 < 2 + ((k : ℝ) + 1) * (α - 2)) :
@@ -252,59 +274,71 @@ private lemma ddb_c_div_alpha_lt_half (k : ℕ) (hk : 2 ≤ k) (α : ℝ)
       _ = α ^ (k - 1) * α := by rw [pow_succ]
   nlinarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_c_div_alpha_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_c_div_alpha_lt_half := @_root_.ddb_c_div_alpha_lt_half_path
+
 
 /--
 [ddb_zpow_neg_k](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_zpow_neg_k (k : ℕ) (α : ℝ) (hαpos : 0 < α)
+private lemma ddb_zpow_neg_k_path (k : ℕ) (α : ℝ) (hαpos : 0 < α)
   (hkey : α ^ k * (2 - α) = 1) : α ^ (-(k : ℤ)) = 2 - α := by
   rw [zpow_neg, zpow_natCast]
   have hpowne : α ^ k ≠ 0 := pow_ne_zero k (ne_of_gt hαpos)
   field_simp
   nlinarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_zpow_neg_k](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_zpow_neg_k := @_root_.ddb_zpow_neg_k_path
+
 
 /--
 [ddb_weight_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_weight_pos (k : ℕ) (α : ℝ) (hα1 : 1 < α) (i : ℕ) (hi : i < k) :
+private lemma ddb_weight_pos_path (k : ℕ) (α : ℝ) (hα1 : 1 < α) (i : ℕ) (hi : i < k) :
   0 < ddb_weight k α i := by
   have hpow : α ^ ((i : ℤ) - (k : ℤ)) < 1 :=
     (zpow_lt_one_iff_right₀ hα1).2 (by omega)
   unfold ddb_weight
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_weight_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_weight_pos := @_root_.ddb_weight_pos_path
+
 
 /--
 [ddb_weight_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_weight_zero (k : ℕ) (α : ℝ) (hneg : α ^ (-(k : ℤ)) = 2 - α) :
+private lemma ddb_weight_zero_path (k : ℕ) (α : ℝ) (hneg : α ^ (-(k : ℤ)) = 2 - α) :
   ddb_weight k α 0 = α - 1 := by
   simp only [ddb_weight, Nat.cast_zero, zero_sub]
   rw [hneg]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_weight_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_weight_zero := @_root_.ddb_weight_zero_path
+
 
 /--
 [ddb_weight_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_weight_succ (k i : ℕ) (α : ℝ) (hαne : α ≠ 0) :
+private lemma ddb_weight_succ_path (k i : ℕ) (α : ℝ) (hαne : α ≠ 0) :
   ddb_weight k α (i + 1) + (α - 1) = α * ddb_weight k α i := by
   have hexp : ((i + 1 : ℕ) : ℤ) - (k : ℤ) = ((i : ℤ) - (k : ℤ)) + 1 := by
     push_cast
@@ -314,31 +348,37 @@ private lemma ddb_weight_succ (k i : ℕ) (α : ℝ) (hαne : α ≠ 0) :
   norm_num
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_weight_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_weight_succ := @_root_.ddb_weight_succ_path
+
 
 /--
 [ddb_weight_last](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_weight_last (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne : α ≠ 0) :
+private lemma ddb_weight_last_path (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne : α ≠ 0) :
   α * ddb_weight k α (k - 1) = α - 1 := by
-  have h := ddb_weight_succ k (k - 1) α hαne
+  have h := ddb_weight_succ_path k (k - 1) α hαne
   rw [show k - 1 + 1 = k by omega] at h
   have hzero : ddb_weight k α k = 0 := by simp [ddb_weight]
   rw [hzero] at h
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_weight_last](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_weight_last := @_root_.ddb_weight_last_path
+
 
 /--
 [ddb_weight_mul_zpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_weight_mul_zpow (k i : ℕ) (α : ℝ) (hαne : α ≠ 0) :
+private lemma ddb_weight_mul_zpow_path (k i : ℕ) (α : ℝ) (hαne : α ≠ 0) :
   ddb_weight k α i * α ^ (-(i : ℤ)) =
     α ^ (-(i : ℤ)) - α ^ (-(k : ℤ)) := by
   have hexp : ((i : ℤ) - (k : ℤ)) + (-(i : ℤ)) = -(k : ℤ) := by ring
@@ -347,15 +387,18 @@ private lemma ddb_weight_mul_zpow (k i : ℕ) (α : ℝ) (hαne : α ≠ 0) :
   unfold ddb_weight
   rw [sub_mul, one_mul, hpow]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_weight_mul_zpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_weight_mul_zpow := @_root_.ddb_weight_mul_zpow_path
+
 
 /--
 [ddb_sum_reciprocal_powers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_sum_reciprocal_powers (k : ℕ) (hk : 1 ≤ k) (α : ℝ)
+private lemma ddb_sum_reciprocal_powers_path (k : ℕ) (hk : 1 ≤ k) (α : ℝ)
   (hαne : α ≠ 0) (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i) :
   ∑ i ∈ Finset.range k, α ^ (-(i : ℤ)) = α := by
   have hpowne : α ^ (k - 1) ≠ 0 := pow_ne_zero (k - 1) hαne
@@ -381,34 +424,40 @@ private lemma ddb_sum_reciprocal_powers (k : ℕ) (hk : 1 ≤ k) (α : ℝ)
           omega
         _ = α ^ (k - 1) * α := by rw [pow_succ]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_sum_reciprocal_powers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_sum_reciprocal_powers := @_root_.ddb_sum_reciprocal_powers_path
+
 
 /--
 [ddb_weight_normalization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_weight_normalization (k : ℕ) (hk : 1 ≤ k) (α : ℝ)
+private lemma ddb_weight_normalization_path (k : ℕ) (hk : 1 ≤ k) (α : ℝ)
   (hαne : α ≠ 0) (hneg : α ^ (-(k : ℤ)) = 2 - α)
   (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i) :
   ∑ i ∈ Finset.range k, ddb_weight k α i * α ^ (-(i : ℤ)) =
     2 + ((k : ℝ) + 1) * (α - 2) := by
-  rw [Finset.sum_congr rfl fun i _ => ddb_weight_mul_zpow k i α hαne]
-  rw [Finset.sum_sub_distrib, ddb_sum_reciprocal_powers k hk α hαne hαroot]
+  rw [Finset.sum_congr rfl fun i _ => ddb_weight_mul_zpow_path k i α hαne]
+  rw [Finset.sum_sub_distrib, ddb_sum_reciprocal_powers_path k hk α hαne hαroot]
   simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   rw [hneg]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_weight_normalization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_weight_normalization := @_root_.ddb_weight_normalization_path
+
 
 /--
 [ddb_recurrence_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_recurrence_step (k : ℕ) (hk : 1 ≤ k) (e : ℤ → ℝ)
+private lemma ddb_recurrence_step_path (k : ℕ) (hk : 1 ≤ k) (e : ℤ → ℝ)
   (hrec : ∀ n : ℤ, 1 < n → e n = ∑ i ∈ Finset.range k, e (n - 1 - (i : ℤ)))
   (n : ℤ) (hn : 2 ≤ n) : e (n + 1) = 2 * e n - e (n - (k : ℤ)) := by
   have hnext : e (n + 1) = ∑ i ∈ Finset.range k, e (n - (i : ℤ)) := by
@@ -441,15 +490,18 @@ private lemma ddb_recurrence_step (k : ℕ) (hk : 1 ≤ k) (e : ℤ → ℝ)
   rw [hsplitCur] at hcur
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_recurrence_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_recurrence_step := @_root_.ddb_recurrence_step_path
+
 
 /--
 [ddb_weighted_sum_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_weighted_sum_step (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne : α ≠ 0)
+private lemma ddb_weighted_sum_step_path (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne : α ≠ 0)
   (hneg : α ^ (-(k : ℤ)) = 2 - α) (e : ℤ → ℝ)
   (hrec : ∀ n : ℤ, 1 < n → e n = ∑ i ∈ Finset.range k, e (n - 1 - (i : ℤ)))
   (n : ℤ) (hn : 1 ≤ n) :
@@ -498,10 +550,10 @@ private lemma ddb_weighted_sum_step (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne :
       ddb_weight k α (i + 1) * e (n - (i : ℤ)) + (α - 1) * e (n - (i : ℤ)) =
           (ddb_weight k α (i + 1) + (α - 1)) * e (n - (i : ℤ)) := by ring
       _ = (α * ddb_weight k α i) * e (n - (i : ℤ)) := by
-        rw [ddb_weight_succ k i α hαne]
+        rw [ddb_weight_succ_path k i α hαne]
       _ = α * (ddb_weight k α i * e (n - (i : ℤ))) := by ring
-  have hzero := ddb_weight_zero k α hneg
-  have hlast := ddb_weight_last k hk α hαne
+  have hzero := ddb_weight_zero_path k α hneg
+  have hlast := ddb_weight_last_path k hk α hαne
   rw [hsplitNext, hnext, hsplitE, hsplitCur, hzero]
   rw [mul_add, mul_add]
   calc
@@ -518,15 +570,18 @@ private lemma ddb_weighted_sum_step (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne :
     _ = α * (∑ i ∈ Finset.range (k - 1), ddb_weight k α i * e (n - (i : ℤ))) +
           α * (ddb_weight k α (k - 1) * e (n - ((k - 1 : ℕ) : ℤ))) := by ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_weighted_sum_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_weighted_sum_step := @_root_.ddb_weighted_sum_step_path
+
 
 /--
 [ddb_weighted_sum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_weighted_sum_zero (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne : α ≠ 0)
+private lemma ddb_weighted_sum_zero_path (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne : α ≠ 0)
   (hneg : α ^ (-(k : ℤ)) = 2 - α) (e : ℤ → ℝ)
   (hrec : ∀ n : ℤ, 1 < n → e n = ∑ i ∈ Finset.range k, e (n - 1 - (i : ℤ)))
   (hbase : ∑ i ∈ Finset.range k, ddb_weight k α i * e (1 - (i : ℤ)) = 0) :
@@ -535,17 +590,20 @@ private lemma ddb_weighted_sum_zero (k : ℕ) (hk : 1 ≤ k) (α : ℝ) (hαne :
   intro n hn
   refine Int.leInduction hbase ?_ n hn
   intro m hm ih
-  rw [ddb_weighted_sum_step k hk α hαne hneg e hrec m hm, ih, mul_zero]
+  rw [ddb_weighted_sum_step_path k hk α hαne hneg e hrec m hm, ih, mul_zero]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_weighted_sum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_weighted_sum_zero := @_root_.ddb_weighted_sum_zero_path
+
 
 /--
 [ddb_positive_chain](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_positive_chain (k : ℕ) (e : ℤ → ℝ)
+private lemma ddb_positive_chain_path (k : ℕ) (e : ℤ → ℝ)
   (hstep : ∀ n : ℤ, 2 ≤ n → e (n + 1) = 2 * e n - e (n - (k : ℤ)))
   (m : ℤ) (hm : 2 ≤ m) (hbad : (1 : ℝ) / 2 ≤ e m)
   (hprev : ∀ q : ℤ, 2 - (k : ℤ) ≤ q → q < m → |e q| < 1 / 2) :
@@ -573,15 +631,18 @@ private lemma ddb_positive_chain (k : ℕ) (e : ℤ → ℝ)
       rw [heq]
       linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_positive_chain](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_positive_chain := @_root_.ddb_positive_chain_path
+
 
 /--
 [ddb_negative_chain](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_negative_chain (k : ℕ) (e : ℤ → ℝ)
+private lemma ddb_negative_chain_path (k : ℕ) (e : ℤ → ℝ)
   (hstep : ∀ n : ℤ, 2 ≤ n → e (n + 1) = 2 * e n - e (n - (k : ℤ)))
   (m : ℤ) (hm : 2 ≤ m) (hbad : e m ≤ -(1 : ℝ) / 2)
   (hprev : ∀ q : ℤ, 2 - (k : ℤ) ≤ q → q < m → |e q| < 1 / 2) :
@@ -609,15 +670,18 @@ private lemma ddb_negative_chain (k : ℕ) (e : ℤ → ℝ)
       rw [heq]
       linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_negative_chain](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_negative_chain := @_root_.ddb_negative_chain_path
+
 
 /--
 [ddb_error_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_error_bound (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
+private lemma ddb_error_bound_path (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α)
   (e : ℤ → ℝ)
   (hstep : ∀ n : ℤ, 2 ≤ n → e (n + 1) = 2 * e n - e (n - (k : ℤ)))
   (hinv : ∀ n : ℤ, 1 ≤ n →
@@ -657,7 +721,7 @@ private lemma ddb_error_bound (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α
             · have hbad : (1 : ℝ) / 2 ≤ e m := by
                 rw [abs_of_nonneg hsign] at hbound
                 exact hbound
-              have hchain := ddb_positive_chain k e hstep m (by simpa [hmdef] using hm)
+              have hchain := ddb_positive_chain_path k e hstep m (by simpa [hmdef] using hm)
                 hbad hprev
               have hsumpos : 0 < ∑ i ∈ Finset.range k,
                   ddb_weight k α i * e (m + (k : ℤ) - 1 - (i : ℤ)) := by
@@ -672,14 +736,14 @@ private lemma ddb_error_bound (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α
                       Nat.cast_sub (show 1 ≤ k by omega)]
                     ring
                   rw [hindex]
-                  exact mul_pos (ddb_weight_pos k α hα1 i hik) (by linarith)
+                  exact mul_pos (ddb_weight_pos_path k α hα1 i hik) (by linarith)
                 · exact ⟨0, by simp; omega⟩
               have hzero := hinv (m + (k : ℤ) - 1) (by omega)
               linarith
             · have hbad : e m ≤ -(1 : ℝ) / 2 := by
                 rw [abs_of_nonpos hsign] at hbound
                 linarith
-              have hchain := ddb_negative_chain k e hstep m (by simpa [hmdef] using hm)
+              have hchain := ddb_negative_chain_path k e hstep m (by simpa [hmdef] using hm)
                 hbad hprev
               have hsumneg : ∑ i ∈ Finset.range k,
                   ddb_weight k α i * e (m + (k : ℤ) - 1 - (i : ℤ)) < 0 := by
@@ -694,7 +758,7 @@ private lemma ddb_error_bound (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α
                       Nat.cast_sub (show 1 ≤ k by omega)]
                     ring
                   rw [hindex]
-                  exact mul_neg_of_pos_of_neg (ddb_weight_pos k α hα1 i hik) (by linarith)
+                  exact mul_neg_of_pos_of_neg (ddb_weight_pos_path k α hα1 i hik) (by linarith)
                 · exact ⟨0, by simp; omega⟩
               have hzero := hinv (m + (k : ℤ) - 1) (by omega)
               linarith
@@ -707,16 +771,19 @@ private lemma ddb_error_bound (k : ℕ) (hk : 2 ≤ k) (α : ℝ) (hα1 : 1 < α
   ring_nf
   exact le_rfl
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [binet_term_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 this is the exact-sequence step of Dresden–Du, following from `hαroot`
 (`∑ i ∈ range k, α ^ (-(i + 1)) = 1` after clearing denominators). -/
+
+
+/--
+[ddb_error_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_error_bound := @_root_.ddb_error_bound_path
 @[path]
-private lemma binet_term_recurrence (k : ℕ) (α : ℝ) (hαpos : 0 < α)
+private lemma binet_term_recurrence_path (k : ℕ) (α : ℝ) (hαpos : 0 < α)
   (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i) (c : ℝ) (n : ℤ) :
   c * α ^ (n - 1) = ∑ i ∈ Finset.range k, c * α ^ (n - 1 - (i : ℤ) - 1) := by
   have hαne : α ≠ 0 := ne_of_gt hαpos
@@ -753,15 +820,15 @@ private lemma binet_term_recurrence (k : ℕ) (α : ℝ) (hαpos : 0 < α)
     rw [Finset.sum_congr rfl hcast, ← hαroot]
   rw [Finset.sum_congr rfl hexp, ← Finset.mul_sum, hS, mul_one]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+public abbrev MetaMathlibExt.binet_term_recurrence := @_root_.binet_term_recurrence_path
+
 
 /--
 [ddb_error_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_error_recurrence (k : ℕ) (F : ℤ → ℤ)
+private lemma ddb_error_recurrence_path (k : ℕ) (F : ℤ → ℤ)
   (hFrec : ∀ n : ℤ, 1 < n → F n = ∑ i ∈ Finset.range k, F (n - 1 - (i : ℤ)))
   (α : ℝ) (hαpos : 0 < α) (hαroot : α ^ k = ∑ i ∈ Finset.range k, α ^ i)
   (c : ℝ) (n : ℤ) (hn : 1 < n) :
@@ -771,18 +838,21 @@ private lemma ddb_error_recurrence (k : ℕ) (F : ℤ → ℤ)
   have hFreal : (F n : ℝ) =
       ∑ i ∈ Finset.range k, ((F (n - 1 - (i : ℤ)) : ℤ) : ℝ) := by
     exact_mod_cast hFrec n hn
-  rw [hFreal, binet_term_recurrence k α hαpos hαroot c n]
+  rw [hFreal, binet_term_recurrence_path k α hαpos hαroot c n]
   exact (Finset.sum_sub_distrib ..).symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_error_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_error_recurrence := @_root_.ddb_error_recurrence_path
+
 
 /--
 [ddb_initial_error_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_initial_error_bound (k : ℕ) (F : ℤ → ℤ)
+private lemma ddb_initial_error_bound_path (k : ℕ) (F : ℤ → ℤ)
   (hFzero : ∀ n : ℤ, 2 - (k : ℤ) ≤ n → n < 1 → F n = 0) (hFone : F 1 = 1)
   (α c : ℝ) (hα1 : 1 < α) (hcpos : 0 < c) (hchalf : (1 : ℝ) / 2 < c)
   (hcone : c < 1) (hcdiv : c / α < 1 / 2) :
@@ -804,15 +874,18 @@ private lemma ddb_initial_error_bound (k : ℕ) (F : ℤ → ℤ)
     rw [abs_of_nonneg (by linarith)]
     linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_initial_error_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_initial_error_bound := @_root_.ddb_initial_error_bound_path
+
 
 /--
 [ddb_initial_weighted_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_initial_weighted_sum (k : ℕ) (hk : 1 ≤ k) (F : ℤ → ℤ)
+private lemma ddb_initial_weighted_sum_path (k : ℕ) (hk : 1 ≤ k) (F : ℤ → ℤ)
   (hFzero : ∀ n : ℤ, 2 - (k : ℤ) ≤ n → n < 1 → F n = 0) (hFone : F 1 = 1)
   (α c : ℝ)
   (hzero : ddb_weight k α 0 = α - 1)
@@ -851,15 +924,18 @@ private lemma ddb_initial_weighted_sum (k : ℕ) (hk : 1 ≤ k) (F : ℤ → ℤ
       ring_nf
     _ = 0 := by rw [hFsum, hzero, hnorm, hcden, sub_self]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_initial_weighted_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_initial_weighted_sum := @_root_.ddb_initial_weighted_sum_path
+
 
 /--
 [ddb_floor_of_abs_sub_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-private lemma ddb_floor_of_abs_sub_lt (m : ℤ) (y : ℝ)
+private lemma ddb_floor_of_abs_sub_lt_path (m : ℤ) (y : ℝ)
   (h : |(m : ℝ) - y| < 1 / 2) : m = ⌊y + 1 / 2⌋ := by
   symm
   rw [Int.floor_eq_iff]
@@ -868,15 +944,18 @@ private lemma ddb_floor_of_abs_sub_lt (m : ℤ) (y : ℝ)
 
 /-! # Simplified Binet formula for k-generalized Fibonacci numbers -/
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ddb_floor_of_abs_sub_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.ddb_floor_of_abs_sub_lt := @_root_.ddb_floor_of_abs_sub_lt_path
+
 
 /--
 [dresden_du_simplified_binet_of_initial_window](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-lemma dresden_du_simplified_binet_of_initial_window
+private lemma dresden_du_simplified_binet_of_initial_window_path
   :
 -- imply
   ∀ (k : ℕ) (_hk : 2 ≤ k) (F : ℤ → ℤ)
@@ -888,56 +967,59 @@ lemma dresden_du_simplified_binet_of_initial_window
     F n = ⌊((α - 1) / (2 + ((k : ℝ) + 1) * (α - 2))) * α ^ (n - 1) + 1 / 2⌋ := by
 -- proof
   intro k hk F hFzero hFone hFrec α hαpos hαroot n hn
-  have hα1 := alpha_gt_one k hk α hαpos hαroot
-  have hkey := alpha_key_identity k α hα1 hαroot
-  have hαlt := alpha_lt_two k α hαpos hkey
-  have hpowge := alpha_pow_ge k α hα1 hαroot
-  have hden := denom_pos k hk α hα1 hkey hpowge
+  have hα1 := main k hk α hαpos hαroot
+  have hkey := alpha_key_identity_path k α hα1 hαroot
+  have hαlt := alpha_lt_two_path k α hαpos hkey
+  have hpowge := alpha_pow_ge_path k α hα1 hαroot
+  have hden := denom_pos_path k hk α hα1 hkey hpowge
   let c : ℝ := (α - 1) / (2 + ((k : ℝ) + 1) * (α - 2))
   let e : ℤ → ℝ := fun m => (F m : ℝ) - c * α ^ (m - 1)
   have hαne : α ≠ 0 := ne_of_gt hαpos
-  have hcpos : 0 < c := c_pos k α hα1 hden
-  have hpowgt := ddb_alpha_pow_gt k hk α hα1 hαroot
-  have hpred := ddb_alpha_pow_pred_gt k hk α hα1 hαroot
-  have hchalf : (1 : ℝ) / 2 < c := ddb_c_gt_half k hk α hαlt hden
-  have hcone : c < 1 := ddb_c_lt_one k α hαlt hkey hpowgt hden
+  have hcpos : 0 < c := c_pos_path k α hα1 hden
+  have hpowgt := ddb_alpha_pow_gt_path k hk α hα1 hαroot
+  have hpred := ddb_alpha_pow_pred_gt_path k hk α hα1 hαroot
+  have hchalf : (1 : ℝ) / 2 < c := ddb_c_gt_half_path k hk α hαlt hden
+  have hcone : c < 1 := ddb_c_lt_one_path k α hαlt hkey hpowgt hden
   have hcdiv : c / α < (1 : ℝ) / 2 :=
-    ddb_c_div_alpha_lt_half k hk α hαpos hαlt hkey hpred hden
-  have hneg := ddb_zpow_neg_k k α hαpos hkey
-  have hweightzero := ddb_weight_zero k α hneg
-  have hnorm := ddb_weight_normalization k (by omega) α hαne hneg hαroot
+    ddb_c_div_alpha_lt_half_path k hk α hαpos hαlt hkey hpred hden
+  have hneg := ddb_zpow_neg_k_path k α hαpos hkey
+  have hweightzero := ddb_weight_zero_path k α hneg
+  have hnorm := ddb_weight_normalization_path k (by omega) α hαne hneg hαroot
   have hcden : c * (2 + ((k : ℝ) + 1) * (α - 2)) = α - 1 := by
     exact div_mul_cancel₀ (α - 1) (ne_of_gt hden)
   have herec : ∀ m : ℤ, 1 < m →
       e m = ∑ i ∈ Finset.range k, e (m - 1 - (i : ℤ)) := by
     intro m hm
-    simpa [e] using ddb_error_recurrence k F hFrec α hαpos hαroot c m hm
+    simpa [e] using ddb_error_recurrence_path k F hFrec α hαpos hαroot c m hm
   have hstep : ∀ m : ℤ, 2 ≤ m → e (m + 1) = 2 * e m - e (m - (k : ℤ)) :=
-    ddb_recurrence_step k (by omega) e herec
+    ddb_recurrence_step_path k (by omega) e herec
   have hbase : ∑ i ∈ Finset.range k, ddb_weight k α i * e (1 - (i : ℤ)) = 0 := by
-    simpa [e] using ddb_initial_weighted_sum k (by omega) F hFzero hFone α c hweightzero hnorm
+    simpa [e] using ddb_initial_weighted_sum_path k (by omega) F hFzero hFone α c hweightzero hnorm
       hcden
   have hinv : ∀ m : ℤ, 1 ≤ m →
       ∑ i ∈ Finset.range k, ddb_weight k α i * e (m - (i : ℤ)) = 0 :=
-    ddb_weighted_sum_zero k (by omega) α hαne hneg e herec hbase
+    ddb_weighted_sum_zero_path k (by omega) α hαne hneg e herec hbase
   have hinit : ∀ m : ℤ, 2 - (k : ℤ) ≤ m → m ≤ 1 → |e m| < 1 / 2 := by
     intro m hmlo hmhi
-    simpa [e] using ddb_initial_error_bound k F hFzero hFone α c hα1 hcpos hchalf hcone hcdiv
+    simpa [e] using ddb_initial_error_bound_path k F hFzero hFone α c hα1 hcpos hchalf hcone hcdiv
       m hmlo hmhi
   have herr : |e n| < (1 : ℝ) / 2 :=
-    ddb_error_bound k hk α hα1 e hstep hinv hinit n hn
-  apply ddb_floor_of_abs_sub_lt (F n) (c * α ^ (n - 1))
+    ddb_error_bound_path k hk α hα1 e hstep hinv hinit n hn
+  apply ddb_floor_of_abs_sub_lt_path (F n) (c * α ^ (n - 1))
   simpa [e] using herr
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[dresden_du_simplified_binet_of_initial_window](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
+-/
+public abbrev MetaMathlibExt.dresden_du_simplified_binet_of_initial_window := @_root_.dresden_du_simplified_binet_of_initial_window_path
+
 
 /--
 [dresden_du_simplified_binet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/DresdenDuSimplifiedBinet.lean)
 -/
 @[path]
-lemma dresden_du_simplified_binet
+private lemma dresden_du_simplified_binet_path
   :
 -- imply
   ∀ (k : ℕ) (_hk : 2 ≤ k) (F : ℤ → ℤ) (_hFneg : ∀ n : ℤ, n < 1 → F n = 0)
@@ -949,12 +1031,9 @@ lemma dresden_du_simplified_binet
     F n = ⌊((α - 1) / (2 + ((k : ℝ) + 1) * (α - 2))) * α ^ (n - 1) + 1 / 2⌋ := by
 -- proof
   intro k hk F hFneg hFone hFrec α hαpos hαroot _hαuniq
-  exact dresden_du_simplified_binet_of_initial_window k hk F (fun n _ hn => hFneg n hn)
+  exact dresden_du_simplified_binet_of_initial_window_path k hk F (fun n _ hn => hFneg n hn)
     hFone hFrec α hαpos hαroot
-
-end MetaMathlibExt
-
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

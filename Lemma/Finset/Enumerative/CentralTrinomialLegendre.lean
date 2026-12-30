@@ -1,42 +1,49 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.CentralTrinomialLegendre
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.CentralTrinomialLegendre
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [sqrt3_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma sqrt3_ne_zero : (√3 : ℂ) ≠ 0 := by
+private lemma main : (√3 : ℂ) ≠ 0 := by
   have h3r : √3 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by positivity))
   exact_mod_cast h3r
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sqrt3_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.sqrt3_ne_zero := @_root_.main
+
 
 /--
 [sqrt_pow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma sqrt_pow_succ (n : ℕ) :
+private lemma sqrt_pow_succ_path (n : ℕ) :
   √((3 : ℝ) ^ (n + 1))
     = √3 * √((3 : ℝ) ^ n) := by
   rw [pow_succ, Real.sqrt_mul (by positivity : (0 : ℝ) ≤ 3 ^ n)]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sqrt_pow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.sqrt_pow_succ := @_root_.sqrt_pow_succ_path
+
 
 /--
 [sqrt_pow_succ'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma sqrt_pow_succ' (n : ℕ) (hn : 1 ≤ n) :
+private lemma sqrt_pow_succ'_path (n : ℕ) (hn : 1 ≤ n) :
   √((3 : ℝ) ^ (n + 1)) = 3 * √((3 : ℝ) ^ (n - 1)) := by
   have hexp : (3 : ℝ) ^ (n + 1) = 9 * (3 : ℝ) ^ (n - 1) := by
     have hn2 : n + 1 = 2 + (n - 1) := by omega
@@ -49,60 +56,72 @@ private lemma sqrt_pow_succ' (n : ℕ) (hn : 1 ≤ n) :
     rw [h93, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3)]
   rw [h9]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sqrt_pow_succ'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.sqrt_pow_succ' := @_root_.sqrt_pow_succ'_path
+
 
 /--
 [powI_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma powI_succ (n : ℕ) :
+private lemma powI_succ_path (n : ℕ) :
   Complex.I ^ (n + 1) = Complex.I * Complex.I ^ n :=
   pow_succ' Complex.I n
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[powI_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.powI_succ := @_root_.powI_succ_path
+
 
 /--
 [powI_succ'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma powI_succ' (n : ℕ) (hn : 1 ≤ n) :
+private lemma powI_succ'_path (n : ℕ) (hn : 1 ≤ n) :
   Complex.I ^ (n + 1) = -Complex.I ^ (n - 1) := by
   have hn2 : n + 1 = (n - 1) + 2 := by omega
   rw [hn2, pow_add, pow_two, Complex.I_mul_I]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[powI_succ'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.powI_succ' := @_root_.powI_succ'_path
+
 
 /--
 [one_sub_two_legPt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma one_sub_two_legPt :
+private lemma one_sub_two_legPt_path :
   1 - 2 * legPt = -(Complex.I / (√3 : ℂ)) := by
-  have h3 := sqrt3_ne_zero
+  have h3 := main
   simp only [legPt]
   field_simp
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[one_sub_two_legPt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.one_sub_two_legPt := @_root_.one_sub_two_legPt_path
+
 
 /--
 [leg_scalar](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma leg_scalar :
+private lemma leg_scalar_path :
   Complex.I * (√3 : ℂ) * (-(Complex.I / (√3 : ℂ))) = 1 := by
   have hI := Complex.I_mul_I
   have hinv : (√3 : ℂ) * (√3 : ℂ)⁻¹ = 1 :=
-    mul_inv_cancel₀ sqrt3_ne_zero
+    mul_inv_cancel₀ main
   rw [div_eq_mul_inv]
   calc Complex.I * (√3 : ℂ) * (-(Complex.I * (√3 : ℂ)⁻¹))
     = (Complex.I * Complex.I) * ((√3 : ℂ) * (√3 : ℂ)⁻¹)
@@ -110,15 +129,18 @@ private lemma leg_scalar :
     _ = (-1) * 1 * (-1) := by rw [hI, hinv]
     _ = 1 := by ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[leg_scalar](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.leg_scalar := @_root_.leg_scalar_path
+
 
 /--
 [bonnet_n0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma bonnet_n0 (j : ℕ) :
+private lemma bonnet_n0_path (j : ℕ) :
   ((0 + 1 : ℕ) : ℤ) * (((0 + 1).choose (j + 1) : ℕ) : ℤ)
     * ((((0 + 1) + (j + 1)).choose (0 + 1) : ℕ) : ℤ)
     = ((2 * 0 + 1 : ℕ) : ℤ)
@@ -141,15 +163,18 @@ private lemma bonnet_n0 (j : ℕ) :
     rw [w1, w2, w3]
     simp only [mul_zero, zero_mul, add_zero, sub_self]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[bonnet_n0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.bonnet_n0 := @_root_.bonnet_n0_path
+
 
 /--
 [bonnet_key_d](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma bonnet_key_d (n j : ℕ) (hgt : n + 1 < j + 1) :
+private lemma bonnet_key_d_path (n j : ℕ) (hgt : n + 1 < j + 1) :
   ((n + 1 : ℕ) : ℤ) * (((n + 1).choose (j + 1) : ℕ) : ℤ)
     * ((((n + 1) + (j + 1)).choose (n + 1) : ℕ) : ℤ)
     = ((2 * n + 1 : ℕ) : ℤ)
@@ -168,15 +193,18 @@ private lemma bonnet_key_d (n j : ℕ) (hgt : n + 1 < j + 1) :
   rw [w1, w2, w3, w4]
   simp only [mul_zero, zero_mul, add_zero, sub_self]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[bonnet_key_d](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.bonnet_key_d := @_root_.bonnet_key_d_path
+
 
 /--
 [bonnet_case_c](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma bonnet_case_c (n j : ℕ) (h : j + 1 = n + 1) :
+private lemma bonnet_case_c_path (n j : ℕ) (h : j + 1 = n + 1) :
   ((n + 1 : ℕ) : ℤ) * (((n + 1).choose (j + 1) : ℕ) : ℤ)
     * ((((n + 1) + (j + 1)).choose (n + 1) : ℕ) : ℤ)
     = ((2 * n + 1 : ℕ) : ℤ)
@@ -228,15 +256,18 @@ private lemma bonnet_case_c (n j : ℕ) (h : j + 1 = n + 1) :
     exact mul_left_cancel₀ (ne_of_gt hM0) key
   linear_combination hkey
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[bonnet_case_c](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.bonnet_case_c := @_root_.bonnet_case_c_path
+
 
 /--
 [bonnet_key](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma bonnet_key (n j v : ℕ) (hnav : n = j + 1 + v) :
+private lemma bonnet_key_path (n j v : ℕ) (hnav : n = j + 1 + v) :
   ((n + 1 : ℕ) : ℤ) * (((n + 1).choose (j + 1) : ℕ) : ℤ)
     * ((((n + 1) + (j + 1)).choose (n + 1) : ℕ) : ℤ)
     = ((2 * n + 1 : ℕ) : ℤ)
@@ -368,15 +399,18 @@ private lemma bonnet_key (n j v : ℕ) (hnav : n = j + 1 + v) :
     + (-(2 * (2 * ((j : ℤ) + 1 + (v : ℤ)) + 1) * ((j : ℤ) + 1 + (v : ℤ) + 1)
       * ((j : ℤ) + 1 + (v : ℤ)))) * eC
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[bonnet_key](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.bonnet_key := @_root_.bonnet_key_path
+
 
 /--
 [bl_bonnet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma bl_bonnet (n : ℕ) :
+private lemma bl_bonnet_path (n : ℕ) :
   Polynomial.C ((n + 1 : ℕ) : ℤ) * Polynomial.shiftedLegendre (n + 1)
     = Polynomial.C ((2 * n + 1 : ℕ) : ℤ)
       * ((1 - 2 * Polynomial.X) * Polynomial.shiftedLegendre n)
@@ -407,145 +441,169 @@ private lemma bl_bonnet (n : ℕ) :
     rw [hp]
     by_cases hn0 : n = 0
     · subst hn0
-      have hB := bonnet_n0 j
+      have hB := bonnet_n0_path j
       linear_combination ((-1 : ℤ) ^ j * -1) * hB
     · rcases lt_trichotomy (j + 1) (n + 1) with hlt | heq | hgt
       · have hle : j + 1 ≤ n := by omega
         obtain ⟨v, hv⟩ := Nat.exists_eq_add_of_le hle
-        have hB := bonnet_key n j v hv
+        have hB := bonnet_key_path n j v hv
         linear_combination ((-1 : ℤ) ^ j * -1) * hB
-      · have hB := bonnet_case_c n j heq
+      · have hB := bonnet_case_c_path n j heq
         linear_combination ((-1 : ℤ) ^ j * -1) * hB
-      · have hB := bonnet_key_d n j hgt
+      · have hB := bonnet_key_d_path n j hgt
         linear_combination ((-1 : ℤ) ^ j * -1) * hB
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[bl_bonnet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.bl_bonnet := @_root_.bl_bonnet_path
+
 
 /--
 [bl_bonnet_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma bl_bonnet_eval (n : ℕ) :
+private lemma bl_bonnet_eval_path (n : ℕ) :
   ((n + 1 : ℕ) : ℂ) * legVal (n + 1)
     = ((2 * n + 1 : ℕ) : ℂ) * (-(Complex.I / (√3 : ℂ))) * legVal n
       - (n : ℂ) * legVal (n - 1) := by
-  have h := congrArg (Polynomial.aeval legPt) (bl_bonnet n)
+  have h := congrArg (Polynomial.aeval legPt) (bl_bonnet_path n)
   simp only [map_sub, map_mul, map_natCast, map_one, map_ofNat,
     Polynomial.aeval_X] at h
-  rw [one_sub_two_legPt] at h
+  rw [one_sub_two_legPt_path] at h
   simp only [legVal] at ⊢
   linear_combination h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[bl_bonnet_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.bl_bonnet_eval := @_root_.bl_bonnet_eval_path
+
 
 /--
 [legSeq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma legSeq_zero : legSeq 0 = 1 := by
+private lemma legSeq_zero_path : legSeq 0 = 1 := by
   have hleg0 : Polynomial.shiftedLegendre 0 = 1 := by simp [Polynomial.shiftedLegendre]
   simp only [legSeq, legVal, hleg0, map_one, pow_zero, Real.sqrt_one,
     Complex.ofReal_one, mul_one]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[legSeq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.legSeq_zero := @_root_.legSeq_zero_path
+
 
 /--
 [legSeq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma legSeq_one : legSeq 1 = 1 := by
+private lemma legSeq_one_path : legSeq 1 = 1 := by
   have hleg1 : Polynomial.shiftedLegendre 1 = 1 - 2 * Polynomial.X := by
     simp [Polynomial.shiftedLegendre, Finset.sum_range_succ]
     ring
   have g1 : legVal 1 = -(Complex.I / (√3 : ℂ)) := by
     simp only [legVal, hleg1, map_sub, map_one, map_mul, map_ofNat,
       Polynomial.aeval_X]
-    exact one_sub_two_legPt
+    exact one_sub_two_legPt_path
   have s1 : (√((3 : ℝ) ^ 1) : ℂ) = (√3 : ℂ) := by rw [pow_one]
   have hI1 : Complex.I ^ 1 = Complex.I := pow_one Complex.I
   simp only [legSeq, hI1, s1, g1]
-  exact leg_scalar
+  exact leg_scalar_path
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[legSeq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.legSeq_one := @_root_.legSeq_one_path
+
 
 /--
 [tri_zero_legendre](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma tri_zero_legendre : trinomialCoefficient 0 0 = 1 := by
+private lemma tri_zero_legendre_path : trinomialCoefficient 0 0 = 1 := by
   simp [trinomialCoefficient]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[tri_zero_legendre](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.tri_zero_legendre := @_root_.tri_zero_legendre_path
+
 
 /--
 [tri_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma tri_one : trinomialCoefficient 1 1 = 1 := by
+private lemma tri_one_path : trinomialCoefficient 1 1 = 1 := by
   unfold trinomialCoefficient
   simp [pow_one, Polynomial.coeff_add, Polynomial.coeff_one, Polynomial.coeff_X,
     Polynomial.coeff_X_pow]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[tri_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.tri_one := @_root_.tri_one_path
+
 
 /--
 [base0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma base0 : triSeq 0 = legSeq 0 := by
-simp [triSeq, tri_zero_legendre, legSeq_zero]
+private lemma base0_path : triSeq 0 = legSeq 0 := by
+simp [triSeq, tri_zero_legendre_path, legSeq_zero_path]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[base0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.base0 := @_root_.base0_path
+
 
 /--
 [base1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma base1 : triSeq 1 = legSeq 1 := by
-simp [triSeq, tri_one, legSeq_one]
+private lemma base1_path : triSeq 1 = legSeq 1 := by
+simp [triSeq, tri_one_path, legSeq_one_path]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[base1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.base1 := @_root_.base1_path
+
 
 /--
 [f_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma f_rec (n : ℕ) :
+private lemma f_rec_path (n : ℕ) :
   ((n + 1 : ℕ) : ℂ) * legSeq (n + 1)
     = ((2 * n + 1 : ℕ) : ℂ) * legSeq n + 3 * (n : ℂ) * legSeq (n - 1) := by
   by_cases hn0 : n = 0
   · subst hn0
     change ((1 : ℕ) : ℂ) * legSeq 1
       = ((1 : ℕ) : ℂ) * legSeq 0 + 3 * ((0 : ℕ) : ℂ) * legSeq 0
-    rw [legSeq_zero, legSeq_one]
+    rw [legSeq_zero_path, legSeq_one_path]
     simp
   · have hn1 : 1 ≤ n := by omega
-    have hB := bl_bonnet_eval n
-    have hI1 := powI_succ n
+    have hB := bl_bonnet_eval_path n
+    have hI1 := powI_succ_path n
     have hs1 : (√((3 : ℝ) ^ (n + 1)) : ℂ)
       = (√3 : ℂ) * (√((3 : ℝ) ^ n) : ℂ) := by
-      exact_mod_cast sqrt_pow_succ n
-    have ht := leg_scalar
-    have hI2 := powI_succ' n hn1
+      exact_mod_cast sqrt_pow_succ_path n
+    have ht := leg_scalar_path
+    have hI2 := powI_succ'_path n hn1
     have hs2 : (√((3 : ℝ) ^ (n + 1)) : ℂ)
       = 3 * (√((3 : ℝ) ^ (n - 1)) : ℂ) := by
-      exact_mod_cast sqrt_pow_succ' n hn1
+      exact_mod_cast sqrt_pow_succ'_path n hn1
     simp only [legSeq]
     linear_combination
       (Complex.I ^ (n + 1) * (√((3 : ℝ) ^ (n + 1)) : ℂ)) * hB
@@ -559,40 +617,46 @@ private lemma f_rec (n : ℕ) :
         * (√((3 : ℝ) ^ (n - 1)) : ℂ)) * hI2
       + (-(n : ℂ) * legVal (n - 1) * Complex.I ^ (n + 1)) * hs2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[f_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.f_rec := @_root_.f_rec_path
+
 
 /--
 [h_tri](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma h_tri (n : ℕ) :
+private lemma h_tri_path (n : ℕ) :
   ((n + 1 : ℕ) : ℂ) * triSeq (n + 1)
     = ((2 * n + 1 : ℕ) : ℂ) * triSeq n + 3 * (n : ℂ) * triSeq (n - 1) := by
   have h := centralTrinomialCoeff_three_term_recurrence n
   unfold triSeq
   exact_mod_cast h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[h_tri](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.h_tri := @_root_.h_tri_path
+
 
 /--
 [tri_eq_leg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma tri_eq_leg (n : ℕ) : triSeq n = legSeq n := by
+private lemma tri_eq_leg_path (n : ℕ) : triSeq n = legSeq n := by
   have key : ∀ m : ℕ,
     triSeq m = legSeq m ∧ triSeq (m + 1) = legSeq (m + 1) := by
     intro m
     induction m with
-    | zero => exact ⟨base0, base1⟩
+    | zero => exact ⟨base0_path, base1_path⟩
     | succ m ih =>
       obtain ⟨h0, h1⟩ := ih
       refine ⟨h1, ?_⟩
-      have ht := h_tri (m + 1)
-      have hf := f_rec (m + 1)
+      have ht := h_tri_path (m + 1)
+      have hf := f_rec_path (m + 1)
       have e : m + 1 - 1 = m := by omega
       rw [e] at ht hf
       rw [h0, h1] at ht
@@ -603,15 +667,18 @@ private lemma tri_eq_leg (n : ℕ) : triSeq n = legSeq n := by
       exact mul_left_cancel₀ hC ht
   exact (key n).1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[tri_eq_leg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
+-/
+public abbrev MetaMathlibExt.tri_eq_leg := @_root_.tri_eq_leg_path
+
 
 /--
 [centralTrinomialCoeff_eq_legendre_specialValue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-lemma centralTrinomialCoeff_eq_legendre_specialValue
+private lemma centralTrinomialCoeff_eq_legendre_specialValue_path
   {n : ℕ} :
 -- imply
   (trinomialCoefficient n n : ℂ) =
@@ -620,10 +687,8 @@ lemma centralTrinomialCoeff_eq_legendre_specialValue
     (Polynomial.shiftedLegendre n) := by
 -- proof
   change triSeq n = legSeq n
-  exact tri_eq_leg n
-end MetaMathlibExt
-
+  exact tri_eq_leg_path n
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

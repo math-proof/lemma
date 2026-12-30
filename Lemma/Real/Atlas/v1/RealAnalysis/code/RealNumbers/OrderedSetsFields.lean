@@ -1,17 +1,18 @@
-import Syntax.Order.Sup
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.RealAnalysis.code.RealNumbers.OrderedSetsFields
+module
+public import Syntax.Order.Sup
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.RealAnalysis.code.RealNumbers.OrderedSetsFields
 open OrderedSetsFields
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace OrderedSetsFields
 
 /--
 [bounded_above_below_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/RealNumbers/OrderedSetsFields.lean)
 -/
 @[path]
-lemma bounded_above_below_iff
+private lemma main
   [Preorder α]
   {E : Set α} :
 -- imply
@@ -20,15 +21,19 @@ lemma bounded_above_below_iff
   exact ⟨by simp [Set.image_id', BddAbove, upperBounds, Set.Nonempty],
     by simp [BddBelow, lowerBounds, Set.Nonempty]⟩
 
-end OrderedSetsFields
 
-namespace OrderedSetsFields
+/--
+[bounded_above_below_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/RealNumbers/OrderedSetsFields.lean)
+-/
+public abbrev OrderedSetsFields.bounded_above_below_iff := @_root_.main
+
+
 
 /--
 [ordered_field_axioms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/RealNumbers/OrderedSetsFields.lean)
 -/
 @[path]
-lemma ordered_field_axioms
+private lemma ordered_field_axioms_path
   {F : Type*}
   [Field F]
   [LinearOrder F]
@@ -37,16 +42,20 @@ lemma ordered_field_axioms
   (∀ x y z : F, x < y → x + z < y + z) ∧ (∀ x y : F, 0 < x → 0 < y → 0 < x * y) :=
 -- proof
   ⟨fun _ _ z h => add_lt_add_left h z, fun _ _ hx hy => mul_pos hx hy⟩
-end OrderedSetsFields
 
 
-namespace RealNumbers
+/--
+[ordered_field_axioms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/RealNumbers/OrderedSetsFields.lean)
+-/
+public abbrev OrderedSetsFields.ordered_field_axioms := @_root_.ordered_field_axioms_path
+
+
 
 /--
 [field_axioms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/RealNumbers/OrderedSetsFields.lean)
 -/
 @[path]
-lemma field_axioms
+private lemma field_axioms_path
   {F : Type*}
   [Field F] :
 -- imply
@@ -55,7 +64,6 @@ lemma field_axioms
   refine ⟨add_comm, add_assoc, ⟨0, zero_add⟩, fun x => ⟨-x, add_neg_cancel x⟩,
     mul_comm, mul_assoc, ⟨1, one_mul⟩, fun x hx => ⟨x⁻¹, mul_inv_cancel₀ hx⟩, add_mul⟩
 
-end RealNumbers
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

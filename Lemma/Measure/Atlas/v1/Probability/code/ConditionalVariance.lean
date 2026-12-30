@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.ConditionalVariance
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.ConditionalVariance
 open MeasureTheory ProbabilityTheory Filter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LawOfTotalVariance
 
 /--
 [condVar_eq_condExp_sq_sub_sq_condExp'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ConditionalVariance.lean)
 -/
 @[path]
-lemma condVar_eq_condExp_sq_sub_sq_condExp'
+private lemma main
   {m m₀ : MeasurableSpace Ω}
   {μ : Measure Ω}
   {X : Ω → ℝ}
@@ -22,14 +23,19 @@ lemma condVar_eq_condExp_sq_sub_sq_condExp'
   condVar m X μ =ᵐ[μ] μ[X ^ 2 | m] - μ[X | m] ^ 2 :=
 -- proof
   condVar_ae_eq_condExp_sq_sub_sq_condExp hm hX
-end LawOfTotalVariance
 section MartingaleCondVar
+
+
+/--
+[condVar_eq_condExp_sq_sub_sq_condExp'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ConditionalVariance.lean)
+-/
+public abbrev LawOfTotalVariance.condVar_eq_condExp_sq_sub_sq_condExp' := @_root_.main
 
 /--
 [martingale_condVar_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ConditionalVariance.lean)
 -/
 @[path]
-lemma martingale_condVar_identity
+private lemma martingale_condVar_identity_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -67,3 +73,4 @@ end MartingaleCondVar
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

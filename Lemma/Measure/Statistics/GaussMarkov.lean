@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Probability.Statistics.GaussMarkov
 
 /--
 [gaussMarkov_covariance_minimality](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Statistics/GaussMarkov.lean)
 -/
 @[path]
-lemma gaussMarkov_covariance_minimality
+private lemma main
   {m n : ℕ}
   {X : Matrix (Fin m) (Fin n) ℝ}
 -- given
@@ -51,8 +52,6 @@ lemma gaussMarkov_covariance_minimality
     (A - (Xᵀ * X)⁻¹ * Xᵀ)
   rwa [Matrix.conjTranspose_eq_transpose_of_trivial] at hPSD
 
-end MathlibExt.Probability.Statistics.GaussMarkov
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

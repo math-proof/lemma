@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.PathSpectrum
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.PathSpectrum
 open Real SimpleGraph Matrix Finset PathSpectrum
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PathSpectrum
 
 /--
 [eigenvector_interior](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PathSpectrum.lean)
 -/
 @[path]
-lemma eigenvector_interior
+private lemma main
   {n : ℕ}
   {k : Fin n}
   {u : Fin n}
@@ -57,15 +58,18 @@ lemma eigenvector_interior
   push_cast
   linarith
 
-end PathSpectrum
 
-namespace PathSpectrum
+/--
+[eigenvector_interior](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PathSpectrum.lean)
+-/
+public abbrev PathSpectrum.eigenvector_interior := @_root_.main
+
 
 /--
 [eigenvector_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PathSpectrum.lean)
 -/
 @[path]
-lemma eigenvector_zero
+private lemma eigenvector_zero_path
   {n : ℕ}
   {k : Fin n}
 -- given
@@ -98,15 +102,18 @@ lemma eigenvector_zero
     cos (π * ↑↑k * 3 / (2 * ↑n)) := by congr 1; ring
   linarith [key, hcos_sym, hcos_arg]
 
-end PathSpectrum
 
-namespace PathSpectrum
+/--
+[eigenvector_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PathSpectrum.lean)
+-/
+public abbrev PathSpectrum.eigenvector_zero := @_root_.eigenvector_zero_path
+
 
 /--
 [eigenvector_last](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PathSpectrum.lean)
 -/
 @[path]
-lemma eigenvector_last
+private lemma eigenvector_last_path
   {n : ℕ}
   {k : Fin n}
 -- given
@@ -155,14 +162,19 @@ lemma eigenvector_last
     rw [cos_add, cos_sub]; ring
   rw [harg_minus]
   linarith [key, hcos_plus_eq]
-end
+
+
+/--
+[eigenvector_last](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PathSpectrum.lean)
+-/
+public abbrev PathSpectrum.eigenvector_last := @_root_.eigenvector_last_path
 
 
 /--
 [pathGraph_lapMatrix_eigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PathSpectrum.lean)
 -/
 @[path]
-lemma pathGraph_lapMatrix_eigenvector
+private lemma pathGraph_lapMatrix_eigenvector_path
   {n : ℕ}
   {k : Fin n}
 -- given
@@ -196,11 +208,12 @@ lemma pathGraph_lapMatrix_eigenvector
     simp only [Pi.smul_apply, smul_eq_mul]
     by_cases h0 : u.val = 0
     · have hu : u = ⟨0, by omega⟩ := Fin.ext h0
-      rw [hu]; exact eigenvector_zero n hn2 k
+      rw [hu]; exact eigenvector_zero_path n hn2 k
     · by_cases hLast : u.val = n - 1
       · have hu : u = ⟨n - 1, by omega⟩ := Fin.ext hLast
-        rw [hu]; exact eigenvector_last n hn2 k
-      · exact eigenvector_interior n k u (by omega) (by omega)
+        rw [hu]; exact eigenvector_last_path n hn2 k
+      · exact main n k u (by omega) (by omega)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

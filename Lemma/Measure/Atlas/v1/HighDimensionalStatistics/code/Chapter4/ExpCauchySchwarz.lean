@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter4.ExpCauchySchwarz
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter4.ExpCauchySchwarz
 open MeasureTheory Real Filter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [exp_cauchy_schwarz_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/ExpCauchySchwarz.lean)
 -/
 @[path]
-private lemma exp_cauchy_schwarz_bound
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -64,3 +67,4 @@ private lemma exp_cauchy_schwarz_bound
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

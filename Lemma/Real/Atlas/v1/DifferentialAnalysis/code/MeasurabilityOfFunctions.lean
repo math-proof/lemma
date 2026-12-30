@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasurableSpace Set MeasureTheory MeasureTheory.SimpleFunc
 open scoped ENNReal NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MeasurabilityOfFunctions
 
 /--
 [measurable_generateFrom_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/MeasurabilityOfFunctions.lean)
 -/
 @[path]
-lemma measurable_generateFrom_iff
+private lemma main
   [MeasurableSpace X]
   {G : Set (Set Y)}
   {f : X → Y} :
@@ -22,15 +23,19 @@ lemma measurable_generateFrom_iff
     exact hf (measurableSet_generateFrom hA)
   · exact measurable_generateFrom
 
-end MeasurabilityOfFunctions
 
-namespace MeasurabilityOfFunctions
+/--
+[measurable_generateFrom_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/MeasurabilityOfFunctions.lean)
+-/
+public abbrev MeasurabilityOfFunctions.measurable_generateFrom_iff := @_root_.main
+
+
 
 /--
 [continuous_imp_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/MeasurabilityOfFunctions.lean)
 -/
 @[path]
-lemma continuous_imp_measurable
+private lemma continuous_imp_measurable_path
   [MetricSpace X]
   [MetricSpace Y]
   [MeasurableSpace X]
@@ -45,13 +50,18 @@ lemma continuous_imp_measurable
 -- proof
   hf.measurable
 
-end MeasurabilityOfFunctions
+
+/--
+[continuous_imp_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/MeasurabilityOfFunctions.lean)
+-/
+public abbrev MeasurabilityOfFunctions.continuous_imp_measurable := @_root_.continuous_imp_measurable_path
+
 
 /--
 [ennrealRatEmbed_dense_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/MeasurabilityOfFunctions.lean)
 -/
 @[path]
-lemma ennrealRatEmbed_dense_Icc
+private lemma ennrealRatEmbed_dense_Icc_path
 -- given
   (C : ENNReal)
   (hC : C ≠ ⊤)
@@ -118,3 +128,4 @@ lemma ennrealRatEmbed_dense_Icc
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

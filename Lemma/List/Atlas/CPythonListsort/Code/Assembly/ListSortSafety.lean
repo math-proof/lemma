@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.CPythonListsort.Code.Assembly.ListSortTermination
-import Lemma.List.Atlas.CPythonListsort.Code.Assembly.ListSortLocalBounds
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.CPythonListsort.Code.Assembly.ListSortTermination
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.ListSortLocalBounds
 open CPythonListsort
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CPythonListsort
 
 /--
 [listsort_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/ListSortSafety.lean)
 -/
 @[path]
-lemma listsort_safe
+private lemma main
   {κ : Type u}
   {ν : Type v}
   {lt : BoolComparator κ}
@@ -28,15 +29,18 @@ lemma listsort_safe
     by norm_num [MAX_MERGE_PENDING],
     listSortTraced_allAccessesInBounds lt reverse input hSize⟩
 
-end CPythonListsort
 
-namespace CPythonListsort
+/--
+[listsort_safe](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/ListSortSafety.lean)
+-/
+public abbrev CPythonListsort.listsort_safe := @_root_.main
+
 
 /--
 [listsort_safe_keyed](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/ListSortSafety.lean)
 -/
 @[path]
-lemma listsort_safe_keyed
+private lemma listsort_safe_keyed_path
   {κ : Type u}
   {ν : Type v}
   {lt : κ → κ → Bool}
@@ -47,18 +51,21 @@ lemma listsort_safe_keyed
 -- imply
   let execution := listSortTraced? lt reverse (ListSortInput.keyed entries); (∃ result, execution.result = some result) ∧ execution.trace.fuelExhausted = false ∧ execution.trace.stackDepthMax ≤ 61 ∧ 61 < MAX_MERGE_PENDING ∧ execution.trace.allAccessesInBounds := by
 -- proof
-  apply listsort_safe lt reverse (ListSortInput.keyed entries)
+  apply main lt reverse (ListSortInput.keyed entries)
   simpa [ListSortInput.keyed] using hSize
 
-end CPythonListsort
 
-namespace CPythonListsort
+/--
+[listsort_safe_keyed](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/ListSortSafety.lean)
+-/
+public abbrev CPythonListsort.listsort_safe_keyed := @_root_.listsort_safe_keyed_path
+
 
 /--
 [listsort_safe_unkeyed](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/ListSortSafety.lean)
 -/
 @[path]
-lemma listsort_safe_unkeyed
+private lemma listsort_safe_unkeyed_path
   {κ : Type u}
   {ν : Type v}
   {lt : α → α → Bool}
@@ -70,10 +77,9 @@ lemma listsort_safe_unkeyed
   let execution := listSortTraced? lt reverse (ListSortInput.unkeyed xs); (∃ result, execution.result = some result) ∧ execution.trace.fuelExhausted = false ∧ execution.trace.stackDepthMax ≤ 61 ∧ 61 < MAX_MERGE_PENDING ∧ execution.trace.allAccessesInBounds := by
 -- proof
   simpa using
-    listsort_safe (κ := α) (ν := PUnit) lt reverse (ListSortInput.unkeyed xs)
+    main (κ := α) (ν := PUnit) lt reverse (ListSortInput.unkeyed xs)
       (by simpa [ListSortInput.unkeyed, ListSortInput.unkeyedAs] using hSize)
-
-end CPythonListsort
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

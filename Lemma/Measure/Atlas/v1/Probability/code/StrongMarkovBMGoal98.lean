@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.StrongMarkovBMGoal98
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.StrongMarkovBMGoal98
 open MeasureTheory ProbabilityTheory MeasurableSpace StrongMarkovBMGoal98
 open scoped NNReal ENNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace StrongMarkovBMGoal98
 
 /--
 [bmExpectation_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovBMGoal98.lean)
 -/
 @[path]
-lemma bmExpectation_measurable
+private lemma main
   {m : MeasurableSpace Ω}
   {d : ℕ}
   {m : MeasurableSpace Ω}
@@ -53,7 +54,6 @@ lemma bmExpectation_measurable
 random variable `ω ↦ B (S ω) ω` is measurable with respect to the stopping-time
 σ-algebra `ℱ_S`. -/
 
-end StrongMarkovBMGoal98
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

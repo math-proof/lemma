@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.ZariskiClosedDef
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ZariskiClosedDef
 open MvPolynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [mem_affineZeroLocus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ZariskiClosedDef.lean)
 -/
 @[path]
-lemma mem_affineZeroLocus
+private lemma main
   {n : ℕ}
   [CommRing k]
   {S : Set (MvPolynomial (Fin n) k)}
@@ -18,11 +21,17 @@ lemma mem_affineZeroLocus
 -- proof
   Iff.rfl
 
+
+/--
+[mem_affineZeroLocus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ZariskiClosedDef.lean)
+-/
+public abbrev mem_affineZeroLocus := @_root_.main
+
 /--
 [affineZeroLocus_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ZariskiClosedDef.lean)
 -/
 @[path]
-lemma affineZeroLocus_mono
+private lemma affineZeroLocus_mono_path
   {n : ℕ}
   [CommRing k]
   {S T : Set (MvPolynomial (Fin n) k)}
@@ -36,3 +45,4 @@ lemma affineZeroLocus_mono
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

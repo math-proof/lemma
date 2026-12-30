@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.JaccardLattice
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.JaccardLattice
 open JaccardLattice
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace JaccardLattice
 
 variable [Lattice L]
 /--
 [modularAndMonotone_of_gilbertCondition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
 -/
 @[path]
-private lemma modularAndMonotone_of_gilbertCondition {f : L → ℝ}
+private lemma main {f : L → ℝ}
   (hG : GilbertCondition f) : IsModularValuation f ∧ Monotone f := by
   have low : ∀ P Q : L, f P + f Q ≥ f (P ⊔ Q) + f (P ⊓ Q) := by
     intro P Q
@@ -63,16 +64,19 @@ private lemma modularAndMonotone_of_gilbertCondition {f : L → ℝ}
     linarith
   exact ⟨hmod, hmono⟩
 
-end JaccardLattice
-
-namespace JaccardLattice
 
 variable [Lattice L]
+
+
+/--
+[modularAndMonotone_of_gilbertCondition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
+-/
+public abbrev JaccardLattice.modularAndMonotone_of_gilbertCondition := @_root_.main
 /--
 [gilbertCondition_of_modularAndMonotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
 -/
 @[path]
-private lemma gilbertCondition_of_modularAndMonotone {f : L → ℝ}
+private lemma gilbertCondition_of_modularAndMonotone_path {f : L → ℝ}
   (hM : IsModularValuation f) (hmono : Monotone f) : GilbertCondition f := by
   intro X Y Z
   have r1 : f (X ⊔ Z) + f Y = f (X ⊔ Y ⊔ Z) + f ((X ⊔ Z) ⊓ Y) := by
@@ -94,32 +98,38 @@ private lemma gilbertCondition_of_modularAndMonotone {f : L → ℝ}
   have n3 : f (X ⊓ Y ⊓ Z) ≤ f (X ⊓ Y) := hmono inf_le_left
   linarith
 
-end JaccardLattice
 
-namespace JaccardLattice
+/--
+[gilbertCondition_of_modularAndMonotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
+-/
+public abbrev JaccardLattice.gilbertCondition_of_modularAndMonotone := @_root_.gilbertCondition_of_modularAndMonotone_path
+
 
 /--
 [gilbertCondition_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
 -/
 @[path]
-lemma gilbertCondition_iff
+private lemma gilbertCondition_iff_path
   [Lattice L]
   {f : L → ℝ} :
 -- imply
   GilbertCondition f ↔ IsModularValuation f ∧ Monotone f :=
 -- proof
-  ⟨modularAndMonotone_of_gilbertCondition,
-    fun h => gilbertCondition_of_modularAndMonotone h.1 h.2⟩
+  ⟨main,
+    fun h => gilbertCondition_of_modularAndMonotone_path h.1 h.2⟩
 
-end JaccardLattice
 
-namespace JaccardLattice
+/--
+[gilbertCondition_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
+-/
+public abbrev JaccardLattice.gilbertCondition_iff := @_root_.gilbertCondition_iff_path
+
 
 /--
 [jaccardDist_eq_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
 -/
 @[path]
-lemma jaccardDist_eq_div
+private lemma jaccardDist_eq_div_path
   [Lattice L]
   {f : L → ℝ}
   {X Y : L}
@@ -132,15 +142,18 @@ lemma jaccardDist_eq_div
   have hne : f (X ⊔ Y) ≠ 0 := ne_of_gt (hpos _)
   rw [← div_self hne, ← sub_div]
 
-end JaccardLattice
 
-namespace JaccardLattice
+/--
+[jaccardDist_eq_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
+-/
+public abbrev JaccardLattice.jaccardDist_eq_div := @_root_.jaccardDist_eq_div_path
+
 
 /--
 [jaccardDist_triangle_of_gilbertCondition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
 -/
 @[path]
-lemma jaccardDist_triangle_of_gilbertCondition
+private lemma jaccardDist_triangle_of_gilbertCondition_path
   [Lattice L]
   {f : L → ℝ}
   {U V W : L}
@@ -150,7 +163,7 @@ lemma jaccardDist_triangle_of_gilbertCondition
 -- imply
   jaccardDist f U W + jaccardDist f W V ≥ jaccardDist f U V := by
 -- proof
-  have hmono : Monotone f := (modularAndMonotone_of_gilbertCondition hG).2
+  have hmono : Monotone f := (main hG).2
   have hT : 0 < f (U ⊔ V ⊔ W) := hpos _
   have hUV : 0 < f (U ⊔ V) := hpos _
   have hUW : 0 < f (U ⊔ W) := hpos _
@@ -166,10 +179,10 @@ lemma jaccardDist_triangle_of_gilbertCondition
     sub_nonneg.mpr (hmono (le_trans inf_le_left le_sup_left))
   have zUV : 0 ≤ f (U ⊓ V) := le_of_lt (hpos _)
   have loUW : (f (U ⊔ W) - f (U ⊓ W)) / f (U ⊔ V ⊔ W) ≤ jaccardDist f U W := by
-    rw [jaccardDist_eq_div hpos U W, div_le_div_iff₀ hT hUW]
+    rw [jaccardDist_eq_div_path hpos U W, div_le_div_iff₀ hT hUW]
     exact mul_le_mul_of_nonneg_left cUW zUW
   have loWV : (f (W ⊔ V) - f (W ⊓ V)) / f (U ⊔ V ⊔ W) ≤ jaccardDist f W V := by
-    rw [jaccardDist_eq_div hpos W V, div_le_div_iff₀ hT hWV]
+    rw [jaccardDist_eq_div_path hpos W V, div_le_div_iff₀ hT hWV]
     exact mul_le_mul_of_nonneg_left cWV zWV
   have upUV : jaccardDist f U V ≤
     (f (U ⊔ V ⊔ W) - f (U ⊓ V)) / f (U ⊔ V ⊔ W) := by
@@ -190,15 +203,18 @@ lemma jaccardDist_triangle_of_gilbertCondition
     linarith
   linarith
 
-end JaccardLattice
 
-namespace JaccardLattice
+/--
+[jaccardDist_triangle_of_gilbertCondition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
+-/
+public abbrev JaccardLattice.jaccardDist_triangle_of_gilbertCondition := @_root_.jaccardDist_triangle_of_gilbertCondition_path
+
 
 /--
 [jaccardDist_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/JaccardLattice.lean)
 -/
 @[path]
-lemma jaccardDist_triangle
+private lemma jaccardDist_triangle_path
   [Lattice L]
   {f : L → ℝ}
   {U V W : L}
@@ -209,11 +225,9 @@ lemma jaccardDist_triangle
 -- imply
   jaccardDist f U W + jaccardDist f W V ≥ jaccardDist f U V :=
 -- proof
-  jaccardDist_triangle_of_gilbertCondition
-    (gilbertCondition_of_modularAndMonotone hM hmono) hpos U V W
-
-end JaccardLattice
+  jaccardDist_triangle_of_gilbertCondition_path
+    (gilbertCondition_of_modularAndMonotone_path hM hmono) hpos U V W
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Thm_4_3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Thm_4_3
 open MeasureTheory Matrix Real Finset SingularValueThresholding
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SingularValueThresholding
 
 /--
 [svt_term_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma svt_term_bound
+private lemma main
   {a b τ : ℝ}
 -- given
   (hτ : 0 ≤ τ)
@@ -40,15 +41,18 @@ lemma svt_term_bound
       have ha_lower : -(2 * τ) ≤ a := by linarith [neg_abs_le a]
       nlinarith [sq_nonneg (b - 3 * τ), sq_nonneg (b + 3 * τ)]
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[svt_term_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.svt_term_bound := @_root_.main
+
 
 /--
 [svt_singular_value_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma svt_singular_value_bound
+private lemma svt_singular_value_bound_path
   {r : ℕ}
   {σ σhat : Fin r → ℝ}
   {τ : ℝ}
@@ -60,7 +64,7 @@ lemma svt_singular_value_bound
 -- proof
   calc ∑ j, ((if |σhat j| > 2 * τ then σhat j else 0) - σ j) ^ 2
     ≤ ∑ j, (if σ j ≠ 0 then 9 * τ ^ 2 else 0) :=
-    Finset.sum_le_sum (fun j _ => svt_term_bound hτ (hperturb j))
+    Finset.sum_le_sum (fun j _ => main hτ (hperturb j))
   _ = ∑ j ∈ Finset.univ.filter (fun j => σ j ≠ 0), 9 * τ ^ 2 := by
     rw [← Finset.sum_filter]
   _ = (Finset.univ.filter (fun j => σ j ≠ 0)).card • (9 * τ ^ 2) :=
@@ -68,15 +72,18 @@ lemma svt_singular_value_bound
   _ = 9 * ↑(Finset.univ.filter (fun j => σ j ≠ 0)).card * τ ^ 2 := by
     simp [nsmul_eq_mul]; ring
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[svt_singular_value_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.svt_singular_value_bound := @_root_.svt_singular_value_bound_path
+
 
 /--
 [theorem_4_3_svt_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma theorem_4_3_svt_bound
+private lemma theorem_4_3_svt_bound_path
   {r : ℕ}
   {σ σhat : Fin r → ℝ}
   {τ : ℝ}
@@ -88,22 +95,25 @@ lemma theorem_4_3_svt_bound
 -- imply
   ∑ j, ((if |σhat j| > 2 * τ then σhat j else 0) - σ j) ^ 2 ≤ 144 * ↑rankΘstar * τ ^ 2 := by
 -- proof
-  have h9 := svt_singular_value_bound σ σhat τ hτ hperturb
+  have h9 := svt_singular_value_bound_path σ σhat τ hτ hperturb
   have hn : (0 : ℝ) ≤ ↑(Finset.univ.filter (fun j => σ j ≠ 0)).card := Nat.cast_nonneg _
   have hr : (0 : ℝ) ≤ ↑rankΘstar := Nat.cast_nonneg _
   have hle : (↑(Finset.univ.filter (fun j => σ j ≠ 0)).card : ℝ) ≤ ↑rankΘstar :=
     Nat.cast_le.mpr hrank
   nlinarith [sq_nonneg τ]
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[theorem_4_3_svt_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.theorem_4_3_svt_bound := @_root_.theorem_4_3_svt_bound_path
+
 
 /--
 [frobenius_norm_sq_eq_sum_entries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma frobenius_norm_sq_eq_sum_entries
+private lemma frobenius_norm_sq_eq_sum_entries_path
   {d T : ℕ}
   {A : Matrix (Fin d) (Fin T) ℝ} :
 -- imply
@@ -117,15 +127,18 @@ lemma frobenius_norm_sq_eq_sum_entries
   rw [PiLp.norm_sq_eq_of_L2]
   congr 1; ext j; simp [Real.norm_eq_abs, sq_abs]
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[frobenius_norm_sq_eq_sum_entries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.frobenius_norm_sq_eq_sum_entries := @_root_.frobenius_norm_sq_eq_sum_entries_path
+
 
 /--
 [frobenius_norm_sq_eq_sum_sq_sv_diff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma frobenius_norm_sq_eq_sum_sq_sv_diff
+private lemma frobenius_norm_sq_eq_sum_sq_sv_diff_path
   {d T r : ℕ}
   {u : Fin r → (Fin d → ℝ)}
   {v : Fin r → (Fin T → ℝ)}
@@ -143,7 +156,7 @@ lemma frobenius_norm_sq_eq_sum_sq_sv_diff
     congr 1; ext j; rw [← sub_smul]
   rw [hdiff]
   unfold frobeniusNormSq
-  rw [frobenius_norm_sq_eq_sum_entries]
+  rw [frobenius_norm_sq_eq_sum_entries_path]
   have hentry : ∀ i k, (∑ j : Fin r, (α j - β j) • vecMulVec (u j) (v j)) i k =
     ∑ j : Fin r, (α j - β j) * (u j i * v j k) := by
     intro i k
@@ -182,15 +195,18 @@ lemma frobenius_norm_sq_eq_sum_sq_sv_diff
   simp only [mul_ite, mul_one, mul_zero]
   congr 1; ext x; simp
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[frobenius_norm_sq_eq_sum_sq_sv_diff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.frobenius_norm_sq_eq_sum_sq_sv_diff := @_root_.frobenius_norm_sq_eq_sum_sq_sv_diff_path
+
 
 /--
 [svt_frobenius_eq_sv_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma svt_frobenius_eq_sv_sum
+private lemma svt_frobenius_eq_sv_sum_path
   {d T : ℕ}
   {S_star : SVD d T}
   {S_obs : SVD d T}
@@ -217,15 +233,18 @@ lemma svt_frobenius_eq_sv_sum
     (fun j => S_obs.v (Fin.cast hr_eq.symm j))
     hu_ortho hv_ortho _ _
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[svt_frobenius_eq_sv_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.svt_frobenius_eq_sv_sum := @_root_.svt_frobenius_eq_sv_sum_path
+
 
 /--
 [frobenius_norm_sq_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma frobenius_norm_sq_eq_sum
+private lemma frobenius_norm_sq_eq_sum_path
   {d T : ℕ}
   {A : Matrix (Fin d) (Fin T) ℝ} :
 -- imply
@@ -235,15 +254,18 @@ lemma frobenius_norm_sq_eq_sum
   rw [h, ← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]
   norm_num
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[frobenius_norm_sq_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.frobenius_norm_sq_eq_sum := @_root_.frobenius_norm_sq_eq_sum_path
+
 
 /--
 [ort_mulVec_norm_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma ort_mulVec_norm_sq
+private lemma ort_mulVec_norm_sq_path
   {d n : ℕ}
   {X : Matrix (Fin n) (Fin d) ℝ}
   {a : Fin d → ℝ}
@@ -258,15 +280,18 @@ lemma ort_mulVec_norm_sq
   simp [Matrix.vecMul_smul, Matrix.vecMul_one, dotProduct, sq, Finset.mul_sum]
   ring
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[ort_mulVec_norm_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.ort_mulVec_norm_sq := @_root_.ort_mulVec_norm_sq_path
+
 
 /--
 [ort_frobenius_equality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma ort_frobenius_equality
+private lemma ort_frobenius_equality_path
   {d T n : ℕ}
   {X : Matrix (Fin n) (Fin d) ℝ}
   {Θhat Θstar : Matrix (Fin d) (Fin T) ℝ}
@@ -279,7 +304,7 @@ lemma ort_frobenius_equality
   unfold frobeniusNormSq
   have hfactor : X * Θhat - X * Θstar = X * (Θhat - Θstar) := by
     rw [Matrix.mul_sub]
-  rw [hfactor, frobenius_norm_sq_eq_sum, frobenius_norm_sq_eq_sum]
+  rw [hfactor, frobenius_norm_sq_eq_sum_path, frobenius_norm_sq_eq_sum_path]
   simp only [Matrix.mul_apply, Matrix.sub_apply]
   conv_lhs =>
     rw [show ∑ i : Fin n, ∑ j : Fin T, (∑ k, X i k * (Θhat k j - Θstar k j)) ^ 2 =
@@ -288,7 +313,7 @@ lemma ort_frobenius_equality
     ∑ i : Fin n, (∑ k : Fin d, X i k * (Θhat k j - Θstar k j)) ^ 2 =
     (n : ℝ) * ∑ k : Fin d, (Θhat k j - Θstar k j) ^ 2 := by
     intro j
-    have h := ort_mulVec_norm_sq X hORT (fun k => Θhat k j - Θstar k j)
+    have h := ort_mulVec_norm_sq_path X hORT (fun k => Θhat k j - Θstar k j)
     simp only [Matrix.mulVec, dotProduct] at h
     exact h
   simp_rw [hcol]
@@ -298,15 +323,18 @@ lemma ort_frobenius_equality
   ext j
   rw [one_div, inv_mul_cancel_left₀ hn]
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[ort_frobenius_equality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.ort_frobenius_equality := @_root_.ort_frobenius_equality_path
+
 
 /--
 [theorem_4_3_frobenius](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma theorem_4_3_frobenius
+private lemma theorem_4_3_frobenius_path
   {d T : ℕ}
   [MeasurableSpace Ω]
   {μ : Measure Ω}
@@ -329,22 +357,25 @@ lemma theorem_4_3_frobenius
 -- imply
   frobeniusNormSq (S_obs.svtMatrix τ - S_star.toMatrix) ≤ 144 * (Finset.univ.filter (fun j : Fin S_star.r => S_star.σval j ≠ 0)).card * τ ^ 2 := by
 -- proof
-  rwa [svt_frobenius_eq_sv_sum S_star S_obs hr_eq hu_ortho hv_ortho hstar_basis τ]
+  rwa [svt_frobenius_eq_sv_sum_path S_star S_obs hr_eq hu_ortho hv_ortho hstar_basis τ]
     (fun j => S_star.σval j)
     (fun j => S_obs.σval (Fin.cast hr_eq.symm j))
     τ hτ hWeyl
     (Finset.univ.filter (fun j : Fin S_star.r => S_star.σval j ≠ 0)).card
     (le_refl _)
 
-end SingularValueThresholding
 
-namespace SingularValueThresholding
+/--
+[theorem_4_3_frobenius](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
+-/
+public abbrev SingularValueThresholding.theorem_4_3_frobenius := @_root_.theorem_4_3_frobenius_path
+
 
 /--
 [theorem_4_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_3.lean)
 -/
 @[path]
-lemma theorem_4_3
+private lemma theorem_4_3_path
   {d T n : ℕ}
   [MeasurableSpace Ω]
   {μ : Measure Ω}
@@ -371,11 +402,10 @@ lemma theorem_4_3
   (1 / (n : ℝ)) * frobeniusNormSq (X * (S_obs.svtMatrix τ) - X * S_star.toMatrix) = frobeniusNormSq (S_obs.svtMatrix τ - S_star.toMatrix) ∧ frobeniusNormSq (S_obs.svtMatrix τ - S_star.toMatrix) ≤ 144 * (Finset.univ.filter (fun j : Fin S_star.r => S_star.σval j ≠ 0)).card * τ ^ 2 := by
 -- proof
   constructor
-  · exact ort_frobenius_equality X hORT hn_pos.ne' (S_obs.svtMatrix τ) S_star.toMatrix
-  · exact theorem_4_3_frobenius model τ hτ S_star hS_star S_obs hr_eq hWeyl
+  · exact ort_frobenius_equality_path X hORT hn_pos.ne' (S_obs.svtMatrix τ) S_star.toMatrix
+  · exact theorem_4_3_frobenius_path model τ hτ S_star hS_star S_obs hr_eq hWeyl
     hu_ortho hv_ortho hstar_basis ω hω hobs
-
-end SingularValueThresholding
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

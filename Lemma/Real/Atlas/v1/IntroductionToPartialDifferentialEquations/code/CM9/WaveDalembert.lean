@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM9.WaveDalembert
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM9.WaveDalembert
 open Real Set MeasureTheory intervalIntegral CM9 CM9.Wave
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CM9.Wave
 
 /--
 [hasDerivAt_comp_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma hasDerivAt_comp_add_right
+private lemma main
   {f : ℝ → ℝ}
   {x t : ℝ}
 -- given
@@ -22,15 +23,18 @@ lemma hasDerivAt_comp_add_right
     simpa using (hasDerivAt_id t).const_add x
   exact (hF.hasDerivAt.comp t h1).congr_deriv (by ring)
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[hasDerivAt_comp_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.hasDerivAt_comp_add_right := @_root_.main
+
 
 /--
 [hasDerivAt_comp_sub_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma hasDerivAt_comp_sub_right
+private lemma hasDerivAt_comp_sub_right_path
   {f : ℝ → ℝ}
   {x t : ℝ}
 -- given
@@ -44,15 +48,18 @@ lemma hasDerivAt_comp_sub_right
   have h2 := hF.hasDerivAt.comp t h1
   convert h2 using 1; ring
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[hasDerivAt_comp_sub_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.hasDerivAt_comp_sub_right := @_root_.hasDerivAt_comp_sub_right_path
+
 
 /--
 [hasDerivAt_comp_add_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma hasDerivAt_comp_add_left
+private lemma hasDerivAt_comp_add_left_path
   {f : ℝ → ℝ}
   {x t : ℝ}
 -- given
@@ -64,15 +71,18 @@ lemma hasDerivAt_comp_add_left
     simpa using (hasDerivAt_id t).add_const x
   exact (hF.hasDerivAt.comp t h1).congr_deriv (by ring)
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[hasDerivAt_comp_add_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.hasDerivAt_comp_add_left := @_root_.hasDerivAt_comp_add_left_path
+
 
 /--
 [hasDerivAt_comp_sub_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma hasDerivAt_comp_sub_left
+private lemma hasDerivAt_comp_sub_left_path
   {f : ℝ → ℝ}
   {x t : ℝ}
 -- given
@@ -84,15 +94,18 @@ lemma hasDerivAt_comp_sub_left
     simpa using (hasDerivAt_id t).sub_const x
   exact (hF.hasDerivAt.comp t h1).congr_deriv (by ring)
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[hasDerivAt_comp_sub_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.hasDerivAt_comp_sub_left := @_root_.hasDerivAt_comp_sub_left_path
+
 
 /--
 [differentiable_of_contDiff2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma differentiable_of_contDiff2
+private lemma differentiable_of_contDiff2_path
   {f : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f) :
@@ -101,15 +114,18 @@ lemma differentiable_of_contDiff2
 -- proof
   hf.differentiable (by norm_num)
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[differentiable_of_contDiff2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.differentiable_of_contDiff2 := @_root_.differentiable_of_contDiff2_path
+
 
 /--
 [differentiable_deriv_of_contDiff2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma differentiable_deriv_of_contDiff2
+private lemma differentiable_deriv_of_contDiff2_path
   {f : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f) :
@@ -118,15 +134,18 @@ lemma differentiable_deriv_of_contDiff2
 -- proof
   hf.differentiable_deriv_two
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[differentiable_deriv_of_contDiff2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.differentiable_deriv_of_contDiff2 := @_root_.differentiable_deriv_of_contDiff2_path
+
 
 /--
 [contDiff_antideriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma contDiff_antideriv
+private lemma contDiff_antideriv_path
   {g : ℝ → ℝ}
 -- given
   (hg : ContDiff ℝ 1 g) :
@@ -146,15 +165,18 @@ lemma contDiff_antideriv
       rwa [hderiv]
   exact_mod_cast key
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[contDiff_antideriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.contDiff_antideriv := @_root_.contDiff_antideriv_path
+
 
 /--
 [general_solution_satisfies_wave_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma general_solution_satisfies_wave_eq
+private lemma general_solution_satisfies_wave_eq_path
   {F G : ℝ → ℝ}
 -- given
   (hF : ContDiff ℝ 2 F)
@@ -163,15 +185,15 @@ lemma general_solution_satisfies_wave_eq
   ∀ t x : ℝ, deriv (fun t' => deriv (fun t'' => F (x + t'') + G (x - t'')) t') t = deriv (fun x' => deriv (fun x'' => F (x'' + t) + G (x'' - t)) x') x := by
 -- proof
   intro t x
-  have hFd : Differentiable ℝ F := differentiable_of_contDiff2 hF
-  have hGd : Differentiable ℝ G := differentiable_of_contDiff2 hG
-  have hFd' : Differentiable ℝ (deriv F) := differentiable_deriv_of_contDiff2 hF
-  have hGd' : Differentiable ℝ (deriv G) := differentiable_deriv_of_contDiff2 hG
+  have hFd : Differentiable ℝ F := differentiable_of_contDiff2_path hF
+  have hGd : Differentiable ℝ G := differentiable_of_contDiff2_path hG
+  have hFd' : Differentiable ℝ (deriv F) := differentiable_deriv_of_contDiff2_path hF
+  have hGd' : Differentiable ℝ (deriv G) := differentiable_deriv_of_contDiff2_path hG
   have hdt : ∀ t', HasDerivAt (fun t'' => F (x + t'') + G (x - t''))
     (deriv F (x + t') - deriv G (x - t')) t' := by
     intro t'
-    have h1 := hasDerivAt_comp_add_right (hFd.differentiableAt (x := x + t'))
-    have h2 := hasDerivAt_comp_sub_right (hGd.differentiableAt (x := x - t'))
+    have h1 := main (hFd.differentiableAt (x := x + t'))
+    have h2 := hasDerivAt_comp_sub_right_path (hGd.differentiableAt (x := x - t'))
     have h3 := h1.add h2
     convert h3 using 1
   have hdt_eq : (fun t' => deriv (fun t'' => F (x + t'') + G (x - t'')) t') =
@@ -179,14 +201,14 @@ lemma general_solution_satisfies_wave_eq
     ext t'; exact (hdt t').deriv
   have hdtt : HasDerivAt (fun t' => deriv F (x + t') - deriv G (x - t'))
     (deriv (deriv F) (x + t) + deriv (deriv G) (x - t)) t := by
-    have h1 := hasDerivAt_comp_add_right (hFd'.differentiableAt (x := x + t))
-    have h2 := hasDerivAt_comp_sub_right (hGd'.differentiableAt (x := x - t))
+    have h1 := main (hFd'.differentiableAt (x := x + t))
+    have h2 := hasDerivAt_comp_sub_right_path (hGd'.differentiableAt (x := x - t))
     convert h1.sub h2 using 1; ring
   have hdx : ∀ x', HasDerivAt (fun x'' => F (x'' + t) + G (x'' - t))
     (deriv F (x' + t) + deriv G (x' - t)) x' := by
     intro x'
-    have h1 := hasDerivAt_comp_add_left (hFd.differentiableAt (x := x' + t))
-    have h2 := hasDerivAt_comp_sub_left (hGd.differentiableAt (x := x' - t))
+    have h1 := hasDerivAt_comp_add_left_path (hFd.differentiableAt (x := x' + t))
+    have h2 := hasDerivAt_comp_sub_left_path (hGd.differentiableAt (x := x' - t))
     have h3 := h1.add h2
     convert h3 using 1
   have hdx_eq : (fun x' => deriv (fun x'' => F (x'' + t) + G (x'' - t)) x') =
@@ -194,19 +216,22 @@ lemma general_solution_satisfies_wave_eq
     ext x'; exact (hdx x').deriv
   have hdxx : HasDerivAt (fun x' => deriv F (x' + t) + deriv G (x' - t))
     (deriv (deriv F) (x + t) + deriv (deriv G) (x - t)) x :=
-    (hasDerivAt_comp_add_left (hFd'.differentiableAt (x := x + t))).add
-      (hasDerivAt_comp_sub_left (hGd'.differentiableAt (x := x - t)))
+    (hasDerivAt_comp_add_left_path (hFd'.differentiableAt (x := x + t))).add
+      (hasDerivAt_comp_sub_left_path (hGd'.differentiableAt (x := x - t)))
   rw [hdt_eq, hdtt.deriv, hdx_eq, hdxx.deriv]
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[general_solution_satisfies_wave_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.general_solution_satisfies_wave_eq := @_root_.general_solution_satisfies_wave_eq_path
+
 
 /--
 [dAlembert_regularity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma dAlembert_regularity
+private lemma dAlembert_regularity_path
   {f g : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f)
@@ -216,7 +241,7 @@ lemma dAlembert_regularity
 -- proof
   have hg_cont : Continuous g := hg.continuous
   set G := fun z => ∫ y in (0 : ℝ)..z, g y
-  have hG : ContDiff ℝ 2 G := contDiff_antideriv g hg
+  have hG : ContDiff ℝ 2 G := contDiff_antideriv_path g hg
   have hG_deriv : ∀ z, HasDerivAt G (g z) z := by
     intro z; exact (hg_cont.integral_hasStrictDerivAt 0 z).hasDerivAt
   set Fp : ℝ → ℝ := fun z => (1/2 : ℝ) * f z + (1/2) * G z
@@ -236,15 +261,18 @@ lemma dAlembert_regularity
   exact (hFp.comp (contDiff_snd.add contDiff_fst)).add
     (hFm.comp (contDiff_snd.sub contDiff_fst))
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[dAlembert_regularity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.dAlembert_regularity := @_root_.dAlembert_regularity_path
+
 
 /--
 [wave_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma wave_uniqueness
+private lemma wave_uniqueness_path
   {u₁ u₂ : ℝ → ℝ → ℝ}
 -- given
   (h₁_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u₁ p.1 p.2))
@@ -265,15 +293,18 @@ lemma wave_uniqueness
     t x
   linarith
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[wave_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.wave_uniqueness := @_root_.wave_uniqueness_path
+
 
 /--
 [wave_null_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma wave_null_decomposition
+private lemma wave_null_decomposition_path
   {u : ℝ → ℝ → ℝ}
 -- given
   (hu_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => u p.1 p.2))
@@ -297,7 +328,7 @@ lemma wave_null_decomposition
       (contDiff_prodMk_right 0)).clm_apply contDiff_const
   have hg₀_cont : Continuous g₀ := hg₀_C1.continuous
   set G_int : ℝ → ℝ := fun z => ∫ y in (0 : ℝ)..z, g₀ y
-  have hG_int_C2 : ContDiff ℝ 2 G_int := contDiff_antideriv g₀ hg₀_C1
+  have hG_int_C2 : ContDiff ℝ 2 G_int := contDiff_antideriv_path g₀ hg₀_C1
   have hG_int_deriv : ∀ z, HasDerivAt G_int (g₀ z) z :=
     fun z => (hg₀_cont.integral_hasStrictDerivAt 0 z).hasDerivAt
   set F : ℝ → ℝ := fun z => f₀ z / 2 + G_int z / 2
@@ -308,7 +339,7 @@ lemma wave_null_decomposition
   set v : ℝ → ℝ → ℝ := fun t x => F (x + t) + G_fun (x - t)
   have hv_reg : ContDiff ℝ 2 (fun p : ℝ × ℝ => v p.1 p.2) :=
     (hF_C2.comp (contDiff_snd.add contDiff_fst)).add (hG_C2.comp (contDiff_snd.sub contDiff_fst))
-  have hv_wave := general_solution_satisfies_wave_eq F G_fun hF_C2 hG_C2
+  have hv_wave := general_solution_satisfies_wave_eq_path F G_fun hF_C2 hG_C2
   have h_pos : ∀ x, u 0 x = v 0 x := by
     intro x; show f₀ x = F (x + 0) + G_fun (x - 0)
     simp only [add_zero, sub_zero]
@@ -318,10 +349,10 @@ lemma wave_null_decomposition
     have hFd : Differentiable ℝ F := hF_C2.differentiable (by norm_num)
     have hGd : Differentiable ℝ G_fun := hG_C2.differentiable (by norm_num)
     have hF_at : HasDerivAt (fun t => F (x + t)) (deriv F x) 0 := by
-      have := hasDerivAt_comp_add_right (hFd.differentiableAt (x := x + 0))
+      have := main (hFd.differentiableAt (x := x + 0))
       simp only [add_zero] at this; exact this
     have hG_at : HasDerivAt (fun t => G_fun (x - t)) (-deriv G_fun x) 0 := by
-      have := hasDerivAt_comp_sub_right (hGd.differentiableAt (x := x - 0))
+      have := hasDerivAt_comp_sub_right_path (hGd.differentiableAt (x := x - 0))
       simp only [sub_zero] at this; exact this
     have hv_deriv : HasDerivAt (fun t => v t x) (deriv F x - deriv G_fun x) 0 := by
       show HasDerivAt (fun t => F (x + t) + G_fun (x - t)) _ 0
@@ -333,17 +364,20 @@ lemma wave_null_decomposition
     have hG_hd : HasDerivAt G_fun (deriv f₀ x / 2 - g₀ x / 2) x :=
       ((hf₀d x).hasDerivAt.div_const 2).sub ((hG_int_deriv x).div_const 2)
     rw [hF_hd.deriv, hG_hd.deriv]; ring
-  exact wave_uniqueness u v hu_reg hu_wave hv_reg hv_wave h_pos h_vel
+  exact wave_uniqueness_path u v hu_reg hu_wave hv_reg hv_wave h_pos h_vel
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[wave_null_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.wave_null_decomposition := @_root_.wave_null_decomposition_path
+
 
 /--
 [hasDerivAt_F_of_null_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma hasDerivAt_F_of_null_decomp
+private lemma hasDerivAt_F_of_null_decomp_path
   {f g F G : ℝ → ℝ}
 -- given
   (hf : ContDiff ℝ 2 f)
@@ -378,15 +412,18 @@ lemma hasDerivAt_F_of_null_decomp
   rw [show (deriv f x + g x) / 2 = deriv F x by linarith]
   exact (hFd x).hasDerivAt
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[hasDerivAt_F_of_null_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.hasDerivAt_F_of_null_decomp := @_root_.hasDerivAt_F_of_null_decomp_path
+
 
 /--
 [null_decomposition_determines_dAlembert](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma null_decomposition_determines_dAlembert
+private lemma null_decomposition_determines_dAlembert_path
   {f g : ℝ → ℝ}
   {F G : ℝ → ℝ}
 -- given
@@ -398,7 +435,7 @@ lemma null_decomposition_determines_dAlembert
 -- imply
   ∀ t x, F (x + t) + G (x - t) = dAlembertFormula f g t x := by
 -- proof
-  have hF_hasderiv := hasDerivAt_F_of_null_decomp f g F G hf hg hFd hFG_init_pos hFG_init_vel
+  have hF_hasderiv := hasDerivAt_F_of_null_decomp_path f g F G hf hg hFd hFG_init_pos hFG_init_vel
   intro t x
   have hGG : ∀ y, G y = f y - F y := fun y => by linarith [hFG_init_pos y]
   rw [hGG (x - t)]
@@ -429,15 +466,18 @@ lemma null_decomposition_determines_dAlembert
     ring
   rw [h_split, ftc_f]
 
-end CM9.Wave
 
-namespace CM9.Wave
+/--
+[null_decomposition_determines_dAlembert](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
+-/
+public abbrev CM9.Wave.null_decomposition_determines_dAlembert := @_root_.null_decomposition_determines_dAlembert_path
+
 
 /--
 [dAlembert_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM9/WaveDalembert.lean)
 -/
 @[path]
-lemma dAlembert_uniqueness
+private lemma dAlembert_uniqueness_path
   {f g : ℝ → ℝ}
   {u : ℝ → ℝ → ℝ}
 -- given
@@ -450,7 +490,7 @@ lemma dAlembert_uniqueness
 -- imply
   ∀ t x, u t x = dAlembertFormula f g t x := by
 -- proof
-  obtain ⟨F, G, hF_reg, _hG_reg, hFG⟩ := wave_null_decomposition u hu_reg hu_wave
+  obtain ⟨F, G, hF_reg, _hG_reg, hFG⟩ := wave_null_decomposition_path u hu_reg hu_wave
   have hFd : Differentiable ℝ F := hF_reg.differentiable (by norm_num)
   have h_init_pos : ∀ x, F x + G x = f x := by
     intro x
@@ -462,12 +502,11 @@ lemma dAlembert_uniqueness
     have heq : (fun t => u t x) = (fun t => F (x + t) + G (x - t)) := by
       ext t; linarith [hFG t x]
     exact heq ▸ hu_init_vel x
-  have h_dalembert := null_decomposition_determines_dAlembert f g F G hf hg hFd h_init_pos h_init_vel
+  have h_dalembert := null_decomposition_determines_dAlembert_path f g F G hf hg hFd h_init_pos h_init_vel
   intro t x
   rw [hFG t x]
   exact h_dalembert t x
 
-end CM9.Wave
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

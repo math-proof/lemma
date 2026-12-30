@@ -1,12 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [corollary_23_60](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor2360.lean)
 -/
 @[path]
-lemma corollary_23_60
+private lemma main
   {R : Type u}
   [CommRing R]
   {M₁ M₂ M₃ : Type u}
@@ -33,3 +36,4 @@ lemma corollary_23_60
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

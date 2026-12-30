@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Set Filter Topology intervalIntegral
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Integration
 
 /--
 [fundamental_theorem_of_calculus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/FTC.lean)
 -/
 @[path]
-lemma fundamental_theorem_of_calculus
+private lemma main
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -49,15 +50,19 @@ lemma fundamental_theorem_of_calculus
       exact hint_eq t ht
     · exact hint_eq x hx
 
-end Integration
 
-namespace Integration
+/--
+[fundamental_theorem_of_calculus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/FTC.lean)
+-/
+public abbrev Integration.fundamental_theorem_of_calculus := @_root_.main
+
+
 
 /--
 [integration_by_parts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/FTC.lean)
 -/
 @[path]
-lemma integration_by_parts
+private lemma integration_by_parts_path
   {f g : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -105,15 +110,19 @@ lemma integration_by_parts
     mul_comm (deriv g _) (f _)] at key
   exact key
 
-end Integration
 
-namespace Integration
+/--
+[integration_by_parts](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/FTC.lean)
+-/
+public abbrev Integration.integration_by_parts := @_root_.integration_by_parts_path
+
+
 
 /--
 [change_of_variables](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/FTC.lean)
 -/
 @[path]
-lemma change_of_variables
+private lemma change_of_variables_path
   {f : ℝ → ℝ}
   {φ : ℝ → ℝ}
   {a b : ℝ}
@@ -152,7 +161,6 @@ lemma change_of_variables
       hφ_mono.monotoneOn hx (right_mem_Icc.mpr hab_lt.le) hx.2⟩
   exact (integral_comp_mul_deriv' hφ_hasderiv hφ_deriv_cont hf_img).symm
 
-end Integration
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

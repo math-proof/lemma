@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace IsLocalization.AtPrime
 
 /--
 [emultiplicity_maximalIdeal_map_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/AtPrime/Multiplicity.lean)
 -/
 @[path]
-lemma emultiplicity_maximalIdeal_map_eq
+private lemma main
   [CommRing R] [IsDedekindDomain R] [CommRing Rₚ] [Algebra R Rₚ] [IsLocalRing Rₚ]
   {p : Ideal R} [p.IsMaximal] [IsLocalization.AtPrime Rₚ p]
   {I : Ideal R} :
@@ -26,8 +27,6 @@ lemma emultiplicity_maximalIdeal_map_eq
     Ideal.map_le_iff_le_comap, ← Ideal.under_def,
     IsLocalization.AtPrime.under_maximalIdeal_pow p Rₚ n]
 
-end IsLocalization.AtPrime
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

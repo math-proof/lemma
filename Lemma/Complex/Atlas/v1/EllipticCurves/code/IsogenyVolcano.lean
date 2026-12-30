@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.EllipticCurves.code.IsogenyVolcano.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.EllipticCurves.code.IsogenyVolcano.Part3
 open Polynomial Finset CMConductorTrichotomy IsogenyVolcano CMIsogeny VolcanoStructure CMSetCardinality
 open Elliptic_Curves Elliptic_Curves.Deuring
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CMConductorTrichotomy
 
 /--
 [coprime_dvd_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma coprime_dvd_prime
+private lemma main
   {ℓ a b : ℕ}
 -- given
   (hℓ : Nat.Prime ℓ)
@@ -30,15 +31,18 @@ lemma coprime_dvd_prime
     · exfalso; subst haℓ; subst hbℓ
       exact hℓ.one_lt.ne' (by rwa [Nat.Coprime, Nat.gcd_self] at hab)
 
-end CMConductorTrichotomy
 
-namespace CMConductorTrichotomy
+/--
+[coprime_dvd_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMConductorTrichotomy.coprime_dvd_prime := @_root_.main
+
 
 /--
 [isogeny_order_trichotomy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma isogeny_order_trichotomy
+private lemma isogeny_order_trichotomy_path
   {ℓ : ℕ}
   {f f' : ℕ}
 -- given
@@ -68,7 +72,7 @@ lemma isogeny_order_trichotomy
     exact (Nat.mul_dvd_mul_iff_left hg).mp this
   have ha_dvd_ℓ : a ∣ ℓ := hab.dvd_of_dvd_mul_right ha_dvd
   have hb_dvd_ℓ : b ∣ ℓ := hab.symm.dvd_of_dvd_mul_right hb_dvd
-  obtain ⟨ha1, hb1⟩ | ⟨ha1, hbℓ⟩ | ⟨haℓ, hb1⟩ := coprime_dvd_prime hℓ hab ha_dvd_ℓ hb_dvd_ℓ
+  obtain ⟨ha1, hb1⟩ | ⟨ha1, hbℓ⟩ | ⟨haℓ, hb1⟩ := main hℓ hab ha_dvd_ℓ hb_dvd_ℓ
   ·
     left; rw [hfa, hfb, ha1, hb1]
   ·
@@ -76,15 +80,18 @@ lemma isogeny_order_trichotomy
   ·
     right; left; rw [hfa, hfb, haℓ, hb1, mul_one, mul_comm]
 
-end CMConductorTrichotomy
 
-namespace CMConductorTrichotomy
+/--
+[isogeny_order_trichotomy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMConductorTrichotomy.isogeny_order_trichotomy := @_root_.isogeny_order_trichotomy_path
+
 
 /--
 [classifyIsogeny_horizontal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma classifyIsogeny_horizontal
+private lemma classifyIsogeny_horizontal_path
   {ℓ f f' : ℕ}
 -- given
   (h : f = f') :
@@ -93,15 +100,18 @@ lemma classifyIsogeny_horizontal
 -- proof
   simp [classifyIsogeny, h]
 
-end CMConductorTrichotomy
 
-namespace CMConductorTrichotomy
+/--
+[classifyIsogeny_horizontal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMConductorTrichotomy.classifyIsogeny_horizontal := @_root_.classifyIsogeny_horizontal_path
+
 
 /--
 [classifyIsogeny_descending](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma classifyIsogeny_descending
+private lemma classifyIsogeny_descending_path
   {ℓ : ℕ}
   {f f' : ℕ}
 -- given
@@ -115,15 +125,18 @@ lemma classifyIsogeny_descending
   have hne : ¬(ℓ * f' = f') := by nlinarith
   simp only [↓reduceIte, h, hne]
 
-end CMConductorTrichotomy
 
-namespace CMConductorTrichotomy
+/--
+[classifyIsogeny_descending](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMConductorTrichotomy.classifyIsogeny_descending := @_root_.classifyIsogeny_descending_path
+
 
 /--
 [classifyIsogeny_ascending](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma classifyIsogeny_ascending
+private lemma classifyIsogeny_ascending_path
   {ℓ : ℕ}
   {f f' : ℕ}
 -- given
@@ -139,16 +152,19 @@ lemma classifyIsogeny_ascending
     intro heq; rw [h] at heq
     nlinarith [Nat.mul_le_mul_right f (show 1 ≤ ℓ from by omega)]
   simp only [hne, ↓reduceIte, hne2, ↓reduceIte]
-end CMConductorTrichotomy
 
 
-namespace IsogenyVolcano
+/--
+[classifyIsogeny_ascending](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMConductorTrichotomy.classifyIsogeny_ascending := @_root_.classifyIsogeny_ascending_path
+
 
 /--
 [level_val_eq_zero_of_depth_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma level_val_eq_zero_of_depth_zero
+private lemma level_val_eq_zero_of_depth_zero_path
   {ℓ : ℕ}
   {vol : IsogenyVolcano ℓ}
   {v : vol.V}
@@ -161,16 +177,19 @@ lemma level_val_eq_zero_of_depth_zero
   omega
 /-- For a floor vertex (level equal to `depth`, with positive depth), the number of
 non-ascending edges is `0`: floor vertices have only their unique ascending edge. -/
-end IsogenyVolcano
 
 
-namespace CMIsogeny
+/--
+[level_val_eq_zero_of_depth_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev IsogenyVolcano.level_val_eq_zero_of_depth_zero := @_root_.level_val_eq_zero_of_depth_zero_path
+
 
 /--
 [surface_total_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma surface_total_count
+private lemma surface_total_count_path
   {C : CMIsogenyData}
   {S : SurfaceIsogenyCounts C} :
 -- imply
@@ -180,15 +199,18 @@ lemma surface_total_count
   push_cast
   ring
 
-end CMIsogeny
 
-namespace CMIsogeny
+/--
+[surface_total_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMIsogeny.surface_total_count := @_root_.surface_total_count_path
+
 
 /--
 [nonsurface_total_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma nonsurface_total_count
+private lemma nonsurface_total_count_path
   {C : CMIsogenyData}
   {N : NonSurfaceIsogenyCounts C} :
 -- imply
@@ -197,16 +219,19 @@ lemma nonsurface_total_count
   rw [N.horizontal_eq, N.descending_eq, N.ascending_eq]
   push_cast
   ring
-end CMIsogeny
 
 
-namespace VolcanoStructure
+/--
+[nonsurface_total_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMIsogeny.nonsurface_total_count := @_root_.nonsurface_total_count_path
+
 
 /--
 [surface_conductor_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma surface_conductor_eq
+private lemma surface_conductor_eq_path
   {C : OrdinaryIsogenyComponent}
   {K : KohelVolcano C}
   {v : K.volcano.V}
@@ -218,15 +243,18 @@ lemma surface_conductor_eq
   rw [K.conductor_eq_level v]
   simp [hv]
 
-end VolcanoStructure
 
-namespace VolcanoStructure
+/--
+[surface_conductor_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev VolcanoStructure.surface_conductor_eq := @_root_.surface_conductor_eq_path
+
 
 /--
 [floor_conductor_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma floor_conductor_eq
+private lemma floor_conductor_eq_path
   {C : OrdinaryIsogenyComponent}
   {K : KohelVolcano C}
   {v : K.volcano.V}
@@ -238,16 +266,19 @@ lemma floor_conductor_eq
   rw [K.conductor_eq_level v]
   simp [hv]
 
-end VolcanoStructure
-
-namespace VolcanoStructure
 
 variable {C : OrdinaryIsogenyComponent} (K : KohelVolcano C)
+
+
+/--
+[floor_conductor_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev VolcanoStructure.floor_conductor_eq := @_root_.floor_conductor_eq_path
 /--
 [conductor_increases_by_ℓ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma conductor_increases_by_ℓ (v w : K.volcano.V)
+private lemma conductor_increases_by_ℓ_path (v w : K.volcano.V)
   (hv : (K.volcano.level v : ℕ) + 1 = (K.volcano.level w : ℕ))
   (_hlt : (K.volcano.level v : ℕ) < K.volcano.depth) :
   K.conductor w = C.ℓ * K.conductor v := by
@@ -258,15 +289,18 @@ lemma conductor_increases_by_ℓ (v w : K.volcano.V)
   rw [this, pow_succ]
   ring
 
-end VolcanoStructure
 
-namespace VolcanoStructure
+/--
+[conductor_increases_by_ℓ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev VolcanoStructure.conductor_increases_by_ℓ := @_root_.conductor_increases_by_ℓ_path
+
 
 /--
 [surface_degree_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma surface_degree_le_two
+private lemma surface_degree_le_two_path
   {C : OrdinaryIsogenyComponent}
   {K : KohelVolcano C} :
 -- imply
@@ -274,18 +308,20 @@ lemma surface_degree_le_two
 -- proof
   K.volcano.surfaceDegree_le
 /-- For a surface vertex, the crater degree equals `1 + (D₀/ℓ)`. -/
-end VolcanoStructure
-namespace CMSetCardinality
 open Elliptic_Curves Elliptic_Curves.Deuring
 
 
-namespace CMSetCardinality
+/--
+[surface_degree_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev VolcanoStructure.surface_degree_le_two := @_root_.surface_degree_le_two_path
+
 
 /--
 [ellCMSet_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma ellCMSet_finite
+private lemma ellCMSet_finite_path
   {D : ℤ}
   {F : Type*}
   [Field F]
@@ -295,15 +331,18 @@ lemma ellCMSet_finite
 -- proof
   Set.toFinite _
 
-end CMSetCardinality
 
-namespace CMSetCardinality
+/--
+[ellCMSet_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMSetCardinality.CMSetCardinality.ellCMSet_finite := @_root_.ellCMSet_finite_path
+
 
 /--
 [orderContains_isDisc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma orderContains_isDisc
+private lemma orderContains_isDisc_path
   {D D' : ℤ}
 -- given
   (_hD : IsImagQuadDiscriminant D)
@@ -313,15 +352,18 @@ lemma orderContains_isDisc
 -- proof
   hcontains.2
 
-end CMSetCardinality
 
-namespace CMSetCardinality
+/--
+[orderContains_isDisc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMSetCardinality.CMSetCardinality.orderContains_isDisc := @_root_.orderContains_isDisc_path
+
 
 /--
 [coprime_of_orderContains](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma coprime_of_orderContains
+private lemma coprime_of_orderContains_path
   {D D' : ℤ}
   {q : ℕ}
 -- given
@@ -338,15 +380,18 @@ lemma coprime_of_orderContains
     exact Dvd.intro_left (u.natAbs ^ 2) rfl
   exact Nat.Coprime.coprime_dvd_right hdvd hcop
 
-end CMSetCardinality
 
-namespace CMSetCardinality
+/--
+[coprime_of_orderContains](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMSetCardinality.CMSetCardinality.coprime_of_orderContains := @_root_.coprime_of_orderContains_path
+
 
 /--
 [normEquation_of_orderContains](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-lemma normEquation_of_orderContains
+private lemma normEquation_of_orderContains_path
   {D D' : ℤ}
   {q : ℕ}
   {t v : ℤ}
@@ -364,16 +409,20 @@ lemma normEquation_of_orderContains
   linarith
 /-- If `(D, q)` admits a norm-equation solution `(t, v)` with `q ∤ t`, then
 `ellCMSet D F` is nonempty for every field `F` of size `q`. -/
-end CMSetCardinality
-namespace IsogenyCount
 open Elliptic_Curves Elliptic_Curves.Deuring
+
+
+/--
+[normEquation_of_orderContains](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
+-/
+public abbrev CMSetCardinality.CMSetCardinality.normEquation_of_orderContains := @_root_.normEquation_of_orderContains_path
 
 
 /--
 [conductor_increases_by_](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/IsogenyVolcano.lean)
 -/
 @[path]
-private lemma conductor_increases_by__eq
+private lemma conductor_increases_by__eq_path
   {C : OrdinaryIsogenyComponent}
   {K : KohelVolcano C}
   {v w : K.volcano.V}
@@ -387,3 +436,4 @@ private lemma conductor_increases_by__eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

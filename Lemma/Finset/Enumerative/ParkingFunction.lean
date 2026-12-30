@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Combinatorics.Enumerative.ParkingFunction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Combinatorics.Enumerative.ParkingFunction
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [isParkingFunction_iff_card_filter_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/ParkingFunction.lean)
 -/
 @[path]
-lemma isParkingFunction_iff_card_filter_le
+private lemma main
   {n : ℕ}
   {f : Fin n → Fin n} :
 -- imply
@@ -83,8 +84,6 @@ lemma isParkingFunction_iff_card_filter_le
           (Finset.univ.filter (fun i : Fin n ↦ f i ≤ p)).card at hp
       omega
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

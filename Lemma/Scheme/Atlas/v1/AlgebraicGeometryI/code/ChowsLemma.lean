@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.ChowsLemma.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ChowsLemma.Part2
 open Polynomial ChowBlowup
 open AlgebraicGeometry CategoryTheory Limits
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [algebraMap_reesAlgebra_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
 -/
 @[path]
-lemma algebraMap_reesAlgebra_injective
+private lemma main
   {R : Type u}
   [CommRing R]
   {I : Ideal R} :
@@ -24,11 +27,17 @@ end ChowStatement
 section ChowsLemmaSchemeTheoretic
 open AlgebraicGeometry CategoryTheory Limits
 
+
+/--
+[algebraMap_reesAlgebra_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
+-/
+public abbrev algebraMap_reesAlgebra_injective := @_root_.main
+
 /--
 [chows_lemma'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
 -/
 @[path]
-lemma chows_lemma'
+private lemma chows_lemma'_path
   {S : Scheme.{u}}
   {X : Scheme.{u}}
   {f : X ⟶ S}
@@ -43,11 +52,17 @@ lemma chows_lemma'
   exact ⟨X_tilde, hX_tilde_proj, hbir⟩
 end ChowsLemmaSchemeTheoretic
 
+
+/--
+[chows_lemma'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
+-/
+public abbrev chows_lemma' := @_root_.chows_lemma'_path
+
 /--
 [coeff_finset_sum_monomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
 -/
 @[path]
-private lemma coeff_finset_sum_monomial_eq
+private lemma coeff_finset_sum_monomial_eq_path
   [CommRing R]
   {s : Finset ℕ}
   {g : ℕ → R}
@@ -57,11 +72,17 @@ private lemma coeff_finset_sum_monomial_eq
 -- proof
   apply coeff_finset_sum_monomial i
 
+
+/--
+[coeff_finset_sum_monomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
+-/
+public abbrev coeff_finset_sum_monomial_eq := @_root_.coeff_finset_sum_monomial_eq_path
+
 /--
 [mem_reesAlgebra_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
 -/
 @[path]
-private lemma mem_reesAlgebra_map_eq
+private lemma mem_reesAlgebra_map_eq_path
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -76,11 +97,17 @@ private lemma mem_reesAlgebra_map_eq
 -- proof
   apply ChowBlowup.mem_reesAlgebra_map f I p hp
 
+
+/--
+[mem_reesAlgebra_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
+-/
+public abbrev mem_reesAlgebra_map_eq := @_root_.mem_reesAlgebra_map_eq_path
+
 /--
 [symm_mem_ideal_pow_of_mem_map_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
 -/
 @[path]
-private lemma symm_mem_ideal_pow_of_mem_map_pow_eq
+private lemma symm_mem_ideal_pow_of_mem_map_pow_eq_path
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -96,11 +123,17 @@ private lemma symm_mem_ideal_pow_of_mem_map_pow_eq
 -- proof
   apply ChowBlowup.symm_mem_ideal_pow_of_mem_map_pow e I i s h
 
+
+/--
+[symm_mem_ideal_pow_of_mem_map_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
+-/
+public abbrev symm_mem_ideal_pow_of_mem_map_pow_eq := @_root_.symm_mem_ideal_pow_of_mem_map_pow_eq_path
+
 /--
 [mem_reesAlgebra_map_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
 -/
 @[path]
-private lemma mem_reesAlgebra_map_symm_eq
+private lemma mem_reesAlgebra_map_symm_eq_path
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -115,11 +148,17 @@ private lemma mem_reesAlgebra_map_symm_eq
 -- proof
   apply ChowBlowup.mem_reesAlgebra_map_symm e I q hq
 
+
+/--
+[mem_reesAlgebra_map_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
+-/
+public abbrev mem_reesAlgebra_map_symm_eq := @_root_.mem_reesAlgebra_map_symm_eq_path
+
 /--
 [reesAlgebra_comap_to_rees_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowsLemma.lean)
 -/
 @[path]
-private lemma reesAlgebra_comap_to_rees_surjective_eq
+private lemma reesAlgebra_comap_to_rees_surjective_eq_path
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -137,3 +176,4 @@ private lemma reesAlgebra_comap_to_rees_surjective_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.Integration
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.Integration
 open DifferentialFormSpace StokesIntegration
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace StokesIntegration
 
 /--
 [inner_product_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/Integration.lean)
 -/
 @[path]
-lemma inner_product_linear
+private lemma main
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {p : ℕ}
@@ -25,15 +26,19 @@ lemma inner_product_linear
   rw [S.wedge_star_linear_left]
   simp [← S.linear_integrate_eq, map_add, map_smul]
 
-end StokesIntegration
 
-namespace StokesIntegration
+/--
+[inner_product_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/Integration.lean)
+-/
+public abbrev StokesIntegration.inner_product_linear := @_root_.main
+
+
 
 /--
 [stokes_adjoint_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/Integration.lean)
 -/
 @[path]
-lemma stokes_adjoint_identity
+private lemma stokes_adjoint_identity_path
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {p : ℕ}
@@ -47,7 +52,6 @@ lemma stokes_adjoint_identity
   unfold inner_prod
   exact S.leibniz_rule p α β
 
-end StokesIntegration
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.RingTheory.GradedAlgebra.MultigradedBaseChangedDifferential
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.RingTheory.GradedAlgebra.MultigradedBaseChangedDifferential
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [MultigradedFreeResolution.baseChangedDifferential_preservesDegree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/GradedAlgebra/MultigradedBaseChangedDifferential.lean)
 -/
 @[path]
-private lemma MultigradedFreeResolution_baseChangedDifferential_preservesDegree_eq
+private lemma main
   :
 -- imply
   {K : Type u} [Field K] {n : ℕ}
@@ -26,3 +29,4 @@ private lemma MultigradedFreeResolution_baseChangedDifferential_preservesDegree_
 
 
 -- created on 2026-10-20
+-- updated on 2026-12-30

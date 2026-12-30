@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraNotes.code.Ideals
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AlgebraNotes.code.Ideals
 open Ideals
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Ideals
 
 /--
 [isMaximal_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Ideals.lean)
 -/
 @[path]
-lemma isMaximal_iff
+private lemma main
   {R : Type*}
   [CommRing R]
   {I : Ideal R} :
@@ -30,7 +31,6 @@ lemma isMaximal_iff
     · exact absurd hIJ (h ▸ lt_irrefl I)
     · exact h
 
-end Ideals
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

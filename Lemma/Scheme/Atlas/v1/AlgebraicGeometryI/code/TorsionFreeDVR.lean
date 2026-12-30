@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.TorsionFreeDVR
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.TorsionFreeDVR
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [dvr_fg_torsionFree_is_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
 -/
 @[path]
-lemma dvr_fg_torsionFree_is_free
+private lemma main
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -22,11 +25,17 @@ lemma dvr_fg_torsionFree_is_free
 -- proof
   inferInstance
 
+
+/--
+[dvr_fg_torsionFree_is_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
+-/
+public abbrev dvr_fg_torsionFree_is_free := @_root_.main
+
 /--
 [dvr_torsionSplitting](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
 -/
 @[path]
-lemma dvr_torsionSplitting
+private lemma dvr_torsionSplitting_path
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -46,11 +55,17 @@ lemma dvr_torsionSplitting
     (by simp [Submodule.range_subtype, Submodule.ker_mkQ]) hf⟩
 universe u v
 
+
+/--
+[dvr_torsionSplitting](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
+-/
+public abbrev dvr_torsionSplitting := @_root_.dvr_torsionSplitting_path
+
 /--
 [dvr_fg_structure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
 -/
 @[path]
-lemma dvr_fg_structure
+private lemma dvr_fg_structure_path
   {R : Type u}
   [CommRing R]
   [IsDomain R]
@@ -64,11 +79,17 @@ lemma dvr_fg_structure
 -- proof
   Module.equiv_free_prod_directSum R M
 
+
+/--
+[dvr_fg_structure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
+-/
+public abbrev dvr_fg_structure := @_root_.dvr_fg_structure_path
+
 /--
 [dvr_quotient_torsion_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
 -/
 @[path]
-lemma dvr_quotient_torsion_free
+private lemma dvr_quotient_torsion_free_path
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -82,11 +103,17 @@ lemma dvr_quotient_torsion_free
 -- proof
   inferInstance
 
+
+/--
+[dvr_quotient_torsion_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
+-/
+public abbrev dvr_quotient_torsion_free := @_root_.dvr_quotient_torsion_free_path
+
 /--
 [dvr_free_iff_torsionFree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TorsionFreeDVR.lean)
 -/
 @[path]
-lemma dvr_free_iff_torsionFree
+private lemma dvr_free_iff_torsionFree_path
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -102,3 +129,4 @@ lemma dvr_free_iff_torsionFree
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

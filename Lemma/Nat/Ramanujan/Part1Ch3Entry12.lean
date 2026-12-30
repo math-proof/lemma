@@ -1,30 +1,34 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch3Entry12
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch3Entry12
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Entry12
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
 
 /--
 [aux_summ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
 -/
 @[path]
-private lemma aux_summ (s : ℤ) (n a : ℂ)
+private lemma main (s : ℤ) (n a : ℂ)
   (ha : ‖a‖ > Real.exp 1 ∨ (a = (Real.exp 1 : ℂ) ∧ s ≤ -2)) :
   Summable (fun k : ℕ => (n + (k : ℂ)) ^ (s + 1 + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))) :=
   (Entry12SummableSuccN.ramanujan_part1_ch3_entry12_summable_succ_n_general s n a ha).of_norm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
+/--
+[aux_summ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12.aux_summ := @_root_.main
+
 
 /--
 [aux_pointwise](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
 -/
 @[path]
-private lemma aux_pointwise (r : ℤ) (n a : ℂ) (k : ℕ)
+private lemma aux_pointwise_path (r : ℤ) (n a : ℂ) (k : ℕ)
   (ha0 : a ≠ 0)
   (hn : ∀ k : ℕ, r + (k : ℤ) < 0 → n + (k : ℂ) ≠ 0) :
   (n + (k : ℂ)) ^ (r + 1 + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))
@@ -57,15 +61,18 @@ private lemma aux_pointwise (r : ℤ) (n a : ℂ) (k : ℕ)
   · field_simp
   · field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
+/--
+[aux_pointwise](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12.aux_pointwise := @_root_.aux_pointwise_path
+
 
 /--
 [aux_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
 -/
 @[path]
-private lemma aux_shift (r : ℤ) (n a : ℂ) (ha0 : a ≠ 0)
+private lemma aux_shift_path (r : ℤ) (n a : ℂ) (ha0 : a ≠ 0)
   (Hh : Summable (fun k : ℕ =>
     (k : ℂ) * ((n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))))) :
   ∑' k : ℕ, (k : ℂ) * ((n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ)))
@@ -99,15 +106,18 @@ private lemma aux_shift (r : ℤ) (n a : ℂ) (ha0 : a ≠ 0)
   intro k
   exact hsucc k
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
+/--
+[aux_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12.aux_shift := @_root_.aux_shift_path
+
 
 /--
 [aux_g](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
 -/
 @[path]
-private lemma aux_g (r : ℤ) (n a : ℂ) (ha0 : a ≠ 0) (k : ℕ) :
+private lemma aux_g_path (r : ℤ) (n a : ℂ) (ha0 : a ≠ 0) (k : ℕ) :
   (n + 1 + (k : ℂ)) ^ (r + 1 + (k : ℤ)) / (a ^ (k + 1) * (k.factorial : ℂ))
     = (1 / a) * ((n + 1 + (k : ℂ)) ^ (r + 1 + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))) := by
   have hden : a ^ k * (k.factorial : ℂ) ≠ 0 :=
@@ -115,15 +125,18 @@ private lemma aux_g (r : ℤ) (n a : ℂ) (ha0 : a ≠ 0) (k : ℕ) :
   field_simp
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
+/--
+[aux_g](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12.aux_g := @_root_.aux_g_path
+
 
 /--
 [main_assemble](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
 -/
 @[path]
-private lemma main_assemble (r : ℤ) (n a : ℂ)
+private lemma main_assemble_path (r : ℤ) (n a : ℂ)
   (ha0 : a ≠ 0)
   (hn : ∀ k : ℕ, r + (k : ℤ) < 0 → n + (k : ℂ) ≠ 0)
   (S2 : Summable (fun k : ℕ => (n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))))
@@ -133,7 +146,7 @@ private lemma main_assemble (r : ℤ) (n a : ℂ)
       (n + (k : ℂ)) ^ (r + 1 + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))
       = n * ((n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ)))
         + (k : ℂ) * ((n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))) :=
-    fun k => aux_pointwise r n a k ha0 hn
+    fun k => aux_pointwise_path r n a k ha0 hn
   have e1 : (∑' k : ℕ, (n + (k : ℂ)) ^ (r + 1 + (k : ℤ)) / (a ^ k * (k.factorial : ℂ)))
       = ∑' k : ℕ, (n * ((n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ)))
         + (k : ℂ) * ((n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ)))) :=
@@ -148,26 +161,29 @@ private lemma main_assemble (r : ℤ) (n a : ℂ)
   have e3 : (∑' k : ℕ, n * ((n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))))
       = n * ∑' k : ℕ, (n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ)) :=
     tsum_mul_left
-  have e4a := aux_shift r n a ha0 S4
+  have e4a := aux_shift_path r n a ha0 S4
   have e4b : (∑' k : ℕ, (n + 1 + (k : ℂ)) ^ (r + 1 + (k : ℤ)) / (a ^ (k + 1) * (k.factorial : ℂ)))
       = (1 / a) * ∑' k : ℕ, (n + 1 + (k : ℂ)) ^ (r + 1 + (k : ℤ)) / (a ^ k * (k.factorial : ℂ)) := by
     rw [← tsum_mul_left]
     apply tsum_congr
     intro k
-    exact aux_g r n a ha0 k
+    exact aux_g_path r n a ha0 k
   show F (r + 1) n a = n * F r n a + (1 / a) * F (r + 1) (n + 1) a
   unfold F
   rw [e1, e2, e3, e4a, e4b]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
+/--
+[main_assemble](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12.main_assemble := @_root_.main_assemble_path
+
 
 /--
 [ramanujan_part1_ch3_entry12](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_entry12
+private lemma ramanujan_part1_ch3_entry12_path
   (r : ℤ)
   (n a : ℂ)
 -- given
@@ -183,16 +199,14 @@ lemma ramanujan_part1_ch3_entry12
     · rw [heq, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos 1)]
       exact Real.exp_pos 1
   have hS2 : Summable (fun k : ℕ => (n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ))) :=
-    (aux_summ (r - 1) n a (ha.imp id fun h => ⟨h.1, by linarith [h.2]⟩)).congr fun k => by
+    (main (r - 1) n a (ha.imp id fun h => ⟨h.1, by linarith [h.2]⟩)).congr fun k => by
       rw [sub_add_cancel]
   have hS4 : Summable (fun k : ℕ => (k : ℂ) * ((n + (k : ℂ)) ^ (r + (k : ℤ)) / (a ^ k * (k.factorial : ℂ)))) :=
-    ((aux_summ r n a ha).sub (hS2.mul_left n)).congr fun k => by
-      rw [aux_pointwise r n a k ha0 hn]
+    ((main r n a ha).sub (hS2.mul_left n)).congr fun k => by
+      rw [aux_pointwise_path r n a k ha0 hn]
       ring
-  exact main_assemble r n a ha0 hn hS2 hS4
-
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12
+  exact main_assemble_path r n a ha0 hn hS2 hS4
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

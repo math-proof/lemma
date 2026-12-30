@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.IntroductionToFunctionalAnalysis.code.LpSpaces
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.IntroductionToFunctionalAnalysis.code.LpSpaces
 open MeasureTheory
 open scoped ENNReal NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [eLpNormEssSup_eq_enorm_continuousMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma eLpNormEssSup_eq_enorm_continuousMap
+private lemma main
   [TopologicalSpace α]
   [CompactSpace α]
   [MeasurableSpace α]
@@ -39,11 +42,17 @@ lemma eLpNormEssSup_eq_enorm_continuousMap
   rw [h_essSup_eq]
   exact (ContinuousMap.enorm_eq_iSup_enorm f).symm
 
+
+/--
+[eLpNormEssSup_eq_enorm_continuousMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev eLpNormEssSup_eq_enorm_continuousMap := @_root_.main
+
 /--
 [essSup_properties](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma essSup_properties
+private lemma essSup_properties_path
   [MeasurableSpace α]
   {_μ : Measure α}
   [NormedAddCommGroup E] :
@@ -56,13 +65,19 @@ lemma essSup_properties
 -- proof
   ⟨fun {_} [_] {_} {_} [_] _ => ae_le_eLpNormEssSup,
     fun {_} [_] [_] [_] [_] {_} [_] {_} [_] f =>
-      eLpNormEssSup_eq_enorm_continuousMap (f := f)⟩
+      main (f := f)⟩
+
+
+/--
+[essSup_properties](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev essSup_properties := @_root_.essSup_properties_path
 
 /--
 [holder_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma holder_integrable
+private lemma holder_integrable_path
   [MeasurableSpace α]
   {μ : Measure α}
   [NormedField 𝕜]
@@ -77,11 +92,17 @@ lemma holder_integrable
 -- proof
   hf.integrable_mul hg
 
+
+/--
+[holder_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev holder_integrable := @_root_.holder_integrable_path
+
 /--
 [holder_eLpNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma holder_eLpNorm
+private lemma holder_eLpNorm_path
   [MeasurableSpace α]
   {μ : Measure α}
   [NormedField 𝕜]
@@ -99,11 +120,17 @@ lemma holder_eLpNorm
       (φ := f) (f := g) hf.aestronglyMeasurable hg.aestronglyMeasurable
   simpa [smul_eq_mul] using h
 
+
+/--
+[holder_eLpNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev holder_eLpNorm := @_root_.holder_eLpNorm_path
+
 /--
 [holder_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma holder_inequality
+private lemma holder_inequality_path
   [MeasurableSpace α]
   {μ : Measure α}
   [NormedField 𝕜]
@@ -117,13 +144,19 @@ lemma holder_inequality
   Integrable (f * g) μ ∧
     MeasureTheory.eLpNorm (f * g) 1 μ ≤ MeasureTheory.eLpNorm f p μ * MeasureTheory.eLpNorm g q μ :=
 -- proof
-  ⟨holder_integrable hf hg, holder_eLpNorm hf hg⟩
+  ⟨holder_integrable_path hf hg, holder_eLpNorm_path hf hg⟩
+
+
+/--
+[holder_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev holder_inequality := @_root_.holder_inequality_path
 
 /--
 [minkowski_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma minkowski_inequality
+private lemma minkowski_inequality_path
   [MeasurableSpace α]
   {μ : Measure α}
   [NormedAddCommGroup E]
@@ -138,11 +171,17 @@ lemma minkowski_inequality
 -- proof
   MeasureTheory.eLpNorm_add_le hp
 
+
+/--
+[minkowski_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev minkowski_inequality := @_root_.minkowski_inequality_path
+
 /--
 [riesz_fischer_Lp_completeSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma riesz_fischer_Lp_completeSpace
+private lemma riesz_fischer_Lp_completeSpace_path
   [MeasurableSpace α]
   {μ : Measure α}
   [NormedAddCommGroup E]
@@ -154,11 +193,17 @@ lemma riesz_fischer_Lp_completeSpace
 -- proof
   MeasureTheory.Lp.instCompleteSpace
 
+
+/--
+[riesz_fischer_Lp_completeSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev riesz_fischer_Lp_completeSpace := @_root_.riesz_fischer_Lp_completeSpace_path
+
 /--
 [lintegral_eq_iSup_lintegral_Icc_inter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma lintegral_eq_iSup_lintegral_Icc_inter
+private lemma lintegral_eq_iSup_lintegral_Icc_inter_path
   {S : Set ℝ}
 -- given
   (hS : MeasurableSet S)
@@ -201,11 +246,17 @@ lemma lintegral_eq_iSup_lintegral_Icc_inter
     fun n => hg.indicator (measurableSet_Icc.inter hS)
   rw [← h_sup, lintegral_iSup h_meas h_mono]
 
+
+/--
+[lintegral_eq_iSup_lintegral_Icc_inter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev lintegral_eq_iSup_lintegral_Icc_inter := @_root_.lintegral_eq_iSup_lintegral_Icc_inter_path
+
 /--
 [memLp_iff_iSup_lintegral_Icc_inter_lt_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma memLp_iff_iSup_lintegral_Icc_inter_lt_top
+private lemma memLp_iff_iSup_lintegral_Icc_inter_lt_top_path
   [NormedAddCommGroup F]
   [MeasurableSpace F]
   [BorelSpace F]
@@ -225,18 +276,24 @@ lemma memLp_iff_iSup_lintegral_Icc_inter_lt_top
   have hf_aes : AEStronglyMeasurable f (volume.restrict S) := hf.aestronglyMeasurable.restrict
   constructor
   · intro hfp
-    rw [← lintegral_eq_iSup_lintegral_Icc_inter hS _ (by measurability)]
+    rw [← lintegral_eq_iSup_lintegral_Icc_inter_path hS _ (by measurability)]
     exact (eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top
       hp_ne_zero hp_ne_top hf_aes).mp hfp
   · intro h
     rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hp_ne_zero hp_ne_top hf_aes]
-    rwa [lintegral_eq_iSup_lintegral_Icc_inter hS _ (by measurability)]
+    rwa [lintegral_eq_iSup_lintegral_Icc_inter_path hS _ (by measurability)]
+
+
+/--
+[memLp_iff_iSup_lintegral_Icc_inter_lt_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
+-/
+public abbrev memLp_iff_iSup_lintegral_Icc_inter_lt_top := @_root_.memLp_iff_iSup_lintegral_Icc_inter_lt_top_path
 
 /--
 [memLp_of_polynomial_decay](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/LpSpaces.lean)
 -/
 @[path]
-lemma memLp_of_polynomial_decay
+private lemma memLp_of_polynomial_decay_path
   [NormedAddCommGroup E]
   {f : ℝ → E}
   {C : ℝ}
@@ -301,5 +358,6 @@ lemma memLp_of_polynomial_decay
     rw [← lintegral_enorm_of_nonneg (fun x => Real.rpow_nonneg (by positivity) _)]
     exact hasFiniteIntegral_iff_enorm.mp hint.hasFiniteIntegral
 
+
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

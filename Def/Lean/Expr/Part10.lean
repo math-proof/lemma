@@ -147,6 +147,7 @@ e = {e}, e = {← ppExpr e}, e.type = {← inferType e}"
     | `Matrix.hadamard
     | `HSMul.hSMul
     | `Bullet.bullet
+    | `Matrix.vecMul
     | `Matrix.mulVec
     | `dotProduct =>
       return .Operator (.BinaryInfix ⟨declName⟩)

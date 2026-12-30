@@ -1,3 +1,5 @@
+import Lemma.Matrix.Eq_Vstack_VecMulSoftmaxVecMul_T_VstackGetS.All_Eq_Stack_VecMulSoftmaxVecMul_T_Get_SliceAdd_1
+import Lemma.Matrix.Eq_Vstack_VecMulSoftmaxVecMul_T_VstackGetS.All_Eq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
 import Instance.Coe.FunctionFin.FunctionFin1FunctionFin
 import Instance.Coe.FunctionFin_Function.Matrix_Fin
 import Theorem.GetElem.EqGet.Nat.FunctionNat
@@ -5,7 +7,7 @@ import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Instance.LinearAlgebra.Matrix.FunSlice
 import Lemma.Matrix.XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
-import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice
+import Lemma.Vector.GetGetSlice.eq.Get_Add.of.GtSubMin
 open Matrix Hyperreal Vector
 open scoped Matrix
 set_option maxHeartbeats 800000
@@ -24,61 +26,103 @@ private lemma score_coe
   simp_rw [hmul]
   exact (map_sum Hyperreal.coeRingHom.toRingHom (fun a => q[a] * k[a]) Finset.univ).symm
 
-private lemma window_bound
-  {n s₀ t : ℕ}
+private lemma read_coe
+  {m d : ℕ}
 -- given
-  (h₀ : s₀ ≤ n)
-  (h₁ : t < n - s₀ + 1) :
+  (q : Fin d → ℝ) (K V : ℝ ^ (m × d)) (a : Fin d) :
 -- imply
-  s₀ + t < n + 1 := by
+  (↑(((q ᵥ* Kᵀ).softmax ᵥ* V) a) : ℝ*) =
+    (((fun b => (q b : ℝ*)) ᵥ* (K : ℝ* ^ (m × d))ᵀ).softmax ᵥ* (V : ℝ* ^ (m × d))) a := by
 -- proof
-  simpa [Nat.add_sub_of_le h₀] using
-    Nat.lt_succ_of_le (Nat.add_le_add_left (Nat.le_of_lt_succ h₁) s₀)
+  let x := q ᵥ* Kᵀ
+  have hx : (fun b => (q b : ℝ*)) ᵥ* (K : ℝ* ^ (m × d))ᵀ = fun i => (x i : ℝ*) := by
+    funext i
+    exact score_coe q K[i]
+  rw [hx]
+  have hs (i : Fin m) : (x.softmax i : ℝ*) = (fun j => (x j : ℝ*)).softmax i := by
+    unfold Function.softmax Function.sum
+    rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
+    change Hyperreal.coeRingHom (Exp.exp (x i) / ∑ j, Exp.exp (x j)) =
+      Exp.exp (x i : ℝ*) / ∑ j, Exp.exp (x j : ℝ*)
+    rw [map_div₀, map_sum]
+    rfl
+  change Hyperreal.coeRingHom (∑ i, x.softmax i * V i a) = _
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_mul]
+  exact congrArg (· * (V i a : ℝ*)) (hs i)
 
-private lemma sum_window
-  [AddCommMonoid M]
-  {n s₀ w : ℕ}
-  {F : Fin (n + 1) → M}
+private lemma slice_read
+  {k d t : ℕ}
 -- given
-  (h₀ : s₀ ≤ n)
-  (h₁ : w = n - s₀)
-  (h₂ : ∀ j : Fin (n + 1), ((j : ℕ) < s₀) → F[j] = 0) :
+  (q : Fin d → ℝ) (K V : ℕ → Fin d → ℝ) (s : ℕ) (h : t ≤ k) :
 -- imply
-  ∑ j : Fin (n + 1), F[j] =
-    ∑ t : Fin (w + 1),
-      F[s₀ + (t : ℕ)]'
-        (window_bound h₀ (Eq.mp (congrArg (fun x => (t : ℕ) < x + 1) h₁) t.isLt)) := by
+  (q ᵥ* (Function.getSliceFin (K[:k] : ℝ ^ (k × d)) ⟨s, t, 1⟩ : ℝ ^ (_ × d))ᵀ).softmax ᵥ* (Function.getSliceFin (V[:k] : ℝ ^ (k × d)) ⟨s, t, 1⟩ : ℝ ^ (_ × d)) =
+    (q ᵥ* (K[s:t] : ℝ ^ (_ × d))ᵀ).softmax ᵥ* (V[s:t] : ℝ ^ (_ × d)) := by
 -- proof
-  suffices hraw :
-    ∑ j : Fin (n + 1), F[j] =
-      ∑ t : Fin (n - s₀ + 1),
-        F[s₀ + (t : ℕ)]'(window_bound h₀ t.isLt) by
-    exact hraw.trans (Fintype.sum_equiv (finCongr (by rw [h₁]))
-      (fun t => F[s₀ + (t : ℕ)]'(window_bound h₀ t.isLt))
-      (fun t => F[s₀ + (t : ℕ)]'
-        (window_bound h₀ (Eq.mp (congrArg (fun x => (t : ℕ) < x + 1) h₁) t.isLt)))
-      (fun t => by simp))
-  let s : Set (Fin (n + 1)) := {j | s₀ ≤ (j : ℕ)}
-  have hsum : ∑ j : Fin (n + 1), F[j] = ∑ j : s, F[(↑j : ℕ)]'j.1.isLt :=
-    Finset.sum_congr_set s F (fun j => F[(↑j : ℕ)]'j.1.isLt) (fun _ _ => rfl)
-      (fun j hj => h₂ j (Nat.lt_of_not_le (by simpa [s] using hj)))
-  let e : Fin (n - s₀ + 1) ≃ s :=
-    { toFun := fun t =>
-        ⟨⟨s₀ + (t : ℕ), window_bound h₀ t.isLt⟩, Nat.le_add_right _ _⟩
-      invFun := fun j =>
-        ⟨j.1.1 - s₀, Nat.lt_succ_of_le (Nat.sub_le_sub_right (Nat.le_of_lt_succ j.1.isLt) s₀)⟩
-      left_inv := fun t => by
-        ext
-        simp
-      right_inv := fun j => by
-        ext
-        exact Nat.add_sub_of_le j.2 }
-  have hcomp : ∑ j : s, F[(↑j : ℕ)]'j.1.isLt =
-      ∑ t : Fin (n - s₀ + 1), F[(↑(e t) : ℕ)]'(e t).1.isLt :=
-    (Equiv.sum_comp e (fun j => F[(↑j : ℕ)]'j.1.isLt)).symm
-  rw [hsum, hcomp]
-  refine Finset.sum_congr rfl fun t _ => ?_
-  congr 1
+  let rows (X : ℕ → Fin d → ℝ) (m : ℕ) : ℝ ^ (m × d) := [i < m] X[(i : ℕ) + s]
+  let u : Slice := ⟨s, t, 1⟩
+  have he (X : ℕ → Fin d → ℝ) :
+    (Function.getSliceFin (X[:k] : ℝ ^ (k × d)) u : ℝ ^ (_ × d)) = rows X (u.length k) := by
+    funext i
+    have hi : i.val < t ⊓ k - s := by simpa [u, List.LengthSlice.eq.SubMin] using i.isLt
+    have hi' := GetGetSlice.eq.Get_Add.of.GtSubMin.fun hi (X[:k] : ℝ ^ (k × d))
+    change Function.getSliceFin (X[:k] : ℝ ^ (k × d)) u i = _
+    exact hi'.trans (congrArg X (s.add_comm i.val))
+  let read (m : ℕ) := (q ᵥ* (rows K m)ᵀ).softmax ᵥ* rows V m
+  rw [he K, he V]
+  exact congrArg read ((List.LengthSlice.eq.SubMin t k s).trans (by simp [inf_eq_left.mpr h]))
+
+private lemma masked_rows
+  {l k d_z : ℕ}
+  {Z : (n : ℕ) → ℝ ^ (n × d_z)}
+  {Q K V : ℕ → Fin d_z → ℝ}
+-- given
+  (h : (Z k : ℝ* ^ (k × d_z)) ≈
+      (((Q[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z)) * ((K[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z))ᵀ + ((𝟙[k, k] : ℝ* ^ (k × k)).tril.triu (-l) - (𝟙[k, k] : ℝ* ^ (k × k))) * ∞).softmax * ((V[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z))) :
+-- imply
+  let lift (X : ℕ → Fin d_z → ℝ) (i : ℕ) (b : Fin d_z) := (X i b : ℝ*)
+  let R (k : ℕ) : ℝ* ^ (k × d_z) := [i < k]
+    (lift Q i ᵥ* ((lift K)[((i : ℕ) - l : ℕ):(i : ℕ) + 1] : ℝ* ^ (_ × d_z))ᵀ).softmax ᵥ* ((lift V)[((i : ℕ) - l : ℕ):(i : ℕ) + 1] : ℝ* ^ (_ × d_z))
+  (Z k : ℝ* ^ (k × d_z)) ≈ R k := by
+-- proof
+  intro lift R
+  let Qk : ℝ ^ (k × d_z) := Q[:k]
+  let Kk : ℝ ^ (k × d_z) := K[:k]
+  let Vk : ℝ ^ (k × d_z) := V[:k]
+  have hm : (Qk : ℝ* ^ (k × d_z)) * (Kk : ℝ* ^ (k × d_z))ᵀ = ↑(Qk * Kkᵀ) := by
+    ext i j
+    exact score_coe (Qk i) (Kk j)
+  have hz := h
+  erw [hm] at hz
+  intro i a
+  refine (hz i a).trans ((XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1 (l := l) Qk Kk Vk i a).trans (XEq.of.Eq ?_))
+  have he := slice_read (Qk i) K V (i.val - l) i.isLt
+  refine (congrArg (fun v : Fin d_z → ℝ => (v a : ℝ*)) he).trans ?_
+  exact read_coe (Qk i) (K[(i.val - l : ℕ):(i.val + 1 : ℕ)] : ℝ ^ (_ × d_z)) (V[(i.val - l : ℕ):(i.val + 1 : ℕ)] : ℝ ^ (_ × d_z)) a
+
+private lemma append_step
+  {n d : ℕ}
+  {X Y : ℝ* ^ (n × d)}
+  {X' Y' : ℝ* ^ (n + 1 × d)}
+  {A B : ℝ* ^ (1 × d)}
+-- given
+  (h₀ : X ≈ Y)
+  (h₁ : X' ≈ Y')
+  (h₂ : Y' = Y.vstack A)
+  (h₃ : A = B) :
+-- imply
+  X' ≈ X.vstack B := by
+-- proof
+  rw [h₂, h₃] at h₁
+  intro i a
+  refine (h₁ i a).trans ?_
+  if hi : i.val < n then
+    simp only [Matrix.vstack, Matrix.of_apply, dite_eq_left hi]
+    exact (h₀ ⟨i, hi⟩ a).symm
+  else
+    simp only [Matrix.vstack, Matrix.of_apply, dite_eq_right hi]
+    exact XEq.of.Eq rfl
 
 /-- The factor `/ √(d_z : ℝ*)` is omitted because it can be absorbed into `Q`. -/
 @[path]
@@ -103,316 +147,61 @@ private lemma main
             ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
         (V[n] : ℝ* ^ (1 × d_z))) := by
 -- proof
-  intro i a
-  let raw (p q : ℕ) : ℝ :=
-    ∑ b : Fin d_z, Q[p][b] * K[q][b]
-  let keep (u v : ℤ) : Bool :=
-    decide (-↑l ≤ v - u ∧ v - u ≤ 0)
-  let e (p q : ℕ) : ℝ :=
-    if keep (p : ℤ) (q : ℤ) then Real.exp (raw p q) else 0
-  let D (k : ℕ) (i : Fin k) : ℝ :=
-    ∑ j : Fin k, e (i : ℕ) (j : ℕ)
-  let ideal (k : ℕ) (i : Fin k) (a : Fin d_z) : ℝ* :=
-    ∑ j : Fin k,
-      ↑(e (i : ℕ) (j : ℕ)) / ↑(D k i) * (V[(j : ℕ)][a] : ℝ*)
-  have attn_ok (k : ℕ) (i : Fin k) (a : Fin d_z) :
-    (Z k : ℝ* ^ (k × d_z)) i a ≈ ideal k i a := by
-    let Qk : ℝ ^ (k × d_z) := Q[:k]
-    let Kk : ℝ ^ (k × d_z) := K[:k]
-    let Vk : ℝ ^ (k × d_z) := V[:k]
-    have hscoreM :
-      ((Qk : ℝ* ^ (k × d_z)) * (Kk : ℝ* ^ (k × d_z))ᵀ) =
-        ↑(Qk * Kkᵀ) := by
+  let lift (X : ℕ → Fin d_z → ℝ) (i : ℕ) (b : Fin d_z) := (X i b : ℝ*)
+  let R (k : ℕ) : ℝ* ^ (k × d_z) := [i < k]
+    (lift Q i ᵥ* ((lift K)[((i : ℕ) - l : ℕ):(i : ℕ) + 1] : ℝ* ^ (_ × d_z))ᵀ).softmax ᵥ* ((lift V)[((i : ℕ) - l : ℕ):(i : ℕ) + 1] : ℝ* ^ (_ × d_z))
+  have hR (k : ℕ) : (Z k : ℝ* ^ (k × d_z)) ≈ R k := masked_rows (l := l) (Z := Z) (Q := Q) (K := K) (V := V) (k := k) (h k)
+  refine append_step (hR n) (hR (n + 1))
+    (Eq_Vstack_VecMulSoftmaxVecMul_T_VstackGetS.All_Eq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
+      (n := n) (l := l) (Z := R) (Q := lift Q) (K := lift K) (V := lift V) (fun _ => rfl)) ?_
+  ext i a
+  let cache (X : ℕ → Fin d_z → ℝ) (s : ℕ) :=
+    ((lift X)[s:n] : ℝ* ^ (_ × d_z)).vstack ((lift X)[n] : Fin 1 → Fin d_z → ℝ*)
+  let row (s : ℕ) := ((lift Q n ᵥ* (cache K s)ᵀ).softmax ᵥ* cache V s) a
+  change row (n - l) = row ((n : ℤ) - l).toNat
+  exact congrArg row (by omega)
+
+/--
+Full-context causal attention keeps every past key and value. Appending a token
+leaves earlier outputs unchanged and adds one row computed from the new query
+and the updated KV cache. The query absorbs the inverse square root scale.
+-/
+@[path]
+private lemma full_context
+  {n d_z : ℕ}
+  {Z : (n : ℕ) → ℝ ^ (n × d_z)}
+  {Q K V : ℕ → Fin d_z → ℝ}
+-- given
+  (h : ∀ n,
+    (Z n : ℝ* ^ (n × d_z)) ≈
+      (((Q[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) * ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))ᵀ + ((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))) :
+-- imply
+  (Z (n + 1) : ℝ* ^ (n + 1 × d_z)) ≈
+    (Z n : ℝ* ^ (n × d_z)).vstack
+      (((Q[n] : ℝ* ^ (1 × d_z)) * (Matrix.vstack
+        ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))
+        (K[n] : ℝ* ^ (1 × d_z)))ᵀ).softmax * Matrix.vstack
+        ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))
+        (V[n] : ℝ* ^ (1 × d_z))) := by
+-- proof
+  let lift (X : ℕ → Fin d_z → ℝ) (i : ℕ) (b : Fin d_z) := (X i b : ℝ*)
+  let R (k : ℕ) : ℝ* ^ (k × d_z) := [i < k]
+    (lift Q i ᵥ* ((lift K)[:(i : ℕ) + 1] : ℝ* ^ (_ × d_z))ᵀ).softmax ᵥ* ((lift V)[:(i : ℕ) + 1] : ℝ* ^ (_ × d_z))
+  have hR (k : ℕ) : (Z k : ℝ* ^ (k × d_z)) ≈ R k := by
+    have mask (A : ℝ* ^ (k × k)) : A.triu (-(k : ℤ)) = A := by
       ext i j
-      simp only [Qk, Kk, Matrix.mul_apply, Matrix.transpose_apply,
-        Matrix.of_apply, Function.getSlice, FunSlice.slice]
-      exact score_coe (fun b => Q[(i : ℕ)][b]) (fun b => K[(j : ℕ)][b])
-    have ht := XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
-      (l := l) Qk Kk Vk
-    dsimp only [Qk, Kk, Vk] at ht
-    have hk := h k
-    rw [show ((Q[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z)) =
-      (Qk : ℝ* ^ (k × d_z)) from rfl] at hk
-    rw [show ((K[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z)) =
-      (Kk : ℝ* ^ (k × d_z)) from rfl] at hk
-    rw [hscoreM] at hk
-    refine (hk i a).trans ((ht i a).trans (XEq.of.Eq ?_))
-    simp only [Matrix.of_apply]
-    let x := Qk[i] ᵥ* Kk[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]ᵀ
-    let Vs := Vk[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]
-    change (↑((x.softmax ᵥ* Vs) a) : ℝ*) = ideal k i a
-    have hsoft : (x.softmax ᵥ* Vs) a = (x.exp ᵥ* Vs / x.exp.sum) a := by
-      unfold Function.softmax
-      simp only [Function.exp, Matrix.vecMul, dotProduct, Function.sum,
-        finsum_eq_sum_of_fintype]
-      change (∑ j, (Exp.exp (x j) / (∑ j, Exp.exp (x j))) * Vs j a) =
-        ((∑ j, Exp.exp (x j) * Vs j a) / (∑ j, Exp.exp (x j)))
-      rw [Finset.sum_div]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      exact div_mul_eq_mul_div₀ (Exp.exp (x j)) (Vs j a) (∑ j, Exp.exp (x j))
-    rw [hsoft]
-    simp only [x, Vs]
-    let Eexp : ℝ ^ (k × k) := (Qk * Kkᵀ).exp
-    have hvec :
-      Function.exp (Qk[i] ᵥ* Kk[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]ᵀ) =
-        Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] := rfl
-    rw [hvec]
-    have hwin (j : Fin k) :
-      (j : ℕ) ∈ Set.Ico ((i : ℕ) - l) ((i : ℕ) + 1) ↔
-        keep ((i : ℕ) : ℤ) ((j : ℕ) : ℤ) = true := by
-      simp only [Set.mem_Ico, keep, decide_eq_true_iff]
-      have hi : (i : ℕ) < k := i.isLt
-      have hj : (j : ℕ) < k := j.isLt
+      simp [Matrix.triu, Matrix.masked_fill]
       omega
-    have hscore (j : Fin k) :
-      Eexp[i][j] = Real.exp (raw (i : ℕ) (j : ℕ)) := by
-      show Real.exp ((Qk * Kkᵀ) i j) = _
-      rw [Matrix.mul_apply]
-      change Real.exp (∑ b : Fin d_z, Qk i b * Kk j b) = _
-      congr 1
-    have hV (j : Fin k) : Vk j a = V[(j : ℕ)][a] := by
-      simp [Vk, Function.getSlice, FunSlice.slice]
-    have hrow :
-      (Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ᵥ* Function.getSliceFin Vk
-            ⟨(((i : ℕ) - l : ℕ) : ℤ), (((i : ℕ) + 1 : ℕ) : ℤ), 1⟩ / Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].sum) a =
-        Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ⬝ᵥ
-        (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] / Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].sum := rfl
-    rw [hrow]
-    have hdot :
-      Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ⬝ᵥ (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] =
-        Function.sum (Function.getSliceFin
-          (fun j : Fin k => Eexp[i][j] * Vk j a)
-          ⟨(((i : ℕ) - l : ℕ) : ℤ), (((i : ℕ) + 1 : ℕ) : ℤ), 1⟩) := by
-      simp only [dotProduct, Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin,
-        Matrix.getElem_apply, Matrix.transpose_apply, GetElem.fin]
-    have hnum :
-      Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ⬝ᵥ (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] =
-        ∑ j : Fin k, e (i : ℕ) (j : ℕ) * V[j][a] := by
-      rw [hdot, ← Sum_IteIn_Ico.eq.SumGetSlice.fun
-        (fun j : Fin k => Eexp[i][j] * Vk j a)
-        ((i : ℕ) - l) ((i : ℕ) + 1)]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      change (if (j : ℕ) ∈ Set.Ico ((i : ℕ) - l) ((i : ℕ) + 1) then Eexp[i][j] * Vk j a else 0) = _
-      if hj : (j : ℕ) ∈ Set.Ico ((i : ℕ) - l) ((i : ℕ) + 1) then
-        rw [ite_eq_left hj, hscore j, hV j]
-        simp [e, (hwin j).mp hj]
-      else
-        rw [ite_eq_right hj]
-        have hk : keep ((i : ℕ) : ℤ) ((j : ℕ) : ℤ) = false := by
-          cases hkeep : keep ((i : ℕ) : ℤ) ((j : ℕ) : ℤ) with
-          | false => rfl
-          | true => exact absurd ((hwin j).mpr hkeep) hj
-        simp [e, hk]
-    have hden :
-      Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].sum = D k i := by
-      rw [← Sum_IteIn_Ico.eq.SumGetSlice.fun Eexp[i]
-        ((i : ℕ) - l) ((i : ℕ) + 1)]
-      simp only [D]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      change (if (j : ℕ) ∈ Set.Ico ((i : ℕ) - l) ((i : ℕ) + 1) then Eexp[i][j] else 0) = _
-      if hj : (j : ℕ) ∈ Set.Ico ((i : ℕ) - l) ((i : ℕ) + 1) then
-        rw [ite_eq_left hj, hscore j]
-        simp [e, (hwin j).mp hj]
-      else
-        rw [ite_eq_right hj]
-        have hk : keep ((i : ℕ) : ℤ) ((j : ℕ) : ℤ) = false := by
-          cases hkeep : keep ((i : ℕ) : ℤ) ((j : ℕ) : ℤ) with
-          | false => rfl
-          | true => exact absurd ((hwin j).mpr hkeep) hj
-        simp [e, hk]
-    rw [hnum, hden]
-    simp only [ideal]
-    have hmap :
-      (↑((∑ j : Fin k, e (i : ℕ) (j : ℕ) * V[j][a]) / D k i) : ℝ*) =
-        (∑ j : Fin k, ↑(e (i : ℕ) (j : ℕ) * V[j][a])) / ↑(D k i) :=
-      map_div₀ Hyperreal.coeRingHom.toRingHom _ _ |>.trans
-        (congrArg (fun x => x / (↑(D k i) : ℝ*))
-          (map_sum Hyperreal.coeRingHom.toRingHom _ Finset.univ))
-    rw [hmap, Finset.sum_div]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    have hprod : (↑(e (i : ℕ) (j : ℕ) * V[j][a]) : ℝ*) =
-        ↑(e (i : ℕ) (j : ℕ)) * ↑(V[j][a] : ℝ) :=
-      map_mul Hyperreal.coeRingHom.toRingHom
-        (e (i : ℕ) (j : ℕ)) (V[j][a] : ℝ)
-    have hVj : (V[j][a] : ℝ) = V[(j : ℕ)][a] := rfl
-    rw [hVj] at hprod
-    refine (congrArg (fun x => x / (↑(D k i) : ℝ*)) hprod).trans ?_
-    rw [_root_.mul_comm (↑(e (i : ℕ) (j : ℕ)) : ℝ*)
-      (↑(V[(j : ℕ)][a] : ℝ) : ℝ*), mul_div_assoc, _root_.mul_comm]
-  let window (X : ℕ → Fin d_z → ℝ) :=
-    Matrix.vstack
-      ((X[n - l:n] :
-            ℝ ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z)) :
-          ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
-      (X[n] : ℝ* ^ (1 × d_z))
-  let block := ((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ).softmax * window V
-  if hlt : (i : ℕ) < n then
-    have hcoe :
-      (Z n : ℝ* ^ (n × d_z)) ⟨(i : ℕ), hlt⟩ a =
-        (Z n ⟨(i : ℕ), hlt⟩ a : ℝ*) := by
-      rfl
-    have hblock :
-      (Z n : ℝ* ^ (n × d_z)).vstack block i a =
-        (Z n ⟨(i : ℕ), hlt⟩ a : ℝ*) := by
-      simp only [Matrix.vstack, Matrix.of_apply, dite_eq_left hlt]
-    have hideal :
-      ideal (n + 1) i a = ideal n ⟨(i : ℕ), hlt⟩ a := by
-      have hlast : e (i : ℕ) n = 0 := by
-        have hnot : keep ((i : ℕ) : ℤ) (n : ℤ) = false := by
-          simp only [keep, decide_eq_false_iff_not]
-          intro hc
-          omega
-        simp [e, hnot]
-      have hD : D (n + 1) i = D n ⟨(i : ℕ), hlt⟩ := by
-        simp only [D]
-        rw [Fin.sum_univ_castSucc]
-        simp [hlast, Fin.val_castSucc, Fin.val_last]
-      simp only [ideal]
-      rw [Fin.sum_univ_castSucc, hD]
-      simp [hlast, Fin.val_castSucc, Fin.val_last]
-    refine (attn_ok (n + 1) i a).trans ?_
-    refine hideal.symm ▸ ?_
-    exact (attn_ok n ⟨(i : ℕ), hlt⟩ a).symm.trans
-      (XEq.of.Eq (hcoe.trans hblock.symm))
-  else
-    have hblock :
-      (Z n : ℝ* ^ (n × d_z)).vstack block i a =
-        block ⟨0, by decide⟩ a := by
-      rw [Matrix.vstack, Matrix.of_apply, dite_eq_right hlt]
-      refine congrArg (fun j : Fin 1 => block j a) ?_
-      ext
-      have := hlt
-      have := i.isLt
-      omega
-    have hi : (i : ℕ) = n := by
-      have := i.isLt
-      omega
-    have hs : n - l ≤ n := by
-      omega
-    have hw : ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat) = n - (n - l) := by
-      omega
-    have hkeep_iff (j : Fin (n + 1)) :
-      keep (n : ℤ) (j : ℤ) = true ↔ n - l ≤ (j : ℕ) := by
-      simp only [keep, decide_eq_true_iff]
-      have hj := j.isLt
-      constructor
-      ·
-        intro hc
-        omega
-      ·
-        intro hc
-        omega
-    let F (j : Fin (n + 1)) : ℝ* :=
-      ↑(e (i : ℕ) (j : ℕ)) / ↑(D (n + 1) i) * (V[(j : ℕ)][a] : ℝ*)
-    have hF0 (j : Fin (n + 1)) (hj : (j : ℕ) < n - l) : F[j]'j.isLt = 0 := by
-      have hkf : keep (n : ℤ) (j : ℤ) = false := by
-        cases hkj : keep (n : ℤ) (j : ℤ)
-        ·
-          rfl
-        ·
-          have := (hkeep_iff j).mp hkj
-          omega
-      simp [F, e, hkf, hi]
-    have hsumF := sum_window (F := F) hs hw hF0
-    have hDe :
-      D (n + 1) i = ∑ t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1), Real.exp (raw n (n - l + (t : ℕ))) := by
-      simp only [D, hi]
-      have h0e (j : Fin (n + 1)) (hj : (j : ℕ) < n - l) : e n (j : ℕ) = 0 := by
-        have hkf : keep (n : ℤ) (j : ℤ) = false := by
-          cases hkj : keep (n : ℤ) (j : ℤ)
-          ·
-            rfl
-          ·
-            have := (hkeep_iff j).mp hkj
-            omega
-        simp [e, hkf]
-      have hsume : ∑ j : Fin (n + 1), e n (j : ℕ) =
-          ∑ t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1),
-            e n (n - l + (t : ℕ)) :=
-        sum_window (F := fun j => e n (j : ℕ)) hs hw h0e
-      rw [hsume]
-      refine Finset.sum_congr rfl fun t _ => ?_
-      have hkt : keep (n : ℤ) (↑(n - l + (t : ℕ))) = true := by
-        simp only [Nat.cast_add]
-        exact (hkeep_iff ⟨n - l + (t : ℕ), by have := t.isLt; omega⟩).mpr
-          (Nat.le_add_right _ _)
-      simp only [e]
-      rw [hkt]
-      simp
-    have hwindow (X : ℕ → Fin d_z → ℝ)
-      (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) (b : Fin d_z) :
-      window X t b = (X[n - l + (t : ℕ)][b] : ℝ*) := by
-      unfold window
-      if ht : (t : ℕ) < ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat) then
-        rw [Matrix.vstack, Matrix.of_apply, dite_eq_left ht]
-        conv_lhs =>
-          simp [Matrix.ofFunSlice, Matrix.of_apply, Function.getSlice, FunSlice.slice]
-        refine congrArg (fun j : ℕ => (X[j][b] : ℝ*)) ?_
-        omega
-      else
-        have htw : (t : ℕ) = ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat) := by
-          have := t.isLt
-          omega
-        rw [Matrix.vstack, Matrix.of_apply, dite_eq_right ht]
-        refine congrArg (fun j : ℕ => (X[j][b] : ℝ*)) ?_
-        omega
-    have hscore (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
-      ((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t =
-        ↑(raw n (n - l + (t : ℕ))) := by
-      have hq (b : Fin d_z) :
-        (Q[n] : ℝ* ^ (1 × d_z)) ⟨0, by decide⟩ b =
-          (Q[n][b] : ℝ*) := by rfl
-      simp only [Matrix.mul_apply, Matrix.transpose_apply, hwindow K t, raw, hq]
-      exact score_coe (fun b => Q[n][b]) (fun b => K[n - l + (t : ℕ)][b])
-    have hexpScore (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
-      Exp.exp (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t) =
-        ↑(Real.exp (raw n (n - l + (t : ℕ)))) := by
-      rw [hscore t, ExpOfReal.eq.OfRealExp]
-      simp [Exp.exp]
-    have hsumScore :
-      (∑ t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1),
-          Exp.exp (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t)) =
-        ↑(D (n + 1) i) := by
-      simp_rw [hexpScore]
-      have hmap :=
-        (map_sum Hyperreal.coeRingHom.toRingHom
-          (fun t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1) => Real.exp (raw n (n - l + (t : ℕ)))) Finset.univ).symm
-      rwa [hDe]
-    have hsm (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
-      (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ).softmax) ⟨0, by decide⟩ t =
-        Exp.exp (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t) / ∑ t' : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1),
-            Exp.exp (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ) ⟨0, by decide⟩ t') := by
-      unfold Matrix.softmax
-      simp only [Matrix.of_apply]
-      unfold Function.softmax HDiv.hDiv instHDivFintypeFun Exp.exp instExpPi
-      dsimp
-      rw [Function.sum, finsum_eq_sum_of_fintype]
-      unfold HDiv.hDiv Exp.exp
-      rfl
-    have hewin (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
-      e (i : ℕ) (n - l + (t : ℕ)) = Real.exp (raw n (n - l + (t : ℕ))) := by
-      have hkt : keep ((i : ℕ) : ℤ) (↑(n - l + (t : ℕ))) = true := by
-        rw [hi]
-        simp only [Nat.cast_add]
-        exact (hkeep_iff ⟨n - l + (t : ℕ), by have := t.isLt; omega⟩).mpr
-          (Nat.le_add_right _ _)
-      simp only [e]
-      rw [hkt]
-      simp [hi]
-    have hterm (t : Fin ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat + 1)) :
-      F ⟨n - l + (t : ℕ), by have := t.isLt; omega⟩ =
-        (((Q[n] : ℝ* ^ (1 × d_z)) * (window K)ᵀ).softmax) ⟨0, by decide⟩ t * (V[n - l + (t : ℕ)][a] : ℝ*) := by
-      simp only [F]
-      rw [hewin t, hsm t, hexpScore t, hsumScore]
-    refine (attn_ok (n + 1) i a).trans (XEq.of.Eq (Eq.trans ?_ hblock.symm))
-    have hsumI : ideal (n + 1) i a = ∑ j : Fin (n + 1), F[j] := by
-      simp [ideal, F]
-    rw [hsumI, hsumF]
-    simp only [block, Matrix.mul_apply]
-    refine Finset.sum_congr rfl fun t _ => ?_
-    rw [hwindow V t a]
-    exact hterm t
+    have hz := masked_rows (l := k) (k := k) (Z := Z) (Q := Q) (K := K) (V := V)
+      (by simpa only [mask] using h k)
+    intro i a
+    refine (hz i a).trans (XEq.of.Eq ?_)
+    let row (s : ℕ) := ((lift Q i ᵥ* ((lift K)[s:(i : ℕ) + 1] : ℝ* ^ (_ × d_z))ᵀ).softmax ᵥ* ((lift V)[s:(i : ℕ) + 1] : ℝ* ^ (_ × d_z))) a
+    exact congrArg row (Nat.sub_eq_zero_of_le i.isLt.le)
+  exact append_step (hR n) (hR (n + 1))
+    (Eq_Vstack_VecMulSoftmaxVecMul_T_VstackGetS.All_Eq_Stack_VecMulSoftmaxVecMul_T_Get_SliceAdd_1
+      (n := n) (Z := R) (Q := lift Q) (K := lift K) (V := lift V) (fun _ => rfl)) rfl
 
 
 -- created on 2024-02-28
--- updated on 2026-12-26
+-- updated on 2026-12-30

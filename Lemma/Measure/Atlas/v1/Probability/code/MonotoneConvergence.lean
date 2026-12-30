@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Filter ENNReal Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [monotone_convergence_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MonotoneConvergence.lean)
 -/
 @[path]
-lemma monotone_convergence_theorem
+private lemma main
   {m : MeasurableSpace α}
   {μ : Measure α}
   {f : ℕ → α → ENNReal}
@@ -28,3 +31,4 @@ lemma monotone_convergence_theorem
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

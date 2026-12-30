@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.ArithmeticGeometry.code.CompletenessValuationCriterion.Part2
-import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.CompletenessValuationCriterion
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.ArithmeticGeometry.code.CompletenessValuationCriterion.Part2
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.CompletenessValuationCriterion
 open AlgebraicGeometry.CompletenessValuationCriterion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [lemma_16_30](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationResidue.lean)
 -/
 @[path]
-lemma lemma_16_30
+private lemma main
   {k : Type u}
   [Field k]
   [IsAlgClosed k]
@@ -110,3 +113,4 @@ lemma lemma_16_30
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

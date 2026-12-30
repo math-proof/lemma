@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.ArithmeticFunction.BinomialPowerRealizability
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.ArithmeticFunction.BinomialPowerRealizability
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [doldRealizable_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-lemma doldRealizable_dvd
+private lemma main
   {a : ℕ → ℤ}
 -- given
   (h : doldRealizable a)
@@ -22,15 +23,19 @@ lemma doldRealizable_dvd
 -- proof
   (h n hn).1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[doldRealizable_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.doldRealizable_dvd := @_root_.main
+
+
 
 /--
 [doldRealizable_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-lemma doldRealizable_nonneg
+private lemma doldRealizable_nonneg_path
   {a : ℕ → ℤ}
 -- given
   (h : doldRealizable a)
@@ -42,15 +47,19 @@ lemma doldRealizable_nonneg
 -- proof
   (h n hn).2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[doldRealizable_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.doldRealizable_nonneg := @_root_.doldRealizable_nonneg_path
+
+
 
 /--
 [doldRealizable_of_dvd_and_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-lemma doldRealizable_of_dvd_and_nonneg
+private lemma doldRealizable_of_dvd_and_nonneg_path
   {a : ℕ → ℤ}
 -- given
   (hdvd : ∀ n : ℕ, 0 < n → (n : ℤ) ∣ ∑ d ∈ Nat.divisors n, (⇑ArithmeticFunction.moebius d) * a (n / d))
@@ -60,15 +69,19 @@ lemma doldRealizable_of_dvd_and_nonneg
 -- proof
   fun n hn => ⟨hdvd n hn, hnn n hn⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[doldRealizable_of_dvd_and_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.doldRealizable_of_dvd_and_nonneg := @_root_.doldRealizable_of_dvd_and_nonneg_path
+
+
 
 /--
 [binomialPowerSeq_one_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_one_zero (n : ℕ) : binomialPowerSeq 1 0 n = 2 ^ n := by
+private lemma binomialPowerSeq_one_zero_path (n : ℕ) : binomialPowerSeq 1 0 n = 2 ^ n := by
   unfold binomialPowerSeq
   have h : ∀ k : ℕ,
       (Nat.choose n k) ^ 1 * (Nat.choose (n + k) k) ^ 0 = Nat.choose n k := by
@@ -77,15 +90,19 @@ private lemma binomialPowerSeq_one_zero (n : ℕ) : binomialPowerSeq 1 0 n = 2 ^
   simp_rw [h]
   exact Nat.sum_range_choose n
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_one_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_one_zero := @_root_.binomialPowerSeq_one_zero_path
+
+
 
 /--
 [binomialPowerSeq_term_ge_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_term_ge_choose (r s n k : ℕ) (hr : 0 < r) (_hkn : k ≤ n) :
+private lemma binomialPowerSeq_term_ge_choose_path (r s n k : ℕ) (hr : 0 < r) (_hkn : k ≤ n) :
   Nat.choose n k ≤ (Nat.choose n k) ^ r * (Nat.choose (n + k) k) ^ s := by
   have hCpos : 0 < Nat.choose (n + k) k := Nat.choose_pos (Nat.le_add_left k n)
   have h1 : Nat.choose n k ≤ (Nat.choose n k) ^ r :=
@@ -96,55 +113,71 @@ private lemma binomialPowerSeq_term_ge_choose (r s n k : ℕ) (hr : 0 < r) (_hkn
     _ ≤ (Nat.choose n k) ^ r * (Nat.choose (n + k) k) ^ s :=
         Nat.mul_le_mul_left _ h2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_term_ge_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_term_ge_choose := @_root_.binomialPowerSeq_term_ge_choose_path
+
+
 
 /--
 [binomialPowerSeq_ge_two_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_ge_two_pow (r s n : ℕ) (hr : 0 < r) :
+private lemma binomialPowerSeq_ge_two_pow_path (r s n : ℕ) (hr : 0 < r) :
   2 ^ n ≤ binomialPowerSeq r s n := by
   unfold binomialPowerSeq
   rw [← Nat.sum_range_choose n]
   apply Finset.sum_le_sum
   intro k hk
   rw [Finset.mem_range] at hk
-  exact binomialPowerSeq_term_ge_choose r s n k hr (Nat.lt_succ_iff.mp hk)
+  exact binomialPowerSeq_term_ge_choose_path r s n k hr (Nat.lt_succ_iff.mp hk)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_ge_two_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_ge_two_pow := @_root_.binomialPowerSeq_ge_two_pow_path
+
+
 
 /--
 [binomialPowerSeq_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_pos (r s n : ℕ) (hr : 0 < r) :
+private lemma binomialPowerSeq_pos_path (r s n : ℕ) (hr : 0 < r) :
   0 < binomialPowerSeq r s n :=
-  lt_of_lt_of_le (Nat.pow_pos (by norm_num : 0 < 2)) (binomialPowerSeq_ge_two_pow r s n hr)
+  lt_of_lt_of_le (Nat.pow_pos (by norm_num : 0 < 2)) (binomialPowerSeq_ge_two_pow_path r s n hr)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_pos := @_root_.binomialPowerSeq_pos_path
+
+
 
 /--
 [binomialPowerSeq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_zero (r s : ℕ) : binomialPowerSeq r s 0 = 1 := by
+private lemma binomialPowerSeq_zero_path (r s : ℕ) : binomialPowerSeq r s 0 = 1 := by
   simp [binomialPowerSeq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_zero := @_root_.binomialPowerSeq_zero_path
+
+
 
 /--
 [add_pow_ge_add_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma add_pow_ge_add_pow (a b t : ℕ) :
+private lemma add_pow_ge_add_pow_path (a b t : ℕ) :
   a ^ (t + 1) + b ^ (t + 1) ≤ (a + b) ^ (t + 1) := by
   have ha : a ^ t ≤ (a + b) ^ t :=
     Nat.pow_le_pow_left (Nat.le_add_right a b) t
@@ -161,15 +194,19 @@ private lemma add_pow_ge_add_pow (a b t : ℕ) :
     exact Nat.mul_le_mul_left b hb
   exact Nat.add_le_add h1 h2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[add_pow_ge_add_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.add_pow_ge_add_pow := @_root_.add_pow_ge_add_pow_path
+
+
 
 /--
 [choose_shift_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_shift_le (n j : ℕ) :
+private lemma choose_shift_le_path (n j : ℕ) :
   Nat.choose (n + j) j ≤ Nat.choose (n + 1 + j) (j + 1) := by
   have h1 : n + j = j + n := Nat.add_comm n j
   have h2 : n + 1 + j = (j + 1) + n := by omega
@@ -180,41 +217,53 @@ private lemma choose_shift_le (n j : ℕ) :
   rw [e1, e2]
   exact Nat.choose_le_choose n (by omega)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_shift_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_shift_le := @_root_.choose_shift_le_path
+
+
 
 /--
 [binomialPowerSeq_term_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_term_zero (r s n : ℕ) (hr : 0 < r) :
+private lemma binomialPowerSeq_term_zero_path (r s n : ℕ) (hr : 0 < r) :
   (Nat.choose n (n + 1)) ^ r * (Nat.choose (n + (n + 1)) (n + 1)) ^ s = 0 := by
   have h0 : Nat.choose n (n + 1) = 0 := Nat.choose_eq_zero_of_lt (Nat.lt_succ_self n)
   have hrne : r ≠ 0 := ne_of_gt hr
   simp only [h0, zero_pow hrne, zero_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_term_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_term_zero := @_root_.binomialPowerSeq_term_zero_path
+
+
 
 /--
 [binomialPowerSeq_term0_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_term0_eq_one (r s n : ℕ) :
+private lemma binomialPowerSeq_term0_eq_one_path (r s n : ℕ) :
   (Nat.choose n 0) ^ r * (Nat.choose (n + 0) 0) ^ s = 1 := by
   simp only [Nat.choose_zero_right, Nat.add_zero, one_pow, mul_one]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_term0_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_term0_eq_one := @_root_.binomialPowerSeq_term0_eq_one_path
+
+
 
 /--
 [binomialPowerSeq_succ_term_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_succ_term_ge (r s n j : ℕ) (hr : 0 < r) :
+private lemma binomialPowerSeq_succ_term_ge_path (r s n j : ℕ) (hr : 0 < r) :
   (Nat.choose n j) ^ r * (Nat.choose (n + j) j) ^ s +
     (Nat.choose n (j + 1)) ^ r * (Nat.choose (n + (j + 1)) (j + 1)) ^ s ≤
     (Nat.choose (n + 1) (j + 1)) ^ r *
@@ -226,10 +275,10 @@ private lemma binomialPowerSeq_succ_term_ge (r s n j : ℕ) (hr : 0 < r) :
   have hpow : (Nat.choose n j) ^ (t + 1) + (Nat.choose n (j + 1)) ^ (t + 1)
       ≤ (Nat.choose (n + 1) (j + 1)) ^ (t + 1) := by
     rw [hpascal]
-    exact add_pow_ge_add_pow _ _ t
+    exact add_pow_ge_add_pow_path _ _ t
   have hle1 : Nat.choose (n + j) j ≤ Nat.choose (n + 1 + (j + 1)) (j + 1) := by
     have h1 : Nat.choose (n + j) j ≤ Nat.choose (n + 1 + j) (j + 1) :=
-      choose_shift_le n j
+      choose_shift_le_path n j
     have h2 : Nat.choose (n + 1 + j) (j + 1)
         ≤ Nat.choose (n + 1 + (j + 1)) (j + 1) :=
       Nat.choose_le_choose (j + 1) (by omega)
@@ -267,23 +316,27 @@ private lemma binomialPowerSeq_succ_term_ge (r s n j : ℕ) (hr : 0 < r) :
           (Nat.choose (n + 1 + (j + 1)) (j + 1)) ^ s :=
           Nat.mul_le_mul_right _ hpow
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_succ_term_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_succ_term_ge := @_root_.binomialPowerSeq_succ_term_ge_path
+
+
 
 /--
 [binomialPowerSeq_double](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_double (r s n : ℕ) (hr : 0 < r) :
+private lemma binomialPowerSeq_double_path (r s n : ℕ) (hr : 0 < r) :
   2 * binomialPowerSeq r s n ≤ binomialPowerSeq r s (n + 1) := by
   have hF0 : (Nat.choose n 0) ^ r * (Nat.choose (n + 0) 0) ^ s = 1 :=
-    binomialPowerSeq_term0_eq_one r s n
+    binomialPowerSeq_term0_eq_one_path r s n
   have hG0 : (Nat.choose (n + 1) 0) ^ r * (Nat.choose (n + 1 + 0) 0) ^ s = 1 :=
-    binomialPowerSeq_term0_eq_one r s (n + 1)
+    binomialPowerSeq_term0_eq_one_path r s (n + 1)
   have hFn1 : (Nat.choose n (n + 1)) ^ r *
       (Nat.choose (n + (n + 1)) (n + 1)) ^ s = 0 :=
-    binomialPowerSeq_term_zero r s n hr
+    binomialPowerSeq_term_zero_path r s n hr
   have hterm : ∀ j ∈ Finset.range (n + 1),
       (Nat.choose n j) ^ r * (Nat.choose (n + j) j) ^ s +
           (Nat.choose n (j + 1)) ^ r *
@@ -291,7 +344,7 @@ private lemma binomialPowerSeq_double (r s n : ℕ) (hr : 0 < r) :
         (Nat.choose (n + 1) (j + 1)) ^ r *
           (Nat.choose (n + 1 + (j + 1)) (j + 1)) ^ s := by
     intro j _
-    exact binomialPowerSeq_succ_term_ge r s n j hr
+    exact binomialPowerSeq_succ_term_ge_path r s n j hr
   have hsumle : (∑ j ∈ Finset.range (n + 1),
         ((Nat.choose n j) ^ r * (Nat.choose (n + j) j) ^ s +
           (Nat.choose n (j + 1)) ^ r *
@@ -335,15 +388,19 @@ private lemma binomialPowerSeq_double (r s n : ℕ) (hr : 0 < r) :
   unfold binomialPowerSeq
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_double](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_double := @_root_.binomialPowerSeq_double_path
+
+
 
 /--
 [binomialPowerSeq_sum_range_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_sum_range_le (r s : ℕ) (hr : 0 < r) (n : ℕ) :
+private lemma binomialPowerSeq_sum_range_le_path (r s : ℕ) (hr : 0 < r) (n : ℕ) :
   ∑ k ∈ Finset.range (n + 1), binomialPowerSeq r s k
     ≤ 2 * binomialPowerSeq r s n := by
   induction n with
@@ -351,37 +408,45 @@ private lemma binomialPowerSeq_sum_range_le (r s : ℕ) (hr : 0 < r) (n : ℕ) :
     simp only [zero_add, Finset.range_one, Finset.sum_singleton]
     omega
   | succ n ih =>
-    have hdouble := binomialPowerSeq_double r s n hr
+    have hdouble := binomialPowerSeq_double_path r s n hr
     have hsplit := Finset.sum_range_succ
       (fun k => binomialPowerSeq r s k) (n + 1)
     omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_sum_range_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_sum_range_le := @_root_.binomialPowerSeq_sum_range_le_path
+
+
 
 /--
 [binomialPowerSeq_sum_range_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_sum_range_lt (r s : ℕ) (hr : 0 < r) (n : ℕ)
+private lemma binomialPowerSeq_sum_range_lt_path (r s : ℕ) (hr : 0 < r) (n : ℕ)
   (hn : 0 < n) :
   ∑ k ∈ Finset.range n, binomialPowerSeq r s k
     ≤ binomialPowerSeq r s n := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (ne_of_gt hn)
-  have hle := binomialPowerSeq_sum_range_le r s hr m
-  have hdouble := binomialPowerSeq_double r s m hr
+  have hle := binomialPowerSeq_sum_range_le_path r s hr m
+  have hdouble := binomialPowerSeq_double_path r s m hr
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_sum_range_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_sum_range_lt := @_root_.binomialPowerSeq_sum_range_lt_path
+
+
 
 /--
 [div_image_inj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma div_image_inj (n : ℕ) (hn : 0 < n) :
+private lemma div_image_inj_path (n : ℕ) (hn : 0 < n) :
   ∀ d1 ∈ (Nat.divisors n).erase 1, ∀ d2 ∈ (Nat.divisors n).erase 1,
     n / d1 = n / d2 → d1 = d2 := by
   intro d1 hd1 d2 hd2 heq
@@ -414,15 +479,19 @@ private lemma div_image_inj (n : ℕ) (hn : 0 < n) :
     exact hc2
   exact Nat.mul_right_cancel hc1pos hmul
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[div_image_inj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.div_image_inj := @_root_.div_image_inj_path
+
+
 
 /--
 [div_mem_range_of_erase](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma div_mem_range_of_erase (n d : ℕ) (hn : 0 < n)
+private lemma div_mem_range_of_erase_path (n d : ℕ) (hn : 0 < n)
   (hd : d ∈ (Nat.divisors n).erase 1) : n / d < n := by
   have hmem := Finset.mem_of_mem_erase hd
   have hdvd := Nat.dvd_of_mem_divisors hmem
@@ -434,15 +503,19 @@ private lemma div_mem_range_of_erase (n d : ℕ) (hn : 0 < n)
   have hd2 : 1 < d := by omega
   exact Nat.div_lt_self hn hd2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[div_mem_range_of_erase](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.div_mem_range_of_erase := @_root_.div_mem_range_of_erase_path
+
+
 
 /--
 [div_ne_zero_of_erase](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma div_ne_zero_of_erase (n d : ℕ) (hn : 0 < n)
+private lemma div_ne_zero_of_erase_path (n d : ℕ) (hn : 0 < n)
   (hd : d ∈ (Nat.divisors n).erase 1) : n / d ≠ 0 := by
   have hmem := Finset.mem_of_mem_erase hd
   have hdvd := Nat.dvd_of_mem_divisors hmem
@@ -454,19 +527,23 @@ private lemma div_ne_zero_of_erase (n d : ℕ) (hn : 0 < n)
   have hpos : 0 < n / d := Nat.div_pos hle hdpos
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[div_ne_zero_of_erase](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.div_ne_zero_of_erase := @_root_.div_ne_zero_of_erase_path
+
+
 
 /--
 [binomialPowerSeq_erase_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_erase_sum_le (r s n : ℕ) (hr : 0 < r)
+private lemma binomialPowerSeq_erase_sum_le_path (r s n : ℕ) (hr : 0 < r)
   (hn : 0 < n) :
   (∑ d ∈ (Nat.divisors n).erase 1, binomialPowerSeq r s (n / d)) + 1
     ≤ binomialPowerSeq r s n := by
-  have hinj := div_image_inj n hn
+  have hinj := div_image_inj_path n hn
   have himage : (∑ d ∈ (Nat.divisors n).erase 1,
         binomialPowerSeq r s (n / d)) =
       ∑ e ∈ ((Nat.divisors n).erase 1).image (fun d => n / d),
@@ -479,32 +556,36 @@ private lemma binomialPowerSeq_erase_sum_le (r s n : ℕ) (hr : 0 < r)
     obtain ⟨d, hd, rfl⟩ := he
     rw [Finset.mem_erase]
     constructor
-    · exact div_ne_zero_of_erase n d hn hd
-    · exact Finset.mem_range.mpr (div_mem_range_of_erase n d hn hd)
+    · exact div_ne_zero_of_erase_path n d hn hd
+    · exact Finset.mem_range.mpr (div_mem_range_of_erase_path n d hn hd)
   have hle1 : (∑ e ∈ ((Nat.divisors n).erase 1).image (fun d => n / d),
         binomialPowerSeq r s e) ≤
       ∑ e ∈ (Finset.range n).erase 0, binomialPowerSeq r s e :=
     Finset.sum_le_sum_of_subset_of_nonneg hsub
       (fun _ _ _ => Nat.zero_le _)
   have h0mem : 0 ∈ Finset.range n := Finset.mem_range.mpr hn
-  have hA0 : binomialPowerSeq r s 0 = 1 := binomialPowerSeq_zero r s
+  have hA0 : binomialPowerSeq r s 0 = 1 := binomialPowerSeq_zero_path r s
   have hdecomp := Finset.add_sum_erase (Finset.range n)
     (fun e => binomialPowerSeq r s e) h0mem
   rw [hA0] at hdecomp
   have hle2 : ∑ k ∈ Finset.range n, binomialPowerSeq r s k
       ≤ binomialPowerSeq r s n :=
-    binomialPowerSeq_sum_range_lt r s hr n hn
+    binomialPowerSeq_sum_range_lt_path r s hr n hn
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_erase_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_erase_sum_le := @_root_.binomialPowerSeq_erase_sum_le_path
+
+
 
 /--
 [moebius_ge_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma moebius_ge_neg_one (d : ℕ) :
+private lemma moebius_ge_neg_one_path (d : ℕ) :
   -1 ≤ (⇑ArithmeticFunction.moebius d) := by
   have h := ArithmeticFunction.moebius_eq_or d
   rcases h with h | h | h
@@ -514,15 +595,19 @@ private lemma moebius_ge_neg_one (d : ℕ) :
     omega
   · rw [h]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[moebius_ge_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.moebius_ge_neg_one := @_root_.moebius_ge_neg_one_path
+
+
 
 /--
 [prod_Icc_one_eq_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_Icc_one_eq_factorial (K : ℕ) :
+private lemma prod_Icc_one_eq_factorial_path (K : ℕ) :
   ∏ i ∈ Finset.Icc 1 K, i = Nat.factorial K := by
   induction K with
   | zero =>
@@ -532,15 +617,19 @@ private lemma prod_Icc_one_eq_factorial (K : ℕ) :
     rw [Finset.prod_Icc_succ_top (by omega : 1 ≤ K + 1) _]
     rw [ih, Nat.factorial_succ, mul_comm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_Icc_one_eq_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_Icc_one_eq_factorial := @_root_.prod_Icc_one_eq_factorial_path
+
+
 
 /--
 [prod_Icc_add_mul_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_Icc_add_mul_factorial (N K : ℕ) :
+private lemma prod_Icc_add_mul_factorial_path (N K : ℕ) :
   (∏ i ∈ Finset.Icc 1 K, (N + i)) * Nat.factorial N
     = Nat.factorial (N + K) := by
   induction K with
@@ -566,15 +655,19 @@ private lemma prod_Icc_add_mul_factorial (N K : ℕ) :
       _ = Nat.factorial (N + K) * ((N + K) + 1) := by rw [ih]
       _ = Nat.factorial ((N + K) + 1) := hfact
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_Icc_add_mul_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_Icc_add_mul_factorial := @_root_.prod_Icc_add_mul_factorial_path
+
+
 
 /--
 [image_mul_eq_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma image_mul_eq_filter (p J : ℕ) (hp : 0 < p) :
+private lemma image_mul_eq_filter_path (p J : ℕ) (hp : 0 < p) :
   Finset.image (fun t => p * t) (Finset.Icc 1 J)
     = (Finset.Icc 1 (p * J)).filter (fun i => p ∣ i) := by
   ext i
@@ -601,18 +694,22 @@ private lemma image_mul_eq_filter (p J : ℕ) (hp : 0 < p) :
       exact Nat.le_of_mul_le_mul_left hle hp
     exact ⟨t, ⟨ht1, htJ⟩, rfl⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[image_mul_eq_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.image_mul_eq_filter := @_root_.image_mul_eq_filter_path
+
+
 
 /--
 [prod_filter_dvd_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_filter_dvd_eq (p J : ℕ) (hp : 0 < p) :
+private lemma prod_filter_dvd_eq_path (p J : ℕ) (hp : 0 < p) :
   ∏ i ∈ (Finset.Icc 1 (p * J)).filter (fun i => p ∣ i), i
     = p ^ J * ∏ t ∈ Finset.Icc 1 J, t := by
-  have himg := image_mul_eq_filter p J hp
+  have himg := image_mul_eq_filter_path p J hp
   have hinj : ∀ x ∈ Finset.Icc 1 J, ∀ y ∈ Finset.Icc 1 J,
       p * x = p * y → x = y := by
     intro x _ y _ h
@@ -628,18 +725,22 @@ private lemma prod_filter_dvd_eq (p J : ℕ) (hp : 0 < p) :
     omega
   rw [Finset.prod_const, hcard]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_filter_dvd_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_filter_dvd_eq := @_root_.prod_filter_dvd_eq_path
+
+
 
 /--
 [prod_filter_add_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_filter_add_eq (p J M : ℕ) (hp : 0 < p) :
+private lemma prod_filter_add_eq_path (p J M : ℕ) (hp : 0 < p) :
   ∏ i ∈ (Finset.Icc 1 (p * J)).filter (fun i => p ∣ i), (p * M + i)
     = p ^ J * ∏ t ∈ Finset.Icc 1 J, (M + t) := by
-  have himg := image_mul_eq_filter p J hp
+  have himg := image_mul_eq_filter_path p J hp
   have hinj : ∀ x ∈ Finset.Icc 1 J, ∀ y ∈ Finset.Icc 1 J,
       p * x = p * y → x = y := by
     intro x _ y _ h
@@ -660,20 +761,24 @@ private lemma prod_filter_add_eq (p J M : ℕ) (hp : 0 < p) :
     omega
   rw [Finset.prod_const, hcard]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_filter_add_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_filter_add_eq := @_root_.prod_filter_add_eq_path
+
+
 
 /--
 [choose_mul_prod_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_mul_prod_Icc (N K : ℕ) :
+private lemma choose_mul_prod_Icc_path (N K : ℕ) :
   Nat.choose (N + K) K * (∏ i ∈ Finset.Icc 1 K, i)
     = ∏ i ∈ Finset.Icc 1 K, (N + i) := by
   have h1 := Nat.add_choose_mul_factorial_mul_factorial N K
-  have h2 := prod_Icc_add_mul_factorial N K
-  have h3 := prod_Icc_one_eq_factorial K
+  have h2 := prod_Icc_add_mul_factorial_path N K
+  have h3 := prod_Icc_one_eq_factorial_path K
   have hpos : 0 < Nat.factorial N := Nat.factorial_pos N
   have hmul : (Nat.choose (N + K) K * (∏ i ∈ Finset.Icc 1 K, i))
       * Nat.factorial N
@@ -686,15 +791,19 @@ private lemma choose_mul_prod_Icc (N K : ℕ) :
     exact h2.symm
   exact Nat.mul_right_cancel hpos hmul
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_mul_prod_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_mul_prod_Icc := @_root_.choose_mul_prod_Icc_path
+
+
 
 /--
 [prod_unit_congr_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_unit_congr_add (p N K k : ℕ) (hNdiv : p ^ k ∣ N) :
+private lemma prod_unit_congr_add_path (p N K k : ℕ) (hNdiv : p ^ k ∣ N) :
   (((∏ i ∈ (Finset.Icc 1 K).filter (fun i => ¬ p ∣ i), (N + i) : ℕ))
     : ZMod (p ^ k))
     = (((∏ i ∈ (Finset.Icc 1 K).filter (fun i => ¬ p ∣ i), i : ℕ))
@@ -713,15 +822,19 @@ private lemma prod_unit_congr_add (p N K k : ℕ) (hNdiv : p ^ k ∣ N) :
   simp only [Nat.cast_prod] at hprod ⊢
   exact hprod
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_unit_congr_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_unit_congr_add := @_root_.prod_unit_congr_add_path
+
+
 
 /--
 [coprime_prod_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma coprime_prod_filter (p K k : ℕ) [Fact (Nat.Prime p)] :
+private lemma coprime_prod_filter_path (p K k : ℕ) [Fact (Nat.Prime p)] :
   Nat.Coprime
     (∏ i ∈ (Finset.Icc 1 K).filter (fun i => ¬ p ∣ i), i) (p ^ k) := by
   have hp : Nat.Prime p := Fact.out
@@ -732,22 +845,26 @@ private lemma coprime_prod_filter (p K k : ℕ) [Fact (Nat.Prime p)] :
   have h2 : Nat.Coprime i p := h1.symm
   exact h2.pow_right k
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[coprime_prod_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.coprime_prod_filter := @_root_.coprime_prod_filter_path
+
+
 
 /--
 [choose_add_unit_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_add_unit_eq (p N M K J : ℕ) (hp : 0 < p)
+private lemma choose_add_unit_eq_path (p N M K J : ℕ) (hp : 0 < p)
   (hN : N = p * M) (hK : K = p * J) :
   Nat.choose (N + K) K *
     (∏ i ∈ (Finset.Icc 1 K).filter (fun i => ¬ p ∣ i), i)
     = Nat.choose (M + J) J *
       (∏ i ∈ (Finset.Icc 1 K).filter (fun i => ¬ p ∣ i), (N + i)) := by
-  have hCD1 := choose_mul_prod_Icc N K
-  have hCD2 := choose_mul_prod_Icc M J
+  have hCD1 := choose_mul_prod_Icc_path N K
+  have hCD2 := choose_mul_prod_Icc_path M J
   have hsplitP := Finset.prod_filter_mul_prod_filter_not
     (Finset.Icc 1 K) (fun i => p ∣ i) (fun i => N + i)
   have hsplitD := Finset.prod_filter_mul_prod_filter_not
@@ -755,11 +872,11 @@ private lemma choose_add_unit_eq (p N M K J : ℕ) (hp : 0 < p)
   have hDp : ∏ i ∈ (Finset.Icc 1 K).filter (fun i => p ∣ i), i
       = p ^ J * ∏ t ∈ Finset.Icc 1 J, t := by
     rw [hK]
-    exact prod_filter_dvd_eq p J hp
+    exact prod_filter_dvd_eq_path p J hp
   have hPp : ∏ i ∈ (Finset.Icc 1 K).filter (fun i => p ∣ i), (N + i)
       = p ^ J * ∏ t ∈ Finset.Icc 1 J, (M + t) := by
     rw [hK, hN]
-    exact prod_filter_add_eq p J M hp
+    exact prod_filter_add_eq_path p J M hp
   have hposP : 0 < p ^ J := Nat.pow_pos hp
   have hposE : 0 < ∏ t ∈ Finset.Icc 1 J, t := by
     apply Finset.prod_pos
@@ -787,15 +904,19 @@ private lemma choose_add_unit_eq (p N M K J : ℕ) (hp : 0 < p)
     exact e1
   exact Nat.mul_left_cancel hposPE heq
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_add_unit_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_add_unit_eq := @_root_.choose_add_unit_eq_path
+
+
 
 /--
 [prod_range_add_one_eq_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_range_add_one_eq_factorial (K : ℕ) :
+private lemma prod_range_add_one_eq_factorial_path (K : ℕ) :
   ∏ t ∈ Finset.range K, (t + 1) = Nat.factorial K := by
   induction K with
   | zero =>
@@ -803,15 +924,19 @@ private lemma prod_range_add_one_eq_factorial (K : ℕ) :
   | succ K ih =>
     rw [Finset.prod_range_succ, ih, Nat.factorial_succ, mul_comm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_range_add_one_eq_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_range_add_one_eq_factorial := @_root_.prod_range_add_one_eq_factorial_path
+
+
 
 /--
 [prod_range_sub_mul_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_range_sub_mul_factorial (N K : ℕ) (hKN : K ≤ N) :
+private lemma prod_range_sub_mul_factorial_path (N K : ℕ) (hKN : K ≤ N) :
   (∏ t ∈ Finset.range K, (N - t)) * Nat.factorial (N - K)
     = Nat.factorial N := by
   induction K generalizing N with
@@ -837,15 +962,19 @@ private lemma prod_range_sub_mul_factorial (N K : ℕ) (hKN : K ≤ N) :
       ring
     rw [hcalc, ih']
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_range_sub_mul_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_range_sub_mul_factorial := @_root_.prod_range_sub_mul_factorial_path
+
+
 
 /--
 [image_range_mul_eq_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma image_range_mul_eq_filter (p J : ℕ) (hp : 0 < p) :
+private lemma image_range_mul_eq_filter_path (p J : ℕ) (hp : 0 < p) :
   Finset.image (fun s => p * s) (Finset.range J)
     = (Finset.range (p * J)).filter (fun t => p ∣ t) := by
   ext t
@@ -859,18 +988,22 @@ private lemma image_range_mul_eq_filter (p J : ℕ) (hp : 0 < p) :
     have hsJ : s < J := (Nat.mul_lt_mul_left hp).mp ht
     exact ⟨s, hsJ, rfl⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[image_range_mul_eq_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.image_range_mul_eq_filter := @_root_.image_range_mul_eq_filter_path
+
+
 
 /--
 [prod_range_filter_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_range_filter_sub_eq (p J M : ℕ) (hp : 0 < p) :
+private lemma prod_range_filter_sub_eq_path (p J M : ℕ) (hp : 0 < p) :
   ∏ t ∈ (Finset.range (p * J)).filter (fun t => p ∣ t), (p * M - t)
     = p ^ J * ∏ s ∈ Finset.range J, (M - s) := by
-  have himg := image_range_mul_eq_filter p J hp
+  have himg := image_range_mul_eq_filter_path p J hp
   have hinj : ∀ x ∈ Finset.range J, ∀ y ∈ Finset.range J,
       p * x = p * y → x = y := by
     intro x _ y _ h
@@ -889,15 +1022,19 @@ private lemma prod_range_filter_sub_eq (p J M : ℕ) (hp : 0 < p) :
   have hcard : (Finset.range J).card = J := Finset.card_range J
   rw [Finset.prod_const, hcard]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_range_filter_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_range_filter_sub_eq := @_root_.prod_range_filter_sub_eq_path
+
+
 
 /--
 [prod_range_succ_filter_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_range_succ_filter_eq (p K : ℕ) :
+private lemma prod_range_succ_filter_eq_path (p K : ℕ) :
   ∏ t ∈ (Finset.range K).filter (fun t => p ∣ t + 1), (t + 1)
     = ∏ i ∈ (Finset.Icc 1 K).filter (fun i => p ∣ i), i := by
   apply Finset.prod_bij (fun t _ => t + 1)
@@ -930,33 +1067,41 @@ private lemma prod_range_succ_filter_eq (p K : ℕ) :
   · intro t ht
     rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_range_succ_filter_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_range_succ_filter_eq := @_root_.prod_range_succ_filter_eq_path
+
+
 
 /--
 [prod_range_dvd_succ_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_range_dvd_succ_eq (p J : ℕ) (hp : 0 < p) :
+private lemma prod_range_dvd_succ_eq_path (p J : ℕ) (hp : 0 < p) :
   ∏ t ∈ (Finset.range (p * J)).filter (fun t => p ∣ t + 1), (t + 1)
     = p ^ J * ∏ s ∈ Finset.range J, (s + 1) := by
-  have h1 := prod_range_succ_filter_eq p (p * J)
-  have h2 := prod_filter_dvd_eq p J hp
+  have h1 := prod_range_succ_filter_eq_path p (p * J)
+  have h2 := prod_filter_dvd_eq_path p J hp
   have h3 : (∏ t ∈ Finset.Icc 1 J, t)
       = ∏ s ∈ Finset.range J, (s + 1) := by
-    rw [prod_Icc_one_eq_factorial, prod_range_add_one_eq_factorial]
+    rw [prod_Icc_one_eq_factorial_path, prod_range_add_one_eq_factorial_path]
   rw [h1, h2, h3]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_range_dvd_succ_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_range_dvd_succ_eq := @_root_.prod_range_dvd_succ_eq_path
+
+
 
 /--
 [filter_range_eq_filter_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma filter_range_eq_filter_Icc (p K J : ℕ) (hK : K = p * J) :
+private lemma filter_range_eq_filter_Icc_path (p K J : ℕ) (hK : K = p * J) :
   (Finset.range K).filter (fun t => ¬ p ∣ t)
     = (Finset.Icc 1 K).filter (fun i => ¬ p ∣ i) := by
   have hKdvd : p ∣ K := by
@@ -982,24 +1127,28 @@ private lemma filter_range_eq_filter_Icc (p K J : ℕ) (hK : K = p * J) :
     · omega
     · exact hndvd
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[filter_range_eq_filter_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.filter_range_eq_filter_Icc := @_root_.filter_range_eq_filter_Icc_path
+
+
 
 /--
 [prod_range_notdvd_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_range_notdvd_eq (p K : ℕ) :
+private lemma prod_range_notdvd_eq_path (p K : ℕ) :
   ∏ t ∈ (Finset.range K).filter (fun t => ¬ p ∣ t + 1), (t + 1)
     = ∏ i ∈ (Finset.Icc 1 K).filter (fun i => ¬ p ∣ i), i := by
-  have hfullR := prod_range_add_one_eq_factorial K
-  have hfullI := prod_Icc_one_eq_factorial K
+  have hfullR := prod_range_add_one_eq_factorial_path K
+  have hfullI := prod_Icc_one_eq_factorial_path K
   have hsplitR := Finset.prod_filter_mul_prod_filter_not
     (Finset.range K) (fun t => p ∣ t + 1) (fun t => t + 1)
   have hsplitI := Finset.prod_filter_mul_prod_filter_not
     (Finset.Icc 1 K) (fun i => p ∣ i) (fun i => i)
-  have hp_eq := prod_range_succ_filter_eq p K
+  have hp_eq := prod_range_succ_filter_eq_path p K
   have hpos : 0 < ∏ t ∈ (Finset.range K).filter
       (fun t => p ∣ t + 1), (t + 1) := by
     apply Finset.prod_pos
@@ -1021,19 +1170,23 @@ private lemma prod_range_notdvd_eq (p K : ℕ) :
     exact hfull
   exact Nat.mul_left_cancel hpos heq
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_range_notdvd_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_range_notdvd_eq := @_root_.prod_range_notdvd_eq_path
+
+
 
 /--
 [prod_range_notdvd_t_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_range_notdvd_t_eq (p J : ℕ) :
+private lemma prod_range_notdvd_t_eq_path (p J : ℕ) :
   ∏ t ∈ (Finset.range (p * J)).filter (fun t => ¬ p ∣ t), t
     = ∏ t ∈ (Finset.range (p * J)).filter
       (fun t => ¬ p ∣ t + 1), (t + 1) := by
-  have hset := filter_range_eq_filter_Icc p (p * J) J rfl
+  have hset := filter_range_eq_filter_Icc_path p (p * J) J rfl
   have h1 : (∏ t ∈ (Finset.range (p * J)).filter
         (fun t => ¬ p ∣ t), t)
       = ∏ i ∈ (Finset.Icc 1 (p * J)).filter (fun i => ¬ p ∣ i), i := by
@@ -1041,20 +1194,24 @@ private lemma prod_range_notdvd_t_eq (p J : ℕ) :
   have h2 : (∏ t ∈ (Finset.range (p * J)).filter
         (fun t => ¬ p ∣ t + 1), (t + 1))
       = ∏ i ∈ (Finset.Icc 1 (p * J)).filter (fun i => ¬ p ∣ i), i :=
-    prod_range_notdvd_eq p (p * J)
+    prod_range_notdvd_eq_path p (p * J)
   rw [h1, ← h2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_range_notdvd_t_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_range_notdvd_t_eq := @_root_.prod_range_notdvd_t_eq_path
+
+
 
 /--
 [card_filter_dvd_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma card_filter_dvd_range (p J : ℕ) (hp : 0 < p) :
+private lemma card_filter_dvd_range_path (p J : ℕ) (hp : 0 < p) :
   ((Finset.range (p * J)).filter (fun t => p ∣ t)).card = J := by
-  have himg := image_range_mul_eq_filter p J hp
+  have himg := image_range_mul_eq_filter_path p J hp
   have hinj : Function.Injective (fun s => p * s) := by
     intro a b h
     exact Nat.mul_left_cancel hp h
@@ -1064,40 +1221,48 @@ private lemma card_filter_dvd_range (p J : ℕ) (hp : 0 < p) :
   rw [himg] at hcard_img
   rw [hcard_img, Finset.card_range]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[card_filter_dvd_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.card_filter_dvd_range := @_root_.card_filter_dvd_range_path
+
+
 
 /--
 [card_filter_notdvd_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma card_filter_notdvd_range (p J : ℕ) (hp : 0 < p) :
+private lemma card_filter_notdvd_range_path (p J : ℕ) (hp : 0 < p) :
   ((Finset.range (p * J)).filter (fun t => ¬ p ∣ t)).card
     = p * J - J := by
   have hcard_range : (Finset.range (p * J)).card = p * J :=
     Finset.card_range _
-  have hcard_p := card_filter_dvd_range p J hp
+  have hcard_p := card_filter_dvd_range_path p J hp
   have hadd : ((Finset.range (p * J)).filter (fun t => p ∣ t)).card +
       ((Finset.range (p * J)).filter (fun t => ¬ p ∣ t)).card
       = (Finset.range (p * J)).card :=
     Finset.card_filter_add_card_filter_not _
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[card_filter_notdvd_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.card_filter_notdvd_range := @_root_.card_filter_notdvd_range_path
+
+
 
 /--
 [card_filter_even_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma card_filter_even_of_odd (p J : ℕ) [Fact (Nat.Prime p)]
+private lemma card_filter_even_of_odd_path (p J : ℕ) [Fact (Nat.Prime p)]
   (hp2 : p ≠ 2) : Even
   ((Finset.range (p * J)).filter (fun t => ¬ p ∣ t)).card := by
   have hp : Nat.Prime p := Fact.out
   have hp0 : 0 < p := hp.pos
-  have hcard := card_filter_notdvd_range p J hp0
+  have hcard := card_filter_notdvd_range_path p J hp0
   have hodd : Odd p := hp.odd_of_ne_two hp2
   obtain ⟨k, hk⟩ := hodd
   have hpeq : p = 2 * k + 1 := hk
@@ -1111,18 +1276,22 @@ private lemma card_filter_even_of_odd (p J : ℕ) [Fact (Nat.Prime p)]
   rw [hcard_eq]
   exact even_two_mul _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[card_filter_even_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.card_filter_even_of_odd := @_root_.card_filter_even_of_odd_path
+
+
 
 /--
 [card_filter_even_of_even_J](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma card_filter_even_of_even_J (p J : ℕ) (hp : 0 < p)
+private lemma card_filter_even_of_even_J_path (p J : ℕ) (hp : 0 < p)
   (hJ : Even J) : Even
   ((Finset.range (p * J)).filter (fun t => ¬ p ∣ t)).card := by
-  have hcard := card_filter_notdvd_range p J hp
+  have hcard := card_filter_notdvd_range_path p J hp
   obtain ⟨r, hr⟩ := hJ
   have h1p : 1 ≤ p := hp
   have hJle : J ≤ p * J := by
@@ -1143,15 +1312,19 @@ private lemma card_filter_even_of_even_J (p J : ℕ) (hp : 0 < p)
   rw [hcard_eq, hr]
   exact ⟨(p - 1) * r, Nat.mul_add _ _ _⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[card_filter_even_of_even_J](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.card_filter_even_of_even_J := @_root_.card_filter_even_of_even_J_path
+
+
 
 /--
 [coprime_prod_range_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma coprime_prod_range_filter (p K k : ℕ) [Fact (Nat.Prime p)] :
+private lemma coprime_prod_range_filter_path (p K k : ℕ) [Fact (Nat.Prime p)] :
   Nat.Coprime
     (∏ t ∈ (Finset.range K).filter (fun t => ¬ p ∣ t + 1), (t + 1))
     (p ^ k) := by
@@ -1163,15 +1336,19 @@ private lemma coprime_prod_range_filter (p K k : ℕ) [Fact (Nat.Prime p)] :
   have h2 : Nat.Coprime (t + 1) p := h1.symm
   exact h2.pow_right k
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[coprime_prod_range_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.coprime_prod_range_filter := @_root_.coprime_prod_range_filter_path
+
+
 
 /--
 [prod_unit_sign](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prod_unit_sign (p N K J k : ℕ) (hK : K = p * J)
+private lemma prod_unit_sign_path (p N K J k : ℕ) (hK : K = p * J)
   (hNdiv : p ^ k ∣ N) (hKN : K ≤ N) :
   (((∏ t ∈ (Finset.range K).filter (fun t => ¬ p ∣ t), (N - t) : ℕ))
     : ZMod (p ^ k))
@@ -1211,25 +1388,29 @@ private lemma prod_unit_sign (p N K J k : ℕ) (hK : K = p * J)
   have hTeq : (∏ t ∈ (Finset.range K).filter (fun t => ¬ p ∣ t), t)
       = ∏ t ∈ (Finset.range K).filter (fun t => ¬ p ∣ t + 1), (t + 1) := by
     rw [hK]
-    exact prod_range_notdvd_t_eq p J
+    exact prod_range_notdvd_t_eq_path p J
   simp only [Nat.cast_prod] at hprod ⊢
   rw [hprod, hneg, hcastT, hTeq, Nat.cast_prod]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_unit_sign](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prod_unit_sign := @_root_.prod_unit_sign_path
+
+
 
 /--
 [choose_mul_prod_range_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_mul_prod_range_aux (N K : ℕ) :
+private lemma choose_mul_prod_range_aux_path (N K : ℕ) :
   Nat.choose N K * (∏ t ∈ Finset.range K, (t + 1))
     = ∏ t ∈ Finset.range K, (N - t) := by
   by_cases hKN : K ≤ N
   · have h1 := Nat.choose_mul_factorial_mul_factorial hKN
-    have h2 := prod_range_sub_mul_factorial N K hKN
-    have h3 := prod_range_add_one_eq_factorial K
+    have h2 := prod_range_sub_mul_factorial_path N K hKN
+    have h3 := prod_range_add_one_eq_factorial_path K
     have hpos : 0 < Nat.factorial (N - K) := Nat.factorial_pos _
     have hmul : (Nat.choose N K * (∏ t ∈ Finset.range K, (t + 1)))
         * Nat.factorial (N - K)
@@ -1255,22 +1436,26 @@ private lemma choose_mul_prod_range_aux (N K : ℕ) :
       exact Finset.prod_eq_zero hmem hterm
     rw [hC0, hP0, Nat.zero_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_mul_prod_range_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_mul_prod_range_aux := @_root_.choose_mul_prod_range_aux_path
+
+
 
 /--
 [choose_range_unit_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_range_unit_eq (p N M K J : ℕ) (hp : 0 < p)
+private lemma choose_range_unit_eq_path (p N M K J : ℕ) (hp : 0 < p)
   (hN : N = p * M) (hK : K = p * J) :
   Nat.choose N K *
     (∏ t ∈ (Finset.range K).filter (fun t => ¬ p ∣ t + 1), (t + 1))
     = Nat.choose M J *
       (∏ t ∈ (Finset.range K).filter (fun t => ¬ p ∣ t), (N - t)) := by
-  have hCD1 := choose_mul_prod_range_aux N K
-  have hCD2 := choose_mul_prod_range_aux M J
+  have hCD1 := choose_mul_prod_range_aux_path N K
+  have hCD2 := choose_mul_prod_range_aux_path M J
   have hsplitP := Finset.prod_filter_mul_prod_filter_not
     (Finset.range K) (fun t => p ∣ t) (fun t => N - t)
   have hsplitD := Finset.prod_filter_mul_prod_filter_not
@@ -1278,11 +1463,11 @@ private lemma choose_range_unit_eq (p N M K J : ℕ) (hp : 0 < p)
   have hDp : ∏ t ∈ (Finset.range K).filter (fun t => p ∣ t + 1), (t + 1)
       = p ^ J * ∏ s ∈ Finset.range J, (s + 1) := by
     rw [hK]
-    exact prod_range_dvd_succ_eq p J hp
+    exact prod_range_dvd_succ_eq_path p J hp
   have hPp : ∏ t ∈ (Finset.range K).filter (fun t => p ∣ t), (N - t)
       = p ^ J * ∏ s ∈ Finset.range J, (M - s) := by
     rw [hK, hN]
-    exact prod_range_filter_sub_eq p J M hp
+    exact prod_range_filter_sub_eq_path p J M hp
   have hposP : 0 < p ^ J := Nat.pow_pos hp
   have hposE : 0 < ∏ s ∈ Finset.range J, (s + 1) := by
     apply Finset.prod_pos
@@ -1308,21 +1493,25 @@ private lemma choose_range_unit_eq (p N M K J : ℕ) (hp : 0 < p)
     exact e1
   exact Nat.mul_left_cancel hposPE heq
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_range_unit_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_range_unit_eq := @_root_.choose_range_unit_eq_path
+
+
 
 /--
 [choose_mul_prod_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_mul_prod_range (N K : ℕ) :
+private lemma choose_mul_prod_range_path (N K : ℕ) :
   Nat.choose N K * (∏ t ∈ Finset.range K, (t + 1))
     = ∏ t ∈ Finset.range K, (N - t) := by
   by_cases hKN : K ≤ N
   · have h1 := Nat.choose_mul_factorial_mul_factorial hKN
-    have h2 := prod_range_sub_mul_factorial N K hKN
-    have h3 := prod_range_add_one_eq_factorial K
+    have h2 := prod_range_sub_mul_factorial_path N K hKN
+    have h3 := prod_range_add_one_eq_factorial_path K
     have hpos : 0 < Nat.factorial (N - K) := Nat.factorial_pos _
     have hmul : (Nat.choose N K * (∏ t ∈ Finset.range K, (t + 1)))
         * Nat.factorial (N - K)
@@ -1348,15 +1537,19 @@ private lemma choose_mul_prod_range (N K : ℕ) :
       exact Finset.prod_eq_zero hmem hterm
     rw [hC0, hP0, Nat.zero_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_mul_prod_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_mul_prod_range := @_root_.choose_mul_prod_range_path
+
+
 
 /--
 [choose_add_prime_pow_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_add_prime_pow_congr (p t n j : ℕ)
+private lemma choose_add_prime_pow_congr_path (p t n j : ℕ)
   [Fact (Nat.Prime p)] :
   Nat.choose (p ^ (t + 1) * n + p * j) (p * j)
     ≡ Nat.choose (p ^ t * n + j) j [MOD p ^ (t + 1)] := by
@@ -1365,11 +1558,11 @@ private lemma choose_add_prime_pow_congr (p t n j : ℕ)
   have hN : p ^ (t + 1) * n = p * (p ^ t * n) := by
     rw [pow_succ', mul_assoc]
   have hNdiv : p ^ (t + 1) ∣ p ^ (t + 1) * n := dvd_mul_right _ _
-  have hunit := choose_add_unit_eq p (p ^ (t + 1) * n) (p ^ t * n)
+  have hunit := choose_add_unit_eq_path p (p ^ (t + 1) * n) (p ^ t * n)
     (p * j) j hp0 hN rfl
-  have hPuDu := prod_unit_congr_add p (p ^ (t + 1) * n) (p * j)
+  have hPuDu := prod_unit_congr_add_path p (p ^ (t + 1) * n) (p * j)
     (t + 1) hNdiv
-  have hcop := coprime_prod_filter p (p * j) (t + 1)
+  have hcop := coprime_prod_filter_path p (p * j) (t + 1)
   have hcast : (((Nat.choose (p ^ (t + 1) * n + p * j) (p * j) : ℕ))
       : ZMod (p ^ (t + 1)))
       * (((∏ i ∈ (Finset.Icc 1 (p * j)).filter
@@ -1394,15 +1587,19 @@ private lemma choose_add_prime_pow_congr (p t n j : ℕ)
     IsUnit.mul_right_cancel hunit_isunit hcast
   exact (ZMod.natCast_eq_natCast_iff _ _ _).mp hZMod
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_add_prime_pow_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_add_prime_pow_congr := @_root_.choose_add_prime_pow_congr_path
+
+
 
 /--
 [dvd_choose_of_not_dvd_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma dvd_choose_of_not_dvd_aux (p N K m : ℕ)
+private lemma dvd_choose_of_not_dvd_aux_path (p N K m : ℕ)
   [Fact (Nat.Prime p)] (hKN : K ≤ N) (hK0 : 0 < K)
   (hNdvd : p ^ m ∣ N) (hKndvd : ¬ p ∣ K) :
   p ^ m ∣ Nat.choose N K := by
@@ -1426,15 +1623,19 @@ private lemma dvd_choose_of_not_dvd_aux (p N K m : ℕ)
     exact h1.pow_left m
   exact (Nat.Coprime.dvd_of_dvd_mul_left hcop hdvd)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[dvd_choose_of_not_dvd_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.dvd_choose_of_not_dvd_aux := @_root_.dvd_choose_of_not_dvd_aux_path
+
+
 
 /--
 [choose_prime_pow_congr_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_prime_pow_congr_aux (p t n j : ℕ)
+private lemma choose_prime_pow_congr_aux_path (p t n j : ℕ)
   [Fact (Nat.Prime p)] (hJle : j ≤ p ^ t * n) :
   Nat.choose (p ^ (t + 1) * n) (p * j)
     ≡ Nat.choose (p ^ t * n) j [MOD p ^ (t + 1)] := by
@@ -1446,11 +1647,11 @@ private lemma choose_prime_pow_congr_aux (p t n j : ℕ)
   have hKN : p * j ≤ p ^ (t + 1) * n := by
     rw [hN]
     exact Nat.mul_le_mul_left p hJle
-  have hunit := choose_range_unit_eq p (p ^ (t + 1) * n) (p ^ t * n)
+  have hunit := choose_range_unit_eq_path p (p ^ (t + 1) * n) (p ^ t * n)
     (p * j) j hp0 hN rfl
-  have hsign := prod_unit_sign p (p ^ (t + 1) * n) (p * j) j (t + 1)
+  have hsign := prod_unit_sign_path p (p ^ (t + 1) * n) (p * j) j (t + 1)
     rfl hNdiv hKN
-  have hcop := coprime_prod_range_filter p (p * j) (t + 1)
+  have hcop := coprime_prod_range_filter_path p (p * j) (t + 1)
   have hcast : (((Nat.choose (p ^ (t + 1) * n) (p * j) : ℕ))
       : ZMod (p ^ (t + 1)))
       * (((∏ u ∈ (Finset.range (p * j)).filter
@@ -1470,13 +1671,13 @@ private lemma choose_prime_pow_congr_aux (p t n j : ℕ)
     have hu := (ZMod.unitOfCoprime _ hcop).isUnit
     rw [ZMod.coe_unitOfCoprime] at hu
     exact hu
-  have hcard := card_filter_notdvd_range p j hp0
+  have hcard := card_filter_notdvd_range_path p j hp0
   by_cases hp2 : p = 2
   · subst hp2
     by_cases hJeven : Even j
     · have heven : Even
           ((Finset.range (2 * j)).filter (fun t => ¬ 2 ∣ t)).card :=
-        card_filter_even_of_even_J 2 j (by omega) hJeven
+        card_filter_even_of_even_J_path 2 j (by omega) hJeven
       have hpow1 : ((-1 : ZMod (2 ^ (t + 1)))
           ^ ((Finset.range (2 * j)).filter
             (fun t => ¬ 2 ∣ t)).card) = 1 :=
@@ -1496,7 +1697,7 @@ private lemma choose_prime_pow_congr_aux (p t n j : ℕ)
             (fun t => ¬ 2 ∣ t)).card) = -1 := by
         have hcardJ : ((Finset.range (2 * j)).filter
             (fun t => ¬ 2 ∣ t)).card = j := by
-          have h := card_filter_notdvd_range 2 j (by omega)
+          have h := card_filter_notdvd_range_path 2 j (by omega)
           omega
         rw [hcardJ]
         exact hodd.neg_one_pow
@@ -1546,7 +1747,7 @@ private lemma choose_prime_pow_congr_aux (p t n j : ℕ)
           intro hdvd
           have hev : Even j := even_iff_two_dvd.mpr hdvd
           exact hJeven hev
-        exact dvd_choose_of_not_dvd_aux 2 (2 ^ t * n) j t hJle hJpos hMdiv hndvd
+        exact dvd_choose_of_not_dvd_aux_path 2 (2 ^ t * n) j t hJle hJpos hMdiv hndvd
       obtain ⟨c, hc⟩ := h2dvd
       have h2mul0 : (2 : ZMod (2 ^ (t + 1)))
           * (((Nat.choose (2 ^ t * n) j : ℕ)) : ZMod (2 ^ (t + 1))) = 0 := by
@@ -1586,7 +1787,7 @@ private lemma choose_prime_pow_congr_aux (p t n j : ℕ)
       exact (ZMod.natCast_eq_natCast_iff _ _ _).mp hZMod
   · have heven : Even
         ((Finset.range (p * j)).filter (fun t => ¬ p ∣ t)).card :=
-      card_filter_even_of_odd p j hp2
+      card_filter_even_of_odd_path p j hp2
     have hpow1 : ((-1 : ZMod (p ^ (t + 1)))
         ^ ((Finset.range (p * j)).filter
           (fun t => ¬ p ∣ t)).card) = 1 :=
@@ -1598,20 +1799,24 @@ private lemma choose_prime_pow_congr_aux (p t n j : ℕ)
       IsUnit.mul_right_cancel hunit_isunit hcast
     exact (ZMod.natCast_eq_natCast_iff _ _ _).mp hZMod
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_prime_pow_congr_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_prime_pow_congr_aux := @_root_.choose_prime_pow_congr_aux_path
+
+
 
 /--
 [choose_prime_pow_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma choose_prime_pow_congr (p t n j : ℕ)
+private lemma choose_prime_pow_congr_path (p t n j : ℕ)
   [Fact (Nat.Prime p)] :
   Nat.choose (p ^ (t + 1) * n) (p * j)
     ≡ Nat.choose (p ^ t * n) j [MOD p ^ (t + 1)] := by
   by_cases hJle : j ≤ p ^ t * n
-  · exact choose_prime_pow_congr_aux p t n j hJle
+  · exact choose_prime_pow_congr_aux_path p t n j hJle
   · have hp : Nat.Prime p := Fact.out
     have hp0 : 0 < p := hp.pos
     have hltM : p ^ t * n < j := by omega
@@ -1626,15 +1831,19 @@ private lemma choose_prime_pow_congr (p t n j : ℕ)
       Nat.choose_eq_zero_of_lt hltM
     rw [hC1, hC2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_prime_pow_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.choose_prime_pow_congr := @_root_.choose_prime_pow_congr_path
+
+
 
 /--
 [dvd_choose_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma dvd_choose_of_not_dvd (p N K m : ℕ) [Fact (Nat.Prime p)]
+private lemma dvd_choose_of_not_dvd_path (p N K m : ℕ) [Fact (Nat.Prime p)]
   (hKN : K ≤ N) (hK0 : 0 < K) (hNdvd : p ^ m ∣ N) (hKndvd : ¬ p ∣ K) :
   p ^ m ∣ Nat.choose N K := by
   have hp : Nat.Prime p := Fact.out
@@ -1657,15 +1866,19 @@ private lemma dvd_choose_of_not_dvd (p N K m : ℕ) [Fact (Nat.Prime p)]
     exact h1.pow_left m
   exact (Nat.Coprime.dvd_of_dvd_mul_left hcop hdvd)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[dvd_choose_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.dvd_choose_of_not_dvd := @_root_.dvd_choose_of_not_dvd_path
+
+
 
 /--
 [binomialPowerSeq_moebius_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_moebius_nonneg (r s n : ℕ) (hr : 0 < r)
+private lemma binomialPowerSeq_moebius_nonneg_path (r s n : ℕ) (hr : 0 < r)
   (hn : 0 < n) :
   0 ≤ ∑ d ∈ Nat.divisors n,
     (⇑ArithmeticFunction.moebius d) *
@@ -1688,7 +1901,7 @@ private lemma binomialPowerSeq_moebius_nonneg (r s n : ℕ) (hr : 0 < r)
         (⇑ArithmeticFunction.moebius d) *
           ((binomialPowerSeq r s (n / d) : ℕ) : ℤ) := by
     intro d _
-    have hmu := moebius_ge_neg_one d
+    have hmu := moebius_ge_neg_one_path d
     have hnn : 0 ≤ ((binomialPowerSeq r s (n / d) : ℕ) : ℤ) :=
       Int.natCast_nonneg _
     have hmul := mul_le_mul_of_nonneg_right hmu hnn
@@ -1706,22 +1919,26 @@ private lemma binomialPowerSeq_moebius_nonneg (r s n : ℕ) (hr : 0 < r)
       (((∑ d ∈ (Nat.divisors n).erase 1,
         binomialPowerSeq r s (n / d)) : ℕ) : ℤ) := by
     simp only [Nat.cast_sum]
-  have hnat := binomialPowerSeq_erase_sum_le r s n hr hn
+  have hnat := binomialPowerSeq_erase_sum_le_path r s n hr hn
   have hnatZ : (((∑ d ∈ (Nat.divisors n).erase 1,
         binomialPowerSeq r s (n / d)) : ℕ) : ℤ) + 1 ≤
       ((binomialPowerSeq r s n : ℕ) : ℤ) := by
     exact_mod_cast hnat
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_moebius_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_moebius_nonneg := @_root_.binomialPowerSeq_moebius_nonneg_path
+
+
 
 /--
 [prime_dvd_choose_mul_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prime_dvd_choose_mul_of_not_dvd (p n k : ℕ) [Fact (Nat.Prime p)]
+private lemma prime_dvd_choose_mul_of_not_dvd_path (p n k : ℕ) [Fact (Nat.Prime p)]
   (_hle : k ≤ p * n) (hk : ¬ p ∣ k) : p ∣ (p * n).choose k := by
   have hp : Nat.Prime p := Fact.out
   have hp1 : 1 < p := hp.one_lt
@@ -1748,15 +1965,19 @@ private lemma prime_dvd_choose_mul_of_not_dvd (p n k : ℕ) [Fact (Nat.Prime p)]
   have h0 : (p * n).choose k ≡ 0 [MOD p] := hluc.trans (by rw [hprod])
   exact (Nat.modEq_zero_iff_dvd).mp h0
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prime_dvd_choose_mul_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prime_dvd_choose_mul_of_not_dvd := @_root_.prime_dvd_choose_mul_of_not_dvd_path
+
+
 
 /--
 [prime_choose_mul_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma prime_choose_mul_congr (p N Q : ℕ) [Fact (Nat.Prime p)] :
+private lemma prime_choose_mul_congr_path (p N Q : ℕ) [Fact (Nat.Prime p)] :
   (p * N).choose (p * Q) ≡ N.choose Q [MOD p] := by
   have hp : Nat.Prime p := Fact.out
   have hp1 : 1 < p := hp.one_lt
@@ -1812,15 +2033,19 @@ private lemma prime_choose_mul_congr (p N Q : ℕ) [Fact (Nat.Prime p)] :
     rw [hmid, hF0, hGb, mul_one]
   exact hluc1.trans (by rw [hprod_eq]; exact hluc2.symm)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prime_choose_mul_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.prime_choose_mul_congr := @_root_.prime_choose_mul_congr_path
+
+
 
 /--
 [binomialPowerSeq_prime_mul_zmod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_prime_mul_zmod (p r s n : ℕ) [Fact (Nat.Prime p)] (hr : 0 < r) :
+private lemma binomialPowerSeq_prime_mul_zmod_path (p r s n : ℕ) [Fact (Nat.Prime p)] (hr : 0 < r) :
   ((binomialPowerSeq r s (p * n) : ℕ) : ZMod p) = ((binomialPowerSeq r s n : ℕ) : ZMod p) := by
   have hp : Nat.Prime p := Fact.out
   have hp0 : 0 < p := hp.pos
@@ -1843,7 +2068,7 @@ private lemma binomialPowerSeq_prime_mul_zmod (p r s n : ℕ) [Fact (Nat.Prime p
   have hzero : ∀ k ∈ Finset.range (p * n + 1), ¬ p ∣ k → F k = 0 := by
     intro k hk hkd
     have hle : k ≤ p * n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
-    have hdvd : p ∣ (p * n).choose k := prime_dvd_choose_mul_of_not_dvd p n k hle hkd
+    have hdvd : p ∣ (p * n).choose k := prime_dvd_choose_mul_of_not_dvd_path p n k hle hkd
     have hcast0 : (((Nat.choose (p * n) k : ℕ)) : ZMod p) = 0 :=
       (CharP.cast_eq_zero_iff (ZMod p) p _).mpr hdvd
     simp [hF, hcast0, zero_pow hrne]
@@ -1889,10 +2114,10 @@ private lemma binomialPowerSeq_prime_mul_zmod (p r s n : ℕ) [Fact (Nat.Prime p
       rw [e]
       have e1 : (((Nat.choose (p * n) (p * q) : ℕ)) : ZMod p)
           = (((Nat.choose n q : ℕ)) : ZMod p) :=
-        (ZMod.natCast_eq_natCast_iff _ _ _).mpr (prime_choose_mul_congr p n q)
+        (ZMod.natCast_eq_natCast_iff _ _ _).mpr (prime_choose_mul_congr_path p n q)
       have eeq : p * n + p * q = p * (n + q) := by ring
       have h2 : (p * (n + q)).choose (p * q) ≡ (n + q).choose q [MOD p] :=
-        prime_choose_mul_congr p (n + q) q
+        prime_choose_mul_congr_path p (n + q) q
       have e2 : (((Nat.choose (p * n + p * q) (p * q) : ℕ)) : ZMod p)
           = (((Nat.choose (n + q) q : ℕ)) : ZMod p) := by
         rw [eeq]
@@ -1902,27 +2127,35 @@ private lemma binomialPowerSeq_prime_mul_zmod (p r s n : ℕ) [Fact (Nat.Prime p
   rw [hsumfilter]
   exact hbij
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_prime_mul_zmod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_prime_mul_zmod := @_root_.binomialPowerSeq_prime_mul_zmod_path
+
+
 
 /--
 [binomialPowerSeq_prime_mul_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_prime_mul_modEq (p r s n : ℕ) [Fact (Nat.Prime p)] (hr : 0 < r) :
+private lemma binomialPowerSeq_prime_mul_modEq_path (p r s n : ℕ) [Fact (Nat.Prime p)] (hr : 0 < r) :
   binomialPowerSeq r s (p * n) ≡ binomialPowerSeq r s n [MOD p] :=
-  (ZMod.natCast_eq_natCast_iff _ _ _).mp (binomialPowerSeq_prime_mul_zmod p r s n hr)
+  (ZMod.natCast_eq_natCast_iff _ _ _).mp (binomialPowerSeq_prime_mul_zmod_path p r s n hr)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_prime_mul_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_prime_mul_modEq := @_root_.binomialPowerSeq_prime_mul_modEq_path
+
+
 
 /--
 [binomialPowerSeq_prime_pow_zmod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_prime_pow_zmod (p t r s n : ℕ)
+private lemma binomialPowerSeq_prime_pow_zmod_path (p t r s n : ℕ)
   [Fact (Nat.Prime p)] (hr : 0 < r) :
   ((binomialPowerSeq r s (p ^ (t + 1) * n) : ℕ) : ZMod (p ^ (t + 1)))
     = ((binomialPowerSeq r s (p ^ t * n) : ℕ) : ZMod (p ^ (t + 1))) := by
@@ -1963,7 +2196,7 @@ private lemma binomialPowerSeq_prime_pow_zmod (p t r s n : ℕ)
       rw [hNdef]
       exact hNdiv
     have hdvd : p ^ (t + 1) ∣ Nat.choose N k :=
-      dvd_choose_of_not_dvd p N k (t + 1) hle hkpos hNdiv' hkd
+      dvd_choose_of_not_dvd_path p N k (t + 1) hle hkpos hNdiv' hkd
     have hpowdvd : p ^ (t + 1) ∣ (Nat.choose N k) ^ r := by
       obtain ⟨u, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hrne
       have e : (Nat.choose N k) ^ (u + 1)
@@ -2024,13 +2257,13 @@ private lemma binomialPowerSeq_prime_pow_zmod (p t r s n : ℕ)
       rw [e]
       have e1 : (((Nat.choose N (p * q) : ℕ)) : ZMod (p ^ (t + 1)))
           = (((Nat.choose M q : ℕ)) : ZMod (p ^ (t + 1))) := by
-        have hmod := choose_prime_pow_congr p t n q
+        have hmod := choose_prime_pow_congr_path p t n q
         rw [hNdef, hMdef]
         exact (ZMod.natCast_eq_natCast_iff _ _ _).mpr hmod
       have e2 : (((Nat.choose (N + p * q) (p * q) : ℕ))
           : ZMod (p ^ (t + 1)))
           = (((Nat.choose (M + q) q : ℕ)) : ZMod (p ^ (t + 1))) := by
-        have hmod := choose_add_prime_pow_congr p t n q
+        have hmod := choose_add_prime_pow_congr_path p t n q
         rw [hNdef, hMdef]
         exact (ZMod.natCast_eq_natCast_iff _ _ _).mpr hmod
       simp only [hF, hG]
@@ -2038,30 +2271,38 @@ private lemma binomialPowerSeq_prime_pow_zmod (p t r s n : ℕ)
   rw [hsumfilter]
   exact hbij
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_prime_pow_zmod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_prime_pow_zmod := @_root_.binomialPowerSeq_prime_pow_zmod_path
+
+
 
 /--
 [binomialPowerSeq_prime_pow_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma binomialPowerSeq_prime_pow_modEq (p t r s n : ℕ)
+private lemma binomialPowerSeq_prime_pow_modEq_path (p t r s n : ℕ)
   [Fact (Nat.Prime p)] (hr : 0 < r) :
   binomialPowerSeq r s (p ^ (t + 1) * n)
     ≡ binomialPowerSeq r s (p ^ t * n) [MOD p ^ (t + 1)] :=
   (ZMod.natCast_eq_natCast_iff _ _ _).mp
-    (binomialPowerSeq_prime_pow_zmod p t r s n hr)
+    (binomialPowerSeq_prime_pow_zmod_path p t r s n hr)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_prime_pow_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_prime_pow_modEq := @_root_.binomialPowerSeq_prime_pow_modEq_path
+
+
 
 /--
 [moebius_prime_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma moebius_prime_mul {p e : ℕ} [Fact (Nat.Prime p)]
+private lemma moebius_prime_mul_path {p e : ℕ} [Fact (Nat.Prime p)]
   (hndvd : ¬ p ∣ e) :
   (⇑ArithmeticFunction.moebius (p * e))
     = -(⇑ArithmeticFunction.moebius e) := by
@@ -2072,15 +2313,19 @@ private lemma moebius_prime_mul {p e : ℕ} [Fact (Nat.Prime p)]
     ArithmeticFunction.moebius_apply_prime hp
   rw [hmul, hprime, neg_one_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[moebius_prime_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.moebius_prime_mul := @_root_.moebius_prime_mul_path
+
+
 
 /--
 [moebius_eq_zero_of_sq_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma moebius_eq_zero_of_sq_dvd {p d : ℕ} [Fact (Nat.Prime p)]
+private lemma moebius_eq_zero_of_sq_dvd_path {p d : ℕ} [Fact (Nat.Prime p)]
   (hdvd : p * p ∣ d) : (⇑ArithmeticFunction.moebius d) = 0 := by
   have hp : Nat.Prime p := Fact.out
   apply ArithmeticFunction.moebius_eq_zero_of_not_squarefree
@@ -2089,15 +2334,19 @@ private lemma moebius_eq_zero_of_sq_dvd {p d : ℕ} [Fact (Nat.Prime p)]
   have h1 : p = 1 := Nat.isUnit_iff.mp hunit
   exact hp.ne_one h1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[moebius_eq_zero_of_sq_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.moebius_eq_zero_of_sq_dvd := @_root_.moebius_eq_zero_of_sq_dvd_path
+
+
 
 /--
 [dvd_of_dvd_mul_pow_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma dvd_of_dvd_mul_pow_of_not_dvd (p t m0 d : ℕ)
+private lemma dvd_of_dvd_mul_pow_of_not_dvd_path (p t m0 d : ℕ)
   [Fact (Nat.Prime p)] (hdvd : d ∣ p ^ (t + 1) * m0)
   (hndvd : ¬ p ∣ d) : d ∣ m0 := by
   have hp : Nat.Prime p := Fact.out
@@ -2106,40 +2355,52 @@ private lemma dvd_of_dvd_mul_pow_of_not_dvd (p t m0 d : ℕ)
   have hcop_pow : Nat.Coprime d (p ^ (t + 1)) := hcop_d.pow_right (t + 1)
   exact hcop_pow.dvd_of_dvd_mul_left hdvd
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[dvd_of_dvd_mul_pow_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.dvd_of_dvd_mul_pow_of_not_dvd := @_root_.dvd_of_dvd_mul_pow_of_not_dvd_path
+
+
 
 /--
 [mul_dvd_pow_mul_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma mul_dvd_pow_mul_of_dvd (p t m0 e : ℕ) (he : e ∣ m0) :
+private lemma mul_dvd_pow_mul_of_dvd_path (p t m0 e : ℕ) (he : e ∣ m0) :
   p * e ∣ p ^ (t + 1) * m0 := by
   have hppow : p ∣ p ^ (t + 1) := dvd_pow_self p (Nat.succ_ne_zero t)
   exact Nat.mul_dvd_mul hppow he
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[mul_dvd_pow_mul_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.mul_dvd_pow_mul_of_dvd := @_root_.mul_dvd_pow_mul_of_dvd_path
+
+
 
 /--
 [div_pow_mul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma div_pow_mul_eq (p t m0 e : ℕ) (he : e ∣ m0) :
+private lemma div_pow_mul_eq_path (p t m0 e : ℕ) (he : e ∣ m0) :
   (p ^ (t + 1) * m0) / e = p ^ (t + 1) * (m0 / e) :=
   Nat.mul_div_assoc _ he
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[div_pow_mul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.div_pow_mul_eq := @_root_.div_pow_mul_eq_path
+
+
 
 /--
 [div_pow_mul_prime_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma div_pow_mul_prime_eq (p t m0 e : ℕ) (hp0 : 0 < p)
+private lemma div_pow_mul_prime_eq_path (p t m0 e : ℕ) (hp0 : 0 < p)
   (he0 : 0 < e) (he : e ∣ m0) :
   (p ^ (t + 1) * m0) / (p * e) = p ^ t * (m0 / e) := by
   obtain ⟨c, hc⟩ := he
@@ -2156,15 +2417,19 @@ private lemma div_pow_mul_prime_eq (p t m0 e : ℕ) (hp0 : 0 < p)
   rw [hN]
   exact Nat.mul_div_cancel_left _ (Nat.mul_pos hp0 he0)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[div_pow_mul_prime_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.div_pow_mul_prime_eq := @_root_.div_pow_mul_prime_eq_path
+
+
 
 /--
 [filter_divisors_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma filter_divisors_eq (p t m0 : ℕ) [Fact (Nat.Prime p)]
+private lemma filter_divisors_eq_path (p t m0 : ℕ) [Fact (Nat.Prime p)]
   (hm0 : 0 < m0) :
   (Nat.divisors (p ^ (t + 1) * m0)).filter (fun d => ¬ p ∣ d)
     = (Nat.divisors m0).filter (fun e => ¬ p ∣ e) := by
@@ -2178,22 +2443,26 @@ private lemma filter_divisors_eq (p t m0 : ℕ) [Fact (Nat.Prime p)]
   constructor
   · rintro ⟨⟨hdvd, _⟩, hndvd⟩
     have hdvd0 : d ∣ m0 :=
-      dvd_of_dvd_mul_pow_of_not_dvd p t m0 d hdvd hndvd
+      dvd_of_dvd_mul_pow_of_not_dvd_path p t m0 d hdvd hndvd
     exact ⟨⟨hdvd0, hm00⟩, hndvd⟩
   · rintro ⟨⟨hdvd0, _⟩, hndvd⟩
     have hm0dvd : m0 ∣ p ^ (t + 1) * m0 := dvd_mul_left m0 _
     have hdvd : d ∣ p ^ (t + 1) * m0 := dvd_trans hdvd0 hm0dvd
     exact ⟨⟨hdvd, hn0⟩, hndvd⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[filter_divisors_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.filter_divisors_eq := @_root_.filter_divisors_eq_path
+
+
 
 /--
 [moebius_sum_reorg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
+private lemma moebius_sum_reorg_path (p t m0 : ℕ) [Fact (Nat.Prime p)]
   (hm0 : 0 < m0) (a : ℕ → ℤ) :
   (∑ d ∈ Nat.divisors (p ^ (t + 1) * m0),
     (⇑ArithmeticFunction.moebius d) * a ((p ^ (t + 1) * m0) / d))
@@ -2214,14 +2483,14 @@ private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
         (⇑ArithmeticFunction.moebius d) * a ((p ^ (t + 1) * m0) / d))
       = ∑ e ∈ (Nat.divisors m0).filter (fun e => ¬ p ∣ e),
         (⇑ArithmeticFunction.moebius e) * a (p ^ (t + 1) * (m0 / e)) := by
-    have hset := filter_divisors_eq p t m0 hm0
+    have hset := filter_divisors_eq_path p t m0 hm0
     rw [hset]
     apply Finset.sum_congr rfl
     intro e he
     have hdvd0 : e ∣ m0 :=
       Nat.dvd_of_mem_divisors ((Finset.mem_filter.mp he).1)
     have hdiv : (p ^ (t + 1) * m0) / e = p ^ (t + 1) * (m0 / e) :=
-      div_pow_mul_eq p t m0 e hdvd0
+      div_pow_mul_eq_path p t m0 e hdvd0
     rw [hdiv]
   have hS0 : (∑ d ∈ ((Nat.divisors (p ^ (t + 1) * m0)).filter
         (fun d => p ∣ d)).filter (fun d => p * p ∣ d),
@@ -2230,7 +2499,7 @@ private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
     intro d hd
     have hdvd : p * p ∣ d := (Finset.mem_filter.mp hd).2
     have hmu : (⇑ArithmeticFunction.moebius d) = 0 :=
-      moebius_eq_zero_of_sq_dvd hdvd
+      moebius_eq_zero_of_sq_dvd_path hdvd
     rw [hmu, zero_mul]
   have hS2 : (∑ d ∈ ((Nat.divisors (p ^ (t + 1) * m0)).filter
         (fun d => p ∣ d)).filter (fun d => ¬ p * p ∣ d),
@@ -2258,7 +2527,7 @@ private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
         rw [hc] at hdvd_n
         exact dvd_of_mul_left_dvd hdvd_n
       have hc0 : c ∣ m0 :=
-        dvd_of_dvd_mul_pow_of_not_dvd p t m0 c hc_dvd hndvd_c
+        dvd_of_dvd_mul_pow_of_not_dvd_path p t m0 c hc_dvd hndvd_c
       have hcpos : 0 < c := by
         rcases Nat.eq_zero_or_pos c with rfl | hpos
         · simp_all
@@ -2290,7 +2559,7 @@ private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
         · simp_all
         · exact hpos
       have hpe_dvd : p * e ∣ p ^ (t + 1) * m0 :=
-        mul_dvd_pow_mul_of_dvd p t m0 e he0
+        mul_dvd_pow_mul_of_dvd_path p t m0 e he0
       have hmem_n : p * e ∈ Nat.divisors (p ^ (t + 1) * m0) :=
         Nat.mem_divisors.mpr ⟨hpe_dvd, hn0⟩
       have hpdvd : p ∣ p * e := dvd_mul_right p e
@@ -2325,7 +2594,7 @@ private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
         rw [hc] at hdvd_n
         exact dvd_of_mul_left_dvd hdvd_n
       have hc0 : c ∣ m0 :=
-        dvd_of_dvd_mul_pow_of_not_dvd p t m0 c hc_dvd hndvd_c
+        dvd_of_dvd_mul_pow_of_not_dvd_path p t m0 c hc_dvd hndvd_c
       have hcpos : 0 < c := by
         rcases Nat.eq_zero_or_pos c with rfl | hpos
         · simp_all
@@ -2336,7 +2605,7 @@ private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
       have hdiv : (p ^ (t + 1) * m0) / d = p ^ t * (m0 / c) := by
         have hpe : d = p * c := hc
         rw [hpe]
-        exact div_pow_mul_prime_eq p t m0 c hp0 hcpos hc0
+        exact div_pow_mul_prime_eq_path p t m0 c hp0 hcpos hc0
       rw [hmu, hdiv]
   have hsplit2 := Finset.sum_filter_add_sum_filter_not
     ((Nat.divisors (p ^ (t + 1) * m0)).filter (fun d => p ∣ d))
@@ -2350,7 +2619,7 @@ private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
     apply Finset.sum_congr rfl
     intro e he
     have hndvd : ¬ p ∣ e := (Finset.mem_filter.mp he).2
-    have hmu := moebius_prime_mul hndvd
+    have hmu := moebius_prime_mul_path hndvd
     rw [hmu, neg_mul, mul_neg]
   have hcombine : (∑ d ∈ Nat.divisors (p ^ (t + 1) * m0),
         (⇑ArithmeticFunction.moebius d) * a ((p ^ (t + 1) * m0) / d))
@@ -2382,15 +2651,19 @@ private lemma moebius_sum_reorg (p t m0 : ℕ) [Fact (Nat.Prime p)]
   intro e he
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[moebius_sum_reorg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.moebius_sum_reorg := @_root_.moebius_sum_reorg_path
+
+
 
 /--
 [binomial_power_sequence_dold_realizable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-lemma binomial_power_sequence_dold_realizable
+private lemma binomial_power_sequence_dold_realizable_path
   :
 -- imply
   ∀ r s : ℕ, 0 < r → doldRealizable
@@ -2408,7 +2681,7 @@ lemma binomial_power_sequence_dold_realizable
         rcases Nat.eq_zero_or_pos m with rfl | h
         · simp at hn
         · exact h
-      have hreorg := moebius_sum_reorg p t m hm0
+      have hreorg := moebius_sum_reorg_path p t m hm0
         (fun n => ((binomialPowerSeq r s n : ℕ) : ℤ))
       have hsum : (∑ d ∈ Nat.divisors (p ^ (t + 1) * m),
             (⇑ArithmeticFunction.moebius d) *
@@ -2420,7 +2693,7 @@ lemma binomial_power_sequence_dold_realizable
       rw [hsum]
       apply Finset.dvd_sum
       intro e _
-      have hmod := binomialPowerSeq_prime_pow_modEq p t r s (m / e) hr
+      have hmod := binomialPowerSeq_prime_pow_modEq_path p t r s (m / e) hr
       have hI : (((binomialPowerSeq r s (p ^ (t + 1) * (m / e)) : ℕ)) : ℤ) ≡
           (((binomialPowerSeq r s (p ^ t * (m / e)) : ℕ)) : ℤ)
           [ZMOD ((p ^ (t + 1) : ℕ) : ℤ)] :=
@@ -2464,17 +2737,21 @@ lemma binomial_power_sequence_dold_realizable
         rw [Int.natAbs_natCast]
         exact hndvd
       exact Int.natAbs_dvd_natAbs.mp hfin
-  · exact binomialPowerSeq_moebius_nonneg r s n hr hn
+  · exact binomialPowerSeq_moebius_nonneg_path r s n hr hn
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomial_power_sequence_dold_realizable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomial_power_sequence_dold_realizable := @_root_.binomial_power_sequence_dold_realizable_path
+
+
 
 /--
 [binomialPowerSeq_dold_congruences](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-lemma binomialPowerSeq_dold_congruences
+private lemma binomialPowerSeq_dold_congruences_path
   {r s n : ℕ}
 -- given
   (hr : 0 < r)
@@ -2483,17 +2760,21 @@ lemma binomialPowerSeq_dold_congruences
   (n : ℤ) ∣ ∑ d ∈ Nat.divisors n, (⇑ArithmeticFunction.moebius d) *
     ((binomialPowerSeq r s (n / d) : ℕ) : ℤ) :=
 -- proof
-  doldRealizable_dvd (binomial_power_sequence_dold_realizable r s hr) n hn
+  main (binomial_power_sequence_dold_realizable_path r s hr) n hn
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomialPowerSeq_dold_congruences](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
+-/
+public abbrev MetaMathlibExt.binomialPowerSeq_dold_congruences := @_root_.binomialPowerSeq_dold_congruences_path
+
+
 
 /--
 [binomialPowerSeq_moebius_sum_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/BinomialPowerRealizability.lean)
 -/
 @[path]
-lemma binomialPowerSeq_moebius_sum_nonneg
+private lemma binomialPowerSeq_moebius_sum_nonneg_path
   {r s n : ℕ}
 -- given
   (hr : 0 < r)
@@ -2502,9 +2783,8 @@ lemma binomialPowerSeq_moebius_sum_nonneg
   0 ≤ ∑ d ∈ Nat.divisors n, (⇑ArithmeticFunction.moebius d) *
     ((binomialPowerSeq r s (n / d) : ℕ) : ℤ) :=
 -- proof
-  doldRealizable_nonneg (binomial_power_sequence_dold_realizable r s hr) n hn
-end MetaMathlibExt
+  doldRealizable_nonneg_path (binomial_power_sequence_dold_realizable_path r s hr) n hn
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

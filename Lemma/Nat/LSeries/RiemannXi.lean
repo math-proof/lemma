@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.LSeries.RiemannXi
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.LSeries.RiemannXi
 open RiemannXi
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RiemannXi
 
 /--
 [differentiable_riemannXi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
 -/
 @[path]
-lemma differentiable_riemannXi
+private lemma main
   :
 -- imply
   Differentiable ℂ riemannXi := by
@@ -21,15 +22,18 @@ lemma differentiable_riemannXi
   unfold riemannXi
   exact h3
 
-end RiemannXi
 
-namespace RiemannXi
+/--
+[differentiable_riemannXi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
+-/
+public abbrev RiemannXi.differentiable_riemannXi := @_root_.main
+
 
 /--
 [riemannXi_one_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
 -/
 @[path]
-lemma riemannXi_one_sub
+private lemma riemannXi_one_sub_path
   (s : ℂ) :
 -- imply
   riemannXi (1 - s) = riemannXi s := by
@@ -38,15 +42,18 @@ lemma riemannXi_one_sub
   have hfactor : (1 - s) * ((1 - s) - 1) / 2 = s * (s - 1) / 2 := by ring
   rw [hfactor, completedRiemannZeta₀_one_sub]
 
-end RiemannXi
 
-namespace RiemannXi
+/--
+[riemannXi_one_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
+-/
+public abbrev RiemannXi.riemannXi_one_sub := @_root_.riemannXi_one_sub_path
+
 
 /--
 [riemannXi_eq_mul_completedRiemannZeta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
 -/
 @[path]
-lemma riemannXi_eq_mul_completedRiemannZeta
+private lemma riemannXi_eq_mul_completedRiemannZeta_path
   {s : ℂ}
 -- given
   (hs0 : s ≠ 0)
@@ -60,15 +67,18 @@ lemma riemannXi_eq_mul_completedRiemannZeta
   field_simp
   ring
 
-end RiemannXi
 
-namespace RiemannXi
+/--
+[riemannXi_eq_mul_completedRiemannZeta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
+-/
+public abbrev RiemannXi.riemannXi_eq_mul_completedRiemannZeta := @_root_.riemannXi_eq_mul_completedRiemannZeta_path
+
 
 /--
 [riemannXi_ne_zero_of_one_le_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
 -/
 @[path]
-lemma riemannXi_ne_zero_of_one_le_re
+private lemma riemannXi_ne_zero_of_one_le_re_path
   {s : ℂ}
 -- given
   (hs : 1 ≤ s.re) :
@@ -88,20 +98,23 @@ lemma riemannXi_ne_zero_of_one_le_re
       fun hN => hzeta (by rw [hN, zero_div])
     have hfac : s * (s - 1) / 2 ≠ 0 :=
       div_ne_zero (mul_ne_zero hs0 (sub_ne_zero.mpr hs1)) two_ne_zero
-    have hag := riemannXi_eq_mul_completedRiemannZeta hs0 hs1
+    have hag := riemannXi_eq_mul_completedRiemannZeta_path hs0 hs1
     rw [completedRiemannZeta_eq] at hag
     rw [hag]
     exact mul_ne_zero hfac hN
 
-end RiemannXi
 
-namespace RiemannXi
+/--
+[riemannXi_ne_zero_of_one_le_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
+-/
+public abbrev RiemannXi.riemannXi_ne_zero_of_one_le_re := @_root_.riemannXi_ne_zero_of_one_le_re_path
+
 
 /--
 [re_pos_of_riemannXi_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
 -/
 @[path]
-lemma re_pos_of_riemannXi_eq_zero
+private lemma re_pos_of_riemannXi_eq_zero_path
   {s : ℂ}
 -- given
   (h : riemannXi s = 0) :
@@ -113,19 +126,22 @@ lemma re_pos_of_riemannXi_eq_zero
   have h1 : 1 ≤ (1 - s).re := by
     simp only [Complex.sub_re, Complex.one_re]
     linarith
-  have hne := riemannXi_ne_zero_of_one_le_re h1
-  rw [riemannXi_one_sub] at hne
+  have hne := riemannXi_ne_zero_of_one_le_re_path h1
+  rw [riemannXi_one_sub_path] at hne
   exact hne h
 
-end RiemannXi
 
-namespace RiemannXi
+/--
+[re_pos_of_riemannXi_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
+-/
+public abbrev RiemannXi.re_pos_of_riemannXi_eq_zero := @_root_.re_pos_of_riemannXi_eq_zero_path
+
 
 /--
 [re_lt_one_of_riemannXi_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
 -/
 @[path]
-lemma re_lt_one_of_riemannXi_eq_zero
+private lemma re_lt_one_of_riemannXi_eq_zero_path
   {s : ℂ}
 -- given
   (h : riemannXi s = 0) :
@@ -134,45 +150,49 @@ lemma re_lt_one_of_riemannXi_eq_zero
 -- proof
   by_contra hle
   push Not at hle
-  exact riemannXi_ne_zero_of_one_le_re hle h
+  exact riemannXi_ne_zero_of_one_le_re_path hle h
 
-end RiemannXi
 
-namespace RiemannXi
+/--
+[re_lt_one_of_riemannXi_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
+-/
+public abbrev RiemannXi.re_lt_one_of_riemannXi_eq_zero := @_root_.re_lt_one_of_riemannXi_eq_zero_path
+
 
 /--
 [riemannXi_mem_strip](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
 -/
 @[path]
-lemma riemannXi_mem_strip
+private lemma riemannXi_mem_strip_path
   {s : ℂ}
 -- given
   (h : riemannXi s = 0) :
 -- imply
   0 < s.re ∧ s.re < 1 :=
 -- proof
-  ⟨re_pos_of_riemannXi_eq_zero h, re_lt_one_of_riemannXi_eq_zero h⟩
+  ⟨re_pos_of_riemannXi_eq_zero_path h, re_lt_one_of_riemannXi_eq_zero_path h⟩
 
-end RiemannXi
 
-namespace RiemannXi
+/--
+[riemannXi_mem_strip](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
+-/
+public abbrev RiemannXi.riemannXi_mem_strip := @_root_.riemannXi_mem_strip_path
+
 
 /--
 [riemannXi_entire_functional_equation_and_critical_strip](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannXi.lean)
 -/
 @[path]
-lemma riemannXi_entire_functional_equation_and_critical_strip
+private lemma riemannXi_entire_functional_equation_and_critical_strip_path
   :
 -- imply
   Differentiable ℂ riemannXi ∧
     (∀ s : ℂ, riemannXi (1 - s) = riemannXi s) ∧
     ∀ s : ℂ, riemannXi s = 0 → 0 < s.re ∧ s.re < 1 :=
 -- proof
-  ⟨differentiable_riemannXi, riemannXi_one_sub,
-    fun _s h => riemannXi_mem_strip h⟩
-
-end RiemannXi
+  ⟨main, riemannXi_one_sub_path,
+    fun _s h => riemannXi_mem_strip_path h⟩
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

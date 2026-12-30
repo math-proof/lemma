@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.PrimeCounting.ResidueClass
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.PrimeCounting.ResidueClass
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [primeCountingMod_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/ResidueClass.lean)
 -/
 @[path]
-lemma primeCountingMod_one
+private lemma main
   {X a : ℕ} :
 -- imply
   primeCountingMod X 1 a = Nat.primeCounting X := by
@@ -22,15 +23,19 @@ lemma primeCountingMod_one
     simp [Nat.ModEq, Nat.mod_one]
   rw [hfilter, Nat.primesLE_card_eq_primeCounting]
 
-end Nat
 
-namespace Nat
+/--
+[primeCountingMod_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/ResidueClass.lean)
+-/
+public abbrev Nat.primeCountingMod_one := @_root_.main
+
+
 
 /--
 [primeCountingMod_eq_card_filter_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/ResidueClass.lean)
 -/
 @[path]
-lemma primeCountingMod_eq_card_filter_range
+private lemma primeCountingMod_eq_card_filter_range_path
   {n q a : ℕ} :
 -- imply
   primeCountingMod n q a
@@ -40,8 +45,6 @@ lemma primeCountingMod_eq_card_filter_range
   unfold Nat.primeCountingMod
   rw [Nat.primesLE_eq_filter_range, Finset.filter_filter]
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

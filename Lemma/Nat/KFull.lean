@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.NumberTheory.KFull
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.NumberTheory.KFull
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [powerfulPart_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma powerfulPart_factorization
+private lemma main
   {n p : ℕ} :
 -- imply
   (powerfulPart n).factorization p =
@@ -54,15 +55,18 @@ lemma powerfulPart_factorization
       fun h => hp2 (Finset.mem_filter.mp h).2
     rw [ite_eq_right hnotmem]
 
-end Nat
 
-namespace Nat
+/--
+[powerfulPart_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.powerfulPart_factorization := @_root_.main
+
 
 /--
 [powerfulPart_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma powerfulPart_dvd
+private lemma powerfulPart_dvd_path
   {n : ℕ} :
 -- imply
   powerfulPart n ∣ n := by
@@ -77,20 +81,23 @@ lemma powerfulPart_dvd
           (Finset.mem_of_mem_filter q hq)).ne_zero
     rw [← Nat.factorization_le_iff_dvd hpos hn]
     intro q
-    rw [powerfulPart_factorization]
+    rw [main]
     split_ifs with h
     · exact le_rfl
     · exact zero_le _
 
-end Nat
 
-namespace Nat
+/--
+[powerfulPart_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.powerfulPart_dvd := @_root_.powerfulPart_dvd_path
+
 
 /--
 [isKFull_iff_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma isKFull_iff_factorization
+private lemma isKFull_iff_factorization_path
   {k n : ℕ}
 -- given
   (hn : n ≠ 0) :
@@ -103,45 +110,54 @@ lemma isKFull_iff_factorization
   · intro h
     exact ⟨hn, fun p hp hpn => (hp.pow_dvd_iff_le_factorization hn).mpr (h p hp hpn)⟩
 
-end Nat
 
-namespace Nat
+/--
+[isKFull_iff_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.isKFull_iff_factorization := @_root_.isKFull_iff_factorization_path
+
 
 /--
 [not_isKFull_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma not_isKFull_zero
+private lemma not_isKFull_zero_path
   {k : ℕ} :
 -- imply
   ¬ IsKFull k 0 :=
 -- proof
   fun h => h.1 rfl
 
-end Nat
 
-namespace Nat
+/--
+[not_isKFull_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.not_isKFull_zero := @_root_.not_isKFull_zero_path
+
 
 /--
 [isKFull_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma isKFull_one
+private lemma isKFull_one_path
   {k : ℕ} :
 -- imply
   IsKFull k 1 :=
 -- proof
   ⟨one_ne_zero, fun _p hp hpn => absurd (Nat.dvd_one.mp hpn) hp.ne_one⟩
 
-end Nat
 
-namespace Nat
+/--
+[isKFull_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.isKFull_one := @_root_.isKFull_one_path
+
 
 /--
 [isKFull_k_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma isKFull_k_eq_zero
+private lemma isKFull_k_eq_zero_path
   {n : ℕ} :
 -- imply
   IsKFull 0 n ↔ n ≠ 0 := by
@@ -153,15 +169,18 @@ lemma isKFull_k_eq_zero
     rw [pow_zero]
     exact one_dvd n
 
-end Nat
 
-namespace Nat
+/--
+[isKFull_k_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.isKFull_k_eq_zero := @_root_.isKFull_k_eq_zero_path
+
 
 /--
 [isKFull_k_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma isKFull_k_eq_one
+private lemma isKFull_k_eq_one_path
   {n : ℕ} :
 -- imply
   IsKFull 1 n ↔ n ≠ 0 := by
@@ -171,15 +190,18 @@ lemma isKFull_k_eq_one
   · intro hn
     exact ⟨hn, fun _ _ hpn => by simpa using hpn⟩
 
-end Nat
 
-namespace Nat
+/--
+[isKFull_k_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.isKFull_k_eq_one := @_root_.isKFull_k_eq_one_path
+
 
 /--
 [isKFull_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma isKFull_mono
+private lemma isKFull_mono_path
   {j k n : ℕ}
 -- given
   (hjk : j ≤ k)
@@ -189,15 +211,18 @@ lemma isKFull_mono
 -- proof
   ⟨h.1, fun p hp hpn => (pow_dvd_pow p hjk).trans (h.2 p hp hpn)⟩
 
-end Nat
 
-namespace Nat
+/--
+[isKFull_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.isKFull_mono := @_root_.isKFull_mono_path
+
 
 /--
 [isKFull_of_two_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma isKFull_of_two_le
+private lemma isKFull_of_two_le_path
   {k n : ℕ}
 -- given
   (hk : 2 ≤ k)
@@ -205,41 +230,55 @@ lemma isKFull_of_two_le
 -- imply
   IsKFull 2 n :=
 -- proof
-  isKFull_mono hk h
+  isKFull_mono_path hk h
 
-end Nat
 
-namespace Nat
+/--
+[isKFull_of_two_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.isKFull_of_two_le := @_root_.isKFull_of_two_le_path
+
 
 /--
 [isKFull_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-lemma isKFull_two
+private lemma isKFull_two_path
   {n : ℕ} :
 -- imply
   IsKFull 2 n ↔ n ≠ 0 ∧ ∀ p : ℕ, p.Prime → p ∣ n → p ^ 2 ∣ n :=
 -- proof
   Iff.rfl
 
-end Nat
+
+/--
+[isKFull_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev Nat.isKFull_two := @_root_.isKFull_two_path
+
 
 /--
 [powerfulPart_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-private lemma powerfulPart_zero_eq
+private lemma powerfulPart_zero_eq_path
   :
 -- imply
   powerfulPart 0 = 1 := by
 -- proof
   apply Nat.powerfulPart_zero
 
+
+/--
+[powerfulPart_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
+-/
+public abbrev powerfulPart_zero_eq := @_root_.powerfulPart_zero_eq_path
+
 /--
 [powerfulPart_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/KFull.lean)
 -/
 @[path]
-private lemma powerfulPart_one_eq
+private lemma powerfulPart_one_eq_path
   :
 -- imply
   powerfulPart 1 = 1 := by
@@ -248,4 +287,4 @@ private lemma powerfulPart_one_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

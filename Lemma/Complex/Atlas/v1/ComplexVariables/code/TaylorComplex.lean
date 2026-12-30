@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ComplexVariables.code.TaylorComplex
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ComplexVariables.code.TaylorComplex
 open Complex Topology Filter Finset MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [dslope_expansion_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/TaylorComplex.lean)
 -/
 @[path]
-lemma dslope_expansion_identity
+private lemma main
   {f : ℂ → ℂ}
   {a z : ℂ}
   {n : ℕ} :
@@ -28,11 +31,17 @@ lemma dslope_expansion_identity
       rw [pow_succ]; linear_combination (z - a) ^ n * key
     rw [this]; ring
 
+
+/--
+[dslope_expansion_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/TaylorComplex.lean)
+-/
+public abbrev dslope_expansion_identity := @_root_.main
+
 /--
 [iterate_dslope_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/TaylorComplex.lean)
 -/
 @[path]
-lemma iterate_dslope_differentiableOn
+private lemma iterate_dslope_differentiableOn_path
   {f : ℂ → ℂ}
   {Ω : Set ℂ}
   {a : ℂ}
@@ -50,11 +59,17 @@ lemma iterate_dslope_differentiableOn
     rw [Function.iterate_succ', Function.comp_apply]
     exact (differentiableOn_dslope (hΩ.mem_nhds ha)).mpr ih
 
+
+/--
+[iterate_dslope_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/TaylorComplex.lean)
+-/
+public abbrev iterate_dslope_differentiableOn := @_root_.iterate_dslope_differentiableOn_path
+
 /--
 [iterate_dslope_eq_iteratedDeriv_div_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/TaylorComplex.lean)
 -/
 @[path]
-lemma iterate_dslope_eq_iteratedDeriv_div_factorial
+private lemma iterate_dslope_eq_iteratedDeriv_div_factorial_path
   {f : ℂ → ℂ}
   {a : ℂ}
   {p : FormalMultilinearSeries ℂ ℂ ℂ}
@@ -80,11 +95,17 @@ lemma iterate_dslope_eq_iteratedDeriv_div_factorial
   rw [this, mul_div_cancel_left₀]
   exact Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
 
+
+/--
+[iterate_dslope_eq_iteratedDeriv_div_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/TaylorComplex.lean)
+-/
+public abbrev iterate_dslope_eq_iteratedDeriv_div_factorial := @_root_.iterate_dslope_eq_iteratedDeriv_div_factorial_path
+
 /--
 [taylor_complex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/TaylorComplex.lean)
 -/
 @[path]
-lemma taylor_complex
+private lemma taylor_complex_path
   {f : ℂ → ℂ}
   {Ω : Set ℂ}
   {a : ℂ}
@@ -97,16 +118,16 @@ lemma taylor_complex
   ∃ fₙ : ℂ → ℂ, DifferentiableOn ℂ fₙ Ω ∧ ∀ z ∈ Ω, f z = complexTaylorPoly f a n z + fₙ z * (z - a) ^ n := by
 -- proof
   refine ⟨(Function.swap dslope a)^[n] f,
-    iterate_dslope_differentiableOn hΩ ha hf, fun z _ => ?_⟩
-  rw [dslope_expansion_identity (f := f) (a := a) (z := z) (n := n)]
+    iterate_dslope_differentiableOn_path hΩ ha hf, fun z _ => ?_⟩
+  rw [main (f := f) (a := a) (z := z) (n := n)]
   simp only [Nat.Iio_eq_range]
   congr 1
   simp only [complexTaylorPoly]
   congr 1; ext k; congr 1
   have hfa : AnalyticAt ℂ f a := hf.analyticAt (hΩ.mem_nhds ha)
   obtain ⟨p, hp⟩ := hfa
-  exact iterate_dslope_eq_iteratedDeriv_div_factorial (k := k) hp
+  exact iterate_dslope_eq_iteratedDeriv_div_factorial_path (k := k) hp
 
 
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.AffineCoxeter.SemidirectProduct
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.AffineCoxeter.SemidirectProduct
 open Set AffineReflectionGroup
 open scoped InnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AffineReflectionGroup
 
 /--
 [translationSubgroup_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
 -/
 @[path]
-private lemma translationSubgroup_normal
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E} :
@@ -26,15 +27,19 @@ private lemma translationSubgroup_normal
   exact ⟨W.group.mul_mem (W.group.mul_mem hg_W hn_W) (W.group.inv_mem hg_W),
     by simp [hn_mem.2]⟩
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
+/--
+[translationSubgroup_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
+-/
+public abbrev AffineReflectionGroup.translationSubgroup_normal := @_root_.main
+
+
 
 /--
 [stabilizer_le_group](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
 -/
 @[path]
-private lemma stabilizer_le_group
+private lemma stabilizer_le_group_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -44,15 +49,19 @@ private lemma stabilizer_le_group
 -- proof
   fun _ hg => hg.1
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
+/--
+[stabilizer_le_group](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
+-/
+public abbrev AffineReflectionGroup.stabilizer_le_group := @_root_.stabilizer_le_group_path
+
+
 
 /--
 [stabilizer_surjects_unconditional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
 -/
 @[path]
-private lemma stabilizer_surjects_unconditional
+private lemma stabilizer_surjects_unconditional_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -93,15 +102,19 @@ private lemma stabilizer_surjects_unconditional
   rw [← h_same_lin]
   exact ⟨s', hs'_stab, rfl⟩
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
+/--
+[stabilizer_surjects_unconditional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
+-/
+public abbrev AffineReflectionGroup.stabilizer_surjects_unconditional := @_root_.stabilizer_surjects_unconditional_path
+
+
 
 /--
 [semidirect_product_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
 -/
 @[path]
-private lemma semidirect_product_decomposition
+private lemma semidirect_product_decomposition_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -117,21 +130,25 @@ private lemma semidirect_product_decomposition
   refine ⟨w * s⁻¹, ?_, s, hs_stab, ?_⟩
   ·
     constructor
-    · exact W.group.mul_mem hw (W.group.inv_mem (stabilizer_le_group hs_stab))
+    · exact W.group.mul_mem hw (W.group.inv_mem (stabilizer_le_group_path hs_stab))
     ·
       show w * s⁻¹ ∈ linearPartHom.ker
       rw [MonoidHom.mem_ker, map_mul, map_inv, hs_lin, mul_inv_cancel]
   · group
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
+/--
+[semidirect_product_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
+-/
+public abbrev AffineReflectionGroup.semidirect_product_decomposition := @_root_.semidirect_product_decomposition_path
+
+
 
 /--
 [semidirect_product_decomposition_unconditional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/SemidirectProduct.lean)
 -/
 @[path]
-private lemma semidirect_product_decomposition_unconditional
+private lemma semidirect_product_decomposition_unconditional_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -141,9 +158,8 @@ private lemma semidirect_product_decomposition_unconditional
 -- imply
   ∀ w ∈ W.group, ∃ t ∈ W.TranslationSubgroup, ∃ s ∈ W.Stabilizer x, w = t * s :=
 -- proof
-  semidirect_product_decomposition (stabilizer_surjects_unconditional hx)
-
-end AffineReflectionGroup
+  semidirect_product_decomposition_path (stabilizer_surjects_unconditional_path hx)
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

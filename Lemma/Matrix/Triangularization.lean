@@ -1,9 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.LinearAlgebra.TriangularizationWanted
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 omit [FiniteDimensional K V] in
@@ -11,7 +12,7 @@ omit [FiniteDimensional K V] in
 [triangularization_aeval_mapQ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
 -/
 @[path]
-private lemma triangularization_aeval_mapQ
+private lemma main
   (W : Submodule K V) (f : Module.End K V) (hf : W ≤ W.comap f) (p : K[X]) :
   aeval (W.mapQ W f hf) p =
     W.mapQ W (aeval f p)
@@ -30,53 +31,65 @@ private lemma triangularization_aeval_mapQ
     rw [← W.mapQ_pow hf n]
     rfl
 
-end MathlibExt.LinearAlgebra.TriangularizationWanted
 
-namespace MathlibExt.LinearAlgebra.TriangularizationWanted
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 omit [FiniteDimensional K V] in
+
+
+/--
+[triangularization_aeval_mapQ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.TriangularizationWanted.triangularization_aeval_mapQ := @_root_.main
 /--
 [triangularization_minpoly_mapQ_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
 -/
 @[path]
-private lemma triangularization_minpoly_mapQ_dvd
+private lemma triangularization_minpoly_mapQ_dvd_path
   (W : Submodule K V) (f : Module.End K V) (hf : W ≤ W.comap f) :
   minpoly K (W.mapQ W f hf) ∣ minpoly K f := by
   apply minpoly.dvd
-  rw [triangularization_aeval_mapQ]
+  rw [main]
   apply W.quot_hom_ext
   intro x
   simp only [Submodule.mapQ_apply, LinearMap.zero_apply]
   rw [minpoly.aeval]
   rfl
 
-end MathlibExt.LinearAlgebra.TriangularizationWanted
 
-namespace MathlibExt.LinearAlgebra.TriangularizationWanted
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+
+/--
+[triangularization_minpoly_mapQ_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.TriangularizationWanted.triangularization_minpoly_mapQ_dvd := @_root_.triangularization_minpoly_mapQ_dvd_path
 /--
 [triangularization_exists_eigenvalue_of_minpoly_splits](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
 -/
 @[path]
-private lemma triangularization_exists_eigenvalue_of_minpoly_splits
+private lemma triangularization_exists_eigenvalue_of_minpoly_splits_path
   [Nontrivial V] (f : Module.End K V) (h : (minpoly K f).Splits) :
   ∃ μ : K, f.HasEigenvalue μ := by
   have hint : IsIntegral K f := LinearMap.isIntegral f
   obtain ⟨μ, hμ⟩ := h.exists_eval_eq_zero (ne_of_gt (minpoly.degree_pos hint))
   exact ⟨μ, Module.End.hasEigenvalue_of_isRoot hμ⟩
 
-end MathlibExt.LinearAlgebra.TriangularizationWanted
 
-namespace MathlibExt.LinearAlgebra.TriangularizationWanted
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+
+/--
+[triangularization_exists_eigenvalue_of_minpoly_splits](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.TriangularizationWanted.triangularization_exists_eigenvalue_of_minpoly_splits := @_root_.triangularization_exists_eigenvalue_of_minpoly_splits_path
 /--
 [triangularization_exists_basis_fin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
 -/
 @[path]
-private lemma triangularization_exists_basis_fin
+private lemma triangularization_exists_basis_fin_path
   {n : ℕ} (f : Module.End K V) (h : (minpoly K f).Splits)
   (hdim : Module.finrank K V = n) :
   ∃ b : Module.Basis (Fin n) K V,
@@ -91,7 +104,7 @@ private lemma triangularization_exists_basis_fin
     have hfin : 0 < Module.finrank K V := by omega
     let nontrivialV : Nontrivial V := Module.finrank_pos_iff.mp hfin
     obtain ⟨μ, hμ⟩ :=
-      @triangularization_exists_eigenvalue_of_minpoly_splits K V _ _ _ _ nontrivialV f h
+      @triangularization_exists_eigenvalue_of_minpoly_splits_path K V _ _ _ _ nontrivialV f h
     obtain ⟨v, hv, hv0⟩ := (Submodule.ne_bot_iff _).mp hμ
     have hfv : f v = μ • v := Module.End.mem_eigenspace_iff.mp hv
     let W : Submodule K V := K ∙ v
@@ -104,7 +117,7 @@ private lemma triangularization_exists_basis_fin
     let fQ : Module.End K (V ⧸ W) := W.mapQ W f hfW
     have hQsplit : (minpoly K fQ).Splits := by
       apply h.of_dvd (minpoly.ne_zero (LinearMap.isIntegral f))
-      exact triangularization_minpoly_mapQ_dvd W f hfW
+      exact triangularization_minpoly_mapQ_dvd_path W f hfW
     have hWdim : Module.finrank K W = 1 := by
       simpa only [W] using finrank_span_singleton hv0
     have hQdim : Module.finrank K (V ⧸ W) = n := by
@@ -145,15 +158,19 @@ private lemma triangularization_exists_basis_fin
         rw [hmap, Module.Basis.sumQuot_inr]
         simpa only [LinearMap.toMatrix_apply] using hbQ hji'
 
-end MathlibExt.LinearAlgebra.TriangularizationWanted
 
-namespace MathlibExt.LinearAlgebra.TriangularizationWanted
+/--
+[triangularization_exists_basis_fin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.TriangularizationWanted.triangularization_exists_basis_fin := @_root_.triangularization_exists_basis_fin_path
+
+
 
 /--
 [exists_basis_upperTriangular_toMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
 -/
 @[path]
-lemma exists_basis_upperTriangular_toMatrix
+private lemma exists_basis_upperTriangular_toMatrix_path
   [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] [Fintype ι] [DecidableEq ι] [LinearOrder ι]
   {f : Module.End K V}
 -- given
@@ -164,7 +181,7 @@ lemma exists_basis_upperTriangular_toMatrix
 -- proof
   have hmin : (minpoly K f).Splits :=
     h.of_dvd (LinearMap.charpoly_monic f).ne_zero (LinearMap.minpoly_dvd_charpoly f)
-  obtain ⟨b, hb⟩ := triangularization_exists_basis_fin f hmin hdim
+  obtain ⟨b, hb⟩ := triangularization_exists_basis_fin_path f hmin hdim
   let e : Fin (Fintype.card ι) ≃o ι := Fintype.orderIsoFinOfCardEq ι rfl
   refine ⟨b.reindex e.toEquiv, ?_⟩
   intro i j hji
@@ -173,15 +190,19 @@ lemma exists_basis_upperTriangular_toMatrix
   rw [← LinearMap.toMatrix_apply]
   exact hb (e.symm.lt_iff_lt.mpr hji)
 
-end MathlibExt.LinearAlgebra.TriangularizationWanted
 
-namespace MathlibExt.LinearAlgebra.TriangularizationWanted
+/--
+[exists_basis_upperTriangular_toMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.TriangularizationWanted.exists_basis_upperTriangular_toMatrix := @_root_.exists_basis_upperTriangular_toMatrix_path
+
+
 
 /--
 [exists_upperTriangular_similar_of_splits](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Triangularization.lean)
 -/
 @[path]
-lemma exists_upperTriangular_similar_of_splits
+private lemma exists_upperTriangular_similar_of_splits_path
   [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] [Fintype n] [DecidableEq n] [LinearOrder n]
   {A : Matrix n n K}
 -- given
@@ -194,7 +215,7 @@ lemma exists_upperTriangular_similar_of_splits
   have hfchar : f.charpoly.Splits := by
     dsimp only [f]
     rwa [Matrix.charpoly_toLin A e]
-  obtain ⟨b, hb⟩ := exists_basis_upperTriangular_toMatrix (ι := n) (f := f) hfchar (by simp)
+  obtain ⟨b, hb⟩ := exists_basis_upperTriangular_toMatrix_path (ι := n) (f := f) hfchar (by simp)
   let P : Matrix n n K := e.toMatrix b
   let T : Matrix n n K := LinearMap.toMatrix b b f
   have hP : IsUnit P := by
@@ -224,8 +245,6 @@ lemma exists_upperTriangular_similar_of_splits
   · rw [← hPinv]
     exact hchange.symm
 
-end MathlibExt.LinearAlgebra.TriangularizationWanted
-
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

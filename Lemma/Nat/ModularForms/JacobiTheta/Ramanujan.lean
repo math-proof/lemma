@@ -1,61 +1,71 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.ModularForms.JacobiTheta.Ramanujan
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.ModularForms.JacobiTheta.Ramanujan
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [ramanujanThetaTerm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma ramanujanThetaTerm_zero
+private lemma main
   {a b : ℂ} :
 -- imply
   ramanujanThetaTerm a b 0 = 1 := by
 -- proof
   simp [ramanujanThetaTerm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanThetaTerm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanThetaTerm_zero := @_root_.main
+
 
 /--
 [ramanujanThetaTerm_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma ramanujanThetaTerm_one
+private lemma ramanujanThetaTerm_one_path
   {a b : ℂ} :
 -- imply
   ramanujanThetaTerm a b 1 = a := by
 -- proof
   simp [ramanujanThetaTerm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanThetaTerm_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanThetaTerm_one := @_root_.ramanujanThetaTerm_one_path
+
 
 /--
 [ramanujanThetaTerm_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma ramanujanThetaTerm_neg_one
+private lemma ramanujanThetaTerm_neg_one_path
   {a b : ℂ} :
 -- imply
   ramanujanThetaTerm a b (-1) = b := by
 -- proof
   simp [ramanujanThetaTerm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanThetaTerm_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanThetaTerm_neg_one := @_root_.ramanujanThetaTerm_neg_one_path
+
 
 /--
 [ramanujanThetaTerm_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma ramanujanThetaTerm_neg
+private lemma ramanujanThetaTerm_neg_path
   (a b : ℂ)
   (n : ℤ) :
 -- imply
@@ -68,15 +78,18 @@ lemma ramanujanThetaTerm_neg
     rw [show (-n) * (-n - 1) = n * (n + 1) by ring]
   rw [h₁, h₂, mul_comm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanThetaTerm_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanThetaTerm_neg := @_root_.ramanujanThetaTerm_neg_path
+
 
 /--
 [ramanujanTheta_summable_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma ramanujanTheta_summable_symm
+private lemma ramanujanTheta_summable_symm_path
   (a b : ℂ) :
 -- imply
   Summable (ramanujanThetaTerm a b) ↔ Summable (ramanujanThetaTerm b a) := by
@@ -84,60 +97,69 @@ lemma ramanujanTheta_summable_symm
   constructor
   · intro hab
     have h := (Equiv.neg ℤ).summable_iff.mpr hab
-    simpa [Function.comp_def, ramanujanThetaTerm_neg] using h
+    simpa [Function.comp_def, ramanujanThetaTerm_neg_path] using h
   · intro hba
     have h := (Equiv.neg ℤ).summable_iff.mpr hba
-    simpa [Function.comp_def, ramanujanThetaTerm_neg] using h
+    simpa [Function.comp_def, ramanujanThetaTerm_neg_path] using h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanTheta_summable_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanTheta_summable_symm := @_root_.ramanujanTheta_summable_symm_path
+
 
 /--
 [ramanujanThetaRaw_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma ramanujanThetaRaw_symm
+private lemma ramanujanThetaRaw_symm_path
   (a b : ℂ) :
 -- imply
   ramanujanThetaRaw a b = ramanujanThetaRaw b a := by
 -- proof
   unfold ramanujanThetaRaw
   have h : ∀ n : ℤ, ramanujanThetaTerm a b n = ramanujanThetaTerm b a (-n) :=
-    fun n => (ramanujanThetaTerm_neg b a n).symm
+    fun n => (ramanujanThetaTerm_neg_path b a n).symm
   calc
     ∑' n : ℤ, ramanujanThetaTerm a b n =
       ∑' n : ℤ, ramanujanThetaTerm b a (-n) := by simp_rw [h]
     _ = ∑' n : ℤ, ramanujanThetaTerm b a n :=
       Equiv.tsum_eq (Equiv.neg ℤ) (fun n => ramanujanThetaTerm b a n)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanThetaRaw_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanThetaRaw_symm := @_root_.ramanujanThetaRaw_symm_path
+
 
 /--
 [ramanujanTheta_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma ramanujanTheta_symm
+private lemma ramanujanTheta_symm_path
   {a b : ℂ}
 -- given
   (h : Summable (ramanujanThetaTerm a b)) :
 -- imply
   ramanujanTheta a b h =
-    ramanujanTheta b a ((ramanujanTheta_summable_symm a b).mp h) := by
+    ramanujanTheta b a ((ramanujanTheta_summable_symm_path a b).mp h) := by
 -- proof
-  simpa [ramanujanTheta] using ramanujanThetaRaw_symm a b
+  simpa [ramanujanTheta] using ramanujanThetaRaw_symm_path a b
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanTheta_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanTheta_symm := @_root_.ramanujanTheta_symm_path
+
 
 /--
 [not_summable_ramanujanThetaTerm_one_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma not_summable_ramanujanThetaTerm_one_one
+private lemma not_summable_ramanujanThetaTerm_one_one_path
   :
 -- imply
   ¬Summable (ramanujanThetaTerm 1 1) := by
@@ -147,23 +169,24 @@ lemma not_summable_ramanujanThetaTerm_one_one
     simpa [ramanujanThetaTerm] using h.norm
   exact @not_finite ℤ inferInstance (Finite.of_summable_const zero_lt_one hnorm)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[not_summable_ramanujanThetaTerm_one_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
+-/
+public abbrev MetaMathlibExt.not_summable_ramanujanThetaTerm_one_one := @_root_.not_summable_ramanujanThetaTerm_one_one_path
+
 
 /--
 [ramanujanThetaRaw_one_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/Ramanujan.lean)
 -/
 @[path]
-lemma ramanujanThetaRaw_one_one
+private lemma ramanujanThetaRaw_one_one_path
   :
 -- imply
   ramanujanThetaRaw 1 1 = 0 := by
 -- proof
-  exact tsum_eq_zero_of_not_summable not_summable_ramanujanThetaTerm_one_one
-
-end MetaMathlibExt
+  exact tsum_eq_zero_of_not_summable not_summable_ramanujanThetaTerm_one_one_path
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

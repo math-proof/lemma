@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.CoherentSpecFinitelyGenerated
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CoherentSpecFinitelyGenerated
 open CoherentSpecFinitelyGenerated
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CoherentSpecFinitelyGenerated
 
 /--
 [lemma23_coherent_tilde_iff_fg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSpecFinitelyGenerated.lean)
 -/
 @[path]
-lemma lemma23_coherent_tilde_iff_fg
+private lemma main
   {R : Type*}
   [CommRing R]
   {M : Type*}
@@ -31,7 +32,6 @@ lemma lemma23_coherent_tilde_iff_fg
     exact Module.Finite.of_isLocalizedModule (Submonoid.powers (1 : R))
       (LocalizedModule.mkLinearMap (Submonoid.powers (1 : R)) M)
 
-end CoherentSpecFinitelyGenerated
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

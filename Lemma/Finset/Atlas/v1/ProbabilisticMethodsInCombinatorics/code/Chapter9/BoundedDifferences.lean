@@ -1,16 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter9.BoundedDifferences
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter9.BoundedDifferences
 open BoundedDifferences
 open MeasureTheory ProbabilityTheory Real Finset Function
 open scoped NNReal ENNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [liftToNat_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/BoundedDifferences.lean)
 -/
 @[path]
-lemma liftToNat_nonneg
+private lemma main
   {n : ℕ}
   {c : Fin n → ℝ}
 -- given
@@ -22,17 +25,23 @@ lemma liftToNat_nonneg
   · exact hc ⟨i, h⟩
   · linarith
 
+
+/--
+[liftToNat_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/BoundedDifferences.lean)
+-/
+public abbrev liftToNat_nonneg := @_root_.main
+
 /--
 [sum_hoeffdingParam_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/BoundedDifferences.lean)
 -/
 @[path]
-lemma sum_hoeffdingParam_eq
+private lemma sum_hoeffdingParam_eq_path
   {n : ℕ}
   {c : Fin n → ℝ}
 -- given
   (hc : ∀ i, 0 ≤ c i) :
 -- imply
-  (↑(∑ i < n, hoeffdingParam (liftToNat c i) (liftToNat_nonneg hc i)) : ℝ) = (∑ i : Fin n, c i ^ 2) / 4 := by
+  (↑(∑ i < n, hoeffdingParam (liftToNat c i) (main hc i)) : ℝ) = (∑ i : Fin n, c i ^ 2) / 4 := by
 -- proof
   rw [NNReal.coe_sum]
   simp only [hoeffdingParam, Nat.Iio_eq_range]
@@ -47,4 +56,4 @@ lemma sum_hoeffdingParam_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-11-26
+-- updated on 2026-12-30

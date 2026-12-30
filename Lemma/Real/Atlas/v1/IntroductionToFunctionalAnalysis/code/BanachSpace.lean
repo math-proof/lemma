@@ -1,12 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Finset BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [prod_banach_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/BanachSpace.lean)
 -/
 @[path]
-lemma prod_banach_space
+private lemma main
   {B₁ B₂ : Type*}
   [NormedAddCommGroup B₁]
   [NormedAddCommGroup B₂]
@@ -18,11 +22,17 @@ lemma prod_banach_space
   inferInstance
 open Finset BigOperators
 
+
+/--
+[prod_banach_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/BanachSpace.lean)
+-/
+public abbrev prod_banach_space := @_root_.main
+
 /--
 [cauchySeq_of_summable_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/BanachSpace.lean)
 -/
 @[path]
-lemma cauchySeq_of_summable_norm
+private lemma cauchySeq_of_summable_norm_path
   [SeminormedAddCommGroup E]
   {v : ℕ → E}
 -- given
@@ -36,4 +46,4 @@ lemma cauchySeq_of_summable_norm
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

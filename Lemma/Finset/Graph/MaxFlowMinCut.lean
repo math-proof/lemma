@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Graph.MaxFlowMinCut
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Graph.MaxFlowMinCut
 open MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
 /--
 [cutFlow_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma cutFlow_eq
+private lemma main
   [Fintype V] [DecidableEq V]
   {s t : V}
   {f : V → V → ℝ}
@@ -54,15 +55,18 @@ lemma cutFlow_eq
   have hSS : (∑ v ∈ S, ∑ w ∈ S, f v w) = (∑ v ∈ S, ∑ u ∈ S, f u v) := Finset.sum_comm
   rwa [hexpand, hSS, add_sub_add_left_eq_sub] at hsum
 
-end MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
-namespace MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
+/--
+[cutFlow_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted.cutFlow_eq := @_root_.main
+
 
 /--
 [flowValue_le_cutCapacity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma flowValue_le_cutCapacity
+private lemma flowValue_le_cutCapacity_path
   [Fintype V] [DecidableEq V]
   {cap : V → V → ℝ}
   {s t : V}
@@ -75,7 +79,7 @@ lemma flowValue_le_cutCapacity
   flowValue s f ≤ cutCapacity cap S := by
 -- proof
   obtain ⟨hs, ht⟩ := hS
-  rw [cutFlow_eq s t f hf.2.2 S hs ht]
+  rw [main s t f hf.2.2 S hs ht]
   obtain ⟨h0, hcaple, hcons⟩ := hf
   unfold cutCapacity
   have hle : (∑ u ∈ S, ∑ v ∈ Finset.univ \ S, f u v) ≤
@@ -93,15 +97,18 @@ lemma flowValue_le_cutCapacity
     exact h0 v u
   linarith
 
-end MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
-namespace MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
+/--
+[flowValue_le_cutCapacity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted.flowValue_le_cutCapacity := @_root_.flowValue_le_cutCapacity_path
+
 
 /--
 [feasible_isCompact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
 -/
 @[path]
-private lemma feasible_isCompact {V : Type*} [Fintype V] [DecidableEq V]
+private lemma feasible_isCompact_path {V : Type*} [Fintype V] [DecidableEq V]
   (cap : V → V → ℝ) (s t : V) :
   IsCompact {f : V → V → ℝ | IsFeasibleFlow cap s t f} := by
   have hE : IsCompact (Set.pi Set.univ
@@ -136,15 +143,18 @@ private lemma feasible_isCompact {V : Type*} [Fintype V] [DecidableEq V]
   rw [hsub]
   exact hE.inter_right hC
 
-end MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
-namespace MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
+/--
+[feasible_isCompact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted.feasible_isCompact := @_root_.feasible_isCompact_path
+
 
 /--
 [continuous_flowValue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
 -/
 @[path]
-private lemma continuous_flowValue {V : Type*} [Fintype V] [DecidableEq V] (s : V) :
+private lemma continuous_flowValue_path {V : Type*} [Fintype V] [DecidableEq V] (s : V) :
   Continuous (fun f : V → V → ℝ => flowValue s f) := by
   unfold flowValue
   apply Continuous.sub
@@ -153,33 +163,39 @@ private lemma continuous_flowValue {V : Type*} [Fintype V] [DecidableEq V] (s : 
   · exact continuous_finsetSum Finset.univ
     (fun u _ => (continuous_apply s).comp (continuous_apply u))
 
-end MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
-namespace MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
+/--
+[continuous_flowValue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted.continuous_flowValue := @_root_.continuous_flowValue_path
+
 
 /--
 [exists_max_flow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
 -/
 @[path]
-private lemma exists_max_flow {V : Type*} [Fintype V] [DecidableEq V]
+private lemma exists_max_flow_path {V : Type*} [Fintype V] [DecidableEq V]
   (cap : V → V → ℝ) (hcap : ∀ u v, 0 ≤ cap u v) (s t : V) :
   ∃ f : V → V → ℝ, IsFeasibleFlow cap s t f ∧
     ∀ f' : V → V → ℝ, IsFeasibleFlow cap s t f' → flowValue s f' ≤ flowValue s f := by
   have hne : {f : V → V → ℝ | IsFeasibleFlow cap s t f}.Nonempty := by
     refine ⟨0, fun u v => le_refl 0, fun u v => hcap u v, fun v _ _ => by simp⟩
   obtain ⟨f, hmem, hmax⟩ :=
-    (feasible_isCompact cap s t).exists_isMaxOn hne (continuous_flowValue s).continuousOn
+    (feasible_isCompact_path cap s t).exists_isMaxOn hne (continuous_flowValue_path s).continuousOn
   exact ⟨f, hmem, fun f' hf' => hmax hf'⟩
 
-end MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
-namespace MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
+/--
+[exists_max_flow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted.exists_max_flow := @_root_.exists_max_flow_path
+
 
 /--
 [reachable_extend](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
 -/
 @[path]
-private lemma reachable_extend {V : Type*} [Fintype V] [DecidableEq V]
+private lemma reachable_extend_path {V : Type*} [Fintype V] [DecidableEq V]
   (cap : V → V → ℝ) (s : V) (f : V → V → ℝ) (u w : V)
   (hu : ReachableFrom cap s f u)
   (huw : f u w < cap u w ∨ 0 < f w u) :
@@ -203,15 +219,18 @@ private lemma reachable_extend {V : Type*} [Fintype V] [DecidableEq V]
       exact hstepv i hlt
   · exact Function.update_self _ _ _
 
-end MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
-namespace MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
+/--
+[reachable_extend](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted.reachable_extend := @_root_.reachable_extend_path
+
 
 /--
 [exists_augmenting_flow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
 -/
 @[path]
-private lemma exists_augmenting_flow {V : Type*} [Fintype V] [DecidableEq V]
+private lemma exists_augmenting_flow_path {V : Type*} [Fintype V] [DecidableEq V]
   (cap : V → V → ℝ) (s t : V) (hst : s ≠ t)
   (f : V → V → ℝ) (hf : IsFeasibleFlow cap s t f)
   (n : ℕ) (vv : ℕ → V) (hstart : vv 0 = s)
@@ -622,15 +641,18 @@ private lemma exists_augmenting_flow {V : Type*} [Fintype V] [DecidableEq V]
     linarith [hbal_s, hδ_pos]
   exact ⟨f', ⟨h0', hle', hcons'⟩, hval⟩
 
-end MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
-namespace MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
+/--
+[exists_augmenting_flow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted.exists_augmenting_flow := @_root_.exists_augmenting_flow_path
+
 
 /--
 [max_flow_min_cut](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma max_flow_min_cut
+private lemma max_flow_min_cut_path
   [Fintype V] [DecidableEq V]
   {cap : V → V → ℝ}
   {s t : V}
@@ -643,7 +665,7 @@ lemma max_flow_min_cut
     (∀ S : Finset V, IsSTCut s t S → flowValue s f ≤ cutCapacity cap S) ∧
     ∃ S : Finset V, IsSTCut s t S ∧ flowValue s f = cutCapacity cap S := by
 -- proof
-  obtain ⟨f, hf, hmax⟩ := exists_max_flow cap hcap s t
+  obtain ⟨f, hf, hmax⟩ := exists_max_flow_path cap hcap s t
   have ⟨h0, hle, hcons⟩ := hf
   classical
   set S : Finset V := Finset.univ.filter (ReachableFrom cap s f) with hS
@@ -654,7 +676,7 @@ lemma max_flow_min_cut
     intro ht
     simp only [hS, Finset.mem_filter, Finset.mem_univ, true_and] at ht
     obtain ⟨k, w, h0w, hstepw, hkw⟩ := ht
-    obtain ⟨f', hff', hlt⟩ := exists_augmenting_flow cap s t hst f hf k w h0w hstepw hkw
+    obtain ⟨f', hff', hlt⟩ := exists_augmenting_flow_path cap s t hst f hf k w h0w hstepw hkw
     exact (not_lt.mpr (hmax f' hff')) hlt
   have hsat : ∀ u ∈ S, ∀ w ∈ Finset.univ \ S, f u w = cap u w ∧ f w u = 0 := by
     intro u hu w hw
@@ -667,20 +689,20 @@ lemma max_flow_min_cut
     constructor
     · by_contra hcon
       have hlt : f u w < cap u w := lt_of_le_of_ne (hle u w) hcon
-      have hRw : ReachableFrom cap s f w := reachable_extend cap s f u w huR (Or.inl hlt)
+      have hRw : ReachableFrom cap s f w := reachable_extend_path cap s f u w huR (Or.inl hlt)
       have hmem : w ∈ S := by
         simp only [hS, Finset.mem_filter, Finset.mem_univ, true_and]
         exact hRw
       exact (Finset.mem_sdiff.mp hw).2 hmem
     · by_contra hcon
       have hpos : 0 < f w u := lt_of_le_of_ne' (h0 w u) hcon
-      have hRw : ReachableFrom cap s f w := reachable_extend cap s f u w huR (Or.inr hpos)
+      have hRw : ReachableFrom cap s f w := reachable_extend_path cap s f u w huR (Or.inr hpos)
       have hmem : w ∈ S := by
         simp only [hS, Finset.mem_filter, Finset.mem_univ, true_and]
         exact hRw
       exact (Finset.mem_sdiff.mp hw).2 hmem
   have heq : flowValue s f = cutCapacity cap S := by
-    have hcf := cutFlow_eq s t f hf.2.2 S hsS htS
+    have hcf := main s t f hf.2.2 S hsS htS
     rw [hcf]
     unfold cutCapacity
     have hfwd : (∑ u ∈ S, ∑ v ∈ Finset.univ \ S, f u v) =
@@ -697,11 +719,9 @@ lemma max_flow_min_cut
       intro w hw
       exact (hsat u hu w hw).2
     rw [hfwd, hbwd, sub_zero]
-  exact ⟨f, hf, hmax, fun S' hS' => flowValue_le_cutCapacity cap s t f hf S' hS', S, ⟨hsS, htS⟩,
+  exact ⟨f, hf, hmax, fun S' hS' => flowValue_le_cutCapacity_path cap s t f hf S' hS', S, ⟨hsS, htS⟩,
     heq⟩
-
-end MathlibExt.Combinatorics.Graph.MaxFlowMinCutWanted
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

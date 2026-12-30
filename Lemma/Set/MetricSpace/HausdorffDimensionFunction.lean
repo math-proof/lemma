@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Topology.MetricSpace.HausdorffDimensionFunction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Topology.MetricSpace.HausdorffDimensionFunction
 open scoped NNReal Topology
 open Filter
 open HausdorffDimensionFunction
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HausdorffDimensionFunction
 
 /--
 [ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
 -/
 @[path]
-lemma ext
+private lemma main
   {ψ₁ ψ₂ : HausdorffDimensionFunction}
 -- given
   (h : ∀ x, ψ₁ x = ψ₂ x) :
@@ -21,13 +22,18 @@ lemma ext
 -- proof
   DFunLike.ext ψ₁ ψ₂ h
 
-end HausdorffDimensionFunction
+
+/--
+[ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
+-/
+public abbrev HausdorffDimensionFunction.ext := @_root_.main
+
 
 /--
 [continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
 -/
 @[path]
-lemma continuous
+private lemma continuous_path
   {ψ : HausdorffDimensionFunction} :
 -- imply
   Continuous (ψ : NNReal → NNReal) :=
@@ -35,43 +41,53 @@ lemma continuous
   ψ.toContinuousOrderHom.continuous_toFun
 
 
-namespace HausdorffDimensionFunction
+/--
+[continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
+-/
+public abbrev continuous := @_root_.continuous_path
+
 
 /--
 [monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
 -/
 @[path]
-lemma monotone
+private lemma monotone_path
   {ψ : HausdorffDimensionFunction} :
 -- imply
   Monotone (ψ : NNReal → NNReal) :=
 -- proof
   ψ.toContinuousOrderHom.monotone
 
-end HausdorffDimensionFunction
 
-namespace HausdorffDimensionFunction
+/--
+[monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
+-/
+public abbrev HausdorffDimensionFunction.monotone := @_root_.monotone_path
+
 
 /--
 [map_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
 -/
 @[path]
-lemma map_zero
+private lemma map_zero_path
   {ψ : HausdorffDimensionFunction} :
 -- imply
   ψ (0 : NNReal) = 0 :=
 -- proof
   ψ.map_zero'
 
-end HausdorffDimensionFunction
 
-namespace HausdorffDimensionFunction
+/--
+[map_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
+-/
+public abbrev HausdorffDimensionFunction.map_zero := @_root_.map_zero_path
+
 
 /--
 [map_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
 -/
 @[path]
-lemma map_pos
+private lemma map_pos_path
   {ψ : HausdorffDimensionFunction}
   {r : NNReal}
 -- given
@@ -81,15 +97,18 @@ lemma map_pos
 -- proof
   ψ.map_pos' hr
 
-end HausdorffDimensionFunction
 
-namespace HausdorffDimensionFunction
+/--
+[map_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
+-/
+public abbrev HausdorffDimensionFunction.map_pos := @_root_.map_pos_path
+
 
 /--
 [map_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
 -/
 @[path]
-lemma map_eq_zero_iff
+private lemma map_eq_zero_iff_path
   {ψ : HausdorffDimensionFunction}
   {r : NNReal} :
 -- imply
@@ -104,15 +123,18 @@ lemma map_eq_zero_iff
   · rintro rfl
     exact ψ.map_zero
 
-end HausdorffDimensionFunction
 
-namespace HausdorffDimensionFunction
+/--
+[map_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
+-/
+public abbrev HausdorffDimensionFunction.map_eq_zero_iff := @_root_.map_eq_zero_iff_path
+
 
 /--
 [tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/HausdorffDimensionFunction.lean)
 -/
 @[path]
-lemma tendsto_zero
+private lemma tendsto_zero_path
   {ψ : HausdorffDimensionFunction} :
 -- imply
   Tendsto (ψ : NNReal → NNReal) (𝓝[>] (0 : NNReal)) (𝓝 0) := by
@@ -122,8 +144,6 @@ lemma tendsto_zero
   rw [ψ.map_zero] at h
   exact h.mono_left inf_le_left
 
-end HausdorffDimensionFunction
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

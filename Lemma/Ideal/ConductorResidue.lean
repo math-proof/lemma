@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.ConductorResidue
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.ConductorResidue
 open Ideal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Ideal
 
 /--
 [quotient_coprime_residue_equiv_apply_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ConductorResidue.lean)
 -/
 @[path]
-lemma quotient_coprime_residue_equiv_apply_mk
+private lemma main
   [CommRing O] [CommRing B] [Algebra O B]
   {q : Ideal B} [q.IsMaximal]
   {c : Ideal B}
@@ -24,15 +25,18 @@ lemma quotient_coprime_residue_equiv_apply_mk
 -- proof
   rfl
 
-end Ideal
 
-namespace Ideal
+/--
+[quotient_coprime_residue_equiv_apply_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ConductorResidue.lean)
+-/
+public abbrev Ideal.quotient_coprime_residue_equiv_apply_mk := @_root_.main
+
 
 /--
 [nat_card_quotient_coprime_residue_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ConductorResidue.lean)
 -/
 @[path]
-lemma nat_card_quotient_coprime_residue_eq
+private lemma nat_card_quotient_coprime_residue_eq_path
   [CommRing O] [CommRing B] [Algebra O B]
   {q : Ideal B} [q.IsMaximal]
   {c : Ideal B}
@@ -44,15 +48,18 @@ lemma nat_card_quotient_coprime_residue_eq
 -- proof
   Nat.card_congr (quotient_coprime_residue_equiv q c hc hclear).toEquiv
 
-end Ideal
 
-namespace Ideal
+/--
+[nat_card_quotient_coprime_residue_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ConductorResidue.lean)
+-/
+public abbrev Ideal.nat_card_quotient_coprime_residue_eq := @_root_.nat_card_quotient_coprime_residue_eq_path
+
 
 /--
 [cardQuot_coprime_residue_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ConductorResidue.lean)
 -/
 @[path]
-lemma cardQuot_coprime_residue_eq
+private lemma cardQuot_coprime_residue_eq_path
   [CommRing O] [CommRing B] [Algebra O B]
   {q : Ideal B} [q.IsMaximal]
   {c : Ideal B}
@@ -66,8 +73,6 @@ lemma cardQuot_coprime_residue_eq
   rw [Submodule.cardQuot_apply, Submodule.cardQuot_apply]
   exact Nat.card_congr (quotient_coprime_residue_equiv q c hc hclear).toEquiv
 
-end Ideal
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.EllipticCurves.code.ProjectiveSpace
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.EllipticCurves.code.ProjectiveSpace
 open ProjectiveSpace
 open scoped LinearAlgebra.Projectivization
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [coord_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveSpace.lean)
 -/
 @[path]
-lemma coord_ne_zero
+private lemma main
   {n : ℕ}
   {k : Type*}
   [Field k]
@@ -21,10 +24,16 @@ lemma coord_ne_zero
 
 
 /--
+[coord_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveSpace.lean)
+-/
+public abbrev coord_ne_zero := @_root_.main
+
+
+/--
 [mk_eq_mk_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveSpace.lean)
 -/
 @[path]
-lemma mk_eq_mk_iff
+private lemma mk_eq_mk_iff_path
   {n : ℕ}
   {k : Type*}
   [Field k]
@@ -39,10 +48,16 @@ lemma mk_eq_mk_iff
 
 
 /--
+[mk_eq_mk_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveSpace.lean)
+-/
+public abbrev mk_eq_mk_iff := @_root_.mk_eq_mk_iff_path
+
+
+/--
 [mk_eq_mk_iff'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveSpace.lean)
 -/
 @[path]
-lemma mk_eq_mk_iff'
+private lemma mk_eq_mk_iff'_path
   {n : ℕ}
   {k : Type*}
   [Field k]
@@ -57,10 +72,16 @@ lemma mk_eq_mk_iff'
 
 
 /--
+[mk_eq_mk_iff'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveSpace.lean)
+-/
+public abbrev mk_eq_mk_iff' := @_root_.mk_eq_mk_iff'_path
+
+
+/--
 [mk_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ProjectiveSpace.lean)
 -/
 @[path]
-lemma mk_coord
+private lemma mk_coord_path
   {n : ℕ}
   {k : Type*}
   [Field k]
@@ -68,10 +89,10 @@ lemma mk_coord
 -- given
   (hv : v ≠ 0) :
 -- imply
-  Projectivization.mk k (coord n k (mk n k v hv)) coord_ne_zero = mk n k v hv :=
+  Projectivization.mk k (coord n k (mk n k v hv)) main = mk n k v hv :=
 -- proof
   Projectivization.mk_rep (mk n k v hv)
 
 
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

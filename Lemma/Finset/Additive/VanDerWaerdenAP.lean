@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped BigOperators Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [vdw_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
 -/
 @[path]
-private lemma vdw_sum_le {ι : Type*} [Fintype ι] (k : Nat) (x : ι → Fin k) :
+private lemma main {ι : Type*} [Fintype ι] (k : Nat) (x : ι → Fin k) :
   ∑ i, (x i).val ≤ (k - 1) * Fintype.card ι := by
   calc
     ∑ i, (x i).val ≤ ∑ _i : ι, (k - 1) := by
@@ -18,15 +19,19 @@ private lemma vdw_sum_le {ι : Type*} [Fintype ι] (k : Nat) (x : ι → Fin k) 
     _ = (k - 1) * Fintype.card ι := by
       simp [Nat.mul_comm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[vdw_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
+-/
+public abbrev MetaMathlibExt.vdw_sum_le := @_root_.main
+
+
 
 /--
 [vdw_line_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
 -/
 @[path]
-private lemma vdw_line_sum {ι : Type*} [Fintype ι] [DecidableEq ι] {k : Nat}
+private lemma vdw_line_sum_path {ι : Type*} [Fintype ι] [DecidableEq ι] {k : Nat}
   (l : Combinatorics.Line (Fin k) ι) (s : Finset ι)
   (hs : s = Finset.univ.filter fun i ↦ l.idxFun i = none) (x : Fin k) :
   1 + ∑ i, (l x i).val =
@@ -48,15 +53,19 @@ private lemma vdw_line_sum {ι : Type*} [Fintype ι] [DecidableEq ι] {k : Nat}
   rw [hactive, hfixed, Nat.mul_comm s.card x.val]
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[vdw_line_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
+-/
+public abbrev MetaMathlibExt.vdw_line_sum := @_root_.vdw_line_sum_path
+
+
 
 /--
 [vdw_active_card_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
 -/
 @[path]
-private lemma vdw_active_card_pos {ι : Type*} [Fintype ι] {k : Nat}
+private lemma vdw_active_card_pos_path {ι : Type*} [Fintype ι] {k : Nat}
   (l : Combinatorics.Line (Fin k) ι) (s : Finset ι)
   (hs : s = Finset.univ.filter fun i ↦ l.idxFun i = none) : 0 < s.card := by
   rw [Finset.card_pos]
@@ -65,53 +74,65 @@ private lemma vdw_active_card_pos {ι : Type*} [Fintype ι] {k : Nat}
   rw [hs, Finset.mem_filter]
   exact ⟨Finset.mem_univ i, hi⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[vdw_active_card_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
+-/
+public abbrev MetaMathlibExt.vdw_active_card_pos := @_root_.vdw_active_card_pos_path
+
+
 
 /--
 [vdw_line_endpoint_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
 -/
 @[path]
-private lemma vdw_line_endpoint_le {ι : Type*} [Fintype ι] [DecidableEq ι] {k : Nat}
+private lemma vdw_line_endpoint_le_path {ι : Type*} [Fintype ι] [DecidableEq ι] {k : Nat}
   (hk : 0 < k) (l : Combinatorics.Line (Fin k) ι) (s : Finset ι)
   (hs : s = Finset.univ.filter fun i ↦ l.idxFun i = none) :
   (1 + ∑ i ∈ sᶜ, ((l.idxFun i).map (fun y ↦ y.val)).getD 0) +
     (k - 1) * s.card ≤ (k - 1) * Fintype.card ι + 1 := by
   let x : Fin k := ⟨k - 1, by omega⟩
-  have hline := vdw_line_sum l s hs x
-  have hbound := vdw_sum_le k (l x)
+  have hline := vdw_line_sum_path l s hs x
+  have hbound := main k (l x)
   dsimp [x] at hline
   calc
     _ = 1 + ∑ i, (l x i).val := hline.symm
     _ ≤ 1 + (k - 1) * Fintype.card ι := Nat.add_le_add_left hbound 1
     _ = (k - 1) * Fintype.card ι + 1 := Nat.add_comm _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[vdw_line_endpoint_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
+-/
+public abbrev MetaMathlibExt.vdw_line_endpoint_le := @_root_.vdw_line_endpoint_le_path
+
+
 
 /--
 [vdw_encode_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
 -/
 @[path]
-private lemma vdw_encode_mem {ι : Type*} [Fintype ι] (k : Nat) (x : ι → Fin k) :
+private lemma vdw_encode_mem_path {ι : Type*} [Fintype ι] (k : Nat) (x : ι → Fin k) :
   1 ≤ 1 + ∑ i, (x i).val ∧
     1 + ∑ i, (x i).val ≤ (k - 1) * Fintype.card ι + 1 := by
   constructor
   · omega
-  · have hbound := vdw_sum_le k x
+  · have hbound := main k x
     omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[vdw_encode_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
+-/
+public abbrev MetaMathlibExt.vdw_encode_mem := @_root_.vdw_encode_mem_path
+
+
 
 /--
 [vanDerWaerden](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Additive/VanDerWaerdenAP.lean)
 -/
 @[path]
-lemma vanDerWaerden
+private lemma vanDerWaerden_path
   :
 -- imply
   ∀ (r k : Nat), 0 < r → 0 < k →
@@ -128,7 +149,7 @@ lemma vanDerWaerden
   refine ⟨N, ?_⟩
   intro c
   let C : (ι → Fin k) → Fin r := fun x ↦
-    c ⟨1 + ∑ i, (x i).val, by simpa [N] using vdw_encode_mem k x⟩
+    c ⟨1 + ∑ i, (x i).val, by simpa [N] using vdw_encode_mem_path k x⟩
   obtain ⟨l, lineColor, hcolor⟩ := hι C
   let s : Finset ι := Finset.univ.filter fun i ↦ l.idxFun i = none
   have hs : s = Finset.univ.filter fun i ↦ l.idxFun i = none := rfl
@@ -137,20 +158,18 @@ lemma vanDerWaerden
   refine ⟨a, d, ?_, ?_, ?_, ?_⟩
   · dsimp [a]
     omega
-  · simpa [d] using vdw_active_card_pos l s hs
-  · simpa [a, d, N] using vdw_line_endpoint_le hk l s hs
+  · simpa [d] using vdw_active_card_pos_path l s hs
+  · simpa [a, d, N] using vdw_line_endpoint_le_path hk l s hs
   · intro i hi h₁ h₂ h₀
     let x : Fin k := ⟨i, hi⟩
     let z : Fin k := ⟨0, hk⟩
     have hsame : C (l x) = C (l z) := (hcolor x).trans (hcolor z).symm
     have hx : 1 + ∑ j, (l x j).val = a + i * d := by
-      simpa [a, d, x] using vdw_line_sum l s hs x
+      simpa [a, d, x] using vdw_line_sum_path l s hs x
     have hz : 1 + ∑ j, (l z j).val = a := by
-      simpa [a, d, z] using vdw_line_sum l s hs z
+      simpa [a, d, z] using vdw_line_sum_path l s hs z
     simpa only [C, hx, hz] using hsame
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

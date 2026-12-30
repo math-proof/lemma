@@ -1,19 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.DistinctSums.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.DistinctSums.Part3
 open DubroffFoxXu DistinctSumsBound
 open Finset
 open Finset BigOperators
 open Finset BigOperators Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DubroffFoxXu
 
 /--
 [boolToFinset_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma boolToFinset_injective
+private lemma main
   {k : ℕ} :
 -- imply
   Function.Injective (@boolToFinset k) := by
@@ -24,15 +25,18 @@ lemma boolToFinset_injective
   simp only [boolToFinset, mem_filter, mem_univ, true_and] at hmem
   cases h₁ : ε₁ i <;> cases h₂ : ε₂ i <;> simp_all
 
-end DubroffFoxXu
 
-namespace DubroffFoxXu
+/--
+[boolToFinset_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
+-/
+public abbrev DubroffFoxXu.boolToFinset_injective := @_root_.main
+
 
 /--
 [weightedSum_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma weightedSum_eq_sum
+private lemma weightedSum_eq_sum_path
   {k : ℕ}
   {x : Fin k → ℕ}
   {ε : Fin k → Bool} :
@@ -42,15 +46,18 @@ lemma weightedSum_eq_sum
   unfold weightedSum boolToFinset
   rw [Finset.sum_filter]
 
-end DubroffFoxXu
 
-namespace DubroffFoxXu
+/--
+[weightedSum_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
+-/
+public abbrev DubroffFoxXu.weightedSum_eq_sum := @_root_.weightedSum_eq_sum_path
+
 
 /--
 [weightedSum_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma weightedSum_injective
+private lemma weightedSum_injective_path
   {k : ℕ}
   {x : Fin k → ℕ}
 -- given
@@ -60,18 +67,21 @@ lemma weightedSum_injective
 -- proof
   intro ε₁ ε₂ h
   have h1 : ∑ i ∈ boolToFinset ε₁, x i = ∑ i ∈ boolToFinset ε₂, x i := by
-    rw [← weightedSum_eq_sum, ← weightedSum_eq_sum, h]
-  exact boolToFinset_injective (hdist h1)
+    rw [← weightedSum_eq_sum_path, ← weightedSum_eq_sum_path, h]
+  exact main (hdist h1)
 
-end DubroffFoxXu
 
-namespace DubroffFoxXu
+/--
+[weightedSum_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
+-/
+public abbrev DubroffFoxXu.weightedSum_injective := @_root_.weightedSum_injective_path
+
 
 /--
 [weightedSum_add_compl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma weightedSum_add_compl
+private lemma weightedSum_add_compl_path
   {k : ℕ}
   {x : Fin k → ℕ}
   {ε : Fin k → Bool} :
@@ -84,15 +94,18 @@ lemma weightedSum_add_compl
   intro i _
   cases ε i <;> simp
 
-end DubroffFoxXu
 
-namespace DubroffFoxXu
+/--
+[weightedSum_add_compl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
+-/
+public abbrev DubroffFoxXu.weightedSum_add_compl := @_root_.weightedSum_add_compl_path
+
 
 /--
 [weightedSum_neighbor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma weightedSum_neighbor
+private lemma weightedSum_neighbor_path
   {k : ℕ}
   {x : Fin k → ℕ}
   {ε u : Fin k → Bool}
@@ -122,18 +135,20 @@ lemma weightedSum_neighbor
 /-- Harper's vertex-isoperimetric inequality on the hypercube (Theorem 4.6.4), variant
   using `cubeBoundary`: any subset $A$ of half-size in $\{0,1\}^k$ has vertex
   boundary at least $\binom{k}{\lfloor k/2 \rfloor}$. -/
-end DubroffFoxXu
-namespace DistinctSumsBound
 open Finset BigOperators Classical
 
 
-namespace DistinctSumsBound
+/--
+[weightedSum_neighbor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
+-/
+public abbrev DubroffFoxXu.weightedSum_neighbor := @_root_.weightedSum_neighbor_path
+
 
 /--
 [sum_boolSign_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma sum_boolSign_prod
+private lemma sum_boolSign_prod_path
   {k : ℕ}
   {l m : Fin k} :
 -- imply
@@ -159,15 +174,18 @@ lemma sum_boolSign_prod
       · subst h1; simp
       · rfl
 
-end DistinctSumsBound
 
-namespace DistinctSumsBound
+/--
+[sum_boolSign_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
+-/
+public abbrev DistinctSumsBound.DistinctSumsBound.sum_boolSign_prod := @_root_.sum_boolSign_prod_path
+
 
 /--
 [variance_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma variance_identity
+private lemma variance_identity_path
   {k : ℕ}
   {x : Fin k → ℤ} :
 -- imply
@@ -180,7 +198,7 @@ lemma variance_identity
     arg 2; ext l; arg 2; ext m; arg 2; ext ε
     rw [show boolSign (ε l) * x l * (boolSign (ε m) * x m) =
       x l * x m * (boolSign (ε l) * boolSign (ε m)) from by ring]
-  simp_rw [← Finset.mul_sum, sum_boolSign_prod]
+  simp_rw [← Finset.mul_sum, sum_boolSign_prod_path]
   conv_lhs =>
     arg 2; ext l; arg 2; ext m
     rw [show x l * x m * (if l = m then (2 : ℤ) ^ k else 0) =
@@ -188,15 +206,18 @@ lemma variance_identity
   simp_rw [Finset.sum_ite_eq, mem_univ, if_true]
   rw [Finset.mul_sum]; congr 1; ext l; ring
 
-end DistinctSumsBound
 
-namespace DistinctSumsBound
+/--
+[variance_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
+-/
+public abbrev DistinctSumsBound.DistinctSumsBound.variance_identity := @_root_.variance_identity_path
+
 
 /--
 [two_ws_minus_S_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma two_ws_minus_S_eq
+private lemma two_ws_minus_S_eq_path
   {k : ℕ}
   {x : Fin k → ℕ}
   {ε : Fin k → Bool} :
@@ -208,15 +229,18 @@ lemma two_ws_minus_S_eq
   rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
   congr 1; ext i; cases ε i <;> simp; ring
 
-end DistinctSumsBound
 
-namespace DistinctSumsBound
+/--
+[two_ws_minus_S_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
+-/
+public abbrev DistinctSumsBound.DistinctSumsBound.two_ws_minus_S_eq := @_root_.two_ws_minus_S_eq_path
+
 
 /--
 [distinct_sums_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/DistinctSums.lean)
 -/
 @[path]
-lemma distinct_sums_bound
+private lemma distinct_sums_bound_path
   {k n : ℕ}
   {x : Fin k → ℕ}
 -- given
@@ -248,8 +272,8 @@ lemma distinct_sums_bound
     have heq : ∀ ε, (2 * (ws ε : ℤ) - (S : ℤ)) =
       (2 * (DubroffFoxXu.weightedSum x ε : ℤ) - ∑ i, (x i : ℤ)) := by
       intro ε; simp [ws, S]
-    simp_rw [heq, two_ws_minus_S_eq]
-    exact variance_identity k (fun i => (x i : ℤ))
+    simp_rw [heq, two_ws_minus_S_eq_path]
+    exact variance_identity_path k (fun i => (x i : ℤ))
   have houtside_bound : outside.card * 4 ≤ 2 ^ k := by
     have hvar_ub : (outside.card : ℤ) * (4 * (n : ℤ) ^ 2 * ((Nat.sqrt k + 1 : ℕ) : ℤ) ^ 2) ≤
       (2 ^ k : ℤ) * ((k : ℤ) * (n : ℤ) ^ 2) := by
@@ -292,7 +316,7 @@ lemma distinct_sums_bound
       nlinarith [show (0 : ℤ) < (2 ^ k : ℤ) * (n : ℤ) ^ 2 from by positivity, hk_lt]
     linarith
   have hinside_le : inside.card ≤ T := by
-    have hinj := DubroffFoxXu.weightedSum_injective hdist
+    have hinj := weightedSum_injective_path hdist
     suffices h : (inside.image ws).card ≤ T by
       rwa [Finset.card_image_of_injOn (hinj.injOn.mono (fun _ _ => trivial))] at h
     set hi := (S + T + 1) / 2
@@ -310,7 +334,6 @@ lemma distinct_sums_bound
     show 4 * (2 * n * (Nat.sqrt k + 1)) = 8 * n * (Nat.sqrt k + 1); ring
   linarith
 
-end DistinctSumsBound
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

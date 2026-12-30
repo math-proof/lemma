@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch3Entry9IiGeneralizedbellgeneratingDefining
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch3Entry9IiGeneralizedbellgeneratingDefining
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Entry9IiGeneralizedbellgeneratingDefining
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9IiGeneralizedbellgeneratingDefining
 
 /--
 [summable_bellTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9IiGeneralizedbellgeneratingDefining.lean)
 -/
 @[path]
-private lemma summable_bellTerm (a b x : ℂ) (n : ℕ) :
+private lemma main (a b x : ℂ) (n : ℕ) :
   Summable (fun k : ℕ => (a + b * (↑(k + 1) : ℂ)) ^ n * x ^ (k + 1) / (↑(Nat.factorial k) : ℂ)) := by
   have hYsum : Summable (fun k : ℕ => (2 ^ n * ‖x‖) ^ k / (Nat.factorial k : ℝ)) :=
     Real.summable_pow_div_factorial (2 ^ n * ‖x‖)
@@ -62,15 +63,19 @@ private lemma summable_bellTerm (a b x : ℂ) (n : ℕ) :
       rw [h2succ, hXsucc, mul_pow]
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9IiGeneralizedbellgeneratingDefining
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9IiGeneralizedbellgeneratingDefining
+/--
+[summable_bellTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9IiGeneralizedbellgeneratingDefining.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9IiGeneralizedbellgeneratingDefining.summable_bellTerm := @_root_.main
+
+
 
 /--
 [ramanujan_part1_ch3_entry9_ii_generalizedbellgenerating_defining](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9IiGeneralizedbellgeneratingDefining.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_entry9_ii_generalizedbellgenerating_defining
+private lemma ramanujan_part1_ch3_entry9_ii_generalizedbellgenerating_defining_path
   (a b x : ℂ)
   (n : ℕ) :
 -- imply
@@ -79,7 +84,7 @@ lemma ramanujan_part1_ch3_entry9_ii_generalizedbellgenerating_defining
 -- proof
   have hSumm : Summable
     (fun k : ℕ => (a + b * (↑(k + 1) : ℂ)) ^ n * x ^ (k + 1) / (↑(Nat.factorial k) : ℂ)) :=
-    summable_bellTerm a b x n
+    main a b x n
   have hexp : Complex.exp x * Complex.exp (-x) = 1 := by
     rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
   have hEq : Complex.exp x * (Complex.exp (-x) *
@@ -90,8 +95,6 @@ lemma ramanujan_part1_ch3_entry9_ii_generalizedbellgenerating_defining
   rw [hEq]
   exact hSumm.hasSum
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9IiGeneralizedbellgeneratingDefining
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

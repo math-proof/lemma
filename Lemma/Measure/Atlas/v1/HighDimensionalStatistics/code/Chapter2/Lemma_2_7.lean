@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Real Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [lemma_2_7_binom_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Lemma_2_7.lean)
 -/
 @[path]
-lemma lemma_2_7_binom_bound
+private lemma main
   {n k : ℕ}
 -- given
   (hk : 1 ≤ k)
@@ -31,11 +34,17 @@ lemma lemma_2_7_binom_bound
       mul_le_mul_of_nonneg_left h2 (by positivity)
     _ = Real.exp ↑k * ((↑n) ^ k / (↑k) ^ k) := by ring
 
+
+/--
+[lemma_2_7_binom_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Lemma_2_7.lean)
+-/
+public abbrev lemma_2_7_binom_bound := @_root_.main
+
 /--
 [lemma_2_7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Lemma_2_7.lean)
 -/
 @[path]
-lemma lemma_2_7
+private lemma lemma_2_7_path
   {n k : ℕ}
 -- given
   (hk : 1 ≤ k)
@@ -43,7 +52,8 @@ lemma lemma_2_7
 -- imply
   (n.choose k : ℝ) ≤ (Real.exp 1 * n / k) ^ k :=
 -- proof
-  lemma_2_7_binom_bound hk hkn
+  main hk hkn
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

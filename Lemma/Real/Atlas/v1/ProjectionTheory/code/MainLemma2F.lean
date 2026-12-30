@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.MainLemma2F
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.MainLemma2F
 open Finset LineSumDecomposition
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LineSumDecomposition
 
 /--
 [decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma decomposition
+private lemma main
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {ℒ : Finset (Finset (ZMod p × ZMod p))}
@@ -20,15 +21,18 @@ lemma decomposition
 -- proof
   simp [lineSumHighFreq]
 
-end LineSumDecomposition
 
-namespace LineSumDecomposition
+/--
+[decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
+-/
+public abbrev LineSumDecomposition.decomposition := @_root_.main
+
 
 /--
 [lineSumHighFreq_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma lineSumHighFreq_eq_sum
+private lemma lineSumHighFreq_eq_sum_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {ℒ : Finset (Finset (ZMod p × ZMod p))}
@@ -39,15 +43,18 @@ lemma lineSumHighFreq_eq_sum
   simp only [lineSumHighFreq, lineSumFn, lineSumConst, div_eq_mul_inv,
     Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
 
-end LineSumDecomposition
 
-namespace LineSumDecomposition
+/--
+[lineSumHighFreq_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
+-/
+public abbrev LineSumDecomposition.lineSumHighFreq_eq_sum := @_root_.lineSumHighFreq_eq_sum_path
+
 
 /--
 [sum_lineSumFn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma sum_lineSumFn
+private lemma sum_lineSumFn_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {ℒ : Finset (Finset (ZMod p × ZMod p))}
@@ -67,15 +74,18 @@ lemma sum_lineSumFn
       exact_mod_cast (hfilt ▸ hlines L hL)]
   rw [Finset.sum_congr rfl h, Finset.sum_const, nsmul_eq_mul]
 
-end LineSumDecomposition
 
-namespace LineSumDecomposition
+/--
+[sum_lineSumFn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
+-/
+public abbrev LineSumDecomposition.sum_lineSumFn := @_root_.sum_lineSumFn_path
+
 
 /--
 [orthogonal_const_highFreq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma orthogonal_const_highFreq
+private lemma orthogonal_const_highFreq_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {ℒ : Finset (Finset (ZMod p × ZMod p))}
@@ -88,7 +98,7 @@ lemma orthogonal_const_highFreq
   simp only [lineSumHighFreq]
   rw [← Finset.mul_sum, Finset.sum_sub_distrib]
   have hsum : ∑ x : ZMod p × ZMod p, lineSumFn ℒ x = (ℒ.card : ℝ) * (p : ℝ) :=
-    sum_lineSumFn ℒ hlines
+    sum_lineSumFn_path ℒ hlines
   have hconst : ∑ x : ZMod p × ZMod p, lineSumConst ℒ =
     (ℒ.card : ℝ) * (p : ℝ) := by
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_prod, ZMod.card,
@@ -97,15 +107,18 @@ lemma orthogonal_const_highFreq
     push_cast; ring
   rw [hsum, hconst, sub_self, mul_zero]
 
-end LineSumDecomposition
 
-namespace LineSumDecomposition
+/--
+[orthogonal_const_highFreq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
+-/
+public abbrev LineSumDecomposition.orthogonal_const_highFreq := @_root_.orthogonal_const_highFreq_path
+
 
 /--
 [norm_sq_const_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma norm_sq_const_eq
+private lemma norm_sq_const_eq_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {ℒ : Finset (Finset (ZMod p × ZMod p))} :
@@ -118,15 +131,18 @@ lemma norm_sq_const_eq
   field_simp
   push_cast; ring
 
-end LineSumDecomposition
 
-namespace LineSumDecomposition
+/--
+[norm_sq_const_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
+-/
+public abbrev LineSumDecomposition.norm_sq_const_eq := @_root_.norm_sq_const_eq_path
+
 
 /--
 [cross_term_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma cross_term_eq
+private lemma cross_term_eq_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {L₁ L₂ : Finset (ZMod p × ZMod p)}
@@ -175,15 +191,18 @@ lemma cross_term_eq
     push_cast; field_simp
   rw [hS1, hS2, hS3, hS4]; ring
 
-end LineSumDecomposition
 
-namespace LineSumDecomposition
+/--
+[cross_term_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
+-/
+public abbrev LineSumDecomposition.cross_term_eq := @_root_.cross_term_eq_path
+
 
 /--
 [cross_term_nonpos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma cross_term_nonpos
+private lemma cross_term_nonpos_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {L₁ L₂ : Finset (ZMod p × ZMod p)}
@@ -195,19 +214,22 @@ lemma cross_term_nonpos
 -- imply
   ∑ x : ZMod p × ZMod p, ((if x ∈ L₁ then (1 : ℝ) else 0) - (p : ℝ)⁻¹) * ((if x ∈ L₂ then (1 : ℝ) else 0) - (p : ℝ)⁻¹) ≤ 0 := by
 -- proof
-  rw [cross_term_eq L₁ L₂ hL₁ hL₂]
+  rw [cross_term_eq_path L₁ L₂ hL₁ hL₂]
   have hcard : ((L₁ ∩ L₂).card : ℝ) ≤ 1 := by exact_mod_cast hinter
   linarith
 
-end LineSumDecomposition
 
-namespace LineSumDecomposition
+/--
+[cross_term_nonpos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
+-/
+public abbrev LineSumDecomposition.cross_term_nonpos := @_root_.cross_term_nonpos_path
+
 
 /--
 [norm_sq_highFreq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma norm_sq_highFreq_le
+private lemma norm_sq_highFreq_le_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {ℒ : Finset (Finset (ZMod p × ZMod p))}
@@ -219,7 +241,7 @@ lemma norm_sq_highFreq_le
 -- proof
   have hrw : ∀ x : ZMod p × ZMod p, (lineSumHighFreq ℒ x) ^ 2 =
     (∑ L ∈ ℒ, ((if x ∈ L then (1 : ℝ) else 0) - (p : ℝ)⁻¹)) ^ 2 := by
-    intro x; rw [lineSumHighFreq_eq_sum]
+    intro x; rw [lineSumHighFreq_eq_sum_path]
   simp_rw [hrw]
   have hexpand : ∑ x : ZMod p × ZMod p,
     (∑ L ∈ ℒ, ((if x ∈ L then (1 : ℝ) else 0) - (p : ℝ)⁻¹)) ^ 2 =
@@ -248,7 +270,7 @@ lemma norm_sq_highFreq_le
       rw [← Finset.add_sum_erase _ _ hL₁]
     rw [hsplit]
     linarith [Finset.sum_nonpos (fun L₂ (hL₂ : L₂ ∈ ℒ.erase L₁) =>
-      cross_term_nonpos L₁ L₂ (hlines L₁ hL₁) (hlines L₂ (Finset.mem_of_mem_erase hL₂))
+      cross_term_nonpos_path L₁ L₂ (hlines L₁ hL₁) (hlines L₂ (Finset.mem_of_mem_erase hL₂))
         (Finset.ne_of_mem_erase hL₂).symm
         (hinter L₁ hL₁ L₂ (Finset.mem_of_mem_erase hL₂) (Finset.ne_of_mem_erase hL₂).symm))]
   have step2 : ∑ L ∈ ℒ, ∑ x : ZMod p × ZMod p,
@@ -261,7 +283,7 @@ lemma norm_sq_highFreq_le
       have heq : ∑ x : ZMod p × ZMod p,
         ((if x ∈ L then (1 : ℝ) else 0) - (p : ℝ)⁻¹) *
         ((if x ∈ L then (1 : ℝ) else 0) - (p : ℝ)⁻¹) = (p : ℝ) - 1 := by
-        rw [cross_term_eq L L (hlines L hL) (hlines L hL)]
+        rw [cross_term_eq_path L L (hlines L hL) (hlines L hL)]
         simp [Finset.inter_self, hlines L hL]
       rw [heq]
       linarith [show (1 : ℝ) ≤ (p : ℝ) from by
@@ -273,15 +295,18 @@ lemma norm_sq_highFreq_le
       _ = (ℒ.card : ℝ) * (p : ℝ) := by rw [Finset.sum_const, nsmul_eq_mul]
   linarith
 
-end LineSumDecomposition
 
-namespace LineSumDecomposition
+/--
+[norm_sq_highFreq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
+-/
+public abbrev LineSumDecomposition.norm_sq_highFreq_le := @_root_.norm_sq_highFreq_le_path
+
 
 /--
 [main_lemma_2F](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2F.lean)
 -/
 @[path]
-lemma main_lemma_2F
+private lemma main_lemma_2F_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {ℒ : Finset (Finset (ZMod p × ZMod p))}
@@ -291,10 +316,9 @@ lemma main_lemma_2F
 -- imply
   (∀ x : ZMod p × ZMod p, lineSumFn ℒ x = lineSumConst ℒ + lineSumHighFreq ℒ x) ∧ (∑ x : ZMod p × ZMod p, lineSumConst ℒ * lineSumHighFreq ℒ x = 0) ∧ (∑ _x : ZMod p × ZMod p, (lineSumConst ℒ) ^ 2 = (ℒ.card : ℝ) ^ 2) ∧ (∑ x : ZMod p × ZMod p, (lineSumHighFreq ℒ x) ^ 2 ≤ (ℒ.card : ℝ) * (p : ℝ)) :=
 -- proof
-  ⟨decomposition ℒ, orthogonal_const_highFreq ℒ hlines, norm_sq_const_eq ℒ,
-    norm_sq_highFreq_le ℒ hlines hinter⟩
-
-end LineSumDecomposition
+  ⟨main ℒ, orthogonal_const_highFreq_path ℒ hlines, norm_sq_const_eq_path ℒ,
+    norm_sq_highFreq_le_path ℒ hlines hinter⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

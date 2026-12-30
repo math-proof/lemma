@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Complex Filter Topology Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RiemannZetaFunction
 
 /--
 [riemannZeta_eq_tsum_one_div_nat_cpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma riemannZeta_eq_tsum_one_div_nat_cpow
+private lemma main
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
@@ -18,15 +19,19 @@ lemma riemannZeta_eq_tsum_one_div_nat_cpow
 -- proof
   zeta_eq_tsum_one_div_nat_cpow hs
 
-end RiemannZetaFunction
 
-namespace RiemannZetaFunction
+/--
+[riemannZeta_eq_tsum_one_div_nat_cpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
+-/
+public abbrev RiemannZetaFunction.riemannZeta_eq_tsum_one_div_nat_cpow := @_root_.main
+
+
 
 /--
 [riemannZeta_eulerProduct_hasProd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma riemannZeta_eulerProduct_hasProd
+private lemma riemannZeta_eulerProduct_hasProd_path
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
@@ -35,15 +40,19 @@ lemma riemannZeta_eulerProduct_hasProd
 -- proof
   _root_.riemannZeta_eulerProduct_hasProd hs
 
-end RiemannZetaFunction
 
-namespace RiemannZetaFunction
+/--
+[riemannZeta_eulerProduct_hasProd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
+-/
+public abbrev RiemannZetaFunction.riemannZeta_eulerProduct_hasProd := @_root_.riemannZeta_eulerProduct_hasProd_path
+
+
 
 /--
 [riemannZeta_ne_zero_of_one_lt_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma riemannZeta_ne_zero_of_one_lt_re
+private lemma riemannZeta_ne_zero_of_one_lt_re_path
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
@@ -52,32 +61,40 @@ lemma riemannZeta_ne_zero_of_one_lt_re
 -- proof
   _root_.riemannZeta_ne_zero_of_one_lt_re hs
 
-end RiemannZetaFunction
 
-namespace RiemannZetaFunction
+/--
+[riemannZeta_ne_zero_of_one_lt_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
+-/
+public abbrev RiemannZetaFunction.riemannZeta_ne_zero_of_one_lt_re := @_root_.riemannZeta_ne_zero_of_one_lt_re_path
+
+
 
 /--
 [riemannZeta_eulerProduct_and_nonvanishing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma riemannZeta_eulerProduct_and_nonvanishing
+private lemma riemannZeta_eulerProduct_and_nonvanishing_path
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
 -- imply
   HasProd (fun p : Nat.Primes ↦ (1 - (↑(↑p) : ℂ) ^ (-s))⁻¹) (riemannZeta s) ∧ riemannZeta s ≠ 0 :=
 -- proof
-  ⟨riemannZeta_eulerProduct_hasProd hs, riemannZeta_ne_zero_of_one_lt_re hs⟩
+  ⟨riemannZeta_eulerProduct_hasProd_path hs, riemannZeta_ne_zero_of_one_lt_re_path hs⟩
 
-end RiemannZetaFunction
 
-namespace RiemannZetaFunction
+/--
+[riemannZeta_eulerProduct_and_nonvanishing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
+-/
+public abbrev RiemannZetaFunction.riemannZeta_eulerProduct_and_nonvanishing := @_root_.riemannZeta_eulerProduct_and_nonvanishing_path
+
+
 
 /--
 [riemannZeta_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma riemannZeta_differentiableAt
+private lemma riemannZeta_differentiableAt_path
   {s : ℂ}
 -- given
   (hs : s ≠ 1) :
@@ -86,43 +103,55 @@ lemma riemannZeta_differentiableAt
 -- proof
   differentiableAt_riemannZeta hs
 
-end RiemannZetaFunction
 
-namespace RiemannZetaFunction
+/--
+[riemannZeta_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
+-/
+public abbrev RiemannZetaFunction.riemannZeta_differentiableAt := @_root_.riemannZeta_differentiableAt_path
+
+
 
 /--
 [riemannZeta_residue_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma riemannZeta_residue_eq_one :
+private lemma riemannZeta_residue_eq_one_path :
 -- imply
   Tendsto (fun s ↦ (s - 1) * riemannZeta s) (𝓝[≠] 1) (𝓝 1) :=
 -- proof
   riemannZeta_residue_one
 
-end RiemannZetaFunction
 
-namespace RiemannZetaFunction
+/--
+[riemannZeta_residue_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
+-/
+public abbrev RiemannZetaFunction.riemannZeta_residue_eq_one := @_root_.riemannZeta_residue_eq_one_path
+
+
 
 /--
 [riemannZeta_meromorphic_with_residue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma riemannZeta_meromorphic_with_residue :
+private lemma riemannZeta_meromorphic_with_residue_path :
 -- imply
   (∀ s : ℂ, s ≠ 1 → DifferentiableAt ℂ riemannZeta s) ∧ Tendsto (fun s ↦ (s - 1) * riemannZeta s) (𝓝[≠] 1) (𝓝 1) :=
 -- proof
-  ⟨fun _ hs ↦ riemannZeta_differentiableAt hs, riemannZeta_residue_eq_one⟩
+  ⟨fun _ hs ↦ riemannZeta_differentiableAt_path hs, riemannZeta_residue_eq_one_path⟩
 
-end RiemannZetaFunction
 
-namespace RiemannZetaFunction
+/--
+[riemannZeta_meromorphic_with_residue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
+-/
+public abbrev RiemannZetaFunction.riemannZeta_meromorphic_with_residue := @_root_.riemannZeta_meromorphic_with_residue_path
+
+
 
 /--
 [mertens_norm_zeta_product_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma mertens_norm_zeta_product_ge_one
+private lemma mertens_norm_zeta_product_ge_one_path
   {x y : ℝ}
 -- given
   (hx : 1 < x) :
@@ -138,15 +167,19 @@ lemma mertens_norm_zeta_product_ge_one
   rw [harg] at hmathlib
   convert hmathlib using 3 <;> ring_nf
 
-end RiemannZetaFunction
 
-namespace RiemannZetaFunction
+/--
+[mertens_norm_zeta_product_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
+-/
+public abbrev RiemannZetaFunction.mertens_norm_zeta_product_ge_one := @_root_.mertens_norm_zeta_product_ge_one_path
+
+
 
 /--
 [riemannZeta_ne_zero_of_one_le_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RiemannZeta.lean)
 -/
 @[path]
-lemma riemannZeta_ne_zero_of_one_le_re
+private lemma riemannZeta_ne_zero_of_one_le_re_path
   {s : ℂ}
 -- given
   (hs : 1 ≤ s.re) :
@@ -155,8 +188,6 @@ lemma riemannZeta_ne_zero_of_one_le_re
 -- proof
   _root_.riemannZeta_ne_zero_of_one_le_re hs
 
-end RiemannZetaFunction
-
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

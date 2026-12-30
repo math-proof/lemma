@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ContinuousFunctions
 
 /--
 [intermediate_value_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/IVT.lean)
 -/
 @[path]
-lemma intermediate_value_theorem
+private lemma main
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -43,15 +44,19 @@ lemma intermediate_value_theorem
       · exfalso; linarith [hfc ▸ h ▸ hy1]
       · exact h
 
-end ContinuousFunctions
 
-namespace ContinuousFunctions
+/--
+[intermediate_value_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/IVT.lean)
+-/
+public abbrev ContinuousFunctions.intermediate_value_theorem := @_root_.main
+
+
 
 /--
 [polynomial_has_real_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/IVT.lean)
 -/
 @[path]
-lemma polynomial_has_real_root :
+private lemma polynomial_has_real_root_path :
 -- imply
   ∃ x : ℝ, x^2021 + x^2020 + 9.03*x + 1 = 0 := by
 -- proof
@@ -66,7 +71,6 @@ lemma polynomial_has_real_root :
   obtain ⟨c, _, hfc⟩ := h_ivt
   exact ⟨c, hfc⟩
 
-end ContinuousFunctions
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

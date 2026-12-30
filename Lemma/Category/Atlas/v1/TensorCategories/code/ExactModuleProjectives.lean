@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
-import Lemma.Category.Atlas.v1.TensorCategories.code.ExactModuleCategory
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
+public import Lemma.Category.Atlas.v1.TensorCategories.code.ExactModuleCategory
 open Category MonoidalCategory LeftModCat Limits
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CategoryTheory
 
 /--
 [Lemma_2_7_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleProjectives.lean)
 -/
 @[path]
-lemma Lemma_2_7_1
+private lemma main
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -26,7 +27,6 @@ lemma Lemma_2_7_1
 -- proof
   ExactModuleCategory.enoughProjectives_of_exact hEpi
 
-end CategoryTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

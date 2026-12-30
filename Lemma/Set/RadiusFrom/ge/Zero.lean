@@ -1,15 +1,18 @@
-import Mathlib
-import Syntax.Order.Sup
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Building.BruhatTitsFixedPoint.Part2
+module
+public import Mathlib
+public import Syntax.Order.Sup
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Building.BruhatTitsFixedPoint.Part2
 open Set Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [radiusFrom_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma radiusFrom_nonneg
+private lemma main
   [MetricSpace M]
   (x : M)
   (Y : Set M) :
@@ -19,11 +22,17 @@ private lemma radiusFrom_nonneg
   unfold radiusFrom
   exact Real.sSup_nonneg (by rintro _ ⟨⟨_, _⟩, rfl⟩; exact dist_nonneg)
 
+
+/--
+[radiusFrom_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev radiusFrom_nonneg := @_root_.main
+
 /--
 [bddAbove_dist_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma bddAbove_dist_range
+private lemma bddAbove_dist_range_path
   [MetricSpace M]
   (x : M)
   (Y : Set M)
@@ -39,11 +48,17 @@ private lemma bddAbove_dist_range
   have := Metric.mem_ball.mp (hr hy)
   linarith [dist_comm x y]
 
+
+/--
+[bddAbove_dist_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev bddAbove_dist_range := @_root_.bddAbove_dist_range_path
+
 /--
 [dist_le_radiusFrom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma dist_le_radiusFrom
+private lemma dist_le_radiusFrom_path
   [MetricSpace M]
   (x : M)
   {Y : Set M}
@@ -54,13 +69,19 @@ private lemma dist_le_radiusFrom
 -- imply
   dist x y ≤ radiusFrom x Y :=
 -- proof
-  le_ciSup (bddAbove_dist_range x Y hbd) ⟨y, hy⟩
+  le_ciSup (bddAbove_dist_range_path x Y hbd) ⟨y, hy⟩
+
+
+/--
+[dist_le_radiusFrom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev dist_le_radiusFrom := @_root_.dist_le_radiusFrom_path
 
 /--
 [circumradius_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma circumradius_nonneg
+private lemma circumradius_nonneg_path
   [MetricSpace M]
   (Y : Set M) :
 -- imply
@@ -68,26 +89,38 @@ private lemma circumradius_nonneg
 -- proof
   unfold circumradius
   show 0 ≤ sInf (range (fun x => radiusFrom x Y))
-  exact Real.sInf_nonneg (by rintro _ ⟨x, rfl⟩; exact radiusFrom_nonneg x Y)
+  exact Real.sInf_nonneg (by rintro _ ⟨x, rfl⟩; exact main x Y)
+
+
+/--
+[circumradius_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev circumradius_nonneg := @_root_.circumradius_nonneg_path
 
 /--
 [circumradius_le_radiusFrom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma circumradius_le_radiusFrom
+private lemma circumradius_le_radiusFrom_path
   [MetricSpace M]
   (x : M)
   (Y : Set M) :
 -- imply
   circumradius Y ≤ radiusFrom x Y :=
 -- proof
-  ciInf_le ⟨0, by rintro _ ⟨z, rfl⟩; exact radiusFrom_nonneg z Y⟩ x
+  ciInf_le ⟨0, by rintro _ ⟨z, rfl⟩; exact main z Y⟩ x
+
+
+/--
+[circumradius_le_radiusFrom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev circumradius_le_radiusFrom := @_root_.circumradius_le_radiusFrom_path
 
 /--
 [isometry_radiusFrom_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma isometry_radiusFrom_eq
+private lemma isometry_radiusFrom_eq_path
   [MetricSpace M]
   (φ : M → M)
   (hφ : Isometry φ)
@@ -107,11 +140,17 @@ private lemma isometry_radiusFrom_eq
   · rintro ⟨y, hy, rfl⟩
     exact ⟨φ y, mem_image_of_mem φ hy, hφ.dist_eq x y⟩
 
+
+/--
+[isometry_radiusFrom_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev isometry_radiusFrom_eq := @_root_.isometry_radiusFrom_eq_path
+
 /--
 [circumcenter_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma circumcenter_exists
+private lemma circumcenter_exists_path
   (M : Type*)
   [MetricSpace M]
   [CompleteSpace M]
@@ -127,7 +166,7 @@ private lemma circumcenter_exists
   haveI : Nonempty M := ⟨y₀⟩
   haveI : Nonempty ↥Y := ⟨⟨y₀, hy₀⟩⟩
   set r := circumradius Y with hr_def
-  have hr_nn : 0 ≤ r := circumradius_nonneg Y
+  have hr_nn : 0 ≤ r := circumradius_nonneg_path Y
   have hmini : ∀ n : ℕ, ∃ x : M, radiusFrom x Y < r + 1 / ((n : ℝ) + 1) := by
     intro n; apply exists_lt_of_ciInf_lt
     show (⨅ x : M, radiusFrom x Y) < r + 1 / ((n : ℝ) + 1)
@@ -144,11 +183,11 @@ private lemma circumcenter_exists
       intro y hy
       have h1 : dist y (xseq i) ≤ r + 1/((i : ℝ)+1) := by
         calc dist y (xseq i) = dist (xseq i) y := dist_comm _ _
-          _ ≤ radiusFrom (xseq i) Y := dist_le_radiusFrom _ hbd hy
+          _ ≤ radiusFrom (xseq i) Y := dist_le_radiusFrom_path _ hbd hy
           _ ≤ r + 1/((i : ℝ)+1) := le_of_lt (hxseq i)
       have h2 : dist y (xseq j) ≤ r + 1/((j : ℝ)+1) := by
         calc dist y (xseq j) = dist (xseq j) y := dist_comm _ _
-          _ ≤ radiusFrom (xseq j) Y := dist_le_radiusFrom _ hbd hy
+          _ ≤ radiusFrom (xseq j) Y := dist_le_radiusFrom_path _ hbd hy
           _ ≤ r + 1/((j : ℝ)+1) := le_of_lt (hxseq j)
       nlinarith [hmid y, sq_nonneg (r + 1/((i:ℝ)+1) - dist y (xseq i)),
         sq_nonneg (r + 1/((j:ℝ)+1) - dist y (xseq j)),
@@ -159,7 +198,7 @@ private lemma circumcenter_exists
     have hrad_mid : radiusFrom mid Y ≤ √((1 / 2) * (r + 1 / ((i : ℝ) + 1)) ^ 2 + (1 / 2) * (r + 1 / ((j : ℝ) + 1)) ^ 2 - (1 / 4) * dist (xseq i) (xseq j) ^ 2) := by
       unfold radiusFrom; apply ciSup_le; intro ⟨y, hy⟩
       rw [Real.le_sqrt dist_nonneg hnn, dist_comm]; exact bound y hy
-    have hcr_mid : r ≤ radiusFrom mid Y := circumradius_le_radiusFrom mid Y
+    have hcr_mid : r ≤ radiusFrom mid Y := circumradius_le_radiusFrom_path mid Y
     have h_comb := le_trans hcr_mid hrad_mid
     rw [Real.le_sqrt hr_nn hnn] at h_comb
     nlinarith
@@ -207,16 +246,22 @@ private lemma circumcenter_exists
           tendsto_const_nhds) h
         rwa [add_zero] at this)
       (Filter.Eventually.of_forall fun n => le_of_lt (calc
-        dist (xseq n) y ≤ radiusFrom (xseq n) Y := dist_le_radiusFrom _ hbd hy
+        dist (xseq n) y ≤ radiusFrom (xseq n) Y := dist_le_radiusFrom_path _ hbd hy
         _ < r + 1 / ((n : ℝ) + 1) := hxseq n))
   ·
-    exact circumradius_le_radiusFrom c Y
+    exact circumradius_le_radiusFrom_path c Y
+
+
+/--
+[circumcenter_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev circumcenter_exists := @_root_.circumcenter_exists_path
 
 /--
 [circumcenter_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma circumcenter_unique
+private lemma circumcenter_unique_path
   (M : Type*)
   [MetricSpace M]
 -- given
@@ -234,13 +279,13 @@ private lemma circumcenter_unique
   obtain ⟨y₀, hy₀⟩ := hne
   haveI : Nonempty ↥Y := ⟨⟨y₀, hy₀⟩⟩
   set r := circumradius Y
-  have hr_nn : 0 ≤ r := circumradius_nonneg Y
+  have hr_nn : 0 ≤ r := circumradius_nonneg_path Y
   have hd : 0 < dist c₁ c₂ := dist_pos.mpr hne_pts
   obtain ⟨mid, hmid⟩ := hNCI c₁ c₂
   have hc1 : ∀ y ∈ Y, dist y c₁ ≤ r := fun y hy => by
-    rw [dist_comm]; exact le_trans (dist_le_radiusFrom c₁ hbd hy) (le_of_eq h₁)
+    rw [dist_comm]; exact le_trans (dist_le_radiusFrom_path c₁ hbd hy) (le_of_eq h₁)
   have hc2 : ∀ y ∈ Y, dist y c₂ ≤ r := fun y hy => by
-    rw [dist_comm]; exact le_trans (dist_le_radiusFrom c₂ hbd hy) (le_of_eq h₂)
+    rw [dist_comm]; exact le_trans (dist_le_radiusFrom_path c₂ hbd hy) (le_of_eq h₂)
   have hbd_mid : ∀ y ∈ Y, dist y mid ^ 2 ≤ r ^ 2 - (1/4) * dist c₁ c₂ ^ 2 := by
     intro y hy
     have sq1 : dist y c₁ ^ 2 ≤ r ^ 2 := by
@@ -253,16 +298,22 @@ private lemma circumcenter_unique
   have hrf_mid : radiusFrom mid Y ≤ √(r ^ 2 - (1 / 4) * dist c₁ c₂ ^ 2) := by
     unfold radiusFrom; apply ciSup_le; intro ⟨y, hy⟩
     rw [Real.le_sqrt dist_nonneg hnn, dist_comm]; exact hbd_mid y hy
-  have hr_le : r ≤ radiusFrom mid Y := circumradius_le_radiusFrom mid Y
+  have hr_le : r ≤ radiusFrom mid Y := circumradius_le_radiusFrom_path mid Y
   have : r ≤ √(r ^ 2 - (1 / 4) * dist c₁ c₂ ^ 2) := le_trans hr_le hrf_mid
   rw [Real.le_sqrt hr_nn hnn] at this
   nlinarith [sq_nonneg (dist c₁ c₂)]
+
+
+/--
+[circumcenter_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev circumcenter_unique := @_root_.circumcenter_unique_path
 
 /--
 [stable_image_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma stable_image_eq
+private lemma stable_image_eq_path
   [MetricSpace M]
   [Group G]
   (act : IsometricAction G M)
@@ -279,11 +330,17 @@ private lemma stable_image_eq
     refine ⟨act.smul g⁻¹ z, hstab g⁻¹ z hz, ?_⟩
     rw [← act.smul_mul, mul_inv_cancel, act.smul_one]
 
+
+/--
+[stable_image_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
+-/
+public abbrev stable_image_eq := @_root_.stable_image_eq_path
+
 /--
 [BruhatTitsFixedPoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-private lemma BruhatTitsFixedPoint
+private lemma BruhatTitsFixedPoint_path
   {M : Type*}
   [MetricSpace M]
   [CompleteSpace M]
@@ -299,17 +356,17 @@ private lemma BruhatTitsFixedPoint
 -- imply
   ∃ x : M, act.IsFixedPoint x := by
 -- proof
-  obtain ⟨c, hc⟩ := circumcenter_exists M hNCI Y hne hbd
+  obtain ⟨c, hc⟩ := circumcenter_exists_path M hNCI Y hne hbd
   refine ⟨c, fun g => ?_⟩
   have hgc : IsCircumcenter (act.smul g c) Y := by
     unfold IsCircumcenter
     calc radiusFrom (act.smul g c) Y
         = radiusFrom (act.smul g c) (act.smul g '' Y) := by
-          rw [stable_image_eq act Y hstab g]
-      _ = radiusFrom c Y := isometry_radiusFrom_eq (act.smul g) (act.isometry_smul g) c Y
+          rw [stable_image_eq_path act Y hstab g]
+      _ = radiusFrom c Y := isometry_radiusFrom_eq_path (act.smul g) (act.isometry_smul g) c Y
       _ = circumradius Y := hc
-  exact (circumcenter_unique M hNCI Y hne hbd c (act.smul g c) hc hgc).symm
+  exact (circumcenter_unique_path M hNCI Y hne hbd c (act.smul g c) hc hgc).symm
 
 
 -- created on 2026-10-23
--- updated on 2026-12-09
+-- updated on 2026-12-30

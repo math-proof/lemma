@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.RingTheory.GradedAlgebra.MultigradedBettiResolutionInvariance
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.RingTheory.GradedAlgebra.MultigradedBettiResolutionInvariance
 open HomologicalComplex
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [multigradedBettiNumber_eq_of_resolutionComparison](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/GradedAlgebra/MultigradedBettiResolutionInvariance.lean)
 -/
 @[path]
-lemma multigradedBettiNumber_eq_of_resolutionComparison
+private lemma main
   {K : Type u} [Field K]
   {n : ℕ}
   {M : Type u} [AddCommGroup M] [Module (MvPolynomial (Fin n) K) M] [Module K M]
@@ -45,8 +46,6 @@ lemma multigradedBettiNumber_eq_of_resolutionComparison
   unfold multigradedBettiNumber
   exact hFin
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

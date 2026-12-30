@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.IntegrationProperties
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.IntegrationProperties
 open MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [integration_properties](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/IntegrationProperties.lean)
 -/
 @[path]
-lemma integration_properties
+private lemma main
   [MeasurableSpace α]
   {μ : Measure α} :
 -- imply
@@ -26,3 +29,4 @@ lemma integration_properties
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

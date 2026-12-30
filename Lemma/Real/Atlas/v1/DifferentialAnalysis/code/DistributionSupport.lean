@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.DifferentialAnalysis.code.DistributionSupport
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.DistributionSupport
 open Distribution SchwartzMap TemperedDistribution
 open scoped SchwartzMap
 open sets on which `u` vanishes, applies a Schwartz partition of unity to
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SchwartzMap
 
 /--
 [compactlySupportedDense](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/DistributionSupport.lean)
 -/
 @[path]
-lemma compactlySupportedDense
+private lemma main
   [NormedAddCommGroup E]
   [NormedSpace ℝ E] :
 -- imply
@@ -36,16 +37,19 @@ lemma compactlySupportedDense
       _ < ε := h1
   ·
     exact Filter.Eventually.of_forall (fun m => bumpCutoffMul_hasCompactSupport m f)
-end SchwartzMap
 
 
-namespace TemperedDistribution
+/--
+[compactlySupportedDense](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/DistributionSupport.lean)
+-/
+public abbrev SchwartzMap.compactlySupportedDense := @_root_.main
+
 
 /--
 [compactly_supported_dense_in_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/DistributionSupport.lean)
 -/
 @[path]
-lemma compactly_supported_dense_in_schwartz
+private lemma compactly_supported_dense_in_schwartz_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {u : 𝓢'(E, F)}
@@ -60,7 +64,7 @@ lemma compactly_supported_dense_in_schwartz
   have hsub : {φ : 𝓢(E, ℂ) | HasCompactSupport φ} ⊆ {φ : 𝓢(E, ℂ) | u φ = 0} :=
     fun φ hφ => h φ hφ
   have hdense : Dense {φ : 𝓢(E, ℂ) | HasCompactSupport φ} :=
-    SchwartzMap.compactlySupportedDense
+    main
   have hcl : closure {φ : 𝓢(E, ℂ) | HasCompactSupport φ} ⊆ {φ : 𝓢(E, ℂ) | u φ = 0} :=
     closure_minimal hsub hclosed
   have hψ : ψ ∈ closure {φ : 𝓢(E, ℂ) | HasCompactSupport φ} := by
@@ -68,15 +72,18 @@ lemma compactly_supported_dense_in_schwartz
     exact Set.mem_univ ψ
   exact hcl hψ
 
-end TemperedDistribution
 
-namespace TemperedDistribution
+/--
+[compactly_supported_dense_in_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/DistributionSupport.lean)
+-/
+public abbrev TemperedDistribution.compactly_supported_dense_in_schwartz := @_root_.compactly_supported_dense_in_schwartz_path
+
 
 /--
 [eq_zero_of_dsupport_eq_empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/DistributionSupport.lean)
 -/
 @[path]
-lemma eq_zero_of_dsupport_eq_empty
+private lemma eq_zero_of_dsupport_eq_empty_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {u : 𝓢'(E, F)}
@@ -93,9 +100,8 @@ lemma eq_zero_of_dsupport_eq_empty
     fun φ hφ => schwartz_partition_of_unity_vanishing u h_local φ hφ
   ext ψ
   show u ψ = 0
-  exact compactly_supported_dense_in_schwartz u ψ h_compact
-end TemperedDistribution
-
+  exact compactly_supported_dense_in_schwartz_path u ψ h_compact
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

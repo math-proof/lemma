@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.LucasPolytopicNumber.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.LucasPolytopicNumber.Part2
 open scoped BigOperators
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [lucasnomial_eq_zero_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasPolytopicNumber.lean)
 -/
 @[path]
-lemma lucasnomial_eq_zero_of_lt
+private lemma main
   {P : LucasParameters}
   {n k : ℕ}
 -- given
@@ -21,13 +22,18 @@ lemma lucasnomial_eq_zero_of_lt
 -- proof
   simp [lucasnomial, Nat.not_le.mpr h]
 
-end MetaMathlibExt
+
+/--
+[lucasnomial_eq_zero_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasPolytopicNumber.lean)
+-/
+public abbrev MetaMathlibExt.lucasnomial_eq_zero_of_lt := @_root_.main
+
 
 /--
 [lucasBracket_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasPolytopicNumber.lean)
 -/
 @[path]
-lemma lucasBracket_ne_zero
+private lemma lucasBracket_ne_zero_path
   (P : LucasParameters)
   {n : ℕ}
 -- given
@@ -38,13 +44,17 @@ lemma lucasBracket_ne_zero
   P.bracket_ne_zero n hn
 
 
-namespace MetaMathlibExt
+/--
+[lucasBracket_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasPolytopicNumber.lean)
+-/
+public abbrev lucasBracket_ne_zero := @_root_.lucasBracket_ne_zero_path
+
 
 /--
 [lucasFactorial_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasPolytopicNumber.lean)
 -/
 @[path]
-lemma lucasFactorial_ne_zero
+private lemma lucasFactorial_ne_zero_path
   {P : LucasParameters}
   {n : ℕ} :
 -- imply
@@ -52,10 +62,8 @@ lemma lucasFactorial_ne_zero
 -- proof
   apply Finset.prod_ne_zero_iff.mpr
   intro k _
-  exact lucasBracket_ne_zero P (Nat.succ_ne_zero k)
-
-end MetaMathlibExt
+  exact lucasBracket_ne_zero_path P (Nat.succ_ne_zero k)
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

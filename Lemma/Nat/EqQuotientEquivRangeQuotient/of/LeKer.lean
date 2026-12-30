@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.GroupTheory.QuotientGroup.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.GroupTheory.QuotientGroup.Basic
 open QuotientGroup
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
-namespace Definitions
-end Definitions
 /--
 [quotientEquivRangeQuotient_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/QuotientGroup/Basic.lean)
 -/
 @[path]
-private lemma quotientEquivRangeQuotient_mk_eq
+private lemma main
   [CommGroup A] [CommGroup C]
   {f : A →* C}
   {B : Subgroup A}
@@ -25,4 +26,4 @@ private lemma quotientEquivRangeQuotient_mk_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

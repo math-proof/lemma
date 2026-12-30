@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.HeilermannWeightedMotzkinDeterminant
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.HeilermannWeightedMotzkinDeterminant
 open scoped BigOperators
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [motzkinE_vanish_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
 -/
 @[path]
-private lemma motzkinE_vanish_aux {K : Type*} [CommRing K] (alpha beta : ℕ → K) :
+private lemma main {K : Type*} [CommRing K] (alpha beta : ℕ → K) :
   ∀ (j k : ℕ), j < k → motzkinE alpha beta j k = 0 := by
   intro j
   induction j with
@@ -33,15 +34,19 @@ private lemma motzkinE_vanish_aux {K : Type*} [CommRing K] (alpha beta : ℕ →
     have h3 : motzkinE alpha beta j (k - 1) = 0 := ih _ (by omega)
     simp [h1, h2, h3]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[motzkinE_vanish_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
+-/
+public abbrev MetaMathlibExt.motzkinE_vanish_aux := @_root_.main
+
+
 
 /--
 [motzkinE_diag](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
 -/
 @[path]
-private lemma motzkinE_diag {K : Type*} [CommRing K] (alpha beta : ℕ → K) :
+private lemma motzkinE_diag_path {K : Type*} [CommRing K] (alpha beta : ℕ → K) :
   ∀ (j : ℕ), motzkinE alpha beta j j = ∏ t ∈ Finset.range j, beta (t + 1) := by
   intro j
   induction j with
@@ -53,9 +58,9 @@ private lemma motzkinE_diag {K : Type*} [CommRing K] (alpha beta : ℕ → K) :
     have hne : (j + 1 : ℕ) ≠ 0 := Nat.succ_ne_zero j
     simp only [hne, ↓reduceIte] at hrfl
     have h1 : motzkinE alpha beta j (j + 1 + 1) = 0 :=
-      motzkinE_vanish_aux alpha beta j (j + 1 + 1) (by omega)
+      main alpha beta j (j + 1 + 1) (by omega)
     have h2 : motzkinE alpha beta j (j + 1) = 0 :=
-      motzkinE_vanish_aux alpha beta j (j + 1) (by omega)
+      main alpha beta j (j + 1) (by omega)
     have h3 : j + 1 - 1 = j := by omega
     rw [h1, h2, h3, ih] at hrfl
     have hrr : (0 : K) + alpha (j + 1) * 0 + beta (j + 1) * ∏ t ∈ Finset.range j, beta (t + 1)
@@ -63,15 +68,19 @@ private lemma motzkinE_diag {K : Type*} [CommRing K] (alpha beta : ℕ → K) :
       simp [Finset.prod_range_succ, mul_comm]
     rwa [hrr] at hrfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[motzkinE_diag](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
+-/
+public abbrev MetaMathlibExt.motzkinE_diag := @_root_.motzkinE_diag_path
+
+
 
 /--
 [motzkinM_vanish_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
 -/
 @[path]
-private lemma motzkinM_vanish_aux {K : Type*} [CommRing K]
+private lemma motzkinM_vanish_aux_path {K : Type*} [CommRing K]
   {alpha beta : ℕ → K} {M : ℕ → ℕ → K}
   (hzero_succ : ∀ j : ℕ, M 0 (j + 1) = 0)
   (hstep : ∀ n j : ℕ, M (n + 1) (j + 1) =
@@ -94,15 +103,19 @@ private lemma motzkinM_vanish_aux {K : Type*} [CommRing K]
       have h3 : M n (j + 2) = 0 := ih _ (by omega)
       simp [h1, h2, h3]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[motzkinM_vanish_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
+-/
+public abbrev MetaMathlibExt.motzkinM_vanish_aux := @_root_.motzkinM_vanish_aux_path
+
+
 
 /--
 [motzkinM_diag_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
 -/
 @[path]
-private lemma motzkinM_diag_aux {K : Type*} [CommRing K]
+private lemma motzkinM_diag_aux_path {K : Type*} [CommRing K]
   {alpha beta : ℕ → K} {M : ℕ → ℕ → K} {mu0 : K}
   (hzero : M 0 0 = mu0)
   (hstep : ∀ n j : ℕ, M (n + 1) (j + 1) =
@@ -120,15 +133,19 @@ private lemma motzkinM_diag_aux {K : Type*} [CommRing K]
     simp at h
     rw [h, ih]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[motzkinM_diag_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
+-/
+public abbrev MetaMathlibExt.motzkinM_diag_aux := @_root_.motzkinM_diag_aux_path
+
+
 
 /--
 [motzkinM_expand_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
 -/
 @[path]
-private lemma motzkinM_expand_aux {K : Type*} [CommRing K]
+private lemma motzkinM_expand_aux_path {K : Type*} [CommRing K]
   {alpha beta : ℕ → K} {M : ℕ → ℕ → K}
   (hbase : ∀ n : ℕ, M (n + 1) 0 = alpha 0 * M n 0 + beta 1 * M n 1)
   (hstep : ∀ n j : ℕ, M (n + 1) (j + 1) =
@@ -162,7 +179,7 @@ private lemma motzkinM_expand_aux {K : Type*} [CommRing K]
       intro k _
       exact hexpand k
     rw [hLHS]
-    have hvan := motzkinE_vanish_aux alpha beta
+    have hvan := main alpha beta
     have hSb : ∑ k ∈ Finset.range (j + 1 + 1), M i k * (alpha k * motzkinE alpha beta j k) =
       ∑ t ∈ Finset.range (j + 1), M i t * (alpha t * motzkinE alpha beta j t) := by
       rw [Finset.sum_range_succ]
@@ -236,15 +253,19 @@ private lemma motzkinM_expand_aux {K : Type*} [CommRing K]
       rw [hbeta] at this
       rw [this, ← hst]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[motzkinM_expand_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
+-/
+public abbrev MetaMathlibExt.motzkinM_expand_aux := @_root_.motzkinM_expand_aux_path
+
+
 
 /--
 [prod_diag_eq_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
 -/
 @[path]
-private lemma prod_diag_eq_aux {K : Type*} [CommRing K] (beta : ℕ → K) :
+private lemma prod_diag_eq_aux_path {K : Type*} [CommRing K] (beta : ℕ → K) :
   ∀ (n : ℕ), (∏ j ∈ Finset.range (n + 1), ∏ t ∈ Finset.range j, beta (t + 1)) =
     ∏ j ∈ Finset.range n, beta (j + 1) ^ (n - j) := by
   intro n
@@ -278,15 +299,19 @@ private lemma prod_diag_eq_aux {K : Type*} [CommRing K] (beta : ℕ → K) :
       ring
     rw [hRHS]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_diag_eq_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
+-/
+public abbrev MetaMathlibExt.prod_diag_eq_aux := @_root_.prod_diag_eq_aux_path
+
+
 
 /--
 [hankelTransform_eq_prod_of_weightedMotzkin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/HeilermannWeightedMotzkinDeterminant.lean)
 -/
 @[path]
-lemma hankelTransform_eq_prod_of_weightedMotzkin
+private lemma hankelTransform_eq_prod_of_weightedMotzkin_path
   [CommRing K]
   {alpha beta : ℕ → K}
   {M : ℕ → ℕ → K}
@@ -302,12 +327,12 @@ lemma hankelTransform_eq_prod_of_weightedMotzkin
     mu0 ^ (n + 1) * ∏ j ∈ Finset.range n, beta (j + 1) ^ (n - j) := by
 -- proof
   have hMvan : ∀ (a k : ℕ), a < k → M a k = 0 :=
-    motzkinM_vanish_aux hzero_succ hstep
+    motzkinM_vanish_aux_path hzero_succ hstep
   have hMdiag : ∀ (a : ℕ), M a a = mu0 :=
-    motzkinM_diag_aux hzero hstep hMvan
-  have hEvan := motzkinE_vanish_aux alpha beta
-  have hEdiag := motzkinE_diag alpha beta
-  have hexpand := motzkinM_expand_aux hbase hstep
+    motzkinM_diag_aux_path hzero hstep hMvan
+  have hEvan := main alpha beta
+  have hEdiag := motzkinE_diag_path alpha beta
+  have hexpand := motzkinM_expand_aux_path hbase hstep
   set L : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
     Matrix.of fun i j => M i.val j.val with hLdef
   set C : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
@@ -375,12 +400,10 @@ lemma hankelTransform_eq_prod_of_weightedMotzkin
         exact hdiag i
       rwa [hcongr]
     rw [hprod]
-    exact prod_diag_eq_aux beta n
+    exact prod_diag_eq_aux_path beta n
   have hHdet : hankelTransform (fun m => M m 0) n = H.det := rfl
   rw [hHdet, hdetH, hdetL, hdetC]
-end
-
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

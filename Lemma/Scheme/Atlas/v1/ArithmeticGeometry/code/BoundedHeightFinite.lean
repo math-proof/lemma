@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.ArithmeticGeometry.code.BoundedHeightFinite
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.ArithmeticGeometry.code.BoundedHeightFinite
 open TateTheorem CanonicalHeight Filter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [bounded_canonical_height_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/BoundedHeightFinite.lean)
 -/
 @[path]
-lemma bounded_canonical_height_finite
+private lemma main
   [Field K]
   [NumberField K]
   {W : WeierstrassCurve K}
@@ -51,3 +54,4 @@ lemma bounded_canonical_height_finite
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

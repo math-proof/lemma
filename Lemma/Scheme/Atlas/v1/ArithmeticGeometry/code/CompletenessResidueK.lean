@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.CompletenessResidueK
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.CompletenessResidueK
 open AlgebraicGeometry.CompletenessValuationCriterion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [corollary_16_31](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessResidueK.lean)
 -/
 @[path]
-lemma corollary_16_31
+private lemma main
   {k : Type u}
   [Field k]
   [IsAlgClosed k]
@@ -29,3 +32,4 @@ lemma corollary_16_31
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

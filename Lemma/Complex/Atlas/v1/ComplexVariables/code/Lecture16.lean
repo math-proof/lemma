@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ComplexVariables.code.Lecture16
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ComplexVariables.code.Lecture16
 open Complex InnerProductSpace Laplacian Metric Real Set Topology Filter MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [isHarmonic_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma isHarmonic_contDiffOn
+private lemma main
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
 -- given
@@ -22,7 +25,7 @@ lemma isHarmonic_contDiffOn
 [isHarmonic_harmonicAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma isHarmonic_harmonicAt
+private lemma isHarmonic_harmonicAt_path
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
   {z : ℂ}
@@ -38,7 +41,7 @@ lemma isHarmonic_harmonicAt
 [isHarmonic_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma isHarmonic_mono
+private lemma isHarmonic_mono_path
   {u : ℂ → ℝ}
   {Ω₁ Ω₂ : Set ℂ}
 -- given
@@ -54,7 +57,7 @@ noncomputable section PoissonIntegralSetup
 [poissonIntegral_eq_re_herglotzIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma poissonIntegral_eq_re_herglotzIntegral
+private lemma poissonIntegral_eq_re_herglotzIntegral_path
   {U : ℂ → ℝ}
   {a : ℂ}
 -- given
@@ -102,7 +105,7 @@ set_option maxHeartbeats 1600000 in
 [herglotzIntegral_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma herglotzIntegral_differentiableOn
+private lemma herglotzIntegral_differentiableOn_path
   {U : ℂ → ℝ}
 -- given
   (hU : CircleIntegrable U 0 1) :
@@ -204,7 +207,7 @@ lemma herglotzIntegral_differentiableOn
 [harmonicOnNhd_re_of_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma harmonicOnNhd_re_of_differentiableOn
+private lemma harmonicOnNhd_re_of_differentiableOn_path
   {f : ℂ → ℂ}
   {s : Set ℂ}
 -- given
@@ -220,7 +223,7 @@ lemma harmonicOnNhd_re_of_differentiableOn
 [continuous_poissonKernel_circleMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma continuous_poissonKernel_circleMap
+private lemma continuous_poissonKernel_circleMap_path
   {a : ℂ}
 -- given
   (ha : a ∈ ball (0 : ℂ) 1) :
@@ -244,7 +247,7 @@ lemma continuous_poissonKernel_circleMap
 [mobiusTransform_circleMap_invMobiusAngle_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma mobiusTransform_circleMap_invMobiusAngle_zero
+private lemma mobiusTransform_circleMap_invMobiusAngle_zero_path
   {a : ℂ}
 -- given
   (ha : a ∈ ball (0 : ℂ) 1) :
@@ -303,7 +306,7 @@ lemma mobiusTransform_circleMap_invMobiusAngle_zero
 [eq_zero_of_hasDerivAt_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma eq_zero_of_hasDerivAt_mul
+private lemma eq_zero_of_hasDerivAt_mul_path
   {y : ℝ → ℂ}
   {c : ℝ → ℂ}
   {θ : ℝ}
@@ -352,7 +355,7 @@ lemma eq_zero_of_hasDerivAt_mul
 [deriv_inv_mobius_eq_poisson_mul'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma deriv_inv_mobius_eq_poisson_mul'
+private lemma deriv_inv_mobius_eq_poisson_mul'_path
   {a z : ℂ}
 -- given
   (hz : ‖z‖ = 1)
@@ -390,7 +393,7 @@ lemma deriv_inv_mobius_eq_poisson_mul'
 [one_sub_conj_mul_circleMap_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma one_sub_conj_mul_circleMap_ne_zero
+private lemma one_sub_conj_mul_circleMap_ne_zero_path
   {a : ℂ}
   {θ : ℝ}
 -- given
@@ -414,7 +417,7 @@ lemma one_sub_conj_mul_circleMap_ne_zero
 [invMobiusAngle_mobiusTransform_axiom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma invMobiusAngle_mobiusTransform_axiom
+private lemma invMobiusAngle_mobiusTransform_axiom_path
   {a : ℂ}
   {θ : ℝ}
 -- given
@@ -431,7 +434,7 @@ lemma invMobiusAngle_mobiusTransform_axiom
     have := circleMap_mem_sphere 0 one_pos.le t
     rw [Metric.mem_sphere, dist_zero_right] at this; exact this
   have hd : ∀ t, (1 : ℂ) - c * circleMap 0 1 t ≠ 0 :=
-    fun t => one_sub_conj_mul_circleMap_ne_zero (a := a) ha (θ := t)
+    fun t => one_sub_conj_mul_circleMap_ne_zero_path (a := a) ha (θ := t)
   have hca : (1 : ℂ) - c * a ≠ 0 := by
     intro h
     have h1 : c * a = 1 := by rwa [sub_eq_zero, eq_comm] at h
@@ -445,7 +448,7 @@ lemma invMobiusAngle_mobiusTransform_axiom
     have heq : a = circleMap 0 1 t := by rwa [sub_eq_zero, eq_comm] at h
     rw [heq, hz_norm] at ha'; linarith
   have hφ_deriv : ∀ t, HasDerivAt φ (↑(P t) * (φ t * Complex.I)) t := fun t => by
-    have hcont := continuous_poissonKernel_circleMap (a := a) ha
+    have hcont := continuous_poissonKernel_circleMap_path (a := a) ha
     have h_int : HasDerivAt (fun θ₀ => ∫ s in (0 : ℝ)..θ₀,
       poissonKernel 0 a (circleMap 0 1 s))
       (poissonKernel 0 a (circleMap 0 1 t)) t := by
@@ -479,18 +482,18 @@ lemma invMobiusAngle_mobiusTransform_axiom
       field_simp
       ring
     have hchain := hT.comp t hcm
-    have halg := deriv_inv_mobius_eq_poisson_mul' (a := a) (z := z) hzt hzden hzat
+    have halg := deriv_inv_mobius_eq_poisson_mul'_path (a := a) (z := z) hzt hzden hzat
     refine hchain.congr_deriv ?_
     simpa [c, P, w, mul_comm, mul_left_comm, mul_assoc] using halg
   have hP_cont : Continuous (fun t => ↑(P t) * Complex.I) := by
-    exact (continuous_ofReal.comp (continuous_poissonKernel_circleMap (a := a) ha)).mul continuous_const
+    exact (continuous_ofReal.comp (continuous_poissonKernel_circleMap_path (a := a) ha)).mul continuous_const
   have hh_deriv : ∀ t, HasDerivAt (fun t => φ t - w t)
     ((↑(P t) * Complex.I) * (φ t - w t)) t := fun t => by
     have := (hφ_deriv t).sub (hw_deriv t)
     convert this using 1; ring
   have h0 : φ 0 - w 0 = 0 := by
     rw [sub_eq_zero]
-    have hS := mobiusTransform_circleMap_invMobiusAngle_zero (a := a) ha
+    have hS := mobiusTransform_circleMap_invMobiusAngle_zero_path (a := a) ha
     rw [mobiusTransform] at hS
     have hden0 : c * φ 0 + 1 ≠ 0 := by
       intro h
@@ -511,7 +514,7 @@ lemma invMobiusAngle_mobiusTransform_axiom
       linarith
     rwa [eq_div_iff h1c]
   have huniq : ∀ t, φ t - w t = 0 :=
-    fun t => eq_zero_of_hasDerivAt_mul (θ := t) hP_cont hh_deriv h0
+    fun t => eq_zero_of_hasDerivAt_mul_path (θ := t) hP_cont hh_deriv h0
   have hφw : φ θ = w θ := sub_eq_zero.mp (huniq θ)
   rw [show circleMap 0 1 (invMobiusAngle a ha θ) = φ θ from rfl, hφw]
   show mobiusTransform a ((circleMap 0 1 θ - a) / (1 - c * circleMap 0 1 θ)) = circleMap 0 1 θ
@@ -540,7 +543,7 @@ lemma invMobiusAngle_mobiusTransform_axiom
 [invMobiusAngle_mobiusTransform](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma invMobiusAngle_mobiusTransform
+private lemma invMobiusAngle_mobiusTransform_path
   {a : ℂ}
   {θ : ℝ}
 -- given
@@ -548,13 +551,13 @@ lemma invMobiusAngle_mobiusTransform
 -- imply
   mobiusTransform a (circleMap 0 1 (invMobiusAngle a ha θ)) = circleMap 0 1 θ :=
 -- proof
-  invMobiusAngle_mobiusTransform_axiom (a := a) (θ := θ) ha
+  invMobiusAngle_mobiusTransform_axiom_path (a := a) (θ := θ) ha
 
 /--
 [hasDerivAt_invMobiusAngle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma hasDerivAt_invMobiusAngle
+private lemma hasDerivAt_invMobiusAngle_path
   {a : ℂ}
   {θ : ℝ}
 -- given
@@ -562,7 +565,7 @@ lemma hasDerivAt_invMobiusAngle
 -- imply
   HasDerivAt (invMobiusAngle a ha) (poissonKernel 0 a (circleMap 0 1 θ)) θ := by
 -- proof
-  have hcont := continuous_poissonKernel_circleMap (a := a) ha
+  have hcont := continuous_poissonKernel_circleMap_path (a := a) ha
   have h1 : HasDerivAt (fun θ₀ => ∫ t in (0 : ℝ)..θ₀,
     poissonKernel 0 a (circleMap 0 1 t))
     (poissonKernel 0 a (circleMap 0 1 θ)) θ := by
@@ -580,7 +583,7 @@ lemma hasDerivAt_invMobiusAngle
 [invMobiusAngle_add_two_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma invMobiusAngle_add_two_pi
+private lemma invMobiusAngle_add_two_pi_path
   {a : ℂ}
   {θ : ℝ}
 -- given
@@ -589,7 +592,7 @@ lemma invMobiusAngle_add_two_pi
   invMobiusAngle a ha (θ + 2 * π) = invMobiusAngle a ha θ + 2 * π := by
 -- proof
   simp only [invMobiusAngle]
-  have hcont := continuous_poissonKernel_circleMap (a := a) ha
+  have hcont := continuous_poissonKernel_circleMap_path (a := a) ha
   suffices h : ∫ t in (0 : ℝ)..(θ + 2 * π), poissonKernel 0 a (circleMap 0 1 t) =
     (∫ t in (0 : ℝ)..θ, poissonKernel 0 a (circleMap 0 1 t)) + 2 * π by linarith
   have hint : ∀ (x y : ℝ), IntervalIntegrable
@@ -622,7 +625,7 @@ lemma invMobiusAngle_add_two_pi
 [norm_circleMap_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma norm_circleMap_zero_one
+private lemma norm_circleMap_zero_one_path
   {θ : ℝ} :
 -- imply
   ‖circleMap 0 1 θ‖ = 1 := by
@@ -634,7 +637,7 @@ lemma norm_circleMap_zero_one
 [poissonKernel_nonneg_circleMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma poissonKernel_nonneg_circleMap
+private lemma poissonKernel_nonneg_circleMap_path
   {a : ℂ}
   {θ : ℝ}
 -- given
@@ -644,7 +647,7 @@ lemma poissonKernel_nonneg_circleMap
 -- proof
   simp only [poissonKernel_def, sub_zero]
   apply div_nonneg
-  · rw [norm_circleMap_zero_one, one_pow, sub_nonneg, sq_le_one_iff_abs_le_one, abs_norm]
+  · rw [norm_circleMap_zero_one_path, one_pow, sub_nonneg, sq_le_one_iff_abs_le_one, abs_norm]
     rw [mem_ball, dist_zero_right] at ha; exact ha.le
   · positivity
 
@@ -652,7 +655,7 @@ lemma poissonKernel_nonneg_circleMap
 [poissonIntegral_eq_circleAverage_mobiusTransform](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma poissonIntegral_eq_circleAverage_mobiusTransform
+private lemma poissonIntegral_eq_circleAverage_mobiusTransform_path
   {U : ℂ → ℝ}
   {a : ℂ}
 -- given
@@ -671,18 +674,18 @@ lemma poissonIntegral_eq_circleAverage_mobiusTransform
     simp only [smul_eq_mul, Function.comp_apply]
     show poissonKernel 0 a (circleMap 0 1 θ) * U (circleMap 0 1 θ) =
       poissonKernel 0 a (circleMap 0 1 θ) * U (mobiusTransform a (circleMap 0 1 (ψ θ)))
-    rw [invMobiusAngle_mobiusTransform]
+    rw [invMobiusAngle_mobiusTransform_path]
   simp_rw [h_eq]
   have hcov : ∫ θ in (0 : ℝ)..2 * π, φ' θ • (g ∘ ψ) θ =
     ∫ u in ψ 0..ψ (2 * π), g u := by
     apply intervalIntegral.integral_deriv_smul_comp_of_deriv_nonneg
     · exact (continuous_iff_continuousAt.mpr
-      (fun x => (hasDerivAt_invMobiusAngle (a := a) ha (θ := x)).continuousAt)).continuousOn
-    · intro x _; exact hasDerivAt_invMobiusAngle (a := a) ha (θ := x)
-    · intro x _; exact poissonKernel_nonneg_circleMap (a := a) ha (θ := x)
+      (fun x => (hasDerivAt_invMobiusAngle_path (a := a) ha (θ := x)).continuousAt)).continuousOn
+    · intro x _; exact hasDerivAt_invMobiusAngle_path (a := a) ha (θ := x)
+    · intro x _; exact poissonKernel_nonneg_circleMap_path (a := a) ha (θ := x)
   rw [hcov]
   have hψ_shift : ψ (2 * π) = ψ 0 + 2 * π := by
-    have := invMobiusAngle_add_two_pi (a := a) (θ := 0) ha; simp only [zero_add] at this; exact this
+    have := invMobiusAngle_add_two_pi_path (a := a) (θ := 0) ha; simp only [zero_add] at this; exact this
   rw [hψ_shift]
   have hg_periodic : Function.Periodic g (2 * π) := by
     intro t
@@ -696,7 +699,7 @@ lemma poissonIntegral_eq_circleAverage_mobiusTransform
 [mobiusTransform_tendsto_on_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma mobiusTransform_tendsto_on_circle
+private lemma mobiusTransform_tendsto_on_circle_path
   {z₀ : ℂ}
 -- given
   (hz₀ : z₀ ∈ sphere (0 : ℂ) 1) :
@@ -745,7 +748,7 @@ lemma mobiusTransform_tendsto_on_circle
 [circleAverage_mobiusTransform_aestronglyMeasurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma circleAverage_mobiusTransform_aestronglyMeasurable
+private lemma circleAverage_mobiusTransform_aestronglyMeasurable_path
   {U : ℂ → ℝ}
   {z₀ : ℂ}
 -- given
@@ -762,10 +765,10 @@ lemma circleAverage_mobiusTransform_aestronglyMeasurable
     intro t; show U (mobiusTransform a (circleMap 0 1 (t + 2 * π))) =
       U (mobiusTransform a (circleMap 0 1 t)); rw [periodic_circleMap 0 1 t]
   have hgψ : ∀ θ, (g ∘ ψ) θ = U (circleMap 0 1 θ) := by
-    intro θ; simp only [Function.comp_apply, g]; rw [invMobiusAngle_mobiusTransform]
+    intro θ; simp only [Function.comp_apply, g]; rw [invMobiusAngle_mobiusTransform_path]
   have hψ_cont : ContinuousOn ψ (Set.uIcc 0 (2 * π)) :=
     (continuous_iff_continuousAt.mpr
-      (fun x => (hasDerivAt_invMobiusAngle (a := a) ha (θ := x)).continuousAt)).continuousOn
+      (fun x => (hasDerivAt_invMobiusAngle_path (a := a) ha (θ := x)).continuousAt)).continuousOn
   have hprod : IntervalIntegrable
     (fun θ => poissonKernel 0 a (circleMap 0 1 θ) • (g ∘ ψ) θ) volume 0 (2 * π) := by
     simp_rw [smul_eq_mul, hgψ]
@@ -780,17 +783,17 @@ lemma circleAverage_mobiusTransform_aestronglyMeasurable
         apply pow_ne_zero 2; rw [norm_ne_zero_iff]
         intro heq
         have ha' := sub_eq_zero.mp heq
-        have hn := norm_circleMap_zero_one (θ := θ)
+        have hn := norm_circleMap_zero_one_path (θ := θ)
         rw [ha'] at hn
         rw [mem_ball, dist_zero_right] at ha; linarith
     exact IntervalIntegrable.continuousOn_mul ((circleIntegrable_def U 0 1).mp hU) hP_cont
   have hg_ii_shifted : IntervalIntegrable g volume (ψ 0) (ψ (2 * π)) := by
     rw [← intervalIntegral.integrable_deriv_smul_comp_iff_of_deriv_nonneg hψ_cont
-      (fun x _ => hasDerivAt_invMobiusAngle (a := a) ha (θ := x))
-      (fun x _ => poissonKernel_nonneg_circleMap (a := a) ha (θ := x))]
+      (fun x _ => hasDerivAt_invMobiusAngle_path (a := a) ha (θ := x))
+      (fun x _ => poissonKernel_nonneg_circleMap_path (a := a) ha (θ := x))]
     exact hprod
   have hψ_shift : ψ (2 * π) = ψ 0 + 2 * π := by
-    have := invMobiusAngle_add_two_pi (a := a) (θ := 0) ha; simp only [zero_add] at this; exact this
+    have := invMobiusAngle_add_two_pi_path (a := a) (θ := 0) ha; simp only [zero_add] at this; exact this
   rw [hψ_shift] at hg_ii_shifted
   have hg_ii : IntervalIntegrable g volume 0 (2 * π) := by
     have := (@Function.Periodic.intervalIntegrable_iff _ _ g (2 * π) (ψ 0) 0
@@ -802,7 +805,7 @@ lemma circleAverage_mobiusTransform_aestronglyMeasurable
 [circleAverage_mobiusTransform_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma circleAverage_mobiusTransform_bound
+private lemma circleAverage_mobiusTransform_bound_path
   {U : ℂ → ℝ}
   {z₀ : ℂ}
 -- given
@@ -820,7 +823,7 @@ lemma circleAverage_mobiusTransform_bound
 [circleAverage_mobiusTransform_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma circleAverage_mobiusTransform_tendsto
+private lemma circleAverage_mobiusTransform_tendsto_path
   {U : ℂ → ℝ}
   {z₀ : ℂ}
 -- given
@@ -832,10 +835,10 @@ lemma circleAverage_mobiusTransform_tendsto
   Filter.Tendsto (fun a => Real.circleAverage (U ∘ mobiusTransform a) 0 1) (nhdsWithin z₀ (ball 0 1)) (nhds (U z₀)) := by
 -- proof
   simp only [Real.circleAverage_def, Function.comp_def]
-  have h_ptwise := mobiusTransform_tendsto_on_circle (z₀ := z₀) hz₀
+  have h_ptwise := mobiusTransform_tendsto_on_circle_path (z₀ := z₀) hz₀
   obtain ⟨bound, h_bound_int, h_bound⟩ :=
-    circleAverage_mobiusTransform_bound (U := U) hU hUbd (z₀ := z₀) hz₀
-  have h_meas := circleAverage_mobiusTransform_aestronglyMeasurable (U := U) hU (z₀ := z₀) hz₀
+    circleAverage_mobiusTransform_bound_path (U := U) hU hUbd (z₀ := z₀) hz₀
+  have h_meas := circleAverage_mobiusTransform_aestronglyMeasurable_path (U := U) hU (z₀ := z₀) hz₀
   have h_lim : ∀ᵐ θ ∂MeasureTheory.volume, θ ∈ Set.uIoc (0 : ℝ) (2 * π) →
     Filter.Tendsto (fun a => U (mobiusTransform a (circleMap 0 1 θ)))
       (nhdsWithin z₀ (ball 0 1)) (nhds (U z₀)) := by
@@ -857,7 +860,7 @@ lemma circleAverage_mobiusTransform_tendsto
 [poissonIntegral_tendsto_boundary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma poissonIntegral_tendsto_boundary
+private lemma poissonIntegral_tendsto_boundary_path
   {U : ℂ → ℝ}
   {z₀ : ℂ}
 -- given
@@ -868,16 +871,16 @@ lemma poissonIntegral_tendsto_boundary
 -- imply
   Filter.Tendsto (poissonIntegral U) (nhdsWithin z₀ (ball 0 1)) (nhds (U z₀)) := by
 -- proof
-  apply (circleAverage_mobiusTransform_tendsto (U := U) hU hUbd (z₀ := z₀) hz₀ hcont).congr'
+  apply (circleAverage_mobiusTransform_tendsto_path (U := U) hU hUbd (z₀ := z₀) hz₀ hcont).congr'
   filter_upwards [self_mem_nhdsWithin] with a ha
-  exact (poissonIntegral_eq_circleAverage_mobiusTransform (U := U) hU (a := a) ha).symm
+  exact (poissonIntegral_eq_circleAverage_mobiusTransform_path (U := U) hU (a := a) ha).symm
 end PoissonIntegralSetup
 
 /--
 [harmonicOnNhd_congr_eqOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma harmonicOnNhd_congr_eqOn
+private lemma harmonicOnNhd_congr_eqOn_path
   {f g : ℂ → ℝ}
   {s : Set ℂ}
 -- given
@@ -898,23 +901,23 @@ lemma harmonicOnNhd_congr_eqOn
 [schwarz_poisson_harmonic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma schwarz_poisson_harmonic
+private lemma schwarz_poisson_harmonic_path
   {U : ℂ → ℝ}
 -- given
   (hU : CircleIntegrable U 0 1) :
 -- imply
   IsHarmonic (poissonIntegral U) (ball 0 1) := by
 -- proof
-  have hDiff := herglotzIntegral_differentiableOn (U := U) hU
-  have hHarm := harmonicOnNhd_re_of_differentiableOn isOpen_ball hDiff
-  exact harmonicOnNhd_congr_eqOn isOpen_ball hHarm
-    (fun a ha ↦ (poissonIntegral_eq_re_herglotzIntegral (U := U) hU (a := a) ha).symm)
+  have hDiff := herglotzIntegral_differentiableOn_path (U := U) hU
+  have hHarm := harmonicOnNhd_re_of_differentiableOn_path isOpen_ball hDiff
+  exact harmonicOnNhd_congr_eqOn_path isOpen_ball hHarm
+    (fun a ha ↦ (poissonIntegral_eq_re_herglotzIntegral_path (U := U) hU (a := a) ha).symm)
 
 /--
 [schwarz_poisson_boundary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma schwarz_poisson_boundary
+private lemma schwarz_poisson_boundary_path
   {U : ℂ → ℝ}
   {z₀ : ℂ}
 -- given
@@ -925,13 +928,13 @@ lemma schwarz_poisson_boundary
 -- imply
   Filter.Tendsto (poissonIntegral U) (nhdsWithin z₀ (ball 0 1)) (nhds (U z₀)) :=
 -- proof
-  poissonIntegral_tendsto_boundary (U := U) hU hUbd (z₀ := z₀) hz₀ hcont
+  poissonIntegral_tendsto_boundary_path (U := U) hU hUbd (z₀ := z₀) hz₀ hcont
 
 /--
 [schwarz_poisson](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma schwarz_poisson
+private lemma schwarz_poisson_path
   {U : ℂ → ℝ}
 -- given
   (hU : CircleIntegrable U 0 1)
@@ -939,14 +942,14 @@ lemma schwarz_poisson
 -- imply
   IsHarmonic (poissonIntegral U) (ball 0 1) ∧ ∀ z₀ ∈ sphere (0 : ℂ) 1, ContinuousAt U z₀ → Filter.Tendsto (poissonIntegral U) (nhdsWithin z₀ (ball 0 1)) (nhds (U z₀)) :=
 -- proof
-  ⟨schwarz_poisson_harmonic (U := U) hU,
-    fun z₀ hz₀ hcont ↦ schwarz_poisson_boundary (U := U) hU hUbd (z₀ := z₀) hz₀ hcont⟩
+  ⟨schwarz_poisson_harmonic_path (U := U) hU,
+    fun z₀ hz₀ hcont ↦ schwarz_poisson_boundary_path (U := U) hU hUbd (z₀ := z₀) hz₀ hcont⟩
 
 /--
 [isHarmonic_mean_value_property](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma isHarmonic_mean_value_property
+private lemma isHarmonic_mean_value_property_path
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
   {z₀ : ℂ}
@@ -968,7 +971,7 @@ set_option maxHeartbeats 1600000 in
 [circleAverage_hasDerivAt_first](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma circleAverage_hasDerivAt_first
+private lemma circleAverage_hasDerivAt_first_path
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
   {z₀ : ℂ}
@@ -1070,7 +1073,7 @@ lemma circleAverage_hasDerivAt_first
 [circleAverage_hasDerivAt_second](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma circleAverage_hasDerivAt_second
+private lemma circleAverage_hasDerivAt_second_path
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
   {z₀ : ℂ}
@@ -1216,7 +1219,7 @@ lemma circleAverage_hasDerivAt_second
 [bilinear_trace_rotation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma bilinear_trace_rotation
+private lemma bilinear_trace_rotation_path
   {B : ℂ →L[ℝ] ℂ →L[ℝ] ℝ}
   {z : ℂ} :
 -- imply
@@ -1238,7 +1241,7 @@ lemma bilinear_trace_rotation
 [harmonic_fderiv_trace_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma harmonic_fderiv_trace_zero
+private lemma harmonic_fderiv_trace_zero_path
   {u : ℂ → ℝ}
   {z : ℂ}
 -- given
@@ -1265,7 +1268,7 @@ lemma harmonic_fderiv_trace_zero
 [harmonic_second_deriv_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma harmonic_second_deriv_neg
+private lemma harmonic_second_deriv_neg_path
   {u : ℂ → ℝ}
   {z e : ℂ}
 -- given
@@ -1274,15 +1277,15 @@ lemma harmonic_second_deriv_neg
 -- imply
   (fderiv ℝ (fderiv ℝ u) z) e e = -(fderiv ℝ (fderiv ℝ u) z) (I * e) (I * e) := by
 -- proof
-  have := bilinear_trace_rotation (B := fderiv ℝ (fderiv ℝ u) z) (z := e)
+  have := bilinear_trace_rotation_path (B := fderiv ℝ (fderiv ℝ u) z) (z := e)
   rw [he, one_mul] at this
-  linarith [this, harmonic_fderiv_trace_zero h]
+  linarith [this, harmonic_fderiv_trace_zero_path h]
 
 /--
 [cexp_re_sq_add_im_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma cexp_re_sq_add_im_sq
+private lemma cexp_re_sq_add_im_sq_path
   {θ : ℝ} :
 -- imply
   (cexp (↑θ * I)).re ^ 2 + (cexp (↑θ * I)).im ^ 2 = 1 := by
@@ -1296,7 +1299,7 @@ lemma cexp_re_sq_add_im_sq
 [periodicity_of_circle_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma periodicity_of_circle_derivative
+private lemma periodicity_of_circle_derivative_path
   {u : ℂ → ℝ}
   {z₀ : ℂ}
   {r₀ : ℝ}
@@ -1366,7 +1369,7 @@ lemma periodicity_of_circle_derivative
 [fderiv_eval_eq_fderiv2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma fderiv_eval_eq_fderiv2
+private lemma fderiv_eval_eq_fderiv2_path
   {u : ℂ → ℝ}
   {z₀ v w : ℂ}
 -- given
@@ -1384,7 +1387,7 @@ lemma fderiv_eval_eq_fderiv2
 [euler_ode_from_laplacian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma euler_ode_from_laplacian
+private lemma euler_ode_from_laplacian_path
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
   {z₀ : ℂ}
@@ -1409,30 +1412,30 @@ lemma euler_ode_from_laplacian
       apply hannulus
       · rw [circleMap_sub_center]; simp [abs_of_pos hr₀_pos]; linarith
       · rw [circleMap_sub_center]; simp [abs_of_pos hr₀_pos]; linarith
-    exact (isHarmonic_harmonicAt hu h_in_Ω).1
+    exact (isHarmonic_harmonicAt_path hu h_in_Ω).1
   have hdiff2 : ∀ θ : ℝ, DifferentiableAt ℝ (fderiv ℝ u) (circleMap z₀ r₀ θ) := by
     intro θ; exact (hC2 θ).fderiv_right le_rfl |>.differentiableAt one_ne_zero
   have hharm : ∀ θ : ℝ, HarmonicAt u (circleMap z₀ r₀ θ) := by
     intro θ
-    apply isHarmonic_harmonicAt hu
+    apply isHarmonic_harmonicAt_path hu
     apply hannulus
     · rw [circleMap_sub_center]; simp [abs_of_pos hr₀_pos]; linarith
     · rw [circleMap_sub_center]; simp [abs_of_pos hr₀_pos]; linarith
   have hV''_eq : ∀ θ : ℝ,
     (fderiv ℝ (fun z => (fderiv ℝ u z) (exp (↑θ * I))) (circleMap z₀ r₀ θ)) (exp (↑θ * I)) =
     (fderiv ℝ (fderiv ℝ u) (circleMap z₀ r₀ θ)) (exp (↑θ * I)) (exp (↑θ * I)) :=
-    fun θ => fderiv_eval_eq_fderiv2 (hdiff2 θ)
+    fun θ => fderiv_eval_eq_fderiv2_path (hdiff2 θ)
   have hharm_neg : ∀ θ : ℝ,
     (fderiv ℝ (fderiv ℝ u) (circleMap z₀ r₀ θ)) (exp (↑θ * I)) (exp (↑θ * I)) =
     -((fderiv ℝ (fderiv ℝ u) (circleMap z₀ r₀ θ)) (I * exp (↑θ * I)) (I * exp (↑θ * I))) := by
     intro θ
-    exact harmonic_second_deriv_neg (hharm θ) (cexp_re_sq_add_im_sq (θ := θ))
+    exact harmonic_second_deriv_neg_path (hharm θ) (cexp_re_sq_add_im_sq_path (θ := θ))
   have hV''_neg : ∀ θ : ℝ,
     (fderiv ℝ (fun z => (fderiv ℝ u z) (exp (↑θ * I))) (circleMap z₀ r₀ θ)) (exp (↑θ * I)) =
     -((fderiv ℝ (fderiv ℝ u) (circleMap z₀ r₀ θ)) (I * exp (↑θ * I)) (I * exp (↑θ * I))) :=
     fun θ => (hV''_eq θ).trans (hharm_neg θ)
   simp only [hV''_neg]
-  have hperiod := periodicity_of_circle_derivative hC2
+  have hperiod := periodicity_of_circle_derivative_path hC2
   have hint_neg : (∫ θ in (0:ℝ)..2 * π,
     -((fderiv ℝ (fderiv ℝ u) (circleMap z₀ r₀ θ)) (I * cexp (↑θ * I)))
       (I * cexp (↑θ * I))) =
@@ -1450,7 +1453,7 @@ lemma euler_ode_from_laplacian
 [harmonic_circleAverage_euler_ode](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma harmonic_circleAverage_euler_ode
+private lemma harmonic_circleAverage_euler_ode_path
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
   {z₀ : ℂ}
@@ -1471,17 +1474,17 @@ lemma harmonic_circleAverage_euler_ode
         (exp (↑θ * I)),
     ?_, ?_, ?_⟩
   · intro r hr hr2
-    exact circleAverage_hasDerivAt_first hu hΩ hr₁ hr₁₂ hr hr2 hannulus
+    exact circleAverage_hasDerivAt_first_path hu hΩ hr₁ hr₁₂ hr hr2 hannulus
   · intro r hr hr2
-    exact circleAverage_hasDerivAt_second hu hΩ hr₁ hr₁₂ hr hr2 hannulus
+    exact circleAverage_hasDerivAt_second_path hu hΩ hr₁ hr₁₂ hr hr2 hannulus
   · intro r hr hr2
-    exact euler_ode_from_laplacian hu hΩ hr₁ hr₁₂ hr hr2 hannulus
+    exact euler_ode_from_laplacian_path hu hΩ hr₁ hr₁₂ hr hr2 hannulus
 
 /--
 [euler_ode_solution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma euler_ode_solution
+private lemma euler_ode_solution_path
   {V : ℝ → ℝ}
   {V' V'' : ℝ → ℝ}
   {r₁ r₂ : ℝ}
@@ -1527,7 +1530,7 @@ lemma euler_ode_solution
 [harmonic_circleAverage_ode](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma harmonic_circleAverage_ode
+private lemma harmonic_circleAverage_ode_path
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
   {z₀ : ℂ}
@@ -1541,15 +1544,15 @@ lemma harmonic_circleAverage_ode
 -- imply
   ∃ α : ℝ, ∀ r, r₁ ≤ r → r ≤ r₂ → HasDerivAt (fun s => circleAverage u z₀ s) (α / r) r := by
 -- proof
-  obtain ⟨V', V'', hV, hV', hode⟩ := harmonic_circleAverage_euler_ode hu hΩ hr₁ hr₁₂ hannulus
-  exact euler_ode_solution (V := fun s => circleAverage u z₀ s) (V' := V') (V'' := V'')
+  obtain ⟨V', V'', hV, hV', hode⟩ := harmonic_circleAverage_euler_ode_path hu hΩ hr₁ hr₁₂ hannulus
+  exact euler_ode_solution_path (V := fun s => circleAverage u z₀ s) (V' := V') (V'' := V'')
     (r₁ := r₁) (r₂ := r₂) hr₁ hV hV' hode
 
 /--
 [harmonic_annulus_mean_value](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
 -/
 @[path]
-lemma harmonic_annulus_mean_value
+private lemma harmonic_annulus_mean_value_path
   {u : ℂ → ℝ}
   {Ω : Set ℂ}
   {z₀ : ℂ}
@@ -1563,7 +1566,7 @@ lemma harmonic_annulus_mean_value
 -- imply
   ∃ α β : ℝ, ∀ r, r₁ ≤ r → r ≤ r₂ → circleAverage u z₀ r = α * Real.log r + β := by
 -- proof
-  obtain ⟨α, hode⟩ := harmonic_circleAverage_ode hu hΩ hr₁ hr₁₂ hannulus
+  obtain ⟨α, hode⟩ := harmonic_circleAverage_ode_path hu hΩ hr₁ hr₁₂ hannulus
   set V := fun s => circleAverage u z₀ s
   set g := fun s => α * Real.log s
   refine ⟨α, V r₁ - g r₁, ?_⟩
@@ -1591,5 +1594,251 @@ lemma harmonic_annulus_mean_value
   exact eq_of_has_deriv_right_eq hV_deriv hgc_deriv hV_cont hgc_cont (by ring) r ⟨hr1, hr2⟩
 
 
+/--
+[isHarmonic_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev Complex.Atlas.v1.ComplexVariables.code.Lecture16.isHarmonic_contDiffOn := @_root_.main
+
+
+/--
+[isHarmonic_harmonicAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev isHarmonic_harmonicAt := @_root_.isHarmonic_harmonicAt_path
+
+
+/--
+[isHarmonic_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev isHarmonic_mono := @_root_.isHarmonic_mono_path
+
+
+/--
+[poissonIntegral_eq_re_herglotzIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev poissonIntegral_eq_re_herglotzIntegral := @_root_.poissonIntegral_eq_re_herglotzIntegral_path
+
+
+/--
+[herglotzIntegral_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev herglotzIntegral_differentiableOn := @_root_.herglotzIntegral_differentiableOn_path
+
+
+/--
+[harmonicOnNhd_re_of_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev harmonicOnNhd_re_of_differentiableOn := @_root_.harmonicOnNhd_re_of_differentiableOn_path
+
+
+/--
+[continuous_poissonKernel_circleMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev continuous_poissonKernel_circleMap := @_root_.continuous_poissonKernel_circleMap_path
+
+
+/--
+[mobiusTransform_circleMap_invMobiusAngle_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev mobiusTransform_circleMap_invMobiusAngle_zero := @_root_.mobiusTransform_circleMap_invMobiusAngle_zero_path
+
+
+/--
+[eq_zero_of_hasDerivAt_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev eq_zero_of_hasDerivAt_mul := @_root_.eq_zero_of_hasDerivAt_mul_path
+
+
+/--
+[deriv_inv_mobius_eq_poisson_mul'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev deriv_inv_mobius_eq_poisson_mul' := @_root_.deriv_inv_mobius_eq_poisson_mul'_path
+
+
+/--
+[one_sub_conj_mul_circleMap_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev one_sub_conj_mul_circleMap_ne_zero := @_root_.one_sub_conj_mul_circleMap_ne_zero_path
+
+
+/--
+[invMobiusAngle_mobiusTransform_axiom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev invMobiusAngle_mobiusTransform_axiom := @_root_.invMobiusAngle_mobiusTransform_axiom_path
+
+
+/--
+[invMobiusAngle_mobiusTransform](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev invMobiusAngle_mobiusTransform := @_root_.invMobiusAngle_mobiusTransform_path
+
+
+/--
+[hasDerivAt_invMobiusAngle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev hasDerivAt_invMobiusAngle := @_root_.hasDerivAt_invMobiusAngle_path
+
+
+/--
+[invMobiusAngle_add_two_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev invMobiusAngle_add_two_pi := @_root_.invMobiusAngle_add_two_pi_path
+
+
+/--
+[norm_circleMap_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev norm_circleMap_zero_one := @_root_.norm_circleMap_zero_one_path
+
+
+/--
+[poissonKernel_nonneg_circleMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev poissonKernel_nonneg_circleMap := @_root_.poissonKernel_nonneg_circleMap_path
+
+
+/--
+[poissonIntegral_eq_circleAverage_mobiusTransform](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev poissonIntegral_eq_circleAverage_mobiusTransform := @_root_.poissonIntegral_eq_circleAverage_mobiusTransform_path
+
+
+/--
+[mobiusTransform_tendsto_on_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev mobiusTransform_tendsto_on_circle := @_root_.mobiusTransform_tendsto_on_circle_path
+
+
+/--
+[circleAverage_mobiusTransform_aestronglyMeasurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev circleAverage_mobiusTransform_aestronglyMeasurable := @_root_.circleAverage_mobiusTransform_aestronglyMeasurable_path
+
+
+/--
+[circleAverage_mobiusTransform_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev circleAverage_mobiusTransform_bound := @_root_.circleAverage_mobiusTransform_bound_path
+
+
+/--
+[circleAverage_mobiusTransform_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev circleAverage_mobiusTransform_tendsto := @_root_.circleAverage_mobiusTransform_tendsto_path
+
+
+/--
+[poissonIntegral_tendsto_boundary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev poissonIntegral_tendsto_boundary := @_root_.poissonIntegral_tendsto_boundary_path
+
+
+/--
+[harmonicOnNhd_congr_eqOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev harmonicOnNhd_congr_eqOn := @_root_.harmonicOnNhd_congr_eqOn_path
+
+
+/--
+[schwarz_poisson_harmonic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev schwarz_poisson_harmonic := @_root_.schwarz_poisson_harmonic_path
+
+
+/--
+[schwarz_poisson_boundary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev schwarz_poisson_boundary := @_root_.schwarz_poisson_boundary_path
+
+
+/--
+[schwarz_poisson](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev schwarz_poisson := @_root_.schwarz_poisson_path
+
+
+/--
+[isHarmonic_mean_value_property](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev isHarmonic_mean_value_property := @_root_.isHarmonic_mean_value_property_path
+
+
+/--
+[circleAverage_hasDerivAt_first](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev circleAverage_hasDerivAt_first := @_root_.circleAverage_hasDerivAt_first_path
+
+
+/--
+[circleAverage_hasDerivAt_second](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev circleAverage_hasDerivAt_second := @_root_.circleAverage_hasDerivAt_second_path
+
+
+/--
+[bilinear_trace_rotation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev bilinear_trace_rotation := @_root_.bilinear_trace_rotation_path
+
+
+/--
+[harmonic_fderiv_trace_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev harmonic_fderiv_trace_zero := @_root_.harmonic_fderiv_trace_zero_path
+
+
+/--
+[harmonic_second_deriv_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev harmonic_second_deriv_neg := @_root_.harmonic_second_deriv_neg_path
+
+
+/--
+[cexp_re_sq_add_im_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev cexp_re_sq_add_im_sq := @_root_.cexp_re_sq_add_im_sq_path
+
+
+/--
+[periodicity_of_circle_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev periodicity_of_circle_derivative := @_root_.periodicity_of_circle_derivative_path
+
+
+/--
+[fderiv_eval_eq_fderiv2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev fderiv_eval_eq_fderiv2 := @_root_.fderiv_eval_eq_fderiv2_path
+
+
+/--
+[euler_ode_from_laplacian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev euler_ode_from_laplacian := @_root_.euler_ode_from_laplacian_path
+
+
+/--
+[harmonic_circleAverage_euler_ode](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev harmonic_circleAverage_euler_ode := @_root_.harmonic_circleAverage_euler_ode_path
+
+
+/--
+[euler_ode_solution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev euler_ode_solution := @_root_.euler_ode_solution_path
+
+
+/--
+[harmonic_circleAverage_ode](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev harmonic_circleAverage_ode := @_root_.harmonic_circleAverage_ode_path
+
+
+/--
+[harmonic_annulus_mean_value](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture16.lean)
+-/
+public abbrev harmonic_annulus_mean_value := @_root_.harmonic_annulus_mean_value_path
+
+
 -- created on 2026-10-23
--- updated on 2026-11-23
+-- updated on 2026-12-30

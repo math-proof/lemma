@@ -1,6 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.ModularCurves.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.ModularCurves.Part3
 open Manifold Def1811 Complex Metric Set Function
 open scoped ContDiff
 open Def1811
@@ -10,15 +11,15 @@ open ModularGroup UpperHalfPlane Complex Set Matrix SpecialLinearGroup
 open Complex Metric Set Function
 open scoped UpperHalfPlane
 open Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Def1811
 
 /--
 [mem_principalCongruenceSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma mem_principalCongruenceSubgroup
+private lemma main
   {N : ℕ}
   {γ : SL(2, ℤ)} :
 -- imply
@@ -26,15 +27,18 @@ lemma mem_principalCongruenceSubgroup
 -- proof
   CongruenceSubgroup.Gamma_mem
 
-end Def1811
 
-namespace Def1811
+/--
+[mem_principalCongruenceSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev Def1811.mem_principalCongruenceSubgroup := @_root_.main
+
 
 /--
 [mem_congruenceSubgroup1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma mem_congruenceSubgroup1
+private lemma mem_congruenceSubgroup1_path
   {N : ℕ}
   {A : SL(2, ℤ)} :
 -- imply
@@ -42,48 +46,57 @@ lemma mem_congruenceSubgroup1
 -- proof
   CongruenceSubgroup.Gamma1_mem N A
 
-end Def1811
 
-namespace Def1811
+/--
+[mem_congruenceSubgroup1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev Def1811.mem_congruenceSubgroup1 := @_root_.mem_congruenceSubgroup1_path
+
 
 /--
 [principalCongruenceSubgroup_le_congruenceSubgroup1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma principalCongruenceSubgroup_le_congruenceSubgroup1
+private lemma principalCongruenceSubgroup_le_congruenceSubgroup1_path
   {N : ℕ} :
 -- imply
   PrincipalCongruenceSubgroup N ≤ CongruenceSubgroup1 N := by
 -- proof
   intro γ hγ
-  rw [mem_principalCongruenceSubgroup] at hγ
-  rw [mem_congruenceSubgroup1]
+  rw [main] at hγ
+  rw [mem_congruenceSubgroup1_path]
   exact ⟨hγ.1, hγ.2.2.2, hγ.2.2.1⟩
 
-end Def1811
 
-namespace Def1811
+/--
+[principalCongruenceSubgroup_le_congruenceSubgroup1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev Def1811.principalCongruenceSubgroup_le_congruenceSubgroup1 := @_root_.principalCongruenceSubgroup_le_congruenceSubgroup1_path
+
 
 /--
 [congruenceSubgroup1_le_congruenceSubgroup0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma congruenceSubgroup1_le_congruenceSubgroup0
+private lemma congruenceSubgroup1_le_congruenceSubgroup0_path
   {N : ℕ} :
 -- imply
   CongruenceSubgroup1 N ≤ CongruenceSubgroup0 N :=
 -- proof
   CongruenceSubgroup.Gamma1_in_Gamma0 N
 
-end Def1811
 
-namespace Def1811
+/--
+[congruenceSubgroup1_le_congruenceSubgroup0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev Def1811.congruenceSubgroup1_le_congruenceSubgroup0 := @_root_.congruenceSubgroup1_le_congruenceSubgroup0_path
+
 
 /--
 [isCongruenceSubgroup_principalCongruenceSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma isCongruenceSubgroup_principalCongruenceSubgroup
+private lemma isCongruenceSubgroup_principalCongruenceSubgroup_path
   {N : ℕ}
   [NeZero N] :
 -- imply
@@ -91,15 +104,18 @@ lemma isCongruenceSubgroup_principalCongruenceSubgroup
 -- proof
   CongruenceSubgroup.Gamma_is_cong_sub N
 
-end Def1811
 
-namespace Def1811
+/--
+[isCongruenceSubgroup_principalCongruenceSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev Def1811.isCongruenceSubgroup_principalCongruenceSubgroup := @_root_.isCongruenceSubgroup_principalCongruenceSubgroup_path
+
 
 /--
 [isCongruenceSubgroup_congruenceSubgroup1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma isCongruenceSubgroup_congruenceSubgroup1
+private lemma isCongruenceSubgroup_congruenceSubgroup1_path
   {N : ℕ}
   [NeZero N] :
 -- imply
@@ -107,15 +123,18 @@ lemma isCongruenceSubgroup_congruenceSubgroup1
 -- proof
   CongruenceSubgroup.Gamma1_is_congruence N
 
-end Def1811
 
-namespace Def1811
+/--
+[isCongruenceSubgroup_congruenceSubgroup1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev Def1811.isCongruenceSubgroup_congruenceSubgroup1 := @_root_.isCongruenceSubgroup_congruenceSubgroup1_path
+
 
 /--
 [isCongruenceSubgroup_congruenceSubgroup0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma isCongruenceSubgroup_congruenceSubgroup0
+private lemma isCongruenceSubgroup_congruenceSubgroup0_path
   {N : ℕ}
   [NeZero N] :
 -- imply
@@ -123,29 +142,40 @@ lemma isCongruenceSubgroup_congruenceSubgroup0
 -- proof
   CongruenceSubgroup.Gamma0_is_congruence N
 
-end Def1811
+
+/--
+[isCongruenceSubgroup_congruenceSubgroup0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev Def1811.isCongruenceSubgroup_congruenceSubgroup0 := @_root_.isCongruenceSubgroup_congruenceSubgroup0_path
+
 
 /--
 [congruenceSubgroups_are_congruence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma congruenceSubgroups_are_congruence
+private lemma congruenceSubgroups_are_congruence_path
   {N : ℕ}
   [NeZero N] :
 -- imply
   Def1811.IsCongruenceSubgroup (PrincipalCongruenceSubgroup N) ∧ Def1811.IsCongruenceSubgroup (CongruenceSubgroup1 N) ∧ Def1811.IsCongruenceSubgroup (CongruenceSubgroup0 N) :=
 -- proof
-  ⟨isCongruenceSubgroup_principalCongruenceSubgroup N,
-    isCongruenceSubgroup_congruenceSubgroup1 N,
-    isCongruenceSubgroup_congruenceSubgroup0 N⟩
+  ⟨isCongruenceSubgroup_principalCongruenceSubgroup_path N,
+    isCongruenceSubgroup_congruenceSubgroup1_path N,
+    isCongruenceSubgroup_congruenceSubgroup0_path N⟩
 open Def1811
 open scoped MatrixGroups
+
+
+/--
+[congruenceSubgroups_are_congruence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev congruenceSubgroups_are_congruence := @_root_.congruenceSubgroups_are_congruence_path
 
 /--
 [int_sq_bounded_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma int_sq_bounded_finite
+private lemma int_sq_bounded_finite_path
   {N : ℝ} :
 -- imply
   Set.Finite {n : ℤ | (n : ℝ) ^ 2 ≤ N} := by
@@ -162,11 +192,17 @@ lemma int_sq_bounded_finite
     simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_le]
     linarith [sq_nonneg (n : ℝ)]
 
+
+/--
+[int_sq_bounded_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev int_sq_bounded_finite := @_root_.int_sq_bounded_finite_path
+
 /--
 [normSq_denom_eq_im_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma normSq_denom_eq_im_div
+private lemma normSq_denom_eq_im_div_path
   {g : SL(2, ℤ)}
   {z : UpperHalfPlane} :
 -- imply
@@ -179,11 +215,17 @@ lemma normSq_denom_eq_im_div
     rw [Complex.normSq_pos]; exact UpperHalfPlane.denom_ne_zero _ z
   rw [him]; field_simp
 
+
+/--
+[normSq_denom_eq_im_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev normSq_denom_eq_im_div := @_root_.normSq_denom_eq_im_div_path
+
 /--
 [normSq_denom_expand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma normSq_denom_expand
+private lemma normSq_denom_expand_path
   {g : SL(2, ℤ)}
   {z : UpperHalfPlane} :
 -- imply
@@ -194,11 +236,17 @@ lemma normSq_denom_expand
     Complex.add_re, Complex.add_im]
   simp; ring
 
+
+/--
+[normSq_denom_expand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev normSq_denom_expand := @_root_.normSq_denom_expand_path
+
 /--
 [lemma_18_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma lemma_18_1
+private lemma lemma_18_1_path
   {A B : Set UpperHalfPlane}
 -- given
   (hA : IsCompact A)
@@ -234,8 +282,8 @@ lemma lemma_18_1
         (abcd.2.2.1 : ℝ)^2 ≤ N ∧ (abcd.2.2.2 : ℝ)^2 ≤ N}
       have h_target_finite : target.Finite :=
         Set.Finite.subset
-          ((int_sq_bounded_finite N).prod ((int_sq_bounded_finite N).prod
-            ((int_sq_bounded_finite N).prod (int_sq_bounded_finite N))))
+          ((int_sq_bounded_finite_path N).prod ((int_sq_bounded_finite_path N).prod
+            ((int_sq_bounded_finite_path N).prod (int_sq_bounded_finite_path N))))
           (fun ⟨a, b, c, d⟩ ⟨ha, hb, hc, hd⟩ => ⟨ha, hb, hc, hd⟩)
       suffices h_sub : {γ : SL(2, ℤ) | ∃ τ ∈ A, γ • τ ∈ B} ⊆ entries ⁻¹' target by
         exact Set.Finite.subset (h_target_finite.preimage h_inj.injOn) h_sub
@@ -251,12 +299,12 @@ lemma lemma_18_1
       have h_nsq_le : Complex.normSq (UpperHalfPlane.denom
         (SpecialLinearGroup.toGL ((SpecialLinearGroup.map (Int.castRingHom ℝ)) γ))
         (τ : ℂ)) ≤ r := by
-        rw [normSq_denom_eq_im_div]
+        rw [normSq_denom_eq_im_div_path]
         have h_gτ_im_pos : 0 < (γ • τ).im := (γ • τ).coe_im_pos
         rw [div_le_div_iff₀ h_gτ_im_pos hm_B]
         exact mul_le_mul_of_nonneg_right hτ_im_le (le_of_lt hm_B) |>.trans
           (mul_le_mul_of_nonneg_left hgτ_im_ge (le_of_lt τ_max.coe_im_pos))
-      have h_expand := normSq_denom_expand γ τ
+      have h_expand := normSq_denom_expand_path γ τ
       set c_real := ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℝ)
       set d_real := ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℝ)
       set a_real := ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℝ)
@@ -378,11 +426,17 @@ lemma lemma_18_1
     intro ⟨τ, hτA, _⟩; exact hAne ⟨τ, hτA⟩
 open Complex Metric Set Function
 
+
+/--
+[lemma_18_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev lemma_18_1 := @_root_.lemma_18_1_path
+
 /--
 [iterate_mem_ball_of_mapsTo](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma iterate_mem_ball_of_mapsTo
+private lemma iterate_mem_ball_of_mapsTo_path
   {R : ℝ}
   {f : ℂ → ℂ}
   {k : ℕ}
@@ -397,11 +451,17 @@ lemma iterate_mem_ball_of_mapsTo
   | zero => exact hz
   | succ k ih => rw [iterate_succ', Function.comp_apply]; exact hf_maps ih
 
+
+/--
+[iterate_mem_ball_of_mapsTo](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev iterate_mem_ball_of_mapsTo := @_root_.iterate_mem_ball_of_mapsTo_path
+
 /--
 [iterate_eq_pow_mul_on_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma iterate_eq_pow_mul_on_ball
+private lemma iterate_eq_pow_mul_on_ball_path
   {ζ : ℂ}
   {R : ℝ}
   {f : ℂ → ℂ}
@@ -418,14 +478,20 @@ lemma iterate_eq_pow_mul_on_ball
   | zero => simp
   | succ k ih =>
     rw [iterate_succ', Function.comp_apply,
-      hf_eq _ (iterate_mem_ball_of_mapsTo hf_maps k hz), ih]
+      hf_eq _ (iterate_mem_ball_of_mapsTo_path hf_maps k hz), ih]
     ring
+
+
+/--
+[iterate_eq_pow_mul_on_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev iterate_eq_pow_mul_on_ball := @_root_.iterate_eq_pow_mul_on_ball_path
 
 /--
 [disk_aut_fixing_origin_is_rotation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma disk_aut_fixing_origin_is_rotation
+private lemma disk_aut_fixing_origin_is_rotation_path
   {R : ℝ}
   {f g : ℂ → ℂ}
 -- given
@@ -471,11 +537,17 @@ lemma disk_aut_fixing_origin_is_rotation
   simp only [hf_zero, sub_zero, zero_add, smul_eq_mul] at this
   rw [this, mul_comm]
 
+
+/--
+[disk_aut_fixing_origin_is_rotation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev disk_aut_fixing_origin_is_rotation := @_root_.disk_aut_fixing_origin_is_rotation_path
+
 /--
 [disk_aut_primitive_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma disk_aut_primitive_root
+private lemma disk_aut_primitive_root_path
   {R : ℝ}
   {f g : ℂ → ℂ}
   {n : ℕ}
@@ -494,7 +566,7 @@ lemma disk_aut_primitive_root
 -- imply
   ∃ ζ : ℂ, IsPrimitiveRoot ζ n ∧ ∀ z ∈ ball (0 : ℂ) R, f z = ζ * z := by
 -- proof
-  obtain ⟨ζ, _, hf_eq⟩ := disk_aut_fixing_origin_is_rotation hR hf_diff hf_maps hf_zero
+  obtain ⟨ζ, _, hf_eq⟩ := disk_aut_fixing_origin_is_rotation_path hR hf_diff hf_maps hf_zero
     hg_diff hg_maps hg_zero hgf
   have ⟨z₀, hz₀, hz₀_ne⟩ : ∃ z₀ ∈ ball (0 : ℂ) R, z₀ ≠ 0 := by
     refine ⟨↑(R / 2), ?_, ?_⟩
@@ -504,7 +576,7 @@ lemma disk_aut_primitive_root
     · simp [hR.ne']
   have hζ_pow : ζ ^ n = 1 := by
     have h := hiter z₀ hz₀
-    rw [iterate_eq_pow_mul_on_ball hf_maps hf_eq n hz₀] at h
+    rw [iterate_eq_pow_mul_on_ball_path hf_maps hf_eq n hz₀] at h
     exact sub_eq_zero.mp ((mul_eq_zero.mp (by linear_combination h)).resolve_right hz₀_ne)
   exact ⟨ζ, ⟨hζ_pow, fun l hl => by
     by_contra h_ndvd
@@ -512,18 +584,24 @@ lemma disk_aut_primitive_root
     have hmod_lt : l % n < n := Nat.mod_lt l hn
     obtain ⟨w, hw, hw_ne⟩ := hmin (l % n) hmod_pos hmod_lt
     apply hw_ne
-    rw [iterate_eq_pow_mul_on_ball hf_maps hf_eq (l % n) hw]
+    rw [iterate_eq_pow_mul_on_ball_path hf_maps hf_eq (l % n) hw]
     have : ζ ^ (l % n) = 1 := by
       rw [← Nat.div_add_mod l n] at hl
       rwa [pow_add, pow_mul, hζ_pow, one_pow, one_mul] at hl
     rw [this, one_mul]⟩, hf_eq⟩
 open scoped UpperHalfPlane
 
+
+/--
+[disk_aut_primitive_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev disk_aut_primitive_root := @_root_.disk_aut_primitive_root_path
+
 /--
 [lemma_18_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma lemma_18_8
+private lemma lemma_18_8_path
   {τ_x : ℍ}
   {φ : ℍ → ℍ}
   {n : ℕ}
@@ -547,18 +625,24 @@ lemma lemma_18_8
 -- imply
   ∃ ζ : ℂ, IsPrimitiveRoot ζ n ∧ ∀ τ : ℍ, deltaMap τ_x (φ τ : ℂ) = ζ * deltaMap τ_x (τ : ℂ) := by
 -- proof
-  obtain ⟨ζ, hζ_prim, hf_eq⟩ := disk_aut_primitive_root one_pos hn
+  obtain ⟨ζ, hζ_prim, hf_eq⟩ := disk_aut_primitive_root_path one_pos hn
     hf_diff hf_maps hf_zero hg_diff hg_maps hg_zero hgf hf_iter hf_min
   exact ⟨ζ, hζ_prim, fun τ => by rw [← hf_compat τ]; exact hf_eq (deltaMap τ_x (τ : ℂ)) (hδ_maps τ)⟩
 section Lemma182
 open Set
 open scoped MatrixGroups
 
+
+/--
+[lemma_18_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev lemma_18_8 := @_root_.lemma_18_8_path
+
 /--
 [sl2z_continuous_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma sl2z_continuous_smul
+private lemma sl2z_continuous_smul_path
   {γ : SL(2, ℤ)} :
 -- imply
   Continuous (fun z : UpperHalfPlane => γ • z) := by
@@ -569,11 +653,17 @@ lemma sl2z_continuous_smul
   exact continuous_const_smul _
 set_option maxHeartbeats 1600000
 
+
+/--
+[sl2z_continuous_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev sl2z_continuous_smul := @_root_.sl2z_continuous_smul_path
+
 /--
 [lemma_18_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma lemma_18_2
+private lemma lemma_18_2_path
   {τ₁ τ₂ : UpperHalfPlane} :
 -- imply
   ∃ U₁ U₂ : Set UpperHalfPlane, IsOpen U₁ ∧ IsOpen U₂ ∧ τ₁ ∈ U₁ ∧ τ₂ ∈ U₂ ∧ ∀ γ : SL(2, ℤ), (∃ z ∈ U₁, γ • z ∈ U₂) ↔ γ • τ₁ = τ₂ := by
@@ -581,7 +671,7 @@ lemma lemma_18_2
   obtain ⟨K₁, hK₁_compact, hK₁_nhds⟩ := exists_compact_mem_nhds τ₁
   obtain ⟨K₂, hK₂_compact, hK₂_nhds⟩ := exists_compact_mem_nhds τ₂
   have hS_finite : Set.Finite {γ : SL(2, ℤ) | (∃ τ ∈ K₁, γ • τ ∈ K₂) ∧ γ • τ₁ ≠ τ₂} :=
-    (lemma_18_1 K₁ K₂ hK₁_compact hK₂_compact).subset (fun γ hγ => hγ.1)
+    (lemma_18_1_path K₁ K₂ hK₁_compact hK₂_compact).subset (fun γ hγ => hγ.1)
   set S := hS_finite.toFinset
   have hsep : ∀ γ ∈ S, ∃ V W : Set UpperHalfPlane,
     IsOpen V ∧ IsOpen W ∧ γ • τ₁ ∈ V ∧ τ₂ ∈ W ∧ Disjoint V W := by
@@ -609,7 +699,7 @@ lemma lemma_18_2
   have hU₁_open : IsOpen U₁ := by
     apply IsOpen.inter isOpen_interior
     apply isOpen_biInter_finset
-    intro γ hγ; exact (hV γ hγ).1.preimage (sl2z_continuous_smul γ)
+    intro γ hγ; exact (hV γ hγ).1.preimage (sl2z_continuous_smul_path γ)
   have hU₂_open : IsOpen U₂ := by
     apply IsOpen.inter isOpen_interior
     apply isOpen_biInter_finset
@@ -650,58 +740,89 @@ section Theorem1810
 open Manifold Def1811
 open scoped MatrixGroups
 
+
+/--
+[lemma_18_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev lemma_18_2 := @_root_.lemma_18_2_path
+
 /--
 [X1.triangulation_V](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma X1.triangulation_V
+private lemma triangulation_V_path
 -- imply
   X1.triangulation.V = 3 :=
 -- proof
   rfl
 
+
+/--
+[X1.triangulation_V](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev X1.triangulation_V := @_root_.triangulation_V_path
+
 /--
 [X1.triangulation_E](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma X1.triangulation_E
+private lemma triangulation_E_path
 -- imply
   X1.triangulation.E = 3 :=
 -- proof
   rfl
 
+
+/--
+[X1.triangulation_E](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev X1.triangulation_E := @_root_.triangulation_E_path
+
 /--
 [X1.triangulation_F](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma X1.triangulation_F
+private lemma triangulation_F_path
 -- imply
   X1.triangulation.F = 2 :=
 -- proof
   rfl
 
+
+/--
+[X1.triangulation_F](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev X1.triangulation_F := @_root_.triangulation_F_path
+
 /--
 [X1.genus_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma X1.genus_eq_zero
+private lemma genus_eq_zero_path
 -- imply
   X1.triangulation.g = 0 :=
 -- proof
   rfl
 
+
+/--
+[X1.genus_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
+-/
+public abbrev X1.genus_eq_zero := @_root_.genus_eq_zero_path
+
 /--
 [theorem_18_10](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ModularCurves.lean)
 -/
 @[path]
-lemma theorem_18_10
+private lemma theorem_18_10_path
 -- imply
   X1.triangulation.g = 0 :=
 -- proof
-  X1.genus_eq_zero
+  genus_eq_zero_path
 /-- Strengthening of Theorem 18.10: `X(1)` is homeomorphic to the Riemann sphere
 `ℂ ∪ {∞}` (which is the unique compact Riemann surface of genus 0). -/
 end Theorem1810
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

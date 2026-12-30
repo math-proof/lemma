@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [marden_vertices_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_vertices_ne {a b c : ℂ} (h : ((b - a) / (c - a)).im ≠ 0) :
+private lemma main {a b c : ℂ} (h : ((b - a) / (c - a)).im ≠ 0) :
   a ≠ b ∧ b ≠ c ∧ c ≠ a := by
   have hab : a ≠ b := by
     intro hab
@@ -25,29 +26,37 @@ private lemma marden_vertices_ne {a b c : ℂ} (h : ((b - a) / (c - a)).im ≠ 0
     simp [hba] at h
   exact ⟨hab, hbc, hca⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_vertices_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_vertices_ne := @_root_.main
+
+
 
 /--
 [marden_area_ne_of_im_div_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_area_ne_of_im_div_ne {z w : ℂ} (h : (z / w).im ≠ 0) :
+private lemma marden_area_ne_of_im_div_ne_path {z w : ℂ} (h : (z / w).im ≠ 0) :
   z.im * w.re - z.re * w.im ≠ 0 := by
   intro harea
   apply h
   rw [Complex.div_im, ← sub_div, harea, zero_div]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_area_ne_of_im_div_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_area_ne_of_im_div_ne := @_root_.marden_area_ne_of_im_div_ne_path
+
+
 
 /--
 [marden_im_div_ne_of_area_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_im_div_ne_of_area_ne {z w : ℂ}
+private lemma marden_im_div_ne_of_area_ne_path {z w : ℂ}
   (h : z.im * w.re - z.re * w.im ≠ 0) : (z / w).im ≠ 0 := by
   intro him
   rw [Complex.div_im, ← sub_div] at him
@@ -57,48 +66,60 @@ private lemma marden_im_div_ne_of_area_ne {z w : ℂ}
     rw [Complex.normSq_eq_zero.mp hw]
     simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_im_div_ne_of_area_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_im_div_ne_of_area_ne := @_root_.marden_im_div_ne_of_area_ne_path
+
+
 
 /--
 [marden_area_cyclic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_area_cyclic (a b c : ℂ) :
+private lemma marden_area_cyclic_path (a b c : ℂ) :
   (c - b).im * (a - b).re - (c - b).re * (a - b).im =
     (b - a).im * (c - a).re - (b - a).re * (c - a).im ∧
     (a - c).im * (b - c).re - (a - c).re * (b - c).im =
       (b - a).im * (c - a).re - (b - a).re * (c - a).im := by
   constructor <;> simp only [Complex.sub_re, Complex.sub_im] <;> ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_area_cyclic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_area_cyclic := @_root_.marden_area_cyclic_path
+
+
 
 /--
 [marden_cyclic_nondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_cyclic_nondegenerate {a b c : ℂ}
+private lemma marden_cyclic_nondegenerate_path {a b c : ℂ}
   (h : ((b - a) / (c - a)).im ≠ 0) :
   ((c - b) / (a - b)).im ≠ 0 ∧ ((a - c) / (b - c)).im ≠ 0 := by
-  have harea := marden_area_ne_of_im_div_ne h
+  have harea := marden_area_ne_of_im_div_ne_path h
   constructor
-  · apply marden_im_div_ne_of_area_ne
-    rwa [(marden_area_cyclic a b c).1]
-  · apply marden_im_div_ne_of_area_ne
-    rwa [(marden_area_cyclic a b c).2]
+  · apply marden_im_div_ne_of_area_ne_path
+    rwa [(marden_area_cyclic_path a b c).1]
+  · apply marden_im_div_ne_of_area_ne_path
+    rwa [(marden_area_cyclic_path a b c).2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_cyclic_nondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_cyclic_nondegenerate := @_root_.marden_cyclic_nondegenerate_path
+
+
 
 /--
 [marden_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_derivative (a b c : ℂ) :
+private lemma marden_derivative_path (a b c : ℂ) :
   Polynomial.derivative
     ((Polynomial.X - Polynomial.C a) *
       (Polynomial.X - Polynomial.C b) *
@@ -111,15 +132,19 @@ private lemma marden_derivative (a b c : ℂ) :
   simp only [map_add, map_mul, map_ofNat]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_derivative := @_root_.marden_derivative_path
+
+
 
 /--
 [marden_critical_points](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_critical_points (a b c : ℂ) :
+private lemma marden_critical_points_path (a b c : ℂ) :
   ∃ f1 f2 : ℂ,
     Polynomial.roots (Polynomial.derivative
       ((Polynomial.X - Polynomial.C a) *
@@ -135,7 +160,7 @@ private lemma marden_critical_points (a b c : ℂ) :
     Polynomial.C (-(2 * (a + b + c))) * Polynomial.X +
     Polynomial.C (a * b + b * c + c * a) := by
     dsimp [p]
-    rw [marden_derivative]
+    rw [marden_derivative_path]
     simp only [map_neg, map_mul, map_add, map_ofNat]
     ring
   have hdegree : p.natDegree = 2 := by
@@ -152,15 +177,19 @@ private lemma marden_critical_points (a b c : ℂ) :
   convert hvieta.1 using 1
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_critical_points](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_critical_points := @_root_.marden_critical_points_path
+
+
 
 /--
 [marden_midpoint_data](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_midpoint_data {a b c f1 f2 : ℂ}
+private lemma marden_midpoint_data_path {a b c f1 f2 : ℂ}
   (hsum : f1 + f2 = 2 * (a + b + c) / 3)
   (hprod : f1 * f2 = (a * b + b * c + c * a) / 3) :
   ((a + b) / 2 - f1) * ((a + b) / 2 - f2) = -(b - a) ^ 2 / 12 ∧
@@ -174,29 +203,37 @@ private lemma marden_midpoint_data {a b c f1 f2 : ℂ}
     a + b - (f1 + f2) by ring, hsum]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_midpoint_data](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_midpoint_data := @_root_.marden_midpoint_data_path
+
+
 
 /--
 [marden_distance_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_distance_sum_sq (u v : ℂ) :
+private lemma marden_distance_sum_sq_path (u v : ℂ) :
   (‖u‖ + ‖v‖) ^ 2 =
     (‖u + v‖ ^ 2 + ‖u - v‖ ^ 2) / 2 + 2 * ‖u * v‖ := by
   rw [parallelogram_law_with_norm ℂ, norm_mul]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_distance_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_distance_sum_sq := @_root_.marden_distance_sum_sq_path
+
+
 
 /--
 [marden_symmetric_midpoint_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_symmetric_midpoint_norm (a b c : ℂ) :
+private lemma marden_symmetric_midpoint_norm_path (a b c : ℂ) :
   ‖a + b - 2 * c‖ ^ 2 / 18 + ‖b - a‖ ^ 2 / 6 =
     ‖b + c - 2 * a‖ ^ 2 / 18 + ‖c - b‖ ^ 2 / 6 ∧
     ‖a + b - 2 * c‖ ^ 2 / 18 + ‖b - a‖ ^ 2 / 6 =
@@ -211,27 +248,31 @@ private lemma marden_symmetric_midpoint_norm (a b c : ℂ) :
     norm_num
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_symmetric_midpoint_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_symmetric_midpoint_norm := @_root_.marden_symmetric_midpoint_norm_path
+
+
 
 /--
 [marden_midpoint_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_midpoint_sum_sq {a b c f1 f2 : ℂ}
+private lemma marden_midpoint_sum_sq_path {a b c f1 f2 : ℂ}
   (hsum : f1 + f2 = 2 * (a + b + c) / 3)
   (hprod : f1 * f2 = (a * b + b * c + c * a) / 3) :
   (‖(a + b) / 2 - f1‖ + ‖(a + b) / 2 - f2‖) ^ 2 =
     ‖a + b - 2 * c‖ ^ 2 / 18 + ‖f2 - f1‖ ^ 2 / 2 + ‖b - a‖ ^ 2 / 6 := by
-  have hmid := marden_midpoint_data hsum hprod
+  have hmid := marden_midpoint_data_path hsum hprod
   have hdiff : ((a + b) / 2 - f1) - ((a + b) / 2 - f2) = f2 - f1 := by ring
   calc
     (‖(a + b) / 2 - f1‖ + ‖(a + b) / 2 - f2‖) ^ 2 =
       (‖((a + b) / 2 - f1) + ((a + b) / 2 - f2)‖ ^ 2 +
         ‖((a + b) / 2 - f1) - ((a + b) / 2 - f2)‖ ^ 2) / 2 +
         2 * ‖((a + b) / 2 - f1) * ((a + b) / 2 - f2)‖ :=
-      marden_distance_sum_sq _ _
+      marden_distance_sum_sq_path _ _
     _ = ‖a + b - 2 * c‖ ^ 2 / 18 + ‖f2 - f1‖ ^ 2 / 2 +
       ‖b - a‖ ^ 2 / 6 := by
       rw [hmid.2, hdiff, hmid.1]
@@ -239,15 +280,19 @@ private lemma marden_midpoint_sum_sq {a b c f1 f2 : ℂ}
       norm_num
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_midpoint_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_midpoint_sum_sq := @_root_.marden_midpoint_sum_sq_path
+
+
 
 /--
 [marden_midpoint_sums](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_midpoint_sums {a b c f1 f2 : ℂ}
+private lemma marden_midpoint_sums_path {a b c f1 f2 : ℂ}
   (hsum : f1 + f2 = 2 * (a + b + c) / 3)
   (hprod : f1 * f2 = (a * b + b * c + c * a) / 3) :
   ‖(a + b) / 2 - f1‖ + ‖(a + b) / 2 - f2‖ =
@@ -258,30 +303,34 @@ private lemma marden_midpoint_sums {a b c f1 f2 : ℂ}
   have hprod_bc : f1 * f2 = (b * c + c * a + a * b) / 3 := by rw [hprod]; ring
   have hsum_ca : f1 + f2 = 2 * (c + a + b) / 3 := by rw [hsum]; ring
   have hprod_ca : f1 * f2 = (c * a + a * b + b * c) / 3 := by rw [hprod]; ring
-  have hab := marden_midpoint_sum_sq hsum hprod
-  have hbc := marden_midpoint_sum_sq hsum_bc hprod_bc
-  have hca := marden_midpoint_sum_sq hsum_ca hprod_ca
+  have hab := marden_midpoint_sum_sq_path hsum hprod
+  have hbc := marden_midpoint_sum_sq_path hsum_bc hprod_bc
+  have hca := marden_midpoint_sum_sq_path hsum_ca hprod_ca
   constructor
   · apply (sq_eq_sq₀ (by positivity) (by positivity)).mp
     rw [hab, hbc]
-    nlinarith [(marden_symmetric_midpoint_norm a b c).1]
+    nlinarith [(marden_symmetric_midpoint_norm_path a b c).1]
   · apply (sq_eq_sq₀ (by positivity) (by positivity)).mp
     rw [hab, hca]
-    nlinarith [(marden_symmetric_midpoint_norm a b c).2]
+    nlinarith [(marden_symmetric_midpoint_norm_path a b c).2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_midpoint_sums](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_midpoint_sums := @_root_.marden_midpoint_sums_path
+
+
 
 /--
 [marden_side_sum_im_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_side_sum_im_ne {a b c : ℂ}
+private lemma marden_side_sum_im_ne_path {a b c : ℂ}
   (h : ((b - a) / (c - a)).im ≠ 0) :
   (((a + b - 2 * c) / 3) / (b - a)).im ≠ 0 := by
-  apply marden_im_div_ne_of_area_ne
-  have harea := marden_area_ne_of_im_div_ne h
+  apply marden_im_div_ne_of_area_ne_path
+  have harea := marden_area_ne_of_im_div_ne_path h
   rw [show
     ((a + b - 2 * c) / 3).im * (b - a).re -
       ((a + b - 2 * c) / 3).re * (b - a).im =
@@ -293,21 +342,25 @@ private lemma marden_side_sum_im_ne {a b c : ℂ}
     ring]
   exact mul_ne_zero (by norm_num) harea
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_side_sum_im_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_side_sum_im_ne := @_root_.marden_side_sum_im_ne_path
+
+
 
 /--
 [marden_focus_off_line](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_focus_off_line {a b c f1 f2 : ℂ}
+private lemma marden_focus_off_line_path {a b c f1 f2 : ℂ}
   (h : ((b - a) / (c - a)).im ≠ 0)
   (hsum : f1 + f2 = 2 * (a + b + c) / 3)
   (hprod : f1 * f2 = (a * b + b * c + c * a) / 3) :
   (((a + b) / 2 - f1) / (b - a)).im ≠ 0 := by
-  have hba : b - a ≠ 0 := sub_ne_zero.mpr (marden_vertices_ne h).1.symm
-  have hmid := marden_midpoint_data hsum hprod
+  have hba : b - a ≠ 0 := sub_ne_zero.mpr (main h).1.symm
+  have hmid := marden_midpoint_data_path hsum hprod
   let u := ((a + b) / 2 - f1) / (b - a)
   let v := ((a + b) / 2 - f2) / (b - a)
   have huv : u * v = -(1 : ℂ) / 12 := by
@@ -334,19 +387,23 @@ private lemma marden_focus_off_line {a b c f1 f2 : ℂ}
   have huvsum : u + v = ((a + b - 2 * c) / 3) / (b - a) := by
     dsimp [u, v]
     rw [← add_div, hmid.2]
-  apply marden_side_sum_im_ne h
+  apply marden_side_sum_im_ne_path h
   have him := congrArg Complex.im huvsum
   simpa [huim, hvim] using him.symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_focus_off_line](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_focus_off_line := @_root_.marden_focus_off_line_path
+
+
 
 /--
 [marden_conj_partner](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_conj_partner {u v : ℂ} (hu : u ≠ 0)
+private lemma marden_conj_partner_path {u v : ℂ} (hu : u ≠ 0)
   (huv : u * v = -(1 : ℂ) / 12) :
   (starRingEnd ℂ) v = -((1 / (12 * Complex.normSq u) : ℝ) : ℂ) * u := by
   have hv : v = (-(1 : ℂ) / 12) / u := by
@@ -358,15 +415,19 @@ private lemma marden_conj_partner {u v : ℂ} (hu : u ≠ 0)
   push_cast
   field_simp [Complex.normSq_eq_zero.not.mpr hu]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_conj_partner](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_conj_partner := @_root_.marden_conj_partner_path
+
+
 
 /--
 [marden_not_sameRay](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_not_sameRay {u : ℂ} (huim : u.im ≠ 0) {k t : ℝ}
+private lemma marden_not_sameRay_path {u : ℂ} (huim : u.im ≠ 0) {k t : ℝ}
   (hk : 0 < k) (ht : t ≠ 0) :
   ¬SameRay ℝ (u + (t : ℂ)) ((k : ℂ) * u - (t : ℂ)) := by
   have hx_ne : u + (t : ℂ) ≠ 0 := by
@@ -398,15 +459,19 @@ private lemma marden_not_sameRay {u : ℂ} (huim : u.im ≠ 0) {k t : ℝ}
     nlinarith
   exact ht htzero
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_not_sameRay](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_not_sameRay := @_root_.marden_not_sameRay_path
+
+
 
 /--
 [marden_normalized_strict](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_normalized_strict {u v : ℂ}
+private lemma marden_normalized_strict_path {u v : ℂ}
   (huv : u * v = -(1 : ℂ) / 12) (huim : u.im ≠ 0) {t : ℝ} (ht : t ≠ 0) :
   ‖u‖ + ‖v‖ < ‖u + (t : ℂ)‖ + ‖v + (t : ℂ)‖ := by
   have hu : u ≠ 0 := by
@@ -419,7 +484,7 @@ private lemma marden_normalized_strict {u v : ℂ}
     dsimp [k]
     positivity
   have hconj : (starRingEnd ℂ) v = -(k : ℂ) * u := by
-    simpa [k] using marden_conj_partner hu huv
+    simpa [k] using marden_conj_partner_path hu huv
   have hvnorm : ‖v‖ = k * ‖u‖ := by
     calc
       ‖v‖ = ‖(starRingEnd ℂ) v‖ := (Complex.norm_conj v).symm
@@ -436,7 +501,7 @@ private lemma marden_normalized_strict {u v : ℂ}
       _ = ‖(k : ℂ) * u - (t : ℂ)‖ := by
         rw [show -(k : ℂ) * u + (t : ℂ) = -((k : ℂ) * u - (t : ℂ)) by ring,
           norm_neg]
-  have htriangle := norm_add_lt_of_not_sameRay (marden_not_sameRay huim hk ht)
+  have htriangle := norm_add_lt_of_not_sameRay (marden_not_sameRay_path huim hk ht)
   calc
     ‖u‖ + ‖v‖ = (1 + k) * ‖u‖ := by rw [hvnorm]; ring
     _ = ‖((1 + k : ℝ) : ℂ) * u‖ := by
@@ -448,15 +513,19 @@ private lemma marden_normalized_strict {u v : ℂ}
     _ < ‖u + (t : ℂ)‖ + ‖(k : ℂ) * u - (t : ℂ)‖ := htriangle
     _ = ‖u + (t : ℂ)‖ + ‖v + (t : ℂ)‖ := by rw [hvt]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_normalized_strict](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_normalized_strict := @_root_.marden_normalized_strict_path
+
+
 
 /--
 [marden_strict_side](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-private lemma marden_strict_side {a b c f1 f2 : ℂ}
+private lemma marden_strict_side_path {a b c f1 f2 : ℂ}
   (h : ((b - a) / (c - a)).im ≠ 0)
   (hsum : f1 + f2 = 2 * (a + b + c) / 3)
   (hprod : f1 * f2 = (a * b + b * c + c * a) / 3) :
@@ -464,8 +533,8 @@ private lemma marden_strict_side {a b c f1 f2 : ℂ}
     ‖(a + b) / 2 - f1‖ + ‖(a + b) / 2 - f2‖ <
       ‖(a + b) / 2 + (t : ℂ) * (b - a) - f1‖ +
         ‖(a + b) / 2 + (t : ℂ) * (b - a) - f2‖ := by
-  have hd : b - a ≠ 0 := sub_ne_zero.mpr (marden_vertices_ne h).1.symm
-  have hmid := marden_midpoint_data hsum hprod
+  have hd : b - a ≠ 0 := sub_ne_zero.mpr (main h).1.symm
+  have hmid := marden_midpoint_data_path hsum hprod
   let u := ((a + b) / 2 - f1) / (b - a)
   let v := ((a + b) / 2 - f2) / (b - a)
   have huv : u * v = -(1 : ℂ) / 12 := by
@@ -474,7 +543,7 @@ private lemma marden_strict_side {a b c f1 f2 : ℂ}
     field_simp [hd]
   have huim : u.im ≠ 0 := by
     dsimp [u]
-    exact marden_focus_off_line h hsum hprod
+    exact marden_focus_off_line_path h hsum hprod
   have hu0 : (b - a) * u = (a + b) / 2 - f1 := by
     dsimp [u]
     field_simp [hd]
@@ -490,7 +559,7 @@ private lemma marden_strict_side {a b c f1 f2 : ℂ}
     (a + b) / 2 + (t : ℂ) * (b - a) - f2 := by
     rw [mul_add, hv0]
     ring
-  have hscaled := mul_lt_mul_of_pos_left (marden_normalized_strict huv huim ht)
+  have hscaled := mul_lt_mul_of_pos_left (marden_normalized_strict_path huv huim ht)
     (norm_pos_iff.mpr hd)
   calc
     ‖(a + b) / 2 - f1‖ + ‖(a + b) / 2 - f2‖ =
@@ -503,15 +572,19 @@ private lemma marden_strict_side {a b c f1 f2 : ℂ}
     _ = ‖(a + b) / 2 + (t : ℂ) * (b - a) - f1‖ +
       ‖(a + b) / 2 + (t : ℂ) * (b - a) - f2‖ := by rw [hut, hvt]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[marden_strict_side](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
+-/
+public abbrev MetaMathlibExt.marden_strict_side := @_root_.marden_strict_side_path
+
+
 
 /--
 [marden](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Marden.lean)
 -/
 @[path]
-lemma marden
+private lemma marden_path
   :
 -- imply
   ∀ (a b c : ℂ),
@@ -535,9 +608,9 @@ lemma marden
     ‖(c + a) / 2 + (t : ℂ) * (a - c) - f2‖) := by
 -- proof
   intro a b c h
-  obtain ⟨f1, f2, hroots, hsum, hprod⟩ := marden_critical_points a b c
-  have hmids := marden_midpoint_sums hsum hprod
-  have hcyclic := marden_cyclic_nondegenerate h
+  obtain ⟨f1, f2, hroots, hsum, hprod⟩ := marden_critical_points_path a b c
+  have hmids := marden_midpoint_sums_path hsum hprod
+  have hcyclic := marden_cyclic_nondegenerate_path h
   have hsum_bc : f1 + f2 = 2 * (b + c + a) / 3 := by rw [hsum]; ring
   have hprod_bc : f1 * f2 = (b * c + c * a + a * b) / 3 := by rw [hprod]; ring
   have hsum_ca : f1 + f2 = 2 * (c + a + b) / 3 := by rw [hsum]; ring
@@ -546,14 +619,12 @@ lemma marden
   refine ⟨f1, f2, L, hroots, rfl, ?_, ?_, ?_, ?_, ?_⟩
   · simpa [L] using hmids.1.symm
   · simpa [L] using hmids.2.symm
-  · simpa [L] using marden_strict_side h hsum hprod
+  · simpa [L] using marden_strict_side_path h hsum hprod
   · simpa [L, hmids.1] using
-    marden_strict_side hcyclic.1 hsum_bc hprod_bc
+    marden_strict_side_path hcyclic.1 hsum_bc hprod_bc
   · simpa [L, hmids.2] using
-    marden_strict_side hcyclic.2 hsum_ca hprod_ca
-
-end MetaMathlibExt
+    marden_strict_side_path hcyclic.2 hsum_ca hprod_ca
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

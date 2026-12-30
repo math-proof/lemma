@@ -1,27 +1,31 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.SylvesterSchur.ResidualLarge.PowerBounds
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.SylvesterSchur.ResidualLarge.PowerBounds
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [four_pow_eq_two_pow_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma four_pow_eq_two_pow_two_mul (n : ℕ) : 4 ^ n = 2 ^ (2 * n) := by
+private lemma main (n : ℕ) : 4 ^ n = 2 ^ (2 * n) := by
   rw [show 4 = 2 ^ 2 by norm_num, ← pow_mul]
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[four_pow_eq_two_pow_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.four_pow_eq_two_pow_two_mul := @_root_.main
+
 
 /--
 [scaled_ternary_bound_of_cancelled](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma scaled_ternary_bound_of_cancelled {n N A : ℕ}
+private lemma scaled_ternary_bound_of_cancelled_path {n N A : ℕ}
   (h : n * (2 ^ n * (n ^ n * 4 ^ A)) < N ^ n) :
   n * (2 ^ n * ((3 * n) ^ n * 4 ^ (n + A))) <
     3 ^ n * 4 ^ n * N ^ n := by
@@ -33,15 +37,18 @@ private lemma scaled_ternary_bound_of_cancelled {n N A : ℕ}
           ring
     _ < 3 ^ n * 4 ^ n * N ^ n := Nat.mul_lt_mul_of_pos_left h hpos
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[scaled_ternary_bound_of_cancelled](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.scaled_ternary_bound_of_cancelled := @_root_.scaled_ternary_bound_of_cancelled_path
+
 
 /--
 [cancelled_bound_of_base_pow_exponent_cap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma cancelled_bound_of_base_pow_exponent_cap {n N B A E : ℕ}
+private lemma cancelled_bound_of_base_pow_exponent_cap_path {n N B A E : ℕ}
   (hnpos : 0 < n) (hNlo : B * n < N) (hA : A ≤ E)
   (hbase : n * (2 ^ n * 4 ^ E) < B ^ n) :
   n * (2 ^ n * (n ^ n * 4 ^ A)) < N ^ n := by
@@ -60,15 +67,18 @@ private lemma cancelled_bound_of_base_pow_exponent_cap {n N B A E : ℕ}
   have hBN : (B * n) ^ n = B ^ n * n ^ n := by rw [Nat.mul_pow]
   exact hleft_le.trans_lt (hright_lt.trans_le (by simpa [hBN] using hBN_le))
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[cancelled_bound_of_base_pow_exponent_cap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.cancelled_bound_of_base_pow_exponent_cap := @_root_.cancelled_bound_of_base_pow_exponent_cap_path
+
 
 /--
 [cancelled_bound_of_base_pow_exponent_cap_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma cancelled_bound_of_base_pow_exponent_cap_le {n N B A E : ℕ}
+private lemma cancelled_bound_of_base_pow_exponent_cap_le_path {n N B A E : ℕ}
   (hnpos : 0 < n) (hNlo : B * n ≤ N) (hA : A ≤ E)
   (hbase : n * (2 ^ n * 4 ^ E) < B ^ n) :
   n * (2 ^ n * (n ^ n * 4 ^ A)) < N ^ n := by
@@ -87,22 +97,25 @@ private lemma cancelled_bound_of_base_pow_exponent_cap_le {n N B A E : ℕ}
   have hBN : (B * n) ^ n = B ^ n * n ^ n := by rw [Nat.mul_pow]
   exact hleft_le.trans_lt (hright_lt.trans_le (by simpa [hBN] using hBN_le))
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[cancelled_bound_of_base_pow_exponent_cap_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.cancelled_bound_of_base_pow_exponent_cap_le := @_root_.cancelled_bound_of_base_pow_exponent_cap_le_path
+
 
 /--
 [base_two_pow_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma base_two_pow_exp {b D E n : ℕ} (hn_self : n ≤ 2 ^ D)
+private lemma base_two_pow_exp_path {b D E n : ℕ} (hn_self : n ≤ 2 ^ D)
   (hExp : D + n + 2 * E < b * n) :
   n * (2 ^ n * 4 ^ E) < (2 ^ b) ^ n := by
   have hleft :
       n * (2 ^ n * 4 ^ E) ≤ 2 ^ D * (2 ^ n * 4 ^ E) :=
     Nat.mul_le_mul_right _ hn_self
   have hpow : 2 ^ D * (2 ^ n * 4 ^ E) = 2 ^ (D + n + 2 * E) := by
-    rw [four_pow_eq_two_pow_two_mul E]
+    rw [main E]
     rw [← pow_add, ← pow_add]
     congr 1
     ring
@@ -111,42 +124,49 @@ private lemma base_two_pow_exp {b D E n : ℕ} (hn_self : n ≤ 2 ^ D)
   have hrhs : 2 ^ (b * n) = (2 ^ b) ^ n := by rw [pow_mul]
   exact hleft.trans_lt (by simpa [hpow, hrhs] using hlt)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[base_two_pow_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.base_two_pow_exp := @_root_.base_two_pow_exp_path
+
 
 /--
 [self_le_two_pow_two_mul_div_one_twenty_eight_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma self_le_two_pow_two_mul_div_one_twenty_eight_add_one {n : ℕ}
+private lemma self_le_two_pow_two_mul_div_one_twenty_eight_add_one_path {n : ℕ}
   (hn : 512 ≤ n) :
   n ≤ 2 ^ (2 * (n / 128 + 1)) := by
   have hself := self_le_four_pow_div_one_twenty_eight_add_one hn
   have hpow : 4 ^ (n / 128 + 1) = 2 ^ (2 * (n / 128 + 1)) :=
-    four_pow_eq_two_pow_two_mul (n / 128 + 1)
+    main (n / 128 + 1)
   rw [hpow] at hself
   exact hself
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+
+/--
+[self_le_two_pow_two_mul_div_one_twenty_eight_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.self_le_two_pow_two_mul_div_one_twenty_eight_add_one := @_root_.self_le_two_pow_two_mul_div_one_twenty_eight_add_one_path
+
 
 /--
 [range_3_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma range_3_base_exp {n : ℕ} (hn : 945 ≤ n) :
+private lemma range_3_base_exp_path {n : ℕ} (hn : 945 ≤ n) :
   n * (2 ^ n * 4 ^ (4 * n / 15)) < 3 ^ n := by
   let D := 2 * (n / 128 + 1)
   have hn_self : n ≤ 2 ^ D := by
     dsimp [D]
-    exact self_le_two_pow_two_mul_div_one_twenty_eight_add_one (by omega : 512 ≤ n)
+    exact self_le_two_pow_two_mul_div_one_twenty_eight_add_one_path (by omega : 512 ≤ n)
   have hleft :
       n * (2 ^ n * 4 ^ (4 * n / 15)) ≤ 2 ^ D * (2 ^ n * 4 ^ (4 * n / 15)) :=
     Nat.mul_le_mul_right _ hn_self
   have hpow : 2 ^ D * (2 ^ n * 4 ^ (4 * n / 15)) =
       2 ^ (D + n + 2 * (4 * n / 15)) := by
-    rw [four_pow_eq_two_pow_two_mul (4 * n / 15)]
+    rw [main (4 * n / 15)]
     rw [← pow_add, ← pow_add]
     congr 1
     ring
@@ -159,82 +179,97 @@ private lemma range_3_base_exp {n : ℕ} (hn : 945 ≤ n) :
     rw [hpow]
     exact hlt.trans_le (two_pow_nineteen_mul_div_twelve_le_three_pow n))
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[range_3_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.range_3_base_exp := @_root_.range_3_base_exp_path
+
 
 /--
 [range_4_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma range_4_base_exp {n : ℕ} (hn : 945 ≤ n) :
+private lemma range_4_base_exp_path {n : ℕ} (hn : 945 ≤ n) :
   n * (2 ^ n * 4 ^ (2 * n / 5)) < 4 ^ n := by
   simpa using
-    base_two_pow_exp (b := 2) (D := 2 * (n / 128 + 1)) (E := 2 * n / 5)
-      (self_le_two_pow_two_mul_div_one_twenty_eight_add_one (by omega : 512 ≤ n))
+    base_two_pow_exp_path (b := 2) (D := 2 * (n / 128 + 1)) (E := 2 * n / 5)
+      (self_le_two_pow_two_mul_div_one_twenty_eight_add_one_path (by omega : 512 ≤ n))
       (by omega)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[range_4_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.range_4_base_exp := @_root_.range_4_base_exp_path
+
 
 /--
 [range_8_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma range_8_base_exp {n : ℕ} (hn : 945 ≤ n) :
+private lemma range_8_base_exp_path {n : ℕ} (hn : 945 ≤ n) :
   n * (2 ^ n * 4 ^ (3 * n / 4)) < 8 ^ n := by
   simpa using
-    base_two_pow_exp (b := 3) (D := 2 * (n / 128 + 1)) (E := 3 * n / 4)
-      (self_le_two_pow_two_mul_div_one_twenty_eight_add_one (by omega : 512 ≤ n))
+    base_two_pow_exp_path (b := 3) (D := 2 * (n / 128 + 1)) (E := 3 * n / 4)
+      (self_le_two_pow_two_mul_div_one_twenty_eight_add_one_path (by omega : 512 ≤ n))
       (by omega)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[range_8_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.range_8_base_exp := @_root_.range_8_base_exp_path
+
 
 /--
 [range_16_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma range_16_base_exp {n : ℕ} (hn : 945 ≤ n) :
+private lemma range_16_base_exp_path {n : ℕ} (hn : 945 ≤ n) :
   n * (2 ^ n * 4 ^ n) < 16 ^ n := by
   simpa using
-    base_two_pow_exp (b := 4) (D := 2 * (n / 128 + 1)) (E := n)
-      (self_le_two_pow_two_mul_div_one_twenty_eight_add_one (by omega : 512 ≤ n))
+    base_two_pow_exp_path (b := 4) (D := 2 * (n / 128 + 1)) (E := n)
+      (self_le_two_pow_two_mul_div_one_twenty_eight_add_one_path (by omega : 512 ≤ n))
       (by omega)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[range_16_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.range_16_base_exp := @_root_.range_16_base_exp_path
+
 
 /--
 [range_64_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma range_64_base_exp {n : ℕ} (hn : 945 ≤ n) :
+private lemma range_64_base_exp_path {n : ℕ} (hn : 945 ≤ n) :
   n * (2 ^ n * 4 ^ (9 * n / 4)) < 64 ^ n := by
   simpa using
-    base_two_pow_exp (b := 6) (D := 2 * (n / 128 + 1)) (E := 9 * n / 4)
-      (self_le_two_pow_two_mul_div_one_twenty_eight_add_one (by omega : 512 ≤ n))
+    base_two_pow_exp_path (b := 6) (D := 2 * (n / 128 + 1)) (E := 9 * n / 4)
+      (self_le_two_pow_two_mul_div_one_twenty_eight_add_one_path (by omega : 512 ≤ n))
       (by omega)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[range_64_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.range_64_base_exp := @_root_.range_64_base_exp_path
+
 
 /--
 [range_512_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma range_512_base_exp (n : ℕ) :
+private lemma range_512_base_exp_path (n : ℕ) :
   n * (2 ^ n * 4 ^ (3 * n)) < 512 ^ n := by
   have hn4 : n < 4 ^ n :=
     Nat.lt_of_lt_of_le Nat.lt_two_pow_self (Nat.pow_le_pow_left (by norm_num : 2 ≤ 4) n)
   have h4 : 4 ^ n = 2 ^ (2 * n) :=
-    four_pow_eq_two_pow_two_mul n
+    main n
   have h43 : 4 ^ (3 * n) = 2 ^ (2 * (3 * n)) :=
-    four_pow_eq_two_pow_two_mul (3 * n)
+    main (3 * n)
   have h512 : 512 ^ n = 2 ^ (9 * n) := by
     rw [show 512 = 2 ^ 9 by norm_num, ← pow_mul]
   calc
@@ -248,29 +283,34 @@ private lemma range_512_base_exp (n : ℕ) :
           ring
 
 
-end Nat.SylvesterSchur.Internal
+/--
+[range_512_base_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.range_512_base_exp := @_root_.range_512_base_exp_path
 
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [sqrt_le_self_of_le_sq_add_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma sqrt_le_self_of_le_sq_add_self {n N : ℕ} (hNhi : N ≤ n ^ 2 + n) :
+private lemma sqrt_le_self_of_le_sq_add_self_path {n N : ℕ} (hNhi : N ≤ n ^ 2 + n) :
   Nat.sqrt N ≤ n := by
   calc
     Nat.sqrt N ≤ Nat.sqrt (n ^ 2 + n) := Nat.sqrt_le_sqrt hNhi
     _ = n := Nat.sqrt_add_eq' n (by omega)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[sqrt_le_self_of_le_sq_add_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.sqrt_le_self_of_le_sq_add_self := @_root_.sqrt_le_self_of_le_sq_add_self_path
+
 
 /--
 [pow_six_step_of_ten_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma pow_six_step_of_ten_le {s : ℕ} (hs : 10 ≤ s) :
+private lemma pow_six_step_of_ten_le_path {s : ℕ} (hs : 10 ≤ s) :
   (s + 2) ^ 6 ≤ 4 * (s + 1) ^ 6 := by
   have hcube : (s + 2) ^ 3 ≤ 2 * (s + 1) ^ 3 := by
     nlinarith [hs, sq_nonneg (s : ℤ)]
@@ -280,37 +320,43 @@ private lemma pow_six_step_of_ten_le {s : ℕ} (hs : 10 ≤ s) :
     _ ≤ (2 * (s + 1) ^ 3) ^ 2 := hsquare
     _ = 4 * (s + 1) ^ 6 := by ring
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[pow_six_step_of_ten_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.pow_six_step_of_ten_le := @_root_.pow_six_step_of_ten_le_path
+
 
 /--
 [sqrt_succ_pow_six_le_two_pow_two_mul_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma sqrt_succ_pow_six_le_two_pow_two_mul_add_one {s : ℕ} (hs : 10 ≤ s) :
+private lemma sqrt_succ_pow_six_le_two_pow_two_mul_add_one_path {s : ℕ} (hs : 10 ≤ s) :
   (s + 1) ^ 6 ≤ 2 ^ (2 * s + 1) := by
   induction s, hs using Nat.le_induction with
   | base => norm_num
   | succ s hs ih =>
       calc
         (s + 1 + 1) ^ 6 = (s + 2) ^ 6 := by ring
-        _ ≤ 4 * (s + 1) ^ 6 := pow_six_step_of_ten_le hs
+        _ ≤ 4 * (s + 1) ^ 6 := pow_six_step_of_ten_le_path hs
         _ ≤ 4 * 2 ^ (2 * s + 1) := Nat.mul_le_mul_left 4 ih
         _ = 2 ^ (2 * (s + 1) + 1) := by
           rw [show 4 = 2 ^ 2 by norm_num, ← pow_add]
           congr 1
           ring
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[sqrt_succ_pow_six_le_two_pow_two_mul_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.sqrt_succ_pow_six_le_two_pow_two_mul_add_one := @_root_.sqrt_succ_pow_six_le_two_pow_two_mul_add_one_path
+
 
 /--
 [log_two_le_two_mul_sqrt_nthRoot_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma log_two_le_two_mul_sqrt_nthRoot_three {N : ℕ}
+private lemma log_two_le_two_mul_sqrt_nthRoot_three_path {N : ℕ}
   (hc : 100 ≤ Nat.nthRoot 3 N) :
   Nat.log 2 N ≤ 2 * Nat.sqrt (Nat.nthRoot 3 N) := by
   let c := Nat.nthRoot 3 N
@@ -330,21 +376,24 @@ private lemma log_two_le_two_mul_sqrt_nthRoot_three {N : ℕ}
       (c + 1) ^ 3 ≤ ((s + 1) ^ 2) ^ 3 := Nat.pow_le_pow_left hc_succ 3
       _ = (s + 1) ^ 6 := by ring
   have hpow : (c + 1) ^ 3 ≤ 2 ^ (2 * s + 1) :=
-    hcube.trans (sqrt_succ_pow_six_le_two_pow_two_mul_add_one hs10)
+    hcube.trans (sqrt_succ_pow_six_le_two_pow_two_mul_add_one_path hs10)
   have hloglt : Nat.log 2 N < 2 * s + 1 :=
     Nat.log_lt_of_lt_pow' (by omega) (hNlt.trans_le hpow)
   dsimp [c, s] at hloglt ⊢
   omega
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[log_two_le_two_mul_sqrt_nthRoot_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.log_two_le_two_mul_sqrt_nthRoot_three := @_root_.log_two_le_two_mul_sqrt_nthRoot_three_path
+
 
 /--
 [nthRoot_three_mul_log_le_of_nthRoot_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_of_nthRoot_lt {N A e M : ℕ}
+private lemma nthRoot_three_mul_log_le_of_nthRoot_lt_path {N A e M : ℕ}
   (hroot : Nat.nthRoot 3 N < A) (hpow : A ^ 3 ≤ 2 ^ e) (he : e ≠ 0)
   (hbound : (A - 1) * (e - 1) ≤ M) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ M := by
@@ -356,15 +405,18 @@ private lemma nthRoot_three_mul_log_le_of_nthRoot_lt {N A e M : ℕ}
   have hlog_le : Nat.log 2 N ≤ e - 1 := by omega
   exact (Nat.mul_le_mul hroot_le hlog_le).trans hbound
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_of_nthRoot_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_of_nthRoot_lt := @_root_.nthRoot_three_mul_log_le_of_nthRoot_lt_path
+
 
 /--
 [nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt {N A e : ℕ}
+private lemma nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt_path {N A e : ℕ}
   (hroot : Nat.nthRoot 3 N < A) (hpow : A ^ 3 ≤ 2 ^ e) (he : e ≠ 0) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ Nat.nthRoot 3 N * (e - 1) := by
   have hNlt : N < A ^ 3 := by
@@ -373,42 +425,48 @@ private lemma nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt {N A e : ℕ}
     Nat.log_lt_of_lt_pow' he (hNlt.trans_le hpow)
   exact Nat.mul_le_mul_left _ (by omega)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt := @_root_.nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt_path
+
 
 /--
 [nthRoot_three_pow_le_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_pow_le_of_le {N M : ℕ} (hNM : N ≤ M) :
+private lemma nthRoot_three_pow_le_of_le_path {N M : ℕ} (hNM : N ≤ M) :
   (Nat.nthRoot 3 N) ^ 3 ≤ M :=
   (Nat.pow_nthRoot_le (Or.inl (by norm_num : 3 ≠ 0))).trans hNM
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_pow_le_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_pow_le_of_le := @_root_.nthRoot_three_pow_le_of_le_path
+
 
 /--
 [first_residual_large_root_log_le_two_mul_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_root_log_le_two_mul_self {n N : ℕ}
+private lemma first_residual_large_root_log_le_two_mul_self_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ n ^ 2 + n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 2 * n := by
   let c := Nat.nthRoot 3 N
   let s := Nat.sqrt c
   have hc3n : c ^ 3 ≤ n ^ 2 + n := by
-    simpa [c] using nthRoot_three_pow_le_of_le hNhi
+    simpa [c] using nthRoot_three_pow_le_of_le_path hNhi
   by_cases hc100lt : c < 100
   · simpa [c] using
-      nthRoot_three_mul_log_le_of_nthRoot_lt
+      nthRoot_three_mul_log_le_of_nthRoot_lt_path
         (N := N) (A := 100) (e := 20) (M := 2 * n)
         (by simpa [c] using hc100lt) (by norm_num) (by norm_num) (by omega)
   · have hc100 : 100 ≤ c := by omega
     have hlog : Nat.log 2 N ≤ 2 * s := by
       dsimp [s, c]
-      exact log_two_le_two_mul_sqrt_nthRoot_three (N := N) (by simpa [c] using hc100)
+      exact log_two_le_two_mul_sqrt_nthRoot_three_path (N := N) (by simpa [c] using hc100)
     have hs2 : s ^ 2 ≤ c := by
       dsimp [s]
       exact Nat.sqrt_le' c
@@ -420,37 +478,43 @@ private lemma first_residual_large_root_log_le_two_mul_self {n N : ℕ}
         _ ≤ n ^ 2 + n := hc3n
     have hcsn : c * s ≤ n := by
       simpa [Nat.sqrt_eq'] using
-        sqrt_le_self_of_le_sq_add_self (n := n) (N := (c * s) ^ 2) hcs_sq
+        sqrt_le_self_of_le_sq_add_self_path (n := n) (N := (c * s) ^ 2) hcs_sq
     calc
       c * Nat.log 2 N ≤ c * (2 * s) := Nat.mul_le_mul_left c hlog
       _ = 2 * (c * s) := by ring
       _ ≤ 2 * n := Nat.mul_le_mul_left 2 hcsn
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_root_log_le_two_mul_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_root_log_le_two_mul_self := @_root_.first_residual_large_root_log_le_two_mul_self_path
+
 
 /--
 [first_residual_large_exponent_le_three_mul_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_exponent_le_three_mul_self {n N : ℕ}
+private lemma first_residual_large_exponent_le_three_mul_self_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ n ^ 2 + n) :
   Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n := by
-  have hsqrt : Nat.sqrt N ≤ n := sqrt_le_self_of_le_sq_add_self hNhi
+  have hsqrt : Nat.sqrt N ≤ n := sqrt_le_self_of_le_sq_add_self_path hNhi
   have hroot_log : Nat.nthRoot 3 N * Nat.log 2 N ≤ 2 * n :=
-    first_residual_large_root_log_le_two_mul_self hn hNhi
+    first_residual_large_root_log_le_two_mul_self_path hn hNhi
   omega
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_exponent_le_three_mul_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_exponent_le_three_mul_self := @_root_.first_residual_large_exponent_le_three_mul_self_path
+
 
 /--
 [sqrt_le_div_of_sq_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma sqrt_le_div_of_sq_mul_le {a B n N : ℕ} (ha : 0 < a)
+private lemma sqrt_le_div_of_sq_mul_le_path {a B n N : ℕ} (ha : 0 < a)
   (hpoly : a ^ 2 * (B * n) ≤ n ^ 2) (hNhi : N ≤ B * n) :
   Nat.sqrt N ≤ n / a := by
   let s := Nat.sqrt N
@@ -468,15 +532,18 @@ private lemma sqrt_le_div_of_sq_mul_le {a B n N : ℕ} (ha : 0 < a)
   rw [Nat.le_div_iff_mul_le ha]
   simpa [s, Nat.mul_comm] using hle
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[sqrt_le_div_of_sq_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.sqrt_le_div_of_sq_mul_le := @_root_.sqrt_le_div_of_sq_mul_le_path
+
 
 /--
 [sqrt_le_div_fifteen_of_le_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-lemma sqrt_le_div_fifteen_of_le_four_mul
+private lemma sqrt_le_div_fifteen_of_le_four_mul_path
   {n N : ℕ}
 -- given
   (hn : 900 ≤ n)
@@ -484,18 +551,21 @@ lemma sqrt_le_div_fifteen_of_le_four_mul
 -- imply
   Nat.sqrt N ≤ n / 15 := by
 -- proof
-  exact sqrt_le_div_of_sq_mul_le (a := 15) (B := 4) (by norm_num)
+  exact sqrt_le_div_of_sq_mul_le_path (a := 15) (B := 4) (by norm_num)
     (by nlinarith [hn]) hNhi
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[sqrt_le_div_fifteen_of_le_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.sqrt_le_div_fifteen_of_le_four_mul := @_root_.sqrt_le_div_fifteen_of_le_four_mul_path
+
 
 /--
 [const_log_product_le_one_fifth_of_le_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma const_log_product_le_one_fifth_of_le_four_mul {c n m : ℕ}
+private lemma const_log_product_le_one_fifth_of_le_four_mul_path {c n m : ℕ}
   (hquad : 20 * m ≤ c ^ 2) (hc3n : c ^ 3 ≤ 4 * n) :
   c * m ≤ n / 5 := by
   rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 5)]
@@ -510,34 +580,40 @@ private lemma const_log_product_le_one_fifth_of_le_four_mul {c n m : ℕ}
       _ ≤ 4 * n := hc3n
   · norm_num
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[const_log_product_le_one_fifth_of_le_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.const_log_product_le_one_fifth_of_le_four_mul := @_root_.const_log_product_le_one_fifth_of_le_four_mul_path
+
 
 /--
 [nthRoot_three_mul_log_le_one_fifth_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_one_fifth_of_lt {n N A e m : ℕ}
+private lemma nthRoot_three_mul_log_le_one_fifth_of_lt_path {n N A e m : ℕ}
   (hroot : Nat.nthRoot 3 N < A) (hpow : A ^ 3 ≤ 2 ^ e) (he : e ≠ 0)
   (hpred : e - 1 ≤ m)
   (hquad : 20 * m ≤ (Nat.nthRoot 3 N) ^ 2)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 4 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ n / 5 := by
   have hlog :=
-    nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt hroot hpow he
+    nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt_path hroot hpow he
   exact hlog.trans <| (Nat.mul_le_mul_left _ hpred).trans <|
-    const_log_product_le_one_fifth_of_le_four_mul hquad hc3n
+    const_log_product_le_one_fifth_of_le_four_mul_path hquad hc3n
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_one_fifth_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_one_fifth_of_lt := @_root_.nthRoot_three_mul_log_le_one_fifth_of_lt_path
+
 
 /--
 [nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge
+private lemma nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge_path
   {n N : ℕ} (hroot : 100 ≤ Nat.nthRoot 3 N)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 4 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ n / 5 := by
@@ -545,7 +621,7 @@ private lemma nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge
   let s := Nat.sqrt c
   have hlog : Nat.log 2 N ≤ 2 * s := by
     dsimp [s, c]
-    exact log_two_le_two_mul_sqrt_nthRoot_three (N := N) (by simpa [c] using hroot)
+    exact log_two_le_two_mul_sqrt_nthRoot_three_path (N := N) (by simpa [c] using hroot)
   have hs_le_c : s ≤ c := by
     dsimp [s]
     exact Nat.sqrt_le_self c
@@ -571,15 +647,18 @@ private lemma nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge
     c * Nat.log 2 N ≤ c * (2 * s) := Nat.mul_le_mul_left c hlog
     _ ≤ n / 5 := htarget
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge := @_root_.nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge_path
+
 
 /--
 [nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen
+private lemma nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen_path
   {n N : ℕ} (hroot16 : 16 ≤ Nat.nthRoot 3 N)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 4 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ n / 5 := by
@@ -587,42 +666,45 @@ private lemma nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen
   have hc16 : 16 ≤ c := by simpa [c] using hroot16
   by_cases hc20lt : c < 20
   · simpa [c] using
-      nthRoot_three_mul_log_le_one_fifth_of_lt
+      nthRoot_three_mul_log_le_one_fifth_of_lt_path
         (N := N) (A := 20) (e := 13) (m := 12)
         (by simpa [c] using hc20lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [hc16]) (by simpa [c] using hc3n)
   by_cases hc32lt : c < 32
   · simpa [c] using
-      nthRoot_three_mul_log_le_one_fifth_of_lt
+      nthRoot_three_mul_log_le_one_fifth_of_lt_path
         (N := N) (A := 32) (e := 15) (m := 14)
         (by simpa [c] using hc32lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [Nat.le_of_not_gt hc20lt]) (by simpa [c] using hc3n)
   by_cases hc64lt : c < 64
   · simpa [c] using
-      nthRoot_three_mul_log_le_one_fifth_of_lt
+      nthRoot_three_mul_log_le_one_fifth_of_lt_path
         (N := N) (A := 64) (e := 18) (m := 17)
         (by simpa [c] using hc64lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [Nat.le_of_not_gt hc32lt]) (by simpa [c] using hc3n)
   by_cases hc100lt : c < 100
   · simpa [c] using
-      nthRoot_three_mul_log_le_one_fifth_of_lt
+      nthRoot_three_mul_log_le_one_fifth_of_lt_path
         (N := N) (A := 100) (e := 20) (m := 19)
         (by simpa [c] using hc100lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [Nat.le_of_not_gt hc64lt]) (by simpa [c] using hc3n)
   have hc100 : 100 ≤ c := by omega
   simpa [c] using
-    nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge
+    nthRoot_three_mul_log_le_one_fifth_of_nthRoot_ge_path
       (N := N) (n := n) (by simpa [c] using hc100) (by simpa [c] using hc3n)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen := @_root_.nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen_path
+
 
 /--
 [nthRoot_three_mul_log_le_one_fifth_of_le_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-lemma nthRoot_three_mul_log_le_one_fifth_of_le_four_mul
+private lemma nthRoot_three_mul_log_le_one_fifth_of_le_four_mul_path
   {n N : ℕ}
 -- given
   (hn : 945 ≤ n)
@@ -632,56 +714,64 @@ lemma nthRoot_three_mul_log_le_one_fifth_of_le_four_mul
 -- proof
   let c := Nat.nthRoot 3 N
   have hc3n : c ^ 3 ≤ 4 * n := by
-    simpa [c] using nthRoot_three_pow_le_of_le hNhi
+    simpa [c] using nthRoot_three_pow_le_of_le_path hNhi
   by_cases hc16lt : c < 16
   · simpa [c] using
-      nthRoot_three_mul_log_le_of_nthRoot_lt
+      nthRoot_three_mul_log_le_of_nthRoot_lt_path
         (N := N) (A := 16) (e := 12) (M := n / 5)
         (by simpa [c] using hc16lt) (by norm_num) (by norm_num) (by omega)
-  exact nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen
+  exact nthRoot_three_mul_log_le_one_fifth_of_ge_sixteen_path
     (by simpa [c] using Nat.le_of_not_gt hc16lt) (by simpa [c] using hc3n)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_one_fifth_of_le_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_one_fifth_of_le_four_mul := @_root_.nthRoot_three_mul_log_le_one_fifth_of_le_four_mul_path
+
 
 /--
 [first_residual_large_exponent_le_four_fifteenths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_exponent_le_four_fifteenths {n N : ℕ}
+private lemma first_residual_large_exponent_le_four_fifteenths_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ 4 * n) :
   Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N ≤ 4 * n / 15 := by
   have hsqrt : Nat.sqrt N ≤ n / 15 :=
-    sqrt_le_div_fifteen_of_le_four_mul (by omega : 900 ≤ n) hNhi
+    sqrt_le_div_fifteen_of_le_four_mul_path (by omega : 900 ≤ n) hNhi
   have hroot_log : Nat.nthRoot 3 N * Nat.log 2 N ≤ n / 5 :=
-    nthRoot_three_mul_log_le_one_fifth_of_le_four_mul hn hNhi
+    nthRoot_three_mul_log_le_one_fifth_of_le_four_mul_path hn hNhi
   omega
 
 
-end Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_exponent_le_four_fifteenths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_exponent_le_four_fifteenths := @_root_.first_residual_large_exponent_le_four_fifteenths_path
 
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [sqrt_le_div_ten_of_le_eight_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma sqrt_le_div_ten_of_le_eight_mul {n N : ℕ} (hn : 800 ≤ n)
+private lemma sqrt_le_div_ten_of_le_eight_mul_path {n N : ℕ} (hn : 800 ≤ n)
   (hNhi : N ≤ 8 * n) :
   Nat.sqrt N ≤ n / 10 := by
-  exact sqrt_le_div_of_sq_mul_le (a := 10) (B := 8) (by norm_num)
+  exact sqrt_le_div_of_sq_mul_le_path (a := 10) (B := 8) (by norm_num)
     (by nlinarith [hn]) hNhi
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[sqrt_le_div_ten_of_le_eight_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.sqrt_le_div_ten_of_le_eight_mul := @_root_.sqrt_le_div_ten_of_le_eight_mul_path
+
 
 /--
 [cube_succ_le_two_pow_three_mul_div_four_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma cube_succ_le_two_pow_three_mul_div_four_add_one {c : ℕ} (hc : 15 ≤ c) :
+private lemma cube_succ_le_two_pow_three_mul_div_four_add_one_path {c : ℕ} (hc : 15 ≤ c) :
   (c + 1) ^ 3 ≤ 2 ^ (3 * c / 4 + 1) := by
   induction c using Nat.strong_induction_on with
   | h c ih =>
@@ -703,15 +793,18 @@ private lemma cube_succ_le_two_pow_three_mul_div_four_add_one {c : ℕ} (hc : 15
         ring
       exact hpoly.trans (by simpa [hpow] using Nat.mul_le_mul_left 8 hprev)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[cube_succ_le_two_pow_three_mul_div_four_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.cube_succ_le_two_pow_three_mul_div_four_add_one := @_root_.cube_succ_le_two_pow_three_mul_div_four_add_one_path
+
 
 /--
 [log_two_le_three_mul_nthRoot_three_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma log_two_le_three_mul_nthRoot_three_div_four {N : ℕ}
+private lemma log_two_le_three_mul_nthRoot_three_div_four_path {N : ℕ}
   (hc : 15 ≤ Nat.nthRoot 3 N) :
   Nat.log 2 N ≤ 3 * Nat.nthRoot 3 N / 4 := by
   let c := Nat.nthRoot 3 N
@@ -719,21 +812,24 @@ private lemma log_two_le_three_mul_nthRoot_three_div_four {N : ℕ}
     dsimp [c]
     exact (Nat.nthRoot_lt_iff (by norm_num : 3 ≠ 0)).mp (Nat.lt_succ_self _)
   have hcube : (c + 1) ^ 3 ≤ 2 ^ (3 * c / 4 + 1) :=
-    cube_succ_le_two_pow_three_mul_div_four_add_one (by simpa [c] using hc)
+    cube_succ_le_two_pow_three_mul_div_four_add_one_path (by simpa [c] using hc)
   have hloglt : Nat.log 2 N < 3 * c / 4 + 1 :=
     Nat.log_lt_of_lt_pow' (by omega) (hNlt.trans_le hcube)
   dsimp [c] at hloglt ⊢
   omega
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[log_two_le_three_mul_nthRoot_three_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.log_two_le_three_mul_nthRoot_three_div_four := @_root_.log_two_le_three_mul_nthRoot_three_div_four_path
+
 
 /--
 [mul_three_mul_div_four_le_mul_div_of_scaled_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma mul_three_mul_div_four_le_mul_div_of_scaled_sq {a b c n : ℕ}
+private lemma mul_three_mul_div_four_le_mul_div_of_scaled_sq_path {a b c n : ℕ}
   (hb : 0 < b) (hsq : 3 * b * c ^ 2 ≤ 4 * (a * n)) :
   c * (3 * c / 4) ≤ a * n / b := by
   have hdivmul : 4 * (3 * c / 4) ≤ 3 * c := by
@@ -748,154 +844,176 @@ private lemma mul_three_mul_div_four_le_mul_div_of_scaled_sq {a b c n : ℕ}
       _ ≤ 4 * (a * n) := hsq
   · norm_num
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[mul_three_mul_div_four_le_mul_div_of_scaled_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.mul_three_mul_div_four_le_mul_div_of_scaled_sq := @_root_.mul_three_mul_div_four_le_mul_div_of_scaled_sq_path
+
 
 /--
 [nthRoot_three_mul_log_le_mul_div_of_scaled_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_mul_div_of_scaled_sq {a b n N : ℕ}
+private lemma nthRoot_three_mul_log_le_mul_div_of_scaled_sq_path {a b n N : ℕ}
   (hroot : 15 ≤ Nat.nthRoot 3 N) (hb : 0 < b)
   (hsq : 3 * b * (Nat.nthRoot 3 N) ^ 2 ≤ 4 * (a * n)) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ a * n / b := by
   let c := Nat.nthRoot 3 N
   have hlog : Nat.log 2 N ≤ 3 * c / 4 := by
     dsimp [c]
-    exact log_two_le_three_mul_nthRoot_three_div_four (N := N) (by simpa [c] using hroot)
+    exact log_two_le_three_mul_nthRoot_three_div_four_path (N := N) (by simpa [c] using hroot)
   calc
     c * Nat.log 2 N ≤ c * (3 * c / 4) := Nat.mul_le_mul_left c hlog
-    _ ≤ a * n / b := mul_three_mul_div_four_le_mul_div_of_scaled_sq
+    _ ≤ a * n / b := mul_three_mul_div_four_le_mul_div_of_scaled_sq_path
       (a := a) (b := b) hb (by simpa [c] using hsq)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_mul_div_of_scaled_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_mul_div_of_scaled_sq := @_root_.nthRoot_three_mul_log_le_mul_div_of_scaled_sq_path
+
 
 /--
 [first_residual_large_root_log_le_three_tenths_of_le_eight_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_root_log_le_three_tenths_of_le_eight_mul {n N : ℕ}
+private lemma first_residual_large_root_log_le_three_tenths_of_le_eight_mul_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ 8 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 10 := by
   let c := Nat.nthRoot 3 N
   by_cases hc20 : c < 20
   · simpa [c] using
-      nthRoot_three_mul_log_le_of_nthRoot_lt
+      nthRoot_three_mul_log_le_of_nthRoot_lt_path
         (N := N) (A := 20) (e := 13) (M := 3 * n / 10)
         (by simpa [c] using hc20) (by norm_num) (by norm_num) (by omega)
   · have hc20le : 20 ≤ c := by omega
     have hc15 : 15 ≤ c := by omega
     have hc3n : c ^ 3 ≤ 8 * n := by
-      simpa [c] using nthRoot_three_pow_le_of_le hNhi
+      simpa [c] using nthRoot_three_pow_le_of_le_path hNhi
     have h5 : 5 * c ^ 2 ≤ 2 * n := by
       nlinarith [hc20le, hc3n]
     simpa [c] using
-      nthRoot_three_mul_log_le_mul_div_of_scaled_sq (a := 3) (b := 10) (n := n)
+      nthRoot_three_mul_log_le_mul_div_of_scaled_sq_path (a := 3) (b := 10) (n := n)
         (N := N) (by simpa [c] using hc15) (by norm_num) (by nlinarith [h5])
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_root_log_le_three_tenths_of_le_eight_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_root_log_le_three_tenths_of_le_eight_mul := @_root_.first_residual_large_root_log_le_three_tenths_of_le_eight_mul_path
+
 
 /--
 [first_residual_large_exponent_le_two_fifths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_exponent_le_two_fifths {n N : ℕ}
+private lemma first_residual_large_exponent_le_two_fifths_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ 8 * n) :
   Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N ≤ 2 * n / 5 := by
   have hsqrt : Nat.sqrt N ≤ n / 10 :=
-    sqrt_le_div_ten_of_le_eight_mul (by omega : 800 ≤ n) hNhi
+    sqrt_le_div_ten_of_le_eight_mul_path (by omega : 800 ≤ n) hNhi
   have hroot_log : Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 10 :=
-    first_residual_large_root_log_le_three_tenths_of_le_eight_mul hn hNhi
+    first_residual_large_root_log_le_three_tenths_of_le_eight_mul_path hn hNhi
   omega
 
 
-end Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_exponent_le_two_fifths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_exponent_le_two_fifths := @_root_.first_residual_large_exponent_le_two_fifths_path
 
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [sqrt_le_div_seven_of_le_sixteen_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma sqrt_le_div_seven_of_le_sixteen_mul {n N : ℕ} (hn : 784 ≤ n)
+private lemma sqrt_le_div_seven_of_le_sixteen_mul_path {n N : ℕ} (hn : 784 ≤ n)
   (hNhi : N ≤ 16 * n) :
   Nat.sqrt N ≤ n / 7 := by
-  exact sqrt_le_div_of_sq_mul_le (a := 7) (B := 16) (by norm_num)
+  exact sqrt_le_div_of_sq_mul_le_path (a := 7) (B := 16) (by norm_num)
     (by nlinarith [hn]) hNhi
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[sqrt_le_div_seven_of_le_sixteen_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.sqrt_le_div_seven_of_le_sixteen_mul := @_root_.sqrt_le_div_seven_of_le_sixteen_mul_path
+
 
 /--
 [first_residual_large_root_log_le_three_fifths_of_le_sixteen_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_root_log_le_three_fifths_of_le_sixteen_mul {n N : ℕ}
+private lemma first_residual_large_root_log_le_three_fifths_of_le_sixteen_mul_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ 16 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 5 := by
   let c := Nat.nthRoot 3 N
   by_cases hc20 : c < 20
   · simpa [c] using
-      nthRoot_three_mul_log_le_of_nthRoot_lt
+      nthRoot_three_mul_log_le_of_nthRoot_lt_path
         (N := N) (A := 20) (e := 13) (M := 3 * n / 5)
         (by simpa [c] using hc20) (by norm_num) (by norm_num) (by omega)
   · have hc20le : 20 ≤ c := by omega
     have hc15 : 15 ≤ c := by omega
     have hc3n : c ^ 3 ≤ 16 * n := by
-      simpa [c] using nthRoot_three_pow_le_of_le hNhi
+      simpa [c] using nthRoot_three_pow_le_of_le_path hNhi
     have h5 : 5 * c ^ 2 ≤ 4 * n := by
       nlinarith [hc20le, hc3n]
     simpa [c] using
-      nthRoot_three_mul_log_le_mul_div_of_scaled_sq (a := 3) (b := 5) (n := n)
+      nthRoot_three_mul_log_le_mul_div_of_scaled_sq_path (a := 3) (b := 5) (n := n)
         (N := N) (by simpa [c] using hc15) (by norm_num) (by nlinarith [h5])
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_root_log_le_three_fifths_of_le_sixteen_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_root_log_le_three_fifths_of_le_sixteen_mul := @_root_.first_residual_large_root_log_le_three_fifths_of_le_sixteen_mul_path
+
 
 /--
 [first_residual_large_exponent_le_three_fourths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_exponent_le_three_fourths {n N : ℕ}
+private lemma first_residual_large_exponent_le_three_fourths_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ 16 * n) :
   Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 4 := by
   have hsqrt : Nat.sqrt N ≤ n / 7 :=
-    sqrt_le_div_seven_of_le_sixteen_mul (by omega : 784 ≤ n) hNhi
+    sqrt_le_div_seven_of_le_sixteen_mul_path (by omega : 784 ≤ n) hNhi
   have hroot_log : Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 5 :=
-    first_residual_large_root_log_le_three_fifths_of_le_sixteen_mul hn hNhi
+    first_residual_large_root_log_le_three_fifths_of_le_sixteen_mul_path hn hNhi
   omega
 
 
-end Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_exponent_le_three_fourths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_exponent_le_three_fourths := @_root_.first_residual_large_exponent_le_three_fourths_path
 
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [sqrt_le_div_three_of_le_sixty_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma sqrt_le_div_three_of_le_sixty_four_mul {n N : ℕ} (hn : 576 ≤ n)
+private lemma sqrt_le_div_three_of_le_sixty_four_mul_path {n N : ℕ} (hn : 576 ≤ n)
   (hNhi : N ≤ 64 * n) :
   Nat.sqrt N ≤ n / 3 := by
-  exact sqrt_le_div_of_sq_mul_le (a := 3) (B := 64) (by norm_num)
+  exact sqrt_le_div_of_sq_mul_le_path (a := 3) (B := 64) (by norm_num)
     (by nlinarith [hn]) hNhi
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[sqrt_le_div_three_of_le_sixty_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.sqrt_le_div_three_of_le_sixty_four_mul := @_root_.sqrt_le_div_three_of_le_sixty_four_mul_path
+
 
 /--
 [const_log_product_le_two_thirds_of_le_sixty_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma const_log_product_le_two_thirds_of_le_sixty_four_mul {c n m : ℕ}
+private lemma const_log_product_le_two_thirds_of_le_sixty_four_mul_path {c n m : ℕ}
   (hquad : 96 * m ≤ c ^ 2) (hc3n : c ^ 3 ≤ 64 * n) :
   c * m ≤ 2 * n / 3 := by
   rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 3)]
@@ -911,34 +1029,40 @@ private lemma const_log_product_le_two_thirds_of_le_sixty_four_mul {c n m : ℕ}
       _ = 32 * (2 * n) := by ring
   · norm_num
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[const_log_product_le_two_thirds_of_le_sixty_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.const_log_product_le_two_thirds_of_le_sixty_four_mul := @_root_.const_log_product_le_two_thirds_of_le_sixty_four_mul_path
+
 
 /--
 [nthRoot_three_mul_log_le_two_thirds_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_two_thirds_of_lt {n N A e m : ℕ}
+private lemma nthRoot_three_mul_log_le_two_thirds_of_lt_path {n N A e m : ℕ}
   (hroot : Nat.nthRoot 3 N < A) (hpow : A ^ 3 ≤ 2 ^ e) (he : e ≠ 0)
   (hpred : e - 1 ≤ m)
   (hquad : 96 * m ≤ (Nat.nthRoot 3 N) ^ 2)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 64 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 2 * n / 3 := by
   have hlog :=
-    nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt hroot hpow he
+    nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt_path hroot hpow he
   exact hlog.trans <| (Nat.mul_le_mul_left _ hpred).trans <|
-    const_log_product_le_two_thirds_of_le_sixty_four_mul hquad hc3n
+    const_log_product_le_two_thirds_of_le_sixty_four_mul_path hquad hc3n
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_two_thirds_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_two_thirds_of_lt := @_root_.nthRoot_three_mul_log_le_two_thirds_of_lt_path
+
 
 /--
 [nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge
+private lemma nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge_path
   {n N : ℕ} (hroot : 72 ≤ Nat.nthRoot 3 N)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 64 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 2 * n / 3 := by
@@ -961,72 +1085,80 @@ private lemma nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge
         _ = 8 * (8 * n) := by ring
     · norm_num
   simpa [c] using
-    nthRoot_three_mul_log_le_mul_div_of_scaled_sq (a := 2) (b := 3) (n := n)
+    nthRoot_three_mul_log_le_mul_div_of_scaled_sq_path (a := 2) (b := 3) (n := n)
       (N := N) (by simpa [c] using hc15) (by norm_num) (by nlinarith [hsquare])
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge := @_root_.nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge_path
+
 
 /--
 [first_residual_large_root_log_le_two_thirds_of_le_sixty_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_root_log_le_two_thirds_of_le_sixty_four_mul {n N : ℕ}
+private lemma first_residual_large_root_log_le_two_thirds_of_le_sixty_four_mul_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ 64 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 2 * n / 3 := by
   let c := Nat.nthRoot 3 N
   have hc3n : c ^ 3 ≤ 64 * n := by
-    simpa [c] using nthRoot_three_pow_le_of_le hNhi
+    simpa [c] using nthRoot_three_pow_le_of_le_path hNhi
   by_cases hc40lt : c < 40
   · simpa [c] using
-      nthRoot_three_mul_log_le_of_nthRoot_lt
+      nthRoot_three_mul_log_le_of_nthRoot_lt_path
         (N := N) (A := 40) (e := 16) (M := 2 * n / 3)
         (by simpa [c] using hc40lt) (by norm_num) (by norm_num) (by omega)
   by_cases hc42lt : c < 42
   · simpa [c] using
-      nthRoot_three_mul_log_le_two_thirds_of_lt
+      nthRoot_three_mul_log_le_two_thirds_of_lt_path
         (N := N) (A := 42) (e := 17) (m := 16)
         (by simpa [c] using hc42lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [Nat.le_of_not_gt hc40lt]) (by simpa [c] using hc3n)
   by_cases hc72lt : c < 72
   · simpa [c] using
-      nthRoot_three_mul_log_le_two_thirds_of_lt
+      nthRoot_three_mul_log_le_two_thirds_of_lt_path
         (N := N) (A := 72) (e := 19) (m := 18)
         (by simpa [c] using hc72lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [Nat.le_of_not_gt hc42lt]) (by simpa [c] using hc3n)
   · have hc72 : 72 ≤ c := by omega
     simpa [c] using
-      nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge
+      nthRoot_three_mul_log_le_two_thirds_of_nthRoot_ge_path
         (N := N) (n := n) (by simpa [c] using hc72) (by simpa [c] using hc3n)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_root_log_le_two_thirds_of_le_sixty_four_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_root_log_le_two_thirds_of_le_sixty_four_mul := @_root_.first_residual_large_root_log_le_two_thirds_of_le_sixty_four_mul_path
+
 
 /--
 [first_residual_large_exponent_le_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_exponent_le_self {n N : ℕ}
+private lemma first_residual_large_exponent_le_self_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ 64 * n) :
   Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N ≤ n := by
   have hsqrt : Nat.sqrt N ≤ n / 3 :=
-    sqrt_le_div_three_of_le_sixty_four_mul (by omega : 576 ≤ n) hNhi
+    sqrt_le_div_three_of_le_sixty_four_mul_path (by omega : 576 ≤ n) hNhi
   have hroot_log : Nat.nthRoot 3 N * Nat.log 2 N ≤ 2 * n / 3 :=
-    first_residual_large_root_log_le_two_thirds_of_le_sixty_four_mul hn hNhi
+    first_residual_large_root_log_le_two_thirds_of_le_sixty_four_mul_path hn hNhi
   omega
 
 
-end Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_exponent_le_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_exponent_le_self := @_root_.first_residual_large_exponent_le_self_path
 
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [sqrt_le_three_mul_div_four_of_le_five_twelve_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma sqrt_le_three_mul_div_four_of_le_five_twelve_mul {n N : ℕ} (hn : 911 ≤ n)
+private lemma sqrt_le_three_mul_div_four_of_le_five_twelve_mul_path {n N : ℕ} (hn : 911 ≤ n)
   (hNhi : N ≤ 512 * n) :
   Nat.sqrt N ≤ 3 * n / 4 := by
   let s := Nat.sqrt N
@@ -1045,15 +1177,18 @@ private lemma sqrt_le_three_mul_div_four_of_le_five_twelve_mul {n N : ℕ} (hn :
   rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 4)]
   simpa [s, Nat.mul_comm] using h4
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[sqrt_le_three_mul_div_four_of_le_five_twelve_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.sqrt_le_three_mul_div_four_of_le_five_twelve_mul := @_root_.sqrt_le_three_mul_div_four_of_le_five_twelve_mul_path
+
 
 /--
 [const_log_product_le_three_halves](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma const_log_product_le_three_halves {c n m : ℕ}
+private lemma const_log_product_le_three_halves_path {c n m : ℕ}
   (hquad : 1024 * m ≤ 3 * c ^ 2) (hc3n : c ^ 3 ≤ 512 * n) :
   c * m ≤ 3 * n / 2 := by
   rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 2)]
@@ -1069,34 +1204,40 @@ private lemma const_log_product_le_three_halves {c n m : ℕ}
       _ = 512 * (3 * n) := by ring
   · norm_num
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[const_log_product_le_three_halves](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.const_log_product_le_three_halves := @_root_.const_log_product_le_three_halves_path
+
 
 /--
 [nthRoot_three_mul_log_le_three_halves_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_three_halves_of_lt {n N A e m : ℕ}
+private lemma nthRoot_three_mul_log_le_three_halves_of_lt_path {n N A e m : ℕ}
   (hroot : Nat.nthRoot 3 N < A) (hpow : A ^ 3 ≤ 2 ^ e) (he : e ≠ 0)
   (hpred : e - 1 ≤ m)
   (hquad : 1024 * m ≤ 3 * (Nat.nthRoot 3 N) ^ 2)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 512 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 2 := by
   have hlog :=
-    nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt hroot hpow he
+    nthRoot_three_mul_log_le_mul_pred_of_nthRoot_lt_path hroot hpow he
   exact hlog.trans <| (Nat.mul_le_mul_left _ hpred).trans <|
-    const_log_product_le_three_halves hquad hc3n
+    const_log_product_le_three_halves_path hquad hc3n
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_three_halves_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_three_halves_of_lt := @_root_.nthRoot_three_mul_log_le_three_halves_of_lt_path
+
 
 /--
 [nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six
+private lemma nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six_path
   {n N : ℕ} (hroot : 256 ≤ Nat.nthRoot 3 N)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 512 * n) :
   (Nat.nthRoot 3 N) ^ 2 ≤ 2 * n := by
@@ -1112,30 +1253,36 @@ private lemma nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six
       _ = 256 * (2 * n) := by ring
   · norm_num
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six := @_root_.nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six_path
+
 
 /--
 [nthRoot_three_mul_log_le_three_halves_of_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_three_halves_of_sq_le
+private lemma nthRoot_three_mul_log_le_three_halves_of_sq_le_path
   {n N : ℕ} (hroot : 15 ≤ Nat.nthRoot 3 N)
   (hsq : (Nat.nthRoot 3 N) ^ 2 ≤ 2 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 2 := by
-  exact nthRoot_three_mul_log_le_mul_div_of_scaled_sq (a := 3) (b := 2) (n := n)
+  exact nthRoot_three_mul_log_le_mul_div_of_scaled_sq_path (a := 3) (b := 2) (n := n)
     (N := N) hroot (by norm_num) (by nlinarith [hsq])
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_three_halves_of_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_three_halves_of_sq_le := @_root_.nthRoot_three_mul_log_le_three_halves_of_sq_le_path
+
 
 /--
 [nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one
+private lemma nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one_path
   {n N : ℕ} (hroot79 : 79 ≤ Nat.nthRoot 3 N)
   (hroot81 : Nat.nthRoot 3 N < 81)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 512 * n) (hNhi : N ≤ 512 * n) :
@@ -1146,25 +1293,28 @@ private lemma nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one
     have hLle : Nat.log 2 N ≤ 18 := by omega
     have hprod : c * Nat.log 2 N ≤ c * 18 := Nat.mul_le_mul_left c hLle
     have hc_bound : c * 18 ≤ 3 * n / 2 :=
-      const_log_product_le_three_halves (c := c) (n := n) (m := 18)
+      const_log_product_le_three_halves_path (c := c) (n := n) (m := 18)
         (by nlinarith [hroot79]) (by simpa [c] using hc3n)
     dsimp [c] at hprod ⊢
     exact hprod.trans hc_bound
   · have hn1024 : 1024 ≤ n := by nlinarith [Nat.le_of_not_gt hNpow19, hNhi]
     simpa [c] using
-      nthRoot_three_mul_log_le_of_nthRoot_lt
+      nthRoot_three_mul_log_le_of_nthRoot_lt_path
         (N := N) (A := 81) (e := 20) (M := 3 * n / 2)
         (by simpa [c] using hroot81) (by norm_num) (by norm_num) (by omega)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one := @_root_.nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one_path
+
 
 /--
 [nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine
+private lemma nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine_path
   {n N : ℕ} (hroot79 : 79 ≤ Nat.nthRoot 3 N)
   (hc3n : (Nat.nthRoot 3 N) ^ 3 ≤ 512 * n) (hNhi : N ≤ 512 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 2 := by
@@ -1172,199 +1322,229 @@ private lemma nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine
   have hc79 : 79 ≤ c := by simpa [c] using hroot79
   by_cases hc81lt : c < 81
   · simpa [c] using
-      nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one
+      nthRoot_three_mul_log_le_three_halves_of_lt_eighty_one_path
         (N := N) (n := n) (by simpa [c] using hc79)
         (by simpa [c] using hc81lt) (by simpa [c] using hc3n) hNhi
   by_cases hc91lt : c < 91
   · simpa [c] using
-      nthRoot_three_mul_log_le_three_halves_of_lt
+      nthRoot_three_mul_log_le_three_halves_of_lt_path
         (N := N) (A := 91) (e := 20) (m := 19)
         (by simpa [c] using hc91lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [Nat.le_of_not_gt hc81lt]) (by simpa [c] using hc3n)
   by_cases hc128lt : c < 128
   · simpa [c] using
-      nthRoot_three_mul_log_le_three_halves_of_lt
+      nthRoot_three_mul_log_le_three_halves_of_lt_path
         (N := N) (A := 128) (e := 21) (m := 20)
         (by simpa [c] using hc128lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [Nat.le_of_not_gt hc91lt]) (by simpa [c] using hc3n)
   by_cases hc256lt : c < 256
   · simpa [c] using
-      nthRoot_three_mul_log_le_three_halves_of_lt
+      nthRoot_three_mul_log_le_three_halves_of_lt_path
         (N := N) (A := 256) (e := 24) (m := 23)
         (by simpa [c] using hc256lt) (by norm_num) (by norm_num) (by omega)
         (by nlinarith [Nat.le_of_not_gt hc128lt]) (by simpa [c] using hc3n)
   have hc256 : 256 ≤ c := by omega
   simpa [c] using
-    nthRoot_three_mul_log_le_three_halves_of_sq_le
+    nthRoot_three_mul_log_le_three_halves_of_sq_le_path
       (N := N) (n := n) (by simpa [c] using (by omega : 15 ≤ c))
-      (nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six
+      (nthRoot_three_sq_le_two_mul_of_ge_two_fifty_six_path
         (N := N) (n := n) (by simpa [c] using hc256) (by simpa [c] using hc3n))
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine := @_root_.nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine_path
+
 
 /--
 [first_residual_large_root_log_le_three_halves_of_le_five_twelve_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_root_log_le_three_halves_of_le_five_twelve_mul
+private lemma first_residual_large_root_log_le_three_halves_of_le_five_twelve_mul_path
   {n N : ℕ} (hn : 945 ≤ n) (hNhi : N ≤ 512 * n) :
   Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 2 := by
   let c := Nat.nthRoot 3 N
   have hc3n : c ^ 3 ≤ 512 * n := by
-    simpa [c] using nthRoot_three_pow_le_of_le hNhi
+    simpa [c] using nthRoot_three_pow_le_of_le_path hNhi
   by_cases hc79lt : c < 79
   · simpa [c] using
-      nthRoot_three_mul_log_le_of_nthRoot_lt
+      nthRoot_three_mul_log_le_of_nthRoot_lt_path
         (N := N) (A := 79) (e := 19) (M := 3 * n / 2)
         (by simpa [c] using hc79lt) (by norm_num) (by norm_num) (by omega)
-  exact nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine
+  exact nthRoot_three_mul_log_le_three_halves_of_ge_seventy_nine_path
     (by simpa [c] using Nat.le_of_not_gt hc79lt) (by simpa [c] using hc3n) hNhi
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_root_log_le_three_halves_of_le_five_twelve_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_root_log_le_three_halves_of_le_five_twelve_mul := @_root_.first_residual_large_root_log_le_three_halves_of_le_five_twelve_mul_path
+
 
 /--
 [first_residual_large_exponent_le_nine_fourths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_exponent_le_nine_fourths {n N : ℕ}
+private lemma first_residual_large_exponent_le_nine_fourths_path {n N : ℕ}
   (hn : 945 ≤ n) (hNhi : N ≤ 512 * n) :
   Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N ≤ 9 * n / 4 := by
   have hsqrt : Nat.sqrt N ≤ 3 * n / 4 :=
-    sqrt_le_three_mul_div_four_of_le_five_twelve_mul (by omega : 911 ≤ n) hNhi
+    sqrt_le_three_mul_div_four_of_le_five_twelve_mul_path (by omega : 911 ≤ n) hNhi
   have hroot_log : Nat.nthRoot 3 N * Nat.log 2 N ≤ 3 * n / 2 :=
-    first_residual_large_root_log_le_three_halves_of_le_five_twelve_mul hn hNhi
+    first_residual_large_root_log_le_three_halves_of_le_five_twelve_mul_path hn hNhi
   omega
 
 /-! ### Range dispatch -/
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_exponent_le_nine_fourths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_exponent_le_nine_fourths := @_root_.first_residual_large_exponent_le_nine_fourths_path
+
 
 /--
 [first_residual_large_cancelled_bound_range_3_4](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_cancelled_bound_range_3_4 {n N : ℕ}
+private lemma first_residual_large_cancelled_bound_range_3_4_path {n N : ℕ}
   (hn : 945 ≤ n) (hNlo : 3 * n ≤ N) (hNhi : N ≤ 4 * n) :
   n * (2 ^ n * (n ^ n *
     4 ^ (Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) < N ^ n := by
-  exact cancelled_bound_of_base_pow_exponent_cap_le (B := 3) (E := 4 * n / 15)
-    (by omega) hNlo (first_residual_large_exponent_le_four_fifteenths hn hNhi)
-    (range_3_base_exp hn)
+  exact cancelled_bound_of_base_pow_exponent_cap_le_path (B := 3) (E := 4 * n / 15)
+    (by omega) hNlo (first_residual_large_exponent_le_four_fifteenths_path hn hNhi)
+    (range_3_base_exp_path hn)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_cancelled_bound_range_3_4](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_cancelled_bound_range_3_4 := @_root_.first_residual_large_cancelled_bound_range_3_4_path
+
 
 /--
 [first_residual_large_cancelled_bound_range_4_8](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_cancelled_bound_range_4_8 {n N : ℕ}
+private lemma first_residual_large_cancelled_bound_range_4_8_path {n N : ℕ}
   (hn : 945 ≤ n) (hNlo : 4 * n < N) (hNhi : N ≤ 8 * n) :
   n * (2 ^ n * (n ^ n *
     4 ^ (Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) < N ^ n := by
-  exact cancelled_bound_of_base_pow_exponent_cap (B := 4) (E := 2 * n / 5) (by omega)
-    hNlo (first_residual_large_exponent_le_two_fifths hn hNhi) (range_4_base_exp hn)
+  exact cancelled_bound_of_base_pow_exponent_cap_path (B := 4) (E := 2 * n / 5) (by omega)
+    hNlo (first_residual_large_exponent_le_two_fifths_path hn hNhi) (range_4_base_exp_path hn)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_cancelled_bound_range_4_8](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_cancelled_bound_range_4_8 := @_root_.first_residual_large_cancelled_bound_range_4_8_path
+
 
 /--
 [first_residual_large_cancelled_bound_range_8_16](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_cancelled_bound_range_8_16 {n N : ℕ}
+private lemma first_residual_large_cancelled_bound_range_8_16_path {n N : ℕ}
   (hn : 945 ≤ n) (hNlo : 8 * n < N) (hNhi : N ≤ 16 * n) :
   n * (2 ^ n * (n ^ n *
     4 ^ (Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) < N ^ n := by
-  exact cancelled_bound_of_base_pow_exponent_cap (B := 8) (E := 3 * n / 4) (by omega)
-    hNlo (first_residual_large_exponent_le_three_fourths hn hNhi) (range_8_base_exp hn)
+  exact cancelled_bound_of_base_pow_exponent_cap_path (B := 8) (E := 3 * n / 4) (by omega)
+    hNlo (first_residual_large_exponent_le_three_fourths_path hn hNhi) (range_8_base_exp_path hn)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_cancelled_bound_range_8_16](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_cancelled_bound_range_8_16 := @_root_.first_residual_large_cancelled_bound_range_8_16_path
+
 
 /--
 [first_residual_large_cancelled_bound_range_16_64](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_cancelled_bound_range_16_64 {n N : ℕ}
+private lemma first_residual_large_cancelled_bound_range_16_64_path {n N : ℕ}
   (hn : 945 ≤ n) (hNlo : 16 * n < N) (hNhi : N ≤ 64 * n) :
   n * (2 ^ n * (n ^ n *
     4 ^ (Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) < N ^ n := by
-  exact cancelled_bound_of_base_pow_exponent_cap (B := 16) (E := n) (by omega)
-    hNlo (first_residual_large_exponent_le_self hn hNhi) (range_16_base_exp hn)
+  exact cancelled_bound_of_base_pow_exponent_cap_path (B := 16) (E := n) (by omega)
+    hNlo (first_residual_large_exponent_le_self_path hn hNhi) (range_16_base_exp_path hn)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_cancelled_bound_range_16_64](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_cancelled_bound_range_16_64 := @_root_.first_residual_large_cancelled_bound_range_16_64_path
+
 
 /--
 [first_residual_large_cancelled_bound_range_64_512](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_cancelled_bound_range_64_512 {n N : ℕ}
+private lemma first_residual_large_cancelled_bound_range_64_512_path {n N : ℕ}
   (hn : 945 ≤ n) (hNlo : 64 * n < N) (hNhi : N ≤ 512 * n) :
   n * (2 ^ n * (n ^ n *
     4 ^ (Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) < N ^ n := by
-  exact cancelled_bound_of_base_pow_exponent_cap (B := 64) (E := 9 * n / 4) (by omega)
-    hNlo (first_residual_large_exponent_le_nine_fourths hn hNhi) (range_64_base_exp hn)
+  exact cancelled_bound_of_base_pow_exponent_cap_path (B := 64) (E := 9 * n / 4) (by omega)
+    hNlo (first_residual_large_exponent_le_nine_fourths_path hn hNhi) (range_64_base_exp_path hn)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_cancelled_bound_range_64_512](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_cancelled_bound_range_64_512 := @_root_.first_residual_large_cancelled_bound_range_64_512_path
+
 
 /--
 [first_residual_large_cancelled_bound_range_512](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_cancelled_bound_range_512 {n N : ℕ}
+private lemma first_residual_large_cancelled_bound_range_512_path {n N : ℕ}
   (hn : 945 ≤ n) (hNlo : 512 * n < N) (hNhi : N ≤ n ^ 2 + n) :
   n * (2 ^ n * (n ^ n *
     4 ^ (Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) < N ^ n := by
-  exact cancelled_bound_of_base_pow_exponent_cap (B := 512) (E := 3 * n) (by omega)
-    hNlo (first_residual_large_exponent_le_three_mul_self hn hNhi) (range_512_base_exp n)
+  exact cancelled_bound_of_base_pow_exponent_cap_path (B := 512) (E := 3 * n) (by omega)
+    hNlo (first_residual_large_exponent_le_three_mul_self_path hn hNhi) (range_512_base_exp_path n)
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_cancelled_bound_range_512](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_cancelled_bound_range_512 := @_root_.first_residual_large_cancelled_bound_range_512_path
+
 
 /--
 [first_residual_large_cancelled_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-private lemma first_residual_large_cancelled_bound {n N : ℕ}
+private lemma first_residual_large_cancelled_bound_path {n N : ℕ}
   (hn : 945 ≤ n) (hNlo : 3 * n ≤ N) (hNhi : N ≤ n ^ 2 + n) :
   n * (2 ^ n * (n ^ n *
     4 ^ (Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) < N ^ n := by
   by_cases hN4 : N ≤ 4 * n
-  · exact first_residual_large_cancelled_bound_range_3_4 hn hNlo hN4
+  · exact first_residual_large_cancelled_bound_range_3_4_path hn hNlo hN4
   by_cases hN8 : N ≤ 8 * n
-  · exact first_residual_large_cancelled_bound_range_4_8 hn (by omega) hN8
+  · exact first_residual_large_cancelled_bound_range_4_8_path hn (by omega) hN8
   by_cases hN16 : N ≤ 16 * n
-  · exact first_residual_large_cancelled_bound_range_8_16 hn (by omega) hN16
+  · exact first_residual_large_cancelled_bound_range_8_16_path hn (by omega) hN16
   by_cases hN64 : N ≤ 64 * n
-  · exact first_residual_large_cancelled_bound_range_16_64 hn (by omega) hN64
+  · exact first_residual_large_cancelled_bound_range_16_64_path hn (by omega) hN64
   by_cases hN512 : N ≤ 512 * n
-  · exact first_residual_large_cancelled_bound_range_64_512 hn (by omega) hN512
-  exact first_residual_large_cancelled_bound_range_512 hn (by omega) hNhi
+  · exact first_residual_large_cancelled_bound_range_64_512_path hn (by omega) hN512
+  exact first_residual_large_cancelled_bound_range_512_path hn (by omega) hNhi
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[first_residual_large_cancelled_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.first_residual_large_cancelled_bound := @_root_.first_residual_large_cancelled_bound_path
+
 
 /--
 [first_residual_large_scaled_ternary_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/ScaledTernaryBound.lean)
 -/
 @[path]
-lemma first_residual_large_scaled_ternary_bound
+private lemma first_residual_large_scaled_ternary_bound_path
   {n N : ℕ}
 -- given
   (hn : 945 ≤ n)
@@ -1374,12 +1554,10 @@ lemma first_residual_large_scaled_ternary_bound
   n * (2 ^ n * ((3 * n) ^ n * 4 ^ (n + Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N))) < 3 ^ n * 4 ^ n * N ^ n := by
 -- proof
   simpa [Nat.add_assoc] using
-    scaled_ternary_bound_of_cancelled (n := n) (N := N)
+    scaled_ternary_bound_of_cancelled_path (n := n) (N := N)
       (A := Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N)
-      (first_residual_large_cancelled_bound hn hNlo hNhi)
-
-end Nat.SylvesterSchur.Internal
+      (first_residual_large_cancelled_bound_path hn hNlo hNhi)
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

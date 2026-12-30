@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraNotes.code.Factorization
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraNotes.code.Factorization
 open Factorization
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace Factorization
 
 /--
 [associated_iff_exists_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma associated_iff_exists_unit
+private lemma main
   [Monoid R]
   {a b : R} :
 -- imply
@@ -24,15 +23,19 @@ private lemma associated_iff_exists_unit
   · rintro ⟨u, hu⟩
     exact ⟨u⁻¹, by simp [hu, mul_assoc]⟩
 
-end Factorization
 
-namespace Factorization
+/--
+[associated_iff_exists_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.associated_iff_exists_unit := @_root_.main
+
+
 
 /--
 [polynomial_irreducible_dvd_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma polynomial_irreducible_dvd_mul
+private lemma polynomial_irreducible_dvd_mul_path
   {F : Type*}
   [Field F]
   {p q s : Polynomial F}
@@ -44,15 +47,19 @@ private lemma polynomial_irreducible_dvd_mul
 -- proof
   hp.prime.dvd_or_dvd h
 
-end Factorization
 
-namespace Factorization
+/--
+[polynomial_irreducible_dvd_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.polynomial_irreducible_dvd_mul := @_root_.polynomial_irreducible_dvd_mul_path
+
+
 
 /--
 [gauss_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma gauss_lemma
+private lemma gauss_lemma_path
   [CommRing R]
   [IsDomain R]
   [NormalizedGCDMonoid R]
@@ -65,15 +72,19 @@ private lemma gauss_lemma
 -- proof
   exact hp.mul hq
 
-end Factorization
 
-namespace Factorization
+/--
+[gauss_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.gauss_lemma := @_root_.gauss_lemma_path
+
+
 
 /--
 [polynomial_ufd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma polynomial_ufd
+private lemma polynomial_ufd_path
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -83,15 +94,19 @@ private lemma polynomial_ufd
 -- proof
   inferInstance
 
-end Factorization
 
-namespace Factorization
+/--
+[polynomial_ufd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.polynomial_ufd := @_root_.polynomial_ufd_path
+
+
 
 /--
 [primitive_dvd_iff_fraction_map_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma primitive_dvd_iff_fraction_map_dvd
+private lemma primitive_dvd_iff_fraction_map_dvd_path
   [CommRing R]
   [IsDomain R]
   [Nonempty (NormalizedGCDMonoid R)]
@@ -126,15 +141,19 @@ private lemma primitive_dvd_iff_fraction_map_dvd
       exact (hp.dvd_primPart_iff_dvd hq).mp
         (hp.dvd_of_fraction_map_dvd_fraction_map h_dvd')
 
-end Factorization
 
-namespace Factorization
+/--
+[primitive_dvd_iff_fraction_map_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.primitive_dvd_iff_fraction_map_dvd := @_root_.primitive_dvd_iff_fraction_map_dvd_path
+
+
 
 /--
 [gaussian_prime_of_norm_natAbs_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma gaussian_prime_of_norm_natAbs_prime
+private lemma gaussian_prime_of_norm_natAbs_prime_path
   {z : GaussianInt}
   {p : ℕ}
 -- given
@@ -158,15 +177,19 @@ private lemma gaussian_prime_of_norm_natAbs_prime
       have hb1 : (Zsqrtd.norm y).natAbs = 1 := by nlinarith [hpp.one_lt]
       exact Zsqrtd.norm_eq_one_iff.mp hb1
 
-end Factorization
 
-namespace Factorization
+/--
+[gaussian_prime_of_norm_natAbs_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.gaussian_prime_of_norm_natAbs_prime := @_root_.gaussian_prime_of_norm_natAbs_prime_path
+
+
 
 /--
 [gaussian_primes_classification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma gaussian_primes_classification :
+private lemma gaussian_primes_classification_path :
 -- imply
   (∀ (p : ℕ) [Fact (Nat.Prime p)], Prime (↑p : GaussianInt) ↔ p % 4 = 3) ∧ (∀ (p : ℕ) [Fact (Nat.Prime p)], p % 4 = 1 → ∃ a b : ℕ, a ^ 2 + b ^ 2 = p ∧ Prime (⟨(a : ℤ), (b : ℤ)⟩ : GaussianInt) ∧ Prime (⟨(a : ℤ), -(b : ℤ)⟩ : GaussianInt)) ∧ Prime (⟨1, 1⟩ : GaussianInt) ∧ (∀ (z : GaussianInt), Prime z → (∃ (p : ℕ), Nat.Prime p ∧ p % 4 = 3 ∧ Associated z ↑p) ∨ (∃ (a b : ℕ) (p : ℕ), Nat.Prime p ∧ p % 4 = 1 ∧ a ^ 2 + b ^ 2 = p ∧ (Associated z ⟨(a : ℤ), (b : ℤ)⟩ ∨ Associated z ⟨(a : ℤ), -(b : ℤ)⟩)) ∨ Associated z ⟨1, 1⟩) := by
 -- proof
@@ -187,12 +210,12 @@ private lemma gaussian_primes_classification :
       simp [Zsqrtd.norm]
       rw [show (a : ℤ) * a + (b : ℤ) * b = ↑(a ^ 2 + b ^ 2) by push_cast; ring]
       rw [hab]; simp
-    exact ⟨a, b, hab, gaussian_prime_of_norm_natAbs_prime (z := ⟨(a : ℤ), (b : ℤ)⟩) hpp hn_pos,
-      gaussian_prime_of_norm_natAbs_prime (z := ⟨(a : ℤ), -(b : ℤ)⟩) hpp hn_neg⟩
+    exact ⟨a, b, hab, gaussian_prime_of_norm_natAbs_prime_path (z := ⟨(a : ℤ), (b : ℤ)⟩) hpp hn_pos,
+      gaussian_prime_of_norm_natAbs_prime_path (z := ⟨(a : ℤ), -(b : ℤ)⟩) hpp hn_neg⟩
   ·
     have hn : (Zsqrtd.norm (⟨1, 1⟩ : GaussianInt)).natAbs = 2 := by
       simp [Zsqrtd.norm]
-    exact gaussian_prime_of_norm_natAbs_prime (z := ⟨1, 1⟩) (by norm_num) hn
+    exact gaussian_prime_of_norm_natAbs_prime_path (z := ⟨1, 1⟩) (by norm_num) hn
   ·
     intro z hz
     have hzu : ¬IsUnit z := hz.not_isUnit
@@ -318,15 +341,19 @@ private lemma gaussian_primes_classification :
           left
           exact ⟨a, b, p, hp, hp1_of_ne2 hp2, hab, Or.inr hassoc⟩
 
-end Factorization
 
-namespace Factorization
+/--
+[gaussian_primes_classification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.gaussian_primes_classification := @_root_.gaussian_primes_classification_path
+
+
 
 /--
 [int_prime_not_gaussian_prime_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma int_prime_not_gaussian_prime_iff
+private lemma int_prime_not_gaussian_prime_iff_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)] :
 -- imply
@@ -358,31 +385,39 @@ private lemma int_prime_not_gaussian_prime_iff
     · subst h2; norm_num
     · omega
 
-end Factorization
 
-namespace Factorization
+/--
+[int_prime_not_gaussian_prime_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.int_prime_not_gaussian_prime_iff := @_root_.int_prime_not_gaussian_prime_iff_path
+
+
 
 /--
 [gaussian_not_prime_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma gaussian_not_prime_iff
+private lemma gaussian_not_prime_iff_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)] :
 -- imply
   ¬ Prime (↑p : GaussianInt) ↔ (p = 2 ∨ p % 4 = 1) :=
 -- proof
-  int_prime_not_gaussian_prime_iff (p := p)
+  int_prime_not_gaussian_prime_iff_path (p := p)
 
-end Factorization
 
-namespace Factorization
+/--
+[gaussian_not_prime_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
+-/
+public abbrev Factorization.gaussian_not_prime_iff := @_root_.gaussian_not_prime_iff_path
+
+
 
 /--
 [ufd_gcd_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Factorization.lean)
 -/
 @[path]
-private lemma ufd_gcd_exists
+private lemma ufd_gcd_exists_path
   [CommRing R]
   [IsDomain R]
   [UniqueFactorizationMonoid R]
@@ -393,7 +428,6 @@ private lemma ufd_gcd_exists
   let := UniqueFactorizationMonoid.toGCDMonoid (α := R)
   exact ⟨GCDMonoid.gcd a b, gcd_dvd_left a b, gcd_dvd_right a b, fun d ha hb => dvd_gcd ha hb⟩
 
-end Factorization
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

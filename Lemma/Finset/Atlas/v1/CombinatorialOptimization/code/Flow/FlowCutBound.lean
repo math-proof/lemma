@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.CombinatorialOptimization.code.Flow.FlowCutBound.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.FlowCutBound.Part2
 open Finset BigOperators NetworkFlow
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace NetworkFlow
 
 /--
 [flow_le_cut](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/FlowCutBound.lean)
 -/
 @[path]
-lemma flow_le_cut
+private lemma main
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -66,7 +67,6 @@ lemma flow_le_cut
     exact fl.flow_cap u v
   linarith
 
-end NetworkFlow
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter2.Def_2_10
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter2.Def_2_10
 open Finset BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HardThresholding
 
 /--
 [oracle_bound_and_support_recovery](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_11.lean)
 -/
 @[path]
-lemma oracle_bound_and_support_recovery
+private lemma main
   {d : ℕ}
   {θstar ξ : Fin d → ℝ}
   {τ : ℝ}
@@ -66,7 +67,6 @@ lemma oracle_bound_and_support_recovery
       have hgt : |θstar j + ξ j| > 2 * τ := by linarith [hsig j hne, hmax j]
       rw [if_pos hgt]; intro h; rw [h] at hgt; simp at hgt; linarith
 
-end HardThresholding
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

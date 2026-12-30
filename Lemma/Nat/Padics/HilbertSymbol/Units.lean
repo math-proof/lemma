@@ -1,29 +1,34 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Padics.HilbertSymbol.Units
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Padics.HilbertSymbol.Units
 open HilbertSymbol
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HilbertSymbol
 
 /--
 [unitZpToQp_coe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol/Units.lean)
 -/
 @[path]
-lemma unitZpToQp_coe {p : ℕ} [Fact (Nat.Prime p)] (u : ℤ_[p]ˣ) :
+private lemma main {p : ℕ} [Fact (Nat.Prime p)] (u : ℤ_[p]ˣ) :
   (unitZpToQp u : ℚ_[p]) = ((u : ℤ_[p]) : ℚ_[p]) := by
   rw [unitZpToQp, Units.coe_map]
   exact PadicInt.Coe.ringHom_apply (u : ℤ_[p])
 
-end HilbertSymbol
 
-namespace HilbertSymbol
+/--
+[unitZpToQp_coe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol/Units.lean)
+-/
+public abbrev HilbertSymbol.unitZpToQp_coe := @_root_.main
+
+
 
 /--
 [chevalley_warning_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol/Units.lean)
 -/
 @[path]
-lemma chevalley_warning_hensel_lift
+private lemma chevalley_warning_hensel_lift_path
   (p : ℕ)
   [Fact p.Prime]
 -- given
@@ -125,15 +130,19 @@ lemma chevalley_warning_hensel_lift
   refine ⟨a_lift, b_lift, hz₀_unit.unit, ?_⟩
   rw [IsUnit.unit_spec, hz₀_sq]
 
-end HilbertSymbol
 
-namespace HilbertSymbol
+/--
+[chevalley_warning_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol/Units.lean)
+-/
+public abbrev HilbertSymbol.chevalley_warning_hensel_lift := @_root_.chevalley_warning_hensel_lift_path
+
+
 
 /--
 [hilbert_symbol_units_eq_one_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol/Units.lean)
 -/
 @[path]
-lemma hilbert_symbol_units_eq_one_of_odd
+private lemma hilbert_symbol_units_eq_one_of_odd_path
   {p : ℕ} [Fact p.Prime]
   {u v : ℤ_[p]ˣ}
 -- given
@@ -142,7 +151,7 @@ lemma hilbert_symbol_units_eq_one_of_odd
   padicHilbertSymbol p (unitZpToQp u) (unitZpToQp v) = 1 := by
 -- proof
   rw [padicHilbertSymbol.eq_one_iff]
-  obtain ⟨x₀, y₀, z₀, hz⟩ := chevalley_warning_hensel_lift p hp_odd u v
+  obtain ⟨x₀, y₀, z₀, hz⟩ := chevalley_warning_hensel_lift_path p hp_odd u v
   have hz_qp : ((z₀ : ℤ_[p]) : ℚ_[p]) ^ 2 =
     ((u : ℤ_[p]) : ℚ_[p]) * ((x₀ : ℚ_[p])) ^ 2 +
     ((v : ℤ_[p]) : ℚ_[p]) * ((y₀ : ℚ_[p])) ^ 2 := by
@@ -151,13 +160,11 @@ lemma hilbert_symbol_units_eq_one_of_odd
     exact this
   have hz_ne : ((z₀ : ℤ_[p]) : ℚ_[p]) ≠ 0 := by simp [z₀.ne_zero]
   refine ⟨↑x₀ / ↑(z₀ : ℤ_[p]), ↑y₀ / ↑(z₀ : ℤ_[p]), ?_⟩
-  rw [unitZpToQp_coe, unitZpToQp_coe,
+  rw [main, main,
     div_pow, div_pow, ← mul_div_assoc, ← mul_div_assoc, ← add_div,
     div_eq_one_iff_eq (pow_ne_zero 2 hz_ne)]
   exact hz_qp.symm
 
-end HilbertSymbol
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.DirichletCharacter.Quadratic
-import Lemma.Nat.DirichletCharacter.Quadratic
-import Lemma.Nat.DirichletCharacter.QuadraticCharacterAux
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.DirichletCharacter.Quadratic
+public import Lemma.Nat.DirichletCharacter.Quadratic
+public import Lemma.Nat.DirichletCharacter.QuadraticCharacterAux
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [kroneckerSym_mul_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/KroneckerJacobiOdd.lean)
 -/
 @[path]
-lemma kroneckerSym_mul_of_odd
+private lemma main
   (D : ℤ)
   (m n : ℕ)
 -- given
@@ -36,15 +37,18 @@ lemma kroneckerSym_mul_of_odd
     hmap.prod_eq
   rwa [List.map_append, List.prod_append] at hperm_prod
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kroneckerSym_mul_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/KroneckerJacobiOdd.lean)
+-/
+public abbrev MetaMathlibExt.kroneckerSym_mul_of_odd := @_root_.main
+
 
 /--
 [kroneckerSym_eq_jacobiSym_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/KroneckerJacobiOdd.lean)
 -/
 @[path]
-lemma kroneckerSym_eq_jacobiSym_of_odd
+private lemma kroneckerSym_eq_jacobiSym_of_odd_path
   (D : ℤ)
   (n : ℕ)
 -- given
@@ -73,12 +77,10 @@ lemma kroneckerSym_eq_jacobiSym_of_odd
       have hb : Odd b := hpair.2
       have ha_ne : a ≠ 0 := by rintro rfl; exact absurd (Nat.odd_iff.mp ha) (by decide)
       have hb_ne : b ≠ 0 := by rintro rfl; exact absurd (Nat.odd_iff.mp hb) (by decide)
-      rw [kroneckerSym_mul_of_odd D a b ha hb,
+      rw [main D a b ha hb,
         jacobiSym.mul_right' D ha_ne hb_ne, iha ha, ihb hb]
   exact key n hn
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

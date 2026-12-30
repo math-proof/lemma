@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.MultiplicativeWeights
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.MultiplicativeWeights
 open Real Finset BigOperators MultiplicativeWeights
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MultiplicativeWeights
 
 /--
 [countRounds_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma countRounds_succ
+private lemma main
   {t : ℕ}
 -- given
   (P : ℕ → Prop)
@@ -24,15 +25,19 @@ lemma countRounds_succ
     simp [Finset.mem_filter, Finset.mem_range]
   · rfl
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[countRounds_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.countRounds_succ := @_root_.main
+
+
 
 /--
 [weight_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma weight_succ
+private lemma weight_succ_path
   {n : ℕ}
   {ε : ℝ}
   {i : Fin n}
@@ -43,36 +48,44 @@ lemma weight_succ
 -- imply
   weight wrong ε i (k + 1) = weight wrong ε i k * if wrong i k then (1 - ε) else 1 := by
 -- proof
-  simp only [weight, expertMistakes, countRounds_succ]
+  simp only [weight, expertMistakes, main]
   split_ifs with h <;> simp [pow_add, mul_comm]
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
 
 variable {n : ℕ}
+
+
+/--
+[weight_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.weight_succ := @_root_.weight_succ_path
 /--
 [Φ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma Φ_zero (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
+private lemma Φ_zero_path (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
   (ε : ℝ) : Φ wrong ε 0 = (n : ℝ) := by
   simp [Φ, weight, expertMistakes, countRounds]
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
 
 variable {n : ℕ}
+
+
+/--
+[Φ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.Φ_zero := @_root_.Φ_zero_path
 /--
 [Φ_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma Φ_step (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
+private lemma Φ_step_path (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
   (ε : ℝ) (k : ℕ) :
   Φ wrong ε (k + 1) = Φ wrong ε k -
     ε * ∑ i ∈ (Finset.univ.filter (fun i => wrong i k)), weight wrong ε i k := by
-  simp only [Φ, weight_succ]
+  simp only [Φ, weight_succ_path]
   have key : ∀ i : Fin n,
     weight wrong ε i k * (if wrong i k then (1 - ε) else 1) =
     weight wrong ε i k - (if wrong i k then ε * weight wrong ε i k else 0) := by
@@ -82,20 +95,24 @@ lemma Φ_step (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
   rw [← Finset.sum_filter]
   rw [Finset.mul_sum]
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
 
 variable {n : ℕ}
+
+
+/--
+[Φ_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.Φ_step := @_root_.Φ_step_path
 /--
 [Φ_drop_on_mistake](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma Φ_drop_on_mistake (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
+private lemma Φ_drop_on_mistake_path (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
   {ε : ℝ} (hε_pos : 0 < ε) (_hε_lt : ε < 1)
   (k : ℕ) (hmistake : algWrongAt wrong ε k) :
   Φ wrong ε (k + 1) ≤ (1 - ε / 2) * Φ wrong ε k := by
-  rw [Φ_step]
+  rw [Φ_step_path]
   unfold algWrongAt at hmistake
   have hΦ_half : Φ wrong ε k / 2 ≤
     ∑ i ∈ (Finset.univ.filter (fun i => wrong i k)), weight wrong ε i k := by linarith
@@ -105,19 +122,23 @@ lemma Φ_drop_on_mistake (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (w
     linarith
   linarith
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
 
 variable {n : ℕ}
+
+
+/--
+[Φ_drop_on_mistake](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.Φ_drop_on_mistake := @_root_.Φ_drop_on_mistake_path
 /--
 [Φ_nonincreasing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma Φ_nonincreasing (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
+private lemma Φ_nonincreasing_path (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
   {ε : ℝ} (hε_pos : 0 < ε) (hε_lt : ε < 1) (k : ℕ) :
   Φ wrong ε (k + 1) ≤ Φ wrong ε k := by
-  rw [Φ_step]
+  rw [Φ_step_path]
   have : 0 ≤ ε * ∑ i ∈ (Finset.univ.filter (fun i => wrong i k)), weight wrong ε i k := by
     apply mul_nonneg (le_of_lt hε_pos)
     apply Finset.sum_nonneg
@@ -125,30 +146,34 @@ lemma Φ_nonincreasing (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wro
     exact pow_nonneg (by linarith : (0 : ℝ) ≤ 1 - ε) _
   linarith
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
 
 variable {n : ℕ}
+
+
+/--
+[Φ_nonincreasing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.Φ_nonincreasing := @_root_.Φ_nonincreasing_path
 /--
 [Φ_upper_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma Φ_upper_bound (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
+private lemma Φ_upper_bound_path (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
   {ε : ℝ} (hε_pos : 0 < ε) (hε_lt : ε < 1)
   (T : ℕ) :
   Φ wrong ε T ≤ (n : ℝ) * (1 - ε / 2) ^ algMistakes wrong ε T := by
   classical
   induction T with
   | zero =>
-    rw [Φ_zero]
+    rw [Φ_zero_path]
     simp [algMistakes, countRounds]
   | succ T ih =>
     by_cases hmistake : algWrongAt wrong ε T
     ·
-      have hstep := Φ_drop_on_mistake wrong hε_pos hε_lt T hmistake
+      have hstep := Φ_drop_on_mistake_path wrong hε_pos hε_lt T hmistake
       have halg : algMistakes wrong ε (T + 1) = algMistakes wrong ε T + 1 := by
-        simp only [algMistakes, countRounds_succ]
+        simp only [algMistakes, main]
         simp [hmistake]
       rw [halg]
       calc Φ wrong ε (T + 1)
@@ -158,37 +183,45 @@ lemma Φ_upper_bound (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong
         _ = (n : ℝ) * (1 - ε / 2) ^ (algMistakes wrong ε T + 1) := by
           rw [pow_succ]; ring
     ·
-      have hstep := Φ_nonincreasing wrong hε_pos hε_lt T
+      have hstep := Φ_nonincreasing_path wrong hε_pos hε_lt T
       have halg : algMistakes wrong ε (T + 1) = algMistakes wrong ε T := by
-        simp only [algMistakes, countRounds_succ]
+        simp only [algMistakes, main]
         simp [hmistake]
       rw [halg]
       linarith
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
 
 variable {n : ℕ}
+
+
+/--
+[Φ_upper_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.Φ_upper_bound := @_root_.Φ_upper_bound_path
 /--
 [Φ_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma Φ_lower_bound (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
+private lemma Φ_lower_bound_path (wrong : Fin n → ℕ → Prop) [∀ i t, Decidable (wrong i t)]
   {ε : ℝ} (hε_lt : ε < 1) (i : Fin n) (t : ℕ) :
   weight wrong ε i t ≤ Φ wrong ε t := by
   apply Finset.single_le_sum (fun j _ => ?_) (Finset.mem_univ i)
   exact pow_nonneg (by linarith) _
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[Φ_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.Φ_lower_bound := @_root_.Φ_lower_bound_path
+
+
 
 /--
 [log_one_sub_half_eps_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma log_one_sub_half_eps_le
+private lemma log_one_sub_half_eps_le_path
   {ε : ℝ}
 -- given
   (hε_lt : ε < 2) :
@@ -197,15 +230,19 @@ lemma log_one_sub_half_eps_le
 -- proof
   linarith [Real.log_le_sub_one_of_pos (show (0:ℝ) < 1 - ε / 2 by linarith)]
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[log_one_sub_half_eps_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.log_one_sub_half_eps_le := @_root_.log_one_sub_half_eps_le_path
+
+
 
 /--
 [neg_log_one_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma neg_log_one_sub_le
+private lemma neg_log_one_sub_le_path
   {ε : ℝ}
 -- given
   (hε_pos : 0 < ε)
@@ -233,15 +270,19 @@ lemma neg_log_one_sub_le
         Nat.cast_one, pow_one] at h3
       linarith
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[neg_log_one_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.neg_log_one_sub_le := @_root_.neg_log_one_sub_le_path
+
+
 
 /--
 [potential_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma potential_inequality
+private lemma potential_inequality_path
   {n : ℕ}
   {ε : ℝ}
   {i : Fin n}
@@ -256,19 +297,23 @@ lemma potential_inequality
 -- proof
   calc (1 - ε) ^ expertMistakes wrong i T
     = weight wrong ε i T := by rfl
-    _ ≤ Φ wrong ε T := Φ_lower_bound wrong hε_lt i T
+    _ ≤ Φ wrong ε T := Φ_lower_bound_path wrong hε_lt i T
     _ ≤ (n : ℝ) * (1 - ε / 2) ^ algMistakes wrong ε T :=
-      Φ_upper_bound wrong hε_pos hε_lt T
+      Φ_upper_bound_path wrong hε_pos hε_lt T
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[potential_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.potential_inequality := @_root_.potential_inequality_path
+
+
 
 /--
 [regret_bound_from_potential](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma regret_bound_from_potential
+private lemma regret_bound_from_potential_path
   {n : ℕ}
   {ε : ℝ}
   {m mᵢ : ℕ}
@@ -291,10 +336,10 @@ lemma regret_bound_from_potential
   have hlog2 : (m : ℝ) * (-Real.log (1 - ε / 2)) ≤
     Real.log n + (mᵢ : ℝ) * (-Real.log (1 - ε)) := by linarith
   have hlog_lb : ε / 2 ≤ -Real.log (1 - ε / 2) := by
-    linarith [log_one_sub_half_eps_le (show ε < 2 by linarith)]
+    linarith [log_one_sub_half_eps_le_path (show ε < 2 by linarith)]
   have hstep3 : (m : ℝ) * (ε / 2) ≤ (m : ℝ) * (-Real.log (1 - ε / 2)) :=
     mul_le_mul_of_nonneg_left hlog_lb (Nat.cast_nonneg m)
-  have hlog_ub : -Real.log (1 - ε) ≤ ε + ε ^ 2 := neg_log_one_sub_le hε_pos hε_le
+  have hlog_ub : -Real.log (1 - ε) ≤ ε + ε ^ 2 := neg_log_one_sub_le_path hε_pos hε_le
   have hstep4 : (mᵢ : ℝ) * (-Real.log (1 - ε)) ≤ (mᵢ : ℝ) * (ε + ε ^ 2) :=
     mul_le_mul_of_nonneg_left hlog_ub (Nat.cast_nonneg mᵢ)
   have hcombine : (m : ℝ) * (ε / 2) ≤ Real.log n + (mᵢ : ℝ) * (ε + ε ^ 2) := by linarith
@@ -306,15 +351,19 @@ lemma regret_bound_from_potential
   calc (m : ℝ) ≤ (Real.log n + (mᵢ : ℝ) * (ε + ε ^ 2)) * (2 / ε) := h
     _ = 2 * Real.log n / ε + 2 * (1 + ε) * mᵢ := by field_simp
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[regret_bound_from_potential](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.regret_bound_from_potential := @_root_.regret_bound_from_potential_path
+
+
 
 /--
 [weighted_majority_regret_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma weighted_majority_regret_bound
+private lemma weighted_majority_regret_bound_path
   {n : ℕ}
   {ε : ℝ}
   {i : Fin n}
@@ -328,18 +377,22 @@ lemma weighted_majority_regret_bound
 -- imply
   (algMistakes wrong ε T : ℝ) ≤ 2 * Real.log n / ε + 2 * (1 + ε) * expertMistakes wrong i T := by
 -- proof
-  exact regret_bound_from_potential hn hε_pos hε_le
-    (potential_inequality wrong hε_pos (by linarith))
+  exact regret_bound_from_potential_path hn hε_pos hε_le
+    (potential_inequality_path wrong hε_pos (by linarith))
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[weighted_majority_regret_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.weighted_majority_regret_bound := @_root_.weighted_majority_regret_bound_path
+
+
 
 /--
 [expert_penalty_split](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma expert_penalty_split
+private lemma expert_penalty_split_path
   {n : ℕ}
   {M : Fin n → P → ℝ}
   {outcomes : ℕ → P}
@@ -357,15 +410,19 @@ lemma expert_penalty_split
     simp only [Finset.mem_filter, not_le]
   · intros; rfl
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[expert_penalty_split](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.expert_penalty_split := @_root_.expert_penalty_split_path
+
+
 
 /--
 [corollary_algebraic_core](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma corollary_algebraic_core
+private lemma corollary_algebraic_core_path
   {totalExp expertTotal A B ρ logn δ : ℝ}
   {T : ℕ}
 -- given
@@ -401,15 +458,19 @@ lemma corollary_algebraic_core
     nlinarith
   linarith [mul_pos hδ_pos hT_pos]
 
-end MultiplicativeWeights
 
-namespace MultiplicativeWeights
+/--
+[corollary_algebraic_core](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
+-/
+public abbrev MultiplicativeWeights.corollary_algebraic_core := @_root_.corollary_algebraic_core_path
+
+
 
 /--
 [abs_penalty_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean)
 -/
 @[path]
-lemma abs_penalty_sum_le
+private lemma abs_penalty_sum_le_path
   {n : ℕ}
   {M : Fin n → P → ℝ}
   {outcomes : ℕ → P}
@@ -447,8 +508,6 @@ lemma abs_penalty_sum_le
   linarith [Finset.sum_neg_distrib (s := (Finset.range T).filter (fun t => M i (outcomes t) < 0))
     (f := fun t => M i (outcomes t))]
 
-end MultiplicativeWeights
-
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

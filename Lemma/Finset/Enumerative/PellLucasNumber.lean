@@ -1,54 +1,59 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.PellLucasNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.PellLucasNumber
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [pellLucas_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PellLucasNumber.lean)
 -/
 @[path]
-lemma pellLucas_zero
+private lemma main
   :
 -- imply
   pellLucas 0 = 2 :=
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pellLucas_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PellLucasNumber.lean)
+-/
+public abbrev MetaMathlibExt.pellLucas_zero := @_root_.main
+
 
 /--
 [pellLucas_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PellLucasNumber.lean)
 -/
 @[path]
-lemma pellLucas_one
+private lemma pellLucas_one_path
   :
 -- imply
   pellLucas 1 = 2 :=
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pellLucas_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PellLucasNumber.lean)
+-/
+public abbrev MetaMathlibExt.pellLucas_one := @_root_.pellLucas_one_path
+
 
 /--
 [pellLucas_add_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PellLucasNumber.lean)
 -/
 @[path]
-lemma pellLucas_add_two
+private lemma pellLucas_add_two_path
   {n : Nat} :
 -- imply
   pellLucas (n + 2) = 2 * pellLucas (n + 1) + pellLucas n :=
 -- proof
   rfl
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

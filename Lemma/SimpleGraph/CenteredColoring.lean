@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.CenteredColoring
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.CenteredColoring
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [isPhiCenter_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/CenteredColoring.lean)
 -/
 @[path]
-lemma isPhiCenter_singleton
+private lemma main
   {G : SimpleGraph V}
   {φ : G.Coloring C}
   {v : V} :
@@ -19,15 +20,18 @@ lemma isPhiCenter_singleton
 -- proof
   ⟨Set.mem_singleton v, fun _ hw _ => Set.mem_singleton_iff.mp hw⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[isPhiCenter_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/CenteredColoring.lean)
+-/
+public abbrev SimpleGraph.isPhiCenter_singleton := @_root_.main
+
 
 /--
 [isCentered_of_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/CenteredColoring.lean)
 -/
 @[path]
-lemma isCentered_of_injective
+private lemma isCentered_of_injective_path
   {G : SimpleGraph V}
   {φ : G.Coloring C}
 -- given
@@ -40,28 +44,36 @@ lemma isCentered_of_injective
   obtain ⟨v, hv⟩ := hne
   exact ⟨v, hv, fun w _ heq => hinj heq⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[isCentered_of_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/CenteredColoring.lean)
+-/
+public abbrev SimpleGraph.isCentered_of_injective := @_root_.isCentered_of_injective_path
+
 
 /--
 [selfColoring_isCentered](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/CenteredColoring.lean)
 -/
 @[path]
-lemma selfColoring_isCentered
+private lemma selfColoring_isCentered_path
   {G : SimpleGraph V} :
 -- imply
   IsCentered (SimpleGraph.selfColoring G) :=
 -- proof
-  isCentered_of_injective (SimpleGraph.selfColoring G) fun _ _ h => h
+  isCentered_of_injective_path (SimpleGraph.selfColoring G) fun _ _ h => h
 
-end SimpleGraph
+
+/--
+[selfColoring_isCentered](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/CenteredColoring.lean)
+-/
+public abbrev SimpleGraph.selfColoring_isCentered := @_root_.selfColoring_isCentered_path
+
 
 /--
 [isPhiCenter_iff_existsUnique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/CenteredColoring.lean)
 -/
 @[path]
-lemma isPhiCenter_iff_existsUnique
+private lemma isPhiCenter_iff_existsUnique_path
   {G : SimpleGraph V}
   {φ : G.Coloring C}
   {s : Set V}
@@ -81,6 +93,5 @@ lemma isPhiCenter_iff_existsUnique
     exact hw.trans hv.symm
 
 
-
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

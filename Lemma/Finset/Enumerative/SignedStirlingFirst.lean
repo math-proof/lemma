@@ -1,31 +1,36 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.SignedStirlingFirst
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.SignedStirlingFirst
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [signedStirlingFirst_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
 -/
 @[path]
-lemma signedStirlingFirst_apply
+private lemma main
   {n k : ℕ} :
 -- imply
   signedStirlingFirst n k = (-1 : ℤ) ^ (n - k) * (Nat.stirlingFirst n k : ℤ) :=
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[signedStirlingFirst_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
+-/
+public abbrev MetaMathlibExt.signedStirlingFirst_apply := @_root_.main
+
+
 
 /--
 [signedStirlingFirst_succ_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
 -/
 @[path]
-lemma signedStirlingFirst_succ_succ
+private lemma signedStirlingFirst_succ_succ_path
   {n k : ℕ} :
 -- imply
   signedStirlingFirst (n + 1) (k + 1) =
@@ -49,15 +54,19 @@ lemma signedStirlingFirst_succ_succ
     push_cast
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[signedStirlingFirst_succ_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
+-/
+public abbrev MetaMathlibExt.signedStirlingFirst_succ_succ := @_root_.signedStirlingFirst_succ_succ_path
+
+
 
 /--
 [signedStirlingFirst_succ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
 -/
 @[path]
-lemma signedStirlingFirst_succ_zero
+private lemma signedStirlingFirst_succ_zero_path
   {n : ℕ} :
 -- imply
   signedStirlingFirst (n + 1) 0 = 0 := by
@@ -68,15 +77,19 @@ lemma signedStirlingFirst_succ_zero
   rw [e, h0]
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[signedStirlingFirst_succ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
+-/
+public abbrev MetaMathlibExt.signedStirlingFirst_succ_zero := @_root_.signedStirlingFirst_succ_zero_path
+
+
 
 /--
 [signedStirlingFirst_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
 -/
 @[path]
-lemma signedStirlingFirst_self
+private lemma signedStirlingFirst_self_path
   {n : ℕ} :
 -- imply
   signedStirlingFirst n n = 1 := by
@@ -86,15 +99,19 @@ lemma signedStirlingFirst_self
   rw [e, Nat.sub_self, Nat.stirlingFirst_self]
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[signedStirlingFirst_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
+-/
+public abbrev MetaMathlibExt.signedStirlingFirst_self := @_root_.signedStirlingFirst_self_path
+
+
 
 /--
 [signedStirlingFirst_eq_zero_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/SignedStirlingFirst.lean)
 -/
 @[path]
-lemma signedStirlingFirst_eq_zero_of_lt
+private lemma signedStirlingFirst_eq_zero_of_lt_path
   {n k : ℕ}
 -- given
   (h : n < k) :
@@ -106,8 +123,6 @@ lemma signedStirlingFirst_eq_zero_of_lt
   rw [e, Nat.stirlingFirst_eq_zero_of_lt h]
   simp
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

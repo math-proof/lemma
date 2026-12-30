@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.GeometricAlgebra.SemidirectExistence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.GeometricAlgebra.SemidirectExistence
 open GeometricAlgebra
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [isCompl_of_isOppositeFlag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
 -/
 @[path]
-private lemma isCompl_of_isOppositeFlag_eq
+private lemma main
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -21,11 +24,17 @@ private lemma isCompl_of_isOppositeFlag_eq
 -- proof
   apply GeometricAlgebra.isCompl_of_isOppositeFlag F F' hopp i
 
+
+/--
+[isCompl_of_isOppositeFlag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
+-/
+public abbrev isCompl_of_isOppositeFlag_eq := @_root_.main
+
 /--
 [opposite_top_is_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
 -/
 @[path]
-private lemma opposite_top_is_bot_eq
+private lemma opposite_top_is_bot_eq_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -39,11 +48,17 @@ private lemma opposite_top_is_bot_eq
 -- proof
   apply GeometricAlgebra.opposite_top_is_bot F F' hopp hlen hcov
 
+
+/--
+[opposite_top_is_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
+-/
+public abbrev opposite_top_is_bot_eq := @_root_.opposite_top_is_bot_eq_path
+
 /--
 [semidirect_existence_len_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
 -/
 @[path]
-private lemma semidirect_existence_len_one_eq
+private lemma semidirect_existence_len_one_eq_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -59,11 +74,17 @@ private lemma semidirect_existence_len_one_eq
 -- proof
   apply GeometricAlgebra.semidirect_existence_len_one F F' hopp hlen1 hcov p hp
 
+
+/--
+[semidirect_existence_len_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
+-/
+public abbrev semidirect_existence_len_one_eq := @_root_.semidirect_existence_len_one_eq_path
+
 /--
 [map_eq_of_forall_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
 -/
 @[path]
-private lemma map_eq_of_forall_mem_eq
+private lemma map_eq_of_forall_mem_eq_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -77,11 +98,17 @@ private lemma map_eq_of_forall_mem_eq
 -- proof
   apply GeometricAlgebra.map_eq_of_forall_mem W e h0 h1
 
+
+/--
+[map_eq_of_forall_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
+-/
+public abbrev map_eq_of_forall_mem_eq := @_root_.map_eq_of_forall_mem_eq_path
+
 /--
 [block_diagonal_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
 -/
 @[path]
-private lemma block_diagonal_decomp_eq
+private lemma block_diagonal_decomp_eq_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -96,11 +123,17 @@ private lemma block_diagonal_decomp_eq
 -- proof
   apply GeometricAlgebra.block_diagonal_decomp W W' hc p hpW
 
+
+/--
+[block_diagonal_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
+-/
+public abbrev block_diagonal_decomp_eq := @_root_.block_diagonal_decomp_eq_path
+
 /--
 [preserves_of_unipotent_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
 -/
 @[path]
-private lemma preserves_of_unipotent_le_eq
+private lemma preserves_of_unipotent_le_eq_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -114,11 +147,17 @@ private lemma preserves_of_unipotent_le_eq
 -- proof
   apply GeometricAlgebra.preserves_of_unipotent_le S W e hunip hle
 
+
+/--
+[preserves_of_unipotent_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
+-/
+public abbrev preserves_of_unipotent_le_eq := @_root_.preserves_of_unipotent_le_eq_path
+
 /--
 [semidirect_existence_inductive_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/SemidirectExistence.lean)
 -/
 @[path]
-private lemma semidirect_existence_inductive_step_eq
+private lemma semidirect_existence_inductive_step_eq_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -138,3 +177,4 @@ private lemma semidirect_existence_inductive_step_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

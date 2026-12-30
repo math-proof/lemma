@@ -3,16 +3,14 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.BooleanFunctions.code.Lemma26Lec10
 open Finset BigOperators BooleanFourier
-
-
 public section
+
 
 namespace BooleanFourier
 
 /--
 [fourierCoeff_chi_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Lemma26Lec10.lean)
 -/
-@[path]
 theorem fourierCoeff_chi_singleton
   {n : ℕ}
   {i : Fin n}
@@ -24,10 +22,7 @@ theorem fourierCoeff_chi_singleton
   have h2n_pos : (0 : ℝ) < (2 : ℝ) ^ n := pow_pos (by norm_num : (0 : ℝ) < 2) n
   have h2n_ne : (2 : ℝ) ^ n ≠ 0 := ne_of_gt h2n_pos
   simp only [fourierCoeff, one_div]
-  have h := sum_chi_mul_chi_eq ({i} : Finset (Fin n)) S
-  rw [show ∑ x : Fin n → Bool, chi ({i} : Finset (Fin n)) x * chi S x =
-    ∑ x : Fin n → Bool, chi {i} x * chi S x from rfl] at h
-  rw [h]
+  rw [sum_chi_mul_chi_eq]
   simp only [eq_comm (a := ({i} : Finset (Fin n)))] at *
   split_ifs with heq
   ·
@@ -42,7 +37,6 @@ namespace BooleanFourier
 /--
 [chi_comp_perm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Lemma26Lec10.lean)
 -/
-@[path]
 theorem chi_comp_perm
   {k : ℕ}
   {σ : Equiv.Perm (Fin k)}
@@ -62,17 +56,16 @@ namespace BooleanFourier
 /--
 [fourierCoeff_vertex_avg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Lemma26Lec10.lean)
 -/
-@[path]
 theorem fourierCoeff_vertex_avg
   [DecidableEq V]
   [DecidableEq W]
   {k : ℕ}
-  {game : UniqueGames.UniqueGame V W k}
+  {g : UniqueGames.UniqueGame V W k}
   {f : W → (Fin k → Bool) → ℝ}
   {v : V}
   {S : Finset (Fin k)} :
 -- imply
-  fourierCoeff (vertexAvgFunc game f v) S = (1 / (game.left_degree : ℝ)) * ∑ e ∈ game.edges.filter (fun e => e.1 = v), fourierCoeff (f e.2) (S.image (game.constraint v e.2)) := by
+  fourierCoeff (vertexAvgFunc g f v) S = 1 / (g.left_degree : ℝ) * ∑ e ∈ g.edges.filter (fun e => e.1 = v), fourierCoeff (f e.2) (S.image (g.constraint v e.2)) := by
 -- proof
   simp only [fourierCoeff, vertexAvgFunc, one_div]
   have key : ∀ (w : W) (σ : Equiv.Perm (Fin k)),
@@ -89,16 +82,14 @@ theorem fourierCoeff_vertex_avg
     have h1 : f w ((bij y) ∘ ↑σ.symm) = f w y := by
       congr 1; ext i; simp [hbij, Function.comp]
     have h2 : chi S (bij y) = chi (S.image σ) y := by
-      rw [hbij]; exact chi_comp_perm σ S y
+      simpa only [hbij] using chi_comp_perm (σ := σ) (S := S) (x := y)
     rw [h1, h2]
-  trans (game.left_degree : ℝ)⁻¹ *
-    ∑ e ∈ game.edges.filter (fun e => e.1 = v),
-      ((2 : ℝ) ^ k)⁻¹ * ∑ x : Fin k → Bool, f e.2 x * chi (S.image (game.constraint v e.2)) x
+  trans (g.left_degree : ℝ)⁻¹ * ∑ e ∈ g.edges.filter (fun e => e.1 = v),
+    (2 ^ k : ℝ)⁻¹ * ∑ x : Fin k → Bool, f e.2 x * chi (S.image (g.constraint v e.2)) x
   ·
-    trans (game.left_degree : ℝ)⁻¹ *
-      ∑ e ∈ game.edges.filter (fun e => e.1 = v),
-        ((2 : ℝ) ^ k)⁻¹ * ∑ x : Fin k → Bool,
-          f e.2 (x ∘ ↑(game.constraint v e.2).symm) * chi S x
+    trans (g.left_degree : ℝ)⁻¹ * ∑ e ∈ g.edges.filter (fun e => e.1 = v),
+      (2 ^ k : ℝ)⁻¹ * ∑ x : Fin k → Bool,
+        f e.2 (x ∘ ↑(g.constraint v e.2).symm) * chi S x
     ·
       simp_rw [Finset.mul_sum, Finset.sum_mul]
       rw [Finset.sum_comm]
@@ -113,7 +104,7 @@ theorem fourierCoeff_vertex_avg
       apply Finset.sum_congr rfl
       intro e _
       congr 1
-      exact key e.2 (game.constraint v e.2)
+      exact key e.2 (g.constraint v e.2)
   ·
     rfl
 
@@ -124,7 +115,6 @@ namespace BooleanFourier
 /--
 [noiseStability_chi_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Lemma26Lec10.lean)
 -/
-@[path]
 theorem noiseStability_chi_singleton
   {n : ℕ}
   {ρ : ℝ}
@@ -139,7 +129,8 @@ theorem noiseStability_chi_singleton
     intro S
     rw [fourierCoeff_chi_singleton]
     split_ifs with h
-    · subst h
+    ·
+      subst h
       simp [Finset.card_singleton]
     · ring
   simp_rw [h_coeff]
@@ -153,7 +144,6 @@ namespace BooleanFourier
 /--
 [disagreementProb_dictator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Lemma26Lec10.lean)
 -/
-@[path]
 theorem disagreementProb_dictator
   {n : ℕ}
   {ρ : ℝ}

@@ -1,18 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Matrix Module.End LinearMap Submodule Complex
-
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SpectralTheorem
 
 /--
 [normal_complex_unitarily_diagonalizable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/SpectralTheorem.lean)
 -/
 @[path]
-lemma normal_complex_unitarily_diagonalizable
+private lemma main
   [Fintype n]
   [DecidableEq n]
   {M : Matrix n n ℂ}
@@ -124,22 +124,26 @@ lemma normal_complex_unitarily_diagonalizable
     _ = 1 * diagonal ev := by rw [hstarP_P]
     _ = diagonal ev := Matrix.one_mul _
 
-end SpectralTheorem
 
-namespace SpectralTheorem
+/--
+[normal_complex_unitarily_diagonalizable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/SpectralTheorem.lean)
+-/
+public abbrev SpectralTheorem.normal_complex_unitarily_diagonalizable := @_root_.main
+
+
 
 /--
 [spectral_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/SpectralTheorem.lean)
 -/
 @[path]
-lemma spectral_theorem
+private lemma spectral_theorem_path
   [Fintype n]
   [DecidableEq n] :
 -- imply
   (∀ (M : Matrix n n ℂ), IsStarNormal M → ∃ (P : Matrix n n ℂ) (_ : P ∈ Matrix.unitaryGroup n ℂ) (d : n → ℂ), (star P) * M * P = diagonal d) ∧ (∀ (M : Matrix n n ℝ), M.IsSymm → ∃ (P : Matrix n n ℝ) (_ : P ∈ Matrix.unitaryGroup n ℝ) (d : n → ℝ), (star P) * M * P = diagonal d) ∧ (∀ (M : Matrix n n ℂ), M.IsHermitian → spectrum ℂ M ⊆ Set.range Complex.ofReal) := by
 -- proof
   refine ⟨?_, ?_, ?_⟩
-  · exact fun M hM => normal_complex_unitarily_diagonalizable (M := M) hM
+  · exact fun M hM => main (M := M) hM
   · intro M hM
     have hH : M.IsHermitian := by
       rwa [Matrix.IsHermitian, conjTranspose_eq_transpose_of_trivial]
@@ -165,8 +169,6 @@ lemma spectral_theorem
     obtain ⟨r, _, hr⟩ := hx
     exact ⟨r, hr⟩
 
-end SpectralTheorem
-
 
 -- created on 2026-10-23
--- updated on 2026-11-16
+-- updated on 2026-12-30

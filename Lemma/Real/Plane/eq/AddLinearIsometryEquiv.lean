@@ -1,33 +1,38 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraNotes.code.Isometries
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraNotes.code.Isometries
 open Isometries
 open scoped EuclideanSpace
 set_option maxHeartbeats 999999
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Isometries
 
 /--
 [affine_decomp_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Isometries.lean)
 -/
 @[path]
-private lemma affine_decomp_aux
+private lemma main
   {f : AffineIsometryEquiv ℝ Plane Plane}
   {x : Plane} :
 -- imply
   (f x : Plane) = f.linearIsometryEquiv x + f 0 :=
 -- proof
   congr_fun f.toAffineIsometry.toAffineMap.decomp x
-end Isometries
 
-namespace Isometries
+
+/--
+[affine_decomp_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Isometries.lean)
+-/
+public abbrev Isometries.affine_decomp_aux := @_root_.main
+
 
 /--
 [plane_isometry_classification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Isometries.lean)
 -/
 @[path]
-private lemma plane_isometry_classification
+private lemma plane_isometry_classification_path
   {f : AffineIsometryEquiv ℝ Plane Plane} :
 -- imply
   IsTranslation f ∨ IsRotation f ∨ IsReflection f ∨ IsGlideReflection f := by
@@ -70,7 +75,7 @@ private lemma plane_isometry_classification
     if hlin : ∀ x : Plane, f.linearIsometryEquiv x = x then
       left
       exact ⟨f 0, fun x => by
-        have h := affine_decomp_aux (f := f) (x := x)
+        have h := main (f := f) (x := x)
         rw [hlin x] at h
         rw [h, add_comm, vadd_eq_add]⟩
     else
@@ -112,7 +117,7 @@ private lemma plane_isometry_classification
       simp only [LinearMap.sub_apply, LinearMap.id_apply] at hp
       refine ⟨p, ?_, hdet1, ?_⟩
       ·
-        refine (affine_decomp_aux (f := f) (x := p)).trans ?_
+        refine (main (f := f) (x := p)).trans ?_
         ·
           have hfp : (f 0 : Plane) = p - f.linearIsometryEquiv p := by
             simpa [A] using hp.symm
@@ -123,7 +128,7 @@ private lemma plane_isometry_classification
         intro x
         have h0 : (f 0 : Plane) = v := by
           have := hv 0; simpa [vadd_eq_add] using this
-        have h3 := affine_decomp_aux (f := f) (x := x)
+        have h3 := main (f := f) (x := x)
         rw [h0] at h3
         apply add_right_cancel
         rw [← h3, show (f x : Plane) = v + x by have := hv x; simpa [vadd_eq_add] using this,
@@ -175,7 +180,7 @@ private lemma plane_isometry_classification
       obtain ⟨s, hs⟩ := Submodule.mem_span_singleton.mp hx
       have hx_eq : x = (1/2 : ℝ) • b + s • e₁ := by
         have h := (sub_eq_iff_eq_add.mp hs.symm); rw [h, add_comm]
-      rw [hx_eq, affine_decomp_aux (f := f)]
+      rw [hx_eq, main (f := f)]
       change A ((1 / 2 : ℝ) • b + s • e₁) + b =
         bplus + ((1 / 2 : ℝ) • b + s • e₁)
       have h1 : A ((1 / 2 : ℝ) • b + s • e₁) = (1 / 2 : ℝ) • A b + s • e₁ := by
@@ -236,15 +241,19 @@ private lemma plane_isometry_classification
           hbplus_mem,
         hbplus_zero, hf_on_L⟩
 
-end Isometries
 
-namespace Isometries
+/--
+[plane_isometry_classification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Isometries.lean)
+-/
+public abbrev Isometries.plane_isometry_classification := @_root_.plane_isometry_classification_path
+
+
 
 /--
 [isometry_map_zero_isLinearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Isometries.lean)
 -/
 @[path]
-private lemma isometry_map_zero_isLinearMap
+private lemma isometry_map_zero_isLinearMap_path
   {n : ℕ}
   {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)}
 -- given
@@ -269,8 +278,6 @@ private lemma isometry_map_zero_isLinearMap
     intro c x
     rw [hlin x, hlin (c • x), map_smul]
 
-end Isometries
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

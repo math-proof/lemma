@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.KeyLemmaBSG
-import Lemma.Real.Atlas.v1.ProjectionTheory.code.KeyLemmaBSG
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.KeyLemmaBSG
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.KeyLemmaBSG
 open Finset Pointwise
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace BalogSzemerediGowers
 
 /--
 [sum_fiber_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/BalogSzemerediGowers.lean)
 -/
 @[path]
-lemma sum_fiber_le
+private lemma main
   [DecidableEq G]
   [AddCommGroup G]
   {X : Finset (G × G)}
@@ -26,7 +27,6 @@ lemma sum_fiber_le
     _ = (X.image (fun p => p.1 + p.2)).card ^ 3 := by
       simp [Finset.card_product, pow_succ, pow_zero, mul_comm]
 
-end BalogSzemerediGowers
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

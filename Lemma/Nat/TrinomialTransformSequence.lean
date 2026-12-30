@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.TrinomialTransformSequence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.TrinomialTransformSequence
 open scoped BigOperators
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [trinomialTransformSequence_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/TrinomialTransformSequence.lean)
 -/
 @[path]
-lemma trinomialTransformSequence_zero
+private lemma main
   [Semiring R]
   {a : ℕ → R} :
 -- imply
@@ -19,15 +20,18 @@ lemma trinomialTransformSequence_zero
 -- proof
   simp [trinomialTransformSequence, trinomialCoefficient, Polynomial.coeff_one]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[trinomialTransformSequence_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/TrinomialTransformSequence.lean)
+-/
+public abbrev MetaMathlibExt.trinomialTransformSequence_zero := @_root_.main
+
 
 /--
 [trinomialTransformSequence_zero_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/TrinomialTransformSequence.lean)
 -/
 @[path]
-lemma trinomialTransformSequence_zero_apply
+private lemma trinomialTransformSequence_zero_apply_path
   [Semiring R]
   {n : ℕ} :
 -- imply
@@ -35,8 +39,6 @@ lemma trinomialTransformSequence_zero_apply
 -- proof
   simp [trinomialTransformSequence]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

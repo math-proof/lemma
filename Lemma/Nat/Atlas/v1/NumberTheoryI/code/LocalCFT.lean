@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.LocalCFT.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.LocalCFT.Part3
 open Filter Set LocalArtinReciprocity LocalArtinMap
 open scoped RestrictedProduct
 open scoped Pointwise
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LocalArtinReciprocity
 
 /--
 [ext_eq_of_le_of_normGroup_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma ext_eq_of_le_of_normGroup_eq
+private lemma main
   {D : LocalArtinReciprocity}
   {i j : D.I}
 -- given
@@ -25,15 +26,18 @@ lemma ext_eq_of_le_of_normGroup_eq
   have hji : j ≤ i := D.normGroup_reflects_le hle
   exact le_antisymm hij hji
 
-end LocalArtinReciprocity
 
-namespace LocalArtinReciprocity
+/--
+[ext_eq_of_le_of_normGroup_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinReciprocity.ext_eq_of_le_of_normGroup_eq := @_root_.main
+
 
 /--
 [normGroup_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma normGroup_injective
+private lemma normGroup_injective_path
   {D : LocalArtinReciprocity}
   {i j : D.I}
 -- given
@@ -48,30 +52,36 @@ lemma normGroup_injective
   have hjeqk : j = k := D.ext_eq_of_le_of_normGroup_eq hjk hj_eq_k
   rw [hieqk, hjeqk]
 
-end LocalArtinReciprocity
 
-namespace LocalArtinReciprocity
+/--
+[normGroup_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinReciprocity.normGroup_injective := @_root_.normGroup_injective_path
+
 
 /--
 [normGroup_map_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma normGroup_map_injective
+private lemma normGroup_map_injective_path
   {D : LocalArtinReciprocity} :
 -- imply
   Function.Injective D.normGroup :=
 -- proof
   fun _ _ h => D.normGroup_injective h
 
-end LocalArtinReciprocity
 
-namespace LocalArtinReciprocity
+/--
+[normGroup_map_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinReciprocity.normGroup_map_injective := @_root_.normGroup_map_injective_path
+
 
 /--
 [normGroup_finiteIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma normGroup_finiteIndex
+private lemma normGroup_finiteIndex_path
   {D : LocalArtinReciprocity}
   {i : D.I} :
 -- imply
@@ -80,15 +90,18 @@ lemma normGroup_finiteIndex
   rw [Subgroup.finiteIndex_iff_finite_quotient]
   exact Empty.Finite.of_equiv _ (D.artinMap_quotient_equiv i).symm.toEquiv
 
-end LocalArtinReciprocity
 
-namespace LocalArtinReciprocity
+/--
+[normGroup_finiteIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinReciprocity.normGroup_finiteIndex := @_root_.normGroup_finiteIndex_path
+
 
 /--
 [closed_finiteIndex_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma closed_finiteIndex_isOpen
+private lemma closed_finiteIndex_isOpen_path
   {D : LocalArtinReciprocity}
   [Group G]
   [TopologicalSpace G]
@@ -102,32 +115,38 @@ lemma closed_finiteIndex_isOpen
 -- proof
   H.isOpen_of_isClosed_of_finiteIndex hclosed
 
-end LocalArtinReciprocity
 
-namespace LocalArtinReciprocity
+/--
+[closed_finiteIndex_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinReciprocity.closed_finiteIndex_isOpen := @_root_.closed_finiteIndex_isOpen_path
+
 
 /--
 [normGroup_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma normGroup_isOpen
+private lemma normGroup_isOpen_path
   {D : LocalArtinReciprocity}
   {i : D.I} :
 -- imply
   IsOpen (D.normGroup i : Set D.Kx) := by
 -- proof
   haveI := D.normGroup_finiteIndex i
-  exact closed_finiteIndex_isOpen (D.normGroup i) (D.normGroup_isClosed i)
+  exact closed_finiteIndex_isOpen_path (D.normGroup i) (D.normGroup_isClosed i)
 
-end LocalArtinReciprocity
 
-namespace LocalArtinReciprocity
+/--
+[normGroup_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinReciprocity.normGroup_isOpen := @_root_.normGroup_isOpen_path
+
 
 /--
 [restrictMap_jointly_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma restrictMap_jointly_injective
+private lemma restrictMap_jointly_injective_path
   {D : LocalArtinReciprocity}
   {j k m : D.I}
   {g₁ g₂ : D.GalLK m}
@@ -156,15 +175,18 @@ lemma restrictMap_jointly_injective
     rw [← D.artinMap_ker m] at hm_mem; exact MonoidHom.mem_ker.mp hm_mem
   rwa [map_mul, map_inv, mul_inv_eq_one] at this
 
-end LocalArtinReciprocity
 
-namespace LocalArtinReciprocity
+/--
+[restrictMap_jointly_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinReciprocity.restrictMap_jointly_injective := @_root_.restrictMap_jointly_injective_path
+
 
 /--
 [artinMap_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma artinMap_unique
+private lemma artinMap_unique_path
   {D : LocalArtinReciprocity}
 -- given
   (θ₁ θ₂ : ∀ i, D.Kx →* D.GalLK i)
@@ -210,15 +232,18 @@ lemma artinMap_unique
     _ = D.restrictMap him (θ₂ m π) := by rw [h_agree_m]
     _ = θ₂ i π := h_compat₂ him π
 
-end LocalArtinReciprocity
 
-namespace LocalArtinMap
+/--
+[artinMap_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinReciprocity.artinMap_unique := @_root_.artinMap_unique_path
+
 
 /--
 [proj_fiber_mem_nhds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma proj_fiber_mem_nhds
+private lemma proj_fiber_mem_nhds_path
   {M : LocalArtinMap}
   {i : M.I}
   {g : M.GalAb} :
@@ -230,15 +255,18 @@ lemma proj_fiber_mem_nhds
   rw [this]
   exact (M.proj_continuous i).isOpen_preimage _ (isOpen_discrete _) |>.mem_nhds rfl
 
-end LocalArtinMap
 
-namespace LocalArtinMap
+/--
+[proj_fiber_mem_nhds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinMap.proj_fiber_mem_nhds := @_root_.proj_fiber_mem_nhds_path
+
 
 /--
 [proj_fiber_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma proj_fiber_isOpen
+private lemma proj_fiber_isOpen_path
   {M : LocalArtinMap}
   {i : M.I}
   {c : M.GalLK i} :
@@ -251,15 +279,18 @@ lemma proj_fiber_isOpen
   rw [← hg]
   exact M.proj_fiber_mem_nhds i g
 
-end LocalArtinMap
 
-namespace LocalArtinMap
+/--
+[proj_fiber_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
+-/
+public abbrev LocalArtinMap.proj_fiber_isOpen := @_root_.proj_fiber_isOpen_path
+
 
 /--
 [proj_fiber_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalCFT.lean)
 -/
 @[path]
-lemma proj_fiber_isClosed
+private lemma proj_fiber_isClosed_path
   {M : LocalArtinMap}
   {i : M.I}
   {c : M.GalLK i} :
@@ -277,7 +308,6 @@ lemma proj_fiber_isClosed
   rw [this]
   exact isOpen_iUnion fun d => isOpen_iUnion fun _ => M.proj_fiber_isOpen i d
 
-end LocalArtinMap
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

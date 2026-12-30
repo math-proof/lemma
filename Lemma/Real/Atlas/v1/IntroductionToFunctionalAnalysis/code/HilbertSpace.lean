@@ -1,15 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped InnerProductSpace
 open Filter Topology
 open InnerProductSpace
 open TopologicalSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [norm_eq_sqrt_inner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma norm_eq_sqrt_inner
+private lemma main
   [RCLike 𝕜]
   [SeminormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -19,11 +23,17 @@ private lemma norm_eq_sqrt_inner
 -- proof
   norm_eq_sqrt_re_inner x
 
+
+/--
+[norm_eq_sqrt_inner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev norm_eq_sqrt_inner := @_root_.main
+
 /--
 [cauchy_schwarz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma cauchy_schwarz
+private lemma cauchy_schwarz_path
   [RCLike 𝕜]
   [SeminormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -33,11 +43,17 @@ private lemma cauchy_schwarz
 -- proof
   norm_inner_le_norm x y
 
+
+/--
+[cauchy_schwarz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev cauchy_schwarz := @_root_.cauchy_schwarz_path
+
 /--
 [parallelogram_law_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma parallelogram_law_iff
+private lemma parallelogram_law_iff_path
   {𝕜 : Type*}
   [RCLike 𝕜]
   [NormedAddCommGroup H]
@@ -57,11 +73,17 @@ private lemma parallelogram_law_iff
   · intro ⟨ip⟩ x y
     exact @parallelogram_law_with_norm 𝕜 H _ _ ip x y
 
+
+/--
+[parallelogram_law_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev parallelogram_law_iff := @_root_.parallelogram_law_iff_path
+
 /--
 [bessel_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma bessel_inequality
+private lemma bessel_inequality_path
   [RCLike 𝕜]
   [SeminormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -75,11 +97,17 @@ private lemma bessel_inequality
   simp_rw [norm_inner_symm x (v _)]
   exact hv.tsum_inner_products_le x
 
+
+/--
+[bessel_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev bessel_inequality := @_root_.bessel_inequality_path
+
 /--
 [inner_tendsto_of_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma inner_tendsto_of_tendsto
+private lemma inner_tendsto_of_tendsto_path
   {𝕜 : Type*}
   [RCLike 𝕜]
   {E : Type*}
@@ -96,11 +124,17 @@ private lemma inner_tendsto_of_tendsto
 -- proof
   hx.inner hy
 
+
+/--
+[inner_tendsto_of_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev inner_tendsto_of_tendsto := @_root_.inner_tendsto_of_tendsto_path
+
 /--
 [parseval_identity_hilbertBasis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma parseval_identity_hilbertBasis
+private lemma parseval_identity_hilbertBasis_path
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -119,11 +153,17 @@ private lemma parseval_identity_hilbertBasis
   rw [hlhs] at h
   exact_mod_cast h.symm
 
+
+/--
+[parseval_identity_hilbertBasis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev parseval_identity_hilbertBasis := @_root_.parseval_identity_hilbertBasis_path
+
 /--
 [parseval_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma parseval_identity
+private lemma parseval_identity_path
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -139,13 +179,19 @@ private lemma parseval_identity
   let b : HilbertBasis ι 𝕜 H := HilbertBasis.mk he hcomplete
   have hbe : ∀ i, (b : ι → H) i = e i := fun i => congr_fun (HilbertBasis.coe_mk he hcomplete) i
   simp_rw [← hbe]
-  exact parseval_identity_hilbertBasis (b := b) (u := u)
+  exact parseval_identity_hilbertBasis_path (b := b) (u := u)
+
+
+/--
+[parseval_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev parseval_identity := @_root_.parseval_identity_path
 
 /--
 [separable_hilbert_isomorphic_ell2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma separable_hilbert_isomorphic_ell2
+private lemma separable_hilbert_isomorphic_ell2_path
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -155,11 +201,17 @@ private lemma separable_hilbert_isomorphic_ell2
 -- proof
   ⟨b.repr⟩
 
+
+/--
+[separable_hilbert_isomorphic_ell2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev separable_hilbert_isomorphic_ell2 := @_root_.separable_hilbert_isomorphic_ell2_path
+
 /--
 [orthogonalProjection_is_projection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma orthogonalProjection_is_projection
+private lemma orthogonalProjection_is_projection_path
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -171,11 +223,17 @@ private lemma orthogonalProjection_is_projection
   ⟨fun _ => Submodule.orthogonalProjectionOnto_mem_subspace_eq_self _,
     Submodule.starProjection_norm_le M⟩
 
+
+/--
+[orthogonalProjection_is_projection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev orthogonalProjection_is_projection := @_root_.orthogonalProjection_is_projection_path
+
 /--
 [riesz_representation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma riesz_representation
+private lemma riesz_representation_path
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -193,11 +251,17 @@ private lemma riesz_representation
       rw [toDual_apply_apply, hy x]
     rw [← h, LinearIsometryEquiv.symm_apply_apply]
 
+
+/--
+[riesz_representation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev riesz_representation := @_root_.riesz_representation_path
+
 /--
 [separable_of_countable_hilbertBasis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-private lemma separable_of_countable_hilbertBasis
+private lemma separable_of_countable_hilbertBasis_path
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -226,5 +290,4 @@ private lemma separable_of_countable_hilbertBasis
 
 
 -- created on 2026-10-23
-
--- updated on 2026-10-26
+-- updated on 2026-12-30

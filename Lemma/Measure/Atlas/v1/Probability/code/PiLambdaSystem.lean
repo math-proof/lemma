@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasurableSpace Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [pi_lambda_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/PiLambdaSystem.lean)
 -/
 @[path]
-lemma pi_lambda_theorem
+private lemma main
   {S : Set (Set α)}
   {d : DynkinSystem α}
   {s : Set α}
@@ -24,3 +27,4 @@ lemma pi_lambda_theorem
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

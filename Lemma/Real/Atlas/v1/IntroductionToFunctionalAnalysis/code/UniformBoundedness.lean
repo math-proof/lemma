@@ -1,12 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped NNReal ENNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [uniform_boundedness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/UniformBoundedness.lean)
 -/
 @[path]
-lemma uniform_boundedness
+private lemma main
   {A : Type*}
   [NormedAddCommGroup V]
   [NormedSpace ℝ V]
@@ -24,4 +28,4 @@ lemma uniform_boundedness
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

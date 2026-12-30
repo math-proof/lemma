@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.PoissonConvergence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.PoissonConvergence
 open MeasureTheory ProbabilityTheory Filter Real Finset
 open scoped ENNReal NNReal Topology Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProbabilityTheory
 
 /--
 [bernoulli_sum_pmf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/PoissonConvergence.lean)
 -/
 @[path]
-lemma bernoulli_sum_pmf
+private lemma main
   (p_i)
   [MeasurableSpace Ω]
   {μ : Measure Ω}
@@ -138,7 +139,6 @@ lemma bernoulli_sum_pmf
 `∑_{|A|=j} ∏_{i ∈ A} p_{n,i} · ∏_{i ∉ A} (1 - p_{n,i})` converges to the Poisson pmf
 `λ^j e^{-λ} / j!`. -/
 
-end ProbabilityTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

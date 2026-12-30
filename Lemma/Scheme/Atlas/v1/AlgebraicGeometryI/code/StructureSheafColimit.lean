@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.StructureSheafColimit
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.StructureSheafColimit
 open AlgebraicGeometry TopologicalSpace CategoryTheory Opposite Lec6 Lec6.RegularFunctions
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Lec6.RegularFunctions
 
 /--
 [isFraction_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/StructureSheafColimit.lean)
 -/
 @[path]
-lemma isFraction_iff
+private lemma main
   {R : Type*}
   [CommRing R]
   {U : Opens (PrimeSpectrum.Top R)}
@@ -20,15 +21,19 @@ lemma isFraction_iff
 -- proof
   rfl
 
-end Lec6.RegularFunctions
 
-namespace Lec6.RegularFunctions
+/--
+[isFraction_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/StructureSheafColimit.lean)
+-/
+public abbrev Lec6.RegularFunctions.isFraction_iff := @_root_.main
+
+
 
 /--
 [stalk_eq_colimit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/StructureSheafColimit.lean)
 -/
 @[path]
-lemma stalk_eq_colimit
+private lemma stalk_eq_colimit_path
   {X : TopCat}
   {F : X.Presheaf CommRingCat}
   {x : X} :
@@ -37,15 +42,19 @@ lemma stalk_eq_colimit
 -- proof
   rfl
 
-end Lec6.RegularFunctions
 
-namespace Lec6.RegularFunctions
+/--
+[stalk_eq_colimit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/StructureSheafColimit.lean)
+-/
+public abbrev Lec6.RegularFunctions.stalk_eq_colimit := @_root_.stalk_eq_colimit_path
+
+
 
 /--
 [functionField_eq_stalk_genericPoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/StructureSheafColimit.lean)
 -/
 @[path]
-lemma functionField_eq_stalk_genericPoint
+private lemma functionField_eq_stalk_genericPoint_path
   {X : Scheme}
   [IrreducibleSpace X] :
 -- imply
@@ -53,15 +62,19 @@ lemma functionField_eq_stalk_genericPoint
 -- proof
   rfl
 
-end Lec6.RegularFunctions
 
-namespace Lec6.RegularFunctions
+/--
+[functionField_eq_stalk_genericPoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/StructureSheafColimit.lean)
+-/
+public abbrev Lec6.RegularFunctions.functionField_eq_stalk_genericPoint := @_root_.functionField_eq_stalk_genericPoint_path
+
+
 
 /--
 [functionField_germ_injective'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/StructureSheafColimit.lean)
 -/
 @[path]
-lemma functionField_germ_injective'
+private lemma functionField_germ_injective'_path
   {X : Scheme}
   [IsIntegral X]
   {U : X.Opens}
@@ -71,7 +84,6 @@ lemma functionField_germ_injective'
 -- proof
   Scheme.germToFunctionField_injective X U
 
-end Lec6.RegularFunctions
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

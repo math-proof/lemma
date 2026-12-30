@@ -1,12 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [tensor_rTensor_rightExact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem2364.lean)
 -/
 @[path]
-lemma tensor_rTensor_rightExact
+private lemma main
   [CommRing R]
   [AddCommGroup M]
   [AddCommGroup N]
@@ -29,3 +32,4 @@ lemma tensor_rTensor_rightExact
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,6 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.FourierAnalysis.code.FourierIntegrals
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.FourierAnalysis.code.FourierIntegrals
 open MeasureTheory Filter Topology Real Complex FourierTransform CesaroSummation SchwartzFourierInversion TempDistFourierInversion L2FourierExtension FourierInversionL2 InverseFourierL1L2Agreement FourierInjectiveL1 L2L1FourierAgree
 open scoped Convolution ENNReal NNReal
 open ApproxIdentityR Real
@@ -13,30 +14,33 @@ open MeasureTheory FourierTransform Filter
 open MeasureTheory FourierTransform Filter Real Complex
 open MeasureTheory Filter Topology Complex
 open SchwartzFourierInversion (bookFourier)
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CesaroSummation
 
 /--
 [fejerKernelBase_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fejerKernelBase_nonneg
+private lemma main
   {x : ℝ} :
 -- imply
   0 ≤ fejerKernelBase x := by
 -- proof
   simp only [fejerKernelBase]; split_ifs <;> positivity
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[fejerKernelBase_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.fejerKernelBase_nonneg := @_root_.main
+
 
 /--
 [sin_sq_half_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma sin_sq_half_le
+private lemma sin_sq_half_le_path
   {x : ℝ} :
 -- imply
   Real.sin (x / 2) ^ 2 * (1 + x ^ 2) ≤ 2 * x ^ 2 := by
@@ -47,15 +51,18 @@ lemma sin_sq_half_le
   · nlinarith [sq_nonneg x, sq_nonneg (x ^ 2)]
   · push Not at hx; nlinarith
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[sin_sq_half_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.sin_sq_half_le := @_root_.sin_sq_half_le_path
+
 
 /--
 [fejerKernelBase_le_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fejerKernelBase_le_bound
+private lemma fejerKernelBase_le_bound_path
   {x : ℝ} :
 -- imply
   fejerKernelBase x ≤ 4 / Real.pi * (1 + x ^ 2)⁻¹ := by
@@ -71,17 +78,20 @@ lemma fejerKernelBase_le_bound
     rw [show 4 / Real.pi * (1 + x ^ 2)⁻¹ * (Real.pi * x ^ 2) =
       4 * x ^ 2 / (1 + x ^ 2) from by field_simp]
     rw [le_div_iff₀ (by positivity : 0 < 1 + x ^ 2)]
-    nlinarith [sin_sq_half_le x]
+    nlinarith [sin_sq_half_le_path x]
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[fejerKernelBase_le_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.fejerKernelBase_le_bound := @_root_.fejerKernelBase_le_bound_path
+
 
 /--
 [fejerKernelBase_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fejerKernelBase_measurable
+private lemma fejerKernelBase_measurable_path
 -- imply
   Measurable fejerKernelBase := by
 -- proof
@@ -90,15 +100,18 @@ lemma fejerKernelBase_measurable
   · exact measurable_const
   · apply Measurable.div <;> measurability
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[fejerKernelBase_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.fejerKernelBase_measurable := @_root_.fejerKernelBase_measurable_path
+
 
 /--
 [fejerKernelBase_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fejerKernelBase_integrable
+private lemma fejerKernelBase_integrable_path
 -- imply
   Integrable fejerKernelBase volume := by
 -- proof
@@ -106,22 +119,25 @@ lemma fejerKernelBase_integrable
   · exact fejerKernelBase_measurable.aestronglyMeasurable
   · apply Eventually.of_forall
     intro x
-    rw [norm_of_nonneg (fejerKernelBase_nonneg x)]
+    rw [norm_of_nonneg (main x)]
     simp only [norm_mul]
     rw [Real.norm_of_nonneg (by positivity : (0:ℝ) ≤ 4 / Real.pi)]
     rw [norm_of_nonneg (by positivity : (0:ℝ) ≤ (1 + x ^ 2)⁻¹)]
-    exact fejerKernelBase_le_bound x
+    exact fejerKernelBase_le_bound_path x
 open scoped intervalIntegral
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[fejerKernelBase_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.fejerKernelBase_integrable := @_root_.fejerKernelBase_integrable_path
+
 
 /--
 [hasDerivAt_antideriv_cexp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma hasDerivAt_antideriv_cexp
+private lemma hasDerivAt_antideriv_cexp_path
   {a : ℂ}
   {t : ℝ}
 -- given
@@ -138,15 +154,18 @@ lemma hasDerivAt_antideriv_cexp
   refine ((hsub.mul hexp).div_const a |>.add (hexp.div_const _)).congr_deriv ?_
   field_simp; ring
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[hasDerivAt_antideriv_cexp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.hasDerivAt_antideriv_cexp := @_root_.hasDerivAt_antideriv_cexp_path
+
 
 /--
 [integral_one_sub_mul_cexp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma integral_one_sub_mul_cexp
+private lemma integral_one_sub_mul_cexp_path
   {a : ℂ}
 -- given
   (ha : a ≠ 0) :
@@ -160,20 +179,23 @@ lemma integral_one_sub_mul_cexp
       ((Complex.continuous_exp.comp
         (continuous_const.mul Complex.continuous_ofReal)).continuousOn)
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (fun x _ => hasDerivAt_antideriv_cexp a ha x) hint]
+    (fun x _ => hasDerivAt_antideriv_cexp_path a ha x) hint]
   simp only [Complex.ofReal_one, Complex.ofReal_zero, mul_zero,
     Complex.exp_zero, sub_zero, mul_one]
   field_simp; ring
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[integral_one_sub_mul_cexp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.integral_one_sub_mul_cexp := @_root_.integral_one_sub_mul_cexp_path
+
 
 /--
 [integral_tri_cexp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma integral_tri_cexp
+private lemma integral_tri_cexp_path
   {a : ℂ}
 -- given
   (ha : a ≠ 0) :
@@ -193,7 +215,7 @@ lemma integral_tri_cexp
     apply intervalIntegral.integral_congr; intro ξ hξ
     simp only [Set.uIcc_of_le (by norm_num : (0:ℝ) ≤ 1), Set.mem_Icc] at hξ
     simp only [abs_of_nonneg hξ.1, Complex.ofReal_sub, Complex.ofReal_one]
-  rw [hpos, integral_one_sub_mul_cexp a ha]
+  rw [hpos, integral_one_sub_mul_cexp_path a ha]
   have ha' : -a ≠ 0 := neg_ne_zero.mpr ha
   suffices hneg : ∫ ξ in (-1:ℝ)..0, ((1 - |ξ|) : ℝ) * Complex.exp (a * ξ) =
     (Complex.exp (-a) - 1 - (-a)) / (-a) ^ 2 by
@@ -214,17 +236,20 @@ lemma integral_tri_cexp
     (1 - (u : ℂ)) * Complex.exp ((-a) * u) := by
     intro u; push_cast; ring
   simp_rw [this]
-  exact integral_one_sub_mul_cexp (-a) ha'
+  exact integral_one_sub_mul_cexp_path (-a) ha'
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[integral_tri_cexp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.integral_tri_cexp := @_root_.integral_tri_cexp_path
+
 
 /--
 [fourier_tri_ae_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_tri_ae_eq
+private lemma fourier_tri_ae_eq_path
   {w : ℝ} :
 -- imply
   ∫ ξ in (-1:ℝ)..1, ((1 - |(ξ : ℝ)|) : ℝ) * Complex.exp ((-2 * ↑π * Complex.I * ↑w) * ξ) = ↑(2 * π * fejerKernelBase (2 * π * w)) := by
@@ -280,7 +305,7 @@ lemma fourier_tri_ae_eq
       · exact Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
       · exact Complex.I_ne_zero
       · exact Complex.ofReal_ne_zero.mpr hw
-    rw [integral_tri_cexp _ ha]
+    rw [integral_tri_cexp_path _ ha]
     rw [show fejerKernelBase (2 * π * w) =
       2 * Real.sin (π * w) ^ 2 / (π * (2 * π * w) ^ 2) from by
       rw [fejerKernelBase, if_neg (mul_ne_zero (mul_ne_zero two_ne_zero Real.pi_ne_zero) hw)]
@@ -312,15 +337,18 @@ lemma fourier_tri_ae_eq
     push_cast
     field_simp
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[fourier_tri_ae_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.fourier_tri_ae_eq := @_root_.fourier_tri_ae_eq_path
+
 
 /--
 [fejerKernelBase_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fejerKernelBase_integral
+private lemma fejerKernelBase_integral_path
 -- imply
   ∫ x, fejerKernelBase x = 1 := by
 -- proof
@@ -352,7 +380,7 @@ lemma fejerKernelBase_integral
       exact ⟨by linarith [neg_abs_le v], by linarith [le_abs_self v]⟩
     rw [← intervalIntegral.integral_eq_integral_of_support_subset hsup]
     rw [intervalIntegral.integral_congr (fun v hv => ?_)]
-    · exact fourier_tri_ae_eq w
+    · exact fourier_tri_ae_eq_path w
     · simp only [tri, innerₗ_apply_apply]
       rw [show inner ℝ v w = v * w from by simp [inner, mul_comm]]
       rw [Circle.smul_def, smul_eq_mul, Real.fourierChar_apply, mul_comm]
@@ -366,7 +394,7 @@ lemma fejerKernelBase_integral
     rw [show 𝓕 tri = fun w => (↑(2 * π * fejerKernelBase (2 * π * w)) : ℂ) from
       by ext w; exact hft w]
     exact (((integrable_comp_mul_left_iff fejerKernelBase
-      (by positivity : (2:ℝ) * π ≠ 0)).mpr fejerKernelBase_integrable).const_mul _).ofReal
+      (by positivity : (2:ℝ) * π ≠ 0)).mpr fejerKernelBase_integrable_path).const_mul _).ofReal
   have hinv := htri_int.fourierInv_fourier_eq hft_int htri_cont.continuousAt (v := (0 : ℝ))
   have h_inv_zero : 𝓕⁻ (𝓕 tri) (0 : ℝ) = ∫ w, 𝓕 tri w := by
     change VectorFourier.fourierIntegral 𝐞 volume (-innerₗ ℝ) (𝓕 tri) 0 = _
@@ -376,7 +404,7 @@ lemma fejerKernelBase_integral
   simp_rw [hft] at hint_ft
   have hfi : Integrable (fun w => (↑(2 * π * fejerKernelBase (2 * π * w)) : ℂ)) volume :=
     (((integrable_comp_mul_left_iff fejerKernelBase
-      (by positivity : (2:ℝ) * π ≠ 0)).mpr fejerKernelBase_integrable).const_mul _).ofReal
+      (by positivity : (2:ℝ) * π ≠ 0)).mpr fejerKernelBase_integrable_path).const_mul _).ofReal
   have h1 : (∫ w, (↑(2 * π * fejerKernelBase (2 * π * w)) : ℂ)).re =
     ∫ w, (↑(2 * π * fejerKernelBase (2 * π * w)) : ℂ).re :=
     (ContinuousLinearMap.integral_comp_comm Complex.reCLM hfi).symm
@@ -387,15 +415,18 @@ lemma fejerKernelBase_integral
   field_simp at h1
   linarith
 
-end CesaroSummation
 
-namespace CesaroSummation
+/--
+[fejerKernelBase_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.fejerKernelBase_integral := @_root_.fejerKernelBase_integral_path
+
 
 /--
 [tendsto_inv_atTop_nhdsWithin_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma tendsto_inv_atTop_nhdsWithin_Ioi
+private lemma tendsto_inv_atTop_nhdsWithin_Ioi_path
 -- imply
   Tendsto (fun N : ℝ => N⁻¹) atTop (𝓝[>] (0 : ℝ)) := by
 -- proof
@@ -403,33 +434,39 @@ lemma tendsto_inv_atTop_nhdsWithin_Ioi
   · exact tendsto_inv_atTop_zero
   · filter_upwards [Ioi_mem_atTop (0 : ℝ)] with N hN
     exact inv_pos.mpr (Set.mem_Ioi.mp hN)
-end CesaroSummation
 open scoped FourierTransform SchwartzMap
 open Real MeasureTheory Complex
 
 
-namespace SchwartzFourierInversion
+/--
+[tendsto_inv_atTop_nhdsWithin_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev CesaroSummation.tendsto_inv_atTop_nhdsWithin_Ioi := @_root_.tendsto_inv_atTop_nhdsWithin_Ioi_path
+
 
 /--
 [fourier_inversion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_inversion
+private lemma fourier_inversion_path
   {f : 𝓢(ℝ, ℂ)} :
 -- imply
   (𝓕⁻ (𝓕 f) : 𝓢(ℝ, ℂ)) = f :=
 -- proof
   FourierTransform.fourierInv_fourier_eq (E := 𝓢(ℝ, ℂ)) (F := 𝓢(ℝ, ℂ)) f
 
-end SchwartzFourierInversion
 
-namespace SchwartzFourierInversion
+/--
+[fourier_inversion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev SchwartzFourierInversion.fourier_inversion := @_root_.fourier_inversion_path
+
 
 /--
 [fourierInv_eq_fourier_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourierInv_eq_fourier_neg
+private lemma fourierInv_eq_fourier_neg_path
   {f : 𝓢(ℝ, ℂ)}
   {x : ℝ} :
 -- imply
@@ -438,15 +475,18 @@ lemma fourierInv_eq_fourier_neg
   rw [show (𝓕⁻ f : 𝓢(ℝ, ℂ)) x = ((𝓕⁻ f : 𝓢(ℝ, ℂ)) : ℝ → ℂ) x from rfl,
     SchwartzMap.fourierInv_coe f, Real.fourierInv_eq_fourier_neg, SchwartzMap.fourier_coe f]
 
-end SchwartzFourierInversion
 
-namespace SchwartzFourierInversion
+/--
+[fourierInv_eq_fourier_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev SchwartzFourierInversion.fourierInv_eq_fourier_neg := @_root_.fourierInv_eq_fourier_neg_path
+
 
 /--
 [real_inner_eq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma real_inner_eq_mul
+private lemma real_inner_eq_mul_path
   {v w : ℝ} :
 -- imply
   @inner ℝ ℝ _ v w = v * w := by
@@ -457,34 +497,40 @@ lemma real_inner_eq_mul
     real_inner_smul_left, @inner_self_eq_norm_sq_to_K ℝ ℝ]
   simp
 
-end SchwartzFourierInversion
 
-namespace SchwartzFourierInversion
+/--
+[real_inner_eq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev SchwartzFourierInversion.real_inner_eq_mul := @_root_.real_inner_eq_mul_path
+
 
 /--
 [fourierChar_inner_eq_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourierChar_inner_eq_exp
+private lemma fourierChar_inner_eq_exp_path
   {v ξ : ℝ} :
 -- imply
   (𝐞 (-@inner ℝ ℝ _ v (ξ / (2 * π))) : ℂ) = Complex.exp (-(I * ↑v * ↑ξ)) := by
 -- proof
-  rw [fourierChar_apply, real_inner_eq_mul]
+  rw [fourierChar_apply, real_inner_eq_mul_path]
   congr 1
   push_cast
   have hpi : (π : ℝ) ≠ 0 := pi_ne_zero
   field_simp
 
-end SchwartzFourierInversion
 
-namespace SchwartzFourierInversion
+/--
+[fourierChar_inner_eq_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev SchwartzFourierInversion.fourierChar_inner_eq_exp := @_root_.fourierChar_inner_eq_exp_path
+
 
 /--
 [bookFourier_eq_fourier_rescale](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma bookFourier_eq_fourier_rescale
+private lemma bookFourier_eq_fourier_rescale_path
   {f : 𝓢(ℝ, ℂ)}
   {ξ : ℝ} :
 -- imply
@@ -497,73 +543,85 @@ lemma bookFourier_eq_fourier_rescale
   congr 1
   ext v
   congr 1
-  rw [← fourierChar_inner_eq_exp]
+  rw [← fourierChar_inner_eq_exp_path]
 
-end SchwartzFourierInversion
 
-namespace SchwartzFourierInversion
+/--
+[bookFourier_eq_fourier_rescale](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev SchwartzFourierInversion.bookFourier_eq_fourier_rescale := @_root_.bookFourier_eq_fourier_rescale_path
+
 
 /--
 [plancherel_schwartz_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma plancherel_schwartz_book
+private lemma plancherel_schwartz_book_path
   {f : 𝓢(ℝ, ℂ)} :
 -- imply
   ∫ ξ, ‖bookFourier (⇑f) ξ‖ ^ 2 = 2 * π * ∫ x, ‖f x‖ ^ 2 := by
 -- proof
   have h1 : ∀ ξ, ‖bookFourier (⇑f) ξ‖ ^ 2 = ‖(𝓕 f : 𝓢(ℝ, ℂ)) (ξ / (2 * π))‖ ^ 2 := by
     intro ξ
-    rw [bookFourier_eq_fourier_rescale]
+    rw [bookFourier_eq_fourier_rescale_path]
   simp_rw [h1]
   rw [Measure.integral_comp_div (fun η => ‖(𝓕 f : 𝓢(ℝ, ℂ)) η‖ ^ 2) (2 * π)]
   have hpi : (0 : ℝ) < 2 * π := by positivity
   rw [abs_of_pos hpi, smul_eq_mul]
   rw [SchwartzMap.integral_norm_sq_fourier f]
-end SchwartzFourierInversion
 open scoped FourierTransform SchwartzMap
 open FourierTransform
 
 
-namespace TempDistFourierInversion
+/--
+[plancherel_schwartz_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev SchwartzFourierInversion.plancherel_schwartz_book := @_root_.plancherel_schwartz_book_path
+
 
 /--
 [fourier_fourierInv_tempered](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_fourierInv_tempered
+private lemma fourier_fourierInv_tempered_path
   {T : 𝓢'(ℝ, ℂ)} :
 -- imply
   𝓕 (𝓕⁻ T) = T :=
 -- proof
   fourier_fourierInv_eq T
 
-end TempDistFourierInversion
 
-namespace TempDistFourierInversion
+/--
+[fourier_fourierInv_tempered](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev TempDistFourierInversion.fourier_fourierInv_tempered := @_root_.fourier_fourierInv_tempered_path
+
 
 /--
 [fourierInv_fourier_tempered](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourierInv_fourier_tempered
+private lemma fourierInv_fourier_tempered_path
   {T : 𝓢'(ℝ, ℂ)} :
 -- imply
   𝓕⁻ (𝓕 T) = T :=
 -- proof
   fourierInv_fourier_eq T
-end TempDistFourierInversion
 open scoped FourierTransform SchwartzMap ENNReal Topology
 open MeasureTheory FourierTransform Filter
 
 
-namespace L2FourierExtension
+/--
+[fourierInv_fourier_tempered](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev TempDistFourierInversion.fourierInv_fourier_tempered := @_root_.fourierInv_fourier_tempered_path
+
 
 /--
 [fourier_schwartz_approx_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_schwartz_approx_tendsto
+private lemma fourier_schwartz_approx_tendsto_path
   {fj : ℕ → 𝓢(ℝ, ℂ)}
 -- given
   (f : Lp (α := ℝ) ℂ 2 volume)
@@ -573,29 +631,35 @@ lemma fourier_schwartz_approx_tendsto
 -- proof
   (Lp.fourierTransformₗᵢ ℝ ℂ).continuous.continuousAt.tendsto.comp hfj
 
-end L2FourierExtension
 
-namespace L2FourierExtension
+/--
+[fourier_schwartz_approx_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev L2FourierExtension.fourier_schwartz_approx_tendsto := @_root_.fourier_schwartz_approx_tendsto_path
+
 
 /--
 [fourier_L2_linear_isometry_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_L2_linear_isometry_equiv
+private lemma fourier_L2_linear_isometry_equiv_path
 -- imply
   ∃ (e : (Lp (α := ℝ) ℂ 2 volume) ≃ₗᵢ[ℂ] (Lp (α := ℝ) ℂ 2 volume)), (∀ f, e f = 𝓕 f) ∧ (∀ f, e.symm f = 𝓕⁻ f) :=
 -- proof
   ⟨Lp.fourierTransformₗᵢ ℝ ℂ, fun _ => rfl, fun _ => rfl⟩
 
-end L2FourierExtension
 
-namespace L2FourierExtension
+/--
+[fourier_L2_linear_isometry_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev L2FourierExtension.fourier_L2_linear_isometry_equiv := @_root_.fourier_L2_linear_isometry_equiv_path
+
 
 /--
 [plancherel_L2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma plancherel_L2
+private lemma plancherel_L2_path
 -- given
   (f : Lp (α := ℝ) ℂ 2 volume) :
 -- imply
@@ -603,15 +667,18 @@ lemma plancherel_L2
 -- proof
   Lp.norm_fourier_eq f
 
-end L2FourierExtension
 
-namespace L2FourierExtension
+/--
+[plancherel_L2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev L2FourierExtension.plancherel_L2 := @_root_.plancherel_L2_path
+
 
 /--
 [fourier_inversion_L2'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_inversion_L2'
+private lemma fourier_inversion_L2'_path
 -- given
   (f : Lp (α := ℝ) ℂ 2 volume) :
 -- imply
@@ -619,50 +686,59 @@ lemma fourier_inversion_L2'
 -- proof
   FourierTransform.fourier_fourierInv_eq f
 
-end L2FourierExtension
 
-namespace L2FourierExtension
+/--
+[fourier_inversion_L2'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev L2FourierExtension.fourier_inversion_L2' := @_root_.fourier_inversion_L2'_path
+
 
 /--
 [fourier_L2_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_L2_injective
+private lemma fourier_L2_injective_path
 -- given
   (f : Lp (α := ℝ) ℂ 2 volume)
   (hf : 𝓕 f = 0) :
 -- imply
   f = 0 := by
 -- proof
-  have h1 : ‖𝓕 f‖ = ‖f‖ := plancherel_L2 f
+  have h1 : ‖𝓕 f‖ = ‖f‖ := plancherel_L2_path f
   rw [hf, norm_zero] at h1
   exact norm_eq_zero.mp h1.symm
 
-end L2FourierExtension
 
-namespace L2FourierExtension
+/--
+[fourier_L2_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev L2FourierExtension.fourier_L2_injective := @_root_.fourier_L2_injective_path
+
 
 /--
 [fourier_L2_injective'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_L2_injective'
+private lemma fourier_L2_injective'_path
 -- imply
   Function.Injective (𝓕 : Lp (α := ℝ) ℂ 2 volume → Lp (α := ℝ) ℂ 2 volume) :=
 -- proof
   (Lp.fourierTransformₗᵢ ℝ ℂ).injective
-end L2FourierExtension
 open scoped FourierTransform SchwartzMap ENNReal Topology
 open MeasureTheory FourierTransform Filter Real Complex
 
 
-namespace FourierInversionL2
+/--
+[fourier_L2_injective'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev L2FourierExtension.fourier_L2_injective' := @_root_.fourier_L2_injective'_path
+
 
 /--
 [fourier_isometry_L2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_isometry_L2
+private lemma fourier_isometry_L2_path
 -- given
   (f : Lp (α := ℝ) ℂ 2 volume) :
 -- imply
@@ -670,44 +746,53 @@ lemma fourier_isometry_L2
 -- proof
   Lp.norm_fourier_eq f
 
-end FourierInversionL2
 
-namespace FourierInversionL2
+/--
+[fourier_isometry_L2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev FourierInversionL2.fourier_isometry_L2 := @_root_.fourier_isometry_L2_path
+
 
 /--
 [fourier_L2_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_L2_equiv
+private lemma fourier_L2_equiv_path
 -- imply
   ∃ (e : (Lp (α := ℝ) ℂ 2 volume) ≃ₗᵢ[ℂ] (Lp (α := ℝ) ℂ 2 volume)), (∀ f, e f = 𝓕 f) ∧ (∀ f, e.symm f = 𝓕⁻ f) ∧ (∀ f, ‖e f‖ = ‖f‖) :=
 -- proof
   ⟨Lp.fourierTransformₗᵢ ℝ ℂ, fun _ => rfl, fun _ => rfl,
     fun f => Lp.norm_fourier_eq f⟩
-end FourierInversionL2
 open scoped FourierTransform SchwartzMap ENNReal Topology
 open MeasureTheory FourierTransform Filter Real Complex
 
 
-namespace InverseFourierL1L2Agreement
+/--
+[fourier_L2_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev FourierInversionL2.fourier_L2_equiv := @_root_.fourier_L2_equiv_path
+
 
 /--
 [neg_innerₗ_flip](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma neg_innerₗ_flip :
+private lemma neg_innerₗ_flip_path :
   ((-innerₗ ℝ : ℝ →ₗ[ℝ] ℝ →ₗ[ℝ] ℝ)).flip = -innerₗ ℝ := by
   ext; simp [LinearMap.flip_apply]
 
-end InverseFourierL1L2Agreement
 
-namespace InverseFourierL1L2Agreement
+/--
+[neg_innerₗ_flip](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev InverseFourierL1L2Agreement.neg_innerₗ_flip := @_root_.neg_innerₗ_flip_path
+
 
 /--
 [inverseFourier_L2_agrees_L1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma inverseFourier_L2_agrees_L1
+private lemma inverseFourier_L2_agrees_L1_path
 -- given
   (h : ℝ → ℂ)
   (hh₁ : Integrable h volume)
@@ -736,7 +821,7 @@ lemma inverseFourier_L2_agrees_L1
     have parseval : ∫ ξ, (𝓕⁻ h ξ) • (φ ξ) = ∫ x, h x • (𝓕⁻ (φ : ℝ → ℂ) x) := by
       have key := VectorFourier.integral_fourierIntegral_smul_eq_flip (L := -innerₗ ℝ) (W := ℝ)
         Real.continuous_fourierChar continuous_inner.neg hh₁ (φ.integrable (μ := volume))
-      simp only [neg_innerₗ_flip] at key
+      simp only [neg_innerₗ_flip_path] at key
       exact key
     have key_lhs : ∫ x, g x • (𝓕⁻ (hh₂.toLp h) : Lp (α := ℝ) ℂ 2 volume) x =
       ∫ x, (𝓕⁻ (φ : SchwartzMap ℝ ℂ) x) • h x := by
@@ -753,15 +838,18 @@ lemma inverseFourier_L2_agrees_L1
       congr 1; ext x; rw [SchwartzMap.fourierInv_coe, smul_eq_mul, smul_eq_mul, mul_comm]
     exact key_lhs.trans key_rhs.symm
 
-end InverseFourierL1L2Agreement
 
-namespace InverseFourierL1L2Agreement
+/--
+[inverseFourier_L2_agrees_L1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev InverseFourierL1L2Agreement.inverseFourier_L2_agrees_L1 := @_root_.inverseFourier_L2_agrees_L1_path
+
 
 /--
 [inverseFourier_L2_agrees_L1_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma inverseFourier_L2_agrees_L1_book
+private lemma inverseFourier_L2_agrees_L1_book_path
 -- given
   (h : ℝ → ℂ)
   (hh₁ : Integrable h volume)
@@ -769,21 +857,23 @@ lemma inverseFourier_L2_agrees_L1_book
 -- imply
   ∀ᵐ x ∂(volume : Measure ℝ), (𝓕⁻ (hh₂.toLp h) : Lp (α := ℝ) ℂ 2 volume) x = FourierInversionL2.bookInverseFourier h x :=
 -- proof
-  inverseFourier_L2_agrees_L1 h hh₁ hh₂
-end InverseFourierL1L2Agreement
+  inverseFourier_L2_agrees_L1_path h hh₁ hh₂
 open MeasureTheory Filter Topology Complex
 open scoped FourierTransform SchwartzMap
-namespace FourierInjectiveL1
 open SchwartzFourierInversion (bookFourier)
 
 
-namespace FourierInjectiveL1
+/--
+[inverseFourier_L2_agrees_L1_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev InverseFourierL1L2Agreement.inverseFourier_L2_agrees_L1_book := @_root_.inverseFourier_L2_agrees_L1_book_path
+
 
 /--
 [mathlib_fourier_eq_zero_of_bookFourier_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma mathlib_fourier_eq_zero_of_bookFourier_eq_zero
+private lemma mathlib_fourier_eq_zero_of_bookFourier_eq_zero_path
   {f : ℝ → ℂ}
 -- given
   (hhat : ∀ ξ, bookFourier f ξ = 0) :
@@ -803,15 +893,18 @@ lemma mathlib_fourier_eq_zero_of_bookFourier_eq_zero
   rw [this, hhat]
 set_option maxHeartbeats 800000 in
 
-end FourierInjectiveL1
 
-namespace FourierInjectiveL1
+/--
+[mathlib_fourier_eq_zero_of_bookFourier_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev FourierInjectiveL1.FourierInjectiveL1.mathlib_fourier_eq_zero_of_bookFourier_eq_zero := @_root_.mathlib_fourier_eq_zero_of_bookFourier_eq_zero_path
+
 
 /--
 [integral_smul_eq_zero_of_bookFourier_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma integral_smul_eq_zero_of_bookFourier_eq_zero
+private lemma integral_smul_eq_zero_of_bookFourier_eq_zero_path
   {f : ℝ → ℂ}
   {g : ℝ → ℝ}
 -- given
@@ -823,7 +916,7 @@ lemma integral_smul_eq_zero_of_bookFourier_eq_zero
   ∫ x : ℝ, g x • f x = 0 := by
 -- proof
   have hhat_mathlib : ∀ w : ℝ, FourierTransform.fourier f w = 0 :=
-    mathlib_fourier_eq_zero_of_bookFourier_eq_zero f hhat
+    mathlib_fourier_eq_zero_of_bookFourier_eq_zero_path f hhat
   have hg_C_cs : HasCompactSupport (Complex.ofReal ∘ g) :=
     hg_cs.comp_left Complex.ofReal_zero
   have hg_C_smooth : ContDiff ℝ (⊤ : ℕ∞) (Complex.ofReal ∘ g) :=
@@ -854,15 +947,18 @@ lemma integral_smul_eq_zero_of_bookFourier_eq_zero
     fun x => by simp [real_smul, smul_eq_mul, mul_comm]]
   exact parseval.symm
 
-end FourierInjectiveL1
 
-namespace FourierInjectiveL1
+/--
+[integral_smul_eq_zero_of_bookFourier_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev FourierInjectiveL1.FourierInjectiveL1.integral_smul_eq_zero_of_bookFourier_eq_zero := @_root_.integral_smul_eq_zero_of_bookFourier_eq_zero_path
+
 
 /--
 [fourier_injective_L1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_injective_L1
+private lemma fourier_injective_L1_path
   {f : ℝ → ℂ}
 -- given
   (hf : Integrable f volume)
@@ -872,19 +968,22 @@ lemma fourier_injective_L1
 -- proof
   apply ae_eq_zero_of_integral_contDiff_smul_eq_zero hf.locallyIntegrable
   intro g hg hg_cs
-  exact integral_smul_eq_zero_of_bookFourier_eq_zero f hf hhat g (by exact hg) hg_cs
-end FourierInjectiveL1
+  exact integral_smul_eq_zero_of_bookFourier_eq_zero_path f hf hhat g (by exact hg) hg_cs
 open scoped FourierTransform SchwartzMap ENNReal Topology
 open MeasureTheory FourierTransform Filter
 
 
-namespace L2L1FourierAgree
+/--
+[fourier_injective_L1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev FourierInjectiveL1.FourierInjectiveL1.fourier_injective_L1 := @_root_.fourier_injective_L1_path
+
 
 /--
 [fourier_L2_eq_L1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-lemma fourier_L2_eq_L1
+private lemma fourier_L2_eq_L1_path
   {f : ℝ → ℂ}
 -- given
   (hf1 : MemLp f 1 volume)
@@ -927,13 +1026,18 @@ lemma fourier_L2_eq_L1
       congr 1; ext x; rw [SchwartzMap.fourier_coe, smul_eq_mul, smul_eq_mul, mul_comm]
     exact key_lhs.trans key_rhs.symm
 
-end L2L1FourierAgree
+
+/--
+[fourier_L2_eq_L1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
+-/
+public abbrev FourierInjectiveL1.L2L1FourierAgree.fourier_L2_eq_L1 := @_root_.fourier_L2_eq_L1_path
+
 
 /--
 [neg_inner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierIntegrals.lean)
 -/
 @[path]
-private lemma neg_inner_eq :
+private lemma neg_inner_eq_path :
 -- imply
   ((-innerₗ ℝ : ℝ →ₗ[ℝ] ℝ →ₗ[ℝ] ℝ)).flip = -innerₗ ℝ := by
 -- proof
@@ -941,3 +1045,4 @@ private lemma neg_inner_eq :
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

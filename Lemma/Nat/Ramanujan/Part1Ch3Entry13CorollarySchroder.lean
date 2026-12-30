@@ -1,41 +1,50 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch3Entry13CorollarySchroder
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch3Entry13CorollarySchroder
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Entry13CorollarySchroder
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
 /--
 [schroder_abelTerm_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_abelTerm_succ (w z : ℂ) (k : ℕ) :
+private lemma main (w z : ℂ) (k : ℕ) :
   schroder_abelTerm w (k + 1) z = z * (z + ((k + 1 : ℕ) : ℂ) * w) ^ k := by
   simp [schroder_abelTerm]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_abelTerm_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_abelTerm_succ := @_root_.main
+
+
 
 /--
 [schroder_abelTerm_zero_arg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_abelTerm_zero_arg (w : ℂ) (k : ℕ) (hk : k ≠ 0) :
+private lemma schroder_abelTerm_zero_arg_path (w : ℂ) (k : ℕ) (hk : k ≠ 0) :
   schroder_abelTerm w k 0 = 0 := by
   simp [schroder_abelTerm, hk]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_abelTerm_zero_arg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_abelTerm_zero_arg := @_root_.schroder_abelTerm_zero_arg_path
+
+
 
 /--
 [schroder_abelTerm_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_abelTerm_hasDerivAt (w z : ℂ) (k : ℕ) :
+private lemma schroder_abelTerm_hasDerivAt_path (w z : ℂ) (k : ℕ) :
   HasDerivAt (fun x => schroder_abelTerm w k x)
     (if k = 0 then 0 else (k : ℂ) * schroder_abelTerm w (k - 1) (z + w)) z := by
   cases k with
@@ -51,7 +60,7 @@ private lemma schroder_abelTerm_hasDerivAt (w z : ℂ) (k : ℕ) :
       have hfun : (fun x : ℂ => schroder_abelTerm w (m + 2) x) =
         fun x : ℂ => x * (x + (((m + 2 : ℕ) : ℂ) * w)) ^ (m + 1) := by
         funext x
-        rw [schroder_abelTerm_succ]
+        rw [main]
       have hbase : HasDerivAt
         (fun x : ℂ => x + (((m + 2 : ℕ) : ℂ) * w)) 1 z :=
         (hasDerivAt_id z).add_const _
@@ -59,33 +68,41 @@ private lemma schroder_abelTerm_hasDerivAt (w z : ℂ) (k : ℕ) :
       have h := hid.mul (hbase.pow (m + 1))
       rw [hfun]
       convert h using 1
-      rw [show m + 1 + 1 - 1 = m + 1 by omega, schroder_abelTerm_succ]
+      rw [show m + 1 + 1 - 1 = m + 1 by omega, main]
       simp only [Pi.pow_apply, Nat.add_sub_cancel]
       push_cast
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_abelTerm_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_abelTerm_hasDerivAt := @_root_.schroder_abelTerm_hasDerivAt_path
+
+
 
 /--
 [schroder_choose_succ_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_choose_succ_mul (n j : ℕ) :
+private lemma schroder_choose_succ_mul_path (n j : ℕ) :
   (((n + 1 : ℕ) : ℂ) * (n.choose j : ℂ)) =
     (((n + 1).choose (j + 1) : ℕ) : ℂ) * ((j + 1 : ℕ) : ℂ) := by
   exact_mod_cast Nat.add_one_mul_choose_eq n j
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_choose_succ_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_choose_succ_mul := @_root_.schroder_choose_succ_mul_path
+
+
 
 /--
 [schroder_abel_convolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_abel_convolution (w : ℂ) : ∀ (n : ℕ) (x y : ℂ),
+private lemma schroder_abel_convolution_path (w : ℂ) : ∀ (n : ℕ) (x y : ℂ),
   (∑ j ∈ Finset.range (n + 1),
     (n.choose j : ℂ) * schroder_abelTerm w j x * schroder_abelTerm w (n - j) y) =
     schroder_abelTerm w n (x + y) := by
@@ -112,7 +129,7 @@ private lemma schroder_abel_convolution (w : ℂ) : ∀ (n : ℕ) (x y : ℂ),
             else (j : ℂ) * schroder_abelTerm w (j - 1) (u + w)) *
           schroder_abelTerm w (n + 1 - j) y) u := by
         intro j _
-        exact ((schroder_abelTerm_hasDerivAt w u j).const_mul _).mul_const _
+        exact ((schroder_abelTerm_hasDerivAt_path w u j).const_mul _).mul_const _
       have hsum := HasDerivAt.sum hterm
       have hderiv : (∑ j ∈ Finset.range (n + 2),
         ((n + 1).choose j : ℂ) *
@@ -148,7 +165,7 @@ private lemma schroder_abel_convolution (w : ℂ) : ∀ (n : ℕ) (x y : ℂ),
                 schroder_abelTerm w (n - j) y := by
             apply Finset.sum_congr rfl
             intro j hj
-            rw [← schroder_choose_succ_mul n j]
+            rw [← schroder_choose_succ_mul_path n j]
           _ = ((n + 1 : ℕ) : ℂ) *
             ∑ j ∈ Finset.range (n + 1),
               (n.choose j : ℂ) * schroder_abelTerm w j (u + w) *
@@ -172,7 +189,7 @@ private lemma schroder_abel_convolution (w : ℂ) : ∀ (n : ℕ) (x y : ℂ),
       intro u
       have hinner : HasDerivAt (fun v : ℂ => v + y) 1 u :=
         (hasDerivAt_id u).add_const y
-      have h := (schroder_abelTerm_hasDerivAt w (u + y) (n + 1)).comp u hinner
+      have h := (schroder_abelTerm_hasDerivAt_path w (u + y) (n + 1)).comp u hinner
       have hfun : ((fun v => schroder_abelTerm w (n + 1) v) ∘
         fun v : ℂ => v + y) = rhs := rfl
       rw [hfun] at h
@@ -195,22 +212,26 @@ private lemma schroder_abel_convolution (w : ℂ) : ∀ (n : ℕ) (x y : ℂ),
       rw [Finset.sum_eq_single 0]
       · simp [schroder_abelTerm]
       · intro j hj hj0
-        rw [schroder_abelTerm_zero_arg w j hj0]
+        rw [schroder_abelTerm_zero_arg_path w j hj0]
         ring
       · simp
     have h := hconst x 0
     rw [hzero, sub_self] at h
     exact sub_eq_zero.mp h
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_abel_convolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_abel_convolution := @_root_.schroder_abel_convolution_path
+
+
 
 /--
 [schroder_abel_binomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-lemma schroder_abel_binomial
+private lemma schroder_abel_binomial_path
   {w x y : ℂ}
   {n : ℕ} :
 -- imply
@@ -220,17 +241,21 @@ lemma schroder_abel_binomial
     else y * (y + ((n - j : ℕ) : ℂ) * w) ^ (n - j - 1))) =
     if n = 0 then 1 else (x + y) * (x + y + (n : ℂ) * w) ^ (n - 1) := by
 -- proof
-  simpa only [schroder_abelTerm] using schroder_abel_convolution w n x y
+  simpa only [schroder_abelTerm] using schroder_abel_convolution_path w n x y
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_abel_binomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_abel_binomial := @_root_.schroder_abel_binomial_path
+
+
 
 /--
 [schroder_exp_base_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_exp_base_le (R : ℝ) (hR : 0 ≤ R) (k : ℕ) (hk : 1 ≤ k) :
+private lemma schroder_exp_base_le_path (R : ℝ) (hR : 0 ≤ R) (k : ℕ) (hk : 1 ≤ k) :
   (1 + R / (k : ℝ)) ^ k ≤ Real.exp R := by
   have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (by omega)
   have hbase : (1 : ℝ) + R / (k : ℝ) ≤ Real.exp (R / (k : ℝ)) := by
@@ -243,15 +268,19 @@ private lemma schroder_exp_base_le (R : ℝ) (hR : 0 ≤ R) (k : ℕ) (hk : 1 �
       congr 1
       rw [mul_comm, div_mul_cancel₀ _ hkpos.ne']
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_exp_base_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_exp_base_le := @_root_.schroder_exp_base_le_path
+
+
 
 /--
 [schroder_factorial_stirling_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_factorial_stirling_bound (k : ℕ) (hk : 1 ≤ k) :
+private lemma schroder_factorial_stirling_bound_path (k : ℕ) (hk : 1 ≤ k) :
   (k : ℝ) ^ k / (Nat.factorial k : ℝ) ≤
     Real.exp 1 ^ k / √(2 * Real.pi * (k : ℝ)) := by
   have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (by omega)
@@ -276,28 +305,36 @@ private lemma schroder_factorial_stirling_bound (k : ℕ) (hk : 1 ≤ k) :
     _ ≤ (Nat.factorial k : ℝ) * Real.exp 1 ^ k := hmul
     _ = Real.exp 1 ^ k * (Nat.factorial k : ℝ) := by ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_factorial_stirling_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_factorial_stirling_bound := @_root_.schroder_factorial_stirling_bound_path
+
+
 
 /--
 [schroder_rpow_three_halves](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_rpow_three_halves (x : ℝ) (hx : 0 < x) :
+private lemma schroder_rpow_three_halves_path (x : ℝ) (hx : 0 < x) :
   x * √x = x ^ (3 / 2 : ℝ) := by
   rw [show (3 / 2 : ℝ) = 1 + 1 / 2 by ring, Real.rpow_add hx, Real.rpow_one,
     Real.sqrt_eq_rpow]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_rpow_three_halves](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_rpow_three_halves := @_root_.schroder_rpow_three_halves_path
+
+
 
 /--
 [schroder_majorant_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_majorant_summable (R : ℝ) (hR : 0 ≤ R) :
+private lemma schroder_majorant_summable_path (R : ℝ) (hR : 0 ≤ R) :
   Summable (schroder_majorant R) := by
   have hp : Summable (fun k : ℕ => ((k : ℝ) ^ (3 / 2 : ℝ))⁻¹) :=
     Real.summable_nat_rpow_inv.mpr (by norm_num)
@@ -327,7 +364,7 @@ private lemma schroder_majorant_summable (R : ℝ) (hR : 0 ≤ R) :
       rwa [show k - 1 + 1 = k by omega] at hpow
     have hNkpow : (R + (k : ℝ)) ^ k =
       (1 + R / (k : ℝ)) ^ k * (k : ℝ) ^ k := by rw [hNk, mul_pow]
-    have hstir := schroder_factorial_stirling_bound k hk
+    have hstir := schroder_factorial_stirling_bound_path k hk
     have hstir' : (k : ℝ) ^ k / (Nat.factorial k : ℝ) * Real.exp (-1) ^ k ≤
       1 / √(2 * Real.pi * (k : ℝ)) := by
       have hnonneg : 0 ≤ Real.exp (-1) ^ k := by positivity
@@ -341,7 +378,7 @@ private lemma schroder_majorant_summable (R : ℝ) (hR : 0 ≤ R) :
     have hsqrt : √(2 * Real.pi * (k : ℝ)) =
       √(2 * Real.pi) * √(k : ℝ) := by
       rw [← Real.sqrt_mul (by positivity)]
-    have hrpow := schroder_rpow_three_halves (k : ℝ) hkpos
+    have hrpow := schroder_rpow_three_halves_path (k : ℝ) hkpos
     simp only [schroder_majorant, Nat.add_one_ne_zero, ↓reduceIte]
     change R * (R + (k : ℝ)) ^ (k - 1) * Real.exp (-1) ^ k /
       (Nat.factorial k : ℝ) ≤ C * ((k : ℝ) ^ (3 / 2 : ℝ))⁻¹
@@ -358,7 +395,7 @@ private lemma schroder_majorant_summable (R : ℝ) (hR : 0 ≤ R) :
         (1 / √(2 * Real.pi * (k : ℝ)))) / (R + (k : ℝ)) := by
         apply div_le_div_of_nonneg_right _ hRk.le
         apply mul_le_mul_of_nonneg_left _ hR
-        exact mul_le_mul (schroder_exp_base_le R hR k hk) hstir'
+        exact mul_le_mul (schroder_exp_base_le_path R hR k hk) hstir'
           (by positivity) (Real.exp_pos _).le
       _ ≤ R * Real.exp R / √(2 * Real.pi * (k : ℝ)) / (k : ℝ) := by
         have hnum : 0 ≤ R * Real.exp R / √(2 * Real.pi * (k : ℝ)) := by
@@ -375,22 +412,26 @@ private lemma schroder_majorant_summable (R : ℝ) (hR : 0 ≤ R) :
         rw [hsqrt, ← hrpow]
         field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_majorant_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_majorant_summable := @_root_.schroder_majorant_summable_path
+
+
 
 /--
 [schroder_term_norm_le_majorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_term_norm_le_majorant (R : ℝ) (hR : 0 ≤ R)
+private lemma schroder_term_norm_le_majorant_path (R : ℝ) (hR : 0 ≤ R)
   (z r : ℂ) (hz : ‖z‖ ≤ R) (hr : ‖r‖ ≤ Real.exp (-1)) (k : ℕ) :
   ‖schroder_abelTerm 1 k z * r ^ k / (Nat.factorial k : ℂ)‖ ≤
     schroder_majorant R k := by
   cases k with
   | zero => simp [schroder_majorant, schroder_abelTerm]
   | succ n =>
-    rw [schroder_abelTerm_succ]
+    rw [main]
     simp only [norm_div, norm_mul, norm_pow, Complex.norm_natCast, schroder_majorant,
       Nat.add_one_ne_zero, ↓reduceIte, mul_one, Nat.add_sub_cancel]
     have hbase : ‖z + ((n + 1 : ℕ) : ℂ)‖ ≤ R + ((n + 1 : ℕ) : ℝ) := by
@@ -401,55 +442,71 @@ private lemma schroder_term_norm_le_majorant (R : ℝ) (hR : 0 ≤ R)
     have hfactorial : 0 < (Nat.factorial (n + 1) : ℝ) := by positivity
     gcongr
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_term_norm_le_majorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_term_norm_le_majorant := @_root_.schroder_term_norm_le_majorant_path
+
+
 
 /--
 [schroder_summable_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_summable_norm (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
+private lemma schroder_summable_norm_path (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
   Summable (fun k => ‖schroder_term r z k‖) := by
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun k => ?_)
-    (schroder_majorant_summable ‖z‖ (norm_nonneg z))
-  exact schroder_term_norm_le_majorant ‖z‖ (norm_nonneg z) z r le_rfl hr k
+    (schroder_majorant_summable_path ‖z‖ (norm_nonneg z))
+  exact schroder_term_norm_le_majorant_path ‖z‖ (norm_nonneg z) z r le_rfl hr k
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_summable_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_summable_norm := @_root_.schroder_summable_norm_path
+
+
 
 /--
 [schroder_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_summable (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
+private lemma schroder_summable_path (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
   Summable (schroder_term r z) :=
-  (schroder_summable_norm r z hr).of_norm
+  (schroder_summable_norm_path r z hr).of_norm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_summable := @_root_.schroder_summable_path
+
+
 
 /--
 [schroder_F_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_F_zero (r : ℂ) : schroder_F r 0 = 1 := by
+private lemma schroder_F_zero_path (r : ℂ) : schroder_F r 0 = 1 := by
   rw [schroder_F, tsum_eq_single 0]
   · simp [schroder_term, schroder_abelTerm]
   · intro k hk
     simp [schroder_term, schroder_abelTerm, hk]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_F_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_F_zero := @_root_.schroder_F_zero_path
+
+
 
 /--
 [schroder_term_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_term_mul (r x y : ℂ) (n j : ℕ) (hj : j ≤ n) :
+private lemma schroder_term_mul_path (r x y : ℂ) (n j : ℕ) (hj : j ≤ n) :
   schroder_term r x j * schroder_term r y (n - j) =
     (n.choose j : ℂ) * schroder_abelTerm 1 j x *
       schroder_abelTerm 1 (n - j) y * r ^ n / (Nat.factorial n : ℂ) := by
@@ -470,19 +527,23 @@ private lemma schroder_term_mul (r x y : ℂ) (n j : ℕ) (hj : j ≤ n) :
     (schroder_abelTerm 1 j x * schroder_abelTerm 1 (n - j) y) *
       ((Nat.factorial n : ℂ) * hpow - r ^ n * hfactorial)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_term_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_term_mul := @_root_.schroder_term_mul_path
+
+
 
 /--
 [schroder_F_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_F_add (r x y : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
+private lemma schroder_F_add_path (r x y : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
   schroder_F r x * schroder_F r y = schroder_F r (x + y) := by
   rw [schroder_F, schroder_F, schroder_F]
   rw [tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm
-    (schroder_summable_norm r x hr) (schroder_summable_norm r y hr)]
+    (schroder_summable_norm_path r x hr) (schroder_summable_norm_path r y hr)]
   apply tsum_congr
   intro n
   calc
@@ -492,67 +553,83 @@ private lemma schroder_F_add (r x y : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
           (Nat.factorial n : ℂ) := by
       apply Finset.sum_congr rfl
       intro j hj
-      exact schroder_term_mul r x y n j (Nat.le_of_lt_succ (Finset.mem_range.mp hj))
+      exact schroder_term_mul_path r x y n j (Nat.le_of_lt_succ (Finset.mem_range.mp hj))
     _ = schroder_term r (x + y) n := by
-      rw [← Finset.sum_div, ← Finset.sum_mul, schroder_abel_convolution]
+      rw [← Finset.sum_div, ← Finset.sum_mul, schroder_abel_convolution_path]
       rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_F_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_F_add := @_root_.schroder_F_add_path
+
+
 
 /--
 [schroder_term_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_term_hasDerivAt (r z : ℂ) (k : ℕ) :
+private lemma schroder_term_hasDerivAt_path (r z : ℂ) (k : ℕ) :
   HasDerivAt (fun x => schroder_term r x k)
     ((if k = 0 then 0
       else (k : ℂ) * schroder_abelTerm 1 (k - 1) (z + 1)) * r ^ k /
         (Nat.factorial k : ℂ)) z := by
   simpa only [schroder_term] using
-    ((schroder_abelTerm_hasDerivAt 1 z k).mul_const (r ^ k)).div_const
+    ((schroder_abelTerm_hasDerivAt_path 1 z k).mul_const (r ^ k)).div_const
       (Nat.factorial k : ℂ)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_term_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_term_hasDerivAt := @_root_.schroder_term_hasDerivAt_path
+
+
 
 /--
 [schroder_term_deriv_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_term_deriv_zero (r z : ℂ) :
+private lemma schroder_term_deriv_zero_path (r z : ℂ) :
   deriv (fun x => schroder_term r x 0) z = 0 := by
-  simpa using (schroder_term_hasDerivAt r z 0).deriv
+  simpa using (schroder_term_hasDerivAt_path r z 0).deriv
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_term_deriv_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_term_deriv_zero := @_root_.schroder_term_deriv_zero_path
+
+
 
 /--
 [schroder_term_deriv_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_term_deriv_succ (r z : ℂ) (n : ℕ) :
+private lemma schroder_term_deriv_succ_path (r z : ℂ) (n : ℕ) :
   deriv (fun x => schroder_term r x (n + 1)) z =
     r * schroder_term r (z + 1) n := by
-  rw [(schroder_term_hasDerivAt r z (n + 1)).deriv]
+  rw [(schroder_term_hasDerivAt_path r z (n + 1)).deriv]
   simp only [Nat.add_one_ne_zero, ↓reduceIte, Nat.add_sub_cancel, schroder_term,
     Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one, pow_succ]
   have hn : ((n : ℂ) + 1) ≠ 0 := by
     exact_mod_cast Nat.succ_ne_zero n
   field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_term_deriv_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_term_deriv_succ := @_root_.schroder_term_deriv_succ_path
+
+
 
 /--
 [schroder_F_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_F_hasDerivAt (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
+private lemma schroder_F_hasDerivAt_path (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
   HasDerivAt (schroder_F r) (r * schroder_F r (z + 1)) z := by
   let R : ℝ := ‖z‖ + 1
   let U : Set ℂ := Metric.ball 0 R
@@ -566,57 +643,65 @@ private lemma schroder_F_hasDerivAt (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1))
     linarith
   have hdiff : ∀ k : ℕ, DifferentiableOn ℂ (fun x => schroder_term r x k) U := by
     intro k x _
-    exact (schroder_term_hasDerivAt r x k).differentiableAt.differentiableWithinAt
+    exact (schroder_term_hasDerivAt_path r x k).differentiableAt.differentiableWithinAt
   have hbound : ∀ (k : ℕ) (x : ℂ), x ∈ U →
     ‖schroder_term r x k‖ ≤ schroder_majorant R k := by
     intro k x hx
-    apply schroder_term_norm_le_majorant R hR x r
+    apply schroder_term_norm_le_majorant_path R hR x r
     · exact le_of_lt (by simpa [U, Metric.mem_ball, dist_zero_right] using hx)
     · exact hr
   have hseries := Complex.hasSum_deriv_of_summable_norm
-    (schroder_majorant_summable R hR) hdiff hU hbound hzU
+    (schroder_majorant_summable_path R hR) hdiff hU hbound hzU
   change HasSum (fun k => deriv (fun x => schroder_term r x k) z)
     (deriv (schroder_F r) z) at hseries
   have htail : HasSum
     (fun n => deriv (fun x => schroder_term r x (n + 1)) z)
     (r * schroder_F r (z + 1)) := by
-    refine ((schroder_summable r (z + 1) hr).hasSum.mul_left r).congr_fun (fun n => ?_)
-    exact schroder_term_deriv_succ r z n
+    refine ((schroder_summable_path r (z + 1) hr).hasSum.mul_left r).congr_fun (fun n => ?_)
+    exact schroder_term_deriv_succ_path r z n
   have htail' := (hasSum_nat_add_iff
     (f := fun k => deriv (fun x => schroder_term r x k) z) 1).mp htail
   have hfull : HasSum (fun k => deriv (fun x => schroder_term r x k) z)
     (r * schroder_F r (z + 1)) := by
-    simpa only [Finset.sum_range_one, schroder_term_deriv_zero, add_zero] using htail'
+    simpa only [Finset.sum_range_one, schroder_term_deriv_zero_path, add_zero] using htail'
   have hd := Complex.differentiableOn_tsum_of_summable_norm
-    (schroder_majorant_summable R hR) hdiff hU hbound
+    (schroder_majorant_summable_path R hR) hdiff hU hbound
   change DifferentiableOn ℂ (schroder_F r) U at hd
   have hdAt := (hd.differentiableAt (hU.mem_nhds hzU)).hasDerivAt
   rwa [hseries.unique hfull] at hdAt
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_F_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_F_hasDerivAt := @_root_.schroder_F_hasDerivAt_path
+
+
 
 /--
 [schroder_F_hasDerivAt_c](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_F_hasDerivAt_c (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
+private lemma schroder_F_hasDerivAt_c_path (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
   HasDerivAt (schroder_F r) (schroder_c r * schroder_F r z) z := by
-  convert schroder_F_hasDerivAt r z hr using 1
-  rw [← schroder_F_add r z 1 hr]
+  convert schroder_F_hasDerivAt_path r z hr using 1
+  rw [← schroder_F_add_path r z 1 hr]
   simp only [schroder_c]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_F_hasDerivAt_c](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_F_hasDerivAt_c := @_root_.schroder_F_hasDerivAt_c_path
+
+
 
 /--
 [schroder_F_eq_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_F_eq_exp (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
+private lemma schroder_F_eq_exp_path (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
   schroder_F r z = Complex.exp (schroder_c r * z) := by
   have hzero : ∀ x : ℂ, HasDerivAt
     (fun y => schroder_F r y * Complex.exp (-(schroder_c r) * y)) 0 x := by
@@ -627,13 +712,13 @@ private lemma schroder_F_eq_exp (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
     have hexp : HasDerivAt (fun y => Complex.exp (-(schroder_c r) * y))
       (Complex.exp (-(schroder_c r) * x) * (-(schroder_c r))) x := by
       exact hlin.cexp
-    convert (schroder_F_hasDerivAt_c r x hr).mul hexp using 1
+    convert (schroder_F_hasDerivAt_c_path r x hr).mul hexp using 1
     ring_nf
   have hconst := is_const_of_deriv_eq_zero
     (fun x => (hzero x).differentiableAt) (fun x => (hzero x).deriv)
   have hvalue := hconst z 0
   have hproduct : schroder_F r z * Complex.exp (-(schroder_c r) * z) = 1 := by
-    simpa [schroder_F_zero] using hvalue
+    simpa [schroder_F_zero_path] using hvalue
   calc
     schroder_F r z = schroder_F r z *
       (Complex.exp (-(schroder_c r) * z) * Complex.exp (schroder_c r * z)) := by
@@ -643,17 +728,21 @@ private lemma schroder_F_eq_exp (r z : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
       Complex.exp (schroder_c r * z) := by ring
     _ = Complex.exp (schroder_c r * z) := by rw [hproduct, one_mul]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_F_eq_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_F_eq_exp := @_root_.schroder_F_eq_exp_path
+
+
 
 /--
 [schroder_c_equation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_c_equation (r : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
+private lemma schroder_c_equation_path (r : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
   schroder_c r * Complex.exp (-(schroder_c r)) = r := by
-  have hc := schroder_F_eq_exp r 1 hr
+  have hc := schroder_F_eq_exp_path r 1 hr
   simp only [mul_one] at hc
   have hcdef : schroder_c r = r * Complex.exp (schroder_c r) := by
     calc
@@ -665,15 +754,19 @@ private lemma schroder_c_equation (r : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
       congrArg (fun x => x * Complex.exp (-(schroder_c r))) hcdef
     _ = r := by rw [Complex.exp_neg]; field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_c_equation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_c_equation := @_root_.schroder_c_equation_path
+
+
 
 /--
 [schroder_F_parameter_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_F_parameter_continuousOn :
+private lemma schroder_F_parameter_continuousOn_path :
   ContinuousOn (fun r : ℂ => schroder_F r 1)
     (Metric.closedBall 0 (Real.exp (-1))) := by
   change ContinuousOn (fun r : ℂ => ∑' k : ℕ, schroder_term r 1 k)
@@ -682,35 +775,43 @@ private lemma schroder_F_parameter_continuousOn :
   · intro k
     exact (continuous_const.mul (continuous_id.pow k)).div_const
       (Nat.factorial k : ℂ) |>.continuousOn
-  · exact schroder_majorant_summable 1 zero_le_one
+  · exact schroder_majorant_summable_path 1 zero_le_one
   · intro k r hr
-    apply schroder_term_norm_le_majorant 1 zero_le_one 1 r
+    apply schroder_term_norm_le_majorant_path 1 zero_le_one 1 r
     · simp
     · simpa only [Metric.mem_closedBall, dist_zero_right] using hr
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_F_parameter_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_F_parameter_continuousOn := @_root_.schroder_F_parameter_continuousOn_path
+
+
 
 /--
 [schroder_c_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_c_continuousOn :
+private lemma schroder_c_continuousOn_path :
   ContinuousOn schroder_c (Metric.closedBall 0 (Real.exp (-1))) := by
   change ContinuousOn (fun r : ℂ => r * schroder_F r 1)
     (Metric.closedBall 0 (Real.exp (-1)))
-  exact continuousOn_id.mul schroder_F_parameter_continuousOn
+  exact continuousOn_id.mul schroder_F_parameter_continuousOn_path
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_c_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_c_continuousOn := @_root_.schroder_c_continuousOn_path
+
+
 
 /--
 [schroder_c_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_c_norm_le_one (r : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
+private lemma schroder_c_norm_le_one_path (r : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) :
   ‖schroder_c r‖ ≤ 1 := by
   by_contra hc
   have hcgt : 1 < ‖schroder_c r‖ := lt_of_not_ge hc
@@ -748,7 +849,7 @@ private lemma schroder_c_norm_le_one (r : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) 
       s * ‖r‖ ≤ s * Real.exp (-1) := mul_le_mul_of_nonneg_left hr hs.1
       _ < 1 * Real.exp (-1) := mul_lt_mul_of_pos_right hslt (Real.exp_pos _)
       _ = Real.exp (-1) := one_mul _
-  have heq := schroder_c_equation (path s) (le_of_lt hpath_lt)
+  have heq := schroder_c_equation_path (path s) (le_of_lt hpath_lt)
   have hnormeq := congrArg norm heq
   simp only [norm_mul, Complex.norm_exp, hsc, one_mul] at hnormeq
   have hnormeq' : Real.exp (-(schroder_c (path s)).re) = ‖path s‖ := by
@@ -761,15 +862,19 @@ private lemma schroder_c_norm_le_one (r : ℂ) (hr : ‖r‖ ≤ Real.exp (-1)) 
   rw [hnormeq'] at hlower
   exact (not_le_of_gt hpath_lt) hlower
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_c_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_c_norm_le_one := @_root_.schroder_c_norm_le_one_path
+
+
 
 /--
 [schroder_exp_sub_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_exp_sub_norm_le (x y : ℂ) :
+private lemma schroder_exp_sub_norm_le_path (x y : ℂ) :
   ‖Complex.exp x - Complex.exp y‖ ≤
     Real.exp (max x.re y.re) * ‖x - y‖ := by
   let S : Set ℂ := {z | z.re ≤ max x.re y.re}
@@ -790,15 +895,19 @@ private lemma schroder_exp_sub_norm_le (x y : ℂ) :
   exact Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hderiv hbound
     (convex_halfSpace_re_le _) hy hx
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_exp_sub_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_exp_sub_norm_le := @_root_.schroder_exp_sub_norm_le_path
+
+
 
 /--
 [schroder_re_lt_one_of_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_re_lt_one_of_norm_le_one {z : ℂ}
+private lemma schroder_re_lt_one_of_norm_le_one_path {z : ℂ}
   (hz : ‖z‖ ≤ 1) (hne : z ≠ 1) : z.re < 1 := by
   have hre : z.re ≤ 1 := (Complex.re_le_norm z).trans hz
   apply lt_of_le_of_ne hre
@@ -817,15 +926,19 @@ private lemma schroder_re_lt_one_of_norm_le_one {z : ℂ}
   · simpa using hre'
   · simp [him]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_re_lt_one_of_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_re_lt_one_of_norm_le_one := @_root_.schroder_re_lt_one_of_norm_le_one_path
+
+
 
 /--
 [schroder_endpoint_unique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_endpoint_unique {z : ℂ} (hz : ‖z‖ ≤ 1)
+private lemma schroder_endpoint_unique_path {z : ℂ} (hz : ‖z‖ ≤ 1)
   (h : z * Complex.exp (-z) = Complex.exp (-(1 : ℂ))) : z = 1 := by
   have hfixed : z = Complex.exp (z - 1) := by
     calc
@@ -867,25 +980,29 @@ private lemma schroder_endpoint_unique {z : ℂ} (hz : ‖z‖ ≤ 1)
   · simpa using hre_eq
   · simp [himzero]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_endpoint_unique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_endpoint_unique := @_root_.schroder_endpoint_unique_path
+
+
 
 /--
 [schroder_g_injective_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_g_injective_unit {r x y : ℂ} (hr : ‖r‖ ≤ Real.exp (-1))
+private lemma schroder_g_injective_unit_path {r x y : ℂ} (hr : ‖r‖ ≤ Real.exp (-1))
   (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1)
   (hxg : x * Complex.exp (-x) = r) (hyg : y * Complex.exp (-y) = r) : x = y := by
   obtain rfl | hxne := eq_or_ne x 1
   · symm
-    apply schroder_endpoint_unique hy
+    apply schroder_endpoint_unique_path hy
     calc
       y * Complex.exp (-y) = r := hyg
       _ = Complex.exp (-(1 : ℂ)) := by simpa using hxg.symm
   obtain rfl | hyne := eq_or_ne y 1
-  · apply schroder_endpoint_unique hx
+  · apply schroder_endpoint_unique_path hx
     calc
       x * Complex.exp (-x) = r := hxg
       _ = Complex.exp (-(1 : ℂ)) := by simpa using hyg.symm
@@ -901,8 +1018,8 @@ private lemma schroder_g_injective_unit {r x y : ℂ} (hr : ‖r‖ ≤ Real.exp
         rw [Complex.exp_neg]
         field_simp
       _ = r * Complex.exp y := by rw [hyg]
-  have hxre := schroder_re_lt_one_of_norm_le_one hx hxne
-  have hyre := schroder_re_lt_one_of_norm_le_one hy hyne
+  have hxre := schroder_re_lt_one_of_norm_le_one_path hx hxne
+  have hyre := schroder_re_lt_one_of_norm_le_one_path hy hyne
   have hmax : max x.re y.re < 1 := max_lt hxre hyre
   have hcoefficient : ‖r‖ * Real.exp (max x.re y.re) < 1 := by
     calc
@@ -923,7 +1040,7 @@ private lemma schroder_g_injective_unit {r x y : ℂ} (hr : ‖r‖ ≤ Real.exp
     calc
       ‖x - y‖ = ‖r‖ * ‖Complex.exp x - Complex.exp y‖ := by rw [hsub, norm_mul]
       _ ≤ ‖r‖ * (Real.exp (max x.re y.re) * ‖x - y‖) :=
-        mul_le_mul_of_nonneg_left (schroder_exp_sub_norm_le x y) (norm_nonneg r)
+        mul_le_mul_of_nonneg_left (schroder_exp_sub_norm_le_path x y) (norm_nonneg r)
       _ = (‖r‖ * Real.exp (max x.re y.re)) * ‖x - y‖ := by ring
   have hlt : (‖r‖ * Real.exp (max x.re y.re)) * ‖x - y‖ < ‖x - y‖ := by
     calc
@@ -932,15 +1049,19 @@ private lemma schroder_g_injective_unit {r x y : ℂ} (hr : ‖r‖ ≤ Real.exp
       _ = ‖x - y‖ := one_mul _
   exact (not_lt_of_ge hle) hlt
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_g_injective_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_g_injective_unit := @_root_.schroder_g_injective_unit_path
+
+
 
 /--
 [schroder_parameter_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_parameter_norm_le (w : ℂ)
+private lemma schroder_parameter_norm_le_path (w : ℂ)
   (hw : ‖w‖ ≤ ‖Complex.exp (w - 1)‖) :
   ‖w * Complex.exp (-w)‖ ≤ Real.exp (-1) := by
   rw [Complex.norm_exp] at hw
@@ -954,22 +1075,26 @@ private lemma schroder_parameter_norm_le (w : ℂ)
       simp
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_parameter_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_parameter_norm_le := @_root_.schroder_parameter_norm_le_path
+
+
 
 /--
 [schroder_rescale_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-private lemma schroder_rescale_term (z w : ℂ) (hw : w ≠ 0) (k : ℕ) :
+private lemma schroder_rescale_term_path (z w : ℂ) (hw : w ≠ 0) (k : ℕ) :
   schroder_term (w * Complex.exp (-w)) (z / w) k =
     if k = 0 then 1 else z * (z + (k : ℂ) * w) ^ (k - 1) *
       Complex.exp (-(k : ℂ) * w) / (Nat.factorial k : ℂ) := by
   cases k with
   | zero => simp [schroder_term, schroder_abelTerm]
   | succ n =>
-    simp only [Nat.add_one_ne_zero, ↓reduceIte, schroder_term, schroder_abelTerm_succ,
+    simp only [Nat.add_one_ne_zero, ↓reduceIte, schroder_term, main,
       Nat.add_sub_cancel, mul_pow]
     have hbase : z / w + ((n + 1 : ℕ) : ℂ) =
       (z + ((n + 1 : ℕ) : ℂ) * w) / w := by
@@ -985,15 +1110,19 @@ private lemma schroder_rescale_term (z w : ℂ) (hw : w ≠ 0) (k : ℕ) :
     rw [pow_succ]
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
+/--
+[schroder_rescale_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder.schroder_rescale_term := @_root_.schroder_rescale_term_path
+
+
 
 /--
 [ramanujan_part1_ch3_entry13_corollary_schroder](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry13CorollarySchroder.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_entry13_corollary_schroder
+private lemma ramanujan_part1_ch3_entry13_corollary_schroder_path
   {z w : ℂ}
 -- given
   (hw : ‖w‖ ≤ ‖Complex.exp (w - 1)‖)
@@ -1016,29 +1145,27 @@ lemma ramanujan_part1_ch3_entry13_corollary_schroder
       ring
   · let r : ℂ := w * Complex.exp (-w)
     have hr : ‖r‖ ≤ Real.exp (-1) := by
-      exact schroder_parameter_norm_le w hw
+      exact schroder_parameter_norm_le_path w hw
     have hc_eq : schroder_c r = w := by
-      apply schroder_g_injective_unit hr (schroder_c_norm_le_one r hr) hw1
-      · exact schroder_c_equation r hr
+      apply schroder_g_injective_unit_path hr (schroder_c_norm_le_one_path r hr) hw1
+      · exact schroder_c_equation_path r hr
       · rfl
     have hsum : HasSum
       (fun k : ℕ => if k = 0 then 1 else z * (z + (k : ℂ) * w) ^ (k - 1) *
         Complex.exp (-(k : ℂ) * w) / (Nat.factorial k : ℂ))
       (schroder_F r (z / w)) := by
-      refine (schroder_summable r (z / w) hr).hasSum.congr_fun (fun k => ?_)
-      simpa only [r] using (schroder_rescale_term z w hwzero k).symm
+      refine (schroder_summable_path r (z / w) hr).hasSum.congr_fun (fun k => ?_)
+      simpa only [r] using (schroder_rescale_term_path z w hwzero k).symm
     have hvalue : schroder_F r (z / w) = Complex.exp z := by
       calc
         schroder_F r (z / w) = Complex.exp (schroder_c r * (z / w)) :=
-          schroder_F_eq_exp r (z / w) hr
+          schroder_F_eq_exp_path r (z / w) hr
         _ = Complex.exp z := by
           congr 1
           rw [hc_eq]
           field_simp
     rwa [hvalue] at hsum
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

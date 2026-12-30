@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.RealAnalysis.code.Derivatives.Weierstrass
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.RealAnalysis.code.Derivatives.Weierstrass
 open Real BigOperators Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [reverse_triangle_three](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
 -/
 @[path]
-lemma reverse_triangle_three
+private lemma main
   {a b c : ℝ} :
 -- imply
   |a + b + c| ≥ |a| - |b| - |c| := by
@@ -20,11 +23,17 @@ lemma reverse_triangle_three
   linarith
 open Real
 
+
+/--
+[reverse_triangle_three](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
+-/
+public abbrev reverse_triangle_three := @_root_.main
+
 /--
 [weierstrass_theorem_I](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
 -/
 @[path]
-lemma weierstrass_theorem_I :
+private lemma weierstrass_theorem_I_path :
 -- imply
   (∀ x y : ℝ, |cos x - cos y| ≤ |x - y|) ∧ (∀ c : ℝ, ∀ K : ℕ, 0 < K → ∃ y, c + π / K < y ∧ y < c + 3 * π / K ∧ |cos (K * c) - cos (K * y)| ≥ 1) := by
 -- proof
@@ -85,11 +94,17 @@ lemma weierstrass_theorem_I :
       nlinarith
     linarith
 
+
+/--
+[weierstrass_theorem_I](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
+-/
+public abbrev weierstrass_theorem_I := @_root_.weierstrass_theorem_I_path
+
 /--
 [weierstrass_theorem_III](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
 -/
 @[path]
-lemma weierstrass_theorem_III :
+private lemma weierstrass_theorem_III_path :
 -- imply
   (∀ x : ℝ, Summable (fun k : ℕ => |cos (160 ^ k * x) / 4 ^ k|)) ∧ (Continuous weierstrass_fun ∧ ∃ B, ∀ x, |weierstrass_fun x| ≤ B) := by
 -- proof
@@ -133,11 +148,17 @@ lemma weierstrass_theorem_III :
       _ = (1 - 1/4)⁻¹ := tsum_geometric_of_lt_one (by norm_num) (by norm_num)
       _ = 4/3 := by norm_num
 
+
+/--
+[weierstrass_theorem_III](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
+-/
+public abbrev weierstrass_theorem_III := @_root_.weierstrass_theorem_III_path
+
 /--
 [weierstrass_summable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
 -/
 @[path]
-lemma weierstrass_summable
+private lemma weierstrass_summable_path
   {x : ℝ} :
 -- imply
   Summable (fun k : ℕ => cos (160 ^ k * x) / (4:ℝ) ^ k) := by
@@ -150,11 +171,17 @@ lemma weierstrass_summable
       ≤ 1 / (4 : ℝ) ^ k := div_le_div_of_nonneg_right (abs_cos_le_one _) (by positivity)
       _ = (1/4) ^ k := by rw [one_div, ← inv_pow]; norm_num
 
+
+/--
+[weierstrass_summable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
+-/
+public abbrev weierstrass_summable := @_root_.weierstrass_summable_path
+
 /--
 [weierstrass_slope_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
 -/
 @[path]
-lemma weierstrass_slope_lower_bound
+private lemma weierstrass_slope_lower_bound_path
   {c : ℝ}
   {n : ℕ} :
 -- imply
@@ -186,10 +213,10 @@ lemma weierstrass_slope_lower_bound
   have hdiff_summable : Summable diff := by
     rw [show diff = (fun k => cos (160^k * y) / (4:ℝ)^k - cos (160^k * c) / (4:ℝ)^k) from by
       ext k; simp [diff]; ring]
-    exact (weierstrass_summable y).sub (weierstrass_summable c)
+    exact (weierstrass_summable_path y).sub (weierstrass_summable_path c)
   have hdiff_eq : weierstrass_fun y - weierstrass_fun c = ∑' k, diff k := by
     simp only [weierstrass_fun]
-    rw [← (weierstrass_summable y).hasSum.sub (weierstrass_summable c).hasSum |>.tsum_eq]
+    rw [← (weierstrass_summable_path y).hasSum.sub (weierstrass_summable_path c).hasSum |>.tsum_eq]
     congr 1; ext k; simp [diff]; ring
   have hsplit : ∑' k, diff k = (∑ k ∈ Finset.range n, diff k) + diff n +
     ∑' k, diff (k + (n+1)) := by
@@ -266,25 +293,31 @@ lemma weierstrass_slope_lower_bound
         rw [show (1:ℝ) - (4:ℝ)⁻¹ = 3/4 from by norm_num, show (3/4:ℝ)⁻¹ = 4/3 from by norm_num]
         rw [show (4:ℝ)^(n+1) = 4 * (4:ℝ)^n from by ring]; ring
   rw [hdiff_eq, hsplit]
-  have hrt := reverse_triangle_three (diff n) (∑ k ∈ Finset.range n, diff k) (∑' k, diff (k + (n+1)))
+  have hrt := main (diff n) (∑ k ∈ Finset.range n, diff k) (∑' k, diff (k + (n+1)))
   have hrearrange : ∑ k ∈ Finset.range n, diff k + diff n + ∑' k, diff (k + (n + 1)) =
     diff n + (∑ k ∈ Finset.range n, diff k) + ∑' k, diff (k + (n+1)) := by ring
   rw [hrearrange]
   linarith [show (1:ℝ)/(4:ℝ)^n - 4/(13*(4:ℝ)^n) - 2/(3*(4:ℝ)^n) = 1/(39*(4:ℝ)^n) from by
     field_simp; ring]
 
+
+/--
+[weierstrass_slope_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
+-/
+public abbrev weierstrass_slope_lower_bound := @_root_.weierstrass_slope_lower_bound_path
+
 /--
 [weierstrass_nowhere_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Weierstrass.lean)
 -/
 @[path]
-lemma weierstrass_nowhere_differentiable :
+private lemma weierstrass_nowhere_differentiable_path :
 -- imply
   ∀ c : ℝ, ¬ DifferentiableAt ℝ weierstrass_fun c := by
 -- proof
   intro c hdiff
   have hslope : Tendsto (slope weierstrass_fun c) (𝓝[≠] c) (𝓝 (deriv weierstrass_fun c)) :=
     hasDerivAt_iff_tendsto_slope.mp hdiff.hasDerivAt
-  choose x hxne hxclose hxlarge using fun n => weierstrass_slope_lower_bound c n
+  choose x hxne hxclose hxlarge using fun n => weierstrass_slope_lower_bound_path c n
   have hxc : Tendsto x atTop (𝓝 c) := by
     rw [Metric.tendsto_atTop]
     intro ε hε
@@ -324,3 +357,4 @@ lemma weierstrass_nowhere_differentiable :
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

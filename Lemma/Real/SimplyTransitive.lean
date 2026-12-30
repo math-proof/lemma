@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Reflection.ReflectionGroupsCoxeter.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Reflection.ReflectionGroupsCoxeter.Part2
 open Set HyperplaneArrangement
 open scoped InnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HyperplaneArrangement
 
 /--
 [simplyTransitive_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/ReflectionGroupsCoxeter.lean)
 -/
 @[path]
-private lemma simplyTransitive_theorem
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [CompleteSpace E]
@@ -56,15 +57,19 @@ private lemma simplyTransitive_theorem
       _ = ↑w' := by rw [mul_one]
   exact this.symm
 
-end HyperplaneArrangement
 
-namespace HyperplaneArrangement
+/--
+[simplyTransitive_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/ReflectionGroupsCoxeter.lean)
+-/
+public abbrev HyperplaneArrangement.simplyTransitive_theorem := @_root_.main
+
+
 
 /--
 [fundamentalDomain_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/ReflectionGroupsCoxeter.lean)
 -/
 @[path]
-private lemma fundamentalDomain_theorem
+private lemma fundamentalDomain_theorem_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [CompleteSpace E]
@@ -78,8 +83,6 @@ private lemma fundamentalDomain_theorem
   · intro x; exact CoxeterArrangement.closure_covers C x
   · intro w₁ w₂ hw; exact CoxeterArrangement.open_chambers_disjoint C w₁ w₂ hw
 
-end HyperplaneArrangement
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

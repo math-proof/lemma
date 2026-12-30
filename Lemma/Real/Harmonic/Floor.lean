@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Asymptotics Filter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Real
 
 /--
 [aux_norm_log_natCast_floor_sub_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Harmonic/Floor.lean)
 -/
 @[path]
-private lemma aux_norm_log_natCast_floor_sub_log :
+private lemma main :
   ∀ᶠ x : ℝ in atTop, ‖Real.log (⌊x⌋₊ : ℝ) - Real.log x‖ ≤ x⁻¹ * 2 := by
   filter_upwards [eventually_ge_atTop 2] with x hx
   have hx0 : (0 : ℝ) ≤ x := by linarith
@@ -65,21 +66,25 @@ private lemma aux_norm_log_natCast_floor_sub_log :
   rw [hnorm_eq]
   exact le_trans hlog_le hfrac
 
-end Real
 
-namespace Real
+/--
+[aux_norm_log_natCast_floor_sub_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Harmonic/Floor.lean)
+-/
+public abbrev Real.aux_norm_log_natCast_floor_sub_log := @_root_.main
+
+
 
 /--
 [isBigO_harmonic_floor_sub_log_sub_eulerMascheroniConstant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Harmonic/Floor.lean)
 -/
 @[path]
-lemma isBigO_harmonic_floor_sub_log_sub_eulerMascheroniConstant
+private lemma isBigO_harmonic_floor_sub_log_sub_eulerMascheroniConstant_path
   :
 -- imply
   (fun x : ℝ => (harmonic ⌊x⌋₊ : ℝ) - Real.log x - Real.eulerMascheroniConstant)
     =O[atTop] (fun x : ℝ => x⁻¹) := by
 -- proof
-  have hlog := aux_norm_log_natCast_floor_sub_log
+  have hlog := main
   refine Asymptotics.IsBigO.of_bound (4 : ℝ) ?_
   filter_upwards [eventually_ge_atTop 2, hlog] with x hx2 hlogx
   have hx_pos : (0 : ℝ) < x := by linarith
@@ -158,8 +163,6 @@ lemma isBigO_harmonic_floor_sub_log_sub_eulerMascheroniConstant
     _ ≤ (x⁻¹ * 2) + x⁻¹ * 2 := by gcongr
     _ = 4 * x⁻¹ := by ring
 
-end Real
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

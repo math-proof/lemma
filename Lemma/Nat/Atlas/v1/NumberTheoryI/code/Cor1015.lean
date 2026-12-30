@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.NumberTheoryI.code.Cor1015
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.NumberTheoryI.code.Cor1015
 open Polynomial IsLocalRing Ideal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [minpoly_irreducible_of_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma minpoly_irreducible_of_dvr
+private lemma main
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -19,11 +22,17 @@ lemma minpoly_irreducible_of_dvr
 -- proof
   (minpoly.prime_of_isIntegrallyClosed (IsIntegral.of_finite A α)).irreducible
 
+
+/--
+[minpoly_irreducible_of_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev minpoly_irreducible_of_dvr := @_root_.main
+
 /--
 [residue_separable_of_irred_sep_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma residue_separable_of_irred_sep_reduction
+private lemma residue_separable_of_irred_sep_reduction_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -65,11 +74,17 @@ lemma residue_separable_of_irred_sep_reduction
     exact top_le_iff.mp (hres_top ▸ hle)
   rwa [separableClosure.eq_top_iff] at htop
 
+
+/--
+[residue_separable_of_irred_sep_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev residue_separable_of_irred_sep_reduction := @_root_.residue_separable_of_irred_sep_reduction_path
+
 /--
 [finrank_eq_of_irred_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma finrank_eq_of_irred_reduction
+private lemma finrank_eq_of_irred_reduction_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -105,11 +120,17 @@ lemma finrank_eq_of_irred_reduction
     _ = pbk.dim := (PowerBasis.ofAdjoinEqTop'_dim hintk hres_top).symm
     _ = Module.finrank k l := pbk.finrank.symm
 
+
+/--
+[finrank_eq_of_irred_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev finrank_eq_of_irred_reduction := @_root_.finrank_eq_of_irred_reduction_path
+
 /--
 [reduced_minpoly_separable_of_separable_residue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma reduced_minpoly_separable_of_separable_residue
+private lemma reduced_minpoly_separable_of_separable_residue_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -150,11 +171,17 @@ lemma reduced_minpoly_separable_of_separable_residue
   have hsep_abar : (minpoly k abar).Separable := Algebra.IsSeparable.isSeparable k abar
   rw [heq]; exact hsep_abar
 
+
+/--
+[reduced_minpoly_separable_of_separable_residue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev reduced_minpoly_separable_of_separable_residue := @_root_.reduced_minpoly_separable_of_separable_residue_path
+
 /--
 [reduced_minpoly_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma reduced_minpoly_irreducible
+private lemma reduced_minpoly_irreducible_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -165,7 +192,7 @@ lemma reduced_minpoly_irreducible
 -- imply
   Irreducible (reducedMinpoly A B α) := by
 -- proof
-  have hirr := minpoly_irreducible_of_dvr A B α
+  have hirr := main A B α
   have hmon := minpoly.monic (IsIntegral.of_finite A α)
   have hdeg_pos : 0 < (reducedMinpoly A B α).natDegree := by
     rw [show reducedMinpoly A B α = (minpoly A α).map (residue A) from rfl,
@@ -183,11 +210,17 @@ lemma reduced_minpoly_irreducible
     exact irreducible_no_coprime_factor_mod hirr p q hpq hcop
 set_option linter.unusedSectionVars false in
 
+
+/--
+[reduced_minpoly_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev reduced_minpoly_irreducible := @_root_.reduced_minpoly_irreducible_path
+
 /--
 [cor_10_15_forward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma cor_10_15_forward
+private lemma cor_10_15_forward_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -200,14 +233,20 @@ lemma cor_10_15_forward
   have hsep := IsUnramifiedDVRExtension.residue_separable (A := A) (B := B)
   have hdeg := IsUnramifiedDVRExtension.degree_eq (A := A) (B := B)
   obtain ⟨α, hα⟩ := dvr_monogenicity A B hsep
-  exact ⟨α, hα, reduced_minpoly_separable_of_separable_residue A B α hα hsep hdeg⟩
+  exact ⟨α, hα, reduced_minpoly_separable_of_separable_residue_path A B α hα hsep hdeg⟩
 set_option linter.unusedSectionVars false in
+
+
+/--
+[cor_10_15_forward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev cor_10_15_forward := @_root_.cor_10_15_forward_path
 
 /--
 [cor_10_15_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma cor_10_15_reverse
+private lemma cor_10_15_reverse_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -219,17 +258,23 @@ lemma cor_10_15_reverse
 -- imply
   IsUnramifiedDVRExtension A B := by
 -- proof
-  have hirred := reduced_minpoly_irreducible A B α hsep_red
+  have hirred := reduced_minpoly_irreducible_path A B α hsep_red
   exact {
-    residue_separable := residue_separable_of_irred_sep_reduction A B α hα hirred hsep_red
-    degree_eq := finrank_eq_of_irred_reduction A B α hα hirred
+    residue_separable := residue_separable_of_irred_sep_reduction_path A B α hα hirred hsep_red
+    degree_eq := finrank_eq_of_irred_reduction_path A B α hα hirred
   }
+
+
+/--
+[cor_10_15_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev cor_10_15_reverse := @_root_.cor_10_15_reverse_path
 
 /--
 [cor_10_15](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma cor_10_15
+private lemma cor_10_15_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -240,9 +285,9 @@ lemma cor_10_15
 -- proof
   constructor
   · intro h
-    exact cor_10_15_forward A B
+    exact cor_10_15_forward_path A B
   · rintro ⟨α, hα, hsep⟩
-    exact cor_10_15_reverse A B α hα hsep
+    exact cor_10_15_reverse_path A B α hα hsep
 section Cor_10_16
 variable (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [IsAdicComplete (maximalIdeal A) A]
@@ -252,11 +297,17 @@ variable (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 omit [IsAdicComplete (maximalIdeal A) A] [IsDiscreteValuationRing B]
   [IsLocalHom (algebraMap A B)] [Module.Finite A B] in
 
+
+/--
+[cor_10_15](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev cor_10_15 := @_root_.cor_10_15_path
+
 /--
 [minpoly_reduction_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma minpoly_reduction_separable
+private lemma minpoly_reduction_separable_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -283,11 +334,17 @@ lemma minpoly_reduction_separable
     separable_X_pow_sub_C 1 hn one_ne_zero
   exact hsep.of_dvd hdvd_bar
 
+
+/--
+[minpoly_reduction_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev minpoly_reduction_separable := @_root_.minpoly_reduction_separable_path
+
 /--
 [cyclotomic_extension_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma cyclotomic_extension_unramified
+private lemma cyclotomic_extension_unramified_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -301,14 +358,20 @@ lemma cyclotomic_extension_unramified
 -- imply
   IsUnramifiedDVRExtension A B :=
 -- proof
-  cor_10_15_reverse A B ζ hgen
-    (minpoly_reduction_separable A B (IsIntegral.of_finite A ζ) hprim.pow_eq_one hn)
+  cor_10_15_reverse_path A B ζ hgen
+    (minpoly_reduction_separable_path A B (IsIntegral.of_finite A ζ) hprim.pow_eq_one hn)
+
+
+/--
+[cyclotomic_extension_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
+-/
+public abbrev cyclotomic_extension_unramified := @_root_.cyclotomic_extension_unramified_path
 
 /--
 [cor_10_16_of_adjoin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
 @[path]
-lemma cor_10_16_of_adjoin
+private lemma cor_10_16_of_adjoin_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -322,7 +385,7 @@ lemma cor_10_16_of_adjoin
 -- imply
   IsUnramifiedDVRExtension A B := by
 -- proof
-  apply cyclotomic_extension_unramified A B hprim _ hgen
+  apply cyclotomic_extension_unramified_path A B hprim _ hgen
   intro h
   have hchar : ringChar (IsLocalRing.ResidueField A) ∣ n :=
     (CharP.cast_eq_zero_iff (IsLocalRing.ResidueField A)
@@ -334,3 +397,4 @@ end Cor_10_16
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

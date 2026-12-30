@@ -1,25 +1,34 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Problem_3_4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Problem_3_4
 open MeasureTheory Real Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [trigBasis_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Problem_3_4.lean)
 -/
 @[path]
-lemma trigBasis_one
+private lemma main
   {x : ℝ} :
 -- imply
   trigBasis 1 x = 1 :=
 -- proof
   rfl
 
+
+/--
+[trigBasis_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Problem_3_4.lean)
+-/
+public abbrev trigBasis_one := @_root_.main
+
 /--
 [trigBasis_of_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Problem_3_4.lean)
 -/
 @[path]
-lemma trigBasis_of_ge_two
+private lemma trigBasis_of_ge_two_path
   {j : ℕ}
   {x : ℝ}
 -- given
@@ -32,11 +41,17 @@ lemma trigBasis_of_ge_two
   have h1 : (n + 1) / 2 = (n + 2 - 1) / 2 := by omega
   split_ifs <;> simp_all
 
+
+/--
+[trigBasis_of_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Problem_3_4.lean)
+-/
+public abbrev trigBasis_of_ge_two := @_root_.trigBasis_of_ge_two_path
+
 /--
 [trigBasis_orthonormal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Problem_3_4.lean)
 -/
 @[path]
-lemma trigBasis_orthonormal
+private lemma trigBasis_orthonormal_path
   {j k : ℕ}
 -- given
   (hj : 0 < j)
@@ -139,10 +154,10 @@ lemma trigBasis_orthonormal
   ·
     obtain rfl | hk2 := Nat.eq_or_lt_of_le hk
     ·
-      simp [trigBasis_one, intervalIntegral.integral_const]
+      simp [main, intervalIntegral.integral_const]
     ·
       simp only [show (1 : ℕ) ≠ k by omega, ite_false]
-      simp_rw [trigBasis_one, one_mul, trigBasis_of_ge_two (Nat.succ_le_of_lt hk2)]
+      simp_rw [main, one_mul, trigBasis_of_ge_two_path (Nat.succ_le_of_lt hk2)]
       split_ifs with hke
       · rw [intervalIntegral.integral_const_mul,
         show (↑(k / 2 : ℕ) : ℝ) = ((↑(k / 2 : ℕ) : ℤ) : ℝ) from by push_cast; rfl,
@@ -154,7 +169,7 @@ lemma trigBasis_orthonormal
     obtain rfl | hk2 := Nat.eq_or_lt_of_le hk
     ·
       simp only [show j ≠ 1 by omega, ite_false]
-      simp_rw [trigBasis_one, trigBasis_of_ge_two (Nat.succ_le_of_lt hj2)]
+      simp_rw [main, trigBasis_of_ge_two_path (Nat.succ_le_of_lt hj2)]
       split_ifs with hje
       · simp only [mul_one]
         rw [intervalIntegral.integral_const_mul,
@@ -165,7 +180,7 @@ lemma trigBasis_orthonormal
           show (↑((j - 1) / 2 : ℕ) : ℝ) = ((↑((j - 1) / 2 : ℕ) : ℤ) : ℝ) from by push_cast; rfl,
           int_sin_period ↑((j - 1) / 2 : ℕ) (by omega), mul_zero]
     ·
-      simp_rw [trigBasis_of_ge_two (j := j) (by omega : 2 ≤ j), trigBasis_of_ge_two (j := k) (by omega : 2 ≤ k)]
+      simp_rw [trigBasis_of_ge_two_path (j := j) (by omega : 2 ≤ j), trigBasis_of_ge_two_path (j := k) (by omega : 2 ≤ k)]
       by_cases hje : j % 2 = 0
       ·
         simp only [hje, ite_true]
@@ -238,3 +253,4 @@ lemma trigBasis_orthonormal
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

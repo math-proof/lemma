@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.JordanNormalForm
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.Matrix.JordanNormalForm
 open Module
 open scoped BigOperators
 open MathlibExt.LinearAlgebra.Matrix.JordanNormalFormWanted
 open LinearMap
 open Module.End
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.LinearAlgebra.Matrix.JordanNormalFormWanted
 
 /--
 [jordanBlock_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-lemma jordanBlock_apply
+private lemma main
   [Field K]
   {s : ℕ}
   {μ : K}
@@ -23,17 +24,21 @@ lemma jordanBlock_apply
   jordanBlock s μ i j = (if i.val + 1 = j.val then 1 else if i = j then μ else 0) :=
 -- proof
   rfl
-end MathlibExt.LinearAlgebra.Matrix.JordanNormalFormWanted
 open MathlibExt.LinearAlgebra.Matrix.JordanNormalFormWanted
 
 
-namespace LinearMap
+/--
+[jordanBlock_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.JordanNormalFormWanted.jordanBlock_apply := @_root_.main
+
+
 
 /--
 [toMatrix_eq_jordanBlock](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-lemma toMatrix_eq_jordanBlock
+private lemma toMatrix_eq_jordanBlock_path
   [Field K] [AddCommGroup V] [Module K V]
   {d : ℕ}
   {b : Basis (Fin (d + 1)) K V}
@@ -66,15 +71,19 @@ lemma toMatrix_eq_jordanBlock
     have hpval : i.val ≠ q.val := fun h => hp (Fin.ext h)
     simp [jordanBlock, hp, hd, hpval]
 
-end LinearMap
 
-namespace LinearMap
+/--
+[toMatrix_eq_jordanBlock](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev LinearMap.toMatrix_eq_jordanBlock := @_root_.toMatrix_eq_jordanBlock_path
+
+
 
 /--
 [toMatrix_eq_blockDiagonal_jordanBlock](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-lemma toMatrix_eq_blockDiagonal_jordanBlock
+private lemma toMatrix_eq_blockDiagonal_jordanBlock_path
   [Field K] [AddCommGroup V] [Module K V] [Fintype ι] [DecidableEq ι]
   {d : ι → ℕ}
   {b : Basis (Σ i, Fin (d i + 1)) K V}
@@ -115,24 +124,35 @@ lemma toMatrix_eq_blockDiagonal_jordanBlock
       simp [Matrix.blockDiagonal'_apply_eq, jordanBlock, hp, hd, hpval]
     · simp [Matrix.blockDiagonal'_apply, hij]
 
-end LinearMap
 
 variable [Field K]
+
+
+/--
+[toMatrix_eq_blockDiagonal_jordanBlock](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev LinearMap.toMatrix_eq_blockDiagonal_jordanBlock := @_root_.toMatrix_eq_blockDiagonal_jordanBlock_path
 /--
 [jordanRangePreimage_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-private lemma jordanRangePreimage_spec
+private lemma jordanRangePreimage_spec_path
   {V : Type*} [AddCommGroup V] [Module K V] (f : Module.End K V) (x : f.range) :
   f (jordanRangePreimage f x) = x :=
   Classical.choose_spec x.property
 
 variable [Field K]
+
+
+/--
+[jordanRangePreimage_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev jordanRangePreimage_spec := @_root_.jordanRangePreimage_spec_path
 /--
 [jordan_sumExtend_inl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-private lemma jordan_sumExtend_inl
+private lemma jordan_sumExtend_inl_path
   {V ι : Type*} [AddCommGroup V] [Module K V]
   (c : ι → V) (hc : LinearIndependent K c) (i : ι) :
   Basis.sumExtend hc (Sum.inl i) = c i := by
@@ -140,11 +160,17 @@ private lemma jordan_sumExtend_inl
   rfl
 
 variable [Field K]
+
+
+/--
+[jordan_sumExtend_inl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev jordan_sumExtend_inl := @_root_.jordan_sumExtend_inl_path
 /--
 [jordan_liftedChains_linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-private lemma jordan_liftedChains_linearIndependent
+private lemma jordan_liftedChains_linearIndependent_path
   {V W ι : Type*} [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
   [Finite ι] (d : ι → ℕ) (b : Basis (Σ i, Fin (d i + 1)) K W)
   (F : V →ₗ[K] W) (E : W →ₗ[K] V) (hE : E.ker = ⊥)
@@ -186,11 +212,17 @@ private lemma jordan_liftedChains_linearIndependent
   simpa using hsucc' i q
 
 variable [Field K]
+
+
+/--
+[jordan_liftedChains_linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev jordan_liftedChains_linearIndependent := @_root_.jordan_liftedChains_linearIndependent_path
 /--
 [jordan_nilpotentRangeStep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-private lemma jordan_nilpotentRangeStep
+private lemma jordan_nilpotentRangeStep_path
   {V ι : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V] [Finite ι]
   (f : Module.End K V) (d : ι → ℕ)
   (b : Basis (Σ i, Fin (d i + 1)) K f.range)
@@ -217,7 +249,7 @@ private lemma jordan_nilpotentRangeStep
     · rw [Fin.succ_last]
       simp only [Nat.succ_eq_add_one, c, jordanLiftedChains, Fin.lastCases_last]
       apply Subtype.ext
-      exact jordanRangePreimage_spec f (b ⟨i, Fin.last (d i)⟩)
+      exact jordanRangePreimage_spec_path f (b ⟨i, Fin.last (d i)⟩)
     · rw [Fin.succ_castSucc]
       simp only [c, jordanLiftedChains, Fin.lastCases_castSucc]
       exact hs i q
@@ -228,7 +260,7 @@ private lemma jordan_nilpotentRangeStep
     simp only [c, jordanLiftedChains, Fin.lastCases_castSucc]
     rfl
   have hc : LinearIndependent K c :=
-    jordan_liftedChains_linearIndependent d b (jordanRangeMap f) f.range.subtype
+    jordan_liftedChains_linearIndependent_path d b (jordanRangeMap f) f.range.subtype
       (by simp) c hc0 hcs hc0'
   let B := Basis.sumExtend hc
   let J := Basis.sumExtendIndex hc
@@ -260,7 +292,7 @@ private lemma jordan_nilpotentRangeStep
     rintro _ ⟨q, rfl⟩
     cases q with
     | inl p =>
-      rw [jordan_sumExtend_inl c hc p]
+      rw [jordan_sumExtend_inl_path c hc p]
       exact Submodule.subset_span (Set.mem_range_self (Sum.inl p))
     | inr j =>
       rw [show B (Sum.inr j) =
@@ -307,11 +339,17 @@ private lemma jordan_nilpotentRangeStep
     · exact Fin.elim0 q
 
 variable [Field K]
+
+
+/--
+[jordan_nilpotentRangeStep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev jordan_nilpotentRangeStep := @_root_.jordan_nilpotentRangeStep_path
 /--
 [jordan_exists_chainBasis_of_isNilpotent_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-private lemma jordan_exists_chainBasis_of_isNilpotent_aux
+private lemma jordan_exists_chainBasis_of_isNilpotent_aux_path
   {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   (f : Module.End K V) (hf : IsNilpotent f) :
   ∃ (ι : Type v) (_ : Fintype ι) (d : ι → ℕ)
@@ -347,15 +385,20 @@ private lemma jordan_exists_chainBasis_of_isNilpotent_aux
       obtain ⟨ι, hι, d, b, hz, hs⟩ :=
         ih (finrank K f.range) hrank (f.restrict hmap) hfr rfl
       let _ : Fintype ι := hι
-      exact jordan_nilpotentRangeStep f d b hmap hz hs
+      exact jordan_nilpotentRangeStep_path f d b hmap hz hs
 
-namespace Module.End
+
+/--
+[jordan_exists_chainBasis_of_isNilpotent_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev jordan_exists_chainBasis_of_isNilpotent_aux := @_root_.jordan_exists_chainBasis_of_isNilpotent_aux_path
+
 
 /--
 [exists_jordanBasis_of_isNilpotent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-lemma exists_jordanBasis_of_isNilpotent
+private lemma exists_jordanBasis_of_isNilpotent_path
   [Field K]
   {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {f : Module.End K V}
@@ -369,7 +412,7 @@ lemma exists_jordanBasis_of_isNilpotent
     Matrix.blockDiagonal' (fun i ↦ jordanBlock (d i + 1) 0) := by
 -- proof
   classical
-  obtain ⟨ι, hι, d, b, hzero, hsucc⟩ := jordan_exists_chainBasis_of_isNilpotent_aux f hf
+  obtain ⟨ι, hι, d, b, hzero, hsucc⟩ := jordan_exists_chainBasis_of_isNilpotent_aux_path f hf
   let _ : Fintype ι := hι
   let eι := Fintype.equivFin ι
   let d' : Fin (Fintype.card ι) → ℕ := fun i ↦ d (eι.symm i)
@@ -386,19 +429,23 @@ lemma exists_jordanBasis_of_isNilpotent
     simpa [b', eσ, d', eι, Basis.reindex_apply, Equiv.sigmaCongrLeft'] using
       hsucc (eι.symm i) j
   refine ⟨Fintype.card ι, d', b', hzero', hsucc', ?_⟩
-  exact LinearMap.toMatrix_eq_blockDiagonal_jordanBlock (d := d') (b := b') (f := f)
+  exact toMatrix_eq_blockDiagonal_jordanBlock_path (d := d') (b := b') (f := f)
     (μ := fun _ ↦ 0) (by simpa using hzero') (by simpa using hsucc')
 
-end Module.End
 
-namespace Module.End
 
 variable [Field K]
+
+
+/--
+[exists_jordanBasis_of_isNilpotent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev Module.End.exists_jordanBasis_of_isNilpotent := @_root_.exists_jordanBasis_of_isNilpotent_path
 /--
 [jordan_isInternal_maxGenEigenspace_roots](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-private lemma jordan_isInternal_maxGenEigenspace_roots
+private lemma jordan_isInternal_maxGenEigenspace_roots_path
   {V : Type v} [DecidableEq K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   (f : Module.End K V) (hf : f.charpoly.Splits) :
   DirectSum.IsInternal
@@ -433,15 +480,19 @@ private lemma jordan_isInternal_maxGenEigenspace_roots
   simpa only [A, S] using
     DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top hind htop
 
-end Module.End
 
-namespace Module.End
+/--
+[jordan_isInternal_maxGenEigenspace_roots](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev Module.End.jordan_isInternal_maxGenEigenspace_roots := @_root_.jordan_isInternal_maxGenEigenspace_roots_path
+
+
 
 /--
 [exists_jordanBasis_of_charpoly_splits](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-lemma exists_jordanBasis_of_charpoly_splits
+private lemma exists_jordanBasis_of_charpoly_splits_path
   [Field K]
   {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {f : Module.End K V}
@@ -467,7 +518,7 @@ lemma exists_jordanBasis_of_charpoly_splits
   have hnil (a : S) : IsNilpotent (N a) := by
     simpa only [N, E, hsub] using
       f.isNilpotent_restrict_maxGenEigenspace_sub_algebraMap (a : K) (hsub a)
-  have hex (a : S) := exists_jordanBasis_of_isNilpotent (f := N a) (hnil a)
+  have hex (a : S) := exists_jordanBasis_of_isNilpotent_path (f := N a) (hnil a)
   choose k d b hb using hex
   have hzeroN (a : S) := (hb a).1
   have hsuccN (a : S) := (hb a).2.1
@@ -485,7 +536,7 @@ lemma exists_jordanBasis_of_charpoly_splits
     rw [sub_eq_iff_eq_add] at h
     simpa only [add_comm] using h
   let hinter : DirectSum.IsInternal E := by
-    simpa only [E, S] using jordan_isInternal_maxGenEigenspace_roots f hf
+    simpa only [E, S] using jordan_isInternal_maxGenEigenspace_roots_path f hf
   let B := hinter.collectedBasis b
   let I := Σ a : S, Fin (k a)
   let dI : I → ℕ := fun q ↦ d q.1 q.2
@@ -519,17 +570,21 @@ lemma exists_jordanBasis_of_charpoly_splits
     simpa [b', eσ, d', μ', eI, Basis.reindex_apply, Equiv.sigmaCongrLeft'] using
       hsuccI (eI.symm i) j
   refine ⟨Fintype.card I, d', μ', b', hzero', hsucc', ?_⟩
-  exact LinearMap.toMatrix_eq_blockDiagonal_jordanBlock (d := d') (b := b') (f := f) (μ := μ') hzero' hsucc'
-end Module.End
+  exact toMatrix_eq_blockDiagonal_jordanBlock_path (d := d') (b := b') (f := f) (μ := μ') hzero' hsucc'
 
 
-namespace MathlibExt.LinearAlgebra.Matrix.JordanNormalFormWanted
+/--
+[exists_jordanBasis_of_charpoly_splits](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
+-/
+public abbrev Module.End.exists_jordanBasis_of_charpoly_splits := @_root_.exists_jordanBasis_of_charpoly_splits_path
+
+
 
 /--
 [exists_jordan_normal_form_of_splits](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean)
 -/
 @[path]
-lemma exists_jordan_normal_form_of_splits
+private lemma exists_jordan_normal_form_of_splits_path
   [Field K] [Fintype n] [DecidableEq n]
   {A : Matrix n n K}
 -- given
@@ -547,7 +602,7 @@ lemma exists_jordan_normal_form_of_splits
   have hf : f.charpoly.Splits := by
     simpa only [f, Matrix.charpoly_toLin'] using h
   obtain ⟨k, d, μ, b, hzero, hsucc, hJ⟩ :=
-    Module.End.exists_jordanBasis_of_charpoly_splits (f := f) hf
+    exists_jordanBasis_of_charpoly_splits_path (f := f) hf
   let s : Fin k → ℕ := fun i ↦ d i + 1
   let e : (Σ i, Fin (s i)) ≃ n := b.indexEquiv std
   let bN := b.reindex e
@@ -582,8 +637,6 @@ lemma exists_jordan_normal_form_of_splits
       (Matrix.blockDiagonal' (fun i ↦ jordanBlock (s i) (μ i))) * P⁻¹ := by
       rw [hJN, hinv]
 
-end MathlibExt.LinearAlgebra.Matrix.JordanNormalFormWanted
-
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

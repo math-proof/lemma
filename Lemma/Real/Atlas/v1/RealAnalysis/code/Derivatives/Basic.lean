@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [differentiable_at_iff_limit_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Basic.lean)
 -/
 @[path]
-lemma differentiable_at_iff_limit_exists
+private lemma main
   {f : ℝ → ℝ}
   {c : ℝ} :
 -- imply
@@ -23,11 +26,17 @@ lemma differentiable_at_iff_limit_exists
         (slope_fun_def_field f c).symm] at hL
     exact (hasDerivAt_iff_tendsto_slope.mpr hslope).differentiableAt
 
+
+/--
+[differentiable_at_iff_limit_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Basic.lean)
+-/
+public abbrev differentiable_at_iff_limit_exists := @_root_.main
+
 /--
 [chain_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Basic.lean)
 -/
 @[path]
-lemma chain_rule
+private lemma chain_rule_path
   {f g : ℝ → ℝ}
   {c : ℝ}
 -- given
@@ -40,3 +49,4 @@ lemma chain_rule
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.Fourier.Scaling.Part2
-import Lemma.Real.Fourier_UFnMul.eq.SMulFourier.of.Gt_0
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.Fourier.Scaling.Part2
+public import Lemma.Real.Fourier_UFnMul.eq.SMulFourier.of.Gt_0
 open scoped FourierTransform
 open MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SchwartzMap
 
 /--
 [Scaling](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Fourier/Scaling.lean)
 -/
 @[path]
-lemma fourier_coe_comp_mul_left_of_pos
+private lemma main
 -- given
   {a : ℝ}
   (ha : 0 < a)
@@ -24,8 +25,6 @@ lemma fourier_coe_comp_mul_left_of_pos
 -- proof
   Real.fourier_comp_mul_left_of_pos ha (f : ℝ → ℂ) y
 
-end SchwartzMap
-
 
 -- created on 2026-10-10
--- updated on 2026-10-26
+-- updated on 2026-12-30

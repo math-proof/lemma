@@ -1,12 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.SylvesterSchur.PrimeCounting
-import Lemma.Nat.SylvesterSchur.ChooseFactorization
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.SylvesterSchur.PrimeCounting
+public import Lemma.Nat.SylvesterSchur.ChooseFactorization
 open scoped BigOperators
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur
 
 /--
 [pow_mul_descFactorial_le_pow_mul_descFactorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
@@ -14,7 +15,7 @@ namespace Nat.SylvesterSchur
 gives the comparison used to lift lower bounds from `Nat.choose M r` to
 `Nat.choose N r`. -/
 @[path]
-private lemma pow_mul_descFactorial_le_pow_mul_descFactorial {M N r : ℕ}
+private lemma main {M N r : ℕ}
   (hrM : r ≤ M) (hMN : M ≤ N) :
   N ^ r * M.descFactorial r ≤ M ^ r * N.descFactorial r := by
   rw [Nat.descFactorial_eq_prod_range, Nat.descFactorial_eq_prod_range]
@@ -44,15 +45,15 @@ private lemma pow_mul_descFactorial_le_pow_mul_descFactorial {M N r : ℕ}
     _ = M ^ r * ∏ i ∈ Finset.range r, (N - i) := by
           simp
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+public abbrev Nat.SylvesterSchur.pow_mul_descFactorial_le_pow_mul_descFactorial := @_root_.main
+
 
 /--
 [pow_mul_choose_le_pow_mul_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
 -/
 @[path]
-lemma pow_mul_choose_le_pow_mul_choose
+private lemma pow_mul_choose_le_pow_mul_choose_path
   {M N r : ℕ}
 -- given
   (hrM : r ≤ M)
@@ -61,7 +62,7 @@ lemma pow_mul_choose_le_pow_mul_choose
   N ^ r * Nat.choose M r ≤ M ^ r * Nat.choose N r := by
 -- proof
   have hdesc :=
-    pow_mul_descFactorial_le_pow_mul_descFactorial (M := M) (N := N) (r := r)
+    main (M := M) (N := N) (r := r)
       hrM hMN
   rw [Nat.descFactorial_eq_factorial_mul_choose,
     Nat.descFactorial_eq_factorial_mul_choose] at hdesc
@@ -76,15 +77,19 @@ lemma pow_mul_choose_le_pow_mul_choose
   exact Nat.le_of_mul_le_mul_left hmul (Nat.factorial_pos r)
 
 /- Contrapositive of the `N / 3` first-layer Erdős bound. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+/--
+[pow_mul_choose_le_pow_mul_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
+-/
+public abbrev Nat.SylvesterSchur.pow_mul_choose_le_pow_mul_choose := @_root_.pow_mul_choose_le_pow_mul_choose_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_choose {N r : ℕ}
+private lemma exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_choose_path {N r : ℕ}
   (hN : 0 < N) (hrN : r ≤ N) (h2rN : 2 * r ≤ N) (hN6 : 6 ≤ N)
   (hbound :
     (∏ j ∈ Finset.range (Nat.log 2 N),
@@ -98,15 +103,19 @@ private lemma exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_ch
     hbound
 
 /- Rational lower-bound formulation using the `N / 3` first-layer Erdős bound. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+/--
+[exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_choose := @_root_.exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_choose_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lower_bound
+private lemma exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lower_bound_path
   {N r : ℕ} (hN : 0 < N) (hrN : r ≤ N) (h2rN : 2 * r ≤ N) (hN6 : 6 ≤ N)
   (hbound :
     (((∏ j ∈ Finset.range (Nat.log 2 N),
@@ -118,15 +127,18 @@ private lemma exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lo
     (fun hsmall => choose_le_prod_erdos_div_three_layers_of_no_large hN hrN h2rN hN6 hsmall)
     hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lower_bound := @_root_.exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lower_bound_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_div_three_layers_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_div_three_layers_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_div_three_layers_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -137,20 +149,23 @@ lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_div_three_layers
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lower_bound
+  apply exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_lower_bound_path
     hN hrN h2rN hN6
   rw [lt_div_iff₀' (by exact_mod_cast Nat.factorial_pos r)]
   norm_cast
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_div_three_layers_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_div_three_layers_lt_lower_pow := @_root_.exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_div_three_layers_lt_lower_pow_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_mul_prod_erdos_div_three_layers_lt_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_mul_prod_erdos_div_three_layers_lt_four_pow
+private lemma exists_large_prime_dvd_choose_of_mul_prod_erdos_div_three_layers_lt_four_pow_path
   {N r : ℕ}
 -- given
   (hr : 4 ≤ r)
@@ -160,7 +175,7 @@ lemma exists_large_prime_dvd_choose_of_mul_prod_erdos_div_three_layers_lt_four_p
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_choose
+  apply exists_large_prime_dvd_choose_of_prod_erdos_div_three_layers_lt_choose_path
   · omega
   · omega
   · exact h2rN
@@ -180,8 +195,6 @@ lemma exists_large_prime_dvd_choose_of_mul_prod_erdos_div_three_layers_lt_four_p
     Nat.mul_le_mul_left r hnot
   exact (not_lt_of_ge hbound.le) (hlower.trans_le hmul)
 
-end Nat.SylvesterSchur
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

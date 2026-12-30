@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.Building.FixedPointSubgroups
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.Buildings.code.Building.FixedPointSubgroups
 open Set FixedPointSubgroups
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FixedPointSubgroups
 
 /--
 [orbit_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma orbit_nonempty
+private lemma main
   [Group Gt]
   [MetricSpace X]
   {act : IsometricAction Gt X}
@@ -21,15 +22,18 @@ lemma orbit_nonempty
 -- proof
   ⟨x, 1, K.one_mem, act.smul_one x⟩
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[orbit_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.orbit_nonempty := @_root_.main
+
 
 /--
 [orbit_stable_restricted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma orbit_stable_restricted
+private lemma orbit_stable_restricted_path
   [Group Gt]
   [MetricSpace X]
   {act : IsometricAction Gt X}
@@ -42,15 +46,18 @@ lemma orbit_stable_restricted
   obtain ⟨k, hk, rfl⟩ := hy
   exact ⟨g * k, K.mul_mem hg hk, act.smul_mul g k x⟩
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[orbit_stable_restricted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.orbit_stable_restricted := @_root_.orbit_stable_restricted_path
+
 
 /--
 [subgroup_le_stabilizer_of_restricted_fixed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma subgroup_le_stabilizer_of_restricted_fixed
+private lemma subgroup_le_stabilizer_of_restricted_fixed_path
   [Group Gt]
   [MetricSpace X]
   {act : IsometricAction Gt X}
@@ -64,15 +71,18 @@ lemma subgroup_le_stabilizer_of_restricted_fixed
   intro g hg
   exact hfix ⟨g, hg⟩
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[subgroup_le_stabilizer_of_restricted_fixed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.subgroup_le_stabilizer_of_restricted_fixed := @_root_.subgroup_le_stabilizer_of_restricted_fixed_path
+
 
 /--
 [stabilizer_orbit_eq_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma stabilizer_orbit_eq_singleton
+private lemma stabilizer_orbit_eq_singleton_path
   [Group Gt]
   [MetricSpace X]
   {act : IsometricAction Gt X}
@@ -92,15 +102,18 @@ lemma stabilizer_orbit_eq_singleton
     subst hy
     exact ⟨1, (pointStabilizer act y).one_mem, act.smul_one y⟩
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[stabilizer_orbit_eq_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.stabilizer_orbit_eq_singleton := @_root_.stabilizer_orbit_eq_singleton_path
+
 
 /--
 [born_bounded_orbit_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma born_bounded_orbit_bounded
+private lemma born_bounded_orbit_bounded_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -138,15 +151,18 @@ lemma born_bounded_orbit_bounded
       rw [dist_comm x ctx.chamber_point]; linarith
     _ = R + dist ctx.chamber_point x + dist ctx.chamber_point x := by ring
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[born_bounded_orbit_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.born_bounded_orbit_bounded := @_root_.born_bounded_orbit_bounded_path
+
 
 /--
 [orbit_bounded_born_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma orbit_bounded_born_bounded
+private lemma orbit_bounded_born_bounded_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -183,15 +199,18 @@ lemma orbit_bounded_born_bounded
       rw [dist_comm ctx.chamber_point x]; linarith
     _ = R + dist x ctx.chamber_point + dist x ctx.chamber_point := by ring
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[orbit_bounded_born_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.orbit_bounded_born_bounded := @_root_.orbit_bounded_born_bounded_path
+
 
 /--
 [stabilizer_maximal_born_ax](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma stabilizer_maximal_born_ax
+private lemma stabilizer_maximal_born_ax_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -204,20 +223,23 @@ lemma stabilizer_maximal_born_ax
 -- proof
   intro hlt hbdd
   have h_orbit_bdd : Bornology.IsBounded (orbitSet ctx.action (H : Set Gt) x) :=
-    born_bounded_orbit_bounded ctx (H : Set Gt) hbdd x
+    born_bounded_orbit_bounded_path ctx (H : Set Gt) hbdd x
   have h_le : H ≤ pointStabilizer ctx.action x :=
     ctx.stabilizer_of_bounded_orbit x H hlt.le h_orbit_bdd
   exact absurd (le_antisymm hlt.le h_le) (ne_of_lt hlt)
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[stabilizer_maximal_born_ax](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.stabilizer_maximal_born_ax := @_root_.stabilizer_maximal_born_ax_path
+
 
 /--
 [decomp_stable_in_stabilizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma decomp_stable_in_stabilizer
+private lemma decomp_stable_in_stabilizer_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -242,15 +264,18 @@ lemma decomp_stable_in_stabilizer
   rw [hg_eq]
   exact K.mul_mem (K.inv_mem hσ_K) hk
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[decomp_stable_in_stabilizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.decomp_stable_in_stabilizer := @_root_.decomp_stable_in_stabilizer_path
+
 
 /--
 [stabilizer_born_bounded_thm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma stabilizer_born_bounded_thm
+private lemma stabilizer_born_bounded_thm_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -260,19 +285,22 @@ lemma stabilizer_born_bounded_thm
 -- imply
   ctx.born.isBounded (pointStabilizer ctx.action x : Set Gt) := by
 -- proof
-  apply orbit_bounded_born_bounded ctx
+  apply orbit_bounded_born_bounded_path ctx
   refine ⟨x, ?_⟩
-  rwa [stabilizer_orbit_eq_singleton]
+  rwa [stabilizer_orbit_eq_singleton_path]
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[stabilizer_born_bounded_thm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.stabilizer_born_bounded_thm := @_root_.stabilizer_born_bounded_thm_path
+
 
 /--
 [orbit_bounded_implies_action_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma orbit_bounded_implies_action_bounded
+private lemma orbit_bounded_implies_action_bounded_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -302,15 +330,18 @@ lemma orbit_bounded_implies_action_bounded
     _ ≤ D + δ := by linarith
     _ = δ + D := by ring
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[orbit_bounded_implies_action_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.orbit_bounded_implies_action_bounded := @_root_.orbit_bounded_implies_action_bounded_path
+
 
 /--
 [actionOnSet_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma actionOnSet_singleton
+private lemma actionOnSet_singleton_path
   [Group Gt]
   [MetricSpace X]
   {act : IsometricAction Gt X}
@@ -325,15 +356,18 @@ lemma actionOnSet_singleton
   · rintro ⟨g, hg, y, rfl, heq⟩; exact ⟨g, hg, heq⟩
   · rintro ⟨g, hg, heq⟩; exact ⟨g, hg, x, rfl, heq⟩
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[actionOnSet_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.actionOnSet_singleton := @_root_.actionOnSet_singleton_path
+
 
 /--
 [BoundedSubsetsEquivalence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma BoundedSubsetsEquivalence
+private lemma BoundedSubsetsEquivalence_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -345,27 +379,30 @@ lemma BoundedSubsetsEquivalence
 -- proof
   refine ⟨?_, ?_, ?_⟩
   ·
-    exact born_bounded_orbit_bounded ctx E
+    exact born_bounded_orbit_bounded_path ctx E
   ·
     intro ⟨x₀, hx₀⟩ Y hY
-    exact orbit_bounded_implies_action_bounded ctx.action E x₀ hx₀ Y hY
+    exact orbit_bounded_implies_action_bounded_path ctx.action E x₀ hx₀ Y hY
   ·
     intro h_all_bounded
-    apply orbit_bounded_born_bounded ctx
+    apply orbit_bounded_born_bounded_path ctx
     obtain ⟨x₀⟩ := ctx.nonempty
     refine ⟨x₀, ?_⟩
-    rw [← actionOnSet_singleton]
+    rw [← actionOnSet_singleton_path]
     exact h_all_bounded {x₀} Bornology.isBounded_singleton
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[BoundedSubsetsEquivalence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.BoundedSubsetsEquivalence := @_root_.BoundedSubsetsEquivalence_path
+
 
 /--
 [stabilizer_is_maximal_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma stabilizer_is_maximal_bounded
+private lemma stabilizer_is_maximal_bounded_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -377,19 +414,22 @@ lemma stabilizer_is_maximal_bounded
 -- proof
   constructor
   ·
-    exact stabilizer_born_bounded_thm ctx x₀
+    exact stabilizer_born_bounded_thm_path ctx x₀
   ·
-    exact stabilizer_maximal_born_ax ctx x₀
+    exact stabilizer_maximal_born_ax_path ctx x₀
 
-end FixedPointSubgroups
 
-namespace FixedPointSubgroups
+/--
+[stabilizer_is_maximal_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
+-/
+public abbrev FixedPointSubgroups.stabilizer_is_maximal_bounded := @_root_.stabilizer_is_maximal_bounded_path
+
 
 /--
 [stabilizer_Gt_decomp_mem_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/FixedPointSubgroups.lean)
 -/
 @[path]
-lemma stabilizer_Gt_decomp_mem_right
+private lemma stabilizer_Gt_decomp_mem_right_path
   [Group Gt]
   [MetricSpace X]
   [Group Gt]
@@ -410,9 +450,8 @@ lemma stabilizer_Gt_decomp_mem_right
 -- imply
   g ∈ K :=
 -- proof
-  decomp_stable_in_stabilizer ctx K hK σ hσ g hg k hk hk_eq
-
-end FixedPointSubgroups
+  decomp_stable_in_stabilizer_path ctx K hK σ hσ g hg k hk hk_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

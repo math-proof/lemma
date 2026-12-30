@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Rings
 
 /--
 [ring_product_iff_nontrivial_idempotent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/ProductRings.lean)
 -/
 @[path]
-private lemma ring_product_iff_nontrivial_idempotent
+private lemma main
   {Q : Type u}
   [CommRing Q] :
 -- imply
@@ -53,8 +54,6 @@ private lemma ring_product_iff_nontrivial_idempotent
       Ideal.Quotient.nontrivial_iff.mpr hne_top, Ideal.Quotient.nontrivial_iff.mpr hne_top',
       ⟨(AlgEquiv.prodQuotientOfIsIdempotentElem ℤ he hf hef1 hef2).toRingEquiv⟩⟩
 
-end Rings
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

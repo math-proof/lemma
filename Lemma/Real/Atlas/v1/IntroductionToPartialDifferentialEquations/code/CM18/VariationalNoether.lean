@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM18.NoetherEnergy.Part2
-import Lemma.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM18.NoetherEnergy
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM18.NoetherEnergy.Part2
+public import Lemma.Real.Atlas.v1.IntroductionToPartialDifferentialEquations.code.CM18.NoetherEnergy
 open CM18
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [flow_param_derivatives](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM18/VariationalNoether.lean)
 -/
 @[path]
-lemma flow_param_derivatives
+private lemma main
   {n : ℕ}
   {Psi : FlowMap n}
   {phi : ScalarField n}
@@ -32,3 +35,4 @@ lemma flow_param_derivatives
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

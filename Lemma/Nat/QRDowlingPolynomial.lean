@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.QRDowlingPolynomial
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.QRDowlingPolynomial
 open scoped BigOperators
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [qrDowlingNumber_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QRDowlingPolynomial.lean)
 -/
 @[path]
-lemma qrDowlingNumber_eq_sum
+private lemma main
   [Semiring R]
   {W : ℕ → ℕ → R}
   {n : ℕ} :
@@ -21,8 +22,6 @@ lemma qrDowlingNumber_eq_sum
   rw [qrDowlingNumber, qrDowlingPolynomial, Polynomial.eval_finsetSum]
   simp
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

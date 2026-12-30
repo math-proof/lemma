@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.Probability.code.RandomWalkTailMeasurability
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.Probability.code.RandomWalkTailMeasurability
 open MeasureTheory ProbabilityTheory Filter Finset Topology MeasurableSpace RandomWalkTailMeasurability
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RandomWalkTailMeasurability
 
 /--
 [meas_Xi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma meas_Xi
+private lemma main
   {X : ℕ → Ω → ℝ}
   {n i : ℕ}
 -- given
@@ -21,31 +22,39 @@ lemma meas_Xi
   Measurable.of_comap_le (le_iSup₂
     (f := fun j (_ : n ≤ j) => MeasurableSpace.comap (X j) (inferInstance : MeasurableSpace ℝ)) i h)
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[meas_Xi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.meas_Xi := @_root_.main
+
+
 
 /--
 [meas_tSum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma meas_tSum
+private lemma meas_tSum_path
   {X : ℕ → Ω → ℝ}
   {n m : ℕ} :
 -- imply
   @Measurable _ _ (tailMeasurableSpaceFrom (sigmaAlg X) n) _ (fun ω => ∑ i ∈ Ico n m, X i ω) :=
 -- proof
-  Finset.measurable_sum _ (fun i hi => meas_Xi (mem_Ico.mp hi).1)
+  Finset.measurable_sum _ (fun i hi => main (mem_Ico.mp hi).1)
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[meas_tSum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.meas_tSum := @_root_.meas_tSum_path
+
+
 
 /--
 [measurableSet_driftsToTop_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_driftsToTop_from
+private lemma measurableSet_driftsToTop_from_path
   {X : ℕ → Ω → ℝ}
   {n : ℕ} :
 -- imply
@@ -55,7 +64,7 @@ lemma measurableSet_driftsToTop_from
     ⋂ (b : ℤ), ⋃ (N : ℕ), ⋂ (m : ℕ), ⋂ (_ : N ≤ m),
       {ω | (b : ℝ) ≤ ∑ i ∈ Ico n m, X i ω} by
     rw [h]; exact .iInter fun _ => .iUnion fun _ => .iInter fun m => .iInter fun _ =>
-      meas_tSum measurableSet_Ici
+      meas_tSum_path measurableSet_Ici
   ext ω; simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion, randomWalkPartialSum]
   constructor
   · intro h b
@@ -75,15 +84,19 @@ lemma measurableSet_driftsToTop_from
     linarith [Finset.sum_range_add_sum_Ico (fun i => X i ω) hm_n,
       Int.le_ceil (b - ∑ i ∈ range n, X i ω)]
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[measurableSet_driftsToTop_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.measurableSet_driftsToTop_from := @_root_.measurableSet_driftsToTop_from_path
+
+
 
 /--
 [measurableSet_driftsToBot_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_driftsToBot_from
+private lemma measurableSet_driftsToBot_from_path
   {X : ℕ → Ω → ℝ}
   {n : ℕ} :
 -- imply
@@ -93,7 +106,7 @@ lemma measurableSet_driftsToBot_from
     ⋂ (b : ℤ), ⋃ (N : ℕ), ⋂ (m : ℕ), ⋂ (_ : N ≤ m),
       {ω | ∑ i ∈ Ico n m, X i ω ≤ (b : ℝ)} by
     rw [h]; exact .iInter fun _ => .iUnion fun _ => .iInter fun m => .iInter fun _ =>
-      meas_tSum measurableSet_Iic
+      meas_tSum_path measurableSet_Iic
   ext ω; simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion, randomWalkPartialSum]
   constructor
   · intro h b
@@ -113,15 +126,19 @@ lemma measurableSet_driftsToBot_from
     linarith [Finset.sum_range_add_sum_Ico (fun i => X i ω) hm_n,
       Int.floor_le (b - ∑ i ∈ range n, X i ω)]
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[measurableSet_driftsToBot_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.measurableSet_driftsToBot_from := @_root_.measurableSet_driftsToBot_from_path
+
+
 
 /--
 [measurableSet_limsupTop_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_limsupTop_from
+private lemma measurableSet_limsupTop_from_path
   {X : ℕ → Ω → ℝ}
   {n : ℕ} :
 -- imply
@@ -131,7 +148,7 @@ lemma measurableSet_limsupTop_from
     ⋂ (b : ℤ), ⋂ (N : ℕ), ⋃ (m : ℕ), ⋃ (_ : N ≤ m),
       {ω | (b : ℝ) < ∑ i ∈ Ico n m, X i ω} by
     rw [h]; exact .iInter fun _ => .iInter fun _ => .iUnion fun m => .iUnion fun _ =>
-      meas_tSum measurableSet_Ioi
+      meas_tSum_path measurableSet_Ioi
   ext ω; simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion, randomWalkPartialSum]
   set Sn := ∑ i ∈ range n, X i ω
   constructor
@@ -165,15 +182,19 @@ lemma measurableSet_limsupTop_from
     lift L to ℝ using ⟨hL_ne_top, hL_ne_bot⟩ with r hr
     exact absurd (hr ▸ hall (r + 1)) (not_le.mpr (hr ▸ EReal.coe_lt_coe_iff.mpr (lt_add_one r)))
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[measurableSet_limsupTop_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.measurableSet_limsupTop_from := @_root_.measurableSet_limsupTop_from_path
+
+
 
 /--
 [measurableSet_liminfBot_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_liminfBot_from
+private lemma measurableSet_liminfBot_from_path
   {X : ℕ → Ω → ℝ}
   {n : ℕ} :
 -- imply
@@ -183,7 +204,7 @@ lemma measurableSet_liminfBot_from
     ⋂ (b : ℤ), ⋂ (N : ℕ), ⋃ (m : ℕ), ⋃ (_ : N ≤ m),
       {ω | ∑ i ∈ Ico n m, X i ω < (b : ℝ)} by
     rw [h]; exact .iInter fun _ => .iInter fun _ => .iUnion fun m => .iUnion fun _ =>
-      meas_tSum measurableSet_Iio
+      meas_tSum_path measurableSet_Iio
   ext ω; simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion, randomWalkPartialSum]
   set Sn := ∑ i ∈ range n, X i ω
   constructor
@@ -217,15 +238,19 @@ lemma measurableSet_liminfBot_from
     lift L to ℝ using ⟨hL_ne_top, hL_ne_bot⟩ with r hr
     exact absurd (hr ▸ hall (r - 1)) (not_le.mpr (hr ▸ EReal.coe_lt_coe_iff.mpr (sub_one_lt r)))
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[measurableSet_liminfBot_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.measurableSet_liminfBot_from := @_root_.measurableSet_liminfBot_from_path
+
+
 
 /--
 [measurableSet_convergesFinite_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_convergesFinite_from
+private lemma measurableSet_convergesFinite_from_path
   {X : ℕ → Ω → ℝ}
   {n : ℕ} :
 -- imply
@@ -242,7 +267,7 @@ lemma measurableSet_convergesFinite_from
       (fun ω => ∑ i ∈ Ico n m₁, X i ω - ∑ i ∈ Ico n m₂, X i ω) ⁻¹'
         Set.Ioo (-(1 / ((k : ℝ) + 1))) (1 / ((k : ℝ) + 1)) := by
       ext ω; simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_Ioo, abs_lt]
-    rw [this]; exact ((meas_tSum (m := m₁)).sub (meas_tSum (m := m₂)) ) measurableSet_Ioo
+    rw [this]; exact ((meas_tSum_path (m := m₁)).sub (meas_tSum_path (m := m₂)) ) measurableSet_Ioo
   ext ω; simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion, randomWalkPartialSum]
   have diff_eq : ∀ m₁ m₂, n ≤ m₁ → n ≤ m₂ →
     (∑ i ∈ range m₁, X i ω) - (∑ i ∈ range m₂, X i ω) =
@@ -286,68 +311,83 @@ lemma measurableSet_convergesFinite_from
       linarith
     exact cauchySeq_tendsto_of_complete hcauchy
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[measurableSet_convergesFinite_from](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.measurableSet_convergesFinite_from := @_root_.measurableSet_convergesFinite_from_path
+
+
 
 /--
 [measurableSet_driftsToTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_driftsToTop
+private lemma measurableSet_driftsToTop_path
   {X : ℕ → Ω → ℝ} :
 -- imply
   @MeasurableSet _ (tailMeasurableSpaceOfFun X) {ω | Tendsto (fun m => randomWalkPartialSum X m ω) atTop atTop} :=
 -- proof
-  measurableSet_iInf.mpr fun n => measurableSet_driftsToTop_from (n := n)
+  measurableSet_iInf.mpr fun n => measurableSet_driftsToTop_from_path (n := n)
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[measurableSet_driftsToTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.measurableSet_driftsToTop := @_root_.measurableSet_driftsToTop_path
+
+
 
 /--
 [measurableSet_driftsToBot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_driftsToBot
+private lemma measurableSet_driftsToBot_path
   {X : ℕ → Ω → ℝ} :
 -- imply
   @MeasurableSet _ (tailMeasurableSpaceOfFun X) {ω | Tendsto (fun m => randomWalkPartialSum X m ω) atTop atBot} :=
 -- proof
-  measurableSet_iInf.mpr fun n => measurableSet_driftsToBot_from (n := n)
+  measurableSet_iInf.mpr fun n => measurableSet_driftsToBot_from_path (n := n)
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[measurableSet_driftsToBot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.measurableSet_driftsToBot := @_root_.measurableSet_driftsToBot_path
+
+
 
 /--
 [measurableSet_oscillates](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_oscillates
+private lemma measurableSet_oscillates_path
   {X : ℕ → Ω → ℝ} :
 -- imply
   @MeasurableSet _ (tailMeasurableSpaceOfFun X) {ω | limsup (fun m => ((randomWalkPartialSum X m ω : ℝ) : EReal)) atTop = ⊤ ∧ liminf (fun m => ((randomWalkPartialSum X m ω : ℝ) : EReal)) atTop = ⊥} :=
 -- proof
   measurableSet_iInf.mpr fun n =>
-    (measurableSet_limsupTop_from (n := n)).inter (measurableSet_liminfBot_from (n := n))
+    (measurableSet_limsupTop_from_path (n := n)).inter (measurableSet_liminfBot_from_path (n := n))
 
-end RandomWalkTailMeasurability
 
-namespace RandomWalkTailMeasurability
+/--
+[measurableSet_oscillates](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
+-/
+public abbrev RandomWalkTailMeasurability.measurableSet_oscillates := @_root_.measurableSet_oscillates_path
+
+
 
 /--
 [measurableSet_convergesFinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkTailMeasurability.lean)
 -/
 @[path]
-lemma measurableSet_convergesFinite
+private lemma measurableSet_convergesFinite_path
   {X : ℕ → Ω → ℝ} :
 -- imply
   @MeasurableSet _ (tailMeasurableSpaceOfFun X) {ω | ∃ l : ℝ, Tendsto (fun m => randomWalkPartialSum X m ω) atTop (𝓝 l)} :=
 -- proof
-  measurableSet_iInf.mpr fun n => measurableSet_convergesFinite_from (n := n)
-
-end RandomWalkTailMeasurability
+  measurableSet_iInf.mpr fun n => measurableSet_convergesFinite_from_path (n := n)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

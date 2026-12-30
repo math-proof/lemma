@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.DirichletCharacters
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.DirichletCharacters
 open DirichletCharacter in Filter Topology CharacterGroup
 open Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CharacterGroup
 
 /--
 [prop_18_33_mulEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
 -/
 @[path]
-lemma prop_18_33_mulEquiv
+private lemma main
   [CommGroup G]
   [Fintype G] :
 -- imply
@@ -19,15 +20,18 @@ lemma prop_18_33_mulEquiv
 -- proof
   CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity G ℂ
 
-end CharacterGroup
 
-namespace CharacterGroup
+/--
+[prop_18_33_mulEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
+-/
+public abbrev CharacterGroup.prop_18_33_mulEquiv := @_root_.main
+
 
 /--
 [cor_18_34](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
 -/
 @[path]
-lemma cor_18_34
+private lemma cor_18_34_path
   [CommGroup G]
   [Fintype G]
   {g : G} :
@@ -40,15 +44,18 @@ lemma cor_18_34
     exact (CommGroup.forall_apply_eq_apply_iff G (M := ℂ) (g := g) (g' := 1)).mp
       fun φ => by simp [h φ]
 
-end CharacterGroup
 
-namespace CharacterGroup
+/--
+[cor_18_34](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
+-/
+public abbrev CharacterGroup.cor_18_34 := @_root_.cor_18_34_path
+
 
 /--
 [cor_18_34_part2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
 -/
 @[path]
-lemma cor_18_34_part2
+private lemma cor_18_34_part2_path
   [CommGroup G]
   [Fintype G]
   {χ : CharacterGroup G} :
@@ -62,31 +69,37 @@ lemma cor_18_34_part2
     ext g
     simp [h g]
 
-end CharacterGroup
 
-namespace CharacterGroup
+/--
+[cor_18_34_part2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
+-/
+public abbrev CharacterGroup.cor_18_34_part2 := @_root_.cor_18_34_part2_path
+
 
 /--
 [characters_separate_points](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
 -/
 @[path]
-lemma characters_separate_points
+private lemma characters_separate_points_path
   [CommGroup G]
   [Fintype G] :
 -- imply
   (∀ g : G, g = 1 ↔ ∀ χ : CharacterGroup G, χ g = 1) ∧ (∀ χ : CharacterGroup G, χ = 1 ↔ ∀ g : G, χ g = 1) :=
 -- proof
-  ⟨cor_18_34, cor_18_34_part2⟩
+  ⟨cor_18_34_path, cor_18_34_part2_path⟩
 
-end CharacterGroup
 
-namespace DirichletCharacter
+/--
+[characters_separate_points](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
+-/
+public abbrev CharacterGroup.characters_separate_points := @_root_.characters_separate_points_path
+
 
 /--
 [thm_18_13_existence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
 -/
 @[path]
-lemma thm_18_13_existence
+private lemma thm_18_13_existence_path
   [CommMonoidWithZero R]
   {n : ℕ}
   {χ : DirichletCharacter R n} :
@@ -95,15 +108,18 @@ lemma thm_18_13_existence
 -- proof
   ⟨χ.primitiveCharacter_isPrimitive, χ.changeLevel_primitiveCharacter⟩
 
-end DirichletCharacter
 
-namespace DirichletCharacter
+/--
+[thm_18_13_existence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
+-/
+public abbrev DirichletCharacter.thm_18_13_existence := @_root_.thm_18_13_existence_path
+
 
 /--
 [thm_18_13_unique_level](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
 -/
 @[path]
-lemma thm_18_13_unique_level
+private lemma thm_18_13_unique_level_path
   [CommMonoidWithZero R]
   {n : ℕ}
   {χ : DirichletCharacter R n}
@@ -131,15 +147,18 @@ lemma thm_18_13_unique_level
   rw [(isPrimitive_def χ').mp hprim] at h_cond_le
   exact ((Nat.le_of_dvd (Nat.pos_of_ne_zero hm_ne) hc_dvd_m).antisymm h_cond_le).symm
 
-end DirichletCharacter
 
-namespace DirichletCharacter
+/--
+[thm_18_13_unique_level](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
+-/
+public abbrev DirichletCharacter.thm_18_13_unique_level := @_root_.thm_18_13_unique_level_path
+
 
 /--
 [thm_18_13_unique_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
 -/
 @[path]
-lemma thm_18_13_unique_char
+private lemma thm_18_13_unique_char_path
   [CommMonoidWithZero R]
   {n : ℕ}
   {χ : DirichletCharacter R n}
@@ -156,15 +175,18 @@ lemma thm_18_13_unique_char
   apply changeLevel_injective hm
   rw [hind, changeLevel_primitiveCharacter]
 
-end DirichletCharacter
 
-namespace DirichletCharacter
+/--
+[thm_18_13_unique_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
+-/
+public abbrev DirichletCharacter.thm_18_13_unique_char := @_root_.thm_18_13_unique_char_path
+
 
 /--
 [thm_18_13](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletCharacters.lean)
 -/
 @[path]
-lemma thm_18_13
+private lemma thm_18_13_path
   [CommMonoidWithZero R]
   {n : ℕ}
   {χ : DirichletCharacter R n}
@@ -173,13 +195,12 @@ lemma thm_18_13
 -- imply
   (χ.primitiveCharacter.IsPrimitive ∧ changeLevel χ.conductor_dvd_level χ.primitiveCharacter = χ) ∧ (∀ {m : ℕ} (hm : m ∣ n) (χ' : DirichletCharacter R m), changeLevel hm χ' = χ → χ'.IsPrimitive → ∃ (heq : m = χ.conductor), heq ▸ χ' = χ.primitiveCharacter) := by
 -- proof
-  refine ⟨thm_18_13_existence χ, ?_⟩
+  refine ⟨thm_18_13_existence_path χ, ?_⟩
   intro m hm χ' hind hprim
-  have heq : m = χ.conductor := thm_18_13_unique_level χ hn hm χ' hind hprim
-  exact ⟨heq, by subst heq; exact thm_18_13_unique_char χ hn hm χ' hind hprim⟩
-end DirichletCharacter
+  have heq : m = χ.conductor := thm_18_13_unique_level_path χ hn hm χ' hind hprim
+  exact ⟨heq, by subst heq; exact thm_18_13_unique_char_path χ hn hm χ' hind hprim⟩
 open Filter Topology
 
 
-
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.ValuationBijection
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.NumberTheoryI.code.ValuationBijection
 open IsDedekindDomain
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [extending_valuation_bijection_primes_above](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
 -/
 @[path]
-lemma extending_valuation_bijection_primes_above
+private lemma main
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -46,11 +49,17 @@ lemma extending_valuation_bijection_primes_above
   ·
     exact valuation_surjective_of_extends A K L B 𝔭
 
+
+/--
+[extending_valuation_bijection_primes_above](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
+-/
+public abbrev extending_valuation_bijection_primes_above := @_root_.main
+
 /--
 [mem_of_liesOver](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
 -/
 @[path]
-private lemma mem_of_liesOver_eq
+private lemma mem_of_liesOver_eq_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -80,11 +89,17 @@ private lemma mem_of_liesOver_eq
 -- proof
   apply mem_of_liesOver A K L B 𝔭 𝔮 hlo a
 
+
+/--
+[mem_of_liesOver](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
+-/
+public abbrev mem_of_liesOver_eq := @_root_.mem_of_liesOver_eq_path
+
 /--
 [valuation_extends_of_liesOver](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
 -/
 @[path]
-private lemma valuation_extends_of_liesOver_eq
+private lemma valuation_extends_of_liesOver_eq_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -113,11 +128,17 @@ private lemma valuation_extends_of_liesOver_eq
 -- proof
   apply valuation_extends_of_liesOver A K L B 𝔭 𝔮 hlo
 
+
+/--
+[valuation_extends_of_liesOver](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
+-/
+public abbrev valuation_extends_of_liesOver_eq := @_root_.valuation_extends_of_liesOver_eq_path
+
 /--
 [dvr_overring_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
 -/
 @[path]
-private lemma dvr_overring_equiv_eq
+private lemma dvr_overring_equiv_eq_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -153,11 +174,17 @@ private lemma dvr_overring_equiv_eq
 -- proof
   apply dvr_overring_equiv A K L B 𝔮 w hB hIdeal
 
+
+/--
+[dvr_overring_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
+-/
+public abbrev dvr_overring_equiv_eq := @_root_.dvr_overring_equiv_eq_path
+
 /--
 [valuation_surjective_of_extends](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ValuationBijection.lean)
 -/
 @[path]
-private lemma valuation_surjective_of_extends_eq
+private lemma valuation_surjective_of_extends_eq_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -188,3 +215,4 @@ private lemma valuation_surjective_of_extends_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

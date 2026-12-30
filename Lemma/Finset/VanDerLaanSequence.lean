@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.VanDerLaanSequence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.VanDerLaanSequence
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [isVanDerLaanWindow_ordered_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/VanDerLaanSequence.lean)
 -/
 @[path]
-lemma isVanDerLaanWindow_ordered_iff
+private lemma main
   {a b c d : ℕ}
 -- given
   (hab : a ≤ b)
@@ -25,15 +26,18 @@ lemma isVanDerLaanWindow_ordered_iff
   unfold IsVanDerLaanWindow
   rw [hmax, hmin]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[isVanDerLaanWindow_ordered_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/VanDerLaanSequence.lean)
+-/
+public abbrev MetaMathlibExt.isVanDerLaanWindow_ordered_iff := @_root_.main
+
 
 /--
 [isVanDerLaanWindow_const_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/VanDerLaanSequence.lean)
 -/
 @[path]
-lemma isVanDerLaanWindow_const_iff
+private lemma isVanDerLaanWindow_const_iff_path
   {k : ℕ} :
 -- imply
   IsVanDerLaanWindow k k k k ↔ k = 0 := by
@@ -45,15 +49,18 @@ lemma isVanDerLaanWindow_const_iff
   rw [hmax, hmin]
   constructor <;> intro h <;> omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[isVanDerLaanWindow_const_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/VanDerLaanSequence.lean)
+-/
+public abbrev MetaMathlibExt.isVanDerLaanWindow_const_iff := @_root_.isVanDerLaanWindow_const_iff_path
+
 
 /--
 [isVanDerLaan_const_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/VanDerLaanSequence.lean)
 -/
 @[path]
-lemma isVanDerLaan_const_iff
+private lemma isVanDerLaan_const_iff_path
   {k : ℕ} :
 -- imply
   IsVanDerLaan (fun _ => k) ↔ k = 0 := by
@@ -68,8 +75,6 @@ lemma isVanDerLaan_const_iff
     unfold IsVanDerLaanWindow
     decide
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Matrix Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [complementary_slackness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/ComplementarySlackness.lean)
 -/
 @[path]
-lemma complementary_slackness
+private lemma main
   {m n : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -63,3 +66,4 @@ lemma complementary_slackness
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.GeometryOfManifolds.code.CompatibleComplexStructures
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.GeometryOfManifolds.code.CompatibleComplexStructures
 open Module FiniteDimensional SymplecticLinearAlgebra
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SymplecticLinearAlgebra
 
 /--
 [IsComplexStructure.apply_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CompatibleComplexStructures.lean)
 -/
 @[path]
-lemma IsComplexStructure.apply_apply
+private lemma main
   [AddCommGroup V]
   [Module ℝ V]
   {J : V →ₗ[ℝ] V}
@@ -24,15 +25,19 @@ lemma IsComplexStructure.apply_apply
   simp [LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.id_apply] at this
   exact this
 
-end SymplecticLinearAlgebra
 
-namespace SymplecticLinearAlgebra
+/--
+[IsComplexStructure.apply_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CompatibleComplexStructures.lean)
+-/
+public abbrev SymplecticLinearAlgebra.IsComplexStructure.apply_apply := @_root_.main
+
+
 
 /--
 [compatible_forms_convex_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CompatibleComplexStructures.lean)
 -/
 @[path]
-lemma compatible_forms_convex_linear
+private lemma compatible_forms_convex_linear_path
   [AddCommGroup V]
   [Module ℝ V]
   {Ω₀ Ω₁ : LinearMap.BilinForm ℝ V}
@@ -65,13 +70,18 @@ lemma compatible_forms_convex_linear
       have term2 : 0 < t * Ω₁ u (J u) := mul_pos ht_pos h1_pos
       linarith
 
-end SymplecticLinearAlgebra
+
+/--
+[compatible_forms_convex_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CompatibleComplexStructures.lean)
+-/
+public abbrev SymplecticLinearAlgebra.compatible_forms_convex_linear := @_root_.compatible_forms_convex_linear_path
+
 
 /--
 [exists_compatible_complex_structure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CompatibleComplexStructures.lean)
 -/
 @[path]
-private lemma exists_compatible_complex_structure_eq
+private lemma exists_compatible_complex_structure_eq_path
   [AddCommGroup V]
   [Module ℝ V]
   [FiniteDimensional ℝ V]
@@ -85,3 +95,4 @@ private lemma exists_compatible_complex_structure_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

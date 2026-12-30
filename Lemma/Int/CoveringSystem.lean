@@ -1,34 +1,39 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.CoveringSystem
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.CoveringSystem
 open Pointwise
 open CoveringSystem
 open Int
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CoveringSystem
 
 /--
 [iUnion_cosets](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CoveringSystem.lean)
 -/
 @[path]
-lemma iUnion_cosets
+private lemma main
   [CommSemiring R]
   {c : CoveringSystem R} :
 -- imply
   ⋃ i, c.coset i = Set.univ :=
 -- proof
   c.unionCovers
-end CoveringSystem
 
 
-namespace Int
+/--
+[iUnion_cosets](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CoveringSystem.lean)
+-/
+public abbrev CoveringSystem.iUnion_cosets := @_root_.main
+
+
 
 /--
 [indexedCoveringClasses_isCoveringSystem_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CoveringSystem.lean)
 -/
 @[path]
-lemma indexedCoveringClasses_isCoveringSystem_iff
+private lemma indexedCoveringClasses_isCoveringSystem_iff_path
   {k : ℕ}
   {moduli : Fin k → ℕ}
   {residues : Fin k → ℤ} :
@@ -48,8 +53,6 @@ lemma indexedCoveringClasses_isCoveringSystem_iff
     exact ⟨(residues i, moduli i),
       Finset.mem_image_of_mem _ (Finset.mem_univ i), hi⟩
 
-end Int
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

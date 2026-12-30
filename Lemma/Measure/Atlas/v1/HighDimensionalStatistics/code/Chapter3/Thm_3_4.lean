@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Thm_3_4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Thm_3_4
 open Matrix MeasureTheory Rigollet Rigollet.Chapter3
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Rigollet.Chapter3
 
 /--
 [bic_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma bic_expansion
+private lemma main
   {n : ℕ}
   {f ε a b : Fin n → ℝ}
   {P_hat P_θ : ℝ}
@@ -26,15 +27,19 @@ lemma bic_expansion
   linarith [show dotProduct (f - b) ε - dotProduct (f - a) ε =
     dotProduct ε (a - b) from by simp only [dotProduct_sub, dotProduct_comm]; ring]
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[bic_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.bic_expansion := @_root_.main
+
+
 
 /--
 [bic_algebraic_core](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma bic_algebraic_core
+private lemma bic_algebraic_core_path
   {A B cross P P_hat R α : ℝ}
 -- given
   (hP_hat : 0 ≤ P_hat)
@@ -45,15 +50,19 @@ lemma bic_algebraic_core
 -- proof
   linarith
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[bic_algebraic_core](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.bic_algebraic_core := @_root_.bic_algebraic_core_path
+
+
 
 /--
 [dot_eq_n_mul_MSE](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma dot_eq_n_mul_MSE
+private lemma dot_eq_n_mul_MSE_path
   {n : ℕ}
   {g f : Fin n → ℝ}
 -- given
@@ -66,15 +75,19 @@ lemma dot_eq_n_mul_MSE
     apply Finset.sum_congr rfl; intro i _; ring
   rw [this]; field_simp
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[dot_eq_n_mul_MSE](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.dot_eq_n_mul_MSE := @_root_.dot_eq_n_mul_MSE_path
+
+
 
 /--
 [cross_term_young_triangle_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma cross_term_young_triangle_bound
+private lemma cross_term_young_triangle_bound_path
   {n : ℕ}
   {ε a b f : Fin n → ℝ}
   {α : ℝ}
@@ -134,15 +147,19 @@ lemma cross_term_young_triangle_bound
     rw [hassoc] at hyoung
     linarith
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[cross_term_young_triangle_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.cross_term_young_triangle_bound := @_root_.cross_term_young_triangle_bound_path
+
+
 
 /--
 [peeling_prob_bound_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma peeling_prob_bound_ratio
+private lemma peeling_prob_bound_ratio_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -257,15 +274,19 @@ lemma peeling_prob_bound_ratio
     simp only [sub_self, ENNReal.ofReal_zero]
     exact zero_le
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[peeling_prob_bound_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.peeling_prob_bound_ratio := @_root_.peeling_prob_bound_ratio_path
+
+
 
 /--
 [peeling_unit_vector_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma peeling_unit_vector_concentration
+private lemma peeling_unit_vector_concentration_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -289,7 +310,7 @@ lemma peeling_unit_vector_concentration
   ∃ C₂ : ℝ, 0 < C₂ ∧ μ {ω | ∀ θ : Fin M → ℝ, (2 / α) * dotProduct (ε ω) (Φ *ᵥ (θhat ω) - Φ *ᵥ θ) ^ 2 / dotProduct (Φ *ᵥ (θhat ω) - Φ *ᵥ θ) (Φ *ᵥ (θhat ω) - Φ *ᵥ θ) ≤ C₂ * σ ^ 2 * ↑(support_size_34 θ) * Real.log (Real.exp 1 * ↑M) + C₂ * σ ^ 2 * Real.log (1 / δ)} ≥ ENNReal.ofReal (1 - δ) := by
 -- proof
   obtain ⟨C, hC_pos, hpeeling⟩ :=
-    peeling_prob_bound_ratio (Φ := Φ) (ε := ε) (θhat := θhat) (σ := σ) (δ := δ) hn hM hσ hδ_pos hδ_le hsubG
+    peeling_prob_bound_ratio_path (Φ := Φ) (ε := ε) (θhat := θhat) (σ := σ) (δ := δ) hn hM hσ hδ_pos hδ_le hsubG
   refine ⟨2 / α * C, by positivity, ?_⟩
   apply le_trans hpeeling
   apply measure_mono
@@ -314,15 +335,19 @@ lemma peeling_unit_vector_concentration
     _ = 2 / α * C * σ ^ 2 * ↑(support_size_34 θ) * Real.log (Real.exp 1 * ↑M) +
       2 / α * C * σ ^ 2 * Real.log (1 / δ) := by ring
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[peeling_unit_vector_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.peeling_unit_vector_concentration := @_root_.peeling_unit_vector_concentration_path
+
+
 
 /--
 [noise_peeling_concentration_ch3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma noise_peeling_concentration_ch3
+private lemma noise_peeling_concentration_ch3_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -347,11 +372,11 @@ lemma noise_peeling_concentration_ch3
   ∃ C₁ : ℝ, 0 < C₁ ∧ μ {ω | ∀ θ : Fin M → ℝ, 2 * dotProduct (ε ω) (Φ *ᵥ (θhat ω) - Φ *ᵥ θ) ≤ α * dotProduct (f - Φ *ᵥ (θhat ω)) (f - Φ *ᵥ (θhat ω)) + α * dotProduct (f - Φ *ᵥ θ) (f - Φ *ᵥ θ) + C₁ * σ ^ 2 * ↑(support_size_34 θ) * Real.log (Real.exp 1 * ↑M) + C₁ * σ ^ 2 * Real.log (1 / δ)} ≥ ENNReal.ofReal (1 - δ) := by
 -- proof
   obtain ⟨C₂, hC₂_pos, hpeeling⟩ :=
-    peeling_unit_vector_concentration (Φ := Φ) (ε := ε) (θhat := θhat) (σ := σ) (α := α) (δ := δ) hn hM hσ hα_pos hα_lt hδ_pos hδ_le hsubG
+    peeling_unit_vector_concentration_path (Φ := Φ) (ε := ε) (θhat := θhat) (σ := σ) (α := α) (δ := δ) hn hM hσ hα_pos hα_lt hδ_pos hδ_le hsubG
   refine ⟨C₂, hC₂_pos, le_trans hpeeling (measure_mono fun ω hω => ?_)⟩
   simp only [Set.mem_setOf_eq] at hω ⊢
   intro θ
-  have hyoung_tri := cross_term_young_triangle_bound (ε := ε ω) (a := Φ *ᵥ (θhat ω)) (b := Φ *ᵥ θ) (f := f) (α := α) hα_pos
+  have hyoung_tri := cross_term_young_triangle_bound_path (ε := ε ω) (a := Φ *ᵥ (θhat ω)) (b := Φ *ᵥ θ) (f := f) (α := α) hα_pos
   have hpeel_θ := hω θ
   have h_sym1 : dotProduct (Φ *ᵥ (θhat ω) - f) (Φ *ᵥ (θhat ω) - f) =
     dotProduct (f - Φ *ᵥ (θhat ω)) (f - Φ *ᵥ (θhat ω)) := by
@@ -362,15 +387,19 @@ lemma noise_peeling_concentration_ch3
   rw [h_sym1, h_sym2] at hyoung_tri
   linarith
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[noise_peeling_concentration_ch3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.noise_peeling_concentration_ch3 := @_root_.noise_peeling_concentration_ch3_path
+
+
 
 /--
 [subG_peeling_dot_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma subG_peeling_dot_bound
+private lemma subG_peeling_dot_bound_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -396,7 +425,7 @@ lemma subG_peeling_dot_bound
   ∃ C₀ : ℝ, 0 < C₀ ∧ μ {ω | ∀ θ : Fin M → ℝ, (1 - α) * dotProduct (f - Φ *ᵥ (θhat ω)) (f - Φ *ᵥ (θhat ω)) ≤ (1 + α) * dotProduct (f - Φ *ᵥ θ) (f - Φ *ᵥ θ) + C₀ * σ ^ 2 * ↑(support_size_34 θ) * Real.log (Real.exp 1 * ↑M) + C₀ * σ ^ 2 * Real.log (1 / δ)} ≥ ENNReal.ofReal (1 - δ) := by
 -- proof
   obtain ⟨C₁, hC₁_pos, hpeeling⟩ :=
-    noise_peeling_concentration_ch3 (Φ := Φ) (f := f) (ε := ε) (θhat := θhat) (σ := σ) (α := α) (δ := δ) hn hM hσ hα_pos hα_lt hδ_pos hδ_le hsubG
+    noise_peeling_concentration_ch3_path (Φ := Φ) (f := f) (ε := ε) (θhat := θhat) (σ := σ) (α := α) (δ := δ) hn hM hσ hα_pos hα_lt hδ_pos hδ_le hsubG
   set logEM := Real.log (Real.exp 1 * ↑M) with hlogEM_def
   set log6EM := Real.log (6 * Real.exp 1 * ↑M) with hlog6EM_def
   have hM_pos : (0 : ℝ) < ↑M := Nat.cast_pos.mpr hM
@@ -422,7 +451,7 @@ lemma subG_peeling_dot_bound
     intro θ
     set nτ2 := (16 * σ ^ 2 / α) * log6EM with hnτ2_def
     have hbic_ω := hBIC ω θ
-    have hexpanded := bic_expansion (f := f) (ε := ε ω) (a := Φ *ᵥ (θhat ω)) (b := Φ *ᵥ θ)
+    have hexpanded := main (f := f) (ε := ε ω) (a := Φ *ᵥ (θhat ω)) (b := Φ *ᵥ θ)
       (P_hat := nτ2 * ↑(support_size_34 (θhat ω)))
       (P_θ := nτ2 * ↑(support_size_34 θ))
       (by convert hbic_ω using 1)
@@ -442,7 +471,7 @@ lemma subG_peeling_dot_bound
       · exact Nat.cast_nonneg _
     have hnoise_ω' : cross ≤ α * A + α * B +
       (C₁ * σ ^ 2 * s * logEM + C₁ * σ ^ 2 * Ld) := by linarith
-    have h_core := bic_algebraic_core (A := A) (B := B) (cross := cross)
+    have h_core := bic_algebraic_core_path (A := A) (B := B) (cross := cross)
       (P := nτ2 * s) (P_hat := nτ2 * ↑(support_size_34 (θhat ω)))
       (R := C₁ * σ ^ 2 * s * logEM + C₁ * σ ^ 2 * Ld) (α := α)
       hP_hat_nn
@@ -466,15 +495,19 @@ lemma subG_peeling_dot_bound
         have h_extra : 0 ≤ 16 * log6EM / (α * logEM) * σ ^ 2 * Ld := by positivity
         linarith
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[subG_peeling_dot_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.subG_peeling_dot_bound := @_root_.subG_peeling_dot_bound_path
+
+
 
 /--
 [subG_bic_oracle_event](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma subG_bic_oracle_event
+private lemma subG_bic_oracle_event_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -500,15 +533,15 @@ lemma subG_bic_oracle_event
   ∃ C_const : ℝ, 0 < C_const ∧ μ {ω | ∀ θ : Fin M → ℝ, MSE_34 (Φ *ᵥ (θhat ω)) f ≤ (1 + α) / (1 - α) * MSE_34 (Φ *ᵥ θ) f + C_const * σ ^ 2 / (α * (1 - α) * ↑n) * ↑(support_size_34 θ) * Real.log (Real.exp 1 * ↑M) + C_const * σ ^ 2 / (α * (1 - α) * ↑n) * Real.log (1 / δ)} ≥ ENNReal.ofReal (1 - δ) := by
 -- proof
   obtain ⟨C₀, hC₀_pos, hpeeling⟩ :=
-    subG_peeling_dot_bound (Φ := Φ) (f := f) (ε := ε) (θhat := θhat) (σ := σ) (α := α) (δ := δ) hn hM hσ hα_pos hα_lt hδ_pos hδ_le hsubG hBIC
+    subG_peeling_dot_bound_path (Φ := Φ) (f := f) (ε := ε) (θhat := θhat) (σ := σ) (α := α) (δ := δ) hn hM hσ hα_pos hα_lt hδ_pos hδ_le hsubG hBIC
   refine ⟨C₀, hC₀_pos, le_trans hpeeling (measure_mono fun ω hω => ?_)⟩
   simp only [Set.mem_setOf_eq] at hω ⊢
   intro θ
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
   have h1_sub_α_pos : (0 : ℝ) < 1 - α := by linarith
   have hdot := hω θ
-  rw [dot_eq_n_mul_MSE (g := Φ *ᵥ (θhat ω)) (f := f) hn,
-    dot_eq_n_mul_MSE (g := Φ *ᵥ θ) (f := f) hn] at hdot
+  rw [dot_eq_n_mul_MSE_path (g := Φ *ᵥ (θhat ω)) (f := f) hn,
+    dot_eq_n_mul_MSE_path (g := Φ *ᵥ θ) (f := f) hn] at hdot
   set M1 := MSE_34 (Φ *ᵥ (θhat ω)) f with hM1_def
   set M2 := MSE_34 (Φ *ᵥ θ) f with hM2_def
   set s := (↑(support_size_34 θ) : ℝ) with hs_def
@@ -538,15 +571,19 @@ lemma subG_bic_oracle_event
   have h_Ld_nonneg : 0 ≤ (1 - α) * (C₀ * σ ^ 2 * Ld) := by positivity
   nlinarith
 
-end Rigollet.Chapter3
 
-namespace Rigollet.Chapter3
+/--
+[subG_bic_oracle_event](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
+-/
+public abbrev Rigollet.Chapter3.subG_bic_oracle_event := @_root_.subG_bic_oracle_event_path
+
+
 
 /--
 [thm_3_4_bic_oracle_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_4.lean)
 -/
 @[path]
-lemma thm_3_4_bic_oracle_inequality
+private lemma thm_3_4_bic_oracle_inequality_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -571,7 +608,7 @@ lemma thm_3_4_bic_oracle_inequality
 -- imply
   ∃ C_const : ℝ, 0 < C_const ∧ μ {ω | MSE_34 (Φ *ᵥ (θhat ω)) f ≤ (⨅ θ : Fin M → ℝ, (1 + α) / (1 - α) * MSE_34 (Φ *ᵥ θ) f + C_const * σ ^ 2 / (α * (1 - α) * ↑n) * ↑(support_size_34 θ) * Real.log (Real.exp 1 * ↑M)) + C_const * σ ^ 2 / (α * (1 - α) * ↑n) * Real.log (1 / δ)} ≥ ENNReal.ofReal (1 - δ) := by
 -- proof
-  obtain ⟨C_const, hC, hconc⟩ := subG_bic_oracle_event (Φ := Φ) (f := f) (ε := ε) (θhat := θhat) (σ := σ) (α := α) (δ := δ) hn hM hσ hα_pos hα_lt
+  obtain ⟨C_const, hC, hconc⟩ := subG_bic_oracle_event_path (Φ := Φ) (f := f) (ε := ε) (θhat := θhat) (σ := σ) (α := α) (δ := δ) hn hM hσ hα_pos hα_lt
     hδ_pos hδ_le hsubG hBIC
   refine ⟨C_const, hC, ?_⟩
   apply le_trans hconc
@@ -588,7 +625,6 @@ lemma thm_3_4_bic_oracle_inequality
     fun θ => by linarith [hω θ]
   linarith [le_ciInf hsub]
 
-end Rigollet.Chapter3
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

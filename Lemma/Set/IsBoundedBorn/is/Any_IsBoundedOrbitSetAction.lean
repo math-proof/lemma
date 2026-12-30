@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.Building.PropositionRetractionProperties
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.Building.PropositionRetractionProperties
 open Set PropositionRetractionProperties
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PropositionRetractionProperties
 
 /--
 [boundedSubsets_iff_exists_orbit_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
 -/
 @[path]
-lemma boundedSubsets_iff_exists_orbit_bounded
+private lemma main
   [Group Gt]
   {M : CoxeterMatrix B_idx}
   {ctx : BuildingGroupContext Gt B_idx M}
@@ -28,15 +29,18 @@ lemma boundedSubsets_iff_exists_orbit_bounded
     exact (BoundedSubsetsEquivalence ctx E).2.2
       (fun Y hY => (BoundedSubsetsEquivalence ctx E).2.1 ⟨x, hx⟩ Y hY)
 
-end PropositionRetractionProperties
 
-namespace PropositionRetractionProperties
+/--
+[boundedSubsets_iff_exists_orbit_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
+-/
+public abbrev PropositionRetractionProperties.boundedSubsets_iff_exists_orbit_bounded := @_root_.main
+
 
 /--
 [boundedSubsets_iff_forall_action_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
 -/
 @[path]
-lemma boundedSubsets_iff_forall_action_bounded
+private lemma boundedSubsets_iff_forall_action_bounded_path
   [Group Gt]
   {M : CoxeterMatrix B_idx}
   {ctx : BuildingGroupContext Gt B_idx M}
@@ -53,15 +57,18 @@ lemma boundedSubsets_iff_forall_action_bounded
   ·
     exact (BoundedSubsetsEquivalence ctx E).2.2
 
-end PropositionRetractionProperties
 
-namespace PropositionRetractionProperties
+/--
+[boundedSubsets_iff_forall_action_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
+-/
+public abbrev PropositionRetractionProperties.boundedSubsets_iff_forall_action_bounded := @_root_.boundedSubsets_iff_forall_action_bounded_path
+
 
 /--
 [exists_orbit_bounded_iff_forall_action_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
 -/
 @[path]
-lemma exists_orbit_bounded_iff_forall_action_bounded
+private lemma exists_orbit_bounded_iff_forall_action_bounded_path
   [Group Gt]
   {M : CoxeterMatrix B_idx}
   {ctx : BuildingGroupContext Gt B_idx M}
@@ -77,15 +84,18 @@ lemma exists_orbit_bounded_iff_forall_action_bounded
     obtain ⟨x₀⟩ := ctx.nonempty
     exact ⟨x₀, by rw [← actionOnSet_singleton]; exact h_all {x₀} Bornology.isBounded_singleton⟩
 
-end PropositionRetractionProperties
 
-namespace PropositionRetractionProperties
+/--
+[exists_orbit_bounded_iff_forall_action_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
+-/
+public abbrev PropositionRetractionProperties.exists_orbit_bounded_iff_forall_action_bounded := @_root_.exists_orbit_bounded_iff_forall_action_bounded_path
+
 
 /--
 [stabilizer_born_bounded_iff_orbit_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
 -/
 @[path]
-lemma stabilizer_born_bounded_iff_orbit_bounded
+private lemma stabilizer_born_bounded_iff_orbit_bounded_path
   [Group Gt]
   {M : CoxeterMatrix B_idx}
   {ctx : BuildingGroupContext Gt B_idx M}
@@ -99,15 +109,18 @@ lemma stabilizer_born_bounded_iff_orbit_bounded
   · intro h
     exact orbit_bounded_born_bounded ctx _ ⟨x, h⟩
 
-end PropositionRetractionProperties
 
-namespace PropositionRetractionProperties
+/--
+[stabilizer_born_bounded_iff_orbit_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
+-/
+public abbrev PropositionRetractionProperties.stabilizer_born_bounded_iff_orbit_bounded := @_root_.stabilizer_born_bounded_iff_orbit_bounded_path
+
 
 /--
 [boundedSubsets_G_iff_orbit_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/PropositionRetractionProperties.lean)
 -/
 @[path]
-lemma boundedSubsets_G_iff_orbit_bounded
+private lemma boundedSubsets_G_iff_orbit_bounded_path
   [Group Gt]
   {M : CoxeterMatrix B_idx}
   {ctx : BuildingGroupContext Gt B_idx M}
@@ -117,9 +130,8 @@ lemma boundedSubsets_G_iff_orbit_bounded
 -- imply
   ctx.born.isBounded E ↔ ∃ x : ctx.X, Bornology.IsBounded (orbitSet ctx.action E x) :=
 -- proof
-  boundedSubsets_iff_exists_orbit_bounded ctx E
-
-end PropositionRetractionProperties
+  main ctx E
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

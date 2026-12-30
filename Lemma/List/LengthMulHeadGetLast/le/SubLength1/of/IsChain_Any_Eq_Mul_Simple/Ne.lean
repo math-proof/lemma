@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.Building.SphericalFiniteDiameter
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.Buildings.code.Building.SphericalFiniteDiameter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [chain_word_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma chain_word_bound
+private lemma main
   [DecidableEq V]
   [Group W]
   {M : CoxeterMatrix B}
@@ -43,11 +46,17 @@ lemma chain_word_bound
       _ ≤ 1 + ((b :: l').length - 1) := by linarith
       _ = (a :: b :: l').length - 1 := by simp; omega
 
+
+/--
+[chain_word_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev chain_word_bound := @_root_.main
+
 /--
 [ischain_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma ischain_map
+private lemma ischain_map_path
   [DecidableEq V]
   {R : α → α → Prop}
   {S : β → β → Prop}
@@ -64,11 +73,17 @@ lemma ischain_map
   | singleton a => exact .singleton _
   | cons_cons hab htl ih => exact .cons_cons (hRS _ _ hab) ih
 
+
+/--
+[ischain_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev ischain_map := @_root_.ischain_map_path
+
 /--
 [word_length_le_galleryDist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma word_length_le_galleryDist
+private lemma word_length_le_galleryDist_path
   [DecidableEq V]
   [DecidableEq V]
   {A : SimplicialComplex V}
@@ -109,9 +124,9 @@ lemma word_length_le_galleryDist
       have h_chain_φ : List.IsChain
         (fun w w' => ∃ i : B_idx, w' = w * cs.simple i)
         (g.chambers.map φ) :=
-        ischain_map h_adj_impl g.adjacent_consecutive
+        ischain_map_path h_adj_impl g.adjacent_consecutive
       have hne_map : g.chambers.map φ ≠ [] := by simp [hne]
-      have h_bound := chain_word_bound cs (g.chambers.map φ) hne_map h_chain_φ
+      have h_bound := main cs (g.chambers.map φ) hne_map h_chain_φ
       rw [List.head_map, List.getLast_map] at h_bound
       have h_head : g.chambers.head hne = C := by
         have := hconn.1; rw [List.head?_eq_some_head hne] at this
@@ -125,11 +140,17 @@ lemma word_length_le_galleryDist
         ≤ (g.chambers.map φ).length - 1 := h_bound
         _ = g.chambers.length - 1 := by simp
 
+
+/--
+[word_length_le_galleryDist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev word_length_le_galleryDist := @_root_.word_length_le_galleryDist_path
+
 /--
 [coxeter_complex_finite_diameter_implies_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma coxeter_complex_finite_diameter_implies_finite
+private lemma coxeter_complex_finite_diameter_implies_finite_path
   [DecidableEq V]
   [DecidableEq V]
   {A : SimplicialComplex V}
@@ -149,7 +170,7 @@ lemma coxeter_complex_finite_diameter_implies_finite
   Set.Finite A.faces := by
 -- proof
   haveI : DecidableEq B_idx := Classical.decEq B_idx
-  have h_wl_le_gd := word_length_le_galleryDist A B_idx M cc hcc φ hφ_adj
+  have h_wl_le_gd := word_length_le_galleryDist_path A B_idx M cc hcc φ hφ_adj
   have h_wl_bd : ∀ w : M.Group, M.toCoxeterSystem.length w ≤ d := by
     intro w
     obtain ⟨C₀, hC₀_max, hC₀_eq⟩ := hφ_surj 1
@@ -189,11 +210,17 @@ lemma coxeter_complex_finite_diameter_implies_finite
   intro σ ⟨hsub, _⟩
   exact Finset.mem_coe.mpr (Finset.mem_powerset.mpr hsub)
 
+
+/--
+[coxeter_complex_finite_diameter_implies_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev coxeter_complex_finite_diameter_implies_finite := @_root_.coxeter_complex_finite_diameter_implies_finite_path
+
 /--
 [adjacent_in_subcomplex'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma adjacent_in_subcomplex'
+private lemma adjacent_in_subcomplex'_path
   [DecidableEq V]
   [DecidableEq V]
   {A K : SimplicialComplex V}
@@ -211,11 +238,17 @@ lemma adjacent_in_subcomplex'
   have hF_A : F ∈ A.faces := A.down_closed hC.1 hFC.1.2.2 hF_ne
   exact ⟨hC, hD, hne, F, ⟨⟨hF_A, hC.1, hFC.1.2.2⟩, hFC.2⟩, ⟨⟨hF_A, hD.1, hFD.1.2.2⟩, hFD.2⟩⟩
 
+
+/--
+[adjacent_in_subcomplex'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev adjacent_in_subcomplex' := @_root_.adjacent_in_subcomplex'_path
+
 /--
 [chain_transfer_to_subcomplex'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma chain_transfer_to_subcomplex'
+private lemma chain_transfer_to_subcomplex'_path
   [DecidableEq V]
   [DecidableEq V]
   {A K : SimplicialComplex V}
@@ -232,16 +265,22 @@ lemma chain_transfer_to_subcomplex'
   | singleton a => exact List.IsChain.singleton a
   | cons_cons hab htail ih =>
     apply List.IsChain.cons_cons
-    · exact adjacent_in_subcomplex' hsub hab
+    · exact adjacent_in_subcomplex'_path hsub hab
       (hmax _ List.mem_cons_self)
       (hmax _ (List.mem_cons.mpr (Or.inr List.mem_cons_self)))
     · exact ih (fun E hE => hmax E (List.mem_cons.mpr (Or.inr hE)))
+
+
+/--
+[chain_transfer_to_subcomplex'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev chain_transfer_to_subcomplex' := @_root_.chain_transfer_to_subcomplex'_path
 
 /--
 [adjacent_lift_to_supercomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma adjacent_lift_to_supercomplex
+private lemma adjacent_lift_to_supercomplex_path
   [DecidableEq V]
   [DecidableEq V]
   {A K : SimplicialComplex V}
@@ -259,11 +298,17 @@ lemma adjacent_lift_to_supercomplex
     ⟨⟨hsub hFC.1.1, hC_K.1, hFC.1.2.2⟩, hFC.2⟩,
     ⟨⟨hsub hFD.1.1, hD_K.1, hFD.1.2.2⟩, hFD.2⟩⟩
 
+
+/--
+[adjacent_lift_to_supercomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev adjacent_lift_to_supercomplex := @_root_.adjacent_lift_to_supercomplex_path
+
 /--
 [chain_lift_to_supercomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma chain_lift_to_supercomplex
+private lemma chain_lift_to_supercomplex_path
   [DecidableEq V]
   [DecidableEq V]
   {A K : SimplicialComplex V}
@@ -280,16 +325,22 @@ lemma chain_lift_to_supercomplex
   | singleton a => exact List.IsChain.singleton a
   | cons_cons hab htail ih =>
     apply List.IsChain.cons_cons
-    · exact adjacent_lift_to_supercomplex hsub hab
+    · exact adjacent_lift_to_supercomplex_path hsub hab
       (hmax_K _ List.mem_cons_self)
       (hmax_K _ (List.mem_cons.mpr (Or.inr List.mem_cons_self)))
     · exact ih (fun E hE => hmax_K E (List.mem_cons.mpr (Or.inr hE)))
+
+
+/--
+[chain_lift_to_supercomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev chain_lift_to_supercomplex := @_root_.chain_lift_to_supercomplex_path
 
 /--
 [ApartmentSystem.apt_dist_eq_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma ApartmentSystem.apt_dist_eq_gen
+private lemma apt_dist_eq_gen_path
   [DecidableEq V]
   [DecidableEq V]
   {K : ChamberComplex V}
@@ -322,7 +373,7 @@ lemma ApartmentSystem.apt_dist_eq_gen
         𝒜.building_maximal_in_apt_is_apt_maximal A hA E (hg₀_in_A E hE) (g₀.all_maximal E hE)
       have hsub := 𝒜.sub A hA
       have hg₀_A_chain : List.IsChain A.Adjacent g₀.chambers :=
-        chain_transfer_to_subcomplex' hsub g₀.chambers g₀.adjacent_consecutive hg₀_A_max
+        chain_transfer_to_subcomplex'_path hsub g₀.chambers g₀.adjacent_consecutive hg₀_A_max
       let gA : Gallery A :=
         ⟨g₀.chambers, g₀.length_pos, hg₀_A_max, hg₀_A_chain⟩
       calc galleryDist A C D
@@ -356,7 +407,7 @@ lemma ApartmentSystem.apt_dist_eq_gen
       have hgA_K_max : ∀ E ∈ gA.chambers, K.toSimplicialComplex.IsMaximal E :=
         fun E hE => 𝒜.maximal_in_apt_is_maximal A hA E (gA.all_maximal E hE)
       have hgA_K_chain : List.IsChain K.toSimplicialComplex.Adjacent gA.chambers :=
-        chain_lift_to_supercomplex hsub gA.chambers gA.adjacent_consecutive hgA_K_max
+        chain_lift_to_supercomplex_path hsub gA.chambers gA.adjacent_consecutive hgA_K_max
       let gK : Gallery K.toSimplicialComplex :=
         ⟨gA.chambers, gA.length_pos, hgA_K_max, hgA_K_chain⟩
       have hgK_len_eq : gK.length = gA.length := rfl
@@ -367,11 +418,17 @@ lemma ApartmentSystem.apt_dist_eq_gen
         _ = gA.length := hgK_len_eq
         _ = galleryDist A C D := by rw [hgd_A, hgA_len]
 
+
+/--
+[ApartmentSystem.apt_dist_eq_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev ApartmentSystem.apt_dist_eq_gen := @_root_.apt_dist_eq_gen_path
+
 /--
 [ApartmentSystem.fold_decreases_dist_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma ApartmentSystem.fold_decreases_dist_gen
+private lemma fold_decreases_dist_gen_path
   [DecidableEq V]
   [DecidableEq V]
   {K : ChamberComplex V}
@@ -383,11 +440,17 @@ lemma ApartmentSystem.fold_decreases_dist_gen
   rw [Finset.Adjacent.galleryDist_comm, Finset.Adjacent.galleryDist_comm cc.toSimplicialComplex C D]
   exact ChamberComplex.folding_shortens_dist cc f C D hCmax hDmax hfC hfD
 
+
+/--
+[ApartmentSystem.fold_decreases_dist_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev ApartmentSystem.fold_decreases_dist_gen := @_root_.fold_decreases_dist_gen_path
+
 /--
 [ApartmentSystem.fold_preserves_maximal_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma ApartmentSystem.fold_preserves_maximal_gen
+private lemma fold_preserves_maximal_gen_path
   [DecidableEq V]
   [DecidableEq V]
   {K : ChamberComplex V}
@@ -398,11 +461,17 @@ lemma ApartmentSystem.fold_preserves_maximal_gen
   intro A _ cc _ f D hD
   exact f.chamberMap D hD
 
+
+/--
+[ApartmentSystem.fold_preserves_maximal_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev ApartmentSystem.fold_preserves_maximal_gen := @_root_.fold_preserves_maximal_gen_path
+
 /--
 [ApartmentSystem.gallery_through_chamber_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma ApartmentSystem.gallery_through_chamber_gen
+private lemma gallery_through_chamber_gen_path
   [DecidableEq V]
   [DecidableEq V]
   {K : ChamberComplex V}
@@ -436,11 +505,17 @@ lemma ApartmentSystem.gallery_through_chamber_gen
     rw [hlen₃, hmin₁, hmin₂, ← hdist]
   exact ⟨g₃, hconn₃, hmin₃, hC'_mem⟩
 
+
+/--
+[ApartmentSystem.gallery_through_chamber_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev ApartmentSystem.gallery_through_chamber_gen := @_root_.gallery_through_chamber_gen_path
+
 /--
 [wall_separates_opposite_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma wall_separates_opposite_gen
+private lemma wall_separates_opposite_gen_path
   [DecidableEq V]
   [DecidableEq V]
   {K : ChamberComplex V}
@@ -536,11 +611,17 @@ lemma wall_separates_opposite_gen
     have hle := hopp'.2.2 D (C.image f''.morph.toFun) hopp'.1 hf''C_bmax
     exact Nat.not_lt.mpr hle hdist_lt
 
+
+/--
+[wall_separates_opposite_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev wall_separates_opposite_gen := @_root_.wall_separates_opposite_gen_path
+
 /--
 [chamber_in_minimal_gallery_of_opposite_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma chamber_in_minimal_gallery_of_opposite_gen
+private lemma chamber_in_minimal_gallery_of_opposite_gen_path
   [DecidableEq V]
   [DecidableEq V]
   {K : ChamberComplex V}
@@ -565,7 +646,7 @@ lemma chamber_in_minimal_gallery_of_opposite_gen
 -- proof
   have h_all_sep : ∀ (f : ChamberComplex.Folding cc),
     ChamberComplex.OppositeSides f C D :=
-    fun f => wall_separates_opposite_gen hyp A hA C D hC hD hCmax hDmax hopp cc hcc f
+    fun f => wall_separates_opposite_gen_path hyp A hA C D hC hD hCmax hDmax hopp cc hcc f
   have h_add := hyp.wall_sep_additive_dist A hA cc hcc C D C'
     (hcc ▸ hCmax) (hcc ▸ hDmax) (hcc ▸ hC'max) h_all_sep
   have hdCD := hyp.apt_dist_eq A hA C D hC hD hCmax hDmax
@@ -578,11 +659,17 @@ lemma chamber_in_minimal_gallery_of_opposite_gen
   have hDbmax := 𝒜.maximal_in_apt_is_maximal A hA D hDmax
   exact hyp.gallery_through_chamber C C' D hCbmax hC'bmax hDbmax h_add
 
+
+/--
+[chamber_in_minimal_gallery_of_opposite_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev chamber_in_minimal_gallery_of_opposite_gen := @_root_.chamber_in_minimal_gallery_of_opposite_gen_path
+
 /--
 [face_bij_maps_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma face_bij_maps_maximal
+private lemma face_bij_maps_maximal_path
   [DecidableEq V]
   [DecidableEq V]
   {B A : SimplicialComplex V}
@@ -614,11 +701,17 @@ lemma face_bij_maps_maximal
     have heq := hs.2 _ ht_inv_face hs_sub
     rw [heq, ← ht_eq]
 
+
+/--
+[face_bij_maps_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev face_bij_maps_maximal := @_root_.face_bij_maps_maximal_path
+
 /--
 [face_bij_maps_adjacent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma face_bij_maps_adjacent
+private lemma face_bij_maps_adjacent_path
   [DecidableEq V]
   [DecidableEq V]
   {B A : SimplicialComplex V}
@@ -632,8 +725,8 @@ lemma face_bij_maps_adjacent
   A.Adjacent (E.image ψ) (F.image ψ) := by
 -- proof
   obtain ⟨hE_max, hF_max, hne, G, hGE, hGF⟩ := hEF
-  refine ⟨face_bij_maps_maximal B A ψ hψ_bij hψ_faces E hE_max,
-    face_bij_maps_maximal B A ψ hψ_bij hψ_faces F hF_max,
+  refine ⟨face_bij_maps_maximal_path B A ψ hψ_bij hψ_faces E hE_max,
+    face_bij_maps_maximal_path B A ψ hψ_bij hψ_faces F hF_max,
     fun h => hne (Finset.image_injective hψ_bij.1 h),
     G.image ψ, ?_, ?_⟩
   · constructor
@@ -647,11 +740,17 @@ lemma face_bij_maps_adjacent
     · rw [← Finset.image_sdiff F G hψ_bij.1, Finset.card_image_of_injective _ hψ_bij.1]
       exact hGF.2
 
+
+/--
+[face_bij_maps_adjacent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev face_bij_maps_adjacent := @_root_.face_bij_maps_adjacent_path
+
 /--
 [isChain_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma isChain_map
+private lemma isChain_map_path
   [DecidableEq V]
   {R : α → α → Prop}
   {S : β → β → Prop}
@@ -668,11 +767,17 @@ lemma isChain_map
   | singleton a => exact .singleton (f a)
   | cons_cons hab hbc ih => exact .cons_cons (h _ _ hab) ih
 
+
+/--
+[isChain_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev isChain_map := @_root_.isChain_map_path
+
 /--
 [face_bij_gallery_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma face_bij_gallery_le
+private lemma face_bij_gallery_le_path
   [DecidableEq V]
   [DecidableEq V]
   {B A : SimplicialComplex V}
@@ -692,9 +797,9 @@ lemma face_bij_gallery_le
     · obtain ⟨g, hconn, hlen⟩ := Nat.sInf_mem hne
       have hmap_max : ∀ E ∈ g.chambers.map (Finset.image ψ), A.IsMaximal E := by
         intro E hE; rw [List.mem_map] at hE; obtain ⟨F, hFmem, rfl⟩ := hE
-        exact face_bij_maps_maximal B A ψ hψ_bij hψ_faces F (g.all_maximal F hFmem)
+        exact face_bij_maps_maximal_path B A ψ hψ_bij hψ_faces F (g.all_maximal F hFmem)
       have hmap_chain : List.IsChain A.Adjacent (g.chambers.map (Finset.image ψ)) :=
-        isChain_map (face_bij_maps_adjacent B A ψ hψ_bij hψ_faces) g.adjacent_consecutive
+        isChain_map_path (face_bij_maps_adjacent_path B A ψ hψ_bij hψ_faces) g.adjacent_consecutive
       have hmap_len : (g.chambers.map (Finset.image ψ)).length > 0 := by
         simp [List.length_map]; exact g.length_pos
       let g' : Gallery A := ⟨g.chambers.map (Finset.image ψ), hmap_len, hmap_max, hmap_chain⟩
@@ -726,7 +831,7 @@ lemma face_bij_gallery_le
         have hmap_max : ∀ E ∈ g_A.chambers.map (Finset.image ψ_inv), B.IsMaximal E := by
           intro E hE; rw [List.mem_map] at hE; obtain ⟨F, hFmem, rfl⟩ := hE
           have hF_A_max := g_A.all_maximal F hFmem
-          exact face_bij_maps_maximal A B ψ_inv hψ_inv_bij
+          exact face_bij_maps_maximal_path A B ψ_inv hψ_inv_bij
             (fun s => by
               constructor
               · intro hs
@@ -738,7 +843,7 @@ lemma face_bij_gallery_le
                 convert h1 using 1; rw [Finset.image_image, hψ_inv_right, Finset.image_id])
             F hF_A_max
         have hmap_chain : List.IsChain B.Adjacent (g_A.chambers.map (Finset.image ψ_inv)) :=
-          isChain_map (face_bij_maps_adjacent A B ψ_inv hψ_inv_bij
+          isChain_map_path (face_bij_maps_adjacent_path A B ψ_inv hψ_inv_bij
             (fun s => by
               constructor
               · intro hs
@@ -769,11 +874,17 @@ lemma face_bij_gallery_le
         rw [hne] at this; exact this
       rw [hne, hne_A]
 
+
+/--
+[face_bij_gallery_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev face_bij_gallery_le := @_root_.face_bij_gallery_le_path
+
 /--
 [spherical_apt_has_opposite_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma spherical_apt_has_opposite_pair
+private lemma spherical_apt_has_opposite_pair_path
   [DecidableEq V]
   [DecidableEq V]
   {K : ChamberComplex V}
@@ -837,9 +948,9 @@ lemma spherical_apt_has_opposite_pair
       have h2 := (hψ₂_faces (s.image ψ₁)).mpr hs
       exact (hψ₁_faces s).mpr h2
   have hψC'_max : A.IsMaximal (C'.image ψ) :=
-    face_bij_maps_maximal B A ψ hψ_bij hψ_faces C' hC'_Bmax
+    face_bij_maps_maximal_path B A ψ hψ_bij hψ_faces C' hC'_Bmax
   have hψD'_max : A.IsMaximal (D'.image ψ) :=
-    face_bij_maps_maximal B A ψ hψ_bij hψ_faces D' hD'_Bmax
+    face_bij_maps_maximal_path B A ψ hψ_bij hψ_faces D' hD'_Bmax
   let ψ_inv := Function.surjInv hψ_bij.2
   have hψ_inv_right : ψ ∘ ψ_inv = id := Function.comp_surjInv hψ_bij.2
   have hψ_inv_left : ψ_inv ∘ ψ = id := by
@@ -865,10 +976,10 @@ lemma spherical_apt_has_opposite_pair
       convert h1 using 1
       rw [Finset.image_image, hψ_inv_right, Finset.image_id]
   have hgd_le : galleryDist A (C'.image ψ) (D'.image ψ) ≤ galleryDist B C' D' :=
-    face_bij_gallery_le B A ψ hψ_bij hψ_faces C' D'
+    face_bij_gallery_le_path B A ψ hψ_bij hψ_faces C' D'
   have hgd_ge_raw : galleryDist B ((C'.image ψ).image ψ_inv) ((D'.image ψ).image ψ_inv) ≤
     galleryDist A (C'.image ψ) (D'.image ψ) :=
-    face_bij_gallery_le A B ψ_inv hψ_inv_bij hψ_inv_faces (C'.image ψ) (D'.image ψ)
+    face_bij_gallery_le_path A B ψ_inv hψ_inv_bij hψ_inv_faces (C'.image ψ) (D'.image ψ)
   have hC'_eq : (C'.image ψ).image ψ_inv = C' := by
     rw [Finset.image_image, hψ_inv_left, Finset.image_id]
   have hD'_eq : (D'.image ψ).image ψ_inv = D' := by
@@ -890,11 +1001,17 @@ lemma spherical_apt_has_opposite_pair
     hmax _ hψ_in_ch
   omega
 
+
+/--
+[spherical_apt_has_opposite_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev spherical_apt_has_opposite_pair := @_root_.spherical_apt_has_opposite_pair_path
+
 /--
 [apartments_eq_of_same_chambers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma apartments_eq_of_same_chambers
+private lemma apartments_eq_of_same_chambers_path
   [DecidableEq V]
   [DecidableEq V]
   {K : ChamberComplex V}
@@ -932,11 +1049,17 @@ lemma apartments_eq_of_same_chambers
   simp only [SimplicialComplex.mk.injEq]
   exact h_faces_eq
 
+
+/--
+[apartments_eq_of_same_chambers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev apartments_eq_of_same_chambers := @_root_.apartments_eq_of_same_chambers_path
+
 /--
 [adjacent_in_subcomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma adjacent_in_subcomplex
+private lemma adjacent_in_subcomplex_path
   [DecidableEq V]
   {A K : SimplicialComplex V}
   {C D : Finset V}
@@ -953,11 +1076,17 @@ lemma adjacent_in_subcomplex
   have hF_A : F ∈ A.faces := A.down_closed hC.1 hFC.1.2.2 hF_ne
   exact ⟨hC, hD, hne, F, ⟨⟨hF_A, hC.1, hFC.1.2.2⟩, hFC.2⟩, ⟨⟨hF_A, hD.1, hFD.1.2.2⟩, hFD.2⟩⟩
 
+
+/--
+[adjacent_in_subcomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev adjacent_in_subcomplex := @_root_.adjacent_in_subcomplex_path
+
 /--
 [chain_transfer_to_subcomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma chain_transfer_to_subcomplex
+private lemma chain_transfer_to_subcomplex_path
   [DecidableEq V]
   {A K : SimplicialComplex V}
   {l : List (Finset V)}
@@ -973,16 +1102,22 @@ lemma chain_transfer_to_subcomplex
   | singleton a => exact List.IsChain.singleton a
   | cons_cons hab htail ih =>
     apply List.IsChain.cons_cons
-    · exact adjacent_in_subcomplex hsub hab
+    · exact adjacent_in_subcomplex_path hsub hab
       (hmax _ List.mem_cons_self)
       (hmax _ (List.mem_cons.mpr (Or.inr List.mem_cons_self)))
     · exact ih (fun E hE => hmax E (List.mem_cons.mpr (Or.inr hE)))
+
+
+/--
+[chain_transfer_to_subcomplex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
+-/
+public abbrev chain_transfer_to_subcomplex := @_root_.chain_transfer_to_subcomplex_path
 
 /--
 [galleryDist_apt_le_building](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SphericalFiniteDiameter.lean)
 -/
 @[path]
-lemma galleryDist_apt_le_building
+private lemma galleryDist_apt_le_building_path
   [DecidableEq V]
   {K : ChamberComplex V}
   {𝒜 : ApartmentSystem K}
@@ -1015,7 +1150,7 @@ lemma galleryDist_apt_le_building
       𝒜.building_maximal_in_apt_is_apt_maximal A hA E (hg₀_in_A E hE) (g₀.all_maximal E hE)
     have hsub := 𝒜.sub A hA
     have hg₀_A_chain : List.IsChain A.Adjacent g₀.chambers :=
-      chain_transfer_to_subcomplex hsub g₀.chambers g₀.adjacent_consecutive hg₀_A_max
+      chain_transfer_to_subcomplex_path hsub g₀.chambers g₀.adjacent_consecutive hg₀_A_max
     let gA : Gallery A := ⟨g₀.chambers, g₀.length_pos, hg₀_A_max, hg₀_A_chain⟩
     calc galleryDist A C D
       ≤ gA.length := by
@@ -1026,4 +1161,4 @@ of opposite chambers. -/
 
 
 -- created on 2026-10-23
--- updated on 2026-12-13
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Matrix.Factorizations.Polar
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Matrix.Factorizations.Polar
 open scoped ComplexOrder
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.LinearAlgebra.Matrix.PolarDecompositionGLWanted
 
 /--
 [polar_decomposition_gl_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/PolarDecompositionGL.lean)
 -/
 @[path]
-lemma polar_decomposition_gl_real
+private lemma main
   [Fintype n] [DecidableEq n]
   {A : Matrix n n ℝ}
 -- given
@@ -28,15 +29,18 @@ lemma polar_decomposition_gl_real
   obtain ⟨hO, hS⟩ := huniq ⟨O', hO'⟩ S' hS' hdecomp'
   exact ⟨congrArg Subtype.val hO, hS⟩
 
-end MathlibExt.LinearAlgebra.Matrix.PolarDecompositionGLWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.PolarDecompositionGLWanted
+/--
+[polar_decomposition_gl_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/PolarDecompositionGL.lean)
+-/
+public abbrev MathlibExt.LinearAlgebra.Matrix.PolarDecompositionGLWanted.polar_decomposition_gl_real := @_root_.main
+
 
 /--
 [polar_decomposition_gl_complex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/PolarDecompositionGL.lean)
 -/
 @[path]
-lemma polar_decomposition_gl_complex
+private lemma polar_decomposition_gl_complex_path
   [Fintype n] [DecidableEq n]
   {A : Matrix n n ℂ}
 -- given
@@ -54,8 +58,6 @@ lemma polar_decomposition_gl_complex
   obtain ⟨hU, hP⟩ := huniq ⟨U', hU'⟩ P' hP' hdecomp'
   exact ⟨congrArg Subtype.val hU, hP⟩
 
-end MathlibExt.LinearAlgebra.Matrix.PolarDecompositionGLWanted
-
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

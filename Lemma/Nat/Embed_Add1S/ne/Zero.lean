@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Building.AffineIsometry.Theorems
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Building.AffineIsometry.Theorems
 open AffineIsometryBuilding DVRContext AnisotropicFormContext
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace AnisotropicFormContext
 
 /--
 [embed_two_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma embed_two_ne_zero
+private lemma main
   {ctx : AnisotropicFormContext} :
 -- imply
   ctx.C.embed (1 + 1 : ctx.C.𝔬) ≠ 0 := by
@@ -22,15 +21,18 @@ private lemma embed_two_ne_zero
   have : r = 0 := ctx.C.embed_injective (by rw [hr_eq, h0, map_zero])
   subst this; exact not_isUnit_zero hr_unit
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[embed_two_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.embed_two_ne_zero := @_root_.main
+
 
 /--
 [form_zero_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma form_zero_left
+private lemma form_zero_left_path
   {ctx : AnisotropicFormContext}
   {w : Fin ctx.C.n → ctx.C.k} :
 -- imply
@@ -40,15 +42,18 @@ private lemma form_zero_left
   simp [zero_mul] at h
   exact h
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[form_zero_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.form_zero_left := @_root_.form_zero_left_path
+
 
 /--
 [form_zero_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma form_zero_right
+private lemma form_zero_right_path
   {ctx : AnisotropicFormContext}
   {v : Fin ctx.C.n → ctx.C.k} :
 -- imply
@@ -56,30 +61,36 @@ private lemma form_zero_right
 -- proof
   rw [ctx.form_symm]; exact ctx.form_zero_left v
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[form_zero_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.form_zero_right := @_root_.form_zero_right_path
+
 
 /--
 [form_zero_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma form_zero_isInO
+private lemma form_zero_isInO_path
   {ctx : AnisotropicFormContext} :
 -- imply
   ctx.C.isInO (ctx.form (0 : Fin ctx.C.n → ctx.C.k) (0 : Fin ctx.C.n → ctx.C.k)) := by
 -- proof
   rw [ctx.form_zero_left]; exact ctx.isInO_zero
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[form_zero_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.form_zero_isInO := @_root_.form_zero_isInO_path
+
 
 /--
 [isInO_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma isInO_sub
+private lemma isInO_sub_path
   {ctx : AnisotropicFormContext}
   {x y : ctx.C.k}
 -- given
@@ -90,15 +101,18 @@ private lemma isInO_sub
 -- proof
   rw [sub_eq_add_neg]; exact ctx.isInO_add hx (ctx.isInO_neg hy)
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[isInO_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.isInO_sub := @_root_.isInO_sub_path
+
 
 /--
 [form_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma form_add_right
+private lemma form_add_right_path
   {ctx : AnisotropicFormContext}
   {v w₁ w₂ : Fin ctx.C.n → ctx.C.k} :
 -- imply
@@ -106,15 +120,18 @@ private lemma form_add_right
 -- proof
   rw [ctx.form_symm v (w₁ + w₂), ctx.form_add_left, ctx.form_symm w₁ v, ctx.form_symm w₂ v]
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[form_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.form_add_right := @_root_.form_add_right_path
+
 
 /--
 [form_smul_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma form_smul_right
+private lemma form_smul_right_path
   {ctx : AnisotropicFormContext}
   {c : ctx.C.k}
   {v w : Fin ctx.C.n → ctx.C.k} :
@@ -123,15 +140,18 @@ private lemma form_smul_right
 -- proof
   rw [ctx.form_symm v (c • w), ctx.form_smul_left, ctx.form_symm w v]
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[form_smul_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.form_smul_right := @_root_.form_smul_right_path
+
 
 /--
 [smul_selfpair_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma smul_selfpair_isInO
+private lemma smul_selfpair_isInO_path
   {ctx : AnisotropicFormContext}
   {c : ctx.C.k}
   {v : Fin ctx.C.n → ctx.C.k}
@@ -144,15 +164,18 @@ private lemma smul_selfpair_isInO
   rw [ctx.form_smul_left, ctx.form_smul_right]
   exact ctx.isInO_mul hc (ctx.isInO_mul hc hv)
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[smul_selfpair_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.smul_selfpair_isInO := @_root_.smul_selfpair_isInO_path
+
 
 /--
 [closed_under_o_combination_data](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma closed_under_o_combination_data
+private lemma closed_under_o_combination_data_path
   {ctx : AnisotropicFormContext}
   {coeffs : Fin ctx.C.n → ctx.C.k}
   {vectors : Fin ctx.C.n → (Fin ctx.C.n → ctx.C.k)}
@@ -176,30 +199,36 @@ private lemma closed_under_o_combination_data
         (ctx.smul_selfpair_isInO _ _ (hcoeffs _) (hvecs _)) ih
   exact this Finset.univ
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[closed_under_o_combination_data](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.closed_under_o_combination_data := @_root_.closed_under_o_combination_data_path
+
 
 /--
 [maxLat_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma maxLat_complete
+private lemma maxLat_complete_path
   {ctx : AnisotropicFormContext} :
 -- imply
   ∀ v : Fin ctx.C.n → ctx.C.k, ctx.C.isInO (ctx.form v v) → v ∈ ctx.maxLat.carrier :=
 -- proof
   fun _v hv => hv
 
-end AnisotropicFormContext
 
-namespace AnisotropicFormContext
+/--
+[maxLat_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
+-/
+public abbrev AnisotropicFormContext.maxLat_complete := @_root_.maxLat_complete_path
+
 
 /--
 [maxLat_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AffineIsometry/Theorems.lean)
 -/
 @[path]
-private lemma maxLat_integral
+private lemma maxLat_integral_path
   {ctx : AnisotropicFormContext} :
 -- imply
   ∀ v ∈ ctx.maxLat.carrier, ∀ w ∈ ctx.maxLat.carrier, ctx.C.isInO (ctx.form v w) := by
@@ -232,7 +261,6 @@ private lemma maxLat_integral
   rw [h_rewrite]
   exact ctx.isInO_mul (ctx.isUnitInO_inv ctx.two_is_unit) h_two_vw_inO
 
-end AnisotropicFormContext
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

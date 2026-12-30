@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.RingClassField.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.RingClassField.Part3
 open NumberField Elliptic_Curves ImagQuadPrimeSplitting CMMethod CMMethod.TwistSelection
 open Polynomial
 open Elliptic_Curves
 open Elliptic_Curves ProperIdealInvertible
 open Elliptic_Curves ImagQuadPrimeSplitting
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Elliptic_Curves
 
 /--
 [normEquation_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma normEquation_iff
+private lemma main
   {D : ℤ}
   {p : ℕ}
   {t v : ℤ} :
@@ -23,15 +24,18 @@ lemma normEquation_iff
 -- proof
   Iff.rfl
 
-end Elliptic_Curves
 
-namespace Elliptic_Curves
+/--
+[normEquation_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
+-/
+public abbrev Elliptic_Curves.normEquation_iff := @_root_.main
+
 
 /--
 [normEquation_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma normEquation_neg
+private lemma normEquation_neg_path
   {D : ℤ}
   {p : ℕ}
   {t v : ℤ} :
@@ -40,15 +44,18 @@ lemma normEquation_neg
 -- proof
   simp only [NormEquation, neg_sq]
 
-end Elliptic_Curves
 
-namespace Elliptic_Curves
+/--
+[normEquation_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
+-/
+public abbrev Elliptic_Curves.normEquation_neg := @_root_.normEquation_neg_path
+
 
 /--
 [normEquation_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma normEquation_sq_le
+private lemma normEquation_sq_le_path
   {D : ℤ}
   {p : ℕ}
   {t v : ℤ}
@@ -61,15 +68,18 @@ lemma normEquation_sq_le
   unfold NormEquation at hne
   nlinarith [sq_nonneg v]
 
-end Elliptic_Curves
 
-namespace Elliptic_Curves
+/--
+[normEquation_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
+-/
+public abbrev Elliptic_Curves.normEquation_sq_le := @_root_.normEquation_sq_le_path
+
 
 /--
 [kroneckerSymbol_values](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma kroneckerSymbol_values
+private lemma kroneckerSymbol_values_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {D : ℤ} :
@@ -88,15 +98,18 @@ lemma kroneckerSymbol_values
     · right; right; exact_mod_cast h
     · left; exact_mod_cast h
 
-end Elliptic_Curves
 
-namespace Elliptic_Curves
+/--
+[kroneckerSymbol_values](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
+-/
+public abbrev Elliptic_Curves.kroneckerSymbol_values := @_root_.kroneckerSymbol_values_path
+
 
 /--
 [kroneckerSymbol_odd_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma kroneckerSymbol_odd_prime
+private lemma kroneckerSymbol_odd_prime_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {D : ℤ}
@@ -106,48 +119,56 @@ lemma kroneckerSymbol_odd_prime
   kroneckerSymbol p D = legendreSym p D := by
 -- proof
   simp [kroneckerSymbol, hodd]
-namespace Deuring
 open Polynomial
 
-end Elliptic_Curves
 
-namespace ImagQuadPrimeSplitting
+/--
+[kroneckerSymbol_odd_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
+-/
+public abbrev Elliptic_Curves.kroneckerSymbol_odd_prime := @_root_.kroneckerSymbol_odd_prime_path
+
 
 /--
 [card_filter_sq_add_eq_zero_ZMod2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma card_filter_sq_add_eq_zero_ZMod2
+private lemma card_filter_sq_add_eq_zero_ZMod2_path
   {c : ZMod 2} :
 -- imply
   (Finset.univ.filter (fun x : ZMod 2 => x ^ 2 + c = 0)).card = 1 := by
 -- proof
   revert c; decide
 
-end ImagQuadPrimeSplitting
 
-namespace ImagQuadPrimeSplitting
+/--
+[card_filter_sq_add_eq_zero_ZMod2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
+-/
+public abbrev Elliptic_Curves.ImagQuadPrimeSplitting.card_filter_sq_add_eq_zero_ZMod2 := @_root_.card_filter_sq_add_eq_zero_ZMod2_path
+
 
 /--
 [card_filter_sq_sub_x_add_ZMod2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma card_filter_sq_sub_x_add_ZMod2
+private lemma card_filter_sq_sub_x_add_ZMod2_path
   {c : ZMod 2} :
 -- imply
   (Finset.univ.filter (fun x : ZMod 2 => x ^ 2 - x + c = 0)).card = if c = 0 then 2 else 0 := by
 -- proof
   revert c; decide
 
-end ImagQuadPrimeSplitting
 
-namespace ImagQuadPrimeSplitting
+/--
+[card_filter_sq_sub_x_add_ZMod2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
+-/
+public abbrev Elliptic_Curves.ImagQuadPrimeSplitting.card_filter_sq_sub_x_add_ZMod2 := @_root_.card_filter_sq_sub_x_add_ZMod2_path
+
 
 /--
 [numIdealsOfNorm_eq_one_add_kroneckerSymbol](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma numIdealsOfNorm_eq_one_add_kroneckerSymbol
+private lemma numIdealsOfNorm_eq_one_add_kroneckerSymbol_path
   {D : ℤ}
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
@@ -166,7 +187,7 @@ lemma numIdealsOfNorm_eq_one_add_kroneckerSymbol
       have hDeven : D % 2 = 0 := by omega
       have hD_not1 : ¬(D % 4 = 1) := by omega
       simp only [hD_not1, ite_false, hDeven, ite_true]
-      rw [card_filter_sq_add_eq_zero_ZMod2]; norm_cast
+      rw [card_filter_sq_add_eq_zero_ZMod2_path]; norm_cast
     ·
       have hDodd : ¬(D % 2 = 0) := by omega
       simp only [hD1, ite_true, hDodd, ite_false]
@@ -174,17 +195,17 @@ lemma numIdealsOfNorm_eq_one_add_kroneckerSymbol
       obtain h8_1 | h8_5 := hDmod8
       · have hc0 : ((((1 - D) / 4 : ℤ) : ZMod 2) = 0) := by
         rw [ZMod.intCast_zmod_eq_zero_iff_dvd]; exact Int.dvd_of_emod_eq_zero (by omega)
-        rw [card_filter_sq_sub_x_add_ZMod2, ite_eq_left hc0]
+        rw [card_filter_sq_sub_x_add_ZMod2_path, ite_eq_left hc0]
         have : D % 8 = 1 ∨ D % 8 = 7 := Or.inl h8_1
         simp [this]
       · have hc1 : ((((1 - D) / 4 : ℤ) : ZMod 2) ≠ 0) := by
         rw [Ne, ZMod.intCast_zmod_eq_zero_iff_dvd]; intro ⟨k, hk⟩; omega
-        rw [card_filter_sq_sub_x_add_ZMod2, ite_eq_right hc1]
+        rw [card_filter_sq_sub_x_add_ZMod2_path, ite_eq_right hc1]
         have : ¬(D % 8 = 1 ∨ D % 8 = 7) := by omega
         simp [this]
   ·
     have hodd : p ≠ 2 := hp2
-    rw [kroneckerSymbol_odd_prime hodd]
+    rw [kroneckerSymbol_odd_prime_path hodd]
     have hprime : Nat.Prime p := hp.out
     have hcard_sqrts := legendreSym.card_sqrts p hodd D
     suffices h : (rootsMinPolyMod D p).card = {x : ZMod p | x ^ 2 = (D : ZMod p)}.toFinset.card by
@@ -277,18 +298,20 @@ lemma numIdealsOfNorm_eq_one_add_kroneckerSymbol
         exact ⟨↑u⁻¹ * (y + 1), Finset.mem_filter.mpr ⟨Finset.mem_univ _, h_bwd y hy⟩,
           by rw [show (2 : ZMod p) * (↑u⁻¹ * (y + 1)) = (2 * ↑u⁻¹) * (y + 1) from by ring,
             h2u_inv, one_mul, add_sub_cancel_right]⟩
-end ImagQuadPrimeSplitting
-namespace ImagQuadPrimeFactorization
 open Elliptic_Curves ProperIdealInvertible
 
 
-namespace CMMethod.TwistSelection
+/--
+[numIdealsOfNorm_eq_one_add_kroneckerSymbol](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
+-/
+public abbrev Elliptic_Curves.ImagQuadPrimeSplitting.numIdealsOfNorm_eq_one_add_kroneckerSymbol := @_root_.numIdealsOfNorm_eq_one_add_kroneckerSymbol_path
+
 
 /--
 [exists_curve_or_twist_with_order](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/RingClassField.lean)
 -/
 @[path]
-lemma exists_curve_or_twist_with_order
+private lemma exists_curve_or_twist_with_order_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -311,7 +334,6 @@ lemma exists_curve_or_twist_with_order
     have hnum := Hasse.numPoints_eq_card_sub_trace E
     omega
 
-end CMMethod.TwistSelection
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

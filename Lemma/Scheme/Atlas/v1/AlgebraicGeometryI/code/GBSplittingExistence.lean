@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.GBSplittingExistence.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.GBSplittingExistence.Part2
 open BigOperators GBExistence
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace GBExistence
 
 /--
 [h1_dim_of_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h1_dim_of_nonneg
+private lemma main
   {d : ℤ}
 -- given
   (hd : 0 ≤ d) :
@@ -19,15 +20,18 @@ lemma h1_dim_of_nonneg
 -- proof
   unfold h1_dim; rw [Int.toNat_eq_zero]; omega
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h1_dim_of_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h1_dim_of_nonneg := @_root_.main
+
 
 /--
 [h0_dim_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h0_dim_neg
+private lemma h0_dim_neg_path
   {d : ℤ}
 -- given
   (hd : d < -1) :
@@ -36,15 +40,18 @@ lemma h0_dim_neg
 -- proof
   unfold h0_dim; rw [Int.toNat_eq_zero]; omega
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h0_dim_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h0_dim_neg := @_root_.h0_dim_neg_path
+
 
 /--
 [h0_dim_nonpos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h0_dim_nonpos
+private lemma h0_dim_nonpos_path
   {d : ℤ}
 -- given
   (hd : d ≤ -1) :
@@ -53,15 +60,18 @@ lemma h0_dim_nonpos
 -- proof
   unfold h0_dim; rw [Int.toNat_eq_zero]; omega
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h0_dim_nonpos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h0_dim_nonpos := @_root_.h0_dim_nonpos_path
+
 
 /--
 [h0_dim_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h0_dim_pos
+private lemma h0_dim_pos_path
   {d : ℤ}
 -- given
   (hd : 0 ≤ d) :
@@ -73,15 +83,18 @@ lemma h0_dim_pos
     intro h; have := Int.toNat_eq_zero.mp h; omega
   omega
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h0_dim_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h0_dim_pos := @_root_.h0_dim_pos_path
+
 
 /--
 [euler_char_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma euler_char_formula
+private lemma euler_char_formula_path
   {d : ℤ} :
 -- imply
   (h0_dim d : ℤ) - (h1_dim d : ℤ) = d + 1 := by
@@ -97,15 +110,18 @@ lemma euler_char_formula
     rw [Int.toNat_of_nonneg (show 0 ≤ -d - 1 by omega)]
     omega
 
-end GBExistence
 
-namespace GBExistence
+/--
+[euler_char_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.euler_char_formula := @_root_.euler_char_formula_path
+
 
 /--
 [h1_vanishes_ge_neg1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h1_vanishes_ge_neg1
+private lemma h1_vanishes_ge_neg1_path
   {d : ℤ}
 -- given
   (hd : -1 ≤ d) :
@@ -114,32 +130,38 @@ lemma h1_vanishes_ge_neg1
 -- proof
   unfold h1_dim; rw [Int.toNat_eq_zero]; omega
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h1_vanishes_ge_neg1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h1_vanishes_ge_neg1 := @_root_.h1_vanishes_ge_neg1_path
+
 
 /--
 [ext1_dim_zero_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma ext1_dim_zero_of_le
+private lemma ext1_dim_zero_of_le_path
   {a b : ℤ}
 -- given
   (h : a ≤ b) :
 -- imply
   ext1_dim a b = 0 := by
 -- proof
-  unfold ext1_dim; exact h1_vanishes_ge_neg1 (by omega)
+  unfold ext1_dim; exact h1_vanishes_ge_neg1_path (by omega)
 
-end GBExistence
 
-namespace GBExistence
+/--
+[ext1_dim_zero_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.ext1_dim_zero_of_le := @_root_.ext1_dim_zero_of_le_path
+
 
 /--
 [pid_torsionFree_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma pid_torsionFree_free
+private lemma pid_torsionFree_free_path
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -154,15 +176,18 @@ lemma pid_torsionFree_free
 -- proof
   inferInstance
 
-end GBExistence
 
-namespace GBExistence
+/--
+[pid_torsionFree_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.pid_torsionFree_free := @_root_.pid_torsionFree_free_path
+
 
 /--
 [SplittingType.le_maxDegree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma SplittingType.le_maxDegree
+private lemma le_maxDegree_path
   {n : ℕ}
   {s : SplittingType (n + 1)}
   {i : Fin (n + 1)} :
@@ -171,15 +196,18 @@ lemma SplittingType.le_maxDegree
 -- proof
   s.sorted ⟨0, Nat.zero_lt_succ n⟩ i (Fin.zero_le i)
 
-end GBExistence
 
-namespace GBExistence
+/--
+[SplittingType.le_maxDegree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.SplittingType.le_maxDegree := @_root_.le_maxDegree_path
+
 
 /--
 [h0_split_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h0_split_decomp
+private lemma h0_split_decomp_path
   {n : ℕ}
   {s : SplittingType (n + 1)}
   {t : ℤ} :
@@ -189,15 +217,18 @@ lemma h0_split_decomp
   simp only [SplittingType.h0_twisted, SplittingType.tail, SplittingType.maxDegree,
     Fin.sum_univ_succ]; rfl
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h0_split_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h0_split_decomp := @_root_.h0_split_decomp_path
+
 
 /--
 [h1_split_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h1_split_decomp
+private lemma h1_split_decomp_path
   {n : ℕ}
   {s : SplittingType (n + 1)}
   {t : ℤ} :
@@ -207,15 +238,18 @@ lemma h1_split_decomp
   simp only [SplittingType.h1_twisted, SplittingType.tail, SplittingType.maxDegree,
     Fin.sum_univ_succ]; rfl
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h1_split_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h1_split_decomp := @_root_.h1_split_decomp_path
+
 
 /--
 [inductive_ext1_vanishing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma inductive_ext1_vanishing
+private lemma inductive_ext1_vanishing_path
   {n : ℕ}
   {s : SplittingType (n + 1)} :
 -- imply
@@ -223,18 +257,21 @@ lemma inductive_ext1_vanishing
 -- proof
   apply Finset.sum_eq_zero
   intro i _
-  apply ext1_dim_zero_of_le
+  apply ext1_dim_zero_of_le_path
   exact s.le_maxDegree (Fin.succ i)
 
-end GBExistence
 
-namespace GBExistence
+/--
+[inductive_ext1_vanishing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.inductive_ext1_vanishing := @_root_.inductive_ext1_vanishing_path
+
 
 /--
 [degrees_le_zero_of_h0_twist_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma degrees_le_zero_of_h0_twist_vanish
+private lemma degrees_le_zero_of_h0_twist_vanish_path
   {n : ℕ}
   {degrees : Fin n → ℤ}
 -- given
@@ -245,22 +282,25 @@ lemma degrees_le_zero_of_h0_twist_vanish
   intro i
   by_contra h_pos
   push Not at h_pos
-  have h1 : 0 < h0_dim (degrees i - 1) := h0_dim_pos (by omega)
+  have h1 : 0 < h0_dim (degrees i - 1) := h0_dim_pos_path (by omega)
   have h2 : h0_dim (degrees i - 1) ≤ h0_total (fun j => degrees j - 1) := by
     unfold h0_total
     exact Finset.single_le_sum (f := fun j => h0_dim (degrees j - 1))
       (fun j _ => Nat.zero_le _) (Finset.mem_univ i)
   omega
 
-end GBExistence
 
-namespace GBExistence
+/--
+[degrees_le_zero_of_h0_twist_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.degrees_le_zero_of_h0_twist_vanish := @_root_.degrees_le_zero_of_h0_twist_vanish_path
+
 
 /--
 [split_riemann_roch](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma split_riemann_roch
+private lemma split_riemann_roch_path
   {n : ℕ}
   {s : SplittingType n}
   {t : ℤ} :
@@ -271,52 +311,61 @@ lemma split_riemann_roch
   push_cast
   rw [← Finset.sum_sub_distrib]
   congr 1; ext i
-  exact euler_char_formula (s.degrees i + t)
+  exact euler_char_formula_path (s.degrees i + t)
 
-end GBExistence
 
-namespace GBExistence
+/--
+[split_riemann_roch](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.split_riemann_roch := @_root_.split_riemann_roch_path
+
 
 /--
 [split_total_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma split_total_degree
+private lemma split_total_degree_path
   {n : ℕ}
   {s : SplittingType n} :
 -- imply
   (s.h0_twisted 0 : ℤ) - (s.h1_twisted 0 : ℤ) = (∑ i, s.degrees i) + n := by
 -- proof
-  rw [split_riemann_roch]
+  rw [split_riemann_roch_path]
   simp [Finset.sum_add_distrib, Finset.sum_const]
 
-end GBExistence
 
-namespace GBExistence
+/--
+[split_total_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.split_total_degree := @_root_.split_total_degree_path
+
 
 /--
 [split_euler_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma split_euler_additive
+private lemma split_euler_additive_path
   {n : ℕ}
   {s : SplittingType (n + 1)}
   {t : ℤ} :
 -- imply
   (s.h0_twisted t : ℤ) - (s.h1_twisted t : ℤ) = ((h0_dim (s.maxDegree + t) : ℤ) - (h1_dim (s.maxDegree + t) : ℤ)) + ((s.tail.h0_twisted t : ℤ) - (s.tail.h1_twisted t : ℤ)) := by
 -- proof
-  rw [h0_split_decomp, h1_split_decomp]
+  rw [h0_split_decomp_path, h1_split_decomp_path]
   push_cast; ring
 
-end GBExistence
 
-namespace GBExistence
+/--
+[split_euler_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.split_euler_additive := @_root_.split_euler_additive_path
+
 
 /--
 [normalized_has_section](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma normalized_has_section
+private lemma normalized_has_section_path
   {n : ℕ}
   {s : SplittingType (n + 1)}
 -- given
@@ -327,21 +376,24 @@ lemma normalized_has_section
   unfold SplittingType.h0_twisted
   set a0 : Fin (n + 1) := ⟨0, Nat.zero_lt_succ n⟩
   have h1 : 0 < h0_dim (s.degrees a0 + 0) := by
-    simp [show s.degrees a0 = 0 from h_max]; exact h0_dim_pos le_rfl
+    simp [show s.degrees a0 = 0 from h_max]; exact h0_dim_pos_path le_rfl
   have h2 : h0_dim (s.degrees a0 + 0) ≤ ∑ i, h0_dim (s.degrees i + 0) :=
     Finset.single_le_sum (f := fun i => h0_dim (s.degrees i + 0))
       (fun j _ => Nat.zero_le _) (Finset.mem_univ a0)
   linarith
 
-end GBExistence
 
-namespace GBExistence
+/--
+[normalized_has_section](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.normalized_has_section := @_root_.normalized_has_section_path
+
 
 /--
 [h0_dim_matches_cohomology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h0_dim_matches_cohomology
+private lemma h0_dim_matches_cohomology_path
   {k : Type}
   [Field k]
   {d : ℤ}
@@ -352,15 +404,18 @@ lemma h0_dim_matches_cohomology
 -- proof
   rw [SheafCohomology.finrank_H0_of_nonneg k d hd]; rfl
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h0_dim_matches_cohomology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h0_dim_matches_cohomology := @_root_.h0_dim_matches_cohomology_path
+
 
 /--
 [h0_dim_matches_cohomology_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h0_dim_matches_cohomology_neg
+private lemma h0_dim_matches_cohomology_neg_path
   {k : Type}
   [Field k]
   {d : ℤ}
@@ -369,17 +424,20 @@ lemma h0_dim_matches_cohomology_neg
 -- imply
   (h0_dim d : ℕ) = Module.finrank k (SheafCohomology.H0 k d) := by
 -- proof
-  rw [SheafCohomology.finrank_H0_of_neg k d hd, h0_dim_nonpos (by omega)]
+  rw [SheafCohomology.finrank_H0_of_neg k d hd, h0_dim_nonpos_path (by omega)]
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h0_dim_matches_cohomology_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h0_dim_matches_cohomology_neg := @_root_.h0_dim_matches_cohomology_neg_path
+
 
 /--
 [h1_dim_matches_cohomology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h1_dim_matches_cohomology
+private lemma h1_dim_matches_cohomology_path
   {k : Type}
   [Field k]
   {d : ℤ}
@@ -388,17 +446,20 @@ lemma h1_dim_matches_cohomology
 -- imply
   (h1_dim d : ℕ) = Module.finrank k (SheafCohomology.H1 k d) := by
 -- proof
-  rw [SheafCohomology.finrank_H1_of_nonneg k d hd, h1_dim_of_nonneg hd]
+  rw [SheafCohomology.finrank_H1_of_nonneg k d hd, main hd]
 
-end GBExistence
 
-namespace GBExistence
+/--
+[h1_dim_matches_cohomology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
+-/
+public abbrev GBExistence.h1_dim_matches_cohomology := @_root_.h1_dim_matches_cohomology_path
+
 
 /--
 [h1_dim_matches_cohomology_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GBSplittingExistence.lean)
 -/
 @[path]
-lemma h1_dim_matches_cohomology_neg
+private lemma h1_dim_matches_cohomology_neg_path
   {k : Type}
   [Field k]
   {d : ℤ}
@@ -409,7 +470,6 @@ lemma h1_dim_matches_cohomology_neg
 -- proof
   rw [SheafCohomology.finrank_H1_of_neg k d hd]; rfl
 
-end GBExistence
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

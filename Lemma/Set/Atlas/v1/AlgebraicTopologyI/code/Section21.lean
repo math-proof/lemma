@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TensorProductsAndTor
 
 /--
 [tensor_right_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section21.lean)
 -/
 @[path]
-lemma tensor_right_exact
+private lemma main
   [CommRing R]
   [AddCommGroup N']
   [AddCommGroup N]
@@ -29,15 +30,19 @@ lemma tensor_right_exact
 -- proof
   ⟨lTensor_exact M hfg hg, LinearMap.lTensor_surjective M hg⟩
 
-end TensorProductsAndTor
 
-namespace TensorProductsAndTor
+/--
+[tensor_right_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section21.lean)
+-/
+public abbrev TensorProductsAndTor.tensor_right_exact := @_root_.main
+
+
 
 /--
 [directSum_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section21.lean)
 -/
 @[path]
-lemma directSum_exact
+private lemma directSum_exact_path
   [Semiring R]
   {M' : ι → Type*}
   [∀ i, AddCommMonoid (M' i)]
@@ -59,7 +64,6 @@ lemma directSum_exact
   congr 1
   simp_rw [fun i => LinearMap.exact_iff.mp (hexact i)]
 
-end TensorProductsAndTor
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

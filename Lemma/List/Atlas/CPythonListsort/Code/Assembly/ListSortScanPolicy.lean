@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.CPythonListsort.Code.Assembly.ListSortMergePolicy
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.CPythonListsort.Code.Assembly.ListSortMergePolicy
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CPythonListsort
 
 /--
 [listSortScan_policyReplay_core](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/ListSortScanPolicy.lean)
 -/
 @[path]
-lemma listSortScan_policyReplay_core
+private lemma main
   {κ : Type u}
   {ν : Type v} :
 -- imply
@@ -564,7 +565,6 @@ lemma listSortScan_policyReplay_core
             counted hCounted.resultEq hAfterCountReached
           simpa [listSortScanTraced?, hRemaining] using hCountReached
 
-end CPythonListsort
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.RingTheory.Frobenius.Unique
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.RingTheory.Frobenius.Unique
 open IsArithFrobAt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace IsArithFrobAt
 
 /--
 [eq_of_inertia_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Unique.lean)
 -/
 @[path]
-lemma eq_of_inertia_eq_bot
+private lemma main
   [CommRing R] [CommRing S] [Algebra R S] [Group G] [MulSemiringAction G S] [SMulCommClass G R S]
   {Q : Ideal S}
   {σ σ' : G}
@@ -25,15 +26,19 @@ lemma eq_of_inertia_eq_bot
   rw [hbot] at hmem
   exact mul_inv_eq_one.mp (Subgroup.mem_bot.mp hmem)
 
-end IsArithFrobAt
 
-namespace IsArithFrobAt
+/--
+[eq_of_inertia_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Unique.lean)
+-/
+public abbrev IsArithFrobAt.eq_of_inertia_eq_bot := @_root_.main
+
+
 
 /--
 [existsUnique_of_inertia_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Unique.lean)
 -/
 @[path]
-lemma existsUnique_of_inertia_eq_bot
+private lemma existsUnique_of_inertia_eq_bot_path
   [CommRing R] [CommRing S] [Algebra R S] [Group G] [MulSemiringAction G S] [SMulCommClass G R S] [Finite G] [Algebra.IsInvariant R S G]
   {Q : Ideal S} [Q.IsPrime] [Finite (S ⧸ Q)]
   {σ σ' : G}
@@ -43,10 +48,8 @@ lemma existsUnique_of_inertia_eq_bot
   ∃! σ : G, IsArithFrobAt R σ Q := by
 -- proof
   obtain ⟨σ₀, h₀⟩ := exists_of_isInvariant R G Q
-  exact ⟨σ₀, h₀, fun σ' h' => eq_of_inertia_eq_bot h' h₀ hbot⟩
-
-end IsArithFrobAt
+  exact ⟨σ₀, h₀, fun σ' h' => main h' h₀ hbot⟩
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

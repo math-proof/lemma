@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.FubiniTheorem
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.FubiniTheorem
 open MeasureTheory MeasurableSpace Measure ENNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [fubini_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/FubiniTheorem.lean)
 -/
 @[path]
-lemma fubini_theorem
+private lemma main
   [MeasurableSpace α]
   [MeasurableSpace β]
   {μ : Measure α}
@@ -28,3 +31,4 @@ lemma fubini_theorem
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.ProjectionTheory.code.DoubleCountingRealCor
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.ProjectionTheory.code.DoubleCountingRealCor
 open Finset BigOperators ProjectionTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProjectionTheory
 
 /--
 [double_counting_real_hausdorff_dichotomy_line683](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/DoubleCountingRealCor.lean)
 -/
 @[path]
-lemma double_counting_real_hausdorff_dichotomy_line683
+private lemma main
   {setup : DoubleCountingRealHausdorffSetup}
 -- given
   (hX_pos : 0 < setup.cardX)
@@ -54,7 +55,6 @@ lemma double_counting_real_hausdorff_dichotomy_line683
 -- **Corollary (Real SETUP with Hausdorff spacing).** Under the `ℝ`-SETUP where both
 -- `X` and `D` have Hausdorff spacing, `|D| ≲ S · R / |X|`. 
 
-end ProjectionTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

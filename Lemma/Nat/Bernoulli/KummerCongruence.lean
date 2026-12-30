@@ -1,44 +1,51 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Bernoulli.KummerCongruence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Bernoulli.KummerCongruence
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [kummer_prime_ne_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_prime_ne_two {p k : ℕ} [Fact (Nat.Prime p)]
+private lemma main {p k : ℕ} [Fact (Nat.Prime p)]
   (hk : ¬ (p - 1) ∣ k) : p ≠ 2 := by
   intro hp
   subst p
   exact hk (by simp)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_prime_ne_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_prime_ne_two := @_root_.main
+
 
 /--
 [kummer_index_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_index_pos {p k : ℕ} (hk : ¬ (p - 1) ∣ k) : 0 < k := by
+private lemma kummer_index_pos_path {p k : ℕ} (hk : ¬ (p - 1) ∣ k) : 0 < k := by
   apply Nat.pos_of_ne_zero
   intro hk0
   subst k
   exact hk (dvd_zero _)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_index_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_index_pos := @_root_.kummer_index_pos_path
+
 
 /--
 [kummer_bernoulli_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bernoulli_norm_le {p k : ℕ} [Fact (Nat.Prime p)]
+private lemma kummer_bernoulli_norm_le_path {p k : ℕ} [Fact (Nat.Prime p)]
   (hp2 : p ≠ 2) : padicNorm p (bernoulli k) ≤ (p : ℚ) := by
   have hp := (Fact.out : Nat.Prime p)
   have hpq : (1 : ℚ) ≤ p := by exact_mod_cast hp.one_le
@@ -78,15 +85,18 @@ private lemma kummer_bernoulli_norm_le {p k : ℕ} [Fact (Nat.Prime p)]
     · rw [bernoulli_eq_zero_of_odd hodd hk, padicNorm.zero]
       positivity
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bernoulli_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bernoulli_norm_le := @_root_.kummer_bernoulli_norm_le_path
+
 
 /--
 [kummer_sum_mul_mod_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_sum_mul_mod_pow (N c k : ℕ) (hN : 0 < N) (hc : c.Coprime N) :
+private lemma kummer_sum_mul_mod_pow_path (N c k : ℕ) (hN : 0 < N) (hc : c.Coprime N) :
   ∑ j ∈ Finset.range N, ((c * j) % N) ^ k = ∑ j ∈ Finset.range N, j ^ k := by
   let f : Fin N → Fin N := fun j => ⟨(c * j) % N, Nat.mod_lt _ hN⟩
   have hf_inj : Function.Injective f := by
@@ -112,15 +122,18 @@ private lemma kummer_sum_mul_mod_pow (N c k : ℕ) (hN : 0 < N) (hc : c.Coprime 
     exact ⟨a.1, Finset.mem_range.mpr a.2, haval⟩
   · simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_sum_mul_mod_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_sum_mul_mod_pow := @_root_.kummer_sum_mul_mod_pow_path
+
 
 /--
 [kummer_add_pow_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_add_pow_split (x y k : ℕ) (hk : 0 < k) :
+private lemma kummer_add_pow_split_path (x y k : ℕ) (hk : 0 < k) :
   (x + y) ^ k = y ^ k + k * x * y ^ (k - 1) +
     ∑ i ∈ Finset.Icc 2 k, x ^ i * y ^ (k - i) * k.choose i := by
   have hrange : Finset.range (k + 1) = {0, 1} ∪ Finset.Icc 2 k := by
@@ -137,15 +150,18 @@ private lemma kummer_add_pow_split (x y k : ℕ) (hk : 0 < k) :
   simp only [Nat.sub_zero, Nat.cast_id, pow_one]
   ac_rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_add_pow_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_add_pow_split := @_root_.kummer_add_pow_split_path
+
 
 /--
 [kummer_pointwise_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_pointwise_expansion (N c k j : ℕ) (hk : 0 < k) :
+private lemma kummer_pointwise_expansion_path (N c k j : ℕ) (hk : 0 < k) :
   (c * j) ^ k = ((c * j) % N) ^ k +
     k * N * ((c * j / N) * ((c * j) % N) ^ (k - 1)) +
     ∑ i ∈ Finset.Icc 2 k,
@@ -158,18 +174,21 @@ private lemma kummer_pointwise_expansion (N c k j : ℕ) (hk : 0 < k) :
         ((c * j) % N) ^ (k - 1) +
         ∑ i ∈ Finset.Icc 2 k,
           (N * (c * j / N)) ^ i * ((c * j) % N) ^ (k - i) * k.choose i :=
-      kummer_add_pow_split _ _ _ hk
+      kummer_add_pow_split_path _ _ _ hk
     _ = _ := by ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_pointwise_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_pointwise_expansion := @_root_.kummer_pointwise_expansion_path
+
 
 /--
 [kummer_power_sum_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_power_sum_identity (N c k : ℕ) (hN : 0 < N)
+private lemma kummer_power_sum_identity_path (N c k : ℕ) (hN : 0 < N)
   (hc : c.Coprime N) (hk : 0 < k) :
   c ^ k * (∑ j ∈ Finset.range N, j ^ k) =
     (∑ j ∈ Finset.range N, j ^ k) + k * N * kummer_R N c k + kummer_H N c k := by
@@ -187,22 +206,25 @@ private lemma kummer_power_sum_identity (N c k : ℕ) (hN : 0 < N)
             (N * (c * j / N)) ^ i * ((c * j) % N) ^ (k - i) * k.choose i) := by
       apply Finset.sum_congr rfl
       intro j _
-      exact kummer_pointwise_expansion N c k j hk
+      exact kummer_pointwise_expansion_path N c k j hk
     _ = (∑ j ∈ Finset.range N, ((c * j) % N) ^ k) +
         k * N * kummer_R N c k + kummer_H N c k := by
       simp only [Finset.sum_add_distrib, kummer_R, kummer_H]
       rw [Finset.mul_sum]
-    _ = _ := by rw [kummer_sum_mul_mod_pow N c k hN hc]
+    _ = _ := by rw [kummer_sum_mul_mod_pow_path N c k hN hc]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_power_sum_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_power_sum_identity := @_root_.kummer_power_sum_identity_path
+
 
 /--
 [kummer_R_sub_W](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_R_sub_W (N c k : ℕ) :
+private lemma kummer_R_sub_W_path (N c k : ℕ) :
   (kummer_R N c k : ℤ) - (c : ℤ) ^ (k - 1) * (kummer_W N c k : ℤ) =
     kummer_D N c k := by
   simp only [kummer_R, kummer_W, kummer_D, Nat.cast_sum, Nat.cast_mul, Nat.cast_pow]
@@ -212,15 +234,18 @@ private lemma kummer_R_sub_W (N c k : ℕ) :
   rw [mul_pow]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_R_sub_W](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_R_sub_W := @_root_.kummer_R_sub_W_path
+
 
 /--
 [kummer_D_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_D_dvd (N c k : ℕ) : (N : ℤ) ∣ kummer_D N c k := by
+private lemma kummer_D_dvd_path (N c k : ℕ) : (N : ℤ) ∣ kummer_D N c k := by
   apply Finset.dvd_sum
   intro j _
   apply dvd_mul_of_dvd_right
@@ -229,68 +254,83 @@ private lemma kummer_D_dvd (N c k : ℕ) : (N : ℤ) ∣ kummer_D N c k := by
   rw [← neg_sub]
   exact dvd_neg.mpr hdvd
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_D_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_D_dvd := @_root_.kummer_D_dvd_path
+
 
 /--
 [kummer_bound_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_mono {p : ℕ} [Fact (Nat.Prime p)] {e f : ℤ} {q : ℚ}
+private lemma kummer_bound_mono_path {p : ℕ} [Fact (Nat.Prime p)] {e f : ℤ} {q : ℚ}
   (hef : f ≤ e) (hq : kummer_padicBound p e q) : kummer_padicBound p f q := by
   exact hq.trans (zpow_le_zpow_right₀ (by exact_mod_cast (Fact.out : Nat.Prime p).one_le)
     (neg_le_neg hef))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_mono := @_root_.kummer_bound_mono_path
+
 
 /--
 [kummer_bound_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_sub {p : ℕ} [Fact (Nat.Prime p)] {e : ℤ} {q r : ℚ}
+private lemma kummer_bound_sub_path {p : ℕ} [Fact (Nat.Prime p)] {e : ℤ} {q r : ℚ}
   (hq : kummer_padicBound p e q) (hr : kummer_padicBound p e r) :
   kummer_padicBound p e (q - r) :=
 padicNorm.sub.trans (max_le hq hr)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_sub := @_root_.kummer_bound_sub_path
+
 
 /--
 [kummer_bound_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_add {p : ℕ} [Fact (Nat.Prime p)] {e : ℤ} {q r : ℚ}
+private lemma kummer_bound_add_path {p : ℕ} [Fact (Nat.Prime p)] {e : ℤ} {q r : ℚ}
   (hq : kummer_padicBound p e q) (hr : kummer_padicBound p e r) :
   kummer_padicBound p e (q + r) :=
 padicNorm.nonarchimedean.trans (max_le hq hr)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_add := @_root_.kummer_bound_add_path
+
 
 /--
 [kummer_bound_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_sum {p : ℕ} [Fact (Nat.Prime p)] {e : ℤ}
+private lemma kummer_bound_sum_path {p : ℕ} [Fact (Nat.Prime p)] {e : ℤ}
   {ι : Type*} (s : Finset ι) (f : ι → ℚ)
   (hf : ∀ i ∈ s, kummer_padicBound p e (f i)) :
   kummer_padicBound p e (∑ i ∈ s, f i) :=
 padicNorm.sum_le' hf (zpow_nonneg (by positivity) _)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_sum := @_root_.kummer_bound_sum_path
+
 
 /--
 [kummer_bound_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_mul {p : ℕ} [Fact (Nat.Prime p)] {e f : ℤ} {q r : ℚ}
+private lemma kummer_bound_mul_path {p : ℕ} [Fact (Nat.Prime p)] {e f : ℤ} {q r : ℚ}
   (hq : kummer_padicBound p e q) (hr : kummer_padicBound p f r) :
   kummer_padicBound p (e + f) (q * r) := by
   rw [kummer_padicBound, padicNorm.mul]
@@ -302,27 +342,33 @@ private lemma kummer_bound_mul {p : ℕ} [Fact (Nat.Prime p)] {e f : ℤ} {q r :
       congr 1
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_mul := @_root_.kummer_bound_mul_path
+
 
 /--
 [kummer_bound_int](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_int {p : ℕ} [Fact (Nat.Prime p)] (z : ℤ) :
+private lemma kummer_bound_int_path {p : ℕ} [Fact (Nat.Prime p)] (z : ℤ) :
   kummer_padicBound p 0 z := by
   simpa [kummer_padicBound] using padicNorm.of_int (p := p) z
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_int](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_int := @_root_.kummer_bound_int_path
+
 
 /--
 [kummer_bound_nat_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_nat_div {p : ℕ} [Fact (Nat.Prime p)] (a d : ℕ) (hd : 0 < d) :
+private lemma kummer_bound_nat_div_path {p : ℕ} [Fact (Nat.Prime p)] (a d : ℕ) (hd : 0 < d) :
   kummer_padicBound p (-(d : ℤ)) ((a : ℚ) / d) := by
   by_cases ha : a = 0
   · subst a
@@ -335,55 +381,67 @@ private lemma kummer_bound_nat_div {p : ℕ} [Fact (Nat.Prime p)] (a d : ℕ) (h
     have hv := Nat.padicValNat_le_self (p := p) d
     omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_nat_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_nat_div := @_root_.kummer_bound_nat_div_path
+
 
 /--
 [kummer_bound_p](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_p {p : ℕ} [Fact (Nat.Prime p)] :
+private lemma kummer_bound_p_path {p : ℕ} [Fact (Nat.Prime p)] :
   kummer_padicBound p 1 (p : ℚ) := by
   simp [kummer_padicBound, padicNorm.padicNorm_p_of_prime]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_p](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_p := @_root_.kummer_bound_p_path
+
 
 /--
 [kummer_bound_p_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_p_pow {p s : ℕ} [Fact (Nat.Prime p)] :
+private lemma kummer_bound_p_pow_path {p s : ℕ} [Fact (Nat.Prime p)] :
   kummer_padicBound p (s : ℤ) ((p : ℚ) ^ s) := by
   induction s with
   | zero => simp [kummer_padicBound]
   | succ s ih =>
       rw [pow_succ]
-      simpa [Nat.cast_succ] using kummer_bound_mul ih (kummer_bound_p (p := p))
+      simpa [Nat.cast_succ] using kummer_bound_mul_path ih (kummer_bound_p_path (p := p))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_p_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_p_pow := @_root_.kummer_bound_p_pow_path
+
 
 /--
 [kummer_bound_of_pow_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_bound_of_pow_dvd {p s : ℕ} [Fact (Nat.Prime p)] {z : ℤ}
+private lemma kummer_bound_of_pow_dvd_path {p s : ℕ} [Fact (Nat.Prime p)] {z : ℤ}
   (hz : (p ^ s : ℤ) ∣ z) : kummer_padicBound p (s : ℤ) z :=
 (padicNorm.dvd_iff_norm_le (p := p)).mp hz
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_bound_of_pow_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_bound_of_pow_dvd := @_root_.kummer_bound_of_pow_dvd_path
+
 
 /--
 [kummer_H_dvd_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_H_dvd_sq (N c k : ℕ) : N ^ 2 ∣ kummer_H N c k := by
+private lemma kummer_H_dvd_sq_path (N c k : ℕ) : N ^ 2 ∣ kummer_H N c k := by
   apply Finset.dvd_sum
   intro j _
   apply Finset.dvd_sum
@@ -392,18 +450,21 @@ private lemma kummer_H_dvd_sq (N c k : ℕ) : N ^ 2 ∣ kummer_H N c k := by
   refine dvd_mul_of_dvd_left (dvd_mul_of_dvd_left ?_ _) _
   exact pow_dvd_pow_of_dvd_of_le (dvd_mul_right N (c * j / N)) hi2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_H_dvd_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_H_dvd_sq := @_root_.kummer_H_dvd_sq_path
+
 
 /--
 [kummer_H_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_H_bound {p s c k : ℕ} [Fact (Nat.Prime p)] (hk : 0 < k) :
+private lemma kummer_H_bound_path {p s c k : ℕ} [Fact (Nat.Prime p)] (hk : 0 < k) :
   kummer_padicBound p ((s : ℤ) - k)
     ((kummer_H (p ^ s) c k : ℚ) / ((k : ℚ) * (p ^ s : ℕ))) := by
-  obtain ⟨A, hA⟩ := kummer_H_dvd_sq (p ^ s) c k
+  obtain ⟨A, hA⟩ := kummer_H_dvd_sq_path (p ^ s) c k
   have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast (Fact.out : Nat.Prime p).ne_zero
   have hkq : (k : ℚ) ≠ 0 := by positivity
   have heq : (kummer_H (p ^ s) c k : ℚ) / ((k : ℚ) * (p ^ s : ℕ)) =
@@ -413,18 +474,21 @@ private lemma kummer_H_bound {p s c k : ℕ} [Fact (Nat.Prime p)] (hk : 0 < k) :
     field_simp
   rw [heq]
   simpa [sub_eq_add_neg] using
-    kummer_bound_mul (kummer_bound_p_pow (p := p) (s := s))
-      (kummer_bound_nat_div (p := p) A k hk)
+    kummer_bound_mul_path (kummer_bound_p_pow_path (p := p) (s := s))
+      (kummer_bound_nat_div_path (p := p) A k hk)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_H_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_H_bound := @_root_.kummer_H_bound_path
+
 
 /--
 [kummer_sum_range_pow_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_sum_range_pow_div (N k : ℕ) (hN : 0 < N) :
+private lemma kummer_sum_range_pow_div_path (N k : ℕ) (hN : 0 < N) :
   (∑ j ∈ Finset.range N, (j : ℚ) ^ k) / (N : ℚ) = bernoulli k + kummer_E N k := by
   have hfactor :
       (∑ i ∈ Finset.range k,
@@ -446,50 +510,56 @@ private lemma kummer_sum_range_pow_div (N k : ℕ) (hN : 0 < N) :
   field_simp
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_sum_range_pow_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_sum_range_pow_div := @_root_.kummer_sum_range_pow_div_path
+
 
 /--
 [kummer_E_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_E_bound {p s k : ℕ} [Fact (Nat.Prime p)] (hp2 : p ≠ 2) :
+private lemma kummer_E_bound_path {p s k : ℕ} [Fact (Nat.Prime p)] (hp2 : p ≠ 2) :
   kummer_padicBound p ((s : ℤ) - k - 2) (kummer_E (p ^ s) k) := by
-  apply kummer_bound_sum
+  apply kummer_bound_sum_path
   intro i hi
   have hik : i < k := Finset.mem_range.mp hi
   have hB : kummer_padicBound p (-1) (bernoulli i) := by
-    simpa [kummer_padicBound] using kummer_bernoulli_norm_le (p := p) (k := i) hp2
+    simpa [kummer_padicBound] using kummer_bernoulli_norm_le_path (p := p) (k := i) hp2
   have hcoef : kummer_padicBound p (-(k + 1 : ℕ))
       ((Nat.choose (k + 1) i : ℚ) / ((k : ℚ) + 1)) := by
     simpa [Nat.cast_add, Nat.cast_one] using
-      kummer_bound_nat_div (p := p) (Nat.choose (k + 1) i) (k + 1) (by omega)
+      kummer_bound_nat_div_path (p := p) (Nat.choose (k + 1) i) (k + 1) (by omega)
   have hpow : kummer_padicBound p ((s * (k - i) : ℕ) : ℤ)
       (((p ^ s : ℕ) : ℚ) ^ (k - i)) := by
-    simpa [pow_mul] using kummer_bound_p_pow (p := p) (s := s * (k - i))
-  have hterm := kummer_bound_mul (kummer_bound_mul hB hcoef) hpow
+    simpa [pow_mul] using kummer_bound_p_pow_path (p := p) (s := s * (k - i))
+  have hterm := kummer_bound_mul_path (kummer_bound_mul_path hB hcoef) hpow
   have heq : bernoulli i * (Nat.choose (k + 1) i : ℚ) *
       ((p ^ s : ℕ) : ℚ) ^ (k - i) / ((k : ℚ) + 1) =
       (bernoulli i * ((Nat.choose (k + 1) i : ℚ) / ((k : ℚ) + 1))) *
         ((p ^ s : ℕ) : ℚ) ^ (k - i) := by ring
   rw [heq]
-  refine kummer_bound_mono ?_ hterm
+  refine kummer_bound_mono_path ?_ hterm
   have hs : s ≤ s * (k - i) := by
     have : 1 ≤ k - i := by omega
     simpa using Nat.mul_le_mul_left s this
   have hs' : (s : ℤ) ≤ (s * (k - i) : ℕ) := by exact_mod_cast hs
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_E_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_E_bound := @_root_.kummer_E_bound_path
+
 
 /--
 [kummer_voronoi_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_voronoi_identity (N c k : ℕ) (hN : 0 < N)
+private lemma kummer_voronoi_identity_path (N c k : ℕ) (hN : 0 < N)
   (hc : c.Coprime N) (hk : 0 < k) :
   (((c : ℚ) ^ k - 1) * bernoulli k / k -
     (c : ℚ) ^ (k - 1) * kummer_W N c k) =
@@ -500,18 +570,18 @@ private lemma kummer_voronoi_identity (N c k : ℕ) (hN : 0 < N)
   have hpower : (c : ℚ) ^ k * S = S +
       (k : ℚ) * N * kummer_R N c k + kummer_H N c k := by
     dsimp [S]
-    exact_mod_cast kummer_power_sum_identity N c k hN hc hk
+    exact_mod_cast kummer_power_sum_identity_path N c k hN hc hk
   have hmain : (((c : ℚ) ^ k - 1) * S) / ((k : ℚ) * N) =
       kummer_R N c k + (kummer_H N c k : ℚ) / ((k : ℚ) * N) := by
     field_simp
     linear_combination hpower
   have hfaul : S / (N : ℚ) = bernoulli k + kummer_E N k := by
-    exact kummer_sum_range_pow_div N k hN
+    exact kummer_sum_range_pow_div_path N k hN
   have hB : bernoulli k = S / (N : ℚ) - kummer_E N k := by
     linarith
   have hRW : (kummer_R N c k : ℚ) -
       (c : ℚ) ^ (k - 1) * kummer_W N c k = kummer_D N c k := by
-    exact_mod_cast kummer_R_sub_W N c k
+    exact_mod_cast kummer_R_sub_W_path N c k
   calc
     ((c : ℚ) ^ k - 1) * bernoulli k / k -
         (c : ℚ) ^ (k - 1) * kummer_W N c k =
@@ -524,52 +594,58 @@ private lemma kummer_voronoi_identity (N c k : ℕ) (hN : 0 < N)
       rw [hmain]
       linear_combination hRW
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_voronoi_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_voronoi_identity := @_root_.kummer_voronoi_identity_path
+
 
 /--
 [kummer_voronoi_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_voronoi_bound {p s c k : ℕ} [Fact (Nat.Prime p)]
+private lemma kummer_voronoi_bound_path {p s c k : ℕ} [Fact (Nat.Prime p)]
   (hp2 : p ≠ 2) (hc : c.Coprime p) (hcpos : 0 < c) (hk : 0 < k) :
   kummer_padicBound p ((s : ℤ) - 2 * k - 2)
     (((c : ℚ) ^ k - 1) * bernoulli k / k -
       (c : ℚ) ^ (k - 1) * kummer_W (p ^ s) c k) := by
   have hN : 0 < p ^ s := pow_pos (Fact.out : Nat.Prime p).pos _
   have hcN : c.Coprime (p ^ s) := hc.pow_right _
-  rw [kummer_voronoi_identity (p ^ s) c k hN hcN hk]
+  rw [kummer_voronoi_identity_path (p ^ s) c k hN hcN hk]
   have hD0 : kummer_padicBound p (s : ℤ) (kummer_D (p ^ s) c k) := by
-    apply kummer_bound_of_pow_dvd
-    exact kummer_D_dvd (p ^ s) c k
+    apply kummer_bound_of_pow_dvd_path
+    exact kummer_D_dvd_path (p ^ s) c k
   have hD : kummer_padicBound p ((s : ℤ) - 2 * k - 2)
-      (kummer_D (p ^ s) c k) := kummer_bound_mono (by omega) hD0
-  have hH0 := kummer_H_bound (p := p) (s := s) (c := c) hk
+      (kummer_D (p ^ s) c k) := kummer_bound_mono_path (by omega) hD0
+  have hH0 := kummer_H_bound_path (p := p) (s := s) (c := c) hk
   have hH : kummer_padicBound p ((s : ℤ) - 2 * k - 2)
       ((kummer_H (p ^ s) c k : ℚ) / ((k : ℚ) * (p ^ s : ℕ))) :=
-    kummer_bound_mono (by omega) hH0
+    kummer_bound_mono_path (by omega) hH0
   have hcpow : 1 ≤ c ^ k := Nat.one_le_pow k c hcpos
   have hcoef : kummer_padicBound p (-(k : ℤ)) (((c : ℚ) ^ k - 1) / k) := by
     simpa [Nat.cast_sub hcpow] using
-      kummer_bound_nat_div (p := p) (c ^ k - 1) k hk
-  have hE := kummer_E_bound (p := p) (s := s) (k := k) hp2
+      kummer_bound_nat_div_path (p := p) (c ^ k - 1) k hk
+  have hE := kummer_E_bound_path (p := p) (s := s) (k := k) hp2
   have hprod : kummer_padicBound p ((s : ℤ) - 2 * k - 2)
       ((((c : ℚ) ^ k - 1) / k) * kummer_E (p ^ s) k) := by
-    have hprod0 := kummer_bound_mul hcoef hE
+    have hprod0 := kummer_bound_mul_path hcoef hE
     convert hprod0 using 1
     ring
-  exact kummer_bound_sub (kummer_bound_add hD hH) hprod
+  exact kummer_bound_sub_path (kummer_bound_add_path hD hH) hprod
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_voronoi_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_voronoi_bound := @_root_.kummer_voronoi_bound_path
+
 
 /--
 [kummer_multiple_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_multiple_term (p s c k i : ℕ) (hp : 0 < p) (hs : 0 < s) :
+private lemma kummer_multiple_term_path (p s c k i : ℕ) (hp : 0 < p) (hs : 0 < s) :
   (p * i) ^ (k - 1) * (c * (p * i) / p ^ s) =
     p ^ (k - 1) * (i ^ (k - 1) * (c * i / p ^ (s - 1))) := by
   have hspow : p ^ s = p * p ^ (s - 1) := by
@@ -583,15 +659,18 @@ private lemma kummer_multiple_term (p s c k i : ℕ) (hp : 0 < p) (hs : 0 < s) :
   rw [mul_pow, hdiv]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_multiple_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_multiple_term := @_root_.kummer_multiple_term_path
+
 
 /--
 [kummer_W_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_W_split (p s c k : ℕ) (hp : 0 < p) (hs : 0 < s) :
+private lemma kummer_W_split_path (p s c k : ℕ) (hp : 0 < p) (hs : 0 < s) :
   kummer_W (p ^ s) c k =
     kummer_U p s c k + p ^ (k - 1) * kummer_W (p ^ (s - 1)) c k := by
   classical
@@ -623,7 +702,7 @@ private lemma kummer_W_split (p s c k : ℕ) (hp : 0 < p) (hs : 0 < s) :
         simpa [hspow] using Finset.mem_range.mp hbrange
       exact ⟨a, Finset.mem_range.mpr ha, rfl⟩
     · intro i _
-      exact (kummer_multiple_term p s c k i hp hs).symm
+      exact (kummer_multiple_term_path p s c k i hp hs).symm
   have hpart := Finset.sum_filter_add_sum_filter_not (Finset.range (p ^ s))
     (fun j => ¬p ∣ j) (fun j => j ^ (k - 1) * (c * j / p ^ s))
   simp only [not_not] at hpart
@@ -636,42 +715,45 @@ private lemma kummer_W_split (p s c k : ℕ) (hp : 0 < p) (hs : 0 < s) :
           j ^ (k - 1) * (c * j / p ^ s) := hpart.symm
     _ = _ := by rw [hmul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_W_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_W_split := @_root_.kummer_W_split_path
+
 
 /--
 [kummer_modified_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_modified_bound {p s c k : ℕ} [Fact (Nat.Prime p)]
+private lemma kummer_modified_bound_path {p s c k : ℕ} [Fact (Nat.Prime p)]
   (hp2 : p ≠ 2) (hc : c.Coprime p) (hcpos : 0 < c) (hs : 0 < s) (hk : 0 < k) :
   kummer_padicBound p ((s : ℤ) - 2 * k - 3)
     (((c : ℚ) ^ k - 1) * kummer_beta p k -
       (c : ℚ) ^ (k - 1) * kummer_U p s c k) := by
-  have hnow := kummer_voronoi_bound (p := p) (s := s) hp2 hc hcpos hk
+  have hnow := kummer_voronoi_bound_path (p := p) (s := s) hp2 hc hcpos hk
   have hnow' : kummer_padicBound p ((s : ℤ) - 2 * k - 3)
       (((c : ℚ) ^ k - 1) * bernoulli k / k -
         (c : ℚ) ^ (k - 1) * kummer_W (p ^ s) c k) :=
-    kummer_bound_mono (by omega) hnow
-  have hprev0 := kummer_voronoi_bound (p := p) (s := s - 1) hp2 hc hcpos hk
+    kummer_bound_mono_path (by omega) hnow
+  have hprev0 := kummer_voronoi_bound_path (p := p) (s := s - 1) hp2 hc hcpos hk
   have hprev : kummer_padicBound p ((s : ℤ) - 2 * k - 3)
       (((c : ℚ) ^ k - 1) * bernoulli k / k -
         (c : ℚ) ^ (k - 1) * kummer_W (p ^ (s - 1)) c k) := by
-    apply kummer_bound_mono _ hprev0
+    apply kummer_bound_mono_path _ hprev0
     have hs' : ((s - 1 : ℕ) : ℤ) = (s : ℤ) - 1 := by omega
     rw [hs']
     omega
   have hpint : kummer_padicBound p 0 ((p : ℚ) ^ (k - 1)) := by
-    simpa using kummer_bound_int (p := p) (((p ^ (k - 1) : ℕ) : ℤ))
+    simpa using kummer_bound_int_path (p := p) (((p ^ (k - 1) : ℕ) : ℤ))
   have hmul : kummer_padicBound p ((s : ℤ) - 2 * k - 3)
       ((p : ℚ) ^ (k - 1) *
         (((c : ℚ) ^ k - 1) * bernoulli k / k -
           (c : ℚ) ^ (k - 1) * kummer_W (p ^ (s - 1)) c k)) := by
-    simpa using kummer_bound_mul hpint hprev
+    simpa using kummer_bound_mul_path hpint hprev
   have hsplit : (kummer_W (p ^ s) c k : ℚ) =
       kummer_U p s c k + (p : ℚ) ^ (k - 1) * kummer_W (p ^ (s - 1)) c k := by
-    exact_mod_cast kummer_W_split p s c k (Fact.out : Nat.Prime p).pos hs
+    exact_mod_cast kummer_W_split_path p s c k (Fact.out : Nat.Prime p).pos hs
   have heq : ((c : ℚ) ^ k - 1) * kummer_beta p k -
       (c : ℚ) ^ (k - 1) * kummer_U p s c k =
       (((c : ℚ) ^ k - 1) * bernoulli k / k -
@@ -683,17 +765,20 @@ private lemma kummer_modified_bound {p s c k : ℕ} [Fact (Nat.Prime p)]
     unfold kummer_beta
     ring
   rw [heq]
-  exact kummer_bound_sub hnow' hmul
+  exact kummer_bound_sub_path hnow' hmul
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_modified_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_modified_bound := @_root_.kummer_modified_bound_path
+
 
 /--
 [kummer_exists_generator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_exists_generator (p : ℕ) [Fact (Nat.Prime p)] :
+private lemma kummer_exists_generator_path (p : ℕ) [Fact (Nat.Prime p)] :
   ∃ c : ℕ, c.Coprime p ∧ 0 < c ∧
     ∀ k : ℕ, ¬(p - 1) ∣ k → ¬p ∣ c ^ k - 1 := by
   let _ : IsCyclic (ZMod p)ˣ := ZMod.isCyclic_units_prime (Fact.out : Nat.Prime p)
@@ -725,15 +810,18 @@ private lemma kummer_exists_generator (p : ℕ) [Fact (Nat.Prime p)] :
   rw [← horder]
   exact orderOf_dvd_iff_pow_eq_one.mpr hgpow
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_exists_generator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_exists_generator := @_root_.kummer_exists_generator_path
+
 
 /--
 [kummer_pow_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_pow_modEq {p t a u v : ℕ} [Fact (Nat.Prime p)]
+private lemma kummer_pow_modEq_path {p t a u v : ℕ} [Fact (Nat.Prime p)]
   (ha : a.Coprime p) (huv : u ≡ v [MOD (p - 1) * p ^ t]) :
   a ^ u ≡ a ^ v [MOD p ^ (t + 1)] := by
   have hp := (Fact.out : Nat.Prime p)
@@ -752,15 +840,18 @@ private lemma kummer_pow_modEq {p t a u v : ℕ} [Fact (Nat.Prime p)]
     _ = a ^ (v % (p ^ (t + 1)).totient) % p ^ (t + 1) := by rw [huv']
     _ = a ^ v % p ^ (t + 1) := (Nat.pow_totient_mod hmod hcop).symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_pow_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_pow_modEq := @_root_.kummer_pow_modEq_path
+
 
 /--
 [kummer_approximants_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_approximants_modEq {p m n t s c : ℕ} [Fact (Nat.Prime p)]
+private lemma kummer_approximants_modEq_path {p m n t s c : ℕ} [Fact (Nat.Prime p)]
   (hc : c.Coprime p) (hm : 0 < m) (hn : 0 < n)
   (hcong : m ≡ n [MOD (p - 1) * p ^ t]) :
   c ^ (m - 1) * kummer_U p s c m ≡
@@ -768,133 +859,145 @@ private lemma kummer_approximants_modEq {p m n t s c : ℕ} [Fact (Nat.Prime p)]
   have hone : 1 ≡ 1 [MOD (p - 1) * p ^ t] := Nat.ModEq.refl 1
   have hmnsub : m - 1 ≡ n - 1 [MOD (p - 1) * p ^ t] :=
     hcong.sub (by omega) (by omega) hone
-  have hcPow := kummer_pow_modEq hc hmnsub
+  have hcPow := kummer_pow_modEq_path hc hmnsub
   have hU : kummer_U p s c m ≡ kummer_U p s c n [MOD p ^ (t + 1)] := by
     apply Nat.ModEq.sum
     intro j hj
     have hjnot : ¬p ∣ j := (Finset.mem_filter.mp hj).2
     have hjcop : j.Coprime p :=
       ((Fact.out : Nat.Prime p).coprime_iff_not_dvd.mpr hjnot).symm
-    have hjPow := kummer_pow_modEq hjcop hmnsub
+    have hjPow := kummer_pow_modEq_path hjcop hmnsub
     exact hjPow.mul_right (c * j / p ^ s)
   exact hcPow.mul hU
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_approximants_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_approximants_modEq := @_root_.kummer_approximants_modEq_path
+
 
 /--
 [kummer_approximants_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_approximants_bound {p m n t s c : ℕ} [Fact (Nat.Prime p)]
+private lemma kummer_approximants_bound_path {p m n t s c : ℕ} [Fact (Nat.Prime p)]
   (hc : c.Coprime p) (hm : 0 < m) (hn : 0 < n)
   (hcong : m ≡ n [MOD (p - 1) * p ^ t]) :
   kummer_padicBound p ((t : ℤ) + 1)
     ((c : ℚ) ^ (m - 1) * kummer_U p s c m -
       (c : ℚ) ^ (n - 1) * kummer_U p s c n) := by
-  have hmod := kummer_approximants_modEq (s := s) hc hm hn hcong
+  have hmod := kummer_approximants_modEq_path (s := s) hc hm hn hcong
   have hdvd0 := hmod.dvd
   have hdvd : (p ^ (t + 1) : ℤ) ∣
       (c ^ (m - 1) * kummer_U p s c m : ℤ) -
         (c ^ (n - 1) * kummer_U p s c n : ℤ) := by
     rw [← neg_sub]
     exact dvd_neg.mpr hdvd0
-  have hb := kummer_bound_of_pow_dvd (p := p) (s := t + 1) hdvd
+  have hb := kummer_bound_of_pow_dvd_path (p := p) (s := t + 1) hdvd
   simpa [Int.cast_sub, Nat.cast_mul, Nat.cast_pow, Nat.cast_add, Nat.cast_one] using hb
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_approximants_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_approximants_bound := @_root_.kummer_approximants_bound_path
+
 
 /--
 [kummer_beta_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_beta_norm_le_one {p c k X : ℕ} {e : ℤ} [Fact (Nat.Prime p)]
+private lemma kummer_beta_norm_le_one_path {p c k X : ℕ} {e : ℤ} [Fact (Nat.Prime p)]
   (hcpos : 0 < c) (hunit : ¬p ∣ c ^ k - 1) (he : 0 ≤ e)
   (happrox : kummer_padicBound p e
     (((c : ℚ) ^ k - 1) * kummer_beta p k - (X : ℚ))) :
   padicNorm p (kummer_beta p k) ≤ 1 := by
-  have happrox0 := kummer_bound_mono he happrox
+  have happrox0 := kummer_bound_mono_path he happrox
   have hX : kummer_padicBound p 0 (X : ℚ) := by
-    simpa using kummer_bound_int (p := p) ((X : ℤ))
+    simpa using kummer_bound_int_path (p := p) ((X : ℤ))
   have hprod0 : kummer_padicBound p 0 (((c : ℚ) ^ k - 1) * kummer_beta p k) := by
     have heq : ((c : ℚ) ^ k - 1) * kummer_beta p k =
         (((c : ℚ) ^ k - 1) * kummer_beta p k - X) + X := by ring
     rw [heq]
-    exact kummer_bound_add happrox0 hX
+    exact kummer_bound_add_path happrox0 hX
   have hcpow : 1 ≤ c ^ k := Nat.one_le_pow k c hcpos
   have hunitNorm : padicNorm p ((c : ℚ) ^ k - 1) = 1 := by
     simpa [Nat.cast_sub hcpow] using (padicNorm.nat_eq_one_iff (p := p) (c ^ k - 1)).2 hunit
   rw [kummer_padicBound, neg_zero, zpow_zero, padicNorm.mul, hunitNorm, one_mul] at hprod0
   exact hprod0
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_beta_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_beta_norm_le_one := @_root_.kummer_beta_norm_le_one_path
+
 
 /--
 [kummer_power_difference_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_power_difference_bound {p m n t c : ℕ} [Fact (Nat.Prime p)]
+private lemma kummer_power_difference_bound_path {p m n t c : ℕ} [Fact (Nat.Prime p)]
   (hc : c.Coprime p) (hcong : m ≡ n [MOD (p - 1) * p ^ t]) :
   kummer_padicBound p ((t : ℤ) + 1) ((c : ℚ) ^ n - (c : ℚ) ^ m) := by
-  have hmod := kummer_pow_modEq hc hcong
-  have hb := kummer_bound_of_pow_dvd (p := p) (s := t + 1) hmod.dvd
+  have hmod := kummer_pow_modEq_path hc hcong
+  have hb := kummer_bound_of_pow_dvd_path (p := p) (s := t + 1) hmod.dvd
   simpa [Int.cast_sub, Nat.cast_pow, Nat.cast_add, Nat.cast_one] using hb
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_power_difference_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_power_difference_bound := @_root_.kummer_power_difference_bound_path
+
 
 /--
 [kummer_beta_difference_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-private lemma kummer_beta_difference_bound {p m n t : ℕ} [Fact (Nat.Prime p)]
+private lemma kummer_beta_difference_bound_path {p m n t : ℕ} [Fact (Nat.Prime p)]
   (hm_dvd : ¬(p - 1) ∣ m) (hn_dvd : ¬(p - 1) ∣ n)
   (hcong : m ≡ n [MOD (p - 1) * p ^ t]) :
   kummer_padicBound p ((t : ℤ) + 1) (kummer_beta p m - kummer_beta p n) := by
-  have hp2 := kummer_prime_ne_two hm_dvd
-  have hm := kummer_index_pos hm_dvd
-  have hn := kummer_index_pos hn_dvd
-  obtain ⟨c, hc, hcpos, hcunit⟩ := kummer_exists_generator p
+  have hp2 := main hm_dvd
+  have hm := kummer_index_pos_path hm_dvd
+  have hn := kummer_index_pos_path hn_dvd
+  obtain ⟨c, hc, hcpos, hcunit⟩ := kummer_exists_generator_path p
   have hmunit := hcunit m hm_dvd
   have hnunit := hcunit n hn_dvd
   let s := t + 2 * m + 2 * n + 4
   have hs : 0 < s := by simp [s]
-  have hAm0 := kummer_modified_bound (p := p) (s := s) (c := c) (k := m)
+  have hAm0 := kummer_modified_bound_path (p := p) (s := s) (c := c) (k := m)
     hp2 hc hcpos hs hm
-  have hAn0 := kummer_modified_bound (p := p) (s := s) (c := c) (k := n)
+  have hAn0 := kummer_modified_bound_path (p := p) (s := s) (c := c) (k := n)
     hp2 hc hcpos hs hn
   have hAm : kummer_padicBound p ((t : ℤ) + 1)
       (((c : ℚ) ^ m - 1) * kummer_beta p m -
         (c : ℚ) ^ (m - 1) * kummer_U p s c m) := by
-    apply kummer_bound_mono _ hAm0
+    apply kummer_bound_mono_path _ hAm0
     dsimp [s]
     omega
   have hAn : kummer_padicBound p ((t : ℤ) + 1)
       (((c : ℚ) ^ n - 1) * kummer_beta p n -
         (c : ℚ) ^ (n - 1) * kummer_U p s c n) := by
-    apply kummer_bound_mono _ hAn0
+    apply kummer_bound_mono_path _ hAn0
     dsimp [s]
     omega
   have hbetaN : padicNorm p (kummer_beta p n) ≤ 1 := by
-    apply kummer_beta_norm_le_one (c := c) (e := (t : ℤ) + 1)
+    apply kummer_beta_norm_le_one_path (c := c) (e := (t : ℤ) + 1)
       (X := c ^ (n - 1) * kummer_U p s c n) hcpos hnunit (by omega)
     simpa [Nat.cast_mul, Nat.cast_pow] using hAn
   have hbetaN0 : kummer_padicBound p 0 (kummer_beta p n) := by
     simpa [kummer_padicBound] using hbetaN
-  have hX := kummer_approximants_bound (s := s) hc hm hn hcong
-  have hcdiff := kummer_power_difference_bound hc hcong
+  have hX := kummer_approximants_bound_path (s := s) hc hm hn hcong
+  have hcdiff := kummer_power_difference_bound_path hc hcong
   have hcorr : kummer_padicBound p ((t : ℤ) + 1)
       (((c : ℚ) ^ n - (c : ℚ) ^ m) * kummer_beta p n) := by
-    simpa using kummer_bound_mul hcdiff hbetaN0
+    simpa using kummer_bound_mul_path hcdiff hbetaN0
   have htotal : kummer_padicBound p ((t : ℤ) + 1)
       (((c : ℚ) ^ m - 1) * (kummer_beta p m - kummer_beta p n)) := by
-    have hsum := kummer_bound_add (kummer_bound_add (kummer_bound_sub hAm hAn) hX) hcorr
+    have hsum := kummer_bound_add_path (kummer_bound_add_path (kummer_bound_sub_path hAm hAn) hX) hcorr
     have heq : ((c : ℚ) ^ m - 1) * (kummer_beta p m - kummer_beta p n) =
         ((((c : ℚ) ^ m - 1) * kummer_beta p m -
             (c : ℚ) ^ (m - 1) * kummer_U p s c m) -
@@ -912,15 +1015,18 @@ private lemma kummer_beta_difference_bound {p m n t : ℕ} [Fact (Nat.Prime p)]
   rw [kummer_padicBound, padicNorm.mul, hunitNorm, one_mul] at htotal
   exact htotal
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kummer_beta_difference_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
+-/
+public abbrev MetaMathlibExt.kummer_beta_difference_bound := @_root_.kummer_beta_difference_bound_path
+
 
 /--
 [kummer_congruence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean)
 -/
 @[path]
-lemma kummer_congruence
+private lemma kummer_congruence_path
   {p m n t : ℕ} [Fact (Nat.Prime p)]
 -- given
   (hm_dvd : ¬ (p - 1) ∣ m)
@@ -935,7 +1041,7 @@ lemma kummer_congruence
 -- proof
   change kummer_beta p m = kummer_beta p n ∨
     (t : ℤ) + 1 ≤ padicValRat p (kummer_beta p m - kummer_beta p n)
-  have hbound := kummer_beta_difference_bound hm_dvd hn_dvd hcong
+  have hbound := kummer_beta_difference_bound_path hm_dvd hn_dvd hcong
   by_cases hzero : kummer_beta p m = kummer_beta p n
   · exact Or.inl hzero
   · right
@@ -945,8 +1051,6 @@ lemma kummer_congruence
     have hexp := (zpow_le_zpow_iff_right₀ hpq).mp hbound
     omega
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

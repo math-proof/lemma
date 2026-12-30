@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.ZeroDivisorGraph
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.ZeroDivisorGraph
 open ZeroDivisorGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ZeroDivisorGraph
 
 /--
 [exists_vertex_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ZeroDivisorGraph.lean)
 -/
 @[path]
-lemma exists_vertex_iff
+private lemma main
   {R : Type u} [CommRing R]
   {r : R} :
 -- imply
@@ -22,13 +23,18 @@ lemma exists_vertex_iff
   · rintro ⟨h0, hmem⟩
     exact ⟨⟨r, h0, hmem⟩, rfl⟩
 
-end ZeroDivisorGraph
+
+/--
+[exists_vertex_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ZeroDivisorGraph.lean)
+-/
+public abbrev ZeroDivisorGraph.exists_vertex_iff := @_root_.main
+
 
 /--
 [adj_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ZeroDivisorGraph.lean)
 -/
 @[path]
-lemma adj_iff
+private lemma adj_iff_path
   {R : Type u} [CommRing R]
   {v w : Vertex R} :
 -- imply
@@ -44,6 +50,5 @@ lemma adj_iff
     exact ⟨hne, Or.inl h⟩
 
 
-
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

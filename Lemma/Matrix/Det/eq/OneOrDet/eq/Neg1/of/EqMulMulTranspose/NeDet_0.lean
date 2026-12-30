@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Garrett
 
 /--
 [isometry_det_eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsometryDet.lean)
 -/
 @[path]
-lemma isometry_det_eq_one_or_neg_one
+private lemma main
   [DecidableEq n]
   [Fintype n]
   [CommRing R]
@@ -36,15 +37,19 @@ lemma isometry_det_eq_one_or_neg_one
     rw [this, h4, zero_add]
   exact sq_eq_one_iff.mp h5
 
-end Garrett
 
-namespace Garrett
+/--
+[isometry_det_eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsometryDet.lean)
+-/
+public abbrev Garrett.isometry_det_eq_one_or_neg_one := @_root_.main
+
+
 
 /--
 [isometry_det_sq_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsometryDet.lean)
 -/
 @[path]
-lemma isometry_det_sq_eq_one
+private lemma isometry_det_sq_eq_one_path
   [DecidableEq n]
   [Fintype n]
   [CommRing R]
@@ -56,9 +61,8 @@ lemma isometry_det_sq_eq_one
 -- imply
   g.det ^ 2 = 1 := by
 -- proof
-  exact (sq_eq_one_iff.mpr (isometry_det_eq_one_or_neg_one hQ hiso))
-
-end Garrett
+  exact (sq_eq_one_iff.mpr (main hQ hiso))
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

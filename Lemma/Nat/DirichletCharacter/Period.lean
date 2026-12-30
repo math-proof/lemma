@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.DirichletCharacter.Period
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.DirichletCharacter.Period
 open MonoidHom
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
 /--
 [chi_neg_one_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 -/
 @[path]
-private lemma chi_neg_one_ne_zero {χ : ℤ →* R} [Nontrivial R] :
+private lemma main {χ : ℤ →* R} [Nontrivial R] :
   χ (-1) ≠ 0 := by
   have hsq : χ (-1) * χ (-1) = 1 := by
     rw [← map_mul, show (-1 : ℤ) * -1 = 1 by norm_num, map_one]
@@ -19,16 +20,19 @@ private lemma chi_neg_one_ne_zero {χ : ℤ →* R} [Nontrivial R] :
   rw [hz, zero_mul] at hsq
   exact one_ne_zero hsq.symm
 
-end MonoidHom
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
+
+
+/--
+[chi_neg_one_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
+-/
+public abbrev MonoidHom.chi_neg_one_ne_zero := @_root_.main
 /--
 [chi_natAbs_ne_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 -/
 @[path]
-private lemma chi_natAbs_ne_zero_iff {χ : ℤ →* R} [Nontrivial R]
+private lemma chi_natAbs_ne_zero_iff_path {χ : ℤ →* R} [Nontrivial R]
   [IsCancelMulZero R] (n : ℤ) :
   χ n ≠ 0 ↔ χ ((n.natAbs : ℕ) : ℤ) ≠ 0 := by
   set N : ℕ := n.natAbs with hN
@@ -38,31 +42,37 @@ private lemma chi_natAbs_ne_zero_iff {χ : ℤ →* R} [Nontrivial R]
       rw [show (-((N : ℕ) : ℤ)) = (-1) * ((N : ℕ) : ℤ) by ring, map_mul]
     rw [h, hmap]
     exact ⟨fun hne h0 => hne (by rw [h0, mul_zero]),
-      fun hne => mul_ne_zero chi_neg_one_ne_zero hne⟩
+      fun hne => mul_ne_zero main hne⟩
 
-end MonoidHom
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
+
+
+/--
+[chi_natAbs_ne_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
+-/
+public abbrev MonoidHom.chi_natAbs_ne_zero_iff := @_root_.chi_natAbs_ne_zero_iff_path
 /--
 [isCoprime_natAbs_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 -/
 @[path]
-private lemma isCoprime_natAbs_iff (m : ℕ) (n : ℤ) :
+private lemma isCoprime_natAbs_iff_path (m : ℕ) (n : ℤ) :
   IsCoprime (m : ℤ) n ↔ Nat.Coprime m n.natAbs := by
   rw [Int.isCoprime_iff_nat_coprime, Int.natAbs_natCast]
 
-end MonoidHom
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
 /--
 [period_dvd_of_min](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 `d % m` inherits periodicity, so minimality forces it to vanish). -/
+
+
+/--
+[isCoprime_natAbs_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
+-/
+public abbrev MonoidHom.isCoprime_natAbs_iff := @_root_.isCoprime_natAbs_iff_path
 @[path]
-private lemma period_dvd_of_min {χ : ℤ →* R} {m : ℕ} (hm : 0 < m)
+private lemma period_dvd_of_min_path {χ : ℤ →* R} {m : ℕ} (hm : 0 < m)
   (hper : Function.Periodic χ (m : ℤ))
   (hmin : ∀ d : ℕ, 0 < d → Function.Periodic χ (d : ℤ) → m ≤ d)
   {d : ℕ} (hdper : Function.Periodic χ (d : ℤ)) : m ∣ d := by
@@ -83,16 +93,16 @@ private lemma period_dvd_of_min {χ : ℤ →* R} {m : ℕ} (hm : 0 < m)
   have hlt := Nat.mod_lt d hm
   omega
 
-end MonoidHom
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
+
+
+public abbrev MonoidHom.period_dvd_of_min := @_root_.period_dvd_of_min_path
 /--
 [periodic_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 -/
 @[path]
-private lemma periodic_of_dvd {χ : ℤ →* R} {m m' : ℕ}
+private lemma periodic_of_dvd_path {χ : ℤ →* R} {m m' : ℕ}
   (hper : Function.Periodic χ (m : ℤ)) (h : m ∣ m') :
   Function.Periodic χ ((m' : ℕ) : ℤ) := by
   obtain ⟨t, rfl⟩ := h
@@ -101,55 +111,64 @@ private lemma periodic_of_dvd {χ : ℤ →* R} {m m' : ℕ}
   rw [hcast]
   exact hper.nat_mul t
 
-end MonoidHom
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
+
+
+/--
+[periodic_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
+-/
+public abbrev MonoidHom.periodic_of_dvd := @_root_.periodic_of_dvd_path
 /--
 [periodic_eq_of_add_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 -/
 @[path]
-private lemma periodic_eq_of_add_mul {χ : ℤ →* R} {m : ℕ}
+private lemma periodic_eq_of_add_mul_path {χ : ℤ →* R} {m : ℕ}
   (hper : Function.Periodic χ (m : ℤ)) (a t : ℤ) :
   χ (a + (m : ℤ) * t) = χ a := by
   have h := hper.zsmul t a
   rw [Int.zsmul_eq_mul, mul_comm t] at h
   exact h
 
-end MonoidHom
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
+
+
+/--
+[periodic_eq_of_add_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
+-/
+public abbrev MonoidHom.periodic_eq_of_add_mul := @_root_.periodic_eq_of_add_mul_path
 /--
 [periodic_eq_of_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 -/
 @[path]
-private lemma periodic_eq_of_modEq {χ : ℤ →* R} {m : ℕ}
+private lemma periodic_eq_of_modEq_path {χ : ℤ →* R} {m : ℕ}
   (hper : Function.Periodic χ (m : ℤ)) {a b : ℤ}
   (h : a ≡ b [ZMOD (m : ℤ)]) : χ a = χ b := by
   obtain ⟨t, ht⟩ := Int.modEq_iff_dvd.mp h
   have hba : b = a + (m : ℤ) * t := by rw [← ht]; ring
   rw [hba]
-  exact (periodic_eq_of_add_mul hper a t).symm
+  exact (periodic_eq_of_add_mul_path hper a t).symm
 
-end MonoidHom
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
 /--
 [nonzero_imp_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 would give `χ p ≠ 0` (else `χ n = 0`) while `m / p` is a smaller period
 (cancelling the nonzero `χ p`). -/
+
+
+/--
+[periodic_eq_of_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
+-/
+public abbrev MonoidHom.periodic_eq_of_modEq := @_root_.periodic_eq_of_modEq_path
 @[path]
-private lemma nonzero_imp_coprime {χ : ℤ →* R} [IsCancelMulZero R] {m : ℕ}
+private lemma nonzero_imp_coprime_path {χ : ℤ →* R} [IsCancelMulZero R] {m : ℕ}
   (hm : 0 < m)
   (hper : Function.Periodic χ (m : ℤ))
   (hmin : ∀ d : ℕ, 0 < d → Function.Periodic χ (d : ℤ) → m ≤ d)
   {n : ℤ} (hn : χ n ≠ 0) : IsCoprime (m : ℤ) n := by
-  rw [isCoprime_natAbs_iff]
+  rw [isCoprime_natAbs_iff_path]
   by_contra hnc
   obtain ⟨p, hpprime, hpm, hpn⟩ := Nat.Prime.not_coprime_iff_dvd.mp hnc
   have hpdvd : (p : ℤ) ∣ n := Int.natCast_dvd.mpr hpn
@@ -175,27 +194,27 @@ private lemma nonzero_imp_coprime {χ : ℤ →* R} [IsCancelMulZero R] {m : ℕ
   have hle := hmin _ hdivpos hperdiv
   omega
 
-end MonoidHom
-
-namespace MonoidHom
 
 variable [MonoidWithZero R]
 /--
 [coprime_imp_nonzero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 `N ^ φ ≡ 1 [MOD m]`, so `χ N ^ φ = χ 1 = 1`. -/
+
+
+public abbrev MonoidHom.nonzero_imp_coprime := @_root_.nonzero_imp_coprime_path
 @[path]
-private lemma coprime_imp_nonzero {χ : ℤ →* R} [Nontrivial R]
+private lemma coprime_imp_nonzero_path {χ : ℤ →* R} [Nontrivial R]
   [IsCancelMulZero R] {m : ℕ} (hm : 0 < m)
   (hper : Function.Periodic χ (m : ℤ))
   {n : ℤ} (hcop : IsCoprime (m : ℤ) n) : χ n ≠ 0 := by
-  rw [chi_natAbs_ne_zero_iff]
-  have hcopN : Nat.Coprime m n.natAbs := (isCoprime_natAbs_iff m n).mp hcop
+  rw [chi_natAbs_ne_zero_iff_path]
+  have hcopN : Nat.Coprime m n.natAbs := (isCoprime_natAbs_iff_path m n).mp hcop
   intro h0
   have heuler : n.natAbs ^ m.totient ≡ 1 [MOD m] :=
     Nat.ModEq.pow_totient hcopN.symm
   have htot : 0 < m.totient := Nat.totient_pos.mpr hm
   have hχpow : χ ((n.natAbs ^ m.totient : ℕ) : ℤ) = χ 1 := by
-    apply periodic_eq_of_modEq hper
+    apply periodic_eq_of_modEq_path hper
     have hI := Int.natCast_modEq_iff.mpr heuler
     rw [Nat.cast_one] at hI
     exact hI
@@ -206,15 +225,15 @@ private lemma coprime_imp_nonzero {χ : ℤ →* R} [Nontrivial R]
   rw [h0pow] at hχpow
   exact one_ne_zero hχpow.symm
 
-end MonoidHom
 
-namespace MonoidHom
+public abbrev MonoidHom.coprime_imp_nonzero := @_root_.coprime_imp_nonzero_path
+
 
 /--
 [isDirichletCharacterModulus_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 -/
 @[path]
-lemma isDirichletCharacterModulus_iff
+private lemma isDirichletCharacterModulus_iff_path
   [MonoidWithZero R] [Nontrivial R] [IsCancelMulZero R]
   {χ : ℤ →* R}
   {m m' : ℕ}
@@ -229,7 +248,7 @@ lemma isDirichletCharacterModulus_iff
   constructor
   · intro hchar
     obtain ⟨hper', hnonzero⟩ := hchar
-    refine ⟨period_dvd_of_min hm hper hmin hper', ?_⟩
+    refine ⟨period_dvd_of_min_path hm hper hmin hper', ?_⟩
     rw [Nat.exists_dvd_pow_iff (ne_of_gt hm') (ne_of_gt hm)]
     intro p hp
     rw [Nat.mem_primeFactors] at hp ⊢
@@ -237,18 +256,18 @@ lemma isDirichletCharacterModulus_iff
     refine ⟨hpprime, ?_, ne_of_gt hm⟩
     by_contra hdiv
     have hcop : Nat.Coprime m p := (hpprime.coprime_iff_not_dvd.mpr hdiv).symm
-    have hχp : χ (p : ℤ) ≠ 0 := coprime_imp_nonzero hm hper hcop.isCoprime
+    have hχp : χ (p : ℤ) ≠ 0 := coprime_imp_nonzero_path hm hper hcop.isCoprime
     have hncop : ¬ IsCoprime ((m' : ℕ) : ℤ) ((p : ℕ) : ℤ) := by
       rw [Nat.isCoprime_iff_coprime]
       exact fun hcop' => (hpprime.coprime_iff_not_dvd.mp hcop'.symm) hpdvd
     exact hncop ((hnonzero _).mp hχp)
   · intro hchar
     obtain ⟨hdvd, k, hk⟩ := hchar
-    have hper' : Function.Periodic χ ((m' : ℕ) : ℤ) := periodic_of_dvd hper hdvd
+    have hper' : Function.Periodic χ ((m' : ℕ) : ℤ) := periodic_of_dvd_path hper hdvd
     refine ⟨hper', fun n => ?_⟩
     constructor
     · intro hne
-      have hcopm := nonzero_imp_coprime hm hper hmin hne
+      have hcopm := nonzero_imp_coprime_path hm hper hmin hne
       have hmk : IsCoprime (((m ^ k : ℕ)) : ℤ) n := by
         rw [Nat.cast_pow]
         exact hcopm.pow_left
@@ -256,17 +275,20 @@ lemma isDirichletCharacterModulus_iff
     · intro hcop
       have hcopm : IsCoprime ((m : ℕ) : ℤ) n :=
         hcop.of_isCoprime_of_dvd_left (by exact_mod_cast hdvd)
-      exact coprime_imp_nonzero hm hper hcopm
+      exact coprime_imp_nonzero_path hm hper hcopm
 
-end MonoidHom
 
-namespace MonoidHom
+/--
+[isDirichletCharacterModulus_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
+-/
+public abbrev MonoidHom.isDirichletCharacterModulus_iff := @_root_.isDirichletCharacterModulus_iff_path
+
 
 /--
 [isDirichletCharacterModulus_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Period.lean)
 -/
 @[path]
-lemma isDirichletCharacterModulus_self
+private lemma isDirichletCharacterModulus_self_path
   [MonoidWithZero R] [Nontrivial R] [IsCancelMulZero R]
   {χ : ℤ →* R}
   {m : ℕ}
@@ -277,11 +299,9 @@ lemma isDirichletCharacterModulus_self
 -- imply
   χ.IsDirichletCharacterModulus m := by
 -- proof
-  rw [isDirichletCharacterModulus_iff hm hper hmin hm]
+  rw [isDirichletCharacterModulus_iff_path hm hper hmin hm]
   exact ⟨dvd_rfl, 1, by simp⟩
-
-end MonoidHom
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

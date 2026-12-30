@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Finset Fintype
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [kst_degree_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_degree_sum {m n : ℕ} (G : SimpleGraph (Fin m ⊕ Fin n))
+private lemma main {m n : ℕ} (G : SimpleGraph (Fin m ⊕ Fin n))
   [DecidableRel G.Adj] (hG : G ≤ completeBipartiteGraph (Fin m) (Fin n)) :
   ∑ u : Fin m, G.degree (.inl u) = #G.edgeFinset := by
   let left : Finset (Fin m ⊕ Fin n) :=
@@ -23,15 +24,19 @@ private lemma kst_degree_sum {m n : ℕ} (G : SimpleGraph (Fin m ⊕ Fin n))
     simpa [left, right] using hB₀
   simpa [left] using SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges hB
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_degree_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_degree_sum := @_root_.main
+
+
 
 /--
 [kst_card_right_neighbors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_card_right_neighbors {m n : ℕ} (G : SimpleGraph (Fin m ⊕ Fin n))
+private lemma kst_card_right_neighbors_path {m n : ℕ} (G : SimpleGraph (Fin m ⊕ Fin n))
   [DecidableRel G.Adj] (hG : G ≤ completeBipartiteGraph (Fin m) (Fin n)) (u : Fin m) :
   #{w : Fin n | G.Adj (.inl u) (.inr w)} = G.degree (.inl u) := by
   let emb : Fin n ↪ Fin m ⊕ Fin n := ⟨Sum.inr, Sum.inr_injective⟩
@@ -49,15 +54,19 @@ private lemma kst_card_right_neighbors {m n : ℕ} (G : SimpleGraph (Fin m ⊕ F
     | inr w => simp [SimpleGraph.mem_neighborFinset, emb, neighbors]
   rw [← SimpleGraph.card_neighborFinset_eq_degree, hneighbors, Finset.card_map]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_card_right_neighbors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_card_right_neighbors := @_root_.kst_card_right_neighbors_path
+
+
 
 /--
 [kst_common_left_neighbors_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_common_left_neighbors_le {m n s t : ℕ}
+private lemma kst_common_left_neighbors_le_path {m n s t : ℕ}
   (G : SimpleGraph (Fin m ⊕ Fin n)) [DecidableRel G.Adj]
   (hs : 1 ≤ s) (hfree : (completeBipartiteGraph (Fin s) (Fin t)).Free G)
   (T : Finset (Fin n)) (hT : #T = t) :
@@ -85,15 +94,19 @@ private lemma kst_common_left_neighbors_le {m n s t : ℕ}
       simpa only [common, Finset.mem_filter, Finset.mem_univ, true_and] using hucommon
     exact hucommon' w hw
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_common_left_neighbors_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_common_left_neighbors_le := @_root_.kst_common_left_neighbors_le_path
+
+
 
 /--
 [kst_sum_choose_degree_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_sum_choose_degree_le {m n s t : ℕ}
+private lemma kst_sum_choose_degree_le_path {m n s t : ℕ}
   (G : SimpleGraph (Fin m ⊕ Fin n)) [DecidableRel G.Adj]
   (hG : G ≤ completeBipartiteGraph (Fin m) (Fin n)) (hs : 1 ≤ s)
   (hfree : (completeBipartiteGraph (Fin s) (Fin t)).Free G) :
@@ -101,7 +114,7 @@ private lemma kst_sum_choose_degree_le {m n s t : ℕ}
   let N (u : Fin m) : Finset (Fin n) := {w | G.Adj (.inl u) (.inr w)}
   let subsets : Finset (Finset (Fin n)) := Finset.univ.powersetCard t
   have hdegree (u : Fin m) : #(N u) = G.degree (.inl u) := by
-    exact kst_card_right_neighbors G hG u
+    exact kst_card_right_neighbors_path G hG u
   calc
     ∑ u : Fin m, (G.degree (.inl u)).choose t =
       ∑ u : Fin m, #((N u).powersetCard t) := by
@@ -124,20 +137,24 @@ private lemma kst_sum_choose_degree_le {m n s t : ℕ}
     _ ≤ ∑ _T ∈ subsets, (s - 1) := by
       apply Finset.sum_le_sum
       intro T hT
-      apply kst_common_left_neighbors_le G hs hfree T
+      apply kst_common_left_neighbors_le_path G hs hfree T
       simpa [subsets] using (Finset.mem_powersetCard.mp hT).2
     _ = (s - 1) * n.choose t := by
       simp [subsets, Finset.card_powersetCard, Nat.mul_comm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_sum_choose_degree_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_sum_choose_degree_le := @_root_.kst_sum_choose_degree_le_path
+
+
 
 /--
 [kst_shift_pow_mul_choose_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_shift_pow_mul_choose_le {d n t : ℕ} (hdn : d ≤ n) :
+private lemma kst_shift_pow_mul_choose_le_path {d n t : ℕ} (hdn : d ≤ n) :
   ((d + 1 - t : ℕ) : ℝ) ^ t * (n.choose t : ℝ) ≤
     ((n + 1 - t : ℕ) : ℝ) ^ t * (d.choose t : ℝ) := by
   by_cases htd : t ≤ d
@@ -183,15 +200,19 @@ private lemma kst_shift_pow_mul_choose_le {d n t : ℕ} (hdn : d ≤ n) :
     rw [this, Nat.cast_zero, zero_pow (Nat.ne_of_gt ht), zero_mul]
     positivity
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_shift_pow_mul_choose_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_shift_pow_mul_choose_le := @_root_.kst_shift_pow_mul_choose_le_path
+
+
 
 /--
 [kst_shifted_moment_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_shifted_moment_le {m n s t : ℕ}
+private lemma kst_shifted_moment_le_path {m n s t : ℕ}
   (G : SimpleGraph (Fin m ⊕ Fin n)) [DecidableRel G.Adj]
   (htn : t ≤ n) (hs : 1 ≤ s)
   (hG : G ≤ completeBipartiteGraph (Fin m) (Fin n))
@@ -201,12 +222,12 @@ private lemma kst_shifted_moment_le {m n s t : ℕ}
   let x (u : Fin m) : ℝ := ((G.degree (.inl u) + 1 - t : ℕ) : ℝ)
   let y : ℝ := ((n + 1 - t : ℕ) : ℝ)
   have hdegree (u : Fin m) : G.degree (.inl u) ≤ n := by
-    rw [← kst_card_right_neighbors G hG u]
+    rw [← kst_card_right_neighbors_path G hG u]
     simpa using Finset.card_le_card
       (Finset.filter_subset (fun w : Fin n ↦ G.Adj (.inl u) (.inr w)) Finset.univ)
   have hterm (u : Fin m) :
     x u ^ t * (n.choose t : ℝ) ≤ y ^ t * (G.degree (.inl u)).choose t := by
-    exact kst_shift_pow_mul_choose_le (hdegree u)
+    exact kst_shift_pow_mul_choose_le_path (hdegree u)
   have hterms :
     (∑ u : Fin m, x u ^ t) * (n.choose t : ℝ) ≤
       y ^ t * ∑ u : Fin m, ((G.degree (.inl u)).choose t : ℝ) := by
@@ -217,7 +238,7 @@ private lemma kst_shifted_moment_le {m n s t : ℕ}
         exact Finset.sum_le_sum fun u _ ↦ hterm u
       _ = y ^ t * ∑ u : Fin m, ((G.degree (.inl u)).choose t : ℝ) := by
         rw [Finset.mul_sum]
-  have hcount := kst_sum_choose_degree_le G hG hs hfree
+  have hcount := kst_sum_choose_degree_le_path G hG hs hfree
   have hcount' :
     (∑ u : Fin m, ((G.degree (.inl u)).choose t : ℝ)) ≤
       ((s - 1 : ℕ) : ℝ) * (n.choose t : ℝ) := by
@@ -227,15 +248,19 @@ private lemma kst_shifted_moment_le {m n s t : ℕ}
   dsimp only [x, y] at hcombined ⊢
   nlinarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_shifted_moment_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_shifted_moment_le := @_root_.kst_shifted_moment_le_path
+
+
 
 /--
 [kst_excess_pow_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_excess_pow_le {m n s t : ℕ}
+private lemma kst_excess_pow_le_path {m n s t : ℕ}
   (G : SimpleGraph (Fin m ⊕ Fin n)) [DecidableRel G.Adj]
   (ht : 0 < t) (htn : t ≤ n) (hs : 1 ≤ s)
   (hG : G ≤ completeBipartiteGraph (Fin m) (Fin n))
@@ -250,7 +275,7 @@ private lemma kst_excess_pow_le {m n s t : ℕ}
   have hsumNat :
     #G.edgeFinset ≤ shiftSum + (t - 1) * m := by
     calc
-      #G.edgeFinset = ∑ u : Fin m, G.degree (.inl u) := (kst_degree_sum G hG).symm
+      #G.edgeFinset = ∑ u : Fin m, G.degree (.inl u) := (main G hG).symm
       _ ≤ ∑ u : Fin m, ((G.degree (.inl u) + 1 - t) + (t - 1)) := by
         exact Finset.sum_le_sum (s := Finset.univ) fun u _ ↦ hpoint u
       _ = shiftSum + (t - 1) * m := by
@@ -273,7 +298,7 @@ private lemma kst_excess_pow_le {m n s t : ℕ}
     (s := (Finset.univ : Finset (Fin m))) (f := x) (fun _ _ ↦ by positivity) (t - 1)
   have htadd : t - 1 + 1 = t := Nat.sub_add_cancel ht1
   simp only [htadd, Finset.card_univ, Fintype.card_fin] at hmean
-  have hmoment := kst_shifted_moment_le G htn hs hG hfree
+  have hmoment := kst_shifted_moment_le_path G htn hs hG hfree
   have hmoment' :
     ∑ u : Fin m, x u ^ t ≤ ((s : ℝ) - 1) * ((n : ℝ) - t + 1) ^ t := by
     have hsCast : ((s - 1 : ℕ) : ℝ) = (s : ℝ) - 1 := by
@@ -289,15 +314,19 @@ private lemma kst_excess_pow_le {m n s t : ℕ}
   exact (pow_le_pow_left₀ hqnonneg hqsum t).trans <| by
     simpa [mul_assoc, mul_left_comm, mul_comm] using hmean'
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_excess_pow_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_excess_pow_le := @_root_.kst_excess_pow_le_path
+
+
 
 /--
 [kst_root_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_root_bound {a b c q : ℝ} {t : ℕ}
+private lemma kst_root_bound_path {a b c q : ℝ} {t : ℕ}
   (ht : 0 < t) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 < c) (hq : 0 ≤ q)
   (h : q ^ t ≤ a * b ^ t * c ^ (t - 1)) :
   q ≤ Real.rpow a (1 / (t : ℝ)) * b * Real.rpow c (1 - 1 / (t : ℝ)) := by
@@ -325,15 +354,19 @@ private lemma kst_root_bound {a b c q : ℝ} {t : ℕ}
     _ = Real.rpow a (1 / (t : ℝ)) * b * Real.rpow c (1 - 1 / (t : ℝ)) := by
       rw [one_div]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_root_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_root_bound := @_root_.kst_root_bound_path
+
+
 
 /--
 [kst_fixed_graph_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-private lemma kst_fixed_graph_bound {m n s t : ℕ}
+private lemma kst_fixed_graph_bound_path {m n s t : ℕ}
   (G : SimpleGraph (Fin m ⊕ Fin n)) [DecidableRel G.Adj]
   (ht : 0 < t) (hs : 1 ≤ s) (htn : t ≤ n)
   (hG : G ≤ completeBipartiteGraph (Fin m) (Fin n))
@@ -353,7 +386,7 @@ private lemma kst_fixed_graph_bound {m n s t : ℕ}
   by_cases hm : m = 0
   · subst m
     have hedge : #G.edgeFinset = 0 := by
-      simpa only [Fintype.sum_empty] using (kst_degree_sum G hG).symm
+      simpa only [Fintype.sum_empty] using (main G hG).symm
     rw [hedge, Nat.cast_zero]
     norm_num at hfirst ⊢
     exact hfirst
@@ -361,19 +394,23 @@ private lemma kst_fixed_graph_bound {m n s t : ℕ}
     by_cases hedge : (#G.edgeFinset : ℝ) ≤ ((t : ℝ) - 1) * m
     · linarith
     · have hedge' : ((t : ℝ) - 1) * m < (#G.edgeFinset : ℝ) := lt_of_not_ge hedge
-      have hpow := kst_excess_pow_le G ht htn hs hG hfree hedge'
-      have hroot := kst_root_bound ht ha hb hmReal (by linarith) hpow
+      have hpow := kst_excess_pow_le_path G ht htn hs hG hfree hedge'
+      have hroot := kst_root_bound_path ht ha hb hmReal (by linarith) hpow
       linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kst_fixed_graph_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
+-/
+public abbrev MetaMathlibExt.kst_fixed_graph_bound := @_root_.kst_fixed_graph_bound_path
+
+
 
 /--
 [kovari_sos_turan](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/KovariSosTuran.lean)
 -/
 @[path]
-lemma kovari_sos_turan
+private lemma kovari_sos_turan_path
   {m n s t : ℕ}
 -- given
   (ht : 0 < t)
@@ -404,10 +441,8 @@ lemma kovari_sos_turan
     (V := Fin m) (W := Fin n) (α := Fin s) (β := Fin t)
     (by simp) (by simp) (by simp) (by simp) hrhs).2
   intro G _ hG hfree
-  exact kst_fixed_graph_bound G ht hs htn hG hfree
-
-end MetaMathlibExt
+  exact kst_fixed_graph_bound_path G ht hs htn hG hfree
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

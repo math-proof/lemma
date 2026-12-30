@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialGeometry.code.ClosedCurves
-import Lemma.Real.Atlas.v1.DifferentialGeometry.code.ClosedCurves
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialGeometry.code.ClosedCurves
+public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.ClosedCurves
 open MeasureTheory Real Set Filter Topology
 open Real ClosedCurves
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SturmHurwitz
 
 /--
 [sin_half_diff_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
 -/
 @[path]
-lemma sin_half_diff_ne_zero
+private lemma main
   {t₁ t₂ : ℝ}
 -- given
   (ht₁ : t₁ ∈ Ico 0 (2 * π))
@@ -35,15 +36,18 @@ lemma sin_half_diff_ne_zero
     omega
   simp [hn0] at hn; exact hne (by linarith)
 
-end SturmHurwitz
 
-namespace SturmHurwitz
+/--
+[sin_half_diff_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
+-/
+public abbrev SturmHurwitz.sin_half_diff_ne_zero := @_root_.main
+
 
 /--
 [periodic_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
 -/
 @[path]
-lemma periodic_deriv
+private lemma periodic_deriv_path
   {g : ℝ → ℝ}
 -- given
   (hdiff : Differentiable ℝ g)
@@ -58,15 +62,18 @@ lemma periodic_deriv
   rw [show (fun s => g (s + 2 * π)) = g from funext hper] at lhs
   exact lhs.unique (hdiff t).hasDerivAt
 
-end SturmHurwitz
 
-namespace SturmHurwitz
+/--
+[periodic_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
+-/
+public abbrev SturmHurwitz.periodic_deriv := @_root_.periodic_deriv_path
+
 
 /--
 [ibp_deriv_cos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
 -/
 @[path]
-lemma ibp_deriv_cos
+private lemma ibp_deriv_cos_path
   {g : ℝ → ℝ}
 -- given
   (hdiff : Differentiable ℝ g)
@@ -94,15 +101,18 @@ lemma ibp_deriv_cos
     rw [this, intervalIntegral.integral_neg]
   linarith [hsplit, hneg]
 
-end SturmHurwitz
 
-namespace SturmHurwitz
+/--
+[ibp_deriv_cos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
+-/
+public abbrev SturmHurwitz.ibp_deriv_cos := @_root_.ibp_deriv_cos_path
+
 
 /--
 [ibp_deriv_sin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
 -/
 @[path]
-lemma ibp_deriv_sin
+private lemma ibp_deriv_sin_path
   {g : ℝ → ℝ}
 -- given
   (hdiff : Differentiable ℝ g)
@@ -123,18 +133,20 @@ lemma ibp_deriv_sin
       ((hcont_g'.mul continuous_sin).intervalIntegrable 0 (2*π))
       ((hcont_g.mul continuous_cos).intervalIntegrable 0 (2*π))
   linarith [hsplit]
-end SturmHurwitz
-namespace FourVertex
 open Real ClosedCurves
 
 
-namespace FourVertex
+/--
+[ibp_deriv_sin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
+-/
+public abbrev SturmHurwitz.ibp_deriv_sin := @_root_.ibp_deriv_sin_path
+
 
 /--
 [angle_parametrization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/FourVertex.lean)
 -/
 @[path]
-lemma angle_parametrization
+private lemma angle_parametrization_path
   {c : ℝ → Fin 2 → ℝ}
   {T : ℝ}
 -- given
@@ -228,7 +240,6 @@ lemma angle_parametrization
     exact curvature_eq_inv_speed_of_angle_param d t hd_smooth (hd_reg t) (hd_unit_tangent t)
   exact ⟨d, hd_closed, hd_curv_pos, hd_unit_tangent, hd_curv_eq⟩
 
-end FourVertex
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

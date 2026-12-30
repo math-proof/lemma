@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLn.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLn.Part3
 open GLnBuilding
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace GLnBuilding
 
 /--
 [typeA](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/GLn.lean)
 -/
 @[path]
-private lemma typeA
+private lemma main
   [Field k]
   {n : Nat} :
 -- imply
@@ -30,7 +31,6 @@ private lemma typeA
     simp only [coxeterMatrixA]
     split_ifs <;> first | rfl | (exfalso; omega)
 
-end GLnBuilding
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

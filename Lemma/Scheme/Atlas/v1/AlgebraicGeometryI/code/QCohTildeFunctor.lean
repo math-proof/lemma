@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Submodule
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace QCohTildeFunctor
 
 /--
 [element_zero_of_localization_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/QCohTildeFunctor.lean)
 -/
 @[path]
-lemma element_zero_of_localization_zero
+private lemma main
   [CommRing R]
   [AddCommGroup N]
   [Module R N]
@@ -26,15 +27,19 @@ lemma element_zero_of_localization_zero
     (fun P _ => inferInstance)
     n 0 (fun P _ => by rw [h P, map_zero])
 
-end QCohTildeFunctor
 
-namespace QCohTildeFunctor
+/--
+[element_zero_of_localization_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/QCohTildeFunctor.lean)
+-/
+public abbrev QCohTildeFunctor.element_zero_of_localization_zero := @_root_.main
+
+
 
 /--
 [localization_localization_isLocalization'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/QCohTildeFunctor.lean)
 -/
 @[path]
-lemma localization_localization_isLocalization'
+private lemma localization_localization_isLocalization'_path
   [CommRing R]
   {M : Submonoid R}
   [CommRing S]
@@ -52,7 +57,6 @@ lemma localization_localization_isLocalization'
 -- proof
   IsLocalization.localization_localization_isLocalization M N T
 
-end QCohTildeFunctor
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
-import Lemma.Category.Atlas.v1.TensorCategories.code.ExactModuleCategory
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
+public import Lemma.Category.Atlas.v1.TensorCategories.code.ExactModuleCategory
 open CategoryTheory Category MonoidalCategory LeftModCat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [proposition_2_7_7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_2_7_7.lean)
 -/
 @[path]
-lemma proposition_2_7_7
+private lemma main
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -30,7 +31,6 @@ lemma proposition_2_7_7
 -- proof
   Proposition_2_7_7 I repr repr_simple classification
 
-end CategoryTheory.ExactModuleCategory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

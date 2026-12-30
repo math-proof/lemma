@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.Combinatorics.LovaszLocalLemma
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.Combinatorics.LovaszLocalLemma
 open Finset SimpleGraph
 open scoped BigOperators
 open Classical
 open MathlibExt.Probability.Combinatorics.LovaszLocalLemma
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
 /--
 [prob_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma prob_nonneg [Fintype Ω] (pmf : Ω → ℝ) (hpmf_nonneg : ∀ ω, 0 ≤ pmf ω)
+private lemma main [Fintype Ω] (pmf : Ω → ℝ) (hpmf_nonneg : ∀ ω, 0 ≤ pmf ω)
   (E : Set Ω) :
   0 ≤ prob pmf E := by
   unfold prob
@@ -26,16 +27,19 @@ private lemma prob_nonneg [Fintype Ω] (pmf : Ω → ℝ) (hpmf_nonneg : ∀ ω,
   · simp only [ite_eq_right h]
     exact le_rfl
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[prob_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.prob_nonneg := @_root_.main
 /--
 [prob_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma prob_mono [Fintype Ω] (pmf : Ω → ℝ) (hpmf_nonneg : ∀ ω, 0 ≤ pmf ω)
+private lemma prob_mono_path [Fintype Ω] (pmf : Ω → ℝ) (hpmf_nonneg : ∀ ω, 0 ≤ pmf ω)
   {E F : Set Ω} (hEF : E ⊆ F) : prob pmf E ≤ prob pmf F := by
   unfold prob
   apply Finset.sum_le_sum
@@ -51,31 +55,37 @@ private lemma prob_mono [Fintype Ω] (pmf : Ω → ℝ) (hpmf_nonneg : ∀ ω, 0
     · simp only [ite_eq_right hF]
       exact le_rfl
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[prob_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.prob_mono := @_root_.prob_mono_path
 /--
 [prob_univ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma prob_univ [Fintype Ω] (pmf : Ω → ℝ) (hpmf_sum : ∑ ω : Ω, pmf ω = 1) :
+private lemma prob_univ_path [Fintype Ω] (pmf : Ω → ℝ) (hpmf_sum : ∑ ω : Ω, pmf ω = 1) :
   prob pmf Set.univ = 1 := by
   unfold prob
   simp only [Set.mem_univ, ite_true]
   exact hpmf_sum
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[prob_univ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.prob_univ := @_root_.prob_univ_path
 /--
 [prob_compl_inter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma prob_compl_inter [Fintype Ω] (pmf : Ω → ℝ) (A : I → Set Ω) (i : I) (X :
+private lemma prob_compl_inter_path [Fintype Ω] (pmf : Ω → ℝ) (A : I → Set Ω) (i : I) (X :
   Set Ω) :
   prob pmf ((A i)ᶜ ∩ X) = prob pmf X - prob pmf (A i ∩ X) := by
   unfold prob
@@ -85,43 +95,52 @@ private lemma prob_compl_inter [Fintype Ω] (pmf : Ω → ℝ) (A : I → Set Ω
   by_cases hX : ω ∈ X <;> by_cases hA : ω ∈ A i <;>
     simp [Set.mem_inter_iff, Set.mem_compl_iff, hX, hA]
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[prob_compl_inter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.prob_compl_inter := @_root_.prob_compl_inter_path
 /--
 [goodSet_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma goodSet_empty (A : I → Set Ω) : goodSet A ∅ = Set.univ := by
+private lemma goodSet_empty_path (A : I → Set Ω) : goodSet A ∅ = Set.univ := by
   ext ω
   simp [goodSet]
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[goodSet_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.goodSet_empty := @_root_.goodSet_empty_path
 /--
 [goodSet_insert](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma goodSet_insert [DecidableEq I] (A : I → Set Ω) (i : I) (S : Finset I) :
+private lemma goodSet_insert_path [DecidableEq I] (A : I → Set Ω) (i : I) (S : Finset I) :
   goodSet A (insert i S) = (A i)ᶜ ∩ goodSet A S := by
   ext ω
   simp [goodSet, Set.mem_inter_iff, Set.mem_compl_iff]
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[goodSet_insert](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.goodSet_insert := @_root_.goodSet_insert_path
 /--
 [hDep_setForm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma hDep_setForm [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω → ℝ) (A : I
+private lemma hDep_setForm_path [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω → ℝ) (A : I
   → Set Ω) (i : I) (S : Finset I)
   (h : ∑ ω : Ω, (if ω ∈ A i ∧ ∀ j ∈ S, ω ∈ A j then pmf ω else 0) =
     (∑ ω : Ω, (if ω ∈ A i then pmf ω else 0)) *
@@ -153,31 +172,37 @@ private lemma hDep_setForm [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω �
   have p3 : prob pmf (A i) = (∑ ω : Ω, (if ω ∈ A i then pmf ω else 0)) := rfl
   rwa [p1, p3, p2]
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[hDep_setForm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.hDep_setForm := @_root_.hDep_setForm_path
 /--
 [prod_one_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma prod_one_sub (N : Finset I) (f : I → ℝ) :
+private lemma prod_one_sub_path (N : Finset I) (f : I → ℝ) :
   ∏ j ∈ N, (1 - f j) = ∑ T ∈ N.powerset, ((-1 : ℝ) ^ T.card) * ∏ j ∈ T, f j := by
   have h := Finset.prod_sub (fun _ : I => (1 : ℝ)) f N
   simp only [Finset.prod_const_one, mul_one] at h
   exact h
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[prod_one_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.prod_one_sub := @_root_.prod_one_sub_path
 /--
 [indicator_allSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma indicator_allSet (A : I → Set Ω) (T : Finset I) (ω : Ω) :
+private lemma indicator_allSet_path (A : I → Set Ω) (T : Finset I) (ω : Ω) :
   (∏ j ∈ T, (if ω ∈ A j then (1 : ℝ) else 0)) =
     (if ω ∈ allSet A T then 1 else 0) := by
   by_cases hall : ω ∈ allSet A T
@@ -197,16 +222,19 @@ private lemma indicator_allSet (A : I → Set Ω) (T : Finset I) (ω : Ω) :
     obtain ⟨j, hj, hnj⟩ := hall
     exact Finset.prod_eq_zero hj (by simp [hnj])
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[indicator_allSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.indicator_allSet := @_root_.indicator_allSet_path
 /--
 [indicator_goodSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma indicator_goodSet (A : I → Set Ω) (N : Finset I) (ω : Ω) :
+private lemma indicator_goodSet_path (A : I → Set Ω) (N : Finset I) (ω : Ω) :
   (if ω ∈ goodSet A N then (1 : ℝ) else 0) =
     ∏ j ∈ N, (1 - (if ω ∈ A j then (1 : ℝ) else 0)) := by
   by_cases hgood : ω ∈ goodSet A N
@@ -229,17 +257,20 @@ private lemma indicator_goodSet (A : I → Set Ω) (N : Finset I) (ω : Ω) :
       simp [hmem]
     exact (Finset.prod_eq_zero hj hzero).symm
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[indicator_goodSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.indicator_goodSet := @_root_.indicator_goodSet_path
 /--
 [compl_indep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 the joint with goodSet factors.
 -/
 @[path]
-private lemma compl_indep [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω → ℝ) (A : I
+private lemma compl_indep_path [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω → ℝ) (A : I
   → Set Ω) (G : SimpleGraph I)
   (i : I) (N : Finset I)
   (hDep : ∀ (i : I) (S : Finset I), (∀ j ∈ S, j ∉ insert i (G.neighborSet i)) →
@@ -252,10 +283,10 @@ private lemma compl_indep [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω →
     ∑ T ∈ N.powerset, ((-1 : ℝ) ^ T.card) * (if ω ∈ allSet A T then (1 : ℝ) else 0)
       := by
     intro ω
-    rw [indicator_goodSet A N ω, prod_one_sub N (fun j => if ω ∈ A j then (1 : ℝ) else 0)]
+    rw [indicator_goodSet_path A N ω, prod_one_sub_path N (fun j => if ω ∈ A j then (1 : ℝ) else 0)]
     apply Finset.sum_congr rfl
     intro T hT
-    rw [indicator_allSet A T ω]
+    rw [indicator_allSet_path A T ω]
   have hInter : prob pmf (A i ∩ goodSet A N) =
     ∑ ω : Ω, pmf ω * ((if ω ∈ A i then (1 : ℝ) else 0) * (if ω ∈ goodSet A N then
       (1 : ℝ) else 0)) := by
@@ -293,7 +324,7 @@ private lemma compl_indep [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω →
   have hFac : ∀ T ∈ N.powerset, prob pmf (A i ∩ allSet A T) = prob pmf (A i) * prob pmf
     (allSet A T) := by
     intro T hT
-    apply hDep_setForm
+    apply hDep_setForm_path
     exact hDep i T (hSub T hT)
   rw [hInter]
   have hLHS : (∑ ω : Ω, pmf ω * ((if ω ∈ A i then (1 : ℝ) else 0) * (if ω ∈ goodSet
@@ -355,67 +386,83 @@ private lemma compl_indep [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω →
     ring
   rw [hFacSum, ← hRHS]
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[compl_indep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+the joint with goodSet factors.
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.compl_indep := @_root_.compl_indep_path
 /--
 [exp_one_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma exp_one_ge_one : (1 : ℝ) ≤ Real.exp 1 := by
+private lemma exp_one_ge_one_path : (1 : ℝ) ≤ Real.exp 1 := by
   have h : (1 : ℝ) + 1 ≤ Real.exp 1 := Real.add_one_le_exp 1
   linarith
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[exp_one_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.exp_one_ge_one := @_root_.exp_one_ge_one_path
 /--
 [ep_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma ep_nonneg (p : ℝ) (hp_nonneg : 0 ≤ p) : 0 ≤ Real.exp 1 * p :=
+private lemma ep_nonneg_path (p : ℝ) (hp_nonneg : 0 ≤ p) : 0 ≤ Real.exp 1 * p :=
   mul_nonneg (le_of_lt (Real.exp_pos 1)) hp_nonneg
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[ep_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.ep_nonneg := @_root_.ep_nonneg_path
 /--
 [p_le_ep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma p_le_ep (p : ℝ) (hp_nonneg : 0 ≤ p) : p ≤ Real.exp 1 * p := by
+private lemma p_le_ep_path (p : ℝ) (hp_nonneg : 0 ≤ p) : p ≤ Real.exp 1 * p := by
   calc p = 1 * p := (one_mul p).symm
-    _ ≤ Real.exp 1 * p := mul_le_mul_of_nonneg_right exp_one_ge_one hp_nonneg
+    _ ≤ Real.exp 1 * p := mul_le_mul_of_nonneg_right exp_one_ge_one_path hp_nonneg
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[p_le_ep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.p_le_ep := @_root_.p_le_ep_path
 /--
 [one_sub_ep_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma one_sub_ep_le_one (p : ℝ) (hp_nonneg : 0 ≤ p) : 1 - Real.exp 1 * p ≤ 1 := by
-  have h := ep_nonneg p hp_nonneg
+private lemma one_sub_ep_le_one_path (p : ℝ) (hp_nonneg : 0 ≤ p) : 1 - Real.exp 1 * p ≤ 1 := by
+  have h := ep_nonneg_path p hp_nonneg
   linarith
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[one_sub_ep_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.one_sub_ep_le_one := @_root_.one_sub_ep_le_one_path
 /--
 [telescope](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma telescope [Fintype Ω] [DecidableEq I] (pmf : Ω → ℝ) (hpmf_nonneg : ∀ ω,
+private lemma telescope_path [Fintype Ω] [DecidableEq I] (pmf : Ω → ℝ) (hpmf_nonneg : ∀ ω,
   0 ≤ pmf ω) (A : I → Set Ω)
   (ep : ℝ) (h_nonneg : 0 ≤ 1 - ep) (N D : Finset I)
   (hDisj : Disjoint D N)
@@ -467,19 +514,22 @@ private lemma telescope [Fintype Ω] [DecidableEq I] (pmf : Ω → ℝ) (hpmf_no
     rw [hdiv, Finset.card_insert_of_notMem hj, pow_succ']
     have h1 : 0 ≤ (1 - ep) ^ E.card := pow_nonneg h_nonneg E.card
     have h2 : 0 ≤ prob pmf (goodSet A (insert j (E ∪ N))) / prob pmf (goodSet A (E ∪ N)) :=
-      div_nonneg (prob_nonneg pmf hpmf_nonneg _) (le_of_lt hEN_pos)
+      div_nonneg (main pmf hpmf_nonneg _) (le_of_lt hEN_pos)
     exact mul_le_mul hstep_j ih' h1 h2
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[telescope](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.telescope := @_root_.telescope_path
 /--
 [main_induction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω → ℝ)
+private lemma main_induction_path [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω → ℝ)
   (hpmf_nonneg : ∀ ω, 0 ≤ pmf ω)
   (hpmf_sum : ∑ ω : Ω, pmf ω = 1) (A : I → Set Ω) (G : SimpleGraph I) [DecidableRel G.Adj]
   (p : ℝ) (d : ℕ) (hp_nonneg : 0 ≤ p) (hmaxDeg : G.maxDegree ≤ d)
@@ -503,19 +553,19 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
     subst hS_empty
     constructor
     · have hP1 : prob pmf (goodSet A ∅) = 1 := by
-        rw [goodSet_empty A, prob_univ pmf hpmf_sum]
+        rw [goodSet_empty_path A, prob_univ_path pmf hpmf_sum]
       rw [hP1]
       simp only [Finset.card_empty, pow_zero]
       exact le_rfl
     · intro i₀ hi₀
       have hP1 : prob pmf (goodSet A ∅) = 1 := by
-        rw [goodSet_empty A, prob_univ pmf hpmf_sum]
+        rw [goodSet_empty_path A, prob_univ_path pmf hpmf_sum]
       have hInter : A i₀ ∩ goodSet A ∅ = A i₀ := by
-        rw [goodSet_empty A, Set.inter_univ]
+        rw [goodSet_empty_path A, Set.inter_univ]
       rw [hInter, hP1, div_one]
       have hAi0 : prob pmf (A i₀) ≤ p := hp_le i₀
       calc prob pmf (A i₀) ≤ p := hAi0
-        _ ≤ Real.exp 1 * p := p_le_ep p hp_nonneg
+        _ ≤ Real.exp 1 * p := p_le_ep_path p hp_nonneg
   | succ n ih =>
     intro S hcard
     by_cases hle : S.card ≤ n
@@ -546,7 +596,7 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
         have hS'_ne : prob pmf (goodSet A S') ≠ 0 := ne_of_gt hS'_pos
         have hPS_eq : prob pmf (goodSet A S) = prob pmf (goodSet A S') - prob pmf (A i ∩
           goodSet A S') := by
-          rw [hS_eq, goodSet_insert, prob_compl_inter]
+          rw [hS_eq, goodSet_insert_path, prob_compl_inter_path]
         have hPS_mul : prob pmf (goodSet A S) =
           prob pmf (goodSet A S') * (1 - prob pmf (A i ∩ goodSet A S') / prob pmf (goodSet A
             S')) := by
@@ -556,7 +606,7 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
           (goodSet A S') := by
           linarith [hcond_i]
         have h_nonneg_ep : 0 ≤ 1 - Real.exp 1 * p := le_of_lt hPos
-        have h_nonneg_P : 0 ≤ prob pmf (goodSet A S') := prob_nonneg pmf hpmf_nonneg _
+        have h_nonneg_P : 0 ≤ prob pmf (goodSet A S') := main pmf hpmf_nonneg _
         have hcard_eq2 : S.card = S'.card + 1 := by omega
         have hpow_eq : (1 - Real.exp 1 * p) ^ S.card =
           (1 - Real.exp 1 * p) ^ S'.card * (1 - Real.exp 1 * p) := by
@@ -624,19 +674,19 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
           simp only [Set.mem_inter_iff] at hω ⊢
           exact ⟨hω.1, h_good_sub hω.2⟩
         have h_num_le : prob pmf (A i₀ ∩ goodSet A S) ≤ prob pmf (A i₀ ∩ goodSet A N) :=
-          prob_mono pmf hpmf_nonneg h_inter_sub
+          prob_mono_path pmf hpmf_nonneg h_inter_sub
         have h_step0 : prob pmf (A i₀ ∩ goodSet A N) =
           prob pmf (A i₀) * prob pmf (goodSet A N) :=
-          compl_indep pmf A G i₀ N hDep hN_avoid
+          compl_indep_path pmf A G i₀ N hDep hN_avoid
         have hAi0_le : prob pmf (A i₀) ≤ p := hp_le i₀
-        have hPN_nonneg : 0 ≤ prob pmf (goodSet A N) := prob_nonneg pmf hpmf_nonneg _
+        have hPN_nonneg : 0 ≤ prob pmf (goodSet A N) := main pmf hpmf_nonneg _
         have h_num_le2 : prob pmf (A i₀ ∩ goodSet A S) ≤ p * prob pmf (goodSet A N) := by
           calc prob pmf (A i₀ ∩ goodSet A S) ≤ prob pmf (A i₀ ∩ goodSet A N) := h_num_le
             _ = prob pmf (A i₀) * prob pmf (goodSet A N) := h_step0
             _ ≤ p * prob pmf (goodSet A N) := mul_le_mul_of_nonneg_right hAi0_le hPN_nonneg
         have hN_pos : 0 < prob pmf (goodSet A N) := by
           have hle : prob pmf (goodSet A S) ≤ prob pmf (goodSet A N) :=
-            prob_mono pmf hpmf_nonneg h_good_sub
+            prob_mono_path pmf hpmf_nonneg h_good_sub
           exact lt_of_lt_of_le hS_pos hle
         have hN_ne : prob pmf (goodSet A N) ≠ 0 := ne_of_gt hN_pos
         have h_cond_le : prob pmf (A i₀ ∩ goodSet A S) / prob pmf (goodSet A S) ≤
@@ -660,7 +710,7 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
             intro j hj
             exact hω j (h1 hj)
           have hle : prob pmf (goodSet A S) ≤ prob pmf (goodSet A (E ∪ N)) :=
-            prob_mono pmf hpmf_nonneg hgood_sub2
+            prob_mono_path pmf hpmf_nonneg hgood_sub2
           exact lt_of_lt_of_le hS_pos hle
         have h_tel_step : ∀ (E : Finset I) (j : I), E ⊆ D → j ∈ D → j ∉ E → j ∉
           N →
@@ -690,7 +740,7 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
           have hS'_ne : prob pmf (goodSet A S') ≠ 0 := ne_of_gt hS'_pos
           have hP_eq : prob pmf (goodSet A (insert j S')) =
             prob pmf (goodSet A S') - prob pmf (A j ∩ goodSet A S') := by
-            rw [goodSet_insert, prob_compl_inter]
+            rw [goodSet_insert_path, prob_compl_inter_path]
           have hP_mul : prob pmf (goodSet A (insert j S')) =
             prob pmf (goodSet A S') * (1 - prob pmf (A j ∩ goodSet A S') / prob pmf (goodSet
               A S')) := by
@@ -702,7 +752,7 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
             field_simp
           rw [hdiv_eq]
           linarith [hcond]
-        have h_tel := telescope pmf hpmf_nonneg A (Real.exp 1 * p) (le_of_lt hPos) N D hDisj
+        have h_tel := telescope_path pmf hpmf_nonneg A (Real.exp 1 * p) (le_of_lt hPos) N D hDisj
           h_tel_pos h_tel_step
         have h_ratio_ge : (1 - Real.exp 1 * p) ^ D.card ≤
           prob pmf (goodSet A S) / prob pmf (goodSet A N) := by
@@ -714,7 +764,7 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
           exact div_le_div_of_nonneg_left hp_nonneg h_powD_pos h_ratio_ge
         have h_powd_pos : 0 < (1 - Real.exp 1 * p) ^ d := pow_pos hPos d
         have h_pow_le : (1 - Real.exp 1 * p) ^ d ≤ (1 - Real.exp 1 * p) ^ D.card := by
-          exact pow_le_pow_of_le_one (le_of_lt hPos) (one_sub_ep_le_one p hp_nonneg) hD_le_d
+          exact pow_le_pow_of_le_one (le_of_lt hPos) (one_sub_ep_le_one_path p hp_nonneg) hD_le_d
         have h2 : p / (1 - Real.exp 1 * p) ^ D.card ≤ p / (1 - Real.exp 1 * p) ^ d := by
           exact div_le_div_of_nonneg_left hp_nonneg h_powd_pos h_pow_le
         have h3 : p / (1 - Real.exp 1 * p) ^ d ≤ Real.exp 1 * p := by
@@ -739,16 +789,19 @@ private lemma main_induction [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω 
           _ ≤ Real.exp 1 * p := h3
       exact ⟨h_uncond, h_cond⟩
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[main_induction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.main_induction := @_root_.main_induction_path
 /--
 [exp_pow_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma exp_pow_le (p : ℝ) (d : ℕ)
+private lemma exp_pow_le_path (p : ℝ) (d : ℕ)
   (hExp : Real.exp 1 * p * ((d : ℝ) + 1) ≤ 1)
   (hPos : 0 < 1 - Real.exp 1 * p) :
   (1 : ℝ) / Real.exp 1 ≤ (1 - Real.exp 1 * p) ^ d := by
@@ -803,16 +856,19 @@ private lemma exp_pow_le (p : ℝ) (d : ℕ)
     _ = Real.exp (-y) ^ d := h_exp_pow_eq.symm
     _ ≤ (1 - Real.exp 1 * p) ^ d := h_pow_le
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
 variable {Ω : Type*}
+
+
+/--
+[exp_pow_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.exp_pow_le := @_root_.exp_pow_le_path
 /--
 [special_case](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-private lemma special_case [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω → ℝ)
+private lemma special_case_path [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω → ℝ)
   (hpmf_sum : ∑ ω : Ω, pmf ω = 1) (A : I → Set Ω) (G : SimpleGraph I) [DecidableRel G.Adj]
   (p : ℝ) (d : ℕ) (hp_nonneg : 0 ≤ p) (hmaxDeg : G.maxDegree ≤ d)
   (hp_le : ∀ i : I, ∑ ω : Ω, (if ω ∈ A i then pmf ω else 0) ≤ p)
@@ -827,7 +883,7 @@ private lemma special_case [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω �
     intro S
     induction S using Finset.induction with
     | empty =>
-      rw [goodSet_empty A, prob_univ pmf hpmf_sum]
+      rw [goodSet_empty_path A, prob_univ_path pmf hpmf_sum]
       simp
     | insert i S' hi ih =>
       have hdeg0 : G.degree i = 0 := by
@@ -854,10 +910,10 @@ private lemma special_case [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω �
         simp [Set.mem_insert_iff, hj_ne, hj_nnb]
       have h_step0 : prob pmf (A i ∩ goodSet A S') =
         prob pmf (A i) * prob pmf (goodSet A S') :=
-        compl_indep pmf A G i S' hDep h_avoid
+        compl_indep_path pmf A G i S' hDep h_avoid
       have hP_insert : prob pmf (goodSet A (insert i S')) =
         prob pmf (goodSet A S') * (1 - prob pmf (A i)) := by
-        rw [goodSet_insert, prob_compl_inter, h_step0]
+        rw [goodSet_insert_path, prob_compl_inter_path, h_step0]
         ring
       rw [hP_insert, ih, Finset.prod_insert hi]
       ring
@@ -890,15 +946,18 @@ private lemma special_case [Fintype Ω] [Fintype I] [DecidableEq I] (pmf : Ω �
       rw [if_neg h, if_neg hmem]
   rwa [h_concl]
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
 
-namespace MathlibExt.Probability.Combinatorics.LovaszLocalLemma
+/--
+[special_case](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
+-/
+public abbrev MathlibExt.Probability.Combinatorics.LovaszLocalLemma.special_case := @_root_.special_case_path
+
 
 /--
 [lovasz_local_lemma_symmetric_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Combinatorics/LovaszLocalLemma.lean)
 -/
 @[path]
-lemma lovasz_local_lemma_symmetric_finite
+private lemma lovasz_local_lemma_symmetric_finite_path
   [Fintype Ω] [Fintype I] [DecidableEq I]
   {pmf : Ω → ℝ}
   {A : I → Set Ω}
@@ -918,7 +977,7 @@ lemma lovasz_local_lemma_symmetric_finite
 -- proof
   by_cases hspec : d = 0 ∧ Real.exp 1 * p = 1
   · obtain ⟨hd0, hep1⟩ := hspec
-    exact special_case pmf hpmf_sum A G p d hp_nonneg hmaxDeg hp_le hDep hd0 hep1
+    exact special_case_path pmf hpmf_sum A G p d hp_nonneg hmaxDeg hp_le hDep hd0 hep1
   · have hPos : 0 < 1 - Real.exp 1 * p := by
       by_cases hd0 : d = 0
       · have hep_ne : Real.exp 1 * p ≠ 1 := by
@@ -937,13 +996,13 @@ lemma lovasz_local_lemma_symmetric_finite
         have h_d1_ge2 : (2 : ℝ) ≤ (d : ℝ) + 1 := by linarith [hdR]
         have h_ep2_le : Real.exp 1 * p * 2 ≤ 1 := by
           have h1 : Real.exp 1 * p * 2 ≤ Real.exp 1 * p * ((d : ℝ) + 1) :=
-            mul_le_mul_of_nonneg_left h_d1_ge2 (ep_nonneg p hp_nonneg)
+            mul_le_mul_of_nonneg_left h_d1_ge2 (ep_nonneg_path p hp_nonneg)
           exact le_trans h1 hExp
         have hlt : Real.exp 1 * p < 1 := by linarith [h_ep2_le]
         linarith
     have hPow : (1 : ℝ) / Real.exp 1 ≤ (1 - Real.exp 1 * p) ^ d :=
-      exp_pow_le p d hExp hPos
-    have hmain := main_induction pmf hpmf_nonneg hpmf_sum A G p d hp_nonneg hmaxDeg hp_le hDep
+      exp_pow_le_path p d hExp hPos
+    have hmain := main_induction_path pmf hpmf_nonneg hpmf_sum A G p d hp_nonneg hmaxDeg hp_le hDep
       hPos hPow
     have hClaim := hmain (Finset.univ : Finset I).card (Finset.univ : Finset I) le_rfl
     have hpos_pow : 0 < (1 - Real.exp 1 * p) ^ (Finset.univ : Finset I).card := pow_pos hPos _
@@ -965,8 +1024,6 @@ lemma lovasz_local_lemma_symmetric_finite
         rw [if_neg h, if_neg hmem]
     rwa [h_concl]
 
-end MathlibExt.Probability.Combinatorics.LovaszLocalLemma
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

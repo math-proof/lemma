@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ComplexVariables.code.Lecture17
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ComplexVariables.code.Lecture17
 open Finset Filter Topology BigOperators Set Polynomial Complex
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [summation_by_parts_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma summation_by_parts_convergence
+private lemma main
   {a v : ℕ → ℂ}
 -- given
   (hA : ∃ M : ℝ, ∀ n, ‖∑ k ∈ range (n + 1), a k‖ ≤ M)
@@ -51,11 +54,17 @@ lemma summation_by_parts_convergence
     exact htend.add hsum_tend
   exact ⟨∑' i, (v i - v (i + 1)) * A i, (tendsto_add_atTop_iff_nat 1).mp hcomb⟩
 
+
+/--
+[summation_by_parts_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev summation_by_parts_convergence := @_root_.main
+
 /--
 [singularPart_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma singularPart_analyticAt
+private lemma singularPart_analyticAt_path
   {P : Polynomial ℂ}
   {b z₀ : ℂ}
 -- given
@@ -75,10 +84,16 @@ lemma singularPart_analyticAt
 
 
 /--
+[singularPart_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev singularPart_analyticAt := @_root_.singularPart_analyticAt_path
+
+
+/--
 [partialSum_eq_polynomial_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma partialSum_eq_polynomial_eval
+private lemma partialSum_eq_polynomial_eval_path
   {ps : FormalMultilinearSeries ℂ ℂ ℂ}
   {N : ℕ}
   {z : ℂ} :
@@ -93,10 +108,16 @@ lemma partialSum_eq_polynomial_eval
 
 
 /--
+[partialSum_eq_polynomial_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev partialSum_eq_polynomial_eval := @_root_.partialSum_eq_polynomial_eval_path
+
+
+/--
 [exists_correcting_poly_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma exists_correcting_poly_single
+private lemma exists_correcting_poly_single_path
   {P : Polynomial ℂ}
   {b : ℂ}
   {ε : ℝ}
@@ -114,7 +135,7 @@ lemma exists_correcting_poly_single
     apply DifferentiableOn.hasFPowerSeriesOnBall _ hR_pos
     intro z hz
     rw [Metric.mem_closedBall, dist_zero_right] at hz
-    exact (singularPart_analyticAt (by
+    exact (singularPart_analyticAt_path (by
       intro heq; rw [heq] at hz; linarith [norm_pos_iff.mpr hb])).differentiableAt.differentiableWithinAt
   set ps := cauchyPowerSeries (singularPart P b) 0 R
   set r' : NNReal := ⟨‖b‖ / 3, by positivity⟩
@@ -131,14 +152,20 @@ lemma exists_correcting_poly_single
     have hz_ball : z ∈ Metric.ball (0 : ℂ) r' := by
       rw [Metric.mem_ball, dist_zero_right]; linarith [show (r' : ℝ) = ‖b‖ / 3 from rfl]
     have h1 := hbound z hz_ball N; simp only [zero_add] at h1
-    rw [← partialSum_eq_polynomial_eval]; linarith⟩
+    rw [← partialSum_eq_polynomial_eval_path]; linarith⟩
+
+
+/--
+[exists_correcting_poly_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev exists_correcting_poly_single := @_root_.exists_correcting_poly_single_path
 
 
 /--
 [exists_correcting_polynomials](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma exists_correcting_polynomials
+private lemma exists_correcting_polynomials_path
   {b : ℕ → ℂ}
   {P : ℕ → Polynomial ℂ}
 -- given
@@ -157,15 +184,21 @@ lemma exists_correcting_polynomials
       subst hz0
       simp only [singularPart, hbν, sub_zero, one_div, inv_zero, Polynomial.eval_zero, sub_zero]
       rw [hP ν, norm_zero]; positivity⟩
-    · exact exists_correcting_poly_single (ε := (2⁻¹ : ℝ) ^ ν) hbν (by positivity)
+    · exact exists_correcting_poly_single_path (ε := (2⁻¹ : ℝ) ^ ν) hbν (by positivity)
   exact ⟨fun ν => (hchoice ν).choose, fun ν => (hchoice ν).choose_spec⟩
+
+
+/--
+[exists_correcting_polynomials](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev exists_correcting_polynomials := @_root_.exists_correcting_polynomials_path
 
 
 /--
 [singularPart_meromorphicAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma singularPart_meromorphicAt
+private lemma singularPart_meromorphicAt_path
   {P : Polynomial ℂ}
   {b : ℂ} :
 -- imply
@@ -183,10 +216,16 @@ lemma singularPart_meromorphicAt
 
 
 /--
+[singularPart_meromorphicAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev singularPart_meromorphicAt := @_root_.singularPart_meromorphicAt_path
+
+
+/--
 [polynomial_eval_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma polynomial_eval_analyticAt
+private lemma polynomial_eval_analyticAt_path
   {p : Polynomial ℂ}
   {z₀ : ℂ} :
 -- imply
@@ -200,10 +239,16 @@ lemma polynomial_eval_analyticAt
 
 
 /--
+[polynomial_eval_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev polynomial_eval_analyticAt := @_root_.polynomial_eval_analyticAt_path
+
+
+/--
 [correctedTerm_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma correctedTerm_analyticAt
+private lemma correctedTerm_analyticAt_path
   {P : Polynomial ℂ}
   {b : ℂ}
   {p : Polynomial ℂ}
@@ -213,14 +258,20 @@ lemma correctedTerm_analyticAt
 -- imply
   AnalyticAt ℂ (fun z => singularPart P b z - Polynomial.eval z p) z₀ :=
 -- proof
-  (singularPart_analyticAt hz).sub (polynomial_eval_analyticAt (p := p) (z₀ := z₀))
+  (singularPart_analyticAt_path hz).sub (polynomial_eval_analyticAt_path (p := p) (z₀ := z₀))
+
+
+/--
+[correctedTerm_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev correctedTerm_analyticAt := @_root_.correctedTerm_analyticAt_path
 
 
 /--
 [summable_correctedTerms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma summable_correctedTerms
+private lemma summable_correctedTerms_path
   {b : ℕ → ℂ}
   {P : ℕ → Polynomial ℂ}
   {p : ℕ → Polynomial ℂ}
@@ -240,10 +291,16 @@ lemma summable_correctedTerms
 
 
 /--
+[summable_correctedTerms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev summable_correctedTerms := @_root_.summable_correctedTerms_path
+
+
+/--
 [h_analyticAt_away](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma h_analyticAt_away
+private lemma h_analyticAt_away_path
   {b : ℕ → ℂ}
   {P : ℕ → Polynomial ℂ}
   {p : ℕ → Polynomial ℂ}
@@ -260,7 +317,7 @@ lemma h_analyticAt_away
   set f : ℕ → ℂ → ℂ := fun ν z =>
     singularPart (P ν) (b ν) z - Polynomial.eval z (p ν)
   have hsumm : ∀ z, Summable (f · z) :=
-    fun z => summable_correctedTerms (z := z) hbound hb
+    fun z => summable_correctedTerms_path (z := z) hbound hb
   obtain ⟨N, hN⟩ : ∃ N, ∀ ν ≥ N, 4 * R + 1 ≤ ‖b ν‖ := by
     rw [Filter.tendsto_atTop_atTop] at hb; exact hb (4 * R + 1)
   have heq : (fun z => ∑' ν, f ν z) =
@@ -272,7 +329,7 @@ lemma h_analyticAt_away
       ext z; simp [Finset.sum_apply]
     rw [this]
     exact Finset.analyticAt_sum _ fun ν _ =>
-      correctedTerm_analyticAt (hz₀ ν)
+      correctedTerm_analyticAt_path (hz₀ ν)
   · apply DifferentiableOn.analyticAt
     · apply Complex.differentiableOn_tsum_of_summable_norm (U := Metric.ball (0 : ℂ) R)
         (u := fun n => (2⁻¹ : ℝ) ^ (n + N))
@@ -281,7 +338,7 @@ lemma h_analyticAt_away
       · intro n z hz
         apply DifferentiableAt.differentiableWithinAt
         apply AnalyticAt.differentiableAt
-        apply correctedTerm_analyticAt
+        apply correctedTerm_analyticAt_path
         intro heq'
         rw [Metric.mem_ball, dist_zero_right] at hz
         have := hN (n + N) (Nat.le_add_left N n)
@@ -295,10 +352,16 @@ lemma h_analyticAt_away
 
 
 /--
+[h_analyticAt_away](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev h_analyticAt_away := @_root_.h_analyticAt_away_path
+
+
+/--
 [remaining_tsum_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma remaining_tsum_analyticAt
+private lemma remaining_tsum_analyticAt_path
   {b : ℕ → ℂ}
   {P : ℕ → Polynomial ℂ}
   {p : ℕ → Polynomial ℂ}
@@ -342,7 +405,7 @@ lemma remaining_tsum_analyticAt
     simp only [g]
     split_ifs with h
     · exact analyticAt_const
-    · exact correctedTerm_analyticAt (fun heq => h (hinj heq.symm))
+    · exact correctedTerm_analyticAt_path (fun heq => h (hinj heq.symm))
   · apply DifferentiableOn.analyticAt
     · apply Complex.differentiableOn_tsum_of_summable_norm (U := Metric.ball (0 : ℂ) R)
         (u := fun m => (2⁻¹ : ℝ) ^ (m + N))
@@ -355,7 +418,7 @@ lemma remaining_tsum_analyticAt
         · exact differentiableWithinAt_const 0
         · apply DifferentiableAt.differentiableWithinAt
           apply AnalyticAt.differentiableAt
-          apply correctedTerm_analyticAt
+          apply correctedTerm_analyticAt_path
           intro heq'
           have h1 := hN (m + N) (Nat.le_add_left N m)
           rw [heq'] at hz; linarith [hR_pos]
@@ -371,10 +434,16 @@ lemma remaining_tsum_analyticAt
 
 
 /--
+[remaining_tsum_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
+-/
+public abbrev remaining_tsum_analyticAt := @_root_.remaining_tsum_analyticAt_path
+
+
+/--
 [mittag_leffler](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture17.lean)
 -/
 @[path]
-lemma mittag_leffler
+private lemma mittag_leffler_path
   {b : ℕ → ℂ}
   {P : ℕ → Polynomial ℂ}
 -- given
@@ -384,27 +453,27 @@ lemma mittag_leffler
 -- imply
   ∃ h : ℂ → ℂ, Meromorphic h ∧ (∀ n, HasSingularPartAt h (P n) (b n)) ∧ (∀ f : ℂ → ℂ, (∀ n, HasSingularPartAt f (P n) (b n)) → (∀ z, z ∉ Set.range b → AnalyticAt ℂ f z) → ∀ z, AnalyticAt ℂ (fun w => f w - h w) z) := by
 -- proof
-  obtain ⟨p, hbound⟩ := exists_correcting_polynomials hb hP
+  obtain ⟨p, hbound⟩ := exists_correcting_polynomials_path hb hP
   refine ⟨hFunc b P p, ?_, ?_, ?_⟩
   ·
     intro z₀
     by_cases hz : ∀ n, z₀ ≠ b n
     ·
-      exact (h_analyticAt_away hbound hb hz).meromorphicAt
+      exact (h_analyticAt_away_path hbound hb hz).meromorphicAt
     ·
       push Not at hz
       obtain ⟨n, hn⟩ := hz
       subst hn
       have hsumm : ∀ z, Summable (fun ν => singularPart (P ν) (b ν) z -
         Polynomial.eval z (p ν)) :=
-        fun z => summable_correctedTerms (z := z) hbound hb
+        fun z => summable_correctedTerms_path (z := z) hbound hb
       have h_nth_mero : MeromorphicAt (fun z => singularPart (P n) (b n) z -
         Polynomial.eval z (p n)) (b n) :=
-        (singularPart_meromorphicAt).fun_sub
-          (polynomial_eval_analyticAt (p := (p n)) (z₀ := b n)).meromorphicAt
+        (singularPart_meromorphicAt_path).fun_sub
+          (polynomial_eval_analyticAt_path (p := (p n)) (z₀ := b n)).meromorphicAt
       have h_rest_anal : AnalyticAt ℂ (fun z => ∑' ν, (if ν = n then (0 : ℂ) else
         (singularPart (P ν) (b ν) z - Polynomial.eval z (p ν)))) (b n) :=
-        remaining_tsum_analyticAt hbound hb hinj
+        remaining_tsum_analyticAt_path hbound hb hinj
       have h_split : ∀ z, hFunc b P p z =
         (singularPart (P n) (b n) z - Polynomial.eval z (p n)) +
         ∑' ν, (if ν = n then (0 : ℂ) else
@@ -426,7 +495,7 @@ lemma mittag_leffler
     unfold HasSingularPartAt
     have hsumm : ∀ z, Summable (fun ν => singularPart (P ν) (b ν) z -
       Polynomial.eval z (p ν)) :=
-      fun z => summable_correctedTerms (z := z) hbound hb
+      fun z => summable_correctedTerms_path (z := z) hbound hb
     have h_rewrite : ∀ z, hFunc b P p z - singularPart (P n) (b n) z =
       -Polynomial.eval z (p n) +
       ∑' ν, (if ν = n then (0 : ℂ) else
@@ -442,8 +511,8 @@ lemma mittag_leffler
         (singularPart (P ν) (b ν) z - Polynomial.eval z (p ν))) := by
       ext z; exact h_rewrite z
     rw [heq]
-    exact ((polynomial_eval_analyticAt (p := (p n)) (z₀ := b n)).neg).add
-      (remaining_tsum_analyticAt hbound hb hinj)
+    exact ((polynomial_eval_analyticAt_path (p := (p n)) (z₀ := b n)).neg).add
+      (remaining_tsum_analyticAt_path hbound hb hinj)
   ·
     intro f hf_sing hf_anal z₀
     by_cases hz : z₀ ∈ Set.range b
@@ -459,7 +528,7 @@ lemma mittag_leffler
         (show AnalyticAt ℂ (fun w => hFunc b P p w - singularPart (P n) (b n) w) (b n) from by
           have hsumm : ∀ z, Summable (fun ν => singularPart (P ν) (b ν) z -
             Polynomial.eval z (p ν)) :=
-            fun z => summable_correctedTerms (z := z) hbound hb
+            fun z => summable_correctedTerms_path (z := z) hbound hb
           have h_rewrite : (fun z => hFunc b P p z - singularPart (P n) (b n) z) =
             fun z => -Polynomial.eval z (p n) +
             ∑' ν, (if ν = n then (0 : ℂ) else
@@ -467,16 +536,15 @@ lemma mittag_leffler
             ext z; unfold hFunc; classical
             rw [(hsumm z).tsum_eq_add_tsum_ite n]; ring
           rw [h_rewrite]
-          exact ((polynomial_eval_analyticAt (p := (p n)) (z₀ := b n)).neg).add
-            (remaining_tsum_analyticAt hbound hb hinj))
+          exact ((polynomial_eval_analyticAt_path (p := (p n)) (z₀ := b n)).neg).add
+            (remaining_tsum_analyticAt_path hbound hb hinj))
     ·
       have h_anal : AnalyticAt ℂ (hFunc b P p) z₀ := by
-        apply h_analyticAt_away hbound hb
+        apply h_analyticAt_away_path hbound hb
         intro n hn
         exact hz ⟨n, hn.symm⟩
       exact (hf_anal z₀ hz).sub h_anal
 
 
-
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

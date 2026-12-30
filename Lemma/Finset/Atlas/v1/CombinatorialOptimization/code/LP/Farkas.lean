@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [clm_repr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/Farkas.lean)
 -/
 @[path]
-lemma clm_repr
+private lemma main
   {m : ℕ}
   {f : (Fin m → ℝ) →L[ℝ] ℝ}
   {v : Fin m → ℝ} :
@@ -22,3 +25,4 @@ lemma clm_repr
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

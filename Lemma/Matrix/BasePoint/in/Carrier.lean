@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part4
 open Set AffineHyperplane
 open scoped InnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AffineHyperplane
 
 /--
 [basePoint_mem_carrier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/HyperplaneChambers.lean)
 -/
 @[path]
-lemma basePoint_mem_carrier
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
 -- given
@@ -22,13 +23,18 @@ lemma basePoint_mem_carrier
   simp only [basePoint, carrier, Set.mem_setOf_eq, inner_smul_right, real_inner_self_eq_norm_sq]
   exact div_mul_cancel₀ _ (pow_ne_zero 2 (norm_ne_zero_iff.mpr h.normal_ne_zero))
 
-end AffineHyperplane
+
+/--
+[basePoint_mem_carrier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/HyperplaneChambers.lean)
+-/
+public abbrev AffineHyperplane.basePoint_mem_carrier := @_root_.main
+
 
 /--
 [HalfSpaceConvex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/HyperplaneChambers.lean)
 -/
 @[path]
-lemma HalfSpaceConvex
+private lemma HalfSpaceConvex_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
 -- given
@@ -49,11 +55,17 @@ lemma HalfSpaceConvex
         have := congr_arg (· * h.offset) hab; simp [add_mul] at this; linarith
       linarith
 
+
+/--
+[HalfSpaceConvex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/HyperplaneChambers.lean)
+-/
+public abbrev HalfSpaceConvex := @_root_.HalfSpaceConvex_path
+
 /--
 [HalfSpaceOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/HyperplaneChambers.lean)
 -/
 @[path]
-lemma HalfSpaceOpen
+private lemma HalfSpaceOpen_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
 -- given
@@ -66,3 +78,4 @@ lemma HalfSpaceOpen
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

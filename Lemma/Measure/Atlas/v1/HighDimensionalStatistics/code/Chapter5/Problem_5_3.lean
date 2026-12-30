@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Problem_5_3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Problem_5_3
 open Chapter5 Chapter5.Problem53
 open scoped ENNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Chapter5.Problem53
 
 /--
 [problem_5_3a](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_3.lean)
 -/
 @[path]
-lemma problem_5_3a
+private lemma main
   {d : ℕ}
   {ε : ℝ}
   {S : Finset (EuclideanSpace ℝ (Fin d))}
@@ -28,15 +29,19 @@ lemma problem_5_3a
   · linarith [div_pos one_pos (pow_pos hε d)]
   · exact ne_of_gt (pow_pos hε d)
 
-end Chapter5.Problem53
 
-namespace Chapter5.Problem53
+/--
+[problem_5_3a](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_3.lean)
+-/
+public abbrev Chapter5.Problem53.problem_5_3a := @_root_.main
+
+
 
 /--
 [problem_5_3b](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_3.lean)
 -/
 @[path]
-lemma problem_5_3b
+private lemma problem_5_3b_path
   {d : ℕ}
   {ε : ℝ}
   {S : Finset (EuclideanSpace ℝ (Fin d))}
@@ -77,15 +82,19 @@ lemma problem_5_3b
   have := hMax _ hT_packing
   omega
 
-end Chapter5.Problem53
 
-namespace Chapter5.Problem53
+/--
+[problem_5_3b](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_3.lean)
+-/
+public abbrev Chapter5.Problem53.problem_5_3b := @_root_.problem_5_3b_path
+
+
 
 /--
 [problem_5_3c](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_3.lean)
 -/
 @[path]
-lemma problem_5_3c
+private lemma problem_5_3c_path
   {d : ℕ}
   {ε : ℝ}
   {S : Finset (EuclideanSpace ℝ (Fin d))}
@@ -112,8 +121,6 @@ lemma problem_5_3c
     exact Finset.Nonempty.card_pos this
   exact_mod_cast hcard
 
-end Chapter5.Problem53
-
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

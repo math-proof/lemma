@@ -1,31 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.RamanujanSum
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.RamanujanSum
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [ramanujanSum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamanujanSum.lean)
 -/
 @[path]
-lemma ramanujanSum_zero
+private lemma main
   {n : ℕ} [NeZero n] :
 -- imply
   ramanujanSum n 0 = Nat.totient n := by
 -- proof
   simp [ramanujanSum, ZMod.card_units_eq_totient]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanSum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamanujanSum.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanSum_zero := @_root_.main
+
 
 /--
 [ramanujanSum_modulus_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamanujanSum.lean)
 -/
 @[path]
-lemma ramanujanSum_modulus_one
+private lemma ramanujanSum_modulus_one_path
   {t : ℤ} :
 -- imply
   ramanujanSum 1 t = 1 := by
@@ -33,15 +37,18 @@ lemma ramanujanSum_modulus_one
   have ht : (t : ZMod 1) = 0 := Subsingleton.elim _ _
   simp [ramanujanSum, ht]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[ramanujanSum_modulus_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamanujanSum.lean)
+-/
+public abbrev MetaMathlibExt.ramanujanSum_modulus_one := @_root_.ramanujanSum_modulus_one_path
+
 
 /--
 [ramanujanSum_add_mul_modulus](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamanujanSum.lean)
 -/
 @[path]
-lemma ramanujanSum_add_mul_modulus
+private lemma ramanujanSum_add_mul_modulus_path
   {n : ℕ} [NeZero n]
   {t k : ℤ} :
 -- imply
@@ -49,8 +56,6 @@ lemma ramanujanSum_add_mul_modulus
 -- proof
   simp [ramanujanSum]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

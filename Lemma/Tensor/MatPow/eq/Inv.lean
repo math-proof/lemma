@@ -18,6 +18,16 @@ private lemma main
 -- proof
   EqMatProd M.inv
 
+@[path, subst 1]
+private lemma ndarray
+  [CommRing α] [CharZero α]
+  {n : ℕ}
+  {M : NDArray α [n, n]} :
+-- imply
+  M ^ (-1 : ℤ) = M.inv :=
+-- proof
+  EqMatProd.ndarray M.inv
+
 
 -- created on 2026-09-17
--- updated on 2026-12-29
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory ProbabilityTheory Real Finset
 open scoped ENNReal NNReal MeasureTheory ProbabilityTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ChernoffBound
 
 /--
 [chernoff_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/ChernoffBound.lean)
 -/
 @[path]
-lemma chernoff_bound
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -50,15 +51,19 @@ lemma chernoff_bound
   rw [show (↑(n : NNReal) : ℝ) = (n : ℝ) from by simp]
   field_simp
 
-end ChernoffBound
 
-namespace ChernoffBound
+/--
+[chernoff_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/ChernoffBound.lean)
+-/
+public abbrev ChernoffBound.chernoff_bound := @_root_.main
+
+
 
 /--
 [chernoff_bound_two_sided](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/ChernoffBound.lean)
 -/
 @[path]
-lemma chernoff_bound_two_sided
+private lemma chernoff_bound_two_sided_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -96,8 +101,8 @@ lemma chernoff_bound_two_sided
     constructor <;> linarith
   have h_neg_mean : ∀ i, μ[fun ω => -(X i ω)] = 0 := by
     intro i; rw [integral_neg, h_mean i, neg_zero]
-  have h_upper := chernoff_bound hn h_indep h_meas h_bdd h_mean ha
-  have h_lower := chernoff_bound hn h_neg_indep h_neg_meas h_neg_bdd h_neg_mean ha
+  have h_upper := main hn h_indep h_meas h_bdd h_mean ha
+  have h_lower := main hn h_neg_indep h_neg_meas h_neg_bdd h_neg_mean ha
   calc μ.real {ω | a * √↑n ≤ |∑ i, X i ω|}
     ≤ μ.real ({ω | a * √↑n ≤ ∑ i, X i ω} ∪ {ω | a * √↑n ≤ ∑ i, -(X i ω)}) :=
       measureReal_mono h_subset (measure_ne_top μ _)
@@ -106,7 +111,6 @@ lemma chernoff_bound_two_sided
     _ ≤ exp (-a ^ 2 / 2) + exp (-a ^ 2 / 2) := by linarith
     _ = 2 * exp (-a ^ 2 / 2) := by ring
 
-end ChernoffBound
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

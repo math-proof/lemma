@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Topology.Algebra.InfiniteSum.RisingProductSeries
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Topology.Algebra.InfiniteSum.RisingProductSeries
 open Complex
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [RisingProductSeries](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecificLimits/RisingProductSeries.lean)
 -/
 @[path]
-private lemma summable_neg_pow_mul_pow_div_prod_add_mul_eq
+private lemma main
 -- given
   (b c : ℂ)
   (hc : ∀ r : ℕ, c + b * ((r + 1 : ℕ) : ℂ) ≠ 0)
@@ -21,4 +24,4 @@ private lemma summable_neg_pow_mul_pow_div_prod_add_mul_eq
 
 
 -- created on 2026-10-11
--- updated on 2026-11-26
+-- updated on 2026-12-30

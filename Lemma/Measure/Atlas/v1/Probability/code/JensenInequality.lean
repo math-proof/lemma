@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory MeasureTheory.Measure
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [jensen_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/JensenInequality.lean)
 -/
 @[path]
-lemma jensen_inequality
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -25,3 +28,4 @@ lemma jensen_inequality
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

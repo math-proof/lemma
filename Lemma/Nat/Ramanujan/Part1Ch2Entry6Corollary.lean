@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch2Entry6Corollary
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch2Entry6Corollary
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch2
 open Entry6Corollary
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
 /--
 [A_two_mul_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-lemma A_two_mul_add_one
+private lemma main
   (k : ℕ) :
 -- imply
   2 * A k + 1 = 3 ^ k := by
@@ -23,20 +24,23 @@ lemma A_two_mul_add_one
   omega
 @[simp] theorem A_zero : A 0 = 0 := by simp [A]
 @[simp] theorem A_succ (k : ℕ) : A (k + 1) = 3 * A k + 1 := by
-  have h1 := A_two_mul_add_one k
-  have h2 := A_two_mul_add_one (k + 1)
+  have h1 := main k
+  have h2 := main (k + 1)
   have h3 : 3 ^ (k + 1) = 3 ^ k * 3 := pow_succ 3 k
   omega
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[A_two_mul_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.A_two_mul_add_one := @_root_.main
+
 
 /--
 [partial_frac](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma partial_frac (m : ℕ) (hm : 0 < m) :
+private lemma partial_frac_path (m : ℕ) (hm : 0 < m) :
   (1 : ℚ) / (3 * (m : ℚ) - 1) + 1 / (3 * (m : ℚ) + 1)
     = 2 / (3 * (m : ℚ)) + 2 / ((3 * (m : ℚ)) ^ 3 - 3 * (m : ℚ)) := by
   have hle : (1 : ℚ) ≤ (m : ℚ) := by exact_mod_cast hm
@@ -53,15 +57,18 @@ private lemma partial_frac (m : ℕ) (hm : 0 < m) :
   field_simp
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[partial_frac](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.partial_frac := @_root_.partial_frac_path
+
 
 /--
 [step_arith](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma step_arith (N : ℕ) :
+private lemma step_arith_path (N : ℕ) :
   (1 : ℚ) / (((3 * (N + 1) - 1 : ℕ)) : ℚ) + 1 / ((((3 * (N + 1) : ℕ))) : ℚ)
     + 1 / ((((3 * (N + 1) + 1 : ℕ))) : ℚ)
     = 1 / ((((N + 1 : ℕ))) : ℚ)
@@ -75,7 +82,7 @@ private lemma step_arith (N : ℕ) :
   have c3 : (((3 * (N + 1) + 1 : ℕ)) : ℚ) = 3 * (((N + 1 : ℕ)) : ℚ) + 1 := by
     push_cast; ring
   rw [c1, c2, c3]
-  have hp := partial_frac (N + 1) hm
+  have hp := partial_frac_path (N + 1) hm
   have hmne : ((((N + 1 : ℕ))) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   have h3m : 3 * ((((N + 1 : ℕ))) : ℚ) ≠ 0 := mul_ne_zero (by norm_num) hmne
   have hmul : (1 : ℚ) / (3 * ((((N + 1 : ℕ))) : ℚ))
@@ -84,15 +91,18 @@ private lemma step_arith (N : ℕ) :
     ring
   linear_combination hp + hmul
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[step_arith](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.step_arith := @_root_.step_arith_path
+
 
 /--
 [peel3](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma peel3 (f : ℕ → ℚ) (M : ℕ) (hM : 1 ≤ M) :
+private lemma peel3_path (f : ℕ → ℚ) (M : ℕ) (hM : 1 ≤ M) :
   ∑ j ∈ Finset.Icc 1 (M + 3), f j
     = ∑ j ∈ Finset.Icc 1 M, f j + (f (M + 1) + f (M + 2) + f (M + 3)) := by
   have s1 := Finset.sum_Icc_succ_top (a := 1) (b := M + 2) (by omega) f
@@ -105,15 +115,18 @@ private lemma peel3 (f : ℕ → ℚ) (M : ℕ) (hM : 1 ≤ M) :
   rw [s1, s2, s3]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[peel3](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.peel3 := @_root_.peel3_path
+
 
 /--
 [triple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma triple (N : ℕ) :
+private lemma triple_path (N : ℕ) :
   ∑ j ∈ Finset.Icc 1 (3 * N + 1), (1 : ℚ) / (j : ℚ)
     = ∑ j ∈ Finset.Icc 1 N, (1 : ℚ) / (j : ℚ) + 1
       + 2 * ∑ i ∈ Finset.Icc 1 N, (1 : ℚ) / ((3 * (i : ℚ)) ^ 3 - 3 * (i : ℚ)) := by
@@ -122,7 +135,7 @@ private lemma triple (N : ℕ) :
   | succ N ih =>
     have eb : 3 * (N + 1) + 1 = (3 * N + 1) + 3 := by ring
     rw [eb]
-    have pe := peel3 (fun j => (1 : ℚ) / (j : ℚ)) (3 * N + 1) (by omega)
+    have pe := peel3_path (fun j => (1 : ℚ) / (j : ℚ)) (3 * N + 1) (by omega)
     rw [pe]
     have q1 := Finset.sum_Icc_succ_top (a := 1) (b := N) (by omega : 1 ≤ N + 1)
       (fun j => (1 : ℚ) / (j : ℚ))
@@ -133,18 +146,21 @@ private lemma triple (N : ℕ) :
     have n2 : 3 * N + 1 + 2 = 3 * (N + 1) := by omega
     have n3 : 3 * N + 1 + 3 = 3 * (N + 1) + 1 := by omega
     rw [n1, n2, n3]
-    have st := step_arith N
+    have st := step_arith_path N
     linear_combination st
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[triple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.triple := @_root_.triple_path
+
 
 /--
 [block](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma block (r : ℕ) :
+private lemma block_path (r : ℕ) :
   ∑ i ∈ Finset.Icc 1 (A r), (1 : ℚ) / ((3 * (i : ℚ)) ^ 3 - 3 * (i : ℚ))
     = ∑ k ∈ Finset.Icc 1 r,
       ∑ j ∈ Finset.Icc (A (k - 1) + 1) (A k),
@@ -171,15 +187,18 @@ private lemma block (r : ℕ) :
     have er : r + 1 - 1 = r := by omega
     rw [er]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[block](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.block := @_root_.block_path
+
 
 /--
 [weight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma weight (f : ℕ → ℚ) (r : ℕ) :
+private lemma weight_path (f : ℕ → ℚ) (r : ℕ) :
   ∑ k ∈ Finset.Icc 1 r, ((((r + 1 - k : ℕ))) : ℚ) * f k
     = ∑ k ∈ Finset.Icc 1 (r - 1), ((((r - k : ℕ))) : ℚ) * f k
       + ∑ k ∈ Finset.Icc 1 r, f k := by
@@ -212,15 +231,18 @@ private lemma weight (f : ℕ → ℚ) (r : ℕ) :
     rw [elast']
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[weight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.weight := @_root_.weight_path
+
 
 /--
 [main_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma main_aux (r : ℕ) :
+private lemma main_aux_path (r : ℕ) :
   ∑ j ∈ Finset.Icc 1 (A r), (1 : ℚ) / (j : ℚ)
     = (r : ℚ) + 2 * ∑ k ∈ Finset.Icc 1 (r - 1),
       ((((r - k : ℕ))) : ℚ) *
@@ -230,9 +252,9 @@ private lemma main_aux (r : ℕ) :
   | zero => rw [A_zero]; simp
   | succ r ih =>
     have hA : A (r + 1) = 3 * A r + 1 := A_succ r
-    have htr := triple (A r)
-    have hbl := block r
-    have hw := weight
+    have htr := triple_path (A r)
+    have hbl := block_path r
+    have hw := weight_path
       (fun k => ∑ j ∈ Finset.Icc (A (k - 1) + 1) (A k),
         (1 : ℚ) / ((3 * (j : ℚ)) ^ 3 - 3 * (j : ℚ))) r
     have er : r + 1 - 1 = r := by omega
@@ -241,32 +263,38 @@ private lemma main_aux (r : ℕ) :
     rw [hA, htr, hbl, ih, er, cr]
     linear_combination -2 * hw
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[main_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.main_aux := @_root_.main_aux_path
+
 
 /--
 [ramanujan_part1_ch2_entry6_corollary_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch2_entry6_corollary_general
+private lemma ramanujan_part1_ch2_entry6_corollary_general_path
   {r : ℕ} :
 -- imply
   ∑ j ∈ Finset.Icc 1 (A r), (1 : ℚ) / (j : ℚ) = (r : ℚ) + 2 * ∑ k ∈ Finset.Icc 1 (r - 1),
     ((r - k : ℕ) : ℚ) *
     ∑ j ∈ Finset.Icc (A (k - 1) + 1) (A k), (1 : ℚ) / ((3 * (j : ℚ)) ^ 3 - 3 * (j : ℚ)) := by
 -- proof
-  exact main_aux r
+  exact main_aux_path r
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+/--
+[ramanujan_part1_ch2_entry6_corollary_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.ramanujan_part1_ch2_entry6_corollary_general := @_root_.ramanujan_part1_ch2_entry6_corollary_general_path
+
 
 /--
 [ramanujan_part1_ch2_entry6_corollary](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch2_entry6_corollary
+private lemma ramanujan_part1_ch2_entry6_corollary_path
   {r : ℕ}
 -- given
   (_hr : 0 < r) :
@@ -275,26 +303,37 @@ lemma ramanujan_part1_ch2_entry6_corollary
     ((r - k : ℕ) : ℚ) *
     ∑ j ∈ Finset.Icc (A (k - 1) + 1) (A k), (1 : ℚ) / ((3 * (j : ℚ)) ^ 3 - 3 * (j : ℚ)) :=
 -- proof
-  ramanujan_part1_ch2_entry6_corollary_general ..
+  ramanujan_part1_ch2_entry6_corollary_general_path ..
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary
+
+/--
+[ramanujan_part1_ch2_entry6_corollary](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.ramanujan_part1_ch2_entry6_corollary := @_root_.ramanujan_part1_ch2_entry6_corollary_path
+
 
 /--
 [A_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma A_zero_eq
+private lemma A_zero_eq_path
   :
 -- imply
   A 0 = 0 := by
 -- proof
   apply MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry6Corollary.A_zero
 
+
+/--
+[A_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
+-/
+public abbrev A_zero_eq := @_root_.A_zero_eq_path
+
 /--
 [A_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry6Corollary.lean)
 -/
 @[path]
-private lemma A_succ_eq
+private lemma A_succ_eq_path
   {k : ℕ} :
 -- imply
   A (k + 1) = 3 * A k + 1 := by
@@ -303,4 +342,4 @@ private lemma A_succ_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

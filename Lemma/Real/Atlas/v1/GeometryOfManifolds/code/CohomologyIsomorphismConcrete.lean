@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.CohomologyIsomorphismConcrete.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.CohomologyIsomorphismConcrete.Part2
 open ContinuousAlternatingMap DeRhamConcrete DeRhamConcrete.HasDeformationRetractConcrete
 open DeRhamConcrete
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DeRhamConcrete.HasDeformationRetractConcrete
 
 /--
 [d_squared](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma d_squared
+private lemma main
   {i : E_X → E_U}
   {π : E_U → E_X}
   {n : ℕ}
@@ -23,15 +24,18 @@ lemma d_squared
 -- proof
   extDeriv_extDeriv (hdr.smooth_forms_U ω) le_top
 
-end DeRhamConcrete.HasDeformationRetractConcrete
 
-namespace DeRhamConcrete.HasDeformationRetractConcrete
+/--
+[d_squared](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.HasDeformationRetractConcrete.d_squared := @_root_.main
+
 
 /--
 [d_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma d_sub
+private lemma d_sub_path
   {i : E_X → E_U}
   {π : E_U → E_X}
   {n : ℕ}
@@ -47,15 +51,18 @@ lemma d_sub
   simp only [extDeriv, Pi.sub_apply, fderiv_sub h1 h2]
   exact map_sub _ _ _
 
-end DeRhamConcrete.HasDeformationRetractConcrete
 
-namespace DeRhamConcrete.HasDeformationRetractConcrete
+/--
+[d_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.HasDeformationRetractConcrete.d_sub := @_root_.d_sub_path
+
 
 /--
 [d_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma d_add
+private lemma d_add_path
   {i : E_X → E_U}
   {π : E_U → E_X}
   {n : ℕ}
@@ -70,15 +77,18 @@ lemma d_add
     ((hdr.smooth_forms_U ω₁).differentiable WithTop.top_ne_zero x)
     ((hdr.smooth_forms_U ω₂).differentiable WithTop.top_ne_zero x)
 
-end DeRhamConcrete.HasDeformationRetractConcrete
 
-namespace DeRhamConcrete.HasDeformationRetractConcrete
+/--
+[d_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.HasDeformationRetractConcrete.d_add := @_root_.d_add_path
+
 
 /--
 [i_comm_d](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma i_comm_d
+private lemma i_comm_d_path
   {i : E_X → E_U}
   {π : E_U → E_X}
   {n : ℕ}
@@ -95,15 +105,18 @@ lemma i_comm_d
   simp only [pullbackForm] at this ⊢
   exact this.symm
 
-end DeRhamConcrete.HasDeformationRetractConcrete
 
-namespace DeRhamConcrete.HasDeformationRetractConcrete
+/--
+[i_comm_d](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.HasDeformationRetractConcrete.i_comm_d := @_root_.i_comm_d_path
+
 
 /--
 [i_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma i_sub
+private lemma i_sub_path
   {i : E_X → E_U}
   {π : E_U → E_X}
   {n : ℕ}
@@ -115,30 +128,36 @@ lemma i_sub
 -- proof
   rfl
 
-end DeRhamConcrete.HasDeformationRetractConcrete
-
-namespace DeRhamConcrete.HasDeformationRetractConcrete
 
 variable {E_X E_U : Type*} [NormedAddCommGroup E_X] [NormedSpace ℝ E_X] [NormedAddCommGroup E_U] [NormedSpace ℝ E_U]
 variable {i : E_X → E_U} {π : E_U → E_X}
+
+
+/--
+[i_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.HasDeformationRetractConcrete.i_sub := @_root_.i_sub_path
 /--
 [π_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma π_zero (_hdr : HasDeformationRetractConcrete i π)
+private lemma π_zero_path (_hdr : HasDeformationRetractConcrete i π)
   {n : ℕ} :
   pullbackForm π (0 : DiffForm E_X n) = (0 : DiffForm E_U n) :=
   rfl
 
-end DeRhamConcrete.HasDeformationRetractConcrete
 
-namespace DeRhamConcrete
+/--
+[π_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.HasDeformationRetractConcrete.π_zero := @_root_.π_zero_path
+
 
 /--
 [cohomology_isomorphism_surjectivity_concrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma cohomology_isomorphism_surjectivity_concrete
+private lemma cohomology_isomorphism_surjectivity_concrete_path
   {i : E_X → E_U}
   {π : E_U → E_X}
 -- given
@@ -148,15 +167,18 @@ lemma cohomology_isomorphism_surjectivity_concrete
 -- proof
   fun α => ⟨pullbackForm π α, hdr.retraction α⟩
 
-end DeRhamConcrete
 
-namespace DeRhamConcrete
+/--
+[cohomology_isomorphism_surjectivity_concrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.cohomology_isomorphism_surjectivity_concrete := @_root_.cohomology_isomorphism_surjectivity_concrete_path
+
 
 /--
 [cohomology_isomorphism_injectivity_concrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma cohomology_isomorphism_injectivity_concrete
+private lemma cohomology_isomorphism_injectivity_concrete_path
   {i : E_X → E_U}
   {π : E_U → E_X}
 -- given
@@ -186,15 +208,18 @@ lemma cohomology_isomorphism_injectivity_concrete
   simp only [hβ'_def]
   abel
 
-end DeRhamConcrete
 
-namespace DeRhamConcrete
+/--
+[cohomology_isomorphism_injectivity_concrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.cohomology_isomorphism_injectivity_concrete := @_root_.cohomology_isomorphism_injectivity_concrete_path
+
 
 /--
 [cohomology_isomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-lemma cohomology_isomorphism
+private lemma cohomology_isomorphism_path
   {i : E_X → E_U}
   {π : E_U → E_X}
 -- given
@@ -202,19 +227,24 @@ lemma cohomology_isomorphism
 -- imply
   (∀ {p : ℕ} (α : DiffForm E_X p), ∃ (β : DiffForm E_U p), pullbackForm i β = α) ∧ (∀ (p : ℕ) (β : DiffForm E_U (p + 1)), extDeriv β = 0 → (∃ (γ : DiffForm E_X p), pullbackForm i β = extDeriv γ) → ∃ (η : DiffForm E_U p), β = extDeriv η) ∧ (∀ (β : DiffForm E_U 0), extDeriv β = 0 → pullbackForm i β = 0 → β = 0) :=
 -- proof
-  ⟨cohomology_isomorphism_surjectivity_concrete i π hdr,
-    cohomology_isomorphism_injectivity_concrete i π hdr,
+  ⟨cohomology_isomorphism_surjectivity_concrete_path i π hdr,
+    cohomology_isomorphism_injectivity_concrete_path i π hdr,
     hdr.deg0_injectivity⟩
-end DeRhamConcrete
 section Instances
 open DeRhamConcrete
+
+
+/--
+[cohomology_isomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev DeRhamConcrete.cohomology_isomorphism := @_root_.cohomology_isomorphism_path
 
 
 /--
 [pullbackForm_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-private lemma pullbackForm_id_eq
+private lemma pullbackForm_id_eq_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {n : ℕ}
@@ -224,11 +254,17 @@ private lemma pullbackForm_id_eq
 -- proof
   apply pullbackForm_id ω
 
+
+/--
+[pullbackForm_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev pullbackForm_id_eq := @_root_.pullbackForm_id_eq_path
+
 /--
 [extDeriv_zero_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-private lemma extDeriv_zero_eq_zero_eq
+private lemma extDeriv_zero_eq_zero_eq_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {n : ℕ} :
@@ -237,11 +273,17 @@ private lemma extDeriv_zero_eq_zero_eq
 -- proof
   apply extDeriv_zero_eq_zero
 
+
+/--
+[extDeriv_zero_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
+-/
+public abbrev extDeriv_zero_eq_zero_eq := @_root_.extDeriv_zero_eq_zero_eq_path
+
 /--
 [contDiff_of_subsingleton_domain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/CohomologyIsomorphismConcrete.lean)
 -/
 @[path]
-private lemma contDiff_of_subsingleton_domain_eq
+private lemma contDiff_of_subsingleton_domain_eq_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup E']
@@ -257,3 +299,4 @@ private lemma contDiff_of_subsingleton_domain_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

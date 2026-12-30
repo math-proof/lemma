@@ -1,31 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.MarkedStepInAMultiMarkedDyckPath.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.MarkedStepInAMultiMarkedDyckPath.Part2
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [multiMarkedCountEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MarkedStepInAMultiMarkedDyckPath.lean)
 -/
 @[path]
-lemma multiMarkedCountEq
+private lemma main
   {P : MultiMarkedDyckPath} :
 -- imply
   multiMarkedCountE P.steps = multiMarkedCountVert P.steps :=
 -- proof
   P.diagonal_endpoint
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[multiMarkedCountEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MarkedStepInAMultiMarkedDyckPath.lean)
+-/
+public abbrev MetaMathlibExt.multiMarkedCountEq := @_root_.main
+
 
 /--
 [multiMarkedVertShifted_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MarkedStepInAMultiMarkedDyckPath.lean)
 -/
 @[path]
-lemma multiMarkedVertShifted_eq
+private lemma multiMarkedVertShifted_eq_path
   {l : List MultiMarkedStep} :
 -- imply
   multiMarkedCountVert l + multiMarkedShiftedIndexSum l =
@@ -48,27 +52,28 @@ lemma multiMarkedVertShifted_eq
         multiMarkedCountPlainN, multiMarkedIndexSum]
       omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[multiMarkedVertShifted_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MarkedStepInAMultiMarkedDyckPath.lean)
+-/
+public abbrev MetaMathlibExt.multiMarkedVertShifted_eq := @_root_.multiMarkedVertShifted_eq_path
+
 
 /--
 [multiMarkedSizeEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MarkedStepInAMultiMarkedDyckPath.lean)
 -/
 @[path]
-lemma multiMarkedSizeEq
+private lemma multiMarkedSizeEq_path
   {P : MultiMarkedDyckPath} :
 -- imply
   multiMarkedSize P.steps =
     multiMarkedCountPlainN P.steps + multiMarkedIndexSum P.steps := by
 -- proof
   unfold multiMarkedSize
-  have h := multiMarkedVertShifted_eq P.steps
-  have he := multiMarkedCountEq P
+  have h := multiMarkedVertShifted_eq_path P.steps
+  have he := main P
   omega
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

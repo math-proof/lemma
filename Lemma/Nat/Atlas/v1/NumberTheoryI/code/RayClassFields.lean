@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.RayClassFields.Part28
-import Notation.Data.PNat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.RayClassFields.Part28
+public import Notation.Data.PNat
 open RayClassField
 open scoped NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RayClassField
 
 /--
 [Modulus.infSupport_subset_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma Modulus.infSupport_subset_real
+private lemma main
   [Field K]
   [NumberField K]
   {𝔪 : Modulus K} :
@@ -23,15 +24,18 @@ lemma Modulus.infSupport_subset_real
   exact (NumberField.InfinitePlace.not_isComplex_iff_isReal).mp
     (fun hc => hv (𝔪.complex_zero v hc))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[Modulus.infSupport_subset_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.Modulus.infSupport_subset_real := @_root_.main
+
 
 /--
 [artinMap_at_prime_eq_frobenius](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma artinMap_at_prime_eq_frobenius
+private lemma artinMap_at_prime_eq_frobenius_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -51,15 +55,18 @@ lemma artinMap_at_prime_eq_frobenius
 -- proof
   (artinMapExists K L 𝔪).choose_spec 𝔭 h𝔭
 
-end RayClassField
 
-namespace RayClassField
+/--
+[artinMap_at_prime_eq_frobenius](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.artinMap_at_prime_eq_frobenius := @_root_.artinMap_at_prime_eq_frobenius_path
+
 
 /--
 [restrictNormalHom_isArithFrobAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma restrictNormalHom_isArithFrobAt
+private lemma restrictNormalHom_isArithFrobAt_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -103,15 +110,18 @@ lemma restrictNormalHom_isArithFrobAt
   rw [compat]
   exact hσ (algebraMap (NumberField.RingOfIntegers L) (NumberField.RingOfIntegers M) y)
 
-end RayClassField
 
-namespace RayClassField
+/--
+[restrictNormalHom_isArithFrobAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.restrictNormalHom_isArithFrobAt := @_root_.restrictNormalHom_isArithFrobAt_path
+
 
 /--
 [choosePrimeOver_comap_over](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma choosePrimeOver_comap_over
+private lemma choosePrimeOver_comap_over_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -135,15 +145,18 @@ lemma choosePrimeOver_comap_over
 -- proof
   rw [Ideal.comap_comap, ← IsScalarTower.algebraMap_eq, choosePrimeOver_over]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[choosePrimeOver_comap_over](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.choosePrimeOver_comap_over := @_root_.choosePrimeOver_comap_over_path
+
 
 /--
 [prop_7_13_restrictNormalHom_arithFrobAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma prop_7_13_restrictNormalHom_arithFrobAt
+private lemma prop_7_13_restrictNormalHom_arithFrobAt_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -171,7 +184,7 @@ lemma prop_7_13_restrictNormalHom_arithFrobAt
   have h_lhs : IsArithFrobAt (NumberField.RingOfIntegers K)
     ((AlgEquiv.restrictNormalHom L)
       (arithFrobAt (NumberField.RingOfIntegers K) (M ≃ₐ[K] M) Q_M)) Q_L :=
-    restrictNormalHom_isArithFrobAt K L M Q_M
+    restrictNormalHom_isArithFrobAt_path K L M Q_M
       (arithFrobAt (NumberField.RingOfIntegers K) (M ≃ₐ[K] M) Q_M)
       (IsArithFrobAt.arithFrobAt (NumberField.RingOfIntegers K) (M ≃ₐ[K] M) Q_M)
   have h_rhs : IsArithFrobAt (NumberField.RingOfIntegers K)
@@ -183,15 +196,18 @@ lemma prop_7_13_restrictNormalHom_arithFrobAt
     (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers L)
     (h_lhs.eq_of_isUnramifiedAt h_rhs hQ)
 
-end RayClassField
 
-namespace RayClassField
+/--
+[prop_7_13_restrictNormalHom_arithFrobAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.prop_7_13_restrictNormalHom_arithFrobAt := @_root_.prop_7_13_restrictNormalHom_arithFrobAt_path
+
 
 /--
 [arithFrobAt_eq_of_under_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma arithFrobAt_eq_of_under_eq
+private lemma arithFrobAt_eq_of_under_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -218,15 +234,18 @@ lemma arithFrobAt_eq_of_under_eq
     (Semigroup.mem_center_iff.mpr (fun x =>
       (KroneckerWeber.IsAbelianExtension.comm _ x).symm))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[arithFrobAt_eq_of_under_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.arithFrobAt_eq_of_under_eq := @_root_.arithFrobAt_eq_of_under_eq_path
+
 
 /--
 [restrictNormalHom_frobeniusAutomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma restrictNormalHom_frobeniusAutomorphism
+private lemma restrictNormalHom_frobeniusAutomorphism_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -251,20 +270,23 @@ lemma restrictNormalHom_frobeniusAutomorphism
   (AlgEquiv.restrictNormalHom L) (FrobeniusAutomorphism K M 𝔭) = FrobeniusAutomorphism K L 𝔭 := by
 -- proof
   unfold FrobeniusAutomorphism
-  rw [prop_7_13_restrictNormalHom_arithFrobAt K L M 𝔭]
-  exact arithFrobAt_eq_of_under_eq K L _ _ (by
+  rw [prop_7_13_restrictNormalHom_arithFrobAt_path K L M 𝔭]
+  exact arithFrobAt_eq_of_under_eq_path K L _ _ (by
     simp only [Ideal.under_def]
-    rw [choosePrimeOver_comap_over K L M 𝔭, choosePrimeOver_over K L 𝔭])
+    rw [choosePrimeOver_comap_over_path K L M 𝔭, choosePrimeOver_over K L 𝔭])
 
-end RayClassField
 
-namespace RayClassField
+/--
+[restrictNormalHom_frobeniusAutomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.restrictNormalHom_frobeniusAutomorphism := @_root_.restrictNormalHom_frobeniusAutomorphism_path
+
 
 /--
 [prop_7_22_artinMap_at_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma prop_7_22_artinMap_at_prime
+private lemma prop_7_22_artinMap_at_prime_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -290,19 +312,22 @@ lemma prop_7_22_artinMap_at_prime
 -- imply
   (AlgEquiv.restrictNormalHom L) (ArtinMap K M 𝔪 (primeCoprime K 𝔪 𝔭 h𝔭)) = ArtinMap K L 𝔪 (primeCoprime K 𝔪 𝔭 h𝔭) := by
 -- proof
-  rw [artinMap_at_prime_eq_frobenius K M 𝔪 𝔭 h𝔭,
-    artinMap_at_prime_eq_frobenius K L 𝔪 𝔭 h𝔭]
-  exact restrictNormalHom_frobeniusAutomorphism K L M 𝔭
+  rw [artinMap_at_prime_eq_frobenius_path K M 𝔪 𝔭 h𝔭,
+    artinMap_at_prime_eq_frobenius_path K L 𝔪 𝔭 h𝔭]
+  exact restrictNormalHom_frobeniusAutomorphism_path K L M 𝔭
 
-end RayClassField
 
-namespace RayClassField
+/--
+[prop_7_22_artinMap_at_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.prop_7_22_artinMap_at_prime := @_root_.prop_7_22_artinMap_at_prime_path
+
 
 /--
 [proposition_21_1_artin_commutes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma proposition_21_1_artin_commutes
+private lemma proposition_21_1_artin_commutes_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -333,20 +358,23 @@ lemma proposition_21_1_artin_commutes
     obtain ⟨𝔭, h𝔭, rfl⟩ := hx
     haveI : Algebra.IsUnramifiedAt (𝓞 K)
       ((choosePrimeOver K M 𝔭).comap (algebraMap (𝓞 L) (𝓞 M))) :=
-      hdiv 𝔭 h𝔭 _ (Ideal.LiesOver.mk ((choosePrimeOver_comap_over K L M 𝔭).symm ▸
+      hdiv 𝔭 h𝔭 _ (Ideal.LiesOver.mk ((choosePrimeOver_comap_over_path K L M 𝔭).symm ▸
         (Ideal.under_def (𝓞 K) _).symm))
-    exact prop_7_22_artinMap_at_prime K L M 𝔪 𝔭 h𝔭
+    exact prop_7_22_artinMap_at_prime_path K L M 𝔪 𝔭 h𝔭
   exact DFunLike.congr_fun heq I
 
-end RayClassField
 
-namespace RayClassField
+/--
+[proposition_21_1_artin_commutes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.proposition_21_1_artin_commutes := @_root_.proposition_21_1_artin_commutes_path
+
 
 /--
 [exactSeq_exact_at_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma exactSeq_exact_at_units
+private lemma exactSeq_exact_at_units_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -375,15 +403,18 @@ lemma exactSeq_exact_at_units
     rw [UnitsInCongruenceSubgroup_subgroup, Subgroup.mem_comap]
     convert h_ker' using 1
 
-end RayClassField
 
-namespace RayClassField
+/--
+[exactSeq_exact_at_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.exactSeq_exact_at_units := @_root_.exactSeq_exact_at_units_path
+
 
 /--
 [toPrincipalIdeal_algebraMap_unit'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma toPrincipalIdeal_algebraMap_unit'
+private lemma toPrincipalIdeal_algebraMap_unit'_path
   [Field K]
   [NumberField K]
   {u : (NumberField.RingOfIntegers K)ˣ} :
@@ -396,15 +427,18 @@ lemma toPrincipalIdeal_algebraMap_unit'
   rw [← FractionalIdeal.spanSingleton_one, FractionalIdeal.spanSingleton_eq_spanSingleton]
   exact ⟨u⁻¹, by simp [Units.smul_def, Algebra.smul_def]⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[toPrincipalIdeal_algebraMap_unit'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.toPrincipalIdeal_algebraMap_unit' := @_root_.toPrincipalIdeal_algebraMap_unit'_path
+
 
 /--
 [principalIdealMap_okUnitsToUnitsCoprime_eq_one'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma principalIdealMap_okUnitsToUnitsCoprime_eq_one'
+private lemma principalIdealMap_okUnitsToUnitsCoprime_eq_one'_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -413,17 +447,20 @@ lemma principalIdealMap_okUnitsToUnitsCoprime_eq_one'
   principalIdealMap 𝔪 (okUnitsToUnitsCoprime 𝔪 u) = 1 := by
 -- proof
   apply Subtype.ext
-  exact toPrincipalIdeal_algebraMap_unit' u
+  exact toPrincipalIdeal_algebraMap_unit'_path u
 
-end RayClassField
 
-namespace RayClassField
+/--
+[principalIdealMap_okUnitsToUnitsCoprime_eq_one'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.principalIdealMap_okUnitsToUnitsCoprime_eq_one' := @_root_.principalIdealMap_okUnitsToUnitsCoprime_eq_one'_path
+
 
 /--
 [toPrincipalIdeal_eq_exists_unit'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma toPrincipalIdeal_eq_exists_unit'
+private lemma toPrincipalIdeal_eq_exists_unit'_path
   [Field K]
   [NumberField K]
   {x y : Kˣ}
@@ -457,15 +494,18 @@ lemma toPrincipalIdeal_eq_exists_unit'
   calc x = (x * y⁻¹) * y := by group
     _ = Units.map (algebraMap (NumberField.RingOfIntegers K) K).toMonoidHom z⁻¹ * y := by rw [hxy]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[toPrincipalIdeal_eq_exists_unit'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.toPrincipalIdeal_eq_exists_unit' := @_root_.toPrincipalIdeal_eq_exists_unit'_path
+
 
 /--
 [rayGroup_le_map_congruent'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma rayGroup_le_map_congruent'
+private lemma rayGroup_le_map_congruent'_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -494,15 +534,18 @@ lemma rayGroup_le_map_congruent'
     exact hI_eq.symm
   exact ⟨γ, hγ_cong, hγ_eq⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[rayGroup_le_map_congruent'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.rayGroup_le_map_congruent' := @_root_.rayGroup_le_map_congruent'_path
+
 
 /--
 [exactSeq_exact_at_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma exactSeq_exact_at_quotient
+private lemma exactSeq_exact_at_quotient_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -519,7 +562,7 @@ lemma exactSeq_exact_at_quotient
     simp only [exactSeq_map2, exactSeq_map3]
     erw [QuotientGroup.lift_mk']
     show (QuotientGroup.mk' (RayGroup K 𝔪)) (principalIdealMap 𝔪 ((okUnitsToUnitsCoprime 𝔪) u)) = 1
-    rw [principalIdealMap_okUnitsToUnitsCoprime_eq_one' 𝔪 u, map_one]
+    rw [principalIdealMap_okUnitsToUnitsCoprime_eq_one'_path 𝔪 u, map_one]
   ·
     intro h
     have h_mem : principalIdealMap 𝔪 α ∈ RayGroup K 𝔪 := by
@@ -533,14 +576,14 @@ lemma exactSeq_exact_at_quotient
       have h1 : (QuotientGroup.mk' (RayGroup K 𝔪)) (principalIdealMap 𝔪 α) = 1 := by
         rw [← key]; exact h
       rwa [QuotientGroup.mk'_apply] at h1
-    have hmap := rayGroup_le_map_congruent' 𝔪 h_mem
+    have hmap := rayGroup_le_map_congruent'_path 𝔪 h_mem
     rw [Subgroup.mem_map] at hmap
     obtain ⟨β, hβ_cong, hβ_eq⟩ := hmap
     have h_topi : toPrincipalIdeal (NumberField.RingOfIntegers K) K (α : Kˣ) =
       toPrincipalIdeal (NumberField.RingOfIntegers K) K (β : Kˣ) := by
       have := congr_arg Subtype.val hβ_eq
       exact this.symm
-    obtain ⟨u, hu⟩ := toPrincipalIdeal_eq_exists_unit' (α : Kˣ) (β : Kˣ) h_topi
+    obtain ⟨u, hu⟩ := toPrincipalIdeal_eq_exists_unit'_path (α : Kˣ) (β : Kˣ) h_topi
     refine ⟨u, ?_⟩
     simp only [exactSeq_map2]
     erw [QuotientGroup.mk'_apply, QuotientGroup.eq]
@@ -555,15 +598,18 @@ lemma exactSeq_exact_at_quotient
       (β : Kˣ) from hval]
     exact Subgroup.mem_subgroupOf.mp hβ_cong
 
-end RayClassField
 
-namespace RayClassField
+/--
+[exactSeq_exact_at_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.exactSeq_exact_at_quotient := @_root_.exactSeq_exact_at_quotient_path
+
 
 /--
 [corollary_21_9_ray_class_number](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma corollary_21_9_ray_class_number
+private lemma corollary_21_9_ray_class_number_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -574,11 +620,11 @@ lemma corollary_21_9_ray_class_number
     rw [Subgroup.index_eq_card]
     exact Nat.card_congr (QuotientGroup.quotientKerEquivRange (exactSeq_map2 𝔪)).toEquiv
   have h_ker2_eq_H : (exactSeq_map2 𝔪).ker = UnitsInCongruenceSubgroup_subgroup K 𝔪 := by
-    rw [← exactSeq_exact_at_units 𝔪]
+    rw [← exactSeq_exact_at_units_path 𝔪]
     exact (UnitsInCongruenceSubgroup_subgroup K 𝔪).range_subtype
   have h_ker3_eq_range2 : Nat.card (↥(exactSeq_map3 𝔪).ker) =
     Nat.card (↥(exactSeq_map2 𝔪).range) := by
-    congr 1; rw [exactSeq_exact_at_quotient 𝔪]
+    congr 1; rw [exactSeq_exact_at_quotient_path 𝔪]
   have h_lagrange_QU : Nat.card (↥(exactSeq_map3 𝔪).ker) * (exactSeq_map3 𝔪).ker.index =
     Nat.card (QuotientUnits K 𝔪) :=
     Subgroup.card_mul_index (exactSeq_map3 𝔪).ker
@@ -609,15 +655,18 @@ lemma corollary_21_9_ray_class_number
   rw [h_RCG, ← h_ker2_eq_H, h_index_f2, h_STU]
   ring
 
-end RayClassField
 
-namespace RayClassField
+/--
+[corollary_21_9_ray_class_number](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.corollary_21_9_ray_class_number := @_root_.corollary_21_9_ray_class_number_path
+
 
 /--
 [corollary_21_9_class_dvd_ray](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma corollary_21_9_class_dvd_ray
+private lemma corollary_21_9_class_dvd_ray_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -627,15 +676,18 @@ lemma corollary_21_9_class_dvd_ray
   rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]
   exact Subgroup.card_dvd_of_surjective (exactSeq_map4 𝔪) (exactSeq_surjective 𝔪)
 
-end RayClassField
 
-namespace RayClassField
+/--
+[corollary_21_9_class_dvd_ray](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.corollary_21_9_class_dvd_ray := @_root_.corollary_21_9_class_dvd_ray_path
+
 
 /--
 [corollary_21_9_ray_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma corollary_21_9_ray_dvd
+private lemma corollary_21_9_ray_dvd_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -661,34 +713,40 @@ lemma corollary_21_9_ray_dvd
   rw [← h_card_eq, h_index, h_ker_range, mul_comm]
   exact mul_dvd_mul_left _ (h_range_dvd.trans (dvd_of_eq hcard_iso))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[corollary_21_9_ray_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.corollary_21_9_ray_dvd := @_root_.corollary_21_9_ray_dvd_path
+
 
 /--
 [corollary_21_9](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma corollary_21_9
+private lemma corollary_21_9_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
 -- imply
   (Nat.card (RayClassGroup K 𝔪) * (UnitsInCongruenceSubgroup_subgroup K 𝔪).index = Nat.card (SignsTimesUnits K 𝔪) * Nat.card (ClassGroup (NumberField.RingOfIntegers K))) ∧ (Fintype.card (ClassGroup (NumberField.RingOfIntegers K)) ∣ Fintype.card (RayClassGroup K 𝔪)) ∧ (Fintype.card (RayClassGroup K 𝔪) ∣ Fintype.card (ClassGroup (NumberField.RingOfIntegers K)) * Fintype.card (SignsTimesUnits K 𝔪)) :=
 -- proof
-  ⟨corollary_21_9_ray_class_number 𝔪,
-    corollary_21_9_class_dvd_ray 𝔪,
-    corollary_21_9_ray_dvd 𝔪⟩
+  ⟨corollary_21_9_ray_class_number_path 𝔪,
+    corollary_21_9_class_dvd_ray_path 𝔪,
+    corollary_21_9_ray_dvd_path 𝔪⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[corollary_21_9](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.corollary_21_9 := @_root_.corollary_21_9_path
+
 
 /--
 [eulerFactor_analyticAt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma eulerFactor_analyticAt_one
+private lemma eulerFactor_analyticAt_one_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -722,15 +780,18 @@ lemma eulerFactor_analyticAt_one
     rw [h6, Nat.card_eq_fintype_card] at h3
     linarith
 
-end RayClassField
 
-namespace RayClassField
+/--
+[eulerFactor_analyticAt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.eulerFactor_analyticAt_one := @_root_.eulerFactor_analyticAt_one_path
+
 
 /--
 [hasDirichletDensity_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma hasDirichletDensity_unique
+private lemma hasDirichletDensity_unique_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -745,15 +806,18 @@ lemma hasDirichletDensity_unique
 -- proof
   exact_mod_cast tendsto_nhds_unique h₁ h₂
 
-end RayClassField
 
-namespace RayClassField
+/--
+[hasDirichletDensity_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.hasDirichletDensity_unique := @_root_.hasDirichletDensity_unique_path
+
 
 /--
 [hasNaturalDensity_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma hasNaturalDensity_unique
+private lemma hasNaturalDensity_unique_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -768,15 +832,18 @@ lemma hasNaturalDensity_unique
 -- proof
   exact_mod_cast tendsto_nhds_unique h₁ h₂
 
-end RayClassField
 
-namespace RayClassField
+/--
+[hasNaturalDensity_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.hasNaturalDensity_unique := @_root_.hasNaturalDensity_unique_path
+
 
 /--
 [meromorphic_poleOrder_realLog_limit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma meromorphic_poleOrder_realLog_limit
+private lemma meromorphic_poleOrder_realLog_limit_path
   [Field K]
   [NumberField K]
   {f : ℂ → ℂ}
@@ -829,15 +896,18 @@ lemma meromorphic_poleOrder_realLog_limit
     push_cast; ring
   · exact hg_lim
 
-end RayClassField
 
-namespace RayClassField
+/--
+[meromorphic_poleOrder_realLog_limit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.meromorphic_poleOrder_realLog_limit := @_root_.meromorphic_poleOrder_realLog_limit_path
+
 
 /--
 [card_primes_le_card_ideals'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma card_primes_le_card_ideals'
+private lemma card_primes_le_card_ideals'_path
   [Field K]
   [NumberField K]
   {K : Type*}
@@ -853,15 +923,18 @@ lemma card_primes_le_card_ideals'
       simp only [Subtype.mk.injEq] at h
       exact Subtype.ext (IsDedekindDomain.HeightOneSpectrum.ext h))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[card_primes_le_card_ideals'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.card_primes_le_card_ideals' := @_root_.card_primes_le_card_ideals'_path
+
 
 /--
 [ideal_count_rpow_summable'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma ideal_count_rpow_summable'
+private lemma ideal_count_rpow_summable'_path
   [Field K]
   [NumberField K]
   {K : Type*}
@@ -898,15 +971,18 @@ lemma ideal_count_rpow_summable'
     · rw [Complex.norm_natCast, Complex.ofReal_re, div_eq_mul_inv,
       ← Real.rpow_neg (Nat.cast_nonneg n)])
 
-end RayClassField
 
-namespace RayClassField
+/--
+[ideal_count_rpow_summable'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.ideal_count_rpow_summable' := @_root_.ideal_count_rpow_summable'_path
+
 
 /--
 [summable_primeIdeal_absNorm_rpow'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma summable_primeIdeal_absNorm_rpow'
+private lemma summable_primeIdeal_absNorm_rpow'_path
   [Field K]
   [NumberField K]
   {K : Type*}
@@ -930,19 +1006,22 @@ lemma summable_primeIdeal_absNorm_rpow'
     simp_rw [tsum_const, nsmul_eq_mul]
     exact Summable.of_nonneg_of_le (fun n => by positivity)
       (fun n => mul_le_mul_of_nonneg_right
-        (by exact_mod_cast card_primes_le_card_ideals' K n) (by positivity))
-      (ideal_count_rpow_summable' K σ hσ)⟩
+        (by exact_mod_cast card_primes_le_card_ideals'_path K n) (by positivity))
+      (ideal_count_rpow_summable'_path K σ hσ)⟩
 
-end RayClassField
-
-namespace RayClassField
 
 variable [Field K] [NumberField K]
+
+
+/--
+[summable_primeIdeal_absNorm_rpow'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.summable_primeIdeal_absNorm_rpow' := @_root_.summable_primeIdeal_absNorm_rpow'_path
 /--
 [norm_inv_one_sub_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma norm_inv_one_sub_sub_one {a : ℂ} (ha : ‖a‖ ≤ 1 / 2) :
+private lemma norm_inv_one_sub_sub_one_path {a : ℂ} (ha : ‖a‖ ≤ 1 / 2) :
   ‖(1 - a)⁻¹ - 1‖ ≤ 2 * ‖a‖ := by
   by_cases ha0 : a = 0; · simp [ha0]
   have ha1 : ‖a‖ < 1 := by linarith
@@ -961,15 +1040,18 @@ private lemma norm_inv_one_sub_sub_one {a : ℂ} (ha : ‖a‖ ≤ 1 / 2) :
         (inv_anti₀ (by linarith : (0 : ℝ) < 1 / 2) (by linarith)) (norm_nonneg a)
     _ = 2 * ‖a‖ := by ring
 
-end RayClassField
 
-namespace RayClassField
+/--
+[norm_inv_one_sub_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.norm_inv_one_sub_sub_one := @_root_.norm_inv_one_sub_sub_one_path
+
 
 /--
 [partialDedekindZeta_multipliable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma partialDedekindZeta_multipliable
+private lemma partialDedekindZeta_multipliable_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1009,20 +1091,23 @@ lemma partialDedekindZeta_multipliable
     show ‖(1 - (Ideal.absNorm (⟨𝔭, h𝔭⟩ : S).1.asIdeal : ℂ) ^ (-s))⁻¹ - 1‖ ≤ g ⟨𝔭, h𝔭⟩
     show ‖(1 - a)⁻¹ - 1‖ ≤ 2 * (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s.re)
     calc ‖(1 - a)⁻¹ - 1‖
-      ≤ 2 * ‖a‖ := norm_inv_one_sub_sub_one ha_norm
+      ≤ 2 * ‖a‖ := norm_inv_one_sub_sub_one_path ha_norm
       _ = 2 * (↑(Ideal.absNorm 𝔭.asIdeal) : ℝ) ^ (-s.re) := by rw [h_cpow_norm]
   · show Summable g
-    exact ((summable_primeIdeal_absNorm_rpow' K s.re hs).subtype S).mul_left 2
+    exact ((summable_primeIdeal_absNorm_rpow'_path K s.re hs).subtype S).mul_left 2
 
-end RayClassField
 
-namespace RayClassField
+/--
+[partialDedekindZeta_multipliable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.partialDedekindZeta_multipliable := @_root_.partialDedekindZeta_multipliable_path
+
 
 /--
 [partialDedekindZeta_log_norm_eq_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma partialDedekindZeta_log_norm_eq_tsum
+private lemma partialDedekindZeta_log_norm_eq_tsum_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1038,7 +1123,7 @@ lemma partialDedekindZeta_log_norm_eq_tsum
   have hN_ge : ∀ 𝔭 : S, 2 ≤ N 𝔭 := fun 𝔭 =>
     NumberField.HeightOneSpectrum.one_lt_absNorm (𝔭 : Prime' K)
   have h_sum_rpow : Summable (fun 𝔭 : S => (N 𝔭 : ℝ) ^ (-s)) :=
-    (summable_primeIdeal_absNorm_rpow' K s hs).subtype S
+    (summable_primeIdeal_absNorm_rpow'_path K s hs).subtype S
   have hN_pos : ∀ 𝔭 : S, (0 : ℝ) < (N 𝔭 : ℝ) := fun 𝔭 => by
     have := hN_ge 𝔭; exact_mod_cast (show 0 < N 𝔭 by omega)
   have h_rpow_pos : ∀ 𝔭 : S, 0 < (N 𝔭 : ℝ) ^ (-s) := fun 𝔭 => by
@@ -1081,7 +1166,7 @@ lemma partialDedekindZeta_log_norm_eq_tsum
   have h_mult : Multipliable (fun 𝔭 : S =>
     (1 - (N 𝔭 : ℂ) ^ (-(↑s : ℂ)))⁻¹) := by
     have hre : (1 : ℝ) < ((↑s : ℂ)).re := by simp [hs]
-    exact partialDedekindZeta_multipliable S (↑s) hre
+    exact partialDedekindZeta_multipliable_path S (↑s) hre
   have h_norm_tprod : ‖∏' 𝔭 : S, (1 - (N 𝔭 : ℂ) ^ (-(↑s : ℂ)))⁻¹‖ =
     ∏' 𝔭 : S, ‖(1 - (N 𝔭 : ℂ) ^ (-(↑s : ℂ)))⁻¹‖ := h_mult.norm_tprod
   have h_tprod_norm_eq : ∏' 𝔭 : S, ‖(1 - (N 𝔭 : ℂ) ^ (-(↑s : ℂ)))⁻¹‖ =
@@ -1102,15 +1187,18 @@ lemma partialDedekindZeta_log_norm_eq_tsum
     exact tsum_congr h_log_inv_eq
   exact ⟨h_main, h_sum_neg_log, h_sum_rpow⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[partialDedekindZeta_log_norm_eq_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.partialDedekindZeta_log_norm_eq_tsum := @_root_.partialDedekindZeta_log_norm_eq_tsum_path
+
 
 /--
 [card_primes_le_card_ideals_rl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma card_primes_le_card_ideals_rl
+private lemma card_primes_le_card_ideals_rl_path
   [Field K]
   [NumberField K]
   {K : Type*}
@@ -1126,15 +1214,18 @@ lemma card_primes_le_card_ideals_rl
       simp only [Subtype.mk.injEq] at h
       exact Subtype.ext (IsDedekindDomain.HeightOneSpectrum.ext h))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[card_primes_le_card_ideals_rl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.card_primes_le_card_ideals_rl := @_root_.card_primes_le_card_ideals_rl_path
+
 
 /--
 [ideal_count_rpow_summable_rl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma ideal_count_rpow_summable_rl
+private lemma ideal_count_rpow_summable_rl_path
   [Field K]
   [NumberField K]
   {K : Type*}
@@ -1171,15 +1262,18 @@ lemma ideal_count_rpow_summable_rl
     · rw [Complex.norm_natCast, Complex.ofReal_re, div_eq_mul_inv,
       ← Real.rpow_neg (Nat.cast_nonneg n)])
 
-end RayClassField
 
-namespace RayClassField
+/--
+[ideal_count_rpow_summable_rl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.ideal_count_rpow_summable_rl := @_root_.ideal_count_rpow_summable_rl_path
+
 
 /--
 [summable_primeIdeal_absNorm_rpow_rl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma summable_primeIdeal_absNorm_rpow_rl
+private lemma summable_primeIdeal_absNorm_rpow_rl_path
   [Field K]
   [NumberField K]
   {K : Type*}
@@ -1203,18 +1297,21 @@ lemma summable_primeIdeal_absNorm_rpow_rl
     simp_rw [tsum_const, nsmul_eq_mul]
     exact Summable.of_nonneg_of_le (fun n => by positivity)
       (fun n => mul_le_mul_of_nonneg_right
-        (by exact_mod_cast card_primes_le_card_ideals_rl K n) (by positivity))
-      (ideal_count_rpow_summable_rl K σ hσ)⟩
+        (by exact_mod_cast card_primes_le_card_ideals_rl_path K n) (by positivity))
+      (ideal_count_rpow_summable_rl_path K σ hσ)⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[summable_primeIdeal_absNorm_rpow_rl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.summable_primeIdeal_absNorm_rpow_rl := @_root_.summable_primeIdeal_absNorm_rpow_rl_path
+
 
 /--
 [partialDedekindZeta_eulerProductLog_remainder_limit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma partialDedekindZeta_eulerProductLog_remainder_limit
+private lemma partialDedekindZeta_eulerProductLog_remainder_limit_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1257,7 +1354,7 @@ lemma partialDedekindZeta_eulerProductLog_remainder_limit
     · exact (continuous_const.rpow continuous_neg
       (fun _ => Or.inl hN_pos.ne')).continuousOn
   have h_summable : Summable u := by
-    have h_all := summable_primeIdeal_absNorm_rpow_rl K 2 (by norm_num : (1 : ℝ) < 2)
+    have h_all := summable_primeIdeal_absNorm_rpow_rl_path K 2 (by norm_num : (1 : ℝ) < 2)
     have h_sub := h_all.subtype S
     exact (h_sub.const_smul 2).congr fun 𝔭 => by simp [u, Function.comp]
   have h_bound : ∀ 𝔭 : S, ∀ s ∈ Set.Ici (1 : ℝ), ‖f 𝔭 s‖ ≤ u 𝔭 := by
@@ -1300,15 +1397,18 @@ lemma partialDedekindZeta_eulerProductLog_remainder_limit
   exact ⟨_, (h_cont.continuousWithinAt h1_mem).tendsto.mono_left
     (nhdsWithin_mono _ Set.Ioi_subset_Ici_self)⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[partialDedekindZeta_eulerProductLog_remainder_limit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.partialDedekindZeta_eulerProductLog_remainder_limit := @_root_.partialDedekindZeta_eulerProductLog_remainder_limit_path
+
 
 /--
 [partialDedekindZeta_eulerProductLog](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma partialDedekindZeta_eulerProductLog
+private lemma partialDedekindZeta_eulerProductLog_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1317,22 +1417,25 @@ lemma partialDedekindZeta_eulerProductLog
 -- imply
   ∃ C : ℝ, Filter.Tendsto (fun s : ℝ => Real.log ‖partialDedekindZeta K S ((s : ℂ))‖ - ∑' (𝔭 : S), ((Ideal.absNorm (𝔭 : Prime' K).asIdeal : ℝ) ^ (-s))) (nhdsWithin 1 (Set.Ioi 1)) (nhds C) := by
 -- proof
-  obtain ⟨C, hC⟩ := partialDedekindZeta_eulerProductLog_remainder_limit S
+  obtain ⟨C, hC⟩ := partialDedekindZeta_eulerProductLog_remainder_limit_path S
   refine ⟨C, ?_⟩
   refine hC.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with s (hs : 1 < s)
-  obtain ⟨h_eq, h_summable, h_summable_norm⟩ := partialDedekindZeta_log_norm_eq_tsum S hs
+  obtain ⟨h_eq, h_summable, h_summable_norm⟩ := partialDedekindZeta_log_norm_eq_tsum_path S hs
   rw [h_eq, h_summable.tsum_sub h_summable_norm]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[partialDedekindZeta_eulerProductLog](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.partialDedekindZeta_eulerProductLog := @_root_.partialDedekindZeta_eulerProductLog_path
+
 
 /--
 [eulerProduct_log_asymptotic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma eulerProduct_log_asymptotic
+private lemma eulerProduct_log_asymptotic_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1345,8 +1448,8 @@ lemma eulerProduct_log_asymptotic
 -- imply
   ∃ C : ℝ, Filter.Tendsto (fun s : ℝ => (n : ℝ) * (∑' (𝔭 : S), ((Ideal.absNorm (𝔭 : Prime' K).asIdeal : ℝ) ^ (-s))) - (m : ℝ) * Real.log (1 / (s - 1))) (nhdsWithin 1 (Set.Ioi 1)) (nhds C) := by
 -- proof
-  obtain ⟨C₁, hC₁⟩ := meromorphic_poleOrder_realLog_limit _ m hm
-  obtain ⟨C₂, hC₂⟩ := partialDedekindZeta_eulerProductLog S
+  obtain ⟨C₁, hC₁⟩ := meromorphic_poleOrder_realLog_limit_path _ m hm
+  obtain ⟨C₂, hC₂⟩ := partialDedekindZeta_eulerProductLog_path S
   set D : ℝ → ℝ := fun s =>
     ∑' (𝔭 : S), ((Ideal.absNorm (𝔭 : Prime' K).asIdeal : ℝ) ^ (-s))
   set g : ℝ → ℝ := fun s => Real.log ‖partialDedekindZeta K S ((s : ℂ))‖
@@ -1369,15 +1472,18 @@ lemma eulerProduct_log_asymptotic
   simp only [one_div, Real.log_inv]
   ring
 
-end RayClassField
 
-namespace RayClassField
+/--
+[eulerProduct_log_asymptotic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.eulerProduct_log_asymptotic := @_root_.eulerProduct_log_asymptotic_path
+
 
 /--
 [poleOrder_implies_dirichletDensity_limit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma poleOrder_implies_dirichletDensity_limit
+private lemma poleOrder_implies_dirichletDensity_limit_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1390,7 +1496,7 @@ lemma poleOrder_implies_dirichletDensity_limit
 -- imply
   Filter.Tendsto (fun s : ℝ => (∑' (𝔭 : S), ((Ideal.absNorm (𝔭 : Prime' K).asIdeal : ℝ) ^ (-s))) / Real.log (1 / (s - 1))) (nhdsWithin 1 (Set.Ioi 1)) (nhds ((m : ℝ) / (n : ℝ))) := by
 -- proof
-  obtain ⟨C, hC⟩ := eulerProduct_log_asymptotic hm
+  obtain ⟨C, hC⟩ := eulerProduct_log_asymptotic_path hm
   set D : ℝ → ℝ := fun s =>
     ∑' (𝔭 : S), ((Ideal.absNorm (𝔭 : Prime' K).asIdeal : ℝ) ^ (-s))
   set L : ℝ → ℝ := fun s => Real.log (1 / (s - 1))
@@ -1426,15 +1532,18 @@ lemma poleOrder_implies_dirichletDensity_limit
   rw [show ((m : ℝ) / (n : ℝ)) = (m : ℝ) / (n : ℝ) + 0 from by ring]
   exact (Filter.Tendsto.add tendsto_const_nhds h_ratio_zero).congr' h_eq
 
-end RayClassField
 
-namespace RayClassField
+/--
+[poleOrder_implies_dirichletDensity_limit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.poleOrder_implies_dirichletDensity_limit := @_root_.poleOrder_implies_dirichletDensity_limit_path
+
 
 /--
 [partialDedekindZeta_poleOrder_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma partialDedekindZeta_poleOrder_nonneg
+private lemma partialDedekindZeta_poleOrder_nonneg_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1447,7 +1556,7 @@ lemma partialDedekindZeta_poleOrder_nonneg
 -- imply
   0 ≤ m := by
 -- proof
-  have hlim := poleOrder_implies_dirichletDensity_limit h
+  have hlim := poleOrder_implies_dirichletDensity_limit_path h
   have h_nonneg : (0 : ℝ) ≤ (m : ℝ) / (n : ℝ) := by
     apply ge_of_tendsto hlim
     filter_upwards [self_mem_nhdsWithin,
@@ -1463,15 +1572,18 @@ lemma partialDedekindZeta_poleOrder_nonneg
   rw [le_div_iff₀ hn, zero_mul] at h_nonneg
   exact_mod_cast h_nonneg
 
-end RayClassField
 
-namespace RayClassField
+/--
+[partialDedekindZeta_poleOrder_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.partialDedekindZeta_poleOrder_nonneg := @_root_.partialDedekindZeta_poleOrder_nonneg_path
+
 
 /--
 [polar_implies_dirichlet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma polar_implies_dirichlet
+private lemma polar_implies_dirichlet_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1484,20 +1596,23 @@ lemma polar_implies_dirichlet
   HasDirichletDensity K S ρ := by
 -- proof
   obtain ⟨n, m, hm, hρ⟩ := h
-  have hlim := poleOrder_implies_dirichletDensity_limit hm
+  have hlim := poleOrder_implies_dirichletDensity_limit_path hm
   have hcast : (ρ : ℝ) = (m : ℝ) / (n : ℝ) := by rw [hρ]; push_cast; ring
   unfold HasDirichletDensity
   rwa [hcast]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[polar_implies_dirichlet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.polar_implies_dirichlet := @_root_.polar_implies_dirichlet_path
+
 
 /--
 [hasPolarDensity_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma hasPolarDensity_nonneg
+private lemma hasPolarDensity_nonneg_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1512,18 +1627,21 @@ lemma hasPolarDensity_nonneg
   obtain ⟨n, m, hm, hρ⟩ := h
   rw [hρ]
   apply div_nonneg
-  · exact_mod_cast partialDedekindZeta_poleOrder_nonneg hm
+  · exact_mod_cast partialDedekindZeta_poleOrder_nonneg_path hm
   · exact_mod_cast n.pos.le
 
-end RayClassField
 
-namespace RayClassField
+/--
+[hasPolarDensity_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.hasPolarDensity_nonneg := @_root_.hasPolarDensity_nonneg_path
+
 
 /--
 [dirichletDensity_eq_some_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma dirichletDensity_eq_some_iff
+private lemma dirichletDensity_eq_some_iff_path
   [Field K]
   [NumberField K]
   {S : Set (Prime' K)}
@@ -1541,17 +1659,20 @@ lemma dirichletDensity_eq_some_iff
     unfold DirichletDensity
     rw [dif_pos ⟨ρ, h⟩]
     congr 1
-    exact hasDirichletDensity_unique (Exists.choose_spec ⟨ρ, h⟩) h
+    exact hasDirichletDensity_unique_path (Exists.choose_spec ⟨ρ, h⟩) h
 
-end RayClassField
 
-namespace RayClassField
+/--
+[dirichletDensity_eq_some_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.dirichletDensity_eq_some_iff := @_root_.dirichletDensity_eq_some_iff_path
+
 
 /--
 [naturalDensity_eq_some_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma naturalDensity_eq_some_iff
+private lemma naturalDensity_eq_some_iff_path
   [Field K]
   [NumberField K]
   {S : Set (Prime' K)}
@@ -1569,17 +1690,20 @@ lemma naturalDensity_eq_some_iff
     unfold NaturalDensity
     rw [dif_pos ⟨ρ, h⟩]
     congr 1
-    exact hasNaturalDensity_unique (Exists.choose_spec ⟨ρ, h⟩) h
+    exact hasNaturalDensity_unique_path (Exists.choose_spec ⟨ρ, h⟩) h
 
-end RayClassField
 
-namespace RayClassField
+/--
+[naturalDensity_eq_some_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.naturalDensity_eq_some_iff := @_root_.naturalDensity_eq_some_iff_path
+
 
 /--
 [partialDedekindZeta_dirichletSeries_summable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma partialDedekindZeta_dirichletSeries_summable
+private lemma partialDedekindZeta_dirichletSeries_summable_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1591,17 +1715,20 @@ lemma partialDedekindZeta_dirichletSeries_summable
 -- imply
   Summable (fun (𝔭 : S) => ((Ideal.absNorm (𝔭 : Prime' K).asIdeal : ℝ) ^ (-s))) :=
 -- proof
-  (summable_primeIdeal_absNorm_rpow' K s hs).subtype S
+  (summable_primeIdeal_absNorm_rpow'_path K s hs).subtype S
 
-end RayClassField
 
-namespace RayClassField
+/--
+[partialDedekindZeta_dirichletSeries_summable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.partialDedekindZeta_dirichletSeries_summable := @_root_.partialDedekindZeta_dirichletSeries_summable_path
+
 
 /--
 [HasMeromorphicContinuationWithPoleOrder_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma HasMeromorphicContinuationWithPoleOrder_mul
+private lemma HasMeromorphicContinuationWithPoleOrder_mul_path
   [Field K]
   [NumberField K]
   {f g : ℂ → ℂ}
@@ -1616,15 +1743,18 @@ lemma HasMeromorphicContinuationWithPoleOrder_mul
   rw [meromorphicOrderAt_mul hf.1 hg.1, hf.2, hg.2]
   simp only [← WithTop.coe_add, Int.neg_add]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[HasMeromorphicContinuationWithPoleOrder_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.HasMeromorphicContinuationWithPoleOrder_mul := @_root_.HasMeromorphicContinuationWithPoleOrder_mul_path
+
 
 /--
 [HasMeromorphicContinuationWithPoleOrder_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma HasMeromorphicContinuationWithPoleOrder_pow
+private lemma HasMeromorphicContinuationWithPoleOrder_pow_path
   [Field K]
   [NumberField K]
   {f : ℂ → ℂ}
@@ -1640,15 +1770,18 @@ lemma HasMeromorphicContinuationWithPoleOrder_pow
   have : (↑n : WithTop ℤ) * ↑(-m) = ↑(↑n * (-m) : ℤ) := by exact_mod_cast rfl
   rw [this]; congr 1; ring
 
-end RayClassField
 
-namespace RayClassField
+/--
+[HasMeromorphicContinuationWithPoleOrder_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.HasMeromorphicContinuationWithPoleOrder_pow := @_root_.HasMeromorphicContinuationWithPoleOrder_pow_path
+
 
 /--
 [partialDedekindZeta_finite_meromorphicOrderAt_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma partialDedekindZeta_finite_meromorphicOrderAt_zero
+private lemma partialDedekindZeta_finite_meromorphicOrderAt_zero_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -1714,15 +1847,18 @@ lemma partialDedekindZeta_finite_meromorphicOrderAt_zero
     hprod_analytic.analyticOrderAt_eq_zero.mpr hprod_ne]
   simp
 
-end RayClassField
 
-namespace RayClassField
+/--
+[partialDedekindZeta_finite_meromorphicOrderAt_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.partialDedekindZeta_finite_meromorphicOrderAt_zero := @_root_.partialDedekindZeta_finite_meromorphicOrderAt_zero_path
+
 
 /--
 [adjoin_range_eq_fieldRange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma adjoin_range_eq_fieldRange
+private lemma adjoin_range_eq_fieldRange_path
   [Field K]
   [NumberField K]
   [Field K']
@@ -1737,15 +1873,18 @@ lemma adjoin_range_eq_fieldRange
   le_antisymm (IntermediateField.adjoin_le_iff.mpr fun _ ⟨y, hy⟩ => ⟨y, hy⟩)
     (fun _ ⟨y, hy⟩ => IntermediateField.subset_adjoin K' _ ⟨y, hy⟩)
 
-end RayClassField
 
-namespace RayClassField
+/--
+[adjoin_range_eq_fieldRange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.adjoin_range_eq_fieldRange := @_root_.adjoin_range_eq_fieldRange_path
+
 
 /--
 [inclusion_fieldRange_sup_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma inclusion_fieldRange_sup_eq_top
+private lemma inclusion_fieldRange_sup_eq_top_path
   [Field K]
   [NumberField K]
   [Field K']
@@ -1762,15 +1901,18 @@ lemma inclusion_fieldRange_sup_eq_top
       IntermediateField.fieldRange_val, IntermediateField.fieldRange_val,
       ← AlgHom.fieldRange_eq_map, IntermediateField.fieldRange_val])
 
-end RayClassField
 
-namespace RayClassField
+/--
+[inclusion_fieldRange_sup_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.inclusion_fieldRange_sup_eq_top := @_root_.inclusion_fieldRange_sup_eq_top_path
+
 
 /--
 [comp_equiv_fieldRange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma comp_equiv_fieldRange
+private lemma comp_equiv_fieldRange_path
   [Field K]
   [NumberField K]
   [Field K']
@@ -1788,15 +1930,18 @@ lemma comp_equiv_fieldRange
   ext x; simp only [AlgHom.mem_fieldRange, AlgHom.comp_apply]
   exact ⟨fun ⟨y, h⟩ => ⟨g y, h⟩, fun ⟨y, h⟩ => ⟨g.symm y, by simp [h]⟩⟩
 
-end RayClassField
 
-namespace RayClassField
+/--
+[comp_equiv_fieldRange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.comp_equiv_fieldRange := @_root_.comp_equiv_fieldRange_path
+
 
 /--
 [split_iff_in_kernel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma split_iff_in_kernel
+private lemma split_iff_in_kernel_path
   [Field K]
   [NumberField K]
   {K L : Type u}
@@ -1814,17 +1959,20 @@ lemma split_iff_in_kernel
   SplitsCompletely K L 𝔭 ↔ ArtinMap K L 𝔪 (primeCoprime K 𝔪 𝔭 h_coprime) = 1 := by
 -- proof
   unfold SplitsCompletely
-  rw [artinMap_at_prime_eq_frobenius]
+  rw [artinMap_at_prime_eq_frobenius_path]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[split_iff_in_kernel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.split_iff_in_kernel := @_root_.split_iff_in_kernel_path
+
 
 /--
 [modulus_support_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-lemma modulus_support_finite
+private lemma modulus_support_finite_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -1839,13 +1987,18 @@ lemma modulus_support_finite
   rw [this]
   exact 𝔪.finite_support.preimage (fun a _ b _ hab => by cases hab; rfl)
 
-end RayClassField
+
+/--
+[modulus_support_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev RayClassField.modulus_support_finite := @_root_.modulus_support_finite_path
+
 
 /--
 [hasTrivialValuation_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma hasTrivialValuation_one_eq
+private lemma hasTrivialValuation_one_eq_path
   [Field K]
   [NumberField K]
   {v : FinitePlace K} :
@@ -1854,11 +2007,17 @@ private lemma hasTrivialValuation_one_eq
 -- proof
   apply RayClassField.hasTrivialValuation_one v
 
+
+/--
+[hasTrivialValuation_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev hasTrivialValuation_one_eq := @_root_.hasTrivialValuation_one_eq_path
+
 /--
 [hasTrivialValuation_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma hasTrivialValuation_mul_eq
+private lemma hasTrivialValuation_mul_eq_path
   [Field K]
   [NumberField K]
   {a b : (FracIdeal K)ˣ}
@@ -1871,11 +2030,17 @@ private lemma hasTrivialValuation_mul_eq
 -- proof
   apply RayClassField.hasTrivialValuation_mul ha hb
 
+
+/--
+[hasTrivialValuation_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev hasTrivialValuation_mul_eq := @_root_.hasTrivialValuation_mul_eq_path
+
 /--
 [choosePrimeOver_over](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma choosePrimeOver_over_eq
+private lemma choosePrimeOver_over_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -1891,11 +2056,17 @@ private lemma choosePrimeOver_over_eq
 -- proof
   apply RayClassField.choosePrimeOver_over K L 𝔭
 
+
+/--
+[choosePrimeOver_over](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev choosePrimeOver_over_eq := @_root_.choosePrimeOver_over_eq_path
+
 /--
 [choosePrimeOver_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma choosePrimeOver_ne_bot_eq
+private lemma choosePrimeOver_ne_bot_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -1911,11 +2082,17 @@ private lemma choosePrimeOver_ne_bot_eq
 -- proof
   apply RayClassField.choosePrimeOver_ne_bot K L 𝔭
 
+
+/--
+[choosePrimeOver_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev choosePrimeOver_ne_bot_eq := @_root_.choosePrimeOver_ne_bot_eq_path
+
 /--
 [primeAsUnitFracIdeal_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma primeAsUnitFracIdeal_coprime_eq
+private lemma primeAsUnitFracIdeal_coprime_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -1930,11 +2107,17 @@ private lemma primeAsUnitFracIdeal_coprime_eq
 -- proof
   apply RayClassField.primeAsUnitFracIdeal_coprime K 𝔪 𝔭 h𝔭
 
+
+/--
+[primeAsUnitFracIdeal_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev primeAsUnitFracIdeal_coprime_eq := @_root_.primeAsUnitFracIdeal_coprime_eq_path
+
 /--
 [count_spanSingleton_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma count_spanSingleton_eq_zero_eq
+private lemma count_spanSingleton_eq_zero_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -1950,11 +2133,17 @@ private lemma count_spanSingleton_eq_zero_eq
 -- proof
   apply RayClassField.count_spanSingleton_eq_zero K v x hx hv
 
+
+/--
+[count_spanSingleton_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev count_spanSingleton_eq_zero_eq := @_root_.count_spanSingleton_eq_zero_eq_path
+
 /--
 [count_eq_zero_of_isCoprimeTo](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma count_eq_zero_of_isCoprimeTo_eq
+private lemma count_eq_zero_of_isCoprimeTo_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -1969,11 +2158,17 @@ private lemma count_eq_zero_of_isCoprimeTo_eq
 -- proof
   apply RayClassField.count_eq_zero_of_isCoprimeTo K I v h
 
+
+/--
+[count_eq_zero_of_isCoprimeTo](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev count_eq_zero_of_isCoprimeTo_eq := @_root_.count_eq_zero_of_isCoprimeTo_eq_path
+
 /--
 [primeCoprime_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma primeCoprime_val_eq
+private lemma primeCoprime_val_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -1988,11 +2183,17 @@ private lemma primeCoprime_val_eq
 -- proof
   apply RayClassField.primeCoprime_val K 𝔪 𝔭 h𝔭
 
+
+/--
+[primeCoprime_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev primeCoprime_val_eq := @_root_.primeCoprime_val_eq_path
+
 /--
 [primeAsUnitFracIdeal_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma primeAsUnitFracIdeal_val_eq
+private lemma primeAsUnitFracIdeal_val_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2004,11 +2205,17 @@ private lemma primeAsUnitFracIdeal_val_eq
 -- proof
   apply RayClassField.primeAsUnitFracIdeal_val K 𝔭
 
+
+/--
+[primeAsUnitFracIdeal_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev primeAsUnitFracIdeal_val_eq := @_root_.primeAsUnitFracIdeal_val_eq_path
+
 /--
 [fracIdealsCoprime_closure_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma fracIdealsCoprime_closure_primes_eq
+private lemma fracIdealsCoprime_closure_primes_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2020,11 +2227,17 @@ private lemma fracIdealsCoprime_closure_primes_eq
 -- proof
   apply RayClassField.fracIdealsCoprime_closure_primes K 𝔪
 
+
+/--
+[fracIdealsCoprime_closure_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev fracIdealsCoprime_closure_primes_eq := @_root_.fracIdealsCoprime_closure_primes_eq_path
+
 /--
 [primesCoprime_eq_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma primesCoprime_eq_range_eq
+private lemma primesCoprime_eq_range_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2036,11 +2249,17 @@ private lemma primesCoprime_eq_range_eq
 -- proof
   apply RayClassField.primesCoprime_eq_range K 𝔪
 
+
+/--
+[primesCoprime_eq_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev primesCoprime_eq_range_eq := @_root_.primesCoprime_eq_range_eq_path
+
 /--
 [freeGroupToCoprime_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma freeGroupToCoprime_surjective_eq
+private lemma freeGroupToCoprime_surjective_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2052,11 +2271,17 @@ private lemma freeGroupToCoprime_surjective_eq
 -- proof
   apply RayClassField.freeGroupToCoprime_surjective K 𝔪
 
+
+/--
+[freeGroupToCoprime_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev freeGroupToCoprime_surjective_eq := @_root_.freeGroupToCoprime_surjective_eq_path
+
 /--
 [fractionalIdeal_mulEquiv_finsupp_primeAsUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma fractionalIdeal_mulEquiv_finsupp_primeAsUnit_eq
+private lemma fractionalIdeal_mulEquiv_finsupp_primeAsUnit_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2068,11 +2293,17 @@ private lemma fractionalIdeal_mulEquiv_finsupp_primeAsUnit_eq
 -- proof
   apply RayClassField.fractionalIdeal_mulEquiv_finsupp_primeAsUnit K p
 
+
+/--
+[fractionalIdeal_mulEquiv_finsupp_primeAsUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev fractionalIdeal_mulEquiv_finsupp_primeAsUnit_eq := @_root_.fractionalIdeal_mulEquiv_finsupp_primeAsUnit_eq_path
+
 /--
 [freeGroupToCoprime_ker_le_commutator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma freeGroupToCoprime_ker_le_commutator_eq
+private lemma freeGroupToCoprime_ker_le_commutator_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2084,11 +2315,17 @@ private lemma freeGroupToCoprime_ker_le_commutator_eq
 -- proof
   apply RayClassField.freeGroupToCoprime_ker_le_commutator K 𝔪
 
+
+/--
+[freeGroupToCoprime_ker_le_commutator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev freeGroupToCoprime_ker_le_commutator_eq := @_root_.freeGroupToCoprime_ker_le_commutator_eq_path
+
 /--
 [artinMap_ker_condition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma artinMap_ker_condition_eq
+private lemma artinMap_ker_condition_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2105,11 +2342,17 @@ private lemma artinMap_ker_condition_eq
 -- proof
   apply RayClassField.artinMap_ker_condition K L 𝔪
 
+
+/--
+[artinMap_ker_condition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev artinMap_ker_condition_eq := @_root_.artinMap_ker_condition_eq_path
+
 /--
 [artinMapExists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma artinMapExists_eq
+private lemma artinMapExists_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2126,11 +2369,17 @@ private lemma artinMapExists_eq
 -- proof
   apply RayClassField.artinMapExists K L 𝔪
 
+
+/--
+[artinMapExists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev artinMapExists_eq := @_root_.artinMapExists_eq_path
+
 /--
 [choosePrimeOver_comap_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma choosePrimeOver_comap_ne_bot_eq
+private lemma choosePrimeOver_comap_ne_bot_eq_path
   [Field K]
   [NumberField K]
   {K : Type u}
@@ -2154,11 +2403,17 @@ private lemma choosePrimeOver_comap_ne_bot_eq
 -- proof
   apply RayClassField.choosePrimeOver_comap_ne_bot K L M 𝔭
 
+
+/--
+[choosePrimeOver_comap_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev choosePrimeOver_comap_ne_bot_eq := @_root_.choosePrimeOver_comap_ne_bot_eq_path
+
 /--
 [embedding_im_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma embedding_im_zero_eq
+private lemma embedding_im_zero_eq_path
   [Field K]
   [NumberField K]
   {w : NumberField.InfinitePlace K}
@@ -2170,11 +2425,17 @@ private lemma embedding_im_zero_eq
 -- proof
   apply RayClassField.embedding_im_zero hw x
 
+
+/--
+[embedding_im_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev embedding_im_zero_eq := @_root_.embedding_im_zero_eq_path
+
 /--
 [Modulus.finitePartIdeal_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma finitePartIdeal_ne_bot_eq
+private lemma finitePartIdeal_ne_bot_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -2183,11 +2444,17 @@ private lemma finitePartIdeal_ne_bot_eq
 -- proof
   apply RayClassField.Modulus.finitePartIdeal_ne_bot 𝔪
 
+
+/--
+[Modulus.finitePartIdeal_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev finitePartIdeal_ne_bot_eq := @_root_.finitePartIdeal_ne_bot_eq_path
+
 /--
 [lemma_21_7_ideal_class_coprime_rep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma lemma_21_7_ideal_class_coprime_rep_eq
+private lemma lemma_21_7_ideal_class_coprime_rep_eq_path
   [Field K]
   [NumberField K]
   {A : Type*}
@@ -2203,11 +2470,17 @@ private lemma lemma_21_7_ideal_class_coprime_rep_eq
 -- proof
   apply RayClassField.lemma_21_7_ideal_class_coprime_rep A 𝔞 c h𝔞
 
+
+/--
+[lemma_21_7_ideal_class_coprime_rep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev lemma_21_7_ideal_class_coprime_rep_eq := @_root_.lemma_21_7_ideal_class_coprime_rep_eq_path
+
 /--
 [valuation_algebraMap_unit_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma valuation_algebraMap_unit_eq_one_eq
+private lemma valuation_algebraMap_unit_eq_one_eq_path
   [Field K]
   [NumberField K]
   {v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)}
@@ -2217,11 +2490,17 @@ private lemma valuation_algebraMap_unit_eq_one_eq
 -- proof
   apply RayClassField.valuation_algebraMap_unit_eq_one v u
 
+
+/--
+[valuation_algebraMap_unit_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev valuation_algebraMap_unit_eq_one_eq := @_root_.valuation_algebraMap_unit_eq_one_eq_path
+
 /--
 [okUnitsInUnitsCoprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma okUnitsInUnitsCoprime_eq
+private lemma okUnitsInUnitsCoprime_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2231,11 +2510,17 @@ private lemma okUnitsInUnitsCoprime_eq
 -- proof
   apply RayClassField.okUnitsInUnitsCoprime 𝔪 u
 
+
+/--
+[okUnitsInUnitsCoprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev okUnitsInUnitsCoprime_eq := @_root_.okUnitsInUnitsCoprime_eq_path
+
 /--
 [toPrincipalIdeal_mem_FracIdealsCoprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma toPrincipalIdeal_mem_FracIdealsCoprime_eq
+private lemma toPrincipalIdeal_mem_FracIdealsCoprime_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2247,11 +2532,17 @@ private lemma toPrincipalIdeal_mem_FracIdealsCoprime_eq
 -- proof
   apply RayClassField.toPrincipalIdeal_mem_FracIdealsCoprime 𝔪 α hα
 
+
+/--
+[toPrincipalIdeal_mem_FracIdealsCoprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev toPrincipalIdeal_mem_FracIdealsCoprime_eq := @_root_.toPrincipalIdeal_mem_FracIdealsCoprime_eq_path
+
 /--
 [principalIdealMap_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma principalIdealMap_val_eq
+private lemma principalIdealMap_val_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2261,11 +2552,17 @@ private lemma principalIdealMap_val_eq
 -- proof
   apply RayClassField.principalIdealMap_val 𝔪 α
 
+
+/--
+[principalIdealMap_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev principalIdealMap_val_eq := @_root_.principalIdealMap_val_eq_path
+
 /--
 [principalIdealMap_congruent_to_ray](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma principalIdealMap_congruent_to_ray_eq
+private lemma principalIdealMap_congruent_to_ray_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2277,11 +2574,17 @@ private lemma principalIdealMap_congruent_to_ray_eq
 -- proof
   apply RayClassField.principalIdealMap_congruent_to_ray 𝔪 α hα
 
+
+/--
+[principalIdealMap_congruent_to_ray](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev principalIdealMap_congruent_to_ray_eq := @_root_.principalIdealMap_congruent_to_ray_eq_path
+
 /--
 [valuation_eq_one_of_spanSingleton_coprime'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma valuation_eq_one_of_spanSingleton_coprime'_eq
+private lemma valuation_eq_one_of_spanSingleton_coprime'_eq_path
   [Field K]
   [NumberField K]
   {v : FinitePlace K}
@@ -2294,11 +2597,17 @@ private lemma valuation_eq_one_of_spanSingleton_coprime'_eq
 -- proof
   apply RayClassField.valuation_eq_one_of_spanSingleton_coprime' v α h0 h1
 
+
+/--
+[valuation_eq_one_of_spanSingleton_coprime'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev valuation_eq_one_of_spanSingleton_coprime'_eq := @_root_.valuation_eq_one_of_spanSingleton_coprime'_eq_path
+
 /--
 [exactSeq_exact_at_ray_class](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma exactSeq_exact_at_ray_class_eq
+private lemma exactSeq_exact_at_ray_class_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -2307,11 +2616,17 @@ private lemma exactSeq_exact_at_ray_class_eq
 -- proof
   apply RayClassField.exactSeq_exact_at_ray_class 𝔪
 
+
+/--
+[exactSeq_exact_at_ray_class](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev exactSeq_exact_at_ray_class_eq := @_root_.exactSeq_exact_at_ray_class_eq_path
+
 /--
 [mk0_mem_FracIdealsCoprime_of_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma mk0_mem_FracIdealsCoprime_of_coprime_eq
+private lemma mk0_mem_FracIdealsCoprime_of_coprime_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2323,11 +2638,17 @@ private lemma mk0_mem_FracIdealsCoprime_of_coprime_eq
 -- proof
   apply RayClassField.mk0_mem_FracIdealsCoprime_of_coprime 𝔪 I hI
 
+
+/--
+[mk0_mem_FracIdealsCoprime_of_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev mk0_mem_FracIdealsCoprime_of_coprime_eq := @_root_.mk0_mem_FracIdealsCoprime_of_coprime_eq_path
+
 /--
 [classGroup_mk_comp_subtype_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma classGroup_mk_comp_subtype_surjective_eq
+private lemma classGroup_mk_comp_subtype_surjective_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -2336,11 +2657,17 @@ private lemma classGroup_mk_comp_subtype_surjective_eq
 -- proof
   apply RayClassField.classGroup_mk_comp_subtype_surjective 𝔪
 
+
+/--
+[classGroup_mk_comp_subtype_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev classGroup_mk_comp_subtype_surjective_eq := @_root_.classGroup_mk_comp_subtype_surjective_eq_path
+
 /--
 [exactSeq_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma exactSeq_surjective_eq
+private lemma exactSeq_surjective_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -2349,11 +2676,17 @@ private lemma exactSeq_surjective_eq
 -- proof
   apply RayClassField.exactSeq_surjective 𝔪
 
+
+/--
+[exactSeq_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev exactSeq_surjective_eq := @_root_.exactSeq_surjective_eq_path
+
 /--
 [Modulus.infSupportFinset_isReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma infSupportFinset_isReal_eq
+private lemma infSupportFinset_isReal_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2365,11 +2698,17 @@ private lemma infSupportFinset_isReal_eq
 -- proof
   apply RayClassField.Modulus.infSupportFinset_isReal 𝔪 hw
 
+
+/--
+[Modulus.infSupportFinset_isReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev infSupportFinset_isReal_eq := @_root_.infSupportFinset_isReal_eq_path
+
 /--
 [embedding_re_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma embedding_re_ne_zero_eq
+private lemma embedding_re_ne_zero_eq_path
   [Field K]
   [NumberField K]
   {w : NumberField.InfinitePlace K}
@@ -2381,11 +2720,17 @@ private lemma embedding_re_ne_zero_eq
 -- proof
   apply RayClassField.embedding_re_ne_zero hw a
 
+
+/--
+[embedding_re_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev embedding_re_ne_zero_eq := @_root_.embedding_re_ne_zero_eq_path
+
 /--
 [signAtPlace_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma signAtPlace_mul_eq
+private lemma signAtPlace_mul_eq_path
   [Field K]
   [NumberField K]
   {w : NumberField.InfinitePlace K}
@@ -2397,11 +2742,17 @@ private lemma signAtPlace_mul_eq
 -- proof
   apply RayClassField.signAtPlace_mul hw a b
 
+
+/--
+[signAtPlace_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev signAtPlace_mul_eq := @_root_.signAtPlace_mul_eq_path
+
 /--
 [signAtPlace_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma signAtPlace_eq_zero_iff_eq
+private lemma signAtPlace_eq_zero_iff_eq_path
   [Field K]
   [NumberField K]
   {w : NumberField.InfinitePlace K}
@@ -2413,11 +2764,17 @@ private lemma signAtPlace_eq_zero_iff_eq
 -- proof
   apply RayClassField.signAtPlace_eq_zero_iff hw α
 
+
+/--
+[signAtPlace_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev signAtPlace_eq_zero_iff_eq := @_root_.signAtPlace_eq_zero_iff_eq_path
+
 /--
 [coprime_rep_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma coprime_rep_exists_eq
+private lemma coprime_rep_exists_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2427,11 +2784,17 @@ private lemma coprime_rep_exists_eq
 -- proof
   apply RayClassField.coprime_rep_exists 𝔪 α
 
+
+/--
+[coprime_rep_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev coprime_rep_exists_eq := @_root_.coprime_rep_exists_eq_path
+
 /--
 [coprime_rep_well_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma coprime_rep_well_def_eq
+private lemma coprime_rep_well_def_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2447,11 +2810,17 @@ private lemma coprime_rep_well_def_eq
 -- proof
   apply RayClassField.coprime_rep_well_def 𝔪 ha hb hc hd hab
 
+
+/--
+[coprime_rep_well_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev coprime_rep_well_def_eq := @_root_.coprime_rep_well_def_eq_path
+
 /--
 [finset_prod_ideal_le_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma finset_prod_ideal_le_factor_eq
+private lemma finset_prod_ideal_le_factor_eq_path
   [Field K]
   [NumberField K]
   [CommRing R]
@@ -2466,11 +2835,17 @@ private lemma finset_prod_ideal_le_factor_eq
 -- proof
   apply RayClassField.finset_prod_ideal_le_factor S f j hj
 
+
+/--
+[finset_prod_ideal_le_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev finset_prod_ideal_le_factor_eq := @_root_.finset_prod_ideal_le_factor_eq_path
+
 /--
 [unit_mod_ideal_not_in_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma unit_mod_ideal_not_in_prime_eq
+private lemma unit_mod_ideal_not_in_prime_eq_path
   [Field K]
   [NumberField K]
   [CommRing R]
@@ -2485,11 +2860,17 @@ private lemma unit_mod_ideal_not_in_prime_eq
 -- proof
   apply RayClassField.unit_mod_ideal_not_in_prime hI𝔭 h𝔭 hb
 
+
+/--
+[unit_mod_ideal_not_in_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev unit_mod_ideal_not_in_prime_eq := @_root_.unit_mod_ideal_not_in_prime_eq_path
+
 /--
 [coprime_rep_unit_eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma coprime_rep_unit_eq_one_iff_eq
+private lemma coprime_rep_unit_eq_one_iff_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2503,11 +2884,17 @@ private lemma coprime_rep_unit_eq_one_iff_eq
 -- proof
   apply RayClassField.coprime_rep_unit_eq_one_iff 𝔪 ha hb hab
 
+
+/--
+[coprime_rep_unit_eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev coprime_rep_unit_eq_one_iff_eq := @_root_.coprime_rep_unit_eq_one_iff_eq_path
+
 /--
 [finitePartMapHom_ker_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma finitePartMapHom_ker_iff_eq
+private lemma finitePartMapHom_ker_iff_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2517,11 +2904,17 @@ private lemma finitePartMapHom_ker_iff_eq
 -- proof
   apply RayClassField.finitePartMapHom_ker_iff 𝔪 α
 
+
+/--
+[finitePartMapHom_ker_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev finitePartMapHom_ker_iff_eq := @_root_.finitePartMapHom_ker_iff_eq_path
+
 /--
 [weak_approx_nonzero_with_val_and_sign](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma weak_approx_nonzero_with_val_and_sign_eq
+private lemma weak_approx_nonzero_with_val_and_sign_eq_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -2535,11 +2928,17 @@ private lemma weak_approx_nonzero_with_val_and_sign_eq
 -- proof
   apply RayClassField.weak_approx_nonzero_with_val_and_sign 𝔪 pos
 
+
+/--
+[weak_approx_nonzero_with_val_and_sign](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev weak_approx_nonzero_with_val_and_sign_eq := @_root_.weak_approx_nonzero_with_val_and_sign_eq_path
+
 /--
 [weak_approx_sign_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma weak_approx_sign_coprime_eq
+private lemma weak_approx_sign_coprime_eq_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -2551,11 +2950,17 @@ private lemma weak_approx_sign_coprime_eq
 -- proof
   apply RayClassField.weak_approx_sign_coprime 𝔪 s
 
+
+/--
+[weak_approx_sign_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev weak_approx_sign_coprime_eq := @_root_.weak_approx_sign_coprime_eq_path
+
 /--
 [signMapHom_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma signMapHom_surjective_eq
+private lemma signMapHom_surjective_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -2564,11 +2969,17 @@ private lemma signMapHom_surjective_eq
 -- proof
   apply RayClassField.signMapHom_surjective 𝔪
 
+
+/--
+[signMapHom_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev signMapHom_surjective_eq := @_root_.signMapHom_surjective_eq_path
+
 /--
 [weak_approx_coprime_sign_finitePart](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma weak_approx_coprime_sign_finitePart_eq
+private lemma weak_approx_coprime_sign_finitePart_eq_path
   [Field K]
   [NumberField K]
   [Field K]
@@ -2580,11 +2991,17 @@ private lemma weak_approx_coprime_sign_finitePart_eq
 -- proof
   apply RayClassField.weak_approx_coprime_sign_finitePart 𝔪 u
 
+
+/--
+[weak_approx_coprime_sign_finitePart](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev weak_approx_coprime_sign_finitePart_eq := @_root_.weak_approx_coprime_sign_finitePart_eq_path
+
 /--
 [finitePartMapHom_surj_on_ker_sign](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma finitePartMapHom_surj_on_ker_sign_eq
+private lemma finitePartMapHom_surj_on_ker_sign_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _}
@@ -2594,11 +3011,17 @@ private lemma finitePartMapHom_surj_on_ker_sign_eq
 -- proof
   apply RayClassField.finitePartMapHom_surj_on_ker_sign 𝔪 u
 
+
+/--
+[finitePartMapHom_surj_on_ker_sign](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev finitePartMapHom_surj_on_ker_sign_eq := @_root_.finitePartMapHom_surj_on_ker_sign_eq_path
+
 /--
 [signTimesFinitePart_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma signTimesFinitePart_surjective_eq
+private lemma signTimesFinitePart_surjective_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -2607,11 +3030,17 @@ private lemma signTimesFinitePart_surjective_eq
 -- proof
   apply RayClassField.signTimesFinitePart_surjective 𝔪
 
+
+/--
+[signTimesFinitePart_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev signTimesFinitePart_surjective_eq := @_root_.signTimesFinitePart_surjective_eq_path
+
 /--
 [finite_part_map_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma finite_part_map_exists_eq
+private lemma finite_part_map_exists_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -2620,11 +3049,17 @@ private lemma finite_part_map_exists_eq
 -- proof
   apply RayClassField.finite_part_map_exists 𝔪
 
+
+/--
+[finite_part_map_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
+-/
+public abbrev finite_part_map_exists_eq := @_root_.finite_part_map_exists_eq_path
+
 /--
 [theorem_21_8_quotient_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/RayClassFields.lean)
 -/
 @[path]
-private lemma theorem_21_8_quotient_iso_eq
+private lemma theorem_21_8_quotient_iso_eq_path
   [Field K]
   [NumberField K]
   {𝔪 : @Modulus K _ _} :
@@ -2635,3 +3070,4 @@ private lemma theorem_21_8_quotient_iso_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

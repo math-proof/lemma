@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.HighDimensional.Part2
-import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.HighDimensional
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.HighDimensional.Part2
+public import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.HighDimensional
 open MeasureTheory ProbabilityTheory Real InnerProductSpace
 open MeasureTheory Real Set Finset BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Concentration
 
 /--
 [inner_product_eq_dist_hyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Concentration.lean)
 -/
 @[path]
-lemma inner_product_eq_dist_hyperplane
+private lemma main
   {n : ℕ}
   {a x : EuclideanSpace ℝ (Fin n)}
 -- given
@@ -43,15 +44,18 @@ lemma inner_product_eq_dist_hyperplane
       _ ≤ ‖a‖ * ‖x - y‖ := abs_real_inner_le_norm a (x - y)
       _ = ‖x - y‖ := by rw [ha, one_mul]
 
-end Concentration
 
-namespace Concentration
+/--
+[inner_product_eq_dist_hyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Concentration.lean)
+-/
+public abbrev Concentration.inner_product_eq_dist_hyperplane := @_root_.main
+
 
 /--
 [levy_concentration_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Concentration.lean)
 -/
 @[path]
-lemma levy_concentration_lipschitz
+private lemma levy_concentration_lipschitz_path
   {n : ℕ}
   {f : UnitSphere n → ℝ}
   {M : ℝ}
@@ -66,11 +70,8 @@ lemma levy_concentration_lipschitz
   uniformSphereMeasure n {x | ε < |f x - M|} ≤ ENNReal.ofReal (2 * exp (-(↑n * ε ^ 2 / 2))) :=
 -- proof
   concentration_lipschitz_sphere n f hf M hM ε hε hne_low hne_high
-end Concentration
-namespace VolumeHardness
 open MeasureTheory Real Set Finset BigOperators
-end VolumeHardness
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

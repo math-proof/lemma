@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Filter Set MeasurableSpace
 open scoped ENNReal NNReal Topology MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [convergence_in_prob_iff_subseq_ae_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ConvProbSubseq.lean)
 -/
 @[path]
-lemma convergence_in_prob_iff_subseq_ae_real
+private lemma main
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsFiniteMeasure μ]
@@ -57,11 +60,17 @@ lemma convergence_in_prob_iff_subseq_ae_real
       rw [Real.enorm_eq_ofReal_abs]
       exact ENNReal.ofReal_le_ofReal (le_of_lt hω)
 
+
+/--
+[convergence_in_prob_iff_subseq_ae_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ConvProbSubseq.lean)
+-/
+public abbrev convergence_in_prob_iff_subseq_ae_real := @_root_.main
+
 /--
 [convergence_in_probability_iff_subsequential_ae_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ConvProbSubseq.lean)
 -/
 @[path]
-lemma convergence_in_probability_iff_subsequential_ae_convergence
+private lemma convergence_in_probability_iff_subsequential_ae_convergence_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsFiniteMeasure μ]
@@ -72,7 +81,8 @@ lemma convergence_in_probability_iff_subsequential_ae_convergence
 -- imply
   (∀ ε : ℝ, 0 < ε → Tendsto (fun n => μ {ω | ε < |X n ω - Y ω|}) atTop (𝓝 0)) ↔ (∀ ns : ℕ → ℕ, StrictMono ns → ∃ ns' : ℕ → ℕ, StrictMono ns' ∧ ∀ᵐ ω ∂μ, Tendsto (fun k => X (ns (ns' k)) ω) atTop (𝓝 (Y ω))) :=
 -- proof
-  convergence_in_prob_iff_subseq_ae_real hX
+  main hX
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

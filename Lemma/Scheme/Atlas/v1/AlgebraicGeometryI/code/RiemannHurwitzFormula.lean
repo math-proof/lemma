@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannHurwitzFormula
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannHurwitzFormula
 open Ideal Module RiemannHurwitzFormula
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RiemannHurwitzFormula
 
 /--
 [DVR_ef_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma DVR_ef_eq_degree
+private lemma main
   [CommRing R]
   [IsDomain R]
   [IsDiscreteValuationRing R]
@@ -39,15 +40,18 @@ lemma DVR_ef_eq_degree
 -- proof
   ramificationIdx_mul_inertiaDeg_of_isLocalRing S K L hp0
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[DVR_ef_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.DVR_ef_eq_degree := @_root_.main
+
 
 /--
 [DVR_unramified_inertiaDeg_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma DVR_unramified_inertiaDeg_eq_degree
+private lemma DVR_unramified_inertiaDeg_eq_degree_path
   [CommRing R]
   [IsDomain R]
   [IsDiscreteValuationRing R]
@@ -79,15 +83,18 @@ lemma DVR_unramified_inertiaDeg_eq_degree
   unfold DVRIsUnramified DVRRamificationIndex at hunr
   rwa [hunr, one_mul] at h
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[DVR_unramified_inertiaDeg_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.DVR_unramified_inertiaDeg_eq_degree := @_root_.DVR_unramified_inertiaDeg_eq_degree_path
+
 
 /--
 [DVR_ramification_contribution_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma DVR_ramification_contribution_nonneg
+private lemma DVR_ramification_contribution_nonneg_path
   [CommRing R]
   [IsDomain R]
   [IsDiscreteValuationRing R]
@@ -117,13 +124,18 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 
 end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+
+/--
+[DVR_ramification_contribution_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.DVR_ramification_contribution_nonneg := @_root_.DVR_ramification_contribution_nonneg_path
+
 
 /--
 [ramificationDivisorDegreeAt_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma ramificationDivisorDegreeAt_nonneg
+private lemma ramificationDivisorDegreeAt_nonneg_path
   [CommRing R]
   [IsDedekindDomain R]
   {p : Ideal R}
@@ -141,15 +153,18 @@ lemma ramificationDivisorDegreeAt_nonneg
   have := IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver P hp0
   omega
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[ramificationDivisorDegreeAt_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.ramificationDivisorDegreeAt_nonneg := @_root_.ramificationDivisorDegreeAt_nonneg_path
+
 
 /--
 [ramificationDivisorDegreeAt_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma ramificationDivisorDegreeAt_le_finrank
+private lemma ramificationDivisorDegreeAt_le_finrank_path
   [CommRing R]
   [IsDedekindDomain R]
   {K L : Type*}
@@ -187,15 +202,18 @@ lemma ramificationDivisorDegreeAt_le_finrank
       exact_mod_cast Nat.le_mul_of_pos_right _ (inertiaDeg_pos p P)
     _ = (finrank K L : ℤ) := by exact_mod_cast hfund
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[ramificationDivisorDegreeAt_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.ramificationDivisorDegreeAt_le_finrank := @_root_.ramificationDivisorDegreeAt_le_finrank_path
+
 
 /--
 [ramificationDivisorDegreeAt_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma ramificationDivisorDegreeAt_eq_zero_iff
+private lemma ramificationDivisorDegreeAt_eq_zero_iff_path
   [CommRing R]
   [IsDedekindDomain R]
   {p : Ideal R}
@@ -222,15 +240,18 @@ lemma ramificationDivisorDegreeAt_eq_zero_iff
     have := IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver P hp0
     omega
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[ramificationDivisorDegreeAt_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.ramificationDivisorDegreeAt_eq_zero_iff := @_root_.ramificationDivisorDegreeAt_eq_zero_iff_path
+
 
 /--
 [riemann_hurwitz_canonical_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_canonical_decomp
+private lemma riemann_hurwitz_canonical_decomp_path
   {f : CurveMorphismData}
   {deg_fKY : ℤ}
 -- given
@@ -241,30 +262,36 @@ lemma riemann_hurwitz_canonical_decomp
 -- proof
   linarith
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_canonical_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_canonical_decomp := @_root_.riemann_hurwitz_canonical_decomp_path
+
 
 /--
 [riemann_hurwitz_degree_corollary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_degree_corollary
+private lemma riemann_hurwitz_degree_corollary_path
   {f : CurveCovering} :
 -- imply
   f.X.degK = f.n * f.Y.degK + f.deg_R :=
 -- proof
   f.degK_eq
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_degree_corollary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_degree_corollary := @_root_.riemann_hurwitz_degree_corollary_path
+
 
 /--
 [riemann_hurwitz_genus_from_data](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_genus_from_data
+private lemma riemann_hurwitz_genus_from_data_path
   {f : CurveMorphismData}
   {g_X g_Y : ℤ}
 -- given
@@ -276,15 +303,18 @@ lemma riemann_hurwitz_genus_from_data
 -- proof
   rw [← h_gX, ← h_gY]; exact h_decomp
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_genus_from_data](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_genus_from_data := @_root_.riemann_hurwitz_genus_from_data_path
+
 
 /--
 [riemann_hurwitz_genus_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_genus_lower_bound
+private lemma riemann_hurwitz_genus_lower_bound_path
   {f : CurveMorphismData}
   {g_X g_Y : ℤ}
 -- given
@@ -294,18 +324,21 @@ lemma riemann_hurwitz_genus_lower_bound
 -- imply
   2 * g_X - 2 ≥ f.degree * (2 * g_Y - 2) := by
 -- proof
-  have := riemann_hurwitz_genus_from_data f g_X g_Y h_gX h_gY h_decomp
+  have := riemann_hurwitz_genus_from_data_path f g_X g_Y h_gX h_gY h_decomp
   linarith [f.h_deg_R_nonneg]
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_genus_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_genus_lower_bound := @_root_.riemann_hurwitz_genus_lower_bound_path
+
 
 /--
 [riemann_hurwitz_ramification_determines_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_ramification_determines_genus
+private lemma riemann_hurwitz_ramification_determines_genus_path
   {f : CurveMorphismData}
 -- given
   (h_decomp : f.deg_KX = f.degree * f.deg_KY + f.deg_R) :
@@ -314,15 +347,18 @@ lemma riemann_hurwitz_ramification_determines_genus
 -- proof
   linarith [h_decomp]
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_ramification_determines_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_ramification_determines_genus := @_root_.riemann_hurwitz_ramification_determines_genus_path
+
 
 /--
 [riemann_hurwitz_P1_target](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_P1_target
+private lemma riemann_hurwitz_P1_target_path
   {n deg_KX deg_R : ℤ}
 -- given
   (h_nonneg : 0 ≤ deg_R)
@@ -334,15 +370,18 @@ lemma riemann_hurwitz_P1_target
   simp [CurveMorphismData.toP1]
   linarith
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_P1_target](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_P1_target := @_root_.riemann_hurwitz_P1_target_path
+
 
 /--
 [riemann_hurwitz_P1_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_P1_genus
+private lemma riemann_hurwitz_P1_genus_path
   {n g deg_R : ℤ}
 -- given
   (h_RH : 2 * g - 2 = -2 * n + deg_R) :
@@ -351,15 +390,18 @@ lemma riemann_hurwitz_P1_genus
 -- proof
 linarith
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_P1_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_P1_genus := @_root_.riemann_hurwitz_P1_genus_path
+
 
 /--
 [totally_ramified_P1_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma totally_ramified_P1_genus
+private lemma totally_ramified_P1_genus_path
   {n g r : ℤ}
 -- given
   (h_RH : 2 * g - 2 = -2 * n + r * (n - 1)) :
@@ -371,55 +413,69 @@ section EllipticCurveExample
 
 end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+
+/--
+[totally_ramified_P1_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.totally_ramified_P1_genus := @_root_.totally_ramified_P1_genus_path
+
 
 /--
 [elliptic_curve_canonical_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma elliptic_curve_canonical_degree_zero
+private lemma elliptic_curve_canonical_degree_zero_path
 -- imply
   let n : ℤ := 2 let num_ram : ℤ := 4 let e : ℤ := 2 let deg_R := num_ram * (e - 1) let deg_KP1 : ℤ := -2 n * deg_KP1 + deg_R = 0 := by
 -- proof
 norm_num
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[elliptic_curve_canonical_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.elliptic_curve_canonical_degree_zero := @_root_.elliptic_curve_canonical_degree_zero_path
+
 
 /--
 [elliptic_curve_genus_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma elliptic_curve_genus_one
+private lemma elliptic_curve_genus_one_path
 -- imply
   let n : ℤ := 2 let deg_R : ℤ := 4 * (2 - 1) let g : ℤ := 1 2 * g - 2 = n * (-2) + deg_R := by
 -- proof
 norm_num
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[elliptic_curve_genus_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.elliptic_curve_genus_one := @_root_.elliptic_curve_genus_one_path
+
 
 /--
 [ellipticCurveP1_satisfies_RH](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma ellipticCurveP1_satisfies_RH
+private lemma ellipticCurveP1_satisfies_RH_path
 -- imply
   ellipticCurveP1Data.deg_KX = ellipticCurveP1Data.degree * ellipticCurveP1Data.deg_KY + ellipticCurveP1Data.deg_R := by
 -- proof
   simp [ellipticCurveP1Data]
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[ellipticCurveP1_satisfies_RH](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.ellipticCurveP1_satisfies_RH := @_root_.ellipticCurveP1_satisfies_RH_path
+
 
 /--
 [ellipticCurve_genus_from_canonical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma ellipticCurve_genus_from_canonical
+private lemma ellipticCurve_genus_from_canonical_path
 -- imply
   (0 : ℤ) = 2 * 1 - 2 := by
 -- proof
@@ -428,13 +484,18 @@ section Hyperelliptic
 
 end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+
+/--
+[ellipticCurve_genus_from_canonical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.ellipticCurve_genus_from_canonical := @_root_.ellipticCurve_genus_from_canonical_path
+
 
 /--
 [hyperelliptic_branch_points_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma hyperelliptic_branch_points_eq
+private lemma hyperelliptic_branch_points_eq_path
   {g : ℤ}
   {b : ℤ}
 -- given
@@ -444,15 +505,18 @@ lemma hyperelliptic_branch_points_eq
 -- proof
 linarith
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[hyperelliptic_branch_points_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.hyperelliptic_branch_points_eq := @_root_.hyperelliptic_branch_points_eq_path
+
 
 /--
 [hyperellipticData_satisfies_RH](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma hyperellipticData_satisfies_RH
+private lemma hyperellipticData_satisfies_RH_path
   {g : ℤ}
 -- given
   (hg : 0 ≤ 2 * g + 2) :
@@ -462,15 +526,18 @@ lemma hyperellipticData_satisfies_RH
   simp [hyperellipticData]
   ring
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[hyperellipticData_satisfies_RH](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.hyperellipticData_satisfies_RH := @_root_.hyperellipticData_satisfies_RH_path
+
 
 /--
 [riemann_hurwitz_arithmetic_genus_constraint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_arithmetic_genus_constraint
+private lemma riemann_hurwitz_arithmetic_genus_constraint_path
   {g_X g_Y : ℕ}
   {n deg_R : ℤ}
 -- given
@@ -480,15 +547,18 @@ lemma riemann_hurwitz_arithmetic_genus_constraint
 -- proof
 linarith
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_arithmetic_genus_constraint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_arithmetic_genus_constraint := @_root_.riemann_hurwitz_arithmetic_genus_constraint_path
+
 
 /--
 [riemann_hurwitz_genus_growth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_genus_growth
+private lemma riemann_hurwitz_genus_growth_path
   {g_X g_Y : ℤ}
   {n deg_R : ℤ}
 -- given
@@ -499,15 +569,18 @@ lemma riemann_hurwitz_genus_growth
 -- proof
 linarith
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_genus_growth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_genus_growth := @_root_.riemann_hurwitz_genus_growth_path
+
 
 /--
 [riemann_hurwitz_isomorphism_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_isomorphism_genus
+private lemma riemann_hurwitz_isomorphism_genus_path
   {g_X g_Y : ℤ}
 -- given
   (h_formula : 2 * g_X - 2 = 1 * (2 * g_Y - 2) + 0) :
@@ -516,15 +589,18 @@ lemma riemann_hurwitz_isomorphism_genus
 -- proof
 linarith
 
-end RiemannHurwitzFormula
 
-namespace RiemannHurwitzFormula
+/--
+[riemann_hurwitz_isomorphism_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
+-/
+public abbrev RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.RiemannHurwitzFormula.riemann_hurwitz_isomorphism_genus := @_root_.riemann_hurwitz_isomorphism_genus_path
+
 
 /--
 [riemann_hurwitz_etale_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzFormula.lean)
 -/
 @[path]
-lemma riemann_hurwitz_etale_genus
+private lemma riemann_hurwitz_etale_genus_path
   {g_X g_Y n : ℤ}
 -- given
   (h_formula : 2 * g_X - 2 = n * (2 * g_Y - 2) + 0) :
@@ -532,8 +608,7 @@ lemma riemann_hurwitz_etale_genus
   g_X = n * g_Y - n + 1 := by
 -- proof
 linarith
-end RiemannHurwitzFormula
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

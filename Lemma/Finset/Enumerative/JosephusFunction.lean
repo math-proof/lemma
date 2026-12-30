@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.JosephusFunction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.JosephusFunction
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [josephus_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JosephusFunction.lean)
 -/
 @[path]
-lemma josephus_one
+private lemma main
   {k : Nat}
 -- given
   (hk : 2 ≤ k) :
@@ -20,15 +21,18 @@ lemma josephus_one
   simp only [josephus]
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[josephus_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JosephusFunction.lean)
+-/
+public abbrev MetaMathlibExt.josephus_one := @_root_.main
+
 
 /--
 [josephus_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JosephusFunction.lean)
 -/
 @[path]
-lemma josephus_succ
+private lemma josephus_succ_path
   {k n : Nat}
 -- given
   (hk : 2 ≤ k)
@@ -38,15 +42,18 @@ lemma josephus_succ
 -- proof
   simp only [josephus]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[josephus_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JosephusFunction.lean)
+-/
+public abbrev MetaMathlibExt.josephus_succ := @_root_.josephus_succ_path
+
 
 /--
 [josephus_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JosephusFunction.lean)
 -/
 @[path]
-lemma josephus_range
+private lemma josephus_range_path
   {k n : Nat}
 -- given
   (hk : 2 ≤ k)
@@ -65,8 +72,6 @@ lemma josephus_range
       Nat.mod_lt _ hpos
     omega
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

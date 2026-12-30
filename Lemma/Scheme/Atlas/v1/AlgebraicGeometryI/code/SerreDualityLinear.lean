@@ -1,45 +1,52 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.SerreDualityLinear.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.SerreDualityLinear.Part4
 open SerreDualityP1
 open CohomologyP1
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SerreDualityP1
 
 /--
 [residueShift_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-lemma residueShift_involutive
+private lemma main
 -- imply
   Function.Involutive residueShift := by
 -- proof
   intro i; simp [residueShift]
 
-end SerreDualityP1
 
-namespace SerreDualityP1
+/--
+[residueShift_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev SerreDualityP1.residueShift_involutive := @_root_.main
+
 
 /--
 [residueShift_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-lemma residueShift_injective
+private lemma residueShift_injective_path
 -- imply
   Function.Injective residueShift :=
 -- proof
   residueShift_involutive.injective
 
-end SerreDualityP1
 
-namespace SerreDualityP1
+/--
+[residueShift_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev SerreDualityP1.residueShift_injective := @_root_.residueShift_injective_path
+
 
 /--
 [serre_duality_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-lemma serre_duality_finrank
+private lemma serre_duality_finrank_path
   {k : Type}
   [Field k]
   {n : ℤ}
@@ -50,80 +57,103 @@ lemma serre_duality_finrank
 -- proof
   (serre_duality_P1 k n hn).finrank_eq
 
-end SerreDualityP1
 
-namespace SerreDualityP1
+/--
+[serre_duality_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev SerreDualityP1.serre_duality_finrank := @_root_.serre_duality_finrank_path
+
 
 /--
 [residueShift_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-lemma residueShift_zero
+private lemma residueShift_zero_path
 -- imply
   residueShift 0 = -1 := by
 -- proof
 simp [residueShift]
 
-end SerreDualityP1
 
-namespace SerreDualityP1
+/--
+[residueShift_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev SerreDualityP1.residueShift_zero := @_root_.residueShift_zero_path
+
 
 /--
 [residueShift_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-lemma residueShift_neg_one
+private lemma residueShift_neg_one_path
 -- imply
   residueShift (-1) = 0 := by
 -- proof
 simp [residueShift]
 
-end SerreDualityP1
 
-namespace SerreDualityP1
+/--
+[residueShift_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev SerreDualityP1.residueShift_neg_one := @_root_.residueShift_neg_one_path
+
 
 /--
 [residueShift_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-lemma residueShift_add
+private lemma residueShift_add_path
   {i : ℤ} :
 -- imply
   residueShift i + i = -1 := by
 -- proof
   simp [residueShift]
 
-end SerreDualityP1
 
-namespace SerreDualityP1
+/--
+[residueShift_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev SerreDualityP1.residueShift_add := @_root_.residueShift_add_path
+
 
 /--
 [residueShift_antitone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-lemma residueShift_antitone
+private lemma residueShift_antitone_path
 -- imply
   Antitone residueShift := by
 -- proof
   intro a b hab; simp [residueShift]; omega
 
-end SerreDualityP1
+
+/--
+[residueShift_antitone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev SerreDualityP1.residueShift_antitone := @_root_.residueShift_antitone_path
+
 
 /--
 [residueShift_comp_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-private lemma residueShift_comp_self_eq :
+private lemma residueShift_comp_self_eq_path :
 -- imply
   residueShift ∘ residueShift = id := by
 -- proof
   apply SerreDualityP1.residueShift_comp_self
 
+
+/--
+[residueShift_comp_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev residueShift_comp_self_eq := @_root_.residueShift_comp_self_eq_path
+
 /--
 [shiftMap_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-private lemma shiftMap_involutive_eq
+private lemma shiftMap_involutive_eq_path
   {k : Type*}
   [Field k] :
 -- imply
@@ -131,11 +161,17 @@ private lemma shiftMap_involutive_eq
 -- proof
   apply SerreDualityP1.shiftMap_involutive k
 
+
+/--
+[shiftMap_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev shiftMap_involutive_eq := @_root_.shiftMap_involutive_eq_path
+
 /--
 [shiftEquiv_coe_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-private lemma shiftEquiv_coe_eq_eq
+private lemma shiftEquiv_coe_eq_eq_path
   {k : Type*}
   [Field k] :
 -- imply
@@ -143,22 +179,34 @@ private lemma shiftEquiv_coe_eq_eq
 -- proof
   apply SerreDualityP1.shiftEquiv_coe_eq k
 
+
+/--
+[shiftEquiv_coe_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev shiftEquiv_coe_eq_eq := @_root_.shiftEquiv_coe_eq_eq_path
+
 /--
 [residueShift_image_Ioo](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-private lemma residueShift_image_Ioo_eq
+private lemma residueShift_image_Ioo_eq_path
   {n : ℤ} :
 -- imply
   residueShift '' (Set.Ioo n 0) = Set.Icc 0 (-2 - n) := by
 -- proof
   apply SerreDualityP1.residueShift_image_Ioo n
 
+
+/--
+[residueShift_image_Ioo](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
+-/
+public abbrev residueShift_image_Ioo_eq := @_root_.residueShift_image_Ioo_eq_path
+
 /--
 [shiftMap_supported_Ioo](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SerreDualityLinear.lean)
 -/
 @[path]
-private lemma shiftMap_supported_Ioo_eq
+private lemma shiftMap_supported_Ioo_eq_path
   {k : Type*}
   [Field k]
   {n : ℤ} :
@@ -169,3 +217,4 @@ private lemma shiftMap_supported_Ioo_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

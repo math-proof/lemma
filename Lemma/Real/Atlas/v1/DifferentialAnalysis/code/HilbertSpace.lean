@@ -1,19 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.DifferentialAnalysis.code.HilbertSpace
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Class.v1.Atlas.DifferentialAnalysis.code.HilbertSpace
 open HilbertSpace
 open scoped ComplexInnerProductSpace
 open MeasureTheory Complex
 open scoped ComplexConjugate ComplexInnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HilbertSpace
 
 /--
 [exists_smallest_norm_of_closed_convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-lemma exists_smallest_norm_of_closed_convex
+private lemma main
   [NormedAddCommGroup V]
   [IsHilbertSpace V]
   {C : Set V}
@@ -32,15 +33,19 @@ lemma exists_smallest_norm_of_closed_convex
   simp only [zero_sub, norm_neg] at hmin
   exact hmin
 
-end HilbertSpace
 
-namespace HilbertSpace
+/--
+[exists_smallest_norm_of_closed_convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev HilbertSpace.exists_smallest_norm_of_closed_convex := @_root_.main
+
+
 
 /--
 [unique_smallest_norm_of_closed_convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-lemma unique_smallest_norm_of_closed_convex
+private lemma unique_smallest_norm_of_closed_convex_path
   [NormedAddCommGroup V]
   [IsHilbertSpace V]
   {C : Set V}
@@ -80,15 +85,19 @@ lemma unique_smallest_norm_of_closed_convex
   have : ‖v - v'‖ = 0 := by nlinarith [sq_nonneg ‖v - v'‖]
   exact sub_eq_zero.mp (norm_eq_zero.mp this)
 
-end HilbertSpace
 
-namespace HilbertSpace
+/--
+[unique_smallest_norm_of_closed_convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev HilbertSpace.unique_smallest_norm_of_closed_convex := @_root_.unique_smallest_norm_of_closed_convex_path
+
+
 
 /--
 [exists_unique_smallest_norm_of_closed_convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-lemma exists_unique_smallest_norm_of_closed_convex
+private lemma exists_unique_smallest_norm_of_closed_convex_path
   [NormedAddCommGroup V]
   [IsHilbertSpace V]
   {C : Set V}
@@ -99,20 +108,24 @@ lemma exists_unique_smallest_norm_of_closed_convex
 -- imply
   ∃! v ∈ C, ‖v‖ = ⨅ w : C, ‖(w : V)‖ := by
 -- proof
-  obtain ⟨v, hv, hmin⟩ := exists_smallest_norm_of_closed_convex hne hclosed hconvex
+  obtain ⟨v, hv, hmin⟩ := main hne hclosed hconvex
   refine ⟨v, ⟨hv, hmin⟩, ?_⟩
   intro v' ⟨hv', hmin'⟩
-  exact unique_smallest_norm_of_closed_convex hne hclosed hconvex hv' hv hmin' hmin
+  exact unique_smallest_norm_of_closed_convex_path hne hclosed hconvex hv' hv hmin' hmin
 
-end HilbertSpace
 
-namespace HilbertSpace
+/--
+[exists_unique_smallest_norm_of_closed_convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev HilbertSpace.exists_unique_smallest_norm_of_closed_convex := @_root_.exists_unique_smallest_norm_of_closed_convex_path
+
+
 
 /--
 [riesz_representation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-lemma riesz_representation
+private lemma riesz_representation_path
   [NormedAddCommGroup V]
   [IsHilbertSpace V]
   {L : V →L[ℂ] ℂ} :
@@ -128,20 +141,22 @@ lemma riesz_representation
     have : ∀ u, ⟪v', u⟫ = ⟪(InnerProductSpace.toDual ℂ V).symm L, u⟫ :=
       fun u => by rw [← hv', ← hv_repr]
     exact ext_inner_right ℂ this
-end HilbertSpace
-namespace HilbertSpace
 open MeasureTheory Complex
 open scoped ComplexConjugate ComplexInnerProductSpace
 
-end HilbertSpace
 
-namespace HilbertSpace
+/--
+[riesz_representation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
+-/
+public abbrev HilbertSpace.riesz_representation := @_root_.riesz_representation_path
+
+
 
 /--
 [l2_dual_eq_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HilbertSpace.lean)
 -/
 @[path]
-lemma l2_dual_eq_integral
+private lemma l2_dual_eq_integral_path
   [MeasurableSpace α]
   {μ : Measure α}
   {L : (α →₂[μ] ℂ) →L[ℂ] ℂ} :
@@ -153,8 +168,7 @@ lemma l2_dual_eq_integral
   simp only [InnerProductSpace.toDual_apply_apply]
   rw [L2.inner_def]
   exact integral_congr_ae (ae_of_all _ fun a => RCLike.inner_apply _ _)
-end HilbertSpace
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

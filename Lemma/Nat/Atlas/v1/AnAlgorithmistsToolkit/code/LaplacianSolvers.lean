@@ -1,19 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LaplacianSolvers
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LaplacianSolvers
 open Matrix Finset BigOperators SimpleGraph Real An_Algorithmists_Toolkit
 open SimpleGraph Finset
 open scoped MatrixOrder ComplexOrder
 open Matrix SimpleGraph Real
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace An_Algorithmists_Toolkit
 
 /--
 [fin_telescope_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
 -/
 @[path]
-lemma fin_telescope_sum
+private lemma main
   (k : ℕ)
   (f : Fin (k + 1) → ℝ) :
 -- imply
@@ -35,15 +36,19 @@ lemma fin_telescope_sum
     show k < k + 1 from Nat.lt_succ_iff.mpr le_rfl, dite_true]
   rfl
 
-end An_Algorithmists_Toolkit
 
-namespace An_Algorithmists_Toolkit
+/--
+[fin_telescope_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
+-/
+public abbrev An_Algorithmists_Toolkit.fin_telescope_sum := @_root_.main
+
+
 
 /--
 [edge_loewner_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
 -/
 @[path]
-lemma edge_loewner_path
+private lemma edge_loewner_path_path
   {n : ℕ}
   {k : ℕ}
   {path : Fin (k + 1) → Fin n}
@@ -64,7 +69,7 @@ lemma edge_loewner_path
   rw [hLe, hLp]
   have htele : x u - x v =
     ∑ i : Fin k, (x (path (Fin.castSucc i)) - x (path (Fin.succ i))) := by
-    have h := fin_telescope_sum k (x ∘ path)
+    have h := main k (x ∘ path)
     simp only [Function.comp] at h
     have h0 : x (path 0) = x u := by rw [hu]
     have hk' : x (path (Fin.last k)) = x v := by
@@ -78,15 +83,19 @@ lemma edge_loewner_path
         Finset.univ (fun i => x (path (Fin.castSucc i)) - x (path (Fin.succ i)))
       simpa [Finset.card_univ, Fintype.card_fin] using cs
 
-end An_Algorithmists_Toolkit
 
-namespace An_Algorithmists_Toolkit
+/--
+[edge_loewner_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
+-/
+public abbrev An_Algorithmists_Toolkit.edge_loewner_path := @_root_.edge_loewner_path_path
+
+
 
 /--
 [steepest_descent_eigenvector_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
 -/
 @[path]
-lemma steepest_descent_eigenvector_convergence
+private lemma steepest_descent_eigenvector_convergence_path
   {n : ℕ}
   {A : Matrix (Fin n) (Fin n) ℝ}
   {e_i : Fin n → ℝ}
@@ -110,15 +119,19 @@ lemma steepest_descent_eigenvector_convergence
   rw [hfrac]
   simp only [smul_smul, inv_mul_cancel₀ hμ, one_smul, sub_self]
 
-end An_Algorithmists_Toolkit
 
-namespace An_Algorithmists_Toolkit
+/--
+[steepest_descent_eigenvector_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
+-/
+public abbrev An_Algorithmists_Toolkit.steepest_descent_eigenvector_convergence := @_root_.steepest_descent_eigenvector_convergence_path
+
+
 
 /--
 [iter_error_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
 -/
 @[path]
-lemma iter_error_step
+private lemma iter_error_step_path
   {n : ℕ}
   (A L S : Matrix (Fin n) (Fin n) ℝ)
   [Invertible L]
@@ -135,15 +148,19 @@ lemma iter_error_step
   simp only [mulVec_mulVec, invOf_mul_self, one_mulVec]
   ring
 
-end An_Algorithmists_Toolkit
 
-namespace An_Algorithmists_Toolkit
+/--
+[iter_error_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
+-/
+public abbrev An_Algorithmists_Toolkit.iter_error_step := @_root_.iter_error_step_path
+
+
 
 /--
 [iterative_solver_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianSolvers.lean)
 -/
 @[path]
-lemma iterative_solver_convergence
+private lemma iterative_solver_convergence_path
   {n : ℕ}
   {A L S : Matrix (Fin n) (Fin n) ℝ}
   [Invertible L]
@@ -167,17 +184,15 @@ lemma iterative_solver_convergence
   | succ k ih =>
     have hstep : x (k + 1) - x_star = -((⅟L * S).mulVec (x k - x_star)) := by
       rw [hiter k]
-      exact iter_error_step A L S hA b x_star hx (x k)
+      exact iter_error_step_path A L S hA b x_star hx (x k)
     rw [hstep, norm_neg]
     calc ‖(⅟L * S).mulVec (x k - x_star)‖
       ≤ ρ * ‖x k - x_star‖ := hρ_spec _
       _ ≤ ρ * (ρ ^ k * ‖x 0 - x_star‖) := by
           apply mul_le_mul_of_nonneg_left ih hρ_pos
       _ = ρ ^ (k + 1) * ‖x 0 - x_star‖ := by ring
-end An_Algorithmists_Toolkit
 open SimpleGraph Finset
-namespace LowStretchSpanningTree
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

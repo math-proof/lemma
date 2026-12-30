@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.QPochhammer
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.QPochhammer
 open MetaMathlibExt.QPochhammer
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [QPochhammer](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/QPochhammer.lean)
 -/
 @[path]
-private lemma qPochhammerInf_zero_left_eq
+private lemma main
 -- given
   (q : ℂ)
   (hq : ‖q‖ < 1) :
@@ -21,8 +24,14 @@ private lemma qPochhammerInf_zero_left_eq
 /--
 [QPochhammer](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/QPochhammer.lean)
 -/
+public abbrev qPochhammerInf_zero_left_eq := @_root_.main
+
+
+/--
+[QPochhammer](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/QPochhammer.lean)
+-/
 @[path]
-private lemma hasProd_qPochhammerInf_eq
+private lemma hasProd_qPochhammerInf_eq_path
 -- given
   (a q : ℂ)
   (hq : ‖q‖ < 1) :
@@ -36,8 +45,14 @@ private lemma hasProd_qPochhammerInf_eq
 /--
 [QPochhammer](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/QPochhammer.lean)
 -/
+public abbrev hasProd_qPochhammerInf_eq := @_root_.hasProd_qPochhammerInf_eq_path
+
+
+/--
+[QPochhammer](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/QPochhammer.lean)
+-/
 @[path]
-private lemma qPochhammerInf_one_zero_eq :
+private lemma qPochhammerInf_one_zero_eq_path :
 -- imply
   qPochhammerInf 1 0 (by simp) = 0 :=
 -- proof
@@ -47,8 +62,14 @@ private lemma qPochhammerInf_one_zero_eq :
 /--
 [QPochhammer](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/QPochhammer.lean)
 -/
+public abbrev qPochhammerInf_one_zero_eq := @_root_.qPochhammerInf_one_zero_eq_path
+
+
+/--
+[QPochhammer](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/QPochhammer.lean)
+-/
 @[path]
-private lemma qPochhammerInfRaw_two_one_eq :
+private lemma qPochhammerInfRaw_two_one_eq_path :
 -- imply
   qPochhammerInfRaw 2 1 = 1 :=
 -- proof
@@ -56,4 +77,4 @@ private lemma qPochhammerInfRaw_two_one_eq :
 
 
 -- created on 2026-10-11
--- updated on 2026-11-22
+-- updated on 2026-12-30

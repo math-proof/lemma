@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.UnivEnvelopingAction.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.UnivEnvelopingAction.Part4
 open UnivEnvelopingAction
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace UnivEnvelopingAction
 
 /--
 [centerUEA_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/UnivEnvelopingAction.lean)
 -/
 @[path]
-private lemma centerUEA_comm
+private lemma main
   {R : Type*}
   [CommRing R]
   {L : Type*}
@@ -24,15 +25,18 @@ private lemma centerUEA_comm
   simp only [Subalgebra.coe_mul]
   exact (Subalgebra.mem_center_iff.mp a.2 (b : UniversalEnvelopingAlgebra R L)).symm
 
-end UnivEnvelopingAction
 
-namespace UnivEnvelopingAction
+/--
+[centerUEA_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/UnivEnvelopingAction.lean)
+-/
+public abbrev UnivEnvelopingAction.centerUEA_comm := @_root_.main
+
 
 /--
 [center_acts_by_scalar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/UnivEnvelopingAction.lean)
 -/
 @[path]
-private lemma center_acts_by_scalar
+private lemma center_acts_by_scalar_path
   {R : Type*}
   [Field R]
   [IsAlgClosed R]
@@ -92,15 +96,18 @@ private lemma center_acts_by_scalar
     have : v ∈ W := by rw [hW_top]; exact Submodule.mem_top
     exact this⟩
 
-end UnivEnvelopingAction
 
-namespace UnivEnvelopingAction
+/--
+[center_acts_by_scalar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/UnivEnvelopingAction.lean)
+-/
+public abbrev UnivEnvelopingAction.center_acts_by_scalar := @_root_.center_acts_by_scalar_path
+
 
 /--
 [casimirElement_central](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/UnivEnvelopingAction.lean)
 -/
 @[path]
-private lemma casimirElement_central
+private lemma casimirElement_central_path
   {R : Type*}
   [CommRing R]
   {L : Type*}
@@ -206,8 +213,7 @@ private lemma casimirElement_central
     Set.centralizer ({casimirElement R L b d} : Set _) := (φ u).2
   rw [Set.mem_centralizer_iff] at hφu_mem
   exact (hφu_mem (casimirElement R L b d) (Set.mem_singleton _)).symm
-end UnivEnvelopingAction
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.PadicQpCompletion
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.PadicQpCompletion
 open scoped Padic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [padic_withValRingEquiv_ratEmbed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PadicQpCompletion.lean)
 -/
 @[path]
-lemma padic_withValRingEquiv_ratEmbed
+private lemma main
   {p : ℕ}
   [hp : Fact p.Prime]
   {q : ℚ} :
@@ -26,18 +29,25 @@ lemma padic_withValRingEquiv_ratEmbed
   rw [← heq, Padic.withValUniformEquiv_cast_apply]
   simp
 
+
+/--
+[padic_withValRingEquiv_ratEmbed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PadicQpCompletion.lean)
+-/
+public abbrev padic_withValRingEquiv_ratEmbed := @_root_.main
+
 /--
 [thm_8_1_padic_completion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/PadicQpCompletion.lean)
 -/
 @[path]
-lemma thm_8_1_padic_completion
+private lemma thm_8_1_padic_completion_path
   {p : ℕ}
   [hp : Fact p.Prime] :
 -- imply
   ∃ (π : (Rat.padicValuation p).Completion ≃+* ℚ_[p]), ∀ (q : ℚ), ‖π (ratEmbedPadicCompletion p q)‖ = padicNorm p q :=
 -- proof
   ⟨Padic.withValRingEquiv, fun q => by
-    rw [padic_withValRingEquiv_ratEmbed]; exact Padic.eq_padicNorm q⟩
+    rw [main]; exact Padic.eq_padicNorm q⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

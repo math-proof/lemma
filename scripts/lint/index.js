@@ -233,6 +233,7 @@ export const RULES = {
     'lemma-main-name': 'Lemma convention: every Lemma file must have a `lemma main` attributed with `@[path]` (helpers keep their descriptive names)',
     'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
     'fin-getelem-proof': "Prefer X[i]'(hi) over an explicit Fin constructor in a matrix or function lookup",
+    'nat-getelem-app': 'Prefer a[n] for nondependent Nat-indexed functions with GetElem',
     'singleton-row-coercion': 'Prefer a coercion from α to Fin 1 → α for anonymous singleton stacks',
     'matrix-transpose': 'Prefer Aᵀ for matrix transpose',
     'matrix-of-stack': 'Prefer nested stacks for Matrix.of with two Fin indices',

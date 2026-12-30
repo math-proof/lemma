@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Topology.Algebra.Group.OpenProfiniteCompletion.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Topology.Algebra.Group.OpenProfiniteCompletion.Part2
 open CategoryTheory
 open scoped Pointwise
 open ProfiniteGrp.OpenProfiniteCompletion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProfiniteGrp.OpenProfiniteCompletion
 
 /--
 [etaFn_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/Algebra/Group/OpenProfiniteCompletion.lean)
 -/
 @[path]
-lemma etaFn_apply
+private lemma main
   {G : Type u} [Group G] [TopologicalSpace G]
   {x : G}
   {H : Index G} :
@@ -22,15 +23,18 @@ lemma etaFn_apply
 -- proof
   rfl
 
-end ProfiniteGrp.OpenProfiniteCompletion
 
-namespace ProfiniteGrp.OpenProfiniteCompletion
+/--
+[etaFn_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/Algebra/Group/OpenProfiniteCompletion.lean)
+-/
+public abbrev ProfiniteGrp.OpenProfiniteCompletion.etaFn_apply := @_root_.main
+
 
 /--
 [denseRange_etaFn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/Algebra/Group/OpenProfiniteCompletion.lean)
 -/
 @[path]
-lemma denseRange_etaFn
+private lemma denseRange_etaFn_path
   {G : Type u} [Group G] [TopologicalSpace G] :
 -- imply
   DenseRange (etaFn G) := by
@@ -67,28 +71,36 @@ lemma denseRange_etaFn
   rw [horigin]
   exact Set.mem_of_eq_of_mem (hspc M_to_Na) (hJ1 a a_in_J).2
 
-end ProfiniteGrp.OpenProfiniteCompletion
 
-namespace ProfiniteGrp.OpenProfiniteCompletion
+/--
+[denseRange_etaFn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/Algebra/Group/OpenProfiniteCompletion.lean)
+-/
+public abbrev ProfiniteGrp.OpenProfiniteCompletion.denseRange_etaFn := @_root_.denseRange_etaFn_path
+
 
 /--
 [denseRange_eta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/Algebra/Group/OpenProfiniteCompletion.lean)
 -/
 @[path]
-lemma denseRange_eta
+private lemma denseRange_eta_path
   {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G] :
 -- imply
   DenseRange (eta G) :=
 -- proof
-  denseRange_etaFn G
+  denseRange_etaFn_path G
 
-end ProfiniteGrp.OpenProfiniteCompletion
+
+/--
+[denseRange_eta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/Algebra/Group/OpenProfiniteCompletion.lean)
+-/
+public abbrev ProfiniteGrp.OpenProfiniteCompletion.denseRange_eta := @_root_.denseRange_eta_path
+
 
 /--
 [etaFn_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/Algebra/Group/OpenProfiniteCompletion.lean)
 -/
 @[path]
-private lemma etaFn_continuous_eq
+private lemma etaFn_continuous_eq_path
   {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G] :
 -- imply
   Continuous (etaFn G) := by
@@ -97,4 +109,4 @@ private lemma etaFn_continuous_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

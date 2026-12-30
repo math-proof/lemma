@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.AnAlgorithmistsToolkit.code.LaplacianProperties
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.AnAlgorithmistsToolkit.code.LaplacianProperties
 open Matrix SimpleGraph Finset BigOperators PSDMatrix LaplacianProperties
 open scoped MatrixOrder
 open Matrix SimpleGraph Finset BigOperators Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PSDMatrix
 
 /--
 [isPSD_iff_eigenvalues_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma isPSD_iff_eigenvalues_nonneg
+private lemma main
   [Fintype n]
   [DecidableEq n]
   {M : Matrix n n ℝ}
@@ -24,15 +25,18 @@ lemma isPSD_iff_eigenvalues_nonneg
   rw [show IsPSD M ↔ M.PosSemidef from Iff.rfl, hM.posSemidef_iff_eigenvalues_nonneg, Pi.le_def]
   simp
 
-end PSDMatrix
 
-namespace PSDMatrix
+/--
+[isPSD_iff_eigenvalues_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev PSDMatrix.isPSD_iff_eigenvalues_nonneg := @_root_.main
+
 
 /--
 [isPD_iff_eigenvalues_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma isPD_iff_eigenvalues_pos
+private lemma isPD_iff_eigenvalues_pos_path
   [Fintype n]
   [DecidableEq n]
   {M : Matrix n n ℝ}
@@ -43,15 +47,18 @@ lemma isPD_iff_eigenvalues_pos
 -- proof
   hM.posDef_iff_eigenvalues_pos
 
-end PSDMatrix
 
-namespace PSDMatrix
+/--
+[isPD_iff_eigenvalues_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev PSDMatrix.isPD_iff_eigenvalues_pos := @_root_.isPD_iff_eigenvalues_pos_path
+
 
 /--
 [isPSD_and_isPD_iff_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma isPSD_and_isPD_iff_eigenvalues
+private lemma isPSD_and_isPD_iff_eigenvalues_path
   [Fintype n]
   [DecidableEq n]
   {M : Matrix n n ℝ}
@@ -60,18 +67,21 @@ lemma isPSD_and_isPD_iff_eigenvalues
 -- imply
   (IsPSD M ↔ ∀ i, 0 ≤ hM.eigenvalues i) ∧ (IsPD M ↔ ∀ i, 0 < hM.eigenvalues i) :=
 -- proof
-  ⟨isPSD_iff_eigenvalues_nonneg hM, isPD_iff_eigenvalues_pos hM⟩
+  ⟨main hM, isPD_iff_eigenvalues_pos_path hM⟩
 open scoped MatrixOrder
 
-end PSDMatrix
 
-namespace PSDMatrix
+/--
+[isPSD_and_isPD_iff_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev PSDMatrix.isPSD_and_isPD_iff_eigenvalues := @_root_.isPSD_and_isPD_iff_eigenvalues_path
+
 
 /--
 [star_eq_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma star_eq_transpose
+private lemma star_eq_transpose_path
   [Fintype n]
   [DecidableEq n]
   {B : Matrix n n ℝ} :
@@ -80,15 +90,18 @@ lemma star_eq_transpose
 -- proof
   ext i j; simp [star, Matrix.transpose]
 
-end PSDMatrix
 
-namespace PSDMatrix
+/--
+[star_eq_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev PSDMatrix.star_eq_transpose := @_root_.star_eq_transpose_path
+
 
 /--
 [conjTranspose_eq_transpose_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma conjTranspose_eq_transpose_real
+private lemma conjTranspose_eq_transpose_real_path
   [Fintype n]
   [Fintype m]
   {B : Matrix m n ℝ} :
@@ -97,15 +110,18 @@ lemma conjTranspose_eq_transpose_real
 -- proof
   ext i j; simp [conjTranspose]
 
-end PSDMatrix
 
-namespace PSDMatrix
+/--
+[conjTranspose_eq_transpose_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev PSDMatrix.conjTranspose_eq_transpose_real := @_root_.conjTranspose_eq_transpose_real_path
+
 
 /--
 [isPSD_iff_exists_transpose_mul_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma isPSD_iff_exists_transpose_mul_self
+private lemma isPSD_iff_exists_transpose_mul_self_path
   [Fintype n]
   [DecidableEq n]
   {M : Matrix n n ℝ} :
@@ -116,22 +132,25 @@ lemma isPSD_iff_exists_transpose_mul_self
   ·
     intro hM
     obtain ⟨B, hB⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hM.nonneg
-    exact ⟨B, by rwa [star_eq_transpose] at hB⟩
+    exact ⟨B, by rwa [star_eq_transpose_path] at hB⟩
   ·
     rintro ⟨B, rfl⟩
-    rw [← conjTranspose_eq_transpose_real]
+    rw [← conjTranspose_eq_transpose_real_path]
     exact posSemidef_conjTranspose_mul_self B
 universe u_psd in
 
-end PSDMatrix
 
-namespace PSDMatrix
+/--
+[isPSD_iff_exists_transpose_mul_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev PSDMatrix.isPSD_iff_exists_transpose_mul_self := @_root_.isPSD_iff_exists_transpose_mul_self_path
+
 
 /--
 [isPSD_iff_exists_transpose_mul_self_rect](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma isPSD_iff_exists_transpose_mul_self_rect
+private lemma isPSD_iff_exists_transpose_mul_self_rect_path
   {n : Type u_psd}
   [Fintype n]
   [DecidableEq n]
@@ -142,25 +161,27 @@ lemma isPSD_iff_exists_transpose_mul_self_rect
   constructor
   ·
     intro hM
-    obtain ⟨B, hB⟩ := (isPSD_iff_exists_transpose_mul_self M).mp hM
+    obtain ⟨B, hB⟩ := (isPSD_iff_exists_transpose_mul_self_path M).mp hM
     exact ⟨n, inferInstance, B, hB⟩
   ·
     rintro ⟨k, fk, B, rfl⟩
-    rw [← conjTranspose_eq_transpose_real]
+    rw [← conjTranspose_eq_transpose_real_path]
     exact posSemidef_conjTranspose_mul_self B
-end PSDMatrix
 open Matrix SimpleGraph Finset BigOperators
-namespace LaplacianProperties
 open Matrix SimpleGraph Finset BigOperators
 
 
-namespace LaplacianProperties
+/--
+[isPSD_iff_exists_transpose_mul_self_rect](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev PSDMatrix.isPSD_iff_exists_transpose_mul_self_rect := @_root_.isPSD_iff_exists_transpose_mul_self_rect_path
+
 
 /--
 [eq_of_adj_of_mulVec_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma eq_of_adj_of_mulVec_eq_zero
+private lemma eq_of_adj_of_mulVec_eq_zero_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -193,15 +214,18 @@ lemma eq_of_adj_of_mulVec_eq_zero
   simp only [hadj, ite_true] at hj
   nlinarith [sq_nonneg (x i - x j)]
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[eq_of_adj_of_mulVec_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.eq_of_adj_of_mulVec_eq_zero := @_root_.eq_of_adj_of_mulVec_eq_zero_path
+
 
 /--
 [eq_const_of_adj_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma eq_const_of_adj_eq
+private lemma eq_const_of_adj_eq_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -220,15 +244,18 @@ lemma eq_const_of_adj_eq
   | refl => rfl
   | tail _ hadj ih => exact (hadj_eq _ _ hadj).symm ▸ ih
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[eq_const_of_adj_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.eq_const_of_adj_eq := @_root_.eq_const_of_adj_eq_path
+
 
 /--
 [ker_lapMatrix_eq_span_ones](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma ker_lapMatrix_eq_span_ones
+private lemma ker_lapMatrix_eq_span_ones_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -244,8 +271,8 @@ lemma ker_lapMatrix_eq_span_ones
   ·
     intro hx
     obtain ⟨v₀⟩ := hconn.nonempty
-    have hadj_eq := eq_of_adj_of_mulVec_eq_zero G x hx
-    have hconst := eq_const_of_adj_eq G hconn x hadj_eq v₀
+    have hadj_eq := eq_of_adj_of_mulVec_eq_zero_path G x hx
+    have hconst := eq_const_of_adj_eq_path G hconn x hadj_eq v₀
     exact ⟨x v₀, by
       ext w
       simp only [Pi.smul_apply, smul_eq_mul, mul_one]
@@ -262,13 +289,18 @@ variable (G H : SimpleGraph V) [DecidableRel G.Adj] [DecidableRel H.Adj]
 
 end LaplacianProperties
 
-namespace LaplacianProperties
+
+/--
+[ker_lapMatrix_eq_span_ones](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.ker_lapMatrix_eq_span_ones := @_root_.ker_lapMatrix_eq_span_ones_path
+
 
 /--
 [adjMatrix_sup_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma adjMatrix_sup_of_disjoint
+private lemma adjMatrix_sup_of_disjoint_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -298,15 +330,18 @@ lemma adjMatrix_sup_of_disjoint
     exact (bot_adj i j).mp this
   by_cases hG : G.Adj i j <;> by_cases hH : H.Adj i j <;> simp_all
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[adjMatrix_sup_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.LaplacianProperties.adjMatrix_sup_of_disjoint := @_root_.adjMatrix_sup_of_disjoint_path
+
 
 /--
 [degree_sup_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma degree_sup_of_disjoint
+private lemma degree_sup_of_disjoint_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -342,15 +377,18 @@ lemma degree_sup_of_disjoint
   rw [heq]
   exact Finset.card_union_of_disjoint hdisjoint
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[degree_sup_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.LaplacianProperties.degree_sup_of_disjoint := @_root_.degree_sup_of_disjoint_path
+
 
 /--
 [degMatrix_sup_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma degMatrix_sup_of_disjoint
+private lemma degMatrix_sup_of_disjoint_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -374,19 +412,22 @@ lemma degMatrix_sup_of_disjoint
   simp only [SimpleGraph.degMatrix, Matrix.diagonal_apply, Matrix.add_apply]
   split_ifs with h
   · subst h
-    push_cast [degree_sup_of_disjoint G H hd i]
+    push_cast [degree_sup_of_disjoint_path G H hd i]
     ring
   · simp
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[degMatrix_sup_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.LaplacianProperties.degMatrix_sup_of_disjoint := @_root_.degMatrix_sup_of_disjoint_path
+
 
 /--
 [lapMatrix_sup_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma lapMatrix_sup_of_disjoint
+private lemma lapMatrix_sup_of_disjoint_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -407,18 +448,21 @@ lemma lapMatrix_sup_of_disjoint
 -- proof
   classical
   simp only [SimpleGraph.lapMatrix]
-  rw [degMatrix_sup_of_disjoint G H hd, adjMatrix_sup_of_disjoint G H hd]
+  rw [degMatrix_sup_of_disjoint_path G H hd, adjMatrix_sup_of_disjoint_path G H hd]
   abel
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[lapMatrix_sup_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.LaplacianProperties.lapMatrix_sup_of_disjoint := @_root_.lapMatrix_sup_of_disjoint_path
+
 
 /--
 [not_adj_of_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma not_adj_of_degree_zero
+private lemma not_adj_of_degree_zero_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -439,15 +483,18 @@ lemma not_adj_of_degree_zero
   rw [SimpleGraph.degree, Finset.card_eq_zero] at hdeg
   simp [hdeg] at hmem
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[not_adj_of_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.LaplacianProperties.not_adj_of_degree_zero := @_root_.not_adj_of_degree_zero_path
+
 
 /--
 [lapMatrix_row_eq_zero_of_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma lapMatrix_row_eq_zero_of_degree_zero
+private lemma lapMatrix_row_eq_zero_of_degree_zero_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -467,19 +514,22 @@ lemma lapMatrix_row_eq_zero_of_degree_zero
   · subst hvj
     simp [SimpleGraph.lapMatrix, SimpleGraph.degMatrix, Matrix.diagonal,
       SimpleGraph.adjMatrix_apply, hdeg]
-  · have hnadj : ¬G.Adj v j := not_adj_of_degree_zero G hdeg j
+  · have hnadj : ¬G.Adj v j := not_adj_of_degree_zero_path G hdeg j
     simp [SimpleGraph.lapMatrix, SimpleGraph.degMatrix, Matrix.diagonal, hvj,
       SimpleGraph.adjMatrix_apply, hnadj]
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[lapMatrix_row_eq_zero_of_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.LaplacianProperties.lapMatrix_row_eq_zero_of_degree_zero := @_root_.lapMatrix_row_eq_zero_of_degree_zero_path
+
 
 /--
 [lapMatrix_col_eq_zero_of_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma lapMatrix_col_eq_zero_of_degree_zero
+private lemma lapMatrix_col_eq_zero_of_degree_zero_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -497,17 +547,20 @@ lemma lapMatrix_col_eq_zero_of_degree_zero
 -- proof
   have hsymm : (G.lapMatrix ℝ).IsSymm := SimpleGraph.isSymm_lapMatrix ℝ G
   rw [hsymm.apply v j]
-  exact lapMatrix_row_eq_zero_of_degree_zero G hdeg j
+  exact lapMatrix_row_eq_zero_of_degree_zero_path G hdeg j
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[lapMatrix_col_eq_zero_of_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.LaplacianProperties.lapMatrix_col_eq_zero_of_degree_zero := @_root_.lapMatrix_col_eq_zero_of_degree_zero_path
+
 
 /--
 [lapMatrix_eq_zero_of_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma lapMatrix_eq_zero_of_degree_zero
+private lemma lapMatrix_eq_zero_of_degree_zero_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -523,17 +576,20 @@ lemma lapMatrix_eq_zero_of_degree_zero
 -- imply
   G.lapMatrix ℝ v j = 0 ∧ G.lapMatrix ℝ j v = 0 :=
 -- proof
-  ⟨lapMatrix_row_eq_zero_of_degree_zero G hdeg j, lapMatrix_col_eq_zero_of_degree_zero G hdeg j⟩
+  ⟨lapMatrix_row_eq_zero_of_degree_zero_path G hdeg j, lapMatrix_col_eq_zero_of_degree_zero_path G hdeg j⟩
 
-end LaplacianProperties
 
-namespace LaplacianProperties
+/--
+[lapMatrix_eq_zero_of_degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
+-/
+public abbrev LaplacianProperties.LaplacianProperties.LaplacianProperties.lapMatrix_eq_zero_of_degree_zero := @_root_.lapMatrix_eq_zero_of_degree_zero_path
+
 
 /--
 [dim_ker_lapMatrix_eq_card_connectedComponent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LaplacianProperties.lean)
 -/
 @[path]
-lemma dim_ker_lapMatrix_eq_card_connectedComponent
+private lemma dim_ker_lapMatrix_eq_card_connectedComponent_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -552,8 +608,6 @@ open Matrix SimpleGraph Finset BigOperators Polynomial
 open Matrix SimpleGraph Finset BigOperators
 open Matrix SimpleGraph Finset BigOperators
 
-end LaplacianProperties
-
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

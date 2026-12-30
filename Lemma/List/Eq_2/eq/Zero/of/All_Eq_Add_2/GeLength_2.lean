@@ -1,12 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [list_skip_index](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ListAlternating.lean)
 -/
 @[path]
-lemma list_skip_index
+private lemma main
   {w : List α}
 -- given
   (hw : w.length ≥ 2)
@@ -29,3 +32,4 @@ lemma list_skip_index
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

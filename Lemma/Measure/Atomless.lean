@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.MeasureTheory.Measure.Atomless.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.MeasureTheory.Measure.Atomless.Part3
 open MeasureTheory Set Filter Topology
 open MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MeasureTheory
 
 /--
 [isAtomless_restrict](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
 -/
 @[path]
-lemma isAtomless_restrict
+private lemma main
   [MeasurableSpace α]
   {μ : Measure α}
   {Z : Set α}
@@ -34,16 +35,19 @@ lemma isAtomless_restrict
   refine ⟨t, fun x hx => (hts hx).1, htmeas, htrestr.symm ▸ htpos, ?_⟩
   rwa [htrestr, hrestr]
 
-end MeasureTheory
 
-namespace MeasureTheory
+/--
+[isAtomless_restrict](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
+-/
+public abbrev MeasureTheory.isAtomless_restrict := @_root_.main
+
 
 /--
 [isAtomless_exists_small_subset_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
 subsets with a geometric bound. Consumed by Sierpinski (N3) and the bang-bang step.
 -/
 @[path]
-private lemma isAtomless_exists_small_subset_real {α : Type*} [MeasurableSpace α]
+private lemma isAtomless_exists_small_subset_real_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] (hA : IsAtomless μ)
   {s : Set α} (hs : MeasurableSet s) (hpos : 0 < μ s) (n : ℕ) :
   ∃ u, u ⊆ s ∧ MeasurableSet u ∧ 0 < μ u ∧ μ.real u ≤ μ.real s / 2 ^ n := by
@@ -88,16 +92,20 @@ private lemma isAtomless_exists_small_subset_real {α : Type*} [MeasurableSpace 
         _ ≤ (μ.real s / 2 ^ n) / 2 := by linarith [hule]
         _ = μ.real s / 2 ^ (n + 1) := by ring
 
-end MeasureTheory
 
-namespace MeasureTheory
+/--
+[isAtomless_exists_small_subset_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
+subsets with a geometric bound. Consumed by Sierpinski (N3) and the bang-bang step.
+-/
+public abbrev MeasureTheory.isAtomless_exists_small_subset_real := @_root_.isAtomless_exists_small_subset_real_path
+
 
 /--
 [isAtomless_exists_small_subset_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
 positive real bound.
 -/
 @[path]
-private lemma isAtomless_exists_small_subset_le {α : Type*} [MeasurableSpace α]
+private lemma isAtomless_exists_small_subset_le_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] (hA : IsAtomless μ)
   {s : Set α} (hs : MeasurableSet s) (hpos : 0 < μ s)
   {ε : ℝ} (hε : 0 < ε) :
@@ -110,47 +118,59 @@ private lemma isAtomless_exists_small_subset_le {α : Type*} [MeasurableSpace α
     have h2 : μ.real s ≤ ε * 2 ^ n := by linarith
     exact (div_le_iff₀ h2n).mpr h2
   obtain ⟨u, hus, humeas, hupos, hu2n⟩ :=
-    isAtomless_exists_small_subset_real hA hs hpos n
+    isAtomless_exists_small_subset_real_path hA hs hpos n
   exact ⟨u, hus, humeas, hupos, le_trans hu2n hle⟩
 
-end MeasureTheory
 
-namespace MeasureTheory
+/--
+[isAtomless_exists_small_subset_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
+positive real bound.
+-/
+public abbrev MeasureTheory.isAtomless_exists_small_subset_le := @_root_.isAtomless_exists_small_subset_le_path
+
 
 /--
 [sierpinskiSeq_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
 -/
 @[path]
-private lemma sierpinskiSeq_succ {α : Type*} [MeasurableSpace α]
+private lemma sierpinskiSeq_succ_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] {s : Set α}
   {t : ENNReal} (ht : t ≤ μ s) (n : ℕ) :
   (sierpinskiSeq ht (n + 1)).u =
     (sierpinskiSeq ht n).u ∪ sierpinskiPiece ht (sierpinskiSeq ht n) :=
   rfl
 
-end MeasureTheory
 
-namespace MeasureTheory
+/--
+[sierpinskiSeq_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
+-/
+public abbrev MeasureTheory.sierpinskiSeq_succ := @_root_.sierpinskiSeq_succ_path
+
 
 /--
 [sierpinskiSeq_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
 -/
 @[path]
-private lemma sierpinskiSeq_mono {α : Type*} [MeasurableSpace α]
+private lemma sierpinskiSeq_mono_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] {s : Set α}
   {t : ENNReal} (ht : t ≤ μ s) :
   Monotone (fun n => ((sierpinskiSeq ht n).u)) := by
   apply monotone_nat_of_le_succ
   intro n
-  rwa [sierpinskiSeq_succ ht n]
+  rwa [sierpinskiSeq_succ_path ht n]
 
-end MeasureTheory
+
+/--
+[sierpinskiSeq_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
+-/
+public abbrev MeasureTheory.sierpinskiSeq_mono := @_root_.sierpinskiSeq_mono_path
+
 
 /--
 [isAtomless_exists_subset_measure_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Atomless.lean)
 -/
 @[path]
-private lemma isAtomless_exists_subset_measure_eq_eq
+private lemma isAtomless_exists_subset_measure_eq_eq_path
   [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ]
   {s : Set α}
@@ -166,4 +186,4 @@ private lemma isAtomless_exists_subset_measure_eq_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

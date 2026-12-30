@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ComplexVariables.code.Lecture8
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ComplexVariables.code.Lecture8
 open Complex MeasureTheory intervalIntegral Set Function Real
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [complex_line_integral_substitution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture8.lean)
 -/
 @[path]
-lemma complex_line_integral_substitution
+private lemma main
   {f : ℂ → ℂ}
   {φ : ℂ → ℂ}
   {γ : ℝ → ℂ}
@@ -35,11 +38,17 @@ lemma complex_line_integral_substitution
   rw [hchain]
   ring
 
+
+/--
+[complex_line_integral_substitution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture8.lean)
+-/
+public abbrev complex_line_integral_substitution := @_root_.main
+
 /--
 [circleMap_zero_add_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture8.lean)
 -/
 @[path]
-lemma circleMap_zero_add_pi
+private lemma circleMap_zero_add_pi_path
   {R θ : ℝ} :
 -- imply
   circleMap 0 R (θ + π) = -circleMap 0 R θ := by
@@ -47,11 +56,17 @@ lemma circleMap_zero_add_pi
   simp only [circleMap_zero, ofReal_add, add_mul, Complex.exp_add, Complex.exp_pi_mul_I]
   ring
 
+
+/--
+[circleMap_zero_add_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture8.lean)
+-/
+public abbrev circleMap_zero_add_pi := @_root_.circleMap_zero_add_pi_path
+
 /--
 [circleIntegral_comp_sq_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture8.lean)
 -/
 @[path]
-lemma circleIntegral_comp_sq_eq_zero
+private lemma circleIntegral_comp_sq_eq_zero_path
   {f : ℂ → ℂ}
   {R : ℝ} :
 -- imply
@@ -63,7 +78,7 @@ lemma circleIntegral_comp_sq_eq_zero
     intro θ
     show deriv (circleMap 0 R) (θ + π) • f ((circleMap 0 R (θ + π)) ^ 2) =
       -(deriv (circleMap 0 R) θ • f ((circleMap 0 R θ) ^ 2))
-    rw [deriv_circleMap, deriv_circleMap, circleMap_zero_add_pi]
+    rw [deriv_circleMap, deriv_circleMap, circleMap_zero_add_pi_path]
     simp only [smul_eq_mul, neg_pow_two]
     ring
   have h2pi : (2 : ℝ) * π = π + π := by ring
@@ -94,3 +109,4 @@ lemma circleIntegral_comp_sq_eq_zero
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

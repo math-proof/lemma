@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter11.EKR
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter11.EKR
 open SimpleGraph Finset Filter Real Asymptotics ErdosKleitmanRothschild
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ErdosKleitmanRothschild
 
 /--
 [subgraph_count_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter11/EKR.lean)
 -/
 @[path]
-lemma subgraph_count_le
+private lemma main
   {n : ℕ}
   {G : SimpleGraph (Fin n)}
   [DecidableRel G.Adj] :
@@ -25,15 +26,18 @@ lemma subgraph_count_le
     (by intro ⟨_, _⟩ ⟨_, _⟩ h; exact Subtype.ext (edgeFinset_inj.mp (Subtype.mk.inj h)))).trans
     (by rw [Nat.card_eq_finsetCard, Finset.card_powerset])
 
-end ErdosKleitmanRothschild
 
-namespace ErdosKleitmanRothschild
+/--
+[subgraph_count_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter11/EKR.lean)
+-/
+public abbrev ErdosKleitmanRothschild.subgraph_count_le := @_root_.main
+
 
 /--
 [triangleFreeCount_upper_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter11/EKR.lean)
 -/
 @[path]
-lemma triangleFreeCount_upper_bound
+private lemma triangleFreeCount_upper_bound_path
   {ε : ℝ}
 -- given
   (hε : 0 < ε) :
@@ -71,14 +75,13 @@ lemma triangleFreeCount_upper_bound
       Nat.card_le_card_of_injective f hf
     _ = ∑ i : ↥𝒞, Nat.card {H : SimpleGraph (Fin n) // H ≤ i.val} := Nat.card_sigma
     _ ≤ ∑ _ : ↥𝒞, 2 ^ ⌈(1/4 + ε) * (↑n) ^ 2⌉₊ := Finset.sum_le_sum (fun ⟨G, hG⟩ _ =>
-      (subgraph_count_le n G).trans
+      (main n G).trans
         (Nat.pow_le_pow_right (by norm_num) (h_nat_edges G hG)))
     _ = Fintype.card ↥𝒞 * 2 ^ ⌈(1/4 + ε) * (↑n) ^ 2⌉₊ := by simp [Finset.sum_const]
     _ = 𝒞.card * 2 ^ ⌈(1/4 + ε) * (↑n) ^ 2⌉₊ := by rw [Fintype.card_coe]
     _ ≤ ⌈(↑n : ℝ) ^ (C * (↑n) ^ ((3:ℝ)/2))⌉₊ * 2 ^ ⌈(1/4 + ε) * (↑n) ^ 2⌉₊ := by
       gcongr
 
-end ErdosKleitmanRothschild
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

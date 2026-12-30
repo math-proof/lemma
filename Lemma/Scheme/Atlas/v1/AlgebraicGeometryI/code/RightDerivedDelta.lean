@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.RightDerivedDelta
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.RightDerivedDelta
 open CategoryTheory CategoryTheory.Limits DerivedFunctorsDefs CohomologyConnection RightDerivedDelta
 open DerivedFunctorsDefs CohomologyConnection
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RightDerivedDelta
 
 /--
 [effaceable_of_degree_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RightDerivedDelta.lean)
 -/
 @[path]
-lemma effaceable_of_degree_eq
+private lemma main
   {C : Type u}
   [Category.{v} C]
   [Abelian C]
@@ -39,3 +40,4 @@ end RightDerivedDelta
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

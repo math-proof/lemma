@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.NumberField.PartialDedekindZeta
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.NumberField.PartialDedekindZeta
 open NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace NumberField
 
 /--
 [partialDedekindZeta_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/PartialDedekindZeta.lean)
 -/
 @[path]
-lemma partialDedekindZeta_empty
+private lemma main
   [Field K] [NumberField K]
   {s : ℂ} :
 -- imply
@@ -18,15 +19,19 @@ lemma partialDedekindZeta_empty
 -- proof
   simp [partialDedekindZeta]
 
-end NumberField
 
-namespace NumberField
+/--
+[partialDedekindZeta_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/PartialDedekindZeta.lean)
+-/
+public abbrev NumberField.partialDedekindZeta_empty := @_root_.main
+
+
 
 /--
 [partialDedekindZeta_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/PartialDedekindZeta.lean)
 -/
 @[path]
-lemma partialDedekindZeta_singleton
+private lemma partialDedekindZeta_singleton_path
   [Field K] [NumberField K]
   {𝔭 : IsDedekindDomain.HeightOneSpectrum (RingOfIntegers K)}
   {s : ℂ} :
@@ -36,8 +41,6 @@ lemma partialDedekindZeta_singleton
 -- proof
   simp [partialDedekindZeta]
 
-end NumberField
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.Partition.PartitionPolynomial
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.Partition.PartitionPolynomial
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [coeff_partitionPolynomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/PartitionPolynomial.lean)
 -/
 @[path]
-lemma coeff_partitionPolynomial
+private lemma main
   {n : ℕ}
   {lam : Nat.Partition n}
   {j : ℕ} :
@@ -28,15 +29,18 @@ lemma coeff_partitionPolynomial
         Polynomial.coeff_X_pow, Multiset.count_cons, ih, add_comm]
   simpa [partitionPolynomial] using key lam.parts
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[coeff_partitionPolynomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/PartitionPolynomial.lean)
+-/
+public abbrev MetaMathlibExt.coeff_partitionPolynomial := @_root_.main
+
 
 /--
 [eval_partitionPolynomial_at_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/PartitionPolynomial.lean)
 -/
 @[path]
-lemma eval_partitionPolynomial_at_one
+private lemma eval_partitionPolynomial_at_one_path
   {n : ℕ}
   {lam : Nat.Partition n} :
 -- imply
@@ -53,8 +57,6 @@ lemma eval_partitionPolynomial_at_one
         Polynomial.eval_pow, Polynomial.eval_X, Multiset.card_cons, ih, add_comm]
   simpa [partitionPolynomial] using key lam.parts
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

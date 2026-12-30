@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.NoetherianTopological
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.NoetherianTopological
 open TopologicalSpace Set NoetherianTopological
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace NoetherianTopological
 
 /--
 [primeSpectrum_noetherianSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherianTopological.lean)
 -/
 @[path]
-lemma primeSpectrum_noetherianSpace
+private lemma main
   {R : Type u}
   [CommSemiring R]
   [IsNoetherianRing R] :
@@ -19,15 +20,19 @@ lemma primeSpectrum_noetherianSpace
 -- proof
   inferInstance
 
-end NoetherianTopological
 
-namespace NoetherianTopological
+/--
+[primeSpectrum_noetherianSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherianTopological.lean)
+-/
+public abbrev NoetherianTopological.primeSpectrum_noetherianSpace := @_root_.main
+
+
 
 /--
 [noetherian_finite_minimalPrimes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherianTopological.lean)
 -/
 @[path]
-lemma noetherian_finite_minimalPrimes
+private lemma noetherian_finite_minimalPrimes_path
   {R : Type u}
   [CommSemiring R]
   [IsNoetherianRing R] :
@@ -36,15 +41,19 @@ lemma noetherian_finite_minimalPrimes
 -- proof
   minimalPrimes.finite_of_isNoetherianRing R
 
-end NoetherianTopological
 
-namespace NoetherianTopological
+/--
+[noetherian_finite_minimalPrimes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherianTopological.lean)
+-/
+public abbrev NoetherianTopological.noetherian_finite_minimalPrimes := @_root_.noetherian_finite_minimalPrimes_path
+
+
 
 /--
 [sInf_minimalPrimes_eq_nilradical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherianTopological.lean)
 -/
 @[path]
-lemma sInf_minimalPrimes_eq_nilradical
+private lemma sInf_minimalPrimes_eq_nilradical_path
   {R : Type*}
   [CommSemiring R] :
 -- imply
@@ -54,25 +63,28 @@ lemma sInf_minimalPrimes_eq_nilradical
   rw [Ideal.sInf_minimalPrimes]
   rfl
 
-end NoetherianTopological
 
-namespace NoetherianTopological
+/--
+[sInf_minimalPrimes_eq_nilradical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherianTopological.lean)
+-/
+public abbrev NoetherianTopological.sInf_minimalPrimes_eq_nilradical := @_root_.sInf_minimalPrimes_eq_nilradical_path
+
+
 
 /--
 [reduced_sInf_minimalPrimes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherianTopological.lean)
 -/
 @[path]
-lemma reduced_sInf_minimalPrimes
+private lemma reduced_sInf_minimalPrimes_path
   {R : Type*}
   [CommSemiring R]
   [IsReduced R] :
 -- imply
   sInf (minimalPrimes R) = (⊥ : Ideal R) := by
 -- proof
-  rw [sInf_minimalPrimes_eq_nilradical]
+  rw [sInf_minimalPrimes_eq_nilradical_path]
   exact nilradical_eq_zero R
-
-end NoetherianTopological
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

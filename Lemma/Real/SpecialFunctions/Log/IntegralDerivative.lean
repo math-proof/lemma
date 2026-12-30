@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.SpecialFunctions.Log.IntegralDerivative
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.SpecialFunctions.Log.IntegralDerivative
 open scoped Topology
 open Real
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Real
 
 /--
 [logarithmicIntegralReal_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
 -/
 @[path]
-lemma logarithmicIntegralReal_zero
+private lemma main
   :
 -- imply
   logarithmicIntegralReal 0 = 0 := by
@@ -19,15 +20,18 @@ lemma logarithmicIntegralReal_zero
   have h : (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≠ 1 := ⟨by norm_num, by norm_num⟩
   simp [Real.logarithmicIntegralReal, h, Real.logarithmicIntegral_zero]
 
-end Real
 
-namespace Real
+/--
+[logarithmicIntegralReal_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
+-/
+public abbrev Real.logarithmicIntegralReal_zero := @_root_.main
+
 
 /--
 [logarithmicIntegralReal_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
 -/
 @[path]
-lemma logarithmicIntegralReal_of_mem
+private lemma logarithmicIntegralReal_of_mem_path
   {x : ℝ}
 -- given
   (h : 0 ≤ x ∧ x ≠ 1) :
@@ -37,15 +41,18 @@ lemma logarithmicIntegralReal_of_mem
 -- proof
   simp [Real.logarithmicIntegralReal, h]
 
-end Real
 
-namespace Real
+/--
+[logarithmicIntegralReal_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
+-/
+public abbrev Real.logarithmicIntegralReal_of_mem := @_root_.logarithmicIntegralReal_of_mem_path
+
 
 /--
 [logarithmicIntegralReal_of_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
 -/
 @[path]
-lemma logarithmicIntegralReal_of_lt_one
+private lemma logarithmicIntegralReal_of_lt_one_path
   {x : ℝ}
 -- given
   (hx0 : 0 ≤ x)
@@ -61,15 +68,18 @@ lemma logarithmicIntegralReal_of_lt_one
     simp only [Real.logarithmicIntegralReal, dite_eq_left h]
   rw [h1, Real.logarithmicIntegral_of_lt_one hx1']
 
-end Real
 
-namespace Real
+/--
+[logarithmicIntegralReal_of_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
+-/
+public abbrev Real.logarithmicIntegralReal_of_lt_one := @_root_.logarithmicIntegralReal_of_lt_one_path
+
 
 /--
 [logarithmicIntegralReal_of_one_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
 -/
 @[path]
-lemma logarithmicIntegralReal_of_one_lt
+private lemma logarithmicIntegralReal_of_one_lt_path
   {x : ℝ}
 -- given
   (hx : 1 < x) :
@@ -86,15 +96,18 @@ lemma logarithmicIntegralReal_of_one_lt
     simp only [Real.logarithmicIntegralReal, dite_eq_left h]
   rw [h1, Real.logarithmicIntegral_of_one_lt hx']
 
-end Real
 
-namespace Real
+/--
+[logarithmicIntegralReal_of_one_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
+-/
+public abbrev Real.logarithmicIntegralReal_of_one_lt := @_root_.logarithmicIntegralReal_of_one_lt_path
+
 
 /--
 [hasDerivAt_logarithmicIntegralReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Log/IntegralDerivative.lean)
 -/
 @[path]
-lemma hasDerivAt_logarithmicIntegralReal
+private lemma hasDerivAt_logarithmicIntegralReal_path
   {x : ℝ}
 -- given
   (hx_pos : 0 < x)
@@ -186,7 +199,7 @@ lemma hasDerivAt_logarithmicIntegralReal
       intro y hy
       have hym : 0 < y ∧ y < 1 := Set.mem_Ioo.mp hy
       have hy0 : 0 ≤ y := le_of_lt hym.1
-      exact Real.logarithmicIntegralReal_of_lt_one hy0 hym.2
+      exact logarithmicIntegralReal_of_lt_one_path hy0 hym.2
     have hD := hFTC.congr_of_eventuallyEq heq
     simpa [one_div] using hD
   · have hcont_uIcc : ContinuousOn (fun t : ℝ => (Real.log t)⁻¹)
@@ -251,12 +264,10 @@ lemma hasDerivAt_logarithmicIntegralReal
       apply Filter.eventuallyEq_of_mem hmem
       intro y hy
       have hy_gt : 1 < y := Set.mem_Ioi.mp hy
-      exact Real.logarithmicIntegralReal_of_one_lt hy_gt
+      exact logarithmicIntegralReal_of_one_lt_path hy_gt
     have hD := hC.congr_of_eventuallyEq heq
     simpa [one_div] using hD
 
-end Real
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

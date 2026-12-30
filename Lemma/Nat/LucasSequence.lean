@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.LucasSequence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.LucasSequence
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [lucasU_fibonacciLucasParams](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasSequence.lean)
 -/
 @[path]
-lemma lucasU_fibonacciLucasParams
+private lemma main
   {n : ℕ} :
 -- imply
   lucasU fibonacciLucasParams n = (Nat.fib n : ℤ) := by
@@ -26,15 +27,19 @@ lemma lucasU_fibonacciLucasParams
       _ = (Nat.fib (n + 1) : ℤ) + (Nat.fib n : ℤ) := by rw [ih1, ih2]
       _ = (Nat.fib (n + 2) : ℤ) := by rw [Nat.fib_add_two, Nat.cast_add, add_comm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lucasU_fibonacciLucasParams](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasSequence.lean)
+-/
+public abbrev MetaMathlibExt.lucasU_fibonacciLucasParams := @_root_.main
+
+
 
 /--
 [lucasV_fibonacciLucasParams](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasSequence.lean)
 -/
 @[path]
-lemma lucasV_fibonacciLucasParams
+private lemma lucasV_fibonacciLucasParams_path
   {n : ℕ} :
 -- imply
   lucasV fibonacciLucasParams n = (lucasNumber n : ℤ) := by
@@ -50,8 +55,6 @@ lemma lucasV_fibonacciLucasParams
       _ = (lucasNumber (n + 1) : ℤ) + (lucasNumber n : ℤ) := by rw [ih1, ih2]
       _ = (lucasNumber (n + 2) : ℤ) := by simp [lucasNumber]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

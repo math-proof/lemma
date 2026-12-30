@@ -1,19 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.CoxeterGroup.ParitySign
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.ParitySign
 open CoxeterSystem
 open List
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace CoxeterSystem
 
 /--
 [paritySign_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParitySign.lean)
 -/
 @[path]
-private lemma paritySign_eq
+private lemma main
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -23,13 +22,18 @@ private lemma paritySign_eq
 -- proof
   rfl
 
-end CoxeterSystem
+
+/--
+[paritySign_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParitySign.lean)
+-/
+public abbrev CoxeterSystem.paritySign_eq := @_root_.main
+
 
 /--
 [neg_one_units_pow_eq_of_mod_two_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParitySign.lean)
 -/
 @[path]
-private lemma neg_one_units_pow_eq_of_mod_two_eq_eq
+private lemma neg_one_units_pow_eq_of_mod_two_eq_eq_path
   {a b : ℕ}
 -- given
   (h : a % 2 = b % 2) :
@@ -40,3 +44,4 @@ private lemma neg_one_units_pow_eq_of_mod_two_eq_eq
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

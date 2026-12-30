@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Filter Real Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Sequences
 
 /--
 [special_sequences](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/SpecialSequences.lean)
 -/
 @[path]
-lemma special_sequences :
+private lemma main :
 -- imply
   (∀ p : ℝ, 0 < p → Filter.Tendsto (fun n : ℕ => (n : ℝ) ^ (-p)) Filter.atTop (nhds 0)) ∧ (∀ p : ℝ, 0 < p → Filter.Tendsto (fun n : ℕ => p ^ ((1 : ℝ) / n)) Filter.atTop (nhds 1)) ∧ Filter.Tendsto (fun n : ℕ => (n : ℝ) ^ ((1 : ℝ) / n)) Filter.atTop (nhds 1) := by
 -- proof
@@ -30,7 +31,6 @@ lemma special_sequences :
   ·
     exact tendsto_rpow_div.comp tendsto_natCast_atTop_atTop
 
-end Sequences
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

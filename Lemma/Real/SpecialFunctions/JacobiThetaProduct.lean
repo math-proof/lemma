@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.SpecialFunctions.JacobiThetaProduct
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.SpecialFunctions.JacobiThetaProduct
 open MetaMathlibExt.QPochhammer
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt.QPochhammer
 
 /--
 [jacobiThetaProduct_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/JacobiThetaProduct.lean)
 -/
 @[path]
-lemma jacobiThetaProduct_symm
+private lemma main
   {x q : ℂ}
 -- given
   (hq : ‖q‖ < 1)
@@ -21,15 +22,18 @@ lemma jacobiThetaProduct_symm
   unfold jacobiThetaProduct
   rw [div_div_cancel₀ h0, mul_comm (qPochhammerInf (q / x) q hq) (qPochhammerInf x q hq)]
 
-end MetaMathlibExt.QPochhammer
 
-namespace MetaMathlibExt.QPochhammer
+/--
+[jacobiThetaProduct_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/JacobiThetaProduct.lean)
+-/
+public abbrev MetaMathlibExt.QPochhammer.jacobiThetaProduct_symm := @_root_.main
+
 
 /--
 [jacobiThetaProduct_zero_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/JacobiThetaProduct.lean)
 -/
 @[path]
-lemma jacobiThetaProduct_zero_left
+private lemma jacobiThetaProduct_zero_left_path
   {q : ℂ}
 -- given
   (hq : ‖q‖ < 1) :
@@ -38,23 +42,24 @@ lemma jacobiThetaProduct_zero_left
 -- proof
   simp [jacobiThetaProduct]
 
-end MetaMathlibExt.QPochhammer
 
-namespace MetaMathlibExt.QPochhammer
+/--
+[jacobiThetaProduct_zero_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/JacobiThetaProduct.lean)
+-/
+public abbrev MetaMathlibExt.QPochhammer.jacobiThetaProduct_zero_left := @_root_.jacobiThetaProduct_zero_left_path
+
 
 /--
 [jacobiThetaProduct_zero_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/JacobiThetaProduct.lean)
 -/
 @[path]
-lemma jacobiThetaProduct_zero_right
+private lemma jacobiThetaProduct_zero_right_path
   {x : ℂ} :
 -- imply
   jacobiThetaProduct x 0 (by simp) = qPochhammerInf x 0 (by simp) := by
 -- proof
   simp [jacobiThetaProduct]
 
-end MetaMathlibExt.QPochhammer
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,27 +1,32 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [lagrangeQuad_completedSquare](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-private lemma lagrangeQuad_completedSquare
+private lemma main
   (P Q R u y : ℤ) (hsol : P * u ^ 2 + Q * u * y + R * y ^ 2 = 1) :
   (2 * P * u + Q * y) ^ 2 + (4 * P * R - Q ^ 2) * y ^ 2 = 4 * P := by
   linear_combination 4 * P * hsol
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lagrangeQuad_completedSquare](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
+-/
+public abbrev MetaMathlibExt.lagrangeQuad_completedSquare := @_root_.main
+
+
 
 /--
 [lagrangeQuad_isCoprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-private lemma lagrangeQuad_isCoprime
+private lemma lagrangeQuad_isCoprime_path
   (P Q R u y : ℤ) (hsol : P * u ^ 2 + Q * u * y + R * y ^ 2 = 1) :
   IsCoprime u y := by
   refine ⟨P * u + Q * y, R * y, ?_⟩
@@ -30,15 +35,19 @@ private lemma lagrangeQuad_isCoprime
       ring
     _ = 1 := hsol
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lagrangeQuad_isCoprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
+-/
+public abbrev MetaMathlibExt.lagrangeQuad_isCoprime := @_root_.lagrangeQuad_isCoprime_path
+
+
 
 /--
 [lagrangeQuad_discriminantGap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-private lemma lagrangeQuad_discriminantGap
+private lemma lagrangeQuad_discriminantGap_path
   (P Q R : ℤ) (hD : Q ^ 2 - 4 * P * R < 0)
   (hD3 : Q ^ 2 - 4 * P * R ≠ -3) :
   4 ≤ 4 * P * R - Q ^ 2 := by
@@ -58,15 +67,19 @@ private lemma lagrangeQuad_discriminantGap
   have hne3 : 4 * P * R - Q ^ 2 ≠ 3 := by omega
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lagrangeQuad_discriminantGap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
+-/
+public abbrev MetaMathlibExt.lagrangeQuad_discriminantGap := @_root_.lagrangeQuad_discriminantGap_path
+
+
 
 /--
 [lagrangeQuad_absLinearTerm_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-private lemma lagrangeQuad_absLinearTerm_mul_le
+private lemma lagrangeQuad_absLinearTerm_mul_le_path
   (p δ A z : ℝ) (hp : 0 < p) (hz : 0 < z) (hδ : 4 ≤ δ)
   (hcompleted : A ^ 2 + δ * z ^ 2 = 4 * p) :
   |A| * z ≤ p := by
@@ -80,15 +93,19 @@ private lemma lagrangeQuad_absLinearTerm_mul_le
     simpa [mul_pow, sq_abs] using hsquares
   exact (sq_le_sq₀ (mul_nonneg (abs_nonneg A) hz.le) hp.le).mp habs
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lagrangeQuad_absLinearTerm_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
+-/
+public abbrev MetaMathlibExt.lagrangeQuad_absLinearTerm_mul_le := @_root_.lagrangeQuad_absLinearTerm_mul_le_path
+
+
 
 /--
 [lagrangeQuad_error_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-private lemma lagrangeQuad_error_le
+private lemma lagrangeQuad_error_le_path
   (P Q R u y : ℤ) (hP : 0 < P) (hy : 0 < y)
   (hD : Q ^ 2 - 4 * P * R < 0)
   (hD3 : Q ^ 2 - 4 * P * R ≠ -3)
@@ -98,12 +115,12 @@ private lemma lagrangeQuad_error_le
   have hpReal : 0 < (P : ℝ) := by exact_mod_cast hP
   have hyReal : 0 < (y : ℝ) := by exact_mod_cast hy
   have hgapReal : (4 : ℝ) ≤ ((4 * P * R - Q ^ 2 : ℤ) : ℝ) := by
-    exact_mod_cast lagrangeQuad_discriminantGap P Q R hD hD3
+    exact_mod_cast lagrangeQuad_discriminantGap_path P Q R hD hD3
   have hcompletedReal :
       (2 * (P : ℝ) * (u : ℝ) + (Q : ℝ) * (y : ℝ)) ^ 2 +
           ((4 * P * R - Q ^ 2 : ℤ) : ℝ) * (y : ℝ) ^ 2 = 4 * (P : ℝ) := by
-    exact_mod_cast lagrangeQuad_completedSquare P Q R u y hsol
-  have hlinear := lagrangeQuad_absLinearTerm_mul_le
+    exact_mod_cast main P Q R u y hsol
+  have hlinear := lagrangeQuad_absLinearTerm_mul_le_path
     (P : ℝ) ((4 * P * R - Q ^ 2 : ℤ) : ℝ)
     (2 * (P : ℝ) * (u : ℝ) + (Q : ℝ) * (y : ℝ)) (y : ℝ)
     hpReal hyReal hgapReal hcompletedReal
@@ -121,15 +138,19 @@ private lemma lagrangeQuad_error_le
     _ = 1 / (2 * (y : ℝ) ^ 2) * (2 * (P : ℝ) * (y : ℝ)) := by
       field_simp [hyReal.ne']
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lagrangeQuad_error_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
+-/
+public abbrev MetaMathlibExt.lagrangeQuad_error_le := @_root_.lagrangeQuad_error_le_path
+
+
 
 /--
 [lagrangeQuad_oneDenominator_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-private lemma lagrangeQuad_oneDenominator_lower
+private lemma lagrangeQuad_oneDenominator_lower_path
   (P Q R u y : ℤ) (hP : 0 < P) (hy : 0 < y)
   (hD : Q ^ 2 - 4 * P * R < 0)
   (hD3 : Q ^ 2 - 4 * P * R ≠ -3)
@@ -137,7 +158,7 @@ private lemma lagrangeQuad_oneDenominator_lower
   (hsol : P * u ^ 2 + Q * u * y + R * y ^ 2 = 1) (hyOne : y = 1) :
   (-(1 / 2) : ℝ) < -(Q : ℝ) / (2 * (P : ℝ)) - (u : ℝ) := by
   subst y
-  have hbound := lagrangeQuad_error_le P Q R u 1 hP (by omega) hD hD3 hsol
+  have hbound := lagrangeQuad_error_le_path P Q R u 1 hP (by omega) hD hD3 hsol
   norm_num at hbound
   have hlower := (abs_le.mp hbound).1
   by_contra hnot
@@ -148,31 +169,35 @@ private lemma lagrangeQuad_oneDenominator_lower
     field_simp [hpReal.ne'] at heq
     linarith
   have hlinear : 2 * P * u + Q = P := by exact_mod_cast hlinearReal
-  have hcompleted := lagrangeQuad_completedSquare P Q R u 1 hsol
+  have hcompleted := main P Q R u 1 hsol
   norm_num at hcompleted
   rw [hlinear] at hcompleted
-  have hgap := lagrangeQuad_discriminantGap P Q R hD hD3
+  have hgap := lagrangeQuad_discriminantGap_path P Q R hD hD3
   have hPtwo : P = 2 := by nlinarith [sq_nonneg (P - 2)]
   exact (hD4 (by nlinarith [hcompleted])) hPtwo
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lagrangeQuad_oneDenominator_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
+-/
+public abbrev MetaMathlibExt.lagrangeQuad_oneDenominator_lower := @_root_.lagrangeQuad_oneDenominator_lower_path
+
+
 
 /--
 [lagrangeQuad_legendreAss](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-private lemma lagrangeQuad_legendreAss
+private lemma lagrangeQuad_legendreAss_path
   (P Q R u y : ℤ) (hP : 0 < P) (hy : 0 < y)
   (hD : Q ^ 2 - 4 * P * R < 0)
   (hD3 : Q ^ 2 - 4 * P * R ≠ -3)
   (hD4 : Q ^ 2 - 4 * P * R = -4 → P ≠ 2)
   (hsol : P * u ^ 2 + Q * u * y + R * y ^ 2 = 1) :
   Real.ContfracLegendre.Ass (-(Q : ℝ) / (2 * (P : ℝ))) u y := by
-  refine ⟨lagrangeQuad_isCoprime P Q R u y hsol, ?_, ?_⟩
-  · exact lagrangeQuad_oneDenominator_lower P Q R u y hP hy hD hD3 hD4 hsol
-  · have hbound := lagrangeQuad_error_le P Q R u y hP hy hD hD3 hsol
+  refine ⟨lagrangeQuad_isCoprime_path P Q R u y hsol, ?_, ?_⟩
+  · exact lagrangeQuad_oneDenominator_lower_path P Q R u y hP hy hD hD3 hD4 hsol
+  · have hbound := lagrangeQuad_error_le_path P Q R u y hP hy hD hD3 hsol
     have hyReal : 0 < (y : ℝ) := by exact_mod_cast hy
     have hsmallDen : 0 < (y : ℝ) * (2 * (y : ℝ) - 1) := by
       have : 0 < 2 * (y : ℝ) - 1 := by exact_mod_cast (show 0 < 2 * y - 1 by omega)
@@ -182,15 +207,19 @@ private lemma lagrangeQuad_legendreAss
     exact hbound.trans_lt <| by
       simpa [one_div] using one_div_lt_one_div_of_lt hsmallDen hdenLt
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lagrangeQuad_legendreAss](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
+-/
+public abbrev MetaMathlibExt.lagrangeQuad_legendreAss := @_root_.lagrangeQuad_legendreAss_path
+
+
 
 /--
 [lagrangeQuad_exists_convergent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-private lemma lagrangeQuad_exists_convergent
+private lemma lagrangeQuad_exists_convergent_path
   (P Q R u y : ℤ) (hP : 0 < P) (hy : 0 < y)
   (hD : Q ^ 2 - 4 * P * R < 0)
   (hD3 : Q ^ 2 - 4 * P * R ≠ -3)
@@ -203,21 +232,25 @@ private lemma lagrangeQuad_exists_convergent
   have hAss : Real.ContfracLegendre.Ass
       (-(Q : ℝ) / (2 * (P : ℝ))) u (y.toNat : ℤ) := by
     rw [hyNatCast]
-    exact lagrangeQuad_legendreAss P Q R u y hP hy hD hD3 hD4 hsol
+    exact lagrangeQuad_legendreAss_path P Q R u y hP hy hD hD3 hD4 hsol
   obtain ⟨n, hn⟩ := Real.exists_rat_eq_convergent' hAss
   refine ⟨n, ?_⟩
   have hyNatCastReal : (y.toNat : ℝ) = (y : ℝ) := by exact_mod_cast hyNatCast
   rw [← hn, Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast, hyNatCastReal]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lagrangeQuad_exists_convergent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
+-/
+public abbrev MetaMathlibExt.lagrangeQuad_exists_convergent := @_root_.lagrangeQuad_exists_convergent_path
+
+
 
 /--
 [lagrange_quadratic_convergent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LagrangeQuadraticConvergent.lean)
 -/
 @[path]
-lemma lagrange_quadratic_convergent
+private lemma lagrange_quadratic_convergent_path
   (P Q R u y : ℤ)
 -- given
   (hP : 0 < P)
@@ -237,7 +270,7 @@ lemma lagrange_quadratic_convergent
       ((ω.convergent n : ℚ) : ℝ) = (u : ℝ) / (y : ℝ)
   have hexists : ∃ n : ℕ,
       ((ω.convergent n : ℚ) : ℝ) = (u : ℝ) / (y : ℝ) := by
-    simpa [ω] using lagrangeQuad_exists_convergent P Q R u y hP hy hD hD3 hD4 hsol
+    simpa [ω] using lagrangeQuad_exists_convergent_path P Q R u y hP hy hD hD3 hD4 hsol
   let n := Nat.find hexists
   have hnSpec : ((ω.convergent n : ℚ) : ℝ) = (u : ℝ) / (y : ℝ) := by
     simpa [n] using Nat.find_spec hexists
@@ -260,8 +293,6 @@ lemma lagrange_quadratic_convergent
     have hlt : n - 1 < n := Nat.sub_lt (Nat.pos_of_ne_zero hnZero) Nat.one_pos
     exact (Nat.find_min hexists (by simpa [n] using hlt)) hprevious
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

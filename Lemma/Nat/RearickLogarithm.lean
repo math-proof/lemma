@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.RearickLogarithm
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.RearickLogarithm
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [rearickLog_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-lemma rearickLog_zero
+private lemma main
   {f : ArithmeticFunction ℝ}
 -- given
   (hf : 0 < f 1) :
@@ -19,15 +20,18 @@ lemma rearickLog_zero
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rearickLog_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.rearickLog_zero := @_root_.main
+
 
 /--
 [rearickLog_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-lemma rearickLog_one
+private lemma rearickLog_one_path
   {f : ArithmeticFunction ℝ}
 -- given
   (hf : 0 < f 1) :
@@ -36,15 +40,18 @@ lemma rearickLog_one
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rearickLog_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.rearickLog_one := @_root_.rearickLog_one_path
+
 
 /--
 [rearickLog_apply_of_one_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-lemma rearickLog_apply_of_one_lt
+private lemma rearickLog_apply_of_one_lt_path
   {f : ArithmeticFunction ℝ}
   {n : ℕ}
 -- given
@@ -61,15 +68,18 @@ lemma rearickLog_apply_of_one_lt
   change (if n = 0 then (0 : ℝ) else if n = 1 then _ else _) = _
   simp only [show n ≠ 0 by omega, show n ≠ 1 by omega, ↓reduceIte]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rearickLog_apply_of_one_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.rearickLog_apply_of_one_lt := @_root_.rearickLog_apply_of_one_lt_path
+
 
 /--
 [pp_dvd_or](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma pp_dvd_or (d a b : ℕ) (hdiv : d ∣ a * b) (hpp : IsPrimePow d)
+private lemma pp_dvd_or_path (d a b : ℕ) (hdiv : d ∣ a * b) (hpp : IsPrimePow d)
   (hcop : Nat.Coprime a b) : d ∣ a ∨ d ∣ b := by
   obtain ⟨p, k, hp, hk, heq⟩ := (isPrimePow_nat_iff d).mp hpp
   rcases eq_or_ne k 0 with rfl | hk0
@@ -89,15 +99,18 @@ private lemma pp_dvd_or (d a b : ℕ) (hdiv : d ∣ a * b) (hpp : IsPrimePow d)
       have hdcop : Nat.Coprime d a := heq ▸ hpcop.pow_left k
       exact Or.inr (Nat.Coprime.dvd_of_dvd_mul_left hdcop hdiv)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pp_dvd_or](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.pp_dvd_or := @_root_.pp_dvd_or_path
+
 
 /--
 [pp_divisors_union](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma pp_divisors_union (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0)
+private lemma pp_divisors_union_path (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0)
   (hcop : Nat.Coprime a b) :
   (a * b).divisors.filter IsPrimePow =
     (a.divisors.filter IsPrimePow) ∪ (b.divisors.filter IsPrimePow) := by
@@ -106,22 +119,25 @@ private lemma pp_divisors_union (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0)
   simp only [Finset.mem_filter, Nat.mem_divisors, Finset.mem_union]
   constructor
   · rintro ⟨⟨hdiv, -⟩, hpp⟩
-    rcases pp_dvd_or d a b hdiv hpp hcop with hda | hdb
+    rcases pp_dvd_or_path d a b hdiv hpp hcop with hda | hdb
     · exact Or.inl ⟨⟨hda, ha⟩, hpp⟩
     · exact Or.inr ⟨⟨hdb, hb⟩, hpp⟩
   · rintro (⟨⟨hda, -⟩, hpp⟩ | ⟨⟨hdb, -⟩, hpp⟩)
     · exact ⟨⟨dvd_trans hda (dvd_mul_right a b), hN⟩, hpp⟩
     · exact ⟨⟨dvd_trans hdb (dvd_mul_left b a), hN⟩, hpp⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pp_divisors_union](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.pp_divisors_union := @_root_.pp_divisors_union_path
+
 
 /--
 [not_pp_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma not_pp_mul (a b : ℕ) (ha : 1 < a) (hb : 1 < b)
+private lemma not_pp_mul_path (a b : ℕ) (ha : 1 < a) (hb : 1 < b)
   (hcop : Nat.Coprime a b) : ¬ IsPrimePow (a * b) := by
   rintro hpp
   obtain ⟨p, k, hp, hk, heq⟩ := (isPrimePow_nat_iff (a * b)).mp hpp
@@ -146,15 +162,18 @@ private lemma not_pp_mul (a b : ℕ) (ha : 1 < a) (hb : 1 < b)
   rw [hcop.gcd_eq_one] at hpgcd
   exact hp.ne_one (Nat.dvd_one.mp hpgcd)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[not_pp_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.not_pp_mul := @_root_.not_pp_mul_path
+
 
 /--
 [exists_coprime_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma exists_coprime_mul (N : ℕ) (hN1 : 1 < N) (hpp : ¬ IsPrimePow N) :
+private lemma exists_coprime_mul_path (N : ℕ) (hN1 : 1 < N) (hpp : ¬ IsPrimePow N) :
   ∃ a b : ℕ, 1 < a ∧ 1 < b ∧ Nat.Coprime a b ∧ a * b = N := by
   have hNe1 : N ≠ 1 := ne_of_gt hN1
   have hN0 : N ≠ 0 := ne_of_gt (lt_trans Nat.zero_lt_one hN1)
@@ -182,15 +201,18 @@ private lemma exists_coprime_mul (N : ℕ) (hN1 : 1 < N) (hpp : ¬ IsPrimePow N)
       exact hpp ((isPrimePow_nat_iff N).mpr ⟨p, k, hp, hkpos, heq⟩)
   exact ⟨a, b, ha1, hb1, hcop, hab⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[exists_coprime_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.exists_coprime_mul := @_root_.exists_coprime_mul_path
+
 
 /--
 [rearickLog_eq_pmul_log_mul_dirichletInverse](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-lemma rearickLog_eq_pmul_log_mul_dirichletInverse
+private lemma rearickLog_eq_pmul_log_mul_dirichletInverse_path
   (f : ArithmeticFunction ℝ)
 -- given
   (hf : 0 < f 1)
@@ -244,33 +266,39 @@ lemma rearickLog_eq_pmul_log_mul_dirichletInverse
     simp only [ArithmeticFunction.pmul_apply, ArithmeticFunction.log_apply]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rearickLog_eq_pmul_log_mul_dirichletInverse](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.rearickLog_eq_pmul_log_mul_dirichletInverse := @_root_.rearickLog_eq_pmul_log_mul_dirichletInverse_path
+
 
 /--
 [rearickLog_conv_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma rearickLog_conv_mul (f : ArithmeticFunction ℝ) (hf : 0 < f 1) (h1 : f 1 = 1) :
+private lemma rearickLog_conv_mul_path (f : ArithmeticFunction ℝ) (hf : 0 < f 1) (h1 : f 1 = 1) :
   rearickLog f hf * f = f.pmul ArithmeticFunction.log := by
-  rw [rearickLog_eq_pmul_log_mul_dirichletInverse f hf h1, mul_assoc,
+  rw [rearickLog_eq_pmul_log_mul_dirichletInverse_path f hf h1, mul_assoc,
     ArithmeticFunction.dirichletInverse_mul_self f
       (invertibleOfNonzero (ne_of_gt hf)), mul_one]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rearickLog_conv_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.rearickLog_conv_mul := @_root_.rearickLog_conv_mul_path
+
 
 /--
 [rearickLog_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma rearickLog_sum_eq (f : ArithmeticFunction ℝ) (hf : 0 < f 1) (h1 : f 1 = 1) (n : ℕ) :
+private lemma rearickLog_sum_eq_path (f : ArithmeticFunction ℝ) (hf : 0 < f 1) (h1 : f 1 = 1) (n : ℕ) :
   f n * Real.log (n : ℝ) =
     ∑ d ∈ n.divisors, rearickLog f hf d * f (n / d) := by
   have h : (f.pmul ArithmeticFunction.log) n = (rearickLog f hf * f) n := by
-    rw [rearickLog_conv_mul f hf h1]
+    rw [rearickLog_conv_mul_path f hf h1]
   have hpmul : (f.pmul ArithmeticFunction.log) n = f n * Real.log (n : ℝ) := by
     simp [ArithmeticFunction.pmul_apply, ArithmeticFunction.log_apply]
   rw [hpmul] at h
@@ -278,15 +306,18 @@ private lemma rearickLog_sum_eq (f : ArithmeticFunction ℝ) (hf : 0 < f 1) (h1 
   rw [ArithmeticFunction.mul_apply]
   exact Nat.sum_divisorsAntidiagonal (fun x y => rearickLog f hf x * f y)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rearickLog_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.rearickLog_sum_eq := @_root_.rearickLog_sum_eq_path
+
 
 /--
 [f1_of_hL](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma f1_of_hL (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
+private lemma f1_of_hL_path (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
   (hL : ∀ m : ℕ, ¬ IsPrimePow m → rearickLog f hf m = 0) : f 1 = 1 := by
   have h1 : ¬ IsPrimePow (1 : ℕ) := not_isPrimePow_one
   have hL1 : rearickLog f hf 1 = 0 := hL 1 h1
@@ -295,65 +326,80 @@ private lemma f1_of_hL (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
   rw [hlog, Real.exp_zero] at hexp
   exact hexp.symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[f1_of_hL](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.f1_of_hL := @_root_.f1_of_hL_path
+
 
 /--
 [div_mul_right_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma div_mul_right_eq (a b d : ℕ) (hda : d ∣ a) :
+private lemma div_mul_right_eq_path (a b d : ℕ) (hda : d ∣ a) :
   (a * b) / d = (a / d) * b := by
   rw [mul_comm a b, Nat.mul_div_assoc b hda, mul_comm b (a / d)]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[div_mul_right_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.div_mul_right_eq := @_root_.div_mul_right_eq_path
+
 
 /--
 [div_mul_left_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma div_mul_left_eq (a b d : ℕ) (hdb : d ∣ b) :
+private lemma div_mul_left_eq_path (a b d : ℕ) (hdb : d ∣ b) :
   (a * b) / d = a * (b / d) :=
   Nat.mul_div_assoc a hdb
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[div_mul_left_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.div_mul_left_eq := @_root_.div_mul_left_eq_path
+
 
 /--
 [lt_of_mul_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma lt_of_mul_right (a b : ℕ) (haPos : 0 < a) (hb1 : 1 < b) (N : ℕ) (hab : a * b = N) :
+private lemma lt_of_mul_right_path (a b : ℕ) (haPos : 0 < a) (hb1 : 1 < b) (N : ℕ) (hab : a * b = N) :
   a < N := by
   rw [← hab]
   exact lt_mul_of_one_lt_right haPos hb1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lt_of_mul_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.lt_of_mul_right := @_root_.lt_of_mul_right_path
+
 
 /--
 [lt_of_mul_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma lt_of_mul_left (a b : ℕ) (hbPos : 0 < b) (ha1 : 1 < a) (N : ℕ) (hab : a * b = N) :
+private lemma lt_of_mul_left_path (a b : ℕ) (hbPos : 0 < b) (ha1 : 1 < a) (N : ℕ) (hab : a * b = N) :
   b < N := by
   rw [← hab, mul_comm a b]
   exact lt_mul_of_one_lt_right hbPos ha1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[lt_of_mul_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.lt_of_mul_left := @_root_.lt_of_mul_left_path
+
 
 /--
 [forward_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma forward_vanish (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
+private lemma forward_vanish_path (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
   (hmult : f.IsMultiplicative) (N : ℕ) (hN : ¬ IsPrimePow N) :
   rearickLog f hf N = 0 := by
   have h1 : f 1 = 1 := hmult.1
@@ -369,14 +415,14 @@ private lemma forward_vanish (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
       rw [hlog, h1, Real.log_one]
     · have hNpos : 0 < N := Nat.pos_of_ne_zero hN0
       have hN1lt : 1 < N := by omega
-      obtain ⟨a, b, ha1, hb1, hcop, hab⟩ := exists_coprime_mul N hN1lt hNpp
+      obtain ⟨a, b, ha1, hb1, hcop, hab⟩ := exists_coprime_mul_path N hN1lt hNpp
       have haPos : 0 < a := lt_trans Nat.zero_lt_one ha1
       have hbPos : 0 < b := lt_trans Nat.zero_lt_one hb1
       have ha0 : a ≠ 0 := ne_of_gt haPos
       have hb0 : b ≠ 0 := ne_of_gt hbPos
-      have haN : a < N := lt_of_mul_right a b haPos hb1 N hab
-      have hbN : b < N := lt_of_mul_left a b hbPos ha1 N hab
-      have hE := rearickLog_sum_eq f hf h1 N
+      have haN : a < N := lt_of_mul_right_path a b haPos hb1 N hab
+      have hbN : b < N := lt_of_mul_left_path a b hbPos ha1 N hab
+      have hE := rearickLog_sum_eq_path f hf h1 N
       have hNmem : N ∈ N.divisors := Nat.mem_divisors_self N hN0
       have hNN : N / N = 1 := Nat.div_self hNpos
       have hsplit : ∑ d ∈ N.divisors, rearickLog f hf d * f (N / d) =
@@ -413,12 +459,12 @@ private lemma forward_vanish (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
           Finset.sum_subset hsub1 hvan1
         have hunion : N.divisors.filter IsPrimePow =
             (a.divisors.filter IsPrimePow) ∪ (b.divisors.filter IsPrimePow) := by
-          have h := pp_divisors_union a b ha0 hb0 hcop
+          have h := pp_divisors_union_path a b ha0 hb0 hcop
           rw [hab] at h
           exact h
         have hdisj := Nat.disjoint_divisors_filter_isPrimePow hcop
-        have hEa := rearickLog_sum_eq f hf h1 a
-        have hEb := rearickLog_sum_eq f hf h1 b
+        have hEa := rearickLog_sum_eq_path f hf h1 a
+        have hEb := rearickLog_sum_eq_path f hf h1 b
         have hfab : f N = f a * f b := hab ▸ hmult.2 hcop
         have haNe : (a : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr ha0
         have hbNe : (b : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hb0
@@ -472,7 +518,7 @@ private lemma forward_vanish (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
             have hda : d ∣ a := (Nat.mem_divisors.mp hd_mem).1
             have hNd : N / d = (a / d) * b := by
               rw [← hab]
-              exact div_mul_right_eq a b d hda
+              exact div_mul_right_eq_path a b d hda
             have hdiv : (a / d) ∣ a := Nat.div_dvd_of_dvd hda
             have hcopd : Nat.Coprime (a / d) b :=
               Nat.Coprime.coprime_dvd_left hdiv hcop
@@ -489,7 +535,7 @@ private lemma forward_vanish (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
             have hdb : d ∣ b := (Nat.mem_divisors.mp hd_mem).1
             have hNd : N / d = a * (b / d) := by
               rw [← hab]
-              exact div_mul_left_eq a b d hdb
+              exact div_mul_left_eq_path a b d hdb
             have hdiv : (b / d) ∣ b := Nat.div_dvd_of_dvd hdb
             have hcopd : Nat.Coprime a (b / d) :=
               (Nat.Coprime.coprime_dvd_left hdiv hcop.symm).symm
@@ -505,15 +551,18 @@ private lemma forward_vanish (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
       rw [hS] at hE
       linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[forward_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.forward_vanish := @_root_.forward_vanish_path
+
 
 /--
 [reverse_mult_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-private lemma reverse_mult_aux (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
+private lemma reverse_mult_aux_path (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
   (hL : ∀ m, ¬ IsPrimePow m → rearickLog f hf m = 0)
   (h1 : f 1 = 1) (N : ℕ) :
   ∀ a b, a * b = N → Nat.Coprime a b → f N = f a * f b := by
@@ -548,10 +597,10 @@ private lemma reverse_mult_aux (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
           have hb1 : 1 < b := by omega
           have hNpos : 0 < N := Nat.pos_of_ne_zero hN0
           have hN1lt : 1 < N := hab ▸ one_lt_mul (le_of_lt ha1) hb1
-          have hNpp : ¬ IsPrimePow N := hab ▸ not_pp_mul a b ha1 hb1 hcop
-          have hE := rearickLog_sum_eq f hf h1 N
-          have hEa := rearickLog_sum_eq f hf h1 a
-          have hEb := rearickLog_sum_eq f hf h1 b
+          have hNpp : ¬ IsPrimePow N := hab ▸ not_pp_mul_path a b ha1 hb1 hcop
+          have hE := rearickLog_sum_eq_path f hf h1 N
+          have hEa := rearickLog_sum_eq_path f hf h1 a
+          have hEb := rearickLog_sum_eq_path f hf h1 b
           have haNe : (a : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr ha0
           have hbNe : (b : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hb0
           have hNNe : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN0
@@ -574,7 +623,7 @@ private lemma reverse_mult_aux (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
               rw [hLx, zero_mul])
           have hunion : N.divisors.filter IsPrimePow =
               (a.divisors.filter IsPrimePow) ∪ (b.divisors.filter IsPrimePow) := by
-            have h := pp_divisors_union a b ha0 hb0 hcop
+            have h := pp_divisors_union_path a b ha0 hb0 hcop
             rw [hab] at h
             exact h
           have hdisj := Nat.disjoint_divisors_filter_isPrimePow hcop
@@ -627,7 +676,7 @@ private lemma reverse_mult_aux (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
               have hd1 : 1 < d := by omega
               have hNd : N / d = (a / d) * b := by
                 rw [← hab]
-                exact div_mul_right_eq a b d hda
+                exact div_mul_right_eq_path a b d hda
               have hdiv : (a / d) ∣ a := Nat.div_dvd_of_dvd hda
               have hcopd : Nat.Coprime (a / d) b :=
                 Nat.Coprime.coprime_dvd_left hdiv hcop
@@ -656,7 +705,7 @@ private lemma reverse_mult_aux (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
               have hd1 : 1 < d := by omega
               have hNd : N / d = a * (b / d) := by
                 rw [← hab]
-                exact div_mul_left_eq a b d hdb
+                exact div_mul_left_eq_path a b d hdb
               have hdiv : (b / d) ∣ b := Nat.div_dvd_of_dvd hdb
               have hcopd : Nat.Coprime a (b / d) :=
                 (Nat.Coprime.coprime_dvd_left hdiv hcop.symm).symm
@@ -677,15 +726,18 @@ private lemma reverse_mult_aux (f : ArithmeticFunction ℝ) (hf : 0 < f 1)
           rw [← hAllFilter, hS] at hE
           exact mul_right_cancel₀ hlogNe hE
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[reverse_mult_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
+-/
+public abbrev MetaMathlibExt.reverse_mult_aux := @_root_.reverse_mult_aux_path
+
 
 /--
 [rearick_log_eq_zero_iff_isMultiplicative](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RearickLogarithm.lean)
 -/
 @[path]
-lemma rearick_log_eq_zero_iff_isMultiplicative
+private lemma rearick_log_eq_zero_iff_isMultiplicative_path
   {f : ArithmeticFunction ℝ}
 -- given
   (hf : 0 < f 1) :
@@ -694,15 +746,13 @@ lemma rearick_log_eq_zero_iff_isMultiplicative
 -- proof
   constructor
   · intro hmult m hm
-    exact forward_vanish f hf hmult m hm
+    exact forward_vanish_path f hf hmult m hm
   · intro hL
-    have h1 : f 1 = 1 := f1_of_hL f hf hL
+    have h1 : f 1 = 1 := f1_of_hL_path f hf hL
     refine ⟨h1, fun {m n} hcop => ?_⟩
-    have h := reverse_mult_aux f hf hL h1 (m * n) m n rfl hcop
+    have h := reverse_mult_aux_path f hf hL h1 (m * n) m n rfl hcop
     exact h
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

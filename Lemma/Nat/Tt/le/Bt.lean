@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.BNPair.Generalized.TypePreserving
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.BNPair.Generalized.TypePreserving
 open GeneralizedBNPair
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace GeneralizedBNPair
 
 /--
 [Tt_le_Bt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/TypePreserving.lean)
 -/
 @[path]
-private lemma Tt_le_Bt
+private lemma main
   [Fintype B_idx]
   [DecidableEq B_idx]
   [Group Gt]
@@ -24,15 +23,19 @@ private lemma Tt_le_Bt
   rw [gbp.Tt_eq]
   exact inf_le_left
 
-end GeneralizedBNPair
 
-namespace GeneralizedBNPair
+/--
+[Tt_le_Bt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/TypePreserving.lean)
+-/
+public abbrev GeneralizedBNPair.Tt_le_Bt := @_root_.main
+
+
 
 /--
 [Bt_decomp_from_Gt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/TypePreserving.lean)
 -/
 @[path]
-private lemma Bt_decomp_from_Gt
+private lemma Bt_decomp_from_Gt_path
   [Fintype B_idx]
   [DecidableEq B_idx]
   [Group Gt]
@@ -50,15 +53,19 @@ private lemma Bt_decomp_from_Gt
   rw [hg_eq]
   exact gbp.Bt.mul_mem (gbp.Bt.inv_mem (gbp.Tt_le_Bt ht)) hx
 
-end GeneralizedBNPair
 
-namespace GeneralizedBNPair
+/--
+[Bt_decomp_from_Gt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/TypePreserving.lean)
+-/
+public abbrev GeneralizedBNPair.Bt_decomp_from_Gt := @_root_.Bt_decomp_from_Gt_path
+
+
 
 /--
 [TypePreservingImpliesGlobal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/TypePreserving.lean)
 -/
 @[path]
-private lemma TypePreservingImpliesGlobal
+private lemma TypePreservingImpliesGlobal_path
   [Fintype B_idx]
   [DecidableEq B_idx]
   [Group Gt]
@@ -90,15 +97,19 @@ private lemma TypePreservingImpliesGlobal
   rw [hg_eq]
   exact gbp.G_normal.conj_mem _ hconj_in_G h
 
-end GeneralizedBNPair
 
-namespace GeneralizedBNPair
+/--
+[TypePreservingImpliesGlobal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/TypePreserving.lean)
+-/
+public abbrev GeneralizedBNPair.TypePreservingImpliesGlobal := @_root_.TypePreservingImpliesGlobal_path
+
+
 
 /--
 [LocalTypePreservingImpliesGlobal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/TypePreserving.lean)
 -/
 @[path]
-private lemma LocalTypePreservingImpliesGlobal
+private lemma LocalTypePreservingImpliesGlobal_path
   [Fintype B_idx]
   [DecidableEq B_idx]
   [Group Gt]
@@ -111,9 +122,8 @@ private lemma LocalTypePreservingImpliesGlobal
 -- imply
   g ∈ gbp.G :=
 -- proof
-  TypePreservingImpliesGlobal h hpres
-
-end GeneralizedBNPair
+  TypePreservingImpliesGlobal_path h hpres
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

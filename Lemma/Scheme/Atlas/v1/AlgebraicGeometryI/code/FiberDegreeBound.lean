@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.FiberDegreeBound
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.FiberDegreeBound
 open Module Ideal FiberDegreeBound
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FiberDegreeBound
 
 /--
 [degree_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma degree_eq_finrank
+private lemma main
   {B A : Type*}
   [CommRing B]
   [IsDomain B]
@@ -36,13 +37,18 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 end FiberDegreeBound
 
-namespace FiberDegreeBound
+
+/--
+[degree_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
+-/
+public abbrev FiberDegreeBound.degree_eq_finrank := @_root_.main
+
 
 /--
 [fdb_fiber_card_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma fdb_fiber_card_le_degree
+private lemma fdb_fiber_card_le_degree_path
   [CommRing R]
   [CommRing S]
   {K L : Type*}
@@ -66,15 +72,18 @@ lemma fdb_fiber_card_le_degree
 -- proof
   Ideal.card_primesOverFinset_le_finrank S K L hp0
 
-end FiberDegreeBound
 
-namespace FiberDegreeBound
+/--
+[fdb_fiber_card_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
+-/
+public abbrev FiberDegreeBound.FiberDegreeBound.fdb_fiber_card_le_degree := @_root_.fdb_fiber_card_le_degree_path
+
 
 /--
 [fdb_fundamental_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma fdb_fundamental_identity
+private lemma fdb_fundamental_identity_path
   [CommRing R]
   [CommRing S]
   {K L : Type*}
@@ -102,13 +111,18 @@ attribute [local instance] FractionRing.liftAlgebra FractionRing.isScalarTower_l
 
 end FiberDegreeBound
 
-namespace FiberDegreeBound
+
+/--
+[fdb_fundamental_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
+-/
+public abbrev FiberDegreeBound.FiberDegreeBound.fdb_fundamental_identity := @_root_.fdb_fundamental_identity_path
+
 
 /--
 [fdb_isRamifiedAt_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma fdb_isRamifiedAt_iff
+private lemma fdb_isRamifiedAt_iff_path
   [CommRing R]
   [IsDedekindDomain R]
   [CommRing S]
@@ -142,15 +156,18 @@ lemma fdb_isRamifiedAt_iff
   · intro h
     exact Nat.ne_of_lt h
 
-end FiberDegreeBound
 
-namespace FiberDegreeBound
+/--
+[fdb_isRamifiedAt_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
+-/
+public abbrev FiberDegreeBound.FiberDegreeBound.FiberDegreeBound.fdb_isRamifiedAt_iff := @_root_.fdb_isRamifiedAt_iff_path
+
 
 /--
 [fdb_unramified_implies_all_ef_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma fdb_unramified_implies_all_ef_one
+private lemma fdb_unramified_implies_all_ef_one_path
   [CommRing R]
   [IsDedekindDomain R]
   [CommRing S]
@@ -206,15 +223,18 @@ lemma fdb_unramified_implies_all_ef_one
   have h1 := hall P hP
   exact ⟨Nat.eq_one_of_mul_eq_one_right h1, Nat.eq_one_of_mul_eq_one_left h1⟩
 
-end FiberDegreeBound
 
-namespace FiberDegreeBound
+/--
+[fdb_unramified_implies_all_ef_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
+-/
+public abbrev FiberDegreeBound.FiberDegreeBound.FiberDegreeBound.fdb_unramified_implies_all_ef_one := @_root_.fdb_unramified_implies_all_ef_one_path
+
 
 /--
 [fdb_all_ef_one_implies_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma fdb_all_ef_one_implies_unramified
+private lemma fdb_all_ef_one_implies_unramified_path
   [CommRing R]
   [IsDedekindDomain R]
   [CommRing S]
@@ -253,15 +273,18 @@ lemma fdb_all_ef_one_implies_unramified
     simp [he, hf]
   rwa [hone, Finset.sum_const, smul_eq_mul, mul_one] at hfund
 
-end FiberDegreeBound
 
-namespace FiberDegreeBound
+/--
+[fdb_all_ef_one_implies_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
+-/
+public abbrev FiberDegreeBound.FiberDegreeBound.FiberDegreeBound.fdb_all_ef_one_implies_unramified := @_root_.fdb_all_ef_one_implies_unramified_path
+
 
 /--
 [fdb_isUnramifiedAt_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma fdb_isUnramifiedAt_iff
+private lemma fdb_isUnramifiedAt_iff_path
   [CommRing R]
   [IsDedekindDomain R]
   [CommRing S]
@@ -288,17 +311,20 @@ lemma fdb_isUnramifiedAt_iff
 -- imply
   FdbIsUnramifiedAt (S := S) K L p ↔ ∀ P ∈ primesOverFinset p S, p.ramificationIdx P = 1 ∧ p.inertiaDeg P = 1 :=
 -- proof
-  ⟨fdb_unramified_implies_all_ef_one K L hp0, fdb_all_ef_one_implies_unramified K L hp0⟩
+  ⟨fdb_unramified_implies_all_ef_one_path K L hp0, fdb_all_ef_one_implies_unramified_path K L hp0⟩
 
-end FiberDegreeBound
 
-namespace FiberDegreeBound
+/--
+[fdb_isUnramifiedAt_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
+-/
+public abbrev FiberDegreeBound.FiberDegreeBound.FiberDegreeBound.fdb_isUnramifiedAt_iff := @_root_.fdb_isUnramifiedAt_iff_path
+
 
 /--
 [fdb_inertiaDeg_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma fdb_inertiaDeg_le_degree
+private lemma fdb_inertiaDeg_le_degree_path
   [CommRing R]
   [IsDedekindDomain R]
   [CommRing S]
@@ -330,15 +356,18 @@ lemma fdb_inertiaDeg_le_degree
 -- proof
   Ideal.inertiaDeg_le_finrank S K L P hp0
 
-end FiberDegreeBound
 
-namespace FiberDegreeBound
+/--
+[fdb_inertiaDeg_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
+-/
+public abbrev FiberDegreeBound.FiberDegreeBound.FiberDegreeBound.fdb_inertiaDeg_le_degree := @_root_.fdb_inertiaDeg_le_degree_path
+
 
 /--
 [fdb_ramificationIdx_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberDegreeBound.lean)
 -/
 @[path]
-lemma fdb_ramificationIdx_le_degree
+private lemma fdb_ramificationIdx_le_degree_path
   [CommRing R]
   [IsDedekindDomain R]
   [CommRing S]
@@ -368,7 +397,6 @@ lemma fdb_ramificationIdx_le_degree
 -- proof
   Ideal.ramificationIdx_le_finrank S K L P
 
-end FiberDegreeBound
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

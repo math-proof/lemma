@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.SimsekNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.SimsekNumber
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [simsekNumber_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SimsekNumber.lean)
 -/
 @[path]
-lemma simsekNumber_eq_sum
+private lemma main
   {n k : Nat}
   {lam : ℂ} :
 -- imply
@@ -20,15 +21,18 @@ lemma simsekNumber_eq_sum
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[simsekNumber_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SimsekNumber.lean)
+-/
+public abbrev MetaMathlibExt.simsekNumber_eq_sum := @_root_.main
+
 
 /--
 [simsekNumber_zero_k](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SimsekNumber.lean)
 -/
 @[path]
-lemma simsekNumber_zero_k
+private lemma simsekNumber_zero_k_path
   {n : Nat}
   {lam : ℂ} :
 -- imply
@@ -37,15 +41,18 @@ lemma simsekNumber_zero_k
   unfold simsekNumber
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[simsekNumber_zero_k](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SimsekNumber.lean)
+-/
+public abbrev MetaMathlibExt.simsekNumber_zero_k := @_root_.simsekNumber_zero_k_path
+
 
 /--
 [simsekNumber_zero_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SimsekNumber.lean)
 -/
 @[path]
-lemma simsekNumber_zero_zero
+private lemma simsekNumber_zero_zero_path
   {lam : ℂ} :
 -- imply
   simsekNumber 0 0 lam = 1 := by
@@ -53,8 +60,6 @@ lemma simsekNumber_zero_zero
   unfold simsekNumber
   simp
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

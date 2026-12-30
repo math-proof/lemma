@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.BipartiteSubgraph.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.BipartiteSubgraph.Part2
 open Finset BigOperators SimpleGraph BipartiteSubgraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace BipartiteSubgraph
 
 /--
 [flipAt_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma flipAt_involutive
+private lemma main
   [Fintype V]
   [DecidableEq V]
   [DecidableEq V]
@@ -20,15 +21,18 @@ lemma flipAt_involutive
 -- proof
   intro f; ext w; simp only [flipAt, Function.update]; split_ifs with h <;> simp_all
 
-end BipartiteSubgraph
 
-namespace BipartiteSubgraph
+/--
+[flipAt_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.flipAt_involutive := @_root_.main
+
 
 /--
 [flipAt_bne_eq_not](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma flipAt_bne_eq_not
+private lemma flipAt_bne_eq_not_path
   [Fintype V]
   [DecidableEq V]
   [DecidableEq V]
@@ -43,15 +47,18 @@ lemma flipAt_bne_eq_not
   obtain h | h <;> := Bool.eq_false_or_eq_true (f u)
     obtain h' | h' <;> simp [h, h'] := Bool.eq_false_or_eq_true (f v)
 
-end BipartiteSubgraph
 
-namespace BipartiteSubgraph
+/--
+[flipAt_bne_eq_not](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.flipAt_bne_eq_not := @_root_.flipAt_bne_eq_not_path
+
 
 /--
 [two_mul_card_filter_bne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma two_mul_card_filter_bne
+private lemma two_mul_card_filter_bne_path
   [Fintype V]
   [DecidableEq V]
   {u v : V}
@@ -72,23 +79,26 @@ lemma two_mul_card_filter_bne
   · intro f hf
     simp only [Finset.mem_coe, mem_filter, mem_univ, true_and, S] at hf
     simp only [Finset.mem_coe, mem_filter, mem_univ, true_and, T]
-    rw [flipAt_bne_eq_not huv, hf]; rfl
-  · intro f₁ _ f₂ _ heq; exact (flipAt_involutive v).injective heq
+    rw [flipAt_bne_eq_not_path huv, hf]; rfl
+  · intro f₁ _ f₂ _ heq; exact (main v).injective heq
   · intro f hf
     simp only [Finset.mem_coe, mem_filter, mem_univ, true_and, T] at hf
-    refine ⟨flipAt v f, ?_, flipAt_involutive v f⟩
+    refine ⟨flipAt v f, ?_, main v f⟩
     simp only [Finset.mem_coe, mem_filter, mem_univ, true_and, S]
-    rw [flipAt_bne_eq_not huv]; simp only [Bool.not_eq_true'] at hf; rw [hf]; rfl
+    rw [flipAt_bne_eq_not_path huv]; simp only [Bool.not_eq_true'] at hf; rw [hf]; rfl
 
-end BipartiteSubgraph
 
-namespace BipartiteSubgraph
+/--
+[two_mul_card_filter_bne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.two_mul_card_filter_bne := @_root_.two_mul_card_filter_bne_path
+
 
 /--
 [double_count_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma double_count_sum
+private lemma double_count_sum_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -110,17 +120,20 @@ lemma double_count_sum
   induction e using Sym2.ind with
   | h u v =>
     simp only [boolCut_mk]
-    exact two_mul_card_filter_bne u v he.ne
+    exact two_mul_card_filter_bne_path u v he.ne
 
-end BipartiteSubgraph
 
-namespace BipartiteSubgraph
+/--
+[double_count_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.double_count_sum := @_root_.double_count_sum_path
+
 
 /--
 [exists_bipartite_subgraph_half_edges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma exists_bipartite_subgraph_half_edges
+private lemma exists_bipartite_subgraph_half_edges_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -133,17 +146,20 @@ lemma exists_bipartite_subgraph_half_edges
   have hN : (univ : Finset (V → Bool)).Nonempty := ⟨fun _ => true, mem_univ _⟩
   have hsum_lt := sum_lt_sum_of_nonempty hN (fun f _ => h f)
   simp only [sum_const, smul_eq_mul, card_univ] at hsum_lt
-  nlinarith [double_count_sum G, Nat.mul_div_le G.edgeFinset.card 2]
+  nlinarith [double_count_sum_path G, Nat.mul_div_le G.edgeFinset.card 2]
 
-end BipartiteSubgraph
 
-namespace BipartiteSubgraph
+/--
+[exists_bipartite_subgraph_half_edges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.exists_bipartite_subgraph_half_edges := @_root_.exists_bipartite_subgraph_half_edges_path
+
 
 /--
 [cutGraph_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma cutGraph_le
+private lemma cutGraph_le_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -153,15 +169,18 @@ lemma cutGraph_le
 -- proof
   fun _ _ h => h.1
 
-end BipartiteSubgraph
 
-namespace BipartiteSubgraph
+/--
+[cutGraph_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.cutGraph_le := @_root_.cutGraph_le_path
+
 
 /--
 [cutGraph_isBipartite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma cutGraph_isBipartite
+private lemma cutGraph_isBipartite_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -175,15 +194,18 @@ lemma cutGraph_isBipartite
     obtain hv | hv <;> := Bool.eq_false_or_eq_true (f v)
     simp_all
 
-end BipartiteSubgraph
 
-namespace BipartiteSubgraph
+/--
+[cutGraph_isBipartite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.cutGraph_isBipartite := @_root_.cutGraph_isBipartite_path
+
 
 /--
 [cutGraph_edgeFinset_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma cutGraph_edgeFinset_eq
+private lemma cutGraph_edgeFinset_eq_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -205,15 +227,18 @@ lemma cutGraph_edgeFinset_eq
       simp [boolCut_mk, bne_iff_ne] at hcut
       exact ⟨he, hcut⟩
 
-end BipartiteSubgraph
 
-namespace BipartiteSubgraph
+/--
+[cutGraph_edgeFinset_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.cutGraph_edgeFinset_eq := @_root_.cutGraph_edgeFinset_eq_path
+
 
 /--
 [exists_bipartite_subgraph](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-lemma exists_bipartite_subgraph
+private lemma exists_bipartite_subgraph_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -221,17 +246,22 @@ lemma exists_bipartite_subgraph
 -- imply
   ∃ H : SimpleGraph V, H ≤ G ∧ H.Colorable 2 ∧ ∀ [Fintype H.edgeSet], G.edgeFinset.card / 2 ≤ H.edgeFinset.card := by
 -- proof
-  obtain ⟨f, hf⟩ := exists_bipartite_subgraph_half_edges G
-  refine ⟨cutGraph G f, cutGraph_le G f, cutGraph_isBipartite G f, fun {_} => ?_⟩
-  rwa [cutGraph_edgeFinset_eq]
+  obtain ⟨f, hf⟩ := exists_bipartite_subgraph_half_edges_path G
+  refine ⟨cutGraph G f, cutGraph_le_path G f, cutGraph_isBipartite_path G f, fun {_} => ?_⟩
+  rwa [cutGraph_edgeFinset_eq_path]
 
-end BipartiteSubgraph
+
+/--
+[exists_bipartite_subgraph](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev BipartiteSubgraph.exists_bipartite_subgraph := @_root_.exists_bipartite_subgraph_path
+
 
 /--
 [bne_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-private lemma bne_symm_eq
+private lemma bne_symm_eq_path
   [Fintype V]
   [DecidableEq V]
   {f : V → Bool}
@@ -241,11 +271,17 @@ private lemma bne_symm_eq
 -- proof
   apply BipartiteSubgraph.bne_symm f a b
 
+
+/--
+[bne_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
+-/
+public abbrev bne_symm_eq := @_root_.bne_symm_eq_path
+
 /--
 [boolCut_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BipartiteSubgraph.lean)
 -/
 @[path]
-private lemma boolCut_mk_eq
+private lemma boolCut_mk_eq_path
   [Fintype V]
   [DecidableEq V]
   {f : V → Bool}
@@ -257,3 +293,4 @@ private lemma boolCut_mk_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

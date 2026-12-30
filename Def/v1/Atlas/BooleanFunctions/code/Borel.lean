@@ -10,7 +10,7 @@ public import Def.v1.Atlas.BooleanFunctions.code.BorelCoordSymmetrization
 set_option maxHeartbeats 800000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Borel.lean -/
 /-

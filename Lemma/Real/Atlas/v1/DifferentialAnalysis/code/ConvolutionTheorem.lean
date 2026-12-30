@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.ConvolutionTheorem
-import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.ConvolutionTheorem
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
 open Real
 open TemperedDistribution SchwartzMap DifferentialOperators Distribution
 open scoped SchwartzMap LineDeriv Pointwise
 open TemperedDistribution SchwartzMap DifferentialOperators Distribution SobolevSpace SchwartzRepresentation
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DifferentialOperators
 
 /--
 [tempDistSchwartzConv_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
 -/
 @[path]
-lemma tempDistSchwartzConv_apply
+private lemma main
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {u : 𝓢'(E, ℂ)}
@@ -25,15 +26,18 @@ lemma tempDistSchwartzConv_apply
 -- proof
   rfl
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[tempDistSchwartzConv_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
+-/
+public abbrev DifferentialOperators.tempDistSchwartzConv_apply := @_root_.main
+
 
 /--
 [tempDistSchwartzConv_contDiff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
 -/
 @[path]
-lemma tempDistSchwartzConv_contDiff
+private lemma tempDistSchwartzConv_contDiff_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {u : 𝓢'(E, ℂ)}
@@ -43,15 +47,18 @@ lemma tempDistSchwartzConv_contDiff
 -- proof
   contDiff_schwartz_translation_clm u φ
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[tempDistSchwartzConv_contDiff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
+-/
+public abbrev DifferentialOperators.tempDistSchwartzConv_contDiff := @_root_.tempDistSchwartzConv_contDiff_path
+
 
 /--
 [tempDistSchwartzConv_polynomial_growth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
 -/
 @[path]
-lemma tempDistSchwartzConv_polynomial_growth
+private lemma tempDistSchwartzConv_polynomial_growth_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {u : 𝓢'(E, ℂ)}
@@ -108,15 +115,18 @@ lemma tempDistSchwartzConv_polynomial_growth
       mul_le_mul_of_nonneg_left h2 (by positivity)
     _ = ↑C_u * 2 ^ k * ↑C_φ * (1 + ‖x‖) ^ k := by ring
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[tempDistSchwartzConv_polynomial_growth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
+-/
+public abbrev DifferentialOperators.tempDistSchwartzConv_polynomial_growth := @_root_.tempDistSchwartzConv_polynomial_growth_path
+
 
 /--
 [tempDistSchwartzConv_deriv_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
 -/
 @[path]
-lemma tempDistSchwartzConv_deriv_right
+private lemma tempDistSchwartzConv_deriv_right_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {u : 𝓢'(E, ℂ)}
@@ -170,19 +180,22 @@ lemma tempDistSchwartzConv_deriv_right
     fderiv ℝ (fun x => u (compSubConstCLM ℂ x φ)) x h from by rw [heq]]
   rw [hfderiv_eq]
   show g h = _
-  simp only [tempDistSchwartzConv_apply]
+  simp only [main]
   show -u (compSubConstCLM ℂ x (SchwartzMap.evalCLM ℂ E ℂ h ψ')) = _
   congr 1
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[tempDistSchwartzConv_deriv_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
+-/
+public abbrev DifferentialOperators.tempDistSchwartzConv_deriv_right := @_root_.tempDistSchwartzConv_deriv_right_path
+
 
 /--
 [tempDistSchwartzConv_vanishes_away_from_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
 -/
 @[path]
-lemma tempDistSchwartzConv_vanishes_away_from_support
+private lemma tempDistSchwartzConv_vanishes_away_from_support_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {u : 𝓢'(E, ℂ)}
@@ -239,15 +252,18 @@ lemma tempDistSchwartzConv_vanishes_away_from_support
     exact (h_all_zero n).symm
   exact tendsto_nhds_unique h_const_zero tendsto_const_nhds
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[tempDistSchwartzConv_vanishes_away_from_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
+-/
+public abbrev DifferentialOperators.tempDistSchwartzConv_vanishes_away_from_support := @_root_.tempDistSchwartzConv_vanishes_away_from_support_path
+
 
 /--
 [theorem_11_6_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
 -/
 @[path]
-lemma theorem_11_6_full
+private lemma theorem_11_6_full_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {n : ℕ}
@@ -260,15 +276,18 @@ lemma theorem_11_6_full
     hormander_convolution_deriv_right u φ m x⟩,
     fun hφ => hormander_convolution_support u φ hφ⟩
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[theorem_11_6_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
+-/
+public abbrev DifferentialOperators.theorem_11_6_full := @_root_.theorem_11_6_full_path
+
 
 /--
 [temperedConvolution_iterPartialDeriv_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionTheorem.lean)
 -/
 @[path]
-lemma temperedConvolution_iterPartialDeriv_coord
+private lemma temperedConvolution_iterPartialDeriv_coord_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {n : ℕ}
@@ -306,8 +325,7 @@ lemma temperedConvolution_iterPartialDeriv_coord
         (EuclideanSpace.single j (1 : ℝ)) x
       exact hleft.trans hright
     rw [h_distrib, hstep, ih, h_schwartz]
-end DifferentialOperators
 
 
 -- created on 2026-10-23
--- updated on 2026-12-13
+-- updated on 2026-12-30

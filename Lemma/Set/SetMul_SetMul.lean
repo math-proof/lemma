@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.BNPair.CellMulFiniteProof.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.BNPair.CellMulFiniteProof.Part2
 open CellMulFinite
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [setMul_assoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma setMul_assoc_eq
+private lemma main
   [Group G]
   {M : CoxeterMatrix B_idx}
   {X Y Z : Set G} :
@@ -17,11 +20,17 @@ private lemma setMul_assoc_eq
 -- proof
   apply CellMulFinite.setMul_assoc X Y Z
 
+
+/--
+[setMul_assoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev setMul_assoc_eq := @_root_.main
+
 /--
 [setMul_mono_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma setMul_mono_left_eq
+private lemma setMul_mono_left_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {X₁ X₂ Y : Set G}
@@ -32,11 +41,17 @@ private lemma setMul_mono_left_eq
 -- proof
   apply CellMulFinite.setMul_mono_left h
 
+
+/--
+[setMul_mono_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev setMul_mono_left_eq := @_root_.setMul_mono_left_eq_path
+
 /--
 [setMul_mono_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma setMul_mono_right_eq
+private lemma setMul_mono_right_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {X Y₁ Y₂ : Set G}
@@ -47,11 +62,17 @@ private lemma setMul_mono_right_eq
 -- proof
   apply CellMulFinite.setMul_mono_right h
 
+
+/--
+[setMul_mono_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev setMul_mono_right_eq := @_root_.setMul_mono_right_eq_path
+
 /--
 [setMul_biUnion_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma setMul_biUnion_left_eq
+private lemma setMul_biUnion_left_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {A : ι → Set G}
@@ -62,11 +83,17 @@ private lemma setMul_biUnion_left_eq
 -- proof
   apply CellMulFinite.setMul_biUnion_left A B F
 
+
+/--
+[setMul_biUnion_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev setMul_biUnion_left_eq := @_root_.setMul_biUnion_left_eq_path
+
 /--
 [bruhatCell_sub_setMul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma bruhatCell_sub_setMul_eq
+private lemma bruhatCell_sub_setMul_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -76,11 +103,17 @@ private lemma bruhatCell_sub_setMul_eq
 -- proof
   apply CellMulFinite.bruhatCell_sub_setMul bp w w'
 
+
+/--
+[bruhatCell_sub_setMul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev bruhatCell_sub_setMul_eq := @_root_.bruhatCell_sub_setMul_eq_path
+
 /--
 [setMul_bruhatCell_simple_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma setMul_bruhatCell_simple_subset_eq
+private lemma setMul_bruhatCell_simple_subset_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -92,11 +125,17 @@ private lemma setMul_bruhatCell_simple_subset_eq
 -- proof
   apply CellMulFinite.setMul_bruhatCell_simple_subset bp ax w s
 
+
+/--
+[setMul_bruhatCell_simple_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev setMul_bruhatCell_simple_subset_eq := @_root_.setMul_bruhatCell_simple_subset_eq_path
+
 /--
 [bruhatCell_mul_B_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma bruhatCell_mul_B_right_eq
+private lemma bruhatCell_mul_B_right_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -110,11 +149,17 @@ private lemma bruhatCell_mul_B_right_eq
 -- proof
   apply CellMulFinite.bruhatCell_mul_B_right bp hg hb
 
+
+/--
+[bruhatCell_mul_B_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev bruhatCell_mul_B_right_eq := @_root_.bruhatCell_mul_B_right_eq_path
+
 /--
 [bruhatCell_one_sub_B](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma bruhatCell_one_sub_B_eq
+private lemma bruhatCell_one_sub_B_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M} :
@@ -123,11 +168,17 @@ private lemma bruhatCell_one_sub_B_eq
 -- proof
   apply CellMulFinite.bruhatCell_one_sub_B bp
 
+
+/--
+[bruhatCell_one_sub_B](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev bruhatCell_one_sub_B_eq := @_root_.bruhatCell_one_sub_B_eq_path
+
 /--
 [setMul_bruhatCell_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma setMul_bruhatCell_one_eq
+private lemma setMul_bruhatCell_one_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -137,11 +188,17 @@ private lemma setMul_bruhatCell_one_eq
 -- proof
   apply CellMulFinite.setMul_bruhatCell_one bp w
 
+
+/--
+[setMul_bruhatCell_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev setMul_bruhatCell_one_eq := @_root_.setMul_bruhatCell_one_eq_path
+
 /--
 [extend_finite_cover](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma extend_finite_cover_eq
+private lemma extend_finite_cover_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -157,11 +214,17 @@ private lemma extend_finite_cover_eq
 -- proof
   apply CellMulFinite.extend_finite_cover bp ax w' s w₀ us h_IH
 
+
+/--
+[extend_finite_cover](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
+-/
+public abbrev extend_finite_cover_eq := @_root_.extend_finite_cover_eq_path
+
 /--
 [cell_mul_finite_from_bnpair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellMulFiniteProof.lean)
 -/
 @[path]
-private lemma cell_mul_finite_from_bnpair_eq
+private lemma cell_mul_finite_from_bnpair_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -174,3 +237,4 @@ private lemma cell_mul_finite_from_bnpair_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

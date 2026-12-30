@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Cor_1_7
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Cor_1_7
 open MeasureTheory Real ProbabilityTheory BigOperators Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [corollary_1_7_upper_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Cor_1_7.lean)
 -/
 @[path]
-private lemma corollary_1_7_upper_tail_eq
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -27,11 +30,17 @@ private lemma corollary_1_7_upper_tail_eq
 -- proof
   apply corollary_1_7_upper_tail hX_sg hX_indep hX_meas a t ht
 
+
+/--
+[corollary_1_7_upper_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Cor_1_7.lean)
+-/
+public abbrev corollary_1_7_upper_tail_eq := @_root_.main
+
 /--
 [corollary_1_7_lower_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Cor_1_7.lean)
 -/
 @[path]
-private lemma corollary_1_7_lower_tail_eq
+private lemma corollary_1_7_lower_tail_eq_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -50,11 +59,17 @@ private lemma corollary_1_7_lower_tail_eq
 -- proof
   apply corollary_1_7_lower_tail hX_sg hX_indep hX_meas a t ht
 
+
+/--
+[corollary_1_7_lower_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Cor_1_7.lean)
+-/
+public abbrev corollary_1_7_lower_tail_eq := @_root_.corollary_1_7_lower_tail_eq_path
+
 /--
 [corollary_1_7_linear_combination_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Cor_1_7.lean)
 -/
 @[path]
-private lemma corollary_1_7_linear_combination_tail_eq
+private lemma corollary_1_7_linear_combination_tail_eq_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -75,3 +90,4 @@ private lemma corollary_1_7_linear_combination_tail_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Real Finset BigOperators MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace JansonInequality
 
 /--
 [janson_inequality_II](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter8/JansonInequality.lean)
 -/
 @[path]
-lemma janson_inequality_II
+private lemma main
   {μ Δ v : ℝ}
 -- given
   (hμ_pos : 0 < μ)
@@ -27,7 +28,6 @@ lemma janson_inequality_II
   field_simp
   ring
 
-end JansonInequality
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

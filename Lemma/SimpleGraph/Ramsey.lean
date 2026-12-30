@@ -1,31 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.Ramsey
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.Ramsey
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [graphRamsey_eq_sInf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Ramsey.lean)
 -/
 @[path]
-lemma graphRamsey_eq_sInf
+private lemma main
   {s t : ℕ} :
 -- imply
   graphRamsey s t = sInf {N : ℕ | classicalRamsey s t N} :=
 -- proof
   rfl
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[graphRamsey_eq_sInf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Ramsey.lean)
+-/
+public abbrev SimpleGraph.graphRamsey_eq_sInf := @_root_.main
+
 
 /--
 [graphPairRamsey_eq_sInf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Ramsey.lean)
 -/
 @[path]
-lemma graphPairRamsey_eq_sInf
+private lemma graphPairRamsey_eq_sInf_path
   [Fintype α] [Fintype β]
   {G : SimpleGraph α}
   {H : SimpleGraph β} :
@@ -35,8 +39,6 @@ lemma graphPairRamsey_eq_sInf
 -- proof
   rfl
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

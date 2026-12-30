@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [eq_zero_of_three_pow_succ_add_one_eq_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Diophantine/PowerSquare.lean)
 -/
 @[path]
-lemma eq_zero_of_three_pow_succ_add_one_eq_sq
+private lemma main
   {y z : ℕ}
 -- given
   (h : 3 ^ (y + 1) + 1 = z ^ 2) :
@@ -82,8 +83,6 @@ lemma eq_zero_of_three_pow_succ_add_one_eq_sq
     omega
   omega
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

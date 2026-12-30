@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Padics.CasselsEmbedding
-import Lemma.Int.Padics.CasselsEmbedding
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Padics.CasselsEmbedding
+public import Lemma.Int.Padics.CasselsEmbedding
 open scoped BigOperators Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [sml_assemble](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 finite set of progressions. -/
 @[path]
-private lemma sml_assemble {K : Type*} [Zero K] (u : ℕ → K) (N : ℕ) (hN : 0 < N)
+private lemma main {K : Type*} [Zero K] (u : ℕ → K) (N : ℕ) (hN : 0 < N)
   (h : ∀ a < N, (∀ t, u (a + N * t) = 0) ∨ (Set.Finite {t | u (a + N * t) = 0})) :
   ∃ (F : Finset ℕ) (P : Finset (ℕ × ℕ)), (∀ p ∈ P, 0 < p.2) ∧
     {n | u n = 0} = ↑F ∪ ⋃ p ∈ (↑P : Set (ℕ × ℕ)),
@@ -59,15 +60,15 @@ private lemma sml_assemble {K : Type*} [Zero K] (u : ℕ → K) (N : ℕ) (hN : 
         rw [this]
         exact (Finset.mem_filter.mp haP |>.2) t
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+public abbrev MetaMathlibExt.sml_assemble := @_root_.main
+
 
 /--
 [sml_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_shift {K : Type*} [Zero K] (u : ℕ → K)
+private lemma sml_shift_path {K : Type*} [Zero K] (u : ℕ → K)
   (h : ∃ (F : Finset ℕ) (P : Finset (ℕ × ℕ)), (∀ p ∈ P, 0 < p.2) ∧
     {n | u (n + 1) = 0} = ↑F ∪ ⋃ p ∈ (↑P : Set (ℕ × ℕ)),
       {n | ∃ t, n = p.1 + p.2 * t}) :
@@ -157,15 +158,18 @@ private lemma sml_shift {K : Type*} [Zero K] (u : ℕ → K)
           rw [show n = (q.1 + 1) + q.2 * t from ht]
           exact bwdP q t (Finset.mem_coe.mp hq)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_shift := @_root_.sml_shift_path
+
 
 /--
 [sml_closure_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_closure_mem {K : Type*} [Field K] (k : ℕ) (c u : ℕ → K)
+private lemma sml_closure_mem_path {K : Type*} [Field K] (k : ℕ) (c u : ℕ → K)
   (R : Subring K) (hc : ∀ i < k, c i ∈ R) (hu : ∀ i < k, u i ∈ R)
   (hrec : ∀ n, u (n + k) = ∑ i ∈ Finset.range k, c i * u (n + i)) :
   ∀ n, u n ∈ R := by
@@ -183,15 +187,18 @@ private lemma sml_closure_mem {K : Type*} [Field K] (k : ℕ) (c u : ℕ → K)
       apply ih
       omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_closure_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_closure_mem := @_root_.sml_closure_mem_path
+
 
 /--
 [sml_companion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_companion (p : ℕ) [Fact p.Prime] (m : ℕ)
+private lemma sml_companion_path (p : ℕ) [Fact p.Prime] (m : ℕ)
   (x γ : ℕ → ℤ_[p]) (hγ : IsUnit (γ 0))
   (hrec : ∀ n, x (n + (m + 1)) = ∑ i ∈ Finset.range (m + 1), γ i * x (n + i)) :
   ∃ A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ_[p],
@@ -345,15 +352,18 @@ private lemma sml_companion (p : ℕ) [Fact p.Prime] (m : ℕ)
   have hkerw := hker (v - w) hsub
   exact sub_eq_zero.mp hkerw
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_companion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_companion := @_root_.sml_companion_path
+
 
 /--
 [sml_period](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_period (p : ℕ) [Fact p.Prime] (m : ℕ)
+private lemma sml_period_path (p : ℕ) [Fact p.Prime] (m : ℕ)
   (A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ_[p])
   (hA : IsUnit (PadicInt.toZMod.mapMatrix A)) :
   ∃ N : ℕ, 0 < N ∧ ∃ B : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ_[p],
@@ -396,15 +406,18 @@ private lemma sml_period (p : ℕ) [Fact p.Prime] (m : ℕ)
     add_comm ((1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ_[p]) i j)]
   exact (sub_add_cancel _ _).symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_period](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_period := @_root_.sml_period_path
+
 
 /--
 [sml_binomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_binomial (p : ℕ) [Fact p.Prime] (m N : ℕ)
+private lemma sml_binomial_path (p : ℕ) [Fact p.Prime] (m N : ℕ)
   (s : ℕ → Fin (m + 1) → ℤ_[p]) (A B : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ_[p])
   (hs : ∀ n, s (n + 1) = A *ᵥ s n)
   (hAB : A ^ N = 1 + (p : ℤ_[p]) • B) (a t : ℕ) :
@@ -442,15 +455,18 @@ private lemma sml_binomial (p : ℕ) [Fact p.Prime] (m N : ℕ)
     hnat, Matrix.mulVec_smul]
   exact smul_comm _ _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_binomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_binomial := @_root_.sml_binomial_path
+
 
 /--
 [sml_pow_div_factorial_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_pow_div_factorial_norm (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
+private lemma sml_pow_div_factorial_norm_path (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
   (j : ℕ) :
   ‖(p : ℚ_[p]) ^ j / ((Nat.factorial j : ℕ) : ℚ_[p])‖ ^ 2
     ≤ ((p : ℝ)⁻¹) ^ j := by
@@ -479,15 +495,18 @@ private lemma sml_pow_div_factorial_norm (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
     exact_mod_cast h2v
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_pow_div_factorial_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_pow_div_factorial_norm := @_root_.sml_pow_div_factorial_norm_path
+
 
 /--
 [sml_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_series (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
+private lemma sml_series_path (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
   (w : ℕ → ℚ_[p]) (hw : ∀ j, ‖w j‖ ≤ 1) :
   ∃ b : ℕ → ℚ_[p],
     Filter.Tendsto b Filter.cofinite (nhds 0)
@@ -538,7 +557,7 @@ private lemma sml_series (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
       (fun j => ‖(p : ℚ_[p]) ^ j / ((Nat.factorial j : ℕ) : ℚ_[p])‖ ^ 2)
       Filter.cofinite (nhds 0) := by
       apply squeeze_zero (fun j => pow_nonneg (norm_nonneg _) 2)
-        (fun j => sml_pow_div_factorial_norm p hp j)
+        (fun j => sml_pow_div_factorial_norm_path p hp j)
       rw [Nat.cofinite_eq_atTop]
       exact tendsto_pow_atTop_nhds_zero_of_lt_one hpinv hp1
     have h : Filter.Tendsto (fun j => √(‖(p : ℚ_[p]) ^ j
@@ -563,7 +582,7 @@ private lemma sml_series (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
         calc ‖e j m‖ ^ 2
           ≤ ‖(p : ℚ_[p]) ^ j / ((Nat.factorial j : ℕ) : ℚ_[p])‖ ^ 2 :=
             pow_le_pow_left₀ (norm_nonneg _) (hbound j m) 2
-          _ ≤ ((p : ℝ))⁻¹ ^ j := sml_pow_div_factorial_norm p hp j
+          _ ≤ ((p : ℝ))⁻¹ ^ j := sml_pow_div_factorial_norm_path p hp j
           _ ≤ ((p : ℝ))⁻¹ ^ m := pow_le_pow_of_le_one hpinv hp1le hmj
     have hS : ‖∑' j, e j m‖ ≤ √(((p : ℝ))⁻¹ ^ m) :=
       IsUltrametricDist.norm_tsum_le_of_forall_le hle
@@ -739,34 +758,37 @@ private lemma sml_series (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
       _ = ∑ j ∈ Finset.range (t + 1),
         (t.choose j : ℚ_[p]) * (p : ℚ_[p]) ^ j * w j := houter
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_series := @_root_.sml_series_path
+
 
 /--
 [sml_padic_core](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_padic_core (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p) (m : ℕ)
+private lemma sml_padic_core_path (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p) (m : ℕ)
   (x γ : ℕ → ℤ_[p]) (hγ : IsUnit (γ 0))
   (hrec : ∀ n, x (n + (m + 1)) = ∑ i ∈ Finset.range (m + 1), γ i * x (n + i)) :
   ∃ N : ℕ, 0 < N ∧ ∀ a < N,
     (∀ t, x (a + N * t) = 0) ∨ (Set.Finite {t | x (a + N * t) = 0}) := by
   classical
-  obtain ⟨A, hsA, hAunit⟩ := sml_companion p m x γ hγ hrec
-  obtain ⟨N, hNpos, B, hAB⟩ := sml_period p m A hAunit
+  obtain ⟨A, hsA, hAunit⟩ := sml_companion_path p m x γ hγ hrec
+  obtain ⟨N, hNpos, B, hAB⟩ := sml_period_path p m A hAunit
   refine ⟨N, hNpos, fun a _ => ?_⟩
   set s : ℕ → Fin (m + 1) → ℤ_[p] := fun n i => x (n + i.val)
   have hs' : ∀ n, s (n + 1) = A *ᵥ s n := fun n => hsA n
   have hN6 : ∀ t, s (a + N * t) = ∑ j ∈ Finset.range (t + 1),
     ((t.choose j : ℤ_[p])
       • ((((p : ℤ_[p]) ^ j) • (((B ^ j) *ᵥ s a))))) :=
-    fun t => sml_binomial p m N s A B hs' hAB a t
+    fun t => sml_binomial_path p m N s A B hs' hAB a t
   set w : ℕ → ℚ_[p] := fun j =>
     ((((B ^ j) *ᵥ s a) ⟨0, Nat.zero_lt_succ m⟩ : ℤ_[p]) : ℚ_[p])
   have hwnorm : ∀ j, ‖w j‖ ≤ 1 := fun j =>
     (((B ^ j) *ᵥ s a) ⟨0, Nat.zero_lt_succ m⟩).property
-  obtain ⟨b, hb0, hbval⟩ := sml_series p hp w hwnorm
+  obtain ⟨b, hb0, hbval⟩ := sml_series_path p hp w hwnorm
   have hcoord : ∀ t, s (a + N * t) ⟨0, Nat.zero_lt_succ m⟩
     = ∑ j ∈ Finset.range (t + 1),
       ((t.choose j : ℤ_[p])
@@ -830,15 +852,18 @@ private lemma sml_padic_core (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p) (m : ℕ)
         (Set.injOn_of_injective (@Nat.cast_injective ℚ_[p] _ _)) hfin
     exact Set.Finite.subset hpre hsub
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_padic_core](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_padic_core := @_root_.sml_padic_core_path
+
 
 /--
 [sml_main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-private lemma sml_main {K : Type*} [Field K] [CharZero K] (m : ℕ)
+private lemma sml_main_path {K : Type*} [Field K] [CharZero K] (m : ℕ)
   (c u : ℕ → K) (hc0 : c 0 ≠ 0)
   (hrec : ∀ n, u (n + (m + 1)) =
     ∑ i ∈ Finset.range (m + 1), c i * u (n + i)) :
@@ -862,7 +887,7 @@ private lemma sml_main {K : Type*} [Field K] [CharZero K] (m : ℕ)
   have hinvR : (c 0)⁻¹ ∈ R := by
     apply Subring.subset_closure
     exact Finset.mem_coe.mpr <| Finset.mem_union_right _ <| Finset.mem_singleton_self _
-  have huAll : ∀ n, u n ∈ R := sml_closure_mem (m + 1) c u R hcR huR hrec
+  have huAll : ∀ n, u n ∈ R := sml_closure_mem_path (m + 1) c u R hcR huR hrec
   obtain ⟨p, hp, hp3, phi, hphi⟩ :=
     Subring.exists_injective_ringHom_closure_padicInt S
   let _ : Fact p.Prime := ⟨hp⟩
@@ -904,7 +929,7 @@ private lemma sml_main {K : Type*} [Field K] [CharZero K] (m : ℕ)
     apply IsUnit.of_mul_eq_one (phi cinv)
     change phi (cr 0) * phi cinv = 1
     rw [← map_mul, hprod, map_one]
-  obtain ⟨N, hN, hclasses⟩ := sml_padic_core p hp3 m x gamma hgamma hrecP
+  obtain ⟨N, hN, hclasses⟩ := sml_padic_core_path p hp3 m x gamma hgamma hrecP
   have hzero : ∀ n, x n = 0 ↔ u n = 0 := by
     intro n
     constructor
@@ -921,7 +946,7 @@ private lemma sml_main {K : Type*} [Field K] [CharZero K] (m : ℕ)
         exact hu
       change phi (ur n) = 0
       rw [hur, map_zero]
-  apply sml_assemble u N hN
+  apply main u N hN
   intro a ha
   obtain hall | hfinite := hclasses a ha
   · left
@@ -933,15 +958,18 @@ private lemma sml_main {K : Type*} [Field K] [CharZero K] (m : ℕ)
       exact (hzero _).symm
     rwa [heq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[sml_main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
+-/
+public abbrev MetaMathlibExt.sml_main := @_root_.sml_main_path
+
 
 /--
 [skolemMahlerLech](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/SkolemMahlerLech.lean)
 -/
 @[path]
-lemma skolemMahlerLech
+private lemma skolemMahlerLech_path
   [Field K] [CharZero K]
   {k : ℕ}
   {c u : ℕ → K}
@@ -974,12 +1002,10 @@ lemma skolemMahlerLech
         apply Finset.sum_congr rfl
         intro i _
         congr 1
-      apply sml_shift u
+      apply sml_shift_path u
       simpa only [v] using ih c' v hvrec
-    · exact sml_main m c u hc0 hrec
-
-end MetaMathlibExt
+    · exact sml_main_path m c u hc0 hrec
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

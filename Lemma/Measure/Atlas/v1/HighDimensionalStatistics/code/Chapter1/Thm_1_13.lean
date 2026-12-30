@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_11
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_11
 open MeasureTheory ProbabilityTheory Real Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [bernstein_right_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Thm_1_13.lean)
 -/
 @[path]
-lemma bernstein_right_tail
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -95,11 +98,17 @@ lemma bernstein_right_tail
     _ ≤ exp (-(↑n / 2 * min (t ^ 2 / lambda ^ 2) (t / lambda))) :=
       exp_le_exp.mpr step3
 
+
+/--
+[bernstein_right_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Thm_1_13.lean)
+-/
+public abbrev bernstein_right_tail := @_root_.main
+
 /--
 [bernstein_left_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Thm_1_13.lean)
 -/
 @[path]
-lemma bernstein_left_tail
+private lemma bernstein_left_tail_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -186,11 +195,17 @@ lemma bernstein_left_tail
     _ ≤ exp (-(↑n / 2 * min (t ^ 2 / lambda ^ 2) (t / lambda))) :=
       exp_le_exp.mpr step3
 
+
+/--
+[bernstein_left_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Thm_1_13.lean)
+-/
+public abbrev bernstein_left_tail := @_root_.bernstein_left_tail_path
+
 /--
 [theorem_1_13_bernstein_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Thm_1_13.lean)
 -/
 @[path]
-lemma theorem_1_13_bernstein_inequality
+private lemma theorem_1_13_bernstein_inequality_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -213,8 +228,9 @@ lemma theorem_1_13_bernstein_inequality
     intro i s hs
     exact (h_sub_exp i).2.2.2 s hs
   exact max_le
-    (bernstein_right_tail hn ht hlam h_indep h_meas h_mgf h_int)
-    (bernstein_left_tail hn ht hlam h_indep h_meas h_mgf h_int)
+    (main hn ht hlam h_indep h_meas h_mgf h_int)
+    (bernstein_left_tail_path hn ht hlam h_indep h_meas h_mgf h_int)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

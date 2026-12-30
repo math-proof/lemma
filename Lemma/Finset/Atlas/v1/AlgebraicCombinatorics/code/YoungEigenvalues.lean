@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.AlgebraicCombinatorics.code.YoungEigenvalues
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.AlgebraicCombinatorics.code.YoungEigenvalues
 open YoungEigenvalues
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace YoungEigenvalues
 
 /--
 [p_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma p_mono
+private lemma main
   [AddCommGroup V]
   [Module ℝ V]
   {n : ℕ} :
@@ -34,15 +35,18 @@ lemma p_mono
     exact (Multiset.cons_inj_right 1).mp this
   exact Nat.Partition.ext heq
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[p_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.p_mono := @_root_.main
+
 
 /--
 [p_le_p](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma p_le_p
+private lemma p_le_p_path
   [AddCommGroup V]
   [Module ℝ V]
   {a b : ℕ}
@@ -53,17 +57,20 @@ lemma p_le_p
 -- proof
   induction h with
   | refl => exact le_refl _
-  | step h ih => exact le_trans ih (p_mono _)
+  | step h ih => exact le_trans ih (main _)
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[p_le_p](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.p_le_p := @_root_.p_le_p_path
+
 
 /--
 [kerDimDiff_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma kerDimDiff_pos
+private lemma kerDimDiff_pos_path
   [AddCommGroup V]
   [Module ℝ V]
   {s : ℕ}
@@ -74,15 +81,18 @@ lemma kerDimDiff_pos
 -- proof
   simp only [kerDimDiff, if_neg (by omega : ¬ s = 0)]
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[kerDimDiff_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.kerDimDiff_pos := @_root_.kerDimDiff_pos_path
+
 
 /--
 [kerDimDiff_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma kerDimDiff_sum_eq
+private lemma kerDimDiff_sum_eq_path
   [AddCommGroup V]
   [Module ℝ V]
   {n : ℕ}
@@ -97,19 +107,22 @@ lemma kerDimDiff_sum_eq
   | zero => simp [kerDimDiff]
   | succ k ih =>
     simp only [Nat.succ_sub_one] at ih ⊢
-    rw [Finset.sum_range_succ, ih, kerDimDiff_pos (by omega : 1 ≤ k + 1)]
+    rw [Finset.sum_range_succ, ih, kerDimDiff_pos_path (by omega : 1 ≤ k + 1)]
     simp only [Nat.succ_sub_one, Nat.add_sub_cancel]
-    exact Nat.add_sub_cancel' (p_mono k)
+    exact Nat.add_sub_cancel' (main k)
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[kerDimDiff_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.kerDimDiff_sum_eq := @_root_.kerDimDiff_sum_eq_path
+
 
 /--
 [eigenspace_id_add_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma eigenspace_id_add_eq
+private lemma eigenspace_id_add_eq_path
   [AddCommGroup V]
   [Module ℝ V]
   [AddCommGroup W]
@@ -131,15 +144,18 @@ lemma eigenspace_id_add_eq
       _ = w + (s • w - w) := by rw [sub_smul, one_smul]
       _ = s • w := by abel
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[eigenspace_id_add_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.eigenspace_id_add_eq := @_root_.eigenspace_id_add_eq_path
+
 
 /--
 [DU_eigenspace_dim_from_commutation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma DU_eigenspace_dim_from_commutation
+private lemma DU_eigenspace_dim_from_commutation_path
   [AddCommGroup V]
   [Module ℝ V]
   {j : ℕ}
@@ -172,7 +188,7 @@ lemma DU_eigenspace_dim_from_commutation
     ext w; simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.id_apply, hcomm w]
   have h_shift : Module.End.eigenspace (D.comp U) (↑s : ℝ) =
     Module.End.eigenspace (U_prev.comp D_prev) ((↑s : ℝ) - 1) := by
-    rw [hDU_eq]; exact eigenspace_id_add_eq (U_prev.comp D_prev) (↑s : ℝ)
+    rw [hDU_eq]; exact eigenspace_id_add_eq_path (U_prev.comp D_prev) (↑s : ℝ)
   conv_lhs => rw [h_shift]
   by_cases hs1 : s = 1
   ·
@@ -187,7 +203,7 @@ lemma DU_eigenspace_dim_from_commutation
     rw [hrange, finrank_top] at hrnk
     rw [hdim0, hdim1] at hrnk
     show Module.finrank ℝ ↥(LinearMap.ker D_prev) = kerDimDiff (j - 1)
-    rw [kerDimDiff_pos (by omega)]
+    rw [kerDimDiff_pos_path (by omega)]
     have hjj : j - 1 - 1 = j - 2 := by omega
     rw [hjj]; omega
   ·
@@ -206,15 +222,18 @@ lemma DU_eigenspace_dim_from_commutation
     have h1 : j - 1 - (s - 1) = j - s := by omega
     rw [h1]
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[DU_eigenspace_dim_from_commutation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.DU_eigenspace_dim_from_commutation := @_root_.DU_eigenspace_dim_from_commutation_path
+
 
 /--
 [abstract_eigenvalue_multiplicities](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma abstract_eigenvalue_multiplicities
+private lemma abstract_eigenvalue_multiplicities_path
   [AddCommGroup V]
   [Module ℝ V]
   {j : ℕ}
@@ -249,7 +268,7 @@ lemma abstract_eigenvalue_multiplicities
   have hDU_eig : ∀ s : ℕ, 1 ≤ s → s ≤ j →
     Module.finrank ℝ ↥(Module.End.eigenspace (D.comp U) (↑s : ℝ)) =
       kerDimDiff (j - s) :=
-    DU_eigenspace_dim_from_commutation j hj hdim1 U D U_prev D_prev
+    DU_eigenspace_dim_from_commutation_path j hj hdim1 U D U_prev D_prev
       hcomm hdim0 hU_prev_inj hD_prev_surj hDpUp_eig
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [Module.End.eigenspace_zero]
@@ -303,19 +322,22 @@ lemma abstract_eigenvalue_multiplicities
       (by rw [neg_mul_neg]; exact Real.mul_self_sqrt (Nat.cast_nonneg s))).finrank_eq]
     exact hDU_eig s hs hsj
   ·
-    rw [kerDimDiff_sum_eq j (by omega)]
-    have : p (j - 1) ≤ p j := p_le_p (by omega)
+    rw [kerDimDiff_sum_eq_path j (by omega)]
+    have : p (j - 1) ≤ p j := p_le_p_path (by omega)
     omega
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[abstract_eigenvalue_multiplicities](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.abstract_eigenvalue_multiplicities := @_root_.abstract_eigenvalue_multiplicities_path
+
 
 /--
 [finrank_partitionSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma finrank_partitionSpace
+private lemma finrank_partitionSpace_path
   [AddCommGroup V]
   [Module ℝ V]
   {j : ℕ} :
@@ -327,15 +349,18 @@ lemma finrank_partitionSpace
     Module.finrank_pi_fintype, Finset.sum_const, Module.finrank_self,
     smul_eq_mul, mul_one, Finset.card_univ]
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[finrank_partitionSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.finrank_partitionSpace := @_root_.finrank_partitionSpace_path
+
 
 /--
 [young_lattice_eigenvalue_multiplicities](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma young_lattice_eigenvalue_multiplicities
+private lemma young_lattice_eigenvalue_multiplicities_path
   [AddCommGroup V]
   [Module ℝ V]
   {j : ℕ}
@@ -354,23 +379,26 @@ lemma young_lattice_eigenvalue_multiplicities
 -- imply
   Module.finrank ℝ ↥((adjOp₂ U D).eigenspace 0) = p j - p (j - 1) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (√(↑s))) = kerDimDiff (j - s)) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (-(√(↑s)))) = kerDimDiff (j - s)) ∧ (p j - p (j - 1) + 2 * (Finset.range j).sum kerDimDiff = p (j - 1) + p j) :=
 -- proof
-  abstract_eigenvalue_multiplicities j hj
+  abstract_eigenvalue_multiplicities_path j hj
     (PartitionSpace (j - 1)) (PartitionSpace j)
-    (finrank_partitionSpace (j - 1)) (finrank_partitionSpace j)
+    (finrank_partitionSpace_path (j - 1)) (finrank_partitionSpace_path j)
     U D hU_inj hD_surj
     U_prev D_prev hcomm
-    (finrank_partitionSpace (j - 2))
+    (finrank_partitionSpace_path (j - 2))
     hU_prev_inj hD_prev_surj hDpUp_eig
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[young_lattice_eigenvalue_multiplicities](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.young_lattice_eigenvalue_multiplicities := @_root_.young_lattice_eigenvalue_multiplicities_path
+
 
 /--
 [eigenspace_dim_of_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma eigenspace_dim_of_id
+private lemma eigenspace_dim_of_id_path
   [AddCommGroup V]
   [Module ℝ V]
   {F : YoungLatticeFamily} :
@@ -388,17 +416,20 @@ lemma eigenspace_dim_of_id
     ext w
     simp only [Module.End.mem_eigenspace_iff, LinearMap.id_apply, one_smul, Submodule.mem_top,
       iff_true]
-  rw [this, finrank_top, finrank_partitionSpace]
+  rw [this, finrank_top, finrank_partitionSpace_path]
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[eigenspace_dim_of_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.eigenspace_dim_of_id := @_root_.eigenspace_dim_of_id_path
+
 
 /--
 [DU_eigenspace_dim_induction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma DU_eigenspace_dim_induction
+private lemma DU_eigenspace_dim_induction_path
   [AddCommGroup V]
   [Module ℝ V]
   {F : YoungLatticeFamily} :
@@ -409,37 +440,40 @@ lemma DU_eigenspace_dim_induction
   induction k with
   | zero =>
     intro s hs hsle
-    have result := DU_eigenspace_dim_from_commutation 2 (by omega)
-      (finrank_partitionSpace 1)
+    have result := DU_eigenspace_dim_from_commutation_path 2 (by omega)
+      (finrank_partitionSpace_path 1)
       (F.ops 1).U (F.ops 1).D
       (F.ops 0).U (F.ops 0).D
       (F.hcomm 0)
-      (finrank_partitionSpace 0)
+      (finrank_partitionSpace_path 0)
       (F.ops 0).hU_inj (F.ops 0).hD_surj
-      (eigenspace_dim_of_id F)
+      (eigenspace_dim_of_id_path F)
     exact result s hs hsle
   | succ n ih =>
     intro s hs hsle
-    exact DU_eigenspace_dim_from_commutation (n + 3) (by omega)
-      (finrank_partitionSpace (n + 2))
+    exact DU_eigenspace_dim_from_commutation_path (n + 3) (by omega)
+      (finrank_partitionSpace_path (n + 2))
       (F.ops (n + 2)).U (F.ops (n + 2)).D
       (F.ops (n + 1)).U (F.ops (n + 1)).D
       (F.hcomm (n + 1))
-      (finrank_partitionSpace (n + 1))
+      (finrank_partitionSpace_path (n + 1))
       (F.ops (n + 1)).hU_inj (F.ops (n + 1)).hD_surj
       (by intro t ht1 ht2
         exact ih t ht1 (by omega))
       s hs hsle
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[DU_eigenspace_dim_induction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.DU_eigenspace_dim_induction := @_root_.DU_eigenspace_dim_induction_path
+
 
 /--
 [DU_eigenspace_dim_all_levels](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma DU_eigenspace_dim_all_levels
+private lemma DU_eigenspace_dim_all_levels_path
   [AddCommGroup V]
   [Module ℝ V]
   {F : YoungLatticeFamily}
@@ -448,18 +482,21 @@ lemma DU_eigenspace_dim_all_levels
   ∀ s : ℕ, 1 ≤ s → s ≤ k + 1 → Module.finrank ℝ ↥(Module.End.eigenspace ((F.ops k).D.comp (F.ops k).U) (↑s : ℝ)) = kerDimDiff (k + 1 - s) := by
 -- proof
   cases k with
-  | zero => exact eigenspace_dim_of_id F
-  | succ m => exact DU_eigenspace_dim_induction F m
+  | zero => exact eigenspace_dim_of_id_path F
+  | succ m => exact DU_eigenspace_dim_induction_path F m
 
-end YoungEigenvalues
 
-namespace YoungEigenvalues
+/--
+[DU_eigenspace_dim_all_levels](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.DU_eigenspace_dim_all_levels := @_root_.DU_eigenspace_dim_all_levels_path
+
 
 /--
 [young_lattice_eigenvalues_closed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-lemma young_lattice_eigenvalues_closed
+private lemma young_lattice_eigenvalues_closed_path
   [AddCommGroup V]
   [Module ℝ V]
   {F : YoungLatticeFamily}
@@ -508,7 +545,7 @@ lemma young_lattice_eigenvalues_closed
       have hrnk := (F.ops 0).D.finrank_range_add_finrank_ker
       have hrange : LinearMap.range (F.ops 0).D = ⊤ :=
         LinearMap.range_eq_top.mpr (F.ops 0).hD_surj
-      rw [hrange, finrank_top, finrank_partitionSpace, finrank_partitionSpace] at hrnk
+      rw [hrange, finrank_top, finrank_partitionSpace_path, finrank_partitionSpace_path] at hrnk
       omega
     ·
       intro s hs1 hs2
@@ -526,7 +563,7 @@ lemma young_lattice_eigenvalues_closed
         ext w
         simp only [Module.End.mem_eigenspace_iff, LinearMap.id_apply, Nat.cast_one,
           one_smul, Submodule.mem_top, iff_true]
-      rw [this, finrank_top, finrank_partitionSpace]
+      rw [this, finrank_top, finrank_partitionSpace_path]
     ·
       intro s hs1 hs2
       have hs_eq : s = 1 := by omega
@@ -543,35 +580,40 @@ lemma young_lattice_eigenvalues_closed
         ext w
         simp only [Module.End.mem_eigenspace_iff, LinearMap.id_apply, Nat.cast_one,
           one_smul, Submodule.mem_top, iff_true]
-      rw [this, finrank_top, finrank_partitionSpace]
+      rw [this, finrank_top, finrank_partitionSpace_path]
     ·
       simp only [Nat.zero_add, Nat.add_sub_cancel]
-      rw [kerDimDiff_sum_eq 1 le_rfl]
+      rw [kerDimDiff_sum_eq_path 1 le_rfl]
       simp only [Nat.sub_self, kerDimDiff_zero]
-      have : p 0 ≤ p 1 := p_le_p (by omega)
+      have : p 0 ≤ p 1 := p_le_p_path (by omega)
       omega
   | succ m =>
     cases m with
     | zero =>
-      exact young_lattice_eigenvalue_multiplicities 2 (by omega)
+      exact young_lattice_eigenvalue_multiplicities_path 2 (by omega)
         (F.ops 1).U (F.ops 1).D (F.ops 1).hU_inj (F.ops 1).hD_surj
         (F.ops 0).U (F.ops 0).D (F.hcomm 0) (F.ops 0).hU_inj (F.ops 0).hD_surj
-        (DU_eigenspace_dim_all_levels F 0)
+        (DU_eigenspace_dim_all_levels_path F 0)
     | succ k =>
-      exact young_lattice_eigenvalue_multiplicities (k + 3) (by omega)
+      exact young_lattice_eigenvalue_multiplicities_path (k + 3) (by omega)
         (F.ops (k + 2)).U (F.ops (k + 2)).D
         (F.ops (k + 2)).hU_inj (F.ops (k + 2)).hD_surj
         (F.ops (k + 1)).U (F.ops (k + 1)).D
         (F.hcomm (k + 1)) (F.ops (k + 1)).hU_inj (F.ops (k + 1)).hD_surj
-        (DU_eigenspace_dim_all_levels F (k + 1))
-end YoungEigenvalues
+        (DU_eigenspace_dim_all_levels_path F (k + 1))
+
+
+/--
+[young_lattice_eigenvalues_closed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
+-/
+public abbrev YoungEigenvalues.young_lattice_eigenvalues_closed := @_root_.young_lattice_eigenvalues_closed_path
 
 
 /--
 [kerDimDiff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/YoungEigenvalues.lean)
 -/
 @[path]
-private lemma kerDimDiff_zero_eq
+private lemma kerDimDiff_zero_eq_path
   [AddCommGroup V]
   [Module ℝ V] :
 -- imply
@@ -581,3 +623,4 @@ private lemma kerDimDiff_zero_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

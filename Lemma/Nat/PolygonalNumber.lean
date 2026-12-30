@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.NumberTheory.PolygonalNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.NumberTheory.PolygonalNumber
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [two_choose_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-private lemma two_choose_add (n : ℕ) : 2 * (Nat.choose n 2) + n = n ^ 2 := by
+private lemma main (n : ℕ) : 2 * (Nat.choose n 2) + n = n ^ 2 := by
   induction n with
   | zero => decide
   | succ n ih =>
@@ -19,15 +20,19 @@ private lemma two_choose_add (n : ℕ) : 2 * (Nat.choose n 2) + n = n ^ 2 := by
     have hsq : (n + 1) ^ 2 = n ^ 2 + 2 * n + 1 := by ring
     omega
 
-end Nat
 
-namespace Nat
+/--
+[two_choose_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev Nat.two_choose_add := @_root_.main
+
+
 
 /--
 [polygonalNumber_at_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-lemma polygonalNumber_at_two
+private lemma polygonalNumber_at_two_path
   {s : ℕ}
 -- given
   (hs : 3 ≤ s) :
@@ -38,15 +43,19 @@ lemma polygonalNumber_at_two
   simp only [polygonalNumber, hc]
   omega
 
-end Nat
 
-namespace Nat
+/--
+[polygonalNumber_at_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev Nat.polygonalNumber_at_two := @_root_.polygonalNumber_at_two_path
+
+
 
 /--
 [polygonalNumber_at_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-lemma polygonalNumber_at_three
+private lemma polygonalNumber_at_three_path
   {s : ℕ}
 -- given
   (hs : 3 ≤ s) :
@@ -57,15 +66,19 @@ lemma polygonalNumber_at_three
   simp only [polygonalNumber, hc]
   omega
 
-end Nat
 
-namespace Nat
+/--
+[polygonalNumber_at_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev Nat.polygonalNumber_at_three := @_root_.polygonalNumber_at_three_path
+
+
 
 /--
 [polygonalNumber_at_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-lemma polygonalNumber_at_four
+private lemma polygonalNumber_at_four_path
   {s : ℕ}
 -- given
   (hs : 3 ≤ s) :
@@ -76,91 +89,118 @@ lemma polygonalNumber_at_four
   simp [polygonalNumber, hc]
   omega
 
-end Nat
 
-namespace Nat
+/--
+[polygonalNumber_at_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev Nat.polygonalNumber_at_four := @_root_.polygonalNumber_at_four_path
+
+
 
 /--
 [polygonalNumber_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-lemma polygonalNumber_three
+private lemma polygonalNumber_three_path
   {n : ℕ} :
 -- imply
   polygonalNumber 3 n = n * (n + 1) / 2 := by
 -- proof
-  have h4 : 2 * (Nat.choose n 2) + n = n ^ 2 := two_choose_add n
+  have h4 : 2 * (Nat.choose n 2) + n = n ^ 2 := main n
   have hmul : n * (n + 1) = n ^ 2 + n := by ring
   simp [polygonalNumber]
   omega
 
-end Nat
 
-namespace Nat
+/--
+[polygonalNumber_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev Nat.polygonalNumber_three := @_root_.polygonalNumber_three_path
+
+
 
 /--
 [polygonalNumber_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-lemma polygonalNumber_four
+private lemma polygonalNumber_four_path
   (n : ℕ) :
 -- imply
   polygonalNumber 4 n = n ^ 2 := by
 -- proof
-  simpa [polygonalNumber] using two_choose_add n
+  simpa [polygonalNumber] using main n
 
-end Nat
 
-namespace Nat
+/--
+[polygonalNumber_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev Nat.polygonalNumber_four := @_root_.polygonalNumber_four_path
+
+
 
 /--
 [polygonalNumber_five](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-lemma polygonalNumber_five
+private lemma polygonalNumber_five_path
   {n : ℕ} :
 -- imply
   polygonalNumber 5 n = (3 * n ^ 2 - n) / 2 := by
 -- proof
-  have h4 : 2 * (Nat.choose n 2) + n = n ^ 2 := two_choose_add n
+  have h4 : 2 * (Nat.choose n 2) + n = n ^ 2 := main n
   simp [polygonalNumber]
   omega
 
-end Nat
 
-namespace Nat
+/--
+[polygonalNumber_five](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev Nat.polygonalNumber_five := @_root_.polygonalNumber_five_path
+
+
 
 /--
 [polygonalNumber_six](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-lemma polygonalNumber_six
+private lemma polygonalNumber_six_path
   {n : ℕ} :
 -- imply
   polygonalNumber 6 n = 2 * n ^ 2 - n := by
 -- proof
-  have h4 : 2 * (Nat.choose n 2) + n = n ^ 2 := two_choose_add n
+  have h4 : 2 * (Nat.choose n 2) + n = n ^ 2 := main n
   simp [polygonalNumber]
   omega
 
-end Nat
+
+/--
+[polygonalNumber_six](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev Nat.polygonalNumber_six := @_root_.polygonalNumber_six_path
+
 
 /--
 [polygonalNumber_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-private lemma polygonalNumber_zero_eq
+private lemma polygonalNumber_zero_eq_path
   {s : ℕ} :
 -- imply
   polygonalNumber s 0 = 0 := by
 -- proof
   apply Nat.polygonalNumber_zero s
 
+
+/--
+[polygonalNumber_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
+-/
+public abbrev polygonalNumber_zero_eq := @_root_.polygonalNumber_zero_eq_path
+
 /--
 [polygonalNumber_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PolygonalNumber.lean)
 -/
 @[path]
-private lemma polygonalNumber_one_eq
+private lemma polygonalNumber_one_eq_path
   {s : ℕ} :
 -- imply
   polygonalNumber s 1 = 1 := by
@@ -169,4 +209,4 @@ private lemma polygonalNumber_one_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

@@ -1,97 +1,148 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.ECDLP.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.ECDLP.Part4
 open Finset Real Filter Asymptotics MeasureTheory
 open Complex
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [prime_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma prime_101
+private lemma main
 -- imply
   Nat.Prime 101 := by
 -- proof
 decide
 
+
+/--
+[prime_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev prime_101 := @_root_.main
+
 /--
 [ex_9_1_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma ex_9_1_pow
+private lemma ex_9_1_pow_path
 -- imply
   (3 : ZMod 101) ^ 24 = 37 := by
 -- proof
 decide
 
+
+/--
+[ex_9_1_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev ex_9_1_pow := @_root_.ex_9_1_pow_path
+
 /--
 [card_units_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma card_units_101
+private lemma card_units_101_path
 -- imply
   Fintype.card (ZMod 101)ˣ = 100 := by
 -- proof
   rw [ZMod.card_units_eq_totient]
   decide
 
+
+/--
+[card_units_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev card_units_101 := @_root_.card_units_101_path
+
 /--
 [order_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma order_factorization
+private lemma order_factorization_path
 -- imply
   (100 : ℕ) = 2 ^ 2 * 5 ^ 2 := by
 -- proof
 norm_num
 section Example_9_2
 
+
+/--
+[order_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev order_factorization := @_root_.order_factorization_path
+
 /--
 [ex_9_2_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma ex_9_2_mul
+private lemma ex_9_2_mul_path
 -- imply
   (46 : ZMod 101) * 3 = 37 := by
 -- proof
 decide
 
+
+/--
+[ex_9_2_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev ex_9_2_mul := @_root_.ex_9_2_mul_path
+
 /--
 [card_ZMod_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma card_ZMod_101
+private lemma card_ZMod_101_path
 -- imply
   Fintype.card (ZMod 101) = 101 :=
 -- proof
   ZMod.card 101
 
+
+/--
+[card_ZMod_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev card_ZMod_101 := @_root_.card_ZMod_101_path
+
 /--
 [prime_order_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma prime_order_101
+private lemma prime_order_101_path
 -- imply
   Nat.Prime 101 := by
 -- proof
 decide
 
+
+/--
+[prime_order_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev prime_order_101 := @_root_.prime_order_101_path
+
 /--
 [inv_3_mod_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma inv_3_mod_101
+private lemma inv_3_mod_101_path
 -- imply
   (3 : ZMod 101)⁻¹ = 34 := by
 -- proof
 decide
 
+
+/--
+[inv_3_mod_101](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev inv_3_mod_101 := @_root_.inv_3_mod_101_path
+
 /--
 [ex_9_2_via_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma ex_9_2_via_inv
+private lemma ex_9_2_via_inv_path
 -- imply
   (34 : ZMod 101) * 37 = 46 := by
 -- proof
@@ -100,22 +151,34 @@ end Example_9_2
 open Finset Real Filter Asymptotics MeasureTheory
 section Theorem_9_3
 
+
+/--
+[ex_9_2_via_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev ex_9_2_via_inv := @_root_.ex_9_2_via_inv_path
+
 /--
 [birthdayProb_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma birthdayProb_zero
+private lemma birthdayProb_zero_path
   {N : ℕ} :
 -- imply
   birthdayProb N 0 = 1 := by
 -- proof
   simp [birthdayProb]
 
+
+/--
+[birthdayProb_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev birthdayProb_zero := @_root_.birthdayProb_zero_path
+
 /--
 [birthdayProb_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma birthdayProb_succ
+private lemma birthdayProb_succ_path
   {N : ℕ}
   {n : ℕ} :
 -- imply
@@ -123,11 +186,17 @@ lemma birthdayProb_succ
 -- proof
   simp [birthdayProb, Finset.prod_range_succ]
 
+
+/--
+[birthdayProb_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev birthdayProb_succ := @_root_.birthdayProb_succ_path
+
 /--
 [factor_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma factor_pos
+private lemma factor_pos_path
   {N : ℕ}
   {i : ℕ}
 -- given
@@ -138,11 +207,17 @@ lemma factor_pos
 -- proof
   rw [sub_pos, div_lt_one (Nat.cast_pos.mpr hN)]; exact_mod_cast hi
 
+
+/--
+[factor_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev factor_pos := @_root_.factor_pos_path
+
 /--
 [birthdayProb_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma birthdayProb_pos
+private lemma birthdayProb_pos_path
   {N : ℕ}
   {n : ℕ}
 -- given
@@ -152,13 +227,19 @@ lemma birthdayProb_pos
   0 < birthdayProb N n := by
 -- proof
   unfold birthdayProb; apply Finset.prod_pos
-  intro i hi; rw [Finset.mem_range] at hi; exact factor_pos hN (by omega)
+  intro i hi; rw [Finset.mem_range] at hi; exact factor_pos_path hN (by omega)
+
+
+/--
+[birthdayProb_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev birthdayProb_pos := @_root_.birthdayProb_pos_path
 
 /--
 [birthdayProb_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma birthdayProb_le_one
+private lemma birthdayProb_le_one_path
   {N : ℕ}
   {n : ℕ}
 -- given
@@ -168,15 +249,21 @@ lemma birthdayProb_le_one
   birthdayProb N n ≤ 1 := by
 -- proof
   unfold birthdayProb; apply Finset.prod_le_one
-  · intro i hi; rw [Finset.mem_range] at hi; exact le_of_lt (factor_pos hN (by omega))
+  · intro i hi; rw [Finset.mem_range] at hi; exact le_of_lt (factor_pos_path hN (by omega))
   · intro i hi; rw [Finset.mem_range] at hi
     linarith [show (0 : ℝ) ≤ (↑(i + 1) : ℝ) / ↑N from by positivity]
+
+
+/--
+[birthdayProb_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev birthdayProb_le_one := @_root_.birthdayProb_le_one_path
 
 /--
 [log_factor_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma log_factor_le
+private lemma log_factor_le_path
   {N : ℕ}
   {i : ℕ}
 -- given
@@ -185,15 +272,21 @@ lemma log_factor_le
 -- imply
   Real.log (1 - (↑(i + 1) : ℝ) / ↑N) ≤ -(↑(i + 1) : ℝ) / ↑N := by
 -- proof
-  have h1 : 0 < 1 - (↑(i + 1) : ℝ) / ↑N := factor_pos hN hi
+  have h1 : 0 < 1 - (↑(i + 1) : ℝ) / ↑N := factor_pos_path hN hi
   have h2 := Real.log_le_sub_one_of_pos h1
   linarith [show 1 - (↑(i + 1) : ℝ) / ↑N - 1 = -(↑(i + 1) : ℝ) / ↑N from by ring]
+
+
+/--
+[log_factor_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev log_factor_le := @_root_.log_factor_le_path
 
 /--
 [sum_range_succ_cast](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma sum_range_succ_cast
+private lemma sum_range_succ_cast_path
   {n : ℕ} :
 -- imply
   ∑ i ∈ Finset.range n, (↑(i + 1) : ℝ) = ↑n * (↑n + 1) / 2 := by
@@ -202,11 +295,17 @@ lemma sum_range_succ_cast
   | zero => simp
   | succ k ih => rw [Finset.sum_range_succ, ih]; push_cast; ring
 
+
+/--
+[sum_range_succ_cast](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev sum_range_succ_cast := @_root_.sum_range_succ_cast_path
+
 /--
 [birthdayProb_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma birthdayProb_le_exp
+private lemma birthdayProb_le_exp_path
   {N : ℕ}
   {n : ℕ}
 -- given
@@ -215,24 +314,30 @@ lemma birthdayProb_le_exp
 -- imply
   birthdayProb N n ≤ Real.exp (-(↑n * (↑n + 1) / (2 * ↑N))) := by
 -- proof
-  rw [← Real.log_le_iff_le_exp (birthdayProb_pos hN hn)]
+  rw [← Real.log_le_iff_le_exp (birthdayProb_pos_path hN hn)]
   unfold birthdayProb
   rw [Real.log_prod (fun i hi => by
-    rw [Finset.mem_range] at hi; exact ne_of_gt (factor_pos hN (by omega)))]
+    rw [Finset.mem_range] at hi; exact ne_of_gt (factor_pos_path hN (by omega)))]
   calc ∑ i ∈ Finset.range n, Real.log (1 - (↑(i + 1) : ℝ) / ↑N)
     ≤ ∑ i ∈ Finset.range n, (-(↑(i + 1) : ℝ) / ↑N) := by
       apply Finset.sum_le_sum; intro i hi; rw [Finset.mem_range] at hi
-      exact log_factor_le hN (by omega)
+      exact log_factor_le_path hN (by omega)
     _ = -(↑n * (↑n + 1) / (2 * ↑N)) := by
       simp_rw [show ∀ i : ℕ, -(↑(i + 1) : ℝ) / (↑N : ℝ) = -(↑(i + 1) : ℝ) * ((↑N : ℝ)⁻¹)
         from fun i => by ring]
-      rw [← Finset.sum_mul, Finset.sum_neg_distrib, sum_range_succ_cast]; ring
+      rw [← Finset.sum_mul, Finset.sum_neg_distrib, sum_range_succ_cast_path]; ring
+
+
+/--
+[birthdayProb_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev birthdayProb_le_exp := @_root_.birthdayProb_le_exp_path
 
 /--
 [birthdayProb_le_exp_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma birthdayProb_le_exp_sq
+private lemma birthdayProb_le_exp_sq_path
   {N : ℕ}
   {n : ℕ}
 -- given
@@ -242,17 +347,23 @@ lemma birthdayProb_le_exp_sq
   birthdayProb N n ≤ Real.exp (-((↑n : ℝ) ^ 2 / (2 * ↑N))) :=
 -- proof
   calc birthdayProb N n
-    ≤ Real.exp (-(↑n * (↑n + 1) / (2 * ↑N))) := birthdayProb_le_exp hN hn
+    ≤ Real.exp (-(↑n * (↑n + 1) / (2 * ↑N))) := birthdayProb_le_exp_path hN hn
     _ ≤ Real.exp (-((↑n : ℝ) ^ 2 / (2 * ↑N))) := by
       apply Real.exp_le_exp_of_le; apply neg_le_neg
       apply div_le_div_of_nonneg_right _ (by positivity : (0 : ℝ) < 2 * ↑N).le
       nlinarith [sq_nonneg (n : ℝ)]
 
+
+/--
+[birthdayProb_le_exp_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev birthdayProb_le_exp_sq := @_root_.birthdayProb_le_exp_sq_path
+
 /--
 [gaussian_integral_half_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma gaussian_integral_half_line
+private lemma gaussian_integral_half_line_path
   {N : ℝ}
 -- given
   (hN : 0 < N) :
@@ -267,11 +378,17 @@ lemma gaussian_integral_half_line
       rw [show (4 : ℝ) = 2 ^ 2 from by norm_num]; exact Real.sqrt_sq (by norm_num)]
   ring
 
+
+/--
+[gaussian_integral_half_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev gaussian_integral_half_line := @_root_.gaussian_integral_half_line_path
+
 /--
 [gaussian_sum_asymptotic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma gaussian_sum_asymptotic
+private lemma gaussian_sum_asymptotic_path
 -- imply
   (fun N : ℕ => ∑ n ∈ Finset.range N, Real.exp (-((↑n : ℝ) ^ 2 / (2 * ↑N)))) ~[atTop] (fun N : ℕ => √(π * ↑N / 2)) := by
 -- proof
@@ -388,24 +505,36 @@ lemma gaussian_sum_asymptotic
         (by positivity : (0 : ℝ) < π))
   exact hO.trans_isLittleO ho
 
+
+/--
+[gaussian_sum_asymptotic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev gaussian_sum_asymptotic := @_root_.gaussian_sum_asymptotic_path
+
 /--
 [expectedRho_le_gaussianSum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma expectedRho_le_gaussianSum
+private lemma expectedRho_le_gaussianSum_path
   {N : ℕ}
 -- given
   (hN : 0 < N) :
 -- imply
   expectedRho N ≤ ∑ n ∈ Finset.range N, Real.exp (-((↑n : ℝ) ^ 2 / (2 * ↑N))) :=
 -- proof
-  Finset.sum_le_sum fun n hn => birthdayProb_le_exp_sq hN (Finset.mem_range.mp hn)
+  Finset.sum_le_sum fun n hn => birthdayProb_le_exp_sq_path hN (Finset.mem_range.mp hn)
+
+
+/--
+[expectedRho_le_gaussianSum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev expectedRho_le_gaussianSum := @_root_.expectedRho_le_gaussianSum_path
 
 /--
 [log_one_sub_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma log_one_sub_ge
+private lemma log_one_sub_ge_path
   {x : ℝ}
 -- given
   (hx0 : 0 ≤ x)
@@ -421,11 +550,17 @@ lemma log_one_sub_ge
   have h1 := h.1; simp only [pow_zero, one_mul, div_one] at h1
   rw [show x ^ 2 / (1 - x) = x * x / (1 - x) from by ring]; linarith
 
+
+/--
+[log_one_sub_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev log_one_sub_ge := @_root_.log_one_sub_ge_path
+
 /--
 [log_one_sub_ge'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma log_one_sub_ge'
+private lemma log_one_sub_ge'_path
   {x : ℝ}
 -- given
   (hx0 : 0 ≤ x)
@@ -436,7 +571,7 @@ lemma log_one_sub_ge'
   have h1x : 0 < 1 - x := by linarith
   calc -x - 2*x^2 ≤ -x - x^2/(1-x) := by
     apply sub_le_sub_left; rw [div_le_iff₀ h1x]; nlinarith [sq_nonneg x]
-    _ ≤ Real.log (1-x) := log_one_sub_ge hx0 (by linarith)
+    _ ≤ Real.log (1-x) := log_one_sub_ge_path hx0 (by linarith)
 /-- The expected rho-length `expectedRho N` is asymptotically equivalent to the
 Gaussian sum `∑_{n<N} exp(-n²/(2N))` (via matching upper and lower bounds on each `birthdayProb`). -/
 end Theorem_9_3
@@ -444,11 +579,17 @@ section Algorithm_9_5
 variable {G : Type*} [AddCommGroup G]
 variable {N : ℕ} [NeZero N]
 
+
+/--
+[log_one_sub_ge'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev log_one_sub_ge' := @_root_.log_one_sub_ge'_path
+
 /--
 [pollardRhoStep_preserves_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRhoStep_preserves_invariant
+private lemma pollardRhoStep_preserves_invariant_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -464,11 +605,17 @@ lemma pollardRhoStep_preserves_invariant
   simp only [pollardRhoStep, PollardRhoTriple.IsValid] at *
   rw [add_smul, add_smul, hpart (cfg.h t.γ), ← hinv]; abel
 
+
+/--
+[pollardRhoStep_preserves_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRhoStep_preserves_invariant := @_root_.pollardRhoStep_preserves_invariant_path
+
 /--
 [pollardRho_collision_relation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRho_collision_relation
+private lemma pollardRho_collision_relation_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -493,11 +640,17 @@ lemma pollardRho_collision_relation
     t₂.b • cfg.β - t₁.b • cfg.β := by abel
   rwa [lhs, rhs] at key
 
+
+/--
+[pollardRho_collision_relation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRho_collision_relation := @_root_.pollardRho_collision_relation_path
+
 /--
 [pollardRho_dlog_extraction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRho_dlog_extraction
+private lemma pollardRho_dlog_extraction_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -512,16 +665,22 @@ lemma pollardRho_dlog_extraction
 -- imply
   cfg.β = ((t₂.b - t₁.b)⁻¹ * (t₁.a - t₂.a)) • cfg.α := by
 -- proof
-  have key := pollardRho_collision_relation cfg t₁ t₂ h₁ h₂ hcoll
+  have key := pollardRho_collision_relation_path cfg t₁ t₂ h₁ h₂ hcoll
   have step := congr_arg ((t₂.b - t₁.b)⁻¹ • ·) key
   simp only [← mul_smul] at step
   rwa [ZMod.inv_mul_of_unit _ hinv, one_smul] at step
+
+
+/--
+[pollardRho_dlog_extraction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRho_dlog_extraction := @_root_.pollardRho_dlog_extraction_path
 
 /--
 [pollardRhoIter_preserves_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRhoIter_preserves_invariant
+private lemma pollardRhoIter_preserves_invariant_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -537,13 +696,19 @@ lemma pollardRhoIter_preserves_invariant
 -- proof
   induction n with
   | zero => exact h₀
-  | succ n ih => exact pollardRhoStep_preserves_invariant cfg _ hpart ih
+  | succ n ih => exact pollardRhoStep_preserves_invariant_path cfg _ hpart ih
+
+
+/--
+[pollardRhoIter_preserves_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRhoIter_preserves_invariant := @_root_.pollardRhoIter_preserves_invariant_path
 
 /--
 [pollardRhoIter_gamma_independent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRhoIter_gamma_independent
+private lemma pollardRhoIter_gamma_independent_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -565,11 +730,17 @@ end Algorithm_9_5
 section Theorem_9_7_Shoup
 variable {p : ℕ} [hp : Fact (Nat.Prime p)]
 
+
+/--
+[pollardRhoIter_gamma_independent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRhoIter_gamma_independent := @_root_.pollardRhoIter_gamma_independent_path
+
 /--
 [card_roots_affine_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma card_roots_affine_le_one
+private lemma card_roots_affine_le_one_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {ab : ZMod p × ZMod p}
@@ -595,11 +766,17 @@ lemma card_roots_affine_le_one
     have h2' : a * t₂ = -b := by rwa [add_eq_zero_iff_eq_neg] at h2
     exact mul_left_cancel₀ ha (h1'.trans h2'.symm)
 
+
+/--
+[card_roots_affine_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev card_roots_affine_le_one := @_root_.card_roots_affine_le_one_path
+
 /--
 [card_collision_pair_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma card_collision_pair_le_one
+private lemma card_collision_pair_le_one_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {f g : ZMod p × ZMod p}
@@ -617,15 +794,21 @@ lemma card_collision_pair_le_one
       have : f.1 * t + f.2 - (g.1 * t + g.2) = 0 := by linear_combination h
       exact sub_eq_zero.mp this
   simp_rw [heq]
-  apply card_roots_affine_le_one
+  apply card_roots_affine_le_one_path
   intro h; apply hfg
   exact Prod.ext (sub_eq_zero.mp (congr_arg Prod.fst h)) (sub_eq_zero.mp (congr_arg Prod.snd h))
+
+
+/--
+[card_collision_pair_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev card_collision_pair_le_one := @_root_.card_collision_pair_le_one_path
 
 /--
 [card_lt_pairs_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma card_lt_pairs_eq
+private lemma card_lt_pairs_eq_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ} :
@@ -657,11 +840,17 @@ lemma card_lt_pairs_eq
     cases s with | zero => simp | succ n => simp [Nat.succ_mul]; ring
   omega
 
+
+/--
+[card_lt_pairs_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev card_lt_pairs_eq := @_root_.card_lt_pairs_eq_path
+
 /--
 [choose_two_le_sq_div_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma choose_two_le_sq_div_two
+private lemma choose_two_le_sq_div_two_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ} :
@@ -677,11 +866,17 @@ lemma choose_two_le_sq_div_two
       exact_mod_cast this
     _ = s ^ 2 / 2 := by push_cast; ring
 
+
+/--
+[choose_two_le_sq_div_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev choose_two_le_sq_div_two := @_root_.choose_two_le_sq_div_two_path
+
 /--
 [card_collisionSet_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma card_collisionSet_le
+private lemma card_collisionSet_le_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ}
@@ -703,7 +898,7 @@ lemma card_collisionSet_le
   have h_each : ∀ ij ∈ pairs, (rootSet ij).card ≤ 1 := by
     intro ⟨i, j⟩ hij
     simp only [pairs, Finset.mem_filter, Finset.mem_univ, true_and] at hij
-    exact card_collision_pair_le_one (F i) (F j) hij.2
+    exact card_collision_pair_le_one_path (F i) (F j) hij.2
   have h_sum : ∑ ij ∈ pairs, (rootSet ij).card ≤ pairs.card := by
     calc ∑ ij ∈ pairs, (rootSet ij).card ≤ ∑ ij ∈ pairs, 1 := Finset.sum_le_sum h_each
       _ = pairs.card := by simp
@@ -713,18 +908,24 @@ lemma card_collisionSet_le
     intro ⟨i, j⟩ hij
     simp only [pairs, Finset.mem_filter, Finset.mem_univ, true_and] at hij ⊢
     exact hij.1
-  rw [card_lt_pairs_eq] at h_pairs
+  rw [card_lt_pairs_eq_path] at h_pairs
   calc (collisionSet s F).card
     ≤ (pairs.biUnion rootSet).card := Finset.card_le_card h_sub
     _ ≤ ∑ ij ∈ pairs, (rootSet ij).card := h_biUnion
     _ ≤ pairs.card := h_sum
     _ ≤ s * (s - 1) / 2 := h_pairs
 
+
+/--
+[card_collisionSet_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev card_collisionSet_le := @_root_.card_collisionSet_le_path
+
 /--
 [shoup_bound_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma shoup_bound_le
+private lemma shoup_bound_le_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ}
@@ -734,7 +935,7 @@ lemma shoup_bound_le
 -- proof
   rw [ZMod.card p]
   have hp' : (0 : ℝ) < p := Nat.cast_pos.mpr (Fact.out : Nat.Prime p).pos
-  have h_card := card_collisionSet_le s F
+  have h_card := card_collisionSet_le_path s F
   calc ((collisionSet s F).card : ℝ) / p
     ≤ (s * (s - 1) / 2 : ℕ) / p := by
       apply div_le_div_of_nonneg_right _ hp'.le
@@ -748,11 +949,17 @@ lemma shoup_bound_le
         _ = s ^ 2 / 2 := by push_cast; ring
     _ = s ^ 2 / (2 * p) := by ring
 
+
+/--
+[shoup_bound_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev shoup_bound_le := @_root_.shoup_bound_le_path
+
 /--
 [shoup_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma shoup_bound
+private lemma shoup_bound_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ}
@@ -764,7 +971,7 @@ lemma shoup_bound
 -- proof
   rw [ZMod.card p]
   have hp' : (0 : ℝ) < p := Nat.cast_pos.mpr (Fact.out : Nat.Prime p).pos
-  have h_card := card_collisionSet_le s F
+  have h_card := card_collisionSet_le_path s F
   have h_strict : s * (s - 1) < s * s := by
     have : 0 < s := by omega
     have : s - 1 < s := Nat.sub_lt this Nat.one_pos
@@ -785,11 +992,17 @@ end Theorem_9_7_Shoup
 section Corollary_9_8
 variable {p : ℕ} [hp : Fact (Nat.Prime p)]
 
+
+/--
+[shoup_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev shoup_bound := @_root_.shoup_bound_path
+
 /--
 [corollary_9_8_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_8_sq
+private lemma corollary_9_8_sq_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ}
@@ -800,7 +1013,7 @@ lemma corollary_9_8_sq
   2 * (↑p : ℝ) ≤ (↑s : ℝ) ^ 2 := by
 -- proof
   have hp' : (0 : ℝ) < ↑p := Nat.cast_pos.mpr (Fact.out : Nat.Prime p).pos
-  have h_shoup := shoup_bound_le s F
+  have h_shoup := shoup_bound_le_path s F
   rw [h_det, Finset.card_univ, ZMod.card p] at h_shoup
   have h1 : (1 : ℝ) ≤ (↑s : ℝ) ^ 2 / (2 * ↑p) :=
     calc (1 : ℝ) = (↑p : ℝ) / (↑p : ℝ) := (div_self (ne_of_gt hp')).symm
@@ -808,11 +1021,17 @@ lemma corollary_9_8_sq
   have h2pos : (0 : ℝ) < 2 * ↑p := by positivity
   have := (le_div_iff₀ h2pos).mp h1; linarith
 
+
+/--
+[corollary_9_8_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_8_sq := @_root_.corollary_9_8_sq_path
+
 /--
 [corollary_9_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_8
+private lemma corollary_9_8_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ}
@@ -822,7 +1041,7 @@ lemma corollary_9_8
 -- imply
   √(2 * ↑p) ≤ (↑s : ℝ) := by
 -- proof
-  have h2 := corollary_9_8_sq s F h_det
+  have h2 := corollary_9_8_sq_path s F h_det
   calc √(2 * ↑p) ≤ √((↑s : ℝ) ^ 2) := Real.sqrt_le_sqrt h2
     _ = |↑s| := Real.sqrt_sq_eq_abs ↑s
     _ = ↑s := abs_of_nonneg (Nat.cast_nonneg s)
@@ -830,11 +1049,17 @@ end Corollary_9_8
 section Corollary_9_8_Group
 variable {N : ℕ} [hN : Fact (Nat.Prime N)]
 
+
+/--
+[corollary_9_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_8 := @_root_.corollary_9_8_path
+
 /--
 [corollary_9_8_group](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_8_group
+private lemma corollary_9_8_group_path
   {N : ℕ}
   [hN : Fact (Nat.Prime N)]
   {G : Type*}
@@ -850,15 +1075,21 @@ lemma corollary_9_8_group
   √2 * √(↑(Fintype.card G) : ℝ) ≤ (↑s : ℝ) := by
 -- proof
   rw [hcard]
-  have h := corollary_9_8 s F h_det
+  have h := corollary_9_8_path s F h_det
   calc √2 * √(↑N : ℝ) = √(2 * ↑N) := (Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2) _).symm
     _ ≤ ↑s := h
+
+
+/--
+[corollary_9_8_group](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_8_group := @_root_.corollary_9_8_group_path
 
 /--
 [corollary_9_8_group_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_8_group_sq
+private lemma corollary_9_8_group_sq_path
   {N : ℕ}
   [hN : Fact (Nat.Prime N)]
   {G : Type*}
@@ -874,16 +1105,22 @@ lemma corollary_9_8_group_sq
   2 * (↑(Fintype.card G) : ℝ) ≤ (↑s : ℝ) ^ 2 := by
 -- proof
   rw [hcard]
-  exact corollary_9_8_sq s F h_det
+  exact corollary_9_8_sq_path s F h_det
 end Corollary_9_8_Group
 section Corollary_9_9
 variable {p : ℕ} [hp : Fact (Nat.Prime p)]
+
+
+/--
+[corollary_9_8_group_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_8_group_sq := @_root_.corollary_9_8_group_sq_path
 
 /--
 [corollary_9_9](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_9
+private lemma corollary_9_9_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ}
@@ -902,7 +1139,7 @@ lemma corollary_9_9
     ((collisionSet s F).card : ℝ) / (Fintype.card (ZMod p)) := by
     apply div_le_div_of_nonneg_right _ (by positivity)
     exact_mod_cast Finset.card_le_card h_sub
-  have h_shoup := shoup_bound_le s F
+  have h_shoup := shoup_bound_le_path s F
   have h1 : (1 : ℝ) / 2 ≤ (↑s : ℝ) ^ 2 / (2 * ↑p) :=
     le_trans h_mc (le_trans h_success_le_collision h_shoup)
   have h2pos : (0 : ℝ) < 2 * ↑p := by positivity
@@ -918,11 +1155,17 @@ lemma corollary_9_9
 end Corollary_9_9
 section LargestPrimeFactor
 
+
+/--
+[corollary_9_9](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_9 := @_root_.corollary_9_9_path
+
 /--
 [largestPrimeFactor_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma largestPrimeFactor_prime
+private lemma largestPrimeFactor_prime_path
   {N : ℕ}
 -- given
   (hN : 1 < N) :
@@ -932,11 +1175,17 @@ lemma largestPrimeFactor_prime
   have h := Finset.max'_mem _ (Nat.nonempty_primeFactors.mpr hN)
   exact (Nat.mem_primeFactors.mp h).1
 
+
+/--
+[largestPrimeFactor_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev largestPrimeFactor_prime := @_root_.largestPrimeFactor_prime_path
+
 /--
 [le_largestPrimeFactor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma le_largestPrimeFactor
+private lemma le_largestPrimeFactor_path
   {N q : ℕ}
 -- given
   (hN : 1 < N)
@@ -946,11 +1195,17 @@ lemma le_largestPrimeFactor
 -- proof
   Finset.le_max' _ _ hq
 
+
+/--
+[le_largestPrimeFactor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev le_largestPrimeFactor := @_root_.le_largestPrimeFactor_path
+
 /--
 [largestPrimeFactor_prime_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma largestPrimeFactor_prime_eq
+private lemma largestPrimeFactor_prime_eq_path
   {p : ℕ}
 -- given
   (hp : Nat.Prime p) :
@@ -959,40 +1214,58 @@ lemma largestPrimeFactor_prime_eq
 -- proof
   simp [largestPrimeFactor, hp.primeFactors]
 
+
+/--
+[largestPrimeFactor_prime_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev largestPrimeFactor_prime_eq := @_root_.largestPrimeFactor_prime_eq_path
+
 /--
 [largestPrimeFactor_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma largestPrimeFactor_pos
+private lemma largestPrimeFactor_pos_path
   {N : ℕ}
 -- given
   (hN : 1 < N) :
 -- imply
   0 < largestPrimeFactor N hN :=
 -- proof
-  (largestPrimeFactor_prime N hN).pos
+  (largestPrimeFactor_prime_path N hN).pos
+
+
+/--
+[largestPrimeFactor_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev largestPrimeFactor_pos := @_root_.largestPrimeFactor_pos_path
 
 /--
 [largestPrimeFactor_fact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma largestPrimeFactor_fact
+private lemma largestPrimeFactor_fact_path
   {N : ℕ}
 -- given
   (hN : 1 < N) :
 -- imply
   Fact (Nat.Prime (largestPrimeFactor N hN)) :=
 -- proof
-  ⟨largestPrimeFactor_prime N hN⟩
+  ⟨largestPrimeFactor_prime_path N hN⟩
 end LargestPrimeFactor
 section Theorem_9_7_Full
 variable {p : ℕ} [hp : Fact (Nat.Prime p)]
+
+
+/--
+[largestPrimeFactor_fact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev largestPrimeFactor_fact := @_root_.largestPrimeFactor_fact_path
 
 /--
 [dlp_success_le_collision_prob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma dlp_success_le_collision_prob
+private lemma dlp_success_le_collision_prob_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ}
@@ -1006,11 +1279,17 @@ lemma dlp_success_le_collision_prob
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast Finset.card_le_card h_sub
 
+
+/--
+[dlp_success_le_collision_prob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev dlp_success_le_collision_prob := @_root_.dlp_success_le_collision_prob_path
+
 /--
 [shoup_theorem_9_7_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma shoup_theorem_9_7_prime
+private lemma shoup_theorem_9_7_prime_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {s : ℕ}
@@ -1023,14 +1302,20 @@ lemma shoup_theorem_9_7_prime
 -- proof
   calc (successSet.card : ℝ) / (Fintype.card (ZMod p))
     ≤ (collisionSet s F).card / (Fintype.card (ZMod p)) :=
-      dlp_success_le_collision_prob s F successSet h_sub
-    _ ≤ s ^ 2 / (2 * p) := shoup_bound_le s F
+      dlp_success_le_collision_prob_path s F successSet h_sub
+    _ ≤ s ^ 2 / (2 * p) := shoup_bound_le_path s F
+
+
+/--
+[shoup_theorem_9_7_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev shoup_theorem_9_7_prime := @_root_.shoup_theorem_9_7_prime_path
 
 /--
 [shoup_theorem_9_7_at_largest_prime_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma shoup_theorem_9_7_at_largest_prime_factor
+private lemma shoup_theorem_9_7_at_largest_prime_factor_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {N : ℕ}
@@ -1040,23 +1325,29 @@ lemma shoup_theorem_9_7_at_largest_prime_factor
 -- imply
   haveI : Fact (Nat.Prime (largestPrimeFactor N hN)) :=
 -- proof
-  largestPrimeFactor_fact N hN
+  largestPrimeFactor_fact_path N hN
     ∀ (F : Fin s → ZMod (largestPrimeFactor N hN) × ZMod (largestPrimeFactor N hN))
       (successSet : Finset (ZMod (largestPrimeFactor N hN)))
       (_ : successSet ⊆ collisionSet s F),
     (successSet.card : ℝ) / (Fintype.card (ZMod (largestPrimeFactor N hN))) ≤
       s ^ 2 / (2 * ↑(largestPrimeFactor N hN)) := by
-    haveI := largestPrimeFactor_fact N hN
+    haveI := largestPrimeFactor_fact_path N hN
     intro F ss h
-    exact shoup_theorem_9_7_prime s F ss h
+    exact shoup_theorem_9_7_prime_path s F ss h
 end Theorem_9_7_Full
 section Theorem_9_7_General
+
+
+/--
+[shoup_theorem_9_7_at_largest_prime_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev shoup_theorem_9_7_at_largest_prime_factor := @_root_.shoup_theorem_9_7_at_largest_prime_factor_path
 
 /--
 [zmod_castHom_kernel_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma zmod_castHom_kernel_card
+private lemma zmod_castHom_kernel_card_path
   {N q : ℕ}
   [NeZero N]
 -- given
@@ -1090,11 +1381,17 @@ lemma zmod_castHom_kernel_card
   rw [hsum_pk] at hsum_N
   rw [← hsum_N, Nat.mul_div_cancel_left _ (Nat.Prime.pos hq.out)]
 
+
+/--
+[zmod_castHom_kernel_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev zmod_castHom_kernel_card := @_root_.zmod_castHom_kernel_card_path
+
 /--
 [zmod_castHom_fiber_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma zmod_castHom_fiber_le
+private lemma zmod_castHom_fiber_le_path
   {N q : ℕ}
   [NeZero N]
   {b : ZMod q}
@@ -1114,13 +1411,19 @@ lemma zmod_castHom_fiber_le
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.subRight_apply]
     exact ⟨fun h => by simp only [map_sub, h, ha₀, sub_self],
       fun h => by rw [map_sub] at h; rwa [ha₀, sub_eq_zero] at h⟩
-  rw [this, zmod_castHom_kernel_card hq hdvd]
+  rw [this, zmod_castHom_kernel_card_path hq hdvd]
+
+
+/--
+[zmod_castHom_fiber_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev zmod_castHom_fiber_le := @_root_.zmod_castHom_fiber_le_path
 
 /--
 [card_le_card_image_mul_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma card_le_card_image_mul_div
+private lemma card_le_card_image_mul_div_path
   {N q : ℕ}
   [NeZero N]
   {S : Finset (ZMod N)}
@@ -1137,13 +1440,19 @@ lemma card_le_card_image_mul_div
   calc (S.filter (fun a => ZMod.castHom hdvd (ZMod q) a = b)).card
     ≤ (Finset.univ.filter (fun a : ZMod N => ZMod.castHom hdvd (ZMod q) a = b)).card :=
       Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ _))
-    _ ≤ N / q := zmod_castHom_fiber_le hq hdvd b
+    _ ≤ N / q := zmod_castHom_fiber_le_path hq hdvd b
+
+
+/--
+[card_le_card_image_mul_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev card_le_card_image_mul_div := @_root_.card_le_card_image_mul_div_path
 
 /--
 [shoup_theorem_9_7_general_N](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma shoup_theorem_9_7_general_N
+private lemma shoup_theorem_9_7_general_N_path
   {N : ℕ}
   [NeZero N]
   {s : ℕ}
@@ -1159,9 +1468,9 @@ lemma shoup_theorem_9_7_general_N
   classical
   let lp := largestPrimeFactor N hN
   have hdvd := largestPrimeFactor_dvd N hN
-  have hlp_pos : (0 : ℝ) < lp := Nat.cast_pos.mpr (largestPrimeFactor_pos N hN)
+  have hlp_pos : (0 : ℝ) < lp := Nat.cast_pos.mpr (largestPrimeFactor_pos_path N hN)
   have hN_pos : (0 : ℝ) < N := Nat.cast_pos.mpr (by omega)
-  have h_card_bound := card_le_card_image_mul_div hp hdvd successSet
+  have h_card_bound := card_le_card_image_mul_div_path hp hdvd successSet
   have hproj_eq : (projToLargestPrime N hN : ZMod N → ZMod lp) =
     (ZMod.castHom hdvd (ZMod lp) : ZMod N → ZMod lp) := rfl
   have h_image_le : (successSet.image (projToLargestPrime N hN)).card ≤
@@ -1182,17 +1491,23 @@ lemma shoup_theorem_9_7_general_N
   calc (successSet.card : ℝ) / N
     ≤ (@collisionSet lp hp s F).card / lp := h_ratio
     _ ≤ s ^ 2 / (2 * lp) := by
-      have := @shoup_bound_le lp hp s F
+      have := @shoup_bound_le_path lp hp s F
       rwa [ZMod.card] at this
 end Theorem_9_7_General
 section Corollary_9_10
 variable {p : ℕ} [hp : Fact (Nat.Prime p)]
 
+
+/--
+[shoup_theorem_9_7_general_N](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev shoup_theorem_9_7_general_N := @_root_.shoup_theorem_9_7_general_N_path
+
 /--
 [sum_sq_range_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma sum_sq_range_real
+private lemma sum_sq_range_real_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {n : ℕ} :
@@ -1203,11 +1518,17 @@ lemma sum_sq_range_real
   | zero => simp
   | succ k ih => rw [Finset.sum_range_succ, ih]; push_cast; ring
 
+
+/--
+[sum_sq_range_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev sum_sq_range_real := @_root_.sum_sq_range_real_path
+
 /--
 [lasVegasExpectedLB_closed_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma lasVegasExpectedLB_closed_form
+private lemma lasVegasExpectedLB_closed_form_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {p M : ℕ}
@@ -1221,13 +1542,19 @@ lemma lasVegasExpectedLB_closed_form
     1 - (↑m : ℝ) ^ 2 * (2 * ↑p)⁻¹ from by rw [div_eq_mul_inv]]
   rw [Finset.sum_sub_distrib]
   simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
-  rw [← Finset.sum_mul, sum_sq_range_real]; field_simp; ring
+  rw [← Finset.sum_mul, sum_sq_range_real_path]; field_simp; ring
+
+
+/--
+[lasVegasExpectedLB_closed_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev lasVegasExpectedLB_closed_form := @_root_.lasVegasExpectedLB_closed_form_path
 
 /--
 [lasVegas_shoup_lb](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma lasVegas_shoup_lb
+private lemma lasVegas_shoup_lb_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {M : ℕ}
@@ -1239,11 +1566,17 @@ lemma lasVegas_shoup_lb
 -- proof
   apply Finset.sum_le_sum; intro m _; exact sub_le_sub_left (hcdf m) 1
 
+
+/--
+[lasVegas_shoup_lb](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev lasVegas_shoup_lb := @_root_.lasVegas_shoup_lb_path
+
 /--
 [lasVegasExpectedLB_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma lasVegasExpectedLB_ge
+private lemma lasVegasExpectedLB_ge_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {p M : ℕ}
@@ -1254,7 +1587,7 @@ lemma lasVegasExpectedLB_ge
 -- imply
   2 * (↑M : ℝ) / 3 ≤ lasVegasExpectedLB p M := by
 -- proof
-  rw [lasVegasExpectedLB_closed_form p M hp']
+  rw [lasVegasExpectedLB_closed_form_path p M hp']
   suffices h : ↑M * (↑M - 1) * (2 * ↑M - 1) / (12 * ↑p) ≤ (↑M : ℝ) / 3 by linarith
   by_contra hlt
   push Not at hlt
@@ -1264,11 +1597,17 @@ lemma lasVegasExpectedLB_ge
   nlinarith [sq_nonneg ((↑M : ℝ) - 1), sq_nonneg (↑M : ℝ),
     sq_nonneg ((↑M : ℝ) * ((↑M : ℝ) - 1))]
 
+
+/--
+[lasVegasExpectedLB_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev lasVegasExpectedLB_ge := @_root_.lasVegasExpectedLB_ge_path
+
 /--
 [floor_sqrt_2p_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma floor_sqrt_2p_sq_le
+private lemma floor_sqrt_2p_sq_le_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {p : ℕ} :
@@ -1279,11 +1618,17 @@ lemma floor_sqrt_2p_sq_le
     Real.sq_sqrt (show (0:ℝ) ≤ 2 * ↑p by positivity),
     sq_nonneg (√(2 * (↑p : ℝ)) - ↑⌊√(2 * (↑p : ℝ))⌋₊)]
 
+
+/--
+[floor_sqrt_2p_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev floor_sqrt_2p_sq_le := @_root_.floor_sqrt_2p_sq_le_path
+
 /--
 [floor_sqrt_2p_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma floor_sqrt_2p_ge_one
+private lemma floor_sqrt_2p_ge_one_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)] :
 -- imply
@@ -1299,11 +1644,17 @@ lemma floor_sqrt_2p_ge_one
     exact Real.sqrt_le_sqrt (by linarith)
   linarith
 
+
+/--
+[floor_sqrt_2p_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev floor_sqrt_2p_ge_one := @_root_.floor_sqrt_2p_ge_one_path
+
 /--
 [two_sqrt_two_p_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma two_sqrt_two_p_eq
+private lemma two_sqrt_two_p_eq_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {p : ℕ} :
@@ -1312,11 +1663,17 @@ lemma two_sqrt_two_p_eq
 -- proof
   rw [Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]; ring
 
+
+/--
+[two_sqrt_two_p_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev two_sqrt_two_p_eq := @_root_.two_sqrt_two_p_eq_path
+
 /--
 [corollary_9_10](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_10
+private lemma corollary_9_10_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {cdf : ℕ → ℝ}
@@ -1326,24 +1683,30 @@ lemma corollary_9_10
   2 * √2 / 3 * √(↑p : ℝ) - 2 / 3 ≤ ∑ m ∈ Finset.range ⌊√(2 * (↑p : ℝ))⌋₊, (1 - cdf m) := by
 -- proof
   have hp' : (0 : ℝ) < ↑p := Nat.cast_pos.mpr (Fact.out : Nat.Prime p).pos
-  rw [← two_sqrt_two_p_eq]
+  rw [← two_sqrt_two_p_eq_path]
   have h_floor_lb : 2 * √(2 * ↑p) / 3 - 2 / 3 ≤ 2 * ↑⌊√(2 * (↑p : ℝ))⌋₊ / 3 := by
     linarith [Nat.sub_one_lt_floor (√(2 * (↑p : ℝ)))]
   calc 2 * √(2 * ↑p) / 3 - 2 / 3
     ≤ 2 * ↑⌊√(2 * (↑p : ℝ))⌋₊ / 3 := h_floor_lb
     _ ≤ lasVegasExpectedLB p ⌊√(2 * (↑p : ℝ))⌋₊ :=
-      lasVegasExpectedLB_ge p _ hp' (floor_sqrt_2p_sq_le p) floor_sqrt_2p_ge_one
+      lasVegasExpectedLB_ge_path p _ hp' (floor_sqrt_2p_sq_le_path p) floor_sqrt_2p_ge_one_path
     _ ≤ ∑ m ∈ Finset.range ⌊√(2 * (↑p : ℝ))⌋₊, (1 - cdf m) :=
-      lasVegas_shoup_lb _ cdf hcdf
+      lasVegas_shoup_lb_path _ cdf hcdf
 end Corollary_9_10
 section Corollary_9_10
 variable {p : ℕ} [hp : Fact (Nat.Prime p)]
+
+
+/--
+[corollary_9_10](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_10 := @_root_.corollary_9_10_path
 
 /--
 [tail_sum_le_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma tail_sum_le_nat
+private lemma tail_sum_le_nat_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   [Fintype α]
@@ -1367,11 +1730,17 @@ lemma tail_sum_le_nat
       simp only [Finset.mem_filter, Finset.mem_range] at hm ⊢; exact hm.2)
     _ = f x := Finset.card_range _
 
+
+/--
+[tail_sum_le_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev tail_sum_le_nat := @_root_.tail_sum_le_nat_path
+
 /--
 [sum_falling_range_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma sum_falling_range_real
+private lemma sum_falling_range_real_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {n : ℕ} :
@@ -1382,11 +1751,17 @@ lemma sum_falling_range_real
   | zero => simp
   | succ k ih => rw [Finset.sum_range_succ, ih]; push_cast; ring
 
+
+/--
+[sum_falling_range_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev sum_falling_range_real := @_root_.sum_falling_range_real_path
+
 /--
 [corollary_9_10_expected_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_10_expected_bound
+private lemma corollary_9_10_expected_bound_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)] :
 -- imply
@@ -1411,7 +1786,7 @@ lemma corollary_9_10_expected_bound
   rw [div_le_div_iff₀ (by positivity : (0:ℝ) < 3) hp_pos]
   have h_tail : (∑ m ∈ Finset.range M,
     ((Finset.univ.filter (fun t : ZMod p => m < w t)).card : ℝ)) ≤
-    ∑ t : ZMod p, (w t : ℝ) := by exact_mod_cast tail_sum_le_nat w M
+    ∑ t : ZMod p, (w t : ℝ) := by exact_mod_cast tail_sum_le_nat_path w M
   have h_term : ∀ m : ℕ, m ∈ Finset.range M →
     (↑p : ℝ) - ↑m * (↑m - 1) / 2 ≤
     ((Finset.univ.filter (fun t : ZMod p => m < w t)).card : ℝ) := by
@@ -1445,7 +1820,7 @@ lemma corollary_9_10_expected_bound
     rw [show ∑ m ∈ Finset.range M, ((↑m : ℝ) * (↑m - 1) * (1/2)) =
       (∑ m ∈ Finset.range M, ((↑m : ℝ) * (↑m - 1))) * (1/2) from by
       rw [← Finset.sum_mul]]
-    rw [sum_falling_range_real]; ring
+    rw [sum_falling_range_real_path]; ring
   have h_arith : (2 : ℝ) * ↑M * ↑p ≤
     3 * (↑M * ↑p - ↑M * (↑M - 1) * (↑M - 2) / 6) := by
     have hM1 : (↑M : ℝ) - 1 = ↑N := by
@@ -1465,11 +1840,17 @@ end Corollary_9_10
 section Corollary_9_11
 variable {p : ℕ} [hp : Fact (Nat.Prime p)]
 
+
+/--
+[corollary_9_10_expected_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_10_expected_bound := @_root_.corollary_9_10_expected_bound_path
+
 /--
 [las_vegas_count_solved_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma las_vegas_count_solved_le
+private lemma las_vegas_count_solved_le_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {w : ZMod p → ℕ}
@@ -1486,11 +1867,17 @@ lemma las_vegas_count_solved_le
       apply Nat.div_le_div_right
       have h := Nat.sqrt_le' p; rw [sq] at h; exact h
 
+
+/--
+[las_vegas_count_solved_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev las_vegas_count_solved_le := @_root_.las_vegas_count_solved_le_path
+
 /--
 [las_vegas_count_unsolved_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma las_vegas_count_unsolved_ge
+private lemma las_vegas_count_unsolved_ge_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {w : ZMod p → ℕ}
@@ -1505,13 +1892,19 @@ lemma las_vegas_count_unsolved_ge
     Finset.univ \ Finset.univ.filter (fun t : ZMod p => w t ≤ Nat.sqrt p) := by
     ext t; simp
   rw [hcomp, Finset.card_sdiff_of_subset (Finset.filter_subset _ _), huniv]
-  have := las_vegas_count_solved_le w hw; omega
+  have := las_vegas_count_solved_le_path w hw; omega
+
+
+/--
+[las_vegas_count_unsolved_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev las_vegas_count_unsolved_ge := @_root_.las_vegas_count_unsolved_ge_path
 
 /--
 [las_vegas_sum_lower_bound_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma las_vegas_sum_lower_bound_nat
+private lemma las_vegas_sum_lower_bound_nat_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {w : ZMod p → ℕ}
@@ -1523,7 +1916,7 @@ lemma las_vegas_sum_lower_bound_nat
   let S := Finset.univ.filter (fun t : ZMod p => Nat.sqrt p < w t)
   calc (Nat.sqrt p + 1) * (p / 2)
     ≤ (Nat.sqrt p + 1) * S.card :=
-      Nat.mul_le_mul_left _ (las_vegas_count_unsolved_ge w hw)
+      Nat.mul_le_mul_left _ (las_vegas_count_unsolved_ge_path w hw)
     _ = ∑ _t ∈ S, (Nat.sqrt p + 1) := by rw [Finset.sum_const]; ring
     _ ≤ ∑ t ∈ S, w t := by
       apply Finset.sum_le_sum; intro t ht
@@ -1531,11 +1924,17 @@ lemma las_vegas_sum_lower_bound_nat
     _ ≤ ∑ t : ZMod p, w t :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) (by intros; omega)
 
+
+/--
+[las_vegas_sum_lower_bound_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev las_vegas_sum_lower_bound_nat := @_root_.las_vegas_sum_lower_bound_nat_path
+
 /--
 [real_sqrt_le_nat_sqrt_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma real_sqrt_le_nat_sqrt_succ
+private lemma real_sqrt_le_nat_sqrt_succ_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {n : ℕ} :
@@ -1547,11 +1946,17 @@ lemma real_sqrt_le_nat_sqrt_succ
     _ = |↑(Nat.sqrt n) + 1| := Real.sqrt_sq_eq_abs _
     _ = ↑(Nat.sqrt n) + 1 := abs_of_nonneg (by positivity)
 
+
+/--
+[real_sqrt_le_nat_sqrt_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev real_sqrt_le_nat_sqrt_succ := @_root_.real_sqrt_le_nat_sqrt_succ_path
+
 /--
 [corollary_9_11_quantitative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_11_quantitative
+private lemma corollary_9_11_quantitative_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {w : ZMod p → ℕ}
@@ -1562,32 +1967,44 @@ lemma corollary_9_11_quantitative
 -- proof
   have hp' : (0 : ℝ) < ↑p := Nat.cast_pos.mpr (Fact.out : Nat.Prime p).pos
   apply div_le_div_of_nonneg_right _ hp'.le
-  have h := las_vegas_sum_lower_bound_nat w hw
+  have h := las_vegas_sum_lower_bound_nat_path w hw
   calc (↑(Nat.sqrt p + 1) : ℝ) * ↑(p / 2)
     = ↑((Nat.sqrt p + 1) * (p / 2)) := by push_cast; ring
     _ ≤ ↑(∑ t : ZMod p, w t) := by exact_mod_cast h
     _ = ∑ t : ZMod p, (w t : ℝ) := by push_cast; rfl
 
+
+/--
+[corollary_9_11_quantitative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_11_quantitative := @_root_.corollary_9_11_quantitative_path
+
 /--
 [corollary_9_11_precise_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_11_precise_constant
+private lemma corollary_9_11_precise_constant_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)] :
 -- imply
   ∀ (p : ℕ) [Fact (Nat.Prime p)] (w : ZMod p → ℕ), LasVegasShoupConstraint w → √(2 * ↑p) / 2 ≤ (∑ t : ZMod p, (w t : ℝ)) / ↑p := by
 -- proof
   intro p hp w hw
-  have h10 := corollary_9_10_expected_bound p w hw
+  have h10 := corollary_9_10_expected_bound_path p w hw
   have hsq : 0 ≤ √(2 * ↑p) := Real.sqrt_nonneg _
   nlinarith
+
+
+/--
+[corollary_9_11_precise_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_11_precise_constant := @_root_.corollary_9_11_precise_constant_path
 
 /--
 [corollary_9_11](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma corollary_9_11
+private lemma corollary_9_11_path
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {p : ℕ}
@@ -1598,7 +2015,7 @@ lemma corollary_9_11
 -- imply
   √2 / 2 * √(↑p : ℝ) ≤ (∑ t : ZMod p, (w t : ℝ)) / ↑p := by
 -- proof
-  have h := corollary_9_11_precise_constant p w hw
+  have h := corollary_9_11_precise_constant_path p w hw
   have heq : √(2 * (↑p : ℝ)) / 2 = √2 / 2 * √(↑p : ℝ) := by
     rw [Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]; ring
   rwa [heq] at h
@@ -1607,11 +2024,17 @@ section Algorithm_9_6
 variable {G : Type*} [AddCommGroup G]
 variable {N : ℕ} [NeZero N]
 
+
+/--
+[corollary_9_11](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev corollary_9_11 := @_root_.corollary_9_11_path
+
 /--
 [pollardRhoDP_collision_relation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRhoDP_collision_relation
+private lemma pollardRhoDP_collision_relation_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -1625,13 +2048,19 @@ lemma pollardRhoDP_collision_relation
 -- imply
   (t₁.a - t₂.a) • dpCfg.α = (t₂.b - t₁.b) • dpCfg.β :=
 -- proof
-  pollardRho_collision_relation dpCfg.toPollardRhoConfig t₁ t₂ h₁ h₂ hcoll.2.2
+  pollardRho_collision_relation_path dpCfg.toPollardRhoConfig t₁ t₂ h₁ h₂ hcoll.2.2
+
+
+/--
+[pollardRhoDP_collision_relation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRhoDP_collision_relation := @_root_.pollardRhoDP_collision_relation_path
 
 /--
 [pollardRhoDP_dlog_extraction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRhoDP_dlog_extraction
+private lemma pollardRhoDP_dlog_extraction_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -1646,16 +2075,22 @@ lemma pollardRhoDP_dlog_extraction
 -- imply
   dpCfg.β = ((t₂.b - t₁.b)⁻¹ * (t₁.a - t₂.a)) • dpCfg.α := by
 -- proof
-  have key := pollardRhoDP_collision_relation dpCfg t₁ t₂ h₁ h₂ hcoll
+  have key := pollardRhoDP_collision_relation_path dpCfg t₁ t₂ h₁ h₂ hcoll
   have step := congr_arg ((t₂.b - t₁.b)⁻¹ • ·) key
   simp only [← mul_smul] at step
   rwa [ZMod.inv_mul_of_unit _ hinv, one_smul] at step
+
+
+/--
+[pollardRhoDP_dlog_extraction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRhoDP_dlog_extraction := @_root_.pollardRhoDP_dlog_extraction_path
 
 /--
 [pollardRhoDP_iter_preserves_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRhoDP_iter_preserves_invariant
+private lemma pollardRhoDP_iter_preserves_invariant_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -1669,13 +2104,19 @@ lemma pollardRhoDP_iter_preserves_invariant
 -- imply
   (pollardRhoIter dpCfg.toPollardRhoConfig t₀ n).IsValid dpCfg.toPollardRhoConfig :=
 -- proof
-  pollardRhoIter_preserves_invariant dpCfg.toPollardRhoConfig t₀ hpart h₀ n
+  pollardRhoIter_preserves_invariant_path dpCfg.toPollardRhoConfig t₀ hpart h₀ n
+
+
+/--
+[pollardRhoDP_iter_preserves_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRhoDP_iter_preserves_invariant := @_root_.pollardRhoDP_iter_preserves_invariant_path
 
 /--
 [pollardRhoDP_correctness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRhoDP_correctness
+private lemma pollardRhoDP_correctness_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -1691,16 +2132,22 @@ lemma pollardRhoDP_correctness
 -- imply
   dpCfg.β = (((pollardRhoIter dpCfg.toPollardRhoConfig t₀ k).b - (pollardRhoIter dpCfg.toPollardRhoConfig t₀ j).b)⁻¹ * ((pollardRhoIter dpCfg.toPollardRhoConfig t₀ j).a - (pollardRhoIter dpCfg.toPollardRhoConfig t₀ k).a)) • dpCfg.α :=
 -- proof
-  pollardRhoDP_dlog_extraction dpCfg _ _
-    (pollardRhoDP_iter_preserves_invariant dpCfg t₀ hpart h₀ j)
-    (pollardRhoDP_iter_preserves_invariant dpCfg t₀ hpart h₀ k)
+  pollardRhoDP_dlog_extraction_path dpCfg _ _
+    (pollardRhoDP_iter_preserves_invariant_path dpCfg t₀ hpart h₀ j)
+    (pollardRhoDP_iter_preserves_invariant_path dpCfg t₀ hpart h₀ k)
     hcoll hinv
+
+
+/--
+[pollardRhoDP_correctness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRhoDP_correctness := @_root_.pollardRhoDP_correctness_path
 
 /--
 [pollardRhoDP_all_distinguished](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-lemma pollardRhoDP_all_distinguished
+private lemma pollardRhoDP_all_distinguished_path
   [AddCommGroup G]
   {N : ℕ}
   [NeZero N]
@@ -1715,11 +2162,17 @@ lemma pollardRhoDP_all_distinguished
   hB t.γ
 end Algorithm_9_6
 
+
+/--
+[pollardRhoDP_all_distinguished](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
+-/
+public abbrev pollardRhoDP_all_distinguished := @_root_.pollardRhoDP_all_distinguished_path
+
 /--
 [largestPrimeFactor_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/ECDLP.lean)
 -/
 @[path]
-private lemma largestPrimeFactor_dvd_eq
+private lemma largestPrimeFactor_dvd_eq_path
   {N : ℕ}
 -- given
   (hN : 1 < N) :
@@ -1730,3 +2183,4 @@ private lemma largestPrimeFactor_dvd_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

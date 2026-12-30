@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.DifferentialAnalysis.code.PseudoDiffOps
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.DifferentialAnalysis.code.PseudoDiffOps
 open MeasureTheory Set Function TemperedDistribution DifferentialOperators
 open scoped SchwartzMap Pointwise
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DifferentialOperators
 
 /--
 [singularSupport_compact_of_compactSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma singularSupport_compact_of_compactSupport
+private lemma main
   {n : ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
 -- given
@@ -42,15 +43,18 @@ lemma singularSupport_compact_of_compactSupport
     simp [integral_zero]
   exact hK_compact.of_isClosed_subset hclosed hsubset
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[singularSupport_compact_of_compactSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.singularSupport_compact_of_compactSupport := @_root_.main
+
 
 /--
 [smulLeft_add_complement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma smulLeft_add_complement
+private lemma smulLeft_add_complement_path
   {n : ℕ}
   {χ : EuclideanSpace ℝ (Fin n) → ℂ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -70,15 +74,18 @@ lemma smulLeft_add_complement
   rw [SchwartzMap.smulLeftCLM_apply_apply hχ, SchwartzMap.smulLeftCLM_apply_apply h1χ]
   simp [Pi.sub_apply, smul_eq_mul, sub_mul, one_mul]
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[smulLeft_add_complement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.smulLeft_add_complement := @_root_.smulLeft_add_complement_path
+
 
 /--
 [support_schwartz_smulLeft_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma support_schwartz_smulLeft_subset
+private lemma support_schwartz_smulLeft_subset_path
   {n : ℕ}
   {χ : EuclideanSpace ℝ (Fin n) → ℂ}
   {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)} :
@@ -94,15 +101,18 @@ lemma support_schwartz_smulLeft_subset
   · simp [SchwartzMap.bilinLeftCLM_apply, h]
   · simp
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[support_schwartz_smulLeft_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.support_schwartz_smulLeft_subset := @_root_.support_schwartz_smulLeft_subset_path
+
 
 /--
 [smulLeft_hasCompactSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma smulLeft_hasCompactSupport
+private lemma smulLeft_hasCompactSupport_path
   {n : ℕ}
   {χ : EuclideanSpace ℝ (Fin n) → ℂ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -117,18 +127,21 @@ lemma smulLeft_hasCompactSupport
     apply hK_supp
     rw [Set.eq_empty_iff_forall_notMem]
     intro y ⟨hy_supp, hy_K⟩
-    have : y ∈ Function.support (⇑φ) := support_schwartz_smulLeft_subset χ φ hy_supp
+    have : y ∈ Function.support (⇑φ) := support_schwartz_smulLeft_subset_path χ φ hy_supp
     exact Set.eq_empty_iff_forall_notMem.mp hφ y ⟨this, hy_K⟩⟩
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[smulLeft_hasCompactSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.smulLeft_hasCompactSupport := @_root_.smulLeft_hasCompactSupport_path
+
 
 /--
 [smulLeft_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma smulLeft_supported
+private lemma smulLeft_supported_path
   {n : ℕ}
   {χ : EuclideanSpace ℝ (Fin n) → ℂ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -160,15 +173,18 @@ lemma smulLeft_supported
     rw [dif_neg hg]
     simp [ContinuousLinearMap.zero_apply]
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[smulLeft_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.smulLeft_supported := @_root_.smulLeft_supported_path
+
 
 /--
 [exists_smooth_bump_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma exists_smooth_bump_subset
+private lemma exists_smooth_bump_subset_path
   {n : ℕ}
   {F : Set (EuclideanSpace ℝ (Fin n))}
   {K : Set (EuclideanSpace ℝ (Fin n))}
@@ -212,15 +228,18 @@ lemma exists_smooth_bump_subset
     simp only [χ, Set.mem_setOf_eq] at hfx ⊢
     rw [hfx, Complex.ofReal_one]
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[exists_smooth_bump_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.exists_smooth_bump_subset := @_root_.exists_smooth_bump_subset_path
+
 
 /--
 [distribConvolution_vanishesOn_compl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma distribConvolution_vanishesOn_compl
+private lemma distribConvolution_vanishesOn_compl_path
   {n : ℕ}
   {μ f : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
   {K₁ K₂ : Set (EuclideanSpace ℝ (Fin n))}
@@ -247,15 +266,18 @@ lemma distribConvolution_vanishesOn_compl
   rw [Function.mem_support] at hx_supp
   exact hx_supp hconv_zero
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[distribConvolution_vanishesOn_compl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.distribConvolution_vanishesOn_compl := @_root_.distribConvolution_vanishesOn_compl_path
+
 
 /--
 [isSmoothNear_of_vanishes_near](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma isSmoothNear_of_vanishes_near
+private lemma isSmoothNear_of_vanishes_near_path
   {n : ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
   {p : EuclideanSpace ℝ (Fin n)}
@@ -271,15 +293,18 @@ lemma isSmoothNear_of_vanishes_near
   rw [hv φ hφ]
   simp [smul_zero, integral_zero]
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[isSmoothNear_of_vanishes_near](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.isSmoothNear_of_vanishes_near := @_root_.isSmoothNear_of_vanishes_near_path
+
 
 /--
 [isSmoothNear_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma isSmoothNear_add
+private lemma isSmoothNear_add_path
   {n : ℕ}
   {u₁ u₂ : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
   {p : EuclideanSpace ℝ (Fin n)}
@@ -307,15 +332,18 @@ lemma isSmoothNear_add
   simp_rw [Pi.add_apply, smul_add]
   exact (integral_add h_int₁ h_int₂).symm
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[isSmoothNear_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.isSmoothNear_add := @_root_.isSmoothNear_add_path
+
 
 /--
 [distribConvolution_add_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma distribConvolution_add_left
+private lemma distribConvolution_add_left_path
   {n : ℕ}
   {μ₁ μ₂ f : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
 -- given
@@ -331,15 +359,18 @@ lemma distribConvolution_add_left
   rw [← map_add f]
   congr 1
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[distribConvolution_add_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.distribConvolution_add_left := @_root_.distribConvolution_add_left_path
+
 
 /--
 [distribConvolution_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma distribConvolution_add_right
+private lemma distribConvolution_add_right_path
   {n : ℕ}
   {μ f₁ f₂ : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
 -- given
@@ -349,15 +380,18 @@ lemma distribConvolution_add_right
 -- proof
   map_add (PointwiseConvergenceCLM.precomp ℂ (convolutionSchwartzCLM μ hμ)) f₁ f₂
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[distribConvolution_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.distribConvolution_add_right := @_root_.distribConvolution_add_right_path
+
 
 /--
 [exists_compact_neighborhood_disjoint_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma exists_compact_neighborhood_disjoint_sum
+private lemma exists_compact_neighborhood_disjoint_sum_path
   {n : ℕ}
   {K₁ K₂ : Set (EuclideanSpace ℝ (Fin n))}
   {p : EuclideanSpace ℝ (Fin n)}
@@ -387,15 +421,18 @@ lemma exists_compact_neighborhood_disjoint_sum
   simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff] at this
   exact this hab
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[exists_compact_neighborhood_disjoint_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.exists_compact_neighborhood_disjoint_sum := @_root_.exists_compact_neighborhood_disjoint_sum_path
+
 
 /--
 [singularSupport_smulLeft_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma singularSupport_smulLeft_subset
+private lemma singularSupport_smulLeft_subset_path
   {n : ℕ}
   {χ : EuclideanSpace ℝ (Fin n) → ℂ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -425,15 +462,18 @@ lemma singularSupport_smulLeft_subset
     refine ⟨Set.univ, isOpen_univ, Set.mem_univ _, 0, contDiff_const, fun φ _ => ?_⟩
     simp [integral_zero]
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[singularSupport_smulLeft_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.singularSupport_smulLeft_subset := @_root_.singularSupport_smulLeft_subset_path
+
 
 /--
 [distribConvolution_four_term_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma distribConvolution_four_term_expansion
+private lemma distribConvolution_four_term_expansion_path
   {n : ℕ}
   {μ₁ μ₂ f₁ f₂ : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
 -- given
@@ -443,19 +483,22 @@ lemma distribConvolution_four_term_expansion
 -- imply
   distribConvolution (μ₁ + μ₂) (f₁ + f₂) hμ = distribConvolution μ₁ f₁ hμ₁ + distribConvolution μ₁ f₂ hμ₁ + (distribConvolution μ₂ f₁ hμ₂ + distribConvolution μ₂ f₂ hμ₂) := by
 -- proof
-  rw [distribConvolution_add_left μ₁ μ₂ (f₁ + f₂) hμ₁ hμ₂ hμ,
-    distribConvolution_add_right μ₁ f₁ f₂ hμ₁,
-    distribConvolution_add_right μ₂ f₁ f₂ hμ₂]
+  rw [distribConvolution_add_left_path μ₁ μ₂ (f₁ + f₂) hμ₁ hμ₂ hμ,
+    distribConvolution_add_right_path μ₁ f₁ f₂ hμ₁,
+    distribConvolution_add_right_path μ₂ f₁ f₂ hμ₂]
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[distribConvolution_four_term_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.distribConvolution_four_term_expansion := @_root_.distribConvolution_four_term_expansion_path
+
 
 /--
 [distribConvolution_congr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-lemma distribConvolution_congr
+private lemma distribConvolution_congr_path
   {n : ℕ}
   {a a' b b' : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
 -- given
@@ -467,18 +510,23 @@ lemma distribConvolution_congr
   distribConvolution a b ha = distribConvolution a' b' ha' := by
 -- proof
   subst ha_eq; subst hb_eq; rfl
+
+
+/--
+[distribConvolution_congr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
+-/
+public abbrev DifferentialOperators.distribConvolution_congr := @_root_.distribConvolution_congr_path
 -- The singular support of a distributional convolution is contained in the Minkowski
 -- sum of the singular supports of the factors: `singsupp (μ * f) ⊆ singsupp μ + singsupp f`.
 -- This is the central property underlying pseudodifferential calculus (Melrose,
 -- Section 12).
 
-end DifferentialOperators
 
 /--
 [hasCompactDsupport_of_hasCompactSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/PseudoDiffOps.lean)
 -/
 @[path]
-private lemma hasCompactDsupport_of_hasCompactSupport_eq
+private lemma hasCompactDsupport_of_hasCompactSupport_eq_path
   {n : ℕ}
   {μ : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
 -- given
@@ -490,3 +538,4 @@ private lemma hasCompactDsupport_of_hasCompactSupport_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

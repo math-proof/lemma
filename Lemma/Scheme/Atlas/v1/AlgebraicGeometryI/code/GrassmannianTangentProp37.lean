@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.GrassmannianTangentProp37
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.GrassmannianTangentProp37
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [grassmannianChart_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
 -/
 @[path]
-lemma grassmannianChart_zero
+private lemma main
   [Field F]
   [AddCommGroup W]
   [Module F W]
@@ -30,11 +33,17 @@ lemma grassmannianChart_zero
     exact ⟨⟨⟨w, hw⟩, 0⟩, rfl, by
       simp only [Submodule.coe_prodEquivOfIsCompl', ZeroMemClass.coe_zero, add_zero]⟩
 
+
+/--
+[grassmannianChart_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
+-/
+public abbrev grassmannianChart_zero := @_root_.main
+
 /--
 [grassmannianChart_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
 -/
 @[path]
-lemma grassmannianChart_injective
+private lemma grassmannianChart_injective_path
   [Field F]
   [AddCommGroup W]
   [Module F W]
@@ -54,11 +63,17 @@ lemma grassmannianChart_injective
     hgraph ▸ (LinearMap.mem_graph_iff φ _).2 rfl
   exact congr_arg Subtype.val ((LinearMap.mem_graph_iff ψ _).1 hmem)
 
+
+/--
+[grassmannianChart_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
+-/
+public abbrev grassmannianChart_injective := @_root_.grassmannianChart_injective_path
+
 /--
 [proposition_37_tangent_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
 -/
 @[path]
-lemma proposition_37_tangent_space
+private lemma proposition_37_tangent_space_path
   [Field F]
   [AddCommGroup W]
   [Module F W]
@@ -70,11 +85,17 @@ lemma proposition_37_tangent_space
 -- proof
   ⟨grassmannianTangentIso V V' hc⟩
 
+
+/--
+[proposition_37_tangent_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
+-/
+public abbrev proposition_37_tangent_space := @_root_.proposition_37_tangent_space_path
+
 /--
 [proposition_37_cotangent_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
 -/
 @[path]
-lemma proposition_37_cotangent_space
+private lemma proposition_37_cotangent_space_path
   [Field F]
   [AddCommGroup W]
   [Module F W]
@@ -86,11 +107,17 @@ lemma proposition_37_cotangent_space
 -- proof
   ⟨grassmannianCotangentIso V V' hc⟩
 
+
+/--
+[proposition_37_cotangent_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
+-/
+public abbrev proposition_37_cotangent_space := @_root_.proposition_37_cotangent_space_path
+
 /--
 [proposition_37_complement_independence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GrassmannianTangentProp37.lean)
 -/
 @[path]
-lemma proposition_37_complement_independence
+private lemma proposition_37_complement_independence_path
   [Field F]
   [AddCommGroup W]
   [Module F W]
@@ -105,3 +132,4 @@ lemma proposition_37_complement_independence
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

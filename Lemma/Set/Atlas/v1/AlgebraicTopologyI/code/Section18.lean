@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.AlgebraicTopologyI.code.Section18
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section18
 open Topology BigOperators AlgebraicTopology CategoryTheory EulerCharacteristic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace EulerCharacteristic
 
 /--
 [abelianGroupRank_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma abelianGroupRank_additive
+private lemma main
   [AddCommGroup A]
   [AddCommGroup B]
   [AddCommGroup C]
@@ -68,15 +69,18 @@ lemma abelianGroupRank_additive
     exact (LinearEquiv.finrank_eq (LinearEquiv.ofInjective f' hf'_inj)).symm
   linarith
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[abelianGroupRank_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.abelianGroupRank_additive := @_root_.main
+
 
 /--
 [abelianGroupRank_eq_of_addEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma abelianGroupRank_eq_of_addEquiv
+private lemma abelianGroupRank_eq_of_addEquiv_path
   [AddCommGroup A]
   [AddCommGroup B]
   {e : A ≃+ B} :
@@ -87,15 +91,18 @@ lemma abelianGroupRank_eq_of_addEquiv
   exact (TensorProduct.AlgebraTensorModule.congr
     (LinearEquiv.refl ℚ ℚ) e.toIntLinearEquiv).finrank_eq
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[abelianGroupRank_eq_of_addEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.abelianGroupRank_eq_of_addEquiv := @_root_.abelianGroupRank_eq_of_addEquiv_path
+
 
 /--
 [singularHomologyRank_eq_of_homotopyEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma singularHomologyRank_eq_of_homotopyEquiv
+private lemma singularHomologyRank_eq_of_homotopyEquiv_path
   {X Y : Type}
   [TopologicalSpace X]
   [TopologicalSpace Y]
@@ -104,18 +111,21 @@ lemma singularHomologyRank_eq_of_homotopyEquiv
 -- imply
   singularHomologyRank X k = singularHomologyRank Y k :=
 -- proof
-  abelianGroupRank_eq_of_addEquiv
+  abelianGroupRank_eq_of_addEquiv_path
     (ContractibleHomology.singularHomologyIsoOfHomotopyEquiv e k).addCommGroupIsoToAddEquiv
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[singularHomologyRank_eq_of_homotopyEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.singularHomologyRank_eq_of_homotopyEquiv := @_root_.singularHomologyRank_eq_of_homotopyEquiv_path
+
 
 /--
 [telescoping_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma telescoping_general
+private lemma telescoping_general_path
   {N : ℕ}
   {b : ℕ → ℤ} :
 -- imply
@@ -129,15 +139,18 @@ lemma telescoping_general
     rw [h1]
     linarith [ih]
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[telescoping_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.telescoping_general := @_root_.telescoping_general_path
+
 
 /--
 [alternating_sum_chain_eq_homology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma alternating_sum_chain_eq_homology
+private lemma alternating_sum_chain_eq_homology_path
   {N : ℕ}
 -- given
   (c h b : ℕ → ℤ)
@@ -155,20 +168,23 @@ lemma alternating_sum_chain_eq_homology
     ring
   rw [Finset.sum_congr rfl hrewrite]
   simp only [Finset.sum_add_distrib]
-  have htelescope := telescoping_general N b
+  have htelescope := telescoping_general_path N b
   rw [hb0, hbN] at htelescope
   simp only [mul_zero, sub_zero] at htelescope
   linarith
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[alternating_sum_chain_eq_homology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.alternating_sum_chain_eq_homology := @_root_.alternating_sum_chain_eq_homology_path
+
 
 /--
 [abelianGroupRank_freeAbelianGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma abelianGroupRank_freeAbelianGroup
+private lemma abelianGroupRank_freeAbelianGroup_path
   {S : Type*}
   [Finite S] :
 -- imply
@@ -178,7 +194,7 @@ lemma abelianGroupRank_freeAbelianGroup
   haveI : Fintype S := Fintype.ofFinite S
   rw [show abelianGroupRank (FreeAbelianGroup S) =
     abelianGroupRank (S →₀ ℤ) from
-    abelianGroupRank_eq_of_addEquiv (FreeAbelianGroup.equivFinsupp S)]
+    abelianGroupRank_eq_of_addEquiv_path (FreeAbelianGroup.equivFinsupp S)]
   unfold abelianGroupRank
   have : Module.finrank ℚ (TensorProduct ℤ ℚ (S →₀ ℤ)) =
     Module.finrank ℚ (S →₀ ℚ) :=
@@ -186,15 +202,18 @@ lemma abelianGroupRank_freeAbelianGroup
   rw [this, Module.finrank_finsupp_self]
   exact (Nat.card_eq_fintype_card).symm
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[abelianGroupRank_freeAbelianGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.abelianGroupRank_freeAbelianGroup := @_root_.abelianGroupRank_freeAbelianGroup_path
+
 
 /--
 [abelianGroupRank_cellularHomology_eq_singularHomologyRank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma abelianGroupRank_cellularHomology_eq_singularHomologyRank
+private lemma abelianGroupRank_cellularHomology_eq_singularHomologyRank_path
   {X : Type}
   [TopologicalSpace X]
   [T2Space X]
@@ -206,18 +225,21 @@ lemma abelianGroupRank_cellularHomology_eq_singularHomologyRank
   unfold singularHomologyRank
   show abelianGroupRank ↑(CWHomology.cellularHomologyGroup k X) =
     abelianGroupRank ↑(AlgebraicTopologyI.SingularHomologyGroup k X)
-  exact abelianGroupRank_eq_of_addEquiv
+  exact abelianGroupRank_eq_of_addEquiv_path
     (CWHomology.cellularHomologyGroup_iso_singularHomologyGroup k X).addCommGroupIsoToAddEquiv
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[abelianGroupRank_cellularHomology_eq_singularHomologyRank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.abelianGroupRank_cellularHomology_eq_singularHomologyRank := @_root_.abelianGroupRank_cellularHomology_eq_singularHomologyRank_path
+
 
 /--
 [abelianGroupRank_ker_add_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma abelianGroupRank_ker_add_range
+private lemma abelianGroupRank_ker_add_range_path
   [AddCommGroup A]
   [AddCommGroup B]
   [Module.Finite ℤ A]
@@ -226,22 +248,25 @@ lemma abelianGroupRank_ker_add_range
 -- imply
   abelianGroupRank A = abelianGroupRank (LinearMap.ker f) + abelianGroupRank (LinearMap.range f) :=
 -- proof
-  abelianGroupRank_additive
+  main
     (LinearMap.ker f).subtype
     f.rangeRestrict
     (Subtype.val_injective)
     (LinearMap.surjective_rangeRestrict f)
     (by rw [Submodule.range_subtype, LinearMap.ker_rangeRestrict])
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[abelianGroupRank_ker_add_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.abelianGroupRank_ker_add_range := @_root_.abelianGroupRank_ker_add_range_path
+
 
 /--
 [chain_complex_kernel_image_homology_rank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma chain_complex_kernel_image_homology_rank
+private lemma chain_complex_kernel_image_homology_rank_path
   {C : ChainComplex AddCommGrpCat ℕ}
   {k : ℕ}
 -- given
@@ -256,7 +281,7 @@ lemma chain_complex_kernel_image_homology_rank
     (C.isoSc' (k + 2) (k + 1) k hprev hnext)) ≪≫ S.abHomologyIso
   have hHomRank : abelianGroupRank (C.homology (k + 1)) =
     abelianGroupRank (AddMonoidHom.ker S.g.hom ⧸ AddMonoidHom.range S.abToCycles) :=
-    abelianGroupRank_eq_of_addEquiv compIso.addCommGroupIsoToAddEquiv
+    abelianGroupRank_eq_of_addEquiv_path compIso.addCommGroupIsoToAddEquiv
   haveI hfin1 : Module.Finite ℤ (C.X (k + 1)) := hC_fin (k + 1)
   haveI : Module.Finite ℤ (AddMonoidHom.ker S.g.hom) := by
     have : Module.Finite ℤ (LinearMap.ker (chainDifferentialLinearMap C k)) := inferInstance
@@ -270,7 +295,7 @@ lemma chain_complex_kernel_image_homology_rank
   have hKerSES : abelianGroupRank (AddMonoidHom.ker S.g.hom) =
     abelianGroupRank (LinearMap.range tcLM) +
       abelianGroupRank (↥(AddMonoidHom.ker S.g.hom) ⧸ LinearMap.range tcLM) :=
-    abelianGroupRank_additive (LinearMap.range tcLM).subtype (LinearMap.range tcLM).mkQ
+    main (LinearMap.range tcLM).subtype (LinearMap.range tcLM).mkQ
       Subtype.val_injective (Submodule.Quotient.mk_surjective _)
       (by rw [Submodule.range_subtype]; exact (Submodule.ker_mkQ _).symm)
   have hQuotEq : abelianGroupRank (↥(AddMonoidHom.ker S.g.hom) ⧸ LinearMap.range tcLM) =
@@ -281,7 +306,7 @@ lemma chain_complex_kernel_image_homology_rank
     congr 1
   have hRangeEq : abelianGroupRank (LinearMap.range tcLM) =
     abelianGroupRank (LinearMap.range (chainDifferentialLinearMap C (k + 1))) := by
-    apply abelianGroupRank_eq_of_addEquiv
+    apply abelianGroupRank_eq_of_addEquiv_path
     have hval : ∀ y : C.X (k + 2),
       (S.abToCycles y : AddMonoidHom.ker S.g.hom).1 =
       chainDifferentialLinearMap C (k + 1) y := by
@@ -301,15 +326,18 @@ lemma chain_complex_kernel_image_homology_rank
     }
   linarith [hKerEq, hKerSES, hQuotEq, hHomRank, hRangeEq]
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[chain_complex_kernel_image_homology_rank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.chain_complex_kernel_image_homology_rank := @_root_.chain_complex_kernel_image_homology_rank_path
+
 
 /--
 [chain_complex_rank_decomposition_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma chain_complex_rank_decomposition_zero
+private lemma chain_complex_rank_decomposition_zero_path
   {C : ChainComplex AddCommGrpCat ℕ}
 -- given
   (hC_fin : ∀ k, Module.Finite ℤ (C.X k)) :
@@ -330,7 +358,7 @@ lemma chain_complex_rank_decomposition_zero
     (C.isoSc' 1 0 0 hprev hnext)) ≪≫ S.abHomologyIso
   have hHomRank : abelianGroupRank (C.homology 0) =
     abelianGroupRank (AddMonoidHom.ker S.g.hom ⧸ AddMonoidHom.range S.abToCycles) :=
-    abelianGroupRank_eq_of_addEquiv compIso.addCommGroupIsoToAddEquiv
+    abelianGroupRank_eq_of_addEquiv_path compIso.addCommGroupIsoToAddEquiv
   let kerEquiv : AddMonoidHom.ker S.g.hom ≃+ (C.X 0) := {
     toFun := fun ⟨x, _⟩ => x
     invFun := fun x => ⟨x, by rw [hker_top]; trivial⟩
@@ -350,7 +378,7 @@ lemma chain_complex_rank_decomposition_zero
   have hKerSES : abelianGroupRank (AddMonoidHom.ker S.g.hom) =
     abelianGroupRank (LinearMap.range tcLM) +
       abelianGroupRank (↥(AddMonoidHom.ker S.g.hom) ⧸ LinearMap.range tcLM) :=
-    abelianGroupRank_additive (LinearMap.range tcLM).subtype (LinearMap.range tcLM).mkQ
+    main (LinearMap.range tcLM).subtype (LinearMap.range tcLM).mkQ
       Subtype.val_injective (Submodule.Quotient.mk_surjective _)
       (by rw [Submodule.range_subtype]; exact (Submodule.ker_mkQ _).symm)
   have hQuotEq : abelianGroupRank (↥(AddMonoidHom.ker S.g.hom) ⧸ LinearMap.range tcLM) =
@@ -358,10 +386,10 @@ lemma chain_complex_rank_decomposition_zero
     congr 1
   have hKerEq : abelianGroupRank (AddMonoidHom.ker S.g.hom) =
     abelianGroupRank (C.X 0) :=
-    abelianGroupRank_eq_of_addEquiv kerEquiv
+    abelianGroupRank_eq_of_addEquiv_path kerEquiv
   have hRangeEq : abelianGroupRank (LinearMap.range tcLM) =
     abelianGroupRank (LinearMap.range (chainDifferentialLinearMap C 0)) := by
-    apply abelianGroupRank_eq_of_addEquiv
+    apply abelianGroupRank_eq_of_addEquiv_path
     have hval : ∀ y : C.X 1,
       (S.abToCycles y : AddMonoidHom.ker S.g.hom).1 =
       chainDifferentialLinearMap C 0 y := by
@@ -381,22 +409,25 @@ lemma chain_complex_rank_decomposition_zero
     }
   linarith [hKerEq, hKerSES, hQuotEq, hHomRank, hRangeEq]
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[chain_complex_rank_decomposition_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.chain_complex_rank_decomposition_zero := @_root_.chain_complex_rank_decomposition_zero_path
+
 
 /--
 [abelianGroupRank_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma abelianGroupRank_bot
+private lemma abelianGroupRank_bot_path
   [AddCommGroup A] :
 -- imply
   abelianGroupRank (⊥ : Submodule ℤ A) = 0 := by
 -- proof
   have heq : abelianGroupRank (⊥ : Submodule ℤ A) =
     abelianGroupRank (Fin 0 → ℤ) := by
-    apply abelianGroupRank_eq_of_addEquiv
+    apply abelianGroupRank_eq_of_addEquiv_path
     exact {
       toFun := fun _ => Fin.elim0
       invFun := fun _ => 0
@@ -408,15 +439,18 @@ lemma abelianGroupRank_bot
   rw [heq]
   simp [abelianGroupRank]
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[abelianGroupRank_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.abelianGroupRank_bot := @_root_.abelianGroupRank_bot_path
+
 
 /--
 [chain_complex_rank_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma chain_complex_rank_decomposition
+private lemma chain_complex_rank_decomposition_path
   {C : ChainComplex AddCommGrpCat ℕ}
   {N : ℕ}
 -- given
@@ -436,16 +470,16 @@ lemma chain_complex_rank_decomposition
     intro k hk0 hkN
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
     simp only [rZ, rB]
-    exact abelianGroupRank_ker_add_range (dk m)
+    exact abelianGroupRank_ker_add_range_path (dk m)
   ·
     intro k hkN
     match k with
     | 0 =>
       simp only [rZ, rB]
-      exact chain_complex_rank_decomposition_zero C hC_fin
+      exact chain_complex_rank_decomposition_zero_path C hC_fin
     | m + 1 =>
       simp only [rZ, rB]
-      exact chain_complex_kernel_image_homology_rank C hC_fin m
+      exact chain_complex_kernel_image_homology_rank_path C hC_fin m
   ·
     intro k hk
     show abelianGroupRank (LinearMap.range (dk k)) = 0
@@ -458,15 +492,18 @@ lemma chain_complex_rank_decomposition
       simp
     rwa [hdkzero, LinearMap.range_zero]
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[chain_complex_rank_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.chain_complex_rank_decomposition := @_root_.chain_complex_rank_decomposition_path
+
 
 /--
 [cellularChainObj_module_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma cellularChainObj_module_finite
+private lemma cellularChainObj_module_finite_path
   {X : Type}
   [TopologicalSpace X]
   [T2Space X]
@@ -481,15 +518,18 @@ lemma cellularChainObj_module_finite
   haveI : Finite (Topology.CWComplex.cell (Set.univ : Set X) k) := hfin_type k
   infer_instance
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[cellularChainObj_module_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.cellularChainObj_module_finite := @_root_.cellularChainObj_module_finite_path
+
 
 /--
 [cellularChainComplex_isZero_above](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma cellularChainComplex_isZero_above
+private lemma cellularChainComplex_isZero_above_path
   {X : Type}
   [TopologicalSpace X]
   [T2Space X]
@@ -507,15 +547,18 @@ lemma cellularChainComplex_isZero_above
   exact AddCommGrpCat.isZero_iff_subsingleton.mpr
     (show Subsingleton (CWComplex.cellularChains X m) from inferInstance)
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[cellularChainComplex_isZero_above](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.cellularChainComplex_isZero_above := @_root_.cellularChainComplex_isZero_above_path
+
 
 /--
 [abelianGroupRank_cellularChains](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma abelianGroupRank_cellularChains
+private lemma abelianGroupRank_cellularChains_path
   {X : Type*}
   [TopologicalSpace X]
   [Topology.CWComplex (Set.univ : Set X)]
@@ -526,17 +569,20 @@ lemma abelianGroupRank_cellularChains
   abelianGroupRank (CWComplex.cellularChains X k) = numCells X k := by
 -- proof
   unfold CWComplex.cellularChains numCells
-  exact abelianGroupRank_freeAbelianGroup _
+  exact abelianGroupRank_freeAbelianGroup_path _
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[abelianGroupRank_cellularChains](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.abelianGroupRank_cellularChains := @_root_.abelianGroupRank_cellularChains_path
+
 
 /--
 [cellular_chain_complex_ranks](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma cellular_chain_complex_ranks
+private lemma cellular_chain_complex_ranks_path
   {X : Type}
   [TopologicalSpace X]
   [T2Space X]
@@ -548,28 +594,31 @@ lemma cellular_chain_complex_ranks
 -- imply
   ∃ (rankZ rankB : ℕ → ℕ), (numCells X 0 = rankZ 0) ∧ (∀ k, 0 < k → k < N → numCells X k = rankZ k + rankB (k - 1)) ∧ (∀ k, k < N → rankZ k = rankB k + singularHomologyRank X k) ∧ (∀ k, N ≤ k + 1 → rankB k = 0) := by
 -- proof
-  obtain ⟨rankZ, rankB, h1, h2, h3, h4⟩ := chain_complex_rank_decomposition
+  obtain ⟨rankZ, rankB, h1, h2, h3, h4⟩ := chain_complex_rank_decomposition_path
     (CWHomology.cellularChainComplex X) N
-    (fun k => cellularChainObj_module_finite X hfin_type k)
-    (fun m hm => cellularChainComplex_isZero_above X N hfin_dim m hm)
+    (fun k => cellularChainObj_module_finite_path X hfin_type k)
+    (fun m hm => cellularChainComplex_isZero_above_path X N hfin_dim m hm)
   refine ⟨rankZ, rankB, ?_, ?_, ?_, ?_⟩
-  · rw [← abelianGroupRank_cellularChains X hfin_type 0]; exact h1
+  · rw [← abelianGroupRank_cellularChains_path X hfin_type 0]; exact h1
   · intro k hk0 hkN
-    rw [← abelianGroupRank_cellularChains X hfin_type k]; exact h2 k hk0 hkN
+    rw [← abelianGroupRank_cellularChains_path X hfin_type k]; exact h2 k hk0 hkN
   · intro k hkN
-    rw [← abelianGroupRank_cellularHomology_eq_singularHomologyRank X k]
+    rw [← abelianGroupRank_cellularHomology_eq_singularHomologyRank_path X k]
     exact h3 k hkN
   · exact h4
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[cellular_chain_complex_ranks](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.cellular_chain_complex_ranks := @_root_.cellular_chain_complex_ranks_path
+
 
 /--
 [cellular_chain_complex_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma cellular_chain_complex_decomposition
+private lemma cellular_chain_complex_decomposition_path
   {X : Type}
   [TopologicalSpace X]
   [T2Space X]
@@ -582,7 +631,7 @@ lemma cellular_chain_complex_decomposition
   ∃ b : ℕ → ℤ, b 0 = 0 ∧ b N = 0 ∧ ∀ k, k < N → (numCells X k : ℤ) = (singularHomologyRank X k : ℤ) + b k + b (k + 1) := by
 -- proof
   obtain ⟨rankZ, rankB, hses1_0, hses1, hses2, hbnd⟩ :=
-    cellular_chain_complex_ranks X N hfin_dim hfin_type
+    cellular_chain_complex_ranks_path X N hfin_dim hfin_type
   let b : ℕ → ℤ := fun k => if k = 0 then 0 else ↑(rankB (k - 1))
   refine ⟨b, ?_, ?_, ?_⟩
   ·
@@ -612,15 +661,18 @@ lemma cellular_chain_complex_decomposition
       have h2 := hses2 k hk
       omega
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[cellular_chain_complex_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.cellular_chain_complex_decomposition := @_root_.cellular_chain_complex_decomposition_path
+
 
 /--
 [euler_characteristic_eq_alternating_sum_homology_ranks](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma euler_characteristic_eq_alternating_sum_homology_ranks
+private lemma euler_characteristic_eq_alternating_sum_homology_ranks_path
   {X : Type}
   [TopologicalSpace X]
   [T2Space X]
@@ -633,21 +685,24 @@ lemma euler_characteristic_eq_alternating_sum_homology_ranks
   eulerCharacteristic X N = ∑ k ∈ Finset.range N, (-1 : ℤ) ^ k * (singularHomologyRank X k : ℤ) := by
 -- proof
   obtain ⟨b, hb0, hbN, hdecomp⟩ :=
-    cellular_chain_complex_decomposition X N hfin_dim hfin_type
-  exact alternating_sum_chain_eq_homology N
+    cellular_chain_complex_decomposition_path X N hfin_dim hfin_type
+  exact alternating_sum_chain_eq_homology_path N
     (fun k => (numCells X k : ℤ))
     (fun k => (singularHomologyRank X k : ℤ))
     b hb0 hbN hdecomp
 
-end EulerCharacteristic
 
-namespace EulerCharacteristic
+/--
+[euler_characteristic_eq_alternating_sum_homology_ranks](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
+-/
+public abbrev EulerCharacteristic.euler_characteristic_eq_alternating_sum_homology_ranks := @_root_.euler_characteristic_eq_alternating_sum_homology_ranks_path
+
 
 /--
 [euler_characteristic_homotopy_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section18.lean)
 -/
 @[path]
-lemma euler_characteristic_homotopy_invariant
+private lemma euler_characteristic_homotopy_invariant_path
   {X Y : Type}
   [TopologicalSpace X]
   [TopologicalSpace Y]
@@ -665,22 +720,20 @@ lemma euler_characteristic_homotopy_invariant
 -- imply
   eulerCharacteristic X N = eulerCharacteristic Y N := by
 -- proof
-  rw [euler_characteristic_eq_alternating_sum_homology_ranks X N
+  rw [euler_characteristic_eq_alternating_sum_homology_ranks_path X N
     hfin_dim_X hfin_type_X,
-    euler_characteristic_eq_alternating_sum_homology_ranks Y N
+    euler_characteristic_eq_alternating_sum_homology_ranks_path Y N
       hfin_dim_Y hfin_type_Y]
   congr 1
   ext k
   congr 1
-  exact_mod_cast singularHomologyRank_eq_of_homotopyEquiv e k
+  exact_mod_cast singularHomologyRank_eq_of_homotopyEquiv_path e k
 /-- Künneth-style identity for Betti numbers under products:
 $$\sum_n (-1)^n b_n(X \times Y) = \Bigl(\sum_p (-1)^p b_p(X)\Bigr)
   \Bigl(\sum_q (-1)^q b_q(Y)\Bigr),$$
 expressed as a double sum. This is the rank-level shadow of the Künneth
 formula and underlies multiplicativity $\chi(X \times Y) = \chi(X) \chi(Y)$. -/
-end EulerCharacteristic
-namespace CWComplex
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

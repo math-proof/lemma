@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroupConstruction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroupConstruction
 open Set AffineWeylGroupFullData
 open scoped InnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AffineWeylGroupFullData
 
 /--
 [affineHyperplane_ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma affineHyperplane_ext
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
 -- given
@@ -23,15 +24,19 @@ lemma affineHyperplane_ext
 -- proof
   cases h0; cases h1; simp_all
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[affineHyperplane_ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.affineHyperplane_ext := @_root_.main
+
+
 
 /--
 [locallyFinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma locallyFinite
+private lemma locallyFinite_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -77,17 +82,21 @@ lemma locallyFinite
         · exact mul_lt_mul_of_pos_left h_dist h0
       _ ≤ ‖α‖ + 1 := by linarith [norm_nonneg α]
   simp only [Set.mem_iUnion, Set.mem_singleton_iff, Set.mem_ofPred_eq]
-  exact ⟨α, hα, k, h_bound, affineHyperplane_ext _ _ hα_eq (by linarith [hk_eq])⟩
+  exact ⟨α, hα, k, h_bound, main _ _ hα_eq (by linarith [hk_eq])⟩
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[locallyFinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.locallyFinite := @_root_.locallyFinite_path
+
+
 
 /--
 [stable_corootLattice](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma stable_corootLattice
+private lemma stable_corootLattice_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -106,15 +115,19 @@ lemma stable_corootLattice
     · intro h; push_cast at h; linarith
     · intro h; push_cast; linarith
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[stable_corootLattice](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.stable_corootLattice := @_root_.stable_corootLattice_path
+
+
 
 /--
 [stable_weylGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma stable_weylGroup
+private lemma stable_weylGroup_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -129,15 +142,19 @@ lemma stable_weylGroup
   · rw [hα_eq]
   · rw [hk_eq]
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[stable_weylGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.stable_weylGroup := @_root_.stable_weylGroup_path
+
+
 
 /--
 [affineRefl_eq_translation_comp_linearRefl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma affineRefl_eq_translation_comp_linearRefl
+private lemma affineRefl_eq_translation_comp_linearRefl_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -152,15 +169,19 @@ lemma affineRefl_eq_translation_comp_linearRefl
   simp only [affineReflFun, linearReflFun, sub_smul]
   abel
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[affineRefl_eq_translation_comp_linearRefl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.affineRefl_eq_translation_comp_linearRefl := @_root_.affineRefl_eq_translation_comp_linearRefl_path
+
+
 
 /--
 [translation_coroot_eq_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma translation_coroot_eq_comp
+private lemma translation_coroot_eq_comp_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -179,15 +200,19 @@ lemma translation_coroot_eq_comp
   push_cast
   module
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[translation_coroot_eq_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.translation_coroot_eq_comp := @_root_.translation_coroot_eq_comp_path
+
+
 
 /--
 [semidirect_product_affineWeylGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma semidirect_product_affineWeylGroup
+private lemma semidirect_product_affineWeylGroup_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -204,15 +229,19 @@ lemma semidirect_product_affineWeylGroup
     exact Int.cast_smul_eq_zsmul ℝ k (d.coroot α)
   · exact d.affineRefl_eq_translation_comp_linearRefl hα
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[semidirect_product_affineWeylGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.semidirect_product_affineWeylGroup := @_root_.semidirect_product_affineWeylGroup_path
+
+
 
 /--
 [linear_inter_translation_trivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma linear_inter_translation_trivial
+private lemma linear_inter_translation_trivial_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   (w : E ≃ₗᵢ[ℝ] E)
@@ -234,15 +263,19 @@ lemma linear_inter_translation_trivial
     simp only [add_zero] at hv
     exact hv
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[linear_inter_translation_trivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.linear_inter_translation_trivial := @_root_.linear_inter_translation_trivial_path
+
+
 
 /--
 [weylGroup_normalizes_lattice](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma weylGroup_normalizes_lattice
+private lemma weylGroup_normalizes_lattice_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -251,15 +284,19 @@ lemma weylGroup_normalizes_lattice
 -- proof
   d.weylGroup_stable_corootLattice
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[weylGroup_normalizes_lattice](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.weylGroup_normalizes_lattice := @_root_.weylGroup_normalizes_lattice_path
+
+
 
 /--
 [reflection_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma reflection_involutive
+private lemma reflection_involutive_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [CompleteSpace E]
@@ -272,15 +309,19 @@ lemma reflection_involutive
   simp only [AffineIsometryEquiv.coe_mul, Function.comp_apply, AffineIsometryEquiv.coe_one, id_eq]
   exact EuclideanGeometry.reflection_reflection η.toAffineSubspace x
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[reflection_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.reflection_involutive := @_root_.reflection_involutive_path
+
+
 
 /--
 [linearRefl_eq_affineRefl_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma linearRefl_eq_affineRefl_zero
+private lemma linearRefl_eq_affineRefl_zero_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -291,15 +332,19 @@ lemma linearRefl_eq_affineRefl_zero
 -- proof
   simp only [linearReflFun, affineReflFun, Int.cast_zero, sub_zero]
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[linearRefl_eq_affineRefl_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.linearRefl_eq_affineRefl_zero := @_root_.linearRefl_eq_affineRefl_zero_path
+
+
 
 /--
 [affineReflFun_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma affineReflFun_involutive
+private lemma affineReflFun_involutive_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -319,15 +364,19 @@ lemma affineReflFun_involutive
   push_cast
   module
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[affineReflFun_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.affineReflFun_involutive := @_root_.affineReflFun_involutive_path
+
+
 
 /--
 [affineReflFun_fixed_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma affineReflFun_fixed_iff
+private lemma affineReflFun_fixed_iff_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -355,15 +404,19 @@ lemma affineReflFun_fixed_iff
   · intro h
     simp [h, sub_self, zero_smul, sub_zero]
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[affineReflFun_fixed_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.affineReflFun_fixed_iff := @_root_.affineReflFun_fixed_iff_path
+
+
 
 /--
 [affineWeylGroup_uniqueDecomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma affineWeylGroup_uniqueDecomposition
+private lemma affineWeylGroup_uniqueDecomposition_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {w₁ w₂ : E ≃ₗᵢ[ℝ] E}
@@ -380,7 +433,7 @@ lemma affineWeylGroup_uniqueDecomposition
     have : w₁ (w₂.symm v) + t₁ + (-t₁) = v + t₂ + (-t₁) := congr_arg (· + (-t₁)) hv
     simp only [add_neg_cancel_right] at this
     rw [this]; abel
-  have key := linear_inter_translation_trivial (w₂.symm.trans w₁) (t₂ - t₁) h0
+  have key := linear_inter_translation_trivial_path (w₂.symm.trans w₁) (t₂ - t₁) h0
   constructor
   ·
     have hw : w₂.symm.trans w₁ = 1 := key.2
@@ -393,15 +446,19 @@ lemma affineWeylGroup_uniqueDecomposition
     have ht : t₂ - t₁ = 0 := key.1
     exact (sub_eq_zero.mp ht).symm
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[affineWeylGroup_uniqueDecomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.affineWeylGroup_uniqueDecomposition := @_root_.affineWeylGroup_uniqueDecomposition_path
+
+
 
 /--
 [corootTranslation_eq_comp_affineRefls](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma corootTranslation_eq_comp_affineRefls
+private lemma corootTranslation_eq_comp_affineRefls_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -415,15 +472,19 @@ lemma corootTranslation_eq_comp_affineRefls
   rw [← d.linearRefl_eq_affineRefl_zero]
   exact d.translation_coroot_eq_comp hα
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[corootTranslation_eq_comp_affineRefls](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.corootTranslation_eq_comp_affineRefls := @_root_.corootTranslation_eq_comp_affineRefls_path
+
+
 
 /--
 [neg_corootTranslation_eq_comp_affineRefls](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma neg_corootTranslation_eq_comp_affineRefls
+private lemma neg_corootTranslation_eq_comp_affineRefls_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -443,15 +504,19 @@ lemma neg_corootTranslation_eq_comp_affineRefls
   push_cast
   module
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[neg_corootTranslation_eq_comp_affineRefls](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.neg_corootTranslation_eq_comp_affineRefls := @_root_.neg_corootTranslation_eq_comp_affineRefls_path
+
+
 
 /--
 [reflections_generate_affineWeylGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma reflections_generate_affineWeylGroup
+private lemma reflections_generate_affineWeylGroup_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -464,15 +529,19 @@ lemma reflections_generate_affineWeylGroup
     fun α hα v => d.neg_corootTranslation_eq_comp_affineRefls hα v,
     fun α hα k v => d.affineRefl_eq_translation_comp_linearRefl (k := k) (v := v) hα⟩
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[reflections_generate_affineWeylGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.reflections_generate_affineWeylGroup := @_root_.reflections_generate_affineWeylGroup_path
+
+
 
 /--
 [proposition_locallyFinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma proposition_locallyFinite
+private lemma proposition_locallyFinite_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -481,15 +550,19 @@ lemma proposition_locallyFinite
 -- proof
   d.locallyFinite
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[proposition_locallyFinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.proposition_locallyFinite := @_root_.proposition_locallyFinite_path
+
+
 
 /--
 [proposition_semidirectProduct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma proposition_semidirectProduct
+private lemma proposition_semidirectProduct_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -498,17 +571,21 @@ lemma proposition_semidirectProduct
 -- proof
   ⟨d.semidirect_product_affineWeylGroup,
     d.weylGroup_normalizes_lattice,
-    linear_inter_translation_trivial⟩
+    linear_inter_translation_trivial_path⟩
 
-end AffineWeylGroupFullData
 
-namespace AffineWeylGroupFullData
+/--
+[proposition_semidirectProduct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev AffineWeylGroupFullData.proposition_semidirectProduct := @_root_.proposition_semidirectProduct_path
+
+
 
 /--
 [proposition_stable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-lemma proposition_stable
+private lemma proposition_stable_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -517,7 +594,6 @@ lemma proposition_stable
 -- proof
   ⟨d.stable_corootLattice, d.stable_weylGroup⟩
 
-end AffineWeylGroupFullData
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

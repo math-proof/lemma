@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.ContinuousRep.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.ContinuousRep.Part3
 open ContinuousRep
 open scoped ComplexOrder
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [stronglyContinuous_of_continuousRep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ContinuousRep.lean)
 -/
 @[path]
-private lemma stronglyContinuous_of_continuousRep
+private lemma main
   [Group G]
   [TopologicalSpace G]
   [NormedAddCommGroup V]
@@ -21,11 +24,17 @@ private lemma stronglyContinuous_of_continuousRep
   intro v
   exact ρ.continuous_action.comp (Continuous.prodMk continuous_id continuous_const)
 
+
+/--
+[stronglyContinuous_of_continuousRep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ContinuousRep.lean)
+-/
+public abbrev stronglyContinuous_of_continuousRep := @_root_.main
+
 /--
 [continuousRep_of_stronglyContinuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ContinuousRep.lean)
 -/
 @[path]
-private lemma continuousRep_of_stronglyContinuous
+private lemma continuousRep_of_stronglyContinuous_path
   [Group G]
   [TopologicalSpace G]
   [NormedAddCommGroup V]
@@ -90,11 +99,17 @@ private lemma continuousRep_of_stronglyContinuous
   apply Filter.Tendsto.congr (fun n => _) this
   simp [Function.comp, map_sub, sub_add_cancel]
 
+
+/--
+[continuousRep_of_stronglyContinuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ContinuousRep.lean)
+-/
+public abbrev continuousRep_of_stronglyContinuous := @_root_.continuousRep_of_stronglyContinuous_path
+
 /--
 [continuousRep_iff_stronglyContinuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ContinuousRep.lean)
 -/
 @[path]
-private lemma continuousRep_iff_stronglyContinuous
+private lemma continuousRep_iff_stronglyContinuous_path
   [Group G]
   [TopologicalSpace G]
   [NormedAddCommGroup V]
@@ -105,9 +120,9 @@ private lemma continuousRep_iff_stronglyContinuous
 -- imply
   Continuous (fun p : G × V => (π p.1) p.2) ↔ IsStronglyContinuous π :=
 -- proof
-  ⟨fun hcont => stronglyContinuous_of_continuousRep (ρ := ⟨π, hcont⟩),
-    fun hsc => continuousRep_of_stronglyContinuous hsc⟩
+  ⟨fun hcont => main (ρ := ⟨π, hcont⟩),
+    fun hsc => continuousRep_of_stronglyContinuous_path hsc⟩
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

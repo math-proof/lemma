@@ -1,16 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.NumberTheoryI.code.GlobalCFT.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.NumberTheoryI.code.GlobalCFT.Part3
 open NumberField RayClassField Pointwise KroneckerWeber Ideles GlobalCFT
 open Ideles
 open NumberField RayClassField GlobalCFT
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [ArtinSymbol.isArithFrob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma ArtinSymbol.isArithFrob
+private lemma main
   {K : Type v}
   {L : Type v}
   [Field K]
@@ -22,16 +25,20 @@ lemma ArtinSymbol.isArithFrob
   IsArithFrobAt (RingOfIntegers K) (ArtinSymbol K L 𝔔) 𝔔 :=
 -- proof
   IsArithFrobAt.arithFrobAt (RingOfIntegers K) (L ≃ₐ[K] L) 𝔔
-namespace GlobalCFT
 universe u
 
-namespace GlobalCFT
+
+/--
+[ArtinSymbol.isArithFrob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev ArtinSymbol.isArithFrob := @_root_.main
+
 
 /--
 [lemma_22_5](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma lemma_22_5
+private lemma lemma_22_5_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -99,15 +106,18 @@ lemma lemma_22_5
       rw [this]
       exact 𝒞₁.mul_mem hxy_in hy_in
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[lemma_22_5](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.lemma_22_5 := @_root_.lemma_22_5_path
+
 
 /--
 [conductorOfRayClassCharacter_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma conductorOfRayClassCharacter_dvd
+private lemma conductorOfRayClassCharacter_dvd_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -122,15 +132,18 @@ lemma conductorOfRayClassCharacter_dvd
   exact h 𝔪 ⟨kernelCongruenceSubgroup K 𝔪 χ, kernelCongruenceSubgroup_isCong K 𝔪 χ,
     congruenceSubgroupEquiv_refl K 𝔪 _⟩
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[conductorOfRayClassCharacter_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.conductorOfRayClassCharacter_dvd := @_root_.conductorOfRayClassCharacter_dvd_path
+
 
 /--
 [IsCongruenceSubgroup.finiteIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma IsCongruenceSubgroup.finiteIndex
+private lemma finiteIndex_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -146,15 +159,18 @@ lemma IsCongruenceSubgroup.finiteIndex
   haveI : (RayGroup K 𝔪).FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
   exact Subgroup.finiteIndex_of_le h_cong.contains_ray
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[IsCongruenceSubgroup.finiteIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.IsCongruenceSubgroup.finiteIndex := @_root_.finiteIndex_path
+
 
 /--
 [congruenceSubgroup_index_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma congruenceSubgroup_index_pos
+private lemma congruenceSubgroup_index_pos_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -171,15 +187,18 @@ lemma congruenceSubgroup_index_pos
   haveI : 𝒞.FiniteIndex := Subgroup.finiteIndex_of_le h_cong.contains_ray
   exact Nat.pos_of_ne_zero Subgroup.FiniteIndex.index_ne_zero
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[congruenceSubgroup_index_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.congruenceSubgroup_index_pos := @_root_.congruenceSubgroup_index_pos_path
+
 
 /--
 [dirichletDensity_coprime_primes_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma dirichletDensity_coprime_primes_eq_one
+private lemma dirichletDensity_coprime_primes_eq_one_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -203,15 +222,18 @@ lemma dirichletDensity_coprime_primes_eq_one
   have h_has_dirichlet := polar_implies_dirichlet h_has_polar
   exact dirichletDensity_eq_some_iff.mpr h_has_dirichlet
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[dirichletDensity_coprime_primes_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.dirichletDensity_coprime_primes_eq_one := @_root_.dirichletDensity_coprime_primes_eq_one_path
+
 
 /--
 [summable_rpow_inv_absNorm_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma summable_rpow_inv_absNorm_prime
+private lemma summable_rpow_inv_absNorm_prime_path
   [Field K]
   [NumberField K]
   {S : Set (Prime' K)}
@@ -223,15 +245,18 @@ lemma summable_rpow_inv_absNorm_prime
 -- proof
   partialDedekindZeta_dirichletSeries_summable S s hs
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[summable_rpow_inv_absNorm_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.summable_rpow_inv_absNorm_prime := @_root_.summable_rpow_inv_absNorm_prime_path
+
 
 /--
 [ps9_dirichletDensity_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma ps9_dirichletDensity_mono
+private lemma ps9_dirichletDensity_mono_path
   [Field K]
   [NumberField K]
   {S T : Set (Prime' K)}
@@ -259,18 +284,21 @@ lemma ps9_dirichletDensity_mono
     (Set.inclusion_injective hST)
     (fun c _ => by positivity)
     (fun i => le_refl _)
-    (summable_rpow_inv_absNorm_prime S s hs_gt)
-    (summable_rpow_inv_absNorm_prime T s hs_gt)
+    (summable_rpow_inv_absNorm_prime_path S s hs_gt)
+    (summable_rpow_inv_absNorm_prime_path T s hs_gt)
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[ps9_dirichletDensity_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.ps9_dirichletDensity_mono := @_root_.ps9_dirichletDensity_mono_path
+
 
 /--
 [dirichletDensity_le_of_PrimeSetLe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma dirichletDensity_le_of_PrimeSetLe
+private lemma dirichletDensity_le_of_PrimeSetLe_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -306,17 +334,20 @@ lemma dirichletDensity_le_of_PrimeSetLe
   have h_inter_dir : HasDirichletDensity K (S ∩ T) ρS := by
     have := (polarDensity_eq_some_iff (K := K)).mp h_inter_polar
     exact polar_implies_dirichlet this
-  exact ps9_dirichletDensity_mono Set.inter_subset_right h_inter_dir hT_dir
+  exact ps9_dirichletDensity_mono_path Set.inter_subset_right h_inter_dir hT_dir
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[dirichletDensity_le_of_PrimeSetLe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.dirichletDensity_le_of_PrimeSetLe := @_root_.dirichletDensity_le_of_PrimeSetLe_path
+
 
 /--
 [extensionConductor_eq_zero_of_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma extensionConductor_eq_zero_of_unramified
+private lemma extensionConductor_eq_zero_of_unramified_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -347,15 +378,18 @@ lemma extensionConductor_eq_zero_of_unramified
   have h_zero : (extensionAdmissibleModulus K L) (Place.finite 𝔭) = 0 := rfl
   omega
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[extensionConductor_eq_zero_of_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.extensionConductor_eq_zero_of_unramified := @_root_.extensionConductor_eq_zero_of_unramified_path
+
 
 /--
 [extensionNormSubgroup_equiv_at_modulus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma extensionNormSubgroup_equiv_at_modulus
+private lemma extensionNormSubgroup_equiv_at_modulus_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -386,15 +420,18 @@ lemma extensionNormSubgroup_equiv_at_modulus
     · intro hx; convert hx using 1
     · intro hx; convert hx using 1
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[extensionNormSubgroup_equiv_at_modulus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.extensionNormSubgroup_equiv_at_modulus := @_root_.extensionNormSubgroup_equiv_at_modulus_path
+
 
 /--
 [extensionConductor_infinite_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma extensionConductor_infinite_zero
+private lemma extensionConductor_infinite_zero_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -427,15 +464,18 @@ lemma extensionConductor_infinite_zero
   simp only [extensionAdmissibleModulus] at h_le
   exact Nat.le_zero.mp h_le
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[extensionConductor_infinite_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.extensionConductor_infinite_zero := @_root_.extensionConductor_infinite_zero_path
+
 
 /--
 [normGroup_isCongruenceSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma normGroup_isCongruenceSubgroup
+private lemma normGroup_isCongruenceSubgroup_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -453,15 +493,18 @@ lemma normGroup_isCongruenceSubgroup
 -- proof
   ⟨le_sup_left⟩
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[normGroup_isCongruenceSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.normGroup_isCongruenceSubgroup := @_root_.normGroup_isCongruenceSubgroup_path
+
 
 /--
 [choosePrimeOverHOS_lyingUnder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma choosePrimeOverHOS_lyingUnder
+private lemma choosePrimeOverHOS_lyingUnder_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -477,15 +520,18 @@ lemma choosePrimeOverHOS_lyingUnder
   simp only [lyingUnder, IsDedekindDomain.HeightOneSpectrum.under_asIdeal,
     choosePrimeOverHOS, choosePrimeOver_over]
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[choosePrimeOverHOS_lyingUnder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.choosePrimeOverHOS_lyingUnder := @_root_.choosePrimeOverHOS_lyingUnder_path
+
 
 /--
 [theorem_6_10_norm_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma theorem_6_10_norm_prime
+private lemma theorem_6_10_norm_prime_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -500,15 +546,18 @@ lemma theorem_6_10_norm_prime
 -- proof
 fracIdealNorm_prime_eq K L 𝔮
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[theorem_6_10_norm_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.theorem_6_10_norm_prime := @_root_.theorem_6_10_norm_prime_path
+
 
 /--
 [primeAbove_coprime_extendModulus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma primeAbove_coprime_extendModulus
+private lemma primeAbove_coprime_extendModulus_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -530,15 +579,18 @@ lemma primeAbove_coprime_extendModulus
   simp only [Nat.mul_eq_zero]
   exact Or.inr h_coprime
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[primeAbove_coprime_extendModulus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.primeAbove_coprime_extendModulus := @_root_.primeAbove_coprime_extendModulus_path
+
 
 /--
 [splitsCompletely_inertiaDeg_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma splitsCompletely_inertiaDeg_eq_one
+private lemma splitsCompletely_inertiaDeg_eq_one_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -625,15 +677,18 @@ lemma splitsCompletely_inertiaDeg_eq_one
   rw [← h_inertiaDeg_Q₀]
   exact (Ideal.inertiaDeg_eq_of_isGaloisGroup 𝔭.asIdeal Q₀ 𝔮.asIdeal (L ≃ₐ[K] L)).symm
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[splitsCompletely_inertiaDeg_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.splitsCompletely_inertiaDeg_eq_one := @_root_.splitsCompletely_inertiaDeg_eq_one_path
+
 
 /--
 [splitsCompletely_coprime_mem_normGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma splitsCompletely_coprime_mem_normGroup
+private lemma splitsCompletely_coprime_mem_normGroup_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -653,16 +708,16 @@ lemma splitsCompletely_coprime_mem_normGroup
   PrimeToFracIdealsCoprime K 𝔪 𝔭 h_coprime ∈ NormGroup K L 𝔪 := by
 -- proof
   let 𝔮 := choosePrimeOverHOS K L 𝔭
-  have h_over : lyingUnder K L 𝔮 = 𝔭 := choosePrimeOverHOS_lyingUnder K L 𝔭
+  have h_over : lyingUnder K L 𝔮 = 𝔭 := choosePrimeOverHOS_lyingUnder_path K L 𝔭
   have h_ext_coprime : (extendModulus K L 𝔪) (Place.finite 𝔮) = 0 :=
-    primeAbove_coprime_extendModulus K L 𝔪 𝔭 𝔮 h_over h_coprime
+    primeAbove_coprime_extendModulus_path K L 𝔪 𝔭 𝔮 h_over h_coprime
   let 𝔮_coprime : FracIdealsCoprime L (extendModulus K L 𝔪) :=
     primeCoprime L (extendModulus K L 𝔪) 𝔮 h_ext_coprime
   have h_f_eq_one : inertiaDegree' K L 𝔮 = 1 :=
-    splitsCompletely_inertiaDeg_eq_one K L 𝔭 𝔮 h_split h_over
+    splitsCompletely_inertiaDeg_eq_one_path K L 𝔭 𝔮 h_split h_over
   have h_norm_eq : fracIdealNorm K L (primeAsUnitFracIdeal L 𝔮) =
     primeAsUnitFracIdeal K 𝔭 := by
-    rw [theorem_6_10_norm_prime K L 𝔮, h_over, h_f_eq_one, pow_one]
+    rw [theorem_6_10_norm_prime_path K L 𝔮, h_over, h_f_eq_one, pow_one]
   have h_in_range : PrimeToFracIdealsCoprime K 𝔪 𝔭 h_coprime ∈
     (idealNormMap K L 𝔪).range := by
     refine ⟨𝔮_coprime, ?_⟩
@@ -671,15 +726,18 @@ lemma splitsCompletely_coprime_mem_normGroup
     exact h_norm_eq
   exact idealNormMap_range_le_normGroup K L 𝔪 h_in_range
 
-end GlobalCFT
 
-namespace GlobalCFT
+/--
+[splitsCompletely_coprime_mem_normGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.splitsCompletely_coprime_mem_normGroup := @_root_.splitsCompletely_coprime_mem_normGroup_path
+
 
 /--
 [proposition_22_28](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma proposition_22_28
+private lemma proposition_22_28_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -703,15 +761,20 @@ lemma proposition_22_28
   intro h_coprime
   apply h_not_in
   exact ⟨h_coprime,
-    splitsCompletely_coprime_mem_normGroup K L 𝔪 h_cond 𝔭 h_split h_coprime⟩
+    splitsCompletely_coprime_mem_normGroup_path K L 𝔪 h_cond 𝔭 h_split h_coprime⟩
 
-end GlobalCFT
+
+/--
+[proposition_22_28](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalCFT.proposition_22_28 := @_root_.proposition_22_28_path
+
 
 /--
 [proposition_28_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma proposition_28_3
+private lemma proposition_28_3_path
   [Field K]
   [NumberField K]
   {θ : GlobalArtinMap K}
@@ -730,11 +793,17 @@ lemma proposition_28_3
   have := θ.proj_jointly_injective (θ' a * (θ.artinHom a)⁻¹) h
   rwa [mul_inv_eq_one] at this
 
+
+/--
+[proposition_28_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.proposition_28_3 := @_root_.proposition_28_3_path
+
 /--
 [GlobalArtinMap.artinHomCK_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma GlobalArtinMap.artinHomCK_comp
+private lemma artinHomCK_comp_path
   [Field K]
   [NumberField K]
   {θ : GlobalArtinMap K}
@@ -744,11 +813,17 @@ lemma GlobalArtinMap.artinHomCK_comp
 -- proof
   simp only [artinHomCK, QuotientGroup.lift_mk']
 
+
+/--
+[GlobalArtinMap.artinHomCK_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalArtinMap.artinHomCK_comp := @_root_.artinHomCK_comp_path
+
 /--
 [GlobalArtinMap.normSubgroupCK_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma GlobalArtinMap.normSubgroupCK_normal
+private lemma normSubgroupCK_normal_path
   [Field K]
   [NumberField K]
   {θ : GlobalArtinMap K}
@@ -757,13 +832,19 @@ lemma GlobalArtinMap.normSubgroupCK_normal
   (θ.normSubgroupCK i).Normal :=
 -- proof
   θ.normSubgroup_normal i
-attribute [instance] GlobalArtinMap.normSubgroupCK_normal
+attribute [instance] normSubgroupCK_normal_path
+
+
+/--
+[GlobalArtinMap.normSubgroupCK_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.GlobalArtinMap.normSubgroupCK_normal := @_root_.normSubgroupCK_normal_path
 
 /--
 [theorem_28_4_ker_eq_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma theorem_28_4_ker_eq_norm
+private lemma theorem_28_4_ker_eq_norm_path
   [Field K]
   [NumberField K]
   {θ : GlobalArtinMap K}
@@ -773,11 +854,17 @@ lemma theorem_28_4_ker_eq_norm
 -- proof
   θ.ker_eq_normSubgroup i
 
+
+/--
+[theorem_28_4_ker_eq_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.theorem_28_4_ker_eq_norm := @_root_.theorem_28_4_ker_eq_norm_path
+
 /--
 [theorem_28_4_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma theorem_28_4_iso
+private lemma theorem_28_4_iso_path
   [Field K]
   [NumberField K]
   {θ : GlobalArtinMap K}
@@ -791,11 +878,17 @@ section Chebotarev
 universe w
 open NumberField RayClassField GlobalCFT
 
+
+/--
+[theorem_28_4_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.theorem_28_4_iso := @_root_.theorem_28_4_iso_path
+
 /--
 [FrobeniusConjClass.nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma FrobeniusConjClass.nonempty
+private lemma nonempty_path
   {K : Type w}
   {L : Type w}
   [Field K]
@@ -826,11 +919,17 @@ lemma FrobeniusConjClass.nonempty
   obtain ⟨σ, hσ⟩ := IsArithFrobAt.exists_of_isInvariant (RingOfIntegers K) (L ≃ₐ[K] L) 𝔔
   exact ⟨σ, 𝔔, h𝔔_prime, ⟨h𝔔_comap.symm⟩, hσ⟩
 
+
+/--
+[FrobeniusConjClass.nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.FrobeniusConjClass.nonempty := @_root_.nonempty_path
+
 /--
 [rayGroup_isCongruenceSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma rayGroup_isCongruenceSubgroup
+private lemma rayGroup_isCongruenceSubgroup_path
   {K : Type w}
   [Field K]
   [NumberField K]
@@ -840,11 +939,17 @@ lemma rayGroup_isCongruenceSubgroup
 -- proof
   ⟨le_refl _⟩
 
+
+/--
+[rayGroup_isCongruenceSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.rayGroup_isCongruenceSubgroup := @_root_.rayGroup_isCongruenceSubgroup_path
+
 /--
 [rayGroup_index_eq_natCard](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma rayGroup_index_eq_natCard
+private lemma rayGroup_index_eq_natCard_path
   {K : Type w}
   [Field K]
   [NumberField K]
@@ -855,11 +960,17 @@ lemma rayGroup_index_eq_natCard
   rw [Subgroup.index_eq_card]
   rfl
 
+
+/--
+[rayGroup_index_eq_natCard](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.rayGroup_index_eq_natCard := @_root_.rayGroup_index_eq_natCard_path
+
 /--
 [dirichletDensity_disjoint_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma dirichletDensity_disjoint_union
+private lemma dirichletDensity_disjoint_union_path
   {K : Type w}
   {L : Type w}
   [Field K]
@@ -886,7 +997,7 @@ lemma dirichletDensity_disjoint_union
     simp only [primesWithFrobInSet, Set.mem_setOf_eq, Set.mem_union]
     constructor
     · rintro ⟨h_unram, h_sub⟩
-      obtain ⟨σ, hσ⟩ := FrobeniusConjClass.nonempty K L 𝔭 h_unram
+      obtain ⟨σ, hσ⟩ := nonempty_path K L 𝔭 h_unram
       have frob_conj : ∀ τ, τ ∈ FrobeniusConjClass K L 𝔭 →
         ∃ g : L ≃ₐ[K] L, τ = g * σ * g⁻¹ := by
         intro τ hτ
@@ -931,7 +1042,7 @@ lemma dirichletDensity_disjoint_union
     intro 𝔭 ⟨h𝔭_A, h𝔭_B⟩
     obtain ⟨h_unram, h_sub_A⟩ := h𝔭_A
     obtain ⟨_, h_sub_B⟩ := h𝔭_B
-    obtain ⟨σ, hσ⟩ := FrobeniusConjClass.nonempty K L 𝔭 h_unram
+    obtain ⟨σ, hσ⟩ := nonempty_path K L 𝔭 h_unram
     exact Set.disjoint_iff.mp h_disj ⟨h_sub_A hσ, h_sub_B hσ⟩
   rw [h_set]
   show HasDirichletDensity K
@@ -955,17 +1066,23 @@ lemma dirichletDensity_disjoint_union
     congr 1
     let f : Prime' K → ℝ := fun 𝔭 => (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s)
     have hsumA : Summable (f ∘ Subtype.val (p := (· ∈ primesWithFrobInSet K L A))) :=
-      summable_rpow_inv_absNorm_prime (primesWithFrobInSet K L A) s hs
+      summable_rpow_inv_absNorm_prime_path (primesWithFrobInSet K L A) s hs
     have hsumB : Summable (f ∘ Subtype.val (p := (· ∈ primesWithFrobInSet K L B))) :=
-      summable_rpow_inv_absNorm_prime (primesWithFrobInSet K L B) s hs
+      summable_rpow_inv_absNorm_prime_path (primesWithFrobInSet K L B) s hs
     exact (Summable.tsum_union_disjoint h_disj_primes hsumA hsumB).symm
   exact (Filter.Tendsto.add hdA hdB).congr' h_ev_eq
+
+
+/--
+[dirichletDensity_disjoint_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.dirichletDensity_disjoint_union := @_root_.dirichletDensity_disjoint_union_path
 
 /--
 [primesWithFrobInSet_empty_hasDensity_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma primesWithFrobInSet_empty_hasDensity_zero
+private lemma primesWithFrobInSet_empty_hasDensity_zero_path
   {K : Type w}
   {L : Type w}
   [Field K]
@@ -982,7 +1099,7 @@ lemma primesWithFrobInSet_empty_hasDensity_zero
     ext 𝔭
     simp only [primesWithFrobInSet, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
     intro h_unram h_sub
-    exact (FrobeniusConjClass.nonempty K L 𝔭 h_unram).ne_empty (Set.subset_empty_iff.mp h_sub)
+    exact (nonempty_path K L 𝔭 h_unram).ne_empty (Set.subset_empty_iff.mp h_sub)
   unfold HasDirichletDensity
   have h_tsum : ∀ s : ℝ, ∑' (𝔭 : ↥(primesWithFrobInSet K L ∅)),
     ((Ideal.absNorm (𝔭 : Prime' K).asIdeal : ℝ) ^ (-s)) = 0 := by
@@ -992,11 +1109,17 @@ lemma primesWithFrobInSet_empty_hasDensity_zero
   simp only [Rat.cast_zero]
   exact tendsto_const_nhds
 
+
+/--
+[primesWithFrobInSet_empty_hasDensity_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.primesWithFrobInSet_empty_hasDensity_zero := @_root_.primesWithFrobInSet_empty_hasDensity_zero_path
+
 /--
 [conjClass_subset_of_mem_conjStable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma conjClass_subset_of_mem_conjStable
+private lemma conjClass_subset_of_mem_conjStable_path
   [Group G]
   {C : Set G}
   {σ : G}
@@ -1016,11 +1139,17 @@ lemma conjClass_subset_of_mem_conjStable
   rw [h1]
   exact hC g⁻¹ σ hσ
 
+
+/--
+[conjClass_subset_of_mem_conjStable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.conjClass_subset_of_mem_conjStable := @_root_.conjClass_subset_of_mem_conjStable_path
+
 /--
 [conjStable_sdiff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma conjStable_sdiff
+private lemma conjStable_sdiff_path
   [Group G]
   {C : Set G}
   {σ : G}
@@ -1042,11 +1171,17 @@ variable {K : Type*} [Field K] [NumberField K]
   {L : Type*} [Field L] [NumberField L] [Algebra K L] [FiniteDimensional K L]
 open Ideles
 
+
+/--
+[conjStable_sdiff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.conjStable_sdiff := @_root_.conjStable_sdiff_path
+
 /--
 [normSubgroup_finiteIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma normSubgroup_finiteIndex
+private lemma normSubgroup_finiteIndex_path
   [Field K]
   [NumberField K]
   {θ : GlobalArtinMap K}
@@ -1055,15 +1190,21 @@ lemma normSubgroup_finiteIndex
   (θ.normSubgroupCK i).FiniteIndex := by
 -- proof
   have hker : MonoidHom.ker (θ.artinMapCK i) = θ.normSubgroupCK i :=
-    theorem_28_4_ker_eq_norm θ i
+    theorem_28_4_ker_eq_norm_path θ i
   rw [← hker]
   exact Subgroup.finiteIndex_ker (θ.artinMapCK i)
+
+
+/--
+[normSubgroup_finiteIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.normSubgroup_finiteIndex := @_root_.normSubgroup_finiteIndex_path
 
 /--
 [artinMap_quotient_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-lemma artinMap_quotient_iso
+private lemma artinMap_quotient_iso_path
   [Field K]
   [NumberField K]
   {θ : GlobalArtinMap K}
@@ -1071,14 +1212,20 @@ lemma artinMap_quotient_iso
 -- imply
   Nonempty (IdeleClassGroup K ⧸ θ.normSubgroupCK i ≃* θ.GalLK i) :=
 -- proof
-  theorem_28_4_iso θ i
+  theorem_28_4_iso_path θ i
 end
+
+
+/--
+[artinMap_quotient_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.artinMap_quotient_iso := @_root_.artinMap_quotient_iso_path
 
 /--
 [FracIdealsCoprime_subgroup_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma FracIdealsCoprime_subgroup_le_eq
+private lemma FracIdealsCoprime_subgroup_le_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1090,11 +1237,17 @@ private lemma FracIdealsCoprime_subgroup_le_eq
 -- proof
   apply GlobalCFT.FracIdealsCoprime_subgroup_le K 𝔪 𝔫 h
 
+
+/--
+[FracIdealsCoprime_subgroup_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.FracIdealsCoprime_subgroup_le_eq := @_root_.FracIdealsCoprime_subgroup_le_eq_path
+
 /--
 [IsRayGenerator_inclusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma IsRayGenerator_inclusion_eq
+private lemma IsRayGenerator_inclusion_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1108,11 +1261,17 @@ private lemma IsRayGenerator_inclusion_eq
 -- proof
   apply GlobalCFT.IsRayGenerator_inclusion K 𝔪 𝔫 h I hI
 
+
+/--
+[IsRayGenerator_inclusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.IsRayGenerator_inclusion_eq := @_root_.IsRayGenerator_inclusion_eq_path
+
 /--
 [RayGroup.inclusion_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma inclusion_le_eq
+private lemma inclusion_le_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1124,11 +1283,17 @@ private lemma inclusion_le_eq
 -- proof
   apply GlobalCFT.RayGroup.inclusion_le K 𝔪 𝔫 h
 
+
+/--
+[RayGroup.inclusion_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.inclusion_le_eq := @_root_.inclusion_le_eq_path
+
 /--
 [congruenceSubgroupEquiv_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma congruenceSubgroupEquiv_refl_eq
+private lemma congruenceSubgroupEquiv_refl_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1139,11 +1304,17 @@ private lemma congruenceSubgroupEquiv_refl_eq
 -- proof
   apply GlobalCFT.congruenceSubgroupEquiv_refl K 𝔪 𝒞
 
+
+/--
+[congruenceSubgroupEquiv_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.congruenceSubgroupEquiv_refl_eq := @_root_.congruenceSubgroupEquiv_refl_eq_path
+
 /--
 [congruenceSubgroupEquiv_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma congruenceSubgroupEquiv_symm_eq
+private lemma congruenceSubgroupEquiv_symm_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1157,11 +1328,17 @@ private lemma congruenceSubgroupEquiv_symm_eq
 -- proof
   apply GlobalCFT.congruenceSubgroupEquiv_symm K 𝔪₁ 𝔪₂ 𝒞₁ 𝒞₂ h
 
+
+/--
+[congruenceSubgroupEquiv_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.congruenceSubgroupEquiv_symm_eq := @_root_.congruenceSubgroupEquiv_symm_eq_path
+
 /--
 [FracIdealsCoprime.inclusion_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma inclusion_comp_eq
+private lemma inclusion_comp_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1175,11 +1352,17 @@ private lemma inclusion_comp_eq
 -- proof
   apply GlobalCFT.FracIdealsCoprime.inclusion_comp K 𝔪 𝔫 𝔭 h₁ h₂ h₃
 
+
+/--
+[FracIdealsCoprime.inclusion_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.inclusion_comp_eq := @_root_.inclusion_comp_eq_path
+
 /--
 [FracIdealsCoprime.exists_ray_mul_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma exists_ray_mul_coprime_eq
+private lemma exists_ray_mul_coprime_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1192,11 +1375,17 @@ private lemma exists_ray_mul_coprime_eq
 -- proof
   apply GlobalCFT.FracIdealsCoprime.exists_ray_mul_coprime K 𝔪 𝔫 h x
 
+
+/--
+[FracIdealsCoprime.exists_ray_mul_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.exists_ray_mul_coprime_eq := @_root_.exists_ray_mul_coprime_eq_path
+
 /--
 [FracIdealsCoprime.approx_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma approx_theorem_eq
+private lemma approx_theorem_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1209,11 +1398,17 @@ private lemma approx_theorem_eq
 -- proof
   apply GlobalCFT.FracIdealsCoprime.approx_theorem K 𝔪 𝔫 h x
 
+
+/--
+[FracIdealsCoprime.approx_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.approx_theorem_eq := @_root_.approx_theorem_eq_path
+
 /--
 [FracIdealsCoprime.inclusion_mk_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma inclusion_mk_surjective_eq
+private lemma inclusion_mk_surjective_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1228,11 +1423,17 @@ private lemma inclusion_mk_surjective_eq
 -- proof
   apply GlobalCFT.FracIdealsCoprime.inclusion_mk_surjective K 𝔪 𝔫 h 𝒞 hCong
 
+
+/--
+[FracIdealsCoprime.inclusion_mk_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.inclusion_mk_surjective_eq := @_root_.inclusion_mk_surjective_eq_path
+
 /--
 [congruenceSubgroupEquiv_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma congruenceSubgroupEquiv_trans_eq
+private lemma congruenceSubgroupEquiv_trans_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1248,11 +1449,17 @@ private lemma congruenceSubgroupEquiv_trans_eq
 -- proof
   apply GlobalCFT.congruenceSubgroupEquiv_trans K 𝔪₁ 𝔪₂ 𝔪₃ 𝒞₁ 𝒞₂ 𝒞₃ h₁₂ h₂₃
 
+
+/--
+[congruenceSubgroupEquiv_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.congruenceSubgroupEquiv_trans_eq := @_root_.congruenceSubgroupEquiv_trans_eq_path
+
 /--
 [FracIdealsCoprime.subtype_inclusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma subtype_inclusion_eq
+private lemma subtype_inclusion_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1265,11 +1472,17 @@ private lemma subtype_inclusion_eq
 -- proof
   apply GlobalCFT.FracIdealsCoprime.subtype_inclusion K 𝔪 𝔫 h x
 
+
+/--
+[FracIdealsCoprime.subtype_inclusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.subtype_inclusion_eq := @_root_.subtype_inclusion_eq_path
+
 /--
 [mem_comap_inclusion_iff_mem_toAmbientSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma mem_comap_inclusion_iff_mem_toAmbientSubgroup_eq
+private lemma mem_comap_inclusion_iff_mem_toAmbientSubgroup_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1283,11 +1496,17 @@ private lemma mem_comap_inclusion_iff_mem_toAmbientSubgroup_eq
 -- proof
   apply GlobalCFT.mem_comap_inclusion_iff_mem_toAmbientSubgroup K 𝔪 𝔫 h 𝒞 x
 
+
+/--
+[mem_comap_inclusion_iff_mem_toAmbientSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.mem_comap_inclusion_iff_mem_toAmbientSubgroup_eq := @_root_.mem_comap_inclusion_iff_mem_toAmbientSubgroup_eq_path
+
 /--
 [isEquiv_to_congruenceSubgroupEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma isEquiv_to_congruenceSubgroupEquiv_eq
+private lemma isEquiv_to_congruenceSubgroupEquiv_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1303,11 +1522,17 @@ private lemma isEquiv_to_congruenceSubgroupEquiv_eq
 -- proof
   apply GlobalCFT.isEquiv_to_congruenceSubgroupEquiv K 𝔪₁ 𝔪₂ 𝒞₁ 𝒞₂ h₁ h₂ h_isEquiv
 
+
+/--
+[isEquiv_to_congruenceSubgroupEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.isEquiv_to_congruenceSubgroupEquiv_eq := @_root_.isEquiv_to_congruenceSubgroupEquiv_eq_path
+
 /--
 [isEquiv_of_dvd_comap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma isEquiv_of_dvd_comap_eq
+private lemma isEquiv_of_dvd_comap_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1324,11 +1549,17 @@ private lemma isEquiv_of_dvd_comap_eq
 -- proof
   apply GlobalCFT.isEquiv_of_dvd_comap K 𝔪 𝔫 hdvd 𝒞 h_cong 𝒞_𝔫 h_cong_𝔫 h_eq
 
+
+/--
+[isEquiv_of_dvd_comap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.isEquiv_of_dvd_comap_eq := @_root_.isEquiv_of_dvd_comap_eq_path
+
 /--
 [congruenceSubgroupEquiv_to_isEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma congruenceSubgroupEquiv_to_isEquiv_eq
+private lemma congruenceSubgroupEquiv_to_isEquiv_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1344,11 +1575,17 @@ private lemma congruenceSubgroupEquiv_to_isEquiv_eq
 -- proof
   apply GlobalCFT.congruenceSubgroupEquiv_to_isEquiv K 𝔪₁ 𝔪₂ 𝒞₁ 𝒞₂ h₁ h₂ h_equiv
 
+
+/--
+[congruenceSubgroupEquiv_to_isEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.congruenceSubgroupEquiv_to_isEquiv_eq := @_root_.congruenceSubgroupEquiv_to_isEquiv_eq_path
+
 /--
 [proposition_22_6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma proposition_22_6_eq
+private lemma proposition_22_6_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1364,11 +1601,17 @@ private lemma proposition_22_6_eq
 -- proof
   apply GlobalCFT.proposition_22_6 K 𝔪₁ 𝔪₂ 𝒞₁ 𝒞₂ h₁ h₂ h_equiv
 
+
+/--
+[proposition_22_6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.proposition_22_6_eq := @_root_.proposition_22_6_eq_path
+
 /--
 [equiv_moduli_closed_under_gcd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma equiv_moduli_closed_under_gcd_eq
+private lemma equiv_moduli_closed_under_gcd_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1383,11 +1626,17 @@ private lemma equiv_moduli_closed_under_gcd_eq
 -- proof
   apply GlobalCFT.equiv_moduli_closed_under_gcd K 𝔪 𝒞 𝔪₁ 𝔪₂ h₁ h₂
 
+
+/--
+[equiv_moduli_closed_under_gcd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.equiv_moduli_closed_under_gcd_eq := @_root_.equiv_moduli_closed_under_gcd_eq_path
+
 /--
 [gcd_weight_lt_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma gcd_weight_lt_of_not_dvd_eq
+private lemma gcd_weight_lt_of_not_dvd_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1399,11 +1648,17 @@ private lemma gcd_weight_lt_of_not_dvd_eq
 -- proof
   apply GlobalCFT.gcd_weight_lt_of_not_dvd h
 
+
+/--
+[gcd_weight_lt_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.gcd_weight_lt_of_not_dvd_eq := @_root_.gcd_weight_lt_of_not_dvd_eq_path
+
 /--
 [exists_minimal_equiv_modulus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma exists_minimal_equiv_modulus_eq
+private lemma exists_minimal_equiv_modulus_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1416,11 +1671,17 @@ private lemma exists_minimal_equiv_modulus_eq
 -- proof
   apply GlobalCFT.exists_minimal_equiv_modulus K 𝔪 𝒞 h_cong
 
+
+/--
+[exists_minimal_equiv_modulus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.exists_minimal_equiv_modulus_eq := @_root_.exists_minimal_equiv_modulus_eq_path
+
 /--
 [corollary_22_7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma corollary_22_7_eq
+private lemma corollary_22_7_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1433,11 +1694,17 @@ private lemma corollary_22_7_eq
 -- proof
   apply GlobalCFT.corollary_22_7 K 𝔪 𝒞 h_cong
 
+
+/--
+[corollary_22_7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.corollary_22_7_eq := @_root_.corollary_22_7_eq_path
+
 /--
 [kernelCongruenceSubgroup_isCong](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma kernelCongruenceSubgroup_isCong_eq
+private lemma kernelCongruenceSubgroup_isCong_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -1448,11 +1715,17 @@ private lemma kernelCongruenceSubgroup_isCong_eq
 -- proof
   apply GlobalCFT.kernelCongruenceSubgroup_isCong K 𝔪 χ
 
+
+/--
+[kernelCongruenceSubgroup_isCong](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.kernelCongruenceSubgroup_isCong_eq := @_root_.kernelCongruenceSubgroup_isCong_eq_path
+
 /--
 [extensionNormSubgroup_isCong](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma extensionNormSubgroup_isCong_eq
+private lemma extensionNormSubgroup_isCong_eq_path
   {K : Type u}
   {L : Type u}
   [Field K]
@@ -1466,11 +1739,17 @@ private lemma extensionNormSubgroup_isCong_eq
 -- proof
   apply GlobalCFT.extensionNormSubgroup_isCong K L
 
+
+/--
+[extensionNormSubgroup_isCong](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
+-/
+public abbrev GlobalCFT.extensionNormSubgroup_isCong_eq := @_root_.extensionNormSubgroup_isCong_eq_path
+
 /--
 [theorem_28_4_principal_in_ker](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GlobalCFT.lean)
 -/
 @[path]
-private lemma theorem_28_4_principal_in_ker_eq
+private lemma theorem_28_4_principal_in_ker_eq_path
   [Field K]
   [NumberField K]
   {θ : GlobalArtinMap K} :
@@ -1481,4 +1760,4 @@ private lemma theorem_28_4_principal_in_ker_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

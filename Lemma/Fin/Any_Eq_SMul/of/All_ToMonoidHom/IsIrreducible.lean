@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.SchurLemma
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.SchurLemma
 open scoped ComplexOrder
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [schur_scalar_finiteDim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/SchurLemma.lean)
 -/
 @[path]
-lemma schur_scalar_finiteDim
+private lemma main
   [Group G]
   [AddCommGroup V]
   [Module ℂ V]
@@ -52,3 +55,4 @@ lemma schur_scalar_finiteDim
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

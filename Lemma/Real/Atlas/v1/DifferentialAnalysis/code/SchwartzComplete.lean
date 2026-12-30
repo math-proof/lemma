@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzComplete
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzComplete
 open Filter Topology SchwartzMap
 open scoped SchwartzMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [cauchySeq_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
 -/
 @[path]
-lemma cauchySeq_seminorm
+private lemma main
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -44,11 +47,17 @@ lemma cauchySeq_seminorm
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+
+/--
+[cauchySeq_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
+-/
+public abbrev cauchySeq_seminorm := @_root_.main
+
 /--
 [all_cauchy_implies_cauchySeq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
 -/
 @[path]
-lemma all_cauchy_implies_cauchySeq
+private lemma all_cauchy_implies_cauchySeq_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -75,11 +84,17 @@ lemma all_cauchy_implies_cauchySeq
   exact hN a b ha hb
 noncomputable section
 
+
+/--
+[all_cauchy_implies_cauchySeq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
+-/
+public abbrev all_cauchy_implies_cauchySeq := @_root_.all_cauchy_implies_cauchySeq_path
+
 /--
 [diag_cauchy_implies_cauchySeq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
 -/
 @[path]
-lemma diag_cauchy_implies_cauchySeq
+private lemma diag_cauchy_implies_cauchySeq_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -94,7 +109,7 @@ lemma diag_cauchy_implies_cauchySeq
 -- imply
   CauchySeq u := by
 -- proof
-  apply all_cauchy_implies_cauchySeq u
+  apply all_cauchy_implies_cauchySeq_path u
   intro k n ε hε
   set K := max k n
   obtain ⟨N, hN⟩ := hcauchy K ε hε
@@ -103,15 +118,20 @@ lemma diag_cauchy_implies_cauchySeq
     ≤ (Finset.Iic (K, K)).sup (fun m => SchwartzMap.seminorm ℝ m.1 m.2) (u a - u b) :=
       SchwartzSeminorms.individual_le_sup_seminorm (le_max_left k n) (le_max_right k n) _
     _ < ε := hN a b ha hb
-namespace SchwartzMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+
+/--
+[diag_cauchy_implies_cauchySeq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
+-/
+public abbrev diag_cauchy_implies_cauchySeq := @_root_.diag_cauchy_implies_cauchySeq_path
 
 /--
 [iterFDeriv_sub_le_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
 -/
 @[path]
-private lemma iterFDeriv_sub_le_seminorm_eq
+private lemma iterFDeriv_sub_le_seminorm_eq_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -128,11 +148,17 @@ private lemma iterFDeriv_sub_le_seminorm_eq
 -- proof
   apply iterFDeriv_sub_le_seminorm u n m l x
 
+
+/--
+[iterFDeriv_sub_le_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
+-/
+public abbrev SchwartzMap.iterFDeriv_sub_le_seminorm_eq := @_root_.iterFDeriv_sub_le_seminorm_eq_path
+
 /--
 [schwartz_cauchySeq_limit_contDiff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
 -/
 @[path]
-private lemma schwartz_cauchySeq_limit_contDiff_eq
+private lemma schwartz_cauchySeq_limit_contDiff_eq_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -150,11 +176,17 @@ private lemma schwartz_cauchySeq_limit_contDiff_eq
 -- proof
   apply schwartz_cauchySeq_limit_contDiff u hu
 
+
+/--
+[schwartz_cauchySeq_limit_contDiff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
+-/
+public abbrev SchwartzMap.schwartz_cauchySeq_limit_contDiff_eq := @_root_.schwartz_cauchySeq_limit_contDiff_eq_path
+
 /--
 [instCompleteSpaceSchwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzComplete.lean)
 -/
 @[path]
-private lemma instCompleteSpaceSchwartz_eq
+private lemma instCompleteSpaceSchwartz_eq_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -171,3 +203,4 @@ private lemma instCompleteSpaceSchwartz_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraNotes.code.DiscreteGroups
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraNotes.code.DiscreteGroups
 open DiscreteGroups
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DiscreteGroups
 
 /--
 [conj_translation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/DiscreteGroups.lean)
 -/
 @[path]
-lemma conj_translation
+private lemma main
   {g : M₂}
   {v : E2} :
 -- imply
@@ -24,15 +25,19 @@ lemma conj_translation
   rw [g.map_vadd]
   simp [AffineIsometryEquiv.apply_symm_apply]
 
-end DiscreteGroups
 
-namespace DiscreteGroups
+/--
+[conj_translation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/DiscreteGroups.lean)
+-/
+public abbrev DiscreteGroups.conj_translation := @_root_.main
+
+
 
 /--
 [point_group_preserves_lattice](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/DiscreteGroups.lean)
 -/
 @[path]
-lemma point_group_preserves_lattice
+private lemma point_group_preserves_lattice_path
   {G : Subgroup M₂}
   {A : E2 ≃ₗᵢ[ℝ] E2}
   {v : E2}
@@ -46,19 +51,23 @@ lemma point_group_preserves_lattice
   show (AffineIsometryEquiv.constVAdd ℝ E2 (A v) : M₂) ∈ G
   have hAv : g.linearIsometryEquiv v = A v := by
     simp only [← hgA, linearPart]
-  rw [← hAv, ← conj_translation]
+  rw [← hAv, ← main]
   exact G.mul_mem (G.mul_mem hg hv) (G.inv_mem hg)
 
-end DiscreteGroups
 
-namespace DiscreteGroups
 
 set_option maxHeartbeats 400000 in
+
+
+/--
+[point_group_preserves_lattice](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/DiscreteGroups.lean)
+-/
+public abbrev DiscreteGroups.point_group_preserves_lattice := @_root_.point_group_preserves_lattice_path
 /--
 [discrete_subgroup_R2_classification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/DiscreteGroups.lean)
 -/
 @[path]
-lemma discrete_subgroup_R2_classification
+private lemma discrete_subgroup_R2_classification_path
   {G : AddSubgroup E2}
   [DiscreteTopology G] :
 -- imply
@@ -173,8 +182,7 @@ lemma discrete_subgroup_R2_classification
       ext x; simp only [AddSubgroup.mem_bot]
       exact ⟨fun hx => congr_arg Subtype.val (@Subsingleton.elim _ hsub ⟨x, hx⟩ 0),
         fun hx => by rw [hx]; exact G.zero_mem⟩
-end DiscreteGroups
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

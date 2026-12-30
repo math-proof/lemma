@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM2.ThermalEnergy
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM2.ThermalEnergy
 open MeasureTheory Filter HeatEquation
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HeatEquation
 
 /--
 [integral_laplacian_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM2/ThermalEnergy.lean)
 -/
 @[path]
-lemma integral_laplacian_eq_zero
+private lemma main
   {n : ℕ}
   {laplacian_u : ℝ → (Fin n → ℝ) → ℝ}
   {grad_u_norm : ℝ → (Fin n → ℝ) → ℝ}
@@ -40,7 +41,6 @@ lemma integral_laplacian_eq_zero
 -- energy with respect to time vanishes: $\mathcal{T}'(t) = 0$. This is the differential
 -- form of conservation of thermal energy (Lemma 2.0.3). 
 
-end HeatEquation
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

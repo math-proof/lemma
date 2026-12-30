@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.InducedForestNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.InducedForestNumber
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [card_le_inducedForestNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/InducedForestNumber.lean)
 -/
 @[path]
-lemma card_le_inducedForestNumber
+private lemma main
   [Fintype V]
   {G : SimpleGraph V}
   {s : Finset V}
@@ -32,15 +33,18 @@ lemma card_le_inducedForestNumber
         (f := fun (t : Finset V) => if (G.induce (↑t : Set V)).IsAcyclic then t.card else 0)
         hmem
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[card_le_inducedForestNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/InducedForestNumber.lean)
+-/
+public abbrev SimpleGraph.card_le_inducedForestNumber := @_root_.main
+
 
 /--
 [inducedForestNumber_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/InducedForestNumber.lean)
 -/
 @[path]
-lemma inducedForestNumber_le_card
+private lemma inducedForestNumber_le_card_path
   [Fintype V]
   {G : SimpleGraph V} :
 -- imply
@@ -56,15 +60,18 @@ lemma inducedForestNumber_le_card
   · simp only [ite_eq_right h]
     exact Nat.zero_le _
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[inducedForestNumber_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/InducedForestNumber.lean)
+-/
+public abbrev SimpleGraph.inducedForestNumber_le_card := @_root_.inducedForestNumber_le_card_path
+
 
 /--
 [exists_isAcyclic_card_eq_inducedForestNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/InducedForestNumber.lean)
 -/
 @[path]
-lemma exists_isAcyclic_card_eq_inducedForestNumber
+private lemma exists_isAcyclic_card_eq_inducedForestNumber_path
   [Fintype V]
   {G : SimpleGraph V} :
 -- imply
@@ -94,8 +101,6 @@ lemma exists_isAcyclic_card_eq_inducedForestNumber
       _ = Finset.sup (Finset.univ.powerset (α := V))
         (fun (t : Finset V) => if (G.induce (↑t : Set V)).IsAcyclic then t.card else 0) := hsup
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.FubiniNumber
-import Lemma.Finset.Enumerative.FubiniNumber
-import Lemma.Finset.Enumerative.SignedStirlingFirst
-import Lemma.Finset.Enumerative.StirlingMatrices
-import Def.Combinatorics.Enumerative.SignedStirlingFirst
-import Def.Combinatorics.Enumerative.StirlingMatrices
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.FubiniNumber
+public import Lemma.Finset.Enumerative.FubiniNumber
+public import Lemma.Finset.Enumerative.SignedStirlingFirst
+public import Lemma.Finset.Enumerative.StirlingMatrices
+public import Def.Combinatorics.Enumerative.SignedStirlingFirst
+public import Def.Combinatorics.Enumerative.StirlingMatrices
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [stirling_key](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/FubiniRecurrence.lean)
 -/
 @[path]
-private lemma stirling_key : ∀ (n : ℕ),
+private lemma main : ∀ (n : ℕ),
   ∑ i ∈ Finset.range (n + 1), signedStirlingFirst n i * (fubiniNumber i : ℤ) =
     (Nat.factorial n : ℤ) := by
   intro n
@@ -82,22 +83,25 @@ private lemma stirling_key : ∀ (n : ℕ),
     simp [Finset.mem_range] at h
   rw [Finset.sum_eq_single n hz hn, ite_eq_left rfl, mul_one]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[stirling_key](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/FubiniRecurrence.lean)
+-/
+public abbrev MetaMathlibExt.stirling_key := @_root_.main
+
 
 /--
 [fubiniNumber_eq_factorial_sub_sum_signed_stirling](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/FubiniRecurrence.lean)
 -/
 @[path]
-lemma fubiniNumber_eq_factorial_sub_sum_signed_stirling
+private lemma fubiniNumber_eq_factorial_sub_sum_signed_stirling_path
   {n : ℕ} :
 -- imply
   (fubiniNumber n : ℤ) =
     (Nat.factorial n : ℤ) -
     ∑ j ∈ Finset.Icc 1 n, signedStirlingFirst n (n - j) * (fubiniNumber (n - j) : ℤ) := by
 -- proof
-  have hkey := stirling_key n
+  have hkey := main n
   have hself : signedStirlingFirst n n = 1 := signedStirlingFirst_self n
   have hsplit : (∑ i ∈ Finset.range (n + 1), signedStirlingFirst n i * (fubiniNumber i : ℤ)) =
     (∑ i ∈ Finset.range n, signedStirlingFirst n i * (fubiniNumber i : ℤ)) +
@@ -131,8 +135,6 @@ lemma fubiniNumber_eq_factorial_sub_sum_signed_stirling
   rw [hcomb]
   ring
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

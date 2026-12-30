@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.SecondMoment
-import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter4.SecondMoment
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.SecondMoment
+public import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter4.SecondMoment
 open Filter Asymptotics MeasureTheory ProbabilityTheory
 open scoped Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Thresholds
 
 /--
 [variance_isLittleO_of_deltaStar_isLittleO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/VarianceBound.lean)
 -/
 @[path]
-lemma variance_isLittleO_of_deltaStar_isLittleO
+private lemma main
   {μ Δstar V : ℕ → ℝ}
 -- given
   (hμ_pos : ∀ᶠ n in atTop, 0 < μ n)
@@ -43,15 +44,18 @@ lemma variance_isLittleO_of_deltaStar_isLittleO
     linarith
   exact h_V_O.trans_isLittleO h_sum
 
-end Thresholds
 
-namespace Thresholds
+/--
+[variance_isLittleO_of_deltaStar_isLittleO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/VarianceBound.lean)
+-/
+public abbrev Thresholds.variance_isLittleO_of_deltaStar_isLittleO := @_root_.main
+
 
 /--
 [positive_whp_of_deltaStar_isLittleO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/VarianceBound.lean)
 -/
 @[path]
-lemma positive_whp_of_deltaStar_isLittleO
+private lemma positive_whp_of_deltaStar_isLittleO_path
   {μ Δstar V : ℕ → ℝ}
   {Ω : ℕ → Type*}
   [∀ n, MeasurableSpace (Ω n)]
@@ -71,7 +75,7 @@ lemma positive_whp_of_deltaStar_isLittleO
 -- imply
   Tendsto (fun n => (μ_meas n) {ω | X n ω = 0}) atTop (𝓝 0) := by
 -- proof
-  have hVo := variance_isLittleO_of_deltaStar_isLittleO hμ_pos hμ_tendsto hΔstar_littleO
+  have hVo := main hμ_pos hμ_tendsto hΔstar_littleO
     hV_nonneg hV_bound
   have h_ratio : Tendsto (fun n => V n / μ n ^ 2) atTop (nhds 0) :=
     hVo.tendsto_div_nhds_zero
@@ -84,7 +88,6 @@ lemma positive_whp_of_deltaStar_isLittleO
     rwa [heq]
   exact ProbabilityTheory.second_moment_method hX hμ_pos_all h_var_ratio
 
-end Thresholds
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Pointwise
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ContagiousStructure
 
 /--
 [contagious_structure_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/ContagiousStructure.lean)
 -/
 @[path]
-lemma contagious_structure_mul
+private lemma main
   [CommRing Z]
   [IsDomain Z]
   [DecidableEq Z]
@@ -61,7 +62,6 @@ lemma contagious_structure_mul
       apply mul_le_mul h₁ hbound (by exact_mod_cast Nat.zero_le _) (by positivity)
     _ = K ^ 2 * ↑(A.card) * ↑(A.card) := by ring
 
-end ContagiousStructure
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.EgyptianFraction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.EgyptianFraction
 open scoped BigOperators
 open EgyptianFraction
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace EgyptianFraction.IsNondecreasingEgyptian
 
 /--
 [denominator_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma denominator_ge_two
+private lemma denominator_ge_two_path3
   {n : ℕ}
   {a : Fin n → ℕ}
   {i : Fin n}
@@ -22,15 +23,18 @@ lemma denominator_ge_two
 -- proof
   h.1 i
 
-end EgyptianFraction.IsNondecreasingEgyptian
 
-namespace EgyptianFraction.IsNondecreasingEgyptian
+/--
+[denominator_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsNondecreasingEgyptian.denominator_ge_two := @_root_.main
+
 
 /--
 [monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma monotone
+private lemma monotone_path2
   {n : ℕ}
   {a : Fin n → ℕ}
 -- given
@@ -40,15 +44,18 @@ lemma monotone
 -- proof
   h.2
 
-end EgyptianFraction.IsNondecreasingEgyptian
 
-namespace EgyptianFraction.IsStrictEgyptian
+/--
+[monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsNondecreasingEgyptian.monotone := @_root_.monotone_path
+
 
 /--
 [denominator_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma denominator_ge_two
+private lemma denominator_ge_two_path3
   {n : ℕ}
   {a : Fin n → ℕ}
   {i : Fin n}
@@ -59,15 +66,18 @@ lemma denominator_ge_two
 -- proof
   h.1 i
 
-end EgyptianFraction.IsStrictEgyptian
 
-namespace EgyptianFraction.IsStrictEgyptian
+/--
+[denominator_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictEgyptian.denominator_ge_two := @_root_.denominator_ge_two_path
+
 
 /--
 [strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma strictMono
+private lemma strictMono_path2
   {n : ℕ}
   {a : Fin n → ℕ}
 -- given
@@ -77,15 +87,18 @@ lemma strictMono
 -- proof
   h.2
 
-end EgyptianFraction.IsStrictEgyptian
 
-namespace EgyptianFraction.IsStrictEgyptian
+/--
+[strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictEgyptian.strictMono := @_root_.strictMono_path
+
 
 /--
 [toIsNondecreasingEgyptian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma toIsNondecreasingEgyptian
+private lemma toIsNondecreasingEgyptian_path
   {n : ℕ}
   {a : Fin n → ℕ}
 -- given
@@ -95,15 +108,18 @@ lemma toIsNondecreasingEgyptian
 -- proof
   ⟨h.1, h.strictMono.monotone⟩
 
-end EgyptianFraction.IsStrictEgyptian
 
-namespace EgyptianFraction.IsNondecreasingUnderapproximation
+/--
+[toIsNondecreasingEgyptian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictEgyptian.toIsNondecreasingEgyptian := @_root_.toIsNondecreasingEgyptian_path
+
 
 /--
 [nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma nonempty
+private lemma nonempty_path2
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -114,15 +130,18 @@ lemma nonempty
 -- proof
   h.1
 
-end EgyptianFraction.IsNondecreasingUnderapproximation
 
-namespace EgyptianFraction.IsNondecreasingUnderapproximation
+/--
+[nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsNondecreasingUnderapproximation.nonempty := @_root_.nonempty_path
+
 
 /--
 [target_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma target_pos
+private lemma target_pos_path2
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -133,15 +152,18 @@ lemma target_pos
 -- proof
   h.2.1
 
-end EgyptianFraction.IsNondecreasingUnderapproximation
 
-namespace EgyptianFraction.IsNondecreasingUnderapproximation
+/--
+[target_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsNondecreasingUnderapproximation.target_pos := @_root_.target_pos_path
+
 
 /--
 [isNondecreasingEgyptian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma isNondecreasingEgyptian
+private lemma isNondecreasingEgyptian_path
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -152,15 +174,18 @@ lemma isNondecreasingEgyptian
 -- proof
   h.2.2.1
 
-end EgyptianFraction.IsNondecreasingUnderapproximation
 
-namespace EgyptianFraction.IsNondecreasingUnderapproximation
+/--
+[isNondecreasingEgyptian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsNondecreasingUnderapproximation.isNondecreasingEgyptian := @_root_.isNondecreasingEgyptian_path
+
 
 /--
 [denominator_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma denominator_ge_two
+private lemma denominator_ge_two_path3
   {n : ℕ}
   {a : Fin n → ℕ}
   {i : Fin n}
@@ -171,15 +196,18 @@ lemma denominator_ge_two
 -- proof
   h.1 i
 
-end EgyptianFraction.IsNondecreasingUnderapproximation
 
-namespace EgyptianFraction.IsNondecreasingUnderapproximation
+/--
+[denominator_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsNondecreasingUnderapproximation.denominator_ge_two := @_root_.denominator_ge_two_path2
+
 
 /--
 [monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma monotone
+private lemma monotone_path2
   {n : ℕ}
   {a : Fin n → ℕ}
 -- given
@@ -189,15 +217,18 @@ lemma monotone
 -- proof
   h.2
 
-end EgyptianFraction.IsNondecreasingUnderapproximation
 
-namespace EgyptianFraction.IsNondecreasingUnderapproximation
+/--
+[monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsNondecreasingUnderapproximation.monotone := @_root_.monotone_path2
+
 
 /--
 [sum_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma sum_lt
+private lemma sum_lt_path2
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -208,15 +239,18 @@ lemma sum_lt
 -- proof
   h.2.2.2
 
-end EgyptianFraction.IsNondecreasingUnderapproximation
 
-namespace EgyptianFraction.IsStrictUnderapproximation
+/--
+[sum_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsNondecreasingUnderapproximation.sum_lt := @_root_.sum_lt_path
+
 
 /--
 [nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma nonempty
+private lemma nonempty_path2
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -227,15 +261,18 @@ lemma nonempty
 -- proof
   h.1
 
-end EgyptianFraction.IsStrictUnderapproximation
 
-namespace EgyptianFraction.IsStrictUnderapproximation
+/--
+[nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictUnderapproximation.nonempty := @_root_.nonempty_path2
+
 
 /--
 [target_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma target_pos
+private lemma target_pos_path2
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -246,15 +283,18 @@ lemma target_pos
 -- proof
   h.2.1
 
-end EgyptianFraction.IsStrictUnderapproximation
 
-namespace EgyptianFraction.IsStrictUnderapproximation
+/--
+[target_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictUnderapproximation.target_pos := @_root_.target_pos_path2
+
 
 /--
 [isStrictEgyptian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma isStrictEgyptian
+private lemma isStrictEgyptian_path
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -265,15 +305,18 @@ lemma isStrictEgyptian
 -- proof
   h.2.2.1
 
-end EgyptianFraction.IsStrictUnderapproximation
 
-namespace EgyptianFraction.IsStrictUnderapproximation
+/--
+[isStrictEgyptian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictUnderapproximation.isStrictEgyptian := @_root_.isStrictEgyptian_path
+
 
 /--
 [denominator_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma denominator_ge_two
+private lemma denominator_ge_two_path3
   {n : ℕ}
   {a : Fin n → ℕ}
   {i : Fin n}
@@ -284,15 +327,18 @@ lemma denominator_ge_two
 -- proof
   h.1 i
 
-end EgyptianFraction.IsStrictUnderapproximation
 
-namespace EgyptianFraction.IsStrictUnderapproximation
+/--
+[denominator_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictUnderapproximation.denominator_ge_two := @_root_.denominator_ge_two_path3
+
 
 /--
 [strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma strictMono
+private lemma strictMono_path2
   {n : ℕ}
   {a : Fin n → ℕ}
 -- given
@@ -302,15 +348,18 @@ lemma strictMono
 -- proof
   h.2
 
-end EgyptianFraction.IsStrictUnderapproximation
 
-namespace EgyptianFraction.IsStrictUnderapproximation
+/--
+[strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictUnderapproximation.strictMono := @_root_.strictMono_path2
+
 
 /--
 [sum_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma sum_lt
+private lemma sum_lt_path2
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -321,15 +370,18 @@ lemma sum_lt
 -- proof
   h.2.2.2
 
-end EgyptianFraction.IsStrictUnderapproximation
 
-namespace EgyptianFraction.IsStrictUnderapproximation
+/--
+[sum_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
+-/
+public abbrev EgyptianFraction.IsStrictUnderapproximation.sum_lt := @_root_.sum_lt_path2
+
 
 /--
 [toIsNondecreasingUnderapproximation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EgyptianFraction.lean)
 -/
 @[path]
-lemma toIsNondecreasingUnderapproximation
+private lemma toIsNondecreasingUnderapproximation_path
   {n : ℕ}
   {target : ℝ}
   {a : Fin n → ℕ}
@@ -340,8 +392,6 @@ lemma toIsNondecreasingUnderapproximation
 -- proof
   ⟨h.1, h.2.1, ⟨h.2.2.1.1, h.2.2.1.2.monotone⟩, h.2.2.2⟩
 
-end EgyptianFraction.IsStrictUnderapproximation
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

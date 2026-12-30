@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.Localization.RegularAt.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.Localization.RegularAt.Part2
 open FractionRing
 open MvPolynomial
 open AffineCoordinateRing
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FractionRing
 
 /--
 [isRegularAt_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
 -/
 @[path]
-lemma isRegularAt_algebraMap
+private lemma isRegularAt_algebraMap_path
   [CommRing A] [CommRing K] [Nontrivial K]
   {ev : A →+* K}
   {a : A} :
@@ -22,48 +23,56 @@ lemma isRegularAt_algebraMap
   refine ⟨1, by simp, ?_⟩
   simp
 
-end FractionRing
 
-namespace FractionRing
+/--
+[isRegularAt_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
+-/
+public abbrev FractionRing.isRegularAt_algebraMap := @_root_.main
+
 
 /--
 [isRegularAt_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
 -/
 @[path]
-lemma isRegularAt_zero
+private lemma isRegularAt_zero_path
   [CommRing A] [CommRing K] [Nontrivial K]
   {ev : A →+* K} :
 -- imply
   IsRegularAt ev 0 := by
 -- proof
-  simpa only [map_zero] using isRegularAt_algebraMap ev 0
+  simpa only [map_zero] using isRegularAt_algebraMap_path ev 0
 
-end FractionRing
 
-namespace FractionRing
+/--
+[isRegularAt_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
+-/
+public abbrev FractionRing.isRegularAt_zero := @_root_.isRegularAt_zero_path
+
 
 /--
 [isRegularAt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
 -/
 @[path]
-lemma isRegularAt_one
+private lemma isRegularAt_one_path
   [CommRing A] [CommRing K] [Nontrivial K]
   {ev : A →+* K} :
 -- imply
   IsRegularAt ev 1 := by
 -- proof
-  simpa only [map_one] using isRegularAt_algebraMap ev 1
-end FractionRing
-namespace MvPolynomial
+  simpa only [map_one] using isRegularAt_algebraMap_path ev 1
 
 
-namespace MvPolynomial.AffineCoordinateRing
+/--
+[isRegularAt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
+-/
+public abbrev FractionRing.isRegularAt_one := @_root_.isRegularAt_one_path
+
 
 /--
 [evalAt_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
 -/
 @[path]
-lemma evalAt_mk
+private lemma evalAt_mk_path
   [Field K]
   {X : Set (σ → K)}
   {P : X}
@@ -73,25 +82,26 @@ lemma evalAt_mk
 -- proof
   Ideal.Quotient.lift_mk _ _ _
 
-end MvPolynomial.AffineCoordinateRing
 
-namespace MvPolynomial.AffineCoordinateRing
+/--
+[evalAt_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
+-/
+public abbrev MvPolynomial.MvPolynomial.AffineCoordinateRing.evalAt_mk := @_root_.evalAt_mk_path
+
 
 /--
 [isRegularAt_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Localization/RegularAt.lean)
 -/
 @[path]
-lemma isRegularAt_algebraMap
+private lemma isRegularAt_algebraMap_path
   [CommRing A] [CommRing K] [Nontrivial K]
   {ev : A →+* K}
   {a : A} :
 -- imply
   IsRegularAt ev (algebraMap A (FractionRing A) a) :=
 -- proof
-  FractionRing.isRegularAt_algebraMap (evalAt X P) a
-end MvPolynomial
-
+  main (evalAt X P) a
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

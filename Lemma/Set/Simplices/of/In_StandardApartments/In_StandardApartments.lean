@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.SphericalBuilding.IsometryApartmentExchange
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.IsometryApartmentExchange
 open IsometryBuilding
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [standardApartments_simplices_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/IsometryApartmentExchange.lean)
 -/
 @[path]
-private lemma standardApartments_simplices_eq_eq
+private lemma main
   [CommRing k]
   [AddCommGroup V]
   [Module k V]
@@ -26,3 +29,4 @@ private lemma standardApartments_simplices_eq_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

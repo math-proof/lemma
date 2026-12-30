@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannHurwitz
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannHurwitz
 open Ideal Module
 open Algebra
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [fundamental_identity_ramification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma fundamental_identity_ramification
+private lemma main
   [CommRing R]
   [IsDedekindDomain R]
   {p : Ideal R}
@@ -21,11 +24,17 @@ lemma fundamental_identity_ramification
 -- proof
   sum_ramification_inertia S K L hp0
 
+
+/--
+[fundamental_identity_ramification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev fundamental_identity_ramification := @_root_.main
+
 /--
 [fundamental_identity_local](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma fundamental_identity_local
+private lemma fundamental_identity_local_path
   [CommRing R]
   [IsDedekindDomain R]
   [IsLocalRing S]
@@ -40,11 +49,17 @@ lemma fundamental_identity_local
 section Unramified
 variable {R : Type*} [CommRing R] {S : Type*} [CommRing S] [Algebra R S]
 
+
+/--
+[fundamental_identity_local](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev fundamental_identity_local := @_root_.fundamental_identity_local_path
+
 /--
 [ramificationIdx_eq_one_of_isUnramifiedAt'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma ramificationIdx_eq_one_of_isUnramifiedAt'
+private lemma ramificationIdx_eq_one_of_isUnramifiedAt'_path
   [CommRing R]
   [CommRing S]
   [Algebra R S]
@@ -65,11 +80,17 @@ lemma ramificationIdx_eq_one_of_isUnramifiedAt'
   subst hpq
   exact Ideal.ramificationIdx_eq_one_of_isUnramifiedAt (R := R) hP
 
+
+/--
+[ramificationIdx_eq_one_of_isUnramifiedAt'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev ramificationIdx_eq_one_of_isUnramifiedAt' := @_root_.ramificationIdx_eq_one_of_isUnramifiedAt'_path
+
 /--
 [isUnramifiedAt'_iff_ramificationIdx_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma isUnramifiedAt'_iff_ramificationIdx_eq_one
+private lemma isUnramifiedAt'_iff_ramificationIdx_eq_one_path
   [CommRing R]
   [CommRing S]
   [Algebra R S]
@@ -95,11 +116,17 @@ end Unramified
 section Discriminant
 open Algebra
 
+
+/--
+[isUnramifiedAt'_iff_ramificationIdx_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev isUnramifiedAt'_iff_ramificationIdx_eq_one := @_root_.isUnramifiedAt'_iff_ramificationIdx_eq_one_path
+
 /--
 [discriminant_ne_zero_of_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma discriminant_ne_zero_of_separable
+private lemma discriminant_ne_zero_of_separable_path
   [DecidableEq ι]
   [Fintype ι]
   {K : Type*}
@@ -114,11 +141,17 @@ lemma discriminant_ne_zero_of_separable
 -- proof
   discr_not_zero_of_basis K b
 
+
+/--
+[discriminant_ne_zero_of_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev discriminant_ne_zero_of_separable := @_root_.discriminant_ne_zero_of_separable_path
+
 /--
 [discriminant_isUnit_of_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma discriminant_isUnit_of_separable
+private lemma discriminant_isUnit_of_separable_path
   [DecidableEq ι]
   [Fintype ι]
   {K : Type*}
@@ -143,11 +176,17 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   [IsScalarTower R S L] [IsScalarTower R K L]
   [Module.Finite R S]
 
+
+/--
+[discriminant_isUnit_of_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev discriminant_isUnit_of_separable := @_root_.discriminant_isUnit_of_separable_path
+
 /--
 [card_primes_over_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma card_primes_over_le_finrank
+private lemma card_primes_over_le_finrank_path
   [CommRing R]
   [IsDedekindDomain R]
   [NoZeroSMulDivisors R S]
@@ -160,11 +199,17 @@ lemma card_primes_over_le_finrank
 -- proof
   card_primesOverFinset_le_finrank S K L hp0
 
+
+/--
+[card_primes_over_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev card_primes_over_le_finrank := @_root_.card_primes_over_le_finrank_path
+
 /--
 [sum_ramificationIdx_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma sum_ramificationIdx_le_finrank
+private lemma sum_ramificationIdx_le_finrank_path
   [CommRing R]
   [IsDedekindDomain R]
   [NoZeroSMulDivisors R S]
@@ -182,11 +227,17 @@ lemma sum_ramificationIdx_le_finrank
   have : P.LiesOver p := ((mem_primesOverFinset_iff hp0 S).mp hP).2
   exact Nat.le_mul_of_pos_right _ (inertiaDeg_pos p P)
 
+
+/--
+[sum_ramificationIdx_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev sum_ramificationIdx_le_finrank := @_root_.sum_ramificationIdx_le_finrank_path
+
 /--
 [ramificationIdx_le_finrank'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma ramificationIdx_le_finrank'
+private lemma ramificationIdx_le_finrank'_path
   [CommRing R]
   [IsDedekindDomain R]
   [NoZeroSMulDivisors R S]
@@ -200,11 +251,17 @@ lemma ramificationIdx_le_finrank'
 -- proof
   ramificationIdx_le_finrank S K L P
 
+
+/--
+[ramificationIdx_le_finrank'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev ramificationIdx_le_finrank' := @_root_.ramificationIdx_le_finrank'_path
+
 /--
 [inertiaDeg_le_finrank'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma inertiaDeg_le_finrank'
+private lemma inertiaDeg_le_finrank'_path
   [CommRing R]
   [IsDedekindDomain R]
   [NoZeroSMulDivisors R S]
@@ -222,11 +279,17 @@ lemma inertiaDeg_le_finrank'
 end RamificationBounds
 section Chevalley
 
+
+/--
+[inertiaDeg_le_finrank'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev inertiaDeg_le_finrank' := @_root_.inertiaDeg_le_finrank'_path
+
 /--
 [dedekind_lying_over](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma dedekind_lying_over
+private lemma dedekind_lying_over_path
   {R S : Type*}
   [CommRing R]
   [IsDedekindDomain R]
@@ -249,11 +312,17 @@ lemma dedekind_lying_over
   simp [PrimeSpectrum.comap] at this
   exact this.symm
 
+
+/--
+[dedekind_lying_over](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev dedekind_lying_over := @_root_.dedekind_lying_over_path
+
 /--
 [dedekind_contraction_is_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma dedekind_contraction_is_prime
+private lemma dedekind_contraction_is_prime_path
   {R S : Type*}
   [CommRing R]
   [IsDedekindDomain R]
@@ -267,11 +336,17 @@ lemma dedekind_contraction_is_prime
 -- proof
   Ideal.IsPrime.comap (algebraMap R S)
 
+
+/--
+[dedekind_contraction_is_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev dedekind_contraction_is_prime := @_root_.dedekind_contraction_is_prime_path
+
 /--
 [primes_over_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma primes_over_finite
+private lemma primes_over_finite_path
   [CommRing R]
   [IsDedekindDomain R]
   [NoZeroSMulDivisors R S]
@@ -286,11 +361,17 @@ lemma primes_over_finite
   exact (primesOverFinset p S).finite_toSet
 section RiemannHurwitzFormula
 
+
+/--
+[primes_over_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev primes_over_finite := @_root_.primes_over_finite_path
+
 /--
 [totalRamificationAt_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma totalRamificationAt_nonneg
+private lemma totalRamificationAt_nonneg_path
   [CommRing R]
   [IsDedekindDomain R]
   {S : Type*}
@@ -313,11 +394,17 @@ lemma totalRamificationAt_nonneg
   have := IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver P hp0
   omega
 
+
+/--
+[totalRamificationAt_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev totalRamificationAt_nonneg := @_root_.totalRamificationAt_nonneg_path
+
 /--
 [totalRamificationAt_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma totalRamificationAt_le_finrank
+private lemma totalRamificationAt_le_finrank_path
   [CommRing R]
   [IsDedekindDomain R]
   {S : Type*}
@@ -360,11 +447,17 @@ lemma totalRamificationAt_le_finrank
       exact_mod_cast Nat.le_mul_of_pos_right _ (inertiaDeg_pos p P)
     _ = (finrank K L : ℤ) := by exact_mod_cast hfund
 
+
+/--
+[totalRamificationAt_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev totalRamificationAt_le_finrank := @_root_.totalRamificationAt_le_finrank_path
+
 /--
 [totalRamificationAt_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma totalRamificationAt_eq_zero_iff
+private lemma totalRamificationAt_eq_zero_iff_path
   [CommRing R]
   [IsDedekindDomain R]
   {S : Type*}
@@ -396,11 +489,17 @@ lemma totalRamificationAt_eq_zero_iff
     have := IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver P hp0
     omega
 
+
+/--
+[totalRamificationAt_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev totalRamificationAt_eq_zero_iff := @_root_.totalRamificationAt_eq_zero_iff_path
+
 /--
 [riemann_hurwitz_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma riemann_hurwitz_formula
+private lemma riemann_hurwitz_formula_path
   {n g_X g_Y : ℤ}
   {deg_R deg_KX deg_KY deg_pullback : ℤ}
 -- given
@@ -413,11 +512,17 @@ lemma riemann_hurwitz_formula
 -- proof
   subst h_deg_KX; subst h_deg_KY; subst h_pullback; linarith
 
+
+/--
+[riemann_hurwitz_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev riemann_hurwitz_formula := @_root_.riemann_hurwitz_formula_path
+
 /--
 [riemann_hurwitz_ramification_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma riemann_hurwitz_ramification_eq
+private lemma riemann_hurwitz_ramification_eq_path
   {n g_X g_Y R : ℤ}
 -- given
   (hRH : 2 * g_X - 2 = n * (2 * g_Y - 2) + R) :
@@ -426,11 +531,17 @@ lemma riemann_hurwitz_ramification_eq
 -- proof
 linarith
 
+
+/--
+[riemann_hurwitz_ramification_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev riemann_hurwitz_ramification_eq := @_root_.riemann_hurwitz_ramification_eq_path
+
 /--
 [riemann_hurwitz_genus_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma riemann_hurwitz_genus_bound
+private lemma riemann_hurwitz_genus_bound_path
   {n g_X g_Y R : ℤ}
 -- given
   (hR : 0 ≤ R)
@@ -440,11 +551,17 @@ lemma riemann_hurwitz_genus_bound
 -- proof
 linarith
 
+
+/--
+[riemann_hurwitz_genus_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev riemann_hurwitz_genus_bound := @_root_.riemann_hurwitz_genus_bound_path
+
 /--
 [riemann_hurwitz_with_arithmeticGenus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma riemann_hurwitz_with_arithmeticGenus
+private lemma riemann_hurwitz_with_arithmeticGenus_path
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -468,22 +585,34 @@ lemma riemann_hurwitz_with_arithmeticGenus
 -- proof
   linarith
 
+
+/--
+[riemann_hurwitz_with_arithmeticGenus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev riemann_hurwitz_with_arithmeticGenus := @_root_.riemann_hurwitz_with_arithmeticGenus_path
+
 /--
 [riemann_hurwitz_hyperelliptic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma riemann_hurwitz_hyperelliptic
+private lemma riemann_hurwitz_hyperelliptic_path
   {g : ℤ} :
 -- imply
   2 * g - 2 = 2 * (2 * 0 - 2) + (2 * g + 2) := by
 -- proof
 ring
 
+
+/--
+[riemann_hurwitz_hyperelliptic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
+-/
+public abbrev riemann_hurwitz_hyperelliptic := @_root_.riemann_hurwitz_hyperelliptic_path
+
 /--
 [riemann_hurwitz_hyperelliptic_ramification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitz.lean)
 -/
 @[path]
-lemma riemann_hurwitz_hyperelliptic_ramification
+private lemma riemann_hurwitz_hyperelliptic_ramification_path
   {g R : ℤ}
 -- given
   (hRH : 2 * g - 2 = 2 * (2 * 0 - 2) + R) :
@@ -494,3 +623,4 @@ linarith
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

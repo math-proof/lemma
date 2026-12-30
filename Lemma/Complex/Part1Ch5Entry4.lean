@@ -1,17 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.Part1Ch5Entry4
-
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.Part1Ch5Entry4
 open scoped Nat Real BigOperators Interval Polynomial
 open Asymptotics Filter Finset Complex Topology
 open Ramanujan.Part1Ch5.Entry4 hiding eulerian_succ_ge choose_succ_right_ℂ key_id key_id_cast coeff_add eulerian_expand pascal_cast worp_step worpitzky summable_entry4 summable_choose_shift tsum_choose_shift ramanujan_part1_ch5_entry4
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [eulerian_succ_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma eulerian_succ_ge : ∀ (n j : ℕ), eulerianNumber (n+1) (n+1+j) = 0 := by
+private lemma main : ∀ (n j : ℕ), eulerianNumber (n+1) (n+1+j) = 0 := by
   intro n
   induction n with
   | zero =>
@@ -34,10 +36,16 @@ private lemma eulerian_succ_ge : ∀ (n j : ℕ), eulerianNumber (n+1) (n+1+j) =
 
 
 /--
+[eulerian_succ_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev eulerian_succ_ge := @_root_.main
+
+
+/--
 [choose_succ_right_ℂ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma choose_succ_right_ℂ (a N : ℕ) :
+private lemma choose_succ_right_ℂ_path (a N : ℕ) :
   ((a.choose (N+1) : ℕ) : ℂ) * ((N + 1 : ℕ) : ℂ)
     = ((a.choose N : ℕ) : ℂ) * (((a : ℕ) : ℂ) - ((N : ℕ) : ℂ)) := by
   have hnat : a.choose (N+1) * (N+1) = a.choose N * (a - N) :=
@@ -56,10 +64,16 @@ private lemma choose_succ_right_ℂ (a N : ℕ) :
 
 
 /--
+[choose_succ_right_ℂ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev choose_succ_right_ℂ := @_root_.choose_succ_right_ℂ_path
+
+
+/--
 [key_id](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma key_id (k m N : ℕ) (hm : m ≤ N) :
+private lemma key_id_path (k m N : ℕ) (hm : m ≤ N) :
   ((k + 1 : ℕ) : ℂ) * ((((k + (N - m)).choose N : ℕ)) : ℂ)
     = (((m + 1 : ℕ)) : ℂ) * ((((k + (N - m)).choose N : ℕ)) : ℂ)
       + (((N + 1 : ℕ)) : ℂ) * ((((k + (N - m)).choose (N+1) : ℕ)) : ℂ) := by
@@ -73,7 +87,7 @@ private lemma key_id (k m N : ℕ) (hm : m ≤ N) :
     rw [heq, hsub2]
     push_cast
     ring
-  have hchoice := choose_succ_right_ℂ (k + (N - m)) N
+  have hchoice := choose_succ_right_ℂ_path (k + (N - m)) N
   have hkk : (((k + 1 : ℕ)) : ℂ)
     = (((m + 1 : ℕ)) : ℂ) + (((((k + (N - m) : ℕ))) : ℂ) - ((N : ℕ) : ℂ)) := by
       rw [hcast]
@@ -93,31 +107,49 @@ private lemma key_id (k m N : ℕ) (hm : m ≤ N) :
 
 
 /--
+[key_id](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev key_id := @_root_.key_id_path
+
+
+/--
 [key_id_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma key_id_cast (k m N : ℕ) (hm : m ≤ N) :
+private lemma key_id_cast_path (k m N : ℕ) (hm : m ≤ N) :
   (↑(k + 1) : ℂ) * (↑((k + (N - m)).choose N) : ℂ)
     = (↑(m + 1) : ℂ) * (↑((k + (N - m)).choose N) : ℂ)
       + (↑(N + 1) : ℂ) * (↑((k + (N - m)).choose (N + 1)) : ℂ) :=
-  key_id k m N hm
+  key_id_path k m N hm
+
+
+/--
+[key_id_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev key_id_cast := @_root_.key_id_cast_path
 
 
 /--
 [coeff_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma coeff_add (m n : ℕ) (hm : m ≤ n + 1) :
+private lemma coeff_add_path (m n : ℕ) (hm : m ≤ n + 1) :
   (↑(m + 1) : ℂ) + (↑(n + 1 - m) : ℂ) = (↑(n + 1 + 1) : ℂ) := by
   have hnat : m + 1 + (n + 1 - m) = n + 1 + 1 := by omega
   exact_mod_cast hnat
 
 
 /--
+[coeff_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev coeff_add := @_root_.coeff_add_path
+
+
+/--
 [eulerian_expand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma eulerian_expand (n m : ℕ) :
+private lemma eulerian_expand_path (n m : ℕ) :
   (↑(eulerianNumber (n + 1 + 1) m) : ℂ)
     = (↑(m + 1) : ℂ) * (↑(eulerianNumber (n + 1) m) : ℂ)
       + (↑(n + 1 + 1 - m) : ℂ)
@@ -130,10 +162,16 @@ private lemma eulerian_expand (n m : ℕ) :
 
 
 /--
+[eulerian_expand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev eulerian_expand := @_root_.eulerian_expand_path
+
+
+/--
 [pascal_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma pascal_cast (n k m : ℕ) (hm : m ≤ n + 1) :
+private lemma pascal_cast_path (n k m : ℕ) (hm : m ≤ n + 1) :
   (↑((k + (n + 1 + 1) - m).choose (n + 1 + 1)) : ℂ)
     = (↑((k + (n + 1) - m).choose (n + 1)) : ℂ)
       + (↑((k + (n + 1) - m).choose (n + 1 + 1)) : ℂ) := by
@@ -144,10 +182,16 @@ private lemma pascal_cast (n k m : ℕ) (hm : m ≤ n + 1) :
 
 
 /--
+[pascal_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev pascal_cast := @_root_.pascal_cast_path
+
+
+/--
 [worp_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma worp_step (n k : ℕ) :
+private lemma worp_step_path (n k : ℕ) :
   ((↑k + 1 : ℂ)) * (∑ m ∈ Finset.range (n + 1),
     (↑(eulerianNumber (n + 1) m) : ℂ) * (↑((k + (n + 1) - m).choose (n + 1)) : ℂ))
   = ∑ m ∈ Finset.range (n + 1 + 1),
@@ -166,7 +210,7 @@ private lemma worp_step (n k : ℕ) :
       have hmem := Finset.mem_range.mp hm
       omega
     have hform : k + (n + 1 - m) = k + (n + 1) - m := by omega
-    have hkey := key_id_cast k m (n + 1) hmle
+    have hkey := key_id_cast_path k m (n + 1) hmle
     rw [hform] at hkey
     calc (↑(k + 1) : ℂ) * ((↑(eulerianNumber (n + 1) m) : ℂ)
       * (↑((k + (n + 1) - m).choose (n + 1)) : ℂ))
@@ -222,7 +266,7 @@ private lemma worp_step (n k : ℕ) :
           * (if m = 0 then (0 : ℂ) else (↑(eulerianNumber (n + 1) (m - 1)) : ℂ))
           * (↑((k + (n + 1 + 1) - m).choose (n + 1 + 1)) : ℂ)) := by
       intro m hm
-      have he := eulerian_expand n m
+      have he := eulerian_expand_path n m
       calc (↑(eulerianNumber (n + 1 + 1) m) : ℂ)
         * (↑((k + (n + 1 + 1) - m).choose (n + 1 + 1)) : ℂ)
         = ((↑(m + 1) : ℂ) * (↑(eulerianNumber (n + 1) m) : ℂ)
@@ -256,7 +300,7 @@ private lemma worp_step (n k : ℕ) :
   have hlast : (↑(n + 1 + 1) : ℂ) * (↑(eulerianNumber (n + 1) (n + 1)) : ℂ)
     * (↑((k + (n + 1 + 1) - (n + 1)).choose (n + 1 + 1)) : ℂ) = 0 := by
     have hz : eulerianNumber (n + 1) (n + 1) = 0 := by
-      have h := eulerian_succ_ge n 0
+      have h := main n 0
       simpa using h
     rw [hz]
     simp
@@ -290,7 +334,7 @@ private lemma worp_step (n k : ℕ) :
       have hmle : m ≤ n + 1 := by
         have hmem := Finset.mem_range.mp hm
         omega
-      have hp := pascal_cast n k m hmle
+      have hp := pascal_cast_path n k m hmle
       calc (↑(m + 1) : ℂ) * (↑(eulerianNumber (n + 1) m) : ℂ)
         * (↑((k + (n + 1 + 1) - m).choose (n + 1 + 1)) : ℂ)
         = (↑(m + 1) : ℂ) * (↑(eulerianNumber (n + 1) m) : ℂ)
@@ -375,7 +419,7 @@ private lemma worp_step (n k : ℕ) :
       have hmle : m ≤ n + 1 := by
         have hmem := Finset.mem_range.mp hm
         omega
-      have hc := coeff_add m n hmle
+      have hc := coeff_add_path m n hmle
       calc (↑(m + 1) : ℂ) * (↑(eulerianNumber (n + 1) m) : ℂ)
         * (↑((k + (n + 1) - m).choose (n + 1 + 1)) : ℂ)
         + (↑(n + 1 - m) : ℂ) * (↑(eulerianNumber (n + 1) m) : ℂ)
@@ -442,10 +486,16 @@ private lemma worp_step (n k : ℕ) :
 
 
 /--
+[worp_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev worp_step := @_root_.worp_step_path
+
+
+/--
 [worpitzky](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma worpitzky (n k : ℕ) :
+private lemma worpitzky_path (n k : ℕ) :
   ((↑k + 1 : ℂ)) ^ (n + 1)
     = ∑ m ∈ Finset.range (n + 1),
       (↑(eulerianNumber (n + 1) m) : ℂ) * (↑((k + (n + 1) - m).choose (n + 1)) : ℂ) := by
@@ -462,7 +512,7 @@ private lemma worpitzky (n k : ℕ) :
     push_cast
     ring
   | succ n ih =>
-    have hws := worp_step n k
+    have hws := worp_step_path n k
     calc ((↑k + 1 : ℂ) ^ ((n + 1) + 1))
       = (((↑k + 1 : ℂ) ^ (n + 1))) * (((↑k + 1 : ℂ))) := pow_succ _ _
       _ = (∑ m ∈ Finset.range (n + 1),
@@ -477,10 +527,16 @@ private lemma worpitzky (n k : ℕ) :
 
 
 /--
+[worpitzky](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev worpitzky := @_root_.worpitzky_path
+
+
+/--
 [summable_entry4](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma summable_entry4 (n : ℕ) (p : ℂ) (hp : ‖p‖ < 1) :
+private lemma summable_entry4_path (n : ℕ) (p : ℂ) (hp : ‖p‖ < 1) :
   Summable (fun k : ℕ => (↑k + 1 : ℂ) ^ n * (-p) ^ k) := by
   have hpx : ‖-p‖ < 1 := by rwa [norm_neg]
   have hexpand : ∀ k : ℕ, (↑k + 1 : ℂ) ^ n * (-p) ^ k
@@ -506,10 +562,16 @@ private lemma summable_entry4 (n : ℕ) (p : ℂ) (hp : ‖p‖ < 1) :
 
 
 /--
+[summable_entry4](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev summable_entry4 := @_root_.summable_entry4_path
+
+
+/--
 [summable_choose_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma summable_choose_shift (N m : ℕ) (x : ℂ) (hx : ‖x‖ < 1) (hm : m ≤ N) :
+private lemma summable_choose_shift_path (N m : ℕ) (x : ℂ) (hx : ‖x‖ < 1) (hm : m ≤ N) :
   Summable (fun k : ℕ => (↑((k + N - m).choose N) : ℂ) * x ^ k) := by
   have hshift : ∀ k : ℕ, (↑((k + m + N - m).choose N) : ℂ) * x ^ (k + m)
     = x ^ m * ((↑((k + N).choose N) : ℂ) * x ^ k) := by
@@ -531,14 +593,20 @@ private lemma summable_choose_shift (N m : ℕ) (x : ℂ) (hx : ‖x‖ < 1) (hm
 
 
 /--
+[summable_choose_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev summable_choose_shift := @_root_.summable_choose_shift_path
+
+
+/--
 [tsum_choose_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-private lemma tsum_choose_shift (N m : ℕ) (x : ℂ) (hx : ‖x‖ < 1) (hm : m ≤ N) :
+private lemma tsum_choose_shift_path (N m : ℕ) (x : ℂ) (hx : ‖x‖ < 1) (hm : m ≤ N) :
   (∑' k : ℕ, (↑((k + N - m).choose N) : ℂ) * x ^ k)
     = x ^ m / (1 - x) ^ (N + 1) := by
   have hF : Summable (fun k : ℕ => (↑((k + N - m).choose N) : ℂ) * x ^ k) :=
-    summable_choose_shift N m x hx hm
+    summable_choose_shift_path N m x hx hm
   have hvan : ∀ k ∈ Finset.range m,
     (↑((k + N - m).choose N) : ℂ) * x ^ k = 0 := by
     intro k hk
@@ -568,10 +636,16 @@ private lemma tsum_choose_shift (N m : ℕ) (x : ℂ) (hx : ‖x‖ < 1) (hm : m
 
 
 /--
+[tsum_choose_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
+-/
+public abbrev tsum_choose_shift := @_root_.tsum_choose_shift_path
+
+
+/--
 [Part1Ch5Entry4](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry4.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch5_entry4
+private lemma ramanujan_part1_ch5_entry4_path
 -- given
   (p : ℂ)
   (hp : ‖p‖ < 1)
@@ -588,7 +662,7 @@ lemma ramanujan_part1_ch5_entry4
     rw [hp1] at hp
     simp at hp
   have hx : ‖-p‖ < 1 := by rwa [norm_neg]
-  have hs : Summable (chapter5Entry4Term n p) := summable_entry4 n p hp
+  have hs : Summable (chapter5Entry4Term n p) := summable_entry4_path n p hp
   refine ⟨h1, hs, ?_⟩
   cases n with
   | zero =>
@@ -612,7 +686,7 @@ lemma ramanujan_part1_ch5_entry4
       = ∑ m ∈ Finset.range (n + 1),
         (↑(eulerianNumber (n + 1) m) : ℂ)
           * (↑((k + (n + 1) - m).choose (n + 1)) : ℂ) :=
-      fun k => worpitzky n k
+      fun k => worpitzky_path n k
     have hterm : ∀ k : ℕ, chapter5Entry4Term (n + 1) p k
       = ∑ m ∈ Finset.range (n + 1),
         (↑(eulerianNumber (n + 1) m) : ℂ)
@@ -637,7 +711,7 @@ lemma ramanujan_part1_ch5_entry4
       have hmle : m ≤ n + 1 := by
         have hmem := Finset.mem_range.mp hm
         omega
-      exact (summable_choose_shift (n + 1) m (-p) hx hmle).mul_left _
+      exact (summable_choose_shift_path (n + 1) m (-p) hx hmle).mul_left _
     have hsum1 : (∑' k : ℕ, chapter5Entry4Term (n + 1) p k)
       = ∑ m ∈ Finset.range (n + 1),
         (↑(eulerianNumber (n + 1) m) : ℂ)
@@ -664,7 +738,7 @@ lemma ramanujan_part1_ch5_entry4
                 have hmem := Finset.mem_range.mp hm
                 omega
               exact Summable.tsum_mul_left _
-                (summable_choose_shift (n + 1) m (-p) hx hmle)
+                (summable_choose_shift_path (n + 1) m (-p) hx hmle)
     have hval2 : ∀ m ∈ Finset.range (n + 1),
       (↑(eulerianNumber (n + 1) m) : ℂ)
         * (∑' k : ℕ, (↑((k + (n + 1) - m).choose (n + 1)) : ℂ) * (-p) ^ k)
@@ -673,7 +747,7 @@ lemma ramanujan_part1_ch5_entry4
       have hmle : m ≤ n + 1 := by
         have hmem := Finset.mem_range.mp hm
         omega
-      rw [tsum_choose_shift (n + 1) m (-p) hx hmle]
+      rw [tsum_choose_shift_path (n + 1) m (-p) hx hmle]
       ring
     have hsum2 : (∑' k : ℕ, chapter5Entry4Term (n + 1) p k)
       = (∑ m ∈ Finset.range (n + 1),
@@ -697,4 +771,4 @@ lemma ramanujan_part1_ch5_entry4
 
 
 -- created on 2026-10-10
--- updated on 2026-11-22
+-- updated on 2026-12-30

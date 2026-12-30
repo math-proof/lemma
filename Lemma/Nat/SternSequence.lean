@@ -1,46 +1,53 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.SternSequence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.SternSequence
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [stern_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SternSequence.lean)
 -/
 @[path]
-lemma stern_zero
+private lemma main
   :
 -- imply
   sternSequence 0 = 0 := by
 -- proof
   simp only [sternSequence]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[stern_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SternSequence.lean)
+-/
+public abbrev MetaMathlibExt.stern_zero := @_root_.main
+
 
 /--
 [stern_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SternSequence.lean)
 -/
 @[path]
-lemma stern_one
+private lemma stern_one_path
   :
 -- imply
   sternSequence 1 = 1 := by
 -- proof
   simp only [sternSequence]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[stern_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SternSequence.lean)
+-/
+public abbrev MetaMathlibExt.stern_one := @_root_.stern_one_path
+
 
 /--
 [stern_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SternSequence.lean)
 -/
 @[path]
-lemma stern_even
+private lemma stern_even_path
   {n : Nat}
 -- given
   (hn : 1 ≤ n) :
@@ -53,15 +60,18 @@ lemma stern_even
   have hdiv : (((2 * n - 2) + 2) / 2) = n := by omega
   simp only [sternSequence, dite_eq_left hmod, hdiv]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[stern_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SternSequence.lean)
+-/
+public abbrev MetaMathlibExt.stern_even := @_root_.stern_even_path
+
 
 /--
 [stern_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SternSequence.lean)
 -/
 @[path]
-lemma stern_odd
+private lemma stern_odd_path
   {n : Nat}
 -- given
   (hn : 1 ≤ n) :
@@ -74,8 +84,6 @@ lemma stern_odd
   have hdiv : ((((2 * n + 1) - 2) + 2) / 2) = n := by omega
   simp only [sternSequence, dite_eq_right hne, hdiv]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lean.Elab.Tactic.Omega
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lean.Elab.Tactic.Omega
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Combinatorics.Coding.SingletonBound
 
 /--
 [singleton_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Coding/SingletonBound.lean)
 -/
 @[path]
-lemma singleton_bound
+private lemma main
   [Fintype α] [DecidableEq α] [Nonempty α]
   {n d : ℕ}
   {C : Finset (Fin n → α)}
@@ -70,8 +71,6 @@ lemma singleton_bound
     simp [Fintype.card_pi]
   rwa [hcount] at hcard
 
-end MathlibExt.Combinatorics.Coding.SingletonBound
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

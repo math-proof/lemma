@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.Reflection.DihedralRootHelpers
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.Reflection.DihedralRootHelpers
 open Set FiniteReflectionGroups
 open scoped InnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FiniteReflectionGroups
 
 /--
 [linearReflection_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/DihedralRootHelpers.lean)
 -/
 @[path]
-private lemma linearReflection_unit
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {e β : E}
@@ -24,15 +25,19 @@ private lemma linearReflection_unit
   have h1 : ⟪e, e⟫_ℝ = 1 := by rw [real_inner_self_eq_norm_sq, he, one_pow]
   rw [h1, div_one, real_inner_comm]
 
-end FiniteReflectionGroups
 
-namespace FiniteReflectionGroups
+/--
+[linearReflection_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/DihedralRootHelpers.lean)
+-/
+public abbrev FiniteReflectionGroups.linearReflection_unit := @_root_.main
+
+
 
 /--
 [abs_inner_lt_one_of_not_parallel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/DihedralRootHelpers.lean)
 -/
 @[path]
-private lemma abs_inner_lt_one_of_not_parallel
+private lemma abs_inner_lt_one_of_not_parallel_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {e f : E}
@@ -62,8 +67,6 @@ private lemma abs_inner_lt_one_of_not_parallel
     apply h_not_par
     exact ⟨1, by rw [heq, one_smul]⟩
 
-end FiniteReflectionGroups
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.CPythonListsort.Code.Assembly.MergeForceCollapseSafety.Part2
-import Lemma.List.Atlas.CPythonListsort.Code.Assembly.MergeForceCollapseSafety
-import Lemma.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasure
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.CPythonListsort.Code.Assembly.MergeForceCollapseSafety.Part2
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.MergeForceCollapseSafety
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasure
 open CPythonListsort
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CPythonListsort
 
 /--
 [erase_mergeForceCollapseLoopTraced_of_mergeAt](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureForceCollapse.lean)
 -/
 @[path]
-lemma erase_mergeForceCollapseLoopTraced_of_mergeAt
+private lemma main
   {κ : Type u}
   {ν : Type v}
   {fuel : Nat}
@@ -54,25 +55,27 @@ lemma erase_mergeForceCollapseLoopTraced_of_mergeAt
     · rw [ite_eq_right hmany, ite_eq_right hmany]
       rfl
 
-end CPythonListsort
 
-namespace CPythonListsort
+/--
+[erase_mergeForceCollapseLoopTraced_of_mergeAt](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureForceCollapse.lean)
+-/
+public abbrev CPythonListsort.erase_mergeForceCollapseLoopTraced_of_mergeAt := @_root_.main
+
 
 /--
 [erase_mergeForceCollapseTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureForceCollapse.lean)
 -/
 @[path]
-lemma erase_mergeForceCollapseTraced
+private lemma erase_mergeForceCollapseTraced_path
   {κ : Type u}
   {ν : Type v}
   {state : MergeState κ ν} :
 -- imply
   (mergeForceCollapseTraced? state).erase = mergeForceCollapse? state := by
 -- proof
-  exact erase_mergeForceCollapseLoopTraced_of_mergeAt erase_mergeAtTraced
+  exact main erase_mergeAtTraced
     state.pending.size state
-
-end CPythonListsort
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

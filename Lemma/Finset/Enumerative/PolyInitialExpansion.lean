@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.GeneralizedStirlingNumbers
-import Lemma.Finset.Enumerative.GeneralizedStirlingNumbers
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.GeneralizedStirlingNumbers
+public import Lemma.Finset.Enumerative.GeneralizedStirlingNumbers
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [polyInitialExpansion_stirlingSecond_sum_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
 -/
 @[path]
-private lemma polyInitialExpansion_stirlingSecond_sum_succ (t : ℕ) (b : ℕ → ℝ) :
+private lemma main (t : ℕ) (b : ℕ → ℝ) :
   ∑ m ∈ Finset.range (t + 1),
     (-1 : ℝ) ^ m * (Nat.factorial m : ℝ) * (Nat.stirlingSecond t m : ℝ) *
       ((m : ℝ) * b m - ((m : ℝ) + 1) * b (m + 1)) =
@@ -39,15 +40,18 @@ private lemma polyInitialExpansion_stirlingSecond_sum_succ (t : ℕ) (b : ℕ �
     Nat.cast_mul, Nat.cast_add, Nat.cast_one]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[polyInitialExpansion_stirlingSecond_sum_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
+-/
+public abbrev MetaMathlibExt.polyInitialExpansion_stirlingSecond_sum_succ := @_root_.main
+
 
 /--
 [chen_stirlingSecond_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
 -/
 @[path]
-lemma chen_stirlingSecond_expansion
+private lemma chen_stirlingSecond_expansion_path
   {t : ℕ} :
 -- imply
   ∀ (a : ℕ → ℕ → ℝ),
@@ -84,17 +88,20 @@ lemma chen_stirlingSecond_expansion
       _ = ∑ m ∈ Finset.range (t + 2),
         (-1 : ℝ) ^ m * (Nat.factorial m : ℝ) *
           (Nat.stirlingSecond (t + 1) m : ℝ) * a m 0 :=
-        polyInitialExpansion_stirlingSecond_sum_succ t (fun m ↦ a m 0)
+        main t (fun m ↦ a m 0)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[chen_stirlingSecond_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
+-/
+public abbrev MetaMathlibExt.chen_stirlingSecond_expansion := @_root_.chen_stirlingSecond_expansion_path
+
 
 /--
 [polyInitialExpansion_generalizedStirlingSecond_full_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
 -/
 @[path]
-private lemma polyInitialExpansion_generalizedStirlingSecond_full_range
+private lemma polyInitialExpansion_generalizedStirlingSecond_full_range_path
   (n m : ℕ) (x : ℝ) :
   generalizedStirlingSecond n m x =
     ∑ i ∈ Finset.range (n + 1),
@@ -110,15 +117,18 @@ private lemma polyInitialExpansion_generalizedStirlingSecond_full_range
     rw [Nat.stirlingSecond_eq_zero_of_lt (by omega : n - i < m)]
     simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[polyInitialExpansion_generalizedStirlingSecond_full_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
+-/
+public abbrev MetaMathlibExt.polyInitialExpansion_generalizedStirlingSecond_full_range := @_root_.polyInitialExpansion_generalizedStirlingSecond_full_range_path
+
 
 /--
 [polyInitialExpansion_zero_full_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
 -/
 @[path]
-private lemma polyInitialExpansion_zero_full_range (n t : ℕ) (ht : t ≤ n)
+private lemma polyInitialExpansion_zero_full_range_path (n t : ℕ) (ht : t ≤ n)
   (a : ℕ → ℕ → ℝ)
   (hrec : ∀ (m s : ℕ),
     a m (s + 1) = (m : ℝ) * a m s - ((m : ℝ) + 1) * a (m + 1) s) :
@@ -130,7 +140,7 @@ private lemma polyInitialExpansion_zero_full_range (n t : ℕ) (ht : t ≤ n)
     a 0 t = ∑ m ∈ Finset.range (t + 1),
       (-1 : ℝ) ^ m * (Nat.factorial m : ℝ) *
         (Nat.stirlingSecond t m : ℝ) * a m 0 :=
-      chen_stirlingSecond_expansion t a hrec
+      chen_stirlingSecond_expansion_path t a hrec
     _ = ∑ m ∈ Finset.range (n + 1),
       (-1 : ℝ) ^ m * (Nat.factorial m : ℝ) *
         (Nat.stirlingSecond t m : ℝ) * a m 0 := by
@@ -144,15 +154,18 @@ private lemma polyInitialExpansion_zero_full_range (n t : ℕ) (ht : t ≤ n)
         rw [Nat.stirlingSecond_eq_zero_of_lt (by omega : t < m)]
         simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[polyInitialExpansion_zero_full_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
+-/
+public abbrev MetaMathlibExt.polyInitialExpansion_zero_full_range := @_root_.polyInitialExpansion_zero_full_range_path
+
 
 /--
 [poly_initial_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PolyInitialExpansion.lean)
 -/
 @[path]
-lemma poly_initial_expansion
+private lemma poly_initial_expansion_path
   :
 -- imply
   ∀ (n : ℕ) (x : ℝ) (a : ℕ → ℕ → ℝ)
@@ -175,7 +188,7 @@ lemma poly_initial_expansion
           a m 0 := by
       apply Finset.sum_congr rfl
       intro m hm
-      rw [polyInitialExpansion_generalizedStirlingSecond_full_range]
+      rw [polyInitialExpansion_generalizedStirlingSecond_full_range_path]
     _ = ∑ m ∈ Finset.range (n + 1),
       ∑ i ∈ Finset.range (n + 1),
         (-1 : ℝ) ^ m * (Nat.factorial m : ℝ) *
@@ -205,10 +218,8 @@ lemma poly_initial_expansion
       (Nat.choose n i : ℝ) * x ^ i * a 0 (n - i) := by
       apply Finset.sum_congr rfl
       intro i hi
-      rw [polyInitialExpansion_zero_full_range n (n - i) (Nat.sub_le n i) a hrec]
-
-end MetaMathlibExt
+      rw [polyInitialExpansion_zero_full_range_path n (n - i) (Nat.sub_le n i) a hrec]
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

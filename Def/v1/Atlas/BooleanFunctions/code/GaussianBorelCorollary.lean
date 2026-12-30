@@ -3,7 +3,7 @@ public import Def.v1.Atlas.BooleanFunctions.code.Borel
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Borel
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/GaussianBorelCorollary.lean -/
 /-

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TheoryOfComputation.code.CFLInterRegular
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TheoryOfComputation.code.CFLInterRegular
 open PDA
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [cfl_recognized_by_pda](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 -/
 @[path]
-lemma cfl_recognized_by_pda
+private lemma main
   {α : Type u}
   {L : Language α}
 -- given
@@ -18,17 +21,21 @@ lemma cfl_recognized_by_pda
 -- proof
   obtain ⟨g, rfl⟩ := hL
   exact ⟨_, _, CFGtoPDA.toPDA g, CFGtoPDA.toPDA_language g⟩
-namespace PDA
 variable {α : Type u} {σ₁ : Type*} {σ₂ : Type*} {γ : Type*}
 
-namespace PDA
 
 variable {α : Type u} {σ₁ : Type*} {σ₂ : Type*} {γ : Type*}
 /--
 [product_step_proj₁](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 step of the original PDA `P` on the first component (state, input, stack). -/
+
+
+/--
+[cfl_recognized_by_pda](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
+-/
+public abbrev cfl_recognized_by_pda := @_root_.main
 @[path]
-lemma product_step_proj₁ (P : PDA α σ₁ γ) (D : DFA α σ₂)
+private lemma product_step_proj₁_path (P : PDA α σ₁ γ) (D : DFA α σ₂)
   {c₁ c₂ : Config (α := α) (σ := σ₁ × σ₂) (γ := γ)}
   (hs : (P.product D).Step c₁ c₂) :
   P.Step (c₁.1.1, c₁.2.1, c₁.2.2) (c₂.1.1, c₂.2.1, c₂.2.2) := by
@@ -46,15 +53,15 @@ lemma product_step_proj₁ (P : PDA α σ₁ γ) (D : DFA α σ₂)
       cases heq
       exact Step.mk qp qp' (some a) pop push input stack hP
 
-end PDA
 
-namespace PDA
+public abbrev PDA.PDA.product_step_proj₁ := @_root_.product_step_proj₁_path
+
 
 /--
 [product_step_dfa_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 -/
 @[path]
-lemma product_step_dfa_invariant
+private lemma product_step_dfa_invariant_path
   {α : Type u}
   {P : PDA α σ₁ γ}
   {D : DFA α σ₂}
@@ -78,32 +85,35 @@ lemma product_step_dfa_invariant
       cases heq
       exact ⟨some a, rfl, rfl⟩
 
-end PDA
-
-namespace PDA
 
 variable {α : Type u} {σ₁ : Type*} {σ₂ : Type*} {γ : Type*}
 /--
 [product_reaches_proj₁](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 PDA `P.product D` projects to a computation of `P` on the first component. -/
+
+
+/--
+[product_step_dfa_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
+-/
+public abbrev PDA.PDA.product_step_dfa_invariant := @_root_.product_step_dfa_invariant_path
 @[path]
-lemma product_reaches_proj₁ (P : PDA α σ₁ γ) (D : DFA α σ₂)
+private lemma product_reaches_proj₁_path (P : PDA α σ₁ γ) (D : DFA α σ₂)
   {c₁ c₂ : Config (α := α) (σ := σ₁ × σ₂) (γ := γ)}
   (hr : (P.product D).Reaches c₁ c₂) :
   P.Reaches (c₁.1.1, c₁.2.1, c₁.2.2) (c₂.1.1, c₂.2.1, c₂.2.2) := by
   induction hr with
   | refl => exact Relation.ReflTransGen.refl
-  | tail _ hs ih => exact ih.tail (product_step_proj₁ P D hs)
+  | tail _ hs ih => exact ih.tail (product_step_proj₁_path P D hs)
 
-end PDA
 
-namespace PDA
+public abbrev PDA.PDA.product_reaches_proj₁ := @_root_.product_reaches_proj₁_path
+
 
 /--
 [product_reaches_dfa_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 -/
 @[path]
-lemma product_reaches_dfa_invariant
+private lemma product_reaches_dfa_invariant_path
   {α : Type u}
   {P : PDA α σ₁ γ}
   {D : DFA α σ₂}
@@ -117,20 +127,23 @@ lemma product_reaches_dfa_invariant
   | refl => exact ⟨[], rfl, rfl⟩
   | tail _ hs ih =>
     obtain ⟨consumed₁, hinput₁, hdfa₁⟩ := ih
-    obtain ⟨a, hinput_step, hdfa_step⟩ := product_step_dfa_invariant P D hs
+    obtain ⟨a, hinput_step, hdfa_step⟩ := product_step_dfa_invariant_path P D hs
     exact ⟨consumed₁ ++ a.toList,
       by rw [hinput₁, List.append_assoc, hinput_step],
       by rw [hdfa_step, hdfa₁]; simp [DFA.evalFrom, List.foldl_append]⟩
 
-end PDA
 
-namespace PDA
+/--
+[product_reaches_dfa_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
+-/
+public abbrev PDA.PDA.product_reaches_dfa_invariant := @_root_.product_reaches_dfa_invariant_path
+
 
 /--
 [product_step_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 -/
 @[path]
-lemma product_step_lift
+private lemma product_step_lift_path
   {α : Type u}
   {P : PDA α σ₁ γ}
   {D : DFA α σ₂}
@@ -149,15 +162,18 @@ lemma product_step_lift
     | none => exact ⟨qp', push, hmem, rfl⟩
     | some a => exact ⟨qp', push, hmem, rfl⟩
 
-end PDA
 
-namespace PDA
+/--
+[product_step_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
+-/
+public abbrev PDA.PDA.product_step_lift := @_root_.product_step_lift_path
+
 
 /--
 [product_reaches_of_pda_reaches](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 -/
 @[path]
-lemma product_reaches_of_pda_reaches
+private lemma product_reaches_of_pda_reaches_path
   {α : Type u}
   {P : PDA α σ₁ γ}
   {D : DFA α σ₂}
@@ -172,7 +188,7 @@ lemma product_reaches_of_pda_reaches
   | refl => exact ⟨[], rfl, Relation.ReflTransGen.refl⟩
   | tail _ hs ih =>
     obtain ⟨consumed₁, hinput₁, hreach₁⟩ := ih
-    obtain ⟨a, hinput_step, hstep_prod⟩ := product_step_lift P D (D.evalFrom qd consumed₁) hs
+    obtain ⟨a, hinput_step, hstep_prod⟩ := product_step_lift_path P D (D.evalFrom qd consumed₁) hs
     refine ⟨consumed₁ ++ a.toList, ?_, ?_⟩
     · rw [hinput₁, List.append_assoc, hinput_step]
     · have : D.evalFrom (D.evalFrom qd consumed₁) a.toList =
@@ -181,15 +197,18 @@ lemma product_reaches_of_pda_reaches
       rw [this] at hstep_prod
       exact hreach₁.tail hstep_prod
 
-end PDA
 
-namespace PDA
+/--
+[product_reaches_of_pda_reaches](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
+-/
+public abbrev PDA.PDA.product_reaches_of_pda_reaches := @_root_.product_reaches_of_pda_reaches_path
+
 
 /--
 [product_language](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 -/
 @[path]
-lemma product_language
+private lemma product_language_path
   {α : Type u}
   {P : PDA α σ₁ γ}
   {D : DFA α σ₂} :
@@ -206,9 +225,9 @@ lemma product_language
     constructor
     ·
       show w ∈ P.language
-      exact ⟨qp, hqacc.1, stack, product_reaches_proj₁ P D hreach⟩
+      exact ⟨qp, hqacc.1, stack, product_reaches_proj₁_path P D hreach⟩
     ·
-      obtain ⟨consumed, hinput, hdfa⟩ := product_reaches_dfa_invariant P D hreach
+      obtain ⟨consumed, hinput, hdfa⟩ := product_reaches_dfa_invariant_path P D hreach
       simp only [product] at hinput hdfa
       have hcw : w = consumed := by simpa using hinput
       show w ∈ D.accepts
@@ -220,25 +239,29 @@ lemma product_language
     obtain ⟨qp, hqp_acc, stack, hreach_p⟩ : P.Accepts w := hw_pda
     have hw_dfa' : D.eval w ∈ D.accept := D.mem_accepts.mp hw_dfa
     obtain ⟨consumed, hinput, hreach_prod⟩ :=
-      product_reaches_of_pda_reaches P D D.start hreach_p
+      product_reaches_of_pda_reaches_path P D D.start hreach_p
     have hcw : w = consumed := by simpa using hinput
     subst hcw
     exact ⟨(qp, D.evalFrom D.start w), by simp only [product, Set.mem_prod]; exact ⟨hqp_acc, hw_dfa'⟩,
       stack, hreach_prod⟩
-end PDA
 /-- **Corollary 2 (Sipser, Lecture 5).** If `A` is a context-free language and `B` is a regular
 language, then `A ∩ B` is context-free.
 The proof takes a PDA `P` for `A` (via the equivalence of CFGs and PDAs) and a DFA `D` for `B`,
 forms the product PDA `P.product D` (which has language `L(P) ∩ L(D) = A ∩ B`), and converts
 that PDA back to a CFG. -/
 
-end PDA
+
+/--
+[product_language](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
+-/
+public abbrev PDA.PDA.product_language := @_root_.product_language_path
+
 
 /--
 [product_step_proj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 -/
 @[path]
-private lemma product_step_proj_eq
+private lemma product_step_proj_eq_path
   {α : Type u}
   {P : PDA α σ₁ γ}
   {D : DFA α σ₂}
@@ -250,11 +273,17 @@ private lemma product_step_proj_eq
 -- proof
   apply PDA.product_step_proj P D hs
 
+
+/--
+[product_step_proj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
+-/
+public abbrev product_step_proj_eq := @_root_.product_step_proj_eq_path
+
 /--
 [product_reaches_proj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/CFLInterRegular.lean)
 -/
 @[path]
-private lemma product_reaches_proj_eq
+private lemma product_reaches_proj_eq_path
   {α : Type u}
   {P : PDA α σ₁ γ}
   {D : DFA α σ₂}
@@ -268,4 +297,4 @@ private lemma product_reaches_proj_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

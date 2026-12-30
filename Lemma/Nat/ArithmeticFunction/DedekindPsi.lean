@@ -1,47 +1,56 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.ArithmeticFunction.DedekindPsi
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.ArithmeticFunction.DedekindPsi
 open Nat Finset
 open ArithmeticFunction
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ArithmeticFunction
 
 /--
 [dedekindPsi_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
 -/
 @[path]
-lemma dedekindPsi_zero
+private lemma main
   :
 -- imply
   dedekindPsi (0 : ℕ) = 0 := by
 -- proof
   simp [dedekindPsi]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[dedekindPsi_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
+-/
+public abbrev ArithmeticFunction.dedekindPsi_zero := @_root_.main
+
+
 
 /--
 [dedekindPsi_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
 -/
 @[path]
-lemma dedekindPsi_one
+private lemma dedekindPsi_one_path
   :
 -- imply
   dedekindPsi (1 : ℕ) = 1 := by
 -- proof
   simp [dedekindPsi, Nat.factorization_one]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[dedekindPsi_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
+-/
+public abbrev ArithmeticFunction.dedekindPsi_one := @_root_.dedekindPsi_one_path
+
+
 
 /--
 [dedekindPsi_eq_prod_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
 -/
 @[path]
-lemma dedekindPsi_eq_prod_factorization
+private lemma dedekindPsi_eq_prod_factorization_path
   {n : ℕ}
 -- given
   (hn : n ≠ 0) :
@@ -50,15 +59,19 @@ lemma dedekindPsi_eq_prod_factorization
 -- proof
   simp [dedekindPsi, hn]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[dedekindPsi_eq_prod_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
+-/
+public abbrev ArithmeticFunction.dedekindPsi_eq_prod_factorization := @_root_.dedekindPsi_eq_prod_factorization_path
+
+
 
 /--
 [dedekindPsi_prime_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
 -/
 @[path]
-lemma dedekindPsi_prime_pow
+private lemma dedekindPsi_prime_pow_path
   {p k : ℕ}
 -- given
   (hp : Nat.Prime p)
@@ -66,7 +79,7 @@ lemma dedekindPsi_prime_pow
 -- imply
   dedekindPsi (p ^ k) = p ^ (k - 1) * (p + 1) := by
 -- proof
-  rw [dedekindPsi_eq_prod_factorization (pow_ne_zero k hp.ne_zero), hp.factorization_pow]
+  rw [dedekindPsi_eq_prod_factorization_path (pow_ne_zero k hp.ne_zero), hp.factorization_pow]
   have hk_ne : k ≠ 0 := Nat.ne_zero_of_lt hk
   have hside :
     (fun (a b : ℕ) => if b = 0 then (1 : ℕ) else a ^ (b - 1) * (a + 1)) p 0 = 1 := by
@@ -85,15 +98,19 @@ lemma dedekindPsi_prime_pow
   rw [hcongr, Finsupp.prod_single_index hside]
   simp [hk_ne]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[dedekindPsi_prime_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
+-/
+public abbrev ArithmeticFunction.dedekindPsi_prime_pow := @_root_.dedekindPsi_prime_pow_path
+
+
 
 /--
 [dedekindPsi_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
 -/
 @[path]
-lemma dedekindPsi_prime
+private lemma dedekindPsi_prime_path
   {p : ℕ}
 -- given
   (hp : Nat.Prime p) :
@@ -101,44 +118,52 @@ lemma dedekindPsi_prime
   dedekindPsi p = p + 1 := by
 -- proof
   simpa only [pow_one, Nat.reduceSubDiff, pow_zero, one_mul] using
-    dedekindPsi_prime_pow (k := 1) hp Nat.one_pos
+    dedekindPsi_prime_pow_path (k := 1) hp Nat.one_pos
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[dedekindPsi_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
+-/
+public abbrev ArithmeticFunction.dedekindPsi_prime := @_root_.dedekindPsi_prime_path
+
+
 
 /--
 [isMultiplicative_dedekindPsi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
 -/
 @[path]
-lemma isMultiplicative_dedekindPsi
+private lemma isMultiplicative_dedekindPsi_path
   :
 -- imply
   IsMultiplicative dedekindPsi := by
 -- proof
   rw [IsMultiplicative.iff_ne_zero]
-  refine ⟨dedekindPsi_one, fun {m n} hm hn hmn => ?_⟩
-  rw [dedekindPsi_eq_prod_factorization hm, dedekindPsi_eq_prod_factorization hn,
-    dedekindPsi_eq_prod_factorization (mul_ne_zero hm hn),
+  refine ⟨dedekindPsi_one_path, fun {m n} hm hn hmn => ?_⟩
+  rw [dedekindPsi_eq_prod_factorization_path hm, dedekindPsi_eq_prod_factorization_path hn,
+    dedekindPsi_eq_prod_factorization_path (mul_ne_zero hm hn),
     Nat.factorization_mul_of_coprime hmn,
     Finsupp.prod_add_index_of_disjoint hmn.disjoint_primeFactors]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[isMultiplicative_dedekindPsi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
+-/
+public abbrev ArithmeticFunction.isMultiplicative_dedekindPsi := @_root_.isMultiplicative_dedekindPsi_path
+
+
 
 /--
 [dedekindPsi_mul_prod_primeFactors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
 -/
 @[path]
-lemma dedekindPsi_mul_prod_primeFactors
+private lemma dedekindPsi_mul_prod_primeFactors_path
   {n : ℕ}
 -- given
   (hn : n ≠ 0) :
 -- imply
   dedekindPsi n * ∏ p ∈ n.primeFactors, p = n * ∏ p ∈ n.primeFactors, (p + 1) := by
 -- proof
-  rw [dedekindPsi_eq_prod_factorization hn]
+  rw [dedekindPsi_eq_prod_factorization_path hn]
   have hn_prod : n = ∏ p ∈ n.primeFactors, p ^ n.factorization p := by
     calc
       n = n.factorization.prod fun p k => p ^ k := (Nat.prod_factorization_pow_eq_self hn).symm
@@ -168,15 +193,19 @@ lemma dedekindPsi_mul_prod_primeFactors
       _ = p ^ n.factorization p * (p + 1) := by rw [Nat.pow_pred_mul hkpos]
   rw [hkey, ← hn_prod]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[dedekindPsi_mul_prod_primeFactors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
+-/
+public abbrev ArithmeticFunction.dedekindPsi_mul_prod_primeFactors := @_root_.dedekindPsi_mul_prod_primeFactors_path
+
+
 
 /--
 [dedekindPsi_eq_rational_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/DedekindPsi.lean)
 -/
 @[path]
-lemma dedekindPsi_eq_rational_prod
+private lemma dedekindPsi_eq_rational_prod_path
   {n : ℕ}
 -- given
   (hn : n ≠ 0) :
@@ -186,7 +215,7 @@ lemma dedekindPsi_eq_rational_prod
   have hcleared : (dedekindPsi n : ℚ) * ∏ p ∈ n.primeFactors, (p : ℚ) =
     (n : ℚ) * ∏ p ∈ n.primeFactors, ((p : ℚ) + 1) := by
     simpa only [Nat.cast_mul, Nat.cast_prod, Nat.cast_add, Nat.cast_one] using
-      congrArg (fun x : ℕ => (x : ℚ)) (dedekindPsi_mul_prod_primeFactors hn)
+      congrArg (fun x : ℕ => (x : ℚ)) (dedekindPsi_mul_prod_primeFactors_path hn)
   have hprod_ne : (∏ p ∈ n.primeFactors, (p : ℚ)) ≠ 0 := by
     apply Finset.prod_ne_zero_iff.mpr
     intro p hp
@@ -212,8 +241,6 @@ lemma dedekindPsi_eq_rational_prod
     _ = (∏ p ∈ n.primeFactors, (p : ℚ)) *
       ((n : ℚ) * ∏ p ∈ n.primeFactors, (1 + (p : ℚ)⁻¹)) := by ac_rfl
 
-end ArithmeticFunction
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

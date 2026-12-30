@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.MartingaleOrthogonality
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.MartingaleOrthogonality
 open MeasureTheory Filter
 open scoped MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [integrable_of_sq_integrable_finite_measure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MartingaleOrthogonality.lean)
 -/
 @[path]
-lemma integrable_of_sq_integrable_finite_measure
+private lemma main
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsFiniteMeasure μ]
@@ -25,11 +28,17 @@ lemma integrable_of_sq_integrable_finite_measure
   simp only [Real.norm_eq_abs, Pi.add_apply]
   nlinarith [sq_abs (Y ω), sq_nonneg (|Y ω| - 1)]
 
+
+/--
+[integrable_of_sq_integrable_finite_measure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MartingaleOrthogonality.lean)
+-/
+public abbrev integrable_of_sq_integrable_finite_measure := @_root_.main
+
 /--
 [integrable_mul_of_sq_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MartingaleOrthogonality.lean)
 -/
 @[path]
-lemma integrable_mul_of_sq_integrable
+private lemma integrable_mul_of_sq_integrable_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   {f g : Ω → ℝ}
@@ -51,11 +60,17 @@ lemma integrable_mul_of_sq_integrable
   linarith [abs_of_nonneg (show (0 : ℝ) ≤ 1 / 2 * (f ω ^ 2 + g ω ^ 2) by
     nlinarith [sq_nonneg (f ω), sq_nonneg (g ω)])]
 
+
+/--
+[integrable_mul_of_sq_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MartingaleOrthogonality.lean)
+-/
+public abbrev integrable_mul_of_sq_integrable := @_root_.integrable_mul_of_sq_integrable_path
+
 /--
 [martingale_orthogonal_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MartingaleOrthogonality.lean)
 -/
 @[path]
-lemma martingale_orthogonal_general
+private lemma martingale_orthogonal_general_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -73,7 +88,7 @@ lemma martingale_orthogonal_general
   ∫ ω, (X n ω - X m ω) * Y ω ∂μ = 0 := by
 -- proof
   have hY_int1 : Integrable Y μ :=
-    integrable_of_sq_integrable_finite_measure
+    main
       (hY_meas.mono (ℱ.le m)).aestronglyMeasurable hY_int
   have hXdiff_int : Integrable (X n - X m) μ :=
     (hmart.integrable n).sub (hmart.integrable m)
@@ -85,7 +100,7 @@ lemma martingale_orthogonal_general
     rw [abs_of_nonneg (sq_nonneg _)]
     nlinarith [sq_nonneg (X n ω + X m ω)]
   have hprod_int : Integrable (fun ω => Y ω * (X n ω - X m ω)) μ :=
-    integrable_mul_of_sq_integrable hY_int1 hXdiff_int hY_int hXdiff_sq
+    integrable_mul_of_sq_integrable_path hY_int1 hXdiff_int hY_int hXdiff_sq
   have hcondexp_diff_zero : μ[X n - X m | ℱ m] =ᵐ[μ] (0 : Ω → ℝ) :=
     (condExp_sub (hmart.integrable n) (hmart.integrable m) (ℱ m)).trans
       ((hmart.condExp_ae_eq hmn).sub (hmart.condExp_ae_eq (le_refl m)) |>.mono fun ω hω => by
@@ -105,3 +120,4 @@ lemma martingale_orthogonal_general
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

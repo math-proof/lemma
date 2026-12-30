@@ -1,18 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.TateCechInfra.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.TateCechInfra.Part2
 open TateCechInfra
 open SerreDualityTate SerreDualityCurves
 open CanonicalSheafCurves RiemannRochCurves SerreDualityP1
 open SheafCohCurvesFiniteness CohomologyP1 SheafCohomology
 open SerreDualityAnnihilator
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [IsCommensurable.refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma IsCommensurable.refl
+private lemma main
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -23,11 +26,17 @@ lemma IsCommensurable.refl
   have h : Submodule.comap W.subtype (W ⊓ W) = ⊤ := by ext x; simp
   constructor <;> { rw [h]; infer_instance }
 
+
+/--
+[IsCommensurable.refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev IsCommensurable.refl := @_root_.main
+
 /--
 [IsCommensurable.symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma IsCommensurable.symm
+private lemma symm_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -41,13 +50,18 @@ lemma IsCommensurable.symm
   · rw [inf_comm]; exact h.2
   · rw [inf_comm]; exact h.1
 
-namespace TateCechInfra
+
+/--
+[IsCommensurable.symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev IsCommensurable.symm := @_root_.symm_path
+
 
 /--
 [serre_duality_unconditional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma serre_duality_unconditional
+private lemma serre_duality_unconditional_path
   {k : Type*}
   [Field k]
   {k}
@@ -58,15 +72,18 @@ lemma serre_duality_unconditional
   unfold CechSheafData.h0_EK CechSheafData.h1_E
   exact_mod_cast tate_duality_core D.setup
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[serre_duality_unconditional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.serre_duality_unconditional := @_root_.serre_duality_unconditional_path
+
 
 /--
 [serre_duality_h0_eq_h1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma serre_duality_h0_eq_h1
+private lemma serre_duality_h0_eq_h1_path
   {k : Type*}
   [Field k]
   {k}
@@ -82,15 +99,18 @@ lemma serre_duality_h0_eq_h1
     (Module.finrank k D.setup.cechH1 : ℤ) := by exact_mod_cast h_tate
   linarith
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[serre_duality_h0_eq_h1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.serre_duality_h0_eq_h1 := @_root_.serre_duality_h0_eq_h1_path
+
 
 /--
 [serre_duality_both](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma serre_duality_both
+private lemma serre_duality_both_path
   {k : Type*}
   [Field k]
   {k}
@@ -98,17 +118,20 @@ lemma serre_duality_both
 -- imply
   D.h0_EK = D.h1_E ∧ D.h0_E = D.h1_EK :=
 -- proof
-  ⟨serre_duality_unconditional D, serre_duality_h0_eq_h1 D⟩
+  ⟨serre_duality_unconditional_path D, serre_duality_h0_eq_h1_path D⟩
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[serre_duality_both](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.serre_duality_both := @_root_.serre_duality_both_path
+
 
 /--
 [cech_data_feeds_tate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma cech_data_feeds_tate
+private lemma cech_data_feeds_tate_path
   {k : Type*}
   [Field k]
   {k}
@@ -120,15 +143,18 @@ lemma cech_data_feeds_tate
     D.h0_E D.h1_E D.h0_EK D.h1_EK
     D.hRR_E D.hRR_EK rfl rfl
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[cech_data_feeds_tate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.cech_data_feeds_tate := @_root_.cech_data_feeds_tate_path
+
 
 /--
 [serre_duality_full_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma serre_duality_full_chain
+private lemma serre_duality_full_chain_path
   {k : Type*}
   [Field k]
   {k}
@@ -136,18 +162,21 @@ lemma serre_duality_full_chain
 -- imply
   D.h0_EK = D.h1_E ∧ D.h0_E = D.h1_EK ∧ D.curve.χ (1, D.deg) + D.curve.χ (1, D.curve.degK - D.deg) = 0 := by
 -- proof
-  exact ⟨serre_duality_unconditional D, serre_duality_h0_eq_h1 D,
+  exact ⟨serre_duality_unconditional_path D, serre_duality_h0_eq_h1_path D,
     serre_duality_chi_rank1 D.curve D.deg⟩
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[serre_duality_full_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.serre_duality_full_chain := @_root_.serre_duality_full_chain_path
+
 
 /--
 [residue_pairing_gives_annihilator_inclusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma residue_pairing_gives_annihilator_inclusion
+private lemma residue_pairing_gives_annihilator_inclusion_path
   {k : Type*}
   [Field k]
   {k}
@@ -160,15 +189,18 @@ lemma residue_pairing_gives_annihilator_inclusion
 -- proof
   residue_implies_annihilator_inclusion k S V₁' h_residue
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[residue_pairing_gives_annihilator_inclusion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.residue_pairing_gives_annihilator_inclusion := @_root_.residue_pairing_gives_annihilator_inclusion_path
+
 
 /--
 [annihilator_equalities_give_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma annihilator_equalities_give_duality
+private lemma annihilator_equalities_give_duality_path
   {k : Type*}
   [Field k]
   {k}
@@ -182,15 +214,18 @@ lemma annihilator_equalities_give_duality
 -- proof
   annihilator_equality_gives_duality k S V₁' h_eq₁ V₂' h_eq₂
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[annihilator_equalities_give_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.annihilator_equalities_give_duality := @_root_.annihilator_equalities_give_duality_path
+
 
 /--
 [tate_dimension_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma tate_dimension_identity
+private lemma tate_dimension_identity_path
   {k : Type*}
   [Field k]
   {k}
@@ -201,15 +236,18 @@ lemma tate_dimension_identity
 -- proof
   tate_duality_core S
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[tate_dimension_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.tate_dimension_identity := @_root_.tate_dimension_identity_path
+
 
 /--
 [annihilator_quotient_dimension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma annihilator_quotient_dimension
+private lemma annihilator_quotient_dimension_path
   {k : Type*}
   [Field k]
   {k}
@@ -224,15 +262,18 @@ lemma annihilator_quotient_dimension
   have h_quot := Submodule.finrank_quotient_add_finrank (W₁ ⊔ W₂)
   omega
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[annihilator_quotient_dimension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.annihilator_quotient_dimension := @_root_.annihilator_quotient_dimension_path
+
 
 /--
 [self_pairing_tate_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma self_pairing_tate_duality
+private lemma self_pairing_tate_duality_path
   {k : Type*}
   [Field k]
   {k}
@@ -246,15 +287,18 @@ lemma self_pairing_tate_duality
 -- proof
   tate_duality_via_pairing B W₁ W₂
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[self_pairing_tate_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.self_pairing_tate_duality := @_root_.self_pairing_tate_duality_path
+
 
 /--
 [genus_equality_from_serre](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma genus_equality_from_serre
+private lemma genus_equality_from_serre_path
   {k : Type*}
   [Field k]
   {k}
@@ -264,15 +308,18 @@ lemma genus_equality_from_serre
 -- proof
   genus_equality C
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[genus_equality_from_serre](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.genus_equality_from_serre := @_root_.genus_equality_from_serre_path
+
 
 /--
 [canonical_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma canonical_degree
+private lemma canonical_degree_path
   {k : Type*}
   [Field k]
   {k}
@@ -282,15 +329,18 @@ lemma canonical_degree
 -- proof
   deg_K_from_serre_duality C
 
-end TateCechInfra
 
-namespace TateCechInfra
+/--
+[canonical_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
+-/
+public abbrev TateCechInfra.canonical_degree := @_root_.canonical_degree_path
+
 
 /--
 [serre_duality_direction_transfer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateCechInfra.lean)
 -/
 @[path]
-lemma serre_duality_direction_transfer
+private lemma serre_duality_direction_transfer_path
   {k : Type*}
   [Field k]
   {k}
@@ -306,8 +356,7 @@ lemma serre_duality_direction_transfer
 -- proof
   have hchi := serre_duality_chi_rank1 C d
   linarith
-end TateCechInfra
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

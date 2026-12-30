@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.HormanderFundamental
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.HormanderFundamental
 open Distribution DifferentialOperators
 open scoped SchwartzMap LineDeriv Pointwise Manifold
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DifferentialOperators
 
 /--
 [hormander_convolution_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
 -/
 @[path]
-lemma hormander_convolution_smooth
+private lemma main
   {n : ℕ}
   {n : ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -36,15 +37,18 @@ lemma hormander_convolution_smooth
   simp [sub_eq_add_neg]
 set_option maxHeartbeats 800000
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[hormander_convolution_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
+-/
+public abbrev DifferentialOperators.hormander_convolution_smooth := @_root_.main
+
 
 /--
 [hormander_convolution_polynomial_growth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
 -/
 @[path]
-lemma hormander_convolution_polynomial_growth
+private lemma hormander_convolution_polynomial_growth_path
   {n : ℕ}
   {n : ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -163,15 +167,18 @@ lemma hormander_convolution_polynomial_growth
       apply mul_le_mul_of_nonneg_right _ (by positivity)
       linarith
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[hormander_convolution_polynomial_growth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
+-/
+public abbrev DifferentialOperators.hormander_convolution_polynomial_growth := @_root_.hormander_convolution_polynomial_growth_path
+
 
 /--
 [hormander_convolution_deriv_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
 -/
 @[path]
-lemma hormander_convolution_deriv_right
+private lemma hormander_convolution_deriv_right_path
   {n : ℕ}
   {n : ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -207,15 +214,18 @@ lemma hormander_convolution_deriv_right
   rw [hconv_gen (∂_{m} φ) x, hψ_eq]
   exact SmoothingOperators.smoothing_lineDeriv u φ_neg m x
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[hormander_convolution_deriv_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
+-/
+public abbrev DifferentialOperators.hormander_convolution_deriv_right := @_root_.hormander_convolution_deriv_right_path
+
 
 /--
 [hormander_convolution_deriv_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
 -/
 @[path]
-lemma hormander_convolution_deriv_left
+private lemma hormander_convolution_deriv_left_path
   {n : ℕ}
   {n : ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -225,7 +235,7 @@ lemma hormander_convolution_deriv_left
 -- imply
   temperedConvolution (TemperedDistributions.distribDerivCLM m u) φ x = lineDeriv ℝ (temperedConvolution u φ) x m := by
 -- proof
-  rw [hormander_convolution_deriv_right u φ m x]
+  rw [hormander_convolution_deriv_right_path u φ m x]
   show (TemperedDistributions.distribDerivCLM m u) (schwartzTranslateReflect φ x) =
     u (schwartzTranslateReflect (∂_{m} φ) x)
   rw [TemperedDistributions.distribDerivCLM_apply]
@@ -248,15 +258,18 @@ lemma hormander_convolution_deriv_left
   rw [this]
   simp
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[hormander_convolution_deriv_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
+-/
+public abbrev DifferentialOperators.hormander_convolution_deriv_left := @_root_.hormander_convolution_deriv_left_path
+
 
 /--
 [tempered_vanishing_outside_dsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
 -/
 @[path]
-lemma tempered_vanishing_outside_dsupport
+private lemma tempered_vanishing_outside_dsupport_path
   {n : ℕ}
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
@@ -360,15 +373,18 @@ lemma tempered_vanishing_outside_dsupport
   rw [hψ_eq, map_sum]
   exact Finset.sum_eq_zero (fun i _ => hg_vanish i)
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/--
+[tempered_vanishing_outside_dsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
+-/
+public abbrev DifferentialOperators.tempered_vanishing_outside_dsupport := @_root_.tempered_vanishing_outside_dsupport_path
+
 
 /--
 [hormander_convolution_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
 -/
 @[path]
-lemma hormander_convolution_support
+private lemma hormander_convolution_support_path
   {n : ℕ}
   {n : ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -403,15 +419,20 @@ lemma hormander_convolution_support
     have : x = y + (x - y) := by abel
     rw [this]
     exact Set.add_mem_add hy_ds hxy
-  exact tempered_vanishing_outside_dsupport u ψ hψ_cs hψ_disj
+  exact tempered_vanishing_outside_dsupport_path u ψ hψ_cs hψ_disj
 
-end DifferentialOperators
+
+/--
+[hormander_convolution_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
+-/
+public abbrev DifferentialOperators.hormander_convolution_support := @_root_.hormander_convolution_support_path
+
 
 /--
 [schwartzTranslateReflect_decay](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
 -/
 @[path]
-private lemma schwartzTranslateReflect_decay_eq
+private lemma schwartzTranslateReflect_decay_eq_path
   {n : ℕ}
   {n : ℕ}
   {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -423,3 +444,4 @@ private lemma schwartzTranslateReflect_decay_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

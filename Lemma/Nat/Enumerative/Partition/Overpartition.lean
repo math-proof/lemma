@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.Partition.Overpartition
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.Partition.Overpartition
 open Nat
 open Overpartition
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.Overpartition
 
 /--
 [isOverlined_full](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma isOverlined_full
+private lemma main
   {n : ℕ}
   {p : Partition n}
   {a : ℕ} :
@@ -20,15 +21,18 @@ lemma isOverlined_full
 -- proof
   simp [IsOverlined, full, Multiset.mem_toFinset]
 
-end Nat.Overpartition
 
-namespace Nat.Overpartition
+/--
+[isOverlined_full](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.isOverlined_full := @_root_.main
+
 
 /--
 [overlines_eq_empty_of_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma overlines_eq_empty_of_zero
+private lemma overlines_eq_empty_of_zero_path
   {O : Overpartition 0} :
 -- imply
   O.overlines = ∅ := by
@@ -39,30 +43,38 @@ lemma overlines_eq_empty_of_zero
   rw [Partition.partition_zero_parts] at h
   simp at h
 
-end Nat.Overpartition
 
-namespace Nat.Overpartition
+/--
+[overlines_eq_empty_of_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.overlines_eq_empty_of_zero := @_root_.overlines_eq_empty_of_zero_path
+
 
 /--
 [eq_of_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma eq_of_zero
+private lemma eq_of_zero_path
   {O₁ O₂ : Overpartition 0} :
 -- imply
   O₁ = O₂ := by
 -- proof
   apply Overpartition.ext
   · exact Subsingleton.elim _ _
-  · rw [overlines_eq_empty_of_zero (O := O₁), overlines_eq_empty_of_zero (O := O₂)]
+  · rw [overlines_eq_empty_of_zero_path (O := O₁), overlines_eq_empty_of_zero_path (O := O₂)]
 
-end Nat.Overpartition
+
+/--
+[eq_of_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.eq_of_zero := @_root_.eq_of_zero_path
+
 
 /--
 [isOverlined_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma isOverlined_iff
+private lemma isOverlined_iff_path
   {n : ℕ}
   {O : Overpartition n}
   {a : ℕ} :
@@ -72,13 +84,17 @@ lemma isOverlined_iff
   Iff.rfl
 
 
-namespace Nat.Overpartition
+/--
+[isOverlined_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev isOverlined_iff := @_root_.isOverlined_iff_path
+
 
 /--
 [isOverlined_mem_parts](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma isOverlined_mem_parts
+private lemma isOverlined_mem_parts_path
   {n : ℕ}
   {O : Overpartition n}
   {a : ℕ}
@@ -89,15 +105,18 @@ lemma isOverlined_mem_parts
 -- proof
   Multiset.mem_toFinset.mp (O.overlines_subset h)
 
-end Nat.Overpartition
 
-namespace Nat.Overpartition
+/--
+[isOverlined_mem_parts](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.isOverlined_mem_parts := @_root_.isOverlined_mem_parts_path
+
 
 /--
 [isOverlined_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma isOverlined_pos
+private lemma isOverlined_pos_path
   {n : ℕ}
   {O : Overpartition n}
   {a : ℕ}
@@ -106,17 +125,20 @@ lemma isOverlined_pos
 -- imply
   0 < a :=
 -- proof
-  O.toPartition.parts_pos (isOverlined_mem_parts h)
+  O.toPartition.parts_pos (isOverlined_mem_parts_path h)
 
-end Nat.Overpartition
 
-namespace Nat.Overpartition
+/--
+[isOverlined_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.isOverlined_pos := @_root_.isOverlined_pos_path
+
 
 /--
 [ofPartition_toPartition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma ofPartition_toPartition
+private lemma ofPartition_toPartition_path
   {n : ℕ}
   {p : Partition n} :
 -- imply
@@ -124,15 +146,18 @@ lemma ofPartition_toPartition
 -- proof
   rfl
 
-end Nat.Overpartition
 
-namespace Nat.Overpartition
+/--
+[ofPartition_toPartition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.ofPartition_toPartition := @_root_.ofPartition_toPartition_path
+
 
 /--
 [ofPartition_overlines](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma ofPartition_overlines
+private lemma ofPartition_overlines_path
   {n : ℕ}
   {p : Partition n} :
 -- imply
@@ -140,15 +165,18 @@ lemma ofPartition_overlines
 -- proof
   rfl
 
-end Nat.Overpartition
 
-namespace Nat.Overpartition
+/--
+[ofPartition_overlines](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.ofPartition_overlines := @_root_.ofPartition_overlines_path
+
 
 /--
 [not_isOverlined_ofPartition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma not_isOverlined_ofPartition
+private lemma not_isOverlined_ofPartition_path
   {n : ℕ}
   {p : Partition n}
   {a : ℕ} :
@@ -157,15 +185,18 @@ lemma not_isOverlined_ofPartition
 -- proof
   simp [IsOverlined, ofPartition]
 
-end Nat.Overpartition
 
-namespace Nat.Overpartition
+/--
+[not_isOverlined_ofPartition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.not_isOverlined_ofPartition := @_root_.not_isOverlined_ofPartition_path
+
 
 /--
 [full_toPartition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma full_toPartition
+private lemma full_toPartition_path
   {n : ℕ}
   {p : Partition n} :
 -- imply
@@ -173,15 +204,18 @@ lemma full_toPartition
 -- proof
   rfl
 
-end Nat.Overpartition
 
-namespace Nat.Overpartition
+/--
+[full_toPartition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
+-/
+public abbrev Nat.Overpartition.full_toPartition := @_root_.full_toPartition_path
+
 
 /--
 [full_overlines](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/Overpartition.lean)
 -/
 @[path]
-lemma full_overlines
+private lemma full_overlines_path
   {n : ℕ}
   {p : Partition n} :
 -- imply
@@ -189,8 +223,6 @@ lemma full_overlines
 -- proof
   rfl
 
-end Nat.Overpartition
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.NumberTheoryI.code.EisensteinRamified
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.NumberTheoryI.code.EisensteinRamified
 open Polynomial Ideal IsLocalRing
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Polynomial
 
 /--
 [IsEisenstein.irreducible_in_ring](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma IsEisenstein.irreducible_in_ring
+private lemma main
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -24,15 +25,18 @@ lemma IsEisenstein.irreducible_in_ring
 -- proof
   heis.irreducible (IsLocalRing.maximalIdeal.isMaximal A).isPrime hf.isPrimitive hdeg
 
-end Polynomial
 
-namespace Polynomial
+/--
+[IsEisenstein.irreducible_in_ring](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev Polynomial.IsEisenstein.irreducible_in_ring := @_root_.main
+
 
 /--
 [IsEisenstein.irreducible_map_fractionField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma IsEisenstein.irreducible_map_fractionField
+private lemma irreducible_map_fractionField_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -49,15 +53,20 @@ lemma IsEisenstein.irreducible_map_fractionField
 -- proof
   (hf.irreducible_iff_irreducible_map_fraction_map).mp
     (heis.irreducible_in_ring hf hdeg)
-end Polynomial
 section EisensteinAdjoinRoot
+
+
+/--
+[IsEisenstein.irreducible_map_fractionField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev Polynomial.IsEisenstein.irreducible_map_fractionField := @_root_.irreducible_map_fractionField_path
 
 
 /--
 [coeff0_image_mem_span_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma coeff0_image_mem_span_root
+private lemma coeff0_image_mem_span_root_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -82,11 +91,17 @@ lemma coeff0_image_mem_span_root
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span rfl)
 variable [IsDomain A] [IsDiscreteValuationRing A]
 
+
+/--
+[coeff0_image_mem_span_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev coeff0_image_mem_span_root := @_root_.coeff0_image_mem_span_root_path
+
 /--
 [maximalIdeal_eq_span_coeff0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma maximalIdeal_eq_span_coeff0
+private lemma maximalIdeal_eq_span_coeff0_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -125,11 +140,17 @@ lemma maximalIdeal_eq_span_coeff0
   rw [heq]
   exact (Associated.irreducible ⟨u, mul_comm ϖ ↑u⟩ hϖ).maximalIdeal_eq
 
+
+/--
+[maximalIdeal_eq_span_coeff0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev maximalIdeal_eq_span_coeff0 := @_root_.maximalIdeal_eq_span_coeff0_path
+
 /--
 [map_maxIdeal_le_span_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma map_maxIdeal_le_span_root
+private lemma map_maxIdeal_le_span_root_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -143,15 +164,21 @@ lemma map_maxIdeal_le_span_root
 -- imply
   Ideal.map (algebraMap A (AdjoinRoot f)) (IsLocalRing.maximalIdeal A) ≤ Ideal.span {AdjoinRoot.root f} := by
 -- proof
-  rw [maximalIdeal_eq_span_coeff0 f heis hdeg, Ideal.map_span, Set.image_singleton]
+  rw [maximalIdeal_eq_span_coeff0_path f heis hdeg, Ideal.map_span, Set.image_singleton]
   rw [Ideal.span_le, Set.singleton_subset_iff]
-  exact coeff0_image_mem_span_root f
+  exact coeff0_image_mem_span_root_path f
+
+
+/--
+[map_maxIdeal_le_span_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev map_maxIdeal_le_span_root := @_root_.map_maxIdeal_le_span_root_path
 
 /--
 [adjoinRoot_root_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma adjoinRoot_root_ne_zero
+private lemma adjoinRoot_root_ne_zero_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -189,11 +216,17 @@ lemma adjoinRoot_root_ne_zero
   rw [eq_C_of_natDegree_eq_zero hnd_g, hg0, map_zero] at hg_ne
   exact hg_ne rfl
 
+
+/--
+[adjoinRoot_root_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev adjoinRoot_root_ne_zero := @_root_.adjoinRoot_root_ne_zero_path
+
 /--
 [adjoinRoot_eisenstein_isDVR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma adjoinRoot_eisenstein_isDVR
+private lemma adjoinRoot_eisenstein_isDVR_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -217,7 +250,7 @@ lemma adjoinRoot_eisenstein_isDVR
   have h_maxeq : IsLocalRing.maximalIdeal (AdjoinRoot f) =
     Ideal.span {AdjoinRoot.root f} := by
     rw [h_maxeq_cor, sup_eq_right]
-    exact map_maxIdeal_le_span_root f heis hdeg
+    exact map_maxIdeal_le_span_root_path f heis hdeg
   have h_principal : (IsLocalRing.maximalIdeal (AdjoinRoot f)).IsPrincipal :=
     ⟨⟨AdjoinRoot.root f, h_maxeq⟩⟩
   have h_not_field : ¬IsField (AdjoinRoot f) := by
@@ -225,7 +258,7 @@ lemma adjoinRoot_eisenstein_isDVR
     have : IsLocalRing.maximalIdeal (AdjoinRoot f) = ⊥ :=
       IsLocalRing.isField_iff_maximalIdeal_eq.mp hfield
     rw [h_maxeq, Ideal.span_singleton_eq_bot] at this
-    exact adjoinRoot_root_ne_zero f heis hf hdeg this
+    exact adjoinRoot_root_ne_zero_path f heis hf hdeg this
   haveI : IsNoetherianRing (AdjoinRoot f) := AdjoinRoot.instIsNoetherianRing
   exact ((IsDiscreteValuationRing.TFAE (AdjoinRoot f) h_not_field).out 4 0).mp h_principal
 end EisensteinAdjoinRoot
@@ -233,11 +266,17 @@ section ResidueFieldSurjectivity
 variable {A : Type*} [CommRing A] {B : Type*} [CommRing B] [IsDomain B]
   [IsDiscreteValuationRing B] [Algebra A B]
 
+
+/--
+[adjoinRoot_eisenstein_isDVR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev adjoinRoot_eisenstein_isDVR := @_root_.adjoinRoot_eisenstein_isDVR_path
+
 /--
 [residue_aeval_eq_residue_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma residue_aeval_eq_residue_const
+private lemma residue_aeval_eq_residue_const_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -258,11 +297,17 @@ lemma residue_aeval_eq_residue_const
   rw [Polynomial.eval₂_at_zero]; rfl
 variable [IsLocalRing A] [IsLocalHom (algebraMap A B)]
 
+
+/--
+[residue_aeval_eq_residue_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev residue_aeval_eq_residue_const := @_root_.residue_aeval_eq_residue_const_path
+
 /--
 [residueField_map_surj_of_adjoin_uniformizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma residueField_map_surj_of_adjoin_uniformizer
+private lemma residueField_map_surj_of_adjoin_uniformizer_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -289,13 +334,19 @@ lemma residueField_map_surj_of_adjoin_uniformizer
   rw [IsLocalRing.ResidueField.map_residue]
   show (IsLocalRing.residue B) (algebraMap A B (p.coeff 0)) =
     (IsLocalRing.residue B) (Polynomial.aeval π p)
-  exact (residue_aeval_eq_residue_const π hπ_mem p).symm
+  exact (residue_aeval_eq_residue_const_path π hπ_mem p).symm
+
+
+/--
+[residueField_map_surj_of_adjoin_uniformizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev residueField_map_surj_of_adjoin_uniformizer := @_root_.residueField_map_surj_of_adjoin_uniformizer_path
 
 /--
 [finrank_eq_one_of_algebraMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma finrank_eq_one_of_algebraMap_surjective
+private lemma finrank_eq_one_of_algebraMap_surjective_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -332,11 +383,17 @@ variable
   [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
 
+
+/--
+[finrank_eq_one_of_algebraMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev finrank_eq_one_of_algebraMap_surjective := @_root_.finrank_eq_one_of_algebraMap_surjective_path
+
 /--
 [eisenstein_implies_totally_ramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma eisenstein_implies_totally_ramified
+private lemma eisenstein_implies_totally_ramified_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -349,17 +406,23 @@ lemma eisenstein_implies_totally_ramified
   (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L := by
 -- proof
   have hsurj : Function.Surjective (IsLocalRing.ResidueField.map (algebraMap A B)) :=
-    residueField_map_surj_of_adjoin_uniformizer π hπ hadj
+    residueField_map_surj_of_adjoin_uniformizer_path π hπ hadj
   have hf1 : AKLB_resDeg A B = 1 :=
-    finrank_eq_one_of_algebraMap_surjective hsurj
+    finrank_eq_one_of_algebraMap_surjective_path hsurj
   have hfund := AKLB_degree_eq_ramIdx_mul_resDeg A K B L
   rwa [hf1, mul_one] at hfund
+
+
+/--
+[eisenstein_implies_totally_ramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev eisenstein_implies_totally_ramified := @_root_.eisenstein_implies_totally_ramified_path
 
 /--
 [uniformizer_powers_span_mod_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma uniformizer_powers_span_mod_maximal
+private lemma uniformizer_powers_span_mod_maximal_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -512,11 +575,17 @@ lemma uniformizer_powers_span_mod_maximal
   have hb := hiter b
   exact (sup_le_sup_left hpow_le_smul S.toSubmodule) hb
 
+
+/--
+[uniformizer_powers_span_mod_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev uniformizer_powers_span_mod_maximal := @_root_.uniformizer_powers_span_mod_maximal_path
+
 /--
 [totally_ramified_adjoin_uniformizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma totally_ramified_adjoin_uniformizer
+private lemma totally_ramified_adjoin_uniformizer_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -555,13 +624,19 @@ lemma totally_ramified_adjoin_uniformizer
 -- imply
   Algebra.adjoin A ({π} : Set B) = ⊤ :=
 -- proof
-subalgebra_eq_top_of_mod_maximal _ (uniformizer_powers_span_mod_maximal A K B L π hπ htotram)
+subalgebra_eq_top_of_mod_maximal _ (uniformizer_powers_span_mod_maximal_path A K B L π hπ htotram)
+
+
+/--
+[totally_ramified_adjoin_uniformizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev totally_ramified_adjoin_uniformizer := @_root_.totally_ramified_adjoin_uniformizer_path
 
 /--
 [totally_ramified_minpoly_coeff_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma totally_ramified_minpoly_coeff_mem
+private lemma totally_ramified_minpoly_coeff_mem_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -654,11 +729,17 @@ lemma totally_ramified_minpoly_coeff_mem
   rwa [IsLocalRing.mem_maximalIdeal, ← map_mem_nonunits_iff (algebraMap A B),
     ← IsLocalRing.mem_maximalIdeal]
 
+
+/--
+[totally_ramified_minpoly_coeff_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev totally_ramified_minpoly_coeff_mem := @_root_.totally_ramified_minpoly_coeff_mem_path
+
 /--
 [totally_ramified_coeff0_image_not_in_pow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma totally_ramified_coeff0_image_not_in_pow_succ
+private lemma totally_ramified_coeff0_image_not_in_pow_succ_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -749,7 +830,7 @@ lemma totally_ramified_coeff0_image_not_in_pow_succ
   rw [Finset.mem_range] at hi_range
   have hi_lt_d : i < d := by omega
   have hcoeff_mem : f.coeff i ∈ 𝔭 :=
-    totally_ramified_minpoly_coeff_mem A K B L π _hπ _htotram hi_lt_d
+    totally_ramified_minpoly_coeff_mem_path A K B L π _hπ _htotram hi_lt_d
   have himage_mem : (algebraMap A B) (f.coeff i) ∈ 𝔮 ^ n :=
     hram (Ideal.mem_map_of_mem _ hcoeff_mem)
   by_cases hi0 : i = 0
@@ -762,11 +843,17 @@ lemma totally_ramified_coeff0_image_not_in_pow_succ
     exact Ideal.pow_le_pow_right (by omega : n + i ≥ d + 1)
       (pow_add 𝔮 n i ▸ Ideal.mul_mem_mul himage_mem (Ideal.pow_mem_pow hπ_mem i))
 
+
+/--
+[totally_ramified_coeff0_image_not_in_pow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev totally_ramified_coeff0_image_not_in_pow_succ := @_root_.totally_ramified_coeff0_image_not_in_pow_succ_path
+
 /--
 [totally_ramified_minpoly_coeff0_notMem_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma totally_ramified_minpoly_coeff0_notMem_sq
+private lemma totally_ramified_minpoly_coeff0_notMem_sq_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -808,7 +895,7 @@ lemma totally_ramified_minpoly_coeff0_notMem_sq
   set 𝔭 := IsLocalRing.maximalIdeal A
   set 𝔮 := IsLocalRing.maximalIdeal B
   set n := Module.finrank K L
-  have hval := totally_ramified_coeff0_image_not_in_pow_succ A K B L π _hπ _htotram
+  have hval := totally_ramified_coeff0_image_not_in_pow_succ_path A K B L π _hπ _htotram
   intro ha₀_sq
   apply hval
   have h1 : algebraMap A B ((minpoly A π).coeff 0) ∈ Ideal.map (algebraMap A B) (𝔭 ^ 2) :=
@@ -825,11 +912,17 @@ lemma totally_ramified_minpoly_coeff0_notMem_sq
     apply Ideal.pow_le_pow_right; omega
   exact h3 (h2 h1)
 
+
+/--
+[totally_ramified_minpoly_coeff0_notMem_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev totally_ramified_minpoly_coeff0_notMem_sq := @_root_.totally_ramified_minpoly_coeff0_notMem_sq_path
+
 /--
 [totally_ramified_minpoly_eisenstein](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma totally_ramified_minpoly_eisenstein
+private lemma totally_ramified_minpoly_eisenstein_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -871,14 +964,20 @@ lemma totally_ramified_minpoly_eisenstein
   have hπ_int : IsIntegral A π := IsIntegral.of_finite A π
   exact (minpoly.monic hπ_int).isEisensteinAt_of_mem_of_notMem
     (IsLocalRing.maximalIdeal.isMaximal A).ne_top
-    (fun hn => totally_ramified_minpoly_coeff_mem A K B L π hπ htotram hn)
-    (totally_ramified_minpoly_coeff0_notMem_sq A K B L π hπ htotram)
+    (fun hn => totally_ramified_minpoly_coeff_mem_path A K B L π hπ htotram hn)
+    (totally_ramified_minpoly_coeff0_notMem_sq_path A K B L π hπ htotram)
+
+
+/--
+[totally_ramified_minpoly_eisenstein](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev totally_ramified_minpoly_eisenstein := @_root_.totally_ramified_minpoly_eisenstein_path
 
 /--
 [totally_ramified_implies_eisenstein_and_adjoin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma totally_ramified_implies_eisenstein_and_adjoin
+private lemma totally_ramified_implies_eisenstein_and_adjoin_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -889,14 +988,20 @@ lemma totally_ramified_implies_eisenstein_and_adjoin
 -- imply
   Algebra.adjoin A ({π} : Set B) = ⊤ ∧ (minpoly A π).IsEisensteinAt (IsLocalRing.maximalIdeal A) :=
 -- proof
-  ⟨totally_ramified_adjoin_uniformizer A K B L π hπ htotram,
-    totally_ramified_minpoly_eisenstein A K B L π hπ htotram⟩
+  ⟨totally_ramified_adjoin_uniformizer_path A K B L π hπ htotram,
+    totally_ramified_minpoly_eisenstein_path A K B L π hπ htotram⟩
+
+
+/--
+[totally_ramified_implies_eisenstein_and_adjoin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+public abbrev totally_ramified_implies_eisenstein_and_adjoin := @_root_.totally_ramified_implies_eisenstein_and_adjoin_path
 
 /--
 [totally_ramified_iff_eisenstein_adjoin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
 @[path]
-lemma totally_ramified_iff_eisenstein_adjoin
+private lemma totally_ramified_iff_eisenstein_adjoin_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -908,10 +1013,11 @@ lemma totally_ramified_iff_eisenstein_adjoin
 -- proof
   constructor
   · intro htotram
-    exact totally_ramified_implies_eisenstein_and_adjoin A K B L π hπ htotram
+    exact totally_ramified_implies_eisenstein_and_adjoin_path A K B L π hπ htotram
   · intro ⟨hadj, heis⟩
-    exact eisenstein_implies_totally_ramified A K B L π hπ hadj heis
+    exact eisenstein_implies_totally_ramified_path A K B L π hπ hadj heis
 end TotalRamificationEisenstein
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

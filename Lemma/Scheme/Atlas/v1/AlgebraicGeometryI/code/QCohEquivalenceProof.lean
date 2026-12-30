@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.QCohEquivalenceProof
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.QCohEquivalenceProof
 open QCohEquivalenceProof
 open Submodule
 open CategoryTheory AlgebraicGeometry
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace QCohEquivalenceProof
 
 /--
 [adjunction_equivalence_from_stalks](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/QCohEquivalenceProof.lean)
 -/
 @[path]
-lemma adjunction_equivalence_from_stalks
+private lemma main
   [CommRing R]
   [AddCommGroup M]
   [Module R M]
@@ -64,7 +65,6 @@ lemma adjunction_equivalence_from_stalks
         (LocalizedModule.mkLinearMap P.primeCompl N) (η ∘ₗ ε) n] at h1
     exact h1
 
-end QCohEquivalenceProof
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

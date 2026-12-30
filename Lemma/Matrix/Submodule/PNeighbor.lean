@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Submodule.PNeighbor
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.Submodule.PNeighbor
 open Submodule
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Submodule
 
 /--
 [arePNeighbors_comm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Submodule/PNeighbor.lean)
 -/
 @[path]
-lemma arePNeighbors_comm
+private lemma main
   [CommRing R] [AddCommGroup M] [Module R M]
   {p : ℕ}
   {L₁ L₂ : Submodule R M} :
@@ -21,15 +22,18 @@ lemma arePNeighbors_comm
   rw [inf_comm]
   aesop
 
-end Submodule
 
-namespace Submodule
+/--
+[arePNeighbors_comm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Submodule/PNeighbor.lean)
+-/
+public abbrev Submodule.arePNeighbors_comm := @_root_.main
+
 
 /--
 [not_arePNeighbors_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Submodule/PNeighbor.lean)
 -/
 @[path]
-lemma not_arePNeighbors_one
+private lemma not_arePNeighbors_one_path
   [CommRing R] [AddCommGroup M] [Module R M]
   {L₁ L₂ : Submodule R M} :
 -- imply
@@ -38,8 +42,6 @@ lemma not_arePNeighbors_one
   intro h
   exact Nat.not_prime_one h.1
 
-end Submodule
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

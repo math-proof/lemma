@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Dynamics.SymbolicDynamics.FullShift
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Dynamics.SymbolicDynamics.FullShift
 open SymbolicDynamics.FullShift
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SymbolicDynamics.FullShift
 
 /--
 [unitShift_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
 -/
 @[path]
-lemma unitShift_apply
+private lemma main
   {N : ℕ}
   {x : FullShiftSpace N}
   {i : ℤ} :
@@ -19,15 +20,18 @@ lemma unitShift_apply
 -- proof
   rfl
 
-end SymbolicDynamics.FullShift
 
-namespace SymbolicDynamics.FullShift
+/--
+[unitShift_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
+-/
+public abbrev SymbolicDynamics.FullShift.unitShift_apply := @_root_.main
+
 
 /--
 [shiftHomeomorph_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
 -/
 @[path]
-lemma shiftHomeomorph_apply
+private lemma shiftHomeomorph_apply_path
   {N : ℕ}
   {x : FullShiftSpace N} :
 -- imply
@@ -35,15 +39,18 @@ lemma shiftHomeomorph_apply
 -- proof
   rfl
 
-end SymbolicDynamics.FullShift
 
-namespace SymbolicDynamics.FullShift
+/--
+[shiftHomeomorph_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
+-/
+public abbrev SymbolicDynamics.FullShift.shiftHomeomorph_apply := @_root_.shiftHomeomorph_apply_path
+
 
 /--
 [shiftHomeomorph_symm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
 -/
 @[path]
-lemma shiftHomeomorph_symm_apply
+private lemma shiftHomeomorph_symm_apply_path
   {N : ℕ}
   {x : FullShiftSpace N}
   {i : ℤ} :
@@ -52,15 +59,18 @@ lemma shiftHomeomorph_symm_apply
 -- proof
   rfl
 
-end SymbolicDynamics.FullShift
 
-namespace SymbolicDynamics.FullShift
+/--
+[shiftHomeomorph_symm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
+-/
+public abbrev SymbolicDynamics.FullShift.shiftHomeomorph_symm_apply := @_root_.shiftHomeomorph_symm_apply_path
+
 
 /--
 [isOneDimensionalCA_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
 -/
 @[path]
-lemma isOneDimensionalCA_iff
+private lemma isOneDimensionalCA_iff_path
   {N : ℕ}
   {f : FullShiftSpace N → FullShiftSpace N} :
 -- imply
@@ -68,15 +78,18 @@ lemma isOneDimensionalCA_iff
 -- proof
   Iff.rfl
 
-end SymbolicDynamics.FullShift
 
-namespace SymbolicDynamics.FullShift
+/--
+[isOneDimensionalCA_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
+-/
+public abbrev SymbolicDynamics.FullShift.isOneDimensionalCA_iff := @_root_.isOneDimensionalCA_iff_path
+
 
 /--
 [mem_jointlyPeriodicPoints](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Dynamics/SymbolicDynamics/FullShift.lean)
 -/
 @[path]
-lemma mem_jointlyPeriodicPoints
+private lemma mem_jointlyPeriodicPoints_path
   {N : ℕ}
   {f : FullShiftSpace N → FullShiftSpace N}
   {x : FullShiftSpace N} :
@@ -86,8 +99,6 @@ lemma mem_jointlyPeriodicPoints
 -- proof
   Iff.rfl
 
-end SymbolicDynamics.FullShift
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

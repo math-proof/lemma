@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.SmoothVectors
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.SmoothVectors
 open ContinuousRep
 open scoped Manifold
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ContinuousRep
 
 /--
 [smoothSubspace_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/SmoothVectors.lean)
 -/
 @[path]
-private lemma smoothSubspace_invariant
+private lemma main
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [TopologicalSpace H]
@@ -38,8 +39,6 @@ private lemma smoothSubspace_invariant
   rw [heq]
   exact hv.comp (contMDiff_id.mul contMDiff_const)
 
-end ContinuousRep
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

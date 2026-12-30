@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Padics.Polynomial
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Padics.Polynomial
 open Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Polynomial
 
 /--
 [padicValuation_le_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Polynomial.lean)
 -/
 @[path]
-lemma padicValuation_le_coeff
+private lemma main
   {p : ℕ}
   {hp : Nat.Prime p}
   {f : Polynomial ℤ}
@@ -24,15 +25,19 @@ lemma padicValuation_le_coeff
   unfold padicValuation
   exact Finset.min'_le _ _ (Finset.mem_image_of_mem (fun n => padicValInt p (f.coeff n)) hn)
 
-end Polynomial
 
-namespace Polynomial
+/--
+[padicValuation_le_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Polynomial.lean)
+-/
+public abbrev Polynomial.padicValuation_le_coeff := @_root_.main
+
+
 
 /--
 [le_padicValuation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Polynomial.lean)
 -/
 @[path]
-lemma le_padicValuation
+private lemma le_padicValuation_path
   {p : ℕ}
   {hp : Nat.Prime p}
   {f : Polynomial ℤ}
@@ -50,15 +55,19 @@ lemma le_padicValuation
   obtain ⟨n, hn, rfl⟩ := hy
   exact hk n hn
 
-end Polynomial
 
-namespace Polynomial
+/--
+[le_padicValuation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Polynomial.lean)
+-/
+public abbrev Polynomial.le_padicValuation := @_root_.le_padicValuation_path
+
+
 
 /--
 [padicValuation_C](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/Polynomial.lean)
 -/
 @[path]
-lemma padicValuation_C
+private lemma padicValuation_C_path
   {p : ℕ}
   {a : ℤ}
 -- given
@@ -73,15 +82,13 @@ lemma padicValuation_C
       exact Finset.mem_singleton_self 0
     calc
       padicValuation p hp (C a) (C_ne_zero.mpr ha) ≤ padicValInt p ((C a).coeff 0) :=
-        padicValuation_le_coeff h0
+        main h0
       _ = padicValInt p a := by rw [coeff_C_zero]
-  · apply le_padicValuation
+  · apply le_padicValuation_path
     intro n hn
     rw [support_C ha] at hn
     rw [Finset.mem_singleton.mp hn, coeff_C_zero]
 
-end Polynomial
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

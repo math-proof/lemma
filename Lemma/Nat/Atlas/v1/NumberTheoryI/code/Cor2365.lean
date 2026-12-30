@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open TensorProduct LinearMap in
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [tensor_rTensor_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor2365.lean)
 -/
 @[path]
-lemma tensor_rTensor_additive
+private lemma main
   [CommRing R]
   [AddCommGroup M]
   [AddCommGroup N]
@@ -23,3 +26,4 @@ lemma tensor_rTensor_additive
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

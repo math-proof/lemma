@@ -1,22 +1,23 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.ZagierMatrixInverse
-import Lean
-import Theorem.LinearAlgebra.Matrix.OfFun
-import Syntax.Term.Stack
-import Def.Matrix.Unexpander
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.Matrix.ZagierMatrixInverse
+public import Lean
+public import Theorem.LinearAlgebra.Matrix.OfFun
+public import Syntax.Term.Stack
+public import Def.Matrix.Unexpander
 open scoped Matrix
 open scoped BigOperators
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [binomial_cross](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma binomial_cross (M a L1 L2 n : ℕ) (hN : L1 + L2 = M + a)
+private lemma main (M a L1 L2 n : ℕ) (hN : L1 + L2 = M + a)
   (hn : n < M) :
   (L2.choose (M - n) : ℚ) * ((n + a).choose n : ℚ)
     = (L1.factorial * L2.factorial : ℚ) / ((a.factorial * M.factorial : ℚ))
@@ -37,15 +38,19 @@ private lemma binomial_cross (M a L1 L2 n : ℕ) (hN : L1 + L2 = M + a)
     rw [e1, e2]
     field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[binomial_cross](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.binomial_cross := @_root_.main
+
+
 
 /--
 [key_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma key_identity (M : ℕ) (hM : Odd M) (t : ℚ) :
+private lemma key_identity_path (M : ℕ) (hM : Odd M) (t : ℚ) :
   ∑ n ∈ Finset.range (M + 1), (M.choose n : ℚ) * bernoulli n * t ^ n * (t - 1) ^ (M - n)
     = -∑ n ∈ Finset.range (M + 1), (M.choose n : ℚ) * bernoulli n * t ^ n := by
   by_cases ht : t = 0
@@ -131,15 +136,19 @@ private lemma key_identity (M : ℕ) (hM : Odd M) (t : ℚ) :
     rw [hL, hP, hsym]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[key_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.key_identity := @_root_.key_identity_path
+
+
 
 /--
 [S_new_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma S_new_eq_zero (M a L1 L2 : ℕ) (hM : Odd M) (hM1 : 1 < M)
+private lemma S_new_eq_zero_path (M a L1 L2 : ℕ) (hM : Odd M) (hM1 : 1 < M)
   (hN : L1 + L2 = M + a) :
   ∑ n ∈ Finset.range M, (M.choose n : ℚ) * (((n + a).choose L1 : ℚ)
     + ((n + a).choose L2 : ℚ)) * bernoulli n = 0 := by
@@ -156,7 +165,7 @@ private lemma S_new_eq_zero (M a L1 L2 : ℕ) (hM : Odd M) (hM1 : 1 < M)
   have hFQ : F + (1 + Polynomial.X) ^ a * Q = 0 := by
     apply Polynomial.funext
     intro y
-    have hkey := key_identity M hM (1 + y)
+    have hkey := key_identity_path M hM (1 + y)
     have hsub : (1 + y) - 1 = y := by ring
     rw [hsub] at hkey
     have hFeval : (F).eval y
@@ -319,15 +328,19 @@ private lemma S_new_eq_zero (M a L1 L2 : ℕ) (hM : Odd M) (hM1 : 1 < M)
     ring
   rwa [Finset.sum_congr rfl hconv]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[S_new_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.S_new_eq_zero := @_root_.S_new_eq_zero_path
+
+
 
 /--
 [S_orig_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma S_orig_eq_zero (K i1 j1 : ℕ) (hi1 : 1 ≤ i1) (hiK : i1 < K)
+private lemma S_orig_eq_zero_path (K i1 j1 : ℕ) (hi1 : 1 ≤ i1) (hiK : i1 < K)
   (hj1 : 1 ≤ j1) (hjK : j1 < K) :
   (∑ n ∈ Finset.range (2 * K - 2 * i1 + 1),
     ((2 * j1 - 1).choose (2 * K - 2 * i1 - n + 1) : ℚ)
@@ -342,7 +355,7 @@ private lemma S_orig_eq_zero (K i1 j1 : ℕ) (hi1 : 1 ≤ i1) (hiK : i1 < K)
   have hM : Odd M := ⟨K - i1, by omega⟩
   have hM1 : 1 < M := by omega
   have hN : L1 + L2 = M + a := by omega
-  have hSnew := S_new_eq_zero M a L1 L2 hM hM1 hN
+  have hSnew := S_new_eq_zero_path M a L1 L2 hM hM1 hN
   have hterm : ∀ n ∈ Finset.range M,
     ((L2.choose (M - n) : ℚ) * (((n + a).choose n : ℚ)) * bernoulli n)
       + ((L1.choose (M - n) : ℚ) * (((n + a).choose n : ℚ)) * bernoulli n)
@@ -351,9 +364,9 @@ private lemma S_orig_eq_zero (K i1 j1 : ℕ) (hi1 : 1 ≤ i1) (hiK : i1 < K)
         + ((n + a).choose L2 : ℚ)) * bernoulli n) := by
     intro n hn
     have hnm : n < M := Finset.mem_range.mp hn
-    have hc1 := binomial_cross M a L1 L2 n hN hnm
+    have hc1 := main M a L1 L2 n hN hnm
     have hNsym : L2 + L1 = M + a := by omega
-    have hc2 := binomial_cross M a L2 L1 n hNsym hnm
+    have hc2 := main M a L2 L1 n hNsym hnm
     have hfac_eq : (L2.factorial * L1.factorial : ℚ)
       / ((a.factorial * M.factorial : ℚ))
       = (L1.factorial * L2.factorial : ℚ)
@@ -432,15 +445,19 @@ private lemma S_orig_eq_zero (K i1 j1 : ℕ) (hi1 : 1 ≤ i1) (hiK : i1 < K)
     rw [h1, h2]
   rw [hrw, hsum]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[S_orig_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.S_orig_eq_zero := @_root_.S_orig_eq_zero_path
+
+
 
 /--
 [alt_sum_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma alt_sum_choose (M : ℕ) :
+private lemma alt_sum_choose_path (M : ℕ) :
   ∑ u ∈ Finset.range (M + 1), (-1 : ℚ) ^ u * ((M.choose u : ℚ))
     = if M = 0 then 1 else 0 := by
   have h := add_pow (-1 : ℚ) 1 M
@@ -462,15 +479,19 @@ private lemma alt_sum_choose (M : ℕ) :
     simp only [hm, ite_false]
     exact h.symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[alt_sum_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.alt_sum_choose := @_root_.alt_sum_choose_path
+
+
 
 /--
 [zmi_alt_choose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma zmi_alt_choose_mul (M c : ℕ) :
+private lemma zmi_alt_choose_mul_path (M c : ℕ) :
   ∑ k ∈ Finset.range (M + 1),
     (-1 : ℚ) ^ k * (M.choose k : ℚ) * (k.choose c : ℚ)
     = if c = M then (-1 : ℚ) ^ M else 0 := by
@@ -507,7 +528,7 @@ private lemma zmi_alt_choose_mul (M c : ℕ) :
             * ((M.choose (c + u) : ℚ) * ((c + u).choose c : ℚ)) := by ring
         _ = (-1 : ℚ) ^ c * (M.choose c : ℚ)
           * ((-1 : ℚ) ^ u * ((M - c).choose u : ℚ)) := by rw [hchoose]; ring
-    rw [hfirst, hsecond, alt_sum_choose] at hsplit
+    rw [hfirst, hsecond, alt_sum_choose_path] at hsplit
     rw [hsplit]
     by_cases heq : c = M
     · subst c
@@ -524,15 +545,19 @@ private lemma zmi_alt_choose_mul (M c : ℕ) :
     rw [Nat.choose_eq_zero_of_lt hkc]
     simp only [Nat.cast_zero, mul_zero]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[zmi_alt_choose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.zmi_alt_choose_mul := @_root_.zmi_alt_choose_mul_path
+
+
 
 /--
 [zmi_pair_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma zmi_pair_sum (N : ℕ) (f : ℕ → ℚ) :
+private lemma zmi_pair_sum_path (N : ℕ) (f : ℕ → ℚ) :
   ∑ r ∈ Finset.range N, (f (2 * r + 1) - f (2 * r + 2))
     = f 0 - ∑ k ∈ Finset.range (2 * N + 1), (-1 : ℚ) ^ k * f k := by
   induction N with
@@ -552,15 +577,19 @@ private lemma zmi_pair_sum (N : ℕ) (f : ℕ → ℚ) :
     rw [hsum, hodd.neg_one_pow, heven.neg_one_pow]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[zmi_pair_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.zmi_pair_sum := @_root_.zmi_pair_sum_path
+
+
 
 /--
 [zmi_inner_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma zmi_inner_sum (N M c : ℕ) (hM : M ≤ 2 * N) (hc : 1 ≤ c)
+private lemma zmi_inner_sum_path (N M c : ℕ) (hM : M ≤ 2 * N) (hc : 1 ≤ c)
   (hMeven : Even M) :
   ∑ r ∈ Finset.range N,
     ((M.choose (2 * r + 1) : ℚ) * ((2 * r + 1).choose c : ℚ)
@@ -581,7 +610,7 @@ private lemma zmi_inner_sum (N M c : ℕ) (hM : M ≤ 2 * N) (hc : 1 ≤ c)
         have hrN : r < N := Finset.mem_range.mp hr
         congr 1
         omega
-  rw [Finset.sum_sub_distrib, hreflect, ← Finset.sum_sub_distrib, zmi_pair_sum]
+  rw [Finset.sum_sub_distrib, hreflect, ← Finset.sum_sub_distrib, zmi_pair_sum_path]
   have hf0 : f 0 = 0 := by
     have h0c : 0 < c := by omega
     simp [f, Nat.choose_eq_zero_of_lt h0c]
@@ -602,21 +631,25 @@ private lemma zmi_inner_sum (N M c : ℕ) (hM : M ≤ 2 * N) (hc : 1 ≤ c)
   have hAlt : ∑ k ∈ Finset.range (M + 1),
     (-1 : ℚ) ^ k * ((M.choose k : ℚ) * (k.choose c : ℚ))
     = if c = M then (-1 : ℚ) ^ M else 0 := by
-    simpa only [mul_assoc] using zmi_alt_choose_mul M c
+    simpa only [mul_assoc] using zmi_alt_choose_mul_path M c
   rw [hAlt]
   by_cases heq : c = M
   · simp [heq, hMeven.neg_one_pow]
   · simp [heq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[zmi_inner_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.zmi_inner_sum := @_root_.zmi_inner_sum_path
+
+
 
 /--
 [zmi_bernoulli_delta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma zmi_bernoulli_delta (K s t : ℕ) (hs1 : 1 ≤ s) (hsK : s < K)
+private lemma zmi_bernoulli_delta_path (K s t : ℕ) (hs1 : 1 ≤ s) (hsK : s < K)
   (ht1 : 1 ≤ t) (htK : t < K) :
   (2 : ℚ) / (2 * (s : ℚ) - 1)
     * ∑ n ∈ Finset.range (2 * K - 2 * s + 1),
@@ -680,15 +713,19 @@ private lemma zmi_bernoulli_delta (K s t : ℕ) (hs1 : 1 ≤ s) (hsK : s < K)
     rw [hsum, mul_zero]
     simp [ne_of_gt hts]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[zmi_bernoulli_delta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.zmi_bernoulli_delta := @_root_.zmi_bernoulli_delta_path
+
+
 
 /--
 [zagierInverseP_eq_zagierInverseQ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-lemma zagierInverseP_eq_zagierInverseQ
+private lemma zagierInverseP_eq_zagierInverseQ_path
   {K : ℕ}
 -- given
   (hK : 1 < K) :
@@ -707,7 +744,7 @@ lemma zagierInverseP_eq_zagierInverseQ
   have hjK : j1 < K := by
     have hj : j.val < K - 1 := j.isLt
     omega
-  have hS := S_orig_eq_zero K i1 j1 hi1 hiK hj1 hjK
+  have hS := S_orig_eq_zero_path K i1 j1 hi1 hiK hj1 hjK
   have hi1q : (1 : ℚ) ≤ (i1 : ℚ) := by exact_mod_cast hi1
   have hd : (2 : ℚ) * (i1 : ℚ) - 1 ≠ 0 := by
     have hpos : (0 : ℚ) < 2 * (i1 : ℚ) - 1 := by linarith
@@ -715,15 +752,19 @@ lemma zagierInverseP_eq_zagierInverseQ
   field_simp
   linarith [hS]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[zagierInverseP_eq_zagierInverseQ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.zagierInverseP_eq_zagierInverseQ := @_root_.zagierInverseP_eq_zagierInverseQ_path
+
+
 
 /--
 [zmi_product_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-private lemma zmi_product_sum (K s t : ℕ) (hs1 : 1 ≤ s) (hsK : s < K)
+private lemma zmi_product_sum_path (K s t : ℕ) (hs1 : 1 ≤ s) (hsK : s < K)
   (ht1 : 1 ≤ t) (htK : t < K) :
   (∑ r : Fin (K - 1), (
     ((2 : ℚ) / (2 * (s : ℚ) - 1)
@@ -839,7 +880,7 @@ private lemma zmi_product_sum (K s t : ℕ) (hs1 : 1 ≤ s) (hsK : s < K)
         have hbound : 2 * K - 2 * t ≤ 2 * (K - 1) := by omega
         have hc : 1 ≤ 2 * K - 2 * s - n + 1 := by omega
         have heven : Even (2 * K - 2 * t) := ⟨K - t, by omega⟩
-        have hinner := zmi_inner_sum (K - 1) (2 * K - 2 * t)
+        have hinner := zmi_inner_sum_path (K - 1) (2 * K - 2 * t)
           (2 * K - 2 * s - n + 1) hbound hc heven
         rw [← hinner]
         refine Finset.sum_congr rfl fun r hr => ?_
@@ -849,24 +890,28 @@ private lemma zmi_product_sum (K s t : ℕ) (hs1 : 1 ≤ s) (hsK : s < K)
         rw [hodd, hevenIndex]
     _ = if s = t then 1 else 0 := by
       dsimp only [d, common]
-      exact zmi_bernoulli_delta K s t hs1 hsK ht1 htK
+      exact zmi_bernoulli_delta_path K s t hs1 hsK ht1 htK
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[zmi_product_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.zmi_product_sum := @_root_.zmi_product_sum_path
+
+
 
 /--
 [zagierInverseP_mul_zagierMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-lemma zagierInverseP_mul_zagierMatrix
+private lemma zagierInverseP_mul_zagierMatrix_path
   {K : ℕ}
 -- given
   (hK : 1 < K) :
 -- imply
   zagierInverseP K * zagierMatrix K = 1 := by
 -- proof
-  have hPQ : zagierInverseP K = zagierInverseQ K := zagierInverseP_eq_zagierInverseQ (K := K) hK
+  have hPQ : zagierInverseP K = zagierInverseQ K := zagierInverseP_eq_zagierInverseQ_path (K := K) hK
   ext i j
   rw [Matrix.mul_apply, Matrix.one_apply]
   have hi1 : 1 ≤ i.val + 1 := by omega
@@ -877,7 +922,7 @@ lemma zagierInverseP_mul_zagierMatrix
   have hjK : j.val + 1 < K := by
     have hj := j.isLt
     omega
-  have hproduct := zmi_product_sum K (i.val + 1) (j.val + 1) hi1 hiK hj1 hjK
+  have hproduct := zmi_product_sum_path K (i.val + 1) (j.val + 1) hi1 hiK hj1 hjK
   calc
     (∑ r, zagierInverseP K i r * zagierMatrix K r j)
       = ∑ r, (zagierInverseP K i r
@@ -902,32 +947,40 @@ lemma zagierInverseP_mul_zagierMatrix
           exact Fin.ext h
         simp [hij, hval]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[zagierInverseP_mul_zagierMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.zagierInverseP_mul_zagierMatrix := @_root_.zagierInverseP_mul_zagierMatrix_path
+
+
 
 /--
 [zagierMatrix_mul_zagierInverseP](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-lemma zagierMatrix_mul_zagierInverseP
+private lemma zagierMatrix_mul_zagierInverseP_path
   {K : ℕ}
 -- given
   (hK : 1 < K) :
 -- imply
   zagierMatrix K * zagierInverseP K = 1 :=
 -- proof
-  (Matrix.mul_eq_one_comm_of_card_eq _ _ _ rfl).mpr (zagierInverseP_mul_zagierMatrix (K := K) hK)
+  (Matrix.mul_eq_one_comm_of_card_eq _ _ _ rfl).mpr (zagierInverseP_mul_zagierMatrix_path (K := K) hK)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[zagierMatrix_mul_zagierInverseP](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
+-/
+public abbrev MetaMathlibExt.zagierMatrix_mul_zagierInverseP := @_root_.zagierMatrix_mul_zagierInverseP_path
+
+
 
 /--
 [zagier_matrix_inverse](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/ZagierMatrixInverse.lean)
 -/
 @[path]
-lemma zagier_matrix_inverse
+private lemma zagier_matrix_inverse_path
   {K : ℕ}
 -- given
   (hK : 1 < K) :
@@ -966,9 +1019,9 @@ lemma zagier_matrix_inverse
     Matrix (Fin (K - 1)) (Fin (K - 1)) ℚ)
     = 1 := by
 -- proof
-  have hPQ := zagierInverseP_eq_zagierInverseQ hK
-  have hPA := zagierInverseP_mul_zagierMatrix hK
-  have hAP := zagierMatrix_mul_zagierInverseP hK
+  have hPQ := zagierInverseP_eq_zagierInverseQ_path hK
+  have hPA := zagierInverseP_mul_zagierMatrix_path hK
+  have hAP := zagierMatrix_mul_zagierInverseP_path hK
   refine ⟨?_, ?_, ?_⟩
   · ext i j
     simpa only [Matrix.ofFun_apply, zagierInverseP, zagierInverseQ] using congrFun (congrFun hPQ i) j
@@ -982,9 +1035,7 @@ lemma zagier_matrix_inverse
     have hPAij := congrFun (congrFun hPA i) j
     rw [Matrix.mul_apply, Matrix.one_apply] at hPAij
     simpa only [Matrix.ofFun_apply, zagierInverseP, zagierMatrix] using hPAij
-end MetaMathlibExt
-
 
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

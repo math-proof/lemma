@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open IsLocalRing Module
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DiscreteValuationRing
 
 /--
 [dvr_tfae](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/DVR.lean)
 -/
 @[path]
-lemma dvr_tfae
+private lemma main
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -22,7 +23,6 @@ lemma dvr_tfae
 -- proof
   IsDiscreteValuationRing.TFAE R hR
 
-end DiscreteValuationRing
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

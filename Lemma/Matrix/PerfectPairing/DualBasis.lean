@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.PerfectPairing.DualBasis
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.PerfectPairing.DualBasis
 open Module
 open LinearMap.IsPerfPair
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LinearMap.IsPerfPair
 
 /--
 [dualBasis_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/PerfectPairing/DualBasis.lean)
 -/
 @[path]
-lemma dualBasis_apply
+private lemma main
   [CommRing A] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [DecidableEq ι] [Finite ι]
   {B : M →ₗ[A] N →ₗ[A] A} [B.IsPerfPair]
   {b : Basis ι A N}
@@ -22,15 +23,18 @@ lemma dualBasis_apply
   rw [dualBasis, Basis.map_apply, ← LinearMap.toPerfPair_apply,
     LinearEquiv.apply_symm_apply, Basis.dualBasis_apply_self]
 
-end LinearMap.IsPerfPair
 
-namespace LinearMap.IsPerfPair
+/--
+[dualBasis_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/PerfectPairing/DualBasis.lean)
+-/
+public abbrev LinearMap.IsPerfPair.dualBasis_apply := @_root_.main
+
 
 /--
 [eq_dualBasis_of](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/PerfectPairing/DualBasis.lean)
 -/
 @[path]
-lemma eq_dualBasis_of
+private lemma eq_dualBasis_of_path
   [CommRing A] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [DecidableEq ι] [Finite ι]
   {B : M →ₗ[A] N →ₗ[A] A} [B.IsPerfPair]
   {b : Basis ι A N}
@@ -50,43 +54,47 @@ lemma eq_dualBasis_of
     _ = B.toPerfPair.symm (b.dualBasis i) := by rw [key]
     _ = dualBasis B b i := by simp only [dualBasis, Basis.map_apply]
 
-end LinearMap.IsPerfPair
 
-namespace LinearMap.IsPerfPair
+/--
+[eq_dualBasis_of](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/PerfectPairing/DualBasis.lean)
+-/
+public abbrev LinearMap.IsPerfPair.eq_dualBasis_of := @_root_.eq_dualBasis_of_path
+
 
 /--
 [exists_dualBasis](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/PerfectPairing/DualBasis.lean)
 -/
 @[path]
-lemma exists_dualBasis
+private lemma exists_dualBasis_path
   [CommRing A] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [DecidableEq ι] [Finite ι]
   {B : M →ₗ[A] N →ₗ[A] A} [B.IsPerfPair]
   {b : Basis ι A N} :
 -- imply
   ∃ b' : Basis ι A M, ∀ i j, B (b' i) (b j) = if j = i then 1 else 0 :=
 -- proof
-  ⟨dualBasis B b, fun i j => dualBasis_apply (i := i) (j := j)⟩
+  ⟨dualBasis B b, fun i j => main (i := i) (j := j)⟩
 
-end LinearMap.IsPerfPair
 
-namespace LinearMap.IsPerfPair
+/--
+[exists_dualBasis](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/PerfectPairing/DualBasis.lean)
+-/
+public abbrev LinearMap.IsPerfPair.exists_dualBasis := @_root_.exists_dualBasis_path
+
 
 /--
 [existsUnique_dualBasis](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/PerfectPairing/DualBasis.lean)
 -/
 @[path]
-lemma existsUnique_dualBasis
+private lemma existsUnique_dualBasis_path
   [CommRing A] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [DecidableEq ι] [Finite ι]
   {B : M →ₗ[A] N →ₗ[A] A} [B.IsPerfPair]
   {b : Basis ι A N} :
 -- imply
   ∃! b' : Basis ι A M, ∀ i j, B (b' i) (b j) = if j = i then 1 else 0 := by
 -- proof
-  refine ⟨dualBasis B b, fun i j => dualBasis_apply (i := i) (j := j), fun b' hb' => ?_⟩
-  exact eq_dualBasis_of hb'
-
-end LinearMap.IsPerfPair
+  refine ⟨dualBasis B b, fun i j => main (i := i) (j := j), fun b' hb' => ?_⟩
+  exact eq_dualBasis_of_path hb'
 
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

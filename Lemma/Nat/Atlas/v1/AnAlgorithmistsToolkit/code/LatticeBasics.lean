@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LatticeBasics.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.LatticeBasics.Part2
 open Matrix BigOperators LatticeBasics
 open Submodule Set
 open MeasureTheory Measure
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LatticeBasics
 
 /--
 [isUnimodular_iff_isUnit_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
 -/
 @[path]
-lemma isUnimodular_iff_isUnit_det
+private lemma main
   [Fintype n]
   [DecidableEq n]
   (U : Matrix n n ℤ) :
@@ -22,15 +23,19 @@ lemma isUnimodular_iff_isUnit_det
   unfold IsUnimodular
   rw [Int.isUnit_iff]
 
-end LatticeBasics
 
-namespace LatticeBasics
+/--
+[isUnimodular_iff_isUnit_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
+-/
+public abbrev LatticeBasics.isUnimodular_iff_isUnit_det := @_root_.main
+
+
 
 /--
 [isUnimodular_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
 -/
 @[path]
-lemma isUnimodular_inv
+private lemma isUnimodular_inv_path
   [Fintype n]
   [DecidableEq n]
   (U : Matrix n n ℤ)
@@ -39,20 +44,24 @@ lemma isUnimodular_inv
 -- imply
   IsUnimodular U⁻¹ := by
 -- proof
-  rw [isUnimodular_iff_isUnit_det U] at hU
-  rw [isUnimodular_iff_isUnit_det U⁻¹]
+  rw [main U] at hU
+  rw [main U⁻¹]
   rw [det_nonsing_inv]
   exact hU.ringInverse
 
-end LatticeBasics
 
-namespace LatticeBasics
+/--
+[isUnimodular_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
+-/
+public abbrev LatticeBasics.isUnimodular_inv := @_root_.isUnimodular_inv_path
+
+
 
 /--
 [isUnimodular_inv_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
 -/
 @[path]
-lemma isUnimodular_inv_iff
+private lemma isUnimodular_inv_iff_path
   [Fintype n]
   [DecidableEq n]
   {U : Matrix n n ℤ} :
@@ -60,22 +69,26 @@ lemma isUnimodular_inv_iff
   IsUnimodular U ↔ IsUnimodular U⁻¹ := by
 -- proof
   constructor
-  · exact isUnimodular_inv U
+  · exact isUnimodular_inv_path U
   · intro hUinv
-    rw [isUnimodular_iff_isUnit_det U⁻¹] at hUinv
-    rw [isUnimodular_iff_isUnit_det U]
+    rw [main U⁻¹] at hUinv
+    rw [main U]
     rw [det_nonsing_inv] at hUinv
     exact isUnit_ringInverse.mp hUinv
 
-end LatticeBasics
 
-namespace LatticeBasics
+/--
+[isUnimodular_inv_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
+-/
+public abbrev LatticeBasics.isUnimodular_inv_iff := @_root_.isUnimodular_inv_iff_path
+
+
 
 /--
 [equivalent_bases_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
 -/
 @[path]
-lemma equivalent_bases_iff
+private lemma equivalent_bases_iff_path
   {n m : ℕ}
   {b₁ b₂ : Fin n → (Fin m → ℝ)}
 -- given
@@ -126,12 +139,12 @@ lemma equivalent_bases_iff
       exact lindep _ _ (key_eq.trans triv_eq.symm) k
 
     refine ⟨U, ?_, ?_⟩
-    · rw [isUnimodular_iff_isUnit_det U]
+    · rw [main U]
       exact Matrix.isUnit_det_of_right_inverse hUV
     · intro j; exact (hU_eq j).symm
   ·
     rintro ⟨U, hU_unimod, hrel⟩
-    have hU_det_unit : IsUnit U.det := (isUnimodular_iff_isUnit_det U).mp hU_unimod
+    have hU_det_unit : IsUnit U.det := (main U).mp hU_unimod
     apply Submodule.span_eq_span
     ·
 
@@ -163,15 +176,19 @@ lemma equivalent_bases_iff
       exact Submodule.sum_mem _ fun i _ =>
         Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-end LatticeBasics
 
-namespace LatticeBasics
+/--
+[equivalent_bases_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
+-/
+public abbrev LatticeBasics.equivalent_bases_iff := @_root_.equivalent_bases_iff_path
+
+
 
 /--
 [latticeDet_eq_abs_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
 -/
 @[path]
-lemma latticeDet_eq_abs_det
+private lemma latticeDet_eq_abs_det_path
   {n : ℕ}
   {b : Fin n → (Fin n → ℝ)}
 -- given
@@ -183,15 +200,19 @@ lemma latticeDet_eq_abs_det
   rw [det_mul, det_transpose, ← sq]
   exact Real.sqrt_sq_eq_abs _
 
-end LatticeBasics
 
-namespace LatticeBasics
+/--
+[latticeDet_eq_abs_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
+-/
+public abbrev LatticeBasics.latticeDet_eq_abs_det := @_root_.latticeDet_eq_abs_det_path
+
+
 
 /--
 [basis_iff_fundamentalParallelepiped_inter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
 -/
 @[path]
-lemma basis_iff_fundamentalParallelepiped_inter
+private lemma basis_iff_fundamentalParallelepiped_inter_path
   {n : ℕ}
   {b : Fin n → (Fin n → ℝ)}
   {Λ : Submodule ℤ (Fin n → ℝ)}
@@ -288,15 +309,19 @@ lemma basis_iff_fundamentalParallelepiped_inter
 
 open MeasureTheory Measure
 
-end LatticeBasics
 
-namespace LatticeBasics
+/--
+[basis_iff_fundamentalParallelepiped_inter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
+-/
+public abbrev LatticeBasics.basis_iff_fundamentalParallelepiped_inter := @_root_.basis_iff_fundamentalParallelepiped_inter_path
+
+
 
 /--
 [blichfeldt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LatticeBasics.lean)
 -/
 @[path]
-lemma blichfeldt
+private lemma blichfeldt_path
   {n : ℕ}
   [NeZero n]
   {b : Fin n → (Fin n → ℝ)}
@@ -309,7 +334,7 @@ lemma blichfeldt
   ∃ z₁ z₂ : Fin n → ℝ, z₁ ∈ S ∧ z₂ ∈ S ∧ z₁ ≠ z₂ ∧ z₁ - z₂ ∈ lattice n n b hli := by
 -- proof
 
-  have hdet_eq : latticeDet n n b = |(Matrix.of b).det| := latticeDet_eq_abs_det hli
+  have hdet_eq : latticeDet n n b = |(Matrix.of b).det| := latticeDet_eq_abs_det_path hli
   rw [hdet_eq] at hvol
 
   have hcard : Fintype.card (Fin n) = Module.finrank ℝ (Fin n → ℝ) := by
@@ -365,8 +390,6 @@ lemma blichfeldt
     rw [hsub, ← hspan_eq]
     exact (Submodule.span ℤ (range (↑B : Fin n → (Fin n → ℝ)))).sub_mem y.2 x.2
 
-end LatticeBasics
-
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

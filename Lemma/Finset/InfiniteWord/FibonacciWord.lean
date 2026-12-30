@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Combinatorics.InfiniteWord.FibonacciWord
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Combinatorics.InfiniteWord.FibonacciWord
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [fibWord_nested_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-lemma fibWord_nested_succ
+private lemma main
   :
 -- imply
   ∀ (n : ℕ), ∃ t, fibWord (n + 1) = fibWord n ++ t
@@ -23,15 +24,18 @@ rw [ht]
   _ = fibWord (n + 1) ++ fibMorph t := by
     rw [show fibMorph (fibWord n) = fibWord (n + 1) from rfl]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[fibWord_nested_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev MetaMathlibExt.fibWord_nested_succ := @_root_.main
+
 
 /--
 [fibWord_prefix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-lemma fibWord_prefix
+private lemma fibWord_prefix_path
   :
 -- imply
   ∀ (n m : ℕ), n ≤ m → ∃ t, fibWord m = fibWord n ++ t
@@ -39,19 +43,22 @@ lemma fibWord_prefix
     have hn : n = 0 := by
 -- proof
 omega
-  obtain ⟨t, ht⟩ := fibWord_prefix n m hle
-  obtain ⟨s, hs⟩ := fibWord_nested_succ m
+  obtain ⟨t, ht⟩ := fibWord_prefix_path n m hle
+  obtain ⟨s, hs⟩ := main m
   exact ⟨t ++ s, by rw [hs, ht, List.append_assoc]⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[fibWord_prefix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev MetaMathlibExt.fibWord_prefix := @_root_.fibWord_prefix_path
+
 
 /--
 [fibWord_getD_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-lemma fibWord_getD_eq
+private lemma fibWord_getD_eq_path
   {n m k : ℕ}
 -- given
   (hle : n ≤ m)
@@ -59,19 +66,22 @@ lemma fibWord_getD_eq
 -- imply
   (fibWord m).getD k false = (fibWord n).getD k false := by
 -- proof
-  obtain ⟨t, ht⟩ := fibWord_prefix n m hle
+  obtain ⟨t, ht⟩ := fibWord_prefix_path n m hle
   rw [ht]
   exact getD_append_prefix (fibWord n) t k hk
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[fibWord_getD_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev MetaMathlibExt.fibWord_getD_eq := @_root_.fibWord_getD_eq_path
+
 
 /--
 [fibInf_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-lemma fibInf_bound
+private lemma fibInf_bound_path
   {n : ℕ} :
 -- imply
   n < (fibWord (n + 2)).length := by
@@ -79,15 +89,18 @@ lemma fibInf_bound
   have h := fibWord_length (n + 2)
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[fibInf_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev MetaMathlibExt.fibInf_bound := @_root_.fibInf_bound_path
+
 
 /--
 [fibInf_agrees](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-lemma fibInf_agrees
+private lemma fibInf_agrees_path
   {m n : ℕ}
 -- given
   (hm : n < (fibWord m).length) :
@@ -95,23 +108,28 @@ lemma fibInf_agrees
   (fibWord m).getD n false = fibInf n := by
 -- proof
   unfold fibInf
-  have hlen : n < (fibWord (n + 2)).length := fibInf_bound n
+  have hlen : n < (fibWord (n + 2)).length := fibInf_bound_path n
   let k := Nat.max m (n + 2)
   have hmk : m ≤ k := Nat.le_max_left m (n + 2)
   have hnk : n + 2 ≤ k := Nat.le_max_right m (n + 2)
   have h1 : (fibWord k).getD n false = (fibWord m).getD n false :=
-    fibWord_getD_eq m k n hmk hm
+    fibWord_getD_eq_path m k n hmk hm
   have h2 : (fibWord k).getD n false = (fibWord (n + 2)).getD n false :=
-    fibWord_getD_eq (n + 2) k n hnk hlen
+    fibWord_getD_eq_path (n + 2) k n hnk hlen
   rwa [← h1]
 
-end MetaMathlibExt
+
+/--
+[fibInf_agrees](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev MetaMathlibExt.fibInf_agrees := @_root_.fibInf_agrees_path
+
 
 /--
 [fibMorph_append](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-private lemma fibMorph_append_eq
+private lemma fibMorph_append_eq_path
   :
 -- imply
   ∀ (a b : List Bool), fibMorph (a ++ b) = fibMorph a ++ fibMorph b
@@ -126,11 +144,17 @@ private lemma fibMorph_append_eq
 -- proof
   apply MetaMathlibExt.fibMorph_append
 
+
+/--
+[fibMorph_append](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev fibMorph_append_eq := @_root_.fibMorph_append_eq_path
+
 /--
 [fibMorph_length_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-private lemma fibMorph_length_ge_eq
+private lemma fibMorph_length_ge_eq_path
   :
 -- imply
   ∀ (w : List Bool), w.length ≤ (fibMorph w).length
@@ -140,11 +164,17 @@ private lemma fibMorph_length_ge_eq
 -- proof
   apply MetaMathlibExt.fibMorph_length_ge
 
+
+/--
+[fibMorph_length_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev fibMorph_length_ge_eq := @_root_.fibMorph_length_ge_eq_path
+
 /--
 [fibWord_head](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-private lemma fibWord_head_eq
+private lemma fibWord_head_eq_path
   :
 -- imply
   ∀ (n : ℕ), ∃ t, fibWord n = false :: t
@@ -154,11 +184,17 @@ private lemma fibWord_head_eq
 -- proof
   apply MetaMathlibExt.fibWord_head
 
+
+/--
+[fibWord_head](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev fibWord_head_eq := @_root_.fibWord_head_eq_path
+
 /--
 [fibWord_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-private lemma fibWord_length_eq
+private lemma fibWord_length_eq_path
   :
 -- imply
   ∀ (n : ℕ), n + 1 ≤ (fibWord n).length
@@ -168,11 +204,17 @@ private lemma fibWord_length_eq
 -- proof
   apply MetaMathlibExt.fibWord_length
 
+
+/--
+[fibWord_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
+-/
+public abbrev fibWord_length_eq := @_root_.fibWord_length_eq_path
+
 /--
 [getD_append_prefix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/FibonacciWord.lean)
 -/
 @[path]
-private lemma getD_append_prefix_eq
+private lemma getD_append_prefix_eq_path
   :
 -- imply
   ∀ (a t : List Bool) (k : ℕ),
@@ -186,4 +228,4 @@ private lemma getD_append_prefix_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

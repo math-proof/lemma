@@ -421,11 +421,11 @@ cond = {← ppExpr cond}
       | `HDiv.hDiv =>
         if e.isIntDiv then
           return Basic (.ExprWithAttr (.LeanMethod `Int.ediv 0)) args level
-      | `Function.comp =>
+      | `Function.comp | `Matrix.vecMul | `Matrix.mulVec =>
         match args with
         | [left, right, value] =>
-          let op := Basic (.BinaryInfix ⟨`Function.comp⟩) [left, right] level
-          return Basic (.Special ⟨default⟩) (op :: [value]) level
+          let infixExpr := Basic func [left, right] level
+          return Basic (.Special ⟨default⟩) [infixExpr, value] level
         | _ =>
           pure ()
       | _ =>

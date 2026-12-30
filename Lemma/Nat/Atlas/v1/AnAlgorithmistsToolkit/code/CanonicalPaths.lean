@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.CanonicalPaths
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.CanonicalPaths
 open CanonicalPaths
 open Finset BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CanonicalPaths
 
 /--
 [walk_crosses_cut](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CanonicalPaths.lean)
 -/
 @[path]
-lemma walk_crosses_cut
+private lemma main
   [Fintype V]
   [DecidableEq V]
   (G : SimpleGraph V)
@@ -33,15 +34,19 @@ lemma walk_crosses_cut
       exact ⟨e, List.mem_cons.mpr (Or.inr he), a, b, hab, ha, hb⟩
     · exact ⟨s(u, w), List.mem_cons.mpr (Or.inl rfl), u, w, rfl, hu, hw⟩
 
-end CanonicalPaths
 
-namespace CanonicalPaths
+/--
+[walk_crosses_cut](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CanonicalPaths.lean)
+-/
+public abbrev CanonicalPaths.walk_crosses_cut := @_root_.main
+
+
 
 /--
 [conductance_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/CanonicalPaths.lean)
 -/
 @[path]
-lemma conductance_lower_bound
+private lemma conductance_lower_bound_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -112,7 +117,7 @@ lemma conductance_lower_bound
           rw [Finset.mem_biUnion]
           have hprod := Finset.mem_product.mp hp
           obtain ⟨e, he, a, c, heq, ha, hc⟩ :=
-            walk_crosses_cut G S hprod.1 (Finset.mem_sdiff.mp hprod.2).2 (paths p.1 p.2)
+            main G S hprod.1 (Finset.mem_sdiff.mp hprod.2).2 (paths p.1 p.2)
           exact ⟨e, Finset.mem_filter.mpr
             ⟨SimpleGraph.mem_edgeFinset.mpr ((paths p.1 p.2).edges_subset_edgeSet he),
               a, c, heq, ha, hc⟩,
@@ -185,8 +190,6 @@ lemma conductance_lower_bound
         rw [div_le_iff₀ (by positivity : (0:ℝ) < b * ↑(Fintype.card V))]
         linarith
 
-end CanonicalPaths
-
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

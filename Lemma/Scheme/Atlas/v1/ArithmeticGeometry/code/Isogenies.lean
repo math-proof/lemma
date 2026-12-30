@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.Isogenies.Part3
 open WeierstrassCurve Classical PadicFiltration
 open Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [eq_zero_of_isOfFinAddOrder_of_torsionFree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma eq_zero_of_isOfFinAddOrder_of_torsionFree
+private lemma main
   [AddCommGroup G]
   [IsAddTorsionFree G]
   {g : G}
@@ -22,11 +25,17 @@ lemma eq_zero_of_isOfFinAddOrder_of_torsionFree
   obtain ⟨n, hn, hng⟩ := h
   exact (IsAddTorsionFree.nsmul_right_injective hn.ne') (hng.trans (smul_zero n).symm)
 
+
+/--
+[eq_zero_of_isOfFinAddOrder_of_torsionFree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev eq_zero_of_isOfFinAddOrder_of_torsionFree := @_root_.main
+
 /--
 [curve_equation_short_weierstrass](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma curve_equation_short_weierstrass
+private lemma curve_equation_short_weierstrass_path
   {W : WeierstrassCurve ℚ}
   {x₀ y₀ : ℚ}
 -- given
@@ -43,11 +52,17 @@ lemma curve_equation_short_weierstrass
   simp only [hW1, hW2, hW3, zero_mul] at heq
   linarith
 
+
+/--
+[curve_equation_short_weierstrass](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev curve_equation_short_weierstrass := @_root_.curve_equation_short_weierstrass_path
+
 /--
 [rat_is_int_of_nonneg_padic_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma rat_is_int_of_nonneg_padic_val
+private lemma rat_is_int_of_nonneg_padic_val_path
   {q : ℚ}
 -- given
   (h : ∀ p : ℕ, Nat.Prime p → padicValRat p q ≥ 0) :
@@ -74,11 +89,17 @@ lemma rat_is_int_of_nonneg_padic_val
   simp only [padicValInt, hpn0] at hge
   omega
 
+
+/--
+[rat_is_int_of_nonneg_padic_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev rat_is_int_of_nonneg_padic_val := @_root_.rat_is_int_of_nonneg_padic_val_path
+
 /--
 [rat_sq_int_imp_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma rat_sq_int_imp_int
+private lemma rat_sq_int_imp_int_path
   {q : ℚ}
 -- given
   (h : ∃ z : ℤ, (z : ℚ) = q ^ 2) :
@@ -116,11 +137,17 @@ variable {F : Type*} [Field F] [DecidableEq F] {W : WeierstrassCurve F} [W.IsEll
 /-- Corollary 24.10: the $n$-torsion subgroup $E[n] \subseteq E(F)$ is finite. -/
 end Corollary2410
 
+
+/--
+[rat_sq_int_imp_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev rat_sq_int_imp_int := @_root_.rat_sq_int_imp_int_path
+
 /--
 [PadicFiltrationMem.of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma PadicFiltrationMem.of_le
+private lemma of_le_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -146,11 +173,17 @@ lemma PadicFiltrationMem.of_le
 noncomputable section
 open Classical
 
+
+/--
+[PadicFiltrationMem.of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev PadicFiltrationMem.of_le := @_root_.of_le_path
+
 /--
 [padic_valuation_add_eq_min](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma padic_valuation_add_eq_min
+private lemma padic_valuation_add_eq_min_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {x y : ℚ_[p]}
@@ -172,11 +205,17 @@ lemma padic_valuation_add_eq_min
     rwa [padic_valuation_neg x hx, show (x + y) + (-x) = y from by ring] at h
   omega
 
+
+/--
+[padic_valuation_add_eq_min](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev padic_valuation_add_eq_min := @_root_.padic_valuation_add_eq_min_path
+
 /--
 [padic_valuation_sub_eq_min](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma padic_valuation_sub_eq_min
+private lemma padic_valuation_sub_eq_min_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {x y : ℚ_[p]}
@@ -189,15 +228,21 @@ lemma padic_valuation_sub_eq_min
   Padic.valuation (x - y) = min (Padic.valuation x) (Padic.valuation y) := by
 -- proof
   rw [sub_eq_add_neg] at hxy ⊢
-  rw [padic_valuation_add_eq_min hxy hx (neg_ne_zero.mpr hy)
+  rw [padic_valuation_add_eq_min_path hxy hx (neg_ne_zero.mpr hy)
     (by rwa [padic_valuation_neg y hy]),
     padic_valuation_neg y hy]
+
+
+/--
+[padic_valuation_sub_eq_min](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev padic_valuation_sub_eq_min := @_root_.padic_valuation_sub_eq_min_path
 
 /--
 [PadicFiltration.exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma PadicFiltration.exists
+private lemma exists_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -215,7 +260,7 @@ lemma PadicFiltration.exists
       intro m n hmn P hP
       show PadicFiltrationMem W p m P
       have hPn : PadicFiltrationMem W p n P := hP
-      exact PadicFiltrationMem.of_le hPn hmn
+      exact of_le_path hPn hmn
     mem_iff := by
       intro n P
       exact Iff.rfl
@@ -230,18 +275,22 @@ lemma PadicFiltration.exists
     ha₂ := ha₂
     ha₃ := ha₃
   }⟩
-namespace PadicFiltration
 variable {W : WeierstrassCurve ℚ} [W.IsElliptic]
 variable {p : ℕ} [Fact (Nat.Prime p)]
 variable (F : PadicFiltration W p)
 
-namespace PadicFiltration
+
+/--
+[PadicFiltration.exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev PadicFiltration.exists := @_root_.exists_path
+
 
 /--
 [padicFiltrationMem_iff_inPadicFiltration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma padicFiltrationMem_iff_inPadicFiltration
+private lemma padicFiltrationMem_iff_inPadicFiltration_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -265,15 +314,18 @@ lemma padicFiltrationMem_iff_inPadicFiltration
       · exact h
     · exact Or.inr
 
-end PadicFiltration
 
-namespace PadicFiltration
+/--
+[padicFiltrationMem_iff_inPadicFiltration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev PadicFiltration.PadicFiltration.padicFiltrationMem_iff_inPadicFiltration := @_root_.padicFiltrationMem_iff_inPadicFiltration_path
+
 
 /--
 [group_eq_padicFiltration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma group_eq_padicFiltration
+private lemma group_eq_padicFiltration_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -289,18 +341,21 @@ lemma group_eq_padicFiltration
   F.group n = PadicElliptic.padicFiltration W ha1 ha2 ha3 n := by
 -- proof
   ext P
-  rw [F.mem_iff n P, padicFiltrationMem_iff_inPadicFiltration n hn P]
+  rw [F.mem_iff n P, padicFiltrationMem_iff_inPadicFiltration_path n hn P]
   rfl
 
-end PadicFiltration
 
-namespace PadicFiltration
+/--
+[group_eq_padicFiltration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev PadicFiltration.PadicFiltration.group_eq_padicFiltration := @_root_.group_eq_padicFiltration_path
+
 
 /--
 [iInf_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma iInf_eq_bot
+private lemma iInf_eq_bot_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -336,17 +391,21 @@ are:
   \item $E_n/E_{n+1} \cong \mathbb{F}_p$ for all $n \geq 1$ (via the formal logarithm),
   \item $\bigcap_n E_n = 0$ (the filtration is separated).
 \end{itemize} -/
-end PadicFiltration
-end
 noncomputable section
 open Classical
+
+
+/--
+[iInf_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev PadicFiltration.PadicFiltration.iInf_eq_bot := @_root_.iInf_eq_bot_path
 
 
 /--
 [nsmul_eq_zero_in_zmod_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma nsmul_eq_zero_in_zmod_prime
+private lemma nsmul_eq_zero_in_zmod_prime_path
   {p : ℕ}
   {m : ℕ}
   {x : ZMod p}
@@ -366,11 +425,17 @@ lemma nsmul_eq_zero_in_zmod_prime
     exact absurd this (Nat.Prime.not_dvd_one hp)
   · exact hx0
 
+
+/--
+[nsmul_eq_zero_in_zmod_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev nsmul_eq_zero_in_zmod_prime := @_root_.nsmul_eq_zero_in_zmod_prime_path
+
 /--
 [weierstrass_valuation_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma weierstrass_valuation_bound
+private lemma weierstrass_valuation_bound_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -385,11 +450,17 @@ lemma weierstrass_valuation_bound
 -- proof
   weierstrass_valuation_bound_proof h_coeff h h_not_int
 
+
+/--
+[weierstrass_valuation_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev weierstrass_valuation_bound := @_root_.weierstrass_valuation_bound_path
+
 /--
 [non_integral_implies_in_filtration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-lemma non_integral_implies_in_filtration
+private lemma non_integral_implies_in_filtration_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -405,7 +476,7 @@ lemma non_integral_implies_in_filtration
   match P with
   | .zero => exact absurd trivial h_not_integral
   | .some x y hxy =>
-    have hval := weierstrass_valuation_bound h_coeff hxy h_not_integral
+    have hval := weierstrass_valuation_bound_path h_coeff hxy h_not_integral
     have h_in_1 : WeierstrassCurve.Affine.Point.some x y hxy ∈ F.group 1 := by
       rw [F.mem_iff]
       show PadicFiltrationMem W p 1 (.some x y hxy)
@@ -427,11 +498,17 @@ $m \cdot P = 0$ for some integer $m$ with $\gcd(m, p) = 1$, then the
 coordinates of $P$ are $p$-adically integral. -/
 end
 
+
+/--
+[non_integral_implies_in_filtration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev non_integral_implies_in_filtration := @_root_.non_integral_implies_in_filtration_path
+
 /--
 [WeierstrassCurve.Affine.Point.toOption_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-private lemma toOption_injective_eq
+private lemma toOption_injective_eq_path
   [CommRing R]
   [Fintype R]
   {W : WeierstrassCurve R} :
@@ -440,11 +517,17 @@ private lemma toOption_injective_eq
 -- proof
   apply WeierstrassCurve.Affine.Point.toOption_injective W
 
+
+/--
+[WeierstrassCurve.Affine.Point.toOption_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev toOption_injective_eq := @_root_.toOption_injective_eq_path
+
 /--
 [PadicFiltrationMem.zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-private lemma zero_eq
+private lemma zero_eq_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -455,11 +538,17 @@ private lemma zero_eq
 -- proof
   apply PadicFiltrationMem.zero W p n
 
+
+/--
+[PadicFiltrationMem.zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev zero_eq := @_root_.zero_eq_path
+
 /--
 [padic_valuation_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-private lemma padic_valuation_neg_eq
+private lemma padic_valuation_neg_eq_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {x : ℚ_[p]}
@@ -470,11 +559,17 @@ private lemma padic_valuation_neg_eq
 -- proof
   apply padic_valuation_neg x hx
 
+
+/--
+[padic_valuation_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev padic_valuation_neg_eq := @_root_.padic_valuation_neg_eq_path
+
 /--
 [PadicFiltrationMem.add_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-private lemma add_mem_eq
+private lemma add_mem_eq_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -492,11 +587,17 @@ private lemma add_mem_eq
 -- proof
   apply PadicFiltrationMem.add_mem ha₁ ha₂ ha₃ hP hQ
 
+
+/--
+[PadicFiltrationMem.add_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
+-/
+public abbrev add_mem_eq := @_root_.add_mem_eq_path
+
 /--
 [PadicFiltrationMem.neg_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Isogenies.lean)
 -/
 @[path]
-private lemma neg_mem_eq
+private lemma neg_mem_eq_path
   {W : WeierstrassCurve ℚ}
   [W.IsElliptic]
   {p : ℕ}
@@ -514,3 +615,4 @@ private lemma neg_mem_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

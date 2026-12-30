@@ -1,44 +1,51 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.BerryEsseen
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.BerryEsseen
 open MeasureTheory ProbabilityTheory Finset Set
 open scoped ProbabilityTheory ENNReal NNReal
 open MathlibExt.Probability.BerryEsseenWanted
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Probability.BerryEsseenWanted
 
 /--
 [stdNormalCDF_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stdNormalCDF_nonneg (w : ℝ) : 0 ≤ stdNormalCDF w :=
+private lemma main (w : ℝ) : 0 ≤ stdNormalCDF w :=
   measureReal_nonneg
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stdNormalCDF_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stdNormalCDF_nonneg := @_root_.main
+
 
 /--
 [stdNormalCDF_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stdNormalCDF_le_one (w : ℝ) : stdNormalCDF w ≤ 1 := by
+private lemma stdNormalCDF_le_one_path (w : ℝ) : stdNormalCDF w ≤ 1 := by
   unfold stdNormalCDF
   have huniv : (gaussianReal 0 (1 : NNReal)).real Set.univ = 1 := by
     rw [Measure.real, measure_univ, ENNReal.toReal_one]
   rw [← huniv]
   exact measureReal_mono (Set.subset_univ _) (measure_ne_top _ _)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stdNormalCDF_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stdNormalCDF_le_one := @_root_.stdNormalCDF_le_one_path
+
 
 /--
 [stdNormalCDF_sub_eq_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stdNormalCDF_sub_eq_integral {a b : ℝ} (h : a ≤ b) :
+private lemma stdNormalCDF_sub_eq_integral_path {a b : ℝ} (h : a ≤ b) :
   stdNormalCDF b - stdNormalCDF a = ∫ x in a..b, gaussianPDFReal 0 1 x := by
   have hdisj : Disjoint (Set.Iic a) (Set.Ioc a b) := by
     rw [Set.disjoint_left]
@@ -61,116 +68,140 @@ private lemma stdNormalCDF_sub_eq_integral {a b : ℝ} (h : a ≤ b) :
   rw [h2, add_sub_cancel_left]
   exact h3.symm ▸ rfl
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stdNormalCDF_sub_eq_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stdNormalCDF_sub_eq_integral := @_root_.stdNormalCDF_sub_eq_integral_path
+
 
 /--
 [continuous_gaussianPDFReal_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma continuous_gaussianPDFReal_std : Continuous (gaussianPDFReal 0 1) := by
+private lemma continuous_gaussianPDFReal_std_path : Continuous (gaussianPDFReal 0 1) := by
   have h := gaussianPDFReal_def (0 : ℝ) (1 : NNReal)
   rw [h]
   exact continuous_const.mul
     (Real.continuous_exp.comp (((continuous_id.sub continuous_const).pow 2).neg.div_const _))
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[continuous_gaussianPDFReal_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.continuous_gaussianPDFReal_std := @_root_.continuous_gaussianPDFReal_std_path
+
 
 /--
 [stdNormalCDF_eq_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stdNormalCDF_eq_add (u : ℝ) :
+private lemma stdNormalCDF_eq_add_path (u : ℝ) :
   stdNormalCDF u = stdNormalCDF 0 + ∫ x in (0 : ℝ)..u, gaussianPDFReal 0 1 x := by
   obtain h | h := le_total 0 u
-  · have hsub := stdNormalCDF_sub_eq_integral h (a := 0) (b := u)
+  · have hsub := stdNormalCDF_sub_eq_integral_path h (a := 0) (b := u)
     linarith
-  · have hsub := stdNormalCDF_sub_eq_integral h (a := u) (b := 0)
+  · have hsub := stdNormalCDF_sub_eq_integral_path h (a := u) (b := 0)
     rw [intervalIntegral.integral_symm] at hsub
     linarith
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stdNormalCDF_eq_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stdNormalCDF_eq_add := @_root_.stdNormalCDF_eq_add_path
+
 
 /--
 [hasDerivAt_stdNormalCDF](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma hasDerivAt_stdNormalCDF (w : ℝ) :
+private lemma hasDerivAt_stdNormalCDF_path (w : ℝ) :
   HasDerivAt stdNormalCDF (gaussianPDFReal 0 1 w) w := by
   have heq : stdNormalCDF
     = fun u => (∫ x in (0 : ℝ)..u, gaussianPDFReal 0 1 x) + stdNormalCDF 0 := by
     funext u
-    rw [stdNormalCDF_eq_add u, add_comm]
+    rw [stdNormalCDF_eq_add_path u, add_comm]
   rw [heq]
   exact (intervalIntegral.integral_hasDerivAt_right
     (continuous_gaussianPDFReal_std.intervalIntegrable 0 w)
     (continuous_gaussianPDFReal_std.stronglyMeasurable.stronglyMeasurableAtFilter)
     (continuous_gaussianPDFReal_std.continuousAt)).add_const _
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[hasDerivAt_stdNormalCDF](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.hasDerivAt_stdNormalCDF := @_root_.hasDerivAt_stdNormalCDF_path
+
 
 /--
 [continuous_stdNormalCDF](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma continuous_stdNormalCDF : Continuous stdNormalCDF :=
-  continuous_iff_continuousAt.mpr fun w => (hasDerivAt_stdNormalCDF w).continuousAt
+private lemma continuous_stdNormalCDF_path : Continuous stdNormalCDF :=
+  continuous_iff_continuousAt.mpr fun w => (hasDerivAt_stdNormalCDF_path w).continuousAt
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[continuous_stdNormalCDF](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.continuous_stdNormalCDF := @_root_.continuous_stdNormalCDF_path
+
 
 /--
 [stdNormalCDF_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stdNormalCDF_mono : Monotone stdNormalCDF := by
+private lemma stdNormalCDF_mono_path : Monotone stdNormalCDF := by
   intro a b h
   unfold stdNormalCDF
   exact measureReal_mono (Set.Iic_subset_Iic.mpr h) (measure_ne_top _ _)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stdNormalCDF_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stdNormalCDF_mono := @_root_.stdNormalCDF_mono_path
+
 
 /--
 [map_neg_gaussianReal_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma map_neg_gaussianReal_std :
+private lemma map_neg_gaussianReal_std_path :
   Measure.map (fun x : ℝ => -x) (gaussianReal 0 (1 : NNReal)) = gaussianReal 0 1 := by
   rw [gaussianReal_map_neg]
   simp
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[map_neg_gaussianReal_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.map_neg_gaussianReal_std := @_root_.map_neg_gaussianReal_std_path
+
 
 /--
 [neg_preimage_Iic_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma neg_preimage_Iic_neg (w : ℝ) :
+private lemma neg_preimage_Iic_neg_path (w : ℝ) :
   (fun x : ℝ => -x) ⁻¹' (Set.Iic (-w)) = Set.Ici w := by
   ext x
   simp only [Set.mem_preimage, Set.mem_Iic, Set.mem_Ici, neg_le_neg_iff]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[neg_preimage_Iic_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.neg_preimage_Iic_neg := @_root_.neg_preimage_Iic_neg_path
+
 
 /--
 [gaussianReal_Iio_eq_Iic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma gaussianReal_Iio_eq_Iic (w : ℝ) :
+private lemma gaussianReal_Iio_eq_Iic_path (w : ℝ) :
   (gaussianReal 0 (1 : NNReal)).real (Set.Iio w)
     = (gaussianReal 0 1).real (Set.Iic w) := by
   have h1 : Set.Iic w = Set.Iio w ∪ {w} := by
@@ -198,35 +229,41 @@ private lemma gaussianReal_Iio_eq_Iic (w : ℝ) :
   rw [← h1] at h2
   exact h2.symm
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[gaussianReal_Iio_eq_Iic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.gaussianReal_Iio_eq_Iic := @_root_.gaussianReal_Iio_eq_Iic_path
+
 
 /--
 [stdNormalCDF_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stdNormalCDF_neg (w : ℝ) : stdNormalCDF (-w) = 1 - stdNormalCDF w := by
+private lemma stdNormalCDF_neg_path (w : ℝ) : stdNormalCDF (-w) = 1 - stdNormalCDF w := by
   unfold stdNormalCDF
   have h1 : (gaussianReal 0 (1 : NNReal)).real (Set.Iic (-w))
     = (gaussianReal 0 1).real (Set.Ici w) := by
-    conv_lhs => rw [← map_neg_gaussianReal_std]
-    rw [map_measureReal_apply measurable_neg measurableSet_Iic, neg_preimage_Iic_neg]
+    conv_lhs => rw [← map_neg_gaussianReal_std_path]
+    rw [map_measureReal_apply measurable_neg measurableSet_Iic, neg_preimage_Iic_neg_path]
   have h2 : (gaussianReal 0 (1 : NNReal)).real (Set.Ici w)
     = 1 - (gaussianReal 0 1).real (Set.Iio w) := by
     rw [← Set.compl_Iio]
     exact probReal_compl_eq_one_sub measurableSet_Iio
-  rw [h1, h2, gaussianReal_Iio_eq_Iic]
+  rw [h1, h2, gaussianReal_Iio_eq_Iic_path]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stdNormalCDF_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stdNormalCDF_neg := @_root_.stdNormalCDF_neg_path
+
 
 /--
 [one_sub_stdNormalCDF_eq_integral_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma one_sub_stdNormalCDF_eq_integral_Ioi (w : ℝ) :
+private lemma one_sub_stdNormalCDF_eq_integral_Ioi_path (w : ℝ) :
   1 - stdNormalCDF w = ∫ t in Set.Ioi w, gaussianPDFReal 0 1 t := by
   unfold stdNormalCDF
   have h1 : (gaussianReal 0 (1 : NNReal)).real (Set.Ioi w)
@@ -238,15 +275,18 @@ private lemma one_sub_stdNormalCDF_eq_integral_Ioi (w : ℝ) :
   exact setIntegral_nonneg measurableSet_Ioi
     (fun x _ => le_of_lt (gaussianPDFReal_pos 0 1 x one_ne_zero))
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[one_sub_stdNormalCDF_eq_integral_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.one_sub_stdNormalCDF_eq_integral_Ioi := @_root_.one_sub_stdNormalCDF_eq_integral_Ioi_path
+
 
 /--
 [hasDerivAt_exponent_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma hasDerivAt_exponent_std (t : ℝ) :
+private lemma hasDerivAt_exponent_std_path (t : ℝ) :
   HasDerivAt (fun u : ℝ => -(u - 0) ^ 2 / (2 * ((1 : NNReal) : ℝ)))
     (-(t - 0) / ((1 : NNReal) : ℝ)) t := by
   have h1 : HasDerivAt (fun u : ℝ => u - 0) 1 t := (hasDerivAt_id t).sub_const 0
@@ -256,21 +296,24 @@ private lemma hasDerivAt_exponent_std (t : ℝ) :
   simp only [NNReal.coe_one, mul_one]
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[hasDerivAt_exponent_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.hasDerivAt_exponent_std := @_root_.hasDerivAt_exponent_std_path
+
 
 /--
 [hasDerivAt_neg_gaussianPDFReal_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma hasDerivAt_neg_gaussianPDFReal_std (t : ℝ) :
+private lemma hasDerivAt_neg_gaussianPDFReal_std_path (t : ℝ) :
   HasDerivAt (fun u => -(gaussianPDFReal 0 1 u)) (t * gaussianPDFReal 0 1 t) t := by
   have hdef := gaussianPDFReal_def (0 : ℝ) (1 : NNReal)
   have hexp : HasDerivAt (fun u : ℝ => Real.exp (-(u - 0) ^ 2 / (2 * ((1 : NNReal) : ℝ))))
     (Real.exp (-(t - 0) ^ 2 / (2 * ((1 : NNReal) : ℝ)))
       * (-(t - 0) / ((1 : NNReal) : ℝ))) t :=
-    (hasDerivAt_exponent_std t).exp
+    (hasDerivAt_exponent_std_path t).exp
   have hC := (hexp.const_mul ((√(2 * Real.pi * ((1 : NNReal) : ℝ)))⁻¹)).neg
   have hval : -((√(2 * Real.pi * ((1 : NNReal) : ℝ)))⁻¹
     * (Real.exp (-(t - 0) ^ 2 / (2 * ((1 : NNReal) : ℝ)))
@@ -288,15 +331,18 @@ private lemma hasDerivAt_neg_gaussianPDFReal_std (t : ℝ) :
   rw [hfun] at hC
   exact hC.congr_deriv hval
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[hasDerivAt_neg_gaussianPDFReal_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.hasDerivAt_neg_gaussianPDFReal_std := @_root_.hasDerivAt_neg_gaussianPDFReal_std_path
+
 
 /--
 [tendsto_neg_gaussianPDFReal_std_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma tendsto_neg_gaussianPDFReal_std_atTop :
+private lemma tendsto_neg_gaussianPDFReal_std_atTop_path :
   Filter.Tendsto (fun u => -(gaussianPDFReal 0 1 u)) Filter.atTop (nhds 0) := by
   have hdef := gaussianPDFReal_def (0 : ℝ) (1 : NNReal)
   have htop : Filter.Tendsto (fun u : ℝ => -(u - 0) ^ 2 / (2 * ((1 : NNReal) : ℝ)))
@@ -323,15 +369,18 @@ private lemma tendsto_neg_gaussianPDFReal_std_atTop :
   have hneg := hphi0.neg
   simpa using hneg
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[tendsto_neg_gaussianPDFReal_std_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.tendsto_neg_gaussianPDFReal_std_atTop := @_root_.tendsto_neg_gaussianPDFReal_std_atTop_path
+
 
 /--
 [integrable_mul_gaussianPDFReal_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integrable_mul_gaussianPDFReal_std :
+private lemma integrable_mul_gaussianPDFReal_std_path :
   Integrable (fun t => t * gaussianPDFReal 0 1 t) volume := by
   have hdef := gaussianPDFReal_def (0 : ℝ) (1 : NNReal)
   have hbase := integrable_mul_exp_neg_mul_sq (show (0 : ℝ) < 1 / 2 by norm_num)
@@ -348,26 +397,29 @@ private lemma integrable_mul_gaussianPDFReal_std :
   rw [heq]
   exact hbase.const_mul _
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integrable_mul_gaussianPDFReal_std](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integrable_mul_gaussianPDFReal_std := @_root_.integrable_mul_gaussianPDFReal_std_path
+
 
 /--
 [mul_one_sub_stdNormalCDF_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma mul_one_sub_stdNormalCDF_le {w : ℝ} (hw : 0 < w) :
+private lemma mul_one_sub_stdNormalCDF_le_path {w : ℝ} (hw : 0 < w) :
   w * (1 - stdNormalCDF w) ≤ gaussianPDFReal 0 1 w := by
   have hanti : ∫ t in Set.Ioi w, t * gaussianPDFReal 0 1 t
     = gaussianPDFReal 0 1 w := by
     have hderiv : ∀ t ∈ Set.Ioi w, HasDerivAt (fun u => -(gaussianPDFReal 0 1 u))
       (t * gaussianPDFReal 0 1 t) t :=
-      fun t _ => hasDerivAt_neg_gaussianPDFReal_std t
+      fun t _ => hasDerivAt_neg_gaussianPDFReal_std_path t
     have hcont : ContinuousWithinAt (fun u => -(gaussianPDFReal 0 1 u)) (Set.Ici w) w :=
       (continuous_gaussianPDFReal_std.neg).continuousWithinAt
     have hint : IntegrableOn (fun t => t * gaussianPDFReal 0 1 t) (Set.Ioi w) volume :=
       integrable_mul_gaussianPDFReal_std.integrableOn
-    have hlim := tendsto_neg_gaussianPDFReal_std_atTop
+    have hlim := tendsto_neg_gaussianPDFReal_std_atTop_path
     have h := integral_Ioi_of_hasDerivAt_of_tendsto hcont hderiv hint hlim
     simpa using h
   have hglob_phi : IntegrableOn (gaussianPDFReal 0 1) (Set.Ioi w) volume :=
@@ -400,7 +452,7 @@ private lemma mul_one_sub_stdNormalCDF_le {w : ℝ} (hw : 0 < w) :
       ring
     rw [heq, integral_const_mul, hanti]
     ring
-  rw [one_sub_stdNormalCDF_eq_integral_Ioi]
+  rw [one_sub_stdNormalCDF_eq_integral_Ioi_path]
   have hw0 : w ≠ 0 := ne_of_gt hw
   have hfin : w * (∫ t in Set.Ioi w, gaussianPDFReal 0 1 t)
     ≤ w * (gaussianPDFReal 0 1 w / w) :=
@@ -412,15 +464,18 @@ private lemma mul_one_sub_stdNormalCDF_le {w : ℝ} (hw : 0 < w) :
     rw [hring, div_self hw0, one_mul]
   rwa [hcancel] at hfin
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[mul_one_sub_stdNormalCDF_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.mul_one_sub_stdNormalCDF_le := @_root_.mul_one_sub_stdNormalCDF_le_path
+
 
 /--
 [continuous_steinEg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma continuous_steinEg : Continuous steinEg := by
+private lemma continuous_steinEg_path : Continuous steinEg := by
   have h2 : Continuous (fun x : ℝ => x ^ 2 / 2) :=
     (continuous_id.pow 2).div_const 2
   have hexp : Continuous (fun x : ℝ => Real.exp (x ^ 2 / 2)) :=
@@ -431,28 +486,34 @@ private lemma continuous_steinEg : Continuous steinEg := by
   unfold steinEg
   exact hmul
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[continuous_steinEg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.continuous_steinEg := @_root_.continuous_steinEg_path
+
 
 /--
 [continuous_steinSolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma continuous_steinSolution (z : ℝ) : Continuous (steinSolution z) := by
+private lemma continuous_steinSolution_path (z : ℝ) : Continuous (steinSolution z) := by
   unfold steinSolution
   exact (((continuous_stdNormalCDF.comp (continuous_id.min continuous_const)).sub
-    (continuous_stdNormalCDF.mul continuous_const)).mul continuous_steinEg)
+    (continuous_stdNormalCDF.mul continuous_const)).mul continuous_steinEg_path)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[continuous_steinSolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.continuous_steinSolution := @_root_.continuous_steinSolution_path
+
 
 /--
 [hasDerivAt_steinEg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma hasDerivAt_steinEg (w : ℝ) : HasDerivAt steinEg (w * steinEg w) w := by
+private lemma hasDerivAt_steinEg_path (w : ℝ) : HasDerivAt steinEg (w * steinEg w) w := by
   have h1 : HasDerivAt (fun u : ℝ => u ^ 2 / 2) w w := by
     have h := (hasDerivAt_pow 2 w).div_const (2 : ℝ)
     refine h.congr_deriv ?_
@@ -467,15 +528,18 @@ private lemma hasDerivAt_steinEg (w : ℝ) : HasDerivAt steinEg (w * steinEg w) 
   unfold steinEg
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[hasDerivAt_steinEg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.hasDerivAt_steinEg := @_root_.hasDerivAt_steinEg_path
+
 
 /--
 [gaussianPDFReal_mul_steinEg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma gaussianPDFReal_mul_steinEg (w : ℝ) : gaussianPDFReal 0 1 w * steinEg w = 1 := by
+private lemma gaussianPDFReal_mul_steinEg_path (w : ℝ) : gaussianPDFReal 0 1 w * steinEg w = 1 := by
   have hdef := gaussianPDFReal_def (0 : ℝ) (1 : NNReal)
   have hsqrt : (√(2 * Real.pi * ((1 : NNReal) : ℝ)))⁻¹ = (Real.sqrt (2 * Real.pi))⁻¹ := by
     congr 1
@@ -499,15 +563,18 @@ private lemma gaussianPDFReal_mul_steinEg (w : ℝ) : gaussianPDFReal 0 1 w * st
   · ring
   · exact Real.sqrt_ne_zero'.mpr (by positivity)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[gaussianPDFReal_mul_steinEg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.gaussianPDFReal_mul_steinEg := @_root_.gaussianPDFReal_mul_steinEg_path
+
 
 /--
 [steinSolution_eventuallyEq_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_eventuallyEq_left {z w : ℝ} (h : w < z) :
+private lemma steinSolution_eventuallyEq_left_path {z w : ℝ} (h : w < z) :
   (steinSolution z) =ᶠ[nhds w]
     fun u => (stdNormalCDF u * (1 - stdNormalCDF z)) * steinEg u := by
   have hmem : Set.Iio z ∈ nhds w := Iio_mem_nhds h
@@ -517,23 +584,26 @@ private lemma steinSolution_eventuallyEq_left {z w : ℝ} (h : w < z) :
   rw [min_eq_left (le_of_lt hu)]
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_eventuallyEq_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_eventuallyEq_left := @_root_.steinSolution_eventuallyEq_left_path
+
 
 /--
 [hasDerivAt_steinSolution_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma hasDerivAt_steinSolution_of_lt {z w : ℝ} (h : w < z) :
+private lemma hasDerivAt_steinSolution_of_lt_path {z w : ℝ} (h : w < z) :
   HasDerivAt (steinSolution z) (steinSolutionDeriv z w) w := by
   have hE1 : HasDerivAt (fun u => stdNormalCDF u * (1 - stdNormalCDF z))
     (gaussianPDFReal 0 1 w * (1 - stdNormalCDF z)) w :=
-    (hasDerivAt_stdNormalCDF w).mul_const _
+    (hasDerivAt_stdNormalCDF_path w).mul_const _
   have hF : HasDerivAt (fun u => (stdNormalCDF u * (1 - stdNormalCDF z)) * steinEg u)
     ((gaussianPDFReal 0 1 w * (1 - stdNormalCDF z)) * steinEg w
       + (stdNormalCDF w * (1 - stdNormalCDF z)) * (w * steinEg w)) w :=
-    hE1.mul (hasDerivAt_steinEg w)
+    hE1.mul (hasDerivAt_steinEg_path w)
   have hval : (gaussianPDFReal 0 1 w * (1 - stdNormalCDF z)) * steinEg w
     + (stdNormalCDF w * (1 - stdNormalCDF z)) * (w * steinEg w)
     = steinSolutionDeriv z w := by
@@ -544,20 +614,23 @@ private lemma hasDerivAt_steinSolution_of_lt {z w : ℝ} (h : w < z) :
     have hif : (if w ≤ z then (1 : ℝ) else 0) = 1 := by
       simp [le_of_lt h]
     unfold steinSolutionDeriv steinSolution
-    rw [hmin, hif, e1, gaussianPDFReal_mul_steinEg]
+    rw [hmin, hif, e1, gaussianPDFReal_mul_steinEg_path]
     ring
   rw [hval] at hF
-  exact hF.congr_of_eventuallyEq (steinSolution_eventuallyEq_left h)
+  exact hF.congr_of_eventuallyEq (steinSolution_eventuallyEq_left_path h)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[hasDerivAt_steinSolution_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.hasDerivAt_steinSolution_of_lt := @_root_.hasDerivAt_steinSolution_of_lt_path
+
 
 /--
 [steinSolution_eventuallyEq_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_eventuallyEq_right {z w : ℝ} (h : z < w) :
+private lemma steinSolution_eventuallyEq_right_path {z w : ℝ} (h : z < w) :
   (steinSolution z) =ᶠ[nhds w]
     fun u => (stdNormalCDF z * (1 - stdNormalCDF u)) * steinEg u := by
   have hmem : Set.Ioi z ∈ nhds w := Ioi_mem_nhds h
@@ -567,26 +640,29 @@ private lemma steinSolution_eventuallyEq_right {z w : ℝ} (h : z < w) :
   rw [min_eq_right (le_of_lt hu)]
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_eventuallyEq_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_eventuallyEq_right := @_root_.steinSolution_eventuallyEq_right_path
+
 
 /--
 [hasDerivAt_steinSolution_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma hasDerivAt_steinSolution_of_gt {z w : ℝ} (h : z < w) :
+private lemma hasDerivAt_steinSolution_of_gt_path {z w : ℝ} (h : z < w) :
   HasDerivAt (steinSolution z) (steinSolutionDeriv z w) w := by
   have hsub : HasDerivAt (fun u : ℝ => (1 : ℝ) - stdNormalCDF u)
     (-(gaussianPDFReal 0 1 w)) w :=
-    (hasDerivAt_stdNormalCDF w).const_sub 1
+    (hasDerivAt_stdNormalCDF_path w).const_sub 1
   have hE1 : HasDerivAt (fun u => stdNormalCDF z * (1 - stdNormalCDF u))
     (stdNormalCDF z * (-(gaussianPDFReal 0 1 w))) w :=
     hsub.const_mul _
   have hF : HasDerivAt (fun u => (stdNormalCDF z * (1 - stdNormalCDF u)) * steinEg u)
     ((stdNormalCDF z * (-(gaussianPDFReal 0 1 w))) * steinEg w
       + (stdNormalCDF z * (1 - stdNormalCDF w)) * (w * steinEg w)) w :=
-    hE1.mul (hasDerivAt_steinEg w)
+    hE1.mul (hasDerivAt_steinEg_path w)
   have hval : (stdNormalCDF z * (-(gaussianPDFReal 0 1 w))) * steinEg w
     + (stdNormalCDF z * (1 - stdNormalCDF w)) * (w * steinEg w)
     = steinSolutionDeriv z w := by
@@ -597,48 +673,57 @@ private lemma hasDerivAt_steinSolution_of_gt {z w : ℝ} (h : z < w) :
     have hif : (if w ≤ z then (1 : ℝ) else 0) = 0 := by
       simp [not_le_of_gt h]
     unfold steinSolutionDeriv steinSolution
-    rw [hmin, hif, e1, gaussianPDFReal_mul_steinEg]
+    rw [hmin, hif, e1, gaussianPDFReal_mul_steinEg_path]
     ring
   rw [hval] at hF
-  exact hF.congr_of_eventuallyEq (steinSolution_eventuallyEq_right h)
+  exact hF.congr_of_eventuallyEq (steinSolution_eventuallyEq_right_path h)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[hasDerivAt_steinSolution_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.hasDerivAt_steinSolution_of_gt := @_root_.hasDerivAt_steinSolution_of_gt_path
+
 
 /--
 [hasDerivAt_steinSolution_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma hasDerivAt_steinSolution_of_ne {z w : ℝ} (h : w ≠ z) :
+private lemma hasDerivAt_steinSolution_of_ne_path {z w : ℝ} (h : w ≠ z) :
   HasDerivAt (steinSolution z) (steinSolutionDeriv z w) w := by
   obtain hlt | hgt := lt_or_gt_of_ne h
-  · exact hasDerivAt_steinSolution_of_lt hlt
-  · exact hasDerivAt_steinSolution_of_gt hgt
+  · exact hasDerivAt_steinSolution_of_lt_path hlt
+  · exact hasDerivAt_steinSolution_of_gt_path hgt
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[hasDerivAt_steinSolution_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.hasDerivAt_steinSolution_of_ne := @_root_.hasDerivAt_steinSolution_of_ne_path
+
 
 /--
 [steinSolutionDeriv_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolutionDeriv_sub (z w : ℝ) :
+private lemma steinSolutionDeriv_sub_path (z w : ℝ) :
   steinSolutionDeriv z w - w * steinSolution z w
     = (if w ≤ z then (1 : ℝ) else 0) - stdNormalCDF z := by
   unfold steinSolutionDeriv
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolutionDeriv_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolutionDeriv_sub := @_root_.steinSolutionDeriv_sub_path
+
 
 /--
 [gaussianPDFReal_std_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma gaussianPDFReal_std_neg (w : ℝ) :
+private lemma gaussianPDFReal_std_neg_path (w : ℝ) :
   gaussianPDFReal 0 1 (-w) = gaussianPDFReal 0 1 w := by
   have hdef := gaussianPDFReal_def (0 : ℝ) (1 : NNReal)
   have e : -(-w - 0) ^ 2 / (2 * ((1 : NNReal) : ℝ))
@@ -646,116 +731,137 @@ private lemma gaussianPDFReal_std_neg (w : ℝ) :
     simp only [NNReal.coe_one, mul_one, sub_zero, neg_sq]
   simp only [hdef, e]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[gaussianPDFReal_std_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.gaussianPDFReal_std_neg := @_root_.gaussianPDFReal_std_neg_path
+
 
 /--
 [neg_mul_stdNormalCDF_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma neg_mul_stdNormalCDF_le {w : ℝ} (hw : w < 0) :
+private lemma neg_mul_stdNormalCDF_le_path {w : ℝ} (hw : w < 0) :
   (-w) * stdNormalCDF w ≤ gaussianPDFReal 0 1 w := by
-  have h := mul_one_sub_stdNormalCDF_le (show (0 : ℝ) < -w by linarith)
-  rw [stdNormalCDF_neg, gaussianPDFReal_std_neg] at h
+  have h := mul_one_sub_stdNormalCDF_le_path (show (0 : ℝ) < -w by linarith)
+  rw [stdNormalCDF_neg_path, gaussianPDFReal_std_neg_path] at h
   simpa using h
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[neg_mul_stdNormalCDF_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.neg_mul_stdNormalCDF_le := @_root_.neg_mul_stdNormalCDF_le_path
+
 
 /--
 [steinEg_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinEg_nonneg (w : ℝ) : 0 ≤ steinEg w := by
+private lemma steinEg_nonneg_path (w : ℝ) : 0 ≤ steinEg w := by
   unfold steinEg
   exact mul_nonneg (Real.sqrt_nonneg _) (le_of_lt (Real.exp_pos _))
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinEg_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinEg_nonneg := @_root_.steinEg_nonneg_path
+
 
 /--
 [steinEg_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinEg_pos (w : ℝ) : 0 < steinEg w := by
+private lemma steinEg_pos_path (w : ℝ) : 0 < steinEg w := by
   unfold steinEg
   exact mul_pos (Real.sqrt_pos.mpr (by positivity)) (Real.exp_pos _)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinEg_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinEg_pos := @_root_.steinEg_pos_path
+
 
 /--
 [steinSolution_eq_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_eq_left {z w : ℝ} (h : w ≤ z) :
+private lemma steinSolution_eq_left_path {z w : ℝ} (h : w ≤ z) :
   steinSolution z w = stdNormalCDF w * (1 - stdNormalCDF z) * steinEg w := by
   unfold steinSolution
   rw [min_eq_left h]
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_eq_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_eq_left := @_root_.steinSolution_eq_left_path
+
 
 /--
 [steinSolution_eq_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_eq_right {z w : ℝ} (h : z ≤ w) :
+private lemma steinSolution_eq_right_path {z w : ℝ} (h : z ≤ w) :
   steinSolution z w = stdNormalCDF z * (1 - stdNormalCDF w) * steinEg w := by
   unfold steinSolution
   rw [min_eq_right h]
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_eq_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_eq_right := @_root_.steinSolution_eq_right_path
+
 
 /--
 [steinSolution_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_nonneg (z w : ℝ) : 0 ≤ steinSolution z w := by
+private lemma steinSolution_nonneg_path (z w : ℝ) : 0 ≤ steinSolution z w := by
   obtain h | h := le_total w z
-  · rw [steinSolution_eq_left h]
+  · rw [steinSolution_eq_left_path h]
     exact mul_nonneg
-      (mul_nonneg (stdNormalCDF_nonneg w) (by linarith [stdNormalCDF_le_one z]))
-      (steinEg_nonneg w)
-  · rw [steinSolution_eq_right h]
+      (mul_nonneg (main w) (by linarith [stdNormalCDF_le_one_path z]))
+      (steinEg_nonneg_path w)
+  · rw [steinSolution_eq_right_path h]
     exact mul_nonneg
-      (mul_nonneg (stdNormalCDF_nonneg z) (by linarith [stdNormalCDF_le_one w]))
-      (steinEg_nonneg w)
+      (mul_nonneg (main z) (by linarith [stdNormalCDF_le_one_path w]))
+      (steinEg_nonneg_path w)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_nonneg := @_root_.steinSolution_nonneg_path
+
 
 /--
 [steinSolution_le_mid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_le_mid (z w : ℝ) :
+private lemma steinSolution_le_mid_path (z w : ℝ) :
   steinSolution z w
     ≤ stdNormalCDF w * (1 - stdNormalCDF w) * steinEg w := by
-  have hEg := steinEg_nonneg w
+  have hEg := steinEg_nonneg_path w
   obtain h | h := le_total w z
-  · rw [steinSolution_eq_left h]
-    have hmono : stdNormalCDF w ≤ stdNormalCDF z := stdNormalCDF_mono h
+  · rw [steinSolution_eq_left_path h]
+    have hmono : stdNormalCDF w ≤ stdNormalCDF z := stdNormalCDF_mono_path h
     calc stdNormalCDF w * (1 - stdNormalCDF z) * steinEg w
       = stdNormalCDF w * ((1 - stdNormalCDF z) * steinEg w) := by ring
       _ ≤ stdNormalCDF w * ((1 - stdNormalCDF w) * steinEg w) := by
-        apply mul_le_mul_of_nonneg_left _ (stdNormalCDF_nonneg w)
+        apply mul_le_mul_of_nonneg_left _ (main w)
         apply mul_le_mul_of_nonneg_right _ hEg
         linarith
       _ = stdNormalCDF w * (1 - stdNormalCDF w) * steinEg w := by ring
-  · rw [steinSolution_eq_right h]
-    have hmono : stdNormalCDF z ≤ stdNormalCDF w := stdNormalCDF_mono h
-    have h2 : 0 ≤ 1 - stdNormalCDF w := by linarith [stdNormalCDF_le_one w]
+  · rw [steinSolution_eq_right_path h]
+    have hmono : stdNormalCDF z ≤ stdNormalCDF w := stdNormalCDF_mono_path h
+    have h2 : 0 ≤ 1 - stdNormalCDF w := by linarith [stdNormalCDF_le_one_path w]
     calc stdNormalCDF z * (1 - stdNormalCDF w) * steinEg w
       = (1 - stdNormalCDF w) * (stdNormalCDF z * steinEg w) := by ring
       _ ≤ (1 - stdNormalCDF w) * (stdNormalCDF w * steinEg w) := by
@@ -763,20 +869,23 @@ private lemma steinSolution_le_mid (z w : ℝ) :
         apply mul_le_mul_of_nonneg_right hmono hEg
       _ = stdNormalCDF w * (1 - stdNormalCDF w) * steinEg w := by ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_le_mid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_le_mid := @_root_.steinSolution_le_mid_path
+
 
 /--
 [wRminus_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma wRminus_ge {w : ℝ} (hw : w ≤ 0) :
+private lemma wRminus_ge_path {w : ℝ} (hw : w ≤ 0) :
   -1 ≤ w * (stdNormalCDF w * steinEg w) := by
   obtain rfl | hlt := eq_or_lt_of_le hw
   · rw [zero_mul]
     norm_num
-  · have h := neg_mul_stdNormalCDF_le hlt
+  · have h := neg_mul_stdNormalCDF_le_path hlt
     have e : (-w) * stdNormalCDF w * steinEg w
       = -(w * (stdNormalCDF w * steinEg w)) := by
       ring
@@ -787,60 +896,66 @@ private lemma wRminus_ge {w : ℝ} (hw : w ≤ 0) :
       rw [e2]
       calc ((-w) * stdNormalCDF w) * steinEg w
         ≤ gaussianPDFReal 0 1 w * steinEg w :=
-          mul_le_mul_of_nonneg_right h (le_of_lt (steinEg_pos w))
-        _ = 1 := gaussianPDFReal_mul_steinEg w
+          mul_le_mul_of_nonneg_right h (le_of_lt (steinEg_pos_path w))
+        _ = 1 := gaussianPDFReal_mul_steinEg_path w
     linarith [h2, e]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[wRminus_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.wRminus_ge := @_root_.wRminus_ge_path
+
 
 /--
 [wRplus_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma wRplus_le {w : ℝ} (hw : 0 ≤ w) :
+private lemma wRplus_le_path {w : ℝ} (hw : 0 ≤ w) :
   w * ((1 - stdNormalCDF w) * steinEg w) ≤ 1 := by
   obtain rfl | hgt := eq_or_lt_of_le hw
   · rw [zero_mul]
     norm_num
-  · have h := mul_one_sub_stdNormalCDF_le hgt
+  · have h := mul_one_sub_stdNormalCDF_le_path hgt
     have e : w * ((1 - stdNormalCDF w) * steinEg w)
       = (w * (1 - stdNormalCDF w)) * steinEg w := by
       ring
     rw [e]
     calc (w * (1 - stdNormalCDF w)) * steinEg w
       ≤ gaussianPDFReal 0 1 w * steinEg w :=
-        mul_le_mul_of_nonneg_right h (le_of_lt (steinEg_pos w))
-      _ = 1 := gaussianPDFReal_mul_steinEg w
+        mul_le_mul_of_nonneg_right h (le_of_lt (steinEg_pos_path w))
+      _ = 1 := gaussianPDFReal_mul_steinEg_path w
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[wRplus_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.wRplus_le := @_root_.wRplus_le_path
+
 
 /--
 [mid_mul_steinEg_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma mid_mul_steinEg_le_two (w : ℝ) :
+private lemma mid_mul_steinEg_le_two_path (w : ℝ) :
   stdNormalCDF w * (1 - stdNormalCDF w) * steinEg w ≤ 2 := by
   obtain hw | hw := le_total 1 w
   · have hpos : (0 : ℝ) < w := by linarith
     have h1 : 1 - stdNormalCDF w ≤ gaussianPDFReal 0 1 w / w := by
       rw [le_div_iff₀ hpos]
-      have h := mul_one_sub_stdNormalCDF_le hpos
+      have h := mul_one_sub_stdNormalCDF_le_path hpos
       linarith [h]
     calc stdNormalCDF w * (1 - stdNormalCDF w) * steinEg w
       = stdNormalCDF w * ((1 - stdNormalCDF w) * steinEg w) := by ring
       _ ≤ 1 * ((gaussianPDFReal 0 1 w / w) * steinEg w) := by
-        exact mul_le_mul (stdNormalCDF_le_one w)
-          (mul_le_mul_of_nonneg_right h1 (steinEg_nonneg w))
-          (mul_nonneg (by linarith [stdNormalCDF_le_one w]) (steinEg_nonneg w))
+        exact mul_le_mul (stdNormalCDF_le_one_path w)
+          (mul_le_mul_of_nonneg_right h1 (steinEg_nonneg_path w))
+          (mul_nonneg (by linarith [stdNormalCDF_le_one_path w]) (steinEg_nonneg_path w))
           (by norm_num)
       _ = 1 * (gaussianPDFReal 0 1 w * steinEg w / w) := by
         rw [div_mul_eq_mul_div]
       _ = 1 * (1 / w) := by
-        rw [gaussianPDFReal_mul_steinEg]
+        rw [gaussianPDFReal_mul_steinEg_path]
       _ ≤ 1 := by
         rwa [one_mul, div_le_one hpos]
       _ ≤ 2 := by norm_num
@@ -848,19 +963,19 @@ private lemma mid_mul_steinEg_le_two (w : ℝ) :
     · have hneg : w < 0 := by linarith
       have h1 : stdNormalCDF w ≤ gaussianPDFReal 0 1 w / (-w) := by
         rw [le_div_iff₀ (show (0 : ℝ) < -w by linarith)]
-        have h := neg_mul_stdNormalCDF_le hneg
+        have h := neg_mul_stdNormalCDF_le_path hneg
         linarith [h]
       calc stdNormalCDF w * (1 - stdNormalCDF w) * steinEg w
         = (1 - stdNormalCDF w) * (stdNormalCDF w * steinEg w) := by ring
         _ ≤ 1 * ((gaussianPDFReal 0 1 w / (-w)) * steinEg w) := by
-          exact mul_le_mul (by linarith [stdNormalCDF_nonneg w])
-            (mul_le_mul_of_nonneg_right h1 (steinEg_nonneg w))
-            (mul_nonneg (stdNormalCDF_nonneg w) (steinEg_nonneg w))
+          exact mul_le_mul (by linarith [main w])
+            (mul_le_mul_of_nonneg_right h1 (steinEg_nonneg_path w))
+            (mul_nonneg (main w) (steinEg_nonneg_path w))
             (by norm_num)
         _ = 1 * (gaussianPDFReal 0 1 w * steinEg w / (-w)) := by
           rw [div_mul_eq_mul_div]
         _ = 1 * (1 / (-w)) := by
-          rw [gaussianPDFReal_mul_steinEg]
+          rw [gaussianPDFReal_mul_steinEg_path]
         _ ≤ 1 := by
           rw [one_mul, div_le_one (show (0 : ℝ) < -w by linarith)]
           linarith [hw2]
@@ -897,105 +1012,123 @@ private lemma mid_mul_steinEg_le_two (w : ℝ) :
         have hmul := mul_le_mul hsqrt8 hexp2 (le_of_lt (Real.exp_pos _)) (by norm_num)
         linarith [hEg, hmul]
       calc stdNormalCDF w * (1 - stdNormalCDF w) * steinEg w
-        ≤ (1 / 4) * 6 := mul_le_mul hPhi hEg6 (steinEg_nonneg w) (by norm_num)
+        ≤ (1 / 4) * 6 := mul_le_mul hPhi hEg6 (steinEg_nonneg_path w) (by norm_num)
         _ ≤ 2 := by norm_num
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[mid_mul_steinEg_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.mid_mul_steinEg_le_two := @_root_.mid_mul_steinEg_le_two_path
+
 
 /--
 [steinSolution_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_le_two (z w : ℝ) : steinSolution z w ≤ 2 :=
-  le_trans (steinSolution_le_mid z w) (mid_mul_steinEg_le_two w)
+private lemma steinSolution_le_two_path (z w : ℝ) : steinSolution z w ≤ 2 :=
+  le_trans (steinSolution_le_mid_path z w) (mid_mul_steinEg_le_two_path w)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_le_two := @_root_.steinSolution_le_two_path
+
 
 /--
 [abs_stdNormalCDF_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_stdNormalCDF_le_one (z : ℝ) : |stdNormalCDF z| ≤ 1 := by
-  rw [abs_of_nonneg (stdNormalCDF_nonneg z)]
-  exact stdNormalCDF_le_one z
+private lemma abs_stdNormalCDF_le_one_path (z : ℝ) : |stdNormalCDF z| ≤ 1 := by
+  rw [abs_of_nonneg (main z)]
+  exact stdNormalCDF_le_one_path z
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_stdNormalCDF_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_stdNormalCDF_le_one := @_root_.abs_stdNormalCDF_le_one_path
+
 
 /--
 [neg_w_Rminus_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma neg_w_Rminus_le_one {w : ℝ} (hw : w ≤ 0) :
+private lemma neg_w_Rminus_le_one_path {w : ℝ} (hw : w ≤ 0) :
   (-w) * (stdNormalCDF w * steinEg w) ≤ 1 := by
   obtain rfl | hlt := eq_or_lt_of_le hw
   · simp
-  · have h := neg_mul_stdNormalCDF_le hlt
+  · have h := neg_mul_stdNormalCDF_le_path hlt
     have e : (-w) * (stdNormalCDF w * steinEg w)
       = ((-w) * stdNormalCDF w) * steinEg w := by
       ring
     rw [e]
     calc ((-w) * stdNormalCDF w) * steinEg w
       ≤ gaussianPDFReal 0 1 w * steinEg w :=
-        mul_le_mul_of_nonneg_right h (le_of_lt (steinEg_pos w))
-      _ = 1 := gaussianPDFReal_mul_steinEg w
+        mul_le_mul_of_nonneg_right h (le_of_lt (steinEg_pos_path w))
+      _ = 1 := gaussianPDFReal_mul_steinEg_path w
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[neg_w_Rminus_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.neg_w_Rminus_le_one := @_root_.neg_w_Rminus_le_one_path
+
 
 /--
 [steinDeriv_eq_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinDeriv_eq_left {z w : ℝ} (hle : w ≤ z) :
+private lemma steinDeriv_eq_left_path {z w : ℝ} (hle : w ≤ z) :
   steinSolutionDeriv z w
     = (1 - stdNormalCDF z) * (1 + w * (stdNormalCDF w * steinEg w)) := by
-  have hf := steinSolution_eq_left hle
+  have hf := steinSolution_eq_left_path hle
   have hif : (if w ≤ z then (1 : ℝ) else 0) = 1 := by simp [hle]
   unfold steinSolutionDeriv
   rw [hf, hif]
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinDeriv_eq_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinDeriv_eq_left := @_root_.steinDeriv_eq_left_path
+
 
 /--
 [steinDeriv_eq_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinDeriv_eq_right {z w : ℝ} (hlt : z < w) :
+private lemma steinDeriv_eq_right_path {z w : ℝ} (hlt : z < w) :
   steinSolutionDeriv z w
     = stdNormalCDF z * (w * ((1 - stdNormalCDF w) * steinEg w) - 1) := by
-  have hf := steinSolution_eq_right (le_of_lt hlt)
+  have hf := steinSolution_eq_right_path (le_of_lt hlt)
   have hif : (if w ≤ z then (1 : ℝ) else 0) = 0 := by simp [not_le_of_gt hlt]
   unfold steinSolutionDeriv
   rw [hf, hif]
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinDeriv_eq_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinDeriv_eq_right := @_root_.steinDeriv_eq_right_path
+
 
 /--
 [abs_steinDeriv_caseA](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_steinDeriv_caseA {z w : ℝ} (hle : w ≤ z) (hw0 : w ≤ 0) :
+private lemma abs_steinDeriv_caseA_path {z w : ℝ} (hle : w ≤ z) (hw0 : w ≤ 0) :
   |steinSolutionDeriv z w| ≤ 1 := by
-  rw [steinDeriv_eq_left hle]
-  have hK : 0 ≤ 1 - stdNormalCDF z := by linarith [stdNormalCDF_le_one z]
-  have hK1 : 1 - stdNormalCDF z ≤ 1 := by linarith [stdNormalCDF_nonneg z]
-  have hX : -1 ≤ w * (stdNormalCDF w * steinEg w) := wRminus_ge hw0
+  rw [steinDeriv_eq_left_path hle]
+  have hK : 0 ≤ 1 - stdNormalCDF z := by linarith [stdNormalCDF_le_one_path z]
+  have hK1 : 1 - stdNormalCDF z ≤ 1 := by linarith [main z]
+  have hX : -1 ≤ w * (stdNormalCDF w * steinEg w) := wRminus_ge_path hw0
   have hX0 : w * (stdNormalCDF w * steinEg w) ≤ 0 :=
     mul_nonpos_of_nonpos_of_nonneg hw0
-      (mul_nonneg (stdNormalCDF_nonneg w) (steinEg_nonneg w))
+      (mul_nonneg (main w) (steinEg_nonneg_path w))
   have h1 : 0 ≤ 1 + w * (stdNormalCDF w * steinEg w) := by linarith
   have h2 : 1 + w * (stdNormalCDF w * steinEg w) ≤ 1 := by linarith
   have hlo : 0 ≤ (1 - stdNormalCDF z) * (1 + w * (stdNormalCDF w * steinEg w)) :=
@@ -1007,37 +1140,40 @@ private lemma abs_steinDeriv_caseA {z w : ℝ} (hle : w ≤ z) (hw0 : w ≤ 0) :
   rw [abs_le]
   exact ⟨by linarith, by linarith⟩
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_steinDeriv_caseA](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_steinDeriv_caseA := @_root_.abs_steinDeriv_caseA_path
+
 
 /--
 [abs_steinDeriv_caseB](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_steinDeriv_caseB {z w : ℝ} (hle : w ≤ z) (hw0 : 0 ≤ w) :
+private lemma abs_steinDeriv_caseB_path {z w : ℝ} (hle : w ≤ z) (hw0 : 0 ≤ w) :
   |steinSolutionDeriv z w| ≤ 1 := by
-  rw [steinDeriv_eq_left hle]
-  have hK : 0 ≤ 1 - stdNormalCDF z := by linarith [stdNormalCDF_le_one z]
+  rw [steinDeriv_eq_left_path hle]
+  have hK : 0 ≤ 1 - stdNormalCDF z := by linarith [stdNormalCDF_le_one_path z]
   have hKw : 1 - stdNormalCDF z ≤ 1 - stdNormalCDF w := by
-    linarith [stdNormalCDF_mono hle]
-  have hR : w * ((1 - stdNormalCDF w) * steinEg w) ≤ 1 := wRplus_le hw0
+    linarith [stdNormalCDF_mono_path hle]
+  have hR : w * ((1 - stdNormalCDF w) * steinEg w) ≤ 1 := wRplus_le_path hw0
   have hblo : 0 ≤ (1 - stdNormalCDF z) * (1 + w * (stdNormalCDF w * steinEg w)) :=
     mul_nonneg hK (by
       have hXnn : 0 ≤ w * (stdNormalCDF w * steinEg w) :=
         mul_nonneg hw0
-          (mul_nonneg (stdNormalCDF_nonneg w) (steinEg_nonneg w))
+          (mul_nonneg (main w) (steinEg_nonneg_path w))
       linarith)
   have hbhi : (1 - stdNormalCDF z) * (1 + w * (stdNormalCDF w * steinEg w)) ≤ 1 := by
     have step1 : (1 - stdNormalCDF z) * (1 + w * (stdNormalCDF w * steinEg w))
       ≤ (1 - stdNormalCDF w) * (1 + w * (stdNormalCDF w * steinEg w)) := by
       have hXnn : 0 ≤ w * (stdNormalCDF w * steinEg w) :=
         mul_nonneg hw0
-          (mul_nonneg (stdNormalCDF_nonneg w) (steinEg_nonneg w))
+          (mul_nonneg (main w) (steinEg_nonneg_path w))
       exact mul_le_mul_of_nonneg_right hKw (by linarith)
     have step3 : stdNormalCDF w * (w * ((1 - stdNormalCDF w) * steinEg w))
       ≤ stdNormalCDF w * 1 :=
-      mul_le_mul_of_nonneg_left hR (stdNormalCDF_nonneg w)
+      mul_le_mul_of_nonneg_left hR (main w)
     calc (1 - stdNormalCDF z) * (1 + w * (stdNormalCDF w * steinEg w))
       ≤ (1 - stdNormalCDF w) * (1 + w * (stdNormalCDF w * steinEg w)) := step1
       _ = (1 - stdNormalCDF w)
@@ -1049,27 +1185,30 @@ private lemma abs_steinDeriv_caseB {z w : ℝ} (hle : w ≤ z) (hw0 : 0 ≤ w) :
   rw [abs_le]
   exact ⟨by linarith, by linarith⟩
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_steinDeriv_caseB](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_steinDeriv_caseB := @_root_.abs_steinDeriv_caseB_path
+
 
 /--
 [abs_steinDeriv_caseC](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_steinDeriv_caseC {z w : ℝ} (hlt : z < w) (hw0 : 0 ≤ w) :
+private lemma abs_steinDeriv_caseC_path {z w : ℝ} (hlt : z < w) (hw0 : 0 ≤ w) :
   |steinSolutionDeriv z w| ≤ 1 := by
-  rw [steinDeriv_eq_right hlt]
+  rw [steinDeriv_eq_right_path hlt]
   have hRnn : 0 ≤ w * ((1 - stdNormalCDF w) * steinEg w) :=
     mul_nonneg hw0
-      (mul_nonneg (by linarith [stdNormalCDF_le_one w]) (steinEg_nonneg w))
-  have hR : w * ((1 - stdNormalCDF w) * steinEg w) ≤ 1 := wRplus_le hw0
+      (mul_nonneg (by linarith [stdNormalCDF_le_one_path w]) (steinEg_nonneg_path w))
+  have hR : w * ((1 - stdNormalCDF w) * steinEg w) ≤ 1 := wRplus_le_path hw0
   have hYlo : (-1 : ℝ) ≤ w * ((1 - stdNormalCDF w) * steinEg w) - 1 := by linarith
   have hYhi : w * ((1 - stdNormalCDF w) * steinEg w) - 1 ≤ 0 := by linarith
-  have hPnn : 0 ≤ stdNormalCDF z := stdNormalCDF_nonneg z
+  have hPnn : 0 ≤ stdNormalCDF z := main z
   have h1 := mul_le_mul_of_nonneg_left hYlo hPnn
   have h2 : (-1 : ℝ) ≤ stdNormalCDF z * (-1) := by
-    have h3 : (-1 : ℝ) ≤ -stdNormalCDF z := neg_le_neg (stdNormalCDF_le_one z)
+    have h3 : (-1 : ℝ) ≤ -stdNormalCDF z := neg_le_neg (stdNormalCDF_le_one_path z)
     linarith [h3]
   have hlo : (-1 : ℝ)
     ≤ stdNormalCDF z * (w * ((1 - stdNormalCDF w) * steinEg w) - 1) := by
@@ -1081,43 +1220,46 @@ private lemma abs_steinDeriv_caseC {z w : ℝ} (hlt : z < w) (hw0 : 0 ≤ w) :
   rw [abs_le]
   exact ⟨hlo, hhi⟩
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_steinDeriv_caseC](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_steinDeriv_caseC := @_root_.abs_steinDeriv_caseC_path
+
 
 /--
 [abs_steinDeriv_caseD](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_steinDeriv_caseD {z w : ℝ} (hlt : z < w) (hw0 : w ≤ 0) :
+private lemma abs_steinDeriv_caseD_path {z w : ℝ} (hlt : z < w) (hw0 : w ≤ 0) :
   |steinSolutionDeriv z w| ≤ 1 := by
   obtain rfl | hneg := eq_or_lt_of_le hw0
-  · rw [steinDeriv_eq_right hlt]
+  · rw [steinDeriv_eq_right_path hlt]
     have e0 : stdNormalCDF z
       * ((0 : ℝ) * ((1 - stdNormalCDF 0) * steinEg 0) - 1)
       = -stdNormalCDF z := by
       ring
     rw [e0, abs_neg]
-    exact abs_stdNormalCDF_le_one z
-  · rw [steinDeriv_eq_right hlt]
+    exact abs_stdNormalCDF_le_one_path z
+  · rw [steinDeriv_eq_right_path hlt]
     have hR0 : w * ((1 - stdNormalCDF w) * steinEg w) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg hw0
-        (mul_nonneg (by linarith [stdNormalCDF_le_one w]) (steinEg_nonneg w))
+        (mul_nonneg (by linarith [stdNormalCDF_le_one_path w]) (steinEg_nonneg_path w))
     have hhi : stdNormalCDF z * (w * ((1 - stdNormalCDF w) * steinEg w) - 1)
       ≤ 1 := by
       have h3 : stdNormalCDF z * (w * ((1 - stdNormalCDF w) * steinEg w) - 1)
         ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (stdNormalCDF_nonneg z) (by linarith)
+        mul_nonpos_of_nonneg_of_nonpos (main z) (by linarith)
       linarith [h3]
     have hlo : (-1 : ℝ)
       ≤ stdNormalCDF z * (w * ((1 - stdNormalCDF w) * steinEg w) - 1) := by
       have hzw : stdNormalCDF z ≤ stdNormalCDF w :=
-        stdNormalCDF_mono (le_of_lt hlt)
+        stdNormalCDF_mono_path (le_of_lt hlt)
       have hSnn : (0 : ℝ)
         ≤ 1 + (-w) * ((1 - stdNormalCDF w) * steinEg w) :=
         add_nonneg (by norm_num)
           (mul_nonneg (by linarith)
-            (mul_nonneg (by linarith [stdNormalCDF_le_one w]) (steinEg_nonneg w)))
+            (mul_nonneg (by linarith [stdNormalCDF_le_one_path w]) (steinEg_nonneg_path w)))
       have e : stdNormalCDF z * (w * ((1 - stdNormalCDF w) * steinEg w) - 1)
         = -(stdNormalCDF z
           * (1 + (-w) * ((1 - stdNormalCDF w) * steinEg w))) := by
@@ -1133,62 +1275,68 @@ private lemma abs_steinDeriv_caseD {z w : ℝ} (hlt : z < w) (hw0 : w ≤ 0) :
           - (1 - stdNormalCDF w) * ((-w) * (stdNormalCDF w * steinEg w)) := by
         ring
       have hR1 : (-w) * (stdNormalCDF w * steinEg w) ≤ 1 :=
-        neg_w_Rminus_le_one (le_of_lt hneg)
+        neg_w_Rminus_le_one_path (le_of_lt hneg)
       have hfin : (-1 : ℝ) ≤ -stdNormalCDF w
         - (1 - stdNormalCDF w) * ((-w) * (stdNormalCDF w * steinEg w)) := by
         have hT : (1 - stdNormalCDF w) * ((-w) * (stdNormalCDF w * steinEg w))
           ≤ (1 - stdNormalCDF w) * 1 :=
-          mul_le_mul_of_nonneg_left hR1 (by linarith [stdNormalCDF_le_one w])
+          mul_le_mul_of_nonneg_left hR1 (by linarith [stdNormalCDF_le_one_path w])
         linarith [hT]
       linarith [e, hge, e2, hfin]
     rw [abs_le]
     exact ⟨hlo, hhi⟩
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_steinDeriv_caseD](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_steinDeriv_caseD := @_root_.abs_steinDeriv_caseD_path
+
 
 /--
 [abs_steinSolutionDeriv_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_steinSolutionDeriv_le_one (z w : ℝ) :
+private lemma abs_steinSolutionDeriv_le_one_path (z w : ℝ) :
   |steinSolutionDeriv z w| ≤ 1 := by
   obtain hle | hle := le_total w z
   · rcases le_total w 0 with hw0 | hw0
-    · exact abs_steinDeriv_caseA hle hw0
-    · exact abs_steinDeriv_caseB hle hw0
+    · exact abs_steinDeriv_caseA_path hle hw0
+    · exact abs_steinDeriv_caseB_path hle hw0
   · rcases eq_or_lt_of_le hle with heq | hlt
     · have hle' : w ≤ z := le_of_eq heq.symm
       obtain hw0 | hw0 := le_total w 0
-      · exact abs_steinDeriv_caseA hle' hw0
-      · exact abs_steinDeriv_caseB hle' hw0
+      · exact abs_steinDeriv_caseA_path hle' hw0
+      · exact abs_steinDeriv_caseB_path hle' hw0
     · rcases le_total w 0 with hw0 | hw0
-      · exact abs_steinDeriv_caseD hlt hw0
-      · exact abs_steinDeriv_caseC hlt hw0
+      · exact abs_steinDeriv_caseD_path hlt hw0
+      · exact abs_steinDeriv_caseC_path hlt hw0
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_steinSolutionDeriv_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_steinSolutionDeriv_le_one := @_root_.abs_steinSolutionDeriv_le_one_path
+
 
 /--
 [abs_steinSolution_sub_le_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_steinSolution_sub_le_of_mem {z y y' : ℝ} (hyy : y < y')
+private lemma abs_steinSolution_sub_le_of_mem_path {z y y' : ℝ} (hyy : y < y')
   (hz : z ∉ Set.Ioo y y') :
   |steinSolution z y - steinSolution z y'| ≤ |y - y'| := by
   have hcont : ContinuousOn (steinSolution z) (Set.Icc y y') :=
-    (continuous_steinSolution z).continuousOn
+    (continuous_steinSolution_path z).continuousOn
   have hderiv : ∀ x ∈ Set.Ioo y y',
     HasDerivAt (steinSolution z) (steinSolutionDeriv z x) x := by
     intro x hx
-    apply hasDerivAt_steinSolution_of_ne
+    apply hasDerivAt_steinSolution_of_ne_path
     intro hxz
     apply hz
     rwa [← hxz]
   obtain ⟨c, _, hc⟩ := exists_hasDerivAt_eq_slope _ _ hyy hcont hderiv
-  have hgc : |steinSolutionDeriv z c| ≤ 1 := abs_steinSolutionDeriv_le_one z c
+  have hgc : |steinSolutionDeriv z c| ≤ 1 := abs_steinSolutionDeriv_le_one_path z c
   have hpos : (0 : ℝ) < y' - y := by linarith
   have hne : y' - y ≠ 0 := ne_of_gt hpos
   have e : steinSolution z y' - steinSolution z y
@@ -1202,27 +1350,30 @@ private lemma abs_steinSolution_sub_le_of_mem {z y y' : ℝ} (hyy : y < y')
     mul_le_mul_of_nonneg_right hgc (abs_nonneg _)
     _ = |y - y'| := one_mul _
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_steinSolution_sub_le_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_steinSolution_sub_le_of_mem := @_root_.abs_steinSolution_sub_le_of_mem_path
+
 
 /--
 [abs_steinSolution_sub_le_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_steinSolution_sub_le_aux {z y y' : ℝ} (h : y ≤ y') :
+private lemma abs_steinSolution_sub_le_aux_path {z y y' : ℝ} (h : y ≤ y') :
   |steinSolution z y - steinSolution z y'| ≤ |y - y'| := by
   obtain rfl | hlt := eq_or_lt_of_le h
   · simp
   · by_cases hzI : z ∈ Set.Ioo y y'
     · obtain ⟨hyz, hzy'⟩ := Set.mem_Ioo.mp hzI
       have h1 : |steinSolution z y - steinSolution z z| ≤ |y - z| := by
-        apply abs_steinSolution_sub_le_of_mem hyz
+        apply abs_steinSolution_sub_le_of_mem_path hyz
         intro hz2
         rw [Set.mem_Ioo] at hz2
         exact absurd hz2.2 (lt_irrefl _)
       have h2 : |steinSolution z z - steinSolution z y'| ≤ |z - y'| := by
-        apply abs_steinSolution_sub_le_of_mem hzy'
+        apply abs_steinSolution_sub_le_of_mem_path hzy'
         intro hz2
         rw [Set.mem_Ioo] at hz2
         exact absurd hz2.1 (lt_irrefl _)
@@ -1236,57 +1387,69 @@ private lemma abs_steinSolution_sub_le_aux {z y y' : ℝ} (h : y ≤ y') :
           + |steinSolution z z - steinSolution z y'| := abs_sub_le _ _ _
         _ ≤ |y - z| + |z - y'| := add_le_add h1 h2
         _ = |y - y'| := e.symm
-    · exact abs_steinSolution_sub_le_of_mem hlt hzI
+    · exact abs_steinSolution_sub_le_of_mem_path hlt hzI
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_steinSolution_sub_le_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_steinSolution_sub_le_aux := @_root_.abs_steinSolution_sub_le_aux_path
+
 
 /--
 [abs_steinSolution_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_steinSolution_sub_le (z y y' : ℝ) :
+private lemma abs_steinSolution_sub_le_path (z y y' : ℝ) :
   |steinSolution z y - steinSolution z y'| ≤ |y - y'| := by
   obtain h | h := le_total y y'
-  · exact abs_steinSolution_sub_le_aux h
-  · have h1 := abs_steinSolution_sub_le_aux (z := z) (y := y') (y' := y) h
+  · exact abs_steinSolution_sub_le_aux_path h
+  · have h1 := abs_steinSolution_sub_le_aux_path (z := z) (y := y') (y' := y) h
     rwa [← abs_sub_comm (steinSolution z y) (steinSolution z y'),
       ← abs_sub_comm y y'] at h1
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_steinSolution_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_steinSolution_sub_le := @_root_.abs_steinSolution_sub_le_path
+
 
 /--
 [steinWindow_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinWindow_nonneg (y x z : ℝ) : 0 ≤ steinWindow y x z := by
+private lemma steinWindow_nonneg_path (y x z : ℝ) : 0 ≤ steinWindow y x z := by
   unfold steinWindow
   split <;> norm_num
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinWindow_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinWindow_nonneg := @_root_.steinWindow_nonneg_path
+
 
 /--
 [steinWindow_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinWindow_le_one (y x z : ℝ) : steinWindow y x z ≤ 1 := by
+private lemma steinWindow_le_one_path (y x z : ℝ) : steinWindow y x z ≤ 1 := by
   unfold steinWindow
   split <;> norm_num
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinWindow_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinWindow_le_one := @_root_.steinWindow_le_one_path
+
 
 /--
 [ind_eq_of_window_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma ind_eq_of_window_lt {y x z : ℝ} (h : ¬ |y - z| ≤ |x|) :
+private lemma ind_eq_of_window_lt_path {y x z : ℝ} (h : ¬ |y - z| ≤ |x|) :
   (if y + x ≤ z then (1 : ℝ) else 0) = (if y ≤ z then 1 else 0) := by
   by_cases h1 : y ≤ z <;> by_cases h2 : y + x ≤ z
   · simp [h1, h2]
@@ -1307,15 +1470,18 @@ private lemma ind_eq_of_window_lt {y x z : ℝ} (h : ¬ |y - z| ≤ |x|) :
       _ ≤ |x| := neg_le_abs x
   · simp [h1, h2]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[ind_eq_of_window_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.ind_eq_of_window_lt := @_root_.ind_eq_of_window_lt_path
+
 
 /--
 [abs_ind_sub_le_window](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_ind_sub_le_window (y x z : ℝ) :
+private lemma abs_ind_sub_le_window_path (y x z : ℝ) :
   |(if y + x ≤ z then (1 : ℝ) else 0) - (if y ≤ z then 1 else 0)|
     ≤ steinWindow y x z := by
   unfold steinWindow
@@ -1323,18 +1489,21 @@ private lemma abs_ind_sub_le_window (y x z : ℝ) :
   · simp only [h, ite_true]
     by_cases h1 : y ≤ z <;> by_cases h2 : y + x ≤ z <;> simp [h1, h2]
   · simp only [h, ite_false]
-    rw [ind_eq_of_window_lt h]
+    rw [ind_eq_of_window_lt_path h]
     simp
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_ind_sub_le_window](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_ind_sub_le_window := @_root_.abs_ind_sub_le_window_path
+
 
 /--
 [steinSolutionDeriv_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolutionDeriv_sub_le (z y x : ℝ) :
+private lemma steinSolutionDeriv_sub_le_path (z y x : ℝ) :
   |steinSolutionDeriv z (y + x) - steinSolutionDeriv z y|
     ≤ (|y| + 2) * |x| + steinWindow y x z := by
   have hdecomp : steinSolutionDeriv z (y + x) - steinSolutionDeriv z y
@@ -1348,16 +1517,16 @@ private lemma steinSolutionDeriv_sub_le (z y x : ℝ) :
       = |y| * |steinSolution z (y + x) - steinSolution z y| := abs_mul _ _
       _ ≤ |y| * |(y + x) - y| := by
         apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-        exact abs_steinSolution_sub_le z _ _
+        exact abs_steinSolution_sub_le_path z _ _
       _ = |y| * |x| := by congr 1; congr 1; ring
   have h2 : |x * steinSolution z (y + x)| ≤ 2 * |x| := by
     calc |x * steinSolution z (y + x)| = |x| * |steinSolution z (y + x)| := abs_mul _ _
       _ ≤ |x| * 2 := by
         apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-        rw [abs_of_nonneg (steinSolution_nonneg z _)]
-        exact steinSolution_le_two z _
+        rw [abs_of_nonneg (steinSolution_nonneg_path z _)]
+        exact steinSolution_le_two_path z _
       _ = 2 * |x| := by ring
-  have h3 := abs_ind_sub_le_window y x z
+  have h3 := abs_ind_sub_le_window_path y x z
   rw [hdecomp]
   have e1 : |y * (steinSolution z (y + x) - steinSolution z y)
     + x * steinSolution z (y + x)
@@ -1389,15 +1558,18 @@ private lemma steinSolutionDeriv_sub_le (z y x : ℝ) :
     _ ≤ |y| * |x| + 2 * |x| + steinWindow y x z := e3
     _ = (|y| + 2) * |x| + steinWindow y x z := by ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolutionDeriv_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolutionDeriv_sub_le := @_root_.steinSolutionDeriv_sub_le_path
+
 
 /--
 [mem_uIcc_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma mem_uIcc_abs_le {t x : ℝ} (h : t ∈ Set.uIcc 0 x) : |t| ≤ |x| := by
+private lemma mem_uIcc_abs_le_path {t x : ℝ} (h : t ∈ Set.uIcc 0 x) : |t| ≤ |x| := by
   rw [Set.uIcc_eq_union] at h
   obtain h | h := h
   · rw [Set.mem_Icc] at h
@@ -1415,15 +1587,18 @@ private lemma mem_uIcc_abs_le {t x : ℝ} (h : t ∈ Set.uIcc 0 x) : |t| ≤ |x|
     · rw [abs_of_nonpos (by linarith : t ≤ 0), abs_of_nonpos hx]
       linarith
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[mem_uIcc_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.mem_uIcc_abs_le := @_root_.mem_uIcc_abs_le_path
+
 
 /--
 [steinSolution_taylor_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_taylor_le (z y x : ℝ) :
+private lemma steinSolution_taylor_le_path (z y x : ℝ) :
   |steinSolution z (y + x) - steinSolution z y - x * steinSolutionDeriv z y|
     ≤ (|y| + 2) * x ^ 2 + 2 * |x| * steinWindow y x z := by
   by_cases hwin : |y - z| ≤ |x|
@@ -1432,13 +1607,13 @@ private lemma steinSolution_taylor_le (z y x : ℝ) :
       simp [hwin]
     have e1 : |steinSolution z (y + x) - steinSolution z y| ≤ |x| := by
       calc |steinSolution z (y + x) - steinSolution z y|
-        ≤ |(y + x) - y| := abs_steinSolution_sub_le z _ _
+        ≤ |(y + x) - y| := abs_steinSolution_sub_le_path z _ _
         _ = |x| := by congr 1; ring
     have e2 : |x * steinSolutionDeriv z y| ≤ |x| := by
       calc |x * steinSolutionDeriv z y| = |x| * |steinSolutionDeriv z y| := abs_mul _ _
         _ ≤ |x| * 1 := by
           apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-          exact abs_steinSolutionDeriv_le_one z y
+          exact abs_steinSolutionDeriv_le_one_path z y
         _ = |x| := mul_one _
     have e3 : |steinSolution z (y + x) - steinSolution z y
       - x * steinSolutionDeriv z y| ≤ 2 * |x| := by
@@ -1465,7 +1640,7 @@ private lemma steinSolution_taylor_le (z y x : ℝ) :
         have : y - z = -(t) := by linarith
         rw [this, abs_neg]
       rw [habs]
-      exact mem_uIcc_abs_le ht
+      exact mem_uIcc_abs_le_path ht
     have hderiv : ∀ t ∈ Set.uIcc (0 : ℝ) x,
       HasDerivWithinAt (fun s => steinSolution z (y + s) - s * steinSolutionDeriv z y)
         (steinSolutionDeriv z (y + t) - steinSolutionDeriv z y)
@@ -1473,7 +1648,7 @@ private lemma steinSolution_taylor_le (z y x : ℝ) :
       intro t ht
       have h1 : HasDerivAt (fun s => steinSolution z (y + s))
         (steinSolutionDeriv z (y + t)) (t) := by
-        have hbase := hasDerivAt_steinSolution_of_ne (z := z) (w := y + t)
+        have hbase := hasDerivAt_steinSolution_of_ne_path (z := z) (w := y + t)
           (hne t ht)
         have hinner : HasDerivAt (fun s : ℝ => y + s) 1 t := by
           simpa using (hasDerivAt_id t).const_add y
@@ -1494,13 +1669,13 @@ private lemma steinSolution_taylor_le (z y x : ℝ) :
       ‖steinSolutionDeriv z (y + t) - steinSolutionDeriv z y‖
         ≤ (|y| + 2) * |x| := by
       intro t ht
-      have hle := steinSolutionDeriv_sub_le z y t
+      have hle := steinSolutionDeriv_sub_le_path z y t
       have hWt : steinWindow y t z = 0 := by
         unfold steinWindow
         have : ¬ |y - z| ≤ |t| := by
           intro hcon
           apply hwin
-          exact le_trans hcon (mem_uIcc_abs_le ht)
+          exact le_trans hcon (mem_uIcc_abs_le_path ht)
         simp [this]
       rw [hWt, add_zero] at hle
       have hle2 : |steinSolutionDeriv z (y + t) - steinSolutionDeriv z y|
@@ -1509,7 +1684,7 @@ private lemma steinSolution_taylor_le (z y x : ℝ) :
           ≤ (|y| + 2) * |t| := hle
           _ ≤ (|y| + 2) * |x| := by
             apply mul_le_mul_of_nonneg_left _ (by linarith [abs_nonneg y])
-            exact mem_uIcc_abs_le ht
+            exact mem_uIcc_abs_le_path ht
       simpa using hle2
     have hconv : Convex ℝ (Set.uIcc (0 : ℝ) x) := convex_uIcc 0 x
     have h0 : (0 : ℝ) ∈ Set.uIcc 0 x := Set.left_mem_uIcc
@@ -1534,15 +1709,18 @@ private lemma steinSolution_taylor_le (z y x : ℝ) :
     rw [hsq] at hfin
     rwa [hW, mul_zero, add_zero]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_taylor_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_taylor_le := @_root_.steinSolution_taylor_le_path
+
 
 /--
 [sq_le_quarter_add_two_abs_cube](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma sq_le_quarter_add_two_abs_cube (x : ℝ) :
+private lemma sq_le_quarter_add_two_abs_cube_path (x : ℝ) :
   x ^ 2 ≤ 1 / 4 + 2 * |x| ^ 3 := by
   obtain h | h := le_total |x| (1 / 2)
   · have hx2 : x ^ 2 ≤ 1 / 4 := by
@@ -1564,15 +1742,19 @@ private lemma sq_le_quarter_add_two_abs_cube (x : ℝ) :
       have hright : |x| ^ 2 * (2 * |x|) = 2 * |x| ^ 3 := by ring
       exact (hleft.trans_le hmul).trans_eq hright
     linarith
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+
+/--
+[sq_le_quarter_add_two_abs_cube](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.sq_le_quarter_add_two_abs_cube := @_root_.sq_le_quarter_add_two_abs_cube_path
+
 
 /--
 [integral_sq_le_quarter_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_sq_le_quarter_add {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+private lemma integral_sq_le_quarter_add_path {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   [IsProbabilityMeasure P] {ξ : Ω → ℝ} (hξ : MemLp ξ 3 P) :
   P[fun ω => ξ ω ^ 2] ≤ 1 / 4 + 2 * P[fun ω => |ξ ω| ^ 3] := by
   have hP2 : MemLp ξ 2 P := hξ.mono_exponent (by norm_num)
@@ -1586,7 +1768,7 @@ private lemma integral_sq_le_quarter_add {Ω : Type*} [MeasurableSpace Ω] {P : 
     hconst.add (hint3.const_mul 2)
   have hle : (fun ω => ξ ω ^ 2) ≤ (fun ω => 1 / 4 + 2 * |ξ ω| ^ 3) := by
     intro ω
-    exact sq_le_quarter_add_two_abs_cube (ξ ω)
+    exact sq_le_quarter_add_two_abs_cube_path (ξ ω)
   have h := integral_mono hint2 hrhs hle
   have hadd : P[fun ω => 1 / 4 + 2 * |ξ ω| ^ 3]
     = 1 / 4 + 2 * P[fun ω => |ξ ω| ^ 3] := by
@@ -1594,15 +1776,18 @@ private lemma integral_sq_le_quarter_add {Ω : Type*} [MeasurableSpace Ω] {P : 
     simp [Measure.real]
   rwa [hadd] at h
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_sq_le_quarter_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_sq_le_quarter_add := @_root_.integral_sq_le_quarter_add_path
+
 
 /--
 [integral_abs_le_sqrt_integral_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_abs_le_sqrt_integral_sq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+private lemma integral_abs_le_sqrt_integral_sq_path {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   [IsProbabilityMeasure P] {Y : Ω → ℝ} (hY : MemLp Y 2 P) :
   P[fun ω => |Y ω|] ≤ √(P[fun ω => Y ω ^ 2]) := by
   have hnn : 0 ≤ P[fun ω => |Y ω|] := integral_nonneg (fun ω => abs_nonneg _)
@@ -1616,19 +1801,22 @@ private lemma integral_abs_le_sqrt_integral_sq {Ω : Type*} [MeasurableSpace Ω]
   simp only [Pi.pow_apply, sq_abs] at hvar
   linarith [hvar]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_abs_le_sqrt_integral_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_abs_le_sqrt_integral_sq := @_root_.integral_abs_le_sqrt_integral_sq_path
+
 
 /--
 [sq_integral_abs_le_integral_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma sq_integral_abs_le_integral_sq {Ω : Type*}
+private lemma sq_integral_abs_le_integral_sq_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {Y : Ω → ℝ} (hY : MemLp Y 2 P) :
   (P[fun ω => |Y ω|]) ^ 2 ≤ P[fun ω => Y ω ^ 2] := by
-  have h := integral_abs_le_sqrt_integral_sq hY
+  have h := integral_abs_le_sqrt_integral_sq_path hY
   have hnn : 0 ≤ P[fun ω => |Y ω|] :=
     integral_nonneg (fun ω => abs_nonneg _)
   have hnn2 : 0 ≤ P[fun ω => Y ω ^ 2] :=
@@ -1638,16 +1826,19 @@ private lemma sq_integral_abs_le_integral_sq {Ω : Type*}
       pow_le_pow_left₀ hnn h 2
     _ = P[fun ω => Y ω ^ 2] := Real.sq_sqrt hnn2
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[sq_integral_abs_le_integral_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.sq_integral_abs_le_integral_sq := @_root_.sq_integral_abs_le_integral_sq_path
+
 
 /--
 [sq_integral_sq_le_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 applied to `|ξ|√|ξ|` and `√|ξ|`.
 -/
 @[path]
-private lemma sq_integral_sq_le_mul {Ω : Type*}
+private lemma sq_integral_sq_le_mul_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : Ω → ℝ} (hξ : MemLp ξ 3 P) :
   (P[fun ω => ξ ω ^ 2]) ^ 2
@@ -1752,22 +1943,26 @@ private lemma sq_integral_sq_le_mul {Ω : Type*}
       pow_le_pow_left₀ hS2 hH 2
     _ = P[fun ω => |ξ ω| ^ 3] * P[fun ω => |ξ ω|] := hsq
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[sq_integral_sq_le_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+applied to `|ξ|√|ξ|` and `√|ξ|`.
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.sq_integral_sq_le_mul := @_root_.sq_integral_sq_le_mul_path
+
 
 /--
 [integral_sq_mul_integral_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_sq_mul_integral_abs_le {Ω : Type*}
+private lemma integral_sq_mul_integral_abs_le_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : Ω → ℝ} (hξ : MemLp ξ 3 P) :
   P[fun ω => ξ ω ^ 2] * P[fun ω => |ξ ω|]
     ≤ P[fun ω => |ξ ω| ^ 3] := by
   have hξ2 : MemLp ξ 2 P := hξ.mono_exponent (by norm_num)
-  have hA := sq_integral_abs_le_integral_sq hξ2
-  have hB := sq_integral_sq_le_mul hξ
+  have hA := sq_integral_abs_le_integral_sq_path hξ2
+  have hB := sq_integral_sq_le_mul_path hξ
   have hS2 : 0 ≤ P[fun ω => ξ ω ^ 2] :=
     integral_nonneg (fun ω => sq_nonneg _)
   have hS3 : 0 ≤ P[fun ω => |ξ ω| ^ 3] :=
@@ -1801,15 +1996,18 @@ private lemma integral_sq_mul_integral_abs_le {Ω : Type*}
       rwa [pow_two] at hC
     exact (mul_le_mul_iff_left₀ hpos).mp hC2
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_sq_mul_integral_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_sq_mul_integral_abs_le := @_root_.integral_sq_mul_integral_abs_le_path
+
 
 /--
 [integral_sq_finsetSum_of_iIndepFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_sq_finsetSum_of_iIndepFun {Ω : Type*}
+private lemma integral_sq_finsetSum_of_iIndepFun_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hindep : iIndepFun ξ P) {t : Finset ℕ}
   (hmem : ∀ j ∈ t, MemLp (ξ j) 2 P)
@@ -1860,15 +2058,18 @@ private lemma integral_sq_finsetSum_of_iIndepFun {Ω : Type*}
   rw [← hsub, hvar]
   exact Finset.sum_congr rfl heach
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_sq_finsetSum_of_iIndepFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_sq_finsetSum_of_iIndepFun := @_root_.integral_sq_finsetSum_of_iIndepFun_path
+
 
 /--
 [sum_erase_add_pointwise](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma sum_erase_add_pointwise {Ω : Type*} {ξ : ℕ → Ω → ℝ}
+private lemma sum_erase_add_pointwise_path {Ω : Type*} {ξ : ℕ → Ω → ℝ}
   {s : Finset ℕ} {i : ℕ} (hi : i ∈ s) (ω : Ω) :
   (∑ j ∈ s.erase i, ξ j ω) + ξ i ω = ∑ j ∈ s, ξ j ω := by
   calc (∑ j ∈ s.erase i, ξ j ω) + ξ i ω
@@ -1876,15 +2077,18 @@ private lemma sum_erase_add_pointwise {Ω : Type*} {ξ : ℕ → Ω → ℝ}
     _ = ∑ j ∈ s, ξ j ω :=
       Finset.add_sum_erase s (fun j => ξ j ω) hi
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[sum_erase_add_pointwise](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.sum_erase_add_pointwise := @_root_.sum_erase_add_pointwise_path
+
 
 /--
 [integral_sum_mul_eq_sum_leaveOneOut](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_sum_mul_eq_sum_leaveOneOut {Ω : Type*}
+private lemma integral_sum_mul_eq_sum_leaveOneOut_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hmeas : ∀ j, Measurable (ξ j))
   (hindep : iIndepFun ξ P) {s : Finset ℕ}
@@ -1981,15 +2185,18 @@ private lemma integral_sum_mul_eq_sum_leaveOneOut {Ω : Type*}
   rw [hsplit]
   exact Finset.sum_congr rfl (fun i hi => (hdiff i hi).symm)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_sum_mul_eq_sum_leaveOneOut](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_sum_mul_eq_sum_leaveOneOut := @_root_.integral_sum_mul_eq_sum_leaveOneOut_path
+
 
 /--
 [integral_pow_mul_window_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_pow_mul_window_le {Ω : Type*}
+private lemma integral_pow_mul_window_le_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ V : Ω → ℝ} (hξ : Measurable ξ) (hV : Measurable V)
   (hindep : ξ ⟂ᵢ[P] V) {z A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
@@ -2182,15 +2389,18 @@ private lemma integral_pow_mul_window_le {Ω : Type*}
   rw [← hLHS] at hle
   exact (ENNReal.ofReal_le_ofReal_iff hRHS_nn).mp hle
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_pow_mul_window_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_pow_mul_window_le := @_root_.integral_pow_mul_window_le_path
+
 
 /--
 [clampFun_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma clampFun_mono (a b δ : ℝ) :
+private lemma clampFun_mono_path (a b δ : ℝ) :
   Monotone (clampFun a b δ) := by
   intro u v huv
   unfold clampFun
@@ -2201,27 +2411,33 @@ private lemma clampFun_mono (a b δ : ℝ) :
     max_le_max le_rfl h1
   exact sub_le_sub_right h2 _
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[clampFun_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.clampFun_mono := @_root_.clampFun_mono_path
+
 
 /--
 [clampFun_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma clampFun_measurable (a b δ : ℝ) :
+private lemma clampFun_measurable_path (a b δ : ℝ) :
   Measurable (clampFun a b δ) :=
-  (clampFun_mono a b δ).measurable
+  (clampFun_mono_path a b δ).measurable
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[clampFun_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.clampFun_measurable := @_root_.clampFun_measurable_path
+
 
 /--
 [abs_clampFun_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_clampFun_le (a b δ : ℝ) (hab : a ≤ b)
+private lemma abs_clampFun_le_path (a b δ : ℝ) (hab : a ≤ b)
   (hδ : 0 ≤ δ) (w : ℝ) :
   |clampFun a b δ w| ≤ (b - a) / 2 + δ := by
   have hlo : a - δ ≤ max (a - δ) (min w (b + δ)) :=
@@ -2232,51 +2448,60 @@ private lemma abs_clampFun_le (a b δ : ℝ) (hab : a ≤ b)
   rw [abs_le]
   constructor <;> linarith
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_clampFun_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_clampFun_le := @_root_.abs_clampFun_le_path
+
 
 /--
 [clamp_mul_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma clamp_mul_nonneg (a b δ v x : ℝ) :
+private lemma clamp_mul_nonneg_path (a b δ v x : ℝ) :
   0 ≤ x * (clampFun a b δ v - clampFun a b δ (v - x)) := by
   obtain hx | hx := le_total 0 x
   · have h : clampFun a b δ (v - x) ≤ clampFun a b δ v :=
-    clampFun_mono a b δ (by linarith)
+    clampFun_mono_path a b δ (by linarith)
     exact mul_nonneg hx (by linarith)
   · have h : clampFun a b δ v ≤ clampFun a b δ (v - x) :=
-    clampFun_mono a b δ (by linarith)
+    clampFun_mono_path a b δ (by linarith)
     exact mul_nonneg_of_nonpos_of_nonpos hx (by linarith)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[clamp_mul_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.clamp_mul_nonneg := @_root_.clamp_mul_nonneg_path
+
 
 /--
 [clampFun_eq_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma clampFun_eq_of_mem (a b δ w : ℝ) (hlo : a - δ ≤ w)
+private lemma clampFun_eq_of_mem_path (a b δ w : ℝ) (hlo : a - δ ≤ w)
   (hhi : w ≤ b + δ) :
   clampFun a b δ w = w - (a + b) / 2 := by
   unfold clampFun
   rw [min_eq_left hhi, max_eq_right hlo]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[clampFun_eq_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.clampFun_eq_of_mem := @_root_.clampFun_eq_of_mem_path
+
 
 /--
 [clamp_key_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma clamp_key_le (a b δ v x : ℝ) (hδ : 0 ≤ δ)
+private lemma clamp_key_le_path (a b δ v x : ℝ) (hδ : 0 ≤ δ)
   (hav : a ≤ v) (hvb : v ≤ b) :
   |x| * min δ |x|
     ≤ x * (clampFun a b δ v - clampFun a b δ (v - x)) := by
-  have hmono := clampFun_mono a b δ
+  have hmono := clampFun_mono_path a b δ
   have hsign : x * (clampFun a b δ v - clampFun a b δ (v - x))
     = |x| * |clampFun a b δ v - clampFun a b δ (v - x)| := by
     obtain hx | hx := le_total 0 x
@@ -2295,8 +2520,8 @@ private lemma clamp_key_le (a b δ v x : ℝ) (hδ : 0 ≤ δ)
     have hx_bnd := abs_le.mp hle
     have h1 : a - δ ≤ v - x := by linarith [hav, hx_bnd.2]
     have h2 : v - x ≤ b + δ := by linarith [hvb, hx_bnd.1]
-    have e1 := clampFun_eq_of_mem a b δ v (by linarith) (by linarith)
-    have e2 := clampFun_eq_of_mem a b δ (v - x) h1 h2
+    have e1 := clampFun_eq_of_mem_path a b δ v (by linarith) (by linarith)
+    have e2 := clampFun_eq_of_mem_path a b δ (v - x) h1 h2
     rw [e1, e2]
     have heq : (v - (a + b) / 2) - (v - x - (a + b) / 2) = x := by
       ring
@@ -2309,7 +2534,7 @@ private lemma clamp_key_le (a b δ v x : ℝ) (hδ : 0 ≤ δ)
     · rcases lt_or_gt_of_ne hx0 with hneg | hpos
       · have habsx : |x| = -x := abs_of_neg hneg
         have hδx : δ ≤ -x := by rwa [habsx] at hle
-        have e1 := clampFun_eq_of_mem a b δ v (by linarith)
+        have e1 := clampFun_eq_of_mem_path a b δ v (by linarith)
           (by linarith)
         have hmin2 : v + δ ≤ min (v - x) (b + δ) :=
           le_min (by linarith) (by linarith)
@@ -2330,7 +2555,7 @@ private lemma clamp_key_le (a b δ v x : ℝ) (hδ : 0 ≤ δ)
       · have habsx : |x| = x := abs_of_nonneg hpos.le
         have hδx : δ ≤ x := by rwa [habsx] at hle
         have hvx_le : v - x ≤ b + δ := by linarith [hvb, hpos.le, hδ]
-        have e1 := clampFun_eq_of_mem a b δ v (by linarith)
+        have e1 := clampFun_eq_of_mem_path a b δ v (by linarith)
           (by linarith)
         have hmax : max (a - δ) (min (v - x) (b + δ)) ≤ v - δ := by
           rw [min_eq_left hvx_le]
@@ -2343,40 +2568,49 @@ private lemma clamp_key_le (a b δ v x : ℝ) (hδ : 0 ≤ δ)
           linarith [hmax]
         exact le_trans hge (le_abs_self _)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[clamp_key_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.clamp_key_le := @_root_.clamp_key_le_path
+
 
 /--
 [continuous_concH](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma continuous_concH (δ : ℝ) : Continuous (concH δ) := by
+private lemma continuous_concH_path (δ : ℝ) : Continuous (concH δ) := by
   unfold concH
   exact (continuous_const.min continuous_abs).mul continuous_abs
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[continuous_concH](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.continuous_concH := @_root_.continuous_concH_path
+
 
 /--
 [concH_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma concH_nonneg (δ : ℝ) (hδ : 0 ≤ δ) (x : ℝ) :
+private lemma concH_nonneg_path (δ : ℝ) (hδ : 0 ≤ δ) (x : ℝ) :
   0 ≤ concH δ x := by
   unfold concH
   exact mul_nonneg (le_min hδ (abs_nonneg _)) (abs_nonneg _)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[concH_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.concH_nonneg := @_root_.concH_nonneg_path
+
 
 /--
 [concH_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma concH_sq_le (δ : ℝ) (hδ : 0 ≤ δ) (x : ℝ) :
+private lemma concH_sq_le_path (δ : ℝ) (hδ : 0 ≤ δ) (x : ℝ) :
   (concH δ x) ^ 2 ≤ δ * |x| ^ 3 := by
   have hmin1 : min δ |x| ≤ δ := min_le_left _ _
   have hmin2 : min δ |x| ≤ |x| := min_le_right _ _
@@ -2392,15 +2626,18 @@ private lemma concH_sq_le (δ : ℝ) (hδ : 0 ≤ δ) (x : ℝ) :
       mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
     _ = δ * |x| ^ 3 := by ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[concH_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.concH_sq_le := @_root_.concH_sq_le_path
+
 
 /--
 [concH_aux_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma concH_aux_lower {δ x : ℝ} (hδ : 0 < δ) :
+private lemma concH_aux_lower_path {δ x : ℝ} (hδ : 0 < δ) :
   x ^ 2 - |x| ^ 3 / (4 * δ) ≤ δ * |x| := by
   have hsq : x ^ 2 = |x| ^ 2 := (sq_abs x).symm
   have hmain : (0:ℝ) ≤ |x| ^ 3 - 4 * δ * |x| ^ 2 + 4 * δ ^ 2 * |x| := by
@@ -2418,15 +2655,18 @@ private lemma concH_aux_lower {δ x : ℝ} (hδ : 0 < δ) :
     linarith [hmain]
   exact (mul_le_mul_iff_left₀ h4δ).mp hmul
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[concH_aux_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.concH_aux_lower := @_root_.concH_aux_lower_path
+
 
 /--
 [concH_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma concH_lower {δ x : ℝ} (hδ : 0 < δ) :
+private lemma concH_lower_path {δ x : ℝ} (hδ : 0 < δ) :
   x ^ 2 - |x| ^ 3 / (4 * δ) ≤ concH δ x := by
   unfold concH
   obtain h | h := le_total |x| δ
@@ -2438,17 +2678,20 @@ private lemma concH_lower {δ x : ℝ} (hδ : 0 < δ) :
         (le_of_lt (by linarith : (0:ℝ) < 4 * δ))
     linarith
   · rw [min_eq_left h]
-    exact concH_aux_lower hδ
+    exact concH_aux_lower_path hδ
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[concH_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.concH_lower := @_root_.concH_lower_path
+
 
 /--
 [integral_concH_ge_quarter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_concH_ge_quarter {Ω : Type*}
+private lemma integral_concH_ge_quarter_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} {t : Finset ℕ}
   (hmem : ∀ j ∈ t, MemLp (ξ j) 3 P)
@@ -2475,7 +2718,7 @@ private lemma integral_concH_ge_quarter {Ω : Type*}
   have hae : ∀ j ∈ t, AEStronglyMeasurable
     (fun ω => concH γ (ξ j ω)) P := by
     intro j hj
-    exact (continuous_concH γ).comp_aestronglyMeasurable
+    exact (continuous_concH_path γ).comp_aestronglyMeasurable
       (hmem j hj).aestronglyMeasurable
   have hint_h : ∀ j ∈ t,
     Integrable (fun ω => concH γ (ξ j ω)) P := by
@@ -2488,7 +2731,7 @@ private lemma integral_concH_ge_quarter {Ω : Type*}
     exact Integrable.mono_nonneg ((hint_abs j hj).const_mul γ)
       (hae j hj)
       (Filter.Eventually.of_forall
-        (fun ω => concH_nonneg γ hγ.le (ξ j ω)))
+        (fun ω => concH_nonneg_path γ hγ.le (ξ j ω)))
       (Filter.Eventually.of_forall hle)
   have hdiv_int : ∀ j ∈ t,
     Integrable (fun ω => |ξ j ω| ^ 3 / (4 * γ)) P := by
@@ -2515,7 +2758,7 @@ private lemma integral_concH_ge_quarter {Ω : Type*}
       (fun ω => (ξ j ω) ^ 2 - |ξ j ω| ^ 3 / (4 * γ)) P :=
       (hint_sq j hj).sub (hdiv_int j hj)
     have hle := integral_mono hint_sub (hint_h j hj)
-      (fun ω => concH_lower hγ)
+      (fun ω => concH_lower_path hγ)
     rw [integral_sub (hint_sq j hj) (hdiv_int j hj)] at hle
     rwa [hdiv_val j hj] at hle
   have hsum := Finset.sum_le_sum hper
@@ -2535,15 +2778,18 @@ private lemma integral_concH_ge_quarter {Ω : Type*}
   rw [hHeq]
   linarith [hsum, hvar_lo, hT4]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_concH_ge_quarter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_concH_ge_quarter := @_root_.integral_concH_ge_quarter_path
+
 
 /--
 [integral_abs_sum_sub_le_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_abs_sum_sub_le_sqrt {Ω : Type*}
+private lemma integral_abs_sum_sub_le_sqrt_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ι : Type*} {Y : ι → Ω → ℝ} (hindep : iIndepFun Y P)
   {t : Finset ι} (hmem : ∀ j ∈ t, MemLp (Y j) 2 P) :
@@ -2620,7 +2866,7 @@ private lemma integral_abs_sum_sub_le_sqrt {Ω : Type*}
   have hmem_sub : MemLp (fun ω => (∑ j ∈ t, Y j ω)
     - P[fun ω => ∑ j ∈ t, Y j ω]) 2 P :=
     hHpt.sub (memLp_const _)
-  have hcs := sq_integral_abs_le_integral_sq hmem_sub
+  have hcs := sq_integral_abs_le_integral_sq_path hmem_sub
   have hnn1 : (0:ℝ) ≤ P[fun ω => |(∑ j ∈ t, Y j ω)
     - P[fun ω => ∑ j ∈ t, Y j ω]|] :=
     integral_nonneg (fun ω => abs_nonneg _)
@@ -2635,15 +2881,18 @@ private lemma integral_abs_sum_sub_le_sqrt {Ω : Type*}
     _ = Var[∑ j ∈ t, Y j; P] := hvar_eq
     _ ≤ ∑ j ∈ t, P[fun ω => (Y j ω) ^ 2] := hvar_bound
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_abs_sum_sub_le_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_abs_sum_sub_le_sqrt := @_root_.integral_abs_sum_sub_le_sqrt_path
+
 
 /--
 [integral_abs_concH_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integral_abs_concH_sub_le {Ω : Type*}
+private lemma integral_abs_concH_sub_le_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hindep : iIndepFun ξ P) {t : Finset ℕ}
   (hmem : ∀ j ∈ t, MemLp (ξ j) 3 P)
@@ -2654,7 +2903,7 @@ private lemma integral_abs_concH_sub_le {Ω : Type*}
   have hmemY : ∀ j ∈ t, MemLp (fun ω => concH γ (ξ j ω)) 2 P := by
     intro j hj
     have hae : AEStronglyMeasurable (fun ω => concH γ (ξ j ω)) P :=
-      (continuous_concH γ).comp_aestronglyMeasurable
+      (continuous_concH_path γ).comp_aestronglyMeasurable
         (hmem j hj).aestronglyMeasurable
     have hint_cube : Integrable (fun ω => |ξ j ω| ^ 3) P := by
       have h := (hmem j hj).integrable_norm_rpow (by norm_num)
@@ -2669,15 +2918,15 @@ private lemma integral_abs_concH_sub_le {Ω : Type*}
         ≤ γ * |ξ j ω| ^ 3 := by
         filter_upwards with ω
         rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-        exact concH_sq_le γ hγ.le (ξ j ω)
+        exact concH_sq_le_path γ hγ.le (ξ j ω)
       exact Integrable.mono' ((hint_cube.const_mul γ)) hae2 hle
     exact (memLp_two_iff_integrable_sq hae).mpr hsq_int
   have hindepY : iIndepFun (fun j => concH γ ∘ ξ j) P :=
-    hindep.comp _ (fun _ => (continuous_concH γ).measurable)
+    hindep.comp _ (fun _ => (continuous_concH_path γ).measurable)
   have hmemY' : ∀ j ∈ t, MemLp ((concH γ ∘ ξ j)) 2 P := by
     intro j hj
     exact hmemY j hj
-  have hdev := integral_abs_sum_sub_le_sqrt hindepY hmemY'
+  have hdev := integral_abs_sum_sub_le_sqrt_path hindepY hmemY'
   -- hdev : ∫|∑(concH∘ξ) − ∫∑..| ≤ √(∑∫(concH∘ξ)²)
   -- convert to pointwise form and bound RHS by γ
   have hconv : P[fun ω => |(∑ j ∈ t, concH γ (ξ j ω))
@@ -2700,7 +2949,7 @@ private lemma integral_abs_concH_sub_le {Ω : Type*}
           (fun ω => ((concH γ ∘ ξ j) ω) ^ 2) P := by
           have hae : AEStronglyMeasurable
             (fun ω => concH γ (ξ j ω)) P :=
-            (continuous_concH γ).comp_aestronglyMeasurable
+            (continuous_concH_path γ).comp_aestronglyMeasurable
               (hmem j hj).aestronglyMeasurable
           have hae2 : AEStronglyMeasurable
             (fun ω => ((concH γ ∘ ξ j) ω) ^ 2) P :=
@@ -2711,14 +2960,14 @@ private lemma integral_abs_concH_sub_le {Ω : Type*}
             filter_upwards with ω
             rw [Function.comp_def, Real.norm_eq_abs,
               abs_of_nonneg (sq_nonneg _)]
-            exact concH_sq_le γ hγ.le (ξ j ω)
+            exact concH_sq_le_path γ hγ.le (ξ j ω)
           exact Integrable.mono' (hint_cube.const_mul γ) hae2 hle
         have hle2 : (fun ω => ((concH γ ∘ ξ j) ω) ^ 2)
           ≤ (fun ω => γ * |ξ j ω| ^ 3) := by
           intro ω
           change ((concH γ ∘ ξ j) ω) ^ 2 ≤ _
           rw [Function.comp_def]
-          exact concH_sq_le γ hγ.le (ξ j ω)
+          exact concH_sq_le_path γ hγ.le (ξ j ω)
         have h := integral_mono hsq_int (hint_cube.const_mul γ) hle2
         rwa [integral_const_mul] at h
       have hsum2 := Finset.sum_le_sum hper
@@ -2736,15 +2985,18 @@ private lemma integral_abs_concH_sub_le {Ω : Type*}
       _ = γ := Real.sqrt_sq hγ.le
   exact le_trans hdev hRHS
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integral_abs_concH_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integral_abs_concH_sub_le := @_root_.integral_abs_concH_sub_le_path
+
 
 /--
 [integrable_concH_comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma integrable_concH_comp {Ω : Type*}
+private lemma integrable_concH_comp_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : Ω → ℝ} (hmem : MemLp ξ 3 P) {γ : ℝ} (hγ : 0 < γ) :
   Integrable (fun ω => concH γ (ξ ω)) P := by
@@ -2754,25 +3006,28 @@ private lemma integrable_concH_comp {Ω : Type*}
     rw [memLp_one_iff_integrable] at h
     simpa [Real.norm_eq_abs] using h
   have hae : AEStronglyMeasurable (fun ω => concH γ (ξ ω)) P :=
-    (continuous_concH γ).comp_aestronglyMeasurable
+    (continuous_concH_path γ).comp_aestronglyMeasurable
       hmem.aestronglyMeasurable
   exact Integrable.mono_nonneg (hint_abs.const_mul γ) hae
     (Filter.Eventually.of_forall
-      (fun ω => concH_nonneg γ hγ.le (ξ ω)))
+      (fun ω => concH_nonneg_path γ hγ.le (ξ ω)))
     (Filter.Eventually.of_forall (fun ω => by
       unfold concH
       exact mul_le_mul_of_nonneg_right (min_le_left _ _)
         (abs_nonneg _)))
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[integrable_concH_comp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.integrable_concH_comp := @_root_.integrable_concH_comp_path
+
 
 /--
 [measureReal_Icc_finsetSum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
+private lemma measureReal_Icc_finsetSum_le_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hmeas : ∀ j, Measurable (ξ j))
   (hindep : iIndepFun ξ P) {t : Finset ℕ}
@@ -2802,7 +3057,7 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
     exact memLp_one_iff_integrable.mp h1
   have hint_h : ∀ j ∈ t,
     Integrable (fun ω => concH γ (ξ j ω)) P :=
-    fun j hj => integrable_concH_comp (hmem j hj) hγ
+    fun j hj => integrable_concH_comp_path (hmem j hj) hγ
   have hHint : Integrable (fun ω => ∑ j ∈ t, concH γ (ξ j ω)) P :=
     integrable_finsetSum t hint_h
   have hVint : Integrable (fun ω => ∑ j ∈ t, ξ j ω) P :=
@@ -2810,9 +3065,9 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
   have hbdd : ∀ x, ‖clampFun a b γ x‖ ≤ (b - a) / 2 + γ := by
     intro x
     rw [Real.norm_eq_abs]
-    exact abs_clampFun_le a b γ hab hγ.le x
-  have hN8 := integral_sum_mul_eq_sum_leaveOneOut hmeas hindep
-    hint hmean (clampFun_measurable a b γ) hbdd
+    exact abs_clampFun_le_path a b γ hab hγ.le x
+  have hN8 := integral_sum_mul_eq_sum_leaveOneOut_path hmeas hindep
+    hint hmean (clampFun_measurable_path a b γ) hbdd
   -- per-term lower bound
   have hae1E : AEStronglyMeasurable
     (({ω : Ω | a ≤ ∑ j ∈ t, ξ j ω ∧ ∑ j ∈ t, ξ j ω ≤ b}.indicator
@@ -2834,7 +3089,7 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
     Integrable.of_bound hae1E 1 hbdd1E
   have hfWae : AEStronglyMeasurable
     (fun ω => clampFun a b γ (∑ j ∈ t, ξ j ω)) P :=
-    ((clampFun_measurable a b γ).comp hVmeas).aestronglyMeasurable
+    ((clampFun_measurable_path a b γ).comp hVmeas).aestronglyMeasurable
   have hfWbdd : ∀ᵐ ω ∂P,
     ‖(fun ω => clampFun a b γ (∑ j ∈ t, ξ j ω)) ω‖
       ≤ (b - a) / 2 + γ :=
@@ -2856,7 +3111,7 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
     intro i hi
     have hfV : AEStronglyMeasurable
       (fun ω => clampFun a b γ ((∑ j ∈ t.erase i, ξ j) ω)) P :=
-      ((clampFun_measurable a b γ).comp
+      ((clampFun_measurable_path a b γ).comp
         (hVmeas_fun i hi)).aestronglyMeasurable
     have hbddV : ∀ᵐ ω ∂P,
       ‖(fun ω => clampFun a b γ
@@ -2899,7 +3154,7 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
         Finset.sum_apply _ _ _
       have h2 : (∑ j ∈ t.erase i, ξ j ω) + ξ i ω
         = ∑ j ∈ t, ξ j ω :=
-        sum_erase_add_pointwise hi ω
+        sum_erase_add_pointwise_path hi ω
       have hVeq : (∑ j ∈ t.erase i, ξ j) ω
         = (∑ j ∈ t, ξ j ω) - ξ i ω := by
         rw [h1]
@@ -2913,10 +3168,10 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
         simp only [Pi.one_apply, one_mul]
         unfold concH
         rw [mul_comm]
-        exact clamp_key_le a b γ _ _ hγ.le hav hvb
+        exact clamp_key_le_path a b γ _ _ hγ.le hav hvb
       · rw [Set.indicator_of_notMem hmemE]
         simp only [zero_mul]
-        exact clamp_mul_nonneg a b γ _ _
+        exact clamp_mul_nonneg_path a b γ _ _
     exact integral_mono (hterm1E i hi) hdiff_int hpt
   have hsum_le : ∑ i ∈ t, P[fun ω =>
     ({ω : Ω | a ≤ ∑ j ∈ t, ξ j ω ∧ ∑ j ∈ t, ξ j ω ≤ b}.indicator
@@ -3016,15 +3271,15 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
         simp only [zero_mul]
         exact neg_nonpos.mpr (abs_nonneg _)
     exact integral_mono hintN hintK hpt
-  have hquarter := integral_concH_ge_quarter hmem hvar_lo hγ hγ3
-  have hconc := integral_abs_concH_sub_le hindep hmem hγ hγ3
+  have hquarter := integral_concH_ge_quarter_path hmem hvar_lo hγ hγ3
+  have hconc := integral_abs_concH_sub_le_path hindep hmem hγ hγ3
   -- upper bound
   have hmem2V : MemLp (fun ω => ∑ j ∈ t, ξ j ω) 2 P :=
     memLp_finsetSum t
       (fun j hj => (hmem j hj).mono_exponent (by norm_num))
   have hVabs1 : P[fun ω => |∑ j ∈ t, ξ j ω|] ≤ 1 := by
-    have h1 := integral_abs_le_sqrt_integral_sq hmem2V
-    have hN7 := integral_sq_finsetSum_of_iIndepFun hindep
+    have h1 := integral_abs_le_sqrt_integral_sq_path hmem2V
+    have hN7 := integral_sq_finsetSum_of_iIndepFun_path hindep
       (fun j hj => (hmem j hj).mono_exponent (by norm_num)) hmean
     rw [hN7] at h1
     have h3 : Real.sqrt (∑ j ∈ t, P[fun ω => (ξ j ω) ^ 2]) ≤ 1 := by
@@ -3052,13 +3307,13 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
           abs_mul _ _
         _ ≤ |∑ i ∈ t, ξ i ω| * ((b - a) / 2 + γ) :=
           mul_le_mul_of_nonneg_left
-            (abs_clampFun_le a b γ hab hγ.le _) (abs_nonneg _)
+            (abs_clampFun_le_path a b γ hab hγ.le _) (abs_nonneg _)
         _ = ((b - a) / 2 + γ) * |∑ i ∈ t, ξ i ω| := by ring
     have hintVf : Integrable (fun ω => (∑ i ∈ t, ξ i ω)
       * clampFun a b γ (∑ i ∈ t, ξ i ω)) P := by
       have hfW : AEStronglyMeasurable
         (fun ω => clampFun a b γ (∑ i ∈ t, ξ i ω)) P :=
-        ((clampFun_measurable a b γ).comp hVmeas).aestronglyMeasurable
+        ((clampFun_measurable_path a b γ).comp hVmeas).aestronglyMeasurable
       have hbddW : ∀ᵐ ω ∂P,
         ‖(fun ω => clampFun a b γ (∑ i ∈ t, ξ i ω)) ω‖
           ≤ (b - a) / 2 + γ :=
@@ -3086,15 +3341,18 @@ private lemma measureReal_Icc_finsetSum_le {Ω : Type*}
     mul_le_mul_of_nonneg_right hquarter hPE_nn
   linarith [hsub, hK, hJ_le, hupper, h1, hconc]
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[measureReal_Icc_finsetSum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.measureReal_Icc_finsetSum_le := @_root_.measureReal_Icc_finsetSum_le_path
+
 
 /--
 [measureReal_window_finsetSum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma measureReal_window_finsetSum_le {Ω : Type*}
+private lemma measureReal_window_finsetSum_le_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hmeas : ∀ j, Measurable (ξ j))
   (hindep : iIndepFun ξ P) {t : Finset ℕ}
@@ -3119,76 +3377,91 @@ private lemma measureReal_window_finsetSum_le {Ω : Type*}
     · rintro ⟨h1, h2⟩
       constructor <;> linarith
   rw [hEq]
-  have h := measureReal_Icc_finsetSum_le hmeas hindep hmem hmean
+  have h := measureReal_Icc_finsetSum_le_path hmeas hindep hmem hmean
     hvar_lo hvar_hi hγ hγ3 (a := z - r) (b := z + r) (by linarith)
   have heq : (2:ℝ) * ((z + r) - (z - r)) + 8 * γ = 4 * r + 8 * γ := by
     ring
   rwa [heq] at h
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[measureReal_window_finsetSum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.measureReal_window_finsetSum_le := @_root_.measureReal_window_finsetSum_le_path
+
 
 /--
 [probReal_le_one'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma probReal_le_one' {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+private lemma probReal_le_one'_path {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   [IsProbabilityMeasure P] (s : Set Ω) : P.real s ≤ 1 := by
   rw [← probReal_univ (μ := P)]
   exact measureReal_mono (Set.subset_univ _) (measure_ne_top _ _)
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[probReal_le_one'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.probReal_le_one' := @_root_.probReal_le_one'_path
+
 
 /--
 [abs_sub_le_one_of_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma abs_sub_le_one_of_unit {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+private lemma abs_sub_le_one_of_unit_path {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
   (hb0 : 0 ≤ b) (hb1 : b ≤ 1) : |a - b| ≤ 1 := by
   rw [abs_le]
   constructor <;> linarith
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[abs_sub_le_one_of_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.abs_sub_le_one_of_unit := @_root_.abs_sub_le_one_of_unit_path
+
 
 /--
 [measurable_steinSolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma measurable_steinSolution (z : ℝ) :
+private lemma measurable_steinSolution_path (z : ℝ) :
   Measurable (steinSolution z) :=
-  (continuous_steinSolution z).measurable
+  (continuous_steinSolution_path z).measurable
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[measurable_steinSolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.measurable_steinSolution := @_root_.measurable_steinSolution_path
+
 
 /--
 [steinSolution_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolution_norm_le (z : ℝ) :
+private lemma steinSolution_norm_le_path (z : ℝ) :
   ∀ x, ‖steinSolution z x‖ ≤ 2 := by
   intro x
-  rw [Real.norm_eq_abs, abs_of_nonneg (steinSolution_nonneg z x)]
-  exact steinSolution_le_two z x
+  rw [Real.norm_eq_abs, abs_of_nonneg (steinSolution_nonneg_path z x)]
+  exact steinSolution_le_two_path z x
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolution_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolution_norm_le := @_root_.steinSolution_norm_le_path
+
 
 /--
 [measurable_steinSolutionDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma measurable_steinSolutionDeriv (z : ℝ) :
+private lemma measurable_steinSolutionDeriv_path (z : ℝ) :
   Measurable (steinSolutionDeriv z) := by
   have h1 : Measurable (fun w : ℝ => w * steinSolution z w) :=
-    measurable_id.mul (measurable_steinSolution z)
+    measurable_id.mul (measurable_steinSolution_path z)
   have h2 : Measurable (fun w : ℝ => if w ≤ z then (1 : ℝ) else 0) := by
     have h : Measurable ((Set.Iic z).indicator (fun _ : ℝ => (1 : ℝ))) :=
       Measurable.indicator measurable_const measurableSet_Iic
@@ -3212,29 +3485,35 @@ private lemma measurable_steinSolutionDeriv (z : ℝ) :
   rw [heq]
   exact h3.sub measurable_const
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[measurable_steinSolutionDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.measurable_steinSolutionDeriv := @_root_.measurable_steinSolutionDeriv_path
+
 
 /--
 [steinSolutionDeriv_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma steinSolutionDeriv_norm_le (z : ℝ) :
+private lemma steinSolutionDeriv_norm_le_path (z : ℝ) :
   ∀ x, ‖steinSolutionDeriv z x‖ ≤ 1 := by
   intro x
   rw [Real.norm_eq_abs]
-  exact abs_steinSolutionDeriv_le_one z x
+  exact abs_steinSolutionDeriv_le_one_path z x
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[steinSolutionDeriv_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.steinSolutionDeriv_norm_le := @_root_.steinSolutionDeriv_norm_le_path
+
 
 /--
 [stein_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stein_identity {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+private lemma stein_identity_path {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hmeas : ∀ j, Measurable (ξ j))
   {t : Finset ℕ} (hmem : ∀ j ∈ t, MemLp (ξ j) 3 P) (z : ℝ) :
@@ -3246,16 +3525,16 @@ private lemma stein_identity {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     Finset.measurable_sum t (fun j _ => hmeas j)
   have hD : Integrable (fun ω => steinSolutionDeriv z (∑ j ∈ t, ξ j ω)) P :=
     Integrable.of_bound
-      ((measurable_steinSolutionDeriv z).comp hWmeas).aestronglyMeasurable 1
-      (Filter.Eventually.of_forall (fun ω => steinSolutionDeriv_norm_le z _))
+      ((measurable_steinSolutionDeriv_path z).comp hWmeas).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall (fun ω => steinSolutionDeriv_norm_le_path z _))
   have hWint : Integrable (fun ω => ∑ j ∈ t, ξ j ω) P :=
     integrable_finsetSum t (fun j hj => by
       have h1 : MemLp (ξ j) 1 P := (hmem j hj).mono_exponent (by norm_num)
       exact memLp_one_iff_integrable.mp h1)
   have hWf : Integrable (fun ω => (∑ j ∈ t, ξ j ω)
     * steinSolution z (∑ j ∈ t, ξ j ω)) P :=
-    hWint.mul_bdd ((measurable_steinSolution z).comp hWmeas).aestronglyMeasurable
-      (Filter.Eventually.of_forall (fun ω => steinSolution_norm_le z _))
+    hWint.mul_bdd ((measurable_steinSolution_path z).comp hWmeas).aestronglyMeasurable
+      (Filter.Eventually.of_forall (fun ω => steinSolution_norm_le_path z _))
   have hE : MeasurableSet {ω : Ω | ∑ j ∈ t, ξ j ω ≤ z} := by
     have hEq : {ω : Ω | ∑ j ∈ t, ξ j ω ≤ z}
       = (fun ω => ∑ j ∈ t, ξ j ω) ⁻¹' (Set.Iic z) := by
@@ -3280,7 +3559,7 @@ private lemma stein_identity {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     = (fun ω => ({ω : Ω | ∑ j ∈ t, ξ j ω ≤ z}.indicator
       (1 : Ω → ℝ)) ω - stdNormalCDF z) := by
     funext ω
-    rw [steinSolutionDeriv_sub]
+    rw [steinSolutionDeriv_sub_path]
     by_cases hw : ω ∈ {ω : Ω | ∑ j ∈ t, ξ j ω ≤ z}
     · have hw' : ∑ j ∈ t, ξ j ω ≤ z := hw
       rw [Set.indicator_of_mem hw]
@@ -3294,15 +3573,18 @@ private lemma stein_identity {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     one_smul] at hDsub
   exact hDsub
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stein_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stein_identity := @_root_.stein_identity_path
+
 
 /--
 [stein_term_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stein_term_bound {Ω : Type*} [MeasurableSpace Ω]
+private lemma stein_term_bound_path {Ω : Type*} [MeasurableSpace Ω]
   {P : Measure Ω} [IsProbabilityMeasure P] {ξ V : Ω → ℝ}
   (hξmeas : Measurable ξ) (hVmeas : Measurable V)
   (hindep : ξ ⟂ᵢ[P] V) (hξmem : MemLp ξ 3 P)
@@ -3339,16 +3621,16 @@ private lemma stein_term_bound {Ω : Type*} [MeasurableSpace Ω]
     integral_nonneg (fun ω => pow_nonneg (abs_nonneg _) _)
   have hLyap : P[fun ω => (ξ ω) ^ 2] * P[fun ω => |ξ ω|]
     ≤ P[fun ω => |ξ ω| ^ 3] :=
-    integral_sq_mul_integral_abs_le hξmem
+    integral_sq_mul_integral_abs_le_path hξmem
   have hVξmeas : Measurable (fun ω => V ω + ξ ω) := hVmeas.add hξmeas
   have hgW : Integrable (fun ω => steinSolutionDeriv z (V ω + ξ ω)) P :=
     Integrable.of_bound
-      ((measurable_steinSolutionDeriv z).comp hVξmeas).aestronglyMeasurable 1
-      (Filter.Eventually.of_forall (fun ω => steinSolutionDeriv_norm_le z _))
+      ((measurable_steinSolutionDeriv_path z).comp hVξmeas).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall (fun ω => steinSolutionDeriv_norm_le_path z _))
   have hgV : Integrable (fun ω => steinSolutionDeriv z (V ω)) P :=
     Integrable.of_bound
-      ((measurable_steinSolutionDeriv z).comp hVmeas).aestronglyMeasurable 1
-      (Filter.Eventually.of_forall (fun ω => steinSolutionDeriv_norm_le z _))
+      ((measurable_steinSolutionDeriv_path z).comp hVmeas).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall (fun ω => steinSolutionDeriv_norm_le_path z _))
   have hfade : Measurable (fun ω => |V ω - z|) :=
     continuous_abs.measurable.comp (hVmeas.sub_const z)
   have hgade : Measurable (fun ω => |ξ ω|) :=
@@ -3410,10 +3692,10 @@ private lemma stein_term_bound {Ω : Type*} [MeasurableSpace Ω]
   have hk3 : Integrable (fun ω => |ξ ω| ^ (2 + 1)) P := by
     simpa using hξint3
   have hBnn : 0 ≤ 8 * γ := mul_nonneg (by norm_num) hγ
-  have hW0raw := integral_pow_mul_window_le (ξ := ξ) (V := V)
+  have hW0raw := integral_pow_mul_window_le_path (ξ := ξ) (V := V)
     (z := z) (A := 4) (B := 8 * γ) (k := 0) hξmeas hVmeas hindep
     (by norm_num) hBnn hwin hk0 hk1
-  have hW2raw := integral_pow_mul_window_le (ξ := ξ) (V := V)
+  have hW2raw := integral_pow_mul_window_le_path (ξ := ξ) (V := V)
     (z := z) (A := 4) (B := 8 * γ) (k := 2) hξmeas hVmeas hindep
     (by norm_num) hBnn hwin hk2 hk3
   have hPow0 : P[fun ω => |ξ ω| ^ 0] = 1 := by
@@ -3444,7 +3726,7 @@ private lemma stein_term_bound {Ω : Type*} [MeasurableSpace Ω]
   have hpt1 : ∀ ω, |steinSolutionDeriv z (V ω + ξ ω)
     - steinSolutionDeriv z (V ω)|
     ≤ (|V ω| + 2) * |ξ ω| + steinWindow (V ω) (ξ ω) z :=
-    fun ω => steinSolutionDeriv_sub_le z (V ω) (ξ ω)
+    fun ω => steinSolutionDeriv_sub_le_path z (V ω) (ξ ω)
   have heb1 : (fun ω => (|V ω| + 2) * |ξ ω| + steinWindow (V ω) (ξ ω) z)
     = (fun ω => (|V ω| * |ξ ω| + 2 * |ξ ω|)
       + (if |V ω - z| ≤ |ξ ω| then (1 : ℝ) else 0)) := by
@@ -3538,7 +3820,7 @@ private lemma stein_term_bound {Ω : Type*} [MeasurableSpace Ω]
     ≤ |V ω| * |ξ ω| ^ 3 + 2 * |ξ ω| ^ 3
       + 2 * (|ξ ω| ^ 2
         * (if |V ω - z| ≤ |ξ ω| then (1 : ℝ) else 0)) := fun ω => by
-    have hT := steinSolution_taylor_le z (V ω) (ξ ω)
+    have hT := steinSolution_taylor_le_path z (V ω) (ξ ω)
     have eW : steinWindow (V ω) (ξ ω) z
       = (if |V ω - z| ≤ |ξ ω| then (1 : ℝ) else 0) := rfl
     rw [abs_mul]
@@ -3571,11 +3853,11 @@ private lemma stein_term_bound {Ω : Type*} [MeasurableSpace Ω]
   have hξD_meas : Measurable (fun ω => ξ ω * (steinSolution z (V ω + ξ ω)
     - steinSolution z (V ω) - ξ ω * steinSolutionDeriv z (V ω))) := by
     have hfW : Measurable (fun ω => steinSolution z (V ω + ξ ω)) :=
-      (measurable_steinSolution z).comp hVξmeas
+      (measurable_steinSolution_path z).comp hVξmeas
     have hfV : Measurable (fun ω => steinSolution z (V ω)) :=
-      (measurable_steinSolution z).comp hVmeas
+      (measurable_steinSolution_path z).comp hVmeas
     have hgV : Measurable (fun ω => steinSolutionDeriv z (V ω)) :=
-      (measurable_steinSolutionDeriv z).comp hVmeas
+      (measurable_steinSolutionDeriv_path z).comp hVmeas
     have hξg : Measurable
       (fun ω => ξ ω * steinSolutionDeriv z (V ω)) :=
       hξmeas.mul hgV
@@ -3680,15 +3962,18 @@ private lemma stein_term_bound {Ω : Type*} [MeasurableSpace Ω]
     _ = 18 * P[fun ω => |ξ ω| ^ 3]
       + 24 * γ * P[fun ω => (ξ ω) ^ 2] := by ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stein_term_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stein_term_bound := @_root_.stein_term_bound_path
+
 
 /--
 [stein_leaveOneOut_term_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma stein_leaveOneOut_term_eq {Ω : Type*}
+private lemma stein_leaveOneOut_term_eq_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hmeas : ∀ j, Measurable (ξ j))
   (hindep : iIndepFun ξ P) {s : Finset ℕ}
@@ -3726,23 +4011,23 @@ private lemma stein_leaveOneOut_term_eq {Ω : Type*}
     memLp_one_iff_integrable.mp hξmem1
   have hfWae : AEStronglyMeasurable
     (fun ω => steinSolution z (∑ j ∈ s, ξ j ω)) P :=
-    ((measurable_steinSolution z).comp hWmeas).aestronglyMeasurable
+    ((measurable_steinSolution_path z).comp hWmeas).aestronglyMeasurable
   have hfWbd : ∀ᵐ ω ∂P,
     ‖(fun ω => steinSolution z (∑ j ∈ s, ξ j ω)) ω‖ ≤ 2 :=
     Filter.Eventually.of_forall
-      (fun ω => steinSolution_norm_le z _)
+      (fun ω => steinSolution_norm_le_path z _)
   have hξfW : Integrable
     (fun ω => ξ i ω * steinSolution z (∑ j ∈ s, ξ j ω)) P :=
     hξint.mul_bdd hfWae hfWbd
   have hfVae : AEStronglyMeasurable
     (fun ω => steinSolution z
       (∑ j ∈ s.erase i, ξ j ω)) P :=
-    ((measurable_steinSolution z).comp hVmeas).aestronglyMeasurable
+    ((measurable_steinSolution_path z).comp hVmeas).aestronglyMeasurable
   have hfVbd : ∀ᵐ ω ∂P,
     ‖(fun ω => steinSolution z
       (∑ j ∈ s.erase i, ξ j ω)) ω‖ ≤ 2 :=
     Filter.Eventually.of_forall
-      (fun ω => steinSolution_norm_le z _)
+      (fun ω => steinSolution_norm_le_path z _)
   have hξfV : Integrable
     (fun ω => ξ i ω * steinSolution z
       (∑ j ∈ s.erase i, ξ j ω)) P :=
@@ -3766,13 +4051,13 @@ private lemma stein_leaveOneOut_term_eq {Ω : Type*}
   have hgVae : AEStronglyMeasurable
     (fun ω => steinSolutionDeriv z
       (∑ j ∈ s.erase i, ξ j ω)) P :=
-    ((measurable_steinSolutionDeriv z).comp
+    ((measurable_steinSolutionDeriv_path z).comp
       hVmeas).aestronglyMeasurable
   have hgVbd : ∀ᵐ ω ∂P,
     ‖(fun ω => steinSolutionDeriv z
       (∑ j ∈ s.erase i, ξ j ω)) ω‖ ≤ 1 :=
     Filter.Eventually.of_forall
-      (fun ω => steinSolutionDeriv_norm_le z _)
+      (fun ω => steinSolutionDeriv_norm_le_path z _)
   have hB : Integrable (fun ω => (ξ i ω) ^ 2
     * steinSolutionDeriv z (∑ j ∈ s.erase i, ξ j ω)) P :=
     hξsq.mul_bdd hgVae hgVbd
@@ -3790,7 +4075,7 @@ private lemma stein_leaveOneOut_term_eq {Ω : Type*}
   have hφ : Measurable (fun x : ℝ => x ^ 2) :=
     measurable_id.pow_const 2
   have hψ : Measurable (steinSolutionDeriv z) :=
-    measurable_steinSolutionDeriv z
+    measurable_steinSolutionDeriv_path z
   have hcomp := hindep_iV.comp hφ hψ
   have hX : AEStronglyMeasurable
     ((fun x : ℝ => x ^ 2) ∘ ξ i) P :=
@@ -3855,15 +4140,18 @@ private lemma stein_leaveOneOut_term_eq {Ω : Type*}
   rw [eDf, hCeq, hBeq]
   ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[stein_leaveOneOut_term_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.stein_leaveOneOut_term_eq := @_root_.stein_leaveOneOut_term_eq_path
+
 
 /--
 [berry_esseen_finsetSum_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma berry_esseen_finsetSum_pos {Ω : Type*}
+private lemma berry_esseen_finsetSum_pos_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hmeas : ∀ j, Measurable (ξ j))
   (hindep : iIndepFun ξ P) {s : Finset ℕ}
@@ -3900,7 +4188,7 @@ private lemma berry_esseen_finsetSum_pos {Ω : Type*}
       exact le_trans h hγ3
     have hsq_bound : P[fun ω => (ξ i ω) ^ 2]
       ≤ 1 / 4 + 2 * P[fun ω => |ξ i ω| ^ 3] :=
-      integral_sq_le_quarter_add (hmem i hi)
+      integral_sq_le_quarter_add_path (hmem i hi)
     have hsq_half : P[fun ω => (ξ i ω) ^ 2] ≤ 1 / 2 := by
       linarith [hsq_bound, h3i, hγle]
     have h2nn : ∀ j ∈ s,
@@ -3942,7 +4230,7 @@ private lemma berry_esseen_finsetSum_pos {Ω : Type*}
     have hwin : ∀ r : ℝ, 0 ≤ r →
       P.real {ω | |(∑ j ∈ s.erase i, ξ j ω) - z| ≤ r}
         ≤ 4 * r + 8 * γ :=
-      fun r hr => measureReal_window_finsetSum_le hmeas
+      fun r hr => measureReal_window_finsetSum_le_path hmeas
         hindep hmem_erase hmean_erase hvar_lo hvar_hi
         hγpos hγ3_erase z r hr
     have hmem2_erase : ∀ j ∈ s.erase i,
@@ -3956,10 +4244,10 @@ private lemma berry_esseen_finsetSum_pos {Ω : Type*}
     have hVabs1 : P[fun ω => |∑ j ∈ s.erase i, ξ j ω|]
       ≤ Real.sqrt
         (P[fun ω => (∑ j ∈ s.erase i, ξ j ω) ^ 2]) :=
-      integral_abs_le_sqrt_integral_sq hVmem2
+      integral_abs_le_sqrt_integral_sq_path hVmem2
     have hN7 : P[fun ω => (∑ j ∈ s.erase i, ξ j ω) ^ 2]
       = ∑ j ∈ s.erase i, P[fun ω => (ξ j ω) ^ 2] :=
-      integral_sq_finsetSum_of_iIndepFun hindep
+      integral_sq_finsetSum_of_iIndepFun_path hindep
         hmem2_erase hmean_erase
     have hVsq_le : P[fun ω =>
       (∑ j ∈ s.erase i, ξ j ω) ^ 2] ≤ 1 := by
@@ -3996,16 +4284,16 @@ private lemma berry_esseen_finsetSum_pos {Ω : Type*}
       (fun ω => ∑ j ∈ s.erase i, ξ j ω) := by
       have h := hindep_fun.symm
       rwa [heq_fun] at h
-    exact stein_term_bound (hmeas i) hVmeas hindep_iV
+    exact stein_term_bound_path (hmeas i) hVmeas hindep_iV
       (hmem i hi) hVint hVabs hγpos.le hwin
   have hint : ∀ i ∈ s, Integrable (ξ i) P := by
     intro i hi
     have h1 : MemLp (ξ i) 1 P :=
       (hmem i hi).mono_exponent (by norm_num)
     exact memLp_one_iff_integrable.mp h1
-  have hN8 := integral_sum_mul_eq_sum_leaveOneOut hmeas
-    hindep hint hmean (measurable_steinSolution z)
-    (steinSolution_norm_le z)
+  have hN8 := integral_sum_mul_eq_sum_leaveOneOut_path hmeas
+    hindep hint hmean (measurable_steinSolution_path z)
+    (steinSolution_norm_le_path z)
   have hN8pt : P[fun ω => (∑ i ∈ s, ξ i ω)
     * steinSolution z (∑ i ∈ s, ξ i ω)]
     = ∑ i ∈ s, P[fun ω => ξ i ω * (steinSolution z
@@ -4034,7 +4322,7 @@ private lemma berry_esseen_finsetSum_pos {Ω : Type*}
   have hdecomp : P.real {ω | ∑ j ∈ s, ξ j ω ≤ z}
     - stdNormalCDF z
     = ∑ i ∈ s, T i := by
-    have hstein := stein_identity hmeas hmem z
+    have hstein := stein_identity_path hmeas hmem z
     have hsum : ∑ i ∈ s, T i
       = (∑ i ∈ s, P[fun ω => (ξ i ω) ^ 2]
         * P[fun ω => steinSolutionDeriv z
@@ -4051,7 +4339,7 @@ private lemma berry_esseen_finsetSum_pos {Ω : Type*}
             (∑ j ∈ s, ξ j ω)
             - steinSolution z
               (∑ j ∈ s.erase i, ξ j ω))] :=
-        fun i hi => stein_leaveOneOut_term_eq hmeas
+        fun i hi => stein_leaveOneOut_term_eq_path hmeas
           hindep hmem hi z
       rw [← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl hcongr
@@ -4087,15 +4375,18 @@ private lemma berry_esseen_finsetSum_pos {Ω : Type*}
       exact add_le_add h1 (le_refl _)
     _ = 42 * γ := by ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[berry_esseen_finsetSum_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.berry_esseen_finsetSum_pos := @_root_.berry_esseen_finsetSum_pos_path
+
 
 /--
 [berry_esseen_finsetSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-private lemma berry_esseen_finsetSum {Ω : Type*}
+private lemma berry_esseen_finsetSum_path {Ω : Type*}
   [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ} (hmeas : ∀ j, Measurable (ξ j))
   (hindep : iIndepFun ξ P) {s : Finset ℕ}
@@ -4110,13 +4401,13 @@ private lemma berry_esseen_finsetSum {Ω : Type*}
   by_cases hbig : 1 / 8 < γ
   · have hP0 : 0 ≤ P.real {ω | ∑ j ∈ s, ξ j ω ≤ z} := measureReal_nonneg
     have hP1 : P.real {ω | ∑ j ∈ s, ξ j ω ≤ z} ≤ 1 := measureReal_le_one
-    have hΦ0 : 0 ≤ stdNormalCDF z := stdNormalCDF_nonneg z
-    have hΦ1 : stdNormalCDF z ≤ 1 := stdNormalCDF_le_one z
+    have hΦ0 : 0 ≤ stdNormalCDF z := main z
+    have hΦ1 : stdNormalCDF z ≤ 1 := stdNormalCDF_le_one_path z
     rw [abs_sub_le_iff]
     constructor <;> linarith
   · push Not at hbig
     by_cases hpos : 0 < γ
-    · exact berry_esseen_finsetSum_pos hmeas hindep hmem hmean hvar
+    · exact berry_esseen_finsetSum_pos_path hmeas hindep hmem hmean hvar
         hpos hbig hγ3 z
     · push Not at hpos
       have hγ0 : γ = 0 := le_antisymm hpos hγ
@@ -4133,7 +4424,7 @@ private lemma berry_esseen_finsetSum {Ω : Type*}
       have hγ'sum : ∑ j ∈ s, P[fun ω => |ξ j ω| ^ 3] ≤ γ' := by
         have hle : (0 : ℝ) ≤ γ' := le_of_lt hγ'pos
         exact le_trans hγ3 hle
-      have hbound := berry_esseen_finsetSum_pos hmeas hindep
+      have hbound := berry_esseen_finsetSum_pos_path hmeas hindep
         hmem hmean hvar hγ'pos hγ'le hγ'sum z
       have h42 : 42 * γ' ≤ ε := by
         have hle : γ' ≤ ε / 42 := by
@@ -4145,15 +4436,18 @@ private lemma berry_esseen_finsetSum {Ω : Type*}
         _ ≤ ε := h42
         _ = 42 * 0 + ε := by ring
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[berry_esseen_finsetSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.berry_esseen_finsetSum := @_root_.berry_esseen_finsetSum_path
+
 
 /--
 [berry_esseen_finsetSum_gaussian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-lemma berry_esseen_finsetSum_gaussian
+private lemma berry_esseen_finsetSum_gaussian_path
   [MeasurableSpace Ω]
   {P : Measure Ω} [IsProbabilityMeasure P]
   {ξ : ℕ → Ω → ℝ}
@@ -4171,18 +4465,21 @@ lemma berry_esseen_finsetSum_gaussian
   |P.real {ω | ∑ j ∈ s, ξ j ω ≤ z} - (gaussianReal 0 1).real (Iic z)|
     ≤ 42 * γ := by
 -- proof
-  have h := berry_esseen_finsetSum hmeas hindep hmem hmean hvar hγ hγ3 z
+  have h := berry_esseen_finsetSum_path hmeas hindep hmem hmean hvar hγ hγ3 z
   rwa [show stdNormalCDF z = (gaussianReal 0 1).real (Iic z) from rfl] at h
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[berry_esseen_finsetSum_gaussian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.berry_esseen_finsetSum_gaussian := @_root_.berry_esseen_finsetSum_gaussian_path
+
 
 /--
 [berry_esseen_explicit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-lemma berry_esseen_explicit
+private lemma berry_esseen_explicit_path
   [MeasurableSpace Ω]
   {P : Measure Ω} [IsProbabilityMeasure P]
   {X : ℕ → Ω → ℝ}
@@ -4344,21 +4641,24 @@ lemma berry_esseen_explicit
     = P.real {ω | ∑ j ∈ Finset.range n, X j ω / c ≤ x} := by
     rw [hSeq, map_measureReal_apply hWmeas measurableSet_Iic]
     congr 1
-  have hmain := berry_esseen_finsetSum_gaussian (ξ := fun i ω => X i ω / c)
+  have hmain := berry_esseen_finsetSum_gaussian_path (ξ := fun i ω => X i ω / c)
     (s := Finset.range n) (γ := γ) (z := x) hξmeas hξindep hξmem hξmean hvar_sum
     hγnonneg hγ3_sum
   rw [hmap]
   rwa [hγdef, ← mul_div_assoc] at hmain
 
-end MathlibExt.Probability.BerryEsseenWanted
 
-namespace MathlibExt.Probability.BerryEsseenWanted
+/--
+[berry_esseen_explicit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
+-/
+public abbrev MathlibExt.Probability.BerryEsseenWanted.berry_esseen_explicit := @_root_.berry_esseen_explicit_path
+
 
 /--
 [berry_esseen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/BerryEsseen.lean)
 -/
 @[path]
-lemma berry_esseen
+private lemma berry_esseen_path
   :
 -- imply
   ∃ C : ℝ, 0 < C ∧
@@ -4379,10 +4679,8 @@ lemma berry_esseen
 -- proof
   refine ⟨42, by norm_num, ?_⟩
   intro Ω _ P _ X hXmeas hXindep hXid _ hXmem hXmean hXvar n hn x
-  exact berry_esseen_explicit hXmeas hXindep hXid hXmem hXmean hXvar hn
-end MathlibExt.Probability.BerryEsseenWanted
-
+  exact berry_esseen_explicit_path hXmeas hXindep hXid hXmem hXmean hXvar hn
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

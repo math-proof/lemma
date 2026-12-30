@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Real Set Measure Filter
 open scoped ENNReal NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [tsum_geometric_tail_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
 -/
 @[path]
-lemma tsum_geometric_tail_le
+private lemma main
   {r : ℝ}
 -- given
   (hr0 : 0 ≤ r)
@@ -25,11 +28,17 @@ lemma tsum_geometric_tail_le
   rw [inv_le_comm₀ (by linarith : (0 : ℝ) < 1 - r) (by positivity)]
   linarith
 
+
+/--
+[tsum_geometric_tail_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
+-/
+public abbrev tsum_geometric_tail_le := @_root_.main
+
 /--
 [lemma_1_10_moment_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
 -/
 @[path]
-lemma lemma_1_10_moment_bound
+private lemma lemma_1_10_moment_bound_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -128,11 +137,17 @@ lemma lemma_1_10_moment_bound
             _ = lambda ^ k := by ring
         _ = lambda ^ k * ↑k.factorial := by rw [Real.rpow_natCast]
 
+
+/--
+[lemma_1_10_moment_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
+-/
+public abbrev lemma_1_10_moment_bound := @_root_.lemma_1_10_moment_bound_path
+
 /--
 [lemma_1_10_moment_root_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
 -/
 @[path]
-lemma lemma_1_10_moment_root_bound
+private lemma lemma_1_10_moment_root_bound_path
   {l : ℝ}
   {k : ℕ}
   {E : ℝ}
@@ -160,11 +175,17 @@ lemma lemma_1_10_moment_root_bound
   have h3 : (l * k : ℝ) ≤ 2 * l * k := by nlinarith
   exact (h1.trans_eq h2).trans h3
 
+
+/--
+[lemma_1_10_moment_root_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
+-/
+public abbrev lemma_1_10_moment_root_bound := @_root_.lemma_1_10_moment_root_bound_path
+
 /--
 [mgf_taylor_dct_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
 -/
 @[path]
-lemma mgf_taylor_dct_bound
+private lemma mgf_taylor_dct_bound_path
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
   [MeasureTheory.IsProbabilityMeasure μ]
@@ -190,7 +211,7 @@ lemma mgf_taylor_dct_bound
     ∫⁻ ω, ENNReal.ofReal (|X ω| ^ k) ∂μ ≤
       ENNReal.ofReal (lambda ^ k * ↑k.factorial) := by
     intro k hk
-    have h := lemma_1_10_moment_bound (k := k) lambda_pos hX_meas hX_tail hk
+    have h := lemma_1_10_moment_bound_path (k := k) lambda_pos hX_meas hX_tail hk
     simp_rw [rpow_natCast] at h
     exact h
   have int_abs_bound : ∀ k : ℕ, 1 ≤ k →
@@ -317,11 +338,17 @@ lemma mgf_taylor_dct_bound
     (summable_geometric_of_lt_one hsl_pos hsl_lt_one).comp_injective (fun a b h => by omega)
   linarith [Summable.tsum_mono h_sum_shifted h_sum_geom h_bound]
 
+
+/--
+[mgf_taylor_dct_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
+-/
+public abbrev mgf_taylor_dct_bound := @_root_.mgf_taylor_dct_bound_path
+
 /--
 [mgf_bound_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
 -/
 @[path]
-lemma mgf_bound_pos
+private lemma mgf_bound_pos_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -338,7 +365,7 @@ lemma mgf_bound_pos
 -- imply
   ∫ ω, Real.exp (s * X ω) ∂μ ≤ Real.exp (2 * s ^ 2 * lambda ^ 2) := by
 -- proof
-  have hR := mgf_taylor_dct_bound hX_meas hlam hX_tail hX_centered hs_pos s_le
+  have hR := mgf_taylor_dct_bound_path hX_meas hlam hX_tail hX_centered hs_pos s_le
   have hslam : s * lambda ≤ 1 / 2 := by
     have h := mul_le_mul_of_nonneg_right s_le (le_of_lt hlam)
     have : 1 / (2 * lambda) * lambda = 1 / 2 := by field_simp
@@ -346,16 +373,22 @@ lemma mgf_bound_pos
   have hsl0 : 0 ≤ s * lambda := by positivity
   calc ∫ ω, Real.exp (s * X ω) ∂μ
     ≤ 1 + ∑' (k : ℕ), (s * lambda) ^ (k + 2) := hR
-    _ ≤ 1 + 2 * (s * lambda) ^ 2 := by linarith [tsum_geometric_tail_le hsl0 hslam]
+    _ ≤ 1 + 2 * (s * lambda) ^ 2 := by linarith [main hsl0 hslam]
     _ = 1 + 2 * s ^ 2 * lambda ^ 2 := by ring
     _ ≤ Real.exp (2 * s ^ 2 * lambda ^ 2) := by
       linarith [add_one_le_exp (2 * s ^ 2 * lambda ^ 2)]
+
+
+/--
+[mgf_bound_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
+-/
+public abbrev mgf_bound_pos := @_root_.mgf_bound_pos_path
 
 /--
 [lemma_1_10_mgf_bound_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
 -/
 @[path]
-lemma lemma_1_10_mgf_bound_integral
+private lemma lemma_1_10_mgf_bound_integral_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -383,19 +416,25 @@ lemma lemma_1_10_mgf_bound_integral
       intro t ht; simp only [Pi.neg_apply, abs_neg]; exact hX_tail t ht
     have hX_centered' : ∫ ω, (-X) ω ∂μ = 0 := by simp [integral_neg, hX_centered]
     have hX_meas' : AEStronglyMeasurable (-X) μ := hX_meas.neg
-    have h := mgf_bound_pos (s := -s) hlam hX_meas' hX_tail' hX_centered' hs' hs_le'
+    have h := mgf_bound_pos_path (s := -s) hlam hX_meas' hX_tail' hX_centered' hs' hs_le'
     convert h using 2; ring
   ·
     subst hs_zero; simp [integral_const]
   ·
-    exact mgf_bound_pos (s := s) hlam hX_meas hX_tail hX_centered hs_pos
+    exact mgf_bound_pos_path (s := s) hlam hX_meas hX_tail hX_centered hs_pos
       (by rwa [abs_of_pos hs_pos] at hs)
+
+
+/--
+[lemma_1_10_mgf_bound_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
+-/
+public abbrev lemma_1_10_mgf_bound_integral := @_root_.lemma_1_10_mgf_bound_integral_path
 
 /--
 [lemma_1_10](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_10.lean)
 -/
 @[path]
-lemma lemma_1_10
+private lemma lemma_1_10_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -410,10 +449,11 @@ lemma lemma_1_10
   (∀ (k : ℕ), 1 ≤ k → ∫⁻ ω, ENNReal.ofReal (|X ω| ^ (k : ℝ)) ∂μ ≤ ENNReal.ofReal (lambda ^ k * ↑k.factorial)) ∧ (∀ (k : ℕ), 1 ≤ k → ∀ (E_val : ℝ), 0 ≤ E_val → E_val ≤ lambda ^ k * ↑k.factorial → E_val ^ ((k : ℝ)⁻¹) ≤ 2 * lambda * ↑k) ∧ (∀ (s : ℝ), |s| ≤ 1 / (2 * lambda) → ∫ ω, Real.exp (s * X ω) ∂μ ≤ Real.exp (2 * s ^ 2 * lambda ^ 2)) := by
 -- proof
   exact ⟨
-    fun k hk => lemma_1_10_moment_bound (k := k) hlam hX_meas hX_tail hk,
+    fun k hk => lemma_1_10_moment_bound_path (k := k) hlam hX_meas hX_tail hk,
     fun k hk E_val hE0 hE =>
-      lemma_1_10_moment_root_bound (l := lambda) (k := k) (E := E_val) hlam hk hE0 hE,
-    fun s hs => lemma_1_10_mgf_bound_integral (s := s) hlam hX_meas hX_tail hX_centered hs⟩
+      lemma_1_10_moment_root_bound_path (l := lambda) (k := k) (E := E_val) hlam hk hE0 hE,
+    fun s hs => lemma_1_10_mgf_bound_integral_path (s := s) hlam hX_meas hX_tail hX_centered hs⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

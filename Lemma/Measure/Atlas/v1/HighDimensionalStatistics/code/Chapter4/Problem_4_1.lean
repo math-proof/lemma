@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Problem_4_1
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Problem_4_1
 open MeasureTheory Matrix Finset Chapter4 Chapter4.Problem41
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Chapter4.Problem41
 
 /--
 [problem_4_1_part1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Problem_4_1.lean)
 -/
 @[path]
-lemma problem_4_1_part1
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -41,15 +42,19 @@ lemma problem_4_1_part1
   exact le_of_le_of_eq (ENNReal.ofReal_le_ofReal (by norm_num : (0.99 : ℝ) ≤ 1))
     ENNReal.ofReal_one
 
-end Chapter4.Problem41
 
-namespace Chapter4.Problem41
+/--
+[problem_4_1_part1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Problem_4_1.lean)
+-/
+public abbrev Chapter4.Problem41.problem_4_1_part1 := @_root_.main
+
+
 
 /--
 [problem_4_1_part2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Problem_4_1.lean)
 -/
 @[path]
-lemma problem_4_1_part2
+private lemma problem_4_1_part2_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -90,8 +95,7 @@ lemma problem_4_1_part2
   rw [huniv, measure_univ]
   exact le_of_le_of_eq (ENNReal.ofReal_le_ofReal (by norm_num : (0.99 : ℝ) ≤ 1))
     ENNReal.ofReal_one
-end Problem41
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

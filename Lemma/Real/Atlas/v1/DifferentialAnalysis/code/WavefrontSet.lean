@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.DifferentialAnalysis.code.WavefrontSet.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.DifferentialAnalysis.code.WavefrontSet.Part3
 open MeasureTheory Set ConeSupport WavefrontSet
 open scoped SchwartzMap FourierTransform
 open scoped Topology
 open Set
 open scoped SchwartzMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ConeSupport
 
 /--
 [isCompactlySupportedDistribution_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isCompactlySupportedDistribution_sub
+private lemma main
   {n : ℕ}
   {u₁ u₂ : 𝓢'(E n, ℂ)}
 -- given
@@ -38,15 +39,18 @@ lemma isCompactlySupportedDistribution_sub
     exact this (Set.mem_inter hx.1 (Set.mem_union_right K₁ hx.2))
   simp only [UniformConvergenceCLM.sub_apply, hK₁_vanish f hf₁, hK₂_vanish f hf₂, sub_zero]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[isCompactlySupportedDistribution_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.isCompactlySupportedDistribution_sub := @_root_.main
+
 
 /--
 [isCompactlySupportedDistribution_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isCompactlySupportedDistribution_add
+private lemma isCompactlySupportedDistribution_add_path
   {n : ℕ}
   {u₁ u₂ : 𝓢'(E n, ℂ)}
 -- given
@@ -70,15 +74,18 @@ lemma isCompactlySupportedDistribution_add
     exact this (Set.mem_inter hx.1 (Set.mem_union_right K₁ hx.2))
   simp only [UniformConvergenceCLM.add_apply, hK₁_vanish f hf₁, hK₂_vanish f hf₂, add_zero]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[isCompactlySupportedDistribution_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.isCompactlySupportedDistribution_add := @_root_.isCompactlySupportedDistribution_add_path
+
 
 /--
 [isCompactlySupportedDistribution_of_supported_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isCompactlySupportedDistribution_of_supported_at_zero
+private lemma isCompactlySupportedDistribution_of_supported_at_zero_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)}
 -- given
@@ -93,15 +100,18 @@ lemma isCompactlySupportedDistribution_of_supported_at_zero
     Set.mem_inter (Function.mem_support.mpr hfx) (by rw [hx_eq]; exact Set.mem_singleton _)
   rwa [hf] at hmem
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[isCompactlySupportedDistribution_of_supported_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.isCompactlySupportedDistribution_of_supported_at_zero := @_root_.isCompactlySupportedDistribution_of_supported_at_zero_path
+
 
 /--
 [schwDistribConv_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma schwDistribConv_add
+private lemma schwDistribConv_add_path
   {n : ℕ}
   {v : 𝓢'(E n, ℂ)}
   {φ₁ φ₂ : 𝓢(E n, ℂ)} :
@@ -115,15 +125,18 @@ lemma schwDistribConv_add
   ext ψ
   exact map_add v _ _
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[schwDistribConv_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.schwDistribConv_add := @_root_.schwDistribConv_add_path
+
 
 /--
 [convolution_decomp_well_defined](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma convolution_decomp_well_defined
+private lemma convolution_decomp_well_defined_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)}
   {C : ConvolutionSystem n}
@@ -162,15 +175,18 @@ lemma convolution_decomp_well_defined
       rw [add_assoc]
     _ = C.convSchwartz f₂ + C.convCompact g₂ := by rw [← step3]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[convolution_decomp_well_defined](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.convolution_decomp_well_defined := @_root_.convolution_decomp_well_defined_path
+
 
 /--
 [sphereNeg_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma sphereNeg_val
+private lemma sphereNeg_val_path
   {n : ℕ}
   {ω : Sphere n} :
 -- imply
@@ -178,32 +194,38 @@ lemma sphereNeg_val
 -- proof
   rfl
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[sphereNeg_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.sphereNeg_val := @_root_.sphereNeg_val_path
+
 
 /--
 [sphereNeg_sphereNeg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma sphereNeg_sphereNeg
+private lemma sphereNeg_sphereNeg_path
   {n : ℕ}
   {ω : Sphere n} :
 -- imply
   sphereNeg (sphereNeg ω) = ω := by
 -- proof
   apply Subtype.ext
-  simp only [sphereNeg_val, neg_neg]
+  simp only [sphereNeg_val_path, neg_neg]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[sphereNeg_sphereNeg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.sphereNeg_sphereNeg := @_root_.sphereNeg_sphereNeg_path
+
 
 /--
 [mem_negSet_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma mem_negSet_iff
+private lemma mem_negSet_iff_path
   {n : ℕ}
   {S : Set (Sphere n)}
   {ω : Sphere n} :
@@ -212,34 +234,40 @@ lemma mem_negSet_iff
 -- proof
   constructor
   · rintro ⟨ω', hω', rfl⟩
-    rwa [sphereNeg_sphereNeg]
+    rwa [sphereNeg_sphereNeg_path]
   · intro h
-    exact ⟨sphereNeg ω, h, sphereNeg_sphereNeg ω⟩
+    exact ⟨sphereNeg ω, h, sphereNeg_sphereNeg_path ω⟩
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[mem_negSet_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.mem_negSet_iff := @_root_.mem_negSet_iff_path
+
 
 /--
 [neg_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma neg_hasTemperateGrowth
+private lemma neg_hasTemperateGrowth_path
   {n : ℕ} :
 -- imply
   Function.HasTemperateGrowth (Neg.neg : E n → E n) :=
 -- proof
   (ContinuousLinearEquiv.neg ℝ : E n ≃L[ℝ] E n).toContinuousLinearMap.hasTemperateGrowth
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[neg_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.neg_hasTemperateGrowth := @_root_.neg_hasTemperateGrowth_path
+
 
 /--
 [hasTemperateGrowth_comp_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma hasTemperateGrowth_comp_neg
+private lemma hasTemperateGrowth_comp_neg_path
   {n : ℕ}
   {g : E n → ℂ}
 -- given
@@ -247,35 +275,41 @@ lemma hasTemperateGrowth_comp_neg
 -- imply
   Function.HasTemperateGrowth (g ∘ Neg.neg) :=
 -- proof
-  hg.comp neg_hasTemperateGrowth
+  hg.comp neg_hasTemperateGrowth_path
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[hasTemperateGrowth_comp_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.hasTemperateGrowth_comp_neg := @_root_.hasTemperateGrowth_comp_neg_path
+
 
 /--
 [hasTemperateGrowth_neg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma hasTemperateGrowth_neg_iff
+private lemma hasTemperateGrowth_neg_iff_path
   {n : ℕ}
   {g : E n → ℂ} :
 -- imply
   Function.HasTemperateGrowth g ↔ Function.HasTemperateGrowth (g ∘ Neg.neg) :=
 -- proof
-  ⟨hasTemperateGrowth_comp_neg,
+  ⟨hasTemperateGrowth_comp_neg_path,
     fun h => by rw [show g = (g ∘ Neg.neg) ∘ Neg.neg from by ext; simp]
-      exact hasTemperateGrowth_comp_neg h⟩
+      exact hasTemperateGrowth_comp_neg_path h⟩
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[hasTemperateGrowth_neg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.hasTemperateGrowth_neg_iff := @_root_.hasTemperateGrowth_neg_iff_path
+
 
 /--
 [smulLeft_reflection_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma smulLeft_reflection_eq
+private lemma smulLeft_reflection_eq_path
   {n : ℕ}
   {g : E n → ℂ}
   {v : TemperedDistribution (E n) ℂ} :
@@ -294,19 +328,22 @@ lemma smulLeft_reflection_eq
     ContinuousLinearMap.lsmul_apply, SchwartzMap.compCLMOfContinuousLinearEquiv_apply,
     Function.comp, ContinuousLinearEquiv.coe_neg]
     simp [Pi.neg_apply, id]
-  · exact absurd (hasTemperateGrowth_comp_neg h1) h2
+  · exact absurd (hasTemperateGrowth_comp_neg_path h1) h2
   · exact absurd (hasTemperateGrowth_neg_iff.mpr h2) h1
   · simp
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[smulLeft_reflection_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.smulLeft_reflection_eq := @_root_.smulLeft_reflection_eq_path
+
 
 /--
 [reflection_schwartz_coercion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma reflection_schwartz_coercion
+private lemma reflection_schwartz_coercion_path
   {n : ℕ}
   {f : SchwartzMap (E n) ℂ} :
 -- imply
@@ -328,15 +365,18 @@ lemma reflection_schwartz_coercion
     exact ((SchwartzMap.continuous φ).comp continuous_neg).aestronglyMeasurable.smul
       (SchwartzMap.continuous f).aestronglyMeasurable
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[reflection_schwartz_coercion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.reflection_schwartz_coercion := @_root_.reflection_schwartz_coercion_path
+
 
 /--
 [schwartzReflectionCLM_comp_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma schwartzReflectionCLM_comp_self
+private lemma schwartzReflectionCLM_comp_self_path
   {n : ℕ} :
 -- imply
   schwartzReflectionCLM.comp (schwartzReflectionCLM (n := n)) = ContinuousLinearMap.id ℂ _ := by
@@ -346,33 +386,39 @@ lemma schwartzReflectionCLM_comp_self
     schwartzReflectionCLM, SchwartzMap.compCLMOfContinuousLinearEquiv_apply,
     Function.comp, ContinuousLinearEquiv.coe_neg, Pi.neg_apply, id, neg_neg]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[schwartzReflectionCLM_comp_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.schwartzReflectionCLM_comp_self := @_root_.schwartzReflectionCLM_comp_self_path
+
 
 /--
 [reflection_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma reflection_reflection
+private lemma reflection_reflection_path
   {n : ℕ}
   {u : TemperedDistribution (E n) ℂ} :
 -- imply
   reflection (reflection u) = u := by
 -- proof
   simp only [reflection]
-  rw [ContinuousLinearMap.comp_assoc, schwartzReflectionCLM_comp_self,
+  rw [ContinuousLinearMap.comp_assoc, schwartzReflectionCLM_comp_self_path,
     ContinuousLinearMap.comp_id]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[reflection_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.reflection_reflection := @_root_.reflection_reflection_path
+
 
 /--
 [isConicCutoffNear_comp_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isConicCutoffNear_comp_neg
+private lemma isConicCutoffNear_comp_neg_path
   {n : ℕ}
   {g : E n → ℂ}
   {ω : Sphere n}
@@ -393,28 +439,31 @@ lemma isConicCutoffNear_comp_neg
     simp only [Function.comp_apply]
     rw [← smul_neg]
     exact hhom a ha (-x) (neg_ne_zero.mpr hx)
-  · simp only [Function.comp_apply, sphereNeg_val, neg_neg]
+  · simp only [Function.comp_apply, sphereNeg_val_path, neg_neg]
     exact hψω
   · intro x hx
     simp only [Function.comp_apply]
     exact hagree (-x) (by rwa [norm_neg])
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[isConicCutoffNear_comp_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.isConicCutoffNear_comp_neg := @_root_.isConicCutoffNear_comp_neg_path
+
 
 /--
 [css_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma css_reflection
+private lemma css_reflection_path
   {n : ℕ}
   {v : TemperedDistribution (E n) ℂ} :
 -- imply
   ConicSingularSupportSphere (reflection v) = negSet (ConicSingularSupportSphere v) := by
 -- proof
   ext ω
-  rw [mem_negSet_iff]
+  rw [mem_negSet_iff_path]
   simp only [ConicSingularSupportSphere, mem_setOf_eq]
   constructor
   ·
@@ -422,36 +471,39 @@ lemma css_reflection
     apply hω
     obtain ⟨g, hg_conic, f, hf⟩ := hcontra
     refine ⟨g ∘ Neg.neg, ?_, ?_⟩
-    · have := isConicCutoffNear_comp_neg hg_conic
-      rwa [sphereNeg_sphereNeg] at this
-    · rw [smulLeft_reflection_eq]
+    · have := isConicCutoffNear_comp_neg_path hg_conic
+      rwa [sphereNeg_sphereNeg_path] at this
+    · rw [smulLeft_reflection_eq_path]
       have hgg : (g ∘ Neg.neg) ∘ Neg.neg = g := by ext; simp
       rw [hgg, hf]
-      exact ⟨schwartzReflectionCLM f, reflection_schwartz_coercion f⟩
+      exact ⟨schwartzReflectionCLM f, reflection_schwartz_coercion_path f⟩
   ·
     intro hω hcontra
     apply hω
     obtain ⟨g, hg_conic, f, hf⟩ := hcontra
-    refine ⟨g ∘ Neg.neg, isConicCutoffNear_comp_neg hg_conic, ?_⟩
+    refine ⟨g ∘ Neg.neg, isConicCutoffNear_comp_neg_path hg_conic, ?_⟩
     have h1 : reflection (TemperedDistribution.smulLeftCLM ℂ (g ∘ Neg.neg) v) = ↑f := by
       show (TemperedDistribution.smulLeftCLM ℂ (g ∘ Neg.neg) v).comp schwartzReflectionCLM =
         (f : 𝓢'(E n, ℂ))
-      rwa [← smulLeft_reflection_eq]
+      rwa [← smulLeft_reflection_eq_path]
     have h2 : TemperedDistribution.smulLeftCLM ℂ (g ∘ Neg.neg) v = reflection (↑f) := by
       have h3 := congr_arg reflection h1
-      rwa [reflection_reflection] at h3
+      rwa [reflection_reflection_path] at h3
     rw [h2]
-    exact ⟨schwartzReflectionCLM f, reflection_schwartz_coercion f⟩
+    exact ⟨schwartzReflectionCLM f, reflection_schwartz_coercion_path f⟩
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[css_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.css_reflection := @_root_.css_reflection_path
+
 
 /--
 [norm_smul_sub_smul_lower_bound'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma norm_smul_sub_smul_lower_bound'
+private lemma norm_smul_sub_smul_lower_bound'_path
   {n : ℕ}
   {X Y : E n}
   {r s : ℝ}
@@ -479,15 +531,18 @@ lemma norm_smul_sub_smul_lower_bound'
     linarith [neg_abs_le (inner (𝕜 := ℝ) X Y)]
   nlinarith [sq_nonneg (r - s)]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[norm_smul_sub_smul_lower_bound'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.norm_smul_sub_smul_lower_bound' := @_root_.norm_smul_sub_smul_lower_bound'_path
+
 
 /--
 [conicCutoff_direction_separation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma conicCutoff_direction_separation
+private lemma conicCutoff_direction_separation_path
   {n : ℕ}
   {g : E n → ℂ}
   {ω : Sphere n}
@@ -515,15 +570,18 @@ lemma conicCutoff_direction_separation
     linarith [norm_sub_rev (↑(directionOf x hx) : E n) (↑(directionOf y hy) : E n)]
   exact hy_dir (hthick hy_in_thick)
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[conicCutoff_direction_separation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.conicCutoff_direction_separation := @_root_.conicCutoff_direction_separation_path
+
 
 /--
 [coneSeparation_estimate_conic_cutoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma coneSeparation_estimate_conic_cutoff
+private lemma coneSeparation_estimate_conic_cutoff_path
   {n : ℕ}
   {g : E n → ℂ}
   {ω : Sphere n}
@@ -539,7 +597,7 @@ lemma coneSeparation_estimate_conic_cutoff
   ∃ (c : ℝ), 0 < c ∧ ∀ (x y : E n), g x ≠ 0 → (hy : y ≠ 0) → directionOf y hy ∉ Γ → ε ≤ ‖y‖ → c * (‖x‖ + ‖y‖) ≤ ‖x - y‖ := by
 -- proof
   obtain ⟨_, _, _, R₀, hR₀, hsupp, _⟩ := hg.2
-  obtain ⟨δ, hδ, hsep⟩ := conicCutoff_direction_separation g ω hg Γ hωΓ hΓ_open hdir_in
+  obtain ⟨δ, hδ, hsep⟩ := conicCutoff_direction_separation_path g ω hg Γ hωΓ hΓ_open hdir_in
   refine ⟨δ / 2, by positivity, fun x y hgx hy hdir hεy => ?_⟩
   have hx_ne : x ≠ 0 := by
     intro h; subst h
@@ -561,18 +619,21 @@ lemma coneSeparation_estimate_conic_cutoff
       gcongr
       exact hsep x hgx hx_ne y hy hdir
     _ ≤ ‖‖x‖ • (directionOf x hx_ne : E n) - ‖y‖ • (directionOf y hy : E n)‖ :=
-      norm_smul_sub_smul_lower_bound' _ _ hdir_x hdir_y _ _ (le_of_lt hx_pos) (le_of_lt hy_pos)
+      norm_smul_sub_smul_lower_bound'_path _ _ hdir_x hdir_y _ _ (le_of_lt hx_pos) (le_of_lt hy_pos)
     _ = ‖x - y‖ := by rw [← hx_eq, ← hy_eq]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[coneSeparation_estimate_conic_cutoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.coneSeparation_estimate_conic_cutoff := @_root_.coneSeparation_estimate_conic_cutoff_path
+
 
 /--
 [isConicCutoffNear_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isConicCutoffNear_hasTemperateGrowth
+private lemma isConicCutoffNear_hasTemperateGrowth_path
   {n : ℕ}
   {g : E n → ℂ}
   {ω : Sphere n}
@@ -646,15 +707,18 @@ lemma isConicCutoffNear_hasTemperateGrowth
           (le_trans (norm_nonneg _) hball_bound)
       _ = C_ball := mul_one _
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[isConicCutoffNear_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.isConicCutoffNear_hasTemperateGrowth := @_root_.isConicCutoffNear_hasTemperateGrowth_path
+
 
 /--
 [isCompactlySupportedDistribution_hasCompactDsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isCompactlySupportedDistribution_hasCompactDsupport
+private lemma isCompactlySupportedDistribution_hasCompactDsupport_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)}
 -- given
@@ -678,15 +742,18 @@ lemma isCompactlySupportedDistribution_hasCompactDsupport
     · exact hK_closed
   exact hK_compact.of_isClosed_subset Distribution.isClosed_dsupport hsub
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[isCompactlySupportedDistribution_hasCompactDsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.isCompactlySupportedDistribution_hasCompactDsupport := @_root_.isCompactlySupportedDistribution_hasCompactDsupport_path
+
 
 /--
 [smulLeftCLM_schwEmbed_eq_local](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma smulLeftCLM_schwEmbed_eq_local
+private lemma smulLeftCLM_schwEmbed_eq_local_path
   {n : ℕ}
   {g : E n → ℂ}
   {f : 𝓢(E n, ℂ)} :
@@ -706,15 +773,18 @@ lemma smulLeftCLM_schwEmbed_eq_local
     exact dif_neg hg
     simp [this]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[smulLeftCLM_schwEmbed_eq_local](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.smulLeftCLM_schwEmbed_eq_local := @_root_.smulLeftCLM_schwEmbed_eq_local_path
+
 
 /--
 [schwartzConvolution_schwEmbed_eq_schwEmbed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma schwartzConvolution_schwEmbed_eq_schwEmbed
+private lemma schwartzConvolution_schwEmbed_eq_schwEmbed_path
   {n : ℕ}
   {u₂ : 𝓢(E n, ℂ)}
   {φ : 𝓢(E n, ℂ)} :
@@ -761,15 +831,18 @@ lemma schwartzConvolution_schwEmbed_eq_schwEmbed
       rw [show C * (‖u₂ x‖ * ‖ψ t‖) = C * (‖ψ t‖ * ‖u₂ x‖) from by ring]
       exact mul_le_mul_of_nonneg_right h1 (mul_nonneg h2 h3)
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[schwartzConvolution_schwEmbed_eq_schwEmbed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.schwartzConvolution_schwEmbed_eq_schwEmbed := @_root_.schwartzConvolution_schwEmbed_eq_schwEmbed_path
+
 
 /--
 [conicCutoff_smul_schwartzConvolution_schwartz_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma conicCutoff_smul_schwartzConvolution_schwartz_schwartz
+private lemma conicCutoff_smul_schwartzConvolution_schwartz_schwartz_path
   {n : ℕ}
   {u₂ : 𝓢(E n, ℂ)}
   {φ : 𝓢(E n, ℂ)}
@@ -780,19 +853,22 @@ lemma conicCutoff_smul_schwartzConvolution_schwartz_schwartz
 -- imply
   ∃ (f : SchwartzMap (E n) ℂ), TemperedDistribution.smulLeftCLM ℂ g₀ (schwartzConvolution (schwEmbed u₂) φ) = (f : 𝓢'(E n, ℂ)) := by
 -- proof
-  rw [schwartzConvolution_schwEmbed_eq_schwEmbed]
-  rw [smulLeftCLM_schwEmbed_eq_local]
+  rw [schwartzConvolution_schwEmbed_eq_schwEmbed_path]
+  rw [smulLeftCLM_schwEmbed_eq_local_path]
   exact ⟨_, rfl⟩
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[conicCutoff_smul_schwartzConvolution_schwartz_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.conicCutoff_smul_schwartzConvolution_schwartz_schwartz := @_root_.conicCutoff_smul_schwartzConvolution_schwartz_schwartz_path
+
 
 /--
 [schwartzConvolution_add_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma schwartzConvolution_add_left
+private lemma schwartzConvolution_add_left_path
   {n : ℕ}
   {u₁ u₂ : TemperedDistribution (E n) ℂ}
   {φ : 𝓢(E n, ℂ)} :
@@ -802,15 +878,18 @@ lemma schwartzConvolution_add_left
   simp only [schwartzConvolution]
   exact ContinuousLinearMap.add_comp u₁ u₂ _
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[schwartzConvolution_add_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.schwartzConvolution_add_left := @_root_.schwartzConvolution_add_left_path
+
 
 /--
 [smulLeftCLM_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma smulLeftCLM_add_right
+private lemma smulLeftCLM_add_right_path
   {n : ℕ}
   {g : E n → ℂ}
   {u₁ u₂ : TemperedDistribution (E n) ℂ} :
@@ -819,15 +898,18 @@ lemma smulLeftCLM_add_right
 -- proof
   map_add (TemperedDistribution.smulLeftCLM ℂ g) u₁ u₂
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[smulLeftCLM_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.smulLeftCLM_add_right := @_root_.smulLeftCLM_add_right_path
+
 
 /--
 [disjointCssCondition_iff_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma disjointCssCondition_iff_disjoint
+private lemma disjointCssCondition_iff_disjoint_path
   {n : ℕ}
   {u v : TemperedDistribution (E n) ℂ} :
 -- imply
@@ -841,15 +923,18 @@ lemma disjointCssCondition_iff_disjoint
   · intro h ω hωu hωv
     exact Set.disjoint_left.mp h hωu (mem_negSet_iff.mpr hωv)
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[disjointCssCondition_iff_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.disjointCssCondition_iff_disjoint := @_root_.disjointCssCondition_iff_disjoint_path
+
 
 /--
 [exists_conic_cutoff_from_homogeneous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma exists_conic_cutoff_from_homogeneous
+private lemma exists_conic_cutoff_from_homogeneous_path
   {n : ℕ}
   {ψ : E n → ℂ}
 -- given
@@ -900,15 +985,18 @@ lemma exists_conic_cutoff_from_homogeneous
     have hchi : (χ : E n → ℝ) x = 0 := Function.notMem_support.mp hsupp
     simp [hchi]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[exists_conic_cutoff_from_homogeneous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.exists_conic_cutoff_from_homogeneous := @_root_.exists_conic_cutoff_from_homogeneous_path
+
 
 /--
 [smooth_homogeneous_support_contradiction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma smooth_homogeneous_support_contradiction
+private lemma smooth_homogeneous_support_contradiction_path
   {n : ℕ}
   {g : E n → ℂ}
   {R : ℝ}
@@ -963,15 +1051,18 @@ lemma smooth_homogeneous_support_contradiction
   exact hω₀_ne (hfR_psi.symm.trans hfR_zero)
 set_option linter.unusedVariables false
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[smooth_homogeneous_support_contradiction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.smooth_homogeneous_support_contradiction := @_root_.smooth_homogeneous_support_contradiction_path
+
 
 /--
 [partition_of_unity_schwartz_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma partition_of_unity_schwartz_factorization
+private lemma partition_of_unity_schwartz_factorization_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)}
   {g : E n → ℂ}
@@ -988,19 +1079,22 @@ lemma partition_of_unity_schwartz_factorization
 -- imply
   ∃ (μ : E n → ℂ), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ ∧ Function.HasTemperateGrowth μ ∧ (∃ (f_μ : SchwartzMap (E n) ℂ), TemperedDistribution.smulLeftCLM ℂ μ u = (f_μ : 𝓢'(E n, ℂ))) ∧ HasCompactSupport (fun x => g x * (μ x)⁻¹) ∧ ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun x => g x * (μ x)⁻¹) ∧ (∀ x, μ x ≠ 0 → g x * (μ x)⁻¹ * μ x = g x) ∧ (∀ x, μ x = 0 → g x = 0) :=
 -- proof
-  (smooth_homogeneous_support_contradiction g hg_smooth R hR hg_supp ψ
+  (smooth_homogeneous_support_contradiction_path g hg_smooth R hR hg_supp ψ
     hψ_hom hg_eq hψ_nonzero).elim
 set_option maxHeartbeats 400000
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[partition_of_unity_schwartz_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.partition_of_unity_schwartz_factorization := @_root_.partition_of_unity_schwartz_factorization_path
+
 
 /--
 [contDiff_div_of_support_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma contDiff_div_of_support_subset
+private lemma contDiff_div_of_support_subset_path
   {n : ℕ}
   [NormedAddCommGroup V]
   [NormedSpace ℝ V]
@@ -1028,15 +1122,18 @@ lemma contDiff_div_of_support_subset
       simp [hy]
     exact contDiffAt_const.congr_of_eventuallyEq hμ_eq
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[contDiff_div_of_support_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.contDiff_div_of_support_subset := @_root_.contDiff_div_of_support_subset_path
+
 
 /--
 [smooth_factorization_smulLeftCLM](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma smooth_factorization_smulLeftCLM
+private lemma smooth_factorization_smulLeftCLM_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)}
   {φ φ' : E n → ℂ}
@@ -1053,7 +1150,7 @@ lemma smooth_factorization_smulLeftCLM
     (subset_tsupport φ').trans hsup
   set μ := fun x => φ' x * (φ x)⁻¹ with hμ_def
   have hμ_smooth : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ :=
-    contDiff_div_of_support_subset hφ hφ' hsup
+    contDiff_div_of_support_subset_path hφ hφ' hsup
   have hμ_compact : HasCompactSupport μ :=
     hφ'c.mono (fun x hx => by
       simp only [hμ_def, Function.mem_support] at hx ⊢; exact left_ne_zero_of_mul hx)
@@ -1074,15 +1171,18 @@ lemma smooth_factorization_smulLeftCLM
     (TemperedDistribution.smulLeftCLM_smulLeftCLM_apply hφ_temp hμ_temp u)]
   rw [heq]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[smooth_factorization_smulLeftCLM](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.smooth_factorization_smulLeftCLM := @_root_.smooth_factorization_smulLeftCLM_path
+
 
 /--
 [fourier_schwartzReflection_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma fourier_schwartzReflection_fourier
+private lemma fourier_schwartzReflection_fourier_path
   {n : ℕ}
   {g : 𝓢(E n, ℂ)} :
 -- imply
@@ -1095,15 +1195,18 @@ lemma fourier_schwartzReflection_fourier
   rw [← h1]
   exact FourierInvPair.fourier_fourierInv_eq g
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[fourier_schwartzReflection_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.fourier_schwartzReflection_fourier := @_root_.fourier_schwartzReflection_fourier_path
+
 
 /--
 [fourier_smulLeftCLM_eq_schwartzConvolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma fourier_smulLeftCLM_eq_schwartzConvolution
+private lemma fourier_smulLeftCLM_eq_schwartzConvolution_path
   {n : ℕ}
   {μ : E n → ℂ}
   {v : 𝓢'(E n, ℂ)}
@@ -1122,7 +1225,7 @@ lemma fourier_smulLeftCLM_eq_schwartzConvolution
       (schwartzReflectionCLM (𝓕 μ_s))) ψ)
   rw [TemperedDistribution.fourier_apply]
   congr 1
-  rw [SchwartzMap.fourier_convolution, fourier_schwartzReflection_fourier]
+  rw [SchwartzMap.fourier_convolution, fourier_schwartzReflection_fourier_path]
   ext x
   have htg : Function.HasTemperateGrowth μ := hμc.hasTemperateGrowth hμ
   rw [SchwartzMap.pairing_apply, SchwartzMap.smulLeftCLM_apply htg]
@@ -1130,15 +1233,18 @@ lemma fourier_smulLeftCLM_eq_schwartzConvolution
   have : μ_s x = μ x := HasCompactSupport.toSchwartzMap_toFun hμc hμ x
   rw [this]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[fourier_smulLeftCLM_eq_schwartzConvolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.fourier_smulLeftCLM_eq_schwartzConvolution := @_root_.fourier_smulLeftCLM_eq_schwartzConvolution_path
+
 
 /--
 [fourier_compact_cutoff_eq_schwartz_convolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma fourier_compact_cutoff_eq_schwartz_convolution
+private lemma fourier_compact_cutoff_eq_schwartz_convolution_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)}
   {φ φ' : E n → ℂ}
@@ -1152,21 +1258,24 @@ lemma fourier_compact_cutoff_eq_schwartz_convolution
   ∃ f : 𝓢(E n, ℂ), 𝓕 (TemperedDistribution.smulLeftCLM ℂ φ' u) = schwartzConvolution (𝓕 (TemperedDistribution.smulLeftCLM ℂ φ u)) f := by
 -- proof
   obtain ⟨μ, hμ_smooth, hμ_compact, hfactor⟩ :=
-    smooth_factorization_smulLeftCLM u φ φ' hφ hφc hφ' hφ'c hsup
+    smooth_factorization_smulLeftCLM_path u φ φ' hφ hφc hφ' hφ'c hsup
   obtain ⟨f, hconv⟩ :=
-    fourier_smulLeftCLM_eq_schwartzConvolution μ hμ_smooth hμ_compact
+    fourier_smulLeftCLM_eq_schwartzConvolution_path μ hμ_smooth hμ_compact
       (TemperedDistribution.smulLeftCLM ℂ φ u)
   exact ⟨f, by rw [hfactor, hconv]⟩
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[fourier_compact_cutoff_eq_schwartz_convolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.fourier_compact_cutoff_eq_schwartz_convolution := @_root_.fourier_compact_cutoff_eq_schwartz_convolution_path
+
 
 /--
 [cssSphere_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma cssSphere_isClosed
+private lemma cssSphere_isClosed_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)} :
 -- imply
@@ -1197,15 +1306,18 @@ lemma cssSphere_isClosed
   · simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff]
     rwa [← hφ_eq]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[cssSphere_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.cssSphere_isClosed := @_root_.cssSphere_isClosed_path
+
 
 /--
 [coneSupportSphere_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma coneSupportSphere_isClosed
+private lemma coneSupportSphere_isClosed_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)} :
 -- imply
@@ -1236,15 +1348,18 @@ lemma coneSupportSphere_isClosed
   · simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff]
     rwa [← hφ_eq]
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[coneSupportSphere_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.coneSupportSphere_isClosed := @_root_.coneSupportSphere_isClosed_path
+
 
 /--
 [contDiff_isOpen_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma contDiff_isOpen_support
+private lemma contDiff_isOpen_support_path
   {n : ℕ}
   {φ : E n → ℂ}
 -- given
@@ -1254,15 +1369,18 @@ lemma contDiff_isOpen_support
 -- proof
   hφ.continuous.isOpen_support
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[contDiff_isOpen_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.contDiff_isOpen_support := @_root_.contDiff_isOpen_support_path
+
 
 /--
 [parseval_temperate_growth_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma parseval_temperate_growth_schwartz
+private lemma parseval_temperate_growth_schwartz_path
   {n : ℕ}
   {g : E n → ℂ}
   {ω : Sphere n}
@@ -1271,8 +1389,8 @@ lemma parseval_temperate_growth_schwartz
 -- imply
   ∃ (F : E n → ℂ), Function.HasTemperateGrowth F ∧ ∀ (h : 𝓢(E n, ℂ)), ∫ x, g x • (𝓕 h) x = ∫ x, h x • F x := by
 -- proof
-  have hg_tg : Function.HasTemperateGrowth g := isConicCutoffNear_hasTemperateGrowth g ω hg
-  have hg_neg_tg : Function.HasTemperateGrowth (g ∘ Neg.neg) := hasTemperateGrowth_comp_neg hg_tg
+  have hg_tg : Function.HasTemperateGrowth g := isConicCutoffNear_hasTemperateGrowth_path g ω hg
+  have hg_neg_tg : Function.HasTemperateGrowth (g ∘ Neg.neg) := hasTemperateGrowth_comp_neg_path hg_tg
   obtain ⟨G, hG_tg, hG_eq⟩ := DifferentialOperators.temperateGrowth_inverseFT_exists
     (g ∘ Neg.neg) hg_neg_tg
   refine ⟨G, hG_tg, fun h => ?_⟩
@@ -1288,15 +1406,18 @@ lemma parseval_temperate_growth_schwartz
   simp_rw [Function.comp_apply, hfi]
   exact (integral_neg_eq_self (fun ξ => g ξ • (𝓕 h) ξ) volume).symm
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[parseval_temperate_growth_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.parseval_temperate_growth_schwartz := @_root_.parseval_temperate_growth_schwartz_path
+
 
 /--
 [smulLeftCLM_schwartz_embed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma smulLeftCLM_schwartz_embed
+private lemma smulLeftCLM_schwartz_embed_path
   {n : ℕ}
   {μ : E n → ℂ}
   {f : SchwartzMap (E n) ℂ}
@@ -1312,15 +1433,18 @@ lemma smulLeftCLM_schwartz_embed
   rw [SchwartzMap.smulLeftCLM_apply_apply hμ, SchwartzMap.smulLeftCLM_apply_apply hμ]
   simp only [smul_eq_mul]; ring
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[smulLeftCLM_schwartz_embed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.smulLeftCLM_schwartz_embed := @_root_.smulLeftCLM_schwartz_embed_path
+
 
 /--
 [isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz
+private lemma isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz_path
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)}
   {g' : E n → ℂ}
@@ -1355,17 +1479,20 @@ lemma isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz
       TemperedDistribution.smulLeftCLM ℂ ψ_cx (TemperedDistribution.smulLeftCLM ℂ g' u) from
       (TemperedDistribution.smulLeftCLM_smulLeftCLM_apply hg'_smooth hψ_tg u).symm]
     rw [hf]
-    exact ⟨SchwartzMap.smulLeftCLM ℂ ψ_cx f, smulLeftCLM_schwartz_embed hψ_tg f⟩
+    exact ⟨SchwartzMap.smulLeftCLM ℂ ψ_cx f, smulLeftCLM_schwartz_embed_path hψ_tg f⟩
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz := @_root_.isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz_path
+
 
 /--
 [exists_conicCutoff_nonzero_at](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma exists_conicCutoff_nonzero_at
+private lemma exists_conicCutoff_nonzero_at_path
   {n : ℕ}
   {ω : Sphere n}
   {x : E n}
@@ -1420,15 +1547,18 @@ lemma exists_conicCutoff_nonzero_at
     simp only [this, sub_zero, Complex.ofReal_one]
     exact one_ne_zero
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[exists_conicCutoff_nonzero_at](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.exists_conicCutoff_nonzero_at := @_root_.exists_conicCutoff_nonzero_at_path
+
 
 /--
 [conicCutoff_support_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma conicCutoff_support_isOpen
+private lemma conicCutoff_support_isOpen_path
   {n : ℕ}
   {g : E n → ℂ}
   {ω : Sphere n}
@@ -1439,15 +1569,18 @@ lemma conicCutoff_support_isOpen
 -- proof
   hg.1.continuous.isOpen_support
 
-end ConeSupport
 
-namespace ConeSupport
+/--
+[conicCutoff_support_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.conicCutoff_support_isOpen := @_root_.conicCutoff_support_isOpen_path
+
 
 /--
 [conicCutoff_mem_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma conicCutoff_mem_support
+private lemma conicCutoff_mem_support_path
   {n : ℕ}
   {g : E n → ℂ}
   {ω : Sphere n}
@@ -1462,19 +1595,22 @@ lemma conicCutoff_mem_support
   have hR_lt_norm : R < ‖(ω : E n)‖ := by rw [hω_norm]; exact hR_lt
   rw [Function.mem_support]
   rwa [hg_eq _ hR_lt_norm]
+
+
+/--
+[conicCutoff_mem_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev ConeSupport.conicCutoff_mem_support := @_root_.conicCutoff_mem_support_path
 -- Neighbourhood formulation: if `ω₁` is not in `Css(𝓕(g₀ · u))`, there are
 -- neighbourhoods `Ũ ∋ ω₀` and `V ∋ ω₁` such that for every conic cutoff `g'` near `ω₀` with
 -- support in `Ũ`, `V` is disjoint from `Css(𝓕(g' · u))`.
-end ConeSupport
 
-
-namespace WavefrontSet
 
 /--
 [ClosedBall.norm_neg_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma ClosedBall.norm_neg_eq
+private lemma norm_neg_eq_path
   {n : ℕ}
   {p : ClosedBall n} :
 -- imply
@@ -1482,15 +1618,18 @@ lemma ClosedBall.norm_neg_eq
 -- proof
   rw [ClosedBall.neg_val, norm_neg]
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[ClosedBall.norm_neg_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.ClosedBall.norm_neg_eq := @_root_.norm_neg_eq_path
+
 
 /--
 [notMem_dsupport_of_smulLeftCLM_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma notMem_dsupport_of_smulLeftCLM_eq_zero
+private lemma notMem_dsupport_of_smulLeftCLM_eq_zero_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -1552,15 +1691,18 @@ lemma notMem_dsupport_of_smulLeftCLM_eq_zero
     _ = (0 : 𝓢'(ConeSupport.E n, ℂ)) ψ := by rw [hgu]
     _ = 0 := ContinuousLinearMap.zero_apply ψ
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[notMem_dsupport_of_smulLeftCLM_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.notMem_dsupport_of_smulLeftCLM_eq_zero := @_root_.notMem_dsupport_of_smulLeftCLM_eq_zero_path
+
 
 /--
 [isClosed_csp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isClosed_csp
+private lemma isClosed_csp_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -1632,8 +1774,8 @@ lemma isClosed_csp
           rw [hg_eq _ this, hψ_hom (R+1) hR1 q.val hq_ne]
         have hψq : ψ q.val ≠ 0 := by rwa [← hG_eq]
         have hg_ne : g (q.toEuclidean hq_lt) ≠ 0 := by rw [hψ_toEuc, hψ_hom_toEuc]; exact hψq
-        exact notMem_dsupport_of_smulLeftCLM_eq_zero u g (q.toEuclidean hq_lt)
-          (ConeSupport.isConicCutoffNear_hasTemperateGrowth g _ hg_conic) hg_ne hgu
+        exact notMem_dsupport_of_smulLeftCLM_eq_zero_path u g (q.toEuclidean hq_lt)
+          (isConicCutoffNear_hasTemperateGrowth_path g _ hg_conic) hg_ne hgu
     ·
       refine ⟨?_, hp_mem_norm⟩
       show g ((R + 1) • p.val) ≠ 0
@@ -1673,15 +1815,18 @@ lemma isClosed_csp
     ·
       simp only [Set.mem_preimage]; exact hp_in_W
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[isClosed_csp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.isClosed_csp := @_root_.isClosed_csp_path
+
 
 /--
 [isClosed_css](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isClosed_css
+private lemma isClosed_css_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -1754,9 +1899,9 @@ lemma isClosed_css
           rw [hg_eq _ this, hψ_hom (R+1) hR1 q.val hq_ne]
         have hψq : ψ q.val ≠ 0 := by rwa [← hG_eq]
         have hg_ne : g (q.toEuclidean hq_lt) ≠ 0 := by rw [hψ_toEuc, hψ_hom_toEuc]; exact hψq
-        exact ConeSupport.isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz u g
+        exact isSmoothNear_of_smooth_nonzero_smulLeftCLM_schwartz_path u g
           (q.toEuclidean hq_lt)
-          (ConeSupport.isConicCutoffNear_hasTemperateGrowth g _ hg_conic) hg_ne f hf
+          (isConicCutoffNear_hasTemperateGrowth_path g _ hg_conic) hg_ne f hf
     ·
       refine ⟨?_, hp_mem_norm⟩
       show g ((R + 1) • p.val) ≠ 0
@@ -1811,15 +1956,18 @@ lemma isClosed_css
     ·
       simp only [Set.mem_preimage, Function.mem_support]; exact hΨp
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[isClosed_css](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.isClosed_css := @_root_.isClosed_css_path
+
 
 /--
 [css_subadditive_not_mem'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma css_subadditive_not_mem'
+private lemma css_subadditive_not_mem'_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -1867,9 +2015,9 @@ lemma css_subadditive_not_mem'
           hg₂_eq x (lt_of_le_of_lt (le_max_right _ _) hx)]
     ·
       have hg₁_tg : Function.HasTemperateGrowth g₁ :=
-        ConeSupport.isConicCutoffNear_hasTemperateGrowth g₁ _ hg₁_conic
+        isConicCutoffNear_hasTemperateGrowth_path g₁ _ hg₁_conic
       have hg₂_tg : Function.HasTemperateGrowth g₂ :=
-        ConeSupport.isConicCutoffNear_hasTemperateGrowth g₂ _ hg₂_conic
+        isConicCutoffNear_hasTemperateGrowth_path g₂ _ hg₂_conic
       have eq1 : TemperedDistribution.smulLeftCLM ℂ (g₁ * g₂) u₁ =
         TemperedDistribution.smulLeftCLM ℂ g₂ (TemperedDistribution.smulLeftCLM ℂ g₁ u₁) :=
         (TemperedDistribution.smulLeftCLM_smulLeftCLM_apply hg₁_tg hg₂_tg u₁).symm
@@ -1883,8 +2031,8 @@ lemma css_subadditive_not_mem'
         TemperedDistribution.smulLeftCLM ℂ (g₁ * g₂) u₂ from
         map_add (TemperedDistribution.smulLeftCLM ℂ (g₁ * g₂)) u₁ u₂]
       rw [eq1, hf₁, eq2, hf₂]
-      rw [ConeSupport.smulLeftCLM_schwartz_embed hg₂_tg f₁]
-      rw [ConeSupport.smulLeftCLM_schwartz_embed hg₁_tg f₂]
+      rw [smulLeftCLM_schwartz_embed_path hg₂_tg f₁]
+      rw [smulLeftCLM_schwartz_embed_path hg₁_tg f₂]
       exact ⟨SchwartzMap.smulLeftCLM ℂ g₂ f₁ + SchwartzMap.smulLeftCLM ℂ g₁ f₂,
         (map_add (SchwartzMap.toTemperedDistributionCLM _ ℂ _) _ _).symm⟩
   ·
@@ -1907,22 +2055,25 @@ lemma css_subadditive_not_mem'
         TemperedDistribution.smulLeftCLM ℂ φ₁ (TemperedDistribution.smulLeftCLM ℂ φ₂ u₂) := by
         rw [← mul_comm φ₂ φ₁]
         exact (TemperedDistribution.smulLeftCLM_smulLeftCLM_apply hφ₂_tg hφ₁_tg u₂).symm
-      rw [ConeSupport.smulLeftCLM_add_right]
+      rw [smulLeftCLM_add_right_path]
       rw [eq1, hf₁, eq2, hf₂]
-      rw [ConeSupport.smulLeftCLM_schwartz_embed hφ₂_tg f₁]
-      rw [ConeSupport.smulLeftCLM_schwartz_embed hφ₁_tg f₂]
+      rw [smulLeftCLM_schwartz_embed_path hφ₂_tg f₁]
+      rw [smulLeftCLM_schwartz_embed_path hφ₁_tg f₂]
       exact ⟨SchwartzMap.smulLeftCLM ℂ φ₂ f₁ + SchwartzMap.smulLeftCLM ℂ φ₁ f₂,
         (map_add (SchwartzMap.toTemperedDistributionCLM _ ℂ _) _ _).symm⟩
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[css_subadditive_not_mem'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.css_subadditive_not_mem' := @_root_.css_subadditive_not_mem'_path
+
 
 /--
 [not_mem_css_schwartz'_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma not_mem_css_schwartz'_aux
+private lemma not_mem_css_schwartz'_aux_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -1937,7 +2088,7 @@ lemma not_mem_css_schwartz'_aux
     simp only [ConeSupport.ConicSingularSupportSphere, Set.mem_setOf, not_not]
     obtain ⟨g, hg⟩ := ConeSupport.exists_conicCutoff (p.toSphere h)
     exact ⟨g, hg, SchwartzMap.smulLeftCLM ℂ g f,
-      ConeSupport.smulLeftCLM_schwEmbed_eq_local g f⟩
+      smulLeftCLM_schwEmbed_eq_local_path g f⟩
   ·
     simp only [ConeSupport.singularSupport, Set.mem_setOf, not_not]
     have hp : ‖p.val‖ < 1 := lt_of_le_of_ne p.property h
@@ -1945,7 +2096,7 @@ lemma not_mem_css_schwartz'_aux
     let b : ContDiffBump c := ⟨1, 2, one_pos, by norm_num⟩
     refine ⟨fun x => Complex.ofReal (b x), ?_, ?_, ?_,
       SchwartzMap.smulLeftCLM ℂ (fun x => Complex.ofReal (b x)) f,
-      ConeSupport.smulLeftCLM_schwEmbed_eq_local _ f⟩
+      smulLeftCLM_schwEmbed_eq_local_path _ f⟩
     · rw [contDiff_infty]; intro k
       exact_mod_cast Complex.ofRealCLM.contDiff.comp b.contDiff
     · exact b.hasCompactSupport.comp_left Complex.ofReal_zero
@@ -1953,15 +2104,18 @@ lemma not_mem_css_schwartz'_aux
       b.one_of_mem_closedBall (Metric.mem_closedBall_self (le_of_lt one_pos))
       simp [hcenter]
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[not_mem_css_schwartz'_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.not_mem_css_schwartz'_aux := @_root_.not_mem_css_schwartz'_aux_path
+
 
 /--
 [not_mem_css_schwartz'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma not_mem_css_schwartz'
+private lemma not_mem_css_schwartz'_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -1976,7 +2130,7 @@ lemma not_mem_css_schwartz'
     simp only [ConeSupport.ConicSingularSupportSphere, Set.mem_setOf, not_not]
     obtain ⟨g, hg⟩ := ConeSupport.exists_conicCutoff (p.toSphere h)
     exact ⟨g, hg, SchwartzMap.smulLeftCLM ℂ g f,
-      ConeSupport.smulLeftCLM_schwEmbed_eq_local g f⟩
+      smulLeftCLM_schwEmbed_eq_local_path g f⟩
   ·
     simp only [ConeSupport.singularSupport, Set.mem_setOf, not_not]
     have hp : ‖p.val‖ < 1 := lt_of_le_of_ne p.property h
@@ -1984,7 +2138,7 @@ lemma not_mem_css_schwartz'
     let b : ContDiffBump c := ⟨1, 2, one_pos, by norm_num⟩
     refine ⟨fun x => Complex.ofReal (b x), ?_, ?_, ?_,
       SchwartzMap.smulLeftCLM ℂ (fun x => Complex.ofReal (b x)) f,
-      ConeSupport.smulLeftCLM_schwEmbed_eq_local _ f⟩
+      smulLeftCLM_schwEmbed_eq_local_path _ f⟩
     · rw [contDiff_infty]; intro k
       exact_mod_cast Complex.ofRealCLM.contDiff.comp b.contDiff
     · exact b.hasCompactSupport.comp_left Complex.ofReal_zero
@@ -1992,15 +2146,18 @@ lemma not_mem_css_schwartz'
       b.one_of_mem_closedBall (Metric.mem_closedBall_self (le_of_lt one_pos))
       simp [hcenter]
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[not_mem_css_schwartz'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.not_mem_css_schwartz' := @_root_.not_mem_css_schwartz'_path
+
 
 /--
 [not_mem_wfsc_of_not_mem_css](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma not_mem_wfsc_of_not_mem_css
+private lemma not_mem_wfsc_of_not_mem_css_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -2022,7 +2179,7 @@ lemma not_mem_wfsc_of_not_mem_css
     obtain ⟨g, hg, f, hf⟩ := hp
     refine ⟨g, hg, ?_⟩
     rw [hf, TemperedDistribution.fourier_toTemperedDistributionCLM_eq]
-    exact not_mem_css_schwartz' (𝓕 f) q
+    exact not_mem_css_schwartz'_path (𝓕 f) q
   ·
     rw [dif_neg h]
     have hp_lt : ‖p.val‖ < 1 := lt_of_le_of_ne p.property h
@@ -2031,17 +2188,20 @@ lemma not_mem_wfsc_of_not_mem_css
     obtain ⟨φ, hφ_smooth, hφ_compact, hφ_ne, f, hf⟩ := hp
     refine ⟨φ, hφ_smooth, hφ_compact, hφ_ne, ?_⟩
     rw [hf, TemperedDistribution.fourier_toTemperedDistributionCLM_eq]
-    exact not_mem_css_schwartz' (𝓕 f) q
+    exact not_mem_css_schwartz'_path (𝓕 f) q
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[not_mem_wfsc_of_not_mem_css](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.not_mem_wfsc_of_not_mem_css := @_root_.not_mem_wfsc_of_not_mem_css_path
+
 
 /--
 [not_mem_css_zero'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma not_mem_css_zero'
+private lemma not_mem_css_zero'_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -2068,15 +2228,18 @@ lemma not_mem_css_zero'
       b.one_of_mem_closedBall (Metric.mem_closedBall_self (le_of_lt one_pos))
       simp [hcenter]
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[not_mem_css_zero'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.not_mem_css_zero' := @_root_.not_mem_css_zero'_path
+
 
 /--
 [schwartz_doubleFourier_eq_compNeg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma schwartz_doubleFourier_eq_compNeg
+private lemma schwartz_doubleFourier_eq_compNeg_path
   {n : ℕ}
   {n}
   {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)} :
@@ -2102,15 +2265,18 @@ lemma schwartz_doubleFourier_eq_compNeg
   rw [negNeg] at step
   rwa [negCLE_eq] at step
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[schwartz_doubleFourier_eq_compNeg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.schwartz_doubleFourier_eq_compNeg := @_root_.schwartz_doubleFourier_eq_compNeg_path
+
 
 /--
 [doubleFourier_eq_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma doubleFourier_eq_reflection
+private lemma doubleFourier_eq_reflection_path
   {n : ℕ}
   {n}
   {u : TemperedDistribution (ConeSupport.E n) ℂ} :
@@ -2122,17 +2288,20 @@ lemma doubleFourier_eq_reflection
   show u (𝓕 (𝓕 φ)) = (u.comp ConeSupport.schwartzReflectionCLM) φ
   simp only [ContinuousLinearMap.comp_apply]
   congr 1
-  exact schwartz_doubleFourier_eq_compNeg φ
+  exact schwartz_doubleFourier_eq_compNeg_path φ
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[doubleFourier_eq_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.doubleFourier_eq_reflection := @_root_.doubleFourier_eq_reflection_path
+
 
 /--
 [singularSupport_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma singularSupport_reflection
+private lemma singularSupport_reflection_path
   {n : ℕ}
   {n}
   {v : TemperedDistribution (ConeSupport.E n) ℂ}
@@ -2165,12 +2334,12 @@ lemma singularSupport_reflection
         ContinuousLinearMap.lsmul_apply, SchwartzMap.compCLMOfContinuousLinearEquiv_apply,
         Function.comp, ContinuousLinearEquiv.coe_neg]
         simp [Pi.neg_apply, id]
-      · exact absurd (ConeSupport.hasTemperateGrowth_comp_neg h1) h2
+      · exact absurd (hasTemperateGrowth_comp_neg_path h1) h2
       · exact absurd (ConeSupport.hasTemperateGrowth_neg_iff.mpr h2) h1
       · simp
     have hgg : (φ ∘ Neg.neg) ∘ Neg.neg = φ := by ext; simp
     rw [key, hgg, hf]
-    exact ⟨ConeSupport.schwartzReflectionCLM f, ConeSupport.reflection_schwartz_coercion f⟩
+    exact ⟨ConeSupport.schwartzReflectionCLM f, reflection_schwartz_coercion_path f⟩
   ·
     intro hx hcontra
     apply hx
@@ -2194,7 +2363,7 @@ lemma singularSupport_reflection
         ContinuousLinearMap.lsmul_apply, SchwartzMap.compCLMOfContinuousLinearEquiv_apply,
         Function.comp, ContinuousLinearEquiv.coe_neg]
         simp [Pi.neg_apply, id]
-      · exact absurd (ConeSupport.hasTemperateGrowth_comp_neg h1) h2
+      · exact absurd (hasTemperateGrowth_comp_neg_path h1) h2
       · exact absurd (ConeSupport.hasTemperateGrowth_neg_iff.mpr h2) h1
       · simp
     have h1 : ConeSupport.reflection (TemperedDistribution.smulLeftCLM ℂ (φ ∘ Neg.neg) v) = ↑f := by
@@ -2204,58 +2373,67 @@ lemma singularSupport_reflection
     have h2 : TemperedDistribution.smulLeftCLM ℂ (φ ∘ Neg.neg) v =
       ConeSupport.reflection (↑f) := by
       have h3 := congr_arg ConeSupport.reflection h1
-      rwa [ConeSupport.reflection_reflection] at h3
+      rwa [reflection_reflection_path] at h3
     rw [h2]
-    exact ⟨ConeSupport.schwartzReflectionCLM f, ConeSupport.reflection_schwartz_coercion f⟩
+    exact ⟨ConeSupport.schwartzReflectionCLM f, reflection_schwartz_coercion_path f⟩
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[singularSupport_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.singularSupport_reflection := @_root_.singularSupport_reflection_path
+
 
 /--
 [toSphere_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma toSphere_neg
+private lemma toSphere_neg_path
   {n : ℕ}
   {n}
   {p : ClosedBall n}
 -- given
   (hp : ‖p.val‖ = 1) :
 -- imply
-  (-p).toSphere (by rw [ClosedBall.norm_neg_eq]; exact hp) = ConeSupport.sphereNeg (p.toSphere hp) := by
+  (-p).toSphere (by rw [norm_neg_eq_path]; exact hp) = ConeSupport.sphereNeg (p.toSphere hp) := by
 -- proof
   apply Subtype.ext
   simp [ClosedBall.toSphere, ConeSupport.sphereNeg, ClosedBall.neg_val]
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[toSphere_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.toSphere_neg := @_root_.toSphere_neg_path
+
 
 /--
 [toEuclidean_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma toEuclidean_neg
+private lemma toEuclidean_neg_path
   {n : ℕ}
   {n}
   {p : ClosedBall n}
 -- given
   (hp : ‖p.val‖ < 1) :
 -- imply
-  (-p).toEuclidean (by rw [ClosedBall.norm_neg_eq]; exact hp) = -(p.toEuclidean hp) := by
+  (-p).toEuclidean (by rw [norm_neg_eq_path]; exact hp) = -(p.toEuclidean hp) := by
 -- proof
   simp [ClosedBall.toEuclidean, ClosedBall.neg_val, smul_neg]
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[toEuclidean_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.toEuclidean_neg := @_root_.toEuclidean_neg_path
+
 
 /--
 [mem_css_iff_neg_mem_css_fourier_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma mem_css_iff_neg_mem_css_fourier_fourier
+private lemma mem_css_iff_neg_mem_css_fourier_fourier_path
   {n : ℕ}
   {n}
   {n : ℕ}
@@ -2264,7 +2442,7 @@ lemma mem_css_iff_neg_mem_css_fourier_fourier
 -- imply
   p ∈ Css u ↔ (-p) ∈ Css (𝓕 (𝓕 u)) := by
 -- proof
-  rw [doubleFourier_eq_reflection]
+  rw [doubleFourier_eq_reflection_path]
   simp only [Css, mem_setOf_eq]
   have hneg : ‖(-p).val‖ = ‖p.val‖ := by rw [ClosedBall.neg_val, norm_neg]
   constructor
@@ -2275,16 +2453,16 @@ lemma mem_css_iff_neg_mem_css_fourier_fourier
       have h_neg : ‖(-p).val‖ = 1 := by rwa [hneg]
       simp only [dif_pos h_pos] at hp_css
       simp only [dif_pos h_neg]
-      rw [toSphere_neg p h_pos, ConeSupport.css_reflection]
-      rw [ConeSupport.mem_negSet_iff]
-      rwa [ConeSupport.sphereNeg_sphereNeg]
+      rw [toSphere_neg_path p h_pos, css_reflection_path]
+      rw [mem_negSet_iff_path]
+      rwa [sphereNeg_sphereNeg_path]
     ·
       have h_neg : ‖(-p).val‖ ≠ 1 := by rwa [hneg]
       have hp_lt : ‖p.val‖ < 1 := lt_of_le_of_ne p.property h_pos
       simp only [dif_neg h_pos] at hp_css
       simp only [dif_neg h_neg]
-      rw [toEuclidean_neg]
-      rw [singularSupport_reflection]
+      rw [toEuclidean_neg_path]
+      rw [singularSupport_reflection_path]
       rwa [neg_neg]
   ·
     intro hnp_css
@@ -2293,24 +2471,27 @@ lemma mem_css_iff_neg_mem_css_fourier_fourier
       have h_neg : ‖(-p).val‖ = 1 := by rwa [hneg]
       simp only [dif_pos h_neg] at hnp_css
       simp only [dif_pos h_pos]
-      rw [toSphere_neg p h_pos, ConeSupport.css_reflection, ConeSupport.mem_negSet_iff] at hnp_css
-      rwa [ConeSupport.sphereNeg_sphereNeg] at hnp_css
+      rw [toSphere_neg_path p h_pos, css_reflection_path, mem_negSet_iff_path] at hnp_css
+      rwa [sphereNeg_sphereNeg_path] at hnp_css
     ·
       have h_neg : ‖(-p).val‖ ≠ 1 := by rwa [hneg]
       have hp_lt : ‖p.val‖ < 1 := lt_of_le_of_ne p.property h_pos
       simp only [dif_neg h_neg] at hnp_css
       simp only [dif_neg h_pos]
-      rwa [toEuclidean_neg, singularSupport_reflection, neg_neg] at hnp_css
+      rwa [toEuclidean_neg_path, singularSupport_reflection_path, neg_neg] at hnp_css
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[mem_css_iff_neg_mem_css_fourier_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.mem_css_iff_neg_mem_css_fourier_fourier := @_root_.mem_css_iff_neg_mem_css_fourier_fourier_path
+
 
 /--
 [not_mem_css_iff_neg_not_mem_css_fourier_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma not_mem_css_iff_neg_not_mem_css_fourier_fourier
+private lemma not_mem_css_iff_neg_not_mem_css_fourier_fourier_path
   {n : ℕ}
   {n}
   {u₁ : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -2318,17 +2499,20 @@ lemma not_mem_css_iff_neg_not_mem_css_fourier_fourier
 -- imply
   p ∉ Css u₁ ↔ (-p) ∉ Css (𝓕 (𝓕 u₁)) :=
 -- proof
-  (mem_css_iff_neg_mem_css_fourier_fourier u₁ p).not
+  (mem_css_iff_neg_mem_css_fourier_fourier_path u₁ p).not
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[not_mem_css_iff_neg_not_mem_css_fourier_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.not_mem_css_iff_neg_not_mem_css_fourier_fourier := @_root_.not_mem_css_iff_neg_not_mem_css_fourier_fourier_path
+
 
 /--
 [isSmoothNear_schwartzConvolution_local](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma isSmoothNear_schwartzConvolution_local
+private lemma isSmoothNear_schwartzConvolution_local_path
   {n : ℕ}
   {n}
   {u : TemperedDistribution (ConeSupport.E n) ℂ}
@@ -2339,15 +2523,18 @@ lemma isSmoothNear_schwartzConvolution_local
 -- proof
   isSmoothNear_schwartzConvolution_local' u φ x₀
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[isSmoothNear_schwartzConvolution_local](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.isSmoothNear_schwartzConvolution_local := @_root_.isSmoothNear_schwartzConvolution_local_path
+
 
 /--
 [boundaryProd_swap_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma boundaryProd_swap_neg
+private lemma boundaryProd_swap_neg_path
   {n : ℕ}
   {n}
   {p q : ClosedBall n}
@@ -2356,25 +2543,26 @@ lemma boundaryProd_swap_neg
 -- imply
   (q, -p) ∈ BoundaryProd n := by
 -- proof
-  simp only [BoundaryProd, Set.mem_setOf_eq, ClosedBall.norm_neg_eq] at hpq ⊢
+  simp only [BoundaryProd, Set.mem_setOf_eq, norm_neg_eq_path] at hpq ⊢
   exact hpq.symm
 -- Transport of `WFsc` under the Fourier transform: if `(p, q) ∉ WFsc u`, then
 -- `(q, -p) ∉ WFsc (𝓕 u)`.
-end WavefrontSet
 set_option maxHeartbeats 1600000
 open scoped Topology
 open Set
-namespace WavefrontSet
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[boundaryProd_swap_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.boundaryProd_swap_neg := @_root_.boundaryProd_swap_neg_path
+
 
 /--
 [scaleCLE_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma scaleCLE_apply
+private lemma scaleCLE_apply_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -2388,15 +2576,18 @@ lemma scaleCLE_apply
 -- proof
   simp [scaleCLE]
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[scaleCLE_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.scaleCLE_apply := @_root_.scaleCLE_apply_path
+
 
 /--
 [sphere_subset_compl_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma sphere_subset_compl_zero
+private lemma sphere_subset_compl_zero_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -2408,15 +2599,18 @@ lemma sphere_subset_compl_zero
   simp only [Metric.mem_sphere, dist_zero_right] at hx
   rw [h, norm_zero] at hx; exact zero_ne_one hx
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[sphere_subset_compl_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.sphere_subset_compl_zero := @_root_.sphere_subset_compl_zero_path
+
 
 /--
 [norm_iteratedFDeriv_le_scale](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma norm_iteratedFDeriv_le_scale
+private lemma norm_iteratedFDeriv_le_scale_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -2442,7 +2636,7 @@ lemma norm_iteratedFDeriv_le_scale
     ← iteratedFDerivWithin_of_isOpen k hopen (show a • x ∈ s from hax)]
   have h_pre : (g : E → E) ⁻¹' s = s := by ext y; simp [g, s, ha']
   have h_eq : EqOn (ψ ∘ (g : E → E)) ψ s := fun y hy => by
-    show ψ (g y) = ψ y; simp only [g, scaleCLE_apply]
+    show ψ (g y) = ψ y; simp only [g, scaleCLE_apply_path]
     rw [hψ_hom a ha y hy]; simp
   have h_cle := g.iteratedFDerivWithin_comp_right ψ hopen.uniqueDiffOn
     (show g x ∈ s from show a • x ∈ s from hax) k
@@ -2459,15 +2653,18 @@ lemma norm_iteratedFDeriv_le_scale
     show ‖M‖ = ‖iteratedFDerivWithin ℝ k ψ s (a • x)‖ from by simp [g, M]] at h1
   exact h1
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[norm_iteratedFDeriv_le_scale](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.norm_iteratedFDeriv_le_scale := @_root_.norm_iteratedFDeriv_le_scale_path
+
 
 /--
 [exists_bound_iteratedFDeriv_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma exists_bound_iteratedFDeriv_sphere
+private lemma exists_bound_iteratedFDeriv_sphere_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -2487,7 +2684,7 @@ lemma exists_bound_iteratedFDeriv_sphere
       (fun x hx => (iteratedFDerivWithin_of_isOpen k hopen hx).symm)
   have h_norm_cont : ContinuousOn (fun x => ‖iteratedFDeriv ℝ k ψ x‖)
     (Metric.sphere (0 : E) 1) :=
-    continuous_norm.comp_continuousOn (h_cont.mono sphere_subset_compl_zero)
+    continuous_norm.comp_continuousOn (h_cont.mono sphere_subset_compl_zero_path)
   have h_nonempty : (Metric.sphere (0 : E) 1).Nonempty := by
     obtain ⟨x, hx⟩ := exists_ne (0 : E)
     exact ⟨‖x‖⁻¹ • x, by
@@ -2496,15 +2693,18 @@ lemma exists_bound_iteratedFDeriv_sphere
     (isCompact_sphere (0 : E) 1).exists_isMaxOn h_nonempty h_norm_cont
   exact ⟨‖iteratedFDeriv ℝ k ψ x₀‖, norm_nonneg _, fun x hx => hx₀_max hx⟩
 
-end WavefrontSet
 
-namespace WavefrontSet
+/--
+[exists_bound_iteratedFDeriv_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.exists_bound_iteratedFDeriv_sphere := @_root_.exists_bound_iteratedFDeriv_sphere_path
+
 
 /--
 [norm_iteratedFDeriv_le_of_homogeneous_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma norm_iteratedFDeriv_le_of_homogeneous_zero
+private lemma norm_iteratedFDeriv_le_of_homogeneous_zero_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -2521,11 +2721,11 @@ lemma norm_iteratedFDeriv_le_of_homogeneous_zero
   by_cases hE : Subsingleton E
   · exact ⟨0, le_refl 0, fun x hx => absurd (Subsingleton.eq_zero x) hx⟩
   have hNT : Nontrivial E := not_subsingleton_iff_nontrivial.mp hE
-  obtain ⟨C, hC_nonneg, hC_bound⟩ := exists_bound_iteratedFDeriv_sphere hψ_smooth k
+  obtain ⟨C, hC_nonneg, hC_bound⟩ := exists_bound_iteratedFDeriv_sphere_path hψ_smooth k
   refine ⟨C, hC_nonneg, fun x hx => ?_⟩
   have hx_norm_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx
   have hx_inv_pos : 0 < ‖x‖⁻¹ := inv_pos.mpr hx_norm_pos
-  have h_scale := norm_iteratedFDeriv_le_scale hψ_hom hx_inv_pos hx k
+  have h_scale := norm_iteratedFDeriv_le_scale_path hψ_hom hx_inv_pos hx k
   have h_on_sphere : ‖x‖⁻¹ • x ∈ Metric.sphere (0 : E) 1 := by
     simp [norm_smul, inv_mul_cancel₀ (ne_of_gt hx_norm_pos)]
   calc ‖iteratedFDeriv ℝ k ψ x‖
@@ -2538,13 +2738,18 @@ open scoped SchwartzMap
 
 end WavefrontSet
 
-namespace WavefrontSet
+
+/--
+[norm_iteratedFDeriv_le_of_homogeneous_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.norm_iteratedFDeriv_le_of_homogeneous_zero := @_root_.norm_iteratedFDeriv_le_of_homogeneous_zero_path
+
 
 /--
 [disjointCss_of_conicPartitionData](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-lemma disjointCss_of_conicPartitionData
+private lemma disjointCss_of_conicPartitionData_path
   {n : ℕ}
   {n : ℕ}
   {u v : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -2553,21 +2758,26 @@ lemma disjointCss_of_conicPartitionData
 -- imply
   ConeSupport.DisjointCssCondition (P.uPart i) (P.vPart j) := by
 -- proof
-  rw [ConeSupport.disjointCssCondition_iff_disjoint]
+  rw [disjointCssCondition_iff_disjoint_path]
   exact (P.angSupp_neg_disjoint i j).mono (P.css_uPart_sub i)
     (Set.image_mono (P.css_vPart_sub j))
+
+
+/--
+[disjointCss_of_conicPartitionData](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.WavefrontSet.disjointCss_of_conicPartitionData := @_root_.disjointCss_of_conicPartitionData_path
 -- From a `ConvolutionWFscCondition` between `u` and `v`, one can construct an
 -- explicit conic partition (a `ConicPartitionData u v`) whose pieces have angularly
 -- disjoint conic singular supports. This is Lemma 12.something — the technical input
 -- behind defining convolution under the WFsc compatibility hypothesis.
 
-end WavefrontSet
 
 /--
 [exists_conicCutoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-private lemma exists_conicCutoff_eq
+private lemma exists_conicCutoff_eq_path
   {n : ℕ}
   {ω : Sphere n} :
 -- imply
@@ -2575,11 +2785,17 @@ private lemma exists_conicCutoff_eq
 -- proof
   apply ConeSupport.exists_conicCutoff ω
 
+
+/--
+[exists_conicCutoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.exists_conicCutoff_eq := @_root_.exists_conicCutoff_eq_path
+
 /--
 [ClosedBall.neg_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-private lemma neg_val_eq
+private lemma neg_val_eq_path
   {n : ℕ}
   {p : ClosedBall n} :
 -- imply
@@ -2587,11 +2803,17 @@ private lemma neg_val_eq
 -- proof
   apply WavefrontSet.ClosedBall.neg_val n p
 
+
+/--
+[ClosedBall.neg_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
+-/
+public abbrev WavefrontSet.neg_val_eq := @_root_.neg_val_eq_path
+
 /--
 [ClosedBall.neg_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/WavefrontSet.lean)
 -/
 @[path]
-private lemma neg_neg_eq
+private lemma neg_neg_eq_path
   {n : ℕ}
   {p : ClosedBall n} :
 -- imply
@@ -2601,3 +2823,4 @@ private lemma neg_neg_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

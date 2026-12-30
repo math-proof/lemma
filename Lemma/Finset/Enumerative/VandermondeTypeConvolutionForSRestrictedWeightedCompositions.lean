@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.VandermondeTypeConvolutionForSRestrictedWeightedCompositions
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.VandermondeTypeConvolutionForSRestrictedWeightedCompositions
 open scoped BigOperators
 open MathlibExt.Combinatorics.Enumerative
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Combinatorics.Enumerative
 
 /--
 [vandermondeTypeConvolutionForSRestrictedWeightedCompositions](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/VandermondeTypeConvolutionForSRestrictedWeightedCompositions.lean)
 -/
 @[path]
-lemma vandermondeTypeConvolutionForSRestrictedWeightedCompositions
+private lemma main
   [CommRing R]
   {S : Finset ℕ}
   {f : ℕ → R}
@@ -273,8 +274,6 @@ lemma vandermondeTypeConvolutionForSRestrictedWeightedCompositions
   rw [hfiber m hm]
   rw [Finset.sum_product, Finset.sum_mul_sum]
 
-end MathlibExt.Combinatorics.Enumerative
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

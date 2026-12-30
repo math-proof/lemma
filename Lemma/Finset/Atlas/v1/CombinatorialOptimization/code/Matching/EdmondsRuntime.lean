@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.CombinatorialOptimization.code.Matching.EdmondsRuntime
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.CombinatorialOptimization.code.Matching.EdmondsRuntime
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [matching_edgeSet_ncard_le_card_div_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma matching_edgeSet_ncard_le_card_div_two
+private lemma main
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -93,15 +94,18 @@ lemma matching_edgeSet_ncard_le_card_div_two
     = (M.edgeSet.toFinset.biUnion sym2Endpoints).card := hcard_biUnion.symm
     _ ≤ M.verts.toFinset.card := Finset.card_le_card hbiUnion_sub
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[matching_edgeSet_ncard_le_card_div_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.matching_edgeSet_ncard_le_card_div_two := @_root_.main
+
 
 /--
 [fin_seq_le_last](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma fin_seq_le_last
+private lemma fin_seq_le_last_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -129,15 +133,18 @@ lemma fin_seq_le_last
       congr 1
     linarith [h_eq2 ▸ this]
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[fin_seq_le_last](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.fin_seq_le_last := @_root_.fin_seq_le_last_path
+
 
 /--
 [edmonds_phase_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma edmonds_phase_bound
+private lemma edmonds_phase_bound_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -148,23 +155,26 @@ lemma edmonds_phase_bound
 -- proof
   have h1 : exec.numPhases ≤
     (exec.matching ⟨exec.numPhases, Nat.lt_succ_of_le le_rfl⟩).edgeSet.ncard := by
-    exact fin_seq_le_last
+    exact fin_seq_le_last_path
       (fun i => (exec.matching i).edgeSet.ncard)
       exec.size_increases_by_one
   have h2 : (exec.matching ⟨exec.numPhases, Nat.lt_succ_of_le le_rfl⟩).edgeSet.ncard ≤
     Fintype.card V / 2 :=
-    matching_edgeSet_ncard_le_card_div_two _ (exec.isFinalMaximum.1)
+    main _ (exec.isFinalMaximum.1)
   exact le_trans h1 h2
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[edmonds_phase_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.edmonds_phase_bound := @_root_.edmonds_phase_bound_path
+
 
 /--
 [contractions_bound_of_vertex_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma contractions_bound_of_vertex_reduction
+private lemma contractions_bound_of_vertex_reduction_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -196,15 +206,18 @@ lemma contractions_bound_of_vertex_reduction
       f ⟨j + 1, Nat.succ_lt_succ hj_lt⟩ := by congr 1
     linarith [h_eq1 ▸ ih_val, h_eq2 ▸ hdecr_j]
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[contractions_bound_of_vertex_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.contractions_bound_of_vertex_reduction := @_root_.contractions_bound_of_vertex_reduction_path
+
 
 /--
 [edmonds_total_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma edmonds_total_bound
+private lemma edmonds_total_bound_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -213,7 +226,7 @@ lemma edmonds_total_bound
 -- imply
   exec.numPhases * G.edgeFinset.card * (Fintype.card V / 2 + 1) ≤ Fintype.card V / 2 * G.edgeFinset.card * Fintype.card V := by
 -- proof
-  have h := edmonds_phase_bound exec
+  have h := edmonds_phase_bound_path exec
   have key : Fintype.card V / 2 * (Fintype.card V / 2 + 1) ≤
     Fintype.card V / 2 * Fintype.card V := by
     cases hn : Fintype.card V with
@@ -235,15 +248,18 @@ lemma edmonds_total_bound
       exact key
     _ = Fintype.card V / 2 * G.edgeFinset.card * Fintype.card V := by ring
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[edmonds_total_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.edmonds_total_bound := @_root_.edmonds_total_bound_path
+
 
 /--
 [symmDiff_edgeSet_ncard_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma symmDiff_edgeSet_ncard_eq
+private lemma symmDiff_edgeSet_ncard_eq_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -347,15 +363,18 @@ lemma symmDiff_edgeSet_ncard_eq
     linarith [heq ▸ h]
   linarith [hM'_card, hM_decomp, hPdiffM, hMinterP, h_nonM_ge, h_M_ge, h_total]
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[symmDiff_edgeSet_ncard_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.symmDiff_edgeSet_ncard_eq := @_root_.symmDiff_edgeSet_ncard_eq_path
+
 
 /--
 [subgraph_edgeSet_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma subgraph_edgeSet_finite
+private lemma subgraph_edgeSet_finite_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -366,15 +385,18 @@ lemma subgraph_edgeSet_finite
 -- proof
   M.edgeSet.toFinite
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[subgraph_edgeSet_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.subgraph_edgeSet_finite := @_root_.subgraph_edgeSet_finite_path
+
 
 /--
 [exists_matching_succ_ncard](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma exists_matching_succ_ncard
+private lemma exists_matching_succ_ncard_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -387,21 +409,24 @@ lemma exists_matching_succ_ncard
   ∃ M' : G.Subgraph, M'.IsMatching ∧ M'.edgeSet.ncard = M.edgeSet.ncard + 1 := by
 -- proof
   classical
-  have haug := hasAugmentingPath_of_not_isMaxMatching M hM (subgraph_edgeSet_finite M) hnmax
+  have haug := hasAugmentingPath_of_not_isMaxMatching M hM (subgraph_edgeSet_finite_path M) hnmax
   obtain ⟨u, v, p, hp⟩ := haug
   exact ⟨symmDiffMatching M p,
     symmDiffMatching_isMatching M hM p hp,
-    symmDiff_edgeSet_ncard_eq M hM p hp (subgraph_edgeSet_finite M)⟩
+    symmDiff_edgeSet_ncard_eq_path M hM p hp (subgraph_edgeSet_finite_path M)⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[exists_matching_succ_ncard](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.exists_matching_succ_ncard := @_root_.exists_matching_succ_ncard_path
+
 
 /--
 [exists_max_matching](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma exists_max_matching
+private lemma exists_max_matching_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -433,17 +458,20 @@ lemma exists_max_matching
       obtain ⟨M', hM', hcard'⟩ := step Mk hMk
       exact ⟨M', hM', by omega⟩
   obtain ⟨M, hM, hcard⟩ := build (Fintype.card V / 2 + 1)
-  linarith [matching_edgeSet_ncard_le_card_div_two M hM]
+  linarith [main M hM]
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[exists_max_matching](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.exists_max_matching := @_root_.exists_max_matching_path
+
 
 /--
 [exists_matching_of_size](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma exists_matching_of_size
+private lemma exists_matching_of_size_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -471,18 +499,21 @@ lemma exists_matching_of_size
       intro ⟨_, hMj_max⟩
       have := hMj_max Mmax hMmax.1
       omega
-    obtain ⟨M', hM', hM'_card⟩ := exists_matching_succ_ncard Mj hMj_match hnmax
+    obtain ⟨M', hM', hM'_card⟩ := exists_matching_succ_ncard_path Mj hMj_match hnmax
     exact ⟨M', hM', by omega⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[exists_matching_of_size](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.exists_matching_of_size := @_root_.exists_matching_of_size_path
+
 
 /--
 [edmonds_execution_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma edmonds_execution_exists
+private lemma edmonds_execution_exists_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -493,13 +524,13 @@ lemma edmonds_execution_exists
   ∃ exec : EdmondsExecution G, exec.numPhases ≤ Fintype.card V / 2 := by
 -- proof
   classical
-  obtain ⟨Mmax, hMmax⟩ := exists_max_matching G
+  obtain ⟨Mmax, hMmax⟩ := exists_max_matching_path G
   set t := Mmax.edgeSet.ncard with ht_def
-  have ht_le : t ≤ Fintype.card V / 2 := matching_edgeSet_ncard_le_card_div_two Mmax hMmax.1
+  have ht_le : t ≤ Fintype.card V / 2 := main Mmax hMmax.1
   have hchoice : ∀ k : Fin (t + 1),
     ∃ M : G.Subgraph, M.IsMatching ∧ M.edgeSet.ncard = k.val := by
     intro ⟨k, hk⟩
-    exact exists_matching_of_size G Mmax hMmax k (by omega)
+    exact exists_matching_of_size_path G Mmax hMmax k (by omega)
   choose seq hseq_match hseq_card using hchoice
   have hseq_inc : ∀ i : Fin t, (seq ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩).edgeSet.ncard =
     (seq ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩).edgeSet.ncard + 1 := by
@@ -517,15 +548,18 @@ lemma edmonds_execution_exists
         _ = (seq ⟨t, Nat.lt_succ_of_le le_rfl⟩).edgeSet.ncard := hsize.symm
   exact ⟨⟨t, seq, hseq_match, hseq_inc, hseq_max⟩, ht_le⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[edmonds_execution_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
+-/
+public abbrev SimpleGraph.edmonds_execution_exists := @_root_.edmonds_execution_exists_path
+
 
 /--
 [edmonds_algorithm_runtime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/EdmondsRuntime.lean)
 -/
 @[path]
-lemma edmonds_algorithm_runtime
+private lemma edmonds_algorithm_runtime_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -535,12 +569,11 @@ lemma edmonds_algorithm_runtime
 -- imply
   ∃ (M : G.Subgraph), Subgraph.IsMaxMatching M ∧ ∃ (numPhases : ℕ), numPhases ≤ Fintype.card V / 2 ∧ numPhases * G.edgeFinset.card * (Fintype.card V / 2 + 1) ≤ Fintype.card V / 2 * G.edgeFinset.card * Fintype.card V := by
 -- proof
-  obtain ⟨exec, hbound⟩ := edmonds_execution_exists G
+  obtain ⟨exec, hbound⟩ := edmonds_execution_exists_path G
   refine ⟨exec.matching ⟨exec.numPhases, Nat.lt_succ_of_le le_rfl⟩, exec.isFinalMaximum,
     exec.numPhases, hbound, ?_⟩
-  exact edmonds_total_bound exec
-
-end SimpleGraph
+  exact edmonds_total_bound_path exec
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

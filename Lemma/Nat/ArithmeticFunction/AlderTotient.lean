@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.ArithmeticFunction.AlderTotient
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.ArithmeticFunction.AlderTotient
 open ArithmeticFunction
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ArithmeticFunction
 
 /--
 [alderTotientTwo_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
 -/
 @[path]
-lemma alderTotientTwo_apply
+private lemma main
   (k : ℕ) :
 -- imply
   alderTotientTwo k =
@@ -19,22 +20,26 @@ lemma alderTotientTwo_apply
 -- proof
   rfl
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[alderTotientTwo_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
+-/
+public abbrev ArithmeticFunction.alderTotientTwo_apply := @_root_.main
+
+
 
 /--
 [alderTotientTwo_succ_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
 -/
 @[path]
-lemma alderTotientTwo_succ_apply
+private lemma alderTotientTwo_succ_apply_path
   {k : ℕ} :
 -- imply
   alderTotientTwo (k + 1) =
       ((Finset.range (k + 1)).filter fun r =>
         Nat.Coprime r (k + 1) ∧ Nat.Coprime (2 * r + 1) (k + 1)).card := by
 -- proof
-  have h := alderTotientTwo_apply (k + 1)
+  have h := main (k + 1)
   have heq :
     ((Finset.range (k + 1)).filter fun r =>
       Nat.Coprime (k + 1) r ∧ Nat.Coprime (k + 1) (2 * r + 1)) =
@@ -46,78 +51,92 @@ lemma alderTotientTwo_succ_apply
       fun ⟨h1, h2⟩ => ⟨Nat.coprime_comm.mpr h1, Nat.coprime_comm.mpr h2⟩⟩
   rw [h, heq]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[alderTotientTwo_succ_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
+-/
+public abbrev ArithmeticFunction.alderTotientTwo_succ_apply := @_root_.alderTotientTwo_succ_apply_path
+
+
 
 /--
 [alderTotientTwo_succ_Iic_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
 -/
 @[path]
-lemma alderTotientTwo_succ_Iic_apply
+private lemma alderTotientTwo_succ_Iic_apply_path
   {k : ℕ} :
 -- imply
   alderTotientTwo (k + 1) =
       ((Finset.Iic k).filter fun r =>
         Nat.Coprime r (k + 1) ∧ Nat.Coprime (2 * r + 1) (k + 1)).card := by
 -- proof
-  rw [alderTotientTwo_succ_apply]
+  rw [alderTotientTwo_succ_apply_path]
   congr 1
   ext r
   simp [Finset.mem_filter, Finset.mem_range, Finset.mem_Iic]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[alderTotientTwo_succ_Iic_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
+-/
+public abbrev ArithmeticFunction.alderTotientTwo_succ_Iic_apply := @_root_.alderTotientTwo_succ_Iic_apply_path
+
+
 
 /--
 [alderTotientTwo_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
 -/
 @[path]
-lemma alderTotientTwo_zero
+private lemma alderTotientTwo_zero_path
   :
 -- imply
   alderTotientTwo 0 = 0 :=
 -- proof
   rfl
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[alderTotientTwo_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
+-/
+public abbrev ArithmeticFunction.alderTotientTwo_zero := @_root_.alderTotientTwo_zero_path
+
+
 
 /--
 [alderTotientTwo_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
 -/
 @[path]
-lemma alderTotientTwo_one
+private lemma alderTotientTwo_one_path
   :
 -- imply
   alderTotientTwo 1 = 1 :=
 -- proof
   rfl
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[alderTotientTwo_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
+-/
+public abbrev ArithmeticFunction.alderTotientTwo_one := @_root_.alderTotientTwo_one_path
+
+
 
 /--
 [alderTotientTwo_le_totient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/AlderTotient.lean)
 -/
 @[path]
-lemma alderTotientTwo_le_totient
+private lemma alderTotientTwo_le_totient_path
   {k : ℕ} :
 -- imply
   alderTotientTwo k ≤ Nat.totient k := by
 -- proof
-  rw [alderTotientTwo_apply, Nat.totient_eq_card_coprime k]
+  rw [main, Nat.totient_eq_card_coprime k]
   apply Finset.card_le_card
   intro r hr
   simp only [Finset.mem_filter] at hr ⊢
   obtain ⟨hmem, h1, _⟩ := hr
   exact ⟨hmem, h1⟩
 
-end ArithmeticFunction
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

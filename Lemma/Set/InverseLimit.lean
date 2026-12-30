@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Topology.InverseLimit
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Topology.InverseLimit
 open InverseLimit
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace InverseLimit
 
 /--
 [mem_carrier_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/InverseLimit.lean)
 -/
 @[path]
-lemma mem_carrier_iff
+private lemma main
   [Preorder ι]
   {X : ι → Type*}
   {f : ∀ ⦃i j : ι⦄, i ≤ j → X j → X i}
@@ -20,15 +21,18 @@ lemma mem_carrier_iff
 -- proof
   Iff.rfl
 
-end InverseLimit
 
-namespace InverseLimit
+/--
+[mem_carrier_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/InverseLimit.lean)
+-/
+public abbrev InverseLimit.mem_carrier_iff := @_root_.main
+
 
 /--
 [proj_compat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/InverseLimit.lean)
 -/
 @[path]
-lemma proj_compat
+private lemma proj_compat_path
   [Preorder ι]
   {X : ι → Type*}
   {f : ∀ ⦃i j : ι⦄, i ≤ j → X j → X i}
@@ -42,15 +46,18 @@ lemma proj_compat
   hx h
 variable [∀ i, TopologicalSpace (X i)]
 
-end InverseLimit
 
-namespace InverseLimit
+/--
+[proj_compat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/InverseLimit.lean)
+-/
+public abbrev InverseLimit.proj_compat := @_root_.proj_compat_path
+
 
 /--
 [isClosed_carrier](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/InverseLimit.lean)
 -/
 @[path]
-lemma isClosed_carrier
+private lemma isClosed_carrier_path
   [Preorder ι]
   {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, T2Space (X i)]
   {f : ∀ ⦃i j : ι⦄, i ≤ j → X j → X i}
@@ -67,15 +74,18 @@ lemma isClosed_carrier
   exact isClosed_iInter fun i => isClosed_iInter fun j => isClosed_iInter fun h =>
     isClosed_eq ((hf h).comp (continuous_apply j)) (continuous_apply i)
 
-end InverseLimit
 
-namespace InverseLimit
+/--
+[isClosed_carrier](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/InverseLimit.lean)
+-/
+public abbrev InverseLimit.isClosed_carrier := @_root_.isClosed_carrier_path
+
 
 /--
 [isCompact_carrier](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/InverseLimit.lean)
 -/
 @[path]
-lemma isCompact_carrier
+private lemma isCompact_carrier_path
   [Preorder ι]
   {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, CompactSpace (X i)] [∀ i, T2Space (X i)]
   {f : ∀ ⦃i j : ι⦄, i ≤ j → X j → X i}
@@ -84,10 +94,8 @@ lemma isCompact_carrier
 -- imply
   IsCompact (carrier f) :=
 -- proof
-  (isClosed_carrier hf).isCompact
-
-end InverseLimit
+  (isClosed_carrier_path hf).isCompact
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

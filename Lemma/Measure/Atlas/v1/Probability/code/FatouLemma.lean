@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Filter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [fatou_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/FatouLemma.lean)
 -/
 @[path]
-lemma fatou_lemma
+private lemma main
   {m : MeasurableSpace α}
   {μ : Measure α}
   {f : ℕ → α → ENNReal}
@@ -18,11 +21,17 @@ lemma fatou_lemma
 -- proof
   MeasureTheory.lintegral_liminf_le hf
 
+
+/--
+[fatou_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/FatouLemma.lean)
+-/
+public abbrev fatou_lemma := @_root_.main
+
 /--
 [fatou_lemma'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/FatouLemma.lean)
 -/
 @[path]
-lemma fatou_lemma'
+private lemma fatou_lemma'_path
   {m : MeasurableSpace α}
   {μ : Measure α}
   {f : ℕ → α → ENNReal}
@@ -35,3 +44,4 @@ lemma fatou_lemma'
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

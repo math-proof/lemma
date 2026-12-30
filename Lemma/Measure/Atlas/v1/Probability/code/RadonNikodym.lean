@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Measure Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [radon_nikodym_withDensity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RadonNikodym.lean)
 -/
 @[path]
-lemma radon_nikodym_withDensity
+private lemma main
   {𝓕 : MeasurableSpace Ω}
   {μ ν : Measure Ω}
   [HaveLebesgueDecomposition ν μ]
@@ -18,11 +21,17 @@ lemma radon_nikodym_withDensity
 -- proof
   Measure.withDensity_rnDeriv_eq ν μ hac
 
+
+/--
+[radon_nikodym_withDensity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RadonNikodym.lean)
+-/
+public abbrev radon_nikodym_withDensity := @_root_.main
+
 /--
 [radon_nikodym_setLIntegral'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RadonNikodym.lean)
 -/
 @[path]
-lemma radon_nikodym_setLIntegral'
+private lemma radon_nikodym_setLIntegral'_path
   {𝓕 : MeasurableSpace Ω}
   {μ ν : Measure Ω}
   [HaveLebesgueDecomposition ν μ]
@@ -37,3 +46,4 @@ lemma radon_nikodym_setLIntegral'
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

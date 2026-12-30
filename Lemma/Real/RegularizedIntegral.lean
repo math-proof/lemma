@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.Gamma.RegularizedIntegral.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.Gamma.RegularizedIntegral.Part2
 open Filter Set Topology MeasureTheory Asymptotics Real
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Real
 
 /--
 [integral_exp_neg_mul_log_eq_neg_euler](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
 -/
 @[path]
-private lemma integral_exp_neg_mul_log_eq_neg_euler_eq_lemma :
+private lemma main :
   (∫ t : ℝ in Ioi 0, (Real.exp (-t) * Real.log t : ℂ)) =
     -(Real.eulerMascheroniConstant : ℂ) := by
   have hGI := Complex.hasDerivAt_GammaIntegral (s := (1 : ℂ)) (by norm_num)
@@ -27,15 +28,19 @@ private lemma integral_exp_neg_mul_log_eq_neg_euler_eq_lemma :
   rw [Complex.hasDerivAt_Gamma_one.deriv] at hd
   simpa [mul_comm] using hd.symm
 
-end Real
 
-namespace Real
+/--
+[integral_exp_neg_mul_log_eq_neg_euler](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
+-/
+public abbrev Real.integral_exp_neg_mul_log_eq_neg_euler_eq_lemma := @_root_.main
+
+
 
 /--
 [integrableOn_exp_neg_mul_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
 -/
 @[path]
-private lemma integrableOn_exp_neg_mul_log_eq_lemma :
+private lemma integrableOn_exp_neg_mul_log_eq_lemma_path :
   IntegrableOn (fun t : ℝ => (Real.exp (-t) * Real.log t : ℂ)) (Ioi 0) := by
   have hm :=
     (mellin_hasDerivAt_of_isBigO_rpow (E := ℂ) (a := 2) (b := 0)
@@ -61,29 +66,37 @@ private lemma integrableOn_exp_neg_mul_log_eq_lemma :
   simpa only [MellinConvergent, sub_self, Complex.cpow_zero, one_smul,
     Complex.real_smul, one_mul, mul_comm] using hm
 
-end Real
 
-namespace Real
+/--
+[integrableOn_exp_neg_mul_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
+-/
+public abbrev Real.integrableOn_exp_neg_mul_log_eq_lemma := @_root_.integrableOn_exp_neg_mul_log_eq_lemma_path
+
+
 
 /--
 [tendsto_exp_neg_sub_one_div_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
 -/
 @[path]
-private lemma tendsto_exp_neg_sub_one_div_zero_eq_lemma :
+private lemma tendsto_exp_neg_sub_one_div_zero_eq_lemma_path :
   Tendsto (fun t : ℝ => (Real.exp (-t) - 1) / t) (𝓝[>] 0) (𝓝 (-1)) := by
   have hd : HasDerivAt (fun t : ℝ => Real.exp (-t)) (-1) 0 := by
     convert ((hasDerivAt_id (𝕜 := ℝ) 0).neg.exp) using 1 <;> norm_num
   simpa [div_eq_inv_mul, mul_comm] using hd.tendsto_slope_zero_right
 
-end Real
 
-namespace Real
+/--
+[tendsto_exp_neg_sub_one_div_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
+-/
+public abbrev Real.tendsto_exp_neg_sub_one_div_zero_eq_lemma := @_root_.tendsto_exp_neg_sub_one_div_zero_eq_lemma_path
+
+
 
 /--
 [RegularizedIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
 -/
 @[path]
-lemma intervalIntegrable_exp_neg_sub_one_div_eq_lemma :
+private lemma intervalIntegrable_exp_neg_sub_one_div_eq_lemma_path :
 -- imply
   IntervalIntegrable (fun t : ℝ => (((Real.exp (-t) - 1) / t : ℝ) : ℂ)) MeasureTheory.volume 0 1 := by
 -- proof
@@ -116,15 +129,19 @@ lemma intervalIntegrable_exp_neg_sub_one_div_eq_lemma :
   change (Function.update q 0 (-1) x : ℂ) = _
   rw [Function.update_of_ne hx.1.ne']
 
-end Real
 
-namespace Real
+/--
+[RegularizedIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
+-/
+public abbrev Real.intervalIntegrable_exp_neg_sub_one_div_eq_lemma := @_root_.intervalIntegrable_exp_neg_sub_one_div_eq_lemma_path
+
+
 
 /--
 [integrableOn_exp_neg_div_Ioi_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
 -/
 @[path]
-private lemma integrableOn_exp_neg_div_Ioi_one_eq_lemma :
+private lemma integrableOn_exp_neg_div_Ioi_one_eq_lemma_path :
   IntegrableOn (fun t : ℝ => ((Real.exp (-t) / t : ℝ) : ℂ)) (Ioi 1) := by
   have he : IntegrableOn (fun t : ℝ => Real.exp (-t)) (Ioi 1) :=
     integrableOn_exp_neg_Ioi 1
@@ -138,15 +155,19 @@ private lemma integrableOn_exp_neg_div_Ioi_one_eq_lemma :
         (div_le_self (Real.exp_pos (-x)).le hx.le)
   exact hr.ofReal
 
-end Real
 
-namespace Real
+/--
+[integrableOn_exp_neg_div_Ioi_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
+-/
+public abbrev Real.integrableOn_exp_neg_div_Ioi_one_eq_lemma := @_root_.integrableOn_exp_neg_div_Ioi_one_eq_lemma_path
+
+
 
 /--
 [integral_exp_neg_mul_log_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
 -/
 @[path]
-private lemma integral_exp_neg_mul_log_zero_one_eq_lemma :
+private lemma integral_exp_neg_mul_log_zero_one_eq_lemma_path :
   (∫ t : ℝ in 0..1, Real.exp (-t) * Real.log t) =
     ∫ t : ℝ in 0..1, (Real.exp (-t) - 1) / t := by
   let h : ℝ → ℝ := fun t => Real.exp (-t) * Real.log t
@@ -203,15 +224,19 @@ private lemma integral_exp_neg_mul_log_zero_one_eq_lemma :
   dsimp only [h, q] at hFTC ⊢
   linarith
 
-end Real
 
-namespace Real
+/--
+[integral_exp_neg_mul_log_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
+-/
+public abbrev Real.integral_exp_neg_mul_log_zero_one_eq_lemma := @_root_.integral_exp_neg_mul_log_zero_one_eq_lemma_path
+
+
 
 /--
 [integral_exp_neg_mul_log_Ioi_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
 -/
 @[path]
-private lemma integral_exp_neg_mul_log_Ioi_one_eq_lemma :
+private lemma integral_exp_neg_mul_log_Ioi_one_eq_lemma_path :
   (∫ t : ℝ in Ioi 1, Real.exp (-t) * Real.log t) =
     ∫ t : ℝ in Ioi 1, Real.exp (-t) / t := by
   let h : ℝ → ℝ := fun t => Real.exp (-t) * Real.log t
@@ -263,15 +288,19 @@ private lemma integral_exp_neg_mul_log_Ioi_one_eq_lemma :
   simp only [Real.log_one, mul_zero, sub_zero] at hFTC
   linarith
 
-end Real
 
-namespace Real
+/--
+[integral_exp_neg_mul_log_Ioi_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
+-/
+public abbrev Real.integral_exp_neg_mul_log_Ioi_one_eq_lemma := @_root_.integral_exp_neg_mul_log_Ioi_one_eq_lemma_path
+
+
 
 /--
 [RegularizedIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/RegularizedIntegral.lean)
 -/
 @[path]
-lemma eulerMascheroniConstant_eq_regularized_integrals_eq_lemma :
+private lemma eulerMascheroniConstant_eq_regularized_integrals_eq_lemma_path :
 -- imply
   (Real.eulerMascheroniConstant : ℂ) =
     (∫ t : ℝ in 0..1, (((1 - Real.exp (-t)) / t : ℝ) : ℂ)) -
@@ -326,8 +355,6 @@ lemma eulerMascheroniConstant_eq_regularized_integrals_eq_lemma :
   dsimp only [aC, rC] at hsplit ⊢
   linear_combination hsplit
 
-end Real
-
 
 -- created on 2026-10-11
--- updated on 2026-10-26
+-- updated on 2026-12-30

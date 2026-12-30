@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Order.BooleanFunction.SelfDual
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Order.BooleanFunction.SelfDual
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [booleanFunctionDual_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/BooleanFunction/SelfDual.lean)
 -/
 @[path]
-lemma booleanFunctionDual_apply
+private lemma main
   {n : Nat}
   {f : (Fin n → Bool) → Bool}
   {x : Fin n → Bool} :
@@ -19,15 +20,18 @@ lemma booleanFunctionDual_apply
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[booleanFunctionDual_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/BooleanFunction/SelfDual.lean)
+-/
+public abbrev MetaMathlibExt.booleanFunctionDual_apply := @_root_.main
+
 
 /--
 [booleanVectorComplement_complement](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/BooleanFunction/SelfDual.lean)
 -/
 @[path]
-lemma booleanVectorComplement_complement
+private lemma booleanVectorComplement_complement_path
   {n : Nat}
   {x : Fin n → Bool} :
 -- imply
@@ -36,15 +40,18 @@ lemma booleanVectorComplement_complement
   funext i
   simp [booleanVectorComplement]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[booleanVectorComplement_complement](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/BooleanFunction/SelfDual.lean)
+-/
+public abbrev MetaMathlibExt.booleanVectorComplement_complement := @_root_.booleanVectorComplement_complement_path
+
 
 /--
 [booleanFunctionDual_dual](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/BooleanFunction/SelfDual.lean)
 -/
 @[path]
-lemma booleanFunctionDual_dual
+private lemma booleanFunctionDual_dual_path
   {n : Nat}
   {f : (Fin n → Bool) → Bool} :
 -- imply
@@ -53,15 +60,18 @@ lemma booleanFunctionDual_dual
   funext x
   simp [booleanFunctionDual]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[booleanFunctionDual_dual](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/BooleanFunction/SelfDual.lean)
+-/
+public abbrev MetaMathlibExt.booleanFunctionDual_dual := @_root_.booleanFunctionDual_dual_path
+
 
 /--
 [selfDualMonotone_proj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/BooleanFunction/SelfDual.lean)
 -/
 @[path]
-lemma selfDualMonotone_proj
+private lemma selfDualMonotone_proj_path
   {n : Nat}
   {i : Fin n} :
 -- imply
@@ -71,8 +81,6 @@ lemma selfDualMonotone_proj
   funext x
   simp [booleanFunctionDual, booleanVectorComplement]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

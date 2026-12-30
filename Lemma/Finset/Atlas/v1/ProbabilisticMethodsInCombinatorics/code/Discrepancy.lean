@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Discrepancy
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Discrepancy
 open Finset BigOperators Discrepancy
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Discrepancy
 
 /--
 [feasible_improve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Discrepancy.lean)
 -/
 @[path]
-lemma feasible_improve
+private lemma main
   {n m : ℕ}
   {v : Fin m → Fin n → ℝ}
   {a : Fin m → ℝ}
@@ -124,15 +125,18 @@ lemma feasible_improve
         simp [interiorIndices] at hk_in
         exact hk_in.2 hk_bd
 
-end Discrepancy
 
-namespace Discrepancy
+/--
+[feasible_improve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Discrepancy.lean)
+-/
+public abbrev Discrepancy.feasible_improve := @_root_.main
+
 
 /--
 [discrepancy_technical_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Discrepancy.lean)
 -/
 @[path]
-lemma discrepancy_technical_lemma
+private lemma discrepancy_technical_lemma_path
   {n m : ℕ}
   {n m : ℕ}
   {v : Fin m → Fin n → ℝ} :
@@ -156,10 +160,9 @@ lemma discrepancy_technical_lemma
     by_cases hle : (interiorIndices a).card ≤ n
     · exact ⟨a, ha, hle⟩
     · push Not at hle
-      obtain ⟨a', ha', hlt⟩ := feasible_improve v a ha hle
+      obtain ⟨a', ha', hlt⟩ := main v a ha hle
       exact ih a' ha' (by omega)
-
-end Discrepancy
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

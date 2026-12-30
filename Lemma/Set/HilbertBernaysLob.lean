@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [hbl_compose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
 -/
 @[path]
-private lemma hbl_compose
+private lemma main
   {Sentence : Type} (Proves : (Sentence → Prop) → Sentence → Prop)
   (imp : Sentence → Sentence → Sentence)
   (mp : ∀ (U : Sentence → Prop) (a b : Sentence),
@@ -24,15 +25,19 @@ private lemma hbl_compose
   exact mp U (imp a b) (imp a c)
     (mp U (imp a (imp b c)) (imp (imp a b) (imp a c)) (s U a b c) habc) hab
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hbl_compose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
+-/
+public abbrev MetaMathlibExt.hbl_compose := @_root_.main
+
+
 
 /--
 [hbl_apply_under](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
 -/
 @[path]
-private lemma hbl_apply_under
+private lemma hbl_apply_under_path
   {Sentence : Type} (Proves : (Sentence → Prop) → Sentence → Prop)
   (imp : Sentence → Sentence → Sentence)
   (mp : ∀ (U : Sentence → Prop) (a b : Sentence),
@@ -45,15 +50,19 @@ private lemma hbl_apply_under
   exact mp U (imp a b) (imp a c)
     (mp U (imp a (imp b c)) (imp (imp a b) (imp a c)) (s U a b c) habc) hab
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hbl_apply_under](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
+-/
+public abbrev MetaMathlibExt.hbl_apply_under := @_root_.hbl_apply_under_path
+
+
 
 /--
 [hbl_contraposition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
 -/
 @[path]
-private lemma hbl_contraposition
+private lemma hbl_contraposition_path
   {Sentence : Type} (Proves : (Sentence → Prop) → Sentence → Prop)
   (imp : Sentence → Sentence → Sentence)
   (mp : ∀ (U : Sentence → Prop) (a b : Sentence),
@@ -66,23 +75,27 @@ private lemma hbl_contraposition
   have hqaq : Proves U (imp (imp b falseStmt) (imp a (imp b falseStmt))) :=
     k U (imp b falseStmt) a
   have hqstep : Proves U (imp (imp b falseStmt) (imp (imp a b) (imp a falseStmt))) :=
-    hbl_compose Proves imp mp k s U (imp b falseStmt) (imp a (imp b falseStmt))
+    main Proves imp mp k s U (imp b falseStmt) (imp a (imp b falseStmt))
       (imp (imp a b) (imp a falseStmt)) hqaq (s U a b falseStmt)
   have hqab : Proves U (imp (imp b falseStmt) (imp a b)) :=
     mp U (imp a b) (imp (imp b falseStmt) (imp a b))
       (k U (imp a b) (imp b falseStmt)) hab
-  exact hbl_apply_under Proves imp mp s U (imp b falseStmt) (imp a b)
+  exact hbl_apply_under_path Proves imp mp s U (imp b falseStmt) (imp a b)
     (imp a falseStmt) hqstep hqab
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hbl_contraposition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
+-/
+public abbrev MetaMathlibExt.hbl_contraposition := @_root_.hbl_contraposition_path
+
+
 
 /--
 [hbl_prov_implies_prov_false](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
 -/
 @[path]
-private lemma hbl_prov_implies_prov_false
+private lemma hbl_prov_implies_prov_false_path
   {Sentence : Type} (Proves : (Sentence → Prop) → Sentence → Prop)
   (imp : Sentence → Sentence → Sentence) (Prov : Sentence → Sentence)
   (mp : ∀ (U : Sentence → Prop) (a b : Sentence),
@@ -104,20 +117,24 @@ private lemma hbl_prov_implies_prov_false
       (d2 G (imp (Prov G) falseStmt)) hboxed
   have hchain : Proves U
     (imp (Prov G) (imp (Prov (Prov G)) (Prov falseStmt))) :=
-    hbl_compose Proves imp mp k s U (Prov G) (Prov (imp (Prov G) falseStmt))
+    main Proves imp mp k s U (Prov G) (Prov (imp (Prov G) falseStmt))
       (imp (Prov (Prov G)) (Prov falseStmt)) hfirst (d2 (Prov G) falseStmt)
-  exact hbl_apply_under Proves imp mp s U (Prov G) (Prov (Prov G))
+  exact hbl_apply_under_path Proves imp mp s U (Prov G) (Prov (Prov G))
     (Prov falseStmt) hchain (d3 G)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[hbl_prov_implies_prov_false](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
+-/
+public abbrev MetaMathlibExt.hbl_prov_implies_prov_false := @_root_.hbl_prov_implies_prov_false_path
+
+
 
 /--
 [hilbert_bernays_lob_second_incompleteness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/HilbertBernaysLob.lean)
 -/
 @[path]
-lemma hilbert_bernays_lob_second_incompleteness
+private lemma hilbert_bernays_lob_second_incompleteness_path
   :
 -- imply
   ∀ (Sentence : Type)
@@ -150,12 +167,12 @@ lemma hilbert_bernays_lob_second_incompleteness
     rw [← neg_eq (Prov G)]
     exact base (imp (neg (Prov G)) G) hdiagG
   have hprovFalse : Proves T (imp (Prov G) (Prov falseStmt)) :=
-    hbl_prov_implies_prov_false Proves imp Prov mp k s T falseStmt G d1 d2 d3 hGneg
+    hbl_prov_implies_prov_false_path Proves imp Prov mp k s T falseStmt G d1 d2 d3 hGneg
   have hcontra : Proves T
     (imp (imp (Prov falseStmt) falseStmt) (imp (Prov G) falseStmt)) :=
-    hbl_contraposition Proves imp mp k s T falseStmt (Prov G) (Prov falseStmt) hprovFalse
+    hbl_contraposition_path Proves imp mp k s T falseStmt (Prov G) (Prov falseStmt) hprovFalse
   have hconG : Proves T (imp (imp (Prov falseStmt) falseStmt) G) :=
-    hbl_compose Proves imp mp k s T (imp (Prov falseStmt) falseStmt)
+    main Proves imp mp k s T (imp (Prov falseStmt) falseStmt)
       (imp (Prov G) falseStmt) G hcontra hnegG
   have hconImp : Proves T (imp (Prov falseStmt) falseStmt) := by
     rwa [← neg_eq (Prov falseStmt), ← con_eq]
@@ -166,8 +183,6 @@ lemma hilbert_bernays_lob_second_incompleteness
     mp T G (imp (Prov G) falseStmt) hGneg hG
   exact consistent (mp T (Prov G) falseStmt hnotProvG hprovG)
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.NumberTheoryI.code.ProductFormula
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Class.v1.Atlas.NumberTheoryI.code.ProductFormula
 open MeasureTheory Measure TopologicalSpace Pointwise Filter Topology MeasureTheory.Measure Metric
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [compact_group_finite_measure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma compact_group_finite_measure
+private lemma main
   {G : Type*}
   [AddCommGroup G]
   [TopologicalSpace G]
@@ -22,11 +25,17 @@ lemma compact_group_finite_measure
 -- proof
   CompactSpace.isFiniteMeasure
 
+
+/--
+[compact_group_finite_measure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev compact_group_finite_measure := @_root_.main
+
 /--
 [weil_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma weil_uniqueness
+private lemma weil_uniqueness_path
   {G : Type*}
   [AddCommGroup G]
   [TopologicalSpace G]
@@ -56,11 +65,17 @@ lemma weil_uniqueness
   have hν_eq := addHaarMeasure_unique ν K0
   rw [hμ_eq, hν_eq, smul_smul, hc_def, ENNReal.div_mul_cancel hμ_pos hμ_fin]
 
+
+/--
+[weil_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev weil_uniqueness := @_root_.weil_uniqueness_path
+
 /--
 [mulLeftContinuousAddEquiv_preimage_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma mulLeftContinuousAddEquiv_preimage_smul
+private lemma mulLeftContinuousAddEquiv_preimage_smul_path
   [NormedField K]
   {a : K}
   {S : Set K}
@@ -80,11 +95,17 @@ lemma mulLeftContinuousAddEquiv_preimage_smul
   · intro hx
     exact ⟨x, hx, by simp [smul_eq_mul]⟩
 
+
+/--
+[mulLeftContinuousAddEquiv_preimage_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev mulLeftContinuousAddEquiv_preimage_smul := @_root_.mulLeftContinuousAddEquiv_preimage_smul_path
+
 /--
 [mulLeftContinuousAddEquiv_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma mulLeftContinuousAddEquiv_symm
+private lemma mulLeftContinuousAddEquiv_symm_path
   [NormedField K]
   {a : K}
 -- given
@@ -94,11 +115,17 @@ lemma mulLeftContinuousAddEquiv_symm
 -- proof
   ext x; show a⁻¹ * x = a⁻¹ * x; rfl
 
+
+/--
+[mulLeftContinuousAddEquiv_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev mulLeftContinuousAddEquiv_symm := @_root_.mulLeftContinuousAddEquiv_symm_path
+
 /--
 [proposition_13_16_haar_scaling](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma proposition_13_16_haar_scaling
+private lemma proposition_13_16_haar_scaling_path
   {K : Type*}
   [NormedField K]
   [LocallyCompactSpace K]
@@ -115,14 +142,20 @@ lemma proposition_13_16_haar_scaling
   μ (a • S) = ↑(addEquivAddHaarChar (mulLeftContinuousAddEquiv ha)) * μ S := by
 -- proof
   have hscale := addEquivAddHaarChar_smul_preimage μ (mulLeftContinuousAddEquiv ha) (X := a • S)
-  rw [mulLeftContinuousAddEquiv_preimage_smul ha] at hscale
+  rw [mulLeftContinuousAddEquiv_preimage_smul_path ha] at hscale
   rw [← hscale]; simp
+
+
+/--
+[proposition_13_16_haar_scaling](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev proposition_13_16_haar_scaling := @_root_.proposition_13_16_haar_scaling_path
 
 /--
 [distribHaarChar_eq_addEquivAddHaarChar_mulLeft](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma distribHaarChar_eq_addEquivAddHaarChar_mulLeft
+private lemma distribHaarChar_eq_addEquivAddHaarChar_mulLeft_path
   [NormedField K]
   [LocallyCompactSpace K]
   [MeasurableSpace K]
@@ -154,11 +187,17 @@ lemma distribHaarChar_eq_addEquivAddHaarChar_mulLeft
   rw [preimage_eq] at h
   rw [← h]; simp [ENNReal.smul_def, smul_eq_mul]
 
+
+/--
+[distribHaarChar_eq_addEquivAddHaarChar_mulLeft](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev distribHaarChar_eq_addEquivAddHaarChar_mulLeft := @_root_.distribHaarChar_eq_addEquivAddHaarChar_mulLeft_path
+
 /--
 [units_smul_closedBall_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma units_smul_closedBall_zero_one
+private lemma units_smul_closedBall_zero_one_path
   [NormedField K]
   {g : Kˣ} :
 -- imply
@@ -180,11 +219,17 @@ lemma units_smul_closedBall_zero_one
       _ = 1 := inv_mul_cancel₀ (norm_ne_zero_iff.mpr g.ne_zero)
     · simp [smul_eq_mul]
 
+
+/--
+[units_smul_closedBall_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev units_smul_closedBall_zero_one := @_root_.units_smul_closedBall_zero_one_path
+
 /--
 [units_smul_ball_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma units_smul_ball_zero_one
+private lemma units_smul_ball_zero_one_path
   [NormedField K]
   {g : Kˣ} :
 -- imply
@@ -203,11 +248,17 @@ lemma units_smul_ball_zero_one
       linarith
     · simp [smul_eq_mul]
 
+
+/--
+[units_smul_ball_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev units_smul_ball_zero_one := @_root_.units_smul_ball_zero_one_path
+
 /--
 [isNormalizedAbsVal_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma isNormalizedAbsVal_unique
+private lemma isNormalizedAbsVal_unique_path
   [Field K]
   [TopologicalSpace K]
   [MeasurableSpace K]
@@ -235,11 +286,17 @@ lemma isNormalizedAbsVal_unique
     (ENNReal.mul_left_inj hU_pos hU_fin).mp h2
   exact (ENNReal.ofReal_eq_ofReal_iff (hf.1 a) (hg.1 a)).mp h3
 
+
+/--
+[isNormalizedAbsVal_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev isNormalizedAbsVal_unique := @_root_.isNormalizedAbsVal_unique_path
+
 /--
 [theorem_13_21_product_formula_global](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-lemma theorem_13_21_product_formula_global
+private lemma theorem_13_21_product_formula_global_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -251,11 +308,17 @@ lemma theorem_13_21_product_formula_global
 -- proof
   NumberField.prod_abs_eq_one hx
 
+
+/--
+[theorem_13_21_product_formula_global](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
+-/
+public abbrev theorem_13_21_product_formula_global := @_root_.theorem_13_21_product_formula_global_path
+
 /--
 [mulLeftContinuousAddEquiv_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ProductFormula.lean)
 -/
 @[path]
-private lemma mulLeftContinuousAddEquiv_apply_eq
+private lemma mulLeftContinuousAddEquiv_apply_eq_path
   [NormedField K]
   {a : K}
   {x : K}
@@ -268,4 +331,4 @@ private lemma mulLeftContinuousAddEquiv_apply_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

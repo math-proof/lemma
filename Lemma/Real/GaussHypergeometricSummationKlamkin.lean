@@ -1,45 +1,52 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.GaussHypergeometricSummationKlamkin
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.GaussHypergeometricSummationKlamkin
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [C_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma C_add_ne_eq_lemma (a b : ℝ) (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) (i : ℕ) :
+private lemma main (a b : ℝ) (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) (i : ℕ) :
   (b - a) + (i : ℝ) ≠ 0 := by
   intro h
   apply hadmissible (i + 1)
   push_cast
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[C_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.C_add_ne_eq_lemma := @_root_.main
+
 
 /--
 [B_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma B_add_ne_eq_lemma (_a b : ℝ) (hb : ∀ k : ℕ, -b ≠ (k : ℝ)) (i : ℕ) :
+private lemma B_add_ne_eq_lemma_path (_a b : ℝ) (hb : ∀ k : ℕ, -b ≠ (k : ℝ)) (i : ℕ) :
   (b + 1) + (i : ℝ) ≠ 0 := by
   intro h
   apply hb (i + 1)
   push_cast
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[B_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.B_add_ne_eq_lemma := @_root_.B_add_ne_eq_lemma_path
+
 
 /--
 [pochC_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma pochC_ne_eq_lemma (a b : ℝ) (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) (k : ℕ) :
+private lemma pochC_ne_eq_lemma_path (a b : ℝ) (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) (k : ℕ) :
   Polynomial.eval (b - a) (ascPochhammer ℝ k) ≠ 0 := by
   induction k with
   | zero => simp [ascPochhammer_zero]
@@ -47,15 +54,18 @@ private lemma pochC_ne_eq_lemma (a b : ℝ) (hadmissible : ∀ k : ℕ, a - b + 
     rw [ascPochhammer_succ_eval]
     exact mul_ne_zero ih (C_add_ne a b hadmissible k)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pochC_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.pochC_ne_eq_lemma := @_root_.pochC_ne_eq_lemma_path
+
 
 /--
 [pochB_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma pochB_ne_eq_lemma (a b : ℝ) (hb : ∀ k : ℕ, -b ≠ (k : ℝ)) (k : ℕ) :
+private lemma pochB_ne_eq_lemma_path (a b : ℝ) (hb : ∀ k : ℕ, -b ≠ (k : ℝ)) (k : ℕ) :
   Polynomial.eval (b + 1) (ascPochhammer ℝ k) ≠ 0 := by
   induction k with
   | zero => simp [ascPochhammer_zero]
@@ -63,15 +73,18 @@ private lemma pochB_ne_eq_lemma (a b : ℝ) (hb : ∀ k : ℕ, -b ≠ (k : ℝ))
     rw [ascPochhammer_succ_eval]
     exact mul_ne_zero ih (B_add_ne a b hb k)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pochB_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.pochB_ne_eq_lemma := @_root_.pochB_ne_eq_lemma_path
+
 
 /--
 [pochNat_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma pochNat_ne_eq_lemma (m K : ℕ) (hm : 1 ≤ m) :
+private lemma pochNat_ne_eq_lemma_path (m K : ℕ) (hm : 1 ≤ m) :
   Polynomial.eval ((m : ℕ) : ℝ) (ascPochhammer ℝ K) ≠ 0 := by
   induction K with
   | zero => simp [ascPochhammer_zero]
@@ -82,27 +95,33 @@ private lemma pochNat_ne_eq_lemma (m K : ℕ) (hm : 1 ≤ m) :
     have hK : (0 : ℝ) ≤ (K : ℕ) := Nat.cast_nonneg K
     linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pochNat_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.pochNat_ne_eq_lemma := @_root_.pochNat_ne_eq_lemma_path
+
 
 /--
 [klamCoeff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klamCoeff_zero_eq_lemma (b a : ℝ) (m : ℕ) : klamCoeff b a m 0 = 1 := by
+private lemma klamCoeff_zero_eq_lemma_path (b a : ℝ) (m : ℕ) : klamCoeff b a m 0 = 1 := by
   unfold klamCoeff ordinaryHypergeometricCoefficient
   simp [ascPochhammer_zero]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamCoeff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klamCoeff_zero_eq_lemma := @_root_.klamCoeff_zero_eq_lemma_path
+
 
 /--
 [klamCoeff_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klamCoeff_zero_succ_eq_lemma (b a : ℝ) (k : ℕ) :
+private lemma klamCoeff_zero_succ_eq_lemma_path (b a : ℝ) (k : ℕ) :
   klamCoeff b a 0 (k + 1) = 0 := by
   have h0 : Polynomial.eval ((0 : ℕ) : ℝ) (ascPochhammer ℝ (k + 1)) = 0 := by
     rw [Nat.cast_zero, ascPochhammer_eval_zero]
@@ -113,15 +132,18 @@ private lemma klamCoeff_zero_succ_eq_lemma (b a : ℝ) (k : ℕ) :
   rw [h0]
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamCoeff_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klamCoeff_zero_succ_eq_lemma := @_root_.klamCoeff_zero_succ_eq_lemma_path
+
 
 /--
 [klamCoeff_succ_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klamCoeff_succ_right_eq_lemma (a b : ℝ)
+private lemma klamCoeff_succ_right_eq_lemma_path (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) (m K : ℕ) :
   klamCoeff b a m (K + 1) =
     klamCoeff b a m K * ((((m : ℕ) : ℝ) + (K : ℝ)) * ((b + 1) + (K : ℝ)) /
@@ -150,15 +172,18 @@ private lemma klamCoeff_succ_right_eq_lemma (a b : ℝ)
   rw [pC, pB, pM, fK]
   field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamCoeff_succ_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klamCoeff_succ_right_eq_lemma := @_root_.klamCoeff_succ_right_eq_lemma_path
+
 
 /--
 [klamCoeff_poch_succ_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klamCoeff_poch_succ_left_eq_lemma (j K : ℕ) :
+private lemma klamCoeff_poch_succ_left_eq_lemma_path (j K : ℕ) :
   Polynomial.eval ((j : ℕ) : ℝ) (ascPochhammer ℝ (K + 1)) =
     (j : ℝ) * Polynomial.eval ((((j + 1 : ℕ))) : ℝ) (ascPochhammer ℝ K) := by
   have hcomp := ascPochhammer_succ_left ℝ K
@@ -168,15 +193,18 @@ private lemma klamCoeff_poch_succ_left_eq_lemma (j K : ℕ) :
     ring
   rw [hcomp, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_comp, e]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamCoeff_poch_succ_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klamCoeff_poch_succ_left_eq_lemma := @_root_.klamCoeff_poch_succ_left_eq_lemma_path
+
 
 /--
 [klamCoeff_succ_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klamCoeff_succ_left_eq_lemma (a b : ℝ)
+private lemma klamCoeff_succ_left_eq_lemma_path (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) (j K : ℕ) :
   klamCoeff b a j (K + 1) =
     klamCoeff b a (j + 1) K * (((j : ℝ) * ((b + 1) + (K : ℝ))) /
@@ -203,15 +231,18 @@ private lemma klamCoeff_succ_left_eq_lemma (a b : ℝ)
   rw [pC, pB, pJ, fK]
   field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamCoeff_succ_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klamCoeff_succ_left_eq_lemma := @_root_.klamCoeff_succ_left_eq_lemma_path
+
 
 /--
 [klam_step2_incr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_step2_incr_eq_lemma (a b : ℝ)
+private lemma klam_step2_incr_eq_lemma_path (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) (j K : ℕ) :
   ((b - a) - (j : ℝ) - 1 - (b + 1)) * klamCoeff b a (j + 1) (K + 1) -
     ((b - a) - (j : ℝ) - 1) * klamCoeff b a j (K + 1) =
@@ -226,15 +257,18 @@ private lemma klam_step2_incr_eq_lemma (a b : ℝ)
   field_simp
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_step2_incr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_step2_incr_eq_lemma := @_root_.klam_step2_incr_eq_lemma_path
+
 
 /--
 [klam_step2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_step2_eq_lemma (a b : ℝ)
+private lemma klam_step2_eq_lemma_path (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) (j K : ℕ) :
   ((b - a) - (j : ℝ) - 1 - (b + 1)) *
     (∑ k ∈ Finset.range (K + 1), klamCoeff b a (j + 1) k) -
@@ -254,15 +288,18 @@ private lemma klam_step2_eq_lemma (a b : ℝ)
     have h := klam_step2_incr a b hadmissible j K
     linear_combination ih + h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_step2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_step2_eq_lemma := @_root_.klam_step2_eq_lemma_path
+
 
 /--
 [prod_range_add_eq_poch](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma prod_range_add_eq_poch_eq_lemma (x : ℝ) (k : ℕ) :
+private lemma prod_range_add_eq_poch_eq_lemma_path (x : ℝ) (k : ℕ) :
   ∏ j ∈ Finset.range (k + 1), (x + (j : ℝ)) =
     Polynomial.eval x (ascPochhammer ℝ (k + 1)) := by
   induction k with
@@ -274,15 +311,18 @@ private lemma prod_range_add_eq_poch_eq_lemma (x : ℝ) (k : ℕ) :
     have h := ascPochhammer_succ_eval (k + 1) x
     rw [Finset.prod_range_succ, ih, h]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[prod_range_add_eq_poch](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.prod_range_add_eq_poch_eq_lemma := @_root_.prod_range_add_eq_poch_eq_lemma_path
+
 
 /--
 [klamCoeff_eq_gammaSeq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klamCoeff_eq_gammaSeq_eq_lemma (a b : ℝ)
+private lemma klamCoeff_eq_gammaSeq_eq_lemma_path (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ))
   (hb : ∀ k : ℕ, -b ≠ (k : ℝ))
   (j k : ℕ) (hj : 1 ≤ j) (hk : 1 ≤ k) :
@@ -349,15 +389,18 @@ private lemma klamCoeff_eq_gammaSeq_eq_lemma (a b : ℝ)
   rw [qJ, qB, qC, fK, rp]
   field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamCoeff_eq_gammaSeq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klamCoeff_eq_gammaSeq_eq_lemma := @_root_.klamCoeff_eq_gammaSeq_eq_lemma_path
+
 
 /--
 [klam_GammaB_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_GammaB_ne_eq_lemma (_a b : ℝ) (hb : ∀ k : ℕ, -b ≠ (k : ℝ)) :
+private lemma klam_GammaB_ne_eq_lemma_path (_a b : ℝ) (hb : ∀ k : ℕ, -b ≠ (k : ℝ)) :
   Real.Gamma (b + 1) ≠ 0 := by
   apply Real.Gamma_ne_zero
   intro m hm
@@ -365,30 +408,36 @@ private lemma klam_GammaB_ne_eq_lemma (_a b : ℝ) (hb : ∀ k : ℕ, -b ≠ (k 
   push_cast
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_GammaB_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_GammaB_ne_eq_lemma := @_root_.klam_GammaB_ne_eq_lemma_path
+
 
 /--
 [klam_GammaC_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_GammaC_ne_eq_lemma (a b : ℝ)
+private lemma klam_GammaC_ne_eq_lemma_path (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ)) :
   Real.Gamma (b - a) ≠ 0 := by
   apply Real.Gamma_ne_zero
   intro m hm
   exact (C_add_ne a b hadmissible m) (by linarith)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_GammaC_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_GammaC_ne_eq_lemma := @_root_.klam_GammaC_ne_eq_lemma_path
+
 
 /--
 [klam_coeff_norm_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_coeff_norm_bound_eq_lemma (a b : ℝ)
+private lemma klam_coeff_norm_bound_eq_lemma_path (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ))
   (hb : ∀ k : ℕ, -b ≠ (k : ℝ))
   (j : ℕ) (hj1 : 1 ≤ j) :
@@ -464,15 +513,18 @@ private lemma klam_coeff_norm_bound_eq_lemma (a b : ℝ)
       (Real.Gamma ((j : ℕ) : ℝ) * Real.Gamma (b + 1))‖ + 1) *
       (k : ℝ) ^ ((((j : ℕ) : ℝ) - (-a - 1)) - 1) := mul_comm _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_coeff_norm_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_coeff_norm_bound_eq_lemma := @_root_.klam_coeff_norm_bound_eq_lemma_path
+
 
 /--
 [klam_coeff_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_coeff_summable_eq_lemma (n : ℕ) (a b : ℝ)
+private lemma klam_coeff_summable_eq_lemma_path (n : ℕ) (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ))
   (hb : ∀ k : ℕ, -b ≠ (k : ℝ))
   (hconv : a + 1 + n < 0)
@@ -489,15 +541,18 @@ private lemma klam_coeff_summable_eq_lemma (n : ℕ) (a b : ℝ)
     hsum.of_norm_bounded_eventually_nat hM
   exact (summable_nat_add_iff 1).mp hshift
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_coeff_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_coeff_summable_eq_lemma := @_root_.klam_coeff_summable_eq_lemma_path
+
 
 /--
 [klam_coeff_zero_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_coeff_zero_summable_eq_lemma (b a : ℝ) :
+private lemma klam_coeff_zero_summable_eq_lemma_path (b a : ℝ) :
   Summable (fun k => klamCoeff b a 0 k) := by
   have h : (fun k => klamCoeff b a 0 k) =
     (fun k => if k = 0 then klamCoeff b a 0 0 else 0) := by
@@ -510,15 +565,18 @@ private lemma klam_coeff_zero_summable_eq_lemma (b a : ℝ) :
   rw [h]
   exact (hasSum_ite_eq 0 (klamCoeff b a 0 0)).summable
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_coeff_zero_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_coeff_zero_summable_eq_lemma := @_root_.klam_coeff_zero_summable_eq_lemma_path
+
 
 /--
 [klam_boundary_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_boundary_tendsto_eq_lemma (n : ℕ) (a b : ℝ)
+private lemma klam_boundary_tendsto_eq_lemma_path (n : ℕ) (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ))
   (hb : ∀ k : ℕ, -b ≠ (k : ℝ))
   (hconv : a + 1 + n < 0)
@@ -593,15 +651,18 @@ private lemma klam_boundary_tendsto_eq_lemma (n : ℕ) (a b : ℝ)
   refine (Filter.tendsto_add_atTop_iff_nat 1).mp ?_
   exact key
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_boundary_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_boundary_tendsto_eq_lemma := @_root_.klam_boundary_tendsto_eq_lemma_path
+
 
 /--
 [klam_F_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_F_rec_eq_lemma (n : ℕ) (a b : ℝ)
+private lemma klam_F_rec_eq_lemma_path (n : ℕ) (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ))
   (hb : ∀ k : ℕ, -b ≠ (k : ℝ))
   (hconv : a + 1 + n < 0)
@@ -656,15 +717,18 @@ private lemma klam_F_rec_eq_lemma (n : ℕ) (a b : ℝ)
     tendsto_nhds_unique hC' hE
   exact sub_eq_zero.mp hV
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_F_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_F_rec_eq_lemma := @_root_.klam_F_rec_eq_lemma_path
+
 
 /--
 [klam_gamma_inv_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_gamma_inv_succ_eq_lemma (x : ℝ) :
+private lemma klam_gamma_inv_succ_eq_lemma_path (x : ℝ) :
   x / Real.Gamma (x + 1) = 1 / Real.Gamma x := by
   by_cases hx : x = 0
   · subst hx
@@ -672,15 +736,18 @@ private lemma klam_gamma_inv_succ_eq_lemma (x : ℝ) :
   · rw [Real.Gamma_add_one hx]
     field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_gamma_inv_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_gamma_inv_succ_eq_lemma := @_root_.klam_gamma_inv_succ_eq_lemma_path
+
 
 /--
 [klam_G_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_G_rec_eq_lemma (n : ℕ) (a b : ℝ) (hconv : a + 1 + n < 0)
+private lemma klam_G_rec_eq_lemma_path (n : ℕ) (a b : ℝ) (hconv : a + 1 + n < 0)
   (j : ℕ) (hj : j + 1 ≤ n) :
   ((-a - 1) - (j : ℝ) - 1) * klamG a b (j + 1) =
     ((b - a) - (j : ℝ) - 1) * klamG a b j := by
@@ -724,15 +791,18 @@ private lemma klam_G_rec_eq_lemma (n : ℕ) (a b : ℝ) (hconv : a + 1 + n < 0)
   rw [e1, num, e2, den]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_G_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_G_rec_eq_lemma := @_root_.klam_G_rec_eq_lemma_path
+
 
 /--
 [klam_FG_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-private lemma klam_FG_eq_lemma (n : ℕ) (a b : ℝ)
+private lemma klam_FG_eq_lemma_path (n : ℕ) (a b : ℝ)
   (hadmissible : ∀ k : ℕ, a - b + 1 ≠ (k : ℝ))
   (hb : ∀ k : ℕ, -b ≠ (k : ℝ))
   (hconv : a + 1 + n < 0)
@@ -778,15 +848,18 @@ private lemma klam_FG_eq_lemma (n : ℕ) (a b : ℝ)
     exact mul_left_cancel₀ hne hcc
 set_option linter.unusedVariables false
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klam_FG_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.klam_FG_eq_lemma := @_root_.klam_FG_eq_lemma_path
+
 
 /--
 [GaussHypergeometricSummationKlamkin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-lemma gauss_hypergeometric_summation_klamkin_eq_lemma
+private lemma gauss_hypergeometric_summation_klamkin_eq_lemma_path
 -- given
   (n : ℕ)
   (a b : ℝ)
@@ -822,15 +895,18 @@ lemma gauss_hypergeometric_summation_klamkin_eq_lemma
   have e : (-a - 1 - (((n : ℕ)) : ℝ)) = (-a - ((n : ℕ)) - 1) := by ring
   rw [e]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[GaussHypergeometricSummationKlamkin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
+-/
+public abbrev MetaMathlibExt.gauss_hypergeometric_summation_klamkin_eq_lemma := @_root_.gauss_hypergeometric_summation_klamkin_eq_lemma_path
+
 
 /--
 [GaussHypergeometricSummationKlamkin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/GaussHypergeometricSummationKlamkin.lean)
 -/
 @[path]
-lemma hasSum_ordinaryHypergeometricCoefficient_klamkin_eq_lemma
+private lemma hasSum_ordinaryHypergeometricCoefficient_klamkin_eq_lemma_path
 -- given
   (n : ℕ)
   (a b : ℝ)
@@ -857,9 +933,7 @@ lemma hasSum_ordinaryHypergeometricCoefficient_klamkin_eq_lemma
   have hgauss := gauss_hypergeometric_summation_klamkin n a b ha hb hn hconv hadmissible
   have hsum := hs.hasSum
   rwa [← hvalue, hgauss] at hsum
-end MetaMathlibExt
-
 
 
 -- created on 2026-10-11
--- updated on 2026-10-26
+-- updated on 2026-12-30

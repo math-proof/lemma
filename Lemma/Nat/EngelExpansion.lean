@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.EngelExpansion.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.EngelExpansion.Part3
 open EngelExpansion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace EngelExpansion
 
 /--
 [negRem_eq_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma negRem_eq_iff
+private lemma main
   {n k u : ℕ}
 -- given
   (hk : k ≠ 0) :
@@ -59,30 +60,38 @@ lemma negRem_eq_iff
     · have hrr : r = k - u := by omega
       rw [hrr, Nat.sub_sub_self (le_of_lt huk), Nat.mod_eq_of_lt huk]
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[negRem_eq_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.negRem_eq_iff := @_root_.main
+
+
 
 /--
 [traj_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma traj_zero
+private lemma traj_zero_path
   {n a : ℕ} :
 -- imply
   traj n a 0 = a :=
 -- proof
   rfl
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[traj_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.traj_zero := @_root_.traj_zero_path
+
+
 
 /--
 [traj_succ_of_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma traj_succ_of_eq_zero
+private lemma traj_succ_of_eq_zero_path
   {n a j : ℕ}
 -- given
   (h : traj n a j = 0) :
@@ -91,15 +100,19 @@ lemma traj_succ_of_eq_zero
 -- proof
   simp only [traj, ite_eq_left h]
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[traj_succ_of_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.traj_succ_of_eq_zero := @_root_.traj_succ_of_eq_zero_path
+
+
 
 /--
 [traj_succ_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma traj_succ_of_ne_zero
+private lemma traj_succ_of_ne_zero_path
   {n a j : ℕ}
 -- given
   (h : traj n a j ≠ 0) :
@@ -108,15 +121,19 @@ lemma traj_succ_of_ne_zero
 -- proof
   simp only [traj, ite_eq_right h]
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[traj_succ_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.traj_succ_of_ne_zero := @_root_.traj_succ_of_ne_zero_path
+
+
 
 /--
 [traj_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma traj_one
+private lemma traj_one_path
   {n t : ℕ}
 -- given
   (ht : t ≠ 0) :
@@ -125,48 +142,60 @@ lemma traj_one
 -- proof
   have h01 : (1 : ℕ) = 0 + 1 := rfl
   have h0 : traj n t 0 ≠ 0 := by
-    rwa [traj_zero]
-  rw [h01, traj_succ_of_ne_zero h0, traj_zero]
+    rwa [traj_zero_path]
+  rw [h01, traj_succ_of_ne_zero_path h0, traj_zero_path]
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[traj_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.traj_one := @_root_.traj_one_path
+
+
 
 /--
 [length_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma length_pos
+private lemma length_pos_path
   {n a : ℕ} :
 -- imply
   1 ≤ length n a :=
 -- proof
   (Nat.find_spec (exists_traj_eq_zero_pos n a)).1
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[length_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.length_pos := @_root_.length_pos_path
+
+
 
 /--
 [traj_length_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma traj_length_eq_zero
+private lemma traj_length_eq_zero_path
   {n a : ℕ} :
 -- imply
   traj n a (length n a) = 0 :=
 -- proof
   (Nat.find_spec (exists_traj_eq_zero_pos n a)).2
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[traj_length_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.traj_length_eq_zero := @_root_.traj_length_eq_zero_path
+
+
 
 /--
 [length_le_of_traj_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma length_le_of_traj_eq_zero
+private lemma length_le_of_traj_eq_zero_path
   {n a j : ℕ}
 -- given
   (hj : 1 ≤ j)
@@ -176,15 +205,19 @@ lemma length_le_of_traj_eq_zero
 -- proof
   Nat.find_min' _ ⟨hj, h⟩
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[length_le_of_traj_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.length_le_of_traj_eq_zero := @_root_.length_le_of_traj_eq_zero_path
+
+
 
 /--
 [traj_ne_zero_of_lt_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma traj_ne_zero_of_lt_length
+private lemma traj_ne_zero_of_lt_length_path
   {n a j : ℕ}
 -- given
   (hj : 1 ≤ j)
@@ -196,15 +229,19 @@ lemma traj_ne_zero_of_lt_length
   intro h0
   exact hneg ⟨hj, h0⟩
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[traj_ne_zero_of_lt_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.traj_ne_zero_of_lt_length := @_root_.traj_ne_zero_of_lt_length_path
+
+
 
 /--
 [length_le_maxLength](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma length_le_maxLength
+private lemma length_le_maxLength_path
   {n a : ℕ}
 -- given
   (ha : a ∈ Finset.Icc 1 n) :
@@ -213,15 +250,19 @@ lemma length_le_maxLength
 -- proof
   Finset.le_sup ha
 
-end EngelExpansion
 
-namespace EngelExpansion
+/--
+[length_le_maxLength](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.length_le_maxLength := @_root_.length_le_maxLength_path
+
+
 
 /--
 [maxLength_le_of_forall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-lemma maxLength_le_of_forall
+private lemma maxLength_le_of_forall_path
   {n L : ℕ}
 -- given
   (h : ∀ a ∈ Finset.Icc 1 n, length n a ≤ L) :
@@ -230,13 +271,18 @@ lemma maxLength_le_of_forall
 -- proof
   Finset.sup_le h
 
-end EngelExpansion
+
+/--
+[maxLength_le_of_forall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev EngelExpansion.maxLength_le_of_forall := @_root_.maxLength_le_of_forall_path
+
 
 /--
 [negRem_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-private lemma negRem_lt_eq
+private lemma negRem_lt_eq_path
   {n k : ℕ}
 -- given
   (hk : k ≠ 0) :
@@ -245,22 +291,34 @@ private lemma negRem_lt_eq
 -- proof
   apply EngelExpansion.negRem_lt hk
 
+
+/--
+[negRem_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev negRem_lt_eq := @_root_.negRem_lt_eq_path
+
 /--
 [exists_traj_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-private lemma exists_traj_eq_zero_eq
+private lemma exists_traj_eq_zero_eq_path
   {n a : ℕ} :
 -- imply
   ∃ i ≤ a + 1, traj n a i = 0 := by
 -- proof
   apply EngelExpansion.exists_traj_eq_zero n a
 
+
+/--
+[exists_traj_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
+-/
+public abbrev exists_traj_eq_zero_eq := @_root_.exists_traj_eq_zero_eq_path
+
 /--
 [exists_traj_eq_zero_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EngelExpansion.lean)
 -/
 @[path]
-private lemma exists_traj_eq_zero_pos_eq
+private lemma exists_traj_eq_zero_pos_eq_path
   {n a : ℕ} :
 -- imply
   ∃ j ≥ 1, traj n a j = 0 := by
@@ -269,4 +327,4 @@ private lemma exists_traj_eq_zero_pos_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

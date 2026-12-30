@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannHurwitzSheaf
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannHurwitzSheaf
 open Ideal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [local_ramification_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma local_ramification_nonneg
+private lemma main
   [CommRing R]
   [IsDomain R]
   [IsDedekindDomain R]
@@ -32,11 +35,17 @@ lemma local_ramification_nonneg
   omega
 set_option linter.unusedSectionVars false in
 
+
+/--
+[local_ramification_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev local_ramification_nonneg := @_root_.main
+
 /--
 [local_ramification_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma local_ramification_le_finrank
+private lemma local_ramification_le_finrank_path
   [CommRing R]
   [IsDomain R]
   [IsDedekindDomain R]
@@ -80,11 +89,17 @@ lemma local_ramification_le_finrank
     _ = (Module.finrank K L : ℤ) := by exact_mod_cast hfund
 set_option linter.unusedSectionVars false in
 
+
+/--
+[local_ramification_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev local_ramification_le_finrank := @_root_.local_ramification_le_finrank_path
+
 /--
 [local_ramification_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma local_ramification_eq_zero_iff
+private lemma local_ramification_eq_zero_iff_path
   [CommRing R]
   [IsDomain R]
   [IsDedekindDomain R]
@@ -116,11 +131,17 @@ lemma local_ramification_eq_zero_iff
     have := IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver P hp0
     omega
 
+
+/--
+[local_ramification_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev local_ramification_eq_zero_iff := @_root_.local_ramification_eq_zero_iff_path
+
 /--
 [DVR_ef_product_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma DVR_ef_product_eq_degree
+private lemma DVR_ef_product_eq_degree_path
   [CommRing R]
   [IsDomain R]
   [IsDedekindDomain R]
@@ -158,11 +179,17 @@ lemma DVR_ef_product_eq_degree
   ramificationIdx_mul_inertiaDeg_of_isLocalRing S K L hp0
 section GenusConsequences
 
+
+/--
+[DVR_ef_product_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev DVR_ef_product_eq_degree := @_root_.DVR_ef_product_eq_degree_path
+
 /--
 [genus_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma genus_lower_bound
+private lemma genus_lower_bound_path
   {gX gY n degR : ℤ}
 -- given
   (hRH : 2 * gX - 2 = n * (2 * gY - 2) + degR)
@@ -172,11 +199,17 @@ lemma genus_lower_bound
 -- proof
   linarith
 
+
+/--
+[genus_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev genus_lower_bound := @_root_.genus_lower_bound_path
+
 /--
 [genus_growth_ramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma genus_growth_ramified
+private lemma genus_growth_ramified_path
   {gX gY n degR : ℤ}
 -- given
   (hRH : 2 * gX - 2 = n * (2 * gY - 2) + degR)
@@ -186,14 +219,20 @@ lemma genus_growth_ramified
 -- imply
   gX > gY := by
 -- proof
-  have := genus_lower_bound gX gY n degR hRH hdegR
+  have := genus_lower_bound_path gX gY n degR hRH hdegR
   nlinarith
+
+
+/--
+[genus_growth_ramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev genus_growth_ramified := @_root_.genus_growth_ramified_path
 
 /--
 [riemann_hurwitz_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma riemann_hurwitz_P1
+private lemma riemann_hurwitz_P1_path
   {gX n degR : ℤ}
 -- given
   (hRH : 2 * gX - 2 = n * (2 * 0 - 2) + degR) :
@@ -202,11 +241,17 @@ lemma riemann_hurwitz_P1
 -- proof
   linarith
 
+
+/--
+[riemann_hurwitz_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev riemann_hurwitz_P1 := @_root_.riemann_hurwitz_P1_path
+
 /--
 [hyperelliptic_branch_points_from_sheaf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma hyperelliptic_branch_points_from_sheaf
+private lemma hyperelliptic_branch_points_from_sheaf_path
   {gX degR : ℤ}
 -- given
   (hRH : 2 * gX - 2 = 2 * (2 * 0 - 2) + degR) :
@@ -215,11 +260,17 @@ lemma hyperelliptic_branch_points_from_sheaf
 -- proof
   linarith
 
+
+/--
+[hyperelliptic_branch_points_from_sheaf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev hyperelliptic_branch_points_from_sheaf := @_root_.hyperelliptic_branch_points_from_sheaf_path
+
 /--
 [etale_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma etale_genus
+private lemma etale_genus_path
   {gX gY n : ℤ}
 -- given
   (hRH : 2 * gX - 2 = n * (2 * gY - 2) + 0) :
@@ -228,11 +279,17 @@ lemma etale_genus
 -- proof
   linarith
 
+
+/--
+[etale_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev etale_genus := @_root_.etale_genus_path
+
 /--
 [etale_double_cover_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma etale_double_cover_genus
+private lemma etale_double_cover_genus_path
   {gX gY : ℤ}
 -- given
   (hRH : 2 * gX - 2 = 2 * (2 * gY - 2) + 0) :
@@ -243,41 +300,65 @@ lemma etale_double_cover_genus
 end GenusConsequences
 section Examples
 
+
+/--
+[etale_double_cover_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev etale_double_cover_genus := @_root_.etale_double_cover_genus_path
+
 /--
 [elliptic_curve_RH_verification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma elliptic_curve_RH_verification
+private lemma elliptic_curve_RH_verification_path
 -- imply
   (2 : ℤ) * 1 - 2 = 2 * (2 * 0 - 2) + 4 := by
 -- proof
 norm_num
 
+
+/--
+[elliptic_curve_RH_verification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev elliptic_curve_RH_verification := @_root_.elliptic_curve_RH_verification_path
+
 /--
 [genus2_hyperelliptic_verification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma genus2_hyperelliptic_verification
+private lemma genus2_hyperelliptic_verification_path
 -- imply
   (2 : ℤ) * 2 - 2 = 2 * (2 * 0 - 2) + 6 := by
 -- proof
 norm_num
 
+
+/--
+[genus2_hyperelliptic_verification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev genus2_hyperelliptic_verification := @_root_.genus2_hyperelliptic_verification_path
+
 /--
 [etale_double_cover_genus2_verification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma etale_double_cover_genus2_verification
+private lemma etale_double_cover_genus2_verification_path
 -- imply
   (2 : ℤ) * 3 - 2 = 2 * (2 * 2 - 2) + 0 := by
 -- proof
 norm_num
 
+
+/--
+[etale_double_cover_genus2_verification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
+-/
+public abbrev etale_double_cover_genus2_verification := @_root_.etale_double_cover_genus2_verification_path
+
 /--
 [degree3_genus1_verification](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannHurwitzSheaf.lean)
 -/
 @[path]
-lemma degree3_genus1_verification
+private lemma degree3_genus1_verification_path
 -- imply
   (2 : ℤ) * 1 - 2 = 3 * (2 * 0 - 2) + 6 := by
 -- proof
@@ -286,3 +367,4 @@ end Examples
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

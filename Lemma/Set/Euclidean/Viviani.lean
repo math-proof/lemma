@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [viviani_range_points](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-private lemma viviani_range_points {X : Type*} (A B C : X) :
+private lemma main {X : Type*} (A B C : X) :
   Set.range (![A, B, C] : Fin 3 → X) = {A, B, C} := by
   ext x
   constructor
@@ -20,15 +21,19 @@ private lemma viviani_range_points {X : Type*} (A B C : X) :
     · exact ⟨1, by simp⟩
     · exact ⟨2, by simp⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[viviani_range_points](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
+-/
+public abbrev MetaMathlibExt.viviani_range_points := @_root_.main
+
+
 
 /--
 [viviani_affineIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-private lemma viviani_affineIndependent
+private lemma viviani_affineIndependent_path
   (A B C P : EuclideanSpace ℝ (Fin 2))
   (hP : P ∈ interior (convexHull ℝ {A, B, C})) :
   AffineIndependent ℝ (![A, B, C] : Fin 3 → EuclideanSpace ℝ (Fin 2)) := by
@@ -37,19 +42,23 @@ private lemma viviani_affineIndependent
   rw [affineIndependent_iff_finrank_vectorSpan_eq ℝ _ (n := 2) (by norm_num)]
   have hvspan :
     vectorSpan ℝ (Set.range (![A, B, C] : Fin 3 → EuclideanSpace ℝ (Fin 2))) = ⊤ := by
-    rw [← direction_affineSpan, viviani_range_points, hspan, AffineSubspace.direction_top]
+    rw [← direction_affineSpan, main, hspan, AffineSubspace.direction_top]
   rw [hvspan, finrank_top]
   norm_num
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[viviani_affineIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
+-/
+public abbrev MetaMathlibExt.viviani_affineIndependent := @_root_.viviani_affineIndependent_path
+
+
 
 /--
 [viviani_infDist_eq_dist_midpoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-private lemma viviani_infDist_eq_dist_midpoint
+private lemma viviani_infDist_eq_dist_midpoint_path
   (A B C : EuclideanSpace ℝ (Fin 2)) (h : dist A B = dist A C) :
   Metric.infDist A ↑(affineSpan ℝ {B, C}) = dist A (midpoint ℝ B C) := by
   let L : AffineSubspace ℝ (EuclideanSpace ℝ (Fin 2)) := affineSpan ℝ {B, C}
@@ -69,15 +78,19 @@ private lemma viviani_infDist_eq_dist_midpoint
   change Metric.infDist A (L : Set (EuclideanSpace ℝ (Fin 2))) = _
   rw [← EuclideanGeometry.dist_orthogonalProjection_eq_infDist L A, hproj]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[viviani_infDist_eq_dist_midpoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
+-/
+public abbrev MetaMathlibExt.viviani_infDist_eq_dist_midpoint := @_root_.viviani_infDist_eq_dist_midpoint_path
+
+
 
 /--
 [viviani_equal_altitudes](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-private lemma viviani_equal_altitudes
+private lemma viviani_equal_altitudes_path
   (A B C : EuclideanSpace ℝ (Fin 2))
   (hABBC : dist A B = dist B C) (hBCCA : dist B C = dist C A) :
   Metric.infDist B ↑(affineSpan ℝ {C, A}) =
@@ -89,9 +102,9 @@ private lemma viviani_equal_altitudes
   have hAC : dist A C = dist A B := (dist_comm A C).trans hCA
   have hBA : dist B A = dist A B := dist_comm B A
   have hCB : dist C B = dist A B := (dist_comm C B).trans hBC
-  have hA := viviani_infDist_eq_dist_midpoint A B C hAC.symm
-  have hB := viviani_infDist_eq_dist_midpoint B C A (hBC.trans hBA.symm)
-  have hC := viviani_infDist_eq_dist_midpoint C A B (hCA.trans hCB.symm)
+  have hA := viviani_infDist_eq_dist_midpoint_path A B C hAC.symm
+  have hB := viviani_infDist_eq_dist_midpoint_path B C A (hBC.trans hBA.symm)
+  have hC := viviani_infDist_eq_dist_midpoint_path C A B (hCA.trans hCB.symm)
   have ha :=
     EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq A B C
   have hb :=
@@ -109,15 +122,19 @@ private lemma viviani_equal_altitudes
     linarith
   exact ⟨hB.trans (hmidB.trans hA.symm), hC.trans (hmidC.trans hA.symm)⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[viviani_equal_altitudes](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
+-/
+public abbrev MetaMathlibExt.viviani_equal_altitudes := @_root_.viviani_equal_altitudes_path
+
+
 
 /--
 [viviani_face_sets](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-private lemma viviani_face_sets {X : Type*} (A B C : X) :
+private lemma viviani_face_sets_path {X : Type*} (A B C : X) :
   (![A, B, C] : Fin 3 → X) '' ({0}ᶜ : Set (Fin 3)) = {B, C} ∧
     (![A, B, C] : Fin 3 → X) '' ({1}ᶜ : Set (Fin 3)) = {C, A} ∧
     (![A, B, C] : Fin 3 → X) '' ({2}ᶜ : Set (Fin 3)) = {A, B} := by
@@ -148,15 +165,19 @@ private lemma viviani_face_sets {X : Type*} (A B C : X) :
       · exact ⟨0, by simp, by simp⟩
       · exact ⟨1, by simp, by simp⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[viviani_face_sets](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
+-/
+public abbrev MetaMathlibExt.viviani_face_sets := @_root_.viviani_face_sets_path
+
+
 
 /--
 [viviani_infDist_face_eq_weight_mul_height](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-private lemma viviani_infDist_face_eq_weight_mul_height
+private lemma viviani_infDist_face_eq_weight_mul_height_path
   (s : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)))
   (P : EuclideanSpace ℝ (Fin 2)) (w : Fin 3 → ℝ)
   (hw : ∑ i, w i = 1) (hP : Finset.univ.affineCombination ℝ s.points w = P)
@@ -183,15 +204,19 @@ private lemma viviani_infDist_face_eq_weight_mul_height
     _ = w i * s.height i := by
       rw [hsigned, abs_of_nonneg (mul_nonneg hwi (s.height_pos i).le)]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[viviani_infDist_face_eq_weight_mul_height](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
+-/
+public abbrev MetaMathlibExt.viviani_infDist_face_eq_weight_mul_height := @_root_.viviani_infDist_face_eq_weight_mul_height_path
+
+
 
 /--
 [viviani_infDist_vertex_face_eq_height](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-private lemma viviani_infDist_vertex_face_eq_height
+private lemma viviani_infDist_vertex_face_eq_height_path
   (s : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (i : Fin 3) :
   Metric.infDist (s.points i) ↑(affineSpan ℝ (s.points '' {i}ᶜ)) = s.height i := by
   rw [Affine.Simplex.height, Affine.Simplex.altitudeFoot,
@@ -201,15 +226,19 @@ private lemma viviani_infDist_vertex_face_eq_height
     EuclideanGeometry.dist_orthogonalProjection_eq_infDist
       (affineSpan ℝ (Set.range (s.faceOpposite i).points)) (s.points i)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[viviani_infDist_vertex_face_eq_height](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
+-/
+public abbrev MetaMathlibExt.viviani_infDist_vertex_face_eq_height := @_root_.viviani_infDist_vertex_face_eq_height_path
+
+
 
 /--
 [viviani_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-lemma viviani_general
+private lemma viviani_general_path
   :
 -- imply
   ∀ (A B C P : EuclideanSpace ℝ (Fin 2)),
@@ -222,9 +251,9 @@ lemma viviani_general
 -- proof
   rintro A B C P hABBC hBCCA hP
   let s : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) :=
-    ⟨![A, B, C], viviani_affineIndependent A B C P hP⟩
+    ⟨![A, B, C], viviani_affineIndependent_path A B C P hP⟩
   have hsRange : Set.range s.points = {A, B, C} := by
-    exact viviani_range_points A B C
+    exact main A B C
   have hsSpan : affineSpan ℝ (Set.range s.points) = ⊤ := by
     rw [hsRange]
     exact affineSpan_eq_top_of_nonempty_interior ⟨P, hP⟩
@@ -241,29 +270,29 @@ lemma viviani_general
     rw [b.interior_convexHull] at hPb
     change ∀ i, 0 < b.coord i P at hPb
     simpa only [w] using hPb
-  have hfaces := viviani_face_sets A B C
+  have hfaces := viviani_face_sets_path A B C
   have hface0 : s.points '' ({0}ᶜ : Set (Fin 3)) = {B, C} := hfaces.1
   have hface1 : s.points '' ({1}ᶜ : Set (Fin 3)) = {C, A} := hfaces.2.1
   have hface2 : s.points '' ({2}ᶜ : Set (Fin 3)) = {A, B} := hfaces.2.2
   have hd0 :=
-    viviani_infDist_face_eq_weight_mul_height s P w hw hcomb 0 (hcoord 0).le
+    viviani_infDist_face_eq_weight_mul_height_path s P w hw hcomb 0 (hcoord 0).le
   have hd1 :=
-    viviani_infDist_face_eq_weight_mul_height s P w hw hcomb 1 (hcoord 1).le
+    viviani_infDist_face_eq_weight_mul_height_path s P w hw hcomb 1 (hcoord 1).le
   have hd2 :=
-    viviani_infDist_face_eq_weight_mul_height s P w hw hcomb 2 (hcoord 2).le
+    viviani_infDist_face_eq_weight_mul_height_path s P w hw hcomb 2 (hcoord 2).le
   rw [hface0] at hd0
   rw [hface1] at hd1
   rw [hface2] at hd2
   have hv0 : Metric.infDist A ↑(affineSpan ℝ {B, C}) = s.height 0 := by
     simpa only [show s.points 0 = A by rfl, hface0] using
-      viviani_infDist_vertex_face_eq_height s 0
+      viviani_infDist_vertex_face_eq_height_path s 0
   have hv1 : Metric.infDist B ↑(affineSpan ℝ {C, A}) = s.height 1 := by
     simpa only [show s.points 1 = B by rfl, hface1] using
-      viviani_infDist_vertex_face_eq_height s 1
+      viviani_infDist_vertex_face_eq_height_path s 1
   have hv2 : Metric.infDist C ↑(affineSpan ℝ {A, B}) = s.height 2 := by
     simpa only [show s.points 2 = C by rfl, hface2] using
-      viviani_infDist_vertex_face_eq_height s 2
-  have halt := viviani_equal_altitudes A B C hABBC hBCCA
+      viviani_infDist_vertex_face_eq_height_path s 2
+  have halt := viviani_equal_altitudes_path A B C hABBC hBCCA
   have hh1 : s.height 1 = s.height 0 := hv1.symm.trans (halt.1.trans hv0)
   have hh2 : s.height 2 = s.height 0 := hv2.symm.trans (halt.2.trans hv0)
   have hwsum : w 0 + w 1 + w 2 = 1 := by
@@ -274,15 +303,19 @@ lemma viviani_general
       (w 0 + w 1 + w 2) * s.height 0 := by ring
     _ = s.height 0 := by rw [hwsum, one_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[viviani_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
+-/
+public abbrev MetaMathlibExt.viviani_general := @_root_.viviani_general_path
+
+
 
 /--
 [viviani](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Viviani.lean)
 -/
 @[path]
-lemma viviani
+private lemma viviani_path
   :
 -- imply
   ∀ (A B C P : EuclideanSpace ℝ (Fin 2)),
@@ -294,10 +327,8 @@ lemma viviani
     Metric.infDist A ↑(affineSpan ℝ {B, C}) := by
 -- proof
   intro A B C P hABBC hBCCA _hpos hP
-  exact viviani_general A B C P hABBC hBCCA hP
-
-end MetaMathlibExt
+  exact viviani_general_path A B C P hABBC hBCCA hP
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

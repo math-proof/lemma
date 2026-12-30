@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.LucasSpecialPrime
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.LucasSpecialPrime
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [isLucasSpecialPrime_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LucasSpecialPrime.lean)
 -/
 @[path]
-lemma isLucasSpecialPrime_iff
+private lemma main
   {P Q : Int}
   {p : Nat} :
 -- imply
@@ -30,8 +31,6 @@ lemma isLucasSpecialPrime_iff
   · rintro ⟨hp, hP, hQ⟩
     exact ⟨hp, Int.dvd_gcd hP hQ⟩
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

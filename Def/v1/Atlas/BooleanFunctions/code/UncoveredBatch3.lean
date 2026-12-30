@@ -21,7 +21,7 @@ public import Def.v1.Atlas.BooleanFunctions.code.Lemma26Lec10
 open Finset BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/UncoveredBatch3.lean -/
 /-

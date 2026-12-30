@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Bernoulli.CarlitzIdentity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Bernoulli.CarlitzIdentity
 open Nat Finset
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [S_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
 -/
 @[path]
-private lemma S_succ (m n : ℕ) : S (m + 1) n = S m n + S m (n + 1) := by
+private lemma main (m n : ℕ) : S (m + 1) n = S m n + S m (n + 1) := by
   simp only [S]
   rw [sum_range_succ']
   simp only [choose_zero_right, Nat.cast_one, one_mul, add_zero]
@@ -32,26 +33,32 @@ private lemma S_succ (m n : ℕ) : S (m + 1) n = S m n + S m (n + 1) := by
   rw [hfirst, ← hshift]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[S_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
+-/
+public abbrev MetaMathlibExt.S_succ := @_root_.main
+
 
 /--
 [A_zero_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
 -/
 @[path]
-private lemma A_zero_left (n : ℕ) : A 0 n = bernoulli n := by
+private lemma A_zero_left_path (n : ℕ) : A 0 n = bernoulli n := by
   simp [A, S]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[A_zero_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
+-/
+public abbrev MetaMathlibExt.A_zero_left := @_root_.A_zero_left_path
+
 
 /--
 [A_zero_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
 -/
 @[path]
-private lemma A_zero_right (n : ℕ) : A n 0 = bernoulli n := by
+private lemma A_zero_right_path (n : ℕ) : A n 0 = bernoulli n := by
   rw [A]
   have h := Polynomial.bernoulli_eval_one n
   rw [Polynomial.bernoulli] at h
@@ -59,43 +66,52 @@ private lemma A_zero_right (n : ℕ) : A n 0 = bernoulli n := by
   rw [show S n 0 = bernoulli' n by simpa [S, mul_comm] using h]
   simp [bernoulli'_eq_bernoulli, ← mul_assoc, ← sq, ← pow_mul, mul_comm n 2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[A_zero_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
+-/
+public abbrev MetaMathlibExt.A_zero_right := @_root_.A_zero_right_path
+
 
 /--
 [A_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
 -/
 @[path]
-private lemma A_succ (m n : ℕ) :
+private lemma A_succ_path (m n : ℕ) :
   A (m + 1) n = -A m n - A m (n + 1) := by
-  simp only [A, S_succ, pow_succ]
+  simp only [A, main, pow_succ]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[A_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
+-/
+public abbrev MetaMathlibExt.A_succ := @_root_.A_succ_path
+
 
 /--
 [A_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
 -/
 @[path]
-private lemma A_symm (m n : ℕ) : A m n = A n m := by
+private lemma A_symm_path (m n : ℕ) : A m n = A n m := by
   induction m generalizing n with
-  | zero => rw [A_zero_left, A_zero_right]
+  | zero => rw [A_zero_left_path, A_zero_right_path]
   | succ m ih =>
-    rw [A_succ, ih n, ih (n + 1), A_succ]
+    rw [A_succ_path, ih n, ih (n + 1), A_succ_path]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[A_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
+-/
+public abbrev MetaMathlibExt.A_symm := @_root_.A_symm_path
+
 
 /--
 [carlitz_bernoulli_sum_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/CarlitzIdentity.lean)
 -/
 @[path]
-lemma carlitz_bernoulli_sum_symm
+private lemma carlitz_bernoulli_sum_symm_path
   {m n : ℕ} :
 -- imply
   (-1 : ℚ) ^ m * (Finset.range (m + 1)).sum
@@ -103,10 +119,8 @@ lemma carlitz_bernoulli_sum_symm
     (-1 : ℚ) ^ n * (Finset.range (n + 1)).sum
     (fun k => (Nat.choose n k : ℚ) * bernoulli (m + k)) := by
 -- proof
-  exact A_symm m n
-
-end MetaMathlibExt
+  exact A_symm_path m n
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

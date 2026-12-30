@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Complex MeasureTheory Set Metric Filter Topology NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [differentiableAt_cauchy_transform](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/CauchyTransformDiff.lean)
 -/
 @[path]
-lemma differentiableAt_cauchy_transform
+private lemma main
   {a : ℂ}
   {r : ℝ}
   {φ : ℂ → ℂ}
@@ -138,5 +141,11 @@ lemma differentiableAt_cauchy_transform
       exact (h2.mul_const (φ (circleMap a r θ))).const_smul (deriv (circleMap a r) θ)
 
 
+/--
+[differentiableAt_cauchy_transform](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/CauchyTransformDiff.lean)
+-/
+public abbrev Complex.Atlas.v1.ComplexVariables.code.CauchyTransformDiff.differentiableAt_cauchy_transform := @_root_.main
+
+
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

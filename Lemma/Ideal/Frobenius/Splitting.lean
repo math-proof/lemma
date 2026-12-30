@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.RingTheory.Frobenius.Splitting
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.RingTheory.Frobenius.Splitting
 open scoped Pointwise
 open Ideal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Ideal
 
 /--
 [stabilizer_eq_bot_iff_ncard_primesOver_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Splitting.lean)
 -/
 @[path]
-lemma stabilizer_eq_bot_iff_ncard_primesOver_eq_card
+private lemma main
   [CommRing A] [CommRing B] [Algebra A B] [Group G] [Finite G] [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
   {p : Ideal A}
   {P : Ideal B} [P.IsPrime] [P.LiesOver p] :
@@ -33,7 +34,6 @@ lemma stabilizer_eq_bot_iff_ncard_primesOver_eq_card
       = (primesOver p B).ncard * 1 := by
       rw [hfund, hNC, mul_one]
     exact mul_left_cancel₀ hNpos h1
-end Ideal
 section Conditional
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   {G : Type*} [Group G] [Finite G] [MulSemiringAction G B]
@@ -42,10 +42,16 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
 
 /--
+[stabilizer_eq_bot_iff_ncard_primesOver_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Splitting.lean)
+-/
+public abbrev Ideal.stabilizer_eq_bot_iff_ncard_primesOver_eq_card := @_root_.main
+
+
+/--
 [arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_of_generates](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Splitting.lean)
 -/
 @[path]
-lemma arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_of_generates
+private lemma arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_of_generates_path
   [CommRing A] [CommRing B] [Algebra A B] [Group G] [Finite G] [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
   {p : Ideal A}
   {P : Ideal B} [P.IsPrime] [P.LiesOver p] [Finite (B ⧸ P)]
@@ -77,11 +83,17 @@ variable {A B : Type*} [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
   {p : Ideal A} [p.IsPrime] {P : Ideal B} [P.IsPrime] [P.LiesOver p]
   [PerfectField p.ResidueField]
 
+
+/--
+[arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_of_generates](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Splitting.lean)
+-/
+public abbrev arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_of_generates := @_root_.arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_of_generates_path
+
 /--
 [arithFrobAt_generates_stabilizer_of_isUnramifiedAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Splitting.lean)
 -/
 @[path]
-lemma arithFrobAt_generates_stabilizer_of_isUnramifiedAt
+private lemma arithFrobAt_generates_stabilizer_of_isUnramifiedAt_path
   [CommRing A] [CommRing B] [IsDomain A] [IsDomain B] [Algebra A B] [Module.Finite A B] [Module.Flat A B] [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B] [PerfectField p.ResidueField]
   {P : Ideal B} [P.IsPrime] [Finite (B ⧸ P)] [Algebra.IsUnramifiedAt A P]
   {p : Ideal A} [p.IsPrime] [P.LiesOver p] :
@@ -140,21 +152,27 @@ lemma arithFrobAt_generates_stabilizer_of_isUnramifiedAt
   rw [hpow] at hval
   exact ⟨n, hval⟩
 
+
+/--
+[arithFrobAt_generates_stabilizer_of_isUnramifiedAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Splitting.lean)
+-/
+public abbrev arithFrobAt_generates_stabilizer_of_isUnramifiedAt := @_root_.arithFrobAt_generates_stabilizer_of_isUnramifiedAt_path
+
 /--
 [arithFrobAt_eq_one_iff_ncard_primesOver_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Frobenius/Splitting.lean)
 -/
 @[path]
-lemma arithFrobAt_eq_one_iff_ncard_primesOver_eq_card
+private lemma arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_path
   [CommRing A] [CommRing B] [IsDomain A] [IsDomain B] [Algebra A B] [Module.Finite A B] [Module.Flat A B] [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B]
   {p : Ideal A} [p.IsPrime] [PerfectField p.ResidueField]
   {P : Ideal B} [P.IsPrime] [P.LiesOver p] [Finite (B ⧸ P)] [Algebra.IsUnramifiedAt A P] :
 -- imply
   arithFrobAt A G P = 1 ↔ (Ideal.primesOver p B).ncard = Nat.card G :=
 -- proof
-  arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_of_generates
-    (arithFrobAt_generates_stabilizer_of_isUnramifiedAt (p := p))
+  arithFrobAt_eq_one_iff_ncard_primesOver_eq_card_of_generates_path
+    (arithFrobAt_generates_stabilizer_of_isUnramifiedAt_path (p := p))
 end Unramified
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

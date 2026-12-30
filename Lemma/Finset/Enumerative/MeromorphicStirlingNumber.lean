@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.MeromorphicStirlingNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.MeromorphicStirlingNumber
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [meromorphicStirlingFirst_eq_besselNumberFirst](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeromorphicStirlingNumber.lean)
 -/
 @[path]
-lemma meromorphicStirlingFirst_eq_besselNumberFirst
+private lemma main
   {n k : ℕ}
 -- given
   (h0 : 1 ≤ k)
@@ -81,15 +82,18 @@ lemma meromorphicStirlingFirst_eq_besselNumberFirst
     ((2 : ℚ) ^ (1 + k' + m - (1 + k')) *
       ((((1 + k') - 1).factorial : ℕ) : ℚ))) * key
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[meromorphicStirlingFirst_eq_besselNumberFirst](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeromorphicStirlingNumber.lean)
+-/
+public abbrev MetaMathlibExt.meromorphicStirlingFirst_eq_besselNumberFirst := @_root_.main
+
 
 /--
 [meromorphicStirlingSecond_eq_besselNumberSecond](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeromorphicStirlingNumber.lean)
 -/
 @[path]
-lemma meromorphicStirlingSecond_eq_besselNumberSecond
+private lemma meromorphicStirlingSecond_eq_besselNumberSecond_path
   {n k : ℕ}
 -- given
   (h0 : n ≤ 2 * k)
@@ -155,8 +159,6 @@ lemma meromorphicStirlingSecond_eq_besselNumberSecond
   linear_combination ((2 : ℚ) ^ ((t + u) + t - (t + u)) *
     (((((t + u) + t - (t + u)).factorial : ℕ)) : ℚ)) * key2
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

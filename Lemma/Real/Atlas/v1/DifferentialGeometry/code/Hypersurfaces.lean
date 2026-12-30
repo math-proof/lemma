@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
 open Matrix Finset BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [firstFundamentalForm_eq_conjTranspose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma firstFundamentalForm_eq_conjTranspose_mul
+private lemma main
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :
@@ -18,11 +21,17 @@ private lemma firstFundamentalForm_eq_conjTranspose_mul
   ext i j
   simp [firstFundamentalForm, jacobianMatrix, mul_apply, of_apply, dotProduct]
 
+
+/--
+[firstFundamentalForm_eq_conjTranspose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev firstFundamentalForm_eq_conjTranspose_mul := @_root_.main
+
 /--
 [jacobian_mulVec_eq_fderiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma jacobian_mulVec_eq_fderiv
+private lemma jacobian_mulVec_eq_fderiv_path
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x v : Fin n → ℝ} :
@@ -37,11 +46,17 @@ private lemma jacobian_mulVec_eq_fderiv
   conv_rhs => rw [hv, map_sum]
   simp [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm]
 
+
+/--
+[jacobian_mulVec_eq_fderiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev jacobian_mulVec_eq_fderiv := @_root_.jacobian_mulVec_eq_fderiv_path
+
 /--
 [firstFundamentalForm_posDef](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma firstFundamentalForm_posDef
+private lemma firstFundamentalForm_posDef_path
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -51,20 +66,26 @@ private lemma firstFundamentalForm_posDef
   (firstFundamentalForm patch x).PosDef := by
 -- proof
   apply PosDef.of_dotProduct_mulVec_pos
-  · rw [firstFundamentalForm_eq_conjTranspose_mul]
+  · rw [main]
     exact isHermitian_conjTranspose_mul_self _
   · intro v hv
-    rw [firstFundamentalForm_eq_conjTranspose_mul, ← mulVec_mulVec,
+    rw [main, ← mulVec_mulVec,
       dotProduct_mulVec, vecMul_conjTranspose, star_star]
-    rw [dotProduct_star_self_pos_iff, jacobian_mulVec_eq_fderiv]
+    rw [dotProduct_star_self_pos_iff, jacobian_mulVec_eq_fderiv_path]
     intro h
     exact hv (patch.immersion x hx (h.trans (map_zero _).symm))
+
+
+/--
+[firstFundamentalForm_posDef](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev firstFundamentalForm_posDef := @_root_.firstFundamentalForm_posDef_path
 
 /--
 [secondFundamentalForm_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma secondFundamentalForm_symmetric
+private lemma secondFundamentalForm_symmetric_path
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -93,11 +114,17 @@ private lemma secondFundamentalForm_symmetric
   rw [hconn, hconn]
   exact (hfat.isSymmSndFDerivAt_of_omega).eq (Pi.single i 1) (Pi.single j 1)
 
+
+/--
+[secondFundamentalForm_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev secondFundamentalForm_symmetric := @_root_.secondFundamentalForm_symmetric_path
+
 /--
 [dotProduct_sum_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma dotProduct_sum_smul
+private lemma dotProduct_sum_smul_path
   {n : ℕ}
   {m k : ℕ}
   {v : Fin k → (Fin m → ℝ)}
@@ -112,11 +139,17 @@ private lemma dotProduct_sum_smul
   rw [Finset.mul_sum]
   congr 1; ext i; ring
 
+
+/--
+[dotProduct_sum_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev dotProduct_sum_smul := @_root_.dotProduct_sum_smul_path
+
 /--
 [generalizedCross_linear_combination](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma generalizedCross_linear_combination
+private lemma generalizedCross_linear_combination_path
   {n : ℕ}
   {v : Fin n → (Fin (n + 1) → ℝ)}
   {A : Matrix (Fin n) (Fin n) ℝ} :
@@ -134,11 +167,17 @@ private lemma generalizedCross_linear_combination
     simp [mul_apply, transpose_apply, of_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   rw [h, det_mul, det_transpose]
 
+
+/--
+[generalizedCross_linear_combination](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev generalizedCross_linear_combination := @_root_.generalizedCross_linear_combination_path
+
 /--
 [gaussNormal_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma gaussNormal_coordinate_change
+private lemma gaussNormal_coordinate_change_path
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -170,7 +209,7 @@ private lemma gaussNormal_coordinate_change
     unfold HypersurfacePatch.partialDeriv
     exact hpartials
   unfold gaussNormal
-  rw [hpartials2, generalizedCross_linear_combination]
+  rw [hpartials2, generalizedCross_linear_combination_path]
   ext j
   simp only [Pi.smul_apply, smul_eq_mul, dotProduct]
   have h1 : ∑ i, (coordinateJacobian φ x).det *
@@ -184,11 +223,17 @@ private lemma gaussNormal_coordinate_change
   rw [h1, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (le_of_lt hdet_pos)]
   field_simp
 
+
+/--
+[gaussNormal_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev gaussNormal_coordinate_change := @_root_.gaussNormal_coordinate_change_path
+
 /--
 [firstFundamentalForm_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma firstFundamentalForm_coordinate_change
+private lemma firstFundamentalForm_coordinate_change_path
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -229,11 +274,17 @@ private lemma firstFundamentalForm_coordinate_change
   congr 1; ext p
   ring
 
+
+/--
+[firstFundamentalForm_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev firstFundamentalForm_coordinate_change := @_root_.firstFundamentalForm_coordinate_change_path
+
 /--
 [secondFundamentalForm_coordinate_change_of_entries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma secondFundamentalForm_coordinate_change_of_entries
+private lemma secondFundamentalForm_coordinate_change_of_entries_path
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -248,11 +299,17 @@ private lemma secondFundamentalForm_coordinate_change_of_entries
   simp only [mul_apply, transpose_apply, coordinateJacobian, of_apply, Finset.sum_mul]
   rw [Finset.sum_comm]
 
+
+/--
+[secondFundamentalForm_coordinate_change_of_entries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev secondFundamentalForm_coordinate_change_of_entries := @_root_.secondFundamentalForm_coordinate_change_of_entries_path
+
 /--
 [shapeOperator_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma shapeOperator_coordinate_change
+private lemma shapeOperator_coordinate_change_path
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -286,28 +343,40 @@ private lemma shapeOperator_coordinate_change
 noncomputable section
 open Matrix Finset BigOperators
 
+
+/--
+[shapeOperator_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev shapeOperator_coordinate_change := @_root_.shapeOperator_coordinate_change_path
+
 /--
 [firstFundamentalForm_eq_transpose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma firstFundamentalForm_eq_transpose_mul
+private lemma firstFundamentalForm_eq_transpose_mul_path
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :
 -- imply
   firstFundamentalForm patch x = (jacobianMatrix patch x).transpose * (jacobianMatrix patch x) := by
 -- proof
-  have h := firstFundamentalForm_eq_conjTranspose_mul (patch := patch) (x := x)
+  have h := main (patch := patch) (x := x)
   rwa [conjTranspose_eq_transpose_of_trivial] at h
 end
 noncomputable section
 open Matrix Finset BigOperators
 
+
+/--
+[firstFundamentalForm_eq_transpose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev firstFundamentalForm_eq_transpose_mul := @_root_.firstFundamentalForm_eq_transpose_mul_path
+
 /--
 [dotProduct_self_eq_one_of_sqrt_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma dotProduct_self_eq_one_of_sqrt_eq_one
+private lemma dotProduct_self_eq_one_of_sqrt_eq_one_path
   {n : ℕ}
   {ν : Fin (n + 1) → ℝ}
 -- given
@@ -320,11 +389,17 @@ private lemma dotProduct_self_eq_one_of_sqrt_eq_one
     exact Finset.sum_nonneg (fun i _ => mul_self_nonneg (ν i))
   nlinarith [Real.sq_sqrt hnn]
 
+
+/--
+[dotProduct_self_eq_one_of_sqrt_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev dotProduct_self_eq_one_of_sqrt_eq_one := @_root_.dotProduct_self_eq_one_of_sqrt_eq_one_path
+
 /--
 [det_gram_eq_cross_dotProduct_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma det_gram_eq_cross_dotProduct_self
+private lemma det_gram_eq_cross_dotProduct_self_path
   {n : ℕ}
   {v : Fin 2 → (Fin 3 → ℝ)} :
 -- imply
@@ -344,11 +419,17 @@ end
 noncomputable section
 open Matrix Finset BigOperators
 
+
+/--
+[det_gram_eq_cross_dotProduct_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
+-/
+public abbrev det_gram_eq_cross_dotProduct_self := @_root_.det_gram_eq_cross_dotProduct_self_path
+
 /--
 [shapeOperatorLinkingMatrix_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-private lemma shapeOperatorLinkingMatrix_det
+private lemma shapeOperatorLinkingMatrix_det_path
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :
@@ -387,4 +468,4 @@ end
 
 
 -- created on 2026-10-23
--- updated on 2026-12-09
+-- updated on 2026-12-30

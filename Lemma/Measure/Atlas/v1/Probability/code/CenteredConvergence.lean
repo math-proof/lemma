@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.CenteredConvergence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.CenteredConvergence
 open MeasureTheory ProbabilityTheory Filter Finset ENNReal KolmogorovThreeSeries
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace KolmogorovThreeSeries
 
 /--
 [eLpNorm_one_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/CenteredConvergence.lean)
 -/
 @[path]
-lemma eLpNorm_one_le_two
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -25,15 +26,19 @@ lemma eLpNorm_one_le_two
   simp only [measure_univ, one_rpow, mul_one] at h
   exact h
 
-end KolmogorovThreeSeries
 
-namespace KolmogorovThreeSeries
+/--
+[eLpNorm_one_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/CenteredConvergence.lean)
+-/
+public abbrev KolmogorovThreeSeries.eLpNorm_one_le_two := @_root_.main
+
+
 
 /--
 [eLpNorm_one_le_sqrt_integral_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/CenteredConvergence.lean)
 -/
 @[path]
-lemma eLpNorm_one_le_sqrt_integral_sq
+private lemma eLpNorm_one_le_sqrt_integral_sq_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -45,7 +50,7 @@ lemma eLpNorm_one_le_sqrt_integral_sq
 -- imply
   eLpNorm f 1 μ ≤ ENNReal.ofReal (√C) := by
 -- proof
-  have h1 : eLpNorm f 1 μ ≤ eLpNorm f 2 μ := eLpNorm_one_le_two hf.aestronglyMeasurable
+  have h1 : eLpNorm f 1 μ ≤ eLpNorm f 2 μ := main hf.aestronglyMeasurable
   have h2 : eLpNorm f 2 μ ≤ ENNReal.ofReal (√C) := by
     rw [hf.eLpNorm_eq_integral_rpow_norm (by norm_num : (2 : ENNReal) ≠ 0) (by norm_num : (2 : ENNReal) ≠ ⊤)]
     apply ENNReal.ofReal_le_ofReal
@@ -56,15 +61,19 @@ lemma eLpNorm_one_le_sqrt_integral_sq
     exact Real.rpow_le_rpow (integral_nonneg (fun x => by positivity)) h_int_sq (by norm_num)
   exact h1.trans h2
 
-end KolmogorovThreeSeries
 
-namespace KolmogorovThreeSeries
+/--
+[eLpNorm_one_le_sqrt_integral_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/CenteredConvergence.lean)
+-/
+public abbrev KolmogorovThreeSeries.eLpNorm_one_le_sqrt_integral_sq := @_root_.eLpNorm_one_le_sqrt_integral_sq_path
+
+
 
 /--
 [ae_tendsto_sum_of_indep_centered_L1bdd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/CenteredConvergence.lean)
 -/
 @[path]
-lemma ae_tendsto_sum_of_indep_centered_L1bdd
+private lemma ae_tendsto_sum_of_indep_centered_L1bdd_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -109,7 +118,6 @@ lemma ae_tendsto_sum_of_indep_centered_L1bdd
     linarith
   exact hS_mart.submartingale.exists_ae_tendsto_of_bdd (R := R) hZ_L1_bdd
 
-end KolmogorovThreeSeries
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

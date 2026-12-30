@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM16.FourierInversion
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM16.FourierInversion
 open MeasureTheory Complex Finset FourierAnalysis
 open scoped FourierTransform RealInnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FourierAnalysis
 
 /--
 [fourier_inversion_forwardND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierInversion.lean)
 -/
 @[path]
-lemma fourier_inversion_forwardND
+private lemma main
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {x : Fin n → ℝ}
@@ -24,15 +25,18 @@ lemma fourier_inversion_forwardND
 -- proof
   fourier_inversionND n f hf hf_hat hf_cont x
 
-end FourierAnalysis
 
-namespace FourierAnalysis
+/--
+[fourier_inversion_forwardND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierInversion.lean)
+-/
+public abbrev FourierAnalysis.fourier_inversion_forwardND := @_root_.main
+
 
 /--
 [fourier_inversion_reverseND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierInversion.lean)
 -/
 @[path]
-lemma fourier_inversion_reverseND
+private lemma fourier_inversion_reverseND_path
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {x : Fin n → ℝ}
@@ -74,15 +78,18 @@ lemma fourier_inversion_reverseND
     rw [inverseFourierTransformND_eq_fourierInv_bridge]
   rwa [h_comp]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
+/--
+[fourier_inversion_reverseND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierInversion.lean)
+-/
+public abbrev FourierAnalysis.fourier_inversion_reverseND := @_root_.fourier_inversion_reverseND_path
+
 
 /--
 [fourier_inversion_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierInversion.lean)
 -/
 @[path]
-lemma fourier_inversion_theorem
+private lemma fourier_inversion_theorem_path
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {x : Fin n → ℝ}
@@ -94,10 +101,9 @@ lemma fourier_inversion_theorem
 -- imply
   inverseFourierTransformND n (fourierTransformND n f) x = f x ∧ fourierTransformND n (inverseFourierTransformND n f) x = f x :=
 -- proof
-  ⟨fourier_inversion_forwardND n f hf_cont hf hf_hat x,
-    fourier_inversion_reverseND n f hf_cont hf hf_check x⟩
-
-end FourierAnalysis
+  ⟨main n f hf_cont hf hf_hat x,
+    fourier_inversion_reverseND_path n f hf_cont hf hf_check x⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

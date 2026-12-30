@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.DifferentialAnalysis.code.HadamardFTCIdentity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.HadamardFTCIdentity
 open MeasureTheory HadamardDecomposition
 open scoped SchwartzMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HadamardDecomposition
 
 /--
 [continuous_fderiv_comp_smul_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HadamardFTCIdentity.lean)
 -/
 @[path]
-lemma continuous_fderiv_comp_smul_path
+private lemma main
   {n : ℕ}
   {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
   {x v : EuclideanSpace ℝ (Fin n)} :
@@ -27,7 +28,6 @@ lemma continuous_fderiv_comp_smul_path
     h1.comp h2
   exact h3.clm_apply continuous_const
 
-end HadamardDecomposition
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

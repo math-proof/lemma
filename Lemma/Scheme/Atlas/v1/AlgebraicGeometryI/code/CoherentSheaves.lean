@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.CoherentSheaves
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.CoherentSheaves
 open CoherentSheaves
 open CategoryTheory Limits AlgebraicGeometry
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CoherentSheaves
 
 /--
 [noetherian_coherent_iff_fp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheaves.lean)
 -/
 @[path]
-lemma noetherian_coherent_iff_fp
+private lemma main
   {R : Type*}
   [CommRing R]
   [IsNoetherianRing R]
@@ -24,15 +25,18 @@ lemma noetherian_coherent_iff_fp
   (Module.finitePresentation_iff_finite R M).symm
 universe u
 
-end CoherentSheaves
 
-namespace CoherentSheaves
+/--
+[noetherian_coherent_iff_fp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheaves.lean)
+-/
+public abbrev CoherentSheaves.noetherian_coherent_iff_fp := @_root_.main
+
 
 /--
 [lemma23_coherent_iff_fg_affine](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheaves.lean)
 -/
 @[path]
-lemma lemma23_coherent_iff_fg_affine
+private lemma lemma23_coherent_iff_fg_affine_path
   {R : Type*}
   [CommRing R]
   {M : Type*}
@@ -43,15 +47,18 @@ lemma lemma23_coherent_iff_fg_affine
 -- proof
   CoherentSpecFinitelyGenerated.lemma23_coherent_tilde_iff_fg R M
 
-end CoherentSheaves
 
-namespace CoherentSheaves
+/--
+[lemma23_coherent_iff_fg_affine](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheaves.lean)
+-/
+public abbrev CoherentSheaves.lemma23_coherent_iff_fg_affine := @_root_.lemma23_coherent_iff_fg_affine_path
+
 
 /--
 [extension_of_sections](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheaves.lean)
 -/
 @[path]
-lemma extension_of_sections
+private lemma extension_of_sections_path
   [CommRing R]
   {f : R}
   [AddCommGroup M]
@@ -62,7 +69,6 @@ lemma extension_of_sections
 -- proof
   LocalizedModule.induction_on (fun m s => ⟨m, s, rfl⟩) σ
 
-end CoherentSheaves
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

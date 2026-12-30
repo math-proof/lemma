@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Polynomial IntermediateField Module
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FiniteFields
 
 /--
 [finite_field_units_cyclic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FiniteFields.lean)
 -/
 @[path]
-lemma finite_field_units_cyclic
+private lemma main
   {F : Type*}
   [Field F]
   {G : Subgroup Fˣ}
@@ -19,15 +20,19 @@ lemma finite_field_units_cyclic
 -- proof
   inferInstance
 
-end FiniteFields
 
-namespace FiniteFields
+/--
+[finite_field_units_cyclic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FiniteFields.lean)
+-/
+public abbrev FiniteFields.finite_field_units_cyclic := @_root_.main
+
+
 
 /--
 [finite_field_existence_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FiniteFields.lean)
 -/
 @[path]
-lemma finite_field_existence_uniqueness
+private lemma finite_field_existence_uniqueness_path
   {p : ℕ}
   [hp : Fact p.Prime]
   {n : ℕ}
@@ -42,15 +47,19 @@ lemma finite_field_existence_uniqueness
     exact ⟨GaloisField.algEquivGaloisField p n hK⟩
 open Polynomial IntermediateField Module
 
-end FiniteFields
 
-namespace FiniteFields
+/--
+[finite_field_existence_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FiniteFields.lean)
+-/
+public abbrev FiniteFields.finite_field_existence_uniqueness := @_root_.finite_field_existence_uniqueness_path
+
+
 
 /--
 [finite_field_simple_extension_and_irreducibles](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FiniteFields.lean)
 -/
 @[path]
-lemma finite_field_simple_extension_and_irreducibles
+private lemma finite_field_simple_extension_and_irreducibles_path
   {p : ℕ}
   [hp : Fact p.Prime]
   {n : ℕ}
@@ -69,7 +78,6 @@ lemma finite_field_simple_extension_and_irreducibles
     have h1 := (Field.primitive_element_iff_minpoly_natDegree_eq (ZMod p) α).mp hα
     rw [h1, GaloisField.finrank p hne]
 
-end FiniteFields
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

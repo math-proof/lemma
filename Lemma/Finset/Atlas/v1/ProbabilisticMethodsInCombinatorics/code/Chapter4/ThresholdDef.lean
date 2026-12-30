@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.ThresholdDef
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.ThresholdDef
 open Filter Finset BigOperators GraphMonotonicity MonotoneProperty
 open Finset Fintype Set
 open Filter Real Set Metric
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace GraphMonotonicity
 
 /--
 [prodWeight_sum_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma prodWeight_sum_eq_one
+private lemma main
   {n : ℕ}
   {p : ℝ} :
 -- imply
@@ -26,15 +27,18 @@ lemma prodWeight_sum_eq_one
     rw [← Finset.mul_sum, ← Finset.mul_sum, ih]
     ring
 
-end GraphMonotonicity
 
-namespace GraphMonotonicity
+/--
+[prodWeight_sum_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev GraphMonotonicity.prodWeight_sum_eq_one := @_root_.main
+
 
 /--
 [probConst_add_compl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma probConst_add_compl
+private lemma probConst_add_compl_path
   {n : ℕ}
   {p : ℝ}
   {A : Set (Fin n → Bool)} :
@@ -50,17 +54,20 @@ lemma probConst_add_compl
     prodWeight n p ω := by
     intro ω; simp only [Set.indicator, Set.mem_compl_iff]; split_ifs <;> ring
   simp_rw [h]
-  exact prodWeight_sum_eq_one n p
+  exact main n p
 
-end GraphMonotonicity
 
-namespace GraphMonotonicity
+/--
+[probConst_add_compl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev GraphMonotonicity.probConst_add_compl := @_root_.probConst_add_compl_path
+
 
 /--
 [probConst_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma probConst_nonneg
+private lemma probConst_nonneg_path
   {n : ℕ}
   {p : ℝ}
   {A : Set (Fin n → Bool)}
@@ -77,15 +84,18 @@ lemma probConst_nonneg
   simp only [Set.indicator]
   split_ifs <;> linarith
 
-end GraphMonotonicity
 
-namespace GraphMonotonicity
+/--
+[probConst_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev GraphMonotonicity.probConst_nonneg := @_root_.probConst_nonneg_path
+
 
 /--
 [probConst_compl_anti](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma probConst_compl_anti
+private lemma probConst_compl_anti_path
   {n : ℕ}
   {A : Set (Fin n → Bool)}
   {q p : ℝ}
@@ -99,20 +109,23 @@ lemma probConst_compl_anti
 -- proof
   have hq1 : q ≤ 1 := le_trans hqp hp1
   have hp0 : 0 ≤ p := le_trans hq0 hqp
-  have htot_p := probConst_add_compl n p A
-  have htot_q := probConst_add_compl n q A
+  have htot_p := probConst_add_compl_path n p A
+  have htot_q := probConst_add_compl_path n q A
   have hmono := probConst_mono n A hA q p hq0 hqp hp1
   linarith
 
-end GraphMonotonicity
 
-namespace GraphMonotonicity
+/--
+[probConst_compl_anti](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev GraphMonotonicity.probConst_compl_anti := @_root_.probConst_compl_anti_path
+
 
 /--
 [union_copies_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma union_copies_ineq
+private lemma union_copies_ineq_path
   {α β s : ℝ}
 -- given
   (hα0 : 0 ≤ α)
@@ -169,15 +182,18 @@ lemma union_copies_ineq
         (1 - s) * s ^ (k + 1) * α * α ^ (k + 1) := by ring
       linarith
 
-end GraphMonotonicity
 
-namespace GraphMonotonicity
+/--
+[union_copies_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev GraphMonotonicity.union_copies_ineq := @_root_.union_copies_ineq_path
+
 
 /--
 [bernoulli_complement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma bernoulli_complement
+private lemma bernoulli_complement_path
   {p : ℝ}
   {m : ℕ}
 -- given
@@ -192,15 +208,18 @@ lemma bernoulli_complement
   have heq : 1 + ↑m * (1 - p / ↑m - 1) = 1 - p := by field_simp; ring
   linarith
 
-end GraphMonotonicity
 
-namespace GraphMonotonicity
+/--
+[bernoulli_complement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev GraphMonotonicity.bernoulli_complement := @_root_.bernoulli_complement_path
+
 
 /--
 [probConst_compl_union_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma probConst_compl_union_bound
+private lemma probConst_compl_union_bound_path
   {n : ℕ} :
 -- imply
   ∀ (A : Set (Fin n → Bool)), IsUpperSet A → ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → ∀ (m : ℕ), 1 ≤ m → probConst n (1 - (1 - t) ^ m) Aᶜ ≤ (probConst n t Aᶜ) ^ m := by
@@ -248,7 +267,7 @@ lemma probConst_compl_union_bound
       ih A₀ hA₀_upper t ht0 ht1 m hm
     set α := probConst n t A₁ᶜ
     set β := probConst n t A₀ᶜ
-    have hα0 : 0 ≤ α := probConst_nonneg n t ht0 ht1 A₁ᶜ
+    have hα0 : 0 ≤ α := probConst_nonneg_path n t ht0 ht1 A₁ᶜ
     have hαβ : α ≤ β := probConst_mono_set n t ht0 ht1 A₁ᶜ A₀ᶜ hcompl_sub
     have hLHS : probConst (n + 1) q Aᶜ ≤ q * α ^ m + (1 - q) * β ^ m := by
       rw [decomp_q]
@@ -261,7 +280,7 @@ lemma probConst_compl_union_bound
       have hq_eq : q = 1 - (1 - t) ^ m := by simp [q]
       have h1q_eq : 1 - q = (1 - t) ^ m := by simp [q]
       rw [hq_eq, h1q_eq]
-      have key := union_copies_ineq α β (1 - t) hα0 hαβ hs hs1 m hm
+      have key := union_copies_ineq_path α β (1 - t) hα0 hαβ hs hs1 m hm
       have heq : (1 - (1 - t)) * α + (1 - t) * β = t * α + (1 - t) * β := by ring
       linarith [heq ▸ key]
     calc probConst (n + 1) q Aᶜ
@@ -269,15 +288,18 @@ lemma probConst_compl_union_bound
       _ ≤ (t * α + (1 - t) * β) ^ m := halg
       _ = (probConst (n + 1) t Aᶜ) ^ m := by rw [← decomp_t]
 
-end GraphMonotonicity
 
-namespace GraphMonotonicity
+/--
+[probConst_compl_union_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev GraphMonotonicity.probConst_compl_union_bound := @_root_.probConst_compl_union_bound_path
+
 
 /--
 [multi_round_exposure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma multi_round_exposure
+private lemma multi_round_exposure_path
   {n : ℕ}
   {A : Set (Fin n → Bool)}
   {p : ℝ}
@@ -299,30 +321,32 @@ lemma multi_round_exposure
   set q := 1 - (1 - t) ^ m with hq_def
   have hq_le_p : q ≤ p := by
     simp only [q, t]
-    linarith [bernoulli_complement p m hm ht1]
+    linarith [bernoulli_complement_path p m hm ht1]
   have hs : 0 ≤ 1 - t := by linarith
   have hq0 : 0 ≤ q := by
     simp only [q]
     linarith [pow_le_one₀ hs (by linarith : 1 - t ≤ 1) (n := m)]
   have h_anti : probConst n p Aᶜ ≤ probConst n q Aᶜ :=
-    probConst_compl_anti n A hA q p hq0 hq_le_p hp1
+    probConst_compl_anti_path n A hA q p hq0 hq_le_p hp1
   have h_union : probConst n q Aᶜ ≤ (probConst n t Aᶜ) ^ m := by
     have : q = 1 - (1 - t) ^ m := rfl
     rw [this]
-    exact probConst_compl_union_bound n A hA t ht0 ht1 m hm
+    exact probConst_compl_union_bound_path n A hA t ht0 ht1 m hm
   linarith
-end GraphMonotonicity
-namespace MonotoneProperty
 open Filter Real Set Metric
 
 
-namespace MonotoneProperty
+/--
+[multi_round_exposure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev GraphMonotonicity.multi_round_exposure := @_root_.multi_round_exposure_path
+
 
 /--
 [one_sub_inv_pow_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma one_sub_inv_pow_lt_half
+private lemma one_sub_inv_pow_lt_half_path
   {m : ℕ}
 -- given
   (hm : 1 ≤ m) :
@@ -341,15 +365,18 @@ lemma one_sub_inv_pow_lt_half
       exact (inv_lt_inv₀ (Real.exp_pos 1) (by norm_num : (0:ℝ) < 2)).mpr
         (by linarith [Real.exp_one_gt_d9])
 
-end MonotoneProperty
 
-namespace MonotoneProperty
+/--
+[one_sub_inv_pow_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
+-/
+public abbrev MonotoneProperty.MonotoneProperty.one_sub_inv_pow_lt_half := @_root_.one_sub_inv_pow_lt_half_path
+
 
 /--
 [existence_of_threshold](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/ThresholdDef.lean)
 -/
 @[path]
-lemma existence_of_threshold
+private lemma existence_of_threshold_path
   {μ : ℕ → ℝ → ℝ}
   {q : ℕ → ℝ}
 -- given
@@ -374,7 +401,7 @@ lemma existence_of_threshold
     push_neg at h
     have : (1 - x) ^ m ≤ (1 - 1 / (m:ℝ)) ^ m :=
       pow_le_pow_left₀ (by linarith [hx_range.2]) (by linarith) m
-    linarith [one_sub_inv_pow_lt_half m hm]
+    linarith [one_sub_inv_pow_lt_half_path m hm]
   constructor
   ·
     intro p hp
@@ -436,10 +463,7 @@ lemma existence_of_threshold
         constructor
         · linarith [(h_range n (p n)).2]
         · linarith [(h_range n (p n)).2])
-end MonotoneProperty
-namespace MonotoneProperty
-
-end MonotoneProperty
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

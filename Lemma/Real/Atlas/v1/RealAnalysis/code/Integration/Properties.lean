@@ -1,16 +1,17 @@
-import Syntax.Order.Sup
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Syntax.Order.Sup
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Set Filter Topology intervalIntegral
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Integration
 
 /--
 [integral_comparison_and_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/Properties.lean)
 -/
 @[path]
-lemma integral_comparison_and_triangle
+private lemma main
   {f g : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -29,15 +30,19 @@ lemma integral_comparison_and_triangle
     simp only [Real.norm_eq_abs] at h_norm
     exact h_norm
 
-end Integration
 
-namespace Integration
+/--
+[integral_comparison_and_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/Properties.lean)
+-/
+public abbrev Integration.integral_comparison_and_triangle := @_root_.main
+
+
 
 /--
 [integral_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/Properties.lean)
 -/
 @[path]
-lemma integral_bounds
+private lemma integral_bounds_path
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -70,15 +75,19 @@ lemma integral_bounds
     _ = sSup (f '' Set.Icc a b) * (b - a) := by
       rw [intervalIntegral.integral_const, smul_eq_mul, mul_comm]
 
-end Integration
 
-namespace Integration
+/--
+[integral_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/Properties.lean)
+-/
+public abbrev Integration.integral_bounds := @_root_.integral_bounds_path
+
+
 
 /--
 [integral_additivity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/Properties.lean)
 -/
 @[path]
-lemma integral_additivity
+private lemma integral_additivity_path
   {f : ℝ → ℝ}
   {a b c : ℝ}
 -- given
@@ -100,15 +109,19 @@ lemma integral_additivity
     ContinuousOn.intervalIntegrable_of_Icc hcb' hf_cb
   exact (integral_add_adjacent_intervals hint_ac hint_cb).symm
 
-end Integration
 
-namespace Integration
+/--
+[integral_additivity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/Properties.lean)
+-/
+public abbrev Integration.integral_additivity := @_root_.integral_additivity_path
+
+
 
 /--
 [integral_linearity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/Properties.lean)
 -/
 @[path]
-lemma integral_linearity
+private lemma integral_linearity_path
   {f g : ℝ → ℝ}
   {a b α : ℝ}
 -- given
@@ -127,7 +140,6 @@ lemma integral_linearity
   rw [intervalIntegral.integral_add hαf_int hg_int,
     intervalIntegral.integral_const_mul]
 
-end Integration
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

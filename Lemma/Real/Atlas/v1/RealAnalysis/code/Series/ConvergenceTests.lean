@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Real_Analysis.Series
 
 /--
 [comparison_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
 -/
 @[path]
-lemma comparison_test
+private lemma main
   {x y : ℕ → ℝ}
 -- given
   (hx : ∀ n, 0 ≤ x n)
@@ -21,15 +22,19 @@ lemma comparison_test
     fun hy => Summable.of_nonneg_of_le hx hxy hy
   exact ⟨h1, fun hns hy => hns (h1 hy)⟩
 
-end Real_Analysis.Series
 
-namespace Real_Analysis.Series
+/--
+[comparison_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
+-/
+public abbrev Real_Analysis.Series.comparison_test := @_root_.main
+
+
 
 /--
 [root_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
 -/
 @[path]
-lemma root_test
+private lemma root_test_path
   {x : ℕ → ℝ}
   {L : ℝ}
 -- given
@@ -83,15 +88,19 @@ lemma root_test
     obtain ⟨n, hn1, hn2⟩ := h3.exists
     linarith
 
-end Real_Analysis.Series
 
-namespace Real_Analysis.Series
+/--
+[root_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
+-/
+public abbrev Real_Analysis.Series.root_test := @_root_.root_test_path
+
+
 
 /--
 [ratio_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
 -/
 @[path]
-lemma ratio_test
+private lemma ratio_test_path
   {x : ℕ → ℝ}
   {L : ℝ}
 -- given
@@ -114,15 +123,19 @@ lemma ratio_test
       exact hL
     exact not_summable_of_ratio_test_tendsto_gt_one hL1 htend
 
-end Real_Analysis.Series
 
-namespace Real_Analysis.Series
+/--
+[ratio_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
+-/
+public abbrev Real_Analysis.Series.ratio_test := @_root_.ratio_test_path
+
+
 
 /--
 [alternating_series_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
 -/
 @[path]
-lemma alternating_series_test
+private lemma alternating_series_test_path
   {x : ℕ → ℝ}
 -- given
   (hpos : ∀ n, 0 ≤ x n)
@@ -134,15 +147,19 @@ lemma alternating_series_test
   have _ := hpos
   exact hdec.tendsto_alternating_series_of_tendsto_zero hlim
 
-end Real_Analysis.Series
 
-namespace Real_Analysis.Series
+/--
+[alternating_series_test](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
+-/
+public abbrev Real_Analysis.Series.alternating_series_test := @_root_.alternating_series_test_path
+
+
 
 /--
 [alternating_harmonic_converges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/ConvergenceTests.lean)
 -/
 @[path]
-lemma alternating_harmonic_converges :
+private lemma alternating_harmonic_converges_path :
 -- imply
   ∃ l, Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, ((-1 : ℝ) ^ i / (↑i + 1))) Filter.atTop (nhds l) := by
 -- proof
@@ -164,7 +181,6 @@ lemma alternating_harmonic_converges :
     exact this
   exact hdec.tendsto_alternating_series_of_tendsto_zero hlim
 
-end Real_Analysis.Series
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

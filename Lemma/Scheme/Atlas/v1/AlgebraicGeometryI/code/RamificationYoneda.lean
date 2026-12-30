@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.RamificationYoneda.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.RamificationYoneda.Part2
 open CategoryTheory Opposite Lecture6
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Lecture6
 
 /--
 [ramificationLocus_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationYoneda.lean)
 -/
 @[path]
-lemma ramificationLocus_isClosed
+private lemma main
   {A B : Type*}
   [CommRing A]
   [CommRing B]
@@ -22,15 +23,19 @@ lemma ramificationLocus_isClosed
 -- proof
   PrimeSpectrum.isClosed_zeroLocus _
 
-end Lecture6
 
-namespace Lecture6
+/--
+[ramificationLocus_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationYoneda.lean)
+-/
+public abbrev Lecture6.ramificationLocus_isClosed := @_root_.main
+
+
 
 /--
 [ramificationLocus_ne_univ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationYoneda.lean)
 -/
 @[path]
-lemma ramificationLocus_ne_univ
+private lemma ramificationLocus_ne_univ_path
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -51,15 +56,19 @@ lemma ramificationLocus_ne_univ
   rw [nilradical_eq_zero] at hmem
   exact hsep hmem
 
-end Lecture6
 
-namespace Lecture6
+/--
+[ramificationLocus_ne_univ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationYoneda.lean)
+-/
+public abbrev Lecture6.ramificationLocus_ne_univ := @_root_.ramificationLocus_ne_univ_path
+
+
 
 /--
 [discr_ne_zero_of_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationYoneda.lean)
 -/
 @[path]
-lemma discr_ne_zero_of_separable
+private lemma discr_ne_zero_of_separable_path
   {K L : Type*}
   [Field K]
   [Field L]
@@ -71,7 +80,6 @@ lemma discr_ne_zero_of_separable
 -- proof
   Algebra.discr_not_zero_of_basis K _
 
-end Lecture6
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

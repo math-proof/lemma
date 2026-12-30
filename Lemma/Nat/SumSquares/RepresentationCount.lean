@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.SumSquares.RepresentationCount
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.SumSquares.RepresentationCount
 open SumSquares
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SumSquares
 
 /--
 [mem_solutions](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma mem_solutions
+private lemma main
   {k n : ℕ}
   {x : Fin k → ℤ} :
 -- imply
@@ -18,15 +19,18 @@ lemma mem_solutions
 -- proof
   Iff.rfl
 
-end SumSquares
 
-namespace SumSquares
+/--
+[mem_solutions](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.mem_solutions := @_root_.main
+
 
 /--
 [solutions_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma solutions_finite
+private lemma solutions_finite_path
   (k n : ℕ) :
 -- imply
   Set.Finite (solutions k n) := by
@@ -45,50 +49,59 @@ lemma solutions_finite
     simpa only [Int.natCast_natAbs] using (Int.natAbs_le_self_sq (x i)).trans hsq
   exact abs_le.mp habs
 
-end SumSquares
 
-namespace SumSquares
+/--
+[solutions_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.solutions_finite := @_root_.solutions_finite_path
+
 
 /--
 [representationNumber_eq_toFinset_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma representationNumber_eq_toFinset_card
+private lemma representationNumber_eq_toFinset_card_path
   {k n : ℕ} :
 -- imply
-  representationNumber k n = (solutions_finite k n).toFinset.card :=
+  representationNumber k n = (solutions_finite_path k n).toFinset.card :=
 -- proof
 Set.ncard_eq_toFinset_card _ _
 
-end SumSquares
 
-namespace SumSquares
+/--
+[representationNumber_eq_toFinset_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.representationNumber_eq_toFinset_card := @_root_.representationNumber_eq_toFinset_card_path
+
 
 /--
 [zero_mem_solutions](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma zero_mem_solutions
+private lemma zero_mem_solutions_path
   {k : ℕ} :
 -- imply
   (0 : Fin k → ℤ) ∈ solutions k 0 := by
 -- proof
-  simp [mem_solutions, dotProduct]
+  simp [main, dotProduct]
 
-end SumSquares
 
-namespace SumSquares
+/--
+[zero_mem_solutions](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.zero_mem_solutions := @_root_.zero_mem_solutions_path
+
 
 /--
 [zero_notMem_solutions_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma zero_notMem_solutions_succ
+private lemma zero_notMem_solutions_succ_path
   {k n : ℕ} :
 -- imply
   (0 : Fin k → ℤ) ∉ solutions k (n + 1) := by
 -- proof
-  simp only [mem_solutions]
+  simp only [main]
   intro h
   have h0 : dotProduct (0 : Fin k → ℤ) (0 : Fin k → ℤ) = 0 := by
     simp [dotProduct]
@@ -97,53 +110,62 @@ lemma zero_notMem_solutions_succ
     exact_mod_cast Nat.succ_ne_zero n
   exact hne h.symm
 
-end SumSquares
 
-namespace SumSquares
+/--
+[zero_notMem_solutions_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.zero_notMem_solutions_succ := @_root_.zero_notMem_solutions_succ_path
+
 
 /--
 [neg_mem_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma neg_mem_iff
+private lemma neg_mem_iff_path
   {k n : ℕ}
   {x : Fin k → ℤ} :
 -- imply
   (-x) ∈ solutions k n ↔ x ∈ solutions k n := by
 -- proof
-  simp [mem_solutions, neg_dotProduct, dotProduct_neg]
+  simp [main, neg_dotProduct, dotProduct_neg]
 
-end SumSquares
 
-namespace SumSquares
+/--
+[neg_mem_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.neg_mem_iff := @_root_.neg_mem_iff_path
+
 
 /--
 [solutions_zero_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma solutions_zero_zero
+private lemma solutions_zero_zero_path
   :
 -- imply
   solutions 0 0 = Set.univ := by
 -- proof
   ext x
-  simp [mem_solutions, dotProduct]
+  simp [main, dotProduct]
 
-end SumSquares
 
-namespace SumSquares
+/--
+[solutions_zero_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.solutions_zero_zero := @_root_.solutions_zero_zero_path
+
 
 /--
 [solutions_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma solutions_zero_succ
+private lemma solutions_zero_succ_path
   {n : ℕ} :
 -- imply
   solutions 0 (n + 1) = ∅ := by
 -- proof
   ext x
-  simp only [Set.mem_empty_iff_false, mem_solutions, iff_false]
+  simp only [Set.mem_empty_iff_false, main, iff_false]
   intro h
   have h0 : dotProduct x x = 0 := by
     simp [dotProduct]
@@ -154,21 +176,24 @@ lemma solutions_zero_succ
     exact_mod_cast Nat.succ_ne_zero n
   exact hne heq
 
-end SumSquares
 
-namespace SumSquares
+/--
+[solutions_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.solutions_zero_succ := @_root_.solutions_zero_succ_path
+
 
 /--
 [solutions_one_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma solutions_one_zero
+private lemma solutions_one_zero_path
   :
 -- imply
   solutions 1 0 = {(0 : Fin 1 → ℤ)} := by
 -- proof
   ext x
-  simp only [mem_solutions, Set.mem_singleton_iff]
+  simp only [main, Set.mem_singleton_iff]
   have hDot : dotProduct x x = x (0 : Fin 1) * x 0 := by
     simp only [dotProduct]
     have hU : (Finset.univ : Finset (Fin 1)) = {(0 : Fin 1)} := by
@@ -188,53 +213,60 @@ lemma solutions_one_zero
   rw [hx]
   simp [mul_eq_zero]
 
-end SumSquares
 
-namespace SumSquares
+/--
+[solutions_one_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.solutions_one_zero := @_root_.solutions_one_zero_path
+
 
 /--
 [representationNumber_zero_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma representationNumber_zero_zero
+private lemma representationNumber_zero_zero_path
   :
 -- imply
   representationNumber 0 0 = 1 := by
 -- proof
-  simp [representationNumber, solutions_zero_zero, Set.ncard_univ]
+  simp [representationNumber, solutions_zero_zero_path, Set.ncard_univ]
 
-end SumSquares
 
-namespace SumSquares
+/--
+[representationNumber_zero_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.representationNumber_zero_zero := @_root_.representationNumber_zero_zero_path
+
 
 /--
 [representationNumber_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma representationNumber_zero_succ
+private lemma representationNumber_zero_succ_path
   {n : ℕ} :
 -- imply
   representationNumber 0 (n + 1) = 0 := by
 -- proof
-  simp [representationNumber, solutions_zero_succ]
+  simp [representationNumber, solutions_zero_succ_path]
 
-end SumSquares
 
-namespace SumSquares
+/--
+[representationNumber_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
+-/
+public abbrev SumSquares.representationNumber_zero_succ := @_root_.representationNumber_zero_succ_path
+
 
 /--
 [representationNumber_one_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SumSquares/RepresentationCount.lean)
 -/
 @[path]
-lemma representationNumber_one_zero
+private lemma representationNumber_one_zero_path
   :
 -- imply
   representationNumber 1 0 = 1 := by
 -- proof
-  simp [representationNumber, solutions_one_zero]
-
-end SumSquares
+  simp [representationNumber, solutions_one_zero_path]
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

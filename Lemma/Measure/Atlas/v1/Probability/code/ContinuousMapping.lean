@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.ContinuousMapping
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.ContinuousMapping
 open MeasureTheory Filter ProbabilityTheory Set
 open scoped Topology BoundedContinuousFunction
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProbabilityTheory
 
 /--
 [continuous_mapping](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ContinuousMapping.lean)
 -/
 @[path]
-lemma continuous_mapping
+private lemma main
   {μs : ℕ → Measure ℝ}
   [∀ n, IsProbabilityMeasure (μs n)]
   {μ : Measure ℝ}
@@ -73,7 +74,6 @@ lemma continuous_mapping
   change Tendsto (fun i ↦ ∫ x, f x ∂((μs i).map g)) atTop (𝓝 (∫ x, f x ∂(μ.map g)))
   exact this
 
-end ProbabilityTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

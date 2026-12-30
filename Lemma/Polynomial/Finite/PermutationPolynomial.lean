@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.FieldTheory.Finite.PermutationPolynomial
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.FieldTheory.Finite.PermutationPolynomial
 open Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Polynomial
 
 /--
 [isKComplete_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
 -/
 @[path]
-lemma isKComplete_iff
+private lemma main
   [Field F] [Finite F]
   {f : Polynomial F}
   {k : ℕ} :
@@ -21,15 +22,19 @@ lemma isKComplete_iff
 -- proof
   Iff.rfl
 
-end Polynomial
 
-namespace Polynomial
+/--
+[isKComplete_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
+-/
+public abbrev Polynomial.isKComplete_iff := @_root_.main
+
+
 
 /--
 [isKComplete_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
 -/
 @[path]
-lemma isKComplete_mono
+private lemma isKComplete_mono_path
   [Field F] [Finite F]
   {f : Polynomial F}
   {j k : ℕ}
@@ -41,15 +46,19 @@ lemma isKComplete_mono
 -- proof
   fun i hi => h i (le_trans hi hle)
 
-end Polynomial
 
-namespace Polynomial
+/--
+[isKComplete_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
+-/
+public abbrev Polynomial.isKComplete_mono := @_root_.isKComplete_mono_path
+
+
 
 /--
 [isKComplete_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
 -/
 @[path]
-lemma isKComplete_zero
+private lemma isKComplete_zero_path
   [Field F] [Finite F]
   {f : Polynomial F} :
 -- imply
@@ -64,15 +73,19 @@ lemma isKComplete_zero
     subst hi0
     simpa using h
 
-end Polynomial
 
-namespace Polynomial
+/--
+[isKComplete_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
+-/
+public abbrev Polynomial.isKComplete_zero := @_root_.isKComplete_zero_path
+
+
 
 /--
 [isKComplete_succ_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
 -/
 @[path]
-lemma isKComplete_succ_iff
+private lemma isKComplete_succ_iff_path
   [Field F] [Finite F]
   {f : Polynomial F}
   {k : ℕ} :
@@ -89,15 +102,19 @@ lemma isKComplete_succ_iff
     · exact h.2
     · exact h.1 i (Nat.le_of_lt_add_one hlt)
 
-end Polynomial
 
-namespace Polynomial
+/--
+[isKComplete_succ_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
+-/
+public abbrev Polynomial.isKComplete_succ_iff := @_root_.isKComplete_succ_iff_path
+
+
 
 /--
 [isKComplete_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Finite/PermutationPolynomial.lean)
 -/
 @[path]
-lemma isKComplete_self
+private lemma isKComplete_self_path
   [Field F] [Finite F]
   {f : Polynomial F}
   {k : ℕ}
@@ -109,8 +126,6 @@ lemma isKComplete_self
   have h0 := h 0 (Nat.zero_le k)
   simpa using h0
 
-end Polynomial
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

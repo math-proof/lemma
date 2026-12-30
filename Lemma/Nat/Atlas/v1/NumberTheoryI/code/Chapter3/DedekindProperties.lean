@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.Chapter3.DedekindProperties.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.Chapter3.DedekindProperties.Part2
 open Ideal nonZeroDivisors DedekindDomainEquiv FractionalIdealLocalization
 open nonZeroDivisors
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DedekindDomainEquiv
 
 /--
 [integrallyClosed_iff_dvrLocalizations](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma integrallyClosed_iff_dvrLocalizations
+private lemma main
   {A : Type*}
   [CommRing A]
   [IsDomain A] :
@@ -23,15 +24,18 @@ lemma integrallyClosed_iff_dvrLocalizations
   · intro h; exact @IsDedekindDomain.isDedekindDomainDvr A _ _ h
   · intro h; exact @IsDedekindDomainDvr.isDedekindDomain A _ _ h
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[integrallyClosed_iff_dvrLocalizations](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.integrallyClosed_iff_dvrLocalizations := @_root_.main
+
 
 /--
 [integrallyClosed_iff_invertibleIdeals](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma integrallyClosed_iff_invertibleIdeals
+private lemma integrallyClosed_iff_invertibleIdeals_path
   {A : Type*}
   [CommRing A]
   [IsDomain A] :
@@ -41,15 +45,18 @@ lemma integrallyClosed_iff_invertibleIdeals
   unfold CondIntegrallyClosed CondInvertibleIdeals
   exact isDedekindDomain_iff_isDedekindDomainInv
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[integrallyClosed_iff_invertibleIdeals](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.integrallyClosed_iff_invertibleIdeals := @_root_.integrallyClosed_iff_invertibleIdeals_path
+
 
 /--
 [integrallyClosed_to_primeFactorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma integrallyClosed_to_primeFactorization
+private lemma integrallyClosed_to_primeFactorization_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -64,15 +71,18 @@ lemma integrallyClosed_to_primeFactorization
   obtain ⟨f, hf_prime, hf_assoc⟩ := UniqueFactorizationMonoid.exists_prime_factors I hI
   exact ⟨f, hf_prime, associated_iff_eq.mp hf_assoc⟩
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[integrallyClosed_to_primeFactorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.integrallyClosed_to_primeFactorization := @_root_.integrallyClosed_to_primeFactorization_path
+
 
 /--
 [integrallyClosed_to_containIsDivide](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma integrallyClosed_to_containIsDivide
+private lemma integrallyClosed_to_containIsDivide_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -85,15 +95,18 @@ lemma integrallyClosed_to_containIsDivide
   haveI := h
   exact ⟨inferInstance, fun I J => Ideal.dvd_iff_le⟩
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[integrallyClosed_to_containIsDivide](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.integrallyClosed_to_containIsDivide := @_root_.integrallyClosed_to_containIsDivide_path
+
 
 /--
 [containIsDivide_to_integrallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma containIsDivide_to_integrallyClosed
+private lemma containIsDivide_to_integrallyClosed_path
   {A : Type*}
   [CommRing A]
   [IsDomain A] :
@@ -126,15 +139,18 @@ lemma containIsDivide_to_integrallyClosed
         ⟨↑K * (↑(Ideal.span {x}))⁻¹, by rw [← mul_assoc, hfrac, hinv]⟩)
   exact (mul_inv_cancel_iff_isUnit (FractionRing A)).mpr (IsUnit.mul hspan_unit hJ_unit)
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[containIsDivide_to_integrallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.containIsDivide_to_integrallyClosed := @_root_.containIsDivide_to_integrallyClosed_path
+
 
 /--
 [integrallyClosed_to_principalProduct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma integrallyClosed_to_principalProduct
+private lemma integrallyClosed_to_principalProduct_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -153,15 +169,18 @@ lemma integrallyClosed_to_principalProduct
   rw [← hJ]
   rwa [Ne, Ideal.span_singleton_eq_bot]
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[integrallyClosed_to_principalProduct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.integrallyClosed_to_principalProduct := @_root_.integrallyClosed_to_principalProduct_path
+
 
 /--
 [principalProduct_to_integrallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma principalProduct_to_integrallyClosed
+private lemma principalProduct_to_integrallyClosed_path
   {A : Type*}
   [CommRing A]
   [IsDomain A] :
@@ -197,15 +216,18 @@ lemma principalProduct_to_integrallyClosed
   exact (FractionalIdeal.mul_inv_cancel_iff_isUnit (FractionRing A)).mpr
     (hspan_unit.mul haI_unit)
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[principalProduct_to_integrallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.principalProduct_to_integrallyClosed := @_root_.principalProduct_to_integrallyClosed_path
+
 
 /--
 [integrallyClosed_to_quotientPIR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma integrallyClosed_to_quotientPIR
+private lemma integrallyClosed_to_quotientPIR_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -231,15 +253,18 @@ lemma integrallyClosed_to_quotientPIR
     Ideal.Quotient.eq_zero_iff_mem.mpr haI, Ideal.span_insert_zero]
   exact ⟨⟨(Ideal.Quotient.mk I) b, rfl⟩⟩
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[integrallyClosed_to_quotientPIR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.integrallyClosed_to_quotientPIR := @_root_.integrallyClosed_to_quotientPIR_path
+
 
 /--
 [quotientPIR_noetherian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma quotientPIR_noetherian
+private lemma quotientPIR_noetherian_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -295,15 +320,18 @@ lemma quotientPIR_noetherian
   rw [hI_eq]
   exact Submodule.fg_span (Set.toFinite {a, b})
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[quotientPIR_noetherian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.quotientPIR_noetherian := @_root_.quotientPIR_noetherian_path
+
 
 /--
 [quotientPIR_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma quotientPIR_dvr
+private lemma quotientPIR_dvr_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -316,7 +344,7 @@ lemma quotientPIR_dvr
   IsDiscreteValuationRing (Localization.AtPrime P) := by
 -- proof
   haveI := hPpr
-  haveI := quotientPIR_noetherian A h7
+  haveI := quotientPIR_noetherian_path A h7
   unfold CondQuotientPIR at h7
   set L := Localization.AtPrime P
   set ι := algebraMap A L
@@ -370,15 +398,18 @@ lemma quotientPIR_dvr
     rw [le_antisymm hm_le hm_ge]; exact ⟨⟨ι π, rfl⟩⟩
   exact ((IsDiscreteValuationRing.TFAE L hnotfield).out 4 0).mp hm_princ
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[quotientPIR_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.quotientPIR_dvr := @_root_.quotientPIR_dvr_path
+
 
 /--
 [quotientPIR_to_integrallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma quotientPIR_to_integrallyClosed
+private lemma quotientPIR_to_integrallyClosed_path
   {A : Type*}
   [CommRing A]
   [IsDomain A] :
@@ -386,22 +417,25 @@ lemma quotientPIR_to_integrallyClosed
   CondQuotientPIR A → CondIntegrallyClosed A := by
 -- proof
   intro h7
-  rw [integrallyClosed_iff_dvrLocalizations]
+  rw [main]
   unfold CondDvrLocalizations
-  haveI := quotientPIR_noetherian A h7
+  haveI := quotientPIR_noetherian_path A h7
   exact {
-    is_dvr_at_nonzero_prime := fun P hPne hPpr => quotientPIR_dvr A h7 P hPne hPpr
+    is_dvr_at_nonzero_prime := fun P hPne hPpr => quotientPIR_dvr_path A h7 P hPne hPpr
   }
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[quotientPIR_to_integrallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.quotientPIR_to_integrallyClosed := @_root_.quotientPIR_to_integrallyClosed_path
+
 
 /--
 [integrallyClosed_to_twoGenerator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma integrallyClosed_to_twoGenerator
+private lemma integrallyClosed_to_twoGenerator_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -416,15 +450,18 @@ lemma integrallyClosed_to_twoGenerator
   obtain ⟨b, hb⟩ := IsDedekindDomain.exists_eq_span_pair haI ha
   exact ⟨b, hb⟩
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[integrallyClosed_to_twoGenerator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.integrallyClosed_to_twoGenerator := @_root_.integrallyClosed_to_twoGenerator_path
+
 
 /--
 [twoGenerator_to_quotientPIR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma twoGenerator_to_quotientPIR
+private lemma twoGenerator_to_quotientPIR_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -455,35 +492,40 @@ lemma twoGenerator_to_quotientPIR
     Ideal.Quotient.eq_zero_iff_mem.mpr haI, Ideal.span_insert_zero]
   exact ⟨⟨(Ideal.Quotient.mk I) b, rfl⟩⟩
 
-end DedekindDomainEquiv
 
-namespace DedekindDomainEquiv
+/--
+[twoGenerator_to_quotientPIR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.twoGenerator_to_quotientPIR := @_root_.twoGenerator_to_quotientPIR_path
+
 
 /--
 [twoGenerator_to_integrallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma twoGenerator_to_integrallyClosed
+private lemma twoGenerator_to_integrallyClosed_path
   {A : Type*}
   [CommRing A]
   [IsDomain A] :
 -- imply
   CondTwoGenerator A → CondIntegrallyClosed A :=
 -- proof
-  fun h => quotientPIR_to_integrallyClosed A (twoGenerator_to_quotientPIR A h)
-end DedekindDomainEquiv
+  fun h => quotientPIR_to_integrallyClosed_path A (twoGenerator_to_quotientPIR_path A h)
 open nonZeroDivisors
-namespace FractionalIdealLocalization
 section MapVersion
 
 
-namespace FractionalIdealLocalization
+/--
+[twoGenerator_to_integrallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev DedekindDomainEquiv.twoGenerator_to_integrallyClosed := @_root_.twoGenerator_to_integrallyClosed_path
+
 
 /--
 [localization_comm_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma localization_comm_add
+private lemma localization_comm_add_path
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -501,15 +543,18 @@ lemma localization_comm_add
 -- proof
   FractionalIdeal.map_add I J (h : K →ₐ[A] K')
 
-end FractionalIdealLocalization
 
-namespace FractionalIdealLocalization
+/--
+[localization_comm_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev FractionalIdealLocalization.FractionalIdealLocalization.localization_comm_add := @_root_.localization_comm_add_path
+
 
 /--
 [localization_comm_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma localization_comm_mul
+private lemma localization_comm_mul_path
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -527,15 +572,18 @@ lemma localization_comm_mul
 -- proof
   FractionalIdeal.map_mul I J (h : K →ₐ[A] K')
 
-end FractionalIdealLocalization
 
-namespace FractionalIdealLocalization
+/--
+[localization_comm_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev FractionalIdealLocalization.FractionalIdealLocalization.localization_comm_mul := @_root_.localization_comm_mul_path
+
 
 /--
 [localization_comm_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma localization_comm_div
+private lemma localization_comm_div_path
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -553,15 +601,18 @@ lemma localization_comm_div
 -- proof
   FractionalIdeal.map_div I J h
 
-end FractionalIdealLocalization
 
-namespace FractionalIdealLocalization
+/--
+[localization_comm_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev FractionalIdealLocalization.FractionalIdealLocalization.localization_comm_div := @_root_.localization_comm_div_path
+
 
 /--
 [localization_atPrime_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma localization_atPrime_add
+private lemma localization_atPrime_add_path
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -573,15 +624,18 @@ lemma localization_atPrime_add
 -- proof
   FractionalIdeal.extended_add (FractionRing A) (nonZeroDivisors_le_comap_localizationAtPrime p) I J
 
-end FractionalIdealLocalization
 
-namespace FractionalIdealLocalization
+/--
+[localization_atPrime_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev FractionalIdealLocalization.FractionalIdealLocalization.localization_atPrime_add := @_root_.localization_atPrime_add_path
+
 
 /--
 [localization_atPrime_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma localization_atPrime_mul
+private lemma localization_atPrime_mul_path
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -593,15 +647,18 @@ lemma localization_atPrime_mul
 -- proof
   FractionalIdeal.extended_mul (FractionRing A) (nonZeroDivisors_le_comap_localizationAtPrime p) I J
 
-end FractionalIdealLocalization
 
-namespace FractionalIdealLocalization
+/--
+[localization_atPrime_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev FractionalIdealLocalization.FractionalIdealLocalization.localization_atPrime_mul := @_root_.localization_atPrime_mul_path
+
 
 /--
 [localization_map_eq_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-lemma localization_map_eq_id
+private lemma localization_map_eq_id_path
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -616,13 +673,18 @@ lemma localization_map_eq_id
   rw [IsLocalization.map_eq]
   rw [IsScalarTower.algebraMap_apply A (Localization.AtPrime p) (FractionRing A)]
 
-end FractionalIdealLocalization
+
+/--
+[localization_map_eq_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
+-/
+public abbrev FractionalIdealLocalization.FractionalIdealLocalization.localization_map_eq_id := @_root_.localization_map_eq_id_path
+
 
 /--
 [nonZeroDivisors_le_comap_localizationAtPrime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter3/DedekindProperties.lean)
 -/
 @[path]
-private lemma nonZeroDivisors_le_comap_localizationAtPrime_eq
+private lemma nonZeroDivisors_le_comap_localizationAtPrime_eq_path
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -635,4 +697,4 @@ private lemma nonZeroDivisors_le_comap_localizationAtPrime_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

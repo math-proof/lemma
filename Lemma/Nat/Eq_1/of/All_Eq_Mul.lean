@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraNotes.code.GroupHomomorphisms
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraNotes.code.GroupHomomorphisms
 open GroupHomomorphisms
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace GroupHomomorphisms
 
 /--
 [mul_preserving_map_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GroupHomomorphisms.lean)
 -/
 @[path]
-private lemma mul_preserving_map_one
+private lemma main
   [Group G]
   [Group G']
   {f : G → G'}
@@ -27,15 +26,19 @@ private lemma mul_preserving_map_one
     _ = f 1 := by rw [mul_one]
     _ = f 1 * 1 := (mul_one _).symm
 
-end GroupHomomorphisms
 
-namespace GroupHomomorphisms
+/--
+[mul_preserving_map_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GroupHomomorphisms.lean)
+-/
+public abbrev GroupHomomorphisms.mul_preserving_map_one := @_root_.main
+
+
 
 /--
 [mul_preserving_map_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GroupHomomorphisms.lean)
 -/
 @[path]
-private lemma mul_preserving_map_inv
+private lemma mul_preserving_map_inv_path
   [Group G]
   [Group G']
   {f : G → G'}
@@ -45,7 +48,7 @@ private lemma mul_preserving_map_inv
 -- imply
   f a⁻¹ = (f a)⁻¹ := by
 -- proof
-  have hone : f 1 = 1 := mul_preserving_map_one (f := f) hf
+  have hone : f 1 = 1 := main (f := f) hf
   apply mul_left_cancel
   calc
     _ = f (a * a⁻¹) := (hf a a⁻¹).symm
@@ -53,15 +56,19 @@ private lemma mul_preserving_map_inv
     _ = 1 := hone
     _ = f a * (f a)⁻¹ := (mul_inv_cancel _).symm
 
-end GroupHomomorphisms
 
-namespace GroupHomomorphisms
+/--
+[mul_preserving_map_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GroupHomomorphisms.lean)
+-/
+public abbrev GroupHomomorphisms.mul_preserving_map_inv := @_root_.mul_preserving_map_inv_path
+
+
 
 /--
 [mul_preserving_map_properties](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GroupHomomorphisms.lean)
 -/
 @[path]
-private lemma mul_preserving_map_properties
+private lemma mul_preserving_map_properties_path
   [Group G]
   [Group G']
   {f : G → G'}
@@ -70,17 +77,21 @@ private lemma mul_preserving_map_properties
 -- imply
   f 1 = 1 ∧ ∀ a : G, f a⁻¹ = (f a)⁻¹ :=
 -- proof
-  ⟨mul_preserving_map_one (f := f) hf, fun a => mul_preserving_map_inv (f := f) (a := a) hf⟩
+  ⟨main (f := f) hf, fun a => mul_preserving_map_inv_path (f := f) (a := a) hf⟩
 
-end GroupHomomorphisms
 
-namespace GroupHomomorphisms
+/--
+[mul_preserving_map_properties](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GroupHomomorphisms.lean)
+-/
+public abbrev GroupHomomorphisms.mul_preserving_map_properties := @_root_.mul_preserving_map_properties_path
+
+
 
 /--
 [card_eq_card_ker_mul_card_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GroupHomomorphisms.lean)
 -/
 @[path]
-private lemma card_eq_card_ker_mul_card_range
+private lemma card_eq_card_ker_mul_card_range_path
   [Group G]
   [Group G']
   [Fintype G]
@@ -96,7 +107,6 @@ private lemma card_eq_card_ker_mul_card_range
   congr 1
   exact Fintype.card_congr (QuotientGroup.quotientKerEquivRange f).toEquiv
 
-end GroupHomomorphisms
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

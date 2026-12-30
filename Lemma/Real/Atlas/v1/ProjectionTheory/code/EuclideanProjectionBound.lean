@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.EuclideanProjectionBound
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.EuclideanProjectionBound
 open ProjectionTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProjectionTheory
 
 /--
 [dyadic_scale_count_le_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/EuclideanProjectionBound.lean)
 -/
 @[path]
-lemma dyadic_scale_count_le_log
+private lemma main
   {d : EuclideanProjectionData} :
 -- imply
   (numDyadicScales d : ℝ) ≤ Real.logb 2 d.R + 2 := by
@@ -42,7 +43,6 @@ lemma dyadic_scale_count_le_log
 -- estimates over the `log₂ R + 2` dyadic scales:
 -- `‖f‖² ≤ S · |D| · R · (log₂ R + 2) · max_{r ∈ [1,R]} (N_X(r) N_D(r/R) / r²)`.
 
-end ProjectionTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

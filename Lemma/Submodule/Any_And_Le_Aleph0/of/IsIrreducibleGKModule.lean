@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.Globalization
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.Globalization
 open scoped Cardinal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [gkmodule_has_countable_spanning_set](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma gkmodule_has_countable_spanning_set
+private lemma main
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [Group K]
@@ -112,11 +115,17 @@ lemma gkmodule_has_countable_spanning_set
     ·
       exact (Set.countable_range _).le_aleph0
 
+
+/--
+[gkmodule_has_countable_spanning_set](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev gkmodule_has_countable_spanning_set := @_root_.main
+
 /--
 [dixmier_countable_dim_gkmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma dixmier_countable_dim_gkmodule
+private lemma dixmier_countable_dim_gkmodule_path
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [Group K]
@@ -133,15 +142,21 @@ lemma dixmier_countable_dim_gkmodule
 -- imply
   Module.rank ℂ V ≤ Cardinal.aleph0 := by
 -- proof
-  obtain ⟨s, hs_span, hs_count⟩ := gkmodule_has_countable_spanning_set M hirr
+  obtain ⟨s, hs_span, hs_count⟩ := main M hirr
   rw [← rank_top (R := ℂ) (M := V), ← hs_span]
   exact (rank_span_le s).trans hs_count
+
+
+/--
+[dixmier_countable_dim_gkmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev dixmier_countable_dim_gkmodule := @_root_.dixmier_countable_dim_gkmodule_path
 
 /--
 [schur_gkmodule_zero_or_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma schur_gkmodule_zero_or_bijective
+private lemma schur_gkmodule_zero_or_bijective_path
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [Group K]
@@ -207,11 +222,17 @@ lemma schur_gkmodule_zero_or_bijective
     have : v ∈ LinearMap.ker φ.toLinearMap := htop ▸ trivial
     exact LinearMap.mem_ker.mp this
 
+
+/--
+[schur_gkmodule_zero_or_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev schur_gkmodule_zero_or_bijective := @_root_.schur_gkmodule_zero_or_bijective_path
+
 /--
 [adjoin_range_ι_uea](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma adjoin_range_ι_uea
+private lemma adjoin_range_ι_uea_path
   {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] :
   Algebra.adjoin ℂ (Set.range (⇑(UniversalEnvelopingAlgebra.ι ℂ) : 𝔤 → _)) = ⊤ := by
   have surj := RingQuot.mkAlgHom_surjective ℂ (UniversalEnvelopingAlgebra.Rel ℂ 𝔤)
@@ -230,11 +251,17 @@ lemma adjoin_range_ι_uea
     · rintro ⟨g, rfl⟩; exact ⟨_, ⟨g, rfl⟩, by simp [UniversalEnvelopingAlgebra.ι_apply]⟩
   rw [h_range] at h2; exact h2.symm
 
+
+/--
+[adjoin_range_ι_uea](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev adjoin_range_ι_uea := @_root_.adjoin_range_ι_uea_path
+
 /--
 [no_inv_fd_subspace_of_all_bij](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma no_inv_fd_subspace_of_all_bij
+private lemma no_inv_fd_subspace_of_all_bij_path
   [AddCommGroup V]
   [Module ℂ V]
   {φ : V →ₗ[ℂ] V}
@@ -260,11 +287,17 @@ lemma no_inv_fd_subspace_of_all_bij
     simp only [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, heq, sub_self]
   exact hw0 ((hbij μ).1 (hker.trans (map_zero _).symm))
 
+
+/--
+[no_inv_fd_subspace_of_all_bij](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev no_inv_fd_subspace_of_all_bij := @_root_.no_inv_fd_subspace_of_all_bij_path
+
 /--
 [resolvent_vectors_linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma resolvent_vectors_linearIndependent
+private lemma resolvent_vectors_linearIndependent_path
   [AddCommGroup V]
   [Module ℂ V]
   [Nontrivial V]
@@ -351,13 +384,19 @@ lemma resolvent_vectors_linearIndependent
         simp at this; exact hR_ne i this
       have hW_fd : FiniteDimensional ℂ W :=
         FiniteDimensional.span_of_finite ℂ (Set.Finite.image R s.finite_toSet)
-      exact no_inv_fd_subspace_of_all_bij φ hbij W hW_ne hW_fd hinv
+      exact no_inv_fd_subspace_of_all_bij_path φ hbij W hW_ne hW_fd hinv
+
+
+/--
+[resolvent_vectors_linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev resolvent_vectors_linearIndependent := @_root_.resolvent_vectors_linearIndependent_path
 
 /--
 [gkmodule_endo_has_eigenvalue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma gkmodule_endo_has_eigenvalue
+private lemma gkmodule_endo_has_eigenvalue_path
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [Group K]
@@ -381,7 +420,7 @@ lemma gkmodule_endo_has_eigenvalue
   have h_all_bij : ∀ c : ℂ,
     Function.Bijective (gkmoduleSubScalar M φ c).toLinearMap := by
     intro c
-    have h_zb := schur_gkmodule_zero_or_bijective M hirr (gkmoduleSubScalar M φ c)
+    have h_zb := schur_gkmodule_zero_or_bijective_path M hirr (gkmoduleSubScalar M φ c)
     obtain h_zero | h_bij := h_zb
     ·
       exfalso
@@ -396,21 +435,27 @@ lemma gkmodule_endo_has_eigenvalue
     Function.Bijective (φ.toLinearMap - (c • LinearMap.id : V →ₗ[ℂ] V)) := by
     intro c
     exact h_all_bij c
-  have hli := resolvent_vectors_linearIndependent φ.toLinearMap h_bij_lm v hv
+  have hli := resolvent_vectors_linearIndependent_path φ.toLinearMap h_bij_lm v hv
   have h1 := hli.cardinal_lift_le_rank
   have hcount : Module.rank ℂ V ≤ Cardinal.aleph0 :=
-    dixmier_countable_dim_gkmodule M hirr
+    dixmier_countable_dim_gkmodule_path M hirr
   have h2 : Cardinal.lift.{0} (Module.rank ℂ V) ≤ Cardinal.aleph0 := by
     rwa [Cardinal.lift_le_aleph0]
   have h3 : Cardinal.lift.{_, 0} (Cardinal.mk ℂ) ≤ Cardinal.aleph0 := le_trans h1 h2
   rw [Cardinal.mk_complex, Cardinal.lift_continuum] at h3
   exact absurd h3 (not_le.mpr Cardinal.aleph0_lt_continuum)
 
+
+/--
+[gkmodule_endo_has_eigenvalue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev gkmodule_endo_has_eigenvalue := @_root_.gkmodule_endo_has_eigenvalue_path
+
 /--
 [schur_gkmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma schur_gkmodule
+private lemma schur_gkmodule_path
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [Group K]
@@ -429,9 +474,9 @@ lemma schur_gkmodule
 -- imply
   ∃ c : ℂ, ∀ v : V, φ.toLinearMap v = c • v := by
 -- proof
-  obtain ⟨c, hc⟩ := gkmodule_endo_has_eigenvalue M hirr φ
+  obtain ⟨c, hc⟩ := gkmodule_endo_has_eigenvalue_path M hirr φ
   set ψ := gkmoduleSubScalar M φ c with hψ_def
-  have h_zb := schur_gkmodule_zero_or_bijective M hirr ψ
+  have h_zb := schur_gkmodule_zero_or_bijective_path M hirr ψ
   have hψ_zero : ψ.toLinearMap = 0 := by
     obtain h | h := h_zb
     · exact h
@@ -444,21 +489,33 @@ lemma schur_gkmodule
   rw [key] at hv
   exact sub_eq_zero.mp hv
 
+
+/--
+[schur_gkmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev schur_gkmodule := @_root_.schur_gkmodule_path
+
 /--
 [ueaAction_ι](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma ueaAction_ι {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
+private lemma ueaAction_ι_path {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
   {V : Type*} [AddCommGroup V] [Module ℂ V]
   [LieRingModule 𝔤 V] [LieModule ℂ 𝔤 V] (X : 𝔤) :
   ueaAction 𝔤 V (UniversalEnvelopingAlgebra.ι ℂ X) = LieModule.toEnd ℂ 𝔤 V X :=
   congr_fun (UniversalEnvelopingAlgebra.ι_comp_lift ℂ (LieModule.toEnd ℂ 𝔤 V)) X
 
+
+/--
+[ueaAction_ι](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev ueaAction_ι := @_root_.ueaAction_ι_path
+
 /--
 [center_ueaAction_lie_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma center_ueaAction_lie_comm
+private lemma center_ueaAction_lie_comm_path
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [AddCommGroup V]
@@ -473,7 +530,7 @@ lemma center_ueaAction_lie_comm
 -- proof
   rw [← LieModule.toEnd_apply_apply ℂ 𝔤 V X v]
   rw [← LieModule.toEnd_apply_apply ℂ 𝔤 V X]
-  rw [← ueaAction_ι X]
+  rw [← ueaAction_ι_path X]
   have key : (↑z : UniversalEnvelopingAlgebra ℂ 𝔤) * (UniversalEnvelopingAlgebra.ι ℂ X) =
     (UniversalEnvelopingAlgebra.ι ℂ X) * (↑z : UniversalEnvelopingAlgebra ℂ 𝔤) := by
     have hz := z.prop
@@ -493,11 +550,17 @@ lemma center_ueaAction_lie_comm
     rw [← map_mul]
   rw [lhs, rhs, key]
 
+
+/--
+[center_ueaAction_lie_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev center_ueaAction_lie_comm := @_root_.center_ueaAction_lie_comm_path
+
 /--
 [infinitesimal_character_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma infinitesimal_character_exists
+private lemma infinitesimal_character_exists_path
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [Group K]
@@ -523,7 +586,7 @@ lemma infinitesimal_character_exists
     have hlie : ∀ (X : 𝔤) (v : V),
       (ueaAction 𝔤 V) (z : UniversalEnvelopingAlgebra ℂ 𝔤) ⁅X, v⁆ =
       ⁅X, (ueaAction 𝔤 V) (z : UniversalEnvelopingAlgebra ℂ 𝔤) v⁆ :=
-      center_ueaAction_lie_comm z
+      center_ueaAction_lie_comm_path z
     have hgrp : ∀ (k : K) (v : V),
       (ueaAction 𝔤 V) (z : UniversalEnvelopingAlgebra ℂ 𝔤) (M.σ k v) =
       M.σ k ((ueaAction 𝔤 V) (z : UniversalEnvelopingAlgebra ℂ 𝔤) v) :=
@@ -533,7 +596,7 @@ lemma infinitesimal_character_exists
       lie_comm := hlie
       group_comm := hgrp
     }
-    exact schur_gkmodule M hirr φ
+    exact schur_gkmodule_path M hirr φ
   let χ_fun : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ 𝔤) → ℂ :=
     fun z => (scalar_exists z).choose
   have χ_spec : ∀ (z : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ 𝔤)) (v : V),
@@ -601,11 +664,17 @@ lemma infinitesimal_character_exists
     UniversalEnvelopingAlgebra ℂ 𝔤)) v = _
   simp [Algebra.algebraMap_eq_smul_one, map_smul, map_one, LinearMap.smul_apply]
 
+
+/--
+[infinitesimal_character_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev infinitesimal_character_exists := @_root_.infinitesimal_character_exists_path
+
 /--
 [intertwiner_additive_on_kfinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma intertwiner_additive_on_kfinite
+private lemma intertwiner_additive_on_kfinite_path
   [Group G]
   [TopologicalSpace G]
   [Group K]
@@ -636,11 +705,17 @@ lemma intertwiner_additive_on_kfinite
 -- proof
 hT_add (G₁.ι v) (G₁.ι w)
 
+
+/--
+[intertwiner_additive_on_kfinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev intertwiner_additive_on_kfinite := @_root_.intertwiner_additive_on_kfinite_path
+
 /--
 [intertwiner_smul_on_kfinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma intertwiner_smul_on_kfinite
+private lemma intertwiner_smul_on_kfinite_path
   [Group G]
   [TopologicalSpace G]
   [Group K]
@@ -672,11 +747,17 @@ lemma intertwiner_smul_on_kfinite
 -- proof
 hT_smul c (G₁.ι v)
 
+
+/--
+[intertwiner_smul_on_kfinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev intertwiner_smul_on_kfinite := @_root_.intertwiner_smul_on_kfinite_path
+
 /--
 [intertwiner_preserves_kfinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma intertwiner_preserves_kfinite
+private lemma intertwiner_preserves_kfinite_path
   [Group G]
   [TopologicalSpace G]
   [Group K]
@@ -715,10 +796,10 @@ lemma intertwiner_preserves_kfinite
   unfold ContinuousRep.IsKFinite
   have hT_add' : ∀ (a b : V₁),
     T (G₁.ι a + G₁.ι b) = T (G₁.ι a) + T (G₁.ι b) := by
-    intro a b; exact intertwiner_additive_on_kfinite M₁ M₂ G₁ G₂ T hT hT_add a b
+    intro a b; exact intertwiner_additive_on_kfinite_path M₁ M₂ G₁ G₂ T hT hT_add a b
   have hT_smul' : ∀ (c : ℂ) (a : V₁),
     T (c • G₁.ι a) = c • T (G₁.ι a) := by
-    intro c a; exact intertwiner_smul_on_kfinite M₁ M₂ G₁ G₂ T hT hT_smul c a
+    intro c a; exact intertwiner_smul_on_kfinite_path M₁ M₂ G₁ G₂ T hT hT_smul c a
   let S : V₁ →ₗ[ℂ] G₂.Ŵ := {
     toFun := fun w => T (G₁.ι w)
     map_add' := fun a b => by
@@ -749,11 +830,17 @@ lemma intertwiner_preserves_kfinite
   rw [← G₁.K_compat k' v]
   exact Submodule.mem_map_of_mem (Submodule.subset_span ⟨k', rfl⟩)
 
+
+/--
+[intertwiner_preserves_kfinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev intertwiner_preserves_kfinite := @_root_.intertwiner_preserves_kfinite_path
+
 /--
 [intertwiner_restriction_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma intertwiner_restriction_linear
+private lemma intertwiner_restriction_linear_path
   [Group G]
   [TopologicalSpace G]
   [Group K]
@@ -793,20 +880,26 @@ lemma intertwiner_restriction_linear
     apply G₂.ι_injective
     rw [← hφ_fun (v + w), map_add, map_add]
     rw [← hφ_fun v, ← hφ_fun w]
-    exact intertwiner_additive_on_kfinite M₁ M₂ G₁ G₂ T hT hT_add v w
+    exact intertwiner_additive_on_kfinite_path M₁ M₂ G₁ G₂ T hT hT_add v w
   have h_smul : ∀ (c : ℂ) (v : V₁), φ_fun (c • v) = c • φ_fun v := by
     intro c v
     apply G₂.ι_injective
     rw [← hφ_fun (c • v), map_smul, map_smul]
     rw [← hφ_fun v]
-    exact intertwiner_smul_on_kfinite M₁ M₂ G₁ G₂ T hT hT_smul c v
+    exact intertwiner_smul_on_kfinite_path M₁ M₂ G₁ G₂ T hT hT_smul c v
   exact ⟨⟨⟨φ_fun, h_add⟩, h_smul⟩, fun _ => rfl⟩
+
+
+/--
+[intertwiner_restriction_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev intertwiner_restriction_linear := @_root_.intertwiner_restriction_linear_path
 
 /--
 [intertwiner_restriction_lie_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma intertwiner_restriction_lie_comm
+private lemma intertwiner_restriction_lie_comm_path
   [Group G]
   [TopologicalSpace G]
   [Group K]
@@ -844,11 +937,17 @@ lemma intertwiner_restriction_lie_comm
   rw [hφ v]
   rw [← G₂.lie_compat_ι X (φ_lin v)]
 
+
+/--
+[intertwiner_restriction_lie_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev intertwiner_restriction_lie_comm := @_root_.intertwiner_restriction_lie_comm_path
+
 /--
 [globalization_hom_extension_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-lemma globalization_hom_extension_unique
+private lemma globalization_hom_extension_unique_path
   [Group G]
   [TopologicalSpace G]
   [Group K]
@@ -920,11 +1019,17 @@ lemma globalization_hom_extension_unique
   @Module ℂ Gl.Ŵ _ Gl.addCommGroupŴ.toAddCommMonoid :=
   Gl.instIPS.toNormedSpace.toModule
 
+
+/--
+[globalization_hom_extension_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev globalization_hom_extension_unique := @_root_.globalization_hom_extension_unique_path
+
 /--
 [adjoin_range_](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-private lemma adjoin_range__eq
+private lemma adjoin_range__eq_path
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤] :
 -- imply
@@ -932,11 +1037,17 @@ private lemma adjoin_range__eq
 -- proof
   apply adjoin_range_
 
+
+/--
+[adjoin_range_](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
+-/
+public abbrev adjoin_range__eq := @_root_.adjoin_range__eq_path
+
 /--
 [ueaAction_](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Globalization.lean)
 -/
 @[path]
-private lemma ueaAction__eq
+private lemma ueaAction__eq_path
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [AddCommGroup V]
@@ -951,3 +1062,4 @@ private lemma ueaAction__eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

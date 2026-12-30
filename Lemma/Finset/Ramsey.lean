@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Ramsey
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Ramsey
 open scoped BigOperators
 open MathlibExt.Combinatorics.Ramsey
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Combinatorics.Ramsey
 
 /--
 [sum_update_decr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-private lemma sum_update_decr {r : ℕ} (t : Fin r → ℕ) (i₀ : Fin r)
+private lemma main {r : ℕ} (t : Fin r → ℕ) (i₀ : Fin r)
   (hpos : 1 ≤ t i₀) :
   (∑ i, Function.update t i₀ (t i₀ - 1) i) + 1 = ∑ i, t i := by
   classical
@@ -33,15 +34,18 @@ private lemma sum_update_decr {r : ℕ} (t : Fin r → ℕ) (i₀ : Fin r)
     Function.update_self i₀ _ _
   omega
 
-end MathlibExt.Combinatorics.Ramsey
 
-namespace MathlibExt.Combinatorics.Ramsey
+/--
+[sum_update_decr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Ramsey.sum_update_decr := @_root_.main
+
 
 /--
 [exists_large_fiber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-private lemma exists_large_fiber {r : ℕ} (hr : 0 < r)
+private lemma exists_large_fiber_path {r : ℕ} (hr : 0 < r)
   (c n : Fin r → ℕ) (hsum : ∑ i, c i = ∑ i, n i) :
   ∃ i, n i ≤ c i := by
   by_contra h
@@ -60,15 +64,18 @@ private lemma exists_large_fiber {r : ℕ} (hr : 0 < r)
       Nat.nsmul_eq_mul, Nat.mul_one]
   omega
 
-end MathlibExt.Combinatorics.Ramsey
 
-namespace MathlibExt.Combinatorics.Ramsey
+/--
+[exists_large_fiber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Ramsey.exists_large_fiber := @_root_.exists_large_fiber_path
+
 
 /--
 [fiber_card_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-private lemma fiber_card_sum {N r : ℕ} (v : Fin N) (φ : Finset (Fin N) → Fin r) :
+private lemma fiber_card_sum_path {N r : ℕ} (v : Fin N) (φ : Finset (Fin N) → Fin r) :
   (∑ i, (((Finset.univ.erase v).filter (fun w => φ {v, w} = i)).card)) =
     (Finset.univ.erase v).card := by
   have h : Set.MapsTo (fun w : Fin N => φ {v, w}) ↑(Finset.univ.erase v)
@@ -79,27 +86,33 @@ private lemma fiber_card_sum {N r : ℕ} (v : Fin N) (φ : Finset (Fin N) → Fi
     (s := Finset.univ.erase v) (t := Finset.univ) h
   simpa using hh.symm
 
-end MathlibExt.Combinatorics.Ramsey
 
-namespace MathlibExt.Combinatorics.Ramsey
+/--
+[fiber_card_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Ramsey.fiber_card_sum := @_root_.fiber_card_sum_path
+
 
 /--
 [erase_card_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-private lemma erase_card_eq {N : ℕ} (v : Fin N) :
+private lemma erase_card_eq_path {N : ℕ} (v : Fin N) :
   (Finset.univ.erase v).card = N - 1 := by
   rw [Finset.card_erase_of_mem (Finset.mem_univ v), Finset.card_univ, Fintype.card_fin]
 
-end MathlibExt.Combinatorics.Ramsey
 
-namespace MathlibExt.Combinatorics.Ramsey
+/--
+[erase_card_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Ramsey.erase_card_eq := @_root_.erase_card_eq_path
+
 
 /--
 [exists_map_preimage_powersetCard](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-private lemma exists_map_preimage_powersetCard {α β : Type*}
+private lemma exists_map_preimage_powersetCard_path {α β : Type*}
   (e : α ↪ β) (S' : Finset α) (T : Finset β)
   (hT : T ∈ (S'.map e).powersetCard 2) :
   ∃ U ∈ S'.powersetCard 2, U.map e = T := by
@@ -130,15 +143,18 @@ private lemma exists_map_preimage_powersetCard {α β : Type*}
     exact ⟨Finset.filter_subset _ _, hUcard⟩
   exact ⟨U, hUmem, hmap⟩
 
-end MathlibExt.Combinatorics.Ramsey
 
-namespace MathlibExt.Combinatorics.Ramsey
+/--
+[exists_map_preimage_powersetCard](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Ramsey.exists_map_preimage_powersetCard := @_root_.exists_map_preimage_powersetCard_path
+
 
 /--
 [insert_mono_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-private lemma insert_mono_two {N r : ℕ} (v : Fin N) (S : Finset (Fin N))
+private lemma insert_mono_two_path {N r : ℕ} (v : Fin N) (S : Finset (Fin N))
   (φ : Finset (Fin N) → Fin r) (i : Fin r)
   (hSmono : ∀ T ∈ S.powersetCard 2, φ T = i)
   (hstar : ∀ w ∈ S, φ {v, w} = i) :
@@ -178,15 +194,18 @@ private lemma insert_mono_two {N r : ℕ} (v : Fin N) (S : Finset (Fin N))
       exact ⟨hsubS, hcard⟩
     exact hSmono T hTmem
 
-end MathlibExt.Combinatorics.Ramsey
 
-namespace MathlibExt.Combinatorics.Ramsey
+/--
+[insert_mono_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Ramsey.insert_mono_two := @_root_.insert_mono_two_path
+
 
 /--
 [zero_vacuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-private lemma zero_vacuous (φ : Finset (Fin 0) → Fin 1) (i₀ : Fin 1) :
+private lemma zero_vacuous_path (φ : Finset (Fin 0) → Fin 1) (i₀ : Fin 1) :
   ∀ T ∈ (∅ : Finset (Fin 0)).powersetCard 2, φ T = i₀ := by
   intro T hT
   rw [Finset.mem_powersetCard] at hT
@@ -195,15 +214,18 @@ private lemma zero_vacuous (φ : Finset (Fin 0) → Fin 1) (i₀ : Fin 1) :
   subst hempty
   simp [Finset.card_empty] at hcard
 
-end MathlibExt.Combinatorics.Ramsey
 
-namespace MathlibExt.Combinatorics.Ramsey
+/--
+[zero_vacuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Ramsey.zero_vacuous := @_root_.zero_vacuous_path
+
 
 /--
 [ramsey_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-private lemma ramsey_aux {r : ℕ} (hr : 0 < r) (t : Fin r → ℕ) :
+private lemma ramsey_aux_path {r : ℕ} (hr : 0 < r) (t : Fin r → ℕ) :
   RamseyProp r t := by
   suffices h : ∀ s, ∀ u : Fin r → ℕ, (∑ i, u i) = s → RamseyProp r u from
     h _ t rfl
@@ -230,7 +252,7 @@ private lemma ramsey_aux {r : ℕ} (hr : 0 < r) (t : Fin r → ℕ) :
         omega
       have hdec : ∀ i, (∑ j, Function.update u i (u i - 1) j) = s - 1 := by
         intro i
-        have h := sum_update_decr u i (h1 i)
+        have h := main u i (h1 i)
         omega
       have hex : ∀ i : Fin r, ∃ N : ℕ, ∀ φ : Finset (Fin N) → Fin r,
         ∃ j, ∃ S : Finset (Fin N), S.card = (Function.update u i (u i - 1)) j ∧
@@ -253,9 +275,9 @@ private lemma ramsey_aux {r : ℕ} (hr : 0 < r) (t : Fin r → ℕ) :
       set v : Fin N := ⟨0, hNpos⟩ with hvdef
       have hsum : (∑ i, (((Finset.univ.erase v).filter (fun w => φ {v, w} = i)).card))
         = ∑ i, Nf i := by
-        rw [fiber_card_sum, erase_card_eq]
+        rw [fiber_card_sum_path, erase_card_eq_path]
         omega
-      obtain ⟨i, hi⟩ := exists_large_fiber hr
+      obtain ⟨i, hi⟩ := exists_large_fiber_path hr
         (fun i => (((Finset.univ.erase v).filter (fun w => φ {v, w} = i)).card)) Nf hsum
       set X := (Finset.univ.erase v).filter (fun w => φ {v, w} = i) with hXdef
       obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq hi
@@ -276,7 +298,7 @@ private lemma ramsey_aux {r : ℕ} (hr : 0 < r) (t : Fin r → ℕ) :
       have hSX : ∀ y ∈ S, y ∈ X := fun y hy => hTsub (hST y hy)
       have hmono : ∀ T ∈ S.powersetCard 2, φ T = j := by
         intro T hT
-        obtain ⟨U, hU, hUT⟩ := exists_map_preimage_powersetCard e.toEmbedding S' T hT
+        obtain ⟨U, hU, hUT⟩ := exists_map_preimage_powersetCard_path e.toEmbedding S' T hT
         have : φ' U = j := hSmono U hU
         rw [hφdef] at this
         simp only at this
@@ -295,7 +317,7 @@ private lemma ramsey_aux {r : ℕ} (hr : 0 < r) (t : Fin r → ℕ) :
         · rw [Finset.card_insert_of_notMem hvS, hcard_eq]
           have := h1 i
           omega
-        · apply insert_mono_two v S φ i hmono
+        · apply insert_mono_two_path v S φ i hmono
           intro w hw
           have h2 : w ∈ (Finset.univ.erase v).filter (fun w => φ {v, w} = i) :=
             hSX w hw
@@ -304,15 +326,18 @@ private lemma ramsey_aux {r : ℕ} (hr : 0 < r) (t : Fin r → ℕ) :
         rw [hScard', hScard]
         exact Function.update_of_ne hji _ _
 
-end MathlibExt.Combinatorics.Ramsey
 
-namespace MathlibExt.Combinatorics.Ramsey
+/--
+[ramsey_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Ramsey.ramsey_aux := @_root_.ramsey_aux_path
+
 
 /--
 [ramsey_two_uniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Ramsey.lean)
 -/
 @[path]
-lemma ramsey_two_uniform
+private lemma ramsey_two_uniform_path
   {r k : ℕ}
 -- given
   (hr : 0 < r) :
@@ -320,13 +345,11 @@ lemma ramsey_two_uniform
   ∃ N : ℕ, ∀ φ : Finset (Fin N) → Fin r,
     ∃ S : Finset (Fin N), S.card = k ∧ ∃ c : Fin r, ∀ T ∈ S.powersetCard 2, φ T = c := by
 -- proof
-  obtain ⟨N, hN⟩ := ramsey_aux hr (fun _ => k)
+  obtain ⟨N, hN⟩ := ramsey_aux_path hr (fun _ => k)
   exact ⟨N, fun φ => by
     obtain ⟨i, S, hcard, hmono⟩ := hN φ
     exact ⟨S, hcard, i, hmono⟩⟩
 
-end MathlibExt.Combinatorics.Ramsey
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

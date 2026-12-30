@@ -1,17 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.IdealNorms
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.IdealNorms
 open nonZeroDivisors DirectSum Ideal Polynomial UniqueFactorizationMonoid DedekindKummer DedekindKummer.NF
 open NumberField
 open Ideal Polynomial UniqueFactorizationMonoid
 open Ideal Polynomial UniqueFactorizationMonoid KummerDedekind NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [localModuleIndex_comp_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma localModuleIndex_comp_equiv
+private lemma main
   [CommRing R]
   [IsDomain R]
   [Field K]
@@ -38,11 +41,17 @@ lemma localModuleIndex_comp_equiv
     _ = 1 * 1 * LinearMap.det φ := by rw [hu, hv]
     _ = LinearMap.det φ := by ring
 
+
+/--
+[localModuleIndex_comp_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev localModuleIndex_comp_equiv := @_root_.main
+
 /--
 [localModuleIndex_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma localModuleIndex_comp
+private lemma localModuleIndex_comp_path
   [CommRing R]
   [IsDomain R]
   [Field K]
@@ -57,11 +66,17 @@ lemma localModuleIndex_comp
   simp only [localModuleIndex, LinearMap.det_comp, map_mul,
     FractionalIdeal.spanSingleton_mul_spanSingleton]
 
+
+/--
+[localModuleIndex_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev localModuleIndex_comp := @_root_.localModuleIndex_comp_path
+
 /--
 [localModuleIndex_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma localModuleIndex_id
+private lemma localModuleIndex_id_path
   [CommRing R]
   [IsDomain R]
   [Field K]
@@ -75,11 +90,17 @@ lemma localModuleIndex_id
   simp [localModuleIndex, LinearMap.det_id, map_one, FractionalIdeal.spanSingleton_one]
 section GlobalModuleIndex
 
+
+/--
+[localModuleIndex_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev localModuleIndex_id := @_root_.localModuleIndex_id_path
+
 /--
 [prod_ne_zero_of_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma prod_ne_zero_of_ne_bot
+private lemma prod_ne_zero_of_ne_bot_path
   [CommRing A]
   [IsDomain A]
   {K : Type*}
@@ -106,11 +127,17 @@ end CyclicQuotient
 section ConcreteModuleIndex
 variable {R : Type*} [Ring R] {M : Type*} [AddCommGroup M] [Module R M]
 
+
+/--
+[prod_ne_zero_of_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev prod_ne_zero_of_ne_bot := @_root_.prod_ne_zero_of_ne_bot_path
+
 /--
 [concreteModuleIndex_eq_cardQuot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma concreteModuleIndex_eq_cardQuot
+private lemma concreteModuleIndex_eq_cardQuot_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -120,24 +147,36 @@ lemma concreteModuleIndex_eq_cardQuot
 -- proof
   (Submodule.cardQuot_apply N).symm
 
+
+/--
+[concreteModuleIndex_eq_cardQuot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev concreteModuleIndex_eq_cardQuot := @_root_.concreteModuleIndex_eq_cardQuot_path
+
 /--
 [concreteModuleIndex_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma concreteModuleIndex_top
+private lemma concreteModuleIndex_top_path
   [Ring R]
   [AddCommGroup M]
   [Module R M] :
 -- imply
   concreteModuleIndex (⊤ : Submodule R M) = 1 := by
 -- proof
-  rw [concreteModuleIndex_eq_cardQuot, Submodule.cardQuot_top]
+  rw [concreteModuleIndex_eq_cardQuot_path, Submodule.cardQuot_top]
+
+
+/--
+[concreteModuleIndex_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev concreteModuleIndex_top := @_root_.concreteModuleIndex_top_path
 
 /--
 [concreteModuleIndex_mul_tower](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma concreteModuleIndex_mul_tower
+private lemma concreteModuleIndex_mul_tower_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -149,11 +188,17 @@ lemma concreteModuleIndex_mul_tower
 -- proof
   Submodule.card_quotient_mul_card_quotient N P hPN
 
+
+/--
+[concreteModuleIndex_mul_tower](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev concreteModuleIndex_mul_tower := @_root_.concreteModuleIndex_mul_tower_path
+
 /--
 [concreteModuleIndex_ideal_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma concreteModuleIndex_ideal_mul
+private lemma concreteModuleIndex_ideal_mul_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -170,11 +215,17 @@ end ConcreteModuleIndex
 section DetFormula
 variable {M : Type*} [AddCommGroup M] [Module.Free ℤ M] [Module.Finite ℤ M]
 
+
+/--
+[concreteModuleIndex_ideal_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev concreteModuleIndex_ideal_mul := @_root_.concreteModuleIndex_ideal_mul_path
+
 /--
 [concreteModuleIndex_eq_natAbs_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma concreteModuleIndex_eq_natAbs_det
+private lemma concreteModuleIndex_eq_natAbs_det_path
   [AddCommGroup M]
   [Module.Free ℤ M]
   [Module.Finite ℤ M]
@@ -188,11 +239,17 @@ lemma concreteModuleIndex_eq_natAbs_det
 -- proof
   Submodule.natAbs_det_basis_change b N bN
 
+
+/--
+[concreteModuleIndex_eq_natAbs_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev concreteModuleIndex_eq_natAbs_det := @_root_.concreteModuleIndex_eq_natAbs_det_path
+
 /--
 [concreteModuleIndex_eq_natAbs_det_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma concreteModuleIndex_eq_natAbs_det_equiv
+private lemma concreteModuleIndex_eq_natAbs_det_equiv_path
   [AddCommGroup M]
   [Module.Free ℤ M]
   [Module.Finite ℤ M]
@@ -208,11 +265,17 @@ end DetFormula
 section NormConcreteIndex
 open NumberField
 
+
+/--
+[concreteModuleIndex_eq_natAbs_det_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev concreteModuleIndex_eq_natAbs_det_equiv := @_root_.concreteModuleIndex_eq_natAbs_det_equiv_path
+
 /--
 [idealNorm_eq_concreteModuleIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_eq_concreteModuleIndex
+private lemma idealNorm_eq_concreteModuleIndex_path
   [Field K]
   [NumberField K]
   {I : Ideal (𝓞 K)} :
@@ -221,11 +284,17 @@ lemma idealNorm_eq_concreteModuleIndex
 -- proof
   rw [concreteModuleIndex, Ideal.absNorm_apply, Submodule.cardQuot_apply]
 
+
+/--
+[idealNorm_eq_concreteModuleIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev idealNorm_eq_concreteModuleIndex := @_root_.idealNorm_eq_concreteModuleIndex_path
+
 /--
 [absNorm_mul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma absNorm_mul_eq
+private lemma absNorm_mul_eq_path
   [Field K]
   [NumberField K]
   {I J : Ideal (𝓞 K)} :
@@ -235,19 +304,23 @@ lemma absNorm_mul_eq
   map_mul (Ideal.absNorm) I J
 end NormConcreteIndex
 open Ideal Polynomial UniqueFactorizationMonoid
-namespace DedekindKummer
 variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable [IsDomain R] [IsIntegrallyClosed R] [IsDedekindDomain S] [Module.IsTorsionFree R S]
 variable {x : S} {I : Ideal R}
 attribute [local instance] Ideal.Quotient.field
 
-namespace DedekindKummer
+
+/--
+[absNorm_mul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev absNorm_mul_eq := @_root_.absNorm_mul_eq_path
+
 
 /--
 [dedekind_kummer_multiplicity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma dedekind_kummer_multiplicity
+private lemma dedekind_kummer_multiplicity_path
   [CommRing R]
   [CommRing S]
   [Algebra R S]
@@ -270,15 +343,18 @@ lemma dedekind_kummer_multiplicity
   KummerDedekind.emultiplicity_factors_map_eq_emultiplicity hI hI' hx hx' hJ
 open Classical in
 
-end DedekindKummer
 
-namespace DedekindKummer
+/--
+[dedekind_kummer_multiplicity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.DedekindKummer.dedekind_kummer_multiplicity := @_root_.dedekind_kummer_multiplicity_path
+
 
 /--
 [dedekind_kummer_prime_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma dedekind_kummer_prime_formula
+private lemma dedekind_kummer_prime_formula_path
   [CommRing R]
   [CommRing S]
   [Algebra R S]
@@ -302,15 +378,18 @@ lemma dedekind_kummer_prime_formula
     hI hQ hI' hx hx'
 open Classical in
 
-end DedekindKummer
 
-namespace DedekindKummer
+/--
+[dedekind_kummer_prime_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.DedekindKummer.dedekind_kummer_prime_formula := @_root_.dedekind_kummer_prime_formula_path
+
 
 /--
 [dedekind_kummer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma dedekind_kummer
+private lemma dedekind_kummer_path
   [CommRing R]
   [CommRing S]
   [Algebra R S]
@@ -329,16 +408,21 @@ lemma dedekind_kummer
   normalizedFactors (I.map (algebraMap R S)) = Multiset.map (fun f => ((dedekind_kummer_bijection hI hI' hx hx').symm f : Ideal S)) (normalizedFactors (Polynomial.map (Ideal.Quotient.mk I) (minpoly R x))).attach :=
 -- proof
   KummerDedekind.normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map hI hI' hx hx'
-end DedekindKummer
 section IdealNorm
 
 end DedekindKummer
+
+
+/--
+[dedekind_kummer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.DedekindKummer.dedekind_kummer := @_root_.dedekind_kummer_path
 
 /--
 [idealNorm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_apply
+private lemma idealNorm_apply_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -357,11 +441,17 @@ lemma idealNorm_apply
 -- proof
   Ideal.relNorm_apply A I
 
+
+/--
+[idealNorm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_apply := @_root_.idealNorm_apply_path
+
 /--
 [idealNorm_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_ne_zero
+private lemma idealNorm_ne_zero_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -385,11 +475,17 @@ lemma idealNorm_ne_zero
     show (⊥ : Ideal B) = 0 from rfl]
   exact hI
 
+
+/--
+[idealNorm_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_ne_zero := @_root_.idealNorm_ne_zero_path
+
 /--
 [idealNorm_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_eq_zero_iff
+private lemma idealNorm_eq_zero_iff_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -409,11 +505,17 @@ lemma idealNorm_eq_zero_iff
   simp only [idealNorm, show (0 : Ideal A) = ⊥ from rfl, show (0 : Ideal B) = ⊥ from rfl,
     Ideal.relNorm_eq_bot_iff]
 
+
+/--
+[idealNorm_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_eq_zero_iff := @_root_.idealNorm_eq_zero_iff_path
+
 /--
 [idealNorm_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_mono
+private lemma idealNorm_mono_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -434,11 +536,17 @@ lemma idealNorm_mono
 -- proof
   Ideal.relNorm_mono A h
 
+
+/--
+[idealNorm_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_mono := @_root_.idealNorm_mono_path
+
 /--
 [idealNorm_principal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_principal
+private lemma idealNorm_principal_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -457,11 +565,17 @@ lemma idealNorm_principal
 -- proof
   Ideal.relNorm_singleton A α
 
+
+/--
+[idealNorm_principal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_principal := @_root_.idealNorm_principal_path
+
 /--
 [idealNorm_principal_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_principal_free
+private lemma idealNorm_principal_free_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -479,13 +593,19 @@ lemma idealNorm_principal_free
 -- imply
   idealNorm A (Ideal.span {α}) = Ideal.span {Algebra.norm A α} := by
 -- proof
-  rw [idealNorm_principal, Algebra.intNorm_eq_norm]
+  rw [idealNorm_principal_path, Algebra.intNorm_eq_norm]
+
+
+/--
+[idealNorm_principal_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_principal_free := @_root_.idealNorm_principal_free_path
 
 /--
 [idealNorm_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_mul
+private lemma idealNorm_mul_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -504,11 +624,17 @@ lemma idealNorm_mul
 -- proof
   map_mul (idealNorm A) I J
 
+
+/--
+[idealNorm_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_mul := @_root_.idealNorm_mul_path
+
 /--
 [idealNorm_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_one
+private lemma idealNorm_one_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -526,11 +652,17 @@ lemma idealNorm_one
 -- proof
   map_one (idealNorm A)
 
+
+/--
+[idealNorm_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_one := @_root_.idealNorm_one_path
+
 /--
 [relNorm_ne_bot_of_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma relNorm_ne_bot_of_ne_bot
+private lemma relNorm_ne_bot_of_ne_bot_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -566,11 +698,17 @@ variable (A : Type*) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [IsDedekin
 variable {B : Type*} [CommRing B] [IsDomain B] [IsIntegrallyClosed B] [IsDedekindDomain B]
 variable [Algebra A B] [Module.Finite A B] [Module.IsTorsionFree A B]
 
+
+/--
+[relNorm_ne_bot_of_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.relNorm_ne_bot_of_ne_bot := @_root_.relNorm_ne_bot_of_ne_bot_path
+
 /--
 [idealNorm_eq_span_norms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_eq_span_norms
+private lemma idealNorm_eq_span_norms_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -589,11 +727,17 @@ lemma idealNorm_eq_span_norms
 -- proof
   Ideal.relNorm_apply A I
 
+
+/--
+[idealNorm_eq_span_norms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_eq_span_norms := @_root_.idealNorm_eq_span_norms_path
+
 /--
 [idealNorm_eq_span_fieldNorms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_eq_span_fieldNorms
+private lemma idealNorm_eq_span_fieldNorms_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -611,7 +755,7 @@ lemma idealNorm_eq_span_fieldNorms
 -- imply
   idealNorm A I = Ideal.span (Algebra.norm A '' (I : Set B)) := by
 -- proof
-  rw [idealNorm_eq_span_norms]
+  rw [idealNorm_eq_span_norms_path]
   congr 1
   ext x
   simp only [Set.mem_image]
@@ -624,11 +768,17 @@ variable {A : Type*} [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [IsDedekin
 variable {B : Type*} [CommRing B] [IsDomain B] [IsIntegrallyClosed B] [IsDedekindDomain B]
 variable [Algebra A B] [Module.Finite A B] [Module.IsTorsionFree A B]
 
+
+/--
+[idealNorm_eq_span_fieldNorms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_eq_span_fieldNorms := @_root_.idealNorm_eq_span_fieldNorms_path
+
 /--
 [idealNorm_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_prime
+private lemma idealNorm_prime_path
   [CommRing A]
   [IsDomain A]
   [IsIntegrallyClosed A]
@@ -652,11 +802,17 @@ lemma idealNorm_prime
   Ideal.relNorm_eq_pow_of_isMaximal Q p
 attribute [local instance] FractionRing.liftAlgebra in
 
+
+/--
+[idealNorm_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_prime := @_root_.idealNorm_prime_path
+
 /--
 [idealNorm_map_eq_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma idealNorm_map_eq_pow
+private lemma idealNorm_map_eq_pow_path
   [CommRing A]
   [IsDomain A]
   [IsIntegrallyClosed A]
@@ -685,11 +841,17 @@ end IdealNormPrime
 section NormNumberField
 open NumberField
 
+
+/--
+[idealNorm_map_eq_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.idealNorm_map_eq_pow := @_root_.idealNorm_map_eq_pow_path
+
 /--
 [absNorm_eq_card_quot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma absNorm_eq_card_quot
+private lemma absNorm_eq_card_quot_path
   [Field K]
   [NumberField K]
   {I : Ideal (𝓞 K)} :
@@ -698,11 +860,17 @@ lemma absNorm_eq_card_quot
 -- proof
   rw [Ideal.absNorm_apply, Submodule.cardQuot_apply]
 
+
+/--
+[absNorm_eq_card_quot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.absNorm_eq_card_quot := @_root_.absNorm_eq_card_quot_path
+
 /--
 [absNorm_mul_card_quotient_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma absNorm_mul_card_quotient_eq
+private lemma absNorm_mul_card_quotient_eq_path
   [Field K]
   [NumberField K]
   {I J : Ideal (𝓞 K)}
@@ -715,11 +883,17 @@ lemma absNorm_mul_card_quotient_eq
     Submodule.cardQuot_apply, Submodule.cardQuot_apply]
   exact Submodule.card_quotient_mul_card_quotient _ _ hle
 
+
+/--
+[absNorm_mul_card_quotient_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.absNorm_mul_card_quotient_eq := @_root_.absNorm_mul_card_quotient_eq_path
+
 /--
 [moduleIndex_eq_absNorm_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma moduleIndex_eq_absNorm_quotient
+private lemma moduleIndex_eq_absNorm_quotient_path
   [Field K]
   [NumberField K]
   {I J : Ideal (𝓞 K)}
@@ -731,24 +905,28 @@ lemma moduleIndex_eq_absNorm_quotient
 -- imply
   Nat.card (Submodule.map (Submodule.mkQ (J : Submodule (𝓞 K) (𝓞 K))) (I : Submodule (𝓞 K) (𝓞 K))) = Ideal.absNorm C := by
 -- proof
-  have tower := absNorm_mul_card_quotient_eq I J hle
+  have tower := absNorm_mul_card_quotient_eq_path I J hle
   have mul_norm : Ideal.absNorm J = Ideal.absNorm I * Ideal.absNorm C := by
     rw [hC, map_mul]
   have hI_pos : 0 < Ideal.absNorm I :=
     Nat.pos_of_ne_zero (by rwa [Ne, Ideal.absNorm_eq_zero_iff])
   exact Nat.eq_of_mul_eq_mul_left hI_pos (tower.trans mul_norm)
 end NormNumberField
-namespace DedekindKummer.NF
 open Ideal Polynomial UniqueFactorizationMonoid KummerDedekind NumberField
 variable {K : Type*} [Field K] [NumberField K] {θ : 𝓞 K} {p : ℕ} [Fact (Nat.Prime p)]
 
-namespace DedekindKummer.NF
+
+/--
+[moduleIndex_eq_absNorm_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.moduleIndex_eq_absNorm_quotient := @_root_.moduleIndex_eq_absNorm_quotient_path
+
 
 /--
 [inertiaDeg_eq_natDegree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma inertiaDeg_eq_natDegree
+private lemma inertiaDeg_eq_natDegree_path
   [Field K]
   [NumberField K]
   {θ : 𝓞 K}
@@ -763,15 +941,18 @@ lemma inertiaDeg_eq_natDegree
 -- proof
   NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply' hp hQ
 
-end DedekindKummer.NF
 
-namespace DedekindKummer.NF
+/--
+[inertiaDeg_eq_natDegree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.DedekindKummer.NF.DedekindKummer.NF.inertiaDeg_eq_natDegree := @_root_.inertiaDeg_eq_natDegree_path
+
 
 /--
 [ramificationIdx_eq_multiplicity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-lemma ramificationIdx_eq_multiplicity
+private lemma ramificationIdx_eq_multiplicity_path
   [Field K]
   [NumberField K]
   {θ : 𝓞 K}
@@ -786,13 +967,18 @@ lemma ramificationIdx_eq_multiplicity
 -- proof
   NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply' hp hQ
 
-end DedekindKummer.NF
+
+/--
+[ramificationIdx_eq_multiplicity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.DedekindKummer.NF.DedekindKummer.NF.ramificationIdx_eq_multiplicity := @_root_.ramificationIdx_eq_multiplicity_path
+
 
 /--
 [idealNorm_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-private lemma idealNorm_def_eq
+private lemma idealNorm_def_eq_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -810,11 +996,17 @@ private lemma idealNorm_def_eq
 -- proof
   apply idealNorm_def A
 
+
+/--
+[idealNorm_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
+-/
+public abbrev DedekindKummer.DedekindKummer.NF.idealNorm_def_eq := @_root_.idealNorm_def_eq_path
+
 /--
 [idealNorm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealNorms.lean)
 -/
 @[path]
-private lemma idealNorm_zero_eq
+private lemma idealNorm_zero_eq_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -834,4 +1026,4 @@ private lemma idealNorm_zero_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

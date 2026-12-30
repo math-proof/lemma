@@ -1,16 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.SpecialFunctions.Gamma.Digamma
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.SpecialFunctions.Gamma.Digamma
 open scoped Real
 open Filter Finset Topology
 open Complex
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [aux_log_one_add_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_log_one_add_bound {u : ℝ} (hu : |u| ≤ 1 / 2) :
+private lemma main {u : ℝ} (hu : |u| ≤ 1 / 2) :
   |Real.log (1 + u) - u| ≤ 2 * u ^ 2 := by
   have hneg : (-1 / 2 : ℝ) ≤ u := by
     have := neg_le_of_abs_le hu
@@ -48,10 +51,16 @@ private lemma aux_log_one_add_bound {u : ℝ} (hu : |u| ≤ 1 / 2) :
 
 
 /--
+[aux_log_one_add_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_log_one_add_bound := @_root_.main
+
+
+/--
 [aux_log_diff_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_log_diff_bound {a h : ℝ} (ha : 0 < a) (hh : |h| ≤ a / 2) (h0 : h ≠ 0) :
+private lemma aux_log_diff_bound_path {a h : ℝ} (ha : 0 < a) (hh : |h| ≤ a / 2) (h0 : h ≠ 0) :
   |(Real.log (a + h) - Real.log a) / h - 1 / a| ≤ 2 * |h| / a ^ 2 := by
   have ha0 : a ≠ 0 := ne_of_gt ha
   have hau : |h / a| ≤ 1 / 2 := by
@@ -73,7 +82,7 @@ private lemma aux_log_diff_bound {a h : ℝ} (ha : 0 < a) (hh : |h| ≤ a / 2) (
     = (Real.log (1 + h / a) - h / a) / h := by
     rw [hlog, ← hu_eq]
     field_simp
-  have hbound := aux_log_one_add_bound hau
+  have hbound := main hau
   have hu2 : (h / a) ^ 2 = h ^ 2 / a ^ 2 := div_pow h a 2
   have hpos : (0 : ℝ) < |h| := abs_pos.mpr h0
   rw [hdecomp, abs_div]
@@ -87,10 +96,16 @@ private lemma aux_log_diff_bound {a h : ℝ} (ha : 0 < a) (hh : |h| ≤ a / 2) (
 
 
 /--
+[aux_log_diff_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_log_diff_bound := @_root_.aux_log_diff_bound_path
+
+
+/--
 [aux_E_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_E_eq (x h : ℝ) (h0 : h ≠ 0) (N : ℕ) :
+private lemma aux_E_eq_path (x h : ℝ) (h0 : h ≠ 0) (N : ℕ) :
   (Real.BohrMollerup.logGammaSeq (x + h) N - Real.BohrMollerup.logGammaSeq x N) / h
     = Real.log N
       - ∑ m ∈ Finset.range (N + 1),
@@ -107,10 +122,16 @@ private lemma aux_E_eq (x h : ℝ) (h0 : h ≠ 0) (N : ℕ) :
 
 
 /--
+[aux_E_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_E_eq := @_root_.aux_E_eq_path
+
+
+/--
 [aux_sq_sum_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_sq_sum_bound (x : ℝ) (hx : 0 < x) (N : ℕ) :
+private lemma aux_sq_sum_bound_path (x : ℝ) (hx : 0 < x) (N : ℕ) :
   ∑ m ∈ Finset.range (N + 1), 1 / (x + m) ^ 2 ≤ 1 / x ^ 2 + Real.pi ^ 2 / 6 := by
   have htail2 : ∑ k ∈ Finset.range N, 1 / ((k : ℝ) + 1) ^ 2 ≤ Real.pi ^ 2 / 6 := by
     have hsplit := Finset.sum_range_succ' (fun j : ℕ => 1 / (j : ℝ) ^ 2) N
@@ -145,10 +166,16 @@ private lemma aux_sq_sum_bound (x : ℝ) (hx : 0 < x) (N : ℕ) :
 
 
 /--
+[aux_sq_sum_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_sq_sum_bound := @_root_.aux_sq_sum_bound_path
+
+
+/--
 [aux_E_D_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_E_D_bound (x h : ℝ) (hx : 0 < x) (hh : |h| ≤ x / 2) (h0 : h ≠ 0) (N : ℕ) :
+private lemma aux_E_D_bound_path (x h : ℝ) (hx : 0 < x) (hh : |h| ≤ x / 2) (h0 : h ≠ 0) (N : ℕ) :
   dist (Real.log N - ∑ m ∈ Finset.range (N + 1),
     (Real.log (x + h + m) - Real.log (x + m)) / h)
     (Real.log N - ∑ m ∈ Finset.range (N + 1), 1 / (x + m))
@@ -173,7 +200,7 @@ private lemma aux_E_D_bound (x h : ℝ) (hx : 0 < x) (hh : |h| ≤ x / 2) (h0 : 
       linarith
     have e1 : x + h + (m : ℝ) = (x + (m : ℝ)) + h := by ring
     rw [e1]
-    have hmain := aux_log_diff_bound ham hhm h0
+    have hmain := aux_log_diff_bound_path ham hhm h0
     rwa [abs_sub_comm]
   calc |∑ m ∈ Finset.range (N + 1),
     (1 / (x + (m : ℝ)) - (Real.log (x + h + m) - Real.log (x + m)) / h)|
@@ -188,24 +215,36 @@ private lemma aux_E_D_bound (x h : ℝ) (hx : 0 < x) (hh : |h| ≤ x / 2) (h0 : 
       intro m _
       ring
     _ ≤ 2 * |h| * (1 / x ^ 2 + Real.pi ^ 2 / 6) := by
-      apply mul_le_mul_of_nonneg_left (aux_sq_sum_bound x hx N) (by positivity)
+      apply mul_le_mul_of_nonneg_left (aux_sq_sum_bound_path x hx N) (by positivity)
+
+
+/--
+[aux_E_D_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_E_D_bound := @_root_.aux_E_D_bound_path
 
 
 /--
 [aux_dist_tri](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_dist_tri {a b c d : ℝ} : dist a d ≤ dist a b + dist b c + dist c d := by
+private lemma aux_dist_tri_path {a b c d : ℝ} : dist a d ≤ dist a b + dist b c + dist c d := by
   have t1 := dist_triangle a b d
   have t2 := dist_triangle b c d
   linarith
 
 
 /--
+[aux_dist_tri](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_dist_tri := @_root_.aux_dist_tri_path
+
+
+/--
 [aux_D_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_D_tendsto (x : ℝ) (hx : 0 < x) :
+private lemma aux_D_tendsto_path (x : ℝ) (hx : 0 < x) :
   Tendsto (fun N : ℕ => Real.log N - ∑ m ∈ Finset.range (N + 1), 1 / (x + m))
     atTop (𝓝 (deriv (fun t => Real.log (Real.Gamma t)) x)) := by
   set f : ℝ → ℝ := fun t => Real.log (Real.Gamma t) with hf_def
@@ -285,8 +324,8 @@ private lemma aux_D_tendsto (x : ℝ) (hx : 0 < x) :
   obtain ⟨N₀, hN₀⟩ := (Metric.tendsto_atTop.mp hE_lim) (ε / 3) hε3
   refine ⟨N₀, fun N hN => ?_⟩
   have hE_close := hN₀ N hN
-  rw [aux_E_eq x hstar hhstar_ne N] at hE_close
-  have hED := aux_E_D_bound x hstar hx hhstar_abs hhstar_ne N
+  rw [aux_E_eq_path x hstar hhstar_ne N] at hE_close
+  have hED := aux_E_D_bound_path x hstar hx hhstar_abs hhstar_ne N
   rw [← hC₀def, dist_comm] at hED
   have hstar_small : 2 * |hstar| * C₀ < ε / 3 := by
     have hC₀ne : C₀ ≠ 0 := ne_of_gt hC₀pos
@@ -309,7 +348,7 @@ private lemma aux_D_tendsto (x : ℝ) (hx : 0 < x) :
   let D := (f (x + hstar) - f x) / hstar
   have hfin : dist A (deriv f x) < ε := by
     calc
-      dist A (deriv f x) ≤ dist A C + dist C D + dist D (deriv f x) := aux_dist_tri
+      dist A (deriv f x) ≤ dist A C + dist C D + dist D (deriv f x) := aux_dist_tri_path
       _ < (2 * |hstar| * C₀ + ε / 3) + ε / 3 :=
         add_lt_add (add_lt_add_of_le_of_lt hED hE_close) hquot_close
       _ < ε / 3 + ε / 3 + ε / 3 := by linarith [hstar_small]
@@ -318,10 +357,16 @@ private lemma aux_D_tendsto (x : ℝ) (hx : 0 < x) :
 
 
 /--
+[aux_D_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_D_tendsto := @_root_.aux_D_tendsto_path
+
+
+/--
 [summable_one_div_add_nat_succ_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-lemma summable_one_div_add_nat_succ_sq : Summable (fun j : ℕ => 1 / ((j : ℝ) + 1) ^ 2) := by
+private lemma summable_one_div_add_nat_succ_sq_path : Summable (fun j : ℕ => 1 / ((j : ℝ) + 1) ^ 2) := by
   have h := (summable_nat_add_iff (f := fun n : ℕ => 1 / ((n : ℝ)) ^ 2) 1).mpr
     hasSum_zeta_two.summable
   have hcongr : (fun n : ℕ => 1 / (((n + 1 : ℕ)) : ℝ) ^ 2)
@@ -333,10 +378,16 @@ lemma summable_one_div_add_nat_succ_sq : Summable (fun j : ℕ => 1 / ((j : ℝ)
 
 
 /--
+[summable_one_div_add_nat_succ_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev summable_one_div_add_nat_succ_sq := @_root_.summable_one_div_add_nat_succ_sq_path
+
+
+/--
 [aux_harmonic_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_harmonic_eq_sum (N : ℕ) :
+private lemma aux_harmonic_eq_sum_path (N : ℕ) :
   harmonic N = ∑ k ∈ Finset.range N, (((k + 1 : ℕ) : ℚ))⁻¹ := by
   induction N with
   | zero => simp [harmonic_zero]
@@ -345,16 +396,22 @@ private lemma aux_harmonic_eq_sum (N : ℕ) :
 
 
 /--
+[aux_harmonic_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_harmonic_eq_sum := @_root_.aux_harmonic_eq_sum_path
+
+
+/--
 [aux_D_rewrite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_D_rewrite (x : ℝ) (N : ℕ) :
+private lemma aux_D_rewrite_path (x : ℝ) (N : ℕ) :
   Real.log (N : ℝ) - ∑ m ∈ Finset.range (N + 1), 1 / (x + (m : ℝ))
     = -(((harmonic N : ℚ) : ℝ) - Real.log (N : ℝ))
       + (∑ k ∈ Finset.range N, (1 / ((k : ℝ) + 1) - 1 / (x + (k : ℝ) + 1)))
       - 1 / x := by
   have hH : ((harmonic N : ℚ) : ℝ) = ∑ k ∈ Finset.range N, 1 / ((k : ℝ) + 1) := by
-    rw [aux_harmonic_eq_sum]
+    rw [aux_harmonic_eq_sum_path]
     push_cast
     apply Finset.sum_congr rfl
     intro k _
@@ -368,10 +425,16 @@ private lemma aux_D_rewrite (x : ℝ) (N : ℕ) :
 
 
 /--
+[aux_D_rewrite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_D_rewrite := @_root_.aux_D_rewrite_path
+
+
+/--
 [aux_digamma_terms_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma aux_digamma_terms_summable (x : ℝ) (hx : 0 < x) :
+private lemma aux_digamma_terms_summable_path (x : ℝ) (hx : 0 < x) :
   Summable (fun j : ℕ => 1 / ((j : ℝ) + 1) - 1 / (x + (j : ℝ) + 1)) := by
   have hbound : ∀ j : ℕ,
     ‖1 / ((j : ℝ) + 1) - 1 / (x + (j : ℝ) + 1)‖ ≤ x / ((j : ℝ) + 1) ^ 2 := by
@@ -399,10 +462,16 @@ private lemma aux_digamma_terms_summable (x : ℝ) (hx : 0 < x) :
 
 
 /--
+[aux_digamma_terms_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev aux_digamma_terms_summable := @_root_.aux_digamma_terms_summable_path
+
+
+/--
 [Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-lemma real_hasSum_digamma_series
+private lemma real_hasSum_digamma_series_path
 -- given
   (x : ℝ)
   (hx : 0 < x) :
@@ -428,13 +497,13 @@ lemma real_hasSum_digamma_series
     (Real.Gamma_ne_zero hxU)
   have hdiff1 : DifferentiableAt ℝ f (x + 1) := (Real.differentiableAt_Gamma hx1U).log
     (Real.Gamma_ne_zero hx1U)
-  have hsum := aux_digamma_terms_summable x hx
+  have hsum := aux_digamma_terms_summable_path x hx
   -- limit of rewritten D_N
-  have hD := aux_D_tendsto x hx
+  have hD := aux_D_tendsto_path x hx
   have hDeq : ∀ N : ℕ, (Real.log (N : ℝ) - ∑ m ∈ Finset.range (N + 1), 1 / (x + (m : ℝ)))
     = (-(((harmonic N : ℚ) : ℝ) - Real.log (N : ℝ)))
       + (∑ k ∈ Finset.range N, (1 / ((k : ℝ) + 1) - 1 / (x + (k : ℝ) + 1))) - 1 / x :=
-    aux_D_rewrite x
+    aux_D_rewrite_path x
   have hD' := hD.congr (fun N => hDeq N)
   have hlim1 := Real.tendsto_harmonic_sub_log
   have hlim2 := hsum.hasSum.tendsto_sum_nat
@@ -475,13 +544,19 @@ lemma real_hasSum_digamma_series
 
 
 /--
+[Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev real_hasSum_digamma_series := @_root_.real_hasSum_digamma_series_path
+
+
+/--
 [hasDerivAt_tsum_digamma_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-lemma hasDerivAt_tsum_digamma_series (y : ℝ) (hy : 0 < y) :
+private lemma hasDerivAt_tsum_digamma_series_path (y : ℝ) (hy : 0 < y) :
   HasDerivAt (fun z => ∑' j : ℕ, (1 / ((j : ℝ) + 1) - 1 / (z + (j : ℝ) + 1)))
     (∑' j : ℕ, 1 / (y + (j : ℝ) + 1) ^ 2) y := by
-  have hu : Summable (fun j : ℕ => 1 / ((j : ℝ) + 1) ^ 2) := summable_one_div_add_nat_succ_sq
+  have hu : Summable (fun j : ℕ => 1 / ((j : ℝ) + 1) ^ 2) := summable_one_div_add_nat_succ_sq_path
   have hg : ∀ j : ℕ, ∀ x ∈ Set.Ioi (0 : ℝ),
     HasDerivAt (fun t => 1 / ((j : ℝ) + 1) - 1 / (t + (j : ℝ) + 1))
       (1 / (x + (j : ℝ) + 1) ^ 2) x := by
@@ -509,29 +584,35 @@ lemma hasDerivAt_tsum_digamma_series (y : ℝ) (hy : 0 < y) :
     rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     exact one_div_le_one_div_of_le (by positivity) hsq
   have hg0 : Summable (fun j : ℕ => 1 / ((j : ℝ) + 1) - 1 / (1 + (j : ℝ) + 1)) :=
-    aux_digamma_terms_summable 1 one_pos
+    aux_digamma_terms_summable_path 1 one_pos
   exact hasDerivAt_tsum_of_isPreconnected hu isOpen_Ioi isPreconnected_Ioi hg hg'
     (Set.mem_Ioi.mpr one_pos) hg0 (Set.mem_Ioi.mpr hy)
+
+
+/--
+[hasDerivAt_tsum_digamma_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev hasDerivAt_tsum_digamma_series := @_root_.hasDerivAt_tsum_digamma_series_path
 
 
 /--
 [deriv_deriv_log_Gamma_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-lemma deriv_deriv_log_Gamma_add_one (y : ℝ) (hy : 0 < y) :
+private lemma deriv_deriv_log_Gamma_add_one_path (y : ℝ) (hy : 0 < y) :
   deriv (deriv (fun t => Real.log (Real.Gamma t))) (y + 1)
     = ∑' j : ℕ, 1 / (y + (j : ℝ) + 1) ^ 2 := by
   set f : ℝ → ℝ := fun t => Real.log (Real.Gamma t) with hf_def
   set S : ℝ → ℝ := fun z => ∑' j : ℕ,
     (1 / ((j : ℝ) + 1) - 1 / (z + (j : ℝ) + 1)) with hSdef
   set D : ℝ := ∑' j : ℕ, 1 / (y + (j : ℝ) + 1) ^ 2 with hDdef
-  have hS : HasDerivAt S D y := hasDerivAt_tsum_digamma_series y hy
+  have hS : HasDerivAt S D y := hasDerivAt_tsum_digamma_series_path y hy
   -- identify the tsum with the digamma expression
   have hSeq : S =ᶠ[𝓝 y] (fun z => deriv f (z + 1) + Real.eulerMascheroniConstant) := by
     apply Filter.eventuallyEq_of_mem (Ioi_mem_nhds hy)
     intro z hz
     simp only [Set.mem_Ioi] at hz
-    have hser := (real_hasSum_digamma_series z hz).tsum_eq
+    have hser := (real_hasSum_digamma_series_path z hz).tsum_eq
     simp only [hSdef]
     exact hser
   have hH : HasDerivAt (fun z => deriv f (z + 1) + Real.eulerMascheroniConstant) D y :=
@@ -544,7 +625,7 @@ lemma deriv_deriv_log_Gamma_add_one (y : ℝ) (hy : 0 < y) :
       apply Filter.eventuallyEq_of_mem hSmem
       intro t ht
       simp only [Set.mem_Ioi] at ht
-      have hser := (real_hasSum_digamma_series (t - 1) (by linarith)).tsum_eq
+      have hser := (real_hasSum_digamma_series_path (t - 1) (by linarith)).tsum_eq
       have hcast : t - 1 + 1 = t := by ring
       rw [hcast] at hser
       have hSval : S (t - 1) = deriv f t + Real.eulerMascheroniConstant := by
@@ -571,10 +652,16 @@ lemma deriv_deriv_log_Gamma_add_one (y : ℝ) (hy : 0 < y) :
 
 
 /--
+[deriv_deriv_log_Gamma_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev deriv_deriv_log_Gamma_add_one := @_root_.deriv_deriv_log_Gamma_add_one_path
+
+
+/--
 [deriv_log_Gamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-lemma deriv_log_Gamma (u : ℝ) (hu : 0 < u) :
+private lemma deriv_log_Gamma_path (u : ℝ) (hu : 0 < u) :
   deriv (fun t => Real.log (Real.Gamma t)) u
     = deriv Real.Gamma u / Real.Gamma u := by
   have hU : ∀ m : ℕ, u ≠ -((m : ℕ) : ℝ) := by
@@ -588,10 +675,16 @@ lemma deriv_log_Gamma (u : ℝ) (hu : 0 < u) :
 
 
 /--
+[deriv_log_Gamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev deriv_log_Gamma := @_root_.deriv_log_Gamma_path
+
+
+/--
 [Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-lemma analyticAt_Gamma
+private lemma analyticAt_Gamma_path
 -- given
   (w : ℂ)
   (hw : ∀ m : ℕ, w ≠ -((m : ℕ) : ℂ)) :
@@ -673,23 +766,35 @@ lemma analyticAt_Gamma
 /--
 [Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
-@[path]
-lemma analyticAt_digamma
--- given
-  (w : ℂ)
-  (hw : ∀ m : ℕ, w ≠ -((m : ℕ) : ℂ)) :
--- imply
-  AnalyticAt ℂ Complex.digamma w := by
--- proof
-  have hG := analyticAt_Gamma w hw
-  exact (AnalyticAt.deriv hG).div hG (Complex.Gamma_ne_zero hw)
+public abbrev analyticAt_Gamma := @_root_.analyticAt_Gamma_path
 
 
 /--
 [Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-lemma deriv_Gamma_ofReal
+private lemma analyticAt_digamma_path
+-- given
+  (w : ℂ)
+  (hw : ∀ m : ℕ, w ≠ -((m : ℕ) : ℂ)) :
+-- imply
+  AnalyticAt ℂ Complex.digamma w := by
+-- proof
+  have hG := analyticAt_Gamma_path w hw
+  exact (AnalyticAt.deriv hG).div hG (Complex.Gamma_ne_zero hw)
+
+
+/--
+[Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev analyticAt_digamma := @_root_.analyticAt_digamma_path
+
+
+/--
+[Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+@[path]
+private lemma deriv_Gamma_ofReal_path
 -- given
   (t : ℝ)
   (ht : 0 < t) :
@@ -724,8 +829,14 @@ lemma deriv_Gamma_ofReal
 /--
 [Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
+public abbrev deriv_Gamma_ofReal := @_root_.deriv_Gamma_ofReal_path
+
+
+/--
+[Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
 @[path]
-lemma summable_norm_one_div_add_nat_succ_sq
+private lemma summable_norm_one_div_add_nat_succ_sq_path
 -- given
   (z : ℂ) :
 -- imply
@@ -782,37 +893,61 @@ lemma summable_norm_one_div_add_nat_succ_sq
 
 
 /--
+[Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev summable_norm_one_div_add_nat_succ_sq := @_root_.summable_norm_one_div_add_nat_succ_sq_path
+
+
+/--
 [helper_seriesDomain_open](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesDomain_open : IsOpen seriesDomain := by
+private lemma helper_seriesDomain_open_path : IsOpen seriesDomain := by
   have heq : seriesDomain = Complex.re ⁻¹' Set.Ioi 1 := rfl
   rw [heq]
   exact isOpen_Ioi.preimage Complex.continuous_re
 
 
 /--
+[helper_seriesDomain_open](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesDomain_open := @_root_.helper_seriesDomain_open_path
+
+
+/--
 [helper_seriesDomain_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesDomain_convex : Convex ℝ seriesDomain :=
+private lemma helper_seriesDomain_convex_path : Convex ℝ seriesDomain :=
   convex_halfSpace_gt
     (LinearMap.isLinearMap_of_compatibleSMul ℝ Complex.reLm) 1
+
+
+/--
+[helper_seriesDomain_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesDomain_convex := @_root_.helper_seriesDomain_convex_path
 
 
 /--
 [helper_seriesDomain_preconn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesDomain_preconn : IsPreconnected seriesDomain :=
+private lemma helper_seriesDomain_preconn_path : IsPreconnected seriesDomain :=
   helper_seriesDomain_convex.isPreconnected
+
+
+/--
+[helper_seriesDomain_preconn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesDomain_preconn := @_root_.helper_seriesDomain_preconn_path
 
 
 /--
 [helper_seriesTerm_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesTerm_re (j : ℕ) (s : ℂ)
+private lemma helper_seriesTerm_re_path (j : ℕ) (s : ℂ)
   (hs : s ∈ seriesDomain) :
   (j : ℝ) + 1 ≤ ((j : ℂ) + s).re := by
   rw [Complex.add_re, Complex.natCast_re]
@@ -821,14 +956,20 @@ private lemma helper_seriesTerm_re (j : ℕ) (s : ℂ)
 
 
 /--
+[helper_seriesTerm_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesTerm_re := @_root_.helper_seriesTerm_re_path
+
+
+/--
 [helper_seriesTerm_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesTerm_ne (j : ℕ) (s : ℂ)
+private lemma helper_seriesTerm_ne_path (j : ℕ) (s : ℂ)
   (hs : s ∈ seriesDomain) : (j : ℂ) + s ≠ 0 := by
   have hpos : (0 : ℝ) < ((j : ℂ) + s).re := by
     have hj : (0 : ℝ) ≤ (j : ℝ) := Nat.cast_nonneg j
-    have hle := helper_seriesTerm_re j s hs
+    have hle := helper_seriesTerm_re_path j s hs
     linarith
   intro hcon
   have h0 := congrArg Complex.re hcon
@@ -837,14 +978,20 @@ private lemma helper_seriesTerm_ne (j : ℕ) (s : ℂ)
 
 
 /--
+[helper_seriesTerm_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesTerm_ne := @_root_.helper_seriesTerm_ne_path
+
+
+/--
 [helper_seriesTerm_hasDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesTerm_hasDeriv (j : ℕ) (s : ℂ)
+private lemma helper_seriesTerm_hasDeriv_path (j : ℕ) (s : ℂ)
   (hs : s ∈ seriesDomain) :
   HasDerivAt (digammaSeriesTerm j) (1 / ((j : ℂ) + s) ^ 2) s := by
   have hne : s + (j : ℂ) ≠ 0 := by
-    have h := helper_seriesTerm_ne j s hs
+    have h := helper_seriesTerm_ne_path j s hs
     rwa [add_comm] at h
   have hbase : HasDerivAt (fun t : ℂ => t + (j : ℂ)) 1 s :=
     (hasDerivAt_id' s).add_const ((j : ℂ))
@@ -863,14 +1010,20 @@ private lemma helper_seriesTerm_hasDeriv (j : ℕ) (s : ℂ)
 
 
 /--
+[helper_seriesTerm_hasDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesTerm_hasDeriv := @_root_.helper_seriesTerm_hasDeriv_path
+
+
+/--
 [helper_seriesDeriv_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesDeriv_bound (j : ℕ) (s : ℂ)
+private lemma helper_seriesDeriv_bound_path (j : ℕ) (s : ℂ)
   (hs : s ∈ seriesDomain) :
   ‖(1 / ((j : ℂ) + s) ^ 2 : ℂ)‖ ≤ 1 / ((j : ℝ) + 1) ^ 2 := by
   have hnorm : ((j : ℝ) + 1) ≤ ‖((j : ℂ) + s)‖ :=
-    (helper_seriesTerm_re j s hs).trans
+    (helper_seriesTerm_re_path j s hs).trans
       ((le_abs_self _).trans (Complex.abs_re_le_norm _))
   have hsq : ((j : ℝ) + 1) ^ 2 ≤ ‖((j : ℂ) + s)‖ ^ 2 :=
     pow_le_pow_left₀ (by positivity) hnorm 2
@@ -879,12 +1032,18 @@ private lemma helper_seriesDeriv_bound (j : ℕ) (s : ℂ)
 
 
 /--
+[helper_seriesDeriv_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesDeriv_bound := @_root_.helper_seriesDeriv_bound_path
+
+
+/--
 [helper_series_summable_at_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_series_summable_at_two :
+private lemma helper_series_summable_at_two_path :
   Summable (fun j : ℕ => digammaSeriesTerm j 2) := by
-  refine Summable.of_norm_bounded summable_one_div_add_nat_succ_sq
+  refine Summable.of_norm_bounded summable_one_div_add_nat_succ_sq_path
     (fun j => ?_)
   have e1 : ((j : ℂ) + 1) = Complex.ofReal ((j : ℝ) + 1) := by
     simp [Complex.ofReal_add]
@@ -916,42 +1075,60 @@ private lemma helper_series_summable_at_two :
 
 
 /--
+[helper_series_summable_at_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_series_summable_at_two := @_root_.helper_series_summable_at_two_path
+
+
+/--
 [helper_seriesFun_hasDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesFun_hasDeriv (s : ℂ)
+private lemma helper_seriesFun_hasDeriv_path (s : ℂ)
   (hs : s ∈ seriesDomain) :
   HasDerivAt digammaSeriesFun
     (∑' j : ℕ, (1 / ((j : ℂ) + s) ^ 2 : ℂ)) s :=
-  hasDerivAt_tsum_of_isPreconnected summable_one_div_add_nat_succ_sq
-    helper_seriesDomain_open helper_seriesDomain_preconn
-    (fun j y hy => helper_seriesTerm_hasDeriv j y hy)
-    (fun j y hy => helper_seriesDeriv_bound j y hy)
+  hasDerivAt_tsum_of_isPreconnected summable_one_div_add_nat_succ_sq_path
+    helper_seriesDomain_open_path helper_seriesDomain_preconn_path
+    (fun j y hy => helper_seriesTerm_hasDeriv_path j y hy)
+    (fun j y hy => helper_seriesDeriv_bound_path j y hy)
     (by
       change (1 : ℝ) < (2 : ℂ).re
       have h2c : (2 : ℂ) = ((2 : ℝ) : ℂ) := by norm_cast
       rw [h2c, Complex.ofReal_re]
       norm_num)
-    helper_series_summable_at_two hs
+    helper_series_summable_at_two_path hs
+
+
+/--
+[helper_seriesFun_hasDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesFun_hasDeriv := @_root_.helper_seriesFun_hasDeriv_path
 
 
 /--
 [helper_seriesFun_analytic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_seriesFun_analytic :
+private lemma helper_seriesFun_analytic_path :
   AnalyticOnNhd ℂ digammaSeriesFun seriesDomain :=
   DifferentiableOn.analyticOnNhd
     (fun s hs =>
-      (helper_seriesFun_hasDeriv s hs).differentiableAt.differentiableWithinAt)
-    helper_seriesDomain_open
+      (helper_seriesFun_hasDeriv_path s hs).differentiableAt.differentiableWithinAt)
+    helper_seriesDomain_open_path
+
+
+/--
+[helper_seriesFun_analytic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_seriesFun_analytic := @_root_.helper_seriesFun_analytic_path
 
 
 /--
 [helper_digammaFun_analytic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_digammaFun_analytic :
+private lemma helper_digammaFun_analytic_path :
   AnalyticOnNhd ℂ digammaFun seriesDomain := by
   intro s hs
   have hs' : (1 : ℝ) < s.re := hs
@@ -961,17 +1138,23 @@ private lemma helper_digammaFun_analytic :
     rw [Complex.neg_re, Complex.natCast_re] at h0
     have hm : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
     linarith
-  exact (analyticAt_digamma s hw).add analyticAt_const
+  exact (analyticAt_digamma_path s hw).add analyticAt_const
+
+
+/--
+[helper_digammaFun_analytic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_digammaFun_analytic := @_root_.helper_digammaFun_analytic_path
 
 
 /--
 [helper_series_agree_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_series_agree_real (t : ℝ) (ht : 1 < t) :
+private lemma helper_series_agree_real_path (t : ℝ) (ht : 1 < t) :
   digammaFun (t : ℂ) = digammaSeriesFun (t : ℂ) := by
   have hx : (0 : ℝ) < t - 1 := by linarith
-  have hsum := real_hasSum_digamma_series (t - 1) hx
+  have hsum := real_hasSum_digamma_series_path (t - 1) hx
   rw [sub_add_cancel] at hsum
   have htsum := hsum.tsum_eq
   have hcast : ((∑' j : ℕ,
@@ -996,20 +1179,26 @@ private lemma helper_series_agree_real (t : ℝ) (ht : 1 < t) :
     + Real.eulerMascheroniConstant : ℝ) : ℂ)
     = digammaFun (t : ℂ) := by
     have ht0 : (0 : ℝ) < t := by linarith
-    rw [deriv_log_Gamma t ht0]
+    rw [deriv_log_Gamma_path t ht0]
     simp only [digammaFun, Complex.digamma_def, logDeriv_apply,
       Complex.Gamma_ofReal, Complex.ofReal_div, Complex.ofReal_add]
-    rw [deriv_Gamma_ofReal t ht0]
+    rw [deriv_Gamma_ofReal_path t ht0]
   have htsumC := congrArg (fun r : ℝ => (r : ℂ)) htsum
   rw [hcast, hval] at htsumC
   exact htsumC.symm
 
 
 /--
+[helper_series_agree_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_series_agree_real := @_root_.helper_series_agree_real_path
+
+
+/--
 [helper_series_freq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_series_freq :
+private lemma helper_series_freq_path :
   ∃ᶠ z in 𝓝[≠] (2 : ℂ), digammaFun z = digammaSeriesFun z := by
   rw [frequently_nhdsWithin_iff, frequently_nhds_iff]
   intro U hUmem hUopen
@@ -1029,17 +1218,23 @@ private lemma helper_series_freq :
     rw [htdef]
     linarith
   refine ⟨(t : ℂ), hball hmem, ?_, ?_⟩
-  · exact helper_series_agree_real t ht1
+  · exact helper_series_agree_real_path t ht1
   · simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
     rw [h2c]
     exact_mod_cast ne_of_gt ht2
 
 
 /--
+[helper_series_freq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_series_freq := @_root_.helper_series_freq_path
+
+
+/--
 [helper_complex_digamma_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-private lemma helper_complex_digamma_series (s : ℂ)
+private lemma helper_complex_digamma_series_path (s : ℂ)
   (hs : 1 < s.re) :
   Complex.digamma s + (Real.eulerMascheroniConstant : ℂ)
     = digammaSeriesFun s := by
@@ -1049,18 +1244,24 @@ private lemma helper_complex_digamma_series (s : ℂ)
     rw [h2c, Complex.ofReal_re]
     norm_num
   have heq := AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
-    helper_digammaFun_analytic helper_seriesFun_analytic
-    helper_seriesDomain_preconn hmem2 helper_series_freq
+    helper_digammaFun_analytic_path helper_seriesFun_analytic_path
+    helper_seriesDomain_preconn_path hmem2 helper_series_freq_path
   have hmem : s ∈ seriesDomain := hs
   have h := heq hmem
   simpa [digammaFun] using h
 
 
 /--
+[helper_complex_digamma_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev helper_complex_digamma_series := @_root_.helper_complex_digamma_series_path
+
+
+/--
 [Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 -/
 @[path]
-lemma summable_digammaSeriesTerm
+private lemma summable_digammaSeriesTerm_path
 -- given
   (s : ℂ)
   (hs : 1 < s.re) :
@@ -1075,12 +1276,12 @@ lemma summable_digammaSeriesTerm
     rw [e]
     exact_mod_cast ne_of_gt (show (0 : ℝ) < (j : ℝ) + 1 by positivity)
   have hnorm : ∀ j : ℕ, ((j : ℝ) + 1) ≤ ‖((j : ℂ) + s)‖ := fun j =>
-    (helper_seriesTerm_re j s hmem).trans
+    (helper_seriesTerm_re_path j s hmem).trans
       ((le_abs_self _).trans (Complex.abs_re_le_norm _))
   have hterm : ∀ j : ℕ, digammaSeriesTerm j s
     = (s - 1) / (((j : ℂ) + 1) * ((j : ℂ) + s)) := by
     intro j
-    rw [digammaSeriesTerm, div_sub_div _ _ (hne1 j) (helper_seriesTerm_ne j s hmem)]
+    rw [digammaSeriesTerm, div_sub_div _ _ (hne1 j) (helper_seriesTerm_ne_path j s hmem)]
     congr 1
     ring
   have hbound : ∀ j : ℕ, ‖digammaSeriesTerm j s‖
@@ -1111,18 +1312,24 @@ lemma summable_digammaSeriesTerm
 
 
 /--
+[Digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
+-/
+public abbrev summable_digammaSeriesTerm := @_root_.summable_digammaSeriesTerm_path
+
+
+/--
 [hasSum_digamma_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Gamma/Digamma.lean)
 `1/(j+1) - 1/(j+s)`.
 -/
 @[path]
-lemma hasSum_digamma_series (s : ℂ) (hs : 1 < s.re) :
+private lemma hasSum_digamma_series_path (s : ℂ) (hs : 1 < s.re) :
   HasSum (fun j : ℕ => digammaSeriesTerm j s)
     (Complex.digamma s + (Real.eulerMascheroniConstant : ℂ)) := by
-  have hsum := summable_digammaSeriesTerm s hs
-  have heq := helper_complex_digamma_series s hs
+  have hsum := summable_digammaSeriesTerm_path s hs
+  have heq := helper_complex_digamma_series_path s hs
   rw [heq]
   simpa [digammaSeriesFun] using hsum.hasSum
 
 
 -- created on 2026-10-11
--- updated on 2026-11-22
+-- updated on 2026-12-30

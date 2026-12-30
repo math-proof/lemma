@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec4AffineMorphism
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec4AffineMorphism
 open AlgebraicGeometry CategoryTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [isAffineMorphism_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4AffineMorphism.lean)
 -/
 @[path]
-lemma isAffineMorphism_iff
+private lemma main
   {X Y : Scheme.{u}}
   {f : X ⟶ Y} :
 -- imply
@@ -16,11 +19,17 @@ lemma isAffineMorphism_iff
 -- proof
   isAffineHom_iff f
 
+
+/--
+[isAffineMorphism_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4AffineMorphism.lean)
+-/
+public abbrev isAffineMorphism_iff := @_root_.main
+
 /--
 [isAffineMorphism_of_affine_open_cover](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4AffineMorphism.lean)
 -/
 @[path]
-lemma isAffineMorphism_of_affine_open_cover
+private lemma isAffineMorphism_of_affine_open_cover_path
   {X Y : Scheme.{u}}
   {f : X ⟶ Y}
 -- given
@@ -32,3 +41,4 @@ lemma isAffineMorphism_of_affine_open_cover
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

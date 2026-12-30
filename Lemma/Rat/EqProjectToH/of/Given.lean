@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.ChevalleyRestriction.Part7
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.ChevalleyRestriction.Part7
 open scoped TensorProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [TriangularDecomposition.projectToH_of_mem_h](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma TriangularDecomposition.projectToH_of_mem_h
+private lemma main
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -37,11 +40,17 @@ lemma TriangularDecomposition.projectToH_of_mem_h
     simp [ZeroMemClass.coe_zero, zero_add, add_zero]
   exact (Δ.decomp_unique n_neg 0 h₀ h n_pos 0 heq).2.1
 
+
+/--
+[TriangularDecomposition.projectToH_of_mem_h](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev TriangularDecomposition.projectToH_of_mem_h := @_root_.main
+
 /--
 [chevalley_restriction_bijective_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma chevalley_restriction_bijective_aux
+private lemma chevalley_restriction_bijective_aux_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -58,11 +67,17 @@ lemma chevalley_restriction_bijective_aux
 -- proof
   ⟨chevalley_restriction_injective_aux crd, chevalley_restriction_surjective_aux crd⟩
 
+
+/--
+[chevalley_restriction_bijective_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_bijective_aux := @_root_.chevalley_restriction_bijective_aux_path
+
 /--
 [chevalley_restriction_lands_in_W_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma chevalley_restriction_lands_in_W_invariants
+private lemma chevalley_restriction_lands_in_W_invariants_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -81,11 +96,17 @@ lemma chevalley_restriction_lands_in_W_invariants
 -- proof
   chevalley_restriction_lands_in_W_invariants_aux (chevalleyRestrictionData wg) f hf
 
+
+/--
+[chevalley_restriction_lands_in_W_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_lands_in_W_invariants := @_root_.chevalley_restriction_lands_in_W_invariants_path
+
 /--
 [isComplexReflection_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma isComplexReflection_inv
+private lemma isComplexReflection_inv_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -116,11 +137,17 @@ lemma isComplexReflection_inv
     have : g.symm (g v) = v := g.symm_apply_apply v
     rw [h_eq] at this; simpa using this
 
+
+/--
+[isComplexReflection_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev isComplexReflection_inv := @_root_.isComplexReflection_inv_path
+
 /--
 [isComplexReflectionGroup_of_closure_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma isComplexReflectionGroup_of_closure_eq_top
+private lemma isComplexReflectionGroup_of_closure_eq_top_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -162,14 +189,20 @@ lemma isComplexReflectionGroup_of_closure_eq_top
       obtain ⟨b, hb, rfl⟩ := ha
       show IsComplexReflection (ρ b⁻¹)
       rw [show ρ b⁻¹ = (ρ b).symm from by rw [map_inv]; rfl]
-      exact isComplexReflection_inv _ (hlx b hb)
+      exact isComplexReflection_inv_path _ (hlx b hb)
     · rw [hprod, List.prod_inv_reverse]
+
+
+/--
+[isComplexReflectionGroup_of_closure_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev isComplexReflectionGroup_of_closure_eq_top := @_root_.isComplexReflectionGroup_of_closure_eq_top_path
 
 /--
 [isInducedPolynomialAction_deg_pres](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma isInducedPolynomialAction_deg_pres
+private lemma isInducedPolynomialAction_deg_pres_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -232,11 +265,17 @@ lemma isInducedPolynomialAction_deg_pres
     _ = v.sum (fun _ e => e) := by simp [mul_one, Finsupp.sum]
     _ ≤ p.totalDegree := MvPolynomial.le_totalDegree hv
 
+
+/--
+[isInducedPolynomialAction_deg_pres](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev isInducedPolynomialAction_deg_pres := @_root_.isInducedPolynomialAction_deg_pres_path
+
 /--
 [orbitPoly_monic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma orbitPoly_monic
+private lemma orbitPoly_monic_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -255,11 +294,17 @@ lemma orbitPoly_monic
 -- proof
   Polynomial.monic_prod_of_monic _ _ (fun _ _ => Polynomial.monic_X_sub_C _)
 
+
+/--
+[orbitPoly_monic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev orbitPoly_monic := @_root_.orbitPoly_monic_path
+
 /--
 [orbitPoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma orbitPoly_eval
+private lemma orbitPoly_eval_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -280,11 +325,17 @@ lemma orbitPoly_eval
   apply Finset.prod_eq_zero (Finset.mem_univ (1 : G))
   simp [Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, map_one]
 
+
+/--
+[orbitPoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev orbitPoly_eval := @_root_.orbitPoly_eval_path
+
 /--
 [orbitPoly_map_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma orbitPoly_map_invariant
+private lemma orbitPoly_map_invariant_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -315,11 +366,17 @@ lemma orbitPoly_map_invariant
   exact Fintype.prod_equiv (Equiv.mulLeft h) _ _
     (fun g => by simp [Equiv.mulLeft])
 
+
+/--
+[orbitPoly_map_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev orbitPoly_map_invariant := @_root_.orbitPoly_map_invariant_path
+
 /--
 [orbitPoly_coeff_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma orbitPoly_coeff_mem
+private lemma orbitPoly_coeff_mem_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -342,16 +399,22 @@ lemma orbitPoly_coeff_mem
 -- proof
   show ∀ g : G, (algAct g) ((orbitPoly algAct p).coeff n) = (orbitPoly algAct p).coeff n
   intro g
-  have hmapinv := orbitPoly_map_invariant algAct p g
+  have hmapinv := orbitPoly_map_invariant_path algAct p g
   have := congr_arg (fun q => Polynomial.coeff q n) hmapinv
   simp only [Polynomial.coeff_map] at this
   exact this
+
+
+/--
+[orbitPoly_coeff_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev orbitPoly_coeff_mem := @_root_.orbitPoly_coeff_mem_path
 
 /--
 [orbitPoly_coeffs_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma orbitPoly_coeffs_subset
+private lemma orbitPoly_coeffs_subset_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -373,13 +436,19 @@ lemma orbitPoly_coeffs_subset
 -- proof
   intro c hc
   obtain ⟨n, _, hn⟩ := Polynomial.mem_coeffs_iff.1 hc
-  exact hn ▸ orbitPoly_coeff_mem algAct p n
+  exact hn ▸ orbitPoly_coeff_mem_path algAct p n
+
+
+/--
+[orbitPoly_coeffs_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev orbitPoly_coeffs_subset := @_root_.orbitPoly_coeffs_subset_path
 
 /--
 [isIntegral_over_invariantSubalgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma isIntegral_over_invariantSubalgebra
+private lemma isIntegral_over_invariantSubalgebra_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -402,23 +471,29 @@ lemma isIntegral_over_invariantSubalgebra
 -- proof
   let S := polynomialInvariantSubalgebra k G ι algAct
   let q := orbitPoly algAct p
-  let q' := q.toSubring S.toSubring (orbitPoly_coeffs_subset algAct p)
+  let q' := q.toSubring S.toSubring (orbitPoly_coeffs_subset_path algAct p)
   have hq'_monic : q'.Monic := by
     rw [Polynomial.monic_toSubring]
-    exact orbitPoly_monic algAct p
+    exact orbitPoly_monic_path algAct p
   have hq'_eval : Polynomial.eval₂ (Subring.subtype S.toSubring) p q' = 0 := by
     rw [Polynomial.eval₂_eq_eval_map, Polynomial.map_toSubring]
-    exact orbitPoly_eval algAct p
+    exact orbitPoly_eval_path algAct p
   refine ⟨q', hq'_monic, ?_⟩
   rw [show algebraMap ↥S (MvPolynomial ι k) = S.toSubring.subtype from
     (S.toSubring_subtype).symm]
   exact hq'_eval
 
+
+/--
+[isIntegral_over_invariantSubalgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev isIntegral_over_invariantSubalgebra := @_root_.isIntegral_over_invariantSubalgebra_path
+
 /--
 [remark_11_5_generators_eq_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma remark_11_5_generators_eq_dim
+private lemma remark_11_5_generators_eq_dim_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -448,7 +523,7 @@ lemma remark_11_5_generators_eq_dim
   classical
   have h_int_inv : ∀ x : MvPolynomial ι k,
     IsIntegral (↥(polynomialInvariantSubalgebra k G ι algAct)) x :=
-    fun x => isIntegral_over_invariantSubalgebra algAct x
+    fun x => isIntegral_over_invariantSubalgebra_path algAct x
   have h_int_S : ∀ x : MvPolynomial ι k,
     IsIntegral (↥(Algebra.adjoin k (Set.range f))) x := by
     intro x; have := h_int_inv x; rwa [hf_gen] at this
@@ -462,11 +537,17 @@ lemma remark_11_5_generators_eq_dim
   rw [Cardinal.mk_fin, Cardinal.mk_fintype, Cardinal.lift_natCast, Cardinal.lift_natCast] at h_eq
   exact_mod_cast h_eq
 
+
+/--
+[remark_11_5_generators_eq_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev remark_11_5_generators_eq_dim := @_root_.remark_11_5_generators_eq_dim_path
+
 /--
 [reflection_subgroup_is_reflection_group](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma reflection_subgroup_is_reflection_group
+private lemma reflection_subgroup_is_reflection_group_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -488,18 +569,24 @@ lemma reflection_subgroup_is_reflection_group
 -- imply
   IsComplexReflectionGroup H (ρ.comp H.subtype) := by
 -- proof
-  apply isComplexReflectionGroup_of_closure_eq_top (ρ.comp H.subtype)
+  apply isComplexReflectionGroup_of_closure_eq_top_path (ρ.comp H.subtype)
   have hset : {h : H | IsComplexReflection ((ρ.comp H.subtype) h)} =
     H.subtype ⁻¹' {g : G | IsComplexReflection (ρ g)} := by
     ext ⟨g, _⟩; simp [MonoidHom.comp_apply, Subgroup.coe_subtype]
   rw [hset, hH]
   exact Subgroup.closure_preimage_eq_top _
 
+
+/--
+[reflection_subgroup_is_reflection_group](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev reflection_subgroup_is_reflection_group := @_root_.reflection_subgroup_is_reflection_group_path
+
 /--
 [isInducedPolynomialAction_restrict](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma isInducedPolynomialAction_restrict
+private lemma isInducedPolynomialAction_restrict_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -525,11 +612,17 @@ lemma isInducedPolynomialAction_restrict
 -- proof
   intro ⟨g, _⟩ i; exact hcompat g i
 
+
+/--
+[isInducedPolynomialAction_restrict](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev isInducedPolynomialAction_restrict := @_root_.isInducedPolynomialAction_restrict_path
+
 /--
 [ChevalleyRestrictionPolyData.Res_preserves_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma ChevalleyRestrictionPolyData.Res_preserves_degree
+private lemma Res_preserves_degree_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -553,11 +646,17 @@ lemma ChevalleyRestrictionPolyData.Res_preserves_degree
   have h := hp.aeval cpd.Res_components cpd.Res_components_homogeneous
   rwa [one_mul] at h
 
+
+/--
+[ChevalleyRestrictionPolyData.Res_preserves_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev ChevalleyRestrictionPolyData.Res_preserves_degree := @_root_.Res_preserves_degree_path
+
 /--
 [ChevalleyRestrictionPolyData.Res_maps_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma ChevalleyRestrictionPolyData.Res_maps_invariants
+private lemma Res_maps_invariants_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -580,11 +679,17 @@ lemma ChevalleyRestrictionPolyData.Res_maps_invariants
   obtain ⟨g, hg⟩ := cpd.Res_action_compat w
   rw [← hg p, hp g]
 
+
+/--
+[ChevalleyRestrictionPolyData.Res_maps_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev ChevalleyRestrictionPolyData.Res_maps_invariants := @_root_.Res_maps_invariants_path
+
 /--
 [invariant_vanishes_on_semisimple_locus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma invariant_vanishes_on_semisimple_locus
+private lemma invariant_vanishes_on_semisimple_locus_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -613,11 +718,17 @@ lemma invariant_vanishes_on_semisimple_locus
   obtain ⟨h, heq⟩ := hconj v hv p hp
   rw [heq, hker, map_zero]
 
+
+/--
+[invariant_vanishes_on_semisimple_locus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev invariant_vanishes_on_semisimple_locus := @_root_.invariant_vanishes_on_semisimple_locus_path
+
 /--
 [chevalley_res_kernel_trivial_on_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma chevalley_res_kernel_trivial_on_invariants
+private lemma chevalley_res_kernel_trivial_on_invariants_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -642,11 +753,17 @@ lemma chevalley_res_kernel_trivial_on_invariants
 -- proof
   hRes_kernel_trivial p hp_inv hp_ker
 
+
+/--
+[chevalley_res_kernel_trivial_on_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_res_kernel_trivial_on_invariants := @_root_.chevalley_res_kernel_trivial_on_invariants_path
+
 /--
 [chevalley_restriction_graded_isomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-lemma chevalley_restriction_graded_isomorphism
+private lemma chevalley_restriction_graded_isomorphism_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -665,11 +782,17 @@ lemma chevalley_restriction_graded_isomorphism
 -- proof
   ⟨chevalley_restriction_polynomial cpd, cpd.Res_preserves_degree⟩
 
+
+/--
+[chevalley_restriction_graded_isomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_graded_isomorphism := @_root_.chevalley_restriction_graded_isomorphism_path
+
 /--
 [chevalley_restriction_lands_in_W_invariants_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_restriction_lands_in_W_invariants_aux_eq
+private lemma chevalley_restriction_lands_in_W_invariants_aux_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -689,11 +812,17 @@ private lemma chevalley_restriction_lands_in_W_invariants_aux_eq
 -- proof
   apply chevalley_restriction_lands_in_W_invariants_aux R 𝔤 crd f hf
 
+
+/--
+[chevalley_restriction_lands_in_W_invariants_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_lands_in_W_invariants_aux_eq := @_root_.chevalley_restriction_lands_in_W_invariants_aux_eq_path
+
 /--
 [chevalley_restriction_injective_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_restriction_injective_aux_eq
+private lemma chevalley_restriction_injective_aux_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -710,11 +839,17 @@ private lemma chevalley_restriction_injective_aux_eq
 -- proof
   apply chevalley_restriction_injective_aux R 𝔤 crd
 
+
+/--
+[chevalley_restriction_injective_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_injective_aux_eq := @_root_.chevalley_restriction_injective_aux_eq_path
+
 /--
 [chevalley_restriction_surjective_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_restriction_surjective_aux_eq
+private lemma chevalley_restriction_surjective_aux_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -731,11 +866,17 @@ private lemma chevalley_restriction_surjective_aux_eq
 -- proof
   apply chevalley_restriction_surjective_aux R 𝔤 crd
 
+
+/--
+[chevalley_restriction_surjective_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_surjective_aux_eq := @_root_.chevalley_restriction_surjective_aux_eq_path
+
 /--
 [chevalley_restriction_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_restriction_injective_eq
+private lemma chevalley_restriction_injective_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -751,11 +892,17 @@ private lemma chevalley_restriction_injective_eq
 -- proof
   apply chevalley_restriction_injective R 𝔤
 
+
+/--
+[chevalley_restriction_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_injective_eq := @_root_.chevalley_restriction_injective_eq_path
+
 /--
 [chevalley_restriction_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_restriction_surjective_eq
+private lemma chevalley_restriction_surjective_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -771,11 +918,17 @@ private lemma chevalley_restriction_surjective_eq
 -- proof
   apply chevalley_restriction_surjective R 𝔤
 
+
+/--
+[chevalley_restriction_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_surjective_eq := @_root_.chevalley_restriction_surjective_eq_path
+
 /--
 [chevalley_restriction_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_restriction_bijective_eq
+private lemma chevalley_restriction_bijective_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -791,11 +944,17 @@ private lemma chevalley_restriction_bijective_eq
 -- proof
   apply chevalley_restriction_bijective R 𝔤
 
+
+/--
+[chevalley_restriction_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_bijective_eq := @_root_.chevalley_restriction_bijective_eq_path
+
 /--
 [chevalley_restriction_polynomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_restriction_polynomial_eq
+private lemma chevalley_restriction_polynomial_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -814,11 +973,17 @@ private lemma chevalley_restriction_polynomial_eq
 -- proof
   apply chevalley_restriction_polynomial R 𝔤 cpd
 
+
+/--
+[chevalley_restriction_polynomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_restriction_polynomial_eq := @_root_.chevalley_restriction_polynomial_eq_path
+
 /--
 [chevalley_res_injective_on_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_res_injective_on_invariants_eq
+private lemma chevalley_res_injective_on_invariants_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -844,11 +1009,17 @@ private lemma chevalley_res_injective_on_invariants_eq
 -- proof
   apply chevalley_res_injective_on_invariants R 𝔤 G G_action Res hRes_kernel_trivial p₁ p₂ hp₁ hp₂ h
 
+
+/--
+[chevalley_res_injective_on_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_res_injective_on_invariants_eq := @_root_.chevalley_res_injective_on_invariants_eq_path
+
 /--
 [chevalley_res_surjective_on_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_res_surjective_on_invariants_eq
+private lemma chevalley_res_surjective_on_invariants_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -874,11 +1045,17 @@ private lemma chevalley_res_surjective_on_invariants_eq
 -- proof
   apply chevalley_res_surjective_on_invariants R 𝔤 cpd q hq
 
+
+/--
+[chevalley_res_surjective_on_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
+-/
+public abbrev chevalley_res_surjective_on_invariants_eq := @_root_.chevalley_res_surjective_on_invariants_eq_path
+
 /--
 [chevalley_restriction_theorem_10_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ChevalleyRestriction.lean)
 -/
 @[path]
-private lemma chevalley_restriction_theorem_10_1_eq
+private lemma chevalley_restriction_theorem_10_1_eq_path
   {R : Type*}
   [Field R]
   {𝔤 : Type*}
@@ -904,3 +1081,4 @@ private lemma chevalley_restriction_theorem_10_1_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.TitsForwardHelpers
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.TitsForwardHelpers
 open CoxeterSystemFromDeletion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [deletion_coxeter_simple_eq_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/GalleryTypes/TitsForwardHelpers.lean)
 -/
 @[path]
-private lemma deletion_coxeter_simple_eq_gen_eq
+private lemma main
   [Group W]
   {gen : B → W}
   {s : B}
@@ -22,11 +25,17 @@ private lemma deletion_coxeter_simple_eq_gen_eq
 -- proof
   apply CoxeterSystemFromDeletion.deletion_coxeter_simple_eq_gen gen hgen_inv hgen_ne hgen_surj hDel s
 
+
+/--
+[deletion_coxeter_simple_eq_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/GalleryTypes/TitsForwardHelpers.lean)
+-/
+public abbrev deletion_coxeter_simple_eq_gen_eq := @_root_.main
+
 /--
 [mulEquiv_simple_eq_toCoxeterSystem_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/GalleryTypes/TitsForwardHelpers.lean)
 -/
 @[path]
-private lemma mulEquiv_simple_eq_toCoxeterSystem_simple_eq
+private lemma mulEquiv_simple_eq_toCoxeterSystem_simple_eq_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -36,11 +45,17 @@ private lemma mulEquiv_simple_eq_toCoxeterSystem_simple_eq
 -- proof
   apply CoxeterSystemFromDeletion.mulEquiv_simple_eq_toCoxeterSystem_simple cs s
 
+
+/--
+[mulEquiv_simple_eq_toCoxeterSystem_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/GalleryTypes/TitsForwardHelpers.lean)
+-/
+public abbrev mulEquiv_simple_eq_toCoxeterSystem_simple_eq := @_root_.mulEquiv_simple_eq_toCoxeterSystem_simple_eq_path
+
 /--
 [deletion_coxeter_mulEquiv_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/GalleryTypes/TitsForwardHelpers.lean)
 -/
 @[path]
-private lemma deletion_coxeter_mulEquiv_gen_eq
+private lemma deletion_coxeter_mulEquiv_gen_eq_path
   [Group W]
   {gen : B → W}
   {s : B}
@@ -56,3 +71,4 @@ private lemma deletion_coxeter_mulEquiv_gen_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

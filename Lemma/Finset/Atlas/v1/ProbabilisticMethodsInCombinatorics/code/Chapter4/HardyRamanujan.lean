@@ -1,7 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.HardyRamanujan
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.HardyRamanujan
 open Filter Real Finset HardyRamanujan
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
@@ -53,5 +56,6 @@ private lemma main
   equivalently, $\omega(x) = (1 + o(1)) \log \log N$ for almost all $x \le N$.
 -/
 
+
 -- created on 2026-10-23
--- updated on 2026-12-09
+-- updated on 2026-12-30

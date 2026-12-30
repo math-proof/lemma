@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TheoryOfComputation.code.Probabilistic.Part5
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TheoryOfComputation.code.Probabilistic.Part5
 open Probabilistic TuringMachine BranchingPrograms
 open TuringMachine
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Probabilistic
 
 /--
 [polynomial_roots_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma polynomial_roots_le_degree
+private lemma main
   [Field F]
   {p : F[X]}
 -- given
@@ -21,15 +22,18 @@ lemma polynomial_roots_le_degree
 -- proof
   Polynomial.card_roots hp
 
-end Probabilistic
 
-namespace Probabilistic
+/--
+[polynomial_roots_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev Probabilistic.polynomial_roots_le_degree := @_root_.main
+
 
 /--
 [distinct_poly_agree_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma distinct_poly_agree_le_degree
+private lemma distinct_poly_agree_le_degree_path
   [Field F]
   {p₁ p₂ : F[X]}
   {d : ℕ}
@@ -45,15 +49,18 @@ lemma distinct_poly_agree_le_degree
     _ ≤ max p₁.natDegree p₂.natDegree := Polynomial.natDegree_sub_le p₁ p₂
     _ ≤ d := max_le hd₁ hd₂
 
-end Probabilistic
 
-namespace Probabilistic
+/--
+[distinct_poly_agree_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev Probabilistic.distinct_poly_agree_le_degree := @_root_.distinct_poly_agree_le_degree_path
+
 
 /--
 [poly_root_count_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma poly_root_count_le
+private lemma poly_root_count_le_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -76,15 +83,18 @@ lemma poly_root_count_le
     _ ≤ p.natDegree := Polynomial.card_roots' p
     _ ≤ d := hd
 
-end Probabilistic
 
-namespace Probabilistic
+/--
+[poly_root_count_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev Probabilistic.poly_root_count_le := @_root_.poly_root_count_le_path
+
 
 /--
 [poly_root_prob_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma poly_root_prob_le
+private lemma poly_root_prob_le_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -97,17 +107,20 @@ lemma poly_root_prob_le
   ((Finset.univ.filter (fun r : F => Polynomial.IsRoot p r)).card : ℚ) / Fintype.card F ≤ (d : ℚ) / Fintype.card F := by
 -- proof
   apply div_le_div_of_nonneg_right _ (Nat.cast_pos.mpr Fintype.card_pos).le
-  exact_mod_cast poly_root_count_le p hp d hd
+  exact_mod_cast poly_root_count_le_path p hp d hd
 
-end Probabilistic
 
-namespace Probabilistic
+/--
+[poly_root_prob_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev Probabilistic.poly_root_prob_le := @_root_.poly_root_prob_le_path
+
 
 /--
 [schwartz_zippel_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma schwartz_zippel_book
+private lemma schwartz_zippel_book_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -137,18 +150,20 @@ lemma schwartz_zippel_book
     _ = (d * m : NNRat) / (Fintype.card F : NNRat) := by
       simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
       ring
-end Probabilistic
-namespace TuringMachine
 open TuringMachine
 
 
-namespace TuringMachine
+/--
+[schwartz_zippel_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev Probabilistic.schwartz_zippel_book := @_root_.schwartz_zippel_book_path
+
 
 /--
 [decidesWithError_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma decidesWithError_mono
+private lemma decidesWithError_mono_path
   {Q : Type}
   [DecidableEq Q]
   {Γ : Type}
@@ -167,15 +182,18 @@ lemma decidesWithError_mono
   ⟨hε₂, fun w hw => le_trans (hDec.2.1 w hw) hle,
     fun w hw => le_trans (hDec.2.2 w hw) hle⟩
 
-end TuringMachine
 
-namespace TuringMachine
+/--
+[decidesWithError_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.TuringMachine.decidesWithError_mono := @_root_.decidesWithError_mono_path
+
 
 /--
 [error_reduction_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma error_reduction_lt
+private lemma error_reduction_lt_path
   {ε : ℚ}
 -- given
   (hε_pos : 0 < ε)
@@ -186,15 +204,18 @@ lemma error_reduction_lt
   have h1 : ε * (3 - 2 * ε) < 1 := by nlinarith
   nlinarith [sq_nonneg ε]
 
-end TuringMachine
 
-namespace TuringMachine
+/--
+[error_reduction_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.TuringMachine.error_reduction_lt := @_root_.error_reduction_lt_path
+
 
 /--
 [error_reduction_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma error_reduction_pos
+private lemma error_reduction_pos_path
   {ε : ℚ}
 -- given
   (hε_pos : 0 < ε)
@@ -205,15 +226,18 @@ lemma error_reduction_pos
   apply mul_pos (sq_pos_of_pos hε_pos)
   linarith
 
-end TuringMachine
 
-namespace TuringMachine
+/--
+[error_reduction_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.TuringMachine.error_reduction_pos := @_root_.error_reduction_pos_path
+
 
 /--
 [error_reduction_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma error_reduction_lt_half
+private lemma error_reduction_lt_half_path
   {ε : ℚ}
 -- given
   (hε_pos : 0 < ε)
@@ -221,17 +245,20 @@ lemma error_reduction_lt_half
 -- imply
   ε ^ 2 * (3 - 2 * ε) < 1 / 2 :=
 -- proof
-  lt_trans (error_reduction_lt ε hε_pos hε_lt) hε_lt
+  lt_trans (error_reduction_lt_path ε hε_pos hε_lt) hε_lt
 
-end TuringMachine
 
-namespace TuringMachine
+/--
+[error_reduction_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.TuringMachine.error_reduction_lt_half := @_root_.error_reduction_lt_half_path
+
 
 /--
 [iterError_pos_and_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma iterError_pos_and_lt_half
+private lemma iterError_pos_and_lt_half_path
   {ε₁ : ℚ}
 -- given
   (hε₁_pos : 0 < ε₁)
@@ -243,18 +270,21 @@ lemma iterError_pos_and_lt_half
   | zero => exact ⟨hε₁_pos, hε₁_lt⟩
   | succ n ih =>
     constructor
-    · exact error_reduction_pos _ ih.1 ih.2
-    · exact error_reduction_lt_half _ ih.1 ih.2
+    · exact error_reduction_pos_path _ ih.1 ih.2
+    · exact error_reduction_lt_half_path _ ih.1 ih.2
 
-end TuringMachine
 
-namespace TuringMachine
+/--
+[iterError_pos_and_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.TuringMachine.iterError_pos_and_lt_half := @_root_.iterError_pos_and_lt_half_path
+
 
 /--
 [iterError_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma iterError_pos
+private lemma iterError_pos_path
   {ε₁ : ℚ}
   {n : ℕ}
 -- given
@@ -263,17 +293,20 @@ lemma iterError_pos
 -- imply
   0 < iterError ε₁ n :=
 -- proof
-  (iterError_pos_and_lt_half ε₁ hε₁_pos hε₁_lt n).1
+  (iterError_pos_and_lt_half_path ε₁ hε₁_pos hε₁_lt n).1
 
-end TuringMachine
 
-namespace TuringMachine
+/--
+[iterError_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.TuringMachine.iterError_pos := @_root_.iterError_pos_path
+
 
 /--
 [iterError_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma iterError_lt_half
+private lemma iterError_lt_half_path
   {ε₁ : ℚ}
   {n : ℕ}
 -- given
@@ -282,17 +315,20 @@ lemma iterError_lt_half
 -- imply
   iterError ε₁ n < 1 / 2 :=
 -- proof
-  (iterError_pos_and_lt_half ε₁ hε₁_pos hε₁_lt n).2
+  (iterError_pos_and_lt_half_path ε₁ hε₁_pos hε₁_lt n).2
 
-end TuringMachine
 
-namespace TuringMachine
+/--
+[iterError_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.TuringMachine.iterError_lt_half := @_root_.iterError_lt_half_path
+
 
 /--
 [iterError_eventually_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma iterError_eventually_le
+private lemma iterError_eventually_le_path
   {ε₁ ε₂ : ℚ}
 -- given
   (hε₁_pos : 0 < ε₁)
@@ -308,17 +344,17 @@ lemma iterError_eventually_le
     intro n; induction n with
     | zero => simp [iterError]
     | succ n ih =>
-      have hiter_pos := iterError_pos ε₁ hε₁_pos hε₁_lt n
-      have hiter_lt := iterError_lt_half ε₁ hε₁_pos hε₁_lt n
+      have hiter_pos := iterError_pos_path ε₁ hε₁_pos hε₁_lt n
+      have hiter_lt := iterError_lt_half_path ε₁ hε₁_pos hε₁_lt n
       have hiter_le : iterError ε₁ n ≤ ε₁ := by
         clear ih; induction n with
         | zero => simp [iterError]
         | succ m ihm =>
-          exact le_trans (le_of_lt (error_reduction_lt _
-            (iterError_pos ε₁ hε₁_pos hε₁_lt m)
-            (iterError_lt_half ε₁ hε₁_pos hε₁_lt m)))
-            (ihm (iterError_pos ε₁ hε₁_pos hε₁_lt m)
-              (iterError_lt_half ε₁ hε₁_pos hε₁_lt m))
+          exact le_trans (le_of_lt (error_reduction_lt_path _
+            (iterError_pos_path ε₁ hε₁_pos hε₁_lt m)
+            (iterError_lt_half_path ε₁ hε₁_pos hε₁_lt m)))
+            (ihm (iterError_pos_path ε₁ hε₁_pos hε₁_lt m)
+              (iterError_lt_half_path ε₁ hε₁_pos hε₁_lt m))
       have ratio_bound : iterError ε₁ n * (3 - 2 * iterError ε₁ n) ≤ r := by
         rw [hr_def]; nlinarith
       show iterError ε₁ n ^ 2 * (3 - 2 * iterError ε₁ n) ≤ ε₁ * r ^ (n + 1)
@@ -339,33 +375,37 @@ polynomial-time PTM deciding `A` with error `ε₁ < 1/2`, then for any
 `0 < ε₂ < 1/2` there is an equivalent polynomial-time PTM `M₂` deciding `A`
 with error `ε₂`. The proof iterates `one_step_majority_vote` until the error
 drops below `ε₂`. -/
-end TuringMachine
-namespace BranchingPrograms
 open TuringMachine
 
-end TuringMachine
 
-namespace BranchingPrograms
+/--
+[iterError_eventually_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.TuringMachine.iterError_eventually_le := @_root_.iterError_eventually_le_path
+
 
 /--
 [eqROBP_numBits_poly](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma eqROBP_numBits_poly :
+private lemma eqROBP_numBits_poly_path :
 -- imply
   IsBigO eqROBP_numBits (fun n => n ^ 2) :=
 -- proof
   ⟨2, 1, by norm_num, fun n hn => by simp [eqROBP_numBits]; nlinarith [Nat.one_le_iff_ne_zero.mpr (by omega : n ≠ 0)]⟩
 
-end BranchingPrograms
 
-namespace BranchingPrograms
+/--
+[eqROBP_numBits_poly](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.BranchingPrograms.eqROBP_numBits_poly := @_root_.eqROBP_numBits_poly_path
+
 
 /--
 [edgeFactor_true](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma edgeFactor_true
+private lemma edgeFactor_true_path
   [p₁(r) = p₂(r)]
   {m : ℕ}
   [CommRing R]
@@ -375,15 +415,18 @@ lemma edgeFactor_true
 -- proof
   simp [edgeFactor]
 
-end BranchingPrograms
 
-namespace BranchingPrograms
+/--
+[edgeFactor_true](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.BranchingPrograms.edgeFactor_true := @_root_.edgeFactor_true_path
+
 
 /--
 [edgeFactor_false](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma edgeFactor_false
+private lemma edgeFactor_false_path
   [p₁(r) = p₂(r)]
   {m : ℕ}
   [CommRing R]
@@ -393,15 +436,18 @@ lemma edgeFactor_false
 -- proof
   simp [edgeFactor]
 
-end BranchingPrograms
 
-namespace BranchingPrograms
+/--
+[edgeFactor_false](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.BranchingPrograms.edgeFactor_false := @_root_.edgeFactor_false_path
+
 
 /--
 [degreeOf_X_le_one'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma degreeOf_X_le_one'
+private lemma degreeOf_X_le_one'_path
   [p₁(r) = p₂(r)]
   {m : ℕ}
   [CommRing R]
@@ -418,15 +464,18 @@ lemma degreeOf_X_le_one'
   simp only [Finsupp.single_apply]
   split_ifs <;> omega
 
-end BranchingPrograms
 
-namespace BranchingPrograms
+/--
+[degreeOf_X_le_one'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.BranchingPrograms.degreeOf_X_le_one' := @_root_.degreeOf_X_le_one'_path
+
 
 /--
 [degreeOf_edgeFactor_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma degreeOf_edgeFactor_le
+private lemma degreeOf_edgeFactor_le_path
   [p₁(r) = p₂(r)]
   {m : ℕ}
   [CommRing R]
@@ -437,10 +486,10 @@ lemma degreeOf_edgeFactor_le
 -- proof
   cases b with
   | true =>
-    simp only [edgeFactor_true]
-    exact degreeOf_X_le_one' i j
+    simp only [edgeFactor_true_path]
+    exact degreeOf_X_le_one'_path i j
   | false =>
-    simp only [edgeFactor_false]
+    simp only [edgeFactor_false_path]
     calc degreeOf j (1 - X i : MvPolynomial (Fin m) R)
       ≤ max (degreeOf j (1 : MvPolynomial (Fin m) R))
         (degreeOf j (X i : MvPolynomial (Fin m) R)) :=
@@ -448,18 +497,21 @@ lemma degreeOf_edgeFactor_le
       _ ≤ max 0 1 := by
         apply max_le_max
         · exact le_of_eq (degreeOf_one j)
-        · exact degreeOf_X_le_one' i j
+        · exact degreeOf_X_le_one'_path i j
       _ = 1 := by norm_num
 
-end BranchingPrograms
 
-namespace BranchingPrograms
+/--
+[degreeOf_edgeFactor_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.BranchingPrograms.degreeOf_edgeFactor_le := @_root_.degreeOf_edgeFactor_le_path
+
 
 /--
 [degreeOf_X_of_ne'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma degreeOf_X_of_ne'
+private lemma degreeOf_X_of_ne'_path
   [p₁(r) = p₂(r)]
   {m : ℕ}
   [CommRing R]
@@ -478,15 +530,18 @@ lemma degreeOf_X_of_ne'
   subst this
   simp [hij]
 
-end BranchingPrograms
 
-namespace BranchingPrograms
+/--
+[degreeOf_X_of_ne'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.BranchingPrograms.degreeOf_X_of_ne' := @_root_.degreeOf_X_of_ne'_path
+
 
 /--
 [degreeOf_edgeFactor_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma degreeOf_edgeFactor_of_ne
+private lemma degreeOf_edgeFactor_of_ne_path
   [p₁(r) = p₂(r)]
   {m : ℕ}
   [CommRing R]
@@ -499,28 +554,31 @@ lemma degreeOf_edgeFactor_of_ne
 -- proof
   cases b with
   | true =>
-    simp only [edgeFactor_true]
-    exact degreeOf_X_of_ne' i j hij
+    simp only [edgeFactor_true_path]
+    exact degreeOf_X_of_ne'_path i j hij
   | false =>
-    simp only [edgeFactor_false]
+    simp only [edgeFactor_false_path]
     apply Nat.le_zero.mp
     calc degreeOf j (1 - X i : MvPolynomial (Fin m) R)
       ≤ max (degreeOf j (1 : MvPolynomial (Fin m) R))
         (degreeOf j (X i : MvPolynomial (Fin m) R)) :=
         degreeOf_sub_le j 1 (X i)
       _ = max 0 0 := by
-        rw [degreeOf_one, degreeOf_X_of_ne' i j hij]
+        rw [degreeOf_one, degreeOf_X_of_ne'_path i j hij]
       _ = 0 := by norm_num
 
-end BranchingPrograms
 
-namespace BranchingPrograms
+/--
+[degreeOf_edgeFactor_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.BranchingPrograms.degreeOf_edgeFactor_of_ne := @_root_.degreeOf_edgeFactor_of_ne_path
+
 
 /--
 [degreeOf_pathMonomial_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma degreeOf_pathMonomial_le
+private lemma degreeOf_pathMonomial_le_path
   [p₁(r) = p₂(r)]
   {m : ℕ}
   [CommRing R]
@@ -538,19 +596,22 @@ lemma degreeOf_pathMonomial_le
       intro i _
       split_ifs with hij
       · subst hij
-        exact degreeOf_edgeFactor_le j j (a j)
-      · exact le_of_eq (degreeOf_edgeFactor_of_ne i j (a i) hij)
+        exact degreeOf_edgeFactor_le_path j j (a j)
+      · exact le_of_eq (degreeOf_edgeFactor_of_ne_path i j (a i) hij)
     _ = 1 := by simp
 
-end BranchingPrograms
 
-namespace BranchingPrograms
+/--
+[degreeOf_pathMonomial_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
+-/
+public abbrev TuringMachine.BranchingPrograms.degreeOf_pathMonomial_le := @_root_.degreeOf_pathMonomial_le_path
+
 
 /--
 [arithmetize_degreeOf_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Probabilistic.lean)
 -/
 @[path]
-lemma arithmetize_degreeOf_le
+private lemma arithmetize_degreeOf_le_path
   [p₁(r) = p₂(r)]
   {m : ℕ}
   [CommRing R]
@@ -567,10 +628,8 @@ lemma arithmetize_degreeOf_le
     _ ≤ 1 := by
       apply Finset.sup_le
       intro a _
-      exact degreeOf_pathMonomial_le a j
-
-end BranchingPrograms
+      exact degreeOf_pathMonomial_le_path a j
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

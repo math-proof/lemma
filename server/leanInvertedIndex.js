@@ -40,7 +40,7 @@ import { getMysqlPool } from "./lean/fetchLemmaMysql.js";
 import { REPO_ROOT, leanFilePathToModule, moduleToRepoLeanPath } from "./lean/modulePath.js";
 import { assembleLeanSourceFromPostBody } from "./lean/assembleLemmaPost.js";
 import { matchesSubtree } from "./leanSubtreeMatch.js";
-import { binderQueryVariants, inequalityVariants } from "./lean/queryExpansion.js";
+import { binderQueryVariants, inequalityVariants, intervalExpansion } from "./lean/queryExpansion.js";
 import { infixFingerprint } from "./lean/infixFingerprint.js";
 
 const LEMMA_ROOT = path.join(REPO_ROOT, "Lemma");
@@ -740,7 +740,7 @@ async function searchParsedQuery(query, { limit = 100, offset = 0, db, sections 
       // Infix paste (`b₀` / `f₁`) can fail De Bruijn round-trip under nested
       // binders; accept an exact display-string match of the stored tree as well.
       const matched =
-        matchesSubtree(query.json, json) ||
+        matchesSubtree(query.json, json, query.accepts) ||
         (source !== "" && infixFingerprint(json) === source);
       if (matched) {
         seen.add(row.id);
@@ -795,11 +795,27 @@ export async function searchJsonSimilar(json, {limit = 100, offset = 0, pool, se
     if (exact.total > 0) {
       return {query, exact: exact.hits, exactTotal: exact.total, similar: [], more: exact.total > start + cap};
     }
-    const [variant] = inequalityVariants(json);
-    if (!variant) return {query, exact: [], exactTotal: 0, similar: [], more: false};
-    const found = await searchParsedQuery(queryFromJson(variant), {...options, offset: start, limit: cap});
-    const similar = found.hits.map(hit => ({...hit, queryJson: variant, match: "similar"}));
-    return {query, exact: [], exactTotal: 0, similar, more: found.total > start + cap};
+    const variants = inequalityVariants(json).map(tree => ({json: tree}));
+    const expanded = intervalExpansion(json);
+    if (expanded) {
+      variants.push(expanded);
+      for (const reversed of inequalityVariants(expanded.json))
+        variants.push({json: reversed, accepts: expanded.accepts});
+    }
+    // Merge in expansion order before slicing, keeping one hit per module.
+    const hits = new Map();
+    const end = start + cap;
+    for (const variant of variants) {
+      const candidate = {...queryFromJson(variant.json), accepts: variant.accepts};
+      const found = await searchParsedQuery(candidate, {...options, limit: end + 1});
+      for (const hit of found.hits) {
+        if (!hits.has(hit.id))
+          hits.set(hit.id, {...hit, queryJson: variant.json, match: "similar"});
+      }
+      if (hits.size > end) break;
+    }
+    const similar = [...hits.values()].slice(start, end);
+    return {query, exact: [], exactTotal: 0, similar, more: hits.size > end};
   });
 }
 

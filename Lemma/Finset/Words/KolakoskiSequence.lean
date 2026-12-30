@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Words.KolakoskiSequence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Words.KolakoskiSequence
 open MetaMathlibExt
 open IsKolakoski
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt.IsKolakoski
 
 /--
 [one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
 -/
 @[path]
-lemma one
+private lemma main
   {K : ℕ → ℕ}
 -- given
   (h : IsKolakoski K) :
@@ -20,15 +21,18 @@ lemma one
 -- proof
   h.1
 
-end MetaMathlibExt.IsKolakoski
 
-namespace MetaMathlibExt.IsKolakoski
+/--
+[one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
+-/
+public abbrev MetaMathlibExt.IsKolakoski.one := @_root_.main
+
 
 /--
 [value_eq_one_or_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
 -/
 @[path]
-lemma value_eq_one_or_two
+private lemma value_eq_one_or_two_path
   {K : ℕ → ℕ}
   {n : ℕ}
 -- given
@@ -39,15 +43,18 @@ lemma value_eq_one_or_two
 -- proof
   h.2.1 n hn
 
-end MetaMathlibExt.IsKolakoski
 
-namespace MetaMathlibExt.IsKolakoski
+/--
+[value_eq_one_or_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
+-/
+public abbrev MetaMathlibExt.IsKolakoski.value_eq_one_or_two := @_root_.value_eq_one_or_two_path
+
 
 /--
 [eq_on_block](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
 -/
 @[path]
-lemma eq_on_block
+private lemma eq_on_block_path
   {K : ℕ → ℕ}
   {n i : ℕ}
 -- given
@@ -60,15 +67,18 @@ lemma eq_on_block
 -- proof
   h.2.2 n hn i hstart hend
 
-end MetaMathlibExt.IsKolakoski
 
-namespace MetaMathlibExt.IsKolakoski
+/--
+[eq_on_block](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
+-/
+public abbrev MetaMathlibExt.IsKolakoski.eq_on_block := @_root_.eq_on_block_path
+
 
 /--
 [two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
 -/
 @[path]
-lemma two
+private lemma two_path
   {K : ℕ → ℕ}
 -- given
   (h : IsKolakoski K) :
@@ -81,15 +91,18 @@ lemma two
     (by decide) le_rfl (Nat.lt_add_of_pos_right hpositive)
   simpa [kolakoskiBlockStart, h.one] using hblock
 
-end MetaMathlibExt.IsKolakoski
 
-namespace MetaMathlibExt.IsKolakoski
+/--
+[two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
+-/
+public abbrev MetaMathlibExt.IsKolakoski.two := @_root_.two_path
+
 
 /--
 [three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
 -/
 @[path]
-lemma three
+private lemma three_path
   {K : ℕ → ℕ}
 -- given
   (h : IsKolakoski K) :
@@ -101,15 +114,18 @@ lemma three
     (by simp [kolakoskiBlockStart, h.one, h.two])
   simpa using hblock
 
-end MetaMathlibExt.IsKolakoski
 
-namespace MetaMathlibExt.IsKolakoski
+/--
+[three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
+-/
+public abbrev MetaMathlibExt.IsKolakoski.three := @_root_.three_path
+
 
 /--
 [four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Words/KolakoskiSequence.lean)
 -/
 @[path]
-lemma four
+private lemma four_path
   {K : ℕ → ℕ}
 -- given
   (h : IsKolakoski K) :
@@ -121,8 +137,6 @@ lemma four
     (by simp [kolakoskiBlockStart, h.one, h.two, h.three])
   simpa using hblock
 
-end MetaMathlibExt.IsKolakoski
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

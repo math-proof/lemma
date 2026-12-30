@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.SylvesterSchur.PrimeCounting
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.SylvesterSchur.PrimeCounting
 open scoped BigOperators
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur
 
 /--
 [choose_eq_prod_small_prime_powers_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-lemma choose_eq_prod_small_prime_powers_of_no_large
+private lemma main
   {N r : ℕ}
 -- given
   (hrN : r ≤ N)
@@ -37,15 +38,18 @@ lemma choose_eq_prod_small_prime_powers_of_no_large
             · rw [Nat.factorization_eq_zero_of_not_prime _ hp, pow_zero]
     _ = Nat.choose N r := Nat.prod_pow_factorization_choose N r hrN
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_eq_prod_small_prime_powers_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_eq_prod_small_prime_powers_of_no_large := @_root_.main
+
 
 /--
 [choose_le_top_pow_primeCounting_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-lemma choose_le_top_pow_primeCounting_of_no_large
+private lemma choose_le_top_pow_primeCounting_of_no_large_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -54,7 +58,7 @@ lemma choose_le_top_pow_primeCounting_of_no_large
 -- imply
   Nat.choose N r ≤ N ^ Nat.primeCounting r := by
 -- proof
-  rw [← choose_eq_prod_small_prime_powers_of_no_large hrN hsmall]
+  rw [← main hrN hsmall]
   calc
     (∏ p ∈ Finset.range (r + 1), p ^ (Nat.choose N r).factorization p)
         = ∏ p ∈ (Finset.range (r + 1)).filter Nat.Prime,
@@ -71,15 +75,18 @@ lemma choose_le_top_pow_primeCounting_of_no_large
           rw [Nat.primeCounting, ← Nat.primesBelow_card_eq_primeCounting' (r + 1),
             Nat.primesBelow]
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_le_top_pow_primeCounting_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_le_top_pow_primeCounting_of_no_large := @_root_.choose_le_top_pow_primeCounting_of_no_large_path
+
 
 /--
 [choose_le_top_pow_sub_one_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-lemma choose_le_top_pow_sub_one_of_no_large
+private lemma choose_le_top_pow_sub_one_of_no_large_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -89,18 +96,21 @@ lemma choose_le_top_pow_sub_one_of_no_large
 -- imply
   Nat.choose N r ≤ N ^ (r - 1) := by
 -- proof
-  exact (choose_le_top_pow_primeCounting_of_no_large hN hrN hsmall).trans
+  exact (choose_le_top_pow_primeCounting_of_no_large_path hN hrN hsmall).trans
     (Nat.pow_le_pow_right hN (primeCounting_le_sub_one hr))
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_le_top_pow_sub_one_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_le_top_pow_sub_one_of_no_large := @_root_.choose_le_top_pow_sub_one_of_no_large_path
+
 
 /--
 [choose_le_top_pow_half_add_one_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-lemma choose_le_top_pow_half_add_one_of_no_large
+private lemma choose_le_top_pow_half_add_one_of_no_large_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -109,18 +119,21 @@ lemma choose_le_top_pow_half_add_one_of_no_large
 -- imply
   Nat.choose N r ≤ N ^ (r / 2 + 1) := by
 -- proof
-  exact (choose_le_top_pow_primeCounting_of_no_large hN hrN hsmall).trans
+  exact (choose_le_top_pow_primeCounting_of_no_large_path hN hrN hsmall).trans
     (Nat.pow_le_pow_right hN (primeCounting_le_half_add_one r))
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_le_top_pow_half_add_one_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_le_top_pow_half_add_one_of_no_large := @_root_.choose_le_top_pow_half_add_one_of_no_large_path
+
 
 /--
 [choose_le_top_pow_three_mul_div_eight_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-lemma choose_le_top_pow_three_mul_div_eight_of_no_large
+private lemma choose_le_top_pow_three_mul_div_eight_of_no_large_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -130,22 +143,26 @@ lemma choose_le_top_pow_three_mul_div_eight_of_no_large
 -- imply
   Nat.choose N r ≤ N ^ (3 * r / 8) := by
 -- proof
-  exact (choose_le_top_pow_primeCounting_of_no_large hN hrN hsmall).trans
+  exact (choose_le_top_pow_primeCounting_of_no_large_path hN hrN hsmall).trans
     (Nat.pow_le_pow_right hN (primeCounting_le_three_mul_div_eight hr))
 
 /- Fixed-layer form of the Erdős prime-power estimate.  For a fixed exponent `j`, primes whose
 exponent in `Nat.choose N r` is at least `j` all lie below the `j`th root of `N`; hence their
 product is bounded by the corresponding primorial. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
 
 /--
 [layer_prime_product_le_primorial_nthRoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 exponent in `Nat.choose N r` is at least `j` all lie below the `j`th root of `N`; hence their
 product is bounded by the corresponding primorial. -/
+
+
+/--
+[choose_le_top_pow_three_mul_div_eight_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_le_top_pow_three_mul_div_eight_of_no_large := @_root_.choose_le_top_pow_three_mul_div_eight_of_no_large_path
 @[path]
-private lemma layer_prime_product_le_primorial_nthRoot {N r j : ℕ} (hN : 0 < N) (hj : j ≠ 0) :
+private lemma layer_prime_product_le_primorial_nthRoot_path {N r j : ℕ} (hN : 0 < N) (hj : j ≠ 0) :
   (∏ p ∈ (Finset.range (r + 1)).filter
     (fun p => p.Prime ∧ j ≤ (Nat.choose N r).factorization p), p) ≤
     primorial (Nat.nthRoot j N) := by
@@ -169,34 +186,36 @@ private lemma layer_prime_product_le_primorial_nthRoot {N r j : ℕ} (hN : 0 < N
 
 /- Zero-based layer form: primes whose exponent is greater than `j` are controlled by the
 `(j+1)`st root of `N`. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
 
 /--
 [layer_prime_product_lt_factorization_le_primorial_nthRoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 `(j+1)`st root of `N`. -/
+
+
+public abbrev Nat.SylvesterSchur.layer_prime_product_le_primorial_nthRoot := @_root_.layer_prime_product_le_primorial_nthRoot_path
 @[path]
-private lemma layer_prime_product_lt_factorization_le_primorial_nthRoot {N r j : ℕ}
+private lemma layer_prime_product_lt_factorization_le_primorial_nthRoot_path {N r j : ℕ}
   (hN : 0 < N) :
   (∏ p ∈ (Finset.range (r + 1)).filter
     (fun p => p.Prime ∧ j < (Nat.choose N r).factorization p), p) ≤
     primorial (Nat.nthRoot (j + 1) N) := by
   simpa [Nat.succ_le_iff] using
-    (layer_prime_product_le_primorial_nthRoot (N := N) (r := r) (j := j + 1) hN
+    (layer_prime_product_le_primorial_nthRoot_path (N := N) (r := r) (j := j + 1) hN
       (by omega))
 
 /- The first Erdős layer: primes that occur at least once are bounded by the primorial of `r`
 under the no-large-prime truncation. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
 
 /--
 [first_layer_prime_product_le_primorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 under the no-large-prime truncation. -/
+
+
+public abbrev Nat.SylvesterSchur.layer_prime_product_lt_factorization_le_primorial_nthRoot := @_root_.layer_prime_product_lt_factorization_le_primorial_nthRoot_path
 @[path]
-private lemma first_layer_prime_product_le_primorial {N r : ℕ} :
+private lemma first_layer_prime_product_le_primorial_path {N r : ℕ} :
   (∏ p ∈ (Finset.range (r + 1)).filter
     (fun p => p.Prime ∧ 0 < (Nat.choose N r).factorization p), p) ≤ primorial r := by
   dsimp [primorial]
@@ -211,16 +230,17 @@ private lemma first_layer_prime_product_le_primorial {N r : ℕ} :
 /- First-layer `N / 3` bound. If `2 * r ≤ N`, then every prime `p ≤ r` in the first
 layer of `Nat.choose N r` is at most `N / 3` (apart from `p = 2`, which is also at most
 `N / 3` once `6 ≤ N`). -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
 
 /--
 [first_layer_prime_product_le_primorial_div_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 layer of `Nat.choose N r` is at most `N / 3` (apart from `p = 2`, which is also at most
 `N / 3` once `6 ≤ N`). -/
+
+
+public abbrev Nat.SylvesterSchur.first_layer_prime_product_le_primorial := @_root_.first_layer_prime_product_le_primorial_path
 @[path]
-private lemma first_layer_prime_product_le_primorial_div_three {N r : ℕ}
+private lemma first_layer_prime_product_le_primorial_div_three_path {N r : ℕ}
   (h2rN : 2 * r ≤ N) (hN6 : 6 ≤ N) :
   (∏ p ∈ (Finset.range (r + 1)).filter
     (fun p => p.Prime ∧ 0 < (Nat.choose N r).factorization p), p) ≤
@@ -253,15 +273,16 @@ private lemma first_layer_prime_product_le_primorial_div_three {N r : ℕ}
 
 /- Product over the first `L` layers with membership `j < e` is exactly `p ^ e`, provided
 `e ≤ L`. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
 
 /--
 [prod_range_ite_lt_eq_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 `e ≤ L`. -/
+
+
+public abbrev Nat.SylvesterSchur.first_layer_prime_product_le_primorial_div_three := @_root_.first_layer_prime_product_le_primorial_div_three_path
 @[path]
-private lemma prod_range_ite_lt_eq_pow (p e L : ℕ) (heL : e ≤ L) :
+private lemma prod_range_ite_lt_eq_pow_path (p e L : ℕ) (heL : e ≤ L) :
   (∏ j ∈ Finset.range L, if j < e then p else 1) = p ^ e := by
   rw [← Finset.prod_filter (s := Finset.range L) (p := fun j => j < e) (f := fun _ => p)]
   have hfilter : (Finset.range L).filter (fun j => j < e) = Finset.range e := by
@@ -270,22 +291,22 @@ private lemma prod_range_ite_lt_eq_pow (p e L : ℕ) (heL : e ≤ L) :
     omega
   rw [hfilter, Finset.prod_const, Finset.card_range]
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+public abbrev Nat.SylvesterSchur.prod_range_ite_lt_eq_pow := @_root_.prod_range_ite_lt_eq_pow_path
+
 
 /--
 [choose_eq_prod_prime_factorization_layers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-private lemma choose_eq_prod_prime_factorization_layers {N r : ℕ} (hrN : r ≤ N)
+private lemma choose_eq_prod_prime_factorization_layers_path {N r : ℕ} (hrN : r ≤ N)
   (hsmall : ∀ p : ℕ, p.Prime → p ∣ Nat.choose N r → p ≤ r) :
   Nat.choose N r =
     ∏ j ∈ Finset.range (Nat.log 2 N),
       ∏ p ∈ ((Finset.range (r + 1)).filter Nat.Prime).filter
         (fun p => j < (Nat.choose N r).factorization p), p := by
   classical
-  conv_lhs => rw [← choose_eq_prod_small_prime_powers_of_no_large hrN hsmall]
+  conv_lhs => rw [← main hrN hsmall]
   let S : Finset ℕ := (Finset.range (r + 1)).filter Nat.Prime
   calc
     (∏ p ∈ Finset.range (r + 1), p ^ (Nat.choose N r).factorization p)
@@ -305,7 +326,7 @@ private lemma choose_eq_prod_prime_factorization_layers {N r : ℕ} (hrN : r ≤
           intro p hp
           dsimp [S] at hp
           rw [Finset.mem_filter] at hp
-          exact (prod_range_ite_lt_eq_pow p ((Nat.choose N r).factorization p)
+          exact (prod_range_ite_lt_eq_pow_path p ((Nat.choose N r).factorization p)
             (Nat.log 2 N)
             (Nat.factorization_choose_le_log.trans
               (Nat.log_anti_left Nat.one_lt_two hp.2.two_le))).symm
@@ -320,15 +341,18 @@ private lemma choose_eq_prod_prime_factorization_layers {N r : ℕ} (hrN : r ≤
             (s := S) (p := fun p => j < (Nat.choose N r).factorization p)
             (f := fun p => p)).symm
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_eq_prod_prime_factorization_layers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_eq_prod_prime_factorization_layers := @_root_.choose_eq_prod_prime_factorization_layers_path
+
 
 /--
 [choose_le_prod_primorial_nthRoot_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-lemma choose_le_prod_primorial_nthRoot_of_no_large
+private lemma choose_le_prod_primorial_nthRoot_of_no_large_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -339,21 +363,24 @@ lemma choose_le_prod_primorial_nthRoot_of_no_large
     ∏ j ∈ Finset.range (Nat.log 2 N), primorial (Nat.nthRoot (j + 1) N) := by
 -- proof
   classical
-  rw [choose_eq_prod_prime_factorization_layers hrN hsmall]
+  rw [choose_eq_prod_prime_factorization_layers_path hrN hsmall]
   exact Finset.prod_le_prod fun j hj => by
-    have hlayer := layer_prime_product_lt_factorization_le_primorial_nthRoot
+    have hlayer := layer_prime_product_lt_factorization_le_primorial_nthRoot_path
       (N := N) (r := r) (j := j) hN
     simpa [Finset.filter_filter, and_assoc, and_left_comm, and_comm] using hlayer
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_le_prod_primorial_nthRoot_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_le_prod_primorial_nthRoot_of_no_large := @_root_.choose_le_prod_primorial_nthRoot_of_no_large_path
+
 
 /--
 [choose_le_prod_erdos_layers_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-lemma choose_le_prod_erdos_layers_of_no_large
+private lemma choose_le_prod_erdos_layers_of_no_large_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -365,25 +392,28 @@ lemma choose_le_prod_erdos_layers_of_no_large
     if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N) := by
 -- proof
   classical
-  rw [choose_eq_prod_prime_factorization_layers hrN hsmall]
+  rw [choose_eq_prod_prime_factorization_layers_path hrN hsmall]
   exact Finset.prod_le_prod fun j hj => by
     by_cases hj0 : j = 0
     · subst hj0
-      have hlayer := first_layer_prime_product_le_primorial (N := N) (r := r)
+      have hlayer := first_layer_prime_product_le_primorial_path (N := N) (r := r)
       simpa [Finset.filter_filter, and_assoc, and_left_comm, and_comm] using hlayer
-    · have hlayer := layer_prime_product_lt_factorization_le_primorial_nthRoot
+    · have hlayer := layer_prime_product_lt_factorization_le_primorial_nthRoot_path
         (N := N) (r := r) (j := j) hN
       simpa [hj0, Finset.filter_filter, and_assoc, and_left_comm, and_comm] using hlayer
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_le_prod_erdos_layers_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_le_prod_erdos_layers_of_no_large := @_root_.choose_le_prod_erdos_layers_of_no_large_path
+
 
 /--
 [choose_le_prod_erdos_div_three_layers_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean)
 -/
 @[path]
-lemma choose_le_prod_erdos_div_three_layers_of_no_large
+private lemma choose_le_prod_erdos_div_three_layers_of_no_large_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -397,19 +427,17 @@ lemma choose_le_prod_erdos_div_three_layers_of_no_large
     if j = 0 then primorial (N / 3) else primorial (Nat.nthRoot (j + 1) N) := by
 -- proof
   classical
-  rw [choose_eq_prod_prime_factorization_layers hrN hsmall]
+  rw [choose_eq_prod_prime_factorization_layers_path hrN hsmall]
   exact Finset.prod_le_prod fun j hj => by
     by_cases hj0 : j = 0
     · subst hj0
       have hlayer :=
-        first_layer_prime_product_le_primorial_div_three (N := N) (r := r) h2rN hN6
+        first_layer_prime_product_le_primorial_div_three_path (N := N) (r := r) h2rN hN6
       simpa [Finset.filter_filter, and_assoc, and_left_comm, and_comm] using hlayer
-    · have hlayer := layer_prime_product_lt_factorization_le_primorial_nthRoot
+    · have hlayer := layer_prime_product_lt_factorization_le_primorial_nthRoot_path
         (N := N) (r := r) (j := j) hN
       simpa [hj0, Finset.filter_filter, and_assoc, and_left_comm, and_comm] using hlayer
 
-end Nat.SylvesterSchur
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

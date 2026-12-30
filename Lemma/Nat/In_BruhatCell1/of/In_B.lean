@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.BNPair.CellCoverProof
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.BNPair.CellCoverProof
 open CellCover
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
-namespace Definitions
-end Definitions
 /--
 [B_mem_bruhatCell_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
 -/
 @[path]
-private lemma B_mem_bruhatCell_one_eq
+private lemma main
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -22,11 +23,17 @@ private lemma B_mem_bruhatCell_one_eq
 -- proof
   apply CellCover.B_mem_bruhatCell_one bp hb
 
+
+/--
+[B_mem_bruhatCell_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
+-/
+public abbrev B_mem_bruhatCell_one_eq := @_root_.main
+
 /--
 [bruhatCell_mul_B_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
 -/
 @[path]
-private lemma bruhatCell_mul_B_right_eq
+private lemma bruhatCell_mul_B_right_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -40,11 +47,17 @@ private lemma bruhatCell_mul_B_right_eq
 -- proof
   apply CellCover.bruhatCell_mul_B_right bp hg hb
 
+
+/--
+[bruhatCell_mul_B_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
+-/
+public abbrev bruhatCell_mul_B_right_eq := @_root_.bruhatCell_mul_B_right_eq_path
+
 /--
 [bruhatCell_mul_N_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
 -/
 @[path]
-private lemma bruhatCell_mul_N_simple_eq
+private lemma bruhatCell_mul_N_simple_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -61,11 +74,17 @@ private lemma bruhatCell_mul_N_simple_eq
 -- proof
   apply CellCover.bruhatCell_mul_N_simple bp ax hg hn
 
+
+/--
+[bruhatCell_mul_N_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
+-/
+public abbrev bruhatCell_mul_N_simple_eq := @_root_.bruhatCell_mul_N_simple_eq_path
+
 /--
 [bruhatCell_mul_N](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
 -/
 @[path]
-private lemma bruhatCell_mul_N_eq
+private lemma bruhatCell_mul_N_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -80,11 +99,17 @@ private lemma bruhatCell_mul_N_eq
 -- proof
   apply CellCover.bruhatCell_mul_N bp ax hg n
 
+
+/--
+[bruhatCell_mul_N](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
+-/
+public abbrev bruhatCell_mul_N_eq := @_root_.bruhatCell_mul_N_eq_path
+
 /--
 [cell_cover_from_bnpair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/CellCoverProof.lean)
 -/
 @[path]
-private lemma cell_cover_from_bnpair_eq
+private lemma cell_cover_from_bnpair_eq_path
   [Group G]
   {M : CoxeterMatrix B_idx}
   [Group G]
@@ -98,3 +123,4 @@ private lemma cell_cover_from_bnpair_eq
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

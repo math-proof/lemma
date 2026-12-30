@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace HilbertSymbol
 
 /--
 [diagonal_unit_isotropic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol/Isotropic.lean)
 -/
 @[path]
-lemma diagonal_unit_isotropic
+private lemma main
   {p : ℕ} [Fact p.Prime]
   {n : ℕ}
   {a : Fin n → ℤ_[p]ˣ}
@@ -194,8 +195,6 @@ lemma diagonal_unit_isotropic
   rw [hEq, hsum3]
   linear_combination htern
 
-end HilbertSymbol
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

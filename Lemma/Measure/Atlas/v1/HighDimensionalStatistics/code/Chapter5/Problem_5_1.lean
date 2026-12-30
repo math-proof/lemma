@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Problem_5_1
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Problem_5_1
 open Real
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [problem_5_1a](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_1.lean)
 -/
 @[path]
-lemma problem_5_1a
+private lemma main
   {d : ℕ}
   {σ : ℝ}
   {θ θ' : EuclideanSpace ℝ (Fin d)}
@@ -19,11 +22,17 @@ lemma problem_5_1a
 -- proof
   positivity
 
+
+/--
+[problem_5_1a](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_1.lean)
+-/
+public abbrev problem_5_1a := @_root_.main
+
 /--
 [klBernoulli_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_1.lean)
 -/
 @[path]
-lemma klBernoulli_pos
+private lemma klBernoulli_pos_path
   {θ θ' : ℝ}
 -- given
   (hθ : 0 < θ)
@@ -59,11 +68,17 @@ lemma klBernoulli_pos
     rw [log_div h1mθ_ne h1mθ'_ne, log_div h1mθ'_ne h1mθ_ne]; ring]
   nlinarith
 
+
+/--
+[klBernoulli_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_1.lean)
+-/
+public abbrev klBernoulli_pos := @_root_.klBernoulli_pos_path
+
 /--
 [problem_5_1b](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Problem_5_1.lean)
 -/
 @[path]
-lemma problem_5_1b
+private lemma problem_5_1b_path
   {θ θ' : ℝ}
 -- given
   (hθ : 0 < θ)
@@ -76,7 +91,7 @@ lemma problem_5_1b
   by_cases heq : θ = θ'
   · subst heq
     exact ⟨1, one_pos, by unfold klBernoulli; simp⟩
-  · have hkl := klBernoulli_pos hθ hθ1 hθ' hθ'1 heq
+  · have hkl := klBernoulli_pos_path hθ hθ1 hθ' hθ'1 heq
     have hsq : 0 < (θ - θ') ^ 2 := by
       have : θ - θ' ≠ 0 := sub_ne_zero.mpr heq
       positivity
@@ -86,3 +101,4 @@ lemma problem_5_1b
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

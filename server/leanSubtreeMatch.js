@@ -103,6 +103,9 @@ function someNode(node, pred) {
 }
 
 /** True when `query` matches `doc` or any of its subtrees. */
-export function matchesSubtree(query, doc) {
-  return someNode(doc, (node) => matchAt(query, node, new Map()));
+export function matchesSubtree(query, doc, accepts) {
+  return someNode(doc, (node) => {
+    const env = new Map();
+    return matchAt(query, node, env) && (!accepts || accepts(env));
+  });
 }

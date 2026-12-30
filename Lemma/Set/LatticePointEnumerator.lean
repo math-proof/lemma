@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Geometry.LatticePointEnumerator
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Geometry.LatticePointEnumerator
 open scoped Pointwise
 open LatticePointEnumerator
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LatticePointEnumerator
 
 /--
 [mem_stdLattice_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
 -/
 @[path]
-lemma mem_stdLattice_iff
+private lemma main
   {d : ℕ}
   {x : Fin d → ℝ} :
 -- imply
@@ -21,30 +22,36 @@ lemma mem_stdLattice_iff
   rw [(Pi.basisFun ℝ (Fin d)).mem_span_iff_repr_mem ℤ x]
   simp [Pi.basisFun_repr]
 
-end LatticePointEnumerator
 
-namespace LatticePointEnumerator
+/--
+[mem_stdLattice_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
+-/
+public abbrev LatticePointEnumerator.mem_stdLattice_iff := @_root_.main
+
 
 /--
 [zero_mem_stdLattice](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
 -/
 @[path]
-lemma zero_mem_stdLattice
+private lemma zero_mem_stdLattice_path
   {d : ℕ} :
 -- imply
   (0 : Fin d → ℝ) ∈ stdLattice d :=
 -- proof
   Submodule.zero_mem _
 
-end LatticePointEnumerator
 
-namespace LatticePointEnumerator
+/--
+[zero_mem_stdLattice](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
+-/
+public abbrev LatticePointEnumerator.zero_mem_stdLattice := @_root_.zero_mem_stdLattice_path
+
 
 /--
 [latticeEnumerator_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
 -/
 @[path]
-lemma latticeEnumerator_empty
+private lemma latticeEnumerator_empty_path
   {d : ℕ}
   {t : ℝ} :
 -- imply
@@ -52,15 +59,18 @@ lemma latticeEnumerator_empty
 -- proof
   simp [latticeEnumerator, latticePointSet]
 
-end LatticePointEnumerator
 
-namespace LatticePointEnumerator
+/--
+[latticeEnumerator_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
+-/
+public abbrev LatticePointEnumerator.latticeEnumerator_empty := @_root_.latticeEnumerator_empty_path
+
 
 /--
 [translatedLatticeEnumerator_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
 -/
 @[path]
-lemma translatedLatticeEnumerator_empty
+private lemma translatedLatticeEnumerator_empty_path
   {d : ℕ}
   {t : ℝ}
   {x : Fin d → ℝ} :
@@ -69,15 +79,18 @@ lemma translatedLatticeEnumerator_empty
 -- proof
   simp [translatedLatticeEnumerator, translatedLatticePointSet]
 
-end LatticePointEnumerator
 
-namespace LatticePointEnumerator
+/--
+[translatedLatticeEnumerator_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
+-/
+public abbrev LatticePointEnumerator.translatedLatticeEnumerator_empty := @_root_.translatedLatticeEnumerator_empty_path
+
 
 /--
 [finite_latticePointSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
 -/
 @[path]
-lemma finite_latticePointSet
+private lemma finite_latticePointSet_path
   {d : ℕ}
   {P : Set (Fin d → ℝ)}
   {t : ℝ}
@@ -89,15 +102,18 @@ lemma finite_latticePointSet
   unfold latticePointSet stdLattice
   exact ZSpan.setFinite_inter (Pi.basisFun ℝ (Fin d)) (hb.smul₀ t)
 
-end LatticePointEnumerator
 
-namespace LatticePointEnumerator
+/--
+[finite_latticePointSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
+-/
+public abbrev LatticePointEnumerator.finite_latticePointSet := @_root_.finite_latticePointSet_path
+
 
 /--
 [finite_latticePointSetPos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
 -/
 @[path]
-lemma finite_latticePointSetPos
+private lemma finite_latticePointSetPos_path
   {d : ℕ}
   {P : Set (Fin d → ℝ)}
   {t : {t : ℝ // 0 < t}}
@@ -106,17 +122,20 @@ lemma finite_latticePointSetPos
 -- imply
   Set.Finite (latticePointSetPos d P t) :=
 -- proof
-  finite_latticePointSet d P t.val hb
+  finite_latticePointSet_path d P t.val hb
 
-end LatticePointEnumerator
 
-namespace LatticePointEnumerator
+/--
+[finite_latticePointSetPos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
+-/
+public abbrev LatticePointEnumerator.finite_latticePointSetPos := @_root_.finite_latticePointSetPos_path
+
 
 /--
 [finite_translatedLatticePointSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
 -/
 @[path]
-lemma finite_translatedLatticePointSet
+private lemma finite_translatedLatticePointSet_path
   {d : ℕ}
   {P : Set (Fin d → ℝ)}
   {t : ℝ}
@@ -129,15 +148,18 @@ lemma finite_translatedLatticePointSet
   unfold translatedLatticePointSet stdLattice
   exact ZSpan.setFinite_inter _ ((hb.smul₀ t).add (Set.finite_singleton x).isBounded)
 
-end LatticePointEnumerator
 
-namespace LatticePointEnumerator
+/--
+[finite_translatedLatticePointSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
+-/
+public abbrev LatticePointEnumerator.finite_translatedLatticePointSet := @_root_.finite_translatedLatticePointSet_path
+
 
 /--
 [finite_translatedLatticePointSetPos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/LatticePointEnumerator.lean)
 -/
 @[path]
-lemma finite_translatedLatticePointSetPos
+private lemma finite_translatedLatticePointSetPos_path
   {d : ℕ}
   {P : Set (Fin d → ℝ)}
   {t : {t : ℝ // 0 < t}}
@@ -147,10 +169,8 @@ lemma finite_translatedLatticePointSetPos
 -- imply
   Set.Finite (translatedLatticePointSetPos d P t x) :=
 -- proof
-  finite_translatedLatticePointSet d P t.val x hb
-
-end LatticePointEnumerator
+  finite_translatedLatticePointSet_path d P t.val x hb
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

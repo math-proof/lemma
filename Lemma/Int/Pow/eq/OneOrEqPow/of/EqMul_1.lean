@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.CoxeterGroup.ParabolicSubgroups
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.ParabolicSubgroups
 open Function Set CoxeterSystem
 open CoxeterMatrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [zpow_eq_one_or_self_of_sq_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicSubgroups.lean)
 -/
 @[path]
-private lemma zpow_eq_one_or_self_of_sq_eq_one
+private lemma main
   [Group G]
   {x : G}
   {n : ℤ}
@@ -25,19 +28,23 @@ private lemma zpow_eq_one_or_self_of_sq_eq_one
   · right
     rw [show 2 * k + 1 = 2 * k + 1 from rfl]
     rw [zpow_add, zpow_mul, h_sq, one_zpow, one_mul, zpow_one]
-namespace CoxeterSystem
 open CoxeterMatrix
 variable {B : Type*} {W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 local prefix:100 "s" => cs.simple
 local prefix:100 "ℓ" => cs.length
 
-namespace CoxeterSystem
+
+/--
+[zpow_eq_one_or_self_of_sq_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicSubgroups.lean)
+-/
+public abbrev zpow_eq_one_or_self_of_sq_eq_one := @_root_.main
+
 
 /--
 [simple_ne_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicSubgroups.lean)
 -/
 @[path]
-private lemma simple_ne_one
+private lemma simple_ne_one_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -50,15 +57,18 @@ private lemma simple_ne_one
   rw [h, cs.length_one] at h1
   exact absurd h1 (by omega)
 
-end CoxeterSystem
 
-namespace CoxeterSystem
+/--
+[simple_ne_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicSubgroups.lean)
+-/
+public abbrev CoxeterSystem.CoxeterSystem.simple_ne_one := @_root_.simple_ne_one_path
+
 
 /--
 [mul_simple_ne_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicSubgroups.lean)
 -/
 @[path]
-private lemma mul_simple_ne_self
+private lemma mul_simple_ne_self_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -72,15 +82,18 @@ private lemma mul_simple_ne_self
   rw [← h] at this
   exact this rfl
 
-end CoxeterSystem
 
-namespace CoxeterSystem
+/--
+[mul_simple_ne_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicSubgroups.lean)
+-/
+public abbrev CoxeterSystem.CoxeterSystem.mul_simple_ne_self := @_root_.mul_simple_ne_self_path
+
 
 /--
 [parabolicSubgroup_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicSubgroups.lean)
 -/
 @[path]
-private lemma parabolicSubgroup_mono
+private lemma parabolicSubgroup_mono_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -92,8 +105,6 @@ private lemma parabolicSubgroup_mono
 -- proof
   Subgroup.closure_mono (Set.image_mono h)
 
-end CoxeterSystem
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

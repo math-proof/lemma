@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.RealAnalysis.code.Sequences.Subsequences
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.RealAnalysis.code.Sequences.Subsequences
 open Sequences
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Sequences
 
 /--
 [bolzano_weierstrass](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Subsequences.lean)
 -/
 @[path]
-lemma bolzano_weierstrass
+private lemma main
   {x : ℕ → ℝ}
 -- given
   (hb : Bornology.IsBounded (Set.range x)) :
@@ -20,15 +21,19 @@ lemma bolzano_weierstrass
   obtain ⟨a, _, φ, hφ, ha⟩ := tendsto_subseq_of_bounded hb (fun n => Set.mem_range_self n)
   exact ⟨φ, hφ, a, ha⟩
 
-end Sequences
 
-namespace Sequences
+/--
+[bolzano_weierstrass](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Subsequences.lean)
+-/
+public abbrev Sequences.bolzano_weierstrass := @_root_.main
+
+
 
 /--
 [subseq_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Subsequences.lean)
 -/
 @[path]
-lemma subseq_tendsto
+private lemma subseq_tendsto_path
   {x : ℕ → ℝ}
   {L : ℝ}
   {φ : ℕ → ℕ}
@@ -40,7 +45,6 @@ lemma subseq_tendsto
 -- proof
   hx.comp hφ.tendsto_atTop
 
-end Sequences
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

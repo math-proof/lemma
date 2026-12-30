@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.GeneralizedLucas
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.GeneralizedLucas
 open Finset
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [kGeneralizedLucas_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
 -/
 @[path]
-lemma kGeneralizedLucas_zero
+private lemma main
   {k : ℕ}
 -- given
   (hk : 2 ≤ k)
@@ -38,15 +39,18 @@ lemma kGeneralizedLucas_zero
   change (if k - 2 + 2 = k then (2 : ℕ) else if k - 2 + 1 = k then (1 : ℕ) else (0 : ℕ)) = 2
   exact ite_eq_left h2
 
-end Nat
 
-namespace Nat
+/--
+[kGeneralizedLucas_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
+-/
+public abbrev Nat.kGeneralizedLucas_zero := @_root_.main
+
 
 /--
 [kGeneralizedLucas_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
 -/
 @[path]
-lemma kGeneralizedLucas_one
+private lemma kGeneralizedLucas_one_path
   {k : ℕ}
 -- given
   (hk : 2 ≤ k)
@@ -74,15 +78,18 @@ lemma kGeneralizedLucas_one
   change (if k - 1 + 2 = k then (2 : ℕ) else if k - 1 + 1 = k then (1 : ℕ) else (0 : ℕ)) = 1
   rw [ite_eq_right hne1, ite_eq_left heq2]
 
-end Nat
 
-namespace Nat
+/--
+[kGeneralizedLucas_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
+-/
+public abbrev Nat.kGeneralizedLucas_one := @_root_.kGeneralizedLucas_one_path
+
 
 /--
 [kGeneralizedLucas_neg_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
 -/
 @[path]
-lemma kGeneralizedLucas_neg_eq_zero
+private lemma kGeneralizedLucas_neg_eq_zero_path
   (k : ℕ)
 -- given
   (hk : 3 ≤ k)
@@ -114,15 +121,18 @@ lemma kGeneralizedLucas_neg_eq_zero
     else if (n - (2 - (k : ℤ))).toNat + 1 = k then (1 : ℕ) else (0 : ℕ)) = 0
   rw [ite_eq_right hne1, ite_eq_right hne2]
 
-end Nat
 
-namespace Nat
+/--
+[kGeneralizedLucas_neg_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
+-/
+public abbrev Nat.kGeneralizedLucas_neg_eq_zero := @_root_.kGeneralizedLucas_neg_eq_zero_path
+
 
 /--
 [kGeneralizedLucas_lower_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
 -/
 @[path]
-lemma kGeneralizedLucas_lower_zero
+private lemma kGeneralizedLucas_lower_zero_path
   {k : ℕ}
 -- given
   (hk : 3 ≤ k)
@@ -132,17 +142,20 @@ lemma kGeneralizedLucas_lower_zero
     0 := by
 -- proof
   have hn : (2 - (k : ℤ)) ≤ -1 := by omega
-  exact kGeneralizedLucas_neg_eq_zero k hk _ h hn
+  exact kGeneralizedLucas_neg_eq_zero_path k hk _ h hn
 
-end Nat
 
-namespace Nat
+/--
+[kGeneralizedLucas_lower_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
+-/
+public abbrev Nat.kGeneralizedLucas_lower_zero := @_root_.kGeneralizedLucas_lower_zero_path
+
 
 /--
 [kGeneralizedLucas_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucas.lean)
 -/
 @[path]
-lemma kGeneralizedLucas_recurrence
+private lemma kGeneralizedLucas_recurrence_path
   {k : ℕ}
   {n : ℤ}
 -- given
@@ -188,8 +201,6 @@ lemma kGeneralizedLucas_recurrence
     omega
   rw [hterm_eq]
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

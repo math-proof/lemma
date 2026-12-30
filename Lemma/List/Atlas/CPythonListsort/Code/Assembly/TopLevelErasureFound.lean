@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety.Part2
-import Lemma.List.Atlas.CPythonListsort.Code.Assembly.FoundNewRunSafety
-import Lemma.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasure
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety.Part2
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.FoundNewRunSafety
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasure
 open CPythonListsort
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CPythonListsort
 
 /--
 [erase_foundNewRunLoopTraced_of_mergeAt](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureFound.lean)
 -/
 @[path]
-lemma erase_foundNewRunLoopTraced_of_mergeAt
+private lemma main
   {κ : Type u}
   {ν : Type v}
 -- given
@@ -76,15 +77,18 @@ lemma erase_foundNewRunLoopTraced_of_mergeAt
         simp only [Option.map_some]
         rfl
 
-end CPythonListsort
 
-namespace CPythonListsort
+/--
+[erase_foundNewRunLoopTraced_of_mergeAt](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureFound.lean)
+-/
+public abbrev CPythonListsort.erase_foundNewRunLoopTraced_of_mergeAt := @_root_.main
+
 
 /--
 [erase_foundNewRunTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TopLevelErasureFound.lean)
 -/
 @[path]
-lemma erase_foundNewRunTraced
+private lemma erase_foundNewRunTraced_path
   {κ : Type u}
   {ν : Type v}
   {state : MergeState κ ν}
@@ -141,7 +145,7 @@ lemma erase_foundNewRunTraced
             (BitVec.ofNat 64 n2) state.listlen).stopped) = true :=
           hstopped
           simp only [hstopped']
-          exact erase_foundNewRunLoopTraced_of_mergeAt erase_mergeAtTraced
+          exact main erase_mergeAtTraced
             _ _ _
       · have hguard' : ¬
         ((!state.listlen.msb) && decide (state.basekeys ≤ top.base) &&
@@ -152,7 +156,6 @@ lemma erase_foundNewRunTraced
         simp only [hguard']
         rfl
 
-end CPythonListsort
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

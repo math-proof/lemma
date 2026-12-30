@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.EuclideanTSP
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.EuclideanTSP
 open EuclideanTSP
 open scoped Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace EuclideanTSP
 
 /--
 [tourLength_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma tourLength_nonneg
+private lemma main
   {n : ℕ}
   [NeZero n]
   {x : Fin n → E2}
@@ -21,15 +22,18 @@ lemma tourLength_nonneg
 -- proof
   Finset.sum_nonneg fun _ _ => dist_nonneg
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[tourLength_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.tourLength_nonneg := @_root_.main
+
 
 /--
 [shortestTour_le_tourLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma shortestTour_le_tourLength
+private lemma shortestTour_le_tourLength_path
   {n : ℕ}
   [NeZero n]
   {x : Fin n → E2}
@@ -37,34 +41,40 @@ lemma shortestTour_le_tourLength
 -- imply
   shortestTour x ≤ tourLength x σ :=
 -- proof
-  ciInf_le ⟨0, fun _ ⟨_, h⟩ => h ▸ tourLength_nonneg x _⟩ σ
+  ciInf_le ⟨0, fun _ ⟨_, h⟩ => h ▸ main x _⟩ σ
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[shortestTour_le_tourLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.shortestTour_le_tourLength := @_root_.shortestTour_le_tourLength_path
+
 
 /--
 [shortestTour_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma shortestTour_nonneg
+private lemma shortestTour_nonneg_path
   {n : ℕ}
   [NeZero n]
   {x : Fin n → E2} :
 -- imply
   0 ≤ shortestTour x :=
 -- proof
-  le_ciInf fun σ => tourLength_nonneg x σ
+  le_ciInf fun σ => main x σ
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[shortestTour_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.shortestTour_nonneg := @_root_.shortestTour_nonneg_path
+
 
 /--
 [cert_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma cert_nonneg
+private lemma cert_nonneg_path
   {n : ℕ}
   [NeZero n]
   {x : Fin n → E2}
@@ -75,15 +85,18 @@ lemma cert_nonneg
 -- proof
   unfold cert; positivity
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[cert_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.cert_nonneg := @_root_.cert_nonneg_path
+
 
 /--
 [sum_dist_succ_eq_tourLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma sum_dist_succ_eq_tourLength
+private lemma sum_dist_succ_eq_tourLength_path
   {n : ℕ}
   [NeZero n]
   {x : Fin n → E2}
@@ -94,15 +107,18 @@ lemma sum_dist_succ_eq_tourLength
   unfold tourLength
   exact Finset.sum_equiv σ.symm (fun _ => by simp) (fun i _ => by simp [Equiv.apply_symm_apply])
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[sum_dist_succ_eq_tourLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.sum_dist_succ_eq_tourLength := @_root_.sum_dist_succ_eq_tourLength_path
+
 
 /--
 [sum_dist_pred_eq_tourLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma sum_dist_pred_eq_tourLength
+private lemma sum_dist_pred_eq_tourLength_path
   {n : ℕ}
   [NeZero n]
   {x : Fin n → E2}
@@ -120,15 +136,18 @@ lemma sum_dist_pred_eq_tourLength
       rw [show (Equiv.addRight (-1 : Fin n)) j = j - 1 from
         show j + (-1) = j - 1 from (sub_eq_add_neg j 1).symm, sub_add_cancel]
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[sum_dist_pred_eq_tourLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.sum_dist_pred_eq_tourLength := @_root_.sum_dist_pred_eq_tourLength_path
+
 
 /--
 [sum_cert_eq_four_mul_tourLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma sum_cert_eq_four_mul_tourLength
+private lemma sum_cert_eq_four_mul_tourLength_path
   {n : ℕ}
   [NeZero n]
   {x : Fin n → E2}
@@ -137,18 +156,21 @@ lemma sum_cert_eq_four_mul_tourLength
   ∑ i : Fin n, cert x σ i = 4 * tourLength x σ := by
 -- proof
   simp only [cert, mul_add, Finset.sum_add_distrib, ← Finset.mul_sum]
-  rw [sum_dist_succ_eq_tourLength, sum_dist_pred_eq_tourLength]
+  rw [sum_dist_succ_eq_tourLength_path, sum_dist_pred_eq_tourLength_path]
   ring
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[sum_cert_eq_four_mul_tourLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.sum_cert_eq_four_mul_tourLength := @_root_.sum_cert_eq_four_mul_tourLength_path
+
 
 /--
 [tourLength_le_sum_cert](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma tourLength_le_sum_cert
+private lemma tourLength_le_sum_cert_path
   {n : ℕ}
   [NeZero n]
   {x : Fin n → E2}
@@ -156,17 +178,20 @@ lemma tourLength_le_sum_cert
 -- imply
   tourLength x σ ≤ ∑ i : Fin n, cert x σ i := by
 -- proof
-  rw [sum_cert_eq_four_mul_tourLength]; linarith [tourLength_nonneg x σ]
+  rw [sum_cert_eq_four_mul_tourLength_path]; linarith [main x σ]
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[tourLength_le_sum_cert](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.tourLength_le_sum_cert := @_root_.tourLength_le_sum_cert_path
+
 
 /--
 [cyclicSucc_eq_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma cyclicSucc_eq_add_one
+private lemma cyclicSucc_eq_add_one_path
   {n : ℕ}
   [NeZero n]
   {m : ℕ}
@@ -177,15 +202,18 @@ lemma cyclicSucc_eq_add_one
 -- proof
   ext; simp [SpaceFillingCurve.cyclicSucc, Fin.val_add]
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[cyclicSucc_eq_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.cyclicSucc_eq_add_one := @_root_.cyclicSucc_eq_add_one_path
+
 
 /--
 [space_filling_curve_heuristic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma space_filling_curve_heuristic
+private lemma space_filling_curve_heuristic_path
   {n : ℕ}
   [NeZero n] :
 -- imply
@@ -201,19 +229,22 @@ lemma space_filling_curve_heuristic
   have heq : ∀ i : Fin m, dist (x (σ i)) (x (σ (i + 1))) ^ 2 =
     ‖x (σ i) - x (σ (SpaceFillingCurve.cyclicSucc i))‖ ^ 2 := by
     intro i
-    rw [← cyclicSucc_eq_add_one, dist_eq_norm]
+    rw [← cyclicSucc_eq_add_one_path, dist_eq_norm]
   simp_rw [heq]
   linarith [le_max_left C 1]
 
-end EuclideanTSP
 
-namespace EuclideanTSP
+/--
+[space_filling_curve_heuristic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
+-/
+public abbrev EuclideanTSP.space_filling_curve_heuristic := @_root_.space_filling_curve_heuristic_path
+
 
 /--
 [sum_sq_cert_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/EuclideanTSP.lean)
 -/
 @[path]
-lemma sum_sq_cert_le
+private lemma sum_sq_cert_le_path
   {n : ℕ}
   [NeZero n]
   {C : ℝ}
@@ -261,7 +292,6 @@ that the shortest tour is `1`-Lipschitz with respect to changes on a subset of i
 bounded by $\sum_{i : x_i \ne y_i} \alpha_i$, and the weights satisfy $\sum_i \alpha_i^2 \le C$
 for a universal constant $C$. -/
 
-end EuclideanTSP
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

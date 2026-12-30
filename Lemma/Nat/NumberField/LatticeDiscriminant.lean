@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.NumberField.LatticeDiscriminant
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.NumberField.LatticeDiscriminant
 open scoped Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [discr_mem_latticeDiscriminant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma discr_mem_latticeDiscriminant
+private lemma main
   [CommRing A] [Field K] [Algebra A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L]
   {M : Submodule A L}
@@ -20,11 +23,17 @@ lemma discr_mem_latticeDiscriminant
 -- proof
   Submodule.subset_span ⟨b, hb, rfl⟩
 
+
+/--
+[discr_mem_latticeDiscriminant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
+-/
+public abbrev discr_mem_latticeDiscriminant := @_root_.main
+
 /--
 [latticeDiscriminant_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma latticeDiscriminant_mono
+private lemma latticeDiscriminant_mono_path
   [CommRing A] [Field K] [Algebra A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L]
   {M N : Submodule A L}
@@ -37,11 +46,17 @@ lemma latticeDiscriminant_mono
   rintro d ⟨b, hb, rfl⟩
   exact ⟨b, fun i ↦ h (hb i), rfl⟩
 
+
+/--
+[latticeDiscriminant_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
+-/
+public abbrev latticeDiscriminant_mono := @_root_.latticeDiscriminant_mono_path
+
 /--
 [latticeDiscriminant_le_span_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma latticeDiscriminant_le_span_singleton
+private lemma latticeDiscriminant_le_span_singleton_path
   [CommRing A] [Field K] [Algebra A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L]
   (bK : Module.Basis (Fin (Module.finrank K L)) K L)
@@ -85,11 +100,17 @@ lemma latticeDiscriminant_le_span_singleton
     ← Algebra.smul_def]
   exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_singleton _))
 
+
+/--
+[latticeDiscriminant_le_span_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
+-/
+public abbrev latticeDiscriminant_le_span_singleton := @_root_.latticeDiscriminant_le_span_singleton_path
+
 /--
 [latticeDiscriminant_isFractional](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma latticeDiscriminant_isFractional
+private lemma latticeDiscriminant_isFractional_path
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L]
   {M : Submodule A L}
@@ -103,14 +124,20 @@ lemma latticeDiscriminant_isFractional
     ((FractionalIdeal.spanSingleton (nonZeroDivisors A)
       (Algebra.discr K (bN : Fin _ → L))) : Submodule A K) := by
     rw [FractionalIdeal.coe_spanSingleton]
-    exact latticeDiscriminant_le_span_singleton (A := A) (K := K) bN M hMN
+    exact latticeDiscriminant_le_span_singleton_path (A := A) (K := K) bN M hMN
   exact FractionalIdeal.isFractional_of_le hle
+
+
+/--
+[latticeDiscriminant_isFractional](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
+-/
+public abbrev latticeDiscriminant_isFractional := @_root_.latticeDiscriminant_isFractional_path
 
 /--
 [latticeDiscriminant_ne_bot_of_basis](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma latticeDiscriminant_ne_bot_of_basis
+private lemma latticeDiscriminant_ne_bot_of_basis_path
   [CommRing A] [Field K] [Algebra A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L] [Algebra.IsSeparable K L]
   {M : Submodule A L}
@@ -122,18 +149,24 @@ lemma latticeDiscriminant_ne_bot_of_basis
 -- proof
   have hmem : Algebra.discr K (bK : Fin _ → L) ∈
     latticeDiscriminant A K M :=
-    discr_mem_latticeDiscriminant (A := A) (K := K)
+    main (A := A) (K := K)
       (fun i => hKM (Set.mem_range_self i))
   intro hbot
   rw [hbot] at hmem
   simp only [Submodule.mem_bot] at hmem
   exact Algebra.discr_not_zero_of_basis K bK hmem
 
+
+/--
+[latticeDiscriminant_ne_bot_of_basis](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
+-/
+public abbrev latticeDiscriminant_ne_bot_of_basis := @_root_.latticeDiscriminant_ne_bot_of_basis_path
+
 /--
 [latticeDiscriminant_isFractional_and_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma latticeDiscriminant_isFractional_and_ne_bot
+private lemma latticeDiscriminant_isFractional_and_ne_bot_path
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L] [Algebra.IsSeparable K L]
   {M : Submodule A L}
@@ -145,14 +178,20 @@ lemma latticeDiscriminant_isFractional_and_ne_bot
   IsFractional (nonZeroDivisors A) (latticeDiscriminant A K M) ∧
     latticeDiscriminant A K M ≠ ⊥ :=
 -- proof
-  ⟨latticeDiscriminant_isFractional (M := M) (bN := bN) hMN,
-    latticeDiscriminant_ne_bot_of_basis (M := M) (bK := bK) hKM⟩
+  ⟨latticeDiscriminant_isFractional_path (M := M) (bN := bN) hMN,
+    latticeDiscriminant_ne_bot_of_basis_path (M := M) (bK := bK) hKM⟩
+
+
+/--
+[latticeDiscriminant_isFractional_and_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
+-/
+public abbrev latticeDiscriminant_isFractional_and_ne_bot := @_root_.latticeDiscriminant_isFractional_and_ne_bot_path
 
 /--
 [latticeDiscriminant_eq_span_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma latticeDiscriminant_eq_span_singleton
+private lemma latticeDiscriminant_eq_span_singleton_path
   [CommRing A] [Field K] [Algebra A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L]
   (bK : Module.Basis (Fin (Module.finrank K L)) K L)
@@ -165,18 +204,24 @@ lemma latticeDiscriminant_eq_span_singleton
     Submodule.span A {Algebra.discr K (bK : Fin _ → L)} := by
 -- proof
   apply le_antisymm
-  · exact latticeDiscriminant_le_span_singleton (A := A) (K := K) bK M hM_le
+  · exact latticeDiscriminant_le_span_singleton_path (A := A) (K := K) bK M hM_le
   · apply Submodule.span_le.mpr
     intro d hd
     rw [Set.mem_singleton_iff.mp hd]
-    exact discr_mem_latticeDiscriminant (A := A) (K := K)
+    exact main (A := A) (K := K)
       fun i => hM_ge (Set.mem_range_self i)
+
+
+/--
+[latticeDiscriminant_eq_span_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
+-/
+public abbrev latticeDiscriminant_eq_span_singleton := @_root_.latticeDiscriminant_eq_span_singleton_path
 
 /--
 [latticeDiscriminant_eq_imp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma latticeDiscriminant_eq_imp_eq
+private lemma latticeDiscriminant_eq_imp_eq_path
   [CommRing A] [Field K] [Algebra A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L] [Algebra.IsSeparable K L]
 -- given
@@ -228,10 +273,10 @@ lemma latticeDiscriminant_eq_imp_eq
     exact (RingHom.map_det (algebraMap A K) PA).symm
   have hD_eq : latticeDiscriminant A K M =
     Submodule.span A {Algebra.discr K (bK : Fin _ → L)} :=
-    latticeDiscriminant_eq_span_singleton (A := A) (K := K) bK M hM_le hM_ge
+    latticeDiscriminant_eq_span_singleton_path (A := A) (K := K) bK M hM_le hM_ge
   have hD'_eq : latticeDiscriminant A K M' =
     Submodule.span A {Algebra.discr K (bK' : Fin _ → L)} :=
-    latticeDiscriminant_eq_span_singleton (A := A) (K := K) bK' M' hM'_le hM'_ge
+    latticeDiscriminant_eq_span_singleton_path (A := A) (K := K) bK' M' hM'_le hM'_ge
   have hbK_in : Algebra.discr K (bK : Fin _ → L) ∈
     Submodule.span A {Algebra.discr K (bK' : Fin _ → L)} := by
     rw [← hD'_eq, hD, hD_eq]
@@ -302,11 +347,17 @@ lemma latticeDiscriminant_eq_imp_eq
     exact Submodule.smul_mem _ _ (hM'_ge (Set.mem_range_self k))
   exact le_antisymm hle hM_le_M'
 
+
+/--
+[latticeDiscriminant_eq_imp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
+-/
+public abbrev latticeDiscriminant_eq_imp_eq := @_root_.latticeDiscriminant_eq_imp_eq_path
+
 /--
 [latticeDiscriminant_eq_imp_eq_of_isFractionRing](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean)
 -/
 @[path]
-lemma latticeDiscriminant_eq_imp_eq_of_isFractionRing
+private lemma latticeDiscriminant_eq_imp_eq_of_isFractionRing_path
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
   {L : Type u} [Field L] [Algebra K L] [Algebra A L] [FiniteDimensional K L] [hAKL : IsScalarTower A K L] [Algebra.IsSeparable K L]
   {M M' : Submodule A L}
@@ -321,9 +372,9 @@ lemma latticeDiscriminant_eq_imp_eq_of_isFractionRing
 -- imply
   M' = M :=
 -- proof
-  latticeDiscriminant_eq_imp_eq (A := A) (K := K)
+  latticeDiscriminant_eq_imp_eq_path (A := A) (K := K)
     (IsFractionRing.injective A K) M M' hle bK hM_le hM_ge bK' hM'_le hM'_ge hD
 
 
 -- created on 2026-10-20
--- updated on 2026-10-29
+-- updated on 2026-12-30

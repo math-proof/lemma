@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.NumberTheory.FunctionField.AdeleRing
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.NumberTheory.FunctionField.AdeleRing
 open scoped RestrictedProduct
 open FunctionFieldAdeleRing
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FunctionFieldAdeleRing
 
 /--
 [ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FunctionField/AdeleRing.lean)
 -/
 @[path]
-lemma ext
+private lemma main
   [Field F]
   {O : P → ValuationSubring F}
   {a b : FunctionFieldAdeleRing F P O}
@@ -22,15 +23,18 @@ lemma ext
 -- proof
   Subtype.ext <| funext h
 
-end FunctionFieldAdeleRing
 
-namespace FunctionFieldAdeleRing
+/--
+[ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FunctionField/AdeleRing.lean)
+-/
+public abbrev FunctionFieldAdeleRing.ext := @_root_.main
+
 
 /--
 [mem_valuationSubring_cofinitely](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FunctionField/AdeleRing.lean)
 -/
 @[path]
-lemma mem_valuationSubring_cofinitely
+private lemma mem_valuationSubring_cofinitely_path
   [Field F]
   {O : P → ValuationSubring F}
   {a : FunctionFieldAdeleRing F P O} :
@@ -39,8 +43,6 @@ lemma mem_valuationSubring_cofinitely
 -- proof
   a.2
 
-end FunctionFieldAdeleRing
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

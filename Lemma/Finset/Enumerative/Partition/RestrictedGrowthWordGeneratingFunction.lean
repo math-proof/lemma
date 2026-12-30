@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.Partition.RestrictedGrowthWordGeneratingFunction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.Partition.RestrictedGrowthWordGeneratingFunction
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [rgw_from_cons_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_from_cons_iff (k n m : ℕ) (a : Fin k) (w : Fin n → Fin k) :
+private lemma main (k n m : ℕ) (a : Fin k) (w : Fin n → Fin k) :
   rgwFrom m (Fin.cons (α := fun _ => Fin k) a w) ↔
     (a : ℕ) ≤ m ∧ rgwFrom (max m ((a : ℕ) + 1)) w := by
   unfold rgwFrom
@@ -48,15 +49,18 @@ private lemma rgw_from_cons_iff (k n m : ℕ) (a : Fin k) (w : Fin n → Fin k) 
         · exact Or.inr ⟨0, Fin.succ_pos i, by rwa [Fin.cons_zero]⟩
       · exact Or.inr ⟨j'.succ, by rwa [Fin.succ_lt_succ_iff], by rwa [Fin.cons_succ]⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_from_cons_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_from_cons_iff := @_root_.main
+
 
 /--
 [rgw_card_cons_fiber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_card_cons_fiber (k n : ℕ) (a b : Fin k) (w : Fin n → Fin k) :
+private lemma rgw_card_cons_fiber_path (k n : ℕ) (a b : Fin k) (w : Fin n → Fin k) :
   Nat.card {i : Fin (n+1) // Fin.cons (α := fun _ => Fin k) a w i = b} =
     (if a = b then 1 else 0) + Nat.card {i : Fin n // w i = b} := by
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
@@ -64,15 +68,18 @@ private lemma rgw_card_cons_fiber (k n : ℕ) (a b : Fin k) (w : Fin n → Fin k
   simp only [Fin.cons_zero, Fin.cons_succ]
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_card_cons_fiber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_card_cons_fiber := @_root_.rgw_card_cons_fiber_path
+
 
 /--
 [rgw_count_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_count_zero (k m : ℕ) (e : Fin k → ℕ) :
+private lemma rgw_count_zero_path (k m : ℕ) (e : Fin k → ℕ) :
   rgwCount k 0 m e = (if ∀ a, e a = 0 then 1 else 0) := by
   unfold rgwCount
   have hempty : ∀ u : Fin 0 → Fin k,
@@ -96,15 +103,18 @@ private lemma rgw_count_zero (k m : ℕ) (e : Fin k → ℕ) :
   · rw [ite_eq_right h, Nat.card_eq_zero]
     exact Or.inl ⟨fun ⟨u, hu⟩ => h ((hempty u).mp hu)⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_count_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_count_zero := @_root_.rgw_count_zero_path
+
 
 /--
 [rgw_fiber_pred_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_fiber_pred_pos (k n m : ℕ) (e : Fin k → ℕ) (a : Fin k)
+private lemma rgw_fiber_pred_pos_path (k n m : ℕ) (e : Fin k → ℕ) (a : Fin k)
   (ha : (a : ℕ) ≤ m) (he : 1 ≤ e a) (w : Fin n → Fin k) :
   (rgwFrom m (Fin.cons (α := fun _ => Fin k) a w) ∧
     ∀ b, Nat.card {i : Fin (n+1) // Fin.cons (α := fun _ => Fin k) a w i = b} = e b) ↔
@@ -120,27 +130,30 @@ private lemma rgw_fiber_pred_pos (k n m : ℕ) (e : Fin k → ℕ) (a : Fin k)
       omega
     · have hne : b ≠ a := fun h => hab h.symm
       simp only [Function.update_of_ne hne, hab, ↓reduceIte, zero_add]
-  rw [rgw_from_cons_iff]
+  rw [main]
   constructor
   · rintro ⟨⟨-, hgr⟩, hcard⟩
     refine ⟨hgr, fun b => ?_⟩
     have hb := hcard b
-    rw [rgw_card_cons_fiber] at hb
+    rw [rgw_card_cons_fiber_path] at hb
     exact (hmul b).mp hb
   · rintro ⟨hgr, hcard⟩
     refine ⟨⟨ha, hgr⟩, fun b => ?_⟩
-    rw [rgw_card_cons_fiber]
+    rw [rgw_card_cons_fiber_path]
     exact (hmul b).mpr (hcard b)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_fiber_pred_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_fiber_pred_pos := @_root_.rgw_fiber_pred_pos_path
+
 
 /--
 [rgw_split_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_split_pred (k n m : ℕ) (e : Fin k → ℕ) (u : Fin (n + 1) → Fin k) :
+private lemma rgw_split_pred_path (k n m : ℕ) (e : Fin k → ℕ) (u : Fin (n + 1) → Fin k) :
   (rgwFrom m u ∧ ∀ b, Nat.card {i : Fin (n+1) // u i = b} = e b) ↔
   (rgwFrom m (Fin.cons (α := fun _ => Fin k) (rgwSplitEquiv k n u).1
     (rgwSplitEquiv k n u).2) ∧
@@ -152,15 +165,18 @@ private lemma rgw_split_pred (k n m : ℕ) (e : Fin k → ℕ) (u : Fin (n + 1) 
     (rgwSplitEquiv k n).symm_apply_apply u
   rw [h]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_split_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_split_pred := @_root_.rgw_split_pred_path
+
 
 /--
 [rgw_count_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_count_succ (k n m : ℕ) (e : Fin k → ℕ) :
+private lemma rgw_count_succ_path (k n m : ℕ) (e : Fin k → ℕ) :
   rgwCount k (n+1) m e = ∑ a : Fin k,
     (if (a : ℕ) ≤ m ∧ 1 ≤ e a then
       rgwCount k n (max m ((a : ℕ)+1)) (Function.update e a (e a - 1)) else 0) := by
@@ -169,7 +185,7 @@ private lemma rgw_count_succ (k n m : ℕ) (e : Fin k → ℕ) :
     (a : Fin k) × {w : Fin n → Fin k //
       rgwFrom m (Fin.cons (α := fun _ => Fin k) a w) ∧
       ∀ b, Nat.card {i : Fin (n+1) // Fin.cons (α := fun _ => Fin k) a w i = b} = e b} :=
-    (Equiv.subtypeEquiv (rgwSplitEquiv k n) (fun u => rgw_split_pred k n m e u)).trans
+    (Equiv.subtypeEquiv (rgwSplitEquiv k n) (fun u => rgw_split_pred_path k n m e u)).trans
       (Equiv.subtypeProdEquivSigmaSubtype _)
   unfold rgwCount
   rw [Nat.card_congr hpair, Nat.card_sigma]
@@ -181,7 +197,7 @@ private lemma rgw_count_succ (k n m : ℕ) (e : Fin k → ℕ) :
     apply Nat.card_congr
     apply Equiv.subtypeEquivRight
     intro w
-    exact rgw_fiber_pred_pos k n m e a ha he w
+    exact rgw_fiber_pred_pos_path k n m e a ha he w
   · rw [ite_eq_right hcon]
     rw [Nat.card_eq_zero]
     refine Or.inl ⟨?_⟩
@@ -189,22 +205,25 @@ private lemma rgw_count_succ (k n m : ℕ) (e : Fin k → ℕ) :
     by_cases ham : (a : ℕ) ≤ m
     · have he : e a = 0 := by omega
       have haa := hmul a
-      rw [rgw_card_cons_fiber] at haa
+      rw [rgw_card_cons_fiber_path] at haa
       have h1 : (if a = a then (1 : ℕ) else 0) = 1 := ite_eq_left rfl
       rw [h1] at haa
       omega
-    · rw [rgw_from_cons_iff] at hgr
+    · rw [main] at hgr
       exact ham hgr.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_count_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_count_succ := @_root_.rgw_count_succ_path
+
 
 /--
 [rgw_finsupp_sum_tsub_single_a](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_finsupp_sum_tsub_single_a (k : ℕ) (c : Fin k →₀ ℕ) (a : Fin k)
+private lemma rgw_finsupp_sum_tsub_single_a_path (k : ℕ) (c : Fin k →₀ ℕ) (a : Fin k)
   (h : 1 ≤ c a) :
   (c - Finsupp.single a (1 : ℕ)).sum (fun _ x => x) + 1 = c.sum (fun _ x => x) := by
   have hle : Finsupp.single a (1 : ℕ) ≤ c := Finsupp.single_le_iff.mpr h
@@ -222,15 +241,18 @@ private lemma rgw_finsupp_sum_tsub_single_a (k : ℕ) (c : Fin k →₀ ℕ) (a 
     Finsupp.sum_single_index rfl
   rwa [h2] at hsum
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_finsupp_sum_tsub_single_a](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_finsupp_sum_tsub_single_a := @_root_.rgw_finsupp_sum_tsub_single_a_path
+
 
 /--
 [rgw_finsupp_sum_tsub_single_b](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_finsupp_sum_tsub_single_b (k : ℕ) (c : Fin k →₀ ℕ)
+private lemma rgw_finsupp_sum_tsub_single_b_path (k : ℕ) (c : Fin k →₀ ℕ)
   (h : c.sum (fun _ x => x) = 0) : c = 0 := by
   have hfin : ∑ i : Fin k, c i = 0 := by
     have hft := Finsupp.sum_fintype c (fun _ x => x) (fun _ => rfl)
@@ -242,49 +264,58 @@ private lemma rgw_finsupp_sum_tsub_single_b (k : ℕ) (c : Fin k →₀ ℕ)
   intro a
   simpa using hall a (Finset.mem_univ a)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_finsupp_sum_tsub_single_b](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_finsupp_sum_tsub_single_b := @_root_.rgw_finsupp_sum_tsub_single_b_path
+
 
 /--
 [rgw_shift_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_shift_lt (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k) (h : (a : ℕ) < m) :
+private lemma rgw_shift_lt_path (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k) (h : (a : ℕ) < m) :
   rgwShift k m c a = c a := by
   unfold rgwShift
   rw [ite_eq_right (Nat.not_le.mpr h), add_zero]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_shift_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_shift_lt := @_root_.rgw_shift_lt_path
+
 
 /--
 [rgw_shift_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_shift_ge (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k) (h : m ≤ (a : ℕ)) :
+private lemma rgw_shift_ge_path (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k) (h : m ≤ (a : ℕ)) :
   rgwShift k m c a = c a + 1 := by
   unfold rgwShift
   rw [ite_eq_left h]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_shift_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_shift_ge := @_root_.rgw_shift_ge_path
+
 
 /--
 [rgw_shift_update_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_shift_update_lt (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k)
+private lemma rgw_shift_update_lt_path (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k)
   (h : (a : ℕ) < m) :
   Function.update (rgwShift k m c) a (rgwShift k m c a - 1) =
     rgwShift k m (c - Finsupp.single a (1 : ℕ)) := by
   funext b
   by_cases hab : b = a
   · rw [hab]
-    rw [Function.update_self, rgw_shift_lt k m c a h,
-      rgw_shift_lt k m (c - Finsupp.single a (1 : ℕ)) a h,
+    rw [Function.update_self, rgw_shift_lt_path k m c a h,
+      rgw_shift_lt_path k m (c - Finsupp.single a (1 : ℕ)) a h,
       Finsupp.tsub_apply, Finsupp.single_eq_same]
   · rw [Function.update_of_ne hab]
     have hts : ((c - Finsupp.single a (1 : ℕ)) : Fin k →₀ ℕ) b = c b := by
@@ -292,22 +323,25 @@ private lemma rgw_shift_update_lt (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k)
     unfold rgwShift
     rw [hts]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_shift_update_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_shift_update_lt := @_root_.rgw_shift_update_lt_path
+
 
 /--
 [rgw_shift_update_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_shift_update_eq (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k)
+private lemma rgw_shift_update_eq_path (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k)
   (hm : (a : ℕ) = m) :
   Function.update (rgwShift k m c) a (rgwShift k m c a - 1) =
     rgwShift k (m + 1) c := by
   funext b
   by_cases hab : b = a
   · rw [hab]
-    rw [Function.update_self, rgw_shift_ge k m c a hm.symm.le]
+    rw [Function.update_self, rgw_shift_ge_path k m c a hm.symm.le]
     have h1 : ¬ (m + 1 ≤ (a : ℕ)) := by omega
     unfold rgwShift
     rw [ite_eq_right h1, add_zero]
@@ -321,30 +355,36 @@ private lemma rgw_shift_update_eq (k m : ℕ) (c : Fin k →₀ ℕ) (a : Fin k)
     · have hmb2 : ¬ (m + 1 ≤ (b : ℕ)) := by omega
       rw [ite_eq_right hmb, ite_eq_right hmb2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_shift_update_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_shift_update_eq := @_root_.rgw_shift_update_eq_path
+
 
 /--
 [rgw_shift_top_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_shift_top_zero (k : ℕ) (a : Fin k) :
+private lemma rgw_shift_top_zero_path (k : ℕ) (a : Fin k) :
   rgwShift k k 0 a = 0 := by
   unfold rgwShift
   have h : ¬ (k ≤ (a : ℕ)) := Nat.not_le.mpr (Fin.is_lt a)
   rw [ite_eq_right h, add_zero]
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_shift_top_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_shift_top_zero := @_root_.rgw_shift_top_zero_path
+
 
 /--
 [rgw_coeff_X_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_coeff_X_mul {σ : Type*} {R : Type*} [Semiring R] (s : σ)
+private lemma rgw_coeff_X_mul_path {σ : Type*} {R : Type*} [Semiring R] (s : σ)
   (φ : MvPowerSeries σ R) (c : σ →₀ ℕ) :
   MvPowerSeries.coeff c (MvPowerSeries.X s * φ) =
     (if 1 ≤ c s then MvPowerSeries.coeff (c - Finsupp.single s 1) φ else 0) := by
@@ -357,15 +397,18 @@ private lemma rgw_coeff_X_mul {σ : Type*} {R : Type*} [Semiring R] (s : σ)
     have h2 : ¬ (1 ≤ c s) := fun hh => h (Finsupp.single_le_iff.mpr hh)
     rw [ite_eq_right h2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_coeff_X_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_coeff_X_mul := @_root_.rgw_coeff_X_mul_path
+
 
 /--
 [rgw_count_succ_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_count_succ_term (k m : ℕ) (_hm : m ≤ k) (c : Fin k →₀ ℕ) (n' : ℕ)
+private lemma rgw_count_succ_term_path (k m : ℕ) (_hm : m ≤ k) (c : Fin k →₀ ℕ) (n' : ℕ)
   (hlen : n' + 1 = (k - m) + c.sum (fun _ x => x)) (a : Fin k) :
   (if (a : ℕ) ≤ m ∧ 1 ≤ rgwShift k m c a then
     rgwCount k n' (max m ((a : ℕ) + 1))
@@ -375,18 +418,18 @@ private lemma rgw_count_succ_term (k m : ℕ) (_hm : m ≤ k) (c : Fin k →₀ 
   (if (a : ℕ) = m then rgwCoeff k (m + 1) c else 0) := by
   by_cases halt : (a : ℕ) < m
   · have ham : (a : ℕ) ≤ m := halt.le
-    have hshift : rgwShift k m c a = c a := rgw_shift_lt k m c a halt
+    have hshift : rgwShift k m c a = c a := rgw_shift_lt_path k m c a halt
     have hne : ¬ ((a : ℕ) = m) := by omega
     have hmax : max m ((a : ℕ) + 1) = m := max_eq_left (by omega)
     have hupd : Function.update (rgwShift k m c) a (rgwShift k m c a - 1) =
       rgwShift k m (c - Finsupp.single a (1 : ℕ)) :=
-      rgw_shift_update_lt k m c a halt
+      rgw_shift_update_lt_path k m c a halt
     by_cases hc : 1 ≤ c a
     · have hLHS : (a : ℕ) ≤ m ∧ 1 ≤ rgwShift k m c a :=
       ⟨ham, by rw [hshift]; exact hc⟩
       rw [ite_eq_left hLHS, ite_eq_left ⟨halt, hc⟩, ite_eq_right hne, hmax, hupd]
       have h5 : (c - Finsupp.single a (1 : ℕ)).sum (fun _ x => x) + 1 =
-        c.sum (fun _ x => x) := rgw_finsupp_sum_tsub_single_a k c a hc
+        c.sum (fun _ x => x) := rgw_finsupp_sum_tsub_single_a_path k c a hc
       have hlen2 : n' = (k - m) + (c - Finsupp.single a (1 : ℕ)).sum (fun _ x => x) := by
         omega
       have hcoeff : rgwCount k n' m (rgwShift k m (c - Finsupp.single a (1 : ℕ))) =
@@ -402,14 +445,14 @@ private lemma rgw_count_succ_term (k m : ℕ) (_hm : m ≤ k) (c : Fin k →₀ 
       have hlt := Fin.is_lt a
       omega
       have hLHS : (a : ℕ) ≤ m ∧ 1 ≤ rgwShift k m c a :=
-        ⟨heq.le, by rw [rgw_shift_ge k m c a heq.ge]; omega⟩
+        ⟨heq.le, by rw [rgw_shift_ge_path k m c a heq.ge]; omega⟩
       have hRHS1 : ¬ ((a : ℕ) < m) := by omega
       have hRHS1neg : ¬ ((a : ℕ) < m ∧ 1 ≤ c a) := fun hcon => hRHS1 hcon.1
       have hmax : max m ((a : ℕ) + 1) = m + 1 := by
         rw [heq]
         exact max_eq_right (Nat.le_succ m)
       have hupd : Function.update (rgwShift k m c) a (rgwShift k m c a - 1) =
-        rgwShift k (m + 1) c := rgw_shift_update_eq k m c a heq
+        rgwShift k (m + 1) c := rgw_shift_update_eq_path k m c a heq
       rw [ite_eq_left hLHS, ite_eq_right hRHS1neg, ite_eq_left heq, hmax, hupd]
       have hlen2 : n' = (k - (m + 1)) + c.sum (fun _ x => x) := by omega
       have hcoeff : rgwCount k n' (m + 1) (rgwShift k (m + 1) c) =
@@ -421,15 +464,18 @@ private lemma rgw_count_succ_term (k m : ℕ) (_hm : m ≤ k) (c : Fin k →₀ 
       rw [ite_eq_right (fun hcon => hnm hcon.1), ite_eq_right (fun hcon => halt hcon.1),
         ite_eq_right heq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_count_succ_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_count_succ_term := @_root_.rgw_count_succ_term_path
+
 
 /--
 [rgw_sum_ite_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_sum_ite_eq (k m : ℕ) (F : ℕ) :
+private lemma rgw_sum_ite_eq_path (k m : ℕ) (F : ℕ) :
   (∑ a : Fin k, (if (a : ℕ) = m then F else 0)) = (if m < k then F else 0) := by
   by_cases hmk : m < k
   · rw [ite_eq_left hmk]
@@ -445,15 +491,18 @@ private lemma rgw_sum_ite_eq (k m : ℕ) (F : ℕ) :
     intro a _
     exact ite_eq_right (fun hcon : (a : ℕ) = m => hmk (hcon ▸ Fin.is_lt a))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_sum_ite_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_sum_ite_eq := @_root_.rgw_sum_ite_eq_path
+
 
 /--
 [rgw_coeff_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_coeff_rec (k m : ℕ) (hm : m ≤ k) (c : Fin k →₀ ℕ) :
+private lemma rgw_coeff_rec_path (k m : ℕ) (hm : m ≤ k) (c : Fin k →₀ ℕ) :
   rgwCoeff k m c =
     (∑ a : Fin k, (if (a : ℕ) < m ∧ 1 ≤ c a then
       rgwCoeff k m (c - Finsupp.single a (1 : ℕ)) else 0))
@@ -461,7 +510,7 @@ private lemma rgw_coeff_rec (k m : ℕ) (hm : m ≤ k) (c : Fin k →₀ ℕ) :
   by_cases hL : (k - m) + c.sum (fun _ x => x) = 0
   · have hkm : k - m = 0 := by omega
     have hsum : c.sum (fun _ x => x) = 0 := by omega
-    have hc : c = 0 := rgw_finsupp_sum_tsub_single_b k c hsum
+    have hc : c = 0 := rgw_finsupp_sum_tsub_single_b_path k c hsum
     have hmk : m = k := by omega
     rw [hmk, hc]
     have hs0 : (∑ a : Fin k, (if (a : ℕ) < k ∧ 1 ≤ (0 : Fin k →₀ ℕ) a then
@@ -475,9 +524,9 @@ private lemma rgw_coeff_rec (k m : ℕ) (hm : m ≤ k) (c : Fin k →₀ ℕ) :
     have e1 : rgwCoeff k k (0 : Fin k →₀ ℕ) =
       rgwCount k ((k - k) + (0 : Fin k →₀ ℕ).sum (fun _ x => x)) k
         (rgwShift k k 0) := rfl
-    rw [e1, hlen, rgw_count_zero]
+    rw [e1, hlen, rgw_count_zero_path]
     have hshift : (∀ a : Fin k, rgwShift k k (0 : Fin k →₀ ℕ) a = 0) :=
-      fun a => rgw_shift_top_zero k a
+      fun a => rgw_shift_top_zero_path k a
     rw [ite_eq_left hshift]
     have hkk : ¬ (k < k) := by omega
     rw [ite_eq_right hkk]
@@ -486,9 +535,9 @@ private lemma rgw_coeff_rec (k m : ℕ) (hm : m ≤ k) (c : Fin k →₀ ℕ) :
   · obtain ⟨n', hn'⟩ := Nat.exists_eq_succ_of_ne_zero hL
     have e1 : rgwCoeff k m c =
       rgwCount k ((k - m) + c.sum (fun _ x => x)) m (rgwShift k m c) := rfl
-    rw [e1, hn', rgw_count_succ k n' m (rgwShift k m c),
-      Finset.sum_congr rfl (fun a _ => rgw_count_succ_term k m hm c n' hn'.symm a),
-      Finset.sum_add_distrib, rgw_sum_ite_eq k m (rgwCoeff k (m + 1) c)]
+    rw [e1, hn', rgw_count_succ_path k n' m (rgwShift k m c),
+      Finset.sum_congr rfl (fun a _ => rgw_count_succ_term_path k m hm c n' hn'.symm a),
+      Finset.sum_add_distrib, rgw_sum_ite_eq_path k m (rgwCoeff k (m + 1) c)]
     by_cases hmk : m < k
     · rw [ite_eq_left hmk, ite_eq_left hmk]
     · have hc0 : c ≠ 0 := by
@@ -497,33 +546,39 @@ private lemma rgw_coeff_rec (k m : ℕ) (hm : m ≤ k) (c : Fin k →₀ ℕ) :
       omega
       rw [ite_eq_right hmk, ite_eq_right hmk, ite_eq_right hc0]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_coeff_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_coeff_rec := @_root_.rgw_coeff_rec_path
+
 
 /--
 [rgw_coeff_rec_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_coeff_rec_cast (k m : ℕ) (hm : m ≤ k) (c : Fin k →₀ ℕ) :
+private lemma rgw_coeff_rec_cast_path (k m : ℕ) (hm : m ≤ k) (c : Fin k →₀ ℕ) :
   ((rgwCoeff k m c : ℕ) : ℚ) =
     (∑ a : Fin k, (if (a : ℕ) < m ∧ 1 ≤ c a then
       ((rgwCoeff k m (c - Finsupp.single a (1 : ℕ)) : ℕ) : ℚ) else 0))
     + (if m < k then ((rgwCoeff k (m + 1) c : ℕ) : ℚ)
       else (if c = 0 then 1 else 0)) := by
-  have h := congrArg (fun n : ℕ => ((n : ℕ) : ℚ)) (rgw_coeff_rec k m hm c)
+  have h := congrArg (fun n : ℕ => ((n : ℕ) : ℚ)) (rgw_coeff_rec_path k m hm c)
   push_cast at h
   exact h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_coeff_rec_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_coeff_rec_cast := @_root_.rgw_coeff_rec_cast_path
+
 
 /--
 [rgw_ite_and](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_ite_and (k m : ℕ) (c : Fin k →₀ ℕ) (i : Fin k) :
+private lemma rgw_ite_and_path (k m : ℕ) (c : Fin k →₀ ℕ) (i : Fin k) :
   (if (i : ℕ) < m then
     (if 1 ≤ c i then ((rgwCoeff k m (c - Finsupp.single i 1) : ℕ) : ℚ) else 0)
     else 0) =
@@ -535,15 +590,18 @@ private lemma rgw_ite_and (k m : ℕ) (c : Fin k →₀ ℕ) (i : Fin k) :
   · rw [ite_eq_right h1, ite_eq_right (fun h => h1 h.1)]
   · rw [ite_eq_right h1, ite_eq_right (fun h => h1 h.1)]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_ite_and](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_ite_and := @_root_.rgw_ite_and_path
+
 
 /--
 [rgw_series_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_series_eq (k m : ℕ) (hm : m ≤ k) :
+private lemma rgw_series_eq_path (k m : ℕ) (hm : m ≤ k) :
   rgwSeries k m = rgwPartialSum k m * rgwSeries k m +
     (if m < k then rgwSeries k (m + 1) else 1) := by
   have h1sum : ∀ c : Fin k →₀ ℕ,
@@ -556,7 +614,7 @@ private lemma rgw_series_eq (k m : ℕ) (hm : m ≤ k) :
     rw [Finset.sum_mul, map_sum]
     apply Finset.sum_congr rfl
     intro i _
-    rw [rgw_coeff_X_mul]
+    rw [rgw_coeff_X_mul_path]
     rfl
   have htail : ∀ c : Fin k →₀ ℕ,
     MvPowerSeries.coeff c (if m < k then rgwSeries k (m + 1) else 1) =
@@ -577,56 +635,65 @@ private lemma rgw_series_eq (k m : ℕ) (hm : m ≤ k) :
       else 0)) =
     (∑ a : Fin k, (if (a : ℕ) < m ∧ 1 ≤ c a then
       ((rgwCoeff k m (c - Finsupp.single a (1 : ℕ)) : ℕ) : ℚ) else 0)) :=
-    Finset.sum_congr rfl (fun i _ => rgw_ite_and k m c i)
+    Finset.sum_congr rfl (fun i _ => rgw_ite_and_path k m c i)
   rw [map_add, h1sum c, Finset.sum_filter, hsum_eq, htail c,
-    rgw_coeff_rec_cast k m hm c]
+    rgw_coeff_rec_cast_path k m hm c]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_series_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_series_eq := @_root_.rgw_series_eq_path
+
 
 /--
 [rgw_constCoeff_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_constCoeff_ne (k m : ℕ) :
+private lemma rgw_constCoeff_ne_path (k m : ℕ) :
   MvPowerSeries.constantCoeff (1 - rgwPartialSum k m) ≠ 0 := by
   have hP : MvPowerSeries.constantCoeff (rgwPartialSum k m) = 0 := by
     unfold rgwPartialSum
     simp [map_sum, MvPowerSeries.constantCoeff_X]
   simp [map_sub, hP]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_constCoeff_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_constCoeff_ne := @_root_.rgw_constCoeff_ne_path
+
 
 /--
 [rgw_series_eq_mul_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_series_eq_mul_inv (k m : ℕ) (hm : m ≤ k) :
+private lemma rgw_series_eq_mul_inv_path (k m : ℕ) (hm : m ≤ k) :
   rgwSeries k m = (if m < k then rgwSeries k (m + 1) else 1) *
     (1 - rgwPartialSum k m)⁻¹ := by
-  rw [MvPowerSeries.eq_mul_inv_iff_mul_eq (rgw_constCoeff_ne k m)]
-  have h := rgw_series_eq k m hm
+  rw [MvPowerSeries.eq_mul_inv_iff_mul_eq (rgw_constCoeff_ne_path k m)]
+  have h := rgw_series_eq_path k m hm
   linear_combination h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_series_eq_mul_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_series_eq_mul_inv := @_root_.rgw_series_eq_mul_inv_path
+
 
 /--
 [rgw_series_eq_prod_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_series_eq_prod_aux (k : ℕ) (d : ℕ) :
+private lemma rgw_series_eq_prod_aux_path (k : ℕ) (d : ℕ) :
   ∀ m : ℕ, m ≤ k → k - m = d →
     rgwSeries k m = ∏ j ∈ Finset.Ico m (k + 1), (1 - rgwPartialSum k j)⁻¹ := by
   induction d with
   | zero =>
     intro m hm hkm
     have hmk : m = k := by omega
-    have h11 := rgw_series_eq_mul_inv k m hm
+    have h11 := rgw_series_eq_mul_inv_path k m hm
     rw [hmk] at h11 ⊢
     rw [ite_eq_right (by omega : ¬ k < k)] at h11
     rw [h11, one_mul, Finset.prod_eq_prod_Ico_succ_bot (Nat.lt_succ_self k) _,
@@ -637,33 +704,39 @@ private lemma rgw_series_eq_prod_aux (k : ℕ) (d : ℕ) :
     have hm1 : m + 1 ≤ k := by omega
     have hkd : k - (m + 1) = n := by omega
     have ih' := ih (m + 1) hm1 hkd
-    have h11 := rgw_series_eq_mul_inv k m hm
+    have h11 := rgw_series_eq_mul_inv_path k m hm
     rw [ite_eq_left hmk] at h11
     rw [h11, ih',
       Finset.prod_eq_prod_Ico_succ_bot (by omega : m < k + 1) _]
     exact mul_comm _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_series_eq_prod_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_series_eq_prod_aux := @_root_.rgw_series_eq_prod_aux_path
+
 
 /--
 [rgw_series_eq_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_series_eq_prod (k m : ℕ) (hm : m ≤ k) :
+private lemma rgw_series_eq_prod_path (k m : ℕ) (hm : m ≤ k) :
   rgwSeries k m = ∏ j ∈ Finset.Ico m (k + 1), (1 - rgwPartialSum k j)⁻¹ :=
-  rgw_series_eq_prod_aux k (k - m) m hm rfl
+  rgw_series_eq_prod_aux_path k (k - m) m hm rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_series_eq_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_series_eq_prod := @_root_.rgw_series_eq_prod_path
+
 
 /--
 [rgw_prod_reindex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_prod_reindex (k : ℕ) :
+private lemma rgw_prod_reindex_path (k : ℕ) :
   (∏ j ∈ Finset.Ico 0 (k + 1), (1 - rgwPartialSum k j)⁻¹) =
   ∏ j : Fin k, (1 - ∑ i ∈ Finset.Iic j, MvPowerSeries.X i)⁻¹ := by
   have hP0 : rgwPartialSum k 0 = 0 := by
@@ -690,15 +763,18 @@ private lemma rgw_prod_reindex (k : ℕ) :
   unfold rgwPartialSum
   rw [hfilter j]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_prod_reindex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_prod_reindex := @_root_.rgw_prod_reindex_path
+
 
 /--
 [rgw_wanted_lhs_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-private lemma rgw_wanted_lhs_eq (k : ℕ) :
+private lemma rgw_wanted_lhs_eq_path (k : ℕ) :
   ((fun d : Fin k →₀ ℕ =>
     (Nat.card {
       u : Fin (k + d.sum fun _ m => m) → Fin k //
@@ -736,7 +812,7 @@ private lemma rgw_wanted_lhs_eq (k : ℕ) :
       · exact Or.inl (Nat.le_zero.mpr hle)
       · exact Or.inr hex
   have hshift : ∀ a : Fin k, rgwShift k 0 d a = d a + 1 :=
-    fun a => rgw_shift_ge k 0 d a (Nat.zero_le _)
+    fun a => rgw_shift_ge_path k 0 d a (Nat.zero_le _)
   have e1 : rgwCoeff k 0 d =
     rgwCount k (k + d.sum (fun _ x => x)) 0 (rgwShift k 0 d) := by
     unfold rgwCoeff
@@ -756,15 +832,18 @@ private lemma rgw_wanted_lhs_eq (k : ℕ) :
     have hmul_a := hmul a
     rwa [hshift a] at hmul_a
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rgw_wanted_lhs_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.rgw_wanted_lhs_eq := @_root_.rgw_wanted_lhs_eq_path
+
 
 /--
 [restricted_growth_word_monomial_generating_function](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/RestrictedGrowthWordGeneratingFunction.lean)
 -/
 @[path]
-lemma restricted_growth_word_monomial_generating_function
+private lemma restricted_growth_word_monomial_generating_function_path
   {k : ℕ} :
 -- imply
   ((fun d : Fin k →₀ ℕ =>
@@ -777,11 +856,9 @@ lemma restricted_growth_word_monomial_generating_function
     (∏ j : Fin k,
     (1 - ∑ i ∈ Finset.Iic j, MvPowerSeries.X i)⁻¹ : MvPowerSeries (Fin k) ℚ) := by
 -- proof
-  rw [rgw_wanted_lhs_eq k, rgw_series_eq_prod k 0 (Nat.zero_le k)]
-  exact rgw_prod_reindex k
-
-end MetaMathlibExt
+  rw [rgw_wanted_lhs_eq_path k, rgw_series_eq_prod_path k 0 (Nat.zero_le k)]
+  exact rgw_prod_reindex_path k
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

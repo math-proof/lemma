@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.FourierDistributions
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.FourierDistributions
 open MeasureTheory FourierDistributions
 open scoped SchwartzMap FourierTransform
 open TemperedDistribution LineDeriv
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FourierDistributions
 
 /--
 [fourierDistrib_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma fourierDistrib_apply
+private lemma main
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -23,15 +24,18 @@ lemma fourierDistrib_apply
 -- proof
   rfl
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[fourierDistrib_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.fourierDistrib_apply := @_root_.main
+
 
 /--
 [fourier_tempDistrib_isomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma fourier_tempDistrib_isomorphism
+private lemma fourier_tempDistrib_isomorphism_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] :
@@ -42,15 +46,18 @@ lemma fourier_tempDistrib_isomorphism
     fun u => FourierTransform.fourierCLE_apply u,
     fun u => FourierTransform.fourierCLE_symm_apply u⟩
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[fourier_tempDistrib_isomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.fourier_tempDistrib_isomorphism := @_root_.fourier_tempDistrib_isomorphism_path
+
 
 /--
 [fourierTempDistribCLE_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma fourierTempDistribCLE_apply
+private lemma fourierTempDistribCLE_apply_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -60,15 +67,18 @@ lemma fourierTempDistribCLE_apply
 -- proof
   FourierTransform.fourierCLE_apply u
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[fourierTempDistribCLE_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.fourierTempDistribCLE_apply := @_root_.fourierTempDistribCLE_apply_path
+
 
 /--
 [fourierTempDistribCLE_symm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma fourierTempDistribCLE_symm_apply
+private lemma fourierTempDistribCLE_symm_apply_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -79,15 +89,18 @@ lemma fourierTempDistribCLE_symm_apply
   FourierTransform.fourierCLE_symm_apply u
 open TemperedDistribution LineDeriv
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[fourierTempDistribCLE_symm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.fourierTempDistribCLE_symm_apply := @_root_.fourierTempDistribCLE_symm_apply_path
+
 
 /--
 [fourier_lineDeriv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma fourier_lineDeriv_eq
+private lemma fourier_lineDeriv_eq_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -98,15 +111,18 @@ lemma fourier_lineDeriv_eq
 -- proof
   TemperedDistribution.fourier_lineDerivOp_eq u m
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[fourier_lineDeriv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.fourier_lineDeriv_eq := @_root_.fourier_lineDeriv_eq_path
+
 
 /--
 [lineDeriv_fourier_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma lineDeriv_fourier_eq
+private lemma lineDeriv_fourier_eq_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -117,15 +133,18 @@ lemma lineDeriv_fourier_eq
 -- proof
   TemperedDistribution.lineDerivOp_fourier_eq u m
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[lineDeriv_fourier_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.lineDeriv_fourier_eq := @_root_.lineDeriv_fourier_eq_path
+
 
 /--
 [iteratedMulOp_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma iteratedMulOp_zero
+private lemma iteratedMulOp_zero_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -136,15 +155,18 @@ lemma iteratedMulOp_zero
 -- proof
   rfl
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[iteratedMulOp_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.iteratedMulOp_zero := @_root_.iteratedMulOp_zero_path
+
 
 /--
 [fourier_iteratedLineDerivOp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma fourier_iteratedLineDerivOp_eq
+private lemma fourier_iteratedLineDerivOp_eq_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -162,15 +184,18 @@ lemma fourier_iteratedLineDerivOp_eq
     simp only [iteratedMulOp, map_smul, smul_smul, pow_succ]
     ring_nf
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[fourier_iteratedLineDerivOp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.fourier_iteratedLineDerivOp_eq := @_root_.fourier_iteratedLineDerivOp_eq_path
+
 
 /--
 [iteratedLineDerivOp_fourier_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma iteratedLineDerivOp_fourier_eq
+private lemma iteratedLineDerivOp_fourier_eq_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -188,25 +213,27 @@ lemma iteratedLineDerivOp_fourier_eq
     simp only [iteratedMulOp, map_smul, smul_smul, pow_succ]
     ring_nf
 
-end FourierDistributions
 
-namespace FourierDistributions
+/--
+[iteratedLineDerivOp_fourier_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
+-/
+public abbrev FourierDistributions.iteratedLineDerivOp_fourier_eq := @_root_.iteratedLineDerivOp_fourier_eq_path
+
 
 /--
 [fourier_tempDistrib_multiindex_exchange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierDistributions.lean)
 -/
 @[path]
-lemma fourier_tempDistrib_multiindex_exchange
+private lemma fourier_tempDistrib_multiindex_exchange_path
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] :
 -- imply
   (∃ e : 𝓢'(V, ℂ) ≃L[ℂ] 𝓢'(V, ℂ), (∀ u, e u = 𝓕 u) ∧ (∀ u, e.symm u = 𝓕⁻ u)) ∧ (∀ (u : 𝓢'(V, ℂ)) {n : ℕ} (m : Fin n → V), 𝓕 (∂^{m} u) = (2 * Real.pi * Complex.I) ^ n • iteratedMulOp m (𝓕 u)) ∧ (∀ (u : 𝓢'(V, ℂ)) {n : ℕ} (m : Fin n → V), ∂^{m} (𝓕 u) = 𝓕 ((-(2 * Real.pi * Complex.I)) ^ n • iteratedMulOp m u)) :=
 -- proof
-  ⟨fourier_tempDistrib_isomorphism, fourier_iteratedLineDerivOp_eq,
-    iteratedLineDerivOp_fourier_eq⟩
-end FourierDistributions
-
+  ⟨fourier_tempDistrib_isomorphism_path, fourier_iteratedLineDerivOp_eq_path,
+    iteratedLineDerivOp_fourier_eq_path⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

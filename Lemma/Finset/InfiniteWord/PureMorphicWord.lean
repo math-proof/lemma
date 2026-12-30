@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.InfiniteWord.PureMorphicWord
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.InfiniteWord.PureMorphicWord
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [morphIterate_length_of_uniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/PureMorphicWord.lean)
 -/
 @[path]
-lemma morphIterate_length_of_uniform
+private lemma main
   {k : Nat}
   {f : A → List A}
   {n : Nat}
@@ -33,13 +34,18 @@ lemma morphIterate_length_of_uniform
     rw [morphIterate, hext, ih, Nat.pow_succ]
     ac_rfl
 
-end MetaMathlibExt
+
+/--
+[morphIterate_length_of_uniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/PureMorphicWord.lean)
+-/
+public abbrev MetaMathlibExt.morphIterate_length_of_uniform := @_root_.main
+
 
 /--
 [morphExtend_append](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/PureMorphicWord.lean)
 -/
 @[path]
-lemma morphExtend_append
+private lemma morphExtend_append_path
   {f : A → List A}
   {u v : List A} :
 -- imply
@@ -55,6 +61,5 @@ lemma morphExtend_append
     rw [e1, e2, hb, List.append_assoc]
 
 
-
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

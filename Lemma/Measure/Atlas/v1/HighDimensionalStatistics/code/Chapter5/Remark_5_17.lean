@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Remark_5_17
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter5.Remark_5_17
 open Finset BigOperators Real Rigollet Rigollet.Chapter5
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Rigollet.Chapter5
 
 /--
 [l1_norm_sparse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Remark_5_17.lean)
 -/
 @[path]
-lemma l1_norm_sparse
+private lemma main
   {d : ℕ}
   {ω : Fin d → Bool}
   {R : ℝ}
@@ -29,15 +30,19 @@ lemma l1_norm_sparse
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const,
     nsmul_eq_mul, hcard, mul_div_cancel₀ _ (ne_of_gt hk)]
 
-end Rigollet.Chapter5
 
-namespace Rigollet.Chapter5
+/--
+[l1_norm_sparse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Remark_5_17.lean)
+-/
+public abbrev Rigollet.Chapter5.l1_norm_sparse := @_root_.main
+
+
 
 /--
 [l2_sq_sparse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Remark_5_17.lean)
 -/
 @[path]
-lemma l2_sq_sparse
+private lemma l2_sq_sparse_path
   {d : ℕ}
   {ω : Fin d → Bool}
   {R : ℝ}
@@ -58,15 +63,19 @@ lemma l2_sq_sparse
   rw [div_pow]
   field_simp
 
-end Rigollet.Chapter5
 
-namespace Rigollet.Chapter5
+/--
+[l2_sq_sparse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Remark_5_17.lean)
+-/
+public abbrev Rigollet.Chapter5.l2_sq_sparse := @_root_.l2_sq_sparse_path
+
+
 
 /--
 [remark_5_17_core](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Remark_5_17.lean)
 -/
 @[path]
-lemma remark_5_17_core
+private lemma remark_5_17_core_path
   {k : ℝ}
   {β : ℝ}
   {R : ℝ}
@@ -82,8 +91,7 @@ lemma remark_5_17_core
     have := mul_le_mul_of_nonneg_right hkβ hβ.le
     rwa [div_mul_cancel₀ _ (ne_of_gt hβ)] at this
   nlinarith [sq_nonneg R]
-end Rigollet.Chapter5
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

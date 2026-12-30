@@ -1,46 +1,53 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.GeneralizedFibonacciPolynomial
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.GeneralizedFibonacciPolynomial
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [generalizedFibonacciPolynomial_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedFibonacciPolynomial.lean)
 -/
 @[path]
-lemma generalizedFibonacciPolynomial_zero
+private lemma main
   {p0 p1 d g : Polynomial ℤ} :
 -- imply
   generalizedFibonacciPolynomial p0 p1 d g 0 = p0 :=
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[generalizedFibonacciPolynomial_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedFibonacciPolynomial.lean)
+-/
+public abbrev MetaMathlibExt.generalizedFibonacciPolynomial_zero := @_root_.main
+
 
 /--
 [generalizedFibonacciPolynomial_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedFibonacciPolynomial.lean)
 -/
 @[path]
-lemma generalizedFibonacciPolynomial_one
+private lemma generalizedFibonacciPolynomial_one_path
   {p0 p1 d g : Polynomial ℤ} :
 -- imply
   generalizedFibonacciPolynomial p0 p1 d g 1 = p1 :=
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[generalizedFibonacciPolynomial_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedFibonacciPolynomial.lean)
+-/
+public abbrev MetaMathlibExt.generalizedFibonacciPolynomial_one := @_root_.generalizedFibonacciPolynomial_one_path
+
 
 /--
 [generalizedFibonacciPolynomial_add_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedFibonacciPolynomial.lean)
 -/
 @[path]
-lemma generalizedFibonacciPolynomial_add_two
+private lemma generalizedFibonacciPolynomial_add_two_path
   {p0 p1 d g : Polynomial ℤ}
   {n : ℕ} :
 -- imply
@@ -50,8 +57,6 @@ lemma generalizedFibonacciPolynomial_add_two
 -- proof
   rfl
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

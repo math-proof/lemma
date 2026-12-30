@@ -1,29 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.TensorCategories.code.MacLaneCoherence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.TensorCategories.code.MacLaneCoherence
 open CategoryTheory MonoidalCategory Category EGNO EGNO.MacLaneCoherence
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace EGNO.MacLaneCoherence
 
 /--
 [macLane_coherence_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MacLaneCoherence.lean)
 -/
 @[path]
-lemma macLane_coherence_free
+private lemma main
   {C : Type*} :
 -- imply
   Quiver.IsThin (FreeMonoidalCategory C) :=
 -- proof
   FreeMonoidalCategory.subsingleton_hom
 
-end EGNO.MacLaneCoherence
+
+/--
+[macLane_coherence_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MacLaneCoherence.lean)
+-/
+public abbrev EGNO.MacLaneCoherence.macLane_coherence_free := @_root_.main
+
 
 /--
 [Theorem_1_9_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MacLaneCoherence.lean)
 -/
 @[path]
-private lemma Theorem_1_9_1_eq
+private lemma Theorem_1_9_1_eq_path
   [Category D]
   [MonoidalCategory D]
   {f : C → D}
@@ -36,3 +42,4 @@ private lemma Theorem_1_9_1_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

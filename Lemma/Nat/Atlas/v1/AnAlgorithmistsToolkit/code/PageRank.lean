@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.PageRank
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.PageRank
 open Matrix Finset PageRank
 open scoped Matrix BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PageRank
 
 /--
 [pageRankVec_fixed_point](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_fixed_point
+private lemma main
   {n : ℕ}
   (α : ℝ)
   (W : Matrix (Fin n) (Fin n) ℝ)
@@ -32,15 +33,19 @@ lemma pageRankVec_fixed_point
   rw [← hMx]
   simp only [M, sub_mulVec, one_mulVec, smul_mulVec]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_fixed_point](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_fixed_point := @_root_.main
+
+
 
 /--
 [pageRankVec_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_unique
+private lemma pageRankVec_unique_path
   {n : ℕ}
   (α : ℝ)
   (W : Matrix (Fin n) (Fin n) ℝ)
@@ -67,15 +72,19 @@ lemma pageRankVec_unique
     _ = M⁻¹ *ᵥ (M *ᵥ x) := by rw [mulVec_mulVec]
     _ = M⁻¹ *ᵥ (α • s) := by rw [hMx]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_unique := @_root_.pageRankVec_unique_path
+
+
 
 /--
 [pageRankVec_comm_W](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_comm_W
+private lemma pageRankVec_comm_W_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -91,15 +100,19 @@ lemma pageRankVec_comm_W
   congr 1
   rw [mulVec_mulVec, mulVec_mulVec, hcomm.eq]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_comm_W](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_comm_W := @_root_.pageRankVec_comm_W_path
+
+
 
 /--
 [pageRankVec_comm_W_of_isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_comm_W_of_isUnit
+private lemma pageRankVec_comm_W_of_isUnit_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -115,18 +128,22 @@ lemma pageRankVec_comm_W_of_isUnit
     have key : α • (W *ᵥ s) + (1 - α) • (W *ᵥ (W *ᵥ (pageRankVec α W s)))
              = W *ᵥ (α • s + (1 - α) • (W *ᵥ (pageRankVec α W s))) := by
       simp only [mulVec_add, Matrix.mulVec_smul, mulVec_mulVec]
-    rw [key, ← pageRankVec_fixed_point α W s hW]
-  exact (pageRankVec_unique α W (W *ᵥ s) hW x' hfp).symm
+    rw [key, ← main α W s hW]
+  exact (pageRankVec_unique_path α W (W *ᵥ s) hW x' hfp).symm
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_comm_W_of_isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_comm_W_of_isUnit := @_root_.pageRankVec_comm_W_of_isUnit_path
+
+
 
 /--
 [pageRankVec_eq2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_eq2
+private lemma pageRankVec_eq2_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -137,18 +154,22 @@ lemma pageRankVec_eq2
 -- imply
   pageRankVec α W s = α • s + (1 - α) • pageRankVec α W (W *ᵥ s) := by
 -- proof
-  rw [pageRankVec_comm_W (hcomm := hcomm)]
-  exact pageRankVec_fixed_point α W s hW
+  rw [pageRankVec_comm_W_path (hcomm := hcomm)]
+  exact main α W s hW
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_eq2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_eq2 := @_root_.pageRankVec_eq2_path
+
+
 
 /--
 [pageRankVec_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_add
+private lemma pageRankVec_add_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -159,15 +180,19 @@ lemma pageRankVec_add
   unfold pageRankVec
   rw [smul_add, mulVec_add]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_add := @_root_.pageRankVec_add_path
+
+
 
 /--
 [pageRankVec_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_smul
+private lemma pageRankVec_smul_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -180,15 +205,19 @@ lemma pageRankVec_smul
        c • (((1 : Matrix (Fin n) (Fin n) ℝ) - (1 - α) • W)⁻¹ *ᵥ (α • s))
   rw [show α • (c • s) = c • (α • s) from smul_comm α c s, mulVec_smul]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_smul := @_root_.pageRankVec_smul_path
+
+
 
 /--
 [pageRankVec_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_linear
+private lemma pageRankVec_linear_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -197,17 +226,21 @@ lemma pageRankVec_linear
 -- imply
   pageRankVec α W (c • v + d • w) = c • pageRankVec α W v + d • pageRankVec α W w := by
 -- proof
-  rw [pageRankVec_add, pageRankVec_smul, pageRankVec_smul]
+  rw [pageRankVec_add_path, pageRankVec_smul_path, pageRankVec_smul_path]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_linear := @_root_.pageRankVec_linear_path
+
+
 
 /--
 [pageRankVec_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_sub
+private lemma pageRankVec_sub_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -218,15 +251,19 @@ lemma pageRankVec_sub
   unfold pageRankVec
   rw [smul_sub, mulVec_sub]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_sub := @_root_.pageRankVec_sub_path
+
+
 
 /--
 [pageRankVec_invariant_preserved](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRankVec_invariant_preserved
+private lemma pageRankVec_invariant_preserved_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -245,7 +282,7 @@ lemma pageRankVec_invariant_preserved
   intro χ_u p' r'
 
   have hinv_sum : p + pageRankVec α W r = pageRankVec α W s := by
-    rw [hinv, pageRankVec_sub, sub_add_cancel]
+    rw [hinv, pageRankVec_sub_path, sub_add_cancel]
 
 
   have hkey : pageRankVec α W r = (α * r u) • χ_u + pageRankVec α W r' := by
@@ -256,13 +293,13 @@ lemma pageRankVec_invariant_preserved
     have h1 : pageRankVec α W r =
         pageRankVec α W (r - r u • χ_u) + pageRankVec α W (r u • χ_u) := by
       conv_lhs => rw [hr_split]
-      exact pageRankVec_add
+      exact pageRankVec_add_path
 
     have h2 : pageRankVec α W (r u • χ_u) = r u • pageRankVec α W χ_u := by
-      exact pageRankVec_smul
+      exact pageRankVec_smul_path
 
     have h3 : pageRankVec α W χ_u = α • χ_u + (1 - α) • pageRankVec α W (W *ᵥ χ_u) := by
-      exact pageRankVec_eq2 (s := χ_u) hW hcomm
+      exact pageRankVec_eq2_path (s := χ_u) hW hcomm
 
     rw [h2, h3] at h1
 
@@ -275,13 +312,13 @@ lemma pageRankVec_invariant_preserved
 
     have h5 : ((1 - α) * r u) • pageRankVec α W (W *ᵥ χ_u) =
         pageRankVec α W (((1 - α) * r u) • (W *ᵥ χ_u)) := by
-      exact (pageRankVec_smul (c := (1 - α) * r u) (s := W *ᵥ χ_u)).symm
+      exact (pageRankVec_smul_path (c := (1 - α) * r u) (s := W *ᵥ χ_u)).symm
     rw [h5] at h1
 
 
     have h6 : pageRankVec α W (r - r u • χ_u) + pageRankVec α W (((1 - α) * r u) • (W *ᵥ χ_u)) =
         pageRankVec α W r' := by
-      rw [← pageRankVec_add]
+      rw [← pageRankVec_add_path]
 
     rw [show pageRankVec α W (r - r u • χ_u) + ((α * r u) • χ_u + pageRankVec α W (((1 - α) * r u) • (W *ᵥ χ_u)))
         = (α * r u) • χ_u + (pageRankVec α W (r - r u • χ_u) + pageRankVec α W (((1 - α) * r u) • (W *ᵥ χ_u)))
@@ -297,18 +334,22 @@ lemma pageRankVec_invariant_preserved
     rw [← hkey]
     exact hinv_sum
 
-  rw [pageRankVec_sub]
+  rw [pageRankVec_sub_path]
   exact eq_sub_of_add_eq hgoal
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRankVec_invariant_preserved](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRankVec_invariant_preserved := @_root_.pageRankVec_invariant_preserved_path
+
+
 
 /--
 [l1norm_add_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma l1norm_add_le
+private lemma l1norm_add_le_path
   {n : ℕ}
   {f g : Fin n → ℝ} :
 -- imply
@@ -319,15 +360,19 @@ lemma l1norm_add_le
         Finset.sum_le_sum (fun i _ => abs_add_le (f i) (g i))
     _ = ∑ i, |f i| + ∑ i, |g i| := Finset.sum_add_distrib
 
-end PageRank
 
-namespace PageRank
+/--
+[l1norm_add_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.l1norm_add_le := @_root_.l1norm_add_le_path
+
+
 
 /--
 [l1norm_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma l1norm_smul
+private lemma l1norm_smul_path
   {n : ℕ}
   {c : ℝ}
   {f : Fin n → ℝ} :
@@ -338,15 +383,19 @@ lemma l1norm_smul
   simp only [Pi.smul_apply, smul_eq_mul, abs_mul]
   rw [Finset.mul_sum]
 
-end PageRank
 
-namespace PageRank
+/--
+[l1norm_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.l1norm_smul := @_root_.l1norm_smul_path
+
+
 
 /--
 [sum_mul_pi_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma sum_mul_pi_single
+private lemma sum_mul_pi_single_path
   {n : ℕ}
   {W : Matrix (Fin n) (Fin n) ℝ}
   {i u : Fin n} :
@@ -358,15 +407,19 @@ lemma sum_mul_pi_single
   · intro b _ hb; simp [Pi.single_eq_of_ne hb]
   · intro h; exact absurd (Finset.mem_univ u) h
 
-end PageRank
 
-namespace PageRank
+/--
+[sum_mul_pi_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.sum_mul_pi_single := @_root_.sum_mul_pi_single_path
+
+
 
 /--
 [l1norm_sub_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma l1norm_sub_single
+private lemma l1norm_sub_single_path
   {n : ℕ}
   {r : Fin n → ℝ}
   {u : Fin n}
@@ -391,15 +444,19 @@ lemma l1norm_sub_single
   rw [← Finset.mul_sum]
   simp [Finset.sum_pi_single']
 
-end PageRank
 
-namespace PageRank
+/--
+[l1norm_sub_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.l1norm_sub_single := @_root_.l1norm_sub_single_path
+
+
 
 /--
 [l1norm_mulVec_single_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma l1norm_mulVec_single_le
+private lemma l1norm_mulVec_single_le_path
   {n : ℕ}
   {W : Matrix (Fin n) (Fin n) ℝ}
   {u : Fin n}
@@ -414,19 +471,23 @@ lemma l1norm_mulVec_single_le
   have hWnn : ∀ i j, 0 ≤ W i j := hW.1
   have hWcol : ∀ j, ∑ i, W i j = 1 := (mem_colStochastic_iff_sum.mp hW).2
   have hmul : ∀ i, (W *ᵥ χ_u) i = W i u := by
-    intro i; simp only [mulVec, dotProduct, χ_u]; exact sum_mul_pi_single
+    intro i; simp only [mulVec, dotProduct, χ_u]; exact sum_mul_pi_single_path
   conv_lhs => arg 2; ext i; rw [hmul i, abs_of_nonneg (hWnn i u)]
   exact le_of_eq (hWcol u)
 
-end PageRank
 
-namespace PageRank
+/--
+[l1norm_mulVec_single_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.l1norm_mulVec_single_le := @_root_.l1norm_mulVec_single_le_path
+
+
 
 /--
 [residual_decrease_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma residual_decrease_bound
+private lemma residual_decrease_bound_path
   {n : ℕ}
   {α : ℝ}
   {W : Matrix (Fin n) (Fin n) ℝ}
@@ -447,14 +508,14 @@ lemma residual_decrease_bound
   have h1α_pos : (0 : ℝ) < 1 - α := by linarith
 
   have h1 : l1norm r' ≤ l1norm (r - r u • χ_u) + l1norm (((1 - α) * r u) • (W *ᵥ χ_u)) :=
-    l1norm_add_le (f := r - r u • χ_u) (g := ((1 - α) * r u) • (W *ᵥ χ_u))
+    l1norm_add_le_path (f := r - r u • χ_u) (g := ((1 - α) * r u) • (W *ᵥ χ_u))
 
-  have h2 : l1norm (r - r u • χ_u) = l1norm r - r u := l1norm_sub_single hr
+  have h2 : l1norm (r - r u • χ_u) = l1norm r - r u := l1norm_sub_single_path hr
 
   have h3 : l1norm (((1 - α) * r u) • (W *ᵥ χ_u)) = (1 - α) * r u * l1norm (W *ᵥ χ_u) := by
-    rw [l1norm_smul, abs_of_nonneg (mul_nonneg (le_of_lt h1α_pos) (hr u))]
+    rw [l1norm_smul_path, abs_of_nonneg (mul_nonneg (le_of_lt h1α_pos) (hr u))]
 
-  have h5 : l1norm (W *ᵥ χ_u) ≤ 1 := l1norm_mulVec_single_le hW
+  have h5 : l1norm (W *ᵥ χ_u) ≤ 1 := l1norm_mulVec_single_le_path hW
 
   have hle : l1norm (((1 - α) * r u) • (W *ᵥ χ_u)) ≤ (1 - α) * r u := by
     rw [h3]
@@ -463,15 +524,19 @@ lemma residual_decrease_bound
     linarith
   linarith
 
-end PageRank
 
-namespace PageRank
+/--
+[residual_decrease_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.residual_decrease_bound := @_root_.residual_decrease_bound_path
+
+
 
 /--
 [telescope_decrease](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma telescope_decrease
+private lemma telescope_decrease_path
   {T : ℕ}
   {a : Fin (T + 1) → ℝ}
   {b : Fin T → ℝ}
@@ -494,15 +559,19 @@ lemma telescope_decrease
     rw [h_sum]
     linarith
 
-end PageRank
 
-namespace PageRank
+/--
+[telescope_decrease](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.telescope_decrease := @_root_.telescope_decrease_path
+
+
 
 /--
 [pageRank_iteration_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRank_iteration_bound
+private lemma pageRank_iteration_bound_path
   {n : ℕ}
   {α ε : ℝ}
   {T : ℕ}
@@ -531,20 +600,24 @@ lemma pageRank_iteration_bound
         _ ≤ residual_vals i := h_select i
     linarith [h_decrease i, mul_le_mul_of_nonneg_left hεd (le_of_lt hα)]
 
-  have h_tel := telescope_decrease (a := residual_norms) (b := fun _ => α * ε) h_min_decrease
+  have h_tel := telescope_decrease_path (a := residual_norms) (b := fun _ => α * ε) h_min_decrease
   simp only [Finset.sum_const, Finset.card_fin, nsmul_eq_mul] at h_tel
 
   linarith [h_nonneg ⟨T, Nat.lt_succ_iff.mpr le_rfl⟩]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRank_iteration_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRank_iteration_bound := @_root_.pageRank_iteration_bound_path
+
+
 
 /--
 [pageRank_degree_sum_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRank_degree_sum_bound
+private lemma pageRank_degree_sum_bound_path
   {n : ℕ}
   {α ε : ℝ}
   {T : ℕ}
@@ -561,7 +634,7 @@ lemma pageRank_degree_sum_bound
   α * ε * ∑ i : Fin T, d (vertices i) ≤ residual_norms ⟨0, Nat.zero_lt_succ T⟩ := by
 -- proof
 
-  have h_tel := telescope_decrease (a := residual_norms)
+  have h_tel := telescope_decrease_path (a := residual_norms)
       (b := fun i => α * residual_vals i) h_decrease
 
   have h_sum_le : α * ε * ∑ i : Fin T, d (vertices i) ≤ ∑ i : Fin T, α * residual_vals i := by
@@ -571,15 +644,19 @@ lemma pageRank_degree_sum_bound
           Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (h_select i) (le_of_lt hα))
   linarith [h_nonneg ⟨T, Nat.lt_succ_iff.mpr le_rfl⟩]
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRank_degree_sum_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRank_degree_sum_bound := @_root_.pageRank_degree_sum_bound_path
+
+
 
 /--
 [vol_supp_le_degree_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma vol_supp_le_degree_sum
+private lemma vol_supp_le_degree_sum_path
   {n : ℕ}
   {d : Fin n → ℝ}
   {p : Fin n → ℝ}
@@ -603,15 +680,19 @@ lemma vol_supp_le_degree_sum
     _ ≤ ∑ i ∈ Finset.univ, d (vertices i) :=
         Finset.sum_image_le_of_nonneg (fun u _ => hd u)
 
-end PageRank
 
-namespace PageRank
+/--
+[vol_supp_le_degree_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.vol_supp_le_degree_sum := @_root_.vol_supp_le_degree_sum_path
+
+
 
 /--
 [pageRank_output_quality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRank_output_quality
+private lemma pageRank_output_quality_path
   {n : ℕ}
   {ε : ℝ}
   {d : Fin n → ℝ}
@@ -626,15 +707,19 @@ lemma pageRank_output_quality
   rw [div_lt_iff₀ (hd_pos v)]
   exact h_term v
 
-end PageRank
 
-namespace PageRank
+/--
+[pageRank_output_quality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
+-/
+public abbrev PageRank.pageRank_output_quality := @_root_.pageRank_output_quality_path
+
+
 
 /--
 [pageRank_termination](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/PageRank.lean)
 -/
 @[path]
-lemma pageRank_termination
+private lemma pageRank_termination_path
   {n : ℕ}
   {α ε : ℝ}
   {T : ℕ}
@@ -661,14 +746,14 @@ lemma pageRank_termination
   have hd_pos : ∀ v, 0 < d v := fun v => lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1) (hd v)
   refine ⟨?_, ?_, ?_⟩
   ·
-    have h := pageRank_iteration_bound hα hε hd h_nonneg h_select h_decrease
+    have h := pageRank_iteration_bound_path hα hε hd h_nonneg h_select h_decrease
 
     linarith [h_init.symm ▸ h]
   ·
-    exact pageRank_output_quality (r := r_final) hd_pos h_term
+    exact pageRank_output_quality_path (r := r_final) hd_pos h_term
   ·
-    have h_vol := vol_supp_le_degree_sum hd_nonneg h_supp_covered
-    have h_deg := pageRank_degree_sum_bound hα h_nonneg h_select h_decrease
+    have h_vol := vol_supp_le_degree_sum_path hd_nonneg h_supp_covered
+    have h_deg := pageRank_degree_sum_bound_path hα h_nonneg h_select h_decrease
 
     have hαε_pos : (0 : ℝ) < α * ε := mul_pos hα hε
     calc α * ε * vol d (vecSupp p)
@@ -677,8 +762,6 @@ lemma pageRank_termination
       _ ≤ residual_norms ⟨0, Nat.zero_lt_succ T⟩ := h_deg
       _ = 1 := h_init
 
-end PageRank
-
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

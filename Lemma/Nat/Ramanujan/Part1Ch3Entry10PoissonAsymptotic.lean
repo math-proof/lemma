@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch3Entry10PoissonAsymptotic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch3Entry10PoissonAsymptotic
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Entry10PoissonAsymptotic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
 /--
 [poisson_mass_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_mass_aux (x : ℝ) :
+private lemma main (x : ℝ) :
   HasSum (fun j : ℕ => ((x ^ j / (Nat.factorial j : ℝ) : ℝ) : ℂ)) ((Real.exp x : ℝ) : ℂ) := by
   have h := NormedSpace.expSeries_div_hasSum_exp (𝔸 := ℂ) ((x : ℝ) : ℂ)
   have hexp : NormedSpace.exp ((x : ℝ) : ℂ) = ((Real.exp x : ℝ) : ℂ) := by
@@ -21,18 +22,21 @@ private lemma poisson_mass_aux (x : ℝ) :
   push_cast
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_mass_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_mass_aux := @_root_.main
+
 
 /--
 [poisson_descFactorial_moment_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_descFactorial_moment_aux (x : ℝ) (k : ℕ) :
+private lemma poisson_descFactorial_moment_aux_path (x : ℝ) (k : ℕ) :
   HasSum (fun j : ℕ => Complex.ofReal (((j.descFactorial k) : ℝ) *
     (x ^ j / (Nat.factorial j : ℝ)))) ((x : ℂ) ^ k * ((Real.exp x : ℝ) : ℂ)) := by
-  have hmass := poisson_mass_aux x
+  have hmass := main x
   have hreal : ∀ n : ℕ, ((((n + k).descFactorial k) : ℝ) *
     (x ^ (n + k) / (Nat.factorial (n + k) : ℝ))) = x ^ k * (x ^ n / (Nat.factorial n : ℝ)) := by
     intro n
@@ -73,15 +77,18 @@ private lemma poisson_descFactorial_moment_aux (x : ℝ) (k : ℕ) :
   exact (hasSum_nat_add_iff (f := fun j : ℕ => Complex.ofReal ((((j.descFactorial k) : ℝ)) *
     (x ^ j / (Nat.factorial j : ℝ)))) k).mp hshift
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_descFactorial_moment_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_descFactorial_moment_aux := @_root_.poisson_descFactorial_moment_aux_path
+
 
 /--
 [poisson_raw_moment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_raw_moment (x : ℝ) (m : ℕ) :
+private lemma poisson_raw_moment_path (x : ℝ) (m : ℕ) :
   HasSum
     (fun j : ℕ => (j : ℂ) ^ m *
       (((x ^ j / (Nat.factorial j : ℝ) : ℝ) : ℂ)))
@@ -96,7 +103,7 @@ private lemma poisson_raw_moment (x : ℝ) (m : ℕ) :
       ((Nat.stirlingSecond m k : ℂ) * (x : ℂ) ^ k *
         (((Real.exp x : ℝ) : ℂ))) := by
     intro k _
-    have h := poisson_descFactorial_moment_aux x k
+    have h := poisson_descFactorial_moment_aux_path x k
     have hmul := h.mul_left (Nat.stirlingSecond m k : ℂ)
     rwa [← mul_assoc] at hmul
   have hsum := hasSum_sum hdesc
@@ -142,15 +149,18 @@ private lemma poisson_raw_moment (x : ℝ) (m : ℕ) :
     rw [← Finset.sum_mul, ← hcast]
   exact heq.symm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_raw_moment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_raw_moment := @_root_.poisson_raw_moment_path
+
 
 /--
 [central_coeff_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma central_coeff_identity (n : ℕ)
+private lemma central_coeff_identity_path (n : ℕ)
   (x : ℂ) :
   (∑ i ∈ Finset.range (n + 1),
     (Nat.choose n i : ℂ) * (-x) ^ (n - i) *
@@ -264,15 +274,18 @@ private lemma central_coeff_identity (n : ℕ)
     rw [hneg, pow_add]
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[central_coeff_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.central_coeff_identity := @_root_.central_coeff_identity_path
+
 
 /--
 [taylorPoly_at_center](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma taylorPoly_at_center (φ : ℝ → ℂ)
+private lemma taylorPoly_at_center_path (φ : ℝ → ℂ)
   (N : ℕ) (c : ℝ) :
   taylorPoly φ N c c = φ c := by
   simp only [taylorPoly]
@@ -294,15 +307,18 @@ private lemma taylorPoly_at_center (φ : ℝ → ℂ)
   rw [hsum]
   simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[taylorPoly_at_center](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.taylorPoly_at_center := @_root_.taylorPoly_at_center_path
+
 
 /--
 [sum_shift_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma sum_shift_zero
+private lemma sum_shift_zero_path
   (d e : ℕ → ℂ) (hd0 : d 0 = 0)
   (hde : ∀ j, d (j + 1) = e j) (N : ℕ) :
   ∑ k ∈ Finset.range (N + 2), d k
@@ -324,15 +340,18 @@ private lemma sum_shift_zero
     rw [show N + 2 = (N + 1) + 1 from by omega]
     rw [hde]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[sum_shift_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.sum_shift_zero := @_root_.sum_shift_zero_path
+
 
 /--
 [hasDerivAt_taylorPoly_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma hasDerivAt_taylorPoly_succ
+private lemma hasDerivAt_taylorPoly_succ_path
   (φ : ℝ → ℂ) (N : ℕ) (c t : ℝ) :
   HasDerivAt (fun t => taylorPoly φ (N + 1) c t)
     (taylorPoly (deriv φ) N c t) t := by
@@ -425,7 +444,7 @@ private lemma hasDerivAt_taylorPoly_succ
       = iteratedDeriv (j + 1) φ c := by
       rw [← iteratedDeriv_succ']
     rw [hiter]
-  have hshift := sum_shift_zero
+  have hshift := sum_shift_zero_path
     (fun k => if k = 0 then (0 : ℂ) else
       (((t - c) ^ (k - 1) /
         (Nat.factorial (k - 1) : ℝ) : ℝ) : ℂ) *
@@ -438,15 +457,18 @@ private lemma hasDerivAt_taylorPoly_succ
   simp only [taylorPoly] at hsum ⊢
   rwa [hshift] at hsum
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[hasDerivAt_taylorPoly_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.hasDerivAt_taylorPoly_succ := @_root_.hasDerivAt_taylorPoly_succ_path
+
 
 /--
 [taylor_remainder_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma taylor_remainder_bound
+private lemma taylor_remainder_bound_path
   (φ : ℝ → ℂ) (L R c : ℝ) (hLR : L ≤ R)
   (hc : c ∈ Set.Icc L R) (N : ℕ)
   (hdiff : ∀ k ≤ N, ∀ x ∈ Set.Icc L R,
@@ -542,7 +564,7 @@ private lemma taylor_remainder_bound
   | succ N ih =>
     intro t ht
     have hc0 : φ c - taylorPoly φ (N + 1) c c = 0 := by
-      rw [taylorPoly_at_center]
+      rw [taylorPoly_at_center_path]
       simp
     have hdiff' : ∀ k ≤ N, ∀ x ∈ Set.Icc L R,
       DifferentiableAt ℝ
@@ -585,7 +607,7 @@ private lemma taylor_remainder_bound
         have hda0 := hdiff 0 (by omega) x hxR
         rw [iteratedDeriv_zero] at hda0
         have hHasφ := hda0.hasDerivAt
-        have hHasT := hasDerivAt_taylorPoly_succ
+        have hHasT := hasDerivAt_taylorPoly_succ_path
           φ N c x
         have hHas := hHasφ.sub hHasT
         exact hHas.hasDerivWithinAt
@@ -648,7 +670,7 @@ private lemma taylor_remainder_bound
         have hda0 := hdiff 0 (by omega) x hxR
         rw [iteratedDeriv_zero] at hda0
         have hHasφ := hda0.hasDerivAt
-        have hHasT := hasDerivAt_taylorPoly_succ
+        have hHasT := hasDerivAt_taylorPoly_succ_path
           φ N c x
         have hHas := hHasφ.sub hHasT
         exact hHas.hasDerivWithinAt
@@ -696,15 +718,18 @@ private lemma taylor_remainder_bound
         rw [← habs]
       exact hMVT
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[taylor_remainder_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.taylor_remainder_bound := @_root_.taylor_remainder_bound_path
+
 
 /--
 [poisson_central_moment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_central_moment (x : ℝ)
+private lemma poisson_central_moment_path (x : ℝ)
   (n : ℕ) :
   HasSum
     (fun j : ℕ => (((((j : ℝ) - x) ^ n *
@@ -726,7 +751,7 @@ private lemma poisson_central_moment (x : ℝ)
             (x : ℂ) ^ k) *
           (((Real.exp x : ℝ) : ℂ)))) := by
     intro i _
-    have h := poisson_raw_moment x i
+    have h := poisson_raw_moment_path x i
     exact h.mul_left
       ((Nat.choose n i : ℂ) * (-(x : ℂ)) ^ (n - i))
   have hsum := hasSum_sum hraw
@@ -740,7 +765,7 @@ private lemma poisson_central_moment (x : ℝ)
       (((twoAssocStirlingSecond n j0 : ℤ) : ℂ) *
         (x : ℂ) ^ j0)) *
       (((Real.exp x : ℝ) : ℂ)) := by
-    have hid := central_coeff_identity n (x : ℂ)
+    have hid := central_coeff_identity_path n (x : ℂ)
     simp only [← mul_assoc] at hid ⊢
     rw [← Finset.sum_mul, hid]
   rw [hval] at hsum
@@ -763,56 +788,68 @@ private lemma poisson_central_moment (x : ℝ)
   intro i hi
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_central_moment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_central_moment := @_root_.poisson_central_moment_path
+
 
 /--
 [twoAssocStirlingSecond_eq_canonical](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-lemma twoAssocStirlingSecond_eq_canonical
+private lemma twoAssocStirlingSecond_eq_canonical_path
   {n k : ℕ} :
 -- imply
   twoAssocStirlingSecond n k = MetaMathlibExt.twoAssocStirlingSecond n k := by
 -- proof
   rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[twoAssocStirlingSecond_eq_canonical](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.twoAssocStirlingSecond_eq_canonical := @_root_.twoAssocStirlingSecond_eq_canonical_path
+
 
 /--
 [twoAssoc_succ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma twoAssoc_succ_zero (n : ℕ) :
+private lemma twoAssoc_succ_zero_path (n : ℕ) :
   twoAssocStirlingSecond (n + 1) 0 = 0 := by
-  rw [twoAssocStirlingSecond_eq_canonical]
+  rw [twoAssocStirlingSecond_eq_canonical_path]
   simp [MetaMathlibExt.twoAssocStirlingSecond]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[twoAssoc_succ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.twoAssoc_succ_zero := @_root_.twoAssoc_succ_zero_path
+
 
 /--
 [twoAssocStirlingSecond_eq_zero_of_lt_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma twoAssocStirlingSecond_eq_zero_of_lt_two_mul (n k : ℕ) (hnk : n < 2 * k) :
+private lemma twoAssocStirlingSecond_eq_zero_of_lt_two_mul_path (n k : ℕ) (hnk : n < 2 * k) :
   twoAssocStirlingSecond n k = 0 := by
-  rw [twoAssocStirlingSecond_eq_canonical]
+  rw [twoAssocStirlingSecond_eq_canonical_path]
   exact MetaMathlibExt.twoAssocStirlingSecond_eq_zero_of_lt_two_mul n k hnk
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[twoAssocStirlingSecond_eq_zero_of_lt_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.twoAssocStirlingSecond_eq_zero_of_lt_two_mul := @_root_.twoAssocStirlingSecond_eq_zero_of_lt_two_mul_path
+
 
 /--
 [poisson_taylor_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_taylor_hasSum (φ : ℝ → ℂ) (N : ℕ) (x : ℝ) :
+private lemma poisson_taylor_hasSum_path (φ : ℝ → ℂ) (N : ℕ) (x : ℝ) :
   HasSum
     (fun j : ℕ => (((x ^ j / (Nat.factorial j : ℝ) : ℝ) : ℂ)) *
       taylorPoly φ N x (j : ℝ))
@@ -831,7 +868,7 @@ private lemma poisson_taylor_hasSum (φ : ℝ → ℂ) (N : ℕ) (x : ℝ) :
           (((Real.exp x : ℝ) : ℂ))) *
             (iteratedDeriv n φ x / (Nat.factorial n : ℂ))) := by
     intro n hn
-    exact (poisson_central_moment x n).mul_right
+    exact (poisson_central_moment_path x n).mul_right
       (iteratedDeriv n φ x / (Nat.factorial n : ℂ))
   have hsum := hasSum_sum hterm
   have hval :
@@ -858,15 +895,18 @@ private lemma poisson_taylor_hasSum (φ : ℝ → ℂ) (N : ℕ) (x : ℝ) :
   push_cast
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_taylor_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_taylor_hasSum := @_root_.poisson_taylor_hasSum_path
+
 
 /--
 [poisson_correctionPair_injOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_correctionPair_injOn (M : ℕ) :
+private lemma poisson_correctionPair_injOn_path (M : ℕ) :
   Set.InjOn poisson_correctionPair ↑(poisson_correctionSource M) := by
   rintro ⟨k, n⟩ hk ⟨l, m⟩ hl h
   change ⟨k, n⟩ ∈ poisson_correctionSource M at hk
@@ -885,22 +925,25 @@ private lemma poisson_correctionPair_injOn (M : ℕ) :
   subst l
   rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_correctionPair_injOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_correctionPair_injOn := @_root_.poisson_correctionPair_injOn_path
+
 
 /--
 [poisson_correction_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_correction_sum_eq (φ : ℝ → ℂ) (x : ℝ) (M : ℕ) :
+private lemma poisson_correction_sum_eq_path (φ : ℝ → ℂ) (x : ℝ) (M : ℕ) :
   (∑ p ∈ (poisson_correctionSource M).image poisson_correctionPair,
     poisson_taylorTerm φ x p) =
     ∑ k ∈ Finset.Icc 2 M, ∑ n ∈ Finset.Icc k (2 * k - 2),
       (((twoAssocStirlingSecond n (n + 1 - k) : ℤ) : ℂ) *
         (x : ℂ) ^ (n - k + 1) *
           (iteratedDeriv n φ x / (Nat.factorial n : ℂ))) := by
-  rw [Finset.sum_image (poisson_correctionPair_injOn M)]
+  rw [Finset.sum_image (poisson_correctionPair_injOn_path M)]
   rw [poisson_correctionSource, Finset.sum_sigma']
   apply Finset.sum_congr rfl
   rintro ⟨k, n⟩ hn
@@ -912,15 +955,18 @@ private lemma poisson_correction_sum_eq (φ : ℝ → ℂ) (x : ℝ) (M : ℕ) :
     exact Nat.sub_add_comm hn.1
   rw [hsub]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_correction_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_correction_sum_eq := @_root_.poisson_correction_sum_eq_path
+
 
 /--
 [poisson_leadingPairs_subset_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_leadingPairs_subset_low (M N : ℕ) (hM : 0 < M)
+private lemma poisson_leadingPairs_subset_low_path (M N : ℕ) (hM : 0 < M)
   (hN : 2 * M - 2 ≤ N) :
   poisson_leadingPairs M ⊆ poisson_lowPairs M N := by
   intro p hp
@@ -942,15 +988,18 @@ private lemma poisson_leadingPairs_subset_low (M N : ℕ) (hM : 0 < M)
     · simp only [poisson_correctionPair]
       rwa [Nat.sub_sub_self (by omega : k ≤ n + 1)]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_leadingPairs_subset_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_leadingPairs_subset_low := @_root_.poisson_leadingPairs_subset_low_path
+
 
 /--
 [poisson_low_not_leading_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_low_not_leading_zero (φ : ℝ → ℂ) (x : ℝ) (M N : ℕ)
+private lemma poisson_low_not_leading_zero_path (φ : ℝ → ℂ) (x : ℝ) (M N : ℕ)
   (p : Sigma fun _ : ℕ => ℕ) (hp : p ∈ poisson_lowPairs M N)
   (hnot : p ∉ poisson_leadingPairs M) :
   poisson_taylorTerm φ x p = 0 := by
@@ -971,10 +1020,10 @@ private lemma poisson_low_not_leading_zero (φ : ℝ → ℂ) (x : ℝ) (M N : �
       apply hnot
       simp [poisson_leadingPairs]
     · obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn0
-      simp [poisson_taylorTerm, twoAssoc_succ_zero]
+      simp [poisson_taylorTerm, twoAssoc_succ_zero_path]
   · by_cases hsupport : n < 2 * r
     · simp [poisson_taylorTerm,
-      twoAssocStirlingSecond_eq_zero_of_lt_two_mul n r hsupport]
+      twoAssocStirlingSecond_eq_zero_of_lt_two_mul_path n r hsupport]
     · push Not at hsupport
       exfalso
       apply hnot
@@ -995,27 +1044,30 @@ private lemma poisson_low_not_leading_zero (φ : ℝ → ℂ) (x : ℝ) (M N : �
       · change (⟨n, n + 1 - (n + 1 - r)⟩ : Sigma fun _ : ℕ => ℕ) = ⟨n, r⟩
         rw [Nat.sub_sub_self (by omega : r ≤ n + 1)]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_low_not_leading_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_low_not_leading_zero := @_root_.poisson_low_not_leading_zero_path
+
 
 /--
 [poisson_low_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_low_sum_eq (φ : ℝ → ℂ) (x : ℝ) (M N : ℕ)
+private lemma poisson_low_sum_eq_path (φ : ℝ → ℂ) (x : ℝ) (M N : ℕ)
   (hM : 0 < M) (hN : 2 * M - 2 ≤ N) :
   (∑ p ∈ poisson_lowPairs M N, poisson_taylorTerm φ x p) =
     φ x + ∑ k ∈ Finset.Icc 2 M, ∑ n ∈ Finset.Icc k (2 * k - 2),
       (((twoAssocStirlingSecond n (n + 1 - k) : ℤ) : ℂ) *
         (x : ℂ) ^ (n - k + 1) *
           (iteratedDeriv n φ x / (Nat.factorial n : ℂ))) := by
-  have hsubset := poisson_leadingPairs_subset_low M N hM hN
+  have hsubset := poisson_leadingPairs_subset_low_path M N hM hN
   have hsum :
     (∑ p ∈ poisson_leadingPairs M, poisson_taylorTerm φ x p) =
       ∑ p ∈ poisson_lowPairs M N, poisson_taylorTerm φ x p :=
     Finset.sum_subset hsubset fun p hp hnot =>
-      poisson_low_not_leading_zero φ x M N p hp hnot
+      poisson_low_not_leading_zero_path φ x M N p hp hnot
   have hbase : (⟨0, 0⟩ : Sigma fun _ : ℕ => ℕ) ∉
     (poisson_correctionSource M).image poisson_correctionPair := by
     intro h
@@ -1036,18 +1088,21 @@ private lemma poisson_low_sum_eq (φ : ℝ → ℂ) (x : ℝ) (M N : ℕ)
         poisson_taylorTerm φ x p := by
       rw [poisson_leadingPairs, Finset.sum_insert hbase]
     _ = _ := by
-      rw [poisson_correction_sum_eq]
+      rw [poisson_correction_sum_eq_path]
       simp [poisson_taylorTerm, twoAssocStirlingSecond]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_low_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_low_sum_eq := @_root_.poisson_low_sum_eq_path
+
 
 /--
 [poisson_taylor_sum_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_taylor_sum_split (φ : ℝ → ℂ) (x : ℝ) (M N : ℕ) :
+private lemma poisson_taylor_sum_split_path (φ : ℝ → ℂ) (x : ℝ) (M N : ℕ) :
   (∑ p ∈ poisson_taylorPairs N, poisson_taylorTerm φ x p) =
     (∑ p ∈ poisson_lowPairs M N, poisson_taylorTerm φ x p) +
       ∑ p ∈ poisson_highPairs M N, poisson_taylorTerm φ x p := by
@@ -1057,15 +1112,18 @@ private lemma poisson_taylor_sum_split (φ : ℝ → ℂ) (x : ℝ) (M N : ℕ) 
   rw [poisson_lowPairs, poisson_highPairs]
   simpa only [not_le] using h.symm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_taylor_sum_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_taylor_sum_split := @_root_.poisson_taylor_sum_split_path
+
 
 /--
 [poisson_taylor_coeff_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_taylor_coeff_sum_eq (φ : ℝ → ℂ) (x : ℝ) (N : ℕ) :
+private lemma poisson_taylor_coeff_sum_eq_path (φ : ℝ → ℂ) (x : ℝ) (N : ℕ) :
   (∑ n ∈ Finset.range (N + 1),
     (∑ r ∈ Finset.range (n + 1),
       ((twoAssocStirlingSecond n r : ℤ) : ℂ) * (x : ℂ) ^ r) *
@@ -1085,15 +1143,18 @@ private lemma poisson_taylor_coeff_sum_eq (φ : ℝ → ℂ) (x : ℝ) (N : ℕ)
       (fun n => Finset.range (n + 1))
       (fun n r => poisson_taylorTerm φ x ⟨n, r⟩)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_taylor_coeff_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_taylor_coeff_sum_eq := @_root_.poisson_taylor_coeff_sum_eq_path
+
 
 /--
 [poisson_highTerm_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_highTerm_isBigO (M N : ℕ) (hM : 0 < M)
+private lemma poisson_highTerm_isBigO_path (M N : ℕ) (hM : 0 < M)
   (φ : ℝ → ℂ) (G : ℝ → ℝ) (A : ℝ) (hA : 1 ≤ A)
   (hG_ge : ∀ᶠ x in Filter.atTop, (1 : ℝ) ≤ G x)
   (h_deriv : ∀ m : ℕ, 0 < m → ∀ᶠ x in Filter.atTop,
@@ -1157,15 +1218,18 @@ private lemma poisson_highTerm_isBigO (M N : ℕ) (hM : 0 < M)
       rw [htarget]
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_highTerm_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_highTerm_isBigO := @_root_.poisson_highTerm_isBigO_path
+
 
 /--
 [poisson_highSum_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_highSum_isBigO (M N : ℕ) (hM : 0 < M)
+private lemma poisson_highSum_isBigO_path (M N : ℕ) (hM : 0 < M)
   (φ : ℝ → ℂ) (G : ℝ → ℝ) (A : ℝ) (hA : 1 ≤ A)
   (hG_ge : ∀ᶠ x in Filter.atTop, (1 : ℝ) ≤ G x)
   (h_deriv : ∀ m : ℕ, 0 < m → ∀ᶠ x in Filter.atTop,
@@ -1179,25 +1243,28 @@ private lemma poisson_highSum_isBigO (M N : ℕ) (hM : 0 < M)
       (fun x : ℝ => G x / x ^ M) := by
     apply Asymptotics.IsBigO.sum
     intro p hp
-    exact poisson_highTerm_isBigO M N hM φ G A hA hG_ge h_deriv p hp
+    exact poisson_highTerm_isBigO_path M N hM φ G A hA hG_ge h_deriv p hp
   refine h.congr_left fun x => ?_
   simp only [Finset.sum_apply]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_highSum_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_highSum_isBigO := @_root_.poisson_highSum_isBigO_path
+
 
 /--
 [poisson_evenMoment_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_evenMoment_hasSum (x : ℝ) (q : ℕ) :
+private lemma poisson_evenMoment_hasSum_path (x : ℝ) (q : ℕ) :
   HasSum
     (fun j : ℕ => Real.exp (-x) * |(j : ℝ) - x| ^ (2 * q) *
       (x ^ j / (Nat.factorial j : ℝ)))
     (∑ r ∈ Finset.range (2 * q + 1),
       (twoAssocStirlingSecond (2 * q) r : ℝ) * x ^ r) := by
-  have hmul := (poisson_central_moment x (2 * q)).mul_left
+  have hmul := (poisson_central_moment_path x (2 * q)).mul_left
     (((Real.exp (-x) : ℝ) : ℂ))
   have hpoly :
     (((∑ r ∈ Finset.range (2 * q + 1),
@@ -1243,15 +1310,18 @@ private lemma poisson_evenMoment_hasSum (x : ℝ) (q : ℕ) :
   have hr := hc.mapL Complex.reCLM
   simpa only [Complex.reCLM_apply, Complex.ofReal_re] using hr
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_evenMoment_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_evenMoment_hasSum := @_root_.poisson_evenMoment_hasSum_path
+
 
 /--
 [poisson_evenMoment_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_evenMoment_le (x : ℝ) (hx : 1 ≤ x) (q : ℕ) :
+private lemma poisson_evenMoment_le_path (x : ℝ) (hx : 1 ≤ x) (q : ℕ) :
   (∑ r ∈ Finset.range (2 * q + 1),
     (twoAssocStirlingSecond (2 * q) r : ℝ) * x ^ r) ≤
     (∑ r ∈ Finset.range (2 * q + 1),
@@ -1270,38 +1340,44 @@ private lemma poisson_evenMoment_le (x : ℝ) (hx : 1 ≤ x) (q : ℕ) :
         gcongr
   · push Not at hrq
     have hzero : twoAssocStirlingSecond (2 * q) r = 0 :=
-      twoAssocStirlingSecond_eq_zero_of_lt_two_mul (2 * q) r (by omega)
+      twoAssocStirlingSecond_eq_zero_of_lt_two_mul_path (2 * q) r (by omega)
     simp [hzero]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_evenMoment_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_evenMoment_le := @_root_.poisson_evenMoment_le_path
+
 
 /--
 [poisson_tsum_norm_le_evenMoment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_tsum_norm_le_evenMoment (x K : ℝ) (q : ℕ) (f : ℕ → ℂ)
+private lemma poisson_tsum_norm_le_evenMoment_path (x K : ℝ) (q : ℕ) (f : ℕ → ℂ)
   (hf : ∀ j : ℕ, ‖f j‖ ≤ K * (Real.exp (-x) * |(j : ℝ) - x| ^ (2 * q) *
     (x ^ j / (Nat.factorial j : ℝ)))) :
   Summable f ∧
     ‖∑' j : ℕ, f j‖ ≤ K *
       ∑ r ∈ Finset.range (2 * q + 1),
         (twoAssocStirlingSecond (2 * q) r : ℝ) * x ^ r := by
-  have hmajor := (poisson_evenMoment_hasSum x q).mul_left K
+  have hmajor := (poisson_evenMoment_hasSum_path x q).mul_left K
   have hsum : Summable f := hmajor.summable.of_norm_bounded hf
   refine ⟨hsum, (norm_tsum_le_tsum_norm hsum.norm).trans ?_⟩
   exact (hsum.norm.tsum_le_tsum hf hmajor.summable).trans_eq hmajor.tsum_eq
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_tsum_norm_le_evenMoment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_tsum_norm_le_evenMoment := @_root_.poisson_tsum_norm_le_evenMoment_path
+
 
 /--
 [poisson_taylor_remainder_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_taylor_remainder_eventually (M p : ℕ) (hM : 0 < M)
+private lemma poisson_taylor_remainder_eventually_path (M p : ℕ) (hM : 0 < M)
   (φ : ℝ → ℂ) (G : ℝ → ℝ) (A C : ℝ) (hA : 1 ≤ A) (hC : 0 ≤ C)
   (hG_poly : ∀ᶠ x in Filter.atTop, ‖G x‖ ≤ C * x ^ p)
   (hG_ge : ∀ᶠ x in Filter.atTop, (1 : ℝ) ≤ G x)
@@ -1399,22 +1475,25 @@ private lemma poisson_taylor_remainder_eventually (M p : ℕ) (hM : 0 < M)
   have htop' : ∀ y ∈ Set.Icc (x / 2) (max x (j : ℝ)),
     ‖iteratedDeriv (2 * (p + M) - 1 + 1) φ y‖ ≤ D := by
     simpa only [Nat.sub_add_cancel (by omega : 1 ≤ 2 * (p + M))] using htop
-  have hrem := taylor_remainder_bound φ (x / 2) (max x (j : ℝ)) x
+  have hrem := taylor_remainder_bound_path φ (x / 2) (max x (j : ℝ)) x
     (by exact le_trans (by linarith) (le_max_left _ _))
     (Set.mem_Icc.mpr ⟨by linarith, le_max_left _ _⟩)
     (2 * (p + M) - 1) hdiff D htop' (j : ℝ)
     (Set.mem_Icc.mpr ⟨hj, le_max_right _ _⟩)
   simpa only [Nat.sub_add_cancel (by omega : 1 ≤ 2 * (p + M)), D, d] using hrem
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_taylor_remainder_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_taylor_remainder_eventually := @_root_.poisson_taylor_remainder_eventually_path
+
 
 /--
 [poisson_centralError_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_centralError_isBigO (M p : ℕ) (hM : 0 < M)
+private lemma poisson_centralError_isBigO_path (M p : ℕ) (hM : 0 < M)
   (φ : ℝ → ℂ) (G : ℝ → ℝ) (A C : ℝ) (hA : 1 ≤ A) (hC : 0 ≤ C)
   (hG_poly : ∀ᶠ x in Filter.atTop, ‖G x‖ ≤ C * x ^ p)
   (hG_ge : ∀ᶠ x in Filter.atTop, (1 : ℝ) ≤ G x)
@@ -1432,7 +1511,7 @@ private lemma poisson_centralError_isBigO (M p : ℕ) (hM : 0 < M)
   have hK : 0 ≤ K := by positivity
   have hB : 0 ≤ B := Finset.sum_nonneg fun _ _ => abs_nonneg _
   refine Asymptotics.IsBigO.of_bound (K * B) ?_
-  filter_upwards [poisson_taylor_remainder_eventually M p hM φ G A C hA hC
+  filter_upwards [poisson_taylor_remainder_eventually_path M p hM φ G A C hA hC
     hG_poly hG_ge h_deriv, hG_ge, Filter.eventually_ge_atTop (1 : ℝ)] with
     x hrem hG hx
   have hxpos : 0 < x := lt_of_lt_of_le (by norm_num) hx
@@ -1465,9 +1544,9 @@ private lemma poisson_centralError_isBigO (M p : ℕ) (hM : 0 < M)
           ring
     · simp only [poisson_centralError, hj, ↓reduceIte, norm_zero]
       positivity
-  have hsum := poisson_tsum_norm_le_evenMoment x (K / x ^ d) q
+  have hsum := poisson_tsum_norm_le_evenMoment_path x (K / x ^ d) q
     (poisson_centralError p M φ x) hterm
-  have hmoment := poisson_evenMoment_le x hx q
+  have hmoment := poisson_evenMoment_le_path x hx q
   have hbound : ‖∑' j : ℕ, poisson_centralError p M φ x j‖ ≤
     (K / x ^ d) * (B * x ^ q) := hsum.2.trans (mul_le_mul_of_nonneg_left hmoment hxd)
   have hd : d = q + M := by simp only [d, q]; omega
@@ -1484,15 +1563,18 @@ private lemma poisson_centralError_isBigO (M p : ℕ) (hM : 0 < M)
       gcongr
     _ = (K * B) * ‖G x / x ^ M‖ := by rw [htarget]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_centralError_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_centralError_isBigO := @_root_.poisson_centralError_isBigO_path
+
 
 /--
 [poisson_global_nat_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_global_nat_bound (p : ℕ) (φ : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+private lemma poisson_global_nat_bound_path (p : ℕ) (φ : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
   (hφ : ∀ᶠ x in Filter.atTop, ‖φ x‖ ≤ C * x ^ p) :
   ∃ L : ℝ, 0 ≤ L ∧ ∀ j : ℕ, ‖φ (j : ℝ)‖ ≤ L * ((j : ℝ) + 1) ^ p := by
   rw [Filter.eventually_atTop] at hφ
@@ -1531,15 +1613,18 @@ private lemma poisson_global_nat_bound (p : ℕ) (φ : ℝ → ℂ) (C : ℝ) (h
             mul_le_mul_of_nonneg_left hpow
               (add_nonneg hC (Finset.sum_nonneg fun i _ => norm_nonneg (φ (i : ℝ))))
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_global_nat_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_global_nat_bound := @_root_.poisson_global_nat_bound_path
+
 
 /--
 [poisson_leftPhi_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_leftPhi_isBigO (M p : ℕ) (_hM : 0 < M)
+private lemma poisson_leftPhi_isBigO_path (M p : ℕ) (_hM : 0 < M)
   (φ : ℝ → ℂ) (G : ℝ → ℝ) (F : Finset ℕ) (L : ℝ) (hL : 0 ≤ L)
   (hφ : ∀ j : ℕ, ‖φ (j : ℝ)‖ ≤ L * ((j : ℝ) + 1) ^ p)
   (hG_ge : ∀ᶠ x in Filter.atTop, (1 : ℝ) ≤ G x) :
@@ -1600,8 +1685,8 @@ private lemma poisson_leftPhi_isBigO (M p : ℕ) (_hM : 0 < M)
             ring
     · simp only [poisson_leftPhi, hj, ↓reduceIte, norm_zero]
       positivity
-  have hsum := poisson_tsum_norm_le_evenMoment x K q (poisson_leftPhi F φ x) hterm
-  have hmoment := poisson_evenMoment_le x (by linarith) q
+  have hsum := poisson_tsum_norm_le_evenMoment_path x K q (poisson_leftPhi F φ x) hterm
+  have hmoment := poisson_evenMoment_le_path x (by linarith) q
   have hbound : ‖∑' j : ℕ, poisson_leftPhi F φ x j‖ ≤
     K * (B * x ^ q) := hsum.2.trans (mul_le_mul_of_nonneg_left hmoment hK)
   have htarget : ‖G x / x ^ M‖ = G x / x ^ M := by
@@ -1617,15 +1702,18 @@ private lemma poisson_leftPhi_isBigO (M p : ℕ) (_hM : 0 < M)
     _ ≤ (L * B * 2 ^ (2 * q)) * (G x / x ^ M) := by gcongr
     _ = (L * B * 2 ^ (2 * q)) * ‖G x / x ^ M‖ := by rw [htarget]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_leftPhi_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_leftPhi_isBigO := @_root_.poisson_leftPhi_isBigO_path
+
 
 /--
 [poisson_leftTaylorTerm_zero_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_leftTaylorTerm_zero_isBigO (M p : ℕ)
+private lemma poisson_leftTaylorTerm_zero_isBigO_path (M p : ℕ)
   (φ : ℝ → ℂ) (G : ℝ → ℝ) (C : ℝ) (hC : 0 ≤ C)
   (hφ_poly : ∀ᶠ x in Filter.atTop, ‖φ x‖ ≤ C * x ^ p)
   (hG_ge : ∀ᶠ x in Filter.atTop, (1 : ℝ) ≤ G x) :
@@ -1679,9 +1767,9 @@ private lemma poisson_leftTaylorTerm_zero_isBigO (M p : ℕ)
           ring
     · simp only [poisson_leftTaylorTerm, hj, ↓reduceIte, norm_zero]
       positivity
-  have hsum := poisson_tsum_norm_le_evenMoment x K q
+  have hsum := poisson_tsum_norm_le_evenMoment_path x K q
     (poisson_leftTaylorTerm 0 φ x) hterm
-  have hmoment := poisson_evenMoment_le x (by linarith) q
+  have hmoment := poisson_evenMoment_le_path x (by linarith) q
   have hbound : ‖∑' j : ℕ, poisson_leftTaylorTerm 0 φ x j‖ ≤
     K * (B * x ^ q) := hsum.2.trans (mul_le_mul_of_nonneg_left hmoment hK)
   have htarget : ‖G x / x ^ M‖ = G x / x ^ M := by
@@ -1697,15 +1785,18 @@ private lemma poisson_leftTaylorTerm_zero_isBigO (M p : ℕ)
     _ ≤ (C * B * 2 ^ (2 * q)) * (G x / x ^ M) := by gcongr
     _ = (C * B * 2 ^ (2 * q)) * ‖G x / x ^ M‖ := by rw [htarget]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_leftTaylorTerm_zero_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_leftTaylorTerm_zero_isBigO := @_root_.poisson_leftTaylorTerm_zero_isBigO_path
+
 
 /--
 [poisson_leftTaylorTerm_pos_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_leftTaylorTerm_pos_isBigO (M p n : ℕ) (hn : 0 < n)
+private lemma poisson_leftTaylorTerm_pos_isBigO_path (M p n : ℕ) (hn : 0 < n)
   (hnq : n ≤ 2 * (p + M)) (φ : ℝ → ℂ) (G : ℝ → ℝ) (A : ℝ) (hA : 1 ≤ A)
   (hG_ge : ∀ᶠ x in Filter.atTop, (1 : ℝ) ≤ G x)
   (h_deriv : ∀ m : ℕ, 0 < m → ∀ᶠ x in Filter.atTop,
@@ -1783,9 +1874,9 @@ private lemma poisson_leftTaylorTerm_pos_isBigO (M p n : ℕ) (hn : 0 < n)
           ring
     · simp only [poisson_leftTaylorTerm, hj, ↓reduceIte, norm_zero]
       positivity
-  have hsum := poisson_tsum_norm_le_evenMoment x K q
+  have hsum := poisson_tsum_norm_le_evenMoment_path x K q
     (poisson_leftTaylorTerm n φ x) hterm
-  have hmoment := poisson_evenMoment_le x (by linarith) q
+  have hmoment := poisson_evenMoment_le_path x (by linarith) q
   have hbound : ‖∑' j : ℕ, poisson_leftTaylorTerm n φ x j‖ ≤
     K * (B * x ^ q) := hsum.2.trans (mul_le_mul_of_nonneg_left hmoment hK)
   have hqM : M ≤ q := by simp only [q]; omega
@@ -1805,17 +1896,20 @@ private lemma poisson_leftTaylorTerm_pos_isBigO (M p n : ℕ) (hn : 0 < n)
     _ ≤ (A ^ n * 2 ^ r * B) * (G x / x ^ M) := by gcongr
     _ = (A ^ n * 2 ^ r * B) * ‖G x / x ^ M‖ := by rw [htarget]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_leftTaylorTerm_pos_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_leftTaylorTerm_pos_isBigO := @_root_.poisson_leftTaylorTerm_pos_isBigO_path
+
 
 /--
 [poisson_leftTaylorTerm_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_leftTaylorTerm_summable (n : ℕ) (φ : ℝ → ℂ) (x : ℝ) :
+private lemma poisson_leftTaylorTerm_summable_path (n : ℕ) (φ : ℝ → ℂ) (x : ℝ) :
   Summable (poisson_leftTaylorTerm n φ x) := by
-  have hfull := ((poisson_central_moment x n).mul_left ((Real.exp (-x) : ℝ) : ℂ)).mul_right
+  have hfull := ((poisson_central_moment_path x n).mul_left ((Real.exp (-x) : ℝ) : ℂ)).mul_right
     (iteratedDeriv n φ x / (Nat.factorial n : ℂ))
   have hfull' : Summable (fun j : ℕ =>
     (poisson_weight x j : ℂ) * ((((j : ℝ) - x) ^ n : ℝ) : ℂ) *
@@ -1832,15 +1926,18 @@ private lemma poisson_leftTaylorTerm_summable (n : ℕ) (φ : ℝ → ℂ) (x : 
   · simp only [poisson_leftTaylorTerm, hj, ↓reduceIte, norm_zero]
     exact norm_nonneg _
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_leftTaylorTerm_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_leftTaylorTerm_summable := @_root_.poisson_leftTaylorTerm_summable_path
+
 
 /--
 [poisson_leftTaylor_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_leftTaylor_eq_sum (p M : ℕ) (hM : 0 < M)
+private lemma poisson_leftTaylor_eq_sum_path (p M : ℕ) (hM : 0 < M)
   (φ : ℝ → ℂ) (x : ℝ) (j : ℕ) :
   poisson_leftTaylor p M φ x j =
     ∑ n ∈ Finset.range (2 * (p + M)), poisson_leftTaylorTerm n φ x j := by
@@ -1857,15 +1954,18 @@ private lemma poisson_leftTaylor_eq_sum (p M : ℕ) (hM : 0 < M)
   · simp only [poisson_leftTaylor, hj, ↓reduceIte, poisson_leftTaylorTerm]
     exact (Finset.sum_eq_zero fun _ _ => rfl).symm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_leftTaylor_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_leftTaylor_eq_sum := @_root_.poisson_leftTaylor_eq_sum_path
+
 
 /--
 [poisson_leftTaylor_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_leftTaylor_isBigO (M p : ℕ) (hM : 0 < M)
+private lemma poisson_leftTaylor_isBigO_path (M p : ℕ) (hM : 0 < M)
   (φ : ℝ → ℂ) (G : ℝ → ℝ) (A C : ℝ) (hA : 1 ≤ A) (hC : 0 ≤ C)
   (hφ_poly : ∀ᶠ x in Filter.atTop, ‖φ x‖ ≤ C * x ^ p)
   (hG_ge : ∀ᶠ x in Filter.atTop, (1 : ℝ) ≤ G x)
@@ -1884,32 +1984,35 @@ private lemma poisson_leftTaylor_isBigO (M p : ℕ) (hM : 0 < M)
     rw [Finset.mem_range] at hn
     by_cases hn0 : n = 0
     · subst n
-      exact poisson_leftTaylorTerm_zero_isBigO M p φ G C hC hφ_poly hG_ge
-    · exact poisson_leftTaylorTerm_pos_isBigO M p n (Nat.pos_of_ne_zero hn0)
+      exact poisson_leftTaylorTerm_zero_isBigO_path M p φ G C hC hφ_poly hG_ge
+    · exact poisson_leftTaylorTerm_pos_isBigO_path M p n (Nat.pos_of_ne_zero hn0)
       (by omega) φ G A hA hG_ge h_deriv
   refine hsum.congr_left fun x => ?_
   simp only [Finset.sum_apply]
   have hs := hasSum_sum fun n (_ : n ∈ Finset.range (2 * (p + M))) =>
-    (poisson_leftTaylorTerm_summable n φ x).hasSum
+    (poisson_leftTaylorTerm_summable_path n φ x).hasSum
   have hs' : HasSum (poisson_leftTaylor p M φ x)
     (∑ n ∈ Finset.range (2 * (p + M)),
       ∑' j : ℕ, poisson_leftTaylorTerm n φ x j) :=
-    hs.congr_fun fun j => poisson_leftTaylor_eq_sum p M hM φ x j
+    hs.congr_fun fun j => poisson_leftTaylor_eq_sum_path p M hM φ x j
   exact hs'.tsum_eq.symm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_leftTaylor_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_leftTaylor_isBigO := @_root_.poisson_leftTaylor_isBigO_path
+
 
 /--
 [poisson_selected_summable_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_selected_summable_eventually (p : ℕ) (φ : ℝ → ℂ)
+private lemma poisson_selected_summable_eventually_path (p : ℕ) (φ : ℝ → ℂ)
   (F : Finset ℕ) (C : ℝ) (hC : 0 ≤ C)
   (hφ_poly : ∀ᶠ x in Filter.atTop, ‖φ x‖ ≤ C * x ^ p) :
   ∀ᶠ x in Filter.atTop, Summable (poisson_selected F φ x) := by
-  obtain ⟨L, hL, hφnat⟩ := poisson_global_nat_bound p φ C hC hφ_poly
+  obtain ⟨L, hL, hφnat⟩ := poisson_global_nat_bound_path p φ C hC hφ_poly
   apply Filter.Eventually.of_forall
   intro x
   let R := |x| * (2 : ℝ) ^ p
@@ -1957,21 +2060,24 @@ private lemma poisson_selected_summable_eventually (p : ℕ) (φ : ℝ → ℂ)
         simp only [D, R, mul_pow]
         ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_selected_summable_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_selected_summable_eventually := @_root_.poisson_selected_summable_eventually_path
+
 
 /--
 [poisson_normalizedTaylor_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_normalizedTaylor_hasSum (φ : ℝ → ℂ) (N : ℕ) (x : ℝ) :
+private lemma poisson_normalizedTaylor_hasSum_path (φ : ℝ → ℂ) (N : ℕ) (x : ℝ) :
   HasSum (poisson_normalizedTaylor φ N x)
     (∑ n ∈ Finset.range (N + 1),
       (∑ r ∈ Finset.range (n + 1),
         ((twoAssocStirlingSecond n r : ℤ) : ℂ) * (x : ℂ) ^ r) *
           (iteratedDeriv n φ x / (Nat.factorial n : ℂ))) := by
-  have h := (poisson_taylor_hasSum φ N x).mul_left (((Real.exp (-x) : ℝ) : ℂ))
+  have h := (poisson_taylor_hasSum_path φ N x).mul_left (((Real.exp (-x) : ℝ) : ℂ))
   have hval :
     (((Real.exp (-x) : ℝ) : ℂ) *
       (((Real.exp x : ℝ) : ℂ) *
@@ -2003,15 +2109,18 @@ private lemma poisson_normalizedTaylor_hasSum (φ : ℝ → ℂ) (N : ℕ) (x : 
   push_cast
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_normalizedTaylor_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_normalizedTaylor_hasSum := @_root_.poisson_normalizedTaylor_hasSum_path
+
 
 /--
 [poisson_leftPhi_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_leftPhi_summable (F : Finset ℕ) (φ : ℝ → ℂ) (x : ℝ)
+private lemma poisson_leftPhi_summable_path (F : Finset ℕ) (φ : ℝ → ℂ) (x : ℝ)
   (h : Summable (poisson_selected F φ x)) :
   Summable (poisson_leftPhi F φ x) := by
   apply Summable.of_norm_bounded h.norm
@@ -2022,15 +2131,18 @@ private lemma poisson_leftPhi_summable (F : Finset ℕ) (φ : ℝ → ℂ) (x : 
   · simp only [poisson_leftPhi, hj, ↓reduceIte, norm_zero]
     exact norm_nonneg _
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_leftPhi_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_leftPhi_summable := @_root_.poisson_leftPhi_summable_path
+
 
 /--
 [poisson_error_term_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_error_term_eq (p M : ℕ) (F : Finset ℕ) (φ : ℝ → ℂ)
+private lemma poisson_error_term_eq_path (p M : ℕ) (F : Finset ℕ) (φ : ℝ → ℂ)
   (x : ℝ) (hxF : ((F.sup id : ℕ) : ℝ) < x / 2) (j : ℕ) :
   poisson_selected F φ x j - poisson_normalizedTaylor φ (2 * (p + M) - 1) x j =
     poisson_centralError p M φ x j + poisson_leftPhi F φ x j -
@@ -2052,15 +2164,18 @@ private lemma poisson_error_term_eq (p M : ℕ) (F : Finset ℕ) (φ : ℝ → �
       poisson_leftPhi, poisson_leftTaylor, hj, hj', hjF, ↓reduceIte]
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_error_term_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_error_term_eq := @_root_.poisson_error_term_eq_path
+
 
 /--
 [poisson_seriesError_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_seriesError_isBigO (M p : ℕ) (hM : 0 < M)
+private lemma poisson_seriesError_isBigO_path (M p : ℕ) (hM : 0 < M)
   (φ : ℝ → ℂ) (G : ℝ → ℝ) (A C : ℝ) (hA : 1 ≤ A) (hC : 0 ≤ C)
   (F : Finset ℕ)
   (hφ_poly : ∀ᶠ x in Filter.atTop, ‖φ x‖ ≤ C * x ^ p)
@@ -2074,30 +2189,30 @@ private lemma poisson_seriesError_isBigO (M p : ℕ) (hM : 0 < M)
       (poisson_selected F φ x j -
         poisson_normalizedTaylor φ (2 * (p + M) - 1) x j))
     (fun x : ℝ => G x / x ^ M) := by
-  obtain ⟨L, hL, hφnat⟩ := poisson_global_nat_bound p φ C hC hφ_poly
-  have hc := poisson_centralError_isBigO M p hM φ G A C hA hC
+  obtain ⟨L, hL, hφnat⟩ := poisson_global_nat_bound_path p φ C hC hφ_poly
+  have hc := poisson_centralError_isBigO_path M p hM φ G A C hA hC
     hG_poly hG_ge h_deriv
-  have hφleft := poisson_leftPhi_isBigO M p hM φ G F L hL hφnat hG_ge
-  have htleft := poisson_leftTaylor_isBigO M p hM φ G A C hA hC
+  have hφleft := poisson_leftPhi_isBigO_path M p hM φ G F L hL hφnat hG_ge
+  have htleft := poisson_leftTaylor_isBigO_path M p hM φ G A C hA hC
     hφ_poly hG_ge h_deriv
   have hparts := hc.add hφleft |>.sub htleft
   apply hparts.congr' _ Filter.EventuallyEq.rfl
-  filter_upwards [poisson_selected_summable_eventually p φ F C hC hφ_poly,
+  filter_upwards [poisson_selected_summable_eventually_path p φ F C hC hφ_poly,
     Filter.eventually_ge_atTop (2 * ((F.sup id : ℕ) : ℝ) + 1)] with x hselected hxF
   have hxF' : ((F.sup id : ℕ) : ℝ) < x / 2 := by linarith
-  have htaylor := (poisson_normalizedTaylor_hasSum φ (2 * (p + M) - 1) x).summable
-  have hleftPhi := poisson_leftPhi_summable F φ x hselected
+  have htaylor := (poisson_normalizedTaylor_hasSum_path φ (2 * (p + M) - 1) x).summable
+  have hleftPhi := poisson_leftPhi_summable_path F φ x hselected
   have hleftTaylor : Summable (poisson_leftTaylor p M φ x) := by
     rw [show poisson_leftTaylor p M φ x = fun j =>
       ∑ n ∈ Finset.range (2 * (p + M)), poisson_leftTaylorTerm n φ x j by
       funext j
-      exact poisson_leftTaylor_eq_sum p M hM φ x j]
-    exact summable_sum fun n _ => poisson_leftTaylorTerm_summable n φ x
+      exact poisson_leftTaylor_eq_sum_path p M hM φ x j]
+    exact summable_sum fun n _ => poisson_leftTaylorTerm_summable_path n φ x
   have htotal := hselected.sub htaylor
   have hcentral : Summable (poisson_centralError p M φ x) := by
     have h := htotal.sub hleftPhi |>.add hleftTaylor
     refine h.congr fun j => ?_
-    have heq := poisson_error_term_eq p M F φ x hxF' j
+    have heq := poisson_error_term_eq_path p M F φ x hxF' j
     linear_combination heq
   have hs := (hcentral.hasSum.add hleftPhi.hasSum).sub hleftTaylor.hasSum
   have hs' : HasSum
@@ -2106,18 +2221,21 @@ private lemma poisson_seriesError_isBigO (M p : ℕ) (hM : 0 < M)
     ((∑' j : ℕ, poisson_centralError p M φ x j) +
       (∑' j : ℕ, poisson_leftPhi F φ x j) -
         ∑' j : ℕ, poisson_leftTaylor p M φ x j) :=
-    hs.congr_fun fun j => poisson_error_term_eq p M F φ x hxF' j
+    hs.congr_fun fun j => poisson_error_term_eq_path p M F φ x hxF' j
   exact hs'.tsum_eq.symm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_seriesError_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_seriesError_isBigO := @_root_.poisson_seriesError_isBigO_path
+
 
 /--
 [poisson_normalizedTaylor_tsum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_normalizedTaylor_tsum_eq (M p : ℕ) (hM : 0 < M)
+private lemma poisson_normalizedTaylor_tsum_eq_path (M p : ℕ) (hM : 0 < M)
   (φ : ℝ → ℂ) (x : ℝ) :
   (∑' j : ℕ, poisson_normalizedTaylor φ (2 * (p + M) - 1) x j) =
     φ x +
@@ -2134,30 +2252,33 @@ private lemma poisson_normalizedTaylor_tsum_eq (M p : ℕ) (hM : 0 < M)
         (∑ r ∈ Finset.range (n + 1),
           ((twoAssocStirlingSecond n r : ℤ) : ℂ) * (x : ℂ) ^ r) *
             (iteratedDeriv n φ x / (Nat.factorial n : ℂ)) := by
-      simpa only [N] using (poisson_normalizedTaylor_hasSum φ N x).tsum_eq
+      simpa only [N] using (poisson_normalizedTaylor_hasSum_path φ N x).tsum_eq
     _ = ∑ s ∈ poisson_taylorPairs N, poisson_taylorTerm φ x s :=
-      poisson_taylor_coeff_sum_eq φ x N
+      poisson_taylor_coeff_sum_eq_path φ x N
     _ = (∑ s ∈ poisson_lowPairs M N, poisson_taylorTerm φ x s) +
       ∑ s ∈ poisson_highPairs M N, poisson_taylorTerm φ x s :=
-      poisson_taylor_sum_split φ x M N
+      poisson_taylor_sum_split_path φ x M N
     _ = φ x +
       ∑ k ∈ Finset.Icc 2 M, ∑ n ∈ Finset.Icc k (2 * k - 2),
         (((twoAssocStirlingSecond n (n + 1 - k) : ℤ) : ℂ) *
           (x : ℂ) ^ (n - k + 1) *
             (iteratedDeriv n φ x / (Nat.factorial n : ℂ))) +
       ∑ s ∈ poisson_highPairs M N, poisson_taylorTerm φ x s := by
-      rw [poisson_low_sum_eq φ x M N hM hN]
+      rw [poisson_low_sum_eq_path φ x M N hM hN]
     _ = _ := by simp only [N]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_normalizedTaylor_tsum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_normalizedTaylor_tsum_eq := @_root_.poisson_normalizedTaylor_tsum_eq_path
+
 
 /--
 [poisson_selected_tsum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-private lemma poisson_selected_tsum_eq (F : Finset ℕ) (φ : ℝ → ℂ) (x : ℝ) :
+private lemma poisson_selected_tsum_eq_path (F : Finset ℕ) (φ : ℝ → ℂ) (x : ℝ) :
   ((Real.exp (-x) : ℂ)) *
     (∑' j : ℕ, if j ∈ F then (0 : ℂ) else
       (((x ^ j / (Nat.factorial j : ℝ) : ℝ) : ℂ) * φ (j : ℝ))) =
@@ -2171,15 +2292,18 @@ private lemma poisson_selected_tsum_eq (F : Finset ℕ) (φ : ℝ → ℂ) (x : 
     push_cast
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic
+/--
+[poisson_selected_tsum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10PoissonAsymptotic.poisson_selected_tsum_eq := @_root_.poisson_selected_tsum_eq_path
+
 
 /--
 [ramanujan_part1_ch3_entry10_poisson_asymptotic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10PoissonAsymptotic.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_entry10_poisson_asymptotic
+private lemma ramanujan_part1_ch3_entry10_poisson_asymptotic_path
   {M : ℕ}
   {φ : ℝ → ℂ}
   {G : ℝ → ℝ}
@@ -2209,16 +2333,16 @@ lemma ramanujan_part1_ch3_entry10_poisson_asymptotic
   have hG_poly : ∀ᶠ x in Filter.atTop, ‖G x‖ ≤ C * x ^ p :=
     hp.mono fun _ hx => hx.2
   let N := 2 * (p + M) - 1
-  have herr := poisson_seriesError_isBigO M p hM φ G A C hA hC F
+  have herr := poisson_seriesError_isBigO_path M p hM φ G A C hA hC F
     hφ_poly hG_poly hG_ge h_deriv
-  have hhigh := poisson_highSum_isBigO M N hM φ G A hA hG_ge h_deriv
+  have hhigh := poisson_highSum_isBigO_path M N hM φ G A hA hG_ge h_deriv
   have hsum := herr.add hhigh
   apply hsum.congr' _ Filter.EventuallyEq.rfl
-  filter_upwards [poisson_selected_summable_eventually p φ F C hC hφ_poly] with x hselected
-  have htaylor := (poisson_normalizedTaylor_hasSum φ N x).summable
+  filter_upwards [poisson_selected_summable_eventually_path p φ F C hC hφ_poly] with x hselected
+  have htaylor := (poisson_normalizedTaylor_hasSum_path φ N x).summable
   have hsub := hselected.tsum_sub htaylor
-  have htaylorEq := poisson_normalizedTaylor_tsum_eq M p hM φ x
-  have hselectedEq := poisson_selected_tsum_eq F φ x
+  have htaylorEq := poisson_normalizedTaylor_tsum_eq_path M p hM φ x
+  have hselectedEq := poisson_selected_tsum_eq_path F φ x
   calc
     (∑' j : ℕ, (poisson_selected F φ x j - poisson_normalizedTaylor φ N x j)) +
       ∑ s ∈ poisson_highPairs M N, poisson_taylorTerm φ x s =
@@ -2242,9 +2366,7 @@ lemma ramanujan_part1_ch3_entry10_poisson_asymptotic
           (x : ℂ) ^ (n - k + 1) *
             (iteratedDeriv n φ x / (Nat.factorial n : ℂ))) := by
       rw [hselectedEq]
-end
-
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

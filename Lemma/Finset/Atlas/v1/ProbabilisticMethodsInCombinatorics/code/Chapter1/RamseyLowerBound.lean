@@ -1,32 +1,36 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.RamseyLowerBound
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.RamseyLowerBound
 open RamseyLowerBound
 open Finset Fintype
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RamseyLowerBound
 
 /--
 [card_edge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma card_edge
+private lemma main
   {n : ℕ} :
 -- imply
   Fintype.card (Edge n) = n.choose 2 := by
 -- proof
   rw [Sym2.card_subtype_not_diag, Fintype.card_fin]
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[card_edge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.card_edge := @_root_.main
+
 
 /--
 [card_offDiag_sym2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma card_offDiag_sym2
+private lemma card_offDiag_sym2_path
   [DecidableEq α]
   {S : Finset α} :
 -- imply
@@ -51,15 +55,18 @@ lemma card_offDiag_sym2
   linarith [show (S.card + 1).choose 2 = S.card + S.card.choose 2 by
     rw [Nat.choose_succ_succ, Nat.choose_one_right]]
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[card_offDiag_sym2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.card_offDiag_sym2 := @_root_.card_offDiag_sym2_path
+
 
 /--
 [card_edgesWithin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma card_edgesWithin
+private lemma card_edgesWithin_path
   {n : ℕ}
   {S : Finset (Fin n)} :
 -- imply
@@ -72,17 +79,20 @@ lemma card_edgesWithin
     constructor
     · rintro ⟨⟨e', he'⟩, hmem, rfl⟩; exact ⟨hmem, he'⟩
     · intro ⟨hmem, hnotdiag⟩; exact ⟨⟨e, hnotdiag⟩, hmem, rfl⟩
-  rw [← card_map ⟨Subtype.val, Subtype.val_injective⟩, h_eq, card_offDiag_sym2]
+  rw [← card_map ⟨Subtype.val, Subtype.val_injective⟩, h_eq, card_offDiag_sym2_path]
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[card_edgesWithin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.card_edgesWithin := @_root_.card_edgesWithin_path
+
 
 /--
 [card_constrained](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma card_constrained
+private lemma card_constrained_path
   [Fintype α]
   [DecidableEq α]
   {s : Finset α}
@@ -93,33 +103,39 @@ lemma card_constrained
   rw [Fintype.card_congr (constrainedEquiv s b), Fintype.card_fun,
     Fintype.card_bool, Fintype.card_subtype_compl]; simp
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[card_constrained](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.card_constrained := @_root_.card_constrained_path
+
 
 /--
 [card_monoSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma card_monoSet
+private lemma card_monoSet_path
   {n : ℕ}
   {S : Finset (Fin n)}
   {b : Bool} :
 -- imply
   (Finset.univ.filter (fun c : Edge n → Bool => ∀ e ∈ edgesWithin n S, c e = b)).card = 2 ^ (n.choose 2 - S.card.choose 2) := by
 -- proof
-  rw [← Fintype.card_subtype, card_constrained (edgesWithin n S) b,
-    card_edge, card_edgesWithin]
+  rw [← Fintype.card_subtype, card_constrained_path (edgesWithin n S) b,
+    main, card_edgesWithin_path]
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[card_monoSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.card_monoSet := @_root_.card_monoSet_path
+
 
 /--
 [hyp_to_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma hyp_to_nat
+private lemma hyp_to_nat_path
   {n k : ℕ}
 -- given
   (h : (n.choose k : ℝ) * (2 : ℝ) ^ ((1 : ℝ) - (k.choose 2 : ℝ)) < 1) :
@@ -132,15 +148,18 @@ lemma hyp_to_nat
     have := h; rw [mul_div_assoc'] at this; rwa [div_lt_one h2pos] at this
   exact_mod_cast h2
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[hyp_to_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.hyp_to_nat := @_root_.hyp_to_nat_path
+
 
 /--
 [bound_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma bound_step
+private lemma bound_step_path
   {n k : ℕ}
 -- given
   (hkn : k ≤ n)
@@ -156,15 +175,18 @@ lemma bound_step
       Nat.mul_lt_mul_of_pos_right h hpow_pos
     _ = 2 ^ n.choose 2 := by rw [← pow_add, Nat.add_sub_cancel' hck]
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[bound_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.bound_step := @_root_.bound_step_path
+
 
 /--
 [clique_implies_all_true](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma clique_implies_all_true
+private lemma clique_implies_all_true_path
   {n : ℕ}
   {c : Edge n → Bool}
   {S : Finset (Fin n)}
@@ -188,15 +210,18 @@ lemma clique_implies_all_true
     unfold coloringToGraph at hadj; simp [hne] at hadj
     convert hadj using 2
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[clique_implies_all_true](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.clique_implies_all_true := @_root_.clique_implies_all_true_path
+
 
 /--
 [compl_clique_implies_all_false](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma compl_clique_implies_all_false
+private lemma compl_clique_implies_all_false_path
   {n : ℕ}
   {c : Edge n → Bool}
   {S : Finset (Fin n)}
@@ -221,15 +246,18 @@ lemma compl_clique_implies_all_false
     unfold coloringToGraph at hadj; simp [hne] at hadj
     convert hadj using 2
 
-end RamseyLowerBound
 
-namespace RamseyLowerBound
+/--
+[compl_clique_implies_all_false](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
+-/
+public abbrev RamseyLowerBound.compl_clique_implies_all_false := @_root_.compl_clique_implies_all_false_path
+
 
 /--
 [erdos_1947_ramsey_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/RamseyLowerBound.lean)
 -/
 @[path]
-lemma erdos_1947_ramsey_lower_bound
+private lemma erdos_1947_ramsey_lower_bound_path
   {n k : ℕ}
 -- given
   (h : (n.choose k : ℝ) * (2 : ℝ) ^ ((1 : ℝ) - (k.choose 2 : ℝ)) < 1) :
@@ -238,8 +266,8 @@ lemma erdos_1947_ramsey_lower_bound
 -- proof
   by_cases hkn : k ≤ n
   ·
-    have hnat := hyp_to_nat h
-    have hbound := bound_step hkn hnat
+    have hnat := hyp_to_nat_path h
+    have hbound := bound_step_path hkn hnat
     let I := (Finset.univ : Finset (Fin n)).powersetCard k ×ˢ
       (Finset.univ : Finset Bool)
     let monoFor : Finset (Fin n) × Bool → Finset (Edge n → Bool) :=
@@ -256,13 +284,13 @@ lemma erdos_1947_ramsey_lower_bound
             and_true] at hmem
           show (Finset.univ.filter (fun c : Edge n → Bool =>
             ∀ e ∈ edgesWithin n S, c e = b)).card = _
-          rw [card_monoSet, hmem.2]
+          rw [card_monoSet_path, hmem.2]
         _ = n.choose k * 2 * 2 ^ (n.choose 2 - k.choose 2) := by
           simp [I, card_product, card_powersetCard, card_univ,
             Fintype.card_fin]
         _ < 2 ^ n.choose 2 := hbound
         _ = Fintype.card (Edge n → Bool) := by
-          rw [Fintype.card_fun, Fintype.card_bool, card_edge]
+          rw [Fintype.card_fun, Fintype.card_bool, main]
     have ⟨c, hc⟩ : ∃ c : Edge n → Bool, c ∉ badSet := by
       by_contra hall; push Not at hall
       have : badSet = Finset.univ := by ext x; simp [hall x]
@@ -271,7 +299,7 @@ lemma erdos_1947_ramsey_lower_bound
     refine ⟨coloringToGraph c, ?_, ?_⟩
     ·
       intro S hS
-      have htrue := clique_implies_all_true hS.isClique
+      have htrue := clique_implies_all_true_path hS.isClique
       have hmem_bad : c ∈ badSet := mem_biUnion.mpr
         ⟨(S, true),
           mem_product.mpr ⟨mem_powersetCard.mpr
@@ -280,7 +308,7 @@ lemma erdos_1947_ramsey_lower_bound
       exact absurd hmem_bad hc
     ·
       intro S hS
-      have hfalse := compl_clique_implies_all_false hS.isClique
+      have hfalse := compl_clique_implies_all_false_path hS.isClique
       have hmem_bad : c ∈ badSet := mem_biUnion.mpr
         ⟨(S, false),
           mem_product.mpr ⟨mem_powersetCard.mpr
@@ -297,7 +325,6 @@ lemma erdos_1947_ramsey_lower_bound
       omega
     }
 
-end RamseyLowerBound
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

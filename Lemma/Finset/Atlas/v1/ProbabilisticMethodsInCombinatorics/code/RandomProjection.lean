@@ -1,33 +1,37 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.RandomProjection
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.RandomProjection
 open MeasureTheory Measure Real Set RandomProjection NearlyEquidistantPoints
 open scoped ENNReal NNReal
 open Real Set MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RandomProjection
 
 /--
 [log2_lt_one_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma log2_lt_one_aux
+private lemma main
 -- imply
   Real.log 2 < 1 := by
 -- proof
   rw [← Real.log_exp 1]
   exact Real.log_lt_log (by norm_num) (by linarith [exp_one_gt_d9])
 
-end RandomProjection
 
-namespace RandomProjection
+/--
+[log2_lt_one_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
+-/
+public abbrev RandomProjection.log2_lt_one_aux := @_root_.main
+
 
 /--
 [one_le_two_mul_exp_neg_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma one_le_two_mul_exp_neg_aux
+private lemma one_le_two_mul_exp_neg_aux_path
   {r : ℝ}
 -- given
   (hr : r ≤ Real.log 2) :
@@ -40,15 +44,18 @@ lemma one_le_two_mul_exp_neg_aux
     rw [Real.exp_neg, Real.exp_log (by norm_num : (2:ℝ) > 0)]; norm_num
   linarith
 
-end RandomProjection
 
-namespace RandomProjection
+/--
+[one_le_two_mul_exp_neg_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
+-/
+public abbrev RandomProjection.one_le_two_mul_exp_neg_aux := @_root_.one_le_two_mul_exp_neg_aux_path
+
 
 /--
 [tail_recenter_toReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma tail_recenter_toReal
+private lemma tail_recenter_toReal_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -69,7 +76,7 @@ lemma tail_recenter_toReal
   have hc_pos : (0:ℝ) < c := div_pos hlog2_pos hD_pos
   have hc_le : c ≤ 1 / 16 := by
     rw [div_le_div_iff₀ hD_pos (by norm_num : (0:ℝ) < 16)]
-    nlinarith [log2_lt_one_aux, sq_nonneg (δ + 1), hm_pos]
+    nlinarith [main, sq_nonneg (δ + 1), hm_pos]
   have hsmall_bound : ∀ t : ℝ, 0 ≤ t → t < 2 * (δ + 1) →
     c * ↑m * t ^ 2 ≤ Real.log 2 := by
     intro t ht ht_lt
@@ -118,19 +125,22 @@ lemma tail_recenter_toReal
       simp [measure_univ] at h1; exact h1
     have h2exp : (1 : ℝ) ≤ 2 * exp (-c * ↑m * t ^ 2) := by
       have hcmt : c * ↑m * t ^ 2 ≤ Real.log 2 := hsmall_bound t ht (by linarith)
-      calc (1:ℝ) ≤ 2 * Real.exp (-(c * ↑m * t ^ 2)) := one_le_two_mul_exp_neg_aux hcmt
+      calc (1:ℝ) ≤ 2 * Real.exp (-(c * ↑m * t ^ 2)) := one_le_two_mul_exp_neg_aux_path hcmt
         _ = 2 * exp (-c * ↑m * t ^ 2) := by ring
     linarith
 
-end RandomProjection
 
-namespace RandomProjection
+/--
+[tail_recenter_toReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
+-/
+public abbrev RandomProjection.tail_recenter_toReal := @_root_.tail_recenter_toReal_path
+
 
 /--
 [normProj_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma normProj_lipschitz
+private lemma normProj_lipschitz_path
   {m d : ℕ}
   {x y : EuclideanSpace ℝ (Fin m)}
 -- given
@@ -174,15 +184,18 @@ lemma normProj_lipschitz
             Finset.sum_le_univ_sum_of_nonneg (fun j => sq_nonneg _)
       nlinarith [norm_nonneg (px - py), norm_nonneg (x - y), h_pxpy_sq]
 
-end RandomProjection
 
-namespace RandomProjection
+/--
+[normProj_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
+-/
+public abbrev RandomProjection.normProj_lipschitz := @_root_.normProj_lipschitz_path
+
 
 /--
 [random_projection_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma random_projection_concentration
+private lemma random_projection_concentration_path
   {m d : ℕ}
   [MeasurableSpace Ω]
   {μ : Measure Ω}
@@ -197,38 +210,43 @@ lemma random_projection_concentration
 -- proof
   have hYLip : ∀ x y : EuclideanSpace ℝ (Fin m),
     |normProj m d hd x - normProj m d hd y| ≤ ‖x - y‖ :=
-    fun x y => normProj_lipschitz hd x y
+    fun x y => normProj_lipschitz_path hd x y
   obtain ⟨med, hmed⟩ := hLevy (normProj m d hd) hYLip
-  exact tail_recenter_toReal hm hmed
-end RandomProjection
-namespace NearlyEquidistantPoints
+  exact tail_recenter_toReal_path hm hmed
 open Real Set MeasureTheory
 open scoped ENNReal NNReal
 set_option maxHeartbeats 3200000
 
 
-namespace NearlyEquidistantPoints
+/--
+[random_projection_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
+-/
+public abbrev RandomProjection.random_projection_concentration := @_root_.random_projection_concentration_path
+
 
 /--
 [exp_two_log_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma exp_two_log_two
+private lemma exp_two_log_two_path
 -- imply
   Real.exp (2 * Real.log 2) = 4 := by
 -- proof
   have h1 : (2 : ℝ) * Real.log 2 = Real.log 2 + Real.log 2 := by ring
   rw [h1, exp_add, Real.exp_log (by positivity : (2:ℝ) > 0)]; norm_num
 
-end NearlyEquidistantPoints
 
-namespace NearlyEquidistantPoints
+/--
+[exp_two_log_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
+-/
+public abbrev NearlyEquidistantPoints.NearlyEquidistantPoints.exp_two_log_two := @_root_.exp_two_log_two_path
+
 
 /--
 [exp_half_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma exp_half_ge
+private lemma exp_half_ge_path
   {e : ℝ}
 -- given
   (he : e ≥ 2 * Real.log 2) :
@@ -242,15 +260,18 @@ lemma exp_half_ge
     rw [← exp_add]; ring_nf
   nlinarith
 
-end NearlyEquidistantPoints
 
-namespace NearlyEquidistantPoints
+/--
+[exp_half_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
+-/
+public abbrev NearlyEquidistantPoints.NearlyEquidistantPoints.exp_half_ge := @_root_.exp_half_ge_path
+
 
 /--
 [floor_exp_ge_two_of_log2_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma floor_exp_ge_two_of_log2_le
+private lemma floor_exp_ge_two_of_log2_le_path
   {e : ℝ}
 -- given
   (he : Real.log 2 ≤ e) :
@@ -262,15 +283,18 @@ lemma floor_exp_ge_two_of_log2_le
     rw [Real.exp_log (by positivity : (2:ℝ) > 0)]
     _ ≤ Real.exp e := exp_le_exp.mpr he
 
-end NearlyEquidistantPoints
 
-namespace NearlyEquidistantPoints
+/--
+[floor_exp_ge_two_of_log2_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
+-/
+public abbrev NearlyEquidistantPoints.NearlyEquidistantPoints.floor_exp_ge_two_of_log2_le := @_root_.floor_exp_ge_two_of_log2_le_path
+
 
 /--
 [nearly_equidistant_points](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/RandomProjection.lean)
 -/
 @[path]
-lemma nearly_equidistant_points
+private lemma nearly_equidistant_points_path
 -- given
   (hJL : ∃ C : ℝ, C > 0 ∧ ∀ (ε : ℝ) (_hε : 0 < ε) (m N : ℕ) (d : ℕ) (X : Fin N → EuclideanSpace ℝ (Fin m)) (_hd : (d : ℝ) > C * ε⁻¹ ^ 2 * Real.log N), ∃ f : Fin N → EuclideanSpace ℝ (Fin d), ∀ i j : Fin N, i ≠ j → (1 - ε) * dist (X i) (X j) ≤ dist (f i) (f j) ∧ dist (f i) (f j) ≤ (1 + ε) * dist (X i) (X j))
   (hSimplex : ∀ (N : ℕ) (_hN : 2 ≤ N), ∃ X : Fin N → EuclideanSpace ℝ (Fin (N - 1)), ∀ i j : Fin N, i ≠ j → dist (X i) (X j) = 1) :
@@ -288,7 +312,7 @@ lemma nearly_equidistant_points
     set N := ⌊Real.exp e⌋₊
     have h_log2_le_e : Real.log 2 ≤ e := by
       linarith [Real.log_pos (by norm_num : (1:ℝ) < 2)]
-    have hN_ge_2 : 2 ≤ N := floor_exp_ge_two_of_log2_le h_log2_le_e
+    have hN_ge_2 : 2 ≤ N := floor_exp_ge_two_of_log2_le_path h_log2_le_e
     obtain ⟨X, hX_dist⟩ := hSimplex N hN_ge_2
     have hN_pos : (0 : ℝ) < (N : ℝ) :=
       Nat.cast_pos.mpr (Nat.lt_of_lt_of_le (by norm_num : 0 < 2) hN_ge_2)
@@ -307,8 +331,8 @@ lemma nearly_equidistant_points
       rw [← he_eq]
       have h_floor_gt : (N : ℝ) > Real.exp e - 1 := Nat.sub_one_lt_floor (Real.exp e)
       have h_exp_ge_4 : Real.exp e ≥ 4 := by
-        have h := exp_le_exp.mpr h_case; linarith [exp_two_log_two]
-      linarith [exp_half_ge e h_case]
+        have h := exp_le_exp.mpr h_case; linarith [exp_two_log_two_path]
+      linarith [exp_half_ge_path e h_case]
     ·
       intro i j hij
       have h := hf i j hij
@@ -336,7 +360,6 @@ lemma nearly_equidistant_points
       rw [h_dist]
       exact ⟨by linarith, by linarith⟩
 
-end NearlyEquidistantPoints
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

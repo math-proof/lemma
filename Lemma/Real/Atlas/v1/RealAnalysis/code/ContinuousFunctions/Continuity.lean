@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.RealAnalysis.code.ContinuousFunctions.Continuity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.RealAnalysis.code.ContinuousFunctions.Continuity
 open ContinuousFunctions
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ContinuousFunctions
 
 /--
 [continuous_at_iff_eps_delta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/Continuity.lean)
 -/
 @[path]
-lemma continuous_at_iff_eps_delta
+private lemma main
   {f : ℝ → ℝ}
   {S : Set ℝ}
   {c : ℝ}
@@ -22,15 +23,19 @@ lemma continuous_at_iff_eps_delta
   rw [Metric.continuousWithinAt_iff]
   simp only [Real.dist_eq]
 
-end ContinuousFunctions
 
-namespace ContinuousFunctions
+/--
+[continuous_at_iff_eps_delta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/Continuity.lean)
+-/
+public abbrev ContinuousFunctions.continuous_at_iff_eps_delta := @_root_.main
+
+
 
 /--
 [continuous_on_Icc_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/Continuity.lean)
 -/
 @[path]
-lemma continuous_on_Icc_bounded
+private lemma continuous_on_Icc_bounded_path
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -42,15 +47,19 @@ lemma continuous_on_Icc_bounded
   obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hf
   exact ⟨C, fun x hx => by rw [← Real.norm_eq_abs]; exact hC x hx⟩
 
-end ContinuousFunctions
 
-namespace ContinuousFunctions
+/--
+[continuous_on_Icc_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/Continuity.lean)
+-/
+public abbrev ContinuousFunctions.continuous_on_Icc_bounded := @_root_.continuous_on_Icc_bounded_path
+
+
 
 /--
 [extreme_value_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/Continuity.lean)
 -/
 @[path]
-lemma extreme_value_theorem
+private lemma extreme_value_theorem_path
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -62,7 +71,6 @@ lemma extreme_value_theorem
   have hne : (Set.Icc a b).Nonempty := Set.nonempty_Icc.mpr (le_of_lt hab)
   exact ⟨isCompact_Icc.exists_isMinOn hne hf, isCompact_Icc.exists_isMaxOn hne hf⟩
 
-end ContinuousFunctions
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.TensorCategories.code.QBinomial.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.TensorCategories.code.QBinomial.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [qBinomial_zero_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-lemma qBinomial_zero_right
+private lemma main
   [Field k]
   {q : k}
   {n : ℕ} :
@@ -20,7 +23,7 @@ lemma qBinomial_zero_right
 [qBinomial_eq_zero_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qBinomial_eq_zero_of_lt_eq
+private lemma qBinomial_eq_zero_of_lt_eq_path
   [Field k]
   {q : k}
   {n m : ℕ}
@@ -35,7 +38,7 @@ private lemma qBinomial_eq_zero_of_lt_eq
 [qBinomial_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qBinomial_self_eq
+private lemma qBinomial_self_eq_path
   [Field k]
   {q : k} :
 -- imply
@@ -47,7 +50,7 @@ private lemma qBinomial_self_eq
 [qFallingFact_succ_last](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qFallingFact_succ_last_eq
+private lemma qFallingFact_succ_last_eq_path
   [Field k]
   {q : k}
   {n m : ℕ} :
@@ -60,7 +63,7 @@ private lemma qFallingFact_succ_last_eq
 [qFactorial_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qFactorial_succ_eq
+private lemma qFactorial_succ_eq_path
   [Field k]
   {q : k}
   {m : ℕ} :
@@ -73,7 +76,7 @@ private lemma qFactorial_succ_eq
 [qFallingFact_succ_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qFallingFact_succ_succ_eq
+private lemma qFallingFact_succ_succ_eq_path
   [Field k]
   {q : k}
   {n m : ℕ} :
@@ -86,7 +89,7 @@ private lemma qFallingFact_succ_succ_eq
 [q_product_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma q_product_identity_eq
+private lemma q_product_identity_eq_path
   [Field k]
   {q : k}
   {n m : ℕ}
@@ -101,7 +104,7 @@ private lemma q_product_identity_eq
 [qBinomial_product_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qBinomial_product_formula_eq
+private lemma qBinomial_product_formula_eq_path
   [Field k]
   {q : k} :
 -- imply
@@ -113,7 +116,7 @@ private lemma qBinomial_product_formula_eq
 [qFallingFact_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qFallingFact_eq_zero_eq
+private lemma qFallingFact_eq_zero_eq_path
   [Field k]
   {q : k}
   {n m : ℕ}
@@ -129,7 +132,7 @@ private lemma qFallingFact_eq_zero_eq
 [qFactorial_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qFactorial_ne_zero_eq
+private lemma qFactorial_ne_zero_eq_path
   [Field k]
   {q : k}
   {n m : ℕ}
@@ -145,7 +148,7 @@ private lemma qFactorial_ne_zero_eq
 [qBinomial_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma qBinomial_vanish_eq
+private lemma qBinomial_vanish_eq_path
   [Field k]
   {q : k}
   {n : ℕ}
@@ -164,7 +167,7 @@ private lemma qBinomial_vanish_eq
 [q_comm_pow_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma q_comm_pow_right_eq
+private lemma q_comm_pow_right_eq_path
   [Field k]
   [Ring A]
   [Algebra k A]
@@ -181,7 +184,7 @@ private lemma q_comm_pow_right_eq
 [term_mul_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma term_mul_add_eq
+private lemma term_mul_add_eq_path
   [Field k]
   [Ring A]
   [Algebra k A]
@@ -200,7 +203,7 @@ private lemma term_mul_add_eq
 [q_binomial_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma q_binomial_expansion_eq
+private lemma q_binomial_expansion_eq_path
   [Field k]
   [Ring A]
   [Algebra k A]
@@ -218,7 +221,7 @@ private lemma q_binomial_expansion_eq
 [q_comm_power](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
 -/
 @[path]
-private lemma q_comm_power_eq
+private lemma q_comm_power_eq_path
   [Field k]
   [Ring A]
   [Algebra k A]
@@ -235,5 +238,95 @@ private lemma q_comm_power_eq
   apply q_comm_power q n hn hq a b hcomm
 
 
+/--
+[qBinomial_zero_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev Category.Atlas.v1.TensorCategories.code.QBinomial.qBinomial_zero_right := @_root_.main
+
+
+/--
+[qBinomial_eq_zero_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qBinomial_eq_zero_of_lt_eq := @_root_.qBinomial_eq_zero_of_lt_eq_path
+
+
+/--
+[qBinomial_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qBinomial_self_eq := @_root_.qBinomial_self_eq_path
+
+
+/--
+[qFallingFact_succ_last](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qFallingFact_succ_last_eq := @_root_.qFallingFact_succ_last_eq_path
+
+
+/--
+[qFactorial_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qFactorial_succ_eq := @_root_.qFactorial_succ_eq_path
+
+
+/--
+[qFallingFact_succ_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qFallingFact_succ_succ_eq := @_root_.qFallingFact_succ_succ_eq_path
+
+
+/--
+[q_product_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev q_product_identity_eq := @_root_.q_product_identity_eq_path
+
+
+/--
+[qBinomial_product_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qBinomial_product_formula_eq := @_root_.qBinomial_product_formula_eq_path
+
+
+/--
+[qFallingFact_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qFallingFact_eq_zero_eq := @_root_.qFallingFact_eq_zero_eq_path
+
+
+/--
+[qFactorial_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qFactorial_ne_zero_eq := @_root_.qFactorial_ne_zero_eq_path
+
+
+/--
+[qBinomial_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev qBinomial_vanish_eq := @_root_.qBinomial_vanish_eq_path
+
+
+/--
+[q_comm_pow_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev q_comm_pow_right_eq := @_root_.q_comm_pow_right_eq_path
+
+
+/--
+[term_mul_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev term_mul_add_eq := @_root_.term_mul_add_eq_path
+
+
+/--
+[q_binomial_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev q_binomial_expansion_eq := @_root_.q_binomial_expansion_eq_path
+
+
+/--
+[q_comm_power](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QBinomial.lean)
+-/
+public abbrev q_comm_power_eq := @_root_.q_comm_power_eq_path
+
+
 -- created on 2026-10-23
--- updated on 2026-11-26
+-- updated on 2026-12-30

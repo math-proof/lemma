@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.IdeleNorm.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.IdeleNorm.Part4
 open NumberField IsDedekindDomain Ideles Classical in
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [extensionEmbedding_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
 -/
 @[path]
-lemma extensionEmbedding_algebraMap
+private lemma main
   [Field K]
   [NumberField K]
   {v : InfinitePlace K}
@@ -20,11 +23,17 @@ lemma extensionEmbedding_algebraMap
     ((WithAbs.equiv v.1).symm y : v.Completion) from rfl,
     InfinitePlace.Completion.extensionEmbedding_coe, RingEquiv.apply_symm_apply]
 
+
+/--
+[extensionEmbedding_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
+-/
+public abbrev extensionEmbedding_algebraMap := @_root_.main
+
 /--
 [HeightOneSpectrum.localNormHom_mem_integers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
 -/
 @[path]
-private lemma localNormHom_mem_integers_eq
+private lemma localNormHom_mem_integers_eq_path
   [Field K]
   [NumberField K]
   [Field L]
@@ -42,11 +51,17 @@ private lemma localNormHom_mem_integers_eq
 -- proof
   apply HeightOneSpectrum.localNormHom_mem_integers w v hw x hx
 
+
+/--
+[HeightOneSpectrum.localNormHom_mem_integers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
+-/
+public abbrev localNormHom_mem_integers_eq := @_root_.localNormHom_mem_integers_eq_path
+
 /--
 [HeightOneSpectrum.finite_placesAbove](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
 -/
 @[path]
-private lemma finite_placesAbove_eq
+private lemma finite_placesAbove_eq_path
   [Field K]
   [NumberField K]
   [Field L]
@@ -59,11 +74,17 @@ private lemma finite_placesAbove_eq
 -- proof
   apply HeightOneSpectrum.finite_placesAbove v
 
+
+/--
+[HeightOneSpectrum.finite_placesAbove](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
+-/
+public abbrev finite_placesAbove_eq := @_root_.finite_placesAbove_eq_path
+
 /--
 [HeightOneSpectrum.liesOver_of_mem_placesAbove](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
 -/
 @[path]
-private lemma liesOver_of_mem_placesAbove_eq
+private lemma liesOver_of_mem_placesAbove_eq_path
   [Field K]
   [NumberField K]
   [Field L]
@@ -79,11 +100,17 @@ private lemma liesOver_of_mem_placesAbove_eq
 -- proof
   apply HeightOneSpectrum.liesOver_of_mem_placesAbove hw
 
+
+/--
+[HeightOneSpectrum.liesOver_of_mem_placesAbove](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
+-/
+public abbrev liesOver_of_mem_placesAbove_eq := @_root_.liesOver_of_mem_placesAbove_eq_path
+
 /--
 [finiteNormComponent_mem_integers_almost_all](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdeleNorm.lean)
 -/
 @[path]
-private lemma finiteNormComponent_mem_integers_almost_all_eq
+private lemma finiteNormComponent_mem_integers_almost_all_eq_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -100,3 +127,4 @@ private lemma finiteNormComponent_mem_integers_almost_all_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

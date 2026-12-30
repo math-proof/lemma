@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.Buildings.code.Valuation.LatticesValuations
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Class.v1.Atlas.Buildings.code.Valuation.LatticesValuations
 open Polynomial Matrix DVRContext Metric Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace DVRContext
 
 /--
 [isUnitInO_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma isUnitInO_isInO
+private lemma main
   {C : DVRContext}
   {x : C.k}
 -- given
@@ -23,15 +22,19 @@ private lemma isUnitInO_isInO
   obtain ⟨r, _, hr⟩ := h
   exact ⟨r, hr⟩
 
-end DVRContext
 
-namespace DVRContext
+/--
+[isUnitInO_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.isUnitInO_isInO := @_root_.main
+
+
 
 /--
 [isInMaxIdeal_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma isInMaxIdeal_isInO
+private lemma isInMaxIdeal_isInO_path
   {C : DVRContext}
   {x : C.k}
 -- given
@@ -42,15 +45,19 @@ private lemma isInMaxIdeal_isInO
   obtain ⟨r, _, hr⟩ := h
   exact ⟨r, hr⟩
 
-end DVRContext
 
-namespace DVRContext
+/--
+[isInMaxIdeal_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.isInMaxIdeal_isInO := @_root_.isInMaxIdeal_isInO_path
+
+
 
 /--
 [HenselsLemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma HenselsLemma
+private lemma HenselsLemma_path
   {C : DVRContext}
   [IsLocalRing C.𝔬]
   [IsAdicComplete (IsLocalRing.maximalIdeal C.𝔬) C.𝔬] :
@@ -138,15 +145,19 @@ private lemma HenselsLemma
     rw [SModEq.zero, Ideal.neg_mem_iff]
     exact Ideal.mul_mem_right _ _ h1
 
-end DVRContext
 
-namespace DVRContext
+/--
+[HenselsLemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.HenselsLemma := @_root_.HenselsLemma_path
+
+
 
 /--
 [isInO_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma isInO_sum
+private lemma isInO_sum_path
   {C : DVRContext}
   [DVRClosure C]
   {s : Finset ι}
@@ -165,15 +176,19 @@ private lemma isInO_sum
     exact DVRClosure.isInO_add (hf a (Finset.mem_cons_self a s))
       (ih (fun i hi => hf i (Finset.mem_cons_of_mem hi)))
 
-end DVRContext
 
-namespace DVRContext
+/--
+[isInO_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.isInO_sum := @_root_.isInO_sum_path
+
+
 
 /--
 [isInO_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma isInO_prod
+private lemma isInO_prod_path
   {C : DVRContext}
   [DVRClosure C]
   {s : Finset ι}
@@ -192,15 +207,19 @@ private lemma isInO_prod
     exact DVRClosure.isInO_mul (hf a (Finset.mem_cons_self a s))
       (ih (fun i hi => hf i (Finset.mem_cons_of_mem hi)))
 
-end DVRContext
 
-namespace DVRContext
+/--
+[isInO_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.isInO_prod := @_root_.isInO_prod_path
+
+
 
 /--
 [det_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma det_isInO
+private lemma det_isInO_path
   {C : DVRContext}
   [DVRClosure C]
   {m : ℕ}
@@ -211,20 +230,24 @@ private lemma det_isInO
   C.isInO A.det := by
 -- proof
   rw [Matrix.det_apply]
-  apply isInO_sum; intro σ _
+  apply isInO_sum_path; intro σ _
   simp only [Units.smul_def, zsmul_eq_mul]
   exact DVRClosure.isInO_mul (DVRClosure.isInO_intCast _)
-    (isInO_prod (fun i _ => hA (σ i) i))
+    (isInO_prod_path (fun i _ => hA (σ i) i))
 
-end DVRContext
 
-namespace DVRContext
+/--
+[det_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.det_isInO := @_root_.det_isInO_path
+
+
 
 /--
 [adjugate_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma adjugate_isInO
+private lemma adjugate_isInO_path
   {C : DVRContext}
   [DVRClosure C]
   {m : ℕ}
@@ -236,7 +259,7 @@ private lemma adjugate_isInO
 -- proof
   intro i j
   rw [Matrix.adjugate_apply]
-  apply det_isInO; intro a b
+  apply det_isInO_path; intro a b
   simp only [Matrix.updateRow_apply]
   split
   · simp only [Pi.single_apply]; split
@@ -244,15 +267,19 @@ private lemma adjugate_isInO
     · exact DVRClosure.isInO_zero
   · exact hA a b
 
-end DVRContext
 
-namespace DVRContext
+/--
+[adjugate_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.adjugate_isInO := @_root_.adjugate_isInO_path
+
+
 
 /--
 [nonsing_inv_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma nonsing_inv_isInO
+private lemma nonsing_inv_isInO_path
   {C : DVRContext}
   [DVRClosure C]
   {m : ℕ}
@@ -265,17 +292,21 @@ private lemma nonsing_inv_isInO
 -- proof
   intro i j
   rw [Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv]
-  exact DVRClosure.isInO_mul (DVRClosure.isUnitInO_inv hdet) (adjugate_isInO (A := A) hA i j)
+  exact DVRClosure.isInO_mul (DVRClosure.isUnitInO_inv hdet) (adjugate_isInO_path (A := A) hA i j)
 
-end DVRContext
 
-namespace DVRContext
+/--
+[nonsing_inv_isInO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.nonsing_inv_isInO := @_root_.nonsing_inv_isInO_path
+
+
 
 /--
 [isClopen_valuationRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma isClopen_valuationRing
+private lemma isClopen_valuationRing_path
   {C : DVRContext}
   [DVRClosure C]
   [ht : DVRTopology C] :
@@ -291,15 +322,19 @@ private lemma isClopen_valuationRing
   rw [heq]
   exact IsUltrametricDist.isClopen_closedBall 0 one_ne_zero
 
-end DVRContext
 
-namespace DVRContext
+/--
+[isClopen_valuationRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.isClopen_valuationRing := @_root_.isClopen_valuationRing_path
+
+
 
 /--
 [isClopen_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma isClopen_maximalIdeal
+private lemma isClopen_maximalIdeal_path
   {C : DVRContext}
   [DVRClosure C]
   [ht : DVRTopology C] :
@@ -315,15 +350,19 @@ private lemma isClopen_maximalIdeal
   rw [heq]
   exact IsUltrametricDist.isClopen_ball 0 1
 
-end DVRContext
 
-namespace DVRContext
+/--
+[isClopen_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.isClopen_maximalIdeal := @_root_.isClopen_maximalIdeal_path
+
+
 
 /--
 [isClopen_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma isClopen_units
+private lemma isClopen_units_path
   {C : DVRContext}
   [DVRClosure C]
   [ht : DVRTopology C] :
@@ -347,24 +386,27 @@ private lemma isClopen_units
   exact (IsUltrametricDist.isClopen_closedBall (0 : C.k) one_ne_zero).diff
     (IsUltrametricDist.isClopen_ball (0 : C.k) 1)
 
-end DVRContext
 
-namespace DVRContext
+/--
+[isClopen_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
+-/
+public abbrev DVRContext.isClopen_units := @_root_.isClopen_units_path
+
+
 
 /--
 [isClopen_valuationRing_units_maxIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Valuation/LatticesValuations.lean)
 -/
 @[path]
-private lemma isClopen_valuationRing_units_maxIdeal
+private lemma isClopen_valuationRing_units_maxIdeal_path
   {C : DVRContext}
   [DVRClosure C]
   [ht : DVRTopology C] :
 -- imply
   @IsClopen C.k ht.instNormedField.toUniformSpace.toTopologicalSpace {x : C.k | C.isInO x} ∧ @IsClopen C.k ht.instNormedField.toUniformSpace.toTopologicalSpace {x : C.k | C.isUnitInO x} ∧ @IsClopen C.k ht.instNormedField.toUniformSpace.toTopologicalSpace {x : C.k | C.isInMaxIdeal x} := by
 -- proof
-  exact ⟨isClopen_valuationRing, isClopen_units, isClopen_maximalIdeal⟩
-
-end DVRContext
+  exact ⟨isClopen_valuationRing_path, isClopen_units_path, isClopen_maximalIdeal_path⟩
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

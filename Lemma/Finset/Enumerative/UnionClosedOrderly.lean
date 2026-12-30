@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.UnionClosedOrderly
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.UnionClosedOrderly
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [orderly_binRep_lt_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_binRep_lt_pow (n : ℕ) (A : Finset (Fin n)) :
+private lemma main (n : ℕ) (A : Finset (Fin n)) :
   binRep n A < 2 ^ n := by
   unfold binRep
   calc
@@ -19,15 +20,18 @@ private lemma orderly_binRep_lt_pow (n : ℕ) (A : Finset (Fin n)) :
     _ = ∑ i ∈ Finset.range n, 2 ^ i := Fin.sum_univ_eq_sum_range (fun i => 2 ^ i) n
     _ < 2 ^ n := Nat.geomSum_lt (by omega) (by simp)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_binRep_lt_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_binRep_lt_pow := @_root_.main
+
 
 /--
 [orderly_setLT_key_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_setLT_key_lt (n : ℕ) (A B : Finset (Fin n))
+private lemma orderly_setLT_key_lt_path (n : ℕ) (A B : Finset (Fin n))
   (h : setLT n A B) : setKey n A < setKey n B := by
   obtain hcard | ⟨hcard, hbin⟩ := h
   · have hAcard : A.card ≤ n := by simpa using Finset.card_le_univ A
@@ -37,7 +41,7 @@ private lemma orderly_setLT_key_lt (n : ℕ) (A B : Finset (Fin n))
     calc
       (n - A.card) * 2 ^ n + binRep n A <
         (n - A.card) * 2 ^ n + 2 ^ n :=
-        Nat.add_lt_add_left (orderly_binRep_lt_pow n A) _
+        Nat.add_lt_add_left (main n A) _
       _ = (n - A.card + 1) * 2 ^ n := by rw [Nat.add_mul, one_mul]
       _ ≤ (n - B.card) * 2 ^ n :=
         Nat.mul_le_mul_right _ (Nat.succ_le_iff.mpr hblocks)
@@ -46,22 +50,25 @@ private lemma orderly_setLT_key_lt (n : ℕ) (A B : Finset (Fin n))
     rw [hcard]
     exact Nat.add_lt_add_left hbin _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_setLT_key_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_setLT_key_lt := @_root_.orderly_setLT_key_lt_path
+
 
 /--
 [setLT_iff_setKey_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-lemma setLT_iff_setKey_lt
+private lemma setLT_iff_setKey_lt_path
   {n : ℕ}
   {A B : Finset (Fin n)} :
 -- imply
   setLT n A B ↔ setKey n A < setKey n B := by
 -- proof
   constructor
-  · exact orderly_setLT_key_lt n A B
+  · exact orderly_setLT_key_lt_path n A B
   · intro hkey
     by_cases hBA : B.card < A.card
     · exact Or.inl hBA
@@ -78,7 +85,7 @@ lemma setLT_iff_setKey_lt
           calc
             (n - B.card) * 2 ^ n + binRep n B <
               (n - B.card) * 2 ^ n + 2 ^ n :=
-              Nat.add_lt_add_left (orderly_binRep_lt_pow n B) _
+              Nat.add_lt_add_left (main n B) _
             _ = (n - B.card + 1) * 2 ^ n := by rw [Nat.add_mul, one_mul]
             _ ≤ (n - A.card) * 2 ^ n :=
               Nat.mul_le_mul_right _ (Nat.succ_le_iff.mpr hblocks)
@@ -91,15 +98,18 @@ lemma setLT_iff_setKey_lt
       rw [hcard] at hkey
       exact Nat.add_lt_add_iff_left.mp hkey
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[setLT_iff_setKey_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.setLT_iff_setKey_lt := @_root_.setLT_iff_setKey_lt_path
+
 
 /--
 [orderly_famString_indexed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_famString_indexed (n q : ℕ) (A : Fin q → Finset (Fin n))
+private lemma orderly_famString_indexed_path (n q : ℕ) (A : Fin q → Finset (Fin n))
   (hne : ∀ i, A i ≠ ∅)
   (hkeys : StrictMono fun i => setKey n (A i)) :
   famString n (insert ∅ (Finset.image A Finset.univ)) =
@@ -132,29 +142,35 @@ private lemma orderly_famString_indexed (n q : ℕ) (A : Fin q → Finset (Fin n
   rw [List.map_ofFn, Multiset.coe_sort]
   exact List.mergeSort_eq_self (· ≤ ·) hsorted
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_famString_indexed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_famString_indexed := @_root_.orderly_famString_indexed_path
+
 
 /--
 [orderly_keys_strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_keys_strictMono (n k : ℕ) (A : Fin k → Finset (Fin n))
+private lemma orderly_keys_strictMono_path (n k : ℕ) (A : Fin k → Finset (Fin n))
   (hlt : ∀ i j : Fin k, i < j → setLT n (A i) (A j)) :
   StrictMono fun i => setKey n (A i) := by
   intro i j hij
-  exact orderly_setLT_key_lt n (A i) (A j) (hlt i j hij)
+  exact orderly_setLT_key_lt_path n (A i) (A j) (hlt i j hij)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_keys_strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_keys_strictMono := @_root_.orderly_keys_strictMono_path
+
 
 /--
 [orderly_sort_cons](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_sort_cons (a : ℕ) (s : Multiset ℕ) :
+private lemma orderly_sort_cons_path (a : ℕ) (s : Multiset ℕ) :
   (a ::ₘ s).sort (· ≤ ·) = List.orderedInsert (· ≤ ·) a (s.sort (· ≤ ·)) := by
   refine List.Perm.eq_of_pairwise' (r := fun x y : ℕ => x ≤ y) ?_ ?_ ?_
   · exact Multiset.pairwise_sort (a ::ₘ s) (· ≤ ·)
@@ -166,46 +182,55 @@ private lemma orderly_sort_cons (a : ℕ) (s : Multiset ℕ) :
     rw [Multiset.sort_eq]
     exact hsort.trans (List.perm_orderedInsert (· ≤ ·) a _).symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_sort_cons](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_sort_cons := @_root_.orderly_sort_cons_path
+
 
 /--
 [orderly_sort_sublist](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_sort_sublist {s t : Multiset ℕ} (h : s ≤ t) :
+private lemma orderly_sort_sublist_path {s t : Multiset ℕ} (h : s ≤ t) :
   (s.sort (· ≤ ·)).Sublist (t.sort (· ≤ ·)) := by
   obtain ⟨u, rfl⟩ := Multiset.le_iff_exists_add.mp h
   clear h
   induction u using Multiset.induction_on with
   | empty => simp
   | @cons a u ihu =>
-    rw [Multiset.add_cons, orderly_sort_cons]
+    rw [Multiset.add_cons, orderly_sort_cons_path]
     exact ihu.trans (List.sublist_orderedInsert a _)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_sort_sublist](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_sort_sublist := @_root_.orderly_sort_sublist_path
+
 
 /--
 [orderly_sort_sorted_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_sort_sorted_eq (L : List ℕ) (h : L.Pairwise (· ≤ ·)) :
+private lemma orderly_sort_sorted_eq_path (L : List ℕ) (h : L.Pairwise (· ≤ ·)) :
   (↑L : Multiset ℕ).sort (· ≤ ·) = L := by
   rw [Multiset.coe_sort]
   exact List.mergeSort_eq_self (· ≤ ·) h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_sort_sorted_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_sort_sorted_eq := @_root_.orderly_sort_sorted_eq_path
+
 
 /--
 [orderly_fin_index_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_fin_index_le {p q : ℕ} (f : Fin p → Fin q)
+private lemma orderly_fin_index_le_path {p q : ℕ} (f : Fin p → Fin q)
   (hf : StrictMono f) (i : Fin p) : (i : ℕ) ≤ f i := by
   have h : ∀ r (hr : r < p), r ≤ (f ⟨r, hr⟩ : Fin q) := by
     intro r
@@ -227,15 +252,18 @@ private lemma orderly_fin_index_le {p q : ℕ} (f : Fin p → Fin q)
       omega
   exact h i i.isLt
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_fin_index_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_fin_index_le := @_root_.orderly_fin_index_le_path
+
 
 /--
 [orderly_sorted_sublist_get_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_sorted_sublist_get_le {K L : List ℕ} (hsub : K.Sublist L)
+private lemma orderly_sorted_sublist_get_le_path {K L : List ℕ} (hsub : K.Sublist L)
   (hsorted : L.Pairwise (· ≤ ·)) (i : Fin K.length) :
   L.get (Fin.castLE hsub.length_le i) ≤ K.get i := by
   obtain ⟨f, hget⟩ := List.sublist_iff_exists_fin_orderEmbedding_get_eq.mp hsub
@@ -243,20 +271,23 @@ private lemma orderly_sorted_sublist_get_le {K L : List ℕ} (hsub : K.Sublist L
   have hindex : Fin.castLE hsub.length_le i ≤ f i := by
     apply Fin.mk_le_mk.mpr
     change (i : ℕ) ≤ (f i : Fin L.length)
-    exact orderly_fin_index_le (fun j => f j) f.strictMono i
+    exact orderly_fin_index_le_path (fun j => f j) f.strictMono i
   obtain hlt | heq := hindex.lt_or_eq
   · exact hsorted.rel_get_of_lt hlt
   · rw [heq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_sorted_sublist_get_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_sorted_sublist_get_le := @_root_.orderly_sorted_sublist_get_le_path
+
 
 /--
 [orderly_perm_famString_submultiset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_perm_famString_submultiset (n : ℕ) (σ : Equiv.Perm (Fin n))
+private lemma orderly_perm_famString_submultiset_path (n : ℕ) (σ : Equiv.Perm (Fin n))
   {P U : Finset (Finset (Fin n))} (h : P ⊆ U) :
   (↑(famString n (permImage n σ P)) : Multiset ℕ) ≤
     ↑(famString n (permImage n σ U)) := by
@@ -268,15 +299,18 @@ private lemma orderly_perm_famString_submultiset (n : ℕ) (σ : Equiv.Perm (Fin
   unfold permImage
   exact Finset.image_subset_image h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_perm_famString_submultiset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_perm_famString_submultiset := @_root_.orderly_perm_famString_submultiset_path
+
 
 /--
 [orderly_list_le_of_forall₂](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_list_le_of_forall₂ {K L : List ℕ}
+private lemma orderly_list_le_of_forall₂_path {K L : List ℕ}
   (h : List.Forall₂ (· ≤ ·) K L) : K ≤ L := by
   induction h with
   | nil => rfl
@@ -288,15 +322,18 @@ private lemma orderly_list_le_of_forall₂ {K L : List ℕ}
     · subst b
       exact List.cons_le_cons a ih
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_list_le_of_forall₂](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_list_le_of_forall₂ := @_root_.orderly_list_le_of_forall₂_path
+
 
 /--
 [orderly_lex_append_of_length_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_lex_append_of_length_eq {r : ℕ → ℕ → Prop} {K L : List ℕ}
+private lemma orderly_lex_append_of_length_eq_path {r : ℕ → ℕ → Prop} {K L : List ℕ}
   (h : List.Lex r K L) (hlen : K.length = L.length) (K' L' : List ℕ) :
   List.Lex r (K ++ K') (L ++ L') := by
   induction h generalizing K' L' with
@@ -305,75 +342,90 @@ private lemma orderly_lex_append_of_length_eq {r : ℕ → ℕ → Prop} {K L : 
   | cons hlex ih =>
     exact List.Lex.cons (ih (Nat.succ.inj hlen) K' L')
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_lex_append_of_length_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_lex_append_of_length_eq := @_root_.orderly_lex_append_of_length_eq_path
+
 
 /--
 [orderly_lt_append_of_length_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_lt_append_of_length_eq {K L : List ℕ} (h : K < L)
+private lemma orderly_lt_append_of_length_eq_path {K L : List ℕ} (h : K < L)
   (hlen : K.length = L.length) (K' L' : List ℕ) : K ++ K' < L ++ L' := by
   change List.Lex (· < ·) K L at h
   change List.Lex (· < ·) (K ++ K') (L ++ L')
-  exact orderly_lex_append_of_length_eq h hlen K' L'
+  exact orderly_lex_append_of_length_eq_path h hlen K' L'
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_lt_append_of_length_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_lt_append_of_length_eq := @_root_.orderly_lt_append_of_length_eq_path
+
 
 /--
 [orderly_lt_of_take_lt_take](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_lt_of_take_lt_take {K L : List ℕ} (m : ℕ)
+private lemma orderly_lt_of_take_lt_take_path {K L : List ℕ} (m : ℕ)
   (hlen : K.length = L.length) (h : K.take m < L.take m) : K < L := by
   have htlen : (K.take m).length = (L.take m).length := by
     simp only [List.length_take, hlen]
   have happ :=
-    orderly_lt_append_of_length_eq h htlen (K.drop m) (L.drop m)
+    orderly_lt_append_of_length_eq_path h htlen (K.drop m) (L.drop m)
   simpa only [List.take_append_drop] using happ
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_lt_of_take_lt_take](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_lt_of_take_lt_take := @_root_.orderly_lt_of_take_lt_take_path
+
 
 /--
 [orderly_famString_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_famString_length (n : ℕ) (U : Finset (Finset (Fin n))) :
+private lemma orderly_famString_length_path (n : ℕ) (U : Finset (Finset (Fin n))) :
   (famString n U).length = (U.filter (· ≠ ∅)).card := by
   unfold famString
   rw [Multiset.length_sort]
   exact Multiset.card_map (setKey n) _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_famString_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_famString_length := @_root_.orderly_famString_length_path
+
 
 /--
 [orderly_famString_sorted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_famString_sorted (n : ℕ) (U : Finset (Finset (Fin n))) :
+private lemma orderly_famString_sorted_path (n : ℕ) (U : Finset (Finset (Fin n))) :
   (famString n U).Pairwise (· ≤ ·) := by
   unfold famString
   exact Multiset.pairwise_sort _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_famString_sorted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_famString_sorted := @_root_.orderly_famString_sorted_path
+
 
 /--
 [orderly_perm_famString_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-private lemma orderly_perm_famString_length (n : ℕ) (σ : Equiv.Perm (Fin n))
+private lemma orderly_perm_famString_length_path (n : ℕ) (σ : Equiv.Perm (Fin n))
   (U : Finset (Finset (Fin n))) :
   (famString n (permImage n σ U)).length = (famString n U).length := by
-  rw [orderly_famString_length, orderly_famString_length]
+  rw [orderly_famString_length_path, orderly_famString_length_path]
   have hfilter :
     (permImage n σ U).filter (· ≠ ∅) =
       Finset.image (fun A => A.image ⇑σ) (U.filter (· ≠ ∅)) := by
@@ -391,15 +443,18 @@ private lemma orderly_perm_famString_length (n : ℕ) (σ : Equiv.Perm (Fin n))
   rw [hfilter, Finset.card_image_of_injective]
   exact Finset.image_injective σ.injective
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_perm_famString_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_perm_famString_length := @_root_.orderly_perm_famString_length_path
+
 
 /--
 [orderly_canonical_prefix_of_sorted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-lemma orderly_canonical_prefix_of_sorted
+private lemma orderly_canonical_prefix_of_sorted_path
   {n k m : ℕ}
   {U : Finset (Finset (Fin n))}
   {A : Fin k → Finset (Fin n)}
@@ -417,7 +472,7 @@ lemma orderly_canonical_prefix_of_sorted
   let P : Finset (Finset (Fin n)) := insert ∅ (Finset.image B Finset.univ)
   change IsCanonical n P
   have hkeysU : StrictMono fun i => setKey n (A i) :=
-    orderly_keys_strictMono n k A hlt
+    orderly_keys_strictMono_path n k A hlt
   have hkeysP : StrictMono fun i => setKey n (B i) := by
     intro i j hij
     apply hkeysU
@@ -425,9 +480,9 @@ lemma orderly_canonical_prefix_of_sorted
   have hneP : ∀ i, B i ≠ ∅ := fun i => hne (Fin.castLE hmk i)
   have hstringU : famString n U = List.ofFn fun i => setKey n (A i) := by
     rw [hU]
-    exact orderly_famString_indexed n k A hne hkeysU
+    exact orderly_famString_indexed_path n k A hne hkeysU
   have hstringP : famString n P = List.ofFn fun i => setKey n (B i) := by
-    exact orderly_famString_indexed n m B hneP hkeysP
+    exact orderly_famString_indexed_path n m B hneP hkeysP
   have hprefix : famString n P = (famString n U).take m := by
     rw [hstringP, hstringU]
     calc
@@ -458,22 +513,22 @@ lemma orderly_canonical_prefix_of_sorted
   let L := famString n (permImage n σ U)
   have hlenK : K.length = m := by
     dsimp [K]
-    rw [orderly_perm_famString_length, hlenP]
+    rw [orderly_perm_famString_length_path, hlenP]
   have hlenL : L.length = k := by
     dsimp [L]
-    rw [orderly_perm_famString_length, hlenU]
+    rw [orderly_perm_famString_length_path, hlenU]
   have hmulti : (↑K : Multiset ℕ) ≤ ↑L := by
     dsimp [K, L]
-    exact orderly_perm_famString_submultiset n σ hPsubU
+    exact orderly_perm_famString_submultiset_path n σ hPsubU
   have hsortedK : K.Pairwise (· ≤ ·) := by
     dsimp [K]
-    exact orderly_famString_sorted n (permImage n σ P)
+    exact orderly_famString_sorted_path n (permImage n σ P)
   have hsortedL : L.Pairwise (· ≤ ·) := by
     dsimp [L]
-    exact orderly_famString_sorted n (permImage n σ U)
+    exact orderly_famString_sorted_path n (permImage n σ U)
   have hsub : K.Sublist L := by
-    have hs := orderly_sort_sublist hmulti
-    rwa [orderly_sort_sorted_eq K hsortedK, orderly_sort_sorted_eq L hsortedL] at hs
+    have hs := orderly_sort_sublist_path hmulti
+    rwa [orderly_sort_sorted_eq_path K hsortedK, orderly_sort_sorted_eq_path L hsortedL] at hs
   have hmL : m ≤ L.length := by omega
   have htlen : (L.take m).length = K.length := by
     rw [List.length_take, Nat.min_eq_left hmL, hlenK]
@@ -481,32 +536,35 @@ lemma orderly_canonical_prefix_of_sorted
     apply List.forall₂_of_length_eq_of_get htlen
     intro i hiTake hiK
     have horder :=
-      orderly_sorted_sublist_get_le hsub hsortedL (⟨i, hiK⟩ : Fin K.length)
+      orderly_sorted_sublist_get_le_path hsub hsortedL (⟨i, hiK⟩ : Fin K.length)
     simpa only [List.get_eq_getElem, List.getElem_take, Fin.val_castLE] using horder
-  have htakeLe : L.take m ≤ K := orderly_list_le_of_forall₂ htakeForall
+  have htakeLe : L.take m ≤ K := orderly_list_le_of_forall₂_path htakeForall
   change K < famString n P at hbad
   rw [hprefix] at hbad
   have htakeLt : L.take m < (famString n U).take m :=
     lt_of_le_of_lt htakeLe hbad
   have hlenFull : L.length = (famString n U).length := by
     dsimp [L]
-    exact orderly_perm_famString_length n σ U
+    exact orderly_perm_famString_length_path n σ U
   have hfullLt : L < famString n U :=
-    orderly_lt_of_take_lt_take m hlenFull htakeLt
+    orderly_lt_of_take_lt_take_path m hlenFull htakeLt
   have hcanonical : famString n U ≤ L := by
     dsimp [L]
     exact hcan σ
   exact (not_lt_of_ge hcanonical) hfullLt
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[orderly_canonical_prefix_of_sorted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
+-/
+public abbrev MetaMathlibExt.orderly_canonical_prefix_of_sorted := @_root_.orderly_canonical_prefix_of_sorted_path
+
 
 /--
 [orderly_canonical_prefix](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/UnionClosedOrderly.lean)
 -/
 @[path]
-lemma orderly_canonical_prefix
+private lemma orderly_canonical_prefix_path
   {n k m : ℕ}
   {U : Finset (Finset (Fin n))}
   {A : Fin k → Finset (Fin n)}
@@ -524,10 +582,8 @@ lemma orderly_canonical_prefix
   IsCanonical n
     (insert ∅ (Finset.image (fun i : Fin m => A (Fin.castLE hmk i)) Finset.univ)) :=
 -- proof
-  orderly_canonical_prefix_of_sorted n k m U A hmk hU hne hlt hcan
-
-end MetaMathlibExt
+  orderly_canonical_prefix_of_sorted_path n k m U A hmk hU hne hlt hcan
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

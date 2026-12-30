@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Complex Filter Set Topology Metric
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [meromorphicAt_of_differentiableAt_punctured_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture11.lean)
 -/
 @[path]
-lemma meromorphicAt_of_differentiableAt_punctured_bounded
+private lemma main
   {f : ℂ → ℂ}
   {c : ℂ}
   {M : ℝ}
@@ -43,7 +46,7 @@ lemma meromorphicAt_of_differentiableAt_punctured_bounded
 [casorati_weierstrass](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture11.lean)
 -/
 @[path]
-lemma casorati_weierstrass
+private lemma casorati_weierstrass_path
   {f : ℂ → ℂ}
   {c : ℂ}
   {w : ℂ}
@@ -78,11 +81,24 @@ lemma casorati_weierstrass
     simp only [mem_compl_iff, mem_singleton_iff] at hz_ne
     simp only [g, norm_inv]
     exact inv_anti₀ hε (key z hz_ne hz_ball)
-  have hg_mero := meromorphicAt_of_differentiableAt_punctured_bounded hg_diff hg_bnd
+  have hg_mero := main hg_diff hg_bnd
   exact hnotmero <| ((MeromorphicAt.const w c).add hg_mero.inv).congr (by
     filter_upwards [self_mem_nhdsWithin] with z hzc
     simp only [mem_compl_iff, mem_singleton_iff] at hzc
     simp [g, inv_inv])
 
 
+/--
+[meromorphicAt_of_differentiableAt_punctured_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture11.lean)
+-/
+public abbrev Complex.Atlas.v1.ComplexVariables.code.Lecture11.meromorphicAt_of_differentiableAt_punctured_bounded := @_root_.main
+
+
+/--
+[casorati_weierstrass](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture11.lean)
+-/
+public abbrev casorati_weierstrass := @_root_.casorati_weierstrass_path
+
+
 -- created on 2026-10-23
+-- updated on 2026-12-30

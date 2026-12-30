@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open IntermediateField Module Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace IsPurelyInseparable
 
 /--
 [exists_minpoly_X_pow_sub_C_of_finrank_eq_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/PurelyInseparablePrimeDegree.lean)
 -/
 @[path]
-lemma exists_minpoly_X_pow_sub_C_of_finrank_eq_prime
+private lemma main
   [Field K] [Field L] [Algebra K L] [IsPurelyInseparable K L] [FiniteDimensional K L]
   {p : ℕ} [CharP K p]
 -- given
@@ -66,8 +67,6 @@ lemma exists_minpoly_X_pow_sub_C_of_finrank_eq_prime
     (α := α), hmin,
     Polynomial.natDegree_X_pow_sub_C, hfin]
 
-end IsPurelyInseparable
-
 
 -- created on 2026-10-20
--- updated on 2026-11-13
+-- updated on 2026-12-30

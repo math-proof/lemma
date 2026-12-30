@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace minpoly
 
 /--
 [isIntegral_iff_mem_lifts](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Minpoly/IntegrallyClosed.lean)
 -/
 @[path]
-lemma isIntegral_iff_mem_lifts
+private lemma main
   [CommRing R] [IsDomain R] [IsIntegrallyClosed R] [Field K] [Algebra R K] [IsFractionRing R K] [Field L] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
   {x : L}
 -- given
@@ -28,15 +29,19 @@ lemma isIntegral_iff_mem_lifts
     rw [← hq] at hroot
     rwa [Polynomial.aeval_map_algebraMap] at hroot
 
-end minpoly
 
-namespace minpoly
+/--
+[isIntegral_iff_mem_lifts](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Minpoly/IntegrallyClosed.lean)
+-/
+public abbrev minpoly.isIntegral_iff_mem_lifts := @_root_.main
+
+
 
 /--
 [isIntegral_iff_coeff_mem_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/FieldTheory/Minpoly/IntegrallyClosed.lean)
 -/
 @[path]
-lemma isIntegral_iff_coeff_mem_range
+private lemma isIntegral_iff_coeff_mem_range_path
   [CommRing R] [IsDomain R] [IsIntegrallyClosed R] [Field K] [Algebra R K] [IsFractionRing R K] [Field L] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
   {x : L}
 -- given
@@ -44,10 +49,8 @@ lemma isIntegral_iff_coeff_mem_range
 -- imply
   IsIntegral R x ↔ ∀ n, (minpoly K x).coeff n ∈ Set.range (algebraMap R K) := by
 -- proof
-  rw [isIntegral_iff_mem_lifts hx, Polynomial.lifts_iff_coeff_lifts]
-
-end minpoly
+  rw [main hx, Polynomial.lifts_iff_coeff_lifts]
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

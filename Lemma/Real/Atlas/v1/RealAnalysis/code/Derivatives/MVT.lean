@@ -1,12 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [relative_extremum_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
 -/
 @[path]
-lemma relative_extremum_def
+private lemma main
   {f : ℝ → ℝ}
   {S : Set ℝ}
   {c : ℝ}
@@ -27,11 +30,17 @@ lemma relative_extremum_def
       exact ⟨ε, hε, fun x hd hxS => h x hxS hd⟩
   exact ⟨key _, key _⟩
 
+
+/--
+[relative_extremum_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
+-/
+public abbrev relative_extremum_def := @_root_.main
+
 /--
 [fermats_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
 -/
 @[path]
-lemma fermats_theorem
+private lemma fermats_theorem_path
   {f : ℝ → ℝ}
   {c : ℝ}
 -- given
@@ -44,11 +53,17 @@ lemma fermats_theorem
   · exact hmax.deriv_eq_zero
   · exact hmin.deriv_eq_zero
 
+
+/--
+[fermats_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
+-/
+public abbrev fermats_theorem := @_root_.fermats_theorem_path
+
 /--
 [rolle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
 -/
 @[path]
-lemma rolle
+private lemma rolle_path
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -61,11 +76,17 @@ lemma rolle
 -- proof
   exists_deriv_eq_zero hab hfc heq
 
+
+/--
+[rolle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
+-/
+public abbrev rolle := @_root_.rolle_path
+
 /--
 [mean_value_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
 -/
 @[path]
-lemma mean_value_theorem
+private lemma mean_value_theorem_path
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -81,11 +102,17 @@ lemma mean_value_theorem
   have hba : (b - a) ≠ 0 := sub_ne_zero.mpr (ne_of_gt hab)
   exact ⟨c, hc, by rw [hc', div_mul_cancel₀ (f b - f a) hba]⟩
 
+
+/--
+[mean_value_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
+-/
+public abbrev mean_value_theorem := @_root_.mean_value_theorem_path
+
 /--
 [zero_deriv_imp_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
 -/
 @[path]
-lemma zero_deriv_imp_constant
+private lemma zero_deriv_imp_constant_path
   {f : ℝ → ℝ}
   {I : Set ℝ}
 -- given
@@ -110,11 +137,17 @@ lemma zero_deriv_imp_constant
   · exact le_antisymm (hmono hx hy hle) (hanti hx hy hle)
   · exact (le_antisymm (hmono hy hx hle) (hanti hy hx hle)).symm
 
+
+/--
+[zero_deriv_imp_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
+-/
+public abbrev zero_deriv_imp_constant := @_root_.zero_deriv_imp_constant_path
+
 /--
 [monotonicity_and_derivatives](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/MVT.lean)
 -/
 @[path]
-lemma monotonicity_and_derivatives
+private lemma monotonicity_and_derivatives_path
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -178,3 +211,4 @@ lemma monotonicity_and_derivatives
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

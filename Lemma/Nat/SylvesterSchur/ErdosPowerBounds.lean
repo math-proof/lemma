@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped BigOperators
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur
 
 /--
 [cube_le_two_pow_of_ten_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma cube_le_two_pow_of_ten_le {m : ℕ} (hm : 10 ≤ m) : m ^ 3 ≤ 2 ^ m := by
+private lemma main {m : ℕ} (hm : 10 ≤ m) : m ^ 3 ≤ 2 ^ m := by
   induction m, hm using Nat.le_induction with
   | base => norm_num
   | succ m hm ih =>
@@ -20,15 +21,19 @@ private lemma cube_le_two_pow_of_ten_le {m : ℕ} (hm : 10 ≤ m) : m ^ 3 ≤ 2 
         _ ≤ 2 * 2 ^ m := Nat.mul_le_mul_left 2 ih
         _ = 2 ^ (m + 1) := by ring
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[cube_le_two_pow_of_ten_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.cube_le_two_pow_of_ten_le := @_root_.main
+
+
 
 /--
 [sqrt_two_mul_add_two_le_div_fifteen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma sqrt_two_mul_add_two_le_div_fifteen {n : ℕ} (hn : 512 ≤ n) :
+private lemma sqrt_two_mul_add_two_le_div_fifteen_path {n : ℕ} (hn : 512 ≤ n) :
   Nat.sqrt (2 * n + 2) ≤ n / 15 := by
   let s := Nat.sqrt (2 * n + 2)
   have hs2 : s ^ 2 ≤ 2 * n + 2 := by
@@ -45,15 +50,19 @@ private lemma sqrt_two_mul_add_two_le_div_fifteen {n : ℕ} (hn : 512 ≤ n) :
   rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 15)]
   omega
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[sqrt_two_mul_add_two_le_div_fifteen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.sqrt_two_mul_add_two_le_div_fifteen := @_root_.sqrt_two_mul_add_two_le_div_fifteen_path
+
+
 
 /--
 [nthRoot_three_two_mul_add_two_sq_le_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma nthRoot_three_two_mul_add_two_sq_le_div_four {n : ℕ} (hn : 512 ≤ n) :
+private lemma nthRoot_three_two_mul_add_two_sq_le_div_four_path {n : ℕ} (hn : 512 ≤ n) :
   (Nat.nthRoot 3 (2 * n + 2)) ^ 2 ≤ n / 4 := by
   let c := Nat.nthRoot 3 (2 * n + 2)
   have hc3 : c ^ 3 ≤ 2 * n + 2 := by
@@ -71,15 +80,19 @@ private lemma nthRoot_three_two_mul_add_two_sq_le_div_four {n : ℕ} (hn : 512 �
   exact (Nat.le_div_iff_mul_le (by norm_num : 0 < 4)).mpr
     (by simpa [c, two_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using h4)
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[nthRoot_three_two_mul_add_two_sq_le_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.nthRoot_three_two_mul_add_two_sq_le_div_four := @_root_.nthRoot_three_two_mul_add_two_sq_le_div_four_path
+
+
 
 /--
 [log_two_two_mul_add_two_le_nthRoot_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma log_two_two_mul_add_two_le_nthRoot_three {n : ℕ} (hn : 512 ≤ n) :
+private lemma log_two_two_mul_add_two_le_nthRoot_three_path {n : ℕ} (hn : 512 ≤ n) :
   Nat.log 2 (2 * n + 2) ≤ Nat.nthRoot 3 (2 * n + 2) := by
   let N := 2 * n + 2
   let c := Nat.nthRoot 3 N
@@ -91,22 +104,26 @@ private lemma log_two_two_mul_add_two_le_nthRoot_three {n : ℕ} (hn : 512 ≤ n
   have hNlt : N < (c + 1) ^ 3 := by
     exact (Nat.nthRoot_lt_iff (by norm_num : 3 ≠ 0)).mp (Nat.lt_succ_self c)
   have hcube : (c + 1) ^ 3 ≤ 2 ^ (c + 1) :=
-    cube_le_two_pow_of_ten_le (by omega : 10 ≤ c + 1)
+    main (by omega : 10 ≤ c + 1)
   have hNpow : N < 2 ^ (c + 1) := hNlt.trans_le hcube
   have hlog : Nat.log 2 N < c + 1 :=
     Nat.log_lt_of_lt_pow (by dsimp [N]; omega) hNpow
   dsimp [c, N] at hlog ⊢
   omega
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[log_two_two_mul_add_two_le_nthRoot_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.log_two_two_mul_add_two_le_nthRoot_three := @_root_.log_two_two_mul_add_two_le_nthRoot_three_path
+
+
 
 /--
 [self_le_four_pow_div_one_twenty_eight_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma self_le_four_pow_div_one_twenty_eight_add_one {n : ℕ} (hn : 512 ≤ n) :
+private lemma self_le_four_pow_div_one_twenty_eight_add_one_path {n : ℕ} (hn : 512 ≤ n) :
   n ≤ 4 ^ (n / 128 + 1) := by
   let m := n / 128
   have hm4 : 4 ≤ m := by
@@ -127,27 +144,35 @@ private lemma self_le_four_pow_div_one_twenty_eight_add_one {n : ℕ} (hn : 512 
       _ = 4 ^ (m + 1 + 1) := by ring
   exact hnlt.le.trans (hmul_general m hm4)
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[self_le_four_pow_div_one_twenty_eight_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.self_le_four_pow_div_one_twenty_eight_add_one := @_root_.self_le_four_pow_div_one_twenty_eight_add_one_path
+
+
 
 /--
 [nthRoot_two_le_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma nthRoot_two_le_sqrt (N : ℕ) : Nat.nthRoot 2 N ≤ Nat.sqrt N := by
+private lemma nthRoot_two_le_sqrt_path (N : ℕ) : Nat.nthRoot 2 N ≤ Nat.sqrt N := by
   rw [Nat.le_sqrt']
   exact Nat.pow_nthRoot_le (Or.inl (by norm_num : 2 ≠ 0))
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[nthRoot_two_le_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.nthRoot_two_le_sqrt := @_root_.nthRoot_two_le_sqrt_path
+
+
 
 /--
 [nthRoot_le_sqrt_of_two_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma nthRoot_le_sqrt_of_two_le {N m : ℕ} (hm : 2 ≤ m) :
+private lemma nthRoot_le_sqrt_of_two_le_path {N m : ℕ} (hm : 2 ≤ m) :
   Nat.nthRoot m N ≤ Nat.sqrt N := by
   let s := Nat.sqrt N
   have hNlt : N < (s + 1) ^ 2 := by
@@ -162,15 +187,19 @@ private lemma nthRoot_le_sqrt_of_two_le {N m : ℕ} (hm : 2 ≤ m) :
   dsimp [s] at hlt ⊢
   omega
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[nthRoot_le_sqrt_of_two_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.nthRoot_le_sqrt_of_two_le := @_root_.nthRoot_le_sqrt_of_two_le_path
+
+
 
 /--
 [nthRoot_le_nthRoot_three_of_three_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma nthRoot_le_nthRoot_three_of_three_le {N m : ℕ} (hm : 3 ≤ m) :
+private lemma nthRoot_le_nthRoot_three_of_three_le_path {N m : ℕ} (hm : 3 ≤ m) :
   Nat.nthRoot m N ≤ Nat.nthRoot 3 N := by
   let c := Nat.nthRoot 3 N
   have hNlt : N < (c + 1) ^ 3 := by
@@ -187,15 +216,19 @@ private lemma nthRoot_le_nthRoot_three_of_three_le {N m : ℕ} (hm : 3 ≤ m) :
 
 /-! ### Power-of-four bounds for residual ranges -/
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[nthRoot_le_nthRoot_three_of_three_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.nthRoot_le_nthRoot_three_of_three_le := @_root_.nthRoot_le_nthRoot_three_of_three_le_path
+
+
 
 /--
 [erdos_layers_tail_le_four_pow_of_nthRoot_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma erdos_layers_tail_le_four_pow_of_nthRoot_le {N r B : ℕ}
+private lemma erdos_layers_tail_le_four_pow_of_nthRoot_le_path {N r B : ℕ}
   {s : Finset ℕ}
   (hroot : ∀ j ∈ s, Nat.nthRoot (j + 1) N ≤ B)
   (hzero : ∀ j ∈ s, j ≠ 0) (hcard : s.card ≤ Nat.log 2 N) :
@@ -212,22 +245,26 @@ private lemma erdos_layers_tail_le_four_pow_of_nthRoot_le {N r B : ℕ}
       Nat.pow_le_pow_right (pow_pos (by norm_num : 0 < 4) B) hcard
 
 /- Bound the Erdős layer product after the zeroth and first layers. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+/--
+[erdos_layers_tail_le_four_pow_of_nthRoot_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_tail_le_four_pow_of_nthRoot_le := @_root_.erdos_layers_tail_le_four_pow_of_nthRoot_le_path
+
 
 /--
 [erdos_layers_tail_le_four_pow_cuberoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma erdos_layers_tail_le_four_pow_cuberoot (N r : ℕ) :
+private lemma erdos_layers_tail_le_four_pow_cuberoot_path (N r : ℕ) :
   (∏ j ∈ ((Finset.range (Nat.log 2 N)).erase 0).erase 1,
     if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
     (4 ^ Nat.nthRoot 3 N) ^ Nat.log 2 N := by
-  exact erdos_layers_tail_le_four_pow_of_nthRoot_le
+  exact erdos_layers_tail_le_four_pow_of_nthRoot_le_path
     (s := ((Finset.range (Nat.log 2 N)).erase 0).erase 1)
     (B := Nat.nthRoot 3 N)
-    (fun j hj => nthRoot_le_nthRoot_three_of_three_le (N := N) (m := j + 1) (by
+    (fun j hj => nthRoot_le_nthRoot_three_of_three_le_path (N := N) (m := j + 1) (by
       have hj_ne1 : j ≠ 1 := by simpa using (Finset.mem_erase.mp hj).1
       have hj_ne0 : j ≠ 0 := (Finset.mem_erase.mp (Finset.mem_erase.mp hj).2).1
       omega))
@@ -240,15 +277,19 @@ private lemma erdos_layers_tail_le_four_pow_cuberoot (N r : ℕ) :
           (Finset.mem_erase.mp (Finset.mem_erase.mp hj).2).2
       simpa using hcard)
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[erdos_layers_tail_le_four_pow_cuberoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_tail_le_four_pow_cuberoot := @_root_.erdos_layers_tail_le_four_pow_cuberoot_path
+
+
 
 /--
 [erdos_layers_le_four_pow_three_layers_of_zero_one_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma erdos_layers_le_four_pow_three_layers_of_zero_one_mem
+private lemma erdos_layers_le_four_pow_three_layers_of_zero_one_mem_path
   (N r : ℕ) (h0 : 0 ∈ Finset.range (Nat.log 2 N))
   (h1 : 1 ∈ (Finset.range (Nat.log 2 N)).erase 0) :
   (∏ j ∈ Finset.range (Nat.log 2 N),
@@ -257,12 +298,12 @@ private lemma erdos_layers_le_four_pow_three_layers_of_zero_one_mem
   let c := Nat.nthRoot 3 N
   have hf0 : primorial r ≤ 4 ^ r := primorial_le_four_pow r
   have hf1 : primorial (Nat.nthRoot 2 N) ≤ 4 ^ Nat.sqrt N :=
-    (primorial_mono (nthRoot_two_le_sqrt N)).trans (primorial_le_four_pow (Nat.sqrt N))
+    (primorial_mono (nthRoot_two_le_sqrt_path N)).trans (primorial_le_four_pow (Nat.sqrt N))
   have hrest :
       (∏ j ∈ ((Finset.range (Nat.log 2 N)).erase 0).erase 1,
           if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
         (4 ^ c) ^ Nat.log 2 N := by
-    simpa [c] using erdos_layers_tail_le_four_pow_cuberoot N r
+    simpa [c] using erdos_layers_tail_le_four_pow_cuberoot_path N r
   calc
     (∏ j ∈ Finset.range (Nat.log 2 N),
         if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N))
@@ -284,15 +325,19 @@ private lemma erdos_layers_le_four_pow_three_layers_of_zero_one_mem
     _ = 4 ^ (r + Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N) := by
       dsimp [c]
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[erdos_layers_le_four_pow_three_layers_of_zero_one_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_le_four_pow_three_layers_of_zero_one_mem := @_root_.erdos_layers_le_four_pow_three_layers_of_zero_one_mem_path
+
+
 
 /--
 [erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem
+private lemma erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem_path
   (N r : ℕ) (h0 : 0 ∈ Finset.range (Nat.log 2 N))
   (h1 : 1 ∉ (Finset.range (Nat.log 2 N)).erase 0) :
   (∏ j ∈ Finset.range (Nat.log 2 N),
@@ -315,15 +360,19 @@ private lemma erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem
       apply Nat.pow_le_pow_right (by norm_num : 0 < 4)
       omega
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem := @_root_.erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem_path
+
+
 
 /--
 [erdos_layers_le_four_pow_three_layers_of_zero_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma erdos_layers_le_four_pow_three_layers_of_zero_not_mem
+private lemma erdos_layers_le_four_pow_three_layers_of_zero_not_mem_path
   (N r : ℕ) (h0 : 0 ∉ Finset.range (Nat.log 2 N)) :
   (∏ j ∈ Finset.range (Nat.log 2 N),
     if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
@@ -334,33 +383,41 @@ private lemma erdos_layers_le_four_pow_three_layers_of_zero_not_mem
   simpa [hlog] using
     Nat.succ_le_of_lt (pow_pos (by norm_num : 0 < 4) (r + Nat.sqrt N))
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[erdos_layers_le_four_pow_three_layers_of_zero_not_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_le_four_pow_three_layers_of_zero_not_mem := @_root_.erdos_layers_le_four_pow_three_layers_of_zero_not_mem_path
+
+
 
 /--
 [erdos_layers_le_four_pow_three_layers_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma erdos_layers_le_four_pow_three_layers_aux (N r : ℕ) :
+private lemma erdos_layers_le_four_pow_three_layers_aux_path (N r : ℕ) :
   (∏ j ∈ Finset.range (Nat.log 2 N),
     if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
     4 ^ (r + Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N) := by
   by_cases h0 : 0 ∈ Finset.range (Nat.log 2 N)
   · by_cases h1 : 1 ∈ (Finset.range (Nat.log 2 N)).erase 0
-    · exact erdos_layers_le_four_pow_three_layers_of_zero_one_mem N r h0 h1
-    · exact erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem N r h0 h1
-  · exact erdos_layers_le_four_pow_three_layers_of_zero_not_mem N r h0
+    · exact erdos_layers_le_four_pow_three_layers_of_zero_one_mem_path N r h0 h1
+    · exact erdos_layers_le_four_pow_three_layers_of_zero_mem_not_one_mem_path N r h0 h1
+  · exact erdos_layers_le_four_pow_three_layers_of_zero_not_mem_path N r h0
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[erdos_layers_le_four_pow_three_layers_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_le_four_pow_three_layers_aux := @_root_.erdos_layers_le_four_pow_three_layers_aux_path
+
+
 
 /--
 [central_layers_two_mul_add_two_le_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma central_layers_two_mul_add_two_le_four_pow {n : ℕ} (hn : 512 ≤ n) :
+private lemma central_layers_two_mul_add_two_le_four_pow_path {n : ℕ} (hn : 512 ≤ n) :
   (∏ j ∈ Finset.range (Nat.log 2 (2 * n + 2)),
     if j = 0 then primorial ((2 * n + 2) / 3)
     else primorial (Nat.nthRoot (j + 1) (2 * n + 2))) ≤
@@ -371,15 +428,15 @@ private lemma central_layers_two_mul_add_two_le_four_pow {n : ℕ} (hn : 512 ≤
   have hsqrt : Nat.sqrt N ≤ n / 15 := by
     dsimp [N]
     simpa [two_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using
-      sqrt_two_mul_add_two_le_div_fifteen hn
+      sqrt_two_mul_add_two_le_div_fifteen_path hn
   have hlog_le_c : L ≤ c := by
     dsimp [L, c, N]
     simpa [two_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using
-      log_two_two_mul_add_two_le_nthRoot_three hn
+      log_two_two_mul_add_two_le_nthRoot_three_path hn
   have hc_sq : c ^ 2 ≤ n / 4 := by
     dsimp [c, N]
     simpa [two_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using
-      nthRoot_three_two_mul_add_two_sq_le_div_four hn
+      nthRoot_three_two_mul_add_two_sq_le_div_four_path hn
   have hcL : c * L ≤ n / 4 := by
     calc
       c * L ≤ c * c := Nat.mul_le_mul_left c hlog_le_c
@@ -390,21 +447,25 @@ private lemma central_layers_two_mul_add_two_le_four_pow {n : ℕ} (hn : 512 ≤
         if j = 0 then primorial ((2 * n + 2) / 3)
         else primorial (Nat.nthRoot (j + 1) (2 * n + 2)))
         ≤ 4 ^ (N / 3 + Nat.sqrt N + c * L) := by
-          simpa [N, L, c] using erdos_layers_le_four_pow_three_layers_aux N (N / 3)
+          simpa [N, L, c] using erdos_layers_le_four_pow_three_layers_aux_path N (N / 3)
     _ ≤ 4 ^ ((2 * n + 2) / 3 + n / 15 + n / 4) := by
       dsimp [N] at hsqrt hcL ⊢
       apply Nat.pow_le_pow_right (by norm_num : 0 < 4)
       omega
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[central_layers_two_mul_add_two_le_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.central_layers_two_mul_add_two_le_four_pow := @_root_.central_layers_two_mul_add_two_le_four_pow_path
+
+
 
 /--
 [central_erdos_layers_two_mul_add_two_lt_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-lemma central_erdos_layers_two_mul_add_two_lt_four_pow
+private lemma central_erdos_layers_two_mul_add_two_lt_four_pow_path
   {n : ℕ}
 -- given
   (hn : 512 ≤ n) :
@@ -413,8 +474,8 @@ lemma central_erdos_layers_two_mul_add_two_lt_four_pow
     if j = 0 then primorial ((2 * n + 2) / 3)
     else primorial (Nat.nthRoot (j + 1) (2 * n + 2))) < 4 ^ n := by
 -- proof
-  have hprod := central_layers_two_mul_add_two_le_four_pow hn
-  have hnfac := self_le_four_pow_div_one_twenty_eight_add_one hn
+  have hprod := central_layers_two_mul_add_two_le_four_pow_path hn
+  have hnfac := self_le_four_pow_div_one_twenty_eight_add_one_path hn
   have hexp : (2 * n + 2) / 3 + n / 15 + n / 4 + (n / 128 + 1) < n := by
     omega
   calc
@@ -429,21 +490,25 @@ lemma central_erdos_layers_two_mul_add_two_lt_four_pow
       apply Nat.pow_lt_pow_right (by norm_num : 1 < 4)
       omega
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[central_erdos_layers_two_mul_add_two_lt_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.central_erdos_layers_two_mul_add_two_lt_four_pow := @_root_.central_erdos_layers_two_mul_add_two_lt_four_pow_path
+
+
 
 /--
 [erdos_layers_tail_le_four_pow_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma erdos_layers_tail_le_four_pow_sqrt (N r : ℕ) :
+private lemma erdos_layers_tail_le_four_pow_sqrt_path (N r : ℕ) :
   (∏ j ∈ (Finset.range (Nat.log 2 N)).erase 0,
     if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
     (4 ^ Nat.sqrt N) ^ Nat.log 2 N := by
-  exact erdos_layers_tail_le_four_pow_of_nthRoot_le
+  exact erdos_layers_tail_le_four_pow_of_nthRoot_le_path
     (s := (Finset.range (Nat.log 2 N)).erase 0) (B := Nat.sqrt N)
-    (fun j hj => nthRoot_le_sqrt_of_two_le (N := N) (m := j + 1) (by
+    (fun j hj => nthRoot_le_sqrt_of_two_le_path (N := N) (m := j + 1) (by
       have hj0 : j ≠ 0 := (Finset.mem_erase.mp hj).1
       omega))
     (fun j hj => (Finset.mem_erase.mp hj).1)
@@ -454,15 +519,19 @@ private lemma erdos_layers_tail_le_four_pow_sqrt (N r : ℕ) :
         Finset.card_le_card fun j hj => (Finset.mem_erase.mp hj).2
       simpa using hcard)
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[erdos_layers_tail_le_four_pow_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_tail_le_four_pow_sqrt := @_root_.erdos_layers_tail_le_four_pow_sqrt_path
+
+
 
 /--
 [erdos_layers_le_four_pow_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-private lemma erdos_layers_le_four_pow_aux (N r : ℕ) :
+private lemma erdos_layers_le_four_pow_aux_path (N r : ℕ) :
   (∏ j ∈ Finset.range (Nat.log 2 N),
     if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
     4 ^ (r + Nat.sqrt N * Nat.log 2 N) := by
@@ -472,7 +541,7 @@ private lemma erdos_layers_le_four_pow_aux (N r : ℕ) :
         (∏ j ∈ (Finset.range (Nat.log 2 N)).erase 0,
             if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
           (4 ^ Nat.sqrt N) ^ Nat.log 2 N :=
-      erdos_layers_tail_le_four_pow_sqrt N r
+      erdos_layers_tail_le_four_pow_sqrt_path N r
     calc
       (∏ j ∈ Finset.range (Nat.log 2 N),
           if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N))
@@ -491,42 +560,48 @@ private lemma erdos_layers_le_four_pow_aux (N r : ℕ) :
       omega
     simpa [hlog] using Nat.succ_le_of_lt (pow_pos (by norm_num : 0 < 4) r)
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[erdos_layers_le_four_pow_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_le_four_pow_aux := @_root_.erdos_layers_le_four_pow_aux_path
+
+
 
 /--
 [erdos_layers_le_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-lemma erdos_layers_le_four_pow
+private lemma erdos_layers_le_four_pow_path
   {N r : ℕ} :
 -- imply
   (∏ j ∈ Finset.range (Nat.log 2 N),
     if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
     4 ^ (r + Nat.sqrt N * Nat.log 2 N) :=
 -- proof
-erdos_layers_le_four_pow_aux N r
+erdos_layers_le_four_pow_aux_path N r
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[erdos_layers_le_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
+-/
+public abbrev Nat.SylvesterSchur.erdos_layers_le_four_pow := @_root_.erdos_layers_le_four_pow_path
+
+
 
 /--
 [erdos_layers_le_four_pow_three_layers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ErdosPowerBounds.lean)
 -/
 @[path]
-lemma erdos_layers_le_four_pow_three_layers
+private lemma erdos_layers_le_four_pow_three_layers_path
   (N r : ℕ) :
 -- imply
   (∏ j ∈ Finset.range (Nat.log 2 N),
     if j = 0 then primorial r else primorial (Nat.nthRoot (j + 1) N)) ≤
     4 ^ (r + Nat.sqrt N + Nat.nthRoot 3 N * Nat.log 2 N) := by
 -- proof
-  exact erdos_layers_le_four_pow_three_layers_aux N r
-
-end Nat.SylvesterSchur
+  exact erdos_layers_le_four_pow_three_layers_aux_path N r
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

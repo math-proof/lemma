@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.Domination
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.Domination
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [exists_isIndepDominating](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
 -/
 @[path]
-lemma exists_isIndepDominating
+private lemma main
   [Finite V]
   {G : SimpleGraph V} :
 -- imply
@@ -42,15 +43,18 @@ lemma exists_isIndepDominating
       (hS.isMaximalIndepSet S).2 h_indep (Set.subset_insert v ↑S)
     exact hv (by simpa using hsub (Set.mem_insert v ↑S))
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[exists_isIndepDominating](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
+-/
+public abbrev SimpleGraph.exists_isIndepDominating := @_root_.main
+
 
 /--
 [exists_indepDominationNumber_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
 -/
 @[path]
-lemma exists_indepDominationNumber_eq_card
+private lemma exists_indepDominationNumber_eq_card_path
   [Fintype V]
   {G : SimpleGraph V} :
 -- imply
@@ -63,15 +67,18 @@ lemma exists_indepDominationNumber_eq_card
     exact ⟨S.card, S, rfl, hS⟩
   simpa only [Set.mem_ofPred_eq] using Nat.sInf_mem hne
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[exists_indepDominationNumber_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
+-/
+public abbrev SimpleGraph.exists_indepDominationNumber_eq_card := @_root_.exists_indepDominationNumber_eq_card_path
+
 
 /--
 [indepDominationNumber_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
 -/
 @[path]
-lemma indepDominationNumber_le_card
+private lemma indepDominationNumber_le_card_path
   [Fintype V]
   {G : SimpleGraph V}
   {S : Finset V}
@@ -83,15 +90,18 @@ lemma indepDominationNumber_le_card
   unfold indepDominationNumber
   exact Nat.sInf_le ⟨S, rfl, hS⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[indepDominationNumber_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
+-/
+public abbrev SimpleGraph.indepDominationNumber_le_card := @_root_.indepDominationNumber_le_card_path
+
 
 /--
 [exists_dominationNumber_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
 -/
 @[path]
-lemma exists_dominationNumber_eq_card
+private lemma exists_dominationNumber_eq_card_path
   [Fintype V]
   {G : SimpleGraph V} :
 -- imply
@@ -105,15 +115,18 @@ lemma exists_dominationNumber_eq_card
     exact Or.inl (by simp)
   simpa only [Set.mem_ofPred_eq] using Nat.sInf_mem hne
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[exists_dominationNumber_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
+-/
+public abbrev SimpleGraph.exists_dominationNumber_eq_card := @_root_.exists_dominationNumber_eq_card_path
+
 
 /--
 [dominationNumber_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Domination.lean)
 -/
 @[path]
-lemma dominationNumber_le_card
+private lemma dominationNumber_le_card_path
   [Fintype V]
   {G : SimpleGraph V}
   {S : Finset V}
@@ -125,8 +138,6 @@ lemma dominationNumber_le_card
   unfold dominationNumber
   exact Nat.sInf_le ⟨S, rfl, hS⟩
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

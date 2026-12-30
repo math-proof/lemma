@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.ChamberComplex.UniquenessBook
-import Lemma.Finset.AgreeOnImage.AgreeOn
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.ChamberComplex.UniquenessBook
+public import Lemma.Finset.AgreeOnImage.AgreeOn
 open ChamberComplex
 open scoped Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ChamberComplex
 
 /--
 [imageGalleryStutters_iff_galleryStuttersUnder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/UniquenessBook.lean)
 -/
 @[path]
-lemma imageGalleryStutters_iff_galleryStuttersUnder
+private lemma main
   [DecidableEq V]
   {K : ChamberComplex V}
   {f : SimplicialComplex.Morphism K.toSimplicialComplex K.toSimplicialComplex}
@@ -33,15 +34,19 @@ lemma imageGalleryStutters_iff_galleryStuttersUnder
     simp only [List.getElem_map, List.length_map, not_ne_iff] at hn hne
     exact ⟨n, hn, hne⟩
 
-end ChamberComplex
 
-namespace ChamberComplex
+/--
+[imageGalleryStutters_iff_galleryStuttersUnder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/UniquenessBook.lean)
+-/
+public abbrev ChamberComplex.imageGalleryStutters_iff_galleryStuttersUnder := @_root_.main
+
+
 
 /--
 [uniqueness_lemma_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/UniquenessBook.lean)
 -/
 @[path]
-lemma uniqueness_lemma_book
+private lemma uniqueness_lemma_book_path
   [DecidableEq V]
   {K : ChamberComplex V}
   {f : SimplicialComplex.Morphism K.toSimplicialComplex K.toSimplicialComplex}
@@ -59,12 +64,11 @@ lemma uniqueness_lemma_book
   have h := SimplicialComplex.uniqueness_lemma hThin f hfCM C₀ _hC₀ hfix₀ γ hstart
   obtain hstut | hfix := h
   · left
-    rwa [imageGalleryStutters_iff_galleryStuttersUnder]
+    rwa [main]
   · right
     intro C hC v hv
     exact hfix C hC v hv
 
-end ChamberComplex
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

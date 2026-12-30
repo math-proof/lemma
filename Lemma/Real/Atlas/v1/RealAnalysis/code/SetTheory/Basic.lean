@@ -1,30 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SetTheory
 
 /--
 [de_morgan_laws](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Basic.lean)
 -/
 @[path]
-lemma de_morgan_laws
+private lemma main
   {A B C : Set α} :
 -- imply
   (B ∪ C)ᶜ = Bᶜ ∩ Cᶜ ∧ (B ∩ C)ᶜ = Bᶜ ∪ Cᶜ ∧ A \ (B ∪ C) = (A \ B) ∩ (A \ C) ∧ A \ (B ∩ C) = (A \ B) ∪ (A \ C) :=
 -- proof
   ⟨compl_union B C, compl_inter B C, diff_inter_diff.symm, Set.diff_inter⟩
 
-end SetTheory
 
-namespace SetTheory
+/--
+[de_morgan_laws](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Basic.lean)
+-/
+public abbrev SetTheory.de_morgan_laws := @_root_.main
+
+
 
 /--
 [well_ordering_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Basic.lean)
 -/
 @[path]
-lemma well_ordering_nat
+private lemma well_ordering_nat_path
   {A B C : Set α}
   {S : Set ℕ}
 -- given
@@ -36,15 +41,19 @@ lemma well_ordering_nat
   have ⟨n, hn⟩ := hS
   exact ⟨Nat.find ⟨n, hn⟩, Nat.find_spec ⟨n, hn⟩, fun y hy => Nat.find_min' ⟨n, hn⟩ hy⟩
 
-end SetTheory
 
-namespace SetTheory
+/--
+[well_ordering_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Basic.lean)
+-/
+public abbrev SetTheory.well_ordering_nat := @_root_.well_ordering_nat_path
+
+
 
 /--
 [induction_principle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Basic.lean)
 -/
 @[path]
-lemma induction_principle
+private lemma induction_principle_path
   (P : ℕ → Prop)
   {base : P 1}
   (step : ∀ m : ℕ, P m → P (m + 1)) :
@@ -58,25 +67,26 @@ lemma induction_principle
     cases k with
     | zero => exact base
     | succ k' => exact step _ (ih (by omega))
-end SetTheory
-namespace SetTheory
 
-end SetTheory
 
-namespace SetTheory
+/--
+[induction_principle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Basic.lean)
+-/
+public abbrev SetTheory.induction_principle := @_root_.induction_principle_path
+
+
 
 /--
 [set_relations](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Basic.lean)
 -/
 @[path]
-lemma set_relations
+private lemma set_relations_path
   {A B : Set α} :
 -- imply
   (A ⊆ B ↔ ∀ a, a ∈ A → a ∈ B) ∧ (A = B ↔ A ⊆ B ∧ B ⊆ A) ∧ (A ⊂ B ↔ A ⊆ B ∧ A ≠ B) :=
 -- proof
   ⟨Iff.rfl, Set.Subset.antisymm_iff, Set.ssubset_iff_subset_ne⟩
 
-end SetTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

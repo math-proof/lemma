@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.GeneralizedExtremal
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.GeneralizedExtremal
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [generalizedExtremalNumber_eq_sup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/GeneralizedExtremal.lean)
 -/
 @[path]
-lemma generalizedExtremalNumber_eq_sup
+private lemma main
   [Fintype α]
   {n : ℕ}
   {T : SimpleGraph α}
@@ -24,15 +25,18 @@ lemma generalizedExtremalNumber_eq_sup
   unfold generalizedExtremalNumber
   rfl
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[generalizedExtremalNumber_eq_sup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/GeneralizedExtremal.lean)
+-/
+public abbrev SimpleGraph.generalizedExtremalNumber_eq_sup := @_root_.main
+
 
 /--
 [copyCount_le_generalizedExtremalNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/GeneralizedExtremal.lean)
 -/
 @[path]
-lemma copyCount_le_generalizedExtremalNumber
+private lemma copyCount_le_generalizedExtremalNumber_path
   [Fintype α]
   {n : ℕ}
   {T : SimpleGraph α}
@@ -49,15 +53,18 @@ lemma copyCount_le_generalizedExtremalNumber
     (f := fun G => G.copyCount T) (b := G)
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hG⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[copyCount_le_generalizedExtremalNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/GeneralizedExtremal.lean)
+-/
+public abbrev SimpleGraph.copyCount_le_generalizedExtremalNumber := @_root_.copyCount_le_generalizedExtremalNumber_path
+
 
 /--
 [generalizedExtremalNumber_le_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/GeneralizedExtremal.lean)
 -/
 @[path]
-lemma generalizedExtremalNumber_le_iff
+private lemma generalizedExtremalNumber_le_iff_path
   [Fintype α]
   {n : ℕ}
   {T : SimpleGraph α}
@@ -76,15 +83,18 @@ lemma generalizedExtremalNumber_le_iff
   · intro h b hb
     exact h b (Finset.mem_filter.mp hb).2
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[generalizedExtremalNumber_le_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/GeneralizedExtremal.lean)
+-/
+public abbrev SimpleGraph.generalizedExtremalNumber_le_iff := @_root_.generalizedExtremalNumber_le_iff_path
+
 
 /--
 [exists_free_copyCount_eq_generalizedExtremalNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/GeneralizedExtremal.lean)
 -/
 @[path]
-lemma exists_free_copyCount_eq_generalizedExtremalNumber
+private lemma exists_free_copyCount_eq_generalizedExtremalNumber_path
   [Fintype α]
   {n : ℕ}
   {T : SimpleGraph α}
@@ -107,11 +117,9 @@ lemma exists_free_copyCount_eq_generalizedExtremalNumber
       (fun G => G.copyCount T)
   obtain ⟨G, hGmem, hEq⟩ := hEx
   have hFree : H.Free G := (Finset.mem_filter.mp hGmem).2
-  have hdef := generalizedExtremalNumber_eq_sup n T H
+  have hdef := main n T H
   exact ⟨G, hFree, hEq.symm.trans hdef.symm⟩
-
-end SimpleGraph
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.RealAnalysis.code.Sequences.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.RealAnalysis.code.Sequences.Basic
 open Sequences
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Sequences
 
 /--
 [seq_converges_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Basic.lean)
 -/
 @[path]
-lemma seq_converges_iff
+private lemma main
   {x : ℕ → ℝ}
   {L : ℝ} :
 -- imply
@@ -19,15 +20,19 @@ lemma seq_converges_iff
   rw [Metric.tendsto_atTop]
   simp_rw [Real.dist_eq]
 
-end Sequences
 
-namespace Sequences
+/--
+[seq_converges_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Basic.lean)
+-/
+public abbrev Sequences.seq_converges_iff := @_root_.main
+
+
 
 /--
 [squeeze_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Sequences/Basic.lean)
 -/
 @[path]
-lemma squeeze_theorem
+private lemma squeeze_theorem_path
   {a x b : ℕ → ℝ}
   {L : ℝ}
 -- given
@@ -40,7 +45,6 @@ lemma squeeze_theorem
 -- proof
   tendsto_of_tendsto_of_tendsto_of_le_of_le ha hb hab hxb
 
-end Sequences
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [mann_product_criterion_for_orthogonal_latin_squares](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/LatinSquare/Mann.lean)
 -/
 @[path]
-lemma mann_product_criterion_for_orthogonal_latin_squares
+private lemma main
   {n : ℕ}
   {A B : Fin n → Fin n → Fin n}
 -- given
@@ -146,8 +147,6 @@ lemma mann_product_criterion_for_orthogonal_latin_squares
   · intro h
     exact hTransfer.mpr (hPsi_iff.mpr h.2)
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

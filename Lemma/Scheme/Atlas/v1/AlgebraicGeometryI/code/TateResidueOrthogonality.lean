@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.AlgebraicGeometryI.code.TateResidueOrthogonality
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.AlgebraicGeometryI.code.TateResidueOrthogonality
 open TateResidueOrthogonality
 open SerreDualityTate SerreDualityCurves
 open CanonicalSheafCurves RiemannRochCurves SerreDualityP1
 open SheafCohCurvesFiniteness CohomologyP1 SheafCohomology
 open SerreDualityAnnihilator TateCechInfra
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TateResidueOrthogonality
 
 /--
 [residue_pairing_nondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma residue_pairing_nondegenerate
+private lemma main
   [Field k]
   {f : ℤ →₀ k}
 -- given
@@ -42,15 +43,18 @@ lemma residue_pairing_nondegenerate
     exact hpair
   · exact Finsupp.notMem_support_iff.mp hm
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[residue_pairing_nondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.residue_pairing_nondegenerate := @_root_.main
+
 
 /--
 [residue_pairing_nondegenerate_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma residue_pairing_nondegenerate_right
+private lemma residue_pairing_nondegenerate_right_path
   [Field k]
   {g : ℤ →₀ k}
 -- given
@@ -67,15 +71,18 @@ lemma residue_pairing_nondegenerate_right
   rw [this] at h
   simpa using h
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[residue_pairing_nondegenerate_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.residue_pairing_nondegenerate_right := @_root_.residue_pairing_nondegenerate_right_path
+
 
 /--
 [nonneg_annihilates_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma nonneg_annihilates_nonneg
+private lemma nonneg_annihilates_nonneg_path
   [Field k]
   {f : ℤ →₀ k}
   {g : ℤ →₀ k}
@@ -92,15 +99,18 @@ lemma nonneg_annihilates_nonneg
   · have : -1 - j < 0 := by omega
     simp [hg (-1 - j) this]
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[nonneg_annihilates_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.nonneg_annihilates_nonneg := @_root_.nonneg_annihilates_nonneg_path
+
 
 /--
 [lattice_annihilator_nonneg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma lattice_annihilator_nonneg_iff
+private lemma lattice_annihilator_nonneg_iff_path
   [Field k]
   {f : ℤ →₀ k} :
 -- imply
@@ -109,17 +119,20 @@ lemma lattice_annihilator_nonneg_iff
   constructor
   · exact lattice_annihilator_nonneg f
   · intro hf g hg
-    exact nonneg_annihilates_nonneg f hf g hg
+    exact nonneg_annihilates_nonneg_path f hf g hg
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[lattice_annihilator_nonneg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.lattice_annihilator_nonneg_iff := @_root_.lattice_annihilator_nonneg_iff_path
+
 
 /--
 [discrete_cocompact_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma discrete_cocompact_dual
+private lemma discrete_cocompact_dual_path
   {k : Type*}
   [Field k]
   [AddCommGroup V]
@@ -134,15 +147,18 @@ lemma discrete_cocompact_dual
   exact ⟨⟨Module.Finite.of_surjective _ (Submodule.mkQ_surjective _)⟩,
     ⟨Module.Finite.of_surjective _ (Submodule.mkQ_surjective _)⟩⟩
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[discrete_cocompact_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.discrete_cocompact_dual := @_root_.discrete_cocompact_dual_path
+
 
 /--
 [annihilator_finiteDim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma annihilator_finiteDim
+private lemma annihilator_finiteDim_path
   {k : Type*}
   [Field k]
   [AddCommGroup V]
@@ -154,15 +170,18 @@ lemma annihilator_finiteDim
 -- proof
   inferInstance
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[annihilator_finiteDim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.annihilator_finiteDim := @_root_.annihilator_finiteDim_path
+
 
 /--
 [inclusion_to_equality_by_dimension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma inclusion_to_equality_by_dimension
+private lemma inclusion_to_equality_by_dimension_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -176,15 +195,18 @@ lemma inclusion_to_equality_by_dimension
 -- proof
   Submodule.eq_of_le_of_finrank_eq h_le h_dim
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[inclusion_to_equality_by_dimension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.inclusion_to_equality_by_dimension := @_root_.inclusion_to_equality_by_dimension_path
+
 
 /--
 [annihilator_equality_from_inclusion_and_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma annihilator_equality_from_inclusion_and_dim
+private lemma annihilator_equality_from_inclusion_and_dim_path
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -199,15 +221,18 @@ lemma annihilator_equality_from_inclusion_and_dim
 -- proof
   Submodule.eq_of_le_of_finrank_eq h_inc h_dim
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[annihilator_equality_from_inclusion_and_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.annihilator_equality_from_inclusion_and_dim := @_root_.annihilator_equality_from_inclusion_and_dim_path
+
 
 /--
 [tate_orthogonality_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma tate_orthogonality_complete
+private lemma tate_orthogonality_complete_path
   [Field k]
   {S : TateDualitySetup k}
   [FiniteDimensional k S.V]
@@ -226,15 +251,18 @@ lemma tate_orthogonality_complete
     have h_quot := Submodule.finrank_quotient_add_finrank (S.V₁ ⊔ S.V₂)
     omega
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[tate_orthogonality_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.tate_orthogonality_complete := @_root_.tate_orthogonality_complete_path
+
 
 /--
 [tate_orthogonality_gives_serre_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma tate_orthogonality_gives_serre_duality
+private lemma tate_orthogonality_gives_serre_duality_path
   [Field k]
   {S : TateDualitySetup k}
   [FiniteDimensional k S.V]
@@ -245,17 +273,20 @@ lemma tate_orthogonality_gives_serre_duality
 -- imply
   Module.finrank k ↥(V₁' ⊓ V₂') = Module.finrank k S.cechH1 :=
 -- proof
-  (tate_orthogonality_complete S V₁' V₂' h_V1_eq h_V2_eq).2
+  (tate_orthogonality_complete_path S V₁' V₂' h_V1_eq h_V2_eq).2
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[tate_orthogonality_gives_serre_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.tate_orthogonality_gives_serre_duality := @_root_.tate_orthogonality_gives_serre_duality_path
+
 
 /--
 [tate_serre_duality_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma tate_serre_duality_chain
+private lemma tate_serre_duality_chain_path
   [Field k]
   {S : TateDualitySetup k}
   [FiniteDimensional k S.V]
@@ -274,15 +305,18 @@ lemma tate_serre_duality_chain
     (Module.finrank k S.cechH1 : ℤ) := by exact_mod_cast h_tate
   linarith
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[tate_serre_duality_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.tate_serre_duality_chain := @_root_.tate_serre_duality_chain_path
+
 
 /--
 [residue_pairing_separating](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma residue_pairing_separating
+private lemma residue_pairing_separating_path
   [Field k]
   {f : ℤ →₀ k}
 -- given
@@ -292,17 +326,20 @@ lemma residue_pairing_separating
 -- proof
   by_contra h
   push Not at h
-  exact hf (residue_pairing_nondegenerate f h)
+  exact hf (main f h)
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[residue_pairing_separating](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.residue_pairing_separating := @_root_.residue_pairing_separating_path
+
 
 /--
 [residue_dual_basis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma residue_dual_basis
+private lemma residue_dual_basis_path
   [Field k]
   {i : ℤ} :
 -- imply
@@ -312,15 +349,18 @@ lemma residue_dual_basis
     Finsupp.single_apply]
   simp
 
-end TateResidueOrthogonality
 
-namespace TateResidueOrthogonality
+/--
+[residue_dual_basis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
+-/
+public abbrev TateResidueOrthogonality.residue_dual_basis := @_root_.residue_dual_basis_path
+
 
 /--
 [residue_dual_basis_orthog](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TateResidueOrthogonality.lean)
 -/
 @[path]
-lemma residue_dual_basis_orthog
+private lemma residue_dual_basis_orthog_path
   [Field k]
   {i j : ℤ}
 -- given
@@ -331,8 +371,7 @@ lemma residue_dual_basis_orthog
   simp only [Finsupp.support_single_ne_zero _ one_ne_zero, Finset.sum_singleton,
     Finsupp.single_apply]
   simp [show -1 - j ≠ -1 - i from by omega]
-end TateResidueOrthogonality
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

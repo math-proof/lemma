@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.RealAnalysis.code.Series.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.RealAnalysis.code.Series.Basic
 open Real_Analysis Real_Analysis.Series
 open Filter Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Real_Analysis.Series
 
 /--
 [abs_convergent_rearrangement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Series/Basic.lean)
 -/
 @[path]
-lemma abs_convergent_rearrangement
+private lemma main
   {x : ℕ → ℝ}
   {σ : ℕ ≃ ℕ}
 -- given
@@ -23,7 +24,6 @@ lemma abs_convergent_rearrangement
   exact ⟨(Equiv.summable_iff σ).mpr habs, (Equiv.hasSum_iff σ).mpr hsum⟩
 open Filter Finset
 
-end Real_Analysis.Series
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

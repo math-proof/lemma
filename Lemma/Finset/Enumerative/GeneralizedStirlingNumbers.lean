@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.GeneralizedStirlingNumbers
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.GeneralizedStirlingNumbers
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [generalizedStirlingFirst_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedStirlingNumbers.lean)
 -/
 @[path]
-lemma generalizedStirlingFirst_eq_sum
+private lemma main
   {n m : ℕ}
   {x : ℝ}
 -- given
@@ -22,15 +23,18 @@ lemma generalizedStirlingFirst_eq_sum
 -- proof
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[generalizedStirlingFirst_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedStirlingNumbers.lean)
+-/
+public abbrev MetaMathlibExt.generalizedStirlingFirst_eq_sum := @_root_.main
+
 
 /--
 [generalizedStirlingSecond_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedStirlingNumbers.lean)
 -/
 @[path]
-lemma generalizedStirlingSecond_eq_sum
+private lemma generalizedStirlingSecond_eq_sum_path
   {n m : ℕ}
   {x : ℝ}
 -- given
@@ -42,8 +46,6 @@ lemma generalizedStirlingSecond_eq_sum
 -- proof
   rfl
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

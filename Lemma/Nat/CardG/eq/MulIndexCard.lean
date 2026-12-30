@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Lagrange
 
 /--
 [card_eq_index_mul_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Lagrange.lean)
 -/
 @[path]
-private lemma card_eq_index_mul_card
+private lemma main
   [Group G]
   [Fintype G]
   {H : Subgroup G} [Fintype H] :
@@ -18,15 +19,19 @@ private lemma card_eq_index_mul_card
   have h := Subgroup.index_mul_card H
   rwa [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, eq_comm] at h
 
-end Lagrange
 
-namespace Lagrange
+/--
+[card_eq_index_mul_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Lagrange.lean)
+-/
+public abbrev Lagrange.card_eq_index_mul_card := @_root_.main
+
+
 
 /--
 [lagrange_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Lagrange.lean)
 -/
 @[path]
-private lemma lagrange_dvd
+private lemma lagrange_dvd_path
   [Group G]
   [Fintype G]
   {H : Subgroup G} [Fintype H] :
@@ -36,15 +41,19 @@ private lemma lagrange_dvd
   have := H.card_subgroup_dvd_card
   rwa [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card] at this
 
-end Lagrange
 
-namespace Lagrange
+/--
+[lagrange_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Lagrange.lean)
+-/
+public abbrev Lagrange.lagrange_dvd := @_root_.lagrange_dvd_path
+
+
 
 /--
 [lagrange_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Lagrange.lean)
 -/
 @[path]
-private lemma lagrange_theorem
+private lemma lagrange_theorem_path
   [Group G]
   [Fintype G]
   {H : Subgroup G} [Fintype H] :
@@ -54,15 +63,19 @@ private lemma lagrange_theorem
   have := Subgroup.card_subgroup_dvd_card H
   rwa [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card] at this
 
-end Lagrange
 
-namespace Lagrange
+/--
+[lagrange_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Lagrange.lean)
+-/
+public abbrev Lagrange.lagrange_theorem := @_root_.lagrange_theorem_path
+
+
 
 /--
 [counting_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Lagrange.lean)
 -/
 @[path]
-private lemma counting_formula
+private lemma counting_formula_path
   [Group G]
   [Fintype G]
   {H : Subgroup G} [Fintype H] :
@@ -73,7 +86,6 @@ private lemma counting_formula
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card] at h
   omega
 
-end Lagrange
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

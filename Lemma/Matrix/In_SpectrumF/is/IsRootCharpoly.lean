@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Matrix Polynomial
 open Module
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Eigenvalues
 
 /--
 [eigenvalue_iff_root_charPoly](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Eigenvalues.lean)
 -/
 @[path]
-lemma eigenvalue_iff_root_charPoly
+private lemma main
   [Fintype n]
   [DecidableEq n]
   [Field F]
@@ -22,15 +23,19 @@ lemma eigenvalue_iff_root_charPoly
   Matrix.mem_spectrum_iff_isRoot_charpoly
 open Module
 
-end Eigenvalues
 
-namespace Eigenvalues
+/--
+[eigenvalue_iff_root_charPoly](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Eigenvalues.lean)
+-/
+public abbrev Eigenvalues.eigenvalue_iff_root_charPoly := @_root_.main
+
+
 
 /--
 [eigenvectors_linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Eigenvalues.lean)
 -/
 @[path]
-lemma eigenvectors_linearIndependent
+private lemma eigenvectors_linearIndependent_path
   [Fintype n]
   [DecidableEq n]
   [Field F]
@@ -50,7 +55,6 @@ lemma eigenvectors_linearIndependent
 -- proof
   f.eigenvectors_linearIndependent' μ hμ v h_eigenvec
 
-end Eigenvalues
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

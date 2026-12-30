@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.LieGroups.code.DModules
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.LieGroups.code.DModules
 open DModules
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [liftKaehlerDifferential_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModules.lean)
 -/
 @[path]
-private lemma liftKaehlerDifferential_smul_eq
+private lemma main
   {k : Type u}
   [CommRing k]
   {A : Type v}
@@ -28,3 +31,4 @@ private lemma liftKaehlerDifferential_smul_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

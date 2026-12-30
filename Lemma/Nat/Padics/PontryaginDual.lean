@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.NumberTheory.Padics.PontryaginDual
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.NumberTheory.Padics.PontryaginDual
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [PadicPontryaginDual_ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/PontryaginDual.lean)
 -/
 @[path]
-lemma PadicPontryaginDual_ext
+private lemma main
   [AddCommGroup A]
   {p : ℕ} [Fact p.Prime] [Module ℤ_[p] A]
   {φ ψ : PadicPontryaginDual p A}
@@ -21,15 +22,18 @@ lemma PadicPontryaginDual_ext
 -- proof
   LinearMap.ext fun a => h a
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[PadicPontryaginDual_ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/PontryaginDual.lean)
+-/
+public abbrev MetaMathlibExt.PadicPontryaginDual_ext := @_root_.main
+
 
 /--
 [padicQuotientMap_algebraMap_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/PontryaginDual.lean)
 -/
 @[path]
-lemma padicQuotientMap_algebraMap_eq_zero
+private lemma padicQuotientMap_algebraMap_eq_zero_path
   {p : ℕ} [Fact p.Prime]
   {z : ℤ_[p]} :
 -- imply
@@ -39,15 +43,18 @@ lemma padicQuotientMap_algebraMap_eq_zero
   rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact ⟨z, rfl⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[padicQuotientMap_algebraMap_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/PontryaginDual.lean)
+-/
+public abbrev MetaMathlibExt.padicQuotientMap_algebraMap_eq_zero := @_root_.padicQuotientMap_algebraMap_eq_zero_path
+
 
 /--
 [smul_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/PontryaginDual.lean)
 -/
 @[path]
-lemma smul_apply
+private lemma smul_apply_path
   [Group G] [AddCommGroup A] [DistribMulAction G A]
   {p : ℕ} [Fact p.Prime] [Module ℤ_[p] A] [SMulCommClass G ℤ_[p] A]
   {g : G}
@@ -58,13 +65,18 @@ lemma smul_apply
 -- proof
   rfl
 
-end MetaMathlibExt
+
+/--
+[smul_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/PontryaginDual.lean)
+-/
+public abbrev MetaMathlibExt.smul_apply := @_root_.smul_apply_path
+
 
 /--
 [padicQuotientMap_mkQ_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/PontryaginDual.lean)
 -/
 @[path]
-lemma padicQuotientMap_mkQ_eq
+private lemma padicQuotientMap_mkQ_eq_path
   {p : ℕ} [Fact p.Prime]
   {x : ℚ_[p]} :
 -- imply
@@ -73,6 +85,5 @@ lemma padicQuotientMap_mkQ_eq
   rfl
 
 
-
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

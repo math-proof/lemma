@@ -1,46 +1,53 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Recurrences.FibonacciPrimeDivisibility
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Recurrences.FibonacciPrimeDivisibility
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [pascal_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-private lemma pascal_even (n k : ℕ) :
+private lemma main (n k : ℕ) :
   Nat.choose (n + 1) (2 * (k + 1))
     = Nat.choose n (2 * k + 1) + Nat.choose n (2 * (k + 1)) := by
   have h := Nat.choose_succ_succ n (2 * k + 1)
   rw [Nat.succ_eq_add_one n, show (2 * k + 1).succ = 2 * (k + 1) from by omega] at h
   exact h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pascal_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
+-/
+public abbrev MetaMathlibExt.pascal_even := @_root_.main
+
 
 /--
 [pascal_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-private lemma pascal_odd (n k : ℕ) :
+private lemma pascal_odd_path (n k : ℕ) :
   Nat.choose (n + 1) (2 * (k + 1) + 1)
     = Nat.choose n (2 * (k + 1)) + Nat.choose n (2 * (k + 1) + 1) := by
   have h := Nat.choose_succ_succ n (2 * (k + 1))
   rw [Nat.succ_eq_add_one n, Nat.succ_eq_add_one (2 * (k + 1))] at h
   exact h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pascal_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
+-/
+public abbrev MetaMathlibExt.pascal_odd := @_root_.pascal_odd_path
+
 
 /--
 [evenSum_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-private lemma evenSum_step (n : ℕ) :
+private lemma evenSum_step_path (n : ℕ) :
   evenSum (n + 1) = evenSum n + 5 * oddSum n := by
   have hF0 : ((Nat.choose (n + 1) (2 * 0) : ℤ) * 5 ^ (0 : ℕ)) = 1 := by simp
   have hG0 : ((Nat.choose n (2 * 0) : ℤ) * 5 ^ (0 : ℕ)) = 1 := by simp
@@ -55,7 +62,7 @@ private lemma evenSum_step (n : ℕ) :
         = ((Nat.choose n (2 * (k + 1)) : ℤ) * 5 ^ (k + 1))
           + 5 * (((Nat.choose n (2 * k + 1) : ℤ)) * 5 ^ k) := by
     intro k _
-    rw [pascal_even n k]
+    rw [main n k]
     push_cast
     ring
   have hL1 : (∑ k ∈ Finset.range (n + 1 + 1),
@@ -82,15 +89,18 @@ private lemma evenSum_step (n : ℕ) :
   rw [hL1, hE1, hO1, Finset.mul_sum]
   linear_combination hsum
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[evenSum_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
+-/
+public abbrev MetaMathlibExt.evenSum_step := @_root_.evenSum_step_path
+
 
 /--
 [oddSum_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-private lemma oddSum_step (n : ℕ) :
+private lemma oddSum_step_path (n : ℕ) :
   oddSum (n + 1) = oddSum n + evenSum n := by
   have hF0 : ((Nat.choose (n + 1) (2 * 0 + 1) : ℤ) * 5 ^ (0 : ℕ)) = (n : ℤ) + 1 := by
     simp [Nat.choose_one_right]
@@ -106,7 +116,7 @@ private lemma oddSum_step (n : ℕ) :
         = ((Nat.choose n (2 * (k + 1) + 1) : ℤ) * 5 ^ (k + 1))
           + ((Nat.choose n (2 * (k + 1)) : ℤ) * 5 ^ (k + 1)) := by
     intro k _
-    rw [pascal_odd n k]
+    rw [pascal_odd_path n k]
     push_cast
     ring
   have hL1 : (∑ k ∈ Finset.range (n + 1 + 1),
@@ -135,30 +145,36 @@ private lemma oddSum_step (n : ℕ) :
   rw [hL1, hH1, hE1]
   linear_combination hsum
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[oddSum_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
+-/
+public abbrev MetaMathlibExt.oddSum_step := @_root_.oddSum_step_path
+
 
 /--
 [oddSum_two_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-private lemma oddSum_two_step (n : ℕ) :
+private lemma oddSum_two_step_path (n : ℕ) :
   oddSum (n + 2) = 2 * oddSum (n + 1) + 4 * oddSum n := by
-  have h1 := evenSum_step n
-  have h2 := oddSum_step n
-  have h3 := oddSum_step (n + 1)
+  have h1 := evenSum_step_path n
+  have h2 := oddSum_step_path n
+  have h3 := oddSum_step_path (n + 1)
   linear_combination h3 + h1 - h2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[oddSum_two_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
+-/
+public abbrev MetaMathlibExt.oddSum_two_step := @_root_.oddSum_two_step_path
+
 
 /--
 [oddSum_mul_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-private lemma oddSum_mul_two (n : ℕ) :
+private lemma oddSum_mul_two_path (n : ℕ) :
   2 * oddSum n = (2 ^ n : ℤ) * (Nat.fib n : ℤ) := by
   have h13 : Nat.choose 1 3 = 0 := rfl
   have ho0 : oddSum 0 = 0 := by
@@ -179,7 +195,7 @@ private lemma oddSum_mul_two (n : ℕ) :
     | succ n ih =>
       obtain ⟨h1, h2⟩ := ih
       refine ⟨h2, ?_⟩
-      have hO := oddSum_two_step n
+      have hO := oddSum_two_step_path n
       have hF : ((Nat.fib (n + 2) : ℤ)) = Nat.fib n + Nat.fib (n + 1) := by
         exact_mod_cast Nat.fib_add_two
       have e1 : n + 1 + 1 = n + 2 := rfl
@@ -187,15 +203,18 @@ private lemma oddSum_mul_two (n : ℕ) :
       linear_combination 2 * hO + 2 * h2 + 4 * h1 - (2 ^ (n + 2)) * hF
   exact (pair n).1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[oddSum_mul_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
+-/
+public abbrev MetaMathlibExt.oddSum_mul_two := @_root_.oddSum_mul_two_path
+
 
 /--
 [choose_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-private lemma choose_sub_one (p : ℕ) [Fact (Nat.Prime p)] (j : ℕ) (hj : j ≤ p - 1) :
+private lemma choose_sub_one_path (p : ℕ) [Fact (Nat.Prime p)] (j : ℕ) (hj : j ≤ p - 1) :
   ((Nat.choose (p - 1) j : ℕ) : ZMod p) = (-1) ^ j := by
   have hp1 : 1 ≤ p := Nat.Prime.pos (Fact.out)
   have key : ∀ j : ℕ, j ≤ p - 1 →
@@ -233,33 +252,39 @@ private lemma choose_sub_one (p : ℕ) [Fact (Nat.Prime p)] (j : ℕ) (hj : j �
       linear_combination -hpas'
   exact key j hj
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[choose_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
+-/
+public abbrev MetaMathlibExt.choose_sub_one := @_root_.choose_sub_one_path
+
 
 /--
 [oddSum_mul_two_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-private lemma oddSum_mul_two_mod (n p : ℕ) :
+private lemma oddSum_mul_two_mod_path (n p : ℕ) :
   (2 : ZMod p) * ((oddSum n : ℤ) : ZMod p)
     = (2 : ZMod p) ^ n * ((Nat.fib n : ℕ) : ZMod p) := by
   have hcast : ((2 * oddSum n : ℤ) : ZMod p)
       = ((((2 ^ n : ℤ) * (Nat.fib n : ℤ)) : ℤ) : ZMod p) :=
-    congrArg (Int.cast : ℤ → ZMod p) (oddSum_mul_two n)
+    congrArg (Int.cast : ℤ → ZMod p) (oddSum_mul_two_path n)
   rw [Int.cast_mul, Int.cast_mul, Int.cast_pow, Int.cast_ofNat,
     Int.cast_natCast] at hcast
   exact hcast
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[oddSum_mul_two_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
+-/
+public abbrev MetaMathlibExt.oddSum_mul_two_mod := @_root_.oddSum_mul_two_mod_path
+
 
 /--
 [fib_prime_dvd_fib_of_legendre_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/FibonacciPrimeDivisibility.lean)
 -/
 @[path]
-lemma fib_prime_dvd_fib_of_legendre_sub
+private lemma fib_prime_dvd_fib_of_legendre_sub_path
   (p : ℕ) [Fact (Nat.Prime p)]
 -- given
   (h5 : p ≠ 5)
@@ -300,7 +325,7 @@ lemma fib_prime_dvd_fib_of_legendre_sub
   by_cases hcase : legendreSym p 5 = 1
   · rw [ite_eq_left hcase]
     apply (CharP.cast_eq_zero_iff (ZMod p) p _).mp
-    have hidp := oddSum_mul_two_mod (p - 1) p
+    have hidp := oddSum_mul_two_mod_path (p - 1) p
     rw [hferm2, one_mul] at hidp
     have hO : ((oddSum (p - 1) : ℤ) : ZMod p) = 0 := by
       have hexpand : ((oddSum (p - 1) : ℤ) : ZMod p)
@@ -319,7 +344,7 @@ lemma fib_prime_dvd_fib_of_legendre_sub
         by_cases hkm : k < m
         · rw [ite_eq_left hkm]
           have hle : 2 * k + 1 ≤ p - 1 := by omega
-          rw [choose_sub_one p (2 * k + 1) hle,
+          rw [choose_sub_one_path p (2 * k + 1) hle,
             Odd.neg_one_pow (show Odd (2 * k + 1) from ⟨k, rfl⟩)]
           ring
         · rw [ite_eq_right hkm]
@@ -365,7 +390,7 @@ lemma fib_prime_dvd_fib_of_legendre_sub
       · exact h1
     rw [ite_eq_right hcase]
     apply (CharP.cast_eq_zero_iff (ZMod p) p _).mp
-    have hidp := oddSum_mul_two_mod (p + 1) p
+    have hidp := oddSum_mul_two_mod_path (p + 1) p
     have hsq : (2 : ZMod p) ^ 2 = 4 := by ring
     have h2p1 : (2 : ZMod p) ^ (p + 1) = 4 := by
       have h : p + 1 = (p - 1) + 2 := by omega
@@ -448,8 +473,6 @@ lemma fib_prime_dvd_fib_of_legendre_sub
     have h4Ne : (4 : ZMod p) ≠ 0 := by exact_mod_cast h4ne
     exact (mul_eq_zero.mp hidp.symm).resolve_left h4Ne
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-29
+-- updated on 2026-12-30

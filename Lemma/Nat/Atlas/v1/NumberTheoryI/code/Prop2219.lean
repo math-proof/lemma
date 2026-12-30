@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.Prop2219.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.Prop2219.Part2
 open Complex Finset Section19 RayClassField
 open scoped NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RayClassField
 
 /--
 [rayClassPartialZeta_residue_val_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma rayClassPartialZeta_residue_val_ne_zero
+private lemma main
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -25,15 +26,18 @@ lemma rayClassPartialZeta_residue_val_ne_zero
   · exact_mod_cast NumberField.dedekindZeta_residue_ne_zero K
   · exact_mod_cast Fintype.card_ne_zero
 
-end RayClassField
 
-namespace RayClassField
+/--
+[rayClassPartialZeta_residue_val_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.rayClassPartialZeta_residue_val_ne_zero := @_root_.main
+
 
 /--
 [rayClassPartialZeta_coeffs_sum_eq_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma rayClassPartialZeta_coeffs_sum_eq_count
+private lemma rayClassPartialZeta_coeffs_sum_eq_count_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -97,15 +101,18 @@ lemma rayClassPartialZeta_coeffs_sum_eq_count
       Fin.sum_univ_eq_sum_range (fun x => Nat.card {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ IsCoprime I 𝔪.finitePartIdeal ∧
         Ideal.absNorm I = x + 1 ∧ idealInRayClass 𝔪 I = γ}) t
 
-end RayClassField
 
-namespace RayClassField
+/--
+[rayClassPartialZeta_coeffs_sum_eq_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.rayClassPartialZeta_coeffs_sum_eq_count := @_root_.rayClassPartialZeta_coeffs_sum_eq_count_path
+
 
 /--
 [halfPlane_exponent_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma halfPlane_exponent_nonneg
+private lemma halfPlane_exponent_nonneg_path
   {K : Type u}
   [Field K]
   [NumberField K] :
@@ -118,15 +125,18 @@ lemma halfPlane_exponent_nonneg
     exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.pos_iff_ne_zero.mp Module.finrank_pos)
   linarith
 
-end RayClassField
 
-namespace RayClassField
+/--
+[halfPlane_exponent_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.halfPlane_exponent_nonneg := @_root_.halfPlane_exponent_nonneg_path
+
 
 /--
 [halfPlane_exponent_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma halfPlane_exponent_lt_one
+private lemma halfPlane_exponent_lt_one_path
   {K : Type u}
   [Field K]
   [NumberField K] :
@@ -136,15 +146,18 @@ lemma halfPlane_exponent_lt_one
   have hn : (0 : ℝ) < Module.finrank ℚ K := Nat.cast_pos.mpr Module.finrank_pos
   linarith [div_pos one_pos hn]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[halfPlane_exponent_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.halfPlane_exponent_lt_one := @_root_.halfPlane_exponent_lt_one_path
+
 
 /--
 [rayClassPartialZeta_ext_eq_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma rayClassPartialZeta_ext_eq_decomp
+private lemma rayClassPartialZeta_ext_eq_decomp_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -158,15 +171,18 @@ lemma rayClassPartialZeta_ext_eq_decomp
   simp only [rayClassPartialZeta_regularPart, rayClassPartialZeta_ext,
     dirichletSeriesContinuation, rayClassPartialZeta_residue_val, rayClassPartialZeta_residue]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[rayClassPartialZeta_ext_eq_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.rayClassPartialZeta_ext_eq_decomp := @_root_.rayClassPartialZeta_ext_eq_decomp_path
+
 
 /--
 [weberLFunction_combinedCoeffs_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma weberLFunction_combinedCoeffs_eq_sum
+private lemma weberLFunction_combinedCoeffs_eq_sum_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -178,15 +194,18 @@ lemma weberLFunction_combinedCoeffs_eq_sum
   ext n
   simp [weberLFunction_combinedCoeffs, Finset.sum_apply]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[weberLFunction_combinedCoeffs_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.weberLFunction_combinedCoeffs_eq_sum := @_root_.weberLFunction_combinedCoeffs_eq_sum_path
+
 
 /--
 [evalIdealExt_eq_char_idealInRayClass](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma evalIdealExt_eq_char_idealInRayClass
+private lemma evalIdealExt_eq_char_idealInRayClass_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -209,15 +228,18 @@ lemma evalIdealExt_eq_char_idealInRayClass
   rw [dif_pos ⟨hne, hcop⟩]
   simp only [nonzeroIdealToFracIdealCoprime]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[evalIdealExt_eq_char_idealInRayClass](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.evalIdealExt_eq_char_idealInRayClass := @_root_.evalIdealExt_eq_char_idealInRayClass_path
+
 
 /--
 [summand_fiber_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma summand_fiber_eq
+private lemma summand_fiber_eq_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -235,18 +257,21 @@ lemma summand_fiber_eq
   χ.evalIdealExt 𝔞.val * (↑(Ideal.absNorm 𝔞.val) : ℂ) ^ (-s) = if IsCoprime 𝔞.val 𝔪.finitePartIdeal then (χ γ : ℂ) * (↑(Ideal.absNorm 𝔞.val) : ℂ) ^ (-s) else 0 := by
 -- proof
   split_ifs with hcop
-  · rw [evalIdealExt_eq_char_idealInRayClass χ 𝔞.val 𝔞.prop hcop, hmem]
+  · rw [evalIdealExt_eq_char_idealInRayClass_path χ 𝔞.val 𝔞.prop hcop, hmem]
   · rw [RayClassChar.evalIdealExt_eq_zero_of_not_coprime χ 𝔞.val hcop, zero_mul]
 
-end RayClassField
 
-namespace RayClassField
+/--
+[summand_fiber_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.summand_fiber_eq := @_root_.summand_fiber_eq_path
+
 
 /--
 [fiber_tsum_eq_LSeries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma fiber_tsum_eq_LSeries
+private lemma fiber_tsum_eq_LSeries_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -391,15 +416,18 @@ lemma fiber_tsum_eq_LSeries
           (fun ⟨⟨I₁, _, _, _⟩, _⟩ ⟨⟨I₂, _, _, _⟩, _⟩ heq => by
             simp only [Subtype.mk.injEq] at heq; exact Subtype.ext (Subtype.ext heq))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[fiber_tsum_eq_LSeries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.fiber_tsum_eq_LSeries := @_root_.fiber_tsum_eq_LSeries_path
+
 
 /--
 [dirichletSeries_eq_sum_rayClass_LSeries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma dirichletSeries_eq_sum_rayClass_LSeries
+private lemma dirichletSeries_eq_sum_rayClass_LSeries_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -437,7 +465,7 @@ lemma dirichletSeries_eq_sum_rayClass_LSeries
     else 0 := by
     intro ⟨𝔞, h𝔞⟩
     simp only [Set.mem_preimage, Set.mem_singleton_iff] at h𝔞
-    exact summand_fiber_eq χ γ s 𝔞 h𝔞
+    exact summand_fiber_eq_path χ γ s 𝔞 h𝔞
   simp_rw [hterm_eq]
   set S : Set ↑(fiberMap ⁻¹' {γ}) :=
     {𝔞 | IsCoprime (𝔞.val.val : Ideal (𝓞 K)) 𝔪.finitePartIdeal}
@@ -452,7 +480,7 @@ lemma dirichletSeries_eq_sum_rayClass_LSeries
     (↑(Ideal.absNorm (𝔞.val.val : Ideal (𝓞 K))) : ℂ) ^ (-s))]
   simp_rw [tsum_mul_left]
   congr 1
-  rw [← fiber_tsum_eq_LSeries γ s]
+  rw [← fiber_tsum_eq_LSeries_path γ s]
   let A := {I : Ideal (𝓞 K) //
     I ≠ ⊥ ∧ IsCoprime I 𝔪.finitePartIdeal ∧ idealInRayClass 𝔪 I = γ}
   let hequiv : ↑S ≃ A := {
@@ -465,15 +493,18 @@ lemma dirichletSeries_eq_sum_rayClass_LSeries
   }
   exact Equiv.tsum_eq hequiv (fun a => (↑(Ideal.absNorm a.val) : ℂ) ^ (-s))
 
-end RayClassField
 
-namespace RayClassField
+/--
+[dirichletSeries_eq_sum_rayClass_LSeries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
+-/
+public abbrev RayClassField.dirichletSeries_eq_sum_rayClass_LSeries := @_root_.dirichletSeries_eq_sum_rayClass_LSeries_path
+
 
 /--
 [sum_nonprincipal_char_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop2219.lean)
 -/
 @[path]
-lemma sum_nonprincipal_char_eq_zero
+private lemma sum_nonprincipal_char_eq_zero_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -503,7 +534,6 @@ lemma sum_nonprincipal_char_eq_zero
     rw [sub_mul, one_mul, key, sub_self]
   exact (mul_eq_zero.mp hsub).resolve_left (sub_ne_zero.mpr hne)
 
-end RayClassField
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

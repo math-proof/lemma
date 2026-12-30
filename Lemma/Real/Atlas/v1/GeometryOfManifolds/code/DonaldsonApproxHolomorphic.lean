@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.DonaldsonApproxHolomorphic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.DonaldsonApproxHolomorphic
 open Donaldson
 open Real
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Donaldson
 
 /--
 [gaussian_pointwise_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/DonaldsonApproxHolomorphic.lean)
 -/
 @[path]
-lemma gaussian_pointwise_le_one
+private lemma main
   {X : CompactKahlerData}
   {X : CompactKahlerData}
   {k : ℕ}
@@ -25,15 +26,19 @@ lemma gaussian_pointwise_le_one
   have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg' k
   nlinarith [sq_nonneg (@Dist.dist X.M X.metricInst.toDist p x)]
 
-end Donaldson
 
-namespace Donaldson
+/--
+[gaussian_pointwise_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/DonaldsonApproxHolomorphic.lean)
+-/
+public abbrev Donaldson.gaussian_pointwise_le_one := @_root_.main
+
+
 
 /--
 [gaussian_peak_concentrated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/DonaldsonApproxHolomorphic.lean)
 -/
 @[path]
-lemma gaussian_peak_concentrated
+private lemma gaussian_peak_concentrated_path
   {X : CompactKahlerData}
   {X : CompactKahlerData} :
 -- imply
@@ -50,15 +55,19 @@ lemma gaussian_peak_concentrated
       exp (-(1/4 : ℝ) * ↑k * (@Dist.dist X.M X.metricInst.toDist p x) ^ 2) from
       congrArg exp heq]
 
-end Donaldson
 
-namespace Donaldson
+/--
+[gaussian_peak_concentrated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/DonaldsonApproxHolomorphic.lean)
+-/
+public abbrev Donaldson.gaussian_peak_concentrated := @_root_.gaussian_peak_concentrated_path
+
+
 
 /--
 [gaussian_peak_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/DonaldsonApproxHolomorphic.lean)
 -/
 @[path]
-lemma gaussian_peak_lower_bound
+private lemma gaussian_peak_lower_bound_path
   {X : CompactKahlerData}
   {X : CompactKahlerData} :
 -- imply
@@ -83,8 +92,7 @@ lemma gaussian_peak_lower_bound
       _ = 1 := by field_simp
   nlinarith
 -- Higher derivatives of the Gaussian peak section are uniformly bounded in the weighted norm. 
-end Donaldson
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

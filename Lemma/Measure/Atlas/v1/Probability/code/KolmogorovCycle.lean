@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.KolmogorovCycle.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.KolmogorovCycle.Part3
 open MeasureTheory ProbabilityTheory Finset BigOperators StochasticMatrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace StochasticMatrix
 
 /--
 [detailedBalance_isStationary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma detailedBalance_isStationary
+private lemma main
   {M : ℕ}
   {P : StochasticMatrix M}
   {π : Distribution M}
@@ -26,15 +27,18 @@ lemma detailedBalance_isStationary
     _ = π.val j * 1 := by rw [P.row_sum j]
     _ = π.val j := mul_one _
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[detailedBalance_isStationary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.detailedBalance_isStationary := @_root_.main
+
 
 /--
 [matPow_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma matPow_nonneg
+private lemma matPow_nonneg_path
   {M : ℕ}
   {P : StochasticMatrix M} :
 -- imply
@@ -48,15 +52,18 @@ lemma matPow_nonneg
     simp only [matPow]
     exact Finset.sum_nonneg (fun c _ => mul_nonneg (P.nonneg i c) (ih c j))
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[matPow_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.matPow_nonneg := @_root_.matPow_nonneg_path
+
 
 /--
 [distribution_pos_of_irreducible_detailedBalance](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma distribution_pos_of_irreducible_detailedBalance
+private lemma distribution_pos_of_irreducible_detailedBalance_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {π : Distribution M}
@@ -95,24 +102,27 @@ lemma distribution_pos_of_irreducible_detailedBalance
       intro a b ha hm
       simp only [matPow] at hm
       rw [Finset.sum_pos_iff_of_nonneg
-        (fun c _ => mul_nonneg (P.nonneg a c) (matPow_nonneg P k c b))] at hm
+        (fun c _ => mul_nonneg (P.nonneg a c) (matPow_nonneg_path P k c b))] at hm
       obtain ⟨c, _, hc⟩ := hm
-      have hPac : 0 < P.prob a c := pos_of_mul_pos_left hc (matPow_nonneg P k c b)
+      have hPac : 0 < P.prob a c := pos_of_mul_pos_left hc (matPow_nonneg_path P k c b)
       have hPkb : 0 < P.matPow k c b := pos_of_mul_pos_right hc (P.nonneg a c)
       exact ih c b (step a c ha hPac) hPkb
   intro i
   obtain ⟨n, _, hn⟩ := hirr j₀ i
   exact key n j₀ i hj₀ hn
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[distribution_pos_of_irreducible_detailedBalance](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.distribution_pos_of_irreducible_detailedBalance := @_root_.distribution_pos_of_irreducible_detailedBalance_path
+
 
 /--
 [prod_castSucc_eq_prod_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma prod_castSucc_eq_prod_succ
+private lemma prod_castSucc_eq_prod_succ_path
   {M : ℕ}
   {n : ℕ}
   {M : ℕ}
@@ -152,15 +162,18 @@ lemma prod_castSucc_eq_prod_succ
       rw [hL, hR]
     · exact mul_left_cancel₀ hfc heq
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[prod_castSucc_eq_prod_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.prod_castSucc_eq_prod_succ := @_root_.prod_castSucc_eq_prod_succ_path
+
 
 /--
 [listRatioProduct_pos_of_listPathProduct_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma listRatioProduct_pos_of_listPathProduct_pos
+private lemma listRatioProduct_pos_of_listPathProduct_pos_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {path : List (Fin (M + 1))}
@@ -185,15 +198,18 @@ lemma listRatioProduct_pos_of_listPathProduct_pos
         pos_of_mul_pos_right h (by positivity)
       exact mul_pos (div_pos hPab hPba) (ih h_tail)
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[listRatioProduct_pos_of_listPathProduct_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.listRatioProduct_pos_of_listPathProduct_pos := @_root_.listRatioProduct_pos_of_listPathProduct_pos_path
+
 
 /--
 [exists_path_of_matPow_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma exists_path_of_matPow_pos
+private lemma exists_path_of_matPow_pos_path
   {M : ℕ}
   {P : StochasticMatrix M} :
 -- imply
@@ -206,9 +222,9 @@ lemma exists_path_of_matPow_pos
     intro i j _ hpos
     simp only [matPow] at hpos
     rw [Finset.sum_pos_iff_of_nonneg
-      (fun m _ => mul_nonneg (P.nonneg i m) (matPow_nonneg P k m j))] at hpos
+      (fun m _ => mul_nonneg (P.nonneg i m) (matPow_nonneg_path P k m j))] at hpos
     obtain ⟨m, _, hm⟩ := hpos
-    have hPim : 0 < P.prob i m := pos_of_mul_pos_left hm (matPow_nonneg P k m j)
+    have hPim : 0 < P.prob i m := pos_of_mul_pos_left hm (matPow_nonneg_path P k m j)
     have hPkj : 0 < P.matPow k m j := pos_of_mul_pos_right hm (P.nonneg i m)
     by_cases hk : k = 0
     · subst hk
@@ -234,15 +250,18 @@ lemma exists_path_of_matPow_pos
         · simp only [listPathProduct]
           exact mul_pos (NNReal.coe_pos.mp hPim) hprod
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[exists_path_of_matPow_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.exists_path_of_matPow_pos := @_root_.exists_path_of_matPow_pos_path
+
 
 /--
 [IsIrreducible.exists_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma IsIrreducible.exists_path
+private lemma exists_path_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {i j : Fin (M + 1)}
@@ -252,17 +271,20 @@ lemma IsIrreducible.exists_path
   ∃ path : List (Fin (M + 1)), path.head? = some i ∧ path.getLast? = some j ∧ 0 < listPathProduct P path := by
 -- proof
   obtain ⟨n, hn_pos, hn⟩ := hirr i j
-  exact exists_path_of_matPow_pos P n i j hn_pos hn
+  exact exists_path_of_matPow_pos_path P n i j hn_pos hn
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[IsIrreducible.exists_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.IsIrreducible.exists_path := @_root_.exists_path_path
+
 
 /--
 [IsIrreducible.exists_path_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma IsIrreducible.exists_path_ratio
+private lemma exists_path_ratio_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {i j : Fin (M + 1)}
@@ -273,17 +295,20 @@ lemma IsIrreducible.exists_path_ratio
   ∃ path : List (Fin (M + 1)), path.head? = some i ∧ path.getLast? = some j ∧ 0 < listRatioProduct P path := by
 -- proof
   obtain ⟨path, hhead, hlast, hprod⟩ := hirr.exists_path i j
-  exact ⟨path, hhead, hlast, listRatioProduct_pos_of_listPathProduct_pos P hsymm path hprod⟩
+  exact ⟨path, hhead, hlast, listRatioProduct_pos_of_listPathProduct_pos_path P hsymm path hprod⟩
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[IsIrreducible.exists_path_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.IsIrreducible.exists_path_ratio := @_root_.exists_path_ratio_path
+
 
 /--
 [listRatioProduct_cons_ofFn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma listRatioProduct_cons_ofFn
+private lemma listRatioProduct_cons_ofFn_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {n : ℕ}
@@ -295,15 +320,18 @@ lemma listRatioProduct_cons_ofFn
     c (Fin.succ 0) :: List.ofFn (fun i : Fin n => c i.succ.succ) from List.ofFn_succ,
     show (1 : Fin (n + 2)) = Fin.succ (0 : Fin (n + 1)) from rfl]; rfl
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[listRatioProduct_cons_ofFn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.listRatioProduct_cons_ofFn := @_root_.listRatioProduct_cons_ofFn_path
+
 
 /--
 [listRatioProduct_ofFn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma listRatioProduct_ofFn
+private lemma listRatioProduct_ofFn_path
   {M : ℕ}
   {P : StochasticMatrix M} :
 -- imply
@@ -314,17 +342,20 @@ lemma listRatioProduct_ofFn
   | succ k ih =>
     intro c
     rw [show List.ofFn c = c 0 :: List.ofFn (fun i : Fin (k + 1) => c i.succ) from List.ofFn_succ,
-      listRatioProduct_cons_ofFn, ih (fun i => c i.succ), Fin.prod_univ_succ]; rfl
+      listRatioProduct_cons_ofFn_path, ih (fun i => c i.succ), Fin.prod_univ_succ]; rfl
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[listRatioProduct_ofFn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.listRatioProduct_ofFn := @_root_.listRatioProduct_ofFn_path
+
 
 /--
 [listRatioProduct_cycle_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma listRatioProduct_cycle_eq_one
+private lemma listRatioProduct_cycle_eq_one_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {path : List (Fin (M + 1))}
@@ -357,22 +388,25 @@ lemma listRatioProduct_cycle_eq_one
     simp only [c, Fin.succ, Fin.castSucc, Fin.cast] at *
     convert this using 2 <;> congr 1 <;> omega
   have hfwd_eq := hcycle.cycle_prod n c hloop_fin hbwd_pos
-  rw [path_eq, listRatioProduct_ofFn]
+  rw [path_eq, listRatioProduct_ofFn_path]
   have : (↑(∏ i : Fin n, (⟨P.prob (c i.castSucc) (c i.succ), P.nonneg _ _⟩ /
     ⟨P.prob (c i.succ) (c i.castSucc), P.nonneg _ _⟩ : NNReal)) : ℝ) = 1 := by
     push_cast; rw [Finset.prod_div_distrib, hfwd_eq]
     exact div_self (ne_of_gt hbwd_pos)
   exact_mod_cast this
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[listRatioProduct_cycle_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.listRatioProduct_cycle_eq_one := @_root_.listRatioProduct_cycle_eq_one_path
+
 
 /--
 [listRatioProduct_append](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma listRatioProduct_append
+private lemma listRatioProduct_append_path
   {M : ℕ}
   {P : StochasticMatrix M} :
 -- imply
@@ -404,15 +438,18 @@ lemma listRatioProduct_append
           listRatioProduct P (b :: rest) * listRatioProduct P l2
       rw [ih_eq, mul_assoc]
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[listRatioProduct_append](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.listRatioProduct_append := @_root_.listRatioProduct_append_path
+
 
 /--
 [listPathProduct_pos_implies_transitions](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma listPathProduct_pos_implies_transitions
+private lemma listPathProduct_pos_implies_transitions_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {l : List (Fin (M + 1))}
@@ -438,15 +475,18 @@ lemma listPathProduct_pos_implies_transitions
       | zero => exact NNReal.coe_pos.mpr hPab
       | succ i => exact ih h_tail i (by simp only [List.length] at hi ⊢; omega)
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[listPathProduct_pos_implies_transitions](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.listPathProduct_pos_implies_transitions := @_root_.listPathProduct_pos_implies_transitions_path
+
 
 /--
 [listPathProduct_append_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma listPathProduct_append_pos
+private lemma listPathProduct_append_pos_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {l1 l2 : List (Fin (M + 1))}
@@ -485,15 +525,18 @@ lemma listPathProduct_append_pos
         pos_of_mul_pos_right h1 (by positivity : (0 : NNReal) ≤ ⟨P.prob a b, P.nonneg a b⟩)
       exact mul_pos hPab (ih htne hjoin' h_tail)
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[listPathProduct_append_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.listPathProduct_append_pos := @_root_.listPathProduct_append_pos_path
+
 
 /--
 [cycleWeight_path_independent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma cycleWeight_path_independent
+private lemma cycleWeight_path_independent_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {i₀ j : Fin (M + 1)}
@@ -532,11 +575,11 @@ lemma cycleWeight_path_independent
   set c2 := path2 ++ p3.tail with hc2_def
   have hne_c1 : c1 ≠ [] := List.append_ne_nil_of_left_ne_nil hne1 _
   have hne_c2 : c2 ≠ [] := List.append_ne_nil_of_left_ne_nil hne2 _
-  have happ1 := listRatioProduct_append P path1 p3 hne1 hne3 hjoin1
-  have happ2 := listRatioProduct_append P path2 p3 hne2 hne3 hjoin2
-  have hc1_pos := listPathProduct_append_pos P path1 p3 hne1 hne3 hjoin1 hp1 hp3_pos
-  have hc2_pos := listPathProduct_append_pos P path2 p3 hne2 hne3 hjoin2 hp2 hp3_pos
-  have hp3_rpos := listRatioProduct_pos_of_listPathProduct_pos P hcycle.symm_support p3 hp3_pos
+  have happ1 := listRatioProduct_append_path P path1 p3 hne1 hne3 hjoin1
+  have happ2 := listRatioProduct_append_path P path2 p3 hne2 hne3 hjoin2
+  have hc1_pos := listPathProduct_append_pos_path P path1 p3 hne1 hne3 hjoin1 hp1 hp3_pos
+  have hc2_pos := listPathProduct_append_pos_path P path2 p3 hne2 hne3 hjoin2 hp2 hp3_pos
+  have hp3_rpos := listRatioProduct_pos_of_listPathProduct_pos_path P hcycle.symm_support p3 hp3_pos
   have hji_of_ptail_nil : p3.tail = [] → j = i₀ := by
     intro htnil
     cases p3 with | nil => contradiction | cons x t =>
@@ -579,10 +622,10 @@ lemma cycleWeight_path_independent
     have := List.head?_eq_some_head hne_p; rw [this] at hp_head
     exact Option.some_injective _ hp_head
   have hjoin_p : p.getLast hne_p = p3.head hne3 := by rw [hlast_p, hhead3]
-  have happ_p := listRatioProduct_append P p p3 hne_p hne3 hjoin_p
+  have happ_p := listRatioProduct_append_path P p p3 hne_p hne3 hjoin_p
   set cp := p ++ p3.tail
   have hne_cp : cp ≠ [] := List.append_ne_nil_of_left_ne_nil hne_p _
-  have hcp_pos := listPathProduct_append_pos P p p3 hne_p hne3 hjoin_p hp_pos hp3_pos
+  have hcp_pos := listPathProduct_append_pos_path P p p3 hne_p hne3 hjoin_p hp_pos hp3_pos
   by_cases hcp_len : 2 ≤ cp.length
   ·
     have hcp_head : cp.head hne_cp = i₀ := by
@@ -599,9 +642,9 @@ lemma cycleWeight_path_independent
       0 < P.prob (cp.get ⟨i + 1, by omega⟩) (cp.get ⟨i, by omega⟩) := by
       intro ⟨i, hi⟩
       exact hcycle.symm_support _ _
-        (listPathProduct_pos_implies_transitions P cp hcp_pos i (by omega))
+        (listPathProduct_pos_implies_transitions_path P cp hcp_pos i (by omega))
     have heq_cp : listRatioProduct P cp = 1 :=
-      listRatioProduct_cycle_eq_one P hcycle cp hcp_len hne_cp hcp_loop hcp_bwd
+      listRatioProduct_cycle_eq_one_path P hcycle cp hcp_len hne_cp hcp_loop hcp_bwd
     rw [happ_p] at heq_cp; exact heq_cp
   ·
     push Not at hcp_len
@@ -635,15 +678,18 @@ lemma cycleWeight_path_independent
         simp [listRatioProduct]
     rw [hp_ratio, hp3_ratio, mul_one]
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[cycleWeight_path_independent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.cycleWeight_path_independent := @_root_.cycleWeight_path_independent_path
+
 
 /--
 [listRatioProduct_snoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma listRatioProduct_snoc
+private lemma listRatioProduct_snoc_path
   {M : ℕ}
   {P : StochasticMatrix M} :
 -- imply
@@ -673,15 +719,18 @@ lemma listRatioProduct_snoc
       simp only [List.getLast_cons htail_ne]
       ring
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[listRatioProduct_snoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.listRatioProduct_snoc := @_root_.listRatioProduct_snoc_path
+
 
 /--
 [cycleWeight_extend](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma cycleWeight_extend
+private lemma cycleWeight_extend_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {i₀ i j : Fin (M + 1)}
@@ -706,7 +755,7 @@ lemma cycleWeight_extend
     listRatioProduct P path_i *
       (⟨P.prob (path_i.getLast hne_i) j, P.nonneg _ j⟩ /
         ⟨P.prob j (path_i.getLast hne_i), P.nonneg j _⟩) :=
-    listRatioProduct_snoc P path_i j hne_i
+    listRatioProduct_snoc_path P path_i j hne_i
   rw [hlast_eq] at hsnoc
   rw [hw_i]
   rw [← hsnoc]
@@ -731,20 +780,23 @@ lemma cycleWeight_extend
     have hprod_ij : 0 < listPathProduct P [i, j] := by
       simp only [listPathProduct]; rw [mul_one]; exact NNReal.coe_pos.mp hPij
     have hprod_i := hspec_i.2.2
-    have := listPathProduct_append_pos P path_i [i, j] hne_i hne_ij hjoin_ij hprod_i hprod_ij
+    have := listPathProduct_append_pos_path P path_i [i, j] hne_i hne_ij hjoin_ij hprod_i hprod_ij
     simp only [List.tail] at this; exact this
-  exact cycleWeight_path_independent P hcycle hirr i₀ j ext_path path_j
+  exact cycleWeight_path_independent_path P hcycle hirr i₀ j ext_path path_j
     hhead_ext hlast_ext hhead_j hlast_j hprod_ext hprod_j
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[cycleWeight_extend](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.cycleWeight_extend := @_root_.cycleWeight_extend_path
+
 
 /--
 [cycleWeight_detailed_balance](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma cycleWeight_detailed_balance
+private lemma cycleWeight_detailed_balance_path
   {M : ℕ}
   {P : StochasticMatrix M}
   {i₀ i j : Fin (M + 1)}
@@ -764,7 +816,7 @@ lemma cycleWeight_detailed_balance
     have hPij_pos : 0 < P.prob i j := lt_of_le_of_ne (P.nonneg i j) (Ne.symm hPij0)
     have hPji_pos : 0 < P.prob j i := hcycle.symm_support i j hPij_pos
     have hPji_ne : P.prob j i ≠ 0 := ne_of_gt hPji_pos
-    have h_ij := cycleWeight_extend P hcycle hirr i₀ i j hPij_pos
+    have h_ij := cycleWeight_extend_path P hcycle hirr i₀ i j hPij_pos
     have h_ij_real : (cycleWeight P hirr i₀ i : ℝ) * (P.prob i j / P.prob j i) =
       (cycleWeight P hirr i₀ j : ℝ) := by
       have h := h_ij
@@ -774,15 +826,18 @@ lemma cycleWeight_detailed_balance
     field_simp at h_ij_real
     linarith
 
-end StochasticMatrix
 
-namespace StochasticMatrix
+/--
+[cycleWeight_detailed_balance](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
+-/
+public abbrev StochasticMatrix.cycleWeight_detailed_balance := @_root_.cycleWeight_detailed_balance_path
+
 
 /--
 [kolmogorov_cycle_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovCycle.lean)
 -/
 @[path]
-lemma kolmogorov_cycle_theorem
+private lemma kolmogorov_cycle_theorem_path
   {M : ℕ}
   {M : ℕ}
   {P : StochasticMatrix M}
@@ -794,7 +849,7 @@ lemma kolmogorov_cycle_theorem
   constructor
   ·
     intro ⟨π, _, hdb⟩
-    have hπ := distribution_pos_of_irreducible_detailedBalance P π hirr hdb
+    have hπ := distribution_pos_of_irreducible_detailedBalance_path P π hirr hdb
     constructor
     ·
       intro x y hxy
@@ -812,7 +867,7 @@ lemma kolmogorov_cycle_theorem
         congr 1; ext i; exact hdb (c i.castSucc) (c i.succ)
       have hprod_eq : ∏ i : Fin n, π.val (c i.castSucc) =
         ∏ i : Fin n, π.val (c i.succ) :=
-        prod_castSucc_eq_prod_succ π.val c hcycle
+        prod_castSucc_eq_prod_succ_path π.val c hcycle
       have hpi_pos : 0 < ∏ i : Fin n, π.val (c i.castSucc) :=
         Finset.prod_pos (fun i _ => hπ (c i.castSucc))
       rw [hprod_eq] at hdb_prod
@@ -828,7 +883,7 @@ lemma kolmogorov_cycle_theorem
       simp only [w, cycleWeight]
       have hspec := (Classical.choose_spec (hirr.exists_path i₀ i₀))
       have hprod_pos := hspec.2.2
-      exact_mod_cast listRatioProduct_pos_of_listPathProduct_pos P hcycle.symm_support _ hprod_pos
+      exact_mod_cast listRatioProduct_pos_of_listPathProduct_pos_path P hcycle.symm_support _ hprod_pos
     let S : ℝ := ∑ j, w j
     have hS_pos : 0 < S := by
       apply Finset.sum_pos'
@@ -846,11 +901,10 @@ lemma kolmogorov_cycle_theorem
       show w i / S * P.prob i j = w j / S * P.prob j i
       rw [div_mul_eq_mul_div, div_mul_eq_mul_div]
       congr 1
-      exact cycleWeight_detailed_balance P hcycle hirr i₀ i j
-    have hstat : P.IsStationary π := detailedBalance_isStationary P π hdb
+      exact cycleWeight_detailed_balance_path P hcycle hirr i₀ i j
+    have hstat : P.IsStationary π := main P π hdb
     exact ⟨π, hstat, hdb⟩
-
-end StochasticMatrix
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

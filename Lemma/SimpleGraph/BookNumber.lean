@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.BookNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.BookNumber
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [le_bookNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/BookNumber.lean)
 -/
 @[path]
-lemma le_bookNumber
+private lemma main
   [Fintype V]
   {G : SimpleGraph V} [DecidableRel G.Adj]
   {u v : V}
@@ -28,15 +29,18 @@ lemma le_bookNumber
     (Finset.mem_univ (u, v))
   simpa [h] using hle
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[le_bookNumber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/BookNumber.lean)
+-/
+public abbrev SimpleGraph.le_bookNumber := @_root_.main
+
 
 /--
 [bookNumber_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/BookNumber.lean)
 -/
 @[path]
-lemma bookNumber_le
+private lemma bookNumber_le_path
   [Fintype V]
   {G : SimpleGraph V} [DecidableRel G.Adj]
   {b : ℕ}
@@ -52,8 +56,6 @@ lemma bookNumber_le
   · simpa [hadj] using h u v hadj
   · simp [hadj]
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

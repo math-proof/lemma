@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SymmetricMatrixProperties
 
 /--
 [isHermitian_iff_transpose_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
 -/
 @[path]
-lemma isHermitian_iff_transpose_eq
+private lemma main
   [Fintype n]
   [DecidableEq n]
   (M : Matrix n n ℝ) :
@@ -19,15 +20,19 @@ lemma isHermitian_iff_transpose_eq
   unfold Matrix.IsHermitian
   rw [conjTranspose_eq_transpose_of_trivial]
 
-end SymmetricMatrixProperties
 
-namespace SymmetricMatrixProperties
+/--
+[isHermitian_iff_transpose_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
+-/
+public abbrev SymmetricMatrixProperties.isHermitian_iff_transpose_eq := @_root_.main
+
+
 
 /--
 [eigenvectors_orthogonal_of_ne_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
 -/
 @[path]
-lemma eigenvectors_orthogonal_of_ne_eigenvalues
+private lemma eigenvectors_orthogonal_of_ne_eigenvalues_path
   [Fintype n]
   [DecidableEq n]
   {M : Matrix n n ℝ}
@@ -41,7 +46,7 @@ lemma eigenvectors_orthogonal_of_ne_eigenvalues
 -- imply
   dotProduct v w = 0 := by
 -- proof
-  have hsym : Mᵀ = M := (isHermitian_iff_transpose_eq M).mp hM
+  have hsym : Mᵀ = M := (main M).mp hM
   have symm_dot : dotProduct (M *ᵥ v) w = dotProduct v (M *ᵥ w) := by
     rw [dotProduct_comm (M *ᵥ v) w, dotProduct_mulVec]
     have hvecmul : w ᵥ* M = M *ᵥ w := by
@@ -57,15 +62,19 @@ lemma eigenvectors_orthogonal_of_ne_eigenvalues
   rw [← sub_mul] at h
   exact (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hμ)
 
-end SymmetricMatrixProperties
 
-namespace SymmetricMatrixProperties
+/--
+[eigenvectors_orthogonal_of_ne_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
+-/
+public abbrev SymmetricMatrixProperties.eigenvectors_orthogonal_of_ne_eigenvalues := @_root_.eigenvectors_orthogonal_of_ne_eigenvalues_path
+
+
 
 /--
 [eigenvector_linear_combination](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
 -/
 @[path]
-lemma eigenvector_linear_combination
+private lemma eigenvector_linear_combination_path
   [Fintype n]
   [DecidableEq n]
   {M : Matrix n n ℝ}
@@ -79,15 +88,19 @@ lemma eigenvector_linear_combination
 -- proof
   rw [mulVec_add, mulVec_smul, mulVec_smul, hv, hw, smul_add, smul_comm μ a, smul_comm μ b]
 
-end SymmetricMatrixProperties
 
-namespace SymmetricMatrixProperties
+/--
+[eigenvector_linear_combination](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
+-/
+public abbrev SymmetricMatrixProperties.eigenvector_linear_combination := @_root_.eigenvector_linear_combination_path
+
+
 
 /--
 [exists_orthonormalBasis_eigenvectors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
 -/
 @[path]
-lemma exists_orthonormalBasis_eigenvectors
+private lemma exists_orthonormalBasis_eigenvectors_path
   [Fintype n]
   [DecidableEq n]
   (M : Matrix n n ℝ)
@@ -98,15 +111,19 @@ lemma exists_orthonormalBasis_eigenvectors
 -- proof
   ⟨hM.eigenvectorBasis, hM.eigenvalues, hM.mulVec_eigenvectorBasis⟩
 
-end SymmetricMatrixProperties
 
-namespace SymmetricMatrixProperties
+/--
+[exists_orthonormalBasis_eigenvectors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
+-/
+public abbrev SymmetricMatrixProperties.exists_orthonormalBasis_eigenvectors := @_root_.exists_orthonormalBasis_eigenvectors_path
+
+
 
 /--
 [eq_eigenvectorUnitary_mul_diagonal_mul_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
 -/
 @[path]
-lemma eq_eigenvectorUnitary_mul_diagonal_mul_transpose
+private lemma eq_eigenvectorUnitary_mul_diagonal_mul_transpose_path
   [Fintype n]
   [DecidableEq n]
   (M : Matrix n n ℝ)
@@ -124,15 +141,19 @@ lemma eq_eigenvectorUnitary_mul_diagonal_mul_transpose
     congr 1
   rwa [hstar, hdiag] at h
 
-end SymmetricMatrixProperties
 
-namespace SymmetricMatrixProperties
+/--
+[eq_eigenvectorUnitary_mul_diagonal_mul_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
+-/
+public abbrev SymmetricMatrixProperties.eq_eigenvectorUnitary_mul_diagonal_mul_transpose := @_root_.eq_eigenvectorUnitary_mul_diagonal_mul_transpose_path
+
+
 
 /--
 [proposition2_symmetric_matrix](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SymmetricMatrices.lean)
 -/
 @[path]
-lemma proposition2_symmetric_matrix
+private lemma proposition2_symmetric_matrix_path
   [Fintype n]
   [DecidableEq n]
   {M : Matrix n n ℝ}
@@ -141,12 +162,11 @@ lemma proposition2_symmetric_matrix
 -- imply
   (∀ {v w : n → ℝ} {μ₁ μ₂ : ℝ}, μ₁ ≠ μ₂ → M.mulVec v = μ₁ • v → M.mulVec w = μ₂ • w → dotProduct v w = 0) ∧ (∀ {v w : n → ℝ} {μ : ℝ}, M.mulVec v = μ • v → M.mulVec w = μ • w → ∀ a b : ℝ, M.mulVec (a • v + b • w) = μ • (a • v + b • w)) ∧ (∃ (v : OrthonormalBasis n ℝ (EuclideanSpace ℝ n)) (eigvals : n → ℝ), ∀ j, M.mulVec (v j) = eigvals j • (v j)) ∧ (M = (↑hM.eigenvectorUnitary : Matrix n n ℝ) * Matrix.diagonal hM.eigenvalues * (↑hM.eigenvectorUnitary : Matrix n n ℝ)ᵀ) :=
 -- proof
-  ⟨fun hμ hv hw => eigenvectors_orthogonal_of_ne_eigenvalues hM hμ hv hw,
-    fun hv hw a b => eigenvector_linear_combination hv hw a b,
-    exists_orthonormalBasis_eigenvectors M hM,
-    eq_eigenvectorUnitary_mul_diagonal_mul_transpose M hM⟩
-
-end SymmetricMatrixProperties
+  ⟨fun hμ hv hw => eigenvectors_orthogonal_of_ne_eigenvalues_path hM hμ hv hw,
+    fun hv hw a b => eigenvector_linear_combination_path hv hw a b,
+    exists_orthonormalBasis_eigenvectors_path M hM,
+    eq_eigenvectorUnitary_mul_diagonal_mul_transpose_path M hM⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

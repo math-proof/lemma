@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.RingTheory.AdjoinRoot.LocalMaximal
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.RingTheory.AdjoinRoot.LocalMaximal
 open Polynomial
 open AdjoinRoot
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AdjoinRoot
 
 /--
 [exists_irreducible_factor_of_is_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
 -/
 @[path]
-lemma exists_irreducible_factor_of_is_maximal
+private lemma main
   [CommRing A] [IsLocalRing A]
   {g : A[X]} [Algebra.IsIntegral A (AdjoinRoot g)]
   {m : Ideal (AdjoinRoot g)} [hm : m.IsMaximal] :
@@ -114,15 +115,19 @@ lemma exists_irreducible_factor_of_is_maximal
     show (AdjoinRoot.mk g).comp Polynomial.C = AdjoinRoot.of g from rfl,
     ← AdjoinRoot.algebraMap_eq, sup_comm]
 
-end AdjoinRoot
 
-namespace AdjoinRoot
+/--
+[exists_irreducible_factor_of_is_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
+-/
+public abbrev AdjoinRoot.exists_irreducible_factor_of_is_maximal := @_root_.main
+
+
 
 /--
 [is_maximal_iff_irreducible_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
 -/
 @[path]
-lemma is_maximal_iff_irreducible_factor
+private lemma is_maximal_iff_irreducible_factor_path
   [CommRing A] [IsLocalRing A]
   {g : A[X]} [Algebra.IsIntegral A (AdjoinRoot g)]
   {m : Ideal (AdjoinRoot g)} :
@@ -140,19 +145,23 @@ lemma is_maximal_iff_irreducible_factor
   constructor
   · intro hm
     have := hm
-    exact exists_irreducible_factor_of_is_maximal
+    exact main
   · rintro ⟨q, hirr, hdvd, rfl⟩
     exact is_maximal_of_irreducible_factor g q hirr hdvd
 
-end AdjoinRoot
 
-namespace AdjoinRoot
+/--
+[is_maximal_iff_irreducible_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
+-/
+public abbrev AdjoinRoot.is_maximal_iff_irreducible_factor := @_root_.is_maximal_iff_irreducible_factor_path
+
+
 
 /--
 [is_maximal_iff_irreducible_factor_of_monic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
 -/
 @[path]
-lemma is_maximal_iff_irreducible_factor_of_monic
+private lemma is_maximal_iff_irreducible_factor_of_monic_path
   [CommRing A] [IsLocalRing A]
   {g : A[X]}
   {m : Ideal (AdjoinRoot g)}
@@ -170,15 +179,20 @@ lemma is_maximal_iff_irreducible_factor_of_monic
     Ideal.span {AdjoinRoot.mk g q} := by
 -- proof
   have := hg.finite_adjoinRoot
-  exact is_maximal_iff_irreducible_factor
+  exact is_maximal_iff_irreducible_factor_path
 
-end AdjoinRoot
+
+/--
+[is_maximal_iff_irreducible_factor_of_monic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
+-/
+public abbrev AdjoinRoot.is_maximal_iff_irreducible_factor_of_monic := @_root_.is_maximal_iff_irreducible_factor_of_monic_path
+
 
 /--
 [comap_mapRingHom_bot_eq_map_C_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
 -/
 @[path]
-private lemma comap_mapRingHom_bot_eq_map_C_ker_eq
+private lemma comap_mapRingHom_bot_eq_map_C_ker_eq_path
   [CommRing A] [IsLocalRing A]
   {I : Ideal A} :
 -- imply
@@ -187,11 +201,17 @@ private lemma comap_mapRingHom_bot_eq_map_C_ker_eq
 -- proof
   apply Polynomial.comap_mapRingHom_bot_eq_map_C_ker I
 
+
+/--
+[comap_mapRingHom_bot_eq_map_C_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
+-/
+public abbrev comap_mapRingHom_bot_eq_map_C_ker_eq := @_root_.comap_mapRingHom_bot_eq_map_C_ker_eq_path
+
 /--
 [is_maximal_of_irreducible_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/AdjoinRoot/LocalMaximal.lean)
 -/
 @[path]
-private lemma is_maximal_of_irreducible_factor_eq
+private lemma is_maximal_of_irreducible_factor_eq_path
   [CommRing A] [IsLocalRing A]
   {g q : A[X]}
 -- given
@@ -205,4 +225,4 @@ private lemma is_maximal_of_irreducible_factor_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

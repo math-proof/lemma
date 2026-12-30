@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.ThetaFunction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.ThetaFunction
 open Complex Filter Asymptotics Function Set
 open scoped Real Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [periodic_strip_to_global](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma periodic_strip_to_global
+private lemma main
   {f : ℂ → ℂ}
   {C : ℝ}
 -- given
@@ -32,11 +35,17 @@ lemma periodic_strip_to_global
   calc ‖f (s - ↑n)‖ ≤ C * Real.exp |(s - ↑n).im| := hC _ hre_lo hre_hi
     _ = C * Real.exp |s.im| := by rw [him]
 
+
+/--
+[periodic_strip_to_global](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev periodic_strip_to_global := @_root_.main
+
 /--
 [sin_pi_mul_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma sin_pi_mul_add_one
+private lemma sin_pi_mul_add_one_path
   {z : ℂ} :
 -- imply
   Complex.sin (↑Real.pi * (z + 1)) = -Complex.sin (↑Real.pi * z) := by
@@ -48,11 +57,17 @@ lemma sin_pi_mul_add_one
     rw [← ofReal_cos, Real.cos_pi, ofReal_neg, ofReal_one]
   rw [h1, h2]; ring
 
+
+/--
+[sin_pi_mul_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev sin_pi_mul_add_one := @_root_.sin_pi_mul_add_one_path
+
 /--
 [dense_sin_pi_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma dense_sin_pi_ne_zero :
+private lemma dense_sin_pi_ne_zero_path :
 -- imply
   Dense {z : ℂ | Complex.sin (↑Real.pi * z) ≠ 0} := by
 -- proof
@@ -73,11 +88,17 @@ lemma dense_sin_pi_ne_zero :
   rw [h2, ← ofReal_sin, Real.sin_pi_div_two] at h1
   exact one_ne_zero (ofReal_eq_zero.mp h1)
 
+
+/--
+[dense_sin_pi_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev dense_sin_pi_ne_zero := @_root_.dense_sin_pi_ne_zero_path
+
 /--
 [sin_pi_half_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma sin_pi_half_ne_zero :
+private lemma sin_pi_half_ne_zero_path :
 -- imply
   Complex.sin (↑Real.pi * (1/2 : ℂ)) ≠ 0 := by
 -- proof
@@ -85,11 +106,17 @@ lemma sin_pi_half_ne_zero :
   rw [this, ← ofReal_sin, Real.sin_pi_div_two]
   exact ofReal_ne_zero.mpr one_ne_zero
 
+
+/--
+[sin_pi_half_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev sin_pi_half_ne_zero := @_root_.sin_pi_half_ne_zero_path
+
 /--
 [int_of_norm_sub_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma int_of_norm_sub_lt_one
+private lemma int_of_norm_sub_lt_one_path
   {k n : ℤ}
 -- given
   (h : ‖(↑k : ℂ) - ↑n‖ < 1) :
@@ -103,11 +130,17 @@ lemma int_of_norm_sub_lt_one
   have h3 : n < k + 1 := by exact_mod_cast (show (n : ℝ) < k + 1 by linarith [h.2])
   omega
 
+
+/--
+[int_of_norm_sub_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev int_of_norm_sub_lt_one := @_root_.int_of_norm_sub_lt_one_path
+
 /--
 [sin_pi_ne_zero_in_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma sin_pi_ne_zero_in_ball
+private lemma sin_pi_ne_zero_in_ball_path
   {n : ℤ}
   {z : ℂ}
 -- given
@@ -120,14 +153,20 @@ lemma sin_pi_ne_zero_in_ball
   have hzk : z = ↑k := by
     have : z * ↑Real.pi = ↑k * ↑Real.pi := by linear_combination hk
     exact mul_right_cancel₀ (ofReal_ne_zero.mpr Real.pi_ne_zero) this
-  exact hzn (hzk ▸ congr_arg _ (int_of_norm_sub_lt_one
+  exact hzn (hzk ▸ congr_arg _ (int_of_norm_sub_lt_one_path
     (by rw [← hzk, ← Complex.dist_eq]; exact Metric.mem_ball.mp hz)))
+
+
+/--
+[sin_pi_ne_zero_in_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev sin_pi_ne_zero_in_ball := @_root_.sin_pi_ne_zero_in_ball_path
 
 /--
 [dslope_entire](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma dslope_entire
+private lemma dslope_entire_path
   {f : ℂ → ℂ}
   {c : ℂ}
 -- given
@@ -138,11 +177,17 @@ lemma dslope_entire
   rw [← differentiableOn_univ]
   exact (differentiableOn_dslope (isOpen_univ.mem_nhds (mem_univ c))).mpr hf.differentiableOn
 
+
+/--
+[dslope_entire](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev dslope_entire := @_root_.dslope_entire_path
+
 /--
 [dslope_sinpi_at_int_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma dslope_sinpi_at_int_ne_zero
+private lemma dslope_sinpi_at_int_ne_zero_path
   {n : ℤ} :
 -- imply
   dslope (fun z => Complex.sin ((↑Real.pi : ℂ) * z)) (↑n) (↑n) ≠ 0 := by
@@ -159,21 +204,33 @@ lemma dslope_sinpi_at_int_ne_zero
     Real.cos_int_mul_pi]
   exact zpow_ne_zero _ (by norm_num : (-1 : ℝ) ≠ 0)
 
+
+/--
+[dslope_sinpi_at_int_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev dslope_sinpi_at_int_ne_zero := @_root_.dslope_sinpi_at_int_ne_zero_path
+
 /--
 [sinpi_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma sinpi_differentiable :
+private lemma sinpi_differentiable_path :
 -- imply
   Differentiable ℂ (fun z => Complex.sin ((↑Real.pi : ℂ) * z)) :=
 -- proof
   Complex.differentiable_sin.comp (differentiable_const _ |>.mul differentiable_id)
 
+
+/--
+[sinpi_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev sinpi_differentiable := @_root_.sinpi_differentiable_path
+
 /--
 [entire_quotient_by_sin_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma entire_quotient_by_sin_pi
+private lemma entire_quotient_by_sin_pi_path
 -- given
   (h : ℂ → ℂ)
   (hh_diff : Differentiable ℂ h)
@@ -189,9 +246,9 @@ lemma entire_quotient_by_sin_pi
     have hdiff_ratio : DifferentiableAt ℂ
       (fun z => dslope h ↑n z /
         dslope (fun w => Complex.sin ((↑Real.pi : ℂ) * w)) ↑n z) ↑n :=
-      (dslope_entire hh_diff).differentiableAt.div
-        (dslope_entire sinpi_differentiable).differentiableAt
-        (dslope_sinpi_at_int_ne_zero (n := n))
+      (dslope_entire_path hh_diff).differentiableAt.div
+        (dslope_entire_path sinpi_differentiable_path).differentiableAt
+        (dslope_sinpi_at_int_ne_zero_path (n := n))
     apply hdiff_ratio.congr_of_eventuallyEq
     apply Filter.eventually_of_mem (Metric.ball_mem_nhds (↑n : ℂ) one_pos)
     intro z hz
@@ -201,7 +258,7 @@ lemma entire_quotient_by_sin_pi
     · subst hzn; simp only [mkQuotient]
       rw [ite_eq_left (by rw [sin_eq_zero_iff]; exact ⟨n, by ring⟩)]
       congr 1 <;> simp [Complex.intCast_re, Int.floor_intCast]
-    · have hsin_ne := sin_pi_ne_zero_in_ball (n := n) (z := z) hz hzn
+    · have hsin_ne := sin_pi_ne_zero_in_ball_path (n := n) (z := z) hz hzn
       simp only [mkQuotient, ite_eq_right hsin_ne]
       have h1 : h z = (z - ↑n) * dslope h (↑n) z := by
         have := sub_smul_dslope h (↑n : ℂ) z
@@ -227,11 +284,17 @@ lemma entire_quotient_by_sin_pi
     apply (sinpi_differentiable.continuous.continuousAt.eventually_ne hsin_ne).mono
     intro z hz; simp [mkQuotient, hz]
 
+
+/--
+[entire_quotient_by_sin_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev entire_quotient_by_sin_pi := @_root_.entire_quotient_by_sin_pi_path
+
 /--
 [normSq_sin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma normSq_sin
+private lemma normSq_sin_path
   (z : ℂ) :
 -- imply
   Complex.normSq (Complex.sin z) = Real.sin z.re ^ 2 + Real.sinh z.im ^ 2 := by
@@ -242,24 +305,36 @@ lemma normSq_sin
     add_im, ofReal_im, mul_im, add_zero]
   nlinarith [Real.sin_sq_add_cos_sq z.re, Real.cosh_sq z.im]
 
+
+/--
+[normSq_sin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev normSq_sin := @_root_.normSq_sin_path
+
 /--
 [norm_sin_ge_abs_sinh_im](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma norm_sin_ge_abs_sinh_im
+private lemma norm_sin_ge_abs_sinh_im_path
   {z : ℂ} :
 -- imply
   ‖Complex.sin z‖ ≥ |Real.sinh z.im| := by
 -- proof
-  nlinarith [Complex.sq_norm (Complex.sin z), normSq_sin z, sq_nonneg (Real.sin z.re),
+  nlinarith [Complex.sq_norm (Complex.sin z), normSq_sin_path z, sq_nonneg (Real.sin z.re),
     sq_abs (Real.sinh z.im), norm_nonneg (Complex.sin z),
     sq_nonneg (‖Complex.sin z‖ - |Real.sinh z.im|)]
+
+
+/--
+[norm_sin_ge_abs_sinh_im](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev norm_sin_ge_abs_sinh_im := @_root_.norm_sin_ge_abs_sinh_im_path
 
 /--
 [sinh_ge_exp_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma sinh_ge_exp_div_four
+private lemma sinh_ge_exp_div_four_path
   {t : ℝ}
 -- given
   (ht : 1 ≤ t) :
@@ -269,11 +344,17 @@ lemma sinh_ge_exp_div_four
   rw [Real.sinh_eq]
   linarith [Real.add_one_le_exp t, Real.exp_le_one_iff.mpr (by linarith : -t ≤ 0)]
 
+
+/--
+[sinh_ge_exp_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev sinh_ge_exp_div_four := @_root_.sinh_ge_exp_div_four_path
+
 /--
 [norm_sin_pi_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma norm_sin_pi_lower_bound
+private lemma norm_sin_pi_lower_bound_path
   {z : ℂ}
 -- given
   (him : 1 ≤ |z.im|) :
@@ -283,18 +364,24 @@ lemma norm_sin_pi_lower_bound
   have him_eq : (↑Real.pi * z).im = Real.pi * z.im := by
     simp [mul_im, ofReal_re, ofReal_im]
   calc ‖Complex.sin (↑Real.pi * z)‖
-    ≥ |Real.sinh (↑Real.pi * z).im| := norm_sin_ge_abs_sinh_im
+    ≥ |Real.sinh (↑Real.pi * z).im| := norm_sin_ge_abs_sinh_im_path
     _ = |Real.sinh (Real.pi * z.im)| := by rw [him_eq]
     _ = Real.sinh |Real.pi * z.im| := Real.abs_sinh _
     _ = Real.sinh (Real.pi * |z.im|) := by rw [abs_mul, abs_of_pos Real.pi_pos]
     _ ≥ Real.exp (Real.pi * |z.im|) / 4 :=
-      sinh_ge_exp_div_four (by nlinarith [Real.pi_gt_three])
+      sinh_ge_exp_div_four_path (by nlinarith [Real.pi_gt_three])
+
+
+/--
+[norm_sin_pi_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev norm_sin_pi_lower_bound := @_root_.norm_sin_pi_lower_bound_path
 
 /--
 [strip_box_compact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma strip_box_compact :
+private lemma strip_box_compact_path :
 -- imply
   IsCompact {z : ℂ | 0 ≤ z.re ∧ z.re ≤ 1 ∧ |z.im| ≤ 1} := by
 -- proof
@@ -309,11 +396,17 @@ lemma strip_box_compact :
     nlinarith [Complex.sq_norm z, norm_nonneg z, sq_nonneg (‖z‖ - 2),
       abs_mul_abs_self z.im, abs_nonneg z.im, Complex.normSq_apply z]
 
+
+/--
+[strip_box_compact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev strip_box_compact := @_root_.strip_box_compact_path
+
 /--
 [quotient_bounded_on_strip](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma quotient_bounded_on_strip
+private lemma quotient_bounded_on_strip_path
   (h : ℂ → ℂ)
   (_hh_diff : Differentiable ℂ h)
   (_hh_zero : ∀ n : ℤ, h n = 0)
@@ -344,7 +437,7 @@ lemma quotient_bounded_on_strip
       have : z.im = 0 := by rw [hz_eq]; simp
       rw [this] at him; simp at him; linarith
     rw [hg_eq z hsin_ne, norm_div]
-    have h_den := norm_sin_pi_lower_bound (z := z) him
+    have h_den := norm_sin_pi_lower_bound_path (z := z) him
     have h_den_pos : ‖Complex.sin (↑Real.pi * z)‖ > 0 := norm_pos_iff.mpr hsin_ne
     rw [div_le_iff₀ h_den_pos]
     calc ‖h z‖ ≤ C * Real.exp |z.im| := hC z
@@ -360,11 +453,17 @@ lemma quotient_bounded_on_strip
       calc ‖g s‖ ≤ 4 * C := h_tail s hs0 hs1 him.le
         _ ≤ max M₁ (4 * C) := le_max_right _ _⟩
 
+
+/--
+[quotient_bounded_on_strip](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev quotient_bounded_on_strip := @_root_.quotient_bounded_on_strip_path
+
 /--
 [entire_bounded_auxiliary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma entire_bounded_auxiliary
+private lemma entire_bounded_auxiliary_path
   (f : ℂ → ℂ)
   (hf_diff : Differentiable ℂ f)
   (hf_per : Periodic f (1 : ℂ))
@@ -388,9 +487,9 @@ lemma entire_bounded_auxiliary
           linarith [mul_le_mul_of_nonneg_left (Real.one_le_exp (abs_nonneg s.im))
             (norm_nonneg (f 0))]
       _ = (C + ‖f 0‖) * Real.exp |s.im| := by ring
-  obtain ⟨g, hg_diff, hg_eq⟩ := entire_quotient_by_sin_pi h hh_diff hh_zero
+  obtain ⟨g, hg_diff, hg_eq⟩ := entire_quotient_by_sin_pi_path h hh_diff hh_zero
   refine ⟨g, hg_diff, hg_eq, ?_⟩
-  obtain ⟨M, hM⟩ := quotient_bounded_on_strip h hh_diff hh_zero (C + ‖f 0‖) hh_bound
+  obtain ⟨M, hM⟩ := quotient_bounded_on_strip_path h hh_diff hh_zero (C + ‖f 0‖) hh_bound
     g hg_diff hg_eq
   have hanti : ∀ z, g (z + 1) = -g z := by
     intro z
@@ -404,8 +503,8 @@ lemma entire_bounded_auxiliary
     · intro w hw
       simp only [mem_ofPred_eq] at hw ⊢
       have hw1 : Complex.sin (↑Real.pi * (w + 1)) ≠ 0 := by
-        rw [sin_pi_mul_add_one]; exact neg_ne_zero.mpr hw
-      rw [hg_eq (w + 1) hw1, hg_eq w hw, hh_per w, sin_pi_mul_add_one]
+        rw [sin_pi_mul_add_one_path]; exact neg_ne_zero.mpr hw
+      rw [hg_eq (w + 1) hw1, hg_eq w hw, hh_per w, sin_pi_mul_add_one_path]
       field_simp
     · exact isClosed_eq hlhs hrhs
   have hper2 : Periodic g (2 : ℂ) := by
@@ -441,11 +540,17 @@ lemma entire_bounded_auxiliary
     simp only [Metric.mem_closedBall, dist_zero_right]
     exact hMg z⟩
 
+
+/--
+[entire_bounded_auxiliary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev entire_bounded_auxiliary := @_root_.entire_bounded_auxiliary_path
+
 /--
 [entire_periodic_exp_growth_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma entire_periodic_exp_growth_bounded
+private lemma entire_periodic_exp_growth_bounded_path
   (f : ℂ → ℂ)
   (hf_diff : Differentiable ℂ f)
   (hf_per : Periodic f (1 : ℂ))
@@ -454,8 +559,8 @@ lemma entire_periodic_exp_growth_bounded
 -- imply
   Bornology.IsBounded (range f) := by
 -- proof
-  have hC_global := periodic_strip_to_global (f := f) hf_per (C := C) hC
-  obtain ⟨g, hg_diff, hg_eq, hg_bdd⟩ := entire_bounded_auxiliary f hf_diff hf_per C hC_global
+  have hC_global := main (f := f) hf_per (C := C) hC
+  obtain ⟨g, hg_diff, hg_eq, hg_bdd⟩ := entire_bounded_auxiliary_path f hf_diff hf_per C hC_global
   have ⟨c, hc⟩ : ∃ c, ∀ z, g z = c :=
     ⟨g 0, fun z => hg_diff.apply_eq_apply_of_bounded hg_bdd z 0⟩
   have hagree : ∀ z, Complex.sin (↑Real.pi * z) ≠ 0 →
@@ -476,7 +581,7 @@ lemma entire_periodic_exp_growth_bounded
   have hc_zero : c = 0 := by
     have h1 := hkey (1/2 : ℂ)
     have h2 := hkey ((1/2 : ℂ) + 1)
-    rw [show f ((1/2 : ℂ) + 1) = f (1/2 : ℂ) from hf_per (1/2), sin_pi_mul_add_one] at h2
+    rw [show f ((1/2 : ℂ) + 1) = f (1/2 : ℂ) from hf_per (1/2), sin_pi_mul_add_one_path] at h2
     have heq : c * Complex.sin (↑Real.pi * (1/2 : ℂ)) =
       c * (-Complex.sin (↑Real.pi * (1/2 : ℂ))) := h1.symm.trans h2
     have h3 : c * (Complex.sin (↑Real.pi * (1/2 : ℂ)) -
@@ -487,7 +592,7 @@ lemma entire_periodic_exp_growth_bounded
     rw [mul_comm c, mul_assoc, mul_eq_zero, mul_eq_zero] at h4
     obtain h | h | h := h4
     · exact absurd h two_ne_zero
-    · exact absurd h sin_pi_half_ne_zero
+    · exact absurd h sin_pi_half_ne_zero_path
     · exact h
   have hf_const : ∀ z, f z = f 0 := fun z =>
     sub_eq_zero.mp (by rw [hkey z, hc_zero, zero_mul])
@@ -495,11 +600,17 @@ lemma entire_periodic_exp_growth_bounded
     intro x hx; obtain ⟨z, hz⟩ := hx
     rw [mem_singleton_iff, ← hz]; exact hf_const z)
 
+
+/--
+[entire_periodic_exp_growth_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
+-/
+public abbrev entire_periodic_exp_growth_bounded := @_root_.entire_periodic_exp_growth_bounded_path
+
 /--
 [periodic_entire_exp_growth_is_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ThetaFunction.lean)
 -/
 @[path]
-lemma periodic_entire_exp_growth_is_const
+private lemma periodic_entire_exp_growth_is_const_path
   (f : ℂ → ℂ)
 -- given
   (hf_diff : Differentiable ℂ f)
@@ -509,9 +620,9 @@ lemma periodic_entire_exp_growth_is_const
   ∃ c : ℂ, f = Function.const ℂ c := by
 -- proof
   obtain ⟨C, hC⟩ := hf_growth
-  have hbdd := entire_periodic_exp_growth_bounded f hf_diff hf_per C hC
+  have hbdd := entire_periodic_exp_growth_bounded_path f hf_diff hf_per C hC
   exact hf_diff.exists_eq_const_of_bounded hbdd
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

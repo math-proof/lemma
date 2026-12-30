@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.CoherentSheavesCurves.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CoherentSheavesCurves.Part2
 open scoped TensorProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [Submodule.le_saturation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma Submodule.le_saturation
+private lemma main
   [CommRing R]
   [IsDomain R]
   [AddCommGroup M]
@@ -22,11 +25,17 @@ lemma Submodule.le_saturation
   have : N.mkQ x = 0 := (Submodule.Quotient.mk_eq_zero N).mpr hx
   rw [this]; exact zero_mem _
 
+
+/--
+[Submodule.le_saturation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev Submodule.le_saturation := @_root_.main
+
 /--
 [Submodule.saturation_map_mkQ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma Submodule.saturation_map_mkQ
+private lemma saturation_map_mkQ_path
   [CommRing R]
   [IsDomain R]
   [AddCommGroup M]
@@ -37,11 +46,17 @@ lemma Submodule.saturation_map_mkQ
 -- proof
   simp only [saturation, Submodule.map_comap_eq, Submodule.range_mkQ, top_inf_eq]
 
+
+/--
+[Submodule.saturation_map_mkQ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev Submodule.saturation_map_mkQ := @_root_.saturation_map_mkQ_path
+
 /--
 [isTorsionFree_of_linearEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma isTorsionFree_of_linearEquiv
+private lemma isTorsionFree_of_linearEquiv_path
   [CommRing R]
   [IsDomain R]
   [AddCommGroup M]
@@ -72,11 +87,17 @@ lemma isTorsionFree_of_linearEquiv
   · rintro rfl
     exact ⟨⟨1, Submonoid.one_mem _⟩, by simp⟩
 
+
+/--
+[isTorsionFree_of_linearEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev isTorsionFree_of_linearEquiv := @_root_.isTorsionFree_of_linearEquiv_path
+
 /--
 [Submodule.quotient_saturation_isTorsionFree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma Submodule.quotient_saturation_isTorsionFree
+private lemma quotient_saturation_isTorsionFree_path
   [CommRing R]
   [IsDomain R]
   [AddCommGroup M]
@@ -93,16 +114,22 @@ lemma Submodule.quotient_saturation_isTorsionFree
     (Submodule.map N.mkQ N.saturation)
     (LinearEquiv.refl R (M ⧸ N))
     (by simp [hmap])
-  exact isTorsionFree_of_linearEquiv (e₂ ≪≫ₗ e₁) Submodule.QuotientTorsion.instIsTorsionFree
+  exact isTorsionFree_of_linearEquiv_path (e₂ ≪≫ₗ e₁) Submodule.QuotientTorsion.instIsTorsionFree
 section Rank
 variable (R : Type*) [CommRing R]
 variable (K : Type*) [Field K] [Algebra R K]
+
+
+/--
+[Submodule.quotient_saturation_isTorsionFree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev Submodule.quotient_saturation_isTorsionFree := @_root_.quotient_saturation_isTorsionFree_path
 
 /--
 [CoherentSheavesCurves.sheafRank_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.sheafRank_additive
+private lemma sheafRank_additive_path
   {R : Type*}
   [CommRing R]
   {K : Type*}
@@ -146,11 +173,17 @@ lemma CoherentSheavesCurves.sheafRank_additive
     rw [hlen, Nat.cast_add]
   exact WithTop.coe_injective this
 
+
+/--
+[CoherentSheavesCurves.sheafRank_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.sheafRank_additive := @_root_.sheafRank_additive_path
+
 /--
 [CoherentSheavesCurves.sheafRank_additive_fractionRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.sheafRank_additive_fractionRing
+private lemma sheafRank_additive_fractionRing_path
   {R : Type*}
   [CommRing R]
   {K : Type*}
@@ -178,15 +211,21 @@ lemma CoherentSheavesCurves.sheafRank_additive_fractionRing
   CoherentSheavesCurves.sheafRank R K B = CoherentSheavesCurves.sheafRank R K A + CoherentSheavesCurves.sheafRank R K C := by
 -- proof
   haveI : Module.Flat R K := IsLocalization.flat K (nonZeroDivisors R)
-  exact CoherentSheavesCurves.sheafRank_additive R K f g hf hg H
+  exact sheafRank_additive_path R K f g hf hg H
 end Rank
 section GrothendieckGroup
+
+
+/--
+[CoherentSheavesCurves.sheafRank_additive_fractionRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.sheafRank_additive_fractionRing := @_root_.sheafRank_additive_fractionRing_path
 
 /--
 [CoherentSheavesCurves.K0.ses_relation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.K0.ses_relation
+private lemma ses_relation_path
   {R : Type*}
   [Ring R]
   {A B C : ModuleCat R}
@@ -201,11 +240,17 @@ lemma CoherentSheavesCurves.K0.ses_relation
 -- proof
   DegreeAdditivity.GrothendieckGroupK0.ses_relation R f g hf hg hex
 
+
+/--
+[CoherentSheavesCurves.K0.ses_relation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.K0.ses_relation := @_root_.ses_relation_path
+
 /--
 [CoherentSheavesCurves.K0.classOf_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.K0.classOf_iso
+private lemma classOf_iso_path
   {R : Type*}
   [Ring R]
   {M N : ModuleCat R}
@@ -215,11 +260,17 @@ lemma CoherentSheavesCurves.K0.classOf_iso
 -- proof
   DegreeAdditivity.GrothendieckGroupK0.classOf_iso R M N e
 
+
+/--
+[CoherentSheavesCurves.K0.classOf_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.K0.classOf_iso := @_root_.classOf_iso_path
+
 /--
 [CoherentSheavesCurves.K0.classOf_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.K0.classOf_prod
+private lemma classOf_prod_path
   {R : Type*}
   [Ring R]
   {M N : ModuleCat R} :
@@ -228,11 +279,17 @@ lemma CoherentSheavesCurves.K0.classOf_prod
 -- proof
   DegreeAdditivity.GrothendieckGroupK0.classOf_prod R M N
 
+
+/--
+[CoherentSheavesCurves.K0.classOf_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.K0.classOf_prod := @_root_.classOf_prod_path
+
 /--
 [CoherentSheavesCurves.K0.lift_classOf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.K0.lift_classOf
+private lemma lift_classOf_path
   {R : Type*}
   [Ring R]
   [AddCommGroup G]
@@ -245,11 +302,17 @@ lemma CoherentSheavesCurves.K0.lift_classOf
 -- proof
   DegreeAdditivity.GrothendieckGroupK0.lift_classOf R φ hφ M
 
+
+/--
+[CoherentSheavesCurves.K0.lift_classOf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.K0.lift_classOf := @_root_.lift_classOf_path
+
 /--
 [CoherentSheavesCurves.K0.lift_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.K0.lift_unique
+private lemma lift_unique_path
   {R : Type*}
   [Ring R]
   [AddCommGroup G]
@@ -261,11 +324,17 @@ lemma CoherentSheavesCurves.K0.lift_unique
 -- proof
   DegreeAdditivity.GrothendieckGroupK0.lift_unique R ψ₁ ψ₂ h
 
+
+/--
+[CoherentSheavesCurves.K0.lift_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.K0.lift_unique := @_root_.lift_unique_path
+
 /--
 [CoherentSheavesCurves.degree_additive_ses](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.degree_additive_ses
+private lemma degree_additive_ses_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -286,11 +355,17 @@ lemma CoherentSheavesCurves.degree_additive_ses
 -- proof
 Module.length_eq_add_of_exact f g hf hg H
 
+
+/--
+[CoherentSheavesCurves.degree_additive_ses](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.degree_additive_ses := @_root_.degree_additive_ses_path
+
 /--
 [CoherentSheavesCurves.lemma34](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.lemma34
+private lemma lemma34_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -311,11 +386,17 @@ lemma CoherentSheavesCurves.lemma34
 -- proof
   Module.length_eq_add_of_exact f g hf hg H
 
+
+/--
+[CoherentSheavesCurves.lemma34](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.lemma34 := @_root_.lemma34_path
+
 /--
 [CoherentSheavesCurves.degree_le_of_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.degree_le_of_injective
+private lemma degree_le_of_injective_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -331,11 +412,17 @@ lemma CoherentSheavesCurves.degree_le_of_injective
 -- proof
   Module.length_le_of_injective f hf
 
+
+/--
+[CoherentSheavesCurves.degree_le_of_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.degree_le_of_injective := @_root_.degree_le_of_injective_path
+
 /--
 [CoherentSheavesCurves.degree_le_of_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.degree_le_of_surjective
+private lemma degree_le_of_surjective_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -351,11 +438,17 @@ lemma CoherentSheavesCurves.degree_le_of_surjective
 -- proof
   Module.length_le_of_surjective f hf
 
+
+/--
+[CoherentSheavesCurves.degree_le_of_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.degree_le_of_surjective := @_root_.degree_le_of_surjective_path
+
 /--
 [CoherentSheavesCurves.degree_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.degree_eq_finrank
+private lemma degree_eq_finrank_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -370,11 +463,17 @@ lemma CoherentSheavesCurves.degree_eq_finrank
 -- proof
   Module.length_eq_finrank K V
 
+
+/--
+[CoherentSheavesCurves.degree_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.degree_eq_finrank := @_root_.degree_eq_finrank_path
+
 /--
 [CoherentSheavesCurves.degree_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.degree_prod
+private lemma degree_prod_path
   [Ring R]
   [AddCommGroup M]
   [Module R M]
@@ -393,11 +492,17 @@ section TorsionRank
 variable {R : Type*} [CommRing R] [IsDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
+
+/--
+[CoherentSheavesCurves.degree_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.degree_prod := @_root_.degree_prod_path
+
 /--
 [CoherentSheavesCurves.sheafRank_of_torsion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma CoherentSheavesCurves.sheafRank_of_torsion
+private lemma sheafRank_of_torsion_path
   [CommRing R]
   [IsDomain R]
   [Field K]
@@ -442,11 +547,17 @@ end TorsionRank
 section DegreeViaDeterminant
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDedekindDomain R]
 
+
+/--
+[CoherentSheavesCurves.sheafRank_of_torsion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
+-/
+public abbrev CoherentSheavesCurves.sheafRank_of_torsion := @_root_.sheafRank_of_torsion_path
+
 /--
 [noZeroSMulDivisors_of_linearEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CoherentSheavesCurves.lean)
 -/
 @[path]
-lemma noZeroSMulDivisors_of_linearEquiv
+private lemma noZeroSMulDivisors_of_linearEquiv_path
   [CommRing R]
   [IsDomain R]
   [IsDedekindDomain R]
@@ -471,3 +582,4 @@ end DegreeViaDeterminant
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

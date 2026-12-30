@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.Uniformization
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.Uniformization
 open Finset Real UniformSet
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace UniformSet
 
 /--
 [isUniform_iff_uniformFrom_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/Uniformization.lean)
 -/
 @[path]
-lemma isUniform_iff_uniformFrom_zero
+private lemma main
   {N m d : ℕ}
   {X : Finset (Fin d → ℕ)} :
 -- imply
@@ -18,15 +19,19 @@ lemma isUniform_iff_uniformFrom_zero
 -- proof
   ⟨fun h j _ hj => h j hj, fun h j hj => h j (Nat.zero_le _) hj⟩
 
-end UniformSet
 
-namespace UniformSet
+/--
+[isUniform_iff_uniformFrom_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/Uniformization.lean)
+-/
+public abbrev UniformSet.isUniform_iff_uniformFrom_zero := @_root_.main
+
+
 
 /--
 [isUniformFrom_m](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/Uniformization.lean)
 -/
 @[path]
-lemma isUniformFrom_m
+private lemma isUniformFrom_m_path
   {N m d : ℕ}
   {X : Finset (Fin d → ℕ)} :
 -- imply
@@ -38,7 +43,6 @@ lemma isUniformFrom_m
 -- is at most `2 d log(N)`. This is the loss factor that appears at each scale
 -- in the Uniformization Lemma. 
 
-end UniformSet
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

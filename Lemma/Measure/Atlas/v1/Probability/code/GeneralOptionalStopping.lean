@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.GeneralOptionalStopping
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.GeneralOptionalStopping
 open MeasureTheory Filter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [coe_untopA_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/GeneralOptionalStopping.lean)
 -/
 @[path]
-lemma coe_untopA_eq
+private lemma main
   {a : ℕ∞}
 -- given
   (ha : a ≠ ⊤) :
@@ -20,11 +23,17 @@ lemma coe_untopA_eq
   simp only [WithTop.untopA, WithTop.untopD, WithTop.recTopCoe]
   rfl
 
+
+/--
+[coe_untopA_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/GeneralOptionalStopping.lean)
+-/
+public abbrev coe_untopA_eq := @_root_.main
+
 /--
 [general_optional_stopping_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/GeneralOptionalStopping.lean)
 -/
 @[path]
-lemma general_optional_stopping_bounded
+private lemma general_optional_stopping_bounded_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   {ℱ : Filtration ℕ m0}
@@ -82,10 +91,10 @@ lemma general_optional_stopping_bounded
     filter_upwards [h_key] with ω hω
     have h_sv_eq : stoppedValue f L ω = stoppedProcess f M (L ω).untopA ω := by
       simp only [stoppedValue]
-      have hle : ((L ω).untopA : ENat) ≤ M ω := (coe_untopA_eq (hL_ne_top ω)).le.trans (hLM ω)
+      have hle : ((L ω).untopA : ENat) ≤ M ω := (main (hL_ne_top ω)).le.trans (hLM ω)
       rw [stoppedProcess_eq_of_le (i := (L ω).untopA) hle]
     rw [h_sv_eq]
-    exact hω _ (coe_untopA_eq (hL_ne_top ω)).symm
+    exact hω _ (main (hL_ne_top ω)).symm
 /- **General optional stopping theorem (expectation inequality form)**. Let `f` be
 a uniformly integrable submartingale and `τ : Ω → ℕ∞` any stopping time (possibly
 infinite). Then `E[f_0] ≤ E[f_τ] ≤ E[f_∞]`, where `f_∞ = lim_{n → ∞} f n` and
@@ -95,3 +104,4 @@ have `EX_0 ≤ EX_N ≤ EX_∞`." -/
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

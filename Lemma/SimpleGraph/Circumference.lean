@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Combinatorics.SimpleGraph.Circumference.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Combinatorics.SimpleGraph.Circumference.Part2
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [mem_cycleLengths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Circumference.lean)
 -/
 @[path]
-private lemma mem_cycleLengths_eq
+private lemma main
   {G : SimpleGraph α}
   {m : ℕ} :
 -- imply
@@ -16,11 +19,17 @@ private lemma mem_cycleLengths_eq
 -- proof
   apply SimpleGraph.mem_cycleLengths
 
+
+/--
+[mem_cycleLengths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Circumference.lean)
+-/
+public abbrev mem_cycleLengths_eq := @_root_.main
+
 /--
 [mem_oddCycleLengths](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Circumference.lean)
 -/
 @[path]
-private lemma mem_oddCycleLengths_eq
+private lemma mem_oddCycleLengths_eq_path
   {G : SimpleGraph α}
   {m : ℕ} :
 -- imply
@@ -30,3 +39,4 @@ private lemma mem_oddCycleLengths_eq
 
 
 -- created on 2026-10-20
+-- updated on 2026-12-30

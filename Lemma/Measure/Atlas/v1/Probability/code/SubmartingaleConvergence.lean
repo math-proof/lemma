@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.SubmartingaleConvergence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.SubmartingaleConvergence
 open MeasureTheory Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [submartingale_integral_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleConvergence.lean)
 -/
 @[path]
-lemma submartingale_integral_mono
+private lemma main
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -27,11 +30,17 @@ lemma submartingale_integral_mono
       integral_mono_ae (hsub.2.2 i) integrable_condExp h_ae
     _ = ∫ ω, X j ω ∂μ := integral_condExp (ℱ.le i) (μ := μ)
 
+
+/--
+[submartingale_integral_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleConvergence.lean)
+-/
+public abbrev submartingale_integral_mono := @_root_.main
+
 /--
 [submartingale_integral_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleConvergence.lean)
 -/
 @[path]
-lemma submartingale_integral_norm_le
+private lemma submartingale_integral_norm_le_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -58,14 +67,20 @@ lemma submartingale_integral_norm_le
     rw [integral_sub (hmax.const_mul 2) (hint n)]
     congr 1; exact integral_const_mul 2 _
   have hmono : ∫ ω, X 0 ω ∂μ ≤ ∫ ω, X n ω ∂μ :=
-    submartingale_integral_mono hsub (Nat.zero_le n)
+    main hsub (Nat.zero_le n)
   linarith [hbdd n]
+
+
+/--
+[submartingale_integral_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleConvergence.lean)
+-/
+public abbrev submartingale_integral_norm_le := @_root_.submartingale_integral_norm_le_path
 
 /--
 [submartingale_ae_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/SubmartingaleConvergence.lean)
 -/
 @[path]
-lemma submartingale_ae_convergence
+private lemma submartingale_ae_convergence_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -80,7 +95,7 @@ lemma submartingale_ae_convergence
 -- proof
   have hint : ∀ n, Integrable (X n) μ := hsub.2.2
   have h_norm_bdd : ∀ n, ∫ ω, ‖X n ω‖ ∂μ ≤ 2 * C - ∫ ω, X 0 ω ∂μ :=
-    fun n => submartingale_integral_norm_le hsub hbdd
+    fun n => submartingale_integral_norm_le_path hsub hbdd
   set B := (2 * C - ∫ ω, X 0 ω ∂μ).toNNReal
   have h_eLpNorm : ∀ n, eLpNorm (X n) 1 μ ≤ ↑B := by
     intro n
@@ -96,3 +111,4 @@ lemma submartingale_ae_convergence
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AnAlgorithmistsToolkit.code.SpectraCommonGraphs
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AnAlgorithmistsToolkit.code.SpectraCommonGraphs
 open SpectraCommonGraphs
 open Real SimpleGraph Matrix
 open Matrix Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SpectraCommonGraphs
 
 /--
 [cos_nat_mod_period](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma cos_nat_mod_period
+private lemma main
   {k n : ℕ}
   {a : ℕ}
 -- given
@@ -28,15 +29,19 @@ lemma cos_nat_mod_period
   rw [heq2]
   exact ((cos_periodic.nat_mul k).nat_mul (a / n) _).symm
 
-end SpectraCommonGraphs
 
-namespace SpectraCommonGraphs
+/--
+[cos_nat_mod_period](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev SpectraCommonGraphs.cos_nat_mod_period := @_root_.main
+
+
 
 /--
 [sin_nat_mod_period](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma sin_nat_mod_period
+private lemma sin_nat_mod_period_path
   {k n : ℕ}
   {a : ℕ}
 -- given
@@ -52,15 +57,19 @@ lemma sin_nat_mod_period
   rw [heq2]
   exact ((sin_periodic.nat_mul k).nat_mul (a / n) _).symm
 
-end SpectraCommonGraphs
 
-namespace SpectraCommonGraphs
+/--
+[sin_nat_mod_period](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev SpectraCommonGraphs.sin_nat_mod_period := @_root_.sin_nat_mod_period_path
+
+
 
 /--
 [cos_real_periodic_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma cos_real_periodic_add
+private lemma cos_real_periodic_add_path
   {k m : ℕ}
   {a : ℝ}
 -- given
@@ -72,15 +81,19 @@ lemma cos_real_periodic_add
            = 2 * π * (↑k : ℝ) * a / ↑m + ↑k * (2 * π) := by field_simp
   rw [heq]; exact (cos_periodic.nat_mul k) _
 
-end SpectraCommonGraphs
 
-namespace SpectraCommonGraphs
+/--
+[cos_real_periodic_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev SpectraCommonGraphs.cos_real_periodic_add := @_root_.cos_real_periodic_add_path
+
+
 
 /--
 [sin_real_periodic_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma sin_real_periodic_add
+private lemma sin_real_periodic_add_path
   {k m : ℕ}
   {a : ℝ}
 -- given
@@ -92,15 +105,19 @@ lemma sin_real_periodic_add
            = 2 * π * (↑k : ℝ) * a / ↑m + ↑k * (2 * π) := by field_simp
   rw [heq]; exact (sin_periodic.nat_mul k) _
 
-end SpectraCommonGraphs
 
-namespace SpectraCommonGraphs
+/--
+[sin_real_periodic_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev SpectraCommonGraphs.sin_real_periodic_add := @_root_.sin_real_periodic_add_path
+
+
 
 /--
 [fin_sub_one_ne_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma fin_sub_one_ne_add_one
+private lemma fin_sub_one_ne_add_one_path
   {n : ℕ}
   (v : Fin (n + 3)) :
 -- imply
@@ -111,15 +128,19 @@ lemma fin_sub_one_ne_add_one
     have : (v - 1) - v = (v + 1) - v := congrArg (· - v) h; simpa using this
   exact absurd (Fin.val_eq_of_eq h2) (by simp [Fin.val_neg])
 
-end SpectraCommonGraphs
 
-namespace SpectraCommonGraphs
+/--
+[fin_sub_one_ne_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev SpectraCommonGraphs.fin_sub_one_ne_add_one := @_root_.fin_sub_one_ne_add_one_path
+
+
 
 /--
 [lapMatrix_mulVec_cosEigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma lapMatrix_mulVec_cosEigenvector
+private lemma lapMatrix_mulVec_cosEigenvector_path
   (n k : ℕ) :
 -- imply
   (lapMatrix ℝ (ringGraph (n + 3))).mulVec (cosEigenvector (n + 3) k) = ringEigenvalue (n + 3) k • cosEigenvector (n + 3) k := by
@@ -127,7 +148,7 @@ lemma lapMatrix_mulVec_cosEigenvector
   ext ⟨u, hu⟩
   simp only [Pi.smul_apply, smul_eq_mul, ringGraph]
   rw [lapMatrix_mulVec_apply, cycleGraph_degree_three_le, cycleGraph_neighborFinset,
-      Finset.sum_pair (fin_sub_one_ne_add_one ⟨u, hu⟩)]
+      Finset.sum_pair (fin_sub_one_ne_add_one_path ⟨u, hu⟩)]
   simp only [cosEigenvector, ringEigenvalue]
 
   conv_lhs =>
@@ -135,11 +156,11 @@ lemma lapMatrix_mulVec_cosEigenvector
       congrArg (Nat.cast (R := ℝ)) (by simp [Fin.val_sub]; ring_nf)]
     rw [show ((⟨u, hu⟩ + 1 : Fin (n + 3)).val : ℝ) = (((u + 1) % (n + 3) : ℕ) : ℝ) from
       congrArg (Nat.cast (R := ℝ)) (by simp [Fin.val_add])]
-  rw [cos_nat_mod_period (k := k) (n := n + 3) (a := u + (n + 2)) (by positivity)]
-  rw [cos_nat_mod_period (k := k) (n := n + 3) (a := u + 1) (by positivity)]
+  rw [main (k := k) (n := n + 3) (a := u + (n + 2)) (by positivity)]
+  rw [main (k := k) (n := n + 3) (a := u + 1) (by positivity)]
   rw [show (↑(u + (n + 2)) : ℝ) = ↑u - 1 + ↑(n + 3) from by push_cast; ring]
   rw [show (↑(u + 1) : ℝ) = (↑u : ℝ) + 1 from by push_cast; ring]
-  rw [cos_real_periodic_add (k := k) (m := n + 3) (by positivity)]
+  rw [cos_real_periodic_add_path (k := k) (m := n + 3) (by positivity)]
 
   have hplus : 2 * π * (↑k : ℝ) * ((↑u : ℝ) + 1) / ↑(n + 3)
              = 2 * π * ↑k * ↑u / ↑(n + 3) + 2 * π * ↑k / ↑(n + 3) := by ring
@@ -149,15 +170,19 @@ lemma lapMatrix_mulVec_cosEigenvector
   push_cast
   ring
 
-end SpectraCommonGraphs
 
-namespace SpectraCommonGraphs
+/--
+[lapMatrix_mulVec_cosEigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev SpectraCommonGraphs.lapMatrix_mulVec_cosEigenvector := @_root_.lapMatrix_mulVec_cosEigenvector_path
+
+
 
 /--
 [lapMatrix_mulVec_sinEigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma lapMatrix_mulVec_sinEigenvector
+private lemma lapMatrix_mulVec_sinEigenvector_path
   (n k : ℕ) :
 -- imply
   (lapMatrix ℝ (ringGraph (n + 3))).mulVec (sinEigenvector (n + 3) k) = ringEigenvalue (n + 3) k • sinEigenvector (n + 3) k := by
@@ -165,18 +190,18 @@ lemma lapMatrix_mulVec_sinEigenvector
   ext ⟨u, hu⟩
   simp only [Pi.smul_apply, smul_eq_mul, ringGraph]
   rw [lapMatrix_mulVec_apply, cycleGraph_degree_three_le, cycleGraph_neighborFinset,
-      Finset.sum_pair (fin_sub_one_ne_add_one ⟨u, hu⟩)]
+      Finset.sum_pair (fin_sub_one_ne_add_one_path ⟨u, hu⟩)]
   simp only [sinEigenvector, ringEigenvalue]
   conv_lhs =>
     rw [show ((⟨u, hu⟩ - 1 : Fin (n + 3)).val : ℝ) = (((u + (n + 2)) % (n + 3) : ℕ) : ℝ) from
       congrArg (Nat.cast (R := ℝ)) (by simp [Fin.val_sub]; ring_nf)]
     rw [show ((⟨u, hu⟩ + 1 : Fin (n + 3)).val : ℝ) = (((u + 1) % (n + 3) : ℕ) : ℝ) from
       congrArg (Nat.cast (R := ℝ)) (by simp [Fin.val_add])]
-  rw [sin_nat_mod_period (k := k) (n := n + 3) (a := u + (n + 2)) (by positivity)]
-  rw [sin_nat_mod_period (k := k) (n := n + 3) (a := u + 1) (by positivity)]
+  rw [sin_nat_mod_period_path (k := k) (n := n + 3) (a := u + (n + 2)) (by positivity)]
+  rw [sin_nat_mod_period_path (k := k) (n := n + 3) (a := u + 1) (by positivity)]
   rw [show (↑(u + (n + 2)) : ℝ) = ↑u - 1 + ↑(n + 3) from by push_cast; ring]
   rw [show (↑(u + 1) : ℝ) = (↑u : ℝ) + 1 from by push_cast; ring]
-  rw [sin_real_periodic_add (k := k) (m := n + 3) (by positivity)]
+  rw [sin_real_periodic_add_path (k := k) (m := n + 3) (by positivity)]
   have hplus : 2 * π * (↑k : ℝ) * ((↑u : ℝ) + 1) / ↑(n + 3)
              = 2 * π * ↑k * ↑u / ↑(n + 3) + 2 * π * ↑k / ↑(n + 3) := by ring
   have hminus : 2 * π * (↑k : ℝ) * ((↑u : ℝ) - 1) / ↑(n + 3)
@@ -185,34 +210,42 @@ lemma lapMatrix_mulVec_sinEigenvector
   push_cast
   ring
 
-end SpectraCommonGraphs
 
-namespace SpectraCommonGraphs
+/--
+[lapMatrix_mulVec_sinEigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev SpectraCommonGraphs.lapMatrix_mulVec_sinEigenvector := @_root_.lapMatrix_mulVec_sinEigenvector_path
+
+
 
 /--
 [ringGraph_lapMatrix_eigenvectors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma ringGraph_lapMatrix_eigenvectors
+private lemma ringGraph_lapMatrix_eigenvectors_path
   {n : ℕ}
   {k : ℕ} :
 -- imply
   (lapMatrix ℝ (ringGraph (n + 3))).mulVec (cosEigenvector (n + 3) k) = ringEigenvalue (n + 3) k • cosEigenvector (n + 3) k ∧ (lapMatrix ℝ (ringGraph (n + 3))).mulVec (sinEigenvector (n + 3) k) = ringEigenvalue (n + 3) k • sinEigenvector (n + 3) k :=
 -- proof
-  ⟨lapMatrix_mulVec_cosEigenvector n k, lapMatrix_mulVec_sinEigenvector n k⟩
+  ⟨lapMatrix_mulVec_cosEigenvector_path n k, lapMatrix_mulVec_sinEigenvector_path n k⟩
 
-end SpectraCommonGraphs
 
 open Matrix Finset
 
 
-namespace GraphProductSpectrum
+/--
+[ringGraph_lapMatrix_eigenvectors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev SpectraCommonGraphs.ringGraph_lapMatrix_eigenvectors := @_root_.ringGraph_lapMatrix_eigenvectors_path
+
+
 
 /--
 [kronecker_one_mulVec_tensor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma kronecker_one_mulVec_tensor
+private lemma kronecker_one_mulVec_tensor_path
   [Fintype V]
   [Fintype W]
   [DecidableEq V]
@@ -233,15 +266,19 @@ lemma kronecker_one_mulVec_tensor
     intro d; split_ifs with h; subst h; ring; ring
   simp_rw [h, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-end GraphProductSpectrum
 
-namespace GraphProductSpectrum
+/--
+[kronecker_one_mulVec_tensor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev GraphProductSpectrum.kronecker_one_mulVec_tensor := @_root_.kronecker_one_mulVec_tensor_path
+
+
 
 /--
 [one_kronecker_mulVec_tensor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma one_kronecker_mulVec_tensor
+private lemma one_kronecker_mulVec_tensor_path
   [Fintype V]
   [Fintype W]
   [DecidableEq V]
@@ -262,15 +299,19 @@ lemma one_kronecker_mulVec_tensor
     · apply Finset.sum_eq_zero; intro d _; simp
   · simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true, Finset.mul_sum]
 
-end GraphProductSpectrum
 
-namespace GraphProductSpectrum
+/--
+[one_kronecker_mulVec_tensor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev GraphProductSpectrum.one_kronecker_mulVec_tensor := @_root_.one_kronecker_mulVec_tensor_path
+
+
 
 /--
 [kronecker_sum_eigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma kronecker_sum_eigenvector
+private lemma kronecker_sum_eigenvector_path
   [Fintype V]
   [Fintype W]
   [DecidableEq V]
@@ -286,20 +327,24 @@ lemma kronecker_sum_eigenvector
 -- imply
   (kroneckerMap (· * ·) A (1 : Matrix W W ℝ) + kroneckerMap (· * ·) (1 : Matrix V V ℝ) B).mulVec (vecTensor v w) = (eigA + eigB) • vecTensor v w := by
 -- proof
-  rw [add_mulVec, kronecker_one_mulVec_tensor, one_kronecker_mulVec_tensor, hv, hw]
+  rw [add_mulVec, kronecker_one_mulVec_tensor_path, one_kronecker_mulVec_tensor_path, hv, hw]
   ext ⟨a, b⟩
   simp only [vecTensor, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
-end GraphProductSpectrum
 
-namespace GraphProductSpectrum
+/--
+[kronecker_sum_eigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev GraphProductSpectrum.kronecker_sum_eigenvector := @_root_.kronecker_sum_eigenvector_path
+
+
 
 /--
 [boxProd_degree_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma boxProd_degree_eq
+private lemma boxProd_degree_eq_path
   [Fintype V]
   [Fintype W]
   [DecidableEq V]
@@ -337,15 +382,19 @@ lemma boxProd_degree_eq
       · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h; left; exact ⟨ha, rfl⟩
       · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h; right; exact ⟨hb, rfl⟩
 
-end GraphProductSpectrum
 
-namespace GraphProductSpectrum
+/--
+[boxProd_degree_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev GraphProductSpectrum.boxProd_degree_eq := @_root_.boxProd_degree_eq_path
+
+
 
 /--
 [lapMatrix_boxProd_eq_kronecker_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma lapMatrix_boxProd_eq_kronecker_sum
+private lemma lapMatrix_boxProd_eq_kronecker_sum_path
   [Fintype V]
   [Fintype W]
   [DecidableEq V]
@@ -366,7 +415,7 @@ lemma lapMatrix_boxProd_eq_kronecker_sum
     simp only [and_self, ite_true, mul_one, one_mul]
     have hadj : ¬(G □ H).Adj (v₁, w₁) (v₁, w₁) := (G □ H).irrefl
     simp only [hadj, G.irrefl, H.irrefl, ite_false, sub_zero]
-    norm_cast; convert boxProd_degree_eq (G := G) (H := H) (v := v₁) (w := w₁) using 2
+    norm_cast; convert boxProd_degree_eq_path (G := G) (H := H) (v := v₁) (w := w₁) using 2
   · subst hv
     simp only [hw, and_false, ite_true, ite_false, mul_zero, zero_add, one_mul]
     have hadj : (G □ H).Adj (v₁, w₁) (v₁, w₂) ↔ H.Adj w₁ w₂ := by
@@ -382,15 +431,19 @@ lemma lapMatrix_boxProd_eq_kronecker_sum
     simp only [hv, hw, and_false, ite_false, hadj, mul_zero, zero_mul, add_zero,
       sub_zero]
 
-end GraphProductSpectrum
 
-namespace GraphProductSpectrum
+/--
+[lapMatrix_boxProd_eq_kronecker_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
+-/
+public abbrev GraphProductSpectrum.lapMatrix_boxProd_eq_kronecker_sum := @_root_.lapMatrix_boxProd_eq_kronecker_sum_path
+
+
 
 /--
 [lapMatrix_boxProd_eigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/SpectraCommonGraphs.lean)
 -/
 @[path]
-lemma lapMatrix_boxProd_eigenvector
+private lemma lapMatrix_boxProd_eigenvector_path
   [Fintype V]
   [Fintype W]
   [DecidableEq V]
@@ -408,11 +461,9 @@ lemma lapMatrix_boxProd_eigenvector
 -- imply
   ((G □ H).lapMatrix ℝ).mulVec (vecTensor v w) = (eigG + eigH) • vecTensor v w := by
 -- proof
-  rw [lapMatrix_boxProd_eq_kronecker_sum]
-  exact kronecker_sum_eigenvector (A := G.lapMatrix ℝ) (B := H.lapMatrix ℝ) (v := v) (w := w) (eigA := eigG) (eigB := eigH) hv hw
-
-end GraphProductSpectrum
+  rw [lapMatrix_boxProd_eq_kronecker_sum_path]
+  exact kronecker_sum_eigenvector_path (A := G.lapMatrix ℝ) (B := H.lapMatrix ℝ) (v := v) (w := w) (eigA := eigG) (eigB := eigH) hv hw
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

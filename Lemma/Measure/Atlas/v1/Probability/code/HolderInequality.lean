@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory ENNReal NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [holder_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/HolderInequality.lean)
 -/
 @[path]
-lemma holder_inequality
+private lemma main
   [MeasurableSpace α]
   {μ : Measure α}
   {p q : ℝ}
@@ -33,3 +36,4 @@ lemma holder_inequality
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

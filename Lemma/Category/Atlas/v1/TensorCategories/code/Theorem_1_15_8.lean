@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.TensorCategories.code.UnitSemisimplicity.UnitSimple
-import Lemma.Category.Atlas.v1.TensorCategories.code.UnitSemisimplicity.UnitSimple
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.TensorCategories.code.UnitSemisimplicity.UnitSimple
+public import Lemma.Category.Atlas.v1.TensorCategories.code.UnitSemisimplicity.UnitSimple
 open CategoryTheory MonoidalCategory Limits
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [Theorem_1_15_8_unit_is_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Theorem_1_15_8.lean)
 -/
 @[path]
-lemma Theorem_1_15_8_unit_is_simple
+private lemma main
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -29,3 +32,4 @@ lemma Theorem_1_15_8_unit_is_simple
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

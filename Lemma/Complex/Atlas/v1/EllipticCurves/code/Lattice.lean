@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.Lattice.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.Lattice.Part2
 open Complex Module ZSpan Set ComplexLattice
 open Pointwise
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma linearIndependent
+private lemma main
   {L : ComplexLattice} :
 -- imply
   LinearIndependent ℝ ![L.ω₁, L.ω₂] :=
@@ -18,28 +21,46 @@ lemma linearIndependent
 
 
 variable (L : ComplexLattice)
+
+
+/--
+[linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev linearIndependent := @_root_.main
 /--
 [ω₁_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma ω₁_mem : L.ω₁ ∈ L.lattice :=
+private lemma ω₁_mem_path : L.ω₁ ∈ L.lattice :=
   L.ω₁_mem_lattice
 
 
 variable (L : ComplexLattice)
+
+
+/--
+[ω₁_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev ω₁_mem := @_root_.ω₁_mem_path
 /--
 [ω₂_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma ω₂_mem : L.ω₂ ∈ L.lattice :=
+private lemma ω₂_mem_path : L.ω₂ ∈ L.lattice :=
   L.ω₂_mem_lattice
+
+
+/--
+[ω₂_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev ω₂_mem := @_root_.ω₂_mem_path
 
 
 /--
 [finrank_eq_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma finrank_eq_two
+private lemma finrank_eq_two_path
   {L : ComplexLattice} :
 -- imply
   finrank ℤ L.lattice = 2 :=
@@ -48,10 +69,16 @@ lemma finrank_eq_two
 
 
 /--
+[finrank_eq_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev finrank_eq_two := @_root_.finrank_eq_two_path
+
+
+/--
 [isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma isClosed
+private lemma isClosed_path
   {L : ComplexLattice} :
 -- imply
   IsClosed (L.lattice : Set ℂ) :=
@@ -60,26 +87,38 @@ lemma isClosed
 
 
 /--
+[isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev isClosed := @_root_.isClosed_path
+
+
+/--
 [linearIndependent_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma linearIndependent_int
+private lemma linearIndependent_int_path
   {L : ComplexLattice} :
 -- imply
   ∀ (a b : ℤ), a • L.ω₁ + b • L.ω₂ = 0 → a = 0 ∧ b = 0 := by
 -- proof
   intro a b h
-  have hli := LinearIndependent.pair_iff.mp (linearIndependent (L := L)) (a : ℝ) (b : ℝ)
+  have hli := LinearIndependent.pair_iff.mp (main (L := L)) (a : ℝ) (b : ℝ)
   rw [Int.cast_smul_eq_zsmul ℝ, Int.cast_smul_eq_zsmul ℝ] at hli
   obtain ⟨ha, hb⟩ := hli h
   exact ⟨by exact_mod_cast ha, by exact_mod_cast hb⟩
 
 
 /--
+[linearIndependent_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev linearIndependent_int := @_root_.linearIndependent_int_path
+
+
+/--
 [isHomothetic_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma isHomothetic_refl
+private lemma isHomothetic_refl_path
   {L : ComplexLattice} :
 -- imply
   IsHomothetic L L :=
@@ -88,10 +127,16 @@ lemma isHomothetic_refl
 
 
 /--
+[isHomothetic_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev isHomothetic_refl := @_root_.isHomothetic_refl_path
+
+
+/--
 [isHomothetic_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma isHomothetic_symm
+private lemma isHomothetic_symm_path
   {L L' : ComplexLattice}
 -- given
   (h : IsHomothetic L L') :
@@ -103,10 +148,16 @@ lemma isHomothetic_symm
 
 
 /--
+[isHomothetic_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev isHomothetic_symm := @_root_.isHomothetic_symm_path
+
+
+/--
 [isHomothetic_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma isHomothetic_trans
+private lemma isHomothetic_trans_path
   {L₁ L₂ L₃ : ComplexLattice}
 -- given
   (h₁₂ : IsHomothetic L₁ L₂)
@@ -120,21 +171,33 @@ lemma isHomothetic_trans
 
 
 /--
+[isHomothetic_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev isHomothetic_trans := @_root_.isHomothetic_trans_path
+
+
+/--
 [isHomothetic_equivalence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma isHomothetic_equivalence :
+private lemma isHomothetic_equivalence_path :
 -- imply
   Equivalence IsHomothetic :=
 -- proof
-  ⟨fun _ => isHomothetic_refl, isHomothetic_symm, isHomothetic_trans⟩
+  ⟨fun _ => isHomothetic_refl_path, isHomothetic_symm_path, isHomothetic_trans_path⟩
+
+
+/--
+[isHomothetic_equivalence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev isHomothetic_equivalence := @_root_.isHomothetic_equivalence_path
 
 
 /--
 [discriminantLattice_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma discriminantLattice_def
+private lemma discriminantLattice_def_path
   {L : ComplexLattice} :
 -- imply
   L.discriminantLattice = L.g₂ ^ 3 - 27 * L.g₃ ^ 2 :=
@@ -143,10 +206,16 @@ lemma discriminantLattice_def
 
 
 /--
+[discriminantLattice_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev discriminantLattice_def := @_root_.discriminantLattice_def_path
+
+
+/--
 [jInvariantLattice_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma jInvariantLattice_def
+private lemma jInvariantLattice_def_path
   {L : ComplexLattice} :
 -- imply
   L.jInvariantLattice = 1728 * L.g₂ ^ 3 / (L.g₂ ^ 3 - 27 * L.g₃ ^ 2) :=
@@ -155,10 +224,16 @@ lemma jInvariantLattice_def
 
 
 /--
+[jInvariantLattice_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev jInvariantLattice_def := @_root_.jInvariantLattice_def_path
+
+
+/--
 [fundamentalParallelogram_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma fundamentalParallelogram_zero
+private lemma fundamentalParallelogram_zero_path
   {L : ComplexLattice} :
 -- imply
   fundamentalParallelogram L 0 = ZSpan.fundamentalDomain L.basis := by
@@ -167,10 +242,16 @@ lemma fundamentalParallelogram_zero
 
 
 /--
+[fundamentalParallelogram_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev fundamentalParallelogram_zero := @_root_.fundamentalParallelogram_zero_path
+
+
+/--
 [basis_repr_omega](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma basis_repr_omega
+private lemma basis_repr_omega_path
   {L : ComplexLattice}
   {t₁ t₂ : ℝ}
   {i : Fin 2} :
@@ -185,10 +266,16 @@ lemma basis_repr_omega
 
 
 /--
+[basis_repr_omega](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev basis_repr_omega := @_root_.basis_repr_omega_path
+
+
+/--
 [mem_fundamentalParallelogram_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-lemma mem_fundamentalParallelogram_iff
+private lemma mem_fundamentalParallelogram_iff_path
   {L : ComplexLattice}
   {α z : ℂ} :
 -- imply
@@ -209,15 +296,21 @@ lemma mem_fundamentalParallelogram_iff
     ring
   · rintro ⟨t₁, t₂, ht₁0, ht₁1, ht₂0, ht₂1, rfl⟩
     refine ⟨t₁ • L.ω₁ + t₂ • L.ω₂, fun i => ?_, by ring⟩
-    rw [basis_repr_omega (L := L)]
+    rw [basis_repr_omega_path (L := L)]
     fin_cases i <;> simp <;> constructor <;> linarith
+
+
+/--
+[mem_fundamentalParallelogram_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
+-/
+public abbrev mem_fundamentalParallelogram_iff := @_root_.mem_fundamentalParallelogram_iff_path
 
 
 /--
 [mem_lattice_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Lattice.lean)
 -/
 @[path]
-private lemma mem_lattice_iff_eq
+private lemma mem_lattice_iff_eq_path
   {L : ComplexLattice}
   {x : ℂ} :
 -- imply
@@ -227,4 +320,4 @@ private lemma mem_lattice_iff_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

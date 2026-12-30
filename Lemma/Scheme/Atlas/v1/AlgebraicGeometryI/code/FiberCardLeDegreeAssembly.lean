@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraicGeometryI.code.FiberCardLeDegreeAssembly
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.FiberCardLeDegreeAssembly
 open Module Ideal Polynomial FiberDegreeBound
 open scoped Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [lec6_lemma13_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberCardLeDegreeAssembly.lean)
 -/
 @[path]
-lemma lec6_lemma13_chain
+private lemma main
   [Field K]
   [Field L]
   [Algebra K L]
@@ -21,11 +24,17 @@ lemma lec6_lemma13_chain
   (card_roots_le_deg (minpoly K α)).trans (minpoly_natDegree_le_finrank α)
 attribute [local instance] FractionRing.liftAlgebra FractionRing.isScalarTower_liftAlgebra
 
+
+/--
+[lec6_lemma13_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberCardLeDegreeAssembly.lean)
+-/
+public abbrev lec6_lemma13_chain := @_root_.main
+
 /--
 [lec6_lemma13_fiber_card_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberCardLeDegreeAssembly.lean)
 -/
 @[path]
-lemma lec6_lemma13_fiber_card_le_degree
+private lemma lec6_lemma13_fiber_card_le_degree_path
   [CommRing B]
   [IsDomain B]
   [IsNoetherianRing B]
@@ -42,11 +51,17 @@ lemma lec6_lemma13_fiber_card_le_degree
 -- proof
   lec6_fiber_card_le_degree_general 𝔭
 
+
+/--
+[lec6_lemma13_fiber_card_le_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberCardLeDegreeAssembly.lean)
+-/
+public abbrev lec6_lemma13_fiber_card_le_degree := @_root_.lec6_lemma13_fiber_card_le_degree_path
+
 /--
 [lec6_lemma13_dedekind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberCardLeDegreeAssembly.lean)
 -/
 @[path]
-lemma lec6_lemma13_dedekind
+private lemma lec6_lemma13_dedekind_path
   [CommRing R]
   [CommRing S]
   [IsDedekindDomain R]
@@ -74,11 +89,17 @@ lemma lec6_lemma13_dedekind
 -- proof
   fdb_fiber_card_le_degree K L hp0
 
+
+/--
+[lec6_lemma13_dedekind](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberCardLeDegreeAssembly.lean)
+-/
+public abbrev lec6_lemma13_dedekind := @_root_.lec6_lemma13_dedekind_path
+
 /--
 [lec6_degree_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiberCardLeDegreeAssembly.lean)
 -/
 @[path]
-lemma lec6_degree_eq_finrank
+private lemma lec6_degree_eq_finrank_path
   {B A : Type*}
   [CommRing B]
   [IsDomain B]
@@ -94,3 +115,4 @@ lemma lec6_degree_eq_finrank
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

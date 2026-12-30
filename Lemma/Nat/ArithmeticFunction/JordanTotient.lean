@@ -1,46 +1,55 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.ArithmeticFunction.JordanTotient
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.ArithmeticFunction.JordanTotient
 open ArithmeticFunction
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ArithmeticFunction
 
 /--
 [jordanTotient_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_zero
+private lemma main
   {k : ℕ} :
 -- imply
   jordanTotient k 0 = 0 :=
 -- proof
   rfl
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_zero := @_root_.main
+
+
 
 /--
 [jordanTotient_apply_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_apply_one
+private lemma jordanTotient_apply_one_path
   (k : ℕ) :
 -- imply
   jordanTotient k 1 = 1 := by
 -- proof
   simp [jordanTotient, Nat.primeFactors_one]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_apply_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_apply_one := @_root_.jordanTotient_apply_one_path
+
+
 
 /--
 [jordanTotient_eq_prod_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_eq_prod_factorization
+private lemma jordanTotient_eq_prod_factorization_path
   {k n : ℕ}
 -- given
   (hn : n ≠ 0) :
@@ -51,15 +60,19 @@ lemma jordanTotient_eq_prod_factorization
   unfold jordanTotient
   simp [hn]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_eq_prod_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_eq_prod_factorization := @_root_.jordanTotient_eq_prod_factorization_path
+
+
 
 /--
 [jordanTotient_prime_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_prime_pow
+private lemma jordanTotient_prime_pow_path
   {k p e : ℕ}
 -- given
   (hp : p.Prime)
@@ -71,42 +84,50 @@ lemma jordanTotient_prime_pow
   have hne : p ^ e ≠ 0 := pow_ne_zero _ hp.ne_zero
   have hset : (p ^ e).primeFactors = {p} :=
     Nat.primeFactors_prime_pow he.ne' hp
-  rw [jordanTotient_eq_prod_factorization hne, hset,
+  rw [jordanTotient_eq_prod_factorization_path hne, hset,
     Finset.prod_singleton, Nat.factorization_pow_self hp]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_prime_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_prime_pow := @_root_.jordanTotient_prime_pow_path
+
+
 
 /--
 [jordanTotient_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_prime
+private lemma jordanTotient_prime_path
   {k p : ℕ}
 -- given
   (hp : p.Prime) :
 -- imply
   jordanTotient k p = p ^ k - 1 := by
 -- proof
-  have h1 := jordanTotient_prime_pow (k := k) hp one_pos
+  have h1 := jordanTotient_prime_pow_path (k := k) hp one_pos
   simpa [pow_one] using h1
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_prime := @_root_.jordanTotient_prime_path
+
+
 
 /--
 [isMultiplicative_jordanTotient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma isMultiplicative_jordanTotient
+private lemma isMultiplicative_jordanTotient_path
   (k : ℕ) :
 -- imply
   IsMultiplicative (jordanTotient k) := by
 -- proof
   refine IsMultiplicative.iff_ne_zero.2 ⟨?_, ?_⟩
-  · exact jordanTotient_apply_one k
+  · exact jordanTotient_apply_one_path k
   · intro m n hm hn hmn
     have hmn_ne : m * n ≠ 0 := mul_ne_zero hm hn
     have hunion : (m * n).primeFactors =
@@ -152,9 +173,9 @@ lemma isMultiplicative_jordanTotient
             hprime.mem_primeFactors hpdvd hm
           exact Finset.disjoint_left.mp hdisj hpm hpn)
       rw [h1, hz, zero_add]
-    rw [jordanTotient_eq_prod_factorization hmn_ne,
-      jordanTotient_eq_prod_factorization hm,
-      jordanTotient_eq_prod_factorization hn, hunion,
+    rw [jordanTotient_eq_prod_factorization_path hmn_ne,
+      jordanTotient_eq_prod_factorization_path hm,
+      jordanTotient_eq_prod_factorization_path hn, hunion,
       Finset.prod_union hdisj]
     congr 1
     · apply Finset.prod_congr rfl
@@ -164,23 +185,27 @@ lemma isMultiplicative_jordanTotient
       intro p hpn
       rw [hfact_n p hpn]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[isMultiplicative_jordanTotient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.isMultiplicative_jordanTotient := @_root_.isMultiplicative_jordanTotient_path
+
+
 
 /--
 [jordanTotient_one_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_one_apply
+private lemma jordanTotient_one_apply_path
   {n : ℕ} :
 -- imply
   jordanTotient 1 n = n.totient := by
 -- proof
   by_cases hn : n = 0
   · subst hn
-    rw [jordanTotient_zero, Nat.totient_zero]
-  · have hJ := jordanTotient_eq_prod_factorization (k := 1) hn
+    rw [main, Nat.totient_zero]
+  · have hJ := jordanTotient_eq_prod_factorization_path (k := 1) hn
     have hT := Nat.totient_eq_prod_factorization hn
     have hsup : n.factorization.support = n.primeFactors :=
       n.support_factorization
@@ -193,15 +218,19 @@ lemma jordanTotient_one_apply
     intro p _
     simp [pow_one]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_one_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_one_apply := @_root_.jordanTotient_one_apply_path
+
+
 
 /--
 [jordanTotient_conv_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-private lemma jordanTotient_conv_eq_sum {k n : ℕ} (hn : n ≠ 0) :
+private lemma jordanTotient_conv_eq_sum_path {k n : ℕ} (hn : n ≠ 0) :
   (((pow k : ArithmeticFunction ℕ) : ArithmeticFunction ℤ) * moebius) n =
     ∑ d ∈ n.divisors, moebius (n / d) * (d : ℤ) ^ k := by
   have h1 : ((((pow k : ArithmeticFunction ℕ) : ArithmeticFunction ℤ) * moebius) n) =
@@ -230,20 +259,24 @@ private lemma jordanTotient_conv_eq_sum {k n : ℕ} (hn : n ≠ 0) :
     moebius (n / d)) = _
   rw [hpow, mul_comm]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_conv_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_conv_eq_sum := @_root_.jordanTotient_conv_eq_sum_path
+
+
 
 /--
 [jordanTotient_prime_conv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-private lemma jordanTotient_prime_conv_eq {k p e : ℕ} (hp : p.Prime) :
+private lemma jordanTotient_prime_conv_eq_path {k p e : ℕ} (hp : p.Prime) :
   (((pow k : ArithmeticFunction ℕ) : ArithmeticFunction ℤ) * moebius) (p ^ (e + 1)) =
     ((jordanTotient k (p ^ (e + 1)) : ℕ) : ℤ) := by
   have hne : p ^ (e + 1) ≠ 0 := pow_ne_zero _ hp.ne_zero
   have hppos : 0 < p := hp.pos
-  have hJ := jordanTotient_prime_pow (k := k) hp (by omega : 0 < e + 1)
+  have hJ := jordanTotient_prime_pow_path (k := k) hp (by omega : 0 < e + 1)
   have h1k : 1 ≤ p ^ k := Nat.one_le_pow k p hppos
   have hcast : ((p ^ (k * e) * (p ^ k - 1) : ℕ) : ℤ) =
     (p : ℤ) ^ (k * e) * ((p : ℤ) ^ k - 1) := by
@@ -275,7 +308,7 @@ private lemma jordanTotient_prime_conv_eq {k p e : ℕ} (hp : p.Prime) :
     rw [Nat.cast_pow, ← pow_mul]
   have hexp1 : (e + 1) * k = e * k + k := by ring
   have hexp2 : k * e = e * k := by ring
-  rw [hJ, hsub, hcast, jordanTotient_conv_eq_sum hne,
+  rw [hJ, hsub, hcast, jordanTotient_conv_eq_sum_path hne,
     Nat.sum_divisors_prime_pow hp,
     Finset.sum_range_succ, Finset.sum_range_succ,
     Finset.sum_eq_zero hvanish, zero_add, hfe1, hfe, hmoeb_one,
@@ -283,15 +316,19 @@ private lemma jordanTotient_prime_conv_eq {k p e : ℕ} (hp : p.Prime) :
     hexp2, pow_add]
   ring
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_prime_conv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_prime_conv_eq := @_root_.jordanTotient_prime_conv_eq_path
+
+
 
 /--
 [jordanTotient_eq_sum_moebius](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_eq_sum_moebius
+private lemma jordanTotient_eq_sum_moebius_path
   {k n : ℕ}
 -- given
   (hn : n ≠ 0) :
@@ -301,7 +338,7 @@ lemma jordanTotient_eq_sum_moebius
 -- proof
   have hJ : IsMultiplicative
     (((jordanTotient k : ArithmeticFunction ℕ) : ArithmeticFunction ℤ)) :=
-    (isMultiplicative_jordanTotient k).natCast
+    (isMultiplicative_jordanTotient_path k).natCast
   have hF : IsMultiplicative
     ((((pow k : ArithmeticFunction ℕ) : ArithmeticFunction ℤ)) * moebius) :=
     IsMultiplicative.mul (isMultiplicative_pow.natCast) isMultiplicative_moebius
@@ -313,24 +350,28 @@ lemma jordanTotient_eq_sum_moebius
     · subst hi
       rw [pow_zero, hJ.map_one, hF.map_one]
     · obtain ⟨e, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi
-      exact (jordanTotient_prime_conv_eq hp).symm
+      exact (jordanTotient_prime_conv_eq_path hp).symm
   calc ((jordanTotient k n : ℕ) : ℤ)
     = ((((jordanTotient k : ArithmeticFunction ℕ) :
       ArithmeticFunction ℤ)) n) := rfl
     _ = (((((pow k : ArithmeticFunction ℕ) : ArithmeticFunction ℤ)) *
       moebius) n) := by rw [hEq]
     _ = ∑ d ∈ n.divisors, moebius (n / d) * (d : ℤ) ^ k :=
-      jordanTotient_conv_eq_sum hn
+      jordanTotient_conv_eq_sum_path hn
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_eq_sum_moebius](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_eq_sum_moebius := @_root_.jordanTotient_eq_sum_moebius_path
+
+
 
 /--
 [jordanTotient_mul_prod_primeFactors_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_mul_prod_primeFactors_pow
+private lemma jordanTotient_mul_prod_primeFactors_pow_path
   {k n : ℕ}
 -- given
   (hn : n ≠ 0) :
@@ -338,7 +379,7 @@ lemma jordanTotient_mul_prod_primeFactors_pow
   jordanTotient k n * ∏ p ∈ n.primeFactors, p ^ k =
     n ^ k * ∏ p ∈ n.primeFactors, (p ^ k - 1) := by
 -- proof
-  rw [jordanTotient_eq_prod_factorization hn]
+  rw [jordanTotient_eq_prod_factorization_path hn]
   have hprod := Nat.prod_primeFactors_pow_factorization hn
   have hnk : (∏ p ∈ n.primeFactors, p ^ n.factorization p) ^ k =
     ∏ p ∈ n.primeFactors, (p ^ n.factorization p) ^ k :=
@@ -362,15 +403,19 @@ lemma jordanTotient_mul_prod_primeFactors_pow
         ring
     _ = (p ^ n.factorization p) ^ k * (p ^ k - 1) := by rw [hpow]
 
-end ArithmeticFunction
 
-namespace ArithmeticFunction
+/--
+[jordanTotient_mul_prod_primeFactors_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
+-/
+public abbrev ArithmeticFunction.jordanTotient_mul_prod_primeFactors_pow := @_root_.jordanTotient_mul_prod_primeFactors_pow_path
+
+
 
 /--
 [jordanTotient_eq_rational_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ArithmeticFunction/JordanTotient.lean)
 -/
 @[path]
-lemma jordanTotient_eq_rational_prod
+private lemma jordanTotient_eq_rational_prod_path
   {k n : ℕ}
 -- given
   (hn : n ≠ 0) :
@@ -379,7 +424,7 @@ lemma jordanTotient_eq_rational_prod
     (n : ℚ) ^ k *
     ∏ p ∈ n.primeFactors, (1 - 1 / (p : ℚ) ^ k) := by
 -- proof
-  have hclear := jordanTotient_mul_prod_primeFactors_pow (k := k) hn
+  have hclear := jordanTotient_mul_prod_primeFactors_pow_path (k := k) hn
   have hcast : ((jordanTotient k n : ℕ) : ℚ) *
     ∏ p ∈ n.primeFactors, (p : ℚ) ^ k =
     (n : ℚ) ^ k *
@@ -422,8 +467,6 @@ lemma jordanTotient_eq_rational_prod
         Finset.prod_div_distrib _ _
   rwa [hprod_eq, ← mul_div_assoc, eq_div_iff hne_prod]
 
-end ArithmeticFunction
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

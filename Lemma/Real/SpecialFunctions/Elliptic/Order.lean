@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.SpecialFunctions.Elliptic.Order
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.SpecialFunctions.Elliptic.Order
 open PeriodPair
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PeriodPair
 
 /--
 [poleMultiplicity_eq_zero_of_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma poleMultiplicity_eq_zero_of_nonneg
+private lemma main
   {f : ℂ → ℂ}
   {z : ℂ}
 -- given
@@ -25,15 +26,18 @@ lemma poleMultiplicity_eq_zero_of_nonneg
     rw [WithTop.untop₀_coe]
     exact Int.toNat_eq_zero.mpr (neg_nonpos.mpr (by exact_mod_cast h' ▸ h))
 
-end PeriodPair
 
-namespace PeriodPair
+/--
+[poleMultiplicity_eq_zero_of_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
+-/
+public abbrev PeriodPair.poleMultiplicity_eq_zero_of_nonneg := @_root_.main
+
 
 /--
 [mem_poleSetInFundamentalParallelogram_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma mem_poleSetInFundamentalParallelogram_iff
+private lemma mem_poleSetInFundamentalParallelogram_iff_path
   {L : PeriodPair}
   {f : ℂ → ℂ}
   {α z : ℂ} :
@@ -43,15 +47,18 @@ lemma mem_poleSetInFundamentalParallelogram_iff
 -- proof
   Iff.rfl
 
-end PeriodPair
 
-namespace PeriodPair
+/--
+[mem_poleSetInFundamentalParallelogram_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
+-/
+public abbrev PeriodPair.mem_poleSetInFundamentalParallelogram_iff := @_root_.mem_poleSetInFundamentalParallelogram_iff_path
+
 
 /--
 [ellipticOrder_eq_orderInFundamentalParallelogram_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma ellipticOrder_eq_orderInFundamentalParallelogram_zero
+private lemma ellipticOrder_eq_orderInFundamentalParallelogram_zero_path
   {L : PeriodPair}
   {f : ℂ → ℂ}
 -- given
@@ -61,15 +68,18 @@ lemma ellipticOrder_eq_orderInFundamentalParallelogram_zero
 -- proof
   rfl
 
-end PeriodPair
 
-namespace PeriodPair
+/--
+[ellipticOrder_eq_orderInFundamentalParallelogram_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
+-/
+public abbrev PeriodPair.ellipticOrder_eq_orderInFundamentalParallelogram_zero := @_root_.ellipticOrder_eq_orderInFundamentalParallelogram_zero_path
+
 
 /--
 [poleMultiplicity_const](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma poleMultiplicity_const
+private lemma poleMultiplicity_const_path
   {c z : ℂ} :
 -- imply
   poleMultiplicity (fun _ => c) z = 0 := by
@@ -79,15 +89,20 @@ lemma poleMultiplicity_const
     simp [poleMultiplicity, meromorphicOrderAt_const]
   · have h : (0 : WithTop ℤ) ≤ meromorphicOrderAt (fun _ => c) z := by
     simp [meromorphicOrderAt_const, hc]
-    exact poleMultiplicity_eq_zero_of_nonneg h
+    exact main h
 
-end PeriodPair
+
+/--
+[poleMultiplicity_const](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
+-/
+public abbrev PeriodPair.poleMultiplicity_const := @_root_.poleMultiplicity_const_path
+
 
 /--
 [poleMultiplicity_eq_zero_of_not_meromorphicAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma poleMultiplicity_eq_zero_of_not_meromorphicAt
+private lemma poleMultiplicity_eq_zero_of_not_meromorphicAt_path
   {f : ℂ → ℂ}
   {z : ℂ}
 -- given
@@ -99,13 +114,17 @@ lemma poleMultiplicity_eq_zero_of_not_meromorphicAt
   rfl
 
 
-namespace PeriodPair
+/--
+[poleMultiplicity_eq_zero_of_not_meromorphicAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
+-/
+public abbrev poleMultiplicity_eq_zero_of_not_meromorphicAt := @_root_.poleMultiplicity_eq_zero_of_not_meromorphicAt_path
+
 
 /--
 [poleMultiplicity_ne_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma poleMultiplicity_ne_zero_iff
+private lemma poleMultiplicity_ne_zero_iff_path
   {f : ℂ → ℂ}
   {z : ℂ} :
 -- imply
@@ -115,7 +134,7 @@ lemma poleMultiplicity_ne_zero_iff
   · intro hne
     by_contra hge
     push Not at hge
-    exact hne (poleMultiplicity_eq_zero_of_nonneg hge)
+    exact hne (main hge)
   · intro hlt hcon
     unfold poleMultiplicity at hcon
     rw [Int.toNat_eq_zero] at hcon
@@ -128,15 +147,18 @@ lemma poleMultiplicity_ne_zero_iff
       hcoe ▸ (by exact_mod_cast hle)
     exact not_lt_of_ge hle' hlt
 
-end PeriodPair
 
-namespace PeriodPair
+/--
+[poleMultiplicity_ne_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
+-/
+public abbrev PeriodPair.poleMultiplicity_ne_zero_iff := @_root_.poleMultiplicity_ne_zero_iff_path
+
 
 /--
 [poleMultiplicity_eq_neg_divisor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma poleMultiplicity_eq_neg_divisor
+private lemma poleMultiplicity_eq_neg_divisor_path
   {f : ℂ → ℂ}
   {U : Set ℂ}
   {z : ℂ}
@@ -149,15 +171,18 @@ lemma poleMultiplicity_eq_neg_divisor
   rw [hf.divisor_apply hz]
   rfl
 
-end PeriodPair
 
-namespace PeriodPair
+/--
+[poleMultiplicity_eq_neg_divisor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
+-/
+public abbrev PeriodPair.poleMultiplicity_eq_neg_divisor := @_root_.poleMultiplicity_eq_neg_divisor_path
+
 
 /--
 [isBounded_fundamentalParallelogram](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma isBounded_fundamentalParallelogram
+private lemma isBounded_fundamentalParallelogram_path
   {L : PeriodPair}
   {α : ℂ} :
 -- imply
@@ -176,15 +201,18 @@ lemma isBounded_fundamentalParallelogram
     fun_prop
   exact (isCompact_Icc.prod isCompact_Icc |>.image hcont).isBounded.subset hsub
 
-end PeriodPair
 
-namespace PeriodPair
+/--
+[isBounded_fundamentalParallelogram](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
+-/
+public abbrev PeriodPair.isBounded_fundamentalParallelogram := @_root_.isBounded_fundamentalParallelogram_path
+
 
 /--
 [poleSetInFundamentalParallelogram_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/Order.lean)
 -/
 @[path]
-lemma poleSetInFundamentalParallelogram_finite
+private lemma poleSetInFundamentalParallelogram_finite_path
   {L : PeriodPair}
   {f : ℂ → ℂ}
   {α : ℂ}
@@ -198,7 +226,7 @@ lemma poleSetInFundamentalParallelogram_finite
   have hfin := hU.divisor_support_finite_of_subset (isCompact_closedBall 0 R) hR
   refine hfin.subset ?_
   intro z hz
-  rw [mem_poleSetInFundamentalParallelogram_iff] at hz
+  rw [mem_poleSetInFundamentalParallelogram_iff_path] at hz
   obtain ⟨hzFP, hmult⟩ := hz
   have hlt : meromorphicOrderAt f z < 0 := poleMultiplicity_ne_zero_iff.mp hmult
   rw [Function.mem_support]
@@ -211,8 +239,6 @@ lemma poleSetInFundamentalParallelogram_finite
   · rw [htop'] at hlt
     exact not_top_lt hlt
 
-end PeriodPair
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

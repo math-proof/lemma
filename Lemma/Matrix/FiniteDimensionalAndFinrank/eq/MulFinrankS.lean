@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraNotes.code.FieldExtensions
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraNotes.code.FieldExtensions
 open FieldExtensions
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FieldExtensions
 
 /--
 [tower_law](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
 -/
 @[path]
-lemma tower_law
+private lemma main
   {F E K : Type*}
   [Field F]
   [Field E]
@@ -26,15 +27,19 @@ lemma tower_law
 -- proof
   ⟨FiniteDimensional.trans F E K, (Module.finrank_mul_finrank F E K).symm⟩
 
-end FieldExtensions
 
-namespace FieldExtensions
+/--
+[tower_law](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
+-/
+public abbrev FieldExtensions.tower_law := @_root_.main
+
+
 
 /--
 [finiteDimensional_tower_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
 -/
 @[path]
-lemma finiteDimensional_tower_iff
+private lemma finiteDimensional_tower_iff_path
   {K F E : Type*}
   [Field K]
   [Field F]
@@ -53,15 +58,19 @@ lemma finiteDimensional_tower_iff
   · intro ⟨h1, h2⟩
     exact FiniteDimensional.trans K F E
 
-end FieldExtensions
 
-namespace FieldExtensions
+/--
+[finiteDimensional_tower_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
+-/
+public abbrev FieldExtensions.finiteDimensional_tower_iff := @_root_.finiteDimensional_tower_iff_path
+
+
 
 /--
 [algebraic_operations](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
 -/
 @[path]
-lemma algebraic_operations
+private lemma algebraic_operations_path
   [Field K]
   [Field L]
   [Algebra K L]
@@ -74,15 +83,19 @@ lemma algebraic_operations
 -- proof
   ⟨hα.add hβ, hα.mul hβ, div_eq_mul_inv α β ▸ hα.mul (IsAlgebraic.inv_iff.mpr hβ)⟩
 
-end FieldExtensions
 
-namespace FieldExtensions
+/--
+[algebraic_operations](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
+-/
+public abbrev FieldExtensions.algebraic_operations := @_root_.algebraic_operations_path
+
+
 
 /--
 [isAlgebraic_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
 -/
 @[path]
-lemma isAlgebraic_def
+private lemma isAlgebraic_def_path
   [Field K]
   [Field L]
   [Algebra K L]
@@ -92,15 +105,19 @@ lemma isAlgebraic_def
 -- proof
   Iff.rfl
 
-end FieldExtensions
 
-namespace FieldExtensions
+/--
+[isAlgebraic_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
+-/
+public abbrev FieldExtensions.isAlgebraic_def := @_root_.isAlgebraic_def_path
+
+
 
 /--
 [isAlgebraic_iff_adjoin_finiteDimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/FieldExtensions.lean)
 -/
 @[path]
-lemma isAlgebraic_iff_adjoin_finiteDimensional
+private lemma isAlgebraic_iff_adjoin_finiteDimensional_path
   [Field K]
   [Field L]
   [Algebra K L]
@@ -117,7 +134,6 @@ lemma isAlgebraic_iff_adjoin_finiteDimensional
     exact hcast ▸ (IsIntegral.map
       (IsScalarTower.toAlgHom K (IntermediateField.adjoin K {α}) L) hgen)
 
-end FieldExtensions
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

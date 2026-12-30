@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory ProbabilityTheory Finset ENNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [measurable_of_isStoppingTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma measurable_of_isStoppingTime
+private lemma main
   {m : MeasurableSpace Ω}
   {f : Filtration ℕ m}
   {T : Ω → ℕ}
@@ -20,11 +23,17 @@ lemma measurable_of_isStoppingTime
   intro ω
   exact (f.le (T ω)) _ (by convert hT.measurableSet_eq (T ω) using 1; ext x; simp)
 
+
+/--
+[measurable_of_isStoppingTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev measurable_of_isStoppingTime := @_root_.main
+
 /--
 [tsum_measure_gt_eq_lintegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma tsum_measure_gt_eq_lintegral
+private lemma tsum_measure_gt_eq_lintegral_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   {T : Ω → ℕ}
@@ -50,11 +59,17 @@ lemma tsum_measure_gt_eq_lintegral
         rw [lintegral_tsum (fun i => (measurable_const.indicator (hmeas i)).aemeasurable)]
       _ = ∫⁻ ω, (T ω : ENNReal) ∂μ := by congr 1; ext ω; exact (key ω).symm
 
+
+/--
+[tsum_measure_gt_eq_lintegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev tsum_measure_gt_eq_lintegral := @_root_.tsum_measure_gt_eq_lintegral_path
+
 /--
 [nat_eq_tsum_indicator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma nat_eq_tsum_indicator
+private lemma nat_eq_tsum_indicator_path
 -- given
   (k : ℕ) :
 -- imply
@@ -67,11 +82,17 @@ lemma nat_eq_tsum_indicator
   rw [Finset.sum_congr rfl (fun x hx => ite_eq_left (Finset.mem_range.mp hx)),
     Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
 
+
+/--
+[nat_eq_tsum_indicator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev nat_eq_tsum_indicator := @_root_.nat_eq_tsum_indicator_path
+
 /--
 [integral_nat_eq_tsum_prob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma integral_nat_eq_tsum_prob
+private lemma integral_nat_eq_tsum_prob_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -83,7 +104,7 @@ lemma integral_nat_eq_tsum_prob
   ∫ ω, (T ω : ℝ) ∂μ = ∑' n, (μ {ω | n < T ω}).toReal := by
 -- proof
   have heq : (fun ω => (T ω : ℝ)) = fun ω => ∑' n, (if n < T ω then (1 : ℝ) else 0) := by
-    ext ω; exact nat_eq_tsum_indicator (T ω)
+    ext ω; exact nat_eq_tsum_indicator_path (T ω)
   rw [heq]
   have hind : ∀ n, (fun ω => if n < T ω then (1 : ℝ) else 0) =
     Set.indicator {ω | n < T ω} (fun _ => 1) := by
@@ -97,17 +118,23 @@ lemma integral_nat_eq_tsum_prob
       Set.indicator {ω | i < T ω} (fun _ => (1 : ENNReal)) a := by
       intro i a; simp only [Set.indicator, Set.mem_ofPred_eq]; split_ifs with h <;> simp
     simp_rw [h1, lintegral_indicator (hmeas _), setLIntegral_one,
-      tsum_measure_gt_eq_lintegral hT_meas]
+      tsum_measure_gt_eq_lintegral_path hT_meas]
     have hfi : ∫⁻ ω, ‖(T ω : ℝ)‖ₑ ∂μ < ⊤ := hT_int.2
     rw [show (fun ω => ‖(T ω : ℝ)‖ₑ) = (fun ω => (T ω : ENNReal)) from ?_] at hfi
     · exact hfi.ne
     · ext ω; simp [enorm]
 
+
+/--
+[integral_nat_eq_tsum_prob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev integral_nat_eq_tsum_prob := @_root_.integral_nat_eq_tsum_prob_path
+
 /--
 [sum_range_eq_tsum_ite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma sum_range_eq_tsum_ite
+private lemma sum_range_eq_tsum_ite_path
 -- given
   (f : ℕ → ℝ)
   (n : ℕ) :
@@ -120,11 +147,17 @@ lemma sum_range_eq_tsum_ite
       simp [this])]
   exact Finset.sum_congr rfl (fun x hx => by simp [Finset.mem_range.mp hx])
 
+
+/--
+[sum_range_eq_tsum_ite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev sum_range_eq_tsum_ite := @_root_.sum_range_eq_tsum_ite_path
+
 /--
 [indepFun_indicator_of_indep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma indepFun_indicator_of_indep
+private lemma indepFun_indicator_of_indep_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   {g : Ω → ℝ}
@@ -154,11 +187,17 @@ lemma indepFun_indicator_of_indep
   · convert @MeasurableSet.empty Ω m'
     ext ω; simp [Set.indicator]; split_ifs <;> simp [*]
 
+
+/--
+[indepFun_indicator_of_indep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev indepFun_indicator_of_indep := @_root_.indepFun_indicator_of_indep_path
+
 /--
 [indep_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma indep_factor
+private lemma indep_factor_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -175,14 +214,14 @@ lemma indep_factor
   ∫ ω, (if n < T ω then X n ω else 0) ∂μ = (∫ ω, X n ω ∂μ) * (μ {ω | n < T ω}).toReal := by
 -- proof
   have hS : MeasurableSet {ω : Ω | n < T ω} := by
-    have hT_meas : Measurable T := measurable_of_isStoppingTime hT
+    have hT_meas : Measurable T := main hT
     exact hT_meas measurableSet_Ioi
   have heq_ind : (fun ω => if n < T ω then X n ω else 0) =
     fun ω => X n ω * Set.indicator {ω | n < T ω} (fun _ => (1 : ℝ)) ω := by
     ext ω; simp only [Set.indicator, Set.mem_ofPred_eq]; split_ifs with h <;> ring
   rw [heq_ind]
   have hindep : IndepFun (X n) (Set.indicator {ω | n < T ω} (fun _ => (1 : ℝ))) μ := by
-    apply indepFun_indicator_of_indep (hXf n)
+    apply indepFun_indicator_of_indep_path (hXf n)
     have key : {ω : Ω | n < T ω} = {ω | (fun ω => (T ω : WithTop ℕ)) ω ≤ ↑n}ᶜ := by
       ext ω; simp [not_le]
     rw [key]
@@ -196,11 +235,17 @@ lemma indep_factor
   rw [integral_indicator_const _ hS, smul_eq_mul, mul_one]
   rfl
 
+
+/--
+[indep_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev indep_factor := @_root_.indep_factor_path
+
 /--
 [lintegral_enorm_indicator_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma lintegral_enorm_indicator_le
+private lemma lintegral_enorm_indicator_le_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -228,7 +273,7 @@ lemma lintegral_enorm_indicator_le
     intro k
     exact indep_of_indep_of_le_left (hXf k)
       (fun s ⟨t, ht, hts⟩ => ⟨(‖·‖) ⁻¹' t, measurable_norm ht, hts⟩)
-  have hfactor := indep_factor hint_norm hiid_norm hT hXf_norm n
+  have hfactor := indep_factor_path hint_norm hiid_norm hT hXf_norm n
   have hmeas_set : MeasurableSet {ω : Ω | n < T ω} := hT_meas measurableSet_Ioi
   rw [show (fun ω => if n < T ω then ‖X n ω‖ else 0) =
     Set.indicator {ω | n < T ω} (fun ω => ‖X n ω‖) from by
@@ -245,11 +290,17 @@ lemma lintegral_enorm_indicator_le
   gcongr
   exact ofReal_toReal_le
 
+
+/--
+[lintegral_enorm_indicator_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev lintegral_enorm_indicator_le := @_root_.lintegral_enorm_indicator_le_path
+
 /--
 [summability_condition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma summability_condition
+private lemma summability_condition_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -266,7 +317,7 @@ lemma summability_condition
 -- imply
   ∑' (n : ℕ), ∫⁻ (a : Ω), ‖(if n < T a then X n a else 0)‖ₑ ∂μ ≠ ⊤ := by
 -- proof
-  have hT_meas : Measurable T := measurable_of_isStoppingTime hT
+  have hT_meas : Measurable T := main hT
   have h_rewrite : ∀ n a, ‖(if n < T a then X n a else 0)‖ₑ =
     Set.indicator {ω | n < T ω} (fun ω => ‖X n ω‖ₑ) a := by
     intro n a; simp only [Set.indicator, Set.mem_ofPred_eq]
@@ -274,23 +325,29 @@ lemma summability_condition
   simp_rw [h_rewrite]
   have hmeas : ∀ n, MeasurableSet {ω : Ω | n < T ω} := fun n => hT_meas measurableSet_Ioi
   simp_rw [lintegral_indicator (hmeas _)]
-  have key := fun n => lintegral_enorm_indicator_le hX_ind hX_int hX_iid hT hXf hT_meas n
+  have key := fun n => lintegral_enorm_indicator_le_path hX_ind hX_int hX_iid hT hXf hT_meas n
   have hbound_ne_top : ∑' n, (∫⁻ a, ‖X 0 a‖ₑ ∂μ) * μ {ω | n < T ω} ≠ ⊤ := by
     rw [ENNReal.tsum_mul_left]
     apply ENNReal.mul_ne_top
     · exact hX_int.2.ne
-    · rw [tsum_measure_gt_eq_lintegral hT_meas]
+    · rw [tsum_measure_gt_eq_lintegral_path hT_meas]
       have hfi : ∫⁻ ω, ‖(T ω : ℝ)‖ₑ ∂μ < ⊤ := hT_int.2
       rw [show (fun ω => ‖(T ω : ℝ)‖ₑ) = (fun ω => (T ω : ENNReal)) from by ext ω; simp [enorm]]
         at hfi
       exact hfi.ne
   exact ne_top_of_le_ne_top hbound_ne_top (ENNReal.tsum_le_tsum key)
 
+
+/--
+[summability_condition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev summability_condition := @_root_.summability_condition_path
+
 /--
 [aesm_summand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma aesm_summand
+private lemma aesm_summand_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   {X : ℕ → Ω → ℝ}
@@ -311,11 +368,17 @@ lemma aesm_summand
   rw [heq]
   exact hXn_aesm.indicator hset
 
+
+/--
+[aesm_summand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
+-/
+public abbrev aesm_summand := @_root_.aesm_summand_path
+
 /--
 [wald_equation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldEquation.lean)
 -/
 @[path]
-lemma wald_equation
+private lemma wald_equation_path
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -332,17 +395,17 @@ lemma wald_equation
 -- imply
   ∫ ω, (∑ i ∈ Finset.range (T ω), X i ω) ∂μ = (∫ ω, X 0 ω ∂μ) * (∫ ω, (T ω : ℝ) ∂μ) := by
 -- proof
-  have hT_meas : Measurable T := measurable_of_isStoppingTime hT
-  simp_rw [sum_range_eq_tsum_ite (fun i => X i _) (T _)]
+  have hT_meas : Measurable T := main hT
+  simp_rw [sum_range_eq_tsum_ite_path (fun i => X i _) (T _)]
   rw [integral_tsum
-    (fun n => aesm_summand hX_iid hX_int hT_meas n)
-    (summability_condition hX_ind hX_int hX_iid hT hXf hT_int)]
-  simp_rw [indep_factor hX_int hX_iid hT hXf]
+    (fun n => aesm_summand_path hX_iid hX_int hT_meas n)
+    (summability_condition_path hX_ind hX_int hX_iid hT hXf hT_int)]
+  simp_rw [indep_factor_path hX_int hX_iid hT hXf]
   simp_rw [(hX_iid _ 0).integral_eq]
   rw [tsum_mul_left]
   congr 1
-  exact (integral_nat_eq_tsum_prob hT_meas hT_int).symm
+  exact (integral_nat_eq_tsum_prob_path hT_meas hT_int).symm
 
 
 -- created on 2026-10-23
--- updated on 2026-11-05
+-- updated on 2026-12-30

@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.GraphContainers
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.GraphContainers
 open SimpleGraph Finset GraphContainers
 open scoped Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace GraphContainers
 
 /--
 [badEvent_subset_container_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/GraphContainers.lean)
 -/
 @[path]
-lemma badEvent_subset_container_union
+private lemma main
   {n : ℕ}
   {ε : ℝ}
   {𝒞 : Finset (SimpleGraph (Fin n))}
@@ -33,15 +34,18 @@ lemma badEvent_subset_container_union
   linarith [show (H.edgeFinset.card : ℝ) ≤ ((C ⊓ G).edgeFinset.card : ℝ) from by
     exact_mod_cast hcard]
 
-end GraphContainers
 
-namespace GraphContainers
+/--
+[badEvent_subset_container_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/GraphContainers.lean)
+-/
+public abbrev GraphContainers.badEvent_subset_container_union := @_root_.main
+
 
 /--
 [asymptotic_bound_pointwise](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/GraphContainers.lean)
 -/
 @[path]
-lemma asymptotic_bound_pointwise
+private lemma asymptotic_bound_pointwise_path
   {C c b : ℝ}
   {n : ℕ}
   {pn : ℝ}
@@ -70,15 +74,18 @@ lemma asymptotic_bound_pointwise
       _ = c * pn * (n : ℝ) ^ 2 := by rw [rpow_eq]
   linarith [step2, hlarge]
 
-end GraphContainers
 
-namespace GraphContainers
+/--
+[asymptotic_bound_pointwise](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/GraphContainers.lean)
+-/
+public abbrev GraphContainers.asymptotic_bound_pointwise := @_root_.asymptotic_bound_pointwise_path
+
 
 /--
 [exponent_tends_to_neg_inf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/GraphContainers.lean)
 -/
 @[path]
-lemma exponent_tends_to_neg_inf
+private lemma exponent_tends_to_neg_inf_path
   {C c : ℝ}
   {p : ℕ → ℝ}
 -- given
@@ -121,14 +128,13 @@ lemma exponent_tends_to_neg_inf
           mul_le_mul_of_nonneg_left h_log_ge (rpow_nonneg (Nat.cast_nonneg n) _)]
   obtain ⟨N2, hN2⟩ := hN2
   filter_upwards [Ioi_mem_atTop (max (max N1 N2) 2)] with n hn
-  exact asymptotic_bound_pointwise C c b hc n (p n)
+  exact asymptotic_bound_pointwise_path C c b hc n (p n)
     (by have := Set.mem_Ioi.mp hn; omega) (hN1 n (by have := Set.mem_Ioi.mp hn; omega))
     (hN2 n (by have := Set.mem_Ioi.mp hn; omega))
 /-- Mantel-in-random-graphs corollary: if $p_n n^{1/2}/\log n \to \infty$, then with
 probability tending to $1$ every triangle-free subgraph of $G(n, p_n)$ has at most
 $(1/4 + 2\varepsilon) p_n n^2$ edges. -/
-end
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

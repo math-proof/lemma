@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Class.Topology.CountablyMonolithic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Class.Topology.CountablyMonolithic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [hasCountableNetwork_of_secondCountable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/CountablyMonolithic.lean)
 -/
 @[path]
-lemma hasCountableNetwork_of_secondCountable
+private lemma main
   [TopologicalSpace X] [SecondCountableTopology X] :
 -- imply
   HasCountableNetwork X := by
@@ -20,4 +23,4 @@ lemma hasCountableNetwork_of_secondCountable
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

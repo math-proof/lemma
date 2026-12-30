@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.NumberTheoryI.code.LocalizationDedekind
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.NumberTheoryI.code.LocalizationDedekind
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [submodule_eq_iInf_localizedInField_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma submodule_eq_iInf_localizedInField_maximal
+private lemma main
   (A : Type*)
   [CommRing A]
   [IsDomain A]
@@ -38,11 +41,17 @@ lemma submodule_eq_iInf_localizedInField_maximal
     intro hx v
     exact ⟨x, hx, 1, v.asIdeal.primeCompl.one_mem', one_smul _ _⟩
 
+
+/--
+[submodule_eq_iInf_localizedInField_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev submodule_eq_iInf_localizedInField_maximal := @_root_.main
+
 /--
 [submodule_eq_iInf_localizedInField_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma submodule_eq_iInf_localizedInField_prime
+private lemma submodule_eq_iInf_localizedInField_prime_path
   (A : Type*)
   [CommRing A]
   [IsDomain A]
@@ -58,16 +67,22 @@ lemma submodule_eq_iInf_localizedInField_prime
   constructor
   ·
     intro hx
-    rw [← submodule_eq_iInf_localizedInField_maximal A K M, Submodule.mem_iInf]
+    rw [← main A K M, Submodule.mem_iInf]
     exact fun v => hx ⟨v.asIdeal, v.isMaximal.isPrime⟩
   · intro hx v
     exact ⟨x, hx, 1, v.asIdeal.primeCompl.one_mem', one_smul _ _⟩
+
+
+/--
+[submodule_eq_iInf_localizedInField_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev submodule_eq_iInf_localizedInField_prime := @_root_.submodule_eq_iInf_localizedInField_prime_path
 
 /--
 [submodule_eq_iInf_localizedInField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma submodule_eq_iInf_localizedInField
+private lemma submodule_eq_iInf_localizedInField_path
   (A : Type*)
   [CommRing A]
   [IsDomain A]
@@ -78,13 +93,19 @@ lemma submodule_eq_iInf_localizedInField
 -- imply
   (⨅ (v : MaximalSpectrum A), M.localizedInField v.asIdeal.primeCompl) = M ∧ (⨅ (v : PrimeSpectrum A), M.localizedInField v.asIdeal.primeCompl) = M :=
 -- proof
-  ⟨submodule_eq_iInf_localizedInField_maximal A K M, submodule_eq_iInf_localizedInField_prime A K M⟩
+  ⟨main A K M, submodule_eq_iInf_localizedInField_prime_path A K M⟩
+
+
+/--
+[submodule_eq_iInf_localizedInField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev submodule_eq_iInf_localizedInField := @_root_.submodule_eq_iInf_localizedInField_path
 
 /--
 [subalgebra_iInf_localization_maximal_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma subalgebra_iInf_localization_maximal_eq_bot
+private lemma subalgebra_iInf_localization_maximal_eq_bot_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -113,11 +134,17 @@ lemma subalgebra_iInf_localization_maximal_eq_bot
     exact ⟨y, 1, v.ne_top_iff_one.mp hv.ne_top, by rw [map_one, inv_one, mul_one]⟩
 set_option linter.unusedSectionVars false in
 
+
+/--
+[subalgebra_iInf_localization_maximal_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev subalgebra_iInf_localization_maximal_eq_bot := @_root_.subalgebra_iInf_localization_maximal_eq_bot_path
+
 /--
 [ideal_eq_iInf_comap_map_localization_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma ideal_eq_iInf_comap_map_localization_maximal
+private lemma ideal_eq_iInf_comap_map_localization_maximal_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -146,11 +173,17 @@ lemma ideal_eq_iInf_comap_map_localization_maximal
     exact Ideal.mem_map_of_mem _ hxI
 set_option linter.unusedSectionVars false in
 
+
+/--
+[ideal_eq_iInf_comap_map_localization_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev ideal_eq_iInf_comap_map_localization_maximal := @_root_.ideal_eq_iInf_comap_map_localization_maximal_path
+
 /--
 [ideal_eq_iInf_comap_map_localization_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma ideal_eq_iInf_comap_map_localization_prime
+private lemma ideal_eq_iInf_comap_map_localization_prime_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -163,7 +196,7 @@ lemma ideal_eq_iInf_comap_map_localization_prime
   constructor
   ·
     intro hx
-    rw [← ideal_eq_iInf_comap_map_localization_maximal (I := I)]
+    rw [← ideal_eq_iInf_comap_map_localization_maximal_path (I := I)]
     simp only [Ideal.mem_iInf]
     exact fun 𝔪 => hx ⟨𝔪.asIdeal, 𝔪.isMaximal.isPrime⟩
   · intro hxI 𝔭
@@ -171,11 +204,17 @@ lemma ideal_eq_iInf_comap_map_localization_prime
     exact Ideal.mem_map_of_mem _ hxI
 set_option linter.unusedSectionVars false in
 
+
+/--
+[ideal_eq_iInf_comap_map_localization_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev ideal_eq_iInf_comap_map_localization_prime := @_root_.ideal_eq_iInf_comap_map_localization_prime_path
+
 /--
 [ideal_eq_iInf_comap_map_localization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma ideal_eq_iInf_comap_map_localization
+private lemma ideal_eq_iInf_comap_map_localization_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -183,15 +222,21 @@ lemma ideal_eq_iInf_comap_map_localization
 -- imply
   (⨅ 𝔪 : MaximalSpectrum A, (I.map (algebraMap A (Localization 𝔪.asIdeal.primeCompl))).comap (algebraMap A (Localization 𝔪.asIdeal.primeCompl))) = (⨅ 𝔭 : PrimeSpectrum A, (I.map (algebraMap A (Localization 𝔭.asIdeal.primeCompl))).comap (algebraMap A (Localization 𝔭.asIdeal.primeCompl))) ∧ (⨅ 𝔪 : MaximalSpectrum A, (I.map (algebraMap A (Localization 𝔪.asIdeal.primeCompl))).comap (algebraMap A (Localization 𝔪.asIdeal.primeCompl))) = I :=
 -- proof
-  ⟨by rw [ideal_eq_iInf_comap_map_localization_maximal, ideal_eq_iInf_comap_map_localization_prime], ideal_eq_iInf_comap_map_localization_maximal⟩
+  ⟨by rw [ideal_eq_iInf_comap_map_localization_maximal_path, ideal_eq_iInf_comap_map_localization_prime_path], ideal_eq_iInf_comap_map_localization_maximal_path⟩
 section DedekindDomainCharacterization
 variable (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
+
+
+/--
+[ideal_eq_iInf_comap_map_localization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev ideal_eq_iInf_comap_map_localization := @_root_.ideal_eq_iInf_comap_map_localization_path
 
 /--
 [isDVR_localization_iff_integrallyClosed_dimensionLEOne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma isDVR_localization_iff_integrallyClosed_dimensionLEOne
+private lemma isDVR_localization_iff_integrallyClosed_dimensionLEOne_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -217,11 +262,17 @@ end DedekindDomainCharacterization
 section DedekindDomain
 variable (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
 
+
+/--
+[isDVR_localization_iff_integrallyClosed_dimensionLEOne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev isDVR_localization_iff_integrallyClosed_dimensionLEOne := @_root_.isDVR_localization_iff_integrallyClosed_dimensionLEOne_path
+
 /--
 [integrallyClosed_dimensionLEOne_iff_isDedekindDomain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma integrallyClosed_dimensionLEOne_iff_isDedekindDomain
+private lemma integrallyClosed_dimensionLEOne_iff_isDedekindDomain_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -240,11 +291,17 @@ lemma integrallyClosed_dimensionLEOne_iff_isDedekindDomain
 end DedekindDomain
 section PrincipalIdealDedekind
 
+
+/--
+[integrallyClosed_dimensionLEOne_iff_isDedekindDomain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
+-/
+public abbrev integrallyClosed_dimensionLEOne_iff_isDedekindDomain := @_root_.integrallyClosed_dimensionLEOne_iff_isDedekindDomain_path
+
 /--
 [pid_isDedekindDomain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalizationDedekind.lean)
 -/
 @[path]
-lemma pid_isDedekindDomain
+private lemma pid_isDedekindDomain_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -259,4 +316,4 @@ lemma pid_isDedekindDomain
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

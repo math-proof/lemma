@@ -1,11 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [closed_graph_theorem_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/ClosedGraph.lean)
 -/
 @[path]
-lemma closed_graph_theorem_iff
+private lemma main
   [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup V]
   [NormedSpace 𝕜 V]
@@ -27,4 +31,4 @@ lemma closed_graph_theorem_iff
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

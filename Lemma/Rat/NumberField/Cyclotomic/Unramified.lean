@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.NumberField.Unramified.Part2
-import Lemma.Nat.NumberField.Unramified
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.NumberField.Unramified.Part2
+public import Lemma.Nat.NumberField.Unramified
 open scoped NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace IsCyclotomicExtension.Rat
 
 /--
 [isUnramifiedIn_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Cyclotomic/Unramified.lean)
 -/
 @[path]
-lemma isUnramifiedIn_of_not_dvd
+private lemma main
   [Field K] [NumberField K]
   {m p : ℕ} [NeZero m] [IsCyclotomicExtension {m} ℚ K]
 -- given
@@ -27,15 +28,18 @@ lemma isUnramifiedIn_of_not_dvd
   have _ := hLie
   exact ramificationIdx_eq_of_not_dvd p K P hm
 
-end IsCyclotomicExtension.Rat
 
-namespace IsCyclotomicExtension.Rat
+/--
+[isUnramifiedIn_of_not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Cyclotomic/Unramified.lean)
+-/
+public abbrev IsCyclotomicExtension.Rat.isUnramifiedIn_of_not_dvd := @_root_.main
+
 
 /--
 [isUnramifiedIn_divMaxPow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Cyclotomic/Unramified.lean)
 -/
 @[path]
-lemma isUnramifiedIn_divMaxPow
+private lemma isUnramifiedIn_divMaxPow_path
   {m p : ℕ} [NeZero m]
 -- given
   (hp : p.Prime) :
@@ -54,19 +58,22 @@ lemma isUnramifiedIn_divMaxPow
   let _ : IsCyclotomicExtension {Nat.divMaxPow m p} ℚ
     (CyclotomicField (Nat.divMaxPow m p) ℚ) :=
     CyclotomicField.isCyclotomicExtension (Nat.divMaxPow m p) ℚ
-  exact isUnramifiedIn_of_not_dvd (m := Nat.divMaxPow m p) (p := p) hp
+  exact main (m := Nat.divMaxPow m p) (p := p) hp
     (CyclotomicField (Nat.divMaxPow m p) ℚ)
     (Nat.not_dvd_divMaxPow hp.one_lt (NeZero.ne m))
 
-end IsCyclotomicExtension.Rat
 
-namespace IsCyclotomicExtension.Rat
+/--
+[isUnramifiedIn_divMaxPow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Cyclotomic/Unramified.lean)
+-/
+public abbrev IsCyclotomicExtension.Rat.isUnramifiedIn_divMaxPow := @_root_.isUnramifiedIn_divMaxPow_path
+
 
 /--
 [eq_bot_of_isUnramifiedIn_prime_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Cyclotomic/Unramified.lean)
 -/
 @[path]
-lemma eq_bot_of_isUnramifiedIn_prime_pow
+private lemma eq_bot_of_isUnramifiedIn_prime_pow_path
   [Field L] [NumberField L]
   {p e : ℕ}
   {E₁ : IntermediateField ℚ L} [IsCyclotomicExtension {p ^ e} ℚ E₁]
@@ -93,10 +100,8 @@ lemma eq_bot_of_isUnramifiedIn_prime_pow
     exact hqp (Nat.prime_eq_prime_of_dvd_pow hq hp hd)
     have : NeZero (p ^ e) := ⟨pow_ne_zero _ hp.ne_zero⟩
     exact NumberField.isUnramifiedIn_mono F E₁ hFE₁ (Ideal.span {(q : ℤ)})
-      (isUnramifiedIn_of_not_dvd (m := p ^ e) (p := q) hq E₁ hqdvd)
-
-end IsCyclotomicExtension.Rat
+      (main (m := p ^ e) (p := q) hq E₁ hqdvd)
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

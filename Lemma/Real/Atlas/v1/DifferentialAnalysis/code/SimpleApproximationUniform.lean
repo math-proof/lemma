@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.MeasurabilityOfFunctions
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.MeasurabilityOfFunctions
 open MeasureTheory MeasureTheory.SimpleFunc
 open scoped ENNReal NNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleApproximation
 
 /--
 [eapprox_uniform_on_bounded_strict](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SimpleApproximationUniform.lean)
 -/
 @[path]
-lemma eapprox_uniform_on_bounded_strict
+private lemma main
   [MeasurableSpace X]
   {f : X → ENNReal}
 -- given
@@ -33,8 +34,6 @@ lemma eapprox_uniform_on_bounded_strict
       ≤ f x - ennrealRatEmbed k := tsub_le_tsub_left heapprox_ge _
       _ < ε := hk_diff⟩
 
-end SimpleApproximation
-
 
 -- created on 2026-10-23
--- updated on 2026-11-15
+-- updated on 2026-12-30

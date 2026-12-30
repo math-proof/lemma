@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.EllipticCurves.code.OrdinaryVolcanoStructure.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.EllipticCurves.code.OrdinaryVolcanoStructure.Part2
 open VolcanoStructure OrdinaryVolcanoStructure
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace OrdinaryVolcanoStructure
 
 /--
 [conductor_at_level](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryVolcanoStructure.lean)
 -/
 @[path]
-lemma conductor_at_level
+private lemma main
   {C : OrdinaryCurveData}
   {V : OrdinaryVolcano C}
   {v : V.kohelVolcano.volcano.V} :
@@ -19,15 +20,18 @@ lemma conductor_at_level
 -- proof
   V.kohelVolcano.conductor_eq_level v
 
-end OrdinaryVolcanoStructure
 
-namespace OrdinaryVolcanoStructure
+/--
+[conductor_at_level](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryVolcanoStructure.lean)
+-/
+public abbrev OrdinaryVolcanoStructure.conductor_at_level := @_root_.main
+
 
 /--
 [surface_conductor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryVolcanoStructure.lean)
 -/
 @[path]
-lemma surface_conductor
+private lemma surface_conductor_path
   {C : OrdinaryCurveData}
   {V : OrdinaryVolcano C}
   {v : V.kohelVolcano.volcano.V}
@@ -38,15 +42,18 @@ lemma surface_conductor
 -- proof
   VolcanoStructure.surface_conductor_eq V.kohelVolcano v hv
 
-end OrdinaryVolcanoStructure
 
-namespace OrdinaryVolcanoStructure
+/--
+[surface_conductor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryVolcanoStructure.lean)
+-/
+public abbrev OrdinaryVolcanoStructure.surface_conductor := @_root_.surface_conductor_path
+
 
 /--
 [floor_conductor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryVolcanoStructure.lean)
 -/
 @[path]
-lemma floor_conductor
+private lemma floor_conductor_path
   {C : OrdinaryCurveData}
   {V : OrdinaryVolcano C}
   {v : V.kohelVolcano.volcano.V}
@@ -55,25 +62,27 @@ lemma floor_conductor
 -- imply
   V.kohelVolcano.conductor v = C.f₀ * C.ℓ ^ C.h := by
 -- proof
-  rw [conductor_at_level V v, hv, V.depth_eq_h]
+  rw [main V v, hv, V.depth_eq_h]
 
-end OrdinaryVolcanoStructure
 
-namespace OrdinaryVolcanoStructure
+/--
+[floor_conductor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryVolcanoStructure.lean)
+-/
+public abbrev OrdinaryVolcanoStructure.floor_conductor := @_root_.floor_conductor_path
+
 
 /--
 [surface_degree_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryVolcanoStructure.lean)
 -/
 @[path]
-lemma surface_degree_eq
+private lemma surface_degree_eq_path
   {C : OrdinaryCurveData}
   {V : OrdinaryVolcano C} :
 -- imply
   (V.kohelVolcano.volcano.surfaceDegree : ℤ) = 1 + jacobiSym C.D₀ C.ℓ :=
 -- proof
   V.kohelVolcano.surface_degree_eq
-end OrdinaryVolcanoStructure
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

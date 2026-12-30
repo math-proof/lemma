@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [rosser_rProvable_implies_provable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
 -/
 @[path]
-private lemma rosser_rProvable_implies_provable
+private lemma main
   {Sentence : Type} {neg : Sentence → Sentence}
   {Provable RProvable : Sentence → Prop} {Proof : Sentence → ℕ → Prop}
   (hProof : ∀ s, Provable s ↔ ∃ n, Proof s n)
@@ -17,15 +18,19 @@ private lemma rosser_rProvable_implies_provable
   obtain ⟨n, hn, _⟩ := (hRProof s).mp hs
   exact (hProof s).mpr ⟨n, hn⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rosser_rProvable_implies_provable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
+-/
+public abbrev MetaMathlibExt.rosser_rProvable_implies_provable := @_root_.main
+
+
 
 /--
 [rosser_not_provable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
 -/
 @[path]
-private lemma rosser_not_provable
+private lemma rosser_not_provable_path
   {Sentence : Type} {neg : Sentence → Sentence} {imp : Sentence → Sentence → Sentence}
   {subst : Sentence → ℕ → Sentence} {Provable RProvable : Sentence → Prop}
   {Proof : Sentence → ℕ → Prop} {rPr : Sentence} {code : Sentence → ℕ}
@@ -49,15 +54,19 @@ private lemma rosser_not_provable
     hMp G (neg (subst rPr (code G))) hDiagonalForward hG
   exact hConsistent (subst rPr (code G)) hRPr hnotRPr
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rosser_not_provable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
+-/
+public abbrev MetaMathlibExt.rosser_not_provable := @_root_.rosser_not_provable_path
+
+
 
 /--
 [rosser_not_refutable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
 -/
 @[path]
-private lemma rosser_not_refutable
+private lemma rosser_not_refutable_path
   {Sentence : Type} {neg : Sentence → Sentence} {imp : Sentence → Sentence → Sentence}
   {subst : Sentence → ℕ → Sentence} {Provable : Sentence → Prop}
   {rPr : Sentence} {code : Sentence → ℕ}
@@ -74,15 +83,19 @@ private lemma rosser_not_refutable
     hMp (neg (subst rPr (code G))) G hDiagonalBackward hnegRPr
   exact hConsistent G hG hnegG
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rosser_not_refutable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
+-/
+public abbrev MetaMathlibExt.rosser_not_refutable := @_root_.rosser_not_refutable_path
+
+
 
 /--
 [rosser_true](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
 -/
 @[path]
-private lemma rosser_true
+private lemma rosser_true_path
   {Sentence : Type} {neg : Sentence → Sentence} {subst : Sentence → ℕ → Sentence}
   {Provable RProvable TrueInN : Sentence → Prop} {Proof : Sentence → ℕ → Prop}
   {rPr : Sentence} {code : Sentence → ℕ}
@@ -95,7 +108,7 @@ private lemma rosser_true
   (hNotProvable : ¬ Provable G) : TrueInN G := by
   have hNotRProvable : ¬ RProvable G := by
     intro hRG
-    exact hNotProvable (rosser_rProvable_implies_provable hProof hRProof hRG)
+    exact hNotProvable (main hProof hRProof hRG)
   have hNotRPrTrue : ¬ TrueInN (subst rPr (code G)) := by
     intro hRPrTrue
     exact hNotRProvable ((hRPrTruth G).mp hRPrTrue)
@@ -103,15 +116,19 @@ private lemma rosser_true
     (hTrueNeg (subst rPr (code G))).mpr hNotRPrTrue
   exact hDiagonalTruth.mpr hNegRPrTrue
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rosser_true](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
+-/
+public abbrev MetaMathlibExt.rosser_true := @_root_.rosser_true_path
+
+
 
 /--
 [godel_rosser_abstract_schema](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Logic/GodelRosserAbstractSchema.lean)
 -/
 @[path]
-lemma godel_rosser_abstract_schema
+private lemma godel_rosser_abstract_schema_path
   :
 -- imply
   ∀ (Sentence : Type)
@@ -142,15 +159,13 @@ lemma godel_rosser_abstract_schema
     hDiagonal (neg rPr)
   rw [hSubstNeg rPr (code G)] at hDiagonalForward hDiagonalBackward hDiagonalTruth
   have hNotProvable : ¬ Provable G :=
-    rosser_not_provable hMp hConsistent hProof hRProof hRProvableComplete hDiagonalForward
+    rosser_not_provable_path hMp hConsistent hProof hRProof hRProvableComplete hDiagonalForward
   have hNotRefutable : ¬ Provable (neg G) :=
-    rosser_not_refutable hMp hConsistent hRefutationTransfer hDiagonalBackward
+    rosser_not_refutable_path hMp hConsistent hRefutationTransfer hDiagonalBackward
   have hTrue : TrueInN G :=
-    rosser_true hTrueNeg hProof hRProof hRPrTruth hDiagonalTruth hNotProvable
+    rosser_true_path hTrueNeg hProof hRProof hRPrTruth hDiagonalTruth hNotProvable
   exact ⟨G, hClosed, hTrue, hNotProvable, hNotRefutable⟩
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

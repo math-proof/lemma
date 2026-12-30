@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.MarkovChainFDD
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.MarkovChainFDD
 open MeasureTheory ProbabilityTheory ENNReal Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [markovFDD_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
 -/
 @[path]
-lemma markovFDD_measurable
+private lemma main
   [MeasurableSpace S]
   {kappa : Kernel S S}
   [IsMarkovKernel kappa]
@@ -33,11 +36,17 @@ lemma markovFDD_measurable
     rw [this]
     exact (Measurable.lintegral_kernel_prod_right ((hg.indicator (hA 0)).comp measurable_snd))
 
+
+/--
+[markovFDD_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
+-/
+public abbrev markovFDD_measurable := @_root_.main
+
 /--
 [comap_sigma_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
 -/
 @[path]
-lemma comap_sigma_mono
+private lemma comap_sigma_mono_path
   [MeasurableSpace Omega]
   [MeasurableSpace S]
   {k : Nat}
@@ -55,11 +64,17 @@ lemma comap_sigma_mono
   rw [h_factor, ← MeasurableSpace.comap_comp]
   exact MeasurableSpace.comap_mono hphi.comap_le
 
+
+/--
+[comap_sigma_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
+-/
+public abbrev comap_sigma_mono := @_root_.comap_sigma_mono_path
+
 /--
 [comap_inter_preimage](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
 -/
 @[path]
-lemma comap_inter_preimage
+private lemma comap_inter_preimage_path
   [MeasurableSpace Omega]
   [MeasurableSpace S]
   {k : Nat}
@@ -72,17 +87,23 @@ lemma comap_inter_preimage
 -- imply
   @MeasurableSet Omega (MeasurableSpace.comap (fun omega => fun i : Fin (k + 2) => X i omega) MeasurableSpace.pi) (C ∩ X (k + 1) ⁻¹' B) := by
 -- proof
-  exact MeasurableSet.inter (comap_sigma_mono X C hC)
+  exact MeasurableSet.inter (comap_sigma_mono_path X C hC)
     (by
       rw [MeasurableSpace.measurableSet_comap]
       exact ⟨(fun f : Fin (k + 2) -> S => f ⟨k + 1, by omega⟩) ⁻¹' B,
         (measurable_pi_apply _) hB, by ext omega; simp⟩)
 
+
+/--
+[comap_inter_preimage](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
+-/
+public abbrev comap_inter_preimage := @_root_.comap_inter_preimage_path
+
 /--
 [lintegral_measurable_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
 -/
 @[path]
-lemma lintegral_measurable_extension
+private lemma lintegral_measurable_extension_path
   [MeasurableSpace Omega]
   [MeasurableSpace S]
   {P : Measure Omega}
@@ -117,11 +138,17 @@ lemma lintegral_measurable_extension
     lintegral_map (Measurable.lintegral_kernel_prod_right (f := fun (_ : S) y => f y)
       (hf.comp measurable_snd)) (hmeas k)]
 
+
+/--
+[lintegral_measurable_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
+-/
+public abbrev lintegral_measurable_extension := @_root_.lintegral_measurable_extension_path
+
 /--
 [set_lintegral_inter_preimage](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
 -/
 @[path]
-lemma set_lintegral_inter_preimage
+private lemma set_lintegral_inter_preimage_path
   [MeasurableSpace Omega]
   [MeasurableSpace S]
   {P : Measure Omega}
@@ -140,11 +167,17 @@ lemma set_lintegral_inter_preimage
   rw [lintegral_indicator (hX hA), Measure.restrict_restrict (hX hA), inter_comm]
 set_option maxHeartbeats 1600000 in
 
+
+/--
+[set_lintegral_inter_preimage](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
+-/
+public abbrev set_lintegral_inter_preimage := @_root_.set_lintegral_inter_preimage_path
+
 /--
 [markov_chain_fdd_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
 -/
 @[path]
-lemma markov_chain_fdd_aux
+private lemma markov_chain_fdd_aux_path
   [MeasurableSpace Omega]
   [MeasurableSpace S]
   {P : Measure Omega}
@@ -195,23 +228,29 @@ lemma markov_chain_fdd_aux
     have hC'_meas : MeasurableSet C' := hC_meas.inter (hmeas (j + 1) (hA 0))
     have hC'_comap : @MeasurableSet Omega (MeasurableSpace.comap
       (fun omega => fun i : Fin (j + 2) => X i omega) MeasurableSpace.pi) C' :=
-      comap_inter_preimage (k := j) X (hA 0) hC_comap
+      comap_inter_preimage_path (k := j) X (hA 0) hC_comap
     rw [ih (j := j + 1) (C := C') (fun i => A i.succ) (fun i => hA i.succ) hC'_meas hC'_comap]
     simp only [markovFDD]
     set f := fun x => markovFDD (kappa x) kappa m (fun i => A i.succ) with hf_def
-    have hf_meas : Measurable f := markovFDD_measurable (fun i => A i.succ) (fun i => hA i.succ)
-    rw [set_lintegral_inter_preimage (X (j + 1)) (hmeas (j + 1)) (hA 0) f]
-    rw [lintegral_measurable_extension (k := j) X hmeas hmarkov hC_comap
+    have hf_meas : Measurable f := main (fun i => A i.succ) (fun i => hA i.succ)
+    rw [set_lintegral_inter_preimage_path (X (j + 1)) (hmeas (j + 1)) (hA 0) f]
+    rw [lintegral_measurable_extension_path (k := j) X hmeas hmarkov hC_comap
       ((A 0).indicator f) (hf_meas.indicator (hA 0))]
     congr 1; ext omega
     rw [← lintegral_indicator (hA 0)]
 set_option maxHeartbeats 1600000 in
 
+
+/--
+[markov_chain_fdd_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
+-/
+public abbrev markov_chain_fdd_aux := @_root_.markov_chain_fdd_aux_path
+
 /--
 [markov_chain_fdd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
 -/
 @[path]
-lemma markov_chain_fdd
+private lemma markov_chain_fdd_path
   [MeasurableSpace Omega]
   [MeasurableSpace S]
   {P : Measure Omega}
@@ -257,16 +296,22 @@ lemma markov_chain_fdd
       rw [MeasurableSpace.measurableSet_comap]
       exact ⟨(fun f : Fin 1 -> S => f 0) ⁻¹' A 0,
         (measurable_pi_apply _) (hA 0), by ext omega; simp⟩
-    rw [markov_chain_fdd_aux (n := m) (j := 0) X hmeas hmarkov
+    rw [markov_chain_fdd_aux_path (n := m) (j := 0) X hmeas hmarkov
       (fun i => A i.succ) (fun i => hA i.succ) hC_meas hC_comap]
     rw [← setLIntegral_map (hA 0)
-      (markovFDD_measurable (fun i => A i.succ) (fun i => hA i.succ)) (hmeas 0)]
+      (main (fun i => A i.succ) (fun i => hA i.succ)) (hmeas 0)]
+
+
+/--
+[markov_chain_fdd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
+-/
+public abbrev markov_chain_fdd := @_root_.markov_chain_fdd_path
 
 /--
 [markov_chain_finite_dimensional_distributions](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainFDD.lean)
 -/
 @[path]
-lemma markov_chain_finite_dimensional_distributions
+private lemma markov_chain_finite_dimensional_distributions_path
   [MeasurableSpace Omega]
   [MeasurableSpace S]
   {P : Measure Omega}
@@ -283,7 +328,8 @@ lemma markov_chain_finite_dimensional_distributions
 -- imply
   P (⋂ i : Fin (n + 1), X i ⁻¹' A i) = markovFDD (P.map (X 0)) kappa n A :=
 -- proof
-  markov_chain_fdd X hmeas A hA hmarkov
+  markov_chain_fdd_path X hmeas A hA hmarkov
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

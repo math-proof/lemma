@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [spectralNorm_le_one_iff_isIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SpectralNormUnitBall.lean)
 -/
 @[path]
-lemma spectralNorm_le_one_iff_isIntegral
+private lemma main
   [CommRing A] [IsDomain A] [NontriviallyNormedField K] [Field L] [Algebra A K] [Algebra K L] [Algebra A L] [IsScalarTower A K L]   [IsUltrametricDist K] [CompleteSpace K] [FiniteDimensional K L]
 -- given
   (hA : ∀ y : K, ‖y‖ ≤ 1 ↔ IsIntegral A y)
@@ -59,15 +60,19 @@ lemma spectralNorm_le_one_iff_isIntegral
     have h := (spectralValue_le_one_iff hmonic).mpr hcoeff
     simpa [spectralNorm] using h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[spectralNorm_le_one_iff_isIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SpectralNormUnitBall.lean)
+-/
+public abbrev MetaMathlibExt.spectralNorm_le_one_iff_isIntegral := @_root_.main
+
+
 
 /--
 [spectralNorm_le_one_iff_exists_integralClosure](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SpectralNormUnitBall.lean)
 -/
 @[path]
-lemma spectralNorm_le_one_iff_exists_integralClosure
+private lemma spectralNorm_le_one_iff_exists_integralClosure_path
   [CommRing A] [IsDomain A] [NontriviallyNormedField K] [Field L] [Algebra A K] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [IsUltrametricDist K] [CompleteSpace K] [FiniteDimensional K L] [CommRing B] [IsDomain B] [Algebra A B] [Algebra B L] [IsScalarTower A B L] [IsIntegralClosure B A L]
   {x : L}
 -- given
@@ -75,11 +80,9 @@ lemma spectralNorm_le_one_iff_exists_integralClosure
 -- imply
   spectralNorm K L x ≤ 1 ↔ ∃ b : B, algebraMap B L b = x := by
 -- proof
-  rw [spectralNorm_le_one_iff_isIntegral hA x]
+  rw [main hA x]
   exact IsIntegralClosure.isIntegral_iff
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

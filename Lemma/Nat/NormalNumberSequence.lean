@@ -1,46 +1,53 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.NormalNumberSequence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.NormalNumberSequence
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [normalSeq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
 -/
 @[path]
-lemma normalSeq_one
+private lemma main
   {a1 a2 : ℤ} :
 -- imply
   normalSeq a1 a2 1 = 1 := by
 -- proof
   simp [normalSeq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[normalSeq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
+-/
+public abbrev MetaMathlibExt.normalSeq_one := @_root_.main
+
 
 /--
 [normalSeq_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
 -/
 @[path]
-lemma normalSeq_two
+private lemma normalSeq_two_path
   {a1 a2 : ℤ} :
 -- imply
   normalSeq a1 a2 2 = a1 := by
 -- proof
   simp [normalSeq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[normalSeq_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
+-/
+public abbrev MetaMathlibExt.normalSeq_two := @_root_.normalSeq_two_path
+
 
 /--
 [normalSeq_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
 -/
 @[path]
-lemma normalSeq_recurrence
+private lemma normalSeq_recurrence_path
   {a1 a2 : ℤ}
   {n : ℕ} :
 -- imply
@@ -49,15 +56,18 @@ lemma normalSeq_recurrence
 -- proof
   simp [normalSeq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[normalSeq_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
+-/
+public abbrev MetaMathlibExt.normalSeq_recurrence := @_root_.normalSeq_recurrence_path
+
 
 /--
 [normalSeqFib_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
 -/
 @[path]
-lemma normalSeqFib_add
+private lemma normalSeqFib_add_path
   (a : ℤ)
   (m n : ℕ) :
 -- imply
@@ -115,15 +125,18 @@ lemma normalSeqFib_add
         ring
   exact (key m).1 n
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[normalSeqFib_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
+-/
+public abbrev MetaMathlibExt.normalSeqFib_add := @_root_.normalSeqFib_add_path
+
 
 /--
 [normalSeq_odd_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NormalNumberSequence.lean)
 -/
 @[path]
-lemma normalSeq_odd_identity
+private lemma normalSeq_odd_identity_path
   {a : ℤ}
   {n : ℕ}
 -- given
@@ -140,13 +153,11 @@ lemma normalSeq_odd_identity
     rw [hodd, Nat.add_sub_cancel]
   have f1 : (1 + k) + 1 = 2 + k := by ring
   rw [e_odd, e_sub]
-  have h := normalSeqFib_add a (1 + k) (1 + k)
+  have h := normalSeqFib_add_path a (1 + k) (1 + k)
   rw [f1] at h
   rw [h]
   ring
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

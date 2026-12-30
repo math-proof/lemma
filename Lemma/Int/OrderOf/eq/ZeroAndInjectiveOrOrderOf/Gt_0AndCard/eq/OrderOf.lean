@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Subgroup
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CyclicGroups
 
 /--
 [cyclic_subgroup_structure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/CyclicGroups.lean)
 -/
 @[path]
-private lemma cyclic_subgroup_structure
+private lemma main
   [Group G]
   {g : G} :
 -- imply
@@ -21,8 +22,6 @@ private lemma cyclic_subgroup_structure
   · right
     exact ⟨h, Nat.card_zpowers g⟩
 
-end CyclicGroups
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

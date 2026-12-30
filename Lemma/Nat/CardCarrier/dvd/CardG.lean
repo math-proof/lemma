@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.GroupTheory.ClassBreadth
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.GroupTheory.ClassBreadth
 open ClassBreadth
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace ClassBreadth
 
 /--
 [card_carrier_dvd_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
 -/
 @[path]
-private lemma card_carrier_dvd_card
+private lemma main
   [Group G] [Finite G]
   {g : G} :
 -- imply
@@ -30,15 +29,18 @@ private lemma card_carrier_dvd_card
   rw [hG] at h
   exact ⟨_, h.symm⟩
 
-end ClassBreadth
 
-namespace ClassBreadth
+/--
+[card_carrier_dvd_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
+-/
+public abbrev ClassBreadth.card_carrier_dvd_card := @_root_.main
+
 
 /--
 [exists_card_carrier_eq_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
 -/
 @[path]
-private lemma exists_card_carrier_eq_pow
+private lemma exists_card_carrier_eq_pow_path
   [Group G] [Finite G]
   {p : ℕ} [Fact p.Prime]
   {g : G}
@@ -48,19 +50,22 @@ private lemma exists_card_carrier_eq_pow
   ∃ k : ℕ, Nat.card (ConjClasses.mk g).carrier = p ^ k := by
 -- proof
   obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp hG
-  have hdvd : Nat.card (ConjClasses.mk g).carrier ∣ p ^ n := hn ▸ (card_carrier_dvd_card (g := g))
+  have hdvd : Nat.card (ConjClasses.mk g).carrier ∣ p ^ n := hn ▸ (main (g := g))
   obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow Fact.out).mp hdvd
   exact ⟨k, hk⟩
 
-end ClassBreadth
 
-namespace ClassBreadth
+/--
+[exists_card_carrier_eq_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
+-/
+public abbrev ClassBreadth.exists_card_carrier_eq_pow := @_root_.exists_card_carrier_eq_pow_path
+
 
 /--
 [elementBreadth_eq_of_card_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
 -/
 @[path]
-private lemma elementBreadth_eq_of_card_eq
+private lemma elementBreadth_eq_of_card_eq_path
   [Group G] [Finite G]
   {p k : ℕ}
   {g : G}
@@ -72,15 +77,18 @@ private lemma elementBreadth_eq_of_card_eq
 -- proof
   rw [elementBreadth, h, Nat.log_pow hp.one_lt]
 
-end ClassBreadth
 
-namespace ClassBreadth
+/--
+[elementBreadth_eq_of_card_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
+-/
+public abbrev ClassBreadth.elementBreadth_eq_of_card_eq := @_root_.elementBreadth_eq_of_card_eq_path
+
 
 /--
 [pow_elementBreadth_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
 -/
 @[path]
-private lemma pow_elementBreadth_eq_card
+private lemma pow_elementBreadth_eq_card_path
   [Group G] [Finite G]
   {p : ℕ} [Fact p.Prime]
   {g : G}
@@ -89,18 +97,21 @@ private lemma pow_elementBreadth_eq_card
 -- imply
   p ^ elementBreadth p g = Nat.card (ConjClasses.mk g).carrier := by
 -- proof
-  obtain ⟨k, hk⟩ := exists_card_carrier_eq_pow (p := p) (g := g) hG
-  rw [elementBreadth_eq_of_card_eq (g := g) Fact.out hk, hk]
+  obtain ⟨k, hk⟩ := exists_card_carrier_eq_pow_path (p := p) (g := g) hG
+  rw [elementBreadth_eq_of_card_eq_path (g := g) Fact.out hk, hk]
 
-end ClassBreadth
 
-namespace ClassBreadth
+/--
+[pow_elementBreadth_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
+-/
+public abbrev ClassBreadth.pow_elementBreadth_eq_card := @_root_.pow_elementBreadth_eq_card_path
+
 
 /--
 [carrier_mk_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
 -/
 @[path]
-private lemma carrier_mk_one
+private lemma carrier_mk_one_path
   [Group G] :
 -- imply
   (ConjClasses.mk (1 : G)).carrier = {1} := by
@@ -108,31 +119,37 @@ private lemma carrier_mk_one
   ext x
   simp [ConjClasses.mem_carrier_iff_mk_eq, ConjClasses.mk_eq_mk_iff_isConj]
 
-end ClassBreadth
 
-namespace ClassBreadth
+/--
+[carrier_mk_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
+-/
+public abbrev ClassBreadth.carrier_mk_one := @_root_.carrier_mk_one_path
+
 
 /--
 [elementBreadth_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
 -/
 @[path]
-private lemma elementBreadth_one
+private lemma elementBreadth_one_path
   [Group G] [Finite G]
   {p : ℕ} :
 -- imply
   elementBreadth p (1 : G) = 0 := by
 -- proof
-  rw [elementBreadth, carrier_mk_one, Nat.card_unique, Nat.log_one_right]
+  rw [elementBreadth, carrier_mk_one_path, Nat.card_unique, Nat.log_one_right]
 
-end ClassBreadth
 
-namespace ClassBreadth
+/--
+[elementBreadth_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
+-/
+public abbrev ClassBreadth.elementBreadth_one := @_root_.elementBreadth_one_path
+
 
 /--
 [elementBreadth_le_breadth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
 -/
 @[path]
-private lemma elementBreadth_le_breadth
+private lemma elementBreadth_le_breadth_path
   [Group G] [Fintype G]
   {p : ℕ}
   {g : G} :
@@ -141,15 +158,18 @@ private lemma elementBreadth_le_breadth
 -- proof
   Finset.le_sup (Finset.mem_univ g)
 
-end ClassBreadth
 
-namespace ClassBreadth
+/--
+[elementBreadth_le_breadth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
+-/
+public abbrev ClassBreadth.elementBreadth_le_breadth := @_root_.elementBreadth_le_breadth_path
+
 
 /--
 [exists_breadth_eq_elementBreadth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassBreadth.lean)
 -/
 @[path]
-private lemma exists_breadth_eq_elementBreadth
+private lemma exists_breadth_eq_elementBreadth_path
   [Group G] [Fintype G] [Nonempty G]
   {p : ℕ} :
 -- imply
@@ -159,8 +179,6 @@ private lemma exists_breadth_eq_elementBreadth
     Finset.univ_nonempty (fun g : G ↦ elementBreadth p g)
   exact ⟨g, hg⟩
 
-end ClassBreadth
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.ShearerEntropy
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.ShearerEntropy
 open Finset BigOperators ShannonEntropy Real ShearerEntropy
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ShearerEntropy
 
 /--
 [marginal_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/ShearerEntropy.lean)
 -/
 @[path]
-lemma marginal_comp
+private lemma main
   {n : ℕ}
   [Fintype Ω]
   [DecidableEq Ω]
@@ -25,15 +26,18 @@ lemma marginal_comp
   rw [PMF.map_comp]
   rfl
 
-end ShearerEntropy
 
-namespace ShearerEntropy
+/--
+[marginal_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/ShearerEntropy.lean)
+-/
+public abbrev ShearerEntropy.marginal_comp := @_root_.main
+
 
 /--
 [shannonEntropy_map_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/ShearerEntropy.lean)
 -/
 @[path]
-lemma shannonEntropy_map_le
+private lemma shannonEntropy_map_le_path
   [Fintype S]
   [Fintype T]
   [DecidableEq T]
@@ -103,15 +107,18 @@ lemma shannonEntropy_map_le
       div_mul_cancel₀ _ (ne_of_gt hS_pos)
     rwa [hdiv] at hconc
 
-end ShearerEntropy
 
-namespace ShearerEntropy
+/--
+[shannonEntropy_map_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/ShearerEntropy.lean)
+-/
+public abbrev ShearerEntropy.shannonEntropy_map_le := @_root_.shannonEntropy_map_le_path
+
 
 /--
 [marginal_entropy_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/ShearerEntropy.lean)
 -/
 @[path]
-lemma marginal_entropy_mono
+private lemma marginal_entropy_mono_path
   {n : ℕ}
   [Fintype Ω]
   [DecidableEq Ω]
@@ -122,10 +129,9 @@ lemma marginal_entropy_mono
 -- imply
   shannonEntropy (marginal p B) ≤ shannonEntropy (marginal p A) := by
 -- proof
-  rw [marginal_comp p A B hBA]
-  exact shannonEntropy_map_le (marginal p A) _
-
-end ShearerEntropy
+  rw [main p A B hBA]
+  exact shannonEntropy_map_le_path (marginal p A) _
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

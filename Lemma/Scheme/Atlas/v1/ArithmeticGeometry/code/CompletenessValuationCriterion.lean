@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.ArithmeticGeometry.code.CompletenessValuationCriterion.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.ArithmeticGeometry.code.CompletenessValuationCriterion.Part2
 open AlgebraicGeometry AlgebraicGeometry.CompletenessValuationCriterion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AlgebraicGeometry.CompletenessValuationCriterion
 
 /--
 [noetherian_finite_union_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
 -/
 @[path]
-lemma noetherian_finite_union_irreducible
+private lemma main
   {k : Type u}
   [Field k]
   {X : AlgVariety k}
@@ -40,15 +41,19 @@ lemma noetherian_finite_union_irreducible
     · rintro ⟨i, hx⟩
       exact ⟨(e.symm i).val, Finset.coe_mem (e.symm i), hx⟩
 
-end AlgebraicGeometry.CompletenessValuationCriterion
 
-namespace AlgebraicGeometry.CompletenessValuationCriterion
+/--
+[noetherian_finite_union_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
+-/
+public abbrev AlgebraicGeometry.CompletenessValuationCriterion.noetherian_finite_union_irreducible := @_root_.main
+
+
 
 /--
 [isClosed_image_finite_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
 -/
 @[path]
-lemma isClosed_image_finite_union
+private lemma isClosed_image_finite_union_path
   {X Y : Type u}
   [TopologicalSpace X]
   [TopologicalSpace Y]
@@ -63,15 +68,19 @@ lemma isClosed_image_finite_union
   rw [Set.image_iUnion]
   exact isClosed_iUnion_of_finite fun i => hclosed i
 
-end AlgebraicGeometry.CompletenessValuationCriterion
 
-namespace AlgebraicGeometry.CompletenessValuationCriterion
+/--
+[isClosed_image_finite_union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
+-/
+public abbrev AlgebraicGeometry.CompletenessValuationCriterion.isClosed_image_finite_union := @_root_.isClosed_image_finite_union_path
+
+
 
 /--
 [valuation_ring_pullback](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
 -/
 @[path]
-lemma valuation_ring_pullback
+private lemma valuation_ring_pullback_path
   [Field F₁]
   [Field F₂]
   {ψ : F₁ →+* F₂}
@@ -83,15 +92,19 @@ lemma valuation_ring_pullback
 -- proof
 ⟨S.comap ψ, fun x => ValuationSubring.mem_comap⟩
 
-end AlgebraicGeometry.CompletenessValuationCriterion
 
-namespace AlgebraicGeometry.CompletenessValuationCriterion
+/--
+[valuation_ring_pullback](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
+-/
+public abbrev AlgebraicGeometry.CompletenessValuationCriterion.valuation_ring_pullback := @_root_.valuation_ring_pullback_path
+
+
 
 /--
 [coordring_contained_in_valring](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
 -/
 @[path]
-lemma coordring_contained_in_valring
+private lemma coordring_contained_in_valring_path
   {k : Type u}
   [Field k]
   [IsAlgClosed k]
@@ -111,15 +124,19 @@ lemma coordring_contained_in_valring
 -- proof
   ⟨coordRingY, Set.Subset.refl _, hAS⟩
 
-end AlgebraicGeometry.CompletenessValuationCriterion
 
-namespace AlgebraicGeometry.CompletenessValuationCriterion
+/--
+[coordring_contained_in_valring](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
+-/
+public abbrev AlgebraicGeometry.CompletenessValuationCriterion.coordring_contained_in_valring := @_root_.coordring_contained_in_valring_path
+
+
 
 /--
 [isClosed_snd_image_of_closure_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompletenessValuationCriterion.lean)
 -/
 @[path]
-lemma isClosed_snd_image_of_closure_subset
+private lemma isClosed_snd_image_of_closure_subset_path
   {X Y : Type u}
   [TopologicalSpace X]
   [TopologicalSpace Y]
@@ -131,7 +148,6 @@ lemma isClosed_snd_image_of_closure_subset
 -- proof
   closure_eq_iff_isClosed.mp (Set.Subset.antisymm h subset_closure)
 
-end AlgebraicGeometry.CompletenessValuationCriterion
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

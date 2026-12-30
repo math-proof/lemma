@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Set Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CompactnessArgument
 
 /--
 [compactness_argument](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/CompactnessArgument.lean)
 -/
 @[path]
-lemma compactness_argument
+private lemma main
   {α : V → Type*}
   [∀ v, Fintype (α v)]
   [∀ v, TopologicalSpace (α v)]
@@ -44,7 +45,6 @@ lemma compactness_argument
     have : f ∈ Aᶜ := mem_sInter.mp hf (Aᶜ) ⟨A, hA, rfl⟩
     exact this⟩
 
-end CompactnessArgument
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

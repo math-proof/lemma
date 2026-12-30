@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.DifferentialAnalysis.code.WavefrontSet.Part3
-import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.WavefrontSet
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.DifferentialAnalysis.code.WavefrontSet.Part3
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.WavefrontSet
 open scoped SchwartzMap FourierTransform
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace WavefrontSet
 
 /--
 [wfsc_decomposition_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ScatteringWavefront.lean)
 -/
 @[path]
-lemma wfsc_decomposition_iff
+private lemma main
   {n : ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
   {p q : ClosedBall n}
@@ -22,7 +23,6 @@ lemma wfsc_decomposition_iff
 -- proof
   not_mem_wfsc_iff_exists_decomp hpq
 
-end WavefrontSet
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

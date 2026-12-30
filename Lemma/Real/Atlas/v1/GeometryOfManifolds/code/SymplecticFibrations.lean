@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticFibrations
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticFibrations
 open DifferentialFormSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [gompf_lefschetz_symplectic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
 -/
 @[path]
-lemma gompf_lefschetz_symplectic
+private lemma main
   {Ω_M : ℕ → Type*}
   {Ω_B2 : ℕ → Type*}
   {Ω_F : ℕ → Type*}
@@ -25,11 +28,17 @@ lemma gompf_lefschetz_symplectic
 -- proof
   gompf_construction lf hF
 
+
+/--
+[gompf_lefschetz_symplectic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
+-/
+public abbrev gompf_lefschetz_symplectic := @_root_.main
+
 /--
 [IsLefschetzFibration.toLefschetzFibration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
 -/
 @[path]
-lemma IsLefschetzFibration.toLefschetzFibration
+private lemma toLefschetzFibration_path
   {Ω_M : ℕ → Type*}
   {Ω_B2 : ℕ → Type*}
   {Ω_F : ℕ → Type*}
@@ -48,11 +57,17 @@ lemma IsLefschetzFibration.toLefschetzFibration
   obtain ⟨lf, hf, hfi⟩ := hfib
   exact ⟨lf, hf, hfi⟩
 
+
+/--
+[IsLefschetzFibration.toLefschetzFibration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
+-/
+public abbrev IsLefschetzFibration.toLefschetzFibration := @_root_.toLefschetzFibration_path
+
 /--
 [IsSymplecticFibration.toSymplecticFibration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
 -/
 @[path]
-lemma IsSymplecticFibration.toSymplecticFibration
+private lemma toSymplecticFibration_path
   {Ω_M : ℕ → Type*}
   {Ω_B : ℕ → Type*}
   {Ω_F : ℕ → Type*}
@@ -69,11 +84,17 @@ lemma IsSymplecticFibration.toSymplecticFibration
 -- proof
   hfib
 
+
+/--
+[IsSymplecticFibration.toSymplecticFibration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
+-/
+public abbrev IsSymplecticFibration.toSymplecticFibration := @_root_.toSymplecticFibration_path
+
 /--
 [SymplecticFibration.transition_self_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
 -/
 @[path]
-lemma SymplecticFibration.transition_self_eq
+private lemma transition_self_eq_path
   {Ω_M : ℕ → Type*}
   {Ω_B : ℕ → Type*}
   {Ω_F : ℕ → Type*}
@@ -92,11 +113,17 @@ lemma SymplecticFibration.transition_self_eq
   have h_cyc := fib.transition_cocycle i i i α
   rwa [h_cyc] at h_inv
 
+
+/--
+[SymplecticFibration.transition_self_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
+-/
+public abbrev SymplecticFibration.transition_self_eq := @_root_.transition_self_eq_path
+
 /--
 [SymplecticFibration.LocalTrivializationData.patching_restricts_to_fiber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticFibrations.lean)
 -/
 @[path]
-lemma SymplecticFibration.LocalTrivializationData.patching_restricts_to_fiber
+private lemma patching_restricts_to_fiber_path
   {Ω_M : ℕ → Type*}
   {Ω_B : ℕ → Type*}
   {Ω_F : ℕ → Type*}
@@ -120,3 +147,4 @@ lemma SymplecticFibration.LocalTrivializationData.patching_restricts_to_fiber
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

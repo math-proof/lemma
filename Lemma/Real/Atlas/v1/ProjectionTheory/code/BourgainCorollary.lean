@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.BourgainCorollary
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.BourgainCorollary
 open BourgainProjection
 open MeasureTheory Real Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace BourgainProjection
 
 /--
 [avg_projection_covering_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/BourgainCorollary.lean)
 -/
 @[path]
-lemma avg_projection_covering_bound
+private lemma main
   {f : ℝ → EuclideanSpace ℝ (Fin 2) → ℝ}
   {X : ℕ → Set (EuclideanSpace ℝ (Fin 2))}
   {δ : NNReal}
@@ -34,7 +35,6 @@ lemma avg_projection_covering_bound
       apply mul_nonneg (le_of_lt hC₁) (le_of_lt (inv_pos.mpr hδ))
     _ = C₁ * C₂ * (δ : ℝ)⁻¹ * (coveringNum δ (X j)) ^ (1/2 : ℝ) := by ring
 
-end BourgainProjection
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

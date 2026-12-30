@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.LocalIntersectionMultiplicity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.LocalIntersectionMultiplicity
 open MvPolynomial Module LocalIntersection
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LocalIntersection
 
 /--
 [mulByXOp_mul_mulByYOp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/LocalIntersectionMultiplicity.lean)
 -/
 @[path]
-lemma mulByXOp_mul_mulByYOp
+private lemma main
   {k : Type*}
   [Field k]
   {f g : MvPolynomial (Fin 2) k} :
@@ -21,15 +22,19 @@ lemma mulByXOp_mul_mulByYOp
   simp only [← map_mul (Algebra.lmul k _)]
   exact congr_arg _ (mul_comm _ _)
 
-end LocalIntersection
 
-namespace LocalIntersection
+/--
+[mulByXOp_mul_mulByYOp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/LocalIntersectionMultiplicity.lean)
+-/
+public abbrev LocalIntersection.mulByXOp_mul_mulByYOp := @_root_.main
+
+
 
 /--
 [localIntersectionMultiplicity_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/LocalIntersectionMultiplicity.lean)
 -/
 @[path]
-lemma localIntersectionMultiplicity_eq_finrank
+private lemma localIntersectionMultiplicity_eq_finrank_path
   {k : Type*}
   [Field k]
   {f g : MvPolynomial (Fin 2) k}
@@ -38,8 +43,7 @@ lemma localIntersectionMultiplicity_eq_finrank
   localIntersectionMultiplicity k f g a b = finrank k ↥((mulByXOp k f g).maxGenEigenspace a ⊓ (mulByYOp k f g).maxGenEigenspace b) := by
 -- proof
   rfl
-end LocalIntersection
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

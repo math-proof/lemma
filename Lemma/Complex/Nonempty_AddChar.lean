@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.GroupTheory.FiniteAbelianDual.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.GroupTheory.FiniteAbelianDual.Part2
 open scoped DirectSum
 open MathlibExt.GroupTheory.FiniteAbelianDualWanted
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [finite_abelian_dual_iso](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/FiniteAbelianDual.lean)
 -/
 @[path]
-private lemma finite_abelian_dual_iso
+private lemma main
   [AddCommGroup α] [Finite α] :
 -- imply
   Nonempty (α ≃+ AddChar α ℂ) := by
@@ -35,11 +38,17 @@ private lemma finite_abelian_dual_iso
         rfl }
   exact ⟨e.trans <| (dual_zmodDirectSumEquiv n).trans precomp⟩
 
+
+/--
+[finite_abelian_dual_iso](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/FiniteAbelianDual.lean)
+-/
+public abbrev finite_abelian_dual_iso := @_root_.main
+
 /--
 [dual_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/FiniteAbelianDual.lean)
 -/
 @[path]
-private lemma dual_prod
+private lemma dual_prod_path
   [AddCommGroup α] [AddCommGroup β] :
 -- imply
   Nonempty (AddChar (α × β) ℂ ≃+ (AddChar α ℂ × AddChar β ℂ)) :=
@@ -48,4 +57,4 @@ private lemma dual_prod
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

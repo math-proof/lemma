@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Height.Absolute
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Height.Absolute
 open IntermediateField Polynomial
 open NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace NumberField
 
 /--
 [primitiveIntMinpoly_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
 -/
 @[path]
-lemma primitiveIntMinpoly_ne_zero
+private lemma main
   [Field K] [Algebra ℚ K]
   {x : K} :
 -- imply
@@ -19,15 +20,18 @@ lemma primitiveIntMinpoly_ne_zero
 -- proof
   Polynomial.primPart_ne_zero _
 
-end NumberField
 
-namespace NumberField
+/--
+[primitiveIntMinpoly_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
+-/
+public abbrev NumberField.primitiveIntMinpoly_ne_zero := @_root_.main
+
 
 /--
 [primitiveIntMinpoly_isPrimitive](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
 -/
 @[path]
-lemma primitiveIntMinpoly_isPrimitive
+private lemma primitiveIntMinpoly_isPrimitive_path
   [Field K] [Algebra ℚ K]
   {x : K} :
 -- imply
@@ -35,15 +39,18 @@ lemma primitiveIntMinpoly_isPrimitive
 -- proof
   Polynomial.isPrimitive_primPart _
 
-end NumberField
 
-namespace NumberField
+/--
+[primitiveIntMinpoly_isPrimitive](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
+-/
+public abbrev NumberField.primitiveIntMinpoly_isPrimitive := @_root_.primitiveIntMinpoly_isPrimitive_path
+
 
 /--
 [primitiveIntMinpoly_natDegree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
 -/
 @[path]
-lemma primitiveIntMinpoly_natDegree
+private lemma primitiveIntMinpoly_natDegree_path
   [Field K] [Algebra ℚ K]
   (x : K) :
 -- imply
@@ -59,15 +66,18 @@ lemma primitiveIntMinpoly_natDegree
     Polynomial.natDegree_smul (minpoly ℚ x) (nonZeroDivisors.ne_zero hb)
   rwa [← hmap, hspec]
 
-end NumberField
 
-namespace NumberField
+/--
+[primitiveIntMinpoly_natDegree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
+-/
+public abbrev NumberField.primitiveIntMinpoly_natDegree := @_root_.primitiveIntMinpoly_natDegree_path
+
 
 /--
 [primitiveIntMinpoly_algHom_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
 -/
 @[path]
-lemma primitiveIntMinpoly_algHom_eq
+private lemma primitiveIntMinpoly_algHom_eq_path
   [Field K] [Algebra ℚ K] [Field L] [Algebra ℚ L]
   {f : K →ₐ[ℚ] L}
   {x : K}
@@ -78,15 +88,18 @@ lemma primitiveIntMinpoly_algHom_eq
 -- proof
   simp only [primitiveIntMinpoly, minpoly.algHom_eq f hf x]
 
-end NumberField
 
-namespace NumberField
+/--
+[primitiveIntMinpoly_algHom_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
+-/
+public abbrev NumberField.primitiveIntMinpoly_algHom_eq := @_root_.primitiveIntMinpoly_algHom_eq_path
+
 
 /--
 [absMulHeight₁_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
 -/
 @[path]
-lemma absMulHeight₁_pos
+private lemma absMulHeight₁_pos_path
   [Field L] [CharZero L]
   {x : L} :
 -- imply
@@ -100,15 +113,18 @@ lemma absMulHeight₁_pos
     exact Real.rpow_pos_of_pos (Height.mulHeight₁_pos _) _
   · exact zero_lt_one
 
-end NumberField
 
-namespace NumberField
+/--
+[absMulHeight₁_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
+-/
+public abbrev NumberField.absMulHeight₁_pos := @_root_.absMulHeight₁_pos_path
+
 
 /--
 [one_le_absMulHeight₁](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
 -/
 @[path]
-lemma one_le_absMulHeight₁
+private lemma one_le_absMulHeight₁_path
   [Field L] [CharZero L]
   (x : L) :
 -- imply
@@ -122,25 +138,26 @@ lemma one_le_absMulHeight₁
     exact Real.one_le_rpow (Height.one_le_mulHeight₁ _) (by positivity)
   · rfl
 
-end NumberField
 
-namespace NumberField
+/--
+[one_le_absMulHeight₁](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
+-/
+public abbrev NumberField.one_le_absMulHeight₁ := @_root_.one_le_absMulHeight₁_path
+
 
 /--
 [absLogHeight₁_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Height/Absolute.lean)
 -/
 @[path]
-lemma absLogHeight₁_nonneg
+private lemma absLogHeight₁_nonneg_path
   [Field L] [CharZero L]
   {x : L} :
 -- imply
   0 ≤ absLogHeight₁ x := by
 -- proof
   rw [absLogHeight₁]
-  exact Real.log_nonneg (one_le_absMulHeight₁ x)
-
-end NumberField
+  exact Real.log_nonneg (one_le_absMulHeight₁_path x)
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

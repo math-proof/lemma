@@ -1,19 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.LinearAlgebra.BilinearForm.Prod
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.LinearAlgebra.BilinearForm.Prod
 open LinearMap (BilinForm)
 open Module
 open LinearMap
 open BilinForm
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LinearMap.BilinForm
 
 /--
 [nondegenerate_prod_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/Prod.lean)
 -/
 @[path]
-lemma nondegenerate_prod_iff
+private lemma main
   [CommSemiring R] [AddCommMonoid M₁] [AddCommMonoid M₂] [Module R M₁] [Module R M₂]
   {B₁ : BilinForm R M₁}
   {B₂ : BilinForm R M₂} :
@@ -62,13 +63,18 @@ variable {R M₁ M₂ : Type*} [CommRing R] [AddCommGroup M₁] [AddCommGroup M�
 
 end LinearMap.BilinForm
 
-namespace LinearMap.BilinForm
+
+/--
+[nondegenerate_prod_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/Prod.lean)
+-/
+public abbrev LinearMap.BilinForm.nondegenerate_prod_iff := @_root_.main
+
 
 /--
 [dualSubmodule_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/Prod.lean)
 -/
 @[path]
-lemma dualSubmodule_prod
+private lemma dualSubmodule_prod_path
   [CommRing R] [Field S] [AddCommGroup M₁] [AddCommGroup M₂] [Algebra R S] [Module R M₁] [Module R M₂] [Module S M₁] [Module S M₂] [IsScalarTower R S M₁] [IsScalarTower R S M₂]
   {B₁ : BilinForm S M₁}
   {B₂ : BilinForm S M₂}
@@ -91,13 +97,18 @@ lemma dualSubmodule_prod
     obtain ⟨hy₁, hy₂⟩ := hy
     simpa [prod_apply] using add_mem (h₁ _ hy₁) (h₂ _ hy₂)
 
-end LinearMap.BilinForm
+
+/--
+[dualSubmodule_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/Prod.lean)
+-/
+public abbrev LinearMap.BilinForm.LinearMap.BilinForm.dualSubmodule_prod := @_root_.dualSubmodule_prod_path
+
 
 /--
 [prod_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/Prod.lean)
 -/
 @[path]
-private lemma prod_apply_eq
+private lemma prod_apply_eq_path
   [CommSemiring R] [AddCommMonoid M₁] [AddCommMonoid M₂] [Module R M₁] [Module R M₂]
   {B₁ : BilinForm R M₁}
   {B₂ : BilinForm R M₂}
@@ -109,4 +120,4 @@ private lemma prod_apply_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

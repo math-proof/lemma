@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.GibonacciNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.GibonacciNumber
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [gibonacci_zero_one_eq_fib](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GibonacciNumber.lean)
 -/
 @[path]
-lemma gibonacci_zero_one_eq_fib
+private lemma main
   {n : ℕ} :
 -- imply
   gibonacciNumber 0 1 n = (Nat.fib n : ℤ) := by
@@ -27,8 +28,6 @@ lemma gibonacci_zero_one_eq_fib
       simp only [gibonacciNumber, Nat.fib_add_two, Nat.cast_add, ih.1, ih.2, add_comm]
   exact (h n).1
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.AlgebraNotes.code.GaloisTheory
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.AlgebraNotes.code.GaloisTheory
 open GaloisTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace GaloisTheory
 
 /--
 [card_aut_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
 -/
 @[path]
-lemma card_aut_le_finrank
+private lemma main
   {F E : Type*}
   [Field F]
   [Field E]
@@ -22,15 +23,19 @@ lemma card_aut_le_finrank
   rw [Nat.card_eq_fintype_card]
   exact AlgEquiv.card_le
 
-end GaloisTheory
 
-namespace GaloisTheory
+/--
+[card_aut_le_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
+-/
+public abbrev GaloisTheory.card_aut_le_finrank := @_root_.main
+
+
 
 /--
 [isGalois_iff_card_aut_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
 -/
 @[path]
-lemma isGalois_iff_card_aut_eq_finrank
+private lemma isGalois_iff_card_aut_eq_finrank_path
   {F E : Type*}
   [Field F]
   [Field E]
@@ -42,15 +47,19 @@ lemma isGalois_iff_card_aut_eq_finrank
   ⟨fun _ => IsGalois.card_aut_eq_finrank F E,
     fun h => IsGalois.of_card_aut_eq_finrank F E h⟩
 
-end GaloisTheory
 
-namespace GaloisTheory
+/--
+[isGalois_iff_card_aut_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
+-/
+public abbrev GaloisTheory.isGalois_iff_card_aut_eq_finrank := @_root_.isGalois_iff_card_aut_eq_finrank_path
+
+
 
 /--
 [galois_group_size](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
 -/
 @[path]
-lemma galois_group_size
+private lemma galois_group_size_path
   {F E : Type*}
   [Field F]
   [Field E]
@@ -60,17 +69,21 @@ lemma galois_group_size
 -- imply
   (Nat.card (E ≃ₐ[F] E) ≤ Module.finrank F E) ∧ (IsGalois F E ↔ Nat.card (E ≃ₐ[F] E) = Module.finrank F E) :=
 -- proof
-  ⟨card_aut_le_finrank, isGalois_iff_card_aut_eq_finrank⟩
+  ⟨main, isGalois_iff_card_aut_eq_finrank_path⟩
 
-end GaloisTheory
 
-namespace GaloisTheory
+/--
+[galois_group_size](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
+-/
+public abbrev GaloisTheory.galois_group_size := @_root_.galois_group_size_path
+
+
 
 /--
 [symmetric_polynomial_in_esymm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
 -/
 @[path]
-lemma symmetric_polynomial_in_esymm
+private lemma symmetric_polynomial_in_esymm_path
   {F : Type*}
   [Field F]
   {P : Polynomial F}
@@ -133,15 +146,19 @@ lemma symmetric_polynomial_in_esymm
   rw [hvieta, ← mul_assoc, ← pow_add]
   simp
 
-end GaloisTheory
 
-namespace GaloisTheory
+/--
+[symmetric_polynomial_in_esymm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
+-/
+public abbrev GaloisTheory.symmetric_polynomial_in_esymm := @_root_.symmetric_polynomial_in_esymm_path
+
+
 
 /--
 [all_minpoly_split_in_splitting_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
 -/
 @[path]
-lemma all_minpoly_split_in_splitting_field
+private lemma all_minpoly_split_in_splitting_field_path
   {F : Type*}
   [Field F]
   {p : Polynomial F}
@@ -152,29 +169,37 @@ lemma all_minpoly_split_in_splitting_field
   have : Normal F p.SplittingField := Polynomial.SplittingField.instNormal p
   exact Normal.splits inferInstance α
 
-end GaloisTheory
 
-namespace GaloisTheory
+/--
+[all_minpoly_split_in_splitting_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
+-/
+public abbrev GaloisTheory.all_minpoly_split_in_splitting_field := @_root_.all_minpoly_split_in_splitting_field_path
+
+
 
 /--
 [s5_not_solvable_and_a5_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
 -/
 @[path]
-lemma s5_not_solvable_and_a5_simple :
+private lemma s5_not_solvable_and_a5_simple_path :
 -- imply
   ¬Group.IsSolvable (Equiv.Perm (Fin 5)) ∧ IsSimpleGroup (alternatingGroup (Fin 5)) :=
 -- proof
   ⟨Equiv.Perm.not_isSolvable_fin_5, alternatingGroup.isSimpleGroup (by simp)⟩
 
-end GaloisTheory
 
-namespace GaloisTheory
+/--
+[s5_not_solvable_and_a5_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
+-/
+public abbrev GaloisTheory.s5_not_solvable_and_a5_simple := @_root_.s5_not_solvable_and_a5_simple_path
+
+
 
 /--
 [symmetric_group_not_solvable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
 -/
 @[path]
-lemma symmetric_group_not_solvable
+private lemma symmetric_group_not_solvable_path
   {n : ℕ}
 -- given
   (hn : 5 ≤ n) :
@@ -185,15 +210,19 @@ lemma symmetric_group_not_solvable
   rw [Cardinal.mk_fin]
   exact_mod_cast hn
 
-end GaloisTheory
 
-namespace GaloisTheory
+/--
+[symmetric_group_not_solvable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
+-/
+public abbrev GaloisTheory.symmetric_group_not_solvable := @_root_.symmetric_group_not_solvable_path
+
+
 
 /--
 [not_solvableByRad_of_gal_iso_S5](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/GaloisTheory.lean)
 -/
 @[path]
-lemma not_solvableByRad_of_gal_iso_S5
+private lemma not_solvableByRad_of_gal_iso_S5_path
   {F E : Type*}
   [Field F]
   [Field E]
@@ -213,8 +242,6 @@ lemma not_solvableByRad_of_gal_iso_S5
     Group.isSolvable_of_surjective (f := hiso.toMonoidHom) hiso.surjective
   exact Equiv.Perm.not_isSolvable_fin_5 this
 
-end GaloisTheory
-
 
 -- created on 2026-10-23
--- updated on 2026-11-16
+-- updated on 2026-12-30

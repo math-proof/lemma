@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.Permanent
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.Permanent
 open Finset Matrix BigOperators KahnLovasz
 open SimpleGraph Finset BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace KahnLovasz
 
 /--
 [adjMatrix_rowSumGen_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/Permanent.lean)
 -/
 @[path]
-lemma adjMatrix_rowSumGen_eq_degree
+private lemma main
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -35,7 +36,6 @@ lemma adjMatrix_rowSumGen_eq_degree
 /-- The Kahn-Lovász inequality (Corollary 10.2.2): the number of perfect matchings of $G$
 satisfies $|\mathcal{M}(G)| \le \prod_v (\deg(v)!)^{1/(2\deg(v))}$. -/
 
-end KahnLovasz
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

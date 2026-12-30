@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.FermatQuotient
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.FermatQuotient
 open Int
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Int
 
 /--
 [fermatQuotient_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatQuotient.lean)
 -/
 @[path]
-lemma fermatQuotient_eq
+private lemma main
   {p : ℕ}
   {a : ℤ}
 -- given
@@ -21,15 +22,19 @@ lemma fermatQuotient_eq
 -- proof
   rfl
 
-end Int
 
-namespace Int
+/--
+[fermatQuotient_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatQuotient.lean)
+-/
+public abbrev Int.fermatQuotient_eq := @_root_.main
+
+
 
 /--
 [natCast_mul_fermatQuotient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatQuotient.lean)
 -/
 @[path]
-lemma natCast_mul_fermatQuotient
+private lemma natCast_mul_fermatQuotient_path
   {p : ℕ}
   {a : ℤ}
 -- given
@@ -41,8 +46,6 @@ lemma natCast_mul_fermatQuotient
   unfold fermatQuotient
   exact Int.mul_ediv_cancel' (Int.prime_dvd_pow_sub_one hp ha)
 
-end Int
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

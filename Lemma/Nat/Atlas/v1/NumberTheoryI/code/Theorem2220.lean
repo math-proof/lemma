@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.Theorem2220
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.Theorem2220
 open NumberField RayClassField GlobalCFT DirichletDensity
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DirichletDensity
 
 /--
 [allLValuesNonzero_iff_orders_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Theorem2220.lean)
 -/
 @[path]
-lemma allLValuesNonzero_iff_orders_zero
+private lemma main
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -24,15 +25,18 @@ lemma allLValuesNonzero_iff_orders_zero
 -- proof
   Iff.rfl
 
-end DirichletDensity
 
-namespace DirichletDensity
+/--
+[allLValuesNonzero_iff_orders_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Theorem2220.lean)
+-/
+public abbrev DirichletDensity.allLValuesNonzero_iff_orders_zero := @_root_.main
+
 
 /--
 [allLValuesNonzero_iff_sumOrders_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Theorem2220.lean)
 -/
 @[path]
-lemma allLValuesNonzero_iff_sumOrders_eq_zero
+private lemma allLValuesNonzero_iff_sumOrders_eq_zero_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -46,7 +50,7 @@ lemma allLValuesNonzero_iff_sumOrders_eq_zero
 -- imply
   AllLValuesNonzero K 𝔪 𝒞 ↔ sumOrdersNonprincipal K 𝔪 𝒞 h_cong = 0 := by
 -- proof
-  rw [allLValuesNonzero_iff_orders_zero]
+  rw [main]
   unfold sumOrdersNonprincipal
   simp only [Finset.sum_eq_zero_iff, Finset.mem_univ, true_implies]
   constructor
@@ -59,15 +63,18 @@ lemma allLValuesNonzero_iff_sumOrders_eq_zero
     simp only [hχ, ↓reduceIte] at this
     exact this
 
-end DirichletDensity
 
-namespace DirichletDensity
+/--
+[allLValuesNonzero_iff_sumOrders_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Theorem2220.lean)
+-/
+public abbrev DirichletDensity.allLValuesNonzero_iff_sumOrders_eq_zero := @_root_.allLValuesNonzero_iff_sumOrders_eq_zero_path
+
 
 /--
 [dirichlet_density_congruence_subgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Theorem2220.lean)
 -/
 @[path]
-lemma dirichlet_density_congruence_subgroup
+private lemma dirichlet_density_congruence_subgroup_path
   {K : Type u}
   [Field K]
   [NumberField K]
@@ -86,7 +93,6 @@ lemma dirichlet_density_congruence_subgroup
 -- proof
   GlobalCFT.theorem_22_20 K 𝔪 𝒞 h_cong n hn hn_pos
 
-end DirichletDensity
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

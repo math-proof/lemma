@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.NumberTheoryI.code.Lem168
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.NumberTheoryI.code.Lem168
 open MeasureTheory Set Filter Topology Asymptotics Real IntegralCriterion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [lem_16_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
 -/
 @[path]
-lemma lem_16_8
+private lemma main
   {f : ℝ → ℝ}
 -- given
   (hf_mono : Monotone f)
@@ -17,13 +20,18 @@ lemma lem_16_8
   (fun x : ℝ => f x) ~[Filter.atTop] (fun x => x) :=
 -- proof
   IntegralCriterion.lem_16_8_integral_criterion f hf_mono hf_conv
-namespace Lem168
+
+
+/--
+[lem_16_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
+-/
+public abbrev lem_16_8 := @_root_.main
 
 /--
 [cauchy_of_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
 -/
 @[path]
-private lemma cauchy_of_tendsto_eq
+private lemma cauchy_of_tendsto_eq_path
   {F : ℝ → ℝ}
   {L : ℝ}
 -- given
@@ -33,11 +41,17 @@ private lemma cauchy_of_tendsto_eq
 -- proof
   apply IntegralCriterion.cauchy_of_tendsto hF
 
+
+/--
+[cauchy_of_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
+-/
+public abbrev Lem168.cauchy_of_tendsto_eq := @_root_.cauchy_of_tendsto_eq_path
+
 /--
 [integrableOn_g_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
 -/
 @[path]
-private lemma integrableOn_g_Ioc_eq
+private lemma integrableOn_g_Ioc_eq_path
   {f : ℝ → ℝ}
   {a b : ℝ}
 -- given
@@ -48,11 +62,17 @@ private lemma integrableOn_g_Ioc_eq
 -- proof
   apply IntegralCriterion.integrableOn_g_Ioc f hf a b ha
 
+
+/--
+[integrableOn_g_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
+-/
+public abbrev Lem168.integrableOn_g_Ioc_eq := @_root_.integrableOn_g_Ioc_eq_path
+
 /--
 [integral_Ioc_split'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
 -/
 @[path]
-private lemma integral_Ioc_split'_eq
+private lemma integral_Ioc_split'_eq_path
   {g : ℝ → ℝ}
   {a b c : ℝ}
 -- given
@@ -65,11 +85,17 @@ private lemma integral_Ioc_split'_eq
 -- proof
   apply IntegralCriterion.integral_Ioc_split' hab hbc hg1 hg2
 
+
+/--
+[integral_Ioc_split'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
+-/
+public abbrev Lem168.integral_Ioc_split'_eq := @_root_.integral_Ioc_split'_eq_path
+
 /--
 [integral_const_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
 -/
 @[path]
-private lemma integral_const_Ioc_eq
+private lemma integral_const_Ioc_eq_path
   {a b : ℝ}
   {c : ℝ}
 -- given
@@ -79,11 +105,17 @@ private lemma integral_const_Ioc_eq
 -- proof
   apply IntegralCriterion.integral_const_Ioc hab c
 
+
+/--
+[integral_const_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
+-/
+public abbrev Lem168.integral_const_Ioc_eq := @_root_.integral_const_Ioc_eq_path
+
 /--
 [upper_bound_of_convergent_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
 -/
 @[path]
-private lemma upper_bound_of_convergent_integral_eq
+private lemma upper_bound_of_convergent_integral_eq_path
   {f : ℝ → ℝ}
   {L : ℝ}
   {lam : ℝ}
@@ -96,11 +128,17 @@ private lemma upper_bound_of_convergent_integral_eq
 -- proof
   apply IntegralCriterion.upper_bound_of_convergent_integral f hf_mono hL hlam
 
+
+/--
+[upper_bound_of_convergent_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
+-/
+public abbrev Lem168.upper_bound_of_convergent_integral_eq := @_root_.upper_bound_of_convergent_integral_eq_path
+
 /--
 [lower_bound_of_convergent_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
 -/
 @[path]
-private lemma lower_bound_of_convergent_integral_eq
+private lemma lower_bound_of_convergent_integral_eq_path
   {f : ℝ → ℝ}
   {L : ℝ}
   {lam : ℝ}
@@ -113,11 +151,17 @@ private lemma lower_bound_of_convergent_integral_eq
 -- proof
   apply IntegralCriterion.lower_bound_of_convergent_integral f hf_mono hL hlam
 
+
+/--
+[lower_bound_of_convergent_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
+-/
+public abbrev Lem168.lower_bound_of_convergent_integral_eq := @_root_.lower_bound_of_convergent_integral_eq_path
+
 /--
 [lem_16_8_integral_criterion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lem168.lean)
 -/
 @[path]
-private lemma lem_16_8_integral_criterion_eq
+private lemma lem_16_8_integral_criterion_eq_path
   {f : ℝ → ℝ}
 -- given
   (hf_mono : Monotone f)
@@ -129,3 +173,4 @@ private lemma lem_16_8_integral_criterion_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

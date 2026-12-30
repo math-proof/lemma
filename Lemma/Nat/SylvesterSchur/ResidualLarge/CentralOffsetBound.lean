@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.SylvesterSchur.ErdosPowerBounds
-import Lemma.Nat.SylvesterSchur.ResidualLarge.ScaledTernaryBound
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.SylvesterSchur.ErdosPowerBounds
+public import Lemma.Nat.SylvesterSchur.ResidualLarge.ScaledTernaryBound
 open Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [central_layers_le_four_pow_of_lt_three_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/CentralOffsetBound.lean)
 -/
 @[path]
-private lemma central_layers_le_four_pow_of_lt_three_mul {n N : ℕ}
+private lemma main {n N : ℕ}
   (hn : 945 ≤ n) (_hNlo : 2 * n ≤ N) (hNlt : N < 3 * n) :
   (∏ j ∈ Finset.range (Nat.log 2 N),
     if j = 0 then primorial (N / 3) else primorial (Nat.nthRoot (j + 1) N)) ≤
@@ -29,15 +30,18 @@ private lemma central_layers_le_four_pow_of_lt_three_mul {n N : ℕ}
       apply Nat.pow_le_pow_right (by norm_num : 0 < 4)
       omega
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[central_layers_le_four_pow_of_lt_three_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/CentralOffsetBound.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.central_layers_le_four_pow_of_lt_three_mul := @_root_.main
+
 
 /--
 [second_residual_large_central_offset_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualLarge/CentralOffsetBound.lean)
 -/
 @[path]
-lemma second_residual_large_central_offset_bound
+private lemma second_residual_large_central_offset_bound_path
   {n k : ℕ}
 -- given
   (hn : 945 ≤ n)
@@ -58,7 +62,7 @@ lemma second_residual_large_central_offset_bound
           if j = 0 then primorial (N / 3) else primorial (Nat.nthRoot (j + 1) N)) ≤
         4 ^ E := by
     dsimp [E]
-    exact central_layers_le_four_pow_of_lt_three_mul hn hNlo (by simpa [N] using hcentral)
+    exact main hn hNlo (by simpa [N] using hcentral)
   have hnfac : n ≤ 4 ^ D := by
     dsimp [D]
     exact self_le_four_pow_div_one_twenty_eight_add_one (by omega : 512 ≤ n)
@@ -76,8 +80,5 @@ lemma second_residual_large_central_offset_bound
   simpa [N, i] using hleft.trans_lt hright
 
 
-end Nat.SylvesterSchur.Internal
-
-
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

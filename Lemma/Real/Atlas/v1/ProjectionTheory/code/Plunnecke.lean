@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped Pointwise
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace AdditiveCombinatorics
 
 /--
 [plunnecke_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/Plunnecke.lean)
 -/
 @[path]
-lemma plunnecke_inequality
+private lemma main
   [DecidableEq Z]
   [AddCommGroup Z]
   {A B : Finset Z}
@@ -29,7 +30,6 @@ lemma plunnecke_inequality
       Finset.pluennecke_ruzsa_inequality_nsmul_sub_nsmul_add hA B m n
     _ ≤ K ^ (m + n) * A.card := by gcongr
 
-end AdditiveCombinatorics
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

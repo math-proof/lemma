@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Building.StrongIsometryExt
-import Lemma.Finset.Any_AndAll_Imp_AndIn_Faces_IsMaximal_Ρbar_And_AndAll_ImpIsMaximalToSimplicialComplexToChamberComplex.IsMaximal.In_ApartmentsApartmentSystem
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Building.StrongIsometryExt
+public import Lemma.Finset.Any_AndAll_Imp_AndIn_Faces_IsMaximal_Ρbar_And_AndAll_ImpIsMaximalToSimplicialComplexToChamberComplex.IsMaximal.In_ApartmentsApartmentSystem
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [lemma_one_step_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/SubsetsOfApartments.lean)
 -/
 @[path]
-lemma lemma_one_step_extension
+private lemma main
   [DecidableEq V]
   {b : Building V}
   {δW : Building.WValuedDist b}
@@ -33,3 +36,4 @@ lemma lemma_one_step_extension
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open TopologicalSpace Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [noetherian_open_cover_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherianCoverFinite.lean)
 -/
 @[path]
-lemma noetherian_open_cover_finite
+private lemma main
   {X : Type*}
   [TopologicalSpace X]
   [NoetherianSpace X]
@@ -28,3 +31,4 @@ lemma noetherian_open_cover_finite
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

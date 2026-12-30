@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Probability.Statistics.NeymanPearson
 
 /--
 [integrable_val_mul_density](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Statistics/NeymanPearson.lean)
 integrable.
 -/
 @[path]
-private lemma integrable_val_mul_density {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+private lemma main {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   {w d : Ω → ℝ} (hw : Measurable w)
   (hw0 : ∀ x, 0 ≤ w x) (hw1 : ∀ x, w x ≤ 1)
   (hd_meas : Measurable d) (hd_nonneg : ∀ x, 0 ≤ d x)
@@ -24,15 +25,20 @@ private lemma integrable_val_mul_density {Ω : Type*} [MeasurableSpace Ω] {μ :
     _ ≤ 1 * ‖d x‖ := mul_le_mul_of_nonneg_right hn (norm_nonneg _)
     _ = d x := by rw [one_mul, Real.norm_of_nonneg (hd_nonneg x)]
 
-end MathlibExt.Probability.Statistics.NeymanPearson
 
-namespace MathlibExt.Probability.Statistics.NeymanPearson
+/--
+[integrable_val_mul_density](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Statistics/NeymanPearson.lean)
+integrable.
+-/
+public abbrev MathlibExt.Probability.Statistics.NeymanPearson.integrable_val_mul_density := @_root_.main
+
+
 
 /--
 [neyman_pearson_dominated_two_simple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Statistics/NeymanPearson.lean)
 -/
 @[path]
-lemma neyman_pearson_dominated_two_simple
+private lemma neyman_pearson_dominated_two_simple_path
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {p q : Ω → ℝ}
@@ -62,13 +68,13 @@ lemma neyman_pearson_dominated_two_simple
   have hv0 : ∀ x, 0 ≤ (φ x).val := fun x => (φ x).property.1
   have hv1 : ∀ x, (φ x).val ≤ 1 := fun x => (φ x).property.2
   have hint_star_p : Integrable (fun x => (φstar x).val * p x) μ :=
-    integrable_val_mul_density hstar hs0 hs1 hp_meas hp_nonneg hp_int
+    main hstar hs0 hs1 hp_meas hp_nonneg hp_int
   have hint_val_p : Integrable (fun x => (φ x).val * p x) μ :=
-    integrable_val_mul_density hval hv0 hv1 hp_meas hp_nonneg hp_int
+    main hval hv0 hv1 hp_meas hp_nonneg hp_int
   have hint_star_q : Integrable (fun x => (φstar x).val * q x) μ :=
-    integrable_val_mul_density hstar hs0 hs1 hq_meas hq_nonneg hq_int
+    main hstar hs0 hs1 hq_meas hq_nonneg hq_int
   have hint_val_q : Integrable (fun x => (φ x).val * q x) μ :=
-    integrable_val_mul_density hval hv0 hv1 hq_meas hq_nonneg hq_int
+    main hval hv0 hv1 hq_meas hq_nonneg hq_int
   have hint_diff_p : Integrable (fun x => ((φstar x).val - (φ x).val) * p x) μ := by
     apply (hint_star_p.sub hint_val_p).congr
     exact Filter.Eventually.of_forall fun x => by simp only [Pi.sub_apply]; ring
@@ -133,8 +139,6 @@ lemma neyman_pearson_dominated_two_simple
     rwa [← hFq]
   exact le_of_sub_nonneg hfinal
 
-end MathlibExt.Probability.Statistics.NeymanPearson
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

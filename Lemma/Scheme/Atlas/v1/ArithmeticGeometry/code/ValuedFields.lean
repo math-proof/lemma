@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.ValuedFields.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.ValuedFields.Part2
 open Filter Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [seqConvergesTo_iff_forall_eps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
 -/
 @[path]
-lemma seqConvergesTo_iff_forall_eps
+private lemma main
   [SeminormedAddCommGroup k]
   {x : ℕ → k}
   {ℓ : k} :
@@ -17,11 +20,17 @@ lemma seqConvergesTo_iff_forall_eps
 -- proof
   Metric.tendsto_atTop
 
+
+/--
+[seqConvergesTo_iff_forall_eps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
+-/
+public abbrev seqConvergesTo_iff_forall_eps := @_root_.main
+
 /--
 [seqConvergesTo_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
 -/
 @[path]
-lemma seqConvergesTo_add
+private lemma seqConvergesTo_add_path
   [NormedField k]
   {x y : ℕ → k}
   {a b : k}
@@ -36,11 +45,17 @@ lemma seqConvergesTo_add
 section CauchySequence
 variable {k : Type*} [NormedField k]
 
+
+/--
+[seqConvergesTo_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
+-/
+public abbrev seqConvergesTo_add := @_root_.seqConvergesTo_add_path
+
 /--
 [isCauchySeq_iff_cauchySeq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
 -/
 @[path]
-lemma isCauchySeq_iff_cauchySeq
+private lemma isCauchySeq_iff_cauchySeq_path
   [NormedField k]
   {x : ℕ → k} :
 -- imply
@@ -52,11 +67,17 @@ end CauchySequence
 section Theorem710
 variable {k : Type*} [NormedField k]
 
+
+/--
+[isCauchySeq_iff_cauchySeq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
+-/
+public abbrev isCauchySeq_iff_cauchySeq := @_root_.isCauchySeq_iff_cauchySeq_path
+
 /--
 [convergent_imp_cauchy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
 -/
 @[path]
-lemma convergent_imp_cauchy
+private lemma convergent_imp_cauchy_path
   [NormedField k]
   {x : ℕ → k}
   {ℓ : k}
@@ -68,11 +89,17 @@ lemma convergent_imp_cauchy
   hx.cauchySeq
 end Theorem710
 
+
+/--
+[convergent_imp_cauchy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
+-/
+public abbrev convergent_imp_cauchy := @_root_.convergent_imp_cauchy_path
+
 /--
 [seqEquiv_iff_forall_eps_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
 -/
 @[path]
-lemma seqEquiv_iff_forall_eps_norm
+private lemma seqEquiv_iff_forall_eps_norm_path
   [SeminormedAddCommGroup k]
   {a b : ℕ → k} :
 -- imply
@@ -83,11 +110,17 @@ lemma seqEquiv_iff_forall_eps_norm
 section CompleteField
 variable {k : Type*} [NormedField k]
 
+
+/--
+[seqEquiv_iff_forall_eps_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
+-/
+public abbrev seqEquiv_iff_forall_eps_norm := @_root_.seqEquiv_iff_forall_eps_norm_path
+
 /--
 [dense_iff_forall_norm_sub_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
 -/
 @[path]
-lemma dense_iff_forall_norm_sub_lt
+private lemma dense_iff_forall_norm_sub_lt_path
   [NormedField k]
   {S : Set k} :
 -- imply
@@ -105,11 +138,17 @@ lemma dense_iff_forall_norm_sub_lt
 section Completion
 variable (k : Type*) [NormedField k] [CompletableTopField k]
 
+
+/--
+[dense_iff_forall_norm_sub_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
+-/
+public abbrev dense_iff_forall_norm_sub_lt := @_root_.dense_iff_forall_norm_sub_lt_path
+
 /--
 [denseRange_completion_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
 -/
 @[path]
-lemma denseRange_completion_coe
+private lemma denseRange_completion_coe_path
   {k : Type*}
   [NormedField k] :
 -- imply
@@ -122,11 +161,17 @@ omit [CompletableTopField k] in
 variable {k}
 variable (k' : Type*) [NormedField k'] [CompleteSpace k']
 
+
+/--
+[denseRange_completion_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
+-/
+public abbrev denseRange_completion_coe := @_root_.denseRange_completion_coe_path
+
 /--
 [cauchy_seq_completion_equiv_from_k](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuedFields.lean)
 -/
 @[path]
-lemma cauchy_seq_completion_equiv_from_k
+private lemma cauchy_seq_completion_equiv_from_k_path
   {k : Type*}
   [NormedField k]
   {z : ℕ → UniformSpace.Completion k}
@@ -192,3 +237,4 @@ lemma cauchy_seq_completion_equiv_from_k
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

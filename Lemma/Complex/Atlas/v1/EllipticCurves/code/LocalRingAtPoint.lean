@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.LocalRingAtPoint
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.LocalRingAtPoint
 open LocalRingAtPoint
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [isRegularAt_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/LocalRingAtPoint.lean)
 -/
 @[path]
-lemma isRegularAt_iff
+private lemma main
   [Field k]
   [Field K]
   [Algebra k K]
@@ -21,10 +24,16 @@ lemma isRegularAt_iff
 
 
 /--
+[isRegularAt_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/LocalRingAtPoint.lean)
+-/
+public abbrev isRegularAt_iff := @_root_.main
+
+
+/--
 [algebraMap_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/LocalRingAtPoint.lean)
 -/
 @[path]
-lemma algebraMap_mem_toValuationSubring
+private lemma algebraMap_mem_toValuationSubring_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -39,6 +48,5 @@ lemma algebraMap_mem_toValuationSubring
     rw [P.valuation_trivial_on_k a ha]
 
 
-
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

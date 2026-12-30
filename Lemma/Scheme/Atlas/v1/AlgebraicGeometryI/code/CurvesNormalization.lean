@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.CurvesNormalization
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CurvesNormalization
 open Algebra
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [finite_birational_normal_algebraMap_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurvesNormalization.lean)
 -/
 @[path]
-lemma finite_birational_normal_algebraMap_bijective
+private lemma main
   {B A K : Type*}
   [CommRing B]
   [IsDomain B]
@@ -34,11 +37,17 @@ lemma finite_birational_normal_algebraMap_bijective
 section Normalization
 set_option backward.isDefEq.respectTransparency false in
 
+
+/--
+[finite_birational_normal_algebraMap_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurvesNormalization.lean)
+-/
+public abbrev finite_birational_normal_algebraMap_bijective := @_root_.main
+
 /--
 [normalization_is_normal_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurvesNormalization.lean)
 -/
 @[path]
-lemma normalization_is_normal_general
+private lemma normalization_is_normal_general_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -57,11 +66,17 @@ lemma normalization_is_normal_general
 -- proof
   integralClosure.isIntegrallyClosedOfFiniteExtension K
 
+
+/--
+[normalization_is_normal_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurvesNormalization.lean)
+-/
+public abbrev normalization_is_normal_general := @_root_.normalization_is_normal_general_path
+
 /--
 [normalization_map_injective_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurvesNormalization.lean)
 -/
 @[path]
-lemma normalization_map_injective_general
+private lemma normalization_map_injective_general_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -83,3 +98,4 @@ lemma normalization_map_injective_general
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,19 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.FourierFF
-import Lemma.Real.Atlas.v1.ProjectionTheory.code.FourierFF
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.FourierFF
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.FourierFF
 open Finset hiding card Fintype (card)
 open Fintype (card)
 open scoped BigOperators ComplexConjugate
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FourierFF
 
 /--
 [conj_dft](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/ParsevalFF.lean)
 -/
 @[path]
-lemma conj_dft
+private lemma main
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {d : ℕ}
@@ -33,15 +34,18 @@ lemma conj_dft
   congr 1
   simp [neg_mul, ← Finset.sum_neg_distrib]
 
-end FourierFF
 
-namespace FourierFF
+/--
+[conj_dft](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/ParsevalFF.lean)
+-/
+public abbrev FourierFF.conj_dft := @_root_.main
+
 
 /--
 [inv_mul_fourierChar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/ParsevalFF.lean)
 -/
 @[path]
-lemma inv_mul_fourierChar
+private lemma inv_mul_fourierChar_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {d : ℕ}
@@ -57,15 +61,18 @@ lemma inv_mul_fourierChar
   simp [Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]
   ring
 
-end FourierFF
 
-namespace FourierFF
+/--
+[inv_mul_fourierChar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/ParsevalFF.lean)
+-/
+public abbrev FourierFF.inv_mul_fourierChar := @_root_.inv_mul_fourierChar_path
+
 
 /--
 [fourierChar_swap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/ParsevalFF.lean)
 -/
 @[path]
-lemma fourierChar_swap
+private lemma fourierChar_swap_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {d : ℕ}
@@ -78,15 +85,18 @@ lemma fourierChar_swap
   congr 1
   apply Finset.sum_congr rfl; intros; ring
 
-end FourierFF
 
-namespace FourierFF
+/--
+[fourierChar_swap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/ParsevalFF.lean)
+-/
+public abbrev FourierFF.fourierChar_swap := @_root_.fourierChar_swap_path
+
 
 /--
 [parseval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/ParsevalFF.lean)
 -/
 @[path]
-lemma parseval
+private lemma parseval_path
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {d : ℕ}
@@ -97,13 +107,13 @@ lemma parseval
 -- imply
   ∑ x, f x * starRingEnd ℂ (g x) = (↑(card (Fin d → ZMod p)))⁻¹ * ∑ ξ, dft e f ξ * starRingEnd ℂ (dft e g ξ) := by
 -- proof
-  simp_rw [conj_dft]
+  simp_rw [main]
   simp only [dft]
   have key : ∀ x y : Fin d → ZMod p,
     ∑ ξ, (fourierChar e ξ)⁻¹ x * fourierChar e ξ y =
       if y = x then (card (Fin d → ZMod p) : ℂ) else 0 := by
     intro x y
-    simp_rw [inv_mul_fourierChar, fourierChar_swap e (y - x)]
+    simp_rw [inv_mul_fourierChar_path, fourierChar_swap_path e (y - x)]
     rw [sum_fourierChar e he]
     simp [sub_eq_zero]
   have expand_rhs :
@@ -132,7 +142,6 @@ lemma parseval
   congr 1; ext x
   field_simp
 
-end FourierFF
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

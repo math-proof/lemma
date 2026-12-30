@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [markov_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovInequality.lean)
 -/
 @[path]
-lemma markov_inequality
+private lemma main
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   {X : Ω → ℝ}
@@ -24,3 +27,4 @@ lemma markov_inequality
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

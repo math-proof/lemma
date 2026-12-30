@@ -1,33 +1,37 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.Part1Ch9Entry8Arcsin
-
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.Part1Ch9Entry8Arcsin
 open Ramanujan.Part1Ch9.Entry8Arcsin
 open scoped Nat Real BigOperators Interval Polynomial ContDiff
 open Asymptotics Filter Finset Complex Topology MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
 /--
 [oddHarmonic_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma oddHarmonic_nonneg (n : ℕ) : 0 ≤ chapter9OddHarmonic n := by
+private lemma main (n : ℕ) : 0 ≤ chapter9OddHarmonic n := by
   unfold chapter9OddHarmonic
   apply Finset.sum_nonneg
   intro j _
   positivity
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[oddHarmonic_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.oddHarmonic_nonneg := @_root_.main
+
+
 
 /--
 [oddHarmonic_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma oddHarmonic_le (n : ℕ) : chapter9OddHarmonic n ≤ n := by
+private lemma oddHarmonic_le_path (n : ℕ) : chapter9OddHarmonic n ≤ n := by
   unfold chapter9OddHarmonic
   calc (∑ j ∈ range n, 1 / ((2 * j + 1 : ℕ) : ℝ))
       ≤ (∑ j ∈ range n, (1 : ℝ)) := by
@@ -39,15 +43,19 @@ private lemma oddHarmonic_le (n : ℕ) : chapter9OddHarmonic n ≤ n := by
         exact this
     _ = n := by simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[oddHarmonic_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.oddHarmonic_le := @_root_.oddHarmonic_le_path
+
+
 
 /--
 [summable_dilogTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma summable_dilogTerm {x : ℝ} (hx : |x| < 1) :
+private lemma summable_dilogTerm_path {x : ℝ} (hx : |x| < 1) :
   Summable (chapter9Entry8DilogTerm x) := by
   have hax : |(|x|)| < 1 := by rwa [abs_abs]
   have hgeo : Summable (fun n : ℕ => |x| ^ (n + 1)) := by
@@ -64,15 +72,19 @@ private lemma summable_dilogTerm {x : ℝ} (hx : |x| < 1) :
   simp only [norm_div, norm_pow, Real.norm_eq_abs, habs]
   exact div_le_self (by positivity) h2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[summable_dilogTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.summable_dilogTerm := @_root_.summable_dilogTerm_path
+
+
 
 /--
 [summable_FTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma summable_FTerm {z : ℝ} (hz : |z| < 1) :
+private lemma summable_FTerm_path {z : ℝ} (hz : |z| < 1) :
   Summable (chapter9Entry8FTerm z) := by
   have hsq : |z| ^ 2 < 1 := by nlinarith [hz, abs_nonneg z]
   have hnn2 : (0 : ℝ) ≤ |z| ^ 2 := by positivity
@@ -98,9 +110,9 @@ private lemma summable_FTerm {z : ℝ} (hz : |z| < 1) :
   apply Summable.of_norm_bounded hsum
   intro n
   have hH : |chapter9OddHarmonic (n + 1)| ≤ ((n : ℝ) + 1) := by
-    rw [abs_of_nonneg (oddHarmonic_nonneg _)]
+    rw [abs_of_nonneg (main _)]
     calc chapter9OddHarmonic (n + 1) ≤ (((n + 1 : ℕ)) : ℝ) :=
-        by exact_mod_cast oddHarmonic_le (n + 1)
+        by exact_mod_cast oddHarmonic_le_path (n + 1)
       _ = (n : ℝ) + 1 := by push_cast; ring
   have hnn3 : (0 : ℝ) ≤ ((2 * n + 1 : ℕ) : ℝ) := Nat.cast_nonneg _
   have habs3 : |(((2 * n + 1 : ℕ)) : ℝ)| = (((2 * n + 1 : ℕ)) : ℝ) :=
@@ -120,30 +132,38 @@ private lemma summable_FTerm {z : ℝ} (hz : |z| < 1) :
       apply div_le_self (by positivity)
       exact hD1
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[summable_FTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.summable_FTerm := @_root_.summable_FTerm_path
+
+
 
 /--
 [abs_sq_lt_one_of_abs_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma abs_sq_lt_one_of_abs_lt_one {t : ℝ} (ht : |t| < 1) : |t ^ 2| < 1 := by
+private lemma abs_sq_lt_one_of_abs_lt_one_path {t : ℝ} (ht : |t| < 1) : |t ^ 2| < 1 := by
   rw [abs_pow]
   nlinarith [ht, abs_nonneg t]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[abs_sq_lt_one_of_abs_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.abs_sq_lt_one_of_abs_lt_one := @_root_.abs_sq_lt_one_of_abs_lt_one_path
+
+
 
 /--
 [hasSum_even_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma hasSum_even_log {t : ℝ} (ht : |t| < 1) :
+private lemma hasSum_even_log_path {t : ℝ} (ht : |t| < 1) :
   HasSum (fun j : ℕ => t ^ (2 * j + 2) / (((2 * j + 2 : ℕ)) : ℝ))
     (-Real.log (1 - t ^ 2) / 2) := by
-  have hsq1 : |t ^ 2| < 1 := abs_sq_lt_one_of_abs_lt_one ht
+  have hsq1 : |t ^ 2| < 1 := abs_sq_lt_one_of_abs_lt_one_path ht
   have hlog := Real.hasSum_pow_div_log_of_abs_lt_one (x := t ^ 2) hsq1
   have e : (fun n : ℕ => (t ^ 2) ^ (n + 1) / ((n : ℝ) + 1))
     = fun n : ℕ => 2 * (t ^ (2 * n + 2) / (((2 * n + 2 : ℕ)) : ℝ)) := by
@@ -165,17 +185,21 @@ private lemma hasSum_even_log {t : ℝ} (ht : |t| < 1) :
   have hE := hlog.div_const (2 : ℝ)
   rwa [e2] at hE
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[hasSum_even_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.hasSum_even_log := @_root_.hasSum_even_log_path
+
+
 
 /--
 [summable_odd_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma summable_odd_log {t : ℝ} (ht : |t| < 1) :
+private lemma summable_odd_log_path {t : ℝ} (ht : |t| < 1) :
   Summable (fun j : ℕ => t ^ (2 * j + 1) / (((2 * j + 1 : ℕ)) : ℝ)) := by
-  have hsq1 : |t ^ 2| < 1 := abs_sq_lt_one_of_abs_lt_one ht
+  have hsq1 : |t ^ 2| < 1 := abs_sq_lt_one_of_abs_lt_one_path ht
   have habs2 : |(|t| ^ 2 : ℝ)| < 1 := by
     have hnn : (0 : ℝ) ≤ |t| ^ 2 := by positivity
     rwa [abs_of_nonneg hnn, ← abs_pow]
@@ -196,20 +220,24 @@ private lemma summable_odd_log {t : ℝ} (ht : |t| < 1) :
   rw [hpow]
   exact div_le_self (by positivity) hD1
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[summable_odd_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.summable_odd_log := @_root_.summable_odd_log_path
+
+
 
 /--
 [hasSum_odd_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma hasSum_odd_log {t : ℝ} (ht : |t| < 1) :
+private lemma hasSum_odd_log_path {t : ℝ} (ht : |t| < 1) :
   HasSum (fun j : ℕ => t ^ (2 * j + 1) / (((2 * j + 1 : ℕ)) : ℝ))
     ((Real.log (1 + t) - Real.log (1 - t)) / 2) := by
   have hW := Real.hasSum_pow_div_log_of_abs_lt_one (x := t) ht
-  have hE := hasSum_even_log ht
-  have hO := (summable_odd_log ht).hasSum
+  have hE := hasSum_even_log_path ht
+  have hO := (summable_odd_log_path ht).hasSum
   have eO : (fun k : ℕ => t ^ (2 * k + 1) / ((((2 * k : ℕ)) : ℝ) + 1))
     = (fun k : ℕ => t ^ (2 * k + 1) / (((2 * k + 1 : ℕ)) : ℝ)) := by
     funext k
@@ -249,15 +277,19 @@ private lemma hasSum_odd_log {t : ℝ} (ht : |t| < 1) :
     linarith [hval]
   rwa [hfin] at hO
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[hasSum_odd_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.hasSum_odd_log := @_root_.hasSum_odd_log_path
+
+
 
 /--
 [summable_n1_mul_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma summable_n1_mul_pow {s : ℝ} (hs : ‖s‖ < 1) :
+private lemma summable_n1_mul_pow_path {s : ℝ} (hs : ‖s‖ < 1) :
   Summable (fun n : ℕ => ((n : ℝ) + 1) * s ^ n) := by
   have e : (fun n : ℕ => ((n : ℝ) + 1) * s ^ n)
     = fun n : ℕ => (n : ℝ) ^ 1 * s ^ n + s ^ n := by
@@ -268,28 +300,32 @@ private lemma summable_n1_mul_pow {s : ℝ} (hs : ‖s‖ < 1) :
   exact ((summable_pow_mul_geometric_of_norm_lt_one 1 hs).add
     (summable_geometric_of_norm_lt_one hs))
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[summable_n1_mul_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.summable_n1_mul_pow := @_root_.summable_n1_mul_pow_path
+
+
 
 /--
 [hasSum_T_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma hasSum_T_eq {t : ℝ} (ht : |t| < 1) :
+private lemma hasSum_T_eq_path {t : ℝ} (ht : |t| < 1) :
   HasSum (fun n : ℕ => chapter9OddHarmonic (n + 1) * t ^ n)
     ((∑' j, t ^ j / (((2 * j + 1 : ℕ)) : ℝ)) / (1 - t)) := by
   have hnormt : ‖(|t| : ℝ)‖ < 1 := by rwa [Real.norm_eq_abs, abs_abs]
   have hgeot : Summable (fun n : ℕ => |t| ^ n) :=
     summable_geometric_of_abs_lt_one (by rwa [abs_abs])
   have ha : Summable (fun n : ℕ => chapter9OddHarmonic (n + 1) * t ^ n) := by
-    have hbase := summable_n1_mul_pow (s := |t|) hnormt
+    have hbase := summable_n1_mul_pow_path (s := |t|) hnormt
     apply Summable.of_norm_bounded hbase
     intro n
     have hHn : ‖chapter9OddHarmonic (n + 1)‖ ≤ (n : ℝ) + 1 := by
-      rw [Real.norm_eq_abs, abs_of_nonneg (oddHarmonic_nonneg _)]
+      rw [Real.norm_eq_abs, abs_of_nonneg (main _)]
       calc chapter9OddHarmonic (n + 1) ≤ (((n + 1 : ℕ)) : ℝ) :=
-          by exact_mod_cast oddHarmonic_le (n + 1)
+          by exact_mod_cast oddHarmonic_le_path (n + 1)
         _ = (n : ℝ) + 1 := by push_cast; ring
     calc ‖chapter9OddHarmonic (n + 1) * t ^ n‖
         = ‖chapter9OddHarmonic (n + 1)‖ * ‖t‖ ^ n := by rw [norm_mul, norm_pow]
@@ -349,8 +385,8 @@ private lemma hasSum_T_eq {t : ℝ} (ht : |t| < 1) :
     refine squeeze_zero_norm ?_ herr.tendsto_atTop_zero
     intro N
     have hHN : ‖chapter9OddHarmonic N‖ ≤ (N : ℝ) := by
-      rw [Real.norm_eq_abs, abs_of_nonneg (oddHarmonic_nonneg N)]
-      exact_mod_cast oddHarmonic_le N
+      rw [Real.norm_eq_abs, abs_of_nonneg (main N)]
+      exact_mod_cast oddHarmonic_le_path N
     calc ‖chapter9OddHarmonic N * t ^ N‖
       = ‖chapter9OddHarmonic N‖ * ‖t‖ ^ N := by rw [norm_mul, norm_pow]
       _ ≤ (N : ℝ) * |t| ^ N := by
@@ -386,15 +422,19 @@ private lemma hasSum_T_eq {t : ℝ} (ht : |t| < 1) :
     linear_combination hval
   rwa [hfin] at hT
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[hasSum_T_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.hasSum_T_eq := @_root_.hasSum_T_eq_path
+
+
 
 /--
 [Y_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma Y_hasDerivAt {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
+private lemma Y_hasDerivAt_path {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
   (hx : x ∈ Set.Ioo (-R) R) :
   HasDerivAt (fun x : ℝ => x / (2 - x)) (2 / (2 - x) ^ 2) x := by
   have hxR : x < R := (Set.mem_Ioo.mp hx).2
@@ -407,15 +447,19 @@ private lemma Y_hasDerivAt {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
     ring
   rwa [hval] at h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[Y_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.Y_hasDerivAt := @_root_.Y_hasDerivAt_path
+
+
 
 /--
 [Y_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma Y_abs_le {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
+private lemma Y_abs_le_path {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
   (hx : x ∈ Set.Ioo (-R) R) :
   ‖x / (2 - x)‖ ≤ R / (2 - R) := by
   have hxR : x < R := (Set.mem_Ioo.mp hx).2
@@ -431,15 +475,19 @@ private lemma Y_abs_le {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
       mul_le_mul hyR2 hinv (div_nonneg zero_le_one h2x.le) hR0.le
     _ = R / (2 - R) := by ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[Y_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.Y_abs_le := @_root_.Y_abs_le_path
+
+
 
 /--
 [Yderiv_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma Yderiv_abs_le {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
+private lemma Yderiv_abs_le_path {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
   (hx : x ∈ Set.Ioo (-R) R) :
   ‖2 / (2 - x) ^ 2‖ ≤ 2 / (2 - R) ^ 2 := by
   have hxR : x < R := (Set.mem_Ioo.mp hx).2
@@ -452,15 +500,19 @@ private lemma Yderiv_abs_le {R x : ℝ} (hR0 : 0 < R) (hR1 : R < 1)
   rw [Real.norm_eq_abs, abs_of_nonneg hnn]
   exact div_le_div_of_nonneg_left zero_le_two (pow_pos h2R 2) hsq
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[Yderiv_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.Yderiv_abs_le := @_root_.Yderiv_abs_le_path
+
+
 
 /--
 [hasDerivAt_Ffun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma hasDerivAt_Ffun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x0| < R) :
+private lemma hasDerivAt_Ffun_path {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x0| < R) :
   HasDerivAt (fun x => chapter9Entry8F (x / (2 - x)))
     (∑' n, chapter9OddHarmonic (n + 1) * (x0 / (2 - x0)) ^ (2 * n)
       * (2 / (2 - x0) ^ 2)) x0 := by
@@ -488,7 +540,7 @@ private lemma hasDerivAt_Ffun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
       have hsq : (R / (2 - R)) ^ 2 < 1 := by nlinarith [hS1, hSnn]
       have hnn : (0 : ℝ) ≤ (R / (2 - R)) ^ 2 := by positivity
       rwa [Real.norm_eq_abs, abs_of_nonneg hnn]
-    exact summable_n1_mul_pow hSS
+    exact summable_n1_mul_pow_path hSS
   have hDne : ∀ n : ℕ, (((2 * n + 1 : ℕ)) : ℝ) ≠ 0 := fun n =>
     Nat.cast_ne_zero.mpr (by omega)
   have hderiv1 : ∀ n : ℕ, ∀ y ∈ Set.Ioo (-R) R,
@@ -498,7 +550,7 @@ private lemma hasDerivAt_Ffun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
       (chapter9OddHarmonic (n + 1) * (y / (2 - y)) ^ (2 * n)
         * (2 / (2 - y) ^ 2)) y := by
     intro n y hy
-    have h2 := (((Y_hasDerivAt hR0 hR1 hy).pow (2 * n + 1)).const_mul
+    have h2 := (((Y_hasDerivAt_path hR0 hR1 hy).pow (2 * n + 1)).const_mul
       (chapter9OddHarmonic (n + 1))).div_const (((2 * n + 1 : ℕ)) : ℝ)
     simp only [Pi.pow_apply] at h2
     rw [Nat.add_sub_cancel] at h2
@@ -515,12 +567,12 @@ private lemma hasDerivAt_Ffun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
       * (2 / (2 - y) ^ 2)‖
       ≤ ((n : ℝ) + 1) * (R / (2 - R)) ^ (2 * n) * (2 / (2 - R) ^ 2) := by
     intro n y hy
-    have hYb := Y_abs_le hR0 hR1 hy
-    have hYd := Yderiv_abs_le hR0 hR1 hy
+    have hYb := Y_abs_le_path hR0 hR1 hy
+    have hYd := Yderiv_abs_le_path hR0 hR1 hy
     have hHn : ‖chapter9OddHarmonic (n + 1)‖ ≤ (n : ℝ) + 1 := by
-      rw [Real.norm_eq_abs, abs_of_nonneg (oddHarmonic_nonneg _)]
+      rw [Real.norm_eq_abs, abs_of_nonneg (main _)]
       calc chapter9OddHarmonic (n + 1) ≤ (((n + 1 : ℕ)) : ℝ) :=
-          by exact_mod_cast oddHarmonic_le (n + 1)
+          by exact_mod_cast oddHarmonic_le_path (n + 1)
         _ = (n : ℝ) + 1 := by push_cast; ring
     have hYp : ‖y / (2 - y)‖ ^ (2 * n) ≤ (R / (2 - R)) ^ (2 * n) :=
       pow_le_pow_left₀ (norm_nonneg _) hYb _
@@ -531,13 +583,13 @@ private lemma hasDerivAt_Ffun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
     exact mul_le_mul hinner hYd (by positivity)
       (mul_nonneg (by positivity) (pow_nonneg hSnn _))
   have hY1 : |x0 / (2 - x0)| < 1 := by
-    have h := Y_abs_le hR0 hR1 hmem
+    have h := Y_abs_le_path hR0 hR1 hmem
     rw [Real.norm_eq_abs] at h
     exact lt_of_le_of_lt h hS1
   have hsum0 : Summable
     (fun n : ℕ => chapter9OddHarmonic (n + 1) * (x0 / (2 - x0)) ^ (2 * n + 1)
       / (((2 * n + 1 : ℕ)) : ℝ)) :=
-    summable_FTerm hY1
+    summable_FTerm_path hY1
   have hmain := hasDerivAt_tsum_of_isPreconnected hsumu isOpen_Ioo
     (convex_Ioo (-R) R).isPreconnected hderiv1 hbound hmem hsum0 hmem
   have efun : (fun z => ∑' n, chapter9OddHarmonic (n + 1) * (z / (2 - z)) ^ (2 * n + 1)
@@ -547,15 +599,19 @@ private lemma hasDerivAt_Ffun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
     simp only [chapter9Entry8F, chapter9Entry8FTerm]
   rwa [efun] at hmain
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[hasDerivAt_Ffun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.hasDerivAt_Ffun := @_root_.hasDerivAt_Ffun_path
+
+
 
 /--
 [hasDerivAt_Dfun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma hasDerivAt_Dfun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x0| < R) :
+private lemma hasDerivAt_Dfun_path {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x0| < R) :
   HasDerivAt (fun x => chapter9Entry8Dilog x)
     (∑' n, x0 ^ n / (((n + 1 : ℕ)) : ℝ)) x0 := by
   have hmem : x0 ∈ Set.Ioo (-R) R := Set.mem_Ioo.mpr (abs_lt.mp hx0)
@@ -595,7 +651,7 @@ private lemma hasDerivAt_Dfun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
   have hx01 : |x0| < 1 := lt_trans hx0 hR1
   have hsum0 : Summable
     (fun n : ℕ => x0 ^ (n + 1) / ((((n + 1 : ℕ)) : ℝ) ^ 2)) :=
-    summable_dilogTerm hx01
+    summable_dilogTerm_path hx01
   have hmain := hasDerivAt_tsum_of_isPreconnected hsumv isOpen_Ioo
     (convex_Ioo (-R) R).isPreconnected hderiv1 hbound hmem hsum0 hmem
   have efun : (fun z => ∑' n, z ^ (n + 1) / ((((n + 1 : ℕ)) : ℝ) ^ 2))
@@ -604,15 +660,19 @@ private lemma hasDerivAt_Dfun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
     simp only [chapter9Entry8Dilog, chapter9Entry8DilogTerm]
   rwa [efun] at hmain
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[hasDerivAt_Dfun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.hasDerivAt_Dfun := @_root_.hasDerivAt_Dfun_path
+
+
 
 /--
 [hasDerivAt_Gfun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma hasDerivAt_Gfun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x0| < R) :
+private lemma hasDerivAt_Gfun_path {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x0| < R) :
   HasDerivAt (fun x => (1 / 8 : ℝ) * (Real.log (1 - x)) ^ 2
     + (1 / 2 : ℝ) * chapter9Entry8Dilog x)
     ((1 / 8 : ℝ) * ((-1 / (1 - x0)) * Real.log (1 - x0)
@@ -634,7 +694,7 @@ private lemma hasDerivAt_Gfun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
     rwa [hval] at h
   have hL2 := hL'.mul hL'
   have hG1 := hL2.const_mul (1 / 8 : ℝ)
-  have hD := (hasDerivAt_Dfun hR0 hR1 hx0).const_mul (1 / 2 : ℝ)
+  have hD := (hasDerivAt_Dfun_path hR0 hR1 hx0).const_mul (1 / 2 : ℝ)
   have hG := hG1.add hD
   have efunG : ((fun y : ℝ => (1 / 8 : ℝ)
     * (((fun x => Real.log (1 - x)) * (fun x => Real.log (1 - x))) y))
@@ -646,15 +706,19 @@ private lemma hasDerivAt_Gfun {x0 R : ℝ} (hR0 : 0 < R) (hR1 : R < 1) (hx0 : |x
     ring
   rwa [efunG] at hG
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[hasDerivAt_Gfun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.hasDerivAt_Gfun := @_root_.hasDerivAt_Gfun_path
+
+
 
 /--
 [derivEq_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma derivEq_ne {x0 : ℝ} (hx0 : |x0| < 1) (hx00 : x0 ≠ 0) :
+private lemma derivEq_ne_path {x0 : ℝ} (hx0 : |x0| < 1) (hx00 : x0 ≠ 0) :
   (∑' n, chapter9OddHarmonic (n + 1) * (x0 / (2 - x0)) ^ (2 * n)
     * (2 / (2 - x0) ^ 2))
   = (1 / 8 : ℝ) * ((-1 / (1 - x0)) * Real.log (1 - x0)
@@ -672,7 +736,7 @@ private lemma derivEq_ne {x0 : ℝ} (hx0 : |x0| < 1) (hx00 : x0 ≠ 0) :
       _ < 2 - x0 := by linarith
   have hY0ne : x0 / (2 - x0) ≠ 0 := div_ne_zero hx00 h2x
   have hY0sq : |(x0 / (2 - x0)) ^ 2| < 1 :=
-    abs_sq_lt_one_of_abs_lt_one hY0lt
+    abs_sq_lt_one_of_abs_lt_one_path hY0lt
   have hD' : (∑' n, x0 ^ n / (((n + 1 : ℕ)) : ℝ))
     = -Real.log (1 - x0) / x0 := by
     have hlog := Real.hasSum_pow_div_log_of_abs_lt_one (x := x0) hx0
@@ -702,7 +766,7 @@ private lemma derivEq_ne {x0 : ℝ} (hx0 : |x0| < 1) (hx00 : x0 ≠ 0) :
   have hTval : (∑' n, chapter9OddHarmonic (n + 1) * ((x0 / (2 - x0)) ^ 2) ^ n)
     = (∑' j, ((x0 / (2 - x0)) ^ 2) ^ j / (((2 * j + 1 : ℕ)) : ℝ))
       / (1 - (x0 / (2 - x0)) ^ 2) :=
-    (hasSum_T_eq (t := (x0 / (2 - x0)) ^ 2) hY0sq).tsum_eq
+    (hasSum_T_eq_path (t := (x0 / (2 - x0)) ^ 2) hY0sq).tsum_eq
   have hUval : (∑' j, ((x0 / (2 - x0)) ^ 2) ^ j / (((2 * j + 1 : ℕ)) : ℝ))
     = (∑' j, (x0 / (2 - x0)) ^ (2 * j + 1) / (((2 * j + 1 : ℕ)) : ℝ))
       / (x0 / (2 - x0)) := by
@@ -730,7 +794,7 @@ private lemma derivEq_ne {x0 : ℝ} (hx0 : |x0| < 1) (hx00 : x0 ≠ 0) :
         rw [show (2 : ℝ) - x0 - x0 = 2 * (1 - x0) by ring]
   have hSclosed : (∑' j, (x0 / (2 - x0)) ^ (2 * j + 1) / (((2 * j + 1 : ℕ)) : ℝ))
     = -Real.log (1 - x0) / 2 := by
-    have hSval := (hasSum_odd_log hY0lt).tsum_eq
+    have hSval := (hasSum_odd_log_path hY0lt).tsum_eq
     rw [hSval, h1pY, h1mY]
     have e1 : Real.log (2 / (2 - x0)) = Real.log 2 - Real.log (2 - x0) :=
       Real.log_div (by norm_num) h2x
@@ -753,15 +817,19 @@ private lemma derivEq_ne {x0 : ℝ} (hx0 : |x0| < 1) (hx00 : x0 ≠ 0) :
   field_simp
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[derivEq_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.derivEq_ne := @_root_.derivEq_ne_path
+
+
 
 /--
 [derivEq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-private lemma derivEq_zero :
+private lemma derivEq_zero_path :
   (∑' n, chapter9OddHarmonic (n + 1) * (0 / (2 - 0)) ^ (2 * n)
     * (2 / (2 - 0) ^ 2))
   = (1 / 8 : ℝ) * ((-1 / (1 - 0)) * Real.log (1 - 0)
@@ -797,15 +865,19 @@ private lemma derivEq_zero :
   rw [htsumF, htsumD]
   norm_num [Real.log_one]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
+/--
+[derivEq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin.derivEq_zero := @_root_.derivEq_zero_path
+
+
 
 /--
 [Part1Ch9Entry8Arcsin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry8Arcsin.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch9_entry8_arcsin
+private lemma ramanujan_part1_ch9_entry8_arcsin_path
 -- given
   (x : ℝ)
   (hx : |x| < 1) :
@@ -828,7 +900,7 @@ lemma ramanujan_part1_ch9_entry8_arcsin
     rw [abs_div, abs_of_pos h2xpos, div_lt_one h2xpos]
     calc |x| < 1 := hx
       _ < 2 - x := by linarith
-  refine ⟨by linarith, h2x, hY, summable_FTerm hY, summable_dilogTerm hx, ?_⟩
+  refine ⟨by linarith, h2x, hY, summable_FTerm_path hY, summable_dilogTerm_path hx, ?_⟩
   have e0 : chapter9Entry8F ((0 : ℝ) / (2 - 0)) = 0 := by
     have ef : (fun n : ℕ => chapter9Entry8FTerm ((0 : ℝ) / (2 - 0)) n)
       = fun _ => (0 : ℝ) := by
@@ -875,8 +947,8 @@ lemma ramanujan_part1_ch9_entry8_arcsin
       linarith
     have hR1 : (|t| + 1) / 2 < 1 := by linarith
     have htR : |t| < (|t| + 1) / 2 := by linarith
-    have hF := hasDerivAt_Ffun hR0 hR1 htR
-    have hG := hasDerivAt_Gfun hR0 hR1 htR
+    have hF := hasDerivAt_Ffun_path hR0 hR1 htR
+    have hG := hasDerivAt_Gfun_path hR0 hR1 htR
     have hsub := hF.sub hG
     have hFG : (∑' n, chapter9OddHarmonic (n + 1) * (t / (2 - t)) ^ (2 * n)
       * (2 / (2 - t) ^ 2))
@@ -885,8 +957,8 @@ lemma ramanujan_part1_ch9_entry8_arcsin
         + (1 / 2 : ℝ) * (∑' n, t ^ n / (((n + 1 : ℕ)) : ℝ)) := by
       by_cases ht0 : t = 0
       · subst ht0
-        exact derivEq_zero
-      · exact derivEq_ne htat ht0
+        exact derivEq_zero_path
+      · exact derivEq_ne_path htat ht0
     rwa [hFG, sub_self] at hsub
   have hint : IntervalIntegrable (fun _ : ℝ => (0 : ℝ)) MeasureTheory.volume
     (0 : ℝ) x :=
@@ -909,9 +981,7 @@ lemma ramanujan_part1_ch9_entry8_arcsin
     linarith [hftc, hD0]
   simp only [Pi.sub_apply] at hDx
   exact sub_eq_zero.mp hDx
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry8Arcsin
-
 
 
 -- created on 2026-10-10
--- updated on 2026-11-13
+-- updated on 2026-12-30

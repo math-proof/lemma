@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannRochEulerCurves
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannRochEulerCurves
 open RiemannRochCurves CanonicalSheafCurves RiemannRochEulerCurves
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RiemannRochEulerCurves
 
 /--
 [chi_rr_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma chi_rr_curve
+private lemma main
   {C : SmoothCompleteCurve}
   {r d : ℤ} :
 -- imply
@@ -19,15 +20,18 @@ lemma chi_rr_curve
   have := chi_eq_rr C r d
   linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[chi_rr_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.chi_rr_curve := @_root_.main
+
 
 /--
 [chi_rr_curve_alt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma chi_rr_curve_alt
+private lemma chi_rr_curve_alt_path
   {C : SmoothCompleteCurve}
   {r d : ℤ} :
 -- imply
@@ -35,15 +39,18 @@ lemma chi_rr_curve_alt
 -- proof
   chi_eq_rr C r d
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[chi_rr_curve_alt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.chi_rr_curve_alt := @_root_.chi_rr_curve_alt_path
+
 
 /--
 [euler_char_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_additive
+private lemma euler_char_additive_path
   {C : SmoothCompleteCurve}
   {a b : ℤ × ℤ} :
 -- imply
@@ -51,15 +58,18 @@ lemma euler_char_additive
 -- proof
   map_add C.χ a b
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_additive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_additive := @_root_.euler_char_additive_path
+
 
 /--
 [euler_char_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_neg
+private lemma euler_char_neg_path
   {C : SmoothCompleteCurve}
   {a : ℤ × ℤ} :
 -- imply
@@ -67,15 +77,18 @@ lemma euler_char_neg
 -- proof
   map_neg C.χ a
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_neg := @_root_.euler_char_neg_path
+
 
 /--
 [euler_char_zsmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_zsmul
+private lemma euler_char_zsmul_path
   {C : SmoothCompleteCurve}
   {n : ℤ}
   {a : ℤ × ℤ} :
@@ -84,30 +97,36 @@ lemma euler_char_zsmul
 -- proof
   map_zsmul C.χ n a
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_zsmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_zsmul := @_root_.euler_char_zsmul_path
+
 
 /--
 [euler_char_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_zero
+private lemma euler_char_zero_path
   {C : SmoothCompleteCurve} :
 -- imply
   C.χ 0 = 0 :=
 -- proof
   map_zero C.χ
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_zero := @_root_.euler_char_zero_path
+
 
 /--
 [euler_char_determines_chi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_determines_chi
+private lemma euler_char_determines_chi_path
   {C : SmoothCompleteCurve}
   {f : ℤ × ℤ →+ ℤ}
 -- given
@@ -120,128 +139,152 @@ lemma euler_char_determines_chi
   have hf := riemann_roch_curves_thm C.g f hf_struct hf_sky r d
   rw [hf, ← chi_eq_rr C r d]
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_determines_chi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_determines_chi := @_root_.euler_char_determines_chi_path
+
 
 /--
 [euler_char_skyscraper](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_skyscraper
+private lemma euler_char_skyscraper_path
   {C : SmoothCompleteCurve} :
 -- imply
   C.χ (0, 1) = 1 :=
 -- proof
   C.hχ_sky
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_skyscraper](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_skyscraper := @_root_.euler_char_skyscraper_path
+
 
 /--
 [euler_char_line_bundle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_line_bundle
+private lemma euler_char_line_bundle_path
   {C : SmoothCompleteCurve}
   {d : ℤ} :
 -- imply
   C.χ (1, d) = d + 1 - C.g := by
 -- proof
-  have := chi_rr_curve C 1 d; linarith
+  have := main C 1 d; linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_line_bundle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_line_bundle := @_root_.euler_char_line_bundle_path
+
 
 /--
 [euler_char_torsion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_torsion
+private lemma euler_char_torsion_path
   {C : SmoothCompleteCurve}
   {d : ℤ} :
 -- imply
   C.χ (0, d) = d := by
 -- proof
-  have := chi_rr_curve C 0 d; linarith
+  have := main C 0 d; linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_torsion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_torsion := @_root_.euler_char_torsion_path
+
 
 /--
 [euler_char_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_free
+private lemma euler_char_free_path
   {C : SmoothCompleteCurve}
   {r : ℤ} :
 -- imply
   C.χ (r, 0) = r * (1 - C.g) := by
 -- proof
-  have := chi_rr_curve C r 0; linarith
+  have := main C r 0; linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_free := @_root_.euler_char_free_path
+
 
 /--
 [euler_char_twist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_twist
+private lemma euler_char_twist_path
   {C : SmoothCompleteCurve}
   {r d n : ℤ} :
 -- imply
   C.χ (r, d + n * r) = C.χ (r, d) + n * r := by
 -- proof
-  rw [chi_rr_curve C r (d + n * r), chi_rr_curve C r d]
+  rw [main C r (d + n * r), main C r d]
   ring
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_twist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_twist := @_root_.euler_char_twist_path
+
 
 /--
 [euler_char_dual_line_bundle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_dual_line_bundle
+private lemma euler_char_dual_line_bundle_path
   {C : SmoothCompleteCurve}
   {d : ℤ} :
 -- imply
   C.χ (1, d) + C.χ (1, C.degK - d) = 0 := by
 -- proof
-  rw [euler_char_line_bundle C d, euler_char_line_bundle C (C.degK - d)]
+  rw [euler_char_line_bundle_path C d, euler_char_line_bundle_path C (C.degK - d)]
   have hK := deg_canonical_eq_2g_sub_2 C
   linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_dual_line_bundle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_dual_line_bundle := @_root_.euler_char_dual_line_bundle_path
+
 
 /--
 [euler_char_serre_O_K](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_serre_O_K
+private lemma euler_char_serre_O_K_path
   {C : SmoothCompleteCurve} :
 -- imply
   C.χ (1, 0) + C.χ (1, C.degK) = 0 :=
 -- proof
   serre_duality_chi C
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_serre_O_K](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_serre_O_K := @_root_.euler_char_serre_O_K_path
+
 
 /--
 [h0_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma h0_lower_bound
+private lemma h0_lower_bound_path
   {C : SmoothCompleteCurve}
 -- given
   (d h0 h1 : ℤ)
@@ -250,18 +293,21 @@ lemma h0_lower_bound
 -- imply
   h0 ≥ d + 1 - C.g := by
 -- proof
-  have hRR := euler_char_line_bundle C d
+  have hRR := euler_char_line_bundle_path C d
   linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[h0_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.h0_lower_bound := @_root_.h0_lower_bound_path
+
 
 /--
 [h0_of_vanishing_h1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma h0_of_vanishing_h1
+private lemma h0_of_vanishing_h1_path
   {C : SmoothCompleteCurve}
 -- given
   (d h0 : ℤ)
@@ -269,18 +315,21 @@ lemma h0_of_vanishing_h1
 -- imply
   h0 = d + 1 - C.g := by
 -- proof
-  have := euler_char_line_bundle C d
+  have := euler_char_line_bundle_path C d
   linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[h0_of_vanishing_h1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.h0_of_vanishing_h1 := @_root_.h0_of_vanishing_h1_path
+
 
 /--
 [euler_char_positive_slope](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_positive_slope
+private lemma euler_char_positive_slope_path
   {C : SmoothCompleteCurve}
   {r d : ℤ}
 -- given
@@ -289,33 +338,39 @@ lemma euler_char_positive_slope
 -- imply
   C.χ (r, d) > 0 := by
 -- proof
-  rw [chi_rr_curve_alt C r d]
+  rw [chi_rr_curve_alt_path C r d]
   linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_positive_slope](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_positive_slope := @_root_.euler_char_positive_slope_path
+
 
 /--
 [euler_char_canonical_from_rr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_canonical_from_rr
+private lemma euler_char_canonical_from_rr_path
   {C : SmoothCompleteCurve} :
 -- imply
   C.degK + 1 - C.g = C.g - 1 :=
 -- proof
   chi_canonical_from_degree C
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_canonical_from_rr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_canonical_from_rr := @_root_.euler_char_canonical_from_rr_path
+
 
 /--
 [euler_char_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_P1
+private lemma euler_char_P1_path
   {C : SmoothCompleteCurve}
   {d : ℤ}
 -- given
@@ -323,17 +378,20 @@ lemma euler_char_P1
 -- imply
   C.χ (1, d) = d + 1 := by
 -- proof
-  rw [euler_char_line_bundle]; linarith
+  rw [euler_char_line_bundle_path]; linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_P1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_P1 := @_root_.euler_char_P1_path
+
 
 /--
 [euler_char_elliptic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_elliptic
+private lemma euler_char_elliptic_path
   {C : SmoothCompleteCurve}
   {d : ℤ}
 -- given
@@ -341,17 +399,20 @@ lemma euler_char_elliptic
 -- imply
   C.χ (1, d) = d := by
 -- proof
-  rw [euler_char_line_bundle]; linarith
+  rw [euler_char_line_bundle_path]; linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_elliptic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_elliptic := @_root_.euler_char_elliptic_path
+
 
 /--
 [euler_char_genus2_O](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_genus2_O
+private lemma euler_char_genus2_O_path
   {C : SmoothCompleteCurve}
 -- given
   (hg : C.g = 2) :
@@ -360,93 +421,116 @@ lemma euler_char_genus2_O
 -- proof
   rw [chi_structure_sheaf_curve]; linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_genus2_O](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_genus2_O := @_root_.euler_char_genus2_O_path
+
 
 /--
 [mkCurve_euler_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma mkCurve_euler_char
+private lemma mkCurve_euler_char_path
   {g : ℕ}
   {r d : ℤ} :
 -- imply
   (mkCurve g).χ (r, d) = d + r * (1 - (g : ℤ)) := by
 -- proof
-  have h := chi_rr_curve (mkCurve g) r d
+  have h := main (mkCurve g) r d
   simp only [mkCurve_genus] at h
   linarith
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[mkCurve_euler_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.mkCurve_euler_char := @_root_.mkCurve_euler_char_path
+
 
 /--
 [euler_char_degree_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_degree_shift
+private lemma euler_char_degree_shift_path
   {C : SmoothCompleteCurve}
   {r d : ℤ} :
 -- imply
   C.χ (r, d + 1) = C.χ (r, d) + 1 := by
 -- proof
-  rw [chi_rr_curve C r (d + 1), chi_rr_curve C r d]
+  rw [main C r (d + 1), main C r d]
   ring
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_degree_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_degree_shift := @_root_.euler_char_degree_shift_path
+
 
 /--
 [euler_char_rank_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_rank_shift
+private lemma euler_char_rank_shift_path
   {C : SmoothCompleteCurve}
   {r d : ℤ} :
 -- imply
   C.χ (r + 1, d) = C.χ (r, d) + (1 - C.g) := by
 -- proof
-  rw [chi_rr_curve C (r + 1) d, chi_rr_curve C r d]
+  rw [main C (r + 1) d, main C r d]
   ring
 
-end RiemannRochEulerCurves
 
-namespace RiemannRochEulerCurves
+/--
+[euler_char_rank_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_rank_shift := @_root_.euler_char_rank_shift_path
+
 
 /--
 [euler_char_minus_trivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-lemma euler_char_minus_trivial
+private lemma euler_char_minus_trivial_path
   {C : SmoothCompleteCurve}
   {r d : ℤ} :
 -- imply
   C.χ (r, d) - C.χ (r, 0) = d := by
 -- proof
-  rw [chi_rr_curve C r d, chi_rr_curve C r 0]
+  rw [main C r d, main C r 0]
   ring
-end RiemannRochEulerCurves
+
+
+/--
+[euler_char_minus_trivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev RiemannRochEulerCurves.euler_char_minus_trivial := @_root_.euler_char_minus_trivial_path
 
 
 /--
 [chi_structure_sheaf_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-private lemma chi_structure_sheaf_curve_eq
+private lemma chi_structure_sheaf_curve_eq_path
   {C : SmoothCompleteCurve} :
 -- imply
   C.χ (1, 0) = 1 - C.g := by
 -- proof
   apply RiemannRochEulerCurves.chi_structure_sheaf_curve C
 
+
+/--
+[chi_structure_sheaf_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
+-/
+public abbrev chi_structure_sheaf_curve_eq := @_root_.chi_structure_sheaf_curve_eq_path
+
 /--
 [euler_char_canonical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochEulerCurves.lean)
 -/
 @[path]
-private lemma euler_char_canonical_eq
+private lemma euler_char_canonical_eq_path
   {C : SmoothCompleteCurve} :
 -- imply
   C.χ (1, C.degK) = C.g - 1 := by
@@ -455,3 +539,4 @@ private lemma euler_char_canonical_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -3,7 +3,7 @@ public import Def.v1.Atlas.BooleanFunctions.code.BorelOneD
 public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.BorelOneD
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/BorelCoordSymmetrization.lean -/
 /-

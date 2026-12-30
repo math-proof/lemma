@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.MainLemma2F
-import Lemma.Real.Atlas.v1.ProjectionTheory.code.MainLemma2F
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.MainLemma2F
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.MainLemma2F
 open Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LineSumDecomposition
 
 /--
 [norm_sq_lineSumFn_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/L2BoundLineSum.lean)
 -/
 @[path]
-lemma norm_sq_lineSumFn_le
+private lemma main
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {ℒ : Finset (Finset (ZMod p × ZMod p))}
@@ -41,7 +42,6 @@ lemma norm_sq_lineSumFn_le
   have h_high := norm_sq_highFreq_le ℒ hlines hinter
   linarith
 
-end LineSumDecomposition
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

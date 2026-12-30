@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalBundleProjective.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalBundleProjective.Part4
 open KaehlerDifferential Module CanonicalSheafDef CanonicalBundleProj
 open QCohProjective TwistSheaf
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [kahler_mvPolynomial_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma kahler_mvPolynomial_free
+private lemma main
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -18,11 +21,17 @@ lemma kahler_mvPolynomial_free
 -- proof
   inferInstance
 
+
+/--
+[kahler_mvPolynomial_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev kahler_mvPolynomial_free := @_root_.main
+
 /--
 [canonicalModule_polyRing_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma canonicalModule_polyRing_eq
+private lemma canonicalModule_polyRing_eq_path
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -31,11 +40,17 @@ lemma canonicalModule_polyRing_eq
 -- proof
   rfl
 
+
+/--
+[canonicalModule_polyRing_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev canonicalModule_polyRing_eq := @_root_.canonicalModule_polyRing_eq_path
+
 /--
 [canonicalModule_polyRing_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma canonicalModule_polyRing_finrank
+private lemma canonicalModule_polyRing_finrank_path
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -44,11 +59,17 @@ lemma canonicalModule_polyRing_finrank
 -- proof
   canonicalModule_finrank_eq_one k (PolyRing k n) (n + 1)
 
+
+/--
+[canonicalModule_polyRing_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev canonicalModule_polyRing_finrank := @_root_.canonicalModule_polyRing_finrank_path
+
 /--
 [canonicalModule_polyRing_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma canonicalModule_polyRing_free
+private lemma canonicalModule_polyRing_free_path
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -59,11 +80,17 @@ lemma canonicalModule_polyRing_free
 section CanonicalBundle
 variable (k : Type u) [Field k] (n : ℕ)
 
+
+/--
+[canonicalModule_polyRing_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev canonicalModule_polyRing_free := @_root_.canonicalModule_polyRing_free_path
+
 /--
 [topExteriorPower_kahler_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma topExteriorPower_kahler_finrank
+private lemma topExteriorPower_kahler_finrank_path
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -72,11 +99,17 @@ lemma topExteriorPower_kahler_finrank
 -- proof
   rw [exteriorPower.finrank_eq, kahler_mvPolynomial_finrank, Nat.choose_self]
 
+
+/--
+[topExteriorPower_kahler_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev topExteriorPower_kahler_finrank := @_root_.topExteriorPower_kahler_finrank_path
+
 /--
 [topExteriorPower_kahler_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma topExteriorPower_kahler_free
+private lemma topExteriorPower_kahler_free_path
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -85,11 +118,17 @@ lemma topExteriorPower_kahler_free
 -- proof
   inferInstance
 
+
+/--
+[topExteriorPower_kahler_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev topExteriorPower_kahler_free := @_root_.topExteriorPower_kahler_free_path
+
 /--
 [exteriorPower_kahler_finrank_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma exteriorPower_kahler_finrank_zero
+private lemma exteriorPower_kahler_finrank_zero_path
   {k : Type u}
   [Field k]
   {n : ℕ}
@@ -101,11 +140,17 @@ lemma exteriorPower_kahler_finrank_zero
 -- proof
   rw [exteriorPower.finrank_eq, kahler_mvPolynomial_finrank, Nat.choose_eq_zero_of_lt hp]
 
+
+/--
+[exteriorPower_kahler_finrank_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev exteriorPower_kahler_finrank_zero := @_root_.exteriorPower_kahler_finrank_zero_path
+
 /--
 [exteriorPower_kahler_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma exteriorPower_kahler_finrank
+private lemma exteriorPower_kahler_finrank_path
   {k : Type u}
   [Field k]
   {n : ℕ}
@@ -118,11 +163,17 @@ end CanonicalBundle
 section DirectSumRank
 variable (R : Type u) [CommRing R] [Nontrivial R] (n : ℕ)
 
+
+/--
+[exteriorPower_kahler_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev exteriorPower_kahler_finrank := @_root_.exteriorPower_kahler_finrank_path
+
 /--
 [finrank_direct_sum_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma finrank_direct_sum_free
+private lemma finrank_direct_sum_free_path
   {R : Type u}
   [CommRing R]
   [Nontrivial R]
@@ -132,11 +183,17 @@ lemma finrank_direct_sum_free
 -- proof
   rw [Module.finrank_fin_fun]
 
+
+/--
+[finrank_direct_sum_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev finrank_direct_sum_free := @_root_.finrank_direct_sum_free_path
+
 /--
 [finrank_top_exterior_direct_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma finrank_top_exterior_direct_sum
+private lemma finrank_top_exterior_direct_sum_path
   {R : Type u}
   [CommRing R]
   [Nontrivial R]
@@ -146,17 +203,21 @@ lemma finrank_top_exterior_direct_sum
 -- proof
   rw [exteriorPower.finrank_eq, Module.finrank_fin_fun, Nat.choose_self]
 end DirectSumRank
-namespace CanonicalBundleProj
 open QCohProjective TwistSheaf
 variable (k : Type u) [Field k] (n : ℕ)
 
-namespace CanonicalBundleProj
+
+/--
+[finrank_top_exterior_direct_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev finrank_top_exterior_direct_sum := @_root_.finrank_top_exterior_direct_sum_path
+
 
 /--
 [det_direct_sum_twist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma det_direct_sum_twist
+private lemma det_direct_sum_twist_path
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -165,15 +226,18 @@ lemma det_direct_sum_twist
 -- proof
 ring
 
-end CanonicalBundleProj
 
-namespace CanonicalBundleProj
+/--
+[det_direct_sum_twist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev CanonicalBundleProj.CanonicalBundleProj.det_direct_sum_twist := @_root_.det_direct_sum_twist_path
+
 
 /--
 [canonical_twist_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-lemma canonical_twist_eq
+private lemma canonical_twist_eq_path
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -182,13 +246,18 @@ lemma canonical_twist_eq
 -- proof
   push_cast; ring
 
-end CanonicalBundleProj
+
+/--
+[canonical_twist_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
+-/
+public abbrev CanonicalBundleProj.CanonicalBundleProj.canonical_twist_eq := @_root_.canonical_twist_eq_path
+
 
 /--
 [kahler_mvPolynomial_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalBundleProjective.lean)
 -/
 @[path]
-private lemma kahler_mvPolynomial_finrank_eq
+private lemma kahler_mvPolynomial_finrank_eq_path
   {k : Type u}
   [Field k]
   {n : ℕ} :
@@ -199,3 +268,4 @@ private lemma kahler_mvPolynomial_finrank_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

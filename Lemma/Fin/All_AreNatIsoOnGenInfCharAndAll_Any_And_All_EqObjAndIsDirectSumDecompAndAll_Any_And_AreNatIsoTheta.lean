@@ -1,13 +1,16 @@
-import Mathlib
-import Lemma.Int.IsDirectSummand
+module
+public import Mathlib
+public import Lemma.Int.IsDirectSummand
 open ProjectiveFunctors
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [corollary_22_6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/Corollary22_6.lean)
 -/
 @[path]
-lemma corollary_22_6
+private lemma main
   {R : Type u}
   [CommRing R]
   {𝔤 : Type u}
@@ -26,3 +29,4 @@ lemma corollary_22_6
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

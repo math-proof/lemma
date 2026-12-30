@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroupConstruction
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroupConstruction
 open Set AffineWeylGroupFullData
 open scoped InnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [affineHyperplane_ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
 -/
 @[path]
-private lemma affineHyperplane_ext
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {h₀ h₁ : AffineHyperplane E}
@@ -23,11 +26,17 @@ private lemma affineHyperplane_ext
   cases h₁
   simp_all
 
+
+/--
+[affineHyperplane_ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroupConstruction.lean)
+-/
+public abbrev affineHyperplane_ext := @_root_.main
+
 /--
 [affineWeylGroup_locallyFinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylProposition12_5.lean)
 -/
 @[path]
-private lemma affineWeylGroup_locallyFinite
+private lemma affineWeylGroup_locallyFinite_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E} :
@@ -80,13 +89,19 @@ private lemma affineWeylGroup_locallyFinite
           exact mul_lt_mul_of_pos_left h_dist h0
       _ ≤ ‖α‖ + 1 := by linarith [norm_nonneg α]
   simp only [Set.mem_iUnion, Set.mem_singleton_iff]
-  exact ⟨α, hα, k, h_bound, affineHyperplane_ext hα_eq (by rw [hk_eq])⟩
+  exact ⟨α, hα, k, h_bound, main hα_eq (by rw [hk_eq])⟩
+
+
+/--
+[affineWeylGroup_locallyFinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylProposition12_5.lean)
+-/
+public abbrev affineWeylGroup_locallyFinite := @_root_.affineWeylGroup_locallyFinite_path
 
 /--
 [coroot_translation_eq_composition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylProposition12_5.lean)
 -/
 @[path]
-private lemma coroot_translation_eq_composition
+private lemma coroot_translation_eq_composition_path
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -111,4 +126,4 @@ private lemma coroot_translation_eq_composition
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

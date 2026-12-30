@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch3Entry15Example1ExponentialSeries
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch3Entry15Example1ExponentialSeries
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Entry15Example1ExponentialSeries
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
 /--
 [expSeries_hasSum_m_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_hasSum_m_zero (n : ℝ) :
+private lemma main (n : ℝ) :
   HasSum (fun k : ℕ =>
     if k = 0 then (1 : ℝ)
     else ((0 : ℝ) * ∏ j ∈ Finset.range (k - 1), ((0 : ℝ) + (k : ℝ) * n - ((j : ℝ) + 1))) /
@@ -29,82 +30,100 @@ private lemma expSeries_hasSum_m_zero (n : ℝ) :
   rw [h]
   exact hasSum_ite_eq 0 1
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_hasSum_m_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_hasSum_m_zero := @_root_.main
+
 
 /--
 [abelB_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma abelB_zero (m n : ℝ) : abelB m n 0 = 1 :=
+private lemma abelB_zero_path (m n : ℝ) : abelB m n 0 = 1 :=
   rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[abelB_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.abelB_zero := @_root_.abelB_zero_path
+
 
 /--
 [abelB_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma abelB_one (m n : ℝ) : abelB m n 1 = m := by
+private lemma abelB_one_path (m n : ℝ) : abelB m n 1 = m := by
   simp only [abelB, Finset.range_zero, Finset.prod_empty, zero_add,
     Nat.factorial_one, Nat.cast_one, mul_one, div_one]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[abelB_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.abelB_one := @_root_.abelB_one_path
+
 
 /--
 [gchoose_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma gchoose_zero (r : ℝ) : gchoose r 0 = 1 :=
+private lemma gchoose_zero_path (r : ℝ) : gchoose r 0 = 1 :=
   rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[gchoose_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.gchoose_zero := @_root_.gchoose_zero_path
+
 
 /--
 [abelB_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma abelB_succ (m n : ℝ) (k : ℕ) :
+private lemma abelB_succ_path (m n : ℝ) (k : ℕ) :
   abelB m n (k + 1)
     = (m * ∏ i ∈ Finset.range k, (m + ((k + 1 : ℕ) : ℝ) * n - 1 - (i : ℝ)))
       / (Nat.factorial (k + 1) : ℝ) :=
   rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[abelB_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.abelB_succ := @_root_.abelB_succ_path
+
 
 /--
 [gchoose_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma gchoose_succ (r : ℝ) (k : ℕ) :
+private lemma gchoose_succ_path (r : ℝ) (k : ℕ) :
   gchoose r (k + 1)
     = (∏ i ∈ Finset.range (k + 1), (r - (i : ℝ)))
       / (Nat.factorial (k + 1) : ℝ) :=
   rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[gchoose_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.gchoose_succ := @_root_.gchoose_succ_path
+
 
 /--
 [expSeries_gchoose_eq_ring_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_gchoose_eq_ring_choose (r : ℝ) (k : ℕ) :
+private lemma expSeries_gchoose_eq_ring_choose_path (r : ℝ) (k : ℕ) :
   gchoose r k = Ring.choose r k := by
   cases k with
-  | zero => simp [gchoose_zero]
+  | zero => simp [gchoose_zero_path]
   | succ j =>
-    rw [gchoose_succ, Ring.choose_eq_smul]
+    rw [gchoose_succ_path, Ring.choose_eq_smul]
     simp only [smul_eq_mul, inv_mul_eq_div]
     have hprod : ∀ q : ℕ, (descPochhammer ℤ q).smeval r =
       ∏ i ∈ Finset.range q, (r - (i : ℝ)) := by
@@ -118,39 +137,45 @@ private lemma expSeries_gchoose_eq_ring_choose (r : ℝ) (k : ℕ) :
           Polynomial.smeval_natCast, pow_one, pow_zero, nsmul_one]
     rw [hprod (j + 1)]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_gchoose_eq_ring_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_gchoose_eq_ring_choose := @_root_.expSeries_gchoose_eq_ring_choose_path
+
 
 /--
 [expSeries_gchoose_succ_eq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_gchoose_succ_eq_mul (r : ℝ) (k : ℕ) :
+private lemma expSeries_gchoose_succ_eq_mul_path (r : ℝ) (k : ℕ) :
   gchoose r (k + 1) = gchoose r k * (r - k) / (k + 1) := by
   cases k with
-  | zero => simp [gchoose_zero, gchoose_succ]
+  | zero => simp [gchoose_zero_path, gchoose_succ_path]
   | succ j =>
-    rw [gchoose_succ, gchoose_succ, Finset.prod_range_succ, Nat.factorial_succ]
+    rw [gchoose_succ_path, gchoose_succ_path, Finset.prod_range_succ, Nat.factorial_succ]
     push_cast
     have hfac : (Nat.factorial (j + 1) : ℝ) ≠ 0 := by positivity
     have hj : (j : ℝ) + 1 + 1 ≠ 0 := by positivity
     field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_gchoose_succ_eq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_gchoose_succ_eq_mul := @_root_.expSeries_gchoose_succ_eq_mul_path
+
 
 /--
 [expSeries_gchoose_succ_eq_mul_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_gchoose_succ_eq_mul_pred (r : ℝ) (k : ℕ) :
+private lemma expSeries_gchoose_succ_eq_mul_pred_path (r : ℝ) (k : ℕ) :
   gchoose r (k + 1) = r / (k + 1) * gchoose (r - 1) k := by
   cases k with
-  | zero => simp [gchoose_zero, gchoose_succ]
+  | zero => simp [gchoose_zero_path, gchoose_succ_path]
   | succ j =>
-    rw [gchoose_succ, gchoose_succ, Finset.prod_range_succ']
+    rw [gchoose_succ_path, gchoose_succ_path, Finset.prod_range_succ']
     simp only [Nat.cast_zero, sub_zero]
     have hprod : (∏ x ∈ Finset.range (j + 1), (r - ((x + 1 : ℕ) : ℝ))) =
       ∏ x ∈ Finset.range (j + 1), (r - 1 - (x : ℝ)) := by
@@ -164,15 +189,18 @@ private lemma expSeries_gchoose_succ_eq_mul_pred (r : ℝ) (k : ℕ) :
     have hj : (j : ℝ) + 1 + 1 ≠ 0 := by positivity
     field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_gchoose_succ_eq_mul_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_gchoose_succ_eq_mul_pred := @_root_.expSeries_gchoose_succ_eq_mul_pred_path
+
 
 /--
 [expSeries_abs_gchoose_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_abs_gchoose_le_one (k : ℕ) (r : ℝ)
+private lemma expSeries_abs_gchoose_le_one_path (k : ℕ) (r : ℝ)
   (hr0 : -1 ≤ r) (hrk : r ≤ k) :
   |gchoose r (k + 1)| ≤ 1 := by
   induction k generalizing r with
@@ -185,7 +213,7 @@ private lemma expSeries_abs_gchoose_le_one (k : ℕ) (r : ℝ)
       exact hrk.trans zero_le_one
   | succ k ih =>
     by_cases hr : r ≤ k
-    · rw [expSeries_gchoose_succ_eq_mul, abs_div, abs_mul]
+    · rw [expSeries_gchoose_succ_eq_mul_path, abs_div, abs_mul]
       have hgc := ih r hr0 hr
       have hdiff : |r - ((k + 1 : ℕ) : ℝ)| ≤ ((k + 1 : ℕ) : ℝ) + 1 := by
         have hnonpos : r - ((k + 1 : ℕ) : ℝ) ≤ 0 := by
@@ -202,7 +230,7 @@ private lemma expSeries_abs_gchoose_le_one (k : ℕ) (r : ℝ)
           ≤ 1 * (((k + 1 : ℕ) : ℝ) + 1) :=
             mul_le_mul hgc hdiff (abs_nonneg _) zero_le_one
         _ = ((k + 1 : ℕ) : ℝ) + 1 := one_mul _
-    · rw [expSeries_gchoose_succ_eq_mul_pred, abs_mul, abs_div]
+    · rw [expSeries_gchoose_succ_eq_mul_pred_path, abs_mul, abs_div]
       have hrk' : (-1 : ℝ) ≤ r - 1 := by linarith
       have hrupper : r - 1 ≤ k := by
         push_cast at hrk ⊢
@@ -225,20 +253,23 @@ private lemma expSeries_abs_gchoose_le_one (k : ℕ) (r : ℝ)
             · positivity
         _ = 1 := by norm_num
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_abs_gchoose_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_abs_gchoose_le_one := @_root_.expSeries_abs_gchoose_le_one_path
+
 
 /--
 [expSeries_abelB_n_one_eq_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_abelB_n_one_eq_choose (m : ℝ) (k : ℕ) :
+private lemma expSeries_abelB_n_one_eq_choose_path (m : ℝ) (k : ℕ) :
   abelB m 1 k = Ring.choose (m + k - 1) k := by
   cases k with
-  | zero => simp [abelB_zero]
+  | zero => simp [abelB_zero_path]
   | succ j =>
-    rw [← expSeries_gchoose_eq_ring_choose, gchoose_succ]
+    rw [← expSeries_gchoose_eq_ring_choose_path, gchoose_succ_path]
     simp only [abelB]
     rw [Finset.prod_range_succ]
     have hprod : (∏ i ∈ Finset.range j,
@@ -251,15 +282,18 @@ private lemma expSeries_abelB_n_one_eq_choose (m : ℝ) (k : ℕ) :
     push_cast
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_abelB_n_one_eq_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_abelB_n_one_eq_choose := @_root_.expSeries_abelB_n_one_eq_choose_path
+
 
 /--
 [expSeries_hasSum_abelB_n_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_hasSum_abelB_n_one (m : ℝ) :
+private lemma expSeries_hasSum_abelB_n_one_path (m : ℝ) :
   HasSum (fun k : ℕ => abelB m 1 k * (1 / 2 : ℝ) ^ k) ((2 : ℝ) ^ m) := by
   have hmem : (1 / 2 : ℝ) ∈ Metric.eball (0 : ℝ) 1 := by
     rw [Metric.mem_eball, edist_dist, dist_zero_right]
@@ -270,23 +304,26 @@ private lemma expSeries_hasSum_abelB_n_one (m : ℝ) :
   have hfun : (fun k : ℕ => Ring.choose (m + (k : ℝ) - 1) k * (1 / 2 : ℝ) ^ k) =
     fun k : ℕ => abelB m 1 k * (1 / 2 : ℝ) ^ k := by
     funext k
-    rw [expSeries_abelB_n_one_eq_choose]
+    rw [expSeries_abelB_n_one_eq_choose_path]
   rw [hfun] at h
   convert h using 1
   norm_num [Real.div_rpow]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_hasSum_abelB_n_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_hasSum_abelB_n_one := @_root_.expSeries_hasSum_abelB_n_one_path
+
 
 /--
 [expSeries_mul_abelB_eq_mul_gchoose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_mul_abelB_eq_mul_gchoose (m n : ℝ) (k : ℕ) :
+private lemma expSeries_mul_abelB_eq_mul_gchoose_path (m n : ℝ) (k : ℕ) :
   (m + n * (k : ℝ)) * abelB m n k = m * gchoose (m + n * (k : ℝ)) k := by
   cases k with
-  | zero => simp [abelB_zero, gchoose_zero]
+  | zero => simp [abelB_zero_path, gchoose_zero_path]
   | succ j =>
     have hprod : ∏ i ∈ Finset.range j,
       (m + ((j + 1 : ℕ) : ℝ) * n - 1 - (i : ℝ))
@@ -296,20 +333,23 @@ private lemma expSeries_mul_abelB_eq_mul_gchoose (m n : ℝ) (k : ℕ) :
       intro i _
       push_cast
       ring
-    rw [abelB_succ, gchoose_succ, Finset.prod_range_succ']
+    rw [abelB_succ_path, gchoose_succ_path, Finset.prod_range_succ']
     simp only [Nat.cast_zero, sub_zero]
     rw [hprod]
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_mul_abelB_eq_mul_gchoose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_mul_abelB_eq_mul_gchoose := @_root_.expSeries_mul_abelB_eq_mul_gchoose_path
+
 
 /--
 [expSeries_summable_norm_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_summable_norm_low (m n x : ℝ)
+private lemma expSeries_summable_norm_low_path (m n x : ℝ)
   (hn0 : 0 < n) (hn1 : n < 1) (hx : |x| < 1) :
   Summable (fun k : ℕ => ‖abelB m n k * x ^ k‖) := by
   let d : ℝ := min n (1 - n)
@@ -339,10 +379,10 @@ private lemma expSeries_summable_norm_low (m n x : ℝ)
     have hrupper' : r ≤ ((k - 1 : ℕ) : ℝ) := by
       rw [Nat.cast_sub hkone]
       simpa using hrupper
-    have hg := expSeries_abs_gchoose_le_one (k - 1) r (by linarith) hrupper'
+    have hg := expSeries_abs_gchoose_le_one_path (k - 1) r (by linarith) hrupper'
     have hksucc : k - 1 + 1 = k := Nat.sub_add_cancel hkone
     rw [hksucc] at hg
-    have hb := expSeries_mul_abelB_eq_mul_gchoose m n k
+    have hb := expSeries_mul_abelB_eq_mul_gchoose_path m n k
     have habs := congrArg abs hb
     have hrpos : 0 < r := lt_of_lt_of_le zero_lt_one hr1
     change |r * abelB m n k| = |m * gchoose r k| at habs
@@ -362,20 +402,23 @@ private lemma expSeries_summable_norm_low (m n x : ℝ)
   simp only [norm_mul, Real.norm_eq_abs, norm_pow, abs_abs]
   exact mul_le_mul_of_nonneg_right (hlarge k hk) (pow_nonneg (abs_nonneg x) k)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_summable_norm_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_summable_norm_low := @_root_.expSeries_summable_norm_low_path
+
 
 /--
 [abelB_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma abelB_rec (m n : ℝ) (k : ℕ) :
+private lemma abelB_rec_path (m n : ℝ) (k : ℕ) :
   abelB m n (k + 1) = abelB (m - 1) n (k + 1) + abelB (m + n - 1) n k := by
   cases k with
   | zero =>
     change abelB m n 1 = abelB (m - 1) n 1 + abelB (m + n - 1) n 0
-    simp only [abelB_zero, abelB_one]
+    simp only [abelB_zero_path, abelB_one_path]
     ring
   | succ j =>
     have hP0 : ∏ i ∈ Finset.range (j + 1),
@@ -407,7 +450,7 @@ private lemma abelB_rec (m n : ℝ) (k : ℕ) :
       intro i _
       push_cast
       ring
-    rw [abelB_succ, abelB_succ, abelB_succ, hP0, hP1, hP2]
+    rw [abelB_succ_path, abelB_succ_path, abelB_succ_path, hP0, hP1, hP2]
     have hfact :
       (Nat.factorial (j + 1 + 1) : ℝ)
         = ((j + 1 + 1 : ℕ) : ℝ) * (Nat.factorial (j + 1) : ℝ) := by
@@ -425,20 +468,23 @@ private lemma abelB_rec (m n : ℝ) (k : ℕ) :
     push_cast
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[abelB_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.abelB_rec := @_root_.abelB_rec_path
+
 
 /--
 [gchoose_pascal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma gchoose_pascal (r : ℝ) (t : ℕ) :
+private lemma gchoose_pascal_path (r : ℝ) (t : ℕ) :
   gchoose r (t + 1) = gchoose (r - 1) (t + 1) + gchoose (r - 1) t := by
   cases t with
   | zero =>
     change gchoose r 1 = gchoose (r - 1) 1 + gchoose (r - 1) 0
-    simp only [gchoose_zero]
+    simp only [gchoose_zero_path]
     have h1 : gchoose r 1 = r := by
       simp only [gchoose, zero_add, Finset.range_one, Finset.prod_singleton,
         Nat.factorial_one, Nat.cast_one, Nat.cast_zero, div_one, sub_zero]
@@ -473,52 +519,58 @@ private lemma gchoose_pascal (r : ℝ) (t : ℕ) :
       exact_mod_cast Nat.factorial_ne_zero _
     have hKne : (((s + 1 + 1 : ℕ)) : ℝ) ≠ 0 := by
       exact_mod_cast Nat.succ_ne_zero (s + 1)
-    rw [gchoose_succ, gchoose_succ, gchoose_succ, hQ0, hQ1, hfact]
+    rw [gchoose_succ_path, gchoose_succ_path, gchoose_succ_path, hQ0, hQ1, hfact]
     field_simp
     push_cast
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[gchoose_pascal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.gchoose_pascal := @_root_.gchoose_pascal_path
+
 
 /--
 [abelB_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma abelB_zero_succ (n : ℝ) (k : ℕ) : abelB 0 n (k + 1) = 0 := by
-  simp only [abelB_succ, zero_mul, zero_div]
+private lemma abelB_zero_succ_path (n : ℝ) (k : ℕ) : abelB 0 n (k + 1) = 0 := by
+  simp only [abelB_succ_path, zero_mul, zero_div]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[abelB_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.abelB_zero_succ := @_root_.abelB_zero_succ_path
+
 
 /--
 [hagenRothe_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma hagenRothe_nat (N T : ℕ) (R : ℝ) (M : ℕ) :
+private lemma hagenRothe_nat_path (N T : ℕ) (R : ℝ) (M : ℕ) :
   ∑ k ∈ Finset.range (T + 1),
     abelB (M : ℝ) (N : ℝ) k * gchoose (R - (M : ℝ) - (N : ℝ) * (k : ℝ)) (T - k)
     = gchoose R T := by
   induction T generalizing R M with
   | zero =>
-    simp only [zero_add, Finset.sum_range_one, Nat.sub_zero, abelB_zero,
-      gchoose_zero, mul_one]
+    simp only [zero_add, Finset.sum_range_one, Nat.sub_zero, abelB_zero_path,
+      gchoose_zero_path, mul_one]
   | succ t ih_t =>
     induction M generalizing R with
     | zero =>
       have h0 : abelB ((0 : ℕ) : ℝ) (N : ℝ) 0
         * gchoose (R - ((0 : ℕ) : ℝ) - (N : ℝ) * ((0 : ℕ) : ℝ)) (t + 1 - 0)
         = gchoose R (t + 1) := by
-        simp only [abelB_zero, Nat.cast_zero, Nat.sub_zero, mul_zero,
+        simp only [abelB_zero_path, Nat.cast_zero, Nat.sub_zero, mul_zero,
           sub_zero, one_mul]
       have hS : ∀ j ∈ Finset.range (t + 1),
         abelB ((0 : ℕ) : ℝ) (N : ℝ) (j + 1)
           * gchoose (R - ((0 : ℕ) : ℝ) - (N : ℝ) * ((j + 1 : ℕ) : ℝ))
             (t + 1 - (j + 1)) = 0 := by
         intro j _
-        simp only [Nat.cast_zero, abelB_zero_succ, zero_mul]
+        simp only [Nat.cast_zero, abelB_zero_succ_path, zero_mul]
       have hsplit : ∑ k ∈ Finset.range (t + 1 + 1),
         abelB ((0 : ℕ) : ℝ) (N : ℝ) k
           * gchoose (R - ((0 : ℕ) : ℝ) - (N : ℝ) * (k : ℝ)) (t + 1 - k)
@@ -557,7 +609,7 @@ private lemma hagenRothe_nat (N T : ℕ) (R : ℝ) (M : ℕ) :
         * gchoose (R - (((m + 1 : ℕ)) : ℝ) - (N : ℝ) * ((0 : ℕ) : ℝ))
           (t + 1 - 0)
         = gchoose (R - 1 - (m : ℝ)) (t + 1) := by
-        simp only [abelB_zero, Nat.cast_zero, Nat.sub_zero, mul_zero,
+        simp only [abelB_zero_path, Nat.cast_zero, Nat.sub_zero, mul_zero,
           sub_zero, one_mul]
         congr 1
         push_cast
@@ -573,7 +625,7 @@ private lemma hagenRothe_nat (N T : ℕ) (R : ℝ) (M : ℕ) :
             * gchoose (R - 1 - ((m + N : ℕ) : ℝ) - (N : ℝ) * (j : ℝ))
               (t - j) := by
         intro j _
-        have hrec := abelB_rec (((m + 1 : ℕ)) : ℝ) (N : ℝ) j
+        have hrec := abelB_rec_path (((m + 1 : ℕ)) : ℝ) (N : ℝ) j
         have hm1 : (((m + 1 : ℕ)) : ℝ) - 1 = (m : ℝ) := by
           push_cast
           ring
@@ -635,7 +687,7 @@ private lemma hagenRothe_nat (N T : ℕ) (R : ℝ) (M : ℕ) :
           * gchoose (R - 1 - (m : ℝ) - (N : ℝ) * ((0 : ℕ) : ℝ))
             (t + 1 - 0)
           = gchoose (R - 1 - (m : ℝ)) (t + 1) := by
-          simp only [abelB_zero, Nat.cast_zero, Nat.sub_zero, mul_zero,
+          simp only [abelB_zero_path, Nat.cast_zero, Nat.sub_zero, mul_zero,
             sub_zero, one_mul]
         have hsub2 : ∀ j ∈ Finset.range (t + 1),
           abelB (m : ℝ) (N : ℝ) (j + 1)
@@ -653,24 +705,27 @@ private lemma hagenRothe_nat (N T : ℕ) (R : ℝ) (M : ℕ) :
         rw [h0b] at hsplit2
         linarith
       rw [hsplit, hsum1, h0eq]
-      have hpas := gchoose_pascal R t
+      have hpas := gchoose_pascal_path R t
       linarith [hA, hB, hpas]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[hagenRothe_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.hagenRothe_nat := @_root_.hagenRothe_nat_path
+
 
 /--
 [BpolyM_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma BpolyM_eval (N k : ℕ) (M : ℝ) :
+private lemma BpolyM_eval_path (N k : ℕ) (M : ℝ) :
   Polynomial.eval M (BpolyM N k) = abelB M (N : ℝ) k := by
   cases k with
   | zero =>
-    simp only [BpolyM, abelB_zero, Polynomial.eval_one]
+    simp only [BpolyM, abelB_zero_path, Polynomial.eval_one]
   | succ j =>
-    simp only [BpolyM, abelB_succ, Polynomial.eval_mul, Polynomial.eval_X,
+    simp only [BpolyM, abelB_succ_path, Polynomial.eval_mul, Polynomial.eval_X,
       Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_C,
       div_eq_mul_inv]
     congr 1
@@ -679,27 +734,30 @@ private lemma BpolyM_eval (N k : ℕ) (M : ℝ) :
     intro i _
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[BpolyM_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.BpolyM_eval := @_root_.BpolyM_eval_path
+
 
 /--
 [GpolyM_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma GpolyM_eval (N T : ℕ) (R M : ℝ) (k : ℕ) :
+private lemma GpolyM_eval_path (N T : ℕ) (R M : ℝ) (k : ℕ) :
   Polynomial.eval M (GpolyM N T R k)
     = gchoose (R - M - (N : ℝ) * (k : ℝ)) (T - k) := by
   cases hTK : T - k with
   | zero =>
     simp only [GpolyM, hTK, Finset.range_zero, Finset.prod_empty,
       Nat.factorial_zero, Nat.cast_one, inv_one, Polynomial.eval_mul,
-      Polynomial.eval_one, Polynomial.eval_C, mul_one, gchoose_zero]
+      Polynomial.eval_one, Polynomial.eval_C, mul_one, gchoose_zero_path]
   | succ j =>
     have hg : gchoose (R - M - (N : ℝ) * (k : ℝ)) (j + 1)
       = (∏ i ∈ Finset.range (j + 1), (R - M - (N : ℝ) * (k : ℝ) - (i : ℝ)))
         / (Nat.factorial (j + 1) : ℝ) := by
-      have h := gchoose_succ (R - M - (N : ℝ) * (k : ℝ)) j
+      have h := gchoose_succ_path (R - M - (N : ℝ) * (k : ℝ)) j
       exact h
     simp only [GpolyM]
     rw [hTK]
@@ -710,15 +768,18 @@ private lemma GpolyM_eval (N T : ℕ) (R M : ℝ) (k : ℕ) :
     intro i _
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[GpolyM_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.GpolyM_eval := @_root_.GpolyM_eval_path
+
 
 /--
 [hagenRothe_realM](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma hagenRothe_realM (N T : ℕ) (R M : ℝ) :
+private lemma hagenRothe_realM_path (N T : ℕ) (R M : ℝ) :
   ∑ k ∈ Finset.range (T + 1),
     abelB M (N : ℝ) k * gchoose (R - M - (N : ℝ) * (k : ℝ)) (T - k)
     = gchoose R T := by
@@ -738,12 +799,12 @@ private lemma hagenRothe_realM (N T : ℕ) (R M : ℝ) :
             * gchoose (R - ((Mn : ℕ) : ℝ) - (N : ℝ) * (k : ℝ)) (T - k) := by
         rw [hP]
         simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul,
-          BpolyM_eval, GpolyM_eval]
+          BpolyM_eval_path, GpolyM_eval_path]
       have hQ : Polynomial.eval ((Mn : ℕ) : ℝ) Q = gchoose R T := by
         rw [hQdef]
         simp only [Polynomial.eval_C]
       rw [hsum, hQ]
-      exact hagenRothe_nat N T R Mn
+      exact hagenRothe_nat_path N T R Mn
     have hinf : (Set.range ((Nat.cast : ℕ → ℝ))).Infinite :=
       Set.infinite_range_of_injective Nat.cast_injective
     exact Set.Infinite.mono hsub hinf
@@ -752,7 +813,7 @@ private lemma hagenRothe_realM (N T : ℕ) (R M : ℝ) :
       abelB M (N : ℝ) k * gchoose (R - M - (N : ℝ) * (k : ℝ)) (T - k) := by
     rw [hP]
     simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul,
-      BpolyM_eval, GpolyM_eval]
+      BpolyM_eval_path, GpolyM_eval_path]
   have hQeval : Polynomial.eval M Q = gchoose R T := by
     rw [hQdef]
     simp only [Polynomial.eval_C]
@@ -760,21 +821,24 @@ private lemma hagenRothe_realM (N T : ℕ) (R M : ℝ) :
     rw [hPQ]
   rwa [hPeval, hQeval] at heval
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[hagenRothe_realM](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.hagenRothe_realM := @_root_.hagenRothe_realM_path
+
 
 /--
 [BpolyN_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma BpolyN_eval (M : ℝ) (k : ℕ) (N : ℝ) :
+private lemma BpolyN_eval_path (M : ℝ) (k : ℕ) (N : ℝ) :
   Polynomial.eval N (BpolyN M k) = abelB M N k := by
   cases k with
   | zero =>
-    simp only [BpolyN, abelB_zero, Polynomial.eval_one]
+    simp only [BpolyN, abelB_zero_path, Polynomial.eval_one]
   | succ j =>
-    simp only [BpolyN, abelB_succ, Polynomial.eval_mul, Polynomial.eval_X,
+    simp only [BpolyN, abelB_succ_path, Polynomial.eval_mul, Polynomial.eval_X,
       Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_C,
       div_eq_mul_inv]
     congr 1
@@ -783,27 +847,30 @@ private lemma BpolyN_eval (M : ℝ) (k : ℕ) (N : ℝ) :
     intro i _
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[BpolyN_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.BpolyN_eval := @_root_.BpolyN_eval_path
+
 
 /--
 [GpolyN_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma GpolyN_eval (M : ℝ) (T : ℕ) (R N : ℝ) (k : ℕ) :
+private lemma GpolyN_eval_path (M : ℝ) (T : ℕ) (R N : ℝ) (k : ℕ) :
   Polynomial.eval N (GpolyN M T R k)
     = gchoose (R - M - N * (k : ℝ)) (T - k) := by
   cases hTK : T - k with
   | zero =>
     simp only [GpolyN, hTK, Finset.range_zero, Finset.prod_empty,
       Nat.factorial_zero, Nat.cast_one, inv_one, Polynomial.eval_mul,
-      Polynomial.eval_one, Polynomial.eval_C, mul_one, gchoose_zero]
+      Polynomial.eval_one, Polynomial.eval_C, mul_one, gchoose_zero_path]
   | succ j =>
     have hg : gchoose (R - M - N * (k : ℝ)) (j + 1)
       = (∏ i ∈ Finset.range (j + 1), (R - M - N * (k : ℝ) - (i : ℝ)))
         / (Nat.factorial (j + 1) : ℝ) := by
-      have h := gchoose_succ (R - M - N * (k : ℝ)) j
+      have h := gchoose_succ_path (R - M - N * (k : ℝ)) j
       exact h
     simp only [GpolyN]
     rw [hTK]
@@ -814,15 +881,18 @@ private lemma GpolyN_eval (M : ℝ) (T : ℕ) (R N : ℝ) (k : ℕ) :
     intro i _
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[GpolyN_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.GpolyN_eval := @_root_.GpolyN_eval_path
+
 
 /--
 [hagenRothe_realMN](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma hagenRothe_realMN (T : ℕ) (R M N : ℝ) :
+private lemma hagenRothe_realMN_path (T : ℕ) (R M N : ℝ) :
   ∑ k ∈ Finset.range (T + 1),
     abelB M N k * gchoose (R - M - N * (k : ℝ)) (T - k)
     = gchoose R T := by
@@ -842,12 +912,12 @@ private lemma hagenRothe_realMN (T : ℕ) (R M N : ℝ) :
             * gchoose (R - M - ((Nn : ℕ) : ℝ) * (k : ℝ)) (T - k) := by
         rw [hP]
         simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul,
-          BpolyN_eval, GpolyN_eval]
+          BpolyN_eval_path, GpolyN_eval_path]
       have hQ : Polynomial.eval ((Nn : ℕ) : ℝ) Q = gchoose R T := by
         rw [hQdef]
         simp only [Polynomial.eval_C]
       rw [hsum, hQ]
-      exact hagenRothe_realM Nn T R M
+      exact hagenRothe_realM_path Nn T R M
     have hinf : (Set.range ((Nat.cast : ℕ → ℝ))).Infinite :=
       Set.infinite_range_of_injective Nat.cast_injective
     exact Set.Infinite.mono hsub hinf
@@ -856,7 +926,7 @@ private lemma hagenRothe_realMN (T : ℕ) (R M N : ℝ) :
       abelB M N k * gchoose (R - M - N * (k : ℝ)) (T - k) := by
     rw [hP]
     simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul,
-      BpolyN_eval, GpolyN_eval]
+      BpolyN_eval_path, GpolyN_eval_path]
   have hQeval : Polynomial.eval N Q = gchoose R T := by
     rw [hQdef]
     simp only [Polynomial.eval_C]
@@ -864,15 +934,18 @@ private lemma hagenRothe_realMN (T : ℕ) (R M N : ℝ) :
     rw [hPQ]
   rwa [hPeval, hQeval] at heval
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[hagenRothe_realMN](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.hagenRothe_realMN := @_root_.hagenRothe_realMN_path
+
 
 /--
 [expSeries_abelB_conv_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_abelB_conv_nat (M L : ℕ) (hM : 1 ≤ M) (hL : 1 ≤ L)
+private lemma expSeries_abelB_conv_nat_path (M L : ℕ) (hM : 1 ≤ M) (hL : 1 ≤ L)
   (n : ℝ) (hn : 0 < n) (T : ℕ) :
   ∑ k ∈ Finset.range (T + 1),
     abelB (M : ℝ) n k * abelB (L : ℝ) n (T - k) =
@@ -901,19 +974,19 @@ private lemma expSeries_abelB_conv_nat (M L : ℕ) (hM : 1 ≤ M) (hL : 1 ≤ L)
     abelB (M : ℝ) n k *
       (((L : ℝ) + n * ((T - k : ℕ) : ℝ)) * abelB (L : ℝ) n (T - k))
     = (L : ℝ) * G := by
-    have hHR := hagenRothe_realMN T R (M : ℝ) n
+    have hHR := hagenRothe_realMN_path T R (M : ℝ) n
     simp only [G]
     rw [← hHR, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k hk
     rw [hargM k hk]
-    have hb := expSeries_mul_abelB_eq_mul_gchoose (L : ℝ) n (T - k)
+    have hb := expSeries_mul_abelB_eq_mul_gchoose_path (L : ℝ) n (T - k)
     rw [hb]
     ring
   have hright : ∑ k ∈ Finset.range (T + 1),
     (((M : ℝ) + n * (k : ℝ)) * abelB (M : ℝ) n k) *
       abelB (L : ℝ) n (T - k) = (M : ℝ) * G := by
-    have hHR := hagenRothe_realMN T R (L : ℝ) n
+    have hHR := hagenRothe_realMN_path T R (L : ℝ) n
     have href := Finset.sum_range_reflect
       (fun q => abelB (L : ℝ) n q *
         gchoose (R - (L : ℝ) - n * (q : ℝ)) (T - q)) (T + 1)
@@ -941,7 +1014,7 @@ private lemma expSeries_abelB_conv_nat (M L : ℕ) (hM : 1 ≤ M) (hL : 1 ≤ L)
     apply Finset.sum_congr rfl
     intro k hk
     rw [hargL k hk]
-    have hb := expSeries_mul_abelB_eq_mul_gchoose (M : ℝ) n k
+    have hb := expSeries_mul_abelB_eq_mul_gchoose_path (M : ℝ) n k
     rw [hb]
     ring
   have hweighted : R * (∑ k ∈ Finset.range (T + 1),
@@ -970,7 +1043,7 @@ private lemma expSeries_abelB_conv_nat (M L : ℕ) (hM : 1 ≤ M) (hL : 1 ≤ L)
             abelB (L : ℝ) n (T - k) := by rw [Finset.sum_add_distrib]
       _ = (L : ℝ) * G + (M : ℝ) * G := by rw [hleft, hright]
       _ = ((M : ℝ) + (L : ℝ)) * G := by ring
-  have htotal := expSeries_mul_abelB_eq_mul_gchoose
+  have htotal := expSeries_mul_abelB_eq_mul_gchoose_path
     (((M + L : ℕ) : ℝ)) n T
   have hRpos : 0 < R := by
     simp only [R]
@@ -983,20 +1056,23 @@ private lemma expSeries_abelB_conv_nat (M L : ℕ) (hM : 1 ≤ M) (hL : 1 ≤ L)
   simp only [R, G] at hweighted
   nlinarith
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_abelB_conv_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_abelB_conv_nat := @_root_.expSeries_abelB_conv_nat_path
+
 
 /--
 [expSeries_Bpoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_Bpoly_eval (m n : ℝ) (k : ℕ) :
+private lemma expSeries_Bpoly_eval_path (m n : ℝ) (k : ℕ) :
   Polynomial.eval m (expSeries_Bpoly n k) = abelB m n k := by
   cases k with
-  | zero => simp [expSeries_Bpoly, abelB_zero]
+  | zero => simp [expSeries_Bpoly, abelB_zero_path]
   | succ j =>
-    simp only [expSeries_Bpoly, abelB_succ, Polynomial.eval_mul, Polynomial.eval_X,
+    simp only [expSeries_Bpoly, abelB_succ_path, Polynomial.eval_mul, Polynomial.eval_X,
       Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_C, div_eq_mul_inv]
     congr 1
     congr 1
@@ -1004,15 +1080,18 @@ private lemma expSeries_Bpoly_eval (m n : ℝ) (k : ℕ) :
     intro i _
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_Bpoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_Bpoly_eval := @_root_.expSeries_Bpoly_eval_path
+
 
 /--
 [expSeries_abelB_conv_of_posNat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_abelB_conv_of_posNat (m n : ℝ) (T : ℕ)
+private lemma expSeries_abelB_conv_of_posNat_path (m n : ℝ) (T : ℕ)
   (h : ∀ N : ℕ, 1 ≤ N →
     (∑ p ∈ Finset.antidiagonal T,
       abelB (N : ℝ) n p.1 * abelB m n p.2) = abelB ((N : ℝ) + m) n T)
@@ -1029,11 +1108,11 @@ private lemma expSeries_abelB_conv_of_posNat (m n : ℝ) (T : ℕ)
     rw [hP, Polynomial.eval_finsetSum]
     apply Finset.sum_congr rfl
     intro p _
-    rw [Polynomial.eval_mul, Polynomial.eval_C, expSeries_Bpoly_eval]
+    rw [Polynomial.eval_mul, Polynomial.eval_C, expSeries_Bpoly_eval_path]
   have hevalQ : ∀ x : ℝ, Polynomial.eval x Q = abelB (x + m) n T := by
     intro x
     rw [hQ, Polynomial.eval_comp, Polynomial.eval_add, Polynomial.eval_X,
-      Polynomial.eval_C, expSeries_Bpoly_eval]
+      Polynomial.eval_C, expSeries_Bpoly_eval_path]
   have hPQ : P = Q := by
     apply Polynomial.eq_of_infinite_eval_eq
     have hinj : Function.Injective (fun N : ℕ => (((N + 1 : ℕ)) : ℝ)) := by
@@ -1051,15 +1130,18 @@ private lemma expSeries_abelB_conv_of_posNat (m n : ℝ) (T : ℕ)
   have hfin := congrArg (Polynomial.eval t) hPQ
   rwa [hevalP, hevalQ] at hfin
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_abelB_conv_of_posNat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_abelB_conv_of_posNat := @_root_.expSeries_abelB_conv_of_posNat_path
+
 
 /--
 [expSeries_abelB_conv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_abelB_conv (a b n : ℝ) (hn : 0 < n) (T : ℕ) :
+private lemma expSeries_abelB_conv_path (a b n : ℝ) (hn : 0 < n) (T : ℕ) :
   (∑ p ∈ Finset.antidiagonal T, abelB a n p.1 * abelB b n p.2) =
     abelB (a + b) n T := by
   have hnat : ∀ M L : ℕ, 1 ≤ M → 1 ≤ L →
@@ -1070,12 +1152,12 @@ private lemma expSeries_abelB_conv (a b n : ℝ) (hn : 0 < n) (T : ℕ) :
     have hsum := Finset.Nat.sum_antidiagonal_eq_sum_range_succ
       (fun i j => abelB (M : ℝ) n i * abelB (L : ℝ) n j) T
     rw [hsum]
-    simpa only [Nat.succ_eq_add_one] using expSeries_abelB_conv_nat M L hM hL n hn T
+    simpa only [Nat.succ_eq_add_one] using expSeries_abelB_conv_nat_path M L hM hL n hn T
   have step1 : ∀ L : ℕ, 1 ≤ L → ∀ t : ℝ,
     (∑ p ∈ Finset.antidiagonal T,
       abelB t n p.1 * abelB (L : ℝ) n p.2) = abelB (t + (L : ℝ)) n T := by
     intro L hL t
-    apply expSeries_abelB_conv_of_posNat (L : ℝ) n T _ t
+    apply expSeries_abelB_conv_of_posNat_path (L : ℝ) n T _ t
     intro M hM
     have hML := hnat M L hM hL
     push_cast at hML
@@ -1098,21 +1180,24 @@ private lemma expSeries_abelB_conv (a b n : ℝ) (hn : 0 < n) (T : ℕ) :
     intro N hN
     rw [hswap N, add_comm]
     exact step1 N hN b
-  exact expSeries_abelB_conv_of_posNat b n T step2 a
+  exact expSeries_abelB_conv_of_posNat_path b n T step2 a
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_abelB_conv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_abelB_conv := @_root_.expSeries_abelB_conv_path
+
 
 /--
 [expSeries_abs_abelB_le_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_abs_abelB_le_choose (m n : ℝ) (M k : ℕ)
+private lemma expSeries_abs_abelB_le_choose_path (m n : ℝ) (M k : ℕ)
   (hM : |m| ≤ (M : ℝ)) (hn : 1 < n) :
   |abelB m n k| ≤ ((M + ⌈n * (k : ℝ)⌉₊).choose k : ℕ) := by
   cases k with
-  | zero => simp [abelB_zero]
+  | zero => simp [abelB_zero_path]
   | succ j =>
     let N : ℕ := M + ⌈n * (((j + 1 : ℕ)) : ℝ)⌉₊
     have hjN : j + 1 ≤ N := by
@@ -1175,7 +1260,7 @@ private lemma expSeries_abs_abelB_le_choose (m n : ℝ) (M k : ℕ)
       exact_mod_cast Nat.factorial_ne_zero (j + 1)
     have hfacabs : |(Nat.factorial (j + 1) : ℝ)| = (Nat.factorial (j + 1) : ℝ) :=
       abs_of_pos (Nat.cast_pos.mpr (Nat.factorial_pos (j + 1)))
-    rw [abelB_succ, abs_div, abs_mul, Finset.abs_prod, hfacabs]
+    rw [abelB_succ_path, abs_div, abs_mul, Finset.abs_prod, hfacabs]
     calc
       |m| * (∏ i ∈ Finset.range j,
         |m + (((j + 1 : ℕ)) : ℝ) * n - 1 - (i : ℝ)|) /
@@ -1190,15 +1275,18 @@ private lemma expSeries_abs_abelB_le_choose (m n : ℝ) (M k : ℕ)
           ring
       _ = (N.choose (j + 1) : ℕ) := hchoose
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_abs_abelB_le_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_abs_abelB_le_choose := @_root_.expSeries_abs_abelB_le_choose_path
+
 
 /--
 [expSeries_choose_probability_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_choose_probability_le_one (N k : ℕ) (p : ℝ)
+private lemma expSeries_choose_probability_le_one_path (N k : ℕ) (p : ℝ)
   (hk : k ≤ N) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
   (N.choose k : ℕ) * p ^ k * (1 - p) ^ (N - k) ≤ 1 := by
   have hnonneg : ∀ i ∈ Finset.range (N + 1),
@@ -1215,15 +1303,18 @@ private lemma expSeries_choose_probability_le_one (N k : ℕ) (p : ℝ)
     _ = (p + (1 - p)) ^ N := (add_pow p (1 - p) N).symm
     _ = 1 := by ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_choose_probability_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_choose_probability_le_one := @_root_.expSeries_choose_probability_le_one_path
+
 
 /--
 [expSeries_entropy_pow_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_entropy_pow_lt_one (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) :
+private lemma expSeries_entropy_pow_lt_one_path (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) :
   ((n / 2) ^ (1 / n) * (n / (2 * (n - 1))) ^ (1 - 1 / n)) ^ n < 1 := by
   have hn0 : 0 < n := lt_trans zero_lt_one hn1
   have hnm1 : 0 < n - 1 := sub_pos.mpr hn1
@@ -1246,15 +1337,18 @@ private lemma expSeries_entropy_pow_lt_one (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2)
   exact Real.rpow_lt_one (mul_nonneg (Real.rpow_nonneg hA _) (Real.rpow_nonneg hB _))
     hgm hn0
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_entropy_pow_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_entropy_pow_lt_one := @_root_.expSeries_entropy_pow_lt_one_path
+
 
 /--
 [expSeries_entropy_pow_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_entropy_pow_eq (n : ℝ) (hn1 : 1 < n) :
+private lemma expSeries_entropy_pow_eq_path (n : ℝ) (hn1 : 1 < n) :
   ((n / 2) ^ (1 / n) * (n / (2 * (n - 1))) ^ (1 - 1 / n)) ^ n =
     (n / 2) * (n / (2 * (n - 1))) ^ (n - 1) := by
   have hn0 : 0 < n := lt_trans zero_lt_one hn1
@@ -1266,28 +1360,34 @@ private lemma expSeries_entropy_pow_eq (n : ℝ) (hn1 : 1 < n) :
   have h2 : (1 - 1 / n) * n = n - 1 := by field_simp
   rw [h1, h2, Real.rpow_one]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_entropy_pow_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_entropy_pow_eq := @_root_.expSeries_entropy_pow_eq_path
+
 
 /--
 [expSeries_entropy_base_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_entropy_base_lt_one (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) :
+private lemma expSeries_entropy_base_lt_one_path (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) :
   (n / 2) * (n / (2 * (n - 1))) ^ (n - 1) < 1 := by
-  rw [← expSeries_entropy_pow_eq n hn1]
-  exact expSeries_entropy_pow_lt_one n hn1 hn2
+  rw [← expSeries_entropy_pow_eq_path n hn1]
+  exact expSeries_entropy_pow_lt_one_path n hn1 hn2
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_entropy_base_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_entropy_base_lt_one := @_root_.expSeries_entropy_base_lt_one_path
+
 
 /--
 [expSeries_entropy_base_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_entropy_base_eq (n : ℝ) (hn1 : 1 < n) :
+private lemma expSeries_entropy_base_eq_path (n : ℝ) (hn1 : 1 < n) :
   (2 : ℝ) ^ (-n) / (1 / n) * (1 - 1 / n) ^ (-(n - 1)) =
     (n / 2) * (n / (2 * (n - 1))) ^ (n - 1) := by
   have hn0 : 0 < n := lt_trans zero_lt_one hn1
@@ -1333,15 +1433,18 @@ private lemma expSeries_entropy_base_eq (n : ℝ) (hn1 : 1 < n) :
         field_simp
     _ = (n / 2) * (n / (2 * (n - 1))) ^ (n - 1) := by rw [hcombine]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_entropy_base_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_entropy_base_eq := @_root_.expSeries_entropy_base_eq_path
+
 
 /--
 [expSeries_probability_majorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_probability_majorant (n p b z : ℝ) (M N k : ℕ)
+private lemma expSeries_probability_majorant_path (n p b z : ℝ) (M N k : ℕ)
   (hp : 0 < p) (hb : 0 < b) (hb1 : b ≤ 1) (hz : 0 ≤ z) (hkN : k ≤ N)
   (hN : (N - k : ℝ) ≤ (M : ℝ) + 1 + (n - 1) * (k : ℝ)) :
   (p ^ k * b ^ (N - k))⁻¹ * z ^ k ≤
@@ -1375,15 +1478,18 @@ private lemma expSeries_probability_majorant (n p b z : ℝ) (M N k : ℕ)
         Real.rpow_natCast, mul_pow]
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_probability_majorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_probability_majorant := @_root_.expSeries_probability_majorant_path
+
 
 /--
 [expSeries_summable_norm_high](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_summable_norm_high (m n x : ℝ)
+private lemma expSeries_summable_norm_high_path (m n x : ℝ)
   (hn1 : 1 < n) (hn2 : n < 2) (hx : |x| ≤ (2 : ℝ) ^ (-n)) :
   Summable (fun k : ℕ => ‖abelB m n k * x ^ k‖) := by
   let M : ℕ := ⌈|m|⌉₊
@@ -1403,11 +1509,11 @@ private lemma expSeries_summable_norm_high (m n x : ℝ)
   have hz : 0 < z := by simp only [z]; positivity
   have hqeq : q = (n / 2) * (n / (2 * (n - 1))) ^ (n - 1) := by
     simp only [q, z, p, b]
-    exact expSeries_entropy_base_eq n hn1
+    exact expSeries_entropy_base_eq_path n hn1
   have hq0 : 0 ≤ q := by simp only [q]; positivity
   have hq1 : q < 1 := by
     rw [hqeq]
-    exact expSeries_entropy_base_lt_one n hn1 hn2
+    exact expSeries_entropy_base_lt_one_path n hn1 hn2
   have hmajor : Summable
     (fun k : ℕ => b ^ (-((M : ℝ) + 1)) * q ^ k) := by
     apply Summable.mul_left
@@ -1433,8 +1539,8 @@ private lemma expSeries_summable_norm_high (m n x : ℝ)
       linarith
     have hM : |m| ≤ (M : ℝ) := by simp only [M]; exact Nat.le_ceil _
     have hab : |abelB m n k| ≤ (N.choose k : ℕ) := by
-      simpa only [N] using expSeries_abs_abelB_le_choose m n M k hM hn1
-    have hprob := expSeries_choose_probability_le_one N k p hkN hp.le hp1
+      simpa only [N] using expSeries_abs_abelB_le_choose_path m n M k hM hn1
+    have hprob := expSeries_choose_probability_le_one_path N k p hkN hp.le hp1
     have hweight : 0 < p ^ k * b ^ (N - k) := by positivity
     have hchoose : (N.choose k : ℝ) ≤ (p ^ k * b ^ (N - k))⁻¹ := by
       rw [inv_eq_one_div, le_div_iff₀ hweight]
@@ -1450,38 +1556,44 @@ private lemma expSeries_summable_norm_high (m n x : ℝ)
       _ ≤ (p ^ k * b ^ (N - k))⁻¹ * z ^ k :=
         mul_le_mul_of_nonneg_right hchoose (pow_nonneg hz.le k)
       _ ≤ b ^ (-((M : ℝ) + 1)) * (z / p * b ^ (-(n - 1))) ^ k :=
-        expSeries_probability_majorant n p b z M N k hp hb hb1 hz.le hkN hN
+        expSeries_probability_majorant_path n p b z M N k hp hb hb1 hz.le hkN hN
       _ = b ^ (-((M : ℝ) + 1)) * q ^ k := rfl
   exact hterms.norm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_summable_norm_high](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_summable_norm_high := @_root_.expSeries_summable_norm_high_path
+
 
 /--
 [expSeries_summable_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_summable_norm (m n x : ℝ)
+private lemma expSeries_summable_norm_path (m n x : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1)
   (hx : |x| ≤ (2 : ℝ) ^ (-n)) :
   Summable (fun k : ℕ => ‖abelB m n k * x ^ k‖) := by
   obtain hn1 | hn1 := lt_or_gt_of_ne hn_ne
-  · apply expSeries_summable_norm_low m n x hn0 hn1
+  · apply expSeries_summable_norm_low_path m n x hn0 hn1
     have hz1 : (2 : ℝ) ^ (-n) < 1 :=
       Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (neg_lt_zero.mpr hn0)
     exact hx.trans_lt hz1
-  · exact expSeries_summable_norm_high m n x hn1 hn2 hx
+  · exact expSeries_summable_norm_high_path m n x hn1 hn2 hx
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_summable_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_summable_norm := @_root_.expSeries_summable_norm_path
+
 
 /--
 [expSeries_antidiagonal_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_antidiagonal_pow (f g : ℕ → ℝ) (x : ℝ) (k : ℕ) :
+private lemma expSeries_antidiagonal_pow_path (f g : ℕ → ℝ) (x : ℝ) (k : ℕ) :
   (∑ p ∈ Finset.antidiagonal k, (f p.1 * x ^ p.1) * (g p.2 * x ^ p.2)) =
     (∑ p ∈ Finset.antidiagonal k, f p.1 * g p.2) * x ^ k := by
   rw [Finset.sum_mul]
@@ -1494,75 +1606,87 @@ private lemma expSeries_antidiagonal_pow (f g : ℕ → ℝ) (x : ℝ) (k : ℕ)
       (f p.1 * g p.2) * (x ^ p.1 * x ^ p.2) := by ring
     _ = (f p.1 * g p.2) * x ^ k := by rw [hxp]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_antidiagonal_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_antidiagonal_pow := @_root_.expSeries_antidiagonal_pow_path
+
 
 /--
 [expSeries_tsum_mul_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_tsum_mul_tsum (f g : ℕ → ℝ) (x : ℝ)
+private lemma expSeries_tsum_mul_tsum_path (f g : ℕ → ℝ) (x : ℝ)
   (hf : Summable (fun k => ‖f k * x ^ k‖))
   (hg : Summable (fun k => ‖g k * x ^ k‖)) :
   (∑' k, f k * x ^ k) * (∑' k, g k * x ^ k) =
     ∑' k, (∑ p ∈ Finset.antidiagonal k, f p.1 * g p.2) * x ^ k := by
   have h := tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm
     (f := fun k => f k * x ^ k) (g := fun k => g k * x ^ k) hf hg
-  simp only [expSeries_antidiagonal_pow] at h
+  simp only [expSeries_antidiagonal_pow_path] at h
   exact h
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_tsum_mul_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_tsum_mul_tsum := @_root_.expSeries_tsum_mul_tsum_path
+
 
 /--
 [expSeries_F_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_mul (a b n x : ℝ)
+private lemma expSeries_F_mul_path (a b n x : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1)
   (hx : |x| ≤ (2 : ℝ) ^ (-n)) :
   expSeries_F a n x * expSeries_F b n x = expSeries_F (a + b) n x := by
   simp only [expSeries_F]
-  rw [expSeries_tsum_mul_tsum _ _ _
-    (expSeries_summable_norm a n x hn0 hn2 hn_ne hx)
-    (expSeries_summable_norm b n x hn0 hn2 hn_ne hx)]
+  rw [expSeries_tsum_mul_tsum_path _ _ _
+    (expSeries_summable_norm_path a n x hn0 hn2 hn_ne hx)
+    (expSeries_summable_norm_path b n x hn0 hn2 hn_ne hx)]
   apply tsum_congr
   intro k
-  rw [expSeries_abelB_conv a b n hn0]
+  rw [expSeries_abelB_conv_path a b n hn0]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_mul := @_root_.expSeries_F_mul_path
+
 
 /--
 [expSeries_F_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_zero (n x : ℝ) : expSeries_F 0 n x = 1 := by
+private lemma expSeries_F_zero_path (n x : ℝ) : expSeries_F 0 n x = 1 := by
   have hzero : ∀ k : ℕ, k ≠ 0 → abelB 0 n k * x ^ k = 0 := by
     intro k hk
     obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
-    rw [abelB_zero_succ, zero_mul]
+    rw [abelB_zero_succ_path, zero_mul]
   simp only [expSeries_F]
   rw [tsum_eq_single 0 hzero]
-  simp [abelB_zero]
+  simp [abelB_zero_path]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_zero := @_root_.expSeries_F_zero_path
+
 
 /--
 [expSeries_F_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_pos (m n x : ℝ)
+private lemma expSeries_F_pos_path (m n x : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1)
   (hx : |x| ≤ (2 : ℝ) ^ (-n)) :
   0 < expSeries_F m n x := by
   have hsq : expSeries_F m n x = (expSeries_F (m / 2) n x) ^ 2 := by
-    have h := expSeries_F_mul (m / 2) (m / 2) n x hn0 hn2 hn_ne hx
+    have h := expSeries_F_mul_path (m / 2) (m / 2) n x hn0 hn2 hn_ne hx
     have he : m / 2 + m / 2 = m := by ring
     rw [he] at h
     rwa [sq]
@@ -1570,22 +1694,25 @@ private lemma expSeries_F_pos (m n x : ℝ)
     rw [hsq]
     exact sq_nonneg _
   have hne : expSeries_F m n x ≠ 0 := by
-    have h := expSeries_F_mul m (-m) n x hn0 hn2 hn_ne hx
-    rw [add_neg_cancel, expSeries_F_zero] at h
+    have h := expSeries_F_mul_path m (-m) n x hn0 hn2 hn_ne hx
+    rw [add_neg_cancel, expSeries_F_zero_path] at h
     intro hz
     rw [hz, zero_mul] at h
     exact zero_ne_one h
   exact lt_of_le_of_ne hnonneg (Ne.symm hne)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_pos := @_root_.expSeries_F_pos_path
+
 
 /--
 [expSeries_measurable_F](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_measurable_F (n x : ℝ) :
+private lemma expSeries_measurable_F_path (n x : ℝ) :
   Measurable (fun m : ℝ => expSeries_F m n x) := by
   simp only [expSeries_F]
   apply Measurable.tsum
@@ -1593,28 +1720,31 @@ private lemma expSeries_measurable_F (n x : ℝ) :
   have hfun : (fun m : ℝ => abelB m n k * x ^ k) =
     fun m : ℝ => Polynomial.eval m (expSeries_Bpoly n k) * x ^ k := by
     funext m
-    rw [expSeries_Bpoly_eval]
+    rw [expSeries_Bpoly_eval_path]
   rw [hfun]
   exact ((expSeries_Bpoly n k).continuous.mul_const _).measurable
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_measurable_F](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_measurable_F := @_root_.expSeries_measurable_F_path
+
 
 /--
 [expSeries_F_eq_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_eq_rpow (m n x : ℝ)
+private lemma expSeries_F_eq_rpow_path (m n x : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1)
   (hx : |x| ≤ (2 : ℝ) ^ (-n)) :
   expSeries_F m n x = (expSeries_F 1 n x) ^ m := by
   have hpos : ∀ t : ℝ, 0 < expSeries_F t n x :=
-    fun t => expSeries_F_pos t n x hn0 hn2 hn_ne hx
+    fun t => expSeries_F_pos_path t n x hn0 hn2 hn_ne hx
   have hne : ∀ t : ℝ, expSeries_F t n x ≠ 0 := fun t => ne_of_gt (hpos t)
   have hadd : ∀ a b : ℝ,
     expSeries_F (a + b) n x = expSeries_F a n x * expSeries_F b n x :=
-    fun a b => (expSeries_F_mul a b n x hn0 hn2 hn_ne hx).symm
+    fun a b => (expSeries_F_mul_path a b n x hn0 hn2 hn_ne hx).symm
   have hlog_add : ∀ a b : ℝ,
     Real.log (expSeries_F (a + b) n x) =
       Real.log (expSeries_F a n x) + Real.log (expSeries_F b n x) := by
@@ -1623,7 +1753,7 @@ private lemma expSeries_F_eq_rpow (m n x : ℝ)
   let L : ℝ →+ ℝ := AddMonoidHom.mk' (fun t => Real.log (expSeries_F t n x)) hlog_add
   have hLmeas : Measurable L := by
     change Measurable (fun t : ℝ => Real.log (expSeries_F t n x))
-    exact (expSeries_measurable_F n x).log
+    exact (expSeries_measurable_F_path n x).log
   have hLcont : Continuous L :=
     MeasureTheory.Measure.AddMonoidHom.continuous_of_measurable L hLmeas
   have hsmul : Real.log (expSeries_F m n x) =
@@ -1638,100 +1768,118 @@ private lemma expSeries_F_eq_rpow (m n x : ℝ)
     _ = Real.exp (Real.log (expSeries_F 1 n x) * m) := by rw [smul_eq_mul, mul_comm]
     _ = (expSeries_F 1 n x) ^ m := by rw [Real.rpow_def_of_pos hF1]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_eq_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_eq_rpow := @_root_.expSeries_F_eq_rpow_path
+
 
 /--
 [expSeries_abelB_one_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_abelB_one_succ (n : ℝ) (k : ℕ) :
+private lemma expSeries_abelB_one_succ_path (n : ℝ) (k : ℕ) :
   abelB 1 n (k + 1) = abelB n n k := by
-  have h := abelB_rec 1 n k
-  simpa [abelB_zero_succ] using h
+  have h := abelB_rec_path 1 n k
+  simpa [abelB_zero_succ_path] using h
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_abelB_one_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_abelB_one_succ := @_root_.expSeries_abelB_one_succ_path
+
 
 /--
 [expSeries_F_one_equation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_one_equation (n x : ℝ)
+private lemma expSeries_F_one_equation_path (n x : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1)
   (hx : |x| ≤ (2 : ℝ) ^ (-n)) :
   expSeries_F 1 n x = 1 + x * expSeries_F n n x := by
-  have hsum1 := (expSeries_summable_norm 1 n x hn0 hn2 hn_ne hx).of_norm
-  have hsumn := (expSeries_summable_norm n n x hn0 hn2 hn_ne hx).of_norm
+  have hsum1 := (expSeries_summable_norm_path 1 n x hn0 hn2 hn_ne hx).of_norm
+  have hsumn := (expSeries_summable_norm_path n n x hn0 hn2 hn_ne hx).of_norm
   have hsplit := hsum1.tsum_eq_zero_add
-  simp only [abelB_zero, pow_zero, mul_one] at hsplit
+  simp only [abelB_zero_path, pow_zero, mul_one] at hsplit
   simp only [expSeries_F]
   rw [hsplit]
   congr 1
   rw [← hsumn.tsum_mul_left x]
   apply tsum_congr
   intro k
-  rw [expSeries_abelB_one_succ, pow_succ]
+  rw [expSeries_abelB_one_succ_path, pow_succ]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_one_equation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_one_equation := @_root_.expSeries_F_one_equation_path
+
 
 /--
 [expSeries_F_one_root_equation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_one_root_equation (n x : ℝ)
+private lemma expSeries_F_one_root_equation_path (n x : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1)
   (hx : |x| ≤ (2 : ℝ) ^ (-n)) :
   expSeries_F 1 n x = 1 + x * (expSeries_F 1 n x) ^ n := by
   calc
     expSeries_F 1 n x = 1 + x * expSeries_F n n x :=
-      expSeries_F_one_equation n x hn0 hn2 hn_ne hx
+      expSeries_F_one_equation_path n x hn0 hn2 hn_ne hx
     _ = 1 + x * (expSeries_F 1 n x) ^ n := by
-      rw [expSeries_F_eq_rpow n n x hn0 hn2 hn_ne hx]
+      rw [expSeries_F_eq_rpow_path n n x hn0 hn2 hn_ne hx]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_one_root_equation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_one_root_equation := @_root_.expSeries_F_one_root_equation_path
+
 
 /--
 [expSeries_phi_eq_of_root](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_phi_eq_of_root (n z y : ℝ) (hy0 : 0 < y)
+private lemma expSeries_phi_eq_of_root_path (n z y : ℝ) (hy0 : 0 < y)
   (hroot : y = 1 + z * y ^ n) :
   expSeries_phi n y = z := by
   simp only [expSeries_phi]
   apply (div_eq_iff (ne_of_gt (Real.rpow_pos_of_pos hy0 _))).2
   linarith
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_phi_eq_of_root](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_phi_eq_of_root := @_root_.expSeries_phi_eq_of_root_path
+
 
 /--
 [expSeries_phi_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_phi_two (n : ℝ) :
+private lemma expSeries_phi_two_path (n : ℝ) :
   expSeries_phi n 2 = (2 : ℝ) ^ (-n) := by
   simp only [expSeries_phi]
   rw [Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2)]
   norm_num
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_phi_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_phi_two := @_root_.expSeries_phi_two_path
+
 
 /--
 [expSeries_phi_strictMonoOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_phi_strictMonoOn (n c : ℝ)
+private lemma expSeries_phi_strictMonoOn_path (n c : ℝ)
   (hlin : ∀ y ∈ Set.Ioo (1 : ℝ) c, 0 < n + (1 - n) * y) :
   StrictMonoOn (expSeries_phi n) (Set.Icc 1 c) := by
   have hcont : ContinuousOn (expSeries_phi n) (Set.Icc 1 c) := by
@@ -1765,19 +1913,22 @@ private lemma expSeries_phi_strictMonoOn (n c : ℝ)
   have hliny := hlin y hy
   positivity
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_phi_strictMonoOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_phi_strictMonoOn := @_root_.expSeries_phi_strictMonoOn_path
+
 
 /--
 [expSeries_continuousOn_F_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_continuousOn_F_one (n : ℝ)
+private lemma expSeries_continuousOn_F_one_path (n : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1) :
   ContinuousOn (fun x => expSeries_F 1 n x) (Set.Icc 0 ((2 : ℝ) ^ (-n))) := by
   have hz0 : 0 < (2 : ℝ) ^ (-n) := Real.rpow_pos_of_pos (by norm_num) _
-  have hmajor := expSeries_summable_norm 1 n ((2 : ℝ) ^ (-n)) hn0 hn2 hn_ne
+  have hmajor := expSeries_summable_norm_path 1 n ((2 : ℝ) ^ (-n)) hn0 hn2 hn_ne
     (by rw [abs_of_pos hz0])
   simp only [expSeries_F]
   apply continuousOn_tsum
@@ -1791,38 +1942,44 @@ private lemma expSeries_continuousOn_F_one (n : ℝ)
   exact mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (abs_nonneg x) hxabs k) (abs_nonneg _)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_continuousOn_F_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_continuousOn_F_one := @_root_.expSeries_continuousOn_F_one_path
+
 
 /--
 [expSeries_F_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_at_zero (m n : ℝ) :
+private lemma expSeries_F_at_zero_path (m n : ℝ) :
   expSeries_F m n 0 = 1 := by
   simp only [expSeries_F]
   rw [tsum_eq_single 0]
-  · simp [abelB_zero]
+  · simp [abelB_zero_path]
   · intro k hk
     simp [zero_pow hk]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_at_zero := @_root_.expSeries_F_at_zero_path
+
 
 /--
 [expSeries_endpoint_lt_critical](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_endpoint_lt_critical (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) :
+private lemma expSeries_endpoint_lt_critical_path (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) :
   (2 : ℝ) ^ (-n) < (1 / n) * (1 - 1 / n) ^ (n - 1) := by
   have hn0 : 0 < n := lt_trans zero_lt_one hn1
   have hb : 0 < 1 - 1 / n := by
     rwa [sub_pos, div_lt_one hn0]
   have hq : (2 : ℝ) ^ (-n) / (1 / n) * (1 - 1 / n) ^ (-(n - 1)) < 1 := by
-    rw [expSeries_entropy_base_eq n hn1]
-    exact expSeries_entropy_base_lt_one n hn1 hn2
+    rw [expSeries_entropy_base_eq_path n hn1]
+    exact expSeries_entropy_base_lt_one_path n hn1 hn2
   let crit : ℝ := (1 / n) * (1 - 1 / n) ^ (n - 1)
   have hcrit : 0 < crit := by
     simp only [crit]
@@ -1837,15 +1994,18 @@ private lemma expSeries_endpoint_lt_critical (n : ℝ) (hn1 : 1 < n) (hn2 : n < 
   have h := mul_lt_mul_of_pos_right hq hcrit
   rwa [hmul, one_mul] at h
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_endpoint_lt_critical](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_endpoint_lt_critical := @_root_.expSeries_endpoint_lt_critical_path
+
 
 /--
 [expSeries_critical_fixed_point](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_critical_fixed_point (n : ℝ) (hn1 : 1 < n) :
+private lemma expSeries_critical_fixed_point_path (n : ℝ) (hn1 : 1 < n) :
   1 + ((1 / n) * (1 - 1 / n) ^ (n - 1)) * (n / (n - 1)) ^ n =
     n / (n - 1) := by
   have hn0 : 0 < n := lt_trans zero_lt_one hn1
@@ -1869,15 +2029,18 @@ private lemma expSeries_critical_fixed_point (n : ℝ) (hn1 : 1 < n) :
   field_simp
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_critical_fixed_point](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_critical_fixed_point := @_root_.expSeries_critical_fixed_point_path
+
 
 /--
 [expSeries_F_one_lt_critical](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_one_lt_critical (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) :
+private lemma expSeries_F_one_lt_critical_path (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) :
   expSeries_F 1 n ((2 : ℝ) ^ (-n)) < n / (n - 1) := by
   have hn0 : 0 < n := lt_trans zero_lt_one hn1
   have hn_ne : n ≠ 1 := ne_of_gt hn1
@@ -1888,20 +2051,20 @@ private lemma expSeries_F_one_lt_critical (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) 
     linarith
   by_contra hnot
   have hcle : n / (n - 1) ≤ expSeries_F 1 n ((2 : ℝ) ^ (-n)) := le_of_not_gt hnot
-  have hcont := expSeries_continuousOn_F_one n hn0 hn2 hn_ne
+  have hcont := expSeries_continuousOn_F_one_path n hn0 hn2 hn_ne
   have hIV := intermediate_value_Icc hz0.le hcont
   have hcmem : n / (n - 1) ∈ Set.Icc (expSeries_F 1 n 0)
     (expSeries_F 1 n ((2 : ℝ) ^ (-n))) := by
-    rw [expSeries_F_at_zero]
+    rw [expSeries_F_at_zero_path]
     exact ⟨hc1.le, hcle⟩
   obtain ⟨t, ht, hteq⟩ := hIV hcmem
   have htabs : |t| ≤ (2 : ℝ) ^ (-n) := by
     rwa [abs_of_nonneg ht.1]
-  have hroot := expSeries_F_one_root_equation n t hn0 hn2 hn_ne htabs
+  have hroot := expSeries_F_one_root_equation_path n t hn0 hn2 hn_ne htabs
   change expSeries_F 1 n t = n / (n - 1) at hteq
   rw [hteq] at hroot
   have htcrit : t < (1 / n) * (1 - 1 / n) ^ (n - 1) :=
-    ht.2.trans_lt (expSeries_endpoint_lt_critical n hn1 hn2)
+    ht.2.trans_lt (expSeries_endpoint_lt_critical_path n hn1 hn2)
   have hcpow : 0 < (n / (n - 1)) ^ n :=
     Real.rpow_pos_of_pos (lt_trans zero_lt_one hc1) _
   have hlt :
@@ -1909,38 +2072,41 @@ private lemma expSeries_F_one_lt_critical (n : ℝ) (hn1 : 1 < n) (hn2 : n < 2) 
       1 + ((1 / n) * (1 - 1 / n) ^ (n - 1)) * (n / (n - 1)) ^ n :=
     by
       simpa [add_comm] using add_lt_add_left (mul_lt_mul_of_pos_right htcrit hcpow) 1
-  rw [expSeries_critical_fixed_point n hn1, ← hroot] at hlt
+  rw [expSeries_critical_fixed_point_path n hn1, ← hroot] at hlt
   exact (lt_irrefl _ hlt)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_one_lt_critical](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_one_lt_critical := @_root_.expSeries_F_one_lt_critical_path
+
 
 /--
 [expSeries_F_one_endpoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_F_one_endpoint (n : ℝ)
+private lemma expSeries_F_one_endpoint_path (n : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1) :
   expSeries_F 1 n ((2 : ℝ) ^ (-n)) = 2 := by
   have hz0 : 0 < (2 : ℝ) ^ (-n) := Real.rpow_pos_of_pos (by norm_num) _
   have hzabs : |(2 : ℝ) ^ (-n)| ≤ (2 : ℝ) ^ (-n) := by
     rw [abs_of_pos hz0]
   have hy0 : 0 < expSeries_F 1 n ((2 : ℝ) ^ (-n)) :=
-    expSeries_F_pos 1 n _ hn0 hn2 hn_ne hzabs
-  have hroot := expSeries_F_one_root_equation n ((2 : ℝ) ^ (-n))
+    expSeries_F_pos_path 1 n _ hn0 hn2 hn_ne hzabs
+  have hroot := expSeries_F_one_root_equation_path n ((2 : ℝ) ^ (-n))
     hn0 hn2 hn_ne hzabs
   have hy1 : 1 ≤ expSeries_F 1 n ((2 : ℝ) ^ (-n)) := by
     rw [hroot]
     exact le_add_of_nonneg_right (mul_nonneg hz0.le (Real.rpow_nonneg hy0.le _))
   have hphi : expSeries_phi n (expSeries_F 1 n ((2 : ℝ) ^ (-n))) =
     (2 : ℝ) ^ (-n) :=
-    expSeries_phi_eq_of_root n _ _ hy0 hroot
-  have hphi_two := expSeries_phi_two n
+    expSeries_phi_eq_of_root_path n _ _ hy0 hroot
+  have hphi_two := expSeries_phi_two_path n
   obtain hn1 | hn1 := lt_or_gt_of_ne hn_ne
   · let c := max (expSeries_F 1 n ((2 : ℝ) ^ (-n))) 2
     have hmono : StrictMonoOn (expSeries_phi n) (Set.Icc 1 c) := by
-      apply expSeries_phi_strictMonoOn
+      apply expSeries_phi_strictMonoOn_path
       intro y hy
       have hcoef : 0 < 1 - n := sub_pos.mpr hn1
       have hypos : 0 < y := lt_trans zero_lt_one hy.1
@@ -1955,46 +2121,52 @@ private lemma expSeries_F_one_endpoint (n : ℝ)
       rw [lt_div_iff₀ hnm1]
       nlinarith
     have hmono : StrictMonoOn (expSeries_phi n) (Set.Icc 1 (n / (n - 1))) := by
-      apply expSeries_phi_strictMonoOn
+      apply expSeries_phi_strictMonoOn_path
       intro y hy
       have hbound : y * (n - 1) < n := (lt_div_iff₀ hnm1).mp hy.2
       nlinarith
     apply hmono.injOn
-    · exact ⟨hy1, (expSeries_F_one_lt_critical n hn1 hn2).le⟩
+    · exact ⟨hy1, (expSeries_F_one_lt_critical_path n hn1 hn2).le⟩
     · exact ⟨by norm_num, h2c.le⟩
     · exact hphi.trans hphi_two.symm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_F_one_endpoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_F_one_endpoint := @_root_.expSeries_F_one_endpoint_path
+
 
 /--
 [expSeries_hasSum_endpoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_hasSum_endpoint (m n : ℝ)
+private lemma expSeries_hasSum_endpoint_path (m n : ℝ)
   (hn0 : 0 < n) (hn2 : n < 2) (hn_ne : n ≠ 1) :
   HasSum (fun k : ℕ => abelB m n k * (((2 : ℝ) ^ (-n)) ^ k)) ((2 : ℝ) ^ m) := by
   have hz0 : 0 < (2 : ℝ) ^ (-n) := Real.rpow_pos_of_pos (by norm_num) _
   have hzabs : |(2 : ℝ) ^ (-n)| ≤ (2 : ℝ) ^ (-n) := by
     rw [abs_of_pos hz0]
-  have hsum := (expSeries_summable_norm m n ((2 : ℝ) ^ (-n))
+  have hsum := (expSeries_summable_norm_path m n ((2 : ℝ) ^ (-n))
     hn0 hn2 hn_ne hzabs).of_norm.hasSum
   change HasSum (fun k : ℕ => abelB m n k * (((2 : ℝ) ^ (-n)) ^ k))
     (expSeries_F m n ((2 : ℝ) ^ (-n))) at hsum
-  rw [expSeries_F_eq_rpow m n _ hn0 hn2 hn_ne hzabs,
-    expSeries_F_one_endpoint n hn0 hn2 hn_ne] at hsum
+  rw [expSeries_F_eq_rpow_path m n _ hn0 hn2 hn_ne hzabs,
+    expSeries_F_one_endpoint_path n hn0 hn2 hn_ne] at hsum
   exact hsum
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_hasSum_endpoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_hasSum_endpoint := @_root_.expSeries_hasSum_endpoint_path
+
 
 /--
 [expSeries_prod_two_eq_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_prod_two_eq_Ico (m : ℝ) (k : ℕ) (hk : 2 ≤ k) :
+private lemma expSeries_prod_two_eq_Ico_path (m : ℝ) (k : ℕ) (hk : 2 ≤ k) :
   (∏ i ∈ Finset.range (k - 1), (m + (k : ℝ) * 2 - 1 - (i : ℝ))) =
     ∏ j ∈ Finset.Ico (k + 1) (2 * k), (m + (j : ℝ)) := by
   rw [Finset.prod_Ico_eq_prod_range]
@@ -2013,33 +2185,39 @@ private lemma expSeries_prod_two_eq_Ico (m : ℝ) (k : ℕ) (hk : 2 ≤ k) :
   push_cast
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_prod_two_eq_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_prod_two_eq_Ico := @_root_.expSeries_prod_two_eq_Ico_path
+
 
 /--
 [expSeries_abelB_two_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_abelB_two_tail (m : ℝ) (k : ℕ) (hk : 2 ≤ k) :
+private lemma expSeries_abelB_two_tail_path (m : ℝ) (k : ℕ) (hk : 2 ≤ k) :
   abelB m 2 k * (1 / 4 : ℝ) ^ k =
     m * ((∏ j ∈ Finset.Ico (k + 1) (2 * k), (m + (j : ℝ))) *
       (1 / 4 : ℝ) ^ k / (Nat.factorial k : ℝ)) := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
-  have hprod := expSeries_prod_two_eq_Ico m (j + 1) (by omega)
+  have hprod := expSeries_prod_two_eq_Ico_path m (j + 1) (by omega)
   simp only [Nat.add_sub_cancel] at hprod
-  rw [abelB_succ, hprod]
+  rw [abelB_succ_path, hprod]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_abelB_two_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_abelB_two_tail := @_root_.expSeries_abelB_two_tail_path
+
 
 /--
 [expSeries_hasSum_endpoint_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma expSeries_hasSum_endpoint_two (m : ℝ) :
+private lemma expSeries_hasSum_endpoint_two_path (m : ℝ) :
   HasSum (fun k : ℕ => abelB m 2 k * (1 / 4 : ℝ) ^ k) ((2 : ℝ) ^ m) := by
   let term : ℕ → ℝ := fun k => if k < 2 then 0 else
     (∏ j ∈ Finset.Ico (k + 1) (2 * k), (m + (j : ℝ))) *
@@ -2064,30 +2242,33 @@ private lemma expSeries_hasSum_endpoint_two (m : ℝ) :
   intro k
   by_cases hk0 : k = 0
   · subst k
-    simp [abelB_zero, term]
+    simp [abelB_zero_path, term]
   by_cases hk1 : k = 1
   · subst k
-    simp [abelB_one, term]
+    simp [abelB_one_path, term]
   have hk2 : 2 ≤ k := by omega
   have hknot : ¬ k ≤ 1 := by omega
-  simpa [hk0, hk1, term, hknot] using expSeries_abelB_two_tail m k hk2
+  simpa [hk0, hk1, term, hknot] using expSeries_abelB_two_tail_path m k hk2
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[expSeries_hasSum_endpoint_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.expSeries_hasSum_endpoint_two := @_root_.expSeries_hasSum_endpoint_two_path
+
 
 /--
 [series_term_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-private lemma series_term_eq (m n : ℝ) (k : ℕ) :
+private lemma series_term_eq_path (m n : ℝ) (k : ℕ) :
   (if k = 0 then (1 : ℝ)
     else (m * ∏ j ∈ Finset.range (k - 1), (m + (k : ℝ) * n - ((j : ℝ) + 1))) /
       ((2 : ℝ) ^ ((k : ℝ) * n) * (Nat.factorial k : ℝ)))
   = abelB m n k * (((2 : ℝ) ^ (-n)) ^ k) := by
   cases k with
   | zero =>
-    simp only [abelB_zero, pow_zero, mul_one, ite_true]
+    simp only [abelB_zero_path, pow_zero, mul_one, ite_true]
   | succ j =>
     have hsub : j + 1 - 1 = j := by
       omega
@@ -2116,19 +2297,22 @@ private lemma series_term_eq (m n : ℝ) (k : ℕ) :
     have hab : abelB m n (j + 1)
       = (m * ∏ i ∈ Finset.range j, (m + ((j + 1 : ℕ) : ℝ) * n - 1 - (i : ℝ)))
         / (Nat.factorial (j + 1) : ℝ) :=
-      abelB_succ m n j
+      abelB_succ_path m n j
     rw [hab, hprod, mul_comm ((2 : ℝ) ^ _) _, div_mul_eq_div_div,
       div_eq_mul_inv, hrpow, mul_comm]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries
+/--
+[series_term_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry15Example1ExponentialSeries.series_term_eq := @_root_.series_term_eq_path
+
 
 /--
 [ramanujan_part1_ch3_entry15_example1_exponential_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry15Example1ExponentialSeries.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_entry15_example1_exponential_series
+private lemma ramanujan_part1_ch3_entry15_example1_exponential_series_path
   {m n : ℝ}
 -- given
   (hn_pos : 0 < n)
@@ -2141,26 +2325,24 @@ lemma ramanujan_part1_ch3_entry15_example1_exponential_series
 -- proof
   by_cases hm : m = 0
   · subst hm
-    exact expSeries_hasSum_m_zero n
+    exact main n
   · by_cases hn_two : n = 2
     · subst n
-      apply HasSum.congr_fun (expSeries_hasSum_endpoint_two m)
+      apply HasSum.congr_fun (expSeries_hasSum_endpoint_two_path m)
       intro k
-      rw [series_term_eq]
+      rw [series_term_eq_path]
       norm_num
     by_cases hn_one : n = 1
     · subst n
-      apply HasSum.congr_fun (expSeries_hasSum_abelB_n_one m)
+      apply HasSum.congr_fun (expSeries_hasSum_abelB_n_one_path m)
       intro k
-      rw [series_term_eq]
+      rw [series_term_eq_path]
       norm_num
     have hn_lt : n < 2 := lt_of_le_of_ne hn_le hn_two
-    apply HasSum.congr_fun (expSeries_hasSum_endpoint m n hn_pos hn_lt hn_one)
+    apply HasSum.congr_fun (expSeries_hasSum_endpoint_path m n hn_pos hn_lt hn_one)
     intro k
-    exact series_term_eq m n k
-end
-
+    exact series_term_eq_path m n k
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

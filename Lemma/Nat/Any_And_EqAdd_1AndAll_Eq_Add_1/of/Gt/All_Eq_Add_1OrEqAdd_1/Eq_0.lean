@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.CoxeterGroup.DeletionCondition
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.DeletionCondition
 open Garrett Garrett.ExchangeDeletion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Definitions
-end Definitions
-namespace Garrett.ExchangeDeletion
 
 /--
 [exists_first_decreasing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DeletionCondition.lean)
 -/
 @[path]
-private lemma exists_first_decreasing
+private lemma main
   {f : ℕ → ℕ}
   {n : ℕ}
 -- given
@@ -40,15 +39,19 @@ private lemma exists_first_decreasing
   · exact hk_not_up hup
   · exact absurd ⟨hk_lt_n, hdown⟩ (Nat.find_min hex hk)
 
-end Garrett.ExchangeDeletion
 
-namespace Garrett.ExchangeDeletion
+/--
+[exists_first_decreasing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DeletionCondition.lean)
+-/
+public abbrev Garrett.ExchangeDeletion.exists_first_decreasing := @_root_.main
+
+
 
 /--
 [deletion_of_exchange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DeletionCondition.lean)
 -/
 @[path]
-private lemma deletion_of_exchange
+private lemma deletion_of_exchange_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -66,7 +69,7 @@ private lemma deletion_of_exchange
     exact cs.length_mul_simple _ _
   have hfn : word.length > f word.length := by
     simp [hf_def, List.take_length]; exact hlong
-  obtain ⟨j, hj_lt, hj_down, hj_first⟩ := exists_first_decreasing (f := f) (n := word.length) hf0 hfstep hfn
+  obtain ⟨j, hj_lt, hj_down, hj_first⟩ := main (f := f) (n := word.length) hf0 hfstep hfn
   have htake_red : cs.IsReduced (word.take j) := by
     unfold CoxeterSystem.IsReduced
     rw [List.length_take, Nat.min_eq_left (by omega : j ≤ word.length)]
@@ -94,15 +97,19 @@ private lemma deletion_of_exchange
     exact List.eraseIdx_append_of_lt_length (by rwa [htake_len]) _
   rw [hlist, cs.wordProd_append, hi_eq, ← cs.wordProd_append, List.take_append_drop]
 
-end Garrett.ExchangeDeletion
 
-namespace Garrett.ExchangeDeletion
+/--
+[deletion_of_exchange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DeletionCondition.lean)
+-/
+public abbrev Garrett.ExchangeDeletion.deletion_of_exchange := @_root_.deletion_of_exchange_path
+
+
 
 /--
 [corollary_of_exchange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DeletionCondition.lean)
 -/
 @[path]
-private lemma corollary_of_exchange
+private lemma corollary_of_exchange_path
   [Group W]
   {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W}
@@ -155,7 +162,6 @@ private lemma corollary_of_exchange
       rw [hprod_erased, hwt, hlen_erased, hωlen] at this
       omega
 
-end Garrett.ExchangeDeletion
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-30

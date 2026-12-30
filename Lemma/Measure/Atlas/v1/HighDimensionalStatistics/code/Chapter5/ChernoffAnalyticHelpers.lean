@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter5.ChernoffAnalyticHelpers
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter5.ChernoffAnalyticHelpers
 open Finset Real ChernoffHelpers
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ChernoffHelpers
 
 /--
 [binom_ratio_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma binom_ratio_ineq
+private lemma main
   {n j k : ℕ}
 -- given
   (hj : j + 1 ≤ k)
@@ -21,15 +22,19 @@ lemma binom_ratio_ineq
   have hjn : j ≤ n := le_trans (Nat.le_of_succ_le hj) hk
   zify [hk, hjn]; nlinarith
 
-end ChernoffHelpers
 
-namespace ChernoffHelpers
+/--
+[binom_ratio_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
+-/
+public abbrev ChernoffHelpers.binom_ratio_ineq := @_root_.main
+
+
 
 /--
 [choose_step_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma choose_step_bound
+private lemma choose_step_bound_path
   {n j k : ℕ}
 -- given
   (hj : j + 1 ≤ k)
@@ -47,20 +52,24 @@ lemma choose_step_bound
     calc (n - k + 1) * Nat.choose n j * (j + 1)
       = (n - k + 1) * (j + 1) * Nat.choose n j := by ring
       _ ≤ (n - j) * k * Nat.choose n j := by
-        apply Nat.mul_le_mul_right; exact binom_ratio_ineq hj hk
+        apply Nat.mul_le_mul_right; exact main hj hk
       _ = k * (Nat.choose n j * (n - j)) := by ring
       _ = k * (Nat.choose n (j + 1) * (j + 1)) := by rw [h]
       _ = k * Nat.choose n (j + 1) * (j + 1) := by ring
 
-end ChernoffHelpers
 
-namespace ChernoffHelpers
+/--
+[choose_step_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
+-/
+public abbrev ChernoffHelpers.choose_step_bound := @_root_.choose_step_bound_path
+
+
 
 /--
 [choose_iterated_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma choose_iterated_bound
+private lemma choose_iterated_bound_path
   {n k t m : ℕ}
 -- given
   (htm : t + m ≤ k)
@@ -73,7 +82,7 @@ lemma choose_iterated_bound
   | succ m ih =>
     have htm' : t + m + 1 ≤ k := by omega
     have htm_le : t + m ≤ k := by omega
-    have hstep := choose_step_bound (j := t + m) htm' hk
+    have hstep := choose_step_bound_path (j := t + m) htm' hk
     calc (n - k + 1) ^ (m + 1) * Nat.choose n t
       = (n - k + 1) * ((n - k + 1) ^ m * Nat.choose n t) := by ring
       _ ≤ (n - k + 1) * (k ^ m * Nat.choose n (t + m)) := by
@@ -83,15 +92,19 @@ lemma choose_iterated_bound
         apply Nat.mul_le_mul_left; exact hstep
       _ = k ^ (m + 1) * Nat.choose n (t + m + 1) := by ring
 
-end ChernoffHelpers
 
-namespace ChernoffHelpers
+/--
+[choose_iterated_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
+-/
+public abbrev ChernoffHelpers.choose_iterated_bound := @_root_.choose_iterated_bound_path
+
+
 
 /--
 [choose_ratio_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma choose_ratio_bound
+private lemma choose_ratio_bound_path
   {n k t : ℕ}
 -- given
   (ht : 2 * t ≤ k)
@@ -101,17 +114,21 @@ lemma choose_ratio_bound
 -- proof
   have hm : t + (k - 2 * t) = k - t := by omega
   rw [← hm]
-  exact choose_iterated_bound (by omega) hk
+  exact choose_iterated_bound_path (by omega) hk
 
-end ChernoffHelpers
 
-namespace ChernoffHelpers
+/--
+[choose_ratio_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
+-/
+public abbrev ChernoffHelpers.choose_ratio_bound := @_root_.choose_ratio_bound_path
+
+
 
 /--
 [vandermonde_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma vandermonde_decomposition
+private lemma vandermonde_decomposition_path
   {d k : ℕ}
 -- given
   (hk : k ≤ d) :
@@ -122,15 +139,19 @@ lemma vandermonde_decomposition
   conv_lhs => rw [h]
   exact Nat.add_choose_eq (m := k) (n := d - k) k
 
-end ChernoffHelpers
 
-namespace ChernoffHelpers
+/--
+[vandermonde_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
+-/
+public abbrev ChernoffHelpers.vandermonde_decomposition := @_root_.vandermonde_decomposition_path
+
+
 
 /--
 [power_ineq_for_chernoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma power_ineq_for_chernoff
+private lemma power_ineq_for_chernoff_path
   {R : ℝ}
 -- given
   (hR : R ≥ 4) :
@@ -139,15 +160,19 @@ lemma power_ineq_for_chernoff
 -- proof
   nlinarith [sq_nonneg (R - 4), sq_nonneg R, sq_nonneg (R - 1)]
 
-end ChernoffHelpers
 
-namespace ChernoffHelpers
+/--
+[power_ineq_for_chernoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
+-/
+public abbrev ChernoffHelpers.power_ineq_for_chernoff := @_root_.power_ineq_for_chernoff_path
+
+
 
 /--
 [log_ratio_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma log_ratio_bound
+private lemma log_ratio_bound_path
   {d k : ℝ}
 -- given
   (hk : k ≥ 1)
@@ -165,7 +190,7 @@ lemma log_ratio_bound
     nlinarith
   have h2R1_pos : 2 * (R - 1) > 0 := by linarith
   have h1R_pos : 1 + R > 0 := by linarith
-  have hpow : (2 * (R - 1)) ^ 4 ≥ 1 + R := power_ineq_for_chernoff hR
+  have hpow : (2 * (R - 1)) ^ 4 ≥ 1 + R := power_ineq_for_chernoff_path hR
   have hlog4 : 4 * Real.log (2 * (R - 1)) ≥ Real.log (1 + R) := by
     have : Real.log ((2 * (R - 1)) ^ 4) ≥ Real.log (1 + R) :=
       Real.log_le_log h1R_pos hpow
@@ -178,15 +203,19 @@ lemma log_ratio_bound
         mul_le_mul_of_nonneg_left hlog4 (by linarith)
     _ = k / 8 * Real.log (1 + d / (2 * k)) := by rw [hR_def]
 
-end ChernoffHelpers
 
-namespace ChernoffHelpers
+/--
+[log_ratio_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
+-/
+public abbrev ChernoffHelpers.log_ratio_bound := @_root_.log_ratio_bound_path
+
+
 
 /--
 [exp_le_ratio_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma exp_le_ratio_pow
+private lemma exp_le_ratio_pow_path
   {d k : ℝ}
 -- given
   (hk : k ≥ 1)
@@ -198,17 +227,21 @@ lemma exp_le_ratio_pow
   rw [rpow_def_of_pos h_base_pos]
   apply Real.exp_le_exp.mpr
   rw [mul_comm (Real.log _) _]
-  exact log_ratio_bound (d := d) (k := k) hk hd
+  exact log_ratio_bound_path (d := d) (k := k) hk hd
 
-end ChernoffHelpers
 
-namespace ChernoffHelpers
+/--
+[exp_le_ratio_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
+-/
+public abbrev ChernoffHelpers.exp_le_ratio_pow := @_root_.exp_le_ratio_pow_path
+
+
 
 /--
 [base_ratio_ge_six](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/ChernoffAnalyticHelpers.lean)
 -/
 @[path]
-lemma base_ratio_ge_six
+private lemma base_ratio_ge_six_path
   {d k : ℕ}
 -- given
   (_hk : 1 ≤ k)
@@ -218,7 +251,6 @@ lemma base_ratio_ge_six
 -- proof
   omega
 
-end ChernoffHelpers
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

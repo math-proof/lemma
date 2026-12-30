@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.FourierProjectionDiscrete
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.FourierProjectionDiscrete
 open ZMod Finset Complex ProjectionTheory
 open scoped ZMod
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProjectionTheory
 
 /--
 [dft_discreteProjection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/FourierProjectionDiscrete.lean)
 -/
 @[path]
-lemma dft_discreteProjection
+private lemma main
   {p : ℕ}
   [NeZero p]
   {N : ℕ}
@@ -36,7 +37,6 @@ lemma dft_discreteProjection
   rw [← Finset.sum_fiberwise Finset.univ (fun n : Fin N => (n.val : ZMod p))
     (fun n => (stdAddChar (-((n.val : ZMod p) * α)) : ℂ) * f n)]
 
-end ProjectionTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

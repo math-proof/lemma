@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.ArithmeticGeometry.code.GaloisPlaceHelper
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.ArithmeticGeometry.code.GaloisPlaceHelper
 open IsDedekindDomain WithZero
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [aux_false_of_forall_le_neg_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
 -/
 @[path]
-private lemma aux_false_of_forall_le_neg_nat_eq
+private lemma main
   {b' : Multiplicative ℤ}
 -- given
   (h : ∀ n : ℕ, b'.toAdd ≤ -(n : ℤ)) :
@@ -17,11 +20,17 @@ private lemma aux_false_of_forall_le_neg_nat_eq
 -- proof
   apply aux_false_of_forall_le_neg_nat b' h
 
+
+/--
+[aux_false_of_forall_le_neg_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
+-/
+public abbrev aux_false_of_forall_le_neg_nat_eq := @_root_.main
+
 /--
 [aux_eq_of_iff_le_neg_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
 -/
 @[path]
-private lemma aux_eq_of_iff_le_neg_nat_eq
+private lemma aux_eq_of_iff_le_neg_nat_eq_path
   {x y : ℤ}
 -- given
   (hx : x ≤ 0)
@@ -32,11 +41,17 @@ private lemma aux_eq_of_iff_le_neg_nat_eq
 -- proof
   apply aux_eq_of_iff_le_neg_nat x y hx hy h
 
+
+/--
+[aux_eq_of_iff_le_neg_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
+-/
+public abbrev aux_eq_of_iff_le_neg_nat_eq := @_root_.aux_eq_of_iff_le_neg_nat_eq_path
+
 /--
 [WithZero.eq_of_le_exp_neg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
 -/
 @[path]
-private lemma eq_of_le_exp_neg_iff_eq
+private lemma eq_of_le_exp_neg_iff_eq_path
   {a b : ℤᵐ⁰}
 -- given
   (ha : a ≤ 1)
@@ -47,11 +62,17 @@ private lemma eq_of_le_exp_neg_iff_eq
 -- proof
   apply WithZero.eq_of_le_exp_neg_iff ha hb h
 
+
+/--
+[WithZero.eq_of_le_exp_neg_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
+-/
+public abbrev eq_of_le_exp_neg_iff_eq := @_root_.eq_of_le_exp_neg_iff_eq_path
+
 /--
 [mem_equivOfRingEquiv_pow_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
 -/
 @[path]
-private lemma mem_equivOfRingEquiv_pow_iff_eq
+private lemma mem_equivOfRingEquiv_pow_iff_eq_path
   [CommRing R]
   [IsDomain R]
   [IsDedekindDomain R]
@@ -64,11 +85,17 @@ private lemma mem_equivOfRingEquiv_pow_iff_eq
 -- proof
   apply mem_equivOfRingEquiv_pow_iff e v r n
 
+
+/--
+[mem_equivOfRingEquiv_pow_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
+-/
+public abbrev mem_equivOfRingEquiv_pow_iff_eq := @_root_.mem_equivOfRingEquiv_pow_iff_eq_path
+
 /--
 [intValuation_equivOfRingEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisPlaceHelper.lean)
 -/
 @[path]
-private lemma intValuation_equivOfRingEquiv_eq
+private lemma intValuation_equivOfRingEquiv_eq_path
   [CommRing R]
   [IsDomain R]
   [IsDedekindDomain R]
@@ -82,3 +109,4 @@ private lemma intValuation_equivOfRingEquiv_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

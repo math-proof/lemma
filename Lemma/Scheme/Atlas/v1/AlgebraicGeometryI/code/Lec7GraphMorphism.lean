@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec7GraphMorphism
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec7GraphMorphism
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [graphOfMorphism_eq_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7GraphMorphism.lean)
 -/
 @[path]
-lemma graphOfMorphism_eq_range
+private lemma main
   {f : X → Y} :
 -- imply
   graphOfMorphism f = Set.range (fun x => (x, f x)) := by
@@ -20,3 +23,4 @@ lemma graphOfMorphism_eq_range
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

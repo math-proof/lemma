@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.CompleteGesselWord
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.CompleteGesselWord
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [isCompleteGesselWord_iff_balance_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CompleteGesselWord.lean)
 -/
 @[path]
-lemma isCompleteGesselWord_iff_balance_eq_zero
+private lemma main
   {n : ℕ}
   {w : List (GesselAlphabet n)} :
 -- imply
@@ -29,8 +30,6 @@ lemma isCompleteGesselWord_iff_balance_eq_zero
     unfold gesselBalance at hi
     omega
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

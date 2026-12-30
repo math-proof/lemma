@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM19.BurgersSingularity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM19.BurgersSingularity
 open Finset MeasureTheory Set TransportBurgers
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TransportBurgers
 
 /--
 [burgers_char_zero_accel_time](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma burgers_char_zero_accel_time
+private lemma main
   {g0 : ℝ → ℝ}
 -- given
   (hg0 : ∀ s, deriv g0 s = 1) :
@@ -22,15 +23,18 @@ lemma burgers_char_zero_accel_time
   rw [this]
   exact deriv_const s 1
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[burgers_char_zero_accel_time](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.burgers_char_zero_accel_time := @_root_.main
+
 
 /--
 [burgers_char_zero_accel_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma burgers_char_zero_accel_space
+private lemma burgers_char_zero_accel_space_path
   {u : ℝ → ℝ → ℝ}
   {g0 g1 : ℝ → ℝ}
 -- given
@@ -50,15 +54,18 @@ lemma burgers_char_zero_accel_space
   rw [hderiv_eq]
   exact hconst s
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[burgers_char_zero_accel_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.burgers_char_zero_accel_space := @_root_.burgers_char_zero_accel_space_path
+
 
 /--
 [ode_unique_zero_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma ode_unique_zero_pos
+private lemma ode_unique_zero_pos_path
   {s : ℝ}
 -- given
   (w h : ℝ → ℝ)
@@ -88,15 +95,18 @@ lemma ode_unique_zero_pos
     · exact ⟨hs, le_refl s⟩
   simp [gronwallBound] at hws; exact hws
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[ode_unique_zero_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.ode_unique_zero_pos := @_root_.ode_unique_zero_pos_path
+
 
 /--
 [ode_unique_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma ode_unique_zero
+private lemma ode_unique_zero_path
   {s : ℝ}
 -- given
   (w h : ℝ → ℝ)
@@ -108,10 +118,10 @@ lemma ode_unique_zero
   w s = 0 := by
 -- proof
   by_cases hs : 0 ≤ s
-  · exact ode_unique_zero_pos w h hw_diff hw0 hh_cont hw_eq s hs
+  · exact ode_unique_zero_pos_path w h hw_diff hw0 hh_cont hw_eq s hs
   · push Not at hs
     have key : w (-(-s)) = 0 :=
-      ode_unique_zero_pos (fun t => w (-t)) (fun t => -h (-t))
+      ode_unique_zero_pos_path (fun t => w (-t)) (fun t => -h (-t))
         (hw_diff.comp differentiable_neg) (by simp [hw0])
         ((hh_cont.comp continuous_neg).neg)
         (fun t => by
@@ -120,15 +130,18 @@ lemma ode_unique_zero
         (-s) (by linarith)
     simpa using key
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[ode_unique_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.ode_unique_zero := @_root_.ode_unique_zero_path
+
 
 /--
 [burgers_constant_along_straight_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma burgers_constant_along_straight_char
+private lemma burgers_constant_along_straight_char_path
   {u : ℝ → ℝ → ℝ}
   {f : ℝ → ℝ}
   {p s : ℝ}
@@ -201,19 +214,22 @@ lemma burgers_constant_along_straight_char
         -(u s₀ (p + c * s₀) * h_func s₀) := by linarith
       rw [this]; simp [w, h_func]; ring
     rwa [heq_val] at hw_hasderiv
-  have hresult := ode_unique_zero w h_func hw_diff hw0 hh_cont hw_eq s
+  have hresult := ode_unique_zero_path w h_func hw_diff hw0 hh_cont hw_eq s
   simp [w] at hresult
   linarith
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[burgers_constant_along_straight_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.burgers_constant_along_straight_char := @_root_.burgers_constant_along_straight_char_path
+
 
 /--
 [burgers_implicit_solution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma burgers_implicit_solution
+private lemma burgers_implicit_solution_path
   {u : ℝ → ℝ → ℝ}
   {f : ℝ → ℝ}
   {t x p : ℝ}
@@ -226,17 +242,20 @@ lemma burgers_implicit_solution
   u t x = f p := by
 -- proof
   rw [hp]
-  exact burgers_constant_along_straight_char u f hu hu_C1 hdata p t
+  exact burgers_constant_along_straight_char_path u f hu hu_C1 hdata p t
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[burgers_implicit_solution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.burgers_implicit_solution := @_root_.burgers_implicit_solution_path
+
 
 /--
 [exists_gt_of_deriv_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma exists_gt_of_deriv_neg
+private lemma exists_gt_of_deriv_neg_path
   {f : ℝ → ℝ}
   {x₀ : ℝ}
 -- given
@@ -262,15 +281,18 @@ lemma exists_gt_of_deriv_neg
     linarith
   linarith
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[exists_gt_of_deriv_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.exists_gt_of_deriv_neg := @_root_.exists_gt_of_deriv_neg_path
+
 
 /--
 [singularity_forward_chars_cross](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma singularity_forward_chars_cross
+private lemma singularity_forward_chars_cross_path
   {f : ℝ → ℝ}
   {x₀ : ℝ}
 -- given
@@ -279,7 +301,7 @@ lemma singularity_forward_chars_cross
 -- imply
   ∃ (p₀ p₁ : ℝ) (t : ℝ), p₀ ≠ p₁ ∧ 0 < t ∧ p₀ + f p₀ * t = p₁ + f p₁ * t := by
 -- proof
-  obtain ⟨x₁, hx₁_gt, hf_lt⟩ := exists_gt_of_deriv_neg f hf_diff x₀ hf'_neg
+  obtain ⟨x₁, hx₁_gt, hf_lt⟩ := exists_gt_of_deriv_neg_path f hf_diff x₀ hf'_neg
   refine ⟨x₀, x₁, (x₁ - x₀) / (f x₀ - f x₁), ne_of_lt hx₁_gt, ?_, ?_⟩
   ·
     exact div_pos (by linarith) (by linarith)
@@ -288,15 +310,18 @@ lemma singularity_forward_chars_cross
     field_simp
     ring
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[singularity_forward_chars_cross](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.singularity_forward_chars_cross := @_root_.singularity_forward_chars_cross_path
+
 
 /--
 [singularity_forward_contradiction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma singularity_forward_contradiction
+private lemma singularity_forward_contradiction_path
   {u : ℝ → ℝ → ℝ}
   {f : ℝ → ℝ}
   {x₀ : ℝ}
@@ -309,7 +334,7 @@ lemma singularity_forward_contradiction
   ∃ (p₀ p₁ : ℝ) (t : ℝ) (x : ℝ), p₀ ≠ p₁ ∧ 0 < t ∧ f p₀ ≠ f p₁ ∧ u t x = f p₀ ∧ u t x = f p₁ := by
 -- proof
   obtain ⟨p₀, p₁, t, hp_ne, ht_pos, hcross⟩ :=
-    singularity_forward_chars_cross f hf_diff x₀ hf'_neg
+    singularity_forward_chars_cross_path f hf_diff x₀ hf'_neg
   refine ⟨p₀, p₁, t, p₀ + f p₀ * t, hp_ne, ht_pos, ?_, ?_, ?_⟩
   ·
     intro heq
@@ -320,15 +345,18 @@ lemma singularity_forward_contradiction
   · rw [hconst_char p₀ t, hdata p₀]
   · rw [hcross, hconst_char p₁ t, hdata p₁]
 
-end TransportBurgers
 
-namespace TransportBurgers
+/--
+[singularity_forward_contradiction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
+-/
+public abbrev TransportBurgers.singularity_forward_contradiction := @_root_.singularity_forward_contradiction_path
+
 
 /--
 [transport_equation_from_ift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM19/BurgersSingularity.lean)
 -/
 @[path]
-lemma transport_equation_from_ift
+private lemma transport_equation_from_ift_path
   {f : ℝ → ℝ}
   {p₀ : ℝ → ℝ → ℝ}
 -- given
@@ -405,7 +433,6 @@ lemma transport_equation_from_ift
 -- $t = 0$, satisfies $x = p_0 + f(p_0) t$, and obeys the transport PDE
 -- $\partial_t p_0 + f(p_0) \partial_x p_0 = 0$.
 
-end TransportBurgers
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

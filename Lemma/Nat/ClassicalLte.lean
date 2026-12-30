@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [padicValInt_pow_sub_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ClassicalLte.lean)
 -/
 @[path]
-lemma padicValInt_pow_sub_pow
+private lemma main
   {p : ℕ} [Fact (Nat.Prime p)]
   {a b : ℤ}
   {n : ℕ}
@@ -37,8 +38,6 @@ lemma padicValInt_pow_sub_pow
     (finiteMultiplicity_iff_emultiplicity_ne_top.mp hbase)
     (finiteMultiplicity_iff_emultiplicity_ne_top.mp hnfin), add_comm]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

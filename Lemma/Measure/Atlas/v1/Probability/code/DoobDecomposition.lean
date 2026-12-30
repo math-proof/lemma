@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.DoobDecomposition
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.DoobDecomposition
 open MeasureTheory Filter DoobDecomposition
 open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DoobDecomposition
 
 /--
 [predictablePart_mono_of_submartingale](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DoobDecomposition.lean)
 -/
 @[path]
-lemma predictablePart_mono_of_submartingale
+private lemma main
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   {ℱ : Filtration ℕ m0}
@@ -28,15 +29,19 @@ lemma predictablePart_mono_of_submartingale
   simp only [predictablePart, Finset.sum_apply, Finset.sum_range_succ, Pi.zero_apply] at hω ⊢
   linarith
 
-end DoobDecomposition
 
-namespace DoobDecomposition
+/--
+[predictablePart_mono_of_submartingale](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DoobDecomposition.lean)
+-/
+public abbrev DoobDecomposition.predictablePart_mono_of_submartingale := @_root_.main
+
+
 
 /--
 [doob_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DoobDecomposition.lean)
 -/
 @[path]
-lemma doob_decomposition
+private lemma doob_decomposition_path
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   {ℱ : Filtration ℕ m0}
@@ -50,10 +55,9 @@ lemma doob_decomposition
   ⟨martingale_martingalePart hf.stronglyAdapted hf.integrable,
     predictablePart_zero,
     stronglyAdapted_predictablePart,
-    fun n => predictablePart_mono_of_submartingale hf,
+    fun n => main hf,
     martingalePart_add_predictablePart ℱ μ f⟩
-
-end DoobDecomposition
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

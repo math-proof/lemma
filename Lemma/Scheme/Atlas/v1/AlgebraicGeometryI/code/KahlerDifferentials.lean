@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.KahlerDifferentials
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.KahlerDifferentials
 open Polynomial KaehlerDifferential Module
 open scoped TensorProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [kaehlerDifferential_universalProperty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma kaehlerDifferential_universalProperty
+private lemma main
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -24,11 +27,17 @@ lemma kaehlerDifferential_universalProperty
 -- proof
   ⟨KaehlerDifferential.linearMapEquivDerivation R S⟩
 
+
+/--
+[kaehlerDifferential_universalProperty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev kaehlerDifferential_universalProperty := @_root_.main
+
 /--
 [kaehlerDifferential_lift_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma kaehlerDifferential_lift_comp
+private lemma kaehlerDifferential_lift_comp_path
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -44,11 +53,17 @@ lemma kaehlerDifferential_lift_comp
 -- proof
   D'.liftKaehlerDifferential_comp
 
+
+/--
+[kaehlerDifferential_lift_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev kaehlerDifferential_lift_comp := @_root_.kaehlerDifferential_lift_comp_path
+
 /--
 [kaehlerDifferential_lift_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma kaehlerDifferential_lift_unique
+private lemma kaehlerDifferential_lift_unique_path
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -66,11 +81,17 @@ lemma kaehlerDifferential_lift_unique
 -- proof
   Derivation.liftKaehlerDifferential_unique f g hf
 
+
+/--
+[kaehlerDifferential_lift_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev kaehlerDifferential_lift_unique := @_root_.kaehlerDifferential_lift_unique_path
+
 /--
 [kaehlerDifferential_span_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma kaehlerDifferential_span_range
+private lemma kaehlerDifferential_span_range_path
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -83,11 +104,17 @@ lemma kaehlerDifferential_span_range
 section PolynomialDifferentials
 variable (k : Type u) [CommRing k]
 
+
+/--
+[kaehlerDifferential_span_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev kaehlerDifferential_span_range := @_root_.kaehlerDifferential_span_range_path
+
 /--
 [kaehlerDifferential_polynomial_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma kaehlerDifferential_polynomial_free
+private lemma kaehlerDifferential_polynomial_free_path
   {k : Type u}
   [CommRing k] :
 -- imply
@@ -95,11 +122,17 @@ lemma kaehlerDifferential_polynomial_free
 -- proof
   Module.Free.of_equiv (KaehlerDifferential.polynomialEquiv k).symm
 
+
+/--
+[kaehlerDifferential_polynomial_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev kaehlerDifferential_polynomial_free := @_root_.kaehlerDifferential_polynomial_free_path
+
 /--
 [kaehlerDifferential_polynomial_rank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma kaehlerDifferential_polynomial_rank
+private lemma kaehlerDifferential_polynomial_rank_path
   {k : Type u}
   [CommRing k]
   [Nontrivial k] :
@@ -109,11 +142,17 @@ lemma kaehlerDifferential_polynomial_rank
   have := (KaehlerDifferential.polynomialEquiv k).finrank_eq
   rw [this, Module.finrank_self]
 
+
+/--
+[kaehlerDifferential_polynomial_rank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev kaehlerDifferential_polynomial_rank := @_root_.kaehlerDifferential_polynomial_rank_path
+
 /--
 [kaehlerDifferential_polynomial_D](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma kaehlerDifferential_polynomial_D
+private lemma kaehlerDifferential_polynomial_D_path
   {k : Type u}
   [CommRing k]
   {P : Polynomial k} :
@@ -122,11 +161,17 @@ lemma kaehlerDifferential_polynomial_D
 -- proof
   KaehlerDifferential.polynomial_D_apply k P
 
+
+/--
+[kaehlerDifferential_polynomial_D](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev kaehlerDifferential_polynomial_D := @_root_.kaehlerDifferential_polynomial_D_path
+
 /--
 [kaehlerDifferential_mvPolynomial_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma kaehlerDifferential_mvPolynomial_free
+private lemma kaehlerDifferential_mvPolynomial_free_path
   {k : Type u}
   [CommRing k]
   {σ : Type*} :
@@ -135,11 +180,17 @@ lemma kaehlerDifferential_mvPolynomial_free
 -- proof
   inferInstance
 
+
+/--
+[kaehlerDifferential_mvPolynomial_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev kaehlerDifferential_mvPolynomial_free := @_root_.kaehlerDifferential_mvPolynomial_free_path
+
 /--
 [cotangentSequence_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangentSequence_exact
+private lemma cotangentSequence_exact_path
   {R : Type u}
   [CommRing R]
   [CommRing A]
@@ -153,11 +204,17 @@ lemma cotangentSequence_exact
 -- proof
   KaehlerDifferential.exact_mapBaseChange_map R A B
 
+
+/--
+[cotangentSequence_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangentSequence_exact := @_root_.cotangentSequence_exact_path
+
 /--
 [cotangentSequence_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangentSequence_surjective
+private lemma cotangentSequence_surjective_path
   {R : Type u}
   [CommRing R]
   [CommRing A]
@@ -171,11 +228,17 @@ lemma cotangentSequence_surjective
 -- proof
   KaehlerDifferential.map_surjective R A B
 
+
+/--
+[cotangentSequence_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangentSequence_surjective := @_root_.cotangentSequence_surjective_path
+
 /--
 [cotangentExactSequence_with_kernel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangentExactSequence_with_kernel
+private lemma cotangentExactSequence_with_kernel_path
   {R : Type u}
   [CommRing R]
   [CommRing A]
@@ -191,11 +254,17 @@ lemma cotangentExactSequence_with_kernel
 -- proof
   KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange R A B h
 
+
+/--
+[cotangentExactSequence_with_kernel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangentExactSequence_with_kernel := @_root_.cotangentExactSequence_with_kernel_path
+
 /--
 [cotangent_mapBaseChange_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangent_mapBaseChange_surjective
+private lemma cotangent_mapBaseChange_surjective_path
   {R : Type u}
   [CommRing R]
   [CommRing A]
@@ -211,11 +280,17 @@ lemma cotangent_mapBaseChange_surjective
 -- proof
   KaehlerDifferential.mapBaseChange_surjective R A B h
 
+
+/--
+[cotangent_mapBaseChange_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangent_mapBaseChange_surjective := @_root_.cotangent_mapBaseChange_surjective_path
+
 /--
 [proposition33_cotangent_exact_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma proposition33_cotangent_exact_sequence
+private lemma proposition33_cotangent_exact_sequence_path
   {R : Type u}
   [CommRing R]
   [CommRing A]
@@ -232,11 +307,17 @@ lemma proposition33_cotangent_exact_sequence
   ⟨KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange R A B h,
     KaehlerDifferential.mapBaseChange_surjective R A B h⟩
 
+
+/--
+[proposition33_cotangent_exact_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev proposition33_cotangent_exact_sequence := @_root_.proposition33_cotangent_exact_sequence_path
+
 /--
 [proposition33_part2_short_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma proposition33_part2_short_exact
+private lemma proposition33_part2_short_exact_path
   {R : Type u}
   [CommRing R]
   [CommRing A]
@@ -260,11 +341,17 @@ lemma proposition33_part2_short_exact
 equals the difference between the ranks of `B ⊗_A Ω[A⁄R]` and `Ω[B⁄R]`. -/
 section CotangentSpace
 
+
+/--
+[proposition33_part2_short_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev proposition33_part2_short_exact := @_root_.proposition33_part2_short_exact_path
+
 /--
 [cotangent_finite_over_R](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangent_finite_over_R
+private lemma cotangent_finite_over_R_path
   [CommRing R]
   [IsNoetherianRing R]
   {I : Ideal R} :
@@ -273,11 +360,17 @@ lemma cotangent_finite_over_R
 -- proof
   Module.Finite.quotient _ _
 
+
+/--
+[cotangent_finite_over_R](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangent_finite_over_R := @_root_.cotangent_finite_over_R_path
+
 /--
 [cotangentSpace_finiteDimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangentSpace_finiteDimensional
+private lemma cotangentSpace_finiteDimensional_path
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -287,11 +380,17 @@ lemma cotangentSpace_finiteDimensional
 -- proof
   inferInstance
 
+
+/--
+[cotangentSpace_finiteDimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangentSpace_finiteDimensional := @_root_.cotangentSpace_finiteDimensional_path
+
 /--
 [cotangentSpace_zero_iff_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangentSpace_zero_iff_field
+private lemma cotangentSpace_zero_iff_field_path
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -301,11 +400,17 @@ lemma cotangentSpace_zero_iff_field
 -- proof
   IsLocalRing.subsingleton_cotangentSpace_iff
 
+
+/--
+[cotangentSpace_zero_iff_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangentSpace_zero_iff_field := @_root_.cotangentSpace_zero_iff_field_path
+
 /--
 [finrank_cotangentSpace_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma finrank_cotangentSpace_eq_zero_iff
+private lemma finrank_cotangentSpace_eq_zero_iff_path
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -315,11 +420,17 @@ lemma finrank_cotangentSpace_eq_zero_iff
 -- proof
   IsLocalRing.finrank_cotangentSpace_eq_zero_iff
 
+
+/--
+[finrank_cotangentSpace_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev finrank_cotangentSpace_eq_zero_iff := @_root_.finrank_cotangentSpace_eq_zero_iff_path
+
 /--
 [cotangentSpace_dim_le_one_iff_principal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangentSpace_dim_le_one_iff_principal
+private lemma cotangentSpace_dim_le_one_iff_principal_path
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -331,11 +442,17 @@ lemma cotangentSpace_dim_le_one_iff_principal
 end CotangentSpace
 section Smoothness
 
+
+/--
+[cotangentSpace_dim_le_one_iff_principal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangentSpace_dim_le_one_iff_principal := @_root_.cotangentSpace_dim_le_one_iff_principal_path
+
 /--
 [cotangentSpace_generators_iff_ideal_generators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangentSpace_generators_iff_ideal_generators
+private lemma cotangentSpace_generators_iff_ideal_generators_path
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -346,11 +463,17 @@ lemma cotangentSpace_generators_iff_ideal_generators
 -- proof
   IsLocalRing.CotangentSpace.span_image_eq_top_iff
 
+
+/--
+[cotangentSpace_generators_iff_ideal_generators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
+-/
+public abbrev cotangentSpace_generators_iff_ideal_generators := @_root_.cotangentSpace_generators_iff_ideal_generators_path
+
 /--
 [cotangentSpace_map_eq_top_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/KahlerDifferentials.lean)
 -/
 @[path]
-lemma cotangentSpace_map_eq_top_iff
+private lemma cotangentSpace_map_eq_top_iff_path
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -365,3 +488,4 @@ end
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

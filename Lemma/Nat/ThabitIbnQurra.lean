@@ -1,28 +1,33 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [thabit_two_pow_sigma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
 -/
 @[path]
-private lemma thabit_two_pow_sigma (n : ℕ) :
+private lemma main (n : ℕ) :
   ∑ d ∈ Nat.divisors (2 ^ n), d = 2 ^ (n + 1) - 1 := by
   rw [Nat.sum_divisors_prime_pow Nat.prime_two]
   simpa using Nat.geomSum_eq (m := 2) (by norm_num) (n + 1)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[thabit_two_pow_sigma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
+-/
+public abbrev MetaMathlibExt.thabit_two_pow_sigma := @_root_.main
+
+
 
 /--
 [thabit_parameter_successors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
 -/
 @[path]
-private lemma thabit_parameter_successors (n p q r : ℕ) (hn : 2 ≤ n)
+private lemma thabit_parameter_successors_path (n p q r : ℕ) (hn : 2 ≤ n)
   (hp : p = 3 * 2 ^ n - 1) (hq : q = 3 * 2 ^ (n - 1) - 1)
   (hr : r = 9 * 2 ^ (2 * n - 1) - 1) :
   p + 1 = 6 * 2 ^ (n - 1) ∧
@@ -46,20 +51,24 @@ private lemma thabit_parameter_successors (n p q r : ℕ) (hn : 2 ≤ n)
     have := Nat.two_pow_pos ((n - 1) * 2)
     omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[thabit_parameter_successors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
+-/
+public abbrev MetaMathlibExt.thabit_parameter_successors := @_root_.thabit_parameter_successors_path
+
+
 
 /--
 [thabit_parameter_product](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
 -/
 @[path]
-private lemma thabit_parameter_product (n p q r : ℕ) (hn : 2 ≤ n)
+private lemma thabit_parameter_product_path (n p q r : ℕ) (hn : 2 ≤ n)
   (hp : p = 3 * 2 ^ n - 1) (hq : q = 3 * 2 ^ (n - 1) - 1)
   (hr : r = 9 * 2 ^ (2 * n - 1) - 1) :
   p * q < r ∧
     p * q + r = 9 * 2 ^ (n - 1) * (2 ^ (n + 1) - 1) := by
-  obtain ⟨hp1, hq1, hr1⟩ := thabit_parameter_successors n p q r hn hp hq hr
+  obtain ⟨hp1, hq1, hr1⟩ := thabit_parameter_successors_path n p q r hn hp hq hr
   have ha : 2 ≤ 2 ^ (n - 1) := by
     have h := Nat.pow_le_pow_right (n := 2) (by norm_num) (show 1 ≤ n - 1 by omega)
     norm_num at h
@@ -83,21 +92,25 @@ private lemma thabit_parameter_product (n p q r : ℕ) (hn : 2 ≤ n)
       _ = 9 * 2 ^ (n - 1) * (4 * 2 ^ (n - 1) - 1) +
           9 * 2 ^ (n - 1) := by ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[thabit_parameter_product](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
+-/
+public abbrev MetaMathlibExt.thabit_parameter_product := @_root_.thabit_parameter_product_path
+
+
 
 /--
 [thabit_coprime_data](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
 -/
 @[path]
-private lemma thabit_coprime_data (n p q r : ℕ) (hn : 2 ≤ n)
+private lemma thabit_coprime_data_path (n p q r : ℕ) (hn : 2 ≤ n)
   (hp : p = 3 * 2 ^ n - 1) (hq : q = 3 * 2 ^ (n - 1) - 1)
   (hr : r = 9 * 2 ^ (2 * n - 1) - 1)
   (pp : Nat.Prime p) (pq : Nat.Prime q) (pr : Nat.Prime r) :
   (2 ^ n).Coprime p ∧ (2 ^ n).Coprime q ∧
     (2 ^ n).Coprime r ∧ p.Coprime q := by
-  obtain ⟨hp1, hq1, hr1⟩ := thabit_parameter_successors n p q r hn hp hq hr
+  obtain ⟨hp1, hq1, hr1⟩ := thabit_parameter_successors_path n p q r hn hp hq hr
   have ha : 2 ≤ 2 ^ (n - 1) := by
     have h := Nat.pow_le_pow_right (n := 2) (by norm_num) (show 1 ≤ n - 1 by omega)
     norm_num at h
@@ -117,51 +130,63 @@ private lemma thabit_coprime_data (n p q r : ℕ) (hn : 2 ≤ n)
     omega
   exact ⟨h2p, h2q, h2r, hpq⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[thabit_coprime_data](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
+-/
+public abbrev MetaMathlibExt.thabit_coprime_data := @_root_.thabit_coprime_data_path
+
+
 
 /--
 [thabit_sigma_pqr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
 -/
 @[path]
-private lemma thabit_sigma_pqr (n p q : ℕ)
+private lemma thabit_sigma_pqr_path (n p q : ℕ)
   (pp : Nat.Prime p) (pq : Nat.Prime q)
   (h2p : (2 ^ n).Coprime p) (h2q : (2 ^ n).Coprime q)
   (hpq : p.Coprime q) :
   ∑ d ∈ Nat.divisors (2 ^ n * p * q), d =
     (2 ^ (n + 1) - 1) * (p + 1) * (q + 1) := by
   rw [(h2q.mul_left hpq).sum_divisors_mul, h2p.sum_divisors_mul,
-    thabit_two_pow_sigma, pp.sum_divisors, pq.sum_divisors]
+    main, pp.sum_divisors, pq.sum_divisors]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[thabit_sigma_pqr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
+-/
+public abbrev MetaMathlibExt.thabit_sigma_pqr := @_root_.thabit_sigma_pqr_path
+
+
 
 /--
 [thabit_sigma_r](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
 -/
 @[path]
-private lemma thabit_sigma_r (n r : ℕ) (pr : Nat.Prime r)
+private lemma thabit_sigma_r_path (n r : ℕ) (pr : Nat.Prime r)
   (h2r : (2 ^ n).Coprime r) :
   ∑ d ∈ Nat.divisors (2 ^ n * r), d = (2 ^ (n + 1) - 1) * (r + 1) := by
-  rw [h2r.sum_divisors_mul, thabit_two_pow_sigma, pr.sum_divisors]
+  rw [h2r.sum_divisors_mul, main, pr.sum_divisors]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[thabit_sigma_r](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
+-/
+public abbrev MetaMathlibExt.thabit_sigma_r := @_root_.thabit_sigma_r_path
+
+
 
 /--
 [thabit_sigma_targets](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
 -/
 @[path]
-private lemma thabit_sigma_targets (n p q r : ℕ) (hn : 2 ≤ n)
+private lemma thabit_sigma_targets_path (n p q r : ℕ) (hn : 2 ≤ n)
   (hp : p = 3 * 2 ^ n - 1) (hq : q = 3 * 2 ^ (n - 1) - 1)
   (hr : r = 9 * 2 ^ (2 * n - 1) - 1) :
   (2 ^ (n + 1) - 1) * (p + 1) * (q + 1) = 2 ^ n * (p * q + r) ∧
     (2 ^ (n + 1) - 1) * (r + 1) = 2 ^ n * (p * q + r) := by
-  obtain ⟨hp1, hq1, hr1⟩ := thabit_parameter_successors n p q r hn hp hq hr
-  obtain ⟨_, hpqr⟩ := thabit_parameter_product n p q r hn hp hq hr
+  obtain ⟨hp1, hq1, hr1⟩ := thabit_parameter_successors_path n p q r hn hp hq hr
+  obtain ⟨_, hpqr⟩ := thabit_parameter_product_path n p q r hn hp hq hr
   have hpow_n : 2 ^ n = 2 * 2 ^ (n - 1) := by
     rw [show n = 1 + (n - 1) by omega, pow_add]
     norm_num
@@ -171,15 +196,19 @@ private lemma thabit_sigma_targets (n p q r : ℕ) (hn : 2 ≤ n)
   · rw [hr1, hpow_n, hpqr]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[thabit_sigma_targets](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
+-/
+public abbrev MetaMathlibExt.thabit_sigma_targets := @_root_.thabit_sigma_targets_path
+
+
 
 /--
 [thabit_ibn_qurra](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThabitIbnQurra.lean)
 -/
 @[path]
-lemma thabit_ibn_qurra
+private lemma thabit_ibn_qurra_path
   :
 -- imply
   ∀ (n p q r : ℕ), 2 ≤ n →
@@ -192,18 +221,18 @@ lemma thabit_ibn_qurra
     ∑ d ∈ Nat.properDivisors (2 ^ n * r), d = 2 ^ n * p * q := by
 -- proof
   intro n p q r hn hp hq hr pp pq pr
-  obtain ⟨hpq_lt, _⟩ := thabit_parameter_product n p q r hn hp hq hr
-  obtain ⟨h2p, h2q, h2r, hpq⟩ := thabit_coprime_data n p q r hn hp hq hr pp pq pr
-  obtain ⟨htarget_pqr, htarget_r⟩ := thabit_sigma_targets n p q r hn hp hq hr
+  obtain ⟨hpq_lt, _⟩ := thabit_parameter_product_path n p q r hn hp hq hr
+  obtain ⟨h2p, h2q, h2r, hpq⟩ := thabit_coprime_data_path n p q r hn hp hq hr pp pq pr
+  obtain ⟨htarget_pqr, htarget_r⟩ := thabit_sigma_targets_path n p q r hn hp hq hr
   have hlt : 2 ^ n * p * q < 2 ^ n * r := by
     simpa [mul_assoc] using
       (Nat.mul_lt_mul_left (Nat.two_pow_pos n)).mpr hpq_lt
   have hsigma_pqr : ∑ d ∈ Nat.divisors (2 ^ n * p * q), d =
       2 ^ n * (p * q + r) :=
-    (thabit_sigma_pqr n p q pp pq h2p h2q hpq).trans htarget_pqr
+    (thabit_sigma_pqr_path n p q pp pq h2p h2q hpq).trans htarget_pqr
   have hsigma_r : ∑ d ∈ Nat.divisors (2 ^ n * r), d =
       2 ^ n * (p * q + r) :=
-    (thabit_sigma_r n r pr h2r).trans htarget_r
+    (thabit_sigma_r_path n r pr h2r).trans htarget_r
   have hproper_pqr : ∑ d ∈ Nat.properDivisors (2 ^ n * p * q), d = 2 ^ n * r := by
     apply Nat.add_right_cancel (m := 2 ^ n * p * q)
     rw [← Nat.sum_divisors_eq_sum_properDivisors_add_self]
@@ -218,8 +247,6 @@ lemma thabit_ibn_qurra
       _ = 2 ^ n * p * q + 2 ^ n * r := by ring
   exact ⟨hlt, hproper_pqr, hproper_r⟩
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

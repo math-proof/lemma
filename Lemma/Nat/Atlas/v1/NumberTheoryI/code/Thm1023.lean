@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.Thm1023
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.NumberTheoryI.code.Thm1023
 open Ideal Polynomial
 open scoped Pointwise
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [hensel_lift_ramificationIdx_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma hensel_lift_ramificationIdx_eq_one
+private lemma main
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -90,11 +93,17 @@ lemma hensel_lift_ramificationIdx_eq_one
   have hram := Ideal.ramificationIdx_map_self_eq_one hmap_ne_top hmap_ne_bot
   rwa [hmap_eq] at hram
 
+
+/--
+[hensel_lift_ramificationIdx_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev hensel_lift_ramificationIdx_eq_one := @_root_.main
+
 /--
 [integralClosure_formallyUnramified_of_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma integralClosure_formallyUnramified_of_hensel_lift
+private lemma integralClosure_formallyUnramified_of_hensel_lift_path
   {α : IsLocalRing.ResidueField B}
   {β : B}
 -- given
@@ -138,16 +147,22 @@ lemma integralClosure_formallyUnramified_of_hensel_lift
   have hmap : Ideal.map (algebraMap A ↥C) (IsLocalRing.maximalIdeal A) =
     IsLocalRing.maximalIdeal ↥C := by
     exact map_maximalIdeal_eq_of_ramificationIdx_one A ↥C
-      (hensel_lift_ramificationIdx_eq_one α hα β hβ)
+      (main α hα β hβ)
   exact Algebra.FormallyUnramified.of_map_maximalIdeal hmap
 set_option maxHeartbeats 999999 in
 set_option synthInstance.maxHeartbeats 400000 in
+
+
+/--
+[integralClosure_formallyUnramified_of_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev integralClosure_formallyUnramified_of_hensel_lift := @_root_.integralClosure_formallyUnramified_of_hensel_lift_path
 
 /--
 [adjoin_degree_eq_resDeg_of_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma adjoin_degree_eq_resDeg_of_hensel_lift
+private lemma adjoin_degree_eq_resDeg_of_hensel_lift_path
   {α : IsLocalRing.ResidueField B}
   {β : B}
 -- given
@@ -161,7 +176,7 @@ lemma adjoin_degree_eq_resDeg_of_hensel_lift
   haveI : FiniteDimensional K ↥E₀ := IntermediateField.finiteDimensional_left E₀
   haveI : Algebra.IsSeparable K ↥E₀ := IntermediateField.isSeparable_tower_bot K E₀
   haveI hFU : Algebra.FormallyUnramified A ↥C :=
-    integralClosure_formallyUnramified_of_hensel_lift A K B L α hα β hβ
+    integralClosure_formallyUnramified_of_hensel_lift_path A K B L α hα β hβ
   haveI hDVR : IsDiscreteValuationRing ↥C := AKLB_intClE_isDVR A K L E₀
   haveI : IsFractionRing ↥C ↥E₀ :=
     integralClosure.isFractionRing_of_finite_extension K ↥E₀
@@ -262,11 +277,17 @@ lemma adjoin_degree_eq_resDeg_of_hensel_lift
     exact ((AlgEquiv.ofBijective (Algebra.ofId _ _) hbij).toLinearEquiv.finrank_eq).symm
   rwa [htower, hfCB_eq_one, mul_one]
 
+
+/--
+[adjoin_degree_eq_resDeg_of_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev adjoin_degree_eq_resDeg_of_hensel_lift := @_root_.adjoin_degree_eq_resDeg_of_hensel_lift_path
+
 /--
 [thm_10_13_exists_unram_subext_of_degree_f](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_13_exists_unram_subext_of_degree_f
+private lemma thm_10_13_exists_unram_subext_of_degree_f_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -307,17 +328,23 @@ lemma thm_10_13_exists_unram_subext_of_degree_f
   ·
     exact IntermediateField.finiteDimensional_left E₀
   ·
-    exact integralClosure_formallyUnramified_of_hensel_lift A K B L α hα β hβ
+    exact integralClosure_formallyUnramified_of_hensel_lift_path A K B L α hα β hβ
   ·
-    exact adjoin_degree_eq_resDeg_of_hensel_lift A K B L α hα β hβ
+    exact adjoin_degree_eq_resDeg_of_hensel_lift_path A K B L α hα β hβ
 set_option maxHeartbeats 999999 in
 set_option synthInstance.maxHeartbeats 400000 in
+
+
+/--
+[thm_10_13_exists_unram_subext_of_degree_f](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_13_exists_unram_subext_of_degree_f := @_root_.thm_10_13_exists_unram_subext_of_degree_f_path
 
 /--
 [thm_10_13_unram_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_13_unram_le
+private lemma thm_10_13_unram_le_path
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -548,11 +575,17 @@ lemma thm_10_13_unram_le
   rw [hx_eq]
   exact E₀.mul_mem ha₀_in_E₀ (E₀.inv_mem hb₀_in_E₀)
 
+
+/--
+[thm_10_13_unram_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_13_unram_le := @_root_.thm_10_13_unram_le_path
+
 /--
 [thm_10_13_unram_field_embedding](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_13_unram_field_embedding
+private lemma thm_10_13_unram_field_embedding_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -589,16 +622,22 @@ lemma thm_10_13_unram_field_embedding
 -- imply
   ∃ ι : ↥E →ₐ[K] ↥E₀, ∀ (e : ↥E), (algebraMap ↥E₀ L (ι e) : L) = (algebraMap ↥E L e : L) := by
 -- proof
-  have hle : E ≤ E₀ := thm_10_13_unram_le E E₀ hE hE₀_unram hE₀_deg
+  have hle : E ≤ E₀ := thm_10_13_unram_le_path E E₀ hE hE₀_unram hE₀_deg
   exact ⟨IntermediateField.inclusion hle, fun e => by
     simp only [IntermediateField.algebraMap_apply]
     exact congrArg Subtype.val (Subalgebra.inclusion_mk hle e.val e.property)⟩
+
+
+/--
+[thm_10_13_unram_field_embedding](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_13_unram_field_embedding := @_root_.thm_10_13_unram_field_embedding_path
 
 /--
 [thm_10_13_unram_subext_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_13_unram_subext_maximal
+private lemma thm_10_13_unram_subext_maximal_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -635,18 +674,24 @@ lemma thm_10_13_unram_subext_maximal
   ∀ E : IntermediateField K L, IsFiniteUnramifiedSubext A K L E → E ≤ E₀ := by
 -- proof
   intro E hE
-  obtain ⟨ι, hι⟩ := thm_10_13_unram_field_embedding A K B L E E₀ hE hE₀_unram hE₀_deg
+  obtain ⟨ι, hι⟩ := thm_10_13_unram_field_embedding_path A K B L E E₀ hE hE₀_unram hE₀_deg
   intro x hxE
   have hcompat := hι ⟨x, hxE⟩
   rw [show (algebraMap ↥E L ⟨x, hxE⟩ : L) = x from rfl] at hcompat
   rw [← hcompat]
   exact (ι ⟨x, hxE⟩).property
 
+
+/--
+[thm_10_13_unram_subext_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_13_unram_subext_maximal := @_root_.thm_10_13_unram_subext_maximal_path
+
 /--
 [AKLB_resDeg_over_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma AKLB_resDeg_over_eq_one
+private lemma AKLB_resDeg_over_eq_one_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -738,11 +783,17 @@ lemma AKLB_resDeg_over_eq_one
     Module.finrank_pos
   exact (Nat.mul_eq_left (Nat.pos_iff_ne_zero.mp hf_pos)).mp htower.symm
 
+
+/--
+[AKLB_resDeg_over_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev AKLB_resDeg_over_eq_one := @_root_.AKLB_resDeg_over_eq_one_path
+
 /--
 [thm_10_13_totally_ramified_complement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_13_totally_ramified_complement
+private lemma thm_10_13_totally_ramified_complement_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -802,13 +853,19 @@ lemma thm_10_13_totally_ramified_complement
   haveI : Algebra.IsIntegral ↥C B := Algebra.IsIntegral.tower_top A
   haveI hLH : IsLocalHom (algebraMap ↥C B) := Algebra.IsIntegral.isLocalHom ↥C B
   exact ⟨algOEB, hST, hLH,
-    AKLB_resDeg_over_eq_one A K B L E₀ hE₀_unram hE₀_deg⟩
+    AKLB_resDeg_over_eq_one_path A K B L E₀ hE₀_unram hE₀_deg⟩
+
+
+/--
+[thm_10_13_totally_ramified_complement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_13_totally_ramified_complement := @_root_.thm_10_13_totally_ramified_complement_path
 
 /--
 [thm_10_13_maxUnram_eq_resDeg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_13_maxUnram_eq_resDeg
+private lemma thm_10_13_maxUnram_eq_resDeg_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -840,16 +897,22 @@ lemma thm_10_13_maxUnram_eq_resDeg
 -- imply
   ∃ (E₀ : IntermediateField K L), IsFiniteUnramifiedSubext A K L E₀ ∧ Module.finrank K E₀ = Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) ∧ (∀ E : IntermediateField K L, IsFiniteUnramifiedSubext A K L E → E ≤ E₀) ∧ (let _instDVR := AKLB_intClE_isDVR A K L E₀; ∃ (algOEB : Algebra ↥(integralClosure A ↥E₀) B) (_ : IsScalarTower A ↥(integralClosure A ↥E₀) B) (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥E₀) B _ _ algOEB)), Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥E₀)) (IsLocalRing.ResidueField B) = 1) := by
 -- proof
-  obtain ⟨E₀, hE₀_unram, hE₀_deg⟩ := thm_10_13_exists_unram_subext_of_degree_f A K B L
+  obtain ⟨E₀, hE₀_unram, hE₀_deg⟩ := thm_10_13_exists_unram_subext_of_degree_f_path A K B L
   exact ⟨E₀, hE₀_unram, hE₀_deg,
-    thm_10_13_unram_subext_maximal A K B L E₀ hE₀_unram hE₀_deg,
-    thm_10_13_totally_ramified_complement A K B L E₀ hE₀_unram hE₀_deg⟩
+    thm_10_13_unram_subext_maximal_path A K B L E₀ hE₀_unram hE₀_deg,
+    thm_10_13_totally_ramified_complement_path A K B L E₀ hE₀_unram hE₀_deg⟩
+
+
+/--
+[thm_10_13_maxUnram_eq_resDeg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_13_maxUnram_eq_resDeg := @_root_.thm_10_13_maxUnram_eq_resDeg_path
 
 /--
 [thm_10_23_part_i](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_23_part_i
+private lemma thm_10_23_part_i_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -881,7 +944,7 @@ lemma thm_10_23_part_i
 -- imply
   Module.finrank K (maximalUnramifiedSubextension A K L) = AKLB_resDeg A B := by
 -- proof
-  obtain ⟨E₀, hE₀_unram, hE₀_deg, hE₀_max, _⟩ := thm_10_13_maxUnram_eq_resDeg A K B L
+  obtain ⟨E₀, hE₀_unram, hE₀_deg, hE₀_max, _⟩ := thm_10_13_maxUnram_eq_resDeg_path A K B L
   have hT_eq : maximalUnramifiedSubextension A K L = E₀ := by
     apply le_antisymm
     ·
@@ -893,11 +956,17 @@ lemma thm_10_23_part_i
         (_ : IsFiniteUnramifiedSubext A K L E) => E) E₀ hE₀_unram
   rwa [hT_eq]
 
+
+/--
+[thm_10_23_part_i](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_23_part_i := @_root_.thm_10_23_part_i_path
+
 /--
 [thm_10_23_part_ii_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_23_part_ii_degree :
+private lemma thm_10_23_part_ii_degree_path :
 -- imply
   Module.finrank (↥(maximalUnramifiedSubextension A K L)) L = AKLB_ramIdx A B := by
 -- proof
@@ -905,7 +974,7 @@ lemma thm_10_23_part_ii_degree :
     IntermediateField.finiteDimensional_left _
   letI : FiniteDimensional (↥(maximalUnramifiedSubextension A K L)) L :=
     IntermediateField.finiteDimensional_right _
-  have hT := thm_10_23_part_i A K B L
+  have hT := thm_10_23_part_i_path A K B L
   have htower := (Module.finrank_mul_finrank K
     (↥(maximalUnramifiedSubextension A K L)) L).symm
   have hef := AKLB_degree_eq_ramIdx_mul_resDeg A K B L
@@ -914,11 +983,17 @@ lemma thm_10_23_part_ii_degree :
   rw [mul_comm (AKLB_ramIdx A B) (AKLB_resDeg A B)] at htower
   exact Nat.eq_of_mul_eq_mul_left hf_pos htower.symm
 
+
+/--
+[thm_10_23_part_ii_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_23_part_ii_degree := @_root_.thm_10_23_part_ii_degree_path
+
 /--
 [thm_10_23_part_ii_totally_ramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_23_part_ii_totally_ramified
+private lemma thm_10_23_part_ii_totally_ramified_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -951,7 +1026,7 @@ lemma thm_10_23_part_ii_totally_ramified
   let _instDVR := AKLB_intClE_isDVR A K L (maximalUnramifiedSubextension A K L) ∃ (algOEB : Algebra ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B) (_ : IsScalarTower A ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B) (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B _ _ algOEB)), Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L))) (IsLocalRing.ResidueField B) = 1 := by
 -- proof
   intro _instDVR
-  obtain ⟨E₀, _, _, hE₀_max, hE₀_ram⟩ := thm_10_13_maxUnram_eq_resDeg A K B L
+  obtain ⟨E₀, _, _, hE₀_max, hE₀_ram⟩ := thm_10_13_maxUnram_eq_resDeg_path A K B L
   have hT_eq : maximalUnramifiedSubextension A K L = E₀ := by
     apply le_antisymm
     · exact iSup₂_le fun E hE => hE₀_max E hE
@@ -959,11 +1034,17 @@ lemma thm_10_23_part_ii_totally_ramified
   subst hT_eq
   exact hE₀_ram
 
+
+/--
+[thm_10_23_part_ii_totally_ramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_23_part_ii_totally_ramified := @_root_.thm_10_23_part_ii_totally_ramified_path
+
 /--
 [thm_10_23_part_iii_galois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_23_part_iii_galois
+private lemma thm_10_23_part_iii_galois_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1002,11 +1083,17 @@ lemma thm_10_23_part_iii_galois
   · rw [IntermediateField.normal_iff_forall_map_eq']
     exact maximalUnramifiedSubextension_map_eq A K L
 
+
+/--
+[thm_10_23_part_iii_galois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_23_part_iii_galois := @_root_.thm_10_23_part_iii_galois_path
+
 /--
 [thm_10_23_galLK_eq_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_23_galLK_eq_decomp
+private lemma thm_10_23_galLK_eq_decomp_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1048,11 +1135,17 @@ lemma thm_10_23_galLK_eq_decomp
     exact Ideal.comap_isMaximal_of_equiv _
   exact IsLocalRing.eq_maximalIdeal this
 
+
+/--
+[thm_10_23_galLK_eq_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_23_galLK_eq_decomp := @_root_.thm_10_23_galLK_eq_decomp_path
+
 /--
 [smul_algebraMap_eq_galois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma smul_algebraMap_eq_galois
+private lemma smul_algebraMap_eq_galois_path
   [Field K]
   [Field L]
   [Algebra K L]
@@ -1069,11 +1162,17 @@ lemma smul_algebraMap_eq_galois
 -- proof
   algebraMap.smul' σ b L
 
+
+/--
+[smul_algebraMap_eq_galois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev smul_algebraMap_eq_galois := @_root_.smul_algebraMap_eq_galois_path
+
 /--
 [dvr_card_inertia_subgroupOf_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma dvr_card_inertia_subgroupOf_eq
+private lemma dvr_card_inertia_subgroupOf_eq_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1143,7 +1242,7 @@ lemma dvr_card_inertia_subgroupOf_eq
     fun y => IsIntegralClosure.algebraMap_lift A B L y
   have hfix_L : ∀ y : ↥C, σ (ι_L y) = ι_L y := by
     intro y
-    rw [← hι_comm, ← smul_algebraMap_eq_galois, hfix_B]
+    rw [← hι_comm, ← smul_algebraMap_eq_galois_path, hfix_B]
   haveI : IsFractionRing ↥C ↥E :=
     integralClosure.isFractionRing_of_finite_extension K ↥E
   set x' : ↥E := ⟨x, hx⟩
@@ -1169,11 +1268,17 @@ lemma dvr_card_inertia_subgroupOf_eq
     exact (nonZeroDivisors.coe_ne_zero ⟨b, hb⟩) ((IsFractionRing.injective C ↥E) hbE_zero)
   exact mul_right_cancel₀ hb_ne (hσ_hab.trans hab_L.symm)
 
+
+/--
+[dvr_card_inertia_subgroupOf_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev dvr_card_inertia_subgroupOf_eq := @_root_.dvr_card_inertia_subgroupOf_eq_path
+
 /--
 [cor_7_14_inertia_le_fixingSubgroup_of_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma cor_7_14_inertia_le_fixingSubgroup_of_unramified
+private lemma cor_7_14_inertia_le_fixingSubgroup_of_unramified_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1215,7 +1320,7 @@ lemma cor_7_14_inertia_le_fixingSubgroup_of_unramified
   (IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L) ≤ E.fixingSubgroup := by
 -- proof
   haveI := hfin
-  have hcard := dvr_card_inertia_subgroupOf_eq A K B L E hunram
+  have hcard := dvr_card_inertia_subgroupOf_eq_path A K B L E hunram
   set H := (IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)
   set K' := E.fixingSubgroup
   intro x hx
@@ -1229,11 +1334,17 @@ lemma cor_7_14_inertia_le_fixingSubgroup_of_unramified
   simp only [f, Subtype.mk.injEq] at hg_eq
   rw [← hg_eq]; exact hg_K
 
+
+/--
+[cor_7_14_inertia_le_fixingSubgroup_of_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev cor_7_14_inertia_le_fixingSubgroup_of_unramified := @_root_.cor_7_14_inertia_le_fixingSubgroup_of_unramified_path
+
 /--
 [cor_7_14_map_maximalIdeal_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma cor_7_14_map_maximalIdeal_fixedField_inertia
+private lemma cor_7_14_map_maximalIdeal_fixedField_inertia_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1292,11 +1403,17 @@ lemma cor_7_14_map_maximalIdeal_fixedField_inertia
     Algebra.EssFiniteType.of_finiteType A ↥C
   exact Algebra.FormallyUnramified.map_maximalIdeal
 
+
+/--
+[cor_7_14_map_maximalIdeal_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev cor_7_14_map_maximalIdeal_fixedField_inertia := @_root_.cor_7_14_map_maximalIdeal_fixedField_inertia_path
+
 /--
 [dvr_ramIdx_fixedField_inertia_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma dvr_ramIdx_fixedField_inertia_eq_one
+private lemma dvr_ramIdx_fixedField_inertia_eq_one_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1349,7 +1466,7 @@ lemma dvr_ramIdx_fixedField_inertia_eq_one
   haveI : IsNoetherian A ↥C := IsIntegralClosure.isNoetherian A K ↥E (integralClosure A ↥E)
   haveI : Module.Finite A ↥C := inferInstance
   haveI : Algebra.EssFiniteType A ↥C := Algebra.EssFiniteType.of_finiteType A ↥C
-  have hmap_cor := cor_7_14_map_maximalIdeal_fixedField_inertia A K B L
+  have hmap_cor := cor_7_14_map_maximalIdeal_fixedField_inertia_path A K B L
   haveI : Algebra.FormallyUnramified A ↥C := by
     haveI : FaithfulSMul ↥C B := (faithfulSMul_iff_algebraMap_injective ↥C B).mpr (by
       change Function.Injective φ
@@ -1377,11 +1494,17 @@ lemma dvr_ramIdx_fixedField_inertia_eq_one
   have hram := Ideal.ramificationIdx_map_self_eq_one hmap_ne_top hmap_ne_bot
   rwa [hmap_eq] at hram
 
+
+/--
+[dvr_ramIdx_fixedField_inertia_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev dvr_ramIdx_fixedField_inertia_eq_one := @_root_.dvr_ramIdx_fixedField_inertia_eq_one_path
+
 /--
 [dvr_isSeparable_residueField_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma dvr_isSeparable_residueField_fixedField_inertia
+private lemma dvr_isSeparable_residueField_fixedField_inertia_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1452,11 +1575,17 @@ lemma dvr_isSeparable_residueField_fixedField_inertia
     (IsLocalRing.ResidueField ↥C)
     (IsLocalRing.ResidueField B)
 
+
+/--
+[dvr_isSeparable_residueField_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev dvr_isSeparable_residueField_fixedField_inertia := @_root_.dvr_isSeparable_residueField_fixedField_inertia_path
+
 /--
 [cor_7_14_fixedField_inertia_map_and_sep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma cor_7_14_fixedField_inertia_map_and_sep
+private lemma cor_7_14_fixedField_inertia_map_and_sep_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1507,20 +1636,26 @@ lemma cor_7_14_fixedField_inertia_map_and_sep
       exact (IsScalarTower.algebraMap_apply A ↥C B a).symm
     have : IsLocalHom ((algebraMap ↥C B).comp (algebraMap A ↥C)) := hcomp ▸ inferInstance
     exact isLocalHom_of_comp (algebraMap A ↥C) (algebraMap ↥C B)
-  have hramIdx := dvr_ramIdx_fixedField_inertia_eq_one A K B L
+  have hramIdx := dvr_ramIdx_fixedField_inertia_eq_one_path A K B L
   have hmap : Ideal.map (algebraMap A ↥C) (IsLocalRing.maximalIdeal A) =
     IsLocalRing.maximalIdeal ↥C := by
     haveI := hlocal_A_C
     exact map_maximalIdeal_eq_of_ramificationIdx_one A ↥C hramIdx
   haveI := hlocal_A_C
-  have hsep := dvr_isSeparable_residueField_fixedField_inertia A K B L
+  have hsep := dvr_isSeparable_residueField_fixedField_inertia_path A K B L
   exact ⟨hlocal_A_C, hmap, hsep⟩
+
+
+/--
+[cor_7_14_fixedField_inertia_map_and_sep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev cor_7_14_fixedField_inertia_map_and_sep := @_root_.cor_7_14_fixedField_inertia_map_and_sep_path
 
 /--
 [cor_7_14_fixedField_inertia_formallyUnramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma cor_7_14_fixedField_inertia_formallyUnramified
+private lemma cor_7_14_fixedField_inertia_formallyUnramified_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1556,7 +1691,7 @@ lemma cor_7_14_fixedField_inertia_formallyUnramified
 -- proof
   set E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L))
   haveI : IsDiscreteValuationRing ↥(integralClosure A ↥E) := AKLB_intClE_isDVR A K L E
-  obtain ⟨hLH, hmap, hsep⟩ := cor_7_14_fixedField_inertia_map_and_sep A K B L
+  obtain ⟨hLH, hmap, hsep⟩ := cor_7_14_fixedField_inertia_map_and_sep_path A K B L
   haveI := hLH
   haveI := hsep
   haveI : IsNoetherian A ↥(integralClosure A ↥E) :=
@@ -1566,11 +1701,17 @@ lemma cor_7_14_fixedField_inertia_formallyUnramified
     Algebra.EssFiniteType.of_finiteType A ↥(integralClosure A ↥E)
   exact Algebra.FormallyUnramified.of_map_maximalIdeal hmap
 
+
+/--
+[cor_7_14_fixedField_inertia_formallyUnramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev cor_7_14_fixedField_inertia_formallyUnramified := @_root_.cor_7_14_fixedField_inertia_formallyUnramified_path
+
 /--
 [formallyUnramified_le_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma formallyUnramified_le_fixedField_inertia
+private lemma formallyUnramified_le_fixedField_inertia_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1611,15 +1752,21 @@ lemma formallyUnramified_le_fixedField_inertia
   E ≤ IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)) := by
 -- proof
   obtain ⟨hfin, hunram⟩ := hE
-  have hle := cor_7_14_inertia_le_fixingSubgroup_of_unramified A K B L E hfin hunram
+  have hle := cor_7_14_inertia_le_fixingSubgroup_of_unramified_path A K B L E hfin hunram
   exact (IntermediateField.le_iff_le
     ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)) E).mpr hle
+
+
+/--
+[formallyUnramified_le_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev formallyUnramified_le_fixedField_inertia := @_root_.formallyUnramified_le_fixedField_inertia_path
 
 /--
 [fixedField_inertia_formallyUnramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma fixedField_inertia_formallyUnramified
+private lemma fixedField_inertia_formallyUnramified_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1657,13 +1804,19 @@ lemma fixedField_inertia_formallyUnramified
   ·
     exact IntermediateField.finiteDimensional_left _
   ·
-    exact cor_7_14_fixedField_inertia_formallyUnramified A K B L
+    exact cor_7_14_fixedField_inertia_formallyUnramified_path A K B L
+
+
+/--
+[fixedField_inertia_formallyUnramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev fixedField_inertia_formallyUnramified := @_root_.fixedField_inertia_formallyUnramified_path
 
 /--
 [fixedField_inertia_eq_maxUnram](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma fixedField_inertia_eq_maxUnram
+private lemma fixedField_inertia_eq_maxUnram_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1702,20 +1855,26 @@ lemma fixedField_inertia_eq_maxUnram
 -- proof
   apply le_antisymm
   ·
-    have hunram := fixedField_inertia_formallyUnramified A K B L
+    have hunram := fixedField_inertia_formallyUnramified_path A K B L
     show IntermediateField.fixedField _ ≤ maximalUnramifiedSubextension A K L
     unfold maximalUnramifiedSubextension
     exact le_iSup₂_of_le _ hunram (le_refl _)
   ·
     show maximalUnramifiedSubextension A K L ≤ IntermediateField.fixedField _
     unfold maximalUnramifiedSubextension
-    exact iSup₂_le (fun E hE => formallyUnramified_le_fixedField_inertia A K B L E hE)
+    exact iSup₂_le (fun E hE => formallyUnramified_le_fixedField_inertia_path A K B L E hE)
+
+
+/--
+[fixedField_inertia_eq_maxUnram](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev fixedField_inertia_eq_maxUnram := @_root_.fixedField_inertia_eq_maxUnram_path
 
 /--
 [thm_10_23_galLE_eq_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_23_galLE_eq_inertia
+private lemma thm_10_23_galLE_eq_inertia_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1753,13 +1912,19 @@ lemma thm_10_23_galLE_eq_inertia
   (maximalUnramifiedSubextension A K L).fixingSubgroup = (IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L) := by
 -- proof
   rw [← IsGalois.fixedField_eq_iff_fixingSubgroup_eq]
-  exact fixedField_inertia_eq_maxUnram A K B L
+  exact fixedField_inertia_eq_maxUnram_path A K B L
+
+
+/--
+[thm_10_23_galLE_eq_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_23_galLE_eq_inertia := @_root_.thm_10_23_galLE_eq_inertia_path
 
 /--
 [thm_10_23_galEK_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_23_galEK_iso
+private lemma thm_10_23_galEK_iso_path
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -1797,16 +1962,16 @@ lemma thm_10_23_galEK_iso
   Nonempty ((↥(maximalUnramifiedSubextension A K L) ≃ₐ[K] ↥(maximalUnramifiedSubextension A K L)) ≃* (IsLocalRing.ResidueField B ≃ₐ[IsLocalRing.ResidueField A] IsLocalRing.ResidueField B)) := by
 -- proof
   haveI hGalEK : IsGalois K (maximalUnramifiedSubextension A K L) :=
-    thm_10_23_part_iii_galois A K B L
+    thm_10_23_part_iii_galois_path A K B L
   set E := maximalUnramifiedSubextension A K L
   have hFix : IntermediateField.fixedField E.fixingSubgroup = E :=
     IsGalois.fixedField_fixingSubgroup E
   haveI hNormal : E.fixingSubgroup.Normal := inferInstance
   have hInertia : E.fixingSubgroup =
     (IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L) :=
-    thm_10_23_galLE_eq_inertia A K B L
+    thm_10_23_galLE_eq_inertia_path A K B L
   have hDecomp : MulAction.stabilizer (L ≃ₐ[K] L) (IsLocalRing.maximalIdeal B) = ⊤ :=
-    thm_10_23_galLK_eq_decomp A K B L
+    thm_10_23_galLK_eq_decomp_path A K B L
   haveI : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal A) :=
     IsLocalRing.ResidueField.instLiesOverMaximalIdeal
   haveI hInertNormal : ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)).Normal := by
@@ -1845,11 +2010,17 @@ lemma thm_10_23_galEK_iso
     rfl hDecomp.symm
   exact ⟨iso1.symm.trans (iso2a.trans (iso2b.trans (iso2c.trans iso3)))⟩
 
+
+/--
+[thm_10_23_galEK_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
+-/
+public abbrev thm_10_23_galEK_iso := @_root_.thm_10_23_galEK_iso_path
+
 /--
 [thm_10_23](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
 @[path]
-lemma thm_10_23
+private lemma thm_10_23_path
   [IsGalois K L] :
 -- imply
   let _intCl : IsIntegralClosure B A L := IsIntegralClosure.of_isIntegrallyClosed B A L let _act : MulSemiringAction (L ≃ₐ[K] L) B := IsIntegralClosure.MulSemiringAction A K L B Module.finrank K (maximalUnramifiedSubextension A K L) = AKLB_resDeg A B ∧ Module.finrank (↥(maximalUnramifiedSubextension A K L)) L = AKLB_ramIdx A B ∧ (let _instDVR := AKLB_intClE_isDVR A K L (maximalUnramifiedSubextension A K L) ∃ (algOEB : Algebra ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B) (_ : IsScalarTower A ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B) (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B _ _ algOEB)), Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L))) (IsLocalRing.ResidueField B) = 1) ∧ IsGalois K (maximalUnramifiedSubextension A K L) ∧ MulAction.stabilizer (L ≃ₐ[K] L) (IsLocalRing.maximalIdeal B) = ⊤ ∧ (maximalUnramifiedSubextension A K L).fixingSubgroup = (IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L) ∧ Nonempty ((↥(maximalUnramifiedSubextension A K L) ≃ₐ[K] ↥(maximalUnramifiedSubextension A K L)) ≃* (IsLocalRing.ResidueField B ≃ₐ[IsLocalRing.ResidueField A] IsLocalRing.ResidueField B)) := by
@@ -1862,13 +2033,13 @@ lemma thm_10_23
       show (galRestrict A K L B σ) (a • b) = a • ((galRestrict A K L B σ) b)
       simp only [Algebra.smul_def, map_mul, AlgEquiv.commutes]⟩
   haveI : Algebra.IsInvariant A B (L ≃ₐ[K] L) := Algebra.isInvariant_of_isGalois A K L B
-  exact ⟨thm_10_23_part_i A K B L, thm_10_23_part_ii_degree A K B L,
-    thm_10_23_part_ii_totally_ramified A K B L,
-    thm_10_23_part_iii_galois A K B L,
-    thm_10_23_galLK_eq_decomp A K B L,
-    thm_10_23_galLE_eq_inertia A K B L,
-    thm_10_23_galEK_iso A K B L⟩
+  exact ⟨thm_10_23_part_i_path A K B L, thm_10_23_part_ii_degree_path A K B L,
+    thm_10_23_part_ii_totally_ramified_path A K B L,
+    thm_10_23_part_iii_galois_path A K B L,
+    thm_10_23_galLK_eq_decomp_path A K B L,
+    thm_10_23_galLE_eq_inertia_path A K B L,
+    thm_10_23_galEK_iso_path A K B L⟩
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

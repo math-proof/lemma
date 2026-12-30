@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.RandomWalkDichotomy
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.RandomWalkDichotomy
 open MeasureTheory ProbabilityTheory Filter Finset Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [exists_prob_one_of_cover](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/RandomWalkDichotomy.lean)
 -/
 @[path]
-lemma exists_prob_one_of_cover
+private lemma main
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -41,3 +44,4 @@ lemma exists_prob_one_of_cover
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

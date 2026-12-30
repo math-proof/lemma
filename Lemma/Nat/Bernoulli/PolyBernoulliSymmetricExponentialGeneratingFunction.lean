@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Finset.Enumerative.StirlingSecondExplicit
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Finset.Enumerative.StirlingSecondExplicit
 open scoped BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [pbs_pair_hasSum_abs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_pair_hasSum_abs (j : ℕ) (x y : ℝ) :
+private lemma main (j : ℕ) (x y : ℝ) :
   HasSum
     (fun p : ℕ × ℕ =>
       (j.factorial : ℝ) ^ 2 *
@@ -41,15 +42,18 @@ private lemma pbs_pair_hasSum_abs (j : ℕ) (x y : ℝ) :
   exact hscaled.congr_fun fun p => by
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_pair_hasSum_abs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_pair_hasSum_abs := @_root_.main
+
 
 /--
 [pbs_pair_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_pair_hasSum (j : ℕ) (x y : ℝ) :
+private lemma pbs_pair_hasSum_path (j : ℕ) (x y : ℝ) :
   HasSum
     (fun p : ℕ × ℕ =>
       (j.factorial : ℝ) ^ 2 *
@@ -95,15 +99,18 @@ private lemma pbs_pair_hasSum (j : ℕ) (x y : ℝ) :
   exact hscaled.congr_fun fun p => by
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_pair_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_pair_hasSum := @_root_.pbs_pair_hasSum_path
+
 
 /--
 [pbs_triple_summable_abs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_triple_summable_abs (x y : ℝ)
+private lemma pbs_triple_summable_abs_path (x y : ℝ)
   (hxy : (Real.exp |x| - 1) * (Real.exp |y| - 1) < 1) :
   Summable fun p : ℕ × (ℕ × ℕ) =>
     (p.1.factorial : ℝ) ^ 2 *
@@ -120,22 +127,25 @@ private lemma pbs_triple_summable_abs (x y : ℝ)
   apply (summable_prod_of_nonneg (fun _ => by positivity)).2
   constructor
   · intro j
-    exact (pbs_pair_hasSum_abs j x y).summable
+    exact (main j x y).summable
   · have hgeom :=
       (summable_geometric_of_abs_lt_one habs).mul_left (Real.exp |x| * Real.exp |y|)
     apply hgeom.congr
     intro j
-    exact (pbs_pair_hasSum_abs j x y).tsum_eq.symm
+    exact (main j x y).tsum_eq.symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_triple_summable_abs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_triple_summable_abs := @_root_.pbs_triple_summable_abs_path
+
 
 /--
 [pbs_triple_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_triple_summable (x y : ℝ)
+private lemma pbs_triple_summable_path (x y : ℝ)
   (hxy : (Real.exp |x| - 1) * (Real.exp |y| - 1) < 1) :
   Summable fun p : ℕ × (ℕ × ℕ) =>
     (p.1.factorial : ℝ) ^ 2 *
@@ -143,7 +153,7 @@ private lemma pbs_triple_summable (x y : ℝ)
       (Nat.stirlingSecond (p.2.2 + 1) (p.1 + 1) : ℝ) *
       (x ^ p.2.1 / p.2.1.factorial) *
       (y ^ p.2.2 / p.2.2.factorial) := by
-  apply (pbs_triple_summable_abs x y hxy).of_norm_bounded
+  apply (pbs_triple_summable_abs_path x y hxy).of_norm_bounded
   intro p
   rw [Real.norm_eq_abs]
   simp only [abs_mul, abs_pow, abs_div]
@@ -155,15 +165,18 @@ private lemma pbs_triple_summable (x y : ℝ)
   rw [abs_of_nonneg hj, abs_of_nonneg hn, abs_of_nonneg hk,
     abs_of_nonneg hsn, abs_of_nonneg hsk]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_triple_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_triple_summable := @_root_.pbs_triple_summable_path
+
 
 /--
 [pbs_tsum_stirling_product](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_tsum_stirling_product (n k : ℕ) :
+private lemma pbs_tsum_stirling_product_path (n k : ℕ) :
   (∑' j : ℕ, (j.factorial : ℝ) ^ 2 *
     (Nat.stirlingSecond (n + 1) (j + 1) : ℝ) *
     (Nat.stirlingSecond (k + 1) (j + 1) : ℝ)) =
@@ -183,15 +196,18 @@ private lemma pbs_tsum_stirling_product (n k : ℕ) :
     rw [Nat.stirlingSecond_eq_zero_of_lt (by omega : k + 1 < j + 1)]
     simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_tsum_stirling_product](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_tsum_stirling_product := @_root_.pbs_tsum_stirling_product_path
+
 
 /--
 [pbs_stirling_product_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_stirling_product_summable (n k : ℕ) :
+private lemma pbs_stirling_product_summable_path (n k : ℕ) :
   Summable fun j : ℕ => (j.factorial : ℝ) ^ 2 *
     (Nat.stirlingSecond (n + 1) (j + 1) : ℝ) *
     (Nat.stirlingSecond (k + 1) (j + 1) : ℝ) := by
@@ -208,23 +224,26 @@ private lemma pbs_stirling_product_summable (n k : ℕ) :
     rw [Nat.stirlingSecond_eq_zero_of_lt (by omega : k + 1 < j + 1)]
     simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_stirling_product_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_stirling_product_summable := @_root_.pbs_stirling_product_summable_path
+
 
 /--
 [pbs_ratio_abs_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_ratio_abs_lt_one (x y : ℝ)
+private lemma pbs_ratio_abs_lt_one_path (x y : ℝ)
   (hxy : (Real.exp |x| - 1) * (Real.exp |y| - 1) < 1) :
   |(Real.exp x - 1) * (Real.exp y - 1)| < 1 := by
   let q := (Real.exp x - 1) * (Real.exp y - 1)
   let c := Real.exp x * Real.exp y
   have houter : Summable fun j : ℕ => c * q ^ j := by
-    apply (pbs_triple_summable x y hxy).prod.congr
+    apply (pbs_triple_summable_path x y hxy).prod.congr
     intro j
-    exact (pbs_pair_hasSum j x y).tsum_eq
+    exact (pbs_pair_hasSum_path j x y).tsum_eq
   have hc : c ≠ 0 := by
     dsimp [c]
     positivity
@@ -234,15 +253,18 @@ private lemma pbs_ratio_abs_lt_one (x y : ℝ)
     simp [hc]
   exact summable_geometric_iff_norm_lt_one.mp hq
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_ratio_abs_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_ratio_abs_lt_one := @_root_.pbs_ratio_abs_lt_one_path
+
 
 /--
 [pbs_rearrange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_rearrange (x y : ℝ)
+private lemma pbs_rearrange_path (x y : ℝ)
   (hxy : (Real.exp |x| - 1) * (Real.exp |y| - 1) < 1) :
   (∑' n : ℕ, ∑' k : ℕ,
     (∑ j ∈ Finset.range (min n k + 1),
@@ -256,7 +278,7 @@ private lemma pbs_rearrange (x y : ℝ)
       (Nat.stirlingSecond (p.1 + 1) (j + 1) : ℝ) *
       (Nat.stirlingSecond (p.2 + 1) (j + 1) : ℝ) *
       (x ^ p.1 / p.1.factorial) * (y ^ p.2 / p.2.factorial)
-  have hF : Summable (Function.uncurry F) := pbs_triple_summable x y hxy
+  have hF : Summable (Function.uncurry F) := pbs_triple_summable_path x y hxy
   have hfiber : ∀ n k : ℕ,
       (∑ j ∈ Finset.range (min n k + 1),
         (j.factorial : ℝ) ^ 2 * (Nat.stirlingSecond (n + 1) (j + 1) : ℝ) *
@@ -267,7 +289,7 @@ private lemma pbs_rearrange (x y : ℝ)
     let C : ℕ → ℝ := fun j =>
       (j.factorial : ℝ) ^ 2 * (Nat.stirlingSecond (n + 1) (j + 1) : ℝ) *
         (Nat.stirlingSecond (k + 1) (j + 1) : ℝ)
-    have hC : Summable C := pbs_stirling_product_summable n k
+    have hC : Summable C := pbs_stirling_product_summable_path n k
     calc
       (∑ j ∈ Finset.range (min n k + 1),
           (j.factorial : ℝ) ^ 2 * (Nat.stirlingSecond (n + 1) (j + 1) : ℝ) *
@@ -275,7 +297,7 @@ private lemma pbs_rearrange (x y : ℝ)
           (x ^ n / n.factorial) * (y ^ k / k.factorial) =
         (∑' j : ℕ, C j) *
           ((x ^ n / n.factorial) * (y ^ k / k.factorial)) := by
-            rw [pbs_tsum_stirling_product]
+            rw [pbs_tsum_stirling_product_path]
             ring
       _ = ∑' j : ℕ, C j *
           ((x ^ n / n.factorial) * (y ^ k / k.factorial)) :=
@@ -287,7 +309,7 @@ private lemma pbs_rearrange (x y : ℝ)
         ring
   have hleft : Summable fun p : ℕ × ℕ => ∑' j : ℕ, F j p :=
     hF.prod_symm.prod
-  have hratio := pbs_ratio_abs_lt_one x y hxy
+  have hratio := pbs_ratio_abs_lt_one_path x y hxy
   calc
     (∑' n : ℕ, ∑' k : ℕ,
         (∑ j ∈ Finset.range (min n k + 1),
@@ -307,7 +329,7 @@ private lemma pbs_rearrange (x y : ℝ)
           ((Real.exp x - 1) * (Real.exp y - 1)) ^ j := by
       apply tsum_congr
       intro j
-      exact (pbs_pair_hasSum j x y).tsum_eq
+      exact (pbs_pair_hasSum_path j x y).tsum_eq
     _ = Real.exp x * Real.exp y *
         (1 - (Real.exp x - 1) * (Real.exp y - 1))⁻¹ :=
       ((hasSum_geometric_of_abs_lt_one hratio).mul_left
@@ -316,29 +338,35 @@ private lemma pbs_rearrange (x y : ℝ)
         (1 - (Real.exp x - 1) * (Real.exp y - 1))⁻¹ := by
       rw [Real.exp_add]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_rearrange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_rearrange := @_root_.pbs_rearrange_path
+
 
 /--
 [pbs_denominator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-private lemma pbs_denominator (x y : ℝ) :
+private lemma pbs_denominator_path (x y : ℝ) :
   1 - (Real.exp x - 1) * (Real.exp y - 1) =
     Real.exp x + Real.exp y - Real.exp (x + y) := by
   rw [Real.exp_add]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pbs_denominator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
+-/
+public abbrev MetaMathlibExt.pbs_denominator := @_root_.pbs_denominator_path
+
 
 /--
 [polyBernoulli_negative_symmetric_exponential_generating_function](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Bernoulli/PolyBernoulliSymmetricExponentialGeneratingFunction.lean)
 -/
 @[path]
-lemma polyBernoulli_negative_symmetric_exponential_generating_function
+private lemma polyBernoulli_negative_symmetric_exponential_generating_function_path
   {B : ℕ → ℕ → ℝ}
   {x y : ℝ}
 -- given
@@ -365,13 +393,11 @@ lemma polyBernoulli_negative_symmetric_exponential_generating_function
             rw [hB n k]
     _ = Real.exp (x + y) *
         (1 - (Real.exp x - 1) * (Real.exp y - 1))⁻¹ :=
-      pbs_rearrange x y hxy
+      pbs_rearrange_path x y hxy
     _ = Real.exp (x + y) /
         (Real.exp x + Real.exp y - Real.exp (x + y)) := by
-      rw [div_eq_mul_inv, ← pbs_denominator]
-
-end MetaMathlibExt
+      rw [div_eq_mul_inv, ← pbs_denominator_path]
 
 
 -- created on 2026-10-20
--- updated on 2026-11-13
+-- updated on 2026-12-30

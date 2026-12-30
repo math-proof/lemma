@@ -1,10 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.SpecialFunctions.GaussHypergeometricSummationKlamkin
-import Lemma.Real.GaussHypergeometricSummationKlamkin
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.SpecialFunctions.GaussHypergeometricSummationKlamkin
+public import Lemma.Real.GaussHypergeometricSummationKlamkin
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [klamkin_admissible](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
@@ -12,7 +13,7 @@ This file proves Abel's variant of Klamkin's reciprocal-binomial identity by red
 Klamkin-specialized Gauss hypergeometric summation.
 -/
 @[path]
-private lemma klamkin_admissible (a b : ℝ)
+private lemma main (a b : ℝ)
   (h_ab : ∀ m : ℤ, a - b ≠ (m : ℝ)) :
   ∀ k : ℕ, a - b + 1 ≠ (k : ℝ) := by
   intro k hk
@@ -20,15 +21,20 @@ private lemma klamkin_admissible (a b : ℝ)
   push_cast
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_admissible](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+This file proves Abel's variant of Klamkin's reciprocal-binomial identity by reducing it to a
+Klamkin-specialized Gauss hypergeometric summation.
+-/
+public abbrev MetaMathlibExt.klamkin_admissible := @_root_.main
+
 
 /--
 [klamkin_pochhammer_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_pochhammer_ne (x : ℝ)
+private lemma klamkin_pochhammer_ne_path (x : ℝ)
   (hx : ∀ j : ℕ, x + (j : ℝ) ≠ 0) (k : ℕ) :
   Polynomial.eval x (ascPochhammer ℝ k) ≠ 0 := by
   induction k with
@@ -37,15 +43,18 @@ private lemma klamkin_pochhammer_ne (x : ℝ)
     rw [ascPochhammer_succ_eval]
     exact mul_ne_zero ih (hx k)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_pochhammer_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_pochhammer_ne := @_root_.klamkin_pochhammer_ne_path
+
 
 /--
 [klamkin_b_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_b_add_ne (b : ℝ)
+private lemma klamkin_b_add_ne_path (b : ℝ)
   (h_neg_b : ∀ m : ℕ, -b ≠ (m : ℝ)) (j : ℕ) :
   b + 1 + (j : ℝ) ≠ 0 := by
   intro hj
@@ -53,15 +62,18 @@ private lemma klamkin_b_add_ne (b : ℝ)
   push_cast
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_b_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_b_add_ne := @_root_.klamkin_b_add_ne_path
+
 
 /--
 [klamkin_Gamma_add_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_Gamma_add_nat (x : ℝ)
+private lemma klamkin_Gamma_add_nat_path (x : ℝ)
   (hx : ∀ j : ℕ, x + (j : ℝ) ≠ 0) (k : ℕ) :
   Real.Gamma (x + (k : ℝ)) =
     Real.Gamma x * Polynomial.eval x (ascPochhammer ℝ k) := by
@@ -72,15 +84,18 @@ private lemma klamkin_Gamma_add_nat (x : ℝ)
       Real.Gamma_add_one (hx k), ih, ascPochhammer_succ_eval]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_Gamma_add_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_Gamma_add_nat := @_root_.klamkin_Gamma_add_nat_path
+
 
 /--
 [klamkin_Gamma_sub_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_Gamma_sub_nat (x : ℝ)
+private lemma klamkin_Gamma_sub_nat_path (x : ℝ)
   (hx : ∀ j : ℕ, x - (j : ℝ) - 1 ≠ 0) (k : ℕ) :
   (-1 : ℝ) ^ k * Real.Gamma (x - (k : ℝ)) =
     Real.Gamma x / Polynomial.eval (1 - x) (ascPochhammer ℝ k) := by
@@ -113,15 +128,18 @@ private lemma klamkin_Gamma_sub_nat (x : ℝ)
         Polynomial.eval (1 - x) (ascPochhammer ℝ (k + 1)) := by
         rw [ascPochhammer_succ_eval]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_Gamma_sub_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_Gamma_sub_nat := @_root_.klamkin_Gamma_sub_nat_path
+
 
 /--
 [klamkin_coeff_eq_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_coeff_eq_choose (a b : ℝ) (n k : ℕ) :
+private lemma klamkin_coeff_eq_choose_path (a b : ℝ) (n k : ℕ) :
   ordinaryHypergeometricCoefficient (n : ℝ) (b + 1) (b - a) k =
     (Nat.choose (n + k - 1) k : ℝ) *
       Polynomial.eval (b + 1) (ascPochhammer ℝ k) /
@@ -135,15 +153,18 @@ private lemma klamkin_coeff_eq_choose (a b : ℝ) (n k : ℕ) :
   rw [hpoch]
   field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_coeff_eq_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_coeff_eq_choose := @_root_.klamkin_coeff_eq_choose_path
+
 
 /--
 [klamkin_summand_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_summand_eq (a b : ℝ) (n : ℕ)
+private lemma klamkin_summand_eq_path (a b : ℝ) (n : ℕ)
   (h_neg_b : ∀ m : ℕ, -b ≠ (m : ℝ))
   (h_ab : ∀ m : ℤ, a - b ≠ (m : ℝ)) (k : ℕ) :
   (-1 : ℝ) ^ k * (Nat.choose (n + k - 1) k : ℝ) *
@@ -155,8 +176,8 @@ private lemma klamkin_summand_eq (a b : ℝ) (n : ℕ)
   have hGamma_b : Real.Gamma (b + (k : ℝ) + 1) =
     Real.Gamma (b + 1) *
       Polynomial.eval (b + 1) (ascPochhammer ℝ k) := by
-    convert klamkin_Gamma_add_nat (b + 1)
-      (klamkin_b_add_ne b h_neg_b) k using 1
+    convert klamkin_Gamma_add_nat_path (b + 1)
+      (klamkin_b_add_ne_path b h_neg_b) k using 1
     all_goals ring_nf
   have hsub_ne : ∀ j : ℕ, a - b + 1 - (j : ℝ) - 1 ≠ 0 := by
     intro j hj
@@ -167,9 +188,9 @@ private lemma klamkin_summand_eq (a b : ℝ) (n : ℕ)
     Real.Gamma (a - (b + (k : ℝ)) + 1) =
       Real.Gamma (a - b + 1) /
         Polynomial.eval (b - a) (ascPochhammer ℝ k) := by
-    convert klamkin_Gamma_sub_nat (a - b + 1) hsub_ne k using 1
+    convert klamkin_Gamma_sub_nat_path (a - b + 1) hsub_ne k using 1
     all_goals ring_nf
-  rw [inv_div, hGamma_b, klamkin_coeff_eq_choose]
+  rw [inv_div, hGamma_b, klamkin_coeff_eq_choose_path]
   calc
     (-1 : ℝ) ^ k * (Nat.choose (n + k - 1) k : ℝ) *
       ((Real.Gamma (b + 1) *
@@ -193,15 +214,18 @@ private lemma klamkin_summand_eq (a b : ℝ) (n : ℕ)
         Polynomial.eval (b + 1) (ascPochhammer ℝ k) /
           Polynomial.eval (b - a) (ascPochhammer ℝ k)) := by ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_summand_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_summand_eq := @_root_.klamkin_summand_eq_path
+
 
 /--
 [klamkin_Gamma_add_int_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_Gamma_add_int_ne (x : ℝ)
+private lemma klamkin_Gamma_add_int_ne_path (x : ℝ)
   (hx : ∀ m : ℤ, x ≠ (m : ℝ)) (r : ℤ) :
   Real.Gamma (x + (r : ℝ)) ≠ 0 := by
   apply Real.Gamma_ne_zero
@@ -210,15 +234,18 @@ private lemma klamkin_Gamma_add_int_ne (x : ℝ)
   push_cast
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_Gamma_add_int_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_Gamma_add_int_ne := @_root_.klamkin_Gamma_add_int_ne_path
+
 
 /--
 [klamkin_Gamma_a_add_nat_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_Gamma_a_add_nat_ne (a : ℝ)
+private lemma klamkin_Gamma_a_add_nat_ne_path (a : ℝ)
   (h_neg_a : ∀ m : ℕ, -a ≠ (m : ℝ)) (r : ℕ) :
   Real.Gamma (a + (r : ℝ) + 1) ≠ 0 := by
   apply Real.Gamma_ne_zero
@@ -227,15 +254,18 @@ private lemma klamkin_Gamma_a_add_nat_ne (a : ℝ)
   push_cast
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_Gamma_a_add_nat_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_Gamma_a_add_nat_ne := @_root_.klamkin_Gamma_a_add_nat_ne_path
+
 
 /--
 [klamkin_gamma_value](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-private lemma klamkin_gamma_value (a b : ℝ) (n : ℕ)
+private lemma klamkin_gamma_value_path (a b : ℝ) (n : ℕ)
   (h_neg_a : ∀ m : ℕ, -a ≠ (m : ℝ))
   (h_n_bound : (n : ℝ) < -a - 1)
   (h_ab : ∀ m : ℤ, a - b ≠ (m : ℝ)) :
@@ -256,16 +286,16 @@ private lemma klamkin_gamma_value (a b : ℝ) (n : ℕ)
     push_cast
     linarith
   have hp1 : Polynomial.eval (a - b + 1) (ascPochhammer ℝ n) ≠ 0 :=
-    klamkin_pochhammer_ne (a - b + 1) hab1_ne n
+    klamkin_pochhammer_ne_path (a - b + 1) hab1_ne n
   have hp2 : Polynomial.eval (a + 2) (ascPochhammer ℝ n) ≠ 0 :=
-    klamkin_pochhammer_ne (a + 2) ha2_ne n
+    klamkin_pochhammer_ne_path (a + 2) ha2_ne n
   have hneg_a : (-1 : ℝ) ^ n * Real.Gamma (-a - n - 1) =
     Real.Gamma (-a - 1) /
       Polynomial.eval (a + 2) (ascPochhammer ℝ n) := by
     have hsub : ∀ j : ℕ, -a - 1 - (j : ℝ) - 1 ≠ 0 := by
       intro j hj
       exact ha2_ne j (by linarith)
-    convert klamkin_Gamma_sub_nat (-a - 1) hsub n using 1
+    convert klamkin_Gamma_sub_nat_path (-a - 1) hsub n using 1
     all_goals ring_nf
   have hneg_ab : (-1 : ℝ) ^ n * Real.Gamma (b - a - n) =
     Real.Gamma (b - a) /
@@ -273,17 +303,17 @@ private lemma klamkin_gamma_value (a b : ℝ) (n : ℕ)
     have hsub : ∀ j : ℕ, b - a - (j : ℝ) - 1 ≠ 0 := by
       intro j hj
       exact hab1_ne j (by linarith)
-    convert klamkin_Gamma_sub_nat (b - a) hsub n using 1
+    convert klamkin_Gamma_sub_nat_path (b - a) hsub n using 1
     all_goals ring_nf
   have hadd_ab : Real.Gamma (a + (n : ℝ) - b + 1) =
     Real.Gamma (a - b + 1) *
       Polynomial.eval (a - b + 1) (ascPochhammer ℝ n) := by
-    convert klamkin_Gamma_add_nat (a - b + 1) hab1_ne n using 1
+    convert klamkin_Gamma_add_nat_path (a - b + 1) hab1_ne n using 1
     all_goals ring_nf
   have hadd_a2 : Real.Gamma (a + (n : ℝ) + 2) =
     Real.Gamma (a + 2) *
       Polynomial.eval (a + 2) (ascPochhammer ℝ n) := by
-    convert klamkin_Gamma_add_nat (a + 2) ha2_ne n using 1
+    convert klamkin_Gamma_add_nat_path (a + 2) ha2_ne n using 1
     all_goals ring_nf
   have h_ba : ∀ m : ℤ, b - a ≠ (m : ℝ) := by
     intro m hm
@@ -291,7 +321,7 @@ private lemma klamkin_gamma_value (a b : ℝ) (n : ℕ)
     push_cast
     linarith
   have hGamma_ba_n : Real.Gamma (b - a - n) ≠ 0 := by
-    convert klamkin_Gamma_add_int_ne (b - a) h_ba (-(n : ℤ)) using 1
+    convert klamkin_Gamma_add_int_ne_path (b - a) h_ba (-(n : ℤ)) using 1
     all_goals push_cast
     all_goals ring_nf
   have hGamma_neg_a : Real.Gamma (-a - 1) ≠ 0 := by
@@ -331,8 +361,8 @@ private lemma klamkin_gamma_value (a b : ℝ) (n : ℕ)
       _ = (a + 1) * Real.Gamma (a + 1) *
         Polynomial.eval (a + 2) (ascPochhammer ℝ n) := by
         rw [show a + 2 = (a + 1) + 1 by ring, Real.Gamma_add_one ha1]
-  have hGamma_a1 := klamkin_Gamma_a_add_nat_ne a h_neg_a 0
-  have hGamma_an1 := klamkin_Gamma_a_add_nat_ne a h_neg_a n
+  have hGamma_a1 := klamkin_Gamma_a_add_nat_ne_path a h_neg_a 0
+  have hGamma_an1 := klamkin_Gamma_a_add_nat_ne_path a h_neg_a n
   have hfrac : 1 / (Real.Gamma (a + 1) *
     Polynomial.eval (a + 2) (ascPochhammer ℝ n)) =
     (a + 1) /
@@ -359,15 +389,18 @@ private lemma klamkin_gamma_value (a b : ℝ) (n : ℕ)
       rw [hadd_ab, inv_div]
       field_simp [han1, hGamma_an1]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[klamkin_gamma_value](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
+-/
+public abbrev MetaMathlibExt.klamkin_gamma_value := @_root_.klamkin_gamma_value_path
+
 
 /--
 [variant_Klamkin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean)
 -/
 @[path]
-lemma variant_Klamkin
+private lemma variant_Klamkin_path
   {a b : ℝ}
   {n : ℕ}
 -- given
@@ -388,7 +421,7 @@ lemma variant_Klamkin
   let K := Real.Gamma (b + 1) * Real.Gamma (a - b + 1) / Real.Gamma (a + 1)
   have hcoeff :=
     hasSum_ordinaryHypergeometricCoefficient_klamkin n a b h_neg_a h_neg_b h_n_pos
-      (by linarith) (klamkin_admissible a b h_ab)
+      (by linarith) (main a b h_ab)
   have hscaled := hcoeff.mul_left K
   have hseries : HasSum (fun k : ℕ => (-1 : ℝ) ^ k *
     (Nat.choose (n + k - 1) k : ℝ) *
@@ -398,12 +431,10 @@ lemma variant_Klamkin
     (K * (Real.Gamma (-a - n - 1) * Real.Gamma (b - a) /
       (Real.Gamma (b - a - n) * Real.Gamma (-a - 1)))) := by
     exact HasSum.congr_fun hscaled fun k =>
-      klamkin_summand_eq a b n h_neg_b h_ab k
+      klamkin_summand_eq_path a b n h_neg_b h_ab k
   dsimp only [K] at hseries
-  rwa [klamkin_gamma_value a b n h_neg_a h_n_bound h_ab] at hseries
-
-end MetaMathlibExt
+  rwa [klamkin_gamma_value_path a b n h_neg_a h_n_bound h_ab] at hseries
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

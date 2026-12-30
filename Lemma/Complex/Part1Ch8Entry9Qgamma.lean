@@ -1,20 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.Part1Ch8Entry9Qgamma.Part2
-
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.Part1Ch8Entry9Qgamma.Part2
 open MeasureTheory
 open Ramanujan.Part1Ch8.Entry9Qgamma
 open scoped Nat Real BigOperators Interval Polynomial ContDiff
 open Asymptotics Filter Finset Complex Topology MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
 /--
 [Part1Ch8Entry9Qgamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-lemma chapter8Digamma_eq_digamma
+private lemma main
 -- given
   (z : ℂ) :
 -- imply
@@ -23,15 +23,18 @@ lemma chapter8Digamma_eq_digamma
   unfold chapter8Digamma
   rw [Complex.digamma_def, logDeriv_apply]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[Part1Ch8Entry9Qgamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.chapter8Digamma_eq_digamma := @_root_.main
+
 
 /--
 [Part1Ch8Entry9Qgamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-lemma chapter8UnitPow_eq_cpow
+private lemma chapter8UnitPow_eq_cpow_path
 -- given
   (x : ℂ)
   (u : ℝ)
@@ -47,28 +50,34 @@ lemma chapter8UnitPow_eq_cpow
   congr 1
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[Part1Ch8Entry9Qgamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.chapter8UnitPow_eq_cpow := @_root_.chapter8UnitPow_eq_cpow_path
+
 
 /--
 [entry9_x_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_x_ne_zero {x : ℂ} (hx : 0 < x.re) : x ≠ 0 := by
+private lemma entry9_x_ne_zero_path {x : ℂ} (hx : 0 < x.re) : x ≠ 0 := by
   intro h
   rw [h] at hx
   simp at hx
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_x_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_x_ne_zero := @_root_.entry9_x_ne_zero_path
+
 
 /--
 [entry9_norm_unitPow_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_norm_unitPow_of_pos {x : ℂ} {u : ℝ} (hu : 0 < u) :
+private lemma entry9_norm_unitPow_of_pos_path {x : ℂ} {u : ℝ} (hu : 0 < u) :
   ‖chapter8UnitPow x u‖ = u ^ x.re := by
   have hre : (x * ((Real.log u : ℝ) : ℂ)).re = x.re * Real.log u := by
     rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
@@ -77,15 +86,18 @@ private lemma entry9_norm_unitPow_of_pos {x : ℂ} {u : ℝ} (hu : 0 < u) :
   rw [Complex.norm_exp, Real.rpow_def_of_pos hu, hre]
   exact congrArg Real.exp (mul_comm _ _)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_norm_unitPow_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_norm_unitPow_of_pos := @_root_.entry9_norm_unitPow_of_pos_path
+
 
 /--
 [entry9_one_add_unitPow_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_one_add_unitPow_ne {x : ℂ} (hx : 0 < x.re) {u : ℝ} (hu : 0 < u) :
+private lemma entry9_one_add_unitPow_ne_path {x : ℂ} (hx : 0 < x.re) {u : ℝ} (hu : 0 < u) :
   1 + chapter8UnitPow x u ≠ 0 := by
   by_cases hu1 : u = 1
   · subst hu1
@@ -97,7 +109,7 @@ private lemma entry9_one_add_unitPow_ne {x : ℂ} (hx : 0 < x.re) {u : ℝ} (hu 
       have h1 : (1 : ℂ) = -chapter8UnitPow x u := eq_neg_of_add_eq_zero_left hcon
       have h2 := congrArg Norm.norm h1
       rwa [norm_one, norm_neg, eq_comm] at h2
-    rw [entry9_norm_unitPow_of_pos hu] at hw1
+    rw [entry9_norm_unitPow_of_pos_path hu] at hw1
     obtain hlt | heq | hgt := lt_trichotomy u 1
     · have hlt1 := Real.rpow_lt_one hu.le hlt hx
       rw [hw1] at hlt1
@@ -107,32 +119,38 @@ private lemma entry9_one_add_unitPow_ne {x : ℂ} (hx : 0 < x.re) {u : ℝ} (hu 
       rw [hw1] at hgt1
       exact lt_irrefl 1 hgt1
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_one_add_unitPow_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_one_add_unitPow_ne := @_root_.entry9_one_add_unitPow_ne_path
+
 
 /--
 [entry9_one_add_unitPow_ne_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_one_add_unitPow_ne_Icc {x : ℂ} (hx : 0 < x.re) {u : ℝ}
+private lemma entry9_one_add_unitPow_ne_Icc_path {x : ℂ} (hx : 0 < x.re) {u : ℝ}
   (hu : u ∈ Set.Icc 0 1) : 1 + chapter8UnitPow x u ≠ 0 := by
   obtain h0 | hpos := eq_or_lt_of_le hu.1
   · subst h0
     unfold chapter8UnitPow
     rw [ite_eq_left rfl]
     simp
-  · exact entry9_one_add_unitPow_ne hx hpos
+  · exact entry9_one_add_unitPow_ne_path hx hpos
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_one_add_unitPow_ne_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_one_add_unitPow_ne_Icc := @_root_.entry9_one_add_unitPow_ne_Icc_path
+
 
 /--
 [entry9_continuousOn_unitPow_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_continuousOn_unitPow_Ioi {x : ℂ} :
+private lemma entry9_continuousOn_unitPow_Ioi_path {x : ℂ} :
   ContinuousOn (chapter8UnitPow x) (Set.Ioi 0) := by
   have hlog : ContinuousOn (fun u : ℝ => ((Real.log u : ℝ) : ℂ)) (Set.Ioi 0) :=
     Complex.continuous_ofReal.comp_continuousOn
@@ -147,37 +165,43 @@ private lemma entry9_continuousOn_unitPow_Ioi {x : ℂ} :
   unfold chapter8UnitPow
   rw [ite_eq_right (ne_of_gt (Set.mem_Ioi.mp hu))]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_continuousOn_unitPow_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_continuousOn_unitPow_Ioi := @_root_.entry9_continuousOn_unitPow_Ioi_path
+
 
 /--
 [entry9_continuousOn_ratio_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_continuousOn_ratio_Ioi {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_continuousOn_ratio_Ioi_path {x : ℂ} (hx : 0 < x.re) :
   ContinuousOn (chapter8UnitPowRatio x) (Set.Ioi 0) := by
-  have hN := entry9_continuousOn_unitPow_Ioi (x := x)
+  have hN := entry9_continuousOn_unitPow_Ioi_path (x := x)
   have hD : ContinuousOn (fun u : ℝ => (1 : ℂ) + chapter8UnitPow x u) (Set.Ioi 0) :=
     continuousOn_const.add hN
   have hDen : ∀ u ∈ Set.Ioi (0 : ℝ), (1 : ℂ) + chapter8UnitPow x u ≠ 0 := by
     intro u hu
-    exact entry9_one_add_unitPow_ne hx (Set.mem_Ioi.mp hu)
+    exact entry9_one_add_unitPow_ne_path hx (Set.mem_Ioi.mp hu)
   have hdiv := ContinuousOn.div hN hD hDen
   refine hdiv.congr ?_
   intro u hu
   unfold chapter8UnitPowRatio
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_continuousOn_ratio_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_continuousOn_ratio_Ioi := @_root_.entry9_continuousOn_ratio_Ioi_path
+
 
 /--
 [entry9_tendsto_unitPow_nhdsWithin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_tendsto_unitPow_nhdsWithin {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_tendsto_unitPow_nhdsWithin_path {x : ℂ} (hx : 0 < x.re) :
   Filter.Tendsto (chapter8UnitPow x) (nhdsWithin (0 : ℝ) (Set.Icc 0 1)) (nhds 0) := by
   have hxne : x.re ≠ 0 := ne_of_gt hx
   have hbound : ∀ u : ℝ, u ∈ Set.Icc (0 : ℝ) 1 → ‖chapter8UnitPow x u‖ = u ^ x.re := by
@@ -186,7 +210,7 @@ private lemma entry9_tendsto_unitPow_nhdsWithin {x : ℂ} (hx : 0 < x.re) :
     · subst h0
       unfold chapter8UnitPow
       rw [ite_eq_left rfl, norm_zero, Real.zero_rpow hxne]
-    · exact entry9_norm_unitPow_of_pos hpos
+    · exact entry9_norm_unitPow_of_pos_path hpos
   have hT : Filter.Tendsto (fun u : ℝ => u ^ x.re) (nhds (0 : ℝ)) (nhds ((0 : ℝ) ^ x.re)) :=
     Real.continuousAt_rpow_const 0 x.re (Or.inr hx.le)
   have h0 : (0 : ℝ) ^ x.re = 0 := Real.zero_rpow hxne
@@ -198,31 +222,37 @@ private lemma entry9_tendsto_unitPow_nhdsWithin {x : ℂ} (hx : 0 < x.re) :
   filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Icc 0 1)] with u hu
   rw [hbound u hu]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_tendsto_unitPow_nhdsWithin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_tendsto_unitPow_nhdsWithin := @_root_.entry9_tendsto_unitPow_nhdsWithin_path
+
 
 /--
 [entry9_ratio_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_ratio_at_zero {x : ℂ} : chapter8UnitPowRatio x 0 = 0 := by
+private lemma entry9_ratio_at_zero_path {x : ℂ} : chapter8UnitPowRatio x 0 = 0 := by
   unfold chapter8UnitPowRatio chapter8UnitPow
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_ratio_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_ratio_at_zero := @_root_.entry9_ratio_at_zero_path
+
 
 /--
 [entry9_tendsto_ratio_nhdsWithin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_tendsto_ratio_nhdsWithin {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_tendsto_ratio_nhdsWithin_path {x : ℂ} (hx : 0 < x.re) :
   Filter.Tendsto (chapter8UnitPowRatio x) (nhdsWithin (0 : ℝ) (Set.Icc 0 1))
     (nhds (chapter8UnitPowRatio x 0)) := by
-  rw [entry9_ratio_at_zero]
-  have hN := entry9_tendsto_unitPow_nhdsWithin hx
+  rw [entry9_ratio_at_zero_path]
+  have hN := entry9_tendsto_unitPow_nhdsWithin_path hx
   have hD : Filter.Tendsto (fun u : ℝ => (1 : ℂ) + chapter8UnitPow x u)
     (nhdsWithin (0 : ℝ) (Set.Icc 0 1)) (nhds ((1 : ℂ) + 0)) :=
     tendsto_const_nhds.add hN
@@ -232,163 +262,196 @@ private lemma entry9_tendsto_ratio_nhdsWithin {x : ℂ} (hx : 0 < x.re) :
   rw [h0] at hdiv
   exact hdiv.congr (fun u => rfl)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_tendsto_ratio_nhdsWithin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_tendsto_ratio_nhdsWithin := @_root_.entry9_tendsto_ratio_nhdsWithin_path
+
 
 /--
 [entry9_continuousOn_ratio_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_continuousOn_ratio_Icc {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_continuousOn_ratio_Icc_path {x : ℂ} (hx : 0 < x.re) :
   ContinuousOn (chapter8UnitPowRatio x) (Set.Icc 0 1) := by
   intro u hu
   obtain h0 | hpos := eq_or_lt_of_le hu.1
   · subst h0
-    exact entry9_tendsto_ratio_nhdsWithin hx
+    exact entry9_tendsto_ratio_nhdsWithin_path hx
   · have huIoi : u ∈ Set.Ioi (0 : ℝ) := Set.mem_Ioi.mpr hpos
     have hAt : ContinuousAt (chapter8UnitPowRatio x) u :=
-      (entry9_continuousOn_ratio_Ioi hx).continuousAt (isOpen_Ioi.mem_nhds huIoi)
+      (entry9_continuousOn_ratio_Ioi_path hx).continuousAt (isOpen_Ioi.mem_nhds huIoi)
     exact hAt.continuousWithinAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_continuousOn_ratio_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_continuousOn_ratio_Icc := @_root_.entry9_continuousOn_ratio_Icc_path
+
 
 /--
 [entry9_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_intervalIntegrable {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_intervalIntegrable_path {x : ℂ} (hx : 0 < x.re) :
   IntervalIntegrable (chapter8UnitPowRatio x) volume 0 1 :=
-  ContinuousOn.intervalIntegrable_of_Icc (by norm_num) (entry9_continuousOn_ratio_Icc hx)
+  ContinuousOn.intervalIntegrable_of_Icc (by norm_num) (entry9_continuousOn_ratio_Icc_path hx)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_intervalIntegrable := @_root_.entry9_intervalIntegrable_path
+
 
 /--
 [entry9_re_inv_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_re_inv_pos {x : ℂ} (hx : 0 < x.re) : 0 < (1 / x).re := by
-  have hxne := entry9_x_ne_zero hx
+private lemma entry9_re_inv_pos_path {x : ℂ} (hx : 0 < x.re) : 0 < (1 / x).re := by
+  have hxne := entry9_x_ne_zero_path hx
   rw [one_div, Complex.inv_re]
   exact div_pos hx (Complex.normSq_pos.mpr hxne)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_re_inv_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_re_inv_pos := @_root_.entry9_re_inv_pos_path
+
 
 /--
 [entry9_re_inv_two_mul_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_re_inv_two_mul_pos {x : ℂ} (hx : 0 < x.re) : 0 < (1 / (2 * x)).re := by
-  have hxne := entry9_x_ne_zero hx
+private lemma entry9_re_inv_two_mul_pos_path {x : ℂ} (hx : 0 < x.re) : 0 < (1 / (2 * x)).re := by
+  have hxne := entry9_x_ne_zero_path hx
   have h2x : (2 * x).re = 2 * x.re := by simp [Complex.mul_re]
   rw [one_div, Complex.inv_re, h2x]
   exact div_pos (by linarith) (Complex.normSq_pos.mpr (mul_ne_zero (by norm_num) hxne))
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_re_inv_two_mul_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_re_inv_two_mul_pos := @_root_.entry9_re_inv_two_mul_pos_path
+
 
 /--
 [entry9_gamma_ne_one_div_two_mul_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_gamma_ne_one_div_two_mul_add {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_gamma_ne_one_div_two_mul_add_path {x : ℂ} (hx : 0 < x.re) :
   Complex.Gamma (1 / (2 * x) + 1) ≠ 0 := by
   apply Complex.Gamma_ne_zero_of_re_pos
   rw [Complex.add_re, Complex.one_re]
-  have h := entry9_re_inv_two_mul_pos hx
+  have h := entry9_re_inv_two_mul_pos_path hx
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_gamma_ne_one_div_two_mul_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_gamma_ne_one_div_two_mul_add := @_root_.entry9_gamma_ne_one_div_two_mul_add_path
+
 
 /--
 [entry9_gamma_ne_one_div_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_gamma_ne_one_div_add {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_gamma_ne_one_div_add_path {x : ℂ} (hx : 0 < x.re) :
   Complex.Gamma (1 / x + 1) ≠ 0 := by
   apply Complex.Gamma_ne_zero_of_re_pos
   rw [Complex.add_re, Complex.one_re]
-  have h := entry9_re_inv_pos hx
+  have h := entry9_re_inv_pos_path hx
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_gamma_ne_one_div_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_gamma_ne_one_div_add := @_root_.entry9_gamma_ne_one_div_add_path
+
 
 /--
 [entry9_two_mul_lhs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_two_mul_lhs {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_two_mul_lhs_path {x : ℂ} (hx : 0 < x.re) :
   2 * (1 / (2 * x) + 1 / 2) = 1 / x + 1 := by
-  have hxne := entry9_x_ne_zero hx
+  have hxne := entry9_x_ne_zero_path hx
   field_simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_two_mul_lhs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_two_mul_lhs := @_root_.entry9_two_mul_lhs_path
+
 
 /--
 [entry9_two_mul_rhs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_two_mul_rhs (x : ℂ) :
+private lemma entry9_two_mul_rhs_path (x : ℂ) :
   1 / (2 * x) + 1 / 2 + 1 / 2 = 1 / (2 * x) + 1 := by
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_two_mul_rhs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_two_mul_rhs := @_root_.entry9_two_mul_rhs_path
+
 
 /--
 [entry9_two_mul_side](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_two_mul_side {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_two_mul_side_path {x : ℂ} (hx : 0 < x.re) :
   ∀ m : ℕ, 2 * (1 / (2 * x) + 1 / 2) ≠ -((m : ℕ) : ℂ) := by
   intro m hm
-  have h2s := entry9_two_mul_lhs hx
+  have h2s := entry9_two_mul_lhs_path hx
   rw [h2s] at hm
   have hpos : (0 : ℝ) < (1 / x + 1).re := by
     rw [Complex.add_re, Complex.one_re]
-    have h := entry9_re_inv_pos hx
+    have h := entry9_re_inv_pos_path hx
     linarith
   have hre := congrArg Complex.re hm
   rw [Complex.neg_re, Complex.natCast_re] at hre
   have hm0 : (0 : ℝ) ≤ ((m : ℕ) : ℝ) := Nat.cast_nonneg m
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_two_mul_side](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_two_mul_side := @_root_.entry9_two_mul_side_path
+
 
 /--
 [entry9_unitPow_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_unitPow_add {x y : ℂ} {u : ℝ} (hu : u ≠ 0) :
+private lemma entry9_unitPow_add_path {x y : ℂ} {u : ℝ} (hu : u ≠ 0) :
   chapter8UnitPow (x + y) u = chapter8UnitPow x u * chapter8UnitPow y u := by
   unfold chapter8UnitPow
   rw [ite_eq_right hu, ite_eq_right hu, ite_eq_right hu, add_mul, Complex.exp_add]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_unitPow_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_unitPow_add := @_root_.entry9_unitPow_add_path
+
 
 /--
 [entry9_unitPow_nat_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_unitPow_nat_mul {x : ℂ} {u : ℝ} (hu : u ≠ 0) (k : ℕ) :
+private lemma entry9_unitPow_nat_mul_path {x : ℂ} {u : ℝ} (hu : u ≠ 0) (k : ℕ) :
   chapter8UnitPow ((k : ℂ) * x) u = (chapter8UnitPow x u) ^ k := by
   induction k with
   | zero =>
@@ -397,30 +460,36 @@ private lemma entry9_unitPow_nat_mul {x : ℂ} {u : ℝ} (hu : u ≠ 0) (k : ℕ
     rw [ite_eq_right hu, zero_mul, Complex.exp_zero]
   | succ n ih =>
     have hcast : ((((n + 1 : ℕ)) : ℂ) * x) = (n : ℂ) * x + x := by push_cast; ring
-    rw [hcast, entry9_unitPow_add hu, ih, pow_succ]
+    rw [hcast, entry9_unitPow_add_path hu, ih, pow_succ]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_unitPow_nat_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_unitPow_nat_mul := @_root_.entry9_unitPow_nat_mul_path
+
 
 /--
 [entry9_unitPow_succ_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_unitPow_succ_mul {x : ℂ} {u : ℝ} (hu : u ≠ 0) (k : ℕ) :
+private lemma entry9_unitPow_succ_mul_path {x : ℂ} {u : ℝ} (hu : u ≠ 0) (k : ℕ) :
   chapter8UnitPow (((k : ℂ) + 1) * x) u = (chapter8UnitPow x u) ^ (k + 1) := by
   have hcast : (((k : ℂ) + 1) * x) = x + (k : ℂ) * x := by ring
-  rw [hcast, entry9_unitPow_add hu, entry9_unitPow_nat_mul hu, pow_succ']
+  rw [hcast, entry9_unitPow_add_path hu, entry9_unitPow_nat_mul_path hu, pow_succ']
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_unitPow_succ_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_unitPow_succ_mul := @_root_.entry9_unitPow_succ_mul_path
+
 
 /--
 [entry9_geom_summand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_geom_summand {x : ℂ} {u : ℝ} (k : ℕ) :
+private lemma entry9_geom_summand_path {x : ℂ} {u : ℝ} (k : ℕ) :
   (-chapter8UnitPow x u) ^ k * chapter8UnitPow x u =
     (-1) ^ k * chapter8UnitPow (((k : ℂ) + 1) * x) u := by
   by_cases hu : u = 0
@@ -431,30 +500,33 @@ private lemma entry9_geom_summand {x : ℂ} {u : ℝ} (k : ℕ) :
       simp
     rw [h0, h0]
     simp
-  · rw [entry9_unitPow_succ_mul hu k, neg_pow, pow_succ]
+  · rw [entry9_unitPow_succ_mul_path hu k, neg_pow, pow_succ]
     ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_geom_summand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_geom_summand := @_root_.entry9_geom_summand_path
+
 
 /--
 [entry9_geom_partial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_geom_partial {x : ℂ} (hx : 0 < x.re) {u : ℝ} (hu : u ∈ Set.Icc 0 1)
+private lemma entry9_geom_partial_path {x : ℂ} (hx : 0 < x.re) {u : ℝ} (hu : u ∈ Set.Icc 0 1)
   (N : ℕ) :
   chapter8UnitPowRatio x u
     = (∑ k ∈ range N, (-1) ^ k * chapter8UnitPow (((k : ℂ) + 1) * x) u)
       + (-1) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) u / (1 + chapter8UnitPow x u) := by
-  have h1z : (1 : ℂ) + chapter8UnitPow x u ≠ 0 := entry9_one_add_unitPow_ne_Icc hx hu
+  have h1z : (1 : ℂ) + chapter8UnitPow x u ≠ 0 := entry9_one_add_unitPow_ne_Icc_path hx hu
   have hgeom := geom_sum_mul (-chapter8UnitPow x u) N
   have hsum : (∑ k ∈ range N, (-1) ^ k * chapter8UnitPow (((k : ℂ) + 1) * x) u)
     = (∑ k ∈ range N, (-chapter8UnitPow x u) ^ k) * chapter8UnitPow x u := by
     rw [Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro k _
-    rw [entry9_geom_summand]
+    rw [entry9_geom_summand_path]
   have hS : (∑ k ∈ range N, (-chapter8UnitPow x u) ^ k) * (1 + chapter8UnitPow x u)
     = 1 - (-chapter8UnitPow x u) ^ N := by
     linear_combination -hgeom
@@ -473,32 +545,38 @@ private lemma entry9_geom_partial {x : ℂ} (hx : 0 < x.re) {u : ℝ} (hu : u �
       exact congrArg (· / (1 + chapter8UnitPow x u)) key
     rw [hdiv2, add_div, mul_div_cancel_right₀ _ h1z]
   unfold chapter8UnitPowRatio
-  rw [hsum, hdiv, entry9_geom_summand N]
+  rw [hsum, hdiv, entry9_geom_summand_path N]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_geom_partial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_geom_partial := @_root_.entry9_geom_partial_path
+
 
 /--
 [entry9_re_succ_mul_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_re_succ_mul_pos {x : ℂ} (hx : 0 < x.re) (k : ℕ) :
+private lemma entry9_re_succ_mul_pos_path {x : ℂ} (hx : 0 < x.re) (k : ℕ) :
   0 < ((((k : ℂ) + 1) * x)).re := by
   have h1 : ((((k : ℂ) + 1) * x)) = (((((k : ℝ) + 1 : ℝ)) : ℂ) * x) := by
     rw [Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_natCast]
   rw [h1, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
   exact mul_pos (by have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k; linarith) hx
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_re_succ_mul_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_re_succ_mul_pos := @_root_.entry9_re_succ_mul_pos_path
+
 
 /--
 [entry9_ofReal_log_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_ofReal_log_hasDerivAt {u : ℝ} (hu : 0 < u) :
+private lemma entry9_ofReal_log_hasDerivAt_path {u : ℝ} (hu : 0 < u) :
   HasDerivAt (fun v : ℝ => ((Real.log v : ℝ) : ℂ)) (((u⁻¹ : ℝ)) : ℂ) u := by
   have h1 : HasFDerivAt Real.log (ContinuousLinearMap.toSpanSingleton ℝ (u⁻¹ : ℝ)) u :=
     (Real.hasDerivAt_log (ne_of_gt hu)).hasFDerivAt
@@ -511,15 +589,18 @@ private lemma entry9_ofReal_log_hasDerivAt {u : ℝ} (hu : 0 < u) :
   rw [hder] at h4
   exact h4.congr_of_eventuallyEq (Eventually.of_forall fun v => rfl)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_ofReal_log_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_ofReal_log_hasDerivAt := @_root_.entry9_ofReal_log_hasDerivAt_path
+
 
 /--
 [entry9_hasDerivAt_unitPow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_hasDerivAt_unitPow_succ {y : ℂ} (hy : 0 < y.re) {u : ℝ} (hu : 0 < u) :
+private lemma entry9_hasDerivAt_unitPow_succ_path {y : ℂ} (hy : 0 < y.re) {u : ℝ} (hu : 0 < u) :
   HasDerivAt (fun v : ℝ => chapter8UnitPow (y + 1) v / (y + 1))
     (chapter8UnitPow y u) u := by
   have hu0 : u ≠ 0 := ne_of_gt hu
@@ -529,7 +610,7 @@ private lemma entry9_hasDerivAt_unitPow_succ {y : ℂ} (hy : 0 < y.re) {u : ℝ}
       have h := congrArg Complex.re hcon
       simpa using h
     linarith
-  have hlog := entry9_ofReal_log_hasDerivAt hu
+  have hlog := entry9_ofReal_log_hasDerivAt_path hu
   have hmul : HasDerivAt (fun v : ℝ => (y + 1) * ((Real.log v : ℝ) : ℂ))
     ((y + 1) * (((u⁻¹ : ℝ)) : ℂ)) u :=
     hlog.const_mul (y + 1)
@@ -576,15 +657,18 @@ private lemma entry9_hasDerivAt_unitPow_succ {y : ℂ} (hy : 0 < y.re) {u : ℝ}
     rw [ite_eq_right hv]
   exact hdiv3
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_hasDerivAt_unitPow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_hasDerivAt_unitPow_succ := @_root_.entry9_hasDerivAt_unitPow_succ_path
+
 
 /--
 [entry9_continuousOn_unitPow_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_continuousOn_unitPow_Icc {y : ℂ} (hy : 0 < y.re) :
+private lemma entry9_continuousOn_unitPow_Icc_path {y : ℂ} (hy : 0 < y.re) :
   ContinuousOn (chapter8UnitPow y) (Set.Icc 0 1) := by
   intro u hu
   obtain h0 | hpos := eq_or_lt_of_le hu.1
@@ -594,21 +678,24 @@ private lemma entry9_continuousOn_unitPow_Icc {y : ℂ} (hy : 0 < y.re) :
       simp
     unfold ContinuousWithinAt
     rw [h0v]
-    exact entry9_tendsto_unitPow_nhdsWithin hy
+    exact entry9_tendsto_unitPow_nhdsWithin_path hy
   · have huIoi : u ∈ Set.Ioi (0 : ℝ) := Set.mem_Ioi.mpr hpos
     have hAt : ContinuousAt (chapter8UnitPow y) u :=
-      (entry9_continuousOn_unitPow_Ioi (x := y)).continuousAt (isOpen_Ioi.mem_nhds huIoi)
+      (entry9_continuousOn_unitPow_Ioi_path (x := y)).continuousAt (isOpen_Ioi.mem_nhds huIoi)
     exact hAt.continuousWithinAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_continuousOn_unitPow_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_continuousOn_unitPow_Icc := @_root_.entry9_continuousOn_unitPow_Icc_path
+
 
 /--
 [entry9_integral_unitPow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_integral_unitPow {y : ℂ} (hy : 0 < y.re) :
+private lemma entry9_integral_unitPow_path {y : ℂ} (hy : 0 < y.re) :
   ∫ v in (0 : ℝ)..1, chapter8UnitPow y v = 1 / (y + 1) := by
   have hy1 : y + 1 ≠ 0 := by
     intro hcon
@@ -620,13 +707,13 @@ private lemma entry9_integral_unitPow {y : ℂ} (hy : 0 < y.re) :
     rw [Complex.add_re, Complex.one_re]
     linarith
   have hF : ContinuousOn (fun v : ℝ => chapter8UnitPow (y + 1) v / (y + 1)) (Set.Icc 0 1) :=
-    (entry9_continuousOn_unitPow_Icc hy1re).div_const _
+    (entry9_continuousOn_unitPow_Icc_path hy1re).div_const _
   have hint : IntervalIntegrable (chapter8UnitPow y) volume 0 1 :=
-    (entry9_continuousOn_unitPow_Icc hy).intervalIntegrable_of_Icc (by norm_num)
+    (entry9_continuousOn_unitPow_Icc_path hy).intervalIntegrable_of_Icc (by norm_num)
   have hderiv : ∀ v ∈ Set.Ioo (0 : ℝ) 1,
     HasDerivAt (fun w : ℝ => chapter8UnitPow (y + 1) w / (y + 1)) (chapter8UnitPow y v) v := by
     intro v hv
-    exact entry9_hasDerivAt_unitPow_succ hy (Set.mem_Ioo.mp hv).1
+    exact entry9_hasDerivAt_unitPow_succ_path hy (Set.mem_Ioo.mp hv).1
   have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
     (show (0 : ℝ) ≤ 1 by norm_num) hF hderiv hint
   have hF1 : chapter8UnitPow (y + 1) 1 / (y + 1) = 1 / (y + 1) := by
@@ -637,38 +724,44 @@ private lemma entry9_integral_unitPow {y : ℂ} (hy : 0 < y.re) :
     rw [ite_eq_left rfl, zero_div]
   rwa [hF1, hF0, sub_zero] at hftc
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_integral_unitPow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_integral_unitPow := @_root_.entry9_integral_unitPow_path
+
 
 /--
 [entry9_integrableOn_remainder_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_integrableOn_remainder_Ioc {x : ℂ} (hx : 0 < x.re) (N : ℕ) :
+private lemma entry9_integrableOn_remainder_Ioc_path {x : ℂ} (hx : 0 < x.re) (N : ℕ) :
   MeasureTheory.IntegrableOn
     (fun v => (-1) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) v / (1 + chapter8UnitPow x v))
     (Set.Ioc 0 1) volume := by
   have hnum : ContinuousOn (fun v : ℝ => (-1 : ℂ) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) v)
     (Set.Icc 0 1) :=
-    continuousOn_const.mul (entry9_continuousOn_unitPow_Icc (entry9_re_succ_mul_pos hx N))
+    continuousOn_const.mul (entry9_continuousOn_unitPow_Icc_path (entry9_re_succ_mul_pos_path hx N))
   have hden : ContinuousOn (fun v : ℝ => (1 : ℂ) + chapter8UnitPow x v) (Set.Icc 0 1) :=
-    continuousOn_const.add (entry9_continuousOn_unitPow_Icc hx)
+    continuousOn_const.add (entry9_continuousOn_unitPow_Icc_path hx)
   have hdiv : ContinuousOn
     (fun v : ℝ => (-1) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) v / (1 + chapter8UnitPow x v))
     (Set.Icc 0 1) :=
-    hnum.div hden (fun v hv => entry9_one_add_unitPow_ne_Icc hx hv)
+    hnum.div hden (fun v hv => entry9_one_add_unitPow_ne_Icc_path hx hv)
   exact hdiv.integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_integrableOn_remainder_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_integrableOn_remainder_Ioc := @_root_.entry9_integrableOn_remainder_Ioc_path
+
 
 /--
 [entry9_partial_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_partial_integral {x : ℂ} (hx : 0 < x.re) (N : ℕ) :
+private lemma entry9_partial_integral_path {x : ℂ} (hx : 0 < x.re) (N : ℕ) :
   ∫ v in (0 : ℝ)..1, chapter8UnitPowRatio x v
     = (∑ k ∈ range N, (-1) ^ k * (1 / ((((k : ℂ) + 1) * x) + 1)))
       + ∫ v in (0 : ℝ)..1,
@@ -679,18 +772,18 @@ private lemma entry9_partial_integral {x : ℂ} (hx : 0 < x.re) (N : ℕ) :
       + ((-1) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) v / (1 + chapter8UnitPow x v)))
     (Set.Ioc 0 1) := by
     intro v hv
-    exact entry9_geom_partial hx ⟨le_of_lt hv.1, hv.2⟩ N
+    exact entry9_geom_partial_path hx ⟨le_of_lt hv.1, hv.2⟩ N
   have hsum_on : ∀ k ∈ range N, MeasureTheory.IntegrableOn
     (fun v => (-1 : ℂ) ^ k * chapter8UnitPow (((k : ℂ) + 1) * x) v) (Set.Ioc 0 1) volume := by
     intro k _
     have hnum : ContinuousOn (fun v : ℝ => (-1 : ℂ) ^ k * chapter8UnitPow (((k : ℂ) + 1) * x) v)
       (Set.Icc 0 1) :=
-      continuousOn_const.mul (entry9_continuousOn_unitPow_Icc (entry9_re_succ_mul_pos hx k))
+      continuousOn_const.mul (entry9_continuousOn_unitPow_Icc_path (entry9_re_succ_mul_pos_path hx k))
     exact hnum.integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self
   have hRI : MeasureTheory.IntegrableOn
     (fun v => (-1) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) v / (1 + chapter8UnitPow x v))
     (Set.Ioc 0 1) volume :=
-    entry9_integrableOn_remainder_Ioc hx N
+    entry9_integrableOn_remainder_Ioc_path hx N
   have hsumI : MeasureTheory.Integrable
     (fun v => ∑ k ∈ range N, (-1 : ℂ) ^ k * chapter8UnitPow (((k : ℂ) + 1) * x) v)
     (volume.restrict (Set.Ioc 0 1)) :=
@@ -700,7 +793,7 @@ private lemma entry9_partial_integral {x : ℂ} (hx : 0 < x.re) (N : ℕ) :
       = (-1) ^ k * (1 / ((((k : ℂ) + 1) * x) + 1)) := by
     intro k _
     rw [MeasureTheory.integral_const_mul, ← intervalIntegral.integral_of_le h01,
-      entry9_integral_unitPow (entry9_re_succ_mul_pos hx k)]
+      entry9_integral_unitPow_path (entry9_re_succ_mul_pos_path hx k)]
   have hval : (∫ v in Set.Ioc (0 : ℝ) 1,
     (∑ k ∈ range N, (-1 : ℂ) ^ k * chapter8UnitPow (((k : ℂ) + 1) * x) v) ∂volume)
     = ∑ k ∈ range N, (-1) ^ k * (1 / ((((k : ℂ) + 1) * x) + 1)) := by
@@ -723,15 +816,18 @@ private lemma entry9_partial_integral {x : ℂ} (hx : 0 < x.re) (N : ℕ) :
   rw [e1, e2]
   exact (hcongr.trans (MeasureTheory.integral_add hsumI hRI)).trans (by rw [hval])
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_partial_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_partial_integral := @_root_.entry9_partial_integral_path
+
 
 /--
 [entry9_tendsto_remainder_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_tendsto_remainder_integral {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_tendsto_remainder_integral_path {x : ℂ} (hx : 0 < x.re) :
   Filter.Tendsto
     (fun N : ℕ => ∫ v in (0 : ℝ)..1,
       ((-1) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) v / (1 + chapter8UnitPow x v)))
@@ -750,22 +846,22 @@ private lemma entry9_tendsto_remainder_integral {x : ℂ} (hx : 0 < x.re) :
     intro N
     have hnum : ContinuousOn (fun v : ℝ => (-1 : ℂ) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) v)
       (Set.Icc 0 1) :=
-      continuousOn_const.mul (entry9_continuousOn_unitPow_Icc (entry9_re_succ_mul_pos hx N))
+      continuousOn_const.mul (entry9_continuousOn_unitPow_Icc_path (entry9_re_succ_mul_pos_path hx N))
     have hden : ContinuousOn (fun v : ℝ => (1 : ℂ) + chapter8UnitPow x v) (Set.Icc 0 1) :=
-      continuousOn_const.add (entry9_continuousOn_unitPow_Icc hx)
+      continuousOn_const.add (entry9_continuousOn_unitPow_Icc_path hx)
     have hdiv : ContinuousOn
       (fun v : ℝ => (-1 : ℂ) ^ N *
         chapter8UnitPow (((N : ℂ) + 1) * x) v / (1 + chapter8UnitPow x v))
       (Set.Icc 0 1) :=
-      hnum.div hden (fun v hv => entry9_one_add_unitPow_ne_Icc hx hv)
+      hnum.div hden (fun v hv => entry9_one_add_unitPow_ne_Icc_path hx hv)
     exact (hdiv.mono Set.Ioc_subset_Icc_self).aestronglyMeasurable measurableSet_Ioc
   have hBint : MeasureTheory.Integrable (fun v : ℝ => ‖((1 : ℂ) + chapter8UnitPow x v)⁻¹‖)
     (volume.restrict (Set.Ioc 0 1)) := by
     have hden : ContinuousOn (fun v : ℝ => (1 : ℂ) + chapter8UnitPow x v) (Set.Icc 0 1) :=
-      continuousOn_const.add (entry9_continuousOn_unitPow_Icc hx)
+      continuousOn_const.add (entry9_continuousOn_unitPow_Icc_path hx)
     have hBcont : ContinuousOn
       (fun v : ℝ => ‖((1 : ℂ) + chapter8UnitPow x v)⁻¹‖) (Set.Icc 0 1) := by
-      have h1 := hden.inv₀ (fun v hv => entry9_one_add_unitPow_ne_Icc hx hv)
+      have h1 := hden.inv₀ (fun v hv => entry9_one_add_unitPow_ne_Icc_path hx hv)
       have h2 := h1.norm
       simpa [Pi.inv_apply] using h2
     exact hBcont.integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self
@@ -778,7 +874,7 @@ private lemma entry9_tendsto_remainder_integral {x : ℂ} (hx : 0 < x.re) :
     have hv_pos : 0 < v := (Set.mem_Ioc.mp hv).1
     have hv_le1 : v ≤ 1 := (Set.mem_Ioc.mp hv).2
     have hD : (1 : ℂ) + chapter8UnitPow x v ≠ 0 :=
-      entry9_one_add_unitPow_ne_Icc hx ⟨le_of_lt hv_pos, hv_le1⟩
+      entry9_one_add_unitPow_ne_Icc_path hx ⟨le_of_lt hv_pos, hv_le1⟩
     have h1N : ‖(-1 : ℂ) ^ N‖ = 1 := by simp
     have hU1 : ‖chapter8UnitPow (((N : ℂ) + 1) * x) v‖ ≤ 1 := by
       have hnorm : ‖chapter8UnitPow (((N : ℂ) + 1) * x) v‖ = v ^ ((((N : ℝ) + 1) * x.re)) := by
@@ -786,7 +882,7 @@ private lemma entry9_tendsto_remainder_integral {x : ℂ} (hx : 0 < x.re) :
           have h1 : ((((N : ℂ) + 1) * x)) = (((((N : ℝ) + 1 : ℝ)) : ℂ) * x) := by
             rw [Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_natCast]
           rw [h1, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-        rw [entry9_norm_unitPow_of_pos hv_pos, hwre]
+        rw [entry9_norm_unitPow_of_pos_path hv_pos, hwre]
       rw [hnorm]
       apply Real.rpow_le_one (le_of_lt hv_pos) hv_le1
       apply mul_nonneg _ hx.le
@@ -814,7 +910,7 @@ private lemma entry9_tendsto_remainder_integral {x : ℂ} (hx : 0 < x.re) :
         have h1 : ((((N : ℂ) + 1) * x)) = (((((N : ℝ) + 1 : ℝ)) : ℂ) * x) := by
           rw [Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_natCast]
         rw [h1, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-      rw [entry9_norm_unitPow_of_pos hv_pos, hwre]
+      rw [entry9_norm_unitPow_of_pos_path hv_pos, hwre]
     have hpow : Filter.Tendsto
       (fun N : ℕ => v ^ ((((N : ℝ) + 1) * x.re))) Filter.atTop (nhds 0) := by
       have hvr : v ^ x.re < 1 := Real.rpow_lt_one (le_of_lt hv_pos) hv_lt1 hx
@@ -860,38 +956,44 @@ private lemma entry9_tendsto_remainder_integral {x : ℂ} (hx : 0 < x.re) :
   rw [hgoal]
   simpa using hdct
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_tendsto_remainder_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_tendsto_remainder_integral := @_root_.entry9_tendsto_remainder_integral_path
+
 
 /--
 [entry9_tendsto_partial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_tendsto_partial {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_tendsto_partial_path {x : ℂ} (hx : 0 < x.re) :
   Filter.Tendsto (fun N : ℕ => ∑ k ∈ range N, (-1) ^ k * (1 / ((((k : ℂ) + 1) * x) + 1)))
     Filter.atTop (nhds (∫ v in (0 : ℝ)..1, chapter8UnitPowRatio x v)) := by
-  have hrem := entry9_tendsto_remainder_integral hx
+  have hrem := entry9_tendsto_remainder_integral_path hx
   have heq : (fun N : ℕ => ∑ k ∈ range N, (-1) ^ k * (1 / ((((k : ℂ) + 1) * x) + 1)))
     = fun N : ℕ => (∫ v in (0 : ℝ)..1, chapter8UnitPowRatio x v)
       - ∫ v in (0 : ℝ)..1,
         ((-1) ^ N * chapter8UnitPow (((N : ℂ) + 1) * x) v / (1 + chapter8UnitPow x v)) := by
     funext N
-    have h := entry9_partial_integral hx N
+    have h := entry9_partial_integral_path hx N
     rw [h]
     ring
   rw [heq]
   simpa using Filter.Tendsto.sub tendsto_const_nhds hrem
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_tendsto_partial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_tendsto_partial := @_root_.entry9_tendsto_partial_path
+
 
 /--
 [entry9_hasDerivAt_logGamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_hasDerivAt_logGamma {y : ℝ} (hy : 0 < y) :
+private lemma entry9_hasDerivAt_logGamma_path {y : ℝ} (hy : 0 < y) :
   HasDerivAt (Real.log ∘ Real.Gamma) (entry9RealDigamma y) y := by
   have hdiff : DifferentiableAt ℝ Real.Gamma y :=
     Real.differentiableAt_Gamma (fun m => by
@@ -901,15 +1003,18 @@ private lemma entry9_hasDerivAt_logGamma {y : ℝ} (hy : 0 < y) :
   have hne : Real.Gamma y ≠ 0 := (Real.Gamma_pos_of_pos hy).ne'
   exact hdiff.hasDerivAt.log hne
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_hasDerivAt_logGamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_hasDerivAt_logGamma := @_root_.entry9_hasDerivAt_logGamma_path
+
 
 /--
 [entry9_realDigamma_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_realDigamma_add_one {y : ℝ} (hy : 0 < y) :
+private lemma entry9_realDigamma_add_one_path {y : ℝ} (hy : 0 < y) :
   entry9RealDigamma (y + 1) = entry9RealDigamma y + 1 / y := by
   have hy_ne : y ≠ 0 := ne_of_gt hy
   have hdiff_y : DifferentiableAt ℝ Real.Gamma y :=
@@ -951,15 +1056,18 @@ private lemma entry9_realDigamma_add_one {y : ℝ} (hy : 0 < y) :
   field_simp
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_realDigamma_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_realDigamma_add_one := @_root_.entry9_realDigamma_add_one_path
+
 
 /--
 [entry9_realDigamma_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_realDigamma_bounds {y : ℝ} (hy : 0 < y) :
+private lemma entry9_realDigamma_bounds_path {y : ℝ} (hy : 0 < y) :
   Real.log y ≤ entry9RealDigamma (y + 1) ∧
     entry9RealDigamma (y + 1) ≤ Real.log (y + 1) := by
   have hy1_pos : (0 : ℝ) < y + 1 := by linarith
@@ -969,7 +1077,7 @@ private lemma entry9_realDigamma_bounds {y : ℝ} (hy : 0 < y) :
   have hy2_mem : (y + 1) + 1 ∈ Set.Ioi (0 : ℝ) := hy2_pos
   have hxy1 : y < y + 1 := by linarith
   have hxy2 : y + 1 < (y + 1) + 1 := by linarith
-  have hderiv_y1 := entry9_hasDerivAt_logGamma hy1_pos
+  have hderiv_y1 := entry9_hasDerivAt_logGamma_path hy1_pos
   have hle1 := Real.convexOn_log_Gamma.slope_le_of_hasDerivAt hx_mem hy1_mem
     hxy1 hderiv_y1
   have hle2 := Real.convexOn_log_Gamma.le_slope_of_hasDerivAt hy1_mem hy2_mem
@@ -1004,15 +1112,18 @@ private lemma entry9_realDigamma_bounds {y : ℝ} (hy : 0 < y) :
   rw [hslope2] at hle2
   exact ⟨hle1, hle2⟩
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_realDigamma_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_realDigamma_bounds := @_root_.entry9_realDigamma_bounds_path
+
 
 /--
 [entry9_complexDigamma_ofReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_complexDigamma_ofReal {y : ℝ} (hy : 0 < y) :
+private lemma entry9_complexDigamma_ofReal_path {y : ℝ} (hy : 0 < y) :
   Complex.digamma (y : ℂ) = (entry9RealDigamma y : ℂ) := by
   have hC : ∀ m : ℕ, (y : ℂ) ≠ -(m : ℂ) := by
     intro m hm
@@ -1051,15 +1162,18 @@ private lemma entry9_complexDigamma_ofReal {y : ℝ} (hy : 0 < y) :
   unfold entry9RealDigamma
   rw [hderiv, Complex.Gamma_ofReal, Complex.ofReal_div]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_complexDigamma_ofReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_complexDigamma_ofReal := @_root_.entry9_complexDigamma_ofReal_path
+
 
 /--
 [entry9_realDigamma_diff_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_realDigamma_diff_tendsto {a b : ℝ} (ha : 0 < a)
+private lemma entry9_realDigamma_diff_tendsto_path {a b : ℝ} (ha : 0 < a)
   (hb : 0 < b) :
   Filter.Tendsto
     (fun M : ℕ => entry9RealDigamma (a + (M : ℝ)) -
@@ -1094,8 +1208,8 @@ private lemma entry9_realDigamma_diff_tendsto {a b : ℝ} (ha : 0 < a)
     have hy2_pos : (0 : ℝ) < b + (M : ℝ) - 1 := by linarith
     have harg1 : (a + (M : ℝ) - 1) + 1 = a + (M : ℝ) := by ring
     have harg2 : (b + (M : ℝ) - 1) + 1 = b + (M : ℝ) := by ring
-    have hb1 := entry9_realDigamma_bounds hy1_pos
-    have hb2 := entry9_realDigamma_bounds hy2_pos
+    have hb1 := entry9_realDigamma_bounds_path hy1_pos
+    have hb2 := entry9_realDigamma_bounds_path hy2_pos
     rw [harg1] at hb1
     rw [harg2] at hb2
     have e1 : (M : ℝ) + a - 1 = a + (M : ℝ) - 1 := by ring
@@ -1108,8 +1222,8 @@ private lemma entry9_realDigamma_diff_tendsto {a b : ℝ} (ha : 0 < a)
     have hy2_pos : (0 : ℝ) < b + (M : ℝ) - 1 := by linarith
     have harg1 : (a + (M : ℝ) - 1) + 1 = a + (M : ℝ) := by ring
     have harg2 : (b + (M : ℝ) - 1) + 1 = b + (M : ℝ) := by ring
-    have hb1 := entry9_realDigamma_bounds hy1_pos
-    have hb2 := entry9_realDigamma_bounds hy2_pos
+    have hb1 := entry9_realDigamma_bounds_path hy1_pos
+    have hb2 := entry9_realDigamma_bounds_path hy2_pos
     rw [harg1] at hb1
     rw [harg2] at hb2
     have e1 : (M : ℝ) + a = a + (M : ℝ) := by ring
@@ -1117,21 +1231,24 @@ private lemma entry9_realDigamma_diff_tendsto {a b : ℝ} (ha : 0 < a)
     rw [e1, e2]
     linarith [hb1.2, hb2.1]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_realDigamma_diff_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_realDigamma_diff_tendsto := @_root_.entry9_realDigamma_diff_tendsto_path
+
 
 /--
 [entry9_complexDigamma_diff_ofReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_complexDigamma_diff_ofReal {a b : ℝ} (ha : 0 < a)
+private lemma entry9_complexDigamma_diff_ofReal_path {a b : ℝ} (ha : 0 < a)
   (hb : 0 < b) :
   Filter.Tendsto
     (fun M : ℕ => Complex.digamma (((a + (M : ℝ) : ℝ)) : ℂ) -
       Complex.digamma (((b + (M : ℝ) : ℝ)) : ℂ))
     Filter.atTop (nhds 0) := by
-  have h_real := entry9_realDigamma_diff_tendsto ha hb
+  have h_real := entry9_realDigamma_diff_tendsto_path ha hb
   have h_ofReal : Filter.Tendsto
     (fun M : ℕ => Complex.ofReal (entry9RealDigamma (a + (M : ℝ)) -
       entry9RealDigamma (b + (M : ℝ))))
@@ -1149,22 +1266,25 @@ private lemma entry9_complexDigamma_diff_ofReal {a b : ℝ} (ha : 0 < a)
     entry9RealDigamma (b + (M : ℝ)))
     = Complex.digamma (((a + (M : ℝ) : ℝ)) : ℂ) -
       Complex.digamma (((b + (M : ℝ) : ℝ)) : ℂ)
-  rw [entry9_complexDigamma_ofReal haM, entry9_complexDigamma_ofReal hbM]
+  rw [entry9_complexDigamma_ofReal_path haM, entry9_complexDigamma_ofReal_path hbM]
   rw [Complex.ofReal_sub]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_complexDigamma_diff_ofReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_complexDigamma_diff_ofReal := @_root_.entry9_complexDigamma_diff_ofReal_path
+
 
 /--
 [entry9_s0_avoid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_s0_avoid {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_s0_avoid_path {x : ℂ} (hx : 0 < x.re) :
   ∀ m : ℕ, (1 / (2 * x) + 1 / 2 : ℂ) ≠ -(m : ℂ) := by
   intro m hm
   have hpos : (0 : ℝ) < (1 / (2 * x) + 1 / 2 : ℂ).re := by
-    have h := entry9_re_inv_two_mul_pos hx
+    have h := entry9_re_inv_two_mul_pos_path hx
     have h12 : ((1 / 2 : ℂ)).re = 1 / 2 := by simp
     rw [Complex.add_re, h12]
     linarith
@@ -1173,19 +1293,22 @@ private lemma entry9_s0_avoid {x : ℂ} (hx : 0 < x.re) :
   have hm0 : (0 : ℝ) ≤ ((m : ℕ) : ℝ) := Nat.cast_nonneg m
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_s0_avoid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_s0_avoid := @_root_.entry9_s0_avoid_path
+
 
 /--
 [entry9_t0_avoid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_t0_avoid {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_t0_avoid_path {x : ℂ} (hx : 0 < x.re) :
   ∀ m : ℕ, (1 / (2 * x) + 1 : ℂ) ≠ -(m : ℂ) := by
   intro m hm
   have hpos : (0 : ℝ) < (1 / (2 * x) + 1 : ℂ).re := by
-    have h := entry9_re_inv_two_mul_pos hx
+    have h := entry9_re_inv_two_mul_pos_path hx
     rw [Complex.add_re, Complex.one_re]
     linarith
   have hre := congrArg Complex.re hm
@@ -1193,19 +1316,22 @@ private lemma entry9_t0_avoid {x : ℂ} (hx : 0 < x.re) :
   have hm0 : (0 : ℝ) ≤ ((m : ℕ) : ℝ) := Nat.cast_nonneg m
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_t0_avoid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_t0_avoid := @_root_.entry9_t0_avoid_path
+
 
 /--
 [entry9_s0_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_s0_add_ne {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
+private lemma entry9_s0_add_ne_path {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   (1 / (2 * x) + 1 / 2 : ℂ) + (m : ℂ) ≠ 0 := by
   intro hcon
   have hpos : (0 : ℝ) < ((1 / (2 * x) + 1 / 2 : ℂ) + (m : ℂ)).re := by
-    have h := entry9_re_inv_two_mul_pos hx
+    have h := entry9_re_inv_two_mul_pos_path hx
     have h12 : ((1 / 2 : ℂ)).re = 1 / 2 := by simp
     have hm0 : (0 : ℝ) ≤ ((m : ℕ) : ℝ) := Nat.cast_nonneg m
     rw [Complex.add_re, Complex.add_re, h12, Complex.natCast_re]
@@ -1213,19 +1339,22 @@ private lemma entry9_s0_add_ne {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   rw [hcon] at hpos
   simp at hpos
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_s0_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_s0_add_ne := @_root_.entry9_s0_add_ne_path
+
 
 /--
 [entry9_t0_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_t0_add_ne {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
+private lemma entry9_t0_add_ne_path {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   (1 / (2 * x) + 1 : ℂ) + (m : ℂ) ≠ 0 := by
   intro hcon
   have hpos : (0 : ℝ) < ((1 / (2 * x) + 1 : ℂ) + (m : ℂ)).re := by
-    have h := entry9_re_inv_two_mul_pos hx
+    have h := entry9_re_inv_two_mul_pos_path hx
     have hm0 : (0 : ℝ) ≤ ((m : ℕ) : ℝ) := Nat.cast_nonneg m
     rw [Complex.add_re, Complex.add_re, Complex.one_re,
       Complex.natCast_re]
@@ -1233,54 +1362,63 @@ private lemma entry9_t0_add_ne {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   rw [hcon] at hpos
   simp at hpos
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_t0_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_t0_add_ne := @_root_.entry9_t0_add_ne_path
+
 
 /--
 [entry9_succ_mul_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_succ_mul_add_ne {x : ℂ} (hx : 0 < x.re) (k : ℕ) :
+private lemma entry9_succ_mul_add_ne_path {x : ℂ} (hx : 0 < x.re) (k : ℕ) :
   (((k : ℂ) + 1) * x + 1 : ℂ) ≠ 0 := by
   intro hcon
   have hpos : (0 : ℝ) < ((((k : ℂ) + 1) * x + 1 : ℂ)).re := by
-    have h1 := entry9_re_succ_mul_pos hx k
+    have h1 := entry9_re_succ_mul_pos_path hx k
     rw [Complex.add_re, Complex.one_re]
     linarith
   rw [hcon] at hpos
   simp at hpos
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_succ_mul_add_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_succ_mul_add_ne := @_root_.entry9_succ_mul_add_ne_path
+
 
 /--
 [entry9_even_denom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_even_denom {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
+private lemma entry9_even_denom_path {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   ((((2 * m : ℕ)) : ℂ) + 1) * x + 1
     = 2 * x * ((1 / (2 * x) + 1 / 2 : ℂ) + (m : ℂ)) := by
-  have hxne := entry9_x_ne_zero hx
+  have hxne := entry9_x_ne_zero_path hx
   have h2x : (2 : ℂ) * x ≠ 0 := mul_ne_zero (by norm_num) hxne
   have hcast : ((((2 * m : ℕ)) : ℂ)) = 2 * (m : ℂ) := by push_cast; ring
   rw [hcast]
   field_simp
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_even_denom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_even_denom := @_root_.entry9_even_denom_path
+
 
 /--
 [entry9_odd_denom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_odd_denom {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
+private lemma entry9_odd_denom_path {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   ((((2 * m + 1 : ℕ)) : ℂ) + 1) * x + 1
     = 2 * x * ((1 / (2 * x) + 1 : ℂ) + (m : ℂ)) := by
-  have hxne := entry9_x_ne_zero hx
+  have hxne := entry9_x_ne_zero_path hx
   have h2x : (2 : ℂ) * x ≠ 0 := mul_ne_zero (by norm_num) hxne
   have hcast : ((((2 * m + 1 : ℕ)) : ℂ)) = 2 * (m : ℂ) + 1 := by
     push_cast
@@ -1289,78 +1427,93 @@ private lemma entry9_odd_denom {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   field_simp
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_odd_denom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_odd_denom := @_root_.entry9_odd_denom_path
+
 
 /--
 [entry9_even_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_even_pow (m : ℕ) : (-1 : ℂ) ^ (2 * m) = 1 := by
+private lemma entry9_even_pow_path (m : ℕ) : (-1 : ℂ) ^ (2 * m) = 1 := by
   rw [pow_mul]
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_even_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_even_pow := @_root_.entry9_even_pow_path
+
 
 /--
 [entry9_odd_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_odd_pow (m : ℕ) : (-1 : ℂ) ^ (2 * m + 1) = -1 := by
-  rw [pow_succ, entry9_even_pow, one_mul]
+private lemma entry9_odd_pow_path (m : ℕ) : (-1 : ℂ) ^ (2 * m + 1) = -1 := by
+  rw [pow_succ, entry9_even_pow_path, one_mul]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_odd_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_odd_pow := @_root_.entry9_odd_pow_path
+
 
 /--
 [entry9_even_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_even_term {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
+private lemma entry9_even_term_path {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   x * ((-1 : ℂ) ^ (2 * m) *
     (1 / (((((2 * m : ℕ)) : ℂ) + 1) * x + 1)))
     = 1 / (2 * ((1 / (2 * x) + 1 / 2 : ℂ) + (m : ℂ))) := by
-  have hxne := entry9_x_ne_zero hx
-  have hs0 := entry9_s0_add_ne hx m
-  have hD := entry9_succ_mul_add_ne hx (2 * m)
-  rw [entry9_even_pow, one_mul, entry9_even_denom hx m]
+  have hxne := entry9_x_ne_zero_path hx
+  have hs0 := entry9_s0_add_ne_path hx m
+  have hD := entry9_succ_mul_add_ne_path hx (2 * m)
+  rw [entry9_even_pow_path, one_mul, entry9_even_denom_path hx m]
   have h2s : (2 : ℂ) * ((1 / (2 * x) + 1 / 2 : ℂ) + (m : ℂ)) ≠ 0 :=
     mul_ne_zero (by norm_num) hs0
   field_simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_even_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_even_term := @_root_.entry9_even_term_path
+
 
 /--
 [entry9_odd_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_odd_term {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
+private lemma entry9_odd_term_path {x : ℂ} (hx : 0 < x.re) (m : ℕ) :
   x * ((-1 : ℂ) ^ (2 * m + 1) *
     (1 / (((((2 * m + 1 : ℕ)) : ℂ) + 1) * x + 1)))
     = -(1 / (2 * ((1 / (2 * x) + 1 : ℂ) + (m : ℂ)))) := by
-  have hxne := entry9_x_ne_zero hx
-  have ht0 := entry9_t0_add_ne hx m
-  have hD := entry9_succ_mul_add_ne hx (2 * m + 1)
-  rw [entry9_odd_pow, entry9_odd_denom hx m]
+  have hxne := entry9_x_ne_zero_path hx
+  have ht0 := entry9_t0_add_ne_path hx m
+  have hD := entry9_succ_mul_add_ne_path hx (2 * m + 1)
+  rw [entry9_odd_pow_path, entry9_odd_denom_path hx m]
   have h2t : (2 : ℂ) * ((1 / (2 * x) + 1 : ℂ) + (m : ℂ)) ≠ 0 :=
     mul_ne_zero (by norm_num) ht0
   field_simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_odd_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_odd_term := @_root_.entry9_odd_term_path
+
 
 /--
 [entry9_paired_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_paired_sum {x : ℂ} (hx : 0 < x.re) (M : ℕ) :
+private lemma entry9_paired_sum_path {x : ℂ} (hx : 0 < x.re) (M : ℕ) :
   x * ∑ k ∈ range (2 * M),
     ((-1 : ℂ) ^ k * (1 / (((((k : ℕ)) : ℂ) + 1) * x + 1)))
     = ∑ m ∈ range M,
@@ -1373,20 +1526,23 @@ private lemma entry9_paired_sum {x : ℂ} (hx : 0 < x.re) (M : ℕ) :
     rw [h2S, Finset.sum_range_succ, Finset.sum_range_succ]
     rw [Finset.sum_range_succ]
     rw [mul_add, mul_add, ih]
-    have he := entry9_even_term hx M
-    have ho := entry9_odd_term hx M
+    have he := entry9_even_term_path hx M
+    have ho := entry9_odd_term_path hx M
     rw [he, ho]
     ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_paired_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_paired_sum := @_root_.entry9_paired_sum_path
+
 
 /--
 [entry9_paired_eq_digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_paired_eq_digamma {x : ℂ} (hx : 0 < x.re) (M : ℕ) :
+private lemma entry9_paired_eq_digamma_path {x : ℂ} (hx : 0 < x.re) (M : ℕ) :
   x * ∑ k ∈ range (2 * M),
     ((-1 : ℂ) ^ k * (1 / (((((k : ℕ)) : ℂ) + 1) * x + 1)))
     = (1 / 2 : ℂ) *
@@ -1394,9 +1550,9 @@ private lemma entry9_paired_eq_digamma {x : ℂ} (hx : 0 < x.re) (M : ℕ) :
         Complex.digamma ((1 / (2 * x) + 1 : ℂ) + (M : ℂ))) -
         (Complex.digamma (1 / (2 * x) + 1 / 2 : ℂ) -
           Complex.digamma (1 / (2 * x) + 1 : ℂ))) := by
-  have hpair := entry9_paired_sum hx M
-  have hs0 := entry9_s0_avoid hx
-  have ht0 := entry9_t0_avoid hx
+  have hpair := entry9_paired_sum_path hx M
+  have hs0 := entry9_s0_avoid_path hx
+  have ht0 := entry9_t0_avoid_path hx
   have hdig_s :=
     Complex.digamma_apply_add_nat (s := (1 / (2 * x) + 1 / 2 : ℂ)) hs0 M
   have hdig_t :=
@@ -1414,7 +1570,7 @@ private lemma entry9_paired_eq_digamma {x : ℂ} (hx : 0 < x.re) (M : ℕ) :
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro m _
-    rw [h12 _ (entry9_s0_add_ne hx m), h12 _ (entry9_t0_add_ne hx m)]
+    rw [h12 _ (entry9_s0_add_ne_path hx m), h12 _ (entry9_t0_add_ne_path hx m)]
     ring
   have hsub : ∑ m ∈ range M,
     (((1 / (2 * x) + 1 / 2 : ℂ) + (m : ℂ))⁻¹ -
@@ -1436,15 +1592,18 @@ private lemma entry9_paired_eq_digamma {x : ℂ} (hx : 0 < x.re) (M : ℕ) :
   rw [hpair, hsum, hsub, hs_eq, ht_eq]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_paired_eq_digamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_paired_eq_digamma := @_root_.entry9_paired_eq_digamma_path
+
 
 /--
 [entry9_real_D_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_real_D_tendsto {xr : ℝ} (hxr : 0 < xr) :
+private lemma entry9_real_D_tendsto_path {xr : ℝ} (hxr : 0 < xr) :
   Filter.Tendsto
     (fun M : ℕ =>
       Complex.digamma ((1 / (2 * (xr : ℂ)) + 1 / 2 : ℂ) + (M : ℂ)) -
@@ -1458,7 +1617,7 @@ private lemma entry9_real_D_tendsto {xr : ℝ} (hxr : 0 < xr) :
     have h2x : (0 : ℝ) < 2 * xr := by linarith
     have hpos : (0 : ℝ) < 1 / (2 * xr) := by positivity
     linarith
-  have hdiff := entry9_complexDigamma_diff_ofReal hs0R ht0R
+  have hdiff := entry9_complexDigamma_diff_ofReal_path hs0R ht0R
   have hs0C : (1 / (2 * (xr : ℂ)) + 1 / 2 : ℂ)
     = ((1 / (2 * xr) + 1 / 2 : ℝ) : ℂ) := by
     push_cast
@@ -1476,15 +1635,18 @@ private lemma entry9_real_D_tendsto {xr : ℝ} (hxr : 0 < xr) :
       Complex.digamma ((1 / (2 * (xr : ℂ)) + 1 : ℂ) + (M : ℂ))
   rw [hs0C, ht0C, hM, ← Complex.ofReal_add, ← Complex.ofReal_add]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_real_D_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_real_D_tendsto := @_root_.entry9_real_D_tendsto_path
+
 
 /--
 [entry9_tendsto_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_tendsto_two_mul :
+private lemma entry9_tendsto_two_mul_path :
   Filter.Tendsto (fun M : ℕ => 2 * M) Filter.atTop Filter.atTop := by
   rw [tendsto_atTop_atTop]
   intro N
@@ -1495,15 +1657,18 @@ private lemma entry9_tendsto_two_mul :
       rw [two_mul]
       exact Nat.le_add_right M M
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_tendsto_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_tendsto_two_mul := @_root_.entry9_tendsto_two_mul_path
+
 
 /--
 [entry9_real_hkey](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_real_hkey {xr : ℝ} (hxr : 0 < xr) :
+private lemma entry9_real_hkey_path {xr : ℝ} (hxr : 0 < xr) :
   (1 / 2 : ℂ) *
     (Complex.digamma (1 / (2 * (xr : ℂ)) + 1) -
       Complex.digamma (1 / (2 * (xr : ℂ)) + 1 / 2))
@@ -1511,7 +1676,7 @@ private lemma entry9_real_hkey {xr : ℝ} (hxr : 0 < xr) :
       chapter8UnitPowRatio (xr : ℂ) u := by
   have hx : (0 : ℝ) < ((xr : ℂ)).re := by
     rwa [Complex.ofReal_re]
-  have hlim := entry9_tendsto_partial hx
+  have hlim := entry9_tendsto_partial_path hx
   have hxlim : Filter.Tendsto
     (fun N : ℕ => (xr : ℂ) * ∑ k ∈ range N,
       ((-1 : ℂ) ^ k * (1 / (((((k : ℕ)) : ℂ) + 1) * (xr : ℂ) + 1))))
@@ -1525,8 +1690,8 @@ private lemma entry9_real_hkey {xr : ℝ} (hxr : 0 < xr) :
     Filter.atTop
     (nhds ((xr : ℂ) * ∫ u in (0 : ℝ)..1,
       chapter8UnitPowRatio (xr : ℂ) u)) :=
-    hxlim.comp entry9_tendsto_two_mul
-  have hD := entry9_real_D_tendsto hxr
+    hxlim.comp entry9_tendsto_two_mul_path
+  have hD := entry9_real_D_tendsto_path hxr
   have hD0 : (Complex.digamma ((1 / (2 * (xr : ℂ)) + 1 / 2 : ℂ)) -
     Complex.digamma ((1 / (2 * (xr : ℂ)) + 1 : ℂ)))
     = Complex.digamma (1 / (2 * (xr : ℂ)) + 1 / 2) -
@@ -1556,7 +1721,7 @@ private lemma entry9_real_hkey {xr : ℝ} (hxr : 0 < xr) :
       ring
     rw [heq] at hmul
     refine hmul.congr' (Eventually.of_forall fun M => ?_)
-    have hpair := entry9_paired_eq_digamma hx M
+    have hpair := entry9_paired_eq_digamma_path hx M
     change (1 / 2 : ℂ) *
       ((Complex.digamma ((1 / (2 * (xr : ℂ)) + 1 / 2 : ℂ) + (M : ℂ)) -
         Complex.digamma ((1 / (2 * (xr : ℂ)) + 1 : ℂ) + (M : ℂ))) -
@@ -1567,15 +1732,18 @@ private lemma entry9_real_hkey {xr : ℝ} (hxr : 0 < xr) :
     rw [hpair]
   exact (tendsto_nhds_unique hx_even htarget).symm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_real_hkey](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_real_hkey := @_root_.entry9_real_hkey_path
+
 
 /--
 [entry9_ratio_hasDerivAt_param](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_ratio_hasDerivAt_param {x : ℂ} (hx : 0 < x.re)
+private lemma entry9_ratio_hasDerivAt_param_path {x : ℂ} (hx : 0 < x.re)
   {t : ℝ} (ht : t ∈ Set.Ioc (0 : ℝ) 1) :
   HasDerivAt (fun y : ℂ => chapter8UnitPowRatio y t)
     (((Real.log t : ℝ) : ℂ) * chapter8UnitPow x t /
@@ -1583,7 +1751,7 @@ private lemma entry9_ratio_hasDerivAt_param {x : ℂ} (hx : 0 < x.re)
   have ht_pos : (0 : ℝ) < t := (Set.mem_Ioc.mp ht).1
   have ht0 : t ≠ 0 := ne_of_gt ht_pos
   have hden : (1 : ℂ) + chapter8UnitPow x t ≠ 0 :=
-    entry9_one_add_unitPow_ne hx ht_pos
+    entry9_one_add_unitPow_ne_path hx ht_pos
   set L : ℂ := ((Real.log t : ℝ) : ℂ) with hL
   have hPow : ∀ y : ℂ, chapter8UnitPow y t = Complex.exp (y * L) := by
     intro y
@@ -1620,15 +1788,18 @@ private lemma entry9_ratio_hasDerivAt_param {x : ℂ} (hx : 0 < x.re)
   rw [hRatio]
   exact htarget ▸ hdiv2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_ratio_hasDerivAt_param](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_ratio_hasDerivAt_param := @_root_.entry9_ratio_hasDerivAt_param_path
+
 
 /--
 [entry9_denom_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_denom_lower_bound {x0 : ℂ} (hx0 : 0 < x0.re) :
+private lemma entry9_denom_lower_bound_path {x0 : ℂ} (hx0 : 0 < x0.re) :
   ∃ c : ℝ, 0 < c ∧ ∀ x ∈ Metric.ball x0 (x0.re / 2),
     ∀ t ∈ Set.Ioc (0 : ℝ) 1,
       c ≤ ‖(1 : ℂ) + chapter8UnitPow x t‖ := by
@@ -1770,15 +1941,18 @@ private lemma entry9_denom_lower_bound {x0 : ℂ} (hx0 : 0 < x0.re) :
       linarith
     linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_denom_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_denom_lower_bound := @_root_.entry9_denom_lower_bound_path
+
 
 /--
 [entry9_deriv_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_deriv_bound {x0 : ℂ} (hx0 : 0 < x0.re) (c : ℝ)
+private lemma entry9_deriv_bound_path {x0 : ℂ} (hx0 : 0 < x0.re) (c : ℝ)
   (hc : 0 < c)
   (hlower : ∀ x ∈ Metric.ball x0 (x0.re / 2),
     ∀ t ∈ Set.Ioc (0 : ℝ) 1, c ≤ ‖(1 : ℂ) + chapter8UnitPow x t‖)
@@ -1861,15 +2035,18 @@ private lemma entry9_deriv_bound {x0 : ℂ} (hx0 : 0 < x0.re) (c : ℝ)
     rw [← habs_log]
   linarith [hle1, hle2, heq]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_deriv_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_deriv_bound := @_root_.entry9_deriv_bound_path
+
 
 /--
 [entry9_bound_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_bound_integrable (c : ℝ) :
+private lemma entry9_bound_integrable_path (c : ℝ) :
   IntervalIntegrable (fun t : ℝ => (1 / c ^ 2) * (-Real.log t))
     volume 0 1 := by
   have hlog : IntervalIntegrable Real.log volume 0 1 :=
@@ -1878,15 +2055,18 @@ private lemma entry9_bound_integrable (c : ℝ) :
   have hmul := hneg.const_mul (1 / c ^ 2)
   simpa using hmul
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_bound_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_bound_integrable := @_root_.entry9_bound_integrable_path
+
 
 /--
 [entry9_F'_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_F'_continuousOn {x0 : ℂ} (hx0 : 0 < x0.re) :
+private lemma entry9_F'_continuousOn_path {x0 : ℂ} (hx0 : 0 < x0.re) :
   ContinuousOn
     (fun t : ℝ => ((Real.log t : ℝ) : ℂ) * chapter8UnitPow x0 t /
       (1 + chapter8UnitPow x0 t) ^ 2)
@@ -1901,7 +2081,7 @@ private lemma entry9_F'_continuousOn {x0 : ℂ} (hx0 : 0 < x0.re) :
     Complex.continuous_ofReal.comp_continuousOn
       (Real.continuousOn_log.mono hsub)
   have hexp : ContinuousOn (chapter8UnitPow x0) (Set.Ioc 0 1) :=
-    (entry9_continuousOn_unitPow_Ioi (x := x0)).mono
+    (entry9_continuousOn_unitPow_Ioi_path (x := x0)).mono
       Set.Ioc_subset_Ioi_self
   have hden : ContinuousOn (fun t : ℝ => (1 : ℂ) + chapter8UnitPow x0 t)
     (Set.Ioc 0 1) :=
@@ -1918,29 +2098,32 @@ private lemma entry9_F'_continuousOn {x0 : ℂ} (hx0 : 0 < x0.re) :
   intro t ht
   have ht_pos : (0 : ℝ) < t := (Set.mem_Ioc.mp ht).1
   have hne : (1 : ℂ) + chapter8UnitPow x0 t ≠ 0 :=
-    entry9_one_add_unitPow_ne hx0 ht_pos
+    entry9_one_add_unitPow_ne_path hx0 ht_pos
   exact pow_ne_zero 2 hne
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_F'_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_F'_continuousOn := @_root_.entry9_F'_continuousOn_path
+
 
 /--
 [entry9_integral_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_integral_differentiableOn :
+private lemma entry9_integral_differentiableOn_path :
   DifferentiableOn ℂ
     (fun x : ℂ => ∫ t in (0 : ℝ)..1, chapter8UnitPowRatio x t)
     {x : ℂ | 0 < x.re} := by
   intro x0 hx0
   have hx0' : (0 : ℝ) < x0.re := hx0
-  obtain ⟨c, hc_pos, hlower⟩ := entry9_denom_lower_bound hx0'
+  obtain ⟨c, hc_pos, hlower⟩ := entry9_denom_lower_bound_path hx0'
   set s : Set ℂ := Metric.ball x0 (x0.re / 2) with hs_def
   have hr_pos : (0 : ℝ) < x0.re / 2 := by linarith
   have hs_mem : s ∈ nhds x0 := Metric.ball_mem_nhds x0 hr_pos
   have hF_int : IntervalIntegrable (chapter8UnitPowRatio x0) volume 0 1 :=
-    entry9_intervalIntegrable hx0'
+    entry9_intervalIntegrable_path hx0'
   have hIoc_eq : Set.uIoc (0 : ℝ) 1 = Set.Ioc (0 : ℝ) 1 :=
     Set.uIoc_of_le (by norm_num)
   have hF_meas : ∀ᶠ x in nhds x0,
@@ -1960,7 +2143,7 @@ private lemma entry9_integral_differentiableOn :
         have h4 := neg_lt_of_abs_lt hre_bound
         linarith [h4]
       linarith
-    have hcont := entry9_continuousOn_ratio_Icc hx_re
+    have hcont := entry9_continuousOn_ratio_Icc_path hx_re
     rw [hIoc_eq]
     exact (hcont.mono Set.Ioc_subset_Icc_self).aestronglyMeasurable
       measurableSet_Ioc
@@ -1969,7 +2152,7 @@ private lemma entry9_integral_differentiableOn :
       (1 + chapter8UnitPow x0 t) ^ 2)
     (volume.restrict (Set.uIoc 0 1)) := by
     rw [hIoc_eq]
-    exact (entry9_F'_continuousOn hx0').aestronglyMeasurable
+    exact (entry9_F'_continuousOn_path hx0').aestronglyMeasurable
       measurableSet_Ioc
   have h_bound : ∀ᵐ t ∂volume, t ∈ Set.uIoc (0 : ℝ) 1 →
     ∀ x ∈ s, ‖((Real.log t : ℝ) : ℂ) * chapter8UnitPow x t /
@@ -1978,10 +2161,10 @@ private lemma entry9_integral_differentiableOn :
     refine Eventually.of_forall fun t ht x hx => ?_
     have htIoc : t ∈ Set.Ioc (0 : ℝ) 1 := by
       rwa [hIoc_eq] at ht
-    exact entry9_deriv_bound hx0' c hc_pos hlower hx htIoc
+    exact entry9_deriv_bound_path hx0' c hc_pos hlower hx htIoc
   have hbound_int : IntervalIntegrable
     (fun t : ℝ => (1 / c ^ 2) * (-Real.log t)) volume 0 1 :=
-    entry9_bound_integrable c
+    entry9_bound_integrable_path c
   have h_diff : ∀ᵐ t ∂volume, t ∈ Set.uIoc (0 : ℝ) 1 →
     ∀ x ∈ s, HasDerivAt (fun y : ℂ => chapter8UnitPowRatio y t)
       (((Real.log t : ℝ) : ℂ) * chapter8UnitPow x t /
@@ -2002,7 +2185,7 @@ private lemma entry9_integral_differentiableOn :
         have h4 := neg_lt_of_abs_lt hre_bound
         linarith [h4]
       linarith
-    exact entry9_ratio_hasDerivAt_param hx_re htIoc
+    exact entry9_ratio_hasDerivAt_param_path hx_re htIoc
   have hderiv :=
     intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
       (μ := volume) (a := (0 : ℝ)) (b := 1)
@@ -2014,51 +2197,63 @@ private lemma entry9_integral_differentiableOn :
       hbound_int h_diff
   exact hderiv.2.differentiableAt.differentiableWithinAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_integral_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_integral_differentiableOn := @_root_.entry9_integral_differentiableOn_path
+
 
 /--
 [entry9_isOpen_re_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_isOpen_re_pos : IsOpen {x : ℂ | 0 < x.re} := by
+private lemma entry9_isOpen_re_pos_path : IsOpen {x : ℂ | 0 < x.re} := by
   have h : {x : ℂ | 0 < x.re} = Complex.re ⁻¹' Set.Ioi 0 := rfl
   rw [h]
   exact Complex.continuous_re.isOpen_preimage _ isOpen_Ioi
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_isOpen_re_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_isOpen_re_pos := @_root_.entry9_isOpen_re_pos_path
+
 
 /--
 [entry9_convex_re_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_convex_re_pos : Convex ℝ {x : ℂ | 0 < x.re} :=
+private lemma entry9_convex_re_pos_path : Convex ℝ {x : ℂ | 0 < x.re} :=
   convex_halfSpace_re_gt 0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_convex_re_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_convex_re_pos := @_root_.entry9_convex_re_pos_path
+
 
 /--
 [entry9_preconnected_re_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_preconnected_re_pos :
+private lemma entry9_preconnected_re_pos_path :
   IsPreconnected {x : ℂ | 0 < x.re} :=
   entry9_convex_re_pos.isPreconnected
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_preconnected_re_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_preconnected_re_pos := @_root_.entry9_preconnected_re_pos_path
+
 
 /--
 [entry9_gamma_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_gamma_differentiableOn :
+private lemma entry9_gamma_differentiableOn_path :
   DifferentiableOn ℂ Complex.Gamma {z : ℂ | 0 < z.re} := by
   intro z hz
   have hz' : (0 : ℝ) < z.re := hz
@@ -2070,18 +2265,21 @@ private lemma entry9_gamma_differentiableOn :
     linarith
   exact (Complex.differentiableAt_Gamma _ havoid).differentiableWithinAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_gamma_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_gamma_differentiableOn := @_root_.entry9_gamma_differentiableOn_path
+
 
 /--
 [entry9_digamma_analyticOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_digamma_analyticOn :
+private lemma entry9_digamma_analyticOn_path :
   AnalyticOnNhd ℂ Complex.digamma {z : ℂ | 0 < z.re} := by
-  have hGamma := entry9_gamma_differentiableOn
-  have hderiv := hGamma.deriv entry9_isOpen_re_pos
+  have hGamma := entry9_gamma_differentiableOn_path
+  have hderiv := hGamma.deriv entry9_isOpen_re_pos_path
   have hne : ∀ z ∈ {z : ℂ | 0 < z.re}, Complex.Gamma z ≠ 0 := by
     intro z hz
     have hz' : (0 : ℝ) < z.re := hz
@@ -2097,17 +2295,20 @@ private lemma entry9_digamma_analyticOn :
     {z : ℂ | 0 < z.re} :=
     hderiv.div hGamma hne
   have hdig : DifferentiableOn ℂ Complex.digamma {z : ℂ | 0 < z.re} := hdiv
-  exact hdig.analyticOnNhd entry9_isOpen_re_pos
+  exact hdig.analyticOnNhd entry9_isOpen_re_pos_path
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_digamma_analyticOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_digamma_analyticOn := @_root_.entry9_digamma_analyticOn_path
+
 
 /--
 [entry9_t0_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_t0_differentiableOn :
+private lemma entry9_t0_differentiableOn_path :
   DifferentiableOn ℂ (fun x : ℂ => 1 / (2 * x) + 1)
     {x : ℂ | 0 < x.re} := by
   have h2x : DifferentiableOn ℂ (fun x : ℂ => 2 * x) {x : ℂ | 0 < x.re} :=
@@ -2115,19 +2316,22 @@ private lemma entry9_t0_differentiableOn :
   have hne : ∀ x ∈ {x : ℂ | 0 < x.re}, (2 : ℂ) * x ≠ 0 := by
     intro x hx
     have hx' : (0 : ℝ) < x.re := hx
-    exact mul_ne_zero (by norm_num) (entry9_x_ne_zero hx')
+    exact mul_ne_zero (by norm_num) (entry9_x_ne_zero_path hx')
   have hinv := (differentiableOn_const (1 : ℂ)).div h2x hne
   simpa using hinv.add_const (1 : ℂ)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_t0_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_t0_differentiableOn := @_root_.entry9_t0_differentiableOn_path
+
 
 /--
 [entry9_s0_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_s0_differentiableOn :
+private lemma entry9_s0_differentiableOn_path :
   DifferentiableOn ℂ (fun x : ℂ => 1 / (2 * x) + 1 / 2)
     {x : ℂ | 0 < x.re} := by
   have h2x : DifferentiableOn ℂ (fun x : ℂ => 2 * x) {x : ℂ | 0 < x.re} :=
@@ -2135,37 +2339,43 @@ private lemma entry9_s0_differentiableOn :
   have hne : ∀ x ∈ {x : ℂ | 0 < x.re}, (2 : ℂ) * x ≠ 0 := by
     intro x hx
     have hx' : (0 : ℝ) < x.re := hx
-    exact mul_ne_zero (by norm_num) (entry9_x_ne_zero hx')
+    exact mul_ne_zero (by norm_num) (entry9_x_ne_zero_path hx')
   have hinv := (differentiableOn_const (1 : ℂ)).div h2x hne
   simpa using hinv.add_const (1 / 2 : ℂ)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_s0_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_s0_differentiableOn := @_root_.entry9_s0_differentiableOn_path
+
 
 /--
 [entry9_F_analyticOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_F_analyticOn :
+private lemma entry9_F_analyticOn_path :
   AnalyticOnNhd ℂ
     (fun x : ℂ => x * ∫ t in (0 : ℝ)..1, chapter8UnitPowRatio x t)
     {x : ℂ | 0 < x.re} := by
   have hF : DifferentiableOn ℂ
     (fun x : ℂ => x * ∫ t in (0 : ℝ)..1, chapter8UnitPowRatio x t)
     {x : ℂ | 0 < x.re} :=
-    differentiableOn_id.mul entry9_integral_differentiableOn
-  exact hF.analyticOnNhd entry9_isOpen_re_pos
+    differentiableOn_id.mul entry9_integral_differentiableOn_path
+  exact hF.analyticOnNhd entry9_isOpen_re_pos_path
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_F_analyticOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_F_analyticOn := @_root_.entry9_F_analyticOn_path
+
 
 /--
 [entry9_G_analyticOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_G_analyticOn :
+private lemma entry9_G_analyticOn_path :
   AnalyticOnNhd ℂ
     (fun x : ℂ => (1 / 2 : ℂ) *
       (Complex.digamma (1 / (2 * x) + 1) -
@@ -2177,7 +2387,7 @@ private lemma entry9_G_analyticOn :
     (1 / (2 * x) + 1 : ℂ) ∈ {z : ℂ | 0 < z.re} := by
     intro x hx
     have hx' : (0 : ℝ) < x.re := hx
-    have h := entry9_re_inv_two_mul_pos hx'
+    have h := entry9_re_inv_two_mul_pos_path hx'
     have hre : (1 / (2 * x) + 1 : ℂ).re = (1 / (2 * x)).re + 1 := by
       rw [Complex.add_re, Complex.one_re]
     have hpos : (0 : ℝ) < (1 / (2 * x) + 1 : ℂ).re := by
@@ -2188,7 +2398,7 @@ private lemma entry9_G_analyticOn :
     (1 / (2 * x) + 1 / 2 : ℂ) ∈ {z : ℂ | 0 < z.re} := by
     intro x hx
     have hx' : (0 : ℝ) < x.re := hx
-    have h := entry9_re_inv_two_mul_pos hx'
+    have h := entry9_re_inv_two_mul_pos_path hx'
     have h12 : ((1 / 2 : ℂ)).re = 1 / 2 := by simp
     have hre : (1 / (2 * x) + 1 / 2 : ℂ).re
       = (1 / (2 * x)).re + 1 / 2 := by
@@ -2200,11 +2410,11 @@ private lemma entry9_G_analyticOn :
   have ht0 : DifferentiableOn ℂ
     (fun x : ℂ => Complex.digamma (1 / (2 * x) + 1))
     {x : ℂ | 0 < x.re} :=
-    hdig.comp entry9_t0_differentiableOn hmem_t0
+    hdig.comp entry9_t0_differentiableOn_path hmem_t0
   have hs0 : DifferentiableOn ℂ
     (fun x : ℂ => Complex.digamma (1 / (2 * x) + 1 / 2))
     {x : ℂ | 0 < x.re} :=
-    hdig.comp entry9_s0_differentiableOn hmem_s0
+    hdig.comp entry9_s0_differentiableOn_path hmem_s0
   have hsub := ht0.sub hs0
   have hmul := hsub.const_mul (1 / 2 : ℂ)
   have hG : DifferentiableOn ℂ
@@ -2213,24 +2423,27 @@ private lemma entry9_G_analyticOn :
         Complex.digamma (1 / (2 * x) + 1 / 2)))
     {x : ℂ | 0 < x.re} := by
     simpa [mul_sub] using hmul
-  exact hG.analyticOnNhd entry9_isOpen_re_pos
+  exact hG.analyticOnNhd entry9_isOpen_re_pos_path
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_G_analyticOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_G_analyticOn := @_root_.entry9_G_analyticOn_path
+
 
 /--
 [entry9_hkey_all](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-private lemma entry9_hkey_all {x : ℂ} (hx : 0 < x.re) :
+private lemma entry9_hkey_all_path {x : ℂ} (hx : 0 < x.re) :
   (1 / 2 : ℂ) *
     (Complex.digamma (1 / (2 * x) + 1) -
       Complex.digamma (1 / (2 * x) + 1 / 2))
     = x * ∫ u in (0 : ℝ)..1, chapter8UnitPowRatio x u := by
-  have hF := entry9_F_analyticOn
-  have hG := entry9_G_analyticOn
-  have hU := entry9_preconnected_re_pos
+  have hF := entry9_F_analyticOn_path
+  have hG := entry9_G_analyticOn_path
+  have hU := entry9_preconnected_re_pos_path
   have h1_mem : (1 : ℂ) ∈ {x : ℂ | 0 < x.re} := by
     change (0 : ℝ) < (1 : ℂ).re
     rw [Complex.one_re]
@@ -2279,7 +2492,7 @@ private lemma entry9_hkey_all {x : ℂ} (hx : 0 < x.re) :
           have h2 := congrArg Complex.re hcon
           rwa [Complex.ofReal_re, Complex.one_re] at h2
         exact hne_real h1
-      have hEq_n := (entry9_real_hkey hxr_pos).symm
+      have hEq_n := (entry9_real_hkey_path hxr_pos).symm
       constructor
       · change (fun x : ℂ => x * ∫ t in (0 : ℝ)..1,
         chapter8UnitPowRatio x t)
@@ -2294,15 +2507,18 @@ private lemma entry9_hkey_all {x : ℂ} (hx : 0 < x.re) :
   simp only at hFG
   exact hFG.symm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[entry9_hkey_all](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.entry9_hkey_all := @_root_.entry9_hkey_all_path
+
 
 /--
 [Part1Ch8Entry9Qgamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch8_entry9_qgamma_digamma
+private lemma ramanujan_part1_ch8_entry9_qgamma_digamma_path
 -- given
   (x : ℂ)
   (hx : 0 < x.re) :
@@ -2316,32 +2532,35 @@ lemma ramanujan_part1_ch8_entry9_qgamma_digamma
       Complex.digamma (1 / x + 1) - (Real.log 2 : ℂ) +
         x * ∫ u in (0 : ℝ)..1, chapter8UnitPowRatio x u := by
 -- proof
-  refine ⟨entry9_x_ne_zero hx, entry9_intervalIntegrable hx, ?_, ?_, ?_, ?_⟩
+  refine ⟨entry9_x_ne_zero_path hx, entry9_intervalIntegrable_path hx, ?_, ?_, ?_, ?_⟩
   · intro u hu
-    exact entry9_one_add_unitPow_ne_Icc hx hu
-  · exact entry9_gamma_ne_one_div_two_mul_add hx
-  · exact entry9_gamma_ne_one_div_add hx
+    exact entry9_one_add_unitPow_ne_Icc_path hx hu
+  · exact entry9_gamma_ne_one_div_two_mul_add_path hx
+  · exact entry9_gamma_ne_one_div_add_path hx
   · have hdup := Complex.digamma_two_mul (s := 1 / (2 * x) + 1 / 2)
-    (entry9_two_mul_side hx)
-    rw [entry9_two_mul_lhs hx, entry9_two_mul_rhs] at hdup
+    (entry9_two_mul_side_path hx)
+    rw [entry9_two_mul_lhs_path hx, entry9_two_mul_rhs_path] at hdup
     have hlog2 : ((Real.log 2 : ℝ) : ℂ) = Complex.log 2 := by
       have h : ((Real.log 2 : ℝ) : ℂ) = Complex.log ((2 : ℝ) : ℂ) :=
         Complex.ofReal_log (by norm_num)
       rw [h]
       congr 1
-    have hkey := entry9_hkey_all hx
+    have hkey := entry9_hkey_all_path hx
     rw [hdup, hlog2]
     linear_combination hkey
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma
+/--
+[Part1Ch8Entry9Qgamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
+-/
+public abbrev MathlibExt.Analysis.Ramanujan.Part1Ch8.Entry9Qgamma.ramanujan_part1_ch8_entry9_qgamma_digamma := @_root_.ramanujan_part1_ch8_entry9_qgamma_digamma_path
+
 
 /--
 [Part1Ch8Entry9Qgamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch8Entry9Qgamma.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch8_entry9_qgamma
+private lemma ramanujan_part1_ch8_entry9_qgamma_path
 -- given
   (x : ℂ)
   (hx : 0 < x.re) :
@@ -2355,13 +2574,11 @@ lemma ramanujan_part1_ch8_entry9_qgamma
       chapter8Digamma (1 / x + 1) - (Real.log 2 : ℂ) +
         x * ∫ u in (0 : ℝ)..1, chapter8UnitPowRatio x u := by
 -- proof
-  have h := ramanujan_part1_ch8_entry9_qgamma_digamma x hx
+  have h := ramanujan_part1_ch8_entry9_qgamma_digamma_path x hx
   obtain ⟨hne0, hInt, hden, hG1, hG2, hdig⟩ := h
   refine ⟨hne0, hInt, hden, hG1, hG2, ?_⟩
-  simpa only [chapter8Digamma_eq_digamma] using hdig
-end
-
+  simpa only [main] using hdig
 
 
 -- created on 2026-10-10
--- updated on 2026-10-26
+-- updated on 2026-12-30

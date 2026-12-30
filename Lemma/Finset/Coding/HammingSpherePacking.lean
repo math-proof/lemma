@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.InformationTheory.HammingBall
-import Lemma.Real.HammingBall
-import Lean.Elab.Tactic.Omega
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.InformationTheory.HammingBall
+public import Lemma.Real.HammingBall
+public import Lean.Elab.Tactic.Omega
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Combinatorics.Coding.HammingSpherePacking
 
 /--
 [hamming_sphere_packing_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Coding/HammingSpherePacking.lean)
 -/
 @[path]
-lemma hamming_sphere_packing_bound
+private lemma main
   [Fintype α] [DecidableEq α]
   {n t : ℕ}
   {C : Finset (Fin n → α)}
@@ -71,8 +72,6 @@ lemma hamming_sphere_packing_bound
       Finset.card_le_card (Finset.subset_univ _)
     _ = (Fintype.card α) ^ n := hUniv
 
-end MathlibExt.Combinatorics.Coding.HammingSpherePacking
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,12 +1,10 @@
 module
-
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.BooleanFunctions.code.LindebergHybrid.Part2
-
-public section
-
+public import Notation.Analysis.Real.Numbers
 open MeasureTheory Measure Finset BigOperators ENNReal BooleanFourier
+public section
 
 
 namespace BooleanFourier
@@ -14,7 +12,7 @@ namespace BooleanFourier
 /--
 [hybridMeasure_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/LindebergHybrid.lean)
 -/
-public theorem hybridMeasure_zero
+theorem hybridMeasure_zero
   {n : ℕ} :
 -- imply
   hybridMeasure n 0 = Measure.pi (fun _ : Fin n => rademacherMeasure) := by
@@ -28,7 +26,7 @@ namespace BooleanFourier
 /--
 [hybridMeasure_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/LindebergHybrid.lean)
 -/
-public theorem hybridMeasure_n
+theorem hybridMeasure_n
   {n : ℕ} :
 -- imply
   hybridMeasure n n = GaussianHypercontractivity.stdGaussianMeasure n := by
@@ -45,7 +43,7 @@ namespace BooleanFourier
 /--
 [hybridExpectation_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/LindebergHybrid.lean)
 -/
-public theorem hybridExpectation_n
+theorem hybridExpectation_n
   {n : ℕ}
   {f : (Fin n → Bool) → ℝ}
   {Ψ : ℝ → ℝ} :
@@ -61,36 +59,35 @@ namespace BooleanFourier
 /--
 [pi_rademacher_eq_sum_dirac](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/LindebergHybrid.lean)
 -/
-public theorem pi_rademacher_eq_sum_dirac
+theorem pi_rademacher_eq_sum_dirac
   {n : ℕ} :
 -- imply
-  Measure.pi (fun _ : Fin n => rademacherMeasure) = ((2 : ENNReal)⁻¹ ^ n) • ∑ b : Fin n → Bool, Measure.dirac (boolToRealVec b) := by
+  Measure.pi (fun _ : Fin n => rademacherMeasure) = (2 : ℝ₊)⁻¹ ^ n • ∑ b : Fin n → Bool, Measure.dirac (boolToRealVec b) := by
 -- proof
   open Classical in
-  apply @Measure.pi_eq (Fin n) (fun _ => ℝ) _ _ (fun _ : Fin n => rademacherMeasure)
-    (fun _ => rademacherMeasure_sigmaFinite)
+  apply Measure.pi_eq (μ := fun _ : Fin n => rademacherMeasure)
   intro s hs
   simp only [Measure.smul_apply, smul_eq_mul]
   have hpi_meas : MeasurableSet (Set.univ.pi s) := MeasurableSet.univ_pi hs
   conv_lhs =>
     rw [show (∑ b : Fin n → Bool, Measure.dirac (boolToRealVec b)) (Set.univ.pi s) =
-      ∑ b : Fin n → Bool, (Measure.dirac (boolToRealVec b)) (Set.univ.pi s) from by
+      ∑ b : Fin n → Bool, (Measure.dirac (boolToRealVec b)) (Set.univ.pi s) by
       have : (∑ b : Fin n → Bool, Measure.dirac (boolToRealVec b)) =
         ∑ b ∈ Finset.univ, Measure.dirac (boolToRealVec b) := by simp
       rw [this, Measure.coe_finset_sum]; simp]
   simp only [Measure.dirac_apply' _ hpi_meas, Set.indicator_apply, Pi.one_apply,
     Set.mem_univ_pi, boolToRealVec]
   simp_rw [show ∀ x : Fin n → Bool,
-    (if ∀ i : Fin n, boolToReal (x i) ∈ s i then (1 : ENNReal) else 0) =
+    (if ∀ i : Fin n, boolToReal (x i) ∈ s i then (1 : ℝ₊) else 0) =
     ∏ i : Fin n, (if boolToReal (x i) ∈ s i then 1 else 0) from fun x => by
     rw [Finset.prod_boole]; simp]
   have swap : ∑ x : Fin n → Bool,
-    ∏ i : Fin n, (if boolToReal (x i) ∈ s i then (1 : ENNReal) else 0) =
+    ∏ i : Fin n, (if boolToReal (x i) ∈ s i then (1 : ℝ₊) else 0) =
     ∏ i : Fin n, ∑ b : Bool, (if boolToReal b ∈ s i then 1 else 0) := by
-    have h := @Finset.prod_univ_sum (Fin n) ENNReal _ _ (fun _ => Bool) _
-      (fun _ => Finset.univ) (fun i b => if boolToReal b ∈ s i then 1 else 0)
-    rw [Fintype.piFinset_univ] at h; exact h.symm
-  rw [swap, show (2 : ENNReal)⁻¹ ^ n = ∏ _i : Fin n, (2 : ENNReal)⁻¹ from by
+    have h := Finset.prod_univ_sum (t := fun _ : Fin n => Finset.univ)
+      (fun i b => if boolToReal b ∈ s i then (1 : ℝ₊) else 0)
+    simpa only [Fintype.piFinset_univ] using h.symm
+  rw [swap, show (2 : ℝ₊)⁻¹ ^ n = ∏ _ : Fin n, (2 : ℝ₊)⁻¹ by
     simp [Finset.prod_const]]
   rw [← Finset.prod_mul_distrib]
   congr 1; funext i
@@ -107,16 +104,16 @@ namespace BooleanFourier
 /--
 [integral_pi_rademacher](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/LindebergHybrid.lean)
 -/
-public theorem integral_pi_rademacher
+theorem integral_pi_rademacher
   {n : ℕ}
   {g : (Fin n → ℝ) → ℝ} :
 -- imply
-  ∫ z : Fin n → ℝ, g z ∂(Measure.pi (fun _ : Fin n => rademacherMeasure)) = (1 / (2 : ℝ) ^ n) * ∑ b : Fin n → Bool, g (boolToRealVec b) := by
+  ∫ z : Fin n → ℝ, g z ∂(Measure.pi (fun _ : Fin n => rademacherMeasure)) = 1 / (2 : ℝ) ^ n * ∑ b : Fin n → Bool, g (boolToRealVec b) := by
 -- proof
   rw [pi_rademacher_eq_sum_dirac]
   rw [integral_smul_measure]
   rw [show (∑ b : Fin n → Bool, Measure.dirac (boolToRealVec b)) =
-    ∑ b ∈ Finset.univ, Measure.dirac (boolToRealVec b) from by simp]
+    ∑ b ∈ Finset.univ, Measure.dirac (boolToRealVec b) by simp]
   rw [integral_finset_sum_measure (fun i _ => integrable_dirac (by simp))]
   simp only [integral_dirac]
   congr 1
@@ -129,7 +126,7 @@ namespace BooleanFourier
 /--
 [hybridExpectation_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/LindebergHybrid.lean)
 -/
-public theorem hybridExpectation_zero
+theorem hybridExpectation_zero
   {n : ℕ}
   {f : (Fin n → Bool) → ℝ}
   {Ψ : ℝ → ℝ} :
@@ -143,7 +140,7 @@ public theorem hybridExpectation_zero
   apply Finset.sum_congr rfl
   intro b _
   congr 1
-  exact multilinearExtension_eq_on_boolToReal f b
+  exact multilinearExtension_eq_on_boolToReal (f := f) (b := b)
 
 end BooleanFourier
 
@@ -152,19 +149,18 @@ namespace BooleanFourier
 /--
 [lindeberg_telescoping](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/LindebergHybrid.lean)
 -/
-public theorem lindeberg_telescoping
+theorem lindeberg_telescoping
   {n : ℕ}
   {f : (Fin n → Bool) → ℝ}
   {Ψ : ℝ → ℝ} :
 -- imply
   booleanExpectation f Ψ - gaussianExpectation f Ψ = ∑ k : Fin n, (hybridExpectation f Ψ k.val - hybridExpectation f Ψ (k.val + 1)) := by
 -- proof
-  rw [← hybridExpectation_zero f Ψ, ← hybridExpectation_n f Ψ]
+  rw [← hybridExpectation_zero (f := f) (Ψ := Ψ), ← hybridExpectation_n (f := f) (Ψ := Ψ)]
   rw [Fin.sum_univ_eq_sum_range
     (fun i => hybridExpectation f Ψ i - hybridExpectation f Ψ (i + 1)) n]
   exact (Finset.sum_range_sub' (fun i => hybridExpectation f Ψ i) n).symm
 end BooleanFourier
-
 
 
 -- created on 2026-10-23

@@ -1,34 +1,39 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.FourierAnalysis.code.CentralLimitTheorem
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.FourierAnalysis.code.CentralLimitTheorem
 open CentralLimitTheorem
 open Complex Finset
 open MeasureTheory ProbabilityTheory Filter
 open scoped Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CentralLimitTheorem
 
 /--
 [norm_ofReal_mul_I](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
 -/
 @[path]
-lemma norm_ofReal_mul_I
+private lemma main
   {x : ℝ} :
 -- imply
   ‖(↑x * I : ℂ)‖ = |x| := by
 -- proof
   rw [norm_mul, norm_real, norm_I, mul_one, Real.norm_eq_abs]
 
-end CentralLimitTheorem
 
-namespace CentralLimitTheorem
+/--
+[norm_ofReal_mul_I](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
+-/
+public abbrev CentralLimitTheorem.norm_ofReal_mul_I := @_root_.main
+
+
 
 /--
 [expTaylorRemainder_le_cube](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
 -/
 @[path]
-lemma expTaylorRemainder_le_cube
+private lemma expTaylorRemainder_le_cube_path
   {x : ℝ}
 -- given
   (hx : |x| ≤ 1) :
@@ -41,23 +46,27 @@ lemma expTaylorRemainder_le_cube
     simp [sum_range_succ, Nat.factorial]
     ring
   rw [key]
-  have hix : ‖(↑x * I : ℂ)‖ ≤ 1 := by rw [norm_ofReal_mul_I]; exact hx
+  have hix : ‖(↑x * I : ℂ)‖ ≤ 1 := by rw [main]; exact hx
   have h := exp_bound hix (n := 3) (by norm_num)
-  rw [norm_ofReal_mul_I] at h
+  rw [main] at h
   calc ‖cexp (↑x * I) - ∑ m ∈ range 3, (↑x * I) ^ m / ↑m.factorial‖
     ≤ |x| ^ 3 * ((4 : ℝ) * ((6 : ℝ) * 3)⁻¹) := h
     _ ≤ |x| ^ 3 * 1 := by gcongr; norm_num
     _ = |x| ^ 3 := mul_one _
 
-end CentralLimitTheorem
 
-namespace CentralLimitTheorem
+/--
+[expTaylorRemainder_le_cube](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
+-/
+public abbrev CentralLimitTheorem.expTaylorRemainder_le_cube := @_root_.expTaylorRemainder_le_cube_path
+
+
 
 /--
 [expTaylorRemainder_le_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
 -/
 @[path]
-lemma expTaylorRemainder_le_sq
+private lemma expTaylorRemainder_le_sq_path
   {x : ℝ}
 -- given
   (hx : 1 ≤ |x|) :
@@ -75,19 +84,23 @@ lemma expTaylorRemainder_le_sq
     _ = ‖cexp (↑x * I)‖ + ‖(1 : ℂ)‖ + ‖(↑x * I : ℂ)‖ + ‖((↑x * I) ^ 2 / 2 : ℂ)‖ := by
       ring
     _ = 2 + |x| + |x| ^ 2 / 2 := by
-      rw [hexp, norm_one, norm_ofReal_mul_I, norm_div, norm_pow, norm_ofReal_mul_I, norm_ofNat]
+      rw [hexp, norm_one, main, norm_div, norm_pow, main, norm_ofNat]
       ring
     _ ≤ 4 * |x| ^ 2 := by nlinarith [sq_nonneg (|x| - 1)]
 
-end CentralLimitTheorem
 
-namespace CentralLimitTheorem
+/--
+[expTaylorRemainder_le_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
+-/
+public abbrev CentralLimitTheorem.expTaylorRemainder_le_sq := @_root_.expTaylorRemainder_le_sq_path
+
+
 
 /--
 [expTaylorRemainder_le_min](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
 -/
 @[path]
-lemma expTaylorRemainder_le_min
+private lemma expTaylorRemainder_le_min_path
   {x : ℝ} :
 -- imply
   ‖expTaylorRemainder x‖ ≤ 4 * min (|x| ^ 2) (|x| ^ 3) := by
@@ -100,7 +113,7 @@ lemma expTaylorRemainder_le_min
         _ ≤ |x| ^ 2 * 1 := by gcongr
         _ = |x| ^ 2 := mul_one _
     rw [hmin]
-    calc ‖expTaylorRemainder x‖ ≤ |x| ^ 3 := expTaylorRemainder_le_cube hx
+    calc ‖expTaylorRemainder x‖ ≤ |x| ^ 3 := expTaylorRemainder_le_cube_path hx
       _ ≤ 1 * |x| ^ 3 := (one_mul _).symm.le
       _ ≤ 4 * |x| ^ 3 := by gcongr; norm_num
   ·
@@ -111,17 +124,21 @@ lemma expTaylorRemainder_le_min
         _ ≤ |x| ^ 2 * |x| := by gcongr
         _ = |x| ^ 3 := by ring
     rw [hmin]
-    exact expTaylorRemainder_le_sq hx'
+    exact expTaylorRemainder_le_sq_path hx'
 
-end CentralLimitTheorem
 
-namespace CentralLimitTheorem
+/--
+[expTaylorRemainder_le_min](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
+-/
+public abbrev CentralLimitTheorem.expTaylorRemainder_le_min := @_root_.expTaylorRemainder_le_min_path
+
+
 
 /--
 [min_pow_le_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
 -/
 @[path]
-lemma min_pow_le_rpow
+private lemma min_pow_le_rpow_path
   {x : ℝ}
   {α : ℝ}
 -- given
@@ -143,15 +160,19 @@ lemma min_pow_le_rpow
         apply Real.rpow_le_rpow_of_exponent_le hx'
         push_cast; linarith
 
-end CentralLimitTheorem
 
-namespace CentralLimitTheorem
+/--
+[min_pow_le_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
+-/
+public abbrev CentralLimitTheorem.min_pow_le_rpow := @_root_.min_pow_le_rpow_path
+
+
 
 /--
 [expTaylorRemainder_le_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
 -/
 @[path]
-lemma expTaylorRemainder_le_rpow
+private lemma expTaylorRemainder_le_rpow_path
   {x : ℝ}
   {α : ℝ}
 -- given
@@ -161,20 +182,24 @@ lemma expTaylorRemainder_le_rpow
   ‖expTaylorRemainder x‖ ≤ 4 * |x| ^ (2 + α) := by
 -- proof
   calc ‖expTaylorRemainder x‖
-    ≤ 4 * min (|x| ^ 2) (|x| ^ 3) := expTaylorRemainder_le_min
+    ≤ 4 * min (|x| ^ 2) (|x| ^ 3) := expTaylorRemainder_le_min_path
     _ ≤ 4 * |x| ^ (2 + α) := by
       gcongr
-      exact min_pow_le_rpow hα1 hα2
+      exact min_pow_le_rpow_path hα1 hα2
 
-end CentralLimitTheorem
 
-namespace CentralLimitTheorem
+/--
+[expTaylorRemainder_le_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
+-/
+public abbrev CentralLimitTheorem.expTaylorRemainder_le_rpow := @_root_.expTaylorRemainder_le_rpow_path
+
+
 
 /--
 [memLp_two_of_higher_moment](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
 -/
 @[path]
-lemma memLp_two_of_higher_moment
+private lemma memLp_two_of_higher_moment_path
   {Ω : Type*} [MeasurableSpace Ω]
   {P : Measure Ω} [IsFiniteMeasure P]
   {X : Ω → ℝ}
@@ -189,15 +214,19 @@ lemma memLp_two_of_higher_moment
   rw [show (2 : ENNReal) = ENNReal.ofReal 2 from by norm_num]
   exact ENNReal.ofReal_le_ofReal (by linarith)
 
-end CentralLimitTheorem
 
-namespace CentralLimitTheorem
+/--
+[memLp_two_of_higher_moment](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
+-/
+public abbrev CentralLimitTheorem.memLp_two_of_higher_moment := @_root_.memLp_two_of_higher_moment_path
+
+
 
 /--
 [central_limit_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/CentralLimitTheorem.lean)
 -/
 @[path]
-lemma central_limit_theorem
+private lemma central_limit_theorem_path
   {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'}
   [IsProbabilityMeasure P] [IsProbabilityMeasure P']
@@ -214,9 +243,8 @@ lemma central_limit_theorem
   TendstoInDistribution (fun (n : ℕ) ω ↦ (√↑n)⁻¹ * (∑ k ∈ Finset.range n, X k ω - ↑n * P[X 0])) atTop Y (fun _ ↦ P) P' := by
 -- proof
   exact tendstoInDistribution_inv_sqrt_mul_sum_sub hY
-    (memLp_two_of_higher_moment hα hLp) hindep hident
-
-end CentralLimitTheorem
+    (memLp_two_of_higher_moment_path hα hLp) hindep hident
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

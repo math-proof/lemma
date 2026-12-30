@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec8Blowup.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec8Blowup.Part2
 open Lec8Blowup
 open scoped LinearAlgebra.Projectivization
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Lec8Blowup
 
 /--
 [blowupEquations_iff_mem_span](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
 -/
 @[path]
-lemma blowupEquations_iff_mem_span
+private lemma main
   [Field k]
   {n : ℕ}
   {x y : Fin n → k}
@@ -37,15 +38,19 @@ lemma blowupEquations_iff_mem_span
     simp only [Pi.smul_apply, smul_eq_mul]
     ring
 
-end Lec8Blowup
 
-namespace Lec8Blowup
+/--
+[blowupEquations_iff_mem_span](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
+-/
+public abbrev Lec8Blowup.blowupEquations_iff_mem_span := @_root_.main
+
+
 
 /--
 [mem_blowupAffineOrigin_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
 -/
 @[path]
-lemma mem_blowupAffineOrigin_iff
+private lemma mem_blowupAffineOrigin_iff_path
   [Field k]
   {n : ℕ}
   {k : Type*}
@@ -57,17 +62,21 @@ lemma mem_blowupAffineOrigin_iff
 -- proof
   simp only [BlowupAffineOrigin, Set.mem_setOf_eq,
     Projectivization.submodule_eq_span_rep]
-  exact (blowupEquations_iff_mem_span p.2.rep_nonzero).symm
+  exact (main p.2.rep_nonzero).symm
 
-end Lec8Blowup
 
-namespace Lec8Blowup
+/--
+[mem_blowupAffineOrigin_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
+-/
+public abbrev Lec8Blowup.mem_blowupAffineOrigin_iff := @_root_.mem_blowupAffineOrigin_iff_path
+
+
 
 /--
 [nonzero_mem_blowupAffineOrigin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
 -/
 @[path]
-lemma nonzero_mem_blowupAffineOrigin
+private lemma nonzero_mem_blowupAffineOrigin_path
   [Field k]
   {n : ℕ}
   {x : Fin n → k}
@@ -79,13 +88,18 @@ lemma nonzero_mem_blowupAffineOrigin
   simp only [BlowupAffineOrigin, Set.mem_setOf_eq, Projectivization.submodule_mk]
   exact Submodule.mem_span_singleton_self x
 
-end Lec8Blowup
+
+/--
+[nonzero_mem_blowupAffineOrigin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
+-/
+public abbrev Lec8Blowup.nonzero_mem_blowupAffineOrigin := @_root_.nonzero_mem_blowupAffineOrigin_path
+
 
 /--
 [Projectivization.submodule_eq_span_rep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
 -/
 @[path]
-private lemma submodule_eq_span_rep_eq
+private lemma submodule_eq_span_rep_eq_path
   [Field k]
   {n : ℕ}
   {v : ℙ k (Fin n → k)} :
@@ -94,11 +108,17 @@ private lemma submodule_eq_span_rep_eq
 -- proof
   apply Lec8Blowup.Projectivization.submodule_eq_span_rep v
 
+
+/--
+[Projectivization.submodule_eq_span_rep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
+-/
+public abbrev submodule_eq_span_rep_eq := @_root_.submodule_eq_span_rep_eq_path
+
 /--
 [proj_unique_of_nonzero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
 -/
 @[path]
-private lemma proj_unique_of_nonzero_eq
+private lemma proj_unique_of_nonzero_eq_path
   [Field k]
   {n : ℕ}
   {x : Fin n → k}
@@ -111,11 +131,17 @@ private lemma proj_unique_of_nonzero_eq
 -- proof
   apply Lec8Blowup.proj_unique_of_nonzero hx l hmem
 
+
+/--
+[proj_unique_of_nonzero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
+-/
+public abbrev proj_unique_of_nonzero_eq := @_root_.proj_unique_of_nonzero_eq_path
+
 /--
 [zero_mem_blowupAffineOrigin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8Blowup.lean)
 -/
 @[path]
-private lemma zero_mem_blowupAffineOrigin_eq
+private lemma zero_mem_blowupAffineOrigin_eq_path
   [Field k]
   {n : ℕ}
   {l : ℙ k (Fin n → k)} :
@@ -126,3 +152,4 @@ private lemma zero_mem_blowupAffineOrigin_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

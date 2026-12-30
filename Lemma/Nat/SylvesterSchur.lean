@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.SylvesterSchur.ErdosKey
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.SylvesterSchur.ErdosKey
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat
 
 /--
 [exists_prime_gt_and_dvd_ascFactorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur.lean)
 -/
 @[path]
-lemma exists_prime_gt_and_dvd_ascFactorial
+private lemma main
   {n k : ℕ}
 -- given
   (hk : 0 < k)
@@ -25,8 +26,6 @@ lemma exists_prime_gt_and_dvd_ascFactorial
   rw [Nat.ascFactorial_eq_prod_range]
   exact hi_dvd.trans (Finset.dvd_prod_of_mem _ (Finset.mem_range.mpr hi_lt))
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

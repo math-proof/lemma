@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.InvariantTheoryLemmas
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.InvariantTheoryLemmas
 open MvPolynomial Finset
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [reynolds_maps_to_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma reynolds_maps_to_invariants
+private lemma main
   [Field k]
   [CharZero k]
 -- given
@@ -28,11 +31,17 @@ lemma reynolds_maps_to_invariants
     rw [map_mul]
     rfl
 
+
+/--
+[reynolds_maps_to_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev reynolds_maps_to_invariants := @_root_.main
+
 /--
 [reynolds_identity_on_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma reynolds_identity_on_invariants
+private lemma reynolds_identity_on_invariants_path
   [Field k]
   [CharZero k]
 -- given
@@ -58,11 +67,17 @@ variable {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
   (algAct : G →* (MvPolynomial ι k ≃ₐ[k] MvPolynomial ι k))
 
+
+/--
+[reynolds_identity_on_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev reynolds_identity_on_invariants := @_root_.reynolds_identity_on_invariants_path
+
 /--
 [reynolds_mul_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma reynolds_mul_invariant
+private lemma reynolds_mul_invariant_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -88,11 +103,17 @@ lemma reynolds_mul_invariant
   congr 1
   rw [map_mul, hf g]
 
+
+/--
+[reynolds_mul_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev reynolds_mul_invariant := @_root_.reynolds_mul_invariant_path
+
 /--
 [invariant_subalgebra_generated_by_ideal_generators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma invariant_subalgebra_generated_by_ideal_generators
+private lemma invariant_subalgebra_generated_by_ideal_generators_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -147,15 +168,15 @@ lemma invariant_subalgebra_generated_by_ideal_generators
       obtain ⟨s, hs, hs_deg⟩ := h_coeff_deg q hq_in_span hq_ne
       let a : Fin r → MvPolynomial ι k := fun i => reynoldsOperator algAct (s i)
       have ha_inv : ∀ i, a i ∈ polynomialInvariantSubalgebra k G ι algAct :=
-        fun i => reynolds_maps_to_invariants algAct (s i)
+        fun i => main algAct (s i)
       have ha_eq : q = ∑ i : Fin r, a i * f i := by
         have h1 : reynoldsOperator algAct q = q :=
-          reynolds_identity_on_invariants algAct q hq
+          reynolds_identity_on_invariants_path algAct q hq
         rw [← h1, hs]
         simp only [map_sum, a]
         congr 1
         funext i
-        exact reynolds_mul_invariant algAct (s i) (f i) (hf_inv i)
+        exact reynolds_mul_invariant_path algAct (s i) (f i) (hf_inv i)
       have reynolds_deg_le : ∀ (p : MvPolynomial ι k),
         (reynoldsOperator algAct p).totalDegree ≤ p.totalDegree := by
         intro p₀
@@ -194,11 +215,17 @@ lemma invariant_subalgebra_generated_by_ideal_generators
     obtain ⟨i, rfl⟩ := hx
     exact hf_inv i
 
+
+/--
+[invariant_subalgebra_generated_by_ideal_generators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev invariant_subalgebra_generated_by_ideal_generators := @_root_.invariant_subalgebra_generated_by_ideal_generators_path
+
 /--
 [normPoly_eval_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma normPoly_eval_self
+private lemma normPoly_eval_self_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -211,11 +238,17 @@ lemma normPoly_eval_self
   apply Finset.prod_eq_zero (Finset.mem_univ (1 : G))
   simp [map_one]
 
+
+/--
+[normPoly_eval_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev normPoly_eval_self := @_root_.normPoly_eval_self_path
+
 /--
 [normPoly_monic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma normPoly_monic
+private lemma normPoly_monic_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -226,11 +259,17 @@ lemma normPoly_monic
   simp only [normPoly]
   exact Polynomial.monic_prod_of_monic _ _ (fun g _ => Polynomial.monic_X_sub_C _)
 
+
+/--
+[normPoly_monic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev normPoly_monic := @_root_.normPoly_monic_path
+
 /--
 [normPoly_coeff_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma normPoly_coeff_invariant
+private lemma normPoly_coeff_invariant_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -257,11 +296,17 @@ lemma normPoly_coeff_invariant
     show (algAct h) ((algAct g) x) = (algAct (h * g)) x
     rw [map_mul]; rfl
 
+
+/--
+[normPoly_coeff_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev normPoly_coeff_invariant := @_root_.normPoly_coeff_invariant_path
+
 /--
 [normPoly_coeffs_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma normPoly_coeffs_subset
+private lemma normPoly_coeffs_subset_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -274,13 +319,19 @@ lemma normPoly_coeffs_subset
   simp only [Finset.coe_image, Set.mem_image] at hc
   obtain ⟨n, _, rfl⟩ := hc
   intro g
-  exact normPoly_coeff_invariant algAct x n g
+  exact normPoly_coeff_invariant_path algAct x n g
+
+
+/--
+[normPoly_coeffs_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev normPoly_coeffs_subset := @_root_.normPoly_coeffs_subset_path
 
 /--
 [isIntegral_over_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma isIntegral_over_invariants
+private lemma isIntegral_over_invariants_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -289,23 +340,29 @@ lemma isIntegral_over_invariants
   IsIntegral (polynomialInvariantSubalgebra k G ι algAct) x := by
 -- proof
   let SR := (polynomialInvariantSubalgebra k G ι algAct).toSubring
-  let p_sub := (normPoly algAct x).toSubring SR (normPoly_coeffs_subset algAct x)
+  let p_sub := (normPoly algAct x).toSubring SR (normPoly_coeffs_subset_path algAct x)
   refine ⟨p_sub, ?_, ?_⟩
   · rw [Polynomial.monic_toSubring]
-    exact normPoly_monic algAct x
+    exact normPoly_monic_path algAct x
   · rw [Polynomial.eval₂_eq_eval_map]
     have h_eq_map : Polynomial.map (algebraMap ↥(polynomialInvariantSubalgebra k G ι algAct)
       (MvPolynomial ι k)) p_sub = normPoly algAct x := by
-      have h1 := Polynomial.map_toSubring (normPoly algAct x) SR (normPoly_coeffs_subset algAct x)
+      have h1 := Polynomial.map_toSubring (normPoly algAct x) SR (normPoly_coeffs_subset_path algAct x)
       convert h1 using 1
     rw [h_eq_map]
-    exact normPoly_eval_self algAct x
+    exact normPoly_eval_self_path algAct x
+
+
+/--
+[isIntegral_over_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev isIntegral_over_invariants := @_root_.isIntegral_over_invariants_path
 
 /--
 [invariant_subalgebra_fg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma invariant_subalgebra_fg
+private lemma invariant_subalgebra_fg_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k] :
@@ -313,7 +370,7 @@ lemma invariant_subalgebra_fg
   (polynomialInvariantSubalgebra k G ι algAct).FG := by
 -- proof
   have h_int : Algebra.IsIntegral (polynomialInvariantSubalgebra k G ι algAct) (MvPolynomial ι k) :=
-    ⟨fun x => isIntegral_over_invariants algAct x⟩
+    ⟨fun x => isIntegral_over_invariants_path algAct x⟩
   have h_ft : Algebra.FiniteType (↥(polynomialInvariantSubalgebra k G ι algAct)) (MvPolynomial ι k) :=
     Algebra.FiniteType.of_restrictScalars_finiteType k _ _
   have h_mf : Module.Finite (↥(polynomialInvariantSubalgebra k G ι algAct)) (MvPolynomial ι k) :=
@@ -327,11 +384,17 @@ lemma invariant_subalgebra_fg
 end Lemma11_1
 section Remark11_2
 
+
+/--
+[invariant_subalgebra_fg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev invariant_subalgebra_fg := @_root_.invariant_subalgebra_fg_path
+
 /--
 [hilbert_noether_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma hilbert_noether_lemma
+private lemma hilbert_noether_lemma_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -404,11 +467,17 @@ variable {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
   (ρ : G →* V ≃ₗ[k] V)
   (algAct : G →* (MvPolynomial ι k ≃ₐ[k] MvPolynomial ι k))
 
+
+/--
+[hilbert_noether_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev hilbert_noether_lemma := @_root_.hilbert_noether_lemma_path
+
 /--
 [reynolds_diff_of_groupDiff_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma reynolds_diff_of_groupDiff_mem
+private lemma reynolds_diff_of_groupDiff_mem_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -448,11 +517,17 @@ lemma reynolds_diff_of_groupDiff_mem
   rw [Algebra.smul_def, MvPolynomial.algebraMap_eq]
   exact Ideal.mul_mem_left I _ (I.sum_mem (fun w _ => h_all w))
 
+
+/--
+[reynolds_diff_of_groupDiff_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev reynolds_diff_of_groupDiff_mem := @_root_.reynolds_diff_of_groupDiff_mem_path
+
 /--
 [positiveInvariantIdeal_stable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma positiveInvariantIdeal_stable
+private lemma positiveInvariantIdeal_stable_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -478,11 +553,17 @@ lemma positiveInvariantIdeal_stable
     exact Ideal.subset_span hy
   exact hmem (Ideal.mem_map_of_mem _ hf)
 
+
+/--
+[positiveInvariantIdeal_stable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev positiveInvariantIdeal_stable := @_root_.positiveInvariantIdeal_stable_path
+
 /--
 [list_prod_diff_mem_ideal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma list_prod_diff_mem_ideal
+private lemma list_prod_diff_mem_ideal_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -512,11 +593,17 @@ lemma list_prod_diff_mem_ideal
     rw [key]
     exact I.add_mem (hstable σ _ hrest) hσ
 
+
+/--
+[list_prod_diff_mem_ideal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev list_prod_diff_mem_ideal := @_root_.list_prod_diff_mem_ideal_path
+
 /--
 [algHom_sub_dvd_of_X_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma algHom_sub_dvd_of_X_dvd
+private lemma algHom_sub_dvd_of_X_dvd_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -543,11 +630,17 @@ lemma algHom_sub_dvd_of_X_dvd
       simp only [map_mul]; ring
     rw [key]; exact dvd_add ((hX i).mul_left _) (ih.mul_right _)
 
+
+/--
+[algHom_sub_dvd_of_X_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev algHom_sub_dvd_of_X_dvd := @_root_.algHom_sub_dvd_of_X_dvd_path
+
 /--
 [reynolds_invariant_pos_deg_mem_positiveInvariantIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma reynolds_invariant_pos_deg_mem_positiveInvariantIdeal
+private lemma reynolds_invariant_pos_deg_mem_positiveInvariantIdeal_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -567,7 +660,7 @@ lemma reynolds_invariant_pos_deg_mem_positiveInvariantIdeal
 -- proof
   set R := reynoldsOperator algAct (g ⟨0, hm_pos⟩) with hR_def
   have hR_inv : R ∈ polynomialInvariantSubalgebra k G ι algAct :=
-    reynolds_maps_to_invariants algAct (g ⟨0, hm_pos⟩)
+    main algAct (g ⟨0, hm_pos⟩)
   by_cases h0 : R = 0
   · rw [h0]; exact Ideal.zero_mem _
   · by_cases hdeg : R.totalDegree > 0
@@ -607,7 +700,7 @@ lemma reynolds_invariant_pos_deg_mem_positiveInvariantIdeal
         rw [map_sum] at h1
         convert h1 using 1
         congr 1; funext i
-        exact (reynolds_mul_invariant algAct (g i) (F i) (hF_inv i)).symm
+        exact (reynolds_mul_invariant_path algAct (g i) (F i) (hF_inv i)).symm
       have h_split : R * F ⟨0, hm_pos⟩ +
         ∑ j : {j : Fin m // j ≠ ⟨0, hm_pos⟩},
           reynoldsOperator algAct (g j.val) * F j.val = 0 := by
@@ -627,7 +720,7 @@ lemma reynolds_invariant_pos_deg_mem_positiveInvariantIdeal
         · apply (polynomialInvariantSubalgebra k G ι algAct).neg_mem
           show ∀ g₀ : G, (algAct g₀) (MvPolynomial.C r⁻¹) = MvPolynomial.C r⁻¹
           intro g₀; exact AlgEquiv.commutes (algAct g₀) r⁻¹
-        · exact reynolds_maps_to_invariants algAct (g j.val)
+        · exact main algAct (g j.val)
       ·
         have hC_ne : (MvPolynomial.C r : MvPolynomial ι k) ≠ 0 := by
           intro h
@@ -654,11 +747,17 @@ variable {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
   (ρ : G →* V ≃ₗ[k] V)
   (algAct : G →* (MvPolynomial ι k ≃ₐ[k] MvPolynomial ι k))
 
+
+/--
+[reynolds_invariant_pos_deg_mem_positiveInvariantIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev reynolds_invariant_pos_deg_mem_positiveInvariantIdeal := @_root_.reynolds_invariant_pos_deg_mem_positiveInvariantIdeal_path
+
 /--
 [pderiv_aeval_chain_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma pderiv_aeval_chain_rule
+private lemma pderiv_aeval_chain_rule_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -701,11 +800,17 @@ lemma pderiv_aeval_chain_rule
       rw [Finset.sum_ite_eq' _ i]; exact if_pos (Finset.mem_univ _)
     · rw [Finset.sum_mul]; congr 1; ext j; ring
 
+
+/--
+[pderiv_aeval_chain_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev pderiv_aeval_chain_rule := @_root_.pderiv_aeval_chain_rule_path
+
 /--
 [sum_X_mul_pderiv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma sum_X_mul_pderiv_eq
+private lemma sum_X_mul_pderiv_eq_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -753,11 +858,17 @@ variable {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
   (algAct : G →* (MvPolynomial ι k ≃ₐ[k] MvPolynomial ι k))
 
+
+/--
+[sum_X_mul_pderiv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev sum_X_mul_pderiv_eq := @_root_.sum_X_mul_pderiv_eq_path
+
 /--
 [eval_algAct_eq_eval_actPoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma eval_algAct_eq_eval_actPoint
+private lemma eval_algAct_eq_eval_actPoint_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -778,11 +889,17 @@ lemma eval_algAct_eq_eval_actPoint
     · intro i; simp only [RingHom.comp_apply, MvPolynomial.eval_X]; rfl
   exact RingHom.congr_fun key f
 
+
+/--
+[eval_algAct_eq_eval_actPoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev eval_algAct_eq_eval_actPoint := @_root_.eval_algAct_eq_eval_actPoint_path
+
 /--
 [mv_polynomial_disjoint_separation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma mv_polynomial_disjoint_separation
+private lemma mv_polynomial_disjoint_separation_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -828,11 +945,17 @@ lemma mv_polynomial_disjoint_separation
       simp only [p, map_prod, map_sub, map_one]
       exact Finset.prod_eq_one (fun s _ => by simp [hψ_zero s w hw])⟩
 
+
+/--
+[mv_polynomial_disjoint_separation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
+-/
+public abbrev mv_polynomial_disjoint_separation := @_root_.mv_polynomial_disjoint_separation_path
+
 /--
 [maximal_ideals_invariants_bij_orbits](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InvariantTheoryLemmas.lean)
 -/
 @[path]
-lemma maximal_ideals_invariants_bij_orbits
+private lemma maximal_ideals_invariants_bij_orbits_path
   [Field k]
   [CharZero k]
   [IsAlgClosed k]
@@ -871,11 +994,11 @@ lemma maximal_ideals_invariants_bij_orbits
         have h1 : ∀ f, MvPolynomial.eval u ((algAct g₁) f) =
           MvPolynomial.eval w f := by
           intro f
-          rw [eval_algAct_eq_eval_actPoint algAct g₁ u f, hg₁]
+          rw [eval_algAct_eq_eval_actPoint_path algAct g₁ u f, hg₁]
         have h2 : ∀ f, MvPolynomial.eval v ((algAct g₂) f) =
           MvPolynomial.eval w f := by
           intro f
-          rw [eval_algAct_eq_eval_actPoint algAct g₂ v f, hg₂]
+          rw [eval_algAct_eq_eval_actPoint_path algAct g₂ v f, hg₂]
         have step1 : (algAct (g₂ * g₁⁻¹)) (MvPolynomial.X i) =
           (algAct g₂) ((algAct g₁⁻¹) (MvPolynomial.X i)) := by
           rw [map_mul algAct]; rfl
@@ -888,10 +1011,10 @@ lemma maximal_ideals_invariants_bij_orbits
       obtain ⟨i, hi⟩ := h_not_orbit (g₂ * g₁⁻¹)
       exact hi (this i)
     obtain ⟨h, h_vanish, h_one⟩ :=
-      mv_polynomial_disjoint_separation orbitV orbitU h_disj
+      mv_polynomial_disjoint_separation_path orbitV orbitU h_disj
     let Rh := reynoldsOperator algAct h
     have hRh_inv : Rh ∈ polynomialInvariantSubalgebra k G ι algAct :=
-      reynolds_maps_to_invariants algAct h
+      main algAct h
     have hRh_v : MvPolynomial.eval v Rh = 0 := by
       simp only [Rh, reynoldsOperator, LinearMap.coe_mk, AddHom.coe_mk]
       have heval_smul : MvPolynomial.eval v ((Fintype.card G : k)⁻¹ •
@@ -903,7 +1026,7 @@ lemma maximal_ideals_invariants_bij_orbits
       have hsum : ∑ g : G, MvPolynomial.eval v ((algAct g) h) = 0 := by
         apply Finset.sum_eq_zero
         intro g _
-        rw [eval_algAct_eq_eval_actPoint algAct g v h]
+        rw [eval_algAct_eq_eval_actPoint_path algAct g v h]
         apply h_vanish
         simp only [orbitV, Finset.mem_image, Finset.mem_univ, true_and]
         exact ⟨g, rfl⟩
@@ -922,7 +1045,7 @@ lemma maximal_ideals_invariants_bij_orbits
           ∑ _g : G, (1 : k) := by
           apply Finset.sum_congr rfl
           intro g _
-          rw [eval_algAct_eq_eval_actPoint algAct g u h]
+          rw [eval_algAct_eq_eval_actPoint_path algAct g u h]
           apply h_one
           simp only [orbitU, Finset.mem_image, Finset.mem_univ, true_and]
           exact ⟨g, rfl⟩
@@ -935,7 +1058,7 @@ lemma maximal_ideals_invariants_bij_orbits
   ·
     intro ⟨g, hg⟩ f hf
     have h1 : MvPolynomial.eval v ((algAct g) f) = MvPolynomial.eval u f := by
-      rw [eval_algAct_eq_eval_actPoint algAct g v f]
+      rw [eval_algAct_eq_eval_actPoint_path algAct g v f]
       have : (fun i => MvPolynomial.eval v ((algAct g) (MvPolynomial.X i))) = u :=
         funext hg
       rw [this]
@@ -951,3 +1074,4 @@ variable {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

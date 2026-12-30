@@ -1,20 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.SylvesterSchur.PrimeCounting
-import Lemma.Nat.SylvesterSchur.ChooseFactorization
-import Lemma.Nat.SylvesterSchur.ErdosLayers
-import Lemma.Nat.SylvesterSchur.ErdosPowerBounds
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.SylvesterSchur.PrimeCounting
+public import Lemma.Nat.SylvesterSchur.ChooseFactorization
+public import Lemma.Nat.SylvesterSchur.ErdosLayers
+public import Lemma.Nat.SylvesterSchur.ErdosPowerBounds
 open Nat
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [three_mul_choose_two_mul_add_le_two_mul_choose_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma three_mul_choose_two_mul_add_le_two_mul_choose_succ
+private lemma main
   {n i : ℕ} (hi : i + 1 ≤ n) :
   3 * Nat.choose (2 * n + i) n ≤ 2 * Nat.choose (2 * n + i + 1) n := by
   have hchoose :
@@ -35,15 +36,18 @@ private lemma three_mul_choose_two_mul_add_le_two_mul_choose_succ
         rw [← hchoose]
     _ = (2 * Nat.choose (2 * n + i + 1) n) * (n + i + 1) := by ring
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[three_mul_choose_two_mul_add_le_two_mul_choose_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.three_mul_choose_two_mul_add_le_two_mul_choose_succ := @_root_.main
+
 
 /--
 [three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add
+private lemma three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add_path
   {n i : ℕ} (hi : i ≤ n) :
   3 ^ i * Nat.centralBinom n ≤ 2 ^ i * Nat.choose (2 * n + i) n := by
   induction i with
@@ -55,7 +59,7 @@ private lemma three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add
       have hratio :
           3 * Nat.choose (2 * n + i) n ≤
             2 * Nat.choose (2 * n + i + 1) n :=
-        three_mul_choose_two_mul_add_le_two_mul_choose_succ hi
+        main hi
       calc
         3 ^ (i + 1) * Nat.centralBinom n
             = 3 * (3 ^ i * Nat.centralBinom n) := by ring
@@ -66,30 +70,36 @@ private lemma three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add
           Nat.mul_le_mul_left _ hratio
         _ = 2 ^ (i + 1) * Nat.choose (2 * n + (i + 1)) n := by ring_nf
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add := @_root_.three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add_path
+
 
 /--
 [three_pow_mul_centralBinom_le_two_pow_mul_choose_three_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma three_pow_mul_centralBinom_le_two_pow_mul_choose_three_mul (n : ℕ) :
+private lemma three_pow_mul_centralBinom_le_two_pow_mul_choose_three_mul_path (n : ℕ) :
   3 ^ n * Nat.centralBinom n ≤ 2 ^ n * Nat.choose (3 * n) n := by
   convert
-    three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add (n := n) (i := n) le_rfl
+    three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add_path (n := n) (i := n) le_rfl
     using 1
   · ring_nf
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[three_pow_mul_centralBinom_le_two_pow_mul_choose_three_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.three_pow_mul_centralBinom_le_two_pow_mul_choose_three_mul := @_root_.three_pow_mul_centralBinom_le_two_pow_mul_choose_three_mul_path
+
 
 /--
 [three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul
+private lemma three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul_path
   {n : ℕ} (hn : 4 ≤ n) :
   3 ^ n * 4 ^ n < n * (2 ^ n * Nat.choose (3 * n) n) := by
   have hcentral : 4 ^ n < n * Nat.centralBinom n :=
@@ -102,18 +112,21 @@ private lemma three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul
       3 ^ n * (n * Nat.centralBinom n)
           = n * (3 ^ n * Nat.centralBinom n) := by ring
       _ ≤ n * (2 ^ n * Nat.choose (3 * n) n) :=
-        Nat.mul_le_mul_left n (three_pow_mul_centralBinom_le_two_pow_mul_choose_three_mul n)
+        Nat.mul_le_mul_left n (three_pow_mul_centralBinom_le_two_pow_mul_choose_three_mul_path n)
   exact hmul.trans_le hupper
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul := @_root_.three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul_path
+
 
 /--
 [exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-lemma exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound
+private lemma exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound_path
   {N r : ℕ}
 -- given
   (hr : 4 ≤ r)
@@ -135,7 +148,7 @@ lemma exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound
       (by omega) hrN
   have hcentral :
       3 ^ r * 4 ^ r < r * (2 ^ r * Nat.choose (3 * r) r) :=
-    three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul hr
+    three_pow_mul_four_pow_lt_mul_two_pow_mul_choose_three_mul_path hr
   have hcentral_scaled :
       3 ^ r * 4 ^ r * N ^ r <
         r * (2 ^ r * (N ^ r * Nat.choose (3 * r) r)) := by
@@ -149,15 +162,18 @@ lemma exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound
       hchoose_scaled.trans <| Nat.mul_le_mul_left ((3 * r) ^ r) hchoose_upper
   exact (not_lt_of_ge (le_of_lt (hcentral_scaled.trans_le hupper_scaled))) hbound
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound := @_root_.exists_prime_dvd_choose_of_scaled_ternary_erdos_layers_bound_path
+
 
 /--
 [exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-lemma exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound
+private lemma exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound_path
   {N r i : ℕ}
 -- given
   (hr : 4 ≤ r)
@@ -181,7 +197,7 @@ lemma exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound
   have hoffset :
       3 ^ i * Nat.centralBinom r ≤ 2 ^ i * Nat.choose N r := by
     have h :=
-      three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add (n := r) (i := i) hi
+      three_pow_mul_centralBinom_le_two_pow_mul_choose_two_mul_add_path (n := r) (i := i) hi
     simpa [hN] using h
   have hlower :
       3 ^ i * 4 ^ r < r * (2 ^ i * Nat.choose N r) := by
@@ -200,15 +216,18 @@ lemma exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound
     Nat.mul_le_mul_left r (Nat.mul_le_mul_left (2 ^ i) hchoose_upper)
   exact (not_lt_of_ge (le_of_lt (hlower.trans_le hupper_mul))) hbound
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound := @_root_.exists_prime_dvd_choose_of_central_offset_erdos_div_three_layers_bound_path
+
 
 /--
 [exists_prime_dvd_choose_two_mul_add_two_small](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-lemma exists_prime_dvd_choose_two_mul_add_two_small
+private lemma exists_prime_dvd_choose_two_mul_add_two_small_path
   {n : ℕ}
 -- given
   (hn7 : 7 ≤ n)
@@ -237,15 +256,18 @@ lemma exists_prime_dvd_choose_two_mul_add_two_small
   · exact ⟨263, by norm_num, by omega, hchoose 263 (by norm_num) (by omega) (by omega)⟩
   exact ⟨521, by norm_num, by omega, hchoose 521 (by norm_num) (by omega) (by omega)⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_dvd_choose_two_mul_add_two_small](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_dvd_choose_two_mul_add_two_small := @_root_.exists_prime_dvd_choose_two_mul_add_two_small_path
+
 
 /--
 [exists_large_prime_factor_in_block_of_prime_near](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_large_prime_factor_in_block_of_prime_near {n k p g : ℕ}
+private lemma exists_large_prime_factor_in_block_of_prime_near_path {n k p g : ℕ}
   (hg : g < n) (hklo : n + 3 ≤ k) (hp : p.Prime) (hkp : k ≤ p)
   (hp_le : p ≤ k + g) :
   ∃ i < n, ∃ q : ℕ, q.Prime ∧ n < q ∧ q ∣ k + i := by
@@ -253,15 +275,18 @@ private lemma exists_large_prime_factor_in_block_of_prime_near {n k p g : ℕ}
   have hsum : k + (p - k) = p := by omega
   rw [hsum]
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_large_prime_factor_in_block_of_prime_near](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_large_prime_factor_in_block_of_prime_near := @_root_.exists_large_prime_factor_in_block_of_prime_near_path
+
 
 /--
 [exists_prime_near_seven_of_ge_ten_lt_100](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_seven_of_ge_ten_lt_100 {k : ℕ}
+private lemma exists_prime_near_seven_of_ge_ten_lt_100_path {k : ℕ}
   (hk10 : 10 ≤ k) (hklt : k < 100) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 7 := by
   by_cases hk17 : k ≤ 17
@@ -294,15 +319,18 @@ private lemma exists_prime_near_seven_of_ge_ten_lt_100 {k : ℕ}
   · exact ⟨97, by norm_num, by omega, by omega⟩
   exact ⟨103, by norm_num, by omega, by omega⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_seven_of_ge_ten_lt_100](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_seven_of_ge_ten_lt_100 := @_root_.exists_prime_near_seven_of_ge_ten_lt_100_path
+
 
 /--
 [exists_prime_near_six_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_six_low {k : ℕ} (hk10 : 10 ≤ k) (hk53 : k ≤ 53) :
+private lemma exists_prime_near_six_low_path {k : ℕ} (hk10 : 10 ≤ k) (hk53 : k ≤ 53) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 6 := by
   by_cases hk13 : k ≤ 13
   · exact ⟨13, by norm_num, by omega, by omega⟩
@@ -322,15 +350,18 @@ private lemma exists_prime_near_six_low {k : ℕ} (hk10 : 10 ≤ k) (hk53 : k �
   · exact ⟨47, by norm_num, by omega, by omega⟩
   exact ⟨53, by norm_num, by omega, by omega⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_six_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_six_low := @_root_.exists_prime_near_six_low_path
+
 
 /--
 [exists_prime_near_six_high](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_six_high {k : ℕ}
+private lemma exists_prime_near_six_high_path {k : ℕ}
   (hk54 : 54 ≤ k) (hklt : k < 100) (hk90 : k ≠ 90) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 6 := by
   by_cases hk59 : k ≤ 59
@@ -351,30 +382,36 @@ private lemma exists_prime_near_six_high {k : ℕ}
   · exact ⟨97, by norm_num, by omega, by omega⟩
   exact ⟨101, by norm_num, by omega, by omega⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_six_high](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_six_high := @_root_.exists_prime_near_six_high_path
+
 
 /--
 [exists_prime_near_six_of_ge_ten_lt_100_ne_ninety](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_six_of_ge_ten_lt_100_ne_ninety {k : ℕ}
+private lemma exists_prime_near_six_of_ge_ten_lt_100_ne_ninety_path {k : ℕ}
   (hk10 : 10 ≤ k) (hklt : k < 100) (hk90 : k ≠ 90) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 6 := by
   by_cases hk53 : k ≤ 53
-  · exact exists_prime_near_six_low hk10 hk53
-  exact exists_prime_near_six_high (by omega) hklt hk90
+  · exact exists_prime_near_six_low_path hk10 hk53
+  exact exists_prime_near_six_high_path (by omega) hklt hk90
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_six_of_ge_ten_lt_100_ne_ninety](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_six_of_ge_ten_lt_100_ne_ninety := @_root_.exists_prime_near_six_of_ge_ten_lt_100_ne_ninety_path
+
 
 /--
 [exists_prime_near_mid_range_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_mid_range_low {k : ℕ}
+private lemma exists_prime_near_mid_range_low_path {k : ℕ}
   (hk41 : 41 ≤ k) (hk331 : k ≤ 331) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 21 := by
   by_cases hk61 : k ≤ 61
@@ -407,15 +444,18 @@ private lemma exists_prime_near_mid_range_low {k : ℕ}
   · exact ⟨313, by norm_num, by omega, by omega⟩
   exact ⟨331, by norm_num, by omega, by omega⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_mid_range_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_mid_range_low := @_root_.exists_prime_near_mid_range_low_path
+
 
 /--
 [exists_prime_near_mid_range_middle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_mid_range_middle {k : ℕ}
+private lemma exists_prime_near_mid_range_middle_path {k : ℕ}
   (hk332 : 332 ≤ k) (hk641 : k ≤ 641) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 21 := by
   by_cases hk353 : k ≤ 353
@@ -450,15 +490,18 @@ private lemma exists_prime_near_mid_range_middle {k : ℕ}
   · exact ⟨619, by norm_num, by omega, by omega⟩
   exact ⟨641, by norm_num, by omega, by omega⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_mid_range_middle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_mid_range_middle := @_root_.exists_prime_near_mid_range_middle_path
+
 
 /--
 [exists_prime_near_mid_range_high_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_mid_range_high_low {k : ℕ}
+private lemma exists_prime_near_mid_range_high_low_path {k : ℕ}
   (hk642 : 642 ≤ k) (hk809 : k ≤ 809) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 21 := by
   by_cases hk661 : k ≤ 661
@@ -479,15 +522,18 @@ private lemma exists_prime_near_mid_range_high_low {k : ℕ}
   · exact ⟨787, by norm_num, by omega, by omega⟩
   exact ⟨809, by norm_num, by omega, by omega⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_mid_range_high_low](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_mid_range_high_low := @_root_.exists_prime_near_mid_range_high_low_path
+
 
 /--
 [exists_prime_near_mid_range_high_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_mid_range_high_top {k : ℕ}
+private lemma exists_prime_near_mid_range_high_top_path {k : ℕ}
   (hk810 : 810 ≤ k) (hk997 : k ≤ 997) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 21 := by
   by_cases hk829 : k ≤ 829
@@ -512,30 +558,36 @@ private lemma exists_prime_near_mid_range_high_top {k : ℕ}
   · exact ⟨983, by norm_num, by omega, by omega⟩
   exact ⟨997, by norm_num, by omega, by omega⟩
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_mid_range_high_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_mid_range_high_top := @_root_.exists_prime_near_mid_range_high_top_path
+
 
 /--
 [exists_prime_near_mid_range_high](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_mid_range_high {k : ℕ}
+private lemma exists_prime_near_mid_range_high_path {k : ℕ}
   (hk642 : 642 ≤ k) (hk997 : k ≤ 997) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 21 := by
   by_cases hk809 : k ≤ 809
-  · exact exists_prime_near_mid_range_high_low hk642 hk809
-  exact exists_prime_near_mid_range_high_top (by omega) hk997
+  · exact exists_prime_near_mid_range_high_low_path hk642 hk809
+  exact exists_prime_near_mid_range_high_top_path (by omega) hk997
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[exists_prime_near_mid_range_high](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_mid_range_high := @_root_.exists_prime_near_mid_range_high_path
+
 
 /--
 [exists_prime_near_mid_range_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-private lemma exists_prime_near_mid_range_top {k : ℕ}
+private lemma exists_prime_near_mid_range_top_path {k : ℕ}
   (hk998 : 998 ≤ k) (hklt : k < 1291) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 21 := by
   by_cases hk1019 : k ≤ 1019
@@ -575,36 +627,40 @@ private lemma exists_prime_near_mid_range_top {k : ℕ}
 For every `41 ≤ k < 1291`, one of the displayed primes lies in `[k, k + 21]`.
 Since the mid residual has block length at least `38`, this prime is one of the
   terms in the block. -/
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
 
 /--
 [exists_prime_near_of_ge_forty_one_lt_1291](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 For every `41 ≤ k < 1291`, one of the displayed primes lies in `[k, k + 21]`.
 Since the mid residual has block length at least `38`, this prime is one of the
   terms in the block. -/
+
+
+/--
+[exists_prime_near_mid_range_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_mid_range_top := @_root_.exists_prime_near_mid_range_top_path
 @[path]
-private lemma exists_prime_near_of_ge_forty_one_lt_1291 {k : ℕ}
+private lemma exists_prime_near_of_ge_forty_one_lt_1291_path {k : ℕ}
   (hk41 : 41 ≤ k) (hklt : k < 1291) :
   ∃ p : ℕ, p.Prime ∧ k ≤ p ∧ p ≤ k + 21 := by
   by_cases hk331 : k ≤ 331
-  · exact exists_prime_near_mid_range_low hk41 hk331
+  · exact exists_prime_near_mid_range_low_path hk41 hk331
   by_cases hk641 : k ≤ 641
-  · exact exists_prime_near_mid_range_middle (by omega) hk641
+  · exact exists_prime_near_mid_range_middle_path (by omega) hk641
   by_cases hk997 : k ≤ 997
-  · exact exists_prime_near_mid_range_high (by omega) hk997
-  exact exists_prime_near_mid_range_top (by omega) hklt
+  · exact exists_prime_near_mid_range_high_path (by omega) hk997
+  exact exists_prime_near_mid_range_top_path (by omega) hklt
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+public abbrev Nat.SylvesterSchur.Internal.exists_prime_near_of_ge_forty_one_lt_1291 := @_root_.exists_prime_near_of_ge_forty_one_lt_1291_path
+
 
 /--
 [second_residual_tiny_has_large_prime_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-lemma second_residual_tiny_has_large_prime_factor
+private lemma second_residual_tiny_has_large_prime_factor_path
   {n k : ℕ}
 -- given
   (hn7 : 7 ≤ n)
@@ -616,26 +672,29 @@ lemma second_residual_tiny_has_large_prime_factor
 -- proof
   by_cases hn8 : 8 ≤ n
   · obtain ⟨p, hp, hkp, hp_le⟩ :=
-      exists_prime_near_seven_of_ge_ten_lt_100 (by omega) hklt
-    exact exists_large_prime_factor_in_block_of_prime_near (by omega) hklo hp hkp hp_le
+      exists_prime_near_seven_of_ge_ten_lt_100_path (by omega) hklt
+    exact exists_large_prime_factor_in_block_of_prime_near_path (by omega) hklo hp hkp hp_le
   have hn_eq : n = 7 := by omega
   subst n
   by_cases hk90 : k = 90
   · subst k
     exact ⟨4, by norm_num, 47, by norm_num, by norm_num, by norm_num⟩
   obtain ⟨p, hp, hkp, hp_le⟩ :=
-    exists_prime_near_six_of_ge_ten_lt_100_ne_ninety (by omega) hklt hk90
-  exact exists_large_prime_factor_in_block_of_prime_near (by omega) hklo hp hkp hp_le
+    exists_prime_near_six_of_ge_ten_lt_100_ne_ninety_path (by omega) hklt hk90
+  exact exists_large_prime_factor_in_block_of_prime_near_path (by omega) hklo hp hkp hp_le
 
-end Nat.SylvesterSchur.Internal
 
-namespace Nat.SylvesterSchur.Internal
+/--
+[second_residual_tiny_has_large_prime_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
+-/
+public abbrev Nat.SylvesterSchur.Internal.second_residual_tiny_has_large_prime_factor := @_root_.second_residual_tiny_has_large_prime_factor_path
+
 
 /--
 [second_residual_mid_has_large_prime_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/ResidualFinite.lean)
 -/
 @[path]
-lemma second_residual_mid_has_large_prime_factor
+private lemma second_residual_mid_has_large_prime_factor_path
   {n k : ℕ}
 -- given
   (hn38 : 38 ≤ n)
@@ -646,12 +705,9 @@ lemma second_residual_mid_has_large_prime_factor
   ∃ i < n, ∃ p : ℕ, p.Prime ∧ n < p ∧ p ∣ k + i := by
 -- proof
   obtain ⟨p, hp, hkp, hp_le⟩ :=
-    exists_prime_near_of_ge_forty_one_lt_1291 (by omega) hklt
-  exact exists_large_prime_factor_in_block_of_prime_near (by omega) hklo hp hkp hp_le
-
-
-end Nat.SylvesterSchur.Internal
+    exists_prime_near_of_ge_forty_one_lt_1291_path (by omega) hklt
+  exact exists_large_prime_factor_in_block_of_prime_near_path (by omega) hklo hp hkp hp_le
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-30

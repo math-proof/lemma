@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.NumberTheoryI.code.EtaleAlgebrasProps
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.NumberTheoryI.code.EtaleAlgebrasProps
 open EtaleAlgebra
 open scoped Classical
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace EtaleAlgebra
 
 /--
 [pi_single_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma pi_single_mul
+private lemma main
   [DecidableEq ι]
   {F : ι → Type*}
   [∀ i, CommMonoidWithZero (F i)]
@@ -27,15 +28,19 @@ lemma pi_single_mul
   · subst h; simp [Pi.single_eq_same]
   · simp [Pi.single_eq_of_ne h]
 
-end EtaleAlgebra
 
-namespace EtaleAlgebra
+/--
+[pi_single_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.pi_single_mul := @_root_.main
+
+
 
 /--
 [pi_field_not_domain_of_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma pi_field_not_domain_of_two
+private lemma pi_field_not_domain_of_two_path
   {F : ι → Type*}
   [∀ i, Field (F i)]
   [DecidableEq ι]
@@ -57,15 +62,19 @@ lemma pi_field_not_domain_of_two
     · simp [Pi.single_eq_of_ne hki]
   exact (h.eq_zero_or_eq_zero_of_mul_eq_zero h3).elim h1 h2
 
-end EtaleAlgebra
 
-namespace EtaleAlgebra
+/--
+[pi_field_not_domain_of_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.pi_field_not_domain_of_two := @_root_.pi_field_not_domain_of_two_path
+
+
 
 /--
 [piRestr_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma piRestr_surjective
+private lemma piRestr_surjective_path
   {ι : Type*}
   [Field K]
   [Fintype ι]
@@ -80,15 +89,19 @@ lemma piRestr_surjective
   intro f; use fun i => if h : i ∈ S then f ⟨i, h⟩ else 0
   ext ⟨i, hi⟩; dsimp [piRestr]; rw [dite_eq_left hi]
 
-end EtaleAlgebra
 
-namespace EtaleAlgebra
+/--
+[piRestr_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.piRestr_surjective := @_root_.piRestr_surjective_path
+
+
 
 /--
 [mem_ker_piRestr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma mem_ker_piRestr
+private lemma mem_ker_piRestr_path
   {ι : Type*}
   [Field K]
   [Fintype ι]
@@ -106,15 +119,19 @@ lemma mem_ker_piRestr
   · intro hf i hi; exact congr_fun hf ⟨i, hi⟩
   · intro hf; ext ⟨i, hi⟩; exact hf i hi
 
-end EtaleAlgebra
 
-namespace EtaleAlgebra
+/--
+[mem_ker_piRestr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.mem_ker_piRestr := @_root_.mem_ker_piRestr_path
+
+
 
 /--
 [ker_phi_eq_ker_piRestr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma ker_phi_eq_ker_piRestr
+private lemma ker_phi_eq_ker_piRestr_path
   {ι : Type*}
   [Field K]
   [Fintype ι]
@@ -130,7 +147,7 @@ lemma ker_phi_eq_ker_piRestr
   let T := Finset.univ.filter (fun i => ∃ f ∈ RingHom.ker φ, f i ≠ 0)
   RingHom.ker φ = RingHom.ker (piRestr (K := K) (F := F) (Finset.univ \ T)) := by
 -- proof
-  intro T; ext f; rw [mem_ker_piRestr]; constructor
+  intro T; ext f; rw [mem_ker_piRestr_path]; constructor
   · intro hf i hi
     simp only [Finset.mem_sdiff, Finset.mem_univ, true_and, T,
       Finset.mem_filter, not_exists] at hi
@@ -140,27 +157,31 @@ lemma ker_phi_eq_ker_piRestr
       have decomp : f = ∑ j ∈ T, Pi.single j (1 : F j) * f := by
         conv_lhs => rw [← Finset.univ_sum_single f]
         simp_rw [show ∀ i, Pi.single i (f i) = Pi.single i (1 : F i) * f from
-          fun i => by rw [pi_single_mul, one_mul]]
+          fun i => by rw [main, one_mul]]
         symm; apply Finset.sum_subset (Finset.filter_subset _ _)
-        intro j _ hj; rw [pi_single_mul, one_mul, h j hj, Pi.single_zero]
+        intro j _ hj; rw [main, one_mul, h j hj, Pi.single_zero]
       rw [decomp]; apply Ideal.sum_mem; intro j hj
       simp only [T, Finset.mem_filter, Finset.mem_univ, true_and] at hj
       obtain ⟨g, hg, hgi⟩ := hj
       have ej_mem : Pi.single j (1 : F j) ∈ RingHom.ker φ := by
         have : Pi.single j (g j)⁻¹ * g ∈ RingHom.ker φ := Ideal.mul_mem_left _ _ hg
-        rwa [pi_single_mul, inv_mul_cancel₀ hgi] at this
+        rwa [main, inv_mul_cancel₀ hgi] at this
       exact Ideal.mul_mem_right _ _ ej_mem
     exact fun i hi => hf i (Finset.mem_sdiff.mpr ⟨Finset.mem_univ i, hi⟩)
 
-end EtaleAlgebra
 
-namespace EtaleAlgebra
+/--
+[ker_phi_eq_ker_piRestr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.ker_phi_eq_ker_piRestr := @_root_.ker_phi_eq_ker_piRestr_path
+
+
 
 /--
 [surj_algHom_pi_fields_isSubproduct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma surj_algHom_pi_fields_isSubproduct
+private lemma surj_algHom_pi_fields_isSubproduct_path
   {ι : Type*}
   [Field K]
   [Fintype ι]
@@ -179,17 +200,21 @@ lemma surj_algHom_pi_fields_isSubproduct
   let T := Finset.univ.filter (fun i => ∃ f ∈ RingHom.ker φ, f i ≠ 0)
   exact ⟨Finset.univ \ T,
     ⟨algEquivOfSurjSameKer φ (piRestr (Finset.univ \ T)) hφ
-      (piRestr_surjective (S := Finset.univ \ T)) (ker_phi_eq_ker_piRestr φ)⟩⟩
+      (piRestr_surjective_path (S := Finset.univ \ T)) (ker_phi_eq_ker_piRestr_path φ)⟩⟩
 
-end EtaleAlgebra
 
-namespace EtaleAlgebra
+/--
+[surj_algHom_pi_fields_isSubproduct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.surj_algHom_pi_fields_isSubproduct := @_root_.surj_algHom_pi_fields_isSubproduct_path
+
+
 
 /--
 [algEquiv_field_of_pi_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma algEquiv_field_of_pi_field
+private lemma algEquiv_field_of_pi_field_path
   [Field K]
   [Fintype ι]
   [DecidableEq ι]
@@ -217,19 +242,23 @@ lemma algEquiv_field_of_pi_field
     rw [show e.symm a * e.symm b = e.symm (a * b) from by simp, hab, map_zero] at this
     exact this rfl
   have hsing : ∀ i j : ι, i = j := by
-    intro i j; by_contra hij; exact pi_field_not_domain_of_two hij hnd
+    intro i j; by_contra hij; exact pi_field_not_domain_of_two_path hij hnd
   obtain ⟨j⟩ := hne
   exact ⟨j, ⟨e.trans (piSingletonAlgEquiv j (hsing · j))⟩⟩
 
-end EtaleAlgebra
 
-namespace EtaleAlgebra
+/--
+[algEquiv_field_of_pi_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.algEquiv_field_of_pi_field := @_root_.algEquiv_field_of_pi_field_path
+
+
 
 /--
 [surjection_to_field_factors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma surjection_to_field_factors
+private lemma surjection_to_field_factors_path
   [Field K]
   [Fintype ι]
   [DecidableEq ι]
@@ -244,19 +273,23 @@ lemma surjection_to_field_factors
 -- imply
   ∃ j : ι, Nonempty (E ≃ₐ[K] F j) := by
 -- proof
-  obtain ⟨S, ⟨e⟩⟩ := surj_algHom_pi_fields_isSubproduct φ hφ
-  obtain ⟨⟨j, _⟩, ⟨iso⟩⟩ := algEquiv_field_of_pi_field e
+  obtain ⟨S, ⟨e⟩⟩ := surj_algHom_pi_fields_isSubproduct_path φ hφ
+  obtain ⟨⟨j, _⟩, ⟨iso⟩⟩ := algEquiv_field_of_pi_field_path e
   exact ⟨j, ⟨iso⟩⟩
 
-end EtaleAlgebra
 
-namespace EtaleAlgebra
+/--
+[surjection_to_field_factors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.surjection_to_field_factors := @_root_.surjection_to_field_factors_path
+
+
 
 /--
 [etale_decomposition_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-lemma etale_decomposition_unique
+private lemma etale_decomposition_unique_path
   [Field K]
   [Fintype ι]
   [DecidableEq ι]
@@ -279,21 +312,26 @@ lemma etale_decomposition_unique
       intro x
       obtain ⟨y, hy⟩ := e.symm.surjective (Pi.single i x)
       exact ⟨y, by simp [hy, Pi.evalAlgHom_apply, Pi.single_eq_same]⟩
-    exact surjection_to_field_factors _ hsurj
+    exact surjection_to_field_factors_path _ hsurj
   · intro j
     have hsurj : Function.Surjective ((Pi.evalAlgHom K G j).comp e.toAlgHom) := by
       intro x
       obtain ⟨y, hy⟩ := e.surjective (Pi.single j x)
       exact ⟨y, by simp [hy, Pi.evalAlgHom_apply, Pi.single_eq_same]⟩
-    exact surjection_to_field_factors _ hsurj
+    exact surjection_to_field_factors_path _ hsurj
 
-end EtaleAlgebra
+
+/--
+[etale_decomposition_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
+-/
+public abbrev EtaleAlgebra.etale_decomposition_unique := @_root_.etale_decomposition_unique_path
+
 
 /--
 [piRestr_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EtaleAlgebrasProps.lean)
 -/
 @[path]
-private lemma piRestr_apply_eq
+private lemma piRestr_apply_eq_path
   {ι : Type*}
   [Field K]
   [Fintype ι]
@@ -312,4 +350,4 @@ private lemma piRestr_apply_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

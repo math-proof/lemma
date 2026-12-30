@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.EdgeGraceful
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.EdgeGraceful
 open scoped BigOperators
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [inducedResidue_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/EdgeGraceful.lean)
 -/
 @[path]
-lemma inducedResidue_val
+private lemma main
   [Fintype V]
   {G : SimpleGraph V}
   {q : Nat}
@@ -27,13 +28,18 @@ lemma inducedResidue_val
   unfold inducedResidue
   simp only [dite_eq_right hp]
 
-end SimpleGraph
+
+/--
+[inducedResidue_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/EdgeGraceful.lean)
+-/
+public abbrev SimpleGraph.inducedResidue_val := @_root_.main
+
 
 /--
 [isEdgeGraceful_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/EdgeGraceful.lean)
 -/
 @[path]
-lemma isEdgeGraceful_iff
+private lemma isEdgeGraceful_iff_path
   [Fintype V]
   {G : SimpleGraph V} :
 -- imply
@@ -58,6 +64,5 @@ lemma isEdgeGraceful_iff
     rwa [h_eq]
 
 
-
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

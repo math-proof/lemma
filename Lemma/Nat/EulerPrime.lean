@@ -1,10 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.EulerPrime
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.EulerPrime
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /-!
 [prod_odd_of_all_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
@@ -34,7 +35,7 @@ Mathlib (`Odd.mul`, `Odd.pow`, `Even.add_odd`, `Odd.add_odd`, `Even.add_one`,
 `Odd.add_one`, `Nat.not_even_iff_odd`, `odd_one`); only the facts below need
 local proofs. -/
 @[path]
-private lemma prod_odd_of_all_odd {f : ℕ → ℕ} : ∀ (s : Finset ℕ),
+private lemma main {f : ℕ → ℕ} : ∀ (s : Finset ℕ),
   (∀ p ∈ s, Odd (f p)) → Odd (Finset.prod s f) := by
   intro s
   refine Finset.induction ?b ?st s
@@ -50,15 +51,15 @@ private lemma prod_odd_of_all_odd {f : ℕ → ℕ} : ∀ (s : Finset ℕ),
     rw [hp]
     exact Odd.mul ha ihp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+public abbrev MetaMathlibExt.prod_odd_of_all_odd := @_root_.main
+
 
 /--
 [geom_odd_iff_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-private lemma geom_odd_iff_even {p e : ℕ} (hp : Odd p) :
+private lemma geom_odd_iff_even_path {p e : ℕ} (hp : Odd p) :
   Odd (Finset.sum (Finset.range (e + 1)) (fun i => p ^ i)) ↔ Even e := by
   induction e with
   | zero =>
@@ -98,15 +99,18 @@ private lemma geom_odd_iff_even {p e : ℕ} (hp : Odd p) :
       · intro ho; exact absurd ho hNotOddSum
       · intro he; exact absurd he hNotEvenSucc
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[geom_odd_iff_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.geom_odd_iff_even := @_root_.geom_odd_iff_even_path
+
 
 /--
 [EulerianForm_perfect](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma EulerianForm_perfect
+private lemma EulerianForm_perfect_path
   {N q k n : ℕ}
 -- given
   (h : EulerianForm N q k n) :
@@ -115,15 +119,18 @@ lemma EulerianForm_perfect
 -- proof
   h.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[EulerianForm_perfect](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.EulerianForm_perfect := @_root_.EulerianForm_perfect_path
+
 
 /--
 [EulerianForm_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma EulerianForm_odd
+private lemma EulerianForm_odd_path
   {N q k n : ℕ}
 -- given
   (h : EulerianForm N q k n) :
@@ -132,15 +139,18 @@ lemma EulerianForm_odd
 -- proof
   h.2.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[EulerianForm_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.EulerianForm_odd := @_root_.EulerianForm_odd_path
+
 
 /--
 [EulerianForm_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma EulerianForm_prime
+private lemma EulerianForm_prime_path
   {N q k n : ℕ}
 -- given
   (h : EulerianForm N q k n) :
@@ -149,15 +159,18 @@ lemma EulerianForm_prime
 -- proof
   h.2.2.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[EulerianForm_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.EulerianForm_prime := @_root_.EulerianForm_prime_path
+
 
 /--
 [EulerianForm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma EulerianForm_eq
+private lemma EulerianForm_eq_path
   {N q k n : ℕ}
 -- given
   (h : EulerianForm N q k n) :
@@ -166,15 +179,18 @@ lemma EulerianForm_eq
 -- proof
   h.2.2.2.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[EulerianForm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.EulerianForm_eq := @_root_.EulerianForm_eq_path
+
 
 /--
 [EulerianForm_mod4_q](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma EulerianForm_mod4_q
+private lemma EulerianForm_mod4_q_path
   {N q k n : ℕ}
 -- given
   (h : EulerianForm N q k n) :
@@ -183,15 +199,18 @@ lemma EulerianForm_mod4_q
 -- proof
   h.2.2.2.2.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[EulerianForm_mod4_q](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.EulerianForm_mod4_q := @_root_.EulerianForm_mod4_q_path
+
 
 /--
 [EulerianForm_mod4_k](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma EulerianForm_mod4_k
+private lemma EulerianForm_mod4_k_path
   {N q k n : ℕ}
 -- given
   (h : EulerianForm N q k n) :
@@ -200,15 +219,18 @@ lemma EulerianForm_mod4_k
 -- proof
   h.2.2.2.2.2.1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[EulerianForm_mod4_k](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.EulerianForm_mod4_k := @_root_.EulerianForm_mod4_k_path
+
 
 /--
 [EulerianForm_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma EulerianForm_coprime
+private lemma EulerianForm_coprime_path
   {N q k n : ℕ}
 -- given
   (h : EulerianForm N q k n) :
@@ -217,15 +239,18 @@ lemma EulerianForm_coprime
 -- proof
   h.2.2.2.2.2.2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[EulerianForm_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.EulerianForm_coprime := @_root_.EulerianForm_coprime_path
+
 
 /--
 [IsEulerPrime_intro](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma IsEulerPrime_intro
+private lemma IsEulerPrime_intro_path
   {N q k n : ℕ}
 -- given
   (h : EulerianForm N q k n) :
@@ -234,30 +259,36 @@ lemma IsEulerPrime_intro
 -- proof
   ⟨k, n, h⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[IsEulerPrime_intro](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.IsEulerPrime_intro := @_root_.IsEulerPrime_intro_path
+
 
 /--
 [IsEulerPrime_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma IsEulerPrime_iff
+private lemma IsEulerPrime_iff_path
   {N q : ℕ} :
 -- imply
   IsEulerPrime N q ↔ ∃ k n, EulerianForm N q k n :=
 -- proof
   Iff.rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[IsEulerPrime_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.IsEulerPrime_iff := @_root_.IsEulerPrime_iff_path
+
 
 /--
 [IsEulerPrime_perfect](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma IsEulerPrime_perfect
+private lemma IsEulerPrime_perfect_path
   {N q : ℕ}
 -- given
   (h : IsEulerPrime N q) :
@@ -265,17 +296,20 @@ lemma IsEulerPrime_perfect
   Nat.Perfect N := by
 -- proof
   obtain ⟨k, n, hW⟩ := h
-  exact EulerianForm_perfect hW
+  exact EulerianForm_perfect_path hW
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[IsEulerPrime_perfect](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.IsEulerPrime_perfect := @_root_.IsEulerPrime_perfect_path
+
 
 /--
 [IsEulerPrime_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma IsEulerPrime_odd
+private lemma IsEulerPrime_odd_path
   {N q : ℕ}
 -- given
   (h : IsEulerPrime N q) :
@@ -283,17 +317,20 @@ lemma IsEulerPrime_odd
   Odd N := by
 -- proof
   obtain ⟨k, n, hW⟩ := h
-  exact EulerianForm_odd hW
+  exact EulerianForm_odd_path hW
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[IsEulerPrime_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.IsEulerPrime_odd := @_root_.IsEulerPrime_odd_path
+
 
 /--
 [IsEulerPrime_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma IsEulerPrime_prime
+private lemma IsEulerPrime_prime_path
   {N q : ℕ}
 -- given
   (h : IsEulerPrime N q) :
@@ -301,17 +338,20 @@ lemma IsEulerPrime_prime
   Nat.Prime q := by
 -- proof
   obtain ⟨k, n, hW⟩ := h
-  exact EulerianForm_prime hW
+  exact EulerianForm_prime_path hW
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[IsEulerPrime_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.IsEulerPrime_prime := @_root_.IsEulerPrime_prime_path
+
 
 /--
 [IsEulerPrime_factor_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma IsEulerPrime_factor_eq
+private lemma IsEulerPrime_factor_eq_path
   {N q : ℕ}
 -- given
   (h : IsEulerPrime N q) :
@@ -319,17 +359,20 @@ lemma IsEulerPrime_factor_eq
   ∃ k n, N = q ^ k * n ^ 2 := by
 -- proof
   obtain ⟨k, n, hW⟩ := h
-  exact ⟨k, n, EulerianForm_eq hW⟩
+  exact ⟨k, n, EulerianForm_eq_path hW⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[IsEulerPrime_factor_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.IsEulerPrime_factor_eq := @_root_.IsEulerPrime_factor_eq_path
+
 
 /--
 [IsEulerPrime_exists_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma IsEulerPrime_exists_factor
+private lemma IsEulerPrime_exists_factor_path
   {N q : ℕ}
 -- given
   (h : IsEulerPrime N q) :
@@ -338,18 +381,21 @@ lemma IsEulerPrime_exists_factor
     Nat.Coprime q n := by
 -- proof
   obtain ⟨k, n, hW⟩ := h
-  exact ⟨k, n, EulerianForm_eq hW, EulerianForm_mod4_q hW,
-    EulerianForm_mod4_k hW, EulerianForm_coprime hW⟩
+  exact ⟨k, n, EulerianForm_eq_path hW, EulerianForm_mod4_q_path hW,
+    EulerianForm_mod4_k_path hW, EulerianForm_coprime_path hW⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[IsEulerPrime_exists_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
+-/
+public abbrev MetaMathlibExt.IsEulerPrime_exists_factor := @_root_.IsEulerPrime_exists_factor_path
+
 
 /--
 [euler_odd_perfect_form](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/EulerPrime.lean)
 -/
 @[path]
-lemma euler_odd_perfect_form
+private lemma euler_odd_perfect_form_path
   {n : ℕ}
 -- given
   (hodd : Odd n)
@@ -400,7 +446,7 @@ lemma euler_odd_perfect_form
       Even (n.factorization p) := by
     intro p hp
     have hp_odd := hprime_odd p hp
-    exact geom_odd_iff_even hp_odd
+    exact geom_odd_iff_even_path hp_odd
   have hexists_even : ∃ q ∈ n.primeFactors,
     Even (Finset.sum (Finset.range (n.factorization q + 1))
       (fun i => q ^ i)) := by
@@ -412,7 +458,7 @@ lemma euler_odd_perfect_form
       apply Nat.not_even_iff_odd.mp
       intro he
       exact hcon ⟨p, hp, he⟩
-    have hodd_prod := prod_odd_of_all_odd n.primeFactors hall_odd
+    have hodd_prod := main n.primeFactors hall_odd
     exact Nat.not_even_iff_odd.mpr hodd_prod hprod_even
   obtain ⟨q, hq_mem, hq_even⟩ := hexists_even
   have hq_prime : q.Prime := hprime_prime q hq_mem
@@ -679,8 +725,6 @@ lemma euler_odd_perfect_form
   exact ⟨q, n.factorization q, Finset.prod (n.primeFactors.erase q)
     (fun p => p ^ (n.factorization p / 2)), hq_prime, hn_eq, hqMod, hsMod, hcop⟩
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

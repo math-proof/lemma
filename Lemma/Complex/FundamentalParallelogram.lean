@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.Elliptic.FundamentalParallelogram
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.Elliptic.FundamentalParallelogram
 open PeriodPair
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [FundamentalParallelogram](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/FundamentalParallelogram.lean)
 -/
 @[path]
-private lemma fundamentalParallelogram_zero_eq
+private lemma main
 -- given
   (L : PeriodPair) :
 -- imply
@@ -20,8 +23,14 @@ private lemma fundamentalParallelogram_zero_eq
 /--
 [FundamentalParallelogram](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/FundamentalParallelogram.lean)
 -/
+public abbrev fundamentalParallelogram_zero_eq := @_root_.main
+
+
+/--
+[FundamentalParallelogram](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/FundamentalParallelogram.lean)
+-/
 @[path]
-private lemma basis_repr_omega_eq
+private lemma basis_repr_omega_eq_path
 -- given
   (L : PeriodPair)
   (t₁ t₂ : ℝ)
@@ -35,8 +44,14 @@ private lemma basis_repr_omega_eq
 /--
 [FundamentalParallelogram](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/FundamentalParallelogram.lean)
 -/
+public abbrev basis_repr_omega_eq := @_root_.basis_repr_omega_eq_path
+
+
+/--
+[FundamentalParallelogram](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/Elliptic/FundamentalParallelogram.lean)
+-/
 @[path]
-private lemma mem_fundamentalParallelogram_iff_eq
+private lemma mem_fundamentalParallelogram_iff_eq_path
 -- given
   (L : PeriodPair)
   (α z : ℂ) :
@@ -49,4 +64,4 @@ private lemma mem_fundamentalParallelogram_iff_eq
 
 
 -- created on 2026-10-11
--- updated on 2026-11-22
+-- updated on 2026-12-30

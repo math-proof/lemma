@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [ringOfIntegers_isOrder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/MaximalOrder.lean)
 -/
 @[path]
-lemma ringOfIntegers_isOrder
+private lemma main
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -18,10 +21,16 @@ lemma ringOfIntegers_isOrder
 
 
 /--
+[ringOfIntegers_isOrder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/MaximalOrder.lean)
+-/
+public abbrev ringOfIntegers_isOrder := @_root_.main
+
+
+/--
 [ringOfIntegers_isMaximalOrder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/MaximalOrder.lean)
 -/
 @[path]
-lemma ringOfIntegers_isMaximalOrder
+private lemma ringOfIntegers_isMaximalOrder_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -35,10 +44,16 @@ lemma ringOfIntegers_isMaximalOrder
 
 
 /--
+[ringOfIntegers_isMaximalOrder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/MaximalOrder.lean)
+-/
+public abbrev ringOfIntegers_isMaximalOrder := @_root_.ringOfIntegers_isMaximalOrder_path
+
+
+/--
 [ringOfIntegers_unique_maximalOrder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/MaximalOrder.lean)
 -/
 @[path]
-lemma ringOfIntegers_unique_maximalOrder
+private lemma ringOfIntegers_unique_maximalOrder_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -50,11 +65,10 @@ lemma ringOfIntegers_unique_maximalOrder
   O = integralClosure ℤ K := by
 -- proof
   apply le_antisymm
-  · exact ringOfIntegers_isMaximalOrder
+  · exact ringOfIntegers_isMaximalOrder_path
   · have : Module.Finite ℤ ↥(integralClosure ℤ K) := inferInstanceAs (Module.Finite ℤ (𝓞 K))
-    exact hmax (integralClosure ℤ K) ringOfIntegers_isMaximalOrder
-
+    exact hmax (integralClosure ℤ K) ringOfIntegers_isMaximalOrder_path
 
 
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-30

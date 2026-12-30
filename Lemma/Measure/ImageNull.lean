@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.MeasureTheory.Measure.ImageNull
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.MeasureTheory.Measure.ImageNull
 open MeasureTheory
 open MathlibExt.MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.MeasureTheory
 
 /--
 [measure_image_null_of_locally_null](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/ImageNull.lean)
 -/
 @[path]
-lemma measure_image_null_of_locally_null
+private lemma main
   [TopologicalSpace X] [SecondCountableTopology X] [MeasurableSpace Y]
   {μ : Measure Y}
   {f : X → Y}
@@ -46,8 +47,6 @@ lemma measure_image_null_of_locally_null
     exact hVnull z (hTsub hz)
   exact measure_mono_null hsub hnull
 
-end MathlibExt.MeasureTheory
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

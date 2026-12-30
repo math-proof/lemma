@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example4Summable
 
 /--
 [ramanujan_part1_ch3_entry10_example4_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10Example4Summable.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_entry10_example4_summable
+private lemma main
   {x : ℝ} :
 -- imply
   Summable (fun k : ℕ => Real.exp (-x) * x ^ k *
@@ -72,8 +73,6 @@ lemma ramanujan_part1_ch3_entry10_example4_summable
     exact (summable_nat_add_iff 1).mp htail
   exact Summable.of_norm_bounded hgsumm hnorm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example4Summable
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

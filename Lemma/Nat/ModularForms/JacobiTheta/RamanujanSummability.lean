@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.ModularForms.JacobiTheta.Ramanujan
-import Lemma.Nat.ModularForms.JacobiTheta.Ramanujan
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.ModularForms.JacobiTheta.Ramanujan
+public import Lemma.Nat.ModularForms.JacobiTheta.Ramanujan
 open scoped Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [ramanujanTheta_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ModularForms/JacobiTheta/RamanujanSummability.lean)
 -/
 @[path]
-lemma ramanujanTheta_summable
+private lemma main
   {a b : ℂ}
 -- given
   (h : ‖a * b‖ < 1) :
@@ -188,8 +189,6 @@ lemma ramanujanTheta_summable
     simpa only [ramanujanThetaTerm_neg] using machine b a hba
   exact Summable.of_nat_of_neg (machine a b h) hneg
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

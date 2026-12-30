@@ -1,12 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [meromorphicOn_riemannZeta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LSeries/RiemannZeta.lean)
 -/
 @[path]
-lemma meromorphicOn_riemannZeta
+private lemma main
   :
 -- imply
   MeromorphicOn riemannZeta Set.univ := by
@@ -24,4 +27,4 @@ lemma meromorphicOn_riemannZeta
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

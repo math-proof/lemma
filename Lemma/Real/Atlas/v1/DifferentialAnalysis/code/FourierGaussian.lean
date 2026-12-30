@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.FourierGaussian
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.FourierGaussian
 open Real MeasureTheory Complex FourierAnalysis
 open scoped RealInnerProductSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FourierAnalysis
 
 /--
 [fourier_transform_gaussian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierGaussian.lean)
 -/
 @[path]
-lemma fourier_transform_gaussian
+private lemma main
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -38,9 +39,7 @@ lemma fourier_transform_gaussian
   rw [show (Module.finrank ℝ V / 2 : ℂ) = ↑((Module.finrank ℝ V : ℝ) / 2) from by
     push_cast; ring]
   exact (ofReal_cpow (by positivity : (0 : ℝ) ≤ 2 * π) _).symm
-end FourierAnalysis
-
 
 
 -- created on 2026-10-23
--- updated on 2026-11-15
+-- updated on 2026-12-30

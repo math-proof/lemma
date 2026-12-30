@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter2.Problem_2_4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter2.Problem_2_4
 open Finset BigOperators Real
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [sum_comp_eq_of_multiset_map_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Problem_2_4.lean)
 -/
 @[path]
-lemma sum_comp_eq_of_multiset_map_eq
+private lemma main
   {d : ℕ}
   {a b : Fin d → ℝ}
   {f : ℝ → ℝ}
@@ -25,3 +28,4 @@ lemma sum_comp_eq_of_multiset_map_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory
 open scoped ENNReal
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace LpCompleteness
 
 /--
 [lp_banach_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/LpCompleteness.lean)
 -/
 @[path]
-lemma lp_banach_space
+private lemma main
   [MeasurableSpace X]
   {μ : Measure X}
   [NormedAddCommGroup E]
@@ -22,15 +23,19 @@ lemma lp_banach_space
 -- proof
   inferInstance
 
-end LpCompleteness
 
-namespace LpCompleteness
+/--
+[lp_banach_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/LpCompleteness.lean)
+-/
+public abbrev LpCompleteness.lp_banach_space := @_root_.main
+
+
 
 /--
 [smooth_compactSupport_dense_Lp_Rn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/LpCompleteness.lean)
 -/
 @[path]
-lemma smooth_compactSupport_dense_Lp_Rn
+private lemma smooth_compactSupport_dense_Lp_Rn_path
   {n : ℕ}
   {p : ENNReal}
   [hp : Fact (1 ≤ p)]
@@ -41,7 +46,6 @@ lemma smooth_compactSupport_dense_Lp_Rn
 -- proof
   MeasureTheory.Lp.dense_hasCompactSupport_contDiff hp_top
 
-end LpCompleteness
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

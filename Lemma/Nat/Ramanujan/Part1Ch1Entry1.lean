@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch1.Entry1Magicsquare3
 
 /--
 [ramanujan_part1_ch1_entry1_magicsquare3](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch1Entry1.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch1_entry1_magicsquare3
+private lemma main
   {n : ℕ}
   {a b : Fin n → ℕ}
   {L R : Fin n → Fin n → Fin n}
@@ -39,8 +40,6 @@ lemma ramanujan_part1_ch1_entry1_magicsquare3
   · simp only [Finset.sum_add_distrib, hL_diag.sum_comp a, hR_diag.sum_comp b]
   · simp only [Finset.sum_add_distrib, hL_anti.sum_comp a, hR_anti.sum_comp b]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch1.Entry1Magicsquare3
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

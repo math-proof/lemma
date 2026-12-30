@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.DifferentialAnalysis.code.ConvolutionWellDefined
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.ConvolutionWellDefined
 open MeasureTheory Set ConeSupport
 open scoped SchwartzMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ConeSupport
 
 /--
 [convolution_decomp_well_defined_direct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionWellDefined.lean)
 -/
 @[path]
-lemma convolution_decomp_well_defined_direct
+private lemma main
   {n : ℕ}
   {u : 𝓢'(E n, ℂ)}
   {convSchwartz : 𝓢(E n, ℂ) → 𝓢'(E n, ℂ)}
@@ -54,8 +55,7 @@ lemma convolution_decomp_well_defined_direct
     _ = convSchwartz f₂ + (convCompact (schwEmbed (f₁ - f₂)) + convCompact g₁) := by
       rw [add_assoc]
     _ = convSchwartz f₂ + convCompact g₂ := by rw [← step3]
-end ConeSupport
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

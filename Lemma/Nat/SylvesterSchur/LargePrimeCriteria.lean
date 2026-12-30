@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.SylvesterSchur.PrimeCounting
-import Lemma.Nat.SylvesterSchur.ChooseFactorization
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.SylvesterSchur.PrimeCounting
+public import Lemma.Nat.SylvesterSchur.ChooseFactorization
 open scoped BigOperators
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur
 
 /--
 [exists_large_prime_dvd_choose_of_prod_erdos_layers_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_prod_erdos_layers_lt_lower_bound {N r : ℕ}
+private lemma main {N r : ℕ}
   (hN : 0 < N) (hrN : r ≤ N)
   (hbound :
     (((∏ j ∈ Finset.range (Nat.log 2 N),
@@ -22,15 +23,18 @@ private lemma exists_large_prime_dvd_choose_of_prod_erdos_layers_lt_lower_bound 
   exact exists_large_prime_dvd_choose_of_upper_lt_lower
     (fun hsmall => choose_le_prod_erdos_layers_of_no_large hN hrN hsmall) hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_prod_erdos_layers_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_prod_erdos_layers_lt_lower_bound := @_root_.main
+
 
 /--
 [exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_layers_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_layers_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_layers_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -39,20 +43,24 @@ lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_layers_lt_lower_
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_prod_erdos_layers_lt_lower_bound hN hrN
+  apply main hN hrN
   rw [lt_div_iff₀' (by exact_mod_cast Nat.factorial_pos r)]
   norm_cast
 
 /- Rational lower-bound formulation using the full Erdős prime-power layer bound. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+/--
+[exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_layers_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_layers_lt_lower_pow := @_root_.exists_large_prime_dvd_choose_of_factorial_mul_prod_erdos_layers_lt_lower_pow_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_bound {N r : ℕ}
+private lemma exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_bound_path {N r : ℕ}
   (hN : 0 < N) (hrN : r ≤ N)
   (hbound :
     (((∏ j ∈ Finset.range (Nat.log 2 N), primorial (Nat.nthRoot (j + 1) N) : ℕ) : ℚ) <
@@ -61,15 +69,18 @@ private lemma exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_b
   exact exists_large_prime_dvd_choose_of_upper_lt_lower
     (fun hsmall => choose_le_prod_primorial_nthRoot_of_no_large hN hrN hsmall) hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_bound := @_root_.exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_bound_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_factorial_mul_prod_primorial_nthRoot_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_primorial_nthRoot_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_primorial_nthRoot_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -78,19 +89,22 @@ lemma exists_large_prime_dvd_choose_of_factorial_mul_prod_primorial_nthRoot_lt_l
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_bound hN hrN
+  apply exists_large_prime_dvd_choose_of_prod_primorial_nthRoot_lt_lower_bound_path hN hrN
   rw [lt_div_iff₀' (by exact_mod_cast Nat.factorial_pos r)]
   norm_cast
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_factorial_mul_prod_primorial_nthRoot_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_factorial_mul_prod_primorial_nthRoot_lt_lower_pow := @_root_.exists_large_prime_dvd_choose_of_factorial_mul_prod_primorial_nthRoot_lt_lower_pow_path
+
 
 /--
 [choose_small_factorization_product_le_top_pow_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma choose_small_factorization_product_le_top_pow_sqrt {N r : ℕ} (hN : 0 < N) :
+private lemma choose_small_factorization_product_le_top_pow_sqrt_path {N r : ℕ} (hN : 0 < N) :
   (∏ p ∈ (Finset.range (r + 1)).filter (fun p => p ≤ Nat.sqrt N),
     p ^ (Nat.choose N r).factorization p) ≤ N ^ (Nat.sqrt N + 1) := by
   classical
@@ -116,30 +130,36 @@ private lemma choose_small_factorization_product_le_top_pow_sqrt {N r : ℕ} (hN
           exact Finset.mem_range.mpr (Nat.lt_succ_iff.mpr hp.2)
       simpa using hcard
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_small_factorization_product_le_top_pow_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_small_factorization_product_le_top_pow_sqrt := @_root_.choose_small_factorization_product_le_top_pow_sqrt_path
+
 
 /--
 [choose_factorization_pow_le_self_of_sqrt_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma choose_factorization_pow_le_self_of_sqrt_lt {N r p : ℕ}
+private lemma choose_factorization_pow_le_self_of_sqrt_lt_path {N r p : ℕ}
   (hp_prime : p.Prime) (hp_large : Nat.sqrt N < p) :
   p ^ (Nat.choose N r).factorization p ≤ p := by
   have hpow_le_one : (Nat.choose N r).factorization p ≤ 1 :=
     Nat.factorization_choose_le_one (Nat.sqrt_lt'.mp hp_large)
   exact (Nat.pow_le_pow_right hp_prime.one_le hpow_le_one).trans_eq (pow_one p)
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[choose_factorization_pow_le_self_of_sqrt_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_factorization_pow_le_self_of_sqrt_lt := @_root_.choose_factorization_pow_le_self_of_sqrt_lt_path
+
 
 /--
 [choose_large_factorization_product_le_primorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma choose_large_factorization_product_le_primorial (N r : ℕ) :
+private lemma choose_large_factorization_product_le_primorial_path (N r : ℕ) :
   (∏ p ∈ (Finset.range (r + 1)).filter (fun p => ¬ p ≤ Nat.sqrt N),
     p ^ (Nat.choose N r).factorization p) ≤ primorial r := by
   classical
@@ -156,7 +176,7 @@ private lemma choose_large_factorization_product_le_primorial (N r : ℕ) :
   refine (Finset.prod_le_prod
     (s := large.filter Nat.Prime) (f := f) (g := fun p => p) fun p hp => ?_).trans ?_
   · obtain ⟨hlarge, hp_prime⟩ := Finset.mem_filter.mp hp
-    exact choose_factorization_pow_le_self_of_sqrt_lt hp_prime (by
+    exact choose_factorization_pow_le_self_of_sqrt_lt_path hp_prime (by
       dsimp [large] at hlarge
       rw [Finset.mem_filter] at hlarge
       omega)
@@ -177,9 +197,7 @@ Prime factors at most `sqrt N` each contribute at most `N`; prime factors above 
 occur with multiplicity at most one, so their contribution is bounded by the primorial of `r`.
 This is weaker than the full 1934 product estimate, but it is the next useful refinement beyond
 the crude `N ^ Nat.primeCounting r` bound. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
 
 /--
 [choose_le_top_pow_sqrt_mul_primorial_of_no_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
@@ -187,8 +205,14 @@ Prime factors at most `sqrt N` each contribute at most `N`; prime factors above 
 occur with multiplicity at most one, so their contribution is bounded by the primorial of `r`.
 This is weaker than the full 1934 product estimate, but it is the next useful refinement beyond
 the crude `N ^ Nat.primeCounting r` bound. -/
+
+
+/--
+[choose_large_factorization_product_le_primorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.choose_large_factorization_product_le_primorial := @_root_.choose_large_factorization_product_le_primorial_path
 @[path]
-private lemma choose_le_top_pow_sqrt_mul_primorial_of_no_large {N r : ℕ} (hN : 0 < N)
+private lemma choose_le_top_pow_sqrt_mul_primorial_of_no_large_path {N r : ℕ} (hN : 0 < N)
   (hrN : r ≤ N) (hsmall : ∀ p : ℕ, p.Prime → p ∣ Nat.choose N r → p ≤ r) :
   Nat.choose N r ≤ N ^ (Nat.sqrt N + 1) * primorial r := by
   classical
@@ -204,36 +228,40 @@ private lemma choose_le_top_pow_sqrt_mul_primorial_of_no_large {N r : ℕ} (hN :
       (Finset.range (r + 1)) (fun p => p ≤ Nat.sqrt N) f).symm
   rw [hsplit]
   apply Nat.mul_le_mul
-  · simpa [small, f] using choose_small_factorization_product_le_top_pow_sqrt (N := N) (r := r) hN
-  · simpa [large, f] using choose_large_factorization_product_le_primorial N r
+  · simpa [small, f] using choose_small_factorization_product_le_top_pow_sqrt_path (N := N) (r := r) hN
+  · simpa [large, f] using choose_large_factorization_product_le_primorial_path N r
 
 /- Contrapositive of `choose_le_top_pow_sqrt_mul_primorial_of_no_large`. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+public abbrev Nat.SylvesterSchur.choose_le_top_pow_sqrt_mul_primorial_of_no_large := @_root_.choose_le_top_pow_sqrt_mul_primorial_of_no_large_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_choose {N r : ℕ}
+private lemma exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_choose_path {N r : ℕ}
   (hN : 0 < N) (hrN : r ≤ N)
   (hbound : N ^ (Nat.sqrt N + 1) * primorial r < Nat.choose N r) :
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
   apply exists_large_prime_dvd_choose_of_not_forall_prime_dvd_le
   intro hsmall
   exact (not_lt_of_ge
-    (choose_le_top_pow_sqrt_mul_primorial_of_no_large hN hrN hsmall)) hbound
+    (choose_le_top_pow_sqrt_mul_primorial_of_no_large_path hN hrN hsmall)) hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_choose := @_root_.exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_choose_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_mul_top_pow_sqrt_mul_primorial_lt_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_mul_top_pow_sqrt_mul_primorial_lt_four_pow
+private lemma exists_large_prime_dvd_choose_of_mul_top_pow_sqrt_mul_primorial_lt_four_pow_path
   {N r : ℕ}
 -- given
   (hr : 4 ≤ r)
@@ -242,7 +270,7 @@ lemma exists_large_prime_dvd_choose_of_mul_top_pow_sqrt_mul_primorial_lt_four_po
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_choose
+  apply exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_choose_path
   · omega
   · omega
   have hcentral_le : Nat.centralBinom r ≤ Nat.choose N r := by
@@ -258,32 +286,39 @@ lemma exists_large_prime_dvd_choose_of_mul_top_pow_sqrt_mul_primorial_lt_four_po
   exact (not_lt_of_ge hbound.le) (hlower.trans_le hmul)
 
 /- Rational lower-bound formulation using the split `sqrt/primorial` upper bound. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+/--
+[exists_large_prime_dvd_choose_of_mul_top_pow_sqrt_mul_primorial_lt_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_mul_top_pow_sqrt_mul_primorial_lt_four_pow := @_root_.exists_large_prime_dvd_choose_of_mul_top_pow_sqrt_mul_primorial_lt_four_pow_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_lower_bound
+private lemma exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_lower_bound_path
   {N r : ℕ} (hN : 0 < N) (hrN : r ≤ N)
   (hbound :
     (((N ^ (Nat.sqrt N + 1) * primorial r : ℕ) : ℚ) <
       ((N + 1 - r : ℕ) ^ r : ℚ) / (r ! : ℚ))) :
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
   exact exists_large_prime_dvd_choose_of_upper_lt_lower
-    (fun hsmall => choose_le_top_pow_sqrt_mul_primorial_of_no_large hN hrN hsmall) hbound
+    (fun hsmall => choose_le_top_pow_sqrt_mul_primorial_of_no_large_path hN hrN hsmall) hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_lower_bound := @_root_.exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_lower_bound_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sqrt_mul_primorial_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sqrt_mul_primorial_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sqrt_mul_primorial_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -292,23 +327,27 @@ lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sqrt_mul_primorial_
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_lower_bound hN hrN
+  apply exists_large_prime_dvd_choose_of_top_pow_sqrt_mul_primorial_lt_lower_bound_path hN hrN
   rw [lt_div_iff₀' (by exact_mod_cast Nat.factorial_pos r)]
   norm_cast
 
 /- A rational lower-bound formulation convenient for later analytic estimates.  Once a separate
 calculation proves that this lower bound already exceeds the no-large-prime upper bound, a large
 prime divisor follows. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
 
 /--
 [exists_large_prime_dvd_choose_of_top_pow_primeCounting_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 calculation proves that this lower bound already exceeds the no-large-prime upper bound, a large
 prime divisor follows. -/
+
+
+/--
+[exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sqrt_mul_primorial_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sqrt_mul_primorial_lt_lower_pow := @_root_.exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sqrt_mul_primorial_lt_lower_pow_path
 @[path]
-private lemma exists_large_prime_dvd_choose_of_top_pow_primeCounting_lt_lower_bound {N r : ℕ}
+private lemma exists_large_prime_dvd_choose_of_top_pow_primeCounting_lt_lower_bound_path {N r : ℕ}
   (hN : 0 < N) (hrN : r ≤ N)
   (hbound :
     ((N ^ Nat.primeCounting r : ℕ) : ℚ) < ((N + 1 - r : ℕ) ^ r : ℚ) / (r ! : ℚ)) :
@@ -316,15 +355,15 @@ private lemma exists_large_prime_dvd_choose_of_top_pow_primeCounting_lt_lower_bo
   exact exists_large_prime_dvd_choose_of_upper_lt_lower
     (fun hsmall => choose_le_top_pow_primeCounting_of_no_large hN hrN hsmall) hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_top_pow_primeCounting_lt_lower_bound := @_root_.exists_large_prime_dvd_choose_of_top_pow_primeCounting_lt_lower_bound_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_factorial_mul_top_pow_primeCounting_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_primeCounting_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_primeCounting_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -333,35 +372,42 @@ lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_primeCounting_lt_lo
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_top_pow_primeCounting_lt_lower_bound hN hrN
+  apply exists_large_prime_dvd_choose_of_top_pow_primeCounting_lt_lower_bound_path hN hrN
   rw [lt_div_iff₀' (by exact_mod_cast Nat.factorial_pos r)]
   norm_cast
 
 /- Lower-bound criterion using the formalized `π(r) ≤ r / 2 + 1` estimate. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+/--
+[exists_large_prime_dvd_choose_of_factorial_mul_top_pow_primeCounting_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_factorial_mul_top_pow_primeCounting_lt_lower_pow := @_root_.exists_large_prime_dvd_choose_of_factorial_mul_top_pow_primeCounting_lt_lower_pow_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_top_pow_half_add_one_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_top_pow_half_add_one_lt_lower_bound {N r : ℕ}
+private lemma exists_large_prime_dvd_choose_of_top_pow_half_add_one_lt_lower_bound_path {N r : ℕ}
   (hN : 0 < N) (hrN : r ≤ N)
   (hbound : ((N ^ (r / 2 + 1) : ℕ) : ℚ) < ((N + 1 - r : ℕ) ^ r : ℚ) / (r ! : ℚ)) :
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
   exact exists_large_prime_dvd_choose_of_upper_lt_lower
     (fun hsmall => choose_le_top_pow_half_add_one_of_no_large hN hrN hsmall) hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_top_pow_half_add_one_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_top_pow_half_add_one_lt_lower_bound := @_root_.exists_large_prime_dvd_choose_of_top_pow_half_add_one_lt_lower_bound_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_factorial_mul_top_pow_half_add_one_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_half_add_one_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_half_add_one_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -370,20 +416,24 @@ lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_half_add_one_lt_low
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_top_pow_half_add_one_lt_lower_bound hN hrN
+  apply exists_large_prime_dvd_choose_of_top_pow_half_add_one_lt_lower_bound_path hN hrN
   rw [lt_div_iff₀' (by exact_mod_cast Nat.factorial_pos r)]
   norm_cast
 
 /- Lower-bound criterion using the explicit `π(r) ≤ 3r/8` estimate. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+/--
+[exists_large_prime_dvd_choose_of_factorial_mul_top_pow_half_add_one_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_factorial_mul_top_pow_half_add_one_lt_lower_pow := @_root_.exists_large_prime_dvd_choose_of_factorial_mul_top_pow_half_add_one_lt_lower_pow_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lower_bound
+private lemma exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lower_bound_path
   {N r : ℕ} (hN : 0 < N) (hr : 38 ≤ r) (hrN : r ≤ N)
   (hbound :
     ((N ^ (3 * r / 8) : ℕ) : ℚ) < ((N + 1 - r : ℕ) ^ r : ℚ) / (r ! : ℚ)) :
@@ -392,15 +442,18 @@ private lemma exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lo
     (fun hsmall => choose_le_top_pow_three_mul_div_eight_of_no_large hN hr hrN hsmall)
     hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lower_bound := @_root_.exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lower_bound_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -410,19 +463,22 @@ lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lower_bound hN hr hrN
+  apply exists_large_prime_dvd_choose_of_top_pow_three_mul_div_eight_lt_lower_bound_path hN hr hrN
   rw [lt_div_iff₀' (by exact_mod_cast Nat.factorial_pos r)]
   norm_cast
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight_lt_lower_pow := @_root_.exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight_lt_lower_pow_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_self_pow_mul_top_pow_three_mul_div_eight_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_self_pow_mul_top_pow_three_mul_div_eight_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_self_pow_mul_top_pow_three_mul_div_eight_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -432,36 +488,43 @@ lemma exists_large_prime_dvd_choose_of_self_pow_mul_top_pow_three_mul_div_eight_
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight_lt_lower_pow
+  apply exists_large_prime_dvd_choose_of_factorial_mul_top_pow_three_mul_div_eight_lt_lower_pow_path
     hN hr hrN
   exact (Nat.mul_le_mul_right (N ^ (3 * r / 8)) (Nat.factorial_le_pow r)).trans_lt
     hbound
 
 /- The same lower-bound criterion with the elementary exponent `r - 1`. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+/--
+[exists_large_prime_dvd_choose_of_self_pow_mul_top_pow_three_mul_div_eight_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_self_pow_mul_top_pow_three_mul_div_eight_lt_lower_pow := @_root_.exists_large_prime_dvd_choose_of_self_pow_mul_top_pow_three_mul_div_eight_lt_lower_pow_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_top_pow_sub_one_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-private lemma exists_large_prime_dvd_choose_of_top_pow_sub_one_lt_lower_bound {N r : ℕ}
+private lemma exists_large_prime_dvd_choose_of_top_pow_sub_one_lt_lower_bound_path {N r : ℕ}
   (hN : 0 < N) (hr : 2 ≤ r) (hrN : r ≤ N)
   (hbound : ((N ^ (r - 1) : ℕ) : ℚ) < ((N + 1 - r : ℕ) ^ r : ℚ) / (r ! : ℚ)) :
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
   exact exists_large_prime_dvd_choose_of_upper_lt_lower
     (fun hsmall => choose_le_top_pow_sub_one_of_no_large hN hr hrN hsmall) hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_top_pow_sub_one_lt_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_top_pow_sub_one_lt_lower_bound := @_root_.exists_large_prime_dvd_choose_of_top_pow_sub_one_lt_lower_bound_path
+
 
 /--
 [exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sub_one_lt_lower_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sub_one_lt_lower_pow
+private lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sub_one_lt_lower_pow_path
   {N r : ℕ}
 -- given
   (hN : 0 < N)
@@ -471,12 +534,10 @@ lemma exists_large_prime_dvd_choose_of_factorial_mul_top_pow_sub_one_lt_lower_po
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_top_pow_sub_one_lt_lower_bound hN hr hrN
+  apply exists_large_prime_dvd_choose_of_top_pow_sub_one_lt_lower_bound_path hN hr hrN
   rw [lt_div_iff₀' (by exact_mod_cast Nat.factorial_pos r)]
   norm_cast
 
-end Nat.SylvesterSchur
-
 
 -- created on 2026-10-20
--- updated on 2026-10-29
+-- updated on 2026-12-30

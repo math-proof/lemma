@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec7ClosedProductSubvariety
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec7ClosedProductSubvariety
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Lec7ClosedProductSubvariety
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Lec7ClosedProductSubvariety
 
 /--
 [lemma16_tensorProduct_map_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ClosedProductSubvariety.lean)
 -/
 @[path]
-lemma lemma16_tensorProduct_map_surjective
+private lemma main
   [CommSemiring R]
   [AddCommMonoid M]
   [Module R M]
@@ -30,15 +31,19 @@ lemma lemma16_tensorProduct_map_surjective
 -- proof
   TensorProduct.map_surjective hf hg
 
-end Lec7ClosedProductSubvariety
 
-namespace Lec7ClosedProductSubvariety
+/--
+[lemma16_tensorProduct_map_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ClosedProductSubvariety.lean)
+-/
+public abbrev Lec7ClosedProductSubvariety.lemma16_tensorProduct_map_surjective := @_root_.main
+
+
 
 /--
 [lemma16_algebra_tensorProduct_map_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ClosedProductSubvariety.lean)
 -/
 @[path]
-lemma lemma16_algebra_tensorProduct_map_surjective
+private lemma lemma16_algebra_tensorProduct_map_surjective_path
   [CommSemiring R]
   [CommSemiring A₁]
   [CommSemiring B₁]
@@ -58,15 +63,19 @@ lemma lemma16_algebra_tensorProduct_map_surjective
 -- proof
   TensorProduct.map_surjective hφ hψ
 
-end Lec7ClosedProductSubvariety
 
-namespace Lec7ClosedProductSubvariety
+/--
+[lemma16_algebra_tensorProduct_map_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ClosedProductSubvariety.lean)
+-/
+public abbrev Lec7ClosedProductSubvariety.lemma16_algebra_tensorProduct_map_surjective := @_root_.lemma16_algebra_tensorProduct_map_surjective_path
+
+
 
 /--
 [lemma16_closed_product_subvariety](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ClosedProductSubvariety.lean)
 -/
 @[path]
-lemma lemma16_closed_product_subvariety
+private lemma lemma16_closed_product_subvariety_path
   {X₁ X₂ Y₁ Y₂ : Scheme}
   {i₁ : X₁ ⟶ Y₁}
   {i₂ : X₂ ⟶ Y₂}
@@ -81,7 +90,6 @@ lemma lemma16_closed_product_subvariety
   rw [h_eq]
   exact IsClosedImmersion.comp _ _
 
-end Lec7ClosedProductSubvariety
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.AdvancedKahlerMathlib
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.AdvancedKahlerMathlib
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [compact_kahler_odd_betti_even_mathlib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/AdvancedKahlerMathlib.lean)
 -/
 @[path]
-lemma compact_kahler_odd_betti_even_mathlib
+private lemma main
   {n : ℕ}
   {M : CompactKahlerManifold n}
   {bd : BidegreeDecomposition n M}
@@ -48,3 +51,4 @@ lemma compact_kahler_odd_betti_even_mathlib
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.MeasureTheory.Integral.LyapunovConvexity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.MeasureTheory.Integral.LyapunovConvexity
 open MeasureTheory Set Filter Topology
 open scoped RealInnerProductSpace
 open MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
 /--
 [isAtomless_exists_pieces_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma isAtomless_exists_pieces_aux {α : Type*} [MeasurableSpace α]
+private lemma main {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] (hA : IsAtomless μ)
   {V : Set α} (hV : MeasurableSet V) {n : ℕ} (hn : 0 < n) :
   ∀ m, m ≤ n →
@@ -124,37 +125,44 @@ private lemma isAtomless_exists_pieces_aux {α : Type*} [MeasurableSpace α]
       · rw [Fin.cons_succ]
         exact hmeas_eq k
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[isAtomless_exists_pieces_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.isAtomless_exists_pieces_aux := @_root_.main
+
 
 /--
 [isAtomless_exists_equipartition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 real measure.
 -/
 @[path]
-private lemma isAtomless_exists_equipartition {α : Type*} [MeasurableSpace α]
+private lemma isAtomless_exists_equipartition_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] (hA : IsAtomless μ)
   {V : Set α} (hV : MeasurableSet V) {n : ℕ} (hn : 0 < n) :
   ∃ A : Fin n → Set α, (∀ i, MeasurableSet (A i)) ∧
     (∀ i, A i ⊆ V) ∧ Pairwise (fun i j => Disjoint (A i) (A j)) ∧
     (∀ i, μ.real (A i) = μ.real V / (n : ℝ)) := by
   obtain ⟨A, hmeas, hsub, hpair, hmeas_eq⟩ :=
-    isAtomless_exists_pieces_aux hA hV hn n le_rfl
+    main hA hV hn n le_rfl
   refine ⟨A, hmeas, hsub, hpair, ?_⟩
   intro i
   simp only [measureReal_def, hmeas_eq i, ENNReal.toReal_div,
     ENNReal.toReal_natCast]
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[isAtomless_exists_equipartition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+real measure.
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.isAtomless_exists_equipartition := @_root_.isAtomless_exists_equipartition_path
+
 
 /--
 [exists_dependence_coeffs_normalized](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma exists_dependence_coeffs_normalized {E : Type*} [NormedAddCommGroup E]
+private lemma exists_dependence_coeffs_normalized_path {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (d : ℕ) (hd : Module.finrank ℝ E = d) (v : Fin (d + 1) → E) :
   ∃ b : Fin (d + 1) → ℝ, (∃ i, b i = -1) ∧ (∀ j, |b j| ≤ 1) ∧
@@ -193,29 +201,35 @@ private lemma exists_dependence_coeffs_normalized {E : Type*} [NormedAddCommGrou
     rw [mul_smul]
     rw [hscale, ha0, smul_zero]
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[exists_dependence_coeffs_normalized](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.exists_dependence_coeffs_normalized := @_root_.exists_dependence_coeffs_normalized_path
+
 
 /--
 [bangBangUndecided_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma bangBangUndecided_measurable {α : Type*} [MeasurableSpace α]
+private lemma bangBangUndecided_measurable_path {α : Type*} [MeasurableSpace α]
   {g : α → ℝ} (hg : Measurable g) :
   MeasurableSet (bangBangUndecided g) :=
   (measurableSet_lt measurable_const hg).inter
     (measurableSet_lt hg measurable_const)
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[bangBangUndecided_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.bangBangUndecided_measurable := @_root_.bangBangUndecided_measurable_path
+
 
 /--
 [bangBang_step_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma bangBang_step_aux {α : Type*} [MeasurableSpace α]
+private lemma bangBang_step_aux_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] (hA : IsAtomless μ)
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] (f : α → E) (hf : Integrable f μ)
@@ -237,9 +251,9 @@ private lemma bangBang_step_aux {α : Type*} [MeasurableSpace α]
       ≤ (1 - 1 / (2 * ((d : ℝ) + 1)))
         * μ.real (bangBangUndecided g) := by
   obtain ⟨A, hAmeas, hAsub, hApair, hAeq⟩ :=
-    isAtomless_exists_equipartition hA hVmeas (show 0 < d + 1 by omega)
+    isAtomless_exists_equipartition_path hA hVmeas (show 0 < d + 1 by omega)
   obtain ⟨b, ⟨i, hbi⟩, hb01, hbsum⟩ :=
-    exists_dependence_coeffs_normalized d hd
+    exists_dependence_coeffs_normalized_path d hd
       (fun j => ∫ x in A j, ψ x • f x ∂μ)
   set g' : α → ℝ :=
     fun x => g x + ∑ j, b j * (A j).indicator ψ x with hg'def
@@ -417,16 +431,19 @@ private lemma bangBang_step_aux {α : Type*} [MeasurableSpace α]
     rw [hbsum, add_zero]
   exact ⟨g', hg'meas, hg'01, hfreeze, hUU, hint, hshrink⟩
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[bangBang_step_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.bangBang_step_aux := @_root_.bangBang_step_aux_path
+
 
 /--
 [bangBang_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 preserving the integral.
 -/
 @[path]
-private lemma bangBang_step {α : Type*} [MeasurableSpace α]
+private lemma bangBang_step_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] (hA : IsAtomless μ)
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] (f : α → E) (hf : Integrable f μ)
@@ -442,7 +459,7 @@ private lemma bangBang_step {α : Type*} [MeasurableSpace α]
   by_cases hU0 : μ.real (bangBangUndecided g) = 0
   · refine ⟨g, hgmeas, hg01, fun x _ => rfl, le_rfl, rfl, ?_⟩
     rw [hU0, mul_zero]
-  · have hUmeas := bangBangUndecided_measurable hgmeas
+  · have hUmeas := bangBangUndecided_measurable_path hgmeas
     set V1 : Set α := bangBangUndecided g ∩ { x | g x ≤ 1 / 2 } with hV1def
     set V2 : Set α := bangBangUndecided g ∩ { x | 1 / 2 < g x } with hV2def
     have hV1meas : MeasurableSet V1 := by
@@ -475,7 +492,7 @@ private lemma bangBang_step {α : Type*} [MeasurableSpace α]
       obtain ⟨h1, h2⟩ := hcon
       linarith [hunle]
     obtain hbig | hbig := hsplit
-    · refine bangBang_step_aux hA f hf d hd g hgmeas hg01 V1 hV1meas hV1sub
+    · refine bangBang_step_aux_path hA f hf d hd g hgmeas hg01 V1 hV1meas hV1sub
       hbig g hgmeas ?_ 0 (Or.inl rfl) ?_ ?_
       · intro x
         have hx := hg01 x
@@ -500,7 +517,7 @@ private lemma bangBang_step {α : Type*} [MeasurableSpace α]
             _ = 1 := by norm_num
       · intro x _
         exact sub_self (g x)
-    · refine bangBang_step_aux hA f hf d hd g hgmeas hg01 V2 hV2meas hV2sub
+    · refine bangBang_step_aux_path hA f hf d hd g hgmeas hg01 V2 hV2meas hV2sub
       hbig (fun x => g x - 1) (hgmeas.sub measurable_const) ?_ 1
       (Or.inr rfl) ?_ ?_
       · intro x
@@ -533,15 +550,19 @@ private lemma bangBang_step {α : Type*} [MeasurableSpace α]
       · intro x _
         ring
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[bangBang_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+preserving the integral.
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.bangBang_step := @_root_.bangBang_step_path
+
 
 /--
 [exists_set_integral_eq_integral_smul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma exists_set_integral_eq_integral_smul {α : Type*}
+private lemma exists_set_integral_eq_integral_smul_path {α : Type*}
   [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ]
   (hA : IsAtomless μ) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] (f : α → E) (hf : Integrable f μ)
@@ -573,7 +594,7 @@ private lemma exists_set_integral_eq_integral_smul {α : Type*}
         ≤ ρ * μ.real (bangBangUndecided G0.1) := by
     intro G0
     obtain ⟨g', hg'meas, hg'01, hfr, hUU, hint, hshrink⟩ :=
-      bangBang_step hA f hf d hd G0.1 G0.2.1 G0.2.2
+      bangBang_step_path hA f hf d hd G0.1 G0.2.1 G0.2.2
     exact ⟨⟨g', hg'meas, hg'01⟩, hfr, hUU, hint, hshrink⟩
   choose step hstep_spec using hstep
   set G0 : { g : α → ℝ //
@@ -788,15 +809,18 @@ private lemma exists_set_integral_eq_integral_smul {α : Type*}
   refine ⟨s, hsmeas, ?_⟩
   rwa [← hfin]
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[exists_set_integral_eq_integral_smul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.exists_set_integral_eq_integral_smul := @_root_.exists_set_integral_eq_integral_smul_path
+
 
 /--
 [lyapunovRange_isBounded](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma lyapunovRange_isBounded {α : Type*} [MeasurableSpace α] {μ : Measure α}
+private lemma lyapunovRange_isBounded_path {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (f : α → E) (hf : Integrable f μ) :
   Bornology.IsBounded (lyapunovRange (μ := μ) (f := f)) := by
@@ -808,15 +832,18 @@ private lemma lyapunovRange_isBounded {α : Type*} [MeasurableSpace α] {μ : Me
     _ ≤ ∫ x, ‖f x‖ ∂μ :=
       setIntegral_le_integral hf.norm (Filter.Eventually.of_forall fun _ => norm_nonneg _)
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[lyapunovRange_isBounded](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.lyapunovRange_isBounded := @_root_.lyapunovRange_isBounded_path
+
 
 /--
 [lyapunovRange_congr_ae](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma lyapunovRange_congr_ae {α : Type*} [MeasurableSpace α] {μ : Measure α}
+private lemma lyapunovRange_congr_ae_path {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f f' : α → E} (h : f =ᵐ[μ] f') :
   lyapunovRange (μ := μ) (f := f) = lyapunovRange (μ := μ) (f := f') := by
@@ -828,15 +855,18 @@ private lemma lyapunovRange_congr_ae {α : Type*} [MeasurableSpace α] {μ : Mea
   · rintro ⟨s, hs, rfl⟩
     exact ⟨s, hs, setIntegral_congr_ae hs (h.symm.mono fun x hx _ => hx)⟩
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[lyapunovRange_congr_ae](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.lyapunovRange_congr_ae := @_root_.lyapunovRange_congr_ae_path
+
 
 /--
 [lyapunovRange_eq_image_subtype](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma lyapunovRange_eq_image_subtype {α : Type*} [MeasurableSpace α] {μ : Measure α}
+private lemma lyapunovRange_eq_image_subtype_path {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (W : Submodule ℝ E) (f : α → E) (hf : Integrable f μ)
   (hae : ∀ᵐ x ∂μ, f x ∈ W) :
@@ -875,15 +905,18 @@ private lemma lyapunovRange_eq_image_subtype {α : Type*} [MeasurableSpace α] {
     rw [← hcomm]
     exact setIntegral_congr_ae hs (hae2.mono fun x hx _ => hx)
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[lyapunovRange_eq_image_subtype](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.lyapunovRange_eq_image_subtype := @_root_.lyapunovRange_eq_image_subtype_path
+
 
 /--
 [lyapunovRange_isClosed_of_subtype_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma lyapunovRange_isClosed_of_subtype_isClosed {α : Type*} [MeasurableSpace α]
+private lemma lyapunovRange_isClosed_of_subtype_isClosed_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] (W : Submodule ℝ E) [FiniteDimensional ℝ ↥W]
   {fW : α → W} (hclosed : IsClosed (lyapunovRange (μ := μ) (f := fW))) :
@@ -893,15 +926,18 @@ private lemma lyapunovRange_isClosed_of_subtype_isClosed {α : Type*} [Measurabl
     rwa [Submodule.coe_subtypeL, Submodule.coe_subtype]
   exact hmap _ hclosed
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[lyapunovRange_isClosed_of_subtype_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.lyapunovRange_isClosed_of_subtype_isClosed := @_root_.lyapunovRange_isClosed_of_subtype_isClosed_path
+
 
 /--
 [exists_dual_ae_zero_of_interior_eq_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma exists_dual_ae_zero_of_interior_eq_empty {α : Type*} [MeasurableSpace α]
+private lemma exists_dual_ae_zero_of_interior_eq_empty_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (f : α → E) (hf : Integrable f μ)
@@ -948,15 +984,18 @@ private lemma exists_dual_ae_zero_of_interior_eq_empty {α : Type*} [MeasurableS
   have hpf : Integrable (fun x => p (f x)) μ := p.integrable_comp hf
   exact hpf.ae_eq_zero_of_forall_setIntegral_eq_zero hzero
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[exists_dual_ae_zero_of_interior_eq_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.exists_dual_ae_zero_of_interior_eq_empty := @_root_.exists_dual_ae_zero_of_interior_eq_empty_path
+
 
 /--
 [lyapunovRange_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma lyapunovRange_convex {α : Type*} [MeasurableSpace α]
+private lemma lyapunovRange_convex_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ] (hA : IsAtomless μ)
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] (f : α → E) (hf : Integrable f μ) :
@@ -1013,7 +1052,7 @@ private lemma lyapunovRange_convex {α : Type*} [MeasurableSpace α]
         mul_le_mul_of_nonneg_left (h2le x) hb
       linarith [hab]
   obtain ⟨s, hs, hseq⟩ :=
-    exists_set_integral_eq_integral_smul hA f hf g hgmeas hg01
+    exists_set_integral_eq_integral_smul_path hA f hf g hgmeas hg01
   refine ⟨s, hs, ?_⟩
   rw [hseq]
   have hF1 : (fun x => s1.indicator (1 : α → ℝ) x • f x) = s1.indicator f := by
@@ -1051,15 +1090,18 @@ private lemma lyapunovRange_convex {α : Type*} [MeasurableSpace α]
     exact integral_indicator hs2
   rw [he1, he2]
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[lyapunovRange_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.lyapunovRange_convex := @_root_.lyapunovRange_convex_path
+
 
 /--
 [lyapunov_tendsto_setIntegral_zero_of_weight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma lyapunov_tendsto_setIntegral_zero_of_weight {α : Type*}
+private lemma lyapunov_tendsto_setIntegral_zero_of_weight_path {α : Type*}
   [MeasurableSpace α] {μ : Measure α}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (f : α → E) (hf : Integrable f μ)
@@ -1205,15 +1247,18 @@ private lemma lyapunov_tendsto_setIntegral_zero_of_weight {α : Type*}
     rwa [Real.dist_eq, sub_zero, abs_of_nonneg hFnn]
   exact squeeze_zero_norm (fun n => norm_integral_le_integral_norm _) hNorm
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[lyapunov_tendsto_setIntegral_zero_of_weight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.lyapunov_tendsto_setIntegral_zero_of_weight := @_root_.lyapunov_tendsto_setIntegral_zero_of_weight_path
+
 
 /--
 [lyapunovRange_face](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma lyapunovRange_face {α : Type*} [MeasurableSpace α]
+private lemma lyapunovRange_face_path {α : Type*} [MeasurableSpace α]
   {μ : Measure α} [IsFiniteMeasure μ]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (f : α → E) (hf : Integrable f μ) (hfs : StronglyMeasurable f)
@@ -1508,7 +1553,7 @@ private lemma lyapunovRange_face {α : Type*} [MeasurableSpace α]
     squeeze_zero (fun n => hNnonneg n)
       (fun n => le_add_of_nonneg_left (hPnonneg n)) hsum_lim
   have hPf_lim : Tendsto (fun n => ∫ x in P \ s n, f x ∂μ) atTop (𝓝 0) := by
-    apply lyapunov_tendsto_setIntegral_zero_of_weight f hf w hwmeas hwint
+    apply lyapunov_tendsto_setIntegral_zero_of_weight_path f hf w hwmeas hwint
       (fun n => P \ s n) (fun n => hPmeas.diff (hsmeas n)) _ hPlim
     intro n x hx
     have hxP : 0 < p (f x) := by
@@ -1519,7 +1564,7 @@ private lemma lyapunovRange_face {α : Type*} [MeasurableSpace α]
     rw [hwval x]
     exact abs_pos.mpr (ne_of_gt hxP)
   have hNf_lim : Tendsto (fun n => ∫ x in s n ∩ N, f x ∂μ) atTop (𝓝 0) := by
-    apply lyapunov_tendsto_setIntegral_zero_of_weight f hf w hwmeas hwint
+    apply lyapunov_tendsto_setIntegral_zero_of_weight_path f hf w hwmeas hwint
       (fun n => s n ∩ N) (fun n => (hsmeas n).inter hNmeas) _ hNlim
     intro n x hx
     have hxN : p (f x) < 0 := by
@@ -1643,15 +1688,18 @@ private lemma lyapunovRange_face {α : Type*} [MeasurableSpace α]
     simpa [htrans] using hZlim
   exact mem_closure_of_tendsto hlimZ (Eventually.of_forall hmem_each)
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[lyapunovRange_face](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.lyapunovRange_face := @_root_.lyapunovRange_face_path
+
 
 /--
 [lyapunovRange_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-private lemma lyapunovRange_isClosed {α : Type*} [MeasurableSpace α] :
+private lemma lyapunovRange_isClosed_path {α : Type*} [MeasurableSpace α] :
   ∀ (n : ℕ) (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E],
     Module.finrank ℝ E = n →
@@ -1669,13 +1717,13 @@ private lemma lyapunovRange_isClosed {α : Type*} [MeasurableSpace α] :
     have hg_int : Integrable g μ := hf.congr hae
     have heqR : lyapunovRange (μ := μ) (f := f)
       = lyapunovRange (μ := μ) (f := g) :=
-      lyapunovRange_congr_ae hae
+      lyapunovRange_congr_ae_path hae
     rw [heqR]
     have hconv : Convex ℝ (lyapunovRange (μ := μ) (f := g)) :=
-      lyapunovRange_convex hA g hg_int
+      lyapunovRange_convex_path hA g hg_int
     by_cases hempty : interior (lyapunovRange (μ := μ) (f := g)) = ∅
     · obtain ⟨p, hpne, hzero⟩ :=
-      exists_dual_ae_zero_of_interior_eq_empty g hg_int hconv hempty
+      exists_dual_ae_zero_of_interior_eq_empty_path g hg_int hconv hempty
       set W : Submodule ℝ E := LinearMap.ker p.toLinearMap with hWdef
       have hWne : W ≠ ⊤ := by
         intro htop
@@ -1694,11 +1742,11 @@ private lemma lyapunovRange_isClosed {α : Type*} [MeasurableSpace α] :
         change g x ∈ LinearMap.ker p.toLinearMap
         rwa [LinearMap.mem_ker]
       obtain ⟨fW, hfWint, heqW⟩ :=
-        lyapunovRange_eq_image_subtype W g hg_int haeW
+        lyapunovRange_eq_image_subtype_path W g hg_int haeW
       have hclosedW : IsClosed (lyapunovRange (μ := μ) (f := fW)) :=
         ih _ hlt _ rfl _ hA _ hfWint
       have hclosedImg : IsClosed (W.subtypeL '' lyapunovRange (μ := μ) (f := fW)) :=
-        lyapunovRange_isClosed_of_subtype_isClosed W hclosedW
+        lyapunovRange_isClosed_of_subtype_isClosed_path W hclosedW
       rwa [← heqW] at hclosedImg
     · have hinter_ne : (interior (lyapunovRange (μ := μ) (f := g))).Nonempty :=
       Set.nonempty_iff_ne_empty.mpr hempty
@@ -1744,7 +1792,7 @@ private lemma lyapunovRange_isClosed {α : Type*} [MeasurableSpace α] :
           rwa [hZdef]
             (p.continuous.comp_stronglyMeasurable hg_strong).measurable
             measurable_const
-        have hface := lyapunovRange_face g hg_int hg_strong p y hy hleR
+        have hface := lyapunovRange_face_path g hg_int hg_strong p y hy hleR
         set hW : Submodule ℝ E := LinearMap.ker p.toLinearMap with hWdef
         have hWne : hW ≠ ⊤ := by
           intro htop
@@ -1773,11 +1821,11 @@ private lemma lyapunovRange_isClosed {α : Type*} [MeasurableSpace α] :
           simp only [Set.mem_ofPred_eq] at hzx
           exact hzx
         obtain ⟨fW, hfWint, heqW⟩ :=
-          lyapunovRange_eq_image_subtype hW g hgR haeW_Z
+          lyapunovRange_eq_image_subtype_path hW g hgR haeW_Z
         have hclosedW : IsClosed (lyapunovRange (μ.restrict Z) (f := fW)) :=
           ih _ hlt _ rfl _ hAZ _ hfWint
         have hclosedR : IsClosed (lyapunovRange (μ.restrict Z) (f := g)) := by
-          have himg := lyapunovRange_isClosed_of_subtype_isClosed hW hclosedW
+          have himg := lyapunovRange_isClosed_of_subtype_isClosed_path hW hclosedW
           rwa [← heqW] at himg
         have hmem : y - ∫ x in P, g x ∂μ ∈
           lyapunovRange (μ.restrict Z) (f := g) :=
@@ -1824,15 +1872,18 @@ private lemma lyapunovRange_isClosed {α : Type*} [MeasurableSpace α] :
           rw [h2, ← hunion_eq]
         exact ⟨P ∪ (t ∩ Z), hPUmeas, hy_eq⟩
 
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
 
-namespace MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
+/--
+[lyapunovRange_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
+-/
+public abbrev MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted.lyapunovRange_isClosed := @_root_.lyapunovRange_isClosed_path
+
 
 /--
 [lyapunov_convexity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Integral/LyapunovConvexity.lean)
 -/
 @[path]
-lemma lyapunov_convexity
+private lemma lyapunov_convexity_path
   [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {μ : Measure α} [IsFiniteMeasure μ]
   {f : α → E}
@@ -1844,12 +1895,10 @@ lemma lyapunov_convexity
 -- proof
   have : ProperSpace E := FiniteDimensional.proper_real E
   have hclosed : IsClosed (lyapunovRange (μ := μ) (f := f)) :=
-    lyapunovRange_isClosed (Module.finrank ℝ E) E rfl μ hAtomless f hf
+    lyapunovRange_isClosed_path (Module.finrank ℝ E) E rfl μ hAtomless f hf
   exact ⟨Metric.isCompact_of_isClosed_isBounded hclosed
-    (lyapunovRange_isBounded f hf), lyapunovRange_convex hAtomless f hf⟩
-end MathlibExt.MeasureTheory.Integral.LyapunovConvexityWanted
-
+    (lyapunovRange_isBounded_path f hf), lyapunovRange_convex_path hAtomless f hf⟩
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

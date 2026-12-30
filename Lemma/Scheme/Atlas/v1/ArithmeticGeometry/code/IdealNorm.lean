@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.ArithmeticGeometry.code.IdealNorm
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.ArithmeticGeometry.code.IdealNorm
 open Ideal
 open NumberField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [idealNorm_span_singleton_numberField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/IdealNorm.lean)
 -/
 @[path]
-lemma idealNorm_span_singleton_numberField
+private lemma main
   [Field K]
   [NumberField K]
   {α : RingOfIntegers K} :
@@ -20,3 +23,4 @@ lemma idealNorm_span_singleton_numberField
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

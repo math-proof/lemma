@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.GeometryOfManifolds.code.DonaldsonHolomorphicApprox
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.GeometryOfManifolds.code.DonaldsonHolomorphicApprox
 open Real MeasureTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [donaldson_holomorphic_approximation_exp_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/DonaldsonHolomorphicApprox.lean)
 -/
 @[path]
-lemma donaldson_holomorphic_approximation_exp_bound
+private lemma main
   {n : ℕ}
   {D : CompactKahlerData n}
   {wcr : WeightedCrNorm D}
@@ -36,3 +39,4 @@ lemma donaldson_holomorphic_approximation_exp_bound
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

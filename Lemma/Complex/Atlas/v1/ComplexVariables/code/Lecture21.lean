@@ -1,17 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ComplexVariables.code.Lecture21
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ComplexVariables.code.Lecture21
 open Complex Nat Filter Topology MeasureTheory Set Asymptotics Finset Newman
 open Set Asymptotics
 open Asymptotics Finset
 open scoped ArithmeticFunction Chebyshev
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [euler_product_riemannZeta_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma euler_product_riemannZeta_inv
+private lemma main
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
@@ -23,17 +26,21 @@ lemma euler_product_riemannZeta_inv
   have hp_inv : HasProd (fun p : Nat.Primes => (1 - (p : ℂ) ^ (-s))) (riemannZeta s)⁻¹ :=
     (hp.inv₀ hζ_ne).congr (fun S => by rw [Finset.prod_inv_distrib, inv_inv])
   exact hp_inv.tprod_eq.symm
-namespace Newman
 noncomputable section
 set_option maxHeartbeats 800000 in
 
-namespace Newman
+
+/--
+[euler_product_riemannZeta_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev euler_product_riemannZeta_inv := @_root_.main
+
 
 /--
 [left_semicircle_integral_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma left_semicircle_integral_tendsto
+private lemma left_semicircle_integral_tendsto_path
   {R : ℝ}
 -- given
   (hR : 0 < R)
@@ -88,15 +95,18 @@ lemma left_semicircle_integral_tendsto
       rw [mem_singleton_iff]; by_contra hne
       exact hθ.2 (key θ ⟨hθ.1.1, lt_of_le_of_ne hθ.1.2 hne⟩)) Real.volume_singleton
 
-end Newman
 
-namespace Newman
+/--
+[left_semicircle_integral_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.left_semicircle_integral_tendsto := @_root_.left_semicircle_integral_tendsto_path
+
 
 /--
 [truncatedLaplaceTransform_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma truncatedLaplaceTransform_zero
+private lemma truncatedLaplaceTransform_zero_path
   {f : ℝ → ℂ}
   {T : ℝ} :
 -- imply
@@ -104,15 +114,18 @@ lemma truncatedLaplaceTransform_zero
 -- proof
   unfold truncatedLaplaceTransform; congr 1; ext t; simp
 
-end Newman
 
-namespace Newman
+/--
+[truncatedLaplaceTransform_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.truncatedLaplaceTransform_zero := @_root_.truncatedLaplaceTransform_zero_path
+
 
 /--
 [not_intervalIntegrable_exp_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma not_intervalIntegrable_exp_mul
+private lemma not_intervalIntegrable_exp_mul_path
   {f : ℝ → ℂ}
   {z : ℂ}
   {a b : ℝ}
@@ -127,15 +140,18 @@ lemma not_intervalIntegrable_exp_mul
   convert hint.continuousOn_mul hcont using 1; ext t
   simp only [← mul_assoc, ← Complex.exp_add, neg_mul, add_neg_cancel, Complex.exp_zero, one_mul]
 
-end Newman
 
-namespace Newman
+/--
+[not_intervalIntegrable_exp_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.not_intervalIntegrable_exp_mul := @_root_.not_intervalIntegrable_exp_mul_path
+
 
 /--
 [abs_le_abs_of_mem_uIoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma abs_le_abs_of_mem_uIoc
+private lemma abs_le_abs_of_mem_uIoc_path
   {T t : ℝ}
 -- given
   (ht : t ∈ uIoc 0 T) :
@@ -148,15 +164,18 @@ lemma abs_le_abs_of_mem_uIoc
     le_min (by linarith [abs_nonneg T] : -|T| ≤ 0) (neg_abs_le T)],
     by linarith [max_le (abs_nonneg T) (le_abs_self T)]⟩
 
-end Newman
 
-namespace Newman
+/--
+[abs_le_abs_of_mem_uIoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.abs_le_abs_of_mem_uIoc := @_root_.abs_le_abs_of_mem_uIoc_path
+
 
 /--
 [norm_exp_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma norm_exp_mul_le
+private lemma norm_exp_mul_le_path
   {z z₀ : ℂ}
   {t T : ℝ}
   {f : ℝ → ℂ}
@@ -175,7 +194,7 @@ lemma norm_exp_mul_le
   calc -z.re * t ≤ |(-z.re) * t| := le_abs_self _
     _ = |z.re| * |t| := by rw [abs_mul, abs_neg]
     _ ≤ ‖z‖ * |T| := by
-      exact mul_le_mul (Complex.abs_re_le_norm z) (abs_le_abs_of_mem_uIoc ht)
+      exact mul_le_mul (Complex.abs_re_le_norm z) (abs_le_abs_of_mem_uIoc_path ht)
         (abs_nonneg _) (norm_nonneg _)
     _ ≤ (‖z₀‖ + 1) * |T| := by
       apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
@@ -183,15 +202,18 @@ lemma norm_exp_mul_le
         _ ≤ ‖z₀‖ + ‖z - z₀‖ := norm_add_le _ _
         _ ≤ ‖z₀‖ + 1 := by linarith
 
-end Newman
 
-namespace Newman
+/--
+[norm_exp_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.norm_exp_mul_le := @_root_.norm_exp_mul_le_path
+
 
 /--
 [truncatedLaplaceTransform_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma truncatedLaplaceTransform_continuous
+private lemma truncatedLaplaceTransform_continuous_path
   {f : ℝ → ℂ}
   {T : ℝ} :
 -- imply
@@ -218,7 +240,7 @@ lemma truncatedLaplaceTransform_continuous
       refine ⟨Metric.ball z₀ 1, Metric.ball_mem_nhds z₀ one_pos, fun z hz => ?_⟩
       apply Eventually.of_forall
       intro t ht
-      exact norm_exp_mul_le
+      exact norm_exp_mul_le_path
         (by rw [Metric.mem_ball, Complex.dist_eq] at hz; exact le_of_lt hz) ht f
     ·
       exact hf.norm.const_mul _
@@ -230,18 +252,21 @@ lemma truncatedLaplaceTransform_continuous
         continuousAt_const
   ·
     have : (fun z => ∫ t in (0:ℝ)..T, Complex.exp (-z * ↑t) * f t) = fun _ => 0 := by
-      ext z; exact intervalIntegral.integral_undef (not_intervalIntegrable_exp_mul hf)
+      ext z; exact intervalIntegral.integral_undef (not_intervalIntegrable_exp_mul_path hf)
     rw [this]; exact continuous_const
 
-end Newman
 
-namespace Newman
+/--
+[truncatedLaplaceTransform_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.truncatedLaplaceTransform_continuous := @_root_.truncatedLaplaceTransform_continuous_path
+
 
 /--
 [newman_g_diffOn_closedBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_g_diffOn_closedBall
+private lemma newman_g_diffOn_closedBall_path
   {g : ℂ → ℂ}
   {R : ℝ}
 -- given
@@ -252,15 +277,18 @@ lemma newman_g_diffOn_closedBall
 -- proof
   fun z _ => (hg_diffAt z).differentiableWithinAt
 
-end Newman
 
-namespace Newman
+/--
+[newman_g_diffOn_closedBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_g_diffOn_closedBall := @_root_.newman_g_diffOn_closedBall_path
+
 
 /--
 [truncatedLaplaceTransform_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma truncatedLaplaceTransform_differentiable
+private lemma truncatedLaplaceTransform_differentiable_path
   {f : ℝ → ℂ}
   {T : ℝ} :
 -- imply
@@ -331,15 +359,18 @@ lemma truncatedLaplaceTransform_differentiable
         _ = Complex.exp (z * ↑t) * (Complex.exp (-z * ↑t) * f t) := by ring
     rw [heq]; exact differentiable_const 0
 
-end Newman
 
-namespace Newman
+/--
+[truncatedLaplaceTransform_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.truncatedLaplaceTransform_differentiable := @_root_.truncatedLaplaceTransform_differentiable_path
+
 
 /--
 [newman_cif_H_diffOn_closedBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_cif_H_diffOn_closedBall
+private lemma newman_cif_H_diffOn_closedBall_path
   {f : ℝ → ℂ}
   {g : ℂ → ℂ}
   {R : ℝ}
@@ -351,9 +382,9 @@ lemma newman_cif_H_diffOn_closedBall
   DifferentiableOn ℂ (fun z => Complex.exp (z * ↑Tv) * (1 + z ^ 2 / (↑R : ℂ) ^ 2) * (g z - truncatedLaplaceTransform f Tv z)) (Metric.closedBall 0 ↑R) := by
 -- proof
   have hg_ball : DifferentiableOn ℂ g (Metric.closedBall 0 ↑R) :=
-    newman_g_diffOn_closedBall g R hR hg_diffAt
+    newman_g_diffOn_closedBall_path g R hR hg_diffAt
   have hgT : DifferentiableOn ℂ (truncatedLaplaceTransform f Tv) (Metric.closedBall 0 ↑R) :=
-    (truncatedLaplaceTransform_differentiable f Tv).differentiableOn
+    (truncatedLaplaceTransform_differentiable_path f Tv).differentiableOn
   have hR_ne : (↑R : ℂ) ≠ 0 := ofReal_ne_zero.mpr (ne_of_gt hR)
   have hexp : DifferentiableOn ℂ (fun z => Complex.exp (z * ↑Tv)) (Metric.closedBall 0 ↑R) :=
     fun z _ => ((differentiableAt_id.mul (differentiableAt_const _)).cexp).differentiableWithinAt
@@ -363,15 +394,18 @@ lemma newman_cif_H_diffOn_closedBall
         (pow_ne_zero _ hR_ne))).differentiableWithinAt
   exact (hexp.mul hpoly).mul (hg_ball.sub hgT)
 
-end Newman
 
-namespace Newman
+/--
+[newman_cif_H_diffOn_closedBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_cif_H_diffOn_closedBall := @_root_.newman_cif_H_diffOn_closedBall_path
+
 
 /--
 [newman_cif_equation6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_cif_equation6
+private lemma newman_cif_equation6_path
   {f : ℝ → ℂ}
   {g : ℂ → ℂ}
   {R : ℝ}
@@ -394,7 +428,7 @@ lemma newman_cif_equation6
   have hR_ne : (↑R : ℂ) ≠ 0 := ofReal_ne_zero.mpr (ne_of_gt hR)
   have hcif : ∮ z in C(0, ↑R), (z - 0)⁻¹ • H z = (2 * ↑Real.pi * I) • H 0 :=
     DifferentiableOn.circleIntegral_sub_inv_smul
-      (newman_cif_H_diffOn_closedBall f g R hR Tv hg_diffAt)
+      (newman_cif_H_diffOn_closedBall_path f g R hR Tv hg_diffAt)
       (by simp [Metric.mem_ball]; exact_mod_cast hR)
   simp only [smul_eq_mul, sub_zero] at hcif
   have h0 : H 0 = g 0 - truncatedLaplaceTransform f Tv 0 := by
@@ -448,15 +482,18 @@ lemma newman_cif_equation6
           from by rw [hR_cast]]
         field_simp
 
-end Newman
 
-namespace Newman
+/--
+[newman_cif_equation6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_cif_equation6 := @_root_.newman_cif_equation6_path
+
 
 /--
 [newman_integrand_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_integrand_intervalIntegrable
+private lemma newman_integrand_intervalIntegrable_path
   {phi : ℝ → ℂ}
   {R T a b : ℝ}
   {w : ℝ → ℂ}
@@ -478,15 +515,18 @@ lemma newman_integrand_intervalIntegrable
     subst hw; subst hintegrand
     fun_prop (disch := intro θ; exact mul_ne_zero (by exact_mod_cast hR) (Complex.exp_ne_zero _))
 
-end Newman
 
-namespace Newman
+/--
+[newman_integrand_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_integrand_intervalIntegrable := @_root_.newman_integrand_intervalIntegrable_path
+
 
 /--
 [newman_g_continuous_on_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_g_continuous_on_circle
+private lemma newman_g_continuous_on_circle_path
   {g : ℂ → ℂ}
   {R : ℝ}
 -- given
@@ -498,15 +538,18 @@ lemma newman_g_continuous_on_circle
   apply hg_cont.comp
   exact continuous_const.mul (Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const))
 
-end Newman
 
-namespace Newman
+/--
+[newman_g_continuous_on_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_g_continuous_on_circle := @_root_.newman_g_continuous_on_circle_path
+
 
 /--
 [newman_cauchy_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_cauchy_identity
+private lemma newman_cauchy_identity_path
   {f : ℝ → ℂ}
   {g : ℂ → ℂ}
   {R : ℝ}
@@ -518,17 +561,17 @@ lemma newman_cauchy_identity
   let w : ℝ → ℂ := fun θ => ↑R * Complex.exp (↑θ * I) let integrand : ℝ → ℝ → ℂ := fun T θ => (2 * ↑Real.pi * I)⁻¹ * (Complex.exp (w θ * ↑T) * (1 + (w θ)^2 / ↑(R^2 : ℝ)) / (w θ)) * (I * w θ) let I_plus : ℝ → ℂ := fun T => ∫ θ in (-Real.pi/2)..(Real.pi/2), integrand T θ * (g (w θ) - truncatedLaplaceTransform f T (w θ)) let I_minus_gT : ℝ → ℂ := fun T => ∫ θ in (Real.pi/2)..(3*Real.pi/2), integrand T θ * (-truncatedLaplaceTransform f T (w θ)) let I_minus_g : ℝ → ℂ := fun T => g 0 - truncatedLaplaceTransform f T 0 - I_plus T - I_minus_gT T ∀ T, I_minus_g T = ∫ θ in (Real.pi / 2)..(3 * Real.pi / 2), integrand T θ * g (w θ) := by
 -- proof
   intro w integrand I_plus I_minus_gT I_minus_g Tv
-  have hgw_cont := newman_g_continuous_on_circle g R hR hg_cont
+  have hgw_cont := newman_g_continuous_on_circle_path g R hR hg_cont
   have hgTw_cont : Continuous (fun θ => truncatedLaplaceTransform f Tv (w θ)) :=
-    (truncatedLaplaceTransform_continuous f Tv).comp (by fun_prop)
-  have h_cif := newman_cif_equation6 f g R hR hg_diffAt Tv w rfl integrand rfl
+    (truncatedLaplaceTransform_continuous_path f Tv).comp (by fun_prop)
+  have h_cif := newman_cif_equation6_path f g R hR hg_diffAt Tv w rfl integrand rfl
   show g 0 - truncatedLaplaceTransform f Tv 0 - I_plus Tv - I_minus_gT Tv = _
   rw [h_cif]
-  have hiR := newman_integrand_intervalIntegrable
+  have hiR := newman_integrand_intervalIntegrable_path
     (fun θ => g (w θ) - truncatedLaplaceTransform f Tv (w θ))
     (hgw_cont.sub hgTw_cont)
     R Tv (-Real.pi/2) (Real.pi/2) w rfl integrand rfl
-  have hiL := newman_integrand_intervalIntegrable
+  have hiL := newman_integrand_intervalIntegrable_path
     (fun θ => g (w θ) - truncatedLaplaceTransform f Tv (w θ))
     (hgw_cont.sub hgTw_cont)
     R Tv (Real.pi/2) (3*Real.pi/2) w rfl integrand rfl
@@ -539,9 +582,9 @@ lemma newman_cauchy_identity
     (∫ θ in (Real.pi/2)..(3*Real.pi/2),
       integrand Tv θ * (-truncatedLaplaceTransform f Tv (w θ))) = _
   rw [(intervalIntegral.integral_add_adjacent_intervals hiR hiL).symm]
-  have hig := newman_integrand_intervalIntegrable
+  have hig := newman_integrand_intervalIntegrable_path
     (fun θ => g (w θ)) hgw_cont R Tv (Real.pi/2) (3*Real.pi/2) w rfl integrand rfl
-  have higt := newman_integrand_intervalIntegrable
+  have higt := newman_integrand_intervalIntegrable_path
     (fun θ => truncatedLaplaceTransform f Tv (w θ))
     hgTw_cont R Tv (Real.pi/2) (3*Real.pi/2) w rfl integrand rfl
   have hpw_sub : (fun θ => integrand Tv θ *
@@ -567,15 +610,18 @@ lemma newman_cauchy_identity
   simp only [hsplit, hneg]
   ring
 
-end Newman
 
-namespace Newman
+/--
+[newman_cauchy_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_cauchy_identity := @_root_.newman_cauchy_identity_path
+
 
 /--
 [one_add_exp_two_mul_I](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma one_add_exp_two_mul_I
+private lemma one_add_exp_two_mul_I_path
   {θ : ℝ} :
 -- imply
   (1 : ℂ) + Complex.exp (2 * ↑θ * I) = 2 * ↑(Real.cos θ) * Complex.exp (↑θ * I) := by
@@ -589,31 +635,37 @@ lemma one_add_exp_two_mul_I
     Complex.cos_ofReal_im, Complex.sin_ofReal_im]
     ring
 
-end Newman
 
-namespace Newman
+/--
+[one_add_exp_two_mul_I](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.one_add_exp_two_mul_I := @_root_.one_add_exp_two_mul_I_path
+
 
 /--
 [norm_one_add_exp_two_mul_I](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma norm_one_add_exp_two_mul_I
+private lemma norm_one_add_exp_two_mul_I_path
   {θ : ℝ} :
 -- imply
   ‖(1 : ℂ) + Complex.exp (2 * ↑θ * I)‖ = 2 * |Real.cos θ| := by
 -- proof
-  rw [one_add_exp_two_mul_I, norm_mul, norm_mul, Complex.norm_ofNat, Complex.norm_real,
+  rw [one_add_exp_two_mul_I_path, norm_mul, norm_mul, Complex.norm_ofNat, Complex.norm_real,
     Complex.norm_exp_ofReal_mul_I, mul_one, Real.norm_eq_abs]
 
-end Newman
 
-namespace Newman
+/--
+[norm_one_add_exp_two_mul_I](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.norm_one_add_exp_two_mul_I := @_root_.norm_one_add_exp_two_mul_I_path
+
 
 /--
 [w_sq_div_R_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma w_sq_div_R_sq
+private lemma w_sq_div_R_sq_path
   {R : ℝ}
   {θ : ℝ}
 -- given
@@ -628,15 +680,18 @@ lemma w_sq_div_R_sq
     push_cast; exact div_self (pow_ne_zero 2 (Complex.ofReal_ne_zero.mpr hR.ne'))
   rw [this, one_mul, ← Complex.exp_nat_mul]; push_cast; ring_nf
 
-end Newman
 
-namespace Newman
+/--
+[w_sq_div_R_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.w_sq_div_R_sq := @_root_.w_sq_div_R_sq_path
+
 
 /--
 [exp_mul_truncLaplace_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma exp_mul_truncLaplace_norm_le
+private lemma exp_mul_truncLaplace_norm_le_path
   {f : ℝ → ℂ}
   {B : ℝ}
   {T : ℝ}
@@ -698,15 +753,18 @@ lemma exp_mul_truncLaplace_norm_le
         _ = B / a := mul_one _
 set_option maxHeartbeats 800000 in
 
-end Newman
 
-namespace Newman
+/--
+[exp_mul_truncLaplace_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.exp_mul_truncLaplace_norm_le := @_root_.exp_mul_truncLaplace_norm_le_path
+
 
 /--
 [exp_mul_laplace_tail_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma exp_mul_laplace_tail_norm_le
+private lemma exp_mul_laplace_tail_norm_le_path
   {f : ℝ → ℂ}
   {B : ℝ}
   {g : ℂ → ℂ}
@@ -773,15 +831,18 @@ lemma exp_mul_laplace_tail_norm_le
         Real.exp_zero, mul_one]
 set_option maxHeartbeats 800000 in
 
-end Newman
 
-namespace Newman
+/--
+[exp_mul_laplace_tail_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.exp_mul_laplace_tail_norm_le := @_root_.exp_mul_laplace_tail_norm_le_path
+
 
 /--
 [newman_iplus_pointwise_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_iplus_pointwise_bound
+private lemma newman_iplus_pointwise_bound_path
   {f : ℝ → ℂ}
   {B : ℝ}
   {g : ℂ → ℂ}
@@ -812,7 +873,7 @@ lemma newman_iplus_pointwise_bound
       (1 + wθ ^ 2 / ↑(R ^ 2 : ℝ))) := by
     field_simp [Real.pi_ne_zero, Complex.I_ne_zero, hwθ_ne, hR2_ne, hR_ne]
   rw [integrand_eq, norm_mul, norm_mul,
-    w_sq_div_R_sq R hR θ, norm_one_add_exp_two_mul_I θ,
+    w_sq_div_R_sq_path R hR θ, norm_one_add_exp_two_mul_I_path θ,
     norm_inv, Complex.norm_mul, Complex.norm_ofNat, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos Real.pi_pos]
   have hab : -Real.pi / 2 ≤ Real.pi / 2 := by linarith [Real.pi_pos]
@@ -831,7 +892,7 @@ lemma newman_iplus_pointwise_bound
         Complex.exp_ofReal_mul_I_im, Complex.ofReal_im]
     have hre_pos : 0 < wθ.re := by rw [hre]; positivity
     have h_prod_bound : ‖Complex.exp (wθ * ↑T) * delta‖ ≤ B / (R * Real.cos θ) := by
-      have := exp_mul_laplace_tail_norm_le f B hB_pos hf_bound hf_loc g hg_eq T hT wθ hre_pos
+      have := exp_mul_laplace_tail_norm_le_path f B hB_pos hf_bound hf_loc g hg_eq T hT wθ hre_pos
       rwa [hre] at this
     calc (2 * Real.pi)⁻¹ * (‖Complex.exp (wθ * ↑T) * delta‖ * (2 * |Real.cos θ|))
       ≤ (2 * Real.pi)⁻¹ * (B / (R * Real.cos θ) * (2 * |Real.cos θ|)) := by gcongr
@@ -839,15 +900,18 @@ lemma newman_iplus_pointwise_bound
         rw [abs_of_pos hcos_pos]
         field_simp [Real.pi_ne_zero, ne_of_gt hR, ne_of_gt hcos_pos]
 
-end Newman
 
-namespace Newman
+/--
+[newman_iplus_pointwise_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_iplus_pointwise_bound := @_root_.newman_iplus_pointwise_bound_path
+
 
 /--
 [newman_contour_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_contour_decomposition
+private lemma newman_contour_decomposition_path
   {f : ℝ → ℂ}
   {B : ℝ}
   {g : ℂ → ℂ}
@@ -886,7 +950,7 @@ lemma newman_contour_decomposition
         ≤ B / (Real.pi * R) * |Real.pi / 2 - (-Real.pi / 2)| :=
           intervalIntegral.norm_integral_le_of_norm_le_const fun θ hθ => by
             simp only [integrand, w]
-            exact newman_iplus_pointwise_bound f B hB_pos hf_bound hf_loc g hg_eq R hR T hT θ hθ
+            exact newman_iplus_pointwise_bound_path f B hB_pos hf_bound hf_loc g hg_eq R hR T hT θ hθ
         _ = B / R := by
           rw [show Real.pi / 2 - (-Real.pi / 2) = Real.pi from by ring]
           rw [abs_of_pos Real.pi_pos]
@@ -912,7 +976,7 @@ lemma newman_contour_decomposition
                 (1 + wθ ^ 2 / ↑(R ^ 2 : ℝ)))) := by
               field_simp [Real.pi_ne_zero, Complex.I_ne_zero, hwθ_ne, hR2_ne, hR_ne]
             rw [integrand_eq, norm_neg, norm_mul, norm_mul,
-              w_sq_div_R_sq R hR θ, norm_one_add_exp_two_mul_I θ,
+              w_sq_div_R_sq_path R hR θ, norm_one_add_exp_two_mul_I_path θ,
               norm_inv, Complex.norm_mul, Complex.norm_ofNat, Complex.norm_real,
               Real.norm_eq_abs, abs_of_pos Real.pi_pos]
             have hab : Real.pi / 2 ≤ 3 * Real.pi / 2 := by linarith [Real.pi_pos]
@@ -932,7 +996,7 @@ lemma newman_contour_decomposition
               have h_prod_bound : ‖Complex.exp (wθ * ↑T) * gTθ‖ ≤ B / (R * |Real.cos θ|) := by
                 calc ‖Complex.exp (wθ * ↑T) * gTθ‖
                   ≤ ‖Complex.exp (wθ * ↑T)‖ * ‖gTθ‖ := norm_mul_le _ _
-                  _ ≤ B / (-wθ.re) := exp_mul_truncLaplace_norm_le f B hB_pos hf_bound T hT wθ hre_neg
+                  _ ≤ B / (-wθ.re) := exp_mul_truncLaplace_norm_le_path f B hB_pos hf_bound T hT wθ hre_neg
                   _ = B / (R * |Real.cos θ|) := by rw [hneg_re]
               calc (2 * Real.pi)⁻¹ * (‖Complex.exp (wθ * ↑T) * gTθ‖ * (2 * |Real.cos θ|))
                 ≤ (2 * Real.pi)⁻¹ * (B / (R * |Real.cos θ|) * (2 * |Real.cos θ|)) := by gcongr
@@ -951,16 +1015,16 @@ lemma newman_contour_decomposition
         Integrable hfun (volume.restrict (Ioc (Real.pi / 2) (3 * Real.pi / 2))) ∧
         AEStronglyMeasurable hfun volume by
         obtain ⟨hfun, hfun_eq, hfun_int, hfun_meas⟩ := h_cauchy
-        exact (left_semicircle_integral_tendsto R hR hfun hfun_int hfun_meas).congr
+        exact (left_semicircle_integral_tendsto_path R hR hfun hfun_int hfun_meas).congr
           (fun T => (hfun_eq T).symm)
       let hf : ℝ → ℂ := fun θ =>
         (2 * ↑Real.pi * I)⁻¹ * (1 + (↑R * cexp (↑θ * I))^2 / ↑(R^2 : ℝ)) * I *
           g (↑R * cexp (↑θ * I))
-      have hgw_cont := newman_g_continuous_on_circle g R hR hg_cont
+      have hgw_cont := newman_g_continuous_on_circle_path g R hR hg_cont
       have nhfun_cont : Continuous hf :=
         Continuous.mul (Continuous.mul (Continuous.mul continuous_const
           (by fun_prop)) continuous_const) hgw_cont
-      have h_cif := newman_cauchy_identity f g R hR hg_diffAt hg_cont
+      have h_cif := newman_cauchy_identity_path f g R hR hg_diffAt hg_cont
       refine ⟨hf, ?_, ?_, ?_⟩
       · intro T
         rw [show I_minus_g T = ∫ θ in (Real.pi / 2)..(3 * Real.pi / 2),
@@ -974,15 +1038,18 @@ lemma newman_contour_decomposition
         Ioc_subset_Icc_self
       · exact nhfun_cont.aestronglyMeasurable⟩
 
-end Newman
 
-namespace Newman
+/--
+[newman_contour_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_contour_decomposition := @_root_.newman_contour_decomposition_path
+
 
 /--
 [newman_combined_estimate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma newman_combined_estimate
+private lemma newman_combined_estimate_path
   {f : ℝ → ℂ}
   {B : ℝ}
   {g : ℂ → ℂ}
@@ -1001,14 +1068,14 @@ lemma newman_combined_estimate
   ∀ᶠ T in atTop, ‖g 0 - ∫ t in (0 : ℝ)..T, f t‖ < 2 * B / R + ε := by
 -- proof
   obtain ⟨I_plus, I_minus_gT, I_minus_g, hdecomp, hplus_bound, hminus_bound, hvanish⟩ :=
-    newman_contour_decomposition f B hB_pos hf_bound hf_loc g hg_eq hg_diffAt hg_cont R hR
+    newman_contour_decomposition_path f B hB_pos hf_bound hf_loc g hg_eq hg_diffAt hg_cont R hR
   rw [NormedAddCommGroup.tendsto_atTop] at hvanish
   obtain ⟨N₁, hN₁⟩ := hvanish ε hε
   rw [eventually_atTop]
   refine ⟨max N₁ 1, fun T hT => ?_⟩
   have hTpos : 0 < T := by linarith [le_max_right N₁ 1, hT]
   have hTN₁ : N₁ ≤ T := le_trans (le_max_left N₁ 1) hT
-  rw [← truncatedLaplaceTransform_zero f T, hdecomp T hTpos]
+  rw [← truncatedLaplaceTransform_zero_path f T, hdecomp T hTpos]
   have h3 : ‖I_minus_g T‖ < ε := by
     have := hN₁ T hTN₁; simp only [sub_zero] at this; exact this
   calc ‖I_plus T + I_minus_gT T + I_minus_g T‖
@@ -1018,17 +1085,21 @@ lemma newman_combined_estimate
     _ < 2 * B / R + ε := by
       have : B / R + B / R = 2 * B / R := by ring
       linarith [hplus_bound T hTpos, hminus_bound T hTpos]
-end
-end
 end Newman
 open Set Asymptotics
+
+
+/--
+[newman_combined_estimate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev Newman.Newman.newman_combined_estimate := @_root_.newman_combined_estimate_path
 
 
 /--
 [zeta_sub_one_div_holomorphic_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma zeta_sub_one_div_holomorphic_extension
+private lemma zeta_sub_one_div_holomorphic_extension_path
 -- imply
   ∃ f : ℂ → ℂ, DifferentiableOn ℂ f {s | 0 < s.re} ∧ ∀ s, 0 < s.re → s ≠ 1 → f s = riemannZeta s - 1 / (s - 1) := by
 -- proof
@@ -1053,11 +1124,17 @@ lemma zeta_sub_one_div_holomorphic_extension
 open Asymptotics Finset
 open scoped ArithmeticFunction Chebyshev
 
+
+/--
+[zeta_sub_one_div_holomorphic_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev zeta_sub_one_div_holomorphic_extension := @_root_.zeta_sub_one_div_holomorphic_extension_path
+
 /--
 [chebyshevTheta_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma chebyshevTheta_isBigO
+private lemma chebyshevTheta_isBigO_path
 -- imply
   (fun x : ℝ => θ x) =O[atTop] id := by
 -- proof
@@ -1067,15 +1144,21 @@ lemma chebyshevTheta_isBigO
   rw [Real.norm_of_nonneg (Chebyshev.theta_nonneg x), id, Real.norm_of_nonneg hx]
   exact Chebyshev.theta_le_log4_mul_x hx
 
+
+/--
+[chebyshevTheta_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
+-/
+public abbrev chebyshevTheta_isBigO := @_root_.chebyshevTheta_isBigO_path
+
 /--
 [phi_sub_pole_holomorphic_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture21.lean)
 -/
 @[path]
-lemma phi_sub_pole_holomorphic_extension
+private lemma phi_sub_pole_holomorphic_extension_path
 -- imply
   ∃ F : ℂ → ℂ, DifferentiableOn ℂ F {s | 1 ≤ s.re} ∧ ∀ s, 1 ≤ s.re → s ≠ 1 → F s = -deriv riemannZeta s / riemannZeta s - 1 / (s - 1) := by
 -- proof
-  obtain ⟨f, hf_diff, hf_eq⟩ := zeta_sub_one_div_holomorphic_extension
+  obtain ⟨f, hf_diff, hf_eq⟩ := zeta_sub_one_div_holomorphic_extension_path
   set Ψ : ℂ → ℂ := fun s => (s - 1) * f s + 1 with hΨ_def
   have hΨ_eq : ∀ s, 0 < s.re → s ≠ 1 → Ψ s = (s - 1) * riemannZeta s := by
     intro s hs hs_ne
@@ -1132,3 +1215,4 @@ lemma phi_sub_pole_holomorphic_extension
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

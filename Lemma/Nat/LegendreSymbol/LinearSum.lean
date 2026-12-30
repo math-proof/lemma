@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace legendreSym
 
 /--
 [sum_linear_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LegendreSymbol/LinearSum.lean)
 -/
 @[path]
-lemma sum_linear_eq_zero
+private lemma main
   {p : ℕ} [Fact p.Prime]
   {b c : ℤ}
 -- given
@@ -51,8 +52,6 @@ lemma sum_linear_eq_zero
   simp only [legendreSym, Int.cast_add, Int.cast_mul, Int.cast_natCast]
   simpa using hbridge.trans hsum
 
-end legendreSym
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

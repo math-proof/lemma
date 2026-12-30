@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Ex_3_9
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Ex_3_9
 open MeasureTheory Set intervalIntegral Filter Chapter3
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Chapter3
 
 /--
 [haarMother_stronglyMeasurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Ex_3_9.lean)
 -/
 @[path]
-lemma haarMother_stronglyMeasurable :
+private lemma main :
 -- imply
   StronglyMeasurable haarMother := by
 -- proof
@@ -20,15 +21,19 @@ lemma haarMother_stronglyMeasurable :
       (measurableSet_Ici.inter measurableSet_Iic)
       stronglyMeasurable_const stronglyMeasurable_const)
 
-end Chapter3
 
-namespace Chapter3
+/--
+[haarMother_stronglyMeasurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Ex_3_9.lean)
+-/
+public abbrev Chapter3.haarMother_stronglyMeasurable := @_root_.main
+
+
 
 /--
 [haarMother_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Ex_3_9.lean)
 -/
 @[path]
-lemma haarMother_intervalIntegrable
+private lemma haarMother_intervalIntegrable_path
   {a b : ℝ} :
 -- imply
   IntervalIntegrable haarMother volume a b := by
@@ -37,15 +42,19 @@ lemma haarMother_intervalIntegrable
   · exact haarMother_stronglyMeasurable.aestronglyMeasurable.restrict
   · apply ae_of_all; intro x; simp only [haarMother]; split_ifs <;> simp
 
-end Chapter3
 
-namespace Chapter3
+/--
+[haarMother_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Ex_3_9.lean)
+-/
+public abbrev Chapter3.haarMother_intervalIntegrable := @_root_.haarMother_intervalIntegrable_path
+
+
 
 /--
 [haar_ae_first](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Ex_3_9.lean)
 -/
 @[path]
-lemma haar_ae_first :
+private lemma haar_ae_first_path :
 -- imply
   ∀ᵐ x ∂(volume : Measure ℝ), x ∈ uIoc 0 (1/2 : ℝ) → haarMother x = 1 := by
 -- proof
@@ -60,7 +69,6 @@ lemma haar_ae_first :
     exact hne (by unfold haarMother; rw [if_pos ⟨le_of_lt hxm.1, lt_of_le_of_ne hxm.2 h⟩])
   · simp
 
-end Chapter3
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

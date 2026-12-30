@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasurableSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [measurability_from_generators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MeasurabilityGenerators.lean)
 -/
 @[path]
-lemma measurability_from_generators
+private lemma main
   [MeasurableSpace α]
   {S : Set (Set β)}
   {f : α → β} :
@@ -21,3 +24,4 @@ lemma measurability_from_generators
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,115 +1,137 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch3Section8Example1Asymptotic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch3Section8Example1Asymptotic
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Section8Example1Asymptotic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
 /--
 [sec8Ex1RealProd_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1RealProd_succ (x : ℝ) (j : ℕ) :
+private lemma main (x : ℝ) (j : ℕ) :
   sec8Ex1RealProd x (j + 1) =
     sec8Ex1RealProd x j * (x + ((j + 2 : ℕ) : ℝ)) := by
   rw [sec8Ex1RealProd, sec8Ex1RealProd, show j + 1 + 1 = (j + 1) + 1 from rfl,
     Finset.prod_range_succ]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1RealProd_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1RealProd_succ := @_root_.main
+
 
 /--
 [sec8Ex1Prod_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Prod_succ (k : ℕ) (z : ℂ) :
+private lemma sec8Ex1Prod_succ_path (k : ℕ) (z : ℂ) :
   sec8Ex1Prod (k + 1) z = sec8Ex1Prod k z * (z + ((k + 1 : ℕ) : ℂ)) := by
   rw [sec8Ex1Prod, sec8Ex1Prod, Finset.prod_range_succ]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Prod_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Prod_succ := @_root_.sec8Ex1Prod_succ_path
+
 
 /--
 [sec8Ex1Prod_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Prod_split (p n : ℕ) (z : ℂ) :
+private lemma sec8Ex1Prod_split_path (p n : ℕ) (z : ℂ) :
   sec8Ex1Prod (p + n) z = sec8Ex1Prod p z *
     ∏ i ∈ Finset.range n, (z + ((p + i + 1 : ℕ) : ℂ)) := by
   rw [sec8Ex1Prod, sec8Ex1Prod, Finset.prod_range_add]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Prod_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Prod_split := @_root_.sec8Ex1Prod_split_path
+
 
 /--
 [sec8Ex1_negOne_pow_add_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_negOne_pow_add_two (n : ℕ) :
+private lemma sec8Ex1_negOne_pow_add_two_path (n : ℕ) :
   (-1 : ℂ) ^ (n + 2) = (-1 : ℂ) ^ n := by
   rw [pow_add]
   norm_num
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_negOne_pow_add_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_negOne_pow_add_two := @_root_.sec8Ex1_negOne_pow_add_two_path
+
 
 /--
 [sec8Ex1_negOne_pow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_negOne_pow_succ (n : ℕ) :
+private lemma sec8Ex1_negOne_pow_succ_path (n : ℕ) :
   (-1 : ℂ) ^ (n + 1) = -((-1 : ℂ) ^ n) := by
   rw [pow_succ]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_negOne_pow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_negOne_pow_succ := @_root_.sec8Ex1_negOne_pow_succ_path
+
 
 /--
 [sec8Ex1_negOne_pow_add_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_negOne_pow_add_even (n m : ℕ) :
+private lemma sec8Ex1_negOne_pow_add_even_path (n m : ℕ) :
   (-1 : ℂ) ^ (n + 2 * m) = (-1 : ℂ) ^ n := by
   rw [pow_add, pow_mul]
   norm_num
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_negOne_pow_add_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_negOne_pow_add_even := @_root_.sec8Ex1_negOne_pow_add_even_path
+
 
 /--
 [sec8Ex1Coeff_succ_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Coeff_succ_succ (n k : ℕ) :
+private lemma sec8Ex1Coeff_succ_succ_path (n k : ℕ) :
   sec8Ex1Coeff (n + 1) (k + 1) =
     sec8Ex1Coeff n k - (k + 1 : ℂ) * sec8Ex1Coeff n (k + 1) := by
   rw [sec8Ex1Coeff, sec8Ex1Coeff, sec8Ex1Coeff,
     Nat.stirlingSecond_succ_succ]
   push_cast
   rw [show n + 1 + (k + 1) = (n + k) + 2 by omega,
-    sec8Ex1_negOne_pow_add_two,
+    sec8Ex1_negOne_pow_add_two_path,
     show n + (k + 1) = (n + k) + 1 by omega,
-    sec8Ex1_negOne_pow_succ]
+    sec8Ex1_negOne_pow_succ_path]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Coeff_succ_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Coeff_succ_succ := @_root_.sec8Ex1Coeff_succ_succ_path
+
 
 /--
 [sec8Ex1_sign_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_sign_coeff (n j : ℕ) :
+private lemma sec8Ex1_sign_coeff_path (n j : ℕ) :
   (-1 : ℂ) ^ j * sec8Ex1Coeff (n + 1) (j + 1) =
     (-1 : ℂ) ^ n * (Nat.stirlingSecond (n + 1) (j + 1) : ℂ) := by
   rw [sec8Ex1Coeff]
@@ -123,17 +145,20 @@ private lemma sec8Ex1_sign_coeff (n j : ℕ) :
           (Nat.stirlingSecond (n + 1) (j + 1) : ℂ) := by rw [← pow_add]
     _ = (-1 : ℂ) ^ n * (Nat.stirlingSecond (n + 1) (j + 1) : ℂ) := by
       rw [show j + (n + 1 + (j + 1)) = n + 2 * (j + 1) by omega,
-        sec8Ex1_negOne_pow_add_even]
+        sec8Ex1_negOne_pow_add_even_path]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_sign_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_sign_coeff := @_root_.sec8Ex1_sign_coeff_path
+
 
 /--
 [sec8Ex1_stirling_row_truncate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_stirling_row_truncate (a : ℕ → ℂ) {n N : ℕ} (hn : n ≤ N) :
+private lemma sec8Ex1_stirling_row_truncate_path (a : ℕ → ℂ) {n N : ℕ} (hn : n ≤ N) :
   (∑ j ∈ Finset.range (N + 1),
     a j * (Nat.stirlingSecond (n + 1) (j + 1) : ℂ)) =
       ∑ j ∈ Finset.range (n + 1),
@@ -147,15 +172,18 @@ private lemma sec8Ex1_stirling_row_truncate (a : ℕ → ℂ) {n N : ℕ} (hn : 
   rw [Nat.stirlingSecond_eq_zero_of_lt hj]
   simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_stirling_row_truncate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_stirling_row_truncate := @_root_.sec8Ex1_stirling_row_truncate_path
+
 
 /--
 [sec8Ex1FiniteApprox_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1FiniteApprox_swap (a : ℕ → ℂ) (N : ℕ) (z : ℂ) :
+private lemma sec8Ex1FiniteApprox_swap_path (a : ℕ → ℂ) (N : ℕ) (z : ℂ) :
   sec8Ex1FiniteApprox a N z =
     ∑ n ∈ Finset.range (N + 2), ∑ j ∈ Finset.range (N + 1),
       (-1 : ℂ) ^ j * a j * sec8Ex1Coeff n (j + 1) / z ^ n := by
@@ -181,15 +209,18 @@ private lemma sec8Ex1FiniteApprox_swap (a : ℕ → ℂ) (N : ℕ) (z : ℂ) :
       intro j hj
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1FiniteApprox_swap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1FiniteApprox_swap := @_root_.sec8Ex1FiniteApprox_swap_path
+
 
 /--
 [sec8Ex1FiniteApprox_row](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1FiniteApprox_row (a : ℕ → ℂ) {n N : ℕ} (hn : n ≤ N) (z : ℂ) :
+private lemma sec8Ex1FiniteApprox_row_path (a : ℕ → ℂ) {n N : ℕ} (hn : n ≤ N) (z : ℂ) :
   (∑ j ∈ Finset.range (N + 1),
     (-1 : ℂ) ^ j * a j * sec8Ex1Coeff (n + 1) (j + 1) / z ^ (n + 1)) =
       (-1 : ℂ) ^ n *
@@ -209,7 +240,7 @@ private lemma sec8Ex1FiniteApprox_row (a : ℕ → ℂ) {n N : ℕ} (hn : n ≤ 
               z ^ (n + 1) := by ring
         _ = a j *
             ((-1 : ℂ) ^ n * (Nat.stirlingSecond (n + 1) (j + 1) : ℂ)) /
-              z ^ (n + 1) := by rw [sec8Ex1_sign_coeff]
+              z ^ (n + 1) := by rw [sec8Ex1_sign_coeff_path]
         _ = (-1 : ℂ) ^ n *
             (a j * (Nat.stirlingSecond (n + 1) (j + 1) : ℂ)) /
               z ^ (n + 1) := by ring
@@ -220,19 +251,22 @@ private lemma sec8Ex1FiniteApprox_row (a : ℕ → ℂ) {n N : ℕ} (hn : n ≤ 
     _ = (-1 : ℂ) ^ n *
         (∑ j ∈ Finset.range (n + 1),
           a j * (Nat.stirlingSecond (n + 1) (j + 1) : ℂ)) / z ^ (n + 1) := by
-      rw [sec8Ex1_stirling_row_truncate a hn]
+      rw [sec8Ex1_stirling_row_truncate_path a hn]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1FiniteApprox_row](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1FiniteApprox_row := @_root_.sec8Ex1FiniteApprox_row_path
+
 
 /--
 [sec8Ex1FiniteApprox_eq_main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1FiniteApprox_eq_main (a : ℕ → ℂ) (N : ℕ) (z : ℂ) :
+private lemma sec8Ex1FiniteApprox_eq_main_path (a : ℕ → ℂ) (N : ℕ) (z : ℂ) :
   sec8Ex1FiniteApprox a N z = sec8Ex1Main a N z := by
-  rw [sec8Ex1FiniteApprox_swap, Finset.sum_range_succ']
+  rw [sec8Ex1FiniteApprox_swap_path, Finset.sum_range_succ']
   have hzero : (∑ j ∈ Finset.range (N + 1),
       (-1 : ℂ) ^ j * a j * sec8Ex1Coeff 0 (j + 1) / z ^ 0) = 0 := by
     apply Finset.sum_eq_zero
@@ -241,33 +275,39 @@ private lemma sec8Ex1FiniteApprox_eq_main (a : ℕ → ℂ) (N : ℕ) (z : ℂ) 
   rw [hzero, add_zero, sec8Ex1Main]
   apply Finset.sum_congr rfl
   intro n hn
-  apply sec8Ex1FiniteApprox_row a (z := z)
+  apply sec8Ex1FiniteApprox_row_path a (z := z)
   exact Nat.le_of_lt_succ (Finset.mem_range.mp hn)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1FiniteApprox_eq_main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1FiniteApprox_eq_main := @_root_.sec8Ex1FiniteApprox_eq_main_path
+
 
 /--
 [sec8Ex1Coeff_div_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Coeff_div_succ (n k : ℕ) (z : ℂ) :
+private lemma sec8Ex1Coeff_div_succ_path (n k : ℕ) (z : ℂ) :
   sec8Ex1Coeff (n + 1) (k + 1) / z ^ (n + 1) =
     sec8Ex1Coeff n k / z ^ n / z -
       (k + 1 : ℂ) * (sec8Ex1Coeff n (k + 1) / z ^ n) / z := by
-  rw [sec8Ex1Coeff_succ_succ, pow_succ]
+  rw [sec8Ex1Coeff_succ_succ_path, pow_succ]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Coeff_div_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Coeff_div_succ := @_root_.sec8Ex1Coeff_div_succ_path
+
 
 /--
 [sec8Ex1Approx_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Approx_succ (k N : ℕ) (z : ℂ) :
+private lemma sec8Ex1Approx_succ_path (k N : ℕ) (z : ℂ) :
   sec8Ex1Approx (k + 1) (N + 1) z =
     sec8Ex1Approx k N z / z - (k + 1 : ℂ) * sec8Ex1Approx (k + 1) N z / z := by
   rw [sec8Ex1Approx, Finset.sum_range_succ']
@@ -281,7 +321,7 @@ private lemma sec8Ex1Approx_succ (k N : ℕ) (z : ℂ) :
             (k + 1 : ℂ) * (sec8Ex1Coeff n (k + 1) / z ^ n) / z) := by
       apply Finset.sum_congr rfl
       intro n hn
-      exact sec8Ex1Coeff_div_succ n k z
+      exact sec8Ex1Coeff_div_succ_path n k z
     _ = (∑ n ∈ Finset.range (N + 1), sec8Ex1Coeff n k / z ^ n) / z -
         (k + 1 : ℂ) *
           (∑ n ∈ Finset.range (N + 1), sec8Ex1Coeff n (k + 1) / z ^ n) / z := by
@@ -290,32 +330,38 @@ private lemma sec8Ex1Approx_succ (k N : ℕ) (z : ℂ) :
       · rw [← Finset.sum_div]
       · rw [← Finset.sum_div, ← Finset.mul_sum]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Approx_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Approx_succ := @_root_.sec8Ex1Approx_succ_path
+
 
 /--
 [sec8Ex1Recip_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Recip_succ (k : ℕ) (z : ℂ) (hz : z ≠ 0)
+private lemma sec8Ex1Recip_succ_path (k : ℕ) (z : ℂ) (hz : z ≠ 0)
   (hp : sec8Ex1Prod k z ≠ 0) (hfac : z + ((k + 1 : ℕ) : ℂ) ≠ 0) :
   sec8Ex1Recip (k + 1) z =
     sec8Ex1Recip k z / z - (k + 1 : ℂ) * sec8Ex1Recip (k + 1) z / z := by
-  rw [sec8Ex1Recip, sec8Ex1Recip, sec8Ex1Prod_succ]
+  rw [sec8Ex1Recip, sec8Ex1Recip, sec8Ex1Prod_succ_path]
   field_simp
   push_cast
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Recip_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Recip_succ := @_root_.sec8Ex1Recip_succ_path
+
 
 /--
 [sec8Ex1_norm_le_norm_add_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_norm_le_norm_add_nat (z : ℂ) (hz : 0 ≤ z.re) (m : ℕ) :
+private lemma sec8Ex1_norm_le_norm_add_nat_path (z : ℂ) (hz : 0 ≤ z.re) (m : ℕ) :
   ‖z‖ ≤ ‖z + (m : ℂ)‖ := by
   apply (sq_le_sq₀ (norm_nonneg z) (norm_nonneg (z + (m : ℂ)))).mp
   rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply]
@@ -324,61 +370,73 @@ private lemma sec8Ex1_norm_le_norm_add_nat (z : ℂ) (hz : 0 ≤ z.re) (m : ℕ)
   have hm : 0 ≤ (m : ℝ) := Nat.cast_nonneg m
   nlinarith
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_norm_le_norm_add_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_norm_le_norm_add_nat := @_root_.sec8Ex1_norm_le_norm_add_nat_path
+
 
 /--
 [sec8Ex1Prod_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Prod_ne_zero (z : ℂ) (hre : 0 ≤ z.re) (hnorm : 1 ≤ ‖z‖)
+private lemma sec8Ex1Prod_ne_zero_path (z : ℂ) (hre : 0 ≤ z.re) (hnorm : 1 ≤ ‖z‖)
   (k : ℕ) : sec8Ex1Prod k z ≠ 0 := by
   rw [sec8Ex1Prod]
   apply Finset.prod_ne_zero_iff.mpr
   intro i hi
   apply norm_pos_iff.mp
   exact lt_of_lt_of_le (lt_of_lt_of_le zero_lt_one hnorm)
-    (sec8Ex1_norm_le_norm_add_nat z hre (i + 1))
+    (sec8Ex1_norm_le_norm_add_nat_path z hre (i + 1))
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Prod_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Prod_ne_zero := @_root_.sec8Ex1Prod_ne_zero_path
+
 
 /--
 [sec8Ex1_pow_norm_le_norm_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_pow_norm_le_norm_prod (z : ℂ) (hre : 0 ≤ z.re) (k : ℕ) :
+private lemma sec8Ex1_pow_norm_le_norm_prod_path (z : ℂ) (hre : 0 ≤ z.re) (k : ℕ) :
   ‖z‖ ^ k ≤ ‖sec8Ex1Prod k z‖ := by
   induction k with
   | zero => simp [sec8Ex1Prod]
   | succ k ih =>
-      rw [sec8Ex1Prod_succ, norm_mul, pow_succ]
-      exact mul_le_mul ih (sec8Ex1_norm_le_norm_add_nat z hre (k + 1))
+      rw [sec8Ex1Prod_succ_path, norm_mul, pow_succ]
+      exact mul_le_mul ih (sec8Ex1_norm_le_norm_add_nat_path z hre (k + 1))
         (norm_nonneg z) (norm_nonneg (sec8Ex1Prod k z))
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_pow_norm_le_norm_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_pow_norm_le_norm_prod := @_root_.sec8Ex1_pow_norm_le_norm_prod_path
+
 
 /--
 [sec8Ex1Approx_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Approx_zero_succ (k : ℕ) (z : ℂ) :
+private lemma sec8Ex1Approx_zero_succ_path (k : ℕ) (z : ℂ) :
   sec8Ex1Approx (k + 1) 0 z = 0 := by
   simp [sec8Ex1Approx, sec8Ex1Coeff]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Approx_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Approx_zero_succ := @_root_.sec8Ex1Approx_zero_succ_path
+
 
 /--
 [sec8Ex1Approx_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1Approx_zero (N : ℕ) (z : ℂ) :
+private lemma sec8Ex1Approx_zero_path (N : ℕ) (z : ℂ) :
   sec8Ex1Approx 0 N z = 1 := by
   induction N with
   | zero => simp [sec8Ex1Approx, sec8Ex1Coeff]
@@ -386,57 +444,66 @@ private lemma sec8Ex1Approx_zero (N : ℕ) (z : ℂ) :
       rw [sec8Ex1Approx, Finset.sum_range_succ, ← sec8Ex1Approx, ih]
       simp [sec8Ex1Coeff]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1Approx_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1Approx_zero := @_root_.sec8Ex1Approx_zero_path
+
 
 /--
 [sec8Ex1_norm_recip_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_norm_recip_le (z : ℂ) (hre : 0 ≤ z.re) (hnorm : 1 ≤ ‖z‖)
+private lemma sec8Ex1_norm_recip_le_path (z : ℂ) (hre : 0 ≤ z.re) (hnorm : 1 ≤ ‖z‖)
   (k : ℕ) : ‖sec8Ex1Recip (k + 1) z‖ ≤ 1 / ‖z‖ := by
   have hpow : ‖z‖ ≤ ‖z‖ ^ (k + 1) := by
     have h := pow_le_pow_right₀ hnorm (show 1 ≤ k + 1 by omega)
     simpa using h
   have hprod : ‖z‖ ≤ ‖sec8Ex1Prod (k + 1) z‖ :=
-    hpow.trans (sec8Ex1_pow_norm_le_norm_prod z hre (k + 1))
+    hpow.trans (sec8Ex1_pow_norm_le_norm_prod_path z hre (k + 1))
   rw [sec8Ex1Recip, norm_div, norm_one]
   exact one_div_le_one_div_of_le (lt_of_lt_of_le zero_lt_one hnorm) hprod
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_norm_recip_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_norm_recip_le := @_root_.sec8Ex1_norm_recip_le_path
+
 
 /--
 [sec8Ex1_error_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_error_succ (k N : ℕ) (z : ℂ) (hre : 0 ≤ z.re)
+private lemma sec8Ex1_error_succ_path (k N : ℕ) (z : ℂ) (hre : 0 ≤ z.re)
   (hnorm : 1 ≤ ‖z‖) :
   sec8Ex1Recip (k + 1) z - sec8Ex1Approx (k + 1) (N + 1) z =
     (sec8Ex1Recip k z - sec8Ex1Approx k N z) / z -
       (k + 1 : ℂ) *
         (sec8Ex1Recip (k + 1) z - sec8Ex1Approx (k + 1) N z) / z := by
   have hz : z ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt (lt_of_lt_of_le zero_lt_one hnorm))
-  have hp := sec8Ex1Prod_ne_zero z hre hnorm k
+  have hp := sec8Ex1Prod_ne_zero_path z hre hnorm k
   have hfac : z + ((k + 1 : ℕ) : ℂ) ≠ 0 := by
     apply norm_ne_zero_iff.mp
     exact ne_of_gt <| lt_of_lt_of_le (lt_of_lt_of_le zero_lt_one hnorm)
-      (sec8Ex1_norm_le_norm_add_nat z hre (k + 1))
+      (sec8Ex1_norm_le_norm_add_nat_path z hre (k + 1))
   conv_lhs =>
-    rw [sec8Ex1Recip_succ k z hz hp hfac, sec8Ex1Approx_succ]
+    rw [sec8Ex1Recip_succ_path k z hz hp hfac, sec8Ex1Approx_succ_path]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_error_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_error_succ := @_root_.sec8Ex1_error_succ_path
+
 
 /--
 [sec8Ex1_expansion_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_expansion_bound (N k : ℕ) :
+private lemma sec8Ex1_expansion_bound_path (N k : ℕ) :
   ∃ C : ℝ, 0 ≤ C ∧ ∀ z : ℂ, 0 ≤ z.re → 1 ≤ ‖z‖ →
     ‖sec8Ex1Recip k z - sec8Ex1Approx k N z‖ ≤ C / ‖z‖ ^ (N + 1) := by
   induction N generalizing k with
@@ -444,16 +511,16 @@ private lemma sec8Ex1_expansion_bound (N k : ℕ) :
       cases k with
       | zero =>
           refine ⟨0, le_rfl, fun z hre hnorm => ?_⟩
-          simp [sec8Ex1Recip, sec8Ex1Prod, sec8Ex1Approx_zero]
+          simp [sec8Ex1Recip, sec8Ex1Prod, sec8Ex1Approx_zero_path]
       | succ k =>
           refine ⟨1, zero_le_one, fun z hre hnorm => ?_⟩
-          rw [sec8Ex1Approx_zero_succ, sub_zero]
-          simpa only [zero_add, pow_one] using sec8Ex1_norm_recip_le z hre hnorm k
+          rw [sec8Ex1Approx_zero_succ_path, sub_zero]
+          simpa only [zero_add, pow_one] using sec8Ex1_norm_recip_le_path z hre hnorm k
   | succ N ih =>
       cases k with
       | zero =>
           refine ⟨0, le_rfl, fun z hre hnorm => ?_⟩
-          simp [sec8Ex1Recip, sec8Ex1Prod, sec8Ex1Approx_zero]
+          simp [sec8Ex1Recip, sec8Ex1Prod, sec8Ex1Approx_zero_path]
       | succ k =>
           obtain ⟨C₁, hC₁, h₁⟩ := ih k
           obtain ⟨C₂, hC₂, h₂⟩ := ih (k + 1)
@@ -463,7 +530,7 @@ private lemma sec8Ex1_expansion_bound (N k : ℕ) :
             rw [show (k + 1 : ℂ) = (((k : ℝ) + 1 : ℝ) : ℂ) by norm_num,
               Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg]
             positivity
-          rw [sec8Ex1_error_succ k N z hre hnorm]
+          rw [sec8Ex1_error_succ_path k N z hre hnorm]
           calc
             ‖(sec8Ex1Recip k z - sec8Ex1Approx k N z) / z -
                 (k + 1 : ℂ) *
@@ -488,23 +555,26 @@ private lemma sec8Ex1_expansion_bound (N k : ℕ) :
               field_simp
               ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_expansion_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_expansion_bound := @_root_.sec8Ex1_expansion_bound_path
+
 
 /--
 [sec8Ex1_finite_part_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_finite_part_bound (a : ℕ → ℂ) (N : ℕ) :
+private lemma sec8Ex1_finite_part_bound_path (a : ℕ → ℂ) (N : ℕ) :
   ∃ C : ℝ, 0 ≤ C ∧ ∀ z : ℂ, 0 ≤ z.re → 1 ≤ ‖z‖ →
     ‖(∑ j ∈ Finset.range (N + 1), sec8Ex1Term a j z) - sec8Ex1Main a N z‖ ≤
       C / ‖z‖ ^ (N + 2) := by
-  choose C hC hbound using fun j : ℕ => sec8Ex1_expansion_bound (N + 1) (j + 1)
+  choose C hC hbound using fun j : ℕ => sec8Ex1_expansion_bound_path (N + 1) (j + 1)
   refine ⟨∑ j ∈ Finset.range (N + 1), ‖a j‖ * C j,
     Finset.sum_nonneg fun j hj => mul_nonneg (norm_nonneg _) (hC j), ?_⟩
   intro z hre hnorm
-  rw [← sec8Ex1FiniteApprox_eq_main]
+  rw [← sec8Ex1FiniteApprox_eq_main_path]
   have hsum :
       (∑ j ∈ Finset.range (N + 1), sec8Ex1Term a j z) -
           sec8Ex1FiniteApprox a N z =
@@ -540,30 +610,36 @@ private lemma sec8Ex1_finite_part_bound (a : ℕ → ℂ) (N : ℕ) :
       intro j hj
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_finite_part_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_finite_part_bound := @_root_.sec8Ex1_finite_part_bound_path
+
 
 /--
 [sec8Ex1RealProd_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1RealProd_pos {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
+private lemma sec8Ex1RealProd_pos_path {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
   0 < sec8Ex1RealProd x j := by
   apply Finset.prod_pos
   intro k hk
   simp only [Finset.mem_range] at hk ⊢
   positivity
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1RealProd_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1RealProd_pos := @_root_.sec8Ex1RealProd_pos_path
+
 
 /--
 [sec8Ex1_norm_prod_ofReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_norm_prod_ofReal {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
+private lemma sec8Ex1_norm_prod_ofReal_path {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
   ‖sec8Ex1Prod (j + 1) (x : ℂ)‖ = sec8Ex1RealProd x j := by
   rw [sec8Ex1Prod, sec8Ex1RealProd, norm_prod]
   apply Finset.prod_congr rfl
@@ -573,28 +649,34 @@ private lemma sec8Ex1_norm_prod_ofReal {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
   rw [hcast, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg]
   positivity
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_norm_prod_ofReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_norm_prod_ofReal := @_root_.sec8Ex1_norm_prod_ofReal_path
+
 
 /--
 [sec8Ex1_norm_term_ofReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_norm_term_ofReal (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
+private lemma sec8Ex1_norm_term_ofReal_path (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
   ‖sec8Ex1Term a j (x : ℂ)‖ = ‖a j‖ / sec8Ex1RealProd x j := by
-  rw [sec8Ex1Term, norm_div, norm_mul, sec8Ex1_norm_prod_ofReal hx]
+  rw [sec8Ex1Term, norm_div, norm_mul, sec8Ex1_norm_prod_ofReal_path hx]
   simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_norm_term_ofReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_norm_term_ofReal := @_root_.sec8Ex1_norm_term_ofReal_path
+
 
 /--
 [sec8Ex1RealProd_shift_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1RealProd_shift_two (x : ℝ) (j : ℕ) :
+private lemma sec8Ex1RealProd_shift_two_path (x : ℝ) (j : ℕ) :
   sec8Ex1RealProd x j *
     (x + ((j + 2 : ℕ) : ℝ)) * (x + ((j + 3 : ℕ) : ℝ)) =
     (x + 1) * (x + 2) * sec8Ex1RealProd (x + 2) j := by
@@ -603,56 +685,65 @@ private lemma sec8Ex1RealProd_shift_two (x : ℝ) (j : ℕ) :
       simp only [sec8Ex1RealProd, Finset.prod_range_succ, Finset.prod_range_zero]
       ring
   | succ j ih =>
-      rw [sec8Ex1RealProd_succ, sec8Ex1RealProd_succ]
+      rw [main, main]
       push_cast at ih ⊢
       convert congrArg (fun t : ℝ => t * (x + (j : ℝ) + 4)) ih using 1 <;> ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1RealProd_shift_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1RealProd_shift_two := @_root_.sec8Ex1RealProd_shift_two_path
+
 
 /--
 [sec8Ex1_norm_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_norm_ratio (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
+private lemma sec8Ex1_norm_ratio_path (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
   ‖a j‖ / sec8Ex1RealProd (x + 2) j =
     (‖a j‖ / sec8Ex1RealProd x j) * ((x + 1) * (x + 2)) /
       ((x + ((j + 2 : ℕ) : ℝ)) * (x + ((j + 3 : ℕ) : ℝ))) := by
-  have hp : sec8Ex1RealProd x j ≠ 0 := ne_of_gt (sec8Ex1RealProd_pos hx j)
+  have hp : sec8Ex1RealProd x j ≠ 0 := ne_of_gt (sec8Ex1RealProd_pos_path hx j)
   have hp' : sec8Ex1RealProd (x + 2) j ≠ 0 := by
     apply ne_of_gt
-    apply sec8Ex1RealProd_pos
+    apply sec8Ex1RealProd_pos_path
     positivity
   have h₂ : x + ((j + 2 : ℕ) : ℝ) ≠ 0 := by positivity
   have h₃ : x + ((j + 3 : ℕ) : ℝ) ≠ 0 := by positivity
   field_simp
-  convert congrArg (fun t : ℝ => ‖a j‖ * t) (sec8Ex1RealProd_shift_two x j) using 1 <;>
+  convert congrArg (fun t : ℝ => ‖a j‖ * t) (sec8Ex1RealProd_shift_two_path x j) using 1 <;>
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_norm_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_norm_ratio := @_root_.sec8Ex1_norm_ratio_path
+
 
 /--
 [sec8Ex1_summable_inv_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_summable_inv_sq :
+private lemma sec8Ex1_summable_inv_sq_path :
   Summable (fun j : ℕ => 1 / (((j : ℝ) + 1) ^ 2)) := by
   have h : Summable (fun j : ℕ => 1 / (j : ℝ) ^ 2) :=
     Real.summable_one_div_nat_pow.mpr (by norm_num)
   simpa only [Nat.cast_add, Nat.cast_one] using (summable_nat_add_iff 1).mpr h
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_summable_inv_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_summable_inv_sq := @_root_.sec8Ex1_summable_inv_sq_path
+
 
 /--
 [sec8Ex1_reference_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_reference_summable (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x)
+private lemma sec8Ex1_reference_summable_path (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x)
   (hconv : Summable (fun j : ℕ => sec8Ex1Term a j (x : ℂ))) :
   Summable (fun j : ℕ => ‖a j‖ / sec8Ex1RealProd (x + 2) j) := by
   have hb := Metric.isBounded_range_of_tendsto _ hconv.tendsto_atTop_zero
@@ -670,9 +761,9 @@ private lemma sec8Ex1_reference_summable (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤
     (f := fun j : ℕ => K * (1 / (((j : ℝ) + 1) ^ 2)))
     (g := fun j : ℕ => ‖a j‖ / sec8Ex1RealProd (x + 2) j) ?_ ?_ hmajor
   · intro j
-    exact div_nonneg (norm_nonneg _) (sec8Ex1RealProd_pos (by positivity) j).le
+    exact div_nonneg (norm_nonneg _) (sec8Ex1RealProd_pos_path (by positivity) j).le
   · intro j
-    rw [sec8Ex1_norm_ratio a hx j, ← sec8Ex1_norm_term_ofReal a hx j]
+    rw [sec8Ex1_norm_ratio_path a hx j, ← sec8Ex1_norm_term_ofReal_path a hx j]
     have hj0 : 0 ≤ (j : ℝ) := Nat.cast_nonneg j
     have hden : ((j : ℝ) + 1) ^ 2 ≤
         (x + ((j + 2 : ℕ) : ℝ)) * (x + ((j + 3 : ℕ) : ℝ)) := by
@@ -694,71 +785,83 @@ private lemma sec8Ex1_reference_summable (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤
         div_le_div_of_nonneg_left (by dsimp [K]; positivity) hsq_pos hden
       _ = K * (1 / (((j : ℝ) + 1) ^ 2)) := by ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_reference_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_reference_summable := @_root_.sec8Ex1_reference_summable_path
+
 
 /--
 [sec8Ex1_real_factor_le_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_real_factor_le_norm {x : ℝ} {z : ℂ} (hz : x ≤ z.re) (m : ℕ) :
+private lemma sec8Ex1_real_factor_le_norm_path {x : ℝ} {z : ℂ} (hz : x ≤ z.re) (m : ℕ) :
   x + (m : ℝ) ≤ ‖z + (m : ℂ)‖ := by
   calc
     x + (m : ℝ) ≤ z.re + (m : ℝ) := by linarith
     _ = (z + (m : ℂ)).re := by simp
     _ ≤ ‖z + (m : ℂ)‖ := Complex.re_le_norm _
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_real_factor_le_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_real_factor_le_norm := @_root_.sec8Ex1_real_factor_le_norm_path
+
 
 /--
 [sec8Ex1RealProd_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1RealProd_split (x : ℝ) (N n : ℕ) :
+private lemma sec8Ex1RealProd_split_path (x : ℝ) (N n : ℕ) :
   sec8Ex1RealProd x (n + (N + 1)) = sec8Ex1RealProd x (N + 1) *
     ∏ i ∈ Finset.range n, (x + ((N + 2 + i + 1 : ℕ) : ℝ)) := by
   rw [sec8Ex1RealProd, sec8Ex1RealProd,
     show n + (N + 1) + 1 = (N + 2) + n by omega, Finset.prod_range_add]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1RealProd_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1RealProd_split := @_root_.sec8Ex1RealProd_split_path
+
 
 /--
 [sec8Ex1_tail_prod_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_tail_prod_lower {x : ℝ} {z : ℂ} (hx : 0 ≤ x) (hz : x ≤ z.re)
+private lemma sec8Ex1_tail_prod_lower_path {x : ℝ} {z : ℂ} (hx : 0 ≤ x) (hz : x ≤ z.re)
   (N n : ℕ) :
   ‖z‖ ^ (N + 2) *
     (∏ i ∈ Finset.range n, (x + ((N + 2 + i + 1 : ℕ) : ℝ))) ≤
     ‖sec8Ex1Prod (n + (N + 1) + 1) z‖ := by
   have hre : 0 ≤ z.re := hx.trans hz
-  rw [show n + (N + 1) + 1 = (N + 2) + n by omega, sec8Ex1Prod_split,
+  rw [show n + (N + 1) + 1 = (N + 2) + n by omega, sec8Ex1Prod_split_path,
     norm_mul, norm_prod]
-  apply mul_le_mul (sec8Ex1_pow_norm_le_norm_prod z hre (N + 2))
+  apply mul_le_mul (sec8Ex1_pow_norm_le_norm_prod_path z hre (N + 2))
   · apply Finset.prod_le_prod₀
     · intro i hi
       positivity
     · intro i hi
-      exact sec8Ex1_real_factor_le_norm hz (N + 2 + i + 1)
+      exact sec8Ex1_real_factor_le_norm_path hz (N + 2 + i + 1)
   · apply Finset.prod_nonneg
     intro i hi
     positivity
   · exact norm_nonneg _
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_tail_prod_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_tail_prod_lower := @_root_.sec8Ex1_tail_prod_lower_path
+
 
 /--
 [sec8Ex1_tail_term_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_tail_term_le (a : ℕ → ℂ) {x : ℝ} {z : ℂ} (hx : 0 ≤ x)
+private lemma sec8Ex1_tail_term_le_path (a : ℕ → ℂ) {x : ℝ} {z : ℂ} (hx : 0 ≤ x)
   (hz : x ≤ z.re) (hnorm : 1 ≤ ‖z‖) (N n : ℕ) :
   ‖sec8Ex1Term a (n + (N + 1)) z‖ ≤
     sec8Ex1RealProd x (N + 1) *
@@ -771,13 +874,13 @@ private lemma sec8Ex1_tail_term_le (a : ℕ → ℂ) {x : ℝ} {z : ℂ} (hx : 0
     intro i hi
     positivity
   have hDpos : 0 < D := by
-    exact sec8Ex1RealProd_pos hx (N + 1)
+    exact sec8Ex1RealProd_pos_path hx (N + 1)
   have hreal : sec8Ex1RealProd x (n + (N + 1)) = D * T := by
-    exact sec8Ex1RealProd_split x N n
+    exact sec8Ex1RealProd_split_path x N n
   have hpowpos : 0 < ‖z‖ ^ (N + 2) := pow_pos (lt_of_lt_of_le zero_lt_one hnorm) _
   have hlower : ‖z‖ ^ (N + 2) * T ≤
       ‖sec8Ex1Prod (n + (N + 1) + 1) z‖ :=
-    sec8Ex1_tail_prod_lower hx hz N n
+    sec8Ex1_tail_prod_lower_path hx hz N n
   rw [sec8Ex1Term, norm_div, norm_mul]
   simp only [norm_pow, norm_neg, norm_one, one_pow, one_mul]
   calc
@@ -789,15 +892,18 @@ private lemma sec8Ex1_tail_term_le (a : ℕ → ℂ) {x : ℝ} {z : ℂ} (hx : 0
       rw [hreal]
       field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_tail_term_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_tail_term_le := @_root_.sec8Ex1_tail_term_le_path
+
 
 /--
 [sec8Ex1_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_tail_bound (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x)
+private lemma sec8Ex1_tail_bound_path (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x)
   (hq : Summable (fun j : ℕ => ‖a j‖ / sec8Ex1RealProd x j)) (N : ℕ) :
   ∃ C : ℝ, 0 ≤ C ∧ ∀ z : ℂ, x ≤ z.re → 1 ≤ ‖z‖ →
     ‖∑' n : ℕ, sec8Ex1Term a (n + (N + 1)) z‖ ≤ C / ‖z‖ ^ (N + 2) := by
@@ -810,8 +916,8 @@ private lemma sec8Ex1_tail_bound (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x)
   have hS : 0 ≤ S := by
     apply tsum_nonneg
     intro n
-    exact div_nonneg (norm_nonneg _) (sec8Ex1RealProd_pos hx _).le
-  have hD : 0 ≤ D := (sec8Ex1RealProd_pos hx _).le
+    exact div_nonneg (norm_nonneg _) (sec8Ex1RealProd_pos_path hx _).le
+  have hD : 0 ≤ D := (sec8Ex1RealProd_pos_path hx _).le
   refine ⟨D * S, mul_nonneg hD hS, ?_⟩
   intro z hz hnorm
   let K : ℝ := D / ‖z‖ ^ (N + 2)
@@ -822,7 +928,7 @@ private lemma sec8Ex1_tail_bound (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x)
   have hterm (n : ℕ) : ‖sec8Ex1Term a (n + (N + 1)) z‖ ≤ K *
       (‖a (n + (N + 1))‖ / sec8Ex1RealProd x (n + (N + 1))) := by
     dsimp [K, D]
-    convert sec8Ex1_tail_term_le a hx hz hnorm N n using 1
+    convert sec8Ex1_tail_term_le_path a hx hz hnorm N n using 1
     all_goals ring
   have habs : Summable (fun n : ℕ => ‖sec8Ex1Term a (n + (N + 1)) z‖) :=
     Summable.of_nonneg_of_le (fun n => norm_nonneg _) hterm hmajor
@@ -839,15 +945,18 @@ private lemma sec8Ex1_tail_bound (a : ℕ → ℂ) {x : ℝ} (hx : 0 ≤ x)
       dsimp [K]
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_tail_bound := @_root_.sec8Ex1_tail_bound_path
+
 
 /--
 [sec8Ex1_sector_re_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_sector_re_lower {eps : ℝ} (heps : 0 < eps)
+private lemma sec8Ex1_sector_re_lower_path {eps : ℝ} (heps : 0 < eps)
   (heps_lt : eps < Real.pi / 2) (w : ℂ)
   (harg : |Complex.arg w| ≤ Real.pi / 2 - eps) :
   Real.sin eps * ‖w‖ ≤ w.re := by
@@ -863,15 +972,18 @@ private lemma sec8Ex1_sector_re_lower {eps : ℝ} (heps : 0 < eps)
       mul_le_mul_of_nonneg_left hcos (norm_nonneg w)
     _ = w.re := Complex.norm_mul_cos_arg w
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_sector_re_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_sector_re_lower := @_root_.sec8Ex1_sector_re_lower_path
+
 
 /--
 [sec8Ex1_sector_radius](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_sector_radius (x eps r : ℝ) (hx : 0 ≤ x) (heps : 0 < eps)
+private lemma sec8Ex1_sector_radius_path (x eps r : ℝ) (hx : 0 ≤ x) (heps : 0 < eps)
   (heps_lt : eps < Real.pi / 2) :
   ∃ R : ℝ, 0 < R ∧ ∀ z : ℂ,
     |Complex.arg (z - (r : ℂ))| ≤ Real.pi / 2 - eps → R ≤ ‖z‖ →
@@ -901,7 +1013,7 @@ private lemma sec8Ex1_sector_radius (x eps r : ℝ) (hx : 0 ≤ x) (heps : 0 < e
   have hw : (x + |r| + 1) / d + 1 ≤ ‖z - (r : ℂ)‖ := by
     dsimp [R] at hR
     linarith
-  have hlower := sec8Ex1_sector_re_lower heps heps_lt (z - (r : ℂ)) harg
+  have hlower := sec8Ex1_sector_re_lower_path heps heps_lt (z - (r : ℂ)) harg
   have hmul := mul_le_mul_of_nonneg_left hw hd.le
   have hdiv : d * ((x + |r| + 1) / d) = x + |r| + 1 := by
     field_simp
@@ -911,26 +1023,29 @@ private lemma sec8Ex1_sector_radius (x eps r : ℝ) (hx : 0 ≤ x) (heps : 0 < e
   · nlinarith [neg_le_abs r]
   · exact hRone.trans hR
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_sector_radius](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_sector_radius := @_root_.sec8Ex1_sector_radius_path
+
 
 /--
 [sec8Ex1_asymptotic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-private lemma sec8Ex1_asymptotic (a : ℕ → ℂ) (ψ : ℂ → ℂ) (x₁ r eps : ℝ)
+private lemma sec8Ex1_asymptotic_path (a : ℕ → ℂ) (ψ : ℂ → ℂ) (x₁ r eps : ℝ)
   (hx₁ : 0 ≤ x₁) (heps : 0 < eps) (heps_lt : eps < Real.pi / 2)
   (href : Summable (fun j : ℕ => sec8Ex1Term a j (x₁ : ℂ))) :
   ∀ N : ℕ, ∃ C : ℝ, ∃ R : ℝ, 0 < R ∧ 0 ≤ C ∧ ∀ z : ℂ,
     HasSum (fun j : ℕ => sec8Ex1Term a j z) (ψ z) →
     |Complex.arg (z - (r : ℂ))| ≤ Real.pi / 2 - eps → R ≤ ‖z‖ →
       ‖ψ z - sec8Ex1Main a N z‖ ≤ C / ‖z‖ ^ (N + 2) := by
-  have hq := sec8Ex1_reference_summable a hx₁ href
+  have hq := sec8Ex1_reference_summable_path a hx₁ href
   intro N
-  obtain ⟨Cfin, hCfin, hfin⟩ := sec8Ex1_finite_part_bound a N
-  obtain ⟨Ctail, hCtail, htail⟩ := sec8Ex1_tail_bound a (by positivity) hq N
-  obtain ⟨R, hR, hsector⟩ := sec8Ex1_sector_radius (x₁ + 2) eps r (by positivity)
+  obtain ⟨Cfin, hCfin, hfin⟩ := sec8Ex1_finite_part_bound_path a N
+  obtain ⟨Ctail, hCtail, htail⟩ := sec8Ex1_tail_bound_path a (by positivity) hq N
+  obtain ⟨R, hR, hsector⟩ := sec8Ex1_sector_radius_path (x₁ + 2) eps r (by positivity)
     heps heps_lt
   refine ⟨Cfin + Ctail, R, hR, add_nonneg hCfin hCtail, ?_⟩
   intro z hsum harg hnorm
@@ -955,15 +1070,18 @@ private lemma sec8Ex1_asymptotic (a : ℕ → ℂ) (ψ : ℂ → ℂ) (x₁ r ep
       add_le_add hfinz htailz
     _ = (Cfin + Ctail) / ‖z‖ ^ (N + 2) := by ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
+/--
+[sec8Ex1_asymptotic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic.sec8Ex1_asymptotic := @_root_.sec8Ex1_asymptotic_path
+
 
 /--
 [ramanujan_part1_ch3_section8_example1_asymptotic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_section8_example1_asymptotic
+private lemma ramanujan_part1_ch3_section8_example1_asymptotic_path
   {a : ℕ → ℂ}
   {ψ : ℂ → ℂ}
   {lam : WithBot ℝ}
@@ -996,7 +1114,7 @@ lemma ramanujan_part1_ch3_section8_example1_asymptotic
       have href : Summable (fun j : ℕ => sec8Ex1Term a j (0 : ℂ)) := by
         have h := (hsum 0 hpole (by simp)).summable
         simpa only [sec8Ex1Term, sec8Ex1Prod] using h
-      have hcore := sec8Ex1_asymptotic a ψ 0 0 eps (by norm_num) heps_pos
+      have hcore := sec8Ex1_asymptotic_path a ψ 0 0 eps (by norm_num) heps_pos
         (heps_lt_pi_div_two_bot rfl) href
       intro N
       obtain ⟨C, R, hR, hC, hbound⟩ := hcore N
@@ -1028,7 +1146,7 @@ lemma ramanujan_part1_ch3_section8_example1_asymptotic
         have hlt : (↑r : WithBot ℝ) < (↑x₁ : WithBot ℝ) := by simpa using hrx₁
         have h := (hsum (x₁ : ℂ) hpole hlt).summable
         simpa only [sec8Ex1Term, sec8Ex1Prod] using h
-      have hcore := sec8Ex1_asymptotic a ψ x₁ r eps hx₁ heps_pos
+      have hcore := sec8Ex1_asymptotic_path a ψ x₁ r eps hx₁ heps_pos
         (heps_lt_pi_div_two (by simp)) href
       intro N
       obtain ⟨C, R, hR, hC, hbound⟩ := hcore N
@@ -1040,8 +1158,6 @@ lemma ramanujan_part1_ch3_section8_example1_asymptotic
         hsector.2 r rfl
       simpa only [sec8Ex1Main] using hbound z hsumz harg hnorm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example1Asymptotic
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

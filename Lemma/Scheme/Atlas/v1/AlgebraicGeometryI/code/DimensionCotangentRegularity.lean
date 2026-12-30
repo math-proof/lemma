@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.DimensionCotangentRegularity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.DimensionCotangentRegularity
 open KaehlerDifferential Algebra IsLocalRing Module
 open scoped TensorProduct
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [goal135_leibniz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
 -/
 @[path]
-lemma goal135_leibniz
+private lemma main
   {k : Type u}
   {A : Type v}
   [CommRing k]
@@ -21,11 +24,17 @@ lemma goal135_leibniz
 -- proof
   (KaehlerDifferential.D k A).leibniz a b
 
+
+/--
+[goal135_leibniz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
+-/
+public abbrev goal135_leibniz := @_root_.main
+
 /--
 [goal135_map_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
 -/
 @[path]
-lemma goal135_map_algebraMap
+private lemma goal135_map_algebraMap_path
   {k : Type u}
   {A : Type v}
   [CommRing k]
@@ -37,11 +46,17 @@ lemma goal135_map_algebraMap
 -- proof
   (KaehlerDifferential.D k A).map_algebraMap r
 
+
+/--
+[goal135_map_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
+-/
+public abbrev goal135_map_algebraMap := @_root_.goal135_map_algebraMap_path
+
 /--
 [goal135_span_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
 -/
 @[path]
-lemma goal135_span_range
+private lemma goal135_span_range_path
   {k : Type u}
   {A : Type v}
   [CommRing k]
@@ -54,11 +69,17 @@ lemma goal135_span_range
 section Goal136
 variable (k : Type u) (A : Type v) [CommRing k] [CommRing A] [Algebra k A]
 
+
+/--
+[goal135_span_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
+-/
+public abbrev goal135_span_range := @_root_.goal135_span_range_path
+
 /--
 [goal136_lift_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
 -/
 @[path]
-lemma goal136_lift_comp
+private lemma goal136_lift_comp_path
   {k : Type u}
   {A : Type v}
   [CommRing k]
@@ -74,11 +95,17 @@ lemma goal136_lift_comp
 -- proof
   Derivation.liftKaehlerDifferential_comp D'
 
+
+/--
+[goal136_lift_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
+-/
+public abbrev goal136_lift_comp := @_root_.goal136_lift_comp_path
+
 /--
 [goal136_lift_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionCotangentRegularity.lean)
 -/
 @[path]
-lemma goal136_lift_unique
+private lemma goal136_lift_unique_path
   {k : Type u}
   {A : Type v}
   [CommRing k]
@@ -99,3 +126,4 @@ end Goal136
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

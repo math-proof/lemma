@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AnAlgorithmistsToolkit.code.DisjointUnion
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AnAlgorithmistsToolkit.code.DisjointUnion
 open DisjointUnion
 open Matrix SimpleGraph Finset
 open Polynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DisjointUnion
 
 /--
 [neighborFinset_sum_inl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
 -/
 @[path]
-lemma neighborFinset_sum_inl
+private lemma main
   [Fintype V₁]
   [Fintype V₂]
   [DecidableEq V₁]
@@ -36,15 +37,18 @@ lemma neighborFinset_sum_inl
   · rintro ⟨w, hadj, rfl⟩
     exact hadj
 
-end DisjointUnion
 
-namespace DisjointUnion
+/--
+[neighborFinset_sum_inl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
+-/
+public abbrev DisjointUnion.neighborFinset_sum_inl := @_root_.main
+
 
 /--
 [neighborFinset_sum_inr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
 -/
 @[path]
-lemma neighborFinset_sum_inr
+private lemma neighborFinset_sum_inr_path
   [Fintype V₁]
   [Fintype V₂]
   [DecidableEq V₁]
@@ -68,15 +72,18 @@ lemma neighborFinset_sum_inr
   · rintro ⟨v, hadj, rfl⟩
     exact hadj
 
-end DisjointUnion
 
-namespace DisjointUnion
+/--
+[neighborFinset_sum_inr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
+-/
+public abbrev DisjointUnion.neighborFinset_sum_inr := @_root_.neighborFinset_sum_inr_path
+
 
 /--
 [degree_sum_inl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
 -/
 @[path]
-lemma degree_sum_inl
+private lemma degree_sum_inl_path
   [Fintype V₁]
   [Fintype V₂]
   [DecidableEq V₁]
@@ -89,17 +96,20 @@ lemma degree_sum_inl
 -- imply
   (G ⊕g H).degree (Sum.inl v) = G.degree v := by
 -- proof
-  simp only [SimpleGraph.degree, neighborFinset_sum_inl, Finset.card_map]
+  simp only [SimpleGraph.degree, main, Finset.card_map]
 
-end DisjointUnion
 
-namespace DisjointUnion
+/--
+[degree_sum_inl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
+-/
+public abbrev DisjointUnion.degree_sum_inl := @_root_.degree_sum_inl_path
+
 
 /--
 [degree_sum_inr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
 -/
 @[path]
-lemma degree_sum_inr
+private lemma degree_sum_inr_path
   [Fintype V₁]
   [Fintype V₂]
   [DecidableEq V₁]
@@ -112,17 +122,20 @@ lemma degree_sum_inr
 -- imply
   (G ⊕g H).degree (Sum.inr w) = H.degree w := by
 -- proof
-  simp only [SimpleGraph.degree, neighborFinset_sum_inr, Finset.card_map]
+  simp only [SimpleGraph.degree, neighborFinset_sum_inr_path, Finset.card_map]
 
-end DisjointUnion
 
-namespace DisjointUnion
+/--
+[degree_sum_inr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
+-/
+public abbrev DisjointUnion.degree_sum_inr := @_root_.degree_sum_inr_path
+
 
 /--
 [lapMatrix_sum_eq_fromBlocks](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
 -/
 @[path]
-lemma lapMatrix_sum_eq_fromBlocks
+private lemma lapMatrix_sum_eq_fromBlocks_path
   [Fintype V₁]
   [Fintype V₂]
   [DecidableEq V₁]
@@ -141,7 +154,7 @@ lemma lapMatrix_sum_eq_fromBlocks
       SimpleGraph.sum, Sum.inl.injEq]
     congr 1
     split_ifs with h
-    · congr 1; exact_mod_cast degree_sum_inl G H i
+    · congr 1; exact_mod_cast degree_sum_inl_path G H i
     · rfl
   ·
     simp only [SimpleGraph.lapMatrix, SimpleGraph.degMatrix, SimpleGraph.adjMatrix,
@@ -159,7 +172,7 @@ lemma lapMatrix_sum_eq_fromBlocks
       SimpleGraph.sum, Sum.inr.injEq]
     congr 1
     split_ifs with h
-    · congr 1; exact_mod_cast degree_sum_inr G H i
+    · congr 1; exact_mod_cast degree_sum_inr_path G H i
     · rfl
 section DisjointUnionSpectrum
 variable {V₁ V₂ : Type*} [Fintype V₁] [Fintype V₂] [DecidableEq V₁] [DecidableEq V₂]
@@ -168,13 +181,18 @@ open Polynomial
 
 end DisjointUnion
 
-namespace DisjointUnion
+
+/--
+[lapMatrix_sum_eq_fromBlocks](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
+-/
+public abbrev DisjointUnion.lapMatrix_sum_eq_fromBlocks := @_root_.lapMatrix_sum_eq_fromBlocks_path
+
 
 /--
 [charpoly_roots_fromBlocks_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
 -/
 @[path]
-lemma charpoly_roots_fromBlocks_zero
+private lemma charpoly_roots_fromBlocks_zero_path
   [Fintype V₁]
   [Fintype V₂]
   [DecidableEq V₁]
@@ -198,15 +216,18 @@ lemma charpoly_roots_fromBlocks_zero
   exact Polynomial.roots_mul (mul_ne_zero (Matrix.charpoly_monic A).ne_zero
     (Matrix.charpoly_monic B).ne_zero)
 
-end DisjointUnion
 
-namespace DisjointUnion
+/--
+[charpoly_roots_fromBlocks_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
+-/
+public abbrev DisjointUnion.DisjointUnion.charpoly_roots_fromBlocks_zero := @_root_.charpoly_roots_fromBlocks_zero_path
+
 
 /--
 [lapMatrix_sum_charpoly_roots](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/DisjointUnion.lean)
 -/
 @[path]
-lemma lapMatrix_sum_charpoly_roots
+private lemma lapMatrix_sum_charpoly_roots_path
   [Fintype V₁]
   [Fintype V₂]
   [DecidableEq V₁]
@@ -218,10 +239,9 @@ lemma lapMatrix_sum_charpoly_roots
 -- imply
   ((G ⊕g H).lapMatrix ℝ).charpoly.roots = (G.lapMatrix ℝ).charpoly.roots + (H.lapMatrix ℝ).charpoly.roots := by
 -- proof
-  rw [lapMatrix_sum_eq_fromBlocks]
-  exact charpoly_roots_fromBlocks_zero (G.lapMatrix ℝ) (H.lapMatrix ℝ)
-
-end DisjointUnion
+  rw [lapMatrix_sum_eq_fromBlocks_path]
+  exact charpoly_roots_fromBlocks_zero_path (G.lapMatrix ℝ) (H.lapMatrix ℝ)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

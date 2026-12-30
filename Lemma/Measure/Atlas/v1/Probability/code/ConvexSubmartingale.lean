@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open MeasureTheory Filter
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [convex_comp_martingale_is_submartingale](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ConvexSubmartingale.lean)
 -/
 @[path]
-lemma convex_comp_martingale_is_submartingale
+private lemma main
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -42,3 +45,4 @@ lemma convex_comp_martingale_is_submartingale
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

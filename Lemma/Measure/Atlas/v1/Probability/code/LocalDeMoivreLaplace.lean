@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.LocalDeMoivreLaplace
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.LocalDeMoivreLaplace
 open Asymptotics Filter Real Topology Nat ProbabilityTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProbabilityTheory
 
 /--
 [localDMLIndex_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma localDMLIndex_tendsto_atTop
+private lemma main
   {x : ℝ} :
 -- imply
   Tendsto (localDMLIndex x) atTop atTop := by
@@ -24,15 +25,19 @@ lemma localDMLIndex_tendsto_atTop
     linarith [Nat.le_ceil (4 * (b : ℝ) + x ^ 2 + 4)]
   exact Nat.le_floor (by nlinarith [sq_nonneg (√n + x), Real.sq_sqrt h_nn])
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[localDMLIndex_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.localDMLIndex_tendsto_atTop := @_root_.main
+
+
 
 /--
 [n_sub_localDMLIndex_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma n_sub_localDMLIndex_tendsto_atTop
+private lemma n_sub_localDMLIndex_tendsto_atTop_path
   {x : ℝ} :
 -- imply
   Tendsto (fun n => n - localDMLIndex x n) atTop atTop := by
@@ -57,15 +62,19 @@ lemma n_sub_localDMLIndex_tendsto_atTop
   · simp only [Nat.floor_of_nonpos (by linarith : (n : ℝ) / 2 + x * √n / 2 ≤ 0)]
     omega
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[n_sub_localDMLIndex_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.n_sub_localDMLIndex_tendsto_atTop := @_root_.n_sub_localDMLIndex_tendsto_atTop_path
+
+
 
 /--
 [localDMLIndex_ratio_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma localDMLIndex_ratio_half
+private lemma localDMLIndex_ratio_half_path
   {x : ℝ} :
 -- imply
   Tendsto (fun n => (localDMLIndex x n : ℝ) / (n : ℝ)) atTop (nhds (1/2)) := by
@@ -114,15 +123,19 @@ lemma localDMLIndex_ratio_half
     simp only [localDMLIndex]
     exact (div_le_div_iff_of_pos_right hnn).mpr (by exact_mod_cast Nat.floor_le hy)
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[localDMLIndex_ratio_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.localDMLIndex_ratio_half := @_root_.localDMLIndex_ratio_half_path
+
+
 
 /--
 [factorial_eq_stirlingSeq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma factorial_eq_stirlingSeq_mul
+private lemma factorial_eq_stirlingSeq_mul_path
   {m : ℕ}
 -- given
   (hm : 0 < m) :
@@ -137,15 +150,19 @@ lemma factorial_eq_stirlingSeq_mul
   rw [Stirling.stirlingSeq]
   field_simp
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[factorial_eq_stirlingSeq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.factorial_eq_stirlingSeq_mul := @_root_.factorial_eq_stirlingSeq_mul_path
+
+
 
 /--
 [binomProb_div_gaussianApprox_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma binomProb_div_gaussianApprox_eq
+private lemma binomProb_div_gaussianApprox_eq_path
   {n k : ℕ}
 -- given
   (hn : 0 < n)
@@ -171,8 +188,8 @@ lemma binomProb_div_gaussianApprox_eq
     have h := Stirling.stirlingSeq'_pos (n - k - 1)
     rwa [show n - k - 1 + 1 = n - k from Nat.sub_one_add_one_eq_of_pos hnk_pos] at h
   rw [binomProbHalf, Nat.cast_choose ℝ hkn']
-  rw [factorial_eq_stirlingSeq_mul hn, factorial_eq_stirlingSeq_mul hk,
-    factorial_eq_stirlingSeq_mul hnk_pos]
+  rw [factorial_eq_stirlingSeq_mul_path hn, factorial_eq_stirlingSeq_mul_path hk,
+    factorial_eq_stirlingSeq_mul_path hnk_pos]
   rw [gaussianApproxHalf]
   have h2n_pos : (0 : ℝ) < 2 * (n : ℝ) := by linarith
   have h2k_pos : (0 : ℝ) < 2 * (k : ℝ) := by linarith
@@ -245,15 +262,19 @@ lemma binomProb_div_gaussianApprox_eq
   rw [hinv_pow] at hne_pow_ne ⊢
   field_simp
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[binomProb_div_gaussianApprox_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.binomProb_div_gaussianApprox_eq := @_root_.binomProb_div_gaussianApprox_eq_path
+
+
 
 /--
 [entropy_residual_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma entropy_residual_bound
+private lemma entropy_residual_bound_path
   {u : ℝ}
 -- given
   (hu : |u| < 1 / 2) :
@@ -298,15 +319,19 @@ lemma entropy_residual_bound
     _ ≤ (3 / 2) * (2 * |u| ^ 3) + (3 / 2) * (2 * |u| ^ 3) := by gcongr
     _ = 6 * |u| ^ 3 := by ring
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[entropy_residual_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.entropy_residual_bound := @_root_.entropy_residual_bound_path
+
+
 
 /--
 [localDMLIndex_deviation_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma localDMLIndex_deviation_bound
+private lemma localDMLIndex_deviation_bound_path
   {x : ℝ} :
 -- imply
   ∀ᶠ n in atTop, |(2 : ℝ) * (localDMLIndex x n : ℝ) - (n : ℝ)| ≤ |x| * √n + 2 := by
@@ -329,15 +354,19 @@ lemma localDMLIndex_deviation_bound
     have hnn : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
     have h1 : (n : ℝ) + x * √n < 0 := by nlinarith
     nlinarith [neg_le_abs x, Real.sqrt_nonneg (n : ℝ)]
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+
+/--
+[localDMLIndex_deviation_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.localDMLIndex_deviation_bound := @_root_.localDMLIndex_deviation_bound_path
+
 
 /--
 [log_power_factor_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma log_power_factor_formula
+private lemma log_power_factor_formula_path
   {n k : ℕ}
 -- given
   (hk : 0 < k)
@@ -376,15 +405,19 @@ lemma log_power_factor_formula
   have hnu2 : u ^ 2 = ((2 * (↑k : ℝ) - (↑n : ℝ)) / (↑n : ℝ)) ^ 2 := by simp only [u]
   rw [hnu2]; field_simp
   linear_combination (2 * (↑n : ℝ) * Real.log 2 - 2 * (↑n : ℝ) * Real.log (↑n : ℝ)) * hkn_cast
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+
+/--
+[log_power_factor_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.log_power_factor_formula := @_root_.log_power_factor_formula_path
+
 
 /--
 [dml_power_factor_tendsto_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma dml_power_factor_tendsto_one
+private lemma dml_power_factor_tendsto_one_path
   {x : ℝ} :
 -- imply
   Tendsto (fun n => let k := localDMLIndex x n
@@ -397,23 +430,23 @@ lemma dml_power_factor_tendsto_one
     atTop (nhds 0) by
     have hexp := Real.tendsto_exp_nhds_zero_nhds_one.comp hlog
     apply hexp.congr'
-    filter_upwards [(localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0),
-      (n_sub_localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0),
+    filter_upwards [(main (x := x)).eventually (eventually_gt_atTop 0),
+      (n_sub_localDMLIndex_tendsto_atTop_path (x := x)).eventually (eventually_gt_atTop 0),
       eventually_gt_atTop 0] with n hk hnk hn
     simp only [Function.comp_def]
     exact (Real.exp_add _ _).trans (by rw [Real.exp_log (by positivity)])
   refine @squeeze_zero_norm' ℕ ℝ _ _ (fun n => 3 * (|x| + 2) ^ 3 / √n) atTop ?_ ?_
-  · filter_upwards [(localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0),
-    (n_sub_localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0),
+  · filter_upwards [(main (x := x)).eventually (eventually_gt_atTop 0),
+    (n_sub_localDMLIndex_tendsto_atTop_path (x := x)).eventually (eventually_gt_atTop 0),
     eventually_gt_atTop 0,
-    localDMLIndex_deviation_bound (x := x),
+    localDMLIndex_deviation_bound_path (x := x),
     eventually_ge_atTop (Nat.ceil (16 * (|x| + 2) ^ 2) + 1)] with n hk hnk hn hdev hlarge
     have hkn : localDMLIndex x n < n := by omega
     have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
     have hsqrt_pos : (0 : ℝ) < √n := Real.sqrt_pos.mpr hn_pos
     have hsq := Real.sq_sqrt hn_pos.le
     have hn_ge1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-    have hformula := log_power_factor_formula (by omega : 0 < localDMLIndex x n) hkn
+    have hformula := log_power_factor_formula_path (by omega : 0 < localDMLIndex x n) hkn
     simp only [] at hformula ⊢
     rw [hformula]
     set u := ((2 : ℝ) * (localDMLIndex x n : ℝ) - (n : ℝ)) / (n : ℝ)
@@ -431,7 +464,7 @@ lemma dml_power_factor_tendsto_one
       have h1 : (|x| + 2) / √n ≤ 1 / 4 := by
         rw [div_le_div_iff₀ hsqrt_pos (by norm_num : (0:ℝ) < 4)]; linarith
       linarith [le_trans hu_bound hbound2]
-    have hent := entropy_residual_bound hu_half
+    have hent := entropy_residual_bound_path hu_half
     simp only [Real.norm_eq_abs, abs_mul, abs_neg, abs_of_pos (by positivity : (n : ℝ) / 2 > 0)]
     calc (n : ℝ) / 2 * |(1 + u) * Real.log (1 + u) + (1 - u) * Real.log (1 - u) - u ^ 2|
       ≤ (n : ℝ) / 2 * (6 * |u| ^ 3) := by gcongr
@@ -441,21 +474,25 @@ lemma dml_power_factor_tendsto_one
         rw [div_pow]; field_simp; nlinarith [hsq]
   · exact tendsto_const_nhds.div_atTop (tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[dml_power_factor_tendsto_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.dml_power_factor_tendsto_one := @_root_.dml_power_factor_tendsto_one_path
+
+
 
 /--
 [n_sub_localDMLIndex_ratio_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma n_sub_localDMLIndex_ratio_half
+private lemma n_sub_localDMLIndex_ratio_half_path
   {x : ℝ} :
 -- imply
   Tendsto (fun n => ((n - localDMLIndex x n : ℕ) : ℝ) / (n : ℝ)) atTop (nhds (1/2)) := by
 -- proof
   have hfn : ∀ᶠ n in atTop, localDMLIndex x n ≤ n := by
-    filter_upwards [(n_sub_localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0)]
+    filter_upwards [(n_sub_localDMLIndex_tendsto_atTop_path (x := x)).eventually (eventually_gt_atTop 0)]
       with n hn; omega
   have heq : ∀ᶠ n in atTop, ((n - localDMLIndex x n : ℕ) : ℝ) / (n : ℝ) =
     1 - (localDMLIndex x n : ℝ) / (n : ℝ) := by
@@ -463,17 +500,21 @@ lemma n_sub_localDMLIndex_ratio_half
     rw [Nat.cast_sub hle]; field_simp
   apply (tendsto_congr' heq).mpr
   have h : Tendsto (fun n : ℕ => (1 : ℝ) - (localDMLIndex x n : ℝ) / (n : ℝ)) atTop (nhds (1 - 1/2)) :=
-    (tendsto_const_nhds (x := (1:ℝ))).sub (localDMLIndex_ratio_half (x := x))
+    (tendsto_const_nhds (x := (1:ℝ))).sub (localDMLIndex_ratio_half_path (x := x))
   simpa only [show (1 : ℝ) - 1 / 2 = 1 / 2 from by ring] using h
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+
+/--
+[n_sub_localDMLIndex_ratio_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.n_sub_localDMLIndex_ratio_half := @_root_.n_sub_localDMLIndex_ratio_half_path
+
 
 /--
 [binomProbHalf_isEquivalent_gaussianApproxHalf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma binomProbHalf_isEquivalent_gaussianApproxHalf
+private lemma binomProbHalf_isEquivalent_gaussianApproxHalf_path
   {x : ℝ} :
 -- imply
   (fun n => binomProbHalf n (localDMLIndex x n)) ~[atTop] (fun n => gaussianApproxHalf n (localDMLIndex x n)) := by
@@ -490,10 +531,10 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
     suffices hF : Tendsto F atTop (nhds 1) by
       apply hF.congr'
       filter_upwards [eventually_gt_atTop 0,
-        (localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0),
-        (n_sub_localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0)] with n hn hk hnk
+        (main (x := x)).eventually (eventually_gt_atTop 0),
+        (n_sub_localDMLIndex_tendsto_atTop_path (x := x)).eventually (eventually_gt_atTop 0)] with n hn hk hnk
       simp only [Pi.div_apply, F]
-      exact (binomProb_div_gaussianApprox_eq (k := localDMLIndex x n) hn (by omega) (by omega)).symm
+      exact (binomProb_div_gaussianApprox_eq_path (k := localDMLIndex x n) hn (by omega) (by omega)).symm
     show Tendsto F atTop (nhds 1)
     have hstir : Tendsto (fun n : ℕ => Stirling.stirlingSeq n /
       (Stirling.stirlingSeq (localDMLIndex x n) * Stirling.stirlingSeq (n - localDMLIndex x n)))
@@ -501,8 +542,8 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
       apply Filter.Tendsto.div
       · exact Stirling.tendsto_stirlingSeq_sqrt_pi
       · exact Tendsto.mul
-          (Stirling.tendsto_stirlingSeq_sqrt_pi.comp (localDMLIndex_tendsto_atTop (x := x)))
-          (Stirling.tendsto_stirlingSeq_sqrt_pi.comp (n_sub_localDMLIndex_tendsto_atTop (x := x)))
+          (Stirling.tendsto_stirlingSeq_sqrt_pi.comp (main (x := x)))
+          (Stirling.tendsto_stirlingSeq_sqrt_pi.comp (n_sub_localDMLIndex_tendsto_atTop_path (x := x)))
       · have h : √(Real.pi) ≠ 0 := Real.sqrt_ne_zero'.mpr Real.pi_pos
         exact mul_ne_zero h h
     have hsqrt : Tendsto (fun n : ℕ =>
@@ -514,8 +555,8 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
         Real.pi / (4 * ((localDMLIndex x n : ℝ) / (n : ℝ)) *
           (((n - localDMLIndex x n : ℕ) : ℝ) / (n : ℝ))) := by
         filter_upwards [eventually_gt_atTop 0,
-          (localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0),
-          (n_sub_localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0)] with n hn hk hnk
+          (main (x := x)).eventually (eventually_gt_atTop 0),
+          (n_sub_localDMLIndex_tendsto_atTop_path (x := x)).eventually (eventually_gt_atTop 0)] with n hn hk hnk
         have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
         have hk_pos : (0 : ℝ) < (localDMLIndex x n : ℝ) := by exact_mod_cast hk
         have hnk_pos : (0 : ℝ) < ((n - localDMLIndex x n : ℕ) : ℝ) := by exact_mod_cast hnk
@@ -523,8 +564,8 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
       apply (tendsto_congr' heq2).mpr
       have hdenom : Tendsto (fun n : ℕ => 4 * ((localDMLIndex x n : ℝ) / (n : ℝ)) *
         (((n - localDMLIndex x n : ℕ) : ℝ) / (n : ℝ))) atTop (nhds 1) := by
-        have h := ((tendsto_const_nhds (x := (4:ℝ))).mul (localDMLIndex_ratio_half (x := x))).mul
-          (n_sub_localDMLIndex_ratio_half (x := x))
+        have h := ((tendsto_const_nhds (x := (4:ℝ))).mul (localDMLIndex_ratio_half_path (x := x))).mul
+          (n_sub_localDMLIndex_ratio_half_path (x := x))
         simpa only [show (4 : ℝ) * (1 / 2) * (1 / 2) = 1 from by ring] using h
       have h : Tendsto (fun n : ℕ => Real.pi / (4 * ((localDMLIndex x n : ℝ) / (n : ℝ)) *
         (((n - localDMLIndex x n : ℕ) : ℝ) / (n : ℝ)))) atTop (nhds (Real.pi / 1)) :=
@@ -540,7 +581,7 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
         √(Real.pi) = 1 := by
         have hp : √(Real.pi) ≠ 0 := Real.sqrt_ne_zero'.mpr Real.pi_pos; field_simp
       rwa [hlim] at h
-    have hfull := hprod_stir_sqrt.mul (dml_power_factor_tendsto_one (x := x))
+    have hfull := hprod_stir_sqrt.mul (dml_power_factor_tendsto_one_path (x := x))
     rw [mul_one] at hfull
     exact hfull.congr (fun n => by simp only [F]; ring)
   ·
@@ -551,20 +592,24 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
       (mul_pos Real.pi_pos (by exact_mod_cast hn)))
     · exact (Real.exp_pos _).ne'
 
-end ProbabilityTheory
 
-namespace ProbabilityTheory
+/--
+[binomProbHalf_isEquivalent_gaussianApproxHalf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
+-/
+public abbrev ProbabilityTheory.binomProbHalf_isEquivalent_gaussianApproxHalf := @_root_.binomProbHalf_isEquivalent_gaussianApproxHalf_path
+
+
 
 /--
 [local_deMoivreLaplace_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/LocalDeMoivreLaplace.lean)
 -/
 @[path]
-lemma local_deMoivreLaplace_half
+private lemma local_deMoivreLaplace_half_path
   {x : ℝ} :
 -- imply
   Tendsto (fun n => binomProbHalf n (localDMLIndex x n) / gaussianApproxHalf n (localDMLIndex x n)) atTop (nhds 1) := by
 -- proof
-  have hequiv := binomProbHalf_isEquivalent_gaussianApproxHalf (x := x)
+  have hequiv := binomProbHalf_isEquivalent_gaussianApproxHalf_path (x := x)
   rw [isEquivalent_iff_tendsto_one] at hequiv
   · exact hequiv
   ·
@@ -575,7 +620,6 @@ lemma local_deMoivreLaplace_half
       (mul_pos Real.pi_pos (by exact_mod_cast hn)))
     · exact (Real.exp_pos _).ne'
 
-end ProbabilityTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

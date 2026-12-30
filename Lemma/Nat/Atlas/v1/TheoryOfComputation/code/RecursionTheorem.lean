@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TheoryOfComputation.code.RecursionTheorem
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TheoryOfComputation.code.RecursionTheorem
 open RecursionTheorem
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace RecursionTheorem
 
 /--
 [recursion_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RecursionTheorem.lean)
 -/
 @[path]
-lemma recursion_theorem
+private lemma main
   (C : TMCoding Γ)
   (t : C.TMIndex → C.TMIndex)
 -- given
@@ -24,15 +25,19 @@ lemma recursion_theorem
   obtain ⟨e₀, he₀⟩ := C.representable h hh
   exact ⟨C.smn e₀ e₀, he₀ e₀⟩
 
-end RecursionTheorem
 
-namespace RecursionTheorem
+/--
+[recursion_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RecursionTheorem.lean)
+-/
+public abbrev RecursionTheorem.recursion_theorem := @_root_.main
+
+
 
 /--
 [recursion_theorem_language](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RecursionTheorem.lean)
 -/
 @[path]
-lemma recursion_theorem_language
+private lemma recursion_theorem_language_path
   {C : TMCoding Γ}
   {t : C.TMIndex → C.TMIndex}
 -- given
@@ -40,11 +45,10 @@ lemma recursion_theorem_language
 -- imply
   ∃ R : C.TMIndex, C.languageOf R = C.languageOf (t R) := by
 -- proof
-  obtain ⟨R, hR⟩ := recursion_theorem C t ht
+  obtain ⟨R, hR⟩ := main C t ht
   exact ⟨R, Set.ext fun w => by
     simp only [TMCoding.languageOf, Set.mem_ofPred_eq, hR w]⟩
 
-end RecursionTheorem
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.EllipticCurves.code.OrdinaryIsogenyGraph
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.EllipticCurves.code.OrdinaryIsogenyGraph
 open VolcanoStructure OrdinaryIsogenyGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace OrdinaryIsogenyGraph
 
 /--
 [crater_degree_eq_jacobi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryIsogenyGraph.lean)
 -/
 @[path]
-lemma crater_degree_eq_jacobi
+private lemma main
   {C : OrdinaryIsogenyComponent}
   {K : KohelVolcano C}
   {v : K.volcano.V}
@@ -21,15 +22,18 @@ lemma crater_degree_eq_jacobi
 -- proof
   crater_degree_eq_jacobiSym K v hv
 
-end OrdinaryIsogenyGraph
 
-namespace OrdinaryIsogenyGraph
+/--
+[crater_degree_eq_jacobi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryIsogenyGraph.lean)
+-/
+public abbrev OrdinaryIsogenyGraph.crater_degree_eq_jacobi := @_root_.main
+
 
 /--
 [surface_conductor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryIsogenyGraph.lean)
 -/
 @[path]
-lemma surface_conductor
+private lemma surface_conductor_path
   {C : OrdinaryIsogenyComponent}
   {K : KohelVolcano C}
   {v : K.volcano.V}
@@ -40,15 +44,18 @@ lemma surface_conductor
 -- proof
   surface_conductor_eq K v hv
 
-end OrdinaryIsogenyGraph
 
-namespace OrdinaryIsogenyGraph
+/--
+[surface_conductor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryIsogenyGraph.lean)
+-/
+public abbrev OrdinaryIsogenyGraph.surface_conductor := @_root_.surface_conductor_path
+
 
 /--
 [floor_conductor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/OrdinaryIsogenyGraph.lean)
 -/
 @[path]
-lemma floor_conductor
+private lemma floor_conductor_path
   {C : OrdinaryIsogenyComponent}
   {K : KohelVolcano C}
   {v : K.volcano.V}
@@ -58,8 +65,7 @@ lemma floor_conductor
   K.conductor v = C.f₀ * C.ℓ ^ K.volcano.depth :=
 -- proof
   floor_conductor_eq K v hv
-end OrdinaryIsogenyGraph
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

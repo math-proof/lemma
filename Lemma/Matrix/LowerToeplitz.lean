@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.LowerToeplitz
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.Matrix.LowerToeplitz
 open Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Matrix
 
 /--
 [lowerToeplitz_apply_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LowerToeplitz.lean)
 -/
 @[path]
-lemma lowerToeplitz_apply_of_le
+private lemma main
   [Zero R]
   {a : ℕ → R}
   {i j : ℕ}
@@ -21,15 +22,18 @@ lemma lowerToeplitz_apply_of_le
 -- proof
   simp [lowerToeplitz, h]
 
-end Matrix
 
-namespace Matrix
+/--
+[lowerToeplitz_apply_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LowerToeplitz.lean)
+-/
+public abbrev Matrix.lowerToeplitz_apply_of_le := @_root_.main
+
 
 /--
 [lowerToeplitz_apply_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LowerToeplitz.lean)
 -/
 @[path]
-lemma lowerToeplitz_apply_of_gt
+private lemma lowerToeplitz_apply_of_gt_path
   [Zero R]
   {a : ℕ → R}
   {i j : ℕ}
@@ -40,15 +44,18 @@ lemma lowerToeplitz_apply_of_gt
 -- proof
   simp [lowerToeplitz, Nat.not_le.mpr h]
 
-end Matrix
 
-namespace Matrix
+/--
+[lowerToeplitz_apply_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LowerToeplitz.lean)
+-/
+public abbrev Matrix.lowerToeplitz_apply_of_gt := @_root_.lowerToeplitz_apply_of_gt_path
+
 
 /--
 [lowerToeplitz_apply_diag](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/LowerToeplitz.lean)
 -/
 @[path]
-lemma lowerToeplitz_apply_diag
+private lemma lowerToeplitz_apply_diag_path
   [Zero R]
   {a : ℕ → R}
   {i : ℕ} :
@@ -56,10 +63,8 @@ lemma lowerToeplitz_apply_diag
   lowerToeplitz a i i = a 0 := by
 -- proof
   have h : i ≤ i := Nat.le_refl i
-  rw [lowerToeplitz_apply_of_le h, Nat.sub_self]
-
-end Matrix
+  rw [main h, Nat.sub_self]
 
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

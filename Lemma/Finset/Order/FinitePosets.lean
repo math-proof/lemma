@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Order.FinitePosets
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Order.FinitePosets
 open MathlibExt.Combinatorics.Order.FinitePosets
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Combinatorics.Order.FinitePosets
 
 /--
 [isAntichainCoverFin_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-lemma isAntichainCoverFin_iff
+private lemma main
   [PartialOrder α]
   {C : Finset (Finset α)} :
 -- imply
@@ -18,15 +19,18 @@ lemma isAntichainCoverFin_iff
 -- proof
   Iff.rfl
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[isAntichainCoverFin_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.isAntichainCoverFin_iff := @_root_.main
+
 
 /--
 [chainHeightOf_le_maxChainSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma chainHeightOf_le_maxChainSize {α : Type*} [Fintype α]
+private lemma chainHeightOf_le_maxChainSize_path {α : Type*} [Fintype α]
   [PartialOrder α] (a : α) : chainHeightOf (α := α) a ≤ maxChainSize α := by
   classical
   have hsup : ((Finset.univ : Finset α).powerset).sup
@@ -46,15 +50,18 @@ private lemma chainHeightOf_le_maxChainSize {α : Type*} [Fintype α]
       exact Nat.zero_le _
   exact hsup
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[chainHeightOf_le_maxChainSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.chainHeightOf_le_maxChainSize := @_root_.chainHeightOf_le_maxChainSize_path
+
 
 /--
 [one_le_chainHeightOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma one_le_chainHeightOf {α : Type*} [Fintype α]
+private lemma one_le_chainHeightOf_path {α : Type*} [Fintype α]
   [PartialOrder α] (a : α) : 1 ≤ chainHeightOf (α := α) a := by
   classical
   have hmem : ({a} : Finset α) ∈ (Finset.univ : Finset α).powerset :=
@@ -76,15 +83,18 @@ private lemma one_le_chainHeightOf {α : Type*} [Fintype α]
     exact le_rfl
   rwa [ite_eq_left ⟨hchain, hmem', hle'⟩, Finset.card_singleton] at hle
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[one_le_chainHeightOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.one_le_chainHeightOf := @_root_.one_le_chainHeightOf_path
+
 
 /--
 [exists_chain_card_chainHeightOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma exists_chain_card_chainHeightOf {α : Type*} [Fintype α]
+private lemma exists_chain_card_chainHeightOf_path {α : Type*} [Fintype α]
   [PartialOrder α] (a : α) : ∃ s : Finset α, IsChain (· ≤ ·) (s : Set α) ∧
     a ∈ (s : Set α) ∧ (∀ b ∈ (s : Set α), b ≤ a) ∧
     s.card = chainHeightOf (α := α) a := by
@@ -104,18 +114,21 @@ private lemma exists_chain_card_chainHeightOf {α : Type*} [Fintype α]
     ∀ b ∈ (s : Set α), b ≤ a then s.card else 0) = chainHeightOf (α := α) a :=
     hseq.symm
     rw [ite_eq_right hcon] at h2
-    have h1 : 1 ≤ chainHeightOf (α := α) a := one_le_chainHeightOf (α := α) a
+    have h1 : 1 ≤ chainHeightOf (α := α) a := one_le_chainHeightOf_path (α := α) a
     omega
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[exists_chain_card_chainHeightOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.exists_chain_card_chainHeightOf := @_root_.exists_chain_card_chainHeightOf_path
+
 
 /--
 [levelSet_isAntichain](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma levelSet_isAntichain {α : Type*} [Fintype α]
+private lemma levelSet_isAntichain_path {α : Type*} [Fintype α]
   [PartialOrder α] (i : ℕ) : IsAntichain (· ≤ ·)
     ((Finset.univ.filter fun a => chainHeightOf (α := α) a = i : Finset α) : Set α) := by
   classical
@@ -126,7 +139,7 @@ private lemma levelSet_isAntichain {α : Type*} [Fintype α]
     (Finset.mem_filter.mp (Finset.mem_coe.mp hx)).2
   have hyi : chainHeightOf (α := α) y = i :=
     (Finset.mem_filter.mp (Finset.mem_coe.mp hy)).2
-  obtain ⟨s, hs_chain, _, hs_le, hs_card⟩ := exists_chain_card_chainHeightOf (α := α) x
+  obtain ⟨s, hs_chain, _, hs_le, hs_card⟩ := exists_chain_card_chainHeightOf_path (α := α) x
   have hy_not_mem : y ∉ s := by
     intro hyin
     have h1 : y ≤ x := hs_le y (Finset.mem_coe.mpr hyin)
@@ -164,22 +177,25 @@ private lemma levelSet_isAntichain {α : Type*} [Fintype α]
     rwa [ite_eq_left ⟨ht_chain, ht_mem, ht_le⟩] at hle2
   omega
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[levelSet_isAntichain](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.levelSet_isAntichain := @_root_.levelSet_isAntichain_path
+
 
 /--
 [mirskyCover_valid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma mirskyCover_valid {α : Type*} [Fintype α] [DecidableEq α]
+private lemma mirskyCover_valid_path {α : Type*} [Fintype α] [DecidableEq α]
   [PartialOrder α] : IsAntichainCoverFin (α := α) (mirskyCover (α := α)) := by
   refine ⟨?_, ?_⟩
   · intro t ht
     have ht' : t ∈ (Finset.Icc 1 (maxChainSize α)).image
       (fun i => Finset.univ.filter fun a => chainHeightOf (α := α) a = i) := ht
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp ht'
-    exact levelSet_isAntichain (α := α) i
+    exact levelSet_isAntichain_path (α := α) i
   · intro a
     have hmem : a ∈ Finset.univ.filter
       (fun x => chainHeightOf (α := α) x = chainHeightOf (α := α) a) :=
@@ -191,20 +207,23 @@ private lemma mirskyCover_valid {α : Type*} [Fintype α] [DecidableEq α]
         (fun i => Finset.univ.filter fun x => chainHeightOf (α := α) x = i)
       rw [Finset.mem_image]
       exact ⟨chainHeightOf (α := α) a,
-        Finset.mem_Icc.mpr ⟨one_le_chainHeightOf (α := α) a,
-          chainHeightOf_le_maxChainSize (α := α) a⟩,
+        Finset.mem_Icc.mpr ⟨one_le_chainHeightOf_path (α := α) a,
+          chainHeightOf_le_maxChainSize_path (α := α) a⟩,
         rfl⟩
     exact ⟨_, himg, hmem⟩
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[mirskyCover_valid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.mirskyCover_valid := @_root_.mirskyCover_valid_path
+
 
 /--
 [singletons_isAntichainCover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma singletons_isAntichainCover {α : Type*} [Fintype α] [DecidableEq α]
+private lemma singletons_isAntichainCover_path {α : Type*} [Fintype α] [DecidableEq α]
   [PartialOrder α] : IsAntichainCoverFin (α := α)
     ((Finset.univ : Finset α).image fun a => ({a} : Finset α)) := by
   refine ⟨?_, ?_⟩
@@ -216,15 +235,18 @@ private lemma singletons_isAntichainCover {α : Type*} [Fintype α] [DecidableEq
     exact ⟨{a}, Finset.mem_image.mpr ⟨a, Finset.mem_univ a, rfl⟩,
       Finset.mem_singleton_self a⟩
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[singletons_isAntichainCover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.singletons_isAntichainCover := @_root_.singletons_isAntichainCover_path
+
 
 /--
 [chain_card_le_cover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma chain_card_le_cover {α : Type*} [PartialOrder α] (s : Finset α)
+private lemma chain_card_le_cover_path {α : Type*} [PartialOrder α] (s : Finset α)
   (C : Finset (Finset α))
   (hs : IsChain (· ≤ ·) (s : Set α))
   (hC : IsAntichainCoverFin (α := α) C) : s.card ≤ C.card := by
@@ -252,15 +274,18 @@ private lemma chain_card_le_cover {α : Type*} [PartialOrder α] (s : Finset α)
   · exact hanti hxm hym hne hle
   · exact hanti hym hxm (Ne.symm hne) hle
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[chain_card_le_cover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.chain_card_le_cover := @_root_.chain_card_le_cover_path
+
 
 /--
 [minAntichainCoverSize_le_maxChainSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma minAntichainCoverSize_le_maxChainSize {α : Type*} [Fintype α]
+private lemma minAntichainCoverSize_le_maxChainSize_path {α : Type*} [Fintype α]
   [PartialOrder α] : minAntichainCoverSize α ≤ maxChainSize α := by
   classical
   have hCcard : (mirskyCover (α := α)).card ≤ maxChainSize α := by
@@ -277,7 +302,7 @@ private lemma minAntichainCoverSize_le_maxChainSize {α : Type*} [Fintype α]
   have hCmem : mirskyCover (α := α) ∈ ((((Finset.univ.powerset).powerset :
     Finset (Finset (Finset α)))).filter fun C => IsAntichainCoverFin (α := α) C) := by
     rw [Finset.mem_filter]
-    refine ⟨?_, mirskyCover_valid (α := α)⟩
+    refine ⟨?_, mirskyCover_valid_path (α := α)⟩
     show mirskyCover (α := α) ∈
       (((Finset.univ.powerset).powerset : Finset (Finset (Finset α))))
     rw [Finset.mem_powerset]
@@ -298,20 +323,23 @@ private lemma minAntichainCoverSize_le_maxChainSize {α : Type*} [Fintype α]
   rw [heq]
   exact le_trans (Finset.inf'_le _ hCmem) hCcard
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[minAntichainCoverSize_le_maxChainSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.minAntichainCoverSize_le_maxChainSize := @_root_.minAntichainCoverSize_le_maxChainSize_path
+
 
 /--
 [maxChainSize_le_minAntichainCoverSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-private lemma maxChainSize_le_minAntichainCoverSize {α : Type*} [Fintype α]
+private lemma maxChainSize_le_minAntichainCoverSize_path {α : Type*} [Fintype α]
   [PartialOrder α] : maxChainSize α ≤ minAntichainCoverSize α := by
   classical
   have hC₀ : IsAntichainCoverFin (α := α)
     ((Finset.univ : Finset α).image fun a => ({a} : Finset α)) :=
-    singletons_isAntichainCover (α := α)
+    singletons_isAntichainCover_path (α := α)
   have hC₀mem : ((Finset.univ : Finset α).image fun a => ({a} : Finset α)) ∈
     ((((Finset.univ.powerset).powerset : Finset (Finset (Finset α)))).filter
       fun C => IsAntichainCoverFin (α := α) C) := by
@@ -339,20 +367,23 @@ private lemma maxChainSize_le_minAntichainCoverSize {α : Type*} [Fintype α]
     change (if IsChain (· ≤ ·) (s : Set α) then s.card else 0) ≤ _
     by_cases hs : IsChain (· ≤ ·) (s : Set α)
     · rw [ite_eq_left hs]
-      exact chain_card_le_cover (α := α) s C hs ⟨hCanti, hCcov⟩
+      exact chain_card_le_cover_path (α := α) s C hs ⟨hCanti, hCcov⟩
     · rw [ite_eq_right hs]
       exact Nat.zero_le _
   exact hsup
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[maxChainSize_le_minAntichainCoverSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.maxChainSize_le_minAntichainCoverSize := @_root_.maxChainSize_le_minAntichainCoverSize_path
+
 
 /--
 [card_le_maxChainSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-lemma card_le_maxChainSize
+private lemma card_le_maxChainSize_path
   [Fintype α] [PartialOrder α]
   {s : Finset α}
 -- given
@@ -366,15 +397,18 @@ lemma card_le_maxChainSize
       (Finset.mem_powerset.mpr (Finset.subset_univ s))
   rwa [ite_eq_left hs] at hle
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[card_le_maxChainSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.card_le_maxChainSize := @_root_.card_le_maxChainSize_path
+
 
 /--
 [exists_chain_card_eq_maxChainSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-lemma exists_chain_card_eq_maxChainSize
+private lemma exists_chain_card_eq_maxChainSize_path
   [Fintype α] [PartialOrder α] :
 -- imply
   ∃ s : Finset α, IsChain (· ≤ ·) (s : Set α) ∧ s.card = maxChainSize α := by
@@ -390,15 +424,18 @@ lemma exists_chain_card_eq_maxChainSize
     refine ⟨∅, ?_, by rw [Finset.card_empty, h2]⟩
     rwa [Finset.coe_empty]
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[exists_chain_card_eq_maxChainSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.exists_chain_card_eq_maxChainSize := @_root_.exists_chain_card_eq_maxChainSize_path
+
 
 /--
 [minAntichainCoverSize_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-lemma minAntichainCoverSize_le_card
+private lemma minAntichainCoverSize_le_card_path
   [Fintype α] [PartialOrder α]
   {C : Finset (Finset α)}
 -- given
@@ -420,15 +457,18 @@ lemma minAntichainCoverSize_le_card
   rw [heq]
   exact Finset.inf'_le _ hCmem
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[minAntichainCoverSize_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.minAntichainCoverSize_le_card := @_root_.minAntichainCoverSize_le_card_path
+
 
 /--
 [exists_antichainCover_card_eq_minAntichainCoverSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-lemma exists_antichainCover_card_eq_minAntichainCoverSize
+private lemma exists_antichainCover_card_eq_minAntichainCoverSize_path
   [Fintype α] [PartialOrder α] :
 -- imply
   ∃ C : Finset (Finset α), IsAntichainCoverFin C ∧ C.card = minAntichainCoverSize α := by
@@ -438,7 +478,7 @@ lemma exists_antichainCover_card_eq_minAntichainCoverSize
     ((((Finset.univ.powerset).powerset : Finset (Finset (Finset α)))).filter
       fun C => IsAntichainCoverFin (α := α) C) :=
     Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr fun t _ =>
-      Finset.mem_powerset.mpr (Finset.subset_univ t), singletons_isAntichainCover (α := α)⟩
+      Finset.mem_powerset.mpr (Finset.subset_univ t), singletons_isAntichainCover_path (α := α)⟩
   have hne : ((((Finset.univ.powerset).powerset : Finset (Finset (Finset α)))).filter
     fun C => IsAntichainCoverFin (α := α) C).Nonempty := ⟨_, hC₀mem⟩
   obtain ⟨C, hC, hCeq⟩ := Finset.exists_mem_eq_inf' hne (fun C => C.card)
@@ -447,40 +487,44 @@ lemma exists_antichainCover_card_eq_minAntichainCoverSize
     hne (fun C => C.card) := dite_eq_left hne
   exact ⟨C, (Finset.mem_filter.mp hC).2, by rw [heq, hCeq]⟩
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[exists_antichainCover_card_eq_minAntichainCoverSize](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.exists_antichainCover_card_eq_minAntichainCoverSize := @_root_.exists_antichainCover_card_eq_minAntichainCoverSize_path
+
 
 /--
 [mirsky_dual_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-lemma mirsky_dual_general
+private lemma mirsky_dual_general_path
   [Fintype α] [PartialOrder α] :
 -- imply
   maxChainSize α = minAntichainCoverSize α := by
 -- proof
-  exact le_antisymm maxChainSize_le_minAntichainCoverSize
-    minAntichainCoverSize_le_maxChainSize
+  exact le_antisymm maxChainSize_le_minAntichainCoverSize_path
+    minAntichainCoverSize_le_maxChainSize_path
 set_option linter.unusedDecidableInType false in
 
-end MathlibExt.Combinatorics.Order.FinitePosets
 
-namespace MathlibExt.Combinatorics.Order.FinitePosets
+/--
+[mirsky_dual_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
+-/
+public abbrev MathlibExt.Combinatorics.Order.FinitePosets.mirsky_dual_general := @_root_.mirsky_dual_general_path
+
 
 /--
 [mirsky_dual](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Order/FinitePosets.lean)
 -/
 @[path]
-lemma mirsky_dual
+private lemma mirsky_dual_path
   [Fintype α] [DecidableEq α] [PartialOrder α] :
 -- imply
   maxChainSize α = minAntichainCoverSize α :=
 -- proof
-  mirsky_dual_general
-
-end MathlibExt.Combinatorics.Order.FinitePosets
+  mirsky_dual_general_path
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

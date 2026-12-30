@@ -1,20 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Eigenvalues
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Eigenvalues
 open Module.End SimpleGraph Finset BigOperators Matrix
 open Matrix SimpleGraph Finset BigOperators
 open Matrix SimpleGraph Finset BigOperators Module.End
-
-
 set_option linter.style.haveILetI false
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-namespace EigenvalueBounds
 
 /--
 [trace_lapMatrix_eq_sum_degrees](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma trace_lapMatrix_eq_sum_degrees
+private lemma main
   [Fintype V]
   [DecidableEq V]
   (G : SimpleGraph V)
@@ -27,16 +27,20 @@ lemma trace_lapMatrix_eq_sum_degrees
   unfold SimpleGraph.degMatrix
   rw [Matrix.trace_diagonal]
 
-end EigenvalueBounds
 
-namespace EigenvalueBounds
 
 variable [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
+
+/--
+[trace_lapMatrix_eq_sum_degrees](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.trace_lapMatrix_eq_sum_degrees := @_root_.main
 /--
 [sum_eigenvalues₀_eq_sum_degrees](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma sum_eigenvalues₀_eq_sum_degrees :
+private lemma sum_eigenvalues₀_eq_sum_degrees_path :
   let hL := isHermitian_lapMatrix ℝ G
   ∑ i, hL.eigenvalues₀ i = ∑ v : V, (G.degree v : ℝ) := by
   intro hL
@@ -46,22 +50,26 @@ lemma sum_eigenvalues₀_eq_sum_degrees :
   rw [hreindex]
   have h := hL.trace_eq_sum_eigenvalues
   simp only [RCLike.ofReal_real_eq_id, id] at h
-  linarith [trace_lapMatrix_eq_sum_degrees G]
+  linarith [main G]
 
-end EigenvalueBounds
 
-namespace EigenvalueBounds
 
 variable [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
+
+/--
+[sum_eigenvalues₀_eq_sum_degrees](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.sum_eigenvalues₀_eq_sum_degrees := @_root_.sum_eigenvalues₀_eq_sum_degrees_path
 /--
 [sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card :
+private lemma sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card_path :
   let hL := isHermitian_lapMatrix ℝ G
   (∑ i, hL.eigenvalues₀ i = ∑ v : V, (G.degree v : ℝ)) ∧
   (∑ v : V, (G.degree v : ℝ)) ≤ (G.maxDegree : ℝ) * (Fintype.card V : ℝ) := by
-  refine ⟨sum_eigenvalues₀_eq_sum_degrees G, ?_⟩
+  refine ⟨sum_eigenvalues₀_eq_sum_degrees_path G, ?_⟩
   calc ∑ v : V, (G.degree v : ℝ)
     ≤ ∑ _v : V, (G.maxDegree : ℝ) := by
         apply Finset.sum_le_sum
@@ -70,16 +78,20 @@ lemma sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card :
     _ = (G.maxDegree : ℝ) * (Fintype.card V : ℝ) := by
       simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_comm]
 
-end EigenvalueBounds
 
-namespace EigenvalueBounds
 
 variable [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
+
+/--
+[sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card := @_root_.sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card_path
 /--
 [eigenvalues₀_min_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma eigenvalues₀_min_eq_zero [Nonempty V] :
+private lemma eigenvalues₀_min_eq_zero_path [Nonempty V] :
   let hL := isHermitian_lapMatrix ℝ G
   hL.eigenvalues₀ ⟨Fintype.card V - 1, Nat.sub_lt Fintype.card_pos Nat.one_pos⟩ = 0 := by
   intro hL
@@ -115,15 +127,19 @@ lemma eigenvalues₀_min_eq_zero [Nonempty V] :
     rw [this]; exact hnn _
   linarith
 
-end EigenvalueBounds
 
-namespace EigenvalueBounds
+/--
+[eigenvalues₀_min_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.eigenvalues₀_min_eq_zero := @_root_.eigenvalues₀_min_eq_zero_path
+
+
 
 /--
 [eigenvalue_second_smallest_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma eigenvalue_second_smallest_le
+private lemma eigenvalue_second_smallest_le_path
   [Fintype V]
   [DecidableEq V]
   (G : SimpleGraph V)
@@ -137,8 +153,8 @@ lemma eigenvalue_second_smallest_le
 -- proof
   intro hL n
   haveI : Nonempty V := Fintype.card_pos_iff.mp (by omega)
-  have hsum := sum_eigenvalues₀_eq_sum_degrees G
-  have hmin : hL.eigenvalues₀ ⟨n - 1, by omega⟩ = 0 := eigenvalues₀_min_eq_zero G
+  have hsum := sum_eigenvalues₀_eq_sum_degrees_path G
+  have hmin : hL.eigenvalues₀ ⟨n - 1, by omega⟩ = 0 := eigenvalues₀_min_eq_zero_path G
   have hrest : ∑ i ∈ univ.erase (⟨n - 1, by omega⟩ : Fin n),
     hL.eigenvalues₀ i = ∑ v : V, (G.degree v : ℝ) := by
     have := Finset.add_sum_erase (Finset.univ : Finset (Fin n))
@@ -163,15 +179,19 @@ lemma eigenvalue_second_smallest_le
   rw [le_div_iff₀ hn1_pos]
   linarith [mul_comm (hL.eigenvalues₀ ⟨n - 2, by omega⟩) ((n : ℝ) - 1)]
 
-end EigenvalueBounds
 
-namespace EigenvalueBounds
+/--
+[eigenvalue_second_smallest_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.eigenvalue_second_smallest_le := @_root_.eigenvalue_second_smallest_le_path
+
+
 
 /--
 [eigenvalue_largest_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma eigenvalue_largest_ge
+private lemma eigenvalue_largest_ge_path
   [Fintype V]
   [DecidableEq V]
   (G : SimpleGraph V)
@@ -185,8 +205,8 @@ lemma eigenvalue_largest_ge
 -- proof
   intro hL n
   haveI : Nonempty V := Fintype.card_pos_iff.mp (by omega)
-  have hsum := sum_eigenvalues₀_eq_sum_degrees G
-  have hmin : hL.eigenvalues₀ ⟨n - 1, by omega⟩ = 0 := eigenvalues₀_min_eq_zero G
+  have hsum := sum_eigenvalues₀_eq_sum_degrees_path G
+  have hmin : hL.eigenvalues₀ ⟨n - 1, by omega⟩ = 0 := eigenvalues₀_min_eq_zero_path G
   have hrest : ∑ i ∈ univ.erase (⟨n - 1, by omega⟩ : Fin n),
     hL.eigenvalues₀ i = ∑ v : V, (G.degree v : ℝ) := by
     have := Finset.add_sum_erase (Finset.univ : Finset (Fin n))
@@ -209,15 +229,19 @@ lemma eigenvalue_largest_ge
   rw [ge_iff_le, div_le_iff₀ hn1_pos]
   linarith [mul_comm (hL.eigenvalues₀ ⟨0, by omega⟩) ((n : ℝ) - 1)]
 
-end EigenvalueBounds
 
-namespace EigenvalueBounds
+/--
+[eigenvalue_largest_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.eigenvalue_largest_ge := @_root_.eigenvalue_largest_ge_path
+
+
 
 /--
 [lemma22_eigenvalue_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma lemma22_eigenvalue_bounds
+private lemma lemma22_eigenvalue_bounds_path
   [Fintype V]
   [DecidableEq V]
   (G : SimpleGraph V)
@@ -230,20 +254,23 @@ lemma lemma22_eigenvalue_bounds
   hL.eigenvalues₀ ⟨n - 2, by omega⟩ ≤ (∑ v : V, (G.degree v : ℝ)) / ((n : ℝ) - 1) ∧
     hL.eigenvalues₀ ⟨0, by omega⟩ ≥ (∑ v : V, (G.degree v : ℝ)) / ((n : ℝ) - 1) :=
 -- proof
-  ⟨eigenvalue_second_smallest_le G hn, eigenvalue_largest_ge G hn⟩
-end EigenvalueBounds
+  ⟨eigenvalue_second_smallest_le_path G hn, eigenvalue_largest_ge_path G hn⟩
 open Module.End SimpleGraph Finset BigOperators
-namespace Matrix
 section LapMatrixNullSpace
 
 
-namespace Matrix
+/--
+[lemma22_eigenvalue_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.lemma22_eigenvalue_bounds := @_root_.lemma22_eigenvalue_bounds_path
+
+
 
 /--
 [eq_of_adj_of_lapMatrix_mulVec_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma eq_of_adj_of_lapMatrix_mulVec_eq_zero
+private lemma eq_of_adj_of_lapMatrix_mulVec_eq_zero_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -276,15 +303,19 @@ lemma eq_of_adj_of_lapMatrix_mulVec_eq_zero
   simp only [hadj, ite_true] at hj
   nlinarith [sq_nonneg (x i - x j)]
 
-end Matrix
 
-namespace Matrix
+/--
+[eq_of_adj_of_lapMatrix_mulVec_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev Matrix.Matrix.eq_of_adj_of_lapMatrix_mulVec_eq_zero := @_root_.eq_of_adj_of_lapMatrix_mulVec_eq_zero_path
+
+
 
 /--
 [eq_const_of_adj_eq_connected](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma eq_const_of_adj_eq_connected
+private lemma eq_const_of_adj_eq_connected_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -303,15 +334,19 @@ lemma eq_const_of_adj_eq_connected
   | refl => rfl
   | tail _ hadj ih => exact (hadj_eq _ _ hadj).symm ▸ ih
 
-end Matrix
 
-namespace Matrix
+/--
+[eq_const_of_adj_eq_connected](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev Matrix.Matrix.eq_const_of_adj_eq_connected := @_root_.eq_const_of_adj_eq_connected_path
+
+
 
 /--
 [lapMatrix_eigenspace_zero_eq_span_ones](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma lapMatrix_eigenspace_zero_eq_span_ones
+private lemma lapMatrix_eigenspace_zero_eq_span_ones_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -328,9 +363,9 @@ lemma lapMatrix_eigenspace_zero_eq_span_ones
   · intro hx
     obtain ⟨v₀⟩ := hconn.nonempty
     have hadj_eq : ∀ i j, G.Adj i j → x i = x j :=
-      fun i j hadj => eq_of_adj_of_lapMatrix_mulVec_eq_zero hx hadj
+      fun i j hadj => eq_of_adj_of_lapMatrix_mulVec_eq_zero_path hx hadj
     have hconst : ∀ w, x w = x v₀ :=
-      fun w => eq_const_of_adj_eq_connected (v₀ := v₀) (w := w) hconn hadj_eq
+      fun w => eq_const_of_adj_eq_connected_path (v₀ := v₀) (w := w) hconn hadj_eq
     exact ⟨x v₀, by
       ext w
       simp only [Pi.smul_apply, smul_eq_mul, mul_one]
@@ -341,20 +376,22 @@ lemma lapMatrix_eigenspace_zero_eq_span_ones
       simp [SimpleGraph.lapMatrix_mulVec_apply']
     rw [mulVec_smul, h0]
     exact smul_zero c
-end Matrix
 end LapMatrixNullSpace
-end Matrix
-namespace EigenvalueBounds
 open Matrix SimpleGraph Finset BigOperators Module.End
 
 
-namespace EigenvalueBounds
+/--
+[lapMatrix_eigenspace_zero_eq_span_ones](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev Matrix.Matrix.lapMatrix_eigenspace_zero_eq_span_ones := @_root_.lapMatrix_eigenspace_zero_eq_span_ones_path
+
+
 
 /--
 [eigenvalue_second_smallest_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-lemma eigenvalue_second_smallest_pos
+private lemma eigenvalue_second_smallest_pos_path
   [Fintype V]
   [DecidableEq V]
   (G : SimpleGraph V)
@@ -386,14 +423,14 @@ lemma eigenvalue_second_smallest_pos
     exact heq
   have hev₂ : hL.eigenvalues j₂ = 0 := by
     simp only [j₂, IsHermitian.eigenvalues, Equiv.symm_apply_apply]
-    exact eigenvalues₀_min_eq_zero G
+    exact eigenvalues₀_min_eq_zero_path G
   have hker₁ : (G.lapMatrix ℝ).mulVec (hL.eigenvectorBasis j₁).1 = 0 := by
     have h := hL.mulVec_eigenvectorBasis j₁
     rwa [hev₁, zero_smul] at h
   have hker₂ : (G.lapMatrix ℝ).mulVec (hL.eigenvectorBasis j₂).1 = 0 := by
     have h := hL.mulVec_eigenvectorBasis j₂
     rwa [hev₂, zero_smul] at h
-  have hspan := lapMatrix_eigenspace_zero_eq_span_ones hconn
+  have hspan := lapMatrix_eigenspace_zero_eq_span_ones_path hconn
   have hmem₁ : (hL.eigenvectorBasis j₁).1 ∈ Submodule.span ℝ {fun _ : V => (1 : ℝ)} := by
     rwa [← hspan, eigenspace_zero, LinearMap.mem_ker, mulVecLin_apply]
   have hmem₂ : (hL.eigenvectorBasis j₂).1 ∈ Submodule.span ℝ {fun _ : V => (1 : ℝ)} := by
@@ -431,13 +468,18 @@ lemma eigenvalue_second_smallest_pos
   have hcard_ne : (Fintype.card V : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   exact mul_ne_zero hcard_ne (mul_ne_zero hc₂_ne hc₁_ne) horth
 
-end EigenvalueBounds
+
+/--
+[eigenvalue_second_smallest_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.EigenvalueBounds.eigenvalue_second_smallest_pos := @_root_.eigenvalue_second_smallest_pos_path
+
 
 /--
 [sum_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-private lemma sum_eigenvalues_eq
+private lemma sum_eigenvalues_eq_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -446,13 +488,19 @@ private lemma sum_eigenvalues_eq
   let hL := isHermitian_lapMatrix ℝ G
   ∑ i, hL.eigenvalues₀ i = ∑ v : V, (G.degree v : ℝ) := by
 -- proof
-  exact EigenvalueBounds.sum_eigenvalues₀_eq_sum_degrees G
+  exact sum_eigenvalues₀_eq_sum_degrees_path G
+
+
+/--
+[sum_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.sum_eigenvalues_eq := @_root_.sum_eigenvalues_eq_path
 
 /--
 [sum_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-private lemma sum_eigenvalues_eq_2
+private lemma sum_eigenvalues_eq_2_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -462,13 +510,19 @@ private lemma sum_eigenvalues_eq_2
   (∑ i, hL.eigenvalues₀ i = ∑ v : V, (G.degree v : ℝ)) ∧
     (∑ v : V, (G.degree v : ℝ)) ≤ (G.maxDegree : ℝ) * (Fintype.card V : ℝ) := by
 -- proof
-  exact EigenvalueBounds.sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card G
+  exact sum_eigenvalues₀_eq_sum_degrees_le_maxDegree_mul_card_path G
+
+
+/--
+[sum_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
+-/
+public abbrev EigenvalueBounds.sum_eigenvalues_eq_2 := @_root_.sum_eigenvalues_eq_2_path
 
 /--
 [eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Eigenvalues.lean)
 -/
 @[path]
-private lemma eigenvalues_eq
+private lemma eigenvalues_eq_path
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -478,8 +532,8 @@ private lemma eigenvalues_eq
   let hL := isHermitian_lapMatrix ℝ G
   hL.eigenvalues₀ ⟨Fintype.card V - 1, Nat.sub_lt Fintype.card_pos Nat.one_pos⟩ = 0 := by
 -- proof
-  exact EigenvalueBounds.eigenvalues₀_min_eq_zero G
+  exact eigenvalues₀_min_eq_zero_path G
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

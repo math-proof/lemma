@@ -1,61 +1,74 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.DirichletCharacter.Quadratic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.DirichletCharacter.Quadratic
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [kroneckerSym_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
 -/
 @[path]
-lemma kroneckerSym_zero
+private lemma main
   (D : ℤ) :
 -- imply
   kroneckerSym D 0 = if D.natAbs = 1 then 1 else 0 := by
 -- proof
   simp [kroneckerSym]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kroneckerSym_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
+-/
+public abbrev MetaMathlibExt.kroneckerSym_zero := @_root_.main
+
+
 
 /--
 [kroneckerSym_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
 -/
 @[path]
-lemma kroneckerSym_one
+private lemma kroneckerSym_one_path
   (D : ℤ) :
 -- imply
   kroneckerSym D 1 = 1 := by
 -- proof
   simp [kroneckerSym]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kroneckerSym_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
+-/
+public abbrev MetaMathlibExt.kroneckerSym_one := @_root_.kroneckerSym_one_path
+
+
 
 /--
 [kroneckerAtPrime_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
 -/
 @[path]
-lemma kroneckerAtPrime_two
+private lemma kroneckerAtPrime_two_path
   {D : ℤ} :
 -- imply
   kroneckerAtPrime D 2 = kroneckerAtTwo D := by
 -- proof
   simp [kroneckerAtPrime]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kroneckerAtPrime_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
+-/
+public abbrev MetaMathlibExt.kroneckerAtPrime_two := @_root_.kroneckerAtPrime_two_path
+
+
 
 /--
 [kroneckerSym_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
 -/
 @[path]
-lemma kroneckerSym_two
+private lemma kroneckerSym_two_path
   (D : ℤ) :
 -- imply
   kroneckerSym D 2 = kroneckerAtTwo D := by
@@ -66,15 +79,19 @@ lemma kroneckerSym_two
   rw [kroneckerSym, ite_eq_right (by decide), hlist]
   simp [kroneckerAtPrime]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kroneckerSym_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
+-/
+public abbrev MetaMathlibExt.kroneckerSym_two := @_root_.kroneckerSym_two_path
+
+
 
 /--
 [kroneckerSym_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/Quadratic.lean)
 -/
 @[path]
-lemma kroneckerSym_prime
+private lemma kroneckerSym_prime_path
   (D : ℤ)
   (p : ℕ)
 -- given
@@ -87,8 +104,6 @@ lemma kroneckerSym_prime
   rw [kroneckerSym, ite_eq_right hne, hlist]
   simp
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

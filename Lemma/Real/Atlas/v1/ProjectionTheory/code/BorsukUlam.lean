@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.BorsukUlam
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.BorsukUlam
 open BorsukUlam
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace BorsukUlam
 
 /--
 [neg_mem_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/BorsukUlam.lean)
 -/
 @[path]
-lemma neg_mem_sphere
+private lemma main
   {n : ℕ}
   {x : EuclideanSpace ℝ (Fin (n + 1))}
 -- given
@@ -24,7 +25,6 @@ lemma neg_mem_sphere
 -- (satisfying `f(−x) = −f(x)` for all `x ∈ S^n`) has a zero, i.e. there exists
 -- `x ∈ S^n` with `f(x) = 0`. 
 
-end BorsukUlam
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

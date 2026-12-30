@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.PascalMatrix
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.PascalMatrix
 open scoped BigOperators Topology
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [colHas](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-private lemma colHas (j : ℕ) (x : ℝ) (hx : ‖x‖ < 1) :
+private lemma main (j : ℕ) (x : ℝ) (hx : ‖x‖ < 1) :
   HasSum (fun i => (pascalEntry i j : ℝ) * x ^ i)
     (x ^ j / (1 - x) ^ (j + 1)) := by
   have hpre : ∑ i ∈ Finset.range j, (pascalEntry i j : ℝ) * x ^ i = 0 :=
@@ -29,15 +30,18 @@ private lemma colHas (j : ℕ) (x : ℝ) (hx : ‖x‖ < 1) :
   simpa [hpre] using
     (hasSum_nat_add_iff (f := fun i => (pascalEntry i j : ℝ) * x ^ i) j).mp hshift
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[colHas](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.colHas := @_root_.main
+
 
 /--
 [pascalAlpha_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-lemma pascalAlpha_eq
+private lemma pascalAlpha_eq_path
   {j : ℕ}
   {x : ℝ}
 -- given
@@ -46,17 +50,20 @@ lemma pascalAlpha_eq
   pascalAlpha j x = x ^ j / (1 - x) ^ (j + 1) := by
 -- proof
   unfold pascalAlpha
-  exact (colHas j x (by rwa [Real.norm_eq_abs])).tsum_eq
+  exact (main j x (by rwa [Real.norm_eq_abs])).tsum_eq
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[pascalAlpha_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.pascalAlpha_eq := @_root_.pascalAlpha_eq_path
+
 
 /--
 [masterSumm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-private lemma masterSumm (x : ℝ) (hx : |x| < 1 / 2) :
+private lemma masterSumm_path (x : ℝ) (hx : |x| < 1 / 2) :
   Summable (fun p : ℕ × ℕ => (pascalEntry p.1 p.2 : ℝ) * x ^ p.1) := by
   set c : ℝ := (1 + 2 * |x|) / 2 with hc
   have hxnonneg : 0 ≤ |x| := abs_nonneg x
@@ -92,15 +99,18 @@ private lemma masterSumm (x : ℝ) (hx : |x| < 1 / 2) :
       exact mul_nonneg (pow_nonneg hc0 _) (pow_nonneg hc0 _)
   exact Summable.of_norm (Summable.of_nonneg_of_le (fun p => norm_nonneg _) hle hprod)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[masterSumm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.masterSumm := @_root_.masterSumm_path
+
 
 /--
 [tsum_pascalAlpha_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-lemma tsum_pascalAlpha_eq
+private lemma tsum_pascalAlpha_eq_path
   {x : ℝ}
 -- given
   (hx : |x| < 1 / 2) :
@@ -108,73 +118,88 @@ lemma tsum_pascalAlpha_eq
   (∑' j, pascalAlpha j x) = (∑' j, ∑' i, (pascalEntry i j : ℝ) * x ^ i) ∧
     (∑' j, pascalAlpha j x) = ∑' j, x ^ j / (1 - x) ^ (j + 1) :=
 -- proof
-⟨rfl, tsum_congr fun j => pascalAlpha_eq j x (by linarith)⟩
+⟨rfl, tsum_congr fun j => pascalAlpha_eq_path j x (by linarith)⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[tsum_pascalAlpha_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.tsum_pascalAlpha_eq := @_root_.tsum_pascalAlpha_eq_path
+
 
 /--
 [rowSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-private lemma rowSum (i : ℕ) :
+private lemma rowSum_path (i : ℕ) :
   (∑ j ∈ Finset.range (i + 1), (pascalEntry i j : ℝ)) = (2 : ℝ) ^ i := by
   unfold pascalEntry
   rw [← Nat.cast_sum, Nat.sum_range_choose, Nat.cast_pow, Nat.cast_two]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rowSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.rowSum := @_root_.rowSum_path
+
 
 /--
 [rowTsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-private lemma rowTsum (i : ℕ) (x : ℝ) :
+private lemma rowTsum_path (i : ℕ) (x : ℝ) :
   (∑' j, (pascalEntry i j : ℝ) * x ^ i) = x ^ i * 2 ^ i := by
   have hsupp : ∀ j ∉ Finset.range (i + 1), (pascalEntry i j : ℝ) * x ^ i = 0 :=
     fun j hj => by
       unfold pascalEntry
       rw [Nat.choose_eq_zero_of_lt (by rw [Finset.mem_range] at hj; omega),
         Nat.cast_zero, zero_mul]
-  rw [(hasSum_sum_of_ne_finset_zero hsupp).tsum_eq, ← Finset.sum_mul, rowSum]; ring
+  rw [(hasSum_sum_of_ne_finset_zero hsupp).tsum_eq, ← Finset.sum_mul, rowSum_path]; ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[rowTsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.rowTsum := @_root_.rowTsum_path
+
 
 /--
 [abs_two_mul_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-private lemma abs_two_mul_lt_one (x : ℝ) (hx : |x| < 1 / 2) :
+private lemma abs_two_mul_lt_one_path (x : ℝ) (hx : |x| < 1 / 2) :
   |2 * x| < 1 := by
   rw [abs_mul, abs_of_nonneg (by linarith)]; linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[abs_two_mul_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.abs_two_mul_lt_one := @_root_.abs_two_mul_lt_one_path
+
 
 /--
 [abs_div_one_sub_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-private lemma abs_div_one_sub_lt_one (x : ℝ) (hx : |x| < 1 / 2) :
+private lemma abs_div_one_sub_lt_one_path (x : ℝ) (hx : |x| < 1 / 2) :
   |x / (1 - x)| < 1 := by
   have hb := abs_lt.mp hx
   have h1x : (0 : ℝ) < 1 - x := by linarith [hb.2]
   rw [abs_div, abs_of_pos h1x, div_lt_one h1x]; linarith [hx, hb.2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[abs_div_one_sub_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.abs_div_one_sub_lt_one := @_root_.abs_div_one_sub_lt_one_path
+
 
 /--
 [tsum_pascalEntry_comm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-lemma tsum_pascalEntry_comm
+private lemma tsum_pascalEntry_comm_path
   {x : ℝ}
 -- given
   (hx : |x| < 1 / 2) :
@@ -184,26 +209,29 @@ lemma tsum_pascalEntry_comm
     (∑' i, ∑' j, (pascalEntry i j : ℝ) * x ^ i) =
     (1 / (1 - x)) * (∑' j, (x / (1 - x)) ^ j) := by
 -- proof
-  refine ⟨Summable.tsum_comm (masterSumm x hx), ?_⟩
+  refine ⟨Summable.tsum_comm (masterSumm_path x hx), ?_⟩
   have hLHS : (∑' i, x ^ i * 2 ^ i) = (1 - 2 * x)⁻¹ := by
     rw [tsum_congr (fun i => (by ring : x ^ i * (2 : ℝ) ^ i = (2 * x) ^ i)),
-      tsum_geometric_of_abs_lt_one (abs_two_mul_lt_one x hx)]
+      tsum_geometric_of_abs_lt_one (abs_two_mul_lt_one_path x hx)]
   have hRHS : (∑' j, (x / (1 - x)) ^ j) = (1 - x / (1 - x))⁻¹ :=
-    tsum_geometric_of_abs_lt_one (abs_div_one_sub_lt_one x hx)
+    tsum_geometric_of_abs_lt_one (abs_div_one_sub_lt_one_path x hx)
   have h1x_ne : (1 : ℝ) - x ≠ 0 := ne_of_gt (by have hb := abs_lt.mp hx; linarith)
   have hmul : ((1 : ℝ) - x) * (1 - x / (1 - x)) = 1 - 2 * x := by
     rw [mul_comm ((1 : ℝ) - x), sub_mul, one_mul, div_mul_cancel₀ _ h1x_ne]; ring
-  rw [tsum_congr (fun i => rowTsum i x), hLHS, hRHS, one_div, ← mul_inv, hmul]
+  rw [tsum_congr (fun i => rowTsum_path i x), hLHS, hRHS, one_div, ← mul_inv, hmul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[tsum_pascalEntry_comm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.tsum_pascalEntry_comm := @_root_.tsum_pascalEntry_comm_path
+
 
 /--
 [tsum_pascalEntry_row](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-lemma tsum_pascalEntry_row
+private lemma tsum_pascalEntry_row_path
   {x : ℝ}
 -- given
   (hx : |x| < 1 / 2) :
@@ -213,19 +241,22 @@ lemma tsum_pascalEntry_row
 -- proof
   have hrow : ∀ i : ℕ, x ^ i * (Finset.sum (Finset.range (i + 1))
     fun j => (pascalEntry i j : ℝ)) = (2 * x) ^ i := by
-    intro i; rw [rowSum]; ring
+    intro i; rw [rowSum_path]; ring
   rw [tsum_congr hrow,
-    tsum_geometric_of_abs_lt_one (abs_two_mul_lt_one x hx), inv_eq_one_div]
+    tsum_geometric_of_abs_lt_one (abs_two_mul_lt_one_path x hx), inv_eq_one_div]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[tsum_pascalEntry_row](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
+-/
+public abbrev MetaMathlibExt.tsum_pascalEntry_row := @_root_.tsum_pascalEntry_row_path
+
 
 /--
 [tsum_pascalAlpha_eq_geometric](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PascalMatrix.lean)
 -/
 @[path]
-lemma tsum_pascalAlpha_eq_geometric
+private lemma tsum_pascalAlpha_eq_geometric_path
   {x : ℝ}
 -- given
   (hx : |x| < 1 / 2) :
@@ -234,12 +265,10 @@ lemma tsum_pascalAlpha_eq_geometric
     (∑' i, (2 * x) ^ i) = 1 / (1 - 2 * x) := by
 -- proof
   constructor
-  · rw [(tsum_pascalAlpha_eq x hx).1, (tsum_pascalEntry_comm x hx).1]
-    exact tsum_congr fun i => by rw [rowTsum]; ring
-  · rw [tsum_geometric_of_abs_lt_one (abs_two_mul_lt_one x hx), inv_eq_one_div]
-
-end MetaMathlibExt
+  · rw [(tsum_pascalAlpha_eq_path x hx).1, (tsum_pascalEntry_comm_path x hx).1]
+    exact tsum_congr fun i => by rw [rowTsum_path]; ring
+  · rw [tsum_geometric_of_abs_lt_one (abs_two_mul_lt_one_path x hx), inv_eq_one_div]
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

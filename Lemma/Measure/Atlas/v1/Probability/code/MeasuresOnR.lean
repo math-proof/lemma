@@ -1,16 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.MeasuresOnR
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.MeasuresOnR
 open Set Filter MeasureTheory ENNReal
 open scoped Topology
 open ENNReal (ofReal)
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [stieltjes_measure_construction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MeasuresOnR.lean)
 -/
 @[path]
-lemma stieltjes_measure_construction
+private lemma main
   {f : StieltjesFunction ℝ}
 -- given
   (hf_bot : Tendsto f atBot (𝓝 0))
@@ -25,3 +28,4 @@ lemma stieltjes_measure_construction
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

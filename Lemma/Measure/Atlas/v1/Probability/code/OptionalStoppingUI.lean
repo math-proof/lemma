@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Probability.code.OptionalStoppingUI
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Probability.code.OptionalStoppingUI
 open MeasureTheory Filter
 open scoped ENNReal NNReal Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [optional_stopping_uniformly_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/OptionalStoppingUI.lean)
 -/
 @[path]
-lemma optional_stopping_uniformly_integrable
+private lemma main
   {m0 : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -27,3 +30,4 @@ lemma optional_stopping_uniformly_integrable
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

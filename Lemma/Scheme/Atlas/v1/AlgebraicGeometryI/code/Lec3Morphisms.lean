@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec3Morphisms
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec3Morphisms
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite VarietyMorphism
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace VarietyMorphism
 
 /--
 [continuous_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3Morphisms.lean)
 -/
 @[path]
-lemma continuous_base
+private lemma main
   {X Y Z : Scheme.{u}}
   {f : VarietyMorphism X Y} :
 -- imply
@@ -18,15 +19,18 @@ lemma continuous_base
 -- proof
   f.continuous
 
-end VarietyMorphism
 
-namespace VarietyMorphism
+/--
+[continuous_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3Morphisms.lean)
+-/
+public abbrev VarietyMorphism.continuous_base := @_root_.main
+
 
 /--
 [pullback_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3Morphisms.lean)
 -/
 @[path]
-lemma pullback_id
+private lemma pullback_id_path
   {X Y Z : Scheme.{u}}
   {U : X.Opens} :
 -- imply
@@ -34,15 +38,18 @@ lemma pullback_id
 -- proof
   Scheme.Hom.id_app U
 
-end VarietyMorphism
 
-namespace VarietyMorphism
+/--
+[pullback_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3Morphisms.lean)
+-/
+public abbrev VarietyMorphism.pullback_id := @_root_.pullback_id_path
+
 
 /--
 [pullback_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3Morphisms.lean)
 -/
 @[path]
-lemma pullback_comp
+private lemma pullback_comp_path
   {X Y Z : Scheme.{u}}
   {f : VarietyMorphism X Y}
   {g : VarietyMorphism Y Z}
@@ -52,7 +59,6 @@ lemma pullback_comp
 -- proof
   Scheme.Hom.comp_app f g U
 
-end VarietyMorphism
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

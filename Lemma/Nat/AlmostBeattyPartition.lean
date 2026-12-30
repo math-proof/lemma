@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.AlmostBeattyPartition
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.AlmostBeattyPartition
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [beattyTerm_eq_floor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/AlmostBeattyPartition.lean)
 -/
 @[path]
-lemma beattyTerm_eq_floor
+private lemma main
   {n : { n : ℕ // 0 < n }}
   {α : ℝ} :
 -- imply
@@ -18,15 +19,19 @@ lemma beattyTerm_eq_floor
 -- proof
   simp [beattyTerm, beattySeq, div_eq_mul_inv, Int.floor_toNat]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[beattyTerm_eq_floor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/AlmostBeattyPartition.lean)
+-/
+public abbrev MetaMathlibExt.beattyTerm_eq_floor := @_root_.main
+
+
 
 /--
 [beattyTerm_isAlmostBeattySequence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/AlmostBeattyPartition.lean)
 -/
 @[path]
-lemma beattyTerm_isAlmostBeattySequence
+private lemma beattyTerm_isAlmostBeattySequence_path
   {α : ℝ}
 -- given
   (hα0 : 0 < α)
@@ -67,7 +72,7 @@ lemma beattyTerm_isAlmostBeattySequence
       ((Nat.floor ((n.val : ℝ) / α) : ℕ) : ℝ) :=
       (add_lt_add_iff_right (1 : ℝ)).mp h4
     change beattyTerm m α < beattyTerm n α
-    rw [beattyTerm_eq_floor, beattyTerm_eq_floor]
+    rw [main, main]
     exact Nat.cast_lt.mp h5
   have hpos : ∀ n : { n : ℕ // 0 < n }, 0 < beattyTerm n α := by
     intro n
@@ -84,12 +89,10 @@ lemma beattyTerm_isAlmostBeattySequence
       rwa [zero_add]
     have h4 : (0 : ℝ) < ((Nat.floor ((n.val : ℝ) / α) : ℕ) : ℝ) :=
       (add_lt_add_iff_right (1 : ℝ)).mp h3
-    rw [beattyTerm_eq_floor]
+    rw [main]
     exact Nat.cast_pos.mp h4
   refine ⟨hα0, hα1, hmono, hpos, 0, fun n => by simp⟩
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

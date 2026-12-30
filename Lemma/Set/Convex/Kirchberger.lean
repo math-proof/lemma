@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Geometry.Convex.Kirchberger
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Geometry.Convex.Kirchberger
 open MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [kirchberger_halfspace_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
 -/
 @[path]
-private lemma kirchberger_halfspace_convex {d : ℕ}
+private lemma main {d : ℕ}
   (i : EuclideanSpace ℝ (Fin d) ⊕ EuclideanSpace ℝ (Fin d)) :
   Convex ℝ (kirchberger_halfspace i) := by
   obtain a | c := i
@@ -35,15 +36,18 @@ private lemma kirchberger_halfspace_convex {d : ℕ}
       ring
     simpa [kirchberger_halfspace, sub_lt_zero] using convex_halfSpace_lt hlin 0
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kirchberger_halfspace_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
+-/
+public abbrev MetaMathlibExt.kirchberger_halfspace_convex := @_root_.main
+
 
 /--
 [kirchberger_small_intersection](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
 -/
 @[path]
-private lemma kirchberger_small_intersection {d : ℕ}
+private lemma kirchberger_small_intersection_path {d : ℕ}
   {A B : Finset (EuclideanSpace ℝ (Fin d))}
   (hlocal : ∀ C : Finset (EuclideanSpace ℝ (Fin d)), C ⊆ A ∪ B →
     C.card ≤ d + 2 → ∃ w : EuclideanSpace ℝ (Fin d), ∃ b : ℝ,
@@ -81,15 +85,18 @@ private lemma kirchberger_small_intersection {d : ℕ}
     simp only [Finset.mem_inter]
     exact ⟨by simpa using hI hi, by simp [C, hi]⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kirchberger_small_intersection](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
+-/
+public abbrev MetaMathlibExt.kirchberger_small_intersection := @_root_.kirchberger_small_intersection_path
+
 
 /--
 [kirchberger_helly_witness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
 -/
 @[path]
-private lemma kirchberger_helly_witness {d : ℕ}
+private lemma kirchberger_helly_witness_path {d : ℕ}
   {A B : Finset (EuclideanSpace ℝ (Fin d))}
   (hlocal : ∀ C : Finset (EuclideanSpace ℝ (Fin d)), C ⊆ A ∪ B →
     C.card ≤ d + 2 → ∃ w : EuclideanSpace ℝ (Fin d), ∃ b : ℝ,
@@ -102,9 +109,9 @@ private lemma kirchberger_helly_witness {d : ℕ}
     (⋂ i ∈ A.disjSum B, kirchberger_halfspace i).Nonempty := by
     apply Convex.helly_theorem' (𝕜 := ℝ)
     · intro i _
-      exact kirchberger_halfspace_convex i
+      exact main i
     · intro I hI hcard
-      apply kirchberger_small_intersection hlocal hI
+      apply kirchberger_small_intersection_path hlocal hI
       simpa [Module.finrank_prod] using hcard
   obtain ⟨p, hp⟩ := hall
   simp only [Set.mem_iInter] at hp
@@ -114,15 +121,18 @@ private lemma kirchberger_helly_witness {d : ℕ}
   · intro c hc
     simpa [kirchberger_halfspace] using hp (Sum.inr c) (by simpa using hc)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kirchberger_helly_witness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
+-/
+public abbrev MetaMathlibExt.kirchberger_helly_witness := @_root_.kirchberger_helly_witness_path
+
 
 /--
 [kirchberger_nonzero_direction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
 -/
 @[path]
-private lemma kirchberger_nonzero_direction {d : ℕ}
+private lemma kirchberger_nonzero_direction_path {d : ℕ}
   {A B : Finset (EuclideanSpace ℝ (Fin d))}
   (hlocal : ∀ C : Finset (EuclideanSpace ℝ (Fin d)), C ⊆ A ∪ B →
     C.card ≤ d + 2 → ∃ w : EuclideanSpace ℝ (Fin d), ∃ b : ℝ,
@@ -165,15 +175,18 @@ private lemma kirchberger_nonzero_direction {d : ℕ}
       linarith
     · simp [hBe]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kirchberger_nonzero_direction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
+-/
+public abbrev MetaMathlibExt.kirchberger_nonzero_direction := @_root_.kirchberger_nonzero_direction_path
+
 
 /--
 [kirchberger_forward](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
 -/
 @[path]
-private lemma kirchberger_forward {d : ℕ}
+private lemma kirchberger_forward_path {d : ℕ}
   {A B : Finset (EuclideanSpace ℝ (Fin d))}
   (hsep : ∃ w : EuclideanSpace ℝ (Fin d), ∃ b : ℝ,
     w ≠ 0 ∧ (∀ a ∈ A, inner ℝ w a < b) ∧
@@ -190,15 +203,18 @@ private lemma kirchberger_forward {d : ℕ}
   · intro c hc
     exact hB c (Finset.mem_inter.mp hc).1
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kirchberger_forward](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
+-/
+public abbrev MetaMathlibExt.kirchberger_forward := @_root_.kirchberger_forward_path
+
 
 /--
 [kirchberger_backward](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
 -/
 @[path]
-private lemma kirchberger_backward {d : ℕ}
+private lemma kirchberger_backward_path {d : ℕ}
   {A B : Finset (EuclideanSpace ℝ (Fin d))}
   (hlocal : ∀ C : Finset (EuclideanSpace ℝ (Fin d)), C ⊆ A ∪ B →
     C.card ≤ d + 2 → ∃ w : EuclideanSpace ℝ (Fin d), ∃ b : ℝ,
@@ -207,18 +223,21 @@ private lemma kirchberger_backward {d : ℕ}
   ∃ w : EuclideanSpace ℝ (Fin d), ∃ b : ℝ,
     w ≠ 0 ∧ (∀ a ∈ A, inner ℝ w a < b) ∧
       ∀ c ∈ B, b < inner ℝ w c := by
-  obtain ⟨w, b, hA, hB⟩ := kirchberger_helly_witness hlocal
-  exact kirchberger_nonzero_direction hlocal hA hB
+  obtain ⟨w, b, hA, hB⟩ := kirchberger_helly_witness_path hlocal
+  exact kirchberger_nonzero_direction_path hlocal hA hB
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[kirchberger_backward](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
+-/
+public abbrev MetaMathlibExt.kirchberger_backward := @_root_.kirchberger_backward_path
+
 
 /--
 [kirchberger](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Convex/Kirchberger.lean)
 -/
 @[path]
-lemma kirchberger
+private lemma kirchberger_path
   :
 -- imply
   ∀ (d : ℕ) (A B : Finset (EuclideanSpace ℝ (Fin d))),
@@ -231,11 +250,9 @@ lemma kirchberger
 -- proof
   intro d A B
   constructor
-  · exact kirchberger_forward
-  · exact kirchberger_backward
-
-end MetaMathlibExt
+  · exact kirchberger_forward_path
+  · exact kirchberger_backward_path
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

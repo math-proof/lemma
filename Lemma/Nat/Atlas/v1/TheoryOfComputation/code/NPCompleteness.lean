@@ -1,19 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part3
-import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part4
-import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part5
-import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part8
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part3
+public import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part4
+public import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part5
+public import Def.v1.Atlas.TheoryOfComputation.code.NPCompleteness.Part8
 open TuringMachine NPCompleteness CookLevin
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CookLevin
 
 /--
 [satNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma satNTM_runsInTime :
+private lemma main :
 -- imply
   satNTM.runsInTime (fun n => n + 2) := by
 -- proof
@@ -62,15 +63,19 @@ lemma satNTM_runsInTime :
           have := congr_arg Config.state hstep; simpa using this
         rw [this, hst]; simp
 
-end CookLevin
 
-namespace CookLevin
+/--
+[satNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev CookLevin.satNTM_runsInTime := @_root_.main
+
+
 
 /--
 [satNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma satNTM_time_bound :
+private lemma satNTM_time_bound_path :
 -- imply
   IsBigO (fun n => n + 2) (fun n => n ^ 1) := by
 -- proof
@@ -80,19 +85,21 @@ lemma satNTM_time_bound :
   omega
 -- Existential witness that there is a polynomial-time NTM deciding `SATLang`,
 -- which is what `InNP SATLang` unfolds to. 
-end CookLevin
-namespace TuringMachine
 open TuringMachine
 -- Composition of polynomial-time computable functions is polynomial-time computable.
-end TuringMachine
-namespace ThreeSATComplete
 open TuringMachine NPCompleteness CookLevin
+
+
+/--
+[satNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev CookLevin.satNTM_time_bound := @_root_.satNTM_time_bound_path
 
 /--
 [threeSATNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma threeSATNTM_runsInTime :
+private lemma threeSATNTM_runsInTime_path :
 -- imply
   threeSATNTM.runsInTime (fun n => n + 2) := by
 -- proof
@@ -141,15 +148,19 @@ lemma threeSATNTM_runsInTime :
           have := congr_arg Config.state hstep; simpa using this
         rw [this, hst]; simp
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[threeSATNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.threeSATNTM_runsInTime := @_root_.threeSATNTM_runsInTime_path
+
+
 
 /--
 [threeSATNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma threeSATNTM_time_bound :
+private lemma threeSATNTM_time_bound_path :
 -- imply
   IsBigO (fun n => n + 2) (fun n => n ^ 1) := by
 -- proof
@@ -158,15 +169,19 @@ lemma threeSATNTM_time_bound :
   simp only [Nat.pow_one]
   omega
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[threeSATNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.threeSATNTM_time_bound := @_root_.threeSATNTM_time_bound_path
+
+
 
 /--
 [literal_clauseLength_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma literal_clauseLength_eq_one
+private lemma literal_clauseLength_eq_one_path
   {l : BoolFormula}
 -- given
   (hl : l.IsLiteral) :
@@ -181,15 +196,19 @@ lemma literal_clauseLength_eq_one
     | _ => exact absurd hl (by simp [BoolFormula.IsLiteral])
   | _ => exact absurd hl (by simp [BoolFormula.IsLiteral])
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[literal_clauseLength_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.literal_clauseLength_eq_one := @_root_.literal_clauseLength_eq_one_path
+
+
 
 /--
 [mk3Clause_isClause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma mk3Clause_isClause
+private lemma mk3Clause_isClause_path
   {l₁ l₂ l₃ : BoolFormula}
 -- given
   (h₁ : l₁.IsLiteral)
@@ -211,15 +230,19 @@ lemma mk3Clause_isClause
     | _ => exact absurd h₃ (by simp [BoolFormula.IsLiteral])
   | _ => exact absurd h₃ (by simp [BoolFormula.IsLiteral])
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[mk3Clause_isClause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.mk3Clause_isClause := @_root_.mk3Clause_isClause_path
+
+
 
 /--
 [mk3Clause_clauseLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma mk3Clause_clauseLength
+private lemma mk3Clause_clauseLength_path
   {l₁ l₂ l₃ : BoolFormula}
 -- given
   (_h₁ : l₁.IsLiteral)
@@ -230,17 +253,21 @@ lemma mk3Clause_clauseLength
 -- proof
   unfold mk3Clause
   simp only [BoolFormula.clauseLength]
-  rw [literal_clauseLength_eq_one h₃]
+  rw [literal_clauseLength_eq_one_path h₃]
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[mk3Clause_clauseLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.mk3Clause_clauseLength := @_root_.mk3Clause_clauseLength_path
+
+
 
 /--
 [mk3Clause_is3Clause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma mk3Clause_is3Clause
+private lemma mk3Clause_is3Clause_path
   {l₁ l₂ l₃ : BoolFormula}
 -- given
   (h₁ : l₁.IsLiteral)
@@ -249,47 +276,59 @@ lemma mk3Clause_is3Clause
 -- imply
   (mk3Clause l₁ l₂ l₃).Is3Clause :=
 -- proof
-  ⟨mk3Clause_isClause h₁ h₂ h₃, mk3Clause_clauseLength h₁ h₂ h₃⟩
+  ⟨mk3Clause_isClause_path h₁ h₂ h₃, mk3Clause_clauseLength_path h₁ h₂ h₃⟩
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[mk3Clause_is3Clause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.mk3Clause_is3Clause := @_root_.mk3Clause_is3Clause_path
+
+
 
 /--
 [var_isLiteral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma var_isLiteral
+private lemma var_isLiteral_path
   {n : ℕ} :
 -- imply
   (BoolFormula.var n).IsLiteral :=
 -- proof
   trivial
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[var_isLiteral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.var_isLiteral := @_root_.var_isLiteral_path
+
+
 
 /--
 [not_var_isLiteral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma not_var_isLiteral
+private lemma not_var_isLiteral_path
   {n : ℕ} :
 -- imply
   (BoolFormula.not (.var n)).IsLiteral :=
 -- proof
   trivial
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[not_var_isLiteral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.not_var_isLiteral := @_root_.not_var_isLiteral_path
+
+
 
 /--
 [tseitinAux_clauses_are_3clauses](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma tseitinAux_clauses_are_3clauses
+private lemma tseitinAux_clauses_are_3clauses_path
   {φ : BoolFormula}
   {fresh : ℕ} :
 -- imply
@@ -302,13 +341,13 @@ lemma tseitinAux_clauses_are_3clauses
     intro c hc
     simp only [List.mem_singleton] at hc
     subst hc
-    exact mk3Clause_is3Clause (var_isLiteral) (var_isLiteral) (var_isLiteral)
+    exact mk3Clause_is3Clause_path (var_isLiteral_path) (var_isLiteral_path) (var_isLiteral_path)
   | falseConst =>
     simp only [tseitinAux]
     intro c hc
     simp only [List.mem_singleton] at hc
     subst hc
-    exact mk3Clause_is3Clause (not_var_isLiteral) (not_var_isLiteral) (not_var_isLiteral)
+    exact mk3Clause_is3Clause_path (not_var_isLiteral_path) (not_var_isLiteral_path) (not_var_isLiteral_path)
   | not ψ ih =>
     simp only [tseitinAux]
     intro c hc
@@ -321,8 +360,8 @@ lemma tseitinAux_clauses_are_3clauses
     simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at this
     obtain hc' | rfl | rfl := this
     · exact ih c hc'
-    · exact mk3Clause_is3Clause (var_isLiteral) (var_isLiteral) (var_isLiteral)
-    · exact mk3Clause_is3Clause (not_var_isLiteral) (not_var_isLiteral) (not_var_isLiteral)
+    · exact mk3Clause_is3Clause_path (var_isLiteral_path) (var_isLiteral_path) (var_isLiteral_path)
+    · exact mk3Clause_is3Clause_path (not_var_isLiteral_path) (not_var_isLiteral_path) (not_var_isLiteral_path)
   | and ψ₁ ψ₂ ih₁ ih₂ =>
     simp only [tseitinAux]
     intro c hc
@@ -340,10 +379,10 @@ lemma tseitinAux_clauses_are_3clauses
     obtain (hc' | hc') | rfl | rfl | rfl | rfl := this
     · exact ih₁ c hc'
     · exact ih₂ c hc'
-    · exact mk3Clause_is3Clause (not_var_isLiteral) (not_var_isLiteral) (var_isLiteral)
-    · exact mk3Clause_is3Clause (var_isLiteral) (not_var_isLiteral) (not_var_isLiteral)
-    · exact mk3Clause_is3Clause (not_var_isLiteral) (var_isLiteral) (not_var_isLiteral)
-    · exact mk3Clause_is3Clause (var_isLiteral) (var_isLiteral) (not_var_isLiteral)
+    · exact mk3Clause_is3Clause_path (not_var_isLiteral_path) (not_var_isLiteral_path) (var_isLiteral_path)
+    · exact mk3Clause_is3Clause_path (var_isLiteral_path) (not_var_isLiteral_path) (not_var_isLiteral_path)
+    · exact mk3Clause_is3Clause_path (not_var_isLiteral_path) (var_isLiteral_path) (not_var_isLiteral_path)
+    · exact mk3Clause_is3Clause_path (var_isLiteral_path) (var_isLiteral_path) (not_var_isLiteral_path)
   | or ψ₁ ψ₂ ih₁ ih₂ =>
     simp only [tseitinAux]
     intro c hc
@@ -361,20 +400,24 @@ lemma tseitinAux_clauses_are_3clauses
     obtain (hc' | hc') | rfl | rfl | rfl | rfl := this
     · exact ih₁ c hc'
     · exact ih₂ c hc'
-    · exact mk3Clause_is3Clause (not_var_isLiteral) (not_var_isLiteral) (var_isLiteral)
-    · exact mk3Clause_is3Clause (var_isLiteral) (not_var_isLiteral) (var_isLiteral)
-    · exact mk3Clause_is3Clause (not_var_isLiteral) (var_isLiteral) (var_isLiteral)
-    · exact mk3Clause_is3Clause (var_isLiteral) (var_isLiteral) (not_var_isLiteral)
+    · exact mk3Clause_is3Clause_path (not_var_isLiteral_path) (not_var_isLiteral_path) (var_isLiteral_path)
+    · exact mk3Clause_is3Clause_path (var_isLiteral_path) (not_var_isLiteral_path) (var_isLiteral_path)
+    · exact mk3Clause_is3Clause_path (not_var_isLiteral_path) (var_isLiteral_path) (var_isLiteral_path)
+    · exact mk3Clause_is3Clause_path (var_isLiteral_path) (var_isLiteral_path) (not_var_isLiteral_path)
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[tseitinAux_clauses_are_3clauses](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.tseitinAux_clauses_are_3clauses := @_root_.tseitinAux_clauses_are_3clauses_path
+
+
 
 /--
 [is3CNF_of_is3Clause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma is3CNF_of_is3Clause
+private lemma is3CNF_of_is3Clause_path
   {φ : BoolFormula}
 -- given
   (h : φ.Is3Clause) :
@@ -386,15 +429,19 @@ lemma is3CNF_of_is3Clause
     exact absurd h.1 (by simp [BoolFormula.IsClause, BoolFormula.IsLiteral])
   | _ => exact h
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[is3CNF_of_is3Clause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.is3CNF_of_is3Clause := @_root_.is3CNF_of_is3Clause_path
+
+
 
 /--
 [conjoinClauses_is3CNF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma conjoinClauses_is3CNF
+private lemma conjoinClauses_is3CNF_path
   {cs : List BoolFormula}
 -- given
   (hne : cs ≠ [])
@@ -408,22 +455,26 @@ lemma conjoinClauses_is3CNF
     match cs, ih with
     | [], _ =>
       simp only [conjoinClauses]
-      exact is3CNF_of_is3Clause (h3 c List.mem_cons_self)
+      exact is3CNF_of_is3Clause_path (h3 c List.mem_cons_self)
     | d :: ds, ih =>
       simp only [conjoinClauses]
       exact ⟨h3 c List.mem_cons_self,
         ih (List.cons_ne_nil d ds)
           (fun x hx => h3 x (List.mem_cons_of_mem _ hx))⟩
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[conjoinClauses_is3CNF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.conjoinClauses_is3CNF := @_root_.conjoinClauses_is3CNF_path
+
+
 
 /--
 [tseitinTransform_is3CNF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma tseitinTransform_is3CNF
+private lemma tseitinTransform_is3CNF_path
   {φ : BoolFormula} :
 -- imply
   (tseitinTransform φ).Is3CNF := by
@@ -433,9 +484,9 @@ lemma tseitinTransform_is3CNF
   have hroot : (mk3Clause (.var (tseitinAux φ fresh).1)
     (.var (tseitinAux φ fresh).1)
     (.var (tseitinAux φ fresh).1)).Is3Clause :=
-    mk3Clause_is3Clause (var_isLiteral) (var_isLiteral) (var_isLiteral)
-  have hclauses := tseitinAux_clauses_are_3clauses (φ := φ) (fresh := fresh)
-  apply conjoinClauses_is3CNF
+    mk3Clause_is3Clause_path (var_isLiteral_path) (var_isLiteral_path) (var_isLiteral_path)
+  have hclauses := tseitinAux_clauses_are_3clauses_path (φ := φ) (fresh := fresh)
+  apply conjoinClauses_is3CNF_path
   · exact List.append_ne_nil_of_right_ne_nil _ (List.cons_ne_nil _ _)
   · intro c hc
     simp only [List.mem_append, List.mem_singleton] at hc
@@ -443,15 +494,19 @@ lemma tseitinTransform_is3CNF
     · exact hclauses c hc
     · subst hc; exact hroot
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[tseitinTransform_is3CNF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.tseitinTransform_is3CNF := @_root_.tseitinTransform_is3CNF_path
+
+
 
 /--
 [tseitinAux_fresh_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma tseitinAux_fresh_mono (φ : BoolFormula) (fresh : ℕ) :
+private lemma tseitinAux_fresh_mono_path (φ : BoolFormula) (fresh : ℕ) :
 -- imply
   fresh ≤ (tseitinAux φ fresh).2.2 := by
 -- proof
@@ -489,15 +544,19 @@ lemma tseitinAux_fresh_mono (φ : BoolFormula) (fresh : ℕ) :
     simp only at h2 ⊢
     omega
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[tseitinAux_fresh_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.tseitinAux_fresh_mono := @_root_.tseitinAux_fresh_mono_path
+
+
 
 /--
 [eval_eq_of_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma eval_eq_of_ge
+private lemma eval_eq_of_ge_path
   {c : BoolFormula}
   {σ₁ σ₂ : BoolAssignment}
 -- given
@@ -514,15 +573,19 @@ lemma eval_eq_of_ge
     · exact ih₁ fun n hn => h n (by simp [fmv] at hn ⊢; omega)
     · exact ih₂ fun n hn => h n (by simp [fmv] at hn ⊢; omega)
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[eval_eq_of_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.eval_eq_of_ge := @_root_.eval_eq_of_ge_path
+
+
 
 /--
 [tseitinAux_root_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma tseitinAux_root_bound
+private lemma tseitinAux_root_bound_path
   {φ : BoolFormula}
   {fresh : ℕ}
 -- given
@@ -538,15 +601,19 @@ lemma tseitinAux_root_bound
   | and ψ₁ ψ₂ => simp only [tseitinAux]; generalize tseitinAux ψ₁ fresh = r₁; obtain ⟨_, _, f1⟩ := r₁; simp only; generalize tseitinAux ψ₂ f1 = r₂; obtain ⟨_, _, f2⟩ := r₂; simp only; omega
   | or ψ₁ ψ₂ => simp only [tseitinAux]; generalize tseitinAux ψ₁ fresh = r₁; obtain ⟨_, _, f1⟩ := r₁; simp only; generalize tseitinAux ψ₂ f1 = r₂; obtain ⟨_, _, f2⟩ := r₂; simp only; omega
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[tseitinAux_root_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.tseitinAux_root_bound := @_root_.tseitinAux_root_bound_path
+
+
 
 /--
 [tseitinAux_clause_fmv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma tseitinAux_clause_fmv
+private lemma tseitinAux_clause_fmv_path
   {φ : BoolFormula}
   {fresh : ℕ}
 -- given
@@ -561,7 +628,7 @@ lemma tseitinAux_clause_fmv
   | not ψ ih =>
     have hfrs : maxVarSucc ψ ≤ fresh := by simp [maxVarSucc] at hfr; exact hfr
     simp only [tseitinAux] at *; generalize hr : tseitinAux ψ fresh = r at *; obtain ⟨vφ, clsφ, f1⟩ := r; simp only at *
-    have hvlt : vφ < f1 := by have := tseitinAux_root_bound hfrs; rw [hr] at this; simp only at this; exact this
+    have hvlt : vφ < f1 := by have := tseitinAux_root_bound_path hfrs; rw [hr] at this; simp only at this; exact this
     intro c hc; simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at hc
     obtain hc | rfl | rfl := hc
     · have := ih hfrs c (by rw [hr]; exact hc); rw [hr] at this; simp only at this; omega
@@ -571,38 +638,42 @@ lemma tseitinAux_clause_fmv
     have hfr₁ : maxVarSucc ψ₁ ≤ fresh := by simp [maxVarSucc] at hfr; omega
     simp only [tseitinAux] at *
     generalize hr₁ : tseitinAux ψ₁ fresh = r₁ at *; obtain ⟨v₁, cls₁, f1⟩ := r₁; simp only at *
-    have hfr₂ : maxVarSucc ψ₂ ≤ f1 := by simp [maxVarSucc] at hfr; have := tseitinAux_fresh_mono ψ₁ fresh; rw [hr₁] at this; simp only at this; omega
+    have hfr₂ : maxVarSucc ψ₂ ≤ f1 := by simp [maxVarSucc] at hfr; have := tseitinAux_fresh_mono_path ψ₁ fresh; rw [hr₁] at this; simp only at this; omega
     generalize hr₂ : tseitinAux ψ₂ f1 = r₂ at *; obtain ⟨v₂, cls₂, f2⟩ := r₂; simp only at *
-    have hv₁lt : v₁ < f2 := by have := tseitinAux_root_bound hfr₁; rw [hr₁] at this; have := tseitinAux_fresh_mono ψ₂ f1; rw [hr₂] at this; simp only at *; omega
-    have hv₂lt : v₂ < f2 := by have := tseitinAux_root_bound hfr₂; rw [hr₂] at this; simp only at this; exact this
+    have hv₁lt : v₁ < f2 := by have := tseitinAux_root_bound_path hfr₁; rw [hr₁] at this; have := tseitinAux_fresh_mono_path ψ₂ f1; rw [hr₂] at this; simp only at *; omega
+    have hv₂lt : v₂ < f2 := by have := tseitinAux_root_bound_path hfr₂; rw [hr₂] at this; simp only at this; exact this
     intro c hc; simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at hc
     obtain (hc | hc) | rfl | rfl | rfl | rfl := hc
-    · have := ih₁ hfr₁ c (by rw [hr₁]; exact hc); rw [hr₁] at this; have hm := tseitinAux_fresh_mono ψ₂ f1; rw [hr₂] at hm; simp only at *; omega
+    · have := ih₁ hfr₁ c (by rw [hr₁]; exact hc); rw [hr₁] at this; have hm := tseitinAux_fresh_mono_path ψ₂ f1; rw [hr₂] at hm; simp only at *; omega
     · have := ih₂ hfr₂ c (by rw [hr₂]; exact hc); rw [hr₂] at this; simp only at this; omega
     all_goals simp [mk3Clause, fmv]; omega
   | or ψ₁ ψ₂ ih₁ ih₂ =>
     have hfr₁ : maxVarSucc ψ₁ ≤ fresh := by simp [maxVarSucc] at hfr; omega
     simp only [tseitinAux] at *
     generalize hr₁ : tseitinAux ψ₁ fresh = r₁ at *; obtain ⟨v₁, cls₁, f1⟩ := r₁; simp only at *
-    have hfr₂ : maxVarSucc ψ₂ ≤ f1 := by simp [maxVarSucc] at hfr; have := tseitinAux_fresh_mono ψ₁ fresh; rw [hr₁] at this; simp only at this; omega
+    have hfr₂ : maxVarSucc ψ₂ ≤ f1 := by simp [maxVarSucc] at hfr; have := tseitinAux_fresh_mono_path ψ₁ fresh; rw [hr₁] at this; simp only at this; omega
     generalize hr₂ : tseitinAux ψ₂ f1 = r₂ at *; obtain ⟨v₂, cls₂, f2⟩ := r₂; simp only at *
-    have hv₁lt : v₁ < f2 := by have := tseitinAux_root_bound hfr₁; rw [hr₁] at this; have := tseitinAux_fresh_mono ψ₂ f1; rw [hr₂] at this; simp only at *; omega
-    have hv₂lt : v₂ < f2 := by have := tseitinAux_root_bound hfr₂; rw [hr₂] at this; simp only at this; exact this
+    have hv₁lt : v₁ < f2 := by have := tseitinAux_root_bound_path hfr₁; rw [hr₁] at this; have := tseitinAux_fresh_mono_path ψ₂ f1; rw [hr₂] at this; simp only at *; omega
+    have hv₂lt : v₂ < f2 := by have := tseitinAux_root_bound_path hfr₂; rw [hr₂] at this; simp only at this; exact this
     intro c hc; simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at hc
     obtain (hc | hc) | rfl | rfl | rfl | rfl := hc
-    · have := ih₁ hfr₁ c (by rw [hr₁]; exact hc); rw [hr₁] at this; have hm := tseitinAux_fresh_mono ψ₂ f1; rw [hr₂] at hm; simp only at *; omega
+    · have := ih₁ hfr₁ c (by rw [hr₁]; exact hc); rw [hr₁] at this; have hm := tseitinAux_fresh_mono_path ψ₂ f1; rw [hr₂] at hm; simp only at *; omega
     · have := ih₂ hfr₂ c (by rw [hr₂]; exact hc); rw [hr₂] at this; simp only at this; omega
     all_goals simp [mk3Clause, fmv]; omega
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[tseitinAux_clause_fmv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.tseitinAux_clause_fmv := @_root_.tseitinAux_clause_fmv_path
+
+
 
 /--
 [eval_maxVarSucc_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma eval_maxVarSucc_le
+private lemma eval_maxVarSucc_le_path
   {φ : BoolFormula}
   {fresh : ℕ}
   {σ σ' : BoolAssignment}
@@ -612,7 +683,7 @@ lemma eval_maxVarSucc_le
 -- imply
   φ.eval σ' = φ.eval σ := by
 -- proof
-  apply eval_eq_of_ge; intro n hn; apply h
+  apply eval_eq_of_ge_path; intro n hn; apply h
   induction φ with
   | var m => simp [fmv] at hn; simp [maxVarSucc] at hfr; omega
   | trueConst | falseConst => simp [fmv] at hn
@@ -622,15 +693,19 @@ lemma eval_maxVarSucc_le
     · exact ih₁ (by omega) hn
     · exact ih₂ (by omega) hn
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[eval_maxVarSucc_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.eval_maxVarSucc_le := @_root_.eval_maxVarSucc_le_path
+
+
 
 /--
 [tseitinAux_completeness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma tseitinAux_completeness
+private lemma tseitinAux_completeness_path
   {φ : BoolFormula}
   {fresh : ℕ}
   {σ : BoolAssignment}
@@ -655,77 +730,81 @@ lemma tseitinAux_completeness
     simp only [tseitinAux]; generalize hr : tseitinAux ψ fresh = r; obtain ⟨vφ, clsφ, f1⟩ := r; simp only
     have hfrs : maxVarSucc ψ ≤ fresh := by simp [maxVarSucc] at hfr; exact hfr
     obtain ⟨σ₁, hσ₁a, hσ₁r, hσ₁c⟩ := ih (σ := σ) hfrs; rw [hr] at hσ₁r hσ₁c; simp only at *
-    have hvlt : vφ < f1 := by have := tseitinAux_root_bound hfrs; rw [hr] at this; exact this
-    have hfge : fresh ≤ f1 := by have := tseitinAux_fresh_mono ψ fresh; rw [hr] at this; exact this
+    have hvlt : vφ < f1 := by have := tseitinAux_root_bound_path hfrs; rw [hr] at this; exact this
+    have hfge : fresh ≤ f1 := by have := tseitinAux_fresh_mono_path ψ fresh; rw [hr] at this; exact this
     refine ⟨Function.update σ₁ f1 (!σ₁ vφ), fun n hn => ?_, ?_, fun c hc => ?_⟩
     · simp [show n ≠ f1 from by omega]; exact hσ₁a n hn
     · simp [BoolFormula.eval, hσ₁r]
     · simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at hc
       obtain hc | rfl | rfl := hc
-      · have hfmv := tseitinAux_clause_fmv hfrs c (by rw [hr]; exact hc); rw [hr] at hfmv; simp only at hfmv
-        rw [eval_eq_of_ge (c := c) (σ₁ := Function.update σ₁ f1 (!σ₁ vφ)) (σ₂ := σ₁) (fun n hn => Function.update_of_ne (show n ≠ f1 from by omega) _ _)]; exact hσ₁c c hc
+      · have hfmv := tseitinAux_clause_fmv_path hfrs c (by rw [hr]; exact hc); rw [hr] at hfmv; simp only at hfmv
+        rw [eval_eq_of_ge_path (c := c) (σ₁ := Function.update σ₁ f1 (!σ₁ vφ)) (σ₂ := σ₁) (fun n hn => Function.update_of_ne (show n ≠ f1 from by omega) _ _)]; exact hσ₁c c hc
       · simp only [mk3Clause, BoolFormula.eval, Function.update_apply, show vφ ≠ f1 from by omega, ite_false]; cases σ₁ vφ <;> simp
       · simp only [mk3Clause, BoolFormula.eval, Function.update_apply, show vφ ≠ f1 from by omega, ite_false]; cases σ₁ vφ <;> simp
   | and ψ₁ ψ₂ ih₁ ih₂ =>
     simp only [tseitinAux]; generalize hr₁ : tseitinAux ψ₁ fresh = r₁; obtain ⟨v₁, cls₁, f1⟩ := r₁; simp only
     generalize hr₂ : tseitinAux ψ₂ f1 = r₂; obtain ⟨v₂, cls₂, f2⟩ := r₂; simp only
     have hfr₁ : maxVarSucc ψ₁ ≤ fresh := by simp [maxVarSucc] at hfr; omega
-    have hfr₂ : maxVarSucc ψ₂ ≤ f1 := by simp [maxVarSucc] at hfr; have := tseitinAux_fresh_mono ψ₁ fresh; rw [hr₁] at this; simp only at this; omega
+    have hfr₂ : maxVarSucc ψ₂ ≤ f1 := by simp [maxVarSucc] at hfr; have := tseitinAux_fresh_mono_path ψ₁ fresh; rw [hr₁] at this; simp only at this; omega
     obtain ⟨σ₁, hσ₁a, hσ₁r, hσ₁c⟩ := ih₁ (σ := σ) hfr₁; rw [hr₁] at hσ₁r hσ₁c; simp only at *
     obtain ⟨σ₂, hσ₂a, hσ₂r, hσ₂c⟩ := ih₂ (fresh := f1) (σ := σ₁) hfr₂; rw [hr₂] at hσ₂r hσ₂c; simp only at *
-    have hv₁lt : v₁ < f2 := by have := tseitinAux_root_bound hfr₁; rw [hr₁] at this; have := tseitinAux_fresh_mono ψ₂ f1; rw [hr₂] at this; simp only at *; omega
-    have hv₂lt : v₂ < f2 := by have := tseitinAux_root_bound hfr₂; rw [hr₂] at this; exact this
-    have hfge : fresh ≤ f1 := by have := tseitinAux_fresh_mono ψ₁ fresh; rw [hr₁] at this; exact this
-    have hf2ge : f1 ≤ f2 := by have := tseitinAux_fresh_mono ψ₂ f1; rw [hr₂] at this; exact this
+    have hv₁lt : v₁ < f2 := by have := tseitinAux_root_bound_path hfr₁; rw [hr₁] at this; have := tseitinAux_fresh_mono_path ψ₂ f1; rw [hr₂] at this; simp only at *; omega
+    have hv₂lt : v₂ < f2 := by have := tseitinAux_root_bound_path hfr₂; rw [hr₂] at this; exact this
+    have hfge : fresh ≤ f1 := by have := tseitinAux_fresh_mono_path ψ₁ fresh; rw [hr₁] at this; exact this
+    have hf2ge : f1 ≤ f2 := by have := tseitinAux_fresh_mono_path ψ₂ f1; rw [hr₂] at this; exact this
     have hσ₂_orig : ∀ n, n < fresh → σ₂ n = σ n := fun n hn => by rw [hσ₂a n (by omega)]; exact hσ₁a n hn
-    have hσ₂v₁ : σ₂ v₁ = ψ₁.eval σ := by rw [hσ₂a v₁ (by have := tseitinAux_root_bound hfr₁; rw [hr₁] at this; exact this)]; exact hσ₁r
-    have hσ₂r_eq : σ₂ v₂ = ψ₂.eval σ := by rw [hσ₂r]; exact eval_maxVarSucc_le (by simp [maxVarSucc] at hfr; omega) hσ₁a
+    have hσ₂v₁ : σ₂ v₁ = ψ₁.eval σ := by rw [hσ₂a v₁ (by have := tseitinAux_root_bound_path hfr₁; rw [hr₁] at this; exact this)]; exact hσ₁r
+    have hσ₂r_eq : σ₂ v₂ = ψ₂.eval σ := by rw [hσ₂r]; exact eval_maxVarSucc_le_path (by simp [maxVarSucc] at hfr; omega) hσ₁a
     refine ⟨Function.update σ₂ f2 (σ₂ v₁ && σ₂ v₂), fun n hn => ?_, ?_, fun c hc => ?_⟩
     · simp [show n ≠ f2 from by omega]; exact hσ₂_orig n hn
     · simp [BoolFormula.eval, hσ₂v₁, hσ₂r_eq]
     · simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at hc
       obtain (hc | hc) | rfl | rfl | rfl | rfl := hc
-      · have hfmv := tseitinAux_clause_fmv hfr₁ c (by rw [hr₁]; exact hc); rw [hr₁] at hfmv; simp only at hfmv
-        rw [eval_eq_of_ge (c := c) (σ₁ := Function.update σ₂ f2 (σ₂ v₁ && σ₂ v₂)) (σ₂ := σ₂) (fun n hn => Function.update_of_ne (show n ≠ f2 from by omega) _ _)]
-        rw [eval_eq_of_ge (σ₁ := σ₂) (σ₂ := σ₁) (fun n hn => by exact hσ₂a n (by omega))]; exact hσ₁c c hc
-      · have hfmv := tseitinAux_clause_fmv hfr₂ c (by rw [hr₂]; exact hc); rw [hr₂] at hfmv; simp only at hfmv
-        rw [eval_eq_of_ge (c := c) (σ₁ := Function.update σ₂ f2 (σ₂ v₁ && σ₂ v₂)) (σ₂ := σ₂) (fun n hn => Function.update_of_ne (show n ≠ f2 from by omega) _ _)]; exact hσ₂c c hc
+      · have hfmv := tseitinAux_clause_fmv_path hfr₁ c (by rw [hr₁]; exact hc); rw [hr₁] at hfmv; simp only at hfmv
+        rw [eval_eq_of_ge_path (c := c) (σ₁ := Function.update σ₂ f2 (σ₂ v₁ && σ₂ v₂)) (σ₂ := σ₂) (fun n hn => Function.update_of_ne (show n ≠ f2 from by omega) _ _)]
+        rw [eval_eq_of_ge_path (σ₁ := σ₂) (σ₂ := σ₁) (fun n hn => by exact hσ₂a n (by omega))]; exact hσ₁c c hc
+      · have hfmv := tseitinAux_clause_fmv_path hfr₂ c (by rw [hr₂]; exact hc); rw [hr₂] at hfmv; simp only at hfmv
+        rw [eval_eq_of_ge_path (c := c) (σ₁ := Function.update σ₂ f2 (σ₂ v₁ && σ₂ v₂)) (σ₂ := σ₂) (fun n hn => Function.update_of_ne (show n ≠ f2 from by omega) _ _)]; exact hσ₂c c hc
       all_goals simp [mk3Clause, BoolFormula.eval, show v₁ ≠ f2 from by omega, show v₂ ≠ f2 from by omega]; cases σ₂ v₁ <;> cases σ₂ v₂ <;> simp
   | or ψ₁ ψ₂ ih₁ ih₂ =>
     simp only [tseitinAux]; generalize hr₁ : tseitinAux ψ₁ fresh = r₁; obtain ⟨v₁, cls₁, f1⟩ := r₁; simp only
     generalize hr₂ : tseitinAux ψ₂ f1 = r₂; obtain ⟨v₂, cls₂, f2⟩ := r₂; simp only
     have hfr₁ : maxVarSucc ψ₁ ≤ fresh := by simp [maxVarSucc] at hfr; omega
-    have hfr₂ : maxVarSucc ψ₂ ≤ f1 := by simp [maxVarSucc] at hfr; have := tseitinAux_fresh_mono ψ₁ fresh; rw [hr₁] at this; simp only at this; omega
+    have hfr₂ : maxVarSucc ψ₂ ≤ f1 := by simp [maxVarSucc] at hfr; have := tseitinAux_fresh_mono_path ψ₁ fresh; rw [hr₁] at this; simp only at this; omega
     obtain ⟨σ₁, hσ₁a, hσ₁r, hσ₁c⟩ := ih₁ (σ := σ) hfr₁; rw [hr₁] at hσ₁r hσ₁c; simp only at *
     obtain ⟨σ₂, hσ₂a, hσ₂r, hσ₂c⟩ := ih₂ (fresh := f1) (σ := σ₁) hfr₂; rw [hr₂] at hσ₂r hσ₂c; simp only at *
-    have hv₁lt : v₁ < f2 := by have := tseitinAux_root_bound hfr₁; rw [hr₁] at this; have := tseitinAux_fresh_mono ψ₂ f1; rw [hr₂] at this; simp only at *; omega
-    have hv₂lt : v₂ < f2 := by have := tseitinAux_root_bound hfr₂; rw [hr₂] at this; exact this
-    have hfge : fresh ≤ f1 := by have := tseitinAux_fresh_mono ψ₁ fresh; rw [hr₁] at this; exact this
-    have hf2ge : f1 ≤ f2 := by have := tseitinAux_fresh_mono ψ₂ f1; rw [hr₂] at this; exact this
+    have hv₁lt : v₁ < f2 := by have := tseitinAux_root_bound_path hfr₁; rw [hr₁] at this; have := tseitinAux_fresh_mono_path ψ₂ f1; rw [hr₂] at this; simp only at *; omega
+    have hv₂lt : v₂ < f2 := by have := tseitinAux_root_bound_path hfr₂; rw [hr₂] at this; exact this
+    have hfge : fresh ≤ f1 := by have := tseitinAux_fresh_mono_path ψ₁ fresh; rw [hr₁] at this; exact this
+    have hf2ge : f1 ≤ f2 := by have := tseitinAux_fresh_mono_path ψ₂ f1; rw [hr₂] at this; exact this
     have hσ₂_orig : ∀ n, n < fresh → σ₂ n = σ n := fun n hn => by rw [hσ₂a n (by omega)]; exact hσ₁a n hn
-    have hσ₂v₁ : σ₂ v₁ = ψ₁.eval σ := by rw [hσ₂a v₁ (by have := tseitinAux_root_bound hfr₁; rw [hr₁] at this; exact this)]; exact hσ₁r
-    have hσ₂r_eq : σ₂ v₂ = ψ₂.eval σ := by rw [hσ₂r]; exact eval_maxVarSucc_le (by simp [maxVarSucc] at hfr; omega) hσ₁a
+    have hσ₂v₁ : σ₂ v₁ = ψ₁.eval σ := by rw [hσ₂a v₁ (by have := tseitinAux_root_bound_path hfr₁; rw [hr₁] at this; exact this)]; exact hσ₁r
+    have hσ₂r_eq : σ₂ v₂ = ψ₂.eval σ := by rw [hσ₂r]; exact eval_maxVarSucc_le_path (by simp [maxVarSucc] at hfr; omega) hσ₁a
     refine ⟨Function.update σ₂ f2 (σ₂ v₁ || σ₂ v₂), fun n hn => ?_, ?_, fun c hc => ?_⟩
     · simp [show n ≠ f2 from by omega]; exact hσ₂_orig n hn
     · simp [BoolFormula.eval, hσ₂v₁, hσ₂r_eq]
     · simp only [List.mem_append, List.mem_cons, List.mem_nil_iff, or_false] at hc
       obtain (hc | hc) | rfl | rfl | rfl | rfl := hc
-      · have hfmv := tseitinAux_clause_fmv hfr₁ c (by rw [hr₁]; exact hc); rw [hr₁] at hfmv; simp only at hfmv
-        rw [eval_eq_of_ge (c := c) (σ₁ := Function.update σ₂ f2 (σ₂ v₁ || σ₂ v₂)) (σ₂ := σ₂) (fun n hn => Function.update_of_ne (show n ≠ f2 from by omega) _ _)]
-        rw [eval_eq_of_ge (σ₁ := σ₂) (σ₂ := σ₁) (fun n hn => by exact hσ₂a n (by omega))]; exact hσ₁c c hc
-      · have hfmv := tseitinAux_clause_fmv hfr₂ c (by rw [hr₂]; exact hc); rw [hr₂] at hfmv; simp only at hfmv
-        rw [eval_eq_of_ge (c := c) (σ₁ := Function.update σ₂ f2 (σ₂ v₁ || σ₂ v₂)) (σ₂ := σ₂) (fun n hn => Function.update_of_ne (show n ≠ f2 from by omega) _ _)]; exact hσ₂c c hc
+      · have hfmv := tseitinAux_clause_fmv_path hfr₁ c (by rw [hr₁]; exact hc); rw [hr₁] at hfmv; simp only at hfmv
+        rw [eval_eq_of_ge_path (c := c) (σ₁ := Function.update σ₂ f2 (σ₂ v₁ || σ₂ v₂)) (σ₂ := σ₂) (fun n hn => Function.update_of_ne (show n ≠ f2 from by omega) _ _)]
+        rw [eval_eq_of_ge_path (σ₁ := σ₂) (σ₂ := σ₁) (fun n hn => by exact hσ₂a n (by omega))]; exact hσ₁c c hc
+      · have hfmv := tseitinAux_clause_fmv_path hfr₂ c (by rw [hr₂]; exact hc); rw [hr₂] at hfmv; simp only at hfmv
+        rw [eval_eq_of_ge_path (c := c) (σ₁ := Function.update σ₂ f2 (σ₂ v₁ || σ₂ v₂)) (σ₂ := σ₂) (fun n hn => Function.update_of_ne (show n ≠ f2 from by omega) _ _)]; exact hσ₂c c hc
       all_goals simp [mk3Clause, BoolFormula.eval, show v₁ ≠ f2 from by omega, show v₂ ≠ f2 from by omega]; cases σ₂ v₁ <;> cases σ₂ v₂ <;> simp
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[tseitinAux_completeness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.tseitinAux_completeness := @_root_.tseitinAux_completeness_path
+
+
 
 /--
 [tseitinAux_soundness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma tseitinAux_soundness (φ : BoolFormula) (fresh : ℕ) (σ : BoolAssignment) :
+private lemma tseitinAux_soundness_path (φ : BoolFormula) (fresh : ℕ) (σ : BoolAssignment) :
 -- imply
   (∀ c ∈ (tseitinAux φ fresh).2.1, c.eval σ = true) →
     σ (tseitinAux φ fresh).1 = φ.eval σ := by
@@ -795,15 +874,19 @@ lemma tseitinAux_soundness (φ : BoolFormula) (fresh : ℕ) (σ : BoolAssignment
     simp [mk3Clause, BoolFormula.eval, hih1, hih2] at hc1 hc2 hc3 hc4
     simp only [BoolFormula.eval]; cases h1e : ψ₁.eval σ <;> cases h2e : ψ₂.eval σ <;> simp_all
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[tseitinAux_soundness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.tseitinAux_soundness := @_root_.tseitinAux_soundness_path
+
+
 
 /--
 [conjoinClauses_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma conjoinClauses_eval (cs : List BoolFormula) (hne : cs ≠ []) (σ : BoolAssignment) :
+private lemma conjoinClauses_eval_path (cs : List BoolFormula) (hne : cs ≠ []) (σ : BoolAssignment) :
 -- imply
   (conjoinClauses cs).eval σ = true ↔ ∀ c ∈ cs, c.eval σ = true := by
 -- proof
@@ -812,7 +895,7 @@ lemma conjoinClauses_eval (cs : List BoolFormula) (hne : cs ≠ []) (σ : BoolAs
   | [c] => simp [conjoinClauses]
   | c :: d :: ds =>
     simp only [conjoinClauses, BoolFormula.eval, Bool.and_eq_true]
-    rw [conjoinClauses_eval (d :: ds) (List.cons_ne_nil d ds) σ]
+    rw [conjoinClauses_eval_path (d :: ds) (List.cons_ne_nil d ds) σ]
     simp only [List.mem_cons]
     constructor
     · rintro ⟨hc, hrest⟩ x (rfl | hx)
@@ -820,15 +903,19 @@ lemma conjoinClauses_eval (cs : List BoolFormula) (hne : cs ≠ []) (σ : BoolAs
       · exact hrest x hx
     · intro h; exact ⟨h c (Or.inl rfl), fun x hx => h x (Or.inr hx)⟩
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[conjoinClauses_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.conjoinClauses_eval := @_root_.conjoinClauses_eval_path
+
+
 
 /--
 [tseitinTransform_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma tseitinTransform_correct
+private lemma tseitinTransform_correct_path
   {φ : BoolFormula} :
 -- imply
   φ.Satisfiable ↔ (tseitinTransform φ).Satisfiable := by
@@ -836,14 +923,14 @@ lemma tseitinTransform_correct
   constructor
   · intro ⟨σ, hσ⟩
     unfold tseitinTransform BoolFormula.Satisfiable
-    obtain ⟨σ', _, hσ'_root, hσ'_cls⟩ := tseitinAux_completeness (σ := σ) le_rfl
+    obtain ⟨σ', _, hσ'_root, hσ'_cls⟩ := tseitinAux_completeness_path (σ := σ) le_rfl
     have hne : (tseitinAux φ (maxVarSucc φ)).2.1 ++
       [mk3Clause (.var (tseitinAux φ (maxVarSucc φ)).1)
         (.var (tseitinAux φ (maxVarSucc φ)).1)
         (.var (tseitinAux φ (maxVarSucc φ)).1)] ≠ [] :=
       List.append_ne_nil_of_right_ne_nil _ (List.cons_ne_nil _ _)
     refine ⟨σ', ?_⟩
-    rw [conjoinClauses_eval _ hne]
+    rw [conjoinClauses_eval_path _ hne]
     intro c hc
     simp only [List.mem_append, List.mem_singleton] at hc
     obtain hc | hc := hc
@@ -856,23 +943,27 @@ lemma tseitinTransform_correct
         (.var (tseitinAux φ (maxVarSucc φ)).1)
         (.var (tseitinAux φ (maxVarSucc φ)).1)] ≠ [] :=
       List.append_ne_nil_of_right_ne_nil _ (List.cons_ne_nil _ _)
-    rw [conjoinClauses_eval _ hne] at hσ
+    rw [conjoinClauses_eval_path _ hne] at hσ
     have hcls := fun c hc => hσ c (List.mem_append_left _ hc)
     have hroot := hσ (mk3Clause (.var (tseitinAux φ (maxVarSucc φ)).1)
       (.var (tseitinAux φ (maxVarSucc φ)).1)
       (.var (tseitinAux φ (maxVarSucc φ)).1)) (List.mem_append_right _ (by simp))
     simp [mk3Clause, BoolFormula.eval] at hroot
-    exact ⟨σ, by rw [← tseitinAux_soundness φ (maxVarSucc φ) σ hcls]; exact hroot⟩
+    exact ⟨σ, by rw [← tseitinAux_soundness_path φ (maxVarSucc φ) σ hcls]; exact hroot⟩
 
-end ThreeSATComplete
 
-namespace ThreeSATComplete
+/--
+[tseitinTransform_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.tseitinTransform_correct := @_root_.tseitinTransform_correct_path
+
+
 
 /--
 [satTo3SATFn_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma satTo3SATFn_correct :
+private lemma satTo3SATFn_correct_path :
 -- imply
   ∀ w : List BoolFormula, w ∈ SATLang ↔ satTo3SATFn w ∈ ThreeSATLang := by
 -- proof
@@ -880,27 +971,31 @@ lemma satTo3SATFn_correct :
   simp only [SATLang, ThreeSATLang, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨φ, rfl, hsat⟩
-    exact ⟨tseitinTransform φ, rfl, tseitinTransform_is3CNF,
-      (tseitinTransform_correct).mp hsat⟩
+    exact ⟨tseitinTransform φ, rfl, tseitinTransform_is3CNF_path,
+      (tseitinTransform_correct_path).mp hsat⟩
   · intro ⟨ψ, hw_eq, h3cnf, hsat⟩
     match w, hw_eq with
     | [φ], hw_eq =>
       simp only [satTo3SATFn] at hw_eq
       have hψ : ψ = tseitinTransform φ := (List.cons_eq_cons.mp hw_eq).1.symm
-      exact ⟨φ, rfl, (tseitinTransform_correct).mpr (hψ ▸ hsat)⟩
+      exact ⟨φ, rfl, (tseitinTransform_correct_path).mpr (hψ ▸ hsat)⟩
     | [], hw_eq => simp [satTo3SATFn] at hw_eq
     | _ :: _ :: _, hw_eq => simp [satTo3SATFn] at hw_eq
 -- `SAT ≤_P 3SAT` via the Tseitin transformation. -/
-end ThreeSATComplete
 
-namespace HamiltonianPath
 open TuringMachine NPCompleteness CookLevin
+
+
+/--
+[satTo3SATFn_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev ThreeSATComplete.satTo3SATFn_correct := @_root_.satTo3SATFn_correct_path
 
 /--
 [hampathNTM_decides](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma hampathNTM_decides :
+private lemma hampathNTM_decides_path :
 -- imply
   hampathNTM.decides HampathLang := by
 -- proof
@@ -1070,15 +1165,19 @@ lemma hampathNTM_decides :
         exact hstep
       · exact haccept_c1
 
-end HamiltonianPath
 
-namespace HamiltonianPath
+/--
+[hampathNTM_decides](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev HamiltonianPath.hampathNTM_decides := @_root_.hampathNTM_decides_path
+
+
 
 /--
 [hampathNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma hampathNTM_runsInTime :
+private lemma hampathNTM_runsInTime_path :
 -- imply
   hampathNTM.runsInTime (fun n => n + 2) := by
 -- proof
@@ -1127,15 +1226,19 @@ lemma hampathNTM_runsInTime :
           have := congr_arg Config.state hstep; simpa using this
         rw [this, hst]; simp
 
-end HamiltonianPath
 
-namespace HamiltonianPath
+/--
+[hampathNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev HamiltonianPath.hampathNTM_runsInTime := @_root_.hampathNTM_runsInTime_path
+
+
 
 /--
 [hampathNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma hampathNTM_time_bound :
+private lemma hampathNTM_time_bound_path :
 -- imply
   IsBigO (fun n => n + 2) (fun n => n ^ 2) := by
 -- proof
@@ -1147,47 +1250,60 @@ lemma hampathNTM_time_bound :
   have h3 : n ^ 2 = n * n := Nat.pow_two n
   omega
 
-end HamiltonianPath
 
-namespace HamiltonianPath
+/--
+[hampathNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev HamiltonianPath.hampathNTM_time_bound := @_root_.hampathNTM_time_bound_path
+
+
 
 /--
 [hampath_in_NP_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma hampath_in_NP_aux :
+private lemma hampath_in_NP_aux_path :
 -- imply
   ∃ (Q : Type) (_ : Fintype Q) (_ : DecidableEq Q) (M : NTM Q HampathSymbol) (t' : ℕ → ℕ), M.decides HampathLang ∧ M.runsInTime t' ∧ IsBigO t' (fun n => n ^ 2) :=
 -- proof
   ⟨HampathState, inferInstance, inferInstance, hampathNTM, fun n => n + 2,
-    hampathNTM_decides, hampathNTM_runsInTime, hampathNTM_time_bound⟩
+    hampathNTM_decides_path, hampathNTM_runsInTime_path, hampathNTM_time_bound_path⟩
 
-end HamiltonianPath
 
-namespace HamiltonianPath
+/--
+[hampath_in_NP_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev HamiltonianPath.hampath_in_NP_aux := @_root_.hampath_in_NP_aux_path
+
+
 
 /--
 [hampath_in_NP](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-lemma hampath_in_NP :
+private lemma hampath_in_NP_path :
 -- imply
   InNP HampathLang :=
 -- proof
-  ⟨2, hampath_in_NP_aux⟩
+  ⟨2, hampath_in_NP_aux_path⟩
+
+
+/--
+[hampath_in_NP](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev HamiltonianPath.hampath_in_NP := @_root_.hampath_in_NP_path
 --
 -- For any 3CNF formula `φ`, there exists a `HampathSymbol` (i.e. a graph + source +
 -- target) such that `φ` is satisfiable iff this HAMPATH instance is a YES instance.
 -- This is the existential, abstract form of the classical 3SAT ≤_P HAMPATH reduction.
 -- 
-end HamiltonianPath
 
 
 /--
 [ThreeSAT.mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-private lemma mk_eq
+private lemma mk_eq_path
   {φ : BoolFormula}
 -- given
   (h3 : φ.Is3CNF)
@@ -1197,26 +1313,38 @@ private lemma mk_eq
 -- proof
   apply NPCompleteness.ThreeSAT.mk h3 hsat
 
+
+/--
+[ThreeSAT.mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev mk_eq := @_root_.mk_eq_path
+
 /--
 [tseitinAux_soundness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-private lemma tseitinAux_soundness_eq :
+private lemma tseitinAux_soundness_eq_path :
 -- imply
   ∀ (φ : BoolFormula) (fresh : ℕ) (σ : BoolAssignment), (∀ c ∈ (tseitinAux φ fresh).2.1, c.eval σ = true) → σ (tseitinAux φ fresh).1 = φ.eval σ := by
 -- proof
-  apply ThreeSATComplete.tseitinAux_soundness
+  apply tseitinAux_soundness_path
+
+
+/--
+[tseitinAux_soundness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
+-/
+public abbrev tseitinAux_soundness_eq := @_root_.tseitinAux_soundness_eq_path
 
 /--
 [conjoinClauses_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
 @[path]
-private lemma conjoinClauses_eval_eq :
+private lemma conjoinClauses_eval_eq_path :
 -- imply
   ∀ (cs : List BoolFormula) (_ : cs ≠ []) (σ : BoolAssignment), (conjoinClauses cs).eval σ = true ↔ ∀ c ∈ cs, c.eval σ = true := by
 -- proof
-  apply ThreeSATComplete.conjoinClauses_eval
+  apply conjoinClauses_eval_path
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-30

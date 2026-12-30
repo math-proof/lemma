@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.Saturation
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.Saturation
 open SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [isSaturated_def](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
 -/
 @[path]
-lemma isSaturated_def
+private lemma main
   {H : SimpleGraph V}
   {G : SimpleGraph W} :
 -- imply
@@ -18,15 +19,18 @@ lemma isSaturated_def
 -- proof
   Iff.rfl
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[isSaturated_def](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
+-/
+public abbrev SimpleGraph.isSaturated_def := @_root_.main
+
 
 /--
 [isSaturated_iff_forall_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
 -/
 @[path]
-lemma isSaturated_iff_forall_gt
+private lemma isSaturated_iff_forall_gt_path
   {H : SimpleGraph V}
   {G : SimpleGraph W} :
 -- imply
@@ -34,22 +38,25 @@ lemma isSaturated_iff_forall_gt
 -- proof
   maximal_iff_forall_gt
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[isSaturated_iff_forall_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
+-/
+public abbrev SimpleGraph.isSaturated_iff_forall_gt := @_root_.isSaturated_iff_forall_gt_path
+
 
 /--
 [isSaturated_iff_missing_edge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
 -/
 @[path]
-lemma isSaturated_iff_missing_edge
+private lemma isSaturated_iff_missing_edge_path
   {H : SimpleGraph V}
   {G : SimpleGraph W} :
 -- imply
   H.IsSaturated G ↔
     H.Free G ∧ ∀ s t : W, s ≠ t → ¬ G.Adj s t → ¬ H.Free (G ⊔ edge s t) := by
 -- proof
-  rw [isSaturated_iff_forall_gt]
+  rw [isSaturated_iff_forall_gt_path]
   constructor
   · rintro ⟨hfree, hall⟩
     exact ⟨hfree, fun s t hne hmiss => hall (G.lt_sup_edge s t hne hmiss)⟩
@@ -63,15 +70,18 @@ lemma isSaturated_iff_missing_edge
     have hle2 : G ⊔ edge s t ≤ G' := sup_le hle ((edge_le_iff (G := G')).mpr (Or.inr hadj'))
     exact hfree' ((not_free.mp (hall s t hst hadj)).mono_right hle2)
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[isSaturated_iff_missing_edge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
+-/
+public abbrev SimpleGraph.isSaturated_iff_missing_edge := @_root_.isSaturated_iff_missing_edge_path
+
 
 /--
 [isSaturated_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
 -/
 @[path]
-lemma isSaturated_top
+private lemma isSaturated_top_path
   {H : SimpleGraph V} :
 -- imply
   H.IsSaturated (⊤ : SimpleGraph W) ↔ H.Free (⊤ : SimpleGraph W) := by
@@ -81,15 +91,18 @@ lemma isSaturated_top
   · intro h
     exact maximal_iff_forall_gt.mpr ⟨h, fun _ hlt => absurd hlt not_top_lt⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[isSaturated_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
+-/
+public abbrev SimpleGraph.isSaturated_top := @_root_.isSaturated_top_path
+
 
 /--
 [sat_eq_zero_of_counts_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
 -/
 @[path]
-lemma sat_eq_zero_of_counts_empty
+private lemma sat_eq_zero_of_counts_empty_path
   {H : SimpleGraph V}
   {n : ℕ}
 -- given
@@ -100,15 +113,18 @@ lemma sat_eq_zero_of_counts_empty
   change sInf (H.satCounts n) = 0
   rw [h, Nat.sInf_empty]
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[sat_eq_zero_of_counts_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
+-/
+public abbrev SimpleGraph.sat_eq_zero_of_counts_empty := @_root_.sat_eq_zero_of_counts_empty_path
+
 
 /--
 [sat_le_card_of_isSaturated](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
 -/
 @[path]
-lemma sat_le_card_of_isSaturated
+private lemma sat_le_card_of_isSaturated_path
   {H : SimpleGraph V}
   {n : ℕ}
   {G : SimpleGraph (Fin n)} [DecidableRel G.Adj]
@@ -123,15 +139,18 @@ lemma sat_le_card_of_isSaturated
     H.IsSaturated G' ∧ G'.edgeFinset.card = G.edgeFinset.card
   exact ⟨G, inferInstance, h, rfl⟩
 
-end SimpleGraph
 
-namespace SimpleGraph
+/--
+[sat_le_card_of_isSaturated](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
+-/
+public abbrev SimpleGraph.sat_le_card_of_isSaturated := @_root_.sat_le_card_of_isSaturated_path
+
 
 /--
 [exists_isSaturated_card_eq_sat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Saturation.lean)
 -/
 @[path]
-lemma exists_isSaturated_card_eq_sat
+private lemma exists_isSaturated_card_eq_sat_path
   {H : SimpleGraph V}
   {n : ℕ}
 -- given
@@ -143,8 +162,6 @@ lemma exists_isSaturated_card_eq_sat
   obtain ⟨G, hdec, hsat, hcard⟩ := Nat.sInf_mem h
   exact ⟨G, hdec, hsat, hcard⟩
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

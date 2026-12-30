@@ -1,9 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped BigOperators
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.NumberTheory.Wolstenholme
 
 /--
 [eq_two_mul_half_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
@@ -26,20 +27,41 @@ which states it modulo `p ^ 2` for primes `p ≥ 5` and cites J. Wolstenholme,
 (1862), 35--39.
 -/
 @[path]
-private theorem eq_two_mul_half_add_one (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
+private theorem main (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   p = 2 * ((p - 1) / 2) + 1 := by
   obtain ⟨m, hm⟩ := hp.odd_of_ne_two (by omega)
   omega
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[eq_two_mul_half_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+# Wolstenholme's lemma
+For a prime `p ≥ 5`, the sum of the reciprocals of `1, …, p - 1` vanishes in
+`ZMod (p ^ 2)`.
+## Proof idea
+Pair each `k` in the lower half with `p - k`. Since `(p : ZMod (p ^ 2)) ^ 2 = 0`,
+expanding `(p - k)⁻¹` gives `-k⁻¹ - p * (k⁻¹) ^ 2`, so the paired harmonic sum
+equals `-p` times a sum of inverse squares. Reducing that sum modulo `p` (via
+`ZMod.castHom`), pairing squares `k⁻² = (p - k)⁻²`, and reindexing inverses to
+squares shows it equals `(2 * 6)⁻¹` times `∑ k ^ 2 = 0` over `ZMod p` (using
+`∑ k ^ 2 = (p - 1) * p * (2 * p - 1) / 6` and `p ∤ 6`), hence is divisible by
+`p` and the total is `0` in `ZMod (p ^ 2)`.
+## References
+The statement is the first reciprocal congruence in Zubeyir Cinkir, "Beyond
+Wolstenholme's Theorem", arXiv:2312.10667v1, `SumsinModp.tex` lines 145--154,
+which states it modulo `p ^ 2` for primes `p ≥ 5` and cites J. Wolstenholme,
+"On certain properties of prime numbers", Quarterly Journal of Mathematics 5
+(1862), 35--39.
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.eq_two_mul_half_add_one := @_root_.main
+
+
 
 /--
 [coprime_of_mem_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma coprime_of_mem_Ico (p k : ℕ) (hp : p.Prime)
+private lemma coprime_of_mem_Ico_path (p k : ℕ) (hp : p.Prime)
   (hk : k ∈ Finset.Ico 1 p) :
   k.Coprime (p ^ 2) := by
   rw [Finset.mem_Ico] at hk
@@ -47,72 +69,92 @@ private lemma coprime_of_mem_Ico (p k : ℕ) (hp : p.Prime)
   have h1 : k.Coprime p := ((Nat.Prime.coprime_iff_not_dvd hp).mpr hndvd).symm
   exact h1.pow_right 2
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[coprime_of_mem_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.coprime_of_mem_Ico := @_root_.coprime_of_mem_Ico_path
+
+
 
 /--
 [isUnit_of_mem_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma isUnit_of_mem_Ico (p k : ℕ) (hp : p.Prime)
+private lemma isUnit_of_mem_Ico_path (p k : ℕ) (hp : p.Prime)
   (hk : k ∈ Finset.Ico 1 p) :
   IsUnit ((k : ZMod (p ^ 2))) :=
-  (ZMod.isUnit_iff_coprime k (p ^ 2)).mpr (coprime_of_mem_Ico p k hp hk)
+  (ZMod.isUnit_iff_coprime k (p ^ 2)).mpr (coprime_of_mem_Ico_path p k hp hk)
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[isUnit_of_mem_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.isUnit_of_mem_Ico := @_root_.isUnit_of_mem_Ico_path
+
+
 
 /--
 [mem_Ico_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma mem_Ico_sub (p k : ℕ) (h5 : 5 ≤ p)
+private lemma mem_Ico_sub_path (p k : ℕ) (h5 : 5 ≤ p)
   (hk : k ∈ Finset.Ico 1 ((p - 1) / 2 + 1)) : p - k ∈ Finset.Ico 1 p := by
   rw [Finset.mem_Ico] at hk ⊢
   omega
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[mem_Ico_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.mem_Ico_sub := @_root_.mem_Ico_sub_path
+
+
 
 /--
 [isUnit_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma isUnit_sub (p k : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
+private lemma isUnit_sub_path (p k : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
   (hk : k ∈ Finset.Ico 1 ((p - 1) / 2 + 1)) :
   IsUnit (((p - k : ℕ) : ZMod (p ^ 2))) :=
-  isUnit_of_mem_Ico p (p - k) hp (mem_Ico_sub p k h5 hk)
+  isUnit_of_mem_Ico_path p (p - k) hp (mem_Ico_sub_path p k h5 hk)
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[isUnit_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.isUnit_sub := @_root_.isUnit_sub_path
+
+
 
 /--
 [mul_inv_cancel_of_mem_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma mul_inv_cancel_of_mem_Ico (p k : ℕ) (hp : p.Prime)
+private lemma mul_inv_cancel_of_mem_Ico_path (p k : ℕ) (hp : p.Prime)
   (hk : k ∈ Finset.Ico 1 p) :
   (k : ZMod (p ^ 2)) * (k : ZMod (p ^ 2))⁻¹ = 1 := by
-  have hcop : Nat.Coprime k (p ^ 2) := coprime_of_mem_Ico p k hp hk
+  have hcop : Nat.Coprime k (p ^ 2) := coprime_of_mem_Ico_path p k hp hk
   rw [Finset.mem_Ico] at hk
   have hlt : k < p ^ 2 := lt_of_lt_of_le hk.2 (Nat.le_self_pow (by omega) p)
   have hval : (k : ZMod (p ^ 2)).val = k := ZMod.val_natCast_of_lt hlt
   have hgcd : Nat.gcd k (p ^ 2) = 1 := hcop
   rw [ZMod.mul_inv_eq_gcd, hval, hgcd, Nat.cast_one]
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[mul_inv_cancel_of_mem_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.mul_inv_cancel_of_mem_Ico := @_root_.mul_inv_cancel_of_mem_Ico_path
+
+
 
 /--
 [pair_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma pair_inv (p k : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
+private lemma pair_inv_path (p k : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
   (hk : k ∈ Finset.Ico 1 ((p - 1) / 2 + 1)) :
   (((p - k : ℕ) : ZMod (p ^ 2))⁻¹
     = -((k : ZMod (p ^ 2))⁻¹)
@@ -122,7 +164,7 @@ private lemma pair_inv (p k : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
     omega
   have hkp : k < p := (Finset.mem_Ico.mp hkIco).2
   have hk1 : (k : ZMod (p ^ 2)) * (k : ZMod (p ^ 2))⁻¹ = 1 :=
-    mul_inv_cancel_of_mem_Ico p k hp hkIco
+    mul_inv_cancel_of_mem_Ico_path p k hp hkIco
   have hp2 : (p : ZMod (p ^ 2)) ^ 2 = 0 := by
     have h0 : ((p ^ 2 : ℕ) : ZMod (p ^ 2)) = 0 := ZMod.natCast_self _
     rw [Nat.cast_pow] at h0
@@ -137,27 +179,31 @@ private lemma pair_inv (p k : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
       - ((k : ZMod (p ^ 2))⁻¹) ^ 2 * hp2
   have hLHS : ((p - k : ℕ) : ZMod (p ^ 2))
       * (((p - k : ℕ) : ZMod (p ^ 2))⁻¹) = 1 :=
-    mul_inv_cancel_of_mem_Ico p (p - k) hp (mem_Ico_sub p k h5 hk)
+    mul_inv_cancel_of_mem_Ico_path p (p - k) hp (mem_Ico_sub_path p k h5 hk)
   have hEq : ((p - k : ℕ) : ZMod (p ^ 2)) * (((p - k : ℕ) : ZMod (p ^ 2))⁻¹)
       = ((p - k : ℕ) : ZMod (p ^ 2))
         * (-((k : ZMod (p ^ 2))⁻¹)
           - (p : ZMod (p ^ 2)) * ((k : ZMod (p ^ 2))⁻¹) ^ 2) := by
     rw [hLHS, hRHS]
-  exact (isUnit_sub p k hp h5 hk).mul_left_cancel hEq
+  exact (isUnit_sub_path p k hp h5 hk).mul_left_cancel hEq
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[pair_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.pair_inv := @_root_.pair_inv_path
+
+
 
 /--
 [sum_Ico_pair](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma sum_Ico_pair (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) (M : Type*)
+private lemma sum_Ico_pair_path (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) (M : Type*)
   [AddCommMonoid M] (f : ℕ → M) :
   ∑ k ∈ Finset.Ico 1 p, f k
     = ∑ k ∈ Finset.Ico 1 ((p - 1) / 2 + 1), (f k + f (p - k)) := by
-  have hpm : p = 2 * ((p - 1) / 2) + 1 := eq_two_mul_half_add_one p hp h5
+  have hpm : p = 2 * ((p - 1) / 2) + 1 := main p hp h5
   have hsplit := Finset.sum_Ico_consecutive f (show 1 ≤ (p - 1) / 2 + 1 by omega)
     (show (p - 1) / 2 + 1 ≤ p by omega)
   have hreindex : ∑ k ∈ Finset.Ico ((p - 1) / 2 + 1) p, f k
@@ -178,53 +224,65 @@ private lemma sum_Ico_pair (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) (M : Type*)
       simp only [hppk]
   rw [← hsplit, hreindex, ← Finset.sum_add_distrib]
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[sum_Ico_pair](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.sum_Ico_pair := @_root_.sum_Ico_pair_path
+
+
 
 /--
 [sum_inv_eq_neg_mul_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma sum_inv_eq_neg_mul_sum_sq (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
+private lemma sum_inv_eq_neg_mul_sum_sq_path (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   ∑ k ∈ Finset.Ico 1 p, ((k : ZMod (p ^ 2))⁻¹)
     = -(p : ZMod (p ^ 2))
       * ∑ k ∈ Finset.Ico 1 ((p - 1) / 2 + 1),
         ((k : ZMod (p ^ 2))⁻¹) ^ 2 := by
-  rw [sum_Ico_pair p hp h5 (ZMod (p ^ 2)) (fun k => ((k : ZMod (p ^ 2))⁻¹))]
+  rw [sum_Ico_pair_path p hp h5 (ZMod (p ^ 2)) (fun k => ((k : ZMod (p ^ 2))⁻¹))]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k hk
-  rw [pair_inv p k hp h5 hk]
+  rw [pair_inv_path p k hp h5 hk]
   ring
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[sum_inv_eq_neg_mul_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.sum_inv_eq_neg_mul_sum_sq := @_root_.sum_inv_eq_neg_mul_sum_sq_path
+
+
 
 /--
 [map_inv_castHom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma map_inv_castHom (p k : ℕ) (hp : p.Prime) (hk : k ∈ Finset.Ico 1 p)
+private lemma map_inv_castHom_path (p k : ℕ) (hp : p.Prime) (hk : k ∈ Finset.Ico 1 p)
   (φ : ZMod (p ^ 2) →+* ZMod p)
   (hcast : φ (k : ZMod (p ^ 2)) = (k : ZMod p)) :
   φ ((k : ZMod (p ^ 2))⁻¹) = ((k : ZMod p))⁻¹ := by
   have : Fact p.Prime := ⟨hp⟩
-  have hk1 := mul_inv_cancel_of_mem_Ico p k hp hk
+  have hk1 := mul_inv_cancel_of_mem_Ico_path p k hp hk
   have h := congrArg φ hk1
   rw [map_mul, map_one, hcast] at h
   exact eq_inv_of_mul_eq_one_right h
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[map_inv_castHom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.map_inv_castHom := @_root_.map_inv_castHom_path
+
+
 
 /--
 [castHom_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma castHom_sum_sq (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
+private lemma castHom_sum_sq_path (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
   (φ : ZMod (p ^ 2) →+* ZMod p)
   (hcast : ∀ k ∈ Finset.Ico 1 ((p - 1) / 2 + 1),
     φ (k : ZMod (p ^ 2)) = (k : ZMod p)) :
@@ -237,48 +295,60 @@ private lemma castHom_sum_sq (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p)
     have h := Finset.mem_Ico.mp hk
     rw [Finset.mem_Ico]
     omega
-  rw [map_pow, map_inv_castHom p k hp hk1p φ (hcast k hk)]
+  rw [map_pow, map_inv_castHom_path p k hp hk1p φ (hcast k hk)]
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[castHom_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.castHom_sum_sq := @_root_.castHom_sum_sq_path
+
+
 
 /--
 [neg_cast_sub_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma neg_cast_sub_mod (p k : ℕ) (hk : k ∈ Finset.Ico 1 p) :
+private lemma neg_cast_sub_mod_path (p k : ℕ) (hk : k ∈ Finset.Ico 1 p) :
   ((p - k : ℕ) : ZMod p) = -(k : ZMod p) := by
   have hkp : k ≤ p := (Finset.mem_Ico.mp hk).2.le
   rw [Nat.cast_sub hkp, ZMod.natCast_self, zero_sub]
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[neg_cast_sub_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.neg_cast_sub_mod := @_root_.neg_cast_sub_mod_path
+
+
 
 /--
 [inv_sq_pair_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma inv_sq_pair_mod (p k : ℕ) (hp : p.Prime)
+private lemma inv_sq_pair_mod_path (p k : ℕ) (hp : p.Prime)
   (hk : k ∈ Finset.Ico 1 p) :
   (((p - k : ℕ) : ZMod p)⁻¹) ^ 2 = ((k : ZMod p)⁻¹) ^ 2 := by
   have : Fact p.Prime := ⟨hp⟩
-  rw [neg_cast_sub_mod p k hk, inv_neg, neg_sq]
+  rw [neg_cast_sub_mod_path p k hk, inv_neg, neg_sq]
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[inv_sq_pair_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.inv_sq_pair_mod := @_root_.inv_sq_pair_mod_path
+
+
 
 /--
 [sum_sq_halves](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma sum_sq_halves (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
+private lemma sum_sq_halves_path (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   ∑ k ∈ Finset.Ico 1 p, ((k : ZMod p)⁻¹) ^ 2
     = 2 * ∑ k ∈ Finset.Ico 1 ((p - 1) / 2 + 1),
       ((k : ZMod p)⁻¹) ^ 2 := by
-  rw [sum_Ico_pair p hp h5 (ZMod p) (fun k => ((k : ZMod p)⁻¹) ^ 2)]
+  rw [sum_Ico_pair_path p hp h5 (ZMod p) (fun k => ((k : ZMod p)⁻¹) ^ 2)]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k hk
@@ -286,18 +356,22 @@ private lemma sum_sq_halves (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
     have h := Finset.mem_Ico.mp hk
     rw [Finset.mem_Ico]
     omega
-  rw [inv_sq_pair_mod p k hp hkIco]
+  rw [inv_sq_pair_mod_path p k hp hkIco]
   ring
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[sum_sq_halves](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.sum_sq_halves := @_root_.sum_sq_halves_path
+
+
 
 /--
 [mem_Ico_inv_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma mem_Ico_inv_val (p k : ℕ) (hp : p.Prime)
+private lemma mem_Ico_inv_val_path (p k : ℕ) (hp : p.Prime)
   (hk : k ∈ Finset.Ico 1 p) :
   (((k : ZMod p)⁻¹).val) ∈ Finset.Ico 1 p := by
   have : Fact p.Prime := ⟨hp⟩
@@ -320,15 +394,19 @@ private lemma mem_Ico_inv_val (p k : ℕ) (hp : p.Prime)
     exact hinv hc.symm
   exact ⟨by omega, ZMod.val_lt _⟩
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[mem_Ico_inv_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.mem_Ico_inv_val := @_root_.mem_Ico_inv_val_path
+
+
 
 /--
 [sum_inv_sq_eq_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma sum_inv_sq_eq_sum_sq (p : ℕ) (hp : p.Prime) :
+private lemma sum_inv_sq_eq_sum_sq_path (p : ℕ) (hp : p.Prime) :
   ∑ k ∈ Finset.Ico 1 p, ((k : ZMod p)⁻¹) ^ 2
     = ∑ k ∈ Finset.Ico 1 p, (k : ZMod p) ^ 2 := by
   have : Fact p.Prime := ⟨hp⟩
@@ -337,7 +415,7 @@ private lemma sum_inv_sq_eq_sum_sq (p : ℕ) (hp : p.Prime) :
     (f := fun k => ((k : ZMod p)⁻¹) ^ 2) (g := fun k => (k : ZMod p) ^ 2)
     (i := fun k _ => (((k : ZMod p)⁻¹).val)) ?_ ?_ ?_ ?_
   · intro k hk
-    exact mem_Ico_inv_val p k hp hk
+    exact mem_Ico_inv_val_path p k hp hk
   · intro a ha b hb h
     rw [Finset.mem_Ico] at ha hb
     have hcast := congrArg (fun n => ((n : ℕ) : ZMod p)) h
@@ -348,7 +426,7 @@ private lemma sum_inv_sq_eq_sum_sq (p : ℕ) (hp : p.Prime) :
     rw [ZMod.val_natCast_of_lt ha.2, ZMod.val_natCast_of_lt hb.2] at hval
     exact hval
   · intro j hj
-    refine ⟨(((j : ZMod p)⁻¹).val), mem_Ico_inv_val p j hp hj, ?_⟩
+    refine ⟨(((j : ZMod p)⁻¹).val), mem_Ico_inv_val_path p j hp hj, ?_⟩
     have hj2 := (Finset.mem_Ico.mp hj).2
     have hcast : ((((j : ZMod p)⁻¹).val : ℕ) : ZMod p) = (j : ZMod p)⁻¹ :=
       ZMod.natCast_zmod_val _
@@ -362,15 +440,19 @@ private lemma sum_inv_sq_eq_sum_sq (p : ℕ) (hp : p.Prime) :
       ZMod.natCast_zmod_val _
     rw [hcast]
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[sum_inv_sq_eq_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.sum_inv_sq_eq_sum_sq := @_root_.sum_inv_sq_eq_sum_sq_path
+
+
 
 /--
 [six_mul_sum_Ico_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma six_mul_sum_Ico_sq (n : ℕ) :
+private lemma six_mul_sum_Ico_sq_path (n : ℕ) :
   6 * ∑ k ∈ Finset.Ico 1 (n + 1), k ^ 2 = n * (n + 1) * (2 * n + 1) := by
   induction n with
   | zero => simp
@@ -378,15 +460,19 @@ private lemma six_mul_sum_Ico_sq (n : ℕ) :
     rw [Finset.sum_Ico_succ_top (by omega : 1 ≤ n + 1)]
     linear_combination ih
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[six_mul_sum_Ico_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.six_mul_sum_Ico_sq := @_root_.six_mul_sum_Ico_sq_path
+
+
 
 /--
 [sum_sq_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma sum_sq_eq_zero (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
+private lemma sum_sq_eq_zero_path (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   ∑ k ∈ Finset.Ico 1 p, (k : ZMod p) ^ 2 = 0 := by
   have : Fact p.Prime := ⟨hp⟩
   have hp1 : 1 ≤ p := hp.pos
@@ -403,26 +489,30 @@ private lemma sum_sq_eq_zero (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   have h6unit : IsUnit (6 : ZMod p) := by
     have h := (ZMod.isUnit_iff_coprime 6 p).mpr hcop
     simpa using h
-  have hnat := six_mul_sum_Ico_sq (p - 1)
+  have hnat := six_mul_sum_Ico_sq_path (p - 1)
   rw [Nat.sub_add_cancel hp1] at hnat
   have hcast := congrArg (fun n => ((n : ℕ) : ZMod p)) hnat
   simp only [Nat.cast_mul, Nat.cast_sum, Nat.cast_pow, ZMod.natCast_self,
     mul_zero, zero_mul, Nat.cast_ofNat] at hcast
   exact h6unit.mul_left_cancel (by rw [hcast, mul_zero])
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[sum_sq_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.sum_sq_eq_zero := @_root_.sum_sq_eq_zero_path
+
+
 
 /--
 [sum_inv_sq_half_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma sum_inv_sq_half_eq_zero (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
+private lemma sum_inv_sq_half_eq_zero_path (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   ∑ k ∈ Finset.Ico 1 ((p - 1) / 2 + 1), ((k : ZMod p)⁻¹) ^ 2 = 0 := by
   have hfull : ∑ k ∈ Finset.Ico 1 p, ((k : ZMod p)⁻¹) ^ 2 = 0 := by
-    rw [sum_inv_sq_eq_sum_sq p hp, sum_sq_eq_zero p hp h5]
-  have hhalves := sum_sq_halves p hp h5
+    rw [sum_inv_sq_eq_sum_sq_path p hp, sum_sq_eq_zero_path p hp h5]
+  have hhalves := sum_sq_halves_path p hp h5
   rw [hfull] at hhalves
   have hndvd2 : ¬ p ∣ 2 := by
     intro h
@@ -440,15 +530,19 @@ private lemma sum_inv_sq_half_eq_zero (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
     exact hhalves.symm
   exact h2unit.mul_left_cancel heq
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[sum_inv_sq_half_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.sum_inv_sq_half_eq_zero := @_root_.sum_inv_sq_half_eq_zero_path
+
+
 
 /--
 [mul_sum_sq_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-private lemma mul_sum_sq_eq_zero (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
+private lemma mul_sum_sq_eq_zero_path (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   (p : ZMod (p ^ 2))
     * ∑ k ∈ Finset.Ico 1 ((p - 1) / 2 + 1), ((k : ZMod (p ^ 2))⁻¹) ^ 2
     = 0 := by
@@ -461,8 +555,8 @@ private lemma mul_sum_sq_eq_zero (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   have hφS : ZMod.castHom hdvd (ZMod p)
       (∑ k ∈ Finset.Ico 1 ((p - 1) / 2 + 1), ((k : ZMod (p ^ 2))⁻¹) ^ 2)
       = 0 := by
-    rw [castHom_sum_sq p hp h5 (ZMod.castHom hdvd (ZMod p)) hcast,
-      sum_inv_sq_half_eq_zero p hp h5]
+    rw [castHom_sum_sq_path p hp h5 (ZMod.castHom hdvd (ZMod p)) hcast,
+      sum_inv_sq_half_eq_zero_path p hp h5]
   set S := ∑ k ∈ Finset.Ico 1 ((p - 1) / 2 + 1), ((k : ZMod (p ^ 2))⁻¹) ^ 2
   have hSval : ((S.val : ℕ) : ZMod (p ^ 2)) = S := ZMod.natCast_zmod_val S
   have hφSval : ZMod.castHom hdvd (ZMod p) S = ((S.val : ℕ) : ZMod p) := by
@@ -479,15 +573,19 @@ private lemma mul_sum_sq_eq_zero (p : ℕ) (hp : p.Prime) (h5 : 5 ≤ p) :
   have hring : p * (p * t) = p ^ 2 * t := by ring
   rw [hring, Nat.cast_mul, h0, zero_mul]
 
-end MathlibExt.NumberTheory.Wolstenholme
 
-namespace MathlibExt.NumberTheory.Wolstenholme
+/--
+[mul_sum_sq_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
+-/
+public abbrev MathlibExt.NumberTheory.Wolstenholme.mul_sum_sq_eq_zero := @_root_.mul_sum_sq_eq_zero_path
+
+
 
 /--
 [wolstenholme](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Wolstenholme.lean)
 -/
 @[path]
-lemma wolstenholme
+private lemma wolstenholme_path
   {p : ℕ}
 -- given
   (hp : p.Prime)
@@ -495,11 +593,9 @@ lemma wolstenholme
 -- imply
   ∑ k ∈ Finset.Ico 1 p, ((k : ZMod (p ^ 2))⁻¹) = 0 := by
 -- proof
-  rw [sum_inv_eq_neg_mul_sum_sq p hp h5, neg_mul,
-    mul_sum_sq_eq_zero p hp h5, neg_zero]
-
-end MathlibExt.NumberTheory.Wolstenholme
+  rw [sum_inv_eq_neg_mul_sum_sq_path p hp h5, neg_mul,
+    mul_sum_sq_eq_zero_path p hp h5, neg_zero]
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

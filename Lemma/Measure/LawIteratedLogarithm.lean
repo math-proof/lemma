@@ -1,12 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.LawIteratedLogarithm
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.LawIteratedLogarithm
 open MeasureTheory ProbabilityTheory
 open scoped ProbabilityTheory ENNReal NNReal
 open MathlibExt.Probability.LawIteratedLogarithmWanted
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 
 /--
 [lil_integral_sq_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
@@ -14,7 +15,7 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 This file proves the Hartman–Wintner law of the iterated logarithm for i.i.d. real random variables.
 -/
 @[path]
-private lemma lil_integral_sq_eq_one
+private lemma main
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : Measurable (X 0))
   (hMean : μ[X 0] = 0) (hVar : Var[X 0; μ] = 1) :
@@ -22,26 +23,36 @@ private lemma lil_integral_sq_eq_one
   rw [← hVar, variance_eq_integral hMeas.aemeasurable, hMean]
   simp
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_integral_sq_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+# Law of the iterated logarithm
+This file proves the Hartman–Wintner law of the iterated logarithm for i.i.d. real random variables.
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_integral_sq_eq_one := @_root_.main
+
+
 
 /--
 [lilScale_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilScale_nonneg (n : ℕ) : 0 ≤ lilScale n :=
+private lemma lilScale_nonneg_path (n : ℕ) : 0 ≤ lilScale n :=
 Real.sqrt_nonneg _
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilScale_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilScale_nonneg := @_root_.lilScale_nonneg_path
+
+
 
 /--
 [lil_eventually_log_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_eventually_log_eq :
+private lemma lil_eventually_log_eq_path :
   ∀ᶠ n : ℕ in Filter.atTop,
     lilLog n = Real.log (Real.log (n : ℝ)) := by
   have hloglog : Filter.Tendsto (fun n : ℕ ↦ Real.log (Real.log (n : ℝ)))
@@ -52,59 +63,75 @@ private lemma lil_eventually_log_eq :
   have h3' : 3 ≤ n := h3
   rw [lilLog, Nat.max_eq_left h3', max_eq_right hn]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_eventually_log_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_eventually_log_eq := @_root_.lil_eventually_log_eq_path
+
+
 
 /--
 [lil_eventually_scale_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_eventually_scale_eq :
+private lemma lil_eventually_scale_eq_path :
   ∀ᶠ n : ℕ in Filter.atTop,
     lilScale n = Real.sqrt
       (2 * (n : ℝ) * Real.log (Real.log (n : ℝ))) := by
-  filter_upwards [lil_eventually_log_eq] with n hn
+  filter_upwards [lil_eventually_log_eq_path] with n hn
   rw [lilScale, hn]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_eventually_scale_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_eventually_scale_eq := @_root_.lil_eventually_scale_eq_path
+
+
 
 /--
 [lilLog_one_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilLog_one_le (n : ℕ) : 1 ≤ lilLog n :=
+private lemma lilLog_one_le_path (n : ℕ) : 1 ≤ lilLog n :=
 le_max_left _ _
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilLog_one_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilLog_one_le := @_root_.lilLog_one_le_path
+
+
 
 /--
 [lil_tendsto_scale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_tendsto_scale :
+private lemma lil_tendsto_scale_path :
   Filter.Tendsto lilScale Filter.atTop Filter.atTop := by
   apply Real.tendsto_sqrt_atTop.comp
   apply Filter.tendsto_atTop_mono
     (f := fun n : ℕ ↦ 2 * (n : ℝ))
   · intro n
     have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
-    nlinarith [lilLog_one_le n]
+    nlinarith [lilLog_one_le_path n]
   · exact tendsto_natCast_atTop_atTop.const_mul_atTop (by positivity)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_tendsto_scale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_tendsto_scale := @_root_.lil_tendsto_scale_path
+
+
 
 /--
 [lilLog_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilLog_monotone : Monotone lilLog := by
+private lemma lilLog_monotone_path : Monotone lilLog := by
   intro m n hmn
   have hm : (1 : ℝ) < ((m ⊔ 3 : ℕ) : ℝ) := by
     exact_mod_cast (show 1 < m ⊔ 3 from lt_of_lt_of_le (by omega) (Nat.le_max_right _ _))
@@ -112,33 +139,41 @@ private lemma lilLog_monotone : Monotone lilLog := by
   dsimp only [lilLog]
   gcongr
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilLog_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilLog_monotone := @_root_.lilLog_monotone_path
+
+
 
 /--
 [lilScale_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilScale_monotone : Monotone lilScale := by
+private lemma lilScale_monotone_path : Monotone lilScale := by
   intro m n hmn
   rw [lilScale, lilScale]
   apply Real.sqrt_le_sqrt
   apply mul_le_mul
   · exact mul_le_mul_of_nonneg_left (by exact_mod_cast hmn) (by positivity)
-  · exact lilLog_monotone hmn
-  · exact le_trans (by positivity) (lilLog_one_le m)
+  · exact lilLog_monotone_path hmn
+  · exact le_trans (by positivity) (lilLog_one_le_path m)
   · positivity
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilScale_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilScale_monotone := @_root_.lilScale_monotone_path
+
+
 
 /--
 [lil_scale_div_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_scale_div_tendsto_zero :
+private lemma lil_scale_div_tendsto_zero_path :
   Filter.Tendsto (fun n : ℕ ↦ lilScale n / (n : ℝ)) Filter.atTop (nhds 0) := by
   have hlogdiv : Filter.Tendsto (fun n : ℕ ↦ Real.log (n : ℝ) / (n : ℝ))
     Filter.atTop (nhds 0) := by
@@ -151,33 +186,37 @@ private lemma lil_scale_div_tendsto_zero :
     Filter.atTop (nhds 0) := by
     simpa using (hlogdiv.const_mul 2).sqrt
   apply squeeze_zero'
-  · exact Filter.Eventually.of_forall fun n ↦ div_nonneg (lilScale_nonneg n) (Nat.cast_nonneg n)
-  · filter_upwards [lil_eventually_log_eq, Filter.eventually_gt_atTop 0,
+  · exact Filter.Eventually.of_forall fun n ↦ div_nonneg (lilScale_nonneg_path n) (Nat.cast_nonneg n)
+  · filter_upwards [lil_eventually_log_eq_path, Filter.eventually_gt_atTop 0,
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop 1]
     with n hlog hn hlogone
     have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
     have hll : Real.log (Real.log (n : ℝ)) ≤ Real.log (n : ℝ) :=
       Real.log_le_self (zero_le_one.trans hlogone)
-    have hleft : 0 ≤ lilScale n / (n : ℝ) := div_nonneg (lilScale_nonneg n) hn0.le
+    have hleft : 0 ≤ lilScale n / (n : ℝ) := div_nonneg (lilScale_nonneg_path n) hn0.le
     have hright : 0 ≤ Real.sqrt (2 * (Real.log (n : ℝ) / (n : ℝ))) := Real.sqrt_nonneg _
     have harg : 0 ≤ 2 * (Real.log (n : ℝ) / (n : ℝ)) := by positivity
     have hscaleArg : 0 ≤ 2 * (n : ℝ) * lilLog n := by
-      exact mul_nonneg (mul_nonneg (by positivity) hn0.le) (zero_le_one.trans (lilLog_one_le n))
+      exact mul_nonneg (mul_nonneg (by positivity) hn0.le) (zero_le_one.trans (lilLog_one_le_path n))
     rw [← (sq_le_sq₀ hleft hright)]
     rw [div_pow, lilScale, Real.sq_sqrt hscaleArg, Real.sq_sqrt harg, hlog]
     field_simp [hn0.ne']
     nlinarith
   · exact hsqrt
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_scale_div_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_scale_div_tendsto_zero := @_root_.lil_scale_div_tendsto_zero_path
+
+
 
 /--
 [lil_div_log_log_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_div_log_log_monotone :
+private lemma lil_div_log_log_monotone_path :
   MonotoneOn (fun x : ℝ ↦ x / Real.log (Real.log x))
     (Set.Ici (Real.exp (Real.exp 1))) := by
   apply StrictMonoOn.monotoneOn
@@ -222,18 +261,22 @@ private lemma lil_div_log_log_monotone :
     exact div_pos (sub_pos.2 (hinv.trans hloglogx))
       (sq_pos_of_pos (zero_lt_one.trans hloglogx))
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_div_log_log_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_div_log_log_monotone := @_root_.lil_div_log_log_monotone_path
+
+
 
 /--
 [lil_scale_div_mul_cut_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_scale_div_mul_cut_pred {δ : ℝ} {n : ℕ} (hn : 0 < n) :
+private lemma lil_scale_div_mul_cut_pred_path {δ : ℝ} {n : ℕ} (hn : 0 < n) :
   lilScale n / (n : ℝ) * lilCut δ (n - 1) = δ * √2 := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
-  have hL : 0 < lilLog n := zero_lt_one.trans_le (lilLog_one_le n)
+  have hL : 0 < lilLog n := zero_lt_one.trans_le (lilLog_one_le_path n)
   rw [lilScale, lilCut, Nat.sub_add_cancel hn]
   calc
     √(2 * (n : ℝ) * lilLog n) / (n : ℝ) *
@@ -252,15 +295,19 @@ private lemma lil_scale_div_mul_cut_pred {δ : ℝ} {n : ℕ} (hn : 0 < n) :
       rw [Real.sqrt_mul (by positivity), Real.sqrt_sq_eq_abs, abs_of_pos hn0]
     _ = δ * √2 := by field_simp [hn0.ne']
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_scale_div_mul_cut_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_scale_div_mul_cut_pred := @_root_.lil_scale_div_mul_cut_pred_path
+
+
 
 /--
 [lilCut_eventually_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilCut_eventually_mono {δ : ℝ} (hδ : 0 ≤ δ) :
+private lemma lilCut_eventually_mono_path {δ : ℝ} (hδ : 0 ≤ δ) :
   ∀ᶠ m : ℕ in Filter.atTop, ∀ n, m ≤ n → lilCut δ m ≤ lilCut δ n := by
   have hloglog : Filter.Tendsto (fun n : ℕ ↦ Real.log (Real.log (n : ℝ)))
     Filter.atTop Filter.atTop :=
@@ -295,18 +342,22 @@ private lemma lilCut_eventually_mono {δ : ℝ} (hδ : 0 ≤ δ) :
   rw [lilCut, lilCut, hmdef, hndef]
   apply mul_le_mul_of_nonneg_left _ hδ
   apply Real.sqrt_le_sqrt
-  exact lil_div_log_log_monotone (hmE.trans (by norm_num))
+  exact lil_div_log_log_monotone_path (hmE.trans (by norm_num))
     ((hmE.trans (by norm_num)).trans hmn') hmn'
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilCut_eventually_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilCut_eventually_mono := @_root_.lilCut_eventually_mono_path
+
+
 
 /--
 [lil_inv_sqrt_le_three_sub_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_inv_sqrt_le_three_sub_sqrt {j : ℕ} (hj : 1 ≤ j) :
+private lemma lil_inv_sqrt_le_three_sub_sqrt_path {j : ℕ} (hj : 1 ≤ j) :
   (√(j : ℝ))⁻¹ ≤ 3 * (√(j + 1 : ℕ) - √j) := by
   have hj0 : (0 : ℝ) < (j : ℝ) := by exact_mod_cast (zero_lt_one.trans_le hj)
   have hj1 : (j + 1 : ℕ) ≤ 4 * j := by omega
@@ -334,15 +385,19 @@ private lemma lil_inv_sqrt_le_three_sub_sqrt {j : ℕ} (hj : 1 ≤ j) :
       linarith
     _ = 3 * (√(j + 1 : ℕ) - √j) * √j := by ring
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_inv_sqrt_le_three_sub_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_inv_sqrt_le_three_sub_sqrt := @_root_.lil_inv_sqrt_le_three_sub_sqrt_path
+
+
 
 /--
 [lil_sum_range_inv_sqrt_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_sum_range_inv_sqrt_le (n : ℕ) :
+private lemma lil_sum_range_inv_sqrt_le_path (n : ℕ) :
   ∑ j ∈ Finset.range n, (√(j : ℝ))⁻¹ ≤ 3 * √n := by
   obtain rfl | hn := n
   · simp
@@ -357,7 +412,7 @@ private lemma lil_sum_range_inv_sqrt_le (n : ℕ) :
       ∑ j ∈ Finset.Ico 1 (hn + 1),
         3 * (√(j + 1 : ℕ) - √j) := by
       gcongr with j hj
-      exact lil_inv_sqrt_le_three_sub_sqrt (Finset.mem_Ico.1 hj).1
+      exact lil_inv_sqrt_le_three_sub_sqrt_path (Finset.mem_Ico.1 hj).1
     _ = 3 * (√(hn + 1 : ℕ) - √1) := by
       rw [← Finset.mul_sum]
       congr 1
@@ -366,15 +421,19 @@ private lemma lil_sum_range_inv_sqrt_le (n : ℕ) :
     _ ≤ 3 * √(hn + 1 : ℕ) := by
       nlinarith [Real.sqrt_nonneg (hn + 1 : ℕ), Real.sqrt_nonneg 1]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_sum_range_inv_sqrt_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_sum_range_inv_sqrt_le := @_root_.lil_sum_range_inv_sqrt_le_path
+
+
 
 /--
 [lil_eventually_log_le_quarter_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_eventually_log_le_quarter_sqrt :
+private lemma lil_eventually_log_le_quarter_sqrt_path :
   ∀ᶠ n : ℕ in Filter.atTop, lilLog n ≤ √n / 4 := by
   have hsqrt : (fun n : ℕ ↦ Real.log (n : ℝ)) =o[Filter.atTop]
     (fun n : ℕ ↦ √(n : ℝ)) := by
@@ -386,7 +445,7 @@ private lemma lil_eventually_log_le_quarter_sqrt :
   have hlog : Filter.Tendsto (fun n : ℕ ↦ Real.log (n : ℝ))
     Filter.atTop Filter.atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
-  filter_upwards [lil_eventually_log_eq,
+  filter_upwards [lil_eventually_log_eq_path,
     (Asymptotics.isLittleO_iff.1 hsqrt (show 0 < (4 : ℝ)⁻¹ by positivity)),
     (Filter.tendsto_atTop.1 hlog 1)] with n hn hbound hlogn
   have hnpos : (0 : ℝ) < n := by
@@ -404,15 +463,19 @@ private lemma lil_eventually_log_le_quarter_sqrt :
       simpa only [Real.norm_eq_abs, abs_of_nonneg hlogpos.le,
         abs_of_nonneg (Real.sqrt_nonneg _), inv_mul_eq_div] using hbound
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_eventually_log_le_quarter_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_eventually_log_le_quarter_sqrt := @_root_.lil_eventually_log_le_quarter_sqrt_path
+
+
 
 /--
 [lil_inv_scale_le_inv_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_inv_scale_le_inv_sqrt (j : ℕ) :
+private lemma lil_inv_scale_le_inv_sqrt_path (j : ℕ) :
   (lilScale j)⁻¹ ≤ (√(j : ℝ))⁻¹ := by
   obtain rfl | j := j
   · simp [lilScale]
@@ -420,28 +483,32 @@ private lemma lil_inv_scale_le_inv_sqrt (j : ℕ) :
   have hs : 0 < lilScale (j + 1) := by
     rw [lilScale]
     exact Real.sqrt_pos.2 <| mul_pos (mul_pos (by positivity) hj)
-      (lt_of_lt_of_le zero_lt_one (lilLog_one_le _))
+      (lt_of_lt_of_le zero_lt_one (lilLog_one_le_path _))
   apply (inv_le_inv₀ hs (Real.sqrt_pos.2 hj)).2
   rw [lilScale]
   apply Real.sqrt_le_sqrt
-  nlinarith [lilLog_one_le (j + 1)]
+  nlinarith [lilLog_one_le_path (j + 1)]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_inv_scale_le_inv_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_inv_scale_le_inv_sqrt := @_root_.lil_inv_scale_le_inv_sqrt_path
+
+
 
 /--
 [lil_inv_scale_le_inv_sqrt_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_inv_scale_le_inv_sqrt_mul {j n : ℕ} (hj : 0 < j)
+private lemma lil_inv_scale_le_inv_sqrt_mul_path {j n : ℕ} (hj : 0 < j)
   (hnL : 0 < lilLog n) (hL : lilLog n ≤ 2 * lilLog j) :
   (lilScale j)⁻¹ ≤ (√(j : ℝ))⁻¹ * (√(lilLog n))⁻¹ := by
   have hjr : (0 : ℝ) < j := by exact_mod_cast hj
   have hs : 0 < lilScale j := by
     rw [lilScale]
     exact Real.sqrt_pos.2 <| mul_pos (mul_pos (by positivity) hjr)
-      (lt_of_lt_of_le zero_lt_one (lilLog_one_le _))
+      (lt_of_lt_of_le zero_lt_one (lilLog_one_le_path _))
   have hp : 0 < √((j : ℝ) * lilLog n) :=
     Real.sqrt_pos.2 (mul_pos hjr hnL)
   rw [← mul_inv, ← Real.sqrt_mul (Nat.cast_nonneg j)]
@@ -450,15 +517,19 @@ private lemma lil_inv_scale_le_inv_sqrt_mul {j n : ℕ} (hj : 0 < j)
   apply Real.sqrt_le_sqrt
   nlinarith
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_inv_scale_le_inv_sqrt_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_inv_scale_le_inv_sqrt_mul := @_root_.lil_inv_scale_le_inv_sqrt_mul_path
+
+
 
 /--
 [lil_eventually_log_le_two_log_after_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_eventually_log_le_two_log_after_sqrt :
+private lemma lil_eventually_log_le_two_log_after_sqrt_path :
   ∀ᶠ n : ℕ in Filter.atTop, ∀ j,
     ⌈√(n : ℝ)⌉₊ ≤ j → lilLog n ≤ 2 * lilLog j := by
   have hloglog : Filter.Tendsto (fun n : ℕ ↦ Real.log (Real.log (n : ℝ)))
@@ -468,7 +539,7 @@ private lemma lil_eventually_log_le_two_log_after_sqrt :
   have hsqrt : Filter.Tendsto (fun n : ℕ ↦ √(n : ℝ))
     Filter.atTop Filter.atTop :=
     Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
-  filter_upwards [lil_eventually_log_eq,
+  filter_upwards [lil_eventually_log_eq_path,
     (Filter.tendsto_atTop.1 hloglog (2 * (Real.log 2 + 1))),
     (Filter.tendsto_atTop.1 hsqrt 3)] with n hn hnL hsqrt3
   intro j hj
@@ -497,28 +568,32 @@ private lemma lil_eventually_log_le_two_log_after_sqrt :
   rw [hn, hjdef]
   nlinarith [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2)]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_eventually_log_le_two_log_after_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_eventually_log_le_two_log_after_sqrt := @_root_.lil_eventually_log_le_two_log_after_sqrt_path
+
+
 
 /--
 [lil_eventually_sum_inv_scale_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_eventually_sum_inv_scale_le :
+private lemma lil_eventually_sum_inv_scale_le_path :
   ∀ᶠ n : ℕ in Filter.atTop,
     ∑ j ∈ Finset.range n, (lilScale j)⁻¹ ≤
       6 * √((n : ℝ) / lilLog n) := by
   have hsqrt : Filter.Tendsto (fun n : ℕ ↦ √(n : ℝ))
     Filter.atTop Filter.atTop :=
     Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
-  filter_upwards [lil_eventually_log_le_quarter_sqrt,
-    lil_eventually_log_le_two_log_after_sqrt,
+  filter_upwards [lil_eventually_log_le_quarter_sqrt_path,
+    lil_eventually_log_le_two_log_after_sqrt_path,
     (Filter.tendsto_atTop.1 hsqrt 1)] with n hlog hlogAfter hsqrt1
   let k : ℕ := ⌈√(n : ℝ)⌉₊
   have hklt : (k : ℝ) < √n + 1 := Nat.ceil_lt_add_one (Real.sqrt_nonneg _)
   have hk2 : (k : ℝ) ≤ 2 * √n := by linarith
-  have hLpos : 0 < lilLog n := lt_of_lt_of_le zero_lt_one (lilLog_one_le n)
+  have hLpos : 0 < lilLog n := lt_of_lt_of_le zero_lt_one (lilLog_one_le_path n)
   have hmul : (k : ℝ) * lilLog n ≤ (n : ℝ) := by
     calc
       (k : ℝ) * lilLog n ≤ (2 * √n) * (√n / 4) :=
@@ -531,7 +606,7 @@ private lemma lil_eventually_sum_inv_scale_le :
     calc
       (k : ℝ) = (k : ℝ) * 1 := by ring
       _ ≤ (k : ℝ) * lilLog n :=
-        mul_le_mul_of_nonneg_left (lilLog_one_le n) (Nat.cast_nonneg k)
+        mul_le_mul_of_nonneg_left (lilLog_one_le_path n) (Nat.cast_nonneg k)
       _ ≤ (n : ℝ) := hmul
   have hkn : k ≤ n := by exact_mod_cast hkcast
   have hkpos : 0 < k := by
@@ -544,8 +619,8 @@ private lemma lil_eventually_sum_inv_scale_le :
         ∑ j ∈ Finset.range k, (√(j : ℝ))⁻¹ := by
         apply Finset.sum_le_sum
         intro j _
-        exact lil_inv_scale_le_inv_sqrt j
-      _ ≤ 3 * √k := lil_sum_range_inv_sqrt_le k
+        exact lil_inv_scale_le_inv_sqrt_path j
+      _ ≤ 3 * √k := lil_sum_range_inv_sqrt_le_path k
       _ ≤ 3 * √((n : ℝ) / lilLog n) := by
         gcongr
   have hsecond : ∑ j ∈ Finset.Ico k n, (lilScale j)⁻¹ ≤
@@ -555,7 +630,7 @@ private lemma lil_eventually_sum_inv_scale_le :
         ∑ j ∈ Finset.Ico k n,
           (√(j : ℝ))⁻¹ * (√(lilLog n))⁻¹ := by
         gcongr with j hj
-        exact lil_inv_scale_le_inv_sqrt_mul
+        exact lil_inv_scale_le_inv_sqrt_mul_path
           (hkpos.trans_le (Finset.mem_Ico.1 hj).1) hLpos
           (hlogAfter j (Finset.mem_Ico.1 hj).1)
       _ = (∑ j ∈ Finset.Ico k n, (√(j : ℝ))⁻¹) *
@@ -570,7 +645,7 @@ private lemma lil_eventually_sum_inv_scale_le :
           positivity
       _ ≤ (3 * √n) * (√(lilLog n))⁻¹ := by
         gcongr
-        exact lil_sum_range_inv_sqrt_le n
+        exact lil_sum_range_inv_sqrt_le_path n
       _ = 3 * √((n : ℝ) / lilLog n) := by
         rw [Real.sqrt_div (Nat.cast_nonneg n)]
         simp only [div_eq_mul_inv]
@@ -578,30 +653,38 @@ private lemma lil_eventually_sum_inv_scale_le :
   rw [← Finset.sum_range_add_sum_Ico _ hkn]
   linarith
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_eventually_sum_inv_scale_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_eventually_sum_inv_scale_le := @_root_.lil_eventually_sum_inv_scale_le_path
+
+
 
 /--
 [lil_abs_sub_truncation_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_abs_sub_truncation_le (x A : ℝ) :
+private lemma lil_abs_sub_truncation_le_path (x A : ℝ) :
   |x - truncation id A x| ≤ |x| := by
   simp only [truncation, Set.indicator, Function.comp_apply, id_eq]
   split_ifs
   · simp
   · simp
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_abs_sub_truncation_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_abs_sub_truncation_le := @_root_.lil_abs_sub_truncation_le_path
+
+
 
 /--
 [lil_sum_truncation_tail_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_sum_truncation_tail_le {δ : ℝ} (hδ : 0 < δ) {N n : ℕ}
+private lemma lil_sum_truncation_tail_le_path {δ : ℝ} (hδ : 0 < δ) {N n : ℕ}
   (hsum : ∀ m, N ≤ m →
     ∑ j ∈ Finset.range m, (lilScale j)⁻¹ ≤
       6 * Real.sqrt ((m : ℝ) / lilLog m)) (x : ℝ) :
@@ -610,8 +693,8 @@ private lemma lil_sum_truncation_tail_le {δ : ℝ} (hδ : 0 < δ) {N n : ℕ}
     |x| * (∑ j ∈ Finset.range N, (lilScale j)⁻¹) + 6 * x ^ 2 / δ := by
   have hterm_nonneg : ∀ j,
     0 ≤ |x - truncation id (lilCut δ j) x| / lilScale j := fun j ↦
-    div_nonneg (abs_nonneg _) (lilScale_nonneg j)
-  have hinv_nonneg : ∀ j, 0 ≤ (lilScale j)⁻¹ := fun j ↦ inv_nonneg.2 (lilScale_nonneg j)
+    div_nonneg (abs_nonneg _) (lilScale_nonneg_path j)
+  have hinv_nonneg : ∀ j, 0 ≤ (lilScale j)⁻¹ := fun j ↦ inv_nonneg.2 (lilScale_nonneg_path j)
   by_cases hn : n ≤ N
   · calc
     ∑ j ∈ Finset.range n, |x - truncation id (lilCut δ j) x| / lilScale j ≤
@@ -625,7 +708,7 @@ private lemma lil_sum_truncation_tail_le {δ : ℝ} (hδ : 0 < δ) {N n : ℕ}
       rw [Finset.mul_sum]
       gcongr with j hj
       rw [div_eq_mul_inv]
-      exact mul_le_mul_of_nonneg_right (lil_abs_sub_truncation_le x _) (hinv_nonneg j)
+      exact mul_le_mul_of_nonneg_right (lil_abs_sub_truncation_le_path x _) (hinv_nonneg j)
     _ ≤ |x| * (∑ j ∈ Finset.range N, (lilScale j)⁻¹) + 6 * x ^ 2 / δ := by
       exact le_add_of_nonneg_right (div_nonneg (mul_nonneg (by norm_num) (sq_nonneg x)) hδ.le)
   · have hNn : N ≤ n := le_of_not_ge hn
@@ -645,7 +728,7 @@ private lemma lil_sum_truncation_tail_le {δ : ℝ} (hδ : 0 < δ) {N n : ℕ}
             gcongr with j hj
             split_ifs with hcut
             · rw [div_eq_mul_inv]
-              exact mul_le_mul_of_nonneg_right (lil_abs_sub_truncation_le x _)
+              exact mul_le_mul_of_nonneg_right (lil_abs_sub_truncation_le_path x _)
                 (hinv_nonneg j)
             · have hx : |x| < lilCut δ j := lt_of_not_ge hcut
               rw [truncation_eq_self hx, id_eq, sub_self, abs_zero, zero_div]
@@ -693,31 +776,39 @@ private lemma lil_sum_truncation_tail_le {δ : ℝ} (hδ : 0 < δ) {N n : ℕ}
         · rw [Finset.mul_sum]
           gcongr with j hj
           rw [div_eq_mul_inv]
-          exact mul_le_mul_of_nonneg_right (lil_abs_sub_truncation_le x _)
+          exact mul_le_mul_of_nonneg_right (lil_abs_sub_truncation_le_path x _)
             (hinv_nonneg j)
         · exact hsuffix
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_sum_truncation_tail_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_sum_truncation_tail_le := @_root_.lil_sum_truncation_tail_le_path
+
+
 
 /--
 [lilTailTerm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilTailTerm_nonneg (δ : ℝ) (j : ℕ) (x : ℝ) :
+private lemma lilTailTerm_nonneg_path (δ : ℝ) (j : ℕ) (x : ℝ) :
   0 ≤ lilTailTerm δ j x :=
-div_nonneg (abs_nonneg _) (lilScale_nonneg j)
+div_nonneg (abs_nonneg _) (lilScale_nonneg_path j)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilTailTerm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilTailTerm_nonneg := @_root_.lilTailTerm_nonneg_path
+
+
 
 /--
 [lilTailTerm_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilTailTerm_measurable (δ : ℝ) (j : ℕ) :
+private lemma lilTailTerm_measurable_path (δ : ℝ) (j : ℕ) :
   Measurable (lilTailTerm δ j) := by
   have htrunc : Measurable (truncation id (lilCut δ j)) := by
     unfold truncation
@@ -727,69 +818,85 @@ private lemma lilTailTerm_measurable (δ : ℝ) (j : ℕ) :
   simpa only [Real.norm_eq_abs, Pi.sub_apply, id_eq] using
     (measurable_id.sub htrunc).norm.div_const (lilScale j)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilTailTerm_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilTailTerm_measurable := @_root_.lilTailTerm_measurable_path
+
+
 
 /--
 [lilTailTerm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilTailTerm_le (δ : ℝ) (j : ℕ) (x : ℝ) :
+private lemma lilTailTerm_le_path (δ : ℝ) (j : ℕ) (x : ℝ) :
   lilTailTerm δ j x ≤ |x| * (lilScale j)⁻¹ := by
   rw [lilTailTerm, div_eq_mul_inv]
-  exact mul_le_mul_of_nonneg_right (lil_abs_sub_truncation_le x _)
-    (inv_nonneg.2 (lilScale_nonneg j))
+  exact mul_le_mul_of_nonneg_right (lil_abs_sub_truncation_le_path x _)
+    (inv_nonneg.2 (lilScale_nonneg_path j))
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilTailTerm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilTailTerm_le := @_root_.lilTailTerm_le_path
+
+
 
 /--
 [lil_summable_tailTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_summable_tailTerm {δ : ℝ} (hδ : 0 < δ) (x : ℝ) :
+private lemma lil_summable_tailTerm_path {δ : ℝ} (hδ : 0 < δ) (x : ℝ) :
   Summable (fun j ↦ lilTailTerm δ j x) := by
-  have hEventually := lil_eventually_sum_inv_scale_le
+  have hEventually := lil_eventually_sum_inv_scale_le_path
   rw [Filter.eventually_atTop] at hEventually
   obtain ⟨N, hN⟩ := hEventually
   refine summable_of_sum_range_le
     (c := |x| * (∑ j ∈ Finset.range N, (lilScale j)⁻¹) + 6 * x ^ 2 / δ)
-    (fun j ↦ lilTailTerm_nonneg δ j x) ?_
+    (fun j ↦ lilTailTerm_nonneg_path δ j x) ?_
   intro n
-  simpa only [lilTailTerm] using lil_sum_truncation_tail_le hδ hN x (n := n)
+  simpa only [lilTailTerm] using lil_sum_truncation_tail_le_path hδ hN x (n := n)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_summable_tailTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_summable_tailTerm := @_root_.lil_summable_tailTerm_path
+
+
 
 /--
 [lil_tailTerm_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_tailTerm_integrable
+private lemma lil_tailTerm_integrable_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   {f : Ω → ℝ} (hfMeas : Measurable f) (hfInt : Integrable f μ)
   (δ : ℝ) (j : ℕ) :
   Integrable (fun ω ↦ lilTailTerm δ j (f ω)) μ := by
   have hdom : Integrable (fun ω ↦ |f ω| * (lilScale j)⁻¹) μ := by
     simpa only [Real.norm_eq_abs] using hfInt.norm.mul_const (lilScale j)⁻¹
-  apply hdom.mono' ((lilTailTerm_measurable δ j).comp hfMeas).aestronglyMeasurable
+  apply hdom.mono' ((lilTailTerm_measurable_path δ j).comp hfMeas).aestronglyMeasurable
   filter_upwards with ω
   change |lilTailTerm δ j (f ω)| ≤ |f ω| * (lilScale j)⁻¹
-  rw [abs_of_nonneg (lilTailTerm_nonneg δ j (f ω))]
-  exact lilTailTerm_le δ j (f ω)
+  rw [abs_of_nonneg (lilTailTerm_nonneg_path δ j (f ω))]
+  exact lilTailTerm_le_path δ j (f ω)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_tailTerm_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_tailTerm_integrable := @_root_.lil_tailTerm_integrable_path
+
+
 
 /--
 [lil_summable_integral_tailTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_summable_integral_tailTerm
+private lemma lil_summable_integral_tailTerm_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -798,7 +905,7 @@ private lemma lil_summable_integral_tailTerm
   Summable (fun j ↦ ∫ ω, lilTailTerm δ j (X j ω) ∂μ) := by
   have hsq : Integrable (fun ω ↦ X 0 ω ^ 2) μ :=
     (memLp_two_iff_integrable_sq (hMeas 0).aestronglyMeasurable).1 hMemLp
-  have hEventually := lil_eventually_sum_inv_scale_le
+  have hEventually := lil_eventually_sum_inv_scale_le_path
   rw [Filter.eventually_atTop] at hEventually
   obtain ⟨N, hN⟩ := hEventually
   let C := ∑ j ∈ Finset.range N, (lilScale j)⁻¹
@@ -813,47 +920,51 @@ private lemma lil_summable_integral_tailTerm
     exact hfirst.add hsecond
   refine summable_of_sum_range_le
     (c := ∫ ω, bound ω ∂μ)
-    (fun j ↦ integral_nonneg fun ω ↦ lilTailTerm_nonneg δ j (X j ω)) ?_
+    (fun j ↦ integral_nonneg fun ω ↦ lilTailTerm_nonneg_path δ j (X j ω)) ?_
   intro n
   have htermInt : ∀ j ∈ Finset.range n,
     Integrable (fun ω ↦ lilTailTerm δ j (X 0 ω)) μ := by
     intro j _
-    exact lil_tailTerm_integrable (hMeas 0) hInt δ j
+    exact lil_tailTerm_integrable_path (hMeas 0) hInt δ j
   calc
     ∑ j ∈ Finset.range n, ∫ ω, lilTailTerm δ j (X j ω) ∂μ =
       ∑ j ∈ Finset.range n, ∫ ω, lilTailTerm δ j (X 0 ω) ∂μ := by
       apply Finset.sum_congr rfl
       intro j _
       simpa only [Function.comp_apply] using
-        ((hIdent j).comp (lilTailTerm_measurable δ j)).integral_eq
+        ((hIdent j).comp (lilTailTerm_measurable_path δ j)).integral_eq
     _ = ∫ ω, ∑ j ∈ Finset.range n, lilTailTerm δ j (X 0 ω) ∂μ := by
       exact (integral_finsetSum (Finset.range n) htermInt).symm
     _ ≤ ∫ ω, bound ω ∂μ := by
       apply integral_mono_ae (integrable_finsetSum (Finset.range n) htermInt) hbound
       filter_upwards with ω
       simpa only [lilTailTerm, bound, C] using
-        lil_sum_truncation_tail_le hδ hN (X 0 ω) (n := n)
+        lil_sum_truncation_tail_le_path hδ hN (X 0 ω) (n := n)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_summable_integral_tailTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_summable_integral_tailTerm := @_root_.lil_summable_integral_tailTerm_path
+
+
 
 /--
 [lil_ae_summable_tailTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_ae_summable_tailTerm
+private lemma lil_ae_summable_tailTerm_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
   (hInt : Integrable (X 0) μ) (hMemLp : MemLp (X 0) 2 μ)
   {δ : ℝ} (hδ : 0 < δ) :
   ∀ᵐ ω ∂μ, Summable (fun j ↦ lilTailTerm δ j (X j ω)) := by
-  have hIntegral := lil_summable_integral_tailTerm X hMeas hIdent hInt hMemLp hδ
+  have hIntegral := lil_summable_integral_tailTerm_path X hMeas hIdent hInt hMemLp hδ
   let f := fun j ω ↦ lilTailTerm δ j (X j ω)
   have hfInt : ∀ j, Integrable (f j) μ := by
     intro j
-    exact lil_tailTerm_integrable (hMeas j) ((hIdent j).integrable_iff.mpr hInt) δ j
+    exact lil_tailTerm_integrable_path (hMeas j) ((hIdent j).integrable_iff.mpr hInt) δ j
   have hnorm : ∀ j, eLpNorm (f j) 1 μ = ENNReal.ofReal (∫ ω, f j ω ∂μ) := by
     intro j
     rw [eLpNorm_one_eq_lintegral_enorm (hfInt j).aestronglyMeasurable]
@@ -862,31 +973,35 @@ private lemma lil_ae_summable_tailTerm
         apply lintegral_congr
         intro ω
         rw [← ofReal_norm, Real.norm_eq_abs,
-          abs_of_nonneg (lilTailTerm_nonneg δ j (X j ω))]
+          abs_of_nonneg (lilTailTerm_nonneg_path δ j (X j ω))]
       _ = ENNReal.ofReal (∫ ω, f j ω ∂μ) :=
         (ofReal_integral_eq_lintegral_ofReal (hfInt j)
-          (Filter.Eventually.of_forall fun ω ↦ lilTailTerm_nonneg δ j (X j ω))).symm
+          (Filter.Eventually.of_forall fun ω ↦ lilTailTerm_nonneg_path δ j (X j ω))).symm
   have hLp : ∑' j, eLpNorm (f j) 1 μ ≠ ∞ := by
     simp_rw [hnorm]
     exact hIntegral.tsum_ofReal_ne_top
   filter_upwards [summable_norm_of_tsum_eLpNorm_ne_top (p := (1 : ENNReal)) le_rfl hLp] with ω hω
-  simpa only [f, Real.norm_eq_abs, abs_of_nonneg (lilTailTerm_nonneg δ _ _)] using hω
+  simpa only [f, Real.norm_eq_abs, abs_of_nonneg (lilTailTerm_nonneg_path δ _ _)] using hω
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_ae_summable_tailTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_ae_summable_tailTerm := @_root_.lil_ae_summable_tailTerm_path
+
+
 
 /--
 [lil_kronecker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_kronecker (a : ℕ → ℝ)
+private lemma lil_kronecker_path (a : ℕ → ℝ)
   (h : Summable (fun j ↦ |a j| / lilScale j)) :
   Filter.Tendsto (fun n ↦ (∑ j ∈ Finset.range n, a j) / lilScale n)
     Filter.atTop (nhds 0) := by
   let f := fun j ↦ |a j| / lilScale j
   have hf_nonneg : ∀ j, 0 ≤ f j := fun j ↦
-    div_nonneg (abs_nonneg _) (lilScale_nonneg j)
+    div_nonneg (abs_nonneg _) (lilScale_nonneg_path j)
   have hpartial := h.tendsto_sum_tsum_nat
   have htail : Filter.Tendsto (fun N ↦ ∑' i, f (i + N)) Filter.atTop (nhds 0) := by
     have hpartial' : Filter.Tendsto (fun n ↦ ∑ i ∈ Finset.range n, f i)
@@ -923,7 +1038,7 @@ private lemma lil_kronecker (a : ℕ → ℝ)
   have hscale : 0 < lilScale n := by
     rw [lilScale]
     exact Real.sqrt_pos.2 <| mul_pos (mul_pos (by positivity) (by exact_mod_cast hnpos))
-      (lt_of_lt_of_le zero_lt_one (lilLog_one_le n))
+      (lt_of_lt_of_le zero_lt_one (lilLog_one_le_path n))
   have hearlyN : |∑ j ∈ Finset.range N', a j| / lilScale n < ε / 2 := by
     simpa only [Real.dist_eq, sub_zero,
       abs_of_nonneg (div_nonneg (abs_nonneg _) hscale.le)] using hM n hMn
@@ -944,13 +1059,13 @@ private lemma lil_kronecker (a : ℕ → ℝ)
       have hjpos : 0 < j := hN'pos.trans_le (Finset.mem_Ico.1 hj).1
       rw [lilScale]
       exact Real.sqrt_pos.2 <| mul_pos (mul_pos (by positivity) (by exact_mod_cast hjpos))
-        (lt_of_lt_of_le zero_lt_one (lilLog_one_le j))
+        (lt_of_lt_of_le zero_lt_one (lilLog_one_le_path j))
     calc
       |a j| = f j * lilScale j := by
         dsimp only [f]
         rw [div_mul_cancel₀ _ hsj.ne']
       _ ≤ f j * lilScale n := by
-        exact mul_le_mul_of_nonneg_left (lilScale_monotone hjn) (hf_nonneg j)
+        exact mul_le_mul_of_nonneg_left (lilScale_monotone_path hjn) (hf_nonneg j)
   rw [Real.dist_eq, sub_zero, abs_div, abs_of_pos hscale,
     ← Finset.sum_range_add_sum_Ico _ hNn]
   calc
@@ -969,28 +1084,36 @@ private lemma lil_kronecker (a : ℕ → ℝ)
     _ < ε / 2 + ε / 2 := add_lt_add hearlyN htailN
     _ = ε := by ring
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_kronecker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_kronecker := @_root_.lil_kronecker_path
+
+
 
 /--
 [lil_tailTerm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_tailTerm_eq
+private lemma lil_tailTerm_eq_path
   {Ω : Type*} (X : ℕ → Ω → ℝ) (δ : ℝ) (j : ℕ) (ω : Ω) :
   lilTailTerm δ j (X j ω) = |lilRemainder X δ j ω| / lilScale j := by
   rfl
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_tailTerm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_tailTerm_eq := @_root_.lil_tailTerm_eq_path
+
+
 
 /--
 [lil_ae_remainder_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_ae_remainder_tendsto
+private lemma lil_ae_remainder_tendsto_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -999,31 +1122,35 @@ private lemma lil_ae_remainder_tendsto
   ∀ᵐ ω ∂μ, Filter.Tendsto
     (fun n ↦ (∑ j ∈ Finset.range n, lilRemainder X δ j ω) / lilScale n)
     Filter.atTop (nhds 0) := by
-  filter_upwards [lil_ae_summable_tailTerm X hMeas hIdent hInt hMemLp hδ] with ω hω
-  apply lil_kronecker
-  simpa only [lil_tailTerm_eq] using hω
+  filter_upwards [lil_ae_summable_tailTerm_path X hMeas hIdent hInt hMemLp hδ] with ω hω
+  apply lil_kronecker_path
+  simpa only [lil_tailTerm_eq_path] using hω
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_ae_remainder_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_ae_remainder_tendsto := @_root_.lil_ae_remainder_tendsto_path
+
+
 
 /--
 [lil_summable_mean_remainder](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_summable_mean_remainder
+private lemma lil_summable_mean_remainder_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
   (hInt : Integrable (X 0) μ) (hMemLp : MemLp (X 0) 2 μ)
   {δ : ℝ} (hδ : 0 < δ) :
   Summable (fun j ↦ |∫ ω, lilRemainder X δ j ω ∂μ| / lilScale j) := by
-  have hIntegral := lil_summable_integral_tailTerm X hMeas hIdent hInt hMemLp hδ
+  have hIntegral := lil_summable_integral_tailTerm_path X hMeas hIdent hInt hMemLp hδ
   apply Summable.of_nonneg_of_le
   · intro j
-    exact div_nonneg (abs_nonneg _) (lilScale_nonneg j)
+    exact div_nonneg (abs_nonneg _) (lilScale_nonneg_path j)
   · intro j
-    have hinv : 0 ≤ (lilScale j)⁻¹ := inv_nonneg.2 (lilScale_nonneg j)
+    have hinv : 0 ≤ (lilScale j)⁻¹ := inv_nonneg.2 (lilScale_nonneg_path j)
     calc
       |∫ ω, lilRemainder X δ j ω ∂μ| / lilScale j =
         ‖∫ ω, lilRemainder X δ j ω ∂μ‖ * (lilScale j)⁻¹ := by
@@ -1034,18 +1161,22 @@ private lemma lil_summable_mean_remainder
         rw [← integral_mul_const]
         apply integral_congr_ae
         filter_upwards with ω
-        rw [Real.norm_eq_abs, lil_tailTerm_eq, div_eq_mul_inv]
+        rw [Real.norm_eq_abs, lil_tailTerm_eq_path, div_eq_mul_inv]
   · exact hIntegral
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_summable_mean_remainder](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_summable_mean_remainder := @_root_.lil_summable_mean_remainder_path
+
+
 
 /--
 [lil_mean_remainder_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_mean_remainder_tendsto
+private lemma lil_mean_remainder_tendsto_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -1054,17 +1185,21 @@ private lemma lil_mean_remainder_tendsto
   Filter.Tendsto
     (fun n ↦ (∑ j ∈ Finset.range n, ∫ ω, lilRemainder X δ j ω ∂μ) / lilScale n)
     Filter.atTop (nhds 0) :=
-lil_kronecker _ (lil_summable_mean_remainder X hMeas hIdent hInt hMemLp hδ)
+lil_kronecker_path _ (lil_summable_mean_remainder_path X hMeas hIdent hInt hMemLp hδ)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_mean_remainder_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_mean_remainder_tendsto := @_root_.lil_mean_remainder_tendsto_path
+
+
 
 /--
 [lil_exp_le_quadratic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_exp_le_quadratic {x ρ : ℝ} (hρ1 : ρ ≤ 1)
+private lemma lil_exp_le_quadratic_path {x ρ : ℝ} (hρ1 : ρ ≤ 1)
   (hx : |x| ≤ ρ) :
   Real.exp x ≤ 1 + x + ((1 : ℝ) / 2 + 2 * ρ / 9) * x ^ 2 := by
   have hx1 : |x| ≤ 1 := hx.trans hρ1
@@ -1079,15 +1214,19 @@ private lemma lil_exp_le_quadratic {x ρ : ℝ} (hρ1 : ρ ≤ 1)
       _ ≤ ρ * x ^ 2 := mul_le_mul_of_nonneg_right hx (sq_nonneg x)
   nlinarith
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_exp_le_quadratic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_exp_le_quadratic := @_root_.lil_exp_le_quadratic_path
+
+
 
 /--
 [lil_mgf_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_mgf_le
+private lemma lil_mgf_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   {f : Ω → ℝ} (hfMeas : Measurable f) (hfInt : Integrable f μ)
   (hfsqInt : Integrable (fun ω ↦ f ω ^ 2) μ)
@@ -1125,7 +1264,7 @@ private lemma lil_mgf_le
       ∫ ω, (1 + t * f ω + A * (t * f ω) ^ 2) ∂μ := by
       apply integral_mono_ae hexpInt hpolyInt
       filter_upwards with ω
-      exact lil_exp_le_quadratic hρ1 (htf ω)
+      exact lil_exp_le_quadratic_path hρ1 (htf ω)
     _ = 1 + A * t ^ 2 * (∫ ω, f ω ^ 2 ∂μ) := by
       have hfun : (fun ω ↦ 1 + t * f ω + A * (t * f ω) ^ 2) =
         (fun _ : Ω ↦ (1 : ℝ)) + (fun ω ↦ t * f ω) +
@@ -1151,89 +1290,113 @@ private lemma lil_mgf_le
           mul_le_mul_of_nonneg_left hsecond (mul_nonneg hA (sq_nonneg t))
     _ ≤ Real.exp (A * t ^ 2) := by simpa [add_comm] using Real.add_one_le_exp (A * t ^ 2)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_mgf_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_mgf_le := @_root_.lil_mgf_le_path
+
+
 
 /--
 [lilTruncated_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilTruncated_measurable
+private lemma lilTruncated_measurable_path
   {Ω : Type*} [MeasurableSpace Ω] (X : ℕ → Ω → ℝ)
   (hMeas : ∀ j, Measurable (X j)) (δ : ℝ) (j : ℕ) :
   Measurable (lilTruncated X δ j) := by
   unfold lilTruncated truncation
   exact (measurable_id.indicator measurableSet_Ioc).comp (hMeas j)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilTruncated_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilTruncated_measurable := @_root_.lilTruncated_measurable_path
+
+
 
 /--
 [lilTruncated_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilTruncated_integrable
+private lemma lilTruncated_integrable_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j)) (δ : ℝ) (j : ℕ) :
   Integrable (lilTruncated X δ j) μ :=
 (hMeas j).aestronglyMeasurable.integrable_truncation
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilTruncated_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilTruncated_integrable := @_root_.lilTruncated_integrable_path
+
+
 
 /--
 [lilCentered_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilCentered_measurable
+private lemma lilCentered_measurable_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j)) (δ : ℝ) (j : ℕ) :
   Measurable (lilCentered μ X δ j) :=
-(lilTruncated_measurable X hMeas δ j).sub_const _
+(lilTruncated_measurable_path X hMeas δ j).sub_const _
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilCentered_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilCentered_measurable := @_root_.lilCentered_measurable_path
+
+
 
 /--
 [lilCentered_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilCentered_integrable
+private lemma lilCentered_integrable_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j)) (δ : ℝ) (j : ℕ) :
   Integrable (lilCentered μ X δ j) μ :=
-(lilTruncated_integrable X hMeas δ j).sub (integrable_const (c := _))
+(lilTruncated_integrable_path X hMeas δ j).sub (integrable_const (c := _))
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilCentered_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilCentered_integrable := @_root_.lilCentered_integrable_path
+
+
 
 /--
 [lilCentered_mean_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilCentered_mean_zero
+private lemma lilCentered_mean_zero_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j)) (δ : ℝ) (j : ℕ) :
   ∫ ω, lilCentered μ X δ j ω ∂μ = 0 := by
   change (∫ ω, lilTruncated X δ j ω - ∫ x, lilTruncated X δ j x ∂μ ∂μ) = 0
-  rw [integral_sub (lilTruncated_integrable X hMeas δ j)
+  rw [integral_sub (lilTruncated_integrable_path X hMeas δ j)
     (integrable_const (c := _)), integral_const]
   simp [Measure.real, measure_univ]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilCentered_mean_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilCentered_mean_zero := @_root_.lilCentered_mean_zero_path
+
+
 
 /--
 [lilCentered_sq_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilCentered_sq_integrable
+private lemma lilCentered_sq_integrable_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j)) (δ : ℝ) (j : ℕ) :
   Integrable (fun ω ↦ lilCentered μ X δ j ω ^ 2) μ := by
@@ -1245,17 +1408,21 @@ private lemma lilCentered_sq_integrable
       ∫ x, lilTruncated X δ j x ∂μ) 2 μ
     exact hYlp.sub (memLp_const _)
   exact (memLp_two_iff_integrable_sq
-    (lilCentered_measurable X hMeas δ j).aestronglyMeasurable).1 hcenterLp
+    (lilCentered_measurable_path X hMeas δ j).aestronglyMeasurable).1 hcenterLp
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilCentered_sq_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilCentered_sq_integrable := @_root_.lilCentered_sq_integrable_path
+
+
 
 /--
 [lilCentered_second_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilCentered_second_le_one
+private lemma lilCentered_second_le_one_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -1268,7 +1435,7 @@ private lemma lilCentered_second_le_one
       (hMeas j).aestronglyMeasurable.memLp_truncation (A := lilCut δ j) (p := 2)
   have hYsq : Integrable (fun ω ↦ lilTruncated X δ j ω ^ 2) μ :=
     (memLp_two_iff_integrable_sq
-      (lilTruncated_measurable X hMeas δ j).aestronglyMeasurable).1 hYlp
+      (lilTruncated_measurable_path X hMeas δ j).aestronglyMeasurable).1 hYlp
   have hXjsq : Integrable (fun ω ↦ X j ω ^ 2) μ :=
     (memLp_two_iff_integrable_sq (hMeas j).aestronglyMeasurable).1 hXjLp
   have hYX : ∫ ω, lilTruncated X δ j ω ^ 2 ∂μ ≤ ∫ ω, X j ω ^ 2 ∂μ := by
@@ -1284,21 +1451,25 @@ private lemma lilCentered_second_le_one
       ∫ ω, X j ω ^ 2 ∂μ = ∫ ω, X 0 ω ^ 2 ∂μ := by
         simpa only [Function.comp_apply, id_eq] using
           ((hIdent j).comp (measurable_id.pow_const 2)).integral_eq
-      _ = 1 := lil_integral_sq_eq_one X (hMeas 0) hMean hVar
+      _ = 1 := main X (hMeas 0) hMean hVar
   change (∫ ω, (lilTruncated X δ j ω - ∫ x, lilTruncated X δ j x ∂μ) ^ 2 ∂μ) ≤ 1
-  rw [← variance_eq_integral (lilTruncated_measurable X hMeas δ j).aemeasurable,
+  rw [← variance_eq_integral (lilTruncated_measurable_path X hMeas δ j).aemeasurable,
     variance_eq_sub hYlp]
   exact (sub_le_self _ (sq_nonneg _)).trans (hYX.trans_eq hXj)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilCentered_second_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilCentered_second_le_one := @_root_.lilCentered_second_le_one_path
+
+
 
 /--
 [lilCentered_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilCentered_abs_le
+private lemma lilCentered_abs_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ)
   {δ : ℝ} (hδ : 0 ≤ δ) (j : ℕ) (ω : Ω) :
@@ -1319,15 +1490,19 @@ private lemma lilCentered_abs_le
   rw [lilCentered]
   exact (abs_sub _ _).trans (by linarith)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilCentered_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilCentered_abs_le := @_root_.lilCentered_abs_le_path
+
+
 
 /--
 [lilCentered_iIndep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilCentered_iIndep
+private lemma lilCentered_iIndep_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X μ) (δ : ℝ) :
   iIndepFun (lilCentered μ X δ) μ := by
@@ -1342,15 +1517,19 @@ private lemma lilCentered_iIndep
   rw [← heq]
   exact hIndep.comp g hg
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilCentered_iIndep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilCentered_iIndep := @_root_.lilCentered_iIndep_path
+
+
 
 /--
 [lil_centered_sum_mgf_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_centered_sum_mgf_le
+private lemma lil_centered_sum_mgf_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -1362,7 +1541,7 @@ private lemma lil_centered_sum_mgf_le
     Real.exp ((n : ℝ) * ((1 : ℝ) / 2 + 2 * ρ / 9) * t ^ 2) := by
   let W := lilCentered μ X δ
   let E : Fin n → Ω → ℝ := fun j ω ↦ Real.exp (t * W j ω)
-  have hWindep : iIndepFun W μ := lilCentered_iIndep X hIndep δ
+  have hWindep : iIndepFun W μ := lilCentered_iIndep_path X hIndep δ
   have hEindep : iIndepFun E μ := by
     exact (hWindep.precomp fun _ _ h ↦ Fin.ext h).comp
       (fun _ x ↦ Real.exp (t * x)) (fun _ ↦ Real.continuous_exp.measurable.comp <|
@@ -1370,17 +1549,17 @@ private lemma lil_centered_sum_mgf_le
   have hEmeas : ∀ j, AEStronglyMeasurable (E j) μ := by
     intro j
     exact (Real.continuous_exp.measurable.comp <| measurable_const.mul <|
-      lilCentered_measurable X hMeas δ j).aestronglyMeasurable
+      lilCentered_measurable_path X hMeas δ j).aestronglyMeasurable
   have hprod := hEindep.integral_fun_prod_eq_prod_integral hEmeas
   have hsingle : ∀ j : Fin n,
     ∫ ω, E j ω ∂μ ≤ Real.exp (((1 : ℝ) / 2 + 2 * ρ / 9) * t ^ 2) := by
     intro j
-    apply lil_mgf_le (lilCentered_measurable X hMeas δ j)
-      (lilCentered_integrable X hMeas δ j)
-      (lilCentered_sq_integrable X hMeas δ j)
-      (lilCentered_mean_zero X hMeas δ j)
-      (lilCentered_second_le_one X hMeas hIdent hMemLp hMean hVar δ j)
-      ht (fun ω ↦ lilCentered_abs_le X hδ j ω)
+    apply lil_mgf_le_path (lilCentered_measurable_path X hMeas δ j)
+      (lilCentered_integrable_path X hMeas δ j)
+      (lilCentered_sq_integrable_path X hMeas δ j)
+      (lilCentered_mean_zero_path X hMeas δ j)
+      (lilCentered_second_le_one_path X hMeas hIdent hMemLp hMean hVar δ j)
+      ht (fun ω ↦ lilCentered_abs_le_path X hδ j ω)
       (htCut j (Finset.mem_range.2 j.isLt)) hρ hρ1
   calc
     ∫ ω, Real.exp (t * ∑ j ∈ Finset.range n, lilCentered μ X δ j ω) ∂μ =
@@ -1406,15 +1585,19 @@ private lemma lil_centered_sum_mgf_le
       congr 1
       ring
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_centered_sum_mgf_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_centered_sum_mgf_le := @_root_.lil_centered_sum_mgf_le_path
+
+
 
 /--
 [lil_exp_integrable_of_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_exp_integrable_of_abs_le
+private lemma lil_exp_integrable_of_abs_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
   {f : Ω → ℝ} (hf : Measurable f) {B : ℝ} (hB : ∀ ω, |f ω| ≤ B) :
   Integrable (fun ω ↦ Real.exp (f ω)) μ := by
@@ -1425,48 +1608,56 @@ private lemma lil_exp_integrable_of_abs_le
   rw [abs_of_pos (Real.exp_pos _)]
   exact Real.exp_le_exp_of_le <| (le_abs_self _).trans (hB ω)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_exp_integrable_of_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_exp_integrable_of_abs_le := @_root_.lil_exp_integrable_of_abs_le_path
+
+
 
 /--
 [lil_one_le_centered_mgf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_one_le_centered_mgf
+private lemma lil_one_le_centered_mgf_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   {δ t : ℝ} (hδ : 0 ≤ δ) (ht : 0 ≤ t) (j : ℕ) :
   1 ≤ ∫ ω, Real.exp (t * lilCentered μ X δ j ω) ∂μ := by
   have hexp : Integrable (fun ω ↦ Real.exp (t * lilCentered μ X δ j ω)) μ := by
-    refine lil_exp_integrable_of_abs_le (B := t * (2 * lilCut δ j))
-      (measurable_const.mul <| lilCentered_measurable X hMeas δ j) ?_
+    refine lil_exp_integrable_of_abs_le_path (B := t * (2 * lilCut δ j))
+      (measurable_const.mul <| lilCentered_measurable_path X hMeas δ j) ?_
     intro ω
     rw [abs_mul, abs_of_nonneg ht]
-    exact mul_le_mul_of_nonneg_left (lilCentered_abs_le X hδ j ω) ht
+    exact mul_le_mul_of_nonneg_left (lilCentered_abs_le_path X hδ j ω) ht
   have hlin : Integrable (fun ω ↦ 1 + t * lilCentered μ X δ j ω) μ :=
-    (integrable_const (c := 1)).add ((lilCentered_integrable X hMeas δ j).const_mul t)
+    (integrable_const (c := 1)).add ((lilCentered_integrable_path X hMeas δ j).const_mul t)
   calc
     1 = ∫ _ω : Ω, (1 : ℝ) ∂μ := by simp
     _ = ∫ ω, 1 + t * lilCentered μ X δ j ω ∂μ := by
       rw [integral_add (integrable_const (c := 1))
-        ((lilCentered_integrable X hMeas δ j).const_mul t), integral_const_mul,
-        lilCentered_mean_zero X hMeas δ j]
+        ((lilCentered_integrable_path X hMeas δ j).const_mul t), integral_const_mul,
+        lilCentered_mean_zero_path X hMeas δ j]
       simp
     _ ≤ ∫ ω, Real.exp (t * lilCentered μ X δ j ω) ∂μ := by
       apply integral_mono hlin hexp
       intro ω
       simpa [add_comm] using Real.add_one_le_exp (t * lilCentered μ X δ j ω)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_one_le_centered_mgf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_one_le_centered_mgf := @_root_.lil_one_le_centered_mgf_path
+
+
 
 /--
 [lil_exp_partial_sum_submartingale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_exp_partial_sum_submartingale
+private lemma lil_exp_partial_sum_submartingale_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   {W : ℕ → Ω → ℝ} (hWsm : ∀ j, StronglyMeasurable (W j))
   (hWindep : iIndepFun W μ) {C : ℕ → ℝ} (hC : ∀ j ω, |W j ω| ≤ C j)
@@ -1486,7 +1677,7 @@ private lemma lil_exp_partial_sum_submartingale
     exact Real.continuous_exp.comp_stronglyMeasurable (hsum.const_mul t)
   have hMint : ∀ i, Integrable (M i) μ := by
     intro i
-    refine lil_exp_integrable_of_abs_le
+    refine lil_exp_integrable_of_abs_le_path
       (B := t * ∑ j ∈ Finset.range (i + 1), C j)
       (measurable_const.mul <| Finset.measurable_fun_sum _ fun j _ ↦ (hWsm j).measurable)
       ?_
@@ -1542,15 +1733,19 @@ private lemma lil_exp_partial_sum_submartingale
     _ = ∫ ω, s.indicator (M (i + 1)) ω ∂μ := by rw [hnext]
     _ = ∫ ω in s, M (i + 1) ω ∂μ := integral_indicator hs0
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_exp_partial_sum_submartingale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_exp_partial_sum_submartingale := @_root_.lil_exp_partial_sum_submartingale_path
+
+
 
 /--
 [lil_submartingale_maximal_measure_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_submartingale_maximal_measure_le
+private lemma lil_submartingale_maximal_measure_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
   {𝒢 : Filtration ℕ _} {M : ℕ → Ω → ℝ}
   (hM : Submartingale M 𝒢 μ) (hMnonneg : 0 ≤ M) {ε : NNReal} (hε : ε ≠ 0)
@@ -1567,15 +1762,19 @@ private lemma lil_submartingale_maximal_measure_le
   exact (setIntegral_le_integral (hM.integrable n)
     (Filter.Eventually.of_forall fun ω ↦ hMnonneg n ω)).trans hB
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_submartingale_maximal_measure_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_submartingale_maximal_measure_le := @_root_.lil_submartingale_maximal_measure_le_path
+
+
 
 /--
 [lil_centered_maximal_measure_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_centered_maximal_measure_le
+private lemma lil_centered_maximal_measure_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -1592,19 +1791,19 @@ private lemma lil_centered_maximal_measure_le
   let M := fun i ω ↦ Real.exp (t * ∑ j ∈ Finset.range (i + 1), W j ω)
   let ε : NNReal := ⟨Real.exp (t * a), (Real.exp_pos _).le⟩
   have hsub : Submartingale M (Filtration.natural W fun j ↦
-    (lilCentered_measurable X hMeas δ j).stronglyMeasurable) μ := by
-    exact lil_exp_partial_sum_submartingale
+    (lilCentered_measurable_path X hMeas δ j).stronglyMeasurable) μ := by
+    exact lil_exp_partial_sum_submartingale_path
       (C := fun j ↦ 2 * lilCut δ j)
-      (fun j ↦ (lilCentered_measurable X hMeas δ j).stronglyMeasurable)
-      (lilCentered_iIndep X hIndep δ)
-      (fun j ω ↦ lilCentered_abs_le X hδ j ω) ht
-      (lil_one_le_centered_mgf X hMeas hδ ht)
+      (fun j ↦ (lilCentered_measurable_path X hMeas δ j).stronglyMeasurable)
+      (lilCentered_iIndep_path X hIndep δ)
+      (fun j ω ↦ lilCentered_abs_le_path X hδ j ω) ht
+      (lil_one_le_centered_mgf_path X hMeas hδ ht)
   have hmgf : ∫ ω, M (n - 1) ω ∂μ ≤
     Real.exp ((n : ℝ) * ((1 : ℝ) / 2 + 2 * ρ / 9) * t ^ 2) := by
     simpa only [M, W, Nat.sub_add_cancel hn] using
-      lil_centered_sum_mgf_le X hMeas hIndep hIdent hMemLp hMean hVar
+      lil_centered_sum_mgf_le_path X hMeas hIndep hIdent hMemLp hMean hVar
         hδ ht hρ hρ1 htCut
-  have hmax := lil_submartingale_maximal_measure_le hsub
+  have hmax := lil_submartingale_maximal_measure_le_path hsub
     (fun _ _ ↦ (Real.exp_pos _).le)
     (show ε ≠ 0 by exact ne_of_gt (Real.exp_pos (t * a))) (n - 1) hmgf
   simp only [M, W, Nat.sub_add_cancel hn] at hmax
@@ -1619,41 +1818,53 @@ private lemma lil_centered_maximal_measure_le
     ← ENNReal.ofReal_div_of_pos (Real.exp_pos (t * a)), ← Real.exp_sub] at hmax
   exact hmax
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_centered_maximal_measure_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_centered_maximal_measure_le := @_root_.lil_centered_maximal_measure_le_path
+
+
 
 /--
 [lilGrid_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilGrid_pos {q : ℕ} (hq : 0 < q) (r k : ℕ) :
+private lemma lilGrid_pos_path {q : ℕ} (hq : 0 < q) (r k : ℕ) :
   0 < lilGrid q r k := by
   rw [lilGrid]
   positivity
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilGrid_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilGrid_pos := @_root_.lilGrid_pos_path
+
+
 
 /--
 [lilGrid_mono_r](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilGrid_mono_r (q k : ℕ) : Monotone fun r ↦ lilGrid q r k := by
+private lemma lilGrid_mono_r_path (q k : ℕ) : Monotone fun r ↦ lilGrid q r k := by
   intro r s hrs
   change (q + r) * 2 ^ k ≤ (q + s) * 2 ^ k
   exact Nat.mul_le_mul_right _ (Nat.add_le_add_left hrs q)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilGrid_mono_r](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilGrid_mono_r := @_root_.lilGrid_mono_r_path
+
+
 
 /--
 [lilGrid_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilGrid_tendsto_atTop {q r : ℕ} (hq : 0 < q) :
+private lemma lilGrid_tendsto_atTop_path {q r : ℕ} (hq : 0 < q) :
   Filter.Tendsto (lilGrid q r) Filter.atTop Filter.atTop := by
   apply Filter.tendsto_atTop_mono (f := fun k : ℕ ↦ 2 ^ k)
   · intro k
@@ -1661,49 +1872,57 @@ private lemma lilGrid_tendsto_atTop {q r : ℕ} (hq : 0 < q) :
     exact Nat.le_mul_of_pos_left _ (by omega)
   · exact tendsto_pow_atTop_atTop_of_one_lt one_lt_two
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilGrid_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilGrid_tendsto_atTop := @_root_.lilGrid_tendsto_atTop_path
+
+
 
 /--
 [lilUpperT_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilUpperT_nonneg {q : ℕ} (hq : 0 < q) (r k : ℕ) :
+private lemma lilUpperT_nonneg_path {q : ℕ} (hq : 0 < q) (r k : ℕ) :
   0 ≤ lilUpperT q r k := by
   rw [lilUpperT]
   apply div_nonneg
-  · exact mul_nonneg (by rw [lilUpperC]; positivity) (lilScale_nonneg _)
+  · exact mul_nonneg (by rw [lilUpperC]; positivity) (lilScale_nonneg_path _)
   · apply mul_nonneg
     · rw [lilUpperA, lilUpperRho]
       positivity
     · positivity
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilUpperT_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilUpperT_nonneg := @_root_.lilUpperT_nonneg_path
+
+
 
 /--
 [lilUpperT_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilUpperT_tendsto_zero {q : ℕ} (hq : 0 < q) (r : ℕ) :
+private lemma lilUpperT_tendsto_zero_path {q : ℕ} (hq : 0 < q) (r : ℕ) :
   Filter.Tendsto (lilUpperT q r) Filter.atTop (nhds 0) := by
-  have hend := lilGrid_tendsto_atTop (r := r + 1) hq
+  have hend := lilGrid_tendsto_atTop_path (r := r + 1) hq
   have hscale := lil_scale_div_tendsto_zero.comp hend
   have hconst : 0 ≤ lilUpperC q / (2 * lilUpperA q) := by
     rw [lilUpperC, lilUpperA, lilUpperRho]
     positivity
   apply squeeze_zero'
-  · exact Filter.Eventually.of_forall fun k ↦ lilUpperT_nonneg hq r k
+  · exact Filter.Eventually.of_forall fun k ↦ lilUpperT_nonneg_path hq r k
   · change ∀ᶠ k : ℕ in Filter.atTop, lilUpperT q r k ≤
     (lilUpperC q / (2 * lilUpperA q)) *
       (lilScale (lilGrid q (r + 1) k) / (lilGrid q (r + 1) k : ℝ))
     exact Filter.Eventually.of_forall fun k ↦ by
       rw [lilUpperT]
-      have hs := lilScale_monotone (lilGrid_mono_r q k (Nat.le_succ r))
+      have hs := lilScale_monotone_path (lilGrid_mono_r_path q k (Nat.le_succ r))
       have hend0 : (0 : ℝ) < lilGrid q (r + 1) k := by
-        exact_mod_cast lilGrid_pos hq (r + 1) k
+        exact_mod_cast lilGrid_pos_path hq (r + 1) k
       calc
         lilUpperC q * lilScale (lilGrid q r k) /
           (2 * lilUpperA q * (lilGrid q (r + 1) k : ℝ)) =
@@ -1716,30 +1935,38 @@ private lemma lilUpperT_tendsto_zero {q : ℕ} (hq : 0 < q) (r : ℕ) :
         _ = _ := rfl
   · simpa using hscale.const_mul (lilUpperC q / (2 * lilUpperA q))
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilUpperT_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilUpperT_tendsto_zero := @_root_.lilUpperT_tendsto_zero_path
+
+
 
 /--
 [lil_upper_numeric](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_upper_numeric {q : ℕ} (hq : 0 < q) :
+private lemma lil_upper_numeric_path {q : ℕ} (hq : 0 < q) :
   (1 + 1 / (q : ℝ)) ^ 2 * (2 * lilUpperA q) ≤ lilUpperC q ^ 2 := by
   rw [lilUpperA, lilUpperRho, lilUpperC]
   have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
   field_simp [hq0.ne']
   nlinarith [show (q : ℝ) ≥ 1 by exact_mod_cast hq]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_upper_numeric](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_upper_numeric := @_root_.lil_upper_numeric_path
+
+
 
 /--
 [lil_upper_cut_numeric](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_upper_cut_numeric {q : ℕ} (hq : 0 < q) :
+private lemma lil_upper_cut_numeric_path {q : ℕ} (hq : 0 < q) :
   (lilUpperC q / lilUpperA q) *
     (lilUpperDelta q * √2) ≤ lilUpperRho q := by
   have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
@@ -1750,24 +1977,28 @@ private lemma lil_upper_cut_numeric {q : ℕ} (hq : 0 < q) :
   field_simp [hq0.ne']
   nlinarith [show (q : ℝ) ≥ 1 by exact_mod_cast hq]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_upper_cut_numeric](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_upper_cut_numeric := @_root_.lil_upper_cut_numeric_path
+
+
 
 /--
 [lil_upper_cut_pred_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_upper_cut_pred_le {q : ℕ} (hq : 0 < q) (r k : ℕ) :
+private lemma lil_upper_cut_pred_le_path {q : ℕ} (hq : 0 < q) (r k : ℕ) :
   lilUpperT q r k *
     (2 * lilCut (lilUpperDelta q) (lilGrid q (r + 1) k - 1)) ≤
     lilUpperRho q := by
-  have hend : 0 < lilGrid q (r + 1) k := lilGrid_pos hq (r + 1) k
+  have hend : 0 < lilGrid q (r + 1) k := lilGrid_pos_path hq (r + 1) k
   have hend0 : (0 : ℝ) < lilGrid q (r + 1) k := by exact_mod_cast hend
   have hCA : 0 ≤ lilUpperC q / lilUpperA q := by
     rw [lilUpperC, lilUpperA, lilUpperRho]
     positivity
-  have hs := lilScale_monotone (lilGrid_mono_r q k (Nat.le_succ r))
+  have hs := lilScale_monotone_path (lilGrid_mono_r_path q k (Nat.le_succ r))
   calc
     lilUpperT q r k *
       (2 * lilCut (lilUpperDelta q) (lilGrid q (r + 1) k - 1)) =
@@ -1784,24 +2015,28 @@ private lemma lil_upper_cut_pred_le {q : ℕ} (hq : 0 < q) (r k : ℕ) :
       positivity
     _ = (lilUpperC q / lilUpperA q) *
       (lilUpperDelta q * √2) := by
-      rw [lil_scale_div_mul_cut_pred hend]
-    _ ≤ lilUpperRho q := lil_upper_cut_numeric hq
+      rw [lil_scale_div_mul_cut_pred_path hend]
+    _ ≤ lilUpperRho q := lil_upper_cut_numeric_path hq
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_upper_cut_pred_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_upper_cut_pred_le := @_root_.lil_upper_cut_pred_le_path
+
+
 
 /--
 [lil_upper_cut_condition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_upper_cut_condition {q : ℕ} (hq : 0 < q) (r : ℕ) :
+private lemma lil_upper_cut_condition_path {q : ℕ} (hq : 0 < q) (r : ℕ) :
   ∀ᶠ k : ℕ in Filter.atTop, ∀ j ∈ Finset.range (lilGrid q (r + 1) k),
     lilUpperT q r k * (2 * lilCut (lilUpperDelta q) j) ≤ lilUpperRho q := by
   have hδ : 0 ≤ lilUpperDelta q := by
     rw [lilUpperDelta]
     positivity
-  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (lilCut_eventually_mono hδ)
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (lilCut_eventually_mono_path hδ)
   have hρ : 0 < lilUpperRho q := by
     rw [lilUpperRho]
     positivity
@@ -1812,7 +2047,7 @@ private lemma lil_upper_cut_condition {q : ℕ} (hq : 0 < q) (r : ℕ) :
     have ht : Filter.Tendsto
       (fun k ↦ lilUpperT q r k * (2 * lilCut (lilUpperDelta q) j))
       Filter.atTop (nhds 0) := by
-      simpa using (lilUpperT_tendsto_zero hq r).mul_const
+      simpa using (lilUpperT_tendsto_zero_path hq r).mul_const
         (2 * lilCut (lilUpperDelta q) j)
     filter_upwards [(tendsto_order.1 ht).2 (lilUpperRho q) hρ] with k hk
     exact hk.le
@@ -1828,18 +2063,22 @@ private lemma lil_upper_cut_condition {q : ℕ} (hq : 0 < q) (r : ℕ) :
         lilUpperT q r k *
           (2 * lilCut (lilUpperDelta q) (lilGrid q (r + 1) k - 1)) := by
         gcongr
-        exact lilUpperT_nonneg hq r k
-      _ ≤ lilUpperRho q := lil_upper_cut_pred_le hq r k
+        exact lilUpperT_nonneg_path hq r k
+      _ ≤ lilUpperRho q := lil_upper_cut_pred_le_path hq r k
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_upper_cut_condition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_upper_cut_condition := @_root_.lil_upper_cut_condition_path
+
+
 
 /--
 [lil_upper_exponent_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_upper_exponent_le {q : ℕ} (hq : 0 < q) (r k : ℕ) :
+private lemma lil_upper_exponent_le_path {q : ℕ} (hq : 0 < q) (r k : ℕ) :
   (lilGrid q (r + 1) k : ℝ) * lilUpperA q * lilUpperT q r k ^ 2 -
     lilUpperT q r k * (lilUpperC q * lilScale (lilGrid q r k)) ≤
     -(1 + 1 / (q : ℝ)) * lilLog (lilGrid q r k) := by
@@ -1848,8 +2087,8 @@ private lemma lil_upper_exponent_le {q : ℕ} (hq : 0 < q) (r k : ℕ) :
   let c := lilUpperC q
   let A := lilUpperA q
   let p := 1 + 1 / (q : ℝ)
-  have hs : 0 < s := lilGrid_pos hq r k
-  have he : 0 < e := lilGrid_pos hq (r + 1) k
+  have hs : 0 < s := lilGrid_pos_path hq r k
+  have he : 0 < e := lilGrid_pos_path hq (r + 1) k
   have hs0 : (0 : ℝ) < s := by exact_mod_cast hs
   have he0 : (0 : ℝ) < e := by exact_mod_cast he
   have hA : 0 < A := by
@@ -1868,13 +2107,13 @@ private lemma lil_upper_exponent_le {q : ℕ} (hq : 0 < q) (r k : ℕ) :
     nlinarith [show (0 : ℝ) ≤ (2 : ℝ) ^ k by positivity]
   have hcoef : p * (2 * A) * (e : ℝ) ≤ c ^ 2 * (s : ℝ) := by
     have hnum : p ^ 2 * (2 * A) ≤ c ^ 2 := by
-      simpa only [p, A, c] using lil_upper_numeric hq
+      simpa only [p, A, c] using lil_upper_numeric_path hq
     calc
       p * (2 * A) * (e : ℝ) ≤ p * (2 * A) * (p * (s : ℝ)) := by
         gcongr
       _ = (p ^ 2 * (2 * A)) * (s : ℝ) := by ring
       _ ≤ c ^ 2 * (s : ℝ) := by gcongr
-  have hL : 0 < lilLog s := zero_lt_one.trans_le (lilLog_one_le s)
+  have hL : 0 < lilLog s := zero_lt_one.trans_le (lilLog_one_le_path s)
   have hscale : lilScale s ^ 2 = 2 * (s : ℝ) * lilLog s := by
     rw [lilScale, Real.sq_sqrt]
     positivity
@@ -1895,15 +2134,19 @@ private lemma lil_upper_exponent_le {q : ℕ} (hq : 0 < q) (r k : ℕ) :
   rw [mul_assoc]
   nlinarith [mul_le_mul_of_nonneg_right hcoef (show 0 ≤ 2 * lilLog s by positivity)]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_upper_exponent_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_upper_exponent_le := @_root_.lil_upper_exponent_le_path
+
+
 
 /--
 [lilUpperBad_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilUpperBad_measurable
+private lemma lilUpperBad_measurable_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} (X : ℕ → Ω → ℝ)
   (hMeas : ∀ j, Measurable (X j)) (q r k : ℕ) :
   MeasurableSet (lilUpperBad μ X q r k) := by
@@ -1919,17 +2162,21 @@ private lemma lilUpperBad_measurable
   apply MeasurableSet.biUnion (Finset.countable_toSet _)
   intro i hi
   exact measurableSet_le measurable_const <|
-    Finset.measurable_fun_sum _ fun j _ ↦ lilCentered_measurable X hMeas _ j
+    Finset.measurable_fun_sum _ fun j _ ↦ lilCentered_measurable_path X hMeas _ j
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilUpperBad_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilUpperBad_measurable := @_root_.lilUpperBad_measurable_path
+
+
 
 /--
 [lil_upper_bad_measure_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_upper_bad_measure_le
+private lemma lil_upper_bad_measure_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -1938,11 +2185,11 @@ private lemma lil_upper_bad_measure_le
   ∀ᶠ k : ℕ in Filter.atTop,
     μ (lilUpperBad μ X q r k) ≤ ENNReal.ofReal (Real.exp
       (-(1 + 1 / (q : ℝ)) * lilLog (lilGrid q r k))) := by
-  filter_upwards [lil_upper_cut_condition hq r] with k hcut
+  filter_upwards [lil_upper_cut_condition_path hq r] with k hcut
   have hδ : 0 ≤ lilUpperDelta q := by
     rw [lilUpperDelta]
     positivity
-  have ht : 0 ≤ lilUpperT q r k := lilUpperT_nonneg hq r k
+  have ht : 0 ≤ lilUpperT q r k := lilUpperT_nonneg_path hq r k
   have hρ : 0 ≤ lilUpperRho q := by
     rw [lilUpperRho]
     positivity
@@ -1950,7 +2197,7 @@ private lemma lil_upper_bad_measure_le
     rw [lilUpperRho]
     have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
     exact (div_le_iff₀ (show (0 : ℝ) < q by exact_mod_cast hq)).2 (by simpa using hq1)
-  have hn : 0 < lilGrid q (r + 1) k := lilGrid_pos hq (r + 1) k
+  have hn : 0 < lilGrid q (r + 1) k := lilGrid_pos_path hq (r + 1) k
   let E : Set Ω := {ω | Real.exp (lilUpperT q r k *
     (lilUpperC q * lilScale (lilGrid q r k))) ≤
     (Finset.range (lilGrid q (r + 1) k)).sup'
@@ -1961,7 +2208,7 @@ private lemma lil_upper_bad_measure_le
     ((lilGrid q (r + 1) k : ℝ) *
       ((1 : ℝ) / 2 + 2 * lilUpperRho q / 9) * lilUpperT q r k ^ 2 -
       lilUpperT q r k * (lilUpperC q * lilScale (lilGrid q r k)))) := by
-    simpa only [E] using lil_centered_maximal_measure_le X hMeas hIndep hIdent hMemLp
+    simpa only [E] using lil_centered_maximal_measure_le_path X hMeas hIndep hIdent hMemLp
       hMean hVar hδ ht hρ hρ1 hn hcut
   have hsubset : lilUpperBad μ X q r k ⊆ E := by
     intro ω hω
@@ -1982,17 +2229,21 @@ private lemma lil_upper_bad_measure_le
       simpa only [lilUpperA] using hmax
     _ ≤ ENNReal.ofReal (Real.exp
       (-(1 + 1 / (q : ℝ)) * lilLog (lilGrid q r k))) := by
-      exact ENNReal.ofReal_le_ofReal <| Real.exp_le_exp.mpr (lil_upper_exponent_le hq r k)
+      exact ENNReal.ofReal_le_ofReal <| Real.exp_le_exp.mpr (lil_upper_exponent_le_path hq r k)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_upper_bad_measure_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_upper_bad_measure_le := @_root_.lil_upper_bad_measure_le_path
+
+
 
 /--
 [lil_upper_exp_bound_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_upper_exp_bound_summable {q : ℕ} (hq : 0 < q) (r : ℕ) :
+private lemma lil_upper_exp_bound_summable_path {q : ℕ} (hq : 0 < q) (r : ℕ) :
   Summable (fun k : ℕ ↦ Real.exp
     (-(1 + 1 / (q : ℝ)) * lilLog (lilGrid q r k))) := by
   let p : ℝ := 1 + 1 / (q : ℝ)
@@ -2044,15 +2295,19 @@ private lemma lil_upper_exp_bound_summable {q : ℕ} (hq : 0 < q) (r : ℕ) :
         ring
   rwa [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_upper_exp_bound_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_upper_exp_bound_summable := @_root_.lil_upper_exp_bound_summable_path
+
+
 
 /--
 [lil_upper_bad_tsum_ne_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_upper_bad_tsum_ne_top
+private lemma lil_upper_bad_tsum_ne_top_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -2063,11 +2318,11 @@ private lemma lil_upper_bad_tsum_ne_top
     (-(1 + 1 / (q : ℝ)) * lilLog (lilGrid q r k))
   let g := fun k : ℕ ↦
     (⟨μ.real (lilUpperBad μ X q r k), measureReal_nonneg⟩ : NNReal)
-  have hf : Summable f := lil_upper_exp_bound_summable hq r
+  have hf : Summable f := lil_upper_exp_bound_summable_path hq r
   have hgreal : Summable (fun k ↦ (g k : ℝ)) := by
     apply hf.of_norm_bounded_eventually
     rw [Nat.cofinite_eq_atTop]
-    filter_upwards [lil_upper_bad_measure_le X hMeas hIndep hIdent hMemLp hMean hVar hq r]
+    filter_upwards [lil_upper_bad_measure_le_path X hMeas hIndep hIdent hMemLp hMean hVar hq r]
       with k hk
     rw [Real.norm_eq_abs, abs_of_nonneg measureReal_nonneg]
     simpa only [Measure.real, ENNReal.toReal_ofReal (Real.exp_nonneg _)] using
@@ -2078,15 +2333,19 @@ private lemma lil_upper_bad_tsum_ne_top
     exact (ENNReal.ofReal_toReal (measure_ne_top μ _)).symm]
   simpa only [g] using hgreal.tsum_ofReal_ne_top
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_upper_bad_tsum_ne_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_upper_bad_tsum_ne_top := @_root_.lil_upper_bad_tsum_ne_top_path
+
+
 
 /--
 [lil_grid_cover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_grid_cover {q K n : ℕ} (hq : 0 < q) (hn : q * 2 ^ K ≤ n) :
+private lemma lil_grid_cover_path {q K n : ℕ} (hq : 0 < q) (hn : q * 2 ^ K ≤ n) :
   ∃ k ≥ K, ∃ r < q,
     lilGrid q r k ≤ n ∧ n < lilGrid q (r + 1) k := by
   let d := n / q
@@ -2140,15 +2399,19 @@ private lemma lil_grid_cover {q K n : ℕ} (hq : 0 < q) (hn : q * 2 ^ K ≤ n) :
     rw [hqr]
     simpa [Nat.mul_comm] using Nat.lt_mul_div_succ n hstep
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_grid_cover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_grid_cover := @_root_.lil_grid_cover_path
+
+
 
 /--
 [lil_ae_centered_eventually_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_ae_centered_eventually_le
+private lemma lil_ae_centered_eventually_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -2162,7 +2425,7 @@ private lemma lil_ae_centered_eventually_le
     rw [ae_all_iff]
     intro r
     exact ae_eventually_notMem <|
-      lil_upper_bad_tsum_ne_top X hMeas hIndep hIdent hMemLp hMean hVar hq r
+      lil_upper_bad_tsum_ne_top_path X hMeas hIndep hIdent hMemLp hMean hVar hq r
   filter_upwards [hae] with ω hω
   have hall : ∀ᶠ k : ℕ in Filter.atTop, ∀ r ∈ Finset.range q,
     ω ∉ lilUpperBad μ X q r k := by
@@ -2171,8 +2434,8 @@ private lemma lil_ae_centered_eventually_le
     exact hω r
   obtain ⟨K, hK⟩ := Filter.eventually_atTop.1 hall
   filter_upwards [Filter.eventually_ge_atTop (q * 2 ^ K)] with n hn
-  obtain ⟨k, hkK, r, hrq, hstart, hend⟩ := lil_grid_cover hq hn
-  have hn0 : 0 < n := lt_of_lt_of_le (lilGrid_pos hq r k) hstart
+  obtain ⟨k, hkK, r, hrq, hstart, hend⟩ := lil_grid_cover_path hq hn
+  have hn0 : 0 < n := lt_of_lt_of_le (lilGrid_pos_path hq r k) hstart
   have hnot := hK k hkK r (Finset.mem_range.2 hrq)
   have hsum : (∑ j ∈ Finset.range n,
     lilCentered μ X (lilUpperDelta q) j ω) <
@@ -2183,19 +2446,23 @@ private lemma lil_ae_centered_eventually_le
     refine ⟨n - 1, Finset.mem_range.2 ?_, ?_⟩
     · exact (Nat.sub_lt hn0 (by omega)).trans hend
     · simpa only [Nat.sub_add_cancel hn0] using hge
-  exact hsum.le.trans <| mul_le_mul_of_nonneg_left (lilScale_monotone hstart) <| by
+  exact hsum.le.trans <| mul_le_mul_of_nonneg_left (lilScale_monotone_path hstart) <| by
     rw [lilUpperC]
     positivity
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_ae_centered_eventually_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_ae_centered_eventually_le := @_root_.lil_ae_centered_eventually_le_path
+
+
 
 /--
 [lil_sum_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_sum_decomposition
+private lemma lil_sum_decomposition_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -2212,7 +2479,7 @@ private lemma lil_sum_decomposition
   have hR : ∫ x, lilRemainder X δ j x ∂μ =
     -(∫ x, lilTruncated X δ j x ∂μ) := by
     change (∫ x, X j x - lilTruncated X δ j x ∂μ) = _
-    rw [integral_sub hXj (lilTruncated_integrable X hMeas δ j),
+    rw [integral_sub hXj (lilTruncated_integrable_path X hMeas δ j),
       (hIdent j).integral_eq, hMean]
     ring
   change X j ω =
@@ -2221,15 +2488,19 @@ private lemma lil_sum_decomposition
   rw [hR]
   ring
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_sum_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_sum_decomposition := @_root_.lil_sum_decomposition_path
+
+
 
 /--
 [lil_ae_eventually_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_ae_eventually_sum_le
+private lemma lil_ae_eventually_sum_le_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -2242,7 +2513,7 @@ private lemma lil_ae_eventually_sum_le
   have hδ : 0 < lilUpperDelta q := by
     rw [lilUpperDelta]
     positivity
-  have hmeanRem := lil_mean_remainder_tendsto X hMeas hIdent hInt hMemLp hδ
+  have hmeanRem := lil_mean_remainder_tendsto_path X hMeas hIdent hInt hMemLp hδ
   have hmeanSmall : ∀ᶠ n : ℕ in Filter.atTop,
     |(∑ j ∈ Finset.range n, ∫ ω, lilRemainder X (lilUpperDelta q) j ω ∂μ) /
       lilScale n| < 1 / (q : ℝ) := by
@@ -2251,8 +2522,8 @@ private lemma lil_ae_eventually_sum_le
         ∫ ω, lilRemainder X (lilUpperDelta q) j ω ∂μ) / lilScale n|)
       Filter.atTop (nhds 0) := by simpa using hmeanRem.abs
     exact (tendsto_order.1 habs).2 _ (one_div_pos.mpr <| by exact_mod_cast hq)
-  filter_upwards [lil_ae_centered_eventually_le X hMeas hIndep hIdent hMemLp hMean hVar hq,
-    lil_ae_remainder_tendsto X hMeas hIdent hInt hMemLp hδ] with ω hcenter hrem
+  filter_upwards [lil_ae_centered_eventually_le_path X hMeas hIndep hIdent hMemLp hMean hVar hq,
+    lil_ae_remainder_tendsto_path X hMeas hIdent hInt hMemLp hδ] with ω hcenter hrem
   have hremSmall : ∀ᶠ n : ℕ in Filter.atTop,
     |(∑ j ∈ Finset.range n, lilRemainder X (lilUpperDelta q) j ω) / lilScale n| <
       1 / (q : ℝ) := by
@@ -2267,11 +2538,11 @@ private lemma lil_ae_eventually_sum_le
     rw [lilScale]
     apply Real.sqrt_pos.2
     exact mul_pos (mul_pos zero_lt_two (by exact_mod_cast hn))
-      (zero_lt_one.trans_le (lilLog_one_le n))
+      (zero_lt_one.trans_le (lilLog_one_le_path n))
   have hcenterDiv :
     (∑ j ∈ Finset.range n, lilCentered μ X (lilUpperDelta q) j ω) / lilScale n ≤
       lilUpperC q := (div_le_iff₀ hscale).2 hcenterN
-  rw [lil_sum_decomposition X hMeas hIdent hInt hMean (lilUpperDelta q) n ω,
+  rw [lil_sum_decomposition_path X hMeas hIdent hInt hMean (lilUpperDelta q) n ω,
     sub_div, add_div]
   rw [lilUpperC] at hcenterDiv
   have hremLe := (le_abs_self ((∑ j ∈ Finset.range n,
@@ -2281,15 +2552,19 @@ private lemma lil_ae_eventually_sum_le
   have hfrac : 4 / (q : ℝ) + 1 / (q : ℝ) + 1 / (q : ℝ) = 6 / (q : ℝ) := by ring
   nlinarith
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_ae_eventually_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_ae_eventually_sum_le := @_root_.lil_ae_eventually_sum_le_path
+
+
 
 /--
 [lil_gaussian_tail_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_gaussian_tail_lower {y : ℝ} (hy : 1 ≤ y) :
+private lemma lil_gaussian_tail_lower_path {y : ℝ} (hy : 1 ≤ y) :
   (√(2 * Real.pi))⁻¹ * (1 / y) *
     Real.exp (-((y + 1 / y) ^ 2) / 2) ≤
     (gaussianReal 0 1).real (Set.Ioi y) := by
@@ -2337,15 +2612,19 @@ private lemma lil_gaussian_tail_lower {y : ℝ} (hy : 1 ≤ y) :
       ring
     _ ≤ _ := hpdf.trans hset
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_gaussian_tail_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_gaussian_tail_lower := @_root_.lil_gaussian_tail_lower_path
+
+
 
 /--
 [lil_gaussian_tail_exp_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_gaussian_tail_exp_lower {η y : ℝ} (hy : 1 ≤ y)
+private lemma lil_gaussian_tail_exp_lower_path {η y : ℝ} (hy : 1 ≤ y)
   (hlarge : 6 * Real.exp (3 / 2) ≤ η * y) :
   Real.exp (-(1 + η) * y ^ 2 / 2) ≤ (gaussianReal 0 1).real (Set.Ioi y) := by
   have hy0 : 0 < y := zero_lt_one.trans_le hy
@@ -2405,17 +2684,21 @@ private lemma lil_gaussian_tail_exp_lower {η y : ℝ} (hy : 1 ≤ y)
       calc
         1 / (3 * y) = (1 / 3) * (1 / y) := by ring
         _ ≤ (√(2 * Real.pi))⁻¹ * (1 / y) := by gcongr
-    _ ≤ _ := lil_gaussian_tail_lower hy
+    _ ≤ _ := lil_gaussian_tail_lower_path hy
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_gaussian_tail_exp_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_gaussian_tail_exp_lower := @_root_.lil_gaussian_tail_exp_lower_path
+
+
 
 /--
 [lil_clt_tail_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_clt_tail_eventually
+private lemma lil_clt_tail_eventually_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -2427,12 +2710,12 @@ private lemma lil_clt_tail_eventually
       μ {ω | a < (√(n : ℝ))⁻¹ *
         ∑ j ∈ Finset.range n, X j ω} := by
   have hsq : ∫ ω, X 0 ω ^ 2 ∂μ = 1 :=
-    lil_integral_sq_eq_one X (hMeas 0) hMean hVar
+    main X (hMeas 0) hMean hVar
   have hclt := tendstoInDistribution_inv_sqrt_mul_sum
     (P' := gaussianReal 0 1) (Y := id) (HasLaw.id) hMean hsq hIndep hIdent
   have hport := ProbabilityMeasure.le_liminf_measure_open_of_tendsto
     hclt.tendsto (isOpen_Ioi : IsOpen (Set.Ioi a))
-  have htailReal := lil_gaussian_tail_exp_lower ha halarge
+  have htailReal := lil_gaussian_tail_exp_lower_path ha halarge
   have htail : ENNReal.ofReal (Real.exp (-(1 + η) * a ^ 2 / 2)) ≤
     gaussianReal 0 1 (Set.Ioi a) := by
     rw [← ENNReal.ofReal_toReal (measure_ne_top (gaussianReal 0 1) (Set.Ioi a))]
@@ -2451,15 +2734,19 @@ private lemma lil_clt_tail_eventually
   rw [Measure.map_apply_of_aemeasurable (hclt.forall_aemeasurable n) measurableSet_Ioi] at hn
   exact hn.le
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_clt_tail_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_clt_tail_eventually := @_root_.lil_clt_tail_eventually_path
+
+
 
 /--
 [lil_shifted_sum_identDistrib](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_shifted_sum_identDistrib
+private lemma lil_shifted_sum_identDistrib_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -2495,15 +2782,19 @@ private lemma lil_shifted_sum_identDistrib
   · simpa only [Function.comp_apply, G] using
     (Fin.sum_univ_eq_sum_range (fun j ↦ X j ω) n).symm
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_shifted_sum_identDistrib](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_shifted_sum_identDistrib := @_root_.lil_shifted_sum_identDistrib_path
+
+
 
 /--
 [lil_iIndepSet_of_disjoint_blocks](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_iIndepSet_of_disjoint_blocks
+private lemma lil_iIndepSet_of_disjoint_blocks_path
   {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (I : ι → Finset ℕ)
@@ -2564,15 +2855,19 @@ private lemma lil_iIndepSet_of_disjoint_blocks
   subst s
   simpa only [m, mX] using hA k
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_iIndepSet_of_disjoint_blocks](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_iIndepSet_of_disjoint_blocks := @_root_.lil_iIndepSet_of_disjoint_blocks_path
+
+
 
 /--
 [lil_lower_eps_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_eps_bounds {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_eps_bounds_path {q : ℕ} (hq : 0 < q) :
   0 < lilLowerEps q ∧ lilLowerEps q ≤ 1 / 100 := by
   rw [lilLowerEps]
   have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
@@ -2583,86 +2878,110 @@ private lemma lil_lower_eps_bounds {q : ℕ} (hq : 0 < q) :
     · simpa only [mul_one] using
       mul_le_mul_of_nonneg_left hq' (show (0 : ℝ) ≤ 100 by norm_num)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_eps_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_eps_bounds := @_root_.lil_lower_eps_bounds_path
+
+
 
 /--
 [lil_lower_base_gt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_base_gt_one {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_base_gt_one_path {q : ℕ} (hq : 0 < q) :
   1 < lilLowerBase q := by
   rw [lilLowerBase]
   exact one_lt_pow₀ one_lt_two (by simp [lilLowerPower, hq.ne'])
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_base_gt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_base_gt_one := @_root_.lil_lower_base_gt_one_path
+
+
 
 /--
 [lil_lower_theta_gt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_theta_gt_one {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_theta_gt_one_path {q : ℕ} (hq : 0 < q) :
   1 < lilLowerTheta q := by
   rw [lilLowerTheta]
   have : 0 < (100 * q) ^ 2 := pow_pos (by positivity) _
   omega
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_theta_gt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_theta_gt_one := @_root_.lil_lower_theta_gt_one_path
+
+
 
 /--
 [lil_lower_log_base](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_log_base {q : ℕ} :
+private lemma lil_lower_log_base_path {q : ℕ} :
   Real.log (lilLowerBase q : ℝ) =
     (lilLowerPower q : ℝ) * Real.log 2 := by
   rw [lilLowerBase]
   push_cast
   rw [Real.log_pow]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_log_base](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_log_base := @_root_.lil_lower_log_base_path
+
+
 
 /--
 [lil_log_two_half_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_log_two_half_le : (1 / 2 : ℝ) ≤ Real.log 2 := by
+private lemma lil_log_two_half_le_path : (1 / 2 : ℝ) ≤ Real.log 2 := by
   apply (Real.le_log_iff_exp_le (by norm_num)).2
   exact (Real.exp_bound_div_one_sub_of_interval (by norm_num) (by norm_num)).trans_eq (by norm_num)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_log_two_half_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_log_two_half_le := @_root_.lil_log_two_half_le_path
+
+
 
 /--
 [lil_exp_three_halves_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_exp_three_halves_le : Real.exp (3 / 2) ≤ 8 := by
+private lemma lil_exp_three_halves_le_path : Real.exp (3 / 2) ≤ 8 := by
   have hhalf : Real.exp (1 / 2) ≤ 2 :=
     (Real.exp_bound_div_one_sub_of_interval (by norm_num) (by norm_num)).trans_eq (by norm_num)
   rw [show (3 / 2 : ℝ) = (3 : ℕ) * (1 / 2 : ℝ) by norm_num, Real.exp_nat_mul]
   exact (pow_le_pow_left₀ (Real.exp_pos (1 / 2)).le hhalf 3).trans_eq (by norm_num)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_exp_three_halves_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_exp_three_halves_le := @_root_.lil_exp_three_halves_le_path
+
+
 
 /--
 [lil_lower_a_one_le_and_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_a_one_le_and_large {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_a_one_le_and_large_path {q : ℕ} (hq : 0 < q) :
   1 ≤ lilLowerA q ∧
     6 * Real.exp (3 / 2) ≤ lilLowerEps q * lilLowerA q := by
-  have he := lil_lower_eps_bounds hq
+  have he := lil_lower_eps_bounds_path hq
   have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
   have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
   have hpow : (lilLowerPower q : ℝ) = (10000 * (q : ℝ)) ^ 2 := by
@@ -2671,8 +2990,8 @@ private lemma lil_lower_a_one_le_and_large {q : ℕ} (hq : 0 < q) :
     rfl
   have harg : (lilLowerPower q : ℝ) ≤
     2 * Real.log (lilLowerBase q : ℝ) := by
-    rw [lil_lower_log_base]
-    nlinarith [lil_log_two_half_le]
+    rw [lil_lower_log_base_path]
+    nlinarith [lil_log_two_half_le_path]
   have hsqrt : 10000 * (q : ℝ) ≤
     √(2 * Real.log (lilLowerBase q : ℝ)) := by
     rw [Real.le_sqrt (by positivity) (by positivity)]
@@ -2688,7 +3007,7 @@ private lemma lil_lower_a_one_le_and_large {q : ℕ} (hq : 0 < q) :
   constructor
   · exact (by nlinarith [show (1 : ℝ) ≤ q by exact_mod_cast hq])
   · have hleft : 6 * Real.exp (3 / 2) ≤ 48 := by
-      nlinarith [lil_exp_three_halves_le]
+      nlinarith [lil_exp_three_halves_le_path]
     have hright : 99 ≤ lilLowerEps q * lilLowerA q := by
       rw [lilLowerEps]
       calc
@@ -2698,26 +3017,30 @@ private lemma lil_lower_a_one_le_and_large {q : ℕ} (hq : 0 < q) :
         _ ≤ (1 / (100 * (q : ℝ))) * lilLowerA q := by gcongr
     exact hleft.trans (by linarith)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_a_one_le_and_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_a_one_le_and_large := @_root_.lil_lower_a_one_le_and_large_path
+
+
 
 /--
 [lil_lower_probability_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_probability_real {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_probability_real_path {q : ℕ} (hq : 0 < q) :
   1 / (lilLowerBase q : ℝ) ≤
     Real.exp (-(1 + lilLowerEps q) * lilLowerA q ^ 2 / 2) / 2 := by
   let e := lilLowerEps q
   let B := (lilLowerBase q : ℝ)
   change 1 / B ≤ Real.exp (-(1 + e) * lilLowerA q ^ 2 / 2) / 2
-  have he := lil_lower_eps_bounds hq
+  have he := lil_lower_eps_bounds_path hq
   have he0 : 0 < e := by simpa only [e] using he.1
   have he1 : e ≤ 1 := he.2.trans (by norm_num)
   have hB : 1 < B := by
     dsimp only [B]
-    exact_mod_cast lil_lower_base_gt_one hq
+    exact_mod_cast lil_lower_base_gt_one_path hq
   have hlogB : 0 < Real.log B := Real.log_pos hB
   have hcoef : (1 + e) * (1 - e) ^ 2 ≤ 1 - e := by
     nlinarith [mul_nonneg he0.le (sub_nonneg.2 he1)]
@@ -2733,7 +3056,7 @@ private lemma lil_lower_probability_real {q : ℕ} (hq : 0 < q) :
     nlinarith [show (1 : ℝ) ≤ q by exact_mod_cast hq]
   have helog : Real.log 2 ≤ e * Real.log B := by
     rw [show Real.log B = (lilLowerPower q : ℝ) * Real.log 2 by
-      simpa only [B] using lil_lower_log_base (q := q)]
+      simpa only [B] using lil_lower_log_base_path (q := q)]
     nlinarith [Real.log_pos one_lt_two, heR]
   have htwo : (2 : ℝ) ≤ Real.exp (e * Real.log B) := by
     rw [← Real.exp_log (by norm_num : (0 : ℝ) < 2)]
@@ -2757,15 +3080,19 @@ private lemma lil_lower_probability_real {q : ℕ} (hq : 0 < q) :
   apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).2
   convert hmain using 1 <;> ring_nf
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_probability_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_probability_real := @_root_.lil_lower_probability_real_path
+
+
 
 /--
 [lilSmallBlock_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilSmallBlock_measurable
+private lemma lilSmallBlock_measurable_path
   {Ω : Type*} [MeasurableSpace Ω] (X : ℕ → Ω → ℝ)
   (hMeas : ∀ j, Measurable (X j)) (s ell : ℕ) (a : ℝ) :
   MeasurableSet (lilSmallBlock X s ell a) := by
@@ -2775,15 +3102,19 @@ private lemma lilSmallBlock_measurable
   exact (Finset.measurable_fun_sum (Finset.range ell)
     fun j _ ↦ hMeas (s + j)).const_mul _
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilSmallBlock_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilSmallBlock_measurable := @_root_.lilSmallBlock_measurable_path
+
+
 
 /--
 [lilSmallBlock_measurable_block](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilSmallBlock_measurable_block
+private lemma lilSmallBlock_measurable_block_path
   {Ω : Type*} [MeasurableSpace Ω] (X : ℕ → Ω → ℝ)
   (s ell : ℕ) (a : ℝ) :
   MeasurableSet[⨆ j ∈ (Finset.Ico s (s + ell) : Set ℕ),
@@ -2799,15 +3130,19 @@ private lemma lilSmallBlock_measurable_block
   rw [Finset.mem_coe, Finset.mem_Ico]
   exact ⟨Nat.le_add_right s j, Nat.add_lt_add_left (Finset.mem_range.1 hj) s⟩
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilSmallBlock_measurable_block](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilSmallBlock_measurable_block := @_root_.lilSmallBlock_measurable_block_path
+
+
 
 /--
 [lil_small_blocks_iIndep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_small_blocks_iIndep
+private lemma lil_small_blocks_iIndep_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (ell s : ℕ) (a : ℝ) :
@@ -2825,20 +3160,24 @@ private lemma lil_small_blocks_iIndep
     · have hstep : (m + 1) * ell ≤ l * ell :=
       Nat.mul_le_mul_right ell (Nat.succ_le_iff.2 hgt)
       omega
-  apply lil_iIndepSet_of_disjoint_blocks X hMeas hIndep I hI
+  apply lil_iIndepSet_of_disjoint_blocks_path X hMeas hIndep I hI
   intro l
-  convert lilSmallBlock_measurable_block X (s + l * ell) ell a using 1
+  convert lilSmallBlock_measurable_block_path X (s + l * ell) ell a using 1
   all_goals simp only [I, Nat.add_mul, one_mul, add_assoc]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_small_blocks_iIndep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_small_blocks_iIndep := @_root_.lil_small_blocks_iIndep_path
+
+
 
 /--
 [lil_small_block_measure_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_small_block_measure_eventually
+private lemma lil_small_block_measure_eventually_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -2847,11 +3186,11 @@ private lemma lil_small_block_measure_eventually
   ∀ᶠ ell : ℕ in Filter.atTop, ∀ s : ℕ,
     ENNReal.ofReal (Real.exp (-(1 + lilLowerEps q) * lilLowerA q ^ 2 / 2) / 2) ≤
       μ (lilSmallBlock X s ell (lilLowerA q)) := by
-  have ha := lil_lower_a_one_le_and_large hq
-  filter_upwards [lil_clt_tail_eventually X hMeas hIndep hIdent hMean hVar
+  have ha := lil_lower_a_one_le_and_large_path hq
+  filter_upwards [lil_clt_tail_eventually_path X hMeas hIndep hIdent hMean hVar
     ha.1 ha.2] with ell hell
   intro s
-  have hid := (lil_shifted_sum_identDistrib X hMeas hIndep hIdent s ell).comp
+  have hid := (lil_shifted_sum_identDistrib_path X hMeas hIndep hIdent s ell).comp
     (measurable_const_mul (√(ell : ℝ))⁻¹)
   have heq := hid.measure_mem_eq (measurableSet_Ioi : MeasurableSet (Set.Ioi (lilLowerA q)))
   have hshift :
@@ -2874,29 +3213,37 @@ private lemma lil_small_block_measure_eventually
   rw [heq']
   simpa only [lilSmallBlock, zero_add] using hell
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_small_block_measure_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_small_block_measure_eventually := @_root_.lil_small_block_measure_eventually_path
+
+
 
 /--
 [lil_lower_m_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_m_eq (q k : ℕ) :
+private lemma lil_lower_m_eq_path (q k : ℕ) :
   lilLowerM q k = (lilLowerTheta q - 1) * lilLowerTheta q ^ k := by
   rw [lilLowerM, lilLowerN, pow_succ, Nat.sub_mul, one_mul]
   rw [Nat.mul_comm (lilLowerTheta q) (lilLowerTheta q ^ k)]
   rw [lilLowerN]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_m_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_m_eq := @_root_.lil_lower_m_eq_path
+
+
 
 /--
 [lil_add_two_div_pow_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_add_two_div_pow_tendsto_zero {θ : ℕ} (hθ : 1 < θ) :
+private lemma lil_add_two_div_pow_tendsto_zero_path {θ : ℕ} (hθ : 1 < θ) :
   Filter.Tendsto (fun k : ℕ ↦ (k + 2 : ℝ) / (θ : ℝ) ^ k)
     Filter.atTop (nhds 0) := by
   have hθr : (1 : ℝ) < θ := by exact_mod_cast hθ
@@ -2909,20 +3256,24 @@ private lemma lil_add_two_div_pow_tendsto_zero {θ : ℕ} (hθ : 1 < θ) :
     ring
   · simp
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_add_two_div_pow_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_add_two_div_pow_tendsto_zero := @_root_.lil_add_two_div_pow_tendsto_zero_path
+
+
 
 /--
 [lil_lower_linear_le_m_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_linear_le_m_eventually {q C : ℕ} (hq : 0 < q) :
+private lemma lil_lower_linear_le_m_eventually_path {q C : ℕ} (hq : 0 < q) :
   ∀ᶠ k : ℕ in Filter.atTop, C * (k + 2) ≤ lilLowerM q k := by
   by_cases hC : C = 0
   · simp [hC]
-  have hθ := lil_lower_theta_gt_one hq
-  have hlim := lil_add_two_div_pow_tendsto_zero hθ
+  have hθ := lil_lower_theta_gt_one_path hq
+  have hlim := lil_add_two_div_pow_tendsto_zero_path hθ
   have hε : (0 : ℝ) < 1 / (C : ℝ) := by positivity
   filter_upwards [(tendsto_order.1 hlim).2 _ hε] with k hk
   have hpow : (0 : ℝ) < (lilLowerTheta q : ℝ) ^ k := by positivity
@@ -2935,54 +3286,66 @@ private lemma lil_lower_linear_le_m_eventually {q C : ℕ} (hq : 0 < q) :
         (C : ℝ) * ((1 / (C : ℝ)) * (lilLowerTheta q : ℝ) ^ k) := by gcongr
       _ = (lilLowerTheta q : ℝ) ^ k := by field_simp
   have hnat : C * (k + 2) ≤ lilLowerTheta q ^ k := by exact_mod_cast hcast
-  rw [lil_lower_m_eq]
+  rw [lil_lower_m_eq_path]
   exact hnat.trans (Nat.le_mul_of_pos_left _ (by omega))
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_linear_le_m_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_linear_le_m_eventually := @_root_.lil_lower_linear_le_m_eventually_path
+
+
 
 /--
 [lil_lower_ell_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_ell_tendsto_atTop {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_ell_tendsto_atTop_path {q : ℕ} (hq : 0 < q) :
   Filter.Tendsto (lilLowerEll q) Filter.atTop Filter.atTop := by
   rw [Filter.tendsto_atTop]
   intro C
-  filter_upwards [lil_lower_linear_le_m_eventually (q := q) (C := C) hq,
+  filter_upwards [lil_lower_linear_le_m_eventually_path (q := q) (C := C) hq,
     Filter.eventually_ge_atTop (lilLowerBase q)] with k hk hkB
   have hrpos : 0 < lilLowerR q k := by
     rw [lilLowerR]
-    exact Nat.log_pos (lil_lower_base_gt_one hq) (hkB.trans (Nat.le_add_right k 2))
+    exact Nat.log_pos (lil_lower_base_gt_one_path hq) (hkB.trans (Nat.le_add_right k 2))
   have hrle : lilLowerR q k ≤ k + 2 := Nat.log_le_self _ _
   rw [lilLowerEll]
   exact (Nat.le_div_iff_mul_le hrpos).2 <|
     (Nat.mul_le_mul_left C hrle).trans hk
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_ell_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_ell_tendsto_atTop := @_root_.lil_lower_ell_tendsto_atTop_path
+
+
 
 /--
 [lil_lower_n_le_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_n_le_succ {q : ℕ} (hq : 0 < q) (k : ℕ) :
+private lemma lil_lower_n_le_succ_path {q : ℕ} (hq : 0 < q) (k : ℕ) :
   lilLowerN q k ≤ lilLowerN q (k + 1) := by
   rw [lilLowerN, lilLowerN, pow_succ]
-  have hθpos : 0 < lilLowerTheta q := lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one hq)
+  have hθpos : 0 < lilLowerTheta q := lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one_path hq)
   exact Nat.le_mul_of_pos_right _ hθpos
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_n_le_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_n_le_succ := @_root_.lil_lower_n_le_succ_path
+
+
 
 /--
 [lil_lower_n_add_m](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_n_add_m (q k : ℕ) :
+private lemma lil_lower_n_add_m_path (q k : ℕ) :
   lilLowerN q k + lilLowerM q k = lilLowerN q (k + 1) := by
   rw [lilLowerM]
   have hθpos : 0 < lilLowerTheta q := by
@@ -2990,31 +3353,39 @@ private lemma lil_lower_n_add_m (q k : ℕ) :
     positivity
   exact Nat.add_sub_of_le <| Nat.pow_le_pow_right hθpos (Nat.le_succ k)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_n_add_m](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_n_add_m := @_root_.lil_lower_n_add_m_path
+
+
 
 /--
 [lilLowerEvent_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilLowerEvent_measurable
+private lemma lilLowerEvent_measurable_path
   {Ω : Type*} [MeasurableSpace Ω] (X : ℕ → Ω → ℝ)
   (hMeas : ∀ j, Measurable (X j)) (q k : ℕ) :
   MeasurableSet (lilLowerEvent X q k) := by
   apply MeasurableSet.iInter
   intro l
-  exact lilSmallBlock_measurable X hMeas _ _ _
+  exact lilSmallBlock_measurable_path X hMeas _ _ _
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilLowerEvent_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilLowerEvent_measurable := @_root_.lilLowerEvent_measurable_path
+
+
 
 /--
 [lilLowerEvent_measurable_block](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lilLowerEvent_measurable_block
+private lemma lilLowerEvent_measurable_block_path
   {Ω : Type*} [MeasurableSpace Ω] (X : ℕ → Ω → ℝ)
   (q k : ℕ) :
   MeasurableSet[⨆ j ∈ (Finset.Ico (lilLowerN q k) (lilLowerN q (k + 1)) : Set ℕ),
@@ -3058,24 +3429,28 @@ private lemma lilLowerEvent_measurable_block
         dsimp only [s, ell] at hj
         omega
       _ ≤ lilLowerN q k + lilLowerM q k := Nat.add_le_add_left hend _
-      _ = lilLowerN q (k + 1) := lil_lower_n_add_m q k
+      _ = lilLowerN q (k + 1) := lil_lower_n_add_m_path q k
   have hle : msmall ≤ mlarge := by
     dsimp only [msmall, mlarge]
     refine iSup_le fun j ↦ iSup_le fun hj ↦ ?_
     exact le_iSup_of_le j (le_iSup_of_le (hsub hj) le_rfl)
   apply hle
   simpa only [s, ell] using
-    lilSmallBlock_measurable_block X s ell (lilLowerA q)
+    lilSmallBlock_measurable_block_path X s ell (lilLowerA q)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lilLowerEvent_measurable_block](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lilLowerEvent_measurable_block := @_root_.lilLowerEvent_measurable_block_path
+
+
 
 /--
 [lil_lower_events_iIndep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_events_iIndep
+private lemma lil_lower_events_iIndep_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) {q : ℕ} (hq : 0 < q) :
@@ -3090,30 +3465,34 @@ private lemma lil_lower_events_iIndep
     · have hstep : lilLowerN q (k + 1) ≤ lilLowerN q l := by
         rw [lilLowerN, lilLowerN]
         have hθpos : 0 < lilLowerTheta q :=
-          lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one hq)
+          lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one_path hq)
         exact Nat.pow_le_pow_right hθpos
           (Nat.succ_le_iff.2 hlt)
       omega
     · have hstep : lilLowerN q (l + 1) ≤ lilLowerN q k := by
         rw [lilLowerN, lilLowerN]
         have hθpos : 0 < lilLowerTheta q :=
-          lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one hq)
+          lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one_path hq)
         exact Nat.pow_le_pow_right hθpos
           (Nat.succ_le_iff.2 hgt)
       omega
-  apply lil_iIndepSet_of_disjoint_blocks X hMeas hIndep I hI
+  apply lil_iIndepSet_of_disjoint_blocks_path X hMeas hIndep I hI
   intro k
-  simpa only [I] using lilLowerEvent_measurable_block X q k
+  simpa only [I] using lilLowerEvent_measurable_block_path X q k
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_events_iIndep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_events_iIndep := @_root_.lil_lower_events_iIndep_path
+
+
 
 /--
 [lil_lower_event_measure_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_event_measure_eventually
+private lemma lil_lower_event_measure_eventually_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -3125,10 +3504,10 @@ private lemma lil_lower_event_measure_eventually
     (Real.exp (-(1 + lilLowerEps q) * lilLowerA q ^ 2 / 2) / 2)
   let p0 := ENNReal.ofReal (1 / (lilLowerBase q : ℝ))
   have hp0p : p0 ≤ p := by
-    exact ENNReal.ofReal_le_ofReal (lil_lower_probability_real hq)
-  have hsmall := lil_small_block_measure_eventually X hMeas hIndep hIdent hMean hVar hq
+    exact ENNReal.ofReal_le_ofReal (lil_lower_probability_real_path hq)
+  have hsmall := lil_small_block_measure_eventually_path X hMeas hIndep hIdent hMean hVar hq
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 hsmall
-  filter_upwards [(lil_lower_ell_tendsto_atTop hq).eventually_ge_atTop N] with k hk
+  filter_upwards [(lil_lower_ell_tendsto_atTop_path hq).eventually_ge_atTop N] with k hk
   let r := lilLowerR q k
   let ell := lilLowerEll q k
   let I := fun l : Fin r ↦ Finset.Ico
@@ -3171,9 +3550,9 @@ private lemma lil_lower_event_measure_eventually
       rw [Nat.add_mul, one_mul] at hstep
       omega
   have hind : iIndepSet A μ := by
-    apply lil_iIndepSet_of_disjoint_blocks X hMeas hIndep I hI
+    apply lil_iIndepSet_of_disjoint_blocks_path X hMeas hIndep I hI
     intro l
-    simpa only [I, A, add_assoc] using lilSmallBlock_measurable_block X
+    simpa only [I, A, add_assoc] using lilSmallBlock_measurable_block_path X
       (lilLowerN q k + (l : ℕ) * ell) (lilLowerBlockLen q k l) (lilLowerA q)
   have heq := hind.meas_biInter (Finset.univ : Finset (Fin r))
   have hprod : p ^ r ≤ μ (lilLowerEvent X q k) := by
@@ -3194,7 +3573,7 @@ private lemma lil_lower_event_measure_eventually
   have hinvReal : 1 / (k + 2 : ℝ) ≤ (1 / (lilLowerBase q : ℝ)) ^ r := by
     rw [one_div_pow]
     apply one_div_le_one_div_of_le
-    · exact pow_pos (by exact_mod_cast lt_trans Nat.zero_lt_one (lil_lower_base_gt_one hq)) r
+    · exact pow_pos (by exact_mod_cast lt_trans Nat.zero_lt_one (lil_lower_base_gt_one_path hq)) r
     · exact hpowReal
   have hharm : ENNReal.ofReal (1 / (k + 2 : ℝ)) ≤ p0 ^ r := by
     calc
@@ -3205,15 +3584,19 @@ private lemma lil_lower_event_measure_eventually
         rw [ENNReal.ofReal_pow (by positivity)]
   exact hharm.trans <| (pow_le_pow_left' hp0p r).trans hprod
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_event_measure_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_event_measure_eventually := @_root_.lil_lower_event_measure_eventually_path
+
+
 
 /--
 [lil_harmonic_ennreal_tsum_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_harmonic_ennreal_tsum_top (K : ℕ) :
+private lemma lil_harmonic_ennreal_tsum_top_path (K : ℕ) :
   ∑' k : ℕ, ENNReal.ofReal (1 / (k + K + 2 : ℝ)) = ∞ := by
   let f : ℕ → NNReal := fun k ↦ ⟨1 / (k + K + 2 : ℝ), by positivity⟩
   have hnot : ¬ Summable (fun k : ℕ ↦ 1 / (k + K + 2 : ℝ)) := by
@@ -3234,15 +3617,19 @@ private lemma lil_harmonic_ennreal_tsum_top (K : ℕ) :
     congr 1
   simpa only [hterm] using htop
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_harmonic_ennreal_tsum_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_harmonic_ennreal_tsum_top := @_root_.lil_harmonic_ennreal_tsum_top_path
+
+
 
 /--
 [lil_lower_event_tsum_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_event_tsum_top
+private lemma lil_lower_event_tsum_top_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -3250,12 +3637,12 @@ private lemma lil_lower_event_tsum_top
   {q : ℕ} (hq : 0 < q) :
   ∑' k, μ (lilLowerEvent X q k) = ∞ := by
   obtain ⟨K, hK⟩ := Filter.eventually_atTop.1 <|
-    lil_lower_event_measure_eventually X hMeas hIndep hIdent hMean hVar hq
+    lil_lower_event_measure_eventually_path X hMeas hIndep hIdent hMean hVar hq
   have htail : ∑' k, μ (lilLowerEvent X q (k + K)) = ∞ := by
     apply top_unique
     calc
       ∞ = ∑' k : ℕ, ENNReal.ofReal (1 / (k + K + 2 : ℝ)) :=
-        (lil_harmonic_ennreal_tsum_top K).symm
+        (lil_harmonic_ennreal_tsum_top_path K).symm
       _ ≤ ∑' k, μ (lilLowerEvent X q (k + K)) := by
         apply ENNReal.tsum_le_tsum
         intro k
@@ -3265,65 +3652,81 @@ private lemma lil_lower_event_tsum_top
   exact htail ▸ ENNReal.tsum_comp_le_tsum_of_injective
     (fun _ _ h ↦ Nat.add_right_cancel h) (fun k ↦ μ (lilLowerEvent X q k))
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_event_tsum_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_event_tsum_top := @_root_.lil_lower_event_tsum_top_path
+
+
 
 /--
 [lil_tendsto_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_tendsto_log :
+private lemma lil_tendsto_log_path :
   Filter.Tendsto lilLog Filter.atTop Filter.atTop := by
   have hraw : Filter.Tendsto (fun n : ℕ ↦ Real.log (Real.log (n : ℝ)))
     Filter.atTop Filter.atTop :=
     Real.tendsto_log_atTop.comp
       (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
   apply hraw.congr'
-  filter_upwards [lil_eventually_log_eq] with n hn
+  filter_upwards [lil_eventually_log_eq_path] with n hn
   exact hn.symm
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_tendsto_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_tendsto_log := @_root_.lil_tendsto_log_path
+
+
 
 /--
 [lil_lower_n_succ_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_n_succ_tendsto_atTop {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_n_succ_tendsto_atTop_path {q : ℕ} (hq : 0 < q) :
   Filter.Tendsto (fun k ↦ lilLowerN q (k + 1)) Filter.atTop Filter.atTop := by
-  exact (tendsto_pow_atTop_atTop_of_one_lt (lil_lower_theta_gt_one hq)).comp
+  exact (tendsto_pow_atTop_atTop_of_one_lt (lil_lower_theta_gt_one_path hq)).comp
     (Filter.tendsto_add_atTop_nat 1)
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_n_succ_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_n_succ_tendsto_atTop := @_root_.lil_lower_n_succ_tendsto_atTop_path
+
+
 
 /--
 [lil_lower_r_pos_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_r_pos_eventually {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_r_pos_eventually_path {q : ℕ} (hq : 0 < q) :
   ∀ᶠ k : ℕ in Filter.atTop, 0 < lilLowerR q k := by
   filter_upwards [Filter.eventually_ge_atTop (lilLowerBase q)] with k hk
   rw [lilLowerR]
-  exact Nat.log_pos (lil_lower_base_gt_one hq) (hk.trans (Nat.le_add_right k 2))
+  exact Nat.log_pos (lil_lower_base_gt_one_path hq) (hk.trans (Nat.le_add_right k 2))
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_r_pos_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_r_pos_eventually := @_root_.lil_lower_r_pos_eventually_path
+
+
 
 /--
 [lil_lower_coverage_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_coverage_eventually {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_coverage_eventually_path {q : ℕ} (hq : 0 < q) :
   ∀ᶠ k : ℕ in Filter.atTop,
     (1 - lilLowerEps q) * (lilLowerM q k : ℝ) ≤
       (lilLowerR q k : ℝ) * (lilLowerEll q k : ℝ) := by
-  filter_upwards [lil_lower_linear_le_m_eventually (q := q) (C := 100 * q) hq,
-    lil_lower_r_pos_eventually hq] with k hlinear hrpos
+  filter_upwards [lil_lower_linear_le_m_eventually_path (q := q) (C := 100 * q) hq,
+    lil_lower_r_pos_eventually_path hq] with k hlinear hrpos
   have hrle : lilLowerR q k ≤ k + 2 := Nat.log_le_self _ _
   have hscaled : 100 * q * lilLowerR q k ≤ lilLowerM q k :=
     (Nat.mul_le_mul_left (100 * q) hrle).trans hlinear
@@ -3348,15 +3751,19 @@ private lemma lil_lower_coverage_eventually {q : ℕ} (hq : 0 < q) :
     exact_mod_cast hdiv.le
   nlinarith
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_coverage_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_coverage_eventually := @_root_.lil_lower_coverage_eventually_path
+
+
 
 /--
 [lil_lower_log_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_log_eventually {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_log_eventually_path {q : ℕ} (hq : 0 < q) :
   ∀ᶠ k : ℕ in Filter.atTop,
     (1 - lilLowerEps q) * lilLog (lilLowerN q (k + 1)) ≤
       (lilLowerR q k : ℝ) * Real.log (lilLowerBase q : ℝ) := by
@@ -3364,18 +3771,18 @@ private lemma lil_lower_log_eventually {q : ℕ} (hq : 0 < q) :
   let B := lilLowerBase q
   let e := lilLowerEps q
   let C := Real.log (Real.log (θ : ℝ))
-  have hθ : 1 < θ := lil_lower_theta_gt_one hq
-  have hB : 1 < B := lil_lower_base_gt_one hq
+  have hθ : 1 < θ := lil_lower_theta_gt_one_path hq
+  have hB : 1 < B := lil_lower_base_gt_one_path hq
   have hlogθ : 0 < Real.log (θ : ℝ) := Real.log_pos <| by exact_mod_cast hθ
   have hlogB : 0 < Real.log (B : ℝ) := Real.log_pos <| by exact_mod_cast hB
-  have he0 : 0 < e := by simpa only [e] using (lil_lower_eps_bounds hq).1
+  have he0 : 0 < e := by simpa only [e] using (lil_lower_eps_bounds_path hq).1
   have hL : Filter.Tendsto (fun k ↦ lilLog (lilLowerN q (k + 1)))
     Filter.atTop Filter.atTop :=
-    lil_tendsto_log.comp (lil_lower_n_succ_tendsto_atTop hq)
+    lil_tendsto_log.comp (lil_lower_n_succ_tendsto_atTop_path hq)
   have hlarge : ∀ᶠ k : ℕ in Filter.atTop,
     Real.log (B : ℝ) + C ≤ e * lilLog (lilLowerN q (k + 1)) :=
     (hL.const_mul_atTop he0).eventually_ge_atTop _
-  have hlogeq := (lil_lower_n_succ_tendsto_atTop hq).eventually lil_eventually_log_eq
+  have hlogeq := (lil_lower_n_succ_tendsto_atTop_path hq).eventually lil_eventually_log_eq_path
   filter_upwards [hlarge, hlogeq] with k hk hLeq
   have hk0 : (0 : ℝ) < k + 1 := by positivity
   have hk20 : (0 : ℝ) < k + 2 := by positivity
@@ -3392,7 +3799,7 @@ private lemma lil_lower_log_eventually {q : ℕ} (hq : 0 < q) :
         norm_num
       _ = Real.log (k + 2 : ℝ) + C := by
         rw [Real.log_mul hk20.ne' hlogθ.ne']
-  have hnat := Nat.lt_pow_succ_log_self (lil_lower_base_gt_one hq) (k + 2)
+  have hnat := Nat.lt_pow_succ_log_self (lil_lower_base_gt_one_path hq) (k + 2)
   have hnatReal : (k + 2 : ℝ) < (B : ℝ) ^ (lilLowerR q k + 1) := by
     dsimp only [B, lilLowerR]
     exact_mod_cast hnat
@@ -3408,15 +3815,19 @@ private lemma lil_lower_log_eventually {q : ℕ} (hq : 0 < q) :
   dsimp only [e, B] at hk hLupper hlogk ⊢
   linarith
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_log_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_log_eventually := @_root_.lil_lower_log_eventually_path
+
+
 
 /--
 [lil_lower_block_len_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_block_len_ge (q k : ℕ) {l : ℕ}
+private lemma lil_lower_block_len_ge_path (q k : ℕ) {l : ℕ}
   (hl : l < lilLowerR q k) :
   lilLowerEll q k ≤ lilLowerBlockLen q k l := by
   have hcover : lilLowerR q k * lilLowerEll q k ≤ lilLowerM q k := by
@@ -3432,15 +3843,19 @@ private lemma lil_lower_block_len_ge (q k : ℕ) {l : ℕ}
     simpa only [Nat.add_mul, one_mul] using hmul.trans hcover
   · exact le_rfl
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_block_len_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_block_len_ge := @_root_.lil_lower_block_len_ge_path
+
+
 
 /--
 [lil_lower_block_end](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_block_end (q k : ℕ) {l : ℕ}
+private lemma lil_lower_block_end_path (q k : ℕ) {l : ℕ}
   (hl : l < lilLowerR q k) :
   lilLowerN q k + l * lilLowerEll q k + lilLowerBlockLen q k l =
     if l + 1 = lilLowerR q k then lilLowerN q (k + 1)
@@ -3453,19 +3868,23 @@ private lemma lil_lower_block_end (q k : ℕ) {l : ℕ}
     (Nat.mul_le_mul_right _ hl.le).trans hcover
   rw [lilLowerBlockLen]
   split_ifs with hlast
-  · rw [Nat.add_assoc, Nat.add_sub_of_le hlprod, lil_lower_n_add_m]
+  · rw [Nat.add_assoc, Nat.add_sub_of_le hlprod, lil_lower_n_add_m_path]
   · rw [Nat.add_mul, one_mul]
     omega
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_block_end](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_block_end := @_root_.lil_lower_block_end_path
+
+
 
 /--
 [lil_lower_block_sum_telescope](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_block_sum_telescope
+private lemma lil_lower_block_sum_telescope_path
   {Ω : Type*} {q k : ℕ} (hrpos : 0 < lilLowerR q k)
   {X : ℕ → Ω → ℝ} (omega : Ω) :
   ∑ l ∈ Finset.range (lilLowerR q k),
@@ -3498,7 +3917,7 @@ private lemma lil_lower_block_sum_telescope
     dsimp only [F]
     rw [ite_eq_right hlne]
     congr 1
-    rw [lil_lower_block_end q k hlR]
+    rw [lil_lower_block_end_path q k hlR]
   calc
     ∑ l ∈ Finset.range (lilLowerR q k),
       ∑ j ∈ Finset.range (lilLowerBlockLen q k l),
@@ -3514,15 +3933,19 @@ private lemma lil_lower_block_sum_telescope
       ∑ j ∈ Finset.range (lilLowerN q k), X j omega := by
       simp only [F, ite_eq_left, ite_eq_right hrpos.ne, zero_mul, add_zero]
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_block_sum_telescope](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_block_sum_telescope := @_root_.lil_lower_block_sum_telescope_path
+
+
 
 /--
 [lil_lower_event_increment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_event_increment
+private lemma lil_lower_event_increment_path
   {Ω : Type*} {X : ℕ → Ω → ℝ} {q k : ℕ} (hq : 0 < q)
   (hrpos : 0 < lilLowerR q k) (hellpos : 0 < lilLowerEll q k)
   {ω : Ω} (hω : ω ∈ lilLowerEvent X q k) :
@@ -3532,7 +3955,7 @@ private lemma lil_lower_event_increment
       ∑ j ∈ Finset.range (lilLowerN q k), X j ω := by
   let r := lilLowerR q k
   let ell := lilLowerEll q k
-  have ha0 : 0 ≤ lilLowerA q := zero_le_one.trans (lil_lower_a_one_le_and_large hq).1
+  have ha0 : 0 ≤ lilLowerA q := zero_le_one.trans (lil_lower_a_one_le_and_large_path hq).1
   have hpoint : ∀ l ∈ Finset.range r,
     lilLowerA q * √(ell : ℝ) <
       ∑ j ∈ Finset.range (lilLowerBlockLen q k l),
@@ -3540,7 +3963,7 @@ private lemma lil_lower_event_increment
     intro l hl
     have hlr : l < lilLowerR q k := by
       simpa only [r] using Finset.mem_range.1 hl
-    have hlen := lil_lower_block_len_ge q k hlr
+    have hlen := lil_lower_block_len_ge_path q k hlr
     have hlenpos : 0 < lilLowerBlockLen q k l := hellpos.trans_le hlen
     have hsqrtpos : 0 < √(lilLowerBlockLen q k l : ℝ) :=
       Real.sqrt_pos.2 (by exact_mod_cast hlenpos)
@@ -3562,41 +3985,45 @@ private lemma lil_lower_event_increment
           X (lilLowerN q k + l * ell + j) ω :=
     Finset.sum_lt_sum_of_nonempty
       (Finset.nonempty_range_iff.2 (by simpa only [r] using hrpos.ne')) hpoint
-  rw [lil_lower_block_sum_telescope hrpos ω] at hsum
+  rw [lil_lower_block_sum_telescope_path hrpos ω] at hsum
   simpa only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, r, ell, mul_assoc] using hsum
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_event_increment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_event_increment := @_root_.lil_lower_event_increment_path
+
+
 
 /--
 [lil_lower_threshold_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_threshold_eventually {q : ℕ} (hq : 0 < q) :
+private lemma lil_lower_threshold_eventually_path {q : ℕ} (hq : 0 < q) :
   ∀ᶠ k : ℕ in Filter.atTop,
     (1 - lilLowerEps q) ^ 2 *
       √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) ≤
       (lilLowerR q k : ℝ) * lilLowerA q *
         √(lilLowerEll q k : ℝ) := by
-  filter_upwards [lil_lower_coverage_eventually hq, lil_lower_log_eventually hq,
-    (lil_lower_ell_tendsto_atTop hq).eventually_ge_atTop 1] with k hcover hlog hell
+  filter_upwards [lil_lower_coverage_eventually_path hq, lil_lower_log_eventually_path hq,
+    (lil_lower_ell_tendsto_atTop_path hq).eventually_ge_atTop 1] with k hcover hlog hell
   let e := lilLowerEps q
   let M := (lilLowerM q k : ℝ)
   let L := lilLog (lilLowerN q (k + 1))
   let r := (lilLowerR q k : ℝ)
   let ell := (lilLowerEll q k : ℝ)
   let B := (lilLowerBase q : ℝ)
-  have he := lil_lower_eps_bounds hq
+  have he := lil_lower_eps_bounds_path hq
   have he1 : e ≤ 1 := by simpa only [e] using he.2.trans (by norm_num)
   have hM0 : 0 ≤ M := by positivity
-  have hL0 : 0 ≤ L := zero_le_one.trans (lilLog_one_le _)
+  have hL0 : 0 ≤ L := zero_le_one.trans (lilLog_one_le_path _)
   have hr0 : 0 ≤ r := by positivity
   have hell0 : 0 ≤ ell := by positivity
   have hlogB0 : 0 ≤ Real.log B := by
     apply (Real.log_pos _).le
     dsimp only [B]
-    exact_mod_cast lil_lower_base_gt_one hq
+    exact_mod_cast lil_lower_base_gt_one_path hq
   have hprod : ((1 - e) * M) * ((1 - e) * L) ≤
     (r * ell) * (r * Real.log B) := by
     calc
@@ -3618,7 +4045,7 @@ private lemma lil_lower_threshold_eventually {q : ℕ} (hq : 0 < q) :
   have hleft0 : 0 ≤ (1 - e) ^ 2 * √(2 * M * L) := by positivity
   have hright0 : 0 ≤ r * lilLowerA q * √ell := by
     have ha0 : 0 ≤ lilLowerA q :=
-      zero_le_one.trans (lil_lower_a_one_le_and_large hq).1
+      zero_le_one.trans (lil_lower_a_one_le_and_large_path hq).1
     positivity
   have ha2 : lilLowerA q ^ 2 = (1 - e) ^ 2 * (2 * Real.log B) := by
     rw [lilLowerA]
@@ -3643,15 +4070,19 @@ private lemma lil_lower_threshold_eventually {q : ℕ} (hq : 0 < q) :
       dsimp only [r, ell, e, B]
       ring
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_threshold_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_threshold_eventually := @_root_.lil_lower_threshold_eventually_path
+
+
 
 /--
 [lil_lower_threshold_ge_scale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
+private lemma lil_lower_threshold_ge_scale_path {q : ℕ} (hq : 0 < q) (k : ℕ) :
   (1 - 1 / (q : ℝ)) * lilScale (lilLowerN q (k + 1)) ≤
     (1 - lilLowerEps q) ^ 2 *
       √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) := by
@@ -3660,7 +4091,7 @@ private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
   let n := (lilLowerN q (k + 1) : ℝ)
   let m := (lilLowerM q k : ℝ)
   let L := lilLog (lilLowerN q (k + 1))
-  have he := lil_lower_eps_bounds hq
+  have he := lil_lower_eps_bounds_path hq
   have he0 : 0 ≤ e := by simpa only [e] using he.1.le
   have he1 : e ≤ 1 := by simpa only [e] using he.2.trans (by norm_num)
   have hθcoef : (1 - e) ^ 2 * (θ : ℝ) ≤ (θ : ℝ) - 1 := by
@@ -3678,7 +4109,7 @@ private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
     have hmul := mul_le_mul_of_nonneg_right hθcoef hpow0
     have hθ1 : 1 ≤ θ := by
       dsimp only [θ]
-      exact (lil_lower_theta_gt_one hq).le
+      exact (lil_lower_theta_gt_one_path hq).le
     have hnEq : n = (θ : ℝ) * (θ : ℝ) ^ k := by
       dsimp only [n, θ]
       rw [lilLowerN, pow_succ]
@@ -3686,7 +4117,7 @@ private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
       ring
     have hmEq : m = ((θ : ℝ) - 1) * (θ : ℝ) ^ k := by
       dsimp only [m]
-      rw [lil_lower_m_eq]
+      rw [lil_lower_m_eq_path]
       change (((θ - 1) * θ ^ k : ℕ) : ℝ) = ((θ : ℝ) - 1) * (θ : ℝ) ^ k
       simp only [Nat.cast_mul, Nat.cast_sub hθ1, Nat.cast_one, Nat.cast_pow]
     calc
@@ -3695,7 +4126,7 @@ private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
         ring
       _ ≤ ((θ : ℝ) - 1) * (θ : ℝ) ^ k := hmul
       _ = m := hmEq.symm
-  have hL0 : 0 ≤ L := zero_le_one.trans (lilLog_one_le _)
+  have hL0 : 0 ≤ L := zero_le_one.trans (lilLog_one_le_path _)
   have hn0 : 0 ≤ n := by positivity
   have hm0 : 0 ≤ m := by positivity
   have hargN : 0 ≤ 2 * n * L := by positivity
@@ -3731,15 +4162,19 @@ private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
       √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) := by
       rfl
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_threshold_ge_scale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_threshold_ge_scale := @_root_.lil_lower_threshold_ge_scale_path
+
+
 
 /--
 [lil_lower_prev_scale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_lower_prev_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
+private lemma lil_lower_prev_scale_path {q : ℕ} (hq : 0 < q) (k : ℕ) :
   lilScale (lilLowerN q k) ≤
     (1 / (100 * (q : ℝ))) * lilScale (lilLowerN q (k + 1)) := by
   let Q := 100 * (q : ℝ)
@@ -3750,10 +4185,10 @@ private lemma lil_lower_prev_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
   have hQ0 : 0 < Q := by
     dsimp only [Q]
     positivity
-  have hn : lilLowerN q k ≤ lilLowerN q (k + 1) := lil_lower_n_le_succ hq k
-  have hL : L₀ ≤ L₁ := lilLog_monotone hn
-  have hL₀0 : 0 ≤ L₀ := zero_le_one.trans (lilLog_one_le _)
-  have hL₁0 : 0 ≤ L₁ := zero_le_one.trans (lilLog_one_le _)
+  have hn : lilLowerN q k ≤ lilLowerN q (k + 1) := lil_lower_n_le_succ_path hq k
+  have hL : L₀ ≤ L₁ := lilLog_monotone_path hn
+  have hL₀0 : 0 ≤ L₀ := zero_le_one.trans (lilLog_one_le_path _)
+  have hL₁0 : 0 ≤ L₁ := zero_le_one.trans (lilLog_one_le_path _)
   have hθ : Q ^ 2 ≤ (lilLowerTheta q : ℝ) := by
     dsimp only [Q, lilLowerTheta]
     push_cast
@@ -3779,20 +4214,24 @@ private lemma lil_lower_prev_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
       _ ≤ 2 * (lilLowerN q (k + 1) : ℝ) *
         lilLog (lilLowerN q (k + 1)) := by gcongr
   have hmul : Q * lilScale (lilLowerN q k) ≤ lilScale (lilLowerN q (k + 1)) := by
-    rwa [← sq_le_sq₀ (mul_nonneg hQ0.le (lilScale_nonneg _)) (lilScale_nonneg _)]
+    rwa [← sq_le_sq₀ (mul_nonneg hQ0.le (lilScale_nonneg_path _)) (lilScale_nonneg_path _)]
   have hdiv : lilScale (lilLowerN q k) ≤ lilScale (lilLowerN q (k + 1)) / Q :=
     (le_div_iff₀ hQ0).2 (by simpa only [mul_comm] using hmul)
   simpa only [Q, div_eq_mul_inv, one_div, one_mul, mul_comm] using hdiv
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_lower_prev_scale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_lower_prev_scale := @_root_.lil_lower_prev_scale_path
+
+
 
 /--
 [lil_ae_frequently_lower_event](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_ae_frequently_lower_event
+private lemma lil_ae_frequently_lower_event_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -3801,26 +4240,30 @@ private lemma lil_ae_frequently_lower_event
   ∀ᵐ ω ∂μ, ∃ᶠ k : ℕ in Filter.atTop, ω ∈ lilLowerEvent X q k := by
   have hmeasure : μ (Filter.limsup (lilLowerEvent X q) Filter.atTop) = 1 :=
     ProbabilityTheory.measure_limsup_eq_one
-      (lilLowerEvent_measurable X hMeas q)
-      (lil_lower_events_iIndep X hMeas hIndep hq)
-      (lil_lower_event_tsum_top X hMeas hIndep hIdent hMean hVar hq)
+      (lilLowerEvent_measurable_path X hMeas q)
+      (lil_lower_events_iIndep_path X hMeas hIndep hq)
+      (lil_lower_event_tsum_top_path X hMeas hIndep hIdent hMean hVar hq)
   have hmeas : MeasurableSet (Filter.limsup (lilLowerEvent X q) Filter.atTop) :=
-    MeasurableSet.measurableSet_limsup (lilLowerEvent_measurable X hMeas q)
+    MeasurableSet.measurableSet_limsup (lilLowerEvent_measurable_path X hMeas q)
   have hae : ∀ᵐ ω ∂μ, ω ∈ Filter.limsup (lilLowerEvent X q) Filter.atTop := by
     apply (ae_mem_iff_measure_eq hmeas.nullMeasurableSet).2
     simpa using hmeasure
   filter_upwards [hae] with ω hω
   exact Filter.mem_limsup_iff_frequently_mem.1 hω
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_ae_frequently_lower_event](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_ae_frequently_lower_event := @_root_.lil_ae_frequently_lower_event_path
+
+
 
 /--
 [lil_ae_frequently_sum_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_ae_frequently_sum_ge
+private lemma lil_ae_frequently_sum_ge_path
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ j, Measurable (X j))
   (hIndep : iIndepFun X μ) (hIdent : ∀ j, IdentDistrib (X j) (X 0) μ μ)
@@ -3853,8 +4296,8 @@ private lemma lil_ae_frequently_sum_ge
   have hVarNeg : Var[Xneg 0; μ] = 1 := by
     change Var[fun ω ↦ -X 0 ω; μ] = 1
     rw [ProbabilityTheory.variance_fun_neg, hVar]
-  have hevents := lil_ae_frequently_lower_event X hMeas hIndep hIdent hMean hVar hq
-  have hupperNeg := lil_ae_eventually_sum_le Xneg hMeasNeg hIndepNeg hIdentNeg
+  have hevents := lil_ae_frequently_lower_event_path X hMeas hIndep hIdent hMean hVar hq
+  have hupperNeg := lil_ae_eventually_sum_le_path Xneg hMeasNeg hIndepNeg hIdentNeg
     hIntNeg hMemLpNeg hMeanNeg hVarNeg hq
   have hgood : ∀ᶠ k : ℕ in Filter.atTop,
     0 < lilLowerR q k ∧ 0 < lilLowerEll q k ∧
@@ -3862,13 +4305,13 @@ private lemma lil_ae_frequently_sum_ge
         √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) ≤
         (lilLowerR q k : ℝ) * lilLowerA q *
           √(lilLowerEll q k : ℝ) := by
-    filter_upwards [lil_lower_r_pos_eventually hq,
-      (lil_lower_ell_tendsto_atTop hq).eventually_ge_atTop 1,
-      lil_lower_threshold_eventually hq] with k hr hell hthreshold
+    filter_upwards [lil_lower_r_pos_eventually_path hq,
+      (lil_lower_ell_tendsto_atTop_path hq).eventually_ge_atTop 1,
+      lil_lower_threshold_eventually_path hq] with k hr hell hthreshold
     exact ⟨hr, hell, hthreshold⟩
   have hN : Filter.Tendsto (lilLowerN q) Filter.atTop Filter.atTop :=
-    tendsto_pow_atTop_atTop_of_one_lt (lil_lower_theta_gt_one hq)
-  have hNsucc := lil_lower_n_succ_tendsto_atTop hq
+    tendsto_pow_atTop_atTop_of_one_lt (lil_lower_theta_gt_one_path hq)
+  have hNsucc := lil_lower_n_succ_tendsto_atTop_path hq
   filter_upwards [hevents, hupperNeg] with ω hfreq hupper
   have hupperK : ∀ᶠ k : ℕ in Filter.atTop,
     (∑ j ∈ Finset.range (lilLowerN q k), Xneg j ω) /
@@ -3889,19 +4332,19 @@ private lemma lil_ae_frequently_sum_ge
       dsimp only [b₀, lilScale]
       apply Real.sqrt_pos.2
       have hn0 : 0 < lilLowerN q k := pow_pos
-        (lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one hq)) _
+        (lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one_path hq)) _
       exact mul_pos (mul_pos zero_lt_two (by exact_mod_cast hn0))
-        (zero_lt_one.trans_le (lilLog_one_le _))
+        (zero_lt_one.trans_le (lilLog_one_le_path _))
     have hb₁0 : 0 < b₁ := by
       dsimp only [b₁, lilScale]
       apply Real.sqrt_pos.2
       have hn1 : 0 < lilLowerN q (k + 1) := pow_pos
-        (lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one hq)) _
+        (lt_trans Nat.zero_lt_one (lil_lower_theta_gt_one_path hq)) _
       exact mul_pos (mul_pos zero_lt_two (by exact_mod_cast hn1))
-        (zero_lt_one.trans_le (lilLog_one_le _))
-    have hincRaw := lil_lower_event_increment hq hrpos hellpos hEvent
+        (zero_lt_one.trans_le (lilLog_one_le_path _))
+    have hincRaw := lil_lower_event_increment_path hq hrpos hellpos hEvent
     have hinc : (1 - 1 / (q : ℝ)) * b₁ < S₁ - S₀ := by
-      exact (lil_lower_threshold_ge_scale hq k).trans_lt
+      exact (lil_lower_threshold_ge_scale_path hq k).trans_lt
         (hthreshold.trans_lt hincRaw)
     have hneg : -S₀ / b₀ ≤ 1 + 6 / (q : ℝ) := by
       simpa only [Xneg, Pi.neg_apply, Finset.sum_neg_distrib, S₀, b₀] using hnegRaw
@@ -3917,7 +4360,7 @@ private lemma lil_ae_frequently_sum_ge
       calc
         (1 + 6 / (q : ℝ)) * b₀ ≤
           (1 + 6 / (q : ℝ)) * ((1 / (100 * (q : ℝ))) * b₁) := by
-          apply mul_le_mul_of_nonneg_left (lil_lower_prev_scale hq k)
+          apply mul_le_mul_of_nonneg_left (lil_lower_prev_scale_path hq k)
           positivity
         _ = ((1 + 6 / (q : ℝ)) * (1 / (100 * (q : ℝ)))) * b₁ := by ring
         _ ≤ (1 / (q : ℝ)) * b₁ :=
@@ -3937,15 +4380,19 @@ private lemma lil_ae_frequently_sum_ge
     (hkfreq.and_eventually (hNsucc.eventually_ge_atTop n)).exists
   exact ⟨lilLowerN q (k + 1), hn, hk⟩
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_ae_frequently_sum_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_ae_frequently_sum_ge := @_root_.lil_ae_frequently_sum_ge_path
+
+
 
 /--
 [lil_limsup_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_limsup_eq_one (u : ℕ → ℝ)
+private lemma lil_limsup_eq_one_path (u : ℕ → ℝ)
   (hupper : ∀ q : ℕ, ∀ᶠ n : ℕ in Filter.atTop,
     u n ≤ 1 + 6 / ((q + 1 : ℕ) : ℝ))
   (hlower : ∀ q : ℕ, ∃ᶠ n : ℕ in Filter.atTop,
@@ -3974,15 +4421,19 @@ private lemma lil_limsup_eq_one (u : ℕ → ℝ)
     have hhit := Filter.le_limsup_of_frequently_le (hlower q) hbdd
     linarith
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_limsup_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_limsup_eq_one := @_root_.lil_limsup_eq_one_path
+
+
 
 /--
 [lil_liminf_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-private lemma lil_liminf_eq_neg_one (u : ℕ → ℝ)
+private lemma lil_liminf_eq_neg_one_path (u : ℕ → ℝ)
   (hupperNeg : ∀ q : ℕ, ∀ᶠ n : ℕ in Filter.atTop,
     -u n ≤ 1 + 6 / ((q + 1 : ℕ) : ℝ))
   (hlowerNeg : ∀ q : ℕ, ∃ᶠ n : ℕ in Filter.atTop,
@@ -3990,7 +4441,7 @@ private lemma lil_liminf_eq_neg_one (u : ℕ → ℝ)
   Filter.liminf u Filter.atTop = -1 := by
   let v : ℕ → ℝ := fun n ↦ -u n
   have hv : Filter.limsup v Filter.atTop = 1 :=
-    lil_limsup_eq_one v hupperNeg hlowerNeg
+    lil_limsup_eq_one_path v hupperNeg hlowerNeg
   have hbdd : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop v :=
     Filter.isBoundedUnder_of_eventually_le (hupperNeg 0)
   have hcobdd : Filter.IsCoboundedUnder (· ≤ ·) Filter.atTop v :=
@@ -4005,15 +4456,19 @@ private lemma lil_liminf_eq_neg_one (u : ℕ → ℝ)
       exact Filter.Eventually.of_forall fun n ↦ by simp only [v, Function.comp_apply, neg_neg]
     _ = -1 := hmap.symm
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[lil_liminf_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.lil_liminf_eq_neg_one := @_root_.lil_liminf_eq_neg_one_path
+
+
 
 /--
 [law_of_the_iterated_logarithm_of_memLp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-lemma law_of_the_iterated_logarithm_of_memLp
+private lemma law_of_the_iterated_logarithm_of_memLp_path
   [MeasurableSpace Ω]
   {μ : Measure Ω} [IsProbabilityMeasure μ]
   {X : ℕ → Ω → ℝ}
@@ -4062,28 +4517,28 @@ lemma law_of_the_iterated_logarithm_of_memLp
       1 + 6 / ((q + 1 : ℕ) : ℝ) := by
     apply ae_all_iff.2
     intro q
-    exact lil_ae_eventually_sum_le X hMeas hIndep hIdent hInt hMemLp hMean hVar
+    exact lil_ae_eventually_sum_le_path X hMeas hIndep hIdent hInt hMemLp hMean hVar
       (Nat.succ_pos q)
   have hLowerX : ∀ᵐ ω ∂μ, ∀ q : ℕ, ∃ᶠ n : ℕ in Filter.atTop,
     1 - 2 / ((q + 1 : ℕ) : ℝ) ≤
       (∑ j ∈ Finset.range n, X j ω) / lilScale n := by
     apply ae_all_iff.2
     intro q
-    exact lil_ae_frequently_sum_ge X hMeas hIndep hIdent hInt hMemLp hMean hVar
+    exact lil_ae_frequently_sum_ge_path X hMeas hIndep hIdent hInt hMemLp hMean hVar
       (Nat.succ_pos q)
   have hUpperNeg : ∀ᵐ ω ∂μ, ∀ q : ℕ, ∀ᶠ n : ℕ in Filter.atTop,
     (∑ j ∈ Finset.range n, Xneg j ω) / lilScale n ≤
       1 + 6 / ((q + 1 : ℕ) : ℝ) := by
     apply ae_all_iff.2
     intro q
-    exact lil_ae_eventually_sum_le Xneg hMeasNeg hIndepNeg hIdentNeg hIntNeg hMemLpNeg
+    exact lil_ae_eventually_sum_le_path Xneg hMeasNeg hIndepNeg hIdentNeg hIntNeg hMemLpNeg
       hMeanNeg hVarNeg (Nat.succ_pos q)
   have hLowerNeg : ∀ᵐ ω ∂μ, ∀ q : ℕ, ∃ᶠ n : ℕ in Filter.atTop,
     1 - 2 / ((q + 1 : ℕ) : ℝ) ≤
       (∑ j ∈ Finset.range n, Xneg j ω) / lilScale n := by
     apply ae_all_iff.2
     intro q
-    exact lil_ae_frequently_sum_ge Xneg hMeasNeg hIndepNeg hIdentNeg hIntNeg hMemLpNeg
+    exact lil_ae_frequently_sum_ge_path Xneg hMeasNeg hIndepNeg hIdentNeg hIntNeg hMemLpNeg
       hMeanNeg hVarNeg (Nat.succ_pos q)
   filter_upwards [hUpperX, hLowerX, hUpperNeg, hLowerNeg] with ω hUX hLX hUN hLN
   let u : ℕ → ℝ := fun n ↦ (∑ j ∈ Finset.range n, X j ω) / lilScale n
@@ -4100,14 +4555,14 @@ lemma law_of_the_iterated_logarithm_of_memLp
     1 - 2 / ((q + 1 : ℕ) : ℝ) ≤ -u n := fun q ↦ by
     simpa only [u, Xneg, Pi.neg_apply, Finset.sum_neg_distrib, neg_div] using hLN q
   have hsup : Filter.limsup u Filter.atTop = 1 :=
-    lil_limsup_eq_one u huUpper huLower
+    lil_limsup_eq_one_path u huUpper huLower
   have hinf : Filter.liminf u Filter.atTop = -1 :=
-    lil_liminf_eq_neg_one u huUpperNeg huLowerNeg
+    lil_liminf_eq_neg_one_path u huUpperNeg huLowerNeg
   let v : ℕ → ℝ := fun n ↦
     (∑ j ∈ Finset.range n, X j ω) /
       √(2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))
   have huv : u =ᶠ[Filter.atTop] v := by
-    filter_upwards [lil_eventually_scale_eq] with n hn
+    filter_upwards [lil_eventually_scale_eq_path] with n hn
     simp only [u, v, hn]
   constructor
   · rw [← Filter.limsup_congr huv]
@@ -4115,15 +4570,19 @@ lemma law_of_the_iterated_logarithm_of_memLp
   · rw [← Filter.liminf_congr huv]
     exact hinf
 
-end MathlibExt.Probability.LawIteratedLogarithmWanted
 
-namespace MathlibExt.Probability.LawIteratedLogarithmWanted
+/--
+[law_of_the_iterated_logarithm_of_memLp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
+-/
+public abbrev MathlibExt.Probability.LawIteratedLogarithmWanted.law_of_the_iterated_logarithm_of_memLp := @_root_.law_of_the_iterated_logarithm_of_memLp_path
+
+
 
 /--
 [law_of_the_iterated_logarithm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/LawIteratedLogarithm.lean)
 -/
 @[path]
-lemma law_of_the_iterated_logarithm
+private lemma law_of_the_iterated_logarithm_path
   [MeasurableSpace Ω]
   {μ : Measure Ω} [IsProbabilityMeasure μ]
   {X : ℕ → Ω → ℝ}
@@ -4144,10 +4603,8 @@ lemma law_of_the_iterated_logarithm
     (∑ i ∈ Finset.range n, X i ω) /
     √(2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (-1 : ℝ) := by
 -- proof
-  exact law_of_the_iterated_logarithm_of_memLp hMeas hIndep hIdent hMemLp hMean hVar
-
-end MathlibExt.Probability.LawIteratedLogarithmWanted
+  exact law_of_the_iterated_logarithm_of_memLp_path hMeas hIndep hIdent hMemLp hMean hVar
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

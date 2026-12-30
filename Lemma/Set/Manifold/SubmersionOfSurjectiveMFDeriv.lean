@@ -1,17 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Geometry.Manifold.SubmersionOfSurjectiveMFDeriv
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Geometry.Manifold.SubmersionOfSurjectiveMFDeriv
 open scoped Topology ContDiff
 open Manifold
 open Manifold.IsSubmersionAt
 open MathlibExt.Geometry.Manifold.SubmersionOfSurjectiveMFDerivWanted
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [submersionSurj_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
 -/
 @[path]
-private lemma submersionSurj_split
+private lemma main
   {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
@@ -27,11 +30,17 @@ private lemma submersionSurj_split
   let e := ContinuousLinearEquiv.equivOfRightInverse A R hR
   exact ⟨e, fun z ↦ ContinuousLinearEquiv.fst_equivOfRightInverse A R hR z⟩
 
+
+/--
+[submersionSurj_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
+-/
+public abbrev submersionSurj_split := @_root_.main
+
 /--
 [submersionSurj_eventually_contDiffAt_writtenInExtChartAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
 -/
 @[path]
-private lemma submersionSurj_eventually_contDiffAt_writtenInExtChartAt
+private lemma submersionSurj_eventually_contDiffAt_writtenInExtChartAt_path
   {𝕜 E E'' H G M N : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
@@ -65,11 +74,17 @@ private lemma submersionSurj_eventually_contDiffAt_writtenInExtChartAt
   rw [I.range_eq_univ, contDiffWithinAt_univ] at hcharts
   simpa [writtenInExtChartAt] using hcharts
 
+
+/--
+[submersionSurj_eventually_contDiffAt_writtenInExtChartAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
+-/
+public abbrev submersionSurj_eventually_contDiffAt_writtenInExtChartAt := @_root_.submersionSurj_eventually_contDiffAt_writtenInExtChartAt_path
+
 /--
 [submersionSurj_eventually_isInvertible_fderiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
 -/
 @[path]
-private lemma submersionSurj_eventually_isInvertible_fderiv
+private lemma submersionSurj_eventually_isInvertible_fderiv_path
   {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -81,11 +96,17 @@ private lemma submersionSurj_eventually_isInvertible_fderiv
     rwa [hf'.fderiv]
   exact hf.continuousAt_fderiv hn ha.eventually_nhds
 
+
+/--
+[submersionSurj_eventually_isInvertible_fderiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
+-/
+public abbrev submersionSurj_eventually_isInvertible_fderiv := @_root_.submersionSurj_eventually_isInvertible_fderiv_path
+
 /--
 [submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
 -/
 @[path]
-private lemma submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv
+private lemma submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv_path
   {𝕜 : Type*} [RCLike 𝕜] {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -98,7 +119,7 @@ private lemma submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv
   let e₀ := hf.toOpenPartialHomeomorph f hf' hn
   have he₀ : (e₀ : E → F) = f := hf.toOpenPartialHomeomorph_coe hf' hn
   have ha : a ∈ e₀.source := hf.mem_toOpenPartialHomeomorph_source hf' hn
-  have hInv := submersionSurj_eventually_isInvertible_fderiv hn hf f' hf'
+  have hInv := submersionSurj_eventually_isInvertible_fderiv_path hn hf f' hf'
   have hgood : ∀ᶠ z in 𝓝 a,
     ContDiffAt 𝕜 n f z ∧ (fderiv 𝕜 f z).IsInvertible := hfn.and hInv
   obtain ⟨U, hU, hUopen, haU⟩ := eventually_nhds_iff.mp hgood
@@ -138,11 +159,17 @@ private lemma submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv
   change f z = e z
   rw [OpenPartialHomeomorph.coe_restrOpen, he₀]
 
+
+/--
+[submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
+-/
+public abbrev submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv := @_root_.submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv_path
+
 /--
 [submersionSurj_localNormalForm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
 -/
 @[path]
-private lemma submersionSurj_localNormalForm
+private lemma submersionSurj_localNormalForm_path
   {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
@@ -152,7 +179,7 @@ private lemma submersionSurj_localNormalForm
   ∃ (e : E ≃L[𝕜] F × LinearMap.ker (A : E →ₗ[𝕜] F))
     (Φ : PartialDiffeomorph 𝓘(𝕜, E) 𝓘(𝕜, E) E E n),
     a ∈ Φ.source ∧ Set.EqOn (g ∘ Φ.symm) (Prod.fst ∘ e) Φ.target := by
-  obtain ⟨e, he⟩ := submersionSurj_split A hA
+  obtain ⟨e, he⟩ := main A hA
   let B : E →L[𝕜] LinearMap.ker (A : E →ₗ[𝕜] F) :=
     (ContinuousLinearMap.snd 𝕜 F _).comp e.toContinuousLinearMap
   let q : E → E := fun z ↦ e.symm (g z, B z)
@@ -175,7 +202,7 @@ private lemma submersionSurj_localNormalForm
     dsimp only [q]
     fun_prop
   obtain ⟨Φ, haΦ, hqΦ⟩ :=
-    submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv
+    submersionSurj_partialDiffeomorph_of_hasFDerivAt_equiv_path
       hqn (ContinuousLinearEquiv.refl 𝕜 E) hq' hn
   refine ⟨e, Φ, haΦ, ?_⟩
   intro z hz
@@ -188,11 +215,17 @@ private lemma submersionSurj_localNormalForm
     _ = (e (Φ (Φ.symm z))).1 := congrArg (fun w ↦ (e w).1) hqeq
     _ = (e z).1 := congrArg (fun w ↦ (e w).1) hright
 
+
+/--
+[submersionSurj_localNormalForm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
+-/
+public abbrev submersionSurj_localNormalForm := @_root_.submersionSurj_localNormalForm_path
+
 /--
 [submersionSurj_mk_of_localNormalForm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
 -/
 @[path]
-private lemma submersionSurj_mk_of_localNormalForm
+private lemma submersionSurj_mk_of_localNormalForm_path
   {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E E'' K H G : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -274,16 +307,20 @@ private lemma submersionSurj_mk_of_localNormalForm
     rw [hIz] at hz ⊢
     simpa [writtenInExtChartAt, extChartAt, OpenPartialHomeomorph.extend,
       Function.comp_apply] using hnormal hz.2.1
-namespace Manifold.IsSubmersionAt
 universe u
 
-namespace Manifold.IsSubmersionAt
+
+/--
+[submersionSurj_mk_of_localNormalForm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
+-/
+public abbrev submersionSurj_mk_of_localNormalForm := @_root_.submersionSurj_mk_of_localNormalForm_path
+
 
 /--
 [of_surjective_mfderiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
 -/
 @[path]
-lemma of_surjective_mfderiv
+private lemma of_surjective_mfderiv_path
   [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [FiniteDimensional 𝕜 E''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -307,7 +344,7 @@ lemma of_surjective_mfderiv
   have hn0 : n ≠ 0 := ENat.one_le_iff_ne_zero_withTop.mp hn
   have hfx : ContMDiffAt I J n f x := hfn.self_of_nhds
   have hgn : ∀ᶠ z in 𝓝 a, ContDiffAt 𝕜 n g z := by
-    simpa [g, a] using submersionSurj_eventually_contDiffAt_writtenInExtChartAt hfn
+    simpa [g, a] using submersionSurj_eventually_contDiffAt_writtenInExtChartAt_path hfn
   have hmd : MDifferentiableAt I J f x := hfx.mdifferentiableAt hn0
   have hg' : HasFDerivAt g A a := by
     have hcharts := hmd.hasMFDerivAt.2
@@ -318,10 +355,8 @@ lemma of_surjective_mfderiv
     refine ⟨tangentSpaceCastModel I x v, ?_⟩
     simp [A, hv]
   obtain ⟨e, Φ, haΦ, hnormal⟩ :=
-    submersionSurj_localNormalForm hn0 hgn A hg' hA
-  exact submersionSurj_mk_of_localNormalForm hfx.continuousAt e Φ haΦ hnormal
-end Manifold.IsSubmersionAt
-namespace MathlibExt.Geometry.Manifold.SubmersionOfSurjectiveMFDerivWanted
+    submersionSurj_localNormalForm_path hn0 hgn A hg' hA
+  exact submersionSurj_mk_of_localNormalForm_path hfx.continuousAt e Φ haΦ hnormal
 universe u
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type u} {E'' : Type*}
@@ -333,15 +368,18 @@ variable {M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace G N]
 
-end Manifold.IsSubmersionAt
 
-namespace MathlibExt.Geometry.Manifold.SubmersionOfSurjectiveMFDerivWanted
+/--
+[of_surjective_mfderiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
+-/
+public abbrev Manifold.IsSubmersionAt.Manifold.IsSubmersionAt.of_surjective_mfderiv := @_root_.of_surjective_mfderiv_path
+
 
 /--
 [submersionAt_of_surjective_mfderiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/SubmersionOfSurjectiveMFDeriv.lean)
 -/
 @[path]
-lemma submersionAt_of_surjective_mfderiv
+private lemma submersionAt_of_surjective_mfderiv_path
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] [CompleteSpace 𝕜] [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E'']
   {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless]
@@ -359,8 +397,6 @@ lemma submersionAt_of_surjective_mfderiv
   let _ : CompleteSpace E := FiniteDimensional.complete 𝕜 E
   exact Manifold.IsSubmersionAt.of_surjective_mfderiv hn hfn hderiv
 
-end MathlibExt.Geometry.Manifold.SubmersionOfSurjectiveMFDerivWanted
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.Ideles.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.Ideles.Part3
 open NumberField IsDedekindDomain Ideles
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Ideles
 
 /--
 [principalIdeles_discrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma principalIdeles_discrete
+private lemma main
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -29,15 +30,18 @@ lemma principalIdeles_discrete
     simp only [Subtype.mk.injEq] at h
     exact Subtype.ext (Units.val_injective h)
 
-end Ideles
 
-namespace Ideles
+/--
+[principalIdeles_discrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.principalIdeles_discrete := @_root_.main
+
 
 /--
 [adelicNorm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma adelicNorm_eq
+private lemma adelicNorm_eq_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -47,15 +51,18 @@ lemma adelicNorm_eq
 -- proof
   rfl
 
-end Ideles
 
-namespace Ideles
+/--
+[adelicNorm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.adelicNorm_eq := @_root_.adelicNorm_eq_path
+
 
 /--
 [mem_OneIdeleGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma mem_OneIdeleGroup
+private lemma mem_OneIdeleGroup_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -65,15 +72,18 @@ lemma mem_OneIdeleGroup
 -- proof
   MonoidHom.mem_ker
 
-end Ideles
 
-namespace Ideles
+/--
+[mem_OneIdeleGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.mem_OneIdeleGroup := @_root_.mem_OneIdeleGroup_path
+
 
 /--
 [mem_OneIdeleGroup_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma mem_OneIdeleGroup_iff
+private lemma mem_OneIdeleGroup_iff_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -81,17 +91,20 @@ lemma mem_OneIdeleGroup_iff
 -- imply
   a ∈ OneIdeleGroup K ↔ NumberField.Adeles.adelicAbsVal (a : NumberField.AdeleRing (𝓞 K) K) = 1 := by
 -- proof
-  rw [mem_OneIdeleGroup, adelicNorm_eq]
+  rw [mem_OneIdeleGroup_path, adelicNorm_eq_path]
 
-end Ideles
 
-namespace Ideles
+/--
+[mem_OneIdeleGroup_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.mem_OneIdeleGroup_iff := @_root_.mem_OneIdeleGroup_iff_path
+
 
 /--
 [adelicAbsVal_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma adelicAbsVal_algebraMap
+private lemma adelicAbsVal_algebraMap_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -120,15 +133,18 @@ lemma adelicAbsVal_algebraMap
     exact @finprod_comp_equiv (HeightOneSpectrum (𝓞 K)) (FinitePlace K) ℝ _
       FinitePlace.equivHeightOneSpectrum.symm (f := fun w => w x)
 
-end Ideles
 
-namespace Ideles
+/--
+[adelicAbsVal_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.adelicAbsVal_algebraMap := @_root_.adelicAbsVal_algebraMap_path
+
 
 /--
 [principalIdeles_le_oneIdeleGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma principalIdeles_le_oneIdeleGroup
+private lemma principalIdeles_le_oneIdeleGroup_path
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -136,25 +152,28 @@ lemma principalIdeles_le_oneIdeleGroup
   principalIdeles K ≤ OneIdeleGroup K := by
 -- proof
   intro a ha
-  rw [mem_OneIdeleGroup_iff]
+  rw [mem_OneIdeleGroup_iff_path]
   obtain ⟨u, rfl⟩ := ha
   show NumberField.Adeles.adelicAbsVal
     ((principalIdeleEmb K u : IdeleGroup K) : NumberField.AdeleRing (𝓞 K) K) = 1
   have hval : ((principalIdeleEmb K u : IdeleGroup K) : NumberField.AdeleRing (𝓞 K) K) =
     algebraMap K (NumberField.AdeleRing (𝓞 K) K) u.val := by
     simp [principalIdeleEmb, Units.map]
-  rw [hval, adelicAbsVal_algebraMap]
+  rw [hval, adelicAbsVal_algebraMap_path]
   exact NumberField.prod_abs_eq_one (Units.ne_zero u)
 
-end Ideles
 
-namespace Ideles
+/--
+[principalIdeles_le_oneIdeleGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.principalIdeles_le_oneIdeleGroup := @_root_.principalIdeles_le_oneIdeleGroup_path
+
 
 /--
 [finAdeleRing_openSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma finAdeleRing_openSet
+private lemma finAdeleRing_openSet_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -176,15 +195,18 @@ lemma finAdeleRing_openSet
   simp only [Set.mem_setOf_eq, Filter.eventually_principal, Set.mem_compl_iff,
     HeightOneSpectrum.adicCompletionIntegers]; rfl
 
-end Ideles
 
-namespace Ideles
+/--
+[finAdeleRing_openSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.finAdeleRing_openSet := @_root_.finAdeleRing_openSet_path
+
 
 /--
 [locallyFinite_finNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma locallyFinite_finNorm
+private lemma locallyFinite_finNorm_path
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -210,9 +232,9 @@ lemma locallyFinite_finNorm
     (fun b : IdeleGroup K =>
       (↑b⁻¹ : NumberField.AdeleRing (𝓞 K) K).2) ⁻¹' W
   have hUopen : IsOpen U :=
-    ((finAdeleRing_openSet K S hSfin).preimage
+    ((finAdeleRing_openSet_path K S hSfin).preimage
       (continuous_snd.comp Units.continuous_val)).inter
-    ((finAdeleRing_openSet K S hSfin).preimage
+    ((finAdeleRing_openSet_path K S hSfin).preimage
       (continuous_snd.comp Units.continuous_coe_inv))
   have haU : a ∈ U :=
     ⟨fun v hv => by_contra (fun h => hv (Set.mem_union_left _ h)),
@@ -245,15 +267,18 @@ lemma locallyFinite_finNorm
       (norm_nonneg ((b : NumberField.AdeleRing (𝓞 K) K).2 v))]
   exact hb_ms (le_antisymm hn1 hge)
 
-end Ideles
 
-namespace Ideles
+/--
+[locallyFinite_finNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.locallyFinite_finNorm := @_root_.locallyFinite_finNorm_path
+
 
 /--
 [continuous_adelicNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma continuous_adelicNorm
+private lemma continuous_adelicNorm_path
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -275,17 +300,20 @@ lemma continuous_adelicNorm
       apply continuous_norm.comp
       exact (RestrictedProduct.continuous_eval v).comp
         (continuous_snd.comp Units.continuous_val)
-    · exact locallyFinite_finNorm K
+    · exact locallyFinite_finNorm_path K
 
-end Ideles
 
-namespace Ideles
+/--
+[continuous_adelicNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.continuous_adelicNorm := @_root_.continuous_adelicNorm_path
+
 
 /--
 [oneIdeles_isClosed_in_ideles](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma oneIdeles_isClosed_in_ideles
+private lemma oneIdeles_isClosed_in_ideles_path
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -295,17 +323,20 @@ lemma oneIdeles_isClosed_in_ideles
   have h : (OneIdeleGroup K : Set (IdeleGroup K)) = adelicNorm K ⁻¹' {1} := by
     ext x; simp [OneIdeleGroup, MonoidHom.mem_ker]
   rw [h]
-  exact isClosed_singleton.preimage (continuous_adelicNorm K)
+  exact isClosed_singleton.preimage (continuous_adelicNorm_path K)
 
-end Ideles
 
-namespace Ideles
+/--
+[oneIdeles_isClosed_in_ideles](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.oneIdeles_isClosed_in_ideles := @_root_.oneIdeles_isClosed_in_ideles_path
+
 
 /--
 [infiniteAdeleRing_units_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma infiniteAdeleRing_units_isOpen
+private lemma infiniteAdeleRing_units_isOpen_path
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -322,15 +353,18 @@ lemma infiniteAdeleRing_units_isOpen
   intro w
   exact (Units.isOpen (R := w.Completion)).preimage (continuous_apply w)
 
-end Ideles
 
-namespace Ideles
+/--
+[infiniteAdeleRing_units_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.infiniteAdeleRing_units_isOpen := @_root_.infiniteAdeleRing_units_isOpen_path
+
 
 /--
 [ring_inverse_prod_eq_of_isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma ring_inverse_prod_eq_of_isUnit
+private lemma ring_inverse_prod_eq_of_isUnit_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -357,15 +391,18 @@ lemma ring_inverse_prod_eq_of_isUnit
       apply Units.val_injective; simp [IsUnit.unit_spec, MulEquiv.prodUnits]
     rw [this]; simp [MulEquiv.prodUnits]
 
-end Ideles
 
-namespace Ideles
+/--
+[ring_inverse_prod_eq_of_isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.ring_inverse_prod_eq_of_isUnit := @_root_.ring_inverse_prod_eq_of_isUnit_path
+
 
 /--
 [infiniteAdeleRing_inverse_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma infiniteAdeleRing_inverse_apply
+private lemma infiniteAdeleRing_inverse_apply_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -381,15 +418,18 @@ lemma infiniteAdeleRing_inverse_apply
   conv_rhs => rw [← hw.unit_spec, Ring.inverse_unit]
   exact IsUnit.val_inv_apply hx w
 
-end Ideles
 
-namespace Ideles
+/--
+[infiniteAdeleRing_inverse_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.infiniteAdeleRing_inverse_apply := @_root_.infiniteAdeleRing_inverse_apply_path
+
 
 /--
 [infiniteAdeleRing_continuousOn_ringInverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma infiniteAdeleRing_continuousOn_ringInverse
+private lemma infiniteAdeleRing_continuousOn_ringInverse_path
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -398,7 +438,7 @@ lemma infiniteAdeleRing_continuousOn_ringInverse
 -- proof
   have hcongr : ∀ x ∈ {x : InfiniteAdeleRing K | IsUnit x},
     Ring.inverse x = (fun y : InfiniteAdeleRing K => fun w => Ring.inverse (y w)) x := by
-    intro x hx; funext w; exact infiniteAdeleRing_inverse_apply K x hx w
+    intro x hx; funext w; exact infiniteAdeleRing_inverse_apply_path K x hx w
   refine ContinuousOn.congr ?_ hcongr
   apply continuousOn_pi.mpr
   intro w
@@ -411,15 +451,18 @@ lemma infiniteAdeleRing_continuousOn_ringInverse
     exact (NormedRing.inverse_continuousAt ha.unit).continuousWithinAt
   · intro x (hx : IsUnit x); exact hx.apply w
 
-end Ideles
 
-namespace Ideles
+/--
+[infiniteAdeleRing_continuousOn_ringInverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.infiniteAdeleRing_continuousOn_ringInverse := @_root_.infiniteAdeleRing_continuousOn_ringInverse_path
+
 
 /--
 [finiteAdeleRing_inverse_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma finiteAdeleRing_inverse_apply
+private lemma finiteAdeleRing_inverse_apply_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -440,15 +483,18 @@ lemma finiteAdeleRing_inverse_apply
     Units.val_injective hv.unit_spec
   rw [hue]; rfl
 
-end Ideles
 
-namespace Ideles
+/--
+[finiteAdeleRing_inverse_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.finiteAdeleRing_inverse_apply := @_root_.finiteAdeleRing_inverse_apply_path
+
 
 /--
 [finiteAdeleRing_continuousOn_ringInverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma finiteAdeleRing_continuousOn_ringInverse
+private lemma finiteAdeleRing_continuousOn_ringInverse_path
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -457,37 +503,43 @@ lemma finiteAdeleRing_continuousOn_ringInverse
 -- proof
   finiteAdeleRing_continuousOn_ringInverse' K
 
-end Ideles
 
-namespace Ideles
+/--
+[finiteAdeleRing_continuousOn_ringInverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.finiteAdeleRing_continuousOn_ringInverse := @_root_.finiteAdeleRing_continuousOn_ringInverse_path
+
 
 /--
 [adeleRing_continuousOn_ringInverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma adeleRing_continuousOn_ringInverse
+private lemma adeleRing_continuousOn_ringInverse_path
   {K : Type*}
   [Field K]
   [NumberField K] :
 -- imply
   ContinuousOn Ring.inverse {x : NumberField.AdeleRing (𝓞 K) K | IsUnit x} := by
 -- proof
-  apply ContinuousOn.congr _ (fun x hx => ring_inverse_prod_eq_of_isUnit x hx)
+  apply ContinuousOn.congr _ (fun x hx => ring_inverse_prod_eq_of_isUnit_path x hx)
   exact ContinuousOn.prodMk
-    ((infiniteAdeleRing_continuousOn_ringInverse K).comp continuous_fst.continuousOn
+    ((infiniteAdeleRing_continuousOn_ringInverse_path K).comp continuous_fst.continuousOn
       (fun x hx => (Prod.isUnit_iff.mp hx).1))
-    ((finiteAdeleRing_continuousOn_ringInverse K).comp continuous_snd.continuousOn
+    ((finiteAdeleRing_continuousOn_ringInverse_path K).comp continuous_snd.continuousOn
       (fun x hx => (Prod.isUnit_iff.mp hx).2))
 
-end Ideles
 
-namespace Ideles
+/--
+[adeleRing_continuousOn_ringInverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.adeleRing_continuousOn_ringInverse := @_root_.adeleRing_continuousOn_ringInverse_path
+
 
 /--
 [adeleRing_isEmbedding_units_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma adeleRing_isEmbedding_units_val
+private lemma adeleRing_isEmbedding_units_val_path
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -495,54 +547,63 @@ lemma adeleRing_isEmbedding_units_val
   Topology.IsEmbedding (Units.val : (NumberField.AdeleRing (𝓞 K) K)ˣ → NumberField.AdeleRing (𝓞 K) K) :=
 -- proof
   Units.isEmbedding_val_mk' (f := Ring.inverse)
-    (adeleRing_continuousOn_ringInverse K)
+    (adeleRing_continuousOn_ringInverse_path K)
     (fun u => Ring.inverse_unit u)
 
-end Ideles
 
-namespace Ideles
+/--
+[adeleRing_isEmbedding_units_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.adeleRing_isEmbedding_units_val := @_root_.adeleRing_isEmbedding_units_val_path
+
 
 /--
 [oneIdeles_topology_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma oneIdeles_topology_eq
+private lemma oneIdeles_topology_eq_path
   {K : Type*}
   [Field K]
   [NumberField K] :
 -- imply
   (instTopologicalSpaceSubtype : TopologicalSpace (OneIdeleGroup K)) = TopologicalSpace.induced (fun (x : OneIdeleGroup K) => (x.val : NumberField.AdeleRing (𝓞 K) K)) inferInstance := by
 -- proof
-  have hemb := adeleRing_isEmbedding_units_val K
+  have hemb := adeleRing_isEmbedding_units_val_path K
   simp only [instTopologicalSpaceSubtype, hemb.isInducing.eq_induced, induced_compose]
   rfl
 
-end Ideles
 
-namespace Ideles
+/--
+[oneIdeles_topology_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.oneIdeles_topology_eq := @_root_.oneIdeles_topology_eq_path
+
 
 /--
 [oneIdeles_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma oneIdeles_isClosed
+private lemma oneIdeles_isClosed_path
   {K : Type*}
   [Field K]
   [NumberField K] :
 -- imply
   IsClosed (OneIdeleGroup K : Set (IdeleGroup K)) :=
 -- proof
-  oneIdeles_isClosed_in_ideles K
+  oneIdeles_isClosed_in_ideles_path K
 
-end Ideles
 
-namespace Ideles
+/--
+[oneIdeles_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.oneIdeles_isClosed := @_root_.oneIdeles_isClosed_path
+
 
 /--
 [adelic_box_isCompact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma adelic_box_isCompact
+private lemma adelic_box_isCompact_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -662,15 +723,18 @@ lemma adelic_box_isCompact
     exact h_compact_principal.image (continuous_inclusion hS_cofin)
   exact h_inf.prod h_fin
 
-end Ideles
 
-namespace Ideles
+/--
+[adelic_box_isCompact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.adelic_box_isCompact := @_root_.adelic_box_isCompact_path
+
 
 /--
 [adelicAbsVal_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma adelicAbsVal_mul
+private lemma adelicAbsVal_mul_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -706,15 +770,18 @@ lemma adelicAbsVal_mul
     exact finprod_mul_distrib ha hb
   rw [hinf, hfin]; ring
 
-end Ideles
 
-namespace Ideles
+/--
+[adelicAbsVal_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.adelicAbsVal_mul := @_root_.adelicAbsVal_mul_path
+
 
 /--
 [placeNormAdele_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma placeNormAdele_mul
+private lemma placeNormAdele_mul_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -735,15 +802,18 @@ lemma placeNormAdele_mul
     rw [this]
     exact NormedField.norm_mul (a.1 w) (b.1 w)
 
-end Ideles
 
-namespace Ideles
+/--
+[placeNormAdele_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.placeNormAdele_mul := @_root_.placeNormAdele_mul_path
+
 
 /--
 [adelic_box_surjects_onto_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma adelic_box_surjects_onto_quotient
+private lemma adelic_box_surjects_onto_quotient_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -762,12 +832,12 @@ lemma adelic_box_surjects_onto_quotient
   set a' : NumberField.AdeleRing (𝓞 K) K :=
     a * (↑(u.val⁻¹) : NumberField.AdeleRing (𝓞 K) K) with ha'_def
   have ha'_gt : NumberField.Adeles.adelicAbsVal a' > B := by
-    rw [ha'_def, adelicAbsVal_mul K a _ ha_fin
+    rw [ha'_def, adelicAbsVal_mul_path K a _ ha_fin
       (adeleRing_unit_fin_norm_finMulSupport K u.val⁻¹)]
     have hu_norm : NumberField.Adeles.adelicAbsVal
       (↑(u.val⁻¹) : NumberField.AdeleRing (𝓞 K) K) = 1 := by
-      rw [← adelicNorm_eq]
-      have : adelicNorm K u.val = 1 := (mem_OneIdeleGroup K _).mp u.prop
+      rw [← adelicNorm_eq_path]
+      have : adelicNorm K u.val = 1 := (mem_OneIdeleGroup_path K _).mp u.prop
       have : adelicNorm K (u.val⁻¹) = 1 := by
         rw [map_inv, ‹adelicNorm K u.val = 1›, inv_one]
       exact this
@@ -776,13 +846,13 @@ lemma adelic_box_surjects_onto_quotient
   let z' : Kˣ := Units.mk0 z hz_ne
   let zu : IdeleGroup K := principalIdeleEmb K z' * u.val
   have hzu_mem : zu ∈ OneIdeleGroup K := by
-    rw [mem_OneIdeleGroup]
+    rw [mem_OneIdeleGroup_path]
     show adelicNorm K (principalIdeleEmb K z' * u.val) = 1
     rw [map_mul]
     have h1 : adelicNorm K (principalIdeleEmb K z') = 1 :=
-      (mem_OneIdeleGroup K _).mp (principalIdeles_le_oneIdeleGroup K ⟨z', rfl⟩)
+      (mem_OneIdeleGroup_path K _).mp (principalIdeles_le_oneIdeleGroup_path K ⟨z', rfl⟩)
     have h2 : adelicNorm K u.val = 1 :=
-      (mem_OneIdeleGroup K _).mp u.prop
+      (mem_OneIdeleGroup_path K _).mp u.prop
     rw [h1, h2, mul_one]
   let c : OneIdeleGroup K := ⟨zu, hzu_mem⟩
   refine ⟨c, ?_, ?_⟩
@@ -794,18 +864,18 @@ lemma adelic_box_surjects_onto_quotient
     have hzu_val : (↑(principalIdeleEmb K z' * u.val) : NumberField.AdeleRing (𝓞 K) K) =
       (principalIdeleEmb K z').val * u.val.val := by
       exact Units.val_mul _ _
-    rw [hzu_val, placeNormAdele_mul K]
+    rw [hzu_val, placeNormAdele_mul_path K]
     have hprinc_val : (principalIdeleEmb K z' : IdeleGroup K).val =
       algebraMap K (NumberField.AdeleRing (𝓞 K) K) z := by
       simp [principalIdeleEmb, Units.map]
       rfl
     rw [hprinc_val]
     have hzv := hz_bound v
-    rw [ha'_def, placeNormAdele_mul K] at hzv
+    rw [ha'_def, placeNormAdele_mul_path K] at hzv
     have hu_inv_mul : NumberField.Adeles.placeNormAdele v
       (↑(u.val⁻¹) : NumberField.AdeleRing (𝓞 K) K) *
       NumberField.Adeles.placeNormAdele v (↑u.val : NumberField.AdeleRing (𝓞 K) K) = 1 := by
-      rw [← placeNormAdele_mul K]
+      rw [← placeNormAdele_mul_path K]
       have : (↑(u.val⁻¹) : NumberField.AdeleRing (𝓞 K) K) *
         (↑u.val : NumberField.AdeleRing (𝓞 K) K) = 1 := by
         rw [← Units.val_mul, inv_mul_cancel]
@@ -836,7 +906,7 @@ lemma adelic_box_surjects_onto_quotient
     rw [QuotientGroup.mk'_eq_mk']
     refine ⟨⟨(principalIdeleEmb K z')⁻¹, ?princ_in_one⟩, ?mem_princ, ?cmz_eq_u⟩
     case princ_in_one =>
-      exact principalIdeles_le_oneIdeleGroup K
+      exact principalIdeles_le_oneIdeleGroup_path K
         (Subgroup.inv_mem _ ⟨z', rfl⟩)
     case mem_princ =>
       rw [Subgroup.mem_subgroupOf]
@@ -846,22 +916,25 @@ lemma adelic_box_surjects_onto_quotient
       show principalIdeleEmb K z' * u.val * (principalIdeleEmb K z')⁻¹ = u.val
       rw [mul_comm (principalIdeleEmb K z') u.val, mul_inv_cancel_right]
 
-end Ideles
 
-namespace Ideles
+/--
+[adelic_box_surjects_onto_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.adelic_box_surjects_onto_quotient := @_root_.adelic_box_surjects_onto_quotient_path
+
 
 /--
 [fujisaki_lemma_discrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma fujisaki_lemma_discrete
+private lemma fujisaki_lemma_discrete_path
   {K : Type*}
   [Field K]
   [NumberField K] :
 -- imply
   DiscreteTopology ((principalIdeles K).subgroupOf (OneIdeleGroup K)) := by
 -- proof
-  haveI := principalIdeles_discrete K
+  haveI := main K
   apply DiscreteTopology.of_continuous_injective
     (f := fun (x : (principalIdeles K).subgroupOf (OneIdeleGroup K)) =>
       (⟨x.val.val, x.prop⟩ : (principalIdeles K)))
@@ -870,15 +943,18 @@ lemma fujisaki_lemma_discrete
     simp only [Subtype.mk.injEq] at h
     exact Subtype.ext (Subtype.ext h)
 
-end Ideles
 
-namespace Ideles
+/--
+[fujisaki_lemma_discrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.fujisaki_lemma_discrete := @_root_.fujisaki_lemma_discrete_path
+
 
 /--
 [compact_totally_disconnected_is_profinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma compact_totally_disconnected_is_profinite
+private lemma compact_totally_disconnected_is_profinite_path
   {G : Type}
   [Group G]
   [TopologicalSpace G]
@@ -893,15 +969,18 @@ lemma compact_totally_disconnected_is_profinite
   have e := ProfiniteGrp.continuousMulEquivLimittoFiniteQuotientFunctor P
   exact ⟨OpenNormalSubgroup G, inferInstance, P.toFiniteQuotientFunctor, ⟨e⟩⟩
 
-end Ideles
 
-namespace Ideles
+/--
+[compact_totally_disconnected_is_profinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.compact_totally_disconnected_is_profinite := @_root_.compact_totally_disconnected_is_profinite_path
+
 
 /--
 [profinite_iff_totallyDisconnected_compact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma profinite_iff_totallyDisconnected_compact
+private lemma profinite_iff_totallyDisconnected_compact_path
   {G : Type}
   [Group G]
   [TopologicalSpace G]
@@ -918,17 +997,20 @@ lemma profinite_iff_totallyDisconnected_compact
   mpr h := by
     haveI := h.1
     haveI := h.2
-    exact compact_totally_disconnected_is_profinite G
+    exact compact_totally_disconnected_is_profinite_path G
 
-end Ideles
 
-namespace Ideles
+/--
+[profinite_iff_totallyDisconnected_compact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.profinite_iff_totallyDisconnected_compact := @_root_.profinite_iff_totallyDisconnected_compact_path
+
 
 /--
 [profiniteCompletion_denseRange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma profiniteCompletion_denseRange
+private lemma profiniteCompletion_denseRange_path
   {G : Type*}
   [Group G]
   [TopologicalSpace G]
@@ -969,15 +1051,18 @@ lemma profiniteCompletion_denseRange
     rw [hI]
     simp [Set.pi]
 
-end Ideles
 
-namespace Ideles
+/--
+[profiniteCompletion_denseRange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.profiniteCompletion_denseRange := @_root_.profiniteCompletion_denseRange_path
+
 
 /--
 [profiniteGroup_iso_invLim_quotients](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma profiniteGroup_iso_invLim_quotients
+private lemma profiniteGroup_iso_invLim_quotients_path
   {G : Type*}
   [Group G]
   [TopologicalSpace G]
@@ -995,15 +1080,18 @@ lemma profiniteGroup_iso_invLim_quotients
   exact ⟨OpenNormalSubgroup.comapContinuousMulEquiv e₀ j,
     ⟨quotientMulEquivOfContinuousMulEquiv e₀ j⟩⟩
 
-end Ideles
 
-namespace Ideles
+/--
+[profiniteGroup_iso_invLim_quotients](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.profiniteGroup_iso_invLim_quotients := @_root_.profiniteGroup_iso_invLim_quotients_path
+
 
 /--
 [isClosed_finiteIndexNormal_of_bijective_abstractCompletion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma isClosed_finiteIndexNormal_of_bijective_abstractCompletion
+private lemma isClosed_finiteIndexNormal_of_bijective_abstractCompletion_path
   {G : Type*}
   [Group G]
   [TopologicalSpace G]
@@ -1064,15 +1152,18 @@ lemma isClosed_finiteIndexNormal_of_bijective_abstractCompletion
       ψ.hom.continuous_toFun |>.isClosed
   exact Subgroup.topologicalClosure_minimal N.toSubgroup le_rfl hN_closed
 
-end Ideles
 
-namespace Ideles
+/--
+[isClosed_finiteIndexNormal_of_bijective_abstractCompletion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.isClosed_finiteIndexNormal_of_bijective_abstractCompletion := @_root_.isClosed_finiteIndexNormal_of_bijective_abstractCompletion_path
+
 
 /--
 [profiniteGroup_stronglyComplete_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma profiniteGroup_stronglyComplete_iff
+private lemma profiniteGroup_stronglyComplete_iff_path
   {G : Type*}
   [Group G]
   [TopologicalSpace G]
@@ -1163,17 +1254,20 @@ lemma profiniteGroup_stronglyComplete_iff
     apply Subgroup.isOpen_of_isClosed_of_finiteIndex
     let N₀ : _root_.FiniteIndexNormalSubgroup G :=
       { toSubgroup := H.normalCore }
-    exact isClosed_finiteIndexNormal_of_bijective_abstractCompletion G ⟨hinj, hsurj⟩ N₀
+    exact isClosed_finiteIndexNormal_of_bijective_abstractCompletion_path G ⟨hinj, hsurj⟩ N₀
 
-end Ideles
 
-namespace Ideles
+/--
+[profiniteGroup_stronglyComplete_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.profiniteGroup_stronglyComplete_iff := @_root_.profiniteGroup_stronglyComplete_iff_path
+
 
 /--
 [profiniteGroup_closed_finiteIndex_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma profiniteGroup_closed_finiteIndex_isOpen
+private lemma profiniteGroup_closed_finiteIndex_isOpen_path
   {G : Type*}
   [Group G]
   [TopologicalSpace G]
@@ -1188,15 +1282,18 @@ lemma profiniteGroup_closed_finiteIndex_isOpen
 -- proof
   H.isOpen_of_isClosed_of_finiteIndex hcl
 
-end Ideles
 
-namespace Ideles
+/--
+[profiniteGroup_closed_finiteIndex_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.profiniteGroup_closed_finiteIndex_isOpen := @_root_.profiniteGroup_closed_finiteIndex_isOpen_path
+
 
 /--
 [profiniteGroup_isCompletion_of_denseSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma profiniteGroup_isCompletion_of_denseSubgroup
+private lemma profiniteGroup_isCompletion_of_denseSubgroup_path
   {G : Type*}
   [Group G]
   [TopologicalSpace G]
@@ -1223,15 +1320,18 @@ lemma profiniteGroup_isCompletion_of_denseSubgroup
   rw [this]
   exact DenseRange.dense_image e.surjective.denseRange e.continuous hΓ
 
-end Ideles
 
-namespace Ideles
+/--
+[profiniteGroup_isCompletion_of_denseSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.profiniteGroup_isCompletion_of_denseSubgroup := @_root_.profiniteGroup_isCompletion_of_denseSubgroup_path
+
 
 /--
 [restrictNormalHom_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma restrictNormalHom_surjective
+private lemma restrictNormalHom_surjective_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1243,15 +1343,18 @@ lemma restrictNormalHom_surjective
 -- proof
   @AlgEquiv.restrictNormalHom_surjective k _ (↥F) _ _ K _ _ _ _ _ _
 
-end Ideles
 
-namespace Ideles
+/--
+[restrictNormalHom_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.restrictNormalHom_surjective := @_root_.restrictNormalHom_surjective_path
+
 
 /--
 [fixedField_of_fixingSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma fixedField_of_fixingSubgroup
+private lemma fixedField_of_fixingSubgroup_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1262,15 +1365,18 @@ lemma fixedField_of_fixingSubgroup
 -- proof
   InfiniteGalois.fixedField_fixingSubgroup F
 
-end Ideles
 
-namespace Ideles
+/--
+[fixedField_of_fixingSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.fixedField_of_fixingSubgroup := @_root_.fixedField_of_fixingSubgroup_path
+
 
 /--
 [fixingSubgroup_normal_of_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma fixingSubgroup_normal_of_normal
+private lemma fixingSubgroup_normal_of_normal_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1283,15 +1389,18 @@ lemma fixingSubgroup_normal_of_normal
   rw [← IntermediateField.restrictNormalHom_ker]
   exact MonoidHom.normal_ker _
 
-end Ideles
 
-namespace Ideles
+/--
+[fixingSubgroup_normal_of_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.fixingSubgroup_normal_of_normal := @_root_.fixingSubgroup_normal_of_normal_path
+
 
 /--
 [krullTopology_nhds_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma krullTopology_nhds_one_iff
+private lemma krullTopology_nhds_one_iff_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1302,15 +1411,18 @@ lemma krullTopology_nhds_one_iff
 -- proof
   krullTopology_mem_nhds_one_iff k K A
 
-end Ideles
 
-namespace Ideles
+/--
+[krullTopology_nhds_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.krullTopology_nhds_one_iff := @_root_.krullTopology_nhds_one_iff_path
+
 
 /--
 [galoisGroup_openNormalSubgroups](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma galoisGroup_openNormalSubgroups
+private lemma galoisGroup_openNormalSubgroups_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1338,15 +1450,18 @@ lemma galoisGroup_openNormalSubgroups
     exact ⟨IntermediateField.fixingSubgroup_isOpen F,
       (InfiniteGalois.normal_iff_isGalois F).mpr IsGalois.mk⟩
 
-end Ideles
 
-namespace Ideles
+/--
+[galoisGroup_openNormalSubgroups](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.galoisGroup_openNormalSubgroups := @_root_.galoisGroup_openNormalSubgroups_path
+
 
 /--
 [fundamentalTheoremInfiniteGalois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma fundamentalTheoremInfiniteGalois
+private lemma fundamentalTheoremInfiniteGalois_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1356,15 +1471,18 @@ lemma fundamentalTheoremInfiniteGalois
 -- proof
   ⟨InfiniteGalois.IntermediateFieldEquivClosedSubgroup.dual⟩
 
-end Ideles
 
-namespace Ideles
+/--
+[fundamentalTheoremInfiniteGalois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.fundamentalTheoremInfiniteGalois := @_root_.fundamentalTheoremInfiniteGalois_path
+
 
 /--
 [fixedField_finrank_eq_index](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma fixedField_finrank_eq_index
+private lemma fixedField_finrank_eq_index_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1376,15 +1494,18 @@ lemma fixedField_finrank_eq_index
   rw [IntermediateField.finrank_eq_fixingSubgroup_index,
     InfiniteGalois.fixingSubgroup_fixedField]
 
-end Ideles
 
-namespace Ideles
+/--
+[fixedField_finrank_eq_index](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.fixedField_finrank_eq_index := @_root_.fixedField_finrank_eq_index_path
+
 
 /--
 [quotient_continuousMulEquiv_fixedField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma quotient_continuousMulEquiv_fixedField
+private lemma quotient_continuousMulEquiv_fixedField_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1416,15 +1537,18 @@ lemma quotient_continuousMulEquiv_fixedField
     Continuous.continuous_symm_of_equiv_compact_to_t2 hfwd
   exact ⟨{ toMulEquiv := e, continuous_toFun := hfwd, continuous_invFun := hinv }⟩
 
-end Ideles
 
-namespace Ideles
+/--
+[quotient_continuousMulEquiv_fixedField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.quotient_continuousMulEquiv_fixedField := @_root_.quotient_continuousMulEquiv_fixedField_path
+
 
 /--
 [isOpen_iff_finiteDimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma isOpen_iff_finiteDimensional
+private lemma isOpen_iff_finiteDimensional_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1435,15 +1559,18 @@ lemma isOpen_iff_finiteDimensional
 -- proof
   InfiniteGalois.isOpen_iff_finite L
 
-end Ideles
 
-namespace Ideles
+/--
+[isOpen_iff_finiteDimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.isOpen_iff_finiteDimensional := @_root_.isOpen_iff_finiteDimensional_path
+
 
 /--
 [normal_iff_isGalois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma normal_iff_isGalois
+private lemma normal_iff_isGalois_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1454,15 +1581,18 @@ lemma normal_iff_isGalois
 -- proof
   InfiniteGalois.normal_iff_isGalois L
 
-end Ideles
 
-namespace Ideles
+/--
+[normal_iff_isGalois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.normal_iff_isGalois := @_root_.normal_iff_isGalois_path
+
 
 /--
 [closure_eq_fixingSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma closure_eq_fixingSubgroup
+private lemma closure_eq_fixingSubgroup_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1515,15 +1645,18 @@ lemma closure_eq_fixingSubgroup
   show H.topologicalClosure = (IntermediateField.fixedField H).fixingSubgroup
   rwa [← h_ff_eq]
 
-end Ideles
 
-namespace Ideles
+/--
+[closure_eq_fixingSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.closure_eq_fixingSubgroup := @_root_.closure_eq_fixingSubgroup_path
+
 
 /--
 [absoluteGaloisGroup_isProfiniteGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-lemma absoluteGaloisGroup_isProfiniteGroup
+private lemma absoluteGaloisGroup_isProfiniteGroup_path
   [Field k]
   [Field K]
   [Algebra k K]
@@ -1533,15 +1666,20 @@ lemma absoluteGaloisGroup_isProfiniteGroup
 -- imply
   IsProfiniteGroup (AlgebraicClosure K₀ ≃ₐ[K₀] AlgebraicClosure K₀) :=
 -- proof
-  compact_totally_disconnected_is_profinite _
+  compact_totally_disconnected_is_profinite_path _
 
-end Ideles
+
+/--
+[absoluteGaloisGroup_isProfiniteGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
+-/
+public abbrev Ideles.absoluteGaloisGroup_isProfiniteGroup := @_root_.absoluteGaloisGroup_isProfiniteGroup_path
+
 
 /--
 [adeleRing_unit_fin_norm_finMulSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Ideles.lean)
 -/
 @[path]
-private lemma adeleRing_unit_fin_norm_finMulSupport_eq
+private lemma adeleRing_unit_fin_norm_finMulSupport_eq_path
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -1553,3 +1691,4 @@ private lemma adeleRing_unit_fin_norm_finMulSupport_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

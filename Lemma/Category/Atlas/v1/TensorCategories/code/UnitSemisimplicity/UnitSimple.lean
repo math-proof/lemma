@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.TensorCategories.code.UnitSemisimplicity.UnitSimple
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.TensorCategories.code.UnitSemisimplicity.UnitSimple
 open CategoryTheory MonoidalCategory Category CategoryTheory.Limits TensorCategories
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TensorCategories
 
 /--
 [simple_of_endoIsIso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma simple_of_endoIsIso
+private lemma main
   {C : Type u}
   [Category.{v} C]
   [Preadditive C]
@@ -46,15 +47,18 @@ lemma simple_of_endoIsIso
         rw [assoc]; simp [hsec]
       exact ⟨⟨s, (cancel_mono f).mp this, hsec⟩⟩
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[simple_of_endoIsIso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.simple_of_endoIsIso := @_root_.main
+
 
 /--
 [pi_single_corner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma pi_single_corner
+private lemma pi_single_corner_path
   {n : ℕ}
   {M : Fin n → Type*}
   [∀ i, Ring (M i)]
@@ -68,15 +72,18 @@ lemma pi_single_corner
   · subst hij; simp [Pi.mul_apply, Pi.single_eq_same]
   · simp [Pi.mul_apply, Pi.single_eq_of_ne hij]
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[pi_single_corner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.pi_single_corner := @_root_.pi_single_corner_path
+
 
 /--
 [pi_single_mul_pi_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma pi_single_mul_pi_single
+private lemma pi_single_mul_pi_single_path
   {n : ℕ}
   {M : Fin n → Type*}
   [∀ i, Ring (M i)]
@@ -91,15 +98,18 @@ lemma pi_single_mul_pi_single
 set_option maxHeartbeats 800000 in
 set_option maxRecDepth 1000 in
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[pi_single_mul_pi_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.pi_single_mul_pi_single := @_root_.pi_single_mul_pi_single_path
+
 
 /--
 [commSemisimpleRing_primitiveIdempotents](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma commSemisimpleRing_primitiveIdempotents
+private lemma commSemisimpleRing_primitiveIdempotents_path
   {R : Type*}
   [Ring R]
   [IsSemisimpleRing R]
@@ -124,7 +134,7 @@ lemma commSemisimpleRing_primitiveIdempotents
     have h := hcomm (φ.symm (Pi.single i a)) (φ.symm (Pi.single i b))
     rw [← map_mul, ← map_mul] at h
     have h2 := φ.symm.injective h
-    rw [pi_single_mul_pi_single, pi_single_mul_pi_single] at h2
+    rw [pi_single_mul_pi_single_path, pi_single_mul_pi_single_path] at h2
     have h3 := congr_fun h2 i; simp at h3; exact h3
   have hField : ∀ i, IsField (M i) := by
     intro i; letI := hDiv i; letI := hNe i
@@ -140,7 +150,7 @@ lemma commSemisimpleRing_primitiveIdempotents
         = φ (e i) * φ h * φ (e i) := by rw [he_phi]
         _ = φ (e i * h * e i) := by rw [map_mul, map_mul]
         _ = φ h := by rw [hcorner]
-    exact key.symm.trans (pi_single_corner i (φ h))
+    exact key.symm.trans (pi_single_corner_path i (φ h))
   have hhi_ne : φ h i ≠ 0 := by
     intro heq; apply hh; apply φ.injective
     simp only [map_zero, hcorner_phi, heq, Pi.single_zero]
@@ -152,23 +162,26 @@ lemma commSemisimpleRing_primitiveIdempotents
     rw [map_mul, he_phi]
     show φ h * φ sinv = Pi.single (M := M) i 1
     simp only [sinv, φ.apply_symm_apply]
-    rw [hcorner_phi, pi_single_mul_pi_single, hab]
+    rw [hcorner_phi, pi_single_mul_pi_single_path, hab]
   ·
     apply φ.injective; show φ (sinv * h) = φ (e i)
     rw [map_mul, he_phi]
     show φ sinv * φ h = Pi.single (M := M) i 1
     simp only [sinv, φ.apply_symm_apply]
-    rw [hcorner_phi, pi_single_mul_pi_single, hfactor_comm i b _, hab]
+    rw [hcorner_phi, pi_single_mul_pi_single_path, hfactor_comm i b _, hab]
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[commSemisimpleRing_primitiveIdempotents](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.commSemisimpleRing_primitiveIdempotents := @_root_.commSemisimpleRing_primitiveIdempotents_path
+
 
 /--
 [isIso_of_corner_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma isIso_of_corner_inv
+private lemma isIso_of_corner_inv_path
   {C : Type u}
   [Category.{v} C]
   [Preadditive C]
@@ -200,15 +213,18 @@ lemma isIso_of_corner_inv
     _ = ι ≫ e ≫ π := by rw [hinv_r]
     _ = 𝟙 fi := key
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[isIso_of_corner_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.isIso_of_corner_inv := @_root_.isIso_of_corner_inv_path
+
 
 /--
 [primitive_idempotent_endoIsIso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma primitive_idempotent_endoIsIso
+private lemma primitive_idempotent_endoIsIso_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -221,7 +237,7 @@ lemma primitive_idempotent_endoIsIso
 -- proof
   letI := hss
   obtain ⟨n, e, hcoi, hne, corner_inv⟩ :=
-    commSemisimpleRing_primitiveIdempotents (End (𝟙_ C)) (mul_comm)
+    commSemisimpleRing_primitiveIdempotents_path (End (𝟙_ C)) (mul_comm)
   refine ⟨n, e, hcoi, hne, fun f ι_hom π_hom hret hsplit i g hg => ?_⟩
   let h : End (𝟙_ C) := π_hom i ≫ g ≫ ι_hom i
   have hh_ne : h ≠ 0 := by
@@ -249,18 +265,21 @@ lemma primitive_idempotent_endoIsIso
     have key : sinv ≫ (h : 𝟙_ C ⟶ 𝟙_ C) = (e i : 𝟙_ C ⟶ 𝟙_ C) := hinv_l
     dsimp only [h] at key
     exact key
-  exact isIso_of_corner_inv (ι_hom i) (π_hom i) (e i) g
+  exact isIso_of_corner_inv_path (ι_hom i) (π_hom i) (e i) g
     (hret i) (hsplit i) sinv hinv_l' hinv_r'
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[primitive_idempotent_endoIsIso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.primitive_idempotent_endoIsIso := @_root_.primitive_idempotent_endoIsIso_path
+
 
 /--
 [idempotent_summands_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma idempotent_summands_simple
+private lemma idempotent_summands_simple_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -291,17 +310,20 @@ lemma idempotent_summands_simple
       _ = π_hom i ≫ (𝟙 (f i) ≫ ι_hom i) := by rw [id_comp]
       _ = π_hom i ≫ (0 ≫ ι_hom i) := by rw [h_id]
       _ = 0 := by simp
-  exact simple_of_endoIsIso hne_fi (hendo i) (hlift i)
+  exact main hne_fi (hendo i) (hlift i)
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[idempotent_summands_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.idempotent_summands_simple := @_root_.idempotent_summands_simple_path
+
 
 /--
 [hom_eq_zero_of_orthogonal_idempotent_summands](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma hom_eq_zero_of_orthogonal_idempotent_summands
+private lemma hom_eq_zero_of_orthogonal_idempotent_summands_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -343,15 +365,18 @@ lemma hom_eq_zero_of_orthogonal_idempotent_summands
     rw [hfactor, ← assoc, hcomm, assoc, hortho, comp_zero]
   rw [hg, hzero, zero_comp, comp_zero]
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[hom_eq_zero_of_orthogonal_idempotent_summands](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.hom_eq_zero_of_orthogonal_idempotent_summands := @_root_.hom_eq_zero_of_orthogonal_idempotent_summands_path
+
 
 /--
 [idempotent_summands_simple_and_noniso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma idempotent_summands_simple_and_noniso
+private lemma idempotent_summands_simple_and_noniso_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -373,24 +398,27 @@ lemma idempotent_summands_simple_and_noniso
 -- imply
   (∀ i, Simple (f i)) ∧ (∀ i j, i ≠ j → ¬Nonempty (f i ≅ f j)) := by
 -- proof
-  have hsimp := idempotent_summands_simple hss e hcoi f ι_hom π_hom hretract hsplit hne hendo hlift
+  have hsimp := idempotent_summands_simple_path hss e hcoi f ι_hom π_hom hretract hsplit hne hendo hlift
   refine ⟨hsimp, ?_⟩
   intro i j hij ⟨φ⟩
   have h1 : φ.hom = 0 :=
-    hom_eq_zero_of_orthogonal_idempotent_summands e hcoi f ι_hom π_hom hretract hsplit hij φ.hom
+    hom_eq_zero_of_orthogonal_idempotent_summands_path e hcoi f ι_hom π_hom hretract hsplit hij φ.hom
   have h2 : 𝟙 (f i) = 0 := by rw [← φ.hom_inv_id, h1, zero_comp]
   haveI : Simple (f i) := hsimp i
   exact Simple.not_isZero (f i) ((IsZero.iff_id_eq_zero (f i)).mpr h2)
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[idempotent_summands_simple_and_noniso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.idempotent_summands_simple_and_noniso := @_root_.idempotent_summands_simple_and_noniso_path
+
 
 /--
 [idempotent_lifting_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma idempotent_lifting_decomposition
+private lemma idempotent_lifting_decomposition_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -401,26 +429,29 @@ lemma idempotent_lifting_decomposition
 -- imply
   ∃ (n : ℕ) (f : Fin n → C) (hbp : HasBiproduct f), (∀ i, Simple (f i)) ∧ (∀ i j, i ≠ j → ¬Nonempty (f i ≅ f j)) ∧ Nonempty (𝟙_ C ≅ @biproduct _ _ _ _ f hbp) := by
 -- proof
-  obtain ⟨n, e, hcoi, hne, hendo_axiom⟩ := primitive_idempotent_endoIsIso hss
+  obtain ⟨n, e, hcoi, hne, hendo_axiom⟩ := primitive_idempotent_endoIsIso_path hss
   obtain ⟨f, ι_hom, π_hom, hretract, hsplit, hbp, hiso⟩ :=
     biproduct_from_completeOrthogonalIdempotents e hcoi
   have hendo : ∀ i, ∀ (g : f i ⟶ f i), g ≠ 0 → IsIso g :=
     hendo_axiom f ι_hom π_hom hretract hsplit
   have hlift_i : ∀ i, ∀ {Y : C} (m : Y ⟶ f i) [Mono m], m ≠ 0 → ∃ (k : f i ⟶ Y), k ≠ 0 :=
     fun i => hlift (hendo i)
-  have ⟨hsimp, hnoniso⟩ := idempotent_summands_simple_and_noniso hss e hcoi
+  have ⟨hsimp, hnoniso⟩ := idempotent_summands_simple_and_noniso_path hss e hcoi
     f ι_hom π_hom hretract hsplit hne hendo hlift_i
   exact ⟨n, f, hbp, hsimp, hnoniso, hiso⟩
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[idempotent_lifting_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.idempotent_lifting_decomposition := @_root_.idempotent_lifting_decomposition_path
+
 
 /--
 [indecomposable_of_endoIsIso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma indecomposable_of_endoIsIso
+private lemma indecomposable_of_endoIsIso_path
   {C : Type u}
   [Category.{v} C]
   [Preadditive C]
@@ -472,15 +503,18 @@ lemma indecomposable_of_endoIsIso
       _ = biprod.inr ≫ 0 := by rw [h2]
       _ = 0 := comp_zero
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[indecomposable_of_endoIsIso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.indecomposable_of_endoIsIso := @_root_.indecomposable_of_endoIsIso_path
+
 
 /--
 [unit_indecomposable_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma unit_indecomposable_decomposition
+private lemma unit_indecomposable_decomposition_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -490,7 +524,7 @@ lemma unit_indecomposable_decomposition
 -- imply
   ∃ (n : ℕ) (f : Fin n → C) (hbp : HasBiproduct f), (∀ i, Indecomposable (f i)) ∧ (∀ i j, i ≠ j → ¬Nonempty (f i ≅ f j)) ∧ Nonempty (𝟙_ C ≅ @biproduct _ _ _ _ f hbp) := by
 -- proof
-  obtain ⟨n, e, hcoi, hne, hendo_axiom⟩ := primitive_idempotent_endoIsIso hss
+  obtain ⟨n, e, hcoi, hne, hendo_axiom⟩ := primitive_idempotent_endoIsIso_path hss
   obtain ⟨f, ι_hom, π_hom, hretract, hsplit, hbp, hiso⟩ :=
     biproduct_from_completeOrthogonalIdempotents e hcoi
   have hendo : ∀ i, ∀ (g : f i ⟶ f i), g ≠ 0 → IsIso g :=
@@ -505,24 +539,27 @@ lemma unit_indecomposable_decomposition
       _ = 0 := by simp
   haveI : HasFiniteBiproducts C := HasFiniteBiproducts.of_hasFiniteProducts
   have hindec : ∀ i, Indecomposable (f i) :=
-    fun i => indecomposable_of_endoIsIso (hne_fi i) (hendo i)
+    fun i => indecomposable_of_endoIsIso_path (hne_fi i) (hendo i)
   have hnoniso : ∀ i j, i ≠ j → ¬Nonempty (f i ≅ f j) := by
     intro i j hij ⟨φ⟩
     have h1 : φ.hom = 0 :=
-      hom_eq_zero_of_orthogonal_idempotent_summands e hcoi f ι_hom π_hom hretract hsplit hij φ.hom
+      hom_eq_zero_of_orthogonal_idempotent_summands_path e hcoi f ι_hom π_hom hretract hsplit hij φ.hom
     have h2 : 𝟙 (f i) = 0 := by rw [← φ.hom_inv_id, h1, zero_comp]
     exact (hne_fi i) ((IsZero.iff_id_eq_zero (f i)).mpr h2)
   exact ⟨n, f, hbp, hindec, hnoniso, hiso⟩
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[unit_indecomposable_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.unit_indecomposable_decomposition := @_root_.unit_indecomposable_decomposition_path
+
 
 /--
 [hlift_for_retract_of_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma hlift_for_retract_of_unit
+private lemma hlift_for_retract_of_unit_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -587,15 +624,18 @@ lemma hlift_for_retract_of_unit
   rw [hf_def] at hf_zero
   rwa [← cancel_mono (j ≫ m ≫ ι), zero_comp]
 
-end TensorCategories
 
-namespace TensorCategories
+/--
+[hlift_for_retract_of_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
+-/
+public abbrev TensorCategories.hlift_for_retract_of_unit := @_root_.hlift_for_retract_of_unit_path
+
 
 /--
 [unitIsSemisimple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/UnitSemisimplicity/UnitSimple.lean)
 -/
 @[path]
-lemma unitIsSemisimple
+private lemma unitIsSemisimple_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -610,21 +650,20 @@ lemma unitIsSemisimple
   UnitIsSemisimple C where semisimple := by
 -- proof
   have hss := endUnit_isSemisimpleRing (C := C)
-  obtain ⟨n, e, hcoi, hne, hendo_axiom⟩ := primitive_idempotent_endoIsIso hss
+  obtain ⟨n, e, hcoi, hne, hendo_axiom⟩ := primitive_idempotent_endoIsIso_path hss
   obtain ⟨f, ι_hom, π_hom, hretract, hsplit, hbp, hiso⟩ :=
     biproduct_from_completeOrthogonalIdempotents e hcoi
   have hendo : ∀ i, ∀ (g : f i ⟶ f i), g ≠ 0 → IsIso g :=
     hendo_axiom f ι_hom π_hom hretract hsplit
   have hlift_i : ∀ i, ∀ {Y : C} (m : Y ⟶ f i) [Mono m], m ≠ 0 → ∃ (k : f i ⟶ Y), k ≠ 0 :=
-    fun i => hlift_for_retract_of_unit (ι_hom i) (π_hom i) (hretract i) (hendo i)
-  have ⟨hsimp, hnoniso⟩ := idempotent_summands_simple_and_noniso hss e hcoi
+    fun i => hlift_for_retract_of_unit_path (ι_hom i) (π_hom i) (hretract i) (hendo i)
+  have ⟨hsimp, hnoniso⟩ := idempotent_summands_simple_and_noniso_path hss e hcoi
     f ι_hom π_hom hretract hsplit hne hendo hlift_i
   exact ⟨n, f, hbp, hsimp, hnoniso, hiso⟩
-end DualUnit
 end TensorCategories
 open CategoryTheory MonoidalCategory Category CategoryTheory.Limits
 universe u' v'
 
 
-
 -- created on 2026-10-23
+-- updated on 2026-12-30

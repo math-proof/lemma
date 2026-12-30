@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzTranslateContinuity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzTranslateContinuity
 open Metric Filter SchwartzMap
 open scoped SchwartzMap Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SchwartzMap
 
 /--
 [seminorm_translate_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzTranslateContinuity.lean)
 -/
 @[path]
-lemma seminorm_translate_sub_le
+private lemma main
   {φ : 𝓢(E, ℂ)}
   {k n : ℕ}
 -- given
@@ -91,15 +92,18 @@ lemma seminorm_translate_sub_le
       mul_le_mul_of_nonneg_left mvt (by positivity)
     _ = 2 ^ k * S * ‖h‖ := by field_simp
 
-end SchwartzMap
 
-namespace SchwartzMap
+/--
+[seminorm_translate_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzTranslateContinuity.lean)
+-/
+public abbrev SchwartzMap.seminorm_translate_sub_le := @_root_.main
+
 
 /--
 [compSubConstCLM_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzTranslateContinuity.lean)
 -/
 @[path]
-lemma compSubConstCLM_sub_eq
+private lemma compSubConstCLM_sub_eq_path
   {φ : 𝓢(E, ℂ)}
   {x x₀ : E} :
 -- imply
@@ -109,8 +113,7 @@ lemma compSubConstCLM_sub_eq
     SchwartzMap.compSubConstCLM ℂ x₀ (SchwartzMap.compSubConstCLM ℂ (x - x₀) φ) := by
     rw [SchwartzMap.compSubConstCLM_comp]; congr 1; abel
   rw [this, map_sub]
-end SchwartzMap
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

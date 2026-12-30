@@ -3,11 +3,6 @@ import Lemma.Tensor.GetPermuteHead.as.PermuteHeadSelect.of.GtGet_1.GtLength_1
 import Lemma.Tensor.GetSum.as.SumGet.of.GtGet_0.Gt_0.GtLength
 import Lemma.Tensor.SEqPermuteHead_1
 import Lemma.Tensor.SEqSumS.of.SEq
-import Def.Data.Tensor.Defs.Part3
-import Def.ListNat.ListNat.ListNat
-import Def.Data.Vector.Basic.Part2
-import Init.Data.List.Nat.Prod
-import Def.Tensor.Tensor_EraseIdx.Nat
 open Bool List Nat Tensor
 
 

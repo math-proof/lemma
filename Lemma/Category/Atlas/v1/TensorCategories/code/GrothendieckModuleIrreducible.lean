@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TensorCategories.code.GrothendieckModuleIrreducible
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TensorCategories.code.GrothendieckModuleIrreducible
 open ZPlusModuleIrr
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ZPlusModuleIrr
 
 /--
 [Lemma_2_8_5](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckModuleIrreducible.lean)
 -/
 @[path]
-lemma Lemma_2_8_5
+private lemma main
   [DecidableEq ι]
   [Fintype ι]
   {R : ZPlusRingIrr ι}
@@ -42,7 +43,6 @@ lemma Lemma_2_8_5
       exact hl.2 (hS.closed j k hk_in_S l hj)⟩
   exact hindec S (Finset.univ \ S) hS.nonempty hSc_ne hdisj hunion hS.closed hSc_closed
 
-end ZPlusModuleIrr
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

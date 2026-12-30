@@ -1,31 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.PierceExpansion.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.PierceExpansion.Part2
 open PierceExpansion
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PierceExpansion
 
 /--
 [traj_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma traj_zero
+private lemma main
   {n a : ℕ} :
 -- imply
   traj n a 0 = a :=
 -- proof
   rfl
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[traj_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.traj_zero := @_root_.main
+
 
 /--
 [traj_succ_of_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma traj_succ_of_eq_zero
+private lemma traj_succ_of_eq_zero_path
   {n a j : ℕ}
 -- given
   (h : traj n a j = 0) :
@@ -34,15 +38,18 @@ lemma traj_succ_of_eq_zero
 -- proof
   simp only [traj, ite_eq_left h]
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[traj_succ_of_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.traj_succ_of_eq_zero := @_root_.traj_succ_of_eq_zero_path
+
 
 /--
 [traj_succ_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma traj_succ_of_ne_zero
+private lemma traj_succ_of_ne_zero_path
   {n a j : ℕ}
 -- given
   (h : traj n a j ≠ 0) :
@@ -51,15 +58,18 @@ lemma traj_succ_of_ne_zero
 -- proof
   simp only [traj, ite_eq_right h]
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[traj_succ_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.traj_succ_of_ne_zero := @_root_.traj_succ_of_ne_zero_path
+
 
 /--
 [traj_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma traj_one
+private lemma traj_one_path
   {n t : ℕ}
 -- given
   (ht : t ≠ 0) :
@@ -68,48 +78,57 @@ lemma traj_one
 -- proof
   have h01 : (1 : ℕ) = 0 + 1 := rfl
   have h0 : traj n t 0 ≠ 0 := by
-    rwa [traj_zero]
-  rw [h01, traj_succ_of_ne_zero h0, traj_zero]
+    rwa [main]
+  rw [h01, traj_succ_of_ne_zero_path h0, main]
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[traj_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.traj_one := @_root_.traj_one_path
+
 
 /--
 [length_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma length_pos
+private lemma length_pos_path
   {n a : ℕ} :
 -- imply
   1 ≤ length n a :=
 -- proof
   (Nat.find_spec (exists_traj_eq_zero_pos n a)).1
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[length_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.length_pos := @_root_.length_pos_path
+
 
 /--
 [traj_length_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma traj_length_eq_zero
+private lemma traj_length_eq_zero_path
   {n a : ℕ} :
 -- imply
   traj n a (length n a) = 0 :=
 -- proof
   (Nat.find_spec (exists_traj_eq_zero_pos n a)).2
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[traj_length_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.traj_length_eq_zero := @_root_.traj_length_eq_zero_path
+
 
 /--
 [length_le_of_traj_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma length_le_of_traj_eq_zero
+private lemma length_le_of_traj_eq_zero_path
   {n a j : ℕ}
 -- given
   (hj : 1 ≤ j)
@@ -119,15 +138,18 @@ lemma length_le_of_traj_eq_zero
 -- proof
   Nat.find_min' _ ⟨hj, h⟩
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[length_le_of_traj_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.length_le_of_traj_eq_zero := @_root_.length_le_of_traj_eq_zero_path
+
 
 /--
 [traj_ne_zero_of_lt_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma traj_ne_zero_of_lt_length
+private lemma traj_ne_zero_of_lt_length_path
   {n a j : ℕ}
 -- given
   (hj : 1 ≤ j)
@@ -139,15 +161,18 @@ lemma traj_ne_zero_of_lt_length
   intro h0
   exact hneg ⟨hj, h0⟩
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[traj_ne_zero_of_lt_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.traj_ne_zero_of_lt_length := @_root_.traj_ne_zero_of_lt_length_path
+
 
 /--
 [length_le_maxLength](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma length_le_maxLength
+private lemma length_le_maxLength_path
   {n a : ℕ}
 -- given
   (ha : a ∈ Finset.Icc 1 n) :
@@ -156,15 +181,18 @@ lemma length_le_maxLength
 -- proof
   Finset.le_sup ha
 
-end PierceExpansion
 
-namespace PierceExpansion
+/--
+[length_le_maxLength](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.length_le_maxLength := @_root_.length_le_maxLength_path
+
 
 /--
 [maxLength_le_of_forall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-lemma maxLength_le_of_forall
+private lemma maxLength_le_of_forall_path
   {n L : ℕ}
 -- given
   (h : ∀ a ∈ Finset.Icc 1 n, length n a ≤ L) :
@@ -173,24 +201,35 @@ lemma maxLength_le_of_forall
 -- proof
   Finset.sup_le h
 
-end PierceExpansion
+
+/--
+[maxLength_le_of_forall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev PierceExpansion.maxLength_le_of_forall := @_root_.maxLength_le_of_forall_path
+
 
 /--
 [exists_traj_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-private lemma exists_traj_eq_zero_eq
+private lemma exists_traj_eq_zero_eq_path
   {n a : ℕ} :
 -- imply
   ∃ i ≤ a + 1, traj n a i = 0 := by
 -- proof
   apply PierceExpansion.exists_traj_eq_zero n a
 
+
+/--
+[exists_traj_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
+-/
+public abbrev exists_traj_eq_zero_eq := @_root_.exists_traj_eq_zero_eq_path
+
 /--
 [exists_traj_eq_zero_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PierceExpansion.lean)
 -/
 @[path]
-private lemma exists_traj_eq_zero_pos_eq
+private lemma exists_traj_eq_zero_pos_eq_path
   {n a : ℕ} :
 -- imply
   ∃ j ≥ 1, traj n a j = 0 := by
@@ -199,4 +238,4 @@ private lemma exists_traj_eq_zero_pos_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

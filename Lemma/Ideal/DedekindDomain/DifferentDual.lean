@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped nonZeroDivisors
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Ideal
 
 /--
 [le_differentIdeal_iff_mul_dual_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DedekindDomain/DifferentDual.lean)
 -/
 @[path]
-lemma le_differentIdeal_iff_mul_dual_le_one
+private lemma main
   [CommRing A] [CommRing B] [Field K] [Field L] [Algebra A B] [Algebra K L] [Algebra A K] [Algebra A L] [Algebra B L] [IsScalarTower A B L] [IsScalarTower A K L] [IsDomain A] [IsFractionRing A K] [IsFractionRing B L] [FiniteDimensional K L] [Algebra.IsSeparable K L] [IsIntegralClosure B A L] [IsIntegrallyClosed A] [IsDedekindDomain B] [Module.IsTorsionFree A B]
   {I : Ideal B} :
 -- imply
@@ -24,8 +25,6 @@ lemma le_differentIdeal_iff_mul_dual_le_one
     coeIdeal_differentIdeal A K L B, inv_eq_one_div]
   exact FractionalIdeal.le_div_iff_mul_le hdual
 
-end Ideal
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

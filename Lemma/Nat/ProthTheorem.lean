@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace MetaMathlibExt
 
 /--
 [proth_arithmetic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
 -/
 @[path]
-private lemma proth_arithmetic (h k N : ℕ) (hOdd : Odd h) (hlt : h < 2 ^ k)
+private lemma main (h k N : ℕ) (hOdd : Odd h) (hlt : h < 2 ^ k)
   (hN : N = h * 2 ^ k + 1) :
   0 < h ∧ 0 < k ∧ 3 ≤ N ∧ Odd N ∧
     (N - 1) / 2 = h * 2 ^ (k - 1) ∧ (N - 1) / 2 = N / 2 := by
@@ -31,15 +32,19 @@ private lemma proth_arithmetic (h k N : ℕ) (hOdd : Odd h) (hlt : h < 2 ^ k)
     exact (even_two_mul _).add_one
   refine ⟨hh, hk, by omega, hNodd, ?_, ?_⟩ <;> omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[proth_arithmetic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
+-/
+public abbrev MetaMathlibExt.proth_arithmetic := @_root_.main
+
+
 
 /--
 [proth_prime_witness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
 -/
 @[path]
-private lemma proth_prime_witness (N : ℕ) (hPrime : Nat.Prime N) (hNtwo : N ≠ 2) :
+private lemma proth_prime_witness_path (N : ℕ) (hPrime : Nat.Prime N) (hNtwo : N ≠ 2) :
   ∃ a : ZMod N, a ^ (N / 2) = -1 := by
   let _ : Fact (Nat.Prime N) := ⟨hPrime⟩
   have hChar : ringChar (ZMod N) ≠ 2 := by
@@ -54,15 +59,19 @@ private lemma proth_prime_witness (N : ℕ) (hPrime : Nat.Prime N) (hNtwo : N �
   · exact (ha ((ZMod.euler_criterion N ha0).2 hone)).elim
   · exact hneg
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[proth_prime_witness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
+-/
+public abbrev MetaMathlibExt.proth_prime_witness := @_root_.proth_prime_witness_path
+
+
 
 /--
 [proth_orderOf_eq_two_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
 -/
 @[path]
-private lemma proth_orderOf_eq_two_pow {R : Type*} [Ring R] [Nontrivial R]
+private lemma proth_orderOf_eq_two_pow_path {R : Type*} [Ring R] [Nontrivial R]
   (x : R) (k : ℕ) (hk : 0 < k) (hChar : ringChar R ≠ 2)
   (hhalf : x ^ (2 ^ (k - 1)) = -1) : orderOf x = 2 ^ k := by
   have hnot : ¬orderOf x ∣ 2 ^ (k - 1) := by
@@ -78,32 +87,40 @@ private lemma proth_orderOf_eq_two_pow {R : Type*} [Ring R] [Nontrivial R]
     Nat.eq_prime_pow_of_dvd_least_prime_pow Nat.prime_two hnot (by simpa only [hk'])
   simpa only [hk'] using horder
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[proth_orderOf_eq_two_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
+-/
+public abbrev MetaMathlibExt.proth_orderOf_eq_two_pow := @_root_.proth_orderOf_eq_two_pow_path
+
+
 
 /--
 [proth_two_pow_dvd_orderOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
 -/
 @[path]
-private lemma proth_two_pow_dvd_orderOf {R : Type*} [Ring R] [Nontrivial R]
+private lemma proth_two_pow_dvd_orderOf_path {R : Type*} [Ring R] [Nontrivial R]
   (b : R) (h k : ℕ) (hk : 0 < k) (hChar : ringChar R ≠ 2)
   (hhalf : b ^ (h * 2 ^ (k - 1)) = -1) : 2 ^ k ∣ orderOf b := by
   have hxhalf : (b ^ h) ^ (2 ^ (k - 1)) = -1 := by
     rwa [← pow_mul]
-  have horder := proth_orderOf_eq_two_pow (b ^ h) k hk hChar hxhalf
+  have horder := proth_orderOf_eq_two_pow_path (b ^ h) k hk hChar hxhalf
   rw [← horder]
   exact orderOf_pow_dvd h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[proth_two_pow_dvd_orderOf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
+-/
+public abbrev MetaMathlibExt.proth_two_pow_dvd_orderOf := @_root_.proth_two_pow_dvd_orderOf_path
+
+
 
 /--
 [proth_two_pow_dvd_prime_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
 -/
 @[path]
-private lemma proth_two_pow_dvd_prime_sub_one (h k N q : ℕ) (hh : 0 < h)
+private lemma proth_two_pow_dvd_prime_sub_one_path (h k N q : ℕ) (hh : 0 < h)
   (hk : 0 < k) (hNodd : Odd N) (hqPrime : Nat.Prime q) (hqN : q ∣ N)
   (a : ZMod N) (ha : a ^ (h * 2 ^ (k - 1)) = -1) : 2 ^ k ∣ q - 1 := by
   let _ : Fact (Nat.Prime q) := ⟨hqPrime⟩
@@ -122,42 +139,50 @@ private lemma proth_two_pow_dvd_prime_sub_one (h k N q : ℕ) (hh : 0 < h)
     intro hb0
     rw [hb0, zero_pow hexp.ne'] at hbhalf
     exact (neg_ne_zero.mpr one_ne_zero) hbhalf.symm
-  exact (proth_two_pow_dvd_orderOf b h k hk hChar hbhalf).trans
+  exact (proth_two_pow_dvd_orderOf_path b h k hk hChar hbhalf).trans
     (ZMod.orderOf_dvd_card_sub_one hb0)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[proth_two_pow_dvd_prime_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
+-/
+public abbrev MetaMathlibExt.proth_two_pow_dvd_prime_sub_one := @_root_.proth_two_pow_dvd_prime_sub_one_path
+
+
 
 /--
 [proth_prime_divisor_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
 -/
 @[path]
-private lemma proth_prime_divisor_lower_bound (h k N q : ℕ) (hh : 0 < h)
+private lemma proth_prime_divisor_lower_bound_path (h k N q : ℕ) (hh : 0 < h)
   (hk : 0 < k) (hNodd : Odd N) (hqPrime : Nat.Prime q) (hqN : q ∣ N)
   (a : ZMod N) (ha : a ^ (h * 2 ^ (k - 1)) = -1) : 2 ^ k + 1 ≤ q := by
-  have hdvd := proth_two_pow_dvd_prime_sub_one h k N q hh hk hNodd hqPrime hqN a ha
+  have hdvd := proth_two_pow_dvd_prime_sub_one_path h k N q hh hk hNodd hqPrime hqN a ha
   have hqTwo := hqPrime.two_le
   have hqSub : 0 < q - 1 := by omega
   have hle := Nat.le_of_dvd hqSub hdvd
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[proth_prime_divisor_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
+-/
+public abbrev MetaMathlibExt.proth_prime_divisor_lower_bound := @_root_.proth_prime_divisor_lower_bound_path
+
+
 
 /--
 [proth_composite_impossible](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
 -/
 @[path]
-private lemma proth_composite_impossible (h k N : ℕ) (hh : 0 < h) (hk : 0 < k)
+private lemma proth_composite_impossible_path (h k N : ℕ) (hh : 0 < h) (hk : 0 < k)
   (hNge : 3 ≤ N) (hNodd : Odd N) (hlt : h < 2 ^ k) (hN : N = h * 2 ^ k + 1)
   (a : ZMod N) (ha : a ^ (h * 2 ^ (k - 1)) = -1) (hComposite : ¬Nat.Prime N) : False := by
   let q := N.minFac
   have hqPrime : Nat.Prime q := Nat.minFac_prime (by omega)
   have hqN : q ∣ N := Nat.minFac_dvd N
   have hqLower :=
-    proth_prime_divisor_lower_bound h k N q hh hk hNodd hqPrime hqN a ha
+    proth_prime_divisor_lower_bound_path h k N q hh hk hNodd hqPrime hqN a ha
   have hqSq : q ^ 2 ≤ N := Nat.minFac_sq_le_self (by omega) hComposite
   have hLowerSq : (2 ^ k + 1) ^ 2 ≤ q ^ 2 := Nat.pow_le_pow_left hqLower 2
   have hpowPos : 0 < 2 ^ k := Nat.pow_pos (by omega)
@@ -170,15 +195,19 @@ private lemma proth_composite_impossible (h k N : ℕ) (hh : 0 < h) (hk : 0 < k)
     nlinarith
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+/--
+[proth_composite_impossible](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
+-/
+public abbrev MetaMathlibExt.proth_composite_impossible := @_root_.proth_composite_impossible_path
+
+
 
 /--
 [proth_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ProthTheorem.lean)
 -/
 @[path]
-lemma proth_theorem
+private lemma proth_theorem_path
   {h k N : ℕ}
 -- given
   (hOdd : Odd h)
@@ -187,20 +216,18 @@ lemma proth_theorem
 -- imply
   Nat.Prime N ↔ ∃ a : ZMod N, a ^ ((N - 1) / 2) = -1 := by
 -- proof
-  obtain ⟨hh, hk, hNge, hNodd, hexp, hhalf⟩ := proth_arithmetic h k N hOdd hlt hN
+  obtain ⟨hh, hk, hNge, hNodd, hexp, hhalf⟩ := main h k N hOdd hlt hN
   constructor
   · intro hPrime
-    obtain ⟨a, ha⟩ := proth_prime_witness N hPrime (by omega)
+    obtain ⟨a, ha⟩ := proth_prime_witness_path N hPrime (by omega)
     refine ⟨a, ?_⟩
     rwa [hhalf]
   · rintro ⟨a, ha⟩
     by_contra hComposite
-    exact proth_composite_impossible h k N hh hk hNge hNodd hlt hN a (by
+    exact proth_composite_impossible_path h k N hh hk hNge hNodd hlt hN a (by
       rw [← hexp]
       exact ha) hComposite
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

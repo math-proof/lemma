@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.DifferentialAnalysis.code.Lemma71
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.Lemma71
 open SchwartzMap TemperedDistributions
 open scoped SchwartzMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TemperedDistributions
 
 /--
 [schwartz_iff_weightedDeriv_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/Lemma71.lean)
 -/
 @[path]
-lemma schwartz_iff_weightedDeriv_bounded
+private lemma main
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -43,15 +44,19 @@ lemma schwartz_iff_weightedDeriv_bounded
         · exact le_max_left j n
       _ ≤ C := hC x⟩
 
-end TemperedDistributions
 
-namespace TemperedDistributions
+/--
+[schwartz_iff_weightedDeriv_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/Lemma71.lean)
+-/
+public abbrev TemperedDistributions.schwartz_iff_weightedDeriv_bounded := @_root_.main
+
+
 
 /--
 [schwartz_weightedDeriv_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/Lemma71.lean)
 -/
 @[path]
-lemma schwartz_weightedDeriv_bounded
+private lemma schwartz_weightedDeriv_bounded_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -65,8 +70,7 @@ lemma schwartz_weightedDeriv_bounded
     (fun m => SchwartzMap.seminorm ℝ m.1 m.2) f, by positivity, fun x => ?_⟩
   exact SchwartzMap.one_add_le_sup_seminorm_apply
     (𝕜 := ℝ) (m := (k, n)) le_rfl le_rfl f x
-end TemperedDistributions
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

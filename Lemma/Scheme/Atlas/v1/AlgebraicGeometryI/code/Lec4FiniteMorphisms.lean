@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec4FiniteMorphisms
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.Lec4FiniteMorphisms
 open AlgebraicGeometry PrimeSpectrum TopologicalSpace Set Lec4
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Lec4
 
 /--
 [finiteMorphism_closedMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
 -/
 @[path]
-lemma finiteMorphism_closedMap
+private lemma main
   {X Y : Scheme}
   {f : X ⟶ Y}
   [IsFinite f] :
@@ -19,15 +20,19 @@ lemma finiteMorphism_closedMap
 -- proof
   f.isClosedMap
 
-end Lec4
 
-namespace Lec4
+/--
+[finiteMorphism_closedMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
+-/
+public abbrev Lec4.finiteMorphism_closedMap := @_root_.main
+
+
 
 /--
 [finiteMorphism_finitePreimage](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
 -/
 @[path]
-lemma finiteMorphism_finitePreimage
+private lemma finiteMorphism_finitePreimage_path
   {X Y : Scheme}
   {f : X ⟶ Y}
   [IsFinite f]
@@ -37,15 +42,19 @@ lemma finiteMorphism_finitePreimage
 -- proof
   f.finite_preimage_singleton y
 
-end Lec4
 
-namespace Lec4
+/--
+[finiteMorphism_finitePreimage](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
+-/
+public abbrev Lec4.finiteMorphism_finitePreimage := @_root_.finiteMorphism_finitePreimage_path
+
+
 
 /--
 [comap_surjective_of_finite_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
 -/
 @[path]
-lemma comap_surjective_of_finite_injective
+private lemma comap_surjective_of_finite_injective_path
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -58,15 +67,19 @@ lemma comap_surjective_of_finite_injective
   have hInt : Algebra.IsIntegral B A := Algebra.IsIntegral.of_finite B A
   exact (algebraMap_isIntegral_iff.mpr hInt).comap_surjective hinj
 
-end Lec4
 
-namespace Lec4
+/--
+[comap_surjective_of_finite_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
+-/
+public abbrev Lec4.comap_surjective_of_finite_injective := @_root_.comap_surjective_of_finite_injective_path
+
+
 
 /--
 [comap_finite_fibers_of_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
 -/
 @[path]
-lemma comap_finite_fibers_of_finite
+private lemma comap_finite_fibers_of_finite_path
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -77,15 +90,19 @@ lemma comap_finite_fibers_of_finite
 -- proof
   Algebra.QuasiFinite.finite_comap_preimage_singleton p
 
-end Lec4
 
-namespace Lec4
+/--
+[comap_finite_fibers_of_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
+-/
+public abbrev Lec4.comap_finite_fibers_of_finite := @_root_.comap_finite_fibers_of_finite_path
+
+
 
 /--
 [comap_lt_comap_of_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec4FiniteMorphisms.lean)
 -/
 @[path]
-lemma comap_lt_comap_of_finite
+private lemma comap_lt_comap_of_finite_path
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -102,7 +119,6 @@ lemma comap_lt_comap_of_finite
   exact Ideal.comap_lt_comap_of_integral_mem_sdiff hIJ.le ⟨hxJ, hxI⟩
     (Algebra.IsIntegral.isIntegral x)
 
-end Lec4
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30
