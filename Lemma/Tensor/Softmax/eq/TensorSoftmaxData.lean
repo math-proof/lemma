@@ -100,36 +100,13 @@ private lemma ndarray
         List.eraseIdx_zero, List.tail_cons, List.prod_nil, List.prod_cons, Nat.mod_one]
       simp
     · exact absurd h (by simp)
-  have hgo : ∀ (k : ℕ) (f : Fin k → α),
-      NDArray.sum.go k f = ∑ j : Fin k, f[j] := by
-    intro k
-    induction k with
-    | zero =>
-      intro f
-      simp [NDArray.sum.go.eq_1]
-    | succ k ih =>
-      intro f
-      rw [NDArray.sum.go.eq_2, Fin.sum_univ_succ, ih]
-      rfl
   have hsum : (NDArray.sum (Exp.exp X) 0).data ⟨0, by simp⟩ = Function.sum (Exp.exp X.data) := by
-    rw [NDArray.sum.eq_1]
-    rw [dite_eq_left (by simp : (0 : ℕ) < [n].length)]
-    dsimp only
-    rw [dite_eq_right (by simp : ¬ ([n].drop (0 + 1)).prod = 0)]
-    rw [hgo]
-    have hfun : Function.sum (Exp.exp X.data) =
-        ∑ j : Fin [n][0], Exp.exp X.data (finCongr (by simp : [n][0] = [n].prod) j) := by
-      rw [Function.sum, finsum_eq_sum_of_fintype]
-      exact (Equiv.sum_comp (finCongr (by simp : [n][0] = [n].prod)) (Exp.exp X.data)).symm
-    rw [hfun]
+    erw [DataSum_0.eq.SumSplitAtData.ndarray, List.sum_ofFn, Finset.sum_apply,
+      Function.sum, finsum_eq_sum_of_fintype]
     apply Finset.sum_congr rfl
     intro j _
-    change Exp.exp X.data _ = Exp.exp X.data _
-    apply congrArg (Exp.exp X.data)
-    apply Fin.ext
-    simp only [finCongr_apply_coe]
-    simp only [Fin.val_cast]
-    simp [List.drop_succ_cons, List.prod_nil, Nat.div_one, Nat.mod_one]
+    simp [Function.splitAt, DataExp.eq.ExpData.ndarray]
+    rfl
   change Exp.exp X.data i / (NDArray.keepdim (s := [n]) (dim := 0) (NDArray.sum (Exp.exp X) 0)).data i =
     (Exp.exp X.data / Function.sum (Exp.exp X.data)) i
   rw [hkeep (Exp.exp X), hsum]

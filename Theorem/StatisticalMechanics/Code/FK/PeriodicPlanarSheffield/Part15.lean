@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part15
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2

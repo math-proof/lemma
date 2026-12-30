@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointWalk
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexLiteralCountLaws.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexEndpointWalk
 
@@ -21,7 +25,7 @@ namespace HexWalk
 
 @[simp]
 theorem endpointNumVertices_eq (w : HexWalk) :
-    w.endpointNumVertices = w.turns.length := rfl
+    w.endpointNumVertices = w.turns.length := by rfl
 
 @[simp]
 theorem length_endpointVertices (w : HexWalk) :

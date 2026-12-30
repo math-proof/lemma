@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamAgreementVBGInhomogeneous
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCorrections.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part10
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part9
+import all Def.StatisticalMechanics.Code.Ising.LebowitzFourPoint
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzFourPoint
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamHeadlineAdapter
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamGraphAdapter

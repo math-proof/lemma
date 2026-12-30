@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Appendix_B_1.Part6
+public import Theorem.Analysis.Appendix_B_1.Part8
+public import Abbrev.PosintDecimal.Nat.Nat.PosintDecimal
 /-!
 # Analysis I, Appendix B.2: The decimal representation of real numbers
 

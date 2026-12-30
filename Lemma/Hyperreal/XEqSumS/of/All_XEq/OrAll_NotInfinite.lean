@@ -1,4 +1,4 @@
-import Lemma.Finset.Sum.ge.Zero.of.All_Ge_0
+import Lemma.Finset.GeSum.All_Ge_0
 import Lemma.Hyperreal.XEqAddS.of.XEq.XEq.Or_OrNotSInfinite
 import Lemma.Int.Le0Mul.of.Ge_0.Ge_0
 import Lemma.Int.Le0Mul.of.Le_0.Le_0
@@ -38,7 +38,7 @@ private lemma main
       apply Or.inl
       apply Le0Mul.of.Ge_0.Ge_0
       ·
-        apply Sum.ge.Zero.of.All_Ge_0
+        apply GeSum.All_Ge_0
         intro i hi
         exact h_ge (Fin.castSucc i)
       ·
@@ -51,7 +51,7 @@ private lemma main
       apply Le0Mul.of.Le_0.Le_0
       ·
         have h_sum_le : ∑ i : Fin n, B (Fin.castSucc i) ≤ 0 := by
-          have h := LeSumS.of.All_Le (s := Finset.univ)
+          have h := LeSumS.All_Le (s := Finset.univ)
             (x := fun i : Fin n => B (Fin.castSucc i))
             (y := fun _ => 0)
             (fun i _ => h_le (Fin.castSucc i))

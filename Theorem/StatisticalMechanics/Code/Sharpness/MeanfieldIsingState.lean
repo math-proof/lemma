@@ -1,4 +1,23 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.AizenmanBarsky.Part2
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part10
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part7
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part8
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Ising.Gibbs
+import all Def.StatisticalMechanics.Code.Ising.Gibbs.Part3
+import all Def.StatisticalMechanics.Code.Ising.Gibbs.Part4
+import all Def.StatisticalMechanics.Code.Ising.InfiniteVolume.Part2
+import all Def.StatisticalMechanics.Code.Ising.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.Ising.InfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.Ising.Peierls.Part3
+import all Def.StatisticalMechanics.Code.Percolation.Theta
+import all Def.StatisticalMechanics.Code.Percolation.TildePc.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part7
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFull
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFull.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.FVConsistencyProve.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GHSThreePoint
@@ -147,7 +166,7 @@ theorem sct_integral_freeState_eq_infiniteFieldMag (d : ℕ) (beta h : ℝ)
       sct_integral_freeMeasure_eq_originMag] using hweakInt
   have hbox' : Tendsto (fun n => sctOriginMag d beta h (phi n)) atTop
       (nhds (sctInfiniteFieldMag d beta h)) := by
-    simpa only [sctInfiniteFieldMag] using hbox
+    simpa only [sctInfiniteFieldMag, Function.comp_def] using hbox
   exact tendsto_nhds_unique hweakInt' hbox'
 
 
@@ -214,7 +233,7 @@ theorem hasDerivAt_isingExpectation_spin_field (beta h : ℝ) (o : V) :
     funext u
     rw [hline, ← isingExpectation_eq_expJ G beta u]
   rw [hfun] at hd
-  simpa [hline] using hd
+  simpa [hline, ghsiDirectionalCovariance] using hd
 
 end FieldMonotonicity
 

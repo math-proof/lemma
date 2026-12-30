@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part22
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part31
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part8
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveTau
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4

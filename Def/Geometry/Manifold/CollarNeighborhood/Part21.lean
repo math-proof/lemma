@@ -25,6 +25,7 @@ open scoped ContDiff Manifold Topology
 
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 
+@[expose]
 def collarFiberTransform (z : collarFiberInput) : Set.Ico (-2 : ℝ) 1 :=
   ⟨collarFiberMap z.1.1.val z.1.2.val z.2.val,
     collarFiberMap_mem_Ico z.1.1 z.1.2 z.2⟩

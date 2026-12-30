@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part7
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexW1HeadingWindow
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraHeading
@@ -28,9 +32,9 @@ namespace HexWindingBound
 variable {inRegion : ℂ → Prop} {a : ℂ} {h0 : ℤ} {z : ℂ} (S : HexWindingBound inRegion a h0 z)
 
 
-@[simp] theorem toBoundarySide_H : S.toBoundarySide.H = S.H := rfl
+@[simp] theorem toBoundarySide_H : S.toBoundarySide.H = S.H := by rfl
 
-@[simp] theorem toBoundarySide_w : S.toBoundarySide.w = S.w := rfl
+@[simp] theorem toBoundarySide_w : S.toBoundarySide.w = S.w := by rfl
 
 
 theorem turning_const (ts : List ℤ)

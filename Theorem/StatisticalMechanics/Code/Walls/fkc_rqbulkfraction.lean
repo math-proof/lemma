@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.fkc_rqbulkfraction
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.QuadrantPartition.Part9
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7

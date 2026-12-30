@@ -14,7 +14,10 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Nat.Log
-public import Abbrev.v1.Atlas.BooleanFunctions.code.PCP.Part2
+public import Def.v1.Atlas.BooleanFunctions.code.PCP.Part3
+public import Structure.PCP.Literal.Fin.Bool
+public import Structure.PCP.Clause.Literal.Literal.Literal
+public import Abbrev.PCP.Type.Nat
 
 @[expose] public section
 

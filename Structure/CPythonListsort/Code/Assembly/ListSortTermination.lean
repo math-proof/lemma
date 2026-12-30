@@ -3,6 +3,7 @@
 module
 
 public import Def.CPythonListsort.Code.Assembly.ListSortTrace
+public import Def.CPythonListsort.Code.Assembly.MergeMemoryLifecycle.Part2
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasureForceCollapse
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.TopLevelErasureFound
 /-!
@@ -26,7 +27,7 @@ variable {κ : Type u} {ν : Type v}
 /-! ## Trace composition -/
 
 /-- The four whole-trace facts accumulated by the top-level induction. -/
-structure ListSortTraceSafety (execution : TraceResult α) : Prop where
+structure ListSortTraceSafety (execution : AccessTrace.TraceResult α) : Prop where
   fuel : execution.trace.fuelExhausted = false
   accessesInBounds : execution.trace.allAccessesInBounds
   tempAccessesLive : execution.trace.tempPayloadAccessesLive
@@ -172,7 +173,7 @@ structure ListSortSafetyPost (lt : BoolComparator κ) (reverse : Bool)
     (MergeMemorySnapshot.ofState result.state).PhysicalBound
 
 structure ListSortExecutionPost
-    (execution : TraceResult (ListSortImplResult κ ν))
+    (execution : AccessTrace.TraceResult (ListSortImplResult κ ν))
     (initialHasValues : Bool) (memoryStart : MergeMemorySnapshot)
     (result : ListSortImplResult κ ν) : Prop where
   resultEq : execution.result = some result

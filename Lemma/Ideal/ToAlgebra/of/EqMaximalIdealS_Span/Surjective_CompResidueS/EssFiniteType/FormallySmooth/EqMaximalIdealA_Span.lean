@@ -34,7 +34,7 @@ private lemma main
     have hϖm : i ϖ ∈ maximalIdeal S := by rw [hm]; exact Ideal.subset_span (by simp)
     have htm : t ∈ maximalIdeal S := by rw [hm]; exact Ideal.subset_span (by simp)
     have hgen : ∀ s : S, KaehlerDifferential.D A S s ∈
-      Submodule.span S {dt} ⊔ (maximalIdeal S) • (⊤ : Submodule S (KaehlerDifferential A S)) := by
+      Submodule.span S {dt} ⊔ maximalIdeal S • (⊤ : Submodule S (KaehlerDifferential A S)) := by
       intro s
       obtain ⟨a, ha⟩ := hres (IsLocalRing.residue S s)
       have hm' : s - i a ∈ maximalIdeal S := by

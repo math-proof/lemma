@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripWinding.Part7
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripWindingClose.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexStripWinding
 
 
 public section

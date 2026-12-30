@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexGenuineStripStartGeometry.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexStartPhaseRepair.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryUncond.Part2
 public import Def.StatisticalMechanics.Code.Universality.HexGenuineStripStartGeometry.Part3
@@ -22,7 +25,7 @@ open scoped BigOperators
 
 
 @[simp] theorem hexGenuineStripCoordinateRegion_start :
-    hexGenuineStripCoordinateRegion.start = hexGenuineStripRegion.start := rfl
+    hexGenuineStripCoordinateRegion.start = hexGenuineStripRegion.start := by rfl
 
 @[simp] theorem hexGenuineStrip_cls_A :
     hexRegionClsInc hexGenuineStripCoordinateRegion hexGenuineStripDomain

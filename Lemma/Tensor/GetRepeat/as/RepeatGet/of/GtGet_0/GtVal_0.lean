@@ -119,7 +119,7 @@ private lemma main
       ·
         rw [ProdTake_1.eq.HeadD_1]
     ·
-      rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
+      rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 h_s h_d]
       rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by simpa)]
       simp

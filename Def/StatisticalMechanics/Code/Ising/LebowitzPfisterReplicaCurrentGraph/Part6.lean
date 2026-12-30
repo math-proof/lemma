@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterFiveCurrentPairing.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
 open Finset

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part4
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part5
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part18
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.InclusionExclusion.Part4

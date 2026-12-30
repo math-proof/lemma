@@ -16,7 +16,8 @@ public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RepresentationTheory.Irreducible
-public import Structure.v1.Atlas.LieGroups.code.DModuleApplications.Part3
+public import Def.v1.Atlas.LieGroups.code.DModuleApplications.Part2
+public import Structure.HarishChandraData.Type.Group.Type.Group.Type.LieRing.LieAlgebraComplex.Type.MulAction.Type.Group.Fintype.Type.CommRing.AlgebraComplex.MulAction_Function_Complex.FunctionFunction_ComplexProp
 
 @[expose] public section
 

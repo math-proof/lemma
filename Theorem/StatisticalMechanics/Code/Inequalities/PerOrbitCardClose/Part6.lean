@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.DisjointOccurrence.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part6
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyInjClose
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyInjClose.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose.Part3
 public import Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part6
 open Finset MeasureTheory
@@ -29,7 +35,6 @@ theorem poc_swapInjection_of_witnessInjection (A B : Set (ConfigSpace α))
   intro p hp
   have := poc_membership A B p.1 p.2 (W.wK p.1) (W.occA p.1 hp) (W.wL p.1) (W.occB p.1 hp)
     (W.disj p.1 hp)
-  dsimp only [swapPair_fst, swapPair_snd, poc_swapSel] at this ⊢
   exact this
 
 

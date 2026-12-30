@@ -16,7 +16,8 @@ public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RepresentationTheory.Irreducible
-public import Structure.v1.Atlas.LieGroups.code.DModuleApplications.Part4
+public import Class.v1.Atlas.LieGroups.code.DModuleApplications
+public import Structure.HCGKModule.Type.AddCommGroupCarrier.ModuleComplexCarrier.LieRingModule𝔤_Carrier.LieModuleComplex𝔤_Carrier.MulActionK_Carrier.FunctionZUg_Complex
 
 @[expose] public section
 

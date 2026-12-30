@@ -93,6 +93,13 @@ export class LeanDef extends LeanArgs {
             const header = declaration ? p.assignment : p.arg;
             if (declaration ? p.operator !== 'def' : p.operator !== 'let' || header.firstToken()?.text !== 'rec')
                 return null;
+            // A leading | can start the result type (e.g. |a| = 1) after comments.
+            if (header instanceof L.LeanColon) {
+                const rhs = header.rhs;
+                const lines = rhs instanceof L.LeanStatements ? rhs.args : [rhs];
+                if (lines.every(arg => arg instanceof L.LeanCaret || arg instanceof L.LeanLineComment || arg instanceof L.LeanBlockComment))
+                    return null;
+            }
             const equations = new LeanDeclarationEquations(header, indent, header.level);
             equations.line = header.line;
             if (declaration) p.assignment = equations;

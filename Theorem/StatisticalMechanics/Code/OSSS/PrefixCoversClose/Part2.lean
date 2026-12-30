@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.PrefixCoversClose
+import all Def.StatisticalMechanics.Code.OSSS.ReachDomination
 public import Theorem.StatisticalMechanics.Code.OSSS.ReachDomination.Part3
 public import Def.StatisticalMechanics.Code.OSSS.PrefixCoversClose
 open scoped BigOperators

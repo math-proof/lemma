@@ -1,5 +1,5 @@
-import Lemma.Int.EqToNat.of.Ge_0
-import Lemma.Int.LtToNat.is.Lt.of.Ge_0
+import Lemma.Int.EqToNat.Ge_0
+import Lemma.Int.LtToNat.is.Lt.Ge_0
 import Lemma.Rat.In_Icc.of.Gt_0
 open Int Rat
 
@@ -36,7 +36,7 @@ private lemma main
     ·
       grind
     ·
-      have hj_cast : j = j_z := by simp [j, EqToNat.of.Ge_0 hj0]
+      have hj_cast : j = j_z := by simp [j, EqToNat.Ge_0 hj0]
       rw [hj_cast]
       use t
       omega

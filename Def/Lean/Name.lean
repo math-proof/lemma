@@ -1,4 +1,5 @@
 module
+public import Def.ListString.ProdListSString
 
 public import Initialize.Lean.Meta.CtorName
 public import Class.Lean.Meta.CtorName
@@ -83,7 +84,7 @@ def Lean.Name.lemmaName (path : Name) (declName : Name) : Name :=
 otherwise append `of.Eq_n`.
 -/
 def Lean.Name.substModule (module : Name) (lit : Nat) : Name :=
-  if module.components.contains `of then
+  if !(module.components.map Name.toString).splitImplication.2.isEmpty then
     module.str s!"Eq_{lit}"
   else
     (module.str "of").str s!"Eq_{lit}"

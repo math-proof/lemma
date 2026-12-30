@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteRegion.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Theorem.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part4

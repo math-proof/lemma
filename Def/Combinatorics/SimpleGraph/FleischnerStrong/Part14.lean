@@ -1,4 +1,7 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part8
+import all Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -53,13 +56,6 @@ noncomputable def cycleCopyIncidenceEquiv {c : G.Walk x x}
   left_inv := cycleCopyIncidence_leftInverse hc q i
   right_inv := cycleCopyIncidence_rightInverse hc q i
 
-end Walk
-
-end SimpleGraph
-
-namespace SimpleGraph
-
-namespace Walk
 
 /-- The canonical copy choices that correct the trail-system degrees on a cycle. -/
 noncomputable def cycleEulerizationCompletion [Finite V]
@@ -67,7 +63,66 @@ noncomputable def cycleEulerizationCompletion [Finite V]
     (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D) :
     CyclicParityCompletion
       (fun i : Fin c.length ↦ (c.trailSystemMultigraph cover).degree (c.getVert i)) :=
-  cyclicParityCompletion _ (c.trailSystemMultigraph_cycle_degree_sum_even hc cover)
+  cyclicParityCompletion _ <| by
+    classical
+    have happ (i : Fin c.length) : (hc.finLengthEquivSupport i).1 = c.getVert i := by
+      simp [IsCycle.finLengthEquivSupport, c.getVert_eq_support_getElem i.isLt.le]
+    have hdeg {v : V} (hv : v ∉ c.support) :
+        (c.trailSystemMultigraph cover).degree v = 2 := by
+      let D := outsideComponent c hv
+      calc
+        (c.trailSystemMultigraph cover).degree v =
+          Nat.card {e : c.TrailSystemEdge cover |
+            (c.trailSystemMultigraph cover).Inc v e} := by
+          rw [EdgeIndexedMultigraph.degree, Nat.card_coe_set_eq]
+        _ = Nat.card {e : (cover D).Edge | (cover D).multigraph.Inc v e} :=
+          Nat.card_congr (trailSystemIncidenceEquiv c cover hv).symm
+        _ = (cover D).multigraph.degree v := by
+          rw [EdgeIndexedMultigraph.degree, Nat.card_coe_set_eq]
+        _ = 2 := (cover D).degree_eq_two v ⟨⟨v, hv⟩, ConnectedComponent.connectedComponentMk_mem, rfl⟩
+    let _ := Fintype.ofFinite V
+    let M := c.trailSystemMultigraph cover
+    have htotal : Even (∑ v : V, M.degree v) := M.even_sum_degree
+    let cycleVertices : Finset V := Finset.univ.filter fun v ↦ v ∈ c.support
+    let outsideVertices : Finset V := Finset.univ.filter fun v ↦ v ∉ c.support
+    have hsplit : (∑ v ∈ cycleVertices, M.degree v) +
+      (∑ v ∈ outsideVertices, M.degree v) = ∑ v : V, M.degree v := by
+      simpa [cycleVertices, outsideVertices] using
+        Finset.sum_filter_add_sum_filter_not Finset.univ
+          (fun v : V ↦ v ∈ c.support) (fun v ↦ M.degree v)
+    rw [← hsplit] at htotal
+    have hout : Even (∑ v ∈ outsideVertices, M.degree v) := by
+      have heq : (∑ v ∈ outsideVertices, M.degree v) =
+        ∑ _v ∈ outsideVertices, 2 := by
+        apply Finset.sum_congr rfl
+        intro v hv
+        apply hdeg
+        simpa [outsideVertices] using hv
+      rw [heq]
+      exact ⟨outsideVertices.card, by simp; omega⟩
+    have hsupport : Even (∑ v ∈ cycleVertices, M.degree v) :=
+      (Nat.even_add.mp htotal).mpr hout
+    have hsum : (∑ i : Fin c.length, M.degree (c.getVert i)) =
+      ∑ v ∈ cycleVertices, M.degree v := by
+      refine Finset.sum_bij (s := (Finset.univ : Finset (Fin c.length)))
+        (t := cycleVertices) (fun i _ ↦ c.getVert i) ?_ ?_ ?_ ?_
+      · intro i _
+        simp [cycleVertices]
+      · intro i _ j _ hij
+        apply hc.finLengthEquivSupport.injective
+        apply Subtype.ext
+        simpa only [happ] using hij
+      · intro v hv
+        have hvc : v ∈ c.support := by simpa [cycleVertices] using hv
+        let v' : {z : V // z ∈ c.support} := ⟨v, hvc⟩
+        let i := hc.finLengthEquivSupport.symm v'
+        refine ⟨i, Finset.mem_univ _, ?_⟩
+        apply (happ i).symm.trans
+        simpa only [i, v'] using
+          congrArg Subtype.val (hc.finLengthEquivSupport.apply_symm_apply v')
+      · intro i _
+        rfl
+    rwa [hsum]
 
 /-- The Step A trail system together with its parity-correcting cycle-edge copies. -/
 noncomputable def cycleEulerizationMultigraph [Finite V]

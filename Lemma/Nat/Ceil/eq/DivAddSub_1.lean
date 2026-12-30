@@ -20,7 +20,7 @@ private lemma main
     norm_num
   else
     have h_d_pos := Gt_0.of.Ne_0 h_d
-    have h_sign := EqSign_1.of.Gt_0 (show (0 : ℤ) < d from mod_cast h_d_pos)
+    have h_sign := EqSign_1.Gt_0 (show (0 : ℤ) < d from mod_cast h_d_pos)
     have h_main : ⌊((d : ℤ) + (n : ℤ) - 1 : α) / ((d : ℤ) : α)⌋ = ↑((d - 1 + n) / d) := calc
       _ = ⌊((d - 1 + n : ℕ) : α) / (d : α)⌋ := by
         refine congrArg Int.floor ?_

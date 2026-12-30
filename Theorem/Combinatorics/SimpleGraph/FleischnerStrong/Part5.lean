@@ -1,4 +1,6 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part8
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -48,8 +50,8 @@ variable {V : Type u} {G : SimpleGraph V} {x : V}
 theorem component_eq_outsideComponent (c : G.Walk x x)
     (D : c.outsideGraph.ConnectedComponent) {v : V} (hv : v ∉ c.support)
     (hvD : v ∈ c.componentVertices D) : outsideComponent c hv = D := by
-  obtain ⟨hv', hD⟩ := (c.mem_componentVertices_iff D v).mp hvD
-  simpa [outsideComponent] using hD
+  obtain ⟨⟨w, hw⟩, hD, rfl⟩ := hvD
+  exact hD
 
 theorem mem_support_of_mem_cycle_edge (c : G.Walk x x)
     (i : Fin c.length) {v : V}

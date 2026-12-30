@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part18
+import all Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part4
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part4
@@ -31,7 +33,8 @@ variable {V : Type u} [DecidableEq V]
   | zero => cases c; rfl
   | succ n ih =>
       rcases c with ⟨w, c⟩
-      simp only [RootedWalkCode.toWalk, Walk.length_cons, ih]
+      change (c.toWalk G).2.length + 1 = n + 1
+      exact congrArg Nat.succ (ih c)
 
 
 end StatMech.FK.PeriodicPlanar

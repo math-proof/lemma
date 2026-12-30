@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFinite.Part6
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingMass.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.EpsToZeroLattice

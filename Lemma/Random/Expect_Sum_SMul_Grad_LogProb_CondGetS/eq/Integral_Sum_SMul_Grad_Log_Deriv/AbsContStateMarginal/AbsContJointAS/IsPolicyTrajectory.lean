@@ -1,7 +1,8 @@
 import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Instance.Probability.Moments.Variance
-import Syntax.Analysis.Calculus.Gradient.Operators
+import Def.GradSugar.TermElabMExpr.Term.Term.Ident
+import Def.Delab
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Real Measure
 open scoped ENNReal.ToRealCoe

@@ -1,5 +1,6 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean -/
 module
+public import Theorem.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part4
 
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4
@@ -25,6 +26,7 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace ReverseSlicePhase
 
 universe u v
 
@@ -61,7 +63,7 @@ theorem finishDescendingTraced_safe
         exact Int.ofNat_le.mpr hdescending.lengthBounds.2
       exact le_trans (by simpa [add_comm] using
         (add_le_add_left hlengthCast base)) hend
-  rcases sortsliceReverse_safe state.a.hasValues equalTailReversed.slice base
+  rcases ReverseSlicePhase.sortsliceReverse_safe state.a.hasValues equalTailReversed.slice base
       descending.length hwholeRange hequalTail.valuesMode with
     ⟨wholeReversed, hwhole⟩
   have hrangeWhole : SortSlice.RangeInBounds wholeReversed.slice base
@@ -83,7 +85,7 @@ theorem finishDescendingTraced_safe
   have hwholeSafe : CountTraceSafe
       (sortsliceReverseTraced? state.a.hasValues equalTailReversed.slice base
         descending.length) :=
-    countTraceSafe_of_reverse _ _ _ _ _ hwhole
+    ⟨hwhole.traceFuel, hwhole.noPushes, hwhole.accessesInBounds, hwhole.tempAccessesLive⟩
   have hextendedMapSafe : CountTraceSafe
       ((ascendingScanTraced? nremaining state.key_compare wholeReversed.slice
         base nremaining descending.length).map fun extended =>
@@ -150,7 +152,7 @@ theorem finishDescendingTraced_safe
         apply CountTraceSafe.bind _ _ descending hdescending.resultEq
           hdescendingSafe
         simpa [hdescending.resultFuel] using hequalContinuationSafe
-      exactErasure := erase_finishDescendingTraced _ _ _ _ _
+      exactErasure := erase_finishDescendingTraced
       lengthBounds :=
         ⟨le_trans hdescending.lengthBounds.1 hextended.lengthBounds.1,
           hextended.lengthBounds.2⟩

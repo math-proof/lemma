@@ -1,6 +1,7 @@
 import Lemma.Tensor.EqMaskedFill.of.LtLength_2
 import Lemma.Tensor.MapStack.eq.Stack_Map
 import Lemma.Tensor.GetMaskedFill.eq.MaskedFillGet.of.GtLength_2
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 
 

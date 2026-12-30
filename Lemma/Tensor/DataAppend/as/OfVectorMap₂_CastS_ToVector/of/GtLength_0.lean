@@ -36,7 +36,7 @@ private lemma main
     rw [TailAppend.eq.AppendTail.of.GtLength_0 h]
   have : ∀ k, (b_z ++ k :: s).headD 1 = b_z[0] := by
     intro k
-    rw [HeadD.eq.Get_0.of.GtLength_0 (by simp)]
+    rw [HeadD.eq.Get_0.GtLength_0 (by simp)]
     rw [GetAppend.eq.Get.of.GtLength h]
   let A' : List.Vector (Tensor α (b_z.tail ++ m :: s)) b_z[0] := cast (by grind) A.toVector
   let B' : List.Vector (Tensor α (b_z.tail ++ n :: s)) b_z[0] := cast (by grind) B.toVector
@@ -47,7 +47,7 @@ private lemma main
   apply SEq.of.SEqDataS.Eq
   ·
     rw [Cons_Append.eq.AppendCons]
-    rw [EqCons_Tail.of.GtLength_0]
+    rw [EqConsGet_0Tail.GtLength_0]
   ·
     rw [DataAppend.eq.Cast_FlattenMap₂_CastS_SplitAtData]
     apply SEq.of.All_EqGetS.Eq.fin
@@ -67,7 +67,7 @@ private lemma main
         have h_i : i < b_z[0] * (b_z.tail ++ (m + n) :: s).prod := by
           rw [← ProdCons.eq.Mul_Prod]
           rw [Cons_Append.eq.AppendCons]
-          rw [EqCons_Tail.of.GtLength_0]
+          rw [EqConsGet_0Tail.GtLength_0]
           grind
         let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_i
         let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
@@ -134,7 +134,7 @@ private lemma main
     ·
       apply congrArg
       rw [Cons_Append.eq.AppendCons]
-      rw [EqCons_Tail.of.GtLength_0]
+      rw [EqConsGet_0Tail.GtLength_0]
 
 @[path, cast]
 private lemma ndarray
@@ -149,7 +149,7 @@ private lemma ndarray
     rw [TailAppend.eq.AppendTail.of.GtLength_0 h]
   have : ∀ k, (b_z ++ k :: s).headD 1 = b_z[0] := by
     intro k
-    rw [HeadD.eq.Get_0.of.GtLength_0 (by simp)]
+    rw [HeadD.eq.Get_0.GtLength_0 (by simp)]
     rw [GetAppend.eq.Get.of.GtLength h]
   let A' : Fin b_z[0] → NDArray α (b_z.tail ++ m :: s) := cast (by grind) A.toVector
   let B' : Fin b_z[0] → NDArray α (b_z.tail ++ n :: s) := cast (by grind) B.toVector

@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.EqSt.of.InfinitesimalSub
+import Lemma.Hyperreal.EqStdPart
 import Lemma.Hyperreal.Infinitesimal0
 open Hyperreal ArchimedeanClass
 
@@ -10,7 +10,7 @@ private lemma main
 -- imply
   stdPart (r : ℝ*) = r := by
 -- proof
-  apply EqSt.of.InfinitesimalSub
+  apply EqStdPart
   simp
 
 

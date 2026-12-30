@@ -1,5 +1,6 @@
 import Lemma.Tensor.Softmax.as.Stack_Softmax.of.LtAdd_1Length
 import Lemma.Tensor.Softmax.eq.Zero.of.EqGet_0'0.GtLength_0
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Bool Nat Tensor List
 
 
@@ -33,7 +34,7 @@ private lemma main
     ·
       simp
     ·
-      apply EqCons_Tail.of.GtLength_0
+      apply EqConsGet_0Tail.GtLength_0
 
 
 -- created on 2025-11-30

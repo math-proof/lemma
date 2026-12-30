@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexHalfEdgeClose.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexHalfEdgeClose.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexInjections
+import all Def.StatisticalMechanics.Code.Universality.HexSurgerySeams
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexW2Weight.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexW2Weight.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexPerScaleBijClose.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexHalfEdgeClose.Part3

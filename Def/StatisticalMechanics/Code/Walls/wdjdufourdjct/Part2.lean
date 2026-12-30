@@ -5,7 +5,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.DartDef.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.DartNext.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.DartOrbit.Part6
 public import Theorem.StatisticalMechanics.Code.Walls.welenterleave.Part2
-public import Structure.StatisticalMechanics.Code.Walls.wdjdufourdjct.Part2
+public import Def.StatisticalMechanics.Code.Walls.wdjdufourdjct
+public import Structure.StatMech.Lattice.wdj_HypermapCounts.Int.Int.Int.Int.Int
 open Finset Set SimpleGraph
 open scoped BigOperators
 

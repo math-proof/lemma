@@ -26,6 +26,7 @@ open scoped ContDiff Manifold Topology
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 
 /-- The piecewise-linear fibre map used to push one partial collar to the next. -/
+@[expose]
 def collarFiberMap (p q s : ℝ) : ℝ :=
   if s ≤ -p then
     -2 + (s + 2) * (2 - q) / (2 - p)

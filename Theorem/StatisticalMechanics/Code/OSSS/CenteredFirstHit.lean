@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.CenteredFirstHit
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentTranslation
 public import Def.StatisticalMechanics.Code.OSSS.CenteredFirstHit
 

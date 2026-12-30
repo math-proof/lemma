@@ -8,6 +8,7 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Theorem.v1.Atlas.NumberTheoryI.code.GroupCounts.Part7
+public import Theorem.v1.Atlas.NumberTheoryI.code.GroupCounts.Part6
 open scoped Classical
 
 
@@ -43,7 +44,9 @@ noncomputable def subgroupCyclicIdx4Equiv :
     have heq : subgroupToFinset₄₃ H = kerFinsetMul t.1.1 t.1.2.1 t.1.2.2 := t.2.2
     congr 1
     rw [← ker_carrier_eq_kerFinsetMul] at heq
-    exact subgroupToFinset₄₃_injective heq.symm
+    apply Subgroup.ext
+    intro g
+    rw [← subgroupToFinset₄₃_mem, ← subgroupToFinset₄₃_mem, heq.symm]
   right_inv := fun ⟨s, hs⟩ => by
     simp only
     let t := surjTripleOf s hs

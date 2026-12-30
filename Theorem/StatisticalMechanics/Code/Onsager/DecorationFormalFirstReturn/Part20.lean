@@ -2,8 +2,6 @@ module
 import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part17
 import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part20
 import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn
-import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part2
-import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part3
 import all Abbrev.Onsager.Type.Nat.Ons_Dart.Nat
 import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalSeries
 import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalExternal
@@ -19,6 +17,7 @@ import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Par
 import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part21
 public import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalExternal.Part3
 public import Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part21
+public import Abbrev.Onsager.Type.Nat.Ons_Dart.Nat
 
 
 public section

@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -18,7 +19,8 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Abbrev.Combinatorics.SimpleGraph.FleischnerStrong.Part9
+public import Def.Combinatorics.SimpleGraph.FleischnerStrong.Part22
+public import Abbrev.Walk.Type.ActiveCycleCopy.CyclicParityCompletion
 
 
 public section

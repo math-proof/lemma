@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeane.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc117mergeproof.Part3
 open Set SimpleGraph Finset MeasureTheory Filter Topology

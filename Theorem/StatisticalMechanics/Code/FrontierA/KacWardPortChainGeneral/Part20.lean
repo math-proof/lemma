@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part20
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAcyclicElimination.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding.Part2
 public import Mathlib.Data.Finset.Sort
@@ -26,7 +28,7 @@ open SimpleGraph Finset
     {G : SimpleGraph V} [DecidableRel G.Adj]
     (order : KWPortOrder G) (v : V)
     (i : Fin (Fintype.card (KWOutgoingDart (G := G) v))) :
-    (kwOrderedPortAtRank order v i).1 = v := rfl
+    (kwOrderedPortAtRank order v i).1 = v := by rfl
 
 @[simp] theorem kwOrderedPortAtRank_rank
     {V : Type*} [Fintype V] [DecidableEq V]

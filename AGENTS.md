@@ -57,7 +57,7 @@ report the results of $Assignee's task as inputs to $Assigner's subsequent work.
 ```
 
 ## Operation Guidelines
-- Prefer generalized field notation `x.method ...` over `ClassName.method x ...` whenever Lean can infer the receiver, even if no automated warning is issued.
+- Prefer generalized field notation `x.method ..` over `ClassName.method x ..` whenever Lean can infer the receiver, even if no automated warning is issued.
 - When migrating open-source projects, consult read-only Lean projects under `/mnt/e/github/` for missing definitions. Leave `sorry` if a proof is too difficult to complete.
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.
 - Stay on `main`. Do not switch to any other branch; merge changes into `main` instead.

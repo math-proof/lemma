@@ -692,7 +692,7 @@ function annotateLemmaArrows(sig, givens) {
 
 const EXPRESSION_RELATIONS = new Map([
   ["=", "eq"], ["<", "lt"], ["≤", "le"], [">", "gt"], ["≥", "ge"],
-  ["≠", "ne"], ["↔", "is"], ["∈", "in"], ["∨", "ou"], ["≃", "as"],
+  ["≠", "ne"], ["↔", "is"], ["∈", "in"], ["∧", "et"], ["∨", "ou"], ["≃", "as"],
   ["≪", "ll"], ["≫", "gg"], ["∣", "dvd"],
 ]);
 
@@ -866,15 +866,26 @@ function selfInfixToken(part) {
   return part.relation[0].toUpperCase() + part.relation.slice(1) + part.left.token + "S";
 }
 
-/**
- * Path token for one conclusion. A binary relation with two usable side tokens
- * becomes `left.relation.right` (`ArgPow_Inv.eq.DivArg`); an identical
- * comparison side collapses to `LtMulS`; anything else keeps its flat token.
- */
+function splitRelation(part) {
+  return part.relation && isRealPathToken(part.left?.token) && isRealPathToken(part.right?.token);
+}
+
+// An iff has two independent conclusions. Split each relation only when
+// both operands contribute names, so e.g. x ∈ Ioc a b remains In_Ioc.
+function conclusionPart(node, parent) {
+  const flat = expressionPathPart(node);
+  const relation = expressionRelation(flat.node);
+  if (!relation || (parent && parent !== "is" && !(parent === "et" && relation === "et"))) return flat;
+  const [left, right] = flat.node.args.map(child =>
+    relation === "is" || relation === "et" ? conclusionPart(child, relation) : expressionPathPart(child));
+  if (parent && relation === "eq" && isRealPathToken(left.token) && left.token === right.token) return left;
+  return { ...flat, relation, left, right };
+}
+
 function relationPathToken(part) {
   if (isSelfInfix(part)) return selfInfixToken(part);
-  if (part.relation && isRealPathToken(part.left?.token) && isRealPathToken(part.right?.token)) {
-    return `${part.left.token}.${part.relation}.${part.right.token}`;
+  if (splitRelation(part)) {
+    return `${relationPathToken(part.left)}.${part.relation}.${relationPathToken(part.right)}`;
   }
   return (part.flat ?? part).token;
 }
@@ -906,11 +917,12 @@ function modulePath(section, implyParts, givenParts) {
  */
 function fitModulePath(section, implyParts, givenParts, max = MODULE_PATH_MAX) {
   const trees = [];
-  for (const part of implyParts) {
-    trees.push(part.flat);
-    if (part.left) trees.push(part.left);
-    if (part.right) trees.push(part.right);
+  function collect(part) {
+    trees.push(part.flat ?? part);
+    if (part.left) collect(part.left);
+    if (part.right) collect(part.right);
   }
+  implyParts.forEach(collect);
   for (const part of givenParts) trees.push(part);
   let guard = 0;
   // Collapse redundant `X.eq.X` before measuring the final name.
@@ -946,11 +958,8 @@ export function suggestExpressionPath(filePath, lemmaName, options = {}) {
   const conclusion = conclusionNode(sig.colon);
   if (!conclusion) throw new Error("Could not find the lemma conclusion");
   const implyParts = (splitTopConjunction(conclusion, true) ?? [conclusion]).map((node) => {
-    const expr = unwrapParen(node);
-    const flat = expressionPathPart(expr);
-    const relation = expressionRelation(expr);
+    const { relation, left, right, ...flat } = conclusionPart(node);
     if (!relation) return { flat };
-    const [left, right] = expr.args.map(expressionPathPart);
     return { flat, relation, left, right };
   });
   const givenParts = [...givens].reverse().map(({ name, typeNode }) => ({
@@ -1306,11 +1315,11 @@ export function checkExpressionPath(filePath, candidate, lemmaName, options = {}
       row(label, got, part.left?.regex, got === selfInfixToken(part), part.left?.node);
       return;
     }
-    if (part.relation && isRealPathToken(part.left?.token) && isRealPathToken(part.right?.token)) {
-      match(`${label} LHS`, segmentAt(), part.left);
+    if (splitRelation(part)) {
+      consume(part.left, `${label} LHS`, segmentAt);
       const got = segmentAt();
       row(`${label} relation`, got, part.relation, got === part.relation, null);
-      match(`${label} RHS`, segmentAt(), part.right);
+      consume(part.right, `${label} RHS`, segmentAt);
       return;
     }
     match(label, segmentAt(), part.flat ?? part);
@@ -1391,10 +1400,10 @@ export function checkProposedPath(filePath, candidate, lemmaName, options = {}) 
       rows.push({ token: seg, lean: lean(part), regex: part.left?.patterns?.[0]?.regex, ok: seg === selfInfixToken(part), mode: "self" });
       return;
     }
-    if (part.relation && isRealPathToken(part.left?.token) && isRealPathToken(part.right?.token)) {
-      addRow(segmentAt.next(), part.left, `${label} LHS`);
+    if (splitRelation(part)) {
+      consume(part.left, `${label} LHS`, segmentAt);
       relationRow(segmentAt.next(), part, `${label} relation`);
-      addRow(segmentAt.next(), part.right, `${label} RHS`);
+      consume(part.right, `${label} RHS`, segmentAt);
       return;
     }
     addRow(segmentAt.next(), part.flat ?? part, label);

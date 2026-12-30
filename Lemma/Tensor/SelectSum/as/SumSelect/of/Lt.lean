@@ -1,4 +1,4 @@
-import Lemma.Finset.Sum.of.All_Eq.Eq
+import Lemma.Fin.Sum.All_Eq.Eq
 import Lemma.List.DropEraseIdx.eq.AppendDropTake.of.Ge
 import Lemma.List.DropEraseIdx.eq.Drop.of.Lt
 import Lemma.List.EraseIdxEraseIdx.of.Gt.GtLength
@@ -187,7 +187,7 @@ private lemma main
         rw [DataSum.eq.Sum_DataSelect X ⟨k, h_k_length⟩]
         rw [GetSum.eq.Sum_Get.fin]
         have h_cast := (GetEraseIdx.eq.Get.of.Gt.GtLength h_d h_k).symm
-        apply @Finset.Sum.of.All_Eq.Eq (h_n := h_cast)
+        apply @Fin.Sum.All_Eq.Eq (h_n := h_cast)
         intro j
         have h_j := j.isLt
         rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
@@ -407,7 +407,7 @@ private lemma ndarray
     erw [h_slice]
     unfold Function.splitAt
     rw [Finset.sum_apply]
-    apply @Finset.Sum.of.All_Eq.Eq
+    apply @Fin.Sum.All_Eq.Eq
       (h_n := (GetEraseIdx.eq.Get.of.Gt.GtLength h_d h_k).symm)
     intro j
     have h_j : j.val < s[k] := j.isLt

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.RotationInvariance
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance.Part5
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part6
@@ -35,7 +36,7 @@ variable {d : ℕ}
 
 
 @[simp] theorem rot_permEquiv_apply (d : ℕ) (π : Equiv.Perm (Fin d)) (x : Site d) (i : Fin d) :
-    rot_permEquiv d π x i = x (π.symm i) := rfl
+    rot_permEquiv d π x i = x (π.symm i) := by rfl
 
 
 end FK

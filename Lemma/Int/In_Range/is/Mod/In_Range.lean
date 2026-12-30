@@ -1,10 +1,10 @@
-import Lemma.Int.Abs.eq.Neg.of.Lt_0
-import Lemma.Int.Any_Eq_Mul.of.Mod.eq.Zero
-import Lemma.Int.EqSign_1.of.Gt_0
+import Lemma.Int.Abs.eq.Neg.Lt_0
+import Lemma.Int.Any_Eq_Mul.EqMod
+import Lemma.Int.EqSign_1.Gt_0
 import Lemma.Int.In_Range.is.Any_Eq_AddMul
 import Lemma.Int.In_Range.is.Gt.Le
 import Lemma.Int.In_Range.is.Le.Lt
-import Lemma.Int.LtToNat.is.Lt.of.Ge_0
+import Lemma.Int.LtToNat.is.Lt.Ge_0
 import Lemma.Int.Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0
 open Int
 
@@ -33,7 +33,7 @@ private lemma main
   ·
     by_cases hpos : 0 < d
     ·
-      have hsign := EqSign_1.of.Gt_0 hpos
+      have hsign := EqSign_1.Gt_0 hpos
       rw [hsign, In_Range.is.Any_Eq_AddMul, In_Range.is.Le.Lt]
       constructor
       ·
@@ -79,7 +79,7 @@ private lemma main
             Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0 hd0 (by
               calc (a + (x - a)) % d = x % d := by congr 1; ring
               _ = a % d := hmod)
-          obtain ⟨k, hk⟩ := Any_Eq_Mul.of.Mod.eq.Zero hj_mod
+          obtain ⟨k, hk⟩ := Any_Eq_Mul.EqMod hj_mod
           have hk0 : 0 ≤ k := by
             have hxa : 0 ≤ x - a := by omega
             rw [hk] at hxa
@@ -113,7 +113,7 @@ private lemma main
         · omega
     ·
       have hneg : d < 0 := by omega
-      have hsign := Sign.eq.Neg1.of.Lt_0 hneg
+      have hsign := Sign.eq.Neg1.Lt_0 hneg
       rw [hsign, In_Range.is.Any_Eq_AddMul, In_Range.is.Gt.Le]
       constructor
       ·
@@ -124,7 +124,7 @@ private lemma main
           rw [hx]
           by_cases hba : b < a
           ·
-            have habs : |d| = -d := Abs.eq.Neg.of.Lt_0 hneg
+            have habs : |d| = -d := Abs.eq.Neg.Lt_0 hneg
             simp only [hsign, habs] at hk
             ring_nf at hk
             have hk_lt := List.mem_range.mp hk
@@ -152,7 +152,7 @@ private lemma main
             · nlinarith
           ·
             have hlen : (((b - a) * d.sign + |d| - 1) / |d|).toNat = 0 := by
-              have habs : |d| = -d := Abs.eq.Neg.of.Lt_0 hneg
+              have habs : |d| = -d := Abs.eq.Neg.Lt_0 hneg
               simp only [hsign, habs]
               ring_nf
               have hlt : -1 - b + a - d < -d := by omega
@@ -168,7 +168,7 @@ private lemma main
             Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0 hd0 (by
               calc (x + (a - x)) % d = a % d := by congr 1; ring
               _ = x % d := hmod.symm)
-          obtain ⟨k, hk⟩ := Any_Eq_Mul.of.Mod.eq.Zero hj_mod
+          obtain ⟨k, hk⟩ := Any_Eq_Mul.EqMod hj_mod
           have hk_nonpos : k ≤ 0 := by
             have hxa : 0 ≤ a - x := by omega
             rw [hk] at hxa
@@ -183,7 +183,7 @@ private lemma main
                 b < x := hgt
                 _ = a - k * d := by grind
                 _ = a + (-k) * d := by ring
-            have habs : |d| = -d := Abs.eq.Neg.of.Lt_0 hneg
+            have habs : |d| = -d := Abs.eq.Neg.Lt_0 hneg
             set q := (a - b - d - 1) / (-d)
             let L := -d
             have hd' : 0 < L := by omega

@@ -42,6 +42,7 @@ namespace StatMech
 
 namespace Universality
 
+@[expose]
 noncomputable def crr_boxRCut
     (omega : ConfigSpace (Sym2 (Site 2))) (n : Int) :
     Finset (Ising.kwg_Edge (crr_boxPlanar n)) :=

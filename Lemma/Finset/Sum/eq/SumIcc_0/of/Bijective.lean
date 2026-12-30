@@ -11,16 +11,17 @@ open Finset
 -/
 @[path]
 private lemma main
-  {n:ℕ}
-  {X: Finset Y}
-  {f: Y → ℝ}
-  {g: Icc (1:ℤ) n → X}
+  {n : ℕ}
+  {X : Finset Y}
+  {f : Y → ℝ}
+  {g : Icc (1 : ℤ) n → X}
 -- given
-  (hg: Function.Bijective g) :
+  (hg : Function.Bijective g) :
 -- imply
-  ∑ i ∈ X, f i = ∑ i ∈ Icc (1:ℤ) n, (if hi:i ∈ Icc (1:ℤ) n then f (g ⟨ i, hi ⟩) else 0) :=
+  ∑ i ∈ X, f i = ∑ i ∈ Icc (1 : ℤ) n, (if hi : i ∈ Icc (1 : ℤ) n then f (g ⟨i, hi⟩) else 0) :=
 -- proof
   Finset.finite_series_eq X f g hg
 
 
 -- created on 2026-10-20
+-- updated on 2026-12-30

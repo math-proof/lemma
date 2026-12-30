@@ -1,5 +1,6 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/BinarysortSafety.lean -/
 module
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.BinarysortErasure
 
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Def.CPythonListsort.Code.Transcription.Binarysort.Part3
@@ -27,6 +28,7 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace
 
 universe u v
 
@@ -72,7 +74,7 @@ theorem binarysort_safe
       tempAccessesLive := by
         simpa [binarysortTraced?, hadmitted, normalizedOk] using
           hloop.traceSafe.tempLive
-      exactErasure := erase_binarysortTraced state slice base n ok
+      exactErasure := erase_binarysortTraced
       valuesMode := hloop.valuesMode
       sizeEq := hloop.sizeEq
       range := hloop.range }

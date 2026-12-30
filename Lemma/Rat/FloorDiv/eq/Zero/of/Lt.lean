@@ -17,7 +17,7 @@ private lemma main
 -- imply
   ⌊(k : α) / n⌋ = 0 := by
 -- proof
-  apply EqFloor.of.Le.Lt
+  apply EqFloor.Le.Lt
   ·
     simp [Div.ge.Zero]
   ·
@@ -31,4 +31,4 @@ private lemma main
 
 
 -- created on 2025-07-07
--- updated on 2026-11-29
+-- updated on 2026-12-30

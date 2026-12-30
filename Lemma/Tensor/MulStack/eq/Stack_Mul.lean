@@ -1,5 +1,6 @@
 import Lemma.Tensor.GetMul.eq.MulGetS
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Fin Nat Tensor Vector
 
 

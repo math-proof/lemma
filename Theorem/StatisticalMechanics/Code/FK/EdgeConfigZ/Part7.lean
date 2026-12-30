@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part2
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part3
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part4
+import all Def.StatisticalMechanics.Code.FK.FKInterfaceSubadd
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4

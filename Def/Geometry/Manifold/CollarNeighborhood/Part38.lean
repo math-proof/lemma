@@ -3,6 +3,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
 public import Theorem.Geometry.Manifold.CollarNeighborhood.Part43
+public import Abbrev.CollarNeighborhoodWanted.SetCollarExternal.Nat.CollarPreparedCover
 
 
 public section

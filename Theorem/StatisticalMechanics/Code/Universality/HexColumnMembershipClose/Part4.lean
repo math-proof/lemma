@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexColumnMembershipClose.Part2
 public import Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripClose.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4

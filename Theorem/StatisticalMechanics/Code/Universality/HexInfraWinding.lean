@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
@@ -84,7 +87,7 @@ theorem hexInfra_topSide_finalHeading_zero (a : ℂ) (h0 : ℤ) (ts : List ℤ)
 
 
 theorem hexInfra_trivial_finalHeading (h0 : ℤ) :
-    hexInfra_headAccum h0 ([] : List ℤ) = h0 := rfl
+    hexInfra_headAccum h0 ([] : List ℤ) = h0 := by simp
 
 
 theorem hexInfra_singleRight_finalHeading (h0 : ℤ) :

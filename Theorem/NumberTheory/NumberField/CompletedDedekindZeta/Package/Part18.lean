@@ -1,4 +1,8 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part12
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part16
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part17
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part18
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part18

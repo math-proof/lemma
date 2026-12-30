@@ -14,7 +14,7 @@ private lemma main
   (X.permute i d).length = X.length := by
 -- proof
   have := LengthPermute.eq.Length.of.GtVal_0 h_i X d.toNat
-  rwa [Int.EqToNat.of.Ge_0] at this
+  rwa [Int.EqToNat.Ge_0] at this
 
 @[path]
 private lemma ndarray
@@ -28,7 +28,7 @@ private lemma ndarray
   (X.permute i d).length = X.length := by
 -- proof
   have := LengthPermute.eq.Length.of.GtVal_0.ndarray h_i X d.toNat
-  rwa [Int.EqToNat.of.Ge_0 h_d] at this
+  rwa [Int.EqToNat.Ge_0 h_d] at this
 
 
 -- created on 2026-07-04

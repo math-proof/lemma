@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessClose
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessFull
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
+import all Def.StatisticalMechanics.Code.FK.FKGeneralQConsumer.Part3
+import all Def.StatisticalMechanics.Code.FK.FKGeneralQConsumer.Part4
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessFull.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part3
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part5
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqvanhove.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FreeWeakLimit.Part8

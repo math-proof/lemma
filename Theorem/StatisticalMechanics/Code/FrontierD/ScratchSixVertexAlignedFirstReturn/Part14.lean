@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.ScratchSixVertexAlignedFirstReturn.Part14
+import all Def.StatisticalMechanics.Code.FrontierD.ScratchSixVertexAlignedFirstReturn.Part15
+import all Def.StatisticalMechanics.Code.FrontierD.ScratchSixVertexAlignedFirstReturn.Part16
+import all Def.StatisticalMechanics.Code.FrontierD.ScratchSixVertexAlignedFirstReturn.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part16
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3

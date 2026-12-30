@@ -5,7 +5,7 @@ public import Lemma.List.Slice.eq.DropTake
 public import Lemma.Nat.Lt.of.Lt.Lt
 public import Lemma.Nat.Le.of.Lt
 public import Lemma.Nat.NotLt.is.Ge
-public import Lemma.Nat.Lt.is.Le.Ne
+public import Lemma.Nat.Lt.is.Le.et.Ne
 set_option backward.privateInPublic true
 open List Nat
 
@@ -59,7 +59,7 @@ private lemma main
   ·
     rw [List.swap_comm]
     apply of_Lt _ h_i
-    apply Lt.of.Le.Ne
+    apply Lt.of.Le.et.Ne
     ·
       apply Ge.of.NotLt h_lt
     ·
@@ -72,4 +72,4 @@ private lemma main
 
 
 -- created on 2025-05-17
--- updated on 2026-12-12
+-- updated on 2026-12-30

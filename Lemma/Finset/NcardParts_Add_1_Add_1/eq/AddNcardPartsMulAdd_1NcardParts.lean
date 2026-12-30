@@ -43,7 +43,7 @@ private lemma main
       else
         right
         rw [Function.update_of_ne hij]
-        exact ⟨fun h => hij (Injective.of.In_Conditionset hy h), i, rfl⟩
+        exact ⟨fun h => hij (Injective.In_Conditionset hy h), i, rfl⟩
     ·
       rintro (rfl | ⟨hne, i, rfl⟩)
       · exact ⟨j, by simp⟩
@@ -68,11 +68,11 @@ private lemma main
     have hnP : ∀ c ∈ Finset.univ.image y, n ∉ c := by
       intro c hc hn
       obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hc
-      simpa using Subset_Range.of.In_Conditionset hy i hn
+      simpa using Subset_Range.In_Conditionset hy i hn
     have hnP' : ∀ c ∈ Finset.univ.image y', n ∉ c := by
       intro c hc hn
       obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hc
-      simpa using Subset_Range.of.In_Conditionset hy' i hn
+      simpa using Subset_Range.In_Conditionset hy' i hn
     have hbb : insert n b = insert n b' := by
       have : insert n b ∈ insert (insert n b') ((Finset.univ.image y').erase b') := heq ▸ Finset.mem_insert_self _ _
       obtain h | h := Finset.mem_insert.mp this

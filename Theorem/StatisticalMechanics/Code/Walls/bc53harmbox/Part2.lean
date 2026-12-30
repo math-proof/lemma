@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc53harmbox
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc52jordanbridge.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount

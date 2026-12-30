@@ -1,5 +1,6 @@
 import Lemma.Tensor.EqSumUnsqueeze
 import Lemma.Tensor.Stack.eq.Unsqueeze
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 
 

@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part20
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part18
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part19
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part21
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTransverse.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTransverse.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneJoinedArms.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTransverse.Part3
 open Filter MeasureTheory Set SimpleGraph Topology
@@ -114,7 +120,7 @@ theorem PeriodicGraph.finiteInfinitePairConnectionEvent_measureReal_ge
   rw [hC] at hthree
   change mu.real A + mu.real B - mu.real C - 1 ≤
     mu.real ((A ∩ B) \ C)
-  convert hthree using 1 <;> ring
+  convert hthree using 1 <;> first | rfl | ring
 
 
 theorem PeriodicGraph.exists_highProbability_translatedBoxPairConnection

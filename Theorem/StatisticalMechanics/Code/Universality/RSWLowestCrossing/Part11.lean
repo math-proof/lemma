@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part10
+import all Def.StatisticalMechanics.Code.Universality.HVIntersection
+import all Def.StatisticalMechanics.Code.TwoDim.Crossings.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part11
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.OffClusterIndep.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly

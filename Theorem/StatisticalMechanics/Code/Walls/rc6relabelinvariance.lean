@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.BK.Part4
+import all Def.StatisticalMechanics.Code.Walls.rc6deficitform.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc6deficitform.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.rc6deficitform.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.rc5_reindextransfer
 open Finset

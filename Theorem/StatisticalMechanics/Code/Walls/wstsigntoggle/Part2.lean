@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.wnaalternate
+import all Def.StatisticalMechanics.Code.Walls.wnaalternate.Part2
+import all Def.StatisticalMechanics.Code.Walls.wstsigntoggle
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8

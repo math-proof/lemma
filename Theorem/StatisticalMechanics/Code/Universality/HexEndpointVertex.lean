@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointVertex
+import all Def.StatisticalMechanics.Code.Universality.HexReturnUniqueness
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBijection
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointWalk.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexReturnUniqueness.Part3
@@ -214,6 +218,7 @@ theorem hexAW_labelMid_eq_mid (c : HexAWCoord) (e : Fin 3) :
       hexAWMid c e := by
   fin_cases e
   · simp [labelMid]
+    rfl
   · simp only [labelMid]
     rw [hexAWMid_sub_pos_eq_halfStep,
       ← hexAW_halfStep_edge_one c,

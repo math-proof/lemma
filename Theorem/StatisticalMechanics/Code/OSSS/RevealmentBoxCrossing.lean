@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part4
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentBoxCrossing
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentBoundAssembly
 public import Theorem.StatisticalMechanics.Code.OSSS.CrossMonotone
 public import Def.StatisticalMechanics.Code.OSSS.RevealmentBoxCrossing

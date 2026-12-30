@@ -5,7 +5,7 @@ import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropEraseIdx.eq.Drop.of.Le
 import Lemma.List.EraseIdxSet.eq.SetEraseIdx.of.Gt
 import Lemma.List.GetSet.eq.Get.of.Gt.GtLength
-import Lemma.List.AddMul_ProdDrop.lt.Prod.of.Lt_ProdTake.Lt_ProdDrop
+import Lemma.List.AddMul_ProdDrop.lt.Prod.Lt_ProdDrop.Lt_ProdTake
 import Lemma.List.ProdDrop.eq.MulProdSDrop.of.Le
 import Lemma.List.ProdDropSet.eq.MulProdDropTake.of.Ge.GtLength
 import Lemma.List.TakeSet.eq.Take.of.Ge
@@ -94,7 +94,7 @@ private lemma main
             apply AddMul.lt.Mul.of.Lt.Lt _ i.isLt
             rwa [← TakeSet.eq.Take.of.Ge (show k ≥ d by omega) n]
           have h_row : (↑q * s[d] + ↑i) < ((s.set k n).take (d + 1)).prod := Nat.lt_of_lt_of_eq h_row₀ h_prod_take'.symm
-          have h_lt₀ := AddMul_ProdDrop.lt.Prod.of.Lt_ProdTake.Lt_ProdDrop (s := s.set k n) (d := d + 1) h_row h_r
+          have h_lt₀ := AddMul_ProdDrop.lt.Prod.Lt_ProdDrop.Lt_ProdTake (s := s.set k n) (d := d + 1) h_row h_r
           rwa [← ProdSet.eq.MulProd_Mul_Prod.of.GtLength (by omega) n]
         let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
         let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ

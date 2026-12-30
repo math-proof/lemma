@@ -1,4 +1,8 @@
 module
+import all Theorem.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part18
+import all Theorem.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part20
+import all Def.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part22
+import all Theorem.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part9
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Def.NumberTheory.QuadraticForms.ThreeSquares
 public import Theorem.Nat.QuadraticForms.ThreeSquares
@@ -6,6 +10,7 @@ public import Mathlib.Algebra.Quaternion
 public import Mathlib.Data.ZMod.ValMinAbs
 public import Mathlib.FieldTheory.Finite.Basic
 public import Def.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part24
+public import Abbrev.MetaMathlibExt.Type.Nat
 
 
 public section
@@ -66,7 +71,8 @@ lemma r3leg_primitive_inc_sum {p n : ℕ} [Fact (Nat.Prime p)]
         Nat.threeSquareRepresentationCount n) * ((p : ℤ) - 1) := by
   let s := Finset.univ.filter (fun y : r3legRepType (p ^ 2 * n) =>
     r3legRed p (y : r3legIntVec) ≠ 0)
-  have hcount := r3leg_nonzeroRed_scaled_filter_card_add (p := p) (n := n)
+  have hcount := r3leg_nonzeroRed_filter_card_add (p := p) (n := p ^ 2 * n)
+  rw [if_pos (dvd_mul_right _ _), Nat.mul_div_cancel_left _ (pow_pos (Fact.out : Nat.Prime p).pos 2)] at hcount
   have hcountz : (s.card : ℤ) + Nat.threeSquareRepresentationCount n =
       Nat.threeSquareRepresentationCount (p ^ 2 * n) := by
     exact_mod_cast hcount
@@ -87,6 +93,33 @@ lemma r3leg_primitive_inc_sum {p n : ℕ} [Fact (Nat.Prime p)]
       rw [show (s.card : ℤ) =
           (Nat.threeSquareRepresentationCount (p ^ 2 * n) : ℤ) -
             Nat.threeSquareRepresentationCount n by omega]
+
+private lemma r3leg_zeroRed_inc_sum {p n : ℕ} [Fact (Nat.Prime p)]
+    (hp3 : 3 ≤ p) :
+    (∑ y ∈ Finset.univ.filter (fun y : r3legRepType (p ^ 2 * n) =>
+        r3legRed p (y : r3legIntVec) = 0),
+      (Fintype.card {w : r3legIso p // r3legInc hp3 w y} : ℤ)) =
+      ∑ x : r3legRepType n,
+        (Fintype.card
+          {w : r3legIso p // r3legInc hp3 w (r3legScale p (x : r3legIntVec))} : ℤ) := by
+  let e := r3leg_scaleRepEquiv (p := p) n
+  calc
+    (∑ y ∈ Finset.univ.filter (fun y : r3legRepType (p ^ 2 * n) =>
+        r3legRed p (y : r3legIntVec) = 0),
+      (Fintype.card {w : r3legIso p // r3legInc hp3 w y} : ℤ)) =
+        ∑ y : {y : r3legRepType (p ^ 2 * n) //
+            r3legRed p (y : r3legIntVec) = 0},
+          (Fintype.card {w : r3legIso p // r3legInc hp3 w y} : ℤ) := by
+      apply Finset.sum_subtype
+      intro y
+      simp
+    _ = ∑ x : r3legRepType n,
+        (Fintype.card
+          {w : r3legIso p // r3legInc hp3 w (r3legScale p (x : r3legIntVec))} : ℤ) := by
+      symm
+      apply Fintype.sum_equiv e
+      intro x
+      rfl
 
 lemma r3leg_scaled_inc_sum {p n : ℕ} [Fact (Nat.Prime p)]
     (hp3 : 3 ≤ p) :
@@ -215,7 +248,18 @@ lemma r3leg_alpha_one {p n : ℕ} [Fact (Nat.Prime p)] (hp3 : 3 ≤ p) :
         (p : ℤ) *
           (if p ^ 2 ∣ n then Nat.threeSquareRepresentationCount (n / p ^ 2) else 0) := by
   have hcount := r3leg_double_count (n := n) hp3
-  have hleg := r3leg_legendre_mul_correction_eq_zero (p := p) (n := n)
+  have hleg :
+      legendreSym p (-(n : ℤ)) *
+        (if p ^ 2 ∣ n then Nat.threeSquareRepresentationCount (n / p ^ 2) else 0) = 0 := by
+    split_ifs with hdiv
+    · have hpdiv : p ∣ n := dvd_trans (⟨p, by simp [pow_two]⟩ : p ∣ p ^ 2) hdiv
+      have hnzero : (n : ZMod p) = 0 := (ZMod.natCast_eq_zero_iff n p).mpr hpdiv
+      have hleg : legendreSym p (-(n : ℤ)) = 0 := by
+        apply (legendreSym.eq_zero_iff p (-(n : ℤ))).mpr
+        push_cast
+        rw [hnzero, neg_zero]
+      rw [hleg, zero_mul]
+    · simp
   have hpne : (p : ℤ) - 1 ≠ 0 := by
     have : (1 : ℤ) < p := by exact_mod_cast (show 1 < p by omega)
     omega

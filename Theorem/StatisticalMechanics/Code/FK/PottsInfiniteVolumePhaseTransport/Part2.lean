@@ -1,4 +1,16 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokalWiredCorrelation.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part6
+import all Def.StatisticalMechanics.Code.FK.Potts.Part6
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolumePhaseTransport
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolumePhaseTransport.Part2
+import all Def.StatisticalMechanics.Code.Ising.Peierls.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
+import all Def.StatisticalMechanics.Code.Percolation.Theta
+import all Def.StatisticalMechanics.Code.Percolation.TildePc.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part8
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokalWiredCorrelation.Part3
 public import Theorem.StatisticalMechanics.Code.IsingFK.PcUpperAllDimensions
@@ -202,7 +214,7 @@ theorem wiredPottsLimit_otherColorBias_eq_fkTheta
     ((mu : Measure (PottsConfig d q)).real
         (pottsColorEvent d q (origin d) a)) - 1 / (q : Real) =
       -(1 / (q : Real)) *
-        fkTheta d
+        fkTheta d (p := 1 - Real.exp (-(beta * J)))
           (by
             apply sub_pos.mpr
             rw [Real.exp_lt_one_iff]
@@ -222,13 +234,13 @@ theorem wiredPottsLimit_otherColorBias_eq_fkTheta
       (fun n => ((wiredPottsFiniteMeasure d (phi n) q b beta J :
         ProbabilityMeasure (PottsConfig d q)) : Measure _).real A)
       atTop (nhds ((mu : Measure _).real A)) := by
-    simpa [Measure.real] using
+    exact
       NNReal.continuous_coe.continuousAt.tendsto.comp hA_nn
   have hB_real : Tendsto
       (fun n => ((wiredPottsFiniteMeasure d (phi n) q b beta J :
         ProbabilityMeasure (PottsConfig d q)) : Measure _).real B)
       atTop (nhds ((mu : Measure _).real B)) := by
-    simpa [Measure.real] using
+    exact
       NNReal.continuous_coe.continuousAt.tendsto.comp hB_nn
   have hfinite :
       (fun n => ((wiredPottsFiniteMeasure d (phi n) q b beta J :
@@ -261,7 +273,7 @@ theorem wiredPottsLimit_otherColorBias_eq_fkTheta
   have hmul : ((q : Real) - 1) *
       ((mu : Measure (PottsConfig d q)).real
           (pottsColorEvent d q (origin d) a) * (q : Real) - 1 +
-        fkTheta d
+        fkTheta d (p := 1 - Real.exp (-(beta * J)))
           (by
             apply sub_pos.mpr
             rw [Real.exp_lt_one_iff]
@@ -398,7 +410,7 @@ theorem freePottsLimit_colorProbability_eq_inv
       (fun n => ((freePottsFiniteMeasure d (phi n) q beta J :
         ProbabilityMeasure (PottsConfig d q)) : Measure _).real A)
       atTop (nhds ((mu : Measure _).real A)) := by
-    simpa [Measure.real] using
+    exact
       NNReal.continuous_coe.continuousAt.tendsto.comp hcolorNN
   have hconst : Tendsto (fun _ : Nat => 1 / (q : Real)) atTop
       (nhds (1 / (q : Real))) := tendsto_const_nhds
@@ -423,7 +435,7 @@ theorem freePottsLimit_ne_wiredPottsLimit_of_fkTheta_pos
     (hmuWired : Tendsto
       (fun n => wiredPottsFiniteMeasure d (phiWired n) q b beta J)
       atTop (nhds muWired))
-    (htheta : 0 < fkTheta d
+    (htheta : 0 < fkTheta d (p := 1 - Real.exp (-(beta * J)))
       (by
         apply sub_pos.mpr
         rw [Real.exp_lt_one_iff]
@@ -459,7 +471,7 @@ theorem wiredPottsLimits_ne_of_boundary_ne_of_fkTheta_pos
     (hmuC : Tendsto
       (fun n => wiredPottsFiniteMeasure d (phiC n) q c beta J)
       atTop (nhds muC))
-    (htheta : 0 < fkTheta d
+    (htheta : 0 < fkTheta d (p := 1 - Real.exp (-(beta * J)))
       (by
         apply sub_pos.mpr
         rw [Real.exp_lt_one_iff]
@@ -497,9 +509,9 @@ theorem wiredPottsOrderedInfiniteVolume_exists
         atTop (nhds Xi) ∧
       Tendsto (fun n => wiredPottsFiniteMeasure d (phi n) q b beta J)
         atTop (nhds mu) ∧
-      Xi.map continuous_fst.measurable.aemeasurable = mu ∧
-      Xi.map continuous_snd.measurable.aemeasurable =
-        wiredInfiniteVolume d
+      Xi.map Prod.fst = mu ∧
+      Xi.map Prod.snd =
+        wiredInfiniteVolume d (p := 1 - Real.exp (-(beta * J)))
           (by
             apply sub_pos.mpr
             rw [Real.exp_lt_one_iff]
@@ -509,7 +521,7 @@ theorem wiredPottsOrderedInfiniteVolume_exists
       (mu : Measure (PottsConfig d q)).real
           (pottsColorEvent d q (origin d) b) - 1 / (q : Real) =
         ((q : Real) - 1) / q *
-          fkTheta d
+          fkTheta d (p := 1 - Real.exp (-(beta * J)))
             (by
               apply sub_pos.mpr
               rw [Real.exp_lt_one_iff]

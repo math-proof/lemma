@@ -1,28 +1,12 @@
 module
-
 public meta import Lean.Elab.Term
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public meta import Def.Analysis.Calculus.Gradient.Operators
-
 public meta section
+
 
 /-- One or more binders: `∂[t] body`, or `∂[x, y] body` = `∂[y] (∂[x] body)`. -/
 syntax:max (name := derivSugar) "∂[" ident,+ "] " term:67 : term
-
-/-- `∂[x²] body` abbreviates `∂[x, x] body`. -/
-syntax:max (name := derivSecondSugar) "∂[" ident noWs "²" "] " term:67 : term
-
-macro_rules
-  | `(∂[$x:ident²] $body) => `(∂[$x, $x] $body)
-
-/-- `∂[t = t₀] expr`: derivative in `t`, evaluated at `t₀`.
-
-When `t₀ : ℝ` this is ordinary evaluation of `(fun t ↦ ∂[t] expr)`. When `t₀ : ℝ*`
-and `Instance.Analysis.Hyperreal.Coe` is in scope, that `ℝ → ℝ` map is coerced to
-`ℝ* → ℝ*` (`Germ.map`) so Hyperreal ends such as `∂[x = x + Δx] u t x` elaborate.
-The result is wrapped as `@id (typeof t₀) …` so the surface type stays `ℝ*` (not the
-unfolded `Germ`/`Quot`), and field notation like `.arctan` resolves to `Hyperreal.arctan`. -/
-syntax:max (name := derivAtSugar) "∂[" ident " = " term "] " term:67 : term
 
 macro_rules
   | `(∂[$xs:ident,*] $body) => do
@@ -47,6 +31,21 @@ macro_rules
       for x in ids[1:] do
         acc ← `(∂[$x] $acc)
       pure acc
+
+/-- `∂[x²] body` abbreviates `∂[x, x] body`. -/
+syntax:max (name := derivSecondSugar) "∂[" ident noWs "²" "] " term:67 : term
+
+macro_rules
+  | `(∂[$x:ident²] $body) => `(∂[$x, $x] $body)
+
+/-- `∂[t = t₀] expr`: derivative in `t`, evaluated at `t₀`.
+
+When `t₀ : ℝ` this is ordinary evaluation of `(fun t ↦ ∂[t] expr)`. When `t₀ : ℝ*`
+and `Instance.Analysis.Hyperreal.Coe` is in scope, that `ℝ → ℝ` map is coerced to
+`ℝ* → ℝ*` (`Germ.map`) so Hyperreal ends such as `∂[x = x + Δx] u t x` elaborate.
+The result is wrapped as `@id (typeof t₀) …` so the surface type stays `ℝ*` (not the
+unfolded `Germ`/`Quot`), and field notation like `.arctan` resolves to `Hyperreal.arctan`. -/
+syntax:max (name := derivAtSugar) "∂[" ident " = " term "] " term:67 : term
 
 open Lean Elab Term Meta in
 /-- Point form: elaborate `p` first, build `(fun x ↦ ∂[x] body) : ℝ → ℝ`, coerce that

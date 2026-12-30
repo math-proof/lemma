@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part7
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part10
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part17
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part17
@@ -23,11 +32,11 @@ noncomputable section
 @[simp] theorem hexAWStartIncidence_mid (T L : ℕ) (hT : 0 < T) :
     hexAWMid (hexAWStartIncidence T L hT).vtx.1
         (hexAWStartIncidence T L hT).edge = hexAWStart :=
-  hexAWMid_origin_zero
+  by exact hexAWMid_origin_zero
 
 @[simp] theorem hexAWStartIncidence_heading (T L : ℕ) (hT : 0 < T) :
     hexAWHeading (hexAWStartIncidence T L hT).vtx.1
-        (hexAWStartIncidence T L hT).edge = 4 := rfl
+        (hexAWStartIncidence T L hT).edge = 4 := by rfl
 
 
 theorem hexAWStartIncidence_mem_boundary (T L : ℕ) (hT : 0 < T) :

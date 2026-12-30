@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose
+import all Def.StatisticalMechanics.Code.Ising.IsingPlusTIClose
 public import Theorem.StatisticalMechanics.Code.Ising.PlusStateTIClose.Part6
 public import Theorem.StatisticalMechanics.Code.Ising.IsingPlusErgodicClose
 public import Theorem.StatisticalMechanics.Code.Ising.FVConsistencyProve.Part2

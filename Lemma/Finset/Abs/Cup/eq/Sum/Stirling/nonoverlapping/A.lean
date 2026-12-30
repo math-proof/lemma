@@ -2,7 +2,7 @@ import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Fintype.Pi
 import Lemma.Finset.Eq.In.In.In_Conditionset
-import Lemma.Finset.Subset_Range.of.In_Conditionset
+import Lemma.Finset.Subset_Range.In_Conditionset
 open Finset Function
 
 
@@ -43,9 +43,9 @@ private lemma main
           have : a ∈ insert n (x i) := by simpa [update_self] using ha
           obtain rfl | ha' := mem_insert.mp this
           · omega
-          · exact Nat.lt_succ_of_lt (mem_range.mp (Subset_Range.of.In_Conditionset hx i ha'))
+          · exact Nat.lt_succ_of_lt (mem_range.mp (Subset_Range.In_Conditionset hx i ha'))
         else
-          exact Nat.lt_succ_of_lt (mem_range.mp (Subset_Range.of.In_Conditionset hx i (by simpa [update_of_ne hij] using ha)))
+          exact Nat.lt_succ_of_lt (mem_range.mp (Subset_Range.In_Conditionset hx i (by simpa [update_of_ne hij] using ha)))
       ·
         intro ha
         obtain hlt | rfl := Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp ha)
@@ -65,7 +65,7 @@ private lemma main
         if hij : i = j then
           subst hij
           have hn : n ∉ x i := fun h =>
-            (lt_irrefl n) (mem_range.mp (Subset_Range.of.In_Conditionset hx i h))
+            (lt_irrefl n) (mem_range.mp (Subset_Range.In_Conditionset hx i h))
           simp [update_self, card_insert_of_notMem hn]
         else
           simp [hij]
@@ -84,7 +84,7 @@ private lemma main
   have hfin_cs : (Stirling.conditionset n (k + 1)).Finite := by
     refine (Set.Finite.pi' fun _ : Fin (k + 1) => (range n).powerset.finite_toSet).subset ?_
     intro x hx i
-    exact mem_powerset.mpr (Subset_Range.of.In_Conditionset hx i)
+    exact mem_powerset.mpr (Subset_Range.In_Conditionset hx i)
   have hAfin : ∀ j, (A j).Finite := fun j => hfin_cs.image _
   have hdisj : Pairwise fun j₁ j₂ => Disjoint (A j₁) (A j₂) := by
     intro j₁ j₂ hj₁₂

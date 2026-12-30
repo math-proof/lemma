@@ -1,5 +1,5 @@
 module
-public import Instance.v1.Atlas.AlgebraicCombinatorics.code.HasseWalkFormula.Part2
+public import Instance.Finite.UpWalkType
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.HasseWalkFormula
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkTypeCount
 public import Def.v1.Atlas.AlgebraicCombinatorics.code.WalkTypeCount

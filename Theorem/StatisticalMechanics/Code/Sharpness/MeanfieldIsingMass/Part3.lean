@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part3
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingMass.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaBound.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.GhostCurrentRep

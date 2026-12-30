@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part5
+import all Def.StatisticalMechanics.Code.Walls.bc62coarseclose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc61coarsebox.Part5
 public import Theorem.StatisticalMechanics.Code.Walls.bc49finiteenergy

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardStar
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopDefectEdge.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopDefectEdge.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardArbitraryValenceClosure
 open scoped BigOperators symmDiff

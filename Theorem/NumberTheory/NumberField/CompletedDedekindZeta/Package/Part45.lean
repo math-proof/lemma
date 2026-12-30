@@ -1,4 +1,15 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part13
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part32
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part33
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part14
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part18
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part24
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part28
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part29
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part31
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part37
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part39
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Instance.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part3
@@ -526,7 +537,8 @@ theorem gapsw80_t8_lintegral_master_reindex (I : (FractionalIdeal (𝓞 K)⁰ K)
     ENNReal.ofReal (Real.exp (-(π * ∑ w, gapsw80_t8_placeParam K p w * (w (a : K)) ^ 2))
       * p.1 ^ (σre - 1)) with hGE_def
   have hGE_orbitSigma : ∀ ω η p, GE (gapsw80_t8_orbitSigmaEquiv K I ⟨ω, η⟩) p
-      = GE (η • ω.out) p := fun ω η p => by unfold GE; congr 4
+      = GE (η • ω.out) p := fun ω η p => by
+    simp only [GE, gapsw80_t8_orbitSigmaEquiv_apply]
 
   rw [← (gapsw80_t8_orbitSigmaEquiv K I).tsum_eq fun a =>
       ∫⁻ p in (Set.Ioi (0:ℝ)) ×ˢ (gapsw80_t7_unitBox K), GE a p,

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc6deficitform.Part3
+import all Def.StatisticalMechanics.Code.Walls.rc6relabelinvariance
 public import Theorem.StatisticalMechanics.Code.Walls.rc6deficitform.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.rc5_reindextransfer
 public import Def.StatisticalMechanics.Code.Walls.rc6relabelinvariance

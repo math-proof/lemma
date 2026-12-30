@@ -7,6 +7,7 @@ import all Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part20
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part24
+public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section10.Part7
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 public section
 noncomputable section

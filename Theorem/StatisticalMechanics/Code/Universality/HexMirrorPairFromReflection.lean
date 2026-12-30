@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryPhases
 public import Theorem.StatisticalMechanics.Code.Universality.HexPairedBoundaryNormalized
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
 

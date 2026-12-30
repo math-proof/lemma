@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part2
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part4
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part7
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
 public import Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part2
 open MeasureTheory Filter Topology SimpleGraph Set
@@ -30,7 +34,8 @@ variable {d : ℕ}
 
 
 @[simp] theorem flc_incl_val {Sin Sout : Set (Site d)} (hsub : Sin ⊆ Sout)
-    (x : {y : Site d // y ∈ Sin}) : (flc_incl hsub x : Site d) = (x : Site d) := rfl
+    (x : {y : Site d // y ∈ Sin}) : (flc_incl hsub x : Site d) = (x : Site d) := by
+  rfl
 
 theorem flc_incl_injective {Sin Sout : Set (Site d)} (hsub : Sin ⊆ Sout) :
     Function.Injective (flc_incl hsub) := by

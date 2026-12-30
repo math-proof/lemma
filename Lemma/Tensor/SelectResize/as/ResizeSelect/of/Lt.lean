@@ -1,5 +1,5 @@
-import Lemma.List.AddMul_ProdDrop.lt.ProdDrop.of.GtProdDrop_Succ.GtGet.Gtlength
-import Lemma.List.AddMul_ProdDrop.lt.Prod.of.Lt_ProdTake.Lt_ProdDrop
+import Lemma.List.AddMul_ProdDrop_Add_1.lt.ProdDrop.Lt_ProdDrop_Add_1.Lt_Get.Lt_Length
+import Lemma.List.AddMul_ProdDrop.lt.Prod.Lt_ProdDrop.Lt_ProdTake
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.ProdTakeSet.eq.MulProdSetTake.of.Ne.GtLength
 import Lemma.List.EraseIdxSet.eq.SetEraseIdx.of.Lt
@@ -87,7 +87,7 @@ private lemma main
         rw [GetCast.eq.Get.of.Eq.fin (by simp [ProdSet.eq.MulProd_Mul_Prod.of.GtLength (Lt.of.Lt.Lt h_k d.isLt)])]
         have h_lt : (↑q * s[d] + ↑i) * ((s.set k n).drop (↑d + 1)).prod + ↑r < (s.take k).prod * (n * (s.drop (k + 1)).prod) := by
           rw [MulProd_Mul_Prod.eq.ProdSet.of.GtLength (by grind) n]
-          apply AddMul_ProdDrop.lt.Prod.of.Lt_ProdTake.Lt_ProdDrop _ h_r
+          apply AddMul_ProdDrop.lt.Prod.Lt_ProdDrop.Lt_ProdTake _ h_r
           apply Nat.lt_of_lt_of_eq _ (MulProdSetTake.eq.ProdTakeSet.of.Ne.GtLength d.isLt (Ne.of.Lt h_k) n)
           apply AddMul.lt.Mul.of.Lt.Lt _ i.isLt
           rwa [TakeSet.eq.SetTake.of.Lt h_k] at h_q
@@ -136,7 +136,7 @@ private lemma main
             arg 1
             arg 1
             rw [AddAdd.eq.Add_Add]
-          have h_lt_ir := AddMul_ProdDrop.lt.ProdDrop.of.GtProdDrop_Succ.GtGet.Gtlength d.isLt i.isLt h_r
+          have h_lt_ir := AddMul_ProdDrop_Add_1.lt.ProdDrop.Lt_ProdDrop_Add_1.Lt_Get.Lt_Length d.isLt i.isLt h_r
           conv at h_qₐ_div =>
             rhs
             arg 1
@@ -396,7 +396,7 @@ private lemma ndarray
         arg 1
         arg 1
         rw [AddAdd.eq.Add_Add]
-      have h_lt_ir := AddMul_ProdDrop.lt.ProdDrop.of.GtProdDrop_Succ.GtGet.Gtlength d.isLt i.isLt h_r
+      have h_lt_ir := AddMul_ProdDrop_Add_1.lt.ProdDrop.Lt_ProdDrop_Add_1.Lt_Get.Lt_Length d.isLt i.isLt h_r
       conv at h_qₐ_div =>
         rhs
         arg 1

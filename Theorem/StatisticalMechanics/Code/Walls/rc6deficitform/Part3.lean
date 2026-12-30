@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc6deficitform.Part2
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_core.Part3
 public import Def.StatisticalMechanics.Code.Walls.rc6deficitform.Part2
@@ -30,7 +32,7 @@ theorem rc6_deficit_eq (A B : Set (ConfigSpace α)) :
     rc6_deficit A B =
       (#(Finset.univ.filter (fun ω : ConfigSpace α => ω ∈ disjointOccurrence A B)) : ℤ)
         - (#(Finset.univ.filter (fun ω : ConfigSpace α => ω ∈ A ∩ rmr_reflect B)) : ℤ) :=
-  rfl
+  by rfl
 
 open Classical in
 

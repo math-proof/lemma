@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BoxMergeFreeMenger
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc56menger
+import all Def.StatisticalMechanics.Code.Walls.bc56menger.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc57coarsetrif
+import all Def.StatisticalMechanics.Code.Walls.bc57coarsetrif.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc56menger.Part4
 public import Def.StatisticalMechanics.Code.Walls.bc57coarsetrif.Part2

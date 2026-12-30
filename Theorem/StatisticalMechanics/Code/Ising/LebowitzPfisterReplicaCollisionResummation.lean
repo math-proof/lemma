@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaComponentReflection.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part6
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation
@@ -26,7 +28,7 @@ variable {V I : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (sites : I -> V)
     (e : (lpReplicaCurrentGraph G sites).edgeFinset) :
     (lpReplicaCurrentEdgeReflect G sites e).1 =
-      Sym2.map lpReplicaCurrentReflect e.1 := rfl
+      Sym2.map lpReplicaCurrentReflect e.1 := by rfl
 
 theorem lpReplicaCurrentEdgeReflect_involutive
     (G : SimpleGraph V) (sites : I -> V) :

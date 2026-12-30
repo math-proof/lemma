@@ -21,6 +21,7 @@ open StatMech.FrontierA StatMech.Sharpness
 
 noncomputable section
 
+@[expose]
 def ons_rectDualAdj (M N : Nat) (u v : ons_RectDualVertex M N) : Prop :=
   (u.2 = v.2 ∧ Nat.dist u.1.val v.1.val = 1) ∨
     (u.1 = v.1 ∧ Nat.dist u.2.val v.2.val = 1)

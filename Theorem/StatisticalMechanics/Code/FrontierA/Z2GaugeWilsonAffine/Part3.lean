@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeIsingAdapter
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonAffine
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonAffine.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeIsingAdapter
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonAffine.Part2
 open scoped symmDiff

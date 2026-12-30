@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
+import all Def.StatisticalMechanics.Code.FK.UniformBulkDeviation.Part2
 public import Theorem.StatisticalMechanics.Code.FK.UniformBulkDeviation.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKLimitsClose.Part3
 public import Def.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2

@@ -56,6 +56,39 @@ theorem wittAppend_lt_append_of_le_of_lt {α : Type*} [LinearOrder α]
   · exact (wittAppend_right_lt_of_length_eq hu hlen v).trans
       ((wittAppend_left_lt_iff u' v v').mpr hv)
 
+private theorem wittAssocWord_mul (K : Type) [Field K] {r : ℕ}
+    (u v : List (Fin r)) :
+    wittAssocWord K u * wittAssocWord K v = wittAssocWord K (u ++ v) := by
+  rw [show wittAssocWord K u =
+    (FreeAlgebra.equivMonoidAlgebraFreeMonoid).symm
+      (MonoidAlgebra.single (FreeMonoid.ofList u) 1) by rfl]
+  rw [show wittAssocWord K v =
+    (FreeAlgebra.equivMonoidAlgebraFreeMonoid).symm
+      (MonoidAlgebra.single (FreeMonoid.ofList v) 1) by rfl]
+  rw [← map_mul, MonoidAlgebra.single_mul_single, one_mul]
+  rfl
+
+private theorem wittWordContent_eq_length_eq {r : ℕ} {u v : List (Fin r)}
+    (h : wittWordContent u = wittWordContent v) : u.length = v.length := by
+  rw [← sum_wittWordContent u, ← sum_wittWordContent v, h]
+
+private theorem witt_mul_mem_wordSpan (K : Type) [Field K] {r : ℕ}
+    {S T U : Set (List (Fin r))}
+    (hmul : ∀ u ∈ S, ∀ v ∈ T, u ++ v ∈ U)
+    {x y : FreeAlgebra K (Fin r)}
+    (hx : x ∈ Submodule.span K (wittAssocWord K '' S))
+    (hy : y ∈ Submodule.span K (wittAssocWord K '' T)) :
+    x * y ∈ Submodule.span K (wittAssocWord K '' U) := by
+  apply LinearMap.BilinMap.apply_apply_mem_of_mem_span
+    (Submodule.span K (wittAssocWord K '' U))
+    (wittAssocWord K '' S) (wittAssocWord K '' T) (LinearMap.mul K _)
+  · rintro _ ⟨u, hu, rfl⟩ _ ⟨v, hv, rfl⟩
+    change wittAssocWord K u * wittAssocWord K v ∈ _
+    rw [wittAssocWord_mul]
+    exact Submodule.subset_span ⟨u ++ v, hmul u hu v hv, rfl⟩
+  · exact hx
+  · exact hy
+
 theorem wittWordSpanGE_mul_spanGE (K : Type) [Field K] {r : ℕ}
     {u v : List (Fin r)} {x y : FreeAlgebra K (Fin r)}
     (hx : x ∈ wittWordSpanGE K u) (hy : y ∈ wittWordSpanGE K v) :

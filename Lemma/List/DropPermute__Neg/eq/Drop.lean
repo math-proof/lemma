@@ -1,4 +1,4 @@
-import Lemma.List.EqDropAppend.of.Eq_Length
+import Lemma.List.EqDropAppend.EqLength
 import Lemma.List.Permute__Neg.eq.Append_AppendRotateDropTake
 import Lemma.Nat.EqMin.of.Lt
 import Def.Data.List.List.Basic
@@ -15,7 +15,7 @@ private lemma main
   (s.permute i (-d)).drop (i + 1) = s.drop (i + 1) := by
 -- proof
   rw [Permute__Neg.eq.Append_AppendRotateDropTake.simp]
-  rw [EqDropAppend.of.Eq_Length]
+  rw [EqDropAppend.EqLength]
   simp
   grind
 

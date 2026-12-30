@@ -20,6 +20,7 @@ namespace StatMech.Universality
 open Complex HexWalk
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 public inductive HexAWColor
   | black

@@ -374,7 +374,12 @@ public import Structure.v1.Atlas.TensorCategories.code.UnitSemisimplicity.UnitSi
 public import Theorem.v1.Atlas.TensorCategories.code.UnitSemisimplicity
 public import Instance.v1.Atlas.TensorCategories.code.VecCategoricalFusionData
 public import Theorem.v1.Atlas.TensorCategories.code.VecDualMapBridge
-public import Abbrev.v1.Atlas.TensorCategories.code.VecInstances.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.VecInstances.Part2
+public import Instance.LeftRigidCategory.Vec
+public import Instance.LocallyFiniteCategory.Type.Vec
+public import Instance.MultitensorCategory.Type.Vec
+public import Instance.TensorCategory.Type.Vec
+public import Abbrev.VecInstances.SimeqEndTensorUnitMonoidalCategoryStructFGModuleCat.Type
 public import Def.v1.Atlas.TensorCategories.code.VecPivotal.DoubleDualIso
 public import Def.v1.Atlas.TensorCategories.code.VecPivotal.MonoidalCoherence
 public import Theorem.v1.Atlas.TensorCategories.code.VecPivotal.PivotalInstance

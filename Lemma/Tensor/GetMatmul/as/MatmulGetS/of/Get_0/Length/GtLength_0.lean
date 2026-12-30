@@ -23,9 +23,9 @@ private lemma main
   (i : Fin s[0]) :
 -- imply
   let i' : Fin s'[0] := i.cast h_0
-  have h_s_eq : s = s[0] :: s.tail := (EqCons_Tail.of.GtLength_0 h_s).symm
+  have h_s_eq : s = s[0] :: s.tail := (EqConsGet_0Tail.GtLength_0 h_s).symm
   have h_s' : s'.length > 0 := h_len ▸ h_s
-  have h_s'_eq : s' = s'[0] :: s'.tail := (EqCons_Tail.of.GtLength_0 h_s').symm
+  have h_s'_eq : s' = s'[0] :: s'.tail := (EqConsGet_0Tail.GtLength_0 h_s').symm
   have h_X : s ++ [m, k] = s[0] :: s.tail ++ [m, k] := by
     simpa using congrArg (· ++ [m, k]) h_s_eq
   have h_Y : s' ++ [k, n] = s'[0] :: s'.tail ++ [k, n] := by
@@ -64,9 +64,9 @@ private lemma ndarray
   (i : Fin s[0]) :
 -- imply
   let i' : Fin s'[0] := i.cast h_0
-  have h_s_eq : s = s[0] :: s.tail := (EqCons_Tail.of.GtLength_0 h_s).symm
+  have h_s_eq : s = s[0] :: s.tail := (EqConsGet_0Tail.GtLength_0 h_s).symm
   have h_s' : s'.length > 0 := h_len ▸ h_s
-  have h_s'_eq : s' = s'[0] :: s'.tail := (EqCons_Tail.of.GtLength_0 h_s').symm
+  have h_s'_eq : s' = s'[0] :: s'.tail := (EqConsGet_0Tail.GtLength_0 h_s').symm
   have h_X : s ++ [m, k] = s[0] :: s.tail ++ [m, k] := by
     simpa using congrArg (· ++ [m, k]) h_s_eq
   have h_Y : s' ++ [k, n] = s'[0] :: s'.tail ++ [k, n] := by

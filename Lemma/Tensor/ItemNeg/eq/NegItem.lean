@@ -1,4 +1,6 @@
-import Def.Data.Tensor.Item
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
+import Def.Tensor.Type
 import Lemma.Tensor.DataNeg.eq.NegData
 open Tensor Vector
 

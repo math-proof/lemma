@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexWall3.Part4

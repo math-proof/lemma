@@ -24,6 +24,8 @@ variable {R : Type*} [CommRing R]
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 def ueaIncl_neg (Δ : TriangularDecomposition R 𝔤) :
     UniversalEnvelopingAlgebra R ↥Δ.𝔫_neg →ₐ[R] UniversalEnvelopingAlgebra R 𝔤 :=
   UniversalEnvelopingAlgebra.lift R

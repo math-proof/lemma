@@ -3,6 +3,7 @@ public import Def.Data.Tensor.Defs.Part3
 public import Def.ListNat.ListNat.ListNat
 public import Def.Data.Vector.Basic.Part2
 public import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
+public import Def.FunctionFinProd.FunctionFinProdAppend_Rotate_SubMin_Length_1.Nat
 @[expose] public section
 open Bool Nat Int List Lean Tensor
 
@@ -20,3 +21,9 @@ def NDArray.permuteTail (X : NDArray α s) (size : ℕ) :
     let row : NDArray α (s.drop (s.length - size)) := ⟨data⟩
     (row.rotate (size ⊓ s.length - 1)).data
   ⟨cast (by simp) data.flatten⟩
+
+/-- Rotate the last `size` axes one place right using row-major indexing. -/
+def Torch.Tensor.permuteTail {α : Type _} {s : List Nat} (X : Torch.Tensor α s) (size : ℕ) :
+    Torch.Tensor α (s.take (s.length - size) ++ (s.drop (s.length - size)).rotate (size ⊓ s.length - 1)) :=
+  ⟨(X.data ∘ s.equivFin.symm).permuteTail size ∘
+    (s.take (s.length - size) ++ (s.drop (s.length - size)).rotate (size ⊓ s.length - 1)).equivFin⟩

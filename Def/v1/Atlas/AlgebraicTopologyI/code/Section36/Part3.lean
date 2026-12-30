@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section34.Part3
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section34.Part4
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section34.Part3
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section34
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
@@ -79,6 +81,7 @@ def cechCohomologyRel
 
 /-- The subset `(X - K) ∩ (X - L) ⊆ X - L`, encoded as the preimage of `Kᶜ`
 inside the subspace `Lᶜ`. -/
+@[expose]
 def complementInComplement (X : TopCat.{0}) (K L : Set X) :
     Set (TopCat.of (Lᶜ : Set X)) :=
   Subtype.val ⁻¹' (Kᶜ : Set X)
@@ -139,9 +142,10 @@ def nbhdToSubspaceViaLimit {X : TopCat.{0}} {K : Set X} (L : Set X)
 
 /-- Compatibility of `nbhdToSubspaceViaLimit` with the Čech transition maps,
 required to define a map on the direct limit `Ȟ^p(K; R) → Ȟ^p(L; R)`. -/
+@[expose]
 def subsetInclusion (X : TopCat.{0}) (A B : Set X) (h : A ⊆ B) :
     TopCat.of A ⟶ TopCat.of B :=
-  ⟨Set.inclusion h, continuous_inclusion h⟩
+  TopCat.ofHom ⟨Set.inclusion h, continuous_inclusion h⟩
 
 end FullyRelativeCapProduct
 end

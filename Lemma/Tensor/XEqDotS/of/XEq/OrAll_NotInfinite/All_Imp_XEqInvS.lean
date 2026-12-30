@@ -50,13 +50,7 @@ private lemma ndarray
   have hdot : ∀ {k : ℕ} (f g : Fin k → ℝ*),
       f ⬝ᵥ g = ∑ i : Fin k, f[i] * g[i] := by
     intro k f g
-    show NDArray.sum.go k (fun i => f[i] * g[i]) = ∑ i : Fin k, f[i] * g[i]
-    induction k with
-    | zero => simp [NDArray.sum.go.eq_1]
-    | succ k ih =>
-      rw [NDArray.sum.go.eq_2, Fin.sum_univ_succ]
-      congr 1
-      exact ih (fun i => f[i.succ]) (fun i => g[i.succ])
+    exact List.sum_ofFn (f := fun i => f[i] * g[i])
   rw [Dot.eq.TensorDotDataS.ndarray, Dot.eq.TensorDotDataS.ndarray]
   apply XEq.of.XEqDataS.ndarray
   apply Vector.XEq.of.All_XEqGetS.fun
@@ -113,4 +107,4 @@ private lemma ndarray_left
 
 
 -- created on 2026-07-29
--- updated on 2026-12-25
+-- updated on 2026-12-29

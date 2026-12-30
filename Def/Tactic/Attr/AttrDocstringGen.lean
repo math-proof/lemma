@@ -55,7 +55,7 @@ def moduleName (ts : List String) : String :=
 
 /-- If the path already has `of`, append `Eq_n`; otherwise append `of.Eq_n`. -/
 def substTokens (tokens : List String) (n : String) : List String :=
-  if tokens.contains "of" then
+  if !tokens.splitImplication.2.isEmpty then
     tokens ++ ["Eq_" ++ n]
   else
     tokens ++ ["of", "Eq_" ++ n]
@@ -133,14 +133,11 @@ def isCustomAttr (attr : String) : Bool :=
 
 /-- Path-based parity for `of/...` segments when binder parity is unavailable. -/
 def ofParityFromTokens (tokens : List String) : List Bool :=
-  match tokens.idxOf? "of" with
-  | some i =>
-    let rest := tokens.drop (i + 1)
-    (List.range rest.length).map fun _ => false
-  | none => []
+  let rest := tokens.splitImplication.2
+  (if rest.head? == some "of" then rest.tail else rest).parseInfixSegments.map fun _ => false
 
 def simpleIsMpComm (tokens : List String) : Option (List String) :=
-  if tokens.length >= 4 && tokens[2]! == "is" then
+  if tokens.length >= 4 && tokens[2]! == "is" && (tokens.length == 4 || tokens.contains "of") then
     match tokens.idxOf? "of" with
     | some i =>
       let beforeOf := tokens.take i
@@ -155,7 +152,7 @@ def simpleIsMpComm (tokens : List String) : Option (List String) :=
     none
 
 def simpleIsMprComm (tokens : List String) : Option (List String) :=
-  if tokens.length >= 4 && tokens[2]! == "is" then
+  if tokens.length >= 4 && tokens[2]! == "is" && (tokens.length == 4 || tokens.contains "of") then
     match tokens.idxOf? "of" with
     | some i =>
       let beforeOf := tokens.take i
@@ -203,8 +200,7 @@ def findPrivateMain (env : Environment) (moduleDotted : String) : Option Constan
 def exactCommName (env : Environment) (tokens : List String) (n : Nat) : CoreM (Option Name) := do
   let some info := findPrivateMain env (String.intercalate "." ("Lemma" :: tokens)) | return none
   let ⟨parity, _, _⟩ := Expr.comm info.type (.const info.name (info.levelParams.map .param)) n
-  let i := tokens.idxOf "of"
-  let ofPart := (tokens.splitAt i).snd.tail
+  let ofPart := ofParityFromTokens tokens
   let parity ←
     if parity.length > ofPart.length && ofPart.length > 0 then
       parity.filterMapM fun ⟨comm, type⟩ =>
@@ -218,7 +214,7 @@ def exactCommName (env : Environment) (tokens : List String) (n : Nat) : CoreM (
 /-- Replicate the `mp` attribute handler's naming: use `replaceIffToken "Imp_"`
     when the tokens don't contain `is` (matching `Basic.lean` lines 442-448). -/
 def mpLemmaName (tokens : List String) : String :=
-  if tokens.contains "is" then moduleName (List.mp tokens)
+  if tokens.splitImplication.1.contains "is" then moduleName (List.mp tokens)
   else match tokens.replaceIffToken "Imp_" with
        | some ts => moduleName ts
        | none => moduleName (List.mp tokens)
@@ -226,7 +222,7 @@ def mpLemmaName (tokens : List String) : String :=
 /-- Replicate the `mpr` attribute handler's naming: use `replaceIffToken "Imp"`
     when the tokens don't contain `is` (matching `Basic.lean` lines 487-492). -/
 def mprLemmaName (tokens : List String) : String :=
-  if tokens.contains "is" then moduleName (List.mpr tokens)
+  if tokens.splitImplication.1.contains "is" then moduleName (List.mpr tokens)
   else match tokens.replaceIffToken "Imp" with
        | some ts => moduleName ts
        | none => moduleName (List.mpr tokens)

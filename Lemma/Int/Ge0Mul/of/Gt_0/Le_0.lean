@@ -1,6 +1,6 @@
 import Lemma.Nat.Le.is.Lt.ou.Eq
 import Lemma.Nat.Le.of.Lt
-import Lemma.Int.Lt_0.of.Gt_0.Lt_0
+import Lemma.Nat.LtMul.Lt_0.Gt_0
 open Nat Int
 
 
@@ -19,7 +19,7 @@ private lemma main
   obtain hy | hy := Lt.ou.Eq.of.Le h₁
   .
     apply Le.of.Lt
-    apply Lt_0.of.Gt_0.Lt_0 h₀ hy
+    apply LtMul.Lt_0.Gt_0 h₀ hy
   .
     simp_all
 

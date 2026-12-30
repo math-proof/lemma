@@ -1,4 +1,9 @@
 module
+public import Def.CPythonListsort.Code.Assembly.BinarysortSafety
+public import Def.CPythonListsort.Code.Assembly.CountRunSafety
+public import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety
+public import Def.CPythonListsort.Code.Assembly.MergeForceCollapseSafety
+public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety
 public import Def.CPythonListsort.Code.Assembly.BinarysortSafety.Part2
 public import Def.CPythonListsort.Code.Assembly.CountRunSafety.Part3
 public import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety.Part2
@@ -27,6 +32,7 @@ reversal in keyed mode.  The final site models only the reversal of
 Both physical phases erase to the same paired-snapshot semantic reversal.
 -/
 namespace CPythonListsort
+open AccessTrace ReverseSlicePhase
 
 universe u v
 
@@ -142,7 +148,7 @@ def listSortAfterExtensionTraced?
           { base := lo
             len := BitVec.ofNat 64 runLength
             power := none }
-        (pushFormedRunTraced found.state newRun naturalLength target
+        (TraceResult.pushFormedRunTraced found.state newRun naturalLength target
           remaining).bind fun state =>
           next state (lo + runLength) (remaining - runLength)
       else

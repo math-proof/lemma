@@ -1,9 +1,8 @@
 module
 public import Def.LinearAlgebra.Matrix.ToTensor
-public import Def.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
-public import Def.Tensor.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
+public import Def.Data.Tensor.Defs.Part3
 public import Instance.Coe.Type.Tensor
-public import Def.Tensor.Tensor_Cons.FunctionFin_Tensor
+public import Def.FunctionFin_Tensor.Tensor_Cons
 @[expose] public section
 
 /-- Stack the rows of a matrix into a rank-two array. -/
@@ -18,4 +17,4 @@ instance instCoeMatrixTensor {α : Type*} {r c : ℕ} :
 /-- Stack the rows of a matrix into a rank-two tensor. -/
 instance instCoeMatrixTorchTensor {α : Type _} {r c : Nat} :
     Coe (Matrix (Fin r) (Fin c) α) (Torch.Tensor α [r, c]) where
-  coe A := Torch.Tensor.Stack r fun i => Torch.Tensor.Stack c fun j => (A i j : Torch.Tensor α [])
+  coe A := Function.Stack fun i => Function.Stack fun j => (A i j : Torch.Tensor α [])

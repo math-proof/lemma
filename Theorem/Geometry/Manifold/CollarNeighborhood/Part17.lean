@@ -1,4 +1,5 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part16
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
@@ -28,6 +29,7 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 theorem collarExtendedPositiveInclusion_isOpenEmbedding
     {X : Type*} [TopologicalSpace X] {A : Set X} (d : collarLocalData X A) :
     Topology.IsOpenEmbedding (collarExtendedPositiveInclusion d) := by
+  unfold collarExtendedPositiveInclusion
   exact Topology.IsOpenEmbedding.id.prodMap
     collarPositiveExtendedIntervalInclusion_isOpenEmbedding
 

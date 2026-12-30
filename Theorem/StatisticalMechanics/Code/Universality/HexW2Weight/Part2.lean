@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexInjections
+import all Def.StatisticalMechanics.Code.Universality.HexSurgerySeams
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexW2Weight
+import all Def.StatisticalMechanics.Code.Universality.HexW2Weight.Part2
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
@@ -26,7 +31,7 @@ open scoped BigOperators
     (d : {ts // memD ts}) :
     hexW2_halfWt x (hexW2_split a h0 memD d).1
       = hexSAWwt a h0 x (d.1.take (hexW2_cutPos h0 d.1)) :=
-  rfl
+  by rfl
 
 
 @[simp] theorem hexW2_split_snd_wt (a : ℂ) (h0 : ℤ) (x : ℝ) (memD : List ℤ → Prop)
@@ -34,7 +39,7 @@ open scoped BigOperators
     hexW2_halfWt x (hexW2_split a h0 memD d).2
       = hexSAWwt (hexDropMid a h0 d.1 (hexW2_cutPos h0 d.1))
           (h0 + (d.1.take (hexW2_cutPos h0 d.1)).sum) x (d.1.drop (hexW2_cutPos h0 d.1)) :=
-  rfl
+  by rfl
 
 
 theorem hexW2_split_injective (a : ℂ) (h0 : ℤ) (memD : List ℤ → Prop) :

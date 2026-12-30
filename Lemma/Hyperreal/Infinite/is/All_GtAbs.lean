@@ -38,7 +38,7 @@ private lemma main
       intro hInf ⟨δ, hδ⟩
       have hNeg := InfiniteNeg.of.Infinite.Lt_0 hInf h
       have hlt := (InfiniteNeg.is.All_Lt.neg x).mp hNeg ⟨-δ, by linarith⟩
-      simp [Abs.eq.Neg.of.Lt_0 h] at hlt ⊢
+      simp [Abs.eq.Neg.Lt_0 h] at hlt ⊢
       linarith [hlt, hδ]
     ·
       intro hAbs
@@ -46,7 +46,7 @@ private lemma main
       refine InfiniteNeg.of.All_Lt.neg ?_
       intro ⟨δ, hδ⟩
       have hgt := hAbs ⟨-δ, by linarith⟩
-      simp [Abs.eq.Neg.of.Lt_0 h] at hgt ⊢
+      simp [Abs.eq.Neg.Lt_0 h] at hgt ⊢
       linarith [hgt, hδ]
   else
     have h : x = 0 := by linarith
@@ -57,4 +57,4 @@ private lemma main
 
 
 -- created on 2025-12-10
--- updated on 2026-12-09
+-- updated on 2026-12-30

@@ -26,7 +26,7 @@ private lemma main
     else
       have h_b_eps := NotInfinitesimal.of.NotInfinitesimal.XEq h' h_a_eps
       rw [show (2 : ℝ*) = (2 : ℝ) by rfl] at h_eps
-      have h_st := EqSt.of.InfinitesimalSub h_eps
+      have h_st := EqStdPart h_eps
       have h_div_ab := NotInfiniteDiv.of.NotInfinite.NotInfinitesimal h_b_eps h_a
       rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_div_ab] at h_st
       ·

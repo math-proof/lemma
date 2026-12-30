@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingAlmostAdditive.Part2
-public import Abbrev.StatisticalMechanics.Code.FrontierA.QuantumIsingThermodynamicLimit.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingThermodynamicLimit.Part2
+public import Abbrev.FrontierA.Type.Nat.Nat.Nat
 open scoped BigOperators
 open Filter
 

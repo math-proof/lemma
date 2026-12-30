@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part4
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter.Part3
 open Finset
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingThermodynamicLimit.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingAlmostAdditive.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.QuantumIsingThermodynamicLimit.Part2

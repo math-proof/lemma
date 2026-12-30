@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSources
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSources.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSwitching
 public import Theorem.StatisticalMechanics.Code.Sharpness.HighTempSources.Part3
 public import Def.StatisticalMechanics.Code.Sharpness.HighTempSwitching
 open Finset

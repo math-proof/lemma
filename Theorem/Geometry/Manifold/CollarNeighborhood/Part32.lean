@@ -2,7 +2,8 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
-public import Abbrev.Geometry.Manifold.CollarNeighborhood.Part12
+public import Theorem.Geometry.Manifold.CollarNeighborhood.Part31
+public import Abbrev.CollarNeighborhoodWanted.SetProdCarrier_IcoNeg21.Nat.CollarPreparedCover
 
 
 public section

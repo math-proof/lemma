@@ -1,18 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.Chapter4.Theorem440
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.NumberTheoryI.code.Chapter4.Theorem440
 open EtaleAlgebra Polynomial IntermediateField
 open scoped TensorProduct
 open Polynomial IntermediateField EtaleAlgebra
-
-
 set_option linter.style.haveILetI false
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [formallyUnramified_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/Theorem440.lean)
 -/
 @[path]
-lemma formallyUnramified_baseChange
+private lemma main
   {K : Type u}
   [Field K]
   {B : Type v}
@@ -41,7 +43,7 @@ lemma formallyUnramified_baseChange
 [sep_tensor_reduced](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/Theorem440.lean)
 -/
 @[path]
-lemma sep_tensor_reduced
+private lemma sep_tensor_reduced
   {K : Type*}
   [Field K]
   {L : Type*}
@@ -68,7 +70,7 @@ lemma sep_tensor_reduced
   letI : Field B := (isField_of_isIntegral_of_isField' (Field.toIsField K)).toField
   haveI : Algebra.IsSeparable K B := Algebra.IsSeparable.of_algHom K L B.val
   haveI : Algebra.FormallyUnramified K B := Algebra.FormallyUnramified.of_isSeparable K B
-  haveI : Algebra.FormallyUnramified Ω (Ω ⊗[K] B) := formallyUnramified_baseChange
+  haveI : Algebra.FormallyUnramified Ω (Ω ⊗[K] B) := main
   haveI : Module.Finite Ω (Ω ⊗[K] B) := Module.Finite.base_change K Ω B
   haveI : Algebra.EssFiniteType Ω (Ω ⊗[K] B) :=
     Algebra.EssFiniteType.of_finiteType Ω (Ω ⊗[K] B)
@@ -78,7 +80,7 @@ lemma sep_tensor_reduced
 [isReduced_pi_tensor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/Theorem440.lean)
 -/
 @[path]
-lemma isReduced_pi_tensor
+private lemma isReduced_pi_tensor
   {K : Type*}
   [Field K]
   {ι : Type}
@@ -108,4 +110,11 @@ open Polynomial IntermediateField EtaleAlgebra
 end EtaleFieldExtensions
 
 
+/--
+[formallyUnramified_baseChange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/Theorem440.lean)
+-/
+public abbrev Nat.Atlas.v1.NumberTheoryI.code.Chapter4.Theorem440.formallyUnramified_baseChange := @_root_.main
+
+
 -- created on 2026-10-23
+-- updated on 2026-12-29

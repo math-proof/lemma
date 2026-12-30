@@ -1,5 +1,6 @@
 import Lemma.Tensor.GetUnflattenDataStack.eq.Data
 import Lemma.Bool.SEq.is.Eq
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor Vector List Bool
 
 

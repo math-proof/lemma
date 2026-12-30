@@ -18,7 +18,7 @@ private lemma main
 -- given
   (X : Tensor α (s.eraseIdx d)) :
 -- imply
-  X.keepdim ≃ (X.unsqueeze d).repeat ⟨d, GtLengthInsertIdxEraseIdx.of.GtLength d.isLt 1⟩ s[d] := by
+  X.keepdim ≃ (X.unsqueeze d).repeat ⟨d, Lt_LengthInsertIdxEraseIdx.GtLength d.isLt 1⟩ s[d] := by
 -- proof
   unfold Tensor.keepdim
   simp [d.isLt]
@@ -33,7 +33,7 @@ private lemma ndarray
 -- given
   (X : NDArray α (s.eraseIdx d)) :
 -- imply
-  X.keepdim ≃ (X.unsqueeze d).repeat ⟨d, GtLengthInsertIdxEraseIdx.of.GtLength d.isLt 1⟩ s[d] := by
+  X.keepdim ≃ (X.unsqueeze d).repeat ⟨d, Lt_LengthInsertIdxEraseIdx.GtLength d.isLt 1⟩ s[d] := by
 -- proof
   unfold NDArray.keepdim
   simp [d.isLt]

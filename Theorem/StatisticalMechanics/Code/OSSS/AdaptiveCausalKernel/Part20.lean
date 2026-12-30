@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part20
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveTau
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
@@ -49,14 +51,13 @@ theorem tripleCube_measurePreserving (n : ℕ) :
       (GrandCoupling.Vcube n) (GrandCoupling.Vcube n) :=
     MeasurePreserving.id (GrandCoupling.Vcube n)
   have hprod := hinner.prod hid
-  simpa [tripleCube, GrandCoupling.Vcube, ν, Function.comp_def] using hprod.comp houter
+  exact hprod.comp houter
 
 theorem tripleCubeEquiv_measurePreserving (n : ℕ) :
     MeasurePreserving (tripleCubeEquiv n) (tripleCube n)
       (((GrandCoupling.Vcube n).prod (GrandCoupling.Vcube n)).prod
         (GrandCoupling.Vcube n)) := by
-  simpa [tripleCubeEquiv, MeasurableEquiv.trans_apply, Function.comp_def] using
-    tripleCube_measurePreserving n
+  exact tripleCube_measurePreserving n
 
 theorem tripleCube_integral_equiv (n : ℕ)
     (g : (((Fin n → ℝ) × (Fin n → ℝ)) × (Fin n → ℝ)) → ℝ) :

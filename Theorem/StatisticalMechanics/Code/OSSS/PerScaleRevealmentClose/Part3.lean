@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.PerScaleRevealmentClose.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.PrefixCoversClose.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKRevealmentClose
 public import Def.StatisticalMechanics.Code.OSSS.PerScaleRevealmentClose.Part2

@@ -1,10 +1,10 @@
 module
-
 public meta import Lean
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Def.Order.ExprWithLimits
-
+public import Def.MacroMProdTSyntax_Option.TSyntax
 public meta section
+
 
 /--
 Argmax / argmin big operators, written like `max[i] e` (see `Syntax/Order/Max.lean`):
@@ -21,35 +21,8 @@ syntax argExtBinder := ("(" ident " : " term ")") <|> (ident (" : " term)?)
 
 syntax:67 (name := maxInvVal) "max⁻¹[" sepBy1(argExtBinder, ", ") (" : " term)? "] " term:67 : term
 
-syntax:67 (name := minInvVal) "min⁻¹[" sepBy1(argExtBinder, ", ") (" : " term)? "] " term:67 : term
-
-syntax:67 (name := maxInvFilter) "max⁻¹[" sepBy1(argExtBinder, ", ") " | " term "] " term:67 : term
-
-syntax:67 (name := minInvFilter) "min⁻¹[" sepBy1(argExtBinder, ", ") " | " term "] " term:67 : term
-
-syntax:67 (name := maxInvMem) "max⁻¹[" ident " ∈ " term "] " term:67 : term
-
-syntax:67 (name := minInvMem) "min⁻¹[" ident " ∈ " term "] " term:67 : term
-
 open Lean in
-def parseArgExtBinder (stx : TSyntax `argExtBinder) :
-    MacroM (TSyntax `ident × Option (TSyntax `term)) := do
-  let g := stx.raw[0]
-  let args := g.getArgs
-  if args.size == 5 then
-    pure (⟨args[1]!⟩, some ⟨args[3]!⟩)
-  else if args.size == 2 then
-    let x : TSyntax `ident := ⟨args[0]!⟩
-    let opt := args[1]!
-    if opt.getArgs.isEmpty then
-      pure (x, none)
-    else
-      pure (x, some ⟨opt[1]!⟩)
-  else
-    Macro.throwErrorAt stx "expected binder `x`, `x : T`, or `(x : T)`"
-
-open Lean in
-macro_rules
+macro_rules (kind := maxInvVal)
   | `(max⁻¹[$xs:argExtBinder,*] $e) => do
     let binders ← xs.getElems.mapM parseArgExtBinder
     let mut r : TSyntax `term := e
@@ -65,6 +38,11 @@ macro_rules
       let ty := ty?.getD T
       r ← `(«max⁻¹» (Set.univ : Set $ty) (fun ($x:ident : $ty) => $r))
     pure r
+
+syntax:67 (name := minInvVal) "min⁻¹[" sepBy1(argExtBinder, ", ") (" : " term)? "] " term:67 : term
+
+open Lean in
+macro_rules (kind := minInvVal)
   | `(min⁻¹[$xs:argExtBinder,*] $e) => do
     let binders ← xs.getElems.mapM parseArgExtBinder
     let mut r : TSyntax `term := e
@@ -80,6 +58,11 @@ macro_rules
       let ty := ty?.getD T
       r ← `(«min⁻¹» (Set.univ : Set $ty) (fun ($x:ident : $ty) => $r))
     pure r
+
+syntax:67 (name := maxInvFilter) "max⁻¹[" sepBy1(argExtBinder, ", ") " | " term "] " term:67 : term
+
+open Lean in
+macro_rules (kind := maxInvFilter)
   | `(max⁻¹[$xs:argExtBinder,* | $c] $e) => do
     let binders ← xs.getElems.mapM parseArgExtBinder
     if binders.size ≠ 1 then
@@ -88,6 +71,11 @@ macro_rules
     match ty? with
     | some ty => `(«max⁻¹» (Set.ofPred fun ($x:ident : $ty) => $c) (fun ($x:ident : $ty) => $e))
     | none => `(«max⁻¹» (Set.ofPred fun $x:ident => $c) (fun $x:ident => $e))
+
+syntax:67 (name := minInvFilter) "min⁻¹[" sepBy1(argExtBinder, ", ") " | " term "] " term:67 : term
+
+open Lean in
+macro_rules (kind := minInvFilter)
   | `(min⁻¹[$xs:argExtBinder,* | $c] $e) => do
     let binders ← xs.getElems.mapM parseArgExtBinder
     if binders.size ≠ 1 then
@@ -96,6 +84,11 @@ macro_rules
     match ty? with
     | some ty => `(«min⁻¹» (Set.ofPred fun ($x:ident : $ty) => $c) (fun ($x:ident : $ty) => $e))
     | none => `(«min⁻¹» (Set.ofPred fun $x:ident => $c) (fun $x:ident => $e))
+
+syntax:67 (name := maxInvMem) "max⁻¹[" ident " ∈ " term "] " term:67 : term
+
+open Lean in
+macro_rules (kind := maxInvMem)
   | `(max⁻¹[$x:ident ∈ $S] $e) => do
     -- eta-contract `max⁻¹[x ∈ S] f x` → `«max⁻¹» S f`
     match e with
@@ -105,6 +98,11 @@ macro_rules
       else
         `(«max⁻¹» $S (fun $x:ident => $e))
     | _ => `(«max⁻¹» $S (fun $x:ident => $e))
+
+syntax:67 (name := minInvMem) "min⁻¹[" ident " ∈ " term "] " term:67 : term
+
+open Lean in
+macro_rules (kind := minInvMem)
   | `(min⁻¹[$x:ident ∈ $S] $e) => do
     match e with
     | `($f:ident $y:ident) =>

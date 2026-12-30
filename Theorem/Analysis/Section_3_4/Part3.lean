@@ -46,7 +46,7 @@ theorem SetTheory.Set.mem_preimage' {X Y:Set} (f:X → Y) (U: Set) (x:Object) :
   constructor
   . intro h; by_cases hx: x ∈ X
     . use ⟨ x, hx ⟩; have := mem_preimage f U ⟨ _, hx ⟩; simp_all
-    . grind [specification_axiom]
+    . exact (hx (specification_axiom h)).elim
   . rintro ⟨ x', rfl, hfx' ⟩; rwa [mem_preimage]
 
 /-- Connection with Mathlib's notion of preimage. -/

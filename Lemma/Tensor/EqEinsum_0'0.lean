@@ -72,7 +72,7 @@ private lemma main
     have hmin : t.length ⊓ (t.length + 2) = t.length := by
       rw [Nat.min_eq_left (by omega)]
     simp [hmin]
-    exact (Drop.eq.ListGet.of.GtLength_0 (by simp)).symm
+    exact (Drop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by simp)).symm
   have hz : cast (congrArg (Tensor α) hp) ((Xr.bmm Yt).select or i) = 0 :=
     (congrArg (fun Z => cast (congrArg (Tensor α) hp) (Z.select or i)) hb).trans
       ((congrArg (fun t => cast (congrArg (Tensor α) hp) t)
@@ -150,7 +150,7 @@ private lemma ndarray
     have hmin : t.length ⊓ (t.length + 2) = t.length := by
       rw [Nat.min_eq_left (by omega)]
     simp [hmin]
-    exact (Drop.eq.ListGet.of.GtLength_0 (by simp)).symm
+    exact (Drop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by simp)).symm
   have hz : cast (congrArg (NDArray α) hp) ((Xr.bmm Yt).select or i) = 0 :=
     (congrArg (fun Z => cast (congrArg (NDArray α) hp) (Z.select or i)) hb).trans
       ((congrArg (fun t => cast (congrArg (NDArray α) hp) t)

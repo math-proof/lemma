@@ -1,5 +1,5 @@
 import Lemma.Nat.Lt.is.Le.Ne
-import Lemma.Int.Abs.eq.Neg.of.Lt_0
+import Lemma.Int.Abs.eq.Neg.Lt_0
 open Int Nat
 
 
@@ -16,7 +16,7 @@ private lemma main
     subst h_0
     simp_all
   else
-    apply Abs.eq.Neg.of.Lt_0
+    apply Abs.eq.Neg.Lt_0
     apply Lt.of.Le.Ne h h_0
 
 

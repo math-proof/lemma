@@ -23,7 +23,7 @@ private lemma main
   rw [show a / b + b / a - (d : ℝ) = (a / b) + (b / a - (d : ℝ)) by ring] at h
   have h_ba := InfinitesimalSub.of.Infinitesimal.Infinitesimal (lt_of_not_ge h) h_ab
   simp at h_ba
-  have h_ba := EqSt.of.InfinitesimalSub (show (b / a - (d : ℝ)) → 0 from h_ba)
+  have h_ba := EqStdPart (show (b / a - (d : ℝ)) → 0 from h_ba)
   have h_ab := EqSt_0.of.Infinitesimal h_ab
   rw [StDiv.eq.InvStInv] at h_ab
   simp_all

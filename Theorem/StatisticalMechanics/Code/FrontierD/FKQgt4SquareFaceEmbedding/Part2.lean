@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFaceEmbedding
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4OuterLeafDual.Part7
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
 public import Theorem.StatisticalMechanics.Code.Lattice.ClusterContourBijection.Part4

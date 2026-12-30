@@ -15,7 +15,7 @@ private lemma main
   (hb: b ≠ 0)
   (hd: d ≠ 0) :
 -- imply
-  (a // b) + (c // d) = (a*d + b*c) // (b*d)  :=
+  a // b + c // d = (a*d + b*c) // (b*d)  :=
 -- proof
   Section_4_2.Rat.add_eq a c hb hd
 

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
+import all Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part4
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
 public import Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part4
@@ -56,7 +59,7 @@ theorem triHexCriticalPolynomials_of_dualThreshold_of_triangularPhase
   have hproduct := fkEdgeOdds_mul_dualParam hpcTri.1 hpcTri.2 hq
   rw [hdual] at hproduct
   have hy : fkEdgeOdds pcTri ≠ 0 :=
-    div_ne_zero (ne_of_gt hpcTri.1) (by linarith [hpcTri.2])
+    div_ne_zero (ne_of_gt hpcTri.1) (sub_pos.mpr hpcTri.2).ne'
   exact ⟨htri,
     hexagonalFKCritical_of_dual_triangular hy hproduct htri⟩
 
@@ -75,7 +78,7 @@ theorem triHexCriticalPolynomials_of_dualThreshold_of_hexagonalPhase
   have hproduct := fkEdgeOdds_mul_dualParam hpcTri.1 hpcTri.2 hq
   rw [hdual] at hproduct
   have hyHex : fkEdgeOdds pcHex ≠ 0 :=
-    div_ne_zero (ne_of_gt hpcHex.1) (by linarith [hpcHex.2])
+    div_ne_zero (ne_of_gt hpcHex.1) (sub_pos.mpr hpcHex.2).ne'
   exact ⟨triangularFKCritical_of_dual_hexagonal hyHex hproduct hhex,
     hhex⟩
 

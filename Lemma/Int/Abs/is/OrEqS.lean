@@ -5,7 +5,7 @@ import Initialize.Tactic.Attr.Basic
 attribute generated:
 - [path](?lemma=Int.Abs.is.OrEqS)
 - [comm](?lemma=Int.OrEqS.is.Abs)
-- [mp](?lemma=Int.OrEqS.of.Abs)
+- [mp](?lemma=Int.Abs.OrEqS)
 - [mpr](?lemma=Int.Abs.of.OrEqS)
 -/
 @[path, comm, mp, mpr]

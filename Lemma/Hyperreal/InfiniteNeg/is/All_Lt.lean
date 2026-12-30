@@ -3,7 +3,7 @@ import Notation.Analysis.Real.Numbers
 import Lemma.Int.GeAbs
 import Lemma.Int.GeAbs_0
 import Lemma.Int.GtNeg.is.Lt_Neg
-import Lemma.Int.Abs.eq.Neg.of.Lt_0
+import Lemma.Int.Abs.eq.Neg.Lt_0
 import Lemma.Nat.Lt.of.Lt.Le
 open Nat Int
 
@@ -23,7 +23,7 @@ private lemma main
   ·
     have hx : x < 0 := h 0
     refine ⟨h 0, fun n ↦ ?_⟩
-    simpa [Abs.eq.Neg.of.Lt_0 hx, GtNeg.is.Lt_Neg] using! h (-n)
+    simpa [Abs.eq.Neg.Lt_0 hx, GtNeg.is.Lt_Neg] using! h (-n)
 
 
 @[path, comm, mp and, mpr]

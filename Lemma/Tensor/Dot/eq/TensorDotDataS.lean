@@ -23,7 +23,7 @@ import Lemma.List.ProdSwap.eq.Prod
 import Lemma.List.Rotate_Mod.eq.Rotate
 import Lemma.List.EqPermute
 import Lemma.List.EqTake.of.LeLength
-import Lemma.List.Drop.eq.Nil.of.LeLength
+import Lemma.List.EqDrop.LeLength
 import Lemma.List.LengthDrop.eq.SubLength
 import Lemma.List.Swap.eq.PermutePermute.of.Lt.GtLength
 import Lemma.List.Swap.of.Prod.eq.IteGt
@@ -72,20 +72,22 @@ private lemma ndarray
   apply congrArg NDArray.mk
   funext i
   fin_cases i
-  have hgo_cast : ∀ (k l : ℕ) (h : k = l) (f : Fin k → α),
-      NDArray.sum.go k f = NDArray.sum.go l (fun j : Fin l => f[Fin.cast h.symm j]) := by
-    intro k l h f
-    subst l
-    rfl
-  change ((A * B).sum 0).data ⟨0, by simp⟩ =
-    (NDArray.sum.go (n * 1) (fun j : Fin (n * 1) => A.data j * B.data j) : α)
-  rw [hgo_cast (n * 1) n (Nat.mul_one n)]
-  apply congrArg (NDArray.sum.go n)
-  funext a
-  simp only [Fin.val_cast, List.drop_succ_cons, List.drop_zero, List.prod_nil,
-    Nat.zero_div, Nat.zero_mul, Nat.mul_one, Nat.zero_mod, Nat.zero_add, Nat.add_zero]
+  have eval_sum (l : List (Fin 1 → α)) : l.sum 0 = (l.map fun g => g 0).sum := by
+    induction l with
+    | nil => rfl
+    | cons x xs ih => exact congrArg (x 0 + ·) ih
+  let p := finProdFinEquiv.symm (⟨0, by decide⟩ : Fin (1 * 1))
+  change (List.ofFn (((A * B).data.splitAt 0 p.1).splitAt 1)).sum p.2 = (List.ofFn fun j => A.data j * B.data j).sum
+  rw [Subsingleton.elim p.1 0, Subsingleton.elim p.2 0]
+  erw [eval_sum]
+  erw [List.map_ofFn]
+  apply congrArg List.sum
+  apply congrArg (List.ofFn (n := [n].prod))
+  funext j
+  change (A * B).data ⟨0 + 1 * j.val + [n].prod * 0, by simpa using j.isLt⟩ = _
+  simp
   rfl
 
 
 -- created on 2026-08-08
--- updated on 2026-12-24
+-- updated on 2026-12-29

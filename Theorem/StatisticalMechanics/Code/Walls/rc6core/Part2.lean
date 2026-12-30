@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc5_core
+import all Def.StatisticalMechanics.Code.Walls.rc6core.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc6deficitform.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.rc6relabelinvariance.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc6eventdowncompression

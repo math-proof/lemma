@@ -1,5 +1,7 @@
 module
-public import Abbrev.Analysis.Section_2_3.Part2
+public import Mathlib
+public import Instance.Analysis.Section_2_2_api
+public import Abbrev.Nat.Nat.Nat
 @[expose] public section
 
 

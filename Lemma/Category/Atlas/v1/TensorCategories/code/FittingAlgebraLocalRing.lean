@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.TensorCategories.code.FittingAlgebraLocalRing
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.TensorCategories.code.FittingAlgebraLocalRing
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [mulRight_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FittingAlgebraLocalRing.lean)
 -/
 @[path]
-private lemma mulRight_pow_eq
+private lemma main
   [CommSemiring k]
   [Ring R]
   [Algebra k R]
@@ -38,4 +41,11 @@ private lemma isLocalRing_of_finiteDimensional_of_no_nontrivial_idempotents_eq
   apply isLocalRing_of_finiteDimensional_of_no_nontrivial_idempotents k R h_idem
 
 
+/--
+[mulRight_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FittingAlgebraLocalRing.lean)
+-/
+public abbrev Category.Atlas.v1.TensorCategories.code.FittingAlgebraLocalRing.mulRight_pow_eq := @_root_.main
+
+
 -- created on 2026-10-23
+-- updated on 2026-12-29

@@ -40,6 +40,7 @@ variable {d : ℕ}
 
 namespace Bc51Witness
 
+@[expose]
 def cycleE (a b : Fin 6) : Prop := catE a b ∨ (a = 2 ∧ b = 4) ∨ (a = 4 ∧ b = 2)
 
 end Bc51Witness

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part7
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part8
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.WiredDominationInner.Part3
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4

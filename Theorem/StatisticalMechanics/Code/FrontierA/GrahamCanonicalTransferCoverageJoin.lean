@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCoverageJoin
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCoverageDirected.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCoverageJoin
 open Finset

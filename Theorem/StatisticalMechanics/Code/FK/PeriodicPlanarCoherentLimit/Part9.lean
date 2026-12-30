@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part5
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part7
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part8
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part7
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part8
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part9
+import all Def.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part18
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.InclusionExclusion.Part4
@@ -111,10 +120,8 @@ theorem PeriodicGraph.freeBufferedMeasure_real_cylinder
         (P.extendEdge (P.bufferedRadius m) ⁻¹' P.bufferedCylinder N S)).toReal := by
     unfold PeriodicGraph.freeBufferedMeasure PeriodicGraph.freeFiniteMeasure
       PeriodicGraph.freeFinitePMF PeriodicGraph.bufferedGraph Measure.real
-    simp only [ProbabilityMeasure.coe_mk]
-    rw [Measure.map_apply (P.measurable_extendEdge (P.bufferedRadius m))
-      (P.bufferedCylinder_measurableSet N S)]
-    rfl
+    exact congrArg ENNReal.toReal (Measure.map_apply (μ := (fkPMF (P.orbitGraph (P.bufferedRadius m)) hp hp1 hq).toMeasure)
+      (P.measurable_extendEdge (P.bufferedRadius m)) (P.bufferedCylinder_measurableSet N S))
   have hpre : P.extendEdge (P.bufferedRadius m) ⁻¹' P.bufferedCylinder N S =
       P.bufferedRestrictLE hNm ⁻¹' S := by
     ext omega

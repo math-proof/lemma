@@ -1,4 +1,4 @@
-import Lemma.Int.FMod.ge.Zero.of.Gt_0
+import Lemma.Int.GeFmod.Gt_0
 import Lemma.Nat.LeMulS.of.Le.Gt_0
 import Lemma.Nat.EqMul0_0
 open Int Nat
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   n.fmod d * d ≥ 0 := by
 -- proof
-  have := FMod.ge.Zero.of.Gt_0 (n := n) h
+  have := GeFmod.Gt_0 (n := n) h
   have := GeMulS.of.Ge.Gt_0 this h
   rwa [EqMul0_0] at this
 

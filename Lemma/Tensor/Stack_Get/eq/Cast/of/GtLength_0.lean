@@ -8,7 +8,7 @@ private lemma main
   (h : s.length > 0)
   (X : Tensor α s) :
 -- imply
-  [i < s[0]] X[i]'(GtLength.of.GtLength_0 h X i) = cast (by rw [EqCons_Tail.of.GtLength_0 h]) X := by
+  [i < s[0]] X[i]'(GtLength.of.GtLength_0 h X i) = cast (by rw [EqConsGet_0Tail.GtLength_0 h]) X := by
 -- proof
   apply Eq_Cast.of.SEq
   apply SEqStack_Get.of.GtLength_0 h
@@ -19,7 +19,7 @@ private lemma ndarray
   (h : s.length > 0)
   (X : NDArray α s) :
 -- imply
-  [i : s[0]] X[i]'(GtLength.of.GtLength_0.ndarray h X i) = cast (by rw [EqCons_Tail.of.GtLength_0 h]) X := by
+  [i : s[0]] X[i]'(GtLength.of.GtLength_0.ndarray h X i) = cast (by rw [EqConsGet_0Tail.GtLength_0 h]) X := by
 -- proof
   apply Eq_Cast.of.SEq
   apply SEqStack_Get.of.GtLength_0.ndarray h

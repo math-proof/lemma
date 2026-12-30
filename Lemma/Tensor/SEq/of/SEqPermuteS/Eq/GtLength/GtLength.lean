@@ -1,4 +1,4 @@
-import Lemma.Int.EqNegToNatNeg.of.Lt_0
+import Lemma.Int.EqNegToNatNeg.Lt_0
 import Lemma.Tensor.SEq.of.SEqPermuteS.Eq.GtLength.GtLength.Ge
 import Lemma.Tensor.SEq.of.SEqPermuteS.Eq.GtLength.GtLength.GtLength_Add
 import Lemma.Tensor.SEqPermuteS__Neg.of.Le
@@ -21,7 +21,7 @@ private lemma main
   have h_length := Length.of.SEq.shape h
   if h_d : d ≥ 0 then
     simp at h_length
-    have h_toNat := EqToNat.of.Ge_0 h_d
+    have h_toNat := EqToNat.Ge_0 h_d
     if h_d : i + d.toNat < s.length then
       apply SEq.of.SEqPermuteS.Eq.GtLength.GtLength.GtLength_Add h_d h_i h_i' h_eq (h_toNat.symm ▸ h)
     else
@@ -46,7 +46,7 @@ private lemma main
         omega
   else
     have h_neg : d < 0 := by omega
-    have h_toNat := EqNegToNatNeg.of.Lt_0 h_neg
+    have h_toNat := EqNegToNatNeg.Lt_0 h_neg
     if h_d : i ≥ (-d).toNat then
       apply SEq.of.SEqPermuteS.Eq.GtLength.GtLength.Ge h_d h_i h_i' h_eq
       rwa [h_toNat]
@@ -82,7 +82,7 @@ private lemma ndarray
   have h_length := Length.of.SEq.ndarray_shape h
   if h_d : d ≥ 0 then
     simp at h_length
-    have h_toNat := EqToNat.of.Ge_0 h_d
+    have h_toNat := EqToNat.Ge_0 h_d
     if h_d : i + d.toNat < s.length then
       apply SEq.of.SEqPermuteS.Eq.GtLength.GtLength.GtLength_Add.ndarray h_d h_i h_i' h_eq (h_toNat.symm ▸ h)
     else
@@ -107,7 +107,7 @@ private lemma ndarray
         omega
   else
     have h_neg : d < 0 := by omega
-    have h_toNat := EqNegToNatNeg.of.Lt_0 h_neg
+    have h_toNat := EqNegToNatNeg.Lt_0 h_neg
     if h_d : i ≥ (-d).toNat then
       apply SEq.of.SEqPermuteS.Eq.GtLength.GtLength.Ge.ndarray h_d h_i h_i' h_eq
       rwa [h_toNat]

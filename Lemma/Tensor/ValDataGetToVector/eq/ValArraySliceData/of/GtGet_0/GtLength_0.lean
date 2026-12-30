@@ -1,4 +1,4 @@
-import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
+import Lemma.List.HeadD.eq.Get_0.GtLength_0
 import Lemma.Tensor.ValDataGetToVector.eq.ValArraySliceData.of.Lt
 open Tensor List
 
@@ -11,7 +11,7 @@ private lemma main
   (h₁ : i < s[0])
   (X : Tensor α s) :
 -- imply
-  have : i < s.headD 1 := by rwa [← HeadD.eq.Get_0.of.GtLength_0] at h₁
+  have : i < s.headD 1 := by rwa [← HeadD.eq.Get_0.GtLength_0] at h₁
   X.toVector[i].data.val = (X.data.array_slice (i * s.tail.prod) s.tail.prod).val := by
 -- proof
   intro h_i
@@ -31,7 +31,7 @@ private lemma ndarray
   (h₁ : i < s[0])
   (X : NDArray α s) :
 -- imply
-  have : i < s.headD 1 := by rwa [← HeadD.eq.Get_0.of.GtLength_0] at h₁
+  have : i < s.headD 1 := by rwa [← HeadD.eq.Get_0.GtLength_0] at h₁
   Function.SEq (X.toVector[i].data)
     (Function.array_slice X.data (i * s.tail.prod) s.tail.prod) := by
 -- proof

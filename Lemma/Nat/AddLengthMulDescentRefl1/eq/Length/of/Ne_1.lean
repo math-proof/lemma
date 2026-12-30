@@ -1,6 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.LieGroups.code.CoxeterTheory.Part2
+import Def.v1.Atlas.LieGroups.code.CategoryO.Part3
+import Theorem.Int.IsInQPlus0
+import Theorem.Finset.EqMul_Mul.of.In_SimpleReflections
+import Def.v1.Atlas.LieGroups.code.HeckeKL.Part9
+import Def.v1.Atlas.LieGroups.code.CoxeterTheory
+import Structure.SimpleRootData.FunctionW_Function𝔥.All_InSimpleRoot_PosRootsRd.All_InSimpleRoot_AllRootsRs.All_EqReflectionRsSimpleRoot_ΙCompat.All_ImpEqS
 open CoxeterGroupData
 open scoped BigOperators
 

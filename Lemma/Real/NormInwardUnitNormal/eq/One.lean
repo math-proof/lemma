@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.Buildings.code.Reflection.InnerProductWalls
-import Lemma.Finset.Inner.ne.Zero.of.Nonempty.All_Ne_0
+import Lemma.Finset.Any_All_NeInner.Nonempty.All_Ne_0
 open Set HyperplaneArrangement
 open scoped InnerProductSpace
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterGhostLift.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned.Part5
 open Finset
@@ -28,12 +30,12 @@ variable {W V : Type*} [Fintype W] [DecidableEq W]
 @[simp] theorem lpTwoGhost_replicaMixedField_inl
     (hf : V -> Real) (x : V) :
     lpTwoGhostMixedField (lpReplicaFieldMagnitude hf) lpReplicaSide (.inl x) =
-      hf x := rfl
+      hf x := by rfl
 
 @[simp] theorem lpTwoGhost_replicaMixedField_inr
     (hf : V -> Real) (x : V) :
     lpTwoGhostMixedField (lpReplicaFieldMagnitude hf) lpReplicaSide (.inr x) =
-      -hf x := rfl
+      -hf x := by rfl
 
 theorem lpTwoGhost_replicaMixedField_eq
     (hf : V -> Real) :

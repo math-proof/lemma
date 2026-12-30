@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexStripWinding.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraHeading
@@ -32,8 +33,7 @@ noncomputable def hexStripWinding_trivialWindingBound (a : ℂ) (h0 : ℤ) :
       intro ts hadm
       have hnil : ts = [] := hexW1_singleton_admissible_nil a h0 ts hadm
       subst hnil
-      rw [hexInfra_headAccum_nil]
-      exact hexInfra_trivial_lastVertex a h0)
+      simpa only [hexInfra_headAccum_nil, hexStripWinding_trivial] using hexInfra_trivial_lastVertex a h0)
 
 
 end StatMech.Universality

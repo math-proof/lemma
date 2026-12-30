@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part7
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part8
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part9
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskAffineCycle.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamRowDataMaskHall.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamMaskAffineCycle.Part3
 open Finset
@@ -61,7 +65,8 @@ theorem rightMaskCycleTranslate_ne
   apply hcd
   have hswap := balancedSwap_difference m c d hmidcd houtcd
   change balancedSwap m X Y c = d at hswap
-  simpa [hXempty, hYempty, balancedSwap, middleSwapOn, outerSwapOn] using hswap
+  funext i
+  simpa [hXempty, hYempty, balancedSwap, middleSwapOn, outerSwapOn] using congrFun hswap i
 
 
 end StatMech.GrahamGHS.FourColor

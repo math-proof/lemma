@@ -21,6 +21,7 @@ open StatMech.FrontierA StatMech.Sharpness
 
 noncomputable section
 
+@[expose]
 def ons_rectDualGraph (M N : Nat) : SimpleGraph (ons_RectDualVertex M N) where
   Adj := ons_rectDualAdj M N
   symm := by

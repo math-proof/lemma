@@ -4,6 +4,7 @@ import Lemma.Tensor.Dot_Hstack.eq.AppendDotS
 import Lemma.Tensor.EqDot_0'0
 import Lemma.Tensor.EqDot_Eye
 import Instance.Data.Vector.Basic.Dot
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 
 

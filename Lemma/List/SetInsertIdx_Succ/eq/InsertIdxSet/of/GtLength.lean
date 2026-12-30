@@ -1,4 +1,4 @@
-import Lemma.List.InsertIdx.eq.Append_Cons.of.GeLength
+import Lemma.List.InsertIdx.eq.Append_Cons_Drop.GeLength
 import Lemma.List.InsertIdxCons.eq.Cons_InsertIdx
 import Lemma.List.SetCons.eq.Cons_Set
 open List
@@ -20,9 +20,9 @@ private lemma main
   | cons x xs ih =>
     match i with
     | 0 =>
-      rw [InsertIdx.eq.Append_Cons.of.GeLength (by simp)]
+      rw [InsertIdx.eq.Append_Cons_Drop.GeLength (by simp)]
       rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by simp)]
-      rw [InsertIdx.eq.Append_Cons.of.GeLength (by simp)]
+      rw [InsertIdx.eq.Append_Cons_Drop.GeLength (by simp)]
       simp
     | i + 1 =>
       rw [InsertIdxCons.eq.Cons_InsertIdx]

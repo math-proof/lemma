@@ -1,4 +1,4 @@
-import Lemma.Int.Div.eq.FloorDiv.of.Gt_0
+import Lemma.Int.Div.eq.FloorDiv.Gt_0
 import Lemma.Nat.Mul_Div.ge.SubAdd_1.of.Gt_0
 open Nat Int
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   d * ⌊(n : α) / (d : α)⌋ ≥ n + 1 - d := by
 -- proof
-  rw [← Div.eq.FloorDiv.of.Gt_0 (α := α) (n := (n : ℤ)) (d := (d : ℤ)) h]
+  rw [← Div.eq.FloorDiv.Gt_0 (α := α) (n := (n : ℤ)) (d := (d : ℤ)) h]
   exact Mul_Div.ge.SubAdd_1.of.Gt_0 h
 
 

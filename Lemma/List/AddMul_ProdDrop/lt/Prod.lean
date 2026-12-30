@@ -1,4 +1,4 @@
-import Lemma.List.AddMul_ProdDrop.lt.Prod.of.Lt_ProdTake.Lt_ProdDrop
+import Lemma.List.AddMul_ProdDrop.lt.Prod.Lt_ProdDrop.Lt_ProdTake
 open List
 
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   i * (s.drop d).prod + j < s.prod := by
 -- proof
-  apply AddMul_ProdDrop.lt.Prod.of.Lt_ProdTake.Lt_ProdDrop <;>
+  apply AddMul_ProdDrop.lt.Prod.Lt_ProdDrop.Lt_ProdTake <;>
     simp
 
 

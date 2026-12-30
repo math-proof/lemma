@@ -1,7 +1,24 @@
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.EllipticCurves.code.FiniteFieldArith.Part3
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.RingTheory.EuclideanDomain
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Bits
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
+public import Def.v1.Atlas.EllipticCurves.code.FiniteFields.Part5
+public import Theorem.Complex.Atlas.v1.EllipticCurves.code.FiniteFields
+public import Mathlib.FieldTheory.Finite.Extension
+public import Def.v1.Atlas.EllipticCurves.code.FiniteFieldArith.Part3
+public import Structure.FiniteFieldArith.Polynomial.IsDistinctDegreeFactorization.Eq_Prod_Hs.All_FunctionIrreducible_ImpDvd_Hs_EqNatDegree_AddVal_1.All_OrEqHs_1Squarefree.All_Function_IsCoprimeHsS
 
 public section
 

@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part10
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part11
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part9
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part35
 
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoxFeketeData
+import all Def.StatisticalMechanics.Code.FK.FKInterfaceSubadd.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4

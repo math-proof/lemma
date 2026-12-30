@@ -31,10 +31,6 @@ namespace GroupCohomology
 
 variable {k : Type u} [CommRing k] {G : Type u} [Group G]
 
-attribute [instance] FreeResolution.free
-
-attribute [instance] IsAdditiveCategory.hasFiniteBiproducts
-
 def cohomology_biprod_iso (k G : Type u) [CommRing k] [Group G]
     (A B : Rep k G) (n : ℕ) :
     groupCohomology (A ⊞ B) n ≅

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBijection
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteRegion.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition
@@ -39,23 +41,22 @@ theorem hexCyclicSucc_mid (v du : ℂ) (j : Fin 3) :
       v + hexOmega * (labelMid v du j - v) := by
   have hcube : hexOmega ^ 3 = 1 := hexOmega_primRoot.pow_eq_one
   fin_cases j
-  · simp [hexCyclicSucc, labelMid]
-  · simp [hexCyclicSucc, labelMid]
+  · change v + hexOmega * du = v + hexOmega * (v + du - v)
     ring
-  · simp [hexCyclicSucc, labelMid]
-    rw [show hexOmega * (hexOmega ^ 2 * du) = hexOmega ^ 3 * du by ring,
-      hcube, one_mul]
+  · change v + hexOmega ^ 2 * du = v + hexOmega * (v + hexOmega * du - v)
+    ring
+  · change v + du = v + hexOmega * (v + hexOmega ^ 2 * du - v)
+    rw [add_sub_cancel_left, ← mul_assoc, ← pow_succ', hcube, one_mul]
 
 
 theorem hexCyclicPred_mid (v du : ℂ) (j : Fin 3) :
     labelMid v du (hexCyclicPred j) =
       v + hexOmega ^ 2 * (labelMid v du j - v) := by
   have hcube : hexOmega ^ 3 = 1 := hexOmega_primRoot.pow_eq_one
-  fin_cases j <;> simp [hexCyclicPred, labelMid]
-  · rw [show hexOmega ^ 2 * (hexOmega * du) = hexOmega ^ 3 * du by ring,
-      hcube, one_mul]
-  · rw [show hexOmega ^ 2 * (hexOmega ^ 2 * du) = hexOmega * (hexOmega ^ 3 * du) by ring,
-      hcube, one_mul]
+  have h := hexCyclicSucc_mid v du (hexCyclicPred j)
+  rw [hexCyclicSucc_pred] at h
+  conv_rhs => rw [h, add_sub_cancel_left, ← mul_assoc, ← pow_succ, hcube, one_mul]
+  abel
 
 
 end

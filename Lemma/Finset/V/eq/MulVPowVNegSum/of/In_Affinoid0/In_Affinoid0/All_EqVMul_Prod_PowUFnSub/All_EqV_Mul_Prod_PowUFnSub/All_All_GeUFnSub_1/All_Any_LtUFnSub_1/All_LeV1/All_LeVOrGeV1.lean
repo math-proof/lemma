@@ -53,13 +53,13 @@ private lemma main
   (hT : ∀ t ∈ T, Valued.v (algebraMap K₀ K t) ≤ 1)
   (hTcov : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 1 → ∃ t ∈ T, Valued.v (algebraMap K₀ K a - algebraMap K₀ K t) < 1)
   (hTsep : ∀ t ∈ T, ∀ t' ∈ T, t ≠ t' → 1 ≤ Valued.v (algebraMap K₀ K t - algebraMap K₀ K t'))
-  (hstar : ∀ z : K, (∀ t ∈ T, Valued.v (algebraMap K₀ K ϖ.ϖ) < Valued.v (z - algebraMap K₀ K t)) → Valued.v z < (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ → Valued.v (F z) = c₀ * ∏ t ∈ T, Valued.v (z - algebraMap K₀ K t) ^ (m t))
-  (hstar' : ∀ w : K, (∀ t ∈ T, Valued.v (algebraMap K₀ K ϖ.ϖ) < Valued.v (w - algebraMap K₀ K t)) → Valued.v w < (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ → Valued.v (F (w * (algebraMap K₀ K ϖ.ϖ)⁻¹)) = c₀' * ∏ t ∈ T, Valued.v (w - algebraMap K₀ K t) ^ (m' t))
+  (hstar : ∀ z : K, (∀ t ∈ T, Valued.v (algebraMap K₀ K ϖ.ϖ) < Valued.v (z - algebraMap K₀ K t)) → Valued.v z < (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ → Valued.v (F z) = c₀ * ∏ t ∈ T, Valued.v (z - algebraMap K₀ K t) ^ m t)
+  (hstar' : ∀ w : K, (∀ t ∈ T, Valued.v (algebraMap K₀ K ϖ.ϖ) < Valued.v (w - algebraMap K₀ K t)) → Valued.v w < (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ → Valued.v (F (w * (algebraMap K₀ K ϖ.ϖ)⁻¹)) = c₀' * ∏ t ∈ T, Valued.v (w - algebraMap K₀ K t) ^ m' t)
   (hw : w ∈ affinoid ϖ 0)
   (hw' : w' ∈ affinoid ϖ 0) :
 -- imply
   Valued.v (F (w * (algebraMap K₀ K ϖ.ϖ)⁻¹)) =
-      Valued.v (F w') * Valued.v (algebraMap K₀ K ϖ.ϖ) ^ (-(∑ t ∈ T, m t)) := by
+      Valued.v (F w') * Valued.v (algebraMap K₀ K ϖ.ϖ) ^ -∑ t ∈ T, m t := by
 -- proof
   classical
   have hzsum : ∀ (a : Γ₀), a ≠ 0 → ∀ (s : Finset K₀) (k : K₀ → ℤ), ∏ t ∈ s, a ^ k t = a ^ ∑ t ∈ s, k t := by
@@ -86,7 +86,7 @@ private lemma main
     obtain ⟨hx1, hx2⟩ := fib hx
     exact ⟨fun t ht => by rwa [hx2 t ht], hx1.trans_lt hpinv⟩
   have prod_one : ∀ {x : K}, x ∈ affinoid ϖ 0 → ∀ k : K₀ → ℤ,
-      ∏ t ∈ T, Valued.v (x - algebraMap K₀ K t) ^ (k t) = 1 := by
+      ∏ t ∈ T, Valued.v (x - algebraMap K₀ K t) ^ k t = 1 := by
     intro x hx k
     refine Finset.prod_eq_one fun t ht => ?_
     rw [(fib hx).2 t ht, one_zpow]
@@ -107,8 +107,8 @@ private lemma main
     · exact h
     · exact absurd h (not_le.mpr ht₀)
   have key : ∀ u : K, Valued.v (algebraMap K₀ K ϖ.ϖ) < Valued.v u → Valued.v u < 1 →
-      c₀' * Valued.v u ^ (m' t₀) =
-        (c₀ * Valued.v (algebraMap K₀ K ϖ.ϖ) ^ (-(∑ t ∈ T, m t))) * Valued.v u ^ (∑ t ∈ T, m t) := by
+      c₀' * Valued.v u ^ m' t₀ =
+        c₀ * Valued.v (algebraMap K₀ K ϖ.ϖ) ^ -∑ t ∈ T, m t * Valued.v u ^ (∑ t ∈ T, m t) := by
     intro u hu1 hu2
     have hu0 : Valued.v u ≠ 0 := ne_of_gt (hp0.trans hu1)
     have hut : ∀ t ∈ T, Valued.v (u - algebraMap K₀ K t) = if t = t₀ then Valued.v u else 1 := by
@@ -123,7 +123,7 @@ private lemma main
         rw [hut t ht]; split_ifs
         · exact hu1
         · exact hp1) (hu2.trans hpinv)
-    have hprodA : ∏ t ∈ T, Valued.v (u - algebraMap K₀ K t) ^ (m' t) = Valued.v u ^ (m' t₀) := by
+    have hprodA : ∏ t ∈ T, Valued.v (u - algebraMap K₀ K t) ^ m' t = Valued.v u ^ m' t₀ := by
       rw [← Finset.prod_erase_mul _ _ ht₀T, hut t₀ ht₀T, ite_eq_left rfl]
       rw [Finset.prod_eq_one (fun t ht => by rw [hut t (Finset.mem_of_mem_erase ht), ite_eq_right (Finset.ne_of_mem_erase ht), one_zpow]), one_mul]
     rw [hprodA] at hA
@@ -145,7 +145,7 @@ private lemma main
         _ < 1 * (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ := mul_lt_mul_of_pos_right hu2 (inv_pos.mpr hp0)
         _ = (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ := one_mul _
     have hB := hstar (u * (algebraMap K₀ K ϖ.ϖ)⁻¹) (fun t ht => by rw [hzt t ht]; exact hp1.trans hz1) hzlt
-    have hprodB : ∏ t ∈ T, Valued.v (u * (algebraMap K₀ K ϖ.ϖ)⁻¹ - algebraMap K₀ K t) ^ (m t) =
+    have hprodB : ∏ t ∈ T, Valued.v (u * (algebraMap K₀ K ϖ.ϖ)⁻¹ - algebraMap K₀ K t) ^ m t =
         (Valued.v u * (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹) ^ (∑ t ∈ T, m t) := by
       rw [← hz, ← hzsum _ ((Valuation.ne_zero_iff _).mpr _)]
       · exact Finset.prod_congr rfl fun t ht => by rw [hzt t ht]

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKErgodicClose
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part10
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part9
 public import Theorem.StatisticalMechanics.Code.FK.FKLimitsClose.Part3
 public import Theorem.StatisticalMechanics.Code.FK.MonotoneVolumeLimit
 public import Mathlib

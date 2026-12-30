@@ -1,6 +1,6 @@
 module
 public import Lemma.Fin.RothMvHasse_Single1.eq.Pderiv
-public import Lemma.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
+public import Lemma.MvPolynomial.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasseAdd.RothMvIndex.MvPolynomialFin
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 
@@ -20,7 +20,7 @@ private lemma main
     (i h + 1 : ℚ) • rothMvHasse (i + Finsupp.single h 1) P := by
 -- proof
   rw [← RothMvHasse_Single1.eq.Pderiv,
-    RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex]
+    RothMvHasse_RothMvHasse.eq.SMul_RothMvHasseAdd.RothMvIndex.MvPolynomialFin]
   have hprod :
     (∏ b : Fin m,
         (Nat.choose ((i + (Finsupp.single h 1 : RothMvIndex m)) b) (i b) : ℚ)) =

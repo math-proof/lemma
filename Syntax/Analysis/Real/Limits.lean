@@ -1,18 +1,13 @@
 module
-
 public import Mathlib.Analysis.Real.Hyperreal
 public import Mathlib.Topology.Defs.Filter
-
+public import Def.TSyntax.TSyntax
 public meta section
-
 open Lean
-open scoped Topology
 
 
 /-- `x → ∞` — x is infinite. -/
 syntax (name := tendsToInf) term:26 " → " "∞" : term
-
-
 
 macro_rules (kind := tendsToInf)
   | `($x → ∞) => `(ArchimedeanClass.mk $x < 0)
@@ -20,15 +15,11 @@ macro_rules (kind := tendsToInf)
 /-- `x → 0` — x is infinitesimal. -/
 syntax (name := tendsToZero) term:26 " → " num : term
 
-
-
 macro_rules (kind := tendsToZero)
   | `($x → 0) => `(0 < ArchimedeanClass.mk $x)
 
 /-- `x → +∞` — x is positive infinite. -/
 syntax (name := tendsToPosInf) term:26 " → " "+" "∞" : term
-
-
 
 macro_rules (kind := tendsToPosInf)
   | `($x → +∞) => `(0 < $x ∧ ArchimedeanClass.mk $x < 0)
@@ -36,15 +27,11 @@ macro_rules (kind := tendsToPosInf)
 /-- `x → -∞` — x is negative infinite. -/
 syntax (name := tendsToNegInf) term:26 " → " "-" "∞" : term
 
-
-
 macro_rules (kind := tendsToNegInf)
   | `($x → -∞) => `($x < 0 ∧ ArchimedeanClass.mk $x < 0)
 
 /-- `x → 0⁺` — x is a positive infinitesimal (`0⁺`). -/
 syntax (name := tendsToZeroPos) term:26 " → " num "⁺" : term
-
-
 
 macro_rules (kind := tendsToZeroPos)
   | `($x → 0⁺) => `(0 < $x ∧ 0 < ArchimedeanClass.mk $x)
@@ -52,19 +39,17 @@ macro_rules (kind := tendsToZeroPos)
 /-- `x → 0⁻` — x is a negative infinitesimal (`0⁻`). -/
 syntax (name := tendsToZeroNeg) term:26 " → " num "⁻" : term
 
-
-
 macro_rules (kind := tendsToZeroNeg)
   | `($x → 0⁻) => `($x < 0 ∧ 0 < ArchimedeanClass.mk $x)
 
 /-- Point in `lim[x → x₀]`, `lim[x → x₀⁺]`, `lim[x → x₀⁻]`.
 `ident` covers `x₀`; `num` covers `0`. Kept off `term` so `⁺` / `⁻` are not parsed as `posPart` / `negPart`. -/
+
+
 declare_syntax_cat limPt
 syntax ident : limPt
 
 syntax num : limPt
-
-private def termOfLimPt (x : TSyntax `limPt) : TSyntax `term := ⟨x.raw[0]⟩
 
 /-- `lim[n → ∞] e` — limit of `e` as `n` tends to `+∞` (`atTop`).
 The type of `n` is inferred, or written `lim[(n : α) → ∞] e`.
@@ -108,7 +93,7 @@ syntax:max (name := limRight) (priority := 1003)
 
 macro_rules (kind := limRight)
   | `(lim[$n:binderIdent → $x₀:limPt⁺] $e) => do
-    let x₀ := termOfLimPt x₀
+    let x₀ := Lean.TSyntax.termOfLimPt x₀
     match n with
     | `(binderIdent| _) => `(Filter.limUnder (nhdsWithin $x₀ (Set.Ioi $x₀)) fun _ => $e)
     | `(binderIdent| $n:ident) => `(Filter.limUnder (nhdsWithin $x₀ (Set.Ioi $x₀)) fun $n => $e)
@@ -119,7 +104,7 @@ syntax:max (name := limRightTyped) (priority := 1003)
 
 macro_rules (kind := limRightTyped)
   | `(lim[($n:ident : $ty) → $x₀:limPt⁺] $e) => do
-    let x₀ := termOfLimPt x₀
+    let x₀ := Lean.TSyntax.termOfLimPt x₀
     `(Filter.limUnder (nhdsWithin ($x₀ : $ty) (Set.Ioi ($x₀ : $ty))) fun $n : $ty => $e)
 
 /-- `lim[x → x₀⁻] e` — left-hand limit (`𝓝[<] x₀`). Also `lim[x → 0⁻] e`. -/
@@ -128,7 +113,7 @@ syntax:max (name := limLeft) (priority := 1003)
 
 macro_rules (kind := limLeft)
   | `(lim[$n:binderIdent → $x₀:limPt⁻] $e) => do
-    let x₀ := termOfLimPt x₀
+    let x₀ := Lean.TSyntax.termOfLimPt x₀
     match n with
     | `(binderIdent| _) => `(Filter.limUnder (nhdsWithin $x₀ (Set.Iio $x₀)) fun _ => $e)
     | `(binderIdent| $n:ident) => `(Filter.limUnder (nhdsWithin $x₀ (Set.Iio $x₀)) fun $n => $e)
@@ -139,7 +124,7 @@ syntax:max (name := limLeftTyped) (priority := 1003)
 
 macro_rules (kind := limLeftTyped)
   | `(lim[($n:ident : $ty) → $x₀:limPt⁻] $e) => do
-    let x₀ := termOfLimPt x₀
+    let x₀ := Lean.TSyntax.termOfLimPt x₀
     `(Filter.limUnder (nhdsWithin ($x₀ : $ty) (Set.Iio ($x₀ : $ty))) fun $n : $ty => $e)
 
 /-- `lim[x → x₀] e` — two-sided limit (`𝓝[≠] x₀`). Also `lim[x → 0] e`.
@@ -204,7 +189,7 @@ syntax:max (name := limRightEq) (priority := 2001)
 
 macro_rules (kind := limRightEq)
   | `(lim[$n:binderIdent → $x₀:limPt⁺] $e = $a) => do
-    let x₀ := termOfLimPt x₀
+    let x₀ := Lean.TSyntax.termOfLimPt x₀
     match n with
     | `(binderIdent| _) => `(Filter.Tendsto (fun _ => $e) (nhdsWithin $x₀ (Set.Ioi $x₀)) (nhds $a))
     | `(binderIdent| $n:ident) => `(Filter.Tendsto (fun $n => $e) (nhdsWithin $x₀ (Set.Ioi $x₀)) (nhds $a))
@@ -215,7 +200,7 @@ syntax:max (name := limRightTypedEq) (priority := 2001)
 
 macro_rules (kind := limRightTypedEq)
   | `(lim[($n:ident : $ty) → $x₀:limPt⁺] $e = $a) => do
-    let x₀ := termOfLimPt x₀
+    let x₀ := Lean.TSyntax.termOfLimPt x₀
     `(Filter.Tendsto (fun $n : $ty => $e) (nhdsWithin ($x₀ : $ty) (Set.Ioi ($x₀ : $ty))) (nhds $a))
 
 /-- `lim[x → x₀⁻] e = a` stands for `Tendsto (fun x => e) (𝓝[<] x₀) (𝓝 a)`. -/
@@ -224,7 +209,7 @@ syntax:max (name := limLeftEq) (priority := 2001)
 
 macro_rules (kind := limLeftEq)
   | `(lim[$n:binderIdent → $x₀:limPt⁻] $e = $a) => do
-    let x₀ := termOfLimPt x₀
+    let x₀ := Lean.TSyntax.termOfLimPt x₀
     match n with
     | `(binderIdent| _) => `(Filter.Tendsto (fun _ => $e) (nhdsWithin $x₀ (Set.Iio $x₀)) (nhds $a))
     | `(binderIdent| $n:ident) => `(Filter.Tendsto (fun $n => $e) (nhdsWithin $x₀ (Set.Iio $x₀)) (nhds $a))
@@ -235,7 +220,7 @@ syntax:max (name := limLeftTypedEq) (priority := 2001)
 
 macro_rules (kind := limLeftTypedEq)
   | `(lim[($n:ident : $ty) → $x₀:limPt⁻] $e = $a) => do
-    let x₀ := termOfLimPt x₀
+    let x₀ := Lean.TSyntax.termOfLimPt x₀
     `(Filter.Tendsto (fun $n : $ty => $e) (nhdsWithin ($x₀ : $ty) (Set.Iio ($x₀ : $ty))) (nhds $a))
 
 /-- `lim[x → x₀] e = a` stands for `Tendsto (fun x => e) (𝓝[≠] x₀) (𝓝 a)`.

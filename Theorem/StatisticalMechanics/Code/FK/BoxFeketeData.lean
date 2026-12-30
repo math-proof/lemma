@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.UniformBulkDeviation.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKPressureDeriv.Part4

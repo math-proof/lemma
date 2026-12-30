@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part7
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part9
@@ -21,10 +25,10 @@ open Complex HexWalk
 noncomputable section
 
 @[simp] theorem hexAWFiniteRegion_start (T L : ℕ) (hT : 0 < T) :
-    (hexAWFiniteRegion T L hT).start = hexAWStart := rfl
+    (hexAWFiniteRegion T L hT).start = hexAWStart := by rfl
 
 @[simp] theorem hexAWFiniteRegion_mids (T L : ℕ) (hT : 0 < T) :
-    (hexAWFiniteRegion T L hT).mids = hexAWMids T L := rfl
+    (hexAWFiniteRegion T L hT).mids = hexAWMids T L := by rfl
 
 
 theorem hexAWMids_reflect {T L : ℕ} {z : ℂ}
@@ -42,8 +46,7 @@ theorem hexAWMids_reflect {T L : ℕ} {z : ℂ}
 theorem hexAWFiniteRegion_reflect {T L : ℕ} (hT : 0 < T) (z : ℂ)
     (hz : (hexAWFiniteRegion T L hT).inRegion z) :
     (hexAWFiniteRegion T L hT).inRegion (hsc_refl hexAWStart 4 z) := by
-  change z ∈ hexAWMids T L at hz
-  change hsc_refl hexAWStart 4 z ∈ hexAWMids T L
+  simp only [hexAWFiniteRegion, hexStrip_finiteRegion_inRegion_iff] at hz ⊢
   exact hexAWMids_reflect hz
 
 

@@ -54,11 +54,11 @@ private lemma main
     rw [StPow.eq.PowSt.of.NotInfinite h_fin_sub_div]
     suffices stdPart (1 - b / a) = 1 by
       simp [this]
-    apply EqSt.of.InfinitesimalSub
+    apply EqStdPart
     erw [SubSub.eq.Neg.comm]
     apply InfinitesimalNeg.of.Infinitesimal h_inf_div_ba
   have h_st_add_div_square : stdPart (1 + (b² + 1) / a²) = 1 := by
-    apply EqSt.of.InfinitesimalSub
+    apply EqStdPart
     erw [EqSubAdd.left]
     apply InfinitesimalDiv.of.NotInfinite.Infinite
     ·

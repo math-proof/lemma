@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling
+import all Def.StatisticalMechanics.Code.OSSS.OptionalStopping.Part2
+import all Def.StatisticalMechanics.Code.OSSS.UBlockFactor
 public import Theorem.StatisticalMechanics.Code.OSSS.TailCondLawClose.Part3
 public import Def.StatisticalMechanics.Code.OSSS.OptionalStopping.Part2
 open scoped BigOperators ENNReal

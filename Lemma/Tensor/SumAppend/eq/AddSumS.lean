@@ -69,15 +69,6 @@ private lemma ndarray
   let rhs : NDArray α s := B.sum 0
   (NDArray.vstack A B).sum 0 = lhs + rhs := by
 -- proof
-  have hgo : ∀ (k : ℕ) (f : Fin k → α),
-      NDArray.sum.go k f = (List.ofFn f).sum := by
-    intro k
-    induction k with
-    | zero => intro f; exact NDArray.sum.go.eq_1 f
-    | succ k ih =>
-      intro f
-      rw [NDArray.sum.go.eq_2, List.ofFn_succ, List.sum_cons, ih]
-      congr 2
   have hidx_lt : ∀ {k : ℕ} (i : Fin s.prod) (a : Fin k),
       a.val * s.prod + i.val < (k :: s).prod := by
     intro k i a
@@ -90,23 +81,23 @@ private lemma ndarray
         (List.ofFn (fun a : Fin k => X.data ⟨a.val * s.prod + i.val,
           hidx_lt i a⟩)).sum := by
     intro k X i
-    rw [NDArray.sum.eq_1]
-    simp only [List.length_cons, Nat.zero_lt_succ, dite_eq_left]
-    cases Decidable.em (List.prod ((k :: s).drop (0 + 1)) = 0) with
-    | inl hs =>
-      exact Fin.elim0 ((show s.prod = 0 by simpa using hs) ▸ i)
-    | inr hs =>
-      rw [dite_eq_right hs, hgo]
-      have hi : i.val < s.prod := i.isLt
-      apply congrArg List.sum
-      apply congrArg List.ofFn
-      funext a
+    rw [DataSum_0.eq.SumSplitAtData.ndarray]
+    have eval_sum (rows : List (Fin s.prod → α)) :
+      rows.sum i = (rows.map (· i)).sum := by
+      induction rows with
+      | nil => rfl
+      | cons row rows ih => simp [ih]
+    erw [eval_sum]
+    erw [List.map_ofFn]
+    apply congrArg List.sum
+    apply List.ext_getElem
+    · simp
+    ·
+      intro a ha hb
+      simp only [List.getElem_ofFn]
       apply congrArg X.data
       apply Fin.ext
-      simp only [Fin.val_cast, Nat.zero_add, List.drop_succ_cons,
-        List.drop_zero, List.getElem_cons_zero]
-      rw [Nat.mod_eq_of_lt hi, Nat.div_eq_of_lt hi]
-      simp [Nat.add_comm]
+      simp [Nat.mul_comm, Nat.add_comm]
   apply congrArg NDArray.mk
   funext i
   have hi : i.val < s.prod := by simpa using i.isLt
@@ -194,4 +185,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-22
--- updated on 2026-12-14
+-- updated on 2026-12-29

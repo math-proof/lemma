@@ -9,7 +9,7 @@ import Def.Analysis.SpecialFunctions.Trigonometric
 import Instance.Analysis.Hyperreal.Coe
 import Lemma.Hyperreal.SubMapAddCoe.XEqDiv.of.HasDerivAt.InfinitesimalPos
 import Lemma.Hyperreal.InfinitesimalSub.of.XEq.NotInfinite
-import Lemma.Hyperreal.EqSt.of.InfinitesimalSub
+import Lemma.Hyperreal.EqStdPart
 import Lemma.Hyperreal.EqSt
 import Lemma.Hyperreal.GtEpsilon_0
 import Lemma.Hyperreal.Ne_0.of.InfinitesimalPos
@@ -127,7 +127,7 @@ private lemma main
     have hinf : ((↑c : ℝ*) - ↑(deriv g x)) → 0 :=
       InfinitesimalSub.of.XEq.NotInfinite hnotInf hxeq
     have hst : stdPart (↑c : ℝ*) = deriv g x :=
-      EqSt.of.InfinitesimalSub (by simpa using hinf)
+      EqStdPart (by simpa using hinf)
     simpa [EqSt] using hst.symm
   have h_gsin : ∂[x] (∂[x] u t x).arctan.sin = deriv g x := by
     change deriv (fun y => Real.sin (Real.arctan (deriv (fun y => u t y) y))) x =

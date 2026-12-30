@@ -24,10 +24,12 @@ def ff3TailCount (R : Type) [Semiring R] (n : ℕ) (p : ff3Profile) : R :=
 def ff3TransferCount (R : Type) [Semiring R] (n : ℕ) : R :=
   ∑ p, ff3Boundary R p * ff3TailCount R n p
 
+@[expose]
 def ff3Incoming {n : ℕ} (a : Finset (Fin 3)) (p : Fin n → ff3Profile)
     (j : Fin (n + 1)) : Finset (Fin 3) :=
   if h : j.val = 0 then a else ff3ProfileRows (p ⟨j.val - 1, by omega⟩)
 
+@[expose]
 def ff3Outgoing {n : ℕ} (p : Fin n → ff3Profile)
     (j : Fin (n + 1)) : Finset (Fin 3) :=
   if h : j.val < n then ff3ProfileRows (p ⟨j.val, h⟩) else ∅

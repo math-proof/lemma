@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorAdmissibleRepair.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part9
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamRowDataMaskHall.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamMaskAffineCycle.Part2
 open Finset

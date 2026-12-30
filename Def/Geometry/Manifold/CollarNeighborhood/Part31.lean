@@ -3,9 +3,10 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
 public import Theorem.Geometry.Manifold.CollarNeighborhood.Part35
+public import Abbrev.CollarNeighborhoodWanted.SetCollarExternal.Nat.CollarPreparedCover
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean -/
 /-

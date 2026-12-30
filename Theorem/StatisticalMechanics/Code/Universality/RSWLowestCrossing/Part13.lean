@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.PlanarDual.Part8
+import all Def.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part12
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part13
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.OffClusterIndep.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly

@@ -20,7 +20,7 @@ public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Lemma.List.GetDrop.eq.Get_Add.of.GtLength_Add
 public import Lemma.Nat.Sub_Add.eq.SubSub
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
-public import Lemma.Nat.Gt.is.Ge.Ne
+public import Lemma.Nat.Gt.is.Ge.et.Ne
 public import Lemma.Nat.LeAdd_1.of.Lt
 public import Lemma.Nat.Le_Sub.of.LeAdd
 public import Lemma.List.LengthSlice.eq.SubMin_Length
@@ -104,7 +104,7 @@ private lemma main
         simp [SubSub.eq.Sub_Add]
         rw [EqAdd_Sub.of.Ge]
         apply Ge_Add_1.of.Gt
-        apply Gt.of.Ge.Ne h_1 h_eq
+        apply Gt.of.Ge.et.Ne h_1 h_eq
       repeat rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength]
       simp [LengthSlice.eq.SubMin_Length]
       simp [h_eq_i]
@@ -117,7 +117,7 @@ private lemma main
       ·
         rw [SubSub.eq.Sub_Add]
         apply Sub.gt.Zero.of.Gt
-        apply Gt.of.Ge.Ne h_1 h_eq
+        apply Gt.of.Ge.et.Ne h_1 h_eq
       ·
         rw [LengthSlice.eq.SubMin_Length]
         rw [h_eq_i]
@@ -127,4 +127,4 @@ private lemma main
 
 
 -- created on 2025-06-08
--- updated on 2026-12-09
+-- updated on 2026-12-30

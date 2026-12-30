@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
 open Finset MeasureTheory
 open scoped NNReal FinsetFamily

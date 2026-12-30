@@ -24,10 +24,10 @@ private lemma main
     apply SEqResize_0.of.GtLength_0 h_i
   | succ i ih =>
     rw [Resize.eq.Cast_OfVectorMapToVector.of.GtVal_0 _ (by simp)]
-    have h_s := EqCons_Tail.of.GtLength_0 (show s.length > 0 by grind)
+    have h_s := EqConsGet_0Tail.GtLength_0 (show s.length > 0 by grind)
     apply SEqCast.of.SEq.Eq
     ·
-      rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+      rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
       simpa
     ·
       simp
@@ -40,7 +40,7 @@ private lemma main
         have h_t : ↑t < X.length := by
           have h_len : X.length = s.head?.getD 1 := by
             rw [Length.eq.Get_0.of.GtLength_0 (by omega) X]
-            simpa using (HeadD.eq.Get_0.of.GtLength_0 (by omega) (1 : ℕ)).symm
+            simpa using (HeadD.eq.Get_0.GtLength_0 (by omega) (1 : ℕ)).symm
           have ht := t.isLt
           simp at ht
           rwa [h_len]
@@ -57,7 +57,7 @@ private lemma main
         ·
           rfl
       ·
-        rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+        rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
         simpa
 
 @[path, cast]
@@ -75,10 +75,10 @@ private lemma ndarray
     apply SEqResize_0.of.GtLength_0.ndarray h_i
   | succ i ih =>
     rw [Resize.eq.Cast_OfVectorMapToVector.of.GtVal_0.ndarray _ (by simp)]
-    have h_s := EqCons_Tail.of.GtLength_0 (show s.length > 0 by grind)
+    have h_s := EqConsGet_0Tail.GtLength_0 (show s.length > 0 by grind)
     apply SEqCast.of.SEq.Eq
     ·
-      rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+      rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
       simpa
     ·
       simp
@@ -93,7 +93,7 @@ private lemma ndarray
         have h_t : ↑t < X.length := by
           have h_len : X.length = s.head?.getD 1 := by
             rw [Length.eq.Get_0.of.GtLength_0.ndarray (by omega) X]
-            simpa using (HeadD.eq.Get_0.of.GtLength_0 (by omega) (1 : ℕ)).symm
+            simpa using (HeadD.eq.Get_0.GtLength_0 (by omega) (1 : ℕ)).symm
           have ht := t.isLt
           simp at ht
           rwa [h_len]
@@ -114,7 +114,7 @@ private lemma ndarray
           change SEq _ _
           exact ⟨rfl, HEq.rfl⟩
       ·
-        rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+        rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
         simpa
 
 

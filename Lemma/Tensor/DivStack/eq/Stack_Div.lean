@@ -2,6 +2,7 @@ import Lemma.Tensor.Eq.is.All_EqGetS
 import Lemma.Tensor.EqGetStack
 import Lemma.Tensor.GetDiv.eq.DivGetS
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Fin Nat Tensor Vector
 
 

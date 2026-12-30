@@ -10,7 +10,7 @@ public import Lemma.List.Slice.eq.Nil
 public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
 public import Lemma.Nat.LeSub.is.Le_Add
-public import Lemma.Nat.Lt.is.Le.Ne
+public import Lemma.Nat.Lt.is.Le.et.Ne
 public import Lemma.Nat.Sub.ge.One.of.Gt
 public import Lemma.Nat.LtSub
 open List Nat Matrix
@@ -54,7 +54,7 @@ private lemma main
     ·
       simp at h_i
       have h_i := LeSub.of.Le_Add h_i
-      have h_i' := Lt.of.Le.Ne h_i (by simp_all [Ne.symm])
+      have h_i' := Lt.of.Le.et.Ne h_i (by simp_all [Ne.symm])
       have h_i'' := Sub.ge.One.of.Gt h_i'
       rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength (by simp_all) (by simp_all)]
       simp [EqMin.of.Lt h_sub]
@@ -71,7 +71,7 @@ private lemma main
       rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength]
       ·
         have h_i := LeSub.of.Le_Add h_i
-        have h_i' := Lt.of.Le.Ne h_i (by simp_all [Ne.symm])
+        have h_i' := Lt.of.Le.et.Ne h_i (by simp_all [Ne.symm])
         have h_i'' := Sub.ge.One.of.Gt h_i'
         simp [EqMin.of.Lt h_sub]
         rw [GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0]
@@ -92,4 +92,4 @@ private lemma main
 
 
 -- created on 2025-06-21
--- updated on 2026-12-09
+-- updated on 2026-12-30

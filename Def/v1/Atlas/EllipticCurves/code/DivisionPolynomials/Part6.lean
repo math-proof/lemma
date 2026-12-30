@@ -12,7 +12,8 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
-public import Structure.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part4
+public import Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part5
+public import Structure.ShortWeierstrassCurve.VeluDeg2Data.VeluDeg2Isogeny.All_ImpEqS.EqMax_NatDegreeSubXCX₀_2.NeSubMulS.VeluDeg2Kernel
 open Polynomial
 open scoped Polynomial.Bivariate
 

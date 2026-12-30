@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part5

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.fkc_rqvanhove
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part7
+import all Def.StatisticalMechanics.Code.Walls.fkc_rqvanhove.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqbdd.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqbulkfraction
 public import Def.StatisticalMechanics.Code.Walls.fkc_rqvanhove.Part2

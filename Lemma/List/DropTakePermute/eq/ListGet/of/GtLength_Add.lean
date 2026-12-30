@@ -19,7 +19,7 @@ private lemma main
   simp at h
   rw [Rotate.eq.AppendDrop__Take.of.GeLength] at h
   ·
-    rw [EqDropAppend.of.Eq_Length] at h
+    rw [EqDropAppend.EqLength] at h
     ·
       rw [h]
       rw [TakeTake.eq.Take.of.Ge (by omega)]

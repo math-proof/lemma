@@ -5,7 +5,8 @@ import Instance.Data.Pi.Sub
 import Instance.LinearAlgebra.Matrix.EuclideanVec
 import Lemma.Real.Grad.eq.Stack
 import Instance.Analysis.SpecialFunctions.Exponential
-import Syntax.Analysis.Calculus.Gradient.Operators
+import Def.GradSugar.TermElabMExpr.Term.Term.Ident
+import Def.Delab
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Def.Function.Function

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part4
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
 public import Def.StatisticalMechanics.Code.FK.FKLimitsClose
 open MeasureTheory Filter Topology SimpleGraph Set

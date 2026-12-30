@@ -1,4 +1,4 @@
-import Lemma.Finset.Subset_Range.of.In_Conditionset
+import Lemma.Finset.Subset_Range.In_Conditionset
 open Finset Stirling.conditionset
 
 
@@ -14,7 +14,7 @@ private lemma main
   have hn : ∀ e ∈ (fun x : Fin k → Finset ℕ => Finset.univ.image x) '' Stirling.conditionset n k, ({n} : Finset ℕ) ∉ e := by
     rintro e ⟨x, hx, rfl⟩ hmem
     obtain ⟨i, -, hi⟩ := Finset.mem_image.mp hmem
-    have := Subset_Range.of.In_Conditionset hx i (hi ▸ Finset.mem_singleton_self n)
+    have := Subset_Range.In_Conditionset hx i (hi ▸ Finset.mem_singleton_self n)
     simp at this
   intro e1 h1 e2 h2 heq
   have := congrArg (fun s => Finset.erase s ({n} : Finset ℕ)) heq

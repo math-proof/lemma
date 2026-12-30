@@ -1,9 +1,11 @@
 module
+public import Def.v1.Atlas.LieGroups.code.GrothendieckGroupO.Part3
+public import Structure.v1.Atlas.LieGroups.code.GrothendieckGroupO
 public import Def.v1.Atlas.LieGroups.code.ProjectiveFunctors.Part7
-public import Theorem.Int.IsDirectSummand
 public import Theorem.Finset.EqMul_Mul.of.In_SimpleReflections
 public import Def.v1.Atlas.LieGroups.code.HeckeKL.Part9
-public import Structure.v1.Atlas.LieGroups.code.GrothendieckGroupO.Part3
+public import Def.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part3
+public import Structure.GrothendieckGroupBlock.Type.AddCommGroupCarrier.ModuleIntCarrier_ToAddCommMonoidInstACG.FunctionWWgCarrier.InjectiveDelta_w.Type
 set_option maxHeartbeats 1600000
 set_option linter.unusedSectionVars false
 
@@ -22,7 +24,7 @@ noncomputable section
 
 open scoped TensorProduct
 
-open ProjectiveFunctors Classical
+open ProjectiveFunctors Classical TriangularDecomposition
 
 universe u
 

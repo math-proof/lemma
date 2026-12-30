@@ -35,6 +35,15 @@ variable (R : Type) [CommRing R]
 /-- Excision at the level of abelian groups: after forgetting the
 `R`-module structure, the chain map `excisionPairChainMap` is a quasi-iso at
 degree `n`. -/
+theorem excisionPairChainMap_quasiIsoAt_forget₂ (X : TopCat.{0}) (K : Set X)
+    (U : TopologicalSpace.Opens X) (hK : K ⊆ ↑U) (n : ℕ) :
+    QuasiIsoAt (((forget₂ (ModuleCat.{0} R) AddCommGrpCat.{0}).mapHomologicalComplex
+      (ComplexShape.down ℕ)).map (excisionPairChainMap R X K U)) n := by sorry
+
+
+/-- Excision in `R`-modules: the chain map `excisionPairChainMap` is a
+quasi-iso at degree `n`, obtained from the abelian-group version by transport
+along the forgetful functor (which preserves homology). -/
 theorem excisionPairChainMap_quasiIsoAt (X : TopCat.{0}) (K : Set X)
     (U : TopologicalSpace.Opens X) (hK : K ⊆ ↑U) (n : ℕ) :
     QuasiIsoAt (excisionPairChainMap R X K U) n := by

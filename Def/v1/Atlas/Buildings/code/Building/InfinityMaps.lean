@@ -10,7 +10,9 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
+public import Theorem.v1.Atlas.Buildings.code.Building.Infinity
+public import Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part5
+public import Structure.AffineBuilding.SphericalSimplicialComplex.BuildingAtInfinity_Md.IsSphericalBuilding_Md.IsSimplicialComplex
 public import Def.v1.Atlas.Buildings.code.Building.Labels
 public import Mathlib.Data.NNReal.Basic
 public import Structure.v1.Atlas.Buildings.code.Building.InfinityMaps
@@ -21,7 +23,9 @@ set_option linter.unusedSectionVars false
 
 open AffineBuilding
 
-variable {V : Type} [DecidableEq V]
+open scoped Classical
+
+variable {V : Type}
 
 
 namespace AffineBuilding

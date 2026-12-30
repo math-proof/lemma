@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterFiveCurrentPairing.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReflectedMatchingCut
 public import Theorem.StatisticalMechanics.Code.Sharpness.GhostCurrentRep
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterFiveCurrentPairing.Part5

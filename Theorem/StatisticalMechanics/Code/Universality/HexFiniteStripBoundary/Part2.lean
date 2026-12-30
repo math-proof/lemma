@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripBoundary.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryIdentityClose.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexContourDefs.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteRegion.Part4

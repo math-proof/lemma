@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.SpliceST1
+import all Def.StatisticalMechanics.Code.OSSS.UBlockFactor
+import all Def.StatisticalMechanics.Code.Probability.ContinuousFKG.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.TailSelMPClose.Part2
 public import Instance.StatisticalMechanics.Code.OSSS.SpliceST1
 open scoped BigOperators ENNReal

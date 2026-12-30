@@ -1,4 +1,6 @@
 module
+import all Def.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part11
+import all Theorem.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part9
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Def.NumberTheory.QuadraticForms.ThreeSquares
 public import Theorem.Nat.QuadraticForms.ThreeSquares
@@ -6,6 +8,7 @@ public import Mathlib.Algebra.Quaternion
 public import Mathlib.Data.ZMod.ValMinAbs
 public import Mathlib.FieldTheory.Finite.Basic
 public import Instance.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part2
+public import Abbrev.MetaMathlibExt.Type.Nat
 
 
 public section

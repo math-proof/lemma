@@ -14,11 +14,11 @@ private lemma main
 -- given
   (i j : Fin n) :
 -- imply
-  (Tensor.eye (α := α) n)[i, j] = Bool.toNat (i = j) := by
+  (Tensor.eye (α := α) n)[i, j] = (i = j : Bool).toNat := by
 -- proof
   simp [Tensor.eye]
-  have hrow := EqGetStack.fin (fun i : Fin n => [j < n] (↑(Bool.toNat (i = j)) : Tensor α [])) i
-  have hcol := EqGetStack.fin (fun j : Fin n => (↑(Bool.toNat (i = j)) : Tensor α [])) j
+  have hrow := EqGetStack.fin (fun i : Fin n => [j < n] (↑((i = j : Bool).toNat) : Tensor α [])) i
+  have hcol := EqGetStack.fin (fun j : Fin n => (↑((i = j : Bool).toNat) : Tensor α [])) j
   simp [GetElem.getElem] at hrow hcol ⊢
   erw [hrow, hcol]
   rfl
@@ -29,7 +29,7 @@ private lemma ndarray
 -- given
   (i j : Fin n) :
 -- imply
-  (NDArray.eye (α := α) n)[i, j] = Bool.toNat (i = j) := by
+  (NDArray.eye (α := α) n)[i, j] = (i = j : Bool).toNat := by
 -- proof
   cases n with
   | zero => exact Fin.elim0 i
@@ -47,13 +47,13 @@ private lemma ndarray
     let k : Fin [N, N].prod := ⟨i.val * N + j.val, hklt⟩
     simp only [GetElem.getElem]
     change ((NDArray.eye (α := α) N).get ⟨i.val, _⟩).get ⟨j.val, _⟩ =
-      ↑(Bool.toNat (i = j))
+      ↑((i = j : Bool).toNat)
     apply ndarray_data_injective
     funext l
     fin_cases l
-    simp only [NDArray.get, List.tail_cons, List.prod_cons, List.prod_nil,
+    simp only [NDArray.get, NDArray.toVector, List.tail_cons, List.prod_cons, List.prod_nil,
       Nat.mul_one, Nat.add_zero]
-    change (NDArray.eye (α := α) N).data k = Bool.toNat (i = j)
+    change (NDArray.eye (α := α) N).data k = (i = j : Bool).toNat
     simp only [NDArray.eye]
     have hpair : finProdFinEquiv.symm (k.cast hprod) = (i, j) := by
       rw [finProdFinEquiv_symm_apply]
@@ -74,4 +74,4 @@ private lemma ndarray
 
 
 -- created on 2026-08-23
--- updated on 2026-12-14
+-- updated on 2026-12-30

@@ -4,7 +4,14 @@ public import Initialize.Tactic.Attr.Basic
 public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
 public import Lemma.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecInstances
-public import Abbrev.v1.Atlas.TensorCategories.code.VecInstances.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.VecInstances.Part2
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
+public import Instance.RigidCategory.Vec
+public import Instance.LeftRigidCategory.Vec
+public import Instance.LocallyFiniteCategory.Type.Vec
+public import Instance.MultitensorCategory.Type.Vec
+public import Instance.TensorCategory.Type.Vec
+public import Abbrev.VecInstances.SimeqEndTensorUnitMonoidalCategoryStructFGModuleCat.Type
 public import Def.v1.Atlas.TensorCategories.code.VecSemisimple
 public import Instance.HasFinitelyManySimples.FGModuleCat
 open CategoryTheory MonoidalCategory Limits Module VecSemisimple

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterGhostLift.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned.Part3
 open Finset
@@ -28,7 +29,7 @@ variable {W V : Type*} [Fintype W] [DecidableEq W]
 @[simp] theorem lpTwoGhostCoupling_base
     (J : Sym2 W -> Real) (h : W -> Real) (side : W -> Bool)
     (x y : W) :
-    lpTwoGhostCoupling J h side s(Sum.inl x, Sum.inl y) = J s(x, y) := rfl
+    lpTwoGhostCoupling J h side s(Sum.inl x, Sum.inl y) = J s(x, y) := by simp [lpTwoGhostCoupling]
 
 @[simp] theorem lpTwoGhostCoupling_star
     (J : Sym2 W -> Real) (h : W -> Real) (side : W -> Bool)

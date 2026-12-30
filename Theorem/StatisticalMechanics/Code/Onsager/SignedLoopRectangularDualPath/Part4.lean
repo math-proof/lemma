@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part2
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part3
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part4
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part5
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part6
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopTwoPointAudit
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopDisorderKacWard
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopCriticalWeight
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part6

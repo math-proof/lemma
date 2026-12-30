@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexWall3.Part4
@@ -28,10 +33,10 @@ open scoped BigOperators Real
 
 
 @[simp] theorem hexW2_prefixBridge_width (h0 : ℤ) (ts : List ℤ) (hone) :
-    (hexW2_prefixBridge h0 ts hone).width = hexW2_cutWidth h0 ts := rfl
+    (hexW2_prefixBridge h0 ts hone).width = hexW2_cutWidth h0 ts := by rfl
 
 @[simp] theorem hexW2_prefixBridge_content (h0 : ℤ) (ts : List ℤ) (hone) :
-    (hexW2_prefixBridge h0 ts hone).content = ts.take (hexW2_cutPos h0 ts) := rfl
+    (hexW2_prefixBridge h0 ts hone).content = ts.take (hexW2_cutPos h0 ts) := by rfl
 
 
 theorem hexW2_prefixBridge_reaches_legal (a : ℂ) (h0 : ℤ) (ts : List ℤ)

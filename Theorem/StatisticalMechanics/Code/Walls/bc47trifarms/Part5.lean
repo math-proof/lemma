@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc46funnelproof.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5

@@ -41,6 +41,8 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- Select one of the two original edge identities belonging to a transition. -/
 def transitionEdge {T : Type*} (transition : T → M.EdgeTransition) :
     T × Fin 2 → E

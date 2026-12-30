@@ -7,7 +7,8 @@ import Theorem.LinearAlgebra.Matrix.OfFun
 import Syntax.Term.Stack
 import Def.Matrix.Unexpander
 import Syntax.Term.Pow_Prod
-import Syntax.Analysis.Calculus.Gradient.Operators
+import Def.GradSugar.TermElabMExpr.Term.Term.Ident
+import Def.Delab
 import Def.Function.Function
 import Instance.Analysis.InnerProductSpace.EuclideanVec
 import Instance.Analysis.Real.Numbers

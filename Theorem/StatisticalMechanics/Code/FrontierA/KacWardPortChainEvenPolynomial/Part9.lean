@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part30
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part7
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part28
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part8
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part9
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part26
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part29
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part32
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStar.Part4
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part9
@@ -236,7 +246,7 @@ theorem kwOrderedSplitFinset_globalEven
   have hsumFin :
       (∑ q ∈ (kwOrderedDartPortSplitGraph G order).neighborFinset p,
         (if s(p, q) ∈ F then (1 : Fin 2) else 0)) = 0 := by
-    simpa only using hsumZ
+    simpa only using! hsumZ
   have hadjEq :
       (∑ q ∈ (kwOrderedDartPortSplitGraph G order).neighborFinset p,
         kwOrderedPortSplitAdjBit G order b y p q) =

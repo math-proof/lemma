@@ -11,7 +11,7 @@ import Lemma.Vector.GetRepeat.eq.Get_Mod.of.Lt_Mul
 import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.List.EqProdTakeSet__1.of.GtLength_0
-import Lemma.List.AddMul_ProdTail.lt.Mul_Prod.of.Lt_ProdTailSet.Lt.GtGet_0.GtLength_0
+import Lemma.List.AddMulAddMul_Get_0_ProdTail.lt.Mul_Prod.Lt_ProdTailSet_0Mul_Get.Lt.Lt_Get_0.GtLength_0
 import Lemma.List.ProdSet__MulGet.eq.Mul_Prod.of.GtLength
 open Tensor Vector List Bool Nat
 
@@ -67,7 +67,7 @@ private lemma main
             intro k
             have h_k := k.isLt
             simp at h_k
-            have h_lt_add := AddMul_ProdTail.lt.Mul_Prod.of.Lt_ProdTailSet.Lt.GtGet_0.GtLength_0 h_s r.isLt q.isLt h_k
+            have h_lt_add := AddMulAddMul_Get_0_ProdTail.lt.Mul_Prod.Lt_ProdTailSet_0Mul_Get.Lt.Lt_Get_0.GtLength_0 h_s r.isLt q.isLt h_k
             simp only [GetElem.getElem]
             rw [GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop.fin]
             have := GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop.fin
@@ -113,7 +113,7 @@ private lemma main
     apply EqProdTakeSet__1.of.GtLength_0 h_s
   ·
     rw [EqProdTakeSet__1.of.GtLength_0 h_s]
-    rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+    rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
     rw [EqGetSet.of.GtLength h_s]
 
 @[path, cast]

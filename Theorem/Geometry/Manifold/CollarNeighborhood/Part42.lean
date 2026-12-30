@@ -1,4 +1,8 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part6
+import all Def.Geometry.Manifold.CollarNeighborhood.Part33
+import all Def.Geometry.Manifold.CollarNeighborhood.Part34
+import all Def.Geometry.Manifold.CollarNeighborhood.Part36
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
@@ -24,6 +28,41 @@ open Filter Function Manifold Set WithLp
 open scoped ContDiff Manifold Topology
 
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
+
+private theorem collarExternalNegativeMap_continuous
+    {X : Type*} [TopologicalSpace X] {A : Set X} :
+    Continuous (collarExternalNegativeMap A) := by
+  exact Continuous.subtype_mk
+    ((continuous_subtype_val.comp continuous_fst).prodMk
+      (continuous_subtype_val.comp continuous_snd)) _
+
+private theorem collarExternalNegativeMap_isEmbedding
+    {X : Type*} [TopologicalSpace X] {A : Set X} :
+    Topology.IsEmbedding (collarExternalNegativeMap A) := by
+  apply Topology.IsEmbedding.of_comp collarExternalNegativeMap_continuous continuous_subtype_val
+  change Topology.IsEmbedding
+    (Prod.map (Subtype.val : A → X) (Subtype.val : Set.Ico (-2 : ℝ) 0 → ℝ))
+  exact Topology.IsEmbedding.subtypeVal.prodMap Topology.IsEmbedding.subtypeVal
+
+private theorem collarShiftInclusion_isEmbedding :
+    Topology.IsEmbedding collarShiftInclusion :=
+  by
+    apply Topology.IsEmbedding.inclusion
+    intro x hx
+    exact ⟨hx.1.trans' (by norm_num), hx.2⟩
+
+private theorem collarStripMap_isEmbedding
+    {X : Type*} [TopologicalSpace X] {A : Set X} :
+    Topology.IsEmbedding (collarStripMap A) := by
+  exact (collarExternalNegativeMap_isEmbedding (X := X) (A := A)).comp
+    (Topology.IsEmbedding.id.prodMap
+      (collarShiftInclusion_isEmbedding.comp collarShiftHomeomorph.isEmbedding))
+
+private theorem collarFiniteMap_continuous
+    {X : Type*} [TopologicalSpace X] [T2Space X] {A : Set X} (hA : IsClosed A)
+    (g : collarPreparedCover X A) (m : ℕ) : Continuous (collarFiniteMap hA g m) := by
+  exact (continuous_fst.comp continuous_subtype_val).comp
+    ((collarPartialPush hA g m).symm.continuous.comp collarStripMap_isEmbedding.continuous)
 
 theorem collarGluedMap_eq_finite
     {X : Type*} [TopologicalSpace X] [T2Space X] {A : Set X} (hA : IsClosed A)

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
 public import Theorem.StatisticalMechanics.Code.OSSS.ActiveEdgeDifferential.Part2
 open scoped BigOperators Classical
@@ -66,7 +71,7 @@ theorem activeBC_cross_one_sub_lower
       (FK.betaParams_lt_one J beta) hq0
   have hparam : I.prod (fun e => Real.exp (-(beta0 * J e.1))) <=
       I.prod (fun e => 1 - FK.betaParams J beta e.1) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro e he
       exact (Real.exp_pos _).le
     · intro e he

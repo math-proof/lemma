@@ -25,7 +25,7 @@ variable {R : Type*} [CommRing R]
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
 def DominantWeights (Δ : TriangularDecomposition R 𝔤)
-    (rd : PositiveRootData Δ) (chev : ChevalleyData Δ) : Set (Δ.𝔥 →ₗ[R] R) :=
+    (rd : TriangularDecomposition.PositiveRootData Δ) (chev : ChevalleyData Δ) : Set (Δ.𝔥 →ₗ[R] R) :=
   { γ | IsDominantIntegralWeight Δ rd chev γ }
 
 end

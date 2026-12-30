@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge
+import all Def.StatisticalMechanics.Code.Percolation.DisjointArmEndsProve.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc115severance.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc34ray.Part4

@@ -29,6 +29,7 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def bc70_star4 : SimpleGraph (Fin 4) :=
   SimpleGraph.fromEdgeSet {s(0, 1), s(0, 2), s(0, 3)}
 

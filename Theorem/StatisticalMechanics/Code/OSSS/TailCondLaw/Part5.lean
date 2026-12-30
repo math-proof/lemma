@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part4
+import all Def.StatisticalMechanics.Code.OSSS.TailCondLaw.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptCondReduction
 public import Def.StatisticalMechanics.Code.OSSS.TailCondLaw.Part4
 open scoped BigOperators ENNReal

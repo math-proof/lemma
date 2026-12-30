@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.ProjectionTheory.code.LinnikLargeSieve
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LinnikLargeSieve
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultiplicativeConvolution
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.MultiplicativeConvolution
 public import Def.v1.Atlas.ProjectionTheory.code.MultiplicativeConvolution
 
 @[expose] public section

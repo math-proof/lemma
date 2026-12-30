@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part5
@@ -31,7 +33,7 @@ noncomputable section
     (sixVertexOrientedDegreeTwoStrandSuccessor
       homega heta hdegree d).1 =
         sixVertexDegreeTwoStrandSuccessor hdegree d.1 :=
-  rfl
+  by rfl
 
 theorem sixVertexOrientedDegreeTwoStrandSuccessor_ne
     {T : EvenTorus} {omega eta : SixVertexArrows T}

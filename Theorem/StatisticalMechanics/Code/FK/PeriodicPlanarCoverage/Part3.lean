@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarDualPair.Part3
 public import Theorem.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part5
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
@@ -39,6 +41,7 @@ theorem PeriodicGraph.freeBufferedPairShell_le_wiredTwoPointSum
           Measure (ConfigSpace (Sym2 V)))
           (P.bufferedCylinder N
             (P.bufferedTwoPointEvent N xy.1 xy.2)) := by
+      unfold bufferedPairShell
       exact measure_biUnion_finset_le pairs fun xy =>
         P.bufferedCylinder N (P.bufferedTwoPointEvent N xy.1 xy.2)
     _ ≤ _ := by

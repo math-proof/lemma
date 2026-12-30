@@ -23,6 +23,7 @@ open HexWalk
 open scoped BigOperators
 
 
+@[expose]
 def HexHWContentHalf : Type :=
   {bs : List HexBridge // StrictDecreasingWidths bs}
 

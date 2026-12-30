@@ -38,6 +38,7 @@ private to this module.
 -/
 /-! ## CycleComplement -/
 /-- Sum of the degrees strictly after position zero and at most position `i`. -/
+@[expose]
 def cyclicPrefix {n : ℕ} (d : Fin n → ℕ) (i : Fin n) : ℕ :=
   ∑ j : Fin i.val,
     d ⟨j.val + 1, lt_of_le_of_lt (Nat.succ_le_of_lt j.isLt) i.isLt⟩

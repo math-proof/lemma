@@ -1,17 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Syntax.Order.Sup
-import Def.v1.Atlas.BooleanFunctions.code.UniqueGames.Part8
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Syntax.Order.Sup
+public import Def.v1.Atlas.BooleanFunctions.code.UniqueGames.Part8
 open UniqueGames
 open Finset
 open MaxCut
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [fractionSatisfied_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/UniqueGames.lean)
 -/
 @[path]
-private lemma fractionSatisfied_le_one
+private lemma main
   [DecidableEq V]
   [DecidableEq W]
   {k : ℕ}
@@ -39,7 +42,7 @@ private lemma bddAbove_fractionSatisfied
 -- imply
   sup[labeling : Labeling V W k] fractionSatisfied game labeling < ∞ :=
 -- proof
-  ⟨1, fun _ ⟨lab, hlab⟩ => hlab ▸ fractionSatisfied_le_one (game := game) (labeling := lab)⟩
+  ⟨1, fun _ ⟨lab, hlab⟩ => hlab ▸ main (game := game) (labeling := lab)⟩
 
 
 /--
@@ -124,4 +127,11 @@ private lemma longCode_MIS_stabBound
     linarith
 
 
+/--
+[fractionSatisfied_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/UniqueGames.lean)
+-/
+public abbrev Bool.Atlas.v1.BooleanFunctions.code.UniqueGames.fractionSatisfied_le_one := @_root_.main
+
+
 -- created on 2026-10-23
+-- updated on 2026-12-29

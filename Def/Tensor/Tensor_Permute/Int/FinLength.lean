@@ -1,5 +1,7 @@
 module
 public import Def.Tensor.Tensor_Append_Rotate_SubMin_Length_1.Nat
+public import Def.Tensor.Tensor
+public import Def.FunctionFinProd.FunctionFinProdPermute.Int.FinLength
 @[expose] public section
 open Bool Nat Int List Lean Tensor
 
@@ -56,3 +58,8 @@ def NDArray.permute (X : NDArray α s) (i : Fin s.length) (d : ℤ) : NDArray α
         ⟨X.data.splitAt (i + 1)⟩
       ⟨cast (by simp_all [NegSucc.eq.NegCoeAdd_1])
         (rows.permuteTail (d + 2)).data.flatten⟩
+
+/-- Move axis `i` by signed offset `d` using row-major indexing. -/
+def Torch.Tensor.permute {α : Type _} {s : List Nat} (X : Torch.Tensor α s) (i : Fin s.length) (d : Int) :
+    Torch.Tensor α (s.permute i d) :=
+  ⟨(X.data ∘ s.equivFin.symm).permute i d ∘ (s.permute i d).equivFin⟩

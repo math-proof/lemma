@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.IndexedEdgeLumping
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2
 public import Def.StatisticalMechanics.Code.FK.IndexedEdgeLumping
 open Finset

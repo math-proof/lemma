@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part10
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part10
@@ -474,10 +475,10 @@ p2m_open_scoped "Classical P2MW.S_NumberField_exists_completedDedekindZeta_packa
 variable (K : Type) [Field K] [NumberField K]
 
 @[scoped simp] theorem placeOf_inl (w : {w : InfinitePlace K // IsReal w}) :
-    gapsw80_t4_placeOf K (Sum.inl w) = (w : InfinitePlace K) := rfl
+    gapsw80_t4_placeOf K (Sum.inl w) = (w : InfinitePlace K) := by rfl
 
 @[scoped simp] theorem placeOf_inr (p : {w : InfinitePlace K // IsComplex w} × Fin 2) :
-    gapsw80_t4_placeOf K (Sum.inr p) = (p.1 : InfinitePlace K) := rfl
+    gapsw80_t4_placeOf K (Sum.inr p) = (p.1 : InfinitePlace K) := by rfl
 
 end Gapsw80T4MultiVarIdealThetaTransformation
 end FLT

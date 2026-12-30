@@ -1,5 +1,5 @@
 import Lemma.List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
-import Lemma.Int.Add_ToNatNeg.eq.ToNatSub.of.Le_0
+import Lemma.Int.AddToNatNeg.eq.ToNatSub.Le_0
 import Lemma.Nat.EqMax.of.Ge
 import Lemma.Int.GeNeg_0.of.Le_0
 open List Int Nat
@@ -17,7 +17,7 @@ private lemma main
   s.permute i d = s.take (s.length - (1 - d).toNat) ++ (s.drop (s.length - (1 - d).toNat)).rotate ((1 - d).toNat ⊓ s.length - 1) := by
 -- proof
   have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h_i (-d).toNat
-  rw [Add_ToNatNeg.eq.ToNatSub.of.Le_0 h_d] at this
+  rw [AddToNatNeg.eq.ToNatSub.Le_0 h_d] at this
   simp [EqMax.of.Ge (GeNeg_0.of.Le_0 h_d)] at this
   simp [← this]
 

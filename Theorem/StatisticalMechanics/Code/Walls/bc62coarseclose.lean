@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part3
+import all Def.StatisticalMechanics.Code.Foundations.Ergodicity
+import all Def.StatisticalMechanics.Code.Lattice.PlanarTopology
+import all Def.StatisticalMechanics.Code.Percolation.DisjointArmEndsProve.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc61coarsebox.Part5
 public import Theorem.StatisticalMechanics.Code.Walls.bc49finiteenergy

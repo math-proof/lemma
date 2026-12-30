@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part41
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part41
@@ -506,7 +507,7 @@ variable (K : Type) [Field K] [NumberField K]
 theorem gapsw80_t9_constK_def :
     gapsw80_t9_constK K = (torsionOrder K : ℂ)
       / ((2:ℂ) ^ (nrRealPlaces K + nrComplexPlaces K - 1)
-          * (nK K : ℂ) * (regulator K : ℂ)) := rfl
+          * (nK K : ℂ) * (regulator K : ℂ)) := by rfl
 
 theorem gapsw80_t9_constK_ne_zero : gapsw80_t9_constK K ≠ 0 := by
   refine div_ne_zero ?_ (mul_ne_zero (mul_ne_zero ?_ ?_) ?_)

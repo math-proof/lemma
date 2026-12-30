@@ -1,3 +1,5 @@
+import Lemma.Tensor.EqGetStack
+import Lemma.Tensor.Sum_0.eq.Sum_Get
 import Lemma.Tensor.EqStack_0'0
 import Lemma.Tensor.EqSum0_0
 import Lemma.Tensor.SEqAddS.of.SEq.SEq
@@ -69,45 +71,25 @@ private lemma ndarray_Comm
   ([i : m] ([j : n] f i j).sum 0).sum 0 =
     ([j : n] ([i : m] f i j).sum 0).sum 0 := by
 -- proof
-  induction m generalizing n s with
-  | zero =>
-    apply Eq.trans (Sum.eq.Zero.ndarray _)
-    symm
-    apply (SumStack.of.All_Eq.ndarray
-      (X := fun j => ([i : 0] f i j).sum 0)
-      (Y := fun _ => (0 : NDArray α s))
-      (fun _ => Sum.eq.Zero.ndarray _)).trans
-    erw [EqStack_0'0.ndarray s n, EqSum0_0.ndarray (n :: s) 0]
-    rfl
-  | succ m ih =>
-    erw [SumStack.eq.AddSumSStack.ndarray_fin (n := m) (k := 1)
-      (X := fun i : Fin (m + 1) => ([j : n] f i j).sum 0)]
-    rw [ih]
-    have h_all : ∀ j : Fin n, ([i : m + 1] f i j).sum 0 =
-        (let lhs : NDArray α s := ([i : m] f ⟨i, by omega⟩ j).sum 0
-         let rhs : NDArray α s := ([i : 1] f ⟨m + i, by omega⟩ j).sum 0
-         lhs + rhs) := by
-      intro j
-      exact SumStack.eq.AddSumSStack.ndarray_fin (n := m) (k := 1) (X := fun i => f i j)
-    have h_sum := SumStack.of.All_Eq.ndarray
-      (X := fun j => ([i : m + 1] f i j).sum 0)
-      (Y := fun j =>
-        let lhs : NDArray α s := ([i : m] f ⟨i, by omega⟩ j).sum 0
-        let rhs : NDArray α s := ([i : 1] f ⟨m + i, by omega⟩ j).sum 0
-        lhs + rhs) h_all
-    symm
-    apply h_sum.trans
-    erw [Sum_Add.eq.AddSumS.ndarray
-      (A := fun j => ([i : m] f ⟨i, by omega⟩ j).sum 0)
-      (B := fun j => ([i : 1] f ⟨m + i, by omega⟩ j).sum 0)]
-    congr 1
-    apply (SumStack.of.All_Eq.ndarray
-      (X := fun j => ([i : 1] f ⟨m + i, by omega⟩ j).sum 0)
-      (Y := fun j => f ⟨m, by omega⟩ j)
-      (fun j => EqSumStack.ndarray_fn (fun i : Fin 1 => f ⟨m + i, by omega⟩ j))).trans
-    exact (EqSumStack.ndarray_fn
-      (fun i : Fin 1 => ([j : n] f ⟨m + i, by omega⟩ j).sum 0)).symm
+  have sum_stack {k : ℕ} (g : Fin k → NDArray α s) :
+    ([i : k] g[i]).sum 0 = ∑ i : Fin k, g[i] := by
+    rw [Sum_0.eq.Sum_Get.ndarray]
+    apply Finset.sum_congr rfl
+    intro i _
+    exact EqGetStack.ndarray g i
+  simp only [GetElem.getElem] at sum_stack
+  refine (sum_stack (fun i => ([j : n] f i j).sum 0)).trans ?_
+  refine Eq.trans ?_ (sum_stack (fun j => ([i : m] f i j).sum 0)).symm
+  refine Eq.trans ?_ ((Finset.sum_comm (s := Finset.univ) (t := Finset.univ) (f := f)).trans ?_)
+  ·
+    apply Finset.sum_congr rfl
+    intro i _
+    exact sum_stack (f i)
+  ·
+    apply Finset.sum_congr rfl
+    intro j _
+    exact (sum_stack (fun i => f i j)).symm
 
 
 -- created on 2026-07-23
--- updated on 2026-12-25
+-- updated on 2026-12-29

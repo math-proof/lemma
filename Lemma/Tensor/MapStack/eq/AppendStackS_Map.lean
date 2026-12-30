@@ -1,5 +1,6 @@
 import Lemma.Tensor.MapStack.eq.Stack_Map
 import Lemma.Tensor.Stack.eq.AppendStackS
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 
 

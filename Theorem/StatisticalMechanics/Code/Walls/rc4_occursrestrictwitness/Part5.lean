@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part4
+import all Def.StatisticalMechanics.Code.Walls.rc4_occursrestrictwitness.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc4_occursrestrictwitness.Part5
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_core.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter.Part3

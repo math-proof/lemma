@@ -15,7 +15,7 @@ PowerSort policy, final collapse, cleanup, and the complete listsort evaluator.
 -/
 
 
-namespace CPythonListsort
+namespace CPythonListsort.OccurrenceErasureScan
 
 universe u v
 
@@ -73,4 +73,4 @@ def listSortScanAfterCount? {kappa : Type u} (fuel : Nat)
     listSortScanAfterExtension? fuel state lo remaining reverse inputSize
       extended.2.1 extended.2.2
 
-end CPythonListsort
+end CPythonListsort.OccurrenceErasureScan

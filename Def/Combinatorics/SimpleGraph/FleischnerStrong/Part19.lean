@@ -41,7 +41,10 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*}
+
 /-- Select one edge identity from a parallel pair. -/
+@[expose]
 def ParallelPair.edge {M : EdgeIndexedMultigraph V E}
     (p : M.ParallelPair) : Fin 2 → E :=
   fun i ↦ if i = 0 then p.first else p.second

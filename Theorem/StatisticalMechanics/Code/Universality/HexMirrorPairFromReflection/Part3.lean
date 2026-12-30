@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexConnClosed
+import all Def.StatisticalMechanics.Code.Universality.HexMirrorPairFromReflection.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexMirrorPairedBoundary
 public import Theorem.StatisticalMechanics.Code.Universality.HexPairedBoundaryNormalized
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexMirrorPairFromReflection.Part2

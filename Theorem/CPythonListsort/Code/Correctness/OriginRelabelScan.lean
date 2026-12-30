@@ -1,5 +1,6 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Correctness/OriginRelabelScan.lean -/
 module
+public import Lemma.List.Atlas.CPythonListsort.Code.Correctness.OriginRelabelInvolutive
 
 public import Structure.CPythonListsort.Code.Correctness.OriginRelabelMerges
 public import Structure.CPythonListsort.Code.Correctness.ScanLoopCorrectness

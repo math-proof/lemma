@@ -45,7 +45,7 @@ private lemma main
       have hne : Valued.v (algebraMap K₀ K a - algebraMap K₀ K a₀) ≠ Valued.v (z - algebraMap K₀ K a₀) := by
         obtain ⟨k, hk⟩ := hval (a - a₀) (sub_ne_zero.2 haa)
         rw [← map_sub, hk]; exact (ha₀ k).symm
-      have e : z - algebraMap K₀ K a = (z - algebraMap K₀ K a₀) - (algebraMap K₀ K a - algebraMap K₀ K a₀) := by ring
+      have e : z - algebraMap K₀ K a = z - algebraMap K₀ K a₀ - (algebraMap K₀ K a - algebraMap K₀ K a₀) := by ring
       rcases lt_or_gt_of_ne hne with h | h
       · rw [e, Valuation.map_sub_eq_of_lt_left _ h]
       ·
@@ -106,7 +106,7 @@ private lemma main
           Valuation.map_neg, hj]
       calc m ≤ max (Valued.v z) (Valued.v (algebraMap K₀ K a₀)) := Valuation.map_sub _ _ _
         _ ≤ q⁻¹ ^ n := max_le hz1 hva₀
-        _ = q ^ (-(n : ℤ)) := by rw [zpow_neg, zpow_natCast, inv_pow]
+        _ = q ^ -(n : ℤ) := by rw [zpow_neg, zpow_natCast, inv_pow]
         _ < q ^ (-(n : ℤ) - 1) := hanti (by linarith)
     obtain ⟨k, hk, hkmax⟩ := Int.exists_greatest_of_bdd (P := fun k => m < q ^ k)
       ⟨n, fun k hk => by

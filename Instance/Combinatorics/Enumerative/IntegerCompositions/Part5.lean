@@ -1,7 +1,8 @@
 module
 public import Mathlib
-public import Abbrev.Combinatorics.Enumerative.IntegerCompositions.Part2
+public import Instance.Combinatorics.Enumerative.IntegerCompositions.Part4
 public import Instance.Inhabited.WeakComposition
+public import Abbrev.AlgebraicCombinatorics.Type
 open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
 public section

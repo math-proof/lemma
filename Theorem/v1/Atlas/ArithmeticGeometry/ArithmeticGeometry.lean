@@ -133,7 +133,13 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.EllipticCurves.Part7
 public import Def.v1.Atlas.ArithmeticGeometry.code.FaltingsTheorem.Part2
 public import Def.v1.Atlas.ArithmeticGeometry.code.FiniteFields
 public import Instance.v1.Atlas.ArithmeticGeometry.code.FunctionFieldEquiv.Part4
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part3
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.FieldTheory.SeparableClosure
+public import Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part9
+public import Abbrev.Type.WeierstrassCurve.Type
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.GaloisPlaceHelper
 public import Structure.v1.Atlas.ArithmeticGeometry.code.GenusBaseExtension
 public import Def.v1.Atlas.ArithmeticGeometry.code.GenusOnePlaneCubic

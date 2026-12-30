@@ -15,7 +15,7 @@ private lemma main
   ∑ n ∈ (Range a b 2).toFinset, f n = ∑ n ∈ Finset.Ico (a / 2) (b / 2), f (2 * n + 1) := by
 -- proof
   have h1 : a % 2 = 1 := Mod_2.eq.One.of.Odd h
-  have h_sign : sign (2 : ℤ) = 1 := EqSign_1.of.Gt_0 (by decide)
+  have h_sign : sign (2 : ℤ) = 1 := EqSign_1.Gt_0 (by decide)
   have h_range1 : ∀ x : ℤ, x ∈ Range a b 1 ↔ a ≤ x ∧ x < b := by
     intro x
     have hx : x ∈ Range a b 1 ↔

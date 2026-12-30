@@ -5,7 +5,7 @@ public import Mathlib.Topology.PartitionOfUnity
 public import Theorem.Geometry.Manifold.CollarNeighborhood.Part10
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean -/
 /-

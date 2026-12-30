@@ -10,7 +10,9 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
+public import Theorem.v1.Atlas.Buildings.code.Building.Infinity
+public import Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part5
+public import Structure.AffineBuilding.SphericalSimplicialComplex.BuildingAtInfinity_Md.IsSphericalBuilding_Md.IsSimplicialComplex
 public import Theorem.Set.PointsAtInfinity.of.Vertices
 public import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
 public import Def.v1.Atlas.Buildings.code.Building.Labels

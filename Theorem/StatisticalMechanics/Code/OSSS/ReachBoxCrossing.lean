@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentBoxCrossing.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentBoxCrossing.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentBoxCrossing.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part7
 open scoped BigOperators

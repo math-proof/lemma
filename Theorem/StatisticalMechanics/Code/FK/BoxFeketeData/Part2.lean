@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoxFeketeData
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.UniformBulkDeviation.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKPressureDeriv.Part4

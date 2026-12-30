@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneJoinedArms
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneInfiniteArm
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStripUnion
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneJoinedArms
@@ -31,9 +35,7 @@ variable {V : Type*} [DecidableEq V] [Countable V]
   | cons y l ih =>
       have h' : G.Adj x y ∧ List.IsChain G.Adj (y :: l) := by
         simpa only [List.isChain_cons_cons] using h
-      simp only [walkOfChain, SimpleGraph.Walk.support_cons]
-      congr 1
-      exact ih y _
+      exact congrArg (List.cons x) (ih y h'.2)
 
 
 theorem PeriodicGraph.connectedWithinSet_exists_openSubgraphWalk

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc37armadj
+import all Def.StatisticalMechanics.Code.Walls.bc37armadj.Part4
+import all Def.StatisticalMechanics.Code.Percolation.ForestColouringClose2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -45,7 +48,7 @@ theorem bc37_downArmSelector_of_armForestRooting (ω : ConfigSpace (Sym2 (Site d
   intro x hxbox htri y hybox htriy hxy hconn hlt
   obtain ⟨hdown, hbetween⟩ := hplace x hxbox htri y hybox htriy hxy hconn hlt
   
-  exact bkfl_arms_separate ω hbetween hdown (bkfl_inArm_self ω y (b x))
+  exact fun hc => hbetween (hdown.trans hc)
 
 
 theorem bc37_selfDownArm_of_armForestRooting (ω : ConfigSpace (Sym2 (Site d))) (n : ℕ)

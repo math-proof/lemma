@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose
+import all Def.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter
+import all Def.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_slabcardallisbridge
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_cardformiffinter

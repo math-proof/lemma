@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose
 public import Theorem.StatisticalMechanics.Code.FK.FKMixingUpperClose.Part5
 public import Theorem.StatisticalMechanics.Code.FK.CylinderDecayClose.Part6
 public import Theorem.StatisticalMechanics.Code.FK.MonotoneVolumeLimit
@@ -29,7 +30,7 @@ variable {d : ℕ}
 
 
 theorem ftb_fmu_eq_cdc_multiOpen (T : Finset (Sym2 (Site d))) :
-    fmu_multiOpen T = cdc_multiOpenEvent T := rfl
+    fmu_multiOpen T = cdc_multiOpenEvent T := by rfl
 
 
 theorem ftb_boxMass_multiOpen_tendsto_wired (T : Finset (Sym2 (Site d)))

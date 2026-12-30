@@ -28,6 +28,7 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 variable (bdry : V → Prop) [DecidablePred bdry]
 
 
+@[expose]
 noncomputable def pottsBoundaryProbWired
     (q : Nat) (b : Fin q) (beta J : Real) (x : V) : Real :=
   ∑ sigma : V → Fin q,

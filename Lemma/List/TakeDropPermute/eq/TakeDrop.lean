@@ -50,7 +50,7 @@ private lemma main
     rw [Permute.of.Add.ge.SubLength_1 (by omega)] at this ⊢
     rw [EqTake.of.LeLength (by rw [List.length_drop, List.length_permute])] at this
     rw [this]
-    rw [Drop.eq.Nil.of.LeLength (i := i + d + 1) (by omega)]
+    rw [EqDrop.LeLength (i := i + d + 1) (by omega)]
     simp
     rw [EqMin.of.Ge (by simp; omega)]
     rw [EqTake.of.LeLength (n := s.length - i) (by simp)]

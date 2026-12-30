@@ -105,7 +105,7 @@ private lemma ndarray
         have h_prod : (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) = s.prod := by
           simp [Mul_Mul.eq.MulMul.comm]
           rw [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength h]
-        have hd := GtLengthInsertIdxEraseIdx.of.GtLength h 1
+        have hd := Lt_LengthInsertIdxEraseIdx.GtLength h 1
         have hget : ((s.eraseIdx d).insertIdx d 1)[d]'hd = 1 := by simp
         have hx : s[d] * ((s.eraseIdx d).insertIdx d 1)[d]'hd = s[d] := by
           rw [hget, mul_one]

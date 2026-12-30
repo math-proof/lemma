@@ -16,7 +16,7 @@ public import Def.Data.Tensor.Reshape
 public import Def.Data.Tensor.Unsqueeze
 public import Def.Data.Tensor.Repeat
 public import Notation.Data.Tensor.Permute
-public import Def.Data.Tensor.Item
+public import Def.Tensor.Type
 public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.VStack
 public import Def.Slice.FunFinS.Nat
@@ -25,37 +25,20 @@ public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Lemma.Nat.LtAddS.is.Lt
 public import Lemma.Nat.MulMul.eq.Mul_Mul
 public import Lemma.List.MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq
-public import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
+public import Lemma.List.HeadD.eq.Get_0.GtLength_0
 public import Lemma.List.LengthDrop_1.ge.Sub_1.of.GeLength.Gt_1
-public import Lemma.List.GtLength_0.of.Cons.in.CartesianProduct
-public import Lemma.List.EqCons_Tail.of.GtLength_0
+public import Lemma.List.GtLength_0.In_CartesianProduct
+public import Lemma.List.EqConsGet_0Tail.GtLength_0
 public import Lemma.List.LengthTake.gt.Zero.of.LengthTake.gt.Zero
-public import Lemma.List.In_CartesianProduct.of.In_CartesianProductCons
+public import Lemma.List.In_CartesianProduct.In_CartesianProductCons
 public import Lemma.List.Lt.of.In_CartesianProductCons
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 public import Lemma.Tensor.GtLength_0.of.GtLength_0
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength
+public import Def.Tensor.Tensor_Tail.FinLength
 @[expose] public section
 open Bool Nat Int List Tensor
 
-
-def Tensor.get (X : Tensor α s) (i : Fin X.length) : Tensor α s.tail :=
-  have h_i := i.isLt
-  have h_GtLength_0 := GtLength_0.of.GtLength_0 (X := X) (by linarith)
-  have h_EqHeadD := HeadD.eq.Get_0.of.GtLength_0 h_GtLength_0 1
-  have := (Get_0.eq.Length.of.GtLength_0 h_GtLength_0 X)
-  X.toVector[i]
-
-def NDArray.get (X : NDArray α s) (i : Fin X.length) : NDArray α s.tail :=
-  match s with
-  | [] => Fin.elim0 i
-  | n :: s' =>
-    ⟨fun j =>
-      have h : i.val < n := by simpa [NDArray.length] using i.isLt
-      X.data ⟨i.val * s'.prod + j.val, by
-        apply Nat.lt_of_lt_of_le _ (Nat.mul_le_mul_right _ (Nat.succ_le_of_lt h))
-        rw [Nat.succ_mul]
-        exact Nat.add_lt_add_left j.isLt _⟩⟩
 
 /--
 Represents a mathematical object with indices.
@@ -66,10 +49,10 @@ def Tensor.getElem (base : Tensor α s) (indices : List ℕ) (h : indices ∈ (s
   | .nil =>
     base
   | index :: indices =>
-    have h_pos := GtLength_0.of.Cons.in.CartesianProduct h
+    have h_pos := GtLength_0.In_CartesianProduct h
     have h_pos := LengthTake.gt.Zero.of.LengthTake.gt.Zero h_pos
-    have h_in : index :: indices ∈ (s[0] :: s.tail.take indices.length).cartesianProduct := by rwa [← EqCons_Tail.of.GtLength_0 h_pos] at h
-    have h := In_CartesianProduct.of.In_CartesianProductCons h_in
+    have h_in : index :: indices ∈ (s[0] :: s.tail.take indices.length).cartesianProduct := by rwa [← EqConsGet_0Tail.GtLength_0 h_pos] at h
+    have h := In_CartesianProduct.In_CartesianProductCons h_in
     have := Lt.of.In_CartesianProductCons h_in
     cast (by simp) (getElem (base.get ⟨index, by rwa [Length.eq.Get_0.of.GtLength_0 h_pos base]⟩) indices h)
 

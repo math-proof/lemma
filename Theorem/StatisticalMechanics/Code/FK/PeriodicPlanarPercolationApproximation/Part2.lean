@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarParameterMonotonicity.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation
 open Filter MeasureTheory Set SimpleGraph Topology
@@ -19,7 +21,7 @@ namespace StatMech.FK.PeriodicPlanar
 variable {V : Type*} [DecidableEq V]
 
 @[simp] theorem PeriodicGraph.bufferedRoot_val (P : PeriodicGraph V) (n : Nat) :
-    (P.bufferedRoot n : V) = P.root := rfl
+    (P.bufferedRoot n : V) = P.root := by rfl
 
 
 end StatMech.FK.PeriodicPlanar

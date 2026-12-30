@@ -14,7 +14,7 @@ public import Theorem.Algebra.Lie.WittMultigradedDimension.Part2
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Lie/WittMultigradedDimension.lean -/
 /-

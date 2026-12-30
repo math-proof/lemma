@@ -49,10 +49,10 @@ noncomputable abbrev SetTheory.Set.prod_associator (X Y Z:Set) : (X ×ˢ Y) ×ˢ
 /-- Connections with Mathlib's {name}`Set.pi` -/
 noncomputable abbrev SetTheory.Set.iProd_equiv_pi (I:Set) (X: I → Set) :
     iProd X ≃ Set.pi .univ (fun i:I ↦ ((X i):_root_.Set Object)) where
-  toFun t := ⟨fun i ↦ ((mem_iProd _).mp t.property).choose i, by simp⟩
+  toFun t := ⟨fun i ↦ ((mem_iProd (X := X) _).mp t.property).choose i, by simp⟩
   invFun x :=
-    ⟨tuple fun i ↦ ⟨x.val i, by have := x.property i; simpa⟩, by apply tuple_mem_iProd⟩
-  left_inv t := by ext; rw [((mem_iProd _).mp t.property).choose_spec, tuple_inj]
+    ⟨tuple (X := X) fun i ↦ ⟨x.val i, by have := x.property i; simpa⟩, by apply tuple_mem_iProd⟩
+  left_inv t := by ext; rw [((mem_iProd (X := X) _).mp t.property).choose_spec, tuple_inj]
   right_inv x := by
     ext; dsimp
     generalize_proofs _ h

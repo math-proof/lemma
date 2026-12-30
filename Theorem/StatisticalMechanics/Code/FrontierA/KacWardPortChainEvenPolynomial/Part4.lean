@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part25
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part26
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part27
+import all Def.StatisticalMechanics.Code.Ising.KWSelfDuality
+import all Def.StatisticalMechanics.Code.Ising.KWSelfDuality.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part32
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStar.Part4
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part4
@@ -35,7 +44,7 @@ theorem kw_externalPortBits_sum_eq_neighbor_sum
         ∑ d : KWOutgoingDart (G := G) v, b.1 d.1 := by
       simpa only [kwExternalPortBits, kwDartOfPort, kwDartPortEquiv,
         Equiv.trans_apply, Equiv.sigmaCongrRight_apply,
-        Equiv.sigmaFiberEquiv_apply] using
+        Equiv.sigmaFiberEquiv_apply] using!
           (Equiv.sum_comp
             (Fintype.equivFin (KWOutgoingDart (G := G) v)).symm
             (fun d : KWOutgoingDart (G := G) v => b.1 d.1))
@@ -73,7 +82,7 @@ theorem kwDartEdgeBitsFinset_even_iff
       (fun edge => kwDartEdgeBitValue G b edge = 1) v
     change ((incCount (kwDartEdgeBitsFinset G b) v : ℕ) : ZMod 2) = _ at hsum
     rw [hcast] at hsum
-    simpa only [kw_zmod2_indicator_eq] using hsum.symm
+    simpa only [kw_zmod2_indicator_eq] using! hsum.symm
   · intro hport v
     apply even_iff_two_dvd.mpr
     apply (CharP.cast_eq_zero_iff (ZMod 2) 2 _).mp
@@ -85,7 +94,7 @@ theorem kwDartEdgeBitsFinset_even_iff
       (fun edge => kwDartEdgeBitValue G b edge = 1) v
     change ((incCount (kwDartEdgeBitsFinset G b) v : ℕ) : ZMod 2) = _ at hsum
     rw [hsum]
-    simpa only [kw_zmod2_indicator_eq] using hneighbor
+    simpa only [kw_zmod2_indicator_eq] using! hneighbor
 
 
 end StatMech.FrontierA

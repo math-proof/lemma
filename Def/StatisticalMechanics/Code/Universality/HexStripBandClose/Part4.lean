@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexStripWindingClose
+import all Def.StatisticalMechanics.Code.Universality.HexStripBandClose.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexStripBandClose.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripWindingClose.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4

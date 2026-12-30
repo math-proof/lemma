@@ -26,9 +26,8 @@ private lemma εδ
     refine ⟨δ, hδ, fun x hx hxδ => ?_⟩
     simpa [Real.dist_eq] using H x ⟨abs_pos.mpr (sub_ne_zero.mpr (Set.mem_compl_singleton_iff.mp hx)), by simpa [Real.dist_eq] using hxδ⟩
 
-
 @[path, comm, mp, mpr]
-private lemma εδ.pos
+private lemma εδPos
 -- given
   (f : ℝ → ℝ)
   (x₀ a : ℝ) :
@@ -50,9 +49,8 @@ private lemma εδ.pos
     have hx' := sub_pos.mpr (Set.mem_Ioi.mp hx)
     simpa [Real.dist_eq] using H x ⟨hx', by simpa [Real.dist_eq, abs_of_pos hx'] using hxδ⟩
 
-
 @[path, comm, mp, mpr]
-private lemma εδ.neg
+private lemma εδNeg
 -- given
   (f : ℝ → ℝ)
   (x₀ a : ℝ) :
@@ -76,9 +74,8 @@ private lemma εδ.neg
     have hx' := sub_pos.mpr hxlt
     simpa [Real.dist_eq] using H x ⟨hx', by simpa [Real.dist_eq, abs_of_neg (sub_neg.mpr hxlt)] using hxδ⟩
 
-
 @[path, comm, mp, mpr]
-private lemma εN.pos
+private lemma εNPos
   [LinearOrder α]
   [Zero α]
   [One α]
@@ -105,9 +102,8 @@ private lemma εN.pos
     refine ⟨N, fun x hx => ?_⟩
     simpa [Real.dist_eq] using H x hx
 
-
 @[path, comm, mp, mpr]
-private lemma εN.neg
+private lemma εNNeg
   [AddCommGroup α]
   [LinearOrder α]
   [IsOrderedAddMonoid α]
@@ -139,4 +135,4 @@ private lemma εN.neg
 
 
 -- created on 2020-04-03
--- updated on 2026-10-26
+-- updated on 2026-12-29

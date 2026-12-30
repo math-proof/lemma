@@ -20,7 +20,8 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.Data.Nat.Prime.Basic
-public import Abbrev.v1.Atlas.EllipticCurves.code.FiniteFields.Part2
+public import Theorem.v1.Atlas.EllipticCurves.code.FiniteFields
+public import Abbrev.Type.Nat.Nat
 
 public section
 

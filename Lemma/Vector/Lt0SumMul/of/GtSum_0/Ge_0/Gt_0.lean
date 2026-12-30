@@ -1,4 +1,4 @@
-import Lemma.Finset.GtSumS.of.Any_Gt.All_Ge
+import Lemma.Finset.GtSumS.Any_Gt.All_Ge
 import Lemma.Nat.Lt0Mul.of.Gt_0.Gt_0
 import Lemma.Vector.Le0Mul.of.Ge_0.Ge_0
 import Lemma.Vector.Sum.eq.Sum_Get
@@ -50,7 +50,7 @@ private lemma main
     apply Finset.sum_eq_zero fun k _ => hY0 k
   obtain ⟨k, hk⟩ := h_gt
   rw [Sum.eq.Sum_Get]
-  have hpos := GtSumS.of.Any_Gt.All_Ge
+  have hpos := GtSumS.Any_Gt.All_Ge
     (x := fun i => (X * Y)[i])
     (y := fun _ => 0)
     (fun i _ => by simpa [GetElem.getElem, EqGet0_0.fin] using h_XY_ge i)
@@ -95,7 +95,7 @@ private lemma Fun
     apply Finset.sum_eq_zero fun k _ => hY0 k
   obtain ⟨k, hk⟩ := h_gt
   rw [Sum.eq.Sum_Get.fun]
-  have hpos := GtSumS.of.Any_Gt.All_Ge
+  have hpos := GtSumS.Any_Gt.All_Ge
     (x := fun i => (X * Y)[i])
     (y := fun _ => 0)
     (fun i _ => h_XY_ge i)

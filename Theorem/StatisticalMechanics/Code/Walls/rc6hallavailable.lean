@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part5
+import all Def.StatisticalMechanics.Code.Walls.rc6hallavailable
 public import Theorem.StatisticalMechanics.Code.Walls.rc6deficitform.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_hallavailable
 public import Mathlib.Combinatorics.Hall.Basic

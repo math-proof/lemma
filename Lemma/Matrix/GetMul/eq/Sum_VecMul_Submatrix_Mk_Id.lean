@@ -23,9 +23,9 @@ private lemma main
 -- given
   (X : α ^ (n × d))
   (x : Fin d → α)
-  («W^q» «W^k» : α ^ (h × d × r))
-  («W^v» : α ^ (h × d × p))
-  («W^o» : α ^ (h × p × d)) :
+  («W^q» «W^k» : α ^ [h × d × r])
+  («W^v» : α ^ [h × d × p])
+  («W^o» : α ^ [h × p × d]) :
 -- imply
   let Y := X.vstack (x : Fin 1 → Fin d → α)
   let H (i : Fin h) := (Y * («W^q» : Fin h → α ^ (d × r))[i] * (Y * («W^k» : Fin h → α ^ (d × r))[i])ᵀ).softmax * (Y * («W^v» : Fin h → α ^ (d × p))[i])
@@ -55,12 +55,12 @@ private lemma main
     change ((Y * («W^q» : Fin h → α ^ (d × r))[i]) (Fin.last n) ᵥ* (Y * («W^k» : Fin h → α ^ (d × r))[i])ᵀ).softmax ᵥ* (Y * («W^v» : Fin h → α ^ (d × p))[i]) = _
     rw [last, proj, proj]
     exact VecMulSoftmaxVecMul_T_Vstack.eq.DivAddS q[i] k[i] v[i] K[i] V[i]
-  have hH : ((H : α ^ (h × n + 1 × p)) : Fin h → α ^ (n + 1 × p)) = H := by
+  have hH : ((H : α ^ [h × n + 1 × p]) : Fin h → α ^ (n + 1 × p)) = H := by
     funext i
     ext t j
     exact Dot.eq.Fun_MulGetS.batch_entry H i t j
   have hM := Mul.eq.Sum_Mul_Submatrix_Mk_Id Y «W^q» «W^k» «W^v» «W^o»
-  replace hM := hM.trans (Sum_0.eq.Sum_MulGetS (H : α ^ (h × n + 1 × p)) «W^o»)
+  replace hM := hM.trans (Sum_0.eq.Sum_MulGetS (H : α ^ [h × n + 1 × p]) «W^o»)
   erw [hH] at hM
   refine (congrFun hM (Fin.last n)).trans ?_
   funext j
@@ -72,4 +72,4 @@ private lemma main
 
 
 -- created on 2026-12-27
--- updated on 2026-12-29
+-- updated on 2026-12-30

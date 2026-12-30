@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.FVConsistencyProve.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme

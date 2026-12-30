@@ -25,6 +25,7 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 @[expose] public section
 
 open Ideal
+open scoped nonZeroDivisors
 
 
 namespace DedekindDomainEquiv
@@ -33,9 +34,15 @@ variable (A : Type*) [CommRing A] [IsDomain A]
 
 def CondIntegrallyClosed : Prop := IsDedekindDomain A
 
-def CondDvrLocalizations : Prop := IsDedekindDomainDvr A
+/-- `A` is Noetherian and every localization at a nonzero prime ideal is a discrete
+valuation ring. -/
+def CondDvrLocalizations : Prop :=
+  IsNoetherianRing A ∧ ∀ (P : Ideal A), P ≠ ⊥ → ∀ _ : P.IsPrime,
+    IsDiscreteValuationRing (Localization.AtPrime P)
 
-def CondInvertibleIdeals : Prop := IsDedekindDomainInv A
+/-- Every nonzero fractional ideal of `A` has an inverse. -/
+def CondInvertibleIdeals : Prop :=
+  ∀ I ≠ (⊥ : FractionalIdeal A⁰ (FractionRing A)), I * I⁻¹ = 1
 
 def CondPrimeFactorization : Prop :=
   ∀ (I : Ideal A), I ≠ ⊥ → ∃ (s : Multiset (Ideal A)), (∀ p ∈ s, Prime p) ∧ s.prod = I
@@ -52,7 +59,10 @@ def CondQuotientPIR : Prop :=
 def CondTwoGenerator : Prop :=
   ∀ (I : Ideal A) (a : A), I ≠ ⊥ → a ≠ 0 → a ∈ I → ∃ b : A, I = Ideal.span {a, b}
 
-def localizationRingEquiv (h : K ≃ₐ[A] K') :
+variable (K K' : Type*) [Field K] [Field K']
+  [Algebra A K] [IsFractionRing A K] [Algebra A K'] [IsFractionRing A K']
+
+noncomputable def localizationRingEquiv (h : K ≃ₐ[A] K') :
     FractionalIdeal A⁰ K ≃+* FractionalIdeal A⁰ K' :=
   FractionalIdeal.mapEquiv h
 

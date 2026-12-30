@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc111routing
+import all Def.StatisticalMechanics.Code.Walls.bc115severance
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc111routing.Part2
 public import Def.StatisticalMechanics.Code.Walls.bc115severance

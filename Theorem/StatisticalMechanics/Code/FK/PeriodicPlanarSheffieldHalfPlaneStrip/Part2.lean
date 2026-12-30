@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStrip
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneTranslation.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStrip
 open Filter MeasureTheory Set SimpleGraph

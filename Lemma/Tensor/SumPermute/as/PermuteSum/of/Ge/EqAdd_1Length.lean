@@ -1,5 +1,5 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
-import Lemma.List.Append_TakeDrop.eq.Take.of.Ge
+import Lemma.List.AppendTakeS.eq.Take.Ge
 import Lemma.List.EraseIdxAppend.eq.Append_EraseIdx.of.LeLength
 import Lemma.List.TailRotate.eq.Take.of.EqLength_Add_1
 import Lemma.List.EraseIdxRotate.eq.AppendEraseIdxDrop.of.GtLength_Add
@@ -51,7 +51,7 @@ private lemma get_tail
         (data.splitAt (((d + 1) ⊓ s.length - 1) % (s.drop (s.length - (d + 1))).length)).transpose.flatten).flatten.get
     ⟨(q * s[↑i] + t) * ((s.drop (↑i - d)).take d).prod + r, h_lt⟩ =
     X.data.get ⟨(q' * s[↑i] + t) * (s.drop (↑i + 1)).prod + r', by
-      have hnil : s.drop (↑i + 1) = [] := Drop.eq.Nil.of.LeLength (show ↑i + 1 ≥ s.length by simp [h_i]; omega)
+      have hnil : s.drop (↑i + 1) = [] := EqDrop.LeLength (show ↑i + 1 ≥ s.length by simp [h_i]; omega)
       simp [hnil] at h_q'_div h_r'_mod ⊢
       rw [EqMod_1'0] at h_r'_mod
       simp [h_q'_div, h_r'_mod]
@@ -71,7 +71,7 @@ private lemma get_tail
     rw [GetTranspose.eq.Get.fin]
     repeat rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
     apply congrArg
-    simp [Drop.eq.Nil.of.LeLength (show i + 1 ≥ s.length by simp [h_i]; omega)] at ⊢ h_q'_div h_r'_mod
+    simp [EqDrop.LeLength (show i + 1 ≥ s.length by simp [h_i]; omega)] at ⊢ h_q'_div h_r'_mod
     rw [EqMod_1'0] at h_r'_mod
     simp [h_q'_div, h_r'_mod]
     simp [h_sub_eq] at ⊢ h_qₑ_div h_rₑ_mod h_qₐ_div h_rₐ_mod
@@ -137,7 +137,7 @@ private lemma ndarray_get_tail
 -- imply
   (X.permuteTail (d + 1)).data
     ⟨(q * s[i] + t) * ((s.drop (↑i - d)).take d).prod + r, by rwa [List.prod_append]⟩ =
-  X.data ⟨(q' * s[i] + t) * (s.drop (↑i + 1)).prod + r', by have hnil : s.drop (↑i + 1) = [] := Drop.eq.Nil.of.LeLength (show ↑i + 1 ≥ s.length by simp [h_i]; omega); simp [hnil] at h_q'_div h_r'_mod ⊢; rw [EqMod_1'0] at h_r'_mod; simp [h_q'_div, h_r'_mod]; rw [Prod.eq.MulProdEraseIdx.of.GtLength (i := ↑i) (by simp)]; exact AddMul.lt.Mul.of.Lt.Lt h_k h_t⟩ := by
+  X.data ⟨(q' * s[i] + t) * (s.drop (↑i + 1)).prod + r', by have hnil : s.drop (↑i + 1) = [] := EqDrop.LeLength (show ↑i + 1 ≥ s.length by simp [h_i]; omega); simp [hnil] at h_q'_div h_r'_mod ⊢; rw [EqMod_1'0] at h_r'_mod; simp [h_q'_div, h_r'_mod]; rw [Prod.eq.MulProdEraseIdx.of.GtLength (i := ↑i) (by simp)]; exact AddMul.lt.Mul.of.Lt.Lt h_k h_t⟩ := by
 -- proof
   have split_apply : ∀ {S : List ℕ} {dd : ℕ} (v : Fin S.prod → α)
     (ii : Fin (S.take dd).prod) (jj : Fin (S.drop dd).prod),
@@ -179,7 +179,7 @@ private lemma ndarray_get_tail
   simp only [Function.transpose]
   repeat rw [split_apply]
   apply congrArg
-  simp [Drop.eq.Nil.of.LeLength (show i + 1 ≥ s.length by simp [h_i]; omega)] at ⊢ h_q'_div h_r'_mod
+  simp [EqDrop.LeLength (show i + 1 ≥ s.length by simp [h_i]; omega)] at ⊢ h_q'_div h_r'_mod
   rw [EqMod_1'0] at h_r'_mod
   simp [h_q'_div, h_r'_mod]
   simp [h_sub_eq] at ⊢ h_qₑ_div h_rₑ_mod h_qₐ_div h_rₐ_mod
@@ -392,7 +392,7 @@ private lemma ndarray_boundR
   (q * s[i] + t) * (s.drop (↑i + 1)).prod + r < s.prod := by
 -- proof
   have := h
-  have hnil : s.drop (↑i + 1) = [] := Drop.eq.Nil.of.LeLength (show ↑i + 1 ≥ s.length by omega)
+  have hnil : s.drop (↑i + 1) = [] := EqDrop.LeLength (show ↑i + 1 ≥ s.length by omega)
   have hd := h_q_div
   have hm := h_r_mod
   simp [hnil] at hd hm ⊢
@@ -515,7 +515,7 @@ private lemma ndarray_len_eq
     rw [show 1 + d = d + 1 by omega]
     rw [EqAddSub.of.Ge (by omega)]
     simp
-    have := Append_TakeDrop.eq.Take.of.Ge (s := s) (i := s.length - 1) (d := d) (by omega)
+    have := AppendTakeS.eq.Take.Ge (s := s) (i := s.length - 1) (d := d) (by omega)
     rw [@Nat.SubSub.eq.Sub_Add (b := 1)] at this
     rwa [show 1 + d = d + 1 by omega] at this
   have h_get : (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))[↑i - d]'(by simp; omega) = s[i] := by
@@ -580,7 +580,7 @@ private lemma ndarray_data_eq
     rw [show 1 + d = d + 1 by omega]
     rw [EqAddSub.of.Ge (by omega)]
     simp
-    have := Append_TakeDrop.eq.Take.of.Ge (s := s) (i := s.length - 1) (d := d) (by omega)
+    have := AppendTakeS.eq.Take.Ge (s := s) (i := s.length - 1) (d := d) (by omega)
     rw [@Nat.SubSub.eq.Sub_Add (b := 1)] at this
     rwa [show 1 + d = d + 1 by omega] at this
   have h_get : (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))[↑i - d]'(by simp; omega) = s[i] := by
@@ -680,7 +680,7 @@ private lemma main
         rw [show 1 + d = d + 1 by omega]
         rw [EqAddSub.of.Ge (by omega)]
         simp
-        have := Append_TakeDrop.eq.Take.of.Ge (s := s) (i := s.length - 1) (d := d) (by omega)
+        have := AppendTakeS.eq.Take.Ge (s := s) (i := s.length - 1) (d := d) (by omega)
         rw [@Nat.SubSub.eq.Sub_Add (b := 1)] at this
         rw [show 1 + d = d + 1 by omega] at this
         exact this
@@ -819,7 +819,7 @@ private lemma ndarray
         rw [show 1 + d = d + 1 by omega]
         rw [EqAddSub.of.Ge (by omega)]
         simp
-        have := Append_TakeDrop.eq.Take.of.Ge (s := s) (i := s.length - 1) (d := d) (by omega)
+        have := AppendTakeS.eq.Take.Ge (s := s) (i := s.length - 1) (d := d) (by omega)
         rw [@Nat.SubSub.eq.Sub_Add (b := 1)] at this
         rwa [show 1 + d = d + 1 by omega] at this
       have h_get : (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))[↑i - d]'(by simp; omega) = s[i] := by

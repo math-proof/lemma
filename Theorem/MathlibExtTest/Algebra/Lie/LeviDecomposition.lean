@@ -1,6 +1,6 @@
 module
 public import Def.Algebra.Lie.LeviDecomposition.Part15
-public import Lemma.Fin.EqSum_SMul.of.Basis
+public import Lemma.Nat.EqSum_SMulRepr.Basis
 public import Mathlib.Algebra.Lie.Semisimple.Basic
 
 

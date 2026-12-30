@@ -19,7 +19,10 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Determinant
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.ExtendingIsometries
-public import Structure.v1.Atlas.Buildings.code.SphericalBuilding.Oriflamme.Part3
+public import Lemma.Submodule.OfEq.eq.M.of.Eq
+public import Theorem.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop_Bot.All_Eq
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.Oriflamme.Part4
+public import Structure.Oriflamme.BNPairData.SetSimeq.SetSimeq.SubsetBorelSetOriflammeIsometryGroup.SubsetFrameStabSetOriflammeIsometryGroup.OriflammeChamber.All_EqMap_ToLinearMap_ChainChamber.All_EqMap_ToLinearMap_Top₁Chamber.All_EqMap_ToLinearMap_Top₂Chamber.OriflammeFrame.All_Any_EqMap_ToLinearMap_LinesFrame.All_Any_Eq_Trans_Trans
 
 @[expose] public section
 

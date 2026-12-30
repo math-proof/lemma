@@ -42,6 +42,7 @@ namespace StatMech
 
 namespace Universality
 
+@[expose]
 noncomputable def crr_cutFaceHom
     (omega : ConfigSpace (Sym2 (Site 2))) (n : Int) :
     Ising.kwg_deleteVertexGraph

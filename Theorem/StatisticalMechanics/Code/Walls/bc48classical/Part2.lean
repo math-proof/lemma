@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc48classical.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -35,7 +37,7 @@ variable {d : ℕ}
 
 
 theorem bc48_Tcount_classical_eq (ω : ConfigSpace (Sym2 (Site d))) (n : ℕ) :
-    bc48_Tcount_classical d ω n = (bc48_classicalTrifFinset ω n).card := rfl
+    bc48_Tcount_classical d ω n = (bc48_classicalTrifFinset ω n).card := by rfl
 
 
 theorem bc48_classicalTrifFinset_subset (ω : ConfigSpace (Sym2 (Site d))) (n : ℕ) :

@@ -1,4 +1,5 @@
 module
+import all Def.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part2
 public import Structure.RingTheory.GradedAlgebra.MultigradedFreeResolution
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Lemma.Int.GradedAlgebra.FiniteHomogeneousGenerators

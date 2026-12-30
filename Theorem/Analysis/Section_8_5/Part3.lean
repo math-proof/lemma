@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorem.Analysis.Section_8_4
-public import Abbrev.Analysis.Section_8_5.Part2
+public import Abbrev.Chapter8.Prop.Type.Set
 set_option doc.verso.suggestions false
 
 

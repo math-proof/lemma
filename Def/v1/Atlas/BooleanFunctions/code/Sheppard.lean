@@ -5,7 +5,7 @@ public import Def.v1.Atlas.BooleanFunctions.code.GaussianStability.Part2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Sheppard.lean -/
 /-

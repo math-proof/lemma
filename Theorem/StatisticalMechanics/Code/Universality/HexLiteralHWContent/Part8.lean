@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralHWContent.Part8
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexBridgeWeight.Part3
@@ -25,10 +26,10 @@ open scoped BigOperators
 
 
 @[simp] theorem hhc_bridgeOfNonempty_width (ts : List ℤ) (hne : ts ≠ []) :
-    (hhc_bridgeOfNonempty ts hne).width = ts.length := rfl
+    (hhc_bridgeOfNonempty ts hne).width = ts.length := by rfl
 
 @[simp] theorem hhc_bridgeOfNonempty_content (ts : List ℤ) (hne : ts ≠ []) :
-    (hhc_bridgeOfNonempty ts hne).content = ts := rfl
+    (hhc_bridgeOfNonempty ts hne).content = ts := by rfl
 
 
 end StatMech.Universality

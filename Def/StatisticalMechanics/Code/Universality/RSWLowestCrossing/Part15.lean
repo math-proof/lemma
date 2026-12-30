@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.Clusters
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.OffClusterIndep.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly
@@ -50,7 +51,7 @@ noncomputable def rlc_flipYInducedHom (a b n : ℤ)
     change IsOpenEdge 2 (rlc_flipYConfig omega)
       (rlc_flipY (x : Site 2)) (rlc_flipY (y : Site 2))
     rw [rlc_isOpenEdge_flipY]
-    simpa using hxy
+    simpa [IsOpenEdge] using hxy
 
 end Universality
 end StatMech

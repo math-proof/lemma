@@ -1,4 +1,14 @@
 module
+import all Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part8
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part15
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part20
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part22
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part23
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part25
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part27
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part29
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -59,12 +69,10 @@ noncomputable def splitCompressedCoverHom (c : G.Walk x x) (hc : c.IsCycle)
       have hside : side = 0 ∨ side = 1 := by
         have hval : side.val = 0 ∨ side.val = 1 := by omega
         exact hval.imp Fin.ext Fin.ext
-      rcases hside with rfl | rfl
-      · simp [EdgeIndexedMultigraph.transitionEdge, augmentedCoverEdge,
-          augmentedOriginalEdge] at hi
-      · simp [EdgeIndexedMultigraph.transitionEdge, augmentedCoverEdge,
-          augmentedCopiedEdge] at hi
-    · exact (c.augmentedTrailMultigraph_ends_cover cover q D e).trans he
+      rcases hside with rfl | rfl <;> by_cases h : i.1.val < k.val <;>
+        simp [EdgeIndexedMultigraph.transitionEdge, splitCycleTransition, h,
+          augmentedCoverEdge, augmentedOriginalEdge, augmentedCopiedEdge] at hi
+    · exact he
 
 noncomputable def forwardLastCompressedCoverHom (c : G.Walk x x)
     (hc : c.IsCycle)
@@ -98,7 +106,7 @@ noncomputable def forwardLastCompressedCoverHom (c : G.Walk x x)
           simpa [edge, EdgeIndexedMultigraph.transitionEdge,
             forwardLastCutCycleTransition, cutCoverEdge, cutCopiedEdge] using hval.symm
         simp [augmentedCoverEdge, augmentedCopiedEdge] at hcycle
-    · exact (c.cutAugmentedTrailMultigraph_ends_cover cover q cut D e).trans he
+    · exact he
 
 end Walk
 end SimpleGraph

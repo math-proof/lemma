@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part2
+import all Def.StatisticalMechanics.Code.Percolation.DisjointArmEndsProve.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc60upperlines
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox
+import all Def.StatisticalMechanics.Code.Walls.bc67supervertex
+import all Def.StatisticalMechanics.Code.Walls.bc67supervertex.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc71spanningtree
+import all Def.StatisticalMechanics.Code.Walls.bc72quotient
+import all Def.StatisticalMechanics.Code.Walls.bc72quotient.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc71spanningtree.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.SingleLeafHallClose.Part2
@@ -124,7 +133,7 @@ theorem bc72_removeSites_of_quotInduce {L : ℕ} {y a₁ a₂ : Site d} {ω : Co
     rw [hw', Walk.support_map, List.mem_map] at hx
     obtain ⟨⟨c, hc⟩, _, hcx⟩ := hx
     rw [Set.mem_compl_iff, Set.mem_singleton_iff] at hc
-    exact hc (by simpa [hf] using hcx)
+    exact hc hcx
   exact bc72_removeSites_reachable_of_quot_avoid w' hsupp
 
 
@@ -175,7 +184,7 @@ theorem bc72_rs_of_doubleInduce {L : ℕ} {y : Site d} {ω : ConfigSpace (Sym2 (
     rw [hw', Walk.support_map, List.mem_map] at hx
     obtain ⟨⟨⟨c, hcS⟩, hc⟩, _, hcx⟩ := hx
     rw [Set.mem_compl_iff, Set.mem_singleton_iff] at hc
-    exact hc (Subtype.ext (by simpa [hg] using hcx))
+    exact hc (Subtype.ext hcx)
   exact bc72_removeSites_reachable_of_quot_avoid w' hsupp
 
 open Classical in

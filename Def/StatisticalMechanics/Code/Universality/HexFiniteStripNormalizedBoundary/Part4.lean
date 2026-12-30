@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexStripInterior.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripNormalization.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding

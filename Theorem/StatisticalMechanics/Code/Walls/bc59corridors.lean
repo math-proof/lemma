@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc59corridors
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc58wholebox.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.bc49finiteenergy

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Complex Real
 open scoped FourierTransform
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [gaussian_fourier_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GammaFunction.lean)
 -/
 @[path]
-lemma gaussian_fourier_self :
+private lemma main :
 -- imply
   (𝓕 fun (x : ℝ) ↦ cexp (-(π : ℂ) * (x : ℂ) ^ 2)) = fun (y : ℝ) ↦ cexp (-(π : ℂ) * (y : ℂ) ^ 2) := by
 -- proof
@@ -17,5 +20,11 @@ lemma gaussian_fourier_self :
   exact this
 
 
+/--
+[gaussian_fourier_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GammaFunction.lean)
+-/
+public abbrev Nat.Atlas.v1.NumberTheoryI.code.GammaFunction.gaussian_fourier_self := @_root_.main
+
+
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-29

@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part5
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
+import all Def.StatisticalMechanics.Code.FK.FreeDLRKernel.Part2
+import all Def.StatisticalMechanics.Code.FK.DlrInfiniteSandwich
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.FreeDLRKernel
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.CrossBoxGeneralKeystone.Part3
 public import Theorem.StatisticalMechanics.Code.FK.DlrInfiniteSandwich
@@ -345,7 +354,7 @@ theorem freeInfiniteVolume_isFKDLR {p q : ℝ} (hp : 0 < p) (hp1 : p < 1)
           (boxRestrict d N ⁻¹' A))) := by
       have htail := houter0.comp (Filter.tendsto_add_atTop_nat (N + 1))
       have hsub := htail.comp hτ.tendsto_atTop
-      simpa only [radius, Function.comp_apply, Nat.add_comm, Nat.add_left_comm,
+      simpa only [radius, Function.comp_def, Nat.add_comm, Nat.add_left_comm,
         Nat.add_assoc] using hsub
     have hmix_tendsto : Tendsto
         (fun k => ∑ C : SimpleGraph (boxVerts d N),

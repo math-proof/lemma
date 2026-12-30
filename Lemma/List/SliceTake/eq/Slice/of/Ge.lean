@@ -4,7 +4,7 @@ public import Lemma.List.Slice.eq.Nil.of.Ge
 public import Lemma.Nat.Gt.of.Ge.Gt
 public import Lemma.List.EqAppendTake__Drop
 public import Lemma.Nat.Eq.Eq.UFn
-public import Lemma.List.DropAppend.eq.AppendDrop.of.GeLength
+public import Lemma.List.DropAppend.eq.AppendDrop.GeLength
 public import Lemma.Bool.NotAnd.is.OrNotS
 public import Lemma.Nat.Ge.of.Gt.Ge
 public import Lemma.List.EqTake.of.LeLength
@@ -29,7 +29,7 @@ private lemma main
     have h_j' := Gt.of.Ge.Gt h h_ij
     have := EqAppendTake__Drop s j'
     have := Eq.Eq.UFn this (·.drop i)
-    rw [DropAppend.eq.AppendDrop.of.GeLength (by simp_all; linarith)] at this
+    rw [DropAppend.eq.AppendDrop.GeLength (by simp_all; linarith)] at this
     rw [DropTake.eq.TakeDrop]
     rw [TakeTake.eq.Take.of.Ge]
     apply GeSubS.of.Ge h

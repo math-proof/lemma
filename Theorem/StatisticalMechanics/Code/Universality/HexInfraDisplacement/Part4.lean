@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexWall3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexWall3.Part4
@@ -22,12 +24,12 @@ open HexWalk List
 open scoped BigOperators Real
 
 
-@[simp] theorem hexInfra_stepIncrements_nil (h : ℤ) : hexInfra_stepIncrements h [] = [] := rfl
+@[simp] theorem hexInfra_stepIncrements_nil (h : ℤ) : hexInfra_stepIncrements h [] = [] := by rfl
 
 @[simp] theorem hexInfra_stepIncrements_cons (h t : ℤ) (ts : List ℤ) :
     hexInfra_stepIncrements h (t :: ts)
       = ((HexWalk.halfStep h).re + (HexWalk.halfStep (h + t)).re)
-          :: hexInfra_stepIncrements (h + t) ts := rfl
+          :: hexInfra_stepIncrements (h + t) ts := by rfl
 
 
 theorem hexInfra_stepReSum_eq_sum_increments (h : ℤ) (ts : List ℤ) :

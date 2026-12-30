@@ -1,9 +1,9 @@
 module
-
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Finset.Max
-
+public import Def.MacroMProdTSyntax_Option.TSyntax
 public meta section
+
 
 /--
 Value-level maximum over a finite nonempty index type, written like the py
@@ -29,25 +29,7 @@ syntax maxBinder := ("(" ident " : " term ")") <|> (ident (" : " term)?)
 syntax:67 (name := maxVal) "max[" sepBy1(maxBinder, ", ") (" : " term)? "] " term:67 : term
 
 open Lean in
-/-- Parse a `maxBinder`: `(x : T)`, `x : T`, or bare `x`.
-The syntax category wraps each alternative in a `group` node, so we match on raw args. -/
-def parseMaxBinder (stx : TSyntax `maxBinder) : MacroM (TSyntax `ident × Option (TSyntax `term)) := do
-  let g := stx.raw[0]
-  let args := g.getArgs
-  if args.size == 5 then
-    pure (⟨args[1]!⟩, some ⟨args[3]!⟩)
-  else if args.size == 2 then
-    let x : TSyntax `ident := ⟨args[0]!⟩
-    let opt := args[1]!
-    if opt.getArgs.isEmpty then
-      pure (x, none)
-    else
-      pure (x, some ⟨opt[1]!⟩)
-  else
-    Macro.throwErrorAt stx "expected binder `x`, `x : T`, or `(x : T)`"
-
-open Lean in
-macro_rules
+macro_rules (kind := maxVal)
   | `(max[$xs:maxBinder,*] $e) => do
     let binders ← xs.getElems.mapM parseMaxBinder
     let mut r : TSyntax `term := e

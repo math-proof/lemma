@@ -10,20 +10,25 @@ import Lemma.Matrix.Dot.eq.Fun_MulGetS
 import Def.Data.Tensor.Tensor
 import Instance.GetElem.Tensor_Cons.Fin.Tensor.Fun_True
 import Lemma.Matrix.Add.eq.Fun_Add_Get
+import Def.Tensor.Tensor
 import Instance.SMul.Function.Matrix
 import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
 import Instance.Transpose.Matrix.Matrix
 import Notation.Transpose
-import Syntax.Data.Tensor.Stack
+import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Defs.Part3
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
 import Syntax.Data.Tensor.Notation
 import Lean
 import Theorem.LinearAlgebra.Matrix.OfFun
 import Syntax.Term.Stack
 import Def.Matrix.Unexpander
 import Syntax.Term.Pow_Prod
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Matrix Hyperreal Vector
 open scoped Matrix Transpose
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 2000000
 
 
 private def flatIndex {a b : ℕ} (i : Fin a) (j : Fin b) : Fin (a * b) :=
@@ -33,6 +38,17 @@ private def flatIndex {a b : ℕ} (i : Fin a) (j : Fin b) : Fin (a * b) :=
     omega
   ⟨i.val * b + j.val, h⟩
 
+
+private lemma add_batch
+  [Add α]
+  {b m n : ℕ}
+-- given
+  (A : α ^ (m × n)) (B : Fin b → α ^ (m × n)) :
+-- imply
+  (A : α ^ [b × m × n]) + (B : α ^ [b × m × n]) =
+    ((fun i : Fin b => A + B[i]) : α ^ [b × m × n]) :=
+-- proof
+  Add.eq.Fun_Add_Get A B
 
 /-- Indexing a stack along its first axis recovers the corresponding array. -/
 @[path]
@@ -51,7 +67,7 @@ The key layout places the gathered index last, and the value layout places it se
 @[path]
 private lemma gather_entries {m n r : ℕ}
 -- given
-  (X : ℝ ^ (n × n × r)) (d : Fin m → Fin n)
+  (X : ℝ ^ [n × n × r]) (d : Fin m → Fin n)
   (i : Fin n) (j : Fin m) (k : Fin r) :
 -- imply
   let Y := [j : m] X[:, d[j]]
@@ -89,6 +105,8 @@ private lemma gather_entries {m n r : ℕ}
     rw [← Nat.mul_assoc, ← Nat.add_assoc, ← Nat.add_mul, Nat.mul_comm _ r, Nat.mul_add_div (Nat.zero_lt_of_lt k.isLt), Nat.mul_add_mod, Nat.div_eq_of_lt k.isLt, Nat.mod_eq_of_lt k.isLt, Nat.add_zero, Nat.mul_comm _ m, Nat.mul_add_div (Nat.zero_lt_of_lt j.isLt), Nat.mul_add_mod, Nat.div_eq_of_lt j.isLt, Nat.mod_eq_of_lt j.isLt]
     ring
 
+-- Keep ∞ scalar in the mask instead of broadcasting it to a square matrix.
+attribute [-instance] instCoeNDArrayMatrix instCoeTorchTensorMatrix instCoeTensorMatrix in
 /--
 Relative attention over a nonempty list of distinct positions agrees up to infinitesimals
 with attention masked to those positions. Each query gathers its own relative keys and
@@ -104,10 +122,10 @@ private lemma main
 -- given
   (h : d.Injective)
   (Q K V : ℝ ^ (n × d_z))
-  (K' V' : ℝ ^ (n × n × d_z)) :
+  (K' V' : ℝ ^ [n × n × d_z]) :
 -- imply
-  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + (([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
-    (↑((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((([j < m] K[d[j]] : ℝ ^ (m × d_z))ᵀ : ℝ ^ (n × d_z × m)) + ((([j : m] K'[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) : ℝ ^ (n × d_z × m))) : Fin n → ℝ ^ (1 × m))[:, 0] : ℝ ^ (n × m)).softmax[:, _] : ℝ ^ (n × 1 × m)) ⬝ ((([j < m] V[d[j]] : ℝ ^ (m × d_z)) : ℝ ^ (n × m × d_z)) + ((([j : m] V'[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) : ℝ ^ (n × m × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) := by
+  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + (([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ [n × 1 × n]) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z]) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z])) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+    (↑((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((([j < m] K[d[j]] : ℝ ^ (m × d_z))ᵀ : ℝ ^ [n × d_z × m]) + ((([j : m] K'[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) : ℝ ^ [n × d_z × m])) : Fin n → ℝ ^ (1 × m))[:, 0] : ℝ ^ (n × m)).softmax[:, _] : ℝ ^ [n × 1 × m]) ⬝ ((([j < m] V[d[j]] : ℝ ^ (m × d_z)) : ℝ ^ [n × m × d_z]) + ((([j : m] V'[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) : ℝ ^ [n × m × d_z])) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) := by
 -- proof
   have hΞ : ([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) =
       ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) := by
@@ -125,7 +143,7 @@ private lemma main
     ext j k
     exact (gather_entries V' d i j k).2
   rw [hΞ, hK, hV]
-  erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
+  erw [add_batch, add_batch, add_batch, add_batch]
   simp only [Dot.eq.Fun_MulGetS]
   let A : ℝ ^ (n × n) := [i < n] [j < n] ∑ k : Fin d_z, Q[i][k] * (K[j][k] + (K' : Fin n → ℝ ^ (n × d_z))[i][j][k])
   intro i a
@@ -133,4 +151,4 @@ private lemma main
 
 
 -- created on 2022-01-11
--- updated on 2026-12-28
+-- updated on 2026-12-30

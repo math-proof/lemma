@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.CenteredFreeEnergy
+import all Def.StatisticalMechanics.Code.FK.CenteredFreeEnergy.Part2
+import all Def.StatisticalMechanics.Code.FK.FKUniqPerEdge
+import all Def.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part3
 public import Theorem.StatisticalMechanics.Code.FK.WiredPressureDeriv.Part4

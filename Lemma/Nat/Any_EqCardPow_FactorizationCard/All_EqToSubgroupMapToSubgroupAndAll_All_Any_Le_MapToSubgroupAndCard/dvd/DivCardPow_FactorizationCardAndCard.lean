@@ -1,7 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraNotes.code.SylowTheorems
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraNotes.code.SylowTheorems
 open Finset Nat MulAction Subgroup
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 namespace Definitions
@@ -11,7 +14,7 @@ end Definitions
 [sylow_theorems](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/SylowTheorems.lean)
 -/
 @[path]
-private lemma sylow_theorems
+private lemma main
   [Group G]
   [Fintype G]
   {p : ℕ} [Fact (Nat.Prime p)] :
@@ -494,4 +497,11 @@ private lemma smul_mem_poles
       _ = g • p := by rw [hfix]
 
 
+/--
+[sylow_theorems](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/SylowTheorems.lean)
+-/
+public abbrev Nat.Any_EqCardPow_FactorizationCard.All_EqToSubgroupMapToSubgroupAndAll_All_Any_Le_MapToSubgroupAndCard.dvd.DivCardPow_FactorizationCardAndCard.sylow_theorems := @_root_.main
+
+
 -- created on 2026-10-24
+-- updated on 2026-12-29

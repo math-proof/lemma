@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part11
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
@@ -18,7 +19,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FK.PeriodicPlanar
 
-open BeffaraDC Lattice
+open BeffaraDC _root_.StatMech.Lattice
 
 variable {V W : Type*} [DecidableEq V] [DecidableEq W]
   [Countable V] [Countable W]
@@ -48,7 +49,7 @@ variable {V W : Type*} [DecidableEq V] [DecidableEq W]
 theorem PeriodicGraph.measurable_configTranslate
     (P : PeriodicGraph V) (z : Site 2) :
     Measurable (P.configTranslate z) :=
-  measurable_pi_lambda _ fun e => ConfigSpace.measurable_eval _
+  Measurable.of_eval fun _ => ConfigSpace.measurable_eval _
 
 
 end StatMech.FK.PeriodicPlanar

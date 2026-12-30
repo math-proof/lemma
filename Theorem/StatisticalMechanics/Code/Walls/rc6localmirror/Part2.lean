@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc5_core
 public import Theorem.StatisticalMechanics.Code.Walls.rc5_core.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.rc4_core
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompression.Part5

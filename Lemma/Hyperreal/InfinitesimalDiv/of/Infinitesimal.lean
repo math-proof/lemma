@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.Infinitesimal.is.All_LtAbs
-import Lemma.Int.GtAbs_0.of.Ne_0
+import Lemma.Int.GtAbs_0.Ne_0
 import Lemma.Rat.AbsDiv.eq.DivAbsS
 import Lemma.Rat.LtDiv.is.Lt_Mul.of.Gt_0
 open Hyperreal Int Rat
@@ -22,7 +22,7 @@ private lemma main
     subst h_r
     simpa
   else
-    have h_r := GtAbs_0.of.Ne_0 h_r
+    have h_r := GtAbs_0.Ne_0 h_r
     have h := h (|r| * δ) (by nlinarith)
     simp at h
     rw [AbsDiv.eq.DivAbsS]

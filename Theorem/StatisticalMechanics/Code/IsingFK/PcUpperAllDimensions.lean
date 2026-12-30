@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoxTailLimit
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part10
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part6
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part9
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.FvES.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
 public import Theorem.StatisticalMechanics.Code.Percolation.PcUpperViaFK.Part4
 public import Theorem.StatisticalMechanics.Code.FK.ComparisonHolley.Part3
 public import Theorem.StatisticalMechanics.Code.FK.Limits
@@ -58,7 +67,7 @@ theorem bernoulliReduced_boxBdryConnEvent_le_wiredFinite
       (fun omega => fkProb_nonneg (boxGraph d n) hr0 hr1 one_pos omega)]
     symm
     exact fkProbOne_event_eq_bernoulli (boxGraph d n) hr0 hr1 A hAdep
-  rw [show boxBdryConnEvent d n = boxRestrict d n ⁻¹' A from rfl,
+  erw [show boxBdryConnEvent d n = boxRestrict d n ⁻¹' A from rfl,
     bernoulliProduct_boxRestrict_preimage]
   change (bernoulliProductMeasure (E := Sym2 (boxVerts d n))
       ⟨r, hr0.le⟩ hr1.le).real A ≤ _
@@ -118,7 +127,7 @@ theorem bernoulliReduced_boxBdryConnEvent_le_wiredFinite_general
       (fun omega => fkProb_nonneg (boxGraph d n) hr0 hr1 one_pos omega)]
     symm
     exact fkProbOne_event_eq_bernoulli (boxGraph d n) hr0 hr1 A hAdep
-  rw [show boxBdryConnEvent d n = boxRestrict d n ⁻¹' A from rfl,
+  erw [show boxBdryConnEvent d n = boxRestrict d n ⁻¹' A from rfl,
     bernoulliProduct_boxRestrict_preimage]
   change (bernoulliProductMeasure (E := Sym2 (boxVerts d n))
       ⟨r, hr0.le⟩ hr1.le).real A ≤ _
@@ -153,7 +162,7 @@ theorem fkgq_boxBdryConnEvent_diag_antitone
           (boxBdryConnEvent d (n + 1)) := measureReal_mono hshell
     _ ≤ ∑ omega, A.indicator (fun _ => (1 : ℝ)) omega *
           wiredFkProb (boxGraph d (n + 1)) (boxBoundary d (n + 1)) p q omega := by
-        simpa [A, Nat.add_assoc] using hcross
+        simpa [A, Nat.add_assoc] using! hcross
     _ = (wiredFiniteMeasure d (n + 1) hp hp1 (zero_lt_one.trans_le hq) : Measure _).real
           (boxBdryConnEvent d (n + 1)) := by
         rw [show boxBdryConnEvent d (n + 1) = boxRestrict d (n + 1) ⁻¹' A from rfl,
@@ -198,10 +207,10 @@ theorem fkgq_boxBdryConnEvent_diag_tendsto
         (S := A) (isIncreasing_connToBdryEvent k)
       have hshift := hfixed.comp (tendsto_add_atTop_nat k)
       have hdiagShift := halim.comp (tendsto_add_atTop_nat k)
-      apply le_of_tendsto_of_tendsto' hdiagShift (by simpa [b, nu, A] using hshift)
+      apply le_of_tendsto_of_tendsto' hdiagShift (by simpa [b, nu, A] using! hshift)
       intro n
       exact measureReal_mono (by
-        simpa [Nat.add_comm] using
+        simpa [Nat.add_comm] using!
           (boxBdryConnEvent_subset_le (d := d) k (k + n) hk
             (Nat.le_add_right k n))) (measure_ne_top _ _)
     refine ge_of_tendsto hblim ?_
@@ -217,7 +226,7 @@ theorem fkgq_boxBdryConnEvent_diag_tendsto
         (S := A) (isIncreasing_connToBdryEvent k)
       have hfixed' : Tendsto (fun m => (mu m).real (boxBdryConnEvent d k)) atTop
           (nhds (b k)) := by
-        simpa [mu, b, nu, A] using hfixed
+        simpa [mu, b, nu, A] using! hfixed
       apply le_of_tendsto hfixed'
       filter_upwards [eventually_ge_atTop k] with m hm
       have hchain : (wiredFiniteMeasure d m hp hp1 (zero_lt_one.trans_le hq) : Measure _).real
@@ -227,7 +236,7 @@ theorem fkgq_boxBdryConnEvent_diag_tendsto
               (boxBdryConnEvent d k)) := by
           apply antitone_nat_of_succ_le
           intro j
-          simpa [A, Nat.add_assoc] using
+          simpa [A, Nat.add_assoc] using!
             (fkgq_wired_succ (d := d) k (k + j) (Nat.le_add_right k j)
               hp hp1 hq (S := A) (isIncreasing_connToBdryEvent k))
         have := hanti (Nat.zero_le (m - k))
@@ -299,7 +308,7 @@ theorem fkgq_fkTheta_monotone_in_p
   let A : Set (ConfigSpace (Sym2 (boxVerts d n))) :=
     {omega | IsingFK.ConnToBdry (boxGraph d n) (boxBoundary d n) omega
       (IsingFK.boxOrigin d n)}
-  simpa [A] using fkgq_wiredFiniteMeasure_monotone_in_p
+  simpa [A] using! fkgq_wiredFiniteMeasure_monotone_in_p
     (d := d) (m := n) hp1 hp1' hp2 hp2' hle hq
       (A := A) (isIncreasing_connToBdryEvent n)
 

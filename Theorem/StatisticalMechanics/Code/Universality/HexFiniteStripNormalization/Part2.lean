@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripNormalization
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripBoundary.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexVertexBoundConcrete.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexFiniteStripNormalization

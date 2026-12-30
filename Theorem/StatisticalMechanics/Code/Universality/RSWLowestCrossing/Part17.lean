@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part17
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.OffClusterIndep.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly
@@ -38,9 +39,9 @@ open StatMech.RSW.Box
 variable {E : Type*}
 
 
-@[simp] theorem rlc_leftShift_zero (n : ℤ) : rlc_leftShift n 0 = -2 * n := rfl
+@[simp] theorem rlc_leftShift_zero (n : ℤ) : rlc_leftShift n 0 = -2 * n := by rfl
 
-@[simp] theorem rlc_leftShift_one (n : ℤ) : rlc_leftShift n 1 = 0 := rfl
+@[simp] theorem rlc_leftShift_one (n : ℤ) : rlc_leftShift n 1 = 0 := by rfl
 
 theorem rlc_leftShift_rect (n : ℤ) :
     rect (0 + rlc_leftShift n 0) (2 * n + rlc_leftShift n 0)

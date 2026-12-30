@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterFiveCurrentPairing.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaAggregateSwitching
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaAggregateSwitching
 open Finset

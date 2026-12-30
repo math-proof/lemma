@@ -21,6 +21,7 @@ open Complex HexWalk
 open scoped BigOperators
 
 
+@[expose]
 noncomputable def hexMirrorBoundaryPair_of_reflection
     {V : Type*} [DecidableEq V]
     {R : HexFiniteRegion} {h0 : ℤ} {D : HexDomain V}

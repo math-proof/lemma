@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption.Part3
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredWeights.Part4
 public import Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption.Part3
 open Finset SimpleGraph

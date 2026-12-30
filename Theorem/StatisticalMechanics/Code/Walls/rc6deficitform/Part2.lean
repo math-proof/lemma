@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc6deficitform
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution
 public import Theorem.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_core.Part3
 public import Def.StatisticalMechanics.Code.Walls.rc6deficitform
@@ -24,18 +26,18 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 
 omit [Fintype α] [DecidableEq α] in
-@[simp] theorem rc6_complEquiv_apply (ω : ConfigSpace α) : rc6_complEquiv ω = rmr_compl ω :=
+@[simp] theorem rc6_complEquiv_apply (ω : ConfigSpace α) : rc6_complEquiv ω = rmr_compl ω := by
   rfl
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] theorem rc6_complEquiv_symm_apply (ω : ConfigSpace α) :
-    rc6_complEquiv.symm ω = rmr_compl ω := rfl
+    rc6_complEquiv.symm ω = rmr_compl ω := by rfl
 
 omit [Fintype α] [DecidableEq α] in
 
 
 theorem rc6_complEquiv_symm : (rc6_complEquiv : ConfigSpace α ≃ ConfigSpace α).symm
-    = rc6_complEquiv := rfl
+    = rc6_complEquiv := by rfl
 
 
 open Classical in

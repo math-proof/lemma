@@ -1,7 +1,7 @@
 import Theorem.Data.Set.Sets
 import Lemma.Finset.Alpha_Cons.eq.Add_DivAlpha
-import Lemma.Finset.H.gt.Zero.of.All_Gt_0
-open Finset Continuant
+import Lemma.Real.Gt_0.All_Gt_0
+open Finset Continuant Real
 
 
 @[path]
@@ -21,7 +21,7 @@ private lemma main
     | succ m ih =>
       rw [List.range_succ (n := m + 1), List.map_append, List.reverse_append, List.map_singleton, List.reverse_singleton,
         List.singleton_append, Alpha_Cons.eq.Add_DivAlpha _ (by simp), ih]
-      have h2 : H x (m + 1) ≠ 0 := (H.gt.Zero.of.All_Gt_0 x h (m + 1)).ne'
+      have h2 : H x (m + 1) ≠ 0 := (Gt_0.All_Gt_0 x h (m + 1)).ne'
       show x (m + 1) + 1 / (H x (m + 1) / H x m) = (H x (m + 1) * x (m + 1) + H x m) / H x (m + 1)
       rw [one_div_div, add_div' _ _ _ h2]
       ring

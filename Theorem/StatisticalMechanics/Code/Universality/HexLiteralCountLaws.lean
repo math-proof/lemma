@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexZConvClose.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralCountLaws
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexZConvClose.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexSurgerySeams.Part5

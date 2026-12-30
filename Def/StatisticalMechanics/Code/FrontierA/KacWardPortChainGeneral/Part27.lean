@@ -29,6 +29,7 @@ def KWOriginalPortEven
     kwExternalPortBits G b ⟨v, i⟩) = 0
 
 
+@[expose]
 def KWPortChainField
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :=

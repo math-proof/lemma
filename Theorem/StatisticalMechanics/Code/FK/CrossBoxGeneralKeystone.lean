@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKDisjointBoxReduce.Part2
 public import Theorem.StatisticalMechanics.Code.FK.DisjointGraphFactorizeClose.Part2
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
@@ -33,7 +36,7 @@ variable {d : ℕ}
 
 
 theorem cbk_boxVertInclLE_val {N m : ℕ} (h : N ≤ m) (x : boxVerts d N) :
-    (boxVertInclLE d h x : Site d) = (x : Site d) := rfl
+    (boxVertInclLE d h x : Site d) = (x : Site d) := by rfl
 
 
 theorem cbk_boxVertInclLE_injective {N m : ℕ} (h : N ≤ m) :
@@ -101,7 +104,7 @@ theorem cbk_nearMass_eq_sum (N : ℕ) (t : Finset (Sym2 (boxVerts d N))) {p : �
 
 
 theorem cbk_ocd_innerEdge_eq {N m : ℕ} (h : N ≤ m) :
-    ocd_innerEdge (boxVertInclLE d h) = innerEdgeLE d h := rfl
+    ocd_innerEdge (boxVertInclLE d h) = innerEdgeLE d h := by rfl
 
 
 theorem cbk_innerRestrict_preimage {N m : ℕ} (h : N ≤ m) (t : Finset (Sym2 (boxVerts d N))) :

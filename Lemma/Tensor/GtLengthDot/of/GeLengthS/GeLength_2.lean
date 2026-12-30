@@ -1,4 +1,4 @@
-import Lemma.List.EqAppendDropLast.of.GtLength_0
+import Lemma.List.EqAppendDropLast_Get_SubLength_1.GtLength_0
 import Lemma.Tensor.GtLengthDot.of.GeLengthS
 open List Tensor
 
@@ -19,13 +19,13 @@ private lemma main
   let batch_size' := s'.take (s'.length - 2)
   have h_tail : s.tail.length > 0 := by grind
   have h_X : s = s[0] :: (s_batch ++ [s[s.length - 1]]) := calc
-    _ = s[0] :: s.tail := (EqCons_Tail.of.GtLength_0 (by omega)).symm
+    _ = s[0] :: s.tail := (EqConsGet_0Tail.GtLength_0 (by omega)).symm
     _ = s[0] :: (s_batch ++ [s[s.length - 1]]) := by
       congr 1
       dsimp only [s_batch]
       have h_get : s.tail[s.tail.length - 1] = s[s.length - 1] := by grind
       calc
-        _ = s.tail.dropLast ++ [s.tail[s.tail.length - 1]] := (EqAppendDropLast.of.GtLength_0 h_tail).symm
+        _ = s.tail.dropLast ++ [s.tail[s.tail.length - 1]] := (EqAppendDropLast_Get_SubLength_1.GtLength_0 h_tail).symm
         _ = s.tail.dropLast ++ [s[s.length - 1]] := by rw [h_get]
   have h_Y : s' = batch_size' ++ [s'[s'.length - 2], s'[s'.length - 1]] := (EqAppendTake__ListGet.of.GeLength_2 h).symm
   have h_s' : s.length ≥ s'.length := h_s
@@ -57,13 +57,13 @@ private lemma ndarray
   let batch_size' := s'.take (s'.length - 2)
   have h_tail : s.tail.length > 0 := by grind
   have h_X : s = s[0] :: (s_batch ++ [s[s.length - 1]]) := calc
-    _ = s[0] :: s.tail := (EqCons_Tail.of.GtLength_0 (by omega)).symm
+    _ = s[0] :: s.tail := (EqConsGet_0Tail.GtLength_0 (by omega)).symm
     _ = s[0] :: (s_batch ++ [s[s.length - 1]]) := by
       congr 1
       dsimp only [s_batch]
       have h_get : s.tail[s.tail.length - 1] = s[s.length - 1] := by grind
       calc
-        _ = s.tail.dropLast ++ [s.tail[s.tail.length - 1]] := (EqAppendDropLast.of.GtLength_0 h_tail).symm
+        _ = s.tail.dropLast ++ [s.tail[s.tail.length - 1]] := (EqAppendDropLast_Get_SubLength_1.GtLength_0 h_tail).symm
         _ = s.tail.dropLast ++ [s[s.length - 1]] := by rw [h_get]
   have h_Y : s' = batch_size' ++ [s'[s'.length - 2], s'[s'.length - 1]] := (EqAppendTake__ListGet.of.GeLength_2 h).symm
   have h_s' : s.length ≥ s'.length := h_s

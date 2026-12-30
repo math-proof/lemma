@@ -20,6 +20,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace ScratchLocalRetieC
 
+@[expose]
 noncomputable def alignedRoutingLoopPairing
     {T : EvenTorus} {omega eta : SixVertexArrows T}
     (homega : omega.IceRule) (heta : eta.IceRule)

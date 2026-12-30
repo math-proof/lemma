@@ -8,7 +8,7 @@ private lemma main
   (h : s.length > 0)
   (X : Tensor α s) :
 -- imply
-  X.toVector = (List.Vector.range (s.headD 1)).map fun i : Fin (s.headD 1) => X.get ⟨i, by rw [Length.eq.Get_0.of.GtLength_0 h, ← HeadD.eq.Get_0.of.GtLength_0 h 1]; apply i.isLt⟩ := by
+  X.toVector = (List.Vector.range (s.headD 1)).map fun i : Fin (s.headD 1) => X.get ⟨i, by rw [Length.eq.Get_0.of.GtLength_0 h, ← HeadD.eq.Get_0.GtLength_0 h 1]; apply i.isLt⟩ := by
 -- proof
   match s with
   | [] =>
@@ -23,7 +23,7 @@ private lemma ndarray
   (h : s.length > 0)
   (X : NDArray α s) :
 -- imply
-  X.toVector = (Function.range (s.headD 1)).map fun i : Fin (s.headD 1) => X.get ⟨i, by rw [Length.eq.Get_0.of.GtLength_0.ndarray h, ← HeadD.eq.Get_0.of.GtLength_0 h 1]; apply i.isLt⟩ := by
+  X.toVector = (Function.range (s.headD 1)).map fun i : Fin (s.headD 1) => X.get ⟨i, by rw [Length.eq.Get_0.of.GtLength_0.ndarray h, ← HeadD.eq.Get_0.GtLength_0 h 1]; apply i.isLt⟩ := by
 -- proof
   match s with
   | [] =>

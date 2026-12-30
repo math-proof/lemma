@@ -37,7 +37,9 @@ variable [SetTheory]
 /-- Definition 3.4.1 -/
 theorem SetTheory.Set.mem_image {X Y:Set} (f:X → Y) (S: Set) (y:Object) :
     y ∈ image f S ↔ ∃ x:X, x.val ∈ S ∧ f x = y := by
-  grind [replacement_axiom]
+  unfold image
+  rw [replacement_axiom]
+  simp only [and_comm]
 
 /--
   Connection with Mathlib's notion of image.  Note the need to utilize the {name}`Subtype.val` coercion

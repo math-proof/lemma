@@ -32,9 +32,5 @@ namespace FullyRelativeCapProduct
 
 variable (R : Type) [CommRing R]
 
-/-- The short complex `tripleShortComplex` is short exact; this is the
-chain-level input for the long exact sequence of the triple. -/
-class `β` of the neighbourhood pair. -/
-
 end FullyRelativeCapProduct
 end

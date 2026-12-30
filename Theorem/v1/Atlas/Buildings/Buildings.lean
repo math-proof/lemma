@@ -12,7 +12,7 @@ public import Lemma.Real.QF.eq.BF
 public import Theorem.Real.NormalSubgroupOfTranslationSubgroupGroup
 public import Lemma.Real.DualSigma.eq.Neg
 public import Theorem.List.All_All_All_All_All_Any_All_Ge_0AndLeLengthAndEq_WordAction
-public import Lemma.Finset.NuFiniteAt_pos.of.In_TitsFaceDual.Ne_Univ
+public import Lemma.Complex.NuFiniteAtΦpos.In_TitsFaceDual_I.NeIUniv
 public import Theorem.Nat.TitsConeInterior.sub.TitsConeSet
 public import Theorem.Set.All_In_Set.of.All_In_Set.In_Group
 public import Theorem.Set.ConjugateParabolicMul.eq.ImageConjugateParabolic
@@ -64,7 +64,7 @@ public import Lemma.Group.Atlas.v1.Buildings.code.Building.GoodMaximalBounded
 public import Theorem.Set.ConjSet.eq.Image
 public import Theorem.Set.Functional.ge.Zero
 public import Theorem.Finset.Any_In_ApartmentsAndIn_FacesAndAny_And_SetInApartmentVertices.of.IsMaximalToSimplicialComplex
-public import Lemma.Finset.IsMaximal_ImageToFun.of.IsMaximal.In_Faces.In_Apartments.In_Apartments
+public import Lemma.Finset.IsMaximal_ImageToFun.IsMaximal.In_Faces.In_ApartmentsApartmentSystem.In_ApartmentsApartmentSystem
 public import Theorem.Fin.SameDirection.of.Parallel
 public import Lemma.Fin.All_All_Any_And_InAndAll_In_Vertices
 public import Theorem.Set.PointsAtInfinity.of.Vertices
@@ -79,7 +79,7 @@ public import Theorem.Finset.LabelMap_Image.eq.LabelMap.of.All_Eq.All_InImageFac
 public import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
 public import Theorem.Finset.Disjoint.of.In_FacesLinkComplex.In_Faces
 public import Theorem.Equiv.All_All_All_Any_And_Eq_ImageAndAll_All_Eq_Image.of.All_ChamberAdjacent.All_Any_And_Eq.All_All_Eq.EqToSimplicialComplex
-public import Lemma.Finset.IsMaximalUnion.of.IsMaximalLinkComplex.In_Faces
+public import Lemma.Finset.IsMaximal_Union.IsMaximalLinkComplex.In_Faces
 public import Theorem.Equiv.All_EqImage.of.EqImage.All_IffIn_Faces_InImageFaces.Bijective.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.In_Apartments
 public import Theorem.Finset.OppositeSides.of.EqToSimplicialComplex.AreOppositeToSimplicialComplexToChamberComplex.IsMaximal.IsMaximal.In_Faces.In_Faces.In_Apartments.OppositeChamberHyp
 public import Theorem.Set.IsBoundedBorn.is.Any_IsBoundedOrbitSetAction
@@ -232,7 +232,7 @@ public import Theorem.Finset.GalleryDistToSimplicialComplexToChamberComplex.eq.L
 public import Theorem.Set.Any_And_All_Any_And_Eq.of.Any_Adjacent.NotIn_Image.IsMaximal.In_Faces.All_IsMaximalToSimplicialComplexToChamberComplex.All_In_Faces.IsStrongIsometry_Image.In_Apartments
 public import Theorem.Finset.IsMaximal.of.IsMaximalToSimplicialComplex.In_Faces.In_Apartments
 public import Theorem.List.WordProduct.eq.Mul_WordProdToCoxeterSystem
-public import Lemma.Finset.IsFacetToSimplicialComplexAndIsMaximalToSimplicialComplex.Unique.of.IsMaximalToSimplicialComplex.IsFacetToSimplicialComplex.IsThin
+public import Lemma.Finset.Any_And_And_IsMaximalToSimplicialComplex.IsMaximalToSimplicialComplex.IsFacetToSimplicialComplex.IsThin
 public import Theorem.Finset.Adjacent.of.Adjacent
 public import Theorem.List.NeChambers
 public import Theorem.Finset.Any_All_RightarrowIsMaximal_RightarrowEq_IsFacet.of.IsMaximal.IsFacet.All_RightarrowIsFacet__RightarrowIsMaximal_Any_And.All_RightarrowIsMaximal_Rightarrow_Rightarrow.All_Rightarrow.All_Any_And.All_RightarrowIsMaximal_All_Rightarrow
@@ -261,7 +261,7 @@ public import Lemma.Submodule.LeOrthogonal.of.Finrank.le.Mul2Finrank.All_All_Eq_
 public import Lemma.Submodule.WittCancellationProp.EqOrthogonalBilinForm.All_Eq
 public import Lemma.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop
 public import Theorem.Int.All_EqMul_Basis1AndAll_EqMul_Basis1AndAll_Mul_MulAndAll_All_Eq_Mul
-public import Theorem.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop_Bot.All_Eq
+public import Lemma.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop_Bot.All_Eq
 public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.SemidirectProduct
 public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.SphericalFiniteInstance
@@ -347,7 +347,8 @@ public import Def.v1.Atlas.Buildings.code.Building.Infinity.SectorParallelism
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors.Part3
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.SimplexAtInfinity
 public import Theorem.v1.Atlas.Buildings.code.Building.Infinity
-public import Structure.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
+public import Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part5
+public import Structure.AffineBuilding.SphericalSimplicialComplex.BuildingAtInfinity_Md.IsSphericalBuilding_Md.IsSimplicialComplex
 public import Def.v1.Atlas.Buildings.code.Building.InfinityMaps.Part7
 public import Def.v1.Atlas.Buildings.code.Building.InfinityTheorem
 public import Theorem.v1.Atlas.Buildings.code.Building.IwahoriDecompCheck

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBrickUmlaufsatz.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexBrickUmlaufsatz
+import all Def.StatisticalMechanics.Code.Universality.HexBrickUmlaufsatz.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Onsager.GeneralUmlaufsatz
 public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part18
@@ -108,7 +111,7 @@ theorem HexAWBrickCycle.turnSum_eq_six_or_neg_six {n : ℕ} [NeZero n]
     (∑ i, turn i) = 6 ∨ (∑ i, turn i) = -6 := by
   apply hex_turnSum_eq_six_or_neg_six C.heading turn hlegal hstep
   · simpa [HexAWBrickCycle.direction] using C.closed
-  · simpa [HexAWBrickCycle.direction] using C.pos_injective
+  · exact C.pos_injective
   · exact hn
 
 
@@ -122,7 +125,7 @@ theorem HexAWBrickCycle.turnSum_eq_neg_six {n : ℕ} [NeZero n]
   apply hex_turnSum_eq_neg_six_of_interiorOnLeft
     C.heading turn hlegal hstep
   · simpa [HexAWBrickCycle.direction] using C.closed
-  · simpa [HexAWBrickCycle.direction] using C.pos_injective
+  · exact C.pos_injective
   · exact hn
   · exact horient
 

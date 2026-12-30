@@ -1,4 +1,5 @@
 module
+public import Theorem.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part2
 public import Theorem.v1.Atlas.Buildings.code.Building.Infinity
 public import Theorem.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
 set_option maxHeartbeats 3200000
@@ -17,7 +18,9 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-variable {V : Type} [DecidableEq V]
+open scoped Classical
+
+variable {V : Type}
 
 
 namespace AffineBuilding
@@ -52,9 +55,8 @@ noncomputable def withBotNonemptyEquivFinset (n : ℕ) :
   invFun := fun s => if h : s.Nonempty then some ⟨s, h⟩ else none
   left_inv := by
     rintro (_ | ⟨s, hs⟩)
-    · simp only [dite_eq_right_iff]
-      intro h; exact absurd h Finset.not_nonempty_empty
-    · simp [hs]
+    · exact dif_neg Finset.not_nonempty_empty
+    · exact dif_pos hs
   right_inv := by
     intro s
     by_cases h : s.Nonempty
@@ -62,7 +64,7 @@ noncomputable def withBotNonemptyEquivFinset (n : ℕ) :
     · rw [Finset.not_nonempty_iff_eq_empty] at h; simp [h]
   map_rel_iff' := by
     rintro (a | ⟨a, ha⟩) (b | ⟨b, hb⟩)
-    · simp
+    · exact ⟨fun _ => le_rfl, fun _ => le_rfl⟩
     · exact ⟨fun _ => bot_le, fun _ => Finset.empty_subset _⟩
     · constructor
       · intro h

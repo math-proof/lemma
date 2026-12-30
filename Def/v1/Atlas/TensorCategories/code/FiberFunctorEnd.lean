@@ -40,6 +40,9 @@ def endTensorEndAlgHom :
     (Module.End.lTensorAlgHom k N M)
     (rTensor_lTensor_commute k M N)
 
+variable [Module.Free k M] [Module.Finite k M]
+  [Module.Free k N] [Module.Finite k N]
+
 /-- For finite free `k`-modules `M` and `N`, the canonical algebra map upgrades to a
 `k`-algebra isomorphism `End(M) ⊗ End(N) ≃ₐ End(M ⊗ N)`. -/
 def endTensorEndAlgEquiv :
@@ -49,7 +52,7 @@ def endTensorEndAlgEquiv :
     (fun φ₁ φ₂ ψ₁ ψ₂ => by
       simp only [homTensorHomEquiv_apply, homTensorHomMap_apply]
       exact TensorProduct.map_mul φ₁ φ₂ ψ₁ ψ₂)
-    (by simp [homTensorHomMap_apply])
+    (by simp [homTensorHomEquiv_apply, homTensorHomMap_apply])
 
 /-- Named alias of `endTensorEndAlgEquiv`, used as a downstream reference. -/
 def endTensorEndAlgEquiv_named :

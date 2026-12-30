@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.ArmReachComponentClose
+import all Def.StatisticalMechanics.Code.Walls.bc46funnelproof.Part5
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms.Part6
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5

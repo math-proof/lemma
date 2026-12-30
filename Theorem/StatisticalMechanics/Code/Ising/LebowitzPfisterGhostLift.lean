@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.Simon
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part2
+import all Def.StatisticalMechanics.Code.Ising.Gibbs
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterGhostLift
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzFourPoint
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReflectionGauge
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterStrongMarkedSite
@@ -30,11 +37,11 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 @[simp] theorem lpGhostCoupling_some_some
     (J : Sym2 V -> Real) (hf : V -> Real) (x y : V) :
-    lpGhostCoupling J hf s(some x, some y) = J s(x, y) := rfl
+    lpGhostCoupling J hf s(some x, some y) = J s(x, y) := by simp [lpGhostCoupling]
 
 @[simp] theorem lpGhostCoupling_some_none
     (J : Sym2 V -> Real) (hf : V -> Real) (x : V) :
-    lpGhostCoupling J hf s(some x, none) = hf x := rfl
+    lpGhostCoupling J hf s(some x, none) = hf x := by simp [lpGhostCoupling]
 
 theorem lpGhost_couplingSum
     (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -186,7 +193,7 @@ theorem lpGhost_twoPoint_eq
         (some x) (some y) =
       expJ G.edgeFinset J hf (fun s => spin s x * spin s y) := by
   rw [grahamTwoPoint_eq_expJ]
-  simpa only using lpGhost_even_expJ_eq G J hf
+  exact lpGhost_even_expJ_eq G J hf
     (fun s => spin s x * spin s y) (by
       intro s
       simp only [FieldGhostDict.spin_flipV]
@@ -201,7 +208,7 @@ theorem lpGhost_fourPoint_eq
       expJ G.edgeFinset J hf
         (fun s => (spin s i * spin s j) * (spin s k * spin s l)) := by
   rw [grahamFourPoint_eq_expJ]
-  simpa only using lpGhost_even_expJ_eq G J hf
+  exact lpGhost_even_expJ_eq G J hf
     (fun s => (spin s i * spin s j) * (spin s k * spin s l)) (by
       intro s
       simp only [FieldGhostDict.spin_flipV]

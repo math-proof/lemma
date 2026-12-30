@@ -9,9 +9,8 @@ public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Def.v1.Atlas.NumberTheoryI.code.GroupCounts.Part7
 open scoped Classical
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCounts.lean -/
 /-
@@ -26,13 +25,13 @@ namespace GroupCounts
 section Z4Z3
 
 lemma carrier_of_cyclic_idx4_in_surjKernels
-    (H : Subgroup G₄₃) (hidx : H.index = 4)
-    (hcyc : IsCyclic (G₄₃ ⧸ H)) :
-    subgroupToFinset₄₃ H ∈ surjKernelsMul := by
-  haveI : Fintype (G₄₃ ⧸ H) := Fintype.ofFinite _
+  (H : Subgroup G₄₃) (h : H.index = 4)
+  (h' : IsCyclic (G₄₃ ⧸ H)) :
+  subgroupToFinset₄₃ H ∈ surjKernelsMul := by
+  have : Fintype (G₄₃ ⧸ H) := Fintype.ofFinite _
   have hcard_quot : Nat.card (G₄₃ ⧸ H) = 4 := by
-    rw [← Subgroup.index_eq_card]; exact hidx
-  have iso := zmodCyclicMulEquiv hcyc
+    rwa [← Subgroup.index_eq_card]
+  have iso := zmodCyclicMulEquiv h'
   rw [hcard_quot] at iso
   let π := QuotientGroup.mk' H
   let f := iso.symm.toMonoidHom.comp π
@@ -43,13 +42,15 @@ lemma carrier_of_cyclic_idx4_in_surjKernels
     ext g
     simp only [MonoidHom.mem_ker, MonoidHom.comp_apply, f]
     constructor
-    · intro h
-      have h1 : iso.symm (π g) = 1 := h
+    ·
+      intro hg
+      have h1 : iso.symm (π g) = 1 := hg
       have h2 : π g = iso 1 := by rw [← h1, MulEquiv.apply_symm_apply]
       rw [map_one] at h2
       exact (QuotientGroup.eq_one_iff g).mp h2
-    · intro h
-      have : π g = 1 := (QuotientGroup.eq_one_iff g).mpr h
+    ·
+      intro hg
+      have : π g = 1 := (QuotientGroup.eq_one_iff g).mpr hg
       simp [this]
   obtain ⟨a, b, c, hf_eq⟩ := mulHom_eq_triple f
   have h_surj : isSurjTriple a b c := by
@@ -58,7 +59,7 @@ lemma carrier_of_cyclic_idx4_in_surjKernels
     have := hf_eq g
     rw [hg] at this
     simp only [mulHomTriple, AddMonoidHom.toMultiplicative, addHomTriple,
-          Multiplicative.ofAdd, Multiplicative.toAdd, Equiv.coe_fn_symm_mk,
+          Multiplicative.ofAdd, Multiplicative.toAdd,
           AddMonoidHom.coe_mk, ZeroHom.coe_mk, Equiv.coe_fn_mk] at this
     exact this.symm
   have hcarrier : subgroupToFinset₄₃ H = subgroupToFinset₄₃ (mulHomTriple a b c).ker := by
@@ -66,16 +67,17 @@ lemma carrier_of_cyclic_idx4_in_surjKernels
     rw [subgroupToFinset₄₃_mem, subgroupToFinset₄₃_mem]
     rw [← hker]
     constructor
-    · intro hg
+    ·
+      intro hg
       rw [MonoidHom.mem_ker]
       have : f g = mulHomTriple a b c g := hf_eq g
       rw [← this]
-      rw [MonoidHom.mem_ker] at hg
-      exact hg
-    · intro hg
+      rwa [MonoidHom.mem_ker] at hg
+    ·
+      intro hg
       rw [MonoidHom.mem_ker] at hg ⊢
       have : f g = mulHomTriple a b c g := hf_eq g
-      rw [this]; exact hg
+      rwa [this]
   rw [hcarrier]
   exact ker_carrier_mem_surjKernels a b c h_surj
 

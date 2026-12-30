@@ -1,4 +1,19 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part7
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part7
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part8
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part9
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part4
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part5
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part6
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part9

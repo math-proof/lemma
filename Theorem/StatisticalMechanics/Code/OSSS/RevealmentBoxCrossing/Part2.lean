@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentBoxCrossing
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentBoxCrossing.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentBoundAssembly
 public import Theorem.StatisticalMechanics.Code.OSSS.CrossMonotone
 public import Def.StatisticalMechanics.Code.OSSS.RevealmentBoxCrossing.Part2

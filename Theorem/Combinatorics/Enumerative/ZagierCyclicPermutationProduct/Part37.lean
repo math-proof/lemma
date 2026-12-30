@@ -2,7 +2,6 @@ module
 import all Def.Combinatorics.Enumerative.Stirling
 import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part6
 import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct
-import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part2
 import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part30
 import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part31
 import all Def.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part34
@@ -12,7 +11,8 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.GroupTheory.Perm.Fin
 public import Def.Combinatorics.Enumerative.Stirling.Part4
 public import Lemma.Finset.Enumerative.Stirling
-public import Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part2
+public import Theorem.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part36
+public import Abbrev.MetaMathlibExt.Type.ZagPlaneConfigBy
 
 
 public section

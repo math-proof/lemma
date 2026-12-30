@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldAxisSwap
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldCrossingFromArms
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldAxisSwap
 open Filter MeasureTheory Set SimpleGraph Topology

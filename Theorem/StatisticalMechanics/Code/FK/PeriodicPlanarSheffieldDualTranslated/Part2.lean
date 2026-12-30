@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneTranslation
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part11
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part13
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part22
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTranslated
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTranslated.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldTransverseAssembly
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTranslated.Part2
 open MeasureTheory Set SimpleGraph
@@ -24,7 +31,7 @@ variable {V : Type*} [DecidableEq V] [Countable V]
 
 @[simp] theorem PeriodicGraph.shiftGraphHom_apply
     (P : PeriodicGraph V) (z : Site 2) (v : V) :
-    P.shiftGraphHom z v = P.shift z v := rfl
+    P.shiftGraphHom z v = P.shift z v := by rfl
 
 
 theorem PeriodicGraph.translatedFiniteInfinitePairConnectionEvent_graphWalk

@@ -3,7 +3,7 @@ public import Def.CPythonListsort.Code.Correctness.OriginRelabelEquivariance.Par
 public import Theorem.CPythonListsort.Code.Correctness.ReverseModeAlgebra.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Correctness/ReverseModeAlgebra.lean -/
 /-!
@@ -14,7 +14,7 @@ effect of CPython's reverse-before / stable-forward-sort / reverse-after
 pattern once evaluator equivariance has supplied the mirrored pre-finish
 result.
 -/
-namespace CPythonListsort
+namespace CPythonListsort.SortSlice
 
 universe u
 
@@ -23,4 +23,4 @@ optional payload. -/
 def reverseEntries (slice : SortSlice κ ν) : SortSlice κ ν :=
   { entries := slice.entries.reverse }
 
-end CPythonListsort
+end CPythonListsort.SortSlice

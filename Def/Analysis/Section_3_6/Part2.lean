@@ -2,7 +2,8 @@ module
 public import Mathlib
 public import Abbrev.Analysis.Section_3_3_api
 public import Abbrev.Analysis.Section_3_5.Part9
-public import Abbrev.Analysis.Section_3_6.Part4
+public import Theorem.Analysis.Section_3_6.Part4
+public import Abbrev.Set.Simeq_Function.Set
 
 
 public section

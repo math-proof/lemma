@@ -4,11 +4,11 @@ import Lemma.Int.SubSub
 import Lemma.Int.Mul_Sub.eq.SubMulS
 import Lemma.Int.SubCubeS.eq.MulSub__AddSquareS
 import Lemma.Nat.MulMul.eq.Mul_Mul
-import Lemma.Int.Lt_0.of.Gt0Mul.Gt_0
+import Lemma.Real.Lt_0.Gt_0.Gt0Mul
 import Lemma.Set.AddAddSquareS.lt.Div3'4.of.In_Ico0.In_Ico0
 import Lemma.Nat.LtMulS.of.Gt_0.Lt
 import Lemma.Int.Sub.gt.Zero.is.Lt
-open Set Nat Int
+open Set Nat Int Real
 
 
 def f (x : ℝ) := 3 * x - 4 * x³
@@ -40,7 +40,7 @@ private lemma main
   rw [MulMul.eq.Mul_Mul] at this
   rw [SubMulS.eq.Mul_Sub] at this
   apply Lt.of.Gt0Sub
-  apply Lt_0.of.Gt0Mul.Gt_0 this
+  apply Lt_0.Gt_0.Gt0Mul this
   apply Sub.gt.Zero.of.Lt
   have := AddAddSquareS.lt.Div3'4.of.In_Ico0.In_Ico0 h₀ h₁
   have := LtMulS.of.Gt_0.Lt (by norm_num : 4 > (0 : ℝ)) this

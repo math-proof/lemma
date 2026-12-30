@@ -11,7 +11,7 @@ private lemma main
 -- imply
   (Add_Mul_DivSub1Sign_2 n i).toNat = i := by
 -- proof
-  rw [EqAdd_Mul_DivSub1Sign_2.of.Ge_0 n h, EqToNat.of.Ge_0 h]
+  rw [EqAdd_Mul_DivSub1Sign_2.of.Ge_0 n h, EqToNat.Ge_0 h]
 
 
 -- created on 2026-08-07

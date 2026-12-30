@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarParameterMonotonicity
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalAssembly
 public import Theorem.StatisticalMechanics.Code.FK.FKUniquenessClose2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarParameterMonotonicity

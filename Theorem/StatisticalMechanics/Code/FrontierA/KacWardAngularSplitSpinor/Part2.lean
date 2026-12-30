@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularSplitSpinor.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardArbitraryValenceReduction
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPrincipalAngleMultiaffine
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardAngularSplitSpinor.Part2

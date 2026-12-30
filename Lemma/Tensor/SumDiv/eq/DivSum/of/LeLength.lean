@@ -28,12 +28,10 @@ private lemma ndarray
 -- imply
   (X / n).sum d = X.sum d / n := by
 -- proof
-  unfold NDArray.sum
-  simp only [dite_eq_right (Nat.not_lt.mpr h)]
-  congr 1
-  funext i
-  simp [HDiv.hDiv]
+  rw [Sum.eq.Cast.of.LeLength.ndarray h]
+  conv_rhs => rw [Sum.eq.Cast.of.LeLength.ndarray h]
+  exact CastDiv.eq.DivCast.of.Eq.ndarray (List.eraseIdx_of_length_le h).symm X n
 
 
 -- created on 2025-09-25
--- updated on 2026-12-20
+-- updated on 2026-12-29

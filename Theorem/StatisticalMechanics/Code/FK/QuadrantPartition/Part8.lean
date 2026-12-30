@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part3
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part10
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part2
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part4
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part8
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.AdditiveGluing.Part9
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -110,8 +115,8 @@ theorem qp_boxGraph_degree_le (d n : ℕ) (v : boxVerts d n) : (boxGraph d n).de
               have : (boxGraph d n).Adj a b := hmem
               simpa only [boxGraph, comap_adj] using this
             refine ⟨?_, ?_⟩
-            · simp only [Sym2.map_pair_eq, mem_edgeSet]; exact hadj
-            · simp only [Sym2.map_pair_eq]
+            · simp only [Sym2.map_mk, mem_edgeSet]; exact hadj
+            · simp only [Sym2.map_mk]
               rcases Sym2.mem_iff.mp hv with rfl | rfl
               · exact Sym2.mem_mk_left _ _
               · exact Sym2.mem_mk_right _ _
@@ -253,7 +258,7 @@ theorem qp_blkNone_edge_le (d K : ℕ) :
             refine ⟨(a : boxVerts d (2 * K + 1)),
               by rw [qp_Jset, Finset.mem_filter]; exact ⟨Finset.mem_univ _, haJ⟩, ?_⟩
             rw [SimpleGraph.mem_incidenceFinset]
-            simp only [Sym2.map_pair_eq]
+            simp only [Sym2.map_mk]
             exact ⟨by rw [mem_edgeSet]; exact he, Sym2.mem_mk_left _ _⟩
         · intro a _ b _ hab; exact Sym2.map.injective Subtype.val_injective hab
     _ ≤ ∑ v ∈ qp_Jset d K, ((boxGraph d (2 * K + 1)).incidenceFinset v).card :=

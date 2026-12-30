@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKErgodicClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKErgodicClose.Part2
@@ -72,12 +73,12 @@ theorem ae_eq_const_of_ae_invariant_function
     exact (hinv g).preimage U
   rcases aeconst_of_ae_invariant hμ hpre hinvU with h0 | h1
   · refine .inr ?_
-    rw [ae_iff]; simpa using h0
+    rw [ae_iff]; simpa using! h0
   · refine .inl ?_
     rw [Filter.eventually_iff, mem_ae_iff]
     have : μ (φ ⁻¹' U)ᶜ = 0 := by
       rw [measure_compl hpre (measure_ne_top _ _), h1, measure_univ, tsub_self]
-    simpa using this
+    simpa using! this
 
 
 theorem eq_smul_of_absolutelyContinuous

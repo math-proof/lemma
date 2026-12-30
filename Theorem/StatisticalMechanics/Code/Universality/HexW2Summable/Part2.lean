@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexInjections
+import all Def.StatisticalMechanics.Code.Universality.HexW2Summable
+import all Def.StatisticalMechanics.Code.Universality.HexW2Weight
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexW2Weight.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexW2Summable

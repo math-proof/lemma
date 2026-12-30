@@ -1,4 +1,7 @@
 module
+import all Def.Combinatorics.Enumerative.LuckyParkingFunctions.Part9
+import all Def.Combinatorics.Enumerative.LuckyParkingFunctions.Part8
+import all Def.Combinatorics.Enumerative.LuckyParkingFunctions.Part11
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.Algebra.BigOperators.Fin
@@ -13,6 +16,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Def.Combinatorics.Enumerative.LuckyParkingFunctions.Part11
+public import Abbrev.MetaMathlibExt.Type.Nat
 
 
 public section
@@ -21,6 +25,97 @@ public section
 section
 
 namespace MetaMathlibExt
+
+private lemma unmarkedFun_val_of_lt (n : ℕ) (b : Park (n + 1)) (i0 : Fin n)
+    (j : Fin n) (h : j.val < i0.val) :
+    (unmarkedFun n b i0 j).val = (b.1 ⟨j.val + 1, by omega⟩).val := by
+  simp only [unmarkedFun, dite_eq_left h]
+
+private lemma unmarkedFun_val_of_ge (n : ℕ) (b : Park (n + 1)) (i0 : Fin n)
+    (j : Fin n) (h : ¬ j.val < i0.val) :
+    (unmarkedFun n b i0 j).val =
+      (b.1 ⟨j.val + 1, by omega⟩).val - 1 := by
+  simp only [unmarkedFun, dite_eq_right h]
+
+lemma unmarkedFun_mono (n : ℕ) (b : Park (n + 1)) (i0 : Fin n)
+    (hfix : b.1 ⟨i0.val + 1, by omega⟩ = ⟨i0.val + 1, by omega⟩) :
+    Monotone (unmarkedFun n b i0) := by
+  intro j1 j2 hle
+  have hle' : j1.val ≤ j2.val := Fin.le_def.mp hle
+  by_cases h1 : j1.val < i0.val
+  · by_cases h2 : j2.val < i0.val
+    · rw [Fin.le_def, unmarkedFun_val_of_lt n b i0 j1 h1,
+        unmarkedFun_val_of_lt n b i0 j2 h2]
+      have hmon : b.1 ⟨j1.val + 1, by omega⟩ ≤
+          b.1 ⟨j2.val + 1, by omega⟩ := by
+        apply b.2.1
+        rw [Fin.le_def]
+        simp only
+        omega
+      exact Fin.le_def.mp hmon
+    · rw [Fin.le_def, unmarkedFun_val_of_lt n b i0 j1 h1,
+        unmarkedFun_val_of_ge n b i0 j2 h2]
+      have hb1 := b.2.2 ⟨j1.val + 1, by omega⟩
+      simp only at hb1
+      have hleK : (⟨i0.val + 1, by omega⟩ : Fin (n + 1)) ≤
+          ⟨j2.val + 1, by omega⟩ := by
+        rw [Fin.le_def]
+        simp only
+        omega
+      have hmon : b.1 ⟨i0.val + 1, by omega⟩ ≤
+          b.1 ⟨j2.val + 1, by omega⟩ := b.2.1 hleK
+      have hfixV : (b.1 ⟨i0.val + 1, by omega⟩).val = i0.val + 1 :=
+        congrArg Fin.val hfix
+      have hle2 := Fin.le_def.mp hmon
+      omega
+  · by_cases h2 : j2.val < i0.val
+    · have hcon : j1.val < i0.val := lt_of_le_of_lt hle' h2
+      exact absurd hcon h1
+    · rw [Fin.le_def, unmarkedFun_val_of_ge n b i0 j1 h1,
+        unmarkedFun_val_of_ge n b i0 j2 h2]
+      have hmon : b.1 ⟨j1.val + 1, by omega⟩ ≤
+          b.1 ⟨j2.val + 1, by omega⟩ := by
+        apply b.2.1
+        rw [Fin.le_def]
+        simp only
+        omega
+      have h := Fin.le_def.mp hmon
+      omega
+
+lemma unmarkedFun_bound (n : ℕ) (b : Park (n + 1)) (i0 : Fin n)
+    (hmin : ∀ k : Fin (n + 1), 0 < k.val → k.val < i0.val + 1 → b.1 k ≠ k)
+    (j : Fin n) : (unmarkedFun n b i0 j).val ≤ j.val := by
+  by_cases h : j.val < i0.val
+  · rw [unmarkedFun_val_of_lt n b i0 j h]
+    have hb := b.2.2 ⟨j.val + 1, by omega⟩
+    simp only at hb
+    have hpos : 0 < (⟨j.val + 1, by omega⟩ : Fin (n + 1)).val := by
+      simp only
+      omega
+    have hlt : (⟨j.val + 1, by omega⟩ : Fin (n + 1)).val < i0.val + 1 := by
+      simp only
+      omega
+    have hNe := hmin ⟨j.val + 1, by omega⟩ hpos hlt
+    have hval_ne : (b.1 ⟨j.val + 1, by omega⟩).val ≠
+        (⟨j.val + 1, by omega⟩ : Fin (n + 1)).val := by
+      intro hEq
+      exact hNe (Fin.ext hEq)
+    simp only at hval_ne
+    omega
+  · rw [unmarkedFun_val_of_ge n b i0 j h]
+    have hb := b.2.2 ⟨j.val + 1, by omega⟩
+    simp only at hb
+    omega
+
+lemma unmarkedFun_fixed (n : ℕ) (b : Park (n + 1)) (i0 : Fin n)
+    (hfix : b.1 ⟨i0.val + 1, by omega⟩ = ⟨i0.val + 1, by omega⟩) :
+    unmarkedFun n b i0 i0 = i0 := by
+  apply Fin.ext
+  have hneg : ¬ i0.val < i0.val := lt_irrefl _
+  rw [unmarkedFun_val_of_ge n b i0 i0 hneg]
+  have hfixV : (b.1 ⟨i0.val + 1, by omega⟩).val = i0.val + 1 :=
+    congrArg Fin.val hfix
+  omega
 
 lemma embedMarked_unmarked (n : ℕ) (b : Park (n + 1)) (i0 : Fin n)
     (hfix : b.1 ⟨i0.val + 1, by omega⟩ = ⟨i0.val + 1, by omega⟩)
@@ -138,6 +233,67 @@ lemma sumToPark_surjective (n : ℕ) :
     use Sum.inl a
     change embedPlain n a = b
     exact embedPlain_unplain n b hNo
+
+private lemma park_card_eq_filter (n : ℕ) :
+    Fintype.card (Park n) =
+      (Finset.univ.filter
+        (fun a : Fin n → Fin n => Monotone a ∧ ∀ i, (a i).val ≤ i.val)).card :=
+  Fintype.card_subtype _
+
+private lemma marked_card_eq_sum (n : ℕ) :
+    Fintype.card (Marked n) =
+      ∑ a ∈ Finset.univ.filter
+        (fun a : Fin n → Fin n => Monotone a ∧ ∀ i, (a i).val ≤ i.val),
+        (Finset.univ.filter (fun i : Fin n => a i = i)).card := by
+  have h1 := Fintype.card_congr (markedEquivSigma n)
+  rw [Fintype.card_coe] at h1
+  rw [h1, Finset.card_sigma]
+
+private lemma marked_card_eq_fiber_sum (n : ℕ) :
+    Fintype.card (Marked n) =
+      ∑ i0 : Fin n,
+        Fintype.card (Park i0.val) * Fintype.card (Park (n - i0.val)) := by
+  have h1 := Fintype.card_congr (markedFiberEquiv n)
+  rw [h1, Fintype.card_sigma]
+  apply Finset.sum_congr rfl
+  intro i0 _
+  have h2 := Fintype.card_congr (fiberEquiv n i0)
+  rw [h2, Fintype.card_prod]
+
+private lemma park_zero_card : Fintype.card (Park 0) = 1 := by
+  have huniq : Unique (Park 0) :=
+    ⟨⟨fun i => Fin.elim0 i, fun a => Fin.elim0 a, fun i => Fin.elim0 i⟩,
+      fun a => Subtype.ext (funext fun i => Fin.elim0 i)⟩
+  exact @Fintype.card_unique _ huniq _
+
+private lemma ratio_of_catalan (n : ℕ) (hn : 0 < n)
+    (Cn : ℕ) (hCn : 0 < Cn)
+    (h1 : (n + 1) * Cn = n.centralBinom)
+    (h2 : (n + 2) * (catalan (n + 1)) = (n + 1).centralBinom)
+    (h3 : (n + 1) * (n + 1).centralBinom = 2 * (2 * n + 1) * n.centralBinom)
+    (M : ℕ)
+    (hM : catalan (n + 1) = Cn + M) :
+    (M : ℚ) / (Cn : ℚ) = ((3 : ℚ) * n) / (n + 2) := by
+  have hCn' : (Cn : ℚ) ≠ 0 := by exact_mod_cast ne_of_gt hCn
+  have hn2 : ((n : ℚ) + 2) ≠ 0 := by positivity
+  have key : (n + 2) * catalan (n + 1) = 2 * (2 * n + 1) * Cn := by
+    have e1 : (n+1) * ((n+2) * catalan (n+1)) = (n+1) * (2 * (2*n+1) * Cn) := by
+      calc (n+1) * ((n+2) * catalan (n+1))
+          = (n+2) * catalan (n+1) * (n+1) := by ring
+        _ = (n+1).centralBinom * (n+1) := by rw [h2]
+        _ = (n+1) * (n+1).centralBinom := by ring
+        _ = 2 * (2*n+1) * n.centralBinom := h3
+        _ = 2 * (2*n+1) * ((n+1) * Cn) := by rw [h1]
+        _ = (n+1) * (2 * (2*n+1) * Cn) := by ring
+    exact Nat.eq_of_mul_eq_mul_left (Nat.succ_pos n) e1
+  have keyQ : ((n : ℚ) + 2) * (catalan (n+1) : ℚ) = 2 * (2 * n + 1) * (Cn : ℚ) := by
+    exact_mod_cast key
+  have hMQ : (M : ℚ) = (catalan (n+1) : ℚ) - (Cn : ℚ) := by
+    have hcast : (catalan (n+1) : ℚ) = (Cn : ℚ) + (M : ℚ) := by exact_mod_cast hM
+    linarith
+  rw [hMQ]
+  field_simp
+  linarith [keyQ]
 
 lemma park_succ_card (n : ℕ) :
     Fintype.card (Park (n + 1)) =

@@ -38,6 +38,8 @@ export SetTheory (Set Object nat)
 variable [SetTheory]
 
 /-- Proposition 3.6.4 / Exercise 3.6.1 -/
-instance SetTheory.Set.EqualCard.inst_setoid : Setoid SetTheory.Set := ⟨ EqualCard, {refl, symm, trans} ⟩
+instance SetTheory.Set.EqualCard.inst_setoid : Setoid SetTheory.Set where
+  r := EqualCard
+  iseqv := ⟨EqualCard.refl, EqualCard.symm, EqualCard.trans⟩
 
 end Chapter3

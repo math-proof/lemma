@@ -17,7 +17,9 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-variable {V : Type} [DecidableEq V]
+open scoped Classical
+
+variable {V : Type}
 
 
 namespace AffineBuilding
@@ -34,8 +36,8 @@ noncomputable def facePosetIsoOfApartment (b : Building V) (si : SectorInfrastru
     ⟨τ, face_in_apartment_boundary b si md Ainf hAinf σ τ hσ hface, hface⟩
   invFun := fun ⟨τ, hτ_apt, hface⟩ =>
     ⟨τ, (apartment_simplices_sub b si md Ainf hAinf).1 hτ_apt, hface⟩
-  left_inv := fun ⟨τ, _, _⟩ => by simp
-  right_inv := fun ⟨τ, _, _⟩ => by simp
+  left_inv := fun ⟨τ, _, _⟩ => Subtype.ext rfl
+  right_inv := fun ⟨τ, _, _⟩ => Subtype.ext rfl
   map_rel_iff' := by
     intro ⟨τ₁, _, _⟩ ⟨τ₂, _, _⟩
     simp only [Equiv.coe_fn_mk]

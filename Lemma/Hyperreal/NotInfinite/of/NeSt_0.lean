@@ -1,5 +1,5 @@
 module
-public import Lemma.Hyperreal.EqSt_0.of.Infinite
+public import Lemma.Hyperreal.EqStdPart_0
 open Hyperreal ArchimedeanClass
 public section
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   ¬(x → ∞) :=
 -- proof
-  mt EqSt_0.of.Infinite h
+  mt EqStdPart_0 h
 
 
 -- created on 2025-12-09

@@ -1,5 +1,6 @@
 module
 public import Def.Combinatorics.Enumerative.IntegerCompositions.Part9
+public import Abbrev.AlgebraicCombinatorics.Type
 @[expose] public section
 
 

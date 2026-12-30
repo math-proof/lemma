@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Structure.Analysis.Section_4_1
+public import Instance.Setoid.PreInt
 set_option doc.verso.suggestions false
 
 /-!

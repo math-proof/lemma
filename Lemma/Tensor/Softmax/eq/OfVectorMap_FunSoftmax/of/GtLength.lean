@@ -1,4 +1,4 @@
-import Lemma.Finset.Sum.of.All_Eq.Eq
+import Lemma.Fin.Sum.All_Eq.Eq
 import Lemma.List.Get.dvd.Mul_ProdTake.of.GtLength
 import Lemma.List.ProdDrop.dvd.Prod
 import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength
@@ -412,7 +412,7 @@ private lemma main_keep
   conv_lhs => erw [main_erw hlen]
   conv_rhs => erw [main_erw (by simp [h_prod])]
   repeat erw [GetSum.eq.Sum_Get.fin]
-  apply Sum.of.All_Eq.Eq (by simp)
+  apply Sum.All_Eq.Eq (by simp)
   intro k
   apply main_k (h := h) (X := X) (t := t) (q := q) (r := r) (q' := q') (r' := r') (rₐ := rₐ) (qₐ := qₐ) (k := k) h_q' h_qₐ h_q_div h_r_mod h_q'_div h_r'_mod h_qₐ_div h_rₐ_mod
 
@@ -591,7 +591,7 @@ private lemma ndarray_main_keep
         (X.splitAt (s := n :: s) 1 (Fin.cast (by simp) q))⟩ : NDArray α s)).select
           ⟨d, h⟩ x).data) iR := by
     simp_rw [Finset.sum_apply]
-    apply Sum.of.All_Eq.Eq (by simp)
+    apply Sum.All_Eq.Eq (by simp)
     intro k
     exact ndarray_main_k (h := h) (X := X) (t := t) (q := q) (r := r) (q' := q') (r' := r') (rₐ := rₐ) (qₐ := qₐ) (k := k) h_q' h_qₐ h_q_div h_r_mod
       h_q'_div h_r'_mod h_qₐ_div h_rₐ_mod h_idxL h_idxR

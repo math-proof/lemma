@@ -29,7 +29,7 @@ LICENSE file in the root directory of this source tree.
 -/
 noncomputable section
 
-open TensorProduct
+open TensorProduct TriangularDecomposition
 
 universe u_R u_g u_mod
 

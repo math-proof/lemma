@@ -6,7 +6,7 @@ public import Def.Data.Tensor.Defs.Part3
 public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.Stack.Unexpander
 public import Def.Tensor.Unexpander
-public import Lemma.List.EqCons_Tail.of.NeLength_0
+public import Lemma.List.EqCons_Tail.NeLength_0
 
 @[expose] public section
 
@@ -20,8 +20,8 @@ def Tensor.masked_fill [Zero α] (X : Tensor α s) (d : ℤ) (cmp : ℤ → ℤ 
   if h_s : s.length > 2 then
     cast
       (by
-        rw [HeadD.eq.Get_0.of.NeLength_0 (by linarith)]
-        rw [EqCons_Tail.of.NeLength_0 (by linarith)]
+        rw [HeadD.eq.Get.NeLength_0 (by linarith)]
+        rw [EqCons_Tail.NeLength_0 (by linarith)]
       )
       (Tensor.OfVector (X.toVector.map (·.masked_fill d cmp)))
   else if h_s : s.length < 2 then

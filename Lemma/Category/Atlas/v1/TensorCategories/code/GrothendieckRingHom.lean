@@ -1,16 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
-import Lemma.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
+open FusionRing
 
-
-namespace FusionRing
 
 /--
 [Proposition_1_16_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRingHom.lean)
 -/
 @[path]
-lemma Proposition_1_16_2
+private lemma main
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -23,7 +22,6 @@ lemma Proposition_1_16_2
 -- proof
   ⟨φ.inducedRingHom, fun _ => rfl⟩
 
-end FusionRing
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-29

@@ -1,4 +1,4 @@
-import Lemma.Finset.LeSumS.of.All_Le
+import Lemma.Finset.LeSumS.All_Le
 open Finset
 
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   ∑ i ∈ s, x i ≥ ∑ i ∈ s, y i :=
 -- proof
-  LeSumS.of.All_Le (x := y) (y := x) h
+  LeSumS.All_Le (x := y) (y := x) h
 
 
 -- created on 2025-04-06

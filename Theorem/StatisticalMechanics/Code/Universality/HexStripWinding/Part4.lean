@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexStripWinding.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraHeading

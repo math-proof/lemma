@@ -14,7 +14,8 @@ public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.MorphismsCurves
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
-public import Structure.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part8
+public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part7
+public import Structure.ArithmeticGeometry.FunctionField_k.AbstractCurveMorphism.FunctionDVROfFunctionFieldS.Function.All_EqPullback_AlgebraMap.All_ImpInS_ValRing
 
 @[expose] public section
 

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part4
+import all Def.StatisticalMechanics.Code.OSSS.PerScaleRevealmentClose
+import all Def.StatisticalMechanics.Code.OSSS.ReachBoxCrossing
 public import Theorem.StatisticalMechanics.Code.OSSS.PrefixCoversClose.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKRevealmentClose
 public import Def.StatisticalMechanics.Code.OSSS.PerScaleRevealmentClose

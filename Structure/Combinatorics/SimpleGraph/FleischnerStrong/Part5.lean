@@ -46,6 +46,8 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- One expanded transition, together with its edge-list permutation. -/
 structure PrependedTransition [DecidableEq V] {T : Type*}
     (transition : T → M.EdgeTransition) {a b c : V}

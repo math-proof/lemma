@@ -36,6 +36,7 @@ variable {d : ℕ}
 
 namespace Bc52Witness
 
+@[expose]
 def thetaRel (a b : Fin 4) : Prop :=
   (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0) ∨      
   (a = 1 ∧ b = 2) ∨ (a = 2 ∧ b = 1) ∨      

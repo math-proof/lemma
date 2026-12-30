@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexStripWindingClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripWinding.Part7
 public import Def.StatisticalMechanics.Code.Universality.HexStripWindingClose
@@ -23,11 +26,11 @@ open scoped BigOperators Real
 
 @[simp] theorem hexUmlauf_stripWinding_of_band_H (inRegion : ℂ → Prop) (a : ℂ) (h0 : ℤ) (z : ℂ)
     (B : HexStripBand inRegion a h0 z) :
-    (hexUmlauf_stripWinding_of_band inRegion a h0 z B).H = B.H := rfl
+    (hexUmlauf_stripWinding_of_band inRegion a h0 z B).H = B.H := by rfl
 
 @[simp] theorem hexUmlauf_stripWinding_of_band_w (inRegion : ℂ → Prop) (a : ℂ) (h0 : ℤ) (z : ℂ)
     (B : HexStripBand inRegion a h0 z) :
-    (hexUmlauf_stripWinding_of_band inRegion a h0 z B).w = B.w := rfl
+    (hexUmlauf_stripWinding_of_band inRegion a h0 z B).w = B.w := by rfl
 
 
 theorem hexUmlauf_bound_of_band (inRegion : ℂ → Prop) (a : ℂ) (h0 : ℤ) (z : ℂ)

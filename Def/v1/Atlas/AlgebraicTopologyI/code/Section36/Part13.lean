@@ -85,10 +85,6 @@ def absToRelHomol
   HomologicalComplex.homologyMap (cokernel.π (inclChainMap R X Kᶜ)) n
 
 
-/-- A chain-level splitting/section of relative chains
-`S_*(Lᶜ, Lᶜ ∩ Kᶜ; R) → S_*(Lᶜ; R)`, used to construct the comparison map
-between the relative and absolute homology groups appearing in Theorem 36.1. -/
-
 end FullyRelativeCapProduct
 
 open Set FullyRelativeCapProduct

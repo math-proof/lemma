@@ -10,7 +10,7 @@ private lemma main
 -- imply
   x ∈ Range a b d ↔ a ≤ x ∧ x < b ∧ x % d = a % d := by
 -- proof
-  rw [In_Range.is.Mod.In_Range, EqSign_1.of.Gt_0 h, In_Range.is.Le.Lt]
+  rw [In_Range.is.Mod.In_Range, EqSign_1.Gt_0 h, In_Range.is.Le.Lt]
   constructor
   · intro h'
     obtain ⟨hmod, hle, hlt⟩ := h'

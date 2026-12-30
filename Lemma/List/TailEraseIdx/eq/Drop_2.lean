@@ -22,7 +22,7 @@ private lemma main
       omega
   else
     rw [EqEraseIdx.of.LeLength (by omega)]
-    rw [Drop.eq.Nil.of.LeLength (by omega)]
+    rw [EqDrop.LeLength (by omega)]
     rw [Tail.eq.Nil.of.LeLength_1 (by omega)]
 
 

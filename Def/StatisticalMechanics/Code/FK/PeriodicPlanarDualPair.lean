@@ -66,7 +66,7 @@ noncomputable def swap
     have h' :
         Pdual.freeBufferedInfiniteVolume hp hp1 hq0 =
           (P.wiredBufferedInfiniteVolume hpStar.1 hpStar.2 hq0).map
-            (continuous_dualConfigEquiv D.edgeDual).measurable.aemeasurable := by
+            (dualConfigEquiv D.edgeDual) := by
       simpa only [hinv] using h
     apply ProbabilityMeasure.toMeasure_injective
     change _ = Measure.map _ _
@@ -84,7 +84,7 @@ noncomputable def swap
     have h' :
         Pdual.wiredBufferedInfiniteVolume hp hp1 hq0 =
           (P.freeBufferedInfiniteVolume hpStar.1 hpStar.2 hq0).map
-            (continuous_dualConfigEquiv D.edgeDual).measurable.aemeasurable := by
+            (dualConfigEquiv D.edgeDual) := by
       simpa only [hinv] using h
     apply ProbabilityMeasure.toMeasure_injective
     change _ = Measure.map _ _

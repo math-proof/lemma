@@ -15,7 +15,8 @@ public import Theorem.Nat.IsInO
 public import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
 public import Def.v1.Atlas.Buildings.code.Building.Affine.Part2
-public import Structure.v1.Atlas.Buildings.code.Building.AffineSLV.Part2
+public import Def.v1.Atlas.Buildings.code.Building.AffineSLV.Part2
+public import Structure.AffineBuildingSLV.PeriodicFlag.FunctionIntOLattice.All_SubsetCarrierSLattice.All_EqCarrierLatticeAdd_N_BraceCond_Any_Eq_Oscal_Uniformizer.All_InOscal_Uniformizer.All_Any_AndNotIn_CarrierLattice_All_Any_InFun_Sub_MulEmbed
 
 @[expose] public section
 

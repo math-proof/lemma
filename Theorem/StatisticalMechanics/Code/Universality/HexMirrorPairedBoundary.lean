@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexMirrorPairedBoundary
 public import Theorem.StatisticalMechanics.Code.Universality.HexGenuineStripPhaseObstruction
 public import Def.StatisticalMechanics.Code.Universality.HexMirrorPairedBoundary
 

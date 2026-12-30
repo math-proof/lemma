@@ -1,9 +1,9 @@
 module
 public import Def.v1.Atlas.LieGroups.code.ProjectiveFunctors.Part7
-public import Theorem.Int.IsDirectSummand
 public import Theorem.Finset.EqMul_Mul.of.In_SimpleReflections
 public import Def.v1.Atlas.LieGroups.code.HeckeKL.Part9
-public import Structure.v1.Atlas.LieGroups.code.GrothendieckGroupO.Part2
+public import Def.v1.Atlas.LieGroups.code.CategoryOII
+public import Structure.WeightBilinForm.FunctionFunctionS.All_EqFormS.All_Eq_AddFormS.All_EqFormSSubS.All_Le0Form.All_EqSMul2_MulCorootPairing.All_Le0CorootPairing_Sub.All_EqSMul2_Mul_Form.All_Lt0Form
 set_option maxHeartbeats 1600000
 set_option linter.unusedSectionVars false
 

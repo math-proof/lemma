@@ -4,6 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.HexStripWindingClos
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripBandClose.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexStripWinding
 
 
 public section

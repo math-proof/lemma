@@ -1,6 +1,6 @@
 import Lemma.List.GetSet.eq.Get.of.Ne.GtLength
 import Lemma.List.LengthSet.eq.Length
-import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
+import Lemma.List.HeadD.eq.Get_0.GtLength_0
 open List Nat
 
 
@@ -17,9 +17,10 @@ private lemma main
   (s.set d a).headD default = s[0] := by
 -- proof
   intro h_length
-  rw [HeadD.eq.Get_0.of.GtLength_0 h_length]
+  rw [HeadD.eq.Get_0.GtLength_0 h_length]
   apply GetSet.eq.Get.of.Ne.GtLength
   apply Ne.of.Gt h
 
 
 -- created on 2025-07-17
+-- updated on 2026-12-30

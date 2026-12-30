@@ -1,9 +1,9 @@
 import Lemma.Int.FModNeg.eq.Ite_0Sub_FMod
-import Lemma.Int.FModNeg.eq.Zero.of.FMod.eq.Zero
-import Lemma.Int.FModSub.eq.FModNeg.of.FMod.eq.Zero
+import Lemma.Int.EqFmodNeg.EqFmod
+import Lemma.Int.FmodSub.eq.FmodNeg.EqFmod
 import Lemma.Int.FModAddMul.eq.FMod
 import Lemma.Int.FModNegSign.eq.Sub_Sign
-import Lemma.Int.EqFMod.of.Ge0Mul_Add_Sign
+import Lemma.Int.EqFmod.Ge0Mul_Add_Sign
 import Lemma.Int.LeSign.of.Gt_0
 import Lemma.Set.MulSubS.le.Zero.of.In_Icc
 import Lemma.Set.FMod.in.IccSign.of.FMod.ne.Zero.Gt_0
@@ -27,16 +27,16 @@ private lemma main
       simp [h_nd] at h_Ite
       rw [h_Ite]
       simp
-      have := FModNeg.eq.Zero.of.FMod.eq.Zero h_Ite
+      have := EqFmodNeg.EqFmod h_Ite
       rw [EqNegNeg] at this
-      apply FModSub.eq.FModNeg.of.FMod.eq.Zero this
+      apply FmodSub.eq.FmodNeg.EqFmod this
     else
       simp [h_nd] at h_Ite
       have h_nd := Ne.of.NotEq h_nd
       rw [h_Ite]
       denote h_r : r = n.fmod d
       rw [← h_r]
-      let ⟨q, h_n⟩ := Any_Eq_AddMul.of.EqFMod h_r.symm
+      let ⟨q, h_n⟩ := Any_Eq_AddMul.EqFmod h_r.symm
       rw [h_n]
       rw [SubAdd.eq.Add_Sub]
       rw [FModAddMul.eq.FMod]
@@ -47,7 +47,7 @@ private lemma main
       rw [Add.comm]
       apply Eq_Add.of.EqSub
       apply Eq.symm
-      apply EqFMod.of.Ge0Mul_Add_Sign
+      apply EqFmod.Ge0Mul_Add_Sign
       rw [SubSub.eq.Sub_Add]
       rw [AddSub.eq.Sub_Sub]
       rw [EqSubAdd.left]

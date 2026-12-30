@@ -16,7 +16,9 @@ public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RepresentationTheory.Irreducible
-public import Structure.v1.Atlas.LieGroups.code.DModuleApplications.Part2
+public import Def.v1.Atlas.LieGroups.code.DModuleApplications
+public import Structure.OrbitRepPair.SetX.InOrbitOrbits.X.InBasepointOrbit.Type.GroupComponentGroup.FunctionStabilizerK_BasepointComponentGroup.SurjectiveQuotientMap.Type.AddCommGroup.ModuleComplex.RepresentationComplexComponentGroup.IsIrreducible
+public import Structure.IrredKEquivDModule.Type.AddCommGroupCarrier.ModuleComplexCarrier.ModuleDX_Carrier.MulActionK_Carrier.All_EqSMulS_SMul.IsSimpleModuleDX_Carrier
 
 @[expose] public section
 

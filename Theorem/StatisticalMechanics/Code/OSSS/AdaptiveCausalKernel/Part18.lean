@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part18
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveTau
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
@@ -59,7 +61,7 @@ lemma measurable_tripleCausalOutputs (μ : ConfigSpace E → ℝ)
       Measurable (fun z : Fin (Fintype.card E) → ((ℝ × ℝ) × ℝ) =>
         codeMap μ (σ : Fin (Fintype.card E) → E)
           (causalMixLabels C base (fun i => (z i).1.1) (fun i => (z i).1.2))) := by
-    exact (GrandCoupling.measurable_codeMap μ σ).comp (by simpa [causalMixLabels] using hW)
+    exact (GrandCoupling.measurable_codeMap μ σ).comp (by unfold causalMixLabels; exact hW)
   have hmix' (C : CausalOrder (Finset.univ : Finset E))
       (hW : Measurable (fun z : Fin (Fintype.card E) → ((ℝ × ℝ) × ℝ) =>
         fun i => if independentAt C base (realizedEquiv C base i)
@@ -67,7 +69,7 @@ lemma measurable_tripleCausalOutputs (μ : ConfigSpace E → ℝ)
       Measurable (fun z : Fin (Fintype.card E) → ((ℝ × ℝ) × ℝ) =>
         codeMap μ (σ : Fin (Fintype.card E) → E)
           (causalMixLabels C base (fun i => (z i).1.1) (fun i => (z i).2))) := by
-    exact (GrandCoupling.measurable_codeMap μ σ).comp (by simpa [causalMixLabels] using hW)
+    exact (GrandCoupling.measurable_codeMap μ σ).comp (by unfold causalMixLabels; exact hW)
   have hleftLabels : Measurable
       (fun z : Fin (Fintype.card E) → ((ℝ × ℝ) × ℝ) => fun i =>
         if independentAt S.leftOrder base (realizedEquiv S.leftOrder base i)

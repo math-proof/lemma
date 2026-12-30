@@ -93,24 +93,11 @@ private lemma ndarray_une
     ResizeMap.eq.MapResize.ndarray h₀ B ⟨0, by simp⟩ K
   rw [hA, hAf, hAmap, hBmap]
   have h_data : f (A'.data ⬝ᵥ B'.data) = ((A'.map f).data ⬝ᵥ (B'.map f).data) := by
-    have hgo : ∀ (k : ℕ) (g : Fin k → α),
-        f (NDArray.sum.go k g) = NDArray.sum.go k (f ∘ g) := by
-      intro k
-      induction k with
-      | zero =>
-        intro g
-        simp [NDArray.sum.go, h₀]
-      | succ k ih =>
-        intro g
-        simp only [NDArray.sum.go.eq_2, Function.comp_apply]
-        rw [h_add, ih]
-        rfl
-    change f (NDArray.sum.go ([K].prod) fun i => A'.data i * B'.data i) =
-      NDArray.sum.go ([K].prod) fun i => (A'.map f).data i * (B'.map f).data i
-    rw [hgo]
-    congr 1
-    funext i
-    exact h_mul _ _
+    let F : α →+ β := ⟨⟨f, h₀⟩, h_add⟩
+    change F (List.ofFn fun i => A'.data i * B'.data i).sum =
+      (List.ofFn fun i => (A'.map f).data i * (B'.map f).data i).sum
+    rw [List.sum_ofFn, List.sum_ofFn, map_sum]
+    exact Finset.sum_congr rfl fun i _ => h_mul _ _
   rw [Dot.eq.TensorDotDataS.ndarray A' B']
   rw [Dot.eq.TensorDotDataS.ndarray (A'.map f) (B'.map f)]
   apply congrArg NDArray.mk
@@ -729,4 +716,4 @@ private lemma ndarray
 
 
 -- created on 2026-08-16
--- updated on 2026-12-28
+-- updated on 2026-12-29

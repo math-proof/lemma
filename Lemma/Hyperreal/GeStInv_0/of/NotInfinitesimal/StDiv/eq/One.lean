@@ -18,7 +18,7 @@ private lemma main
   if h_a_inf : a → ∞ then
     have h_b_inf := Infinite.of.Infinite.StDiv.ne.Zero.left (by linarith) h_a_inf (b := b)
     have h_ab_inf := InfiniteMul.of.Infinite.Infinite h_a_inf h_b_inf
-    have h_nonneg_st_inv_ab := EqSt_0.of.Infinite h_ab_inf
+    have h_nonneg_st_inv_ab := EqStdPart_0 h_ab_inf
     have h_nonneg_st_inv_ab := StInv.eq.Inv.of.EqSt h_nonneg_st_inv_ab
     conv_rhs at h_nonneg_st_inv_ab => simp
     linarith

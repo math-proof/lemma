@@ -5,7 +5,8 @@ public import Theorem.Nat.QuadraticForms.ThreeSquares
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.Data.ZMod.ValMinAbs
 public import Mathlib.FieldTheory.Finite.Basic
-public import Abbrev.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part5
+public import Def.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part13
+public import Abbrev.MetaMathlibExt.Type.Nat
 
 
 public section

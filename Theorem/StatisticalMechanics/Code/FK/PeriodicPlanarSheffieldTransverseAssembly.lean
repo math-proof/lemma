@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneFiniteStripArms.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTransverse.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneBarrier

@@ -4,7 +4,7 @@ import Lemma.Tensor.Dot.eq.Sum_MulGetS
 import Lemma.Tensor.GetDotDot.eq.DotDotGet
 import Lemma.Tensor.GetDot_Dot.eq.Dot_Dot_GetT
 import Lemma.Tensor.EqGetT
-import Lemma.Finset.Sum.of.All_Eq
+import Lemma.Finset.Sum.All_Eq
 open Tensor Fin Vector Finset
 set_option maxHeartbeats 500000
 
@@ -23,7 +23,7 @@ private lemma vmv
   apply Eq.trans _ (Dot.eq.Sum_MulGetS v (M ⬝ᵥ w)).symm
   trans ∑ k : Fin n, id (α := Tensor α []) (v ⬝ᵥ (Mᵀ[k] : Tensor α [m])) * id (α := Tensor α []) w[k]
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     apply congrArg (fun t => id (α := Tensor α []) t * id (α := Tensor α []) w[k])
     apply (Tensor.Get.of.Eq.fin (Dot.eq.GetDotUnsqueeze_0 v M) k).trans
@@ -32,24 +32,24 @@ private lemma vmv
     apply EqGetUnsqueeze_0.nat
   trans ∑ k : Fin n, (∑ i : Fin m, id (α := Tensor α []) v[i] * id (α := Tensor α []) M[i][k]) * id (α := Tensor α []) w[k]
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     apply congrArg (fun t => t * id (α := Tensor α []) w[k])
     apply Eq.trans (Dot.eq.Sum_MulGetS v (Mᵀ[k] : Tensor α [m]))
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro i _
     apply congrArg (fun t => id (α := Tensor α []) v[i] * id (α := Tensor α []) t)
     apply EqGetT
   trans ∑ k : Fin n, ∑ i : Fin m, id (α := Tensor α []) v[i] * id (α := Tensor α []) M[i][k] * id (α := Tensor α []) w[k]
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     let f := fun i : Fin m => id (α := Tensor α []) v[i] * id (α := Tensor α []) M[i][k]
     let x := id (α := Tensor α []) w[k]
     change (∑ i : Fin m, f i) * x = ∑ i : Fin m, f i * x
     apply Eq.trans (Mul _ _)
     apply Eq.trans (MulSum.eq.Sum_Mul f)
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro i _
     apply (Mul _ _).symm
   trans ∑ i : Fin m, ∑ k : Fin n, id (α := Tensor α []) v[i] * id (α := Tensor α []) M[i][k] * id (α := Tensor α []) w[k]
@@ -57,9 +57,9 @@ private lemma vmv
     apply Finset.sum_comm
   trans ∑ i : Fin m, ∑ k : Fin n, id (α := Tensor α []) v[i] * (id (α := Tensor α []) M[i][k] * id (α := Tensor α []) w[k])
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro i _
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     let a := id (α := Tensor α []) v[i]
     let b := id (α := Tensor α []) M[i][k]
@@ -70,7 +70,7 @@ private lemma vmv
     rfl
   trans ∑ i : Fin m, id (α := Tensor α []) v[i] * ∑ k : Fin n, id (α := Tensor α []) M[i][k] * id (α := Tensor α []) w[k]
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro i _
     apply Eq.symm
     let a := id (α := Tensor α []) v[i]
@@ -78,10 +78,10 @@ private lemma vmv
     change a * ∑ k : Fin n, f k = ∑ k : Fin n, a * f k
     apply Eq.trans (Mul _ _)
     apply Eq.trans (Mul_Sum.eq.Sum_Mul (s := Finset.univ) f a)
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     apply (Mul _ _).symm
-  apply Sum.of.All_Eq
+  apply Sum.All_Eq
   intro i _
   apply congrArg (fun t => id (α := Tensor α []) v[i] * id (α := Tensor α []) t)
   apply Eq.trans _ (GetDot.eq.DotGet.une M w i).symm
@@ -102,7 +102,7 @@ private lemma ndarray_vmv
   apply Eq.trans _ (Dot.eq.Sum_MulGetS.ndarray v (M ⬝ᵥ w)).symm
   trans ∑ k : Fin n, id (α := NDArray α []) (v ⬝ᵥ (M.T[k] : NDArray α [m])) * id (α := NDArray α []) w[k]
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     apply congrArg (fun t => id (α := NDArray α []) t * id (α := NDArray α []) w[k])
     apply (Tensor.Get.of.Eq.ndarray (Dot.eq.GetDotUnsqueeze_0.ndarray v M) k).trans
@@ -111,24 +111,24 @@ private lemma ndarray_vmv
     apply EqGetUnsqueeze_0.ndarray_nat
   trans ∑ k : Fin n, (∑ i : Fin m, id (α := NDArray α []) v[i] * id (α := NDArray α []) M[i][k]) * id (α := NDArray α []) w[k]
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     apply congrArg (fun t => t * id (α := NDArray α []) w[k])
     apply Eq.trans (Dot.eq.Sum_MulGetS.ndarray v (M.T[k] : NDArray α [m]))
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro i _
     apply congrArg (fun t => id (α := NDArray α []) v[i] * id (α := NDArray α []) t)
     apply EqGetT.ndarray
   trans ∑ k : Fin n, ∑ i : Fin m, id (α := NDArray α []) v[i] * id (α := NDArray α []) M[i][k] * id (α := NDArray α []) w[k]
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     let f := fun i : Fin m => id (α := NDArray α []) v[i] * id (α := NDArray α []) M[i][k]
     let x := id (α := NDArray α []) w[k]
     change (∑ i : Fin m, f i) * x = ∑ i : Fin m, f i * x
     apply Eq.trans (Mul.ndarray _ _)
     apply Eq.trans (MulSum.eq.Sum_Mul f)
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro i _
     apply (Mul.ndarray _ _).symm
   trans ∑ i : Fin m, ∑ k : Fin n, id (α := NDArray α []) v[i] * id (α := NDArray α []) M[i][k] * id (α := NDArray α []) w[k]
@@ -136,9 +136,9 @@ private lemma ndarray_vmv
     apply Finset.sum_comm
   trans ∑ i : Fin m, ∑ k : Fin n, id (α := NDArray α []) v[i] * (id (α := NDArray α []) M[i][k] * id (α := NDArray α []) w[k])
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro i _
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     let a := id (α := NDArray α []) v[i]
     let b := id (α := NDArray α []) M[i][k]
@@ -149,7 +149,7 @@ private lemma ndarray_vmv
     rfl
   trans ∑ i : Fin m, id (α := NDArray α []) v[i] * ∑ k : Fin n, id (α := NDArray α []) M[i][k] * id (α := NDArray α []) w[k]
   ·
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro i _
     apply Eq.symm
     let a := id (α := NDArray α []) v[i]
@@ -157,10 +157,10 @@ private lemma ndarray_vmv
     change a * ∑ k : Fin n, f k = ∑ k : Fin n, a * f k
     apply Eq.trans (Mul.ndarray _ _)
     apply Eq.trans (Mul_Sum.eq.Sum_Mul (s := Finset.univ) f a)
-    apply Sum.of.All_Eq
+    apply Sum.All_Eq
     intro k _
     apply (Mul.ndarray _ _).symm
-  apply Sum.of.All_Eq
+  apply Sum.All_Eq
   intro i _
   apply congrArg (fun t => id (α := NDArray α []) v[i] * id (α := NDArray α []) t)
   apply Eq.trans _ (GetDot.eq.DotGet.ndarray_une M w i).symm

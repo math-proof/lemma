@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarThermodynamicDuality.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
 open MeasureTheory Set SimpleGraph

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexStartPhaseRepair
 public import Theorem.StatisticalMechanics.Code.Universality.HexStartPhaseRepair.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryUncond.Part2
 public import Def.StatisticalMechanics.Code.Universality.HexSmallIncidenceEnumeration.Part3

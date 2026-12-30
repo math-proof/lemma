@@ -92,7 +92,7 @@ private lemma main
           have hay := InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal ha hy
           have hby := InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hb hy
           have h_st_ay := EqSt_0.of.Infinitesimal hay
-          have h_st_xy := EqSt.of.InfinitesimalSub hxy
+          have h_st_xy := EqStdPart hxy
           have h_st_by := EqSt_0.of.Infinitesimal hby
           have h_eq : stdPart ((a / y + x / y) / (b / y + 1)) = (stdPart (a / y) + stdPart (x / y)) / (stdPart (b / y) + 1) := by
             rw [StDiv.eq.DivStS.of.NotInfinite.NotInfinitesimal]
@@ -112,7 +112,7 @@ private lemma main
           apply InfinitesimalSub.of.EqSt.NotInfinite
           ·
             by_contra! h
-            have h := EqSt_0.of.Infinite h
+            have h := EqStdPart_0 h
             simp [h_eq, h_st_ay, h_st_by, h_st_xy] at h
           ·
             simp [h_eq, h_st_ay, h_st_by, h_st_xy]
@@ -142,7 +142,7 @@ private lemma main
             rw [show 1 + y / b = y / b + 1 by ring]
           have hax := InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hx hb
           have hxyb := InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hy hb
-          have h_st_ab := EqSt.of.InfinitesimalSub hab
+          have h_st_ab := EqStdPart hab
           have h_st_xb := EqSt_0.of.Infinitesimal hax
           have h_st_yb := EqSt_0.of.Infinitesimal hxyb
           have h_eq : stdPart ((a / b + x / b) / (y / b + 1)) = (stdPart (a / b) + stdPart (x / b)) / (stdPart (y / b) + 1) := by
@@ -163,15 +163,15 @@ private lemma main
           apply InfinitesimalSub.of.EqSt.NotInfinite
           ·
             by_contra! h
-            have h := EqSt_0.of.Infinite h
+            have h := EqStdPart_0 h
             simp [h_eq, h_st_ab, h_st_xb, h_st_yb] at h
           ·
             simp [h_eq, h_st_ab, h_st_xb, h_st_yb]
         ·
           exact NotInfinitesimalAdd.of.NotInfinitesimal.Infinitesimal.comm hb hy
     ·
-      have h_st_ab := EqSt.of.InfinitesimalSub hab
-      have h_st_xy := EqSt.of.InfinitesimalSub hxy
+      have h_st_ab := EqStdPart hab
+      have h_st_xy := EqStdPart hxy
       have hb0 := Ne_0.of.NotInfinitesimal hb
       have hy0 := Ne_0.of.NotInfinitesimal hy
       if h : (b + y) → 0 then

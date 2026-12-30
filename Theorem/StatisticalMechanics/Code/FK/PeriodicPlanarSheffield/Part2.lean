@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
@@ -36,7 +37,7 @@ theorem PeriodicPlaneEmbedding.fundamentalArcDisplacements_isCompact
   apply Finset.isCompact_biUnion
   intro y hy
   split_ifs with h
-  · simpa only [Set.image_univ] using isCompact_univ.image
+  · exact isCompact_range
       (E.coordinates.continuous.comp
         ((E.edgeArc h).continuous.sub continuous_const))
   · exact isCompact_empty

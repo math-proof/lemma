@@ -61,8 +61,9 @@ theorem Sum.eq {X: Type} {f:X → ℝ} {g:ℕ → X} (h: Bijective g) (hfg: (f �
     ext n; simp [hright (g n)]
   have hperm := absConverges_of_permute hconv hG
   rw [hfun] at hperm
-  convert convergesTo_sum (converges_of_absConverges hfg) using 1
-  exact hperm.2
+  rw [hperm.2]
+  exact convergesTo_sum ⟨_, (nat_convergesTo_iff (f ∘ g) _).mpr
+    ((nat_absConverges_iff _).mp hfg).hasSum.tendsto_sum_nat⟩
 
 theorem Sum.of_comp {X Y:Type} {f:X → ℝ} (h: AbsConvergent f) {g: Y → X} (hbij: Bijective g) : AbsConvergent (f ∘ g) ∧ Sum f = Sum (f ∘ g) := by
   choose g' hbij' hconv' using h
@@ -85,6 +86,35 @@ theorem Finset.Icc_eq_cast (N:ℕ) : Icc 0 (N:ℤ) = map Nat.castEmbedding (.Icc
 
 theorem Finset.Icc_empty {N:ℤ} (h: ¬ N ≥ 0) : Icc 0 N = ∅ := by
   ext; simp; intros; contrapose! h; linarith
+
+private theorem AbsConvergent.hasSum {X : Type} {f : X → ℝ} (hf : AbsConvergent f) :
+    HasSum f (Sum f) := by
+  obtain ⟨g, hg, hfg⟩ := hf
+  let e := Equiv.ofBijective g hg
+  have hs := (nat_absConverges_iff (f ∘ g)).mp hfg
+  have ht := (nat_convergesTo_iff (f ∘ g) (Sum f)).mp (Sum.eq (f := f) hg hfg)
+  have heq : Sum f = ∑' n, (f ∘ g) n := tendsto_nhds_unique ht hs.hasSum.tendsto_sum_nat
+  rw [heq]
+  exact e.hasSum_iff.mp hs.hasSum
+
+private theorem nat_hasSum_series_sum {a : ℕ → ℝ} (h : Summable a) :
+    HasSum a (a : Series).sum := by
+  have heq := sum_of_converges ((nat_convergesTo_iff a (∑' i, a i)).mpr h.hasSum.tendsto_sum_nat)
+  rw [heq]
+  exact h.hasSum
+
+theorem sum_of_sum_of_AbsConvergent {f : ℕ × ℕ → ℝ} (hf : AbsConvergent f) :
+    (∀ n, ((fun m ↦ f (n, m)) : Series).absConverges) ∧
+      ((fun n ↦ ((fun m ↦ f (n, m)) : Series).sum) : Series).convergesTo (Sum f) := by
+  have hs := hf.hasSum
+  have hrow := hs.summable.prod_factor
+  constructor
+  · intro n
+    exact (nat_absConverges_iff (fun m => f (n, m))).mpr (hrow n)
+  · let b := fun n => ((fun m => f (n, m)) : Series).sum
+    have h : HasSum b (Sum f) := hs.prod_fiberwise (g := b) fun n =>
+      nat_hasSum_series_sum (hrow n)
+    exact (nat_convergesTo_iff b (Sum f)).mpr h.tendsto_sum_nat
 
 /-- Theorem 8.2.2, third version -/
 theorem sum_of_sum_of_AbsConvergent' {f:ℕ × ℕ → ℝ} (hf:AbsConvergent f) :

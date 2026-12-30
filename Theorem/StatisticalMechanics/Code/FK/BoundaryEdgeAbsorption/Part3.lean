@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption.Part3
+import all Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption.Part4
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.RandomCluster
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredWeights.Part4
 public import Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption.Part4
 open Finset SimpleGraph
@@ -82,7 +87,7 @@ theorem ocd_boundaryReach_of_outerBoundaryReach
                 (ocd_innerRestrict incl rho)).Adj x w := by
               rw [openSub_adj] at hab ⊢
               refine ⟨(hadj x w).2 hab.1, ?_⟩
-              simpa [ocd_innerRestrict, ocd_innerEdge_mk] using hab.2
+              exact hab.2
             obtain ⟨z, hz, hwz⟩ := ih w rfl hy'
             exact ⟨z, hz, habIn.reachable.trans hwz⟩
           · rw [openSub_adj] at hab

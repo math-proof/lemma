@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.EdgeConfigZ.Part15
@@ -39,7 +40,7 @@ theorem fkc_fkWeight_le {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq1 : 1 ≤ q)
   unfold fkWeight
   have hep : edgeProduct G p ω ≤ 1 := by
     unfold edgeProduct
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro e _; split <;> [exact hp.le; linarith]
     · intro e _; split <;> [exact hp1.le; linarith]
   have hqk : q ^ numClusters G ω ≤ q ^ Fintype.card V :=

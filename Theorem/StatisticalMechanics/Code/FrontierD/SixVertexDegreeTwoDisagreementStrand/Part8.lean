@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLocalDisagreementSwitch.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part5
@@ -61,7 +65,7 @@ theorem sixVertexTorusEdgeOutgoingDart_edge_of_incoming_false
       fkLoopWestIncoming, fkLoopEastIncoming, fkLoopSouthIncoming,
       fkLoopNorthIncoming, finitePeriodicSucc_cyclicPred,
       svCyclicPred_finitePeriodicSucc] at hout ⊢ <;>
-    exact hout
+    first | exact hout | simp [hout]
 
 
 end

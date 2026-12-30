@@ -33,8 +33,7 @@ noncomputable def hexW1_trivialWindingBound (a : ℂ) (h0 : ℤ) :
     intro ts hadm
     have hnil : ts = [] := hexW1_singleton_admissible_nil a h0 ts hadm
     subst hnil
-    rw [hexInfra_headAccum_nil]
-    exact hexInfra_trivial_lastVertex a h0
+    simpa only [hexInfra_headAccum_nil] using hexInfra_trivial_lastVertex a h0
   bound := by
     intro ts hadm
     have hnil : ts = [] := hexW1_singleton_admissible_nil a h0 ts hadm

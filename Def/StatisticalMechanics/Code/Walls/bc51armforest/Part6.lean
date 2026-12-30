@@ -40,6 +40,7 @@ variable {d : ℕ}
 
 namespace Bc51Witness
 
+@[expose]
 def cycleG : SimpleGraph (Fin 6) := SimpleGraph.fromRel cycleE
 
 end Bc51Witness

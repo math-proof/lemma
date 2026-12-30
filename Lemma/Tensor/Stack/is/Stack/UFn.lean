@@ -1,6 +1,7 @@
 import Lemma.Tensor.Stack.eq.AppendStackS
 import Lemma.Tensor.Eq.is.GetSlice.Get
 import Lemma.Tensor.GetSliceStack.as.Stack_UFn
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor Bool
 
 

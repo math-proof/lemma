@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part2
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part4
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part6
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part7
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part2
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2

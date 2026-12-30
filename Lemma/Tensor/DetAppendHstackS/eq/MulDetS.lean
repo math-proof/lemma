@@ -312,7 +312,7 @@ private lemma ndarray_triu
     apply ndarray_data_injective
     funext k
     fin_cases k
-    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, List.tail_cons,
+    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, NDArray.toVector, List.tail_cons,
       List.prod_cons, List.prod_nil]
   have hT :
     T.toMatrix =
@@ -655,7 +655,7 @@ private lemma ndarray
     apply ndarray_data_injective
     funext k
     fin_cases k
-    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, List.tail_cons,
+    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, NDArray.toVector, List.tail_cons,
       List.prod_cons, List.prod_nil]
   have hT :
     T.toMatrix =
@@ -694,4 +694,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-07
--- updated on 2026-12-24
+-- updated on 2026-12-30

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.CenteredFreeEnergy
+import all Def.StatisticalMechanics.Code.FK.CenteredFreeEnergy.Part2
+import all Def.StatisticalMechanics.Code.FK.FKGeneralQConsumer
+import all Def.StatisticalMechanics.Code.FK.Tilt.Part3
+import all Def.StatisticalMechanics.Code.FK.WiredPressureDeriv.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqvanhove.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FreeWeakLimit.Part8
@@ -161,7 +166,7 @@ theorem fkgq_wiredCentered_tendsto (d : ℕ) (hd : 1 ≤ d) (q : ℝ) (hq : 1 �
         (hedge (n + 1) (by omega)) u
     have hsv' := (hsv.mul_const (Real.log q)).comp (tendsto_add_atTop_nat 1)
     exact (tendsto_zero_iff_abs_tendsto_zero _).mpr
-      (squeeze_zero (fun n => abs_nonneg _) hbound (by simpa using hsv'))
+      (squeeze_zero (fun n => abs_nonneg _) hbound (by simpa only [Function.comp_def, zero_mul] using! hsv'))
   have hfree' := hfree.comp (tendsto_add_atTop_nat 1)
   have hcdiff : Tendsto (fun n => cfe_centered (boxGraph d (n + 1)) q s
       - cfe_wiredCentered (boxGraph d (n + 1)) (boxBoundary d (n + 1)) q s)

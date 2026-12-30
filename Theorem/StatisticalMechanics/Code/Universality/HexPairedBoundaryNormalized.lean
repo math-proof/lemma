@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexPairedBoundaryNormalized
+import all Def.StatisticalMechanics.Code.Universality.HexMirrorPairedBoundary.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexMirrorPairedBoundary.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnEndgame
 public import Def.StatisticalMechanics.Code.Universality.HexPairedBoundaryNormalized

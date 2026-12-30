@@ -14,4 +14,11 @@ This is the ring of formal power series in q with coefficients that are
 Laurent polynomials in z over ℤ. -/
 abbrev JacobiRing := PowerSeries (LaurentPolynomial ℤ)
 
+/--
+A weak composition is a finite tuple of nonnegative integers.
+
+(Definition def.fps.wcomps, part (a))
+-/
+abbrev WeakComposition := List ℕ
+
 end AlgebraicCombinatorics

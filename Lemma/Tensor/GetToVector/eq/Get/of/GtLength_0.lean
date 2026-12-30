@@ -10,7 +10,7 @@ private lemma main
   (i : Fin s[0]) :
 -- imply
   have hi := i.isLt
-  X.toVector.get ⟨i, by rwa [HeadD.eq.Get_0.of.GtLength_0 h 1]⟩ = X.get ⟨i, by rwa [Length.eq.Get_0.of.GtLength_0 h]⟩ :=
+  X.toVector.get ⟨i, by rwa [HeadD.eq.Get_0.GtLength_0 h 1]⟩ = X.get ⟨i, by rwa [Length.eq.Get_0.of.GtLength_0 h]⟩ :=
 -- proof
   GetToVector.eq.Get.fin ⟨i, by simp [Length.eq.Get_0.of.GtLength_0 h X]⟩
 
@@ -22,7 +22,7 @@ private lemma ndarray
   (i : Fin s[0]) :
 -- imply
   have := i.isLt
-  X.toVector ⟨i, by rwa [HeadD.eq.Get_0.of.GtLength_0 h 1]⟩ = X.get ⟨i, by rwa [Length.eq.Get_0.of.GtLength_0.ndarray h]⟩ :=
+  X.toVector ⟨i, by rwa [HeadD.eq.Get_0.GtLength_0 h 1]⟩ = X.get ⟨i, by rwa [Length.eq.Get_0.of.GtLength_0.ndarray h]⟩ :=
 -- proof
   GetToVector.eq.Get.ndarray ⟨i, by simpa only [Length.eq.Get_0.of.GtLength_0.ndarray h X] using i.isLt⟩
 
@@ -35,11 +35,11 @@ private lemma headD
 -- imply
   X.toVector.get i = X.get ⟨i, by
     have hi := i.isLt
-    simp only [HeadD.eq.Get_0.of.GtLength_0 h 1] at hi
+    simp only [HeadD.eq.Get_0.GtLength_0 h 1] at hi
     rwa [Length.eq.Get_0.of.GtLength_0 h]⟩ := by
 -- proof
   have hi := i.isLt
-  simp only [HeadD.eq.Get_0.of.GtLength_0 h 1] at hi
+  simp only [HeadD.eq.Get_0.GtLength_0 h 1] at hi
   apply main h X ⟨i, hi⟩
 
 @[path]
@@ -49,10 +49,10 @@ private lemma ndarray_headD
   (X : NDArray α s)
   (i : Fin (s.headD 1)) :
 -- imply
-  X.toVector i = X.get ⟨i, by simpa only [Length.eq.Get_0.of.GtLength_0.ndarray h, HeadD.eq.Get_0.of.GtLength_0 h 1] using i.isLt⟩ := by
+  X.toVector i = X.get ⟨i, by simpa only [Length.eq.Get_0.of.GtLength_0.ndarray h, HeadD.eq.Get_0.GtLength_0 h 1] using i.isLt⟩ := by
 -- proof
   have hi := i.isLt
-  simp only [HeadD.eq.Get_0.of.GtLength_0 h 1] at hi
+  simp only [HeadD.eq.Get_0.GtLength_0 h 1] at hi
   apply ndarray h X ⟨i, hi⟩
 
 

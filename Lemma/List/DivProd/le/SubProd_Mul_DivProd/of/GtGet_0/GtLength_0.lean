@@ -1,6 +1,6 @@
 import Lemma.Nat.Le_SubMulS.of.Lt
 import Lemma.Nat.EqMul_Div.of.Dvd
-import Lemma.List.Get_0.dvd.Prod.of.GtLength_0
+import Lemma.List.Get_0.dvd.Prod.GtLength_0
 open List Nat
 
 
@@ -15,7 +15,7 @@ private lemma main
 -- proof
   convert Le_SubMulS.of.Lt h_i (s.prod / s[0])
   rw [EqMul_Div.of.Dvd]
-  apply Get_0.dvd.Prod.of.GtLength_0 h
+  apply Get_0.dvd.Prod.GtLength_0 h
 
 
 -- created on 2025-07-17

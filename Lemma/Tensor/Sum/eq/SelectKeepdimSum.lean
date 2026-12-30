@@ -24,7 +24,7 @@ private lemma main
   unfold Tensor.keepdim
   simp
   have h_d := d.isLt
-  have h_dim := GtLengthInsertIdxEraseIdx.of.GtLength h_d 1
+  have h_dim := Lt_LengthInsertIdxEraseIdx.GtLength h_d 1
   have h_set : (((s.eraseIdx d).insertIdx d 1).set d (s[d] * ((s.eraseIdx d).insertIdx d 1)[d])) = s := by
     simp [EqSetInsertIdxEraseIdx.of.GtLength]
   have h_cast := SelectCast.eq.Cast_Select.of.Eq
@@ -56,7 +56,7 @@ private lemma ndarray
   unfold NDArray.keepdim
   simp
   have h_d := d.isLt
-  have h_dim := GtLengthInsertIdxEraseIdx.of.GtLength h_d 1
+  have h_dim := Lt_LengthInsertIdxEraseIdx.GtLength h_d 1
   have h_set : (((s.eraseIdx d).insertIdx d 1).set d (s[d] * ((s.eraseIdx d).insertIdx d 1)[d])) = s := by
     simp [EqSetInsertIdxEraseIdx.of.GtLength]
   have h_cast := SelectCast.eq.Cast_Select.of.Eq.ndarray

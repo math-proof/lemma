@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part10
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementDecomposition
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part5

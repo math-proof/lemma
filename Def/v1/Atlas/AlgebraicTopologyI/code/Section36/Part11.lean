@@ -16,7 +16,7 @@ public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section36.Part7
 open CategoryTheory AlgebraicTopology Limits TopologicalSpace MonoidalCategory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section36.lean -/
 /-
@@ -69,7 +69,7 @@ def nbhdSubIncl_n
     (pair₁ pair₂ : OpenNbhdPair K L) (h : pair₁ ≤ pair₂) :
     TopCat.of (Subtype.val ⁻¹' Kᶜ : Set (TopCat.of ↑pair₂.U.1)) ⟶
     TopCat.of (Subtype.val ⁻¹' Kᶜ : Set (TopCat.of ↑pair₁.U.1)) :=
-  ⟨fun ⟨⟨x, hxU₂⟩, hxK⟩ => ⟨⟨x, h.1 hxU₂⟩, hxK⟩, by
+  TopCat.ofHom ⟨fun ⟨⟨x, hxU₂⟩, hxK⟩ => ⟨⟨x, h.1 hxU₂⟩, hxK⟩, by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
     exact continuous_subtype_val.comp continuous_subtype_val⟩

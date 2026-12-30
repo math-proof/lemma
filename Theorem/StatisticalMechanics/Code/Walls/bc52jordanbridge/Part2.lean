@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.ArmReachComponentClose
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc51armforest
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Def.StatisticalMechanics.Code.Lattice.Clusters.Part7

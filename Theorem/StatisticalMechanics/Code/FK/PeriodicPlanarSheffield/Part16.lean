@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part16
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
@@ -28,11 +29,11 @@ variable {V W : Type*} [DecidableEq V] [DecidableEq W]
 theorem measurable_forceOpenFinset (F : Finset (Sym2 V)) :
     Measurable (forceOpenFinset F :
       ConfigSpace (Sym2 V) → ConfigSpace (Sym2 V)) :=
-  measurable_pi_lambda _ fun e => by
+  Measurable.of_eval fun e => by
     by_cases he : e ∈ F
     · simpa [forceOpenFinset, he] using (measurable_const :
         Measurable (fun _ : ConfigSpace (Sym2 V) => true))
-    · simpa [forceOpenFinset, he] using ConfigSpace.measurable_eval e
+    · simpa [forceOpenFinset, he] using (measurable_pi_apply e : Measurable (fun c : ConfigSpace (Sym2 V) => c e))
 
 
 end StatMech.FK.PeriodicPlanar

@@ -1,9 +1,14 @@
-import Syntax.Data.Tensor.Stack
+import Lean
+import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Defs.Part3
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
 import Lemma.Vector.MapMap.eq.Map_Comp
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Vector
 
 

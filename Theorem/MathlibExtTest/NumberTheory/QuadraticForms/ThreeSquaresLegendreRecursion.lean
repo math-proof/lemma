@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part23
-public import Theorem.Nat.QuadraticForms.ThreeSquaresLegendreRecursion
+import all Def.NumberTheory.QuadraticForms.ThreeSquares
 
 
 public section

@@ -43,6 +43,7 @@ namespace FourColor
 variable {W ι : Type*} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 
 
+@[expose]
 def balancedSwap (m X Y : Finset ι) (c : ↑m → Fin 4) : ↑m → Fin 4 :=
   outerSwapOn m Y (middleSwapOn m X c)
 

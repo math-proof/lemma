@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.EqSt
-import Lemma.Hyperreal.EqSt_0.of.Infinite
+import Lemma.Hyperreal.EqStdPart_0
 import Lemma.Hyperreal.InfiniteDiv.of.Infinite.NotInfinite
 import Lemma.Hyperreal.LeSt_0.of.Le_0
 import Lemma.Hyperreal.NotInfinitePos.of.Infinitesimal
@@ -20,7 +20,7 @@ private lemma mp
   have h_a_eps := NotInfinitesimal.of.InfinitePos h_a
   simp [h_a_eps] at h_or
   let ⟨h_ab, h_b⟩ := h_or
-  have h_st := EqSt.of.InfinitesimalSub h_ab
+  have h_st := EqStdPart h_ab
   have ⟨h_a, h_a_neg⟩ := Infinite.Gt_0.of.InfinitePos h_a
   if h_b_pos : b → +∞ then
     assumption
@@ -36,7 +36,7 @@ private lemma mp
     have : NeZero b := ⟨h_b⟩
     have h_b := NotInfinite.of.NotInfinitePos.NotInfiniteNeg ⟨h_b_pos, h_b_neg⟩
     have := InfiniteDiv.of.Infinite.NotInfinite h_a h_b
-    have := EqSt_0.of.Infinite this
+    have := EqStdPart_0 this
     linarith
 
 

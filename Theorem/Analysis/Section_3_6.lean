@@ -2,6 +2,9 @@ module
 public import Mathlib
 public import Abbrev.Analysis.Section_3_3_api
 public import Abbrev.Analysis.Section_3_5.Part9
+public import Theorem.Set.EqualCard
+public import Theorem.EqualCard.EqualCard
+public import Theorem.EqualCard.EqualCard.EqualCard
 public import Abbrev.Analysis.Section_3_6
 
 

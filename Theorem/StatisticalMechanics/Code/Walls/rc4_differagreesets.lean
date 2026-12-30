@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose
+import all Def.StatisticalMechanics.Code.Walls.rc4_differagreesets
 public import Theorem.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_core.Part3
 public import Def.StatisticalMechanics.Code.Walls.rc4_differagreesets

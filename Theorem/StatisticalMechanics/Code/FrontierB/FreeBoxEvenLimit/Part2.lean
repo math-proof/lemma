@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FreeBoxEvenLimit
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingState.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeDomain
 public import Theorem.StatisticalMechanics.Code.Ising.IsingTranslatedBoxClose.Part3
@@ -140,8 +144,9 @@ theorem continuous_spinProd {d : ℕ} (A : Finset (Site d)) :
     Continuous (spinProd A : ConfigSpace (Site d) → ℝ) := by
   classical
   induction A using Finset.induction with
-  | empty => simpa [spinProd] using
-      (continuous_const : Continuous (fun _ : ConfigSpace (Site d) => (1 : ℝ)))
+  | empty =>
+      rw [show (spinProd ∅ : ConfigSpace (Site d) → ℝ) = fun _ => 1 by funext s; simp [spinProd]]
+      exact continuous_const
   | @insert x A hx ih =>
       rw [show spinProd (insert x A) =
           fun omega => spin omega x * spinProd A omega by

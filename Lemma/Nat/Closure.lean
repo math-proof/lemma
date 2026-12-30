@@ -1,6 +1,5 @@
 import Mathlib
 import Syntax.Order.Sup
-import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.NormedSpace.BanachSpace
 open Set Metric
 
@@ -10,7 +9,6 @@ namespace MetaMathlibExt
 /--
 [exists_norm_eq_one_re_mul_eq_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/BanachSpace.lean)
 -/
-@[path]
 private lemma exists_norm_eq_one_re_mul_eq_norm {𝕜 : Type*} [RCLike 𝕜] (c : 𝕜) :
   ∃ u : 𝕜, ‖u‖ = 1 ∧ RCLike.re (u * c) = ‖c‖ := by
   by_cases hc : c = 0
@@ -38,7 +36,6 @@ namespace MetaMathlibExt
 /--
 [norm_eq_sSup_re_closedBall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/BanachSpace.lean)
 over the closed unit ball. -/
-@[path]
 private lemma norm_eq_sSup_re_closedBall {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] (y : StrongDual 𝕜 E) :
   ‖y‖ = sSup ((fun x => RCLike.re (y x)) '' Metric.closedBall (0 : E) 1) := by
@@ -106,7 +103,6 @@ namespace MetaMathlibExt
 /--
 [ofReal_smul_weakDual](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/BanachSpace.lean)
 -/
-@[path]
 private lemma ofReal_smul_weakDual {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] (r : ℝ) (w : WeakDual 𝕜 (StrongDual 𝕜 E)) :
   (↑r : 𝕜) • w = r • w := by
@@ -127,7 +123,6 @@ namespace MetaMathlibExt
 /--
 [convex_closure_image_closedBall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/BanachSpace.lean)
 -/
-@[path]
 private lemma convex_closure_image_closedBall
   {𝕜 : Type*} [RCLike 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] :
@@ -160,7 +155,6 @@ namespace MetaMathlibExt
 /--
 [closure_image_closedBall_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/BanachSpace.lean)
 -/
-@[path]
 private lemma closure_image_closedBall_subset
   {𝕜 : Type*} [RCLike 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] :
@@ -198,7 +192,6 @@ namespace MetaMathlibExt
 /--
 [exists_separating_strongDual](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/BanachSpace.lean)
 separated from that image by a functional of `StrongDual 𝕜 E`. -/
-@[path]
 private lemma exists_separating_strongDual
   {𝕜 : Type*} [RCLike 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -247,7 +240,6 @@ namespace MetaMathlibExt
 /--
 [closedBall_subset_closure_image_closedBall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/BanachSpace.lean)
 -/
-@[path]
 private lemma closedBall_subset_closure_image_closedBall
   {𝕜 : Type*} [RCLike 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] :
@@ -290,7 +282,6 @@ namespace MetaMathlibExt
 /--
 [goldstine](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/BanachSpace.lean)
 -/
-@[path]
 lemma goldstine
 -- given
   {𝕜 : Type*} [RCLike 𝕜]
@@ -308,4 +299,4 @@ end MetaMathlibExt
 
 
 -- created on 2026-10-10
--- updated on 2026-10-28
+-- updated on 2026-12-29

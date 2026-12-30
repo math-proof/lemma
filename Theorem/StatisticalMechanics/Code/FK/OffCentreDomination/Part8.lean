@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part12
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part4
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part7
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part8
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.WiredDominationInner.Part3
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4
@@ -67,7 +74,9 @@ theorem ocd_fullComponentMap_inl_mk (hι : Function.Injective ιV) (hadjm : ocd_
     (ω : ConfigSpace (Sym2 Vin)) (ψ : ConfigSpace (Sym2 Vout)) (x : Vin) :
     ocd_fullComponentMap Gin Gout ιV bdryOut hι hadjm ω ψ
         (Sum.inl ((ocd_innerGraph Gin Gout ιV bdryOut ω ψ).connectedComponentMk x))
-      = (ocd_fullGraph Gout ιV bdryOut ω ψ).connectedComponentMk (ιV x) := rfl
+      = (ocd_fullGraph Gout ιV bdryOut ω ψ).connectedComponentMk (ιV x) := by
+  unfold ocd_fullComponentMap
+  rfl
 
 theorem ocd_fullComponentMap_inr_mk (hι : Function.Injective ιV) (hadjm : ocd_AdjMatch Gin Gout ιV)
     (ω : ConfigSpace (Sym2 Vin)) (ψ : ConfigSpace (Sym2 Vout)) (v : Vout)
@@ -75,7 +84,9 @@ theorem ocd_fullComponentMap_inr_mk (hι : Function.Injective ιV) (hadjm : ocd_
         ((ocd_outsideGraph Gout ιV bdryOut ψ).connectedComponentMk v)) :
     ocd_fullComponentMap Gin Gout ιV bdryOut hι hadjm ω ψ
         (Sum.inr ⟨(ocd_outsideGraph Gout ιV bdryOut ψ).connectedComponentMk v, hv⟩)
-      = (ocd_fullGraph Gout ιV bdryOut ω ψ).connectedComponentMk v := rfl
+      = (ocd_fullGraph Gout ιV bdryOut ω ψ).connectedComponentMk v := by
+  unfold ocd_fullComponentMap
+  rfl
 
 theorem ocd_fullComponentMap_injective (hι : Function.Injective ιV)
     (hadjm : ocd_AdjMatch Gin Gout ιV) (ω : ConfigSpace (Sym2 Vin)) (ψ : ConfigSpace (Sym2 Vout)) :

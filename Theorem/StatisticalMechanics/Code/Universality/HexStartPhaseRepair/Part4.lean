@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexStartPhaseRepair.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryAssign.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexFamilyAssign
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripIncidenceObstruction.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexStartPhaseRepair.Part3
 
@@ -31,15 +34,15 @@ variable {R : HexFiniteRegion} {h0 : ℤ} {D : HexDomain V}
 include H
 
 
-@[simp] theorem toHalfRegionAssign_lam : H.toHalfRegionAssign.lam = C.lam / 2 := rfl
+@[simp] theorem toHalfRegionAssign_lam : H.toHalfRegionAssign.lam = C.lam / 2 := by rfl
 
-@[simp] theorem toHalfRegionAssign_taup : H.toHalfRegionAssign.taup = H.taup / 2 := rfl
+@[simp] theorem toHalfRegionAssign_taup : H.toHalfRegionAssign.taup = H.taup / 2 := by rfl
 
-@[simp] theorem toHalfRegionAssign_taum : H.toHalfRegionAssign.taum = H.taum / 2 := rfl
+@[simp] theorem toHalfRegionAssign_taum : H.toHalfRegionAssign.taum = H.taum / 2 := by rfl
 
-@[simp] theorem toHalfRegionAssign_ups : H.toHalfRegionAssign.ups = C.ups / 2 := rfl
+@[simp] theorem toHalfRegionAssign_ups : H.toHalfRegionAssign.ups = C.ups / 2 := by rfl
 
-@[simp] theorem toHalfRegionAssign_Fa : H.toHalfRegionAssign.Fa = C.Fa / 2 := rfl
+@[simp] theorem toHalfRegionAssign_Fa : H.toHalfRegionAssign.Fa = C.Fa / 2 := by rfl
 
 
 theorem boundary_identity_fa :

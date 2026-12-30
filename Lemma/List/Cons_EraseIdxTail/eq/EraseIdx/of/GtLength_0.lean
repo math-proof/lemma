@@ -28,8 +28,9 @@ private lemma headD
 -- imply
   s.headD default :: s.tail.eraseIdx (i - 1) = s.eraseIdx i := by
 -- proof
-  rw [HeadD.eq.Get_0.of.GtLength_0 h]
+  rw [HeadD.eq.Get_0.GtLength_0 h]
   apply main h h_i
 
 
 -- created on 2025-11-07
+-- updated on 2026-12-30

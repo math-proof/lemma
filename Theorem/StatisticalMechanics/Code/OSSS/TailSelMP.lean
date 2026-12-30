@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.TailCondLawClose
+import all Def.StatisticalMechanics.Code.OSSS.AdaptCondBBProof2.Part2
+import all Def.StatisticalMechanics.Code.OSSS.UBlockFactor.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.OptionalStopping.Part3
 open scoped BigOperators ENNReal
 open Finset MeasureTheory

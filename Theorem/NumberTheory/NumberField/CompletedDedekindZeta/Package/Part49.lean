@@ -1,7 +1,9 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part31
 public import Mathlib
 public import Theorem.Int.P2MUtil
-public import Abbrev.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part8
+public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part43
+public import Abbrev.Gapsw80T9ClassSumA1Closure.Complex.Complex.Type
 
 
 public section

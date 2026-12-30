@@ -45,7 +45,7 @@ private lemma main
       GetData.eq.GetDataGet.of.GtProd.GtLength_0.fin (α := α) (s := h₀ :: t) h_s h_i (X := B)
     have hp : 0 < p := by
       simp only [p, List.tail_cons]
-      exact GtProdTail_0.of.GtProd_0 (Nat.lt_of_le_of_lt (Nat.le_add_left _ _) h_idx)
+      exact GtProdTail_0.GtProd_0 (Nat.lt_of_le_of_lt (Nat.le_add_left _ _) h_idx)
     have h_div : (i.val * p + k.val) / p = i.val := by
       rw [Nat.add_comm (i.val * p) k.val, Nat.mul_comm i.val p, Nat.add_mul_div_left k.val i.val (y := p) hp,
         Nat.div_eq_of_lt k.isLt, Nat.zero_add]
@@ -101,7 +101,7 @@ private lemma ndarray
       GetData.eq.GetDataGet.of.GtProd.GtLength_0.ndarray (α := α) (s := h₀ :: t) h_s h_i B
     have hp : 0 < p := by
       simp only [p, List.tail_cons]
-      exact GtProdTail_0.of.GtProd_0 (Nat.lt_of_le_of_lt (Nat.le_add_left _ _) h_idx)
+      exact GtProdTail_0.GtProd_0 (Nat.lt_of_le_of_lt (Nat.le_add_left _ _) h_idx)
     have h_div : (i.val * p + k.val) / p = i.val := by
       rw [Nat.add_comm (i.val * p) k.val, Nat.mul_comm i.val p, Nat.add_mul_div_left k.val i.val (y := p) hp,
         Nat.div_eq_of_lt k.isLt, Nat.zero_add]

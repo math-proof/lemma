@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.IncreasingEvent
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part4
+import all Def.StatisticalMechanics.Code.OSSS.ReachDomination
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part3
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
 public import Theorem.StatisticalMechanics.Code.OSSS.PrefixCoversClose.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.SharpnessUncond.Part2
 open scoped BigOperators

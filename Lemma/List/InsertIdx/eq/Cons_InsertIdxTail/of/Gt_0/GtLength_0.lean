@@ -1,4 +1,4 @@
-import Lemma.List.EqCons_Tail.of.GtLength_0
+import Lemma.List.EqConsGet_0Tail.GtLength_0
 import Lemma.List.InsertIdxCons.eq.Cons_InsertIdx.of.Gt_0
 open List
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   s.insertIdx d x = s[0] :: s.tail.insertIdx (d - 1) x := by
 -- proof
-  conv_lhs => rw [← EqCons_Tail.of.GtLength_0 h_s]
+  conv_lhs => rw [← EqConsGet_0Tail.GtLength_0 h_s]
   rw [InsertIdxCons.eq.Cons_InsertIdx.of.Gt_0 h_d]
 
 

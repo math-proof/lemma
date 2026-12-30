@@ -1,5 +1,6 @@
 module
 public import Instance.Fintype.Brace
+public import Instance.Fintype.SubtypeFun_In_SkewYoungDiagram
 @[expose] public section
 
 

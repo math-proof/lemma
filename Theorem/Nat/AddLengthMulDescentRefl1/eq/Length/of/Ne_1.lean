@@ -1,7 +1,12 @@
 module
 
 public import Mathlib
-public import Structure.v1.Atlas.LieGroups.code.CoxeterTheory.Part2
+public import Def.v1.Atlas.LieGroups.code.CategoryO.Part3
+public import Theorem.Int.IsInQPlus0
+public import Theorem.Finset.EqMul_Mul.of.In_SimpleReflections
+public import Def.v1.Atlas.LieGroups.code.HeckeKL.Part9
+public import Def.v1.Atlas.LieGroups.code.CoxeterTheory
+public import Structure.SimpleRootData.FunctionW_Function𝔥.All_InSimpleRoot_PosRootsRd.All_InSimpleRoot_AllRootsRs.All_EqReflectionRsSimpleRoot_ΙCompat.All_ImpEqS
 
 public section
 

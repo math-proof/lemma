@@ -1,5 +1,5 @@
 module
-public import Lemma.Finset.RothFinsuppL1.eq.Sum_NatAbs.of.SubsetSupport
+public import Lemma.Finset.RothFinsuppL1.eq.Sum_NatAbs.SubsetSupport
 open MathlibExt.NumberTheory.RothAuxiliary Finset
 
 
@@ -12,9 +12,9 @@ private lemma rothFinsuppL1_add
 -- proof
   classical
   let s := f.support ∪ g.support
-  rw [RothFinsuppL1.eq.Sum_NatAbs.of.SubsetSupport (f := f + g) (s := s) Finsupp.support_add]
-  rw [RothFinsuppL1.eq.Sum_NatAbs.of.SubsetSupport (f := f) (s := s) Finset.subset_union_left]
-  rw [RothFinsuppL1.eq.Sum_NatAbs.of.SubsetSupport (f := g) (s := s) Finset.subset_union_right]
+  rw [RothFinsuppL1.eq.Sum_NatAbs.SubsetSupport (f := f + g) (s := s) Finsupp.support_add]
+  rw [RothFinsuppL1.eq.Sum_NatAbs.SubsetSupport (f := f) (s := s) Finset.subset_union_left]
+  rw [RothFinsuppL1.eq.Sum_NatAbs.SubsetSupport (f := g) (s := s) Finset.subset_union_right]
   rw [← Finset.sum_add_distrib]
   gcongr with a ha
   apply Int.natAbs_add_le

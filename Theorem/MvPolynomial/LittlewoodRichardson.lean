@@ -19,6 +19,7 @@ import all Def.Combinatorics.Young.LittlewoodRichardson.Part17
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+public import Instance.Fintype.SubtypeFun_In_SkewYoungDiagram
 public import Def.Combinatorics.Young.LittlewoodRichardson.Part17
 public import Lemma.Nat.NPartition
 public import Lemma.MvPolynomial.MonomialSymmetric

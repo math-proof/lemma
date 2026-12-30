@@ -1,7 +1,7 @@
 import Lemma.Int.Ceil.eq.NegFloorNeg
 import Lemma.Int.Add.eq.Sub_Neg
 import Lemma.Nat.Add.of.Eq.Eq
-import Lemma.Int.FDivAdd.eq.Add1FDiv.of.Ne_0
+import Lemma.Int.FDivAdd.eq.Add1FDiv.Ne_0
 import Lemma.Int.AddFModS.eq.FModNegSign
 import Lemma.Nat.AddMul.eq.MulAdd_1
 import Lemma.Int.Eq_0.of.Mul.eq.Zero.Ne_0
@@ -38,7 +38,7 @@ private lemma main
     rw [SubAdd.eq.Add_Sub] at h₁
     norm_cast at h
     have h := Ne.of.NotEq h
-    rw [FDivAdd.eq.Add1FDiv.of.Ne_0 h] at h₁
+    rw [FDivAdd.eq.Add1FDiv.Ne_0 h] at h₁
     rw [MulAdd.eq.AddMulS] at h₁
     norm_num at h₁
     have := Add.of.Eq.Eq h₀ h₁

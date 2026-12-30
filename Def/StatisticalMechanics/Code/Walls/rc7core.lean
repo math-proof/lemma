@@ -25,6 +25,7 @@ section EventCompression
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 
+@[expose]
 def rc7_flip (i : α) (ω : ConfigSpace α) : ConfigSpace α :=
   fun a => if a = i then !ω a else ω a
 

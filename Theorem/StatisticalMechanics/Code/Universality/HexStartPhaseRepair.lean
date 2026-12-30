@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryPhases
+import all Def.StatisticalMechanics.Code.Universality.HexStartPhaseRepair
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripIncidenceObstruction.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexStartPhaseRepair
 

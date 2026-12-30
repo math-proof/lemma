@@ -1,7 +1,7 @@
 import Lemma.Int.NegSucc.eq.NegAdd_1
 import Lemma.Nat.SubNatNat.eq.Sub
-import Lemma.Int.LtNegS.of.Gt
-import Lemma.Int.LtNeg.of.Gt_Neg
+import Lemma.Int.LtNegS.Gt
+import Lemma.Int.LtNeg.Gt_Neg
 import Lemma.Int.Sub.eq.NegSub
 import Lemma.Nat.LtMod.of.Gt_0
 open Nat Int
@@ -26,7 +26,7 @@ private lemma main
     simp
     rw [NegSucc.eq.NegAdd_1]
     rw [SubNatNat.eq.Sub]
-    apply LtNeg.of.Gt_Neg
+    apply LtNeg.Gt_Neg
     rw [NegSub.eq.Sub]
     linarith
   | .negSucc m, .ofNat n =>
@@ -34,7 +34,7 @@ private lemma main
   | .negSucc m, .negSucc n =>
     simp
     rw [NegSucc.eq.NegAdd_1]
-    apply LtNegS.of.Gt
+    apply LtNegS.Gt
     apply LtMod.of.Gt_0
     simp
 

@@ -51,7 +51,7 @@ private lemma main
     ·
       rw [Set.eq.Cons_Set.of.GtLength_0 (by grind)]
       congr 1
-      rw [HeadD.eq.Get_0.of.GtLength_0]
+      rw [HeadD.eq.Get_0.GtLength_0]
     ·
       simp
       apply SEqCast.of.SEq.Eq
@@ -137,7 +137,7 @@ private lemma main
               rw [ProdSet.eq.MulProd_Mul_Prod.of.GtLength (by grind)]
               simp
           ·
-            rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+            rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
             rw [ProdSet.eq.MulProd_Mul_Prod.of.GtLength (by grind)]
             simp [Mul_Mul.eq.MulMul]
             rw [Mul_ProdTakeTail.eq.ProdTake.of.GtLength_0]
@@ -145,7 +145,7 @@ private lemma main
           ·
             grind
         ·
-          rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+          rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
           rw [ProdSet.eq.MulProd_Mul_Prod.of.GtLength (by grind)]
           simp [Mul_Mul.eq.MulMul]
           left

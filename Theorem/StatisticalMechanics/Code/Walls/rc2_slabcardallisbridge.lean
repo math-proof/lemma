@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc_core
 public import Theorem.StatisticalMechanics.Code.Walls.rc_core.Part2
 open Finset
 open scoped FinsetFamily StatMech NNReal

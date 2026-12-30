@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.GtLengthInsertIdxEraseIdx.of.GtLength
+public import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
 public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
 public import Lemma.List.TakeInsertIdx.eq.Take.of.Ge
 public import Lemma.List.TakeEraseIdx.eq.Take.of.Ge
@@ -29,7 +29,7 @@ private lemma main
     rw [DropEraseIdx.eq.Drop.of.Le (by rfl)]
     simp
   .
-    apply GtLengthInsertIdxEraseIdx.of.GtLength h
+    apply Lt_LengthInsertIdxEraseIdx.GtLength h
 
 
 -- created on 2025-10-04

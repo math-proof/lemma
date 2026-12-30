@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingTrotterCylinder.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part6
 open scoped BigOperators
@@ -19,12 +20,12 @@ namespace StatMech.FrontierA
 @[simp] theorem quantumIsingSpaceTimeBlockSwapEquiv_apply
     (n k L : Nat) (omega : QuantumIsingSpaceTimeBlockConfig n k L)
     (b : Fin k) (t : Fin n) :
-    quantumIsingSpaceTimeBlockSwapEquiv n k L omega b t = omega t b := rfl
+    quantumIsingSpaceTimeBlockSwapEquiv n k L omega b t = omega t b := by rfl
 
 @[simp] theorem quantumIsingSpaceTimeBlockSwapEquiv_symm_apply
     (n k L : Nat) (omega : Fin k -> Fin n -> QuantumIsingChainConfig L)
     (t : Fin n) (b : Fin k) :
-    (quantumIsingSpaceTimeBlockSwapEquiv n k L).symm omega t b = omega b t := rfl
+    (quantumIsingSpaceTimeBlockSwapEquiv n k L).symm omega t b = omega b t := by rfl
 
 
 theorem quantumIsingBlockPeriodicCylinderWeight_sum

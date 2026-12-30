@@ -1,7 +1,6 @@
 module
-public import Def.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
-public import Def.Tensor.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
-public import Def.Tensor.Tensor_Cons.FunctionFin_Tensor
+public import Def.Data.Tensor.Defs.Part3
+public import Def.FunctionFin_Tensor.Tensor_Cons
 @[expose] public section
 
 /-- Repeat an array along a new leading axis of the requested length. -/
@@ -12,4 +11,4 @@ instance instCoeBroadcastNDArray {α : Type*} {s : List ℕ} {b : ℕ} :
 /-- Repeat a tensor along a new leading axis of the requested length. -/
 instance instCoeBroadcastTorchTensor {α : Type _} {s : List Nat} {b : Nat} :
     Coe (Torch.Tensor α s) (Torch.Tensor α (b :: s)) where
-  coe X := Torch.Tensor.Stack b fun _ => X
+  coe X := Function.Stack fun _ => X

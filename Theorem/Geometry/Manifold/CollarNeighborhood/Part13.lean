@@ -4,6 +4,10 @@
 Authors: Adam Kiezun, Muse Spark 1.3, @toskua, Avocado, Codex
 -/
 module
+import all Def.Geometry.Manifold.CollarNeighborhood
+import all Def.Geometry.Manifold.CollarNeighborhood.Part2
+import all Def.Geometry.Manifold.CollarNeighborhood.Part3
+import all Def.Geometry.Manifold.CollarNeighborhood.Part4
 
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
@@ -27,6 +31,83 @@ open Filter Function Manifold Set WithLp
 open scoped ContDiff Manifold Topology
 
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
+
+private theorem collarIcoToIci_isOpenEmbedding (r : ℝ) :
+  Topology.IsOpenEmbedding (collarIcoToIci r) := by
+  refine Topology.IsOpenEmbedding.inclusion Set.Ico_subset_Ici_self ?_
+  have h : (Subtype.val : Set.Ici (0 : ℝ) → ℝ) ⁻¹' Set.Ico 0 r =
+    {x : Set.Ici (0 : ℝ) | x.val < r} := by
+    ext x
+    constructor
+    · exact fun hx => hx.2
+    · exact fun hx => ⟨x.property, hx⟩
+  rw [h]
+  exact isOpen_lt continuous_subtype_val continuous_const
+
+private theorem collarModelMap_isOpenEmbedding (n : ℕ) [NeZero n] (r : ℝ) :
+  Topology.IsOpenEmbedding (collarModelMap n r) := by
+  exact (collarHalfSpaceSplit n).symm.isOpenEmbedding.comp
+    (Topology.IsOpenEmbedding.id.prodMap (collarIcoToIci_isOpenEmbedding r))
+
+private theorem collarChartMap_isOpenEmbedding {n : ℕ} {M : Type*} [TopologicalSpace M] [NeZero n]
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace n)) (r : ℝ) :
+  Topology.IsOpenEmbedding (collarChartMap e r) := by
+  let h := e.open_source.isOpenEmbedding_subtypeVal.comp
+    (e.toHomeomorphSourceTarget.symm.isOpenEmbedding.comp
+      ((collarModelMap_isOpenEmbedding n r).restrictPreimage e.target))
+  exact h
+
+private theorem collarChartDomain_isOpen
+  {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace n)) (r : ℝ) :
+  IsOpen (collarChartDomain e r) :=
+  e.open_target.preimage (collarModelMap_isOpenEmbedding n r).continuous
+
+private theorem collarBoundaryChartSource_isOpen
+  {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace n)) :
+  IsOpen {b : collarBoundary (n := n) (M := M) | b.val ∈ e.source} :=
+  e.open_source.preimage continuous_subtype_val
+
+private theorem collarBoundaryChartTarget_isOpen
+  {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace n)) :
+  IsOpen {x : collarFace n | x.val ∈ e.target} :=
+  e.open_target.preimage continuous_subtype_val
+
+private theorem collarBoundaryParamMap_isOpenEmbedding
+  {n : ℕ} [NeZero n]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (𝓡∂ n) (⊤ : ℕ∞) M]
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace n))
+  (he : e ∈ atlas (EuclideanHalfSpace n) M) (r : ℝ) :
+  Topology.IsOpenEmbedding (collarBoundaryParamMap e he r) := by
+  have hface : Topology.IsOpenEmbedding
+    (fun x : collarBoundaryChartSource e ↦ (↑((collarBoundaryChart e he) x) : collarFace n)) :=
+    (collarBoundaryChartTarget_isOpen e).isOpenEmbedding_subtypeVal.comp
+      (collarBoundaryChart e he).isOpenEmbedding
+  exact hface.prodMap Topology.IsOpenEmbedding.id
+
+private theorem collarLocalDomain_isOpen
+  {n : ℕ} [NeZero n]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (𝓡∂ n) (⊤ : ℕ∞) M]
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace n))
+  (he : e ∈ atlas (EuclideanHalfSpace n) M) (r : ℝ) :
+  IsOpen (collarLocalDomain e he r) :=
+  (collarChartDomain_isOpen e r).preimage (collarBoundaryParamMap_isOpenEmbedding e he r).continuous
+
+private theorem collarLocalMap_isOpenEmbedding
+  {n : ℕ} [NeZero n]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (𝓡∂ n) (⊤ : ℕ∞) M]
+  (e : OpenPartialHomeomorph M (EuclideanHalfSpace n))
+  (he : e ∈ atlas (EuclideanHalfSpace n) M) (r : ℝ) :
+  Topology.IsOpenEmbedding (collarLocalMap e he r) := by
+  exact (collarChartMap_isOpenEmbedding e r).comp
+    ((collarBoundaryParamMap_isOpenEmbedding e he r).restrictPreimage
+      (collarChartDomain e r))
 
 /-- Every boundary point has local collar data on an actual product neighborhood. -/
 theorem collarExistsLocalData

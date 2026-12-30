@@ -20,6 +20,7 @@ namespace StatMech.Walls
 open StatMech ConfigSpace
 
 
+set_option backward.isDefEq.respectTransparency false
 public inductive WitnessClass where
   
   | neither : WitnessClass

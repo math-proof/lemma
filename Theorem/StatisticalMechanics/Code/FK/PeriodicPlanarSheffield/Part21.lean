@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part11
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part12
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part20
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part21
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarThermodynamicDuality
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2

@@ -30,6 +30,7 @@ def LeftSourcePattern (ends : I -> Sym2 W) (m : Finset I)
     sources ends (colorClass m c 3) = ∅
 
 
+@[expose]
 def leftSourceMaskFiber (ends : I -> Sym2 W) (m : Finset I)
     (j k l zero : W) (p : Finset I × Finset I) :=
   {c : ↑m -> Fin 4 //

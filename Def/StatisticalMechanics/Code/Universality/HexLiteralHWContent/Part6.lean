@@ -24,6 +24,7 @@ open HexWalk
 open scoped BigOperators
 
 
+@[expose]
 def hhc_Dn (a : ℂ) (h0 : ℤ) (N : ℕ) : Type :=
   hzc_Dn a h0 (N + 1)
 

@@ -41,6 +41,8 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- Expand one compressed edge in front of an already expanded tail. -/
 def prependExpandedTransition [DecidableEq V] {T : Type*}
     (transition : T → M.EdgeTransition) {a b c : V}

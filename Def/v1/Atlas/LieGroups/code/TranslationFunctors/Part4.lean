@@ -2,7 +2,6 @@ module
 public import Def.v1.Atlas.LieGroups.code.CategoryOII.Part3
 public import Theorem.Int.WeightLE.of.BruhatLE
 public import Theorem.Int.FGUeaIotaRange
-public import Theorem.Int.All_Eq_0.of.EqCompositionLengthO_0.IsCategoryO
 public import Theorem.Int.IsCategoryOA.of.IsCategoryOB
 public import Def.v1.Atlas.LieGroups.code.DufloJoseph.Part8
 public import Def.v1.Atlas.LieGroups.code.BGGReciprocity.Part3
@@ -10,7 +9,8 @@ public import Structure.v1.Atlas.LieGroups.code.TensorO
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.Algebra.Lie.TensorProduct
 public import Mathlib.Algebra.Lie.Semisimple.Basic
-public import Structure.v1.Atlas.LieGroups.code.TranslationFunctors.Part2
+public import Mathlib.Algebra.Lie.Basic
+public import Structure.IsContragredientLieModule.Function_Function.All_ImpAll_EqPairing.All_ImpAll_EqPairing.All_EqAddPairingS
 
 
 public section
@@ -33,23 +33,6 @@ variable {R : Type*} [CommRing R]
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
-variable (Δ : TriangularDecomposition R 𝔤)
-
-variable (rd : PositiveRootData Δ)
-
-variable (wg : WeylGroupData Δ)
-
-local notation "𝔥*" => (Δ.𝔥 →ₗ[R] R)
-
-attribute [instance] TranslationFunctorData.V_addCommGroup
-  TranslationFunctorData.V_module TranslationFunctorData.V_lieRingModule
-  TranslationFunctorData.V_lieModule TranslationFunctorData.V_finiteDim
-  TranslationFunctorData.V_irreducible
-
-attribute [instance] TranslationFunctorData.ApplyResult.instAddCommGroup
-  TranslationFunctorData.ApplyResult.instModule
-  TranslationFunctorData.ApplyResult.instLieRingModule
-  TranslationFunctorData.ApplyResult.instLieModule
 
 def IsContragredientLieModule.symm
     {V : Type*} [AddCommGroup V] [Module R V] [LieRingModule 𝔤 V] [LieModule R 𝔤 V]

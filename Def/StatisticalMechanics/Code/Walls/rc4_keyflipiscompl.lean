@@ -22,6 +22,7 @@ open StatMech ConfigSpace
 variable {α : Type*}
 
 
+@[expose]
 def rc4_differ (k : ConfigSpace α × ConfigSpace α) : Type _ := {a : α // k.1 a ≠ k.2 a}
 
 end StatMech.Walls

@@ -46,6 +46,8 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- An expanded compressed walk and its canonical edge-list permutation. -/
 structure ExpandedTransitions [DecidableEq V] {T : Type*}
     (transition : T → M.EdgeTransition) {u v : V}

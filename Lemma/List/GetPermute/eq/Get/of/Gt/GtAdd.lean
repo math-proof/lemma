@@ -1,7 +1,7 @@
 import Lemma.List.GetPermute__Neg.eq.Ite.of.GtLength
-import Lemma.Int.EqNegToNatNeg.of.Lt_0
+import Lemma.Int.EqNegToNatNeg.Lt_0
 import Lemma.List.GetPermute.eq.Get.of.Gt
-import Lemma.Int.EqToNat.of.Ge_0
+import Lemma.Int.EqToNat.Ge_0
 open List
 
 
@@ -18,10 +18,10 @@ private lemma main
   (s.permute i d)[j]'(by simp; grind) = s[j] := by
 -- proof
   if h_d : d ≥ 0 then
-    rw [← Int.EqToNat.of.Ge_0 h_d]
+    rw [← Int.EqToNat.Ge_0 h_d]
     rw [List.GetPermute.eq.Get.of.Gt h]
   else
-    have h_d := Int.EqNegToNatNeg.of.Lt_0 (by linarith [h_d])
+    have h_d := Int.EqNegToNatNeg.Lt_0 (by linarith [h_d])
     rw [← h_d]
     rw [List.GetPermute__Neg.eq.Ite.of.GtLength]
     repeat grind

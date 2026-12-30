@@ -104,7 +104,7 @@ private lemma main
           ·
             simp
             rw [Add_Add.eq.AddAdd (a := i), ← h_length_eq_add_1] at h_r'
-            rw [Drop.eq.Nil.of.LeLength (i := s.length) (by simp)] at h_r'
+            rw [EqDrop.LeLength (i := s.length) (by simp)] at h_r'
             simp at h_r'
             simp [h_r']
             have h_Ltqₐrₐ : rₐ * ((s.drop i).take d).prod + qₐ < ((s.permute ⟨i + d, by grind⟩ (-d)).drop i).prod := by
@@ -160,7 +160,7 @@ private lemma main
                 rw [EqSubAdd, EqMod.of.Lt (show d + 1 > 1 by omega)]
                 rw [Add_Add.eq.AddAdd (a := i)]
                 rw [DropPermute__Neg.eq.Drop ⟨i + d, by grind⟩]
-                rw [Drop.eq.Nil.of.LeLength (i := i + d + 1) (by omega)]
+                rw [EqDrop.LeLength (i := i + d + 1) (by omega)]
                 simp [← h_i_eq]
                 rw [ProdRotate.eq.Prod]
                 rw [TailTakeDrop.eq.TakeDrop]
@@ -168,7 +168,7 @@ private lemma main
                 simp [h_qr]
                 rw [Add_Add.eq.AddAdd (a := i)]
                 rw [DropPermute__Neg.eq.Drop ⟨i + d, by grind⟩]
-                rw [Drop.eq.Nil.of.LeLength (i := i + d + 1) (by omega)]
+                rw [EqDrop.LeLength (i := i + d + 1) (by omega)]
                 simp
                 rw [ProdRotate.eq.Prod]
                 simp [TakeDrop.eq.DropTake (j := d + 1)]
@@ -183,7 +183,7 @@ private lemma main
                   simp at h_Ltqₐrₐ
                   simp [Div.eq.Zero.of.Lt h_Ltqₐrₐ]
                   simp [h_q'r', h_r']
-                  rw [Drop.eq.Nil.of.LeLength (i := i + (d + 1)) (by simp; omega)]
+                  rw [EqDrop.LeLength (i := i + (d + 1)) (by simp; omega)]
                   simp
                   simp only [h_toNat] at h_qₕ_div h_rₕ_mod
                   simp [Sub_Sub.eq.Min, EqMin.of.Ge h_d1_le_length] at h_qₕ_div h_rₕ_mod
@@ -201,7 +201,7 @@ private lemma main
                   simp [ProdRotate.eq.Prod] at h_rₑ_mod
                   rw [Add_Add.eq.AddAdd (a := i)] at h_rₑ_mod
                   rw [DropPermute__Neg.eq.Drop ⟨i + d, by grind⟩] at h_rₑ_mod
-                  rw [Drop.eq.Nil.of.LeLength (i := i + d + 1) (by omega)] at h_rₑ_mod
+                  rw [EqDrop.LeLength (i := i + d + 1) (by omega)] at h_rₑ_mod
                   simp at h_rₑ_mod
                   rw [EqMin.of.Le (show d + 1 ≤ s.length - i by omega)] at h_rₑ_mod
                   rw [EqMod.of.Lt h_1_lt_d1] at h_rₑ_mod
@@ -249,7 +249,7 @@ private lemma main
             simp [← h_i_eq]
             rw [EqMin.of.Lt (by omega), EqSubAdd]
             rw [EqTake.of.LeLength (by omega)]
-            rw [Drop.eq.Nil.of.LeLength (i := i + d + 1) (by omega)]
+            rw [EqDrop.LeLength (i := i + d + 1) (by omega)]
             simp
         ·
           rw [MulProdS.eq.ProdAppend]

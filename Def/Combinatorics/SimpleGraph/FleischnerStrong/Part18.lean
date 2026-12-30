@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part16
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -41,12 +42,14 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- Expand a compressed walk while retaining its edge-list permutation. -/
 def expandTransitionsWithEdges [DecidableEq V] {T : Type*}
     (transition : T → M.EdgeTransition) {u v : V} :
     (p : (M.compressTransitions transition).IndexedWalk u v) →
       M.ExpandedTransitions transition p
-  | .nil w => ⟨.nil w, by simp, by simp⟩
+  | .nil w => ⟨.nil w, by simp [IndexedWalk.edges_nil], by simp [IndexedWalk.edges_nil]⟩
   | .cons e he p =>
       let tail := expandTransitionsWithEdges transition p
       let step := M.prependExpandedTransition transition e he tail.walk

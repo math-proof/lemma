@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointCriticalDivergence.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointAggregation.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexBridgeRecon.Part3
 public import Structure.StatisticalMechanics.Code.Universality.HexEndpointCriticalDivergence.Part2

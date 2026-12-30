@@ -37,11 +37,11 @@ private def pSmulHomKerEquivTorsionBy (M : Type*) [AddCommGroup M] (p : ℕ) :
   toFun T := ⟨(T : M), by
     have hT := T.2
     rw [AddMonoidHom.mem_ker, pSmulHom_apply] at hT
-    rw [Submodule.mem_torsionBy_iff, Nat.cast_smul_eq_nsmul ℤ p ((T : M))]
+    rw [Submodule.mem_torsionBy_iff, Nat.cast_smul_eq_nsmul ℤ p (T : M)]
     exact hT⟩
   invFun T := ⟨(T : M), by
     have hT := T.2
-    rw [Submodule.mem_torsionBy_iff, Nat.cast_smul_eq_nsmul ℤ p ((T : M))] at hT
+    rw [Submodule.mem_torsionBy_iff, Nat.cast_smul_eq_nsmul ℤ p (T : M)] at hT
     rw [AddMonoidHom.mem_ker, pSmulHom_apply]
     exact hT⟩
   left_inv _ := Subtype.ext rfl
@@ -52,7 +52,7 @@ theorem forall_exists_zsmul_pair_of_step {M : Type*} [AddCommGroup M] {p k : ℕ
     (hstep : ∀ t : M, ∃ (a b : ℤ) (s : M), t = a • x + b • y + (p : ℤ) • s) :
     ∀ t : M, ∃ a b : ℤ, t = a • x + b • y := by
   have hiter : ∀ (j : ℕ) (t : M), ∃ (a b : ℤ) (s : M),
-      t = a • x + b • y + ((p : ℤ)) ^ j • s := by
+      t = a • x + b • y + (p : ℤ) ^ j • s := by
     intro j
     induction j with
     | zero =>
@@ -75,8 +75,8 @@ theorem forall_exists_zsmul_pair_of_step {M : Type*} [AddCommGroup M] {p k : ℕ
   intro t
   obtain ⟨a, b, s, hs⟩ := hiter k t
   refine ⟨a, b, ?_⟩
-  have hzero : ((p : ℤ)) ^ k • s = 0 := by
-    have hcast : ((p : ℤ)) ^ k • s = (p ^ k : ℕ) • s := by
+  have hzero : (p : ℤ) ^ k • s = 0 := by
+    have hcast : (p : ℤ) ^ k • s = (p ^ k : ℕ) • s := by
       rw [← Nat.cast_pow, natCast_zsmul]
     rw [hcast]
     exact hexp s
@@ -91,7 +91,7 @@ theorem nonempty_zmodPowSqAddEquiv_of_span_pair {n : ℕ} (hn : n ≠ 0)
   have : Finite M := Nat.finite_of_card_ne_zero (by rw [hcard]; exact pow_ne_zero 2 hn)
   let f : (ZMod n × ZMod n) →+ M := AddMonoidHom.mk' (fun c => c.1 • x + c.2 • y) (by
     intro c d
-    show (c.1 + d.1) • x + (c.2 + d.2) • y = (c.1 • x + c.2 • y) + (d.1 • x + d.2 • y)
+    show (c.1 + d.1) • x + (c.2 + d.2) • y = c.1 • x + c.2 • y + (d.1 • x + d.2 • y)
     rw [add_smul, add_smul]
     abel)
   have hfsurj : Function.Surjective f := by
@@ -322,7 +322,7 @@ theorem nonempty_torsionByMulAddEquiv_prod_of_coprime {M N : ℕ} (hcop : Nat.Co
   exact ⟨torsionByMulCoprimeSplitAddEquiv M N (Nat.gcdA M N) (Nat.gcdB M N) hbez⟩
 
 def zmodSqCrtAddEquiv {M N : ℕ} (hcop : Nat.Coprime M N) :
-    (ZMod (M * N) × ZMod (M * N)) ≃+ (ZMod M × ZMod M) × (ZMod N × ZMod N) :=
+    (ZMod (M * N) × ZMod (M * N)) ≃+ (ZMod M × ZMod M) × ZMod N × ZMod N :=
   (AddEquiv.prodCongr (ZMod.chineseRemainder hcop).toAddEquiv
     (ZMod.chineseRemainder hcop).toAddEquiv).trans
     (AddEquiv.prodProdProdComm (ZMod M) (ZMod N) (ZMod M) (ZMod N))

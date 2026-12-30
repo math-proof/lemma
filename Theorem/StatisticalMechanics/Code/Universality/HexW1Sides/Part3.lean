@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexW1Sides
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraHeading

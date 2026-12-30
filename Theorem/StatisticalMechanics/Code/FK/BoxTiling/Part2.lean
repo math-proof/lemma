@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoxFeketePerVolume
+import all Def.StatisticalMechanics.Code.FK.BoxTiling
+import all Def.StatisticalMechanics.Code.FK.BoxTiling.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.BoxFeketePerVolume.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKInterfaceSubadd.Part2

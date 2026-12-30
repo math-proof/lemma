@@ -1,4 +1,4 @@
-import Lemma.List.Drop.eq.Nil.of.LeLength
+import Lemma.List.EqDrop.LeLength
 import Lemma.List.DropDrop.eq.Drop_Add
 import Lemma.List.DropPermute.eq.AppendRotateTakeDrop
 import Lemma.Nat.EqMin.of.Le
@@ -19,14 +19,14 @@ private lemma main
     conv_lhs => rw [AddAdd.eq.Add_Add]
     rw [Drop_Add.eq.DropDrop]
     rw [DropPermute.eq.AppendRotateTakeDrop]
-    rw [EqDropAppend.of.Eq_Length]
+    rw [EqDropAppend.EqLength]
     rw [List.length_rotate]
     rw [LengthTake.eq.Min_Length]
     rw [LengthDrop.eq.SubLength]
     rw [EqMin.of.Le]
     omega
   else
-    repeat rw [Drop.eq.Nil.of.LeLength]
+    repeat rw [EqDrop.LeLength]
     ·
       omega
     ·

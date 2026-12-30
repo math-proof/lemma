@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarThermodynamicDuality
 public import Theorem.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part10
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part12
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarThermodynamicDuality
@@ -26,11 +27,11 @@ variable {E F : Type*}
 
 @[simp] theorem dualConfigEquiv_apply (edgeDual : E ≃ F)
     (omega : ConfigSpace E) (f : F) :
-    dualConfigEquiv edgeDual omega f = !(omega (edgeDual.symm f)) := rfl
+    dualConfigEquiv edgeDual omega f = !(omega (edgeDual.symm f)) := by rfl
 
 @[simp] theorem dualConfigEquiv_symm_apply (edgeDual : E ≃ F)
     (eta : ConfigSpace F) (e : E) :
-    (dualConfigEquiv edgeDual).symm eta e = !(eta (edgeDual e)) := rfl
+    (dualConfigEquiv edgeDual).symm eta e = !(eta (edgeDual e)) := by rfl
 
 theorem continuous_dualConfigEquiv (edgeDual : E ≃ F) :
     Continuous (dualConfigEquiv edgeDual) := by

@@ -10,8 +10,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.ProjectionTheory.code.MultiplicativeConvolution
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultiplicativeConvolution
-open Nat Finset
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.MultiplicativeConvolution
+open Nat Finset Real
 
 public section
 

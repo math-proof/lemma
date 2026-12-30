@@ -3,6 +3,7 @@ import Lemma.Tensor.EqGet1_1
 import Lemma.Tensor.EqGetStack
 import Def.Data.Tensor.Triu
 import Instance.Data.Nat.Nat
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 
 

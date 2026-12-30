@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarDualPair.Part3
 public import Theorem.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part5
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli

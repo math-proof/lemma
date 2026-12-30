@@ -1,4 +1,9 @@
 module
+import all Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part8
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part12
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part26
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -52,13 +57,18 @@ noncomputable def splitCycleTransition (c : G.Walk x x) (hc : c.IsCycle)
   intro i
   let partner := splitPartnerIndex k i.1
   by_cases hforward : i.1.val < k.val
-  · have hi0 := i.ne_zero q
+  · have hi0 : i.1 ≠ 0 := by
+      intro hi
+      have hone := i.2
+      rw [hi, q.copies_zero] at hone
+      omega
     have hpartner : partner = i.1 - 1 := by simp [partner, splitPartnerIndex, hforward]
     have hleft :
         (c.augmentedTrailMultigraph cover q).ends
             (c.augmentedOriginalEdge cover q partner) =
           s(c.getVert (i.1.val - 1), c.getVert i.1.val) := by
-      rw [hpartner, c.augmentedTrailMultigraph_ends_original]
+      rw [hpartner]
+      change s(c.getVert (i.1 - 1 : Fin c.length).val, c.getVert ((i.1 - 1 : Fin c.length).val + 1)) = _
       rw [Fin.val_sub_one_of_ne_zero hi0]
       have hpos : 0 < i.1.val := Nat.pos_of_ne_zero (by
         intro h
@@ -70,7 +80,7 @@ noncomputable def splitCycleTransition (c : G.Walk x x) (hc : c.IsCycle)
         (c.augmentedTrailMultigraph cover q).ends
             (c.augmentedCopiedEdge cover q i.2) =
           s(c.getVert i.1, c.getVert (i.1.val + 1)) :=
-      c.augmentedTrailMultigraph_ends_copy cover q i.2
+      rfl
     exact {
       left := c.augmentedOriginalEdge cover q partner
       right := c.augmentedCopiedEdge cover q i.2
@@ -81,7 +91,11 @@ noncomputable def splitCycleTransition (c : G.Walk x x) (hc : c.IsCycle)
       right_ends := hright
       before_ne_after := by
         exact hc.getVert_sub_one_ne_getVert_add_one (Nat.le_of_lt i.1.isLt) }
-  · have hiend := i.val_add_one_lt q hlast
+  · have hiend := fin_val_add_one_lt_of_ne_cycleLastIndex i.1 (by
+      intro hi
+      have hone := i.2
+      rw [hi, hlast] at hone
+      omega)
     have hn2 : 1 < c.length :=
       lt_of_le_of_lt (Nat.succ_le_succ (Nat.zero_le i.1.val)) hiend
     have hone : (1 : Fin c.length).val = 1 := Nat.mod_eq_of_lt hn2
@@ -93,14 +107,15 @@ noncomputable def splitCycleTransition (c : G.Walk x x) (hc : c.IsCycle)
         (c.augmentedTrailMultigraph cover q).ends
             (c.augmentedOriginalEdge cover q partner) =
           s(c.getVert (i.1.val + 2), c.getVert (i.1.val + 1)) := by
-      rw [hpartner, c.augmentedTrailMultigraph_ends_original,
-        Fin.val_add_eq_of_add_lt hadd, hone]
+      rw [hpartner]
+      change s(c.getVert (i.1 + 1 : Fin c.length).val, c.getVert ((i.1 + 1 : Fin c.length).val + 1)) = _
+      rw [Fin.val_add_eq_of_add_lt hadd, hone]
       exact Sym2.eq_swap
     have hright :
         (c.augmentedTrailMultigraph cover q).ends
             (c.augmentedCopiedEdge cover q i.2) =
           s(c.getVert (i.1.val + 1), c.getVert i.1.val) := by
-      rw [c.augmentedTrailMultigraph_ends_copy, Sym2.eq_swap]
+      exact Sym2.eq_swap
     exact {
       left := c.augmentedOriginalEdge cover q partner
       right := c.augmentedCopiedEdge cover q i.2

@@ -1,4 +1,4 @@
-import Lemma.List.EqAppendDropLast.of.GtLength_0
+import Lemma.List.EqAppendDropLast_Get_SubLength_1.GtLength_0
 open List
 
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   s.prod = s.dropLast.prod * s[s.length - 1] := by
 -- proof
-  have := EqAppendDropLast.of.GtLength_0 h
+  have := EqAppendDropLast_Get_SubLength_1.GtLength_0 h
   have := congrArg List.prod this
   simp at this
   aesop

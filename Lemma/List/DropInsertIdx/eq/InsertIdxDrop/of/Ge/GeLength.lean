@@ -1,5 +1,5 @@
-import Lemma.List.DropAppend.eq.AppendDrop.of.GeLength
-import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
+import Lemma.List.DropAppend.eq.AppendDrop.GeLength
+import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.Ge.GeLength
 open List
 
 
@@ -13,8 +13,8 @@ private lemma main
 -- imply
   (s.insertIdx i x).drop j = (s.drop j).insertIdx (i - j) x := by
 -- proof
-  rw [InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength h_i h_j]
-  rw [DropAppend.eq.AppendDrop.of.GeLength]
+  rw [InsertIdx.eq.Append_InsertIdxDrop.Ge.GeLength h_i h_j]
+  rw [DropAppend.eq.AppendDrop.GeLength]
   ·
     simp
   ·

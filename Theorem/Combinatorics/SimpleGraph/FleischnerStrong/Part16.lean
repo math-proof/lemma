@@ -1,4 +1,8 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part15
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part27
+import Theorem.Combinatorics.SimpleGraph.FleischnerStrong.Part14
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -41,6 +45,8 @@ namespace SimpleGraph
 
 namespace Walk
 
+variable {V : Type*} {G : SimpleGraph V} {x : V}
+
 /-- The paired original/copy edge identities are all distinct. -/
 theorem splitCycleTransition_edge_injective (c : G.Walk x x) (hc : c.IsCycle)
     (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)
@@ -48,6 +54,14 @@ theorem splitCycleTransition_edge_injective (c : G.Walk x x) (hc : c.IsCycle)
     (k : Fin c.length) (hlast : q.copies (cycleLastIndex c.length) = 0) :
     Function.Injective ((c.augmentedTrailMultigraph cover q).transitionEdge
       (c.splitCycleTransition hc cover q k hlast)) := by
+  have hleft (u : ActiveCycleCopy q) :
+      (c.splitCycleTransition hc cover q k hlast u).left =
+        c.augmentedOriginalEdge cover q (splitPartnerIndex k u.1) := by
+    by_cases h : u.1.val < k.val <;> simp [splitCycleTransition, h]
+  have hright (u : ActiveCycleCopy q) :
+      (c.splitCycleTransition hc cover q k hlast u).right =
+        c.augmentedCopiedEdge cover q u.2 := by
+    by_cases h : u.1.val < k.val <;> simp [splitCycleTransition, h]
   intro a b hab
   rcases a with ⟨i, side⟩
   rcases b with ⟨j, side'⟩
@@ -60,17 +74,17 @@ theorem splitCycleTransition_edge_injective (c : G.Walk x x) (hc : c.IsCycle)
     exact hval.imp Fin.ext Fin.ext
   rcases hside with rfl | rfl <;> rcases hside' with rfl | rfl
   · have hij : splitPartnerIndex k i.1 = splitPartnerIndex k j.1 := by
-      simpa [EdgeIndexedMultigraph.transitionEdge, augmentedOriginalEdge] using hab
+      simpa [EdgeIndexedMultigraph.transitionEdge, hleft, augmentedOriginalEdge] using hab
     have hij' : i = j := hpartner hij
     subst j
     rfl
-  · simp [EdgeIndexedMultigraph.transitionEdge, augmentedOriginalEdge,
-      augmentedCopiedEdge] at hab
-  · simp [EdgeIndexedMultigraph.transitionEdge, augmentedOriginalEdge,
-      augmentedCopiedEdge] at hab
+  · simp [EdgeIndexedMultigraph.transitionEdge, hleft, augmentedOriginalEdge,
+      hright, augmentedCopiedEdge] at hab
+  · simp [EdgeIndexedMultigraph.transitionEdge, hleft, augmentedOriginalEdge,
+      hright, augmentedCopiedEdge] at hab
   · have hij : i.1 = j.1 := by
       simp only [EdgeIndexedMultigraph.transitionEdge, Fin.isValue, one_ne_zero,
-        ↓reduceIte, splitCycleTransition_right, augmentedCopiedEdge,
+        ↓reduceIte, hright, augmentedCopiedEdge,
         Sum.inr.injEq, Sigma.mk.injEq] at hab
       exact hab.1
     apply Prod.ext

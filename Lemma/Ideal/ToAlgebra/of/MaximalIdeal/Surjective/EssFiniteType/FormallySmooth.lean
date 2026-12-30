@@ -32,7 +32,7 @@ private lemma main
     set I₀ : Ideal S := (maximalIdeal A).map i with hI₀
     have hI₀m : I₀ ≤ maximalIdeal S := by rw [hm]; apply le_sup_left
     have htm : t ∈ maximalIdeal S := by rw [hm]; apply Ideal.mem_sup_right (Ideal.mem_span_singleton_self t)
-    have hDI₀ : ∀ m ∈ I₀, KaehlerDifferential.D A S m ∈ (maximalIdeal S) • (⊤ : Submodule S (KaehlerDifferential A S)) := by
+    have hDI₀ : ∀ m ∈ I₀, KaehlerDifferential.D A S m ∈ maximalIdeal S • (⊤ : Submodule S (KaehlerDifferential A S)) := by
       intro m hm0
       rw [hI₀, Ideal.map] at hm0
       refine Submodule.span_induction ?_ ?_ ?_ ?_ hm0
@@ -52,7 +52,7 @@ private lemma main
         refine Submodule.add_mem _ (Submodule.smul_mem _ _ hDx) ?_
         exact Submodule.smul_mem_smul (hI₀m (by rwa [hI₀, Ideal.map])) Submodule.mem_top
     have hgen : ∀ s : S, KaehlerDifferential.D A S s ∈
-      Submodule.span S {dt} ⊔ (maximalIdeal S) • (⊤ : Submodule S (KaehlerDifferential A S)) := by
+      Submodule.span S {dt} ⊔ maximalIdeal S • (⊤ : Submodule S (KaehlerDifferential A S)) := by
       intro s
       obtain ⟨a, ha⟩ := hres (IsLocalRing.residue S s)
       have hm' : s - i a ∈ maximalIdeal S := by

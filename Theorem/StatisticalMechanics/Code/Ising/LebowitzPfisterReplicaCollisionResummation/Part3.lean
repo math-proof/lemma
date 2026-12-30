@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaComponentReflection.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part6
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part3

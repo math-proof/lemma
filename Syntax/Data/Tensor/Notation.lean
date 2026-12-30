@@ -3,8 +3,12 @@ public meta import Lean
 public import Theorem.LinearAlgebra.Matrix.OfFun
 public import Syntax.Term.Stack
 public import Def.Matrix.Unexpander
-public import Syntax.Data.Tensor.Stack
+public import Instance.Data.Tensor.Tensor
+public import Def.Data.Tensor.Defs.Part3
+public import Def.Stack.Unexpander
+public import Def.Tensor.Unexpander
 public import Instance.GetElem.Tensor_Cons.Fin.Tensor.Fun_True
+public import Def.FunctionFin_Tensor.Tensor_Cons
 public meta section
 open Lean Elab Term Meta
 

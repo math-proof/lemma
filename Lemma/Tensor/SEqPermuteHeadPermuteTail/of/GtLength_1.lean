@@ -29,7 +29,7 @@ private lemma main
   simp
   apply SEq.of.SEqDataS.Eq
   ·
-    simp_all [Drop.eq.Nil.of.LeLength, EqTake.of.LeLength]
+    simp_all [EqDrop.LeLength, EqTake.of.LeLength]
     simp [EqAddSub.of.Gt h]
   ·
     simp
@@ -41,7 +41,7 @@ private lemma main
       ·
         intro t
         have h_t := t.isLt
-        have h_drop := Drop.eq.Nil.of.LeLength (show (s.rotate (s.length - 1)).length ≤ s.length by simp)
+        have h_drop := EqDrop.LeLength (show (s.rotate (s.length - 1)).length ≤ s.length by simp)
         simp
         rw [GetFlatten.eq.Get.of.Eq_AddMul (i := ⟨t, by simp [h_drop] at h_t; simpa⟩) (j := ⟨0, by simp [h_drop]⟩) (by simp [h_drop])]
         unfold Tensor.rotate
@@ -59,7 +59,7 @@ private lemma main
           rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
           rw [GetTranspose.eq.Get.fin]
           repeat rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
-          simp_all [Drop.eq.Nil.of.LeLength, EqTake.of.LeLength]
+          simp_all [EqDrop.LeLength, EqTake.of.LeLength]
           simp [EqMod.of.Lt h] at h_q h_r
           rw [TailRotate.eq.Take.of.GtLength_0 (by omega)] at h_q
           rw [TakeRotate.eq.Drop.of.EqLength_Add (by omega)] at h_r

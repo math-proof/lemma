@@ -18,7 +18,8 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
-public import Abbrev.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part4
+public import Abbrev.GroupCohomology.ModuleCat.Nat.Rep
 
 @[expose] public section
 
@@ -31,10 +32,6 @@ universe u
 namespace GroupCohomology
 
 variable {k : Type u} [CommRing k] {G : Type u} [Group G]
-
-attribute [instance] FreeResolution.free
-
-attribute [instance] IsAdditiveCategory.hasFiniteBiproducts
 
 def homology_map {A B : Rep k G} (φ : A ⟶ B) (n : ℕ) :
     HomologyGroup A n ⟶ HomologyGroup B n :=

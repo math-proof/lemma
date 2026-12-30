@@ -1,10 +1,10 @@
 import Lemma.Hyperreal.NotInfinitesimalAdd.of.Ge_0.Gt_0
-import Lemma.Hyperreal.EqSt_0.of.Infinite
+import Lemma.Hyperreal.EqStdPart_0
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg
 import Lemma.Nat.GtSquare_0.of.Ne_0
 import Lemma.Int.Gt0Mul.of.Lt_0.Gt_0
-import Lemma.Int.LtNeg_0.of.Gt_0
+import Lemma.Int.LtNeg_0.Gt_0
 import Lemma.Int.Mul_Neg.eq.NegSquare
 import Lemma.Rat.Div.gt.Zero.of.Gt_0.Gt_0
 import Lemma.Rat.Div.gt.Zero.of.Lt_0.Lt_0
@@ -26,7 +26,7 @@ private lemma main
   ·
     have hy : y = -b := by linarith
     rw [hy, Mul_Neg.eq.NegSquare]
-    exact LtNeg_0.of.Gt_0 (GtSquare_0.of.Ne_0 (Ne_0.of.Infinite h_infty))
+    exact LtNeg_0.Gt_0 (GtSquare_0.of.Ne_0 (Ne_0.of.Infinite h_infty))
   ·
     if h_y0 : y = 0 then
       rw [h_y0] at h_st
@@ -34,7 +34,7 @@ private lemma main
     else
       have h_eps : (b / y + 1) → 0 := by
         have h_fin : ¬(b / y) → ∞ := fun h_inf => by
-          have := EqSt_0.of.Infinite h_inf
+          have := EqStdPart_0 h_inf
           rw [h_st] at this
           norm_num at this
         simpa using InfinitesimalSub.of.EqSt.NotInfinite h_fin h_st

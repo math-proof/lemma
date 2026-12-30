@@ -1,4 +1,4 @@
-import Lemma.List.EqCons_Tail.of.GtLength
+import Lemma.List.EqConsGet_0Tail.GtLength
 import Lemma.List.Take.eq.Cons_TailTake.of.Gt_0.GtLength_0
 import Lemma.Tensor.Einsum.as.Tensordot.of.GeLength_2.GeLength_2
 import Lemma.Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0
@@ -28,8 +28,8 @@ private lemma main
   (Y : Tensor α s')
   (i : Fin (s[0] ⊓ s'[0])) :
 -- imply
-  let X' := cast (congrArg (Tensor α) (EqCons_Tail.of.GtLength h_s).symm) X
-  let Y' := cast (congrArg (Tensor α) (EqCons_Tail.of.GtLength (h_len ▸ h_s)).symm) Y
+  let X' := cast (congrArg (Tensor α) (EqConsGet_0Tail.GtLength h_s).symm) X
+  let Y' := cast (congrArg (Tensor α) (EqConsGet_0Tail.GtLength (h_len ▸ h_s)).symm) Y
   have : i < s[0] := by grind
   have : i < s'[0] := by grind
   (X.einsum Y)[i]'(GtLengthEinsum.of.GeLengthS.GeLength_2 (by grind) (by grind) X Y ⟨i, by grind⟩) ≃ X'[i].einsum Y'[i] := by
@@ -72,7 +72,7 @@ private lemma main
       apply SEq_Cast.of.SEq.Eq (by grind [EqAppendTake__ListGet.of.GeLength_2 h_length_tail])
       erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)])]
       apply SEqCast.of.SEq.Eq (by rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)])
-      conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by rw [EqCons_Tail.of.GtLength h_s])]
+      conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by rw [EqConsGet_0Tail.GtLength h_s])]
       apply SEq_Cast.of.SEq.Eq (by grind)
       rfl
       simp
@@ -92,7 +92,7 @@ private lemma main
         apply SEq_Cast.of.SEq.Eq (by erw [EqAppendTake__ListGet.of.GeLength_2 (by grind)]; simp)
         erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)])]
         apply SEqCast.of.SEq.Eq (by rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)])
-        conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by rw [EqCons_Tail.of.GtLength_0 (by grind)])]
+        conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by rw [EqConsGet_0Tail.GtLength_0 (by grind)])]
         apply SEq_Cast.of.SEq.Eq (by grind)
         rfl
       ·
@@ -113,8 +113,8 @@ private lemma ndarray
   (Y : NDArray α s')
   (i : Fin (s[0] ⊓ s'[0])) :
 -- imply
-  let X' := cast (congrArg (NDArray α) (EqCons_Tail.of.GtLength h_s).symm) X
-  let Y' := cast (congrArg (NDArray α) (EqCons_Tail.of.GtLength (h_len ▸ h_s)).symm) Y
+  let X' := cast (congrArg (NDArray α) (EqConsGet_0Tail.GtLength h_s).symm) X
+  let Y' := cast (congrArg (NDArray α) (EqConsGet_0Tail.GtLength (h_len ▸ h_s)).symm) Y
   have : i < s[0] := by grind
   have : i < s'[0] := by grind
   (X.einsum Y)[i]'(GtLengthEinsum.of.GeLengthS.GeLength_2.ndarray (by grind) (by grind) X Y ⟨i, by grind⟩) ≃ X'[i].einsum Y'[i] := by
@@ -157,7 +157,7 @@ private lemma ndarray
       apply SEq_Cast.of.SEq.Eq (by grind [EqAppendTake__ListGet.of.GeLength_2 h_length_tail])
       erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by grind⟩) (by grind) (by rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)])]
       apply SEqCast.of.SEq.Eq (by rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)])
-      conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by grind⟩) (by grind) (by rw [EqCons_Tail.of.GtLength h_s])]
+      conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by grind⟩) (by grind) (by rw [EqConsGet_0Tail.GtLength h_s])]
       apply SEq_Cast.of.SEq.Eq (by grind)
       rfl
       simp
@@ -177,7 +177,7 @@ private lemma ndarray
         apply SEq_Cast.of.SEq.Eq (by erw [EqAppendTake__ListGet.of.GeLength_2 (by grind)]; simp)
         erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by grind⟩) (by grind) (by rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)])]
         apply SEqCast.of.SEq.Eq (by rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)])
-        conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by grind⟩) (by grind) (by rw [EqCons_Tail.of.GtLength_0 (by grind)])]
+        conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin.ndarray (i := ⟨i, by grind⟩) (by grind) (by rw [EqConsGet_0Tail.GtLength_0 (by grind)])]
         apply SEq_Cast.of.SEq.Eq (by grind)
         rfl
       ·

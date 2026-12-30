@@ -5,7 +5,8 @@ module
 public import Structure.CPythonListsort.Code.Correctness.ScanLoopCorrectness
 public import Structure.CPythonListsort.Code.Correctness.ReverseModeCorrectness
 public import Def.CPythonListsort.Code.Correctness.OccurrenceErasureScan.Part2
-public import Structure.CPythonListsort.Code.Correctness.ListSortCorrectness.Part2
+public import Def.CPythonListsort.Code.Correctness.ListSortCorrectness
+public import Structure.CPythonListsort.CorrectnessRegressionView.Int.Bool.ListProdNat_Option
 
 @[expose] public section
 

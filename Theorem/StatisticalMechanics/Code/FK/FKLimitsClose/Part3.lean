@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.LimitCommutation
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part3
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part6
+import all Def.StatisticalMechanics.Code.FK.LimitCommutation.Part2
+import all Def.StatisticalMechanics.Code.FK.LimitCommutation.Part3
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
 public import Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part3
 open MeasureTheory Filter Topology SimpleGraph Set
@@ -34,7 +39,7 @@ theorem flc_transBoxMass_eq (v : Site d) (N : ℕ) (t : Finset (Sym2 (boxVerts d
     lmc_transBoxMass v N t p m hNm
       = med_multiMassProb
           (wiredFkProb (fvs_transBoxGraph d m v) (fvs_transBoxBoundary d m v) p 2)
-          (flc_transEdges v N t m hNm) := rfl
+          (flc_transEdges v N t m hNm) := by rfl
 
 
 theorem flc_valImage_transEdges (v : Site d) (N : ℕ) (t : Finset (Sym2 (boxVerts d N)))

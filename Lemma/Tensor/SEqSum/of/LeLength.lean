@@ -37,7 +37,7 @@ private lemma main
   ·
     have hd : d ≥ s.length := h
     have h_drop_prod : ((s.drop d).drop 1).prod = 1 := by
-      rw [Drop.eq.Nil.of.LeLength (by grind)]
+      rw [EqDrop.LeLength (by grind)]
       simp
     apply SEqCast.of.SEq.Eq (by simp; grind)
     rw [SplitAt.eq.Cast_VectorList.of.LeLength hd]
@@ -51,7 +51,7 @@ private lemma main
       rw [GetFlatten.eq.Get.of.Eq_AddMul.fin (i := ⟨t, by grind⟩) (j := ⟨0, by grind⟩) (by grind)]
       simp
       rw [GetSum.eq.SumMapGet.fin]
-      rw [Sum.eq.Head.of.Eq_1 (by rw [Drop.eq.Nil.of.LeLength (by grind)]; grind)]
+      rw [Sum.eq.Head.of.Eq_1 (by rw [EqDrop.LeLength (by grind)]; grind)]
       simp [GetElem.getElem]
       rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
       erw [GetMap.eq.UFnGet.fin]
@@ -70,16 +70,24 @@ private lemma ndarray
 -- imply
   X.sum d ≃ X := by
 -- proof
-  unfold NDArray.sum
-  rw [dite_eq_right (Nat.not_lt.mpr h)]
+  have single {β : Type _} [AddZeroClass β] {m : ℕ} (hm : m = 1) (v : Fin m → β) : (List.ofFn v).sum = v ⟨0, by omega⟩ := by
+    subst m
+    simp [List.ofFn_succ]
+  have hd : s.drop d = [] := List.drop_eq_nil_of_le h
   apply SEq.of.SEqDataS.Eq.ndarray (EqEraseIdx.of.LeLength h)
   refine SEq.of.All_EqGetS.Eq.fun (congrArg List.prod (EqEraseIdx.of.LeLength h)) ?_
   intro i
-  simp
+  have cast_apply {m n : ℕ} (e : m = n) (v : Fin m → α) (j : Fin n) : cast (congrArg (fun k => Fin k → α) e) v j = v (j.cast e.symm) := by
+    subst n
+    rfl
+  simp [NDArray.sum, Function.sumAxis]
+  rw [cast_apply (by simp [hd, List.take_of_length_le h, List.eraseIdx_of_length_le h])]
+  dsimp only [Function.flatten, Function.map]
+  erw [single (by simp [hd])]
   apply congrArg X.data
-  ext
-  rfl
+  apply Fin.ext
+  simp [Nat.mod_one, finProdFinEquiv, Fin.divNat, Fin.modNat, hd]
 
 
 -- created on 2025-06-23
--- updated on 2026-12-19
+-- updated on 2026-12-29

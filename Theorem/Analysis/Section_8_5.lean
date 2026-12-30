@@ -1,4 +1,5 @@
 module
+import all Def.Analysis.Section_8_5
 public import Mathlib
 public import Theorem.Analysis.Section_8_4
 public import Def.Analysis.Section_8_5

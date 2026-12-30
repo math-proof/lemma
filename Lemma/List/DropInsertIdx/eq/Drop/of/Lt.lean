@@ -1,6 +1,6 @@
 module
 public import Lemma.Nat.Le_Sub_1.of.Lt
-public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
+public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.Ge.GeLength
 public import Lemma.List.DropAppend.eq.Drop.of.LeLength
 public import Lemma.List.DropCons.eq.Drop_Sub_1.of.Gt_0
 public import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
@@ -22,7 +22,7 @@ private lemma main
   (s.insertIdx i x).drop j = s.drop (j - 1) := by
 -- proof
   if h_i : i ≤ s.length then
-    rw [InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength h_i (by rfl) (j := i)]
+    rw [InsertIdx.eq.Append_InsertIdxDrop.Ge.GeLength h_i (by rfl) (j := i)]
     simp
     rw [DropAppend.eq.Drop.of.LeLength] <;>
       rw [LengthTake.eq.Min_Length]
@@ -39,7 +39,7 @@ private lemma main
   else
     simp at h_i
     rw [EqInsertIdx.of.LtLength h_i]
-    repeat rw [Drop.eq.Nil.of.LeLength]
+    repeat rw [EqDrop.LeLength]
     ·
       apply GeSub_1.of.Gt
       linarith

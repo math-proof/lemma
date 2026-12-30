@@ -1,4 +1,4 @@
-import Lemma.Finset.NeUnivEmpty.of.Gt_0
+import Lemma.Finset.NeUniv.Gt_0
 import Lemma.Vector.SEqSumS.of.All_SEq.Ne_Empty
 import Instance.HEqual.FunctionFin.FunctionFin
 open Finset Vector
@@ -17,7 +17,7 @@ private lemma main
 -- proof
   apply SEqSumS.of.All_SEq.Ne_Empty
   ·
-    apply NeUnivEmpty.of.Gt_0 h_m
+    apply NeUniv.Gt_0 h_m
   ·
     simpa using h
 
@@ -34,7 +34,7 @@ private lemma Fun
 -- proof
   apply SEqSumS.of.All_SEq.Ne_Empty.fun
   ·
-    apply NeUnivEmpty.of.Gt_0 h_m
+    apply NeUniv.Gt_0 h_m
   ·
     simpa using h
 

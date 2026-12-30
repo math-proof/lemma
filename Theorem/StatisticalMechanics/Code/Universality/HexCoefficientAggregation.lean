@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCoefficientAggregation
+import all Def.StatisticalMechanics.Code.Universality.HexInjections
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexZConvClose.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexZConvClose.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexZConvClose.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexLiteralCountLaws.Part3
@@ -193,7 +199,7 @@ theorem hzc_walk_hasSum_iff_coeff_hasSum (a : ℂ) (h0 : ℤ) {x : ℝ} (hx : 0 
 theorem hzc_summable_iff (a : ℂ) (h0 : ℤ) {x : ℝ} (hx : 0 ≤ x) :
     Summable (fun ts : List ℤ => hexSAWwt a h0 x ts) ↔
       Summable (fun n : ℕ => (hzc_sawCount a h0 n : ℝ) * x ^ n) := by
-  simpa only [hzc_coeffWeight] using hzc_walk_summable_iff_coeff_summable a h0 hx
+  exact hzc_walk_summable_iff_coeff_summable a h0 hx
 
 
 theorem hzc_tsum_eq (a : ℂ) (h0 : ℤ) {x : ℝ} (hx : 0 ≤ x) :
@@ -205,7 +211,7 @@ theorem hzc_tsum_eq (a : ℂ) (h0 : ℤ) {x : ℝ} (hx : 0 ≤ x) :
 theorem hzc_hasSum_iff (a : ℂ) (h0 : ℤ) {x : ℝ} (hx : 0 ≤ x) (z : ℝ) :
     HasSum (fun ts : List ℤ => hexSAWwt a h0 x ts) z ↔
       HasSum (fun n : ℕ => (hzc_sawCount a h0 n : ℝ) * x ^ n) z := by
-  simpa only [hzc_coeffWeight] using hzc_walk_hasSum_iff_coeff_hasSum a h0 hx z
+  exact hzc_walk_hasSum_iff_coeff_hasSum a h0 hx z
 
 
 end StatMech.Universality

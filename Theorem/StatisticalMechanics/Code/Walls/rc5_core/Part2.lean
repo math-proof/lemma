@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc5_core
 public import Theorem.StatisticalMechanics.Code.Walls.rc5_reflectinvolution.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.rc5_reindextransfer
 public import Theorem.StatisticalMechanics.Code.Walls.rc5_doubledboxcount.Part2

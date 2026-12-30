@@ -17,6 +17,7 @@ LICENSE file in the root directory of this source tree.
 -/
 noncomputable section
 
+open TriangularDecomposition
 universe uCatO
 
 variable (R : Type*) [CommRing R]
@@ -35,8 +36,7 @@ theorem UEA_induction_on_gen
     (h_mul : ∀ a b, C a → C b → C (a * b))
     (h_add : ∀ a b, C a → C b → C (a + b)) :
     C u := by
-  obtain ⟨t, rfl⟩ := RingQuot.mkAlgHom_surjective R
-    (UniversalEnvelopingAlgebra.Rel R L) u
+  obtain ⟨t, rfl⟩ := Quotient.exists_rep (s := (UniversalEnvelopingAlgebra.ringCon R L).toSetoid) u
   change C ((UniversalEnvelopingAlgebra.mkAlgHom R L) t)
   induction t using TensorAlgebra.induction with
   | algebraMap r => rw [AlgHom.commutes]; exact h_alg r

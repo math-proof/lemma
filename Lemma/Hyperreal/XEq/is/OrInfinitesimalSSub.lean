@@ -31,7 +31,7 @@ private lemma main
     simp
     rw [show a / b + b / a - 2 = (a / b - 1) + (b / a - 1) by ring]
     apply InfinitesimalAdd.of.Infinitesimal.Infinitesimal h_r
-    have h_r := EqSt.of.InfinitesimalSub h_r
+    have h_r := EqStdPart h_r
     rw [StDiv.eq.InvStInv] at h_r
     simp at h_r
     apply InfinitesimalSub.of.EqSt.NotInfinite _ h_r
@@ -69,7 +69,7 @@ private lemma main
         have := NotInfinitesimalSubAddDivS.of.NotInfinitesimal.Infinitesimal h_b h_a (d := 2)
         contradiction
       else
-        have h_st := EqSt.of.InfinitesimalSub h
+        have h_st := EqStdPart h
         rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite] at h_st
         ·
           conv_lhs at h_st =>

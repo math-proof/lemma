@@ -1,3 +1,4 @@
+import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Bool.EqCast.of.SEq
 import Lemma.List.ProdEraseIdx.eq.MulProdS
 import Lemma.Tensor.Eq.is.EqDataS
@@ -53,35 +54,21 @@ private lemma ndarray
 -- imply
   (0 : NDArray α s).sum d = 0 := by
 -- proof
-  have hgo : ∀ (k : ℕ) (f : Fin k → α), (∀ i : Fin k, f ⟨i.val, i.isLt⟩ = 0) →
-      NDArray.sum.go k f = 0 := by
-    intro k
-    induction k with
-    | zero => intro f hf; exact NDArray.sum.go.eq_1 f
-    | succ k ih =>
-      intro f hf
-      rw [NDArray.sum.go.eq_2, hf ⟨0, Nat.zero_lt_succ k⟩,
-        ih (fun i => f ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)
-          (fun i => hf ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩),
-        _root_.zero_add]
-  rw [NDArray.sum.eq_1]
-  if h : d < s.length then
-    rw [dite_eq_left h]
-    apply congrArg NDArray.mk
-    funext i
-    if hs : (s.drop (d + 1)).prod = 0 then
-      rw [dite_eq_left hs]
-    else
-      rw [dite_eq_right hs]
-      apply hgo
-      intro a
-      rfl
-  else
-    rw [dite_eq_right h]
-    apply congrArg NDArray.mk
-    funext i
-    exact _root_.add_zero 0
+  apply congrArg NDArray.mk
+  funext j
+  have zero_rows {m n : ℕ} : (List.ofFn (fun _ : Fin m => (0 : Fin n → α))).sum = 0 := by
+    induction m with
+    | zero => rfl
+    | succ m ih => rw [List.ofFn_succ, List.sum_cons, ih, _root_.zero_add]
+  have size (t : List ℕ) (a : ℕ) :
+    (t.take a).prod * ((t.drop a).drop 1).prod = (t.eraseIdx a).prod := by simp; grind
+  change ((0 : NDArray α s).sum d).data j = 0
+  unfold NDArray.sum Function.sumAxis
+  dsimp only
+  rw [GetCast.eq.Get.of.Eq.fun (size s d)]
+  exact congrFun (zero_rows (m := ((s.drop d).take 1).prod)
+    (n := ((s.drop d).drop 1).prod)) _
 
 
 -- created on 2026-07-23
--- updated on 2026-12-13
+-- updated on 2026-12-29

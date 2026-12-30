@@ -5,6 +5,7 @@ import Lemma.Tensor.GetCast.as.Get.of.Eq.GtLength_0
 import Lemma.Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0
 import Lemma.Tensor.MulStack.eq.Stack_Mul
 import Lemma.Tensor.MulSumStack.eq.SumStack_Mul
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Fin Nat Tensor Bool
 
 

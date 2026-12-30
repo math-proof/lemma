@@ -1,5 +1,7 @@
 module
-public import Def.Data.Tensor.Item
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
+public import Def.Tensor.Type
 public import Lemma.Tensor.Eq.is.EqDataS
 open Tensor
 

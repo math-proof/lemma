@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution
 public import Theorem.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
 public import Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution
 open Finset
@@ -21,7 +22,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 
 omit [Fintype α] [DecidableEq α] in
-@[simp] theorem rmr_compl_apply (ω : ConfigSpace α) (a : α) : rmr_compl ω a = !ω a := rfl
+@[simp] theorem rmr_compl_apply (ω : ConfigSpace α) (a : α) : rmr_compl ω a = !ω a := by rfl
 
 omit [Fintype α] [DecidableEq α] in
 

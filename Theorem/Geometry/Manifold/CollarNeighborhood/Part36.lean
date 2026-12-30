@@ -1,4 +1,6 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part26
+import all Def.Geometry.Manifold.CollarNeighborhood.Part30
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity

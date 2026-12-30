@@ -3,6 +3,7 @@ public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.Combinatorics.Young.MonomialSymmetric.Part6
 public import Instance.Fintype.Brace
+public import Def.Combinatorics.Young.LittlewoodRichardson.Part2
 open Finset Function BigOperators Polynomial MvPolynomial
 
 

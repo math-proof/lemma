@@ -27,11 +27,15 @@ private lemma ndarray
   X.sum 0 = 0 := by
 -- proof
   apply congrArg NDArray.mk
-  funext i
-  simp
-  intro h
+  change (X.sum 0).data = 0
+  rw [DataSum_0.eq.SumSplitAtData.ndarray]
+  have h : List.ofFn (Function.splitAt X.data 1) = [] := by
+    apply List.length_eq_zero_iff.mp
+    erw [List.length_ofFn]
+    simp
+  rw [h, List.sum_nil]
   rfl
 
 
 -- created on 2025-09-04
--- updated on 2026-12-14
+-- updated on 2026-12-29

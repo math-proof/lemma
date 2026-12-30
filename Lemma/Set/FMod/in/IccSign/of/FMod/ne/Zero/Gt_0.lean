@@ -1,5 +1,5 @@
 import Lemma.Nat.Gt.is.Ge.Ne
-import Lemma.Int.EqSign_1.of.Gt_0
+import Lemma.Int.EqSign_1.Gt_0
 import Lemma.Set.In_Icc.is.Le.Le
 import Lemma.Int.FDiv.eq.FloorDiv
 import Lemma.Int.LeSub.is.Le_Add
@@ -23,11 +23,11 @@ private lemma main
 -- proof
   apply In_Icc.of.Le.Le
   ·
-    have := FMod.ge.Zero.of.Gt_0 h₀ n
+    have := GeFmod.Gt_0 h₀ n
     have := Gt.of.Ge.Ne this h₁
     have := Ge_Add_1.of.Gt this
     simp at this
-    rwa [← EqSign_1.of.Gt_0 h₀] at this
+    rwa [← EqSign_1.Gt_0 h₀] at this
   ·
     rw [FMod.eq.Sub_MulFDiv]
     rw [FDiv.eq.FloorDiv (α := ℚ)]

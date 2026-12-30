@@ -3,6 +3,7 @@ import Instance.Data.Tensor.Pow
 import Lemma.Vector.FlattenPow.eq.PowFlattenS
 import Lemma.Vector.PowMapSRange.eq.MapFunPow
 import Lemma.Vector.MapMap.eq.Map_Comp
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Vector Tensor
 
 

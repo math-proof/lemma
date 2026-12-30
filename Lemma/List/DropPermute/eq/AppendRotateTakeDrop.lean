@@ -1,5 +1,5 @@
 import Lemma.List.Permute.eq.Append_AppendRotateTakeDrop
-import Lemma.List.EqDropAppend.of.Eq_Length
+import Lemma.List.EqDropAppend.EqLength
 import Lemma.Nat.AddAdd.eq.Add_Add
 open List Nat
 
@@ -14,7 +14,7 @@ private lemma main
   (s.permute i d).drop i = ((s.drop i).take (d + 1)).rotate 1 ++ s.drop (i + d + 1) := by
 -- proof
   rw [Permute.eq.Append_AppendRotateTakeDrop]
-  rw [EqDropAppend.of.Eq_Length]
+  rw [EqDropAppend.EqLength]
   ·
     simp [Add_Add.eq.AddAdd]
   ·

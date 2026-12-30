@@ -55,7 +55,7 @@ private lemma main
       have : (p : S) * a = (p : S) * b := by simpa [f] using hab
       rw [mul_sub, this, sub_self]
     have hT := Module.Flat.rTensor_preserves_injective_linearMap (M := W) f hinj
-    have key : ∀ y : S', f.rTensor W y = ((p : S) ⊗ₜ[ℤ] (1 : W)) * y := by
+    have key : ∀ y : S', f.rTensor W y = (p : S) ⊗ₜ[ℤ] (1 : W) * y := by
       intro y
       induction y using TensorProduct.inductionOn with
       | tmul s w =>

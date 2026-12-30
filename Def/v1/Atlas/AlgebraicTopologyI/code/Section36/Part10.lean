@@ -16,7 +16,7 @@ public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section36.Part6
 open CategoryTheory AlgebraicTopology Limits TopologicalSpace MonoidalCategory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section36.lean -/
 /-
@@ -49,7 +49,7 @@ def excisionInverseHomol
 def localityBigIncl (X : TopCat.{0}) {K : Set X} (L : Set X)
     (pair : OpenNbhdPair K L) :
     TopCat.of ↑(pair.U.1 \ L) ⟶ TopCat.of (Lᶜ : Set X) :=
-  ⟨fun ⟨x, hx⟩ => ⟨x, hx.2⟩, by
+  TopCat.ofHom ⟨fun ⟨x, hx⟩ => ⟨x, hx.2⟩, by
     apply Continuous.subtype_mk
     exact continuous_subtype_val⟩
 
@@ -59,7 +59,7 @@ def localitySubIncl (X : TopCat.{0}) (K L : Set X)
     (pair : OpenNbhdPair K L) :
     TopCat.of (Subtype.val ⁻¹' Kᶜ : Set (TopCat.of ↑(pair.U.1 \ L))) ⟶
     TopCat.of (complementInComplement X K L) :=
-  ⟨fun ⟨⟨x, hxUL⟩, hxK⟩ => ⟨⟨x, hxUL.2⟩, hxK⟩, by
+  TopCat.ofHom ⟨fun ⟨⟨x, hxUL⟩, hxK⟩ => ⟨⟨x, hxUL.2⟩, hxK⟩, by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
     exact continuous_subtype_val.comp continuous_subtype_val⟩

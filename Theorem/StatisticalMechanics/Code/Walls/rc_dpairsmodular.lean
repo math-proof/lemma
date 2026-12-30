@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
+import all Def.StatisticalMechanics.Code.Walls.rc_dpairsmodular
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
 public import Theorem.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
 public import Def.StatisticalMechanics.Code.Walls.rc_dpairsmodular

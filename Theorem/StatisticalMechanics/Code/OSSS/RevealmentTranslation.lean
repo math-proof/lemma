@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part4
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.PathVisitsRow.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentSum

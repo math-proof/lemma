@@ -39,7 +39,6 @@ private lemma main
       apply SEq.of.All_EqGetS.Eq.fin (by simp)
       intro t
       repeat erw [GetUnflatten.eq.Get_AddMul.fin]
-      repeat erw [Get]
       fin_cases t
       simpa [GetElem.getElem]
 
@@ -58,9 +57,9 @@ private lemma ndarray
   apply congrArg NDArray.mk
   funext k
   fin_cases k
-  simpa [NDArray.get, GetElem.getElem] using
+  simpa [NDArray.get, NDArray.toVector, GetElem.getElem] using
     Get.of.Eq_FlattenTransposeSplitAt_1.fun ⟨h.1, h.2⟩ i j
 
 
 -- created on 2025-07-18
--- updated on 2026-12-14
+-- updated on 2026-12-30

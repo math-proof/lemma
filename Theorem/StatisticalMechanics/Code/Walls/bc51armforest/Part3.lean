@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.SpanForestArmsClose
+import all Def.StatisticalMechanics.Code.Walls.bc51armforest
+import all Def.StatisticalMechanics.Code.Walls.bc51armforest.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5

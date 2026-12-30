@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDisagreementComponentCType.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part5
@@ -29,7 +31,7 @@ noncomputable section
     (d : SixVertexDisagreementDart omega eta) :
     sixVertexDegreeTwoStrandSuccessor hdegree d =
       sixVertexDisagreementBondMate
-        (sixVertexDegreeTwoLocalMate hdegree d) :=
+        (sixVertexDegreeTwoLocalMate hdegree d) := by
   rfl
 
 theorem sixVertexDegreeTwoStrandSuccessor_ne

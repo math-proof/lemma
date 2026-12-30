@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part32
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStar.Part4
 public import Instance.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial
@@ -48,6 +49,7 @@ noncomputable def kwActualEvenSubgraphEquivBits
     exact kwFinsetDartEdgeBits_bitsFinset G b.1
 
 
+@[expose]
 def KWOrderedSplitEvenBits
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (order : KWPortOrder G) :=

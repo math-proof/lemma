@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexVertexEnum.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexVertexSeparation.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteRegion.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part3

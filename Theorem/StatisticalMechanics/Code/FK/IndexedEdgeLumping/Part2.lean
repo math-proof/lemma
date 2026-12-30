@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2
+import all Def.StatisticalMechanics.Code.FK.IndexedEdgeLumping
+import all Def.StatisticalMechanics.Code.FK.IndexedEdgeLumping.Part2
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2
 public import Def.StatisticalMechanics.Code.FK.IndexedEdgeLumping.Part2
 open Finset
@@ -24,7 +28,7 @@ variable {E A : Type*} [Fintype E] [DecidableEq E]
 
 @[simp] theorem indexedSplit_symm_apply
     (f : E → A) (eta : indexedFiberConfigs f) (e : E) :
-    (indexedSplit f).symm eta e = eta (f e) ⟨e, rfl⟩ := rfl
+    (indexedSplit f).symm eta e = eta (f e) ⟨e, rfl⟩ := by rfl
 
 theorem indexedBernoulliWeight_split
     (p : Real) (f : E → A) (eta : indexedFiberConfigs f) :

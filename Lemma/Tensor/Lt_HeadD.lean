@@ -1,5 +1,5 @@
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
-import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
+import Lemma.List.HeadD.eq.Get_0.GtLength_0
 import Lemma.Tensor.GtLength_0
 open Tensor List
 
@@ -14,7 +14,7 @@ private lemma main
   i < s.headD d := by
 -- proof
   have h_length := GtLength_0 i
-  rw [HeadD.eq.Get_0.of.GtLength_0 h_length]
+  rw [HeadD.eq.Get_0.GtLength_0 h_length]
   rw [Get_0.eq.Length.of.GtLength_0 h_length X]
   simp
 
@@ -28,7 +28,7 @@ private lemma ndarray
   i < s.headD d := by
 -- proof
   have h_length := GtLength_0.ndarray i
-  rw [HeadD.eq.Get_0.of.GtLength_0 h_length]
+  rw [HeadD.eq.Get_0.GtLength_0 h_length]
   rw [Get_0.eq.Length.of.GtLength_0.ndarray h_length X]
   simp
 

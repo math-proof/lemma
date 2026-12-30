@@ -1,4 +1,4 @@
-import Lemma.List.EqDropAppend.of.Eq_Length
+import Lemma.List.EqDropAppend.EqLength
 import Lemma.List.TakePermute__Neg.eq.Append_RotateDropTake
 open List
 
@@ -14,7 +14,7 @@ private lemma main
 -- proof
   have h_permute := TakePermute__Neg.eq.Append_RotateDropTake i d
   have h_permute := congrArg (·.drop (i - d)) h_permute
-  rwa [EqDropAppend.of.Eq_Length] at h_permute
+  rwa [EqDropAppend.EqLength] at h_permute
   simp
   omega
 

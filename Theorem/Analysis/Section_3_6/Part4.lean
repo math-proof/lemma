@@ -1,8 +1,10 @@
 module
+public import Def.Set.Simeq_Function
+import all Def.Analysis.Section_3_6
 public import Mathlib
 public import Abbrev.Analysis.Section_3_3_api
 public import Abbrev.Analysis.Section_3_5.Part9
-public import Def.Analysis.Section_3_6
+public import Theorem.Set.Iff_AndFinite_EqCard_0
 
 
 public section

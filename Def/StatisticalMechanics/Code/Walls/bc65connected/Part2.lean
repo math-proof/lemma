@@ -28,6 +28,7 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def bc65_cat2E (a b : Fin 6) : Prop :=
   (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0) ∨      
   (a = 0 ∧ b = 2) ∨ (a = 2 ∧ b = 0) ∨      

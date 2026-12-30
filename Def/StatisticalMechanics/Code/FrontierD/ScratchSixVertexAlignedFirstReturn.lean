@@ -22,6 +22,7 @@ namespace ScratchLocalRetieC
 def localMate (pairing : Bool) (d : Fin 4) : Fin 4 :=
   if pairing then ![2, 3, 0, 1] d else ![3, 2, 1, 0] d
 
+@[expose]
 def compatible (pairing : Bool)
     (p : SixVertexLocalIncomingPattern) : Prop :=
   if pairing then p 0 != p 2 /\ p 1 != p 3

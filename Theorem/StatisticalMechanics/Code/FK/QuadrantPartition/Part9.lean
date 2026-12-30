@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part6
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part7
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part8
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part9
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.AdditiveGluing.Part9
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5

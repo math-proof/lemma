@@ -21,7 +21,9 @@ set_option maxHeartbeats 400000
 
 open AffineBuilding
 
-variable {V : Type} [DecidableEq V]
+open scoped Classical
+
+variable {V : Type}
 
 
 namespace AffineBuilding

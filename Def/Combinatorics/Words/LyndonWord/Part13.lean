@@ -6,7 +6,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Vector
 public import Mathlib.Data.List.Lex
 public import Mathlib.Data.List.PeriodicityLemma
-public import Abbrev.Combinatorics.Words.LyndonWord.Part2
+public import Theorem.Combinatorics.Words.LyndonWord.Part12
+public import Abbrev.MetaMathlibExt.Type.FunctionFin_Nat
 open scoped BigOperators
 
 

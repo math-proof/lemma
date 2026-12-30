@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc57coarsetrif
+import all Def.StatisticalMechanics.Code.Walls.bc60upperlines
+import all Def.StatisticalMechanics.Code.Walls.bc67supervertex.Part2
+import all Def.StatisticalMechanics.Code.Walls.bfcfaithful
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc67supervertex.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.GridBoxConnected.Part2

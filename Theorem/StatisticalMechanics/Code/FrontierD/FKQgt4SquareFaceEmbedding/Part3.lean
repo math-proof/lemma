@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFaceEmbedding
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFaceEmbedding.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFiniteDuality
+import all Def.StatisticalMechanics.Code.Lattice.EulerFaces
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4OuterLeafDual.Part7
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
 public import Theorem.StatisticalMechanics.Code.Lattice.ClusterContourBijection.Part4
@@ -70,17 +77,18 @@ theorem fkSquareBox_innerFaceMap_adj
       s(pfdFace (fkSquareBoxPlanar m) x.1,
         pfdFace (fkSquareBoxPlanar m) y.1) at hends
     rw [Sym2.eq_iff] at hends
+    change (hypercubicLattice 2).Adj x.1 y.1
     rcases hends with hends | hends
     · have hL : kwg_flankLeft (fkSquareBoxPlanar m) e = x.1 :=
         (pfdFace_eq_inner_iff hNm x.2).mp hends.1
       have hR : kwg_flankRight (fkSquareBoxPlanar m) e = y.1 :=
         (pfdFace_eq_inner_iff hNm y.2).mp hends.2
-      simpa [hL, hR] using kwg_flanks_adj (fkSquareBoxPlanar m) e
+      simpa only [hL, hR] using kwg_flanks_adj (fkSquareBoxPlanar m) e
     · have hL : kwg_flankLeft (fkSquareBoxPlanar m) e = y.1 :=
         (pfdFace_eq_inner_iff hNm y.2).mp hends.1
       have hR : kwg_flankRight (fkSquareBoxPlanar m) e = x.1 :=
         (pfdFace_eq_inner_iff hNm x.2).mp hends.2
-      exact (by simpa [hL, hR] using
+      exact (by simpa only [hL, hR] using
         (kwg_flanks_adj (fkSquareBoxPlanar m) e).symm)
 
 

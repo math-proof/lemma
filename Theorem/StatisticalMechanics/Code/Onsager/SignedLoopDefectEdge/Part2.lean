@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopDefectEdge.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSources
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopTwoPointAudit
 public import Theorem.StatisticalMechanics.Code.Sharpness.HighTempSwitching.Part4
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopDefectEdge.Part3

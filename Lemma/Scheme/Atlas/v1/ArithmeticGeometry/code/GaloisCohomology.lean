@@ -1,8 +1,12 @@
 import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part3
-open groupCohomology GaloisCohomology GaloisCohomology.CrossedHom GaloisCohomology.ContCrossedHom
-open scoped Classical
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.Topology.Algebra.MulAction
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.FieldTheory.KrullTopology
+import Mathlib.FieldTheory.SeparableClosure
+import Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part9
+import Abbrev.Type.WeierstrassCurve.Type
+open GaloisCohomology
 
 
 namespace GaloisCohomology.CrossedHom
@@ -10,7 +14,6 @@ namespace GaloisCohomology.CrossedHom
 /--
 [coe_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma coe_mk
   [Mul G]
   [AddCommGroup A]
@@ -29,7 +32,6 @@ namespace GaloisCohomology.CrossedHom
 /--
 [cocycle_condition_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma cocycle_condition_eq
   [Mul G]
   [AddCommGroup A]
@@ -49,7 +51,6 @@ namespace GaloisCohomology.CrossedHom
 /--
 [isCrossedHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma isCrossedHom
   [Mul G]
   [AddCommGroup A]
@@ -67,11 +68,11 @@ namespace GaloisCohomology.ContCrossedHom
 /--
 [coe_mk'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma coe_mk'
   [Mul G]
   [AddCommGroup A]
   [SMul G A]
+  [TopologicalSpace G] [TopologicalSpace A]
   {f : CrossedHom G A}
   (hf) :
 -- imply
@@ -86,17 +87,17 @@ namespace GaloisCohomology.ContCrossedHom
 /--
 [cocycle_condition_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma cocycle_condition_eq
   [Mul G]
   [AddCommGroup A]
   [SMul G A]
+  [TopologicalSpace G] [TopologicalSpace A]
   {α : ContCrossedHom G A}
   {τ σ : G} :
 -- imply
   α (τ * σ) = α τ + τ • α σ :=
 -- proof
-  α.toCrossedHom.cocycle_condition_eq τ σ
+  α.toCrossedHom.cocycle_condition_eq (τ := τ) (σ := σ)
 
 end GaloisCohomology.ContCrossedHom
 
@@ -105,11 +106,11 @@ namespace GaloisCohomology.ContCrossedHom
 /--
 [continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma continuous
   [Mul G]
   [AddCommGroup A]
   [SMul G A]
+  [TopologicalSpace G] [TopologicalSpace A]
   {α : ContCrossedHom G A} :
 -- imply
   Continuous α :=
@@ -123,11 +124,11 @@ namespace GaloisCohomology.ContCrossedHom
 /--
 [isCrossedHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma isCrossedHom
   [Mul G]
   [AddCommGroup A]
   [SMul G A]
+  [TopologicalSpace G] [TopologicalSpace A]
   {α : ContCrossedHom G A} :
 -- imply
   IsCrossedHom (α : G → A) :=
@@ -142,12 +143,8 @@ variable {G A : Type*} [Mul G] [AddCommGroup A] [SMul G A] [TopologicalSpace G] 
 /--
 [isCocycle₁](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma isCocycle₁ (α : ContCrossedHom G A) : groupCohomology.IsCocycle₁ (α : G → A) :=
   α.toCrossedHom.cocycle_condition
-section Group
-variable {G A : Type*} [Group G] [AddCommGroup A] [DistribMulAction G A]
-  [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
 
 end GaloisCohomology.ContCrossedHom
 
@@ -156,7 +153,6 @@ namespace GaloisCohomology
 /--
 [isPrincipalCrossedHom_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma isPrincipalCrossedHom_iff
   [Group G]
   [AddCommGroup A]
@@ -174,7 +170,6 @@ namespace GaloisCohomology
 /--
 [principalCrossedHom_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma principalCrossedHom_apply
   [Group G]
   [AddCommGroup A]
@@ -193,7 +188,6 @@ namespace GaloisCohomology
 /--
 [mem_principalCrossedHomSubgroup_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma mem_principalCrossedHomSubgroup_iff
   [Group G]
   [AddCommGroup A]
@@ -203,9 +197,6 @@ lemma mem_principalCrossedHomSubgroup_iff
   α ∈ principalCrossedHomSubgroup G A ↔ IsPrincipalCrossedHom (α : G → A) :=
 -- proof
   Iff.rfl
-section Continuous
-variable [TopologicalSpace G] [TopologicalSpace A]
-  [ContinuousAdd A] [ContinuousNeg A] [ContinuousSMul G A]
 
 end GaloisCohomology
 
@@ -214,13 +205,13 @@ namespace GaloisCohomology
 /--
 [contPrincipalCrossedHom_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma contPrincipalCrossedHom_apply
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
   [TopologicalSpace G]
   [TopologicalSpace A]
+  [ContinuousAdd A] [ContinuousNeg A] [ContinuousSMul G A]
   {P : A}
   {σ : G} :
 -- imply
@@ -235,22 +226,18 @@ namespace GaloisCohomology
 /--
 [mem_contPrincipalCrossedHomSubgroup_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma mem_contPrincipalCrossedHomSubgroup_iff
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
   [TopologicalSpace G]
   [TopologicalSpace A]
+  [ContinuousAdd A] [ContinuousNeg A] [ContinuousSMul G A]
   {α : ContCrossedHom G A} :
 -- imply
   α ∈ contPrincipalCrossedHomSubgroup G A ↔ IsPrincipalCrossedHom (α : G → A) :=
 -- proof
   Iff.rfl
-section H1
-variable (G A : Type*) [Group G] [AddCommGroup A] [DistribMulAction G A]
-  [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
-  [ContinuousSMul G A]
 
 end GaloisCohomology
 
@@ -259,12 +246,13 @@ namespace GaloisCohomology
 /--
 [H1.eq_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 lemma H1.eq_iff
   {G A : Type*}
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
+  [TopologicalSpace G] [TopologicalSpace A]
+  [ContinuousAdd A] [ContinuousNeg A] [ContinuousSMul G A]
   {α β : ContCrossedHom G A} :
 -- imply
   H1.mk G A α = H1.mk G A β ↔ α - β ∈ contPrincipalCrossedHomSubgroup G A := by
@@ -279,15 +267,12 @@ lemma H1.eq_iff
     have : -α + β = -(α - β) := by abel
     rw [this]
     exact (contPrincipalCrossedHomSubgroup G A).neg_mem h
-section WeilChateletGroupReal
-open scoped Classical
 
 end GaloisCohomology
 
 /--
 [ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma ext_eq
   [Mul G]
   [AddCommGroup A]
@@ -303,11 +288,7 @@ private lemma ext_eq
 /--
 [zero_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma zero_apply_eq
-  [Mul G]
-  [AddCommGroup A]
-  [SMul G A]
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
@@ -320,11 +301,7 @@ private lemma zero_apply_eq
 /--
 [add_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma add_apply_eq
-  [Mul G]
-  [AddCommGroup A]
-  [SMul G A]
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
@@ -338,11 +315,7 @@ private lemma add_apply_eq
 /--
 [neg_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma neg_apply_eq
-  [Mul G]
-  [AddCommGroup A]
-  [SMul G A]
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
@@ -356,11 +329,11 @@ private lemma neg_apply_eq
 /--
 [ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma ext_eq_2
   [Mul G]
   [AddCommGroup A]
   [SMul G A]
+  [TopologicalSpace G] [TopologicalSpace A]
   {α β : ContCrossedHom G A}
 -- given
   (h : ∀ g, α g = β g) :
@@ -372,28 +345,25 @@ private lemma ext_eq_2
 /--
 [isCocycle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma isCocycle_eq
   [Mul G]
   [AddCommGroup A]
   [SMul G A]
+  [TopologicalSpace G] [TopologicalSpace A]
   {α : ContCrossedHom G A} :
 -- imply
   groupCohomology.IsCocycle₁ (α : G → A) := by
 -- proof
-  apply GaloisCohomology.ContCrossedHom.isCocycle α
+  exact α.isCocycle₁
 
 /--
 [zero_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma zero_apply_eq_2
-  [Mul G]
-  [AddCommGroup A]
-  [SMul G A]
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
+  [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
   {g : G} :
 -- imply
   (0 : ContCrossedHom G A) g = 0 := by
@@ -403,14 +373,11 @@ private lemma zero_apply_eq_2
 /--
 [add_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma add_apply_eq_2
-  [Mul G]
-  [AddCommGroup A]
-  [SMul G A]
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
+  [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
   {α β : ContCrossedHom G A}
   {g : G} :
 -- imply
@@ -421,14 +388,11 @@ private lemma add_apply_eq_2
 /--
 [neg_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma neg_apply_eq_2
-  [Mul G]
-  [AddCommGroup A]
-  [SMul G A]
   [Group G]
   [AddCommGroup A]
   [DistribMulAction G A]
+  [TopologicalSpace G] [TopologicalSpace A] [ContinuousAdd A] [ContinuousNeg A]
   {α : ContCrossedHom G A}
   {g : G} :
 -- imply
@@ -439,7 +403,6 @@ private lemma neg_apply_eq_2
 /--
 [IsPrincipalCrossedHom.isCrossedHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/GaloisCohomology.lean)
 -/
-@[path]
 private lemma isCrossedHom_eq_3
   [Group G]
   [AddCommGroup A]
@@ -450,7 +413,7 @@ private lemma isCrossedHom_eq_3
 -- imply
   IsCrossedHom α := by
 -- proof
-  apply GaloisCohomology.IsPrincipalCrossedHom.isCrossedHom h
+  exact h.isCrossedHom
 
 
 -- created on 2026-10-23

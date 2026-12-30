@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part4
+import all Def.StatisticalMechanics.Code.Walls.rc4_keyflipiscompl
+import all Def.StatisticalMechanics.Code.Walls.rc4_keyflipiscompl.Part2
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution
 public import Theorem.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_core.Part3
 public import Def.StatisticalMechanics.Code.Walls.rc4_keyflipiscompl.Part2
@@ -24,7 +29,7 @@ variable {α : Type*}
 
 
 @[simp] theorem rc4_restrict_apply (k : ConfigSpace α × ConfigSpace α) (ω : ConfigSpace α)
-    (b : rc4_differ k) : rc4_restrict k ω b = ω b.val := rfl
+    (b : rc4_differ k) : rc4_restrict k ω b = ω b.val := by rfl
 
 
 theorem rc4_keyFlip_eq_on_differ (k : ConfigSpace α × ConfigSpace α) (ω : ConfigSpace α)
@@ -43,7 +48,7 @@ theorem rc4_restrict_keyFlip (k : ConfigSpace α × ConfigSpace α) (ω : Config
     rc4_restrict k (poc_keyFlip k ω) = rmr_compl (rc4_restrict k ω) := by
   funext b
   obtain ⟨a, ha⟩ := b
-  rw [rc4_restrict_apply, rc4_keyFlip_eq_on_differ k ω a ha, rmr_compl_apply, rc4_restrict_apply]
+  exact rc4_keyFlip_eq_on_differ k ω a ha
 
 
 theorem rc4_restrict_keyFlip_apply (k : ConfigSpace α × ConfigSpace α) (ω : ConfigSpace α)

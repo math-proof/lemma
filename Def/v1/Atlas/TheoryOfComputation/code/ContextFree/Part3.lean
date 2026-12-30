@@ -15,7 +15,8 @@ public import Mathlib.Computability.Language
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Set.Finite.Lattice
-public import Abbrev.v1.Atlas.TheoryOfComputation.code.ContextFree.Part2
+public import Structure.v1.Atlas.TheoryOfComputation.code.ContextFree
+public import Abbrev.PDA.TypeMax
 public import Inductive.ChomskyNormalForm.PDA.Step.mkIn_Step
 
 @[expose] public section

@@ -1,7 +1,7 @@
 import Def.Analysis.Real.Limits.Basic
 import Def.Analysis.SpecialFunctions.Trigonometric
 import Lemma.Hyperreal.Infinitesimal.is.All_LtAbs
-import Lemma.Hyperreal.IsSt.is.Le0Mk.EqStdPart
+import Lemma.Hyperreal.ImpSub.is.Le0Mk.et.EqStdPart
 import Lemma.Hyperreal.UFn.of.All_UFn
 import Lemma.Hyperreal.XEq.of.InfinitesimalSub
 open Filter Hyperreal

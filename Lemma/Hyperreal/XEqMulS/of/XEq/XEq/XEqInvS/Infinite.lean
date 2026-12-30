@@ -1,5 +1,5 @@
 import Lemma.Rat.Eq_0.is.EqInv_0
-import Lemma.Hyperreal.Eq_0.of.Infinitesimal
+import Lemma.Hyperreal.Eq_0
 import Lemma.Hyperreal.Infinite.is.Infinite.of.XEq
 import Lemma.Hyperreal.InfiniteMul.of.Infinite.Infinite
 import Lemma.Hyperreal.Infinitesimal.is.InfiniteInv
@@ -67,19 +67,19 @@ private lemma main
         have h_yx' : (y / x - 1) → 0 := by
           simpa [div_eq_mul_inv, mul_comm] using h_yx
         have h_st_xy : stdPart (x / y) = 1 := by
-          have h_st_yx : stdPart (y / x) = 1 := EqSt.of.InfinitesimalSub h_yx'
+          have h_st_yx : stdPart (y / x) = 1 := EqStdPart h_yx'
           rw [StDiv.eq.InvStInv]
           simp [h_st_yx]
         have h_xy_fin : ¬(x / y) → ∞ := fun h => by
-          have := EqSt_0.of.Infinite h
+          have := EqStdPart_0 h
           simp [h_st_xy] at this
         have hxy' : (x / y - 1) → 0 :=
           InfinitesimalSub.of.EqSt.NotInfinite h_xy_fin h_st_xy
-        have h_st_ab := EqSt.of.InfinitesimalSub hab
+        have h_st_ab := EqStdPart hab
         have ha0' := Ne_0.of.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal.XEq h₀ hb)
         have hb0' := Ne_0.of.NotInfinitesimal hb
         have h_ab_fin : ¬(a / b) → ∞ := fun h => by
-          have := EqSt_0.of.Infinite h
+          have := EqStdPart_0 h
           simp [h_st_ab] at this
         if h_by0 : (b * y) → 0 then
           left
@@ -105,13 +105,13 @@ private lemma main
           ·
             exact h_by0
     ·
-      have h_st_ab := EqSt.of.InfinitesimalSub hab
-      have h_st_xy := EqSt.of.InfinitesimalSub hxy
+      have h_st_ab := EqStdPart hab
+      have h_st_xy := EqStdPart hxy
       have h_ab_fin : ¬(a / b) → ∞ := fun h => by
-        have := EqSt_0.of.Infinite h
+        have := EqStdPart_0 h
         simp [h_st_ab] at this
       have h_xy_fin : ¬(x / y) → ∞ := fun h => by
-        have := EqSt_0.of.Infinite h
+        have := EqStdPart_0 h
         simp [h_st_xy] at this
       have hb0 := Ne_0.of.NotInfinitesimal hb
       have hy0 := Ne_0.of.NotInfinitesimal hy

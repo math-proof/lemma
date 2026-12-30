@@ -2,6 +2,7 @@ import Lemma.Int.Sub0.eq.Neg
 import Lemma.Nat.Sub.eq.Zero
 import Lemma.Tensor.EqGet1_1
 import Lemma.Tensor.GetSub.eq.SubGetS
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor Int Nat
 set_option maxHeartbeats 500000
 attribute [local irreducible] List.prod

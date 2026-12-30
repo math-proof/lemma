@@ -1,9 +1,10 @@
 module
 public import Def.v1.Atlas.LieGroups.code.ProjectiveFunctors.Part7
-public import Theorem.Int.IsDirectSummand
 public import Theorem.Finset.EqMul_Mul.of.In_SimpleReflections
 public import Def.v1.Atlas.LieGroups.code.HeckeKL.Part9
-public import Structure.v1.Atlas.LieGroups.code.Lemma23_7.Part2
+public import Structure.v1.Atlas.LieGroups.code.HarishChandraIsomorphism
+public import Structure.BilinFormData_23_7.FunctionFunction𝔥.All_EqNormSqS.All_EqNormSqSSub
+public import Structure.SupportData_23_7.SetProdFunctionS𝔥.All_ImpInS_Support
 
 
 public section
@@ -26,7 +27,7 @@ variable {𝔤 : Type u} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
 variable {Δ : TriangularDecomposition R 𝔤}
 
-variable (rd : PositiveRootData Δ) (wg : WeylGroupData Δ)
+variable (rd : TriangularDecomposition.PositiveRootData Δ) (wg : WeylGroupData Δ)
 
 def maximalSupport_23_7 [LE R]
     {wg : WeylGroupData Δ} (B : BilinFormData_23_7 wg) (S : SupportData_23_7 wg) :

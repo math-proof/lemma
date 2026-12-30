@@ -4,7 +4,7 @@ public import Def.CPythonListsort.Code.Correctness.MergeForceCollapseCorrectness
 public import Theorem.CPythonListsort.Code.Correctness.OriginRelabelEquivariance.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Correctness/OriginRelabelEquivariance.lean -/
 /-!

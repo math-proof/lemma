@@ -44,6 +44,77 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem product_formula {R : Type*} [CommRing R]
+    (a b c t f g : R) :
+    let cubicAtT := t ^ 3 + a * t ^ 2 + b * t + c
+    let common :=
+      (t * g + f) * (b * g + t * f) + 2 * g * (a * t * f + c * g)
+    common ^ 2 -
+      4 * cubicAtT * g * (f ^ 3 + a * f ^ 2 * g + b * f * g ^ 2 + c * g ^ 3) =
+      (t * g - f) ^ 2 *
+        ((t * f - b * g) ^ 2 - 4 * c * g * ((t + a) * g + f)) := by
+  dsimp only
+  ring
+
+private theorem symmetricOutput_zero (W : WeierstrassCurve F)
+    [W.IsCharNeTwoNF] (f g : F[X]) :
+    symmetricOutput W f g 0 =
+      (X * f) ^ 2 - C (2 * W.a₄) * (X * f) * g -
+        C (4 * W.a₆) * (X * g + f) * g -
+          C (4 * W.a₂ * W.a₆ - W.a₄ ^ 2) * g ^ 2 := by
+  simp [symmetricOutput, symmetricInput, WeierstrassCurve.addSubMap,
+    WeierstrassCurve.b₂, WeierstrassCurve.b₄,
+    WeierstrassCurve.b₆, WeierstrassCurve.b₈]
+  simp only [C_ofNat]
+
+private theorem symmetricOutput_two (W : WeierstrassCurve F)
+    (f g : F[X]) :
+    symmetricOutput W f g 2 = (X * g - f) ^ 2 := by
+  simp [symmetricOutput, symmetricInput, WeierstrassCurve.addSubMap]
+  ring
+
+private theorem algebraMap_symmetricOutput_zero (W : WeierstrassCurve F)
+    [W.IsCharNeTwoNF] (r : RatFunc F) :
+    algebraMap F[X] (RatFunc F)
+      (symmetricOutput W r.num r.denom 0) =
+      algebraMap F[X] (RatFunc F) r.denom ^ 2 * symmetricFirstRat W r := by
+  have hden := RatFunc.algebraMap_ne_zero (RatFunc.denom_ne_zero r)
+  have hr := (div_eq_iff hden).mp (RatFunc.num_div_denom r)
+  rw [symmetricOutput_zero]
+  simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, RatFunc.algebraMap_X,
+    RatFunc.algebraMap_C]
+  rw [hr]
+  unfold symmetricFirstRat
+  ring
+
+private theorem algebraMap_symmetricOutput_two (W : WeierstrassCurve F)
+    (r : RatFunc F) :
+    algebraMap F[X] (RatFunc F)
+      (symmetricOutput W r.num r.denom 2) =
+      algebraMap F[X] (RatFunc F) r.denom ^ 2 * symmetricDenominatorRat r := by
+  have hden := RatFunc.algebraMap_ne_zero (RatFunc.denom_ne_zero r)
+  have hr := (div_eq_iff hden).mp (RatFunc.num_div_denom r)
+  rw [symmetricOutput_two]
+  simp only [map_sub, map_mul, map_pow, RatFunc.algebraMap_X]
+  rw [hr]
+  unfold symmetricDenominatorRat
+  ring
+
+private theorem symmetricOutput_zero_ratio (W : WeierstrassCurve F)
+    [W.IsCharNeTwoNF] (r : RatFunc F) :
+    algebraMap F[X] (RatFunc F) (symmetricOutput W r.num r.denom 0) /
+      algebraMap F[X] (RatFunc F) (symmetricOutput W r.num r.denom 2) =
+      symmetricFirstRat W r / symmetricDenominatorRat r := by
+  rw [algebraMap_symmetricOutput_zero, algebraMap_symmetricOutput_two]
+  field_simp [RatFunc.algebraMap_ne_zero (RatFunc.denom_ne_zero r)]
+
+private theorem paperY_negY (W : WeierstrassCurve F)
+    [W.IsCharNeTwoNF] [W.IsElliptic] (x y : RatFunc F) :
+    paperY W ((twist W).toAffine.negY x y) = -paperY W y := by
+  simp only [WeierstrassCurve.Affine.negY, twist, zero_mul, sub_zero]
+  unfold paperY
+  ring
+
 lemma addition_product_identity (W : WeierstrassCurve F)
     {r s : RatFunc F}
     (heq : cubicRat W * s ^ 2 =
@@ -107,7 +178,8 @@ lemma paperX_addX_Q_common (W : WeierstrassCurve F)
           2 * cubicRat W * paperY W y) /
         (RatFunc.X - paperX W x) ^ 2 := by
   rw [paperX_addX_Q_canceled W hxy hx]
-  rfl
+  unfold additionCommon
+  ring
 
 lemma paperX_neg_addX_Q_common (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] [W.IsElliptic] {x y : RatFunc F}

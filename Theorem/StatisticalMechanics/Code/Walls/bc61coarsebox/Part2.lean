@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc60upperlines
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc60upperlines.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc54coarse

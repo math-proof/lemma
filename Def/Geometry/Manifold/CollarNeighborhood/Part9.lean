@@ -25,6 +25,7 @@ open scoped ContDiff Manifold Topology
 
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 
+@[expose]
 def collarPositiveIntervalInclusion :
     Set.Ioo (0 : ℝ) 1 → Set.Ico (0 : ℝ) 1 :=
   Set.inclusion fun _ hx ↦ ⟨hx.1.le, hx.2⟩

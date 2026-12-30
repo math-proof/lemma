@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part14
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part14
@@ -22,12 +24,12 @@ noncomputable section
 
 @[simp] theorem hexAWInteriorMate_edge {T L : ℕ}
     (e : HexAWInteriorIncidence T L) :
-    (hexAWInteriorMate e).1.edge = e.1.edge := rfl
+    (hexAWInteriorMate e).1.edge = e.1.edge := by rfl
 
 @[simp] theorem hexAWInteriorMate_vtx {T L : ℕ}
     (e : HexAWInteriorIncidence T L) :
     (hexAWInteriorMate e).1.vtx.1 =
-      hexAWNeighbor e.1.vtx.1 e.1.edge := rfl
+      hexAWNeighbor e.1.vtx.1 e.1.edge := by rfl
 
 
 @[simp] theorem hexAWInteriorMate_invol {T L : ℕ}

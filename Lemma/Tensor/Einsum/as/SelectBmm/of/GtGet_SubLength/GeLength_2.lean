@@ -74,7 +74,7 @@ private lemma main
     rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
     simp [EraseIdx.eq.Append_Drop_Add_1]
     simp [show s.length - 2 + 1 = s.length - 1 by omega]
-    rw [Drop.eq.ListGet.of.GtLength_0 (by omega)]
+    rw [Drop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
 
 @[path, cast]
 private lemma ndarray
@@ -141,7 +141,7 @@ private lemma ndarray
     rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
     simp [EraseIdx.eq.Append_Drop_Add_1]
     simp [show s.length - 2 + 1 = s.length - 1 by omega]
-    rw [Drop.eq.ListGet.of.GtLength_0 (by omega)]
+    rw [Drop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
 
 
 -- created on 2026-01-07

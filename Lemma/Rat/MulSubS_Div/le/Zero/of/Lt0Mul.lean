@@ -12,7 +12,7 @@ import Lemma.Nat.MulMul
 import Lemma.Nat.LtMulS.of.Lt.Gt_0
 import Lemma.Nat.EqMul0_0
 import Lemma.Int.LeNegSquare_0
-import Lemma.Int.Add.ne.Zero.of.Lt0Mul
+import Lemma.Int.NeAdd.Lt0Mul
 import Lemma.Nat.GtSquare_0.of.Ne_0
 import Lemma.Rat.LeDivS.of.Le.Gt_0
 import Lemma.Nat.Ne_0.of.Lt0Mul
@@ -36,7 +36,7 @@ private lemma main
   (A - TP / P) * (A - TN / N) ≤ 0 := by
 -- proof
   denote h_A : A = _
-  have h_Add_ne_Zero := Add.ne.Zero.of.Lt0Mul h₀
+  have h_Add_ne_Zero := NeAdd.Lt0Mul h₀
   have h₁ := Sub.of.Eq h_A (TP / P)
   have h_together := SubDivS.eq.DivSubMulS.of.Ne_0.Ne_0
     h_Add_ne_Zero

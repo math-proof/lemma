@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
+import all Def.StatisticalMechanics.Code.Walls.rc_core
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyClose.Part5
 public import Theorem.StatisticalMechanics.Code.Walls.rc_dpairsfiberrecursion

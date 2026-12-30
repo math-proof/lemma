@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Ring
-public import Abbrev.Combinatorics.Enumerative.FaultFree3xnTiling.Part6
+public import Abbrev.MetaMathlibExt.Type.FinsetFin3.FinsetFin3
 
 
 public section

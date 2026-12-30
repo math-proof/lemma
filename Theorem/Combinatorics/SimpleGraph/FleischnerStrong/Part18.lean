@@ -1,4 +1,14 @@
 module
+import all Theorem.Combinatorics.SimpleGraph.FleischnerStrong.Part17
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part15
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part16
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part20
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part22
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part23
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part27
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part28
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part29
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -19,9 +29,8 @@ public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
 public import Def.Combinatorics.SimpleGraph.FleischnerStrong.Part30
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/FleischnerStrong.lean -/
 /-
@@ -41,7 +50,93 @@ namespace SimpleGraph
 
 namespace Walk
 
-theorem cutSplit_forward_reachable_root (c : G.Walk x x) (hc : c.IsCycle)
+private theorem cutAugmentedTrailMultigraph_ends_original {G : SimpleGraph V} {x : V} (c : G.Walk x x)
+    (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)
+    [NeZero c.length] {d : Fin c.length → ℕ} (q : CyclicParityCompletion d)
+    (cut : ActiveCycleCopy q) (j : Fin c.length) (hj : j ≠ cut.1) :
+    (c.cutAugmentedTrailMultigraph cover q cut).ends
+        (c.cutOriginalEdge cover q cut j hj) =
+      s(c.getVert j, c.getVert (j + 1)) :=
+  c.augmentedTrailMultigraph_ends_original cover q j
+
+private theorem cutSplit_original_not_paired {G : SimpleGraph V} {x : V} (c : G.Walk x x) (hc : c.IsCycle)
+    (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)
+    [NeZero c.length] {d : Fin c.length → ℕ} (q : CyclicParityCompletion d)
+    (cut : ActiveCycleCopy q) (hlast : q.copies (cycleLastIndex c.length) = 0)
+    (j : Fin c.length) (hjcut : j ≠ cut.1)
+    (hj : ∀ i : UncutActiveCycleCopy q cut,
+      splitPartnerIndex cut.1 i.1.1 ≠ j) :
+    c.cutOriginalEdge cover q cut j hjcut ∉ Set.range
+      ((c.cutAugmentedTrailMultigraph cover q cut).transitionEdge
+        (c.cutSplitCycleTransition hc cover q cut hlast)) := by
+  have hleft (u : ActiveCycleCopy q) :
+      (c.splitCycleTransition hc cover q cut.1 hlast u).left =
+        c.augmentedOriginalEdge cover q (splitPartnerIndex cut.1 u.1) := by
+    by_cases h : u.1.val < cut.1.val <;> simp [splitCycleTransition, h]
+  have hright (u : ActiveCycleCopy q) :
+      (c.splitCycleTransition hc cover q cut.1 hlast u).right =
+        c.augmentedCopiedEdge cover q u.2 := by
+    by_cases h : u.1.val < cut.1.val <;> simp [splitCycleTransition, h]
+  rintro ⟨⟨i, side⟩, he⟩
+  have hside : side = 0 ∨ side = 1 := by
+    have hval : side.val = 0 ∨ side.val = 1 := by omega
+    exact hval.imp Fin.ext Fin.ext
+  rcases hside with rfl | rfl
+  · apply hj i
+    have hval := congrArg Subtype.val he
+    simpa [EdgeIndexedMultigraph.transitionEdge, cutSplitCycleTransition,
+      EdgeIndexedMultigraph.ParallelPair.liftTransition, hleft, hright, cutOriginalEdge,
+      augmentedOriginalEdge] using hval
+  · have hval := congrArg Subtype.val he
+    simp [EdgeIndexedMultigraph.transitionEdge, cutSplitCycleTransition,
+      EdgeIndexedMultigraph.ParallelPair.liftTransition, hleft, hright, cutOriginalEdge,
+      augmentedOriginalEdge, augmentedCopiedEdge] at hval
+
+private theorem cutSplit_compressed_adj_original {G : SimpleGraph V} {x : V} (c : G.Walk x x) (hc : c.IsCycle)
+    (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)
+    [NeZero c.length] {d : Fin c.length → ℕ} (q : CyclicParityCompletion d)
+    (cut : ActiveCycleCopy q) (hlast : q.copies (cycleLastIndex c.length) = 0)
+    (j : Fin c.length) (hjcut : j ≠ cut.1)
+    (hj : ∀ i : UncutActiveCycleCopy q cut,
+      splitPartnerIndex cut.1 i.1.1 ≠ j) :
+    (c.cutSplitCompressedMultigraph hc cover q cut hlast).underlying.Adj
+      (c.getVert j) (c.getVert (j + 1)) := by
+  apply (c.cutSplitCompressedMultigraph hc cover q cut hlast).underlying_adj.mpr
+  exact ⟨Sum.inl ⟨c.cutOriginalEdge cover q cut j hjcut,
+    c.cutSplit_original_not_paired hc cover q cut hlast j hjcut hj⟩,
+    c.cutAugmentedTrailMultigraph_ends_original cover q cut j hjcut⟩
+
+private theorem cutSplit_compressed_adj_forward_skip {G : SimpleGraph V} {x : V} (c : G.Walk x x)
+    (hc : c.IsCycle)
+    (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)
+    [NeZero c.length] {d : Fin c.length → ℕ} (q : CyclicParityCompletion d)
+    (cut : ActiveCycleCopy q) (hlast : q.copies (cycleLastIndex c.length) = 0)
+    (i : UncutActiveCycleCopy q cut) (hi : i.1.1.val < cut.1.val) :
+    (c.cutSplitCompressedMultigraph hc cover q cut hlast).underlying.Adj
+      (c.getVert (i.1.1.val - 1)) (c.getVert (i.1.1.val + 1)) := by
+  apply (c.cutSplitCompressedMultigraph hc cover q cut hlast).underlying_adj.mpr
+  refine ⟨Sum.inr i, ?_⟩
+  change s((c.cutSplitCycleTransition hc cover q cut hlast i).before,
+    (c.cutSplitCycleTransition hc cover q cut hlast i).after) = _
+  simp [cutSplitCycleTransition, EdgeIndexedMultigraph.ParallelPair.liftTransition,
+    splitCycleTransition, hi]
+
+private theorem cutSplit_compressed_adj_reverse_skip {G : SimpleGraph V} {x : V} (c : G.Walk x x)
+    (hc : c.IsCycle)
+    (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)
+    [NeZero c.length] {d : Fin c.length → ℕ} (q : CyclicParityCompletion d)
+    (cut : ActiveCycleCopy q) (hlast : q.copies (cycleLastIndex c.length) = 0)
+    (i : UncutActiveCycleCopy q cut) (hi : ¬i.1.1.val < cut.1.val) :
+    (c.cutSplitCompressedMultigraph hc cover q cut hlast).underlying.Adj
+      (c.getVert (i.1.1.val + 2)) (c.getVert i.1.1.val) := by
+  apply (c.cutSplitCompressedMultigraph hc cover q cut hlast).underlying_adj.mpr
+  refine ⟨Sum.inr i, ?_⟩
+  change s((c.cutSplitCycleTransition hc cover q cut hlast i).before,
+    (c.cutSplitCycleTransition hc cover q cut hlast i).after) = _
+  simp [cutSplitCycleTransition, EdgeIndexedMultigraph.ParallelPair.liftTransition,
+    splitCycleTransition, hi]
+
+theorem cutSplit_forward_reachable_root {G : SimpleGraph V} {x : V} (c : G.Walk x x) (hc : c.IsCycle)
     (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)
     [NeZero c.length] {d : Fin c.length → ℕ} (q : CyclicParityCompletion d)
     (cut : ActiveCycleCopy q) (hlast : q.copies (cycleLastIndex c.length) = 0)
@@ -124,7 +219,7 @@ theorem cut_split_partner_ne_reverse_original {n : ℕ} [NeZero n]
       rw [hiprev, hzero hcutj'] at hone
       omega
 
-theorem cutSplit_reverse_reachable_root (c : G.Walk x x) (hc : c.IsCycle)
+theorem cutSplit_reverse_reachable_root {G : SimpleGraph V} {x : V} (c : G.Walk x x) (hc : c.IsCycle)
     (cover : (D : c.outsideGraph.ConnectedComponent) → c.ComponentTrailCover D)
     [NeZero c.length] {d : Fin c.length → ℕ} (q : CyclicParityCompletion d)
     (cut : ActiveCycleCopy q) (hlast : q.copies (cycleLastIndex c.length) = 0)

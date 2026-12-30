@@ -1,0 +1,45 @@
+import Mathlib
+import Initialize.Tactic.Attr.Basic
+import Theorem.v1.Atlas.Buildings.code.Building.Link
+import Lemma.Finset.Disjoint.In_FacesLinkComplex.In_Faces
+import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
+import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
+open SimplicialComplex in
+open scoped Classical
+
+
+/--
+[linkComplex_maximal_union_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GalleryProjectionHelper.lean)
+-/
+@[path]
+private lemma main
+  {V : Type}
+  [DecidableEq V]
+  {b : Building V}
+  {σ : Finset V}
+  {C : Finset V}
+-- given
+  (h_σ : σ ∈ b.toChamberComplex.toSimplicialComplex.faces)
+  (h_C : (b.toChamberComplex.toSimplicialComplex.linkComplex σ h_σ).IsMaximal C) :
+-- imply
+  b.toChamberComplex.toSimplicialComplex.IsMaximal (σ ∪ C) := by
+-- proof
+  set K := b.toChamberComplex.toSimplicialComplex
+  have hC_link := h_C.1
+  rw [mem_linkComplex_iff] at hC_link
+  refine ⟨hC_link.2.2, fun w hw h_sub => ?_⟩
+  have hσw : σ ⊆ w := Finset.subset_union_left.trans h_sub
+  by_cases hne : (w \ σ).Nonempty
+  · have hw_link := mem_linkComplex_of_sdiff K σ h_σ w hw hσw hne
+    have hC_sub : C ⊆ w \ σ := by
+      intro v hv
+      exact Finset.mem_sdiff.mpr ⟨h_sub (Finset.mem_union_right σ hv),
+        Finset.disjoint_right.mp hC_link.2.1 hv⟩
+    rw [h_C.2 (w \ σ) hw_link hC_sub, Finset.union_sdiff_of_subset hσw]
+  · rw [Finset.not_nonempty_iff_eq_empty, Finset.sdiff_eq_empty_iff_subset] at hne
+    exfalso
+    obtain ⟨v, hv⟩ := hC_link.1
+    exact Finset.disjoint_right.mp hC_link.2.1 hv (hne (h_sub (Finset.mem_union_right σ hv)))
+
+
+-- created on 2026-10-24

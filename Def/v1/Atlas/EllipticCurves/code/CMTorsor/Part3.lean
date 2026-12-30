@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.EllipticCurves.code.CMTorsor
 public import Mathlib.NumberTheory.Zsqrtd.Basic
 public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.RingTheory.Trace.Defs
@@ -45,7 +46,7 @@ namespace FractionalOIdeal
 variable {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-open FractionalIdeal
+open FractionalIdeal nonZeroDivisors
 
 /-- The discriminant `t² - 4n` of an imaginary quadratic order. -/
 def ImaginaryQuadraticOrder.discriminant (𝒪 : ImaginaryQuadraticOrder) : ℤ :=

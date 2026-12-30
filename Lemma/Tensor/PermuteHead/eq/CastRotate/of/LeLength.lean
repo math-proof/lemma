@@ -12,7 +12,7 @@ private lemma main
 -- imply
   have h : s.rotate 1 = ((s.take n).rotate 1 ++ s.drop n) := by
     rw [EqTake.of.LeLength h]
-    simp [Drop.eq.Nil.of.LeLength h]
+    simp [EqDrop.LeLength h]
   X.permuteHead n = cast (congrArg (Tensor α) h) (X.rotate 1) := by
 -- proof
   apply Eq_Cast.of.SEq
@@ -27,7 +27,7 @@ private lemma ndarray
 -- imply
   have h : s.rotate 1 = ((s.take n).rotate 1 ++ s.drop n) := by
     rw [EqTake.of.LeLength h]
-    simp [Drop.eq.Nil.of.LeLength h]
+    simp [EqDrop.LeLength h]
   X.permuteHead n = cast (congrArg (NDArray α) h) (X.rotate 1) := by
 -- proof
   apply Eq_Cast.of.SEq

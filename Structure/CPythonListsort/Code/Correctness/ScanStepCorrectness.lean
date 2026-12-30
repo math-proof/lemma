@@ -31,7 +31,7 @@ structure ListSortScanCorrectnessInvariant
     (lt : BoolComparator α) (source : SortSlice α ν) (hasKeyfunc : Bool)
     (inputSize : Nat) (state : MergeState (Occurrence α) ν)
     (lo scanned remaining : Nat) : Prop where
-  safety : ListSortScanInvariant (occurrenceComparator lt) hasKeyfunc inputSize
+  safety : ListSortTraceSafety.ListSortScanInvariant (occurrenceComparator lt) hasKeyfunc inputSize
     state lo scanned remaining
   pendingRunsCorrect : PendingRunsCorrect lt
     (source.entries.map SortSliceEntry.key) state scanned

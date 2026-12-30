@@ -154,6 +154,7 @@ def IsDirectSumDecompGen (F : EndoFunctorData R 𝔤) {ι : Type u} [Fintype ι]
       Finset.univ.sum (fun i =>
         ((section_i i).app M).toFun (((retract_i i).app M).toFun x)))
 
+@[expose]
 def FactorsThroughBlock (Δ : TriangularDecomposition R 𝔤)
     (F : EndoFunctorData R 𝔤) (lam : Δ.𝔥 →ₗ[R] R) : Prop :=
   ∀ (M : RepGfObj R 𝔤),

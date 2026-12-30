@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterGhostLift.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned.Part2
 open Finset

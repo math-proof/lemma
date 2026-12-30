@@ -42,12 +42,12 @@ namespace SimpleGraph
 namespace EdgeIndexedMultigraph
 
 /-- Original edges not consumed by a forced transition. -/
-abbrev UnpairedTransitionEdge {T : Type*}
+abbrev UnpairedTransitionEdge {V E : Type*} (M : EdgeIndexedMultigraph V E) {T : Type*}
     (transition : T → M.EdgeTransition) :=
   {e : E // e ∉ Set.range (M.transitionEdge transition)}
 
 /-- Edge identities after every forced transition is compressed to one temporary edge. -/
-abbrev CompressedTransitionEdge {T : Type*}
+abbrev CompressedTransitionEdge {V E : Type*} (M : EdgeIndexedMultigraph V E) {T : Type*}
     (transition : T → M.EdgeTransition) :=
   M.UnpairedTransitionEdge transition ⊕ T
 

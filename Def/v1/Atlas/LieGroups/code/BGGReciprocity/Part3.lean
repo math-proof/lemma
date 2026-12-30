@@ -18,6 +18,7 @@ LICENSE file in the root directory of this source tree.
 noncomputable section
 
 universe uCatO
+open TriangularDecomposition
 
 variable (R : Type*) [CommRing R]
 
@@ -50,6 +51,36 @@ def IsFreeOverNMinus
   letI := instModuleUEASubalg Δ.𝔫_neg X
   Module.Free (UniversalEnvelopingAlgebra R Δ.𝔫_neg) X
 
+-- Restored from Atlas 38aec033, CompositionSeries.lean.
+@[expose]
+noncomputable def projectiveCoverCompMult_raw
+    (R : Type*) [CommRing R]
+    (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]
+    (Δ : TriangularDecomposition R 𝔤)
+    (rd : PositiveRootData Δ)
+    (wg : WeylGroupData Δ) :
+    (Δ.𝔥 →ₗ[R] R) → (Δ.𝔥 →ₗ[R] R) → ℕ := fun lam mu =>
+
+  -- Atlas leaves this finite-support proof open.
+  have hSupport : ∃ S : Finset (Δ.𝔥 →ₗ[R] R),
+      lam ∈ S ∧
+      ∀ nu, nu ∉ S → jordanHolder_compMult_raw R 𝔤 Δ rd wg nu lam = 0 := by sorry
+  let S := hSupport.choose
+  S.sum fun nu =>
+    jordanHolder_compMult_raw R 𝔤 Δ rd wg nu lam *
+    jordanHolder_compMult_raw R 𝔤 Δ rd wg nu mu
+
+@[expose]
+def cartanMultiplicity
+    {R : Type*} [CommRing R]
+    {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
+    {Δ : TriangularDecomposition R 𝔤}
+    (rd : PositiveRootData Δ)
+    (wg : WeylGroupData Δ)
+    (lam mu : Δ.𝔥 →ₗ[R] R) : ℕ :=
+  projectiveCoverCompMult_raw R 𝔤 Δ rd wg lam mu
+
+@[expose]
 def cartanMatrixEntry
     {Δ : TriangularDecomposition R 𝔤}
     (rd : PositiveRootData Δ)

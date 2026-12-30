@@ -30,7 +30,7 @@ private lemma main
       have h_y : y → ∞ := by
         by_contra h_y_nf
         have h_div := InfiniteDiv.of.Infinite.NotInfinite h_b h_y_nf
-        rw [EqSt_0.of.Infinite h_div] at h_st
+        rw [EqStdPart_0 h_div] at h_st
         norm_num at h_st
       exact h_y_fin h_y
 

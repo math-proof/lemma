@@ -21,8 +21,8 @@ private lemma main
 -- imply
   (X ⬝ᵥ Y)[i]'(by simpa [Dot.dot] using GtLengthEinsum.of.GeLengthS.GeLength_2 (by omega) (by omega) X Y ⟨i, by grind⟩) ≃ X[i]'(by rw [Length.eq.Get_0.of.GtLength_0 (by omega)]; grind) ⬝ᵥ Y[i]'(by rw [Length.eq.Get_0.of.GtLength_0 (by omega)]; grind) := by
 -- proof
-  have h_X : s = s[0] :: s.tail := (EqCons_Tail.of.GtLength h_s).symm
-  have h_Y : s' = s'[0] :: s'.tail := (EqCons_Tail.of.GtLength (h_slen ▸ h_s)).symm
+  have h_X : s = s[0] :: s.tail := (EqConsGet_0Tail.GtLength h_s).symm
+  have h_Y : s' = s'[0] :: s'.tail := (EqConsGet_0Tail.GtLength (h_slen ▸ h_s)).symm
   let X' := cast (congrArg (Tensor α) h_X) X
   let Y' := cast (congrArg (Tensor α) h_Y) Y
   have h_einsum := GetEinsum.as.EinsumGetS.of.Length.GtLength_2 h_s h_slen.symm X Y i
@@ -47,8 +47,8 @@ private lemma ndarray
 -- imply
   (X ⬝ᵥ Y)[i]'(by simpa [Dot.dot] using GtLengthEinsum.of.GeLengthS.GeLength_2.ndarray (by omega) (by omega) X Y ⟨i, by grind⟩) ≃ X[i]'(by rw [Length.eq.Get_0.of.GtLength_0.ndarray (by omega)]; grind) ⬝ᵥ Y[i]'(by rw [Length.eq.Get_0.of.GtLength_0.ndarray (by omega)]; grind) := by
 -- proof
-  have h_X : s = s[0] :: s.tail := (EqCons_Tail.of.GtLength h_s).symm
-  have h_Y : s' = s'[0] :: s'.tail := (EqCons_Tail.of.GtLength (h_slen ▸ h_s)).symm
+  have h_X : s = s[0] :: s.tail := (EqConsGet_0Tail.GtLength h_s).symm
+  have h_Y : s' = s'[0] :: s'.tail := (EqConsGet_0Tail.GtLength (h_slen ▸ h_s)).symm
   let X' := cast (congrArg (NDArray α) h_X) X
   let Y' := cast (congrArg (NDArray α) h_Y) Y
   have h_einsum := GetEinsum.as.EinsumGetS.of.Length.GtLength_2.ndarray h_s h_slen.symm X Y i

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.Gibbs
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterGhostLift.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostPinned
 open Finset
@@ -27,15 +29,17 @@ variable {W V : Type*} [Fintype W] [DecidableEq W]
 
 @[simp] theorem lpTwoGhostPinnedConfig_inl
     (tau : ConfigSpace W) (x : W) :
-    lpTwoGhostPinnedConfig tau (.inl x) = tau x := rfl
+    lpTwoGhostPinnedConfig tau (.inl x) = tau x := by simp [lpTwoGhostPinnedConfig]
 
 @[simp] theorem lpTwoGhostPinnedConfig_inr
     (tau : ConfigSpace W) (b : Bool) :
-    lpTwoGhostPinnedConfig tau (.inr b) = !b := rfl
+    lpTwoGhostPinnedConfig tau (.inr b) = !b := by simp [lpTwoGhostPinnedConfig]
 
 @[simp] theorem spin_lpTwoGhostPinnedConfig_inl
     (tau : ConfigSpace W) (x : W) :
-    spin (lpTwoGhostPinnedConfig tau) (.inl x) = spin tau x := rfl
+    spin (lpTwoGhostPinnedConfig tau) (.inl x) = spin tau x := by
+  unfold spin
+  rw [lpTwoGhostPinnedConfig_inl]
 
 @[simp] theorem spin_lpTwoGhostPinnedConfig_inr_false
     (tau : ConfigSpace W) :

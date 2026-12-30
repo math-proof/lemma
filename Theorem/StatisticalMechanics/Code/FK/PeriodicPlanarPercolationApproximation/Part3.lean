@@ -1,4 +1,21 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part5
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part4
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part5
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part11
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part6
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part7
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part9
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarParameterMonotonicity
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarParameterMonotonicity.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation.Part2
 open Filter MeasureTheory Set SimpleGraph Topology
@@ -129,7 +146,7 @@ theorem PeriodicGraph.iInter_bufferedRootBoundaryCylinder
     have hvBuffered : v.1 ∈ P.orbitBox (P.bufferedRadius n) :=
       P.orbitBox_mono (P.id_le_bufferedRadius n) hvn
     exact (P.not_bufferedBoundary_incl_succ n
-      ⟨v.1, hvBuffered⟩) (by simpa using hvbd)
+      ⟨v.1, hvBuffered⟩) hvbd
   · intro hinf n
     have hnotSubset : ¬P.cluster omega P.root ⊆
         (P.orbitBox (P.bufferedRadius n) : Set V) := by
@@ -162,7 +179,7 @@ theorem PeriodicGraph.bufferedRootBoundaryCylinder_real_tendsto_measure
   rw [P.iInter_bufferedRootBoundaryCylinder] at htend
   have hreal :=
     (ENNReal.tendsto_toReal (measure_ne_top mu P.percolationEvent)).comp htend
-  simpa only [Function.comp_apply, Measure.real] using hreal
+  exact hreal
 
 
 theorem PeriodicGraph.bufferedRootBoundaryCylinder_real_tendsto
@@ -185,7 +202,7 @@ theorem PeriodicGraph.bufferedRootBoundaryCylinder_real_tendsto
   rw [P.iInter_bufferedRootBoundaryCylinder] at htend
   have hreal := (ENNReal.tendsto_toReal (measure_ne_top mu P.percolationEvent)).comp htend
   rw [PeriodicGraph.wiredPercolationProbability, dif_pos ⟨⟨hp, hp1⟩, hq⟩]
-  simpa only [Function.comp_apply, Measure.real] using hreal
+  exact hreal
 
 
 theorem PeriodicGraph.hasPercolationCylinderApproximation

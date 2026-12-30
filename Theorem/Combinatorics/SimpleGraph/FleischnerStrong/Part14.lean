@@ -1,4 +1,6 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part26
+public import Theorem.Combinatorics.SimpleGraph.FleischnerStrong.Part12
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -48,8 +50,16 @@ theorem splitPartnerIndex_val_on_active {n : ℕ} [NeZero n]
       if i.1.val < k.val then i.1.val - 1 else i.1.val + 1 := by
   by_cases h : i.1.val < k.val
   · rw [splitPartnerIndex, ite_eq_left h, ite_eq_left h,
-      Fin.val_sub_one_of_ne_zero (i.ne_zero q)]
-  · have hiend := i.val_add_one_lt q hlast
+      Fin.val_sub_one_of_ne_zero (by
+        intro hi
+        have hone := i.2
+        rw [hi, q.copies_zero] at hone
+        omega)]
+  · have hiend := fin_val_add_one_lt_of_ne_cycleLastIndex i.1 (by
+      intro hi
+      have hone := i.2
+      rw [hi, hlast] at hone
+      omega)
     have hn2 : 1 < n :=
       lt_of_le_of_lt (Nat.succ_le_succ (Nat.zero_le i.1.val)) hiend
     have hone : (1 : Fin n).val = 1 := Nat.mod_eq_of_lt hn2
@@ -66,10 +76,18 @@ theorem splitPartnerIndex_injective_on_active {n : ℕ} [NeZero n]
       (fun i : ActiveCycleCopy q ↦ splitPartnerIndex k i.1) := by
   intro i j hij
   have hipos : 0 < i.1.val := by
-    have hi0 := i.ne_zero q
+    have hi0 : i.1 ≠ 0 := by
+      intro hi
+      have hone := i.2
+      rw [hi, q.copies_zero] at hone
+      omega
     exact Nat.pos_of_ne_zero (fun h ↦ hi0 (Fin.ext h))
   have hjpos : 0 < j.1.val := by
-    have hj0 := j.ne_zero q
+    have hj0 : j.1 ≠ 0 := by
+      intro hj
+      have hone := j.2
+      rw [hj, q.copies_zero] at hone
+      omega
     exact Nat.pos_of_ne_zero (fun h ↦ hj0 (Fin.ext h))
   apply Subtype.ext
   apply Fin.ext

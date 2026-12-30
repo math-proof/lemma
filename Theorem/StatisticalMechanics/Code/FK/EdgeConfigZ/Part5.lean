@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part7
+import all Def.StatisticalMechanics.Code.FK.CenteredFreeEnergy
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part2
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part4
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part5
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4

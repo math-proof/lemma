@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc5_reflectinvolution.Part2
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_core.Part3
 public import Def.StatisticalMechanics.Code.Walls.rc5_reflectinvolution.Part2
@@ -39,7 +41,7 @@ theorem rc5_deficit_eq (A B : Set (ConfigSpace α)) :
     rc5_deficit A B =
       (#(Finset.univ.filter (fun ω : ConfigSpace α => ω ∈ disjointOccurrence A B)) : ℤ)
         - (#(Finset.univ.filter (fun ω : ConfigSpace α => ω ∈ A ∩ rmr_reflect B)) : ℤ) :=
-  rfl
+  by rfl
 
 
 end StatMech.Walls

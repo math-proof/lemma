@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.SpliceST1
+import all Def.StatisticalMechanics.Code.OSSS.SpliceST1.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.TailSelMPClose.Part2
 public import Def.StatisticalMechanics.Code.OSSS.SpliceST1.Part2
 open scoped BigOperators ENNReal
@@ -33,8 +35,7 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 
 lemma sp1_headExtC_meas {n : ℕ} (t : ℕ) (htn : t < n) (A : {i : Fin n // (i:ℕ) < t} → ℝ) :
     Measurable (fun c : sp1_Sing n t → ℝ => sp1_headExtC t htn A c) := by
-  refine measurable_pi_lambda (fun (c : sp1_Sing n t → ℝ) => sp1_headExtC t htn A c)
-    (fun i => ?_)
+  refine measurable_pi_lambda (fun i => ?_)
   unfold sp1_headExtC
   by_cases h : (i:ℕ) < t
   · simp only [h, dif_pos]; exact measurable_const

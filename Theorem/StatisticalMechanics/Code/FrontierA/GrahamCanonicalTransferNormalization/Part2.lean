@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferNormalization
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferFailedGate
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferNormalization
 open Finset

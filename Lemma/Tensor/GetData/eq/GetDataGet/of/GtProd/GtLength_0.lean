@@ -1,6 +1,6 @@
 import Instance.Data.Tensor.Tensor
 import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
-import Lemma.List.GtProdTail_0.of.GtProd_0
+import Lemma.List.GtProdTail_0.GtProd_0
 import Lemma.Nat.LtDiv.of.Lt_Mul
 import Lemma.Vector.GetSplitAt_1.eq.GetUnflattenCast
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul
@@ -25,7 +25,7 @@ private lemma main
     apply LtDiv.of.Lt_Mul h_i
   have : i / s.tail.prod < X.length := by
     rwa [← Length.eq.Get_0.of.GtLength_0 h_s X] at h_i_div
-  have h_pos : s.tail.prod > 0 := GtProdTail_0.of.GtProd_0 (by grind)
+  have h_pos : s.tail.prod > 0 := GtProdTail_0.GtProd_0 (by grind)
   have := LtMod.of.Gt_0 h_pos i
   X.data[i]'(by simpa) = X[i / s.tail.prod].data[i % s.tail.prod] := by
 -- proof
@@ -64,7 +64,7 @@ private lemma ndarray
   have h_i_div : i / s.tail.prod < s[0] := by
     rw [h_prod] at h_i
     apply LtDiv.of.Lt_Mul h_i
-  have h_pos : s.tail.prod > 0 := GtProdTail_0.of.GtProd_0 (by grind)
+  have h_pos : s.tail.prod > 0 := GtProdTail_0.GtProd_0 (by grind)
   have h_mod := LtMod.of.Gt_0 h_pos i
   have h_i_lt_len : i / s.tail.prod < X.length := by
     rw [NDArray.length.eq_def]

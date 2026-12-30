@@ -37,8 +37,8 @@ private lemma main
           have : NeZero y := ⟨hy0⟩
           have h_xy_infty : (x / y) → ∞ :=
             InfiniteDiv.of.Infinite.NotInfinite h_x_infty h_y_infty
-          have h_st0 := EqSt_0.of.Infinite h_xy_infty
-          have h_st1 := EqSt.of.InfinitesimalSub hxy
+          have h_st0 := EqStdPart_0 h_xy_infty
+          have h_st1 := EqStdPart hxy
           linarith
         have h_y_ninfty : ¬y → ∞ := h_y_infty
         constructor
@@ -59,21 +59,21 @@ private lemma main
           have : NeZero b := ⟨hb0⟩
           have h_ab_infty : (a / b) → ∞ :=
             InfiniteDiv.of.Infinite.NotInfinite h_a_infty h_b_infty
-          have h_st0 := EqSt_0.of.Infinite h_ab_infty
-          have h_st1 := EqSt.of.InfinitesimalSub hab
+          have h_st0 := EqStdPart_0 h_ab_infty
+          have h_st1 := EqStdPart hab
           linarith
         have h_b_ninfty : ¬b → ∞ := h_b_infty
         constructor
         · exact InfinitesimalMul.of.NotInfinite.Infinitesimal h_a_ninfty hx
         · exact InfinitesimalMul.of.NotInfinite.Infinitesimal h_b_ninfty hy
     ·
-      have h_st_ab := EqSt.of.InfinitesimalSub hab
-      have h_st_xy := EqSt.of.InfinitesimalSub hxy
+      have h_st_ab := EqStdPart hab
+      have h_st_xy := EqStdPart hxy
       have h_ab_fin : ¬(a / b) → ∞ := fun h => by
-        have := EqSt_0.of.Infinite h
+        have := EqStdPart_0 h
         simp [h_st_ab] at this
       have h_xy_fin : ¬(x / y) → ∞ := fun h => by
-        have := EqSt_0.of.Infinite h
+        have := EqStdPart_0 h
         simp [h_st_xy] at this
       have hb0 := Ne_0.of.NotInfinitesimal hb
       have hy0 := Ne_0.of.NotInfinitesimal hy

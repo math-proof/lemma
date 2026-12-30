@@ -34,29 +34,27 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-namespace FieldNormTrace
+namespace NormTrace
 
-section Quadratic
-
-variable {D : ℤ}
-
-namespace FractionalOIdeal
-
-variable {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Field K]
-  [Algebra R K] [IsFractionRing R K]
-
-open FractionalIdeal
-
-set_option linter.unusedSectionVars false in
+variable {𝒪 : Type*} [CommRing 𝒪]
 
 /-- The ideal norm `N(𝔞) := |𝒪/𝔞|`, defined as the cardinality of the quotient ring. -/
 noncomputable def idealNorm (𝔞 : Ideal 𝒪) : ℕ := Submodule.cardQuot 𝔞
+
+end NormTrace
+
+namespace FractionalIdealNorm
+
+open nonZeroDivisors
+
+variable {𝒪 : Type*} [CommRing 𝒪] [IsDedekindDomain 𝒪] [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪]
+variable {K : Type*} [CommRing K] [Algebra 𝒪 K] [IsFractionRing 𝒪 K]
+
+local instance : Infinite 𝒪 := Module.Free.infinite ℤ 𝒪
 
 /-- The norm of a fractional ideal `𝔟 = (1/d) · 𝔟.num`: `N(𝔟) = N(𝔟.num) / |N(𝔟.den)|`,
 as a rational number. -/
 noncomputable def fractionalIdealNorm (𝔟 : FractionalIdeal 𝒪⁰ K) : ℚ :=
   (Ideal.absNorm 𝔟.num : ℚ) / |Algebra.norm ℤ (𝔟.den : 𝒪)|
 
-end FractionalOIdeal
-end Quadratic
-end FieldNormTrace
+end FractionalIdealNorm

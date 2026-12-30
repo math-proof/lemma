@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.WeightedFieldGhost
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.ClaimIsingFull
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingMass
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaBound.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.GhostCurrentRep

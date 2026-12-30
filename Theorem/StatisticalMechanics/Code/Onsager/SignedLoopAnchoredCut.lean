@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeMultibondAdapter
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeMultibondAdapter.Part2
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopAnchoredCut
 open scoped BigOperators

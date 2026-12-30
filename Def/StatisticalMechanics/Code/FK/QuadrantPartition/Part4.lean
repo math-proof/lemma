@@ -49,15 +49,8 @@ noncomputable def qp_straddleEdges (P : U → Prop) [DecidablePred P] : Finset (
 noncomputable def qp_comapComapIso {V W X : Type*} (g : W → U) (f : V → W) (h : X → U)
     (hgf : Function.Injective (g ∘ f)) (hh : Function.Injective h)
     (hr : Set.range (g ∘ f) = Set.range h) :
-    (K₀.comap g).comap f ≃g K₀.comap h where
-  toEquiv := (Equiv.ofInjective (g ∘ f) hgf).trans
-    ((Equiv.setCongr hr).trans (Equiv.ofInjective h hh).symm)
-  map_rel_iff' := by
-    intro a b; simp only [comap_adj, Equiv.trans_apply]
-    have key : ∀ z : V,
-        h ((Equiv.ofInjective h hh).symm ((Equiv.setCongr hr) ((Equiv.ofInjective (g ∘ f) hgf) z)))
-          = g (f z) := fun z => by rw [Equiv.apply_ofInjective_symm hh]; rfl
-    rw [key a, key b]
+    (K₀.comap g).comap f ≃g K₀.comap h :=
+  qp_comapIsoOfRangeEq K₀ (g ∘ f) h hgf hh hr
 
 
 end Peel

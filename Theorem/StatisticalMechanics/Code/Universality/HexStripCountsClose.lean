@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexStripCountsClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
@@ -24,10 +25,10 @@ open HexWalk List Complex
 open scoped BigOperators Real
 
 
-@[simp] theorem hsc_negTurns_nil : hsc_negTurns [] = [] := rfl
+@[simp] theorem hsc_negTurns_nil : hsc_negTurns [] = [] := by rfl
 
 @[simp] theorem hsc_negTurns_cons (t : ℤ) (ts : List ℤ) :
-    hsc_negTurns (t :: ts) = (-t) :: hsc_negTurns ts := rfl
+    hsc_negTurns (t :: ts) = (-t) :: hsc_negTurns ts := by rfl
 
 @[simp] theorem hsc_negTurns_length (ts : List ℤ) :
     (hsc_negTurns ts).length = ts.length := by simp [hsc_negTurns]

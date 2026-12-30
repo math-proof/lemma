@@ -1,5 +1,5 @@
 module
-public import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+public import Lemma.List.Drop.eq.Cons_Drop_Add_1.GtLength
 public import Lemma.List.ProdCons.eq.Mul_Prod
 open List
 
@@ -19,7 +19,7 @@ private lemma main
 -- imply
   (s.drop i).prod = s[i] * (s.drop (i + 1)).prod := by
 -- proof
-  rw [Drop.eq.Cons_Drop_Add_1.of.GtLength h]
+  rw [Drop.eq.Cons_Drop_Add_1.GtLength h]
   rw [ProdCons.eq.Mul_Prod]
 
 

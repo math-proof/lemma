@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part5
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part7
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part8
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part3
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKTorusSweep.Part15
 public import Instance.DecidablePred.TriHexPlanarFiniteStarBoundary

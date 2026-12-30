@@ -1,6 +1,6 @@
 import Lemma.Hyperreal.NotInfiniteInv.of.Infinite
-import Lemma.Int.GtAbs_0.of.Lt_0
-import Lemma.Int.GtAbs_0.of.Gt_0
+import Lemma.Int.GtAbs_0.Lt_0
+import Lemma.Int.GtAbs_0.Gt_0
 import Lemma.Nat.Lt0Add.of.Gt_0.Gt_0
 import Lemma.Rat.DivAbsSub.eq.DivAbsSubDiv.Ne_0.Ne_0
 import Lemma.Hyperreal.Infinite.of.InfiniteDiv.NotInfinitesimal

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKInterfaceSubadd
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part3
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part2
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part2
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.AdditiveGluing.Part9
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -95,7 +100,7 @@ theorem qp_interface_le_straddle (P : U → Prop) [DecidablePred P] :
       rw [mem_edgeSet, agl_glueGraph_adj] at hK
       rw [qp_straddleEdges, Finset.mem_filter]
       refine ⟨?_, ?_⟩
-      · simp only [Sym2.map_pair_eq, mem_edgeFinset, mem_edgeSet]
+      · simp only [Sym2.map_mk, mem_edgeFinset, mem_edgeSet]
         match x, y with
         | Sum.inl a, Sum.inl b => simpa only [agl_sumEquiv_inl] using hK
         | Sum.inr c, Sum.inr e => simpa only [agl_sumEquiv_inr] using hK
@@ -104,16 +109,16 @@ theorem qp_interface_le_straddle (P : U → Prop) [DecidablePred P] :
       · match x, y with
         | Sum.inl a, Sum.inl b =>
           refine absurd (by rw [mem_edgeSet, SimpleGraph.sum_adj]
-                            simpa only [agl_left, comap_adj] using hK) hnot
+                            simpa only [agl_left, comap_adj, agl_sumEquiv_inl] using hK) hnot
         | Sum.inr c, Sum.inr e =>
           refine absurd (by rw [mem_edgeSet, SimpleGraph.sum_adj]
-                            simpa only [agl_right, comap_adj] using hK) hnot
+                            simpa only [agl_right, comap_adj, agl_sumEquiv_inr] using hK) hnot
         | Sum.inl a, Sum.inr e =>
-          simp only [Sym2.map_pair_eq, agl_sumEquiv_inl, agl_sumEquiv_inr]
+          simp only [Sym2.map_mk, agl_sumEquiv_inl, agl_sumEquiv_inr]
           show qp_straddleP P s((a : U), (e : U))
           rw [qp_straddleP, Sym2.lift_mk]; exact Or.inl ⟨a.2, e.2⟩
         | Sum.inr c, Sum.inl b =>
-          simp only [Sym2.map_pair_eq, agl_sumEquiv_inr, agl_sumEquiv_inl]
+          simp only [Sym2.map_mk, agl_sumEquiv_inr, agl_sumEquiv_inl]
           show qp_straddleP P s((c : U), (b : U))
           rw [qp_straddleP, Sym2.lift_mk]; exact Or.inr ⟨c.2, b.2⟩
   · intro a _ b _ hab
@@ -134,8 +139,8 @@ theorem qp_restG_straddle_le (τ : T) (S : Finset T) :
       rw [qp_straddleP, Sym2.lift_mk] at hstr
       rw [mem_edgeFinset, mem_edgeSet, qp_restG, comap_adj] at hedge
       refine ⟨?_, ?_⟩
-      · simp only [Sym2.map_pair_eq, mem_edgeFinset, mem_edgeSet]; exact hedge
-      · simp only [Sym2.map_pair_eq]
+      · simp only [Sym2.map_mk, mem_edgeFinset, mem_edgeSet]; exact hedge
+      · simp only [Sym2.map_mk]
         show qp_straddleP (fun u => tag u = τ) s((x : U), (y : U))
         rw [qp_straddleP, Sym2.lift_mk]; exact hstr
   · intro a _ b _ hab

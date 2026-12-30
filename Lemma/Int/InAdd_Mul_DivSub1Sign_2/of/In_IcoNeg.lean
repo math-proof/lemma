@@ -2,8 +2,8 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Def.Data.List.Slice
 public import Theorem.Data.Set.Sets
-public import Lemma.Int.DivSub1Sign_2.eq.Zero.of.Ge_0
-public import Lemma.Int.DivSub1Sign_2.eq.One.of.Lt_0
+public import Lemma.Int.EqDivSub1Sign_20.Ge_0
+public import Lemma.Int.EqDivSub_Sign_21.Lt_0
 public import Lemma.Int.Le0Sub.is.Ge
 open Int
 public section
@@ -23,11 +23,11 @@ private lemma main
   ·
     unfold Slice.Add_Mul_DivSub1Sign_2
     if h_i : i ≥ 0 then
-      have := DivSub1Sign_2.eq.Zero.of.Ge_0 h_i
+      have := EqDivSub1Sign_20.Ge_0 h_i
       simp_all
     else
       simp at h_i
-      have := DivSub1Sign_2.eq.One.of.Lt_0 h_i
+      have := EqDivSub_Sign_21.Lt_0 h_i
       have := Le0Sub.of.Ge h_le
       simp_all
 

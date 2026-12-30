@@ -1,4 +1,4 @@
-import Lemma.List.EqCons_Tail.of.GtLength_0
+import Lemma.List.EqConsGet_0Tail.GtLength_0
 open List
 
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   a :: s.tail = s :=
 -- proof
-  h_a ▸ EqCons_Tail.of.GtLength_0 h
+  h_a ▸ EqConsGet_0Tail.GtLength_0 h
 
 
 -- created on 2025-10-07

@@ -20,6 +20,7 @@ open Complex HexWalk
 
 noncomputable section
 
+@[expose]
 def hexAWIsInterior {T L : ℕ} (e : HexAWIncidence T L) : Prop :=
   hexAWNeighbor e.vtx.1 e.edge ∈ hexAWVertexSet T L
 

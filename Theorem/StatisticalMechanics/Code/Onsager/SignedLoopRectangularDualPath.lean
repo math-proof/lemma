@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.HighTempSources
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopDisorderKacWard
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopCriticalWeight
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part3

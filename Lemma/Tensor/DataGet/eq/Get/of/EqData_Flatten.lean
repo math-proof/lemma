@@ -45,7 +45,7 @@ private lemma ndarray
   X[i].data = v[i] := by
 -- proof
   funext j
-  simp only [GetElem.getElem, NDArray.get]
+  simp only [GetElem.getElem, NDArray.get, NDArray.toVector]
   rw [h]
   obtain hs | hs := Nat.eq_zero_or_pos s.prod
   ·
@@ -73,11 +73,11 @@ private lemma ndarray
       simp only [Fin.modNat, k, Fin.val_mk]
       rw [Nat.mul_comm i.val s.prod, Nat.mul_add_mod,
         Nat.mod_eq_of_lt (show j.val < s.prod from j.isLt)]
-    change Function.flatten v k = v[i][j]
+    change v.flatten k = v[i][j]
     rw [Function.flatten]
     simp only [finProdFinEquiv_symm_apply, hdiv, hmod]
     rfl
 
 
 -- created on 2025-05-26
--- updated on 2026-11-29
+-- updated on 2026-12-30

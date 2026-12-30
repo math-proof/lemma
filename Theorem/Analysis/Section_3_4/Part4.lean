@@ -1,4 +1,5 @@
 module
+import all Def.Analysis.Section_3_4
 public import Mathlib
 public import Abbrev.Analysis.Section_3_1_api
 public import Instance.Analysis.Section_3_4.Part2

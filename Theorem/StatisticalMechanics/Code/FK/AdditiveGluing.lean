@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKInterfaceSubadd.Part2
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4
@@ -40,10 +41,10 @@ variable {U : Type*} [Fintype U] [DecidableEq U] (K₀ : SimpleGraph U) [Decidab
 
 
 @[simp] theorem agl_sumEquiv_inl (a : {x // P x}) :
-    agl_sumEquiv P (Sum.inl a) = (a : U) := rfl
+    agl_sumEquiv P (Sum.inl a) = (a : U) := by rfl
 
 @[simp] theorem agl_sumEquiv_inr (b : {x // ¬ P x}) :
-    agl_sumEquiv P (Sum.inr b) = (b : U) := rfl
+    agl_sumEquiv P (Sum.inr b) = (b : U) := by rfl
 
 @[simp] theorem agl_glueGraph_adj (u v : {x // P x} ⊕ {x // ¬ P x}) :
     (agl_glueGraph K₀ P).Adj u v ↔ K₀.Adj (agl_sumEquiv P u) (agl_sumEquiv P v) := by

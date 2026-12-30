@@ -1,4 +1,7 @@
 module
+import all Def.Analysis.FunctionalAnalysis.JosefsonNissenzweig.Part4
+import all Def.Analysis.FunctionalAnalysis.JosefsonNissenzweig.Part5
+import all Def.Analysis.FunctionalAnalysis.JosefsonNissenzweig.Part6
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Group.Quotient
@@ -14,9 +17,9 @@ public import Lemma.Set.Any_And_Eq_1AndAll_EqAndAll_Eq
 public import Theorem.Set.Any_All_Any_All_LtNormSubOrHasUniformL1LowerBound.of.IsBounded_Range
 public import Theorem.Analysis.FunctionalAnalysis.RosenthalL1.Part13
 public import Def.Analysis.FunctionalAnalysis.JosefsonNissenzweig.Part6
-
-
+open Set
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/JosefsonNissenzweig.lean -/
 /-
@@ -27,7 +30,7 @@ section
 namespace MathlibExt.Analysis.FunctionalAnalysis.JosefsonNissenzweigWanted
 
 theorem jn_blockingComp_id (b : JnBlocking) :
-    jnBlockingComp b jnIdBlocking = b := by
+  jnBlockingComp b jnIdBlocking = b := by
   apply jnBlocking_ext
   intro n
   simp [jnBlockingComp, jnIdBlocking, jnSubsequenceBlocking]

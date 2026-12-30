@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose.Part3
 public import Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose
 open Finset MeasureTheory

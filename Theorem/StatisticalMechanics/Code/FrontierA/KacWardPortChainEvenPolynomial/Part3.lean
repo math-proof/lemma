@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part32
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStar.Part4
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part3
@@ -26,7 +29,7 @@ open StatMech.Ising
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj]
     (F : Finset (Sym2 V)) (d : G.Dart) :
-    (kwFinsetDartEdgeBits G F).1 d = (if d.edge ∈ F then 1 else 0) :=
+    (kwFinsetDartEdgeBits G F).1 d = (if d.edge ∈ F then 1 else 0) := by
   rfl
 
 theorem kwDartEdgeBitsFinset_finset
@@ -41,7 +44,9 @@ theorem kwDartEdgeBitsFinset_finset
     · simp only [kwDartEdgeBitsFinset, Finset.mem_filter]
       intro h
       have hvw : G.Adj v w := by simpa using h.1
-      simpa [kwDartEdgeBitValue, hvw] using h.2
+      by_contra hnot
+      have hbit := h.2
+      simp [kwDartEdgeBitValue, hvw, hnot] at hbit
     · intro hedge
       have hgraph := hF hedge
       simp only [kwDartEdgeBitsFinset, Finset.mem_filter]
@@ -132,7 +137,7 @@ theorem kw_cast_incCount_filter_eq_neighbor_sum
 
 @[simp] theorem kw_zmod2_indicator_eq (a : Fin 2) :
     (if a = 1 then (1 : ZMod 2) else 0) = a := by
-  fin_cases a <;> decide
+  fin_cases a <;> rfl
 
 
 end StatMech.FrontierA

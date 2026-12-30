@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStrip.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneInfiniteArm
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneJoinedArms.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStripUnion
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneTranslation
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneInfiniteArm
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStripUnion
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneJoinedArms.Part2
@@ -369,7 +375,7 @@ theorem PeriodicPlaneEmbedding.finiteJoinedBoundaryArmEvent_measureReal_ge
   rw [hC] at hthree
   change mu.real A + mu.real B - mu.real C - 1 ≤
     mu.real ((A ∩ B) \ C)
-  convert hthree using 1 <;> ring
+  convert hthree using 1 <;> first | rfl | ring
 
 
 theorem PeriodicPlaneEmbedding.finiteJoinedBoundaryArmEvent_measureReal_gt

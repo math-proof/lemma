@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundary
+import all Def.StatisticalMechanics.Code.Universality.HexContourDefs.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripBoundary.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripNormalizedBoundary
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripNormalizedBoundary.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexVertex.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripNormalization.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding

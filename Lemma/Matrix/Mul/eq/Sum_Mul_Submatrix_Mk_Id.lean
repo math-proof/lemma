@@ -31,11 +31,11 @@ private lemma main
   {n h d r p : ℕ}
 -- given
   (X : α ^ (n × d))
-  («W^q» «W^k» : α ^ (h × d × r))
-  («W^v» : α ^ (h × d × p))
-  («W^o» : α ^ (h × p × d)) :
+  («W^q» «W^k» : α ^ [h × d × r])
+  («W^v» : α ^ [h × d × p])
+  («W^o» : α ^ [h × p × d]) :
 -- imply
-  let H : α ^ (h × n × p) := fun i : Fin h => (X * («W^q» : Fin h → α ^ (d × r))[i] * (X * («W^k» : Fin h → α ^ (d × r))[i])ᵀ).softmax * (X * («W^v» : Fin h → α ^ (d × p))[i])
+  let H : α ^ [h × n × p] := fun i : Fin h => (X * («W^q» : Fin h → α ^ (d × r))[i] * (X * («W^k» : Fin h → α ^ (d × r))[i])ᵀ).softmax * (X * («W^v» : Fin h → α ^ (d × p))[i])
   ([i < n] [j < h * p] ((H : Fin h → α ^ (n × p))[j / p]'(j.divNat.isLt))[i][j % p]'(j.modNat.isLt) : α ^ (n × h * p)) * ([j < h * p] ((«W^o» : Fin h → α ^ (p × d))[j / p]'(j.divNat.isLt))[j % p]'(j.modNat.isLt) : α ^ (h * p × d)) =
     ((H ⬝ «W^o»).sum 0 : α ^ (n × d)) := by
 -- proof
@@ -54,4 +54,4 @@ private lemma main
 
 
 -- created on 2026-12-27
--- updated on 2026-12-29
+-- updated on 2026-12-30

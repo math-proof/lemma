@@ -2,7 +2,7 @@ import Instance.Data.Vector.Basic
 import Def.FunctionFin.List
 import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 import Instance.Data.Fin.Constant
-import Lemma.List.All_Eq_HeadD.of.IsConstant
+import Lemma.List.All_Eq_HeadD
 open List
 
 
@@ -28,7 +28,7 @@ private lemma Fun
   | zero =>
     exact fun i => Fin.elim0 i
   | succ n =>
-    have h_head := All_Eq_HeadD.of.IsConstant h s[0]
+    have h_head := All_Eq_HeadD h s[0]
     have h_all := List.forall_mem_ofFn_iff.mp h_head
     intro i j
     have hi := h_all i

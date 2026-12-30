@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferOrbit.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorCollisionStableSelector
 public import Mathlib.Data.Prod.Lex
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferOrbit.Part4

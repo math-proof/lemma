@@ -1,6 +1,7 @@
 import Lemma.Tensor.Stack.eq.AppendStackS
 import Lemma.Tensor.Sum.eq.Zero
 import Lemma.Tensor.SumAppend.eq.AddSumS
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 
 

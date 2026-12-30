@@ -41,7 +41,10 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- Simultaneously compress a family of forced transitions. -/
+@[expose]
 def compressTransitions {T : Type*} (transition : T → M.EdgeTransition) :
     EdgeIndexedMultigraph V (M.CompressedTransitionEdge transition) where
   ends
@@ -71,6 +74,7 @@ noncomputable def incidenceWeight (v : V) (e : E) : ZMod 2 := by
   exact if M.Inc v e then 1 else 0
 
 /-- The original edge identities represented by one compressed edge. -/
+@[expose]
 def transitionExpansionEdges {T : Type*}
     (transition : T → M.EdgeTransition) :
     M.CompressedTransitionEdge transition → List E

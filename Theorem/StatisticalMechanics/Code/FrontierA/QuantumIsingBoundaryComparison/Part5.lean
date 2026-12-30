@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingTrotterCylinder.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part5
 open scoped BigOperators
@@ -21,7 +24,7 @@ namespace StatMech.FrontierA
     (t : Fin n) (b : Fin k) (i : Fin L) :
     quantumIsingSpaceTimeBlockEquiv n k L omega t b i =
       omega t (finProdFinEquiv (b, i)) := by
-  rfl
+  simp [quantumIsingSpaceTimeBlockEquiv]
 
 @[simp] theorem quantumIsingSpaceTimeBlockEquiv_symm_apply
     (n k L : Nat) (omega : QuantumIsingSpaceTimeBlockConfig n k L)

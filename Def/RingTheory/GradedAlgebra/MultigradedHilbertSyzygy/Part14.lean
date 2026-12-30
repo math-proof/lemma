@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.Finiteness.Nakayama
-public import Abbrev.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part2
+public import Abbrev.MetaMathlibExt.Type.Nat.MultigradedPolynomialModule.Type.Nat.Type
 
 
 public section

@@ -1,5 +1,5 @@
 import Theorem.Data.Set.Sets
-import Lemma.Int.EqCeil.is.Lt.Le
+import Lemma.Int.EqCeil.is.Lt.et.Le
 open Int
 
 
@@ -14,11 +14,11 @@ private lemma main
   ⌈x⌉ = 0 := by
 -- proof
   let ⟨h₀, h₁⟩ := h
-  apply EqCeil.of.Lt.Le <;>
+  apply EqCeil.of.Lt.et.Le <;>
   ·
     norm_num
     assumption
 
 
 -- created on 2018-10-22
--- updated on 2026-10-26
+-- updated on 2026-12-30

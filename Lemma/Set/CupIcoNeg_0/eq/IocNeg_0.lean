@@ -3,7 +3,7 @@ import Lemma.Finset.Cup_Ioc.eq.IocNeg_0
 import Lemma.Int.AddSubNeg.eq.Neg
 import Lemma.Set.CupIco.eq.CupAnd
 import Lemma.Set.CupRange.eq.CupIco
-import Lemma.Int.EqToNat.of.Ge_0
+import Lemma.Int.EqToNat.Ge_0
 import Lemma.Set.Cup.of.All_Eq
 import Lemma.Int.CoeCoe.eq.Coe
 open Set Int Finset
@@ -26,7 +26,7 @@ private lemma main
   have h_all : ∀ k ∈ Set.Ico 0 (n : ℤ), Ioc (-(k : R) - 1) (-(k : R)) = Ioc (-(k.toNat : R) - 1) (-(k.toNat : R)) := by
     intro k hk
     rw [Coe.eq.CoeCoe]
-    rw [EqToNat.of.Ge_0 hk.1]
+    rw [EqToNat.Ge_0 hk.1]
   have h_union := Cup.of.All_Eq.set h_all
   aesop
 

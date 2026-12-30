@@ -16,7 +16,7 @@ public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section36.Part8
 open CategoryTheory AlgebraicTopology Limits TopologicalSpace MonoidalCategory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section36.lean -/
 /-
@@ -66,7 +66,7 @@ def nbhdBigIncl_q
     {X : TopCat.{0}} {K L : Set X}
     (pair₁ pair₂ : OpenNbhdPair K L) (h : pair₁ ≤ pair₂) :
     TopCat.of ↑(pair₂.U.1 \ L) ⟶ TopCat.of ↑(pair₁.U.1 \ L) :=
-  ⟨fun ⟨x, hx⟩ => ⟨x, h.1 hx.1, hx.2⟩, by
+  TopCat.ofHom ⟨fun ⟨x, hx⟩ => ⟨x, h.1 hx.1, hx.2⟩, by
     apply Continuous.subtype_mk
     exact continuous_subtype_val⟩
 
@@ -77,7 +77,7 @@ def nbhdSubIncl_q
     (pair₁ pair₂ : OpenNbhdPair K L) (h : pair₁ ≤ pair₂) :
     TopCat.of (Subtype.val ⁻¹' Kᶜ : Set (TopCat.of ↑(pair₂.U.1 \ L))) ⟶
     TopCat.of (Subtype.val ⁻¹' Kᶜ : Set (TopCat.of ↑(pair₁.U.1 \ L))) :=
-  ⟨fun ⟨⟨x, hx⟩, hxK⟩ => ⟨⟨x, h.1 hx.1, hx.2⟩, hxK⟩, by
+  TopCat.ofHom ⟨fun ⟨⟨x, hx⟩, hxK⟩ => ⟨⟨x, h.1 hx.1, hx.2⟩, hxK⟩, by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
     exact continuous_subtype_val.comp continuous_subtype_val⟩

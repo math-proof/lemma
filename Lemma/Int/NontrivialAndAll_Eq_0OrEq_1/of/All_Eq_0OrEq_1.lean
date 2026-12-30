@@ -93,14 +93,14 @@ private lemma isLocalRing_tensorProduct_of_isAlgClosed
   have hbij : Function.Bijective (algebraMap k (R ⧸ m)) :=
     IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := R ⧸ m)
   let eκ : (R ⧸ m) ≃ₐ[k] k := (AlgEquiv.ofBijective (Algebra.ofId k (R ⧸ m)) hbij).symm
-  let θ : K ⊗[k] R →ₐ[K] K ⊗[k] (R ⧸ m) :=
+  let θ : K ⊗[k] R →ₐ[K] K ⊗[k] R ⧸ m :=
     Algebra.TensorProduct.map (AlgHom.id K K) (Ideal.Quotient.mkₐ k m)
-  let eT : K ⊗[k] (R ⧸ m) ≃ₐ[K] K :=
+  let eT : K ⊗[k] R ⧸ m ≃ₐ[K] K :=
     (Algebra.TensorProduct.congr (AlgEquiv.refl : K ≃ₐ[K] K) eκ).trans
       (Algebra.TensorProduct.rid k K K)
-  let _ : Nontrivial (K ⊗[k] (R ⧸ m)) := eT.symm.injective.nontrivial
-  let _ : IsLocalRing (K ⊗[k] (R ⧸ m)) :=
-    IsLocalRing.of_surjective' (eT.symm : K →+* K ⊗[k] (R ⧸ m)) eT.symm.surjective
+  let _ : Nontrivial (K ⊗[k] R ⧸ m) := eT.symm.injective.nontrivial
+  let _ : IsLocalRing (K ⊗[k] R ⧸ m) :=
+    IsLocalRing.of_surjective' (eT.symm : K →+* K ⊗[k] R ⧸ m) eT.symm.surjective
   let g : R →ₗ[k] (R ⧸ m) := (Ideal.Quotient.mkₐ k m).toLinearMap
   let f : (m.restrictScalars k) →ₗ[k] R := (m.restrictScalars k).subtype
   have hg : Function.Surjective g := Ideal.Quotient.mkₐ_surjective k m
@@ -144,7 +144,7 @@ private lemma isLocalRing_tensorProduct_of_isAlgClosed
             simpa using hy
           rw [Algebra.TensorProduct.tmul_pow, one_pow, hy0, TensorProduct.tmul_zero]
         have h2 : (a ⊗ₜ[k] (y : R) : K ⊗[k] R) =
-          (a ⊗ₜ[k] (1 : R)) * ((1 : K) ⊗ₜ[k] (y : R)) := by
+          a ⊗ₜ[k] (1 : R) * (1 : K) ⊗ₜ[k] (y : R) := by
           rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
         simp only [LinearMap.lTensor_tmul, f, Submodule.coe_subtype]
         rw [h2]

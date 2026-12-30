@@ -1,7 +1,7 @@
 import Def.Data.List.Slice
-import Lemma.Int.EqSign_1.of.Gt_0
+import Lemma.Int.EqSign_1.Gt_0
 import Lemma.Int.Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0
-import Lemma.Int.Sign.eq.Neg1.of.Lt_0
+import Lemma.Int.Sign.eq.Neg1.Lt_0
 open Int Slice
 
 
@@ -268,7 +268,7 @@ private lemma main
       subst hd₀
       simp [Slice.range] at h
     else if hd : 0 < d then
-      have hsign := EqSign_1.of.Gt_0 hd
+      have hsign := EqSign_1.Gt_0 hd
       match d, hd with
       | Int.ofNat (step + 1), _ =>
         simp only [Slice.range, Int.ofNat_eq_natCast] at h ⊢
@@ -312,7 +312,7 @@ private lemma main
         simp at hd
     else
       have hd' : d < 0 := lt_of_le_of_ne (not_lt.mp hd) (by rintro rfl; exact hd₀ rfl)
-      have hsign := Sign.eq.Neg1.of.Lt_0 hd'
+      have hsign := Sign.eq.Neg1.Lt_0 hd'
       match d, hd' with
       | Int.negSucc step, _ =>
         simp only [Slice.range, Int.negSucc_eq] at h ⊢
@@ -367,7 +367,7 @@ private lemma main
       subst hd₀
       simp [Slice.range] at h_sign ⊢
     else if hd : 0 < d then
-      have hsign := EqSign_1.of.Gt_0 hd
+      have hsign := EqSign_1.Gt_0 hd
       match d, hd with
       | Int.ofNat (step + 1), _ =>
         rw [hsign] at h_sign
@@ -404,7 +404,7 @@ private lemma main
         simp at hd
     else
       have hd' : d < 0 := lt_of_le_of_ne (not_lt.mp hd) (by rintro rfl; exact hd₀ rfl)
-      have hsign := Sign.eq.Neg1.of.Lt_0 hd'
+      have hsign := Sign.eq.Neg1.Lt_0 hd'
       match d, hd' with
       | Int.negSucc step, _ =>
         have h_sign' : x ∈ Slice.range ⟨a, b, (-1 : ℤ)⟩ n := by simpa [hsign] using h_sign

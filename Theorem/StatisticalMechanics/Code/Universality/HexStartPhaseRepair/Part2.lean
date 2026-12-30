@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexStartPhaseRepair.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripIncidenceObstruction.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexStartPhaseRepair.Part2
 
@@ -45,7 +47,7 @@ theorem Fa_eq_hexChi (C : HexFiniteStripBoundaryCore R h0 D P) :
 
 @[simp] theorem ofBoundaryData_Fa
     (B : HexFiniteStripBoundaryData R h0 D P) :
-    (ofBoundaryData B).Fa = B.Fa := rfl
+    (ofBoundaryData B).Fa = B.Fa := by rfl
 
 end HexFiniteStripBoundaryCore
 end StatMech.Universality

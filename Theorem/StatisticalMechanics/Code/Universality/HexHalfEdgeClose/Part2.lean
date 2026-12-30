@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexHalfEdgeClose.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexW2Weight.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexPerScaleBijClose.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexHalfEdgeClose.Part2
@@ -24,13 +26,13 @@ open scoped BigOperators
 @[simp] theorem hhe_halfClass_lower (a : ℂ) (h0 : ℤ) (x : ℝ) (memD memB : List ℤ → Prop)
     (htake hdrop) (d : {ts // memD ts}) :
     ((hhe_halfClass a h0 x memD memB htake hdrop).lower d).1
-      = d.1.take (hexW2_cutPos h0 d.1) := rfl
+      = d.1.take (hexW2_cutPos h0 d.1) := by rfl
 
 
 @[simp] theorem hhe_halfClass_upper (a : ℂ) (h0 : ℤ) (x : ℝ) (memD memB : List ℤ → Prop)
     (htake hdrop) (d : {ts // memD ts}) :
     ((hhe_halfClass a h0 x memD memB htake hdrop).upper d).1
-      = d.1.drop (hexW2_cutPos h0 d.1) := rfl
+      = d.1.drop (hexW2_cutPos h0 d.1) := by rfl
 
 
 theorem hhe_hexZ_chi_div (c : ℕ → ℝ) (a0 : ℂ) (h0 : ℤ)

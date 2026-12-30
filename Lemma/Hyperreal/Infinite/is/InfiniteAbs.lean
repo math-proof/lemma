@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.Infinite.is.InfiniteNeg
-import Lemma.Int.Abs.eq.Neg.of.Lt_0
+import Lemma.Int.Abs.eq.Neg.Lt_0
 import Lemma.Int.EqAbs.is.Ge_0
 open Int Hyperreal
 
@@ -14,7 +14,7 @@ private lemma main
   if h : x ≥ 0 then
     rw [EqAbs.of.Ge_0 h]
   else
-    rw [Abs.eq.Neg.of.Lt_0 (by linarith)]
+    rw [Abs.eq.Neg.Lt_0 (by linarith)]
     rw [InfiniteNeg.is.Infinite]
 
 

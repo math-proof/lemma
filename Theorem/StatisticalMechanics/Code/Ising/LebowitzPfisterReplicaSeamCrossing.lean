@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSeamCrossing
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part6
 public import Theorem.StatisticalMechanics.Code.Sharpness.SimonLieb.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSeamCrossing
@@ -24,17 +28,20 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
+private theorem lpReplicaCurrentLeftEmbedding_apply (x : V) :
+    lpReplicaCurrentLeftEmbedding x = (.inl (.inl x) : LPReplicaCurrentVertex V) := rfl
+
 
 @[simp] theorem lpReplicaCurrentLeft_mem_leftSide (x : V) :
     (.inl (.inl x) : LPReplicaCurrentVertex V) ∈
       lpReplicaCurrentLeftSide := by
-  simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
+  simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding_apply,
     lpReplicaCurrentGhost0]
 
 @[simp] theorem lpReplicaCurrentRight_not_mem_leftSide (x : V) :
     (.inl (.inr x) : LPReplicaCurrentVertex V) ∉
       lpReplicaCurrentLeftSide := by
-  simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
+  simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding_apply,
     lpReplicaCurrentGhost0]
 
 @[simp] theorem lpReplicaCurrentGhost0_mem_leftSide :
@@ -45,7 +52,7 @@ variable {V I : Type*} [Fintype V] [DecidableEq V]
 @[simp] theorem lpReplicaCurrentGhost1_not_mem_leftSide :
     (lpReplicaCurrentGhost1 : LPReplicaCurrentVertex V) ∉
       lpReplicaCurrentLeftSide := by
-  simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
+  simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding_apply,
     lpReplicaCurrentGhost0, lpReplicaCurrentGhost1]
 
 theorem lpReplicaCurrent_mem_leftSide_iff
@@ -55,10 +62,10 @@ theorem lpReplicaCurrent_mem_leftSide_iff
         z = lpReplicaCurrentGhost0 := by
   rcases z with (z | b)
   · rcases z with z | z <;>
-      simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
+      simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding_apply,
         lpReplicaCurrentGhost0]
   · cases b <;>
-      simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
+      simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding_apply,
         lpReplicaCurrentGhost0]
 
 theorem lpReplicaCurrent_not_mem_leftSide_iff
@@ -68,7 +75,7 @@ theorem lpReplicaCurrent_not_mem_leftSide_iff
         z = lpReplicaCurrentGhost1 := by
   rcases z with (z | b)
   · rcases z with z | z <;>
-      simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
+      simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding_apply,
         lpReplicaCurrentGhost1, lpReplicaCurrentGhost0]
   · cases b <;>
       simp [lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,

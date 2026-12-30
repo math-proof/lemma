@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part12
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part15
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part3
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKTorusSweep.Part15
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part14
@@ -80,6 +82,7 @@ def triHexPlanarFiniteStarConnectedComponentEquiv (n : Nat)
     · induction component using SimpleGraph.ConnectedComponent.ind with
       | h v => simp [triHexPlanarFiniteStarVertexComponentLabel]
     · simp [triHexPlanarFiniteStarVertexComponentLabel, z.2]
+      exact congrArg Sum.inr (Subtype.ext rfl)
 
 
 end

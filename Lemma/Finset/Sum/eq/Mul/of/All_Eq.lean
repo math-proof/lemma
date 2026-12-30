@@ -1,5 +1,5 @@
 import Theorem.Data.Set.Sets
-import Lemma.Finset.Sum.eq.SMulCard.of.All_Eq
+import Lemma.Finset.Sum.eq.SMulCard.All_Eq
 open Finset
 
 
@@ -15,7 +15,7 @@ private lemma main
   ∑ i ∈ s, x i = s.card * a := by
 -- proof
   try simp only [Nat.Iio_eq_range, ← Finset.mem_range] at *
-  have := Sum.eq.SMulCard.of.All_Eq h
+  have := Sum.eq.SMulCard.All_Eq h
   simp_all
 
 

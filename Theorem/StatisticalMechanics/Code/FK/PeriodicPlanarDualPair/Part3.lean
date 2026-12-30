@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part4
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarDualPair.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarDualPair.Part2

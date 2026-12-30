@@ -7,7 +7,8 @@ public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.Stack.Unexpander
 public import Def.Tensor.Unexpander
 public import Def.Data.Tensor.Tensor
-public import Def.Data.Tensor.Item
+public import Def.ListNat.ListNat.ListNat
+public import Def.Tensor.Type
 public import Batteries.Data.List.Lemmas
 public import Def.Data.Nat.Nat
 public import Instance.Data.Vector.Vector
@@ -31,7 +32,7 @@ public import Lemma.List.ProdSwap.eq.Prod
 public import Lemma.List.Rotate_Mod.eq.Rotate
 public import Lemma.List.EqPermute
 public import Lemma.List.EqTake.of.LeLength
-public import Lemma.List.Drop.eq.Nil.of.LeLength
+public import Lemma.List.EqDrop.LeLength
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.List.Swap.eq.PermutePermute.of.Lt.GtLength
 public import Lemma.List.Swap.of.Prod.eq.IteGt

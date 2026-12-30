@@ -1,4 +1,3 @@
-import Lemma.Nat.Delta.eq.Ite
 import Lemma.Tensor.GetMulEye_Stack.eq.MulDelta
 import Lemma.Tensor.EqGetT
 open Nat Tensor
@@ -26,17 +25,17 @@ private lemma main
   apply Eq.of.All_EqGetS.fin
   intro j
   conv_lhs => erw [EqGetT.fin]
-  have hL := (GetMulEye_Stack.eq.MulDelta x j i).trans (Tensor.Mul (↑(Bool.toNat (j = i)) : Tensor α []) (id (α := Tensor α []) x[i]))
-  have hR := (GetMulEye_Stack.eq.MulDelta x i j).trans (Tensor.Mul (↑(Bool.toNat (i = j)) : Tensor α []) (id (α := Tensor α []) x[j]))
+  have hL := (GetMulEye_Stack.eq.MulDelta x j i).trans ((↑((j = i : Bool).toNat) : Tensor α []).Mul (id (α := Tensor α []) x[i]))
+  have hR := (GetMulEye_Stack.eq.MulDelta x i j).trans ((↑((i = j : Bool).toNat) : Tensor α []).Mul (id (α := Tensor α []) x[j]))
   simp only [id, M, I] at hL hR ⊢
   refine hL.trans (Eq.trans ?_ hR.symm)
-  have hδ : (↑(Bool.toNat (j = i)) : Tensor α []) = (↑(Bool.toNat (i = j)) : Tensor α []) := by
+  have hδ : (↑((j = i : Bool).toNat) : Tensor α []) = (↑((i = j : Bool).toNat) : Tensor α []) := by
     simp [ Fin.ext_iff, eq_comm]
   rw [hδ]
   if hij : i = j then
     simp [hij]
   else
-    simp [hij, Delta.eq.Ite]
+    simp [hij]
     erw [Nat.cast_zero]
     apply Eq.of.EqDataS
     have hmul : ∀ A B : Tensor α [], (Mul.mul A B).data = A.data * B.data := fun _ _ => rfl
@@ -62,22 +61,22 @@ private lemma ndarray
   apply Eq.of.All_EqGetS.ndarray
   intro j
   conv_lhs => erw [EqGetT.ndarray]
-  have hL := (GetMulEye_Stack.eq.MulDelta.ndarray x j i).trans (Tensor.Mul.ndarray (↑(Bool.toNat (j = i)) : NDArray α []) (id (α := NDArray α []) x[i]))
-  have hR := (GetMulEye_Stack.eq.MulDelta.ndarray x i j).trans (Tensor.Mul.ndarray (↑(Bool.toNat (i = j)) : NDArray α []) (id (α := NDArray α []) x[j]))
+  have hL := (GetMulEye_Stack.eq.MulDelta.ndarray x j i).trans (Tensor.Mul.ndarray (↑((j = i : Bool).toNat) : NDArray α []) (id (α := NDArray α []) x[i]))
+  have hR := (GetMulEye_Stack.eq.MulDelta.ndarray x i j).trans (Tensor.Mul.ndarray (↑((i = j : Bool).toNat) : NDArray α []) (id (α := NDArray α []) x[j]))
   simp only [id, M, I] at hL hR ⊢
   refine hL.trans (Eq.trans ?_ hR.symm)
-  have hδ : (↑(Bool.toNat (j = i)) : NDArray α []) = (↑(Bool.toNat (i = j)) : NDArray α []) := by
+  have hδ : (↑((j = i : Bool).toNat) : NDArray α []) = (↑((i = j : Bool).toNat) : NDArray α []) := by
     simp [ Fin.ext_iff, eq_comm]
   rw [hδ]
   if hij : i = j then
     simp [hij]
   else
-    simp [hij, Delta.eq.Ite]
+    simp [hij]
     apply congrArg NDArray.mk
     funext k
-    change (↑(0 : ℕ) : α) * x[i].data k = (↑(0 : ℕ) : α) * x[j].data k
-    rw [Nat.cast_zero, zero_mul, zero_mul]
+    have h0 : (0 : NDArray α []).data k = 0 := rfl
+    rw [h0, zero_mul, zero_mul]
 
 
 -- created on 2026-09-02
--- updated on 2026-12-23
+-- updated on 2026-12-29

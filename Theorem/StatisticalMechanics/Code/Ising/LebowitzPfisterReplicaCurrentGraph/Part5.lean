@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterFiveCurrentPairing.Part5
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
 open Finset
@@ -31,6 +34,7 @@ theorem lpReplicaCurrentSeamEdge_injective
   · exact hsite (Sum.inl.inj (Sum.inl.inj h.1))
   · exact absurd h.1 (by simp [lpReplicaCurrentLeft, lpReplicaCurrentRight])
 
+open scoped Classical in
 theorem lpReplicaCurrentSeamEdge_mem
     (G : SimpleGraph V) (sites : I -> V) (i : I) :
     lpReplicaCurrentSeamEdge sites i ∈

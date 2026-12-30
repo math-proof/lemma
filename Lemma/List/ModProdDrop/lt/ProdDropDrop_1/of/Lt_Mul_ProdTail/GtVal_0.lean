@@ -1,5 +1,5 @@
 import Lemma.Nat.LtMod.of.Gt_0
-import Lemma.List.Drop.eq.DropDrop__Sub.of.Ge
+import Lemma.List.Drop.eq.DropDrop.Ge
 import Lemma.List.Tail.eq.Drop_1
 import Lemma.List.ProdDrop.gt.Zero.of.GtProd_0
 import Lemma.Nat.Gt_0.of.GtMul
@@ -18,7 +18,7 @@ private lemma main
   simp
   rw [EqAddSub.of.Ge (by linarith)]
   apply LtMod.of.Gt_0
-  rw [Drop.eq.DropDrop__Sub.of.Ge (k := d) (i := 1) (by linarith)]
+  rw [Drop.eq.DropDrop.Ge (k := d) (i := 1) (by linarith)]
   rw [Drop_1.eq.Tail]
   apply ProdDrop.gt.Zero.of.GtProd_0
   apply Gt_0.of.GtMul h_t

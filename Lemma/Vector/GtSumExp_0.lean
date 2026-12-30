@@ -2,7 +2,7 @@ import Instance.Data.Fin.Exp
 import Instance.Data.Vector.Functions
 import Lemma.Real.GtExp_0
 import Lemma.Vector.Sum.eq.Sum_Get
-import Lemma.Finset.Lt0Sum.of.All_Gt_0.Ne_Empty
+import Lemma.Finset.Lt0Sum.All_Gt_0.Ne
 open Exp Vector Finset Real
 
 
@@ -16,7 +16,7 @@ private lemma main
   (exp x).sum > 0 := by
 -- proof
   rw [Sum.eq.Sum_Get]
-  apply Lt0Sum.of.All_Gt_0.Ne_Empty
+  apply Lt0Sum.All_Gt_0.Ne
   .
     apply Ne_Empty.of.Any_In
     aesop
@@ -35,7 +35,7 @@ private lemma Fun
   (exp x).sum > 0 := by
 -- proof
   rw [Function.sum, finsum_eq_sum_of_fintype]
-  apply Lt0Sum.of.All_Gt_0.Ne_Empty (s := Finset.univ)
+  apply Lt0Sum.All_Gt_0.Ne (s := Finset.univ)
   .
     apply Finset.univ_nonempty.ne_empty
   .

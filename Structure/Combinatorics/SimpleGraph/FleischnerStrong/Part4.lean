@@ -46,6 +46,8 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V : Type*} {E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- Two adjacent indexed edges to be traversed consecutively. -/
 structure EdgeTransition where
   /-- First edge of the pass. -/

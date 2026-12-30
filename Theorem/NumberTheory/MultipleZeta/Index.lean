@@ -39,9 +39,9 @@ theorem Index.isAdmissible_iff (index : Index) :
     index.IsAdmissible ↔ MetaMathlibExt.MultipleZeta.IsAdmissible index.entries := by
   rcases index with ⟨_, c⟩
   cases hblocks : c.blocks with
-  | nil => simp [Index.IsAdmissible, Index.entries, IsAdmissible, hblocks]
+  | nil => simp [Index.IsAdmissible, Index.entries, MetaMathlibExt.MultipleZeta.IsAdmissible, hblocks]
   | cons h t =>
-      simp only [Index.IsAdmissible, Index.entries, IsAdmissible, hblocks]
+      simp only [Index.IsAdmissible, Index.entries, MetaMathlibExt.MultipleZeta.IsAdmissible, hblocks]
       constructor
       · intro hh
         refine ⟨hh, fun x hx => c.blocks_pos ?_⟩

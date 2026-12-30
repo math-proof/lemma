@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeMultibondAdapter
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonAffine.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeMultibondAdapter
 open scoped BigOperators symmDiff

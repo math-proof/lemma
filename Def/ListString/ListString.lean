@@ -54,6 +54,7 @@ def List.andRightTokens (list : List String) : List String :=
 middle conjunct of a right-associative triple `A ∧ B ∧ C` (`And.right.left`).
 -/
 def List.andRightLeftTokens (list : List String) : List String :=
+  if let ns :: _ :: "et" :: b :: "et" :: _ :: rest := list then ns :: b :: rest else
   let (pre, rest) := list.splitAtOf
   pre.dropLast.dropLast.dropLast ++ [pre.dropLast.getLast!] ++ rest
 
@@ -62,5 +63,6 @@ def List.andRightLeftTokens (list : List String) : List String :=
 rightmost conjunct of a right-associative triple `A ∧ B ∧ C` (`And.right.right`).
 -/
 def List.andRightRightTokens (list : List String) : List String :=
+  if let ns :: _ :: "et" :: _ :: "et" :: c :: rest := list then ns :: c :: rest else
   let (pre, rest) := list.splitAtOf
   pre.dropLast.dropLast.dropLast ++ [pre.getLast!] ++ rest

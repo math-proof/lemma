@@ -1,5 +1,5 @@
 import Lemma.Nat.OfNat.eq.Cast
-import Lemma.Int.Div.eq.FloorDiv.of.Gt_0
+import Lemma.Int.Div.eq.FloorDiv.Gt_0
 open Int Nat
 
 
@@ -13,7 +13,7 @@ private lemma main
   n / d = ⌊n / (d : α)⌋ := by
 -- proof
   have hd : (d : ℤ) > 0 := by exact_mod_cast h
-  simp [Div.eq.FloorDiv.of.Gt_0 (α := α) hd]
+  simp [Div.eq.FloorDiv.Gt_0 (α := α) hd]
 
 
 -- created on 2025-03-17

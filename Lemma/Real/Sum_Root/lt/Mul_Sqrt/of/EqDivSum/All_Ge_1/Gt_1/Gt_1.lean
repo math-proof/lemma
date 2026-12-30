@@ -5,8 +5,8 @@ import Lemma.Nat.Gt.of.Ge.Gt
 import Lemma.Finset.All.All
 import Lemma.Finset.All_And.All.All
 import Lemma.Real.All_LeRoot_Sqrt.of.All_Ge_1
-import Lemma.Finset.LtSumS.of.Any_Lt.All_Le
-import Lemma.Finset.Sum.eq.Add_Sum.of.Gt_0
+import Lemma.Finset.LtSumS.Any_Lt.All_Le
+import Lemma.Finset.Sum.eq.Add_Sum.Gt_0
 import Lemma.Int.CoeSub.eq.SubCoeS
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 import Lemma.Real.Sum_Sqrt.le.Mul_Sqrt.of.EqDivSum.All_Ge_1.Ne_0
@@ -38,7 +38,7 @@ private lemma main
     rw [Finset.mem_Ico] at h_In
     apply Lt.of.Lt.Le
     .
-      apply LtSumS.of.Any_Lt.All_Le h_All
+      apply LtSumS.Any_Lt.All_Le h_All
       use i
       constructor
       ·
@@ -66,10 +66,10 @@ private lemma main
     have h_All_Eq_Root := All_Eq.All_Eq.bin (f := f) h_All_Eq
     simp only [f] at h_All_Eq_Root
     let f := fun i : ℕ => (x i) ^ (1 / (i + 2) : ℝ)
-    have h_Eq_Sum := Sum.eq.Add_Sum.of.Gt_0 (x := f) (by linarith [h₀])
+    have h_Eq_Sum := Sum.eq.Add_Sum.Gt_0 (x := f) (by linarith [h₀])
     simp only [f, EqCast_0'0, EqAdd0] at h_Eq_Sum
     rw [Root_2.eq.Sqrt] at h_Eq_Sum
-    have h_Eq_Sum' := Sum.of.All_Eq h_All_Eq_Root
+    have h_Eq_Sum' := Sum.All_Eq h_All_Eq_Root
     simp only [Pow1.eq.One] at h_Eq_Sum'
     have h_Eq_Sub : ∑ x ∈ Finset.Ico 1 n, (1 : ℝ) = n - 1 := by
       norm_cast
@@ -84,8 +84,8 @@ private lemma main
     simp only [Add_Sub.eq.SubAdd] at h_Eq_Sum
     norm_cast at ⊢ h_Eq_Sum
     rw [h_Eq_Sum]
-    have h_Eq_Sum_1 := Sum.of.All_Eq h_All_Eq
-    have h_Eq_Sum := Sum.eq.Add_Sum.of.Gt_0 (x := x) (by linarith [h₀])
+    have h_Eq_Sum_1 := Sum.All_Eq h_All_Eq
+    have h_Eq_Sum := Sum.eq.Add_Sum.Gt_0 (x := x) (by linarith [h₀])
     rw [h_Eq_Sum_1] at h_Eq_Sum
     rw [h_Eq_Sub] at h_Eq_Sum
     rw [Add_Sub.eq.SubAdd] at h_Eq_Sum

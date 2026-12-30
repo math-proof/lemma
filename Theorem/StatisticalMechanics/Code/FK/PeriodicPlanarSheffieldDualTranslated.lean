@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTranslated
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTransverse.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldTransverseAssembly
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldDualTranslated
 open MeasureTheory Set SimpleGraph

@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part11
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part12
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneTranslation
+import all Def.StatisticalMechanics.Code.Foundations.Ergodicity
+import all Def.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
+import all Def.StatisticalMechanics.Code.Lattice.PlanarTopology
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneEscape.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneTranslation
 open Filter MeasureTheory Set SimpleGraph

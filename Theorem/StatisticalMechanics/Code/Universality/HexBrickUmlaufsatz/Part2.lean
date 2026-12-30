@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBrickUmlaufsatz.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Onsager.GeneralUmlaufsatz
 public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part18

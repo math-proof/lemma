@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part4
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
@@ -27,12 +30,12 @@ variable {V W : Type*} [DecidableEq V] [DecidableEq W]
 
 @[simp] theorem PeriodicPlaneEmbedding.walkArc_nil
     (E : PeriodicPlaneEmbedding P) (x : V) :
-    E.walkArc (.nil : P.graph.Walk x x) = Path.refl _ := rfl
+    E.walkArc (.nil : P.graph.Walk x x) = Path.refl _ := by rfl
 
 @[simp] theorem PeriodicPlaneEmbedding.walkArc_cons
     (E : PeriodicPlaneEmbedding P) {x y z : V}
     (hxy : P.graph.Adj x y) (p : P.graph.Walk y z) :
-    E.walkArc (p.cons hxy) = (E.edgeArc hxy).trans (E.walkArc p) := rfl
+    E.walkArc (p.cons hxy) = (E.edgeArc hxy).trans (E.walkArc p) := by rfl
 
 
 theorem PeriodicPlaneEmbedding.mem_walkArc_range_cases

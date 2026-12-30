@@ -119,7 +119,7 @@ theorem Series.converges_of_permute_nonneg {a:ℕ → ℝ} (ha: (a:Series).nonne
   linarith [ciSup_le hSL', ciSup_le hTL]
 
 open Filter in
-private theorem Series.nat_convergesTo_iff (a : ℕ → ℝ) (L : ℝ) :
+theorem Series.nat_convergesTo_iff (a : ℕ → ℝ) (L : ℝ) :
     (a : Series).convergesTo L ↔
       Tendsto (fun n => ∑ i ∈ Finset.range n, a i) atTop (nhds L) := by
   unfold convergesTo
@@ -129,23 +129,23 @@ private theorem Series.nat_convergesTo_iff (a : ℕ → ℝ) (L : ℝ) :
   simp only [Function.comp_def, h]
   exact tendsto_add_atTop_iff_nat (f := fun n => ∑ i ∈ Finset.range n, a i) 1
 
-set_option maxHeartbeats 600000 in
+theorem Series.nat_absConverges_iff (b : ℕ → ℝ) : (b : Series).absConverges ↔ Summable b := by
+  have heq : (b : Series).abs = (fun n => |b n| : Series) := by
+    ext n <;> simp [Series.abs]
+    split <;> simp_all
+  rw [absConverges, heq, ← summable_abs_iff]
+  exact exists_congr fun L => (nat_convergesTo_iff (fun n => |b n|) L).trans
+    (hasSum_iff_tendsto_nat_of_nonneg (fun n => abs_nonneg (b n)) L).symm
+
 theorem Series.absConverges_of_permute {a : ℕ → ℝ} (ha : (a : Series).absConverges)
     {f : ℕ → ℕ} (hf : Function.Bijective f) :
     (fun n ↦ a (f n) : Series).absConverges ∧
       (a : Series).sum = (fun n ↦ a (f n) : Series).sum := by
-  have habs (b : ℕ → ℝ) : (b : Series).absConverges ↔ Summable (fun n => |b n|) := by
-    have heq : (b : Series).abs = (fun n => |b n| : Series) := by
-      ext n <;> simp [Series.abs, Series.mk'] <;> split <;> simp_all
-    rw [absConverges, heq]
-    exact exists_congr fun L => (nat_convergesTo_iff (fun n => |b n|) L).trans
-      (hasSum_iff_tendsto_nat_of_nonneg (fun n => abs_nonneg (b n)) L).symm
+  have hs := (nat_absConverges_iff a).mp ha
   let e := Equiv.ofBijective f hf
-  have hs := (habs a).mp ha
-  refine ⟨(habs (fun n => a (f n))).mpr (e.summable_iff.mpr hs), ?_⟩
-  have h : Summable a := summable_abs_iff.mp hs
-  have h' : HasSum (fun n => a (f n)) (∑' n, a n) := e.hasSum_iff.mpr h.hasSum
-  exact (sum_of_converges ((nat_convergesTo_iff a _).mpr h.hasSum.tendsto_sum_nat)).trans
+  refine ⟨(nat_absConverges_iff (fun n => a (f n))).mpr (e.summable_iff.mpr hs), ?_⟩
+  have h' : HasSum (fun n => a (f n)) (∑' n, a n) := e.hasSum_iff.mpr hs.hasSum
+  exact (sum_of_converges ((nat_convergesTo_iff a _).mpr hs.hasSum.tendsto_sum_nat)).trans
     (sum_of_converges ((nat_convergesTo_iff (fun n => a (f n)) _).mpr h'.tendsto_sum_nat)).symm
 
 end Chapter7

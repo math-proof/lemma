@@ -1,4 +1,4 @@
-import Lemma.Finset.Sum.of.All_Eq
+import Lemma.Finset.Sum.All_Eq
 import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 open Finset
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   ∑ i : Fin n, x[i] = ∑ i : Fin n, y[i] := by
 -- proof
-  apply Sum.of.All_Eq
+  apply Sum.All_Eq
   intro i _
   exact h i
 

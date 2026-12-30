@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose.Part3
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKMixingClose
 public import Theorem.StatisticalMechanics.Code.FK.CylinderDecayClose.Part6

@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part7
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFinite.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFinite.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingMass.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.EpsToZeroLattice
@@ -31,7 +40,7 @@ theorem sctEdgeCutMass_mk (d : ℕ) (beta h : ℝ) (n : ℕ)
     (x y : sctBox d n) :
     sctEdgeCutMass d beta h n s(x, y) =
       sctOrientedCutMass d beta h n x y +
-        sctOrientedCutMass d beta h n y x := rfl
+        sctOrientedCutMass d beta h n y x := by rfl
 
 
 theorem sctOrientedCutMass_to_origin_zero {d n : ℕ} (beta h : ℝ)

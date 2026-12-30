@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCutParity.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaBound.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching.Part3
@@ -136,7 +144,7 @@ theorem lpReplica_sourcePairDisconnSum_offdiag_eq_sum_toggled
         (lpReplicaCurrentGhost0 : LPReplicaCurrentVertex V)
         lpReplicaCurrentGhost1)
     ∅ k P
-  simpa only [P, bot_symmDiff] using htoggle
+  simpa only [P, ← Finset.bot_eq_empty, bot_symmDiff] using htoggle
 
 end
 end StatMech.Ising

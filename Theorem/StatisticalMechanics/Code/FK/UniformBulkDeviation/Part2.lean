@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose.Part4
+import all Def.StatisticalMechanics.Code.FK.UniformBulkDeviation
+import all Def.StatisticalMechanics.Code.FK.UniformBulkDeviation.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredPressureDeriv.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.SpatialCollapse
 public import Theorem.StatisticalMechanics.Code.FK.OneSidedContinuity

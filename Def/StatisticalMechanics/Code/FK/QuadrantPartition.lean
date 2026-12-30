@@ -40,12 +40,12 @@ noncomputable def qp_comapIsoOfRangeEq {V W : Type*} (f : V → U) (g : W → U)
     (hf : Function.Injective f) (hg : Function.Injective g) (hr : Set.range f = Set.range g) :
     K₀.comap f ≃g K₀.comap g where
   toEquiv :=
-    (Equiv.ofInjective f hf).trans ((Equiv.setCongr hr).trans (Equiv.ofInjective g hg).symm)
+    (Equiv.ofInjective f hf).trans ((Equiv.subtypeEquivRight (fun x => Set.ext_iff.mp hr x)).trans (Equiv.ofInjective g hg).symm)
   map_rel_iff' := by
     intro a b
     simp only [comap_adj, Equiv.trans_apply]
     have key : ∀ z : V,
-        g ((Equiv.ofInjective g hg).symm ((Equiv.setCongr hr) ((Equiv.ofInjective f hf) z))) = f z :=
+        g ((Equiv.ofInjective g hg).symm ((Equiv.subtypeEquivRight (fun x => Set.ext_iff.mp hr x)) ((Equiv.ofInjective f hf) z))) = f z :=
       fun z => by rw [Equiv.apply_ofInjective_symm hg]; rfl
     rw [key a, key b]
 

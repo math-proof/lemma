@@ -1,7 +1,7 @@
-import Lemma.List.All_Eq_HeadD.of.IsConstant
+import Lemma.List.All_Eq_HeadD
 import Lemma.List.IsConstantTail.of.IsConstant
 import Lemma.List.Expr.in.Cons
-import Lemma.List.EqCons_Tail.of.NeLength_0
+import Lemma.List.EqCons_Tail.NeLength_0
 open List
 
 

@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CToOne.Part2
+import all Def.StatisticalMechanics.Code.Ising.Gibbs
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part7
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.DeltaBound
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.HcovAssembly.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFinite.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part8
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingMass.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.EpsToZeroLattice
@@ -68,7 +79,7 @@ theorem sct_normalizedDeltaSelfLowerMass_eq_orientedCutMass
   by_cases ho : sctBoxOrigin d n ∈ T <;> by_cases hy : y ∉ T
   · simp only [ho, hy, not_false_eq_true, and_self, and_true, if_true]
     have hc : corrOriginInner d beta (sctCutSites T) (sctBoxOrigin d n).1 = 1 := by
-      simpa using sct_corrOriginInner_origin beta T ho
+      exact sct_corrOriginInner_origin beta T ho
     rw [hc, one_mul]
   · simp [ho, hy]
   · simp [ho, hy]

@@ -1,5 +1,5 @@
 import Lemma.Nat.Le_Sub_1.of.Lt
-import Lemma.Int.Sign.eq.Neg1.of.Lt_0
+import Lemma.Int.Sign.eq.Neg1.Lt_0
 import Lemma.Set.In_Icc.is.Le.Le
 import Lemma.Int.FDiv.eq.FloorDiv
 import Lemma.Int.Le_Sub.is.LeAdd
@@ -41,11 +41,11 @@ private lemma main
     have := Lt.of.In_Ico this
     linarith
   ·
-    have := FMod.le.Zero.of.Lt_0 h₁ n
+    have := LeFmod.Lt_0 h₁ n
     have := Lt.of.Le.Ne this h₀
     have := Le_Sub_1.of.Lt this
     simp at this
-    rwa [← Sign.eq.Neg1.of.Lt_0 h₁] at this
+    rwa [← Sign.eq.Neg1.Lt_0 h₁] at this
 
 
 -- created on 2025-03-30

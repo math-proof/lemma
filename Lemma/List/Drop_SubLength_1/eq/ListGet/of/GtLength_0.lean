@@ -1,5 +1,5 @@
 module
-public import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+public import Lemma.List.Drop.eq.Cons_Drop_Add_1.GtLength
 public import Lemma.List.Drop.eq.Nil
 open List Nat
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   s.drop (s.length - 1) = [s[s.length - 1]'(Nat.sub_one_lt (Nat.ne_of_gt h))] := by
 -- proof
-  rw [Drop.eq.Cons_Drop_Add_1.of.GtLength (by simp_all)]
+  rw [Drop.eq.Cons_Drop_Add_1.GtLength (by simp_all)]
   rw [EqAddSub.of.Ge (by linarith)]
   rw [Drop.eq.Nil]
 

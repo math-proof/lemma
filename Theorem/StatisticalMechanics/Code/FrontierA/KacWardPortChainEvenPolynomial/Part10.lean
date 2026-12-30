@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part11
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part27
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part28
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part32
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStar.Part4
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part11

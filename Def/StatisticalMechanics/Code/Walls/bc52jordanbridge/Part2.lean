@@ -36,6 +36,7 @@ variable {d : ℕ}
 
 namespace Bc52Witness
 
+@[expose]
 def thetaG : SimpleGraph (Fin 4) := SimpleGraph.fromRel thetaRel
 
 end Bc52Witness

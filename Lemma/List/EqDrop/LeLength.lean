@@ -1,0 +1,18 @@
+module
+public import Initialize.Tactic.Attr.Basic
+public section
+
+
+@[path]
+private lemma main
+  {s : List α}
+-- given
+  (h : s.length ≤ i) :
+-- imply
+  s.drop i = [] := by
+-- proof
+  simp [h]
+
+
+-- created on 2025-06-07
+-- updated on 2026-11-29

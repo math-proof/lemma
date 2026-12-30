@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexContourDefs
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripNormalizedBoundary.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryPhases.Part2
 

@@ -1,4 +1,4 @@
-import Lemma.Int.AddToNat.eq.ToNatAdd.of.Gt_0
+import Lemma.Int.AddToNat.eq.ToNatAdd.Gt_0
 import Lemma.Nat.EqMax.of.Gt
 import Lemma.List.Permute.eq.AppendRotateTake___Drop.of.EqVal_0
 open List Int Nat
@@ -15,7 +15,7 @@ private lemma main
   s.permute i d = (s.take (d + 1).toNat).rotate 1 ++ s.drop (d + 1).toNat := by
 -- proof
   have := Permute.eq.AppendRotateTake___Drop.of.EqVal_0 h_i d.toNat
-  rw [AddToNat.eq.ToNatAdd.of.Gt_0 (by linarith)] at this
+  rw [AddToNat.eq.ToNatAdd.Gt_0 (by linarith)] at this
   simp [EqMax.of.Gt h_d] at this
   rw [← this]
 

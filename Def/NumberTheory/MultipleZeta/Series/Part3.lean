@@ -6,7 +6,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Theorem.NumberTheory.MultipleZeta.Index.Part2
 public import Theorem.Nat.MultipleZeta.Index
-public import Abbrev.NumberTheory.MultipleZeta.Series.Part2
+public import Def.NumberTheory.MultipleZeta.Series.Part2
+public import Abbrev.MultipleZeta.Type.Nat
 
 @[expose] public section
 

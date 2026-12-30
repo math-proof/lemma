@@ -21,7 +21,7 @@ def Tensor.det [CommRing α] (X : Tensor α s) : Tensor α (s.take (s.length - 2
         apply congrArg (Tensor α)
         calc
           _ = s[0] :: s.tail.take (s.tail.length - 2) := by
-            rw [HeadD.eq.Get_0.of.GtLength_0 (Nat.zero_lt_of_lt h_s) 1]
+            rw [HeadD.eq.Get_0.GtLength_0 (Nat.zero_lt_of_lt h_s) 1]
           _ = s[0] :: s.tail.take (s.length - 2 - 1) := by
             congr 1
             rw [length_tail, Nat.sub_sub, Nat.sub_sub]
@@ -53,7 +53,7 @@ def NDArray.det [CommRing α] (X : NDArray α s) : NDArray α (s.take (s.length 
         apply congrArg (NDArray α)
         calc
           _ = s[0] :: s.tail.take (s.tail.length - 2) := by
-            rw [HeadD.eq.Get_0.of.GtLength_0 (Nat.zero_lt_of_lt h_s) 1]
+            rw [HeadD.eq.Get_0.GtLength_0 (Nat.zero_lt_of_lt h_s) 1]
           _ = s[0] :: s.tail.take (s.length - 2 - 1) := by
             congr 1
             rw [length_tail, Nat.sub_sub, Nat.sub_sub]

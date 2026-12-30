@@ -20,7 +20,7 @@ noncomputable def rowZero
   (N : ℕ)
   [NeZero N]
   (v : Fin 2 → ZMod N)
-  (hv : v 0 = 0) (n : ℤ) : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v} :=
+  (hv : v 0 = 0) (n : ℤ) : {x : Fin 2 → ℤ // (↑ : ℤ → ZMod N) ∘ x = v} :=
   ⟨![0, ((v 1).val : ℤ) + N * n], by
     funext i
     fin_cases i
@@ -69,13 +69,13 @@ private lemma  vert_mem_verticalStrip (n : ℕ) : vert n ∈ verticalStrip 0 1 :
 
 private lemma  norm_eisSummand_le_of_mem_verticalStrip {k : ℤ} (hk : 0 ≤ k) (x : Fin 2 → ℤ)
   {A B : ℝ} (hB : 0 < B) {z : ℍ} (hz : z ∈ verticalStrip A B) :
-  ‖eisSummand k x z‖ ≤ r ⟨⟨A, B⟩, hB⟩ ^ (-k : ℝ) * ‖x‖ ^ (-k) := by
+  ‖eisSummand k x z‖ ≤ r ⟨⟨A, B⟩, hB⟩ ^ (-k : ℝ) * ‖x‖ ^ -k := by
   have hk' : (0 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
   simpa only [eisSummand, one_div, ← zpow_neg, norm_zpow, ← Real.rpow_intCast, Int.cast_neg] using
     summand_bound_of_mem_verticalStrip hk' x hB hz
 
 private lemma  eisSummand_of_apply_zero_eq_zero (k : ℤ) {x : Fin 2 → ℤ} (hx : x 0 = 0) (z : ℍ) :
-  eisSummand k x z = ((x 1 : ℤ) : ℂ) ^ (-k) := by
+  eisSummand k x z = ((x 1 : ℤ) : ℂ) ^ -k := by
   simp [eisSummand, hx]
 
 private lemma  tendsto_eisSummand_vert {k : ℤ} (hk : 0 < k) {x : Fin 2 → ℤ} (hx : x 0 ≠ 0) :
@@ -115,7 +115,7 @@ private lemma  rowZero_injective
   (v : Fin 2 → ZMod N)
   (hv : v 0 = 0) : Function.Injective (rowZero N v hv) := by
   intro a b h
-  have h1 := congr_arg (fun x : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v} ↦ x.1 1) h
+  have h1 := congr_arg (fun x : {x : Fin 2 → ℤ // (↑ : ℤ → ZMod N) ∘ x = v} ↦ x.1 1) h
   simp only [rowZero_apply_one, add_right_inj] at h1
   exact Int.eq_of_mul_eq_mul_left (by exact_mod_cast NeZero.ne N) h1
 
@@ -123,7 +123,7 @@ private lemma  exists_rowZero_eq
   (N : ℕ)
   [NeZero N]
   (v : Fin 2 → ZMod N)
-  {x : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v}} (hx : x.1 0 = 0) :
+  {x : {x : Fin 2 → ℤ // (↑ : ℤ → ZMod N) ∘ x = v}} (hx : x.1 0 = 0) :
   ∃ (hv : v 0 = 0) (n : ℤ), rowZero N v hv n = x := by
   have h0 : v 0 = 0 := by
     have := congr_fun x.2 0
@@ -146,16 +146,16 @@ private lemma  qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
   (N : ℕ) [NeZero N] (k : ℕ) (hk : 3 ≤ k) (v : Fin 2 → ZMod N)
   (G : ModularForm (CongruenceSubgroup.Gamma N : Subgroup (GL (Fin 2) ℝ)) (k : ℤ))
   (hG : ∀ τ : UpperHalfPlane,
-    G τ = ∑' x : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v}, EisensteinSeries.eisSummand (k : ℤ) x.1 τ) :
+    G τ = ∑' x : {x : Fin 2 → ℤ // (↑ : ℤ → ZMod N) ∘ x = v}, EisensteinSeries.eisSummand (k : ℤ) x.1 τ) :
   (UpperHalfPlane.qExpansion (N : ℝ) (⇑G)).coeff 0 =
     if v 0 = 0 then ∑' n : ℤ, 1 / ((((v 1).val : ℕ) : ℂ) + (N : ℂ) * (n : ℂ)) ^ k else 0 := by
-  let g : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v} → ℂ :=
-    fun x ↦ if x.1 0 = 0 then ((x.1 1 : ℤ) : ℂ) ^ (-(k : ℤ)) else 0
+  let g : {x : Fin 2 → ℤ // (↑ : ℤ → ZMod N) ∘ x = v} → ℂ :=
+    fun x ↦ if x.1 0 = 0 then ((x.1 1 : ℤ) : ℂ) ^ -(k : ℤ) else 0
   have hk' : (2 : ℝ) < ((k : ℤ) : ℝ) := by
     have : (3 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
     push_cast
     linarith
-  have p_sum : Summable fun x : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v} ↦ ‖x.val‖ ^ (-(k : ℤ)) :=
+  have p_sum : Summable fun x : {x : Fin 2 → ℤ // (↑ : ℤ → ZMod N) ∘ x = v} ↦ ‖x.val‖ ^ -(k : ℤ) :=
     mod_cast (summable_one_div_norm_rpow hk').subtype _
   have hlim : Tendsto (fun n ↦ G (vert n)) atTop (𝓝 (∑' x, g x)) := by
     simp only [hG]
@@ -190,7 +190,7 @@ private lemma  qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
     push_cast
     rfl
   ·
-    have hg : ∀ x : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v}, g x = 0 := by
+    have hg : ∀ x : {x : Fin 2 → ℤ // (↑ : ℤ → ZMod N) ∘ x = v}, g x = 0 := by
       intro x
       refine ite_eq_right fun hx0 ↦ hv ?_
       obtain ⟨hv', -, -⟩ := exists_rowZero_eq N v hx0
@@ -204,7 +204,7 @@ private lemma main
   {G : ModularForm (CongruenceSubgroup.Gamma N : Subgroup (GL (Fin 2) ℝ)) (k : ℤ)}
 -- given
   (hk : 3 ≤ k)
-  (hG : ∀ τ : UpperHalfPlane, G τ = ∑' x : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v}, EisensteinSeries.eisSummand (k : ℤ) x.1 τ) :
+  (hG : ∀ τ : UpperHalfPlane, G τ = ∑' x : {x : Fin 2 → ℤ // (↑ : ℤ → ZMod N) ∘ x = v}, EisensteinSeries.eisSummand (k : ℤ) x.1 τ) :
 -- imply
   (UpperHalfPlane.qExpansion (N : ℝ) (⇑G)).coeff 0 =
       if v 0 = 0 then ∑' n : ℤ, 1 / ((((v 1).val : ℕ) : ℂ) + (N : ℂ) * (n : ℂ)) ^ k else 0 :=

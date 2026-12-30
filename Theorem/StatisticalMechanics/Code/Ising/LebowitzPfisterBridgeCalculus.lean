@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GHSLebowitz
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterBridgeCalculus
 public import Theorem.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part11
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterBridgeCalculus
 open Finset Filter

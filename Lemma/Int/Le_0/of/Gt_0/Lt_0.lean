@@ -1,5 +1,5 @@
 import Lemma.Nat.Le.of.Lt
-import Lemma.Int.Lt_0.of.Gt_0.Lt_0
+import Lemma.Nat.LtMul.Lt_0.Gt_0
 open Nat Int
 
 
@@ -16,7 +16,7 @@ private lemma main
   x * y ≤ 0 := by
 -- proof
   apply Le.of.Lt
-  apply Lt_0.of.Gt_0.Lt_0 h₀ h₁
+  apply LtMul.Lt_0.Gt_0 h₀ h₁
 
 
 -- created on 2025-03-24

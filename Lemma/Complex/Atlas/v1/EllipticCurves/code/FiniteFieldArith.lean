@@ -1,6 +1,23 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.EllipticCurves.code.FiniteFieldArith.Part3
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.RingTheory.EuclideanDomain
+import Mathlib.FieldTheory.Perfect
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Nat.Bits
+import Mathlib.Data.Nat.Size
+import Mathlib.Data.Nat.Log
+import Mathlib.Tactic
+import Mathlib.Analysis.Asymptotics.Defs
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Def.v1.Atlas.EllipticCurves.code.FiniteFields.Part5
+import Theorem.Complex.Atlas.v1.EllipticCurves.code.FiniteFields
+import Mathlib.FieldTheory.Finite.Extension
+import Def.v1.Atlas.EllipticCurves.code.FiniteFieldArith.Part3
+import Structure.FiniteFieldArith.Polynomial.IsDistinctDegreeFactorization.Eq_Prod_Hs.All_FunctionIrreducible_ImpDvd_Hs_EqNatDegree_AddVal_1.All_OrEqHs_1Squarefree.All_Function_IsCoprimeHsS
 open Polynomial FiniteFieldArith LongDivision
 open Classical
 

@@ -1,4 +1,9 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.AdditiveGluing
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part2
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part7
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part8
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.AdditiveGluing.Part9
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -46,7 +51,7 @@ theorem qp_block_fkZ (d K : ℕ) (s : Fin d → Bool) (p q : ℝ) :
     (by intro y
         show (((qp_quadφ d K s y).1 : boxVerts d (2 * K + 1)) : Site d) = (y : Site d) + qp_vshift d K s
         funext i; rfl) p q
-  convert key using 2
+  exact key
 
 
 end BoxGeom

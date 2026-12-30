@@ -1,6 +1,9 @@
 module
+import all Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
+import all Def.v1.Atlas.Buildings.code.Building.InfinityConstruction
 public import Theorem.v1.Atlas.Buildings.code.Building.Infinity
-public import Structure.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part2
+public import Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part4
+public import Structure.AffineBuilding.BuildingAtInfinity.IsSimplicialComplex.All_Imp_Any_NonemptyOrderIsoWithBotFacePoset_MdSimplices_FinsetFin.All_ImpIn_SimplicesImp_Any_And_And_And_All_Function_Function_FunctionIsFaceS_Md
 set_option maxHeartbeats 3200000
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
@@ -17,7 +20,8 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-variable {V : Type} [DecidableEq V]
+open scoped Classical
+variable {V : Type}
 
 
 namespace AffineBuilding

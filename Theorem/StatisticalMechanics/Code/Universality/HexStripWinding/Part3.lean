@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexStripWinding.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraHeading
@@ -27,11 +29,11 @@ open scoped BigOperators Real
 
 @[simp] theorem hexStripWinding_toWindingBound_H (inRegion : ℂ → Prop) (a : ℂ) (h0 : ℤ) (z : ℂ)
     (S : HexStripWinding inRegion a h0 z) (hsideExit) :
-    (hexStripWinding_toWindingBound inRegion a h0 z S hsideExit).H = S.H := rfl
+    (hexStripWinding_toWindingBound inRegion a h0 z S hsideExit).H = S.H := by rfl
 
 @[simp] theorem hexStripWinding_toWindingBound_w (inRegion : ℂ → Prop) (a : ℂ) (h0 : ℤ) (z : ℂ)
     (S : HexStripWinding inRegion a h0 z) (hsideExit) :
-    (hexStripWinding_toWindingBound inRegion a h0 z S hsideExit).w = S.w := rfl
+    (hexStripWinding_toWindingBound inRegion a h0 z S hsideExit).w = S.w := by rfl
 
 
 end StatMech.Universality

@@ -3,6 +3,7 @@
 module
 
 public import Def.CPythonListsort.Code.Assembly.BinarysortSafety.Part2
+public import Structure.CPythonListsort.Code.Assembly.BinarysortSafety.Part5
 public import Def.CPythonListsort.Code.Assembly.Order.Part4
 public import Def.CPythonListsort.Code.Correctness.SortSliceRange
 public import Mathlib.Data.List.InsertIdx
@@ -55,7 +56,7 @@ structure BinarysortCorrectnessPost
     (state : MergeState (Occurrence alpha) nu)
     (before : SortSlice (Occurrence alpha) nu)
     (base n ok : Nat) (result : BinarysortResult (Occurrence alpha) nu) : Prop where
-  safety : BinarysortSafetyPost state before (Int.ofNat base) n ok result
+  safety : BinarysortTraceSafe.BinarysortSafetyPost state before (Int.ofNat base) n ok result
   sorted : Sorted (occurrenceComparator lt)
     (sortSliceRangeKeys result.slice base n)
   stable : StableOccurrencePermutation lt canonical

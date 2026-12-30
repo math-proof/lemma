@@ -35,7 +35,7 @@ private lemma ndarray
     apply ndarray_data_injective
     funext k
     fin_cases k
-    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, List.tail_cons,
+    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, NDArray.toVector, List.tail_cons,
       List.prod_cons, List.prod_nil]
   rw [← hget (X ⬝ᵥ Y) i j]
   apply Eq.trans (GetDot.eq.Sum_MulGetS.ndarray X Y i j)
@@ -47,4 +47,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-05
--- updated on 2026-12-29
+-- updated on 2026-12-30

@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part18
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part19
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part20
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part21
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part22
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part24
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part25
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part5
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveTau
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4

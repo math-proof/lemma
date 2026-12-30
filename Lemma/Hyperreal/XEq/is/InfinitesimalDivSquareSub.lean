@@ -41,7 +41,7 @@ private lemma main
         have := NotInfinitesimalSub.of.Infinitesimal.Ne_0 h_ab_div (by simp) (r := 1)
         contradiction
       else
-        have h := EqSt.of.InfinitesimalSub h_ab
+        have h := EqStdPart h_ab
         rw [DivSquareSub.eq.Sub1DivAddS]
         rw [InfinitesimalSub.comm]
         apply InfinitesimalSub.of.EqSt.NotInfinite
@@ -73,7 +73,7 @@ private lemma main
         simp [h_b]
         rw [DivSquareSub.eq.Sub1DivAddS] at h
         rw [InfinitesimalSub.comm] at h
-        have h := EqSt.of.InfinitesimalSub h
+        have h := EqStdPart h
         have h := StDiv.eq.One.of.InfinitesimalDivSquareSub.NotInfinitesimal.NotInfinitesimal h_a h_b h
         apply InfinitesimalSub.of.EqSt.NotInfinite _ h
         apply NotInfinite.of.NeSt_0

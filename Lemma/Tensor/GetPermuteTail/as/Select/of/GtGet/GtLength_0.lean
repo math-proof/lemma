@@ -152,7 +152,7 @@ private lemma main
           ·
             simp
             rw [LengthSlice.eq.ProdTake.of.GtGet.GtLength _ h_k]
-            rw [Drop.eq.Nil.of.LeLength (by grind)]
+            rw [EqDrop.LeLength (by grind)]
             simp
             rw [TailRotate.eq.DropLast.of.GtLength_0 (by omega)]
             rw [DropLast.eq.Take_SubLength_1]
@@ -203,7 +203,7 @@ private lemma ndarray
           (⟨↑k, ↑(s.take (s.length - 1 + 1)).prod, ↑s[s.length - 1]⟩ : Slice).length (s.take (s.length - 1 + 1)).prod * (s.drop (s.length - 1 + 1)).prod := by
           simp
           rw [LengthSlice.eq.ProdTake.of.GtGet.GtLength _ h_k]
-          rw [Drop.eq.Nil.of.LeLength (by grind)]
+          rw [EqDrop.LeLength (by grind)]
           simp
           rw [TailRotate.eq.DropLast.of.GtLength_0 (by omega)]
           rw [DropLast.eq.Take_SubLength_1]

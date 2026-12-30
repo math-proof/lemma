@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc37armadj.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc37armadj.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc38acyclic.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5

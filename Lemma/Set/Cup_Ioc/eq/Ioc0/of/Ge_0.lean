@@ -1,6 +1,6 @@
 import Lemma.Finset.Cup_Ioc.eq.Ioc0
 import Lemma.Set.CupRange.eq.CupIco
-import Lemma.Int.EqToNat.of.Ge_0
+import Lemma.Int.EqToNat.Ge_0
 import Lemma.Set.Cup.of.All_Eq
 import Lemma.Int.CoeCoe.eq.Coe
 open Set Int Finset
@@ -18,16 +18,16 @@ private lemma main
   have h_n := Cup_Ioc.eq.Ioc0 (R := R)
   specialize h_n n.toNat
   rw [CupRange.eq.CupIco] at h_n
-  rw [EqToNat.of.Ge_0 h] at h_n
+  rw [EqToNat.Ge_0 h] at h_n
   have h_all : ∀ k ∈ Set.Ico 0 n, Ioc (k.toNat : R) (k.toNat + 1) = Ioc (k : R) (k + 1) := by
     intro k hk
     simp_all
     rw [Coe.eq.CoeCoe k.toNat]
-    rw [EqToNat.of.Ge_0]
+    rw [EqToNat.Ge_0]
     aesop
   rw [Cup.of.All_Eq.set h_all] at h_n
   rw [Coe.eq.CoeCoe n.toNat] at h_n
-  rwa [EqToNat.of.Ge_0 h] at h_n
+  rwa [EqToNat.Ge_0 h] at h_n
 
 
 -- created on 2018-09-02

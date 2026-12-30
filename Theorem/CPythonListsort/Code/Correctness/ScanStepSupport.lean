@@ -4,9 +4,8 @@ public import Def.CPythonListsort.Code.Correctness.CountRunCorrectness.Part2
 public import Def.CPythonListsort.Code.Correctness.EntrySnapshotPermutation
 public import Theorem.CPythonListsort.Code.Correctness.ScanCorrectnessSupport
 public import Theorem.CPythonListsort.Code.Policy.PushRunPreservation
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Correctness/ScanStepSupport.lean -/
 /-!
@@ -27,7 +26,7 @@ variable {alpha : Type u} {nu : Type v}
 adjacent run to the semantic pending-run invariant.  `ReadyToPush` supplies
 the structural layout transition; the two semantic premises are exactly the
 sortedness and canonical stability certificates produced by run formation. -/
-theorem pushPendingRun
+theorem PendingRunsCorrect.pushPendingRun
     {lt : BoolComparator alpha} {input : Array alpha}
     {state : MergeState (Occurrence alpha) nu}
     {scanned : Nat} {newRun : PendingRun}
@@ -55,12 +54,12 @@ theorem pushPendingRun
     rw [hpending] at hrun
     rcases List.mem_append.mp hrun with hold | hnew
     · simpa [pendingRunOccurrenceKeys, pushed,
-        CPythonListsort.pushPendingRun] using correct.runSorted run hold
+        CPythonListsort.pushPendingRun] using correct.2.1 run hold
     · simp only [List.mem_singleton] at hnew
       subst run
       rw [hnewKeys]
       exact newSorted
-  · have hold := correct.stableOccurrencePermutation
+  · have hold := correct.2.2
     have happended := stableOccurrencePermutation_append_adjacent hold newStable
     change StableOccurrencePermutation lt
       (canonicalOccurrenceSegment input pushed.basekeys
@@ -72,7 +71,6 @@ theorem pushPendingRun
     rw [hpending]
     rw [List.flatMap_append]
     simp only [List.flatMap_singleton]
-    simpa [pendingOccurrenceKeys, pushed, CPythonListsort.pushPendingRun,
-      hnewKeys] using happended
+    exact happended
 
 end CPythonListsort

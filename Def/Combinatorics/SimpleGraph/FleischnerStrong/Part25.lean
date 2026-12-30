@@ -1,4 +1,12 @@
 module
+import all Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part8
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part12
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part20
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part22
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part23
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part24
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -53,7 +61,11 @@ noncomputable def forwardLastCutCycleTransition (c : G.Walk x x)
         (lastActiveCycleCopy q hlast)).EdgeTransition := by
   intro i
   let cut := lastActiveCycleCopy q hlast
-  have hi0 := i.1.ne_zero q
+  have hi0 : i.1.1 ≠ 0 := by
+    intro h
+    have hone := i.1.2
+    rw [h, q.copies_zero] at hone
+    omega
   have hiend : i.1.1.val + 1 < c.length := by
     apply fin_val_add_one_lt_of_ne_cycleLastIndex
     simpa [cut, lastActiveCycleCopy] using i.2
@@ -69,7 +81,7 @@ noncomputable def forwardLastCutCycleTransition (c : G.Walk x x)
       (c.cutAugmentedTrailMultigraph cover q cut).ends
           (c.cutOriginalEdge cover q cut (i.1.1 - 1) hpartner) =
         s(c.getVert (i.1.1.val - 1), c.getVert i.1.1.val) := by
-    rw [c.cutAugmentedTrailMultigraph_ends_original]
+    change s(c.getVert (i.1.1 - 1 : Fin c.length).val, c.getVert ((i.1.1 - 1 : Fin c.length).val + 1)) = _
     rw [Fin.val_sub_one_of_ne_zero hi0]
     have hpos : 0 < i.1.1.val :=
       Nat.pos_of_ne_zero (fun h ↦ hi0 (Fin.ext h))
@@ -78,7 +90,7 @@ noncomputable def forwardLastCutCycleTransition (c : G.Walk x x)
       (c.cutAugmentedTrailMultigraph cover q cut).ends
           (c.cutCopiedEdge cover q cut i) =
         s(c.getVert i.1.1, c.getVert (i.1.1.val + 1)) :=
-    c.cutAugmentedTrailMultigraph_ends_copy cover q cut i
+    rfl
   exact {
     left := c.cutOriginalEdge cover q cut (i.1.1 - 1) hpartner
     right := c.cutCopiedEdge cover q cut i

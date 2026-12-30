@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferOrbit.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorCollisionStableSelector
 public import Mathlib.Data.Prod.Lex
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferOrbit.Part2
@@ -34,13 +35,17 @@ theorem canonicalMaskTransferOrbit_symm
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (p : Finset I × Finset I) :
     Symmetric (CanonicalMaskTransferOrbit ends m j k l zero p) :=
-  Relation.ReflTransGen.symmetric
-    (canonicalMaskTransferAdjacent_symm ends m j k l zero p)
+  by
+    intro a b h
+    induction h with
+    | refl => exact .refl
+    | tail _ h ih => exact ih.head (canonicalMaskTransferAdjacent_symm ends m j k l zero p h)
 
 theorem canonicalMaskTransferOrbit_trans
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (p : Finset I × Finset I) :
-    Transitive (CanonicalMaskTransferOrbit ends m j k l zero p) := by
+    ∀ ⦃a b c⦄, CanonicalMaskTransferOrbit ends m j k l zero p a b →
+      CanonicalMaskTransferOrbit ends m j k l zero p b c → CanonicalMaskTransferOrbit ends m j k l zero p a c := by
   intro a b c hab hbc
   exact hab.trans hbc
 

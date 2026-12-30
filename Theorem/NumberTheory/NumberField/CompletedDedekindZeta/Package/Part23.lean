@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part23
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part23
@@ -493,7 +494,7 @@ variable (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
 
 @[scoped simp] theorem coe_traceDualIdeal :
     (gapsw80_t6_traceDualIdeal K I : FractionalIdeal (𝓞 K)⁰ K)
-      = FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K) := rfl
+      = FractionalIdeal.dual ℤ ℚ (I : FractionalIdeal (𝓞 K)⁰ K) := by rfl
 
 end Gapsw80T6TraceDualBridge
 end FLT

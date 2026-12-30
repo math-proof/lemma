@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Polynomial IntermediateField
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [isSeparable_iff_exists_monic_irreducible_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/EtaleAlgebras.lean)
 -/
 @[path]
-lemma isSeparable_iff_exists_monic_irreducible_separable
+private lemma main
   [Field K]
   [Field L]
   [Algebra K L]
@@ -45,7 +48,7 @@ section SeparableTowerProperties
 [finSepDegree_le_finrank_and_eq_iff_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/EtaleAlgebras.lean)
 -/
 @[path]
-lemma finSepDegree_le_finrank_and_eq_iff_separable
+private lemma finSepDegree_le_finrank_and_eq_iff_separable
   [Field K]
   [Field L]
   [Algebra K L]
@@ -59,7 +62,7 @@ lemma finSepDegree_le_finrank_and_eq_iff_separable
 [isSeparable_tower_iff_of_finiteDimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/EtaleAlgebras.lean)
 -/
 @[path]
-lemma isSeparable_tower_iff_of_finiteDimensional
+private lemma isSeparable_tower_iff_of_finiteDimensional
   [Field K]
   [Field L]
   [Algebra K L]
@@ -84,7 +87,7 @@ lemma isSeparable_tower_iff_of_finiteDimensional
 [isSeparable_tower_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/EtaleAlgebras.lean)
 -/
 @[path]
-lemma isSeparable_tower_iff
+private lemma isSeparable_tower_iff
   [Field K]
   [Field L]
   [Algebra K L]
@@ -106,7 +109,7 @@ lemma isSeparable_tower_iff
 [separableClosure_isSeparable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/EtaleAlgebras.lean)
 -/
 @[path]
-lemma separableClosure_isSeparable
+private lemma separableClosure_isSeparable
   [Field K]
   [Field L]
   [Algebra K L] :
@@ -119,7 +122,7 @@ lemma separableClosure_isSeparable
 [mem_separableClosure_iff_isSeparable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/EtaleAlgebras.lean)
 -/
 @[path]
-lemma mem_separableClosure_iff_isSeparable
+private lemma mem_separableClosure_iff_isSeparable
   [Field K]
   [Field L]
   [Algebra K L]
@@ -131,5 +134,11 @@ lemma mem_separableClosure_iff_isSeparable
 end SeparableTowerProperties
 
 
+/--
+[isSeparable_iff_exists_monic_irreducible_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/EtaleAlgebras.lean)
+-/
+public abbrev Nat.Atlas.v1.NumberTheoryI.code.Chapter4.EtaleAlgebras.isSeparable_iff_exists_monic_irreducible_separable := @_root_.main
+
+
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-29

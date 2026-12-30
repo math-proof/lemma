@@ -1,4 +1,4 @@
-import Lemma.Finset.Injective.of.In_Conditionset
+import Lemma.Finset.Injective.In_Conditionset
 open Finset Stirling.conditionset
 
 
@@ -12,7 +12,7 @@ private lemma main
   e.card = k := by
 -- proof
   obtain ⟨x, hx, rfl⟩ := h_e
-  rw [Finset.card_image_of_injective _ (Injective.of.In_Conditionset hx), Finset.card_univ, Fintype.card_fin]
+  rw [Finset.card_image_of_injective _ (Injective.In_Conditionset hx), Finset.card_univ, Fintype.card_fin]
 
 
 -- created on 2026-10-07

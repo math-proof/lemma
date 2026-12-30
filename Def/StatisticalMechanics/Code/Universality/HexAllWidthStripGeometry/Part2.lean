@@ -38,6 +38,7 @@ def hexAWBookRe2 (c : HexAWCoord) : ℤ :=
 def hexAWBookSqrt3Im2 (c : HexAWCoord) : ℤ := 3 * hexAWTrans c
 
 
+@[expose]
 def hexAWInStrip (T L : ℕ) (c : HexAWCoord) : Prop :=
   0 ≤ hexAWBookRe2 c ∧ hexAWBookRe2 c ≤ 3 * T ∧
   -((6 * L : ℕ) : ℤ) - hexAWBookRe2 c ≤ hexAWBookSqrt3Im2 c ∧

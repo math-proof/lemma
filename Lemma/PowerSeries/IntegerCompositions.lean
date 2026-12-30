@@ -2,6 +2,7 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Nat.SimeqBoundedWeakComposition.Nat
 import Notation.Data.PNat
+import Abbrev.AlgebraicCombinatorics.Type
 open AlgebraicCombinatorics
 open AlgebraicCombinatorics.BoundedWeakComposition
 open Finset

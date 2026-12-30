@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Foundations.WeakConvergence
+import all Def.StatisticalMechanics.Code.Ising.InfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.Ising.IsingPlusTIClose.Part3
+import all Def.StatisticalMechanics.Code.Ising.IsingTranslatedBoxClose
 public import Theorem.StatisticalMechanics.Code.Ising.IsingPlusTIClose.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.IsingCrossBoxCap.Part2
 public import Def.StatisticalMechanics.Code.Ising.IsingTranslatedBoxClose

@@ -1,4 +1,7 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part5
+import all Def.Geometry.Manifold.CollarNeighborhood.Part32
+import all Def.Geometry.Manifold.CollarNeighborhood.Part37
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
@@ -24,6 +27,13 @@ open Filter Function Manifold Set WithLp
 open scoped ContDiff Manifold Topology
 
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
+
+private theorem collarPartialPush_succ_apply
+    {X : Type*} [TopologicalSpace X] [T2Space X] {A : Set X} (hA : IsClosed A)
+    (g : collarPreparedCover X A) (k : ℕ) (y : collarExternal X A) :
+    collarPartialPush hA g (k + 1) y =
+      collarGlobalPush hA g k (collarPartialPush hA g k y) := by
+  rfl
 
 theorem collarAnchor_zero
     {X : Type*} [TopologicalSpace X] {A : Set X}

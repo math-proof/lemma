@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part3
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part4
+import all Def.StatisticalMechanics.Code.Walls.fkc_rqbdd
+import all Def.StatisticalMechanics.Code.Walls.fkc_rqvanhove
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqbdd.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqbulkfraction
 public import Def.StatisticalMechanics.Code.Walls.fkc_rqvanhove
@@ -32,7 +36,7 @@ theorem fkc_edgeFreeEnergy_eq (d : ℕ) (s q : ℝ) (n : ℕ) :
   rw [neg_div, neg_neg]
 
 
-@[simp] theorem fkc_u_q2 (d : ℕ) (s : ℝ) (n : ℕ) : fkc_u d s 2 n = ecz_u d s n := rfl
+@[simp] theorem fkc_u_q2 (d : ℕ) (s : ℝ) (n : ℕ) : fkc_u d s 2 n = ecz_u d s n := by rfl
 
 
 theorem fkc_box_neglog_doubling (d K : ℕ) (s q : ℝ) (hq : 1 ≤ q) :

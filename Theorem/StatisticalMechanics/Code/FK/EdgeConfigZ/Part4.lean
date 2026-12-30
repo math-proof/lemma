@@ -1,4 +1,15 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FK.AdditiveGluing
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part4
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part4
+import all Def.StatisticalMechanics.Code.FK.SecantClose
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part2
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part2
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part7
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part8
+import all Def.StatisticalMechanics.Code.FK.QuadrantPartition.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4
@@ -51,7 +62,7 @@ theorem ecz_block_fkZEdge (d K : ℕ) (s : Fin d → Bool) (p q : ℝ) :
             show (((qp_quadφ d K s y).1 : boxVerts d (2 * K + 1)) : Site d)
                 = (y : Site d) + qp_vshift d K s
             funext i; rfl)) p q).symm
-  convert key using 2
+  exact key
 
 
 theorem ecz_box_neglog_doubling (d K : ℕ) (t : ℝ) :

@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferQuadrangle
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorAdmissibleRepair.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part14
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorInvariantMasks
+import all Def.StatisticalMechanics.Code.Ising.TwoReplica
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent
+import all Def.StatisticalMechanics.Code.Sharpness.Switching
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferQuadrangle.Part2
 open Finset
 open scoped symmDiff

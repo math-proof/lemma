@@ -3,7 +3,8 @@ public import Def.v1.Atlas.LieGroups.code.VermaModules.Part7
 public import Lemma.Int.WeightSubspace.eq.ToSubmoduleWeightSpace
 public import Theorem.Int.Any_All_Eq.of.LeKer_Ker.Surjective
 public import Structure.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part2
-public import Structure.v1.Atlas.LieGroups.code.JantzenFiltration.Part2
+public import Def.v1.Atlas.LieGroups.code.JantzenFiltration
+public import Structure.FormalCharacterData.Type.AddCommGroupCharGroup.FunctionLieSubmodule.FunctionFunction𝔥.EqChSub_ChVermaWt.EqChSub_0
 
 
 public section

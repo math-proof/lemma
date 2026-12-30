@@ -1,33 +1,27 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.ExchangeConditionProof
-open CoxeterGroup CoxeterExchangeGenuine CoxeterExchange
+public import Lemma.Nat.SatisfiesExchangeCondition.of.SignChangeExchangeHyp
+public import Theorem.Nat.Any_And_EqAdd1AndEqAdd1.of.Gt.EqAdd_1OrEqAdd1.Eq0
+open CoxeterGroup CoxeterExchange Nat
 
-
-public section
-
-namespace Definitions
-end Definitions
-namespace CoxeterExchange
 
 /--
 [exchange_implies_deletion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionProof.lean)
 -/
 @[path]
-private lemma exchange_implies_deletion
+private lemma main
   [DecidableEq B]
   [Fintype B]
+  [Group W]
+  {M : CoxeterMatrix B}
+  {S : CoxeterSystem M W}
 -- given
-  (hsce : SignChangeExchangeHyp M cs) :
+  (h : SignChangeExchangeHyp M S) :
 -- imply
-  SatisfiesDeletionCondition M cs :=
+  SatisfiesDeletionCondition M S :=
 -- proof
-  deletion_of_exchange cs (exchange_condition_from_neg_of_descent M cs hsce)
-
-end CoxeterExchange
-
-namespace CoxeterExchange
+  deletion_of_exchange (SatisfiesExchangeCondition.of.SignChangeExchangeHyp h)
 
 /--
 [exchange_implies_corollary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionProof.lean)
@@ -36,16 +30,15 @@ namespace CoxeterExchange
 private lemma exchange_implies_corollary
   [DecidableEq B]
   [Fintype B]
+  [Group W]
+  {M : CoxeterMatrix B}
+  {S : CoxeterSystem M W}
 -- given
-  (hsce : SignChangeExchangeHyp M cs) :
+  (h : SignChangeExchangeHyp M S) :
 -- imply
-  ExchangeCorollary M cs :=
+  ExchangeCorollary M S :=
 -- proof
-  corollary_of_exchange cs (exchange_condition_from_neg_of_descent M cs hsce)
-
-end CoxeterExchange
-
-namespace CoxeterExchange
+  corollary_of_exchange (SatisfiesExchangeCondition.of.SignChangeExchangeHyp h)
 
 /--
 [exchange_implies_both](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionProof.lean)
@@ -54,15 +47,17 @@ namespace CoxeterExchange
 private lemma exchange_implies_both
   [DecidableEq B]
   [Fintype B]
+  [Group W]
+  {M : CoxeterMatrix B}
+  {S : CoxeterSystem M W}
 -- given
-  (hsce : SignChangeExchangeHyp M cs) :
+  (h : SignChangeExchangeHyp M S) :
 -- imply
-  SatisfiesDeletionCondition M cs ∧ ExchangeCorollary M cs :=
+  SatisfiesDeletionCondition M S ∧ ExchangeCorollary M S := by
 -- proof
-  let hex := exchange_condition_from_neg_of_descent M cs hsce
-  ⟨deletion_of_exchange cs hex, corollary_of_exchange cs hex⟩
-
-end CoxeterExchange
+  have h_ex := SatisfiesExchangeCondition.of.SignChangeExchangeHyp h
+  exact ⟨deletion_of_exchange h_ex, corollary_of_exchange h_ex⟩
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-29

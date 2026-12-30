@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges
+import all Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption
+import all Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption.Part2
+import all Def.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part5
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredWeights.Part4
 public import Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption.Part2
 open Finset SimpleGraph
@@ -25,6 +31,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   (G H : SimpleGraph V) [DecidableRel G.Adj] [DecidableRel H.Adj]
   (boundary : V -> Prop) [DecidablePred boundary]
 
+private theorem activeGraphEdgeIncl_apply (hGH : G ≤ H) (e : G.edgeSet) :
+    activeGraphEdgeIncl G H hGH e = ⟨e.1, SimpleGraph.edgeSet_mono hGH e.2⟩ := rfl
+
 @[simp] theorem activeGraphRestrict_configSplit_symm
     (hGH : G <= H) (rho : ConfigSpace G.edgeSet)
     (xi : ConfigSpace (AddedEdge G H)) :
@@ -33,7 +42,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
   funext e
   simp [activeGraphRestrict, activeGraphConfigSplitEquiv,
     activeGraphEdgeSplitEquiv, activeGraphInnerEdgeEquiv,
-    activeGraphEdgeIncl]
+    activeGraphEdgeIncl_apply, Equiv.sumCompl_symm_apply_of_pos
+      (p := fun a : H.edgeSet => a.1 ∈ G.edgeSet)
+      (a := ⟨e.1, SimpleGraph.edgeSet_mono hGH e.2⟩) e.2]
 
 theorem openSub_extendActive_restrictActive_eq
     (omega : ConfigSpace (Sym2 V)) :
@@ -64,7 +75,7 @@ theorem wiredGraph_eq_of_le_sup_boundaryClique
           rwa [SimpleGraph.mem_edgeSet]
         have hHedge : s(x, y) ∈ H.edgeSet := by
           rwa [SimpleGraph.mem_edgeSet]
-        simpa [extendActive, activeGraphRestrict, activeGraphEdgeIncl,
+        simpa [extendActive, activeGraphRestrict, activeGraphEdgeIncl_apply,
           hGedge, hHedge] using hopen
       · right
         rcases habsorb hH with hG' | hb
@@ -80,7 +91,7 @@ theorem wiredGraph_eq_of_le_sup_boundaryClique
       have hHedge : s(x, y) ∈ H.edgeSet := by
         rw [SimpleGraph.mem_edgeSet]
         exact hGH hG
-      simpa [extendActive, activeGraphRestrict, activeGraphEdgeIncl,
+      simpa [extendActive, activeGraphRestrict, activeGraphEdgeIncl_apply,
         hGedge, hHedge] using hopen
     · exact Or.inr hb
 
@@ -267,7 +278,7 @@ theorem boundaryReachable_iff_of_le_sup_boundaryClique
       exact hxz.1
     have hHedge : s(x, z) ∈ H.edgeSet := by
       exact SimpleGraph.edgeSet_mono hGH hGedge
-    simpa [extendActive, activeGraphRestrict, activeGraphEdgeIncl,
+    simpa [extendActive, activeGraphRestrict, activeGraphEdgeIncl_apply,
       hGedge, hHedge] using hxz.2
 
 end

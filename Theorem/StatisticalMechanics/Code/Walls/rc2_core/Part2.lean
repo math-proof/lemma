@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc2_core
+import all Def.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter
+import all Def.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_slabcardallisbridge
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_cardformiffinter

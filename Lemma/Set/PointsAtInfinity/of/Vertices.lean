@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
+import Theorem.v1.Atlas.Buildings.code.Building.Infinity
+import Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part5
+import Structure.AffineBuilding.SphericalSimplicialComplex.BuildingAtInfinity_Md.IsSphericalBuilding_Md.IsSimplicialComplex
 open AffineBuilding
 
 

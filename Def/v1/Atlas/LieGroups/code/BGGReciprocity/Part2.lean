@@ -19,6 +19,8 @@ noncomputable section
 
 universe uCatO
 
+open TriangularDecomposition
+
 variable (R : Type*) [CommRing R]
 
 variable (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra R 𝔤]

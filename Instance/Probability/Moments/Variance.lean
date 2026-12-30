@@ -1,7 +1,11 @@
 module
 
 public import Mathlib.Probability.Independence.Integration
-public import Syntax.Probability.Expectation
+public import Syntax.Term.Var
+public import Theorem.Probability.JointRv.AsRV
+public import Syntax.Term.Expect_Cond_AndEqS
+public import Syntax.Term.Expect_Cond_Joint
+public import Syntax.Term.Expect_Cond_Eq
 
 open MeasureTheory
 

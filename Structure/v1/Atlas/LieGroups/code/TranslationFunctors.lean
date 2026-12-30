@@ -13,7 +13,6 @@ module
 public import Def.v1.Atlas.LieGroups.code.CategoryOII.Part3
 public import Theorem.Int.WeightLE.of.BruhatLE
 public import Theorem.Int.FGUeaIotaRange
-public import Theorem.Int.All_Eq_0.of.EqCompositionLengthO_0.IsCategoryO
 public import Theorem.Int.IsCategoryOA.of.IsCategoryOB
 public import Def.v1.Atlas.LieGroups.code.DufloJoseph.Part8
 public import Def.v1.Atlas.LieGroups.code.BGGReciprocity.Part3
@@ -26,7 +25,7 @@ public import Notation.v1.Atlas.LieGroups.code.TranslationFunctors
 
 public noncomputable section
 
-open scoped TensorProduct
+open TriangularDecomposition
 
 universe uM
 
@@ -40,7 +39,7 @@ variable (rd : PositiveRootData Δ)
 
 variable (wg : WeylGroupData Δ)
 
-local notation "𝔥*" => (Δ.𝔥 →ₗ[R] R)
+local notation "𝔥*" => (Module.Dual R Δ.𝔥)
 
 structure TranslationFunctorData where
   lam : 𝔥*

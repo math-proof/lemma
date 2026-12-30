@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularSplitUnitCycleReduction
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAngularSplitCycleReversal
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardAngularSplitUnitCycleReduction
 

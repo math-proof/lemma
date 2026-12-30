@@ -1,10 +1,9 @@
 module
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.NumberTheoryI.code.GroupCohomology
 public import Def.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part9
-open CategoryTheory GroupCohomology ChainHomotopy HomotopyHomology DerivedFunctor LongExactDerived CochainHomotopyCohomology Resolution HomFunctorHomotopy
-open CategoryTheory.Limits CategoryTheory.ShortComplex
-open CategoryTheory HomologicalComplex
+public import Abbrev.LongExactDerived.TypeAdd_1.ModuleCat
+open CategoryTheory HomologicalComplex LongExactDerived
 
 
 public section
@@ -14,7 +13,6 @@ namespace GroupCohomology
 /--
 [coboundaryMap_comp_coboundaryMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem coboundaryMap_comp_coboundaryMap
   {k : Type u}
   [CommRing k]
@@ -25,7 +23,7 @@ theorem coboundaryMap_comp_coboundaryMap
 -- imply
   coboundaryMap A n ≫ coboundaryMap A (n + 1) = 0 :=
 -- proof
-(groupCohomology.inhomogeneousCochains A).d_comp_d n (n + 1) (n + 2)
+  (groupCohomology.inhomogeneousCochains A).d_comp_d n (n + 1) (n + 2)
 
 end GroupCohomology
 
@@ -34,7 +32,6 @@ namespace GroupCohomology
 /--
 [ses_cochains_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem ses_cochains_exact
   {k : Type u}
   [CommRing k]
@@ -56,7 +53,6 @@ variable {k : Type u} [CommRing k] {G : Type u} [Group G]
 /--
 [long_exact_sequence_exact₂](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem long_exact_sequence_exact₂
   {X : CategoryTheory.ShortComplex (Rep k G)} (hX : X.ShortExact) (n : ℕ) :
   (groupCohomology.mapShortComplex₂ X n).Exact :=
@@ -70,26 +66,17 @@ variable {k : Type u} [CommRing k] {G : Type u} [Group G]
 /--
 [long_exact_sequence_exact₁](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem long_exact_sequence_exact₁
   {X : CategoryTheory.ShortComplex (Rep k G)} (hX : X.ShortExact)
   {i j : ℕ} (hij : i + 1 = j) :
   (groupCohomology.mapShortComplex₁ hX hij).Exact :=
   groupCohomology.mapShortComplex₁_exact hX hij
 end GroupCohomology
-namespace DeltaFunctor
-open CategoryTheory
-universe w₁ w₂
-variable (𝒜 : Type w₁) [Category.{w₂} 𝒜] [Abelian 𝒜]
-  (ℬ : Type w₁) [Category.{w₂} ℬ] [Abelian ℬ]
-
-
 namespace GroupCohomology
 
 /--
 [cohomology_coinduced_vanishing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem cohomology_coinduced_vanishing
   {k : Type u}
   [CommRing k]
@@ -100,7 +87,7 @@ theorem cohomology_coinduced_vanishing
 -- imply
   Limits.IsZero (groupCohomology (Rep.coind.{u, u, u, u} (⊥ : Subgroup G).subtype A) (n + 1)) := by
 -- proof
-  haveI : Subsingleton ↥(⊥ : Subgroup G) := Unique.instSubsingleton
+  let : Subsingleton ↥(⊥ : Subgroup G) := Unique.instSubsingleton
   exact (isZero_groupCohomology_succ_of_subsingleton A n).of_iso
     (groupCohomology.coindIso A (n + 1))
 
@@ -111,7 +98,6 @@ namespace GroupCohomology
 /--
 [homology_map_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem homology_map_id
   {k : Type u}
   [CommRing k]
@@ -131,7 +117,6 @@ namespace GroupCohomology
 /--
 [homology_map_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem homology_map_comp
   {k : Type u}
   [CommRing k]
@@ -153,7 +138,6 @@ namespace ChainHomotopy
 /--
 [homotopicChainMaps_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem homotopicChainMaps_refl
   {R : Type v}
   [Ring R]
@@ -171,7 +155,6 @@ namespace ChainHomotopy
 /--
 [homotopicChainMaps_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem homotopicChainMaps_symm
   {R : Type v}
   [Ring R]
@@ -191,7 +174,6 @@ namespace ChainHomotopy
 /--
 [homotopicChainMaps_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem homotopicChainMaps_trans
   {R : Type v}
   [Ring R]
@@ -208,16 +190,10 @@ theorem homotopicChainMaps_trans
   exact ⟨h₁.trans h₂⟩
 end ChainHomotopy
 namespace HomotopyHomology
-open CategoryTheory
-universe v
-
-
-namespace HomotopyHomology
 
 /--
 [homotopic_chain_maps_induce_equal_homology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem homotopic_chain_maps_induce_equal_homology
   {R : Type v}
   [Ring R]
@@ -232,24 +208,17 @@ theorem homotopic_chain_maps_induce_equal_homology
   h.homologyMap_eq n
 end HomotopyHomology
 namespace DerivedFunctor
-open CategoryTheory
-universe v
-
-end HomotopyHomology
-
-namespace DerivedFunctor
 
 /--
 [coboundaryMap_comp_coboundaryMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem coboundaryMap_comp_coboundaryMap
   {R : Type v}
   [Ring R]
-  {C : CochainComplexRMod R}
+  {C : ChainHomotopy.CochainComplexRMod R}
   {n : ℕ} :
 -- imply
-  coboundaryMap C n ≫ coboundaryMap C (n + 1) = 0 :=
+  ChainHomotopy.coboundaryMap C n ≫ ChainHomotopy.coboundaryMap C (n + 1) = 0 :=
 -- proof
   C.d_comp_d n (n + 1) (n + 2)
 
@@ -260,11 +229,10 @@ namespace LongExactDerived
 /--
 [cochainLES_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem cochainLES_exact
   {R : Type v}
   [Ring R]
-  {S : ShortComplex (DerivedFunctor.CochainComplexRMod R)}
+  {S : ShortComplex (ChainHomotopy.CochainComplexRMod R)}
   {n : ℕ}
 -- given
   (hS : S.ShortExact) :
@@ -274,20 +242,14 @@ theorem cochainLES_exact
   HomologicalComplex.HomologySequence.composableArrows₅_exact hS n (n + 1) rfl
 end LongExactDerived
 namespace CochainHomotopyCohomology
-open CategoryTheory
-universe v
-
-
-namespace CochainHomotopyCohomology
 
 /--
 [homotopic_cochain_maps_cohomology_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem homotopic_cochain_maps_cohomology_eq
   {R : Type v}
   [Ring R]
-  {C D : DerivedFunctor.CochainComplexRMod R}
+  {C D : ChainHomotopy.CochainComplexRMod R}
   {f g : C ⟶ D}
   {n : ℕ}
 -- given
@@ -298,17 +260,10 @@ theorem homotopic_cochain_maps_cohomology_eq
   h.homologyMap_eq n
 end CochainHomotopyCohomology
 namespace Resolution
-open CategoryTheory
-universe v
-
-end CochainHomotopyCohomology
-
-namespace Resolution
 
 /--
 [ProjectiveResolutionRMod.exactAt_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem ProjectiveResolutionRMod.exactAt_succ
   {R : Type v}
   [Ring R]
@@ -327,7 +282,6 @@ namespace Resolution
 /--
 [InjectiveResolutionRMod.exactAt_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem InjectiveResolutionRMod.exactAt_succ
   {R : Type v}
   [Ring R]
@@ -340,16 +294,10 @@ theorem InjectiveResolutionRMod.exactAt_succ
   I.cocomplex_exactAt_succ n
 end Resolution
 namespace HomFunctorHomotopy
-open CategoryTheory HomologicalComplex
-universe v
-
-
-namespace HomFunctorHomotopy
 
 /--
 [hom_functor_preserves_homotopy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 theorem hom_functor_preserves_homotopy
   {R : Type v}
   [Ring R]
@@ -368,7 +316,6 @@ end HomFunctorHomotopy
 /--
 [long_exact_sequence_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 private theorem long_exact_sequence_exact_eq
   {k : Type u}
   [CommRing k]
@@ -381,12 +328,11 @@ private theorem long_exact_sequence_exact_eq
 -- imply
   (groupCohomology.mapShortComplex₂ X n).Exact := by
 -- proof
-  apply GroupCohomology.long_exact_sequence_exact hX n
+  apply GroupCohomology.long_exact_sequence_exact₂ hX n
 
 /--
 [long_exact_sequence_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/GroupCohomology.lean)
 -/
-@[path]
 private theorem long_exact_sequence_exact_eq_2
   {k : Type u}
   [CommRing k]
@@ -400,7 +346,7 @@ private theorem long_exact_sequence_exact_eq_2
 -- imply
   (groupCohomology.mapShortComplex₁ hX hij).Exact := by
 -- proof
-  apply GroupCohomology.long_exact_sequence_exact hX hij
+  apply GroupCohomology.long_exact_sequence_exact₁ hX hij
 
 
 -- created on 2026-10-23

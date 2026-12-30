@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part25
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part27
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part28
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part30
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAcyclicElimination.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding.Part2
 public import Mathlib.Data.Finset.Sort
@@ -34,7 +41,7 @@ theorem kwOrderedPortSplitIncidence_eq_zero_of_globalEven
       kwExternalPortBits G b (kwPortAtOrderedRank order p.1 i) := by
     have heq : kwPortAtOrderedRank order p.1 i = p := by
       rcases p with ⟨v, j⟩
-      simp [kwPortAtOrderedRank, i]
+      simp [kwPortAtOrderedRank, i] <;> rfl
     rw [heq]
   have hleft :
       (if kwOrderedPortRank order p = 0 then 0

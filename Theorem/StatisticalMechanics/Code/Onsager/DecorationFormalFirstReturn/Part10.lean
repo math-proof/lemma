@@ -1,6 +1,5 @@
 module
 import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part7
-import all Abbrev.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part2
 import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part10
 import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part6
 import all Def.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part8

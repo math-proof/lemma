@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc6canonicalwitness
 public import Theorem.StatisticalMechanics.Code.Walls.rc5_minimalwitnessencoded
 public import Def.StatisticalMechanics.Code.Walls.rc6canonicalwitness
 open Finset

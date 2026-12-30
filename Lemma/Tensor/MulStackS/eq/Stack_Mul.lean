@@ -1,7 +1,12 @@
-import Syntax.Data.Tensor.Stack
+import Lean
+import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Defs.Part3
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
 import Lemma.Vector.FlattenMul.eq.MulFlattenS
 import Lemma.Vector.MulMapS.eq.Map_FunMul
 import Lemma.Vector.MapMap.eq.Map_Comp
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Vector Nat Tensor
 
 

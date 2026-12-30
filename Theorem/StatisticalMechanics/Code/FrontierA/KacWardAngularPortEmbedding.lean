@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortGeometry
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortGeometry.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAngularPortExternal
 
 
@@ -208,7 +211,7 @@ theorem KWAngularPortRadiusData.port_not_between_external
         (kwAngularPortVertex embedding (data.radius : ℝ) v) =
         (data.radius : ℝ) := by
       rw [← hvfstOwner]
-      simpa only [_root_.dist_comm] using data.portVertex_mem_sphere v
+      exact (_root_.dist_comm _ _).trans (Metric.mem_sphere.mp (data.portVertex_mem_sphere v))
     linarith
   by_cases hvsndOwner : v.1 = a.snd
   · have hout := data.radius_lt_dist_snd_of_matching_sbtw hd hv
@@ -216,7 +219,7 @@ theorem KWAngularPortRadiusData.port_not_between_external
         (kwAngularPortVertex embedding (data.radius : ℝ) v) =
         (data.radius : ℝ) := by
       rw [← hvsndOwner]
-      simpa only [_root_.dist_comm] using data.portVertex_mem_sphere v
+      exact (_root_.dist_comm _ _).trans (Metric.mem_sphere.mp (data.portVertex_mem_sphere v))
     linarith
   have hsep := data.vertex_edge_separated v.1 a hvfstOwner hvsndOwner
     (kwAngularPortVertex embedding (data.radius : ℝ) v)
@@ -224,7 +227,7 @@ theorem KWAngularPortRadiusData.port_not_between_external
   have heq : dist (embedding.vertex v.1)
       (kwAngularPortVertex embedding (data.radius : ℝ) v) =
       (data.radius : ℝ) := by
-    simpa only [_root_.dist_comm] using data.portVertex_mem_sphere v
+    exact (_root_.dist_comm _ _).trans (Metric.mem_sphere.mp (data.portVertex_mem_sphere v))
   linarith
 
 

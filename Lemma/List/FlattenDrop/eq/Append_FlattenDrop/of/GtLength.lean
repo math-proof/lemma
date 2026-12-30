@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+public import Lemma.List.Drop.eq.Cons_Drop_Add_1.GtLength
 open List
 public section
 
@@ -14,7 +14,7 @@ private lemma main
 -- imply
   (s.drop i).flatten = s[i] ++ (s.drop (i + 1)).flatten := by
 -- proof
-  rw [Drop.eq.Cons_Drop_Add_1.of.GtLength h]
+  rw [Drop.eq.Cons_Drop_Add_1.GtLength h]
   simp [List.flatten]
 
 

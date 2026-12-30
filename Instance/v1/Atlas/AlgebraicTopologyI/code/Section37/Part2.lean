@@ -15,7 +15,8 @@ public import Mathlib.CategoryTheory.Comma.Final
 public import Mathlib.Topology.Separation.Hausdorff
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section34.Part3
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section34
-public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section37.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section37
+public import Structure.PoincareDuality.CombinedOpenNhds.Nat.OpenNhdsOfSet
 open CategoryTheory
 open CategoryTheory TopologicalSpace Limits
 

@@ -18,7 +18,7 @@ private lemma main
   (Y : Tensor α (bz ++ [k, n]))
   (i : Fin bz[0]) :
 -- imply
-  have h_bz : bz = bz[0] :: bz.tail := (EqCons_Tail.of.GtLength_0 h).symm
+  have h_bz : bz = bz[0] :: bz.tail := (EqConsGet_0Tail.GtLength_0 h).symm
   have h_X : bz ++ [m, k] = bz[0] :: bz.tail ++ [m, k] := by
     simpa using congrArg (· ++ [m, k]) h_bz
   have h_Y : bz ++ [k, n] = bz[0] :: bz.tail ++ [k, n] := by
@@ -43,7 +43,7 @@ private lemma ndarray
   (Y : NDArray α (bz ++ [k, n]))
   (i : Fin bz[0]) :
 -- imply
-  have h_bz : bz = bz[0] :: bz.tail := (EqCons_Tail.of.GtLength_0 h).symm
+  have h_bz : bz = bz[0] :: bz.tail := (EqConsGet_0Tail.GtLength_0 h).symm
   have h_X : bz ++ [m, k] = bz[0] :: bz.tail ++ [m, k] := by
     simpa using congrArg (· ++ [m, k]) h_bz
   have h_Y : bz ++ [k, n] = bz[0] :: bz.tail ++ [k, n] := by

@@ -1,4 +1,4 @@
-import Lemma.Int.EqToNat.of.Ge_0
+import Lemma.Int.EqToNat.Ge_0
 import Lemma.Int.EqToNat_0.of.Lt_0
 import Lemma.Int.LeToNat.is.Le
 import Lemma.Nat.LtCoeS.is.Lt

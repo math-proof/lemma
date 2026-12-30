@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.Enumerative.LuckyParkingFunctions.Part7
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.Algebra.BigOperators.Fin

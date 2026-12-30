@@ -41,6 +41,8 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- Delete both edge identities in a parallel pair. -/
 def eraseParallelPair (p : M.ParallelPair) :
     EdgeIndexedMultigraph V (M.ErasedParallelPair p) where
@@ -64,9 +66,16 @@ def ParallelPair.liftTransition {M : EdgeIndexedMultigraph V E}
 noncomputable def parallelPairPartition (p : M.ParallelPair) :
     E ≃ M.ErasedParallelPair p ⊕ Fin 2 := by
   classical
+  have hinj : Function.Injective p.edge := by
+    intro i j h
+    by_cases hi : i = 0 <;> by_cases hj : j = 0
+    · exact hi.trans hj.symm
+    · exact (p.ne (by simpa [ParallelPair.edge, hi, hj] using h)).elim
+    · exact (p.ne (by simpa [ParallelPair.edge, hi, hj] using h.symm)).elim
+    · omega
   exact
     (Equiv.sumCompl (fun e ↦ e ∈ Set.range p.edge)).symm |>.trans
-      (Equiv.sumCongr (Equiv.ofInjective _ p.edge_injective).symm (Equiv.refl _)) |>.trans
+      (Equiv.sumCongr (Equiv.ofInjective _ hinj).symm (Equiv.refl _)) |>.trans
       (Equiv.sumComm _ _)
 
 end EdgeIndexedMultigraph

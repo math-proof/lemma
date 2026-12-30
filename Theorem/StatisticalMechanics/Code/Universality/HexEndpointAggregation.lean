@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointAggregation
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointWalk.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexEndpointAggregation
 

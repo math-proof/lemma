@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessFull.Part2
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part4
+import all Def.StatisticalMechanics.Code.FK.RotationInvariance
+import all Def.StatisticalMechanics.Code.FK.RotationInvariance.Part2
+import all Def.StatisticalMechanics.Code.FK.RotationInvariance.Part3
+import all Def.StatisticalMechanics.Code.Lattice.PlanarTopology
 public import Theorem.StatisticalMechanics.Code.FK.TranslationInvariance.Part5
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part6

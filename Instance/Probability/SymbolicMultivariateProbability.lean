@@ -3,7 +3,8 @@ module
 public import Def.Probability.SymbolicProbability
 public import Class.Probability.SymbolicProbability
 public import Theorem.Data.Vector.Basic
-public import Def.Data.Tensor.Defs.Part4
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
 @[expose] public section
 
 open MeasureTheory

@@ -14,10 +14,9 @@ public import Theorem.v1.Atlas.TensorCategories.code.HopfAlgebra.Part3
 public import Theorem.Category.Atlas.v1.TensorCategories.code.HopfAlgebra
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 public import Mathlib.RepresentationTheory.FDRep
 @[expose] public section
-
-set_option maxHeartbeats 800000
 
 open Coalgebra HopfAlgebra WithConv LinearMap
 open scoped TensorProduct
@@ -35,15 +34,15 @@ category `Rep(H)` has right duals — namely the linear dual `V^*` with `H`-acti
 `ρ_{V^*}(a) = ρ_V(S(a))^*`. -/
 @[reducible]
 noncomputable instance Corollary_1_22_6_right_rigid_group
-    (k G : Type u) [Field k] [Group G] :
-    RightRigidCategory (FDRep k G) :=
+  (k G : Type u) [Field k] [Group G] :
+  RightRigidCategory (FDRep k G) :=
   inferInstance
 
 /-- Instance of Corollary 1.22.6(ii) for a group algebra: `FDRep k G` is rigid (i.e. a
 tensor category). -/
 noncomputable instance Corollary_1_22_6_rigid_group
-    (k G : Type u) [Field k] [Group G] :
-    RigidCategory (FDRep k G) :=
-  inferInstance
+  (k G : Type u) [Field k] [Group G] :
+  RigidCategory (FDRep k G) :=
+  BraidedCategory.rigidCategoryOfRightRigidCategory
 
 end Corollary_1_22_6

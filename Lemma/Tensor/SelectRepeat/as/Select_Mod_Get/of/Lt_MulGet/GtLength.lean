@@ -34,7 +34,7 @@ private lemma main
     simp
     apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
-      rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
+      rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
       apply EqCons_Tail.of.Eq_Get_0.GtLength_0
@@ -42,7 +42,7 @@ private lemma main
       simp
     ·
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
-      rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
+      rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       apply EqCons_Tail.of.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
     .
@@ -66,9 +66,9 @@ private lemma main
           simp
           have h_t := t.isLt
           have h_fin := EqGetRange.fin (⟨t, by simp_all⟩ : Fin ((s.set (d + 1) (n * s.get ⟨d + 1, by simpa⟩)).headD 1))
-          simp only [HeadD.eq.Get_0.of.GtLength_0 (show (s.set (d + 1) (n * s[d + 1])).length > 0 by rwa [LengthSet.eq.Length])] at h_t
+          simp only [HeadD.eq.Get_0.GtLength_0 (show (s.set (d + 1) (n * s[d + 1])).length > 0 by rwa [LengthSet.eq.Length])] at h_t
           rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)] at h_t
-          have h_fin' := EqGetRange.fin (⟨t, by simp only [HeadD.eq.Get_0.of.GtLength_0 h_s]; assumption⟩ : Fin (s.headD 1))
+          have h_fin' := EqGetRange.fin (⟨t, by simp only [HeadD.eq.Get_0.GtLength_0 h_s]; assumption⟩ : Fin (s.headD 1))
           rw [← Length.eq.Get_0.of.GtLength_0 h_s X] at h_t
           have ih := ih X[t]
           simp only [GetElem.getElem] at ih ⊢
@@ -78,7 +78,7 @@ private lemma main
           apply SEqCast.of.Eq
           simp
         ·
-          repeat rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
+          repeat rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
           rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
 
 @[path]
@@ -103,7 +103,7 @@ private lemma ndarray
     simp
     apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
-      rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
+      rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
       apply EqCons_Tail.of.Eq_Get_0.GtLength_0
@@ -111,7 +111,7 @@ private lemma ndarray
       simp
     ·
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
-      rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
+      rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       apply EqCons_Tail.of.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
     .
@@ -135,7 +135,7 @@ private lemma ndarray
           simp only [GetElem.getElem]
           simp only [Function.map, Function.range]
           have h_t := t.isLt
-          simp only [HeadD.eq.Get_0.of.GtLength_0 (show (s.set (d + 1) (n * s[d + 1])).length > 0 by rwa [LengthSet.eq.Length])] at h_t
+          simp only [HeadD.eq.Get_0.GtLength_0 (show (s.set (d + 1) (n * s[d + 1])).length > 0 by rwa [LengthSet.eq.Length])] at h_t
           rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)] at h_t
           rw [← Length.eq.Get_0.of.GtLength_0.ndarray h_s X] at h_t
           have ih := ih X[t]
@@ -150,7 +150,7 @@ private lemma ndarray
             (SEq.of.Eq (SelectCast.eq.Cast_Select.of.Eq.ndarray (s' := (s.set (d + 1) (n * s[d + 1])).tail) (d := ⟨d, by simp; omega⟩) (h_s := h_s0) ((X.get ⟨t, by assumption⟩).repeat ⟨d, by simp; omega⟩ n) ⟨i, by simp; omega⟩))
             (SEqCast.of.Eq (congrArg (fun k => k.eraseIdx d) h_s0) _)
         ·
-          repeat rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
+          repeat rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
           rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
 
 

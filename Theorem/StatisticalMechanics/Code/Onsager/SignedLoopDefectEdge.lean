@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.HighTemp
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopDefectEdge.Part2
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopTwoPointAudit
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopTwoPointAudit
 public import Theorem.StatisticalMechanics.Code.Sharpness.HighTempSwitching.Part4
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopDefectEdge.Part2
@@ -103,7 +106,7 @@ theorem hasDerivAt_ons_defectEdgeX
     exact ons_defectEdgeX_eq G huv hnotAdj x w
   rw [heq]
   convert (hasDerivAt_const (x := z) (ons_X G x)).add
-    ((hasDerivAt_id z).mul_const (ons_sourceX G {u, v} x)) using 1 <;> ring
+    ((hasDerivAt_id z).mul_const (ons_sourceX G {u, v} x)) using 1 <;> first | rfl | ring
 
 
 end StatMech.Onsager

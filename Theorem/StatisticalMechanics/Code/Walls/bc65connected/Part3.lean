@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc63coarseforest
+import all Def.StatisticalMechanics.Code.Walls.bc65connected
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc64coarseembed.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount

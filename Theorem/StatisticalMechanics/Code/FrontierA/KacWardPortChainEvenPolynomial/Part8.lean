@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part8
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part28
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part29
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part30
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part32
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStar.Part4
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part8
@@ -155,6 +161,7 @@ theorem kwOrderedInternalNeighborFinset_eq_image
       dsimp only at hfirst ⊢
       subst w
       simp [kwPortAtOrderedRank, j, kwOrderedPortRank]
+      rfl
   · rintro ⟨j, hj, rfl⟩
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
     constructor

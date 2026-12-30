@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.EqSt_0.of.Infinite
+import Lemma.Hyperreal.EqStdPart_0
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 open Hyperreal ArchimedeanClass
 
@@ -14,7 +14,7 @@ private lemma main
   (x - r) → 0 := by
   apply InfinitesimalSub.of.EqSt.NotInfinite _ h_st
   intro h_inf
-  have := EqSt_0.of.Infinite h_inf
+  have := EqStdPart_0 h_inf
   rw [h_st] at this
   exact h_r this
 

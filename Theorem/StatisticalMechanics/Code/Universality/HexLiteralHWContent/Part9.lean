@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralHWContent.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralHWContent
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralHWContent.Part9
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexBridgeWeight.Part3
@@ -27,10 +30,7 @@ open scoped BigOperators
 @[simp] theorem hhc_halfTurns_halfOfList (ts : List ℤ) :
     hhc_halfTurns (hhc_halfOfList ts) = ts := by
   classical
-  unfold hhc_halfOfList
-  split
-  · next h => simp [hhc_halfTurns, h]
-  · next h => simp [hhc_halfTurns, hhc_bridgeOfNonempty]
+  by_cases h : ts = [] <;> simp [hhc_halfOfList, h, hhc_halfTurns, hhc_bridgeOfNonempty]
 
 
 theorem hhc_halfOfList_strict (ts : List ℤ) :

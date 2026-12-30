@@ -1,4 +1,6 @@
 module
+import all Theorem.Combinatorics.SimpleGraph.FleischnerStrong.Part7
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part13
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity

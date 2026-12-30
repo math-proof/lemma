@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part4
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part7
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part2
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part5
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part6
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4
@@ -125,7 +131,7 @@ theorem ecz_fkWeight_le {p : ℝ} (hp : 0 < p) (hp1 : p < 1) (ω : ConfigSpace (
   unfold fkWeight
   have hep : edgeProduct G p ω ≤ 1 := by
     unfold edgeProduct
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro e _; split <;> [exact hp.le; linarith]
     · intro e _; split <;> [exact hp1.le; linarith]
   have hq : (2:ℝ) ^ numClusters G ω ≤ 2 ^ Fintype.card V :=

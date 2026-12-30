@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
 public import Theorem.StatisticalMechanics.Code.FK.ActiveEdges.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
 public import Theorem.StatisticalMechanics.Code.OSSS.RussoPrefactor

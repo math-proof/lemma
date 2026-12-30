@@ -1,7 +1,7 @@
 import Lemma.Real.Anchors.StrictMonoTime
 import Lemma.Real.Anchors.T.le.β
 import Lemma.Real.Anchors.β.le.AddT_GetSub1TimeAdd1
-import Lemma.Finset.SumIco_SumIco.eq.SumIco.of.Monotone.Le
+import Lemma.Finset.Sum.Monotone.Le
 import Lemma.Real.Anchors.Time0.eq.Zero
 open Finset
 

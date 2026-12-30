@@ -26,5 +26,5 @@ variable [CommRing R] [AddCommGroup H] [Module R H] [Coalgebra R H]
 /-- Definition 1.24.6: an element `x` in a coalgebra is `(g, h)`-skew-primitive when its
 comultiplication satisfies `Δ x = x ⊗ g + h ⊗ x`. -/
 abbrev def_1_24_6 (g h x : H) : Prop :=
-  IsSkewPrimitive (R := R) g h x
+  Submodule.IsSkewPrimitive (R := R) g h x
 

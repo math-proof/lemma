@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBijection
+import all Def.StatisticalMechanics.Code.Universality.HexVertexSeparation.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteRegion.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part6
@@ -84,11 +90,11 @@ theorem hexVisitClass_one_eq_cyclicBases (R : HexFiniteRegion)
     · apply Finset.mem_union_left
       apply Finset.mem_union_left
       exact (mem_hexKOneBaseTurns R a h0 v du hdu 0 ts).mpr
-        ⟨hparts.1, hparts.2, by simpa [labelMid] using hp⟩
+        ⟨hparts.1, hparts.2, hp⟩
     · apply Finset.mem_union_left
       apply Finset.mem_union_right
       exact (mem_hexKOneBaseTurns R a h0 v du hdu 1 ts).mpr
-        ⟨hparts.1, hparts.2, by simpa [labelMid] using hq⟩
+        ⟨hparts.1, hparts.2, hq⟩
     · apply Finset.mem_union_right
       exact (mem_hexKOneBaseTurns R a h0 v du hdu 2 ts).mpr
         ⟨hparts.1, hparts.2, by simpa [labelMid] using hr⟩

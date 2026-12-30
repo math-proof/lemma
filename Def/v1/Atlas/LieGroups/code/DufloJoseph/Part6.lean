@@ -65,7 +65,7 @@ def infCharsOfModule
         act (z : UniversalEnvelopingAlgebra R 𝔤) m = χ z • m }
 
 def IsDominantIntegralWeight (Δ : TriangularDecomposition R 𝔤)
-    (_rd : PositiveRootData Δ) (chev : ChevalleyData Δ) (γ : Δ.𝔥 →ₗ[R] R) : Prop :=
+    (_rd : TriangularDecomposition.PositiveRootData Δ) (chev : ChevalleyData Δ) (γ : Δ.𝔥 →ₗ[R] R) : Prop :=
   chev.IsDominantIntegral γ
 
 end

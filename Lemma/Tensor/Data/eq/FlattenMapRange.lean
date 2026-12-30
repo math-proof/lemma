@@ -1,5 +1,4 @@
-import Def.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
-import Def.Tensor.Tensor_Cons_Shape.FunctionFin_Tensor_Shape.Nat
+import Def.Data.Tensor.Defs.Part3
 import Instance.Data.Tensor.Tensor
 import Lemma.Vector.EqFlattenUnflatten
 import Lemma.Nat.Eq_0.of.Le_0
@@ -7,6 +6,7 @@ import Lemma.Fin.EqCastCongrArgFin.Eq
 import Lemma.Vector.ArraySlice.as.GetSplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.Bool.EqCast.of.SEq
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Vector Bool Nat Fin
 
 

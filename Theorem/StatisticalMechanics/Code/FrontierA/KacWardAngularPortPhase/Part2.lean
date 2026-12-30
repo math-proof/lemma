@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortCircle
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortEmbedding
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortGeometry.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortPhase
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPolygonTurning
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAngularPortEmbedding.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRationalNormalization.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortPhase

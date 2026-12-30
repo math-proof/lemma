@@ -10,7 +10,7 @@ public import Lemma.Fin.CoeffCoeffRothLastEquiv.eq.CoeffRothLastIndex.of.RothMvI
 public import Lemma.Matrix.Mul_SubDiv1'2.le.RothWeightAndRothWeight.le.Sub_Mul_SubDiv1'2.of.Ne_0.RothBox.EqMulVecRothRidoutAuxMatrix_0.All_Gt_0.RothCoeff
 public import Lemma.Polynomial.Map_AlgebraMapRothLastSlice.eq.MulCCoeff.of.EqRothLastEquiv_MapAlgebraMap_MulC_MapAlgebraMapMapC.RothMvIndex
 public import Lemma.MvPolynomial.RothKronecker.eq.Monomial
-public import Lemma.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
+public import Lemma.MvPolynomial.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasseAdd.RothMvIndex.MvPolynomialFin
 public import Lemma.Fin.Lt0CardProdRothLowIndex.Lt_Div12.Lt0.Lt0
 public import Lemma.Vector.Sum_SquareRothCenteredSum.le.DivMul_CardRothBox_4.All_Lt0
 public import Lemma.MvPolynomial.RothDegreeBoundSum.All_RothDegreeBound
@@ -105,12 +105,12 @@ public import Lemma.Fin.RothMvL1_Sum.le.Sum_RothMvL1
 public import Lemma.Real.RothPolyL1_RothScaledPowerCoord.le.PowRothCoordinateBase.of.Le
 public import Lemma.Real.RpowMul.le.RpowMul.of.LePow_Pow.Ge_0
 public import Lemma.Polynomial.RothPolyL1Mul.le.MulRothSPolyL1
-public import Lemma.Fin.Sub.le.RothMvWeightAndLe_RothMvWeight_RothRidoutComplement.of.In_SupportRothMvHasse_RothMvOfCoeff.LeRothMvWeight.RothMvIndex.All_Le_RothWeightAndLeRothWeight_Sub.RothCoeff.All_Gt_0
+public import Lemma.Vector.Le_RothMvWeight.et.Le_RothMvWeight_RothRidoutComplement.LeRothMvWeight.In_SupportRothMvHasse_RothMvOfCoeff.All_ImpNe_0AndLeS.All_GtGet
 public import Lemma.MvPolynomial.RothMvVanishesBelow.Le
 public import Lemma.MvPolynomial.RothKroneckerBounded_Sum.All_RothKroneckerBounded
 public import Lemma.MvPolynomial.RothPolyL1RothLastSlice.le.MulAddGet_Last_1RothMvL1.RothMvIndex
 public import Lemma.Polynomial.Det_HasseDerivVal.ne.Zero.of.LinearIndependent
-public import Lemma.Finset.RothFinsuppL1.eq.Sum_NatAbs.of.SubsetSupport
+public import Lemma.Finset.RothFinsuppL1.eq.Sum_NatAbs.SubsetSupport
 public import Lemma.Fin.CardRothBox.eq.Prod_Add_1
 public import Lemma.Fin.RothMvL1_RothHasseDet.le.MulFactorialPowMulPow2SumRothMvL1
 public import Lemma.Fin.CardRothBox.le.Pow2Sum.All_Lt0

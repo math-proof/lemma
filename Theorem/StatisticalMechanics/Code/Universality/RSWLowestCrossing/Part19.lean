@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part5
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part6
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part2
+import all Def.StatisticalMechanics.Code.RSW.Defs
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part8
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part10
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.OffClusterIndep.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly

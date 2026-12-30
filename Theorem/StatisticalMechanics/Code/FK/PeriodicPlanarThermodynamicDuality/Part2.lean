@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarThermodynamicDuality
+import all Def.StatisticalMechanics.Code.Foundations.WeakConvergence
 public import Theorem.StatisticalMechanics.Code.FK.TriHexTorusDuality.Part10
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part12
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarThermodynamicDuality.Part2
@@ -39,19 +41,19 @@ theorem weakLimit_dual_of_finite_exchange
     (nu : ProbabilityMeasure (ConfigSpace E))
     (nuDual : ProbabilityMeasure (ConfigSpace F))
     (hfinite : ∀ n, muDual n =
-      (mu n).map (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable)
+      (mu n).map (dualConfigEquiv edgeDual))
     (hmu : WeakConvergesTo mu nu)
     (hdual : WeakConvergesTo muDual nuDual) :
     nuDual = nu.map
-      (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable := by
+      (dualConfigEquiv edgeDual) := by
   have hmapped : WeakConvergesTo
       (fun n => (mu n).map
-        (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable)
-      (nu.map (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable) :=
+        (dualConfigEquiv edgeDual))
+      (nu.map (dualConfigEquiv edgeDual)) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
       mu nu hmu (continuous_dualConfigEquiv edgeDual)
   have hseq : (fun n => (mu n).map
-      (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable) = muDual := by
+      (dualConfigEquiv edgeDual)) = muDual := by
     funext n
     exact (hfinite n).symm
   rw [hseq] at hmapped
@@ -63,7 +65,7 @@ theorem weakLimit_dual_event
     (nu : ProbabilityMeasure (ConfigSpace E))
     (nuDual : ProbabilityMeasure (ConfigSpace F))
     (hdual : nuDual = nu.map
-      (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable)
+      (dualConfigEquiv edgeDual))
     {A : Set (ConfigSpace F)} (hA : MeasurableSet A) :
     (nuDual : Measure (ConfigSpace F)) A =
       (nu : Measure (ConfigSpace E)) ((dualConfigEquiv edgeDual) ⁻¹' A) := by
@@ -79,11 +81,11 @@ theorem weakLimit_dual_of_subsequence_exchange
     (nu : ProbabilityMeasure (ConfigSpace E))
     (nuDual : ProbabilityMeasure (ConfigSpace F))
     (hfinite : ∀ n, muDual n =
-      (mu n).map (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable)
+      (mu n).map (dualConfigEquiv edgeDual))
     (hmu : WeakConvergesTo (fun n => mu (phi n)) nu)
     (hdual : WeakConvergesTo (fun n => muDual (phi n)) nuDual) :
     nuDual = nu.map
-      (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable := by
+      (dualConfigEquiv edgeDual) := by
   apply weakLimit_dual_of_finite_exchange edgeDual
     (fun n => mu (phi n)) (fun n => muDual (phi n)) nu nuDual
   · exact fun n => hfinite (phi n)
@@ -96,7 +98,7 @@ theorem exists_common_weak_dual_limits
     (mu : ℕ → ProbabilityMeasure (ConfigSpace E))
     (muDual : ℕ → ProbabilityMeasure (ConfigSpace F))
     (hfinite : ∀ n, muDual n =
-      (mu n).map (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable) :
+      (mu n).map (dualConfigEquiv edgeDual)) :
     ∃ (phi : ℕ → ℕ)
       (nu : ProbabilityMeasure (ConfigSpace E))
       (nuDual : ProbabilityMeasure (ConfigSpace F)),
@@ -104,18 +106,18 @@ theorem exists_common_weak_dual_limits
       WeakConvergesTo (fun n => mu (phi n)) nu ∧
       WeakConvergesTo (fun n => muDual (phi n)) nuDual ∧
       nuDual = nu.map
-        (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable := by
+        (dualConfigEquiv edgeDual) := by
   obtain ⟨nu, phi, hphi, hmu⟩ := prokhorov_seq_compact mu
   let nuDual := nu.map
-    (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable
+    (dualConfigEquiv edgeDual)
   have hmapped : WeakConvergesTo
       (fun n => (mu (phi n)).map
-        (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable)
+        (dualConfigEquiv edgeDual))
       nuDual :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
       (fun n => mu (phi n)) nu hmu (continuous_dualConfigEquiv edgeDual)
   have hseq : (fun n => (mu (phi n)).map
-      (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable) =
+      (dualConfigEquiv edgeDual)) =
       (fun n => muDual (phi n)) := by
     funext n
     exact (hfinite (phi n)).symm
@@ -136,11 +138,11 @@ theorem PeriodicGraph.free_wired_bufferedInfiniteVolume_dual
     (hfinite : ∀ n,
       Pdual.wiredBufferedMeasure n hpDual hpDual1 (zero_lt_one.trans_le hqDual) =
         (P.freeBufferedMeasure n hp hp1 (zero_lt_one.trans_le hq)).map
-          (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable) :
+          (dualConfigEquiv edgeDual)) :
     Pdual.wiredBufferedInfiniteVolume hpDual hpDual1
         (zero_lt_one.trans_le hqDual) =
       (P.freeBufferedInfiniteVolume hp hp1 (zero_lt_one.trans_le hq)).map
-        (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable := by
+        (dualConfigEquiv edgeDual) := by
   exact weakLimit_dual_of_finite_exchange edgeDual
     (fun n => P.freeBufferedMeasure n hp hp1 (zero_lt_one.trans_le hq))
     (fun n => Pdual.wiredBufferedMeasure n hpDual hpDual1
@@ -162,11 +164,11 @@ theorem PeriodicGraph.wired_free_bufferedInfiniteVolume_dual
     (hfinite : ∀ n,
       Pdual.freeBufferedMeasure n hpDual hpDual1 (zero_lt_one.trans_le hqDual) =
         (P.wiredBufferedMeasure n hp hp1 (zero_lt_one.trans_le hq)).map
-          (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable) :
+          (dualConfigEquiv edgeDual)) :
     Pdual.freeBufferedInfiniteVolume hpDual hpDual1
         (zero_lt_one.trans_le hqDual) =
       (P.wiredBufferedInfiniteVolume hp hp1 (zero_lt_one.trans_le hq)).map
-        (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable := by
+        (dualConfigEquiv edgeDual) := by
   exact weakLimit_dual_of_finite_exchange edgeDual
     (fun n => P.wiredBufferedMeasure n hp hp1 (zero_lt_one.trans_le hq))
     (fun n => Pdual.freeBufferedMeasure n hpDual hpDual1

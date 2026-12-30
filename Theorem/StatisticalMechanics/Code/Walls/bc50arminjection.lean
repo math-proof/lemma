@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc48classical
+import all Def.StatisticalMechanics.Code.Walls.bc48classical.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc48classical.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc48classical.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bc49finiteenergy

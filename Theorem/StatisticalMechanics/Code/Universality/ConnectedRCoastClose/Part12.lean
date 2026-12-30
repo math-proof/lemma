@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.RSW.Defs.Part3
+import all Def.StatisticalMechanics.Code.TwoDim.Crossings.Part3
+import all Def.StatisticalMechanics.Code.TwoDim.Crossings.Part4
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part11
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part12
+import all Def.StatisticalMechanics.Code.Universality.RSWBxpAssembly
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.RSW.BoxCrossing.Part3
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7

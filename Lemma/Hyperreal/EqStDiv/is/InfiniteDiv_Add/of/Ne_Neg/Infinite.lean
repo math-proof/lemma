@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.EqSt.of.InfinitesimalSub
+import Lemma.Hyperreal.EqStdPart
 import Lemma.Hyperreal.Infinitesimal.is.InfiniteInv
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.Ne_0
 import Lemma.Hyperreal.Ne_0.of.Infinite
@@ -36,7 +36,7 @@ private lemma main
     have : NeZero (b / y + 1) := ⟨by grind⟩
     rwa [InfiniteInv.is.Infinitesimal]
   .
-    apply Hyperreal.EqSt.of.InfinitesimalSub
+    apply Hyperreal.EqStdPart
     simp
     have h_b := Ne_0.of.Infinite h_y
     rw [Div.eq.DivDivS.of.Ne_0 h_b] at h
@@ -77,7 +77,7 @@ private lemma left
     rw [StDiv.eq.InvStInv]
     apply EqInv.of.Eq
     simp
-    apply EqSt.of.InfinitesimalSub
+    apply EqStdPart
     simp
     rw [Add.comm]
     have h_b := Ne_0.of.Infinite h_b

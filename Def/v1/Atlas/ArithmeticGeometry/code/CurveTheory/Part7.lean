@@ -14,7 +14,9 @@ public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.MorphismsCurves
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
-public import Structure.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part7
+public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part6
+public import Instance.TopologicalSpace.DVROfFunctionField
+public import Structure.ArithmeticGeometry.FunctionField_k.AbstractCurve.FG.Any_And_IsAlgebraicAdjoin_Brace.All_FunctionIsAlgebraic.TopologicalSpaceDVROfFunctionField
 
 @[expose] public section
 

@@ -31,7 +31,7 @@ public import Lemma.List.ProdSwap.eq.Prod
 public import Lemma.List.Rotate_Mod.eq.Rotate
 public import Lemma.List.EqPermute
 public import Lemma.List.EqTake.of.LeLength
-public import Lemma.List.Drop.eq.Nil.of.LeLength
+public import Lemma.List.EqDrop.LeLength
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.List.Swap.eq.PermutePermute.of.Lt.GtLength
 public import Lemma.List.Swap.of.Prod.eq.IteGt

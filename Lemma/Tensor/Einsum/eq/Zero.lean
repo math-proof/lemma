@@ -30,9 +30,8 @@ private lemma ndarray
   apply congrArg NDArray.mk
   funext i
   fin_cases i
-  simp
-  rw [NDArray.sum.go.eq_1]
+  rfl
 
 
 -- created on 2026-07-06
--- updated on 2026-12-24
+-- updated on 2026-12-29

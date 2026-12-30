@@ -1,4 +1,5 @@
 module
+import all Def.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part12
 public import Structure.RingTheory.GradedAlgebra.MultigradedFreeResolution
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Lemma.Int.GradedAlgebra.FiniteHomogeneousGenerators
@@ -64,6 +65,10 @@ theorem mgsyz_phiToN_surjective (K : Type u) [Field K] (n : ℕ)
     exact y.2
   obtain ⟨x, hx⟩ := hy
   exact ⟨x, Subtype.ext hx⟩
+
+theorem mgsyz_phiToN_ker (K : Type u) [Field K] (n : ℕ) (S : mgsyz_Stage K n) :
+    LinearMap.ker (mgsyz_phiToN K n S) = LinearMap.ker (mgsyz_phi (K := K) n S) :=
+  LinearMap.ker_codRestrict _ _ _
 
 theorem mgsyz_ker_eq_bot_of_projective (K : Type u) [Field K] (n : ℕ)
     (S : mgsyz_Stage K n)

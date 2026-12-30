@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4
+import all Def.StatisticalMechanics.Code.FK.InfiniteFiniteEnergy
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FinitePatternEnergy.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQConsumer.Part5
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2

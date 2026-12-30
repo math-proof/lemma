@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskAffineCycle.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskAffineCycle.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamRowDataMaskHall.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamMaskAffineCycle.Part4
 open Finset

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.Pivotal
 public import Theorem.StatisticalMechanics.Code.FK.FinitePatternEnergy.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQConsumer.Part5
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2

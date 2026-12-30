@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc67supervertex
+import all Def.StatisticalMechanics.Code.Walls.bc69count
+import all Def.StatisticalMechanics.Code.Walls.bc71spanningtree
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc70globalforest.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount

@@ -1,5 +1,5 @@
 import Lemma.Int.Ge_0
-import Lemma.Int.LtSub_1.of.Le
+import Lemma.Int.LtSub_1.Le
 open Int
 
 

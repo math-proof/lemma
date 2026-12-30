@@ -1,4 +1,4 @@
-import Lemma.Finset.Subset_Range.of.In_Conditionset
+import Lemma.Finset.Subset_Range.In_Conditionset
 import Lemma.Finset.Eq.In.In.In_Conditionset
 open Finset Stirling.conditionset
 
@@ -74,7 +74,7 @@ private lemma main
         exact hx.2.2 i
   ·
     rintro ⟨j, x, hx, rfl⟩
-    have hsub := Subset_Range.of.In_Conditionset hx
+    have hsub := Subset_Range.In_Conditionset hx
     have hnj : n ∉ x j := fun h => by simpa using hsub j h
     refine ⟨⟨Function.update x j (insert n (x j)), ⟨?_, ?_, ?_⟩, rfl⟩, ?_⟩
     ·

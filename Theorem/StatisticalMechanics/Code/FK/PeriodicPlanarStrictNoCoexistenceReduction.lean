@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarStrictNoCoexistenceReduction
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarStrictNoCoexistenceReduction
 open MeasureTheory Set SimpleGraph

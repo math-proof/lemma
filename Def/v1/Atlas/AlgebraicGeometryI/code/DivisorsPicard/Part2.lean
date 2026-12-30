@@ -20,7 +20,9 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.PowerSeries.Ideal
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.DivisorsPicard.Part2
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.DivisorsPicard
+public import Abbrev.DivisorsPicard.Type.Type.Type.CartierDivisorGroupUnits
+public import Abbrev.DivisorsPicard.Type.Type.Type.CartierDivisorGroup'
 
 @[expose] public section
 

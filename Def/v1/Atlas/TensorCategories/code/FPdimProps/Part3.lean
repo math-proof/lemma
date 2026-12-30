@@ -30,7 +30,7 @@ namespace CategoryTheory
 
 open CategoryTheory MonoidalCategory Limits
 
-attribute [reducible, instance] FiniteMultitensorDecompData.instFintype
+attribute [local instance] FiniteMultitensorDecompData.instFintype
   FiniteMultitensorDecompData.instDecEq
 
 attribute [instance] FiniteTensorCategoryFPdimData.instFintype

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer2000Close.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc3_hallforswapinjection
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_hallavailable
 public import Mathlib.Combinatorics.Hall.Basic

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
 public import Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction

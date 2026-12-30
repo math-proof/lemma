@@ -16,7 +16,7 @@ private lemma main
     simp
   else
     have h_i : i > s.length := by grind
-    rw [Drop.eq.Nil.of.LeLength (by grind)]
+    rw [EqDrop.LeLength (by grind)]
     simp
 
 

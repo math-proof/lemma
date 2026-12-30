@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Theorem.Combinatorics.Enumerative.IntegerCompositions.Part6
+public import Abbrev.AlgebraicCombinatorics.Type
 open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
 

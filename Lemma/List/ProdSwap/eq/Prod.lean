@@ -2,6 +2,7 @@ module
 public import Lemma.List.Swap.eq.Ite
 public import Lemma.Bool.Ne.is.NotEq
 public import Lemma.List.ProdAppend_Cons_Drop.eq.Prod.of.Lt.GtLength
+public import Lemma.Nat.Lt.is.Le.et.Ne
 open List Bool Nat
 
 
@@ -24,7 +25,7 @@ private lemma main
     rfl
   ·
     apply ProdAppend_Cons_Drop.eq.Prod.of.Lt.GtLength h_i
-    apply Lt.of.Le.Ne
+    apply Lt.of.Le.et.Ne
     ·
       apply Le.of.NotGt h_lt?
     ·
@@ -35,4 +36,4 @@ private lemma main
 
 
 -- created on 2025-06-14
--- updated on 2026-12-12
+-- updated on 2026-12-30

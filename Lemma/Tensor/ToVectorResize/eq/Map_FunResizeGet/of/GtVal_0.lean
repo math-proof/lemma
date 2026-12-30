@@ -21,9 +21,9 @@ private lemma main
   have h_s := Gt_0 d
   have h_s₀ : s₀ = s.headD 1 := by
     simp only [s₀]
-    repeat rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+    repeat rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
     apply GetSet.eq.Get.of.Gt.GtLength h_s h
-  have h_head := HeadD.eq.Get_0.of.GtLength_0 h_s 1
+  have h_head := HeadD.eq.Get_0.GtLength_0 h_s 1
   have h_d_1 : d - 1 < s.tail.length := by
     simp
     apply LtSubS.of.Lt.Le (by linarith) (by simp)
@@ -44,7 +44,7 @@ private lemma main
   apply Eq_Cast.of.SEq
   simp
   have hi := i.isLt
-  simp only [HeadD.eq.Get_0.of.GtLength_0 (by simp_all) (s := s.set d n)] at hi
+  simp only [HeadD.eq.Get_0.GtLength_0 (by simp_all) (s := s.set d n)] at hi
   rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by assumption) (by assumption)] at hi
   have h_eq := GetResize.eq.Cast_ResizeGet.of.GtGet_0.GtVal_0 h hi X n
   simp at h_eq
@@ -67,9 +67,9 @@ private lemma ndarray
   have h_s := Gt_0 d
   have h_s₀ : s₀ = s.headD 1 := by
     simp only [s₀]
-    repeat rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+    repeat rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
     apply GetSet.eq.Get.of.Gt.GtLength h_s h
-  have h_head := HeadD.eq.Get_0.of.GtLength_0 h_s 1
+  have h_head := HeadD.eq.Get_0.GtLength_0 h_s 1
   have h_d_1 : d - 1 < s.tail.length := by
     simp
     apply LtSubS.of.Lt.Le (by linarith) (by simp)
@@ -90,7 +90,7 @@ private lemma ndarray
   apply Eq_Cast.of.SEq
   simp
   have hi := i.isLt
-  simp only [HeadD.eq.Get_0.of.GtLength_0 (by simp_all) (s := s.set d n)] at hi
+  simp only [HeadD.eq.Get_0.GtLength_0 (by simp_all) (s := s.set d n)] at hi
   rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by assumption) (by assumption)] at hi
   have h_eq := Eq_Cast.of.SEq (GetResize.as.ResizeGet.of.GtGet_0.GtVal_0.ndarray h hi X n)
   simp at h_eq

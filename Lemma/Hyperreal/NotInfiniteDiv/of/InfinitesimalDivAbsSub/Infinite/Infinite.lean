@@ -47,10 +47,10 @@ private lemma main
     rw [StAbs.eq.AbsSt]
     suffices stdPart (1 - b / a) = 1 by
       simp [this]
-    apply EqSt.of.InfinitesimalSub
+    apply EqStdPart
     simp_all
   have h_st_add_add_square : stdPart (1 + (|b / a| + |a|⁻¹)) = 1 := by
-    apply EqSt.of.InfinitesimalSub
+    apply EqStdPart
     simp
     apply InfinitesimalAdd.of.Infinitesimal.Infinitesimal
     ·

@@ -1,5 +1,4 @@
 import Lemma.Int.FDiv.eq.Ite__Ite__Ite__Ite__Ite
-import Lemma.Nat.Ge.is.False.of.Lt
 import Lemma.Int.GeMulSubDiv.of.Lt_0
 import Lemma.Int.GeNeg_0.of.Le_0
 import Lemma.Int.LeMulDiv.of.Ge_0
@@ -19,7 +18,7 @@ private lemma main
   rw [FDiv.eq.Ite__Ite__Ite__Ite__Ite]
   have := Iff_True h
   simp [this]
-  have := Ge.is.False.of.Lt h
+  have : d ≥ 0 ↔ False := iff_false_intro (not_le.mpr h)
   simp [this]
   have := Eq.is.False.of.Lt h
   simp [this]
@@ -37,4 +36,4 @@ private lemma main
 
 
 -- created on 2025-03-21
--- updated on 2025-03-29
+-- updated on 2026-12-30

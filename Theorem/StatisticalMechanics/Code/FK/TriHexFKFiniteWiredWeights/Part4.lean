@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part2
+import all Def.StatisticalMechanics.Code.BeffaraDC.SelfDualValue
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part4
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part5
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredWeights.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
+import all Def.StatisticalMechanics.Code.RSW.SelfDuality
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part15
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2

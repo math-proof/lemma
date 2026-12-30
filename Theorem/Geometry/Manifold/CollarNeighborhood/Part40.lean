@@ -1,8 +1,11 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part32
+import all Def.Geometry.Manifold.CollarNeighborhood.Part34
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
 public import Def.Geometry.Manifold.CollarNeighborhood.Part34
+public import Abbrev.CollarNeighborhoodWanted.SetCollarExternal.Nat.CollarPreparedCover
 
 
 public section
@@ -52,6 +55,16 @@ theorem collarFiniteMap_recover
       collarStripMap A z := by
   rw [collarFiniteMap_lift hA g m z hm]
   simp
+
+private theorem collarPartialWeight_mono_of_le
+    {X : Type*} [TopologicalSpace X] {A : Set X}
+    (g : collarPreparedCover X A) (a : A) {m k : ℕ} (hmk : m ≤ k) :
+    collarPartialWeight g m a ≤ collarPartialWeight g k a := by
+  induction k, hmk using Nat.le_induction with
+  | base => exact le_rfl
+  | succ k _ ih =>
+    rw [collarPartialWeight_succ]
+    exact ih.trans (le_add_of_nonneg_right (g.weight.nonneg k a))
 
 theorem collarWeight_eq_zero_of_partial_eq_one
     {X : Type*} [TopologicalSpace X] {A : Set X}

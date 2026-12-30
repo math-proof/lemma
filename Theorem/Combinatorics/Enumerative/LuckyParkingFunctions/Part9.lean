@@ -1,4 +1,6 @@
 module
+import all Def.Combinatorics.Enumerative.LuckyParkingFunctions.Part7
+import all Def.Combinatorics.Enumerative.LuckyParkingFunctions.Part8
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.Algebra.BigOperators.Fin
@@ -13,6 +15,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Def.Combinatorics.Enumerative.LuckyParkingFunctions.Part8
+public import Abbrev.MetaMathlibExt.Type.Nat
 
 
 public section
@@ -21,6 +24,27 @@ public section
 section
 
 namespace MetaMathlibExt
+
+private lemma marked_no_small_fixed (n : ℕ) (m : Marked n)
+    (k : Fin (n + 1)) (hpos : 0 < k.val)
+    (hlt : k.val < m.2.1.val + 1) : (embedMarked n m).1 k ≠ k := by
+  obtain ⟨⟨a, ha⟩, ⟨i0, hi⟩⟩ := m
+  have hlt' : k.val < i0.val + 1 := hlt
+  intro heq
+  have hval : ((embedMarked n ⟨⟨a, ha⟩, ⟨i0, hi⟩⟩).1 k).val = k.val :=
+    congrArg Fin.val heq
+  have h0 : k.val ≠ 0 := by
+    omega
+  have h1 : k.val - 1 < i0.val := by
+    omega
+  have hmem : k.val - 1 < n := by
+    omega
+  have hB : (markedFun n a i0 k).val = (a ⟨k.val - 1, hmem⟩).val := by
+    simp only [markedFun, dite_eq_right h0, dite_eq_left h1]
+  have hb := ha.2 ⟨k.val - 1, hmem⟩
+  simp only [embedMarked] at hval
+  simp only at hb
+  omega
 
 lemma marked_fixed (n : ℕ) (m : Marked n) :
     (embedMarked n m).1 ⟨m.2.1.val + 1, by omega⟩ =

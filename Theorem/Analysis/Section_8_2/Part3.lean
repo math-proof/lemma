@@ -1,4 +1,5 @@
 module
+import all Theorem.Analysis.Section_8_2.Part2
 public import Mathlib
 public import Abbrev.Analysis.Section_7_2.Part5
 public import Theorem.Analysis.Section_7_3
@@ -32,7 +33,7 @@ After this section, the summation notation developed here will be deprecated in 
 -/
 namespace Chapter8
 
-open Chapter7 Chapter7.Series Finset Function Filter
+open Chapter7 Chapter7.Series _root_.Finset Function Filter
 
 theorem AbsConvergent'.of_finite {X:Type} [Finite X] (f:X → ℝ) : AbsConvergent' f := by
   have _ := Fintype.ofFinite X
@@ -42,19 +43,16 @@ theorem AbsConvergent'.of_finite {X:Type} [Finite X] (f:X → ℝ) : AbsConverge
 theorem AbsConvergent'.of_countable {X:Type} (hX:CountablyInfinite X) {f:X → ℝ} :
   AbsConvergent' f ↔ AbsConvergent f := by
   constructor
-  . intro hf; simp [bddAbove_def] at hf; choose L hL using hf
-    have ⟨ g, hg ⟩ := hX.symm; refine ⟨ g, hg, ?_ ⟩
-    unfold absConverges; rw [converges_of_nonneg_iff]
-    . use L; intro N; by_cases hN: N ≥ 0
-      . lift N to ℕ using hN
-        set g':= Embedding.mk g hg.1
-        convert hL (map g' (Icc 0 N))
-        simp [Series.partial]; rfl
-      convert hL ∅
-      simp; apply partial_of_lt; grind
-    simp [nonneg]
-    intro n; by_cases h: n ≥ 0 <;> simp [h]
-  intro hf; rwa [AbsConvergent.iff hX f] at hf
+  · rintro ⟨L, hL⟩
+    have hs : Summable (fun x => |f x|) :=
+      summable_of_sum_le (fun x => abs_nonneg (f x)) fun A => hL ⟨A, Set.mem_univ _, rfl⟩
+    obtain ⟨g, hg⟩ := hX.symm
+    exact ⟨g, hg, (nat_absConverges_iff _).mpr ((summable_abs_iff.mp hs).comp_injective hg.1)⟩
+  · intro hf
+    have hs := hf.hasSum.summable.abs
+    refine ⟨∑' x, |f x|, ?_⟩
+    rintro _ ⟨A, _, rfl⟩
+    exact hs.sum_le_tsum A (fun x _ => abs_nonneg (f x))
 
 /-- Compare with Mathlib's {name}`Summable.subtype` -/
 theorem AbsConvergent'.subtype {X:Type} {f:X → ℝ} (hf: AbsConvergent' f) (A: Set X) :

@@ -1,4 +1,21 @@
 module
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part9
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose.Part3
+import all Def.StatisticalMechanics.Code.FK.FKGeneralQTranslation
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part6
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part7
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part10
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part6
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part2
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQConsumer.Part5
 public import Theorem.StatisticalMechanics.Code.FK.FKLimitsClose.Part3
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
@@ -305,7 +322,7 @@ theorem fkgqt_wiredIV_isTranslationInvariant {p q : ℝ}
   intro T
   rw [Measure.map_apply (measurable_shift g) (fmu_multiOpen_measurable T),
     fmu_shift_multiOpen]
-  simpa only [ofAdd_toAdd] using
+  simpa only [ofAdd_toAdd] using!
     (fkgqt_wired_multiOpen_translation (Multiplicative.toAdd g⁻¹) T
       hp hp1 hq).symm
 

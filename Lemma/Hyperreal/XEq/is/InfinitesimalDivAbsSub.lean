@@ -3,7 +3,7 @@ import Lemma.Int.EqSub.is.Eq_Add
 import Lemma.Rat.Div.ne.Zero.of.Ne_0.Ne_0
 import Lemma.Hyperreal.GeSt.of.Ge.NotInfinite
 import Lemma.Hyperreal.Lt0Mul.of.InfinitesimalDivAbsSub.Infinite.Infinite
-import Lemma.Hyperreal.Eq_0.of.Infinitesimal
+import Lemma.Hyperreal.Eq_0
 import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.Ne_0
 import Lemma.Hyperreal.Lt0Mul.is.InfinitesimalDivSquareSub.Infinite.Infinite
@@ -125,7 +125,7 @@ private lemma main
               have h_st_inv : stdPart |a|⁻¹ = 0 := by
                 rw [StInv.eq.InvSt]
                 apply EqInv_0.of.Eq_0
-                apply EqSt_0.of.Infinite h_inf_a_abs
+                apply EqStdPart_0 h_inf_a_abs
               simp [h_st_inv]
               have h_inf_div := NotInfiniteAbs.of.NotInfinite h_inf_ba
               have := StAdd.eq.Add_St.of.NotInfinite h_inf_div (r := 1)

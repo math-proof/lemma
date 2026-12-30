@@ -1,6 +1,6 @@
 import Def.Data.List.List.Basic
 import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength
-import Lemma.List.EqDropAppend.of.Eq_Length
+import Lemma.List.EqDropAppend.EqLength
 import Lemma.List.LengthDrop.eq.SubLength
 open List
 
@@ -14,7 +14,7 @@ private lemma main
   (s.rotate n).drop (s.length - n) = s.take n := by
 -- proof
   rw [Rotate.eq.AppendDrop__Take.of.GeLength h]
-  rw [EqDropAppend.of.Eq_Length]
+  rw [EqDropAppend.EqLength]
   apply LengthDrop.eq.SubLength
 
 

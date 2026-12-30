@@ -1,4 +1,21 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardForest
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part14
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part15
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part16
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part17
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part18
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part19
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part20
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part21
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part22
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part7
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAcyclicElimination.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding.Part2
 public import Mathlib.Data.Finset.Sort
@@ -137,7 +154,6 @@ theorem kwOrderedInternalDartStep_decreasingFrom
           kwOrderedPortRank order delta.snd) hedge
       have hs := kwOrderedDecreasingInternalDartFrom_rank_snd
         G order d.1.snd hbound
-      simp only at h
       change kwOrderedPortRank order d.1.snd =
         kwOrderedPortRank order
           (kwOrderedDecreasingInternalDartFrom G order
@@ -170,8 +186,8 @@ theorem kwAngularSplit_internalBlock_apply_of_step
       1 := by
   unfold kwOrderedSplitInternalBlock kwOrderedSplitTransitionInBlocks
     Matrix.toBlocks₂₂ kwGraphTransition
-  simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply]
-  simp only [Equiv.symm_symm, kwOrderedSplitDartBlockEquiv_inr]
+  unfold Matrix.reindex Matrix.submatrix
+  simp only [Equiv.coe_fn_mk, Matrix.of_apply, Equiv.symm_symm, kwOrderedSplitDartBlockEquiv_inr]
   change d.1.snd = e.1.fst ∧ d.1.edge ≠ e.1.edge at hstep
   rw [if_pos hstep,
     kwOrderedSplitWeight_internal G weight
@@ -195,8 +211,8 @@ theorem kwAngularSplit_internalBlock_apply_of_not_step
       0 := by
   unfold kwOrderedSplitInternalBlock kwOrderedSplitTransitionInBlocks
     Matrix.toBlocks₂₂ kwGraphTransition
-  simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply]
-  simp only [Equiv.symm_symm, kwOrderedSplitDartBlockEquiv_inr]
+  unfold Matrix.reindex Matrix.submatrix
+  simp only [Equiv.coe_fn_mk, Matrix.of_apply, Equiv.symm_symm, kwOrderedSplitDartBlockEquiv_inr]
   change ¬(d.1.snd = e.1.fst ∧ d.1.edge ≠ e.1.edge) at hstep
   rw [if_neg hstep]
 
@@ -235,7 +251,8 @@ theorem kwAngularSplit_enterBlock_apply_of_connect
           (kwAngularPortOrder embedding) d).1 e.1 := by
   unfold Matrix.toBlocks₁₂ kwOrderedSplitTransitionInBlocks
     kwGraphTransition
-  simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
+  unfold Matrix.reindex Matrix.submatrix
+  simp only [Equiv.coe_fn_mk, Matrix.of_apply,
     Equiv.symm_symm, kwOrderedSplitDartBlockEquiv_inl,
     kwOrderedSplitDartBlockEquiv_inr]
   rw [if_pos ⟨by simpa using hconnect, by
@@ -257,7 +274,8 @@ theorem kwAngularSplit_enterBlock_apply_of_not_connect
         (kwAngularSplitPhase embedding))).toBlocks₁₂ d e = 0 := by
   unfold Matrix.toBlocks₁₂ kwOrderedSplitTransitionInBlocks
     kwGraphTransition
-  simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
+  unfold Matrix.reindex Matrix.submatrix
+  simp only [Equiv.coe_fn_mk, Matrix.of_apply,
     Equiv.symm_symm, kwOrderedSplitDartBlockEquiv_inl,
     kwOrderedSplitDartBlockEquiv_inr]
   rw [if_neg (by
@@ -280,7 +298,8 @@ theorem kwAngularSplit_exitBlock_apply_of_connect
       kwPortAngleRoot embedding (kwPortOfDart G e) := by
   unfold Matrix.toBlocks₂₁ kwOrderedSplitTransitionInBlocks
     kwGraphTransition
-  simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
+  unfold Matrix.reindex Matrix.submatrix
+  simp only [Equiv.coe_fn_mk, Matrix.of_apply,
     Equiv.symm_symm, kwOrderedSplitDartBlockEquiv_inl,
     kwOrderedSplitDartBlockEquiv_inr]
   rw [if_pos ⟨by simpa using hconnect,
@@ -302,7 +321,8 @@ theorem kwAngularSplit_exitBlock_apply_of_not_connect
         (kwAngularSplitPhase embedding))).toBlocks₂₁ d e = 0 := by
   unfold Matrix.toBlocks₂₁ kwOrderedSplitTransitionInBlocks
     kwGraphTransition
-  simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
+  unfold Matrix.reindex Matrix.submatrix
+  simp only [Equiv.coe_fn_mk, Matrix.of_apply,
     Equiv.symm_symm, kwOrderedSplitDartBlockEquiv_inl,
     kwOrderedSplitDartBlockEquiv_inr]
   rw [if_neg (by

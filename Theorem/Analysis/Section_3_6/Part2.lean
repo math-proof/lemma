@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Abbrev.Analysis.Section_3_3_api
 public import Abbrev.Analysis.Section_3_5.Part9
-public import Abbrev.Analysis.Section_3_6.Part2
+public import Abbrev.Set.Prop.Nat
 
 
 public section
@@ -98,15 +98,11 @@ theorem SetTheory.Set.Example_3_6_7b {a b c d:Object} (hab: a ≠ b) (hac: a ≠
 
 /-- Proposition 3.6.8 (Uniqueness of cardinality) -/
 theorem SetTheory.Set.card_uniq {X:Set} {n m:ℕ} (h1: X.has_card n) (h2: X.has_card m) : n = m := by
-  -- This proof is written to follow the structure of the original text.
-  revert X m; induction' n with n hn
-  . intro _ _ h1 h2; rw [has_card_zero] at h1; contrapose! h1
-    apply pos_card_nonempty _ h2; omega
-  intro X m h1 h2
-  have : X ≠ ∅ := pos_card_nonempty (by omega) h1
-  choose x hx using nonempty_def this
-  have : m ≠ 0 := by contrapose! this; simpa [has_card_zero, this] using h2
-  specialize hn (card_erase ?_ h1 ⟨ _, hx ⟩) (card_erase ?_ h2 ⟨ _, hx ⟩) <;> omega
+  obtain ⟨f, hf⟩ := (has_card_iff X n).mp h1
+  obtain ⟨g, hg⟩ := (has_card_iff X m).mp h2
+  let e := (Equiv.ofBijective f hf).symm.trans (Equiv.ofBijective g hg)
+  exact _root_.Fin.equiv_iff_eq.mp ⟨(Fin.Fin_equiv_Fin n).symm.trans
+    (e.trans (Fin.Fin_equiv_Fin m))⟩
 
 lemma SetTheory.Set.Example_3_6_8_a: ({0,1,2}:Set).has_card 3 := by
   rw [has_card_iff]

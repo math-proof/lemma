@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularSplitUnitCycleReduction
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAngularPortPhase.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAngularSplitUnitCycleReduction
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveClosure

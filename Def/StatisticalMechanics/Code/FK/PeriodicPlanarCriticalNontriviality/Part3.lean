@@ -23,6 +23,7 @@ universe u
 variable {V : Type u} [DecidableEq V]
 
 
+@[expose]
 def RootedWalkCode (G : SimpleGraph V) [SimpleGraph.LocallyFinite G]
     (u : V) : Nat → Type u
   | 0 => ULift.{u} PUnit

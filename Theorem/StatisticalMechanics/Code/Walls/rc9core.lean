@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.Reimer.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc5_reflectinvolution.Part2
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution
 public import Theorem.StatisticalMechanics.Code.Walls.rc8core.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.Reimer.Part3
 open Finset
@@ -24,7 +27,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 omit [Fintype α] [DecidableEq α] in
 
-theorem rc9_flipCfg_eq_compl (ω : ConfigSpace α) : flipCfg ω = rmr_compl ω := rfl
+theorem rc9_flipCfg_eq_compl (ω : ConfigSpace α) : flipCfg ω = rmr_compl ω := by rfl
 
 omit [Fintype α] [DecidableEq α] in
 

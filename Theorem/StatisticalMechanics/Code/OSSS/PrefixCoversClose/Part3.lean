@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.Coding.Part2
+import all Def.StatisticalMechanics.Code.OSSS.PrefixCoversClose
+import all Def.StatisticalMechanics.Code.OSSS.PrefixCoversClose.Part2
+import all Def.StatisticalMechanics.Code.OSSS.ReachDomination
+import all Def.StatisticalMechanics.Code.OSSS.ReachDomination.Part3
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.ReachDomination.Part3
 public import Def.StatisticalMechanics.Code.OSSS.PrefixCoversClose.Part2
 open scoped BigOperators

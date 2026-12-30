@@ -1,6 +1,6 @@
 import Lemma.Int.Eq_Neg.of.EqNeg
 import Lemma.Bool.BFn_Ite.is.OrAndS
-import Lemma.Int.EqNeg.of.Eq_Neg
+import Lemma.Int.EqNeg.Eq_Neg
 open Bool Int
 
 

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardArbitraryValenceReduction
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardForest
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardStar
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part11
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPolygonGlobalReduction.Part6
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardArbitraryValenceReduction
@@ -143,8 +146,9 @@ theorem kacWard_allWeights_of_formalRoot_eq_evenPolynomial
   dsimp only [P, Q] at hone
   have hone' : kwDetOneSubWith standardDartDecEq M =
       (kwEvenPolynomial G weight) ^ 2 := by
-    simpa [kwDetOneSubWith, kwDetScalePolynomial_eval,
-      kwEvenScalePolynomial_eval, M] using hone
+    simp [kwDetScalePolynomial_eval,
+      kwEvenScalePolynomial_eval, M] at hone
+    exact hone
   change kwDetOneSubWith originalDartDecEq M =
     (kwEvenPolynomial G weight) ^ 2
   exact (kwDetOneSubWith_eq originalDartDecEq standardDartDecEq M).trans hone'

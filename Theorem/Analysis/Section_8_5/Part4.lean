@@ -1,7 +1,9 @@
 module
+import all Def.Analysis.Section_8_5
 public import Mathlib
 public import Theorem.Analysis.Section_8_4
-public import Abbrev.Analysis.Section_8_5.Part3
+public import Theorem.Analysis.Section_8_5.Part3
+public import Abbrev.Chapter8.Prop.Type.Set
 set_option doc.verso.suggestions false
 
 
@@ -44,6 +46,19 @@ theorem IsMin.iff_lowerbound' {X:Type} [PartialOrder X] {Y: Set X} (hY: IsTotal 
 
 theorem PNat.divOrder_exists :
     ∃ (h₀ : PartialOrder PNat), h₀.le = (fun x y ↦ ∃ n, y = n * x) :=
-  ⟨PNat.divOrder, rfl⟩
+  by
+    refine ⟨{ le := fun x y => ∃ n, y = n * x
+              lt := fun x y => (∃ n, y = n * x) ∧ ¬ ∃ n, x = n * y
+              lt_iff_le_not_ge := fun _ _ => Iff.rfl
+              le_refl := fun x => ⟨1, (one_mul x).symm⟩
+              le_trans := ?_
+              le_antisymm := ?_ }, rfl⟩
+    · rintro x y z ⟨m, rfl⟩ ⟨n, rfl⟩
+      exact ⟨n * m, (mul_assoc n m x).symm⟩
+    · rintro x y ⟨m, hm⟩ ⟨n, hn⟩
+      apply Subtype.ext
+      apply Nat.dvd_antisymm
+      · exact ⟨m, by rw [hm, mul_comm]; rfl⟩
+      · exact ⟨n, by rw [hn, mul_comm]; rfl⟩
 
 end Chapter8

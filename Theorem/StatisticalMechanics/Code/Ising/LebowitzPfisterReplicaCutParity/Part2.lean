@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSeamCrossing
+import all Def.StatisticalMechanics.Code.IsingFK.Coloring
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part3
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part6
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSourceToggle
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCutParity
 open Finset SimpleGraph
@@ -144,8 +154,7 @@ theorem lpReplica_offdiagSource_inter_leftSide
     · simp [lpMatchingSeamSource, lpMatchingGhostSource,
         lpReplicaCurrentLeft, lpReplicaCurrentRight,
         lpReplicaCurrentGhost0, lpReplicaCurrentGhost1,
-        lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
-        Finset.mem_symmDiff, hs, hs.symm]
+        Finset.mem_symmDiff]
       constructor
       · rintro (⟨hi, _⟩ | ⟨hj, _⟩)
         · exact Or.inl hi
@@ -156,7 +165,6 @@ theorem lpReplica_offdiagSource_inter_leftSide
     · simp [lpMatchingSeamSource, lpMatchingGhostSource,
         lpReplicaCurrentLeft, lpReplicaCurrentRight,
         lpReplicaCurrentGhost0, lpReplicaCurrentGhost1,
-        lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
         Finset.mem_symmDiff]
   · cases b <;>
       simp [lpMatchingSeamSource, lpMatchingGhostSource,

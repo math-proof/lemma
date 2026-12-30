@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Foundations.WeakConvergence
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part12
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part7
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part9
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part18
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.InclusionExclusion.Part4
@@ -65,9 +69,16 @@ theorem PeriodicGraph.bufferedCylinder_real_eq_signedSum
       ∑ i ∈ t, c i • (P.bufferedCylinder N (A i)).indicator 1 := by
     funext omega
     have h := congrFun hexp (P.bufferedRestrict N omega)
-    simpa only [PeriodicGraph.bufferedCylinder, Set.indicator_apply,
-      Set.mem_preimage, Finset.sum_apply, Pi.smul_apply, Pi.one_apply,
-      smul_eq_mul] using h
+    have hind (B : Set (ConfigSpace (Sym2 (P.BufferedVertex N)))) :
+        (P.bufferedCylinder N B).indicator (1 : ConfigSpace (Sym2 V) → ℝ) omega =
+          B.indicator 1 (P.bufferedRestrict N omega) := by
+      by_cases hb : P.bufferedRestrict N omega ∈ B
+      · rw [Set.indicator_of_mem (show omega ∈ P.bufferedCylinder N B from hb),
+          Set.indicator_of_mem hb]
+        rfl
+      · rw [Set.indicator_of_notMem (show omega ∉ P.bufferedCylinder N B from hb),
+          Set.indicator_of_notMem hb]
+    simpa only [Finset.sum_apply, Pi.smul_apply, hind] using h
   calc
     (mu : Measure (ConfigSpace (Sym2 V))).real (P.bufferedCylinder N S) =
         ∫ omega, (P.bufferedCylinder N S).indicator (fun _ => (1 : ℝ)) omega ∂mu := by
@@ -79,7 +90,7 @@ theorem PeriodicGraph.bufferedCylinder_real_eq_signedSum
             (1 : ConfigSpace (Sym2 V) → ℝ)) omega ∂mu := by
           apply integral_congr_ae
           filter_upwards with omega
-          simpa using congrFun hpoint omega
+          exact congrFun hpoint omega
     _ = ∑ i ∈ t, c i *
           (mu : Measure (ConfigSpace (Sym2 V))).real
             (P.bufferedCylinder N (A i)) := by
@@ -89,7 +100,7 @@ theorem PeriodicGraph.bufferedCylinder_real_eq_signedSum
             intro i hi
             rw [integral_const_mul]
             congr 1
-            simpa using (integral_indicator_const (μ := (mu : Measure _)) (1 : ℝ)
+            simpa using! (integral_indicator_const (μ := (mu : Measure _)) (1 : ℝ)
               (P.bufferedCylinder_measurableSet N (A i)))
           · intro i hi
             exact ((integrable_const (1 : ℝ)).indicator
@@ -262,7 +273,7 @@ theorem PeriodicGraph.freeBufferedMeasure_weakConverges
   intro nu hnu
   obtain ⟨phi, hphi, hconv⟩ := hnu.tendsto_subseq
   apply P.freeBuffered_subseq_eq hp hp1 hq nu phi hphi
-  simpa [Function.comp_def] using hconv
+  simpa [Function.comp_def] using! hconv
 
 
 theorem PeriodicGraph.wiredBufferedMeasure_weakConverges
@@ -276,7 +287,7 @@ theorem PeriodicGraph.wiredBufferedMeasure_weakConverges
   intro nu hnu
   obtain ⟨phi, hphi, hconv⟩ := hnu.tendsto_subseq
   apply P.wiredBuffered_subseq_eq hp hp1 hq nu phi hphi
-  simpa [Function.comp_def] using hconv
+  simpa [Function.comp_def] using! hconv
 
 
 theorem PeriodicGraph.freeBufferedMeasure_tendsto_finiteCylinder

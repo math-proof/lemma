@@ -115,7 +115,7 @@ their position in the column ordering.
 noncomputable def freeKCols {lam mu : Fin N → ℕ} (T : Tableau lam mu) 
     (i : Fin N) (k : Fin N) (hk : k.val + 1 < N) : Finset ℕ := by
   classical
-  haveI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := skewYoungDiagram_fintype lam mu
+  haveI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := (skewYoungDiagram_finite lam mu).fintype
   exact (Finset.univ.filter (fun c : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} =>
     c.val.1 = i ∧ T c = k ∧ ¬isForcedK T k hk c)).image (fun c => c.val.2)
 
@@ -125,7 +125,7 @@ noncomputable def cellOfFreeKCol {lam mu : Fin N → ℕ} (T : Tableau lam mu)
     (i : Fin N) (k : Fin N) (hk : k.val + 1 < N) 
     (s : ↑(freeKCols T i k hk)) : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := by
   classical
-  haveI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := skewYoungDiagram_fintype lam mu
+  haveI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := (skewYoungDiagram_finite lam mu).fintype
   have hs : s.val ∈ freeKCols T i k hk := s.property
   simp only [freeKCols, Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and] at hs
   exact Classical.choose hs
@@ -141,7 +141,7 @@ The key difference is that for free (k+1) cells, the matched condition involves
 noncomputable def freeKSuccCols {lam mu : Fin N → ℕ} (T : Tableau lam mu) 
     (i : Fin N) (k : Fin N) (hk : k.val + 1 < N) : Finset ℕ := by
   classical
-  haveI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := skewYoungDiagram_fintype lam mu
+  haveI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := (skewYoungDiagram_finite lam mu).fintype
   exact (Finset.univ.filter (fun c : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} =>
     c.val.1 = i ∧ T c = ⟨k.val + 1, hk⟩ ∧ ¬isForcedKSucc T k hk c)).image (fun c => c.val.2)
 
@@ -150,7 +150,7 @@ noncomputable def cellOfFreeKSuccCol {lam mu : Fin N → ℕ} (T : Tableau lam m
     (i : Fin N) (k : Fin N) (hk : k.val + 1 < N) 
     (s : ↑(freeKSuccCols T i k hk)) : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := by
   classical
-  haveI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := skewYoungDiagram_fintype lam mu
+  haveI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} := (skewYoungDiagram_finite lam mu).fintype
   have hs : s.val ∈ freeKSuccCols T i k hk := s.property
   simp only [freeKSuccCols, Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and] at hs
   exact Classical.choose hs

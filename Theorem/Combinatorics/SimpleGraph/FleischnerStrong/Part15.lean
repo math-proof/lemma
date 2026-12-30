@@ -1,4 +1,7 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part27
+import Theorem.Combinatorics.SimpleGraph.FleischnerStrong.Part11
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -50,13 +53,20 @@ theorem splitPartnerIndex_ne_cut {n : ℕ} [NeZero n]
   have hval := congrArg Fin.val h
   rw [splitPartnerIndex_val_on_active q cut.1 hlast i.1] at hval
   have hipos : 0 < i.1.1.val :=
-    Nat.pos_of_ne_zero (fun hzero ↦ i.1.ne_zero q (Fin.ext hzero))
+    Nat.pos_of_ne_zero (by
+      intro hzero
+      have hi : i.1.1 = 0 := Fin.ext hzero
+      have hone := i.1.2
+      rw [hi, q.copies_zero] at hone
+      omega)
   by_cases hlt : i.1.1.val < cut.1.val
   · simp [hlt] at hval
     omega
   · simp [hlt] at hval
     have hneval : i.1.1.val ≠ cut.1.val := fun heq ↦ i.2 (Fin.ext heq)
     omega
+
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 theorem splitCycleTransition_left_survives_cut (c : G.Walk x x)
     (hc : c.IsCycle)
@@ -66,7 +76,9 @@ theorem splitCycleTransition_left_survives_cut (c : G.Walk x x)
     (i : UncutActiveCycleCopy q cut) :
     (c.splitCycleTransition hc cover q cut.1 hlast i.1).left ∉
       Set.range (c.cycleParallelPair cover q cut.2).edge := by
-  rw [c.splitCycleTransition_left]
+  rw [show (c.splitCycleTransition hc cover q cut.1 hlast i.1).left =
+      c.augmentedOriginalEdge cover q (splitPartnerIndex cut.1 i.1.1) by
+    by_cases h : i.1.1.val < cut.1.val <;> simp [splitCycleTransition, h]]
   rw [(c.cycleParallelPair cover q cut.2).mem_range_edge_iff]
   push Not
   constructor
@@ -82,7 +94,9 @@ theorem splitCycleTransition_right_survives_cut (c : G.Walk x x)
     (i : UncutActiveCycleCopy q cut) :
     (c.splitCycleTransition hc cover q cut.1 hlast i.1).right ∉
       Set.range (c.cycleParallelPair cover q cut.2).edge := by
-  rw [c.splitCycleTransition_right]
+  rw [show (c.splitCycleTransition hc cover q cut.1 hlast i.1).right =
+      c.augmentedCopiedEdge cover q i.1.2 by
+    by_cases h : i.1.1.val < cut.1.val <;> simp [splitCycleTransition, h]]
   rw [(c.cycleParallelPair cover q cut.2).mem_range_edge_iff]
   push Not
   constructor

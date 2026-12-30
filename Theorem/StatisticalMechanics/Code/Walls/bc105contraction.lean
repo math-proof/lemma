@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc103contractdeg
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc103contractdeg.Part2
 open Set SimpleGraph Finset MeasureTheory Filter Topology

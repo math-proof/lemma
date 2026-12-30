@@ -7,7 +7,8 @@ module
 
 public import Mathlib
 public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part29
-public import Abbrev.LinearAlgebra.Matrix.Determinant.LGV1.Part2
+public import Def.LinearAlgebra.Matrix.Determinant.LGV1.Part2
+public import Abbrev.LGV1.Type
 
 @[expose] public section
 

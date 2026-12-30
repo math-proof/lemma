@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferPairExpansion.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferPairExpansion.Part2
 open Finset

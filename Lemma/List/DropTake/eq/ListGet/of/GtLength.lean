@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+public import Lemma.List.Drop.eq.Cons_Drop_Add_1.GtLength
 public import Lemma.List.TakeCons.eq.List
 public import Lemma.List.DropTake.eq.TakeDrop
 open List
@@ -17,7 +17,7 @@ private lemma main
 -- proof
   rw [DropTake.eq.TakeDrop]
   simp
-  rw [Drop.eq.Cons_Drop_Add_1.of.GtLength (by assumption)]
+  rw [Drop.eq.Cons_Drop_Add_1.GtLength (by assumption)]
   rw [TakeCons.eq.List]
 
 

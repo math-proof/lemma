@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarDualPair
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarDualPair
@@ -30,11 +31,11 @@ variable [Countable V] [Countable W]
 
 @[simp] theorem swap_primalEmbedding
     (D : PeriodicPlanarDualPair P Pdual) :
-    D.swap.primalEmbedding = D.dualEmbedding := rfl
+    D.swap.primalEmbedding = D.dualEmbedding := by rfl
 
 @[simp] theorem swap_dualEmbedding
     (D : PeriodicPlanarDualPair P Pdual) :
-    D.swap.dualEmbedding = D.primalEmbedding := rfl
+    D.swap.dualEmbedding = D.primalEmbedding := by rfl
 
 
 theorem PeriodicPlaneEmbedding.shift_ne_of_ne
@@ -93,7 +94,7 @@ theorem free_wired_infiniteVolume_dual
         (zero_lt_one.trans_le hq) =
       (P.freeBufferedInfiniteVolume hp hp1
         (zero_lt_one.trans_le hq)).map
-        (continuous_dualConfigEquiv D.edgeDual).measurable.aemeasurable :=
+        (dualConfigEquiv D.edgeDual) :=
   D.free_wired_infiniteVolume_dual_law hp hp1 hq
 
 
@@ -106,7 +107,7 @@ theorem wired_free_infiniteVolume_dual
         (zero_lt_one.trans_le hq) =
       (P.wiredBufferedInfiniteVolume hp hp1
         (zero_lt_one.trans_le hq)).map
-        (continuous_dualConfigEquiv D.edgeDual).measurable.aemeasurable :=
+        (dualConfigEquiv D.edgeDual) :=
   D.wired_free_infiniteVolume_dual_law hp hp1 hq
 
 

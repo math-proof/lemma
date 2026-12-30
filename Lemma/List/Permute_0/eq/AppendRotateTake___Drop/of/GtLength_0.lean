@@ -7,7 +7,7 @@ public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength
 public import Lemma.Nat.Le_Min.is.Le.Le
 public import Lemma.List.TakeTake.eq.Take.of.Ge
-public import Lemma.List.Append.of.Eq.Eq
+public import Lemma.List.Append.Eq.Eq
 public import Lemma.List.Take_1.eq.ListGet_0.of.GtLength_0
 public import Lemma.List.TailTake.eq.TakeTail
 open List Nat
@@ -31,7 +31,7 @@ private lemma main
   rw [Rotate.eq.AppendDrop__Take.of.GeLength]
   ·
     rw [TakeTake.eq.Take.of.Ge (by linarith)]
-    apply Append.of.Eq.Eq
+    apply Append.Eq.Eq
     ·
       unfold List.slice List.array_slice
       simp

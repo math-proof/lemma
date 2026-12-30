@@ -1,16 +1,11 @@
 module
-
 public meta import Lean
 public import Syntax.Logic.Quantifier.ExistsWhere
-
 public meta section
-
 open Lean (Macro explicitBinders)
 
 
 syntax (name := existsInWhere) "∃" explicitBinders "∈" term "|" term ", " term : term
-
-
 
 macro_rules (kind := existsInWhere)
   | `(∃ $x ∈ $domain | $cond, $body) =>

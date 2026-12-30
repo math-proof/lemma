@@ -1,5 +1,5 @@
-import Lemma.Int.Div.eq.CeilDiv.of.Lt_0
-import Lemma.Int.Div.eq.FloorDiv.of.Ge_0
+import Lemma.Int.Div.eq.CeilDiv.Lt_0
+import Lemma.Int.Div.eq.FloorDiv.Ge_0
 open Int
 
 
@@ -16,10 +16,10 @@ private lemma main
 -- proof
   split_ifs with h
   ·
-    apply Div.eq.CeilDiv.of.Lt_0 (n := n) h
+    apply Div.eq.CeilDiv.Lt_0 (n := n) h
   ·
     simp at h
-    apply Div.eq.FloorDiv.of.Ge_0
+    apply Div.eq.FloorDiv.Ge_0
     simpa
 
 

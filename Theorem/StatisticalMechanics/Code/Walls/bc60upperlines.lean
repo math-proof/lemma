@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc57coarsetrif
+import all Def.StatisticalMechanics.Code.Walls.bc60upperlines
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc59corridors.Part3
 public import Def.StatisticalMechanics.Code.Walls.bc60upperlines

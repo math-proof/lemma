@@ -38,7 +38,7 @@ private lemma main
       left
       omega
   else
-    repeat rw [Drop.eq.Nil.of.LeLength]
+    repeat rw [EqDrop.LeLength]
     repeat grind
 
 

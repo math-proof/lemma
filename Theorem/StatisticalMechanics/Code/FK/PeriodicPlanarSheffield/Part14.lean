@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part11
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part14
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
@@ -28,7 +32,7 @@ variable {V W : Type*} [DecidableEq V] [DecidableEq W]
 @[simp] theorem PeriodicGraph.openSubgraphTranslateHom_apply
     (P : PeriodicGraph V) (z : Site 2)
     (omega : ConfigSpace (Sym2 V)) (x : V) :
-    P.openSubgraphTranslateHom z omega x = P.shift z x := rfl
+    P.openSubgraphTranslateHom z omega x = P.shift z x := by rfl
 
 theorem PeriodicGraph.reachable_configTranslate
     (P : PeriodicGraph V) (z : Site 2)
@@ -55,7 +59,8 @@ theorem PeriodicGraph.cluster_configTranslate
     have hreach :
         (P.openSubgraph (P.configTranslate z omega)).Reachable
           (P.shift z x) (P.shift z (P.shift (-z) y)) := by
-      simpa using hy
+      rw [P.shift_shift_neg]
+      exact hy
     exact (P.reachable_configTranslate z omega x (P.shift (-z) y)).mp hreach
   · rintro ⟨y, hy, rfl⟩
     exact (P.reachable_configTranslate z omega x y).mpr hy

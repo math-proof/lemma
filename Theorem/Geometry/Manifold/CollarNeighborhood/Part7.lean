@@ -1,4 +1,6 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part5
+import all Def.Geometry.Manifold.CollarNeighborhood.Part7
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
@@ -28,7 +30,7 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 theorem collarExternalInteriorMap_continuous
     {X : Type*} [TopologicalSpace X] {A : Set X} :
     Continuous (collarExternalInteriorMap A) := by
-  exact collarExternalBase_continuous.comp continuous_subtype_val
+  exact Continuous.subtype_mk (continuous_subtype_val.prodMk continuous_const) _
 
 theorem collarExternalInteriorMap_isEmbedding
     {X : Type*} [TopologicalSpace X] {A : Set X} :

@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part5
+import all Def.StatisticalMechanics.Code.Ising.Gibbs
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part6
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part7
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part8
 public import Theorem.StatisticalMechanics.Code.Sharpness.CToOne.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeDomain
 public import Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part8
@@ -24,7 +34,7 @@ open Ising Lattice
 
 @[simp]
 theorem sctBoxMag_origin (d : ℕ) (β h : ℝ) (n : ℕ) :
-    sctBoxMag d β h n (sctBoxOrigin d n) = sctOriginMag d β h n := rfl
+    sctBoxMag d β h n (sctBoxOrigin d n) = sctOriginMag d β h n := by rfl
 
 
 theorem sctBoxMag_eq_translated_origin (d : ℕ) (β h : ℝ) (n : ℕ)

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKMixingClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.Ergodicity
 public import Theorem.StatisticalMechanics.Code.FK.IvPropertiesFull

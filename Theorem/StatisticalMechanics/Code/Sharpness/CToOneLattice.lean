@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.CToOne.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeDomain
 public import Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part3

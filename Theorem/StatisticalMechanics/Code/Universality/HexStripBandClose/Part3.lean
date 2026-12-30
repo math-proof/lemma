@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripWindingClose.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4

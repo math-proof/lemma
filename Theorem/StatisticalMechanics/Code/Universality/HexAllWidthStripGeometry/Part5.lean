@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part6
+import all Def.StatisticalMechanics.Code.Universality.HexLattice
+import all Def.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part6

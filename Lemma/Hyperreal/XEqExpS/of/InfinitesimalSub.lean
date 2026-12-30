@@ -27,7 +27,7 @@ private lemma main
     have ⟨h_a, h_a_neg⟩ := Infinite.Lt_0.of.InfiniteNeg h_a_neg
     simp [NotInfinitesimal.of.Infinite h_a] at h
     have ⟨h, h_b_eps⟩ := h
-    have h_st := EqSt.of.InfinitesimalSub h
+    have h_st := EqStdPart h
     if h_b_neg : b → -∞ then
       have h_b_exp := InfinitesimalExp.of.InfiniteNeg h_b_neg
       simp [h_b_exp]
@@ -40,7 +40,7 @@ private lemma main
       have h_b_inf := NotInfinite.of.NotInfinitePos.NotInfiniteNeg ⟨h_b_pos, h_b_neg⟩
       have : NeZero b := ⟨Ne_0.of.NotInfinitesimal (not_lt.mpr h_b_eps)⟩
       have := InfiniteDiv.of.Infinite.NotInfinite h_a h_b_inf
-      have := EqSt_0.of.Infinite this
+      have := EqStdPart_0 this
       linarith
   else if h_b_neg : b → -∞ then
     exact False.elim (NotInfiniteNeg.of.NotInfiniteNeg.XEq h.symm h_b_neg.left h_a_neg h_b_neg.right)
@@ -55,7 +55,7 @@ private lemma main
       have h_a := NotInfinitesimal.of.InfinitePos h_a_pos
       have h_b := NotInfinitesimal.of.InfinitePos h_b_pos
       simp [h_a, h_b] at h_eps
-      have h_st := EqSt.of.InfinitesimalSub h_eps
+      have h_st := EqStdPart h_eps
       apply InfinitesimalSub.of.EqSt.NotInfinite
       ·
         apply NotInfiniteExp.of.NotInfinitePos

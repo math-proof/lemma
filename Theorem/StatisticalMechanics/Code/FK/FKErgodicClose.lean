@@ -47,7 +47,7 @@ theorem fec_cond_isTranslationInvariant {μ : Measure (ConfigSpace E)}
   have hrestr := fec_restrict_measurePreserving hμ g hs (hinv g)
   refine ⟨measurable_shift g, ?_⟩
   rw [ProbabilityTheory.cond]
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _ hrestr.measurable.aemeasurable]
   rw [hrestr.map_eq]
 
 

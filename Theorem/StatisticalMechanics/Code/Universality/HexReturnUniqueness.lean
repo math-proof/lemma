@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexReturnUniqueness
+import all Def.StatisticalMechanics.Code.Universality.HexVertex
 public import Theorem.StatisticalMechanics.Code.Universality.HexConcreteRegion.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexW1ExitGeom.Part5
 public import Def.StatisticalMechanics.Code.Universality.HexReturnUniqueness

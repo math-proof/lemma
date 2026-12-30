@@ -1,7 +1,6 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.Le.of.Prod.eq.IteGt
-public import Lemma.Nat.Lt.is.Le.Ne
+public import Lemma.Nat.Lt.is.Le.et.Ne
 public import Lemma.Nat.Eq.Eq.UFn
 open Bool Nat
 
@@ -20,7 +19,7 @@ private lemma main
   a' < b' := by
 -- proof
   have := Le.of.Prod.eq.IteGt h₁
-  apply Lt.of.Le.Ne this
+  apply Lt.of.Le.et.Ne this
   by_contra h
   split at h₁ <;>
   ·
@@ -33,4 +32,4 @@ private lemma main
 
 
 -- created on 2025-06-20
--- updated on 2026-12-15
+-- updated on 2026-12-30

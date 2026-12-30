@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredWeights.Part4
 public import Abbrev.StatisticalMechanics.Code.FK.BoundaryEdgeAbsorption
 open Finset SimpleGraph
@@ -60,11 +61,7 @@ def activeGraphConfigSplitEquiv (hGH : G <= H) :
       rw [show (activeGraphEdgeSplitEquiv G H hGH).symm (Sum.inr a) = e by
         rw [← h]; exact (activeGraphEdgeSplitEquiv G H hGH).symm_apply_apply e]
   right_inv pair := by
-    apply Prod.ext <;> funext e
-    · simp [activeGraphEdgeSplitEquiv, activeGraphInnerEdgeEquiv,
-        activeGraphEdgeIncl]
-    · simp [activeGraphEdgeSplitEquiv, activeGraphInnerEdgeEquiv,
-        activeGraphEdgeIncl]
+    apply Prod.ext <;> funext e <;> simp only [Equiv.apply_symm_apply]
 
 end
 end StatMech.FK

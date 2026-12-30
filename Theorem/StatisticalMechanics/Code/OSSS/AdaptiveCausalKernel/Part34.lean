@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.GrandCoupling
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part18
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part20
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part3
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part34
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part5
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part6
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part8
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCodingLaw.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveTau
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptDisintegration.Part4
@@ -360,7 +373,7 @@ theorem tripleCube_product_le_pairedCube_product {mu : ConfigSpace E → ℝ}
         ∂(GrandCoupling.Vcube n)) ≤
       ∫ p, (A p.1 * F p.1 p.2) * G p.1 p.2
         ∂((GrandCoupling.Vcube n).prod (GrandCoupling.Vcube n)) := by
-    simpa only [A, F, G, n, σ, ite_mul, one_mul, zero_mul] using hcond
+    simpa only [GrandCoupling.Vcube, A, F, G, n, σ, ite_mul, one_mul, zero_mul] using hcond
   have hfinal := hnorm.trans_le hcond'
   simpa only [A, F, G, n, σ, ite_mul, one_mul, zero_mul] using hfinal
 

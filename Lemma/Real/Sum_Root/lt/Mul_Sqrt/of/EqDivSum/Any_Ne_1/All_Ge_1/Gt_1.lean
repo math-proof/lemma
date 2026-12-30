@@ -35,7 +35,7 @@ private lemma main
     have h := Root_Add_2.lt.Sqrt.of.Gt_1.Gt_0 h_Gt h
     have h_Any : ∃ i ∈ range n, (x i) ^ (1 / (i + 2) : ℝ) < √(x i) := by
       use i
-    have h_Lt := LtSumS.of.Any_Lt.All_Le h_All h_Any
+    have h_Lt := LtSumS.Any_Lt.All_Le h_All h_Any
     have := Sum_Sqrt.le.Mul_Sqrt.of.EqDivSum.All_Ge_1.Ne_0 (by linarith [h₀]) h₁ h₃
     exact Lt.of.Lt.Le h_Lt this
 

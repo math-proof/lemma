@@ -23,6 +23,7 @@ open Universality
 
 noncomputable section
 
+@[expose]
 def TriHexPlanarFiniteStarIsolatedCenter (n : Nat)
     (omega : ConfigSpace (triHexPlanarFiniteStarGraph n).edgeSet) :=
   {z : TriHexPlanarFiniteCell n //

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.Hyperreal.IsSt.is.Le0Mk.EqStdPart
+public import Lemma.Hyperreal.ImpSub.is.Le0Mk.et.EqStdPart
 open Hyperreal ArchimedeanClass
 public section
 

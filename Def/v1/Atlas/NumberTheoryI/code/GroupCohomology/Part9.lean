@@ -17,7 +17,8 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
-public import Abbrev.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part6
+public import Def.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part8
+public import Abbrev.ProjectiveResolutionRMod.ChainComplexModuleCat_Nat
 
 @[expose] public section
 

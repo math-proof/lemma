@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortGeometry
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part32
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortGeometry

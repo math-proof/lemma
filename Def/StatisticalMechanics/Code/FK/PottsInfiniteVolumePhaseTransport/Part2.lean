@@ -24,6 +24,7 @@ open Lattice Percolation IsingFK
 
 noncomputable section
 
+@[expose]
 noncomputable def pottsColorProbWired
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj]

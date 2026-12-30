@@ -24,10 +24,12 @@ variable {ι W : Type*} [Fintype ι] [DecidableEq ι]
   [Fintype W] [DecidableEq W]
 
 
+@[expose]
 def balancedMiddleDifference (m : Finset ι) (c d : ↑m -> Fin 4) : Finset ι :=
   colorClass m c 1 ∆ colorClass m d 1
 
 
+@[expose]
 def balancedOuterDifference (m : Finset ι) (c d : ↑m -> Fin 4) : Finset ι :=
   colorClass m c 0 ∆ colorClass m d 0
 

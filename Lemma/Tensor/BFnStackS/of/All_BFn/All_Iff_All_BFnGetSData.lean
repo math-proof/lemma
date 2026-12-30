@@ -2,7 +2,12 @@ import Lemma.List.Prod.eq.Foldr
 import Lemma.Tensor.DataOfVector.eq.FlattenMapData
 import Lemma.Vector.EqGetRange
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
-import Syntax.Data.Tensor.Stack
+import Lean
+import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Defs.Part3
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Fin List Tensor Vector
 
 

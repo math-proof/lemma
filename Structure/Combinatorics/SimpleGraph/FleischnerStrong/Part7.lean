@@ -46,6 +46,8 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 /-- Two distinct indexed edges having the same endpoints. -/
 structure ParallelPair where
   first : E

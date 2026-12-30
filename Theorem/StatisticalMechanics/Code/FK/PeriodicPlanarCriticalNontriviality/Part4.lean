@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part4
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part5
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part5
@@ -57,7 +59,10 @@ theorem card_rootedWalkCode_le
     {D : Nat} (hD : ∀ v, G.degree v ≤ D) (u : V) (n : Nat) :
     Fintype.card (RootedWalkCode G u n) ≤ D ^ n := by
   induction n generalizing u with
-  | zero => simp [RootedWalkCode]
+  | zero =>
+      rw [pow_zero]
+      change Fintype.card (ULift PUnit) ≤ 1
+      exact Fintype.card_unique.le
   | succ n ih =>
       change Fintype.card (Σ w : G.neighborSet u, RootedWalkCode G w n) ≤ D ^ (n + 1)
       rw [Fintype.card_sigma]

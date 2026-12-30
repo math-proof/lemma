@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Abbrev.Analysis.Section_4_1.Part2
+public import Theorem.Analysis.Section_4_1.Part6
+public import Abbrev.Int.Prop
+public import Instance.AddGroup.Int
 set_option doc.verso.suggestions false
 
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingTrotterCylinder.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part4
 open scoped BigOperators
@@ -127,7 +128,7 @@ theorem quantumIsingBlockLongCylinderWeight_le
           (Real.exp (beta / (4 * (n + 1)) *
             quantumIsingBlockPeriodicInteraction k L (omega t)) *
             quantumIsingBlockVerticalLayerWeight beta h (n + 1) (k + 1) (L + 1) omega t) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro t _
         unfold quantumIsingBlockVerticalLayerWeight quantumIsingVerticalBondWeight
         positivity
@@ -160,7 +161,7 @@ theorem quantumIsingBlockPeriodicCylinderWeight_le
           (Real.exp (beta / (4 * (n + 1)) *
             quantumIsingBlockLongInteraction k L (omega t)) *
             quantumIsingBlockVerticalLayerWeight beta h (n + 1) (k + 1) (L + 1) omega t) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro t _
         unfold quantumIsingBlockVerticalLayerWeight quantumIsingVerticalBondWeight
         positivity

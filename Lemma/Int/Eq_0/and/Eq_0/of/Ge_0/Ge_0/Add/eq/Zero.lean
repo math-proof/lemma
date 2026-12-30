@@ -1,6 +1,6 @@
 import Lemma.Bool.NotAnd.is.OrNotS
 import Lemma.Bool.Ne.is.NotEq
-import Lemma.Nat.Gt.is.Ge.Ne
+import Lemma.Nat.Gt.is.Ge.et.Ne
 import Lemma.Nat.Add.gt.Zero.of.Gt_0.Ge_0
 import Lemma.Nat.Lt0Add.of.Ge_0.Gt_0
 import Lemma.Nat.Ne.of.Gt
@@ -23,16 +23,18 @@ private lemma main
   rw [NotEq.is.Ne, NotEq.is.Ne] at h
   cases h with
   | inl h =>
-    have := Gt.of.Ge.Ne h_x h
+    have := Gt.of.Ge.et.Ne h_x h
     have := Add.gt.Zero.of.Gt_0.Ge_0 this h_y
     have := Ne.of.Gt this
+    rw [h_Add] at this
     contradiction
   | inr h =>
-    have := Gt.of.Ge.Ne h_y h
+    have := Gt.of.Ge.et.Ne h_y h
     have := Lt0Add.of.Ge_0.Gt_0 h_x this
     have := Ne.of.Gt this
+    rw [h_Add] at this
     contradiction
 
 
 -- created on 2025-01-17
--- updated on 2025-03-30
+-- updated on 2026-12-30

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorUniformMaskSelector
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferFailedGate
 open Finset
 open scoped symmDiff

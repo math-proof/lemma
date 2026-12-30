@@ -1,4 +1,8 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part31
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part45
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part42
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part43
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part45
@@ -504,7 +508,7 @@ p2m_open_scoped "Classical P2MW.S_NumberField_exists_completedDedekindZeta_packa
 variable (K : Type) [Field K] [NumberField K]
 
 theorem gapsw80_t9_classBijection_apply (C : ClassGroup (𝓞 K)) :
-    gapsw80_t9_classBijection K C = gapsw80_t9_diffClass K * C⁻¹ := rfl
+    gapsw80_t9_classBijection K C = gapsw80_t9_diffClass K * C⁻¹ := by rfl
 
 theorem gapsw80_t9_sum_bijection_partialZeta (s : ℂ) :
     ∑ C : ClassGroup (𝓞 K),

@@ -1,5 +1,5 @@
 import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
-import Lemma.Int.Add_ToNatNeg.eq.ToNatSub.of.Le_0
+import Lemma.Int.AddToNatNeg.eq.ToNatSub.Le_0
 import Lemma.Nat.EqMax.of.Ge
 import Lemma.Int.GeNeg_0.of.Le_0
 open List Int Nat
@@ -17,7 +17,7 @@ private lemma main
   (s.permute i d).prod = ((s.take (i + 1)).take ((s.take (i + 1)).length - (1 - d).toNat) ++ ((s.take (i + 1)).drop ((s.take (i + 1)).length - (1 - d).toNat)).rotate ((1 - d).toNat ⊓ (s.take (i + 1)).length - 1)).prod * (s.drop (i + 1)).prod := by
 -- proof
   have := ProdPermute__Neg.eq.MulProd_ProdDrop i (-d).toNat
-  rw [Add_ToNatNeg.eq.ToNatSub.of.Le_0 h_d] at this
+  rw [AddToNatNeg.eq.ToNatSub.Le_0 h_d] at this
   simp [EqMax.of.Ge (GeNeg_0.of.Le_0 h_d)] at this
   aesop
 

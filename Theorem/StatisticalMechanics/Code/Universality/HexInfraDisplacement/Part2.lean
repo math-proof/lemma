@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexWall3.Part4
@@ -22,10 +23,10 @@ open HexWalk List
 open scoped BigOperators Real
 
 
-@[simp] theorem hexInfra_headAccum_nil (h : ℤ) : hexInfra_headAccum h [] = h := rfl
+@[simp] theorem hexInfra_headAccum_nil (h : ℤ) : hexInfra_headAccum h [] = h := by rfl
 
 @[simp] theorem hexInfra_headAccum_cons (h t : ℤ) (ts : List ℤ) :
-    hexInfra_headAccum h (t :: ts) = hexInfra_headAccum (h + t) ts := rfl
+    hexInfra_headAccum h (t :: ts) = hexInfra_headAccum (h + t) ts := by rfl
 
 
 theorem hexInfra_verticesAux_ne_nil (m : ℂ) (h : ℤ) (ts : List ℤ) :

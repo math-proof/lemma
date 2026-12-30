@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexWall3.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexConnClosed
 public import Theorem.StatisticalMechanics.Code.Universality.HexBridgeFull.Part4

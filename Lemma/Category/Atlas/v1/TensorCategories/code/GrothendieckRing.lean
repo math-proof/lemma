@@ -3,18 +3,13 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
 open Finset FusionRing FusionRing.GrRingOf repZ2
-open FusionRing
 
-
-public section
-
-namespace FusionRing
 
 /--
 [unit_mul_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma unit_mul_int
+private lemma main
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -24,15 +19,11 @@ lemma unit_mul_int
 -- proof
   rw [R.unit_mul]; split <;> simp
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [mul_unit_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma mul_unit_int
+private lemma mul_unit_int
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -42,15 +33,11 @@ lemma mul_unit_int
 -- proof
   rw [R.mul_unit]; split <;> simp
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [assoc_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma assoc_int
+private lemma assoc_int
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -60,21 +47,13 @@ lemma assoc_int
 -- proof
   exact_mod_cast R.assoc i j k l
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [sum_ite_const_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma sum_ite_const_zero
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
+private lemma sum_ite_const_zero
   [AddCommMonoid α]
-  {p : Prop}
-  [Decidable p]
+  {p : Prop} [Decidable p]
   {s : Finset ι'}
   {f : ι' → α} :
 -- imply
@@ -82,15 +61,11 @@ lemma sum_ite_const_zero
 -- proof
   split <;> simp_all
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [grMul_one_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma grMul_one_left
+private lemma grMul_one_left
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -98,20 +73,46 @@ lemma grMul_one_left
 -- imply
   R.grMul R.grOne f = f := by
 -- proof
-  funext k; unfold grMul grOne
-  simp_rw [ite_mul, one_mul, zero_mul, sum_ite_const_zero,
-    sum_ite_eq', mem_univ, if_true, R.unit_mul_int,
-    mul_ite, mul_one, mul_zero, sum_ite_eq', mem_univ, if_true]
-
-end FusionRing
-
-namespace FusionRing
+  funext k
+  simp only [grMul, grOne]
+  trans (∑ i : ι, (if i = R.unit then (1 : ℤ) else 0) * (∑ j : ι, f j * (R.N i j k : ℤ)))
+  ·
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  trans (∑ i : ι, if i = R.unit then (∑ j : ι, f j * (R.N i j k : ℤ)) else 0)
+  ·
+    apply Finset.sum_congr rfl
+    intro i _
+    split <;> ring
+  rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _)]
+  trans (∑ j : ι, f j * (if j = k then (1 : ℤ) else 0))
+  ·
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [main]
+  trans (∑ j : ι, if j = k then f j else 0)
+  ·
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [mul_ite, mul_one, mul_zero]
+  rw [Finset.sum_eq_single k]
+  · rw [ite_eq_left rfl]
+  ·
+    intro j _ hj
+    rw [ite_eq_right hj]
+  ·
+    intro hk
+    exact absurd (Finset.mem_univ k) hk
 
 /--
 [grMul_one_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma grMul_one_right
+private lemma grMul_one_right
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -119,20 +120,50 @@ lemma grMul_one_right
 -- imply
   R.grMul f R.grOne = f := by
 -- proof
-  funext k; unfold grMul grOne
-  simp_rw [mul_ite, mul_one, mul_zero, ite_mul, zero_mul,
-    sum_ite_eq', mem_univ, if_true, R.mul_unit_int,
-    mul_ite, mul_one, mul_zero, sum_ite_eq', mem_univ, if_true]
-
-end FusionRing
-
-namespace FusionRing
+  funext k
+  simp only [grMul, grOne]
+  trans (∑ i : ι, ∑ j : ι, f i * ((if j = R.unit then (1 : ℤ) else 0) * (R.N i j k : ℤ)))
+  ·
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  trans (∑ i : ι, f i * (∑ j : ι, (if j = R.unit then (1 : ℤ) else 0) * (R.N i j k : ℤ)))
+  ·
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.mul_sum]
+  trans (∑ i : ι, f i * (if i = k then (1 : ℤ) else 0))
+  ·
+    apply Finset.sum_congr rfl
+    intro i _
+    congr 1
+    trans (∑ j : ι, if j = R.unit then (R.N i j k : ℤ) else 0)
+    ·
+      apply Finset.sum_congr rfl
+      intro j _
+      split <;> ring
+    rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _), _root_.mul_unit_int]
+  trans (∑ i : ι, if i = k then f i else 0)
+  ·
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [mul_ite, mul_one, mul_zero]
+  rw [Finset.sum_eq_single k]
+  · rw [ite_eq_left rfl]
+  ·
+    intro i _ hi
+    rw [ite_eq_right hi]
+  ·
+    intro hk
+    exact absurd (Finset.mem_univ k) hk
 
 /--
 [inner_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma inner_sum_eq
+private lemma inner_sum_eq
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -143,17 +174,13 @@ lemma inner_sum_eq
 -- proof
   simp_rw [← Finset.mul_sum]
   congr 3
-  exact R.assoc_int i j k l
-
-end FusionRing
-
-namespace FusionRing
+  exact _root_.assoc_int (R := R) (i := i) (j := j) (k := k) (l := l)
 
 /--
 [grMul_assoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma grMul_assoc
+private lemma grMul_assoc
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -176,17 +203,13 @@ lemma grMul_assoc
     conv_rhs => arg 2; ext _; rw [Finset.sum_comm]
     conv_rhs => arg 2; ext _; arg 2; ext _; rw [Finset.sum_comm]
     congr 1; ext i; congr 1; ext j; congr 1; ext k
-    exact R.inner_sum_eq a b c l i j k
-
-end FusionRing
-
-namespace FusionRing
+    exact _root_.inner_sum_eq (R := R) (a := a) (b := b) (c := c) (l := l) (i := i) (j := j) (k := k)
 
 /--
 [grMul_left_distrib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma grMul_left_distrib
+private lemma grMul_left_distrib
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -197,15 +220,11 @@ lemma grMul_left_distrib
   funext l; simp only [grMul]
   simp_rw [mul_add, add_mul, Finset.sum_add_distrib]
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [grMul_right_distrib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma grMul_right_distrib
+private lemma grMul_right_distrib
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -216,15 +235,11 @@ lemma grMul_right_distrib
   funext l; simp only [grMul]
   simp_rw [add_mul, Finset.sum_add_distrib]
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [grMul_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma grMul_zero
+private lemma grMul_zero
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -234,15 +249,11 @@ lemma grMul_zero
 -- proof
   funext l; simp only [grMul]; simp
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [grZero_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma grZero_mul
+private lemma grZero_mul
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -252,15 +263,11 @@ lemma grZero_mul
 -- proof
   funext l; simp only [grMul]; simp
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [basisVec_unit_eq_grOne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma basisVec_unit_eq_grOne
+private lemma basisVec_unit_eq_grOne
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι} :
@@ -269,15 +276,11 @@ lemma basisVec_unit_eq_grOne
 -- proof
   funext k; simp [basisVec, grOne]
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [grothendieckRing_mul_assoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma grothendieckRing_mul_assoc
+private lemma grothendieckRing_mul_assoc
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -287,15 +290,11 @@ lemma grothendieckRing_mul_assoc
 -- proof
   mul_assoc a b c
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [Lemma_1_16_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma Lemma_1_16_1
+private lemma Lemma_1_16_1
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -303,20 +302,13 @@ lemma Lemma_1_16_1
 -- imply
   a * b * c = a * (b * c) :=
 -- proof
-  R.grothendieckRing_mul_assoc a b c
-
-end FusionRing
-
-namespace FusionRing
+  mul_assoc a b c
 
 /--
 [FusionRingHom.grMap_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma FusionRingHom.grMap_one
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
+private lemma fusionRingHom_grMap_one
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -327,22 +319,15 @@ lemma FusionRingHom.grMap_one
 -- imply
   φ.grMap R.grOne = S.grOne := by
 -- proof
-  funext l; simp only [grMap, grOne]
-  simp_rw [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  funext l; simp only [FusionRingHom.grMap, grOne]
+  simp_rw [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   exact φ.map_unit l
-
-end FusionRing
-
-namespace FusionRing
 
 /--
 [FusionRingHom.grMap_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma FusionRingHom.grMap_add
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
+private lemma fusionRingHom_grMap_add
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -354,21 +339,14 @@ lemma FusionRingHom.grMap_add
 -- imply
   φ.grMap (fun k => f k + g k) = fun l => φ.grMap f l + φ.grMap g l := by
 -- proof
-  funext l; simp only [grMap]
+  funext l; simp only [FusionRingHom.grMap]
   simp_rw [add_mul, Finset.sum_add_distrib]
-
-end FusionRing
-
-namespace FusionRing
 
 /--
 [FusionRingHom.grMap_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma FusionRingHom.grMap_mul
-  [DecidableEq ι]
-  [Fintype ι]
-  {R : FusionRing ι}
+private lemma fusionRingHom_grMap_mul
   [DecidableEq ι]
   [Fintype ι]
   [DecidableEq κ]
@@ -380,9 +358,8 @@ lemma FusionRingHom.grMap_mul
 -- imply
   φ.grMap (R.grMul f g) = S.grMul (φ.grMap f) (φ.grMap g) := by
 -- proof
-  funext l; simp only [grMap, grMul]
-  trans (∑ i : ι, ∑ j : ι, f i * g j *
-    (Finset.univ.sum fun k => (R.N i j k : ℤ) * φ.M k l))
+  funext l; simp only [FusionRingHom.grMap, grMul]
+  trans (∑ i : ι, ∑ j : ι, f i * g j * ∑ k : ι, (R.N i j k : ℤ) * φ.M k l)
   ·
     simp_rw [Finset.mul_sum, Finset.sum_mul, mul_assoc]
     rw [Finset.sum_comm]
@@ -396,22 +373,16 @@ lemma FusionRingHom.grMap_mul
     conv_lhs => arg 2; ext p; rw [Finset.sum_comm]
     congr 1; ext p; congr 1; ext q; congr 1; ext i; congr 1; ext j; ring
 
-end FusionRing
-
-namespace repZ2
-
 /--
 [mul_e1_e1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
 -/
 @[path]
-lemma mul_e1_e1
+private lemma repZ2_mul_e1_e1 :
 -- imply
-  grMul repZ2 (basisVec 1) (basisVec 1) = basisVec 0 := by
+  grMul repZ2 (basisVec (1 : Fin 2)) (basisVec 1) = (basisVec 0 : GrRing (Fin 2)) := by
 -- proof
   funext k; simp only [grMul, basisVec]
   revert k; decide
-
-end repZ2
 
 /--
 [coeff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
@@ -421,12 +392,11 @@ private lemma coeff_zero_eq
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R : FusionRing ι}
   {k : ι} :
 -- imply
-  (0 : GrRingOf R).coeff k = 0 := by
+  (0 : GrRingOf R).coeff k = 0 :=
 -- proof
-  apply FusionRing.GrRingOf.coeff_zero R k
+  FusionRing.GrRingOf.coeff_zero (R := R) k
 
 /--
 [coeff_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
@@ -436,13 +406,12 @@ private lemma coeff_add_eq
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R : FusionRing ι}
   {a b : GrRingOf R}
   {k : ι} :
 -- imply
-  (a + b).coeff k = a.coeff k + b.coeff k := by
+  (a + b).coeff k = a.coeff k + b.coeff k :=
 -- proof
-  apply FusionRing.GrRingOf.coeff_add R a b k
+  FusionRing.GrRingOf.coeff_add (R := R) a b k
 
 /--
 [coeff_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
@@ -452,13 +421,12 @@ private lemma coeff_neg_eq
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R : FusionRing ι}
   {a : GrRingOf R}
   {k : ι} :
 -- imply
-  (-a).coeff k = -a.coeff k := by
+  (-a).coeff k = -a.coeff k :=
 -- proof
-  apply FusionRing.GrRingOf.coeff_neg R a k
+  FusionRing.GrRingOf.coeff_neg (R := R) a k
 
 /--
 [coeff_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean)
@@ -468,13 +436,13 @@ private lemma coeff_sub_eq
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R : FusionRing ι}
   {a b : GrRingOf R}
   {k : ι} :
 -- imply
-  (a - b).coeff k = a.coeff k - b.coeff k := by
+  (a - b).coeff k = a.coeff k - b.coeff k :=
 -- proof
-  apply FusionRing.GrRingOf.coeff_sub R a b k
+  FusionRing.GrRingOf.coeff_sub (R := R) a b k
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-29

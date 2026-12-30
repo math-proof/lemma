@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part9
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction
+import all Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part2
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarDualPair.Part3
 public import Theorem.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part5
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc48classical.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part3

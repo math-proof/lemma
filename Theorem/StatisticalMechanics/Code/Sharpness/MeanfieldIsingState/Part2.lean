@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFull
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingState
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFull.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.FVConsistencyProve.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GHSThreePoint

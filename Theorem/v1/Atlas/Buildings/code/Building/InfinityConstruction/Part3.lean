@@ -1,10 +1,14 @@
 module
+import all Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors.Part2
+import all Lemma.Fin.All_All_Any_And_InAndAll_In_Vertices
+import all Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part2
 public import Theorem.v1.Atlas.Buildings.code.Building.Infinity
-public import Structure.v1.Atlas.Buildings.code.Building.InfinityConstruction
-set_option maxHeartbeats 3200000
+public import Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
+import all Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 open AffineBuilding
+open scoped Classical
 
 
 public section
@@ -17,7 +21,7 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-variable {V : Type} [DecidableEq V]
+variable {V : Type}
 
 
 namespace AffineBuilding
@@ -35,7 +39,7 @@ theorem any_two_simplices_common_apartment (b : Building V) (si : SectorInfrastr
   obtain ⟨A₂, hA₂, S₂, hS₂_apt, hS₂_pts⟩ := hσ₂
 
   obtain ⟨A, hA_mem, hS₁_in_A, hS₂_in_A⟩ :=
-    si.sectors_any_common_apartment S₁ S₂
+    _root_.SectorInfrastructure.sectors_any_common_apartment (si := si) (S₁ := S₁) (S₂ := S₂)
 
   let S₁' : Sector b := {
     apartment := A

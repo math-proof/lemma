@@ -16,7 +16,7 @@ private lemma mp
   simp [h_a] at h_or
   by_contra h_b
   simp [h_b] at h_or
-  have := EqSt.of.InfinitesimalSub h_or.left
+  have := EqStdPart h_or.left
   have := InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal h_a h_b
   have := EqSt_0.of.Infinitesimal this
   linarith

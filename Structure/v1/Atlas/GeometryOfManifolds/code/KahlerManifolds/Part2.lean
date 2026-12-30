@@ -25,28 +25,3 @@ public import Structure.IsNijenhuisOf.All_Eq_SubSub_ΙInstJ_BracketHbr_J.All_Eq_
 public import Structure.IsIntegrable.All_EqΙInstNNij
 public import Structure.IsKahler.Any_AndIsNijenhuisOf.IsCompatibleACS
 public import Structure.DolbeaultOps.All_Function.All_Function.All_EqDInst_AddDel_Delbar.All_EqDelDel_0.All_EqDelbarDelbar_0.All_EqDelbar_AddDelbarS.All_EqDelbar_SMul_Delbar
-set_option autoImplicit false
-
-
-public noncomputable section
-
-open scoped Manifold
-
-
-section MfdKahler
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H]
-
-variable {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-end MfdKahler
-
-
-section DFSKahler
-
-open DifferentialFormSpace
-
-end DFSKahler
-end

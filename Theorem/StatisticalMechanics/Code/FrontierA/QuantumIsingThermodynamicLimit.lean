@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingThermodynamicLimit
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingAlmostAdditive.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.QuantumIsingThermodynamicLimit
@@ -21,12 +22,12 @@ namespace StatMech.FrontierA
 @[simp] theorem quantumIsingSumBlockEquiv_apply_left
     (A B : Nat) (sigma : QuantumIsingChainConfig (A + B)) (i : Fin A) :
     (quantumIsingSumBlockEquiv A B sigma).1 i =
-      sigma (finSumFinEquiv (Sum.inl i)) := rfl
+      sigma (finSumFinEquiv (Sum.inl i)) := by rfl
 
 @[simp] theorem quantumIsingSumBlockEquiv_apply_right
     (A B : Nat) (sigma : QuantumIsingChainConfig (A + B)) (j : Fin B) :
     (quantumIsingSumBlockEquiv A B sigma).2 j =
-      sigma (finSumFinEquiv (Sum.inr j)) := rfl
+      sigma (finSumFinEquiv (Sum.inr j)) := by rfl
 
 @[simp] theorem quantumIsingSumBlockEquiv_symm_left
     (A B : Nat) (pair : QuantumIsingTwoBlockConfig A B) (i : Fin A) :

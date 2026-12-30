@@ -1,0 +1,113 @@
+import Initialize.Tactic.Attr.Basic
+
+
+/--
+[AddMonoidHom_finite_setOf_pushPull_eq_zero](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_AddMonoidHom_finite_setOf_pushPull_eq_zero.lean)
+-/
+
+private lemma det_apply_eq_zero
+  [AddCommGroup M]
+  (p : ℕ)
+  (F V δ δ' : M →+ M)
+  (h₀ : ∀ x, F (V x) = p • x)
+  (h₁ : ∀ x, V (F x) = p • x)
+  (h₂ : ∀ x, δ (δ' x) = x)
+  (h₃ : ∀ x, F (δ x) = δ (F x))
+  (h₄ : ∀ x, F (δ' x) = δ' (F x))
+  (h₅ : ∀ x, V (δ' x) = δ' (V x))
+  (a b : M)
+  (h₆ : (1 + p) • a + (V b + F (δ b)) = 0)
+  (h₇ : F a + δ' (V a) + (1 + p) • b = 0) :
+  a - δ' (V (V a)) - δ (F (F (a - δ' (V (V a))))) = 0 := by
+  have e1 : δ (F (F (a - δ' (V (V a))))) = δ (F (F a)) - (p * p) • a := by
+    rw [map_sub, map_sub, map_sub, h₄, h₄, h₂, h₀, map_nsmul, h₀, smul_smul]
+  have e2 : (1 + p) • ((1 + p) • a + (V b + F (δ b))) - (V (F a + δ' (V a) + (1 + p) • b) + F (δ (F a + δ' (V a) + (1 + p) • b))) = 0 := by
+    rw [h₆, h₇, smul_zero, map_zero, map_zero, map_zero, add_zero, sub_zero]
+  simp only [map_add, map_nsmul, h₁, h₅, h₃, h₂, h₀] at e2
+  rw [e1, ← e2]
+  module
+
+private lemma finite_ker_comp
+  [AddCommGroup M]
+  (A B : M →+ M)
+  (h₈ : {x | A x = 0}.Finite)
+  (h₉ : {x | B x = 0}.Finite) :
+  {x | A (B x) = 0}.Finite := by
+  classical
+  have hsub : {x | A (B x) = 0} ⊆ ⋃ y ∈ {y | A y = 0}, {x | B x = y} := fun x hx => by
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
+    exact ⟨B x, hx, rfl⟩
+  refine Set.Finite.subset (Set.Finite.biUnion h₈ fun y _ => ?_) hsub
+  if h : ∃ x₀, B x₀ = y then
+    obtain ⟨x₀, rfl⟩ := h
+    have : {x | B x = B x₀} = (fun k => x₀ + k) '' {k | B k = 0} := by
+      ext x
+      simp only [Set.mem_ofPred_eq, Set.mem_image]
+      constructor
+      ·
+        intro hx
+        exact ⟨x - x₀, by rw [map_sub, hx, sub_self], by abel⟩
+      ·
+        rintro ⟨k, hk, rfl⟩
+        rw [map_add, hk, add_zero]
+    rw [this]
+    exact h₉.image _
+  else
+    have : {x | B x = y} = ∅ := Set.eq_empty_of_forall_notMem fun x hx => h ⟨x, hx⟩
+    rw [this]
+    apply Set.finite_empty
+
+@[path]
+private lemma main
+  [AddCommGroup M]
+  (p : ℕ)
+  (F V δ δ' : M →+ M)
+-- given
+  (h₀ : F.comp V = p • AddMonoidHom.id M)
+  (h₁ : V.comp F = p • AddMonoidHom.id M)
+  (h₂ : δ.comp δ' = AddMonoidHom.id M)
+  (u : δ'.comp δ = AddMonoidHom.id M)
+  (h₃ : F.comp δ = δ.comp F)
+  (v : V.comp δ = δ.comp V)
+  (h₄ : F.comp δ' = δ'.comp F)
+  (h₅ : V.comp δ' = δ'.comp V)
+  (w : {x | x - δ (F (F x)) = 0}.Finite)
+  (z : {x | x - δ' (V (V x)) = 0}.Finite) :
+-- imply
+  {ab : M × M | (1 + p) • ab.1 + (V ab.2 + F (δ ab.2)) = 0 ∧ F ab.1 + δ' (V ab.1) + (1 + p) • ab.2 = 0}.Finite := by
+-- proof
+  have pFV : ∀ x, F (V x) = p • x := fun x => by simpa using DFunLike.congr_fun h₀ x
+  have pVF : ∀ x, V (F x) = p • x := fun x => by simpa using DFunLike.congr_fun h₁ x
+  have pδδ' : ∀ x, δ (δ' x) = x := fun x => by simpa using DFunLike.congr_fun h₂ x
+  have pδ'δ : ∀ x, δ' (δ x) = x := fun x => by simpa using DFunLike.congr_fun u x
+  have pFδ : ∀ x, F (δ x) = δ (F x) := fun x => by simpa using DFunLike.congr_fun h₃ x
+  have pVδ : ∀ x, V (δ x) = δ (V x) := fun x => by simpa using DFunLike.congr_fun v x
+  have pFδ' : ∀ x, F (δ' x) = δ' (F x) := fun x => by simpa using DFunLike.congr_fun h₄ x
+  have pVδ' : ∀ x, V (δ' x) = δ' (V x) := fun x => by simpa using DFunLike.congr_fun h₅ x
+  let A : M →+ M := AddMonoidHom.id M - δ.comp (F.comp F)
+  let B : M →+ M := AddMonoidHom.id M - δ'.comp (V.comp V)
+  have h₈ : {x | A x = 0}.Finite := by simpa [A] using w
+  have h₉ : {x | B x = 0}.Finite := by simpa [B] using z
+  have hAB := finite_ker_comp A B h₈ h₉
+  have hBA := finite_ker_comp B A h₉ h₈
+  refine Set.Finite.subset (hAB.prod hBA) ?_
+  rintro ⟨a, b⟩ ⟨h₆, h₇⟩
+  refine ⟨?_, ?_⟩
+  ·
+    show a - δ' (V (V a)) - δ (F (F (a - δ' (V (V a))))) = 0
+    exact det_apply_eq_zero p F V δ δ' pFV pVF pδδ' pFδ pFδ' pVδ' a b h₆ h₇
+  ·
+    show b - δ (F (F b)) - δ' (V (V (b - δ (F (F b))))) = 0
+    refine det_apply_eq_zero p V F δ' δ pVF pFV pδ'δ pVδ' pVδ pFδ b a ?_ ?_
+    ·
+      have : (1 + p) • b + (F a + V (δ' a)) = F a + δ' (V a) + (1 + p) • b := by
+        rw [pVδ', add_comm]
+      rwa [this]
+    ·
+      have : V b + δ (F b) + (1 + p) • a = (1 + p) • a + (V b + F (δ b)) := by
+        rw [pFδ, add_comm]
+      rwa [this]
+
+
+-- created on 2026-10-09
+-- updated on 2026-12-30

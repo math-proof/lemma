@@ -7,7 +7,7 @@ public import Lemma.List.LengthAppend.eq.AddLengthS
 public import Lemma.Nat.LtAddS.is.Lt
 public import Lemma.List.FlattenDrop.eq.Append_FlattenDrop.of.GtLength
 public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
-public import Lemma.List.AddMul.lt.LengthFlatten.of.Lt.GtLength.All_EqLength
+public import Lemma.List.AddMul.lt.LengthFlatten.Lt.GtLength.All_EqLength
 open List Nat
 public section
 
@@ -25,7 +25,7 @@ private lemma main
     specialize h₀ s[i]
     simp at h₀
     simp_all
-  have := AddMul.lt.LengthFlatten.of.Lt.GtLength.All_EqLength h₀ h₁ h₂
+  have := AddMul.lt.LengthFlatten.Lt.GtLength.All_EqLength h₀ h₁ h₂
   s.flatten[i * n + j] = s[i][j] := by
 -- proof
   intro h₂ h₃

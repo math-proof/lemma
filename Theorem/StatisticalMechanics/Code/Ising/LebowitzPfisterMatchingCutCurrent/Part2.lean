@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterTwoGhostVarianceSector
 public import Theorem.StatisticalMechanics.Code.Ising.CorrelationRatio
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2

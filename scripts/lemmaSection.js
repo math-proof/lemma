@@ -847,6 +847,10 @@ function genericSection(sigNode, tokens, existing) {
   if (hasNode(sigNode, (n) => cls(n) === "LeanToken" && /^(Set\.)?I(cc|co|oc|oo)$/.test(n.text || ""))) return pick("Set");
   if (["Field", "GroupWithZero", "DivisionRing", "IsStrictOrderedRing", "LinearOrderedField"].some((t) => tokens.has(t)) && !hasNode(sigNode, (n) => cls(n) === "LeanAbs")) return pick("Rat");
   if (hasNode(sigNode, (n) => cls(n) === "LeanAbs") || ["AddGroup", "AddCommGroup", "Ring", "CommRing", "LinearOrderedAddCommGroup"].some((t) => tokens.has(t))) return pick("Int");
+  // Order comparisons remain order lemmas when joined by logical connectives.
+  if (tokens.has("LinearOrder") && hasNode(sigNode, n => cls(n) === "Lean_leftrightarrow"
+      && hasNode(n, child => ["<", "≤", ">", "≥"].includes(child.operator))))
+    return pick("Nat");
   if (isPropositionalLogicSignature(sigNode, tokens)) return pick("Bool");
   return "Nat";
 }

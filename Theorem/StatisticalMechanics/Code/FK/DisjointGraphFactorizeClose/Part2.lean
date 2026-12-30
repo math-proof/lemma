@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.DisjointGraphFactorizeClose
+import all Def.StatisticalMechanics.Code.FK.FKWiredDomainMonotone
 public import Theorem.StatisticalMechanics.Code.FK.FKDisjointBoxReduce.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKWiredDomainMonotone.Part2
 public import Theorem.StatisticalMechanics.Code.FK.CylinderDecayClose.Part6

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexW2Weight
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding

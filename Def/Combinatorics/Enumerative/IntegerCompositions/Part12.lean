@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Theorem.Combinatorics.Enumerative.IntegerCompositions.Part7
 public import Notation.Data.PNat
+public import Abbrev.AlgebraicCombinatorics.Type
 open Finset Nat BigOperators
 set_option allowUnsafeReducibility true
 

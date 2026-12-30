@@ -24,6 +24,7 @@ variable {ι W : Type*} [Fintype ι] [DecidableEq ι]
   [Fintype W] [DecidableEq W]
 
 
+@[expose]
 def fourColorMaskProfile (m : Finset ι) (c : ↑m -> Fin 4) :
     Finset ι × Finset ι :=
   (middleMask m c, outerMask m c)

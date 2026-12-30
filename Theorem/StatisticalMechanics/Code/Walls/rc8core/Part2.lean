@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.IncreasingEvent
+import all Def.StatisticalMechanics.Code.Walls.rc7core.Part3
+import all Def.StatisticalMechanics.Code.Walls.rc8core.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc7core.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.Harris
 public import Theorem.StatisticalMechanics.Code.Inequalities.Reimer.Part3
@@ -45,7 +48,7 @@ open Classical in
 
 theorem rc8_deficit_univ_univ :
     rc5_deficit (Set.univ : Set (ConfigSpace α)) Set.univ ≤ 0 :=
-  rc8_deficit_le_zero_inc_dec (by simpa using isUpperSet_univ) (by simpa using isLowerSet_univ)
+  rc8_deficit_le_zero_inc_dec isUpperSet_univ isLowerSet_univ
 
 
 theorem rc8_cardform_oppositeMonotone :

@@ -8,7 +8,7 @@ public import Structure.v1.Atlas.LieGroups.code.TensorO
 public import Structure.v1.Atlas.LieGroups.code.ProjectiveFunctors.Part4
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/ProjectiveFunctors.lean -/
 /-

@@ -48,4 +48,8 @@ def EqualOutsideRange (before after : SortSlice κ ν)
         sortSliceRangeEntries before otherStart otherCount =
           sortSliceRangeEntries after otherStart otherCount
 
+namespace SortSlice
+export CPythonListsort (EqualOutsideRange)
+end SortSlice
+
 end CPythonListsort

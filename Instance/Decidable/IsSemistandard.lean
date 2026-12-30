@@ -1,5 +1,6 @@
 module
 public import Instance.Fintype.Brace
+public import Theorem.Combinatorics.Young.LittlewoodRichardson
 @[expose] public section
 
 
@@ -14,6 +15,8 @@ variable {N : ℕ}
 noncomputable instance isSemistandard_decidable {lam mu : Fin N → ℕ} (T : Tableau lam mu) :
     Decidable (IsSemistandard T) := by
   unfold IsSemistandard
+  letI : Fintype {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} :=
+    (skewYoungDiagram_finite lam mu).fintype
   infer_instance
 
 end

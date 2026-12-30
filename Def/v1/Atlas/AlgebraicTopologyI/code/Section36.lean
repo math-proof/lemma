@@ -16,7 +16,7 @@ public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section36
 open CategoryTheory AlgebraicTopology Limits TopologicalSpace MonoidalCategory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section36.lean -/
 /-

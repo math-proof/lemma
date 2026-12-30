@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc58wholebox.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc57coarsetrif.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bc54coarse

@@ -1,5 +1,5 @@
 import Lemma.Int.FMod.eq.Sub_MulFDiv
-import Lemma.Int.FMod.ge.Zero.of.Gt_0
+import Lemma.Int.GeFmod.Gt_0
 import Lemma.Int.LtFMod.of.Gt_0
 import Lemma.Set.In_Ico.is.Le.Lt
 open Int Set
@@ -16,7 +16,7 @@ private lemma main
   rw [mul_comm, ← FMod.eq.Sub_MulFDiv]
   apply In_Ico.of.Le.Lt
   ·
-    exact FMod.ge.Zero.of.Gt_0 h n
+    exact GeFmod.Gt_0 h n
   ·
     exact LtFMod.of.Gt_0 h
 

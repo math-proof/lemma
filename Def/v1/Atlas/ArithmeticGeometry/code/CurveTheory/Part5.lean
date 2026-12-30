@@ -14,7 +14,9 @@ public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.MorphismsCurves
 public import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
-public import Structure.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part5
+public import Def.v1.Atlas.ArithmeticGeometry.code.CurveTheory.Part4
+public import Structure.ArithmeticGeometry.BiratIso.Simeq.RationalMapToProj.RationalMapToProj.Any_AndNe_0All_EqSymm_CoordsBackward_Mul_Emb.Any_AndNe_0All_Eq_Mul_Emb
+public import Structure.ArithmeticGeometry.CurveIso.Simeq.RationalMapToProj.RationalMapToProj.All_IsRegularAtForwardR.All_IsRegularAtBackwardR.Any_AndNe_0All_EqSymm_CoordsBackward_Mul_Emb.Any_AndNe_0All_Eq_Mul_Emb
 
 @[expose] public section
 

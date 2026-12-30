@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaComponentReflection
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaGhostComponent.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaComponentReflection
 open Finset
@@ -79,6 +83,15 @@ theorem mem_lpReplicaPartialReflectSource
       · simpa only [hinv x] using hr
       · exact hinv x
 
+private theorem reflectLeft {W : Type*} (x : W) :
+    lpReplicaCurrentReflect (.inl (.inl x)) = .inl (.inr x) := by rfl
+
+private theorem reflectRight {W : Type*} (x : W) :
+    lpReplicaCurrentReflect (.inl (.inr x)) = .inl (.inl x) := by rfl
+
+private theorem reflectGhost {W : Type*} (b : Bool) :
+    lpReplicaCurrentReflect (.inr b : LPReplicaCurrentVertex W) = .inr (!b) := by rfl
+
 omit [Fintype V] [Fintype I] [DecidableEq I] in
 theorem lpReplicaPartial_six_eq_seam_j
     (sites : I -> V) (hsite : Function.Injective sites)
@@ -112,13 +125,12 @@ theorem lpReplicaPartial_six_eq_seam_j
   all_goals
     rcases z with (z | b)
     · rcases z with x | x <;>
-        simp only [lpReplicaCurrentReflect_left,
-          lpReplicaCurrentReflect_right] <;>
+        (first | rw [reflectLeft x] | rw [reflectRight x]) <;>
         by_cases hi : x = sites i <;> by_cases hj : x = sites j <;>
           simp_all [lpMatchingSeamSource, lpReplicaCurrentLeft,
             lpReplicaCurrentRight, lpReplicaCurrentGhost0,
             lpReplicaCurrentGhost1, Finset.mem_symmDiff]
-    · cases b <;>
+    · rw [reflectGhost b]; cases b <;>
         simp_all [lpMatchingSeamSource, lpReplicaCurrentLeft,
           lpReplicaCurrentRight, lpReplicaCurrentGhost0,
           lpReplicaCurrentGhost1, Finset.mem_symmDiff]
@@ -156,13 +168,12 @@ theorem lpReplicaPartial_six_eq_seam_i
   all_goals
     rcases z with (z | b)
     · rcases z with x | x <;>
-        simp only [lpReplicaCurrentReflect_left,
-          lpReplicaCurrentReflect_right] <;>
+        (first | rw [reflectLeft x] | rw [reflectRight x]) <;>
         by_cases hi : x = sites i <;> by_cases hj : x = sites j <;>
           simp_all [lpMatchingSeamSource, lpReplicaCurrentLeft,
             lpReplicaCurrentRight, lpReplicaCurrentGhost0,
             lpReplicaCurrentGhost1, Finset.mem_symmDiff]
-    · cases b <;>
+    · rw [reflectGhost b]; cases b <;>
         simp_all [lpMatchingSeamSource, lpReplicaCurrentLeft,
           lpReplicaCurrentRight, lpReplicaCurrentGhost0,
           lpReplicaCurrentGhost1, Finset.mem_symmDiff]

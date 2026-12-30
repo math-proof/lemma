@@ -1,4 +1,9 @@
 module
+import all Theorem.Combinatorics.SimpleGraph.FleischnerStrong.Part4
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part12
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part8
+import all Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
+import all Def.Combinatorics.SimpleGraph.Riha
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -42,6 +47,45 @@ namespace SimpleGraph
 namespace Walk
 
 variable {V : Type*} {G : SimpleGraph V} {x : V}
+
+private theorem IsCycle.sub_one_ne {c : G.Walk x x} (hc : c.IsCycle)
+  [NeZero c.length] (i : Fin c.length) : i - 1 ≠ i := by
+  intro hi
+  have hadd := congrArg (fun z : Fin c.length ↦ z + 1) hi
+  rw [sub_add_cancel] at hadd
+  have hzero : (0 : Fin c.length) = 1 := by
+    apply add_left_cancel (a := i)
+    simpa using hadd
+  have hlength : 1 < c.length := lt_of_lt_of_le (by omega) hc.three_le_length
+  have hval := congrArg (fun z : Fin c.length ↦ z.val) hzero
+  simp at hval
+  omega
+
+private theorem IsCycle.getVert_injective_fin {c : G.Walk x x} (hc : c.IsCycle) :
+    Function.Injective (fun i : Fin c.length ↦ c.getVert i) := by
+  intro i j hij
+  exact Fin.ext (hc.getVert_injOn' (show i.val ≤ c.length - 1 by omega)
+    (show j.val ≤ c.length - 1 by omega) hij)
+
+private theorem IsCycle.getVert_succ_eq_add_one {c : G.Walk x x} (hc : c.IsCycle)
+    [NeZero c.length] (i : Fin c.length) :
+    c.getVert (i.val + 1) = c.getVert (i + 1 : Fin c.length) := by
+  have hlength : 1 < c.length := lt_of_lt_of_le (by omega) hc.three_le_length
+  have hone : (1 : Fin c.length).val = 1 := Nat.mod_eq_of_lt hlength
+  by_cases hlt : i.val + 1 < c.length
+  · have hval : (i + 1 : Fin c.length).val = i.val + 1 := by
+      have haddlt : i.val + (1 : Fin c.length).val < c.length := by
+        rw [hone]
+        exact hlt
+      rw [Fin.val_add_eq_of_add_lt haddlt, hone]
+    rw [hval]
+  · have heq : i.val + 1 = c.length := by omega
+    have hzero : (i + 1 : Fin c.length) = 0 := by
+      apply Fin.ext
+      simp [Fin.val_add, heq]
+    rw [heq, c.getVert_length, hzero]
+    change x = c.getVert 0
+    exact c.getVert_zero.symm
 
 theorem cycleCopyMultigraph_inc_getVert_iff {c : G.Walk x x}
     (hc : c.IsCycle) [NeZero c.length] {d : Fin c.length → ℕ}

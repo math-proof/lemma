@@ -14,7 +14,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Abbrev.Combinatorics.Enumerative.LuckyParkingFunctions.Part2
+public import Instance.Combinatorics.Enumerative.LuckyParkingFunctions
 public import Instance.Fintype.Marked
 
 public section

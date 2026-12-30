@@ -13,7 +13,7 @@ private lemma main
   ¬(x - r) → 0 := by
 -- proof
   contrapose! h_r
-  have h_r := EqSt.of.InfinitesimalSub h_r
+  have h_r := EqStdPart h_r
   have h := EqSt_0.of.Infinitesimal h
   rw [h] at h_r
   aesop

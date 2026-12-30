@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.QuantumIsingTrotterCylinder.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.QuantumIsingBoundaryComparison.Part3
 open scoped BigOperators

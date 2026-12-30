@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc5_core
+import all Def.StatisticalMechanics.Code.Walls.rc6core
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc6deficitform.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.rc6relabelinvariance.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc6eventdowncompression

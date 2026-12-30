@@ -1,5 +1,5 @@
 import Def.Data.List.List.Basic
-import Lemma.List.All_EqUFnS.of.All_Eq
+import Lemma.List.All_Eq.All_Eq
 import Instance.Data.List.List
 open List
 
@@ -18,7 +18,7 @@ private lemma main
     simp [IsConstant.is_constant]
   | cons =>
     simp [IsConstant.is_constant]
-    exact All_EqUFnS.of.All_Eq h
+    exact All_Eq.All_Eq h
 
 
 -- created on 2024-07-01

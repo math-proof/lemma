@@ -1,4 +1,6 @@
 module
+import all Def.CPythonListsort.Code.Correctness.ReverseModeAlgebra
+import all Def.CPythonListsort.Code.Assembly.Order
 public import Def.CPythonListsort.Code.Correctness.OriginRelabelEquivariance.Part6
 public import Def.CPythonListsort.Code.Correctness.ReverseModeAlgebra
 
@@ -24,8 +26,12 @@ theorem BoolStrictWeakOrder.requestedComparator
     {lt : BoolComparator α} (h : BoolStrictWeakOrder lt) (reverse : Bool) :
     BoolStrictWeakOrder (requestedComparator lt reverse) := by
   cases reverse
-  · simpa using h
-  · simpa using h.swapped
+  · exact h
+  · exact { toIsStrictWeakOrder := {
+      toIsStrictOrder := {
+        toIrrefl := ⟨fun x => h.irrefl x⟩
+        toIsTrans := ⟨fun x y z hxy hyz => h.trans z y x hyz hxy⟩ }
+      incomp_trans := fun x y z hxy hyz => h.incomp_trans z y x hyz hxy } }
 
 /-- Comparator equivalence is unchanged when the comparator arguments are
 swapped. -/

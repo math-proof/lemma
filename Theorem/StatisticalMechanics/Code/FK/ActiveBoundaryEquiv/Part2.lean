@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part2
+import all Def.StatisticalMechanics.Code.FK.MonoBC.Part2
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
 public import Theorem.StatisticalMechanics.Code.FK.EdgeConfigZ.Part15
 public import Theorem.StatisticalMechanics.Code.FK.IvProperties

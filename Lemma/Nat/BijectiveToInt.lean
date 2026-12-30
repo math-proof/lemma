@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Appendix_B_1.Part6
+import Theorem.Analysis.Appendix_B_1.Part8
+import Abbrev.PosintDecimal.Nat.Nat.PosintDecimal
 open AppendixB
 open AppendixB.IntDecimal
 

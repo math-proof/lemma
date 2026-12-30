@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part26
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part29
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAcyclicElimination.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding.Part2
 public import Mathlib.Data.Finset.Sort
@@ -46,7 +49,7 @@ theorem kwOrderedPortSplitAdjBit_symm
     rcases hpq.resolve_left hext with ⟨hfst, hidx⟩
     rcases p with ⟨v, i⟩
     rcases q with ⟨w, j⟩
-    dsimp only at hfst hidx ⊢
+    dsimp only at hfst hidx
     subst w
     by_cases hpred : (order v j).val + 1 = (order v i).val
     · have hnotSucc : ¬((order v i).val + 1 = (order v j).val) := by
@@ -55,8 +58,9 @@ theorem kwOrderedPortSplitAdjBit_symm
           kwOrderedPortRank order ⟨v, i⟩ := hpred
       have hnotSucc' : ¬(kwOrderedPortRank order ⟨v, i⟩ + 1 =
           kwOrderedPortRank order ⟨v, j⟩) := hnotSucc
-      rw [kwOrderedPortSplitAdjBit, if_neg hext, if_pos hpred',
-        kwOrderedPortSplitAdjBit, if_neg hrev, if_neg hnotSucc']
+      unfold kwOrderedPortSplitAdjBit
+      rw [if_neg hext, if_pos hpred',
+        if_neg hrev, if_neg hnotSucc']
       congr 1
       apply Fin.ext
       simp only [Fin.val_castSucc, Fin.succ]
@@ -67,8 +71,9 @@ theorem kwOrderedPortSplitAdjBit_symm
           kwOrderedPortRank order ⟨v, i⟩) := hpred
       have hsucc' : kwOrderedPortRank order ⟨v, i⟩ + 1 =
           kwOrderedPortRank order ⟨v, j⟩ := hsucc
-      rw [kwOrderedPortSplitAdjBit, if_neg hext, if_neg hpred',
-        kwOrderedPortSplitAdjBit, if_neg hrev, if_pos hsucc']
+      unfold kwOrderedPortSplitAdjBit
+      rw [if_neg hext, if_neg hpred',
+        if_neg hrev, if_pos hsucc']
       congr 1
       apply Fin.ext
       simp only [Fin.val_castSucc, Fin.succ]

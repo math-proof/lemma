@@ -20,7 +20,7 @@ open Filter MeasureTheory Set SimpleGraph Topology
 
 namespace StatMech.FK.PeriodicPlanar
 
-open BeffaraDC Lattice
+open BeffaraDC _root_.StatMech.Lattice
 
 variable {V W : Type*} [DecidableEq V] [DecidableEq W]
 
@@ -86,7 +86,7 @@ structure PeriodicPlanarDualPair
         (zero_lt_one.trans_le hq) =
       (P.freeBufferedInfiniteVolume hp hp1
         (zero_lt_one.trans_le hq)).map
-        (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable
+        (dualConfigEquiv edgeDual)
   wired_free_infiniteVolume_dual_law : ∀ {p q : ℝ}
       (hp : 0 < p) (hp1 : p < 1) (hq : 1 ≤ q),
     Pdual.freeBufferedInfiniteVolume
@@ -95,6 +95,6 @@ structure PeriodicPlanarDualPair
         (zero_lt_one.trans_le hq) =
       (P.wiredBufferedInfiniteVolume hp hp1
         (zero_lt_one.trans_le hq)).map
-        (continuous_dualConfigEquiv edgeDual).measurable.aemeasurable
+        (dualConfigEquiv edgeDual)
 
 end StatMech.FK.PeriodicPlanar

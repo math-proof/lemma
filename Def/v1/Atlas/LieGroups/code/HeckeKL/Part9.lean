@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Def.v1.Atlas.LieGroups.code.CompositionSeries
 public import Lemma.Int.StandardFiltrationMultiplicity.eq.DimHomProjectiveContragredientVerma
-public import Abbrev.v1.Atlas.LieGroups.code.HeckeKL.Part5
+public import Abbrev.Nat
 
 public section
 

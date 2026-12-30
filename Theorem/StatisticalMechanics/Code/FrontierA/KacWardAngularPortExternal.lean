@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortExternal
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortGeometry.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAngularPortCircle
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardAngularPortExternal
 
@@ -216,6 +219,6 @@ theorem KWAngularPortRadiusData.radius_lt_dist_snd_of_matching_sbtw
     simp
   have h := data.radius_lt_dist_fst_of_matching_sbtw hreverse
     ((sbtw_comm).mpr hz)
-  simpa only [hmatching] using h
+  simpa only [hmatching] using! h
 
 end StatMech.FrontierA

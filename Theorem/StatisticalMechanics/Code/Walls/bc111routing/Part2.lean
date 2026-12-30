@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc111routing
+import all Def.StatisticalMechanics.Code.Walls.bc62coarseclose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc62coarseclose.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc61coarsebox.Part5

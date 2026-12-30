@@ -23,9 +23,9 @@ private lemma main
   (i : Fin (s[0] ⊓ s'[0])) :
 -- imply
   have h_X : s ++ [m, k] = (s[0] :: s.tail) ++ [m, k] := by
-    simpa using congrArg (· ++ [m, k]) (EqCons_Tail.of.GtLength_0 h_s).symm
+    simpa using congrArg (· ++ [m, k]) (EqConsGet_0Tail.GtLength_0 h_s).symm
   have h_Y : s' ++ [k, n] = (s'[0] :: s'.tail) ++ [k, n] := by
-    simpa using congrArg (· ++ [k, n]) (EqCons_Tail.of.GtLength_0 (h_len ▸ h_s)).symm
+    simpa using congrArg (· ++ [k, n]) (EqConsGet_0Tail.GtLength_0 (h_len ▸ h_s)).symm
   let X' := cast (congrArg (Tensor α) h_X) X
   let Y' := cast (congrArg (Tensor α) h_Y) Y
   have h_i : i < (X.tensordot Y).length := by
@@ -58,9 +58,9 @@ private lemma ndarray
   (i : Fin (s[0] ⊓ s'[0])) :
 -- imply
   have h_X : s ++ [m, k] = s[0] :: s.tail ++ [m, k] := by
-    simpa using congrArg (· ++ [m, k]) (EqCons_Tail.of.GtLength_0 h_s).symm
+    simpa using congrArg (· ++ [m, k]) (EqConsGet_0Tail.GtLength_0 h_s).symm
   have h_Y : s' ++ [k, n] = s'[0] :: s'.tail ++ [k, n] := by
-    simpa using congrArg (· ++ [k, n]) (EqCons_Tail.of.GtLength_0 (h_len ▸ h_s)).symm
+    simpa using congrArg (· ++ [k, n]) (EqConsGet_0Tail.GtLength_0 (h_len ▸ h_s)).symm
   let X' := cast (congrArg (NDArray α) h_X) X
   let Y' := cast (congrArg (NDArray α) h_Y) Y
   have h_i : i < (X.tensordot Y).length := by

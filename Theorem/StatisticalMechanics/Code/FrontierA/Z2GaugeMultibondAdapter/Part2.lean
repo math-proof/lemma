@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeDualCoupling
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeHighTemp
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeIsingAdapter
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeMultibondAdapter
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeMultibondAdapter.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonAffine
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonRatio
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeWilsonAffine.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeMultibondAdapter.Part2
 open scoped BigOperators symmDiff

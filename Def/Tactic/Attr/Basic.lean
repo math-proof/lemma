@@ -1,4 +1,5 @@
 module
+public import Def.ListString.ProdListSString
 
 public import Mathlib.Tactic
 public import Def.Lean.Syntax
@@ -39,19 +40,18 @@ def List.transformPrefix (list : List String) : List String :=
       list
 
 def List.decomposeOf (list : List String) (parity : List Bool) (fn : List String → Bool → List String) (offset : ℕ := 0) : List String :=
-  if let some i := list.idxOf? "of" then
-    let ⟨first, ofPart⟩ := list.splitAt i
-    let ofPart :=
-      if offset == 0 then
-        let segments := ofPart.tail.parseInfixSegments
-        let ⟨transformed, rest⟩ := segments.splitAt parity.length
-        let transformed := transformed.zip parity |>.map fun ⟨s, b⟩ => if b then s.transformPrefix else s
-        ofPart[0]! :: (transformed ++ rest).flatten
-      else
-        ofPart.drop offset
-    first.head! :: fn first.tail true ++ ofPart
-  else
-    list.head! :: fn list.tail false
+  let (first, rest) := list.splitImplication
+  let legacy := rest.head? == some "of"
+  let givens := if legacy then rest.tail else rest
+  let result := fn first.tail (!rest.isEmpty)
+  let result := if !legacy && !rest.isEmpty && offset == 1 then result.erase "of" else result
+  let suffix :=
+    if offset == 0 then
+      let (changed, unchanged) := givens.parseInfixSegments.splitAt parity.length
+      let changed := changed.zip parity |>.map fun (xs, b) => if b then xs.transformPrefix else xs
+      (if legacy then ["of"] else []) ++ (changed ++ unchanged).flatten
+    else givens.drop (offset - 1)
+  first.head! :: result ++ suffix
 
 def List.commutateIs (list : List String) (op : String := "is") : List String :=
   if let some i := list.idxOf? "is" then
@@ -97,8 +97,8 @@ def List.zipParity (binders : List (Name × Expr × BinderInfo)) (parity : ℕ) 
 
 def List.extractParity (parity : List (Bool × Expr)) : CoreM (List String × List Bool) := do
   let moduleTokens := (← getEnv).moduleTokens
-  let i := moduleTokens.idxOf "of"
-  let ofPart := (moduleTokens.splitAt i).snd.tail
+  let rest := moduleTokens.splitImplication.2
+  let ofPart := (if rest.head? == some "of" then rest.tail else rest).parseInfixSegments
   let parity ←
     if parity.length > ofPart.length && ofPart.length > 0 then
       parity.filterMapM fun ⟨comm, type⟩ => do

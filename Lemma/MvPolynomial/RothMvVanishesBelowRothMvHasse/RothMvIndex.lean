@@ -1,6 +1,6 @@
 module
 public import Lemma.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
-public import Lemma.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
+public import Lemma.MvPolynomial.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasseAdd.RothMvIndex.MvPolynomialFin
 public import Lemma.Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
@@ -24,7 +24,7 @@ private lemma main
 -- proof
   intro j hj
   rw [CoeffRothTranslateM.eq.EvalRothMvHasse,
-    RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex]
+    RothMvHasse_RothMvHasse.eq.SMul_RothMvHasseAdd.RothMvIndex.MvPolynomialFin]
   have hw : rothMvWeight r (i + j) < t := by
     rw [Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex]
     linarith

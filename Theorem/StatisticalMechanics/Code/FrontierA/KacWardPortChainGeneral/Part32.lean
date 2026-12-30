@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part25
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part34
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part36
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAcyclicElimination.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding.Part2
 public import Mathlib.Data.Finset.Sort

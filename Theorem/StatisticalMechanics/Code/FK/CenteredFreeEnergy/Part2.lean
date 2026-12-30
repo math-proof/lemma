@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FK.CenteredFreeEnergy.Part2
+import all Def.StatisticalMechanics.Code.FK.SecantClose
+import all Def.StatisticalMechanics.Code.FK.Tilt
+import all Def.StatisticalMechanics.Code.FK.WiredPressureDeriv
+import all Def.StatisticalMechanics.Code.FK.WiredPressureDeriv.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredPressureDeriv.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.Coloring.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part3
 public import Theorem.StatisticalMechanics.Code.FK.WiredPressureDeriv.Part4

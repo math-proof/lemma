@@ -1,4 +1,4 @@
-import Lemma.Finset.NeUnivEmpty.of.Gt_0
+import Lemma.Finset.NeUniv.Gt_0
 import Lemma.Tensor.SEqSumS.of.All_SEq.Ne_Empty
 open Finset Tensor
 
@@ -16,7 +16,7 @@ private lemma main
 -- proof
   apply SEqSumS.of.All_SEq.Ne_Empty
   ·
-    apply NeUnivEmpty.of.Gt_0 h_m
+    apply NeUniv.Gt_0 h_m
   ·
     intro i _
     exact h i
@@ -34,7 +34,7 @@ private lemma ndarray
 -- proof
   apply SEqSumS.of.All_SEq.Ne_Empty.ndarray
   ·
-    apply NeUnivEmpty.of.Gt_0 h_m
+    apply NeUniv.Gt_0 h_m
   ·
     intro i _
     exact h i

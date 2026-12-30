@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.StatisticalMechanics.Code.Onsager.DecorationFormalFirstReturn.Part20
+import Abbrev.Onsager.Type.Nat.Ons_Dart.Nat
 open StatMech StatMech.Onsager StatMech.Onsager.DecFormalExpAdd
 
 
@@ -1076,7 +1077,7 @@ private lemma ons_decFormalRootedLog_eq_log_subst_eq
 @[path]
 private lemma ons_powerSeries_deriv_deriv_log_eq :
 -- imply
-  PowerSeries.derivative ℂ (PowerSeries.derivative ℂ (PowerSeries.log ℂ)) = -((PowerSeries.derivative ℂ (PowerSeries.log ℂ)) ^ 2) := by
+  (PowerSeries.log ℂ).derivative.derivative = -(PowerSeries.log ℂ).derivative ^ 2 := by
 -- proof
   apply StatMech.Onsager.ons_powerSeries_deriv_deriv_log
 
@@ -1247,3 +1248,4 @@ private lemma ons_decFormalRoot_coeff_eq_zero_of_external_ge_two_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

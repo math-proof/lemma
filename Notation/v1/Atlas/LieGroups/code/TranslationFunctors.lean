@@ -33,10 +33,10 @@ variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R 𝔤]
 
 variable (Δ : TriangularDecomposition R 𝔤)
 
-variable (rd : PositiveRootData Δ)
+variable (rd : Δ.PositiveRootData)
 
 variable (wg : WeylGroupData Δ)
 
-local notation "𝔥*" => (Δ.𝔥 →ₗ[R] R)
+local notation "𝔥*" => (Module.Dual R Δ.𝔥)
 
 end

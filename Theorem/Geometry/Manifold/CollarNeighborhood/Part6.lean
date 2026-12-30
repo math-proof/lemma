@@ -1,4 +1,5 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part6
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
@@ -47,9 +48,17 @@ theorem collarExternalNegativeMap_range
 theorem collarExternalNegativeMap_isOpenEmbedding
     {X : Type*} [TopologicalSpace X] {A : Set X} :
     Topology.IsOpenEmbedding (collarExternalNegativeMap A) := by
-  refine ⟨collarExternalNegativeMap_isEmbedding (X := X) (A := A), ?_⟩
+  refine ⟨?_, ?_⟩
+  · have hc : Continuous (collarExternalNegativeMap A) :=
+      Continuous.subtype_mk
+        ((continuous_subtype_val.comp continuous_fst).prodMk
+          (continuous_subtype_val.comp continuous_snd)) _
+    apply Topology.IsEmbedding.of_comp hc continuous_subtype_val
+    change Topology.IsEmbedding
+      (Prod.map (Subtype.val : A → X) (Subtype.val : Set.Ico (-2 : ℝ) 0 → ℝ))
+    exact Topology.IsEmbedding.subtypeVal.prodMap Topology.IsEmbedding.subtypeVal
   rw [collarExternalNegativeMap_range (X := X) (A := A)]
-  exact collarExternalNegative_isOpen (X := X) (A := A)
+  exact isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const
 
 end MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 end

@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.TwoReplica
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.RandomCurrent
+import all Def.StatisticalMechanics.Code.Sharpness.Switching
+import all Def.StatisticalMechanics.Code.Sharpness.Switching.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaAggregateSwitching
 public import Theorem.StatisticalMechanics.Code.Sharpness.SwitchingDichotomy.Part2
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaGhostComponent

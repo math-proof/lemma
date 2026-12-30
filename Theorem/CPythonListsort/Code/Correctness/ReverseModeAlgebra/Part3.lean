@@ -14,7 +14,7 @@ effect of CPython's reverse-before / stable-forward-sort / reverse-after
 pattern once evaluator equivariance has supplied the mirrored pre-finish
 result.
 -/
-namespace CPythonListsort
+namespace CPythonListsort.SortSlice
 
 universe u
 
@@ -23,12 +23,13 @@ theorem ValuesModeInvariant.reverseEntries
     {hasKeyfunc : Bool} {slice : SortSlice κ ν}
     (h : ValuesModeInvariant hasKeyfunc slice) :
     ValuesModeInvariant hasKeyfunc slice.reverseEntries := by
+  unfold SortSlice.reverseEntries
   intro index hindex
   have hindex' : index < slice.entries.size := by
-    simpa [reverseEntries] using hindex
+    simpa using hindex
   have hsource : slice.entries.size - 1 - index < slice.entries.size := by
     omega
-  simpa [reverseEntries] using
+  simpa using
     h (slice.entries.size - 1 - index) hsource
 
-end CPythonListsort
+end CPythonListsort.SortSlice

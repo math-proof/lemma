@@ -14,7 +14,8 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Ring
-public import Abbrev.Combinatorics.Enumerative.FaultFree3xnTiling.Part3
+public import Theorem.Combinatorics.Enumerative.FaultFree3xnTiling.Part3
+public import Abbrev.MetaMathlibExt.Type.Nat.ff3Edge
 
 @[expose] public section
 

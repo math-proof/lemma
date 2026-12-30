@@ -1,4 +1,4 @@
-import Lemma.List.Append_DropTake.eq.Take.of.Ge
+import Lemma.List.Append_DropTake.eq.Take.Ge
 open List
 
 
@@ -10,7 +10,7 @@ private lemma main
 -- imply
   s.take (i - d) ++ (s.take i).drop (i - d) = s.take i := by
 -- proof
-  rw [Append_DropTake.eq.Take.of.Ge]
+  rw [Append_DropTake.eq.Take.Ge]
   simp
 
 

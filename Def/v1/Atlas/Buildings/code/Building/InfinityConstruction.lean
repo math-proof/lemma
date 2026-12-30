@@ -23,6 +23,7 @@ variable {V : Type}
 namespace AffineBuilding
 
 /-- $\sigma$ is a face of $\tau$ in $X_\infty$ iff $\sigma.\text{points} \subseteq \tau.\text{points}$. -/
+@[expose]
 def SimplexAtInfinity.IsFace (b : Building V) (md : ApartmentMetricData b)
     (σ τ : SimplexAtInfinity b md) : Prop :=
   σ.points ⊆ τ.points

@@ -3,7 +3,7 @@ public import Def.CPythonListsort.Code.Correctness.OriginRelabelEquivariance.Par
 public import Theorem.CPythonListsort.Code.Correctness.OriginRelabelMerges
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Correctness/OriginRelabelMerges.lean -/
 /-!

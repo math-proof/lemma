@@ -26,15 +26,15 @@ private lemma main
     grind
   else if h_a_inf : a → ∞ then
     have h_b := Infinite.of.Infinite.XEq h h_a_inf
-    have h_a := EqSt_0.of.Infinite h_a_inf
-    have h_b := EqSt_0.of.Infinite h_b
+    have h_a := EqStdPart_0 h_a_inf
+    have h_b := EqStdPart_0 h_b
     grind
   else
     have h' := h.symm
     have h_b := NotInfinitesimal.of.NotInfinitesimal.XEq h' h_a
     have h := OrAndS.of.XEq h
     simp [h_a, h_b] at h
-    have h_st := EqSt.of.InfinitesimalSub h
+    have h_st := EqStdPart h
     rw [StDiv.eq.DivStS.of.NotInfinite.NotInfinitesimal h_a_inf h_b] at h_st
     have h_b_inf := NotInfinite.of.NotInfinite.XEq h' h_a_inf
     have h_st_b := NeSt_0.of.NotInfinite.NotInfinitesimal ⟨h_b_inf, h_b⟩

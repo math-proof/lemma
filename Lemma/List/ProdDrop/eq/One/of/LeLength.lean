@@ -1,4 +1,4 @@
-import Lemma.List.Drop.eq.Nil.of.LeLength
+import Lemma.List.EqDrop.LeLength
 open List
 
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   (s.drop i).prod = 1 := by
 -- proof
-  rw [Drop.eq.Nil.of.LeLength h]
+  rw [EqDrop.LeLength h]
   simp
 
 

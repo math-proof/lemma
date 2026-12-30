@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopLowTempPlus
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopAnchoredCut
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusWiredCut
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopAnchoredCut
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopLowTempPlus.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.KWGeometricDual.Part22

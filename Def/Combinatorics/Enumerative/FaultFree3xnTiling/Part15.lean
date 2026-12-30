@@ -8,6 +8,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Ring
 public import Theorem.Combinatorics.Enumerative.FaultFree3xnTiling.Part10
+public import Abbrev.MetaMathlibExt.Type.Nat
 
 
 public section

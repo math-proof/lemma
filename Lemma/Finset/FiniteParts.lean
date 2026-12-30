@@ -1,4 +1,4 @@
-import Lemma.Finset.Subset_Range.of.In_Conditionset
+import Lemma.Finset.Subset_Range.In_Conditionset
 open Finset Stirling.conditionset
 
 
@@ -14,7 +14,7 @@ private lemma main
   rw [Finset.mem_coe, Finset.mem_powerset]
   intro b hb
   obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hb
-  exact Finset.mem_powerset.mpr (Subset_Range.of.In_Conditionset hx i)
+  exact Finset.mem_powerset.mpr (Subset_Range.In_Conditionset hx i)
 
 
 -- created on 2026-10-07

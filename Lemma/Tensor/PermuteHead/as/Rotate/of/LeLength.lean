@@ -29,7 +29,7 @@ private lemma main
 -- proof
   simp [Tensor.permuteHead, Tensor.rotate]
   have h_take := EqTake.of.LeLength h
-  have h_drop := Drop.eq.Nil.of.LeLength h
+  have h_drop := EqDrop.LeLength h
   have h_rotate := Rotate.eq.AppendDrop__Take s 1
   apply SEq.of.SEqDataS.Eq
   ·
@@ -168,7 +168,7 @@ private lemma ndarray
       simp only [NDArray.permuteHead]
       simp [NDArray.rotate]
       have h_take := EqTake.of.LeLength h
-      have h_drop := Drop.eq.Nil.of.LeLength h
+      have h_drop := EqDrop.LeLength h
       have h_rotate := Rotate.eq.AppendDrop__Take s 1
       apply (SEq.is.SEqDataS.of.Eq.ndarray
         (s := (s.take (n + 2)).rotate 1 ++ s.drop (n + 2)) (s' := s.rotate 1) _).mpr

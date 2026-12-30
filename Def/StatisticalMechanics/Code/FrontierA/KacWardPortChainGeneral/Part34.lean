@@ -21,6 +21,7 @@ namespace StatMech.FrontierA
 open SimpleGraph Finset
 
 
+@[expose]
 def KWOriginalEvenBits
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :=

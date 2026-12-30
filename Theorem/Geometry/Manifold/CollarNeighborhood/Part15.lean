@@ -1,4 +1,5 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part5
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
@@ -35,6 +36,8 @@ theorem collarExtendedNegative_continuous
 theorem collarExtendedPositive_continuous
     {X : Type*} [TopologicalSpace X] {A : Set X} (d : collarLocalData X A) :
     Continuous (collarExtendedPositive d) := by
+  have collarExternalBase_continuous : Continuous (collarExternalBase A) :=
+    Continuous.subtype_mk (continuous_id.prodMk continuous_const) _
   apply collarExternalBase_continuous.comp
   apply d.isOpenEmbedding_map.continuous.comp
   exact continuous_fst.prodMk <| Continuous.subtype_mk

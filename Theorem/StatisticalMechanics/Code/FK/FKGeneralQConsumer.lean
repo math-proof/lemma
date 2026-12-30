@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.fkc_rqvanhove.Part3
+import all Def.StatisticalMechanics.Code.FK.CenteredFreeEnergy
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigZ.Part2
+import all Def.StatisticalMechanics.Code.FK.IVPressureConvex.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.Walls.fkc_rqbdd
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqvanhove.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FreeWeakLimit.Part8

@@ -1,4 +1,7 @@
 module
+import all Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part8
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part12
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -18,7 +21,8 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Abbrev.Combinatorics.SimpleGraph.FleischnerStrong.Part7
+public import Def.Combinatorics.SimpleGraph.FleischnerStrong.Part20
+public import Abbrev.Walk.Type.CyclicParityCompletion.Function_ComponentTrailCover
 
 
 public section
@@ -81,9 +85,7 @@ noncomputable def cycleParallelPair (c : G.Walk x x)
   first := c.augmentedOriginalEdge cover q i
   second := c.augmentedCopiedEdge cover q hi
   ne := by simp [augmentedOriginalEdge, augmentedCopiedEdge]
-  ends_eq := by
-    rw [c.augmentedTrailMultigraph_ends_original,
-      c.augmentedTrailMultigraph_ends_copy]
+  ends_eq := rfl
 
 end Walk
 end SimpleGraph

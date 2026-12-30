@@ -25,6 +25,7 @@ open scoped ContDiff Manifold Topology
 
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 
+@[expose]
 def collarPartialAnchor
     {X : Type*} [TopologicalSpace X] {A : Set X}
     (g : collarPreparedCover X A) (m : ℕ) (a : A) : Set.Ico (-2 : ℝ) 1 :=

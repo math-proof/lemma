@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc57coarsetrif
+import all Def.StatisticalMechanics.Code.Walls.bc59corridors
+import all Def.StatisticalMechanics.Code.Walls.bc59corridors.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc60upperlines
+import all Def.StatisticalMechanics.Code.Walls.bc60upperlines.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc59corridors.Part3
 public import Def.StatisticalMechanics.Code.Walls.bc60upperlines.Part2

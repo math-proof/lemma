@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part11
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part12
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane.Part4
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneMerge
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStrip
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStrip.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStripUnion
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneTranslation
+import all Def.StatisticalMechanics.Code.Foundations.Ergodicity
+import all Def.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
+import all Def.StatisticalMechanics.Code.Lattice.PlanarTopology
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneMerge
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStrip.Part3
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneStripUnion

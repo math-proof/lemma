@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc64coarseembed.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc64coarseembed.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc63coarseforest.Part2
 public import Instance.StatisticalMechanics.Code.Walls.bc64coarseembed.Part3
@@ -32,7 +34,7 @@ theorem bc64_starForest_adj_iff {β : Type} {p q : β × Fin 4} :
   constructor
   · rintro ⟨hne, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
     · exact ⟨h1, h2⟩
-    · exact ⟨h1.symm, bc64_starG.symm h2⟩
+    · exact ⟨h1.symm, h2.symm⟩
   · rintro ⟨h1, h2⟩
     exact ⟨fun hpq => (bc64_starG.ne_of_adj h2) (by rw [hpq]), Or.inl ⟨h1, h2⟩⟩
 

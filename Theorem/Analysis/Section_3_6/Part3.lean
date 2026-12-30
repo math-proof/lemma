@@ -2,7 +2,8 @@ module
 public import Mathlib
 public import Abbrev.Analysis.Section_3_3_api
 public import Abbrev.Analysis.Section_3_5.Part9
-public import Abbrev.Analysis.Section_3_6.Part3
+public import Theorem.Analysis.Section_3_6.Part2
+public import Abbrev.Set.Prop
 
 
 public section
@@ -39,12 +40,10 @@ variable [SetTheory]
 
 /-- Theorem 3.6.12 -/
 theorem SetTheory.Set.nat_infinite : infinite nat := by
-  -- This proof is written to follow the structure of the original text.
-  by_contra this; choose n hn using this
-  simp [has_card] at hn; symm at hn; simp [HasEquiv.Equiv] at hn
-  choose f hf using hn; choose M hM using bounded_on_finite f
-  replace hf := hf.surjective ↑(M+1); contrapose! hf
-  peel hM with hi; contrapose! hi
-  apply_fun nat_equiv.symm at hi; simp_all
+  rintro ⟨n, hn⟩
+  obtain ⟨f, hf⟩ := (has_card_iff nat n).mp hn
+  let e := nat_equiv.trans ((Equiv.ofBijective f hf).trans (Fin.Fin_equiv_Fin n))
+  have : Finite ℕ := Finite.of_injective e e.injective
+  exact not_finite ℕ
 
 end Chapter3

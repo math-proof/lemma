@@ -18,12 +18,11 @@ public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Lattices
 
 public noncomputable section
 
-open MeasureTheory MeasureTheory.Measure Submodule Module ZSpan Set Metric
+open MeasureTheory MeasureTheory.Measure Submodule Module ZSpan Set Metric InnerProductSpace
 
 namespace Lattices
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 structure IsLLLReduced (f : Fin n → E) : Prop where
   sizeReduced : ∀ (i k : Fin n), k < i → |gramSchmidtCoeff f i k| ≤ 1 / 2

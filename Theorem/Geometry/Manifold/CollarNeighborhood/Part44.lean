@@ -1,8 +1,12 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part33
+import all Theorem.Geometry.Manifold.CollarNeighborhood.Part42
+import all Def.Geometry.Manifold.CollarNeighborhood.Part38
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
 public import Def.Geometry.Manifold.CollarNeighborhood.Part38
+public import Abbrev.CollarNeighborhoodWanted.SetCollarExternal.Nat.CollarPreparedCover
 
 
 public section
@@ -24,6 +28,21 @@ open Filter Function Manifold Set WithLp
 open scoped ContDiff Manifold Topology
 
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
+
+private theorem collarStageStrip_isEmbedding
+    {X : Type*} [TopologicalSpace X] {A : Set X}
+    (g : collarPreparedCover X A) (m : ℕ) (W : Set A)
+    (hm : ∀ a ∈ W, collarPartialWeight g m a = 1) :
+    Topology.IsEmbedding (collarStageStrip g m W hm) := by
+  apply Topology.IsEmbedding.of_comp
+    (Continuous.subtype_mk
+      (collarStripMap_isEmbedding.continuous.comp
+        (continuous_subtype_val.comp continuous_fst |>.prodMk continuous_snd)) _)
+    continuous_subtype_val
+  change Topology.IsEmbedding
+    (collarStripMap A ∘ fun z : W × Set.Ico (0 : ℝ) 1 ↦ (z.1.val, z.2))
+  exact collarStripMap_isEmbedding.comp
+    (Topology.IsEmbedding.subtypeVal.prodMap Topology.IsEmbedding.id)
 
 theorem collarStageStrip_isOpenEmbedding
     {X : Type*} [TopologicalSpace X] {A : Set X}

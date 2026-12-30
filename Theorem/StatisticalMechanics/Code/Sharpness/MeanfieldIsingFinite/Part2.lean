@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part5
+import all Def.StatisticalMechanics.Code.Percolation.Theta
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice
+import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFinite
+import all Def.StatisticalMechanics.Code.Sharpness.MeanfieldIsingFinite.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part4
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part6
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingMass.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.EpsToZeroLattice
@@ -58,7 +66,8 @@ theorem sct_localCorr_eq_corrOriginInner {d n : ℕ} (beta : ℝ)
           Finset {z : Site d // z ∈ sctCutSites T}) := by
     have horigin : (sctBoxOrigin d n).1 = origin d := rfl
     ext z
-    simp [oT, xT, sctCutVertexEquiv, horigin]
+    simp [oT, xT, sctCutVertexEquiv]
+    rfl
   rw [hmap] at hrel
   rw [hbase, hrel]
   have ho' : origin d ∈ sctCutSites T := by

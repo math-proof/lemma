@@ -55,7 +55,7 @@ private lemma main
         simp only [GetElem.getElem]
         rfl
       ·
-        rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
+        rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
         grind
   }
 

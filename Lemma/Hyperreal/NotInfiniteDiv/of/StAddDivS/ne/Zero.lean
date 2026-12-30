@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.EqSt_0.of.Infinite
+import Lemma.Hyperreal.EqStdPart_0
 import Lemma.Hyperreal.Infinite.is.InfiniteAdd.of.NotInfinite
 import Lemma.Hyperreal.InfinitesimalDiv.of.InfiniteDiv
 import Lemma.Hyperreal.NotInfinite.of.Infinitesimal
@@ -16,7 +16,7 @@ private lemma main
   by_contra h_inf
   have h_eps := InfinitesimalDiv.of.InfiniteDiv h_inf
   have h_inf := InfiniteAdd.of.Infinite.NotInfinite (NotInfinite.of.Infinitesimal h_eps) h_inf
-  have h_st := EqSt_0.of.Infinite h_inf
+  have h_st := EqStdPart_0 h_inf
   rw [Add.comm] at h_st
   contradiction
 

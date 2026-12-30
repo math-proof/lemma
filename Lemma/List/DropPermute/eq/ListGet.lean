@@ -19,7 +19,7 @@ private lemma main
   rw [EqAdd_Sub.of.Ge (show i ≤ s.length - 1 by omega)] at h
   rw [h]
   rw [Rotate.eq.AppendDrop__Take.of.GeLength (by grind)]
-  rw [EqDropAppend.of.Eq_Length (by grind)]
+  rw [EqDropAppend.EqLength (by grind)]
   apply TakeDrop.eq.ListGet.of.GtLength
 
 

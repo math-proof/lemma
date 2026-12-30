@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.DisjointOccurrence
+import all Def.StatisticalMechanics.Code.Inequalities.DisjointOccurrence.Part2
+import all Def.StatisticalMechanics.Code.Walls.rmr_cylinderwitness
 public import Theorem.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
 public import Def.StatisticalMechanics.Code.Walls.rmr_cylinderwitness
 open Finset

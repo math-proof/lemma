@@ -1,5 +1,5 @@
 import Lemma.Finset.All_EqCastCongrArg_NeEmptyAllSEqOf.All_Simeq.Ne
-import Lemma.Finset.Sum.of.All_Eq
+import Lemma.Finset.Sum.All_Eq
 import Lemma.Tensor.Sum.as.Sum_Cast.of.Eq
 open Finset Tensor
 
@@ -20,7 +20,7 @@ private lemma main
   let ⟨i, hi⟩ := Any_In.of.Ne_Empty h_s
   have hi := h i hi
   have h := All_EqCastCongrArg_NeEmptyAllSEqOf.All_Simeq.Ne h_s h
-  have h := Sum.of.All_Eq h
+  have h := Sum.All_Eq h
   rw [← h]
   apply Sum.as.Sum_Cast.of.Eq hi.left
 
@@ -40,7 +40,7 @@ private lemma ndarray
   let ⟨i, hi⟩ := Any_In.of.Ne_Empty h_s
   have hi := h i hi
   have h := All_EqCastCongrArg_NeEmptyAllSEqOf.All_Simeq.Ne h_s h
-  have h := Sum.of.All_Eq h
+  have h := Sum.All_Eq h
   rw [← h]
   apply Sum.as.Sum_Cast.of.Eq.ndarray hi.left
 

@@ -19,7 +19,12 @@ side is a conjunction `T1 ∧ T2`), `List.mp` produces
 When `T1 = T2` both targets coincide, so a `.fst` / `.snd` suffix is appended.
 -/
 def List.mpProjTokens (tokens : List String) (left : Bool) : List String :=
-  let mpTokens := tokens.mp
+  if let [ns, lhs, "is", a, "et", b] := tokens.take 6 then
+    let rest := tokens.drop 6
+    let sep := if rest.isEmpty || rest.head? == some "of" then ["of"] else []
+    [ns, if left then a else b] ++ sep ++ [lhs] ++ rest.drop sep.length
+  else
+  let mpTokens := (if tokens.contains "of" then tokens else tokens ++ ["of"]).mp
   let ofIdx := mpTokens.idxOf "of"
   let pre := mpTokens.take ofIdx                  -- [Section, T1, T2]
   let rest := mpTokens.drop (ofIdx + 1)          -- [LHS]
@@ -36,7 +41,7 @@ Projection tokens for binary `Section.Type1.et.Type2.Givens` and legacy
 first two conjuncts when deciding whether to append `.fst`.
 -/
 def List.andProjTokens (moduleTokens : List String) (left : Bool) : List String := Id.run do
-  if let some i := moduleTokens.splitAtOf.1.idxOf? "et" then
+  if let some i := moduleTokens.splitImplication.1.idxOf? "et" then
     let (pre, rest) := moduleTokens.splitAt i
     if let (lhs :: ns, _ :: rhs :: givens) := (pre.reverse, rest) then
       let base := ns.reverse ++ [(if left then lhs else rhs)] ++ givens
@@ -56,7 +61,7 @@ def List.andProjTokens (moduleTokens : List String) (left : Bool) : List String 
     if leftTokens == rightTokens then base ++ ["snd"] else base
 
 def List.castPath (list : List String) (comm : Bool) : List String :=
-  match list.findIdx? (· == "as") with
+  match list.splitImplication.1.findIdx? (· == "as") with
   | some i =>
     let ⟨before, rest⟩ := list.splitAt i
     match rest with

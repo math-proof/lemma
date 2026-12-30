@@ -3,7 +3,7 @@ import Lemma.Tensor.DataCast.as.Data.of.Eq
 import Lemma.List.GetRotate.eq.Ite.of.GeLength.GtLength
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.EraseIdxTail.eq.Drop_2
-import Lemma.List.Get_0.dvd.ProdTakeEraseIdx.of.Gt_0.Gt_0.GtLength_1
+import Lemma.List.Get_0.dvd.ProdTakeEraseIdx.Gt_0.Gt_0.GtLength_1
 import Lemma.List.LengthEraseIdx.ge.SubLength_1
 import Lemma.List.Prod.eq.Mul_ProdEraseIdx.of.GtLength
 import Lemma.List.ProdEraseIdx.eq.MulProdS.of.Lt
@@ -241,15 +241,15 @@ private lemma main
                           rw [MulAdd.eq.AddMulS]
                           rw [MulMul.eq.Mul_Mul]
                           simp [← h_prod]
-                          simp [Drop.eq.Nil.of.LeLength (show 2 ≥ s.length by omega)] at *
-                          simp [Drop.eq.Nil.of.LeLength (show d + 1 ≥ s.length by omega)] at *
+                          simp [EqDrop.LeLength (show 2 ≥ s.length by omega)] at *
+                          simp [EqDrop.LeLength (show d + 1 ≥ s.length by omega)] at *
                           simp [h_q_div] at h_rₑ_mod
                           rw [EqMod.of.Lt h_t] at h_rₑ_mod
                           simp [h_rₑ_mod, h_qₕ_div, h_q_div, h_rₕ_mod]
                           simp [h_r, Div.eq.Zero.of.Lt h_t, Nat.mod_one]
                         ·
                           apply Dvd_Mul.of.Dvd
-                          apply Get_0.dvd.ProdTakeEraseIdx.of.Gt_0.Gt_0.GtLength_1
+                          apply Get_0.dvd.ProdTakeEraseIdx.Gt_0.Gt_0.GtLength_1
                           repeat omega
                       else
                         have h_min_gt_1 : d ⊓ (s.eraseIdx 1).length > 1 := by
@@ -630,15 +630,15 @@ private lemma ndarray
               rw [MulAdd.eq.AddMulS]
               rw [MulMul.eq.Mul_Mul]
               simp [← h_prod]
-              simp [Drop.eq.Nil.of.LeLength (show 2 ≥ s.length by omega)] at *
-              simp [Drop.eq.Nil.of.LeLength (show d + 1 ≥ s.length by omega)] at *
+              simp [EqDrop.LeLength (show 2 ≥ s.length by omega)] at *
+              simp [EqDrop.LeLength (show d + 1 ≥ s.length by omega)] at *
               simp [h_q_div] at h_rₑ_mod
               rw [EqMod.of.Lt h_t] at h_rₑ_mod
               simp [h_rₑ_mod, h_qₕ_div, h_q_div, h_rₕ_mod]
               simp [h_r, Div.eq.Zero.of.Lt h_t, Nat.mod_one]
             ·
               apply Dvd_Mul.of.Dvd
-              apply Get_0.dvd.ProdTakeEraseIdx.of.Gt_0.Gt_0.GtLength_1
+              apply Get_0.dvd.ProdTakeEraseIdx.Gt_0.Gt_0.GtLength_1
               repeat omega
           else
             have h_min_gt_1 : d ⊓ (s.eraseIdx 1).length > 1 := by

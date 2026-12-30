@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part18
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.InclusionExclusion.Part4
@@ -25,11 +27,11 @@ namespace PeriodicPlanar
 variable {V : Type*} [DecidableEq V]
 
 @[simp] theorem PeriodicGraph.bufferedRadius_zero (P : PeriodicGraph V) :
-    P.bufferedRadius 0 = 0 := rfl
+    P.bufferedRadius 0 = 0 := by rfl
 
 @[simp] theorem PeriodicGraph.bufferedRadius_succ (P : PeriodicGraph V) (n : ℕ) :
     P.bufferedRadius (n + 1) =
-      P.nextBufferedRadius (P.bufferedRadius n) := rfl
+      P.nextBufferedRadius (P.bufferedRadius n) := by rfl
 
 theorem PeriodicGraph.bufferedRadius_strictMono (P : PeriodicGraph V) :
     StrictMono P.bufferedRadius := by

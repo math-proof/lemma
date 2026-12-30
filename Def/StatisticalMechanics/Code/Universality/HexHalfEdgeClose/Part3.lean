@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexW2Weight.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexW2Weight.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexPerScaleBijClose.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexHalfEdgeClose.Part2

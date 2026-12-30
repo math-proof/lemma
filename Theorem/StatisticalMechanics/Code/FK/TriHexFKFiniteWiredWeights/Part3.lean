@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part12
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part11
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part6
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part8
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part4
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredSweep.Part5
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredWeights
+import all Def.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredWeights.Part3
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep
+import all Def.StatisticalMechanics.Code.FK.TriHexFKGlobalSweep.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TriHexFKFiniteWiredGraphs.Part15
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2

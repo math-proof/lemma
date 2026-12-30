@@ -29,7 +29,7 @@ namespace CategoryTheory
 
 open CategoryTheory MonoidalCategory Limits
 
-attribute [reducible, instance] FiniteMultitensorDecompData.instFintype
+attribute [local instance] FiniteMultitensorDecompData.instFintype
   FiniteMultitensorDecompData.instDecEq
 
 /-- Numerical data of the Frobenius–Perron dimensions of simples and

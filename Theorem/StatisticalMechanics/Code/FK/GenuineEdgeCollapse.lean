@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part4
+import all Def.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part3
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part5
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part3
 public import Theorem.StatisticalMechanics.Code.FK.RotationInvariance.Part3
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2

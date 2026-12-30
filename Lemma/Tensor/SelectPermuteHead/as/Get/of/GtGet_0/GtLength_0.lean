@@ -2,7 +2,7 @@ import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.EraseIdxAppend.eq.AppendEraseIdx.of.GtLength
 import Lemma.List.EraseIdxRotate.eq.Append_EraseIdxTake.of.LeLength_Add.GeLength
 import Lemma.List.GetRotate.eq.Get_0.of.Gt_0.GeLength
-import Lemma.List.Get_0.dvd.Prod.of.GtLength_0
+import Lemma.List.Get_0.dvd.Prod.GtLength_0
 import Lemma.List.Prod.eq.MulProdTail.of.GtLength_0
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.List.ProdTail.eq.DivProd.of.GtLength_0.Gt_0
@@ -99,7 +99,7 @@ private lemma main
                 rw [ProdRotate.eq.Prod]
                 simp [h_EqAddSub]
                 apply LtAddMul.of.Lt.Lt_Div.Dvd _ h_q h_k
-                apply Get_0.dvd.Prod.of.GtLength_0
+                apply Get_0.dvd.Prod.GtLength_0
               let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               have h_q' := q'.isLt
               simp [ProdRotate.eq.Prod] at h_q'
@@ -140,7 +140,7 @@ private lemma main
               simpa [h_EqAddSub]
           ·
             simp [h_length_slice]
-            rw [Drop.eq.Nil.of.LeLength (by grind [List.length_rotate])]
+            rw [EqDrop.LeLength (by grind [List.length_rotate])]
             simp [TakeRotate.eq.Tail]
 
 @[path]
@@ -239,7 +239,7 @@ private lemma ndarray
           simp [val, h_r, h_s_drop', h_rotate, h_EqAddSub]
           rw [ProdRotate.eq.Prod]
           apply LtAddMul.of.Lt.Lt_Div.Dvd _ h_q h_k
-          apply Get_0.dvd.Prod.of.GtLength_0
+          apply Get_0.dvd.Prod.GtLength_0
         let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
         have h_q' := q'.isLt
         simp [ProdRotate.eq.Prod] at h_q'

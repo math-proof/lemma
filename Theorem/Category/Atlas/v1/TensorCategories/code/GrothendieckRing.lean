@@ -1,14 +1,9 @@
 module
-
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
-
 public section
-
 open Finset FusionRing FusionRing.GrRingOf repZ2
-open FusionRing
-
 
 
 /--
@@ -95,8 +90,8 @@ private theorem fusionRingHom_grMap_mul
   {f g : GrRing ι} :
   φ.grMap (R.grMul f g) = S.grMul (φ.grMap f) (φ.grMap g) := by
   funext l; simp only [FusionRingHom.grMap, grMul]
-  trans (∑ i : ι, ∑ j : ι, f i * g j *
-    (Finset.univ.sum fun k => (R.N i j k : ℤ) * φ.M k l))
+  trans (∑ i : ι, ∑ j : ι,
+    f i * g j * Finset.univ.sum fun k => (R.N i j k : ℤ) * φ.M k l)
   ·
     simp_rw [Finset.mul_sum, Finset.sum_mul, mul_assoc]
     rw [Finset.sum_comm]

@@ -42,6 +42,7 @@ section BoxNesting
 variable {d : ℕ}
 
 
+@[expose]
 def ecz_subBoxPred (d a n : ℕ) : boxVerts d n → Prop := fun x => (x : Site d) ∈ box d a
 
 end BoxNesting

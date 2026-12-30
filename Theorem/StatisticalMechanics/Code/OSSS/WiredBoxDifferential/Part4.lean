@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part6
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part4
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part4
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part5
 public import Theorem.StatisticalMechanics.Code.OSSS.ActiveBoundaryDifferential
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2
@@ -51,7 +60,7 @@ theorem activeBox_crossProb_eq_wiredFull
     funext e
     simp [FK.betaParams, p]
   rw [hparam]
-  simpa [wiredBoxBoundaryGraph, wiredFullCrossMass, p] using
+  exact
     FK.activeBCProbOf_boundaryClique_eq_wired (boxGraph d n)
       (boxBoundary d n) hp hp1 hq0
       (crossEvent (boxActiveEdge d n) 0 (vertexBoundary d n))

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSeamCrossing
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamGeneralSourceSwitching
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSourceToggle

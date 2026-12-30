@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part40
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part40
@@ -505,7 +506,7 @@ variable (K : Type) [Field K] [NumberField K]
 
 theorem gapsw80_t8_spanEquiv_symm_apply_coe (m : {w : InfinitePlace K // w ≠ w₀} → ℤ)
     (i : {w : InfinitePlace K // w ≠ w₀}) :
-    ((gapsw80_t8_spanEquiv K).symm m : logSpace K) i = (m i : ℝ) := rfl
+    ((gapsw80_t8_spanEquiv K).symm m : logSpace K) i = (m i : ℝ) := by rfl
 
 theorem gapsw80_t8_quadForm_shift_span (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     {t : ℝ} (ht : 0 < t) (u : logSpace K)

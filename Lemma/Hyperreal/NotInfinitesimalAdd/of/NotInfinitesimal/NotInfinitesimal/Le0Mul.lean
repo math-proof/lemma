@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.NotInfinitesimal.is.Any_GeAbs
-import Lemma.Int.AbsAdd.eq.AddAbsS.of.Le0Mul
+import Lemma.Int.AbsAdd.eq.AddAbsS.GeMul
 open Hyperreal Int
 
 
@@ -21,7 +21,7 @@ private lemma main
   simp
   calc
     A + B ≤ |a| + |b| := by linarith
-    _ = _ := (AbsAdd.eq.AddAbsS.of.Le0Mul h).symm
+    _ = _ := (AbsAdd.eq.AddAbsS.GeMul h).symm
 
 
 -- created on 2025-12-20

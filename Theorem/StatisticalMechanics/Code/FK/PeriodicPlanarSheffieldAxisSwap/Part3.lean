@@ -1,4 +1,18 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldAxisSwap
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part5
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part8
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part9
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part10
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part11
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part12
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part19
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part22
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldAxisSwap.Part2
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldAxisSwap.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldCrossingFromArms
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldAxisSwap.Part3
 open Filter MeasureTheory Set SimpleGraph Topology
@@ -43,8 +57,7 @@ theorem PeriodicGraph.axisSwap_isTranslationInvariant
     (hTI : P.IsTranslationInvariant mu) :
     P.axisSwap.IsTranslationInvariant mu := by
   intro z
-  simpa [PeriodicGraph.axisSwap, PeriodicGraph.configTranslate] using
-    hTI (siteAxisSwap z)
+  exact hTI (siteAxisSwap z)
 
 
 theorem PeriodicPlaneEmbedding.axisSwap_verticalCrossingEvent_subset_horizontalCrossingEvent

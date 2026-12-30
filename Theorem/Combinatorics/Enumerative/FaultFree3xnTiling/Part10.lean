@@ -1,4 +1,7 @@
 module
+import all Def.Combinatorics.Enumerative.FaultFree3xnTiling.Part7
+import all Def.Combinatorics.Enumerative.FaultFree3xnTiling.Part11
+import all Def.Combinatorics.Enumerative.FaultFree3xnTiling.Part14
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Int.Basic
 public import Mathlib.SetTheory.Cardinal.Finite

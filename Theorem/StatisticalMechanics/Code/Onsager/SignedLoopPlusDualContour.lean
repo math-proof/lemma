@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.PeierlsUncond.Part3
+import all Def.StatisticalMechanics.Code.Ising.PeierlsUncond.Part8
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopLowTempPlus
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopLowTempPlus.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsContourClose2.Part7
 public import Theorem.StatisticalMechanics.Code.Ising.KWGeometricDual.Part22

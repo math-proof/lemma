@@ -58,7 +58,7 @@ private lemma main
     omega
   have h_lt_length : d - 1 < ((s.eraseIdx d).tail.insertIdx (d - 1) 1).length := by
     rw [TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d0]
-    apply GtLengthInsertIdxEraseIdx.of.GtLength h_lt_length_tail
+    apply Lt_LengthInsertIdxEraseIdx.GtLength h_lt_length_tail
   rw [RepeatCast.eq.Cast_Repeat.of.Eq h_tail ((X.get ⟨i, h_i⟩).unsqueeze (d - 1)) s[d] ⟨d - 1, h_lt_length⟩] at h
   apply Eq.SEq.SEq h
   apply SEqCast.of.SEq.Eq
@@ -115,7 +115,7 @@ private lemma ndarray
       omega
   have h_rep := GetRepeat.as.RepeatGet.of.GtGet_0.GtVal_0.ndarray
     (X := X.unsqueeze ((⟨d, h_s⟩ : Fin s.length) : ℕ))
-    (d := ⟨((⟨d, h_s⟩ : Fin s.length) : ℕ), GtLengthInsertIdxEraseIdx.of.GtLength h_s 1⟩) h_d0 h_i s[(⟨d, h_s⟩ : Fin s.length)]
+    (d := ⟨((⟨d, h_s⟩ : Fin s.length) : ℕ), Lt_LengthInsertIdxEraseIdx.GtLength h_s 1⟩) h_d0 h_i s[(⟨d, h_s⟩ : Fin s.length)]
   simp only [GetElem.getElem] at h h_rep
   rw [SEq.cast.comm h_rep] at h
   have h_i : i < (s.eraseIdx d)[0]'(by grind) := by
@@ -136,7 +136,7 @@ private lemma ndarray
     omega
   have h_lt_length : d - 1 < ((s.eraseIdx d).tail.insertIdx (d - 1) 1).length := by
     rw [TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d0]
-    apply GtLengthInsertIdxEraseIdx.of.GtLength h_lt_length_tail
+    apply Lt_LengthInsertIdxEraseIdx.GtLength h_lt_length_tail
   rw [RepeatCast.eq.Cast_Repeat.of.Eq.ndarray h_tail ((X.get ⟨i, h_i⟩).unsqueeze (d - 1)) s[d] ⟨d - 1, h_lt_length⟩] at h
   apply Eq.SEq.SEq h
   apply SEqCast.of.SEq.Eq

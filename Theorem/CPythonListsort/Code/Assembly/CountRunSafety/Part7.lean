@@ -1,5 +1,6 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/CountRunSafety.lean -/
 module
+import all Theorem.CPythonListsort.Code.Assembly.CountRunSafety.Part3
 
 public import Def.CPythonListsort.Code.Assembly.ReverseSliceSafety.Part2
 public import Def.CPythonListsort.Code.Transcription.CountRun.Part4
@@ -25,10 +26,32 @@ public section
 
 
 namespace CPythonListsort
+open AccessTrace ReverseSlicePhase
 
 universe u v
 
 variable {κ : Type u} {ν : Type v}
+
+private theorem countRunSafetyPost_of
+  (state : MergeState κ ν) (slice : SortSlice κ ν) (base : Int)
+  (nremaining : Nat) (result : CountRunResult κ ν)
+  (hresult : (countRunTraced? state slice base nremaining).result = some result)
+  (hresultFuel : result.fuelExhausted = false)
+  (htrace : CountTraceSafe (countRunTraced? state slice base nremaining))
+  (hMode : SortSlice.ValuesModeInvariant state.a.hasValues result.slice)
+  (hsize : result.slice.entries.size = slice.entries.size)
+  (hlength : 1 ≤ result.length ∧ result.length ≤ nremaining) :
+  CountRunSafetyPost state slice base nremaining result :=
+  { resultEq := hresult
+    resultFuel := hresultFuel
+    traceFuel := htrace.fuel
+    accessesInBounds := htrace.bounds
+    tempAccessesLive := htrace.tempLive
+    noPushes := htrace.noPushes
+    exactErasure := erase_countRunTraced _ _ _ _
+    valuesMode := hMode
+    sizeEq := hsize
+    lengthBounds := hlength }
 
 /-- Internal branch proof behind the compact public `countRun_safe` contract. -/
 theorem countRun_safe_core (state : MergeState κ ν)
@@ -180,8 +203,9 @@ theorem countRun_safe_core (state : MergeState κ ν)
         rcases finishDescendingTraced_safe state reversed.slice base nremaining
             (ascending.length + 1) hrangeReversed (by omega) (by omega)
             hreverse.valuesMode with ⟨result, hfinish⟩
-        have hreverseSafe :=
-          countTraceSafe_of_reverse _ _ _ _ _ hreverse
+        have hreverseSafe : CountTraceSafe
+            (sortsliceReverseTraced? state.a.hasValues slice base ascending.length) :=
+          ⟨hreverse.traceFuel, hreverse.noPushes, hreverse.accessesInBounds, hreverse.tempAccessesLive⟩
         have hincreasing' :
             ¬state.key_compare first.key last.key = true := by
           simpa [iflt] using hincreasing

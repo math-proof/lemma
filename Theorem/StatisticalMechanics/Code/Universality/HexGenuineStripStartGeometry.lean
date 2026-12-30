@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryUncond.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexBoundaryUncond
+import all Def.StatisticalMechanics.Code.Universality.HexConcreteRegion
+import all Def.StatisticalMechanics.Code.Universality.HexFamilyAssign.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexGenuineStripStartGeometry
+import all Def.StatisticalMechanics.Code.Universality.HexGenuineStripStartGeometry.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexStartPhaseRepair.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexBoundaryUncond.Part2
 public import Def.StatisticalMechanics.Code.Universality.HexGenuineStripStartGeometry.Part2
@@ -51,11 +57,11 @@ open scoped BigOperators
 
 @[simp] theorem hexGenuineStrip_mid_U :
     hexGenuineStripDomain.mid hexGenuineStripIncU.vtx
-        hexGenuineStripIncU.edge = hexConcreteQ hexGenuineStripStart 1 := rfl
+        hexGenuineStripIncU.edge = hexConcreteQ hexGenuineStripStart 1 := by rfl
 
 @[simp] theorem hexGenuineStrip_mid_Tp :
     hexGenuineStripDomain.mid hexGenuineStripIncTp.vtx
-        hexGenuineStripIncTp.edge = hexConcreteR hexGenuineStripStart 1 := rfl
+        hexGenuineStripIncTp.edge = hexConcreteR hexGenuineStripStart 1 := by rfl
 
 
 theorem hexGenuineStrip_hgeom (v : Fin 1) (j : Fin 3) :

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCommonGood
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCoverageDirected.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferOrbit.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorAdmissibleRepair.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCommonGood.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCoverageDirected.Part2
 open Finset

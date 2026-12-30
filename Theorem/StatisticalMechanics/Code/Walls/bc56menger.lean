@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BoxMengerAttachment
+import all Def.StatisticalMechanics.Code.Walls.bc56menger
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc55route
 public import Theorem.StatisticalMechanics.Code.Percolation.BoxMergeFreeMenger.Part2

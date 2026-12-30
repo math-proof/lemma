@@ -43,6 +43,6 @@ lemma SetTheory.Set.mem_powerset' {S S' : Set} : (S': Object) ∈ S.powerset ↔
 lemma SetTheory.Set.mem_union_powerset_replace_iff {S : Set} {P : S.powerset → Object → Prop} {hP : _} {x : Object} :
     x ∈ union (S.powerset.replace (P := P) hP) ↔
     ∃ (S' : S.powerset) (U : Set), P S' U ∧ x ∈ U := by
-  grind [union_axiom, replacement_axiom]
+  grind [union_axiom, _root_.Set.In_Replace.is.Any.of.All_Eq]
 
 end Chapter3

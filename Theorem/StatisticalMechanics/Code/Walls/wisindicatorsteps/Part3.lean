@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.wisindicatorsteps.Part2
+import all Def.StatisticalMechanics.Code.Walls.wisindicatorsteps.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8

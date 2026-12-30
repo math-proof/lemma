@@ -236,7 +236,7 @@ initialize registerBuiltinAttribute {
     let ⟨_, type, value⟩ := Expr.mp decl.type (if parity > 0 then decl.proof else .const declName (levelParams.map .param)) parity (and := stx.getIdent == `and)
     let moduleTokens := (← getEnv).moduleTokens
     let name :=
-      if moduleTokens.contains "is" then
+      if moduleTokens.splitImplication.1.contains "is" then
         (moduleTokens.mp.foldl Name.str default).lemmaName declName
       else
         match moduleTokens.replaceIffToken "Imp_" with
@@ -271,7 +271,7 @@ initialize registerBuiltinAttribute {
     let ⟨_, type, value⟩ := Expr.mpr decl.type (if parity > 0 then decl.proof else .const declName (levelParams.map .param)) parity (stx.getIdent == `and)
     let moduleTokens := (← getEnv).moduleTokens
     let name :=
-      if moduleTokens.contains "is" then
+      if moduleTokens.splitImplication.1.contains "is" then
         (moduleTokens.mpr.foldl Name.str default).lemmaName declName
       else
         match moduleTokens.replaceIffToken "Imp" with
@@ -423,6 +423,10 @@ theorem Section.LHS.of.RHS {a : α} {b : β} (h : lhs a b) : rhs a b := proof
 -- Generates:
 theorem Section.NotRHS.of.NotLHS {a : α} {b : β} (h : ¬rhs a b): ¬lhs a b := mt Section.LHS.of.RHS h
 ```
+
+Both module-path formats are supported. `Section.LHS.of.RHS` generates
+`Section.NotRHS.of.NotLHS`, and `Section.LHS.RHS` generates
+`Section.NotRHS.NotLHS`. The source path must include the premise token.
 -/
 initialize registerBuiltinAttribute {
   name := `mt
@@ -433,8 +437,12 @@ initialize registerBuiltinAttribute {
     let constructor_order ← Name.constructor_order declName
     let levelParams := decl.levelParams
     let ⟨index, type, value⟩ := Expr.mt decl.type (.const declName (levelParams.map .param)) stx.getNum
+    let tokens := (← getEnv).moduleTokens
+    let name := tokens.mt constructor_order index
+    if name.isAnonymous then
+      throwErrorAt stx "the @[mt] module path must include a conclusion and the selected premise"
     addAndCompile <| .thmDecl {
-      name := ((← getEnv).moduleTokens.mt constructor_order index).lemmaName declName
+      name := name.lemmaName declName
       levelParams := levelParams
       type := type
       value := value
@@ -463,8 +471,11 @@ initialize registerBuiltinAttribute {
     let ⟨_, type, value⟩ := Expr.mp decl.type (if parity > 0 then decl.proof else .const declName (levelParams.map .param)) parity (and := stx.getIdent == `and)
     let ⟨_, type, value⟩ := Expr.mt type value
     let moduleTokens := (← getEnv).moduleTokens.mp
+    let name := moduleTokens.mt constructor_order
+    if name.isAnonymous then
+      throwErrorAt stx "the @[mp.mt] module path must identify the implication premise"
     addAndCompile <| .thmDecl {
-      name := (moduleTokens.mt constructor_order).lemmaName declName
+      name := name.lemmaName declName
       levelParams := levelParams
       type := type
       value := value
@@ -493,8 +504,11 @@ initialize registerBuiltinAttribute {
     let ⟨_, type, value⟩ := Expr.mpr decl.type (if parity > 0 then decl.proof else .const declName (levelParams.map .param)) parity (stx.getIdent == `and)
     let ⟨_, type, value⟩ := Expr.mt type value
     let moduleTokens := (← getEnv).moduleTokens.mpr
+    let name := moduleTokens.mt constructor_order
+    if name.isAnonymous then
+      throwErrorAt stx "the @[mpr.mt] module path must identify the implication premise"
     addAndCompile <| .thmDecl {
-      name := (moduleTokens.mt constructor_order).lemmaName declName
+      name := name.lemmaName declName
       levelParams := levelParams
       type := type
       value := value
@@ -671,7 +685,7 @@ When `Type2 = Type3` the generated name carries a `.fst` suffix.
 -/
 initialize registerBuiltinAttribute {
   name := `mp.left
-  descr := "Apply mp to an equivalence, then project the LEFT conjunct (Int.LtAbs.is.LtNeg.Lt → Int.LtNeg.of.LtAbs)"
+  descr := "Apply mp to an equivalence, then project the LEFT conjunct (Int.LtAbs.is.LtNeg.Lt → Int.LtNeg.LtAbs)"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
     let decl ← withoutExporting do getConstInfo declName

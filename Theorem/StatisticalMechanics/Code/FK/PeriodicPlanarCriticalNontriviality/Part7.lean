@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part8
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarPercolationApproximation.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PcNontrivial.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalNontriviality.Part8

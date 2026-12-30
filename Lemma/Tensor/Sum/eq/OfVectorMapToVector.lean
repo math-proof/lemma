@@ -1,3 +1,4 @@
+import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Bool.EqCast.of.SEq
 import Lemma.Nat.Div.eq.AddMulDiv_Mul
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
@@ -102,88 +103,48 @@ private lemma ndarray
   apply congrArg NDArray.mk
   funext k
   change (X.sum (d + 1)).data k = (NDArray.OfVector (fun j : Fin n => (X.toVector j).sum d)).data k
-  rw [NDArray.sum.eq_1]
-  simp only [NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk, Fin.divNat, Fin.modNat]
-  if hd : d < s.length then
-    rw [dite_eq_left (by simp [hd] : d + 1 < (n :: s).length)]
-    rw [NDArray.sum.eq_1]
-    rw [dite_eq_left (by simp [List.tail_cons, hd] : d < (n :: s).tail.length)]
-    dsimp only
-    simp only [NDArray.toVector]
-    if hs : ((n :: s).tail.drop (d + 1)).prod = 0 then
-      rw [dite_eq_left (show ((n :: s).drop (d + 1 + 1)).prod = 0 from hs), dite_eq_left hs]
-    else
-      rw [dite_eq_right (show ¬((n :: s).drop (d + 1 + 1)).prod = 0 from hs),
-        dite_eq_right hs]
-      have hlen : d + 1 < (n :: s).length := by simp [hd]
-      apply congrArg (NDArray.sum.go ((n :: s)[d + 1]'hlen))
-      funext a
-      apply congrArg X.data
-      apply Fin.ext
-      simp only [Fin.val_cast]
-      set x : ℕ := (a : ℕ)
-      have hM : ((n :: s).tail.eraseIdx d).prod = (s.eraseIdx d).prod := rfl
-      have hS : ((n :: s).drop (d + 1 + 1)).prod = (s.drop (d + 1)).prod := rfl
-      have hS' : ((n :: s).tail.drop (d + 1)).prod = (s.drop (d + 1)).prod := rfl
-      have hAeq : (n :: s)[d + 1]'hlen = (n :: s).tail[d] := rfl
-      simp only [hM, hS, hS', ← hAeq]
-      have hSpos : 0 < (s.drop (d + 1)).prod := Nat.pos_of_ne_zero (by simpa [List.tail_cons] using hs)
-      have hM_eq : (s.eraseIdx d).prod = (s.take d).prod * (s.drop (d + 1)).prod :=
-        ProdEraseIdx.eq.MulProdS s d
-      have hP : s.prod = (s.take d).prod * (n :: s)[d + 1]'hlen * (s.drop (d + 1)).prod := by
-        rw [← List.prod_take_mul_prod_drop s d, List.drop_eq_getElem_cons hd]
-        simp only [List.prod_cons, List.getElem_cons_succ]
-        rw [Nat.mul_assoc]
-      set q : ℕ := (k : ℕ) / (s.eraseIdx d).prod
-      set r : ℕ := (k : ℕ) % (s.eraseIdx d).prod
-      set p : ℕ := r / (s.drop (d + 1)).prod
-      set suf : ℕ := r % (s.drop (d + 1)).prod
-      have hsuf_lt : suf < (s.drop (d + 1)).prod := r.mod_lt hSpos
-      have h1 : (s.eraseIdx d).prod * q + r = (k : ℕ) :=
-        (k : ℕ).div_add_mod (s.eraseIdx d).prod
-      have h2 : (s.drop (d + 1)).prod * p + suf = r :=
-        r.div_add_mod (s.drop (d + 1)).prod
-      have hk_eq : (k : ℕ) =
-          (q * (s.take d).prod + p) * (s.drop (d + 1)).prod + suf :=
-        calc
-          _ = (s.eraseIdx d).prod * q + r := h1.symm
-          _ = (s.take d).prod * (s.drop (d + 1)).prod * q + ((s.drop (d + 1)).prod * p + suf) := by
-            rw [hM_eq, h2]
-          _ = (q * (s.take d).prod + p) * (s.drop (d + 1)).prod + suf := by ring
-      have hdiv : (k : ℕ) / (s.drop (d + 1)).prod = q * (s.take d).prod + p := by
-        rw [hk_eq, Nat.add_comm, Nat.add_mul_div_right _ _ hSpos,
-          Nat.div_eq_of_lt hsuf_lt, _root_.zero_add]
-      have hmod : (k : ℕ) % (s.drop (d + 1)).prod = suf := by
-        rw [hk_eq, Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hsuf_lt]
-      rw [hdiv, hmod, hP]
-      ring
-  else
-    rw [dite_eq_right (by simp [hd] : ¬ d + 1 < (n :: s).length)]
-    rw [NDArray.sum.eq_1]
-    rw [dite_eq_right (by simp [List.tail_cons, hd] : ¬ d < (n :: s).tail.length)]
-    dsimp only
-    simp only [NDArray.toVector]
-    have herase : s.eraseIdx d = s := List.eraseIdx_of_length_le (Nat.le_of_not_lt hd)
-    have herase' : (n :: s).eraseIdx (d + 1) = n :: s := by
-      rw [List.eraseIdx_cons_succ, herase]
-    have hMval : ((n :: s).tail.eraseIdx d).prod = s.prod := by
-      simp [List.tail_cons, herase]
-    have hprod : ((n :: s).eraseIdx (d + 1)).prod = n * s.prod := by
-      rw [herase']
-      rfl
-    if hs0 : s.prod = 0 then
-      have hk : (k : ℕ) < n * s.prod := Nat.lt_of_lt_of_le k.isLt (Nat.le_of_eq hprod)
-      simp [hs0] at hk
-    else
-      simp only [hMval, Fin.val_cast]
-      apply congrArg (fun y : α => y + 0)
-      apply congrArg X.data
-      apply Fin.ext
-      simp only [Fin.val_cast]
-      have h := (k : ℕ).div_add_mod s.prod
-      rw [Nat.mul_comm] at h
-      omega
+  have size (t : List ℕ) (a : ℕ) :
+    (t.take a).prod * ((t.drop a).drop 1).prod = (t.eraseIdx a).prod := by simp; grind
+  unfold NDArray.OfVector NDArray.sum Function.sumAxis
+  dsimp only [Function.flatten, Function.map, List.tail_cons, NDArray.toVector]
+  rw [GetCast.eq.Get.of.Eq.fun (size (n :: s) (d + 1)), GetCast.eq.Get.of.Eq.fun (size s d)]
+  unfold Function.flatten Function.map
+  have eval_sum {m : ℕ} (rows : List (Fin m → α)) (j : Fin m) :
+    rows.sum j = (rows.map (· j)).sum := by
+    induction rows with
+    | nil => rfl
+    | cons row rows ih => simp [ih]
+  dsimp only
+  erw [eval_sum, eval_sum, List.map_ofFn, List.map_ofFn]
+  apply congrArg List.sum
+  apply congrArg List.ofFn
+  funext a
+  apply congrArg X.data
+  apply Fin.ext
+  simp only [finProdFinEquiv, Equiv.symm, Equiv.coe_fn_mk,
+    Fin.divNat, Fin.modNat, Fin.val_cast, List.drop_succ_cons]
+  let b := ((s.drop d).drop 1).prod
+  let q := k.val / (s.eraseIdx d).prod
+  let r := k.val % (s.eraseIdx d).prod
+  have hk : k.val = r + b * ((s.take d).prod * q) := by
+    rw [← Nat.mul_assoc, Nat.mul_comm b, size]
+    exact (Nat.mod_add_div _ _).symm
+  have hb : 0 < b := by
+    by_contra! h
+    have ht := k.isLt
+    change k.val < n * (s.eraseIdx d).prod at ht
+    rw [← size s d, show ((s.drop d).drop 1).prod = 0 from Nat.eq_zero_of_le_zero h] at ht
+    simp at ht
+  have hd : k.val / b = r / b + (s.take d).prod * q := by
+    conv_lhs => rw [hk, Nat.add_mul_div_left _ _ hb]
+  have hm : k.val % b = r % b := by
+    conv_lhs => rw [hk, Nat.add_mul_mod_self_left]
+  rw [hd, hm]
+  change r % b + b * a.val + (s.drop d).prod * (r / b + (s.take d).prod * q) =
+    q * s.prod + (r % b + b * a.val + (s.drop d).prod * (r / b))
+  rw [← List.prod_take_mul_prod_drop s d]
+  ring
 
 
 -- created on 2025-06-27
--- updated on 2026-12-28
+-- updated on 2026-12-29

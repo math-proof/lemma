@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyProve3.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.rc_core.Part2
 open Finset

@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.Inequalities.IncreasingEvent
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part4
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerClose
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.LindebergTree.Part5
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerClose
 public import Theorem.StatisticalMechanics.Code.OSSS.RevealmentTranslation
 public import Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom

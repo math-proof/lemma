@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
+import all Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part5
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.FKTrihexDuality
 public import Def.StatisticalMechanics.Code.FK.TriHexCriticalReduction.Part5
@@ -111,7 +113,7 @@ theorem triHexCriticalPolynomials_one_of_starTriangle_of_dualThreshold
     hpcTri.1 hpcTri.2 (by norm_num)
   rw [hdual] at hproduct
   have hy : fkEdgeOdds pcTri ≠ 0 :=
-    div_ne_zero (ne_of_gt hpcTri.1) (by linarith [hpcTri.2])
+    div_ne_zero (ne_of_gt hpcTri.1) (sub_pos.mpr hpcTri.2).ne'
   exact ⟨htri, hexagonalFKCritical_of_dual_triangular hy hproduct htri⟩
 
 end PeriodicPlanar

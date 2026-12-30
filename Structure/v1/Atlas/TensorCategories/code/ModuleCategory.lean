@@ -64,4 +64,6 @@ structure ModuleNatTrans
     toNatTrans.app (X ⊗ᵐ N) ≫ (G.strIso X N).hom =
       (F.strIso X N).hom ≫ X ◁ᵐ (toNatTrans.app N)
 
+attribute [reassoc] ModuleNatTrans.compatibility
+
 end CategoryTheory

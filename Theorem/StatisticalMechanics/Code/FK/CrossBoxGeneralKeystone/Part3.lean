@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part4
+import all Def.StatisticalMechanics.Code.FK.CrossBoxGeneralKeystone
+import all Def.StatisticalMechanics.Code.FK.CrossBoxGeneralKeystone.Part2
+import all Def.StatisticalMechanics.Code.FK.FKWiredDomainMonotone
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKDisjointBoxReduce.Part2
 public import Theorem.StatisticalMechanics.Code.FK.DisjointGraphFactorizeClose.Part2
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
@@ -62,7 +68,7 @@ theorem cbk_shifted_realised {N r : ℕ} (v : Site d) (hv : flc_vrad v ≤ r)
 
 
 theorem cbk_innerEdgeLE_eq {N r : ℕ} (h : N ≤ N + r) :
-    (Set.range (innerEdgeLE d h)) = Set.range (ocd_innerEdge (boxVertInclLE d h)) := rfl
+    (Set.range (innerEdgeLE d h)) = Set.range (ocd_innerEdge (boxVertInclLE d h)) := by rfl
 
 
 theorem cbk_shiftBoxVert_not_inner {N r : ℕ} (i₀ : Fin d) {hv : flc_vrad (cbk_shiftVec i₀ N) ≤ r}

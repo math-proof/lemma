@@ -26,6 +26,7 @@ def sctBoxOrigin (d n : ℕ) : sctBox d n :=
   ⟨fun _ => 0, by intro i; simp⟩
 
 
+@[expose]
 def sctTranslatedBox (d n : ℕ) (y : Site d) : Set (Site d) :=
   (fun z : Site d => z - y) '' box d n
 

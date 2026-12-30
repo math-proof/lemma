@@ -58,16 +58,12 @@ noncomputable def CWComplex.SkeletonHomology.skelPairHomologyMap
   (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).map
     (CWComplex.SkeletonHomology.skelPairRelativeChainMap k m)
 
-/-- Every relative cycle of the pair `(X, X_k)` lifts to a relative cycle of some pair
+/- Every relative cycle of the pair `(X, X_k)` lifts to a relative cycle of some pair
 `(X_m, X_k)` with `k ≤ m`, since singular chains are supported on compact (hence
 finite-skeleton) subsets. -/
 
-namespace CWComplex.SkeletonHomology
-
-/-- **Proposition 16.2.** Combined statement: `H_q(X_k) = 0` for `k < q`, and the
+/- **Proposition 16.2.** Combined statement: `H_q(X_k) = 0` for `k < q`, and the
 inclusion induces an isomorphism `H_q(X_k) → H_q(X)` for `k > q`. -/
-
-end CWComplex.SkeletonHomology
 
 namespace CWHomology
 

@@ -18,8 +18,8 @@ private lemma main
   (X : Tensor α (s ++ [m, n]))
   (Y : Tensor α (s' ++ [n, k])) :
 -- imply
-  let Xs : List.Vector (Tensor α (s ++ [m, n]).tail) s[0] := cast (by rw [HeadD.eq.Get_0.of.GtLength_0 (by grind), TailAppend.eq.AppendTail.of.GtLength_0 (by grind), GetAppend.eq.Get.of.GtLength (by grind)]) X.toVector
-  let Ys : List.Vector (Tensor α (s' ++ [n, k]).tail) s[0] := cast (by rw [HeadD.eq.Get_0.of.GtLength_0 (by grind), TailAppend.eq.AppendTail.of.GtLength_0 (by grind), GetAppend.eq.Get.of.GtLength (by grind), ← h_0]) Y.toVector
+  let Xs : List.Vector (Tensor α (s ++ [m, n]).tail) s[0] := cast (by rw [HeadD.eq.Get_0.GtLength_0 (by grind), TailAppend.eq.AppendTail.of.GtLength_0 (by grind), GetAppend.eq.Get.of.GtLength (by grind)]) X.toVector
+  let Ys : List.Vector (Tensor α (s' ++ [n, k]).tail) s[0] := cast (by rw [HeadD.eq.Get_0.GtLength_0 (by grind), TailAppend.eq.AppendTail.of.GtLength_0 (by grind), GetAppend.eq.Get.of.GtLength (by grind), ← h_0]) Y.toVector
   X.matmul Y (by grind) ≃ Tensor.OfVector (List.Vector.map₂ (fun X Y => Tensor.matmul (cast (congrArg (Tensor α) (show (s ++ [m, n]).tail = s.tail ++ [m, n] by grind)) X) (cast (congrArg (Tensor α) (show (s' ++ [n, k]).tail = (s'.tail ++ [n, k]) by grind)) Y) (by grind)) Xs Ys) := by
 -- proof
   have h_pos := h
@@ -95,8 +95,8 @@ private lemma ndarray
   (X : NDArray α (s ++ [m, n]))
   (Y : NDArray α (s' ++ [n, k])) :
 -- imply
-  let Xs : Fin s[0] → NDArray α (s ++ [m, n]).tail := cast (by rw [HeadD.eq.Get_0.of.GtLength_0 (by grind), TailAppend.eq.AppendTail.of.GtLength_0 (by grind), GetAppend.eq.Get.of.GtLength (by grind)]) X.toVector
-  let Ys : Fin s[0] → NDArray α (s' ++ [n, k]).tail := cast (by rw [HeadD.eq.Get_0.of.GtLength_0 (by grind), TailAppend.eq.AppendTail.of.GtLength_0 (by grind), GetAppend.eq.Get.of.GtLength (by grind), ← h_0]) Y.toVector
+  let Xs : Fin s[0] → NDArray α (s ++ [m, n]).tail := cast (by rw [HeadD.eq.Get_0.GtLength_0 (by grind), TailAppend.eq.AppendTail.of.GtLength_0 (by grind), GetAppend.eq.Get.of.GtLength (by grind)]) X.toVector
+  let Ys : Fin s[0] → NDArray α (s' ++ [n, k]).tail := cast (by rw [HeadD.eq.Get_0.GtLength_0 (by grind), TailAppend.eq.AppendTail.of.GtLength_0 (by grind), GetAppend.eq.Get.of.GtLength (by grind), ← h_0]) Y.toVector
   X.matmul Y (by grind) ≃ NDArray.OfVector (Function.map₂ Xs (fun X Y => NDArray.matmul (cast (congrArg (NDArray α) (show (s ++ [m, n]).tail = s.tail ++ [m, n] by grind)) X) (cast (congrArg (NDArray α) (show (s' ++ [n, k]).tail = (s'.tail ++ [n, k]) by grind)) Y) (by grind)) Ys) := by
 -- proof
   simp

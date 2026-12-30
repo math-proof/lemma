@@ -69,7 +69,7 @@ private lemma main
     ·
       by_contra h_inf
       have h_inf := InfiniteAdd.of.Infinite.NotInfinite (NotInfinite.of.Infinitesimal h_ab) h_inf
-      have := EqSt_0.of.Infinite h_inf
+      have := EqStdPart_0 h_inf
       linarith
   ·
     apply NotInfiniteAdd.of.NotInfinite

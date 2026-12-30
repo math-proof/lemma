@@ -9,9 +9,11 @@ public import Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part24
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section16
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 800000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean -/
 /-
@@ -36,7 +38,7 @@ noncomputable def prevSkeleton (n : ℕ) : Set X :=
   | 0 => ∅
   | k + 1 => ↑(skeleton X k)
 
-/-- The cellular chain group `C_n(X)` is isomorphic to the relative singular homology
+/- The cellular chain group `C_n(X)` is isomorphic to the relative singular homology
 `H_n(X_n, X_{n-1})` of the CW-pair (Definition 16.1 of Miller). -/
 
 end SkeletonPair
@@ -57,7 +59,7 @@ variable [Topology.CWComplex (Set.univ : Set X)]
 /-- The continuous inclusion of the `k`-skeleton `X_k ↪ X`, viewed as a morphism in `TopCat`. -/
 def skeletonInclusion (k : ℕ) :
     TopCat.of ↥(CWComplex.skeleton X k : Set X) ⟶ TopCat.of X :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
 
 /-- The map on singular homology `H_q(X_k) → H_q(X)` induced by the inclusion of the
 `k`-skeleton. -/
@@ -71,7 +73,7 @@ def skeletonHomologyMap (q k : ℕ) :
 def skeletonStepInclusion (k : ℕ) :
     TopCat.of ↥(CWComplex.skeleton X k : Set X) ⟶
     TopCat.of ↥(CWComplex.skeleton X (k + 1) : Set X) :=
-  ⟨Set.inclusion (Topology.RelCWComplex.skeleton_mono (by norm_cast; omega)),
+  TopCat.ofHom ⟨Set.inclusion (Topology.RelCWComplex.skeleton_mono (by norm_cast; omega)),
    continuous_inclusion _⟩
 
 /-- The map on singular homology `H_q(X_k) → H_q(X_{k+1})` induced by the one-step

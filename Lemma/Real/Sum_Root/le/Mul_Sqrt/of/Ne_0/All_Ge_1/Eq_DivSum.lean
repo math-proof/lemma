@@ -3,7 +3,7 @@ import Lemma.Real.Sum_Sqrt.le.SqrtMul_Sum.of.All_Ge_0
 import Lemma.Nat.Le.of.Le.Le
 import Lemma.Nat.Mul.of.Eq
 import Lemma.Nat.Mul_Mul
-import Lemma.Finset.Sum.ge.Zero.of.All_Ge_0
+import Lemma.Finset.GeSum.All_Ge_0
 import Lemma.Rat.LeDivS.of.Le.Gt_0
 import Lemma.Nat.Gt_0.of.Ne_0
 import Lemma.Nat.EqDivMul.of.Ne_0
@@ -26,7 +26,7 @@ private lemma main
     intro t i h
     apply Root_Add_2.le.Sqrt.of.Ge_1 h
   have := All.All.All_Imp.bin this h₁
-  have h_Le := LeSumS.of.All_Le this
+  have h_Le := LeSumS.All_Le this
   have : ∀ t : ℝ, t ≥ 1 → t ≥ 0 := by
     intro t h
     linarith
@@ -40,7 +40,7 @@ private lemma main
   rw [Mul_Mul.comm] at h_Le
   rw [Mul.eq.Square] at h_Le
   rw [mul_comm] at h_Le
-  have := Sum.ge.Zero.of.All_Ge_0 h_Ge_0
+  have := GeSum.All_Ge_0 h_Ge_0
   have h_n : (n : ℝ) > 0 := by
     simp
     apply Gt_0.of.Ne_0 h₀

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc7core.Part3
+import all Def.StatisticalMechanics.Code.Walls.rc9core
 public import Theorem.StatisticalMechanics.Code.Walls.rc8core.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.Reimer.Part3
 public import Def.StatisticalMechanics.Code.Walls.rc9core

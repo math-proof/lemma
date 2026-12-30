@@ -178,22 +178,14 @@ export class LeanRightarrow extends LeanBinary {
         stmt.echo();
         if (token.length && stmt instanceof L.LeanStatements) {
             const {indent, level} = stmt.args[0];
-            let payload;
-            if (token.length > 1) {
-                payload = new L.LeanArgsCommaSeparated(
-                    token.map((arg) => {
-                        const c = arg.clone();
-                        c.indent = indent;
-                        c.level = level;
-                        return c;
-                    }),
-                    indent,
-                    level
-                );
-            } else {
-                const [only] = token;
-                payload = only;
-            }
+            // Echo stamps its own line without moving the original pattern binders.
+            const args = token.map((arg) => {
+                const copy = arg.clone();
+                copy.indent = indent;
+                copy.level = level;
+                return copy;
+            });
+            const payload = args.length === 1 ? args[0] : new L.LeanArgsCommaSeparated(args, indent, level);
             stmt.unshift(new L.LeanTactic('echo', payload, indent, level));
         }
     }

@@ -18,7 +18,8 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Structure.Combinatorics.SimpleGraph.FleischnerStrong.Part8
+public import Def.Combinatorics.SimpleGraph.FleischnerStrong.Part31
+public import Structure.SimpleGraph.EdgeIndexedMultigraph.CyclicCircuit.Nat.Lt0Size.FunctionFinSize.FunctionFinSize.All_EqEnds_Edge.BijectiveEdge
 
 
 public section

@@ -26,6 +26,7 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
+@[expose]
 def bc64_starE (i j : Fin 4) : Prop := (i = 0 ∧ j ≠ 0) ∨ (j = 0 ∧ i ≠ 0)
 
 end StatMech.Walls

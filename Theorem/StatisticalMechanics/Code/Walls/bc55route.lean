@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BoxMergeFreeMenger
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc54coarse
 public import Theorem.StatisticalMechanics.Code.Walls.bc49finiteenergy

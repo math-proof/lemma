@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.TensorCategories.code.InvertibleObjects
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.TensorCategories.code.InvertibleObjects
 open CategoryTheory MonoidalCategory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [zigzag_inv_eval_coeval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InvertibleObjects.lean)
 -/
 @[path]
-private lemma zigzag_inv_eval_coeval_eq
+private lemma main
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -41,4 +44,11 @@ private lemma zigzag_inv_coeval_eval_eq
   apply CategoryTheory.zigzag_inv_coeval_eval X
 
 
+/--
+[zigzag_inv_eval_coeval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/InvertibleObjects.lean)
+-/
+public abbrev Category.Atlas.v1.TensorCategories.code.InvertibleObjects.zigzag_inv_eval_coeval_eq := @_root_.main
+
+
 -- created on 2026-10-23
+-- updated on 2026-12-29

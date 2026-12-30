@@ -4,6 +4,7 @@ import Instance.Coe.Int.Nat
 import Instance.Coe.FunctionFin_Function.Matrix_Fin
 import Lemma.Matrix.Dot.eq.Fun_MulGetS
 import Lemma.Matrix.Add.eq.Fun_Add_Get
+import Def.Tensor.Tensor
 import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
 import Instance.GetElem.MatrixFin.Nat.Function.Fun_Lt
 import Instance.Dot.FunctionFin.Matrix_Fin.FunctionFin
@@ -35,7 +36,7 @@ private lemma main
     [j < n] «w^K»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   let V' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n] «w^V»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ ^ (n × n)).softmax[:, _] : ℝ ^ (n × 1 × n)) ⬝ ((V : ℝ ^ (n × n × d_z)) + (V' : ℝ ^ (n × n × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) =
+  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + (K'ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ ^ (n × n)).softmax[:, _] : ℝ ^ [n × 1 × n]) ⬝ ((V : ℝ ^ [n × n × d_z]) + (V' : ℝ ^ [n × n × d_z])) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) =
     [i < n] ((Q[i] ⬝ (Kᵀ + K'[i]ᵀ)).softmax ⬝ (V + V'[i])) := by
 -- proof
   intro K' V'
@@ -61,7 +62,7 @@ private lemma indexed
     [j < n] «w^K»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   let V' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n] «w^V»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ ^ (n × n)).softmax[:, _] : ℝ ^ (n × 1 × n)) ⬝ ((V : ℝ ^ (n × n × d_z)) + (V' : ℝ ^ (n × n × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) =
+  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + (K'ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ ^ (n × n)).softmax[:, _] : ℝ ^ [n × 1 × n]) ⬝ ((V : ℝ ^ [n × n × d_z]) + (V' : ℝ ^ [n × n × d_z])) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) =
     [i < n] ((Q[i] ⬝ (Kᵀ + K'[i]ᵀ)).softmax ⬝ (V + V'[i])) := by
 -- proof
   intro K' V'
@@ -71,4 +72,4 @@ private lemma indexed
 
 
 -- created on 2021-01-03
--- updated on 2026-12-28
+-- updated on 2026-12-30

@@ -59,44 +59,30 @@ private lemma ndarray
 -- imply
   (X.map f).sum i = (X.sum i).map f := by
 -- proof
-  have h_f0 : f 0 = 0 := by
-    have h := h_f 0 0
-    simp only [_root_.zero_add] at h
-    apply add_left_cancel (a := f 0)
-    rw [← h]
-    simp
-  have hgo_map : ∀ (k : ℕ) (g : Fin k → α),
-      NDArray.sum.go k (f ∘ g) = f (NDArray.sum.go k g) := by
-    intro k
+  have hf0 : f 0 = 0 := by simpa using (h_f 0 0).symm
+  have reduce {m : ℕ} (k : ℕ) (g : Fin k → Fin m → α) (j : Fin m) :
+    (List.ofFn fun a b => f (g a b)).sum j = f ((List.ofFn g).sum j) := by
     induction k with
-    | zero =>
-      intro g
-      exact h_f0.symm
+    | zero => simp [hf0]
     | succ k ih =>
-      intro g
-      let g' (a : Fin k) : α := g ⟨a.val + 1, Nat.succ_lt_succ a.isLt⟩
-      have ih' := ih g'
-      simp only [Function.comp_def] at ih'
-      simp only [NDArray.sum.go.eq_2, Function.comp_apply]
-      rw [ih']
-      exact (h_f _ _).symm
+      rw [List.ofFn_succ, List.ofFn_succ, List.sum_cons, List.sum_cons, Pi.add_apply,
+        Pi.add_apply, h_f]
+      exact congrArg (_ + ·) (ih (fun a => g a.succ))
+  have transport {a b : ℕ} (e : a = b) (x : Fin a → α) (y : Fin a → β)
+    (hx : (Fin a → α) = (Fin b → α)) (hy : (Fin a → β) = (Fin b → β))
+    (hxy : ∀ j, y j = f (x j)) (j : Fin b) :
+    cast hy y j = f (cast hx x j) := by
+    subst b
+    exact hxy j
   apply congrArg NDArray.mk
   funext j
   change ((X.map f).sum i).data j = f ((X.sum i).data j)
-  rw [NDArray.sum.eq_1, NDArray.sum.eq_1]
-  if hdim : i < s.length then
-    rw [dite_eq_left hdim, dite_eq_left hdim]
-    dsimp only
-    if hs : List.prod (s.drop (i + 1)) = 0 then
-      simpa only [dite_eq_left hs] using h_f0.symm
-    else
-      rw [dite_eq_right hs, dite_eq_right hs]
-      exact hgo_map _ _
-  else
-    rw [dite_eq_right hdim, dite_eq_right hdim]
-    simp only [NDArray.map]
-    rw [h_f, h_f0, _root_.add_zero]
+  unfold NDArray.sum Function.sumAxis
+  dsimp only
+  refine transport (by simp; grind) _ _ _ _ (fun k => ?_) j
+  unfold Function.flatten Function.map
+  exact reduce _ _ _
 
 
 -- created on 2026-08-08
--- updated on 2026-12-14
+-- updated on 2026-12-29

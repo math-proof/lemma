@@ -20,22 +20,3 @@ public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import Def.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part5
 public import Structure.Integrable.All_Eq_0
-public section
-
-set_option autoImplicit false
-set_option allowUnsafeReducibility true
-
-open DifferentialFormSpace SymplecticLinearAlgebra
-
-
-attribute [local reducible, instance] IsContractible.ambientAddCommGroup IsContractible.ambientModule
-
-
-section Submanifold_Mathlib
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-end Submanifold_Mathlib

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.DisjointOccurrence.Part2
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerCompression
+import all Def.StatisticalMechanics.Code.Walls.rmr_cylinderwitness
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_minimalwitnessencoded
 public import Structure.StatisticalMechanics.Code.Walls.rc5_minimalwitnessencoded
 open Finset

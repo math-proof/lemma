@@ -36,7 +36,7 @@ private lemma main
   else
     simp at h_i
     rw [EqEraseIdx.of.LeLength h_i]
-    repeat rw [Drop.eq.Nil.of.LeLength (by linarith)]
+    repeat rw [EqDrop.LeLength (by linarith)]
 
 
 -- created on 2025-10-03

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc69count
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc69count.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount

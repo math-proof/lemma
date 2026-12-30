@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc4_occursrestrictwitness.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_core.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
 public import Theorem.StatisticalMechanics.Code.Walls.rc2_slabimgeqinter.Part3
@@ -25,7 +26,7 @@ variable {α : Type*}
 
 
 @[simp] theorem pocRestrict_apply (k : ConfigSpace α × ConfigSpace α) (ω : ConfigSpace α)
-    (s : DifferSub k) : pocRestrict k ω s = ω s.1 := rfl
+    (s : DifferSub k) : pocRestrict k ω s = ω s.1 := by rfl
 
 
 end StatMech.Walls

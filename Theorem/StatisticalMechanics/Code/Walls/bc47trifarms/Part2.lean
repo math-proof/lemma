@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
@@ -33,10 +35,10 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
-theorem bc47_armEdge_zero : bc47_armEdge 0 = s(bc47_x, bc47_a1) := rfl
+theorem bc47_armEdge_zero : bc47_armEdge 0 = s(bc47_x, bc47_a1) := by rfl
 
-theorem bc47_armEdge_one : bc47_armEdge 1 = s(bc47_x, bc47_a2) := rfl
+theorem bc47_armEdge_one : bc47_armEdge 1 = s(bc47_x, bc47_a2) := by rfl
 
-theorem bc47_armEdge_two : bc47_armEdge 2 = s(bc47_x, bc47_a3) := rfl
+theorem bc47_armEdge_two : bc47_armEdge 2 = s(bc47_x, bc47_a3) := by rfl
 
 end StatMech.Walls

@@ -96,7 +96,8 @@ public import Theorem.Fin.All_AreNatIsoOnGenInfCharAndAll_Any_And_All_EqObjAndIs
 public import Lemma.Ideal.Any_EqLengthAndAsIdealLast.of.EqLength.Ker.eq.Bot
 public import Lemma.Submodule.IsSemisimpleEndSub_SMul_Id.IsSemisimpleEnd
 public import Structure.v1.Atlas.LieGroups.code.Corollary30_20
-public import Structure.v1.Atlas.LieGroups.code.CoxeterTheory.Part2
+public import Def.v1.Atlas.LieGroups.code.CoxeterTheory
+public import Structure.SimpleRootData.FunctionW_Function𝔥.All_InSimpleRoot_PosRootsRd.All_InSimpleRoot_AllRootsRs.All_EqReflectionRsSimpleRoot_ΙCompat.All_ImpEqS
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.GroupTheory.GroupAction.Basic

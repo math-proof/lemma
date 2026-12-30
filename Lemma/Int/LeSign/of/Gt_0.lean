@@ -1,4 +1,4 @@
-import Lemma.Int.EqSign_1.of.Gt_0
+import Lemma.Int.EqSign_1.Gt_0
 import Lemma.Nat.LeAdd_1.of.Lt
 open Nat Int
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   sign d ≤ d := by
 -- proof
-  have := EqSign_1.of.Gt_0 h
+  have := EqSign_1.Gt_0 h
   rw [this]
   have := Ge_Add_1.of.Gt h
   simp_all

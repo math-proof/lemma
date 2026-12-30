@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part2
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part2
@@ -469,7 +470,7 @@ theorem latE_linearIndependent : LinearIndependent ℝ (latE K I) := by
   have h := (fractionalIdealLatticeBasis K I).linearIndependent
   have h' := h.map' (euclidean.toMixed K).symm.toLinearMap
     (LinearEquiv.ker _)
-  exact h'.comp _ (eI K I).symm.injective
+  exact h'.comp (eI K I).symm (eI K I).symm.injective
 
 theorem fILB_linearIndependent_int :
     LinearIndependent ℤ (⇑(fractionalIdealLatticeBasis K I)) :=

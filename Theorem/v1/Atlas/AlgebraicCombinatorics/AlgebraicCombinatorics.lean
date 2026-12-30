@@ -32,7 +32,7 @@ public import Def.v1.Atlas.AlgebraicCombinatorics.code.BooleanSperner
 public import Def.v1.Atlas.AlgebraicCombinatorics.code.BooleanUpDown
 public import Def.v1.Atlas.AlgebraicCombinatorics.code.CirculantHadamard
 public import Abbrev.v1.Atlas.AlgebraicCombinatorics.code.GroupActions
-public import Instance.v1.Atlas.AlgebraicCombinatorics.code.HasseWalkFormula.Part2
+public import Instance.Finite.UpWalkType
 public import Theorem.v1.Atlas.AlgebraicCombinatorics.code.HasseWalks
 public import Def.v1.Atlas.AlgebraicCombinatorics.code.InvariantPreserve
 public import Def.v1.Atlas.AlgebraicCombinatorics.code.NormalOrderCoeff.Part2

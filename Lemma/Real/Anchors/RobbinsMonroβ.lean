@@ -1,7 +1,7 @@
 import Lemma.Real.Anchors.StrictMonoTime
 import Lemma.Real.Anchors.T.le.β
 import Lemma.Real.Anchors.β.le.AddT_GetSub1TimeAdd1
-import Lemma.Finset.SumIco_SumIco.eq.SumIco.of.Monotone.Le
+import Lemma.Finset.Sum.Monotone.Le
 import Lemma.Real.Anchors.Time0.eq.Zero
 open Finset
 
@@ -20,7 +20,7 @@ private lemma main
     omega
   refine ⟨hpos, ?_, ?_⟩
   · refine (anc.hα.sum.comp (Real.Anchors.StrictMonoTime (anc := anc)).tendsto_atTop).congr fun n => ?_
-    have h := Finset.SumIco_SumIco.eq.SumIco.of.Monotone.Le (Nat.zero_le n) (Real.Anchors.StrictMonoTime (anc := anc)).monotone α
+    have h := Finset.Sum.Monotone.Le (Nat.zero_le n) (Real.Anchors.StrictMonoTime (anc := anc)).monotone α
     simp only [Function.comp, range_eq_Ico, (Real.Anchors.Time0.eq.Zero anc)] at h ⊢
     exact h.symm
   · exact Summable.of_nonneg_of_le (fun n => sq_nonneg _)

@@ -10,10 +10,13 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Structure.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part3
+public import Theorem.v1.Atlas.Buildings.code.Building.Infinity
+public import Def.v1.Atlas.Buildings.code.Building.InfinityConstruction.Part5
+public import Structure.AffineBuilding.SphericalSimplicialComplex.BuildingAtInfinity_Md.IsSphericalBuilding_Md.IsSimplicialComplex
 public import Def.v1.Atlas.Buildings.code.Building.Labels
 public import Mathlib.Data.NNReal.Basic
-public import Structure.v1.Atlas.Buildings.code.Building.InfinityMaps.Part3
+public import Def.v1.Atlas.Buildings.code.Building.InfinityConstruction
+public import Structure.AffineBuilding.InfinityLabelling.FunctionSimplexAtInfinity_MdFinset.All_Function_Imp_SubsetLabelMapS
 
 @[expose] public section
 

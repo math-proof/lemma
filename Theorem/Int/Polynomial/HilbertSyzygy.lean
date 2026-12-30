@@ -257,9 +257,6 @@ public theorem hs_equiv_tmul {R : Type u} [CommRing R] {N : Type v}
     simp [Finsupp.single_apply]
   rw [hls, ← Polynomial.monomial_one_right_eq_X_pow,
     PolynomialModule.monomial_smul_single, add_zero, one_smul]
-section hs_char
-variable {R : Type u} [CommRing R] {N : Type v}
-  [AddCommGroup N] [Module R[X] N] [Module R N] [IsScalarTower R R[X] N]
 
 end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
@@ -514,11 +511,12 @@ public theorem hs_polynomial_step {R : Type u} [CommRing R] [Small.{v} R] [Small
   have h3 : HasProjectiveDimensionLT (ModuleCat.of R[X] (N : Type v)) (d + 2) :=
     hS.hasProjectiveDimensionLT_X₃ (d + 1) hNLT h2
   exact h3
-attribute [local instance] RingHomInvPair.of_ringEquiv
 
 end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
+
+attribute [local instance] RingHomInvPair.of_ringEquiv
 
 /--
 [hs_ringEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)

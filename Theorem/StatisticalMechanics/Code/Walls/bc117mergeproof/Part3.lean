@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc117mergeproof.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc115severance.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc34ray.Part4

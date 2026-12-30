@@ -1,4 +1,8 @@
 module
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part15
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part23
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part25
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -40,6 +44,7 @@ private to this module.
 namespace SimpleGraph
 
 namespace Walk
+variable {V : Type*} {G : SimpleGraph V} {x : V}
 
 /-- The forward closing-edge-cut transitions are pairwise edge-disjoint. -/
 theorem forwardLastCutCycleTransition_edge_injective (c : G.Walk x x)

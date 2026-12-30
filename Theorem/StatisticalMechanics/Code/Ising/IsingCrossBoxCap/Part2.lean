@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose.Part5
+import all Def.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
+import all Def.StatisticalMechanics.Code.Ising.IsingCrossBoxCap
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.FVConsistencyProve.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.GibbsExtreme

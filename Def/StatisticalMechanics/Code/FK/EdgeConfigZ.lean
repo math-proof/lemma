@@ -42,6 +42,7 @@ section EdgeZ
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
+@[expose]
 def ecz_ClosedOff : Type _ :=
   {ω : ConfigSpace (Sym2 V) // ∀ e, e ∉ G.edgeFinset → ω e = false}
 

@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part7
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part7
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part29
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part8
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part26
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part11
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part12
+import all Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part16
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part32
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStar.Part4
 public import Def.StatisticalMechanics.Code.FrontierA.KacWardPortChainEvenPolynomial.Part12
@@ -27,7 +38,7 @@ open StatMech.Ising
     {G : SimpleGraph V} [DecidableRel G.Adj]
     (p q : KWDartPort G) :
     kwOrderedSplitEdgeProjection s(p, q) = s(p.1, q.1) := by
-  simp [kwOrderedSplitEdgeProjection]
+  rfl
 
 theorem kwOrderedSplit_external_of_projection_not_diag
     {V : Type*} [Fintype V] [DecidableEq V]
@@ -280,8 +291,6 @@ theorem kwOrderedSplit_evenPolynomial_eq
   have hFset : kwDartEdgeBitsFinset G b = F.1 :=
     kwDartEdgeBitsFinset_finset G F.1 hdata.1
   rw [hFset] at hprod
-  simpa [kwOrderedSplitEvenSubgraphEquiv,
-    kwActualEvenSubgraphEquivBits, kwOriginalEvenBitsEquivOrderedSplit,
-    kwActualOrderedSplitEvenEquivBits, Equiv.trans_apply, b, y] using hprod.symm
+  exact hprod.symm
 
 end StatMech.FrontierA

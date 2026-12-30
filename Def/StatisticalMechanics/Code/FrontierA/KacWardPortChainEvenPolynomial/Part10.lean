@@ -22,6 +22,7 @@ open Finset SimpleGraph
 open StatMech.Ising
 
 
+@[expose]
 def KWActualEvenSubgraph
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :=

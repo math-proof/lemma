@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCutParity.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaBound.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching

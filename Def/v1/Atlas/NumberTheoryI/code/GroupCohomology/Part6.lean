@@ -17,7 +17,10 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
-public import Abbrev.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part3
+public import Structure.v1.Atlas.NumberTheoryI.code.GroupCohomology.Part3
+public import Abbrev.GroupCohomology.Prop.Functor
+public import Abbrev.GroupCohomology.TypeMax.Type.Type
+public import Abbrev.ChainComplexDef.ChainObject_Add_1_ChainObject.Nat.ChainComplexRMod
 
 @[expose] public section
 

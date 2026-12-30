@@ -19,7 +19,7 @@ public import Def.Data.Tensor.Reshape
 public import Def.Data.Tensor.Unsqueeze
 public import Def.Data.Tensor.Repeat
 public import Notation.Data.Tensor.Permute
-public import Def.Data.Tensor.Item
+public import Def.Tensor.Type
 public import Def.Data.Tensor.Eye
 public import Def.Data.Tensor.MaskedFill
 public import Def.Data.Tensor.Tril

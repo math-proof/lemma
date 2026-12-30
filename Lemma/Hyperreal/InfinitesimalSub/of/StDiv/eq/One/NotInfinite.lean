@@ -4,7 +4,7 @@ import Lemma.Hyperreal.Infinitesimal.of.Infinitesimal.StDiv.ne.Zero
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.InfinitesimalSub.of.Infinitesimal.Infinitesimal
 import Lemma.Hyperreal.Ne_0.of.NotInfinitesimal
-import Lemma.Int.GtAbs_0.of.Ne_0
+import Lemma.Int.GtAbs_0.Ne_0
 import Lemma.Rat.Lt0Div.of.Gt_0.Gt_0
 import Lemma.Rat.LtDiv.is.Lt_Mul.of.Gt_0
 import Lemma.Rat.SubDiv.eq.DivSub.of.Ne_0
@@ -46,7 +46,7 @@ private lemma main
     have h_b_ne_0 := Ne_0.of.NotInfinitesimal h_b_eps
     rw [SubDiv.eq.DivSub.of.Ne_0 h_b_ne_0] at h_all
     rw [AbsDiv.eq.DivAbsS] at h_all
-    have h_b_ne_0 := GtAbs_0.of.Ne_0 h_b_ne_0
+    have h_b_ne_0 := GtAbs_0.Ne_0 h_b_ne_0
     calc
       _ < _ := Lt_Mul.of.LtDiv.Gt_0 h_b_ne_0 h_all
       |b| * (↑δ / ↑B) ≤ B * (↑δ / ↑B) := by

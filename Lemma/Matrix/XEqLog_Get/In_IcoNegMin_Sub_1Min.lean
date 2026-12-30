@@ -1,6 +1,7 @@
 import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
 import Lemma.Matrix.Lt0SumExpGet
-import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Defs.Part3
+import Def.ListNat.ListNat.ListNat
 import Def.Tensor.Tensor
 import Instance.Coe.Int.Nat
 import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin

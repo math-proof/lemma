@@ -1,10 +1,10 @@
-import Lemma.Int.OrAndSLe_0Ge_0.of.Ge0Mul
+import Lemma.Bool.AndLe_0Ge.ou.AndLe_0Ge.Ge0Mul
 import Lemma.Int.Ge0Sub.is.Le
 import Lemma.Int.Le0Sub.is.Ge
 import Lemma.Set.In_Icc.is.Le.Le
 import Lemma.Nat.Ge.of.Ge.Ge
 import Lemma.Nat.Eq.of.Le.Le
-open Set Nat Int
+open Set Nat Int Bool
 
 
 @[path]
@@ -18,7 +18,7 @@ private lemma main
   x ∈ Icc a b := by
 -- proof
   -- Split the proof into two parts: proving a ≤ x and x ≤ b
-  have h_Or := OrAndSLe_0Ge_0.of.Ge0Mul h₀
+  have h_Or := AndLe_0Ge.ou.AndLe_0Ge.Ge0Mul h₀
   obtain h_And | h_And := h_Or
   ·
     let ⟨h_Le, h_Ge⟩ := h_And

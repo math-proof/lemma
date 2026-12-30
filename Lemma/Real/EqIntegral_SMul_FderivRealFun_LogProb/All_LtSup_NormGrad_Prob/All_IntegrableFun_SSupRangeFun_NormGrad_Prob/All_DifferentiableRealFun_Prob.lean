@@ -1,5 +1,6 @@
 import Syntax.Order.Sup
-import Syntax.Analysis.Calculus.Gradient.Operators
+import Def.GradSugar.TermElabMExpr.Term.Term.Ident
+import Def.Delab
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Lemma.Real.SMul_FderivRealFun_LogProb.eq.FderivRealFun_Prob.All_DifferentiableRealFun_Prob
 import Lemma.Real.StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable

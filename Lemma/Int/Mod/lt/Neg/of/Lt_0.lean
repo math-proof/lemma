@@ -1,5 +1,5 @@
 import Lemma.Nat.Ne.of.Lt
-import Lemma.Int.Abs.eq.Neg.of.Lt_0
+import Lemma.Int.Abs.eq.Neg.Lt_0
 open Nat Int
 
 
@@ -14,7 +14,7 @@ private lemma main
 -- proof
   have := Ne.of.Lt h
   have := Int.emod_lt_abs (a := n) this
-  rwa [Abs.eq.Neg.of.Lt_0 h] at this
+  rwa [Abs.eq.Neg.Lt_0 h] at this
 
 
 -- created on 2025-03-20

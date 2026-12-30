@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaBound.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.GhostCurrentRep
@@ -48,7 +49,7 @@ noncomputable def ghostFreeFinsetEquiv :
       ext z
       cases z with
       | none => simp [S.2]
-      | some z => simp [T]⟩
+      | some z => simp [T]; exact Finset.mem_preimage⟩
 
 
 end Sharpness

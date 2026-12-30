@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointWalk.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralCountLaws
 public import Theorem.StatisticalMechanics.Code.Universality.HexLiteralCountLaws.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexEndpointWalk.Part2
 

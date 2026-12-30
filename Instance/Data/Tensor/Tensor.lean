@@ -1,9 +1,12 @@
 module
-public import Def.Data.Tensor.Defs.Part4
+public import Def.Data.Tensor.Defs.Part3
+public import Def.ListNat.ListNat.ListNat
 public import Def.Data.Tensor.Select
 public import Def.Data.Tensor.Resize
 public import Def.Data.Tensor.Shape
-public import Def.Data.Tensor.Sum
+public import Def.Data.Vector.Basic.Part2
+public import Init.Data.List.Nat.Prod
+public import Def.Tensor.Tensor_EraseIdx.Nat
 public import Def.Data.Tensor.Mean
 public import Def.Data.Tensor.Bmm
 public import Def.Data.Tensor.Prod
@@ -11,7 +14,7 @@ public import Def.Data.Tensor.Reshape
 public import Def.Data.Tensor.Unsqueeze
 public import Def.Data.Tensor.Repeat
 public import Notation.Data.Tensor.Permute
-public import Def.Data.Tensor.Item
+public import Def.Tensor.Type
 public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.VStack
 public import Lemma.Bool.HEq.All_HEq
@@ -22,19 +25,19 @@ public import Lemma.Nat.LtSubS_1.of.Lt.Ne_0
 public import Lemma.Nat.Ge_1.of.Gt_0
 public import Lemma.Nat.EqAddSub.of.Ge
 public import Lemma.Nat.EqAddMulDiv
-public import Lemma.Int.LtToNatAdd_Mul_DivSub1Sign_2.of.In_IcoNeg
+public import Lemma.Int.LtToNatAddMulDivSub1Sign2.In_IcoNeg
 public import Lemma.List.MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq
-public import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
+public import Lemma.List.HeadD.eq.Get_0.GtLength_0
 public import Lemma.List.LengthDrop_1.ge.Sub_1.of.GeLength.Gt_1
-public import Lemma.List.GtLength_0.of.Cons.in.CartesianProduct
-public import Lemma.List.EqCons_Tail.of.GtLength_0
+public import Lemma.List.GtLength_0.In_CartesianProduct
+public import Lemma.List.EqConsGet_0Tail.GtLength_0
 public import Lemma.List.LengthTake.gt.Zero.of.LengthTake.gt.Zero
 public import Lemma.List.EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1
 public import Lemma.List.Sub_1.lt.LengthTail.of.In_Ioo0Length
 public import Lemma.List.GetTail.eq.Get_Add_1.of.Lt_SubLength_1
 public import Lemma.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
 public import Lemma.List.GetEraseIdx.eq.Get.of.Gt.GtLength
-public import Lemma.List.In_CartesianProduct.of.In_CartesianProductCons
+public import Lemma.List.In_CartesianProduct.In_CartesianProductCons
 public import Lemma.List.Lt.of.In_CartesianProductCons
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 public import Lemma.Tensor.GtLength_0.of.GtLength_0
@@ -69,7 +72,7 @@ instance : GetElem (NDArray α s) ℕ (NDArray α s.tail) fun X i => i < X.lengt
 
 instance : GetElem (Tensor α s) ℤ (Tensor α s.tail) fun X i => i ∈ Ico (-X.length : ℤ) X.length where
   getElem := fun X i h => by
-    have := LtToNatAdd_Mul_DivSub1Sign_2.of.In_IcoNeg h
+    have := LtToNatAddMulDivSub1Sign2.In_IcoNeg h
     let i := Slice.Add_Mul_DivSub1Sign_2 X.length i
     exact X[i.toNat]
 

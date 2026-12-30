@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part9
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsing
 public import Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part9

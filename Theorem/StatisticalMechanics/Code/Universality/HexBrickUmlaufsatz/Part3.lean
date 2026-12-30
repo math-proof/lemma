@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBrickUmlaufsatz
+import all Def.StatisticalMechanics.Code.Universality.HexBrickUmlaufsatz.Part3
+import all Def.StatisticalMechanics.Code.Onsager.TurningTelescope.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Onsager.GeneralUmlaufsatz
 public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part18

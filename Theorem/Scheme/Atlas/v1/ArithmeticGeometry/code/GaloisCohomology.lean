@@ -5,7 +5,13 @@ import all Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part6
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part3
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.FieldTheory.SeparableClosure
+public import Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part9
+public import Abbrev.Type.WeierstrassCurve.Type
 
 public section
 

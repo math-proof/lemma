@@ -56,6 +56,19 @@ algebra `H`. -/
 opaque QuasiRepCat (k : Type u) [Field k]
     (H : Type u) [Ring H] [Algebra k H] [QuasiHopfAlgebra k H] : Type u := PUnit
 
+/-- The placeholder `QuasiRepCat k H` carries the terminal category structure, so that
+statements about equivalences of representation categories are well-typed. -/
+instance quasiRepCatCategory (k : Type u) [Field k]
+    (H : Type u) [Ring H] [Algebra k H] [QuasiHopfAlgebra k H] :
+    CategoryTheory.Category.{0, u} (QuasiRepCat k H) where
+  toCategoryStruct :=
+    { Hom := fun (_ _ : QuasiRepCat k H) => PUnit
+      id := fun (_ : QuasiRepCat k H) => PUnit.unit
+      comp := fun (_ _ : PUnit) => PUnit.unit }
+  id_comp := fun (_ : PUnit) => Subsingleton.elim _ _
+  comp_id := fun (_ : PUnit) => Subsingleton.elim _ _
+  assoc := fun (_ _ _ : PUnit) => Subsingleton.elim _ _
+
 end Thm_1_35_6
 
 section CocycleH2

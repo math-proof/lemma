@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCoefficientAggregation
+import all Def.StatisticalMechanics.Code.Universality.HexCoefficientAggregation.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralCountLaws
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexZConvClose.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexLiteralCountLaws.Part3

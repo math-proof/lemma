@@ -24,6 +24,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Def.v1.Atlas.DifferentialGeometry.code.Intrinsic.Part3
 public import Structure.ChristoffelSymbols.GaussBonnetTorus.RiemannianMetric.SetFunctionFin_Real.IsOpenDomain.Nonempty.FunctionFunction_RealMatrix_Fin.ContDiffOnReal.All_EqT.All_PosDef
+public import Structure.ChristoffelSymbols.AbstractGaussBonnet.RiemannianMetric2D.FunctionFunction_RealMatrix_Fin2.ContDiffReal.All_EqT.All_PosDef
 
 
 public noncomputable section
@@ -46,12 +47,6 @@ namespace AbstractGaussBonnet
 open MeasureTheory
 
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
-
-structure RiemannianMetric2D where
-  G : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ
-  smooth : ContDiff ℝ ⊤ G
-  symmetric : ∀ x, (G x)ᵀ = G x
-  posDef : ∀ x, (G x).PosDef
 
 end AbstractGaussBonnet
 end ChristoffelSymbols

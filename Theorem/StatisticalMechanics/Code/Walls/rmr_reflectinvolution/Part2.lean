@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part5
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
 public import Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution.Part2
 open Finset

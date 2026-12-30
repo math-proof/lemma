@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc6overlapsplit
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_minimalwitnessencoded
 public import Def.StatisticalMechanics.Code.Walls.rc6overlapsplit
 open Finset

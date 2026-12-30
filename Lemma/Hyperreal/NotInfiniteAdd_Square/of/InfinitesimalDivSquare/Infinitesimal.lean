@@ -50,7 +50,7 @@ private lemma main
   have h_b := Infinite.of.InfiniteSquare h_b₂
   have h := EqSt_0.of.Infinitesimal h
   have h_eq_st_add_div_square : stdPart ((a² + 1) / b² + 1) = 1 := by
-    apply EqSt.of.InfinitesimalSub
+    apply EqStdPart
     erw [EqSubAdd]
     apply InfinitesimalDiv.of.NotInfinite.Infinite _ h_b₂
     apply NotInfiniteAdd.of.NotInfinite h_a₂
@@ -62,7 +62,7 @@ private lemma main
       ·
         suffices stdPart (1 - a / b) = 1 by
           simp [this]
-        apply EqSt.of.InfinitesimalSub
+        apply EqStdPart
         erw [SubSub.eq.Neg.comm]
         apply InfinitesimalNeg.of.Infinitesimal
         apply InfinitesimalDiv.of.Infinitesimal.Infinite h_a h_b

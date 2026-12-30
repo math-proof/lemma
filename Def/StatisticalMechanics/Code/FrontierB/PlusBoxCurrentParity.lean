@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.BoundaryCurrentParity.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeBoxEvenLimit.Part6
 public import Theorem.StatisticalMechanics.Code.IsingFK.HisingBoxClose.Part3
@@ -27,7 +28,7 @@ noncomputable def boxCurrentInteriorEquiv (d n : ℕ) :
   Equiv.ofBijective
     (fun z => ⟨z.1.1, by
       have hnob : ¬ StatMech.FK.boxBoundary d (n + 1) z.1 := by
-        exact (Finset.mem_filter.mp z.2).2
+        simpa [boxCurrentInterior] using z.2
       by_contra hx
       exact hnob ((hbx_boxBoundary_succ_iff d n z.1).2 hx)⟩)
     ⟨by

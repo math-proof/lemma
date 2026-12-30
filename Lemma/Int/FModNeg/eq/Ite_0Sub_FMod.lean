@@ -1,13 +1,13 @@
-import Lemma.Int.Any_Eq_Mul.of.FMod.eq.Zero
+import Lemma.Int.Any_Eq_Mul.EqFmod
 import Lemma.Int.Neg.is.Eq
 import Lemma.Int.NegMul.eq.MulNeg
-import Lemma.Int.FMod.eq.Zero.of.Any_Eq_Mul
-import Lemma.Int.Any_Eq_AddMul.of.EqFMod
+import Lemma.Int.EqFmod.Any_Eq_Mul
+import Lemma.Int.Any_Eq_AddMul.EqFmod
 import Lemma.Int.FloorAdd.eq.Add_Floor
 import Lemma.Nat.MulAdd.eq.AddMulS
 import Lemma.Int.Sub_Add.eq.SubSub
 import Lemma.Int.Sub.is.Eq
-import Lemma.Int.FDivNegFMod.eq.Neg1.of.FMod.ne.Zero.Ne_0
+import Lemma.Int.FDivNegFmod.eq.Neg1.Ne_0.NeFmod
 open Bool Int Nat Rat
 
 
@@ -23,16 +23,16 @@ private lemma main
 -- proof
   split_ifs with h
   ·
-    have := Any_Eq_Mul.of.FMod.eq.Zero h
+    have := Any_Eq_Mul.EqFmod h
     let ⟨k, h⟩ := this
     have := Neg.of.Eq h
     rw [NegMul.eq.MulNeg] at this
     have : ∃ k, -n = k * d := by
       use -k
-    apply FMod.eq.Zero.of.Any_Eq_Mul this
+    apply EqFmod.Any_Eq_Mul this
   ·
     denote h_r : n.fmod d = r
-    have h_Any := Any_Eq_AddMul.of.EqFMod h_r
+    have h_Any := Any_Eq_AddMul.EqFmod h_r
     let ⟨q, h_Eq⟩ := h_Any
     rw [h_r] at h
     have h := Ne.of.NotEq h
@@ -62,7 +62,7 @@ private lemma main
       rw [FloorDiv.eq.FDiv]
       rw [← h_r]
       rw [← h_r] at h
-      have h_Eq := FDivNegFMod.eq.Neg1.of.FMod.ne.Zero.Ne_0 h h_d
+      have h_Eq := FDivNegFmod.eq.Neg1.Ne_0.NeFmod h h_d
       rw [h_Eq]
       ring
 

@@ -1,6 +1,6 @@
 import Lemma.Nat.Le.is.Lt.ou.Eq
 import Lemma.Nat.Le.of.Lt
-import Lemma.Int.Lt_0.of.Gt_0.Lt_0
+import Lemma.Nat.LtMul.Lt_0.Gt_0
 open Nat Int
 
 
@@ -21,7 +21,7 @@ private lemma main
     aesop
   ·
     apply Le.of.Lt
-    apply Lt_0.of.Gt_0.Lt_0 hx' h₁
+    apply LtMul.Lt_0.Gt_0 hx' h₁
 
 
 -- created on 2019-07-03

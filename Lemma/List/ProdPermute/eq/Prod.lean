@@ -1,4 +1,4 @@
-import Lemma.List.Append_DropTake.eq.Take.of.Ge
+import Lemma.List.Append_DropTake.eq.Take.Ge
 import Lemma.List.ProdPermute.eq.MulProd_ProdAppend
 import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdAppend
 import Lemma.List.ProdRotate.eq.Prod
@@ -27,7 +27,7 @@ private lemma main
     rw [ProdRotate.eq.Prod]
     repeat rw [MulProdS.eq.ProdAppend]
     rw [Append_Append.eq.AppendAppend]
-    rw [Append_DropTake.eq.Take.of.Ge (by omega)]
+    rw [Append_DropTake.eq.Take.Ge (by omega)]
     simp
 
 

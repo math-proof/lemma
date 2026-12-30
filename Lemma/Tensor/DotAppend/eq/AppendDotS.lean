@@ -1,5 +1,6 @@
 import Lemma.Tensor.Dot.eq.Stack_Sum_MulGetS
 import Lemma.Tensor.Stack.eq.AppendStackS
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 set_option maxHeartbeats 200000
 

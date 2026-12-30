@@ -13,6 +13,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Theorem.Combinatorics.Enumerative.LuckyParkingFunctions.Part9
+public import Abbrev.MetaMathlibExt.Type.Nat
 
 
 public section

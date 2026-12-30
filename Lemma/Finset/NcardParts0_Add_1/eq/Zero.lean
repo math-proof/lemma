@@ -1,4 +1,4 @@
-import Lemma.Finset.Subset_Range.of.In_Conditionset
+import Lemma.Finset.Subset_Range.In_Conditionset
 open Finset Stirling.conditionset
 
 
@@ -14,7 +14,7 @@ private lemma main
     simp only [Set.mem_image, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
     intro x hx _
     obtain ⟨a, ha⟩ := Finset.card_pos.mp (hx.2.2 0)
-    have := Subset_Range.of.In_Conditionset hx 0 ha
+    have := Subset_Range.In_Conditionset hx 0 ha
     simp at this
   rw [this, Set.ncard_empty]
 

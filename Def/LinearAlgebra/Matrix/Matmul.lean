@@ -2,7 +2,8 @@ module
 
 public import Lemma.List.Append.of.Eq
 public import Lemma.List.AppendAppend.eq.Append_Append
-public import Lemma.List.Drop.eq.ListGet.of.GtLength_0
+public import Lemma.List.Drop.eq.ListGetS.of.GeLength_2
+public import Lemma.List.Drop_SubLength_1.eq.Get_SubLength_1.GtLength_0
 public import Lemma.List.DropLast.eq.Take_SubLength_1
 public import Lemma.List.EqAppendTake__ListGet.of.GeLength_2
 public import Lemma.List.EraseIdx.eq.Append_Drop_Add_1

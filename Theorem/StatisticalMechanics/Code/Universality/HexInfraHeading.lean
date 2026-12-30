@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
@@ -130,7 +131,7 @@ theorem hexInfra_trivial_directedHalfEdge_heading (a : ℂ) (h0 : ℤ) :
   hexInfra_finalHeading_eq_of_lastVertex_of_range a h0 a h0 h0 ([] : List ℤ)
     (show (HexWalk.ofTurns a h0 []).endMid = a from trivialWalk_endMid a h0)
     (hexInfra_trivial_lastVertex a h0)
-    (le_refl _) (by rw [hexInfra_headAccum_nil]; omega)
+    (by rw [hexInfra_headAccum_nil]) (by rw [hexInfra_headAccum_nil]; omega)
     (le_refl _) (by omega)
 
 
@@ -139,7 +140,7 @@ theorem hexInfra_trivial_directedHalfEdge_turning (a : ℂ) (h0 : ℤ) :
   rw [hexInfra_det_winding_of_directedHalfEdge a h0 a h0 h0 ([] : List ℤ)
         (show (HexWalk.ofTurns a h0 []).endMid = a from trivialWalk_endMid a h0)
         (hexInfra_trivial_lastVertex a h0)
-        (le_refl _) (by rw [hexInfra_headAccum_nil]; omega) (le_refl _) (by omega)]
+        (by rw [hexInfra_headAccum_nil]) (by rw [hexInfra_headAccum_nil]; omega) (le_refl _) (by omega)]
   ring
 
 

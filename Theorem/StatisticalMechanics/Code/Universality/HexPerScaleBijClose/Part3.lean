@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexBridgeRecon
+import all Def.StatisticalMechanics.Code.Universality.HexSurgerySeams.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexPerScaleBijClose.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexPerScaleBijClose.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexW2Cut.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexW2Weight.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexSurgerySeams.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
@@ -27,7 +32,7 @@ theorem hpb_cut_wtB_sum (a : ℂ) (h0 : ℤ) (memD memB : List ℤ → Prop)
     (hDsum : Summable (fun d : {ts // memD ts} => hexSAWwt a h0 hexChiE d.1))
     (hBsum : Summable (fun b : {ts // memB ts} => hexSAWwt a h0 hexChiE b.1)) :
     (∑' b, (hpb_cut a h0 memD memB HC hDsum hBsum).wtB b)
-      = hpb_upsS a h0 hexChiE memB := rfl
+      = hpb_upsS a h0 hexChiE memB := by rfl
 
 
 theorem hpb_cut_wtγ_sum (a : ℂ) (h0 : ℤ) (memD memB : List ℤ → Prop)
@@ -35,7 +40,7 @@ theorem hpb_cut_wtγ_sum (a : ℂ) (h0 : ℤ) (memD memB : List ℤ → Prop)
     (hDsum : Summable (fun d : {ts // memD ts} => hexSAWwt a h0 hexChiE d.1))
     (hBsum : Summable (fun b : {ts // memB ts} => hexSAWwt a h0 hexChiE b.1)) :
     (∑' d, (hpb_cut a h0 memD memB HC hDsum hBsum).wtγ d)
-      = ∑' d : {ts // memD ts}, hexSAWwt a h0 hexChiE d.1 := rfl
+      = ∑' d : {ts // memD ts}, hexSAWwt a h0 hexChiE d.1 := by rfl
 
 
 theorem hpb_cut_wtγ_eq_diff (a : ℂ) (h0 : ℤ) (memA : ℕ → List ℤ → Prop) (memB : List ℤ → Prop)

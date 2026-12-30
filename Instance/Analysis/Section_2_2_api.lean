@@ -6,7 +6,6 @@ public import Abbrev.Analysis.Section_2_1_api
 public import Def.Analysis.Section_2_2
 public import Instance.LE.Nat
 public import Instance.LT.Nat
-public import Instance.DecidableRel.Le
 public import Lemma.Nat.Eq0Add
 public import Lemma.Nat.Eq_Add
 public import Lemma.Nat.EqAdd1
@@ -101,7 +100,7 @@ instance Nat.instLinearOrder : LinearOrder Nat where
         obtain ⟨k, hk⟩ := hba
         refine ⟨k++, ?_⟩
         rw [hk, ← Nat.add_succ]
-  toDecidableLE := decidableRel
+  toDecidableLE := Nat.decLe
 
 instance Nat.isOrderedAddMonoid : IsOrderedAddMonoid Nat where
   add_le_add_left a b hab c := (Nat.add_le_add_right a b c).mp hab

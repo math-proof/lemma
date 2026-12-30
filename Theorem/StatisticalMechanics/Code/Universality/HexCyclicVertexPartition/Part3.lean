@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexInfraDisplacement
+import all Def.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteRegion.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part2

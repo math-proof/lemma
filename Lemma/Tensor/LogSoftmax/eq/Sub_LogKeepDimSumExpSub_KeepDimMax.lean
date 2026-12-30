@@ -1,4 +1,4 @@
-import Lemma.List.InsertIdx.eq.Append_Cons.of.GeLength
+import Lemma.List.InsertIdx.eq.Append_Cons_Drop.GeLength
 import Lemma.List.TakeInsertIdxEraseIdx.eq.Take
 import Lemma.Vector.NeSum.All_Gt_0.Ne_0
 import Lemma.Real.EqLog1'0
@@ -40,44 +40,6 @@ private lemma ndarray_cast_fun
   rw [Subsingleton.elim P (congrArg (fun k => Fin k → α) h_s)]
   cases h_s
   rfl
-
-private lemma ndarray_go_nonneg
-  [ExpPos α]
-  [IsOrderedCancelAddMonoid α]
-  {k : ℕ}
-  {f : Fin k → α}
--- given
-  (h_f : ∀ i : Fin k, f[i] ≥ 0) :
--- imply
-  0 ≤ NDArray.sum.go k f := by
--- proof
-  induction k with
-  | zero => exact le_rfl
-  | succ k ih =>
-    exact add_nonneg (h_f ⟨0, by omega⟩)
-      (ih (f := fun i => f[(⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ : Fin (k + 1))])
-        (fun i => h_f ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩))
-
-private lemma ndarray_go_pos
-  [ExpPos α]
-  [IsOrderedCancelAddMonoid α]
-  [NeZero (k : ℕ)]
-  {f : Fin k → α}
--- given
-  (h_f : ∀ i : Fin k, f[i] > 0) :
--- imply
-  0 < NDArray.sum.go k f := by
--- proof
-  have h_k : k > 0 := Nat.pos_of_ne_zero (NeZero.ne k)
-  cases k with
-  | zero => exact absurd h_k (lt_irrefl 0)
-  | succ k =>
-    have htail : 0 ≤ NDArray.sum.go k (fun i => f[(⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ : Fin (k + 1))]) :=
-      ndarray_go_nonneg
-        (f := fun i => f[(⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ : Fin (k + 1))])
-        (fun i => le_of_lt (h_f ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩))
-    have hhead : 0 < f[(⟨0, by omega⟩ : Fin (k + 1))] := h_f ⟨0, by omega⟩
-    simpa [NDArray.sum.go] using add_pos_of_pos_of_nonneg hhead htail
 
 private lemma ndarray_keepdim_ne_zero
   [ExpPos α]
@@ -129,7 +91,7 @@ private lemma ndarray_keepdim_ne_zero
   let Y := exp X
   let C := Y.sum d
   let w := (s.eraseIdx d).insertIdx d (1 : ℕ)
-  have hdw : d < w.length := GtLengthInsertIdxEraseIdx.of.GtLength h_d 1
+  have hdw : d < w.length := Lt_LengthInsertIdxEraseIdx.GtLength h_d 1
   let dw : Fin w.length := ⟨d, hdw⟩
   have hwd : w[dw] = 1 := List.getElem_insertIdx_self hdw
   let u := w.set d (s[d] * w[dw])
@@ -156,7 +118,7 @@ private lemma ndarray_keepdim_ne_zero
       omega
     have hwi : w = s.take d ++ 1 :: s.drop (d + 1) := by
       show (s.eraseIdx d).insertIdx d 1 = s.take d ++ 1 :: s.drop (d + 1)
-      rw [InsertIdx.eq.Append_Cons.of.GeLength hlen_e 1]
+      rw [InsertIdx.eq.Append_Cons_Drop.GeLength hlen_e 1]
       rw [TakeEraseIdx.eq.Take.of.Ge (by simp)]
       rw [DropEraseIdx.eq.Drop.of.Le (by rfl)]
     have hD : (((s.eraseIdx d).insertIdx d 1).drop d).prod = suffix := by
@@ -175,16 +137,15 @@ private lemma ndarray_keepdim_ne_zero
     rw [hcomm]
     have hk_lt' : p * suffix + r < outer * suffix := hprod ▸ hk_lt
     rw [Nat.mod_eq_of_lt hk_lt']
-  have hsuf_ne : (s.drop (d + 1)).prod ≠ 0 := fun h =>
-    Nat.ne_of_gt hsuffix_pos (hsuffix ▸ h)
   have hC : 0 < C.data k := by
-    simp only [C, NDArray.sum, dite_eq_left h_d, dite_eq_right hsuf_ne]
     have : NeZero s[d] := ⟨Nat.ne_of_gt (haxis ▸ haxis_pos)⟩
-    apply ndarray_go_pos
-    ·
-      intro a
-      rw [DataExp.eq.ExpData.ndarray]
-      exact GtExp_0 _
+    unfold C
+    rw [DataSum.eq.Sum_DataSelect.ndarray (d := ⟨d, h_d⟩), Finset.sum_apply]
+    refine Finset.sum_pos ?_ Finset.univ_nonempty
+    intro a _
+    simp only [NDArray.select]
+    rw [ndarray_cast_fun (List.MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp h_d a.isLt)]
+    exact GtExp_0 _
   rw [hB]
   exact ne_of_gt hC
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc68Gnforest
+import all Def.StatisticalMechanics.Code.Walls.bc69count
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc68Gnforest.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount
@@ -108,7 +110,6 @@ theorem bc69_single_edge_acyclic {V : Type*} [DecidableEq V] (a b : V) (hab : a 
   obtain ⟨hmem, hne⟩ := huv
   simp only [Set.mem_singleton_iff, Sym2.eq_iff] at hmem
   rw [SimpleGraph.isBridge_iff]
-  refine ⟨by rw [SimpleGraph.fromEdgeSet_adj]; exact ⟨by simp [hmem], hne⟩, ?_⟩
   intro hreach
   obtain ⟨w⟩ := hreach
   have hbot : ((SimpleGraph.fromEdgeSet {s(a,b)}).deleteEdges {s(u, v)}) = ⊥ := by

@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingComplete.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCutParity.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.DeltaBound.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching.Part2
@@ -81,9 +87,9 @@ theorem lpReplicaOffdiagSeamSelector_connected
   · unfold lpReplicaCurrentLeft lpReplicaCurrentRight
     rw [lpReplicaCurrentGraph_adj_left_right_iff]
     exact ⟨k, rfl, rfl⟩
-  · simpa only [k] using hk
+  · exact hk
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 999999 in
 
 theorem lp_gatedSourcePairSum_partition_fintype
     {W L : Type*} [Fintype W] [DecidableEq W]

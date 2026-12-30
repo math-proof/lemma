@@ -25,6 +25,7 @@ variable {V : Type}
 namespace AffineBuilding
 
 /-- The face poset below $\sigma$ inside a chosen set $S$ of simplices at infinity. -/
+@[expose]
 def FacePoset (b : Building V) (md : ApartmentMetricData b)
     (S : Set (SimplexAtInfinity b md)) (σ : SimplexAtInfinity b md) :=
   { τ : SimplexAtInfinity b md // τ ∈ S ∧ SimplexAtInfinity.IsFace b md τ σ }

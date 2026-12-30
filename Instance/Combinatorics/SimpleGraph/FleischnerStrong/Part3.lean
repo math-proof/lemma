@@ -41,6 +41,8 @@ namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
 
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
+
 instance unpairedTransitionEdgeFinite {T : Type*} [Finite E]
     (transition : T → M.EdgeTransition) :
     Finite (M.UnpairedTransitionEdge transition) :=

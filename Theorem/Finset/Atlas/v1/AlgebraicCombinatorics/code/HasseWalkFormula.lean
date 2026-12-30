@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.AlgebraicCombinatorics.code.HasseWalkFormula.Part2
+public import Instance.Finite.UpWalkType
 open Classical in HasseWalkFormula
 open scoped Nat
 

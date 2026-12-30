@@ -12,6 +12,7 @@ import Lemma.Tensor.Select_0.as.Get.of.GtLength_0
 import Lemma.Tensor.Sum.as.Stack_Sum.of.GtLength
 import Lemma.Tensor.Sum.eq.Zero.of.Eq0Get.GtLength
 import Lemma.Tensor.Sum_0.as.SumStack_Get.of.GtLength_0
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Bool List Nat Tensor
 set_option maxHeartbeats 400000
 

@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoxTailLimit
+import all Def.StatisticalMechanics.Code.IsingFK.EsWired.Part2
+import all Def.StatisticalMechanics.Code.FK.Potts.Part3
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokalWiredCorrelation.Part3
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part6
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolumePhaseTransport
+import all Def.StatisticalMechanics.Code.Ising.Peierls.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.EsWired.Part3
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
+import all Def.StatisticalMechanics.Code.Percolation.Theta
 public import Theorem.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part8
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokalWiredCorrelation.Part3
 public import Theorem.StatisticalMechanics.Code.IsingFK.PcUpperAllDimensions
@@ -88,7 +101,7 @@ theorem wiredPottsFiniteMeasure_colorBias_eq_boundaryConnection
       Measure (PottsConfig d q)).real
           (pottsColorEvent d q (origin d) b) - 1 / (q : Real) =
       ((q : Real) - 1) / q *
-        ((wiredFiniteMeasure d n
+        ((wiredFiniteMeasure d n (p := 1 - Real.exp (-(beta * J)))
           (by
             apply sub_pos.mpr
             rw [Real.exp_lt_one_iff]
@@ -154,7 +167,7 @@ theorem wiredPottsLimit_colorBias_eq_fkTheta
     ((mu : Measure (PottsConfig d q)).real
         (pottsColorEvent d q (origin d) b)) - 1 / (q : Real) =
       ((q : Real) - 1) / q *
-        fkTheta d
+        fkTheta d (p := 1 - Real.exp (-(beta * J)))
           (by
             apply sub_pos.mpr
             rw [Real.exp_lt_one_iff]
@@ -181,7 +194,7 @@ theorem wiredPottsLimit_colorBias_eq_fkTheta
       (fun n => ((wiredPottsFiniteMeasure d (phi n) q b beta J :
         ProbabilityMeasure (PottsConfig d q)) : Measure _).real A)
       atTop (nhds ((mu : Measure _).real A)) := by
-    simpa [Measure.real] using
+    exact
       NNReal.continuous_coe.continuousAt.tendsto.comp hcolorNN
   have hconn := (fkgq_boxBdryConnEvent_diag_tendsto
     (d := d) hp hp1 hq1).comp hphi.tendsto_atTop

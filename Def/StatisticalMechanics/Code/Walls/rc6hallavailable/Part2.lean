@@ -24,6 +24,7 @@ open StatMech ConfigSpace
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 
+@[expose]
 def rc6_fullRel (A B : Set (ConfigSpace α)) :
     ↥(rc6_boxFinset A B) → ↥(rc6_imgFinset A B) → Prop := fun _ _ => True
 

@@ -30,6 +30,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 open Classical in
 
 
+@[expose]
 noncomputable def rc6_mirrorL (L : Set α) (ω : ConfigSpace α) : ConfigSpace α :=
   fun a => if a ∈ L then !ω a else ω a
 

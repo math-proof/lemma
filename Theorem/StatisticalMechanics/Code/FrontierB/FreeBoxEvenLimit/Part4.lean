@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FreeBoxEvenLimit.Part3
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingState.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeDomain
 public import Theorem.StatisticalMechanics.Code.Ising.IsingTranslatedBoxClose.Part3

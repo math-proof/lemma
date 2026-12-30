@@ -1,4 +1,6 @@
 module
+import all Def.Combinatorics.Enumerative.FaultFree3xnTiling.Part17
+import all Def.Combinatorics.Enumerative.FaultFree3xnTiling.Part7
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Int.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
@@ -8,6 +10,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Ring
 public import Def.Combinatorics.Enumerative.FaultFree3xnTiling.Part17
+public import Abbrev.MetaMathlibExt.Type.Nat
 
 
 public section

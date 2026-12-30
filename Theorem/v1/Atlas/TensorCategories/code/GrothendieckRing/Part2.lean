@@ -12,9 +12,8 @@ public import Mathlib.Algebra.Ring.Defs
 public import Def.v1.Atlas.TensorCategories.code.GrothendieckRing.Part3
 set_option maxHeartbeats 800000
 open Finset
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GrothendieckRing.lean -/
 /-
@@ -33,3 +32,5 @@ example : Ring (GrRingOf repZ2) := inferInstance
 example : (1 : GrRingOf repZ2) = ⟨repZ2.grOne⟩ := rfl
 
 end repZ2
+
+end

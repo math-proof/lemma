@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptMConditional.Part2
+import all Def.StatisticalMechanics.Code.OSSS.ReachBoxCrossing
+import all Def.StatisticalMechanics.Code.OSSS.ReachDomination.Part2
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.PrefixCoversClose.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKRevealmentClose
 open scoped BigOperators

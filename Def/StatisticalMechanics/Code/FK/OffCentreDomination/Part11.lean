@@ -61,6 +61,7 @@ variable {Gin Gout ιV bdryOut}
 variable (Gin Gout ιV bdryOut)
 
 
+@[expose]
 def ocd_OutsideOnlyComp (ψ : ConfigSpace (Sym2 Vout)) : Type _ :=
   {c : (ocd_outsideGraph Gout ιV bdryOut ψ).ConnectedComponent //
     ocd_IsOutsideOnly Gout ιV bdryOut ψ c}

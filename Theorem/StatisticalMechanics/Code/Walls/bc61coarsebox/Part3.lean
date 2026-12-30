@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc60upperlines.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc54coarse

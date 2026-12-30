@@ -25,6 +25,7 @@ open scoped ContDiff Manifold Topology
 
 namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 
+@[expose]
 def collarExtendedPositivePart
     {X : Type*} [TopologicalSpace X] {A : Set X} (d : collarLocalData X A) :
     d.carrier × Set.Ioo (0 : ℝ) 1 → collarExternal X A :=

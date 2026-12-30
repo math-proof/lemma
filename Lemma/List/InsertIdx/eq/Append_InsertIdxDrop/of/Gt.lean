@@ -5,7 +5,7 @@ public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.Nat.EqMin.of.Le
 public import Lemma.List.EqInsertIdx.of.LtLength
 public import Lemma.List.EqTake.of.LeLength
-public import Lemma.List.Drop.eq.Nil.of.LeLength
+public import Lemma.List.EqDrop.LeLength
 public import Lemma.Nat.Gt.of.Gt.Gt
 public import Lemma.Nat.Ge_Min.of.Ge
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
@@ -40,7 +40,7 @@ private lemma main
     rw [EqInsertIdx.of.LtLength h_i]
     have h_j := le_of_lt h_j
     rw [EqTake.of.LeLength h_j]
-    rw [Drop.eq.Nil.of.LeLength h_j]
+    rw [EqDrop.LeLength h_j]
     simp
     have h_ij := Sub.gt.Zero.of.Gt h
     rw [EqInsertIdx.of.LtLength h_ij]

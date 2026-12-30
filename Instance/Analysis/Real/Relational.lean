@@ -3,9 +3,9 @@ module
 public import Lemma.Rat.Div.eq.One.of.Ne_0
 public import Lemma.Rat.InvDiv.eq.Div
 public import Lemma.Rat.MulDivS.eq.Div.of.Ne_0
-public import Lemma.Hyperreal.EqSt.of.InfinitesimalSub
+public import Lemma.Hyperreal.EqStdPart
 public import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
-public import Lemma.Hyperreal.EqSt_0.of.Infinite
+public import Lemma.Hyperreal.EqStdPart_0
 public import Lemma.Hyperreal.StInv.eq.Inv.of.EqSt
 public import Lemma.Hyperreal.Infinitesimal0
 public import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalSubDiv.Infinitesimal
@@ -58,7 +58,7 @@ instance : XEq ℝ* where
           if h_b : b → 0 then
             grind
           else
-            have h := EqSt.of.InfinitesimalSub h.left
+            have h := EqStdPart h.left
             have h := StInv.eq.Inv.of.EqSt h
             rw [InvDiv.eq.Div] at h
             simp at h
@@ -87,8 +87,8 @@ instance : XEq ℝ* where
             if h_c : c → 0 then
               grind
             else
-              have h_ab := EqSt.of.InfinitesimalSub h_ab.left
-              have h_bc := EqSt.of.InfinitesimalSub h_bc.left
+              have h_ab := EqStdPart h_ab.left
+              have h_bc := EqStdPart h_bc.left
               have h_abc := ArchimedeanClass.stdPart_mul
                 (x := a / b)
                 (y := b / c)

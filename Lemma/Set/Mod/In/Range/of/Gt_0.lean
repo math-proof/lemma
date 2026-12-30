@@ -1,4 +1,4 @@
-import Lemma.Finset.Lt.of.In_Ico
+import Lemma.Finset.Lt.In_Ico
 import Lemma.Int.Mod.eq.Sub_Mul_FloorDiv
 import Lemma.Rat.Sub_Mul_FloorDiv.in.Ico.of.Gt_0
 open Finset Int Set Rat
@@ -19,7 +19,7 @@ private lemma main
   ·
     exact_mod_cast Ge.of.In_Ico (α := ℚ) hIco
   ·
-    exact_mod_cast Lt.of.In_Ico (α := ℚ) hIco
+    exact_mod_cast Lt.In_Ico (α := ℚ) hIco
 
 
 -- created on 2018-03-02

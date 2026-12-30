@@ -175,7 +175,7 @@ private lemma main
           rw [Ideal.mem_map_C_iff]
           intro i
           rw [coeff_C_mul, pow_succ']
-          exact Ideal.mul_mem_mul ((hϖ ▸ Ideal.mem_span_singleton_self ϖ :)) (ht i)
+          exact Ideal.mul_mem_mul (hϖ ▸ Ideal.mem_span_singleton_self ϖ :) (ht i)
         rw [← hgr]
         exact Ideal.add_mem _ hrmem (Submodule.mem_sup_left (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self P)))
     refine ⟨P, θ, hPmonic, ?_, ?_, hPθ, hsurj, fun n g => ⟨hker_mp n g, hker_mpr n g⟩⟩

@@ -1,4 +1,4 @@
-import Lemma.Int.EqNegToNatNeg.of.Lt_0
+import Lemma.Int.EqNegToNatNeg.Lt_0
 import Lemma.Tensor.PermuteMap.eq.MapPermute.of.GtLength
 import Lemma.Tensor.PermuteMap.eq.MapPermute__Neg.of.GtLength_Add
 import Lemma.Tensor.SEqPermuteS__Neg.of.Le
@@ -16,7 +16,7 @@ private lemma main
   (X.map f).permute i d ≃ (X.permute i d).map f := by
 -- proof
   if h_d : d ≥ 0 then
-    have h_toNat := EqToNat.of.Ge_0 h_d
+    have h_toNat := EqToNat.Ge_0 h_d
     if h_zero : d = 0 then
       subst h_zero
       exact (SEqPermute (i := i) (s := s) (α := β) (X.map f)).trans (SEq.symm (MapCast.as.Map.of.Eq (Eq_Permute i) (X := X) (f := f)))
@@ -25,7 +25,7 @@ private lemma main
         (h_i := by grind) (i := i) (X := X) (d := d.toNat) (f := f)
   else
     have h_neg : d < 0 := by omega
-    have h_toNat := EqNegToNatNeg.of.Lt_0 h_neg
+    have h_toNat := EqNegToNatNeg.Lt_0 h_neg
     if h_bound : i ≥ (-d).toNat then
       let k := (-d).toNat
       have h_idx : i = ⟨↑i - k + k, by grind⟩ := Fin.ext (by grind)
@@ -59,7 +59,7 @@ private lemma ndarray
   (X.map f).permute i d ≃ (X.permute i d).map f := by
 -- proof
   if h_d : d ≥ 0 then
-    have h_toNat := EqToNat.of.Ge_0 h_d
+    have h_toNat := EqToNat.Ge_0 h_d
     if h_zero : d = 0 then
       subst h_zero
       exact (SEqPermute.ndarray (i := i) (s := s) (α := β) (X.map f)).trans (SEq.symm (MapCast.as.Map.of.Eq.ndarray (Eq_Permute i) (X := X) (f := f)))
@@ -68,7 +68,7 @@ private lemma ndarray
         (h_i := by grind) (i := i) (X := X) (d := d.toNat) (f := f)
   else
     have h_neg : d < 0 := by omega
-    have h_toNat := EqNegToNatNeg.of.Lt_0 h_neg
+    have h_toNat := EqNegToNatNeg.Lt_0 h_neg
     if h_bound : i ≥ (-d).toNat then
       let k := (-d).toNat
       have h_idx : i = ⟨↑i - k + k, by grind⟩ := Fin.ext (by grind)

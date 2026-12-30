@@ -1,4 +1,6 @@
 module
+import all Def.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part8
+import all Theorem.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part9
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Def.NumberTheory.QuadraticForms.ThreeSquares
 public import Theorem.Nat.QuadraticForms.ThreeSquares
@@ -34,11 +36,18 @@ lemma r3leg_zeroRed_rep_card_of_not_dvd {p n : ℕ} [Fact (Nat.Prime p)]
   rw [Fintype.card_eq_zero_iff]
   exact ⟨fun x => hdiv (r3leg_sq_dvd_of_red_eq_zero x.1 x.2)⟩
 
+private lemma r3leg_repType_card (n : ℕ) :
+    Fintype.card (r3legRepType n) = Nat.threeSquareRepresentationCount n := by
+  rw [Fintype.card_coe, r3leg_rep_card]
+
 lemma r3leg_zeroRed_rep_card {p n : ℕ} [Fact (Nat.Prime p)] :
     Fintype.card {x : r3legRepType n // r3legRed p (x : r3legIntVec) = 0} =
       if p ^ 2 ∣ n then Nat.threeSquareRepresentationCount (n / p ^ 2) else 0 := by
   split_ifs with h
-  · exact r3leg_zeroRed_rep_card_of_dvd h
+  · have hmul : p ^ 2 * (n / p ^ 2) = n := Nat.mul_div_cancel' h
+    have hcard := Fintype.card_congr (r3leg_scaleRepEquiv (p := p) (n / p ^ 2))
+    rw [hmul, r3leg_repType_card] at hcard
+    exact hcard.symm
   · exact r3leg_zeroRed_rep_card_of_not_dvd h
 
 end MetaMathlibExt

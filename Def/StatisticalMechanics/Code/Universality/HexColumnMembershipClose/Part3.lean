@@ -6,6 +6,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.HexInfraWinding
 public import Theorem.StatisticalMechanics.Code.Universality.HexWall3.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexHalfEdgeClose.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexColumnMembershipClose.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexColumnMembershipClose.Part2
 
 
 public section

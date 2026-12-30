@@ -1,6 +1,6 @@
 import Def.Data.List.Range
 import Lemma.Int.EqToNat_0.of.Lt_0
-import Lemma.Int.Sign.eq.Neg1.of.Lt_0
+import Lemma.Int.Sign.eq.Neg1.Lt_0
 open Int
 
 
@@ -24,7 +24,7 @@ private lemma main
   by_cases hba : b < a
   ·
     have hlen : (((b - a) * sign (-1 : ℤ) + |(-1 : ℤ)| - 1) / |(-1 : ℤ)|).toNat = (a - b).toNat := by
-      simp only [Sign.eq.Neg1.of.Lt_0 (by omega : (-1 : ℤ) < 0), abs_neg]
+      simp only [Sign.eq.Neg1.Lt_0 (by omega : (-1 : ℤ) < 0), abs_neg]
       ring_nf
       rw [Int.ediv_one (-b + a), show -b + a = a - b by abel]
     rw [mem_iff, hlen]
@@ -49,7 +49,7 @@ private lemma main
         ring
   ·
     have hlen : (((b - a) * sign (-1 : ℤ) + |(-1 : ℤ)| - 1) / |(-1 : ℤ)|).toNat = 0 := by
-      simp only [Sign.eq.Neg1.of.Lt_0 (by omega : (-1 : ℤ) < 0), abs_neg]
+      simp only [Sign.eq.Neg1.Lt_0 (by omega : (-1 : ℤ) < 0), abs_neg]
       ring_nf
       by_cases hn : a - b < 0
       · exact EqToNat_0.of.Lt_0 (by omega : (-b + a) / 1 < 0)

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.SuperMultiplicative.Part2
+import all Def.StatisticalMechanics.Code.FK.FKInterfaceSubadd
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.RandomCluster.Part6
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4

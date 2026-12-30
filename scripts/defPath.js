@@ -73,7 +73,9 @@ function firstMeaningful(nodes) {
 
 function nameText(node) {
   if (!node) return "";
-  if (cls(node) === "LeanProperty" && node.isUniverseApplication) return nameText(node.lhs);
+  // In a declaration head, .{u, v} binds universes even when the name
+  // starts lowercase and the expression parser does not see a namespace.
+  if (cls(node) === "LeanProperty" && cls(node.rhs) === "LeanBrace") return nameText(node.lhs);
   if (cls(node) === "LeanToken") return node.text || "";
   if (cls(node) === "LeanProperty" || cls(node) === "LeanGet")
     return (node.args || []).map(nameText).filter(Boolean).join(".");
@@ -393,7 +395,11 @@ export function defSignature(defNode) {
   // Some equation bodies (notably tactic quotations) are parsed as following
   // top-level nodes, leaving the signature's `LeanColon` directly on the def.
   const directColon = args.find((a) => cls(a) === "LeanColon");
-  const colon = directColon || assignment?.args?.find((a) => cls(a) === "LeanColon") || findSignatureColon(assignment);
+  // In a := declaration only the left side can contain the signature.
+  // A typed Σ binder or a local annotation on the right belongs to the body.
+  const colon = directColon || (cls(assignment) === "LeanAssign"
+    ? findSignatureColon(assignment.lhs)
+    : assignment?.args?.find(a => cls(a) === "LeanColon") || findSignatureColon(assignment));
   if (!colon) {
     const header = omittedHeaderNode(assignment);
     if (!header) return null;

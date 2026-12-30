@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part11
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part24
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part29
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part5
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part8
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part9
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptivePredictableOrder
 public import Theorem.StatisticalMechanics.Code.OSSS.CrossMonotone
 public import Theorem.StatisticalMechanics.Code.OSSS.CrossVFKG.Part2

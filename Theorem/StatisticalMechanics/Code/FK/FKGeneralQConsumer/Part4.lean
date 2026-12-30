@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FKGeneralQConsumer.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqvanhove.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FreeWeakLimit.Part8

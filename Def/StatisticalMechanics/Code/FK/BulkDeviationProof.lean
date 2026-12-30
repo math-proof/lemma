@@ -40,6 +40,7 @@ variable {Gout : SimpleGraph Vout} [DecidableRel Gout.Adj]
 variable {ιV : Vin → Vout}
 
 
+@[expose]
 def bdp_noBdry (v : Vout) : Prop := False
 
 end FreeAbstract

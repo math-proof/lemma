@@ -1,5 +1,5 @@
 import Lemma.Finset.All_EqCastCongrArg_NeEmptyAllSEqOf.All_Simeq.Ne
-import Lemma.Finset.Sum.of.All_Eq
+import Lemma.Finset.Sum.All_Eq
 import Lemma.Vector.Sum.as.Sum_Cast.of.Eq
 import Instance.HEqual.FunctionFin.FunctionFin
 open Finset Vector
@@ -21,7 +21,7 @@ private lemma main
   let ⟨i, hi⟩ := Any_In.of.Ne_Empty h_s
   have hi := h i hi
   have h := All_EqCastCongrArg_NeEmptyAllSEqOf.All_Simeq.Ne h_s h
-  have h := Sum.of.All_Eq h
+  have h := Sum.All_Eq h
   rw [← h]
   apply Sum.as.Sum_Cast.of.Eq hi.left
 
@@ -41,7 +41,7 @@ private lemma Fun
   let ⟨i, hi⟩ := Any_In.of.Ne_Empty h_s
   have hi := h i hi
   have h := All_EqCastCongrArg_NeEmptyAllSEqOf.All_Simeq.Ne (Vector := fun k => Fin k → α) h_s h
-  have h := Sum.of.All_Eq h
+  have h := Sum.All_Eq h
   rw [← h]
   apply Sum.as.Sum_Cast.of.Eq.fun hi.left
 

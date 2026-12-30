@@ -15,7 +15,7 @@ private lemma main
 -- imply
   (s.take i).map List.length = List.replicate i n := by
 -- proof
-  refine Eq_Replicate.of.EqLength.All_Eq ?_ ?_
+  refine Eq_Replicate.EqLength.All_Eq ?_ ?_
   ·
     simp [h₁]
   ·
@@ -27,4 +27,4 @@ private lemma main
 
 
 -- created on 2025-06-14
--- updated on 2026-11-29
+-- updated on 2026-12-30

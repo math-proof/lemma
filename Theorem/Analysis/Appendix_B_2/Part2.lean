@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Appendix_B_1.Part6
+public import Theorem.Analysis.Appendix_B_1.Part8
+public import Abbrev.PosintDecimal.Nat.Nat.PosintDecimal
 public import Inductive.Analysis.Appendix_B_2
 public import Instance.Coe.RealDecimal.Real
 

@@ -134,7 +134,7 @@ private lemma main
                       repeat rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
                       apply congrArg
                       simp [h_qr]
-                      simp [Drop.eq.Nil.of.LeLength (show i + (d + 1) ≥ s.length by omega)] at h_rₐ h_qₐ_div ⊢
+                      simp [EqDrop.LeLength (show i + (d + 1) ≥ s.length by omega)] at h_rₐ h_qₐ_div ⊢
                       simp [h_rₐ]
                       simp [ProdRotate.eq.Prod]
                       simp [EqTake.of.LeLength (show (d + 1) ≥ (s.drop i).length by simp; omega)]
@@ -202,7 +202,7 @@ private lemma main
                   have h_qₐ := qₐ.isLt
                   have h_rₐ := rₐ.isLt
                   simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_qₐ
-                  simp [Drop.eq.Nil.of.LeLength (show i + (d + 1) ≥ s.length by omega)] at h_q_div h_r_mod h_rₐ h_qₐ_div
+                  simp [EqDrop.LeLength (show i + (d + 1) ≥ s.length by omega)] at h_q_div h_r_mod h_rₐ h_qₐ_div
                   simp [EqTake.of.LeLength (show d + 1 ≥ (s.drop i).length by simp; omega)] at h_q_div h_r_mod
                   simp [EqTake.of.LeLength (show (s.length - i) ≥ (s.drop i).length by simp)] at h_q'_div h_r'_mod
                   simp [ProdRotate.eq.Prod] at h_q_div h_r_mod h_q'_div h_r'_mod
@@ -233,7 +233,7 @@ private lemma main
                     rw [EqMin.of.Ge (by omega)]
                     simp [TakeDrop.eq.DropTake]
                     simp [EqTake.of.LeLength (show (i + (d + 1)) ≥ s.length by omega)]
-                    simp [Drop.eq.Nil.of.LeLength (show i + (d + 1) ≥ s.length by omega)]
+                    simp [EqDrop.LeLength (show i + (d + 1) ≥ s.length by omega)]
                     simp [h_qₕᵢ_eq, h_rₕᵢ_eq]
                   ·
                     rw [MulProdS.eq.ProdAppend]
@@ -329,11 +329,11 @@ private lemma permute_succ_pos
     rw [GetCast.eq.Get.of.Eq.fun (h := hprodL.symm)]
     rw [GetCast.eq.Get.of.Eq.fun (h := hprodR.symm)]
     have hUL : (((s.drop ↑i).take (k + 2)).rotate 1 ++ (s.drop ↑i).drop (k + 2)).prod = (s.drop ↑i).prod := by
-      rw [EqTake.of.LeLength h, Drop.eq.Nil.of.LeLength h]
+      rw [EqTake.of.LeLength h, EqDrop.LeLength h]
       simp [ProdRotate.eq.Prod]
     have hUR : (((s.drop ↑i).take (k + 1 + 2)).rotate 1 ++ (s.drop ↑i).drop (k + 1 + 2)).prod = (s.drop ↑i).prod := by
       have h2 : (s.drop ↑i).length ≤ k + 1 + 2 := by omega
-      rw [EqTake.of.LeLength h2, Drop.eq.Nil.of.LeLength h2]
+      rw [EqTake.of.LeLength h2, EqDrop.LeLength h2]
       simp [ProdRotate.eq.Prod]
     have hU : (((s.drop ↑i).take (k + 2)).rotate 1 ++ (s.drop ↑i).drop (k + 2)).prod =
         (((s.drop ↑i).take (k + 1 + 2)).rotate 1 ++ (s.drop ↑i).drop (k + 1 + 2)).prod :=
@@ -377,10 +377,10 @@ private lemma permute_succ_pos
     rw [← hq, hr]
     let row : NDArray α (s.drop ↑i) := ⟨Function.splitAt X.data (↑i) qL⟩
     have hshapeL : UL = (s.drop ↑i).rotate 1 := by
-      simp only [UL, EqTake.of.LeLength h, Drop.eq.Nil.of.LeLength h, List.append_nil]
+      simp only [UL, EqTake.of.LeLength h, EqDrop.LeLength h, List.append_nil]
     have hshapeR : UR = (s.drop ↑i).rotate 1 := by
       have h2 : (s.drop ↑i).length ≤ k + 1 + 2 := by omega
-      simp only [UR, EqTake.of.LeLength h2, Drop.eq.Nil.of.LeLength h2, List.append_nil]
+      simp only [UR, EqTake.of.LeLength h2, EqDrop.LeLength h2, List.append_nil]
     have h1 : row.permuteHead (k + 2) ≃ row.rotate 1 :=
       PermuteHead.as.Rotate.of.LeLength.ndarray h row
     have h2 : row.permuteHead (k + 1 + 2) ≃ row.rotate 1 :=
@@ -450,7 +450,7 @@ private lemma permute_succ_zero
       rw [GetCast.eq.Get.of.Eq.fun (h := hprodR.symm)]
       have h2 : (s.drop ↑i).length ≤ 0 + 2 := by omega
       have hU : ((s.drop ↑i).take (0 + 2)).rotate 1 ++ (s.drop ↑i).drop (0 + 2) = s.drop ↑i := by
-        rw [EqTake.of.LeLength h2, Drop.eq.Nil.of.LeLength h2]
+        rw [EqTake.of.LeLength h2, EqDrop.LeLength h2]
         simp [EqRotate_1.of.LeLength_1 h]
       have hUtprod : (((s.drop ↑i).take (0 + 2)).rotate 1 ++ (s.drop ↑i).drop (0 + 2)).prod =
           (s.drop ↑i).prod := congrArg List.prod hU

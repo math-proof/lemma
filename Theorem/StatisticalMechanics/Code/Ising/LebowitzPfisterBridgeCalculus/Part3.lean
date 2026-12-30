@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.GHSInhomogeneous
+import all Def.StatisticalMechanics.Code.Ising.Gibbs
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterBridgeCalculus
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterBridgeCalculus.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterBridgeCalculus.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.Simon.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.GHSInhomogeneous.Part11
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterBridgeCalculus.Part3
 open Finset Filter
@@ -155,7 +161,7 @@ theorem hasDerivAt_replicaBridgeMoment
         (t * replicaBridgeInteraction sites a b))
       (Real.exp (r * replicaBridgeInteraction sites a b) *
         replicaBridgeInteraction sites a b) r := by
-    simpa using (Real.hasDerivAt_exp
+    simpa using! (Real.hasDerivAt_exp
       (r * replicaBridgeInteraction sites a b)).comp r
         ((hasDerivAt_id r).mul_const
           (replicaBridgeInteraction sites a b))
@@ -183,7 +189,7 @@ theorem hasDerivAt_replicaBridgeWeightedMeanNumerator
         (t * replicaBridgeInteraction sites a b))
       (Real.exp (r * replicaBridgeInteraction sites a b) *
         replicaBridgeInteraction sites a b) r := by
-    simpa using (Real.hasDerivAt_exp
+    simpa using! (Real.hasDerivAt_exp
       (r * replicaBridgeInteraction sites a b)).comp r
         ((hasDerivAt_id r).mul_const
           (replicaBridgeInteraction sites a b))
@@ -243,7 +249,7 @@ theorem hasDerivAt_replicaBridgeSymmetricMean
   have hp := hasDerivAt_replicaBridgeMean G J hf sites r
   have hm := (hasDerivAt_replicaBridgeMean G J hf sites (-r)).comp r
     (hasDerivAt_id r).neg
-  convert hp.add hm using 1 <;> ring
+  convert hp.add hm using 1 <;> first | rfl | ring
 
 theorem hasDerivAt_log_replicaBridgeMoment
     (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -266,7 +272,7 @@ theorem hasDerivAt_replicaBridgeFreeEnergy
   have hp := hasDerivAt_log_replicaBridgeMoment G J hf sites r
   have hm := (hasDerivAt_log_replicaBridgeMoment G J hf sites (-r)).comp r
     (hasDerivAt_id r).neg
-  convert hp.sub hm using 1 <;> ring
+  convert hp.sub hm using 1 <;> first | rfl | ring
 
 
 theorem replicaBridgeMean_zero

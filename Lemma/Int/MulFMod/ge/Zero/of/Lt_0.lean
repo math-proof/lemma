@@ -1,5 +1,5 @@
 import Lemma.Int.Ge_0.of.Le_0.Lt_0
-import Lemma.Int.FMod.le.Zero.of.Lt_0
+import Lemma.Int.LeFmod.Lt_0
 open Int
 
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   n.fmod d * d ≥ 0 := by
 -- proof
-  have := FMod.le.Zero.of.Lt_0 h n
+  have := LeFmod.Lt_0 h n
   apply Ge_0.of.Le_0.Lt_0 this h
 
 

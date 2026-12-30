@@ -1,32 +1,28 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.CoxeterGroup.ExchangeConditionWiring
-open CoxeterGroup CoxeterExchangeGenuine CoxeterExchange
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.ExchangeConditionWiring
+open CoxeterGroup CoxeterExchange CoxeterExchangeGenuine
 
-
-namespace Definitions
-end Definitions
-namespace CoxeterExchange
 
 /--
 [exchange_condition_from_neg_of_descent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ExchangeConditionGenuine.lean)
 -/
 @[path]
-private lemma exchange_condition_from_neg_of_descent
+private lemma main
   [DecidableEq B]
   [Fintype B]
   [Group W]
   {M : CoxeterMatrix B}
-  {cs : CoxeterSystem M W}
+  {S : CoxeterSystem M W}
 -- given
-  (hsce : SignChangeExchangeHyp M cs) :
+  (h : SignChangeExchangeHyp M S) :
 -- imply
-  SatisfiesExchangeCondition M cs := by
+  SatisfiesExchangeCondition M S := by
 -- proof
-  intro word s hred hlen
-  exact hsce word s hred (neg_of_descent M cs word s hred hlen)
-
-end CoxeterExchange
+  intro word s h_red h_len
+  exact h word s h_red (neg_of_descent M S word s h_red h_len)
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-29

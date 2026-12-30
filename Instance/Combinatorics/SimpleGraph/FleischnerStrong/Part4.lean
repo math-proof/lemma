@@ -18,7 +18,8 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Abbrev.Combinatorics.SimpleGraph.FleischnerStrong.Part6
+public import Theorem.Combinatorics.SimpleGraph.FleischnerStrong.Part10
+public import Abbrev.EdgeIndexedMultigraph.Type.ParallelPair
 
 
 public section
@@ -40,6 +41,8 @@ private to this module.
 namespace SimpleGraph
 
 namespace EdgeIndexedMultigraph
+
+variable {V E : Type*} (M : EdgeIndexedMultigraph V E)
 
 instance erasedParallelPairFinite [Finite E] (p : M.ParallelPair) :
     Finite (M.ErasedParallelPair p) :=

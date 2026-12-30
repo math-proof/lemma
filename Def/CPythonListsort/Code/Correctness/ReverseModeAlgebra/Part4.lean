@@ -3,7 +3,7 @@ public import Def.CPythonListsort.Code.Correctness.OriginRelabelEquivariance.Par
 public import Theorem.CPythonListsort.Code.Correctness.ReverseModeAlgebra.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Correctness/ReverseModeAlgebra.lean -/
 /-!
@@ -14,7 +14,7 @@ effect of CPython's reverse-before / stable-forward-sort / reverse-after
 pattern once evaluator equivariance has supplied the mirrored pre-finish
 result.
 -/
-namespace ListSortInput
+namespace CPythonListsort.ListSortInput
 
 /-- A validated top-level input with its complete paired-entry array reversed. -/
 def reverseEntries (input : ListSortInput κ ν) : ListSortInput κ ν where
@@ -22,4 +22,4 @@ def reverseEntries (input : ListSortInput κ ν) : ListSortInput κ ν where
   hasKeyfunc := input.hasKeyfunc
   valuesMode := input.valuesMode.reverseEntries
 
-end ListSortInput
+end CPythonListsort.ListSortInput

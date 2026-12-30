@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferPairExpansion
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorUniformMaskSelector
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferPairExpansion
 open Finset

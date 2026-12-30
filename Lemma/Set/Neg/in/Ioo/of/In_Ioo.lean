@@ -1,5 +1,5 @@
 import Theorem.Data.Set.Sets
-import Lemma.Int.LtNegS.of.Gt
+import Lemma.Int.LtNegS.Gt
 open Int
 
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   -x ∈ Ioo (-b) (-a) :=
 -- proof
-  ⟨LtNegS.of.Gt h.right, LtNegS.of.Gt h.left⟩
+  ⟨LtNegS.Gt h.right, LtNegS.Gt h.left⟩
 
 
 -- created on 2025-10-01

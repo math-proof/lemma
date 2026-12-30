@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.ReachDomination.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.ReachBoxCrossing.Part2
 public import Def.StatisticalMechanics.Code.OSSS.ReachDomination.Part2
 open scoped BigOperators

@@ -9,12 +9,16 @@ import Lemma.Tensor.Eq.is.EqDataS
 import Instance.Data.Tensor.Tensor
 import Def.MeasureTheory.Integral.IntervalIntegral.Integrals.Part4
 import Instance.FiniteDimensional.Real.TensorReal
-import Syntax.Data.Tensor.Stack
+import Lean
+import Def.Data.Tensor.Defs.Part3
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
 import Lemma.Tensor.GetAdd.eq.AddGetS
 import Lemma.Vector.FlattenMap.eq.MapFlatten
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor MeasureTheory
 
 

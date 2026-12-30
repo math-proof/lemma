@@ -1,4 +1,14 @@
 module
+import all Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part8
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part15
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part20
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part21
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part22
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part23
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part27
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part28
+import all Def.Combinatorics.SimpleGraph.FleischnerStrong.Part29
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.VertexConnectivity
@@ -62,20 +72,11 @@ noncomputable def cutSplitCompressedCoverHom (c : G.Walk x x)
       have hside : side = 0 ∨ side = 1 := by
         have hsval : side.val = 0 ∨ side.val = 1 := by omega
         exact hsval.imp Fin.ext Fin.ext
-      rcases hside with rfl | rfl
-      · have hcycle : c.augmentedCoverEdge cover q D e =
-            c.augmentedOriginalEdge cover q (splitPartnerIndex cut.1 i.1.1) := by
-          simpa [edge, EdgeIndexedMultigraph.transitionEdge,
-            cutSplitCycleTransition, EdgeIndexedMultigraph.ParallelPair.liftTransition,
-            cutCoverEdge, cutOriginalEdge] using hval.symm
-        simp [augmentedCoverEdge, augmentedOriginalEdge] at hcycle
-      · have hcycle : c.augmentedCoverEdge cover q D e =
-            c.augmentedCopiedEdge cover q i.1.2 := by
-          simpa [edge, EdgeIndexedMultigraph.transitionEdge,
-            cutSplitCycleTransition, EdgeIndexedMultigraph.ParallelPair.liftTransition,
-            cutCoverEdge, cutCopiedEdge] using hval.symm
-        simp [augmentedCoverEdge, augmentedCopiedEdge] at hcycle
-    · exact (c.cutAugmentedTrailMultigraph_ends_cover cover q cut D e).trans he
+      rcases hside with rfl | rfl <;> by_cases h : i.1.1.val < cut.1.val <;>
+        simp [edge, EdgeIndexedMultigraph.transitionEdge, cutSplitCycleTransition,
+          EdgeIndexedMultigraph.ParallelPair.liftTransition, splitCycleTransition, h,
+          cutCoverEdge, augmentedCoverEdge, augmentedOriginalEdge, augmentedCopiedEdge] at hval
+    · exact he
 
 end Walk
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FreeBoxEvenLimit.Part2
+import all Def.StatisticalMechanics.Code.Ising.GKS.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.MeanfieldIsingState.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeDomain
 public import Theorem.StatisticalMechanics.Code.Ising.IsingTranslatedBoxClose.Part3
@@ -27,7 +29,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 @[simp] theorem spinProdBCF_apply (d : ℕ) (A : Finset (Site d))
     (omega : ConfigSpace (Site d)) :
-    spinProdBCF d A omega = spinProd A omega := rfl
+    spinProdBCF d A omega = spinProd A omega := by rfl
 
 
 theorem integral_freeMeasure_spinProd_tendsto_freeState

@@ -28,23 +28,3 @@ public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Theorem.NumberTheory.RothAuxiliary.Part6
 public import Structure.MathlibExt.NumberTheory.RothAuxiliary.RothLemmaInput.MvPolynomialFinAdd_1Int.FunctionFinAdd_1Nat.FunctionFinAdd_1Rat.Ne_0.RothDegreeBound.All_Le.Le_Den.MonotoneFun_Den.Antitone.All_Le_Mul.All_LePowSDen.LeRothMvL1_RpowDen_Mul
-public section
-
-set_option maxHeartbeats 999999
-
-open scoped BigOperators
-
-/-!
-This file contains the auxiliary-polynomial machinery shared by Roth's theorem and Ridout's
-S-adic extension. The public theorem abstracts their integrality difference as finite divisibility
-data; the ordinary archimedean theorem is the specialization with no divisibility places.
--/
-
-
-namespace MathlibExt.NumberTheory.RothAuxiliary
-
-open scoped BigOperators nonZeroDivisors Polynomial
-
-attribute [local instance] Matrix.seminormedAddCommGroup
-
-end MathlibExt.NumberTheory.RothAuxiliary

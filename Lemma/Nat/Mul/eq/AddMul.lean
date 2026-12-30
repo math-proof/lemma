@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_2_api
-public import Abbrev.Analysis.Section_2_3.Part2
+public import Abbrev.Nat.Nat.Nat
 public import Instance.HomogeneousPow.Nat
 public import Lemma.Nat.EqRecurse
 open Chapter2.Nat Nat

@@ -1,4 +1,18 @@
 module
+import all Def.StatisticalMechanics.Code.FK.RotationInvariance.Part3
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part4
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part6
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part2
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.RotationInvariance.Part2
+import all Def.StatisticalMechanics.Code.FK.FKGeneralQConsumer
+import all Def.StatisticalMechanics.Code.FK.FKGeneralQConsumer.Part2
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessClose
+import all Def.StatisticalMechanics.Code.FK.FKUniquenessFull.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.fkc_rqvanhove.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPerEdge.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FreeWeakLimit.Part8

@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon_
 public import Theorem.v1.Atlas.TensorCategories.code.DualCategory.Part7
-public import Instance.IsIso.«ᵐ»
+public import Instance.IsIso.LeftModAct
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 800000
 

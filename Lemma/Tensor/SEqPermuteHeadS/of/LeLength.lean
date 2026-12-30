@@ -19,7 +19,7 @@ private lemma main
   ·
     simp
     rw [EqTake.of.LeLength h]
-    rw [Drop.eq.Nil.of.LeLength h]
+    rw [EqDrop.LeLength h]
     simp
   ·
     simp
@@ -37,15 +37,15 @@ private lemma main
         let ⟨h_q_div, _⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
         have h_q := q.isLt
         have h_r := r.isLt
-        simp [Drop.eq.Nil.of.LeLength h] at h_r
+        simp [EqDrop.LeLength h] at h_r
         simp [GetFlatten.eq.Get.of.Eq_AddMul h_qr]
-        simp [Drop.eq.Nil.of.LeLength h] at h_t
+        simp [EqDrop.LeLength h] at h_t
         simp [EqTake.of.LeLength h] at h_t
         have h_t : t < ((s.take s.length).rotate 1).prod * (s.drop s.length).prod := by simpa
         let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_t
         let ⟨h_q'_div, _⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
         simp at h_q_div h_q'_div
-        simp [Drop.eq.Nil.of.LeLength h] at h_q_div
+        simp [EqDrop.LeLength h] at h_q_div
         have h_eq_q : q.val = q'.val := by grind
         have h_q' := q'.isLt
         have h_r' := r'.isLt
@@ -66,7 +66,7 @@ private lemma main
           apply congrArg
           simp
           rw [EqMin.of.Ge h]
-          simp [Drop.eq.Nil.of.LeLength h]
+          simp [EqDrop.LeLength h]
           simp [EqTake.of.LeLength h]
           simp [h_r, h_r']
           simp at h_qₐ_div h_qₑ_div h_rₐ_mod h_rₑ_mod
@@ -83,7 +83,7 @@ private lemma main
           rw [MulProdS.eq.ProdAppend]
           rw [Rotate.eq.AppendDrop__Take]
       ·
-        repeat rw [Drop.eq.Nil.of.LeLength h]
+        repeat rw [EqDrop.LeLength h]
         simp
         rw [EqTake.of.LeLength h]
 

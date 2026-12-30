@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part4
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
+import all Def.StatisticalMechanics.Code.Percolation.Theta
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCriticalReduction.Part5
 open MeasureTheory Set SimpleGraph
 

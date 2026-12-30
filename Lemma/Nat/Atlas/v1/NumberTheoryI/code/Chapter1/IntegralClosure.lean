@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.NumberTheoryI.code.Chapter1.IntegralClosure
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.NumberTheoryI.code.Chapter1.IntegralClosure
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [isIntegral_add_and_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/IntegralClosure.lean)
 -/
 @[path]
-lemma isIntegral_add_and_mul
+private lemma main
   [CommRing A]
   [CommRing B]
   [Algebra A B]
@@ -24,7 +27,7 @@ lemma isIntegral_add_and_mul
 [proposition_1_20](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/IntegralClosure.lean)
 -/
 @[path]
-lemma proposition_1_20
+private lemma proposition_1_20
   [CommRing A]
   [CommRing B]
   [CommRing C]
@@ -44,7 +47,7 @@ Algebra.IsIntegral.trans B
 [corollary_1_21'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/IntegralClosure.lean)
 -/
 @[path]
-lemma corollary_1_21'
+private lemma corollary_1_21'
   {A B : Type*}
   [CommRing A]
   [CommRing B]
@@ -58,7 +61,7 @@ lemma corollary_1_21'
 [proposition_1_22](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/IntegralClosure.lean)
 -/
 @[path]
-lemma proposition_1_22 :
+private lemma proposition_1_22 :
 -- imply
   IsIntegrallyClosed ℤ :=
 -- proof
@@ -68,7 +71,7 @@ lemma proposition_1_22 :
 [corollary_1_23](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/IntegralClosure.lean)
 -/
 @[path]
-lemma corollary_1_23
+private lemma corollary_1_23
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -82,7 +85,7 @@ lemma corollary_1_23
 [proposition_1_25](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/IntegralClosure.lean)
 -/
 @[path]
-lemma proposition_1_25
+private lemma proposition_1_25
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -96,7 +99,7 @@ lemma proposition_1_25
 [proposition_1_28](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/IntegralClosure.lean)
 -/
 @[path]
-lemma proposition_1_28
+private lemma proposition_1_28
   [CommRing A]
   [IsDomain A]
   [IsIntegrallyClosed A]
@@ -133,5 +136,11 @@ lemma proposition_1_28
     exact ⟨q, hq_monic, hq_root⟩
 
 
+/--
+[isIntegral_add_and_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter1/IntegralClosure.lean)
+-/
+public abbrev Nat.Atlas.v1.NumberTheoryI.code.Chapter1.IntegralClosure.isIntegral_add_and_mul := @_root_.main
+
+
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-29

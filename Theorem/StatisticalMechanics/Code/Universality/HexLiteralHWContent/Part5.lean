@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralHWContent.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexLiteralHWContent.Part5
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Universality.HexBridgeDecomp.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexBridgeWeight.Part3

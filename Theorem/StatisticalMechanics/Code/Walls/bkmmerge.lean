@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc119recenter
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc119recenter.Part2
 open Set SimpleGraph Finset MeasureTheory Filter Topology

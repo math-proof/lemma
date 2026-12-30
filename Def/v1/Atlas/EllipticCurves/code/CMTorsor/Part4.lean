@@ -25,6 +25,7 @@ public import Instance.v1.Atlas.EllipticCurves.code.CMTorsor
 
 
 public section
+open nonZeroDivisors
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean -/
 /-

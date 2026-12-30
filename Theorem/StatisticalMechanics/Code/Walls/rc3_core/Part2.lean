@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose
+import all Def.StatisticalMechanics.Code.Walls.rc2_core.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc3_slabcardiffperkey.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc_core
+import all Def.StatisticalMechanics.Code.Inequalities.PerOrbitCardClose.Part8
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerSwapInjClose
+import all Def.StatisticalMechanics.Code.Walls.rc3_core.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_slabcardiffperkey.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_slabimgeqinter.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc3_doubledboxcount.Part2

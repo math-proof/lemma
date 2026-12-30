@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part2
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part4
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.ActiveEdgeDifferential
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
 public import Theorem.StatisticalMechanics.Code.FK.ActiveEdges.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
 public import Theorem.StatisticalMechanics.Code.OSSS.RussoPrefactor
@@ -70,7 +79,7 @@ lemma closedProd_incident_le_cross_complement
   · have hm : ω ∉ crossEvent edge o B := hc
     rw [Set.indicator_of_notMem hm, sub_zero]
     unfold FK.closedProd
-    exact Finset.prod_le_one (fun e he => by positivity) (fun e he => by split <;> norm_num)
+    exact Finset.prod_le_one₀ (fun e he => by split <;> norm_num) (fun e he => by split <;> norm_num)
 
 
 theorem active_cross_one_sub_lower
@@ -94,7 +103,7 @@ theorem active_cross_one_sub_lower
       (FK.betaParams_lt_one J β) hq0
   have hparam : (∏ e ∈ I, Real.exp (-(β₀ * J e.1))) ≤
       ∏ e ∈ I, (1 - FK.betaParams J β e.1) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro e he
       exact (Real.exp_pos _).le
     · intro e he

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.AdditiveGluing.Part6
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.FKInterfaceSubadd.Part2
 public import Theorem.StatisticalMechanics.Code.FK.SuperMultiplicative.Part4
@@ -39,7 +40,7 @@ open StatMech.Lattice
 variable {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W]
 
 
-@[simp] theorem agl_K_zero : agl_K 0 = 1 := rfl
+@[simp] theorem agl_K_zero : agl_K 0 = 1 := by rfl
 
 theorem agl_K_succ (j : ℕ) : agl_K (j + 1) = 2 * agl_K j + 1 := by
   unfold agl_K

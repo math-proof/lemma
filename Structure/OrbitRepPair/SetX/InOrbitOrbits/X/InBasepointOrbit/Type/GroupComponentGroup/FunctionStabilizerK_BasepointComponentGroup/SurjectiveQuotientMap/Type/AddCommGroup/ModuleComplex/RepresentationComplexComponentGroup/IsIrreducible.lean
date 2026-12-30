@@ -33,3 +33,5 @@ structure OrbitRepPair (S : SmoothVarietyWithGroupAction) where
   [moduleV : Module ℂ V]
   compGroupRep : Representation ℂ ComponentGroup V
   V_irreducible : compGroupRep.IsIrreducible
+
+attribute [instance] OrbitRepPair.addCommGroupV OrbitRepPair.moduleV OrbitRepPair.compGrpGroup

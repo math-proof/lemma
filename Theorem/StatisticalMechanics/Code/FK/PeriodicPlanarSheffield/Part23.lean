@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part11
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part19
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part22
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part23
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarThermodynamicDuality
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarCoverage.Part3
 public import Theorem.StatisticalMechanics.Code.FK.ContinuousRectangleCrossing.Part9
 public import Theorem.StatisticalMechanics.Code.Foundations.Ergodicity.Part2
@@ -88,7 +93,7 @@ theorem exists_primal_dual_fundamental_clusterInfinite_pos
   have hleft := P.exists_fundamental_clusterInfinite_pos
     mu hTI hprimalExists
   letI : IsProbabilityMeasure (D.dualMeasure mu) :=
-    inferInstance
+    ⟨by rw [dualMeasure, Measure.map_apply (continuous_dualConfigEquiv D.edgeDual).measurable MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
   have hdualUnique : D.dualMeasure mu
       {eta | Pdual.HasUniqueInfiniteCluster eta} = 1 := by
     unfold dualMeasure

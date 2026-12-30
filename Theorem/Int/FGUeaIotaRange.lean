@@ -1,9 +1,12 @@
 module
+import all Def.v1.Atlas.LieGroups.code.DufloJoseph.Part2
+import all Def.v1.Atlas.LieGroups.code.DufloJoseph.Part5
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.LieGroups.code.DufloJoseph.Part8
 
+open TriangularDecomposition
 public section
 
 /--
@@ -24,8 +27,7 @@ private lemma ueaIotaRange_fg
 /--
 [HomAdEquivariant.finite_of_injection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DufloJoseph.lean)
 -/
-@[path]
-private lemma HomAdEquivariant.finite_of_injection
+theorem HomAdEquivariant.finite_of_injection
   [CommRing R]
   [LieRing 𝔤]
   [LieAlgebra R 𝔤]
@@ -254,7 +256,7 @@ private lemma induction_eq
 -- imply
   motive u := by
 -- proof
-  apply UniversalEnvelopingAlgebra.induction halg hι hmul hadd u
+  exact UniversalEnvelopingAlgebra.induction halg hι hmul hadd u
 
 /--
 [uea_ad_leibniz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DufloJoseph.lean)

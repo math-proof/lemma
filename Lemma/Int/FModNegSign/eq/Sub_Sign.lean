@@ -1,10 +1,10 @@
 import Lemma.Nat.Lt.ou.Eq.ou.Gt
-import Lemma.Int.Sign.eq.Neg1.of.Lt_0
-import Lemma.Int.EqSign_1.of.Gt_0
+import Lemma.Int.Sign.eq.Neg1.Lt_0
+import Lemma.Int.EqSign_1.Gt_0
 import Lemma.Nat.Add.is.Eq
-import Lemma.Int.FDiv1.eq.Neg1.of.Lt_0
+import Lemma.Int.FDiv1.eq.Neg1.Lt_0
 import Lemma.Int.Sub.is.Eq
-import Lemma.Int.FDivNeg1.eq.Neg1.of.Gt_0
+import Lemma.Int.FDivNeg1.eq.Neg1.Gt_0
 open Int Nat
 
 
@@ -16,24 +16,24 @@ private lemma main
 -- proof
   obtain h_d | h_d | h_d := Lt.ou.Eq.ou.Gt d 0
   ·
-    have := Sign.eq.Neg1.of.Lt_0 h_d
+    have := Sign.eq.Neg1.Lt_0 h_d
     rw [this]
     simp
     rw [FMod.eq.Sub_MulFDiv]
     rw [Sub.eq.AddNeg]
     apply Add.of.Eq 1
-    rw [FDiv1.eq.Neg1.of.Lt_0 h_d]
+    rw [FDiv1.eq.Neg1.Lt_0 h_d]
     simp
   ·
     rw [h_d]
     norm_num
   ·
-    have := EqSign_1.of.Gt_0 h_d
+    have := EqSign_1.Gt_0 h_d
     rw [this]
     rw [FMod.eq.Sub_MulFDiv]
     rw [SubNeg.comm]
     apply Sub.of.Eq (d := 1)
-    rw [FDivNeg1.eq.Neg1.of.Gt_0 h_d]
+    rw [FDivNeg1.eq.Neg1.Gt_0 h_d]
     simp
 
 

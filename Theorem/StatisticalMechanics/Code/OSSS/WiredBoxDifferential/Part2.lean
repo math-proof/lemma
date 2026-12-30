@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.ActiveBoundaryDifferential
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2

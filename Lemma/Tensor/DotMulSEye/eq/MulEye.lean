@@ -111,7 +111,7 @@ private lemma ndarray
       simp [h]
       apply congrArg NDArray.mk
       funext t
-      have h0 : (↑(0 : ℕ) : NDArray α []).data t = 0 := Nat.cast_zero
+      have h0 : (0 : NDArray α []).data t = 0 := rfl
       rw [h0, zero_mul, zero_mul]
   refine hsum.trans ?_
   erw [sum_congr rfl fun u _ => mul_mul_mul_comm (↑((u = i : Bool).toNat) : NDArray α []) (id (α := NDArray α []) a[i]) (↑((u = j : Bool).toNat) : NDArray α []) (id (α := NDArray α []) b[j])]
@@ -139,7 +139,7 @@ private lemma ndarray
       simp [h]
       apply congrArg NDArray.mk
       funext t
-      have h0 : (↑(0 : ℕ) : NDArray α []).data t = 0 := Nat.cast_zero
+      have h0 : (0 : NDArray α []).data t = 0 := rfl
       rw [h0, zero_mul, zero_mul]
   refine hidx.trans ?_
   refine congrArg (fun x => Mul.mul (↑((i = j : Bool).toNat) : NDArray α []) x) ?_

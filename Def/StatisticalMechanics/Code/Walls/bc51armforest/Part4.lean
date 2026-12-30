@@ -40,6 +40,7 @@ variable {d : ℕ}
 
 namespace Bc51Witness
 
+@[expose]
 def catG : SimpleGraph (Fin 6) := SimpleGraph.fromRel catE
 
 end Bc51Witness

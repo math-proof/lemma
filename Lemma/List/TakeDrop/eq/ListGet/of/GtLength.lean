@@ -1,4 +1,4 @@
-import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+import Lemma.List.Drop.eq.Cons_Drop_Add_1.GtLength
 import Lemma.List.TakeCons.eq.List
 open List
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   (s.drop i).take 1 = [s[i]] := by
 -- proof
-  rw [Drop.eq.Cons_Drop_Add_1.of.GtLength (by assumption)]
+  rw [Drop.eq.Cons_Drop_Add_1.GtLength (by assumption)]
   rw [TakeCons.eq.List]
 
 

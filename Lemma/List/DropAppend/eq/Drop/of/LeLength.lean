@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.Drop.eq.Nil.of.LeLength
+public import Lemma.List.EqDrop.LeLength
 public import Lemma.List.DropAppend.eq.AppendDropS
 open List
 public section
@@ -15,7 +15,7 @@ private lemma main
   (a ++ b).drop i = b.drop (i - a.length) := by
 -- proof
   rw [DropAppend.eq.AppendDropS]
-  rw [Drop.eq.Nil.of.LeLength h]
+  rw [EqDrop.LeLength h]
   simp
 
 

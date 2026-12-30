@@ -1,4 +1,9 @@
-import Syntax.Data.Tensor.Stack
+import Lean
+import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Defs.Part3
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
 
 
 @[path]

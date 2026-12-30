@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part14
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part17
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part18
+import all Def.StatisticalMechanics.Code.OSSS.Coding
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic
+import all Def.StatisticalMechanics.Code.OSSS.Monotonic.Part2
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part24
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part29
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part8
 public import Theorem.StatisticalMechanics.Code.OSSS.AdaptiveCausalKernel.Part35
 open scoped BigOperators
 

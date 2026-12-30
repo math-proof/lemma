@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexStripInterior
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
@@ -23,12 +25,12 @@ open HexWalk List Complex
 open scoped BigOperators Real
 
 
-@[simp] theorem hexStripDirMids_nil (m : ℂ) (h : ℤ) : hexStripDirMids m h [] = [(m, h)] := rfl
+@[simp] theorem hexStripDirMids_nil (m : ℂ) (h : ℤ) : hexStripDirMids m h [] = [(m, h)] := by rfl
 
 @[simp] theorem hexStripDirMids_cons (m : ℂ) (h t : ℤ) (ts : List ℤ) :
     hexStripDirMids m h (t :: ts)
       = (m, h) :: hexStripDirMids (m + HexWalk.halfStep h + HexWalk.halfStep (h + t)) (h + t) ts :=
-  rfl
+  by rfl
 
 
 theorem hexStrip_nonlast_dir (m : ℂ) (h : ℤ) (ts : List ℤ) (v : ℂ)

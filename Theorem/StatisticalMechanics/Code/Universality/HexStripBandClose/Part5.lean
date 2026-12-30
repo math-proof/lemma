@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexStripWindingClose
+import all Def.StatisticalMechanics.Code.Universality.HexStripBandClose.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexStripBandClose.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripWindingClose.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.HexInfraDisplacement.Part4
@@ -25,7 +28,7 @@ open scoped BigOperators Real
 
 @[simp] theorem hexJordan_stripWinding_H (inRegion : ℂ → Prop) (a : ℂ) (h0 : ℤ) (z : ℂ)
     (B : HexStripSimplyConnected inRegion a h0 z) :
-    (hexJordan_stripWinding inRegion a h0 z B).H = B.H := rfl
+    (hexJordan_stripWinding inRegion a h0 z B).H = B.H := by rfl
 
 
 theorem hexJordan_bound (inRegion : ℂ → Prop) (a : ℂ) (h0 : ℤ) (z : ℂ)

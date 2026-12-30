@@ -1,4 +1,8 @@
 module
+import all Def.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part8
+import all Def.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part11
+import all Def.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part5
+import all Def.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part4
 public import Structure.RingTheory.GradedAlgebra.MultigradedFreeResolution
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Lemma.Int.GradedAlgebra.FiniteHomogeneousGenerators

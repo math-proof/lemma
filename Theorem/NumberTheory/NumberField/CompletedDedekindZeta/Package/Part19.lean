@@ -1,4 +1,5 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part19
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part19
@@ -490,13 +491,13 @@ p2m_open_scoped "Classical P2MW.S_NumberField_exists_completedDedekindZeta_packa
 variable (K : Type) [Field K] [NumberField K]
 
 @[scoped simp] theorem multSign_inl (w : {w : InfinitePlace K // IsReal w}) :
-    gapsw80_t6_multSign K (Sum.inl w) = 1 := rfl
+    gapsw80_t6_multSign K (Sum.inl w) = 1 := by rfl
 
 @[scoped simp] theorem multSign_inr_fst (w : {w : InfinitePlace K // IsComplex w}) :
-    gapsw80_t6_multSign K (Sum.inr (w, 0)) = 2 := rfl
+    gapsw80_t6_multSign K (Sum.inr (w, 0)) = 2 := by rfl
 
 @[scoped simp] theorem multSign_inr_snd (w : {w : InfinitePlace K // IsComplex w}) :
-    gapsw80_t6_multSign K (Sum.inr (w, 1)) = -2 := rfl
+    gapsw80_t6_multSign K (Sum.inr (w, 1)) = -2 := by rfl
 
 theorem multSign_sq (c : index K) :
     (gapsw80_t6_multSign K c) ^ 2 = ((mult (gapsw80_t4_placeOf K c)) ^ 2 : ℝ) := by

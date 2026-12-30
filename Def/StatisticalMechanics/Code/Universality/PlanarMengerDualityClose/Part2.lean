@@ -31,6 +31,7 @@ namespace StatMech
 
 namespace Universality
 
+@[expose]
 def pmd_boxFaceBarrier (ω : ConfigSpace (Sym2 (Site 2))) (n : ℤ) : SimpleGraph (Site 2) where
   Adj f g := (hypercubicLattice 2).Adj f g ∧
     ∃ p q : Site 2, sharedPrimalEdge f g = s(p, q) ∧

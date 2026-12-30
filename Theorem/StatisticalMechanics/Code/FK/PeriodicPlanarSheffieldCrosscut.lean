@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffield.Part4
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldCrosscut
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlane.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneBarrier
 public import Theorem.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldHalfPlaneJoinedArms.Part2
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarSheffieldCrosscut
@@ -24,18 +27,18 @@ variable {V : Type*} [DecidableEq V] [Countable V]
 
 @[simp] theorem PeriodicPlaneEmbedding.simpleWalkArc_nil
     (E : PeriodicPlaneEmbedding P) (x : V) :
-    E.simpleWalkArc (.nil : P.graph.Walk x x) = Path.refl _ := rfl
+    E.simpleWalkArc (.nil : P.graph.Walk x x) = Path.refl _ := by rfl
 
 @[simp] theorem PeriodicPlaneEmbedding.simpleWalkArc_single
     (E : PeriodicPlaneEmbedding P) {x y : V} (hxy : P.graph.Adj x y) :
-    E.simpleWalkArc (.cons hxy .nil) = E.edgeArc hxy := rfl
+    E.simpleWalkArc (.cons hxy .nil) = E.edgeArc hxy := by rfl
 
 @[simp] theorem PeriodicPlaneEmbedding.simpleWalkArc_cons_cons
     (E : PeriodicPlaneEmbedding P) {x y z w : V}
     (hxy : P.graph.Adj x y) (hyz : P.graph.Adj y z)
     (p : P.graph.Walk z w) :
     E.simpleWalkArc (.cons hxy (.cons hyz p)) =
-      (E.edgeArc hxy).trans (E.simpleWalkArc (.cons hyz p)) := rfl
+      (E.edgeArc hxy).trans (E.simpleWalkArc (.cons hyz p)) := by rfl
 
 
 theorem PeriodicPlaneEmbedding.simpleWalkArc_range

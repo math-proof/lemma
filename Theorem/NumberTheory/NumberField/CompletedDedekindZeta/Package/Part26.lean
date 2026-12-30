@@ -1,4 +1,6 @@
 module
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part25
+import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part26
 public import Mathlib
 public import Theorem.Int.P2MUtil
 public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part26
@@ -493,7 +495,7 @@ variable (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
 
 @[scoped simp] theorem coe_bridgeMatZUnit :
     ((gapsw80_t6_bridgeMatZUnit K I : Matrix (Fin (nK K)) (Fin (nK K)) ℤ))
-      = gapsw80_t6_bridgeMatZ K I := rfl
+      = gapsw80_t6_bridgeMatZ K I := by rfl
 
 end Gapsw80T6TraceDualBridge
 end FLT

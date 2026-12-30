@@ -7,7 +7,8 @@ public import Instance.Order.StrictTotalOrder
 public import Lemma.Set.StrictTotalOrder
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Abbrev.Combinatorics.Matching.GaleShapley.Part2
+public import Instance.Combinatorics.Matching.GaleShapley
+public import Abbrev.GaleShapley.TypeMax.Type.Type
 
 @[expose] public section
 

@@ -16,7 +16,7 @@ public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section36
 open CategoryTheory AlgebraicTopology Limits TopologicalSpace MonoidalCategory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section36.lean -/
 /-
@@ -35,7 +35,7 @@ variable (R : Type) [CommRing R]
 /-- The inclusion `V ↪ U` of opens `V ≤ U` as a morphism in `TopCat`. -/
 def opensInclusion {X : TopCat.{0}} (U V : TopologicalSpace.Opens X) (h : V ≤ U) :
     TopCat.of ↑V.1 ⟶ TopCat.of ↑U.1 :=
-  ⟨fun x => ⟨x.1, h x.2⟩, continuous_inclusion h⟩
+  TopCat.ofHom ⟨fun x => ⟨x.1, h x.2⟩, continuous_inclusion h⟩
 
 /-- The relative singular cohomology `H^p(U, V; R)` of an `OpenNbhdPair (U, V)`,
 constructed as the `p`-th cohomology of the kernel of the cochain restriction

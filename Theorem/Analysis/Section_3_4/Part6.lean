@@ -38,6 +38,6 @@ theorem SetTheory.Set.mem_iUnion {I:Set} (A: I → Set) (x:Object) :
     x ∈ iUnion I A ↔ ∃ α:I, x ∈ A α := by
   rw [union_axiom]; constructor
   . simp_all [replacement_axiom]
-  grind [replacement_axiom]
+  grind [_root_.Set.In_Replace.is.Any.of.All_Eq]
 
 end Chapter3

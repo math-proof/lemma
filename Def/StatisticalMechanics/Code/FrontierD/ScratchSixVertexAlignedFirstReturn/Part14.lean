@@ -20,6 +20,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace ScratchLocalRetieC
 
+@[expose]
 noncomputable def doubledAlignedSlot
     {T : EvenTorus} {omega eta : SixVertexArrows T}
     (homega : omega.IceRule) (heta : eta.IceRule)
@@ -29,6 +30,7 @@ noncomputable def doubledAlignedSlot
     homega heta hdegree layer x.1
   if x.2 then !selected else selected
 
+@[expose]
 def doubledAlignedVertex
     {T : EvenTorus} {omega eta : SixVertexArrows T}
     (x : DoubledAlignedState omega eta) : T.Vertex :=

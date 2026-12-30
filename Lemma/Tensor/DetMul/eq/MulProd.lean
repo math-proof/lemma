@@ -2,6 +2,7 @@ import Lemma.Tensor.Det.eq.DetToMatrix
 import Lemma.Tensor.Mul
 import Lemma.Tensor.MulStack.eq.Stack_Mul
 import Lemma.Tensor.Prod_0.eq.Prod_Get
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 set_option maxHeartbeats 200000
 

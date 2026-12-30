@@ -1,4 +1,5 @@
 import Lemma.Tensor.GetAdd.eq.AddGetS
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor
 
 

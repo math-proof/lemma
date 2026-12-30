@@ -1,13 +1,14 @@
 module
 import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct
-import all Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part3
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.GroupTheory.Perm.Fin
 public import Def.Combinatorics.Enumerative.Stirling.Part4
 public import Lemma.Finset.Enumerative.Stirling
-public import Abbrev.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part3
+public import Theorem.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part37
+public import Abbrev.MetaMathlibExt.Type.Nat.Nat.Lt0.Nat.ZagOriginalTotal
+public import Abbrev.MetaMathlibExt.Type.Nat.Lt0.Nat.ZagReflectedTotal
 
 
 public section

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.EdgeMarginal.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FiniteEnergy.Part4

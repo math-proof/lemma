@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.ReachDomination
 public import Theorem.StatisticalMechanics.Code.OSSS.ReachDomination.Part3
 open scoped BigOperators
 open MeasureTheory

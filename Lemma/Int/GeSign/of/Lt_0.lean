@@ -1,4 +1,4 @@
-import Lemma.Int.Sign.eq.Neg1.of.Lt_0
+import Lemma.Int.Sign.eq.Neg1.Lt_0
 import Lemma.Nat.Le_Sub_1.of.Lt
 open Nat Int
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   sign d ≥ d := by
 -- proof
-  have := Sign.eq.Neg1.of.Lt_0 h
+  have := Sign.eq.Neg1.Lt_0 h
   rw [this]
   have := Le_Sub_1.of.Lt h
   simp_all

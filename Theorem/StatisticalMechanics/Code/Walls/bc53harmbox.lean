@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part3
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc52jordanbridge.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount
@@ -69,7 +72,7 @@ theorem threeRay_canonical_origin :
     · refine ⟨px_adj 0, ?_⟩
       have := px_ray_open 0; simpa [px] using this
     · refine ⟨py_adj 0, ?_⟩
-      have := py_ray_open 0 (le_refl 0); simpa [py] using this
+      have := py_ray_open 0 (le_refl 0); simpa [px, py] using this
     · refine ⟨?_, ?_⟩
       · rw [hypercubicLattice_adj, Fin.sum_univ_two]; simp [px]
       · have := px_ray_open (-1)

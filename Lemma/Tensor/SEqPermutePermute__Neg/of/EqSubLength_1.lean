@@ -54,7 +54,7 @@ private lemma main
           ·
             rw [h_toNat]
             simp
-            repeat rw [Drop.eq.Nil.of.LeLength (by simp)]
+            repeat rw [EqDrop.LeLength (by simp)]
             simp
             repeat rw [EqTake.of.LeLength (by simp)]
             rw [Permute__Neg.eq.Rotate_SubLength_1.of.GtLength_0]
@@ -115,7 +115,7 @@ private lemma ndarray
           ·
             rw [h_toNat]
             simp
-            repeat rw [Drop.eq.Nil.of.LeLength (by simp)]
+            repeat rw [EqDrop.LeLength (by simp)]
             simp
             repeat rw [EqTake.of.LeLength (by simp)]
             rw [Permute__Neg.eq.Rotate_SubLength_1.of.GtLength_0]

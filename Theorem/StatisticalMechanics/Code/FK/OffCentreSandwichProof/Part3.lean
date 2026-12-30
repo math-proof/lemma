@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreSandwichProof.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
 public import Theorem.StatisticalMechanics.Code.FK.DensityFiniteToInfinite.Part2

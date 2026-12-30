@@ -1,5 +1,5 @@
-import Lemma.Int.FMod.eq.Zero.of.Any_Eq_Mul
-import Lemma.Int.FModAdd.eq.FMod.of.FMod.eq.Zero
+import Lemma.Int.EqFmod.Any_Eq_Mul
+import Lemma.Int.FmodAdd.eq.Fmod.EqFmod
 open Int
 
 
@@ -9,8 +9,8 @@ private lemma main
 -- imply
   (q * d + r).fmod d = r.fmod d := by
 -- proof
-  apply FModAdd.eq.FMod.of.FMod.eq.Zero
-  apply FMod.eq.Zero.of.Any_Eq_Mul
+  apply FmodAdd.eq.Fmod.EqFmod
+  apply EqFmod.Any_Eq_Mul
   use q
 
 

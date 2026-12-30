@@ -5,6 +5,7 @@ import Lemma.Tensor.GetMul.eq.MulGet
 import Lemma.Tensor.Pow.eq.TensorListPow
 import Lemma.Vector.GetMul.eq.MulGet
 import Lemma.Vector.GetMul.eq.Mul_Get
+import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor Vector
 
 

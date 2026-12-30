@@ -1,5 +1,5 @@
 import Lemma.Nat.LtMulS.of.Lt.Le.Gt_0.Gt_0
-import Lemma.Hyperreal.EqSquareSqrt.of.Gt_0
+import Lemma.Hyperreal.EqSquareSqrt.Gt_0
 import Lemma.Hyperreal.Infinite.is.All_GtAbs
 import Lemma.Hyperreal.NotInfinitesimal.is.Any_GeAbs
 import Lemma.Nat.Gt.of.Gt.Gt

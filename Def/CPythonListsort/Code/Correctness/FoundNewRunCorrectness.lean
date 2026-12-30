@@ -16,6 +16,7 @@ writes are proved semantically inert, while every taken merge is discharged by
 `mergeAt_correct`.
 -/
 namespace CPythonListsort
+open MergeAtStableFrame
 
 universe u v
 
@@ -41,7 +42,7 @@ def MergeAtCorrectnessProvider
         PendingRunsCorrect lt input merged.state scanned ∧
         EntrySnapshotPermutation source merged.state.data ∧
         merged.state.key_compare = occurrenceComparator lt ∧
-        SortSlice.EqualOutsideRange pre.data merged.state.data
+        EqualOutsideRange pre.data merged.state.data
           pre.basekeys scanned
 
 def foundNewRunTakenMergeLt : BoolComparator Nat :=

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FreeDLRKernel
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.CrossBoxGeneralKeystone.Part3
 public import Theorem.StatisticalMechanics.Code.FK.DlrInfiniteSandwich
