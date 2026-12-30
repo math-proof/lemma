@@ -5,7 +5,7 @@ import all Def.StatisticalMechanics.Code.Walls.bc65connected
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc64coarseembed.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount
-public import Instance.StatisticalMechanics.Code.Walls.bc65connected.Part4
+public import Instance.DecidableRel.AdjBc65_cat3G
 open Set SimpleGraph Finset MeasureTheory Filter Topology
 open scoped BigOperators ENNReal NNReal
 open StatMech StatMech.Lattice StatMech.ConfigSpace

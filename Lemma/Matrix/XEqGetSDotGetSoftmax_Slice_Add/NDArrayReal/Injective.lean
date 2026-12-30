@@ -1,3 +1,4 @@
+import Lemma.Matrix.Get_Slice.eq.Fun_OfFun_Get
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Matrix.XEqSumS_Mul_Get.Injective
 import Instance.Coe.FunctionFin.FunctionFin
@@ -28,7 +29,7 @@ import Syntax.Term.Pow_Prod
 import Def.FunctionFin_Tensor.Tensor_Cons
 open Matrix Hyperreal Vector
 open scoped Matrix Transpose
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 999999
 
 
 private def flatIndex {a b : ℕ} (i : Fin a) (j : Fin b) : Fin (a * b) :=
@@ -38,17 +39,6 @@ private def flatIndex {a b : ℕ} (i : Fin a) (j : Fin b) : Fin (a * b) :=
     omega
   ⟨i.val * b + j.val, h⟩
 
-
-private lemma add_batch
-  [Add α]
-  {b m n : ℕ}
--- given
-  (A : α ^ (m × n)) (B : Fin b → α ^ (m × n)) :
--- imply
-  (A : α ^ [b × m × n]) + (B : α ^ [b × m × n]) =
-    ((fun i : Fin b => A + B[i]) : α ^ [b × m × n]) :=
--- proof
-  Add.eq.Fun_Add_Get A B
 
 /-- Indexing a stack along its first axis recovers the corresponding array. -/
 @[path]
@@ -67,10 +57,10 @@ The key layout places the gathered index last, and the value layout places it se
 @[path]
 private lemma gather_entries {m n r : ℕ}
 -- given
-  (X : ℝ ^ [n × n × r]) (d : Fin m → Fin n)
+  (X : ℝ ^ (n × n × r)) (d : Fin m → Fin n)
   (i : Fin n) (j : Fin m) (k : Fin r) :
 -- imply
-  let Y := [j : m] X[:, d[j]]
+  let Y := [j : m] X.toNDArray[:, d[j]]
   (Y.permute 0 2 : Fin n → ℝ ^ (r × m)) i k j = (X : Fin n → ℝ ^ (n × r)) i d[j] k ∧
     (Y.permute 0 1 : Fin n → ℝ ^ (m × r)) i j k = (X : Fin n → ℝ ^ (n × r)) i d[j] k := by
 -- proof
@@ -78,7 +68,14 @@ private lemma gather_entries {m n r : ℕ}
   have hy : Y[j][i][k].item = (X : Fin n → ℝ ^ (n × r)) i d[j] k := by
     unfold Y
     erw [get_stack, get_stack]
-    rfl
+    change X.data ((List.equivFin [n, n, r]).symm _) = X.data (i, d[j], k, PUnit.unit)
+    apply congrArg X.data
+    apply (List.equivFin [n, n, r]).injective
+    rw [Equiv.apply_symm_apply]
+    apply Fin.ext
+    change i.val * (n * (r * 1)) + (d[j].val * (r * 1) + (k.val * 1 + 0)) =
+      0 + 1 * k.val + r * 1 * d[j].val + n * (r * 1) * i.val
+    ring
   constructor
   all_goals
     first
@@ -122,28 +119,29 @@ private lemma main
 -- given
   (h : d.Injective)
   (Q K V : ℝ ^ (n × d_z))
-  (K' V' : ℝ ^ [n × n × d_z]) :
+  (K' V' : ℝ ^ (n × n × d_z)) :
 -- imply
-  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + (([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ [n × 1 × n]) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z]) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z])) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
-    (↑((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((([j < m] K[d[j]] : ℝ ^ (m × d_z))ᵀ : ℝ ^ [n × d_z × m]) + ((([j : m] K'[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) : ℝ ^ [n × d_z × m])) : Fin n → ℝ ^ (1 × m))[:, 0] : ℝ ^ (n × m)).softmax[:, _] : ℝ ^ [n × 1 × m]) ⬝ ((([j < m] V[d[j]] : ℝ ^ (m × d_z)) : ℝ ^ [n × m × d_z]) + ((([j : m] V'[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) : ℝ ^ [n × m × d_z])) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) := by
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((Kᵀ : Torch.Tensor ℝ [d_z, n]) : ℝ ^ (n × d_z × n)) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + (([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ ((((V : ℝ* ^ (n × d_z)) : Torch.Tensor ℝ* [n, d_z]) : ℝ* ^ (n × n × d_z)) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+    (↑((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((([j < m] K[d[j]] : ℝ ^ (m × d_z))ᵀ : Torch.Tensor ℝ [d_z, m]) : ℝ ^ (n × d_z × m)) + ((([j : m] K'.toNDArray[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) : ℝ ^ (n × d_z × m))) : Fin n → ℝ ^ (1 × m))[:, 0] : ℝ ^ (n × m)).softmax[:, _] : ℝ ^ (n × 1 × m)) ⬝ (((([j < m] V[d[j]] : ℝ ^ (m × d_z)) : Torch.Tensor ℝ [m, d_z]) : ℝ ^ (n × m × d_z)) + ((([j : m] V'.toNDArray[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) : ℝ ^ (n × m × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) := by
 -- proof
   have hΞ : ([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) =
       ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) := by
     ext i j
     simp [Matrix.of_apply]
     exact mul_one _
-  have hK : (([j : m] K'[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) =
+  have hK : (([j : m] K'.toNDArray[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) =
     fun i => (Matrix.of fun k j => (K' : Fin n → ℝ ^ (n × d_z)) i d[j] k : ℝ ^ (d_z × m)) := by
     funext i
     ext k j
     exact (gather_entries K' d i j k).1
-  have hV : (([j : m] V'[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) =
+  have hV : (([j : m] V'.toNDArray[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) =
     fun i => (Matrix.of fun j k => (V' : Fin n → ℝ ^ (n × d_z)) i d[j] k : ℝ ^ (m × d_z)) := by
     funext i
     ext j k
     exact (gather_entries V' d i j k).2
   rw [hΞ, hK, hV]
-  erw [add_batch, add_batch, add_batch, add_batch]
+  erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
+  erw [Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get]
   simp only [Dot.eq.Fun_MulGetS]
   let A : ℝ ^ (n × n) := [i < n] [j < n] ∑ k : Fin d_z, Q[i][k] * (K[j][k] + (K' : Fin n → ℝ ^ (n × d_z))[i][j][k])
   intro i a

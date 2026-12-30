@@ -5,7 +5,7 @@ import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.P
 import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
-public import Instance.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part2
+public import Instance.Decidable.HexAWIsInterior
 
 
 public section

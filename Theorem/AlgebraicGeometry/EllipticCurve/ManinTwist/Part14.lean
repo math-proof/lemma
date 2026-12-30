@@ -44,7 +44,7 @@ universe u
 
 variable {F : Type u} [Field F]
 
-private theorem product_formula {R : Type*} [CommRing R]
+theorem product_formula {R : Type*} [CommRing R]
     (a b c t f g : R) :
     let cubicAtT := t ^ 3 + a * t ^ 2 + b * t + c
     let common :=
@@ -56,7 +56,7 @@ private theorem product_formula {R : Type*} [CommRing R]
   dsimp only
   ring
 
-private theorem symmetricOutput_zero (W : WeierstrassCurve F)
+theorem symmetricOutput_zero (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] (f g : F[X]) :
     symmetricOutput W f g 0 =
       (X * f) ^ 2 - C (2 * W.a₄) * (X * f) * g -
@@ -67,13 +67,13 @@ private theorem symmetricOutput_zero (W : WeierstrassCurve F)
     WeierstrassCurve.b₆, WeierstrassCurve.b₈]
   simp only [C_ofNat]
 
-private theorem symmetricOutput_two (W : WeierstrassCurve F)
+theorem symmetricOutput_two (W : WeierstrassCurve F)
     (f g : F[X]) :
     symmetricOutput W f g 2 = (X * g - f) ^ 2 := by
   simp [symmetricOutput, symmetricInput, WeierstrassCurve.addSubMap]
   ring
 
-private theorem algebraMap_symmetricOutput_zero (W : WeierstrassCurve F)
+theorem algebraMap_symmetricOutput_zero (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] (r : RatFunc F) :
     algebraMap F[X] (RatFunc F)
       (symmetricOutput W r.num r.denom 0) =
@@ -87,7 +87,7 @@ private theorem algebraMap_symmetricOutput_zero (W : WeierstrassCurve F)
   unfold symmetricFirstRat
   ring
 
-private theorem algebraMap_symmetricOutput_two (W : WeierstrassCurve F)
+theorem algebraMap_symmetricOutput_two (W : WeierstrassCurve F)
     (r : RatFunc F) :
     algebraMap F[X] (RatFunc F)
       (symmetricOutput W r.num r.denom 2) =
@@ -100,7 +100,7 @@ private theorem algebraMap_symmetricOutput_two (W : WeierstrassCurve F)
   unfold symmetricDenominatorRat
   ring
 
-private theorem symmetricOutput_zero_ratio (W : WeierstrassCurve F)
+theorem symmetricOutput_zero_ratio (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] (r : RatFunc F) :
     algebraMap F[X] (RatFunc F) (symmetricOutput W r.num r.denom 0) /
       algebraMap F[X] (RatFunc F) (symmetricOutput W r.num r.denom 2) =
@@ -108,7 +108,7 @@ private theorem symmetricOutput_zero_ratio (W : WeierstrassCurve F)
   rw [algebraMap_symmetricOutput_zero, algebraMap_symmetricOutput_two]
   field_simp [RatFunc.algebraMap_ne_zero (RatFunc.denom_ne_zero r)]
 
-private theorem paperY_negY (W : WeierstrassCurve F)
+theorem paperY_negY (W : WeierstrassCurve F)
     [W.IsCharNeTwoNF] [W.IsElliptic] (x y : RatFunc F) :
     paperY W ((twist W).toAffine.negY x y) = -paperY W y := by
   simp only [WeierstrassCurve.Affine.negY, twist, zero_mul, sub_zero]

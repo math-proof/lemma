@@ -13,7 +13,7 @@ module
 
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopDisorderKacWard
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopCriticalWeight
-public import Instance.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part2
+public import Instance.DecidableRel.AdjOns_rectDualGraph
 open Finset SimpleGraph
 
 

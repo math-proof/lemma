@@ -18,7 +18,7 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Instance.Combinatorics.SimpleGraph.FleischnerStrong.Part2
+public import Instance.Finite.CycleCopyEdge
 
 
 public section

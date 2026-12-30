@@ -10,7 +10,8 @@ public import Theorem.Combinatorics.Words.LyndonWord.Part14
 public import Theorem.Finset.Words.LyndonWord
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FreeAlgebra
-public import Instance.Algebra.Lie.WittMultigradedDimension.Part2
+public import Instance.IsTrans.WittLyndonPair.WittLyndonPairRel
+public import Instance.Irrefl.WittLyndonPairRel
 open scoped BigOperators
 
 

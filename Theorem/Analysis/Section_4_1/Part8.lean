@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Instance.Analysis.Section_4_1.Part5
+public import Instance.LE.Int
+public import Instance.LT.Int
 set_option doc.verso.suggestions false
 
 

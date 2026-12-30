@@ -1,3 +1,4 @@
+import Def.Tensor_Append.Tensor_AppendBroadcastShape.Tensor_Append
 import Lemma.Tensor.EqMatmul_0'0
 import Lemma.Tensor.Reshape0.eq.Zero
 open Tensor
@@ -43,7 +44,7 @@ private lemma main
       rw [List.length_append, List.length_take]
       omega
     rw [Tensor.EqMatmul_0'0 _ hlen]
-    have hp : List.broadcast_shape s (s.take (s.length - s'.length) ++ s') ++ [m, k] =
+    have hp : s.broadcast_shape (s.take (s.length - s'.length) ++ s') ++ [m, k] =
         List.broadcast_shape s s' ++ [m, k] := by
       simp [List.broadcast_shape]
       split_ifs with h_l h_u
@@ -102,7 +103,7 @@ private lemma ndarray
       rw [List.length_append, List.length_take]
       omega
     rw [Tensor.EqMatmul_0'0.ndarray _ hlen]
-    have hp : List.broadcast_shape s (s.take (s.length - s'.length) ++ s') ++ [m, k] =
+    have hp : s.broadcast_shape (s.take (s.length - s'.length) ++ s') ++ [m, k] =
         List.broadcast_shape s s' ++ [m, k] := by
       simp [List.broadcast_shape]
       split_ifs with h_l h_u
@@ -123,4 +124,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-16
--- updated on 2026-12-23
+-- updated on 2026-12-30

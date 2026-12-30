@@ -1,7 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKDisjointBoxDomainMarkov.Part3
-public import Instance.StatisticalMechanics.Code.FK.EdgeSubsetDomainMarkov.Part2
+public import Instance.DecidableRel.AdjEdgeSubsetInducedWiring
 open Finset SimpleGraph
 open scoped BigOperators
 

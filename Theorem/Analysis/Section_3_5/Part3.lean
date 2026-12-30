@@ -3,7 +3,7 @@ public import Mathlib
 public import Abbrev.Analysis.Section_3_1_api
 public import Abbrev.Analysis.Section_3_2_api
 public import Theorem.Analysis.Section_3_4.Part8
-public import Instance.Analysis.Section_3_5.Part2
+public import Instance.SProd.Set.Set.Set
 
 
 public section

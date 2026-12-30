@@ -6,7 +6,7 @@ import Lemma.Tensor.DataMul.eq.Mul_Data
 import Lemma.Vector.Eq.is.All_EqGetS
 import Lemma.Vector.GetMul.eq.MulGet
 import Lemma.Vector.GetMul.eq.Mul_Get
-import Def.LinearAlgebra.Matrix.Matmul
+import Def.Tensor.Tensor_MatmulShape.Tensor
 open List Tensor Vector Bool Fin
 
 

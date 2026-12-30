@@ -1,6 +1,6 @@
 import Lemma.Nat.Gt.is.Ge.Ne
 import Lemma.Int.EqSign_1.Gt_0
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 import Lemma.Int.FDiv.eq.FloorDiv
 import Lemma.Int.LeSub.is.Le_Add
 import Lemma.Rat.Le.of.LeDivS.Gt_0
@@ -21,7 +21,7 @@ private lemma main
 -- imply
   n.fmod d ∈ Icc (sign d) d := by
 -- proof
-  apply In_Icc.of.Le.Le
+  apply In_Icc.of.Le.et.Le
   ·
     have := GeFmod.Gt_0 h₀ n
     have := Gt.of.Ge.Ne this h₁
@@ -48,4 +48,4 @@ private lemma main
 
 
 -- created on 2025-03-30
--- updated on 2025-05-04
+-- updated on 2026-12-30

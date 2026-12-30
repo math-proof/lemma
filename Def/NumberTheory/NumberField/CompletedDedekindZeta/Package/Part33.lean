@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorem.Int.P2MUtil
-public import Instance.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part2
+public import Instance.MulAction.Units.Gapsw80_t8_nonzeroIdeal_I
 
 
 public section

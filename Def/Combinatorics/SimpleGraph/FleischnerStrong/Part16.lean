@@ -18,7 +18,8 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Instance.Combinatorics.SimpleGraph.FleischnerStrong.Part3
+public import Instance.Finite.CompressedTransitionEdge
+public import Instance.Finite.UnpairedTransitionEdge
 
 
 public section

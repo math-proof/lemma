@@ -663,19 +663,25 @@ async function searchModules({ regex, like, caseSensitive, limit, offset, type, 
   return { data, more };
 }
 
+export const rankQuery = Symbol('rankQuery');
+
 /** Lean subtree search. Exact hits win; otherwise the expanded similar hits. */
-async function searchLeanHits(expression, { limit, offset, sections, preferImply = false }) {
+async function searchFormula(mode, expression, { limit, offset, sections, preferImply = false }) {
   let data = [];
   let exact = [];
   let similar = [];
   let more = false;
   try {
-    const { searchLeanSimilar } = await import('../leanInvertedIndex.js');
+    const input = mode === 'latex' ? latexToFingerprint(String(expression ?? '')) : expression;
+    if (input == null || input === '') return { data, exact, similar, more };
+    const { searchLeanSimilar, searchJsonSimilar } = await import('../leanInvertedIndex.js');
     const pool = getMysqlPool();
-    const result = await searchLeanSimilar(expression, { limit, offset, pool, sections, preferImply });
+    const search = mode === 'latex' ? searchJsonSimilar : searchLeanSimilar;
+    const result = await search(input, { limit, offset, pool, sections, preferImply });
     const queryJson = result.query?.json ?? null;
     const enrich = async (hit) => {
       const { queryJson: hitQuery, ...base } = hit;
+      base[rankQuery] = queryJson;
       const hitJson = hitQuery ?? queryJson;
       if (hit.section && hit.section !== 'imply') {
         if (hit.section === 'proof') {
@@ -691,7 +697,7 @@ async function searchLeanHits(expression, { limit, offset, sections, preferImply
     data = (result.exactTotal ?? 0) > 0 ? exact : similar;
     more = !!result.more;
   } catch (e) {
-    console.warn('[lean-search]', e.message);
+    console.warn('[' + mode + '-search]', e.message);
     data = [];
     exact = [];
     similar = [];
@@ -701,38 +707,9 @@ async function searchLeanHits(expression, { limit, offset, sections, preferImply
 }
 
 /** LaTeX source → fingerprint tree → the same formula hits as Lean search. */
-async function searchLatexHits(source, { limit, offset, sections, preferImply = false }) {
-  let data = [];
-  let exact = [];
-  let more = false;
-  try {
-    const json = latexToFingerprint(String(source ?? ''));
-    if (json == null || json === '') return { data, exact, similar: [], more };
-    const { searchJsonExact } = await import('../leanInvertedIndex.js');
-    const pool = getMysqlPool();
-    const result = await searchJsonExact(json, { limit, offset, pool, sections, preferImply });
-    const queryJson = result.query?.json ?? json;
-    const enrich = async (hit) => {
-      if (hit.section && hit.section !== 'imply') {
-        if (hit.section === 'proof') {
-          const steps = await storedProofSteps(pool, hit.module);
-          return { ...hit, match: 'exact', ...proofLatex(hit.module, hit, queryJson, steps) };
-        }
-        return { ...hit, match: 'exact', ...sectionLatex(hit.module, hit, queryJson) };
-      }
-      return { ...hit, match: 'exact', ...latexForModule(hit.module, queryJson, hit.lemmaId) };
-    };
-    exact = await Promise.all(result.hits.map((hit) => enrich(hit)));
-    data = exact;
-    more = (result.total ?? exact.length) > offset + exact.length;
-  } catch (e) {
-    console.warn('[latex-search]', e.message);
-    data = [];
-    exact = [];
-    more = false;
-  }
-  return { data, exact, similar: [], more };
-}
+
+const searchLeanHits = (expression, options) => searchFormula('lean', expression, options);
+const searchLatexHits = (expression, options) => searchFormula('latex', expression, options);
 
 async function searchDocstrings(query, { limit, offset }) {
   const qt = String(query ?? '').trim();
@@ -853,6 +830,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
     .filter((name) => SECTION_NAMES.has(name));
   const sections = requestedSections.length ? requestedSections : ['imply'];
   let reportedSections = sections;
+  let fallbackSection = null;
 
   const caseSensitive = hasKey(dict, 'caseSensitive');
   const wholeWord = hasKey(dict, 'wholeWord');
@@ -950,6 +928,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
     exact = latexHit.exact;
     similar = latexHit.similar;
     more = latexHit.more;
+    fallbackSection = latexHit.fallbackSection ?? null;
     if (!requestedSections.length) {
       const found = [...new Set(latexHit.data.map((hit) => hit.section).filter(Boolean))];
       if (found.length) reportedSections = found;
@@ -1016,6 +995,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
     mode,
     lean: mode === 'lean' ? lean : null,
     section: reportedSections.join(','),
+    ...(fallbackSection ? { fallbackSection } : {}),
     replacement,
     limit,
     offset,

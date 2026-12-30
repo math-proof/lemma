@@ -30,6 +30,41 @@ namespace MetaMathlibExt
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
+private theorem wittWordSpanGT_repr_eq_zero (K : Type) [Field K] {r : ℕ}
+    {w q : List (Fin r)} {x : FreeAlgebra K (Fin r)} (hq : ¬w < q)
+    (hx : x ∈ wittWordSpanGT K w) :
+    (FreeAlgebra.basisFreeMonoid K (Fin r)).repr x (FreeMonoid.ofList q) = 0 := by
+  induction hx using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨z, hz, rfl⟩ := hx
+    rw [wittAssocWord, Module.Basis.repr_self]
+    apply Finsupp.single_eq_of_ne
+    intro heq
+    have hqz : q = z := FreeMonoid.ofList.injective heq
+    exact hq (hqz ▸ hz.2)
+  | zero => simp
+  | add x y _ _ hx hy => simp [map_add, hx, hy]
+  | smul c x _ hx => simp [map_smul, hx]
+
+private theorem wittTriangular_repr_self (K : Type) [Field K] {r : ℕ}
+    {w : List (Fin r)} {x : FreeAlgebra K (Fin r)} (hx : WittTriangular K w x) :
+    (FreeAlgebra.basisFreeMonoid K (Fin r)).repr x (FreeMonoid.ofList w) = 1 := by
+  have hzero := wittWordSpanGT_repr_eq_zero K (w := w) (q := w) (lt_irrefl w) hx
+  rw [map_sub, Finsupp.sub_apply] at hzero
+  rw [wittAssocWord, Module.Basis.repr_self, Finsupp.single_eq_same] at hzero
+  exact sub_eq_zero.mp hzero
+
+private theorem wittTriangular_repr_eq_zero_of_lt (K : Type) [Field K] {r : ℕ}
+    {w q : List (Fin r)} {x : FreeAlgebra K (Fin r)} (hx : WittTriangular K w x)
+    (hqw : q < w) :
+    (FreeAlgebra.basisFreeMonoid K (Fin r)).repr x (FreeMonoid.ofList q) = 0 := by
+  have hzero := wittWordSpanGT_repr_eq_zero K (w := w) (q := q)
+    (not_lt_of_ge hqw.le) hx
+  rw [map_sub, Finsupp.sub_apply] at hzero
+  have hne : FreeMonoid.ofList q ≠ FreeMonoid.ofList w := by
+    exact fun heq => hqw.ne (FreeMonoid.ofList.injective heq)
+  rwa [wittAssocWord, Module.Basis.repr_self, Finsupp.single_eq_of_ne hne, sub_zero] at hzero
+
 theorem wittAssocLyndonFamily_linearIndependent (K : Type) [Field K] {r : ℕ}
     (degree : Fin r → ℕ) :
     LinearIndependent K (fun w : LyndonWordsOfContent degree =>

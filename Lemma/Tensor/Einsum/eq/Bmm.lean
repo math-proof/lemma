@@ -1,3 +1,4 @@
+import Def.Tensor.Tensor_MatmulShape.Tensor
 import Lemma.Tensor.Tensordot.eq.Bmm
 import Lemma.Tensor.SEqBmmS.of.SEq.SEq
 import Lemma.Tensor.SEqResize.of.Eq_Get
@@ -50,4 +51,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-15
--- updated on 2026-12-25
+-- updated on 2026-12-30

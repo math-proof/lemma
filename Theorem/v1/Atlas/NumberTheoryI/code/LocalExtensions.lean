@@ -149,6 +149,7 @@ theorem integral_closure_isLocalRing
       Irreducible.coprime_pow_of_not_dvd d Polynomial.irreducible_X hq_ndvd
 
     have hfact' : f_bar = q * Polynomial.X ^ d := by rw [hfact, mul_comm]
+    -- upstream gap: `irreducible_no_coprime_factor_mod` is not defined in repo or Mathlib
     rcases irreducible_no_coprime_factor_mod hirr q (Polynomial.X ^ d) hfact' hcoprime with hu | hu
     ·
 

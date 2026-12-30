@@ -1,5 +1,5 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
-import Def.LinearAlgebra.Matrix.Matmul
+import Def.Tensor.Tensor_MatmulShape.Tensor
 open Bool List Tensor Fin
 set_option maxHeartbeats 500000
 

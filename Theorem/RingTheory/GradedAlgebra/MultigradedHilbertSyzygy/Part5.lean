@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.Finiteness.Nakayama
-public import Instance.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part2
+public import Instance.Decomposition.Mgsyz_freeComponent
 
 
 public section

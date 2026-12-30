@@ -23,13 +23,21 @@ open HilbertSymbol
 
 noncomputable section
 
+namespace HilbertSymbol
+
+/-- Inclusion of $p$-adic integer units into $p$-adic field units. -/
+noncomputable def unitZpToQp {p : ℕ} [Fact (Nat.Prime p)] (u : ℤ_[p]ˣ) : ℚ_[p]ˣ :=
+  Units.map (PadicInt.Coe.ringHom (p := p)).toMonoidHom u
+
+end HilbertSymbol
+
 /-- The prime $p$ viewed as a unit in $\mathbb{Q}_p^\times$. -/
 noncomputable def qpPrime (p : ℕ) [Fact (Nat.Prime p)] : ℚ_[p]ˣ :=
   Units.mk0 (p : ℚ_[p]) (Nat.cast_ne_zero.mpr (Nat.Prime.ne_zero Fact.out))
 
 /-- The Legendre symbol $\left(\frac{v}{p}\right)$ of a $p$-adic unit $v \in \mathbb{Z}_p^\times$,
 computed via the reduction mod $p$. -/
-def padicUnitLegendre (v : ℤ_[p]ˣ) : ℤ :=
+def padicUnitLegendre {p : ℕ} [Fact (Nat.Prime p)] (v : ℤ_[p]ˣ) : ℤ :=
   legendreSym p (ZMod.val (PadicInt.toZMod (v : ℤ_[p])) : ℤ)
 
 /-- A "primitive-unit" representative $p^\alpha \cdot u \in \mathbb{Q}_p^\times$

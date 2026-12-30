@@ -4,7 +4,7 @@ import Lemma.Tensor.SEqReshapeS.of.SEq.Eq.Dvd
 import Lemma.Tensor.SEqResize.of.Eq_Get
 import Lemma.Tensor.SEqResize_0.of.Eq_Get_0.GtLength_0
 import Lemma.Tensor.SEqSelectS.of.SEq
-import Def.LinearAlgebra.Matrix.Matmul
+import Def.Tensor.Tensor_MatmulShape.Tensor
 open Bool List Tensor Vector
 set_option maxHeartbeats 200000
 

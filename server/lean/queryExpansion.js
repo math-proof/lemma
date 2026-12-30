@@ -1,3 +1,20 @@
+// Rewrite only the proposition, leaving binder domains and indices intact.
+export function inequalityVariants(tree) {
+  if (!tree || typeof tree !== 'object' || Array.isArray(tree)) return [];
+  const [head] = Object.keys(tree);
+  const args = tree[head];
+  if (!Array.isArray(args) || args.length < 2) return [];
+  if (head === 'All' || head === 'Any' || head === 'Imp') {
+    return inequalityVariants(args.at(-1)).map(body => ({
+      [head]: [...args.slice(0, -1), body],
+    }));
+  }
+  const reverse = new Map([['Lt','Gt'], ['Gt','Lt'], ['Le','Ge'], ['Ge','Le']]).get(head);
+  if (!reverse || args.length !== 2) return [];
+  const [a, b] = args;
+  return [{[reverse]: [b, a]}];
+}
+
 /**
  * Query expansions for similarity matching (see `searchLeanSimilar` in
  * server/leanInvertedIndex.js). Exact search keeps using the original query; these

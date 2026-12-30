@@ -1,5 +1,6 @@
 module
-public import Instance.Analysis.Section_4_1.Part4
+public import Instance.OfNat.Int.Type
+public import Instance.NatCast.Int
 @[expose] public section
 
 namespace Section_4_1

@@ -1,6 +1,6 @@
 import Lemma.Int.GeFloor.is.Ge
 import Lemma.Int.LeCeil.is.Le
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 open Set Int
 
 
@@ -14,9 +14,9 @@ private lemma main
 -- imply
   x ∈ Icc ⌈(a / d : α)⌉ (⌊(b / d : α)⌋) := by
 -- proof
-  obtain ⟨h_ge, h_dx_le_b⟩ := Le.Le.of.In_Icc h
+  obtain ⟨h_ge, h_dx_le_b⟩ := Le.et.Le.of.In_Icc h
   have hd' : (0 : α) < d := by exact_mod_cast h_d
-  apply In_Icc.of.Le.Le
+  apply In_Icc.of.Le.et.Le
   ·
     apply LeCeil.of.Le
     rw [div_le_iff₀ hd']
@@ -28,4 +28,4 @@ private lemma main
 
 
 -- created on 2018-05-24
--- updated on 2026-12-09
+-- updated on 2026-12-30

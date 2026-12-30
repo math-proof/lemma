@@ -8,7 +8,7 @@ public import Theorem.StatisticalMechanics.Code.FK.DomainMarkov.Part5
 public import Theorem.StatisticalMechanics.Code.FK.IvProperties
 public import Theorem.StatisticalMechanics.Code.FK.LimitCommutation.Part5
 public import Theorem.StatisticalMechanics.Code.FK.MonotoneVolumeLimit
-public import Instance.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+public import Instance.DecidableRel.AdjOcd_outsideGraphGoutΙVBdryOut
 open MeasureTheory Filter Topology SimpleGraph Set
 open scoped BigOperators
 set_option linter.unusedSectionVars false

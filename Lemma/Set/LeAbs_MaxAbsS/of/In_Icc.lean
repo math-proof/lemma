@@ -3,7 +3,7 @@ import Lemma.Int.LeNegAbs
 import Lemma.Nat.Ge.of.Ge.Ge
 import Lemma.Nat.GeMax
 import Lemma.Nat.Le.of.Le.Le
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 open Set Int Nat
 
 
@@ -18,8 +18,8 @@ private lemma main
 -- imply
   |x| ≤ |a| ⊔ |b| := by
 -- proof
-  obtain ⟨ha, hb⟩ := Le.Le.of.In_Icc h
-  apply LeAbs.of.LeNeg.Le
+  obtain ⟨ha, hb⟩ := Le.et.Le.of.In_Icc h
+  apply LeAbs.LeNeg.Le
   .
     apply (ge_trans (ge_trans ha (LeNegAbs a)) (neg_le_neg (GeMax.left |a| |b|)))
   .
@@ -27,3 +27,4 @@ private lemma main
 
 
 -- created on 2018-06-30
+-- updated on 2026-12-30

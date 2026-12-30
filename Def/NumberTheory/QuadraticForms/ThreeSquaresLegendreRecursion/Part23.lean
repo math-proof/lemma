@@ -7,7 +7,7 @@ public import Theorem.Nat.QuadraticForms.ThreeSquares
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.Data.ZMod.ValMinAbs
 public import Mathlib.FieldTheory.Finite.Basic
-public import Instance.NumberTheory.QuadraticForms.ThreeSquaresLegendreRecursion.Part2
+public import Instance.DecidablePred.Fun_R3legInc
 public import Abbrev.MetaMathlibExt.Type.Nat
 
 

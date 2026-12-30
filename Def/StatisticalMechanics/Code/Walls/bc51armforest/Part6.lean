@@ -13,7 +13,7 @@ public import Theorem.StatisticalMechanics.Code.Percolation.ForestLeafCountClose
 public import Theorem.StatisticalMechanics.Code.Walls.bc38acyclic.Part6
 public import Theorem.StatisticalMechanics.Code.Walls.bc39spanning.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bc50arminjection.Part2
-public import Instance.StatisticalMechanics.Code.Walls.bc51armforest.Part3
+public import Instance.DecidableRel.cycleE
 open Set SimpleGraph Finset MeasureTheory Filter Topology
 open scoped BigOperators ENNReal NNReal
 open StatMech StatMech.Lattice StatMech.ConfigSpace

@@ -793,7 +793,7 @@ function finGetElemApp(ctx, sink, decl) {
 
 
 
-/** Product notation for a Fin-indexed matrix or a three-axis NDArray. */
+/** Product notation for a Fin-indexed matrix or a three-axis Torch tensor. */
 function explicitShapeNotation(type) {
     const { LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
     const t = unwrapParens(type);
@@ -801,7 +801,7 @@ function explicitShapeNotation(type) {
     if (!(t instanceof LeanArgsSpaceSeparated)) return null;
     const head = t.args[0];
     if (!(head instanceof LeanToken)) return null;
-    if (head.text === 'NDArray' && t.args.length === 3) {
+    if (head.text === 'Torch.Tensor' && t.args.length === 3) {
         const shape = unwrapParens(t.args[2]);
         if (!(shape instanceof Lean.classes.LeanBracket) ||
             !(shape.arg instanceof Lean.classes.LeanArgsCommaSeparated) || shape.arg.args.length !== 3) return null;

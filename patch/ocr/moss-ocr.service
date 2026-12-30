@@ -1,0 +1,19 @@
+[Unit]
+Description=Hiro MOSS formula OCR
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/github/lean/patch/ocr
+ExecStart=%h/github/lean/patch/ocr/.venv/bin/python -u server.py
+Environment=OCR_THREADS=4
+Environment=OCR_PORT=8765
+EnvironmentFile=-%h/.config/moss-ocr.env
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

@@ -27,11 +27,12 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.TransferInstance
 public import Mathlib.Analysis.Fourier.LpSpace
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.FourierInversion
+public import Def.v1.Atlas.DifferentialAnalysis.code.TestFunctions.Part2
 
 @[expose] public section
 
-open Real MeasureTheory MeasureTheory.Measure
-open scoped FourierTransform ComplexInnerProductSpace SchwartzMap
+open Real MeasureTheory MeasureTheory.Measure TemperedDistribution LineDeriv
+open scoped FourierTransform ComplexInnerProductSpace SchwartzMap LineDeriv
 
 
 noncomputable section
@@ -91,8 +92,8 @@ def iterNegMulDistrib (α : Fin n → ℕ)
 /-- The Sobolev weight `⟨ξ⟩^s = (1 + ‖ξ‖²)^{s/2}`, written using the
 Japanese bracket. This is the standard symbol whose `L²`-decay determines
 the Sobolev exponent `s`. -/
-def sobolevWeight (s : ℝ) (ξ : EuclideanSpace ℝ (Fin n)) : ℝ :=
-  (japaneseBracket n ξ) ^ s
+def sobolevWeight (n : ℕ) (s : ℝ) (ξ : EuclideanSpace ℝ (Fin n)) : ℝ :=
+  (TestFunctions.japaneseBracket n ξ) ^ s
 
 end Isomorphism
 end FourierInversion

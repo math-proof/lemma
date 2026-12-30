@@ -38,8 +38,6 @@ variable (C : Type u) [Category.{v} C] [MonoidalCategory C]
 
 variable (M : Type u) [Category.{v} M] [LeftModuleCategory C M]
 
-attribute [reassoc] DrinfeldCenterHalfBraidingHom.comm
-
 /-- Identity morphism on a half-braiding object of the Drinfeld center. -/
 def DrinfeldCenterHalfBraidingHom.id {C : Type u} [Category.{v} C] [MonoidalCategory C]
     (P : DrinfeldCenterHalfBraidingObj C) : DrinfeldCenterHalfBraidingHom P P where

@@ -3,7 +3,7 @@ public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.AdditiveGluing.Part9
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPrimitives
-public import Instance.StatisticalMechanics.Code.FK.QuadrantPartition.Part2
+public import Instance.DecidablePred.Qp_straddleP
 open scoped BigOperators
 open SimpleGraph Filter Topology Set MeasureTheory
 set_option linter.unusedSectionVars false

@@ -24,7 +24,7 @@ private lemma main
     have h_a_exp := InfinitesimalExp.of.InfiniteNeg h_a_neg
     simp [h_a_exp]
     have h := OrAndS.of.XEq h
-    have ⟨h_a, h_a_neg⟩ := Infinite.Lt_0.of.InfiniteNeg h_a_neg
+    have ⟨h_a, h_a_neg⟩ := Infinite.InfiniteNeg.Lt_0 h_a_neg
     simp [NotInfinitesimal.of.Infinite h_a] at h
     have ⟨h, h_b_eps⟩ := h
     have h_st := EqStdPart h
@@ -32,7 +32,7 @@ private lemma main
       have h_b_exp := InfinitesimalExp.of.InfiniteNeg h_b_neg
       simp [h_b_exp]
     else if h_b_pos : b → +∞ then
-      have ⟨h_b, h_b_neg⟩ := Infinite.Gt_0.of.InfinitePos h_b_pos
+      have ⟨h_b, h_b_neg⟩ := Infinite.InfinitePos.Gt_0 h_b_pos
       have h_ab := Gt0Div.of.Lt_0.Gt_0 h_a_neg h_b_neg
       have := LeSt_0.of.Le_0 (by linarith) (x := a / b)
       linarith
@@ -90,4 +90,4 @@ private lemma main
 
 
 -- created on 2025-12-24
--- updated on 2025-12-28
+-- updated on 2026-12-30

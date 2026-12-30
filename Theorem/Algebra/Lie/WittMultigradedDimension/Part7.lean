@@ -28,6 +28,43 @@ using the Lyndon-word basis and the enumeration of Lyndon words with prescribed 
 -/
 namespace MetaMathlibExt
 
+private theorem wittAssocWord_mul (K : Type) [Field K] {r : ℕ}
+    (u v : List (Fin r)) :
+    wittAssocWord K u * wittAssocWord K v = wittAssocWord K (u ++ v) := by
+  rw [show wittAssocWord K u =
+    (FreeAlgebra.equivMonoidAlgebraFreeMonoid).symm
+      (MonoidAlgebra.single (FreeMonoid.ofList u) 1) by rfl]
+  rw [show wittAssocWord K v =
+    (FreeAlgebra.equivMonoidAlgebraFreeMonoid).symm
+      (MonoidAlgebra.single (FreeMonoid.ofList v) 1) by rfl]
+  rw [← map_mul, MonoidAlgebra.single_mul_single, one_mul]
+  rfl
+
+private theorem wittWordSpanGE_le_spanGT_of_lt (K : Type) [Field K] {r : ℕ}
+    {u v : List (Fin r)} (hcontent : wittWordContent v = wittWordContent u)
+    (hlt : u < v) : wittWordSpanGE K v ≤ wittWordSpanGT K u := by
+  apply Submodule.span_mono
+  rintro _ ⟨z, hz, rfl⟩
+  exact ⟨z, ⟨hz.1.trans hcontent, hlt.trans_le hz.2⟩, rfl⟩
+
+private theorem wittAssocWord_mem_spanGE (K : Type) [Field K] {r : ℕ}
+    (w : List (Fin r)) : wittAssocWord K w ∈ wittWordSpanGE K w := by
+  apply Submodule.subset_span
+  exact ⟨w, ⟨rfl, le_rfl⟩, rfl⟩
+
+private theorem wittWordSpanGT_le_spanGE (K : Type) [Field K] {r : ℕ}
+    (w : List (Fin r)) : wittWordSpanGT K w ≤ wittWordSpanGE K w := by
+  apply Submodule.span_mono
+  rintro _ ⟨z, hz, rfl⟩
+  exact ⟨z, ⟨hz.1, hz.2.le⟩, rfl⟩
+
+private theorem wittTriangular_mem_spanGE (K : Type) [Field K] {r : ℕ}
+    {w : List (Fin r)} {x : FreeAlgebra K (Fin r)} (hx : WittTriangular K w x) :
+    x ∈ wittWordSpanGE K w := by
+  rw [← sub_add_cancel x (wittAssocWord K w)]
+  exact Submodule.add_mem _ (wittWordSpanGT_le_spanGE K w hx)
+    (wittAssocWord_mem_spanGE K w)
+
 theorem wittTriangular_mul (K : Type) [Field K] {r : ℕ}
     {u v : List (Fin r)} {x y : FreeAlgebra K (Fin r)}
     (hx : WittTriangular K u x) (hy : WittTriangular K v y) :

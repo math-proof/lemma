@@ -8,7 +8,9 @@
 		<div v-if="data.match" class="meta">
 			<span v-if="data.lemmaName" class="lemma">{{data.lemmaName}}</span>
 			{{data.lemmaName ? ' · ' : ''}}<span v-if="data.section" class="section">{{data.section}}</span>
-			{{(data.lemmaName || data.section) ? ' · ' : ''}}{{data.match}} match
+			{{(data.lemmaName || data.section) ? ' · ' : ''}}
+			<template v-if="data.match === 'similar' && Number.isFinite(similarity)">similarity: {{ (similarity * 100).toFixed(1) }}%</template>
+			<template v-else>{{data.match}} match</template>
 		</div>
 	</template>
 	<span v-else-if="mode == 'span'">
@@ -46,7 +48,7 @@ function renderLatex(el, latex) {
 // script setup re-runs per instance; keep one gate so only the first <a> auto-focuses.
 const focusGate = Vue.searchLinkFocus ??= { already: false };
 
-const props = defineProps(['data', 'searchMode']);
+const props = defineProps(['data', 'searchMode', 'similarity']);
 
 const self = new Vue({
 	props,

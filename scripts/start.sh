@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -eu
+set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Usage: ./scripts/start.sh [development|production]
@@ -20,9 +20,6 @@ done
 
 # Optional MySQL (see server/lean/fetchLemmaMysql.js, server/app.js):
 
-# Multi-processing: default 2 workers; set LEAN_NUM_THREADS=max, 2, 1, etc.
-# One stuck request blocks one worker; others keep serving. Change count: pm2 delete lemma; ./scripts/start.sh
-#
 # PM2: use global if present; otherwise local via npx (install if missing).
 # Prefer project-local PM2 (no sudo for global npm; version pinned in package.json).
 run_pm2() {
@@ -31,29 +28,27 @@ run_pm2() {
   elif [ -d node_modules/pm2 ]; then
     npx pm2 "$@"
   else
-    echo "pm2 not found, installing..."
-    npm install pm2
+    echo "pm2 not found, installing..." >&2
+    npm install pm2 >&2
     npx pm2 "$@"
   fi
 }
 
+# Keep Lean's thread budget independent of the single website worker.
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
-if [ "$LEAN_NUM_THREADS" = max ]; then
-  PM2_INSTANCES=max
-elif [ "$LEAN_NUM_THREADS" = 1 ]; then
-  PM2_INSTANCES=1
-elif [[ "$LEAN_NUM_THREADS" =~ ^[1-9][0-9]*$ ]]; then
-  PM2_INSTANCES="$LEAN_NUM_THREADS"
-else
-  echo "LEAN_NUM_THREADS='$LEAN_NUM_THREADS' not recognized; using 2" >&2
-  PM2_INSTANCES=2
-fi
-
-if run_pm2 describe lemma &>/dev/null; then
+workers=$(run_pm2 jlist | node -e '
+  const apps = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+  console.log(apps.filter(app => app.name === "lemma").length);
+')
+if (( workers > 0 )); then
+  # PM2 reports an error when scaling an already single-worker cluster to 1.
+  if (( workers > 1 )); then
+    run_pm2 scale lemma 1
+  fi
   # Apply a mode change to an already-running PM2 process.
   run_pm2 restart lemma --update-env
 else
-  run_pm2 start server/app.js --name lemma -i "$PM2_INSTANCES"
+  run_pm2 start server/app.js --name lemma -i 1
 fi
 run_pm2 save
 

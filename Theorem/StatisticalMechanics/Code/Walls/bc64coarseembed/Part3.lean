@@ -3,7 +3,7 @@ import all Def.StatisticalMechanics.Code.Walls.bc64coarseembed.Part2
 import all Def.StatisticalMechanics.Code.Walls.bc64coarseembed.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc63coarseforest.Part2
-public import Instance.StatisticalMechanics.Code.Walls.bc64coarseembed.Part3
+public import Instance.DecidableRel.AdjBc64_starForest
 open Set SimpleGraph Finset MeasureTheory Filter Topology
 open scoped BigOperators ENNReal NNReal
 open StatMech StatMech.Lattice StatMech.ConfigSpace

@@ -20,13 +20,13 @@ private lemma ge_zero_mask
 -- given
   (p : Fin n → Fin m → Bool) :
 -- imply
-  let Ξ : Tensor ℝ* [n, m] := [i < n] [j < m] (Bool.toNat (p i j))
+  let Ξ : Tensor ℝ* [n, m] := [i < n] [j < m] ((p i j : Bool).toNat)
   Ξ ≥ 0 := by
 -- proof
   intro Ξ
-  apply Le0Stack.of.All_Ge_0 (X := fun i : Fin n => [j < m] (Bool.toNat (p i j) : Tensor ℝ* []))
+  apply Le0Stack.of.All_Ge_0 (X := fun i : Fin n => [j < m] ((p i j : Bool).toNat : Tensor ℝ* []))
   intro i'
-  apply Le0Stack.of.All_Ge_0 (X := fun j : Fin m => (Bool.toNat (p i' j) : Tensor ℝ* []))
+  apply Le0Stack.of.All_Ge_0 (X := fun j : Fin m => ((p i' j : Bool).toNat : Tensor ℝ* []))
   intro j'
   refine ge_iff_le.mpr ?_
   apply Le.of.LeDataS
@@ -36,7 +36,7 @@ private lemma ge_zero_mask
     apply Vector.EqGet0_0.fin (α := ℝ*) k
   fin_cases k
   rw [hzero]
-  change (0 : ℝ*) ≤ (Bool.toNat (p i' j') : Tensor ℝ* []).data[0]
+  change (0 : ℝ*) ≤ ((p i' j' : Bool).toNat : Tensor ℝ* []).data[0]
   cases p i' j'
   ·
     change (0 : ℝ*) ≤ ((0 : ℕ) : ℝ*)
@@ -50,19 +50,19 @@ private lemma ndarray_ge_zero_mask
 -- given
   (p : Fin n → Fin m → Bool) :
 -- imply
-  let Ξ : NDArray ℝ* [n, m] := [i : n] [j : m] (Bool.toNat (p i j))
+  let Ξ : NDArray ℝ* [n, m] := [i : n] [j : m] ((p i j : Bool).toNat)
   Ξ ≥ 0 := by
 -- proof
   intro Ξ
-  apply Le0Stack.of.All_Ge_0.ndarray (X := fun i : Fin n => [j : m] (Bool.toNat (p i j) : NDArray ℝ* []))
+  apply Le0Stack.of.All_Ge_0.ndarray (X := fun i : Fin n => [j : m] ((p i j : Bool).toNat : NDArray ℝ* []))
   intro i'
-  apply Le0Stack.of.All_Ge_0.ndarray (X := fun j : Fin m => (Bool.toNat (p i' j) : NDArray ℝ* []))
+  apply Le0Stack.of.All_Ge_0.ndarray (X := fun j : Fin m => ((p i' j : Bool).toNat : NDArray ℝ* []))
   intro j'
   refine ge_iff_le.mpr ?_
   apply Le.of.LeDataS.ndarray
   intro k
   fin_cases k
-  change (0 : ℝ*) ≤ (Bool.toNat (p i' j') : NDArray ℝ* []).data ⟨0, by simp⟩
+  change (0 : ℝ*) ≤ ((p i' j' : Bool).toNat : NDArray ℝ* []).data ⟨0, by simp⟩
   cases p i' j'
   ·
     change (0 : ℝ*) ≤ ((0 : ℕ) : ℝ*)
@@ -128,7 +128,7 @@ private lemma lower_bound
   (h_jd : p i j = true)
   (A : Tensor ℝ [n, m]) :
 -- imply
-  let Ξ : Tensor ℝ* [n, m] := [i < n] [j < m] (Bool.toNat (p i j))
+  let Ξ : Tensor ℝ* [n, m] := [i < n] [j < m] ((p i j : Bool).toNat)
   let A' : Tensor ℝ* [n, m] := A
   Hyperreal.ofReal (Real.exp ((A[i] : Tensor ℝ [m]).data.get (Fin.cast (by simp) j))) ≤
     (((Exp.exp A').get ⟨i, h_i⟩ * Ξ.get ⟨i, h_i⟩ : Tensor ℝ* [m]).data.get (Fin.cast (by simp) j)) := by
@@ -151,10 +151,10 @@ private lemma lower_bound
     simp at this
     refine this.trans ?_
     have hb : p i j = true := h_jd
-    have hrow : (Ξ.get ⟨i, h_i⟩ : Tensor ℝ* [m]) = [j < m] (Bool.toNat (p i j)) := by
-      exact EqGetStack.fin (fun i : Fin n => [j < m] (Bool.toNat (p i j) : Tensor ℝ* [])) i
+    have hrow : (Ξ.get ⟨i, h_i⟩ : Tensor ℝ* [m]) = [j < m] ((p i j : Bool).toNat) := by
+      exact EqGetStack.fin (fun i : Fin n => [j < m] ((p i j : Bool).toNat : Tensor ℝ* [])) i
     rw [hrow]
-    erw [EqGetStack.fin (fun j : Fin m => (Bool.toNat (p i j) : Tensor ℝ* [])) j]
+    erw [EqGetStack.fin (fun j : Fin m => ((p i j : Bool).toNat : Tensor ℝ* [])) j]
     refine (show ∀ (b : Bool) (_ : b = true), ((b.toNat : ℕ) : Tensor ℝ* []).data[0] = 1 from ?_) _ hb
     intro b hb'
     subst hb'
@@ -175,7 +175,7 @@ private lemma ndarray_lower_bound
   (h_jd : p i j = true)
   (A : NDArray ℝ [n, m]) :
 -- imply
-  let Ξ : NDArray ℝ* [n, m] := [i : n] [j : m] (Bool.toNat (p i j))
+  let Ξ : NDArray ℝ* [n, m] := [i : n] [j : m] ((p i j : Bool).toNat)
   let A' : NDArray ℝ* [n, m] := A
   Hyperreal.ofReal (Real.exp A[i].data[j]) ≤
     ((Exp.exp A').get ⟨i, h_i⟩ * Ξ.get ⟨i, h_i⟩ : NDArray ℝ* [m]).data[j] := by
@@ -185,29 +185,29 @@ private lemma ndarray_lower_bound
   change Hyperreal.ofReal (Real.exp A[i].data[j]) ≤
     ((Exp.exp A').get ⟨i, h_i⟩).data[j] * (Ξ.get ⟨i, h_i⟩).data[j]
   have hrow : (Ξ.get ⟨i, h_i⟩ : NDArray ℝ* [m]) =
-      [j' : m] (Bool.toNat (p i j') : NDArray ℝ* []) := by
+      [j' : m] ((p i j' : Bool).toNat : NDArray ℝ* []) := by
     change (Ξ[i]'(by change i.val < n; exact h_i) : NDArray ℝ* [m]) = _
     simpa [Ξ] using (EqGetStack.ndarray (f := fun i' : Fin n =>
-      [j' : m] (Bool.toNat (p i' j') : NDArray ℝ* [])) ⟨i, h_i⟩)
+      [j' : m] ((p i' j' : Bool).toNat : NDArray ℝ* [])) ⟨i, h_i⟩)
   have hΞ : (Ξ.get ⟨i, h_i⟩).data[j] = (1 : ℝ*) := by
     rw [hrow]
     have hcell := EqGetStack.ndarray (f := fun j' : Fin m =>
-      (Bool.toNat (p i j') : NDArray ℝ* [])) j
-    have hcell' : (([j' : m] (Bool.toNat (p i j') : NDArray ℝ* [])).get j).data
+      ((p i j' : Bool).toNat : NDArray ℝ* [])) j
+    have hcell' : (([j' : m] ((p i j' : Bool).toNat : NDArray ℝ* [])).get j).data
       ⟨0, by simp⟩ = (1 : ℝ*) := by
       have h := congrArg (fun Z : NDArray ℝ* [] => Z.data ⟨0, by simp⟩) hcell
-      change (([j' : m] (Bool.toNat (p i j') : NDArray ℝ* [])).get j).data
-        ⟨0, by simp⟩ = (Bool.toNat (p i j) : ℝ*) at h
+      change (([j' : m] ((p i j' : Bool).toNat : NDArray ℝ* [])).get j).data
+        ⟨0, by simp⟩ = ((p i j : Bool).toNat : ℝ*) at h
       rw [hb] at h
       simpa using h
     rw [← hcell']
     apply congrArg (fun idx : Fin [m].prod =>
-      ([j' : m] (Bool.toNat (p i j') : NDArray ℝ* [])).data idx)
+      ([j' : m] ((p i j' : Bool).toNat : NDArray ℝ* [])).data idx)
     apply Fin.ext
     simp
   have hA : ((Exp.exp A').get ⟨i, h_i⟩).data[j] =
       Hyperreal.ofReal (Real.exp A[i].data[j]) := by
-    simp [A', NDArray.get, NDArray.map, Exp.exp, List.prod_cons]
+    simp [A', NDArray.get, NDArray.toVector, NDArray.map, Exp.exp, List.prod_cons]
     change Hyperreal.ofReal (Real.exp (A.data ⟨i.val * m + j.val, _⟩)) = _
     apply congrArg Hyperreal.ofReal
     congr 1
@@ -235,7 +235,7 @@ private lemma main
   (h_ne : ∀ i : Fin n, ∃ j : Fin m, p i j = true)
   (A : Tensor ℝ [n, m]) :
 -- imply
-  let Ξ : Tensor ℝ* [n, m] := [i < n] [j < m] (Bool.toNat (p i j))
+  let Ξ : Tensor ℝ* [n, m] := [i < n] [j < m] ((p i j : Bool).toNat)
   let A : Tensor ℝ* [n, m] := A
   (A + (Ξ - 1) * ∞).softmax ≈ [i < n] Exp.exp A[i] * Ξ[i] / id (α := Tensor ℝ* []) ((Exp.exp A[i] * Ξ[i]).sum 0) := by
 -- proof
@@ -285,7 +285,7 @@ private lemma ndarray
   (h_ne : ∀ i : Fin n, ∃ j : Fin m, p i j = true)
   (A : NDArray ℝ [n, m]) :
 -- imply
-  let Ξ : NDArray ℝ* [n, m] := [i : n] [j : m] (Bool.toNat (p i j))
+  let Ξ : NDArray ℝ* [n, m] := [i : n] [j : m] ((p i j : Bool).toNat)
   let A : NDArray ℝ* [n, m] := A
   (A + (Ξ - 1) * ∞).softmax ≈ [i : n] Exp.exp A[i] * Ξ[i] / id (α := NDArray ℝ* []) ((Exp.exp A[i] * Ξ[i]).sum 0) := by
 -- proof
@@ -375,4 +375,4 @@ private lemma ndarray
 
 
 -- created on 2026-10-01
--- updated on 2026-12-25
+-- updated on 2026-12-30

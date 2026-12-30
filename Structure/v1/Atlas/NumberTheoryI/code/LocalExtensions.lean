@@ -64,7 +64,8 @@ structure IsDVRUnramified
     (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
     [Algebra A B] [IsLocalHom (algebraMap A B)] : Prop where
-  ramIdx_eq_one : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = 1
+  ramIdx_eq_one : Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
+    (IsLocalRing.maximalIdeal B) = 1
   residue_separable : Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)
 
 end

@@ -13,7 +13,7 @@ public import Theorem.StatisticalMechanics.Code.Percolation.CanonicalTrifCount.P
 public import Theorem.StatisticalMechanics.Code.Walls.bc51armforest.Part5
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosureDuality.Part4
 public import Theorem.StatisticalMechanics.Code.Lattice.EulerFaces2.Part2
-public import Instance.StatisticalMechanics.Code.Walls.bc52jordanbridge.Part2
+public import Instance.DecidableRel.AdjThetaG
 open Set SimpleGraph Finset
 open StatMech StatMech.Lattice StatMech.ConfigSpace
 set_option linter.style.longLine false

@@ -157,7 +157,7 @@ public import Structure.v1.Atlas.TensorCategories.code.DeligneTensorProductDef
 public import Theorem.v1.Atlas.TensorCategories.code.DeligneTensorProductMonoidal
 public import Def.v1.Atlas.TensorCategories.code.DirectSumModuleCategory.Part2
 public import Structure.v1.Atlas.TensorCategories.code.DirectSumModuleCategoryDef
-public import Instance.v1.Atlas.TensorCategories.code.DualCategory.Part6
+public import Instance.Category.DrinfeldCenterHalfBraidingObj
 public import Theorem.v1.Atlas.TensorCategories.code.DualCoherenceBridge
 public import Abbrev.v1.Atlas.TensorCategories.code.DualDefinitions
 public import Instance.v1.Atlas.TensorCategories.code.EndTensorProduct

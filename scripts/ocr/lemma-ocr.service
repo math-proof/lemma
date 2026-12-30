@@ -1,0 +1,20 @@
+[Unit]
+Description=Loopback formula OCR (INT8)
+After=network.target
+
+[Service]
+User=lemma-ocr
+WorkingDirectory=/opt/lemma-ocr
+ExecStart=/usr/local/bin/node serve.mjs
+Restart=on-failure
+RestartSec=10
+MemoryLimit=1100M
+Nice=15
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+NoNewPrivileges=true
+Environment=OMP_NUM_THREADS=2
+
+[Install]
+WantedBy=multi-user.target

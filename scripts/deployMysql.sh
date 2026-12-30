@@ -15,6 +15,7 @@ deploy_mysql() (
       remote_query "DROP TABLE IF EXISTS $item" || echo "Check leftover stage $item" >&2
     done
     rm -f "$work/client.cnf" "$work"/*.sql.gz
+    rm -f "$work"/*.ids "$work"/{local.tsv,live.tsv,ids,apply.sql}
     rmdir "$work"
   }
   trap cleanup_mysql EXIT
@@ -110,6 +111,11 @@ deploy_mysql() (
     [[ $unsafe == 0 ]] || fail "view, trigger or foreign key requires manual migration"
   }
 
+  if [[ ,${modes:-}, == *,lean,* && ,${modes:-}, != *,db,* ]]; then
+    source scripts/deployLean.sh
+    deploy_lean_rows
+    exit 0
+  fi
   for ddl in scripts/sql/create/*.sql; do
     table=$(basename "$ddl" .sql)
     [[ -f $ddl && $table =~ ^[a-z][a-z0-9_]{0,28}$ ]] || fail "invalid schema filename"

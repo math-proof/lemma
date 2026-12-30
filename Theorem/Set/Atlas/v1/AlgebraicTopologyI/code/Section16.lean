@@ -6,7 +6,10 @@ public import Def.v1.Atlas.AlgebraicTopologyI.code.Section16.Part4
 
 public section
 
-open AlgebraicTopology CategoryTheory Limits AlgebraicTopologyI CWComplex CWComplex.SkeletonHomology CWHomology CellularHomology
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 800000
+
+open AlgebraicTopology CategoryTheory Limits AlgebraicTopologyI CWComplex CWComplex.SkeletonHomology CWHomology
 open Topology
 
 
@@ -15,7 +18,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [skeletonInclusion_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeletonInclusion_factor
   {X : Type}
   [TopologicalSpace X]
@@ -34,7 +36,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [skeletonHomologyMap_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeletonHomologyMap_factor
   {X : Type}
   [TopologicalSpace X]
@@ -50,10 +51,10 @@ lemma skeletonHomologyMap_factor
       (skeletonStepInclusion X k) ≫
     ((singularHomologyFunctor AddCommGrpCat q).obj (AddCommGrpCat.of ℤ)).map
       (skeletonInclusion X (k + 1))
-  rw [← Functor.map_comp, ← skeletonInclusion_factor]
-end CWComplex.SkeletonHomology
-namespace CWComplex.SkeletonHomology
-
+  exact (congrArg (((singularHomologyFunctor AddCommGrpCat q).obj (AddCommGrpCat.of ℤ)).map)
+    skeletonInclusion_factor).trans
+    ((((singularHomologyFunctor AddCommGrpCat q).obj (AddCommGrpCat.of ℤ)).map_comp
+      (skeletonStepInclusion X k) (skeletonInclusion X (k + 1))))
 end CWComplex.SkeletonHomology
 
 namespace CWComplex.SkeletonHomology
@@ -61,7 +62,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [skeleton_zero_inter_openCell_empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeleton_zero_inter_openCell_empty
   {X : Type}
   [TopologicalSpace X]
@@ -91,7 +91,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [skeleton_zero_inter_closedCell_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeleton_zero_inter_closedCell_finite
   {X : Type}
   [TopologicalSpace X]
@@ -124,8 +123,7 @@ lemma skeleton_zero_inter_closedCell_finite
       rw [← Topology.RelCWComplex.cellFrontier_union_openCell_eq_closedCell]
       rw [Set.inter_union_distrib_left]
       apply Set.Finite.union
-      · obtain ⟨I, hI⟩ := Topology.CWComplex.cellFrontier_subset_finite_closedCell
-        (C := Set.univ) n j
+      · obtain ⟨I, hI⟩ := Topology.CWComplex.cellFrontier_subset_finite_closedCell n j
         apply Set.Finite.subset _ (Set.inter_subset_inter_right _ hI)
         rw [Set.inter_iUnion₂]
         apply Set.Finite.biUnion
@@ -135,7 +133,7 @@ lemma skeleton_zero_inter_closedCell_finite
         apply Set.Finite.biUnion (I m).finite_toSet
         intro j' _
         exact ih m hm j'
-      · rw [skeleton_zero_inter_openCell_empty hn1 j]
+      · rw [skeleton_zero_inter_openCell_empty (n := n) (j := j) hn1]
         exact Set.finite_empty
 
 end CWComplex.SkeletonHomology
@@ -145,7 +143,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [isClosed_subset_skeleton_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma isClosed_subset_skeleton_zero
   {X : Type}
   [TopologicalSpace X]
@@ -169,7 +166,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [skeleton_zero_totallyDisconnected](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeleton_zero_totallyDisconnected
   {X : Type}
   [TopologicalSpace X]
@@ -198,16 +194,12 @@ lemma skeleton_zero_totallyDisconnected
         exact ⟨⟨x, hx⟩, hxs, rfl⟩
   infer_instance
 end CWComplex.SkeletonHomology
-namespace CWComplex.SkeletonHomology
-
-end CWComplex.SkeletonHomology
 
 namespace CWComplex.SkeletonHomology
 
 /--
 [les_pair_isZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma les_pair_isZero
   {X : Type}
   [TopologicalSpace X]
@@ -255,17 +247,12 @@ lemma les_pair_isZero
     hA_zero.eq_of_src _ _
   exact hexact.isZero_X₂ hf_zero hg_zero
 end CWComplex.SkeletonHomology
-/-- Inductive step: if `H_q(X_k) = 0` and `k+1 < q`, then `H_q(X_{k+1}) = 0`. -/
-namespace CWComplex.SkeletonHomology
-
-end CWComplex.SkeletonHomology
 
 namespace CWComplex.SkeletonHomology
 
 /--
 [subspaceTopInclusion_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma subspaceTopInclusion_factor
   {X : Type}
   [TopologicalSpace X]
@@ -286,7 +273,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [subspaceChainInclusion_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma subspaceChainInclusion_factor
   {X : Type}
   [TopologicalSpace X]
@@ -300,7 +286,7 @@ lemma subspaceChainInclusion_factor
 -- proof
   show Excision.singularChainZ.map (Excision.subspaceTopInclusion _) =
     Excision.singularChainZ.map _ ≫ Excision.singularChainZ.map _
-  rw [← Excision.singularChainZ.map_comp, ← subspaceTopInclusion_factor k m hkm]
+  rw [← Excision.singularChainZ.map_comp, ← subspaceTopInclusion_factor (X := X) hkm]
 
 end CWComplex.SkeletonHomology
 
@@ -309,7 +295,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [skeletonPreimageInclusion_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeletonPreimageInclusion_comm
   {X : Type}
   [TopologicalSpace X]
@@ -325,7 +310,6 @@ lemma skeletonPreimageInclusion_comm
     Excision.singularChainZ.map _ ≫ Excision.singularChainZ.map _
   rw [← Excision.singularChainZ.map_comp, ← Excision.singularChainZ.map_comp]
   congr 1
-set_option maxHeartbeats 1600000 in
 
 end CWComplex.SkeletonHomology
 
@@ -334,7 +318,6 @@ namespace CWComplex.SkeletonHomology
 /--
 [triple_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma triple_exact
   {X : Type}
   [TopologicalSpace X]
@@ -352,7 +335,7 @@ lemma triple_exact
   set f := Excision.singularChainZ.map (skeletonPreimageInclusion (X := X) k m hkm)
   set g := Excision.subspaceChainInclusion Y Am
   have hfg : f ≫ g = Excision.subspaceChainInclusion Y Ak :=
-    (subspaceChainInclusion_factor (X := X) k m hkm).symm
+    (subspaceChainInclusion_factor (X := X) hkm).symm
   haveI hf_mono : Mono f := by
     haveI : Mono (skeletonPreimageInclusion (X := X) k m hkm) := by
       rw [TopCat.mono_iff_injective]
@@ -367,7 +350,7 @@ lemma triple_exact
   haveI hfg_mono : Mono (f ≫ g) := hfg ▸ Excision.subspaceChainInclusion_mono Y Ak
   have hse := Excision.thirdIso_shortExact f g
   have hexact := hse.homology_exact₂ n
-  have hcomm := skeletonPreimageInclusion_comm (X := X) k m hkm
+  have hcomm := skeletonPreimageInclusion_comm (X := X) hkm
   have hcoker_iso : cokernel f ≅
     Excision.relativeSingularChainComplex
       ↥(CWComplex.skeleton X m : Set X)
@@ -387,7 +370,8 @@ lemma triple_exact
   set ses := ShortComplex.mk
     (cokernel.map f (f ≫ g) (𝟙 _) g (by simp))
     (cokernel.map (f ≫ g) g f (𝟙 _) (by simp))
-    (by apply (cancel_epi (cokernel.π f)).mp
+    (by
+      apply (cancel_epi (cokernel.π f)).1
       simp only [comp_zero, cokernel.π_desc_assoc, Category.assoc, cokernel.π_desc,
         Category.id_comp, cokernel.condition])
   set S := ShortComplex.mk
@@ -418,7 +402,6 @@ end CWComplex.SkeletonHomology
 /--
 [CWComplex.SkeletonHomology.relativeHomology_triple_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma CWComplex.SkeletonHomology.relativeHomology_triple_step
   {X : Type}
   [TopologicalSpace X]
@@ -434,7 +417,7 @@ lemma CWComplex.SkeletonHomology.relativeHomology_triple_step
   IsZero (Excision.RelativeSingularHomologyGroup n ↥(CWComplex.skeleton X (m + 1) : Set X) (Subtype.val ⁻¹' (CWComplex.skeleton X k : Set X))) := by
 -- proof
   obtain ⟨S, hS1, hS2, hS3, hexact⟩ :=
-    CWComplex.SkeletonHomology.triple_exact (X := X) n k m hkm
+    CWComplex.SkeletonHomology.triple_exact (X := X) hkm
   have hX1_zero : IsZero S.X₁ := hS1 ▸ h_prev
   have hX3_zero : IsZero S.X₃ := hS3 ▸ h_step
   have hf : S.f = 0 := hX1_zero.eq_of_src _ _
@@ -445,7 +428,6 @@ lemma CWComplex.SkeletonHomology.relativeHomology_triple_step
 /--
 [CWComplex.SkeletonHomology.relativeHomology_self_isZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma CWComplex.SkeletonHomology.relativeHomology_self_isZero
   {X : Type}
   [TopologicalSpace X]
@@ -483,7 +465,6 @@ namespace CWHomology
 /--
 [skeletonInclusionMap_comp_skeletonConnectingHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeletonInclusionMap_comp_skeletonConnectingHom
   {X : Type}
   [TopologicalSpace X]
@@ -492,10 +473,9 @@ lemma skeletonInclusionMap_comp_skeletonConnectingHom
   {n : ℕ} :
 -- imply
   skeletonInclusionMap X (n + 1) ≫ skeletonConnectingHom X n = 0 := by
--- proof
   let Y : Type := ↥(CWComplex.skeleton X (n + 1) : Set X)
   let A : Set Y := Subtype.val ⁻¹' (CWComplex.skeleton X n : Set X)
-  have hse := Excision.bottomSES_shortExact Y A
+  let hse := Excision.bottomSES_shortExact Y A
   have hRel : (ComplexShape.down ℕ).Rel (n + 1) n := rfl
   let delta := hse.δ (n + 1) n hRel
   let hA_homeo : ↥A ≃ₜ ↥(CWComplex.skeleton X n : Set X) :=
@@ -517,15 +497,26 @@ lemma skeletonInclusionMap_comp_skeletonConnectingHom
   let hhom_iso :=
     (HomologicalComplex.homologyFunctor _ _ n).mapIso
       (Excision.singularChainZ.mapIso hA_iso)
+  let hhom_iso' : (Excision.bottomSES Y A).X₁.homology n ≅
+      (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+        (Excision.singularChainZ.obj (TopCat.of ↥(CWComplex.skeleton X n : Set X))) :=
+    eqToIso (show (Excision.bottomSES Y A).X₁.homology n =
+      (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+        (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl) ≪≫ hhom_iso
   have hincl : skeletonInclusionMap X (n + 1) =
     HomologicalComplex.homologyMap (Excision.bottomSES Y A).g (n + 1) := rfl
-  have hconn : skeletonConnectingHom X n = delta ≫ hhom_iso.hom := rfl
+  have hconn : skeletonConnectingHom X n = delta ≫ hhom_iso'.hom := by
+    change delta ≫ hhom_iso.hom = delta ≫
+      (eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+        (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+          (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl) ≫ hhom_iso.hom)
+    rw [← Category.assoc]
+    congr 1
   rw [hincl, hconn]
   have h_comp_delta := hse.comp_δ (n + 1) n hRel
-  change HomologicalComplex.homologyMap (Excision.bottomSES Y A).g (n + 1) ≫
-    hse.δ (n + 1) n hRel ≫ hhom_iso.hom = 0
-  rwa [reassoc_of% h_comp_delta]
-
+  change (HomologicalComplex.homologyMap (Excision.bottomSES Y A).g (n + 1) ≫
+    hse.δ (n + 1) n hRel) ≫ hhom_iso'.hom = 0
+  rw [h_comp_delta, zero_comp]
 end CWHomology
 
 namespace CWHomology
@@ -533,7 +524,6 @@ namespace CWHomology
 /--
 [skeletonConnectingHom_comp_skeletonStepMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeletonConnectingHom_comp_skeletonStepMap
   {X : Type}
   [TopologicalSpace X]
@@ -542,10 +532,9 @@ lemma skeletonConnectingHom_comp_skeletonStepMap
   {n : ℕ} :
 -- imply
   skeletonConnectingHom X n ≫ skeletonStepMap X n = 0 := by
--- proof
   let Y : Type := ↥(CWComplex.skeleton X (n + 1) : Set X)
   let A : Set Y := Subtype.val ⁻¹' (CWComplex.skeleton X n : Set X)
-  have hse := Excision.bottomSES_shortExact Y A
+  let hse := Excision.bottomSES_shortExact Y A
   have hRel : (ComplexShape.down ℕ).Rel (n + 1) n := rfl
   let delta := hse.δ (n + 1) n hRel
   let hA_homeo : ↥A ≃ₜ ↥(CWComplex.skeleton X n : Set X) :=
@@ -567,7 +556,19 @@ lemma skeletonConnectingHom_comp_skeletonStepMap
   let hhom_iso :=
     (HomologicalComplex.homologyFunctor _ _ n).mapIso
       (Excision.singularChainZ.mapIso hA_iso)
-  have hconn : skeletonConnectingHom X n = delta ≫ hhom_iso.hom := rfl
+  let hhom_iso' : (Excision.bottomSES Y A).X₁.homology n ≅
+      (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+        (Excision.singularChainZ.obj (TopCat.of ↥(CWComplex.skeleton X n : Set X))) :=
+    eqToIso (show (Excision.bottomSES Y A).X₁.homology n =
+      (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+        (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl) ≪≫ hhom_iso
+  have hconn : skeletonConnectingHom X n = delta ≫ hhom_iso'.hom := by
+    change delta ≫ hhom_iso.hom = delta ≫
+      (eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+        (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+          (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl) ≫ hhom_iso.hom)
+    rw [← Category.assoc]
+    congr 1
   have htop_eq : Excision.subspaceTopInclusion A =
     hA_iso.hom ≫ CWComplex.SkeletonHomology.skeletonStepInclusion X n := by
     ext ⟨⟨x, hx_k1⟩, hx_k⟩
@@ -579,22 +580,93 @@ lemma skeletonConnectingHom_comp_skeletonStepMap
     show Excision.subspaceChainInclusion Y A = _
     show Excision.singularChainZ.map (Excision.subspaceTopInclusion A) = _
     rw [htop_eq, Excision.singularChainZ.map_comp]
+  let h₂ : (Excision.bottomSES Y A).X₂.homology n =
+      SingularHomologyGroup n ↥(CWComplex.skeleton X (n + 1) : Set X) := rfl
+  let stepMap' :
+      (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+        (Excision.singularChainZ.obj (TopCat.of ↥(CWComplex.skeleton X n : Set X))) ⟶
+      (Excision.bottomSES Y A).X₂.homology n :=
+    CWComplex.SkeletonHomology.skeletonStepHomologyMap X n n ≫ eqToHom h₂.symm
   have hhom_eq : HomologicalComplex.homologyMap (Excision.bottomSES Y A).f n =
-    hhom_iso.hom ≫ CWComplex.SkeletonHomology.skeletonStepHomologyMap X n n := by
-    show (HomologicalComplex.homologyFunctor _ _ n).map ((Excision.bottomSES Y A).f) =
-      (HomologicalComplex.homologyFunctor _ _ n).map (Excision.singularChainZ.map hA_iso.hom) ≫
-      (HomologicalComplex.homologyFunctor _ _ n).map
-        (Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n))
-    rw [hchain_eq]
-    exact (HomologicalComplex.homologyFunctor _ _ n).map_comp _ _
-  have hstep : skeletonStepMap X n = CWComplex.SkeletonHomology.skeletonStepHomologyMap X n n := rfl
+    hhom_iso'.hom ≫ stepMap' := by
+    change (HomologicalComplex.homologyFunctor _ _ n).map ((Excision.bottomSES Y A).f) =
+      eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+        (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+          (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl) ≫
+        ((HomologicalComplex.homologyFunctor _ _ n).map (Excision.singularChainZ.map hA_iso.hom) ≫
+          (HomologicalComplex.homologyFunctor _ _ n).map
+            (Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n))) ≫
+        eqToHom h₂.symm
+    have h1 :
+        (HomologicalComplex.homologyFunctor _ _ n).map ((Excision.bottomSES Y A).f) =
+        (HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map hA_iso.hom ≫
+            Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n)) := by
+      rw [hchain_eq]
+      rfl
+    have h2 :
+        (HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map hA_iso.hom ≫
+            Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n)) =
+        (eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+          (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+            (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl)) ≫
+        (HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map hA_iso.hom ≫
+            Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n)) := by
+      refine (Category.id_comp _).symm.trans ?_
+      congr 1
+    have h3 :
+        (eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+          (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+            (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl)) ≫
+        (HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map hA_iso.hom ≫
+            Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n)) =
+        (eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+          (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+            (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl)) ≫
+        ((HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map hA_iso.hom) ≫
+        (HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n))) := by
+      rw [(HomologicalComplex.homologyFunctor _ _ n).map_comp]
+    have h4 :
+        (eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+          (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+            (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl)) ≫
+        ((HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map hA_iso.hom) ≫
+        (HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n))) =
+        (eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+          (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+            (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl)) ≫
+        ((HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map hA_iso.hom) ≫
+        (HomologicalComplex.homologyFunctor _ _ n).map
+          (Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n))) ≫
+        eqToHom h₂.symm := by
+      have h_id : (𝟙 _ : SingularHomologyGroup n ↥(CWComplex.skeleton X (n + 1) : Set X) ⟶
+          (Excision.bottomSES Y A).X₂.homology n) = eqToHom h₂.symm := rfl
+      exact (Category.comp_id _).symm.trans
+        (congrArg (fun k => (eqToHom (show (Excision.bottomSES Y A).X₁.homology n =
+          (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.down ℕ) n).obj
+            (Excision.singularChainZ.obj (TopCat.of ↥A)) from rfl)) ≫
+            ((HomologicalComplex.homologyFunctor _ _ n).map
+              (Excision.singularChainZ.map hA_iso.hom) ≫
+            (HomologicalComplex.homologyFunctor _ _ n).map
+              (Excision.singularChainZ.map (CWComplex.SkeletonHomology.skeletonStepInclusion X n))) ≫ k) h_id)
+    exact h1.trans (h2.trans (h3.trans h4))
+  have hstep : skeletonStepMap X n = stepMap' := by
+    change CWComplex.SkeletonHomology.skeletonStepHomologyMap X n n =
+      CWComplex.SkeletonHomology.skeletonStepHomologyMap X n n ≫ eqToHom h₂.symm
+    refine (Category.comp_id (CWComplex.SkeletonHomology.skeletonStepHomologyMap X n n)).symm.trans ?_
+    congr 1
   rw [hconn, hstep]
-  have h_delta_comp := hse.δ_comp (n + 1) n hRel
-  rw [hhom_eq] at h_delta_comp
-  change (hse.δ (n + 1) n hRel ≫ hhom_iso.hom) ≫
-    CWComplex.SkeletonHomology.skeletonStepHomologyMap X n n = 0
-  rwa [Category.assoc]
-
+  change (delta ≫ hhom_iso'.hom) ≫ stepMap' = 0
+  rw [Category.assoc, ← hhom_eq]
+  exact hse.δ_comp (n + 1) n hRel
 end CWHomology
 
 namespace CWHomology
@@ -602,7 +674,6 @@ namespace CWHomology
 /--
 [skeletonInclusion_cellularMap_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeletonInclusion_cellularMap_comm
   {n : ℕ}
   {X : Type}
@@ -628,7 +699,6 @@ namespace CWHomology
 /--
 [skeletonHomologyMap_naturality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma skeletonHomologyMap_naturality
   {n : ℕ}
   {X : Type}
@@ -654,20 +724,17 @@ lemma skeletonHomologyMap_naturality
     ((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of ℤ)).map (TopCat.ofHom f)
   rw [← Functor.map_comp, ← Functor.map_comp,
     skeletonInclusion_cellularMap_comm]
-/-- Naturality of the intermediate isomorphism `H_n(C_*(X)) ≅ H_n(X_{n+1})` with respect
+/- Naturality of the intermediate isomorphism `H_n(C_*(X)) ≅ H_n(X_{n+1})` with respect
 to cellular maps — this gives the filtration-preserving-naturality statement of
 Theorem 16.3. -/
 end CWHomology
-namespace CellularHomology
 open Topology
-
 
 namespace CellularHomology
 
 /--
 [cellularChains_odd_subsingleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 lemma cellularChains_odd_subsingleton
   {X : Type}
   [TopologicalSpace X]
@@ -680,7 +747,7 @@ lemma cellularChains_odd_subsingleton
 -- proof
   haveI := heven k
   infer_instance
-/-- **Corollary 16.4.** For a CW complex `X` with only even cells, all cellular
+/- **Corollary 16.4.** For a CW complex `X` with only even cells, all cellular
 boundary maps vanish, so the singular homology in degree `n` is isomorphic to the
 cellular chain group `C_n(X) = ℤ^{(\text{cells in deg } n)}`. In particular,
 `H_n(X) = 0` for `n` odd, is free abelian for all `n`, and has rank equal to the
@@ -691,7 +758,6 @@ end CellularHomology
 /--
 [CWComplex.SkeletonHomology.skelPairSquare_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 private lemma skelPairSquare_comm_eq
   {X : Type}
   [TopologicalSpace X]
@@ -706,7 +772,6 @@ private lemma skelPairSquare_comm_eq
 /--
 [cellularMapSquare_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean)
 -/
-@[path]
 private lemma cellularMapSquare_comm_eq
   {X : Type}
   {Y : Type}
@@ -727,4 +792,3 @@ private lemma cellularMapSquare_comm_eq
 
 
 -- created on 2026-10-23
-end

@@ -26,6 +26,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
 @[expose] public section
 
@@ -55,6 +56,9 @@ noncomputable section
 namespace MathlibExt.Geometry.Manifold.OneDimensionalClassification
 
 section SpeedSetup
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 1)) M]
+  [IsManifold (𝓡 1) ∞ M]
 
 /-- Squared speed of a curve `γ : ℝ → M` at `t`, measured with the metric `g`.
 If `γ` is not differentiable at `t`, `mfderiv` is `0`, so the speed is `0`. -/
@@ -98,6 +102,9 @@ end IdentityTheorem
 
 section MaximalCurve
 
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 1)) M]
+  [IsManifold (𝓡 1) ∞ M]
+
 /-- An admissible pair: an open connected neighbourhood of `0` carrying a
 unit-speed curve that agrees with the base chart near `0`. -/
 def omAdmissible
@@ -133,6 +140,9 @@ section PeriodicCase
 end PeriodicCase
 
 section BoundaryInterior
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
+  [IsManifold (𝓡∂ 1) ∞ M]
 
 /-- The inclusion of the open half of `H` into `E1`, as an open partial homeomorphism.
 Its target is the interior of the range of `𝓡∂ 1`. -/

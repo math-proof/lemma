@@ -128,7 +128,7 @@ function isSpace(node) {
     if (!node) return true;
     if (isNode(node, 'LatexCaret')) return true;
     if (isNode(node, 'LatexCommand') && SPACES.has(node.text)) return true;
-    if (isNode(node, 'LatexText') && !node.text) return true;
+    if (isNode(node, 'LatexText') && (!node.text || node.text === '~')) return true;
     return false;
 }
 
@@ -334,12 +334,52 @@ function flattenItems(nodes, items = []) {
     return items;
 }
 
+// OCR can write f\:x_i or f x_i for f\left.x_i\right. under a sum.
+// Require both a bound index and an explicit call of the same head elsewhere.
+function indexedCall(name, args, ctx) {
+    if (args.length !== 1 || !ctx.binders.length || !isNode(args[0], 'LatexInfix')
+        || args[0].operator?.text !== '_' || !ctx.binders.includes(identifierOf(args[0].right)))
+        return false;
+    return ctx.callHeads?.().has(name);
+}
+
+function explicitCallHeads(tree, names = new Set()) {
+    const args = kids(tree);
+    for (const [i, child] of args.entries()) {
+        if (i && sizingDelims(child)) {
+            const name = identifierOf(args[i - 1]);
+            if (name) names.add(name);
+        }
+        explicitCallHeads(child, names);
+    }
+    return names;
+}
+
 function convertSequence(nodes, ctx) {
     const items = flattenItems(nodes);
     if (!items.length) return '';
     if (items.length === 1) return convert(items[0], ctx);
 
+    // In "∀ x ∈ S, P" the CST ends the quantifier at S. The comma and
+    // predicate are siblings, and the membership's left operand holds ∀ x.
+    if (isNode(items[0], 'LatexQuantifier') && items[1].text === ',') {
+        const [domain] = kids(items[0]);
+        if (isNode(domain, 'LatexInfix') && INFIX_HEAD[domain.operator?.text] === 'In') {
+            const [op, variable] = flattenItems([domain.left]);
+            const head = QUANT_HEAD[op?.text];
+            const name = identifierOf(variable);
+            if (head && name) {
+                const bound = { In: ['?0', convert(domain.right, ctx)] };
+                const local = { ...ctx, binders: [...ctx.binders, name] };
+                return { [head]: [bound, convertSequence(items.slice(2), local)] };
+            }
+        }
+    }
+
     // `\left. a \right/ b` is the printer's flat division.
+    const first = sizingDelims(items[0]);
+    if (first?.left === '.' && first.right === '/')
+        return { Div: [convertSequence(first.body, ctx), convertSequence(items.slice(1), ctx)] };
     const slash = items.findIndex((item, i) => i > 0 && isNode(item, 'LatexInfix') && item.operator?.text === '/' && isNode(item.left, 'LatexCaret'));
     if (slash > 0) {
         const leftItems = items.slice(0, slash).filter((item) => !isNode(item, 'LatexLeft') && !isNode(item, 'LatexRight') && plainText(item) !== '.' && item.text !== '.');
@@ -386,6 +426,8 @@ function convertSequence(nodes, ctx) {
     const headName = identifierOf(head);
     if (headName === '·' || plainText(head) === '·')
         return { '·': rest.map((arg) => convert(arg, ctx)).filter(dropEmpty) };
+    if (headName && isMathVariable(headName) && (sizingDelims(rest[0]) || indexedCall(headName, rest, ctx)))
+        return [leaf(headName, ctx), ...rest.map(arg => convert(arg, ctx)).filter(dropEmpty)];
     if (headName && isMathVariable(headName))
         return '_';
     if (headName && !CONSTANT_HEADS.has(headName)) {
@@ -637,7 +679,40 @@ function operatorText(node) {
     return '';
 }
 
+// The CST can pack the first factor into the lower script, wrap that script
+// in a product, and leave a sized function argument after the product.
+function boundedProductOrSum(node, ctx) {
+    let script = kids(node)[0];
+    const factors = [];
+    while (isNode(script, 'LatexInfix') && INFIX_HEAD[script.operator?.text] === 'Mul') {
+        factors.push(script.right);
+        script = script.left;
+    }
+    if (!isNode(script, 'LatexInfix') || script.operator?.text !== '_') return;
+    const head = BIG_HEAD[script.left?.text];
+    if (head !== 'Sum' && head !== 'Prod') return;
+    const [limit, ...body] = flattenItems([script.right]);
+    const bound = unwrapPresentation(limit);
+    if (!isNode(bound, 'LatexInfix')) return;
+    const relation = INFIX_HEAD[bound.operator?.text];
+    const name = identifierOf(bound.left);
+    if (!['Lt', 'Le', 'Gt', 'Ge', 'In', 'Eq'].includes(relation) || !name) return;
+    const domain = { [relation]: ['?0', convert(bound.right, ctx)] };
+    const local = { ...ctx, binders: [...ctx.binders, name] };
+    const tail = kids(node).slice(1);
+    if (!factors.length) body.push(...tail);
+    let value = convertSequence(body, local) || '_';
+    while (factors.length) {
+        const factor = factors.pop();
+        const rhs = factors.length ? convert(factor, local) : convertSequence([factor, ...tail], local);
+        value = { Mul: [value, rhs] };
+    }
+    return { [head]: [domain, value] };
+}
+
 function convertBig(node, ctx) {
+    const bounded = boundedProductOrSum(node, ctx);
+    if (bounded) return bounded;
     let opNode = kids(node)[0];
     let domainNode = null;
     let bodyNodes = kids(node).slice(1);
@@ -647,6 +722,15 @@ function convertBig(node, ctx) {
         opNode = kids(opNode)[0];
     }
     const opText = operatorText(opNode);
+    if (opText === '\\partial' && isNode(opNode, 'LatexInfix') && opNode.operator?.text === '_') {
+        // The subscript may contain the following application as well.
+        const [index, ...body] = flattenItems([opNode.right, ...bodyNodes]);
+        const variable = convert(index, ctx);
+        const value = body.length === 2 && isMathVariable(identifierOf(body[0])) && ctx.binders.includes(identifierOf(body[1]))
+            ? body.map(arg => convert(arg, ctx))
+            : convertSequence(body, ctx);
+        return { Deriv: [variable, value] };
+    }
     if (opText === '\\partial')
         return convertSequence(bodyNodes, ctx);
     const head = notationHead(node) || BIG_HEAD[opText] || (plainText(opNode) === '𝔼' || identifierOf(opNode) === '𝔼' ? 'Expect' : null) || (plainText(opNode) === 'ℙ' ? 'Prob' : null) || 'Sum';
@@ -682,6 +766,8 @@ function convert(node, ctx) {
     if (noted && (findSizing(node) || isNode(node, 'LatexUnaryFunction') || isNode(node, 'LatexInfix')))
         return noted;
 
+    if (isNode(node, 'LatexInfix') && node.operator?.text === '_' && ctx.binders.includes(identifierOf(node.right)))
+        return { Get: [convert(node.left, ctx), convert(node.right, ctx)] };
     const ident = identifierOf(node);
     if (ident) return leaf(ident, ctx);
 
@@ -744,7 +830,8 @@ export function latexToFingerprint(source, ctx = { leaves: new Map(), binders: [
     ctx.leaves ??= new Map();
     ctx.binders ??= [];
     const tree = typeof source === 'string' ? new LatexParser().build(source) : source;
-    return convert(tree, ctx);
+    let heads;
+    return convert(tree, { ...ctx, callHeads: () => heads ??= explicitCallHeads(tree) });
 }
 
 export function latexFingerprintString(source) {

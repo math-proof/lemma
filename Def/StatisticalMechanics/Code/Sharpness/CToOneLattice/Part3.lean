@@ -2,7 +2,7 @@ module
 import all Def.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.CToOne.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeDomain
-public import Instance.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part3
+public import Instance.DecidablePred.SctBoxInLarger
 open Filter Topology
 
 

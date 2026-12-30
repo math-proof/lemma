@@ -30,10 +30,14 @@ namespace Resolution
 variable {Z : C}
 
 /-- The cokernel cofork on `d : E₁ ⟶ E₀` given by the augmentation `π : E₀ ⟶ Z`. -/
+@[simp]
 noncomputable def cokernelCofork (Q : Resolution Z) :
     CokernelCofork (Q.complex.d 1 0) :=
-  CokernelCofork.ofπ _ Q.complex_d_comp_π_f_zero
+  CokernelCofork.ofπ (Q.π.f 0) (by
+    rw [← Q.π.comm 1 0, single_obj_d, comp_zero])
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
 /-- The augmentation `π : E₀ ⟶ Z` exhibits `Z` as the cokernel of `d : E₁ ⟶ E₀`, since the
 underlying complex is exact in degree zero as a consequence of `π` being a quasi-isomorphism. -/
 noncomputable def isColimitCokernelCofork (Q : Resolution Z) :
@@ -43,7 +47,7 @@ noncomputable def isColimitCokernelCofork (Q : Resolution Z) :
     singleObjHomologySelfIso _ _ _) ?_
   rw [← cancel_mono (singleObjHomologySelfIso (ComplexShape.down ℕ) 0 _).inv,
     ← cancel_mono (isoHomologyι₀ _).hom]
-  dsimp [cokernelCofork]
+  dsimp
   simp only [isoHomologyι₀_inv_naturality_assoc, p_opcyclesMap_assoc, single₀_obj_zero, assoc,
     Iso.hom_inv_id, comp_id, isoHomologyι_inv_hom_id, singleObjHomologySelfIso_inv_homologyι,
     singleObjOpcyclesSelfIso_hom, single₀ObjXSelf, Iso.refl_inv, id_comp]

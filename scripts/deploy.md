@@ -9,11 +9,20 @@ Run from the checkout on the machine that holds the authoritative source and MyS
 | `bash scripts/deploy.sh --vue` | Build changed Vue inputs, sync client and bundle files |
 | `bash scripts/deploy.sh --server` | Sync server, local dependencies and package files, check npm and restart when needed |
 | `bash scripts/deploy.sh --db` | Compare MySQL tables and refresh changed ones |
+| `bash scripts/deploy.sh --ocr` | Sync the OCR worker, INT8 model and runtime manifests |
 | `bash scripts/deploy.sh --full` | Force all scopes, rebuild Vue, refresh every table and restart the server |
 
 Combine scopes, for example `--md --vue`. Add `-n` or `--dry-run` to any invocation. Preview uses rsync dry-run and existing bundle files. New bundle names become available after a build. Database previews read local dumps and remote definitions and can create and drop isolated schema probes. They leave live tables and deployment fingerprints unchanged.
 
 Set `REMOTE_MYSQL_USER` and `REMOTE_MYSQL_HOST` for SSH. Database modes additionally need `REMOTE_MYSQL_PWD`, with `REMOTE_MYSQL_PORT` defaulting to 3306. Local MySQL uses `MYSQL_HOST`, `MYSQL_PORT`, `LOCAL_MYSQL_USER` and `MYSQL_PWD`. Use SSH keys and keep secrets outside the source tree. The destination is `~/github/lean`. Production restarts set `LEAN_TERMINAL=disabled`. Local development is unaffected.
+
+## CPU OCR
+
+The single `lemma-node` process starts an OCR worker thread on the first image request. It reuses the INT8 ONNX sessions. No standalone OCR service or listening port is needed.
+
+Stage a trusted exported release with `bash scripts/stageOcr.sh /path/to/release` (default `tmp/ocr-release`). The nine files in `scripts/ocrRuntime.txt` go under Git-ignored `assets/ocr/`. Keep the model, tokenizer, prompt and package lock from the same release. Never copy local node_modules to production.
+
+Preview with `bash scripts/deploy.sh --ocr -n`, then apply with `bash scripts/deploy.sh --ocr`. The scope includes `server/ocr.js` and `server/ocrWorker.js`. The main app must already register the OCR route. Combine with `--server` for app changes. Automatic deployments include staged assets. A full deployment rechecks checksums. Changes trigger a native dependency check in the model directory, set `OCR_MODEL_DIR` in the app environment and restart lemma-node once. An unchanged incremental run skips these actions. Startup alone does not run inference. Verify by pasting a sample image on the search page.
 
 ## State and recovery
 

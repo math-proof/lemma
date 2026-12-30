@@ -21,11 +21,11 @@ private lemma mp
   simp [h_a_eps] at h_or
   let ⟨h_ab, h_b⟩ := h_or
   have h_st := EqStdPart h_ab
-  have ⟨h_a, h_a_neg⟩ := Infinite.Lt_0.of.InfiniteNeg h_a
+  have ⟨h_a, h_a_neg⟩ := Infinite.InfiniteNeg.Lt_0 h_a
   if h_b_neg : b → -∞ then
     assumption
   else if h_b_pos : b → +∞ then
-    have ⟨h_b, h_b_pos⟩ := Infinite.Gt_0.of.InfinitePos h_b_pos
+    have ⟨h_b, h_b_pos⟩ := Infinite.InfinitePos.Gt_0 h_b_pos
     have h_ab := Gt0Div.of.Lt_0.Gt_0 h_a_neg h_b_pos
     have h_ab_st := LeSt_0.of.Le_0 (by linarith) (x := a / b)
     linarith
@@ -38,7 +38,6 @@ private lemma mp
     have := InfiniteDiv.of.Infinite.NotInfinite h_a h_b
     have := EqStdPart_0 this
     linarith
-
 
 /--
 attribute generated:
@@ -58,3 +57,4 @@ private lemma main
 
 
 -- created on 2025-12-27
+-- updated on 2026-12-30

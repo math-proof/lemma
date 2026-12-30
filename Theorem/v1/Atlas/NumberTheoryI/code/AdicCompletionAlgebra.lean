@@ -19,6 +19,7 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
+set_option maxHeartbeats 1600000 in
 theorem algebraMap_withVal_continuous_general
     {A : Type*} [CommRing A] [IsDedekindDomain A] [IsDomain A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
@@ -86,7 +87,7 @@ theorem algebraMap_withVal_continuous_general
 
   intro γ
 
-  let M := MonoidWithZeroHom.ValueGroup₀.embedding (↑γ : MonoidWithZeroHom.ValueGroup₀
+  let M := MonoidWithZeroHom.ValueGroup₀.embedding (γ.1 : MonoidWithZeroHom.ValueGroup₀
     (@Valued.v (WithVal (𝔮.valuation L)) _ _ _ _))
   have hM_ne : M ≠ 0 := by
     simp only [M, ne_eq, map_eq_zero]

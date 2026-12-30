@@ -1,4 +1,4 @@
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 import Lemma.Nat.LeAddS.is.Le
 import Lemma.Int.LeSubS.is.Le
 import Lemma.Int.EqSubAdd

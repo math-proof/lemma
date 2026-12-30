@@ -7,7 +7,7 @@ public import Def.v1.Atlas.BooleanFunctions.code.Sheppard
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Sheppard
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/BorelOneD.lean -/
 /-

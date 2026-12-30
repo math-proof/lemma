@@ -6,7 +6,9 @@
 # uploaded: the remote has no Lean compiler. The Node app listens on port 80.
 #
 #   bash scripts/deploy.sh
-#   bash scripts/deploy.sh [--full|--md|--vue|--server|--db] [-n|--dry-run]
+#   bash scripts/deploy.sh [--full|--md|--vue|--server|--db|--lean|--ocr] [-n|--dry-run]
+# --lean syncs Lean sources and the four derived search tables.
+# --ocr syncs the embedded Node worker and assets/ocr INT8 runtime.
 # Default: incremental. Combine scopes to select their union. --full forces all.
 # --md syncs md/ including papers, without MySQL. See scripts/deploy.md.
 #
@@ -36,7 +38,7 @@ DRY=0 FULL=0 modes=''
 while [ $# -gt 0 ]; do
   case "$1" in
     --full) FULL=1 ;;
-    --md|--vue|--server|--db) modes="${modes:+$modes,}${1#--}" ;;
+    --md|--vue|--server|--db|--lean|--ocr) modes="${modes:+$modes,}${1#--}" ;;
     -n|--dry-run) DRY=1 ;;
     -h|--help) sed -n '2,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "ERROR: unknown argument: $1" >&2; exit 2 ;;
@@ -58,7 +60,7 @@ modes=${modes:-auto}
 selected() { [[ $modes == auto || ,$modes, == *",$1,"* ]]; }
 [[ $R_USER =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ && $R_HOST =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] ||
   { echo 'Set valid REMOTE_MYSQL_USER and REMOTE_MYSQL_HOST' >&2; exit 2; }
-if selected db; then
+if selected db || selected lean; then
   R_PWD=$(env_or_ps REMOTE_MYSQL_PWD)
   R_PORT=$(env_or_ps REMOTE_MYSQL_PORT); R_PORT=${R_PORT:-3306}
   [[ -n $R_PWD && $R_PWD != *$'\n'* && $R_PWD != *$'\r'* && $R_PORT =~ ^[0-9]+$ ]] ||
@@ -81,9 +83,16 @@ mkdir -p "$state"
 exec 9>"$state/lock"
 flock -n 9 || { echo "Deployment already running for this destination" >&2; exit 1; }
 npm_check=0 restart=0
+if selected ocr && (( !DRY )) && [[ $modes != auto || -d assets/ocr ]]; then
+  ssh_remote bash -s -- preflight < scripts/deployOcr.sh
+fi
 if [[ $modes != db ]]; then
   node scripts/deployFiles.js "$state" "$modes" "$DRY" "$FULL" "$dest"
-  if (( !DRY )); then read -r npm_check restart < "$state/actions"; fi
+  if (( !DRY )); then read -r npm_check restart ocr < "$state/actions"; fi
+fi
+
+if (( !DRY )) && [[ ${ocr:-0} != 0 ]]; then
+  ssh_remote bash -s -- prepare < scripts/deployOcr.sh
 fi
 
 if (( npm_check )); then
@@ -107,7 +116,7 @@ EOF
 fi
 
 # Separate schema planning, loading and atomic cutover from service startup.
-if selected db; then
+if selected db || selected lean; then
   DB_STATE="$state/db-$R_PORT"
   mkdir -p "$DB_STATE"
   source scripts/deployMysql.sh

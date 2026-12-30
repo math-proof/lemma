@@ -1,5 +1,13 @@
 <template>
 	<form v-if="variant == 'google'" id="search" name=search class="google" method=get :action=action @keydown=keydown @submit=rememberCurrent>
+		<div v-if="self.ocrPreview" class="ocr-preview">
+			<img :src="self.ocrPreview.image" alt="Original formula screenshot">
+			<span aria-hidden="true">⇒</span>
+			<span v-if="self.ocrPreview.latex" v-html="self.ocrRendered"></span>
+			<span v-else-if="self.readingImage" class="image-search" role="status">
+				Reading formula… <button type="button" @click="self.cancelImage">Cancel</button>
+			</span>
+		</div>
 		<div class="bar-row">
 			<div class="bar">
 				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -67,6 +75,7 @@
 				</div>
 			</details>
 		</div>
+		<div v-if="self.ocrError" class="image-search error" role="status">{{ self.ocrError }}</div>
 		<input id=submit_query type=submit value=query style="display: none;" />
 	</form>
 	<form v-else name=search method=post :action=action @keydown=keydown @submit=rememberCurrent>
@@ -101,6 +110,9 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import { katex } from "../js/katex.js";
+
+const emit = defineEmits(['preview-change', 'search-pending', 'search-results']);
 
 console.log('import searchForm.vue');
 
@@ -121,10 +133,28 @@ const self = new Vue({
 			historyShown: [],
 			historyOpen: false,
 			historyIndex: 0,
+			readingImage: false,
+			ocrError: '',
+			ocrPreview: null,
 		};
 	},
 
+	watch: {
+		readingImage(pending) {
+			emit('search-pending', pending);
+		},
+		ocrPreview(preview, previous) {
+			if (previous) URL.revokeObjectURL(previous.image);
+			emit('preview-change', !!preview);
+		},
+	},
+
 	computed: {
+		ocrRendered() {
+			return katex.renderToString(this.ocrPreview.latex, {
+				throwOnError: false, strict: false, trust: false, displayMode: true,
+			});
+		},
 		user() {
 			return axiom_user();
 		},
@@ -132,7 +162,7 @@ const self = new Vue({
 		sectionList() {
 			if (this.pickedSections)
 				return this.pickedSections;
-			var raw = String(this.section || 'imply');
+			var raw = String(this.section || (this.chosenMode == 'latex' ? '' : 'imply'));
 			return raw.split(',').map((name) => name.trim()).filter(Boolean);
 		},
 
@@ -172,11 +202,11 @@ const self = new Vue({
 				return 'search a latex structure, e.g. a²+b²';
 			switch (document.documentElement.lang) {
 				case 'zh':
-					return '使用路径名、Lean 代码、LaTeX 公式或自然语言搜索';
+					return '支持搜索：路径名、Lean 代码、LaTeX 公式、自然语言、Ctrl+V公式截图';
 				case 'fr':
-					return 'Rechercher par chemin, code Lean, formule LaTeX ou en langage naturel';
+					return 'Recherche par chemin, code Lean, formule LaTeX, langage naturel ou capture de formule (Ctrl+V)';
 				default:
-					return 'search with path names, lean code, latex formula or natural language';
+					return 'Search by path, Lean code, LaTeX formula, natural language or formula screenshot (Ctrl+V)';
 			}
 		},
 
@@ -214,11 +244,100 @@ const self = new Vue({
 	},
 
 	methods: {
+		cancelImage() {
+			if (this.readingImage && !this.ocrPreview?.latex)
+				this.ocrPreview = null;
+			this._ocr?.abort();
+			this._ocr = null;
+			this.readingImage = false;
+			this.ocrError = '';
+		},
+
+		async pasteImage(event) {
+			const input = this.qInput();
+			if (!input || event.defaultPrevented || event.target !== input &&
+				(event.target.isContentEditable || event.target.closest?.('input, textarea, select, [role=textbox]')))
+				return;
+			const image = Array.from(event.clipboardData?.files || []).find(file => file.type.startsWith('image/'));
+			if (!image) return;
+			event.preventDefault();
+			if (this.readingImage) return;
+			this.ocrPreview = null;
+			this.ocrError = '';
+			this.historyOpen = false;
+			this.closeHints();
+			this._hintSeq = (this._hintSeq || 0) + 1;
+			if (image.size > 10 * 1024 * 1024) {
+				this.ocrError = 'Paste an image smaller than 10 MiB.';
+				return;
+			}
+			const controller = this._ocr = new AbortController();
+			const original = URL.createObjectURL(image);
+			this.ocrPreview = { image: original, latex: '' };
+			this.readingImage = true;
+			try {
+				const body = await formulaImage(image);
+				if (controller.signal.aborted) return;
+				const response = await fetch(this.action + 'ocr', {method: 'POST', body, signal: controller.signal});
+				const result = await response.json().catch(() => null);
+				if (controller.signal.aborted) return;
+				if (!response.ok || !result) {
+					this.ocrError = result?.detail || 'Image search is unavailable. Please try again.';
+					return;
+				}
+				const query = result.latex?.replace(/[\r\n]+/g, ' ').trim();
+				if (!query) {
+					this.ocrError = 'No formula recognized. Try a tighter crop.';
+					return;
+				}
+				this.pickedMode = 'latex';
+				this.applyHistoryText(query);
+				this.ocrPreview.latex = query;
+				await this.$nextTick();
+				if (controller.signal.aborted) return;
+				if (result.truncated) {
+					this.ocrError = 'Only part of the formula was recognized. Edit it or paste a smaller crop.';
+					input.focus();
+					this.historyOpen = false;
+					return;
+				}
+				// Keep the same image, header and input mounted while the results load.
+				const url = new URL(input.form.action);
+				url.search = new URLSearchParams(new FormData(input.form));
+				try {
+					const response = await fetch(url, {
+						headers: { Accept: 'application/json' }, signal: controller.signal,
+					});
+					const payload = await response.json();
+					if (controller.signal.aborted) return;
+					if (!response.ok || !Array.isArray(payload?.data))
+						throw new Error('Invalid search response');
+					this.queryHistory = rememberQuery(query);
+					emit('search-results', url, payload);
+				} catch {
+					if (!controller.signal.aborted) input.form.requestSubmit();
+				}
+			} catch {
+				if (!controller.signal.aborted)
+					this.ocrError = 'Could not read the image. Try pasting a PNG or JPEG.';
+			} finally {
+				if (this._ocr === controller) {
+					if (!this.ocrPreview?.latex)
+						this.ocrPreview = null;
+					this._ocr = null;
+					this.readingImage = false;
+				}
+			}
+		},
+
 		input(event) {
+			this.cancelImage();
 			const el = event.target;
 			this.setAttribute(el.name, el.value);
 			if (el.name != 'q')
 				return;
+			if (!el.value.trim())
+				this.ocrPreview = null;
 			if (!this.latexHintsOn()) {
 				this.closeHints();
 				this.refreshHistory();
@@ -282,6 +401,7 @@ const self = new Vue({
 		},
 
 		rememberCurrent() {
+			this.cancelImage();
 			const input = this.qInput();
 			this.queryHistory = rememberQuery(input ? input.value : this.q);
 		},
@@ -291,6 +411,8 @@ const self = new Vue({
 			if (!input) return;
 			this.setAttribute('q', text);
 			input.value = text;
+			if (!text.trim())
+				this.ocrPreview = null;
 		},
 
 		useHistory(index) {
@@ -541,9 +663,14 @@ const self = new Vue({
 			options.open = false;
 		};
 		document.addEventListener('pointerdown', this.onPointerDown);
+		if (this.variant === 'google')
+			document.addEventListener('paste', this.pasteImage);
 	},
 
 	unmounted() {
+		if (this.ocrPreview) URL.revokeObjectURL(this.ocrPreview.image);
+		document.removeEventListener('paste', this.pasteImage);
+		this.cancelImage();
 		document.removeEventListener('pointerdown', this.onPointerDown);
 	},
 
@@ -555,6 +682,36 @@ const self = new Vue({
 		},
 	},
 });
+
+async function formulaImage(file) {
+	const image = await createImageBitmap(file);
+	try {
+		const maxBytes = 4 * 1024 * 1024;
+		// Leave at least 16 white pixels on each side, aligned to the encoder stride.
+		const padded = size => Math.ceil((size + 32) / 32) * 32;
+		let scale = Math.min(1, (16384 - 32) / Math.max(image.width, image.height));
+		while (padded(image.width * scale) * padded(image.height * scale) > 4000000)
+			scale *= Math.sqrt(4000000 / (padded(image.width * scale) * padded(image.height * scale)));
+		const width = Math.max(1, Math.floor(image.width * scale));
+		const height = Math.max(1, Math.floor(image.height * scale));
+		const canvas = document.createElement('canvas');
+		canvas.width = padded(width);
+		canvas.height = padded(height);
+		const context = canvas.getContext('2d');
+		context.fillStyle = 'white';
+		context.fillRect(0, 0, canvas.width, canvas.height);
+		context.imageSmoothingQuality = 'high';
+		context.drawImage(image, Math.floor((canvas.width - width) / 2), Math.floor((canvas.height - height) / 2), width, height);
+		const blob = type => new Promise(resolve => canvas.toBlob(resolve, type, 0.9));
+		const png = await blob('image/png');
+		if (png && png.size <= maxBytes) return png;
+		const jpeg = await blob('image/jpeg');
+		if (!jpeg || jpeg.size > maxBytes) throw new Error('Image conversion failed');
+		return jpeg;
+	} finally {
+		image.close();
+	}
+}
 
 /** `\sq` at the caret → `{ hint: 'sq', start, end, value }`. */
 function latexToken(el) {
@@ -636,10 +793,38 @@ form.google {
 	margin-left: 0;
 }
 
+.ocr-preview {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	overflow-x: auto;
+	margin-bottom: .75rem;
+	font-size: 1.25rem;
+}
+.ocr-preview img {
+	flex: none;
+	max-width: 48%;
+	max-height: 10rem;
+	object-fit: contain;
+}
 form.google .bar-row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
+}
+
+.image-search {
+	margin: 8px 16px 0;
+	color: #526079;
+	font: 13px/1.5 Arial, sans-serif;
+}
+.ocr-preview .image-search { margin: 0; }
+.image-search.error { color: #a72a25; }
+.image-search button {
+	border: none;
+	background: transparent;
+	color: #185abc;
+	cursor: pointer;
 }
 
 form.google .bar {

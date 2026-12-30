@@ -1,3 +1,4 @@
+import Def.Tensor.Tensor_MatmulShape.Tensor
 import Lemma.Tensor.Tensordot.of.SEq.SEq
 import Lemma.Tensor.ResizeCast.as.Resize.of.Eq
 import Lemma.Tensor.SEqResize.of.Eq_Get
@@ -181,4 +182,4 @@ private lemma ndarray
 
 
 -- created on 2026-01-05
--- updated on 2026-12-24
+-- updated on 2026-12-30

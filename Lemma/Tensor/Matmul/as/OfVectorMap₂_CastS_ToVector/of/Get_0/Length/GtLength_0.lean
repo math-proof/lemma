@@ -3,7 +3,7 @@ import Lemma.Nat.EqMax
 import Lemma.Tensor.SEqOfVectorS.of.SEq
 import Lemma.Tensor.SEqToVectorS.of.SEq
 import Lemma.Vector.SEqMap₂S.of.All_Eq.SEq.SEq
-import Def.LinearAlgebra.Matrix.Matmul
+import Def.Tensor_Append.Tensor_AppendBroadcastShape.EqLengthS.Tensor_Append
 open Bool List Nat Tensor Vector
 
 

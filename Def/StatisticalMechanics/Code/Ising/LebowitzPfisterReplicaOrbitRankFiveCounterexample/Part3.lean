@@ -1,6 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part17
-public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveCounterexample.Part2
+public import Instance.DecidableRel.Reachable
 open scoped symmDiff
 open Finset
 

@@ -11,7 +11,7 @@ La bibliothèque contient <label id="count">5000</label> théorèmes établis (<
 * [Int](../?lemma=Int) Algèbre élémentaire des entiers relatifs
 * [Rat](../?lemma=Rat) Algèbre élémentaire des rationnels
 * [Real](../?lemma=Real) Algèbre et analyse réelle, p. ex. :
-  - [inégalité de Jensen](../?lemma=Real.LeSum_Mul.of.EqSumRange__1.All_Ge_0.All_In_Icc.All_Gt0Deriv2.ContinuousOn_Icc)
+  - [inégalité de Jensen](../?lemma=Real.LeSum_MulGet.EqSum_Get.All_GeGet.All_In_Icc.All_Gt0Deriv.ContinuousOn_Icc)
 * [Hyperreal](../?lemma=Hyperreal) Analyse non standard
 * [Complex](../?lemma=Complex) Analyse complexe, p. ex. :
   - [Fully Radical Solution of the Quartic Equation over ℂ](md/arxiv/quartic_equation/main.pdf)

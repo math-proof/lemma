@@ -3,8 +3,9 @@ import Lemma.Matrix.Lt0Sum.Dvd
 import Lemma.Int.Add_Clip_Neg.lt.AddMul2_1
 open Matrix Int Hyperreal
 open scoped Transpose Matrix
-set_option maxHeartbeats 400000
 attribute [local irreducible] Slice.length
+attribute [-instance] instCoeNDArrayMatrix instCoeTorchTensorMatrix instCoeTensorMatrix -- Keep ∞ scalar in the mask instead of broadcasting it to a square matrix.
+set_option maxHeartbeats 999999
 
 
 private lemma unit_start
@@ -41,7 +42,7 @@ private lemma main
       All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (n := n) (d := 1) (l := l) (u := u)
         (Lt0Sum.Dvd (by simp))
   letI := fun i : Fin n => Fact.mk (this i)
-  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + (K'ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ [n × 1 × n]) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z]) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z])) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑([i < n]
       ((Q[i] ⬝ (K[β[i]:ζ[i]]ᵀ + (K''[i][:ζ[i]-β[i]] : Fin (Slice.length ⟨β[i], ζ[i], 1⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]] + (V''[i][:ζ[i]-β[i]] : Fin (Slice.length ⟨β[i], ζ[i], 1⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ (n × d_z)) := by
 -- proof
@@ -88,7 +89,7 @@ private lemma clipped
     simpa only [Nat.cast_one, Int.emod_one, this] using
       All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (n := n) (d := 1) (l := l) (u := u) (Lt0Sum.Dvd (by simp))
   letI := fun i : Fin n => Fact.mk (this i)
-  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + (K'ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ [n × 1 × n]) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z]) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z])) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑([i < n]
       ((Q[i] ⬝ (K[β[i]:ζ[i]]ᵀ + (K''[i][:(ζ[i] : ℤ)-β[i]] : Fin (Slice.length ⟨β[i], ζ[i], 1⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]] + (V''[i][:(ζ[i] : ℤ)-β[i]] : Fin (Slice.length ⟨β[i], ζ[i], 1⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ (n × d_z)) := by
 -- proof
@@ -138,7 +139,7 @@ private lemma indexed
     simpa only [Nat.cast_one, Int.emod_one, this] using
       All_EqLengthS.Lt0Sum₁BandPart_Sub_1 (n := n) (d := 1) (l := l) (u := u) (Lt0Sum.Dvd (by simp))
   letI := fun i : Fin n => Fact.mk (this i)
-  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + (K'ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ [n × 1 × n]) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z]) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ [n × n × d_z])) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ ((Kᵀ : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ (((V : ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z)) + ((V' : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑([i < n]
       ((Q[i] ⬝ (K[β[i]:ζ[i]]ᵀ + (K''[i][:(ζ[i] : ℤ)-β[i]] : Fin (Slice.length ⟨β[i], ζ[i], 1⟩ n) → Fin d_z → ℝ)ᵀ)).softmax ⬝ (V[β[i]:ζ[i]] + (V''[i][:(ζ[i] : ℤ)-β[i]] : Fin (Slice.length ⟨β[i], ζ[i], 1⟩ n) → Fin d_z → ℝ)))) : ℝ* ^ (n × d_z)) := by
 -- proof

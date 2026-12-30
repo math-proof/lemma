@@ -1,3 +1,4 @@
+import Lemma.Matrix.Get_Slice.eq.Fun_OfFun_Get
 import Instance.Transpose.Matrix.Matrix
 import Notation.Transpose
 import Instance.Coe.Int.Nat
@@ -36,11 +37,12 @@ private lemma main
     [j < n] «w^K»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   let V' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n] «w^V»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + (K'ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ ^ (n × n)).softmax[:, _] : ℝ ^ [n × 1 × n]) ⬝ ((V : ℝ ^ [n × n × d_z]) + (V' : ℝ ^ [n × n × d_z])) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) =
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((Kᵀ : Torch.Tensor ℝ [d_z, n]) : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ ^ (n × n)).softmax[:, _] : ℝ ^ (n × 1 × n)) ⬝ (((V : Torch.Tensor ℝ [n, d_z]) : ℝ ^ (n × n × d_z)) + (V' : ℝ ^ (n × n × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) =
     [i < n] ((Q[i] ⬝ (Kᵀ + K'[i]ᵀ)).softmax ⬝ (V + V'[i])) := by
 -- proof
   intro K' V'
-  erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
+  erw [Add.eq.Fun_Add_Get Kᵀ K'ᵀ, Add.eq.Fun_Add_Get V V']
+  erw [Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get]
   simp only [Dot.eq.Fun_MulGetS]
   rfl
 
@@ -62,11 +64,12 @@ private lemma indexed
     [j < n] «w^K»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
   let V' (i : Fin n) : ℝ ^ (n × d_z) :=
     [j < n] «w^V»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)
-  ((((((Q[:, _] : ℝ ^ [n × 1 × d_z]) ⬝ ((Kᵀ : ℝ ^ [n × d_z × n]) + (K'ᵀ : ℝ ^ [n × d_z × n])) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ ^ (n × n)).softmax[:, _] : ℝ ^ [n × 1 × n]) ⬝ ((V : ℝ ^ [n × n × d_z]) + (V' : ℝ ^ [n × n × d_z])) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) =
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((Kᵀ : Torch.Tensor ℝ [d_z, n]) : ℝ ^ (n × d_z × n)) + (K'ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ ^ (n × n)).softmax[:, _] : ℝ ^ (n × 1 × n)) ⬝ (((V : Torch.Tensor ℝ [n, d_z]) : ℝ ^ (n × n × d_z)) + (V' : ℝ ^ (n × n × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) =
     [i < n] ((Q[i] ⬝ (Kᵀ + K'[i]ᵀ)).softmax ⬝ (V + V'[i])) := by
 -- proof
   intro K' V'
-  erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
+  erw [Add.eq.Fun_Add_Get Kᵀ K'ᵀ, Add.eq.Fun_Add_Get V V']
+  erw [Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get]
   simp only [Dot.eq.Fun_MulGetS]
   rfl
 

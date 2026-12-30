@@ -15,7 +15,7 @@ public import Def.ListNat.ListNat.ListNat
 public import Def.Data.Vector.Basic.Part2
 public import Init.Data.List.Nat.Prod
 public import Def.Tensor.Tensor_EraseIdx.Nat
-public import Def.LinearAlgebra.Matrix.Matmul
+public import Def.Tensor_Append.Tensor_AppendBroadcastShape.EqLengthS.Tensor_Append
 public import Instance.Dot.Tensor.Tensor.Tensor_MatmulShape
 @[expose] public section
 

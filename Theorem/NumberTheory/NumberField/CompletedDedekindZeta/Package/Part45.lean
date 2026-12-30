@@ -12,7 +12,11 @@ import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part37
 import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part39
 public import Mathlib
 public import Theorem.Int.P2MUtil
-public import Instance.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part3
+public import Instance.Countable.Gapsw80_t8_nonzeroIdeal_I
+public import Instance.VAddInvariantMeasure
+public import Instance.Countable
+public import Instance.AddAction
+public import Instance.MeasurableConstVAdd
 
 
 public section

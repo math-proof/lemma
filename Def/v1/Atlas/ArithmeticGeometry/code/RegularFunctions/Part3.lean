@@ -12,7 +12,7 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/RegularFunctions.lean -/
 /-
@@ -29,7 +29,7 @@ section RegularFunctions
 
 variable {k}
 
-variable {n : ℕ} {X : Set (Fin n → AlgebraicClosure k)}
+variable {m n_cod : ℕ} {X : Set (Fin m → AlgebraicClosure k)}
 
 variable [hdom : IsDomain (AffineCoordinateRingBar X)]
 
@@ -48,7 +48,7 @@ def IsRegularRationalMap
   ∀ (P : Fin m → AlgebraicClosure k) (hP : P ∈ X), IsTupleRegularAt φ P hP
 
 
-end RationalMaps
+end RegularFunctions
 
 section DominantAndBirational
 

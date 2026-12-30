@@ -11,7 +11,7 @@
 * [Int](../?lemma=Int) 整数初等代数
 * [Rat](../?lemma=Rat) 有理数初等代数
 * [Real](../?lemma=Real) 实分析，例：
-  - [Jensen 不等式](../?lemma=Real.LeSum_Mul.of.EqSumRange__1.All_Ge_0.All_In_Icc.All_Gt0Deriv2.ContinuousOn_Icc)
+  - [Jensen 不等式](../?lemma=Real.LeSum_MulGet.EqSum_Get.All_GeGet.All_In_Icc.All_Gt0Deriv.ContinuousOn_Icc)
 * [Hyperreal](../?lemma=Hyperreal) 非标准分析
 * [Complex](../?lemma=Complex) 复分析，例：
   - [复数域一元四次方程完全根式解](md/arxiv/quartic_equation/复数域一元四次方程完全根式解.md)

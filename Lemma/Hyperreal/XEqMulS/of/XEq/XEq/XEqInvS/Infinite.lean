@@ -1,5 +1,5 @@
 import Lemma.Rat.Eq_0.is.EqInv_0
-import Lemma.Hyperreal.Eq_0
+import Lemma.Hyperreal.Eq_0.of.Infinitesimal
 import Lemma.Hyperreal.Infinite.is.Infinite.of.XEq
 import Lemma.Hyperreal.InfiniteMul.of.Infinite.Infinite
 import Lemma.Hyperreal.Infinitesimal.is.InfiniteInv
@@ -40,13 +40,15 @@ private lemma main
         have hx0 : x = 0 := by
           obtain hx0 | hx_ne := eq_or_ne x 0
           · exact hx0
-          · exfalso
+          ·
+            exfalso
             have : NeZero x := ⟨hx_ne⟩
             exact (NotInfinite.of.Infinitesimal h_xinv) (InfiniteInv.of.Infinitesimal hx)
         have hy0 : y = 0 := by
           obtain hy0 | hy_ne := eq_or_ne y 0
           · exact hy0
-          · exfalso
+          ·
+            exfalso
             have : NeZero y := ⟨hy_ne⟩
             exact (NotInfinite.of.Infinitesimal h_yinv) (InfiniteInv.of.Infinitesimal hy)
         subst hx0 hy0
@@ -60,8 +62,7 @@ private lemma main
           exact h_yinv_not (by simp [EqInv_0.of.Eq_0])
         have hx_ne : x ≠ 0 := by
           intro hx_eq
-          have h_neg : (-1 : ℝ*) → 0 := by grind
-          exact (NotInfinitesimal.of.Ne_0 (r := -1) (by norm_num)) h_neg
+          exact (NotInfinitesimal.of.Ne_0 (r := -1) (by norm_num)) (show (-1 : ℝ*) → 0 by grind)
         have : NeZero x := ⟨hx_ne⟩
         have : NeZero y := ⟨hy_ne⟩
         have h_yx' : (y / x - 1) → 0 := by
@@ -83,19 +84,19 @@ private lemma main
           simp [h_st_ab] at this
         if h_by0 : (b * y) → 0 then
           left
-          have h_ax0 : (a * x) → 0 := by
-            have h_eq : a * x = (b * y) * (a / b * (x / y)) := by
-              field_simp [hb0', hy_ne, ha0', hx_ne]
-            rw [h_eq]
-            apply InfinitesimalMul.of.Infinitesimal.NotInfinite h_by0
-            exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
-          exact ⟨h_ax0, h_by0⟩
+          apply And.intro _ h_by0
+          have h_eq : a * x = b * y * (a / b * (x / y)) := by
+            field_simp [hb0', hy_ne, ha0', hx_ne]
+          rw [h_eq]
+          apply InfinitesimalMul.of.Infinitesimal.NotInfinite h_by0
+          exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
         else
           right
           constructor
           ·
-            rw [show (a * x) / (b * y) = (a / b) * (x / y) by
-              field_simp [hb0', hy_ne, ha0', hx_ne]]
+            have h_div : a * x / (b * y) = a / b * (x / y) := by
+              field_simp [hb0', hy_ne, ha0', hx_ne]
+            rw [h_div]
             apply InfinitesimalSub.of.EqSt.NotInfinite
             ·
               exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
@@ -136,7 +137,8 @@ private lemma main
         right
         constructor
         ·
-          rw [show (a * x) / (b * y) = (a / b) * (x / y) by grind]
+          have h_div : a * x / (b * y) = a / b * (x / y) := by grind
+          rw [h_div]
           apply InfinitesimalSub.of.EqSt.NotInfinite
           ·
             exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
@@ -148,3 +150,4 @@ private lemma main
 
 
 -- created on 2026-07-30
+-- updated on 2026-12-30

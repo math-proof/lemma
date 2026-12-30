@@ -12,7 +12,6 @@ namespace KroneckerWeberLocal2
 /--
 [Z2Z4_index2_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeberLocal2.lean)
 -/
-@[path]
 theorem Z2Z4_index2_count :
 -- imply
   Nat.card {H : Subgroup (Multiplicative (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) // H.index = 2} = 15 :=
@@ -26,7 +25,6 @@ namespace KroneckerWeberLocal2
 /--
 [Z4Z3_cyclic_quartic_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeberLocal2.lean)
 -/
-@[path]
 theorem Z4Z3_cyclic_quartic_count :
 -- imply
   Nat.card {H : Subgroup (Multiplicative (ZMod 4 × ZMod 4 × ZMod 4)) // H.index = 4 ∧ IsCyclic (Multiplicative (ZMod 4 × ZMod 4 × ZMod 4) ⧸ H)} = 28 :=
@@ -40,7 +38,6 @@ namespace KroneckerWeberLocal2
 /--
 [galois_quotient_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeberLocal2.lean)
 -/
-@[path]
 theorem galois_quotient_extension
   {F : Type u₁} [Field F]
   {L : Type u₂} [Field L] [Algebra F L] [FiniteDimensional F L] [IsGalois F L]
@@ -67,7 +64,6 @@ namespace KroneckerWeberLocal2
 /--
 [surjective_toMultiplicative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeberLocal2.lean)
 -/
-@[path]
 theorem surjective_toMultiplicative
   [AddCommMonoid A]
   [AddCommMonoid B]
@@ -79,7 +75,10 @@ theorem surjective_toMultiplicative
 -- proof
   intro b
   obtain ⟨a, ha⟩ := hf (Multiplicative.toAdd b)
-  exact ⟨Multiplicative.ofAdd a, by simp [AddMonoidHom.toMultiplicative, ha]⟩
+  exact ⟨Multiplicative.ofAdd a, by
+    change Multiplicative.ofAdd (f a) = b
+    rw [ha]
+    simp⟩
 
 end KroneckerWeberLocal2
 
@@ -88,7 +87,6 @@ namespace KroneckerWeberLocal2
 /--
 [addMonoidHom_prodMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeberLocal2.lean)
 -/
-@[path]
 theorem addMonoidHom_prodMap_surjective
   [AddZeroClass M]
   [AddZeroClass N]

@@ -1,6 +1,6 @@
 import Lemma.Real.Gt0Cos.of.In_Ioc
 import Lemma.Real.Lt0Cos.of.In_Ico
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 import Lemma.Set.In_Ico.of.In_Icc.Lt
 import Lemma.Set.In_Ioc.of.In_Icc.Gt
 open Real Set

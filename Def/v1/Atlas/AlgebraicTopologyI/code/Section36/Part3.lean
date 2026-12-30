@@ -14,7 +14,8 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Algebra.Group.Subgroup.Ker
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section36.Part2
+public import Instance.AddCommGroup.RelCechFamily
+public import Instance.Module.Type.RelCechFamily
 open CategoryTheory AlgebraicTopology Limits TopologicalSpace MonoidalCategory
 
 

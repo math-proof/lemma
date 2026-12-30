@@ -6,7 +6,7 @@ public import Theorem.StatisticalMechanics.Code.FK.FKInterfaceSubadd.Part2
 public import Theorem.StatisticalMechanics.Code.FK.QuadrantPartition.Part9
 public import Theorem.StatisticalMechanics.Code.FK.CenteredFreeEnergy.Part3
 public import Theorem.StatisticalMechanics.Code.FK.BoxFeketePerVolume.Part2
-public import Instance.StatisticalMechanics.Code.FK.EdgeConfigZ.Part2
+public import Instance.DecidablePred.Ecz_subBoxPred
 open scoped BigOperators
 open SimpleGraph Filter Topology Set
 set_option linter.unusedSectionVars false

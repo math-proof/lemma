@@ -1,5 +1,4 @@
 import Lemma.Int.EqToNat.Ge_0
-import Lemma.Int.LtToNat.is.Lt.Ge_0
 import Lemma.Rat.In_Icc.of.Gt_0
 open Int Rat
 
@@ -31,7 +30,7 @@ private lemma main
     set j_z := (i : ℤ) - l + (d : ℤ) * t
     have hj0 : 0 ≤ j_z := by linarith [hj.1]
     have hn := NeZero.pos n
-    let j : Fin n := ⟨j_z.toNat, LtToNat.of.Lt.Ge_0 hj0 (n := n) (by omega)⟩
+    let j : Fin n := ⟨j_z.toNat, by omega⟩
     refine ⟨j, ?_, ?_⟩
     ·
       grind
@@ -48,4 +47,4 @@ private lemma main
 
 
 -- created on 2026-07-28
--- updated on 2026-12-09
+-- updated on 2026-12-30

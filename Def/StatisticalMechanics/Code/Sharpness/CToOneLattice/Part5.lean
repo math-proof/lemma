@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.Sharpness.CToOne.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.FiniteVolumeDomain
-public import Instance.StatisticalMechanics.Code.Sharpness.CToOneLattice.Part4
+public import Instance.Fintype.Sharpness.Brace
+public import Instance.DecidableRel.AdjSctTranslatedBoxGraph
 open Filter Topology
 
 

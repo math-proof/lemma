@@ -107,7 +107,7 @@ structure TlambdaData
     Function.Exact (applyHom p₁).toLinearMap (applyHom p₀).toLinearMap
   applyObj_isCategoryO :
     {D : TriangularDecomposition R g} →
-    {rd : PositiveRootData D} →
+    {rd : TriangularDecomposition.PositiveRootData D} →
     (Y : LieBimodule.{u_R, u_g, u_mod} R g) →
     (hY : IsInHCThetaOne Y theta) →
     IsCategoryO D rd (applyObj Y hY).carrier
@@ -123,7 +123,7 @@ structure HlambdaData
 
 structure IsInBlock_LambdaPlusP
     {D : TriangularDecomposition R g}
-    (rd : PositiveRootData D)
+    (rd : TriangularDecomposition.PositiveRootData D)
     (X : LieModuleObj.{u_R, u_g, u_mod} R g)
     (theta : CenterCharacter R g) : Prop where
   inCategoryO : IsCategoryO D rd X.carrier

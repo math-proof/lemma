@@ -1,6 +1,6 @@
 import Lemma.Nat.Le_Sub_1.of.Lt
 import Lemma.Int.Sign.eq.Neg1.Lt_0
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 import Lemma.Int.FDiv.eq.FloorDiv
 import Lemma.Int.Le_Sub.is.LeAdd
 import Lemma.Int.LeCoeS.is.Le
@@ -21,7 +21,7 @@ private lemma main
 -- imply
   n.fmod d ∈ Icc d (sign d) := by
 -- proof
-  apply In_Icc.of.Le.Le
+  apply In_Icc.of.Le.et.Le
   ·
     rw [FMod.eq.Sub_MulFDiv]
     rw [FDiv.eq.FloorDiv (α := ℚ)]
@@ -49,4 +49,4 @@ private lemma main
 
 
 -- created on 2025-03-30
--- updated on 2025-05-04
+-- updated on 2026-12-30

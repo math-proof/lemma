@@ -16,7 +16,7 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section35.lean -/
 /-
@@ -49,7 +49,7 @@ variable (φ : κ →o ι)
 /-- Pullback of the bonding maps of a directed system `(G, f)` along a monotone
 map `φ : κ →o ι`: the pulled-back system has fibres `G (φ j)` and bonding maps
 `f (φ j₁) (φ j₂) (φ.monotone h)`. -/
-def pullbackBondingMap (j₁ j₂ : κ) (h : j₁ ≤ j₂) : G (φ j₁) →+ G (φ j₂) :=
+abbrev pullbackBondingMap (j₁ j₂ : κ) (h : j₁ ≤ j₂) : G (φ j₁) →+ G (φ j₂) :=
   f (φ j₁) (φ j₂) (φ.monotone h)
 
 /-- The canonical map from the direct limit of the pulled-back system over `κ`

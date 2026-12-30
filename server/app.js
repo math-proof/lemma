@@ -3,6 +3,7 @@
  * Optional MySQL cache: when a `.echo.lean` file exists, load the lemma row from MySQL.
  */
 import express from 'express';
+import { createOcrHandler } from './ocr.js';
 import { resolveSorry } from './sorry.js';
 import path from 'path';
 import os from 'node:os';
@@ -53,6 +54,7 @@ import { handleRenameLemma } from './lean/renameLemma.js';
 import { handleRebuildFingerprint } from './lean/rebuildFingerprint.js';
 import { handleFingerprint } from './lean/fingerprintLookup.js';
 import { buildSearchPayload, leanGetWantsSearch } from './lean/buildSearchPayload.js';
+import { rememberPage, rankPage } from './searchRank.js';
 import { resolveMissingModuleRedirect } from './lean/moduleResolve.js';
 import {
   establishHierarchyGraph,
@@ -141,6 +143,18 @@ app.use(['/:userSegment/api', '/:userSegment/request'], (req, res, next) => {
   return readOnlyResponse(res);
 });
 
+// Keep image uploads out of the general JSON and form parsers.
+app.post('/:userSegment/ocr', ensureProjectUser, createOcrHandler({ development: TERMINAL_ENABLED }));
+
+app.get('/:userSegment/search/rank', ensureProjectUser, async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    res.json(await rankPage(req.query, PROJECT_USER));
+  } catch (error) {
+    console.warn('[search/rank]', error.message);
+    res.status(503).json({scores: [], hits: []});
+  }
+});
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(express.json({ limit: '2mb' }));
 
@@ -1116,8 +1130,19 @@ function searchPageLang(req) {
 }
 
 async function renderSearchPage(res, dict, userSegment, req) {
+  res.vary('Accept');
   try {
     const payload = await buildSearchPayload(dict, PROJECT_USER);
+    rememberPage(dict, payload);
+    if (process.env.NODE_ENV !== 'production') {
+      res.set('Cache-Control', 'no-store');
+    }
+    const explicitJson = (req?.get('Accept') || '').split(',')
+      .some((part) => /^\s*application\/json\s*(?:;|$)/i.test(part));
+    if (payload.q != null && String(payload.q) !== '' && explicitJson &&
+        req.accepts(['html', 'json']) === 'json') {
+      return res.json(payload);
+    }
     const lang = searchPageLang(req);
     let countScript = '';
     if (payload.q == null) {
@@ -1128,9 +1153,6 @@ async function renderSearchPage(res, dict, userSegment, req) {
     }
     const searchJson = jsonForScriptEmbed(payload);
     res.set('Content-Type', 'text/html; charset=utf-8');
-    if (process.env.NODE_ENV !== 'production') {
-      res.set('Cache-Control', 'no-store');
-    }
     res.render('search', {
       lang,
       searchJson,

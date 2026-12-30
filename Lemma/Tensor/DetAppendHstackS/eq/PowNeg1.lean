@@ -47,9 +47,9 @@ private lemma main
   _ = ([i < m + n] [j < m + n]
         (if (i : ℕ) < m then
           if (j : ℕ) < n then (0 : Tensor α [])
-          else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+          else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
         else
-          if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+          if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
           else 0)).toMatrix.det := by
     apply congrArg Matrix.det
     apply congrArg Tensor.toMatrix
@@ -64,10 +64,10 @@ private lemma main
             if (j : ℕ) < n then
               (0 : Tensor α [])
             else
-              ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+              ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
           else
             if (j : ℕ) < n then
-              ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+              ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
             else
               0 := by
       if hi : (i : ℕ) < m then
@@ -131,9 +131,9 @@ private lemma main
           [j < m + n]
             (if (i : ℕ) < m then
               if (j : ℕ) < n then (0 : Tensor α [])
-              else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+              else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
             else
-              if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+              if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
               else 0))
         i
     have hR' :=
@@ -141,9 +141,9 @@ private lemma main
         (fun j : Fin (m + n) =>
           if (i : ℕ) < m then
             if (j : ℕ) < n then (0 : Tensor α [])
-            else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+            else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
           else
-            if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+            if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
             else 0)
         j
     rw [show cast (congrArg (fun t => Tensor α [m + n, t]) (Nat.add_comm n m)) (blockSwap α m n) = cast (congrArg (Tensor α) hs) (blockSwap α m n) by congr 1]
@@ -193,18 +193,18 @@ private lemma main
         [j < m + n]
           (if (i : ℕ) < m then
             if (j : ℕ) < n then (0 : Tensor α [])
-            else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+            else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
           else
-            if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+            if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
             else 0))
       i
     have hj := EqGetStack.fin
       (fun j : Fin (m + n) =>
         if (i : ℕ) < m then
           if (j : ℕ) < n then (0 : Tensor α [])
-          else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+          else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
         else
-          if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+          if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
           else 0)
       j
     simp [GetElem.getElem] at hi hj ⊢
@@ -293,9 +293,9 @@ private lemma ndarray
   _ = ([i : m + n] [j : m + n]
         (if (i : ℕ) < m then
           if (j : ℕ) < n then (0 : NDArray α [])
-          else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+          else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
         else
-          if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+          if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
           else 0)).toMatrix.det := by
     apply congrArg Matrix.det
     apply congrArg NDArray.toMatrix
@@ -310,10 +310,10 @@ private lemma ndarray
             if (j : ℕ) < n then
               (0 : NDArray α [])
             else
-              ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+              ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
           else
             if (j : ℕ) < n then
-              ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+              ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
             else
               0 := by
       if hi : (i : ℕ) < m then
@@ -377,9 +377,9 @@ private lemma ndarray
           [j : m + n]
             (if (i : ℕ) < m then
               if (j : ℕ) < n then (0 : NDArray α [])
-              else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+              else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
             else
-              if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+              if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
               else 0))
         i
     have hR' :=
@@ -387,9 +387,9 @@ private lemma ndarray
         (fun j : Fin (m + n) =>
           if (i : ℕ) < m then
             if (j : ℕ) < n then (0 : NDArray α [])
-            else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+            else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
           else
-            if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+            if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
             else 0)
         j
     rw [show cast (congrArg (fun t => NDArray α [m + n, t]) (Nat.add_comm n m)) (ndarray_blockSwap α m n) = cast (congrArg (NDArray α) hs) (ndarray_blockSwap α m n) by congr 1]
@@ -413,7 +413,7 @@ private lemma ndarray
       apply ndarray_data_injective
       funext k
       fin_cases k
-      simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, List.tail_cons,
+      simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, NDArray.toVector, List.tail_cons,
         List.prod_cons, List.prod_nil]
     apply congrArg Matrix.det
     ext i j
@@ -447,18 +447,18 @@ private lemma ndarray
         [j : m + n]
           (if (i : ℕ) < m then
             if (j : ℕ) < n then (0 : NDArray α [])
-            else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+            else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
           else
-            if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+            if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
             else 0))
       i
     have hj := EqGetStack.ndarray
       (fun j : Fin (m + n) =>
         if (i : ℕ) < m then
           if (j : ℕ) < n then (0 : NDArray α [])
-          else ↑(Bool.toNat ((i : ℕ) = ((j : ℕ) - n)))
+          else ↑(((i : ℕ) = ((j : ℕ) - n) : Bool).toNat)
         else
-          if (j : ℕ) < n then ↑(Bool.toNat (((i : ℕ) - m) = (j : ℕ)))
+          if (j : ℕ) < n then ↑((((i : ℕ) - m) = (j : ℕ) : Bool).toNat)
           else 0)
       j
     simp [GetElem.getElem] at hi hj ⊢
@@ -510,4 +510,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-06
--- updated on 2026-12-27
+-- updated on 2026-12-30

@@ -30,6 +30,14 @@ namespace MetaMathlibExt
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
+private theorem wittAssocWord_singleton (K : Type) [Field K] {r : ℕ} (i : Fin r) :
+    wittAssocWord K [i] = FreeAlgebra.ι K i := by
+  rw [wittAssocWord, FreeMonoid.ofList_singleton]
+  apply (FreeAlgebra.basisFreeMonoid K (Fin r)).repr.injective
+  rw [Module.Basis.repr_self]
+  ext w
+  simp [FreeAlgebra.basisFreeMonoid, FreeAlgebra.equivMonoidAlgebraFreeMonoid]
+
 theorem wittAssocLift_lyndonBracket_triangular (K : Type) [Field K] {r : ℕ}
     (w : List (Fin r)) (hw : IsLyndonWord w) :
     WittTriangular K w (wittAssocLift K (wittLyndonBracket K w hw)) := by

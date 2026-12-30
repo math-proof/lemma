@@ -11,7 +11,7 @@ The library currently contains <label id="count">5000</label> proved theorems (<
 * [Int](../?lemma=Int) Elementary algebra of integers
 * [Rat](../?lemma=Rat) Elementary algebra of rationals
 * [Real](../?lemma=Real) Algebra and real analysis, e.g.:
-  - [Jensen's inequality](../?lemma=Real.LeSum_Mul.of.EqSumRange__1.All_Ge_0.All_In_Icc.All_Gt0Deriv2.ContinuousOn_Icc)
+  - [Jensen's inequality](../?lemma=Real.LeSum_MulGet.EqSum_Get.All_GeGet.All_In_Icc.All_Gt0Deriv.ContinuousOn_Icc)
 * [Hyperreal](../?lemma=Hyperreal) Nonstandard analysis
 * [Complex](../?lemma=Complex) Complex analysis, e.g.:
   - [Fully Radical Solution of the Quartic Equation over ℂ](md/arxiv/quartic_equation/main.pdf)

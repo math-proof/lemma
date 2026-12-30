@@ -23,6 +23,10 @@
  *
  * Usage:
  *   node scripts/instancePath.js [--json|--table] [--instance <name>] <file.lean>
+ *
+ * `--disambiguate` adds a namespace/name-qualified `--to` candidate for a
+ * pending instance whose plain canonical target is already occupied; the
+ * default `expected` path is never changed by repository state.
  */
 import fs from "node:fs";
 import { declarationWarnings } from "./lint/declarationAttribute.js";
@@ -350,6 +354,41 @@ export function suggestedInstancePath(namespace, signature) {
   };
 }
 
+/**
+ * Opt-in `--to` candidate for a pending instance whose plain canonical target
+ * is already occupied by another module.
+ *
+ * `expected` stays a pure function of the declaration's syntax on purpose: the
+ * classifier groups different full types with the same coarse argument token
+ * (`Brace`, `Fiber`, …), and that grouping is what puts similar instances in
+ * one canonical file. If occupation itself changed `expected`, every pending
+ * instance hitting an occupied target would be split instead of merged, and
+ * `expected` would depend on which files happen to exist in the checkout.
+ *
+ * The qualifier is taken from the declaration itself (last namespace segment,
+ * then its name), so the candidate is stable and reproducible.
+ */
+export function disambiguatedInstancePath(info, options = {}) {
+  const root = options.root || REPO_ROOT;
+  if (!info?.expected || info.expected === info.actual) return null;
+  if (!fs.existsSync(path.join(root, info.expected))) return null;
+  const [head, ...components] = info.expected.replace(/\.lean$/, "").split("/");
+  if (head !== ROOT || !components.length) return null;
+  const segments = String(info.namespace || "").split(".").filter(Boolean);
+  const shortName = String(info.name || "").split(".").at(-1) || "";
+  const qualifier = segments.length ? pathComponent(segments.at(-1)) : "";
+  const name = shortName
+    ? pathComponent(shortName.charAt(0).toUpperCase() + shortName.slice(1))
+    : "";
+  const [className, ...args] = components;
+  const candidates = [qualifier || name, qualifier && name ? qualifier + name : "", name]
+    .filter(Boolean)
+    .map((candidate) => [head, className, candidate, ...args].join("/") + ".lean");
+  // A file already migrated to a qualified target is its own answer.
+  if (candidates.includes(info.actual)) return info.actual;
+  return candidates.find((target) => !fs.existsSync(path.join(root, target))) ?? null;
+}
+
 function walkModule(ast, visit) {
   const stack = [];
   for (const node of ast.args || []) {
@@ -446,11 +485,17 @@ export function instancePaths(filePath, options = {}) {
     const fullName = shortName ? [...enclosing, shortName].join(".") : null;
     if (options.instance && options.instance !== fullName && options.instance !== shortName) return;
     const suggestion = suggestedInstancePath(enclosing.join("."), signature);
-    const expected = suggestion?.path || null;
+    let expected = suggestion?.path || null;
     const warnings = [
       ...(signature ? matrixNotationWarnings(signature) : []),
       ...laurentNotationWarnings(node),
     ];
+    // A namespace-qualified canonical file is canonical once its plain target
+    // is occupied: `expected` then follows the file the instance actually
+    // lives in, so `--json` verification agrees with an explicit `--to` move.
+    const disambiguated = disambiguatedInstancePath(
+      { expected, actual, namespace: enclosing.join("."), name: fullName }, options);
+    if (disambiguated && disambiguated === actual) expected = disambiguated;
     instances.push({
       name: fullName,
       ...declarationWarnings(node, shortName, warnings),
@@ -463,6 +508,7 @@ export function instancePaths(filePath, options = {}) {
       expected,
       actual,
       ok: !!expected && expected === actual,
+      ...(options.disambiguate ? { disambiguated } : {}),
     });
   });
   return { instances, ok: instances.every((instance) => instance.ok) };
@@ -492,8 +538,11 @@ function renderTable(instances) {
 
 function renderLines(instances) {
   return instances.map((instance) => {
-    if (instance.ok) return `√ ${label(instance)} -> ${instance.expected}`;
-    return `× ${label(instance)} -> ${instance.expected || "(could not classify)"}  (actual: ${instance.actual})`;
+    const hint = instance.disambiguated
+      ? `  (--to ${instance.disambiguated.replace(/\.lean$/, "").replaceAll("/", ".")})`
+      : "";
+    if (instance.ok) return `√ ${label(instance)} -> ${instance.expected}${hint}`;
+    return `× ${label(instance)} -> ${instance.expected || "(could not classify)"}  (actual: ${instance.actual})${hint}`;
   }).join("\n");
 }
 
@@ -504,7 +553,7 @@ function cli() {
   try {
     for (let i = 0; i < argv.length; i++) {
       const arg = argv[i];
-      if (arg === "--json" || arg === "--table") {
+      if (arg === "--json" || arg === "--table" || arg === "--disambiguate") {
         options.set(arg, true);
       } else if (arg === "--instance") {
         const value = argv[++i];
@@ -517,9 +566,12 @@ function cli() {
       }
     }
     if (!file) {
-      throw new Error("Usage: node scripts/instancePath.js [--json|--table] [--instance <name>] <file.lean>");
+      throw new Error("Usage: node scripts/instancePath.js [--json|--table|--disambiguate] [--instance <name>] <file.lean>");
     }
-    const report = instancePaths(file, { instance: options.get("--instance") });
+    const report = instancePaths(file, {
+      instance: options.get("--instance"),
+      disambiguate: options.has("--disambiguate"),
+    });
     if (!options.has("--json")) {
       for (const instance of report.instances)
         for (const warning of instance.warnings ?? []) console.warn(warning);

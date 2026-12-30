@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formula reader · MOSS OCR</title>
+<link rel="stylesheet" href="/katex/katex.min.css"><script src="/katex/katex.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172541;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:980px;margin:6vh auto;padding:0 24px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-weight:650}header span{font-size:13px;font-weight:500;color:#177361}b{color:#4154ce;font:italic bold 25px Georgia;margin-right:9px}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.8px;margin:34px 0 18px}section{background:white;border:1px solid #dce2ef;padding:22px;border-radius:16px;box-shadow:0 5px 18px #18275206}
+button{font:600 14px "Segoe UI",sans-serif;cursor:pointer;color:#3548bc;background:#eef0ff;padding:10px 15px;border:0;border-radius:9px}button:hover{filter:brightness(.94)}button:disabled{opacity:.55;cursor:default}
+#drop{min-height:213px;display:grid;place-items:center;text-align:center;border:2px dashed #b7bfdf;background:#fafbff;border-radius:13px;padding:20px;cursor:pointer}
+#drop.over{background:#e5e9ff}#drop strong{font-size:21px}p,small,#status{color:#596780;font-size:14px}p{margin:6px 0 16px}#src{max-width:100%;max-height:260px;object-fit:contain}
+.row{margin:14px 0 0;flex-wrap:wrap}#choose{background:#4253d4;color:white}#result{margin-top:20px}#result .row{margin-top:0}textarea{width:100%;resize:vertical;background:#f8faff;padding:15px;font:15px/1.6 Consolas,monospace;border:1px solid #dce2ef;border-radius:10px;margin:12px 0 18px;color:#203461}
+#preview{overflow:auto;padding:12px;text-align:center;min-height:80px}#status.error{color:#ad2a31}footer{margin:16px 0;color:#67738c;font-size:13px}
+</style>
+<main><header><div><b>∑</b> MOSS OCR</div><span>● &nbsp; Local CPU</span></header>
+<h1>Image to LaTeX</h1>
+<section>
+<div id="drop" tabindex="0" role="button" aria-label="Select a formula image">
+<div id="intro"><strong>Paste a formula with Ctrl + V</strong><p>Or drag a screenshot here</p><button id="choose">Choose image</button></div>
+<img hidden id="src" alt="Input formula"></div>
+<input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp">
+<div class="row"><span id="status" role="status">Ready for a formula</span><div><button id="another" hidden>Change image</button> <button id="example">Try example</button></div></div>
+</section>
+<section id="result"><div class="row"><strong>LaTeX</strong><button id="copy" disabled>Copy LaTeX</button></div>
+<textarea id="tex" rows="3" spellcheck="false" placeholder="Your recognized formula will appear here."></textarea>
+<strong>Preview</strong><div id="preview"><small>Edit the LaTeX above to update the preview.</small></div></section>
+<footer>Hiro-MOSS-OCR-0.3B · Images are processed on the OCR server and are not saved.</footer></main>
+<script>
+const $=id=>document.getElementById(id)
+let busy=false,url
+function statusMsg(s,error=false){$('status').textContent=s;$('status').className=error?'error':''}
+function render(){
+ const t=$('tex').value.trim();$('copy').disabled=!t
+ if(!window.katex){$("preview").textContent="Preview unavailable. Install KaTeX on the server.";return} try{katex.render(t,$('preview'),{displayMode:true,trust:false,maxSize:10})}
+ catch(e){$('preview').textContent='Preview unavailable. Check the LaTeX above.'}
+}
+async function read(img){
+ if(!img||busy)return
+ if(img.size>10485760)return statusMsg('Please choose an image under 10 MB.',true)
+ busy=true;$('example').disabled=true
+ if(url)URL.revokeObjectURL(url)
+ $('src').src=url=URL.createObjectURL(img);$('intro').hidden=true;$('src').hidden=$('another').hidden=false
+ $('tex').value='';render();statusMsg('Reading formula…')
+ try{
+ const r=await fetch('/ocr',{method:'POST',body:img})
+ if(r.status===500)throw Error('Recognition failed. Try a smaller crop.')
+ const data=await r.json();if(!r.ok)throw Error(data.detail)
+ $('tex').value=data.latex;render();statusMsg(data.latex?'Recognized in '+data.seconds+' s':'No formula detected. Try a tighter crop.',!data.latex)
+ }catch(e){statusMsg(e.message,true)}finally{busy=false;$('example').disabled=false}
+}
+$('drop').onclick=$('another').onclick=()=>{if(!busy)$('file').click()}
+$('drop').onkeydown=e=>{if(e.target===$('drop')&&['Enter',' '].includes(e.key)){e.preventDefault();$('drop').click()}}
+$('file').onchange=e=>{read(e.target.files[0]);e.target.value=''}
+document.onpaste=e=>{const f=[...e.clipboardData.files].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();read(f)}}
+document.ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
+document.ondragleave=()=>$('drop').classList.remove('over')
+document.ondrop=e=>{e.preventDefault();document.ondragleave();read(e.dataTransfer.files[0])}
+$('example').onclick=async()=>read(await (await fetch('/example')).blob())
+$('tex').oninput=render
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('tex').value);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy LaTeX',1500)}catch{$('tex').select();statusMsg('Press Ctrl + C to copy.')}}
+</script></html>
+

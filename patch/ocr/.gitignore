@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+node_modules/
+Hiro-MOSS-OCR-0.3B/
+*.log

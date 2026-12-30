@@ -8,7 +8,7 @@ import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part3
 public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part18
 public import Theorem.StatisticalMechanics.Code.FK.BulkDeviationProof.Part2
 public import Theorem.StatisticalMechanics.Code.FK.InclusionExclusion.Part4
-public import Instance.StatisticalMechanics.Code.FK.PeriodicPlanarCoherentLimit.Part3
+public import Instance.DecidablePred.BufferedBoundary
 open Finset Set SimpleGraph MeasureTheory Filter Topology
 
 

@@ -1,5 +1,5 @@
 import Lemma.Nat.Even.is.Any_Eq_Mul2
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 open Set Nat
 
 
@@ -22,8 +22,8 @@ private lemma main
     obtain ⟨k, hk⟩ := Any_Eq_Mul2.of.Even h
     rw [Set.mem_ofPred]
     refine ⟨k, ?_, hk.symm⟩
-    rcases Le.Le.of.In_Icc h₁ with ⟨ha, hb⟩
-    apply In_Icc.of.Le.Le
+    obtain ⟨ha, hb⟩ := Le.et.Le.of.In_Icc h₁
+    apply In_Icc.of.Le.et.Le
     ·
       rw [Int.ediv_le_iff_le_mul (by norm_num : (0 : ℤ) < 2)]
       grind
@@ -37,8 +37,8 @@ private lemma main
     constructor
     ·
       rw [← hk_eq]
-      rcases Le.Le.of.In_Icc hk_icc with ⟨ha, hb⟩
-      apply In_Icc.of.Le.Le
+      obtain ⟨ha, hb⟩ := Le.et.Le.of.In_Icc hk_icc
+      apply In_Icc.of.Le.et.Le
       ·
         rw [Int.ediv_le_iff_le_mul (by norm_num : (0 : ℤ) < 2)] at ha
         grind
@@ -50,4 +50,4 @@ private lemma main
 
 
 -- created on 2018-05-28
--- updated on 2026-08-06
+-- updated on 2026-12-30

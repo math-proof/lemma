@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.Matmul
+import Def.Tensor.Tensor_MatmulShape.Tensor
 import Lemma.Tensor.Cast_ResizeCast_0.eq.Zero
 import Lemma.Tensor.EqBmm_0'0
 import Lemma.Tensor.Select0.eq.Zero

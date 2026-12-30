@@ -16,7 +16,7 @@
  * every given/proof formula. `axiom.lemma.meta` no longer holds a fingerprint.
  *
  * By default `Lemma/Random`, `Lemma/Complex`, `Lemma/Vector`,
- * `Lemma/Tensor`, and `Lemma/Matrix` are indexed:
+ * `Lemma/Tensor`, `Lemma/Matrix`, and `Lemma/Real` are indexed:
  *
  *   node server/leanInvertedIndex.js
  *   node server/leanInvertedIndex.js --section Tensor
@@ -40,11 +40,11 @@ import { getMysqlPool } from "./lean/fetchLemmaMysql.js";
 import { REPO_ROOT, leanFilePathToModule, moduleToRepoLeanPath } from "./lean/modulePath.js";
 import { assembleLeanSourceFromPostBody } from "./lean/assembleLemmaPost.js";
 import { matchesSubtree } from "./leanSubtreeMatch.js";
-import { binderQueryVariants } from "./lean/queryExpansion.js";
+import { binderQueryVariants, inequalityVariants } from "./lean/queryExpansion.js";
 import { infixFingerprint } from "./lean/infixFingerprint.js";
 
 const LEMMA_ROOT = path.join(REPO_ROOT, "Lemma");
-export const INDEXED_SECTIONS = ["Random", "Complex", "Vector", "Tensor", "Matrix"];
+export const INDEXED_SECTIONS = ["Random", "Complex", "Vector", "Tensor", "Matrix", "Real"];
 const INSERT_CHUNK = 500;
 const ID_CHUNK = 500;
 
@@ -402,7 +402,7 @@ export async function uploadFingerprints(pool, entries) {
   }
 }
 
-/** True when `module` belongs to an inverted-index section (Random, Complex, Vector, Tensor, or Matrix). */
+/** True when `module` belongs to a default inverted-index section. */
 export function isIndexedSection(module) {
   const head = String(module ?? "").split(".")[0];
   return INDEXED_SECTIONS.includes(head);
@@ -672,22 +672,21 @@ export async function filterInverted(pool, queryCounts, queryEdges = new Map(), 
   return [...(candidates ?? [])];
 }
 
-async function loadFingerprintsByIds(pool, ids, sections = ["imply"]) {
-  const docs = [];
+async function* loadFingerprintsByIds(pool, ids, sections = ["imply"]) {
   for (let i = 0; i < ids.length; i += ID_CHUNK) {
     const chunk = ids.slice(i, i + ID_CHUNK);
     // The imply section is stored per flattened conjunct; latex_id 0 holds the
     // whole conjunction, which is the only tree exact search should compare.
     const [rows] = await pool.query(
-      "SELECT f.id, l.module, l.lemma, f.fingerprint, f.section, f.lemma_id, f.latex_id " +
+      "SELECT f.id, l.module, JSON_UNQUOTE(JSON_EXTRACT(l.lemma, CONCAT('$[', f.lemma_id, '].name'))) AS lemmaName, " +
+        "f.fingerprint, f.section, f.lemma_id, f.latex_id " +
         "FROM fingerprint f JOIN lemma l ON l.id = f.id " +
         "WHERE f.id IN (?) AND f.section IN (?) " +
         "AND (f.section <> 'imply' OR f.latex_id = 0)",
       [chunk, sections],
     );
-    docs.push(...rows);
+    yield rows;
   }
-  return docs;
 }
 
 /**
@@ -708,6 +707,9 @@ function implyFirst(hits) {
 }
 
 /** Shortlist + exact subtree match for one already-parsed query. */
+// Survives object spread for similar hits, never serialized in page JSON.
+export const matchedFingerprint = Symbol('matchedFingerprint');
+
 async function searchParsedQuery(query, { limit = 100, offset = 0, db, sections = ["imply"], preferImply = false }) {
   // A top-level conjunction is indexed as separate imply formulas, so its root
   // `And` and aggregate head counts are not present at any one latex_id. Exact
@@ -726,39 +728,33 @@ async function searchParsedQuery(query, { limit = 100, offset = 0, db, sections 
   } else {
     ids = await filterInverted(db, query.counts, query.edges, sections);
   }
-  if (ids.length === 0) return { shortlist: 0, hits: [] };
-  const docs = await loadFingerprintsByIds(db, ids, sections);
+  if (ids.length === 0) return { shortlist: 0, total: 0, hits: [] };
   let hits = [];
   const seen = new Set();
   const source = typeof query.source === "string" ? query.source.trim() : "";
-  for (const row of docs) {
-    const json = parseFingerprint(row.fingerprint);
-    if (json == null) continue;
-    // Infix paste (`b₀` / `f₁`) can fail De Bruijn round-trip under nested
-    // binders; accept an exact display-string match of the stored tree as well.
-    const matched =
-      matchesSubtree(query.json, json) ||
-      (source !== "" && infixFingerprint(json) === source);
-    if (matched && !seen.has(row.id)) {
-      seen.add(row.id);
-      // Extract the lemma name (e.g. "sum_if_and_comm", "rotaryOn_neg", "main")
-      // so search results show which sub-lemma matched, not just section.
-      let lemmaName = null;
-      if (row.lemma != null) {
-        try {
-          const parsed = typeof row.lemma === 'string' ? JSON.parse(row.lemma) : row.lemma;
-          lemmaName = parsed?.[row.lemma_id]?.name ?? null;
-        } catch {}
+  for await (const docs of loadFingerprintsByIds(db, ids, sections)) {
+    for (const row of docs) {
+      if (seen.has(row.id)) continue;
+      const json = parseFingerprint(row.fingerprint);
+      if (json == null) continue;
+      // Infix paste (`b₀` / `f₁`) can fail De Bruijn round-trip under nested
+      // binders; accept an exact display-string match of the stored tree as well.
+      const matched =
+        matchesSubtree(query.json, json) ||
+        (source !== "" && infixFingerprint(json) === source);
+      if (matched) {
+        seen.add(row.id);
+        hits.push({
+          id: row.id,
+          module: row.module,
+          lemmaName: row.lemmaName ?? null,
+          [matchedFingerprint]: json,
+          len: Buffer.byteLength(fingerprintFormat(json)),
+          section: row.section,
+          lemmaId: row.lemma_id,
+          latexId: row.latex_id,
+        });
       }
-      hits.push({
-        id: row.id,
-        module: row.module,
-        lemmaName,
-        len: Buffer.byteLength(fingerprintFormat(json)),
-        section: row.section,
-        lemmaId: row.lemma_id,
-        latexId: row.latex_id,
-      });
     }
   }
   hits.sort(compareHit);
@@ -789,14 +785,41 @@ async function readSnapshot(db, fn) {
   }
 }
 
+export async function searchJsonSimilar(json, {limit = 100, offset = 0, pool, sections = ["imply"], preferImply = false} = {}) {
+  const start = Math.max(0, Number(offset) || 0);
+  const cap = Math.max(0, Number(limit) || 0);
+  return readSnapshot(pool ?? requirePool(), async db => {
+    const options = {db, sections, preferImply};
+    const query = queryFromJson(json);
+    const exact = await searchParsedQuery(query, {...options, offset: start, limit: cap});
+    if (exact.total > 0) {
+      return {query, exact: exact.hits, exactTotal: exact.total, similar: [], more: exact.total > start + cap};
+    }
+    const [variant] = inequalityVariants(json);
+    if (!variant) return {query, exact: [], exactTotal: 0, similar: [], more: false};
+    const found = await searchParsedQuery(queryFromJson(variant), {...options, offset: start, limit: cap});
+    const similar = found.hits.map(hit => ({...hit, queryJson: variant, match: "similar"}));
+    return {query, exact: [], exactTotal: 0, similar, more: found.total > start + cap};
+  });
+}
+
 /**
  * Exact subtree search of an already built fingerprint tree.
  * Used by LaTeX search: the query is `latexToFingerprint(source)`, not a Lean expression.
  */
-export async function searchJsonExact(json, { limit = 100, offset = 0, pool = null, sections = ["imply"], preferImply = false } = {}) {
+export async function searchJsonExact(json, { limit = 100, offset = 0, pool = null, sections = ["imply"], preferImply = false, fallbackGiven = false } = {}) {
   const db = pool ?? requirePool();
   const query = queryFromJson(json);
-  const result = await readSnapshot(db, (conn) => searchParsedQuery(query, { limit, offset, db: conn, sections, preferImply }));
+  const result = await readSnapshot(db, async (conn) => {
+    const options = { limit, offset, db: conn, sections, preferImply };
+    const primary = await searchParsedQuery(query, options);
+    if (fallbackGiven && sections.length === 1 && sections[0] === "imply" &&
+        (primary.total ?? primary.hits.length) === 0) {
+      const fallback = await searchParsedQuery(query, { ...options, sections: ["given"] });
+      return { ...fallback, fallbackSection: "given" };
+    }
+    return primary;
+  });
   return { query, ...result };
 }
 
@@ -887,7 +910,7 @@ export async function searchLeanSimilar(expr, { limit = 100, offset = 0, pool = 
 function usage() {
   console.error(`usage: node server/leanInvertedIndex.js [options]
 
-  --section <name>     index only this lemma section (default: Random, Complex, Vector, Tensor, Matrix)
+  --section <name>     index only this lemma section (default: ${INDEXED_SECTIONS.join(", ")})
   --existing-ids       rebuild every id already present in axiom.inverted
   --chunk-size <n>     files per child process (default: 250, 0 = one process)
   --store-fingerprint  write axiom.fingerprint only (do not rebuild inverted)

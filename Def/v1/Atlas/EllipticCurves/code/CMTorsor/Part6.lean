@@ -21,7 +21,8 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Colon
 public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import Mathlib.NumberTheory.NumberField.Basic
-public import Instance.v1.Atlas.EllipticCurves.code.CMTorsor.Part3
+public import Instance.CommGroup.ClassGroup
+public import Instance.CommGroup.InvertibleFractionalIdeals
 
 
 public section
@@ -39,8 +40,6 @@ namespace IdealClassGroup
 open nonZeroDivisors FractionalIdeal
 
 section ImaginaryQuadratic
-
-open ProperIdealInvertible
 
 variable {d : ℤ}
 

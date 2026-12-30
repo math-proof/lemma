@@ -29,10 +29,10 @@ private lemma main
   have h_neg_sq : -x² ≤ 0 := neg_nonpos.mpr (GeSquare_0 x)
   have h_inner_le : M² - x² ≤ M² := by
     simpa [sub_eq_add_neg] using LeAddS.of.Le M² h_neg_sq
-  have h_sqrt_le : √(M² - x²) ≤ M := by
-    have h_sqrt_le_sq := LeSqrtS.of.Le.Ge_0 (GeSquare_0 M) h_inner_le
-    rwa [EqSqrtSquare.of.Ge_0 hM] at h_sqrt_le_sq
-  exact In_Icc.of.Le.Le h_sqrt_nonneg h_sqrt_le
+  apply In_Icc.of.Le.et.Le h_sqrt_nonneg
+  have h_sqrt_le_sq := LeSqrtS.of.Le.Ge_0 (GeSquare_0 M) h_inner_le
+  rwa [EqSqrtSquare.of.Ge_0 hM] at h_sqrt_le_sq
 
 
 -- created on 2018-07-08
+-- updated on 2026-12-30

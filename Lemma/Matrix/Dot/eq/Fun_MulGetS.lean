@@ -15,7 +15,7 @@ private lemma stack_entry {a : ℕ} {s : List ℕ}
 -- given
   (f : Fin a → Torch.Tensor α s) (i : Fin a) :
 -- imply
-  (Function.Stack f).get i = f[i] :=
+  f.Stack.get i = f[i] :=
 -- proof
   rfl
 
@@ -25,7 +25,7 @@ private lemma batch_entry {b m n : ℕ}
 -- given
   (A : Fin b → α ^ (m × n)) (i : Fin b) (j : Fin m) (t : Fin n) :
 -- imply
-  ((((A : α ^ [b × m × n]).get i).get j).get t).item = A[i] j t := by
+  ((((A : α ^ (b × m × n)).get i).get j).get t).item = A[i] j t := by
 -- proof
   change ((((Function.Stack fun i => (A i : Torch.Tensor α [m, n])).get i).get j).get t).item = _
   erw [stack_entry]
@@ -40,12 +40,12 @@ private lemma main
   (A : Fin b → α ^ (m × k))
   (B : Fin b → α ^ (k × n)) :
 -- imply
-  ((A : α ^ [b × m × k]) ⬝ (B : α ^ [b × k × n]) : Fin b → α ^ (m × n)) =
+  ((A : α ^ (b × m × k)) ⬝ (B : α ^ (b × k × n)) : Fin b → α ^ (m × n)) =
     fun i => A[i] * B[i] := by
 -- proof
   funext i
   ext j t
-  have h := ItemGetGetGetDot.eq.Sum_MulItemSGetGetGet (A : α ^ [b × m × k]) (B : α ^ [b × k × n]) i j t
+  have h := ItemGetGetGetDot.eq.Sum_MulItemSGetGetGet (A : α ^ (b × m × k)) (B : α ^ (b × k × n)) i j t
   simp only [batch_entry] at h
   exact h
 

@@ -1,5 +1,5 @@
 import Lemma.Tensor.SEqResize_0.of.Eq_Get_0.GtLength_0
-import Def.LinearAlgebra.Matrix.Matmul
+import Def.Tensor.Tensor_MatmulShape.Tensor
 open Bool Tensor Vector
 
 

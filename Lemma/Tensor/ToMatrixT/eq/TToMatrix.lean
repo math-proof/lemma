@@ -27,20 +27,14 @@ private lemma ndarray
   X.T.toMatrix = (X.toMatrix)ᵀ := by
 -- proof
   ext i j
-  have hL : X.T.toMatrix i j = X.T[i, j] := by
+  have entry {a b : ℕ} (Z : NDArray α [a, b]) (r : Fin a) (c : Fin b) : Z.toMatrix r c = Z[r, c] := by
     apply ndarray_data_injective
     funext k
     fin_cases k
-    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, List.prod_cons]
-  have hR : (X.toMatrix)ᵀ i j = X[j, i] := by
-    simp only [Matrix.transpose_apply, NDArray.toMatrix]
-    apply ndarray_data_injective
-    funext k
-    fin_cases k
-    simp [GetElem.getElem, NDArray.get, List.prod_cons]
-  rw [hL, hR]
+    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, NDArray.toVector, List.prod_cons]
+  rw [Matrix.transpose_apply, entry X.T i j, entry X j i]
   exact Tensor.EqGetT.ndarray X j i
 
 
 -- created on 2026-09-07
--- updated on 2026-12-23
+-- updated on 2026-12-30

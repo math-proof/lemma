@@ -2,7 +2,7 @@ module
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAcyclicElimination.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStraightLineEmbedding.Part2
 public import Mathlib.Data.Finset.Sort
-public import Instance.StatisticalMechanics.Code.FrontierA.KacWardPortChainGeneral.Part9
+public import Instance.Fintype.KWSplitEvenBits
 open scoped BigOperators
 
 

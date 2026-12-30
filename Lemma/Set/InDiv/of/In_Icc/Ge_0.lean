@@ -1,4 +1,4 @@
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 import Lemma.Set.Ge.of.In_Icc
 import Lemma.Set.Le.of.In_Icc
 import Lemma.Rat.LeDivS.of.Le.Ge_0
@@ -19,7 +19,8 @@ private lemma main
   have h_Ge := GeDivS.of.Ge.Ge_0 h_Ge h₁
   have h_Le := Le.of.In_Icc h₀
   have h_Ge := LeDivS.of.Le.Ge_0 h_Le h₁
-  apply In_Icc.of.Le.Le <;> assumption
+  apply In_Icc.of.Le.et.Le <;> assumption
 
 
 -- created on 2025-03-01
+-- updated on 2026-12-30

@@ -62,6 +62,10 @@ open Ideal Polynomial
 
 open scoped Pointwise
 
+variable (A K L : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+  [Field K] [Algebra A K] [IsFractionRing A K]
+  [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
+
 def IsFiniteUnramifiedSubext (E : IntermediateField K L) : Prop :=
   FiniteDimensional K E ∧ Algebra.FormallyUnramified A (integralClosure A E)
 

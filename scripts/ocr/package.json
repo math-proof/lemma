@@ -1,0 +1,12 @@
+{
+  "name":"lemma-ocr",
+  "private":true,
+  "dependencies":{
+    "@huggingface/tokenizers":"0.3.0",
+    "jpeg-js":"0.4.4",
+    "katex":"0.19.5",
+    "onnxruntime-common":"1.16.3",
+    "onnxruntime-node":"1.16.3",
+    "pngjs":"7.0.0"
+  }
+}

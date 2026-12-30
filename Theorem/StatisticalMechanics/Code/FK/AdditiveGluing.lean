@@ -7,7 +7,7 @@ public import Theorem.StatisticalMechanics.Code.FK.BoxFeketePerVolume.Part2
 public import Theorem.StatisticalMechanics.Code.FK.BoxTiling.Part2
 public import Theorem.StatisticalMechanics.Code.FK.GenuineEdgeCollapse
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
-public import Instance.StatisticalMechanics.Code.FK.AdditiveGluing.Part2
+public import Instance.DecidableRel.AdjAgl_glueGraph
 open scoped BigOperators
 open SimpleGraph Filter Topology Set MeasureTheory
 set_option linter.unusedSectionVars false

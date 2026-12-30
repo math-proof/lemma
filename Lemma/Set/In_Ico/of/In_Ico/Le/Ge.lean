@@ -1,5 +1,5 @@
 import Lemma.Nat.Lt.of.Lt.Le
-import Lemma.Set.In_Icc.is.Le.Le
+import Lemma.Set.In_Icc.is.Le.et.Le
 open Nat Set
 
 
@@ -18,4 +18,4 @@ private lemma main
 
 
 -- created on 2018-11-05
--- updated on 2026-08-20
+-- updated on 2026-12-30

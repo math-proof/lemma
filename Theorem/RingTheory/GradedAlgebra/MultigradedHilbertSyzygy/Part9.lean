@@ -17,7 +17,7 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.Finiteness.Nakayama
-public import Instance.RingTheory.GradedAlgebra.MultigradedHilbertSyzygy.Part4
+public import Instance.Decomposition.ComponentGW
 
 /-!
 # Finite multigraded free resolutions over polynomial rings

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.TensorCategories.code.DualCategory.Part6
+public import Instance.Category.DrinfeldCenterHalfBraidingObj
 public import Theorem.Category.Atlas.v1.TensorCategories.code.DualCategory
 open CategoryTheory
 public section

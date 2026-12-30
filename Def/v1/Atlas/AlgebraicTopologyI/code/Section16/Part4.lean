@@ -10,9 +10,11 @@ public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section16.Part2
 open AlgebraicTopology CategoryTheory Limits AlgebraicTopologyI
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 800000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section16.lean -/
 /-

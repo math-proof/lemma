@@ -1,20 +1,22 @@
 <template>
-	<div class="page" :class="{ 'has-query': !!q }" @keydown=keydown>
+	<div class="page" :class="{ 'has-query': !!q || self.hasPreview }" @keydown=keydown>
 		<header class="search-header">
-			<div class="brand" :class="{ small: !!q }">
-				<a href=".">Lean Search</a>
+			<div class="brand">
+				<a href=".">{{ self.searchTitle }}</a>
 			</div>
 			<div class="search-slot">
-				<searchForm variant="google" :ref="$refs.searchForm" :q=q :mode=mode :regularExpression=regularExpression :wholeWord=wholeWord :caseSensitive=caseSensitive :docstring=docstring :lean=lean :section=section :replacement=replacement :limit=limit></searchForm>
+				<searchForm variant="google" @preview-change="self.hasPreview = $event"
+					@search-results="self.showResults" @search-pending="self.pending = $event"
+					:ref="$refs.searchForm" :q=q :mode=mode :regularExpression=regularExpression :wholeWord=wholeWord :caseSensitive=caseSensitive :docstring=docstring :lean=lean :section="self.requestedSection" :replacement=replacement :limit=limit></searchForm>
 			</div>
 		</header>
-		<main class="results">
+		<main v-if="!self.pending" class="results">
 			<template v-if="q">
-				<ol v-if="data.length">
-					<li v-for="data, i of data">
-						<searchLink :data=data :searchMode=mode :ref="el => self.searchLink[i] = el"></searchLink>
+				<TransitionGroup v-if="data.length" tag="ol" :name="self.animateRanking ? 'rank' : 'fixed'">
+					<li v-for="(index, i) in self.resultOrder" :key="index">
+						<searchLink :data="data[index]" :similarity="self.scores[index]" :searchMode=mode :ref="el => self.searchLink[i] = el"></searchLink>
 					</li>
-				</ol>
+				</TransitionGroup>
 				<p class="empty" v-else>No results for “{{q}}”.</p>
 				<nav class="pager" v-if="more || offset > 0">
 					<a v-if="offset > 0" class="prev" :href="prevHref">Previous</a>
@@ -25,7 +27,7 @@
 				<MarkdownDocument v-bind="self.homeDoc.bind" />
 			</article>
 		</main>
-		<footer v-if="!q && footer" class="beian" v-html="footer"></footer>
+		<footer v-if="!q && !self.hasPreview && footer" class="beian" v-html="footer"></footer>
 	</div>
 </template>
 
@@ -65,6 +67,11 @@ const self = new Vue({
 	data() {
 		return {
 			searchLink: [],
+			hasPreview: false,
+			pending: false,
+			rankedOrder: null,
+			scores: [],
+			animateRanking: true,
 			homeDoc: null,
 		};
 	},
@@ -74,12 +81,32 @@ const self = new Vue({
 	},
 
 	watch: {
+		q() {
+			this._ranking?.abort();
+		},
 		home() {
 			this.parseHome();
 		},
 	},
 
 	computed: {
+		searchTitle() {
+			switch (document.documentElement.lang.split('-')[0]) {
+				case 'zh': return '定理检索';
+				case 'fr': return 'Recherche de lemmes';
+				default: return 'Lemma Search';
+			}
+		},
+
+		resultOrder() {
+			return this.rankedOrder?.length === this.data.length
+				? this.rankedOrder : this.data.map((_, i) => i);
+		},
+		requestedSection() {
+			// Automatic searches report the matched section, which isn't a filter.
+			return new URLSearchParams(location.search).has('section') ? this.section : null;
+		},
+
 		href() {
 			return searchQuery(this, Number(this.offset) || 0);
 		},
@@ -96,6 +123,66 @@ const self = new Vue({
 	},
 
 	methods: {
+		async showResults(url, payload) {
+			this._ranking?.abort();
+			this.rankedOrder = null;
+			this.scores = [];
+			this.searchLink = [];
+			history.pushState(null, '', url);
+			window.addEventListener('popstate', this.restorePage);
+			for (const key of Object.keys(this.$props)) {
+				if (Object.hasOwn(payload, key))
+					this.setAttribute(key, payload[key]);
+			}
+			await this.$nextTick();
+			if (this.data.length > 1 || this.data[0]?.match === 'similar')
+				this.rankResults();
+		},
+
+		restorePage() {
+			location.reload();
+		},
+
+		async rankResults() {
+			const page = location.href;
+			const controller = this._ranking = new AbortController();
+			try {
+				// Give the initial list a paint before starting optional scoring.
+				await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+				if (controller.signal.aborted || page !== location.href) return;
+				const response = await fetch('./search/rank' + location.search, {signal: controller.signal});
+				if (!response.ok) return;
+				const {scores, hits} = await response.json();
+				if (controller.signal.aborted || page !== location.href) return;
+				const fields = ['module', 'section', 'lemmaId', 'latexId', 'match'];
+				if (!Array.isArray(scores) || !Array.isArray(hits) ||
+					scores.length !== this.data.length || hits.length !== this.data.length ||
+					hits.some((hit, i) => fields.some(key => (hit[key] ?? null) !== (this.data[i][key] ?? null))))
+					return;
+				this.scores = scores;
+				const group = i => this.data[i].match === 'similar' ? 1 : 0;
+				const score = i => Number.isFinite(scores[i]) ? scores[i] : -1;
+				const order = this.resultOrder.slice().sort((a, b) =>
+					group(a) - group(b) || score(b) - score(a) || a - b);
+				if (order.every((index, i) => index === i)) return;
+
+				// At the top show the best hit. Further down keep the first visible row in place.
+				const list = this.$el.querySelector('.results > ol');
+				if (!list) return;
+				const anchor = list.getBoundingClientRect().top < 0 &&
+					Array.from(list.children).find(row => row.getBoundingClientRect().bottom > 0);
+				const top = anchor && anchor.offsetTop;
+				this.animateRanking = !anchor;
+				this.rankedOrder = order;
+				await this.$nextTick();
+				if (anchor && anchor.isConnected)
+					window.scrollBy(0, anchor.offsetTop - top);
+			} catch (error) {
+				if (!controller.signal.aborted)
+					console.warn('Search ranking unavailable', error);
+			}
+		},
+
 		parseHome() {
 			if (!this.home) {
 				this.homeDoc = null;
@@ -151,8 +238,17 @@ const self = new Vue({
 		},
 	},
 
+	unmounted() {
+		window.removeEventListener('popstate', this.restorePage);
+		this._ranking?.abort();
+	},
+
 	async mounted() {
+		document.title = this.searchTitle;
 		var {hash} = location;
+		if (hash !== '#window.close' && ['lean', 'latex'].includes(this.mode) &&
+			(this.data?.length > 1 || this.data?.[0]?.match === 'similar'))
+			this.rankResults();
 		if (hash == '#window.close') {
 			var count = 0;
 			for (var {module} of this.data) {
@@ -179,8 +275,10 @@ function searchQuery(vm, offset, mode) {
 	if (vm.regularExpression)
 		kwargs.regularExpression = 'on';
 	kwargs.mode = mode || vm.mode || 'lean';
-	if ((kwargs.mode == 'lean' || kwargs.mode == 'latex') && vm.section)
+	if (kwargs.mode == 'lean' && vm.section)
 		kwargs.section = vm.section;
+	if (kwargs.mode == 'latex' && vm.requestedSection)
+		kwargs.section = vm.requestedSection;
 	if (replacement)
 		kwargs.replacement = replacement.encodeURI();
 	if (limit)
@@ -251,11 +349,42 @@ function searchQuery(vm, offset, mode) {
 }
 
 .page.has-query .search-header {
-	display: contents;
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	padding: 0;
+	align-items: stretch;
 }
 
 .page.has-query .brand {
-	padding-top: 10px;
+	grid-area: 2 / 1;
+	align-self: center;
+}
+
+.page.has-query .search-slot,
+.page.has-query .search-slot :deep(form.google) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: subgrid;
+	grid-column: 2;
+	grid-row: 1 / 4;
+	row-gap: 0;
+}
+
+.page.has-query .search-slot :deep(form.google) {
+	grid-column: 1;
+}
+
+.page.has-query .search-slot :deep(.bar-row) {
+	grid-row: 2;
+}
+
+.page.has-query .search-slot :deep(.ocr-preview) {
+	grid-row: 1;
+}
+
+.page.has-query .search-slot :deep(.image-search) {
+	grid-row: 3;
 }
 
 .page.has-query .results {
@@ -276,7 +405,7 @@ function searchQuery(vm, offset, mode) {
 	white-space: nowrap;
 }
 
-.brand.small {
+.page.has-query .brand {
 	font-size: 26px;
 	letter-spacing: -1.2px;
 }
@@ -307,11 +436,18 @@ function searchQuery(vm, offset, mode) {
 }
 
 ol {
+	overflow-anchor: none;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 	min-width: 0;
 	max-width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.rank-move {
+		transition: transform 0.35s ease;
+	}
 }
 
 li {

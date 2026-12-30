@@ -23,7 +23,7 @@ private lemma main
     constructor
     ·
       intro hInf ⟨δ, hδ⟩
-      have hPos := InfinitePos.of.Infinite.Gt_0 hInf h
+      have hPos := InfinitePos.Infinite.Gt_0 hInf h
       have := (InfinitePos.is.All_Gt.pos x).mp hPos ⟨δ, hδ⟩
       simpa [EqAbs.of.Gt_0 h] using this
     ·
@@ -36,7 +36,7 @@ private lemma main
     constructor
     ·
       intro hInf ⟨δ, hδ⟩
-      have hNeg := InfiniteNeg.of.Infinite.Lt_0 hInf h
+      have hNeg := InfiniteNeg.Infinite.Lt_0 hInf h
       have hlt := (InfiniteNeg.is.All_Lt.neg x).mp hNeg ⟨-δ, by linarith⟩
       simp [Abs.eq.Neg.Lt_0 h] at hlt ⊢
       linarith [hlt, hδ]

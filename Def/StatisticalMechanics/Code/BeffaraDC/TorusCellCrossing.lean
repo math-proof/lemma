@@ -25,15 +25,17 @@ open StatMech.Onsager
 
 def torusHorizontalEdge (L : ℕ) [Fact (2 < L)] (x y : ZMod L) :
     TorusAmbientEdge L :=
-  ⟨s((x, y), (x + 1, y)), by
-    simp only [SimpleGraph.mem_edgeFinset, onsTorusGraph]
+  ⟨(s((x, y), (x + 1, y)) : Sym2 (ZMod L × ZMod L)), by
+    rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]
+    change onsTorusAdj L (x, y) (x + 1, y)
     exact Or.inr ⟨rfl, Or.inr (by ring)⟩⟩
 
 
 def torusVerticalEdge (L : ℕ) [Fact (2 < L)] (x y : ZMod L) :
     TorusAmbientEdge L :=
-  ⟨s((x, y), (x, y + 1)), by
-    simp only [SimpleGraph.mem_edgeFinset, onsTorusGraph]
+  ⟨(s((x, y), (x, y + 1)) : Sym2 (ZMod L × ZMod L)), by
+    rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]
+    change onsTorusAdj L (x, y) (x, y + 1)
     exact Or.inl ⟨rfl, Or.inr (by ring)⟩⟩
 
 end StatMech.BeffaraDC

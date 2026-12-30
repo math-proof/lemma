@@ -13,8 +13,9 @@ public import Mathlib.Algebra.Exact
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section35
-open Set
+open Set CategoryTheory
 
 
 public section
@@ -29,11 +30,13 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace CechCohomology
 
+open AlgebraicTopology
+
 variable {X : Type*} [TopologicalSpace X]
 
 /-- The functor sending a space `Y` to its integral singular chain complex
 $S_\bullet(Y; \mathbb{Z})$ as a chain complex of `ℤ`-modules. -/
-abbrev singChain : TopCat.{0} ⥤ ChainComplex (ModuleCat.{0} ℤ) ℕ :=
+noncomputable abbrev singChain : TopCat.{0} ⥤ ChainComplex (ModuleCat.{0} ℤ) ℕ :=
   (singularChainComplexFunctor.{0} (ModuleCat.{0} ℤ)).obj (ModuleCat.of ℤ ℤ)
 
 end CechCohomology
