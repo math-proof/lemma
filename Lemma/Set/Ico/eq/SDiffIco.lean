@@ -1,7 +1,7 @@
 import Lemma.Nat.Lt.is.Le.Ne
 import Lemma.Bool.Ne.is.NotEq
 import Lemma.Nat.LeAdd_1.of.Lt
-import Lemma.Nat.Ge.of.Ge.Ge
+import Lemma.Nat.Ge.Ge.Ge
 import Lemma.Set.Le.of.In_Ico
 import Lemma.Set.Lt.of.In_Ico
 import Lemma.Set.In_SDiff.is.In.NotIn
@@ -28,7 +28,7 @@ private lemma main
     ·
       constructor
       ·
-        apply Ge.of.Ge.Ge h_i
+        apply Ge.Ge.Ge h_i
         simp
       ·
         assumption

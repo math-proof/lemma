@@ -1,6 +1,6 @@
 module
-public import Lemma.Nat.Any_EqAddMul.of.Lt_Mul
-open Nat
+public import Lemma.Fin.Any_EqAddMul.Lt_Mul
+open Nat Fin
 
 
 @[path]
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   ∃ (i : Fin m) (j : Fin n), t = i * n + j := by
 -- proof
-  have := Any_EqAddMul.of.Lt_Mul h
+  have := Any_EqAddMul.Lt_Mul h
   aesop
 
 

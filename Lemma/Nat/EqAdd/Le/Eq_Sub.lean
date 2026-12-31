@@ -1,0 +1,32 @@
+import Lemma.Nat.Eq_Add.Le.EqSub
+open Nat
+
+
+@[path]
+private lemma main
+  {x a b : ℕ}
+-- given
+  (h₀ : a = x - b)
+  (h₁ : b ≤ x) :
+-- imply
+  a + b = x := by
+-- proof
+  have h₀ := h₀.symm
+  have := Eq_Add.Le.EqSub h₀ h₁
+  exact this.symm
+
+
+@[path]
+private lemma left
+  {x a b : ℕ}
+-- given
+  (h₀ : b = x - a)
+  (h₁ : a ≤ x) :
+-- imply
+  a + b = x := by
+-- proof
+  rw [Add.comm]
+  apply main h₀ h₁
+
+
+-- created on 2025-03-31

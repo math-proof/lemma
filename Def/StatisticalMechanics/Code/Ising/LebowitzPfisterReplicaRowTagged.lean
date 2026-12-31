@@ -5,7 +5,7 @@ open Finset
 open scoped symmDiff
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/LebowitzPfisterReplicaRowTagged.lean -/
 /-

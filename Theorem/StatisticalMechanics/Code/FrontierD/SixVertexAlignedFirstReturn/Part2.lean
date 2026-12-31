@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPairSwitchNoU
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FiniteFirstReturn.Part8
-public import Instance.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part2
+public import Instance.Decidable.IsCType
 open StatMech.FrontierD
 
 

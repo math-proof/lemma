@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.Infinitesimal.of.Infinitesimal.InfinitesimalDivSquareSub
+import Lemma.Hyperreal.Infinitesimal.InfinitesimalDivSquare_AddAddSquareS_1.Infinitesimal
 import Lemma.Hyperreal.InfinitesimalSub
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.NotInfiniteDiv_AddAddSquareS.of.StDiv.eq.One
@@ -28,9 +28,9 @@ private lemma main
         apply InfinitesimalPow.of.Infinitesimal
         apply InfinitesimalSub.of.Infinitesimal.Infinitesimal h_a h_b
       ·
-        apply NotInfinitesimalAdd.of.Ne_0.Infinitesimal
+        apply NotInfinitesimalAdd.Ne_0.Infinitesimal
         ·
-          apply InfinitesimalAdd.of.Infinitesimal.Infinitesimal
+          apply InfinitesimalAdd.Infinitesimal.Infinitesimal
           repeat exact InfinitesimalPow.of.Infinitesimal (by assumption)
         ·
           simp
@@ -55,7 +55,7 @@ private lemma main
       if h_b : b → 0 then
         simp [h_b]
       else
-        have := Infinitesimal.of.Infinitesimal.InfinitesimalDivSquareSub h h_a
+        have := Infinitesimal.InfinitesimalDivSquare_AddAddSquareS_1.Infinitesimal h h_a
         contradiction
     else
       suffices ((a / b - 1) → 0) ∧ ¬b → 0 by
@@ -67,7 +67,7 @@ private lemma main
           arg 2
           arg 1
           rw [Add.comm]
-        have := Infinitesimal.of.Infinitesimal.InfinitesimalDivSquareSub h h_b
+        have := Infinitesimal.InfinitesimalDivSquare_AddAddSquareS_1.Infinitesimal h h_b
         contradiction
       else
         simp [h_b]
@@ -81,4 +81,4 @@ private lemma main
 
 
 -- created on 2025-12-09
--- updated on 2025-12-20
+-- updated on 2026-12-31

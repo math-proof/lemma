@@ -4,6 +4,7 @@
  */
 import express from 'express';
 import { createOcrHandler } from './ocr.js';
+import { inspectType } from './typeAt.js';
 import { resolveSorry } from './sorry.js';
 import path from 'path';
 import os from 'node:os';
@@ -65,7 +66,7 @@ import {
 } from './lean/hierarchyData.js';
 import { handleArxivMarkdown, handleMdListing, homeLandingHtml, homeLangFromAccept } from './lean/markdown.js';
 import { handleMathlibRequest } from './lean/mathlibRequest.js';
-import { getRepoStatsCached } from './lean/lemmaRepoStats.js';
+import { getRepoStatsCached, getTheoremCountCached, getLineCountCached } from './lean/lemmaRepoStats.js';
 import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
@@ -157,6 +158,7 @@ app.get('/:userSegment/search/rank', ensureProjectUser, async (req, res) => {
 });
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(express.json({ limit: '2mb' }));
+app.post('/:userSegment/request/typeAt', ensureProjectUser, inspectType);
 
 const STATIC_MAX_AGE = '1h';
 
@@ -226,7 +228,7 @@ app.get('/:userSegment/api/repo-stats.json', ensureProjectUser, async (_req, res
     res.json({ theoremCount, lineCount });
   } catch (e) {
     console.error('[repo-stats]', e);
-    res.status(500).json({ error: String(e?.message || e) });
+    res.set('Cache-Control', 'no-store').status(503).json({ error: 'Statistics unavailable' });
   }
 });
 
@@ -624,22 +626,22 @@ app.get('/:userSegment/request/recent', ensureProjectUser, handleRecent);
 /** Plain text, same as `request/count` (`select_count`). */
 app.get('/:userSegment/request/count', ensureProjectUser, async (_req, res) => {
   try {
-    const { theoremCount } = await getRepoStatsCached();
+    const theoremCount = await getTheoremCountCached();
     res.type('text/plain; charset=utf-8').send(String(theoremCount));
   } catch (e) {
     console.error('[count]', e);
-    res.status(500).type('text/plain').send('0');
+    res.set('Cache-Control', 'no-store').status(503).type('text/plain').send('Count unavailable');
   }
 });
 
 /** Plain text, same as `request/lines`. */
 app.get('/:userSegment/request/lines', ensureProjectUser, async (_req, res) => {
   try {
-    const { lineCount } = await getRepoStatsCached();
+    const lineCount = await getLineCountCached();
     res.type('text/plain; charset=utf-8').send(String(lineCount));
   } catch (e) {
     console.error('[lines]', e);
-    res.status(500).type('text/plain').send('0');
+    res.set('Cache-Control', 'no-store').status(503).type('text/plain').send('Lines unavailable');
   }
 });
 

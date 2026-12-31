@@ -23,7 +23,7 @@ private lemma main
     apply EqMin.of.Le ∘ Le.of.Le.Le h
     assumption
   else
-    rw [EqInsertIdx.of.LtLength]
+    rw [EqInsertIdx.LtLength]
     linarith
 
 

@@ -1,5 +1,5 @@
-import Lemma.List.DvdProdSDrop.of.Ge
-import Lemma.Nat.DvdMulS.of.Dvd
+import Lemma.List.ProdDrop.dvd.ProdDrop.Ge
+import Lemma.Nat.Mul.dvd.Mul.Dvd
 open List Nat
 
 
@@ -13,8 +13,8 @@ private lemma main
 -- imply
   (s.drop i).prod * n ∣ (s.drop j).prod * n:= by
 -- proof
-  apply DvdMulS.of.Dvd
-  apply DvdProdSDrop.of.Ge h
+  apply Mul.dvd.Mul.Dvd
+  apply ProdDrop.dvd.ProdDrop.Ge h
 
 
 -- created on 2025-11-29

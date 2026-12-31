@@ -5,18 +5,36 @@
 		<div class="panel" :class="{ maximized: panelMaximized }" :style="panelMaximized ? null : { height: panelHeight + 'px' }">
 		<div class="panel-header">
 			<div class="panel-tabs">
-				<div class="panel-tab active" title="Terminal (Ctrl+`)">Terminal</div>
+				<button class="panel-tab" :class="{active: !self.debugOpen}" :aria-pressed="!self.debugOpen" @click="self.showTerminal" title="Terminal (Ctrl+`)">Terminal</button>
+				<button class="panel-tab" :class="{active: self.debugOpen}" :aria-pressed="self.debugOpen" @click="self.showDebug" title="Debug Console (Ctrl+Shift+Enter / ⌘⇧Enter)">Debug Console</button>
 			</div>
 			<div class="panel-actions">
-				<button class="panel-act" title="New Terminal (Ctrl+Shift+`)" @click="newTerminal"><span class="codicon codicon-add" aria-hidden="true"></span></button>
-				<button class="panel-act" title="Kill Terminal" @click="clearTerminal"><span class="codicon codicon-trash" aria-hidden="true"></span></button>
+				<button v-if="!self.debugOpen" class="panel-act" title="New Terminal (Ctrl+Shift+`)" @click="newTerminal"><span class="codicon codicon-add" aria-hidden="true"></span></button>
+				<button v-if="!self.debugOpen" class="panel-act" title="Kill Terminal" @click="clearTerminal"><span class="codicon codicon-trash" aria-hidden="true"></span></button>
 				<button class="panel-act" :title="panelMaximized ? 'Restore Panel Size' : 'Maximize Panel Size'" @click="togglePanelMaximized"><span class="codicon" :class="panelMaximized ? 'codicon-screen-normal' : 'codicon-screen-full'" aria-hidden="true"></span></button>
 				<button class="panel-act" title="Close Panel (Ctrl+J)" @click="closePanel"><span class="codicon codicon-close" aria-hidden="true"></span></button>
 			</div>
 		</div>
-		<div class="panel-body" @click="focusTerminalInput">
+		<div v-show="!self.debugOpen" class="panel-body" @click="focusTerminalInput">
 			<div class="xterm-host"><div class="term-gutter"></div></div>
 			<div v-if="termConnecting" class="term-connecting">Connecting terminal…</div>
+		</div>
+		<div v-show="self.debugOpen" class="debug-console">
+			<div class="debug-log" role="log">
+				<div v-for="(item, i) in self.inspections" :key="i" class="inspection">
+					<small>{{ item.path }} · Ln {{ item.line }}, Col {{ item.column }}</small>
+					<div>› {{ item.expression }}</div>
+					<div v-if="item.pending">Checking with Lean…</div>
+					<div v-else-if="item.error" class="debug-error">{{ item.error }}</div>
+					<div v-else class="debug-type">{{ item.normalized }}</div>
+				</div>
+			</div>
+			<form class="debug-prompt" @submit.prevent="self.inspectType">
+				<span aria-hidden="true">›</span>
+				<textarea v-model="self.expression" aria-label="Lean expression" autocomplete="off" spellcheck="false"
+					rows="1" placeholder="Enter a Lean expression from the active file (↑↓ for history)"
+					@input="self.historyIndex = -1" @keydown.stop="self.debugKey"></textarea>
+			</form>
 		</div>
 		</div>
 	</div>
@@ -140,6 +158,11 @@ const self = new Vue({
 			// instance props: this._xterm, this._fit, this._ws.
 			// Bottom-panel layout state (Ctrl+J / Ctrl+`).
 			panelOpen: false,
+			debugOpen: false,
+			expression: '',
+			inspections: [],
+			historyIndex: -1,
+			historyDraft: '',
 			panelHeight: 220,
 			panelResizing: false,
 			panelMaximized: false,
@@ -184,6 +207,88 @@ const self = new Vue({
 	},
 
 	methods: {
+		debugKey(event) {
+			if (event.shiftKey || event.isComposing) return;
+			if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+				if (event.ctrlKey || event.altKey || event.metaKey) return;
+				const input = event.target;
+				const up = event.key === 'ArrowUp';
+				// Keep vertical caret movement inside multiline expressions.
+				if (input.selectionStart !== input.selectionEnd) return;
+				const pos = input.selectionStart;
+				if (up ? input.value.slice(0, pos).includes('\n') : input.value.slice(pos).includes('\n')) return;
+				const entries = this.inspections;
+				if (!entries.length || (!up && this.historyIndex === -1)) return;
+				event.preventDefault();
+				if (this.historyIndex === -1) this.historyDraft = this.expression;
+				let next = this.historyIndex === -1 ? entries.length : this.historyIndex;
+				do {
+					next += up ? -1 : 1;
+				} while (entries[next]?.expression === this.expression);
+				if (next < 0) return;
+				this.historyIndex = next === entries.length ? -1 : next;
+				this.expression = entries[next]?.expression ?? this.historyDraft;
+				this.$nextTick(() => {
+					const caret = up && input.value.includes('\n') ? 0 : input.value.length;
+					input.setSelectionRange(caret, caret);
+				});
+				return;
+			}
+			if (event.key !== 'Enter') return;
+			event.preventDefault();
+			this.inspectType();
+		},
+		openDebugConsole(selection) {
+			if (!this.enabled) return;
+			if (selection.trim()) {
+				this.historyIndex = -1;
+				this.expression = selection;
+			}
+			this.panelOpen = true;
+			this.showDebug();
+		},
+		showDebug() {
+			this.debugOpen = true;
+			this.$nextTick(() => this.$el.querySelector('.debug-prompt textarea')?.focus());
+		},
+		showTerminal() {
+			this.debugOpen = false;
+			this.$nextTick(() => this.ensureTerminal());
+		},
+		scrollDebug() {
+			this.$nextTick(() => {
+				const log = this.$el?.querySelector('.debug-log');
+				if (log) log.scrollTop = log.scrollHeight;
+			});
+		},
+		async inspectType() {
+			const expression = this.expression.trim();
+			if (!expression || !this.enabled || this.inspections.at(-1)?.pending) return;
+			this.historyIndex = -1;
+			const p = this.$parent;
+			const path = p.searchEditorActive ? '' : p.selected?.path || '';
+			const request = { path, expression, line: p.cursorLine || 1, column: p.cursorCol || 1 };
+			if (this.inspections.length >= 50) this.inspections.shift();
+			this.inspections.push({ ...request, pending: true });
+			const item = this.inspections.at(-1);
+			this.scrollDebug();
+			try {
+				if (!path.endsWith('.lean') || p.selected?.untitled || p.isExternalFile)
+					throw new Error('Open a Lean file in this workspace first.');
+				if (p.isDirty) throw new Error('Save the file before checking its type.');
+				if (p.selected.staged || p.selectedDeleted)
+					throw new Error('Open the working file to check its type.');
+				const { data } = await axios.post('request/typeAt', request);
+				if (!data?.normalized) throw new Error(data?.error || 'Lean returned no type.');
+				item.normalized = data.normalized;
+				if (this.expression.trim() === expression) this.expression = '';
+			} catch (error) {
+				item.error = error.response?.data?.error || error.message;
+			} finally {
+				item.pending = false;
+				this.scrollDebug();
+			}
+		},
 		/* Right-click in the terminal copies the current selection (repo
 		   v-clipboard convention); with no selection it pastes the clipboard,
 		   like a desktop terminal. Both replace the browser context menu. */
@@ -292,6 +397,7 @@ const self = new Vue({
 		/* Create the xterm.js terminal + PTY WebSocket if needed, then fit + focus. */
 		ensureTerminal() {
 			if (!this.enabled) return;
+			if (this.debugOpen) return this.showDebug();
 			const host = this.$el && this.$el.querySelector('.xterm-host');
 			if (!host) return;
 			if (!this._xterm) this.createTerminal(host);
@@ -359,7 +465,7 @@ const self = new Vue({
 			try { sessionStorage.removeItem('lean.terminal.sid'); } catch { /* noop */ }
 		},
 		_connectPty(term) {
-			const dims = (this._fit && this._fit.proposeDimensions && this._fit.proposeDimensions()) || { cols: 80, rows: 24 };
+			const dims = (!this.debugOpen && this._fit?.proposeDimensions?.()) || { cols: term.cols, rows: term.rows };
 			const base = document.baseURI || window.location.href;
 			const url = new URL('api/terminal/ws', base);
 			url.protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -469,7 +575,7 @@ const self = new Vue({
 		/* Reflow xterm to the panel viewport. Called on open, panel resize,
 		   maximize toggle, and window resize. */
 		fitTerminal() {
-			if (document.hidden) return;
+			if (document.hidden || this.debugOpen) return;
 			if (this._fit && this._xterm) {
 				// A tab switch can report a collapsed viewport before
 				// `document.hidden` flips. Reflowing xterm to that grid is what
@@ -484,6 +590,7 @@ const self = new Vue({
 		},
 		/* Tell the PTY when xterm's grid changes. */
 		_sendPtySize() {
+			if (this.debugOpen) return;
 			const ws = this._ws;
 			if (!ws || ws.readyState !== 1 || !this._fit || !this._fit.proposeDimensions) return;
 			const dims = this._fit.proposeDimensions();
@@ -504,6 +611,7 @@ const self = new Vue({
 		},
 		/* "+" button → fresh shell; trash button → clear the screen. */
 		newTerminal() {
+			this.debugOpen = false;
 			this.destroyTerminal({ killSession: true });
 			this.$nextTick(() => this.ensureTerminal());
 		},
@@ -954,8 +1062,19 @@ const {
   padding: 0 8px 0 12px;
   border-bottom: 1px solid #2b2b2b;
 }
-.panel-tabs { height: 100%; display: flex; }
+.panel-tabs { height: 100%; display: flex; gap: 16px; }
+.debug-console { display: flex; flex-direction: column; flex: 1; min-height: 0; font: 14px/1.6 Consolas, monospace; }
+.debug-log { flex: 1; overflow: auto; padding: 0 14px; }
+.inspection { white-space: pre-wrap; overflow-wrap: anywhere; padding: 6px 0; border-bottom: 1px solid #333; }
+.inspection small { color: #aaa; }
+.debug-type { color: #4ec9b0; }
+.debug-error { color: #f48771; }
+.debug-prompt { display: flex; align-items: center; gap: 8px; padding: 5px 14px; border-top: 1px solid #444; color: #75beff; }
+.debug-prompt textarea { flex: 1; min-width: 0; field-sizing: content; max-height: 6em; resize: none; background: transparent; color: #ddd; font: inherit; border: none; outline: none; }
+.debug-prompt:focus-within { border-color: #007acc; }
 .panel-tab {
+  background: transparent;
+  border: none;
   display: flex;
   align-items: center;
   padding: 0 2px;
@@ -963,7 +1082,7 @@ const {
   letter-spacing: 0.3px;
   color: #bbbbbb;
   border-bottom: 1px solid transparent;
-  cursor: default;
+  cursor: pointer;
 }
 .panel-tab.active { color: #e7e7e7; border-bottom-color: #007acc; }
 .panel-actions { display: flex; align-items: center; gap: 4px; }

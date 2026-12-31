@@ -1,5 +1,5 @@
 module
-public import Lemma.Matrix.RothAuxCombination1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic
+public import Lemma.Matrix.EqRothAuxCombination_1.EqMulVecRothAuxMatrix.IsAlgebraicRat
 open MathlibExt.NumberTheory.RothAuxiliary Matrix
 open scoped Matrix BigOperators Polynomial nonZeroDivisors
 
@@ -202,7 +202,7 @@ private lemma main
 -- imply
   rothHasseEval c (fun h ↦ i.1 h) (fun _ ↦ α) = 0 := by
 -- proof
-  have hcomb := RothAuxCombination1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic (i := i) hα hker
+  have hcomb := EqRothAuxCombination_1.EqMulVecRothAuxMatrix.IsAlgebraicRat (i := i) hα hker
   have heval := auxCombination_eval (α := α) i.1 c hα
   rw [hcomb, Polynomial.eval₂_zero] at heval
   have ha : (rothIntPolynomial α).leadingCoeff ≠ 0 :=

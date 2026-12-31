@@ -1,7 +1,6 @@
 module
 public import Def.Tensor.Nat
-public import Def.Data.Tensor.Defs
-public import Def.Data.Tensor.Defs.Part2
+public import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
 @[expose] public section
 
 

@@ -22,7 +22,7 @@ private lemma main
 -- proof
   have h_ab_ne_0 := Mul.ne.Zero.of.Ne_0.Ne_0 h_a h_b
   rw [SquareSub.comm]
-  rw [Add.comm (a := a²)]
+  rw [Add.comm (b := a²)]
   rw [Div.eq.DivDivS.of.Ne_0 h_ab_ne_0]
   repeat rw [Square.eq.Mul]
   rw [DivMulS.eq.MulDivS]
@@ -41,3 +41,4 @@ private lemma main
 
 
 -- created on 2025-12-21
+-- updated on 2026-12-31

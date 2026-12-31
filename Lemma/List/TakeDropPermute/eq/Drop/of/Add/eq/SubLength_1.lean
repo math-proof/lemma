@@ -1,5 +1,5 @@
 import Lemma.List.TakeRotateDrop.eq.Drop
-import Lemma.List.DropPermute.eq.RotateDrop.of.Add.eq.SubLength_1
+import Lemma.List.DropPermute.eq.RotateDrop.Eq_SubLength_1
 open List
 
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   ((s.permute i d).drop i).take d = s.drop (i + 1) := by
 -- proof
-  rw [DropPermute.eq.RotateDrop.of.Add.eq.SubLength_1 (by simp [h])]
+  rw [DropPermute.eq.RotateDrop.Eq_SubLength_1 (by simp [h])]
   rw [Drop.eq.TakeRotateDrop i]
   grind
 

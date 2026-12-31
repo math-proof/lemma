@@ -1,7 +1,7 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
-import Def.Data.Tensor.Reshape
+import Def.Tensor.Tensor.DvdProdS.ListNat
 import Instance.LinearAlgebra.Matrix.Matmul
-import Def.Data.Tensor.Bmm
+import Def.Tensor_Append.Tensor_Append.Tensor_Append
 open Bool List Fin
 set_option maxHeartbeats 200000
 

@@ -1,7 +1,7 @@
 import Lemma.Int.AbsMul.eq.MulAbsS
 import Lemma.Hyperreal.EqSquareSqrt.Gt_0
 import Lemma.Hyperreal.NotInfinite.is.Any_LeAbs
-import Lemma.Nat.Gt.of.Gt.Gt
+import Lemma.Nat.Gt.Gt.Gt
 import Lemma.Nat.Square.eq.Mul
 import Lemma.Nat.LeMulS.of.Le.Le.Ge_0.Ge_0
 import Lemma.Real.GtSqrt_0.of.Gt_0

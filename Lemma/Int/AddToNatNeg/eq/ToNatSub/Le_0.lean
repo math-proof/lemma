@@ -1,7 +1,7 @@
 import Lemma.Nat.Coe.is.Eq
 import Lemma.Int.EqToNat.Ge_0
 import Lemma.Nat.CoeAdd.eq.AddCoeS
-import Lemma.Int.ToNatNeg.eq.Neg.of.Le_0
+import Lemma.Int.ToNatNeg.eq.Neg.Le_0
 import Lemma.Nat.Sub.eq.AddNeg
 import Lemma.Int.Le0Sub.is.Ge
 open Int Nat
@@ -20,10 +20,10 @@ private lemma main
   rw [EqToNat.Ge_0]
   ·
     rw [CoeAdd.eq.AddCoeS]
-    rw [ToNatNeg.eq.Neg.of.Le_0 h]
+    rw [ToNatNeg.eq.Neg.Le_0 h]
     rw [AddNeg.eq.Sub]
   ·
-    apply Le0Sub.of.Ge
+    apply Le0Sub.Le
     linarith
 
 

@@ -2,7 +2,9 @@ import Instance.Coe.FunctionFin.FunctionFin
 import Lemma.Vector.GetAppend.eq.Ite_Get
 import Lemma.Vector.GetGet_Slice.eq.Get_Add
 import Lemma.Matrix.Lt0SumExpGet
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Tensor.Tensor
 import Def.Function.Type

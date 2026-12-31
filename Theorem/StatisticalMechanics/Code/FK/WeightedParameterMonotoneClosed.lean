@@ -1,5 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedHighBeta
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 open scoped BigOperators Classical
 open Finset Set
 
@@ -91,7 +92,7 @@ theorem edgeProductW_cross_params_of_nonneg
       edgeProductW G pf1 (a ⊓ b) * edgeProductW G pf2 (a ⊔ b) := by
   unfold edgeProductW
   rw [<- Finset.prod_mul_distrib, <- Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro e he
     apply mul_nonneg
     · split

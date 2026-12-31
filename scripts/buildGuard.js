@@ -133,6 +133,35 @@ export function lakeBuildKeys(args) {
   return targets.size ? [...targets].sort().map(t => 'target:' + t) : ['default'];
 }
 
+export function compilationKeys(tool, args) {
+  if (tool === 'lake') {
+    const i = lakeCommandIndex(args);
+    if (args[i] === 'build') return lakeBuildKeys(args);
+    if (args[i] !== 'env') return [];
+    // guardedArgs substitutes Node + this launcher for the Lean executable.
+    if (args[i + 1] === process.execPath && args[i + 2] === launcher) args = args.slice(i + 3);
+    else if (path.basename(args[i + 1] ?? '') === 'lean') args = args.slice(i + 2);
+    else return [];
+  } else if (tool !== 'lean') return [];
+  if (!compilation('lean', args) || args.includes('--stdin')) return [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (['-o', '--o', '-i', '--i', '-c', '--c', '-b', '--bc', '-R', '--root'].includes(arg)) {
+      i++;
+      continue;
+    }
+    if (arg.startsWith('-') || !arg.endsWith('.lean')) continue;
+    try {
+      return ['source:' + fs.realpathSync.native(arg)];
+    } catch (error) {
+      // Let Lean report missing input files.
+      if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error;
+      return ['source:' + path.resolve(arg)];
+    }
+  }
+  return [];
+}
+
 export function compilation(tool, args) {
   if (tool === 'lake') {
     let i = lakeCommandIndex(args);
@@ -238,7 +267,7 @@ async function launch(invocation, compile, locked = false, enrolled = false) {
   const inSlice = /^0::.*\/leanbuild\.slice\//m.test(membership);
   if (enrolled && !inSlice) throw Error('Lean worker was not enrolled in the user slice');
   const inherited = v2 ? inSlice : /^\d+:memory:\/lean-build$/m.test(membership);
-  // On hosts without memory+swap accounting, still serialize Lake targets.
+  // Without memory accounting, still serialize Lake targets and source checks.
   // Elan invokes the wrapper again, so propagate lock ownership to children.
   const budget = v2 || fs.existsSync('/sys/fs/cgroup/memory/memory.memsw.limit_in_bytes') ||
     fs.existsSync(group + '/memory.limit_in_bytes');
@@ -247,7 +276,7 @@ async function launch(invocation, compile, locked = false, enrolled = false) {
   const source = args.findLast(a => a.endsWith('.lean'));
   const file = source ? path.resolve(source) : args.join(' ');
   if (managed && !compile) {
-    const keys = !locked && tool === 'lake' ? lakeBuildKeys(args) : [];
+    const keys = locked ? [] : compilationKeys(tool, args);
     if (keys.length) {
       // Each flock execs the next in place, passing all acquired descriptors
       // to the supervisor. The worker receives only stdin/stdout/stderr.

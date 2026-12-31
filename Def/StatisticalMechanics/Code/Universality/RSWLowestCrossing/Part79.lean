@@ -15,7 +15,7 @@ open Function MeasureTheory Set
 open scoped ENNReal NNReal BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/RSWLowestCrossing.lean -/
 /-

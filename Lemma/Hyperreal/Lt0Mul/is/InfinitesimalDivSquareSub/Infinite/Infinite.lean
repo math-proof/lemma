@@ -1,6 +1,6 @@
 import Lemma.Int.SquareNeg.eq.Square
 import Lemma.Int.SubNeg_Neg.eq.NegSub
-import Lemma.Hyperreal.Gt_0.of.Gt_0.InfinitesimalDivSquareSub.Infinite.Infinite
+import Lemma.Hyperreal.Gt_0.Gt_0.InfinitesimalDivSquare_AddAddSquareS_1
 open Hyperreal Int Nat
 
 
@@ -16,7 +16,7 @@ private lemma main
 -- proof
   if h_a_0 : a > 0 then
     apply Lt0Mul.of.Gt_0.Gt_0 h_a_0
-    apply Gt_0.of.Gt_0.InfinitesimalDivSquareSub.Infinite.Infinite h_a h_b h h_a_0
+    apply Gt_0.Gt_0.InfinitesimalDivSquare_AddAddSquareS_1 h_a h_b h h_a_0
   else if h_a_0 : a < 0 then
     apply Lt0Mul.Lt_0.Lt_0 h_a_0
     have h_a_0 := GtNeg_0.Lt_0 h_a_0
@@ -26,7 +26,7 @@ private lemma main
       erw [SubNeg_Neg.eq.NegSub]
       repeat rw [SquareNeg.eq.Square]
       assumption
-    have h_b_0 := Gt_0.of.Gt_0.InfinitesimalDivSquareSub.Infinite.Infinite h_a h_b h h_a_0
+    have h_b_0 := Gt_0.Gt_0.InfinitesimalDivSquare_AddAddSquareS_1 h_a h_b h h_a_0
     simp at h_b_0
     assumption
   else

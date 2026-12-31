@@ -2,7 +2,7 @@ import Lemma.Bool.AndLe_0Ge.ou.AndLe_0Ge.Ge0Mul
 import Lemma.Int.Ge0Sub.is.Le
 import Lemma.Int.Le0Sub.is.Ge
 import Lemma.Set.In_Icc.is.Le.et.Le
-import Lemma.Nat.Ge.of.Ge.Ge
+import Lemma.Nat.Ge.Ge.Ge
 import Lemma.Nat.Eq.of.Le.Le
 open Set Nat Int Bool
 
@@ -24,7 +24,7 @@ private lemma main
     let ⟨h_Le, h_Ge⟩ := h_And
     have h_Le := Le.of.Ge0Sub h_Le
     have h_Ge := Ge.of.Le0Sub h_Ge
-    have := Ge.of.Ge.Ge h_Le h_Ge
+    have := Ge.Ge.Ge h_Le h_Ge
     have := Eq.of.Le.Le h₁ this
     constructor
     ·

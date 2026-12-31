@@ -6,14 +6,17 @@
   <div class="diff-pathbar">
     <template v-for="(seg, idx) in pathParts" :key="idx">
       <span v-if="idx" class="pb-sep">›</span>
-      <span class="pb-file-wrap">
+      <span class="pb-file-wrap" @keydown="onMenuKey($event, idx)">
         <button class="pb-file" :class="{ deleted: idx === pathParts.length - 1 && (selectedDeleted || missingPaths[selectedPath]), readonly: external }" :title="selectedPath" @click.stop="external ? null : togglePathMenu(idx)">{{ seg }}<span v-if="!external && idx === pathParts.length - 1" class="pb-caret">⌄</span></button>
-        <div v-if="!external && pathMenuIdx === idx" class="path-menu" @click.stop>
+        <div v-if="!external && pathMenuIdx === idx" class="path-menu" role="tree" @click.stop>
           <div v-for="row in menuRows" :key="row.kind + ':' + row.path"
                class="path-menu-item"
-               :class="{ 'path-menu-dir': row.kind === 'dir', active: row.kind === 'file' && row.path === selectedPath, current: row.kind === 'dir' && row.path === currentChild }"
+               role="treeitem" tabindex="-1" :aria-level="row.depth + 1"
+               :aria-expanded="row.kind === 'dir' ? row.open : undefined"
+               :class="{ 'path-menu-dir': row.kind === 'dir', active: row.path === self.focusPath }"
                :data-path="row.path"
                :style="{ paddingLeft: (8 + row.depth * 14) + 'px' }"
+               @focus="self.focusPath = row.path"
                @click="row.kind === 'dir' ? toggleMenuFolder(row.path) : pickFile(row.path)">
             <span v-if="row.kind === 'dir'" class="pm-chevron" :class="{ open: row.open }">›</span>
             {{ row.name }}
@@ -46,6 +49,7 @@ const self = new Vue({
   data() {
     return {
       pathMenuIdx: null,     // breadcrumb segment whose dropdown is open
+      focusPath: "",
       menuRoot: "",          // root folder of the open breadcrumb dropdown
       menuData: {},          // lazily loaded children: dir path -> { dirs, files }
       menuTreeOpen: {},      // expanded folder paths inside the dropdown tree
@@ -117,6 +121,8 @@ const self = new Vue({
     togglePathMenu(idx) {
       if (this.pathMenuIdx === idx) { this.pathMenuIdx = null; return; }
       this.pathMenuIdx = idx;
+      this.focusPath = this.currentChild;
+      this._prefix = "";
       this.menuRoot = this.pathParts.slice(0, idx).join("/");
       this.menuTreeOpen = {};
       this.menuData = {};
@@ -140,10 +146,55 @@ const self = new Vue({
     revealCurrent() {
       const menu = this.$el && this.$el.querySelector(".path-menu");
       if (!menu) return;
-      const target = menu.querySelector(".path-menu-item.current, .path-menu-item.active");
+      const target = menu.querySelector(".path-menu-item.active") || menu.querySelector(".path-menu-item");
       if (!target) return;
+      target.focus({ preventScroll: true });
       const top = target.offsetTop - (menu.clientHeight - target.offsetHeight) / 2;
       menu.scrollTop = Math.max(0, top);
+    },
+    onMenuKey(event, idx) {
+      if (this.pathMenuIdx !== idx || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+      const rows = this.menuRows;
+      const index = rows.findIndex(row => row.path === this.focusPath);
+      const row = rows[index];
+      const key = event.key;
+      let next = index;
+      if (key === "Escape") {
+        this.pathMenuIdx = null;
+        event.currentTarget.querySelector("button").focus();
+      } else if (key === "ArrowDown") next++;
+      else if (key === "ArrowUp") next--;
+      else if (key === "Home") next = 0;
+      else if (key === "End") next = rows.length - 1;
+      else if (key === "Enter" && row) {
+        if (row.kind === "file") this.pickFile(row.path);
+        else this.toggleMenuFolder(row.path);
+      } else if (key === "ArrowRight" && row) {
+        if (row.kind === "dir" && !row.open) this.toggleMenuFolder(row.path);
+        else if (rows[index + 1]?.depth > row.depth) next++;
+      } else if (key === "ArrowLeft" && row) {
+        if (row.open) this.toggleMenuFolder(row.path);
+        else if (row.depth) next = rows.findIndex(r => r.path === row.path.slice(0, row.path.lastIndexOf("/")));
+      } else if (key.length === 1) {
+        const prefix = event.timeStamp - this._typedAt < 800 ? this._prefix : "";
+        this._typedAt = event.timeStamp;
+        this._prefix = prefix + key.toLowerCase();
+        const start = Math.max(0, index + (prefix ? 0 : 1));
+        for (let i = 0; i < rows.length; i++) {
+          const candidate = (start + i) % rows.length;
+          if (rows[candidate].name.toLowerCase().startsWith(this._prefix)) {
+            next = candidate;
+            break;
+          }
+        }
+      } else return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (key.length !== 1) this._prefix = "";
+      if (next === index || !rows[next]) return;
+      const target = event.currentTarget.querySelectorAll(".path-menu-item")[next];
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "nearest" });
     },
     /* Expand/collapse a folder inside the dropdown (VSCode: tree, not list). */
     toggleMenuFolder(path) {
@@ -162,7 +213,7 @@ const self = new Vue({
   },
 });
 
-const { pathParts, menuRows, pathMenuIdx, currentChild, togglePathMenu, toggleMenuFolder, pickFile } = self.globals;
+const { pathParts, menuRows, pathMenuIdx, onMenuKey, togglePathMenu, toggleMenuFolder, pickFile } = self.globals;
 </script>
 
 <style scoped>
@@ -217,6 +268,5 @@ const { pathParts, menuRows, pathMenuIdx, currentChild, togglePathMenu, toggleMe
 .pm-chevron.open { transform: rotate(90deg); }
 .path-menu-item:hover { background: #04395e; color: #ffffff; }
 .path-menu-item.active { background: #094771; color: #ffffff; }
-.path-menu-item.current { background: #094771; color: #ffffff; }
 .path-menu-empty { padding: 4px 12px; color: #858585; }
 </style>

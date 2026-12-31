@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.Eq
 import Def.Tensor_Append.Tensor_AppendBroadcastShape.EqLengthS.Tensor_Append
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual

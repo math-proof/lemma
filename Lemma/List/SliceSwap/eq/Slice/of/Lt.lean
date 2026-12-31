@@ -1,6 +1,6 @@
 import Batteries.Data.List.Lemmas
 import Lemma.List.Slice.eq.DropTake
-import Lemma.List.DropSet.eq.Drop.of.Lt
+import Lemma.List.DropSet.eq.Drop.Lt
 import Lemma.List.TakeSet.eq.SetTake.of.Lt
 import Lemma.List.TakeSet.eq.Take.of.Ge
 import Lemma.Nat.Lt.of.Lt.Lt
@@ -23,7 +23,7 @@ private lemma main
     rw [Slice.eq.DropTake]
     rw [TakeSet.eq.Take.of.Ge (by rfl)]
     rw [TakeSet.eq.SetTake.of.Lt h]
-    rw [DropSet.eq.Drop.of.Lt (by linarith)]
+    rw [DropSet.eq.Drop.Lt (by linarith)]
     rw [← Slice.eq.DropTake]
   else
     grind [List.swap_eq_of_ge_right]

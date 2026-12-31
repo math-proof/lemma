@@ -15,7 +15,7 @@ private lemma main
   (x - a) * (x - b) ≤ 0 := by
 -- proof
   let ⟨h₀, h₁⟩ := h
-  have h₀ := Le0Sub.of.Ge h₀
+  have h₀ := Le0Sub.Le h₀
   have h₁ := Ge0Sub.of.Le h₁
   have := LeMul.Le_0.Ge_0 h₀ h₁
   assumption

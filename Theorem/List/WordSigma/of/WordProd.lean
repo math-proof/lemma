@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.IsReduced_Drop.of.IsReduced
+public import Lemma.List.IsReduced_Drop.IsReduced
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.ExchangeConditionWiring
 public import Lemma.Real.EqSMul_E
 public import Lemma.Nat.EqBilinInversions

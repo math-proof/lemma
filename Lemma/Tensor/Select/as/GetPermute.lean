@@ -101,7 +101,7 @@ private lemma main
             simp only [h_toNat]
             simp [h_d_succ]
             simp [h_end]
-            rw [Rotate_SubLength_1.eq.Permute__Neg.of.GtLength_0]
+            rw [Rotate_SubLength_1.eq.Permute.GtLength_0]
             ·
               simp [← h_end]
             ·
@@ -384,7 +384,7 @@ private lemma ndarray
         simp only [h_toNat]
         simp [h_d_succ]
         simp [h_end]
-        rw [Rotate_SubLength_1.eq.Permute__Neg.of.GtLength_0]
+        rw [Rotate_SubLength_1.eq.Permute.GtLength_0]
         · simp [← h_end]
         · linarith [d.isLt]
       rw [ndCastData_apply (h := h_s)]
@@ -542,4 +542,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-22
--- updated on 2026-12-27
+-- updated on 2026-12-31

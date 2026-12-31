@@ -1,6 +1,6 @@
 import Def.Tactic.Attr.NDArrayFin
 import Lemma.Nat.Ne_0.of.GtMul
-import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
+import Lemma.Nat.DivAdd.eq.AddDivS.Dvd
 import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropTail.eq.Drop
@@ -113,7 +113,7 @@ private lemma main
                   conv_lhs =>
                     pattern (_ * (_ * _) + _) / _
                     rw [← _root_.mul_assoc]
-                    rw [DivAdd.eq.AddDivS.of.Dvd (by simp)]
+                    rw [DivAdd.eq.AddDivS.Dvd (by simp)]
                     rw [Nat.EqDivMul.of.Ne_0 (Ne_0.of.GtMul h_t)]
                   grind
                 ·
@@ -235,7 +235,7 @@ private lemma ndarray
       have hgetL := hget_eval (Y := X.resize dim n) iR j
       let jj : Fin P := j
       have hjlt : j.val < Q * R := hP ▸ j.isLt
-      obtain ⟨q, z, hqz⟩ := Any_EqAddMul.of.Lt_Mul hjlt
+      obtain ⟨q, z, hqz⟩ := Fin.Any_EqAddMul.Lt_Mul hjlt
       have hqf_lt : i * Q + q.val < ((a :: S).take (d + 1)).prod := by
         simp only [List.take_succ_cons, List.prod_cons]
         exact AddMul.lt.Mul i0 q
@@ -288,4 +288,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-12
--- updated on 2026-12-26
+-- updated on 2026-12-31

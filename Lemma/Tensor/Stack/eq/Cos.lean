@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Cos
+import Def.Tensor.Tensor
 import Lemma.Tensor.Eq_Stack
 import Lemma.Tensor.MapStack.eq.Stack_Map
 open Tensor

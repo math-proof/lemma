@@ -1,5 +1,5 @@
 module
-public import Def.Data.Tensor.Defs
+public import Def.Tensor.Nat
 public import Def.Logic.SEq
 public import Notation.Logic.HEqual
 @[expose] public section

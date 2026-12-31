@@ -4,7 +4,7 @@ open Finset SimpleGraph
 open scoped BigOperators symmDiff
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Sharpness/HighTempSimon.lean -/
 /-

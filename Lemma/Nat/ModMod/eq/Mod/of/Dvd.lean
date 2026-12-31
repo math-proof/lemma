@@ -1,4 +1,4 @@
-import Lemma.Nat.Any_Eq_Mul.of.Dvd
+import Lemma.Nat.Any_Eq_Mul.Dvd
 import Lemma.Nat.ModMod_Mul.eq.Mod
 open Nat
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   k % m % n = k % n := by
 -- proof
-  let ⟨d, h_m⟩ := Any_Eq_Mul.of.Dvd.left h
+  let ⟨d, h_m⟩ := Any_Eq_Mul.Dvd.left h
   subst h_m
   apply ModMod_Mul.eq.Mod
 

@@ -1,5 +1,8 @@
 module
-public import Def.Data.Tensor.Aminmax
+public import Def.Tensor.Tensor_EraseIdx.Nat.Function_Function_Prop
+public import Def.Tensor.TensorFin_EraseIdx.FinLength.Function_Function_Prop
+public import Instance.Data.Tensor.Tensor
+public import Instance.Data.Vector.Functions
 @[expose] public section
 
 

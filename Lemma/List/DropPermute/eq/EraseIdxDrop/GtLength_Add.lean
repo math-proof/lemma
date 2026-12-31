@@ -1,4 +1,4 @@
-import Lemma.List.DropPermute__Neg.eq.AppendTakeDrop.of.GtLength_Add
+import Lemma.List.DropPermute.eq.Append_Drop_AddAdd.GtLength_Add
 import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
 open List Nat
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   (s.permute ⟨i + d, by grind⟩ (-d)).drop (i + 1) = (s.drop i).eraseIdx d := by
 -- proof
-  rw [DropPermute__Neg.eq.AppendTakeDrop.of.GtLength_Add h]
+  rw [DropPermute.eq.Append_Drop_AddAdd.GtLength_Add h]
   simp [EraseIdx.eq.Append_Drop_Add_1]
   rw [AddAdd.eq.Add_Add]
 

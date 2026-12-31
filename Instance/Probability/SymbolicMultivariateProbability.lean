@@ -3,7 +3,9 @@ module
 public import Def.Probability.SymbolicProbability
 public import Class.Probability.SymbolicProbability
 public import Theorem.Data.Vector.Basic
-public import Def.Data.Tensor.Defs.Part3
+public import Def.Tensor.Tensor.Function
+public import Def.Tensor.Tensor.Tensor.Function_Function
+public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.ListNat.ListNat.ListNat
 @[expose] public section
 

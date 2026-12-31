@@ -2,7 +2,9 @@ import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Tensor.SEqPermuteHead_0
 import Lemma.Tensor.SEqPermuteHead_1
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Def.Tensor.Tensor_AppendRotate_1Drop.Nat

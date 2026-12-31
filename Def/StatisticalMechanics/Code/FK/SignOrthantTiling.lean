@@ -18,7 +18,7 @@ set_option linter.style.longLine false
 set_option maxHeartbeats 1000000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/SignOrthantTiling.lean -/
 /-

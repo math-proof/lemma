@@ -1,6 +1,6 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
-import Def.Data.Tensor.Reshape
-import Def.Data.Tensor.Repeat
+import Def.Tensor.Tensor.DvdProdS.ListNat
+import Def.Tensor.Tensor_Set.Nat.FinLength
 import Lemma.List.ProdSet__Mul_Get.eq.Mul_Prod.of.GtLength
 import Lemma.List.Set_0.eq.Cons_Tail.of.GtLength_0
 import Lemma.Nat.MulDivMul.eq.Mul

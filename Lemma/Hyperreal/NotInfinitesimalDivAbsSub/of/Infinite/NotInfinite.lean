@@ -41,7 +41,7 @@ private lemma main
     apply NotInfinite.of.Infinitesimal h_inf_div_ba
   have h_fin_abs := NotInfiniteAbs.of.NotInfinite h_fin_sub_div
   have h_eps_add_div_abs : ¬(1 + (|b| + 1) / |a|) → 0 := by
-    apply NotInfinitesimalAdd.of.Ne_0.Infinitesimal.left
+    apply NotInfinitesimalAdd.Ne_0.Infinitesimal.left
     apply InfinitesimalDiv.of.NotInfinite.Infinite
     ·
       apply NotInfiniteAdd.of.NotInfinite
@@ -71,3 +71,4 @@ private lemma main
 
 
 -- created on 2025-12-21
+-- updated on 2026-12-31

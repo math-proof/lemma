@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Set.In.is.Any_Eq_Get
-public import Lemma.List.GetCartesianProduct.lt.Get.of.GtLength.GtLengthCartesianProduct
+public import Lemma.List.GetCartesianProduct.lt.Get.GtLength.Lt_LengthCartesianProduct
 open Set List
 public section
 
@@ -18,7 +18,7 @@ private lemma main
   let ⟨j, h⟩ := Any_Eq_Get.of.In h
   have h_j := j.isLt
   have h_i : i < s.cartesianProduct[j].length := by rwa [← h]
-  simp_all [GetCartesianProduct.lt.Get.of.GtLength.GtLengthCartesianProduct h_j h_s]
+  simp_all [GetCartesianProduct.lt.Get.GtLength.Lt_LengthCartesianProduct h_j h_s]
 
 
 -- created on 2025-06-14

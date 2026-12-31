@@ -41,7 +41,7 @@ private lemma main
     apply NotInfinite.of.Infinitesimal h_inf_div_ba
   have h_fin_square := NotInfiniteSquare.of.NotInfinite h_fin_sub_div
   have h_eps_add_div_square : ¬(1 + (b² + 1) / a²) → 0 := by
-    apply NotInfinitesimalAdd.of.Ne_0.Infinitesimal.left
+    apply NotInfinitesimalAdd.Ne_0.Infinitesimal.left
     apply InfinitesimalDiv.of.NotInfinite.Infinite
     ·
       apply NotInfiniteAdd.of.NotInfinite
@@ -72,3 +72,4 @@ private lemma main
 
 
 -- created on 2025-12-21
+-- updated on 2026-12-31

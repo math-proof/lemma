@@ -6,11 +6,11 @@ public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.Combinatorics.Young.LittlewoodRichardson.Part17
 public import Lemma.Matrix.LGV2
 public import Lemma.Nat.NPartition
-public import Instance.Combinatorics.Young.PieriJacobiTrudi.Part14
+public import Instance.Decidable.AllEntriesZero
 open Finset BigOperators Matrix MvPolynomial
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.
@@ -200,7 +200,7 @@ def finsetToColSSYT (n : ℕ) (hn : n ≤ N) (s : Finset (Fin N)) (hs : s.card =
     have hlen2 : i.val + 1 < (s.sort (· ≤ ·)).length := by rw [Finset.length_sort, hs]; omega
     have hlt : (⟨i.val, hlen1⟩ : Fin (s.sort (· ≤ ·)).length) < ⟨i.val + 1, hlen2⟩ := by
       simp only [Fin.lt_def]; omega
-    convert s.sortedLT_sort hlt
+    exact (s.sortedLT_sort).strictMono_get hlt
 
 /-- Helper for extracting entry from column SSYT -/
 def colSSYTEntry (n : ℕ) (hn : n ≤ N) (T : SSYT (NPartition.colPartition N n hn))

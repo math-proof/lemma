@@ -1,6 +1,6 @@
 import Lemma.List.DropTail.eq.Drop
 import Lemma.List.ProdTail.eq.MulProdTakeTail
-import Lemma.Nat.DivAddMul.eq.AddDiv.of.Gt_0
+import Lemma.Nat.DivAddMul.eq.AddDiv.Gt_0
 import Lemma.Tensor.GetPermute.as.PermuteGet.of.GtGet_0.GtLength_1
 import Lemma.Tensor.SEqGetS.of.SEq.GtLength
 import Lemma.Tensor.SEqPermute
@@ -144,7 +144,7 @@ private lemma main
                   rw [ProdTail.eq.MulProdTakeTail (d := i), Mul_Mul.eq.MulMul] at h_q'_div h_r'_mod
                   rw [ProdRotate.eq.Prod, MulProdS.eq.ProdAppend] at h_r'
                   simp at h_r'
-                  rw [DivAddMul.eq.AddDiv.of.Gt_0 (by omega)] at h_q'_div
+                  rw [DivAddMul.eq.AddDiv.Gt_0 (by omega)] at h_q'_div
                   simp [h_q'_div, h_q_div]
                   rw [MulAdd.eq.AddMulS]
                   simp [AddAdd.eq.Add_Add]
@@ -354,7 +354,7 @@ private lemma ndarray
                         rw [ProdTail.eq.MulProdTakeTail (d := i), Mul_Mul.eq.MulMul] at h_q'_div h_r'_mod
                         rw [ProdRotate.eq.Prod, MulProdS.eq.ProdAppend] at h_r'
                         simp at h_r'
-                        rw [DivAddMul.eq.AddDiv.of.Gt_0 (by omega)] at h_q'_div
+                        rw [DivAddMul.eq.AddDiv.Gt_0 (by omega)] at h_q'_div
                         simp [h_q'_div, h_q_div]
                         rw [MulAdd.eq.AddMulS]
                         simp [AddAdd.eq.Add_Add]

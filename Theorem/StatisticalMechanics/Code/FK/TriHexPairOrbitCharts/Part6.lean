@@ -1,6 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.FK.TriHexPeriodicCrossingGeometry
-public import Instance.StatisticalMechanics.Code.FK.TriHexPairOrbitCharts.Part2
+public import Instance.Decidable.SiteLexPositive
 open SimpleGraph
 
 

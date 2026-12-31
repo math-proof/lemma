@@ -1,5 +1,5 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
-import Def.Data.Tensor.Reshape
+import Def.Tensor.Tensor.DvdProdS.ListNat
 import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Nat.Div.eq.One.of.Ne_0
 import Lemma.Nat.EqMulDiv

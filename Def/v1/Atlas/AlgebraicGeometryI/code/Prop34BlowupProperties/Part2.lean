@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import Def.v1.Atlas.AlgebraicGeometryI.code.BlowupAtPoint.Part3
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.BlowupAtPoint
-public import Instance.v1.Atlas.AlgebraicGeometryI.code.Prop34BlowupProperties.Part2
+public import Instance.Algebra.Prop34Blowup.SubtypeReesAlgebra.AssocGradedRing
 open Polynomial AlgebraicGeometry
 
 

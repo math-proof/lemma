@@ -1,4 +1,4 @@
-import Lemma.Nat.DivAddMul.eq.Add_Div.of.Ne_0
+import Lemma.Nat.DivAddMul.eq.Add_Div.Ne_0
 import Lemma.Rat.Add_Div.eq.DivAddMul.of.Ne_0
 import Lemma.Rat.Div1.eq.Inv
 open Nat Rat

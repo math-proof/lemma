@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusNetMonotoni
 open SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/FKRectTorusWindingSubgroup.lean -/
 /-
@@ -25,11 +25,11 @@ def fkRectClosedWindingSubgroup (R : FKRectTorus)
   add_mem' := by
     rintro u v ⟨p, rfl⟩ ⟨q, rfl⟩
     refine ⟨p.append q, ?_⟩
-    simpa using fkRectWalkWinding_append R p q
+    exact fkRectWalkWinding_append R p q
   neg_mem' := by
     rintro u ⟨p, rfl⟩
     refine ⟨p.reverse, ?_⟩
-    simpa using fkRectWalkWinding_reverse R p
+    exact fkRectWalkWinding_reverse R p
 
 end
 end StatMech.FrontierD

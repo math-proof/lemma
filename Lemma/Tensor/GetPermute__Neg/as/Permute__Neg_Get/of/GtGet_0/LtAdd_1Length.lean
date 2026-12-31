@@ -193,7 +193,7 @@ private lemma main
                 simp [show (i - d + d) = i by omega]
                 simp [Permute__Neg.eq.Append_AppendRotateDropTake] at h_q'_div h_r'_mod
                 simp [Mul_Mul.eq.MulMul] at h_q'_div h_r'_mod
-                rw [DivAddMul.eq.Add_Div.of.Ne_0 (by omega)] at h_q'_div
+                rw [DivAddMul.eq.Add_Div.Ne_0 (by omega)] at h_q'_div
                 simp only [ProdRotate.eq.Prod] at h_qₐ_div h_rₐ_mod h_qₑ_div h_rₑ_mod h_q'_div h_q' h_q
                 simp [h_q'_div] at h_qₑ_div h_rₑ_mod
                 rw [MulMul.eq.Mul_Mul] at h_qₑ_div h_rₑ_mod
@@ -202,7 +202,7 @@ private lemma main
                 rw [ProdTail.eq.MulProdTakeTail (s.take (i + 1 + 1)) (i - d)]
                 rw [Mul_Mul.eq.MulMul]
                 simp [show (i - d + 1) = i + 1 - d by omega]
-                rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)]
+                rw [DivAddMul.eq.Add_Div.Ne_0 (by grind)]
                 simp [MulAdd.eq.AddMulS]
                 simp [MulMul.eq.Mul_Mul]
                 rw [← ProdTail.eq.MulProdTakeTailTake_Add_1_MulProdSDrop.Ge h_d]
@@ -489,7 +489,7 @@ private lemma ndarray
           simp [show (i - d + d) = i by omega]
           simp [Permute__Neg.eq.Append_AppendRotateDropTake] at h_q'_div h_r'_mod
           simp [Mul_Mul.eq.MulMul] at h_q'_div h_r'_mod
-          rw [DivAddMul.eq.Add_Div.of.Ne_0 (by omega)] at h_q'_div
+          rw [DivAddMul.eq.Add_Div.Ne_0 (by omega)] at h_q'_div
           simp only [ProdRotate.eq.Prod] at h_qₐ_div h_rₐ_mod h_qₑ_div h_rₑ_mod h_q'_div h_q' h_q
           simp [h_q'_div] at h_qₑ_div h_rₑ_mod
           rw [MulMul.eq.Mul_Mul] at h_qₑ_div h_rₑ_mod
@@ -498,7 +498,7 @@ private lemma ndarray
           rw [ProdTail.eq.MulProdTakeTail (s.take (i + 1 + 1)) (i - d)]
           rw [Mul_Mul.eq.MulMul]
           simp [show (i - d + 1) = i + 1 - d by omega]
-          rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)]
+          rw [DivAddMul.eq.Add_Div.Ne_0 (by grind)]
           simp [MulAdd.eq.AddMulS]
           simp [MulMul.eq.Mul_Mul]
           rw [← ProdTail.eq.MulProdTakeTailTake_Add_1_MulProdSDrop.Ge h_d]

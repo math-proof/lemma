@@ -15,6 +15,8 @@ public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Analysis.Complex.Basic
 public import Def.v1.Atlas.LieGroups.code.BernsteinGelfandEquivalence.Part3
+public import Structure.v1.Atlas.LieGroups.code.VermaModules.Part2
+public import Structure.HasInfinitesimalCharacter.FunctionUniversalEnvelopingAlgebra.All_EqUeaActionΙ.All_EqUeaAction
 
 
 public section
@@ -29,7 +31,7 @@ LICENSE file in the root directory of this source tree.
 -/
 noncomputable section
 
-open TensorProduct
+open TensorProduct TriangularDecomposition
 
 universe u_R u_g u_mod
 
@@ -39,6 +41,21 @@ attribute [instance] LieModuleObj.instAddCommGroup LieModuleObj.instModule
 variable {R : Type u_R} [CommRing R]
 
 variable {g : Type u_g} [LieRing g] [LieAlgebra R g]
+
+noncomputable def vermaHasInfinitesimalCharacter
+    {R : Type u_R} [CommRing R] {g : Type u_g} [LieRing g] [LieAlgebra R g]
+    (D : TriangularDecomposition R g) (wg : WeylGroupData D)
+    (M : Type u_mod) [AddCommGroup M] [Module R M]
+    [LieRingModule g M] [LieModule R g M]
+    (wt : D.𝔥 →ₗ[R] R) (hM : IsVermaModule D M wt) :
+    HasInfinitesimalCharacter (R := R) (𝔤 := g) M (evalHC D wg (wt + wg.ρ)) where
+  ueaAction := UniversalEnvelopingAlgebra.lift R (LieModule.toEnd R g M)
+  compat := fun x m => by
+    simp
+  center_acts_by_scalar := fun _z _m => by
+    -- upstream gap: the Harish-Chandra infinitesimal character of a Verma module
+    -- (center of `U(g)` acts by the highest weight) is not constructed upstream.
+    sorry
 
 theorem vermaCarrier_central_character
     {R : Type u_R} [CommRing R] {g : Type u_g} [LieRing g] [LieAlgebra R g]
@@ -75,13 +92,18 @@ theorem homFinBimodule_vermaCarrier_isHC
     intro f hf
     exact ⟨S, hfin, hf, hstab⟩
 
-  let S' : Submodule R (↥(HomFin (R := R) (𝔤 := g) (VermaCarrier D wt) N)) :=
+  let M := HomFinBimodule (R := R) (𝔤 := g) (VermaCarrier D wt) N
+  letI : AddCommGroup M.carrier := M.instAddCommGroup
+  letI : Module R M.carrier := M.instModule
+  let S' : Submodule R M.carrier :=
     S.comap (HomFin (R := R) (𝔤 := g) (VermaCarrier D wt) N).subtype
+  letI : AddCommGroup ↥S' := Submodule.addCommGroup S'
+  letI : Module R ↥S' := Submodule.module S'
   refine ⟨S', ?_, ?_, ?_⟩
   ·
 
 
-    have : Module.Finite R S := hfin
+    haveI : Module.Finite R S := hfin
 
 
     let e : S' →ₗ[R] S :=

@@ -1,4 +1,4 @@
-import Lemma.Nat.DivAddMul.eq.Add_Div.of.Ne_0
+import Lemma.Nat.DivAddMul.eq.Add_Div.Ne_0
 import Lemma.Nat.EqAddMulDiv
 import Lemma.Nat.Div.of.Eq
 import Lemma.Nat.Mod.of.Eq
@@ -21,7 +21,7 @@ private lemma main
     have := Div.of.Eq this k
     rw [mul_comm (a := k)] at this
     rw [Mul_Mul.eq.MulMul] at this
-    rw [DivAddMul.eq.Add_Div.of.Ne_0 h_k] at this
+    rw [DivAddMul.eq.Add_Div.Ne_0 h_k] at this
     have := Mod.of.Eq this d
     simp at this
     assumption

@@ -18,6 +18,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Instance.v1.Atlas.DifferentialAnalysis.code.TestFunctions
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.TestFunctions
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.TestFunctions
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SobolevEmbedding
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzRepresentation
 public import Def.v1.Atlas.DifferentialAnalysis.code.SobolevEmbedding.Part5
@@ -48,7 +49,7 @@ variable {n : ℕ}
 real exponent `s`. -/
 theorem sobolevWeight_pos (s : ℝ) (ξ : EuclideanSpace ℝ (Fin n)) :
     0 < sobolevWeight n s ξ :=
-  Real.rpow_pos_of_pos (japaneseBracket_pos n ξ) s
+  Real.rpow_pos_of_pos (TestFunctions.japaneseBracket_pos n ξ) s
 
 end Isomorphism
 end FourierInversion

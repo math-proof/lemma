@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.EqSt_0.of.NotInfinitesimal.Infinitesimal
+import Lemma.Hyperreal.EqStdPartDiv.NotInfinitesimal.Infinitesimal
 import Lemma.Hyperreal.Infinite.is.InfiniteAdd
 import Lemma.Hyperreal.NotInfiniteDiv.of.StAddDivS.ne.Zero
 import Lemma.Hyperreal.NotInfiniteInv.of.Infinite
@@ -26,7 +26,7 @@ private lemma main
   have h_a_ne_0 := Ne_0.of.NotInfinitesimal h_a
   have h_b_ne_0 := Ne_0.of.NotInfinitesimal h_b
   rw [Div_AddAddSquareS.eq.Div_Add_AddDivS.of.Ne_0.Ne_0 h_a_ne_0 h_b_ne_0] at h
-  have h_ab := InfiniteMul.of.Infinite.NotInfinitesimal h_a_inf h_b
+  have h_ab := InfiniteMul.Infinite.NotInfinitesimal h_a_inf h_b
   have h_ab := InfinitesimalInv.of.Infinite h_ab
   have h_eq_add_st : stdPart ((a * b)⁻¹ + 2) = 2 := by
     rw [show (2 : ℝ*) = (2 : ℝ) by rfl]
@@ -68,7 +68,7 @@ private lemma main
       assumption
     ·
       by_contra h_inf
-      have h_inf := InfiniteAdd.of.Infinite.NotInfinite (NotInfinite.of.Infinitesimal h_ab) h_inf
+      have h_inf := InfiniteAdd.Infinite.NotInfinite (NotInfinite.of.Infinitesimal h_ab) h_inf
       have := EqStdPart_0 h_inf
       linarith
   ·
@@ -77,7 +77,7 @@ private lemma main
   ·
     by_contra h_eps
     have h_ne_eps := NotInfinitesimal.of.NeSt_0 (by linarith)
-    linarith [EqSt_0.of.NotInfinitesimal.Infinitesimal h_ne_eps h_eps]
+    linarith [EqStdPartDiv.NotInfinitesimal.Infinitesimal h_ne_eps h_eps]
 
 
 -- created on 2025-12-20

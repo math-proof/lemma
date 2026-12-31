@@ -1,5 +1,5 @@
 import Lemma.Bool.Ne.is.NotEq
-import Lemma.Nat.Ge.of.Ge.Ge
+import Lemma.Nat.Ge.Ge.Ge
 import Lemma.Nat.LeAdd_1.of.Lt
 import Lemma.Nat.Lt.is.Le.Ne
 import Lemma.Finset.Le.In_Ico
@@ -29,7 +29,7 @@ private lemma main
     ·
       apply In_Ico.of.Le.Lt
       ·
-        apply Ge.of.Ge.Ge h_i
+        apply Ge.Ge.Ge h_i
         simp
       ·
         apply Lt.In_Ico h_t

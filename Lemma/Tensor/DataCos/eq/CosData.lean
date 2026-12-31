@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Cos
+import Def.Tensor.Tensor
 import Instance.Data.Fin.Trigonometric
 import Instance.Data.Tensor.Cos
 import Instance.Data.Vector.Functions

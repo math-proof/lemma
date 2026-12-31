@@ -1,15 +1,15 @@
-import Lemma.List.EqLengthGetSlicedIndices'.of.LeSubAddMul.GtSubAddMul
-open List
+import Lemma.Fin.EqLengthSlicedIndices'.LeAddMul.GtAddS
+open List Fin
 
 
 private lemma sliced_indices'_congr_start
-  {stop N step start start' : ℕ}
-  (h_eq : start = start')
-  (h_gt : start > stop)
-  (h_le : start ≤ N)
-  (h_step : step > 0) :
+  {h₀ N h₁ h₂ h₃ : ℕ}
+  (h_eq : h₂ = h₃)
+  (h_gt : h₂ > h₀)
+  (h_le : h₂ ≤ N)
+  (h_step : h₁ > 0) :
   Nat.sliced_indices' h_gt h_le h_step =
-    Nat.sliced_indices' (start := start') (h_eq ▸ h_gt) (h_eq ▸ h_le) h_step := by
+    Nat.sliced_indices' (h₂ := h₃) (h_eq ▸ h_gt) (h_eq ▸ h_le) h_step := by
   cases h_eq
   rfl
 
@@ -23,7 +23,7 @@ private lemma main
   (h_i : i < n) :
 -- imply
   (Nat.sliced_indices' h_stop h_start (Nat.Gt_0 j'))[i]'(by
-    rw [EqLengthGetSlicedIndices'.of.LeSubAddMul.GtSubAddMul h_stop h_start]
+    rw [EqLengthSlicedIndices'.LeAddMul.GtAddS h_stop h_start]
     exact h_i) = (n - i) * d + j - 1 := by
 -- proof
   induction n generalizing i j with
@@ -58,8 +58,8 @@ private lemma main
           have hlists :
               Nat.sliced_indices' h_rec hle' (Nat.Gt_0 j') =
                 Nat.sliced_indices' h_stop' h_start' (Nat.Gt_0 j') := by
-            rw [sliced_indices'_congr_start (start := (n + 1) * d + j - d)
-              (start' := n * d + j) h_start_eq]
+            rw [sliced_indices'_congr_start (h₂ := (n + 1) * d + j - d)
+              (h₃ := n * d + j) h_start_eq]
           have hidx' : i < (Nat.sliced_indices' h_stop' h_start' (Nat.Gt_0 j')).length := by
             rw [← hlists]; exact hidx
           have : ((Nat.sliced_indices' h_rec hle' (Nat.Gt_0 j')).get ⟨i, hidx⟩ : ℕ) =

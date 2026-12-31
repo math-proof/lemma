@@ -3,7 +3,7 @@ import Lemma.Nat.LeSubSMul.of.Le
 import Lemma.Nat.Sub_Add.eq.SubSub
 import Lemma.Nat.AddAdd
 import Lemma.Nat.Mul2.eq.Add
-import Lemma.Nat.EqAdd.of.Eq_Sub.Le
+import Lemma.Nat.EqAdd.Le.Eq_Sub
 import Lemma.Int.AddSub.eq.SubAdd
 import Lemma.Nat.SubAdd.eq.AddSub.of.Ge
 import Lemma.Nat.SubMul.eq.MulSub_1
@@ -52,7 +52,7 @@ private lemma mpr
       norm_num
       rw [AddAdd.comm]
       rw [Add.eq.Mul2]
-      rw [EqAdd.of.Eq_Sub.Le]
+      rw [EqAdd.Le.Eq_Sub]
       ·
         rw [SubAdd.eq.AddSub.of.Ge]
         ·
@@ -64,7 +64,7 @@ private lemma mpr
             repeat rw [SubSub.eq.Sub_Add]
             norm_num
             rw [Mul_Add.eq.AddMulS]
-            rw [EqAdd.of.Eq_Sub.Le.left]
+            rw [EqAdd.Le.Eq_Sub.left]
             ·
               rw [SubAdd.eq.AddSub.of.Ge]
               ·
@@ -75,7 +75,7 @@ private lemma mpr
                   repeat rw [SubSub.eq.Sub_Add]
                   norm_num
                   rw [AddAdd.eq.Add_Add]
-                  apply Eq_Add.of.EqSub.Le.left
+                  apply Eq_Add.Le.EqSub.left
                   ·
                     rw [SubMul.eq.MulSub_1]
                     norm_num

@@ -5,7 +5,9 @@ import Lemma.Vector.SumSoftmax.eq.One
 import Lemma.Tensor.EqGet1_1
 import Lemma.Tensor.GetSum.as.SumGet.of.GtGet_0.Gt_0.GtLength
 import Lemma.Tensor.GetSoftmax.eq.SoftmaxGet.of.GtGet_0.Gt_0.GtLength
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Init.Data.List.Nat.Prod

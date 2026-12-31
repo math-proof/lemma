@@ -23,7 +23,7 @@ private lemma main
       simpa
     ·
       apply GtInv_0.of.Gt_0
-      apply Gt.of.Gt.Gt h
+      apply Gt.Gt.Gt h
       simpa
     ·
       simpa

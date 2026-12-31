@@ -5,7 +5,7 @@ open scoped Matrix
 
 /--
 2D rotary position encoding of one token. Token `k` sits at row `r[k]` and column `c[k]`, and `(θ[a][b]).rotary` is the half-split rotary matrix of that grid point, as in
-[the 2D attention identity](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.rotary2d).
+[the 2D attention identity](?lemma=Matrix.MulSoftmaxMul_TGetDotGet_Slice_T.eq.Stack_DivSumS.rotary2d).
 
 Applying that matrix is the plane rotation of one vector, as in
 [the half-split identity](?lemma=Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend): the first half mixes with the negated second half through `sin`, and the second half mixes with the first. Planes are `(j, j + d)` with `d = d^r + d^c`.

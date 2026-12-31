@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.MapTake.eq.Replicate.of.GeLength.All_Eq
+public import Lemma.List.Map_Length.eq.Replicate.GeLength.All_EqLength
 open List
 public section
 
@@ -16,7 +16,7 @@ private lemma main
   (s.take i).flatten.length = i * n := by
 -- proof
   rw [List.length_flatten]
-  rw [MapTake.eq.Replicate.of.GeLength.All_Eq (by assumption) (by assumption), List.sum_replicate]
+  rw [Map_Length.eq.Replicate.GeLength.All_EqLength (by assumption) (by assumption), List.sum_replicate]
   rfl
 
 

@@ -1115,10 +1115,16 @@ function locatePublishedSource(published, leanFile) {
   return null;
 }
 
-function pruneDestination(source, module, dryRun) {
+export function pruneDestination(source, module, dryRun) {
+  if (dryRun) {
+    // Compile-verified pruning spawns `lake env lean` for every candidate
+    // header; a preview must not hold `/tmp/lean-build.lock` or write probes.
+    console.log('dry-run: skipping compile-based import pruning for ' + module);
+    return source;
+  }
   const result = minimizeImportsCompiled(source, { module });
   if (!result.verified) console.warn('warning: could not verify ' + module + ', keeping its imports');
-  if (result.pruned) console.log((dryRun ? 'would prune ' : 'pruning ') + module + ': ' + result.removed.join(', '));
+  if (result.pruned) console.log('pruning ' + module + ': ' + result.removed.join(', '));
   return result.source;
 }
 

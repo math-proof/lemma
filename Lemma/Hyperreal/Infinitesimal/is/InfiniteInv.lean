@@ -1,6 +1,6 @@
 import Lemma.Hyperreal.Infinite.is.All_GtAbs
 import Lemma.Hyperreal.Infinitesimal.is.All_LtAbs
-import Lemma.Nat.Gt.of.Gt.Gt
+import Lemma.Nat.Gt.Gt.Gt
 import Lemma.Rat.GtInv_0.is.Gt_0
 import Lemma.Rat.LtInvS.is.Gt.of.Gt_0.Gt_0
 open Hyperreal Nat Rat
@@ -50,7 +50,7 @@ private lemma main
       simpa
     .
       apply Gt_0.of.GtInv_0
-      apply Gt.of.Gt.Gt h
+      apply Gt.Gt.Gt h
       simpa
     .
       simpa

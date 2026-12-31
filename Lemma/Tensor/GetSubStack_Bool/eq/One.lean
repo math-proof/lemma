@@ -75,7 +75,7 @@ private lemma ndarray
       apply Fin.ext
       exact Nat.lt_one_iff.mp (by simpa [List.tail_cons] using k.isLt)
     subst k
-    simp [hsub, NDArray.get, NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Fin.divNat, Fin.modNat, List.tail_cons, List.prod_cons,
+    simp [hsub, NDArray.get, NDArray.toVector, NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Fin.divNat, Fin.modNat, List.tail_cons, List.prod_cons,
       List.prod_nil, hdiv, Nat.mod_eq_of_lt j.isLt, hone, hcast, h]
   ·
     apply congrArg NDArray.mk
@@ -84,9 +84,9 @@ private lemma ndarray
       apply Fin.ext
       exact Nat.lt_one_iff.mp (by simpa [List.tail_cons] using k.isLt)
     subst k
-    simp [hsub, NDArray.get, NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Fin.divNat, Fin.modNat, List.tail_cons, List.prod_cons,
+    simp [hsub, NDArray.get, NDArray.toVector, NDArray.Stack, NDArray.OfVector, Function.flatten, Function.map, finProdFinEquiv, Fin.divNat, Fin.modNat, List.tail_cons, List.prod_cons,
       List.prod_nil, hdiv, Nat.mod_eq_of_lt j.isLt, hone, hone0, hcast, h]
 
 
 -- created on 2025-12-23
--- updated on 2026-12-28
+-- updated on 2026-12-31

@@ -13,7 +13,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.BlowupAtPoint
 open Polynomial AlgebraicGeometry
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Prop34BlowupProperties.lean -/
 /-

@@ -1,4 +1,4 @@
-import Lemma.Nat.Ge.of.Ge.Ge
+import Lemma.Nat.Ge.Ge.Ge
 import Lemma.Set.In_Iic.is.Le
 open Set Nat
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   x ≥ z := by
 -- proof
-  apply Ge.of.Ge.Ge hxy
+  apply Ge.Ge.Ge hxy
   exact ge_iff_le.mpr (Le.of.In_Iic hz)
 
 

@@ -1,5 +1,5 @@
 module
-public import Def.Data.Tensor.Defs
+public import Def.Tensor.Nat
 
 
 @[path]

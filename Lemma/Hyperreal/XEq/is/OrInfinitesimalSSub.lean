@@ -1,7 +1,8 @@
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.NotInfiniteDiv.of.InfinitesimalSubAddDivS.NotInfinitesimal
-import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalSub.Infinitesimal
-import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalSubAddDivS.Infinitesimal
+import Lemma.Hyperreal.Infinitesimal.InfinitesimalSub.Infinitesimal
+import Lemma.Hyperreal.Infinitesimal.Infinitesimal.InfinitesimalSub
+import Lemma.Hyperreal.Infinitesimal.InfinitesimalSubAddDivS.Infinitesimal
 import Lemma.Hyperreal.XEq.is.OrAndS
 import Lemma.Hyperreal.StAdd.eq.AddStS.of.NotInfinite.NotInfinite
 import Lemma.Rat.SubDiv.eq.DivSub.of.Ne_0
@@ -30,7 +31,7 @@ private lemma main
     right
     simp
     rw [show a / b + b / a - 2 = (a / b - 1) + (b / a - 1) by ring]
-    apply InfinitesimalAdd.of.Infinitesimal.Infinitesimal h_r
+    apply InfinitesimalAdd.Infinitesimal.Infinitesimal h_r
     have h_r := EqStdPart h_r
     rw [StDiv.eq.InvStInv] at h_r
     simp at h_r
@@ -43,12 +44,12 @@ private lemma main
       if h_b : b → 0 then
         simp [h_b]
       else
-        have := NotInfinitesimalSub.of.Infinitesimal.NotInfinitesimal h_a h_b
+        have := NotInfinitesimalSub.Infinitesimal.NotInfinitesimal h_a h_b
         contradiction
     else
       simp [h_a]
       if h_b : b → 0 then
-        have := NotInfinitesimalSub.of.NotInfinitesimal.Infinitesimal h_a h_b
+        have := NotInfinitesimalSub.NotInfinitesimal.Infinitesimal h_a h_b
         contradiction
       else
         rw [SubDiv.eq.DivSub.of.Ne_0 (by grind)]
@@ -60,13 +61,13 @@ private lemma main
       if h_b : b → 0 then
         simp [h_b]
       else
-        have := NotInfinitesimalSubAddDivS.of.NotInfinitesimal.Infinitesimal h_a h_b (d := 2)
+        have := NotInfinitesimalSubAddDivS.NotInfinitesimal.Infinitesimal h_a h_b (d := 2)
         contradiction
     else
       simp [h_a]
       if h_b : b → 0 then
         rw [Add.comm] at h
-        have := NotInfinitesimalSubAddDivS.of.NotInfinitesimal.Infinitesimal h_b h_a (d := 2)
+        have := NotInfinitesimalSubAddDivS.NotInfinitesimal.Infinitesimal h_b h_a (d := 2)
         contradiction
       else
         have h_st := EqStdPart h

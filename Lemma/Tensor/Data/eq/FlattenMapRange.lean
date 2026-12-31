@@ -1,4 +1,5 @@
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
 import Instance.Data.Tensor.Tensor
 import Lemma.Vector.EqFlattenUnflatten
 import Lemma.Nat.Eq_0.of.Le_0

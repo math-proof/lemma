@@ -4,7 +4,7 @@ import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGrap
 import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
 import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFourFunctions
-public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part2
+public import Instance.DecidablePred.LPReplicaRowGate
 open Finset
 open scoped symmDiff
 

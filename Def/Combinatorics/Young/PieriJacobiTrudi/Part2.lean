@@ -6,7 +6,7 @@ public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.Combinatorics.Young.LittlewoodRichardson.Part17
 public import Lemma.Matrix.LGV2
 public import Lemma.Nat.NPartition
-public import Instance.Combinatorics.Young.PieriJacobiTrudi.Part2
+public import Instance.Zero.NPartition.NPartition
 open Finset BigOperators Matrix MvPolynomial
 
 

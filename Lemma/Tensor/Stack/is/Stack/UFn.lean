@@ -5,14 +5,7 @@ import Def.FunctionFin_Tensor.Tensor_Cons
 open Tensor Bool
 
 
-/--
-attribute generated:
-- [path](?lemma=Tensor.Stack.is.Stack.UFn)
-- [comm](?lemma=Tensor.Stack.UFn.is.Stack)
-- [mp](?lemma=Tensor.Stack.UFn.of.Stack)
-- [mpr](?lemma=Tensor.Stack.of.Stack.UFn)
--/
-@[path, comm, mp, mpr]
+@[path]
 private lemma main
 -- given
   (n : ℕ)
@@ -23,7 +16,7 @@ private lemma main
   constructor
   ·
     intro h
-    let ⟨h_slice, h_n⟩ := Tensor.GetSlice.Get.of.Eq h
+    let ⟨h_slice, h_n⟩ := Iff.mp Eq.is.GetSlice.Get h
     constructor
     ·
       apply Eq.of.SEq
@@ -48,7 +41,7 @@ private lemma main
         simp [h₁]
       _ = [i < n + 1] g i := (Stack.eq.AppendStackS g).symm
 
-@[path, comm, mp, mpr]
+@[path]
 private lemma ndarray
 -- given
   (n : ℕ)
@@ -59,7 +52,7 @@ private lemma ndarray
   constructor
   ·
     intro h
-    let ⟨h_slice, h_n⟩ := Tensor.GetSlice.Get.of.Eq.ndarray h
+    let ⟨h_slice, h_n⟩ := Iff.mp Eq.is.GetSlice.Get.ndarray h
     constructor
     ·
       apply Eq.of.SEq
@@ -88,4 +81,4 @@ private lemma ndarray
 
 
 -- created on 2019-05-01
--- updated on 2026-12-24
+-- updated on 2026-12-31

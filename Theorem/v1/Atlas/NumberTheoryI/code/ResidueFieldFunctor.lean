@@ -68,11 +68,11 @@ lemma dvr_ker_algebraMap_absurd
   have hintegral : Algebra.IsIntegral (IsLocalRing.ResidueField A) B := by
     constructor; intro b
     obtain ⟨p, hp_monic, hp_eval⟩ := (Algebra.IsIntegral.of_finite A B).isIntegral b
-    refine ⟨p.map (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A)), hp_monic.map _, ?_⟩
+    refine ⟨p.map (IsLocalRing.residue A), hp_monic.map _, ?_⟩
     show Polynomial.eval₂ f b
-      (p.map (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))) = 0
+      (p.map (IsLocalRing.residue A)) = 0
     rw [Polynomial.eval₂_map]
-    have : f.comp (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A)) = algebraMap A B := by
+    have : f.comp (IsLocalRing.residue A) = algebraMap A B := by
       ext a; exact hf_comp a
     rw [this]; exact hp_eval
   exact hDVR_B.not_isField B
@@ -92,8 +92,7 @@ variable {B₂ : Type*} [CommRing B₂] [IsDomain B₂] [IsDiscreteValuationRing
 
 omit [HenselianLocalRing A] [IsLocalHom (algebraMap A B₁)] [Module.Finite A B₁] in
 lemma algHom_dvr_isLocalHom (φ : B₁ →ₐ[A] B₂) : IsLocalHom φ.toRingHom := by
-
-  apply ((local_hom_TFAE φ.toRingHom).out 3 0).mp
+  refine IsLocalHom.mk ?_
 
   have hP_prime : ((maximalIdeal B₂).comap φ.toRingHom).IsPrime :=
     Ideal.comap_isPrime φ.toRingHom (maximalIdeal B₂)
@@ -120,7 +119,16 @@ lemma algHom_dvr_isLocalHom (φ : B₁ →ₐ[A] B₂) : IsLocalHom φ.toRingHom
   have hP_max : ((maximalIdeal B₂).comap φ.toRingHom).IsMaximal :=
     @IsPrime.to_maximal_ideal B₁ _ _ _ _ hP_prime hP_ne_bot
 
-  exact (IsLocalRing.eq_maximalIdeal hP_max) ▸ le_refl _
+  have hcomap : (maximalIdeal B₂).comap φ.toRingHom = maximalIdeal B₁ :=
+    IsLocalRing.eq_maximalIdeal hP_max
+  intro a ha
+  by_contra hnot
+  have ha_mem : a ∈ maximalIdeal B₁ :=
+    (IsLocalRing.mem_maximalIdeal a).2 (mem_nonunits_iff.mpr hnot)
+  have hφa_mem : φ.toRingHom a ∈ maximalIdeal B₂ := by
+    change a ∈ (maximalIdeal B₂).comap φ.toRingHom
+    rwa [hcomap]
+  exact (mem_nonunits_iff.mp ((IsLocalRing.mem_maximalIdeal (φ.toRingHom a)).1 hφa_mem)) ha
 
 end ResidueFieldFunctor
 end HenselRoots

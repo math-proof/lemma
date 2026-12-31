@@ -13,14 +13,14 @@ private lemma main
 -- imply
   a / x ≈ b / y := by
 -- proof
-  have h_not_x := NotInfinitesimal.of.NotInfinitesimal.XEq h₁ h_not_y
+  have h_not_x := NotInfinitesimal.of.NotInfinitesimal h₁ h_not_y
   if hb : b → 0 then
     apply XEq.of.OrAndS
     left
     constructor
     ·
       exact InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
-        (Infinitesimal.of.Infinitesimal.XEq h₀.symm hb) h_not_x
+        (Infinitesimal.of.Infinitesimal h₀.symm hb) h_not_x
     ·
       exact InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hb h_not_y
   else
@@ -28,7 +28,7 @@ private lemma main
     have hx0 := Ne_0.of.NotInfinitesimal h_not_x
     have hy0 := Ne_0.of.NotInfinitesimal h_not_y
     have h_cross := XEqMulS.of.XEq.XEq.Imp_XEqInvS.Imp_XEqInvS
-      (fun _ => XEqInvS.of.XEq.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal.XEq h₀ hb) h₀)
+      (fun _ => XEqInvS.of.XEq.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal h₀ hb) h₀)
       (fun _ => XEqInvS.of.XEq.NotInfinitesimal h_not_y h₁.symm)
       h₀ h₁.symm
     if h_by : (b / y) → 0 then
@@ -37,15 +37,15 @@ private lemma main
       ·
         exfalso
         apply hb
-        apply Infinitesimal.of.Infinitesimal.XEq h₀
+        apply Infinitesimal.of.Infinitesimal h₀
         by_contra h_a
-        exact NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a h_not_y hay
+        exact NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal h_a h_not_y hay
       ·
         constructor
         ·
           rw [show a / x = a * y / (b * x) * (b / y) by field_simp [hx0, hy0, hb0]]
           rw [show a * y / (b * x) * (b / y) = (a * y / (b * x) - 1) * (b / y) + (b / y) by ring]
-          apply InfinitesimalAdd.of.Infinitesimal.Infinitesimal
+          apply InfinitesimalAdd.Infinitesimal.Infinitesimal
           ·
             apply InfinitesimalMul.of.Infinitesimal.NotInfinite hr
             intro h_infty
@@ -60,9 +60,9 @@ private lemma main
       ·
         exfalso
         apply hb
-        apply Infinitesimal.of.Infinitesimal.XEq h₀
+        apply Infinitesimal.of.Infinitesimal h₀
         by_contra h_a
-        exact NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a h_not_y hay
+        exact NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal h_a h_not_y hay
       ·
         right
         constructor

@@ -35,7 +35,7 @@
           <!-- Search editor body (its tab lives in the shared tab strip) -->
           <SearchEditor v-if="activeSearchEditor" />
           <template v-else-if="selected">
-          <!-- file with no git changes: plain single editor (editable).
+          <!-- Single editor for worktree files and one-sided Git snapshots.
                The breadcrumb path bar lives inside each editor. -->
           <CodeEditor v-if="isPlainFile" />
           <GitDiffEditor v-else :ref="$refs.GitDiffEditor" />
@@ -119,22 +119,19 @@ function editorTabKey(tab) {
 	return tab.kind === 'search' ? `search:${tab.id}` : `${tab.kind}:${tab.path}`;
 }
 
-/* Rebuild the old side of a single-file unified diff. Parsed from the raw diff
-   because the server's row parser treats any line starting with `--- ` as a
-   file header — but a deleted Lean comment line (`-- foo` → `--- foo`) starts
-   the same way and would be silently dropped. */
-function oldTextFromUnifiedDiff(raw) {
+/* Single-sided patches contain the entire file. Only skip headers before
+   the hunk, since a Lean comment can itself produce a "--- " patch line. */
+function snapshotFromDiff(raw, prefix) {
 	const out = [];
-	let inHeader = false;
+	let inHunk = false;
+	let newline = true;
 	for (const line of String(raw || '').split('\n')) {
-		if (line.startsWith('diff --git ')) { inHeader = true; continue; }
-		if (line.startsWith('@@')) { inHeader = false; continue; }
-		if (inHeader) continue; // diff/index/---/+++/mode headers
-		if (line.startsWith('\\')) continue; // "\ No newline at end of file"
-		if (line.startsWith('+')) continue;
-		if (line.startsWith('-') || line.startsWith(' ')) out.push(line.slice(1));
+		if (line.startsWith('@@')) { inHunk = true; continue; }
+		if (!inHunk) continue;
+		if (line.startsWith('\\')) newline = false;
+		if (line.startsWith(prefix)) out.push(line.slice(1));
 	}
-	return out.length ? out.join('\n') + '\n' : '';
+	return out.join('\n') + (out.length && newline ? '\n' : '');
 }
 
 const self = new Vue({
@@ -302,9 +299,10 @@ const self = new Vue({
 		canEditRight() {
 			return !this.readOnly && !!this.selected && !this.selected.staged && !this.selectedDeleted;
 		},
-		/* A file with no git changes is opened as a plain single editor, not a diff. */
+		/* Keep the Index tab identity even when there is no HEAD pane. */
 		isPlainFile() {
-			return !!(this.selected && this.selected.plain);
+			return !!(this.selected?.plain || (this.selected?.staged &&
+				this.diff?.path === this.selected.path && this.diff.indexAddition));
 		},
 		/* A file outside the repo (e.g. a Lean toolchain source under ~/.elan):
 		   opened read-only through the external-file endpoint. */
@@ -514,7 +512,7 @@ const self = new Vue({
 						const { data } = await axios.get('api/git/diff.json', {
 							params: { path: this.selected.path, staged: this.selected.staged ? 1 : 0 },
 						});
-						text = oldTextFromUnifiedDiff(data && data.raw);
+						text = snapshotFromDiff(data && data.raw, '-');
 					} else if (this.isExternalFile) {
 						// Outside the repo (Lean toolchain sources): a read-only
 						// endpoint serves the absolute path; there is no git diff.
@@ -571,15 +569,23 @@ const self = new Vue({
 				}
 				return;
 			}
+			const selection = this.selected;
 			try {
 				const { data } = await axios.get('api/git/diff.json', {
-					params: { path: this.selected.path, staged: this.selected.staged ? 1 : 0 },
+					params: { path: selection.path, staged: selection.staged ? 1 : 0 },
 				});
+				if (this.selected !== selection) return;
+				if (selection.staged && data.ok && !data.binary && /^new file mode /m.test(data.raw)) {
+					data.indexAddition = true;
+					this.plainText = this.plainOriginal = snapshotFromDiff(data.raw, '+');
+					this.cursorOffset = this.cursorSelectionEnd = 0;
+				}
 				this.diff = data;
 			} catch (e) {
+				if (this.selected !== selection) return;
 				this.diff = { ok: false, error: String(e?.message || e) };
 			} finally {
-				this.diffLoading = false;
+				if (this.selected === selection) this.diffLoading = false;
 			}
 		},
 
@@ -1218,7 +1224,7 @@ const self = new Vue({
 			return true;
 		},
 		async saveFile() {
-			if (this.readOnly) return;
+			if (this.readOnly || this.selected?.staged || this.selectedDeleted) return;
 			if (this.saving) return;
 			// External files (toolchain sources) are read-only.
 			if (this.isExternalFile) return;

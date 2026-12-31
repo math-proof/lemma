@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.HexW1ExitGeom.Part5
 public import Structure.StatisticalMechanics.Code.Universality.HexReturnUniqueness
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/HexReturnUniqueness.lean -/
 /-

@@ -6,7 +6,10 @@ public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.Combinatorics.Young.LittlewoodRichardson.Part17
 public import Lemma.Matrix.LGV2
 public import Lemma.Nat.NPartition
-public import Instance.Combinatorics.Young.PieriJacobiTrudi.Part5
+public import Instance.Decidable.IsHorizontalStrip
+public import Instance.Decidable.IsVerticalStrip
+public import Instance.Decidable.IsHorizontalNStrip
+public import Instance.Decidable.IsVerticalNStrip
 open Finset BigOperators Matrix MvPolynomial
 
 

@@ -6,7 +6,7 @@ import Lemma.List.ProdDropLast.eq.DivProd_Get_SubLength_1.GtGet_SubLength_10.GtL
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.List.TailRotate.eq.DropLast.of.GtLength_0
 import Lemma.Nat.DivMod_Mul.eq.ModDiv
-import Lemma.Nat.EqDivAddMul.of.Lt
+import Lemma.Nat.EqDivAddMul.Lt
 import Lemma.Nat.EqDiv_Div.of.Ne_0.Dvd
 import Lemma.Nat.Mul.ne.Zero.of.Ne_0.Ne_0
 import Lemma.Tensor.DataGet.as.GetSplitAtData.of.GtLength_0
@@ -141,7 +141,7 @@ private lemma main
                 rw [ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
                 rw [Prod.eq.MulProdDropLast_Get_SubLength_1.GtLength_0 (by grind) (s := s)]
                 simp [DivMod_Mul.eq.ModDiv]
-                rw [EqDivAddMul.of.Lt (by grind)]
+                rw [EqDivAddMul.Lt (by grind)]
                 repeat rw [EqMod.of.Lt (by grind)]
               ·
                 simp
@@ -320,10 +320,10 @@ private lemma ndarray
             rw [ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
             rw [Prod.eq.MulProdDropLast_Get_SubLength_1.GtLength_0 (by grind) (s := s)]
             simp [DivMod_Mul.eq.ModDiv]
-            rw [EqDivAddMul.of.Lt (by grind)]
+            rw [EqDivAddMul.Lt (by grind)]
             repeat rw [EqMod.of.Lt (by grind)]
           · simp
 
 
 -- created on 2026-04-08
--- updated on 2026-12-20
+-- updated on 2026-12-31

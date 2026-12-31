@@ -1,6 +1,6 @@
-import Lemma.Nat.AddMul.lt.Mul.of.Lt
+import Lemma.Fin.AddMul.lt.Mul.Lt
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul
-open Vector Nat
+open Vector Nat Fin
 
 
 @[path]
@@ -10,7 +10,7 @@ private lemma main
   (v : List.Vector α (m * n))
   (j : Fin n) :
 -- imply
-  have := AddMul.lt.Mul.of.Lt h j
+  have := AddMul.lt.Mul.Lt h j
   v[i * n + j] = v.unflatten[i, j] := by
 -- proof
   let i : Fin m := ⟨i, h⟩
@@ -25,7 +25,7 @@ private lemma Fun
   (v : Fin (m * n) → α)
   (j : Fin n) :
 -- imply
-  have := AddMul.lt.Mul.of.Lt h j
+  have := AddMul.lt.Mul.Lt h j
   v[i * n + j] = v.unflatten[i][j] := by
 -- proof
   let i_fin : Fin m := ⟨i, h⟩

@@ -1,7 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part17
-public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part2
+public import Instance.Fintype.Ising.Brace
 open Finset
 open scoped symmDiff
 

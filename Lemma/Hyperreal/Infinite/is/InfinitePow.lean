@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.NotInfiniteMul.of.NotInfinite.NotInfinite
-import Lemma.Hyperreal.InfiniteMul.of.Infinite.Infinite
+import Lemma.Hyperreal.InfiniteMul.Infinite.Infinite
 open Hyperreal
 
 
@@ -34,7 +34,7 @@ private lemma main
         simp_all
       else
         have ih := ih h_n
-        apply InfiniteMul.of.Infinite.Infinite ih h
+        apply InfiniteMul.Infinite.Infinite ih h
   ·
     induction n with
     | zero =>

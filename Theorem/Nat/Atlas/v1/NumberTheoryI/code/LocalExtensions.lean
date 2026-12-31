@@ -11,7 +11,6 @@ public section
 /--
 [nakayama_local_ring_generators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem nakayama_local_ring_generators
   [CommRing R]
   [IsLocalRing R]
@@ -32,7 +31,6 @@ theorem nakayama_local_ring_generators
 /--
 [maximal_ideal_contains_image_of_finite_algebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem maximal_ideal_contains_image_of_finite_algebra
   [CommRing A]
   [IsLocalRing A]
@@ -59,17 +57,16 @@ theorem maximal_ideal_contains_image_of_finite_algebra
     obtain ⟨x, hx, y, hy, rfl⟩ := hb
     exact ⟨x, hx, y, hy, rfl⟩
   have hle := Submodule.le_of_le_smul_of_le_jacobson_bot Module.Finite.fg_top ?_ h_sub
-  · have : 𝔪 = ⊤ := by
-    rw [Ideal.eq_top_iff_one]
-    exact hle trivial
-    exact h𝔪.1.ne_top this
+  · have htop : 𝔪 = ⊤ := by
+      rw [Ideal.eq_top_iff_one]
+      exact hle trivial
+    exact h𝔪.1.ne_top htop
   · rw [IsLocalRing.jacobson_eq_maximalIdeal]
     exact bot_ne_top
 
 /--
 [Polynomial.comap_mapRingHom_bot_eq_map_C_ker](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem Polynomial.comap_mapRingHom_bot_eq_map_C_ker
   [CommRing A]
   {I : Ideal A} :
@@ -81,7 +78,6 @@ theorem Polynomial.comap_mapRingHom_bot_eq_map_C_ker
 /--
 [AdjoinRoot.maximal_ideal_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem AdjoinRoot.maximal_ideal_form
   [CommRing A]
   [IsLocalRing A]
@@ -97,7 +93,7 @@ theorem AdjoinRoot.maximal_ideal_form
   let pi : A →+* A ⧸ pp := Ideal.Quotient.mk pp
   letI : Field (A ⧸ pp) := Ideal.Quotient.field _
   let pB := Ideal.map (algebraMap A (AdjoinRoot g)) pp
-  have hpB_le : pB ≤ 𝔪 := maximal_ideal_contains_image_of_finite_algebra 𝔪
+  have hpB_le : pB ≤ 𝔪 := maximal_ideal_contains_image_of_finite_algebra (𝔪 := 𝔪)
   let MM := Ideal.comap (AdjoinRoot.mk g) 𝔪
   have hMM_max : MM.IsMaximal := Ideal.comap_isMaximal_of_surjective _ AdjoinRoot.mk_surjective
   have hker_mk : RingHom.ker (AdjoinRoot.mk g) ≤ MM := fun f hf =>
@@ -157,7 +153,6 @@ theorem AdjoinRoot.maximal_ideal_form
 /--
 [AdjoinRoot.is_maximal_of_irreducible_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem AdjoinRoot.is_maximal_of_irreducible_factor
   [CommRing A]
   [IsLocalRing A]
@@ -209,7 +204,6 @@ theorem AdjoinRoot.is_maximal_of_irreducible_factor
 /--
 [AdjoinRoot.maximal_ideal_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem AdjoinRoot.maximal_ideal_iff
   [CommRing A]
   [IsLocalRing A]
@@ -223,14 +217,13 @@ theorem AdjoinRoot.maximal_ideal_iff
   constructor
   · intro h𝔪
     haveI := h𝔪
-    exact AdjoinRoot.maximal_ideal_form g 𝔪
+    exact AdjoinRoot.maximal_ideal_form (g := g) (𝔪 := 𝔪)
   · rintro ⟨q, hirr, hdvd, rfl⟩
-    exact AdjoinRoot.is_maximal_of_irreducible_factor g q hirr hdvd
+    exact AdjoinRoot.is_maximal_of_irreducible_factor (g := g) (q := q) hirr hdvd
 
 /--
 [subalgebra_eq_top_of_mod_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem subalgebra_eq_top_of_mod_maximal
   [CommRing A]
   [IsLocalRing A]
@@ -253,7 +246,6 @@ theorem subalgebra_eq_top_of_mod_maximal
 /--
 [isDVRUnramified_isSeparable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem isDVRUnramified_isSeparable
   {A : Type*}
   [CommRing A]
@@ -290,7 +282,7 @@ theorem isDVRUnramified_isSeparable
     have hle : I ≤ IsLocalRing.maximalIdeal B := by
       rw [Ideal.map_le_iff_le_comap, IsLocalRing.maximalIdeal_comap]
     have hnotleq : ¬(I ≤ IsLocalRing.maximalIdeal B ^ 2) := by
-      rw [← Ideal.ramificationIdx_ne_one_iff hle]
+      rw [← Ideal.ramificationIdx'_ne_one_iff hle]
       simp [hunr.ramIdx_eq_one]
     have hIne : I ≠ ⊥ := fun h => hnotleq (h ▸ bot_le)
     obtain ⟨n, hn⟩ := exists_maximalIdeal_pow_eq_of_principal B
@@ -319,7 +311,6 @@ theorem isDVRUnramified_isSeparable
 /--
 [isDVRUnramified_implies_formallyUnramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem isDVRUnramified_implies_formallyUnramified
   {A : Type*}
   [CommRing A]
@@ -350,14 +341,13 @@ theorem isDVRUnramified_implies_formallyUnramified
 -- imply
   Algebra.FormallyUnramified K L := by
 -- proof
-  have hsep := isDVRUnramified_isSeparable A K B L hunr
+  haveI : Algebra.IsSeparable K L := isDVRUnramified_isSeparable hunr
   exact Algebra.FormallyUnramified.of_isSeparable K L
 set_option maxHeartbeats 999999 in
 
 /--
 [cyclotomic_dvr_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem cyclotomic_dvr_unramified
   {A : Type*}
   [CommRing A]
@@ -402,7 +392,7 @@ theorem cyclotomic_dvr_unramified
     haveI : PerfectField k := PerfectField.ofFinite
     haveI : Algebra.IsAlgebraic k l := Algebra.IsAlgebraic.of_finite k l
     exact Algebra.IsAlgebraic.isSeparable_of_perfectField
-  have hram : (IsLocalRing.maximalIdeal A).ramificationIdx
+  have hram : (IsLocalRing.maximalIdeal A).ramificationIdx'
     (IsLocalRing.maximalIdeal B) = 1 := by
     have hm_pos : 0 < m := by
       obtain _ | n := m
@@ -449,10 +439,10 @@ theorem cyclotomic_dvr_unramified
       obtain h0 | h1r := show ringChar k = 0 ∨ ringChar k = 1 by omega
       · rw [h0] at hd; simp at hd; rw [hd] at hm; simp [Nat.Coprime] at hm
         exact not_subsingleton k hm
-      · have : (1 : k) = 0 := by
-        have hc := @CharP.cast_eq_zero k _ (ringChar k) (ringChar.charP k)
-        rw [h1r] at hc; simp at hc
-        exact one_ne_zero this
+      · have h10 : (1 : k) = 0 := by
+          have hc := @CharP.cast_eq_zero k _ (ringChar k) (ringChar.charP k)
+          simpa [h1r] using hc
+        exact one_ne_zero h10
     have hdvd_bar : gbar ∣ X ^ m - C 1 := by
       have h1 := Polynomial.map_dvd (IsLocalRing.residue A) hdvd
       rwa [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X,
@@ -501,12 +491,12 @@ theorem cyclotomic_dvr_unramified
     set 𝔮 := IsLocalRing.maximalIdeal B
     haveI : 𝔮.LiesOver 𝔭 :=
       IsLocalRing.ResidueField.instLiesOverMaximalIdeal
-    have efn : 𝔭.ramificationIdx 𝔮 * 𝔭.inertiaDeg 𝔮 = Module.finrank K L :=
+    have efn : 𝔭.ramificationIdx' 𝔮 * 𝔭.inertiaDeg' 𝔮 = Module.finrank K L :=
       ramificationIdx_mul_inertiaDeg_of_isLocalRing B K L
         (IsDiscreteValuationRing.not_a_field A)
-    have f_eq : 𝔭.inertiaDeg 𝔮 = Module.finrank k l :=
+    have f_eq : 𝔭.inertiaDeg' 𝔮 = Module.finrank k l :=
       inertiaDeg_algebraMap 𝔭 𝔮
-    set e := 𝔭.ramificationIdx 𝔮
+    set e := 𝔭.ramificationIdx' 𝔮
     have h_emul : e * Module.finrank k l = Module.finrank K L := by
       rw [← f_eq]; exact efn
     have hn_pos : 0 < Module.finrank K L := Module.finrank_pos
@@ -526,19 +516,14 @@ theorem cyclotomic_dvr_unramified
     omega
   exact ⟨hram, hsep⟩
 section Theorem_10_12
-variable (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+variable {A B : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
   [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
 
 /--
 [mod_maximal_surjection_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem mod_maximal_surjection_general
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [FiniteDimensional (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   {ᾱ : IsLocalRing.ResidueField B}
   {α : B}
@@ -570,7 +555,8 @@ theorem mod_maximal_surjection_general
       obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective (R := A) y
       show algebraMap A (IsLocalRing.ResidueField B) a ∈ _
       exact Subalgebra.algebraMap_mem _ _
-    rwa [sup_eq_right.mpr hrange_le] at key0
+    rw [sup_eq_right.mpr hrange_le] at key0
+    exact key0.symm
   set φ : B →ₐ[A] IsLocalRing.ResidueField B :=
     Ideal.Quotient.mkₐ A (IsLocalRing.maximalIdeal B)
   have hφα : φ α = ᾱ := hα
@@ -584,12 +570,7 @@ theorem mod_maximal_surjection_general
 /--
 [unit_mul_irreducible_not_sq'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem unit_mul_irreducible_not_sq'
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {u : B}
   {p : B}
 -- given
@@ -609,12 +590,7 @@ theorem unit_mul_irreducible_not_sq'
 /--
 [irreducible_of_mem_not_sq'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem irreducible_of_mem_not_sq'
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {x : B}
 -- given
   (hx_in : x ∈ IsLocalRing.maximalIdeal B)
@@ -639,12 +615,7 @@ set_option maxHeartbeats 999999 in
 /--
 [uniformizer_in_adjoin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem uniformizer_in_adjoin
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [FiniteDimensional (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   {abar : IsLocalRing.ResidueField B}
   {α₀ : B}
@@ -728,23 +699,18 @@ theorem uniformizer_in_adjoin
             apply Ideal.mul_mem_left
             exact Ideal.pow_mem_pow (hp₀.irreducible.maximalIdeal_eq ▸ Ideal.mem_span_singleton_self p₀) 2
           exact (IsLocalRing.maximalIdeal B ^ 2).sub_mem ((IsLocalRing.maximalIdeal B ^ 2).sub_mem hmem2 hcase) h3
-        exact unit_mul_irreducible_not_sq' B _ hGα₀_deriv_unit _ hp₀.irreducible hderp
-      refine ⟨Polynomial.aeval (α₀ + p₀) G, ?_, irreducible_of_mem_not_sq' B _ hmem_m hnot_sq⟩
+        exact (unit_mul_irreducible_not_sq' hGα₀_deriv_unit hp₀.irreducible) hderp
+      refine ⟨Polynomial.aeval (α₀ + p₀) G, ?_, irreducible_of_mem_not_sq' hmem_m hnot_sq⟩
       exact Polynomial.aeval_mem_adjoin_singleton A (α₀ + p₀)
   ·
     use α₀, hα₀
-    refine ⟨Polynomial.aeval α₀ G, ?_, irreducible_of_mem_not_sq' B _ hGα₀_mem hcase⟩
+    refine ⟨Polynomial.aeval α₀ G, ?_, irreducible_of_mem_not_sq' hGα₀_mem hcase⟩
     exact Polynomial.aeval_mem_adjoin_singleton A α₀
 
 /--
 [bootstrap_subalgebra_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem bootstrap_subalgebra_pow
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {S : Subalgebra A B}
   {π : B}
   {n : ℕ}
@@ -781,12 +747,8 @@ set_option maxHeartbeats 800000 in
 /--
 [exists_maximal_pow_le_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem exists_maximal_pow_le_map
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A] :
+:
 -- imply
   ∃ e : ℕ, IsLocalRing.maximalIdeal B ^ e ≤ Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) := by
 -- proof
@@ -838,12 +800,7 @@ theorem exists_maximal_pow_le_map
 /--
 [adjusted_lift_spans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem adjusted_lift_spans
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [FiniteDimensional (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   {ᾱ : IsLocalRing.ResidueField B}
   {α₀ : B}
@@ -854,25 +811,20 @@ theorem adjusted_lift_spans
 -- imply
   ∃ α : B, ∀ b : B, ∃ s ∈ (Algebra.adjoin A ({α} : Set B)).toSubmodule, b - s ∈ (Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A)).restrictScalars A := by
 -- proof
-  obtain ⟨α, hαres, π, hπ_in, hπ_irr⟩ := uniformizer_in_adjoin A B hsep ᾱ hᾱ α₀ hα₀
+  obtain ⟨α, hαres, π, hπ_in, hπ_irr⟩ := uniformizer_in_adjoin (A := A) (B := B) (abar := ᾱ) (α₀ := α₀) hsep hᾱ hα₀
   use α
   intro b
   have hmod1 : ∀ c : B, ∃ s ∈ (Algebra.adjoin A ({α} : Set B)).toSubmodule,
     c - s ∈ IsLocalRing.maximalIdeal B :=
-    mod_maximal_surjection_general A B ᾱ hᾱ α hαres
-  obtain ⟨e, he⟩ := exists_maximal_pow_le_map A B
-  obtain ⟨s, hs, hbs⟩ := bootstrap_subalgebra_pow A B _ π hπ_irr hπ_in hmod1 e b
+    fun c => mod_maximal_surjection_general (A := A) (B := B) (ᾱ := ᾱ) (α := α) (b := c) hᾱ hαres
+  obtain ⟨e, he⟩ := exists_maximal_pow_le_map (A := A) (B := B)
+  obtain ⟨s, hs, hbs⟩ := bootstrap_subalgebra_pow (A := A) (B := B) (S := Algebra.adjoin A ({α} : Set B)) (π := π) (n := e) (b := b) hπ_irr hπ_in hmod1
   exact ⟨s, hs, he hbs⟩
 
 /--
 [exists_spanning_element](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem exists_spanning_element
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [FiniteDimensional (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
 -- given
   (hsep : Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)) :
@@ -882,7 +834,7 @@ theorem exists_spanning_element
   obtain ⟨ᾱ, hᾱ⟩ := Field.exists_primitive_element
     (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)
   obtain ⟨α₀, hα₀⟩ := IsLocalRing.residue_surjective ᾱ
-  obtain ⟨α, hα⟩ := adjusted_lift_spans A B hsep ᾱ hᾱ α₀ hα₀
+  obtain ⟨α, hα⟩ := adjusted_lift_spans (A := A) (B := B) (ᾱ := ᾱ) (α₀ := α₀) hsep hᾱ hα₀
   refine ⟨α, ?_⟩
   rw [Ideal.smul_top_eq_map]
   intro b _
@@ -892,32 +844,22 @@ theorem exists_spanning_element
 /--
 [dvr_monogenicity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem dvr_monogenicity
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [FiniteDimensional (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
 -- given
   (hsep : Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)) :
 -- imply
   ∃ α : B, Algebra.adjoin A ({α} : Set B) = ⊤ := by
 -- proof
-  obtain ⟨α, hα⟩ := exists_spanning_element A B hsep
-  exact ⟨α, subalgebra_eq_top_of_mod_maximal _ hα⟩
+  obtain ⟨α, hα⟩ := exists_spanning_element (A := A) (B := B) hsep
+  exact ⟨α, subalgebra_eq_top_of_mod_maximal hα⟩
 
 /--
 [map_maximalIdeal_eq_of_ramificationIdx_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem map_maximalIdeal_eq_of_ramificationIdx_one
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
 -- given
-  (hunram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = 1) :
+  (hunram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = 1) :
 -- imply
   Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) = IsLocalRing.maximalIdeal B := by
 -- proof
@@ -925,7 +867,7 @@ theorem map_maximalIdeal_eq_of_ramificationIdx_one
   have hle : I ≤ IsLocalRing.maximalIdeal B := by
     rw [Ideal.map_le_iff_le_comap, IsLocalRing.maximalIdeal_comap]
   have hnotleq : ¬(I ≤ IsLocalRing.maximalIdeal B ^ 2) := by
-    rwa [← Ideal.ramificationIdx_ne_one_iff hle, not_not]
+    rwa [← Ideal.ramificationIdx'_ne_one_iff hle, not_not]
   have hIne : I ≠ ⊥ := fun h => hnotleq (h ▸ bot_le)
   obtain ⟨n, hn⟩ := exists_maximalIdeal_pow_eq_of_principal B
     (IsPrincipalIdealRing.principal _) I hIne
@@ -945,18 +887,13 @@ set_option maxHeartbeats 800000 in
 /--
 [dvr_monogenicity_unramified_forall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem dvr_monogenicity_unramified_forall
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [FiniteDimensional (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   {ᾱ : IsLocalRing.ResidueField B}
   {α₀ : B}
 -- given
   (_hsep : Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
-  (hunram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = 1)
+  (hunram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = 1)
   (hgen : Algebra.adjoin (IsLocalRing.ResidueField A) ({ᾱ} : Set (IsLocalRing.ResidueField B)) = ⊤)
   (hlift : IsLocalRing.residue B α₀ = ᾱ) :
 -- imply
@@ -965,7 +902,7 @@ theorem dvr_monogenicity_unramified_forall
   apply subalgebra_eq_top_of_mod_maximal
   rw [Ideal.smul_top_eq_map]
   intro b _
-  have hmap := map_maximalIdeal_eq_of_ramificationIdx_one A B hunram
+  have hmap := map_maximalIdeal_eq_of_ramificationIdx_one (A := A) (B := B) hunram
   set φ : B →ₐ[A] IsLocalRing.ResidueField B :=
     Ideal.Quotient.mkₐ A (IsLocalRing.maximalIdeal B)
   have hφα : φ α₀ = ᾱ := hlift
@@ -988,25 +925,23 @@ theorem dvr_monogenicity_unramified_forall
       obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective (R := A) y
       show algebraMap A (IsLocalRing.ResidueField B) a ∈ _
       exact Subalgebra.algebraMap_mem _ _
-    rwa [sup_eq_right.mpr hrange_le] at key0
+    rw [sup_eq_right.mpr hrange_le] at key0
+    exact key0.symm
   rw [hadj_top] at himage
   have hb_in_image : φ b ∈ Subalgebra.map φ (Algebra.adjoin A ({α₀} : Set B)) := by
     rw [himage]; trivial
   obtain ⟨s, hs, hφs⟩ := hb_in_image
   have hmem : b - s ∈ IsLocalRing.maximalIdeal B := by
-    rwa [← Ideal.Quotient.mk_eq_mk_iff_sub_mem]
+    rw [← Ideal.Quotient.mk_eq_mk_iff_sub_mem]
+    exact hφs.symm
   rw [← hmap] at hmem
   exact Submodule.mem_sup.mpr ⟨s, hs, b - s, hmem, by ring⟩
 end Theorem_10_12
 section Def_10_21
-variable (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-variable (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-variable (L : Type*) [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
 
 /--
 [isFiniteUnramifiedSubext_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem isFiniteUnramifiedSubext_map
   {A : Type*}
   [CommRing A]
@@ -1030,8 +965,9 @@ theorem isFiniteUnramifiedSubext_map
 -- proof
   obtain ⟨hfin, hunr⟩ := hE
   constructor
-  · exact LinearEquiv.finiteDimensional
-    (IntermediateField.intermediateFieldMap σ E).toLinearEquiv
+  · haveI : FiniteDimensional K ↥E := hfin
+    exact LinearEquiv.finiteDimensional
+      (IntermediateField.intermediateFieldMap σ E).toLinearEquiv
   ·
     let e : ↥E ≃ₐ[A] ↥(E.map (σ : L →ₐ[K] L)) :=
       (IntermediateField.intermediateFieldMap σ E).restrictScalars A
@@ -1040,7 +976,6 @@ theorem isFiniteUnramifiedSubext_map
 /--
 [maximalUnramifiedSubextension_map_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem maximalUnramifiedSubextension_map_le
   {A : Type*}
   [CommRing A]
@@ -1065,13 +1000,12 @@ theorem maximalUnramifiedSubextension_map_le
   rw [IntermediateField.map_iSup]
   apply iSup_le; intro hE
   apply le_iSup_of_le (E.map (σ : L →ₐ[K] L))
-  apply le_iSup_of_le (isFiniteUnramifiedSubext_map A K L E hE σ)
+  apply le_iSup_of_le (isFiniteUnramifiedSubext_map (A := A) (K := K) (L := L) (E := E) (σ := σ) hE)
   exact le_refl _
 
 /--
 [maximalUnramifiedSubextension_map_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem maximalUnramifiedSubextension_map_eq
   {A : Type*}
   [CommRing A]
@@ -1091,11 +1025,11 @@ theorem maximalUnramifiedSubextension_map_eq
   (maximalUnramifiedSubextension A K L).map (σ : L →ₐ[K] L) = maximalUnramifiedSubextension A K L := by
 -- proof
   apply le_antisymm
-  · exact maximalUnramifiedSubextension_map_le A K L σ
+  · exact maximalUnramifiedSubextension_map_le (A := A) (K := K) (L := L) (σ := σ)
   · intro x hx
     rw [IntermediateField.mem_map]
     have hx' : σ.symm x ∈ maximalUnramifiedSubextension A K L := by
-      apply maximalUnramifiedSubextension_map_le A K L σ.symm
+      apply maximalUnramifiedSubextension_map_le (A := A) (K := K) (L := L) (σ := σ.symm)
       rw [IntermediateField.mem_map]
       exact ⟨x, hx, by simp⟩
     exact ⟨σ.symm x, hx', by simp⟩
@@ -1103,7 +1037,6 @@ theorem maximalUnramifiedSubextension_map_eq
 /--
 [coprime_pred_of_prime_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem coprime_pred_of_prime_dvd
   {p m : ℕ}
 -- given
@@ -1122,7 +1055,6 @@ theorem coprime_pred_of_prime_dvd
 /--
 [finite_field_coprime_pred_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem finite_field_coprime_pred_pow
   {F : Type*}
   [Field F]
@@ -1143,7 +1075,6 @@ section Cor_10_17
 /--
 [henselian_prim_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem henselian_prim_root
   {A : Type*}
   [CommRing A]
@@ -1166,7 +1097,7 @@ theorem henselian_prim_root
   by_cases hn : n = 0
   · rw [hn]; exact ⟨0, IsPrimitiveRoot.zero⟩
   · have hn_pos : 0 < n := Nat.pos_of_ne_zero hn
-    have hensel := ((HenselianLocalRing.TFAE (R := A)).out 0 1).mp ‹HenselianLocalRing A›
+    have hensel := ((HenselianLocalRing.TFAE A).out 1 2).mp ‹HenselianLocalRing A›
     set f : A[X] := X ^ n - C 1
     have hf_monic : f.Monic := by
       apply (monic_X_pow n).sub_of_left
@@ -1198,7 +1129,6 @@ theorem henselian_prim_root
 /--
 [algebraMap_integralClosure_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem algebraMap_integralClosure_injective
   {A : Type*}
   [CommRing A]
@@ -1226,7 +1156,6 @@ theorem algebraMap_integralClosure_injective
 /--
 [isPrecomplete_of_pow_localExt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem isPrecomplete_of_pow_localExt
   [CommRing R]
   {I : Ideal R}
@@ -1259,7 +1188,6 @@ set_option maxHeartbeats 800000 in
 /--
 [integral_closure_isAdicComplete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem integral_closure_isAdicComplete
   {A : Type*}
   [CommRing A]
@@ -1283,7 +1211,7 @@ theorem integral_closure_isAdicComplete
 -- proof
   set B := ↥(integralClosure A L) with hB_def
   have hinj : Function.Injective (algebraMap A B) :=
-    algebraMap_integralClosure_injective A K L
+    algebraMap_integralClosure_injective (A := A) (K := K) (L := L)
   haveI : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).mpr hinj
   haveI : Algebra.IsIntegral A B := integralClosure.AlgebraIsIntegral
   haveI : IsLocalHom (algebraMap A B) := Algebra.IsIntegral.isLocalHom A B
@@ -1342,12 +1270,11 @@ theorem integral_closure_isAdicComplete
     exact (IsLocalRing.maximalIdeal.isMaximal (R := B)).ne_top
       (eq_top_iff.mpr (he ▸ hle))
   rw [he] at hpc_map
-  exact isPrecomplete_of_pow_localExt e he1 (hpc := hpc_map)
+  exact isPrecomplete_of_pow_localExt (e := e) he1 (hpc := hpc_map)
 
 /--
 [integral_closure_isHenselian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem integral_closure_isHenselian
   {A : Type*}
   [CommRing A]
@@ -1370,7 +1297,7 @@ theorem integral_closure_isHenselian
 -- proof
   haveI : IsLocalRing ↥(integralClosure A L) := integral_closure_isLocalRing A K L
   haveI : IsAdicComplete (IsLocalRing.maximalIdeal ↥(integralClosure A L))
-    ↥(integralClosure A L) := integral_closure_isAdicComplete A K L
+    ↥(integralClosure A L) := integral_closure_isAdicComplete (A := A) (K := K) (L := L)
   exact {
     is_henselian := by
       intro f hf a₀ h₁ h₂
@@ -1384,7 +1311,6 @@ theorem integral_closure_isHenselian
 /--
 [root_of_unity_eq_one_of_congr_mod_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem root_of_unity_eq_one_of_congr_mod_maximal
   [CommRing B]
   [IsDomain B]
@@ -1423,7 +1349,6 @@ theorem root_of_unity_eq_one_of_congr_mod_maximal
 /--
 [finite_field_adjoin_eq_top_of_isPrimitiveRoot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem finite_field_adjoin_eq_top_of_isPrimitiveRoot
   [Field k]
   [Field l]
@@ -1441,8 +1366,10 @@ theorem finite_field_adjoin_eq_top_of_isPrimitiveRoot
   by_cases hx : x = 0
   · subst hx; exact zero_mem _
   · have hζ_ne : ζ ≠ 0 := by
-    intro h; rw [h] at hζ; exact absurd hζ.pow_eq_one
-      (by simp [zero_pow (Nat.sub_pos_of_lt Fintype.one_lt_card).ne'])
+      intro h
+      rw [h] at hζ
+      exact absurd hζ.pow_eq_one
+        (by simp [zero_pow (Nat.sub_pos_of_lt Fintype.one_lt_card).ne'])
     let ζ_unit : lˣ := Units.mk0 ζ hζ_ne
     let x_unit : lˣ := Units.mk0 x hx
     have hζ_unit : IsPrimitiveRoot ζ_unit (Fintype.card l - 1) := by
@@ -1455,7 +1382,8 @@ theorem finite_field_adjoin_eq_top_of_isPrimitiveRoot
           _ = ((1 : lˣ) : l) := by rw [this]
           _ = 1 := rfl
     have hord : orderOf ζ_unit = Nat.card lˣ := by
-      rwa [Nat.card_eq_fintype_card, Fintype.card_units]
+      rw [Nat.card_eq_fintype_card, Fintype.card_units]
+      exact hζ_unit.eq_orderOf.symm
     have hgen : Subgroup.zpowers ζ_unit = ⊤ := by
       apply Subgroup.eq_top_of_card_eq; rw [Nat.card_zpowers, hord]
     have hmem : x_unit ∈ Subgroup.zpowers ζ_unit := hgen ▸ Subgroup.mem_top _
@@ -1471,7 +1399,6 @@ theorem finite_field_adjoin_eq_top_of_isPrimitiveRoot
 /--
 [dvr_unramified_cyclotomic_monogenic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem dvr_unramified_cyclotomic_monogenic
   {A : Type*}
   [CommRing A]
@@ -1556,19 +1483,19 @@ theorem dvr_unramified_cyclotomic_monogenic
     rw [hunr.ramIdx_eq_one, one_mul] at efn
     rw [← efn]
     have f_eq := inertiaDeg_algebraMap (IsLocalRing.maximalIdeal A) (IsLocalRing.maximalIdeal B)
-    rwa [f_eq]
+    rw [f_eq]
+    exact Module.card_eq_pow_finrank
   rw [show m = Fintype.card (IsLocalRing.ResidueField B) - 1 from by omega] at hζ_res
   have hgen : Algebra.adjoin (IsLocalRing.ResidueField A)
     ({IsLocalRing.residue B ζ_B} : Set (IsLocalRing.ResidueField B)) = ⊤ :=
     finite_field_adjoin_eq_top_of_isPrimitiveRoot hζ_res
-  exact dvr_monogenicity_unramified_forall A B
+  exact dvr_monogenicity_unramified_forall (A := A) (B := B)
     hunr.residue_separable hunr.ramIdx_eq_one
-    (IsLocalRing.residue B ζ_B) hgen ζ_B rfl
+    (ᾱ := IsLocalRing.residue B ζ_B) (α₀ := ζ_B) hgen rfl
 
 /--
 [cor_10_17_integral_closure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem cor_10_17_integral_closure
   {A : Type*}
   [CommRing A]
@@ -1625,29 +1552,16 @@ theorem cor_10_17_integral_closure
     have h : IsPrimitiveRoot ((algebraMap B L) ζ_B) m := hζ_B_eq ▸ hζ
     exact h.of_map_of_injective (IsFractionRing.injective B L)
   have h_adjoin_top : Algebra.adjoin A ({ζ_B} : Set B) = ⊤ :=
-    dvr_unramified_cyclotomic_monogenic A K B L hunr ζ_B hζ_B_prim
+    dvr_unramified_cyclotomic_monogenic (A := A) (K := K) (B := B) (L := L) (ζ_B := ζ_B) hunr hζ_B_prim
   have h_image : (algebraMap B L) '' ({ζ_B} : Set B) = ({ζ} : Set L) := by
     simp [Set.image_singleton, hζ_B_eq]
   rw [← h_image, Algebra.adjoin_algebraMap A L ({ζ_B} : Set B), h_adjoin_top, Algebra.map_top]
 end Cor_10_17
 section Theorem_10_23
-variable
-  (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-  [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
-  [NoZeroSMulDivisors A B]
-  (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
-  [Algebra.IsSeparable K L]
-  [Algebra B L] [IsFractionRing B L]
-  [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
-  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
 
 /--
 [AKLB_degree_eq_ramIdx_mul_resDeg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
 -/
-@[path]
 theorem AKLB_degree_eq_ramIdx_mul_resDeg
   {A : Type*}
   [CommRing A]
@@ -1682,9 +1596,12 @@ theorem AKLB_degree_eq_ramIdx_mul_resDeg
 -- proof
   have hp : IsLocalRing.maximalIdeal A ≠ ⊥ := IsDiscreteValuationRing.not_a_field A
   have key := Ideal.ramificationIdx_mul_inertiaDeg_of_isLocalRing B K L hp
-  rwa [Ideal.inertiaDeg_algebraMap] at key
+  rw [Ideal.inertiaDeg_algebraMap] at key
+  convert key.symm using 1 <;>
+    simp [AKLB_ramIdx, AKLB_resDeg, IsLocalRing.ResidueField] <;>
+    (first | rfl | (left; rfl))
 end Theorem_10_23
-end
+end Def_10_21
 
 /--
 [integral_closure_isLocalRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
@@ -1818,3 +1735,20 @@ private theorem AKLB_intClE_isDVR_eq
 
 
 -- created on 2026-10-23
+
+
+-- upstream gap: theorem left as sorry in atlas-lean v1/Atlas/NumberTheoryI/code/LocalExtensions.lean
+/--
+[formallyUnramified_integralClosure_of_complete_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/LocalExtensions.lean)
+-/
+theorem formallyUnramified_integralClosure_of_complete_dvr
+  (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+  (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
+  [Algebra A L] [IsScalarTower A K L]
+  [Algebra.IsSeparable K L]
+  [IsLocalRing ↥(integralClosure A L)]
+  [IsLocalHom (algebraMap A ↥(integralClosure A L))] :
+  Algebra.FormallyUnramified A ↥(integralClosure A L) := by
+  sorry

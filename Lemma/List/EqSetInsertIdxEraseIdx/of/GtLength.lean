@@ -4,7 +4,7 @@ public import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
 public import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
 public import Lemma.List.TakeInsertIdx.eq.Take.of.Ge
 public import Lemma.List.TakeEraseIdx.eq.Take.of.Ge
-public import Lemma.List.DropInsertIdx.eq.Drop.of.Lt
+public import Lemma.List.DropInsertIdx.eq.Drop_Sub_1.Lt
 public import Lemma.List.DropEraseIdx.eq.Drop.of.Le
 open List Nat
 public section
@@ -25,7 +25,7 @@ private lemma main
     rw [TakeInsertIdx.eq.Take.of.Ge (by simp)]
     rw [TakeEraseIdx.eq.Take.of.Ge (by simp)]
     simp only [GetElem.getElem]
-    rw [DropInsertIdx.eq.Drop.of.Lt (by simp)]
+    rw [DropInsertIdx.eq.Drop_Sub_1.Lt (by simp)]
     rw [DropEraseIdx.eq.Drop.of.Le (by rfl)]
     simp
   .

@@ -47,7 +47,7 @@ the concept of a Tensor is a generalization of a matrix, like the Tensor concept
 the declaration syntax is similar
 ```lean
 -- in lean:
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 def n : ℕ := 2
 def m : ℕ := 2
 def l : ℕ := 2

@@ -36,7 +36,7 @@ private lemma main
           have hy0 := Ne_0.of.NotInfinitesimal hy
           have : NeZero y := ⟨hy0⟩
           have h_xy_infty : (x / y) → ∞ :=
-            InfiniteDiv.of.Infinite.NotInfinite h_x_infty h_y_infty
+            InfiniteDiv.Infinite.NotInfinite h_x_infty h_y_infty
           have h_st0 := EqStdPart_0 h_xy_infty
           have h_st1 := EqStdPart hxy
           linarith
@@ -58,7 +58,7 @@ private lemma main
           have hb0 := Ne_0.of.NotInfinitesimal hb
           have : NeZero b := ⟨hb0⟩
           have h_ab_infty : (a / b) → ∞ :=
-            InfiniteDiv.of.Infinite.NotInfinite h_a_infty h_b_infty
+            InfiniteDiv.Infinite.NotInfinite h_a_infty h_b_infty
           have h_st0 := EqStdPart_0 h_ab_infty
           have h_st1 := EqStdPart hab
           linarith
@@ -94,15 +94,15 @@ private lemma main
         if h_y_infty : y → ∞ then
           if h_b_infty : b → ∞ then
             exfalso
-            exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.of.Infinite.Infinite h_b_infty h_y_infty)
+            exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.Infinite.Infinite h_b_infty h_y_infty)
           else
             exfalso
             exact NotInfinite.of.Infinitesimal h_prod $ by
               rw [show b * y = y * b by ring]
-              exact InfiniteMul.of.Infinite.NotInfinitesimal (a := y) (b := b) h_y_infty hb
+              exact InfiniteMul.Infinite.NotInfinitesimal (a := y) (b := b) h_y_infty hb
         else if h_b_infty : b → ∞ then
           exfalso
-          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.of.Infinite.NotInfinitesimal (a := b) (b := y) h_b_infty hy)
+          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.Infinite.NotInfinitesimal (a := b) (b := y) h_b_infty hy)
         else
           rw [h_eq]
           constructor
@@ -123,7 +123,7 @@ private lemma main
             rw [StMul.eq.MulStS.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin]
             simp [h_st_ab, h_st_xy]
         ·
-          exact NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal hb hy
+          exact NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal hb hy
 
 
 -- created on 2026-07-25

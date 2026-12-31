@@ -103,7 +103,7 @@ v_1\\v_2\\\vdots\\v_{t-1}
 
 从上面的式子可见，随着生成序列的增加，需要存储的KV-cache线性增加，既有显存存储瓶颈，也有带宽瓶颈。
 
-为了降低原生CausalTransformer的KV-cache，业内设计了很多优秀的算法，如GQA，MQA，MLA等
+为了降低原生[CausalTransformer的KV-cache](/lean/?lemma=Matrix.XEq_Vstack_Sum_0.All_XEq_Sum_0)，业内设计了很多优秀的算法，如[GQA](/lean/?lemma=Matrix.XEq_Vstack_Sum_0.All_XEq_Sum_0.Dvd)，[MQA](/lean/?lemma=Matrix.XEq_Vstack_Sum_0.All_XEq_Sum_0#mqa)，MLA等
 
 ## Classic Linear Attention的做法
 

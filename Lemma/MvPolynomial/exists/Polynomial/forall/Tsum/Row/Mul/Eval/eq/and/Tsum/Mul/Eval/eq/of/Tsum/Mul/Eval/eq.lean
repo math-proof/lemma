@@ -64,10 +64,10 @@ private lemma poly_decomp (P : MvPolynomial (Fin 2) ℂ) :
           ∑ s ∈ P.support with s 1 = i, P.coeff s * X ^ (s 0) * Y ^ (s 1) := by
           refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun s hs => ?_
           rw [(Finset.mem_filter.mp hs).2]
-      _ = ∑ s ∈ P.support, P.coeff s * X ^ (s 0) * Y ^ (s 1) := by
+      _ = ∑ s ∈ P.support, P.coeff s * X ^ s 0 * Y ^ s 1 := by
         refine Finset.sum_fiberwise_of_maps_to (fun s hs => ?_) _
         exact Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.le_sup (f := fun s : Fin 2 →₀ ℕ => s 1) hs))
-      _ = ∑ s ∈ P.support, P.coeff s * (X ^ (s 0) * Y ^ (s 1)) := by
+      _ = ∑ s ∈ P.support, P.coeff s * (X ^ s 0 * Y ^ s 1) := by
         refine Finset.sum_congr rfl fun s _ => ?_; ring
 
 private lemma rows (A : ℕ × ℕ → ℂ) (X z : ℂ)
@@ -167,7 +167,7 @@ private lemma main
       have hut : ∑' i, (pc i).eval X * Y ^ i = MvPolynomial.eval ![X, Y] P := by
         rw [(hasSum_sum_of_ne_finset_zero (s := range (d + 1)) hu0).tsum_eq, hP]
       have hqj : ∀ j, (∑ i ∈ range (j + 1), pc i * Polynomial.C (c (j - i))).eval X * Y ^ j =
-          ∑ i ∈ range (j + 1), ((pc i).eval X * Y ^ i) * (c (j - i) * Y ^ (j - i)) := by
+          ∑ i ∈ range (j + 1), (pc i).eval X * Y ^ i * (c (j - i) * Y ^ (j - i)) := by
         intro j
         rw [Polynomial.eval_finsetSum, Finset.sum_mul]
         refine Finset.sum_congr rfl fun i hi => ?_
@@ -182,7 +182,7 @@ private lemma main
       · rw [hqj]
       ·
         calc
-          _ = (∑' n : ℕ, ∑ i ∈ range (n + 1), ((pc i).eval X * Y ^ i) * (c (n - i) * Y ^ (n - i))) *
+          _ = (∑' n : ℕ, ∑ i ∈ range (n + 1), (pc i).eval X * Y ^ i * (c (n - i) * Y ^ (n - i))) *
             D₂.eval Y := by rw [tsum_congr hqj]
           _ = ((∑' i : ℕ, (pc i).eval X * Y ^ i) * ∑' l : ℕ, c l * Y ^ l) * D₂.eval Y := by rw [hprod]
           _ = MvPolynomial.eval ![X, Y] P := by

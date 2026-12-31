@@ -126,7 +126,7 @@ public import Theorem.Int.Pow.eq.OneOrEqPow.of.EqMul_1
 public import Theorem.Nat.ParitySign.eq.PowNeg1Length
 public import Lemma.List.WordSigma.eq.Fun_AddMulS_WordSigma.All_Imp_Imp_Eq_0.Ne
 public import Theorem.Nat.StrongExchangeForBruhat
-public import Lemma.List.IsReduced_Drop.of.IsReduced
+public import Lemma.List.IsReduced_Drop.IsReduced
 public import Lemma.Real.IsRoot_Sigma
 public import Lemma.Real.IsPositiveNeg.is.IsNegative
 public import Lemma.Fin.TypeA.eq.Eq

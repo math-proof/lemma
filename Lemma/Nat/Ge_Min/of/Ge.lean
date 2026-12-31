@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.LeMin
-public import Lemma.Nat.Ge.of.Ge.Ge
+public import Lemma.Nat.Ge.Ge.Ge
 open Nat
 public section
 
@@ -16,7 +16,7 @@ private lemma main
   c ≥ a ⊓ b := by
 -- proof
   have := LeMin.left a b
-  apply Ge.of.Ge.Ge h this
+  apply Ge.Ge.Ge h this
 
 
 -- created on 2025-05-14

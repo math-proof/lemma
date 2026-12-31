@@ -1,4 +1,4 @@
-import Lemma.Nat.Any_Eq_Mul.of.Dvd
+import Lemma.Nat.Any_Eq_Mul.Dvd
 open Nat
 
 
@@ -10,7 +10,7 @@ private lemma main
 -- imply
   ∃ k, n = k * d :=
 -- proof
-  Any_Eq_Mul.of.Dvd.left (Int.dvd_of_emod_eq_zero h)
+  Any_Eq_Mul.Dvd.left (Int.dvd_of_emod_eq_zero h)
 
 
 -- created on 2026-09-06

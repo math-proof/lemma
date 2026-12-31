@@ -14,7 +14,7 @@ private lemma main
 -- imply
   v[j : n:d].get ⟨i, by simp_all [LengthSlice.eq.Div.of.Lt.Dvd]⟩ = v.get ⟨i * d + j, LtAddMul.of.Lt.Lt_Div.Dvd h_d h_i h_j⟩ := by
 -- proof
-  let ⟨m, h_n⟩ := Any_Eq_Mul.of.Dvd.left h_d
+  let ⟨m, h_n⟩ := Any_Eq_Mul.Dvd.left h_d
   subst h_n
   rw [EqDivMul.of.Ne_0 (by omega)] at h_i
   have := GetGetSlice.eq.Get v ⟨i, h_i⟩ ⟨j, h_j⟩
@@ -31,7 +31,7 @@ private lemma Fun
   v[j : n:d] ⟨i, by simp_all [LengthSlice.eq.Div.of.Lt.Dvd]⟩ =
     v ⟨i * d + j, LtAddMul.of.Lt.Lt_Div.Dvd h_d h_i h_j⟩ := by
 -- proof
-  let ⟨m, h_n⟩ := Any_Eq_Mul.of.Dvd.left h_d
+  let ⟨m, h_n⟩ := Any_Eq_Mul.Dvd.left h_d
   subst h_n
   rw [EqDivMul.of.Ne_0 (by omega)] at h_i
   have := GetGetSlice.eq.Get.fun v ⟨i, h_i⟩ ⟨j, h_j⟩

@@ -3,8 +3,8 @@ import Lemma.Hyperreal.Infinitesimal.is.InfinitesimalNeg
 import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
 import Lemma.Hyperreal.Infinite.is.InfiniteSquare
 import Lemma.Hyperreal.Infinite.is.InfiniteSub
-import Lemma.Hyperreal.InfinitesimalAdd.of.Infinitesimal.Infinitesimal
-import Lemma.Hyperreal.InfinitesimalDiv.of.InfiniteDiv
+import Lemma.Hyperreal.InfinitesimalAdd.Infinitesimal.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalDiv.InfiniteDiv
 import Lemma.Hyperreal.InfinitesimalSquare.of.Infinitesimal
 import Lemma.Hyperreal.Ne_0.of.Infinite
 import Lemma.Hyperreal.NotInfinitesimalAdd.of.Gt_0.Ge_0
@@ -42,7 +42,7 @@ private lemma main
   repeat rw [DivSquareS.eq.SquareDiv] at h
   rw [DivSub.eq.SubDivS] at h
   simp [Div.eq.One.of.Ne_0 h_a_ne_0] at h
-  have h_eps_ab := InfinitesimalDiv.of.InfiniteDiv h_inf_ba
+  have h_eps_ab := InfinitesimalDiv.InfiniteDiv h_inf_ba
   have h_st_square_sub_div : stdPart (1 - b / a)² = 1 := by
     rw [StPow.eq.PowSt.of.NotInfinite]
     ·
@@ -57,7 +57,7 @@ private lemma main
   have h_st_add_add_square : stdPart (1 + ((b / a)² + (a²)⁻¹)) = 1 := by
     apply EqStdPart
     simp
-    apply InfinitesimalAdd.of.Infinitesimal.Infinitesimal
+    apply InfinitesimalAdd.Infinitesimal.Infinitesimal
     ·
       apply InfinitesimalSquare.of.Infinitesimal h_eps_ab
     ·

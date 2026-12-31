@@ -1881,8 +1881,8 @@ const { action, href_switch, click_left, keydown } = self.globals;
 </script>
 
 <style scoped>
-.lemma-page:has(.hierarchy-link) {
-    /* Allow the last proof to scroll above its preview, even with a collapsed proof. */
+.lemma-page:has(.hierarchy-link > a[data-hierarchy="caller"] + .hierarchy-list) {
+    /* Keep the last proof scrollable only while its callees are visible. */
     padding-bottom: min(344px, 50vh);
 }
 .warning {

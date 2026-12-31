@@ -1,8 +1,8 @@
-# Algorithm Theorem Repertoire
+# Formalized Scientific Knowledge Base
 
-A statement is a [Lean](https://lean-lang.org/) proposition, and its proof is a program that typechecks. That is *code as proof*, in the sense of the Curry–Howard correspondence: a gap is not filled by ““similarly/in general/in summary/and so on/evidently/conversely/it is easy to see/without loss of generality.” Real and hyperreal numbers are exact, so these proofs do not inherit the rounding of ordinary floating-point code.
+This knowledge base provides semantic formula search and knowledge graph visualization (a graph showing the logical dependencies between concepts). Based on the idea of programs as proofs, each theorem comes with a [Lean](https://lean-lang.org/) proof, whose reasoning is free from natural-language ambiguities such as “obviously,” “it is easy to see,” “similarly,” “in general,” “and so on,” “conversely,” “in summary,” and “without loss of generality.”
 
-The library currently contains <label id="count">5000</label> proved theorems (<label id="lines">100000</label> lines of Lean) for interactive derivation, covering:
+The library currently contains <label id="count">50000</label> proved theorems (<label id="lines">10000000</label> lines of Lean) for interactive derivation, covering:
 
 * [Bool](../?lemma=Bool) Elementary logical (Boolean) operations
 * [Fin](../?lemma=Fin) Elementary algebra of finite sets of natural numbers
@@ -36,7 +36,7 @@ The library currently contains <label id="count">5000</label> proved theorems (<
   - [Lean 4 Descriptions of Markov Models: from CRF to PPO](md/arxiv/ppo/main.pdf)
 
 -------
-Plug in a **dynamo for thinking**: state an algorithmic claim as a proposition and prove it one step at a time. The lemmas already in the library can be found and reused, so the same argument does not have to be written out again. Each proof stays in the editor, with its comments, Lean source, and LaTeX shown together.
+Plug in a **dynamo for thinking**: express ideas from mathematics, physics, and chemistry as propositions and prove them step by step. Each theorem is presented side by side in three integrated forms: Markdown annotations, LaTeX formulas, and Lean code.
 
-The library is a searchable Lean 4 reference for students and researchers, for people who design and analyze algorithms, and for anyone reading a formal proof in class or on their own.
+Proof is the bridge from knowing to understanding. This theorem library is a searchable Lean 4 reference for science and engineering students, researchers, algorithm engineers, and anyone who enjoys logical reasoning and understanding how and why concepts hold.
 <br><br>

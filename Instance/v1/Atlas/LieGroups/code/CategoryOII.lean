@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.LieGroups.code.CategoryO.Part3
 public import Theorem.Int.IsInQPlus0
-public import Lemma.Int.Surjective_Comp.of.Surjective
+public import Lemma.Int.SurjectiveFun_Comp.Surjective
 public import Def.v1.Atlas.LieGroups.code.TensorHomAxiom
 public import Structure.v1.Atlas.LieGroups.code.CategoryOII
 

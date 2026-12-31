@@ -11,7 +11,7 @@ private lemma main
 -- imply
   n / (d : α) ≥ (n // d : ℤ) := by
 -- proof
-  apply Ge.of.Eq_Add.Ge_0
+  apply Ge.Eq_Add.Ge_0
   ·
     apply DivFMod.ge.Zero n d
   ·
@@ -19,4 +19,4 @@ private lemma main
 
 
 -- created on 2025-03-21
--- updated on 2025-03-28
+-- updated on 2026-12-31

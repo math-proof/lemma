@@ -1,4 +1,6 @@
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Batteries.Data.List.Lemmas
 import Def.Data.Nat.Nat
 import Instance.Data.Vector.Vector
@@ -33,7 +35,7 @@ import Lemma.List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubL
 import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
 import Lemma.List.ProdTake_1.eq.HeadD_1
 import Lemma.List.Rotate.eq.AppendDrop__Take
-import Def.Data.Tensor.Defs.Part2
+import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
 import Instance.Zero.Tensor
 import Instance.One.Tensor
 import Instance.NatCast.Tensor

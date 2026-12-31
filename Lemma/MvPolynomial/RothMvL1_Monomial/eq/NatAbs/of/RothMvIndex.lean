@@ -3,9 +3,8 @@ public import Mathlib
 public import Theorem.MvPolynomial.RothHelpers
 open MathlibExt.NumberTheory.RothAuxiliary
 open MvPolynomial
-
-
 public section
+
 
 /--
 [rothMvL1_monomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean)

@@ -1,5 +1,5 @@
 import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
-import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get
+import Lemma.Matrix.XEqSoftmaxSub_Mul_InftyDiv_TSum₁.All_Any_Get
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Class.Analysis.SpecialFunctions.Exponential
 import Lemma.Vector.SumGetSlice.eq.Sum_Get_GetIndices
@@ -248,7 +248,17 @@ private lemma main
       rw [decide_eq_false h]
       simp
   rw [hM]
-  refine (XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get A hΞ i j).trans (XEq.of.Eq ?_)
+  have hbr :
+    ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (Ξ : ℝ* ^ (n × n))) * ∞) =
+      ((A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) := by
+    ext i j
+    change (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (Ξ : ℝ* ^ (n × n))) i j * ∞ =
+      (A : ℝ* ^ (n × n)) i j + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  have h4 := XEqSoftmaxSub_Mul_InftyDiv_TSum₁.All_Any_Get A hΞ i j
+  rw [hbr] at h4
+  refine h4.trans (XEq.of.Eq ?_)
   let E : ℝ ^ (n × n) := Matrix.of fun (p : Fin n) (q : Fin n) =>
     if -(l : ℤ) ≤ (q : ℤ) - (p : ℤ) ∧
         (q : ℤ) - (p : ℤ) ≤ (u : ℤ) ∧

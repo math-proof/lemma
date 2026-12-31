@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 
 
 @[path]

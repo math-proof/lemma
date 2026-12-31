@@ -1,7 +1,9 @@
 import Theorem.SEq.SEq.Type
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
 import Theorem.SEq.SEq
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 
 
 /--

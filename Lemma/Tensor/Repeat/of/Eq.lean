@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Repeat
+import Def.Tensor.Tensor_Set.Nat.FinLength
 
 
 @[path]

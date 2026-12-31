@@ -1,5 +1,8 @@
 import Batteries.Data.List.Lemmas
 import Def.Data.Nat.Nat
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Instance.Data.Vector.Vector
 import Lemma.Nat.Eq.Eq.UFn
 import Lemma.Nat.MulMul.eq.Mul_Mul
@@ -32,7 +35,7 @@ import Lemma.List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubL
 import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
 import Lemma.List.ProdTake_1.eq.HeadD_1
 import Lemma.List.Rotate.eq.AppendDrop__Take
-import Def.Data.Tensor.Defs.Part2
+import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
 import Instance.Zero.Tensor
 import Instance.One.Tensor
 import Instance.NatCast.Tensor
@@ -103,4 +106,4 @@ private lemma ndarray
 
 
 -- created on 2026-08-17
--- updated on 2026-12-13
+-- updated on 2026-12-31

@@ -1,8 +1,8 @@
-# Répertoire de théorèmes algorithmiques
+# Base de connaissances scientifiques formalisées
 
-Un énoncé est une proposition [Lean](https://lean-lang.org/), et sa preuve est un programme qui passe le contrôle de types. C'est le *programme comme preuve*, au sens de la correspondance de Curry–Howard : un trou ne se comble pas par « évidemment », « il est facile de voir » ou « sans perte de généralité ». Les réels et les hyperréels sont exacts, donc ces preuves n'héritent pas des arrondis du code en virgule flottante.
+Cette base de connaissances propose une recherche sémantique de formules et une visualisation du graphe de connaissances (un graphe des relations de dépendance logique entre les notions). Fondée sur le principe du programme comme preuve, elle fournit pour chaque théorème une démonstration en [Lean](https://lean-lang.org/), exempte des ambiguïtés du langage naturel telles que « évidemment », « il est facile de voir », « de même », « en général », « et ainsi de suite », « réciproquement », « en résumé » et « sans perte de généralité ».
 
-La bibliothèque contient <label id="count">5000</label> théorèmes établis (<label id="lines">100000</label> lignes de code Lean), disponibles pour la dérivation interactive et la consultation. Domaines principaux :
+La bibliothèque contient <label id="count">50000</label> théorèmes établis (<label id="lines">10000000</label> lignes de code Lean), disponibles pour la dérivation interactive et la consultation. Domaines principaux :
 
 * [Bool](../?lemma=Bool) Logique propositionnelle et opérations booléennes
 * [Fin](../?lemma=Fin) Algèbre élémentaire sur des indices finis
@@ -37,6 +37,6 @@ La bibliothèque contient <label id="count">5000</label> théorèmes établis (<
 
 -------
 
-Brancher une **dynamo pour la pensée** : énoncer une propriété algorithmique comme proposition, puis la prouver pas à pas. Les lemmes déjà dans la bibliothèque se retrouvent et se réutilisent, sans réécrire le même argument. Chaque preuve reste dans l'éditeur, avec ses commentaires, le source Lean et le LaTeX présentés ensemble.
+Brancher une **dynamo pour la pensée** : formuler des connaissances en mathématiques, en physique et en chimie sous forme de propositions, puis les démontrer pas à pas. Chaque théorème est présenté côte à côte sous trois formes complémentaires : commentaires Markdown, formules LaTeX et code Lean.
 
-La bibliothèque est une référence Lean 4 consultable, pour les étudiants et les chercheurs, pour qui conçoit et analyse des algorithmes, et pour qui lit une preuve formalisée en cours ou en autodidacte.
+La démonstration est le pont entre le savoir et la compréhension. Cette bibliothèque de théorèmes est un ouvrage de référence Lean 4 consultable, destiné aux étudiants en sciences et en ingénierie, aux chercheurs, aux ingénieurs en algorithmique et à toute personne qui aime raisonner avec logique et comprendre les tenants et aboutissants des connaissances.

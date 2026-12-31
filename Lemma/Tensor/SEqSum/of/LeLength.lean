@@ -6,7 +6,9 @@ import Lemma.Vector.GetSum.eq.SumMapGet
 import Lemma.Vector.MapCast.as.Map.of.Eq
 import Lemma.Vector.SplitAt.as.VectorList.of.LeLength
 import Lemma.Vector.Sum.eq.Head.of.Eq_1
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Init.Data.List.Nat.Prod

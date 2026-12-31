@@ -4,7 +4,7 @@ import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Lemma.List.LengthSlice.eq.Min
-import Lemma.List.EqGetSlicedIndices.of.Lt.Le.Gt_0
+import Lemma.Nat.EqGetSlicedIndices.Lt_Stop.LeStop.GtStop0
 open List Nat
 
 
@@ -31,7 +31,7 @@ private lemma main
     simp [EqAdd_Mul_DivSub1Sign_2.zero] at h
     omega
   ·
-    apply EqGetSlicedIndices.of.Lt.Le.Gt_0
+    apply EqGetSlicedIndices.Lt_Stop.LeStop.GtStop0
     simp_all [EqAdd_Mul_DivSub1Sign_2]
 
 @[path, Fun]
@@ -52,7 +52,7 @@ private lemma Fun
     simp [EqAdd_Mul_DivSub1Sign_2.zero] at h
     omega
   ·
-    apply EqGetSlicedIndices.of.Lt.Le.Gt_0
+    apply EqGetSlicedIndices.Lt_Stop.LeStop.GtStop0
     simp_all [EqAdd_Mul_DivSub1Sign_2]
 
 

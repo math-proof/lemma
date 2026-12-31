@@ -1,6 +1,6 @@
 import Lemma.Int.LeAbs.is.LeNeg.Le
 import Lemma.Int.LeNegAbs
-import Lemma.Nat.Ge.of.Ge.Ge
+import Lemma.Nat.Ge.Ge.Ge
 import Lemma.Nat.GeMax
 import Lemma.Nat.Le.of.Le.Le
 import Lemma.Set.In_Icc.is.Le.et.Le

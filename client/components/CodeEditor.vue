@@ -136,7 +136,8 @@ const self = new Vue({
       return this.$parent?.plainCaret ?? null;
     },
     readonly() {
-      return this.$parent?.readOnly !== false || this.$parent.isExternalFile;
+      return this.$parent?.readOnly !== false || this.$parent.isExternalFile ||
+        !!this.$parent.selected?.staged || this.selectedDeleted;
     },
     selectedDeleted() {
       return this.$parent?.selectedDeleted ?? false;
@@ -199,6 +200,13 @@ const self = new Vue({
       vscodeTheme,
       EditorState.allowMultipleSelections.of(true),
       keymap.of([
+        { key: "Mod-Shift-Enter", run: view => {
+          const panel = this.$parent?.TerminalPanel;
+          if (!isLeanPath(this.path) || !panel?.enabled || this.readonly) return false;
+          const { from, to } = view.state.selection.main;
+          panel.openDebugConsole(view.state.sliceDoc(from, to));
+          return true;
+        } },
         // Ctrl+D (Mod-d) deletes the line at the caret. Listed before
         // searchKeymap so it takes precedence over the default Mod-d
         // "select next occurrence" binding (VSCode uses Ctrl+Shift+K for this).

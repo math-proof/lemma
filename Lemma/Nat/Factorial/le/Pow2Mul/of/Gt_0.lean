@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Lemma.Nat.Add_1.le.Pow2.of.Gt_0
+public import Lemma.Nat.Add_1.le.Pow2.Gt_0
 open Nat
 public section
 
@@ -15,7 +15,7 @@ private lemma main
   k.factorial ≤ 2 ^ (k * k) := by
 -- proof
   have hktwo : k ≤ 2 ^ k :=
-    (Nat.le_add_right k 1).trans (Add_1.le.Pow2.of.Gt_0 hk)
+    (Nat.le_add_right k 1).trans (Add_1.le.Pow2.Gt_0 hk)
   calc
     _ ≤ k ^ k := Nat.factorial_le_pow k
     _ ≤ (2 ^ k) ^ k := by gcongr

@@ -1,8 +1,8 @@
-import Lemma.Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite
-import Lemma.Hyperreal.InfiniteNeg.is.InfiniteNeg.of.XEq
+import Lemma.Hyperreal.Infinite.is.InfiniteSub.NotInfinite
+import Lemma.Hyperreal.Imp_NegInfty.is.Imp_NegInfty
 import Lemma.Hyperreal.InfiniteNeg.is.InfinitesimalExp
 import Lemma.Hyperreal.InfinitePos.is.InfiniteExp
-import Lemma.Hyperreal.InfinitePos.is.InfinitePos.of.XEq
+import Lemma.Hyperreal.Imp_PlusInfty.is.Imp_PlusInfty
 import Lemma.Hyperreal.Ne_0.of.NotInfinitesimal
 import Lemma.Hyperreal.XEq.of.InfinitesimalSub
 import Lemma.Hyperreal.StExp.eq.ExpSt.of.NotInfinite
@@ -39,18 +39,18 @@ private lemma main
     else
       have h_b_inf := NotInfinite.of.NotInfinitePos.NotInfiniteNeg ⟨h_b_pos, h_b_neg⟩
       have : NeZero b := ⟨Ne_0.of.NotInfinitesimal (not_lt.mpr h_b_eps)⟩
-      have := InfiniteDiv.of.Infinite.NotInfinite h_a h_b_inf
+      have := InfiniteDiv.Infinite.NotInfinite h_a h_b_inf
       have := EqStdPart_0 this
       linarith
   else if h_b_neg : b → -∞ then
-    exact False.elim (NotInfiniteNeg.of.NotInfiniteNeg.XEq h.symm h_b_neg.left h_a_neg h_b_neg.right)
+    exact False.elim (NotImp_NegInfty.of.NotImp_NegInfty h.symm h_b_neg.left h_a_neg h_b_neg.right)
   else
     have h_a_exp := NotInfinitesimalExp.of.NotInfiniteNeg h_a_neg
     have h_b_exp := NotInfinitesimalExp.of.NotInfiniteNeg h_b_neg
     simp [h_a_exp, h_b_exp]
     rw [show exp a / exp b = exp (a - b) from DivExpS.eq.ExpSub a b]
     if h_a_pos : a → +∞ then
-      have h_b_pos := InfinitePos.of.InfinitePos.XEq h h_a_pos
+      have h_b_pos := Imp_PlusInfty.of.Imp_PlusInfty h h_a_pos
       have h_eps := OrAndS.of.XEq h
       have h_a := NotInfinitesimal.of.InfinitePos h_a_pos
       have h_b := NotInfinitesimal.of.InfinitePos h_b_pos
@@ -69,7 +69,7 @@ private lemma main
     else if h_b_pos : b → +∞ then
       have h_a := NotInfinite.of.NotInfinitePos.NotInfiniteNeg ⟨h_a_pos, h_a_neg⟩
       have h_b := Infinite.of.InfinitePos h_b_pos
-      have h_sub := InfiniteSub.of.Infinite.NotInfinite h_a h_b
+      have h_sub := InfiniteSub.Infinite.NotInfinite h_a h_b
       have h_sub := NotInfinitesimal.of.Infinite h_sub
       contradiction
     else
@@ -82,7 +82,7 @@ private lemma main
         .
           simp [EqSt_0.of.Infinitesimal h_sub]
         .
-          apply NotInfiniteSub.of.NotInfinite.NotInfinite
+          apply NotInfiniteSub.NotInfinite.NotInfinite
           .
             exact NotInfinite.of.NotInfinitePos.NotInfiniteNeg ⟨h_a_pos, h_a_neg⟩
           .

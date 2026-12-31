@@ -43,6 +43,101 @@ universe u
 
 variable {F : Type u} [Field F]
 
+theorem charTwoFiber_card_eq_one [Finite F] [CharP F 2] (c : F) :
+  Nat.card (charTwoFiber 0 c) = 1 := by
+  have hsquareInjective : Function.Injective (fun y : F ↦ y ^ 2) := by
+    intro y z hyz
+    obtain hyz | hyz := (sq_eq_sq_iff_eq_or_eq_neg.mp hyz)
+    · exact hyz
+    · simpa only [CharTwo.neg_eq] using hyz
+  obtain ⟨r, hr⟩ := Finite.surjective_of_injective hsquareInjective c
+  let _ : Nonempty (charTwoFiber 0 c) := ⟨⟨r, by simpa using hr⟩⟩
+  let _ : Subsingleton (charTwoFiber 0 c) := ⟨by
+    intro y z
+    apply Subtype.ext
+    apply hsquareInjective
+    simpa using y.property.trans z.property.symm⟩
+  exact Nat.card_unique
+
+theorem charTwoFiber_card_le_two [Finite F] [CharP F 2]
+  (b c : F) : Nat.card (charTwoFiber b c) ≤ 2 := by
+  by_cases hb : b = 0
+  · subst b
+    rw [charTwoFiber_card_eq_one]
+    omega
+  by_cases hexists : ∃ y, y ^ 2 + b * y = c
+  · obtain ⟨r, hr⟩ := hexists
+    rw [charTwoFiber_card_eq_two hb hr]
+  · rw [charTwoFiber_card_eq_zero b c hexists]
+    omega
+
+theorem eval_charTwoFrobeniusPolynomial [Finite F] (x : F) :
+  (charTwoFrobeniusPolynomial : F[X]).eval x = 0 := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  unfold charTwoFrobeniusPolynomial
+  rw [eval_sub, eval_pow, eval_X, @Nat.card_eq_fintype_card F fintypeF,
+    FiniteField.pow_card, sub_self]
+
+theorem charTwoFrobeniusPolynomial_splits [Finite F] :
+  (charTwoFrobeniusPolynomial : F[X]).Splits := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  rw [Polynomial.splits_iff_card_roots]
+  unfold charTwoFrobeniusPolynomial
+  rw [@Nat.card_eq_fintype_card F fintypeF,
+    FiniteField.roots_X_pow_card_sub_X,
+    FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]
+  simp
+
+theorem count_roots_charTwoFrobeniusPolynomial [Finite F] (x : F) :
+  Multiset.count x (charTwoFrobeniusPolynomial : F[X]).roots = 1 := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  unfold charTwoFrobeniusPolynomial
+  rw [@Nat.card_eq_fintype_card F fintypeF,
+    FiniteField.roots_X_pow_card_sub_X]
+  simp
+
+theorem count_roots_charTwoFrobeniusPolynomial_sq [Finite F] (x : F) :
+  Multiset.count x ((charTwoFrobeniusPolynomial : F[X]) ^ 2).roots = 2 := by
+  rw [Polynomial.roots_pow, Multiset.count_nsmul,
+    count_roots_charTwoFrobeniusPolynomial]
+
+theorem charTwo_natDegree_num_div (p q : F[X]) (hq : q ≠ 0) :
+  (RatFunc.num
+    (algebraMap F[X] (RatFunc F) p /
+      algebraMap F[X] (RatFunc F) q)).natDegree =
+    (p / gcd p q).natDegree := by
+  have hg : gcd p q ≠ 0 := by
+    intro hzero
+    exact hq ((gcd_eq_zero_iff _ _).mp hzero).2
+  have hgdivq : gcd p q ∣ q := gcd_dvd_right _ _
+  have hmul : gcd p q * (q / gcd p q) = q :=
+    EuclideanDomain.mul_div_cancel' hg hgdivq
+  have hquotient : q / gcd p q ≠ 0 := by
+    intro hzero
+    rw [hzero, mul_zero] at hmul
+    exact hq hmul.symm
+  rw [RatFunc.num_div, Polynomial.natDegree_C_mul]
+  exact inv_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hquotient)
+
+theorem superPointCount_eq_fiber_sum [Fintype F] [CharP F 2]
+  (W : WeierstrassCurve F) [W.IsCharTwoJEqZeroNF] [W.IsElliptic] :
+  Nat.card W.toAffine.Point =
+    (∑ x : F, Nat.card (charTwoFiber W.a₃ ((superH W).eval x))) + 1 := by
+  rw [W.toAffine.natCard_point_eq_natCard_affineSolutions_add_one]
+  rw [Nat.card_congr (affineSolutionsEquivSuperFibers W), Nat.card_sigma]
+
+theorem rootMultiplicity_superNumerator_eq_zero [Finite F]
+  [CharP F 2] (W : WeierstrassCurve F) [W.IsElliptic]
+  [W.IsCharTwoJEqZeroNF] (x : F)
+  (hvalue : frobeniusValue ((superH W).eval x) W.a₃
+    (charTwoExponent (F := F)) = 0) :
+  Polynomial.rootMultiplicity x (superMinusOneNumerator W) = 0 := by
+  apply Polynomial.rootMultiplicity_eq_zero
+  intro hroot
+  have heval := eval_superMinusOneNumerator W x
+  rw [hvalue, mul_zero, zero_add] at heval
+  exact (pow_ne_zero 2 (super_a₃_ne_zero W)) (heval.symm.trans hroot)
+
 lemma count_roots_superMinusOneGCD [Finite F] [CharP F 2]
     (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJEqZeroNF]
     (x : F) :

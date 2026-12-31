@@ -4,9 +4,9 @@ import Lemma.Hyperreal.Infinitesimal.is.InfinitesimalNeg
 import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
 import Lemma.Hyperreal.Infinite.is.InfiniteSquare
 import Lemma.Hyperreal.Infinite.is.InfiniteSub
-import Lemma.Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite
-import Lemma.Hyperreal.Infinite.of.InfiniteDiv.Infinite
-import Lemma.Hyperreal.InfinitesimalDiv.of.Infinitesimal.Infinite
+import Lemma.Hyperreal.Infinite.is.InfiniteSub.NotInfinite
+import Lemma.Hyperreal.Infinite.Infinite.InfiniteDiv
+import Lemma.Hyperreal.InfinitesimalDiv.Infinite.Infinitesimal
 import Lemma.Hyperreal.InfinitesimalSquare.of.Infinitesimal
 import Lemma.Hyperreal.Ne_0.of.Infinite
 import Lemma.Hyperreal.StAdd.eq.AddSt.of.NotInfinite
@@ -36,7 +36,7 @@ private lemma main
   have h' := Infinite.of.InfiniteAdd h'
   have h_a₂ := InfinitesimalSquare.of.Infinitesimal h_a
   have h_a₂ := NotInfinite.of.Infinitesimal h_a₂
-  have h_b₂ := InfiniteSub.of.Infinite.NotInfinite h_a₂ h'
+  have h_b₂ := InfiniteSub.Infinite.NotInfinite h_a₂ h'
   rw [Int.Sub_Add.eq.Neg] at h_b₂
   rw [InfiniteNeg.is.Infinite] at h_b₂
   have h_b₂_ne_0 := Ne_0.of.Infinite h_b₂
@@ -65,16 +65,16 @@ private lemma main
         apply EqStdPart
         erw [SubSub.eq.Neg.comm]
         apply InfinitesimalNeg.of.Infinitesimal
-        apply InfinitesimalDiv.of.Infinitesimal.Infinite h_a h_b
+        apply InfinitesimalDiv.Infinite.Infinitesimal h_a h_b
       ·
         apply NotInfiniteSub.of.NotInfinite.left
-        apply NotInfiniteDiv.of.NotInfinite.Infinite h_b
+        apply NotInfinite.NotInfinite.InfiniteDiv h_b
         apply NotInfinite.of.Infinitesimal h_a
     simp [h_eq_st_square_sub, h_eq_st_add_div_square] at h
   ·
     apply NotInfiniteSquare.of.NotInfinite
     apply NotInfiniteSub.of.NotInfinite
-    apply NotInfiniteDiv.of.NotInfinite.Infinite h_b
+    apply NotInfinite.NotInfinite.InfiniteDiv h_b
     apply NotInfinite.of.Infinitesimal h_a
   ·
     apply NotInfinitesimal.of.NeSt_0

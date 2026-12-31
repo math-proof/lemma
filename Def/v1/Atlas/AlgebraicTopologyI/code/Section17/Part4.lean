@@ -10,7 +10,7 @@ public import Mathlib.Data.ZMod.QuotientGroup
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section17.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section17.lean -/
 /-

@@ -72,7 +72,7 @@ private lemma main
             rw [Cast.eq.Fin.of.Lt.Eq]
             ·
               simp [EqGetRange.fin]
-              simp [DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength (show s.length ≥ d + 1 by omega) (show k ≥ d + 1 by omega)] at ⊢ h_q_div h_r_mod
+              simp [DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength (show s.length ≥ d + 1 by omega) (show k ≥ d + 1 by omega)] at ⊢ h_q_div h_r_mod
               rw [ProdInsertIdx.eq.Prod] at ⊢ h_q_div h_r_mod
               simp [← h_q_div] at h_q'_div
               simp [← h_r_mod] at h_r'_mod
@@ -82,7 +82,7 @@ private lemma main
               rw [ProdInsertIdx.eq.Prod]
             ·
               simp [EqGetRange.fin]
-              simp [DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength (show s.length ≥ d + 1 by omega) (show k ≥ d + 1 by omega)] at ⊢ h_r
+              simp [DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength (show s.length ≥ d + 1 by omega) (show k ≥ d + 1 by omega)] at ⊢ h_r
               rw [ProdInsertIdx.eq.Prod] at ⊢ h_r
               rw [Prod.eq.MulProdS s (d + 1)]
               apply AddMul.lt.Mul.of.Lt.Lt _ h_r
@@ -220,7 +220,7 @@ private lemma ndarray
   have hv : v.val = t.val := by simp [v]
   have h_drop_eq : sI.drop (d + 1) = (s.drop (d + 1)).insertIdx (k - (d + 1)) 1 := by
     simp only [sI]
-    exact DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength (show s.length ≥ d + 1 by omega) (show k ≥ d + 1 by omega) 1
+    exact DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength (show s.length ≥ d + 1 by omega) (show k ≥ d + 1 by omega) 1
   have h_drop_prod : (sI.drop (d + 1)).prod = (s.drop (d + 1)).prod := by
     rw [h_drop_eq, ProdInsertIdx.eq.Prod]
   let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr

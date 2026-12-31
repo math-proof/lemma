@@ -41,7 +41,10 @@ elab_rules : term
 
 /-- For `X : α ^ (m × n)`, `X[:, _]` inserts a singleton axis and returns
 an `NDArray` of shape `[m, 1, n]`. Import `Instance.Coe.Tensor.Function_Matrix_Fin`
-to view it as `Fin m → α ^ (1 × n)`. -/
+to view it as `Fin m → α ^ (1 × n)`.
+
+For `X : Torch.Tensor α (g :: s)`, the same notation gives `X.unsqueeze 1`
+of shape `g :: 1 :: s`. Import `Def.Tensor.Tensor_InsertIdx.Nat` for this operation. -/
 syntax:max (name := matrixRowUnsqueeze) (priority := high + 1)
   term noWs "[:" ", " "_" "]" : term
 
@@ -49,6 +52,15 @@ open Lean Elab Term Meta in
 elab_rules : term
   | `($x[:, _]) => do
     withFreshMacroScope do
+      let saved ← saveState
+      let tensor? ← try
+          let receiver ← withoutErrToSorry <| elabTerm x none
+          let type ← whnfR (← instantiateMVars (← inferType receiver))
+          if type.isAppOfArity ``Torch.Tensor 2 then pure (some receiver) else pure none
+        catch _ => pure none
+      if let some tensor := tensor? then
+        return ← elabTerm (← `(($(← exprToSyntax tensor)).unsqueeze 1)) none
+      saved.restore
       -- Keep the coercion visible to the batch multiplication lemmas when available.
       if (← getEnv).contains `instCoeBatchMatrixNDArray then
         let inst := mkCIdent `instCoeBatchMatrixNDArray

@@ -1,0 +1,58 @@
+import Lemma.Hyperreal.InfiniteDiv.Infinite.NotInfinite
+import Lemma.Hyperreal.LeSt_0.of.Le_0
+import Lemma.Hyperreal.NotInfinitePos.of.Infinitesimal
+import Lemma.Hyperreal.XEq.is.OrAndS
+import Lemma.Rat.Gt0Div.of.Gt_0.Lt_0
+open Hyperreal Rat
+
+
+private lemma mp
+  {a b : ℝ*}
+-- given
+  (h : a ≈ b)
+  (h_a : a → +∞) :
+-- imply
+  b → +∞ := by
+-- proof
+  have h_or := OrAndS.of.XEq h
+  have h_a_eps := NotInfinitesimal.of.InfinitePos h_a
+  simp [h_a_eps] at h_or
+  let ⟨h_ab, h_b⟩ := h_or
+  have h_st := EqStdPart h_ab
+  have ⟨h_a, h_a_neg⟩ := Infinite.InfinitePos.Gt_0 h_a
+  if h_b_pos : b → +∞ then
+    assumption
+  else if h_b_neg : b → -∞ then
+    have ⟨h_b, h_b_pos⟩ := Infinite.InfiniteNeg.Lt_0 h_b_neg
+    have h_ab := Gt0Div.of.Gt_0.Lt_0 h_a_neg h_b_pos
+    have h_ab_st := LeSt_0.of.Le_0 (by linarith) (x := a / b)
+    linarith
+  else if h_b : b = 0 then
+    subst h_b
+    simp at h_st
+  else
+    have : NeZero b := ⟨h_b⟩
+    have h_b := NotInfinite.of.NotInfinitePos.NotInfiniteNeg ⟨h_b_pos, h_b_neg⟩
+    have := InfiniteDiv.Infinite.NotInfinite h_a h_b
+    have := EqStdPart_0 this
+    linarith
+
+/--
+attribute generated:
+- [path](?lemma=Hyperreal.Imp_PlusInfty.is.Imp_PlusInfty)
+- [mp](?lemma=Hyperreal.Imp_PlusInfty.of.Imp_PlusInfty)
+- [mp.mt](?lemma=Hyperreal.NotImp_PlusInfty.of.NotImp_PlusInfty)
+-/
+@[path, mp and, mp.mt]
+private lemma main
+  {a b : ℝ*}
+-- given
+  (h : a ≈ b) :
+-- imply
+  a → +∞ ↔ b → +∞ :=
+-- proof
+  ⟨mp h, mp h.symm⟩
+
+
+-- created on 2025-12-27
+-- updated on 2026-12-31

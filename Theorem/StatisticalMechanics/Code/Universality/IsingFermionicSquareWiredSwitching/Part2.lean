@@ -39,8 +39,12 @@ theorem fkIsingSquare_openCount_setOpen_eq_setClosed_add_one
     ext f
     by_cases hf : f = e.1
     · subst f
-      simp [e.2]
-    · simp [setOpen, setClosed, hf]
+      have he : (e.1 : Sym2 (fkSquareBoxPlanar n).V) ∈
+          (boxGraph 2 n).edgeFinset :=
+        SimpleGraph.mem_edgeFinset.mpr e.2
+      simp [setOpen, setClosed, Function.update]
+      exact he
+    · simp [setOpen, setClosed, Function.update, hf]
   rw [hfilter, Finset.card_insert_of_notMem]
   simp
 
@@ -109,7 +113,7 @@ theorem fkIsingSquareWired_closed_west_south_phase
     (setClosed e.1 omega) (setClosed e.1 omega)
     (.dart (e, .west)) (.dart (e, .south)) (-(Real.pi / 2))]
   · rw [FKIsingDobrushinDomain.exp_isHalf_turn_neg_pi_div_two_eq_isingLambda_inv]
-  · simpa only [fkIsingSquareWiredDobrushinDomain] using
+  · simpa only [fkIsingSquareWiredDobrushinDomain, sub_eq_add_neg] using
       fkIsingSquareWired_closed_west_south_winding n hn omega e h
 
 theorem fkIsingSquareWired_closed_east_north_phase
@@ -128,7 +132,7 @@ theorem fkIsingSquareWired_closed_east_north_phase
     (setClosed e.1 omega) (setClosed e.1 omega)
     (.dart (e, .east)) (.dart (e, .north)) (-(Real.pi / 2))]
   · rw [FKIsingDobrushinDomain.exp_isHalf_turn_neg_pi_div_two_eq_isingLambda_inv]
-  · simpa only [fkIsingSquareWiredDobrushinDomain] using
+  · simpa only [fkIsingSquareWiredDobrushinDomain, sub_eq_add_neg] using
       fkIsingSquareWired_closed_east_north_winding n hn omega e h
 
 theorem fkIsingSquareWired_open_west_north_phase

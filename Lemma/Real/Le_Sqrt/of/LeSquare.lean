@@ -1,5 +1,5 @@
 import Lemma.Real.GeSqrt_0
-import Lemma.Nat.Ge.of.Ge.Ge
+import Lemma.Nat.Ge.Ge.Ge
 import Lemma.Int.Eq_0.LeSquare_0
 import Lemma.Real.Le_Sqrt.is.LeSquare.of.Ge_0.Ge_0
 open Nat Int Real
@@ -21,7 +21,7 @@ private lemma main
       repeat assumption
     ·
       have := GeSquare_0 (a := x)
-      have := Ge.of.Ge.Ge h this
+      have := Ge.Ge.Ge h this
       have := Eq.of.Le.Le hy this
       rw [this]
       rw [this] at h

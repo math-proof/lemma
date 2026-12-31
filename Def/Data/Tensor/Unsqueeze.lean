@@ -1,6 +1,6 @@
 module
 
-public import Def.Data.Tensor.Reshape
+public import Def.Tensor.Tensor.DvdProdS.ListNat
 public import Lemma.List.ProdInsertIdx.eq.Prod
 
 @[expose] public section

@@ -1,5 +1,5 @@
 module
-public import Def.Data.Tensor.Defs.Part2
+public import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
 @[expose] public section
 open Bool Nat Int List Lean
 

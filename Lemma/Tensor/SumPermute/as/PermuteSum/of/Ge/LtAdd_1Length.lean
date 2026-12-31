@@ -1,6 +1,6 @@
 import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
-import Lemma.List.DropPermute__Neg.eq.AppendDropTake.of.Ge.GtLength
+import Lemma.List.DropPermute.eq.AppendDropS.Ge.GtLength
 import Lemma.List.EraseIdxPermute__Neg.eq.EraseIdx.of.Ge
 import Lemma.List.GetPermute__Neg.eq.Get.of.Ge
 import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
@@ -310,7 +310,7 @@ private lemma main
         obtain ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_k
         have h_r := r.isLt
         obtain ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
-        have h_drop_permute := DropPermute__Neg.eq.AppendDropTake.of.Ge.GtLength i.isLt h_d
+        have h_drop_permute := DropPermute.eq.AppendDropS.Ge.GtLength i.isLt h_d
         simp [h_drop_permute] at h_r h_q_div h_r_mod
         have h_q := q.isLt
         simp at h_k
@@ -442,7 +442,7 @@ private lemma ndarray_data_eq
     obtain ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_k
     have h_r := r.isLt
     obtain ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
-    have h_drop_permute := DropPermute__Neg.eq.AppendDropTake.of.Ge.GtLength i.isLt h_d
+    have h_drop_permute := DropPermute.eq.AppendDropS.Ge.GtLength i.isLt h_d
     simp [h_drop_permute] at h_r h_q_div h_r_mod
     have h_q := q.isLt
     simp at h_k

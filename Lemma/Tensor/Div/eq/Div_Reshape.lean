@@ -1,6 +1,6 @@
 import Instance.Div.Tensor
 import Instance.HDiv.Tensor.Tensor.Tensor
-import Def.Data.Tensor.Reshape
+import Def.Tensor.Tensor.DvdProdS.ListNat
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetRepeat.eq.Get_Mod
 import Lemma.Nat.EqMod_1'0

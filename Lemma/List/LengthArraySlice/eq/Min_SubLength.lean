@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.EqLengthArraySlice.of.LtLength_Add
-public import Lemma.List.EqLengthArraySlice.of.GeLength_Add
+public import Lemma.List.LengthArraySlice.eq.SubLength.LtLength_Add
+public import Lemma.List.EqMethodChainingArraySlice.GeLength_Add
 open List
 public section
 
@@ -14,10 +14,10 @@ private lemma main
   (s.array_slice i n).length = n ⊓ (s.length - i) := by
 -- proof
   if h : i + n ≤ s.length then
-    rw [EqLengthArraySlice.of.GeLength_Add]
+    rw [EqMethodChainingArraySlice.GeLength_Add]
     repeat grind
   else
-    rw [EqLengthArraySlice.of.LtLength_Add]
+    rw [LengthArraySlice.eq.SubLength.LtLength_Add]
     repeat grind
 
 

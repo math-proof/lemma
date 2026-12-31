@@ -5,7 +5,7 @@
  * define them; every other class is read from `Lean.classes` (`L.X`) at
  * call time, so the import graph follows the inheritance tree.
  */
-import { constantHeads, escapeSpecialsForLatex, isMathVariable } from './utility.js';
+import { constantHeads, escapeSpecialsForLatex, isIdentContinueToken, isMathVariable } from './utility.js';
 import { LeanBinary } from './abstract.js';
 import { Lean } from './base.js';
 
@@ -145,6 +145,16 @@ function moduleOpens(node, namespace) {
 
 export class LeanToken extends Lean {
     static { this.register(); }
+
+    static isHoleName(name) {
+        return /^[\p{L}_]/u.test(name) && isIdentContinueToken(name);
+    }
+
+    get isNamedHole() {
+        return this.text.startsWith('?') && this.text !== '?_' &&
+            !(this.parent instanceof L.LeanDoubleAngleQuotation) &&
+            LeanToken.isHoleName(this.text.slice(1));
+    }
 
     /** @type {string} */
     text;

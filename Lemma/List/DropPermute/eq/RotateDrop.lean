@@ -1,4 +1,4 @@
-import Lemma.List.DropPermute.eq.RotateDrop.of.Add.eq.SubLength_1
+import Lemma.List.DropPermute.eq.RotateDrop.Eq_SubLength_1
 open List
 
 
@@ -10,7 +10,7 @@ private lemma main
 -- imply
   (s.permute i ↑(s.length - 1 - i)).drop i = (s.drop i).rotate 1 := by
 -- proof
-  apply DropPermute.eq.RotateDrop.of.Add.eq.SubLength_1
+  apply DropPermute.eq.RotateDrop.Eq_SubLength_1
   omega
 
 

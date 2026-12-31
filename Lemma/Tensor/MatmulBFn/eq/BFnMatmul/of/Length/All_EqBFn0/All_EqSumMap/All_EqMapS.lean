@@ -5,7 +5,9 @@ import Lemma.Tensor.Matmul.as.Bmm
 import Lemma.Tensor.Matmul.as.MatmulResizeS.of.Length.GtLength_0
 import Lemma.Tensor.ResizeBFn.eq.BFnResize
 import Lemma.Vector.SEq.SEq.SEqUFnS
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Init.Data.List.Nat.Prod

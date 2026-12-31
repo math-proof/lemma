@@ -87,7 +87,7 @@ private lemma main
           have h_take_all : (s.permute ⟨i + d, by omega⟩ (-d)).take (d + i + 1) = s.permute ⟨i + d, by omega⟩ (-d) :=
             EqTake.of.LeLength (by simp [List.length_permute]; omega)
           rw [h_take_all] at h_qₐ
-          rw [DropPermute__Neg.eq.TakeDrop.of.Add.eq.SubLength_1 (i := ⟨i, by grind⟩) (by omega)] at h_qₐ
+          rw [DropPermute.eq.TakeDrop.Eq_SubLength_1 (i := ⟨i, by grind⟩) (by omega)] at h_qₐ
           rw [TakeTake.eq.Take.of.Gt (show d + 1 > 1 by omega)] at h_rₐ
           let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
           rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₐrₐ]
@@ -110,7 +110,7 @@ private lemma main
             have h_Ltqₐrₐ : rₐ * ((s.drop i).take d).prod + qₐ < ((s.permute ⟨i + d, by grind⟩ (-d)).drop i).prod := by
               rw [Prod.eq.MulProdS ((s.permute ⟨i + d, by grind⟩ (-d)).drop i) 1]
               simp
-              rw [DropPermute__Neg.eq.TakeDrop.of.Add.eq.SubLength_1 (i := ⟨i, by grind⟩) (by omega)]
+              rw [DropPermute.eq.TakeDrop.Eq_SubLength_1 (i := ⟨i, by grind⟩) (by omega)]
               apply AddMul.lt.Mul.of.Lt.Lt h_rₐ h_qₐ
             have h_lt : q * ((s.permute ⟨i + d, by grind⟩ (-(d : ℤ))).drop i).prod + (rₐ * ((((s.permute ⟨i + d, by grind⟩ (-(d : ℤ))).drop i).take (d + 1)).drop (1 % ((d + 1) ⊓ (s.length - i)))).prod + qₐ) * ((s.permute ⟨i + d, by grind⟩ (-(d : ℤ))).drop (i + (d + 1))).prod < (s.take (s.length - (1 - -(d : ℤ)).toNat)).prod * ((s.drop (s.length - (1 - -(d : ℤ)).toNat)).rotate ((1 - -(d : ℤ)).toNat ⊓ s.length - 1)).prod := by
               rw [h_toNat]
@@ -207,7 +207,7 @@ private lemma main
                   rw [EqMod.of.Lt h_1_lt_d1] at h_rₑ_mod
                   simp [TakeDrop.eq.DropTake] at h_rₑ_mod
                   rw [EqTake.of.LeLength (n := i + (d + 1)) (by simp; omega)] at h_rₑ_mod
-                  rw [DropPermute__Neg.eq.TakeDrop.of.Add.eq.SubLength_1 (i := ⟨i, by grind⟩) (by omega)] at h_rₑ_mod
+                  rw [DropPermute.eq.TakeDrop.Eq_SubLength_1 (i := ⟨i, by grind⟩) (by omega)] at h_rₑ_mod
                   rw [ProdDropPermute.eq.ProdDrop.Eq_SubLength_1 (i := ⟨i, by grind⟩) (by omega)] at h_rₑ_mod
                   simp at h_rₑ_mod
                   rw [EqMod.of.Lt h_Ltqₐrₐ] at h_rₑ_mod

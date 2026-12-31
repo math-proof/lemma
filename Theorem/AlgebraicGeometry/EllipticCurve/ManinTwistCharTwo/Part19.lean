@@ -43,6 +43,114 @@ universe u
 
 variable {F : Type u} [Field F]
 
+theorem charTwoFrobeniusPolynomial_ne_zero [Finite F] :
+  (charTwoFrobeniusPolynomial : F[X]) ≠ 0 := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  have hdegree := FiniteField.X_pow_card_sub_X_natDegree_eq F
+    (@Fintype.one_lt_card F fintypeF _)
+  intro hzero
+  unfold charTwoFrobeniusPolynomial at hzero
+  rw [@Nat.card_eq_fintype_card F fintypeF] at hzero
+  rw [hzero] at hdegree
+  simp only [natDegree_zero] at hdegree
+  have hpos : 0 < Fintype.card F := Fintype.card_pos
+  omega
+
+lemma algebraMap_charTwoFrobeniusPolynomial [Finite F] [CharP F 2] :
+    algebraMap F[X] (RatFunc F) charTwoFrobeniusPolynomial =
+      RatFunc.X ^ Nat.card F + RatFunc.X := by
+  simp only [charTwoFrobeniusPolynomial, sub_eq_add_neg, CharTwo.neg_eq,
+    map_add, map_pow, RatFunc.algebraMap_X]
+
+private theorem intDegree_pow_local {x : RatFunc F} (hx : x ≠ 0) (n : ℕ) :
+    (x ^ n).intDegree = (n : ℤ) * x.intDegree := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, RatFunc.intDegree_mul (pow_ne_zero n hx) hx, ih]
+    push_cast
+    ring
+
+private theorem eval_frobeniusTail_local (h k : F[X]) (x : F) (e : ℕ) :
+    (frobeniusTail h k e).eval x =
+      frobeniusValue (h.eval x) (k.eval x) e := by
+  induction e with
+  | zero => simp [frobeniusTail, frobeniusValue]
+  | succ e ih => simp [frobeniusTail, frobeniusValue, ih]
+
+lemma eval_superV [Finite F] (W : WeierstrassCurve F) (x : F) :
+  (superV W).eval x =
+    frobeniusValue ((superH W).eval x) W.a₃
+      (charTwoExponent (F := F)) := by
+  simp only [superV, eval_frobeniusTail_local, eval_C]
+
+lemma superPZeroX_ne_QX [Finite F] :
+  superPZeroX (F := F) ≠ RatFunc.X := by
+  intro heq
+  have hdegree := congrArg RatFunc.intDegree heq
+  simp only [superPZeroX] at hdegree
+  rw [intDegree_pow_local RatFunc.X_ne_zero] at hdegree
+  simp only [RatFunc.intDegree_X, mul_one] at hdegree
+  have hcard : 1 < Nat.card F := Finite.one_lt_card
+  omega
+
+private theorem superH_derivative_local [CharP F 2] (W : WeierstrassCurve F) :
+  (superH W).derivative = X ^ 2 + C W.a₄ := by
+  unfold superH
+  simp only [derivative_add, derivative_mul, derivative_pow, derivative_X,
+    derivative_C]
+  have htwo : ((2 : ℕ) : F) = 0 := CharP.cast_eq_zero F 2
+  have hthree : ((3 : ℕ) : F) = 1 := by
+    rw [show (3 : ℕ) = 2 + 1 by norm_num, Nat.cast_add, htwo,
+      Nat.cast_one, zero_add]
+  rw [hthree, map_one]
+  norm_num
+
+lemma derivative_frobeniusTail_super [CharP F 2]
+  (W : WeierstrassCurve F) (e : ℕ) (he : 0 < e) :
+  (frobeniusTail (superH W) (C W.a₃) e).derivative =
+    C (W.a₃ ^ (2 ^ e - 2)) * (X ^ 2 + C W.a₄) := by
+  obtain ⟨e, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : e ≠ 0)
+  rw [frobeniusTail, derivative_add, derivative_pow, derivative_mul,
+    derivative_pow, derivative_C, superH_derivative_local]
+  have htwo : ((2 : ℕ) : F) = 0 := CharP.cast_eq_zero F 2
+  rw [htwo, map_zero]
+  norm_num
+
+lemma eval_superMinusOneNumerator [Finite F] [CharP F 2]
+  (W : WeierstrassCurve F) (x : F) :
+  (superMinusOneNumerator W).eval x =
+    W.a₃ * frobeniusValue ((superH W).eval x) W.a₃
+      (charTwoExponent (F := F)) + W.a₃ ^ 2 := by
+  let fintypeF : Fintype F := Fintype.ofFinite F
+  have hxq : x ^ Nat.card F = x := by
+    rw [@Nat.card_eq_fintype_card F fintypeF]
+    exact FiniteField.pow_card x
+  have hx2q1 : x ^ (2 * Nat.card F + 1) = x ^ 3 := by
+    calc
+      x ^ (2 * Nat.card F + 1) = x ^ (2 * Nat.card F) * x := pow_succ _ _
+      _ = (x ^ Nat.card F) ^ 2 * x := by
+        rw [show 2 * Nat.card F = Nat.card F * 2 by omega, pow_mul]
+      _ = x ^ 3 := by rw [hxq]; ring
+  have hxq2 : x ^ (Nat.card F + 2) = x ^ 3 := by
+    rw [pow_add, hxq]
+    ring
+  simp only [superMinusOneNumerator, eval_add, eval_mul, eval_pow, eval_X,
+    eval_C, eval_superV, hx2q1, hxq2, hxq]
+  have hcancel₁ : x ^ 3 + x ^ 3 = 0 := CharTwo.add_self_eq_zero _
+  have hcancel₂ : W.a₄ * (x + x) = 0 := by rw [CharTwo.add_self_eq_zero, mul_zero]
+  linear_combination hcancel₁ + hcancel₂
+
+lemma super_a₃_ne_zero [CharP F 2]
+  (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJEqZeroNF] :
+  W.a₃ ≠ 0 := by
+  have h := W.Δ'.ne_zero
+  rw [W.coe_Δ', WeierstrassCurve.Δ_of_isCharTwoJEqZeroNF_of_char_two] at h
+  intro ha
+  apply h
+  simp [ha]
+
+
 lemma superX_negPZero_add_Q [Finite F] [CharP F 2]
     (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJEqZeroNF] :
     (superTwist W).toAffine.addX (superPZeroX (F := F)) RatFunc.X

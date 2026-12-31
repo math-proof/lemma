@@ -8,7 +8,7 @@ attribute generated:
 - [path](?lemma=Int.Le0Sub.is.Ge)
 - [comm](?lemma=Int.Ge.is.Le0Sub)
 - [mp](?lemma=Int.Ge.of.Le0Sub)
-- [mpr](?lemma=Int.Le0Sub.of.Ge)
+- [mpr](?lemma=Int.Le0Sub.Le)
 - [mp.comm](?lemma=Int.Le.of.Ge_0Sub)
 - [mpr.comm](?lemma=Int.Ge_0Sub.of.Le)
 - [comm.is](?lemma=Int.Ge_0Sub.is.Le)

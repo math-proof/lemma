@@ -1,7 +1,7 @@
 import Lemma.Bool.SEq.is.Eq
-import Def.Data.Tensor.Bmm
+import Def.Tensor_Append.Tensor_Append.Tensor_Append
 import Lemma.List.Eq.EqAppendS.EqLengthS
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual

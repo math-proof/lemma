@@ -1,5 +1,5 @@
 import Lemma.Nat.Eq.of.Le.Le
-import Lemma.Nat.Ge.of.Eq
+import Lemma.Nat.Ge.Eq
 import Lemma.Set.Le.of.In_Icc
 open Nat Set
 
@@ -22,7 +22,7 @@ private lemma main
 -- proof
   constructor
   ·
-    apply Ge.of.Eq
+    apply Ge.Eq
   ·
     intro h₀
     apply Eq.of.Le.Le (Le.of.In_Icc h₁) h₀

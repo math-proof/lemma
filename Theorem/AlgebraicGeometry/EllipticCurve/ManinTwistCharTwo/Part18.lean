@@ -45,8 +45,40 @@ variable {F : Type u} [Field F]
 
 lemma superV_natDegree [Finite F] [CharP F 2]
     (W : WeierstrassCurve F) :
-    (superV W).natDegree = 3 * 2 ^ (charTwoExponent (F := F) - 1) :=
-  frobeniusTail_super_natDegree W _ (charTwoExponent_pos (F := F))
+    (superV W).natDegree = 3 * 2 ^ (charTwoExponent (F := F) - 1) := by
+  have hH : (superH W).natDegree = 3 := by
+    unfold superH
+    compute_degree <;> norm_num
+  have hgen : ∀ e : ℕ, 0 < e →
+      (frobeniusTail (superH W) (C W.a₃) e).natDegree = 3 * 2 ^ (e - 1) := by
+    intro e
+    induction e using Nat.twoStepInduction with
+    | zero => intro he; omega
+    | one => intro he; simp [frobeniusTail, hH]
+    | more e ih ih1 =>
+      intro he
+      rw [frobeniusTail]
+      have htail : frobeniusTail (superH W) (C W.a₃) (e + 1) ≠ 0 := by
+        intro hzero
+        have hdegree := ih1 (by omega)
+        rw [hzero] at hdegree
+        simp at hdegree
+      rw [natDegree_add_eq_left_of_natDegree_lt]
+      · rw [natDegree_pow, ih1 (by omega)]
+        simp [pow_succ]
+        ring
+      · calc
+        (C W.a₃ ^ (2 ^ (e + 2) - 2) * superH W).natDegree =
+          (C (W.a₃ ^ (2 ^ (e + 2) - 2)) * superH W).natDegree := by
+            rw [map_pow]
+        _ ≤ (superH W).natDegree := Polynomial.natDegree_C_mul_le _ _
+        _ = 3 := hH
+        _ < (frobeniusTail (superH W) (C W.a₃) (e + 1) ^ 2).natDegree := by
+          rw [natDegree_pow, ih1 (by omega)]
+          rw [show e + 1 - 1 = e by omega]
+          have hpow : 0 < 2 ^ e := pow_pos (by norm_num) e
+          nlinarith
+  simpa [superV] using hgen (charTwoExponent (F := F)) (charTwoExponent_pos (F := F))
 
 lemma superMinusOneNumerator_natDegree [Finite F] [CharP F 2]
     (W : WeierstrassCurve F) :

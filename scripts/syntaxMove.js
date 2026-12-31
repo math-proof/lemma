@@ -18,7 +18,7 @@ import { parseArgs } from 'node:util';
 import { compile } from '../server/parser/lean.js';
 import { REPO_ROOT } from '../server/lean/modulePath.js';
 import { cls } from './lemmaSection.js';
-import { syntaxPath, termGrammar, syntaxName as nameOf, ruleKind } from './syntaxPath.js';
+import { syntaxPath, termGrammar, syntaxName as nameOf, ruleKind, productionPattern } from './syntaxPath.js';
 import { unwrappedCommand } from './defPath.js';
 import { precedingDocLine, nextSiblingLine, extractDefBlock, expandImportOnlyModule, isImportOnly, normalizeModuleHeader, lakeModuleTarget } from './defMove.js';
 import { applyExtraction } from './lemmaMove.js';
@@ -28,7 +28,8 @@ import { minimizeImportsCompiled, importEntries, moduleHeader } from './prune_im
 // the production inside an ascription or another pattern.
 // Anti-quotations represent grammar holes. A literal "_" is a different
 // token even when the classifier renders both productions as _[:, _].
-const rulePattern = decl => termGrammar(decl, '$')?.expression.replace(/\s/g, '');
+const rulePattern = decl => decl.production?.rhs?.text === 'command'
+  ? productionPattern(decl)?.shape : termGrammar(decl, '$')?.expression.replace(/\s/g, '');
 const isRule = node => ['LeanMacroRules', 'LeanElabRules'].includes(cls(node));
 
 function containsPattern(node, pattern) {
@@ -58,6 +59,13 @@ const isPrinter = node => cls(node) === 'LeanDef' && /^@\[(?:app_unexpander|app_
 export function planSyntaxMove(source, { syntax, to } = {}) {
   const { args } = compile(source);
   const lines = source.split('\n');
+  // A non-public meta import can parse as LeanArgsSpaceSeparated. Accept
+  // only complete import commands identified by the module header scanner.
+  const { imports, insertAt, legacy } = moduleHeader(source);
+  const importLines = new Set(imports.map(i => source.slice(0, i.start).split('\n').length));
+  const isImport = node => cls(node) === 'LeanImport' ||
+    (cls(node) === 'LeanArgsSpaceSeparated' && node.height === 1 && importLines.has(node.line));
+  const afterImports = insertAt ? source.slice(0, insertAt).split('\n').length : 0;
   const declarations = args.filter(isProduction);
   const selected = declarations.filter(n => !syntax || syntax === nameOf(n) || syntax === '@' + n.line);
   if (!selected.length || (syntax && selected.length !== 1))
@@ -66,11 +74,12 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
   const decl = selected[0];
   const macro = cls(decl) === 'LeanMacro';
   const root = macro ? 'Macro' : 'Syntax';
-  if (macro && !decl.production) throw new Error('Cannot isolate macro production and expansion');
+  const info = syntaxPath(decl);
+  if (macro && !decl.production && info?.category !== 'command')
+    throw new Error('Cannot isolate macro production and expansion');
   const name = nameOf(decl);
   if (name && declarations.some(n => n !== decl && nameOf(n) === name))
     throw new Error('Duplicate syntax name: ' + name);
-  const info = syntaxPath(decl);
   const splitPrinters = !syntax && args.some(command =>
     command.line > selected.at(-1).line && isPrinter(unwrappedCommand(command)));
   if (splitPrinters && selected.some(n => cls(n) !== 'LeanSyntax' || n.isNamedParser))
@@ -115,7 +124,7 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
       const kind = cls(node);
       if (trivia.has(kind)) continue;
       if (offset + command.line < decl.line) {
-        if ((['LeanImport', 'LeanOpen'].includes(cls(command)) && !command.localCommand) ||
+        if (isImport(command) || (cls(command) === 'LeanOpen' && !command.localCommand) ||
             (kind === 'LeanToken' && node.text === 'module') ||
             (kind === 'LeanSection' && /^public (?:meta )?section$/.test(String(node)))) {
           headerEnd = command.line - 1 + command.height;
@@ -137,8 +146,6 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
     if (!unexpanderLines.length || !end || end < selected.at(-1).line || end >= unexpanderLines[0])
       throw new Error('Expected a syntax and rule block followed by pretty-printer definitions');
     const header = lines.slice(0, headerEnd);
-    const { insertAt, legacy } = moduleHeader(source);
-    const afterImports = insertAt ? source.slice(0, insertAt).split('\n').length : 0;
     header.splice(afterImports, 0, (legacy ? '' : 'public ') + 'import ' + module);
     return { target, module, declarations: selected.map(n => ({name:nameOf(n), line:n.line})),
       macroLines, elabLines, unexpanderLines,
@@ -154,7 +161,7 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
       const kind = cls(node);
       if (isRule(node)) (kind === 'LeanMacroRules' ? macroLines : elabLines).push(node.line);
       else if (!trivia.has(kind) && !isProduction(node) &&
-          !['LeanImport','LeanSection','LeanOpen','LeanNamespace','LeanEnd'].includes(kind) &&
+          !isImport(node) && !['LeanSection','LeanOpen','LeanNamespace','LeanEnd'].includes(kind) &&
           !(kind === 'LeanToken' && node.text === 'module') &&
           !(kind === 'LeanDef' && /@\[app_unexpander\b/.test(String(node))))
         throw new Error(`Review dependent command at line ${node.line} (${kind}) before moving`);
@@ -164,7 +171,6 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
       macroLines, elabLines, targetSource:normalizeModuleHeader(source), updated:prefix + 'import ' + module + '\n' };
   }
   const pattern = rulePattern(decl);
-  const header = [];
   const ranges = [];
   const macroLines = [];
   const elabLines = [];
@@ -188,10 +194,9 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
       retained = true;
       continue;
     }
-    if (kind === 'LeanImport' || line === 'module' || kind === 'LeanSection' ||
+    if (isImport(node) || line === 'module' || kind === 'LeanSection' ||
         /^open\s/.test(line)) {
-      if (node.line < decl.line) header.push(node);
-      else if (kind !== 'LeanImport') throw new Error('Scope changes after syntax are unsupported');
+      if (node.line >= decl.line && !isImport(node)) throw new Error('Scope changes after syntax are unsupported');
       continue;
     }
     if (isProduction(node) && node !== decl) continue;
@@ -212,9 +217,7 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
   const ruleCount = args.filter(n => isRule(unwrappedCommand(n))).length;
   const matched = macroLines.length + elabLines.length;
   if (!macro && !matched && ruleCount) throw new Error('No matching macro_rules or elab_rules found');
-  const imports = header.filter(n => cls(n) === 'LeanImport');
-  const isModule = header.some(n => lines[n.line - 1].trim() === 'module');
-  const afterImports = imports.at(-1)?.line ?? (isModule ? header.find(n => lines[n.line - 1].trim() === 'module').line : 0);
+  const isModule = !legacy;
   if (pattern && declarations.some(n => n !== decl && rulePattern(n) === pattern))
     throw new Error('Ambiguous syntax production');
   const remaining = [...lines];

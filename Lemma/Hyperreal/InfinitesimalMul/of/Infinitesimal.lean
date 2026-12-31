@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.InfinitesimalDiv.of.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalDiv.Infinitesimal
 open Hyperreal
 
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   (x * r) → 0 := by
 -- proof
-  have := InfinitesimalDiv.of.Infinitesimal h r⁻¹
+  have := InfinitesimalDiv.Infinitesimal h r⁻¹
   simp at this
   assumption
 

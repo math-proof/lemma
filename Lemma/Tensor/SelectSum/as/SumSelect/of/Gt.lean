@@ -1,5 +1,5 @@
 import Lemma.Fin.Sum.All_Eq.Eq
-import Lemma.List.DropEraseIdx.eq.AppendDropTake.of.Ge
+import Lemma.List.DropEraseIdx.eq.AppendDropS.Ge
 import Lemma.List.DropEraseIdx.eq.Drop.of.Lt
 import Lemma.List.EraseIdxEraseIdx.of.Gt.GtLength
 import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
@@ -170,7 +170,7 @@ private lemma main
           rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
           rw [GetSum.eq.Sum_Get.fin]
           simp [GetEraseIdx.eq.Get.of.Gt.GtLength h_k h_d]
-          simp [DropEraseIdx.eq.AppendDropTake.of.Ge h_d]
+          simp [DropEraseIdx.eq.AppendDropS.Ge h_d]
           rw [DataSum.eq.Sum_DataSelect X ⟨k, by grind⟩]
           rw [GetSum.eq.Sum_Get.fin]
           have h_cast := (GetEraseIdx.eq.Get.of.Lt.GtLength h_k h_d).symm
@@ -215,7 +215,7 @@ private lemma main
                   ·
                     grind
                 ·
-                  simp [DropEraseIdx.eq.AppendDropTake.of.Ge h_d] at h_r
+                  simp [DropEraseIdx.eq.AppendDropS.Ge h_d] at h_r
                   exact h_r
               let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               have h_qₐ := qₐ.isLt
@@ -256,9 +256,9 @@ private lemma main
                   simp [ProdDrop.eq.MulProdSDrop.Le (show k + 1 ≥ d + 1 by omega) s] at ⊢ h_qₑ_div h_rₑ_mod
                   rw [ProdDropTake_Add_1.eq.MulProdDrop_Add_1Get.Gt.GtLength h_k h_d] at ⊢ h_qₑ_div h_rₑ_mod
                   repeat rw [Div_Mul.eq.DivDiv.comm] at h_qₑ_div
-                  rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)] at h_qₑ_div
+                  rw [DivAddMul.eq.Add_Div.Ne_0 (by grind)] at h_qₑ_div
                   rw [AddAdd.eq.Add_Add] at h_qₑ_div
-                  rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)] at h_qₑ_div
+                  rw [DivAddMul.eq.Add_Div.Ne_0 (by grind)] at h_qₑ_div
                   repeat rw [Mod_Mul.eq.AddMul_Mod.of.Lt (by assumption)] at h_rₑ_mod
                   simp [h_rₑ_mod]
                   repeat rw [MulAdd.eq.AddMulS]
@@ -267,10 +267,10 @@ private lemma main
                   conv_rhs => rw [AddAdd.comm]
                   simp
                   rw [Mul_Mul.eq.MulMul] at h_qₐ_div h_rₐ_mod
-                  rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)] at h_qₐ_div
+                  rw [DivAddMul.eq.Add_Div.Ne_0 (by grind)] at h_qₐ_div
                   simp at h_rₐ_mod
                   simp [h_rₐ_mod]
-                  simp [DropEraseIdx.eq.AppendDropTake.of.Ge (show k ≥ d + 1 by omega)] at h_q_div h_r_mod
+                  simp [DropEraseIdx.eq.AppendDropS.Ge (show k ≥ d + 1 by omega)] at h_q_div h_r_mod
                   rw [DropEraseIdx.eq.Drop.of.Lt h_d] at h_q'_div h_r'_mod
                   simp [h_r_mod, h_r'_mod]
                   rw [AddMulS.eq.MulAdd]
@@ -462,7 +462,7 @@ private lemma ndarray
         rw [this, DropEraseIdx.eq.Drop.of.Lt h_d]
       have h_dropL : ((s.eraseIdx k).drop (d.val + 1)).prod =
           ((s.take k).drop (d.val + 1)).prod * (s.drop (k + 1)).prod := by
-        rw [DropEraseIdx.eq.AppendDropTake.of.Ge (show k ≥ d.val + 1 by omega), List.prod_append]
+        rw [DropEraseIdx.eq.AppendDropS.Ge (show k ≥ d.val + 1 by omega), List.prod_append]
       have h_dropR : (s.drop (d.val + 1)).prod =
           ((s.take k).drop (d.val + 1)).prod * (s.drop k).prod := by
         have h_kd : d.val + 1 ≤ k := by omega

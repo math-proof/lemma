@@ -1,6 +1,8 @@
 import Lemma.Tensor.EqData1'1
 import Lemma.Vector.EqGet1_1.of.Lt
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Tensor.Type
 open Tensor Vector

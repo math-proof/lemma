@@ -58,7 +58,7 @@ private lemma ndarray
     apply ndarray_data_injective
     funext k
     fin_cases k
-    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, List.tail_cons,
+    simp [NDArray.toMatrix, GetElem.getElem, NDArray.get, NDArray.toVector, List.tail_cons,
       List.prod_cons, List.prod_nil]
   have h_mat : Y.toMatrix = (Matrix.of fun i j => Mul.mul (ai j) (X.toMatrix i j)) := by
     funext i j
@@ -83,4 +83,4 @@ private lemma ndarray
 
 
 -- created on 2022-01-15
--- updated on 2026-12-22
+-- updated on 2026-12-31

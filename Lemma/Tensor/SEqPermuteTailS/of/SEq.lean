@@ -1,10 +1,12 @@
 import Lemma.Vector.SEq.SEq.SEqUFnS
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
 import Def.Tensor.Tensor_Swap_SubLength_2Sub_1
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual

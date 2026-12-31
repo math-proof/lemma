@@ -10,7 +10,7 @@ set_option linter.unusedDecidableInType false
 set_option maxRecDepth 4000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Walls/bc67supervertex.lean -/
 /-

@@ -13,7 +13,6 @@ open scoped Pointwise
 /--
 [hensel_lift_ramificationIdx_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma hensel_lift_ramificationIdx_eq_one
   [CommRing A]
   [IsDomain A]
@@ -39,15 +38,14 @@ lemma hensel_lift_ramificationIdx_eq_one
   [IsScalarTower A B L]
   [IsScalarTower A K L]
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
-  {α : IsLocalRing.ResidueField B}
-  {β : B}
-  [IsDiscreteValuationRing ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β}))]
-  [IsLocalHom (algebraMap A ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β})))]
--- given
+  (α : IsLocalRing.ResidueField B)
   (hα : IntermediateField.adjoin (IsLocalRing.ResidueField A) {α} = ⊤)
-  (hβ : (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)) β = α) :
+  (β : B)
+  (hβ : (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)) β = α)
+  [IsDiscreteValuationRing ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β}))]
+  [IsLocalHom (algebraMap A ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β})))] :
 -- imply
-  (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β}))) = 1 := by
+  (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β}))) = 1 := by
 -- proof
   set E₀ := IntermediateField.adjoin K {algebraMap B L β}
   set C := integralClosure A ↥E₀
@@ -98,12 +96,21 @@ lemma hensel_lift_ramificationIdx_eq_one
 /--
 [integralClosure_formallyUnramified_of_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma integralClosure_formallyUnramified_of_hensel_lift
-  {α : IsLocalRing.ResidueField B}
-  {β : B}
--- given
+  (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+  (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+  [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
+  [NoZeroSMulDivisors A B]
+  (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
+  [Algebra.IsSeparable K L]
+  [Algebra B L] [IsFractionRing B L]
+  [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
+  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
+  (α : IsLocalRing.ResidueField B)
   (hα : IntermediateField.adjoin (IsLocalRing.ResidueField A) {α} = ⊤)
+  (β : B)
   (hβ : (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)) β = α) :
 -- imply
   Algebra.FormallyUnramified A (integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β})) := by
@@ -142,7 +149,7 @@ lemma integralClosure_formallyUnramified_of_hensel_lift
       (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField ↥C) (IsLocalRing.ResidueField B)
   have hmap : Ideal.map (algebraMap A ↥C) (IsLocalRing.maximalIdeal A) =
     IsLocalRing.maximalIdeal ↥C := by
-    exact map_maximalIdeal_eq_of_ramificationIdx_one A ↥C
+    exact map_maximalIdeal_eq_of_ramificationIdx_one (A := A) (B := ↥C)
       (hensel_lift_ramificationIdx_eq_one α hα β hβ)
   exact Algebra.FormallyUnramified.of_map_maximalIdeal hmap
 set_option maxHeartbeats 999999 in
@@ -151,12 +158,21 @@ set_option synthInstance.maxHeartbeats 400000 in
 /--
 [adjoin_degree_eq_resDeg_of_hensel_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma adjoin_degree_eq_resDeg_of_hensel_lift
-  {α : IsLocalRing.ResidueField B}
-  {β : B}
--- given
+  (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+  (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+  [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
+  [NoZeroSMulDivisors A B]
+  (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
+  [Algebra.IsSeparable K L]
+  [Algebra B L] [IsFractionRing B L]
+  [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
+  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
+  (α : IsLocalRing.ResidueField B)
   (hα : IntermediateField.adjoin (IsLocalRing.ResidueField A) {α} = ⊤)
+  (β : B)
   (hβ : (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)) β = α) :
 -- imply
   Module.finrank K ↥(IntermediateField.adjoin K {algebraMap B L β}) = Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) := by
@@ -270,18 +286,17 @@ lemma adjoin_degree_eq_resDeg_of_hensel_lift
 /--
 [thm_10_13_exists_unram_subext_of_degree_f](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_13_exists_unram_subext_of_degree_f
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -289,7 +304,7 @@ lemma thm_10_13_exists_unram_subext_of_degree_f
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -321,7 +336,6 @@ set_option synthInstance.maxHeartbeats 400000 in
 /--
 [thm_10_13_unram_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_13_unram_le
   [CommRing A]
   [IsDomain A]
@@ -347,7 +361,7 @@ lemma thm_10_13_unram_le
   [IsScalarTower A B L]
   [IsScalarTower A K L]
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
-  {E E₀ : IntermediateField K L}
+  (E E₀ : IntermediateField K L)
 -- given
   (hE : IsFiniteUnramifiedSubext A K L E)
   (hE₀_unram : IsFiniteUnramifiedSubext A K L E₀)
@@ -425,15 +439,15 @@ lemma thm_10_13_unram_le
     Algebra.isSeparable_tower_bot_of_isSeparable
       (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField ↥C_E₀) (IsLocalRing.ResidueField B)
   haveI : IsUnramifiedDVRExtension A ↥C_E :=
-    isFiniteUnramifiedSubext_integralClosure_isUnramifiedDVR A K L E ⟨hE_fin, hE_unram⟩
+    isFiniteUnramifiedSubext_integralClosure_isUnramifiedDVR (A := A) (K := K) (L := L) (E := E) ⟨hE_fin, hE_unram⟩
   haveI : IsUnramifiedDVRExtension A ↥C_E₀ :=
-    isFiniteUnramifiedSubext_integralClosure_isUnramifiedDVR A K L E₀ ⟨hE₀_fin, hE₀_unram⟩
+    isFiniteUnramifiedSubext_integralClosure_isUnramifiedDVR (A := A) (K := K) (L := L) (E := E₀) ⟨hE₀_fin, hE₀_unram⟩
   haveI : IsAdicComplete (IsLocalRing.maximalIdeal ↥C_E) ↥C_E :=
-    integral_closure_isAdicComplete A K ↥E
+    integral_closure_isAdicComplete (A := A) (K := K) (L := ↥E)
   haveI : IsAdicComplete (IsLocalRing.maximalIdeal ↥C_E₀) ↥C_E₀ :=
-    integral_closure_isAdicComplete A K ↥E₀
+    integral_closure_isAdicComplete (A := A) (K := K) (L := ↥E₀)
   haveI : HenselianLocalRing A :=
-    dvr_extension_henselian A
+    dvr_extension_henselian (B := A)
   let f_E : IsLocalRing.ResidueField ↥C_E →ₐ[IsLocalRing.ResidueField A]
     IsLocalRing.ResidueField B :=
     residueFieldFunctorAlg ι_E
@@ -556,18 +570,17 @@ lemma thm_10_13_unram_le
 /--
 [thm_10_13_unram_field_embedding](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_13_unram_field_embedding
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -575,7 +588,7 @@ lemma thm_10_13_unram_field_embedding
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -586,7 +599,7 @@ lemma thm_10_13_unram_field_embedding
   [IsScalarTower A B L]
   [IsScalarTower A K L]
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
-  {E E₀ : IntermediateField K L}
+  (E E₀ : IntermediateField K L)
 -- given
   (hE : IsFiniteUnramifiedSubext A K L E)
   (hE₀_unram : IsFiniteUnramifiedSubext A K L E₀)
@@ -602,18 +615,17 @@ lemma thm_10_13_unram_field_embedding
 /--
 [thm_10_13_unram_subext_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_13_unram_subext_maximal
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -621,7 +633,7 @@ lemma thm_10_13_unram_subext_maximal
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -632,7 +644,7 @@ lemma thm_10_13_unram_subext_maximal
   [IsScalarTower A B L]
   [IsScalarTower A K L]
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
-  {E₀ : IntermediateField K L}
+  (E₀ : IntermediateField K L)
 -- given
   (hE₀_unram : IsFiniteUnramifiedSubext A K L E₀)
   (hE₀_deg : Module.finrank K E₀ = Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)) :
@@ -650,18 +662,17 @@ lemma thm_10_13_unram_subext_maximal
 /--
 [AKLB_resDeg_over_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma AKLB_resDeg_over_eq_one
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -669,7 +680,7 @@ lemma AKLB_resDeg_over_eq_one
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -680,7 +691,7 @@ lemma AKLB_resDeg_over_eq_one
   [IsScalarTower A B L]
   [IsScalarTower A K L]
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
-  {E₀ : IntermediateField K L}
+  (E₀ : IntermediateField K L)
   [Algebra ↥(integralClosure A ↥E₀) B]
   [IsScalarTower A ↥(integralClosure A ↥E₀) B]
   [IsLocalHom (algebraMap ↥(integralClosure A ↥E₀) B)]
@@ -688,9 +699,11 @@ lemma AKLB_resDeg_over_eq_one
   (hE₀_unram : IsFiniteUnramifiedSubext A K L E₀)
   (hE₀_deg : Module.finrank K E₀ = Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)) :
 -- imply
-  let _instDVR := AKLB_intClE_isDVR A K L E₀ Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥E₀)) (IsLocalRing.ResidueField B) = 1 := by
+  let _instDVR := AKLB_intClE_isDVR A K L E₀
+  Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥E₀)) (IsLocalRing.ResidueField B) = 1 := by
 -- proof
   intro _instDVR
+  haveI := _instDVR
   obtain ⟨hE₀_fin, hE₀_funram⟩ := hE₀_unram
   haveI hLC : IsLocalHom (algebraMap A ↥(integralClosure A ↥E₀)) := by
     have : IsLocalHom ((algebraMap ↥(integralClosure A ↥E₀) B).comp
@@ -746,18 +759,17 @@ lemma AKLB_resDeg_over_eq_one
 /--
 [thm_10_13_totally_ramified_complement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_13_totally_ramified_complement
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -765,7 +777,7 @@ lemma thm_10_13_totally_ramified_complement
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -776,14 +788,19 @@ lemma thm_10_13_totally_ramified_complement
   [IsScalarTower A B L]
   [IsScalarTower A K L]
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
-  {E₀ : IntermediateField K L}
+  (E₀ : IntermediateField K L)
 -- given
   (hE₀_unram : IsFiniteUnramifiedSubext A K L E₀)
   (hE₀_deg : Module.finrank K E₀ = Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)) :
 -- imply
-  let _instDVR := AKLB_intClE_isDVR A K L E₀ ∃ (algOEB : Algebra ↥(integralClosure A ↥E₀) B) (_ : IsScalarTower A ↥(integralClosure A ↥E₀) B) (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥E₀) B _ _ algOEB)), Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥E₀)) (IsLocalRing.ResidueField B) = 1 := by
+  let _instDVR := AKLB_intClE_isDVR A K L E₀
+  ∃ (algOEB : Algebra ↥(integralClosure A ↥E₀) B)
+    (_ : IsScalarTower A ↥(integralClosure A ↥E₀) B)
+    (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥E₀) B _ _ algOEB)),
+    Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥E₀)) (IsLocalRing.ResidueField B) = 1 := by
 -- proof
   intro _instDVR
+  haveI := _instDVR
   set C := integralClosure A ↥E₀
   letI algCL : Algebra ↥C L :=
     ((E₀.val.restrictScalars A).comp C.val).toAlgebra
@@ -812,18 +829,17 @@ lemma thm_10_13_totally_ramified_complement
 /--
 [thm_10_13_maxUnram_eq_resDeg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_13_maxUnram_eq_resDeg
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -831,7 +847,7 @@ lemma thm_10_13_maxUnram_eq_resDeg
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -853,18 +869,17 @@ lemma thm_10_13_maxUnram_eq_resDeg
 /--
 [thm_10_23_part_i](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_23_part_i
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -872,7 +887,7 @@ lemma thm_10_23_part_i
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -901,8 +916,18 @@ lemma thm_10_23_part_i
 /--
 [thm_10_23_part_ii_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
-lemma thm_10_23_part_ii_degree :
+lemma thm_10_23_part_ii_degree
+  (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+  (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+  [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
+  [NoZeroSMulDivisors A B]
+  (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
+  [Algebra.IsSeparable K L]
+  [Algebra B L] [IsFractionRing B L]
+  [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
+  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)] :
 -- imply
   Module.finrank (↥(maximalUnramifiedSubextension A K L)) L = AKLB_ramIdx A B := by
 -- proof
@@ -913,7 +938,7 @@ lemma thm_10_23_part_ii_degree :
   have hT := thm_10_23_part_i A K B L
   have htower := (Module.finrank_mul_finrank K
     (↥(maximalUnramifiedSubextension A K L)) L).symm
-  have hef := AKLB_degree_eq_ramIdx_mul_resDeg A K B L
+  have hef := AKLB_degree_eq_ramIdx_mul_resDeg (A := A) (K := K) (B := B) (L := L)
   rw [hef, hT] at htower
   have hf_pos : 0 < AKLB_resDeg A B := Module.finrank_pos
   rw [mul_comm (AKLB_ramIdx A B) (AKLB_resDeg A B)] at htower
@@ -922,18 +947,17 @@ lemma thm_10_23_part_ii_degree :
 /--
 [thm_10_23_part_ii_totally_ramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_23_part_ii_totally_ramified
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -941,7 +965,7 @@ lemma thm_10_23_part_ii_totally_ramified
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -953,9 +977,17 @@ lemma thm_10_23_part_ii_totally_ramified
   [IsScalarTower A K L]
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)] :
 -- imply
-  let _instDVR := AKLB_intClE_isDVR A K L (maximalUnramifiedSubextension A K L) ∃ (algOEB : Algebra ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B) (_ : IsScalarTower A ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B) (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B _ _ algOEB)), Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L))) (IsLocalRing.ResidueField B) = 1 := by
+  let _instDVR := AKLB_intClE_isDVR A K L (maximalUnramifiedSubextension A K L)
+  ∃ (algOEB : Algebra ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B)
+    (_ : IsScalarTower A ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B)
+    (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L))
+      B _ _ algOEB)),
+    Module.finrank
+      (IsLocalRing.ResidueField ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)))
+      (IsLocalRing.ResidueField B) = 1 := by
 -- proof
   intro _instDVR
+  haveI := _instDVR
   obtain ⟨E₀, _, _, hE₀_max, hE₀_ram⟩ := thm_10_13_maxUnram_eq_resDeg A K B L
   have hT_eq : maximalUnramifiedSubextension A K L = E₀ := by
     apply le_antisymm
@@ -967,18 +999,17 @@ lemma thm_10_23_part_ii_totally_ramified
 /--
 [thm_10_23_part_iii_galois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_23_part_iii_galois
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -986,7 +1017,7 @@ lemma thm_10_23_part_iii_galois
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1005,23 +1036,22 @@ lemma thm_10_23_part_iii_galois
   constructor
   · exact IntermediateField.isSeparable_tower_bot K (maximalUnramifiedSubextension A K L)
   · rw [IntermediateField.normal_iff_forall_map_eq']
-    exact maximalUnramifiedSubextension_map_eq A K L
+    exact fun σ => maximalUnramifiedSubextension_map_eq (A := A) (K := K) (L := L) (σ := σ)
 
 /--
 [thm_10_23_galLK_eq_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_23_galLK_eq_decomp
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1029,7 +1059,7 @@ lemma thm_10_23_galLK_eq_decomp
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1056,7 +1086,6 @@ lemma thm_10_23_galLK_eq_decomp
 /--
 [smul_algebraMap_eq_galois](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma smul_algebraMap_eq_galois
   [Field K]
   [Field L]
@@ -1077,18 +1106,17 @@ lemma smul_algebraMap_eq_galois
 /--
 [dvr_card_inertia_subgroupOf_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma dvr_card_inertia_subgroupOf_eq
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1096,7 +1124,7 @@ lemma dvr_card_inertia_subgroupOf_eq
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1112,7 +1140,7 @@ lemma dvr_card_inertia_subgroupOf_eq
   [SMulDistribClass (L ≃ₐ[K] L) B L]
   [SMulCommClass (L ≃ₐ[K] L) A B]
   [Algebra.IsInvariant A B (L ≃ₐ[K] L)]
-  {E : IntermediateField K L}
+  (E : IntermediateField K L)
   [FiniteDimensional K E]
 -- given
   (hunram : Algebra.FormallyUnramified A (integralClosure A E)) :
@@ -1177,18 +1205,17 @@ lemma dvr_card_inertia_subgroupOf_eq
 /--
 [cor_7_14_inertia_le_fixingSubgroup_of_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma cor_7_14_inertia_le_fixingSubgroup_of_unramified
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1196,7 +1223,7 @@ lemma cor_7_14_inertia_le_fixingSubgroup_of_unramified
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1212,7 +1239,7 @@ lemma cor_7_14_inertia_le_fixingSubgroup_of_unramified
   [SMulDistribClass (L ≃ₐ[K] L) B L]
   [SMulCommClass (L ≃ₐ[K] L) A B]
   [Algebra.IsInvariant A B (L ≃ₐ[K] L)]
-  {E : IntermediateField K L}
+  (E : IntermediateField K L)
 -- given
   (hfin : FiniteDimensional K E)
   (hunram : Algebra.FormallyUnramified A (integralClosure A E)) :
@@ -1237,18 +1264,17 @@ lemma cor_7_14_inertia_le_fixingSubgroup_of_unramified
 /--
 [cor_7_14_map_maximalIdeal_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma cor_7_14_map_maximalIdeal_fixedField_inertia
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1256,7 +1282,7 @@ lemma cor_7_14_map_maximalIdeal_fixedField_inertia
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1270,9 +1296,13 @@ lemma cor_7_14_map_maximalIdeal_fixedField_inertia
   [IsGalois K L]
   [MulSemiringAction (L ≃ₐ[K] L) B] :
 -- imply
-  let E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)) let _instDVR := AKLB_intClE_isDVR A K L E Ideal.map (algebraMap A ↥(integralClosure A ↥E)) (IsLocalRing.maximalIdeal A) = IsLocalRing.maximalIdeal ↥(integralClosure A ↥E) := by
+  let E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L))
+  let _instDVR := AKLB_intClE_isDVR A K L E
+  Ideal.map (algebraMap A ↥(integralClosure A ↥E)) (IsLocalRing.maximalIdeal A) =
+    IsLocalRing.maximalIdeal ↥(integralClosure A ↥E) := by
 -- proof
   intro E _instDVR
+  haveI := _instDVR
   set C := integralClosure A (↥E) with hC_def
   haveI : FiniteDimensional K ↥E := IntermediateField.finiteDimensional_left E
   haveI : Algebra.IsSeparable K ↥E := IntermediateField.isSeparable_tower_bot K E
@@ -1300,18 +1330,17 @@ lemma cor_7_14_map_maximalIdeal_fixedField_inertia
 /--
 [dvr_ramIdx_fixedField_inertia_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma dvr_ramIdx_fixedField_inertia_eq_one
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1319,7 +1348,7 @@ lemma dvr_ramIdx_fixedField_inertia_eq_one
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1333,9 +1362,13 @@ lemma dvr_ramIdx_fixedField_inertia_eq_one
   [IsGalois K L]
   [MulSemiringAction (L ≃ₐ[K] L) B] :
 -- imply
-  let E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)) let _instDVR := AKLB_intClE_isDVR A K L E (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal ↥(integralClosure A ↥E)) = 1 := by
+  let E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L))
+  let _instDVR := AKLB_intClE_isDVR A K L E
+  (IsLocalRing.maximalIdeal A).ramificationIdx'
+    (IsLocalRing.maximalIdeal ↥(integralClosure A ↥E)) = 1 := by
 -- proof
   intro E _instDVR
+  haveI := _instDVR
   set C := integralClosure A (↥E) with hC_def
   haveI : FiniteDimensional K ↥E := IntermediateField.finiteDimensional_left E
   haveI : Algebra.IsSeparable K ↥E := IntermediateField.isSeparable_tower_bot K E
@@ -1385,18 +1418,17 @@ lemma dvr_ramIdx_fixedField_inertia_eq_one
 /--
 [dvr_isSeparable_residueField_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma dvr_isSeparable_residueField_fixedField_inertia
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1404,7 +1436,7 @@ lemma dvr_isSeparable_residueField_fixedField_inertia
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1419,9 +1451,13 @@ lemma dvr_isSeparable_residueField_fixedField_inertia
   [MulSemiringAction (L ≃ₐ[K] L) B]
   [IsLocalHom (algebraMap A ↥(integralClosure A ↥(IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)))))] :
 -- imply
-  let E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)) let _instDVR := AKLB_intClE_isDVR A K L E Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField ↥(integralClosure A ↥E)) := by
+  let E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L))
+  let _instDVR := AKLB_intClE_isDVR A K L E
+  Algebra.IsSeparable (IsLocalRing.ResidueField A)
+    (IsLocalRing.ResidueField ↥(integralClosure A ↥E)) := by
 -- proof
   intro E _instDVR
+  haveI := _instDVR
   set C := integralClosure A ↥E
   letI algCL : Algebra ↥C L :=
     ((E.val.restrictScalars A).comp C.val).toAlgebra
@@ -1460,18 +1496,17 @@ lemma dvr_isSeparable_residueField_fixedField_inertia
 /--
 [cor_7_14_fixedField_inertia_map_and_sep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma cor_7_14_fixedField_inertia_map_and_sep
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1479,7 +1514,7 @@ lemma cor_7_14_fixedField_inertia_map_and_sep
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1493,9 +1528,16 @@ lemma cor_7_14_fixedField_inertia_map_and_sep
   [IsGalois K L]
   [MulSemiringAction (L ≃ₐ[K] L) B] :
 -- imply
-  let E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L)) let _instDVR := AKLB_intClE_isDVR A K L E ∃ (_ : IsLocalHom (algebraMap A ↥(integralClosure A ↥E))), Ideal.map (algebraMap A ↥(integralClosure A ↥E)) (IsLocalRing.maximalIdeal A) = IsLocalRing.maximalIdeal ↥(integralClosure A ↥E) ∧ Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField ↥(integralClosure A ↥E)) := by
+  let E := IntermediateField.fixedField ((IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L))
+  let _instDVR := AKLB_intClE_isDVR A K L E
+  ∃ (_ : IsLocalHom (algebraMap A ↥(integralClosure A ↥E))),
+    Ideal.map (algebraMap A ↥(integralClosure A ↥E)) (IsLocalRing.maximalIdeal A) =
+      IsLocalRing.maximalIdeal ↥(integralClosure A ↥E) ∧
+    Algebra.IsSeparable (IsLocalRing.ResidueField A)
+      (IsLocalRing.ResidueField ↥(integralClosure A ↥E)) := by
 -- proof
   intro E _instDVR
+  haveI := _instDVR
   set C := integralClosure A ↥E
   letI algCL : Algebra ↥C L :=
     ((E.val.restrictScalars A).comp C.val).toAlgebra
@@ -1516,7 +1558,7 @@ lemma cor_7_14_fixedField_inertia_map_and_sep
   have hmap : Ideal.map (algebraMap A ↥C) (IsLocalRing.maximalIdeal A) =
     IsLocalRing.maximalIdeal ↥C := by
     haveI := hlocal_A_C
-    exact map_maximalIdeal_eq_of_ramificationIdx_one A ↥C hramIdx
+    exact map_maximalIdeal_eq_of_ramificationIdx_one (A := A) (B := ↥C) hramIdx
   haveI := hlocal_A_C
   have hsep := dvr_isSeparable_residueField_fixedField_inertia A K B L
   exact ⟨hlocal_A_C, hmap, hsep⟩
@@ -1524,18 +1566,17 @@ lemma cor_7_14_fixedField_inertia_map_and_sep
 /--
 [cor_7_14_fixedField_inertia_formallyUnramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma cor_7_14_fixedField_inertia_formallyUnramified
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1543,7 +1584,7 @@ lemma cor_7_14_fixedField_inertia_formallyUnramified
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1574,18 +1615,17 @@ lemma cor_7_14_fixedField_inertia_formallyUnramified
 /--
 [formallyUnramified_le_fixedField_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma formallyUnramified_le_fixedField_inertia
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1593,7 +1633,7 @@ lemma formallyUnramified_le_fixedField_inertia
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1609,7 +1649,7 @@ lemma formallyUnramified_le_fixedField_inertia
   [SMulDistribClass (L ≃ₐ[K] L) B L]
   [SMulCommClass (L ≃ₐ[K] L) A B]
   [Algebra.IsInvariant A B (L ≃ₐ[K] L)]
-  {E : IntermediateField K L}
+  (E : IntermediateField K L)
 -- given
   (hE : IsFiniteUnramifiedSubext A K L E) :
 -- imply
@@ -1623,18 +1663,17 @@ lemma formallyUnramified_le_fixedField_inertia
 /--
 [fixedField_inertia_formallyUnramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma fixedField_inertia_formallyUnramified
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1642,7 +1681,7 @@ lemma fixedField_inertia_formallyUnramified
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1667,18 +1706,17 @@ lemma fixedField_inertia_formallyUnramified
 /--
 [fixedField_inertia_eq_maxUnram](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma fixedField_inertia_eq_maxUnram
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1686,7 +1724,7 @@ lemma fixedField_inertia_eq_maxUnram
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1719,18 +1757,17 @@ lemma fixedField_inertia_eq_maxUnram
 /--
 [thm_10_23_galLE_eq_inertia](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_23_galLE_eq_inertia
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1738,7 +1775,7 @@ lemma thm_10_23_galLE_eq_inertia
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1763,18 +1800,17 @@ lemma thm_10_23_galLE_eq_inertia
 /--
 [thm_10_23_galEK_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_23_galEK_iso
-  {A : Type*}
+  (A : Type*)
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  {K : Type*}
+  (K : Type*)
   [Field K]
   [Algebra A K]
   [IsFractionRing A K]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  {B : Type*}
+  (B : Type*)
   [CommRing B]
   [IsDomain B]
   [IsDiscreteValuationRing B]
@@ -1782,7 +1818,7 @@ lemma thm_10_23_galEK_iso
   [IsLocalHom (algebraMap A B)]
   [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-  {L : Type*}
+  (L : Type*)
   [Field L]
   [Algebra K L]
   [FiniteDimensional K L]
@@ -1853,11 +1889,40 @@ lemma thm_10_23_galEK_iso
 /--
 [thm_10_23](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
-@[path]
 lemma thm_10_23
+  (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+  (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+  [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
+  [NoZeroSMulDivisors A B]
+  (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
+  [Algebra.IsSeparable K L]
+  [Algebra B L] [IsFractionRing B L]
+  [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
+  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   [IsGalois K L] :
 -- imply
-  let _intCl : IsIntegralClosure B A L := IsIntegralClosure.of_isIntegrallyClosed B A L let _act : MulSemiringAction (L ≃ₐ[K] L) B := IsIntegralClosure.MulSemiringAction A K L B Module.finrank K (maximalUnramifiedSubextension A K L) = AKLB_resDeg A B ∧ Module.finrank (↥(maximalUnramifiedSubextension A K L)) L = AKLB_ramIdx A B ∧ (let _instDVR := AKLB_intClE_isDVR A K L (maximalUnramifiedSubextension A K L) ∃ (algOEB : Algebra ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B) (_ : IsScalarTower A ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B) (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B _ _ algOEB)), Module.finrank (IsLocalRing.ResidueField ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L))) (IsLocalRing.ResidueField B) = 1) ∧ IsGalois K (maximalUnramifiedSubextension A K L) ∧ MulAction.stabilizer (L ≃ₐ[K] L) (IsLocalRing.maximalIdeal B) = ⊤ ∧ (maximalUnramifiedSubextension A K L).fixingSubgroup = (IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L) ∧ Nonempty ((↥(maximalUnramifiedSubextension A K L) ≃ₐ[K] ↥(maximalUnramifiedSubextension A K L)) ≃* (IsLocalRing.ResidueField B ≃ₐ[IsLocalRing.ResidueField A] IsLocalRing.ResidueField B)) := by
+  let _intCl : IsIntegralClosure B A L := IsIntegralClosure.of_isIntegrallyClosed B A L
+  let _act : MulSemiringAction (L ≃ₐ[K] L) B := IsIntegralClosure.MulSemiringAction A K L B
+  Module.finrank K (maximalUnramifiedSubextension A K L) = AKLB_resDeg A B ∧
+  Module.finrank (↥(maximalUnramifiedSubextension A K L)) L = AKLB_ramIdx A B ∧
+  (let _instDVR := AKLB_intClE_isDVR A K L (maximalUnramifiedSubextension A K L)
+   ∃ (algOEB : Algebra ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B)
+    (_ : IsScalarTower A ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)) B)
+    (_ : IsLocalHom (@algebraMap ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L))
+      B _ _ algOEB)),
+    Module.finrank
+      (IsLocalRing.ResidueField ↥(integralClosure A ↥(maximalUnramifiedSubextension A K L)))
+      (IsLocalRing.ResidueField B) = 1) ∧
+  IsGalois K (maximalUnramifiedSubextension A K L) ∧
+  MulAction.stabilizer (L ≃ₐ[K] L) (IsLocalRing.maximalIdeal B) = ⊤ ∧
+  (maximalUnramifiedSubextension A K L).fixingSubgroup =
+    (IsLocalRing.maximalIdeal B).inertia (L ≃ₐ[K] L) ∧
+  Nonempty
+    ((↥(maximalUnramifiedSubextension A K L) ≃ₐ[K] ↥(maximalUnramifiedSubextension A K L)) ≃*
+     (IsLocalRing.ResidueField B ≃ₐ[IsLocalRing.ResidueField A]
+        IsLocalRing.ResidueField B)) := by
 -- proof
   haveI : IsIntegralClosure B A L := IsIntegralClosure.of_isIntegrallyClosed B A L
   letI : MulSemiringAction (L ≃ₐ[K] L) B := IsIntegralClosure.MulSemiringAction A K L B

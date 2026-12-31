@@ -24,7 +24,7 @@ private lemma main
   have hDmin : ∀ v, -D v = min 0 (v.ord x) := fun v => by
     rw [hD v]; omega
   have hsm : ∀ (n : ℕ) (v : Place K F),
-      -((n • D : Divisor K F) v) = (n : ℤ) * min 0 (v.ord x) := fun n v => by
+      -(n • D : Divisor K F) v = (n : ℤ) * min 0 (v.ord x) := fun n v => by
     simp only [Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul]
     rw [neg_mul_eq_mul_neg, hDmin v]
   constructor

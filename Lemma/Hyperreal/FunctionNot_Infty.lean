@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.InfinitesimalDiv.of.InfiniteDiv
+import Lemma.Hyperreal.InfinitesimalDiv.InfiniteDiv
 import Lemma.Hyperreal.NotInfinite.of.Infinitesimal
 open Hyperreal
 
@@ -12,7 +12,7 @@ private lemma main
   ¬(b / a) → ∞ := by
 -- proof
   apply NotInfinite.of.Infinitesimal
-  apply InfinitesimalDiv.of.InfiniteDiv h
+  apply InfinitesimalDiv.InfiniteDiv h
 
 
 -- created on 2025-12-21

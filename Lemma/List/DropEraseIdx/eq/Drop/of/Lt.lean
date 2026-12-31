@@ -1,17 +1,6 @@
-import Lemma.List.DropEraseIdx.eq.Drop.of.Le
-open List Nat
+module
+public import Lemma.List.DropEraseIdx.eq.Drop_Add_1.Lt
+public section
 
 
-@[path]
-private lemma main
--- given
-  (h : i < j)
-  (s : List α) :
--- imply
-  (s.eraseIdx i).drop j = s.drop (j + 1) := by
--- proof
-  apply DropEraseIdx.eq.Drop.of.Le
-  apply Le.of.Lt h
-
-
--- created on 2025-11-29
+public alias List.DropEraseIdx.eq.Drop.of.Lt := List.DropEraseIdx.eq.Drop_Add_1.Lt

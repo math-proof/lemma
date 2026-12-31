@@ -1,11 +1,11 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
-import Lemma.List.DropPermute.eq.Drop.of.GtLength_0
+import Lemma.List.DropPermute.eq.Drop_Add_1.GtLength_0
 import Lemma.List.EqPermutePermute.of.In_Ioo_Length
 import Lemma.List.ProdDropTakePermute.eq.Get_0.GtLength
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.List.TakePermute.eq.TailTake.of.GtLength
 import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
-import Lemma.Nat.EqDivAddMul.of.Lt
+import Lemma.Nat.EqDivAddMul.Lt
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
 import Lemma.Nat.LtAddMulAddMul.of.Lt.Lt.Lt.Eq
 import Lemma.Nat.ToNatSub_Neg.eq.Add1
@@ -56,7 +56,7 @@ private lemma main
       unfold Tensor.permuteTail
       apply SEq.of.All_EqGetS.Eq
       ·
-        have h_drop := DropPermute.eq.Drop.of.GtLength_0 (s := s) (by omega)
+        have h_drop := DropPermute.eq.Drop_Add_1.GtLength_0 (s := s) (by omega)
         intro t
         have h_t := t.isLt
         let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
@@ -122,7 +122,7 @@ private lemma main
                 let ⟨qₚ, rₚ, h_qₚrₚ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
                 let ⟨h_qₚ_div, _⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₚrₚ
                 simp [h_drop] at h_qₚ_div
-                rw [EqDivAddMul.of.Lt (by grind)] at h_qₚ_div
+                rw [EqDivAddMul.Lt (by grind)] at h_qₚ_div
                 rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₚrₚ]
                 have h_qₚ := qₚ.isLt
                 rw [GetCast.eq.Get.of.Eq.fin]
@@ -154,7 +154,7 @@ private lemma main
                     rw [ProdDropTakePermute.eq.Get_0.GtLength (by omega)] at h_qₚ_div
                     simp [h_qₜ_div, h_rₜ_mod, h_qₚ_div]
                     rw [ProdDropTakePermute.eq.Get_0.GtLength (by omega)] at h_q'
-                    simp [EqDivAddMul.of.Lt h_q', EqMod.of.Lt h_q']
+                    simp [EqDivAddMul.Lt h_q', EqMod.of.Lt h_q']
                     left
                     rw [TakeTake.eq.Take.of.Ge (by omega)]
                     rw [TakePermute.eq.TailTake.of.GtLength (by omega)]

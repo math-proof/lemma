@@ -38,7 +38,7 @@ private lemma main
     let type := List.Vector
       (List.Vector α (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod))
       (((s.eraseIdx d).insertIdx d 1).take d).prod
-    let ⟨q, r, h_qr⟩ := Any_EqAddMul.of.Lt_Mul h_i
+    let ⟨q, r, h_qr⟩ := Any_EqAddMul.Lt_Mul h_i
     simp [← h_qr]
     simp [GetFlatten_AddMul.eq.Get.fin]
     rw [GetRepeat.eq.Get_Mod.of.Lt_Mul.fin]
@@ -244,4 +244,4 @@ private lemma ndarray
 
 
 -- created on 2021-12-14
--- updated on 2026-12-29
+-- updated on 2026-12-31

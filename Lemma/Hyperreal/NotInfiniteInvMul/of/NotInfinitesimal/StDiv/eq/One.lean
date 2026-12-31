@@ -1,8 +1,8 @@
-import Lemma.Hyperreal.Infinite.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinite.Infinite.StDiv.ne.Zero
 import Lemma.Hyperreal.Infinitesimal.Infinitesimal.StDiv.ne.Zero
-import Lemma.Hyperreal.InfiniteMul.of.Infinite.Infinite
+import Lemma.Hyperreal.InfiniteMul.Infinite.Infinite
 import Lemma.Hyperreal.NotInfiniteInv.of.Infinite
-import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalMul.NotInfinitesimal
+import Lemma.Hyperreal.Infinitesimal.InfinitesimalMul.NotInfinitesimal
 open Hyperreal ArchimedeanClass
 
 
@@ -15,14 +15,10 @@ private lemma main
 -- imply
   ¬(a * b)⁻¹ → ∞ := by
 -- proof
-  if h_a_inf : a → ∞ then
-    apply NotInfiniteInv.of.Infinite
-    apply InfiniteMul.of.Infinite.Infinite h_a_inf
-    apply Infinite.StDiv.ne.Zero.left (by linarith) h_a_inf
-  else
-    apply NotInfiniteInv.of.NotInfinitesimal
-    apply NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a
-    apply NotInfinitesimal.of.NotInfinitesimal.StDiv.ne.Zero (by linarith) h_a
+  apply NotInfiniteInv.of.NotInfinitesimal
+  apply NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal h_a
+  exact NotInfinitesimal.NotInfinitesimal.StDiv.ne.Zero (h_st.trans_ne one_ne_zero) h_a
 
 
 -- created on 2025-12-18
+-- updated on 2026-12-31

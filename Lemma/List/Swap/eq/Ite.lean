@@ -1,5 +1,5 @@
 module
-public import Lemma.List.DropSet.eq.Drop.of.Lt
+public import Lemma.List.DropSet.eq.Drop.Lt
 public import Lemma.List.TakeSet.eq.SetTake.of.Lt
 public import Lemma.List.Slice.eq.DropTake
 public import Lemma.Nat.Lt.of.Lt.Lt
@@ -22,7 +22,7 @@ private lemma of_Lt
   have h_i : i < s.length := Lt.of.Lt.Lt h_ij h_j
   rw [List.swap_eq_of_lt h_i h_j]
   rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by simpa [LengthSet.eq.Length])]
-  rw [DropSet.eq.Drop.of.Lt (by linarith)]
+  rw [DropSet.eq.Drop.Lt (by linarith)]
   rw [TakeSet.eq.SetTake.of.Lt h_ij]
   rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by simp; omega)]
   rw [TakeTake.eq.Take.of.Ge (Le.of.Lt h_ij)]

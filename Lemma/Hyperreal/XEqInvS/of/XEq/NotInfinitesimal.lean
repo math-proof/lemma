@@ -1,8 +1,8 @@
-import Lemma.Hyperreal.Infinite.is.Infinite.of.XEq
+import Lemma.Hyperreal.Imp_Infty.is.Imp_Infty
 import Lemma.Hyperreal.Infinite.is.InfinitesimalInv
 import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.NotInfinite
 import Lemma.Hyperreal.InfinitesimalSub.of.Infinitesimal.Infinitesimal
-import Lemma.Hyperreal.Infinitesimal.is.Infinitesimal.of.XEq
+import Lemma.Hyperreal.Infinitesimal.is.Infinitesimal
 import Lemma.Hyperreal.Ne_0.of.NotInfinitesimal
 import Lemma.Rat.InvDiv.eq.Div
 open Hyperreal Rat
@@ -17,7 +17,7 @@ private lemma main
 -- imply
   x⁻¹ ≈ y⁻¹ := by
 -- proof
-  have h_not_y : ¬y → 0 := fun hy => h_not (Infinitesimal.of.Infinitesimal.XEq h.symm hy)
+  have h_not_y : ¬y → 0 := fun hy => h_not (Infinitesimal.of.Infinitesimal h.symm hy)
   apply XEq.of.OrAndS
   obtain ⟨hx, hy⟩ | ⟨hxy, hy⟩ := OrAndS.of.XEq h
   ·
@@ -26,7 +26,7 @@ private lemma main
   ·
     if hy_infty : y → ∞ then
       left
-      have hx_infty := Infinite.of.Infinite.XEq h.symm hy_infty
+      have hx_infty := Imp_Infty.of.Imp_Infty h.symm hy_infty
       exact ⟨InfinitesimalInv.of.Infinite hx_infty, InfinitesimalInv.of.Infinite hy_infty⟩
     else
       right
@@ -58,3 +58,4 @@ private lemma main
 
 
 -- created on 2026-07-26
+-- updated on 2026-12-31

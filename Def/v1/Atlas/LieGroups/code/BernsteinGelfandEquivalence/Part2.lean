@@ -17,7 +17,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Structure.v1.Atlas.LieGroups.code.BernsteinGelfandEquivalence.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean -/
 /-
@@ -55,6 +55,17 @@ def IsInO_Lambda
     ∃ (_f₁ : (Tl.applyObj P₁ hP₁).carrier →ₗ[R] (Tl.applyObj P₀ hP₀).carrier)
       (f₀ : (Tl.applyObj P₀ hP₀).carrier →ₗ[R] X.carrier),
       Function.Surjective f₀
+
+/-- Existence of a Verma module with highest weight `wt` (Atlas source leaves this as `by sorry`). -/
+theorem verma_module_exists
+    {R : Type u_R} [CommRing R]
+    {𝔤 : Type u_g} [LieRing 𝔤] [LieAlgebra R 𝔤]
+    (Δ : TriangularDecomposition R 𝔤) (wt : Δ.𝔥 →ₗ[R] R) :
+    ∃ (M : Type u_mod) (_ : AddCommGroup M) (_ : Module R M)
+      (_ : LieRingModule 𝔤 M) (_ : LieModule R 𝔤 M),
+      Nonempty (IsVermaModule Δ M wt) := by
+  -- upstream gap: construction of the Verma module of highest weight `wt` is not formalized
+  sorry
 
 def VermaCarrier (D : TriangularDecomposition R g) (wt : D.𝔥 →ₗ[R] R) : Type u_mod :=
   (verma_module_exists (R := R) (𝔤 := g) D wt).choose

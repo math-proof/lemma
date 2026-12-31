@@ -9,7 +9,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { REPO_ROOT } from './modulePath.js';
-import { getMysqlConfig, getMysqlPool } from './fetchLemmaMysql.js';
+import { getMysqlPool } from './fetchLemmaMysql.js';
 
 const LINE_ROOTS = [
   'Lemma',
@@ -18,8 +18,19 @@ const LINE_ROOTS = [
 ];
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
-/** @type {{ data: { theoremCount: number, lineCount: number }, at: number } | null} */
-let cache = null;
+// Share in-flight reads, but only cache a successfully resolved value.
+export function cachedStat(read) {
+  let value, pending, expires = 0;
+  return async () => {
+    if (Date.now() < expires) return value;
+    pending ??= Promise.resolve().then(read).then(result => {
+      value = result;
+      expires = Date.now() + CACHE_TTL_MS;
+      return value;
+    }).finally(() => { pending = undefined; });
+    return pending;
+  };
+}
 
 async function collectLeanFilesNoEcho(absDir) {
   /** @type {string[]} */
@@ -74,21 +85,15 @@ async function getLeanNonEmptyLinesTotal() {
 /**
  * `select count(*)` over `lemma` rows that have imports, with no type filter.
  */
-async function getTheoremCountMysql() {
-  if (!getMysqlConfig()) return 0;
-  const pool = getMysqlPool();
-  if (!pool) return 0;
-  try {
-    const [rows] = await pool.query(
-      'select count(*) as c from lemma where json_length(imports) > 0'
-    );
-    if (Array.isArray(rows) && rows[0]) {
-      return Number(rows[0].c) || 0;
-    }
-  } catch (e) {
-    console.warn('[repo-stats mysql]', e.message);
-  }
-  return 0;
+export async function getTheoremCountMysql(pool = getMysqlPool()) {
+  if (!pool) throw new Error('Theorem database unavailable');
+  const [rows] = await pool.query(
+    'select count(*) as c from lemma where json_length(imports) > 0'
+  );
+  const raw = rows?.[0]?.c;
+  const count = typeof raw === 'string' && /^\d+$/.test(raw) ? Number(raw) : raw;
+  if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid theorem count');
+  return count;
 }
 
 /**
@@ -102,12 +107,10 @@ export async function getRepoStats() {
   return { theoremCount, lineCount };
 }
 
+export const getTheoremCountCached = cachedStat(getTheoremCountMysql);
+export const getLineCountCached = cachedStat(getLeanNonEmptyLinesTotal);
+
 export async function getRepoStatsCached() {
-  const now = Date.now();
-  if (cache && now - cache.at < CACHE_TTL_MS) {
-    return cache.data;
-  }
-  const data = await getRepoStats();
-  cache = { data, at: now };
-  return data;
+  const [theoremCount, lineCount] = await Promise.all([getTheoremCountCached(), getLineCountCached()]);
+  return { theoremCount, lineCount };
 }

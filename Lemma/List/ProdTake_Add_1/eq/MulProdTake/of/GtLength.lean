@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.DropTake.eq.ListGet.of.GtLength
+public import Lemma.List.DropTake_Add_1.eq.Get.GtLength
 public import Lemma.List.ProdTake.eq.Mul_ProdDropTake.of.Ge
 public import Lemma.Nat.Mul.of.Eq
 open List Nat
@@ -18,7 +18,7 @@ private lemma main
 -- proof
   rw [ProdTake.eq.Mul_ProdDropTake.of.Ge (j := i) (by omega)]
   apply Mul.of.Eq.left
-  rw [DropTake.eq.ListGet.of.GtLength h]
+  rw [DropTake_Add_1.eq.Get.GtLength h]
   simp
 
 

@@ -1,4 +1,5 @@
 import Lemma.Nat.Gt.is.Ge.Ne
+import Lemma.Nat.LeAdd_1.of.Lt
 import Lemma.Int.EqSign_1.Gt_0
 import Lemma.Set.In_Icc.is.Le.et.Le
 import Lemma.Int.FDiv.eq.FloorDiv

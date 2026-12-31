@@ -1,5 +1,6 @@
 module
-public import Def.Data.Tensor.Defs.Part3
+public import Def.Tensor.Tensor.Function
+public import Def.Tensor.Tensor.Tensor.Function_Function
 public import Instance.Coe.Type.Tensor
 public import Instance.Coe.Matrix_Fin.Tensor
 public import Def.FunctionFin_Tensor.Tensor_Cons

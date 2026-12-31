@@ -1,4 +1,4 @@
-import Lemma.List.DropEraseIdx.eq.AppendDropTake.of.Ge
+import Lemma.List.DropEraseIdx.eq.AppendDropS.Ge
 import Lemma.List.ProdAppend.eq.MulProdS
 open List
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   ((s.eraseIdx i).drop j).prod = ((s.take i).drop j).prod * (s.drop (i + 1)).prod := by
 -- proof
-  rw [DropEraseIdx.eq.AppendDropTake.of.Ge h]
+  rw [DropEraseIdx.eq.AppendDropS.Ge h]
   rw [ProdAppend.eq.MulProdS]
 
 

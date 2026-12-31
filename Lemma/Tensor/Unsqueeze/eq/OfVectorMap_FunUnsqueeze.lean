@@ -1,5 +1,5 @@
 import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
-import Def.Data.Tensor.Defs.Part2
+import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
 import Lemma.Bool.EqCast.of.HEq
 import Lemma.Fin.HEq_Mk.Eq.Eq.Lt
 import Lemma.Nat.EqDivMul.of.Ne_0

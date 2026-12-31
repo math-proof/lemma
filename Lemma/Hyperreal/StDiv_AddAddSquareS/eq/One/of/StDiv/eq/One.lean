@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.GeStInv_0.of.NotInfinitesimal.StDiv.eq.One
+import Lemma.Hyperreal.Le0StdPartInvMul.NotInfinitesimal.EqStdPartDiv
 import Lemma.Hyperreal.Infinite.is.InfiniteAdd
 import Lemma.Hyperreal.Ne_0.Ne_0.of.NotInfinitesimal.StDiv.eq.One
 import Lemma.Hyperreal.NotInfiniteInvMul.of.NotInfinitesimal.StDiv.eq.One
@@ -46,7 +46,7 @@ private lemma main
     have h_b₂' := NotInfinitePow.of.NotInfinite h_b' (n := 2)
     have h_ab' := StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_a₂' h_b₂'
     rw [h_a₂, h_b₂] at h_ab'
-    have h_a₂b₂' := NotInfiniteAdd.of.NotInfinite.NotInfinite h_a₂' h_b₂'
+    have h_a₂b₂' := NotInfiniteAdd.NotInfinite.NotInfinite h_a₂' h_b₂'
     have h_add_a₂b₂_1 := StAdd.eq.AddSt.of.NotInfinite h_a₂b₂' 1
     simp [h_ab'] at h_add_a₂b₂_1
     have h_st_add_2ab_1 := Ne_0.of.Eq h_add_2ab_1
@@ -57,7 +57,7 @@ private lemma main
     simp [h_add_a₂b₂_1, h_add_2ab_1] at h_div
     assumption
   else
-    have h_nonneg_st_inv_ab := GeStInv_0.of.NotInfinitesimal.StDiv.eq.One h h_a
+    have h_nonneg_st_inv_ab := Le0StdPartInvMul.NotInfinitesimal.EqStdPartDiv h h_a
     have h_ne_inf_inv_ab := NotInfiniteInvMul.of.NotInfinitesimal.StDiv.eq.One h h_a
     let ⟨h_a_ne_0, h_b_ne_0⟩ := Ne_0.Ne_0.of.NotInfinitesimal.StDiv.eq.One h h_a
     rw [Div_AddAddSquareS.eq.Div_Add_AddDivS.of.Ne_0.Ne_0 h_a_ne_0 h_b_ne_0]
@@ -69,7 +69,7 @@ private lemma main
     have h_add_div_ab := StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_div_ab_ne_inf h_div_ba_ne_inf
     simp [h_div_ba, h] at h_add_div_ab
     norm_num at h_add_div_ab
-    have h_add_div_ba_ne_inf := NotInfiniteAdd.of.NotInfinite.NotInfinite h_div_ab_ne_inf h_div_ba_ne_inf
+    have h_add_div_ba_ne_inf := NotInfiniteAdd.NotInfinite.NotInfinite h_div_ab_ne_inf h_div_ba_ne_inf
     have h_add_inv_div_ab := StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_ne_inf_inv_ab h_add_div_ba_ne_inf
     rw [h_add_div_ab] at h_add_inv_div_ab
     have h_add_inv_ab_inf := NotInfiniteAdd.of.NotInfinite h_ne_inf_inv_ab (r := 2)

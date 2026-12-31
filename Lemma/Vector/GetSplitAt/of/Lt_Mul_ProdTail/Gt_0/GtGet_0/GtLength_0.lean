@@ -8,7 +8,7 @@ import Lemma.Vector.Get.of.Eq.Lt
 import Lemma.Nat.DivDiv.eq.Div_Mul
 import Lemma.Nat.MulDiv.eq.Sub_Mod
 import Lemma.List.ProdDrop.dvd.ProdTail.Gt_0
-import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
+import Lemma.Nat.DivAdd.eq.AddDivS.Dvd
 import Lemma.Nat.DivMul.eq.Mul_Div.of.Dvd
 import Lemma.Nat.EqDivMul.of.Ne_0
 import Lemma.Nat.ModAdd.eq.Mod.of.Dvd
@@ -45,7 +45,7 @@ private lemma main
   have := Dvd_Mul.left n s.tail.prod
   have := Gt_0.of.GtMul.left h_t
   have := ProdDrop.dvd.ProdTail.Gt_0 h_d s
-  rw [DivAdd.eq.AddDivS.of.Dvd]
+  rw [DivAdd.eq.AddDivS.Dvd]
   ·
     rw [DivMul.eq.Mul_Div.of.Dvd (by assumption)]
     rw [EqDivMul.of.Ne_0.left (by linarith)]
@@ -99,7 +99,7 @@ private lemma Fun
   have := Dvd_Mul.left n s.tail.prod
   have := Gt_0.of.GtMul.left h_t
   have := ProdDrop.dvd.ProdTail.Gt_0 h_d s
-  rw [DivAdd.eq.AddDivS.of.Dvd]
+  rw [DivAdd.eq.AddDivS.Dvd]
   ·
     rw [DivMul.eq.Mul_Div.of.Dvd (by assumption)]
     rw [EqDivMul.of.Ne_0.left (by linarith)]

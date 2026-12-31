@@ -1,4 +1,4 @@
-import Lemma.Nat.Ge.of.Le
+import Lemma.Nat.Ge.Le
 import Lemma.Nat.LeMulS.of.Le.Le.Ge_0.Ge_0
 import Lemma.Nat.Square.eq.Mul
 open Nat
@@ -16,7 +16,7 @@ private lemma main
   x² ≤ y² := by
 -- proof
   rw [Square.eq.Mul, Square.eq.Mul]
-  have hy : y ≥ 0 := ge_trans (Ge.of.Le h) hx
+  have hy : y ≥ 0 := ge_trans (Ge.Le h) hx
   exact LeMulS.of.Le.Le.Ge_0.Ge_0 hy hx h h
 
 

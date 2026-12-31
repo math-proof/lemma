@@ -1,0 +1,15 @@
+import Initialize.Tactic.Attr.Basic
+import Theorem.Analysis.MeasureTheory.Section_1_2_1.Part7
+open BoundedInterval
+@[path]
+private lemma main
+  {I : BoundedInterval}
+-- given
+  (h : I.toSet.Nonempty) :
+-- imply
+  I.midpoint ∈ (I.bisect.fst).toSet :=
+-- proof
+  BoundedInterval.midpoint_mem_bisect_fst I h
+
+
+-- created on 2026-10-22

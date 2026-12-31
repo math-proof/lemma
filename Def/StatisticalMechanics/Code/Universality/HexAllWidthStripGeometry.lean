@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose
 public import Structure.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/HexAllWidthStripGeometry.lean -/
 /-

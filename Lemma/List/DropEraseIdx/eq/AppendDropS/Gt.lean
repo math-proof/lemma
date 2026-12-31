@@ -1,4 +1,4 @@
-import Lemma.List.DropEraseIdx.eq.AppendDropTake.of.Ge
+import Lemma.List.DropEraseIdx.eq.AppendDropS.Ge
 import Lemma.Nat.Ge.of.Gt
 open List Nat
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   (s.eraseIdx i).drop j = (s.take i).drop j ++ s.drop (i + 1) := by
 -- proof
-  apply DropEraseIdx.eq.AppendDropTake.of.Ge
+  apply DropEraseIdx.eq.AppendDropS.Ge
   apply Ge.of.Gt h
 
 

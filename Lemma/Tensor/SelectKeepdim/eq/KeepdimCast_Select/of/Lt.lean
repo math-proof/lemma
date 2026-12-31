@@ -1,5 +1,5 @@
 import Lemma.Bool.Cast.of.SEq.Eq
-import Lemma.List.EqGetInsertIdx.of.GeLength
+import Lemma.List.EqGetInsertIdx.GeLength
 import Lemma.List.EraseIdxEraseIdx.of.Gt.GtLength
 import Lemma.List.GetEraseIdx.eq.Get_Add_1.of.Le.LtAdd_1Length
 import Lemma.Tensor.RepeatCast.as.Repeat.of.Eq
@@ -72,7 +72,7 @@ private lemma main
         simp
         rw [EraseIdxSet.eq.SetEraseIdx.of.Lt (by omega)]
         rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by omega) (by omega)]
-        rw [EqGetInsertIdx.of.GeLength (by omega)]
+        rw [EqGetInsertIdx.GeLength (by omega)]
         simp
       ·
         apply SEqRepeatS.of.SEq
@@ -144,7 +144,7 @@ private lemma ndarray
         simp
         rw [EraseIdxSet.eq.SetEraseIdx.of.Lt (by omega)]
         rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by omega) (by omega)]
-        rw [EqGetInsertIdx.of.GeLength (by omega)]
+        rw [EqGetInsertIdx.GeLength (by omega)]
         simp
       ·
         apply SEqRepeatS.of.SEq.ndarray

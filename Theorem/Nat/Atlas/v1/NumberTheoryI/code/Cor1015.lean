@@ -3,22 +3,26 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.v1.Atlas.NumberTheoryI.code.Cor1015
+public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalExtensions
 
 public section
 
 open Polynomial IsLocalRing Ideal
 
+section Cor_10_15
+
+variable (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    [IsAdicComplete (maximalIdeal A) A]
+    [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+    [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
+    [NoZeroSMulDivisors A B]
+
 
 /--
 [minpoly_irreducible_of_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma minpoly_irreducible_of_dvr
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  {α : B} :
+  (α : B) :
 -- imply
   Irreducible (minpoly A α) :=
 -- proof
@@ -27,13 +31,8 @@ lemma minpoly_irreducible_of_dvr
 /--
 [residue_separable_of_irred_sep_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma residue_separable_of_irred_sep_reduction
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  {α : B}
+  (α : B)
 -- given
   (hα : Algebra.adjoin A ({α} : Set B) = ⊤)
   (hirred : Irreducible (reducedMinpoly A B α))
@@ -50,7 +49,7 @@ lemma residue_separable_of_irred_sep_reduction
     have : gbar = 0 := by rw [hgbar_def, reducedMinpoly, h, Polynomial.map_zero]
     exact hirred.ne_zero this
   have hint : IsIntegral A α := minpoly.ne_zero_iff.mp hne
-  have hres_top : Algebra.adjoin k ({abar} : Set l) = ⊤ := adjoin_residue_top_of_adjoin_top α hα
+  have hres_top : Algebra.adjoin k ({abar} : Set l) = ⊤ := adjoin_residue_top_of_adjoin_top (A := A) (B := B) hα
   have heval : Polynomial.aeval abar gbar = 0 := by
     show Polynomial.aeval (residue B α) ((minpoly A α).map (residue A)) = 0
     rw [← residue_aeval_eq]
@@ -73,13 +72,8 @@ lemma residue_separable_of_irred_sep_reduction
 /--
 [finrank_eq_of_irred_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma finrank_eq_of_irred_reduction
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  {α : B}
+  (α : B)
 -- given
   (hα : Algebra.adjoin A ({α} : Set B) = ⊤)
   (hirred : Irreducible (reducedMinpoly A B α)) :
@@ -98,7 +92,7 @@ lemma finrank_eq_of_irred_reduction
     rw [← residue_aeval_eq]; simp [minpoly.aeval]
   have hintk : IsIntegral k abar :=
     ⟨gbar, hmon_gbar, heval⟩
-  have hres_top : Algebra.adjoin k ({abar} : Set l) = ⊤ := adjoin_residue_top_of_adjoin_top α hα
+  have hres_top : Algebra.adjoin k ({abar} : Set l) = ⊤ := adjoin_residue_top_of_adjoin_top (A := A) (B := B) hα
   have heq : gbar = minpoly k abar := minpoly.eq_of_irreducible_of_monic hirred heval hmon_gbar
   let pbA := PowerBasis.ofAdjoinEqTop' hint hα
   let pbk := PowerBasis.ofAdjoinEqTop' hintk hres_top
@@ -113,13 +107,8 @@ lemma finrank_eq_of_irred_reduction
 /--
 [reduced_minpoly_separable_of_separable_residue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma reduced_minpoly_separable_of_separable_residue
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  {α : B}
+  (α : B)
 -- given
   (hα : Algebra.adjoin A ({α} : Set B) = ⊤)
   (hsep : Algebra.IsSeparable (ResidueField A) (ResidueField B))
@@ -138,7 +127,7 @@ lemma reduced_minpoly_separable_of_separable_residue
     show Polynomial.aeval (residue B α) ((minpoly A α).map (residue A)) = 0
     rw [← residue_aeval_eq]; simp [minpoly.aeval]
   have hintk : IsIntegral k abar := ⟨gbar, hmon_gbar, heval⟩
-  have hres_top : Algebra.adjoin k ({abar} : Set l) = ⊤ := adjoin_residue_top_of_adjoin_top α hα
+  have hres_top : Algebra.adjoin k ({abar} : Set l) = ⊤ := adjoin_residue_top_of_adjoin_top (A := A) (B := B) hα
   have hdvd : minpoly k abar ∣ gbar := minpoly.dvd k abar heval
   have hdeg_gbar : gbar.natDegree = (minpoly A α).natDegree := hmon.natDegree_map (residue A)
   let pbA := PowerBasis.ofAdjoinEqTop' hint hα
@@ -158,13 +147,8 @@ lemma reduced_minpoly_separable_of_separable_residue
 /--
 [reduced_minpoly_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma reduced_minpoly_irreducible
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  {α : B}
+  (α : B)
 -- given
   (hsep : (reducedMinpoly A B α).Separable) :
 -- imply
@@ -184,6 +168,7 @@ lemma reduced_minpoly_irreducible
   · exact hnu
   · intro p q hpq
     have hcop : IsCoprime p q := by
+      apply Polynomial.Separable.isCoprime
       rwa [hpq] at hsep
     exact irreducible_no_coprime_factor_mod hirr p q hpq hcop
 set_option linter.unusedSectionVars false in
@@ -191,12 +176,7 @@ set_option linter.unusedSectionVars false in
 /--
 [cor_10_15_forward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma cor_10_15_forward
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [IsUnramifiedDVRExtension A B]
   [FiniteDimensional (ResidueField A) (ResidueField B)] :
 -- imply
@@ -204,20 +184,15 @@ lemma cor_10_15_forward
 -- proof
   have hsep := IsUnramifiedDVRExtension.residue_separable (A := A) (B := B)
   have hdeg := IsUnramifiedDVRExtension.degree_eq (A := A) (B := B)
-  obtain ⟨α, hα⟩ := dvr_monogenicity A B hsep
+  obtain ⟨α, hα⟩ := dvr_monogenicity (A := A) (B := B) hsep
   exact ⟨α, hα, reduced_minpoly_separable_of_separable_residue A B α hα hsep hdeg⟩
 set_option linter.unusedSectionVars false in
 
 /--
 [cor_10_15_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma cor_10_15_reverse
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  {α : B}
+  (α : B)
 -- given
   (hα : Algebra.adjoin A ({α} : Set B) = ⊤)
   (hsep_red : (reducedMinpoly A B α).Separable) :
@@ -233,12 +208,7 @@ lemma cor_10_15_reverse
 /--
 [cor_10_15](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma cor_10_15
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [FiniteDimensional (ResidueField A) (ResidueField B)] :
 -- imply
   IsUnramifiedDVRExtension A B ↔ ∃ α : B, Algebra.adjoin A ({α} : Set B) = ⊤ ∧ (reducedMinpoly A B α).Separable := by
@@ -248,24 +218,18 @@ lemma cor_10_15
     exact cor_10_15_forward A B
   · rintro ⟨α, hα, hsep⟩
     exact cor_10_15_reverse A B α hα hsep
+end Cor_10_15
 section Cor_10_16
 variable (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [IsAdicComplete (maximalIdeal A) A]
   [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
   [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
   [NoZeroSMulDivisors A B]
-omit [IsAdicComplete (maximalIdeal A) A] [IsDiscreteValuationRing B]
-  [IsLocalHom (algebraMap A B)] [Module.Finite A B] in
 
 /--
 [minpoly_reduction_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma minpoly_reduction_separable
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {n : ℕ}
   {ζ : B}
 -- given
@@ -291,12 +255,7 @@ lemma minpoly_reduction_separable
 /--
 [cyclotomic_extension_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma cyclotomic_extension_unramified
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {n : ℕ}
   {ζ : B}
 -- given
@@ -312,12 +271,7 @@ lemma cyclotomic_extension_unramified
 /--
 [cor_10_16_of_adjoin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor1015.lean)
 -/
-@[path]
 lemma cor_10_16_of_adjoin
-  {A B : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {n : ℕ}
   {ζ : B}
 -- given

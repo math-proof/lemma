@@ -17,7 +17,7 @@ public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section35
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section35.lean -/
 /-
@@ -33,7 +33,7 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- $p$-th integral singular cohomology $H^p(Y; \mathbb{Z})$ of a space `Y`,
 computed by dualising `singChain Y` and taking the `p`-th cohomology. -/
-def singCohom (Y : TopCat.{0}) (p : ℕ) : ModuleCat.{0} ℤ :=
+noncomputable def singCohom (Y : TopCat.{0}) (p : ℕ) : ModuleCat.{0} ℤ :=
   ((singChain.obj Y).linearYonedaObj ℤ (ModuleCat.of ℤ ℤ)).homology p
 
 end CechCohomology

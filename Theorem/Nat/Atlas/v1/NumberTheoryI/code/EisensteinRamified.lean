@@ -14,7 +14,6 @@ namespace Polynomial
 /--
 [IsEisenstein.irreducible_in_ring](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma IsEisenstein.irreducible_in_ring
   [CommRing A]
   [IsDomain A]
@@ -36,7 +35,6 @@ namespace Polynomial
 /--
 [IsEisenstein.irreducible_map_fractionField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma IsEisenstein.irreducible_map_fractionField
   [CommRing A]
   [IsDomain A]
@@ -61,12 +59,10 @@ section EisensteinAdjoinRoot
 /--
 [coeff0_image_mem_span_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma coeff0_image_mem_span_root
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  [CommRing A]
   {f : A[X]} :
 -- imply
   algebraMap A (AdjoinRoot f) (f.coeff 0) ∈ Ideal.span {AdjoinRoot.root f} := by
@@ -85,16 +81,11 @@ lemma coeff0_image_mem_span_root
   apply Ideal.mul_mem_left
   rw [pow_succ']
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span rfl)
-variable [IsDomain A] [IsDiscreteValuationRing A]
 
 /--
 [maximalIdeal_eq_span_coeff0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma maximalIdeal_eq_span_coeff0
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -133,11 +124,7 @@ lemma maximalIdeal_eq_span_coeff0
 /--
 [map_maxIdeal_le_span_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma map_maxIdeal_le_span_root
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -148,18 +135,14 @@ lemma map_maxIdeal_le_span_root
 -- imply
   Ideal.map (algebraMap A (AdjoinRoot f)) (IsLocalRing.maximalIdeal A) ≤ Ideal.span {AdjoinRoot.root f} := by
 -- proof
-  rw [maximalIdeal_eq_span_coeff0 f heis hdeg, Ideal.map_span, Set.image_singleton]
+  rw [maximalIdeal_eq_span_coeff0 heis hdeg, Ideal.map_span, Set.image_singleton]
   rw [Ideal.span_le, Set.singleton_subset_iff]
-  exact coeff0_image_mem_span_root f
+  exact coeff0_image_mem_span_root
 
 /--
 [adjoinRoot_root_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma adjoinRoot_root_ne_zero
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -197,11 +180,7 @@ lemma adjoinRoot_root_ne_zero
 /--
 [adjoinRoot_eisenstein_isDVR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma adjoinRoot_eisenstein_isDVR
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -222,7 +201,7 @@ lemma adjoinRoot_eisenstein_isDVR
   have h_maxeq : IsLocalRing.maximalIdeal (AdjoinRoot f) =
     Ideal.span {AdjoinRoot.root f} := by
     rw [h_maxeq_cor, sup_eq_right]
-    exact map_maxIdeal_le_span_root f heis hdeg
+    exact map_maxIdeal_le_span_root heis hdeg
   have h_principal : (IsLocalRing.maximalIdeal (AdjoinRoot f)).IsPrincipal :=
     ⟨⟨AdjoinRoot.root f, h_maxeq⟩⟩
   have h_not_field : ¬IsField (AdjoinRoot f) := by
@@ -230,25 +209,23 @@ lemma adjoinRoot_eisenstein_isDVR
     have : IsLocalRing.maximalIdeal (AdjoinRoot f) = ⊥ :=
       IsLocalRing.isField_iff_maximalIdeal_eq.mp hfield
     rw [h_maxeq, Ideal.span_singleton_eq_bot] at this
-    exact adjoinRoot_root_ne_zero f heis hf hdeg this
+    exact adjoinRoot_root_ne_zero heis hf hdeg this
   haveI : IsNoetherianRing (AdjoinRoot f) := AdjoinRoot.instIsNoetherianRing
-  exact ((IsDiscreteValuationRing.TFAE (AdjoinRoot f) h_not_field).out 4 0).mp h_principal
+  exact ((IsDiscreteValuationRing.TFAE (AdjoinRoot f) h_not_field).out 5 1).mp h_principal
 end EisensteinAdjoinRoot
 section ResidueFieldSurjectivity
-variable {A : Type*} [CommRing A] {B : Type*} [CommRing B] [IsDomain B]
-  [IsDiscreteValuationRing B] [Algebra A B]
 
 /--
 [residue_aeval_eq_residue_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma residue_aeval_eq_residue_const
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  [CommRing A]
   [CommRing B]
   [IsDomain B]
+  [IsLocalRing B]
+  [Algebra A B]
   {π : B}
   {p : A[X]}
 -- given
@@ -261,19 +238,19 @@ lemma residue_aeval_eq_residue_const
   conv_lhs => rw [show (IsLocalRing.residue B) π = 0 from
     Ideal.Quotient.eq_zero_iff_mem.mpr hπ_mem]
   rw [Polynomial.eval₂_at_zero]; rfl
-variable [IsLocalRing A] [IsLocalHom (algebraMap A B)]
 
 /--
 [residueField_map_surj_of_adjoin_uniformizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma residueField_map_surj_of_adjoin_uniformizer
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  [CommRing A]
   [CommRing B]
   [IsDomain B]
+  [IsDiscreteValuationRing B]
+  [IsLocalRing B]
+  [Algebra A B]
   [IsLocalRing A]
   [IsLocalHom (algebraMap A B)]
   {π : B}
@@ -294,19 +271,18 @@ lemma residueField_map_surj_of_adjoin_uniformizer
   rw [IsLocalRing.ResidueField.map_residue]
   show (IsLocalRing.residue B) (algebraMap A B (p.coeff 0)) =
     (IsLocalRing.residue B) (Polynomial.aeval π p)
-  exact (residue_aeval_eq_residue_const π hπ_mem p).symm
+  exact (residue_aeval_eq_residue_const hπ_mem).symm
 
 /--
 [finrank_eq_one_of_algebraMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma finrank_eq_one_of_algebraMap_surjective
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
-  [CommRing A]
   [CommRing B]
   [IsDomain B]
+  [Algebra A B]
   [IsLocalRing A]
   [IsLocalHom (algebraMap A B)]
   [Field k]
@@ -324,50 +300,11 @@ lemma finrank_eq_one_of_algebraMap_surjective
   linarith [Module.finrank_self k]
 end ResidueFieldSurjectivity
 section TotalRamificationEisenstein
-variable
-  (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-  (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-  [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Finite A B]
-  [NoZeroSMulDivisors A B]
-  (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
-  [Algebra.IsSeparable K L]
-  [Algebra B L] [IsFractionRing B L]
-  [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
-  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
 
 /--
 [eisenstein_implies_totally_ramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma eisenstein_implies_totally_ramified
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  {π : B}
--- given
-  (hπ : Irreducible π)
-  (hadj : Algebra.adjoin A ({π} : Set B) = ⊤)
-  (_heis : (minpoly A π).IsEisensteinAt (IsLocalRing.maximalIdeal A)) :
--- imply
-  (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L := by
--- proof
-  have hsurj : Function.Surjective (IsLocalRing.ResidueField.map (algebraMap A B)) :=
-    residueField_map_surj_of_adjoin_uniformizer π hπ hadj
-  have hf1 : AKLB_resDeg A B = 1 :=
-    finrank_eq_one_of_algebraMap_surjective hsurj
-  have hfund := AKLB_degree_eq_ramIdx_mul_resDeg A K B L
-  rwa [hf1, mul_one] at hfund
-
-/--
-[uniformizer_powers_span_mod_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
--/
-@[path]
-lemma uniformizer_powers_span_mod_maximal
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -399,16 +336,72 @@ lemma uniformizer_powers_span_mod_maximal
   {π : B}
 -- given
   (hπ : Irreducible π)
-  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
+  (hadj : Algebra.adjoin A ({π} : Set B) = ⊤)
+  (_heis : (minpoly A π).IsEisensteinAt (IsLocalRing.maximalIdeal A)) :
+-- imply
+  (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L := by
+-- proof
+  have hsurj : Function.Surjective (IsLocalRing.ResidueField.map (algebraMap A B)) :=
+    residueField_map_surj_of_adjoin_uniformizer (π := π) hπ hadj
+  have hmap : algebraMap (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) =
+      IsLocalRing.ResidueField.map (algebraMap A B) := by
+    ext x
+    obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective (R := A) x
+    rw [IsLocalRing.ResidueField.algebraMap_residue, IsLocalRing.ResidueField.map_residue]
+  have hf1 : AKLB_resDeg A B = 1 := by
+    unfold AKLB_resDeg
+    exact finrank_eq_one_of_algebraMap_surjective
+      (A := A) (B := B)
+      (k := IsLocalRing.ResidueField A) (l := IsLocalRing.ResidueField B)
+      (hmap ▸ hsurj)
+  have hfund := AKLB_degree_eq_ramIdx_mul_resDeg (A := A) (K := K) (B := B) (L := L)
+  simpa [AKLB_ramIdx, hf1] using hfund.symm
+
+/--
+[uniformizer_powers_span_mod_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
+-/
+lemma uniformizer_powers_span_mod_maximal
+  {A : Type*}
+  [CommRing A]
+  [IsDomain A]
+  [IsDiscreteValuationRing A]
+  {K : Type*}
+  [Field K]
+  [Algebra A K]
+  [IsFractionRing A K]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+  {B : Type*}
+  [CommRing B]
+  [IsDomain B]
+  [IsDiscreteValuationRing B]
+  [Algebra A B]
+  [IsLocalHom (algebraMap A B)]
+  [Module.Finite A B]
+  [NoZeroSMulDivisors A B]
+  {L : Type*}
+  [Field L]
+  [Algebra K L]
+  [FiniteDimensional K L]
+  [Algebra.IsSeparable K L]
+  [Algebra B L]
+  [IsFractionRing B L]
+  [Algebra A L]
+  [IsScalarTower A B L]
+  [IsScalarTower A K L]
+  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
+  {π : B}
+-- given
+  (hπ : Irreducible π)
+  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
 -- imply
   (⊤ : Submodule A B) ≤ (Algebra.adjoin A ({π} : Set B)).toSubmodule ⊔ (IsLocalRing.maximalIdeal A) • ⊤ := by
 -- proof
   set S := Algebra.adjoin A ({π} : Set B)
   set n := Module.finrank K L
-  set e := (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B)
+  set e := (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B)
   set f := AKLB_resDeg A B
   have he_eq_n : e = n := htotram
-  have hefn : n = e * f := AKLB_degree_eq_ramIdx_mul_resDeg A K B L
+  have hefn : n = e * f := AKLB_degree_eq_ramIdx_mul_resDeg (A := A) (K := K) (B := B) (L := L)
   have hf1 : f = 1 := by
     have hne : e ≠ 0 := by
       intro h; rw [h] at he_eq_n
@@ -446,7 +439,7 @@ lemma uniformizer_powers_span_mod_maximal
     rw [hmdecomp]
     apply Submodule.add_mem_sup
     · exact Subalgebra.mul_mem S (S.algebraMap_mem a)
-      (Subalgebra.pow_mem S (Algebra.subset_adjoin (Set.mem_singleton π)) k)
+        (Subalgebra.pow_mem S (Algebra.subset_adjoin (Set.mem_singleton π)) k)
     · show (c - algebraMap A B a) * π ^ k ∈
       ((IsLocalRing.maximalIdeal B) ^ (k + 1)).restrictScalars A
       simp only [Submodule.restrictScalars_mem]
@@ -520,11 +513,7 @@ lemma uniformizer_powers_span_mod_maximal
 /--
 [totally_ramified_adjoin_uniformizer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma totally_ramified_adjoin_uniformizer
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -556,20 +545,16 @@ lemma totally_ramified_adjoin_uniformizer
   {π : B}
 -- given
   (hπ : Irreducible π)
-  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
+  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
 -- imply
   Algebra.adjoin A ({π} : Set B) = ⊤ :=
 -- proof
-subalgebra_eq_top_of_mod_maximal _ (uniformizer_powers_span_mod_maximal A K B L π hπ htotram)
+subalgebra_eq_top_of_mod_maximal (uniformizer_powers_span_mod_maximal hπ htotram)
 
 /--
 [totally_ramified_minpoly_coeff_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma totally_ramified_minpoly_coeff_mem
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -601,8 +586,8 @@ lemma totally_ramified_minpoly_coeff_mem
   {π : B}
   {n : ℕ}
 -- given
-  (_hπ : Irreducible π)
-  (_htotram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L)
+  (hπ : Irreducible π)
+  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L)
   (_hn : n < (minpoly A π).natDegree) :
 -- imply
   (minpoly A π).coeff n ∈ IsLocalRing.maximalIdeal A := by
@@ -611,7 +596,7 @@ lemma totally_ramified_minpoly_coeff_mem
   set 𝔭 := IsLocalRing.maximalIdeal A
   set 𝔪 := IsLocalRing.maximalIdeal B
   set d := f.natDegree
-  set e := 𝔭.ramificationIdx 𝔪
+  set e := 𝔭.ramificationIdx' 𝔪
   have hπ_int : IsIntegral A π := IsIntegral.of_finite A π
   have heval : ∑ i ∈ Finset.range (d + 1), (algebraMap A B) (f.coeff i) * π ^ i = 0 := by
     have h := minpoly.aeval A π
@@ -619,13 +604,14 @@ lemma totally_ramified_minpoly_coeff_mem
     simp only [Algebra.smul_def] at h
     exact h
   have hπ_span : 𝔪 = Ideal.span {π} :=
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp _hπ
+    (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ
   have hπ_mem : π ∈ 𝔪 := hπ_span ▸ Ideal.mem_span_singleton_self π
   have hram : Ideal.map (algebraMap A B) 𝔭 ≤ 𝔪 ^ e := Ideal.le_pow_ramificationIdx
   have hde : d ≤ e := by
-    rw [_htotram]
-    calc d = ((minpoly A π).map (algebraMap A K)).natDegree := by
-      rw [(minpoly.monic hπ_int).natDegree_map]
+    rw [htotram]
+    calc
+      d = ((minpoly A π).map (algebraMap A K)).natDegree := by
+        rw [(minpoly.monic hπ_int).natDegree_map (algebraMap A K)]
       _ = (minpoly K (algebraMap B L π)).natDegree := by
         rw [minpoly.isIntegrallyClosed_eq_field_fractions K L hπ_int]
       _ ≤ Module.finrank K L := minpoly.natDegree_le (algebraMap B L π)
@@ -655,18 +641,14 @@ lemma totally_ramified_minpoly_coeff_mem
     rw [hπ_span, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at h_prod
     rw [hπ_span, Ideal.mem_span_singleton]
     obtain ⟨c, hc⟩ := h_prod
-    exact ⟨c, mul_right_cancel₀ (pow_ne_zero k _hπ.ne_zero) (by rw [hc]; ring)⟩
+    exact ⟨c, mul_right_cancel₀ (pow_ne_zero k hπ.ne_zero) (by rw [hc]; ring)⟩
   rwa [IsLocalRing.mem_maximalIdeal, ← map_mem_nonunits_iff (algebraMap A B),
     ← IsLocalRing.mem_maximalIdeal]
 
 /--
 [totally_ramified_coeff0_image_not_in_pow_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma totally_ramified_coeff0_image_not_in_pow_succ
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -697,8 +679,8 @@ lemma totally_ramified_coeff0_image_not_in_pow_succ
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   {π : B}
 -- given
-  (_hπ : Irreducible π)
-  (_htotram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
+  (hπ : Irreducible π)
+  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
 -- imply
   algebraMap A B ((minpoly A π).coeff 0) ∉ (IsLocalRing.maximalIdeal B) ^ (Module.finrank K L + 1) := by
 -- proof
@@ -714,14 +696,15 @@ lemma totally_ramified_coeff0_image_not_in_pow_succ
     simp only [Algebra.smul_def] at h
     exact h
   have hπ_span : 𝔮 = Ideal.span {π} :=
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp _hπ
+    (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ
   have hπ_mem : π ∈ 𝔮 := hπ_span ▸ Ideal.mem_span_singleton_self π
   have hram : Ideal.map (algebraMap A B) 𝔭 ≤ 𝔮 ^ n := by
     have := @Ideal.le_pow_ramificationIdx A _ B _ _ 𝔭 𝔮
-    rwa [_htotram] at this
+    rwa [htotram] at this
   have hde : d ≤ n := by
-    calc d = ((minpoly A π).map (algebraMap A K)).natDegree := by
-      rw [(minpoly.monic hπ_int).natDegree_map]
+    calc
+      d = ((minpoly A π).map (algebraMap A K)).natDegree := by
+        rw [(minpoly.monic hπ_int).natDegree_map (algebraMap A K)]
       _ = (minpoly K (algebraMap B L π)).natDegree := by
         rw [minpoly.isIntegrallyClosed_eq_field_fractions K L hπ_int]
       _ ≤ Module.finrank K L := minpoly.natDegree_le (algebraMap B L π)
@@ -731,12 +714,12 @@ lemma totally_ramified_coeff0_image_not_in_pow_succ
   have hπd_not : π ^ d ∉ 𝔮 ^ (d + 1) := by
     rw [hπ_span, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
     intro ⟨c, hc⟩
-    have hπd_ne : π ^ d ≠ 0 := pow_ne_zero d _hπ.ne_zero
+    have hπd_ne : π ^ d ≠ 0 := pow_ne_zero d hπ.ne_zero
     have hmul : π * c = 1 := by
       have h : π ^ d * (π * c) = π ^ d * 1 := by
         rw [← mul_assoc, ← pow_succ, hc, mul_one]
       exact mul_left_cancel₀ hπd_ne h
-    exact _hπ.not_isUnit ⟨⟨π, c, hmul, mul_comm c π ▸ hmul⟩, rfl⟩
+    exact hπ.not_isUnit ⟨⟨π, c, hmul, mul_comm c π ▸ hmul⟩, rfl⟩
   apply hπd_not
   have hd_mem : d ∈ Finset.range (d + 1) := Finset.mem_range.mpr (by omega)
   rw [← Finset.add_sum_erase _ _ hd_mem] at heval
@@ -754,7 +737,7 @@ lemma totally_ramified_coeff0_image_not_in_pow_succ
   rw [Finset.mem_range] at hi_range
   have hi_lt_d : i < d := by omega
   have hcoeff_mem : f.coeff i ∈ 𝔭 :=
-    totally_ramified_minpoly_coeff_mem A K B L π _hπ _htotram hi_lt_d
+    totally_ramified_minpoly_coeff_mem hπ htotram hi_lt_d
   have himage_mem : (algebraMap A B) (f.coeff i) ∈ 𝔮 ^ n :=
     hram (Ideal.mem_map_of_mem _ hcoeff_mem)
   by_cases hi0 : i = 0
@@ -770,11 +753,7 @@ lemma totally_ramified_coeff0_image_not_in_pow_succ
 /--
 [totally_ramified_minpoly_coeff0_notMem_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma totally_ramified_minpoly_coeff0_notMem_sq
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -805,23 +784,23 @@ lemma totally_ramified_minpoly_coeff0_notMem_sq
   [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   {π : B}
 -- given
-  (_hπ : Irreducible π)
-  (_htotram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
+  (hπ : Irreducible π)
+  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
 -- imply
   (minpoly A π).coeff 0 ∉ (IsLocalRing.maximalIdeal A) ^ 2 := by
 -- proof
   set 𝔭 := IsLocalRing.maximalIdeal A
   set 𝔮 := IsLocalRing.maximalIdeal B
   set n := Module.finrank K L
-  have hval := totally_ramified_coeff0_image_not_in_pow_succ A K B L π _hπ _htotram
+  have hval := totally_ramified_coeff0_image_not_in_pow_succ hπ htotram
   intro ha₀_sq
   apply hval
   have h1 : algebraMap A B ((minpoly A π).coeff 0) ∈ Ideal.map (algebraMap A B) (𝔭 ^ 2) :=
     Ideal.mem_map_of_mem _ ha₀_sq
   rw [Ideal.map_pow] at h1
-  have hle_ram : Ideal.map (algebraMap A B) 𝔭 ≤ 𝔮 ^ 𝔭.ramificationIdx 𝔮 :=
+  have hle_ram : Ideal.map (algebraMap A B) 𝔭 ≤ 𝔮 ^ 𝔭.ramificationIdx' 𝔮 :=
     Ideal.le_pow_ramificationIdx
-  rw [_htotram] at hle_ram
+  rw [htotram] at hle_ram
   have h2 : (Ideal.map (algebraMap A B) 𝔭) ^ 2 ≤ (𝔮 ^ n) ^ 2 :=
     Ideal.pow_right_mono hle_ram 2
   rw [← pow_mul, mul_comm] at h2
@@ -833,11 +812,7 @@ lemma totally_ramified_minpoly_coeff0_notMem_sq
 /--
 [totally_ramified_minpoly_eisenstein](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma totally_ramified_minpoly_eisenstein
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {A : Type*}
   [CommRing A]
   [IsDomain A]
@@ -869,53 +844,101 @@ lemma totally_ramified_minpoly_eisenstein
   {π : B}
 -- given
   (hπ : Irreducible π)
-  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
+  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
 -- imply
   (minpoly A π).IsEisensteinAt (IsLocalRing.maximalIdeal A) := by
 -- proof
   have hπ_int : IsIntegral A π := IsIntegral.of_finite A π
   exact (minpoly.monic hπ_int).isEisensteinAt_of_mem_of_notMem
     (IsLocalRing.maximalIdeal.isMaximal A).ne_top
-    (fun hn => totally_ramified_minpoly_coeff_mem A K B L π hπ htotram hn)
-    (totally_ramified_minpoly_coeff0_notMem_sq A K B L π hπ htotram)
+    (fun hn => totally_ramified_minpoly_coeff_mem hπ htotram hn)
+    (totally_ramified_minpoly_coeff0_notMem_sq hπ htotram)
 
 /--
 [totally_ramified_implies_eisenstein_and_adjoin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma totally_ramified_implies_eisenstein_and_adjoin
+  {A : Type*}
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
+  {K : Type*}
+  [Field K]
+  [Algebra A K]
+  [IsFractionRing A K]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+  {B : Type*}
+  [CommRing B]
+  [IsDomain B]
+  [IsDiscreteValuationRing B]
+  [Algebra A B]
+  [IsLocalHom (algebraMap A B)]
+  [Module.Finite A B]
+  [NoZeroSMulDivisors A B]
+  {L : Type*}
+  [Field L]
+  [Algebra K L]
+  [FiniteDimensional K L]
+  [Algebra.IsSeparable K L]
+  [Algebra B L]
+  [IsFractionRing B L]
+  [Algebra A L]
+  [IsScalarTower A B L]
+  [IsScalarTower A K L]
+  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   {π : B}
 -- given
   (hπ : Irreducible π)
-  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
+  (htotram : (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L) :
 -- imply
   Algebra.adjoin A ({π} : Set B) = ⊤ ∧ (minpoly A π).IsEisensteinAt (IsLocalRing.maximalIdeal A) :=
 -- proof
-  ⟨totally_ramified_adjoin_uniformizer A K B L π hπ htotram,
-    totally_ramified_minpoly_eisenstein A K B L π hπ htotram⟩
+  ⟨totally_ramified_adjoin_uniformizer hπ htotram,
+    totally_ramified_minpoly_eisenstein hπ htotram⟩
 
 /--
 [totally_ramified_iff_eisenstein_adjoin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/EisensteinRamified.lean)
 -/
-@[path]
 lemma totally_ramified_iff_eisenstein_adjoin
+  {A : Type*}
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
+  {K : Type*}
+  [Field K]
+  [Algebra A K]
+  [IsFractionRing A K]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+  {B : Type*}
+  [CommRing B]
+  [IsDomain B]
+  [IsDiscreteValuationRing B]
+  [Algebra A B]
+  [IsLocalHom (algebraMap A B)]
+  [Module.Finite A B]
+  [NoZeroSMulDivisors A B]
+  {L : Type*}
+  [Field L]
+  [Algebra K L]
+  [FiniteDimensional K L]
+  [Algebra.IsSeparable K L]
+  [Algebra B L]
+  [IsFractionRing B L]
+  [Algebra A L]
+  [IsScalarTower A B L]
+  [IsScalarTower A K L]
+  [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
   {π : B}
 -- given
   (hπ : Irreducible π) :
 -- imply
-  ((IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B) = Module.finrank K L) ↔ (Algebra.adjoin A ({π} : Set B) = ⊤ ∧ (minpoly A π).IsEisensteinAt (IsLocalRing.maximalIdeal A)) := by
+  ((IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B) = Module.finrank K L) ↔ (Algebra.adjoin A ({π} : Set B) = ⊤ ∧ (minpoly A π).IsEisensteinAt (IsLocalRing.maximalIdeal A)) := by
 -- proof
   constructor
   · intro htotram
-    exact totally_ramified_implies_eisenstein_and_adjoin A K B L π hπ htotram
+    exact totally_ramified_implies_eisenstein_and_adjoin hπ htotram
   · intro ⟨hadj, heis⟩
-    exact eisenstein_implies_totally_ramified A K B L π hπ hadj heis
+    exact eisenstein_implies_totally_ramified hπ hadj heis
 end TotalRamificationEisenstein
 
 

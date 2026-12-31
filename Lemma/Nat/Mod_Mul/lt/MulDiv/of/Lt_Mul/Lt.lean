@@ -1,7 +1,7 @@
 import Lemma.Nat.AddAdd.eq.Add_Add
 import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
-import Lemma.Nat.Any_EqAddMul.of.Lt_Mul
-import Lemma.Nat.DivMulS.eq.Div.of.Ne_0
+import Lemma.Fin.Any_EqAddMul.Lt_Mul
+import Lemma.Nat.DivMulS.eq.Div.Ne_0
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
 import Lemma.Nat.LeAddMul___Mul.of.Lt
 import Lemma.Nat.Lt.of.Lt.Le
@@ -10,7 +10,7 @@ import Lemma.Nat.Mod_Mul.eq.AddMul_Mod.of.Lt
 import Lemma.Nat.Mul.ne.Zero.of.Ne_0.Ne_0
 import Lemma.Nat.MulMul
 import Lemma.Nat.MulMul.eq.Mul_Mul
-open Nat
+open Nat Fin
 
 
 @[path]
@@ -30,14 +30,14 @@ private lemma main
   have h_M_0 : M ≠ 0 := by grind
   have h_MD_0 := Mul.ne.Zero.of.Ne_0.Ne_0 h_M_0 h_D_0
   rw [MulMul.eq.Mul_Mul (a := κ)]
-  rw [DivMulS.eq.Div.of.Ne_0 h_MD_0]
+  rw [DivMulS.eq.Div.Ne_0 h_MD_0]
   rw [Mul_Mul.eq.MulMul (b := κ)]
   have h_n := EqAddMulDiv n κ
   set qₙ := n / κ with h_qₙ
   set rₙ := n % κ with h_rₙ
   simp [h_rₙ] at h_n
   rw [← h_n] at h_t
-  obtain ⟨q, r, h_qr⟩ := Any_EqAddMul.of.Lt_Mul h_t
+  obtain ⟨q, r, h_qr⟩ := Any_EqAddMul.Lt_Mul h_t
   let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr.symm
   rw [← h_q_div, ← h_r_mod]
   have h_add_mul := AddMul.lt.Mul.of.Lt.Lt h_i (LtMod.of.Ne_0 h_D_0 t)

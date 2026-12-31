@@ -1,5 +1,5 @@
 import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
-import Lemma.Nat.Any_Eq_Mul.of.Dvd
+import Lemma.Nat.Any_Eq_Mul.Dvd
 import Lemma.Nat.EqDivMul.of.Ne_0
 open Nat
 
@@ -14,7 +14,7 @@ private lemma main
 -- imply
   i * n + j < s := by
 -- proof
-  let ⟨m, h_s⟩ := Any_Eq_Mul.of.Dvd.left h_n
+  let ⟨m, h_s⟩ := Any_Eq_Mul.Dvd.left h_n
   subst h_s
   apply AddMul.lt.Mul.of.Lt.Lt _ h_j
   rwa [EqDivMul.of.Ne_0 (by omega)] at h_i

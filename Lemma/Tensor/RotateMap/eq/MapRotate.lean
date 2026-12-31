@@ -3,7 +3,9 @@ import Lemma.Vector.FlattenMap.eq.MapFlatten
 import Lemma.Vector.MapCast.as.Map.of.Eq
 import Lemma.Vector.SplitAtMap.eq.MapSplitAt
 import Lemma.Vector.TransposeMap.eq.MapTranspose
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Def.Tensor.Tensor_AppendRotate_1Drop.Nat

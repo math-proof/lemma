@@ -1,6 +1,6 @@
 import Instance.Data.Vector.Vector
 import Lemma.Vector.HEq.is.HEqValS.of.Eq
-import Lemma.List.Eq.of.HEq
+import Lemma.List.Eq.HEq
 open Vector List
 
 
@@ -15,7 +15,7 @@ private lemma main
   a.val = b.val := by
 -- proof
   have := HEqValS.of.HEq.Eq h₀ h₁
-  apply Eq.of.HEq this
+  apply Eq.HEq this
 
 @[path]
 private lemma Fun

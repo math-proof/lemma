@@ -1,7 +1,7 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
-import Def.Data.Tensor.Defs.Part2
-import Def.Data.Tensor.Defs
+import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
+import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual

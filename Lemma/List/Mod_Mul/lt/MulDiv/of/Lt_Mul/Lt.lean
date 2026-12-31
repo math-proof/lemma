@@ -1,4 +1,4 @@
-import Lemma.List.DropSet.eq.Drop.of.Lt
+import Lemma.List.DropSet.eq.Drop.Lt
 import Lemma.List.ProdDrop.eq.MulProdDrop_Add_1Get.GtLength
 import Lemma.List.ProdDrop.eq.MulProdSDrop.Le
 import Lemma.List.ProdDropEraseIdx.eq.MulProdSDrop.Ge
@@ -31,8 +31,8 @@ private lemma main
   simp [ProdDrop.eq.MulProdSDrop.Le (show k ≤ d by omega) s]
   rw [ProdDrop.eq.MulProdDrop_Add_1Get.GtLength d.isLt]
   repeat rw [Mul_Mul.eq.MulMul (c := s[d.val])]
-  rw [DivMulS.eq.Div.of.Ne_0 (by grind)]
-  rw [DropSet.eq.Drop.of.Lt (by grind)]
+  rw [DivMulS.eq.Div.Ne_0 (by grind)]
+  rw [DropSet.eq.Drop.Lt (by grind)]
   rw [ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength (s := s.take d) (i := k) (by grind)]
   erw [Mod_Mul.lt.MulDiv.of.Lt_Mul.Lt h_i h_t]
 

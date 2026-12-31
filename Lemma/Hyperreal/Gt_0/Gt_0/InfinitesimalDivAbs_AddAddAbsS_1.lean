@@ -1,0 +1,73 @@
+import Lemma.Hyperreal.NotInfiniteInv.of.Infinite
+import Lemma.Int.GtAbs_0.Lt_0
+import Lemma.Int.GtAbs_0.Gt_0
+import Lemma.Nat.Lt0Add.of.Gt_0.Gt_0
+import Lemma.Rat.DivAbsSub.eq.DivAbsSubDiv.Ne_0.Ne_0
+import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfinitesimalDiv
+import Lemma.Hyperreal.LeSt.of.Le.NotInfinite
+import Lemma.Hyperreal.NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite
+import Lemma.Int.AbsSub
+import Lemma.Rat.Gt0Div.of.Lt_0.Gt_0
+open Hyperreal Int Nat Rat
+
+
+@[path]
+private lemma main
+  {a b : ℝ*}
+-- given
+  (h_a : a → ∞)
+  (h_b : b → ∞)
+  (h : (|a - b| / (|a| + |b| + 1)) → 0)
+  (h_0 : a > 0) :
+-- imply
+  b > 0 := by
+-- proof
+  have h_inf_ab := NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite h_a h_b h
+  rw [AbsSub.comm] at h
+  rw [add_comm (a := |a|) (b := |b|)] at h
+  have h_inf_ba := NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite h_b h_a h
+  have h_a_ne_0 := Ne_0.of.Infinite h_a
+  have h_b_ne_0 := Ne_0.of.Infinite h_b
+  rw [DivAbsSub.eq.DivAbsSubDiv.Ne_0.Ne_0 h_a_ne_0] at h
+  by_contra h_b_0
+  simp at h_b_0
+  have h_b_0 := Lt.of.Le.Ne h_b_0 h_b_ne_0
+  have h_div_ba_neg := Gt0Div.of.Lt_0.Gt_0 h_b_0 h_0
+  have h_inf_add_divs : ¬(b / a - 1) → ∞ := NotInfiniteSub.of.NotInfinite h_inf_ba (r := 1)
+  have h_eps_sub : ¬|b / a - 1| → 0 := by
+    apply NotInfinitesimalAbs.of.NotInfinitesimal
+    have h_le : b / a - 1 ≤ (-1 : ℝ) := by
+      simp
+      apply Le.of.Lt h_div_ba_neg
+    have h_st_le := LeSt.of.Le.NotInfinite h_inf_add_divs h_le
+    apply NotInfinitesimal.of.NeSt_0
+    linarith
+  have h_inf_add : ¬(|b / a| + |a|⁻¹ + 1) → ∞ := by
+    apply NotInfiniteAdd.NotInfinite.NotInfinite
+    .
+      apply NotInfiniteAdd.NotInfinite.NotInfinite
+      .
+        apply NotInfiniteAbs.of.NotInfinite h_inf_ba
+      .
+        apply NotInfiniteInv.of.Infinite
+        apply InfiniteAbs.of.Infinite h_a
+    .
+      apply NotInfinite
+  have h_pos : 0 < |b / a| + |a|⁻¹ + 1 := by
+    apply Lt0Add.of.Gt_0.Gt_0
+    .
+      apply Lt0Add.of.Gt_0.Gt_0
+      .
+        exact GtAbs_0.Lt_0 h_div_ba_neg
+      .
+        apply GtInv_0.of.Gt_0
+        apply GtAbs_0.Gt_0 h_0
+    .
+      simp
+  have : NeZero (|b / a| + |a|⁻¹ + 1) := ⟨Ne.of.Gt h_pos⟩
+  have := Infinitesimal.NotInfinite.InfinitesimalDiv h_eps_sub h_inf_add
+  contradiction
+
+
+-- created on 2025-12-22
+-- updated on 2026-12-31

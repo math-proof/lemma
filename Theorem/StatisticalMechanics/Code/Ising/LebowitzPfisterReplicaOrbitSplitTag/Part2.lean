@@ -141,9 +141,11 @@ theorem lpReplicaOrbitCollisionSplitEquiv_edge
   · simp [lpReplicaOrbitCollisionSplitEquiv, hc,
       lpReplicaCopySubsetEquivProfile, lpReplicaCopySubsetSigmaEquiv,
       lpReplicaCollisionCopyEquiv, Sigma.map]
+    rfl
   · simp [lpReplicaOrbitCollisionSplitEquiv, hc,
       lpReplicaCopySubsetEquivProfile, lpReplicaCopySubsetSigmaEquiv,
       lpReplicaCopyNotMemEquivCompl, lpReplicaCollisionCopyEquiv, Sigma.map]
+    dsimp only [Equiv.sigmaCongrRight]
     apply lpReplicaCopy_cast_edge
     exact lpReplicaCollisionSplit_complProfile G sites m
       (profileFlux (lpReplicaCurrentGraph G sites) m P) P rfl

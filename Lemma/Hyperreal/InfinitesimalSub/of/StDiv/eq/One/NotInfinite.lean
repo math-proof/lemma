@@ -1,5 +1,5 @@
-import Lemma.Hyperreal.Infinite.StDiv.ne.Zero
-import Lemma.Hyperreal.Infinite.of.InfiniteDiv.NotInfinitesimal
+import Lemma.Hyperreal.Infinite.Infinite.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfiniteDiv
 import Lemma.Hyperreal.Infinitesimal.Infinitesimal.StDiv.ne.Zero
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.InfinitesimalSub.of.Infinitesimal.Infinitesimal
@@ -29,9 +29,9 @@ private lemma main
     apply InfinitesimalSub.of.Infinitesimal.Infinitesimal h_a_eps
     apply Infinitesimal.Infinitesimal.StDiv.ne.Zero.left (b := b) (by linarith) h_a_eps
   else
-    have h_b := NotInfinite.of.NotInfinite.StDiv.ne.Zero (by linarith) h_a (b := b)
-    have h_b_eps := NotInfinitesimal.of.NotInfinitesimal.StDiv.ne.Zero (b := b) (by linarith) h_a_eps
-    have h_ab := NotInfiniteDiv.of.NotInfinite.NotInfinitesimal h_b_eps h_a
+    have h_b := NotInfinite.NotInfinite.StDiv.ne.Zero (by linarith) h_a (b := b)
+    have h_b_eps := NotInfinitesimal.NotInfinitesimal.StDiv.ne.Zero (b := b) (by linarith) h_a_eps
+    have h_ab := Infinitesimal.NotInfinite.InfiniteDiv h_b_eps h_a
     have h_eps := InfinitesimalSub.of.EqSt.NotInfinite h_ab h
     let ⟨⟨A, hA⟩, h_a⟩ := Any_LeAbs.of.NotInfinite h_a
     let ⟨⟨B, hB⟩, h_b⟩ := Any_LeAbs.of.NotInfinite h_b
@@ -57,3 +57,4 @@ private lemma main
 
 
 -- created on 2025-12-28
+-- updated on 2026-12-31

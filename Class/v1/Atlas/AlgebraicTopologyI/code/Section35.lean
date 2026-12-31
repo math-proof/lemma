@@ -26,7 +26,3 @@ public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section35.Part5
 public section
 open Set
 
-/-- Restriction of a relative neighborhood pair along inclusions `L₁ ⊆ K₁`,
-`L₂ ⊆ K₂`: a neighborhood pair of `(K₁, K₂)` is also one of `(L₁, L₂)`. -/
-class that vanishes under restriction was already zero. -/
-

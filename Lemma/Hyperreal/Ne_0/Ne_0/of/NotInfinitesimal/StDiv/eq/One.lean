@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.Infinite.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinite.Infinite.StDiv.ne.Zero
 import Lemma.Hyperreal.Infinitesimal.Infinitesimal.StDiv.ne.Zero
 import Lemma.Hyperreal.Ne_0.of.Infinite
 import Lemma.Hyperreal.Ne_0.of.NotInfinitesimal
@@ -14,12 +14,9 @@ private lemma main
 -- imply
   a ≠ 0 ∧ b ≠ 0 := by
 -- proof
-  if h_a_inf : a → ∞ then
-    have h_b_inf := Infinite.StDiv.ne.Zero.left (by linarith) h_a_inf (b := b)
-    exact ⟨Ne_0.of.Infinite h_a_inf, Ne_0.of.Infinite h_b_inf⟩
-  else
-    have h_b := NotInfinitesimal.of.NotInfinitesimal.StDiv.ne.Zero (by linarith) h_a (b := b)
-    exact ⟨Ne_0.of.NotInfinitesimal h_a, Ne_0.of.NotInfinitesimal h_b⟩
+  refine ⟨Ne_0.of.NotInfinitesimal h_a, Ne_0.of.NotInfinitesimal ?_⟩
+  exact NotInfinitesimal.NotInfinitesimal.StDiv.ne.Zero (h_st.trans_ne one_ne_zero) h_a
 
 
 -- created on 2025-12-18
+-- updated on 2026-12-31

@@ -109,7 +109,7 @@ private lemma main
           simp [EqMod.of.Lt h_1_lt_d1]
           simp [Add_Add.eq.AddAdd (a := i)]
           simp [DropPermute__Neg.eq.Drop ⟨i + d, by omega⟩]
-          simp [DropPermute__Neg.eq.Cons_TakeDrop.of.GtLength_Add h_id]
+          simp [DropPermute.eq.AppendCons_TakeDrop.GtLength_Add h_id]
           simp [TakeAppend.eq.Take.of.GeLength (show d ≤ ((s.drop i).take d).length by simp; omega)]
           simp [TakeTake.eq.Take]
           rw [ProdTakeDrop.eq.Get.GtLength (by simp; omega)] at h_rₐ

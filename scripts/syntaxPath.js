@@ -161,6 +161,36 @@ function sampleAtoms(nodes, helpers, active = new Set()) {
   return sample;
 }
 
+// A do-body containing assignments can wrap the macro's => in LeanAssign
+// nodes. Follow only the left spine, never a command quotation in the body.
+function commandPath(declaration) {
+  const macro = cls(declaration) === 'LeanMacro';
+  let production = declaration.production;
+  if (!production && macro) {
+    let body = declaration.assignment;
+    while (cls(body) === 'LeanAssign') body = body.lhs;
+    if (cls(body) === 'LeanRightarrow') production = body.lhs;
+  }
+  if (cls(production) !== 'LeanColon' || production.rhs?.text !== 'command') return null;
+  let lhs = production.lhs;
+  let suffix = '';
+  // A final binder such as alts:(ppLine ...)+ can parse as a colon
+  // over the preceding atoms with a trailing addition and an empty RHS.
+  if (cls(lhs) === 'LeanColon' && cls(lhs.rhs) === 'LeanAdd' &&
+      cls(lhs.rhs.lhs) === 'LeanParenthesis' && cls(lhs.rhs.rhs) === 'LeanCaret') {
+    suffix = ':' + String(lhs.rhs.lhs) + '+';
+    lhs = lhs.lhs;
+  }
+  const nodes = atoms(lhs);
+  const head = nodes.find(n => !isHeaderOption(n));
+  if (cls(head) !== 'LeanDoubleQuotes' || head.prefix) return null;
+  const keyword = head.arg?.text?.trim();
+  if (!keyword || !/^#?\p{L}[\p{L}\p{N}]*(?:_[\p{L}\p{N}]+)*$/u.test(keyword)) return null;
+  const token = keyword.replace(/^#/, '').split('_').map(s => s.replace(/^./u, c => c.toUpperCase())).join('');
+  return { category: 'command', grammar: grammarText(nodes) + suffix,
+    expression: keyword, expected: `${macro ? 'Macro' : 'Syntax'}/Command/${token}.lean` };
+}
+
 /** Keep grammar constraints separate from the representative expression. */
 export function termGrammar(declaration, placeholder = '_', helpers = precedingHelpers(declaration), separator = ',') {
   const production = declaration.production;
@@ -233,6 +263,8 @@ function grammarJSON(value) {
 }
 
 export function syntaxPath(declaration, helpers) {
+  const command = commandPath(declaration);
+  if (command) return command;
   const grammar = termGrammar(declaration, '_', helpers);
   if (!grammar) return null;
   const info = { ...grammar };
@@ -321,9 +353,12 @@ export function ruleKind(equations) {
 
 // Keep named parser slots intact. Expanding them to sample terms would
 // conflate indexed quotations with ordinary identifiers.
-function productionPattern(node) {
-  if (node.production?.rhs?.text !== 'term') return;
-  return patternAtoms(atoms(node.production.lhs));
+export function productionPattern(node) {
+  const category = node.production?.rhs?.text;
+  if (!['term', 'command'].includes(category)) return;
+  const pattern = patternAtoms(atoms(node.production.lhs));
+  if (pattern && category === 'command') pattern.shape = 'command|' + pattern.shape;
+  return pattern;
 }
 
 function patternAtoms(nodes) {
@@ -386,7 +421,7 @@ function quotationMatches(lhs, patterns) {
   const quote = String(lhs);
   if (!quote.startsWith('`(') || !quote.endsWith(')')) return [];
   const named = quote.match(/^`\(\s*([\p{L}_][\p{L}\p{N}_'.]*)\s*\|/u);
-  if (named) return patterns.filter(p => p.name === named[1]);
+  if (named && named[1] !== 'command') return patterns.filter(p => p.name === named[1]);
   const slots = [];
   const shape = quote.slice(2, -1).replace(/\$[\p{L}_][\p{L}\p{N}_'₀-₉]*(?::([\p{L}_][\p{L}\p{N}_'.]*))?/gu,
     (_, category) => { slots.push(category); return '$'; }).replace(/\s/g, '');

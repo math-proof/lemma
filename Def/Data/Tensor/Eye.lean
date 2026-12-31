@@ -1,6 +1,7 @@
 module
 
-public import Def.Data.Tensor.Defs.Part3
+public import Def.Tensor.Tensor.Function
+public import Def.Tensor.Tensor.Tensor.Function_Function
 public import Def.ListNat.ListNat.ListNat
 public meta import Lean
 public import Instance.Data.Tensor.Tensor

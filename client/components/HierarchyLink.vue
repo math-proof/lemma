@@ -2,7 +2,7 @@
     <span class="hierarchy-link" @mouseenter="preview" @mouseleave="dismiss" @keydown.esc="dismiss">
         <a :href="module ? '?' + direction + '=' + encodeURIComponent(module) : fallback"
            :data-hierarchy="direction"><slot /></a>
-        <span v-if="visible" v-conclusion class="hierarchy-list" :class="{ above }" :style="{ maxHeight }" @scroll="openPath.splice(0)">
+        <span v-if="visible" v-conclusion class="hierarchy-list" :class="{ above: direction === 'callee' }" @scroll="openPath.splice(0)">
             <strong>{{ direction === 'callee' ? 'Callers' : 'Callees' }}</strong>
             <span v-if="failed">Could not load hierarchy</span>
             <span v-else-if="!items">Loading…</span>
@@ -25,8 +25,6 @@ const self = new Vue({
     data() {
         return {
             visible: false,
-            above: false,
-            maxHeight: '',
             openPath: [],
             items: null,
             pending: false,
@@ -34,16 +32,10 @@ const self = new Vue({
         };
     },
     methods: {
-        async preview(event) {
+        async preview() {
             if (!this.module) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            const below = previewBottom() - rect.bottom;
-            const above = rect.top - 8;
-            this.above = this.direction === 'callee' ? above >= 90 || above > below
-                : below < 90 && above > below;
-            this.maxHeight = Math.min(300, this.above ? above : below) + 'px';
             this.visible = true;
-            if (this.items || this.pending) return;
+            if (this.items || this.pending) return this.revealMenu();
             this.pending = true;
             this.failed = false;
             try {
@@ -54,7 +46,19 @@ const self = new Vue({
                 this.failed = true;
             } finally {
                 this.pending = false;
+                this.revealMenu();
             }
+        },
+        async revealMenu() {
+            await this.$nextTick();
+            if (!this.visible) return;
+            const menu = this.$el.querySelector('.hierarchy-list');
+            if (!menu) return;
+            const rect = menu.getBoundingClientRect();
+            const delta = this.direction === 'callee'
+                ? Math.min(0, rect.top - 8)
+                : Math.max(0, rect.bottom - previewBottom());
+            if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
         },
         dismiss() {
             this.visible = false;
@@ -62,7 +66,7 @@ const self = new Vue({
         },
     },
 });
-const { visible, above, maxHeight, items, failed, preview, dismiss, openPath } = self.globals;
+const { visible, items, failed, preview, dismiss, openPath } = self.globals;
 </script>
 
 <style>

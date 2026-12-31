@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.InfiniteDiv.of.Infinite.Ne_0
+import Lemma.Hyperreal.InfiniteDiv.Ne_0.Infinite
 import Lemma.Rat.Eq_0.is.EqInv_0
 open Hyperreal Rat
 
@@ -14,7 +14,7 @@ private lemma main
   (x * r) → ∞ := by
 -- proof
   have h_r := NeInv_0.of.Ne_0 h_r
-  have := InfiniteDiv.of.Infinite.Ne_0 h h_r
+  have := InfiniteDiv.Ne_0.Infinite h h_r
   simp_all
 
 

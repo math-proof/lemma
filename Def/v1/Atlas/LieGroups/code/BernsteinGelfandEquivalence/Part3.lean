@@ -17,7 +17,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Instance.v1.Atlas.LieGroups.code.BernsteinGelfandEquivalence
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/BernsteinGelfandEquivalence.lean -/
 /-
@@ -28,6 +28,8 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 noncomputable section
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 open TensorProduct
 

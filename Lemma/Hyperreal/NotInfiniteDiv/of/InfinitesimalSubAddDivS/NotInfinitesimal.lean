@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.EqStdPart
-import Lemma.Hyperreal.InfinitesimalDiv.of.InfiniteDiv
+import Lemma.Hyperreal.InfinitesimalDiv.InfiniteDiv
 import Lemma.Hyperreal.InfinitesimalSub.of.Infinitesimal.Infinitesimal
 import Lemma.Hyperreal.EqStdPart_0
 import Lemma.Hyperreal.NotInfinite.of.NeSt_0
@@ -21,7 +21,7 @@ private lemma main
 -- proof
   have h : (a / b + b / a - (d : ℝ)) → 0 := h
   contrapose! h_a
-  have h_ba := InfinitesimalDiv.of.InfiniteDiv h_a
+  have h_ba := InfinitesimalDiv.InfiniteDiv h_a
   have h_sub := InfinitesimalSub.of.Infinitesimal.Infinitesimal h h_ba
   rw [SubAdd.eq.AddSub] at h_sub
   rw [EqSubAdd] at h_sub

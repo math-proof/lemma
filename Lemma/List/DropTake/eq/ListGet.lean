@@ -1,5 +1,5 @@
 module
-public import Lemma.List.DropTake.eq.ListGet.of.GtLength
+public import Lemma.List.DropTake_Add_1.eq.Get.GtLength
 open List
 
 
@@ -16,7 +16,7 @@ private lemma main
 -- imply
   (s.take (i + 1)).drop i = [s[i]'(i.isLt)] :=
 -- proof
-  DropTake.eq.ListGet.of.GtLength i.isLt
+  DropTake_Add_1.eq.Get.GtLength i.isLt
 
 
 -- created on 2025-10-27

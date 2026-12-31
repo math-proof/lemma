@@ -33,7 +33,7 @@ private lemma main
     apply EqSelectKeepdim (d := ⟨d, h⟩)
   else
     have h := Ge.of.NotLt h
-    have h_s := Eq_EraseIdx.of.LeLength h
+    have h_s := (EqEraseIdx.of.LeLength h).symm
     rw [Sum.eq.Cast.of.LeLength (by omega)]
     conv_rhs => rw [Sum.eq.Cast.of.LeLength (by omega)]
     apply EqCast.of.SEq.Eq h_s
@@ -67,7 +67,7 @@ private lemma ndarray
     apply EqSelectKeepdim.ndarray (d := ⟨d, h⟩)
   else
     have h := Ge.of.NotLt h
-    have h_s := Eq_EraseIdx.of.LeLength h
+    have h_s := (EqEraseIdx.of.LeLength h).symm
     rw [Sum.eq.Cast.of.LeLength.ndarray (by omega)]
     conv_rhs => rw [Sum.eq.Cast.of.LeLength.ndarray (by omega)]
     apply EqCast.of.SEq.Eq h_s
@@ -83,4 +83,4 @@ private lemma ndarray
 
 
 -- created on 2026-08-15
--- updated on 2026-12-27
+-- updated on 2026-12-31

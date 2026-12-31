@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Reshape
+import Def.Tensor.Tensor.DvdProdS.ListNat
 
 
 /--

@@ -108,7 +108,7 @@ private lemma main_k
     rw [AddAdd.comm]
     conv_rhs => rw [AddAdd.comm]
     simp at h_rₕ_mod h_rₑ_mod
-    rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)] at h_qₕ_div h_qₑ_div
+    rw [DivAddMul.eq.Add_Div.Ne_0 (by grind)] at h_qₕ_div h_qₑ_div
     simp at h_qₕ_div h_qₑ_div
     simp [h_qₕ_div, h_qₑ_div, h_rₕ_mod, h_rₑ_mod]
     simp [h_r'_mod, h_rₐ_mod, h_r_mod]

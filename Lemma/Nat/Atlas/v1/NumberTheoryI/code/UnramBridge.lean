@@ -9,7 +9,6 @@ public section
 /--
 [isFiniteUnramifiedSubext_integralClosure_isUnramifiedDVR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/UnramBridge.lean)
 -/
-@[path]
 lemma isFiniteUnramifiedSubext_integralClosure_isUnramifiedDVR
   {A : Type*}
   [CommRing A]
@@ -53,6 +52,9 @@ lemma isFiniteUnramifiedSubext_integralClosure_isUnramifiedDVR
         exact h
     exact Function.Injective.noZeroSMulDivisors
       (integralClosure A ↥E).val Subtype.val_injective rfl (fun _ _ => rfl)
+  haveI : Module.IsTorsionFree A (integralClosure A ↥E) :=
+    Module.IsTorsionFree.of_smul_eq_zero fun _ _ h =>
+      NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h
   haveI : Module.Free A (integralClosure A ↥E) := Module.free_of_finite_type_torsion_free'
   haveI : Algebra.EssFiniteType A (integralClosure A ↥E) :=
     Algebra.EssFiniteType.of_finiteType A (integralClosure A ↥E)
@@ -74,3 +76,4 @@ lemma isFiniteUnramifiedSubext_integralClosure_isUnramifiedDVR
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -28,8 +28,8 @@ private lemma main
       apply InsertIdx.eq.Append_InsertIdxDrop.Gt ∘ Gt.of.Ge.et.Ne h
       assumption
   else
-    rw [EqInsertIdx.of.LtLength (by omega)]
-    rw [EqInsertIdx.of.LtLength]
+    rw [EqInsertIdx.LtLength (by omega)]
+    rw [EqInsertIdx.LtLength]
     ·
       simp
     ·

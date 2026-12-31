@@ -1,7 +1,9 @@
 module
-public import Def.Data.Tensor.Defs
-public import Def.Data.Tensor.Defs.Part2
-public import Def.Data.Tensor.Defs.Part3
+public import Def.Tensor.Nat
+public import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
+public import Def.Tensor.Tensor.Function
+public import Def.Tensor.Tensor.Tensor.Function_Function
+public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.ListNat.ListNat.ListNat
 public import Def.Data.List.List.Basic
 public import Def.Data.Tensor.Resize
@@ -10,11 +12,11 @@ public import Def.Data.Vector.Basic.Part2
 public import Init.Data.List.Nat.Prod
 public import Def.Tensor.Tensor_EraseIdx.Nat
 public import Def.Data.Tensor.Mean
-public import Def.Data.Tensor.Bmm
+public import Def.Tensor_Append.Tensor_Append.Tensor_Append
 public import Def.Data.Tensor.Prod
-public import Def.Data.Tensor.Reshape
+public import Def.Tensor.Tensor.DvdProdS.ListNat
 public import Def.Data.Tensor.Unsqueeze
-public import Def.Data.Tensor.Repeat
+public import Def.Tensor.Tensor_Set.Nat.FinLength
 public import Notation.Data.Tensor.Permute
 public import Def.Tensor.Type
 public import Def.Data.Tensor.HStack
@@ -24,14 +26,14 @@ public import Lemma.Bool.HEq.All_HEq
 public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Lemma.Nat.LtAddS.is.Lt
 public import Lemma.Nat.MulMul.eq.Mul_Mul
-public import Lemma.List.MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq
+public import Lemma.List.MapEnumerateCons.eq.Cons_MapEnumerate.All_Eq
 public import Lemma.List.HeadD.eq.Get_0.GtLength_0
-public import Lemma.List.LengthDrop_1.ge.Sub_1.of.GeLength.Gt_1
+public import Lemma.List.LengthDrop_1.ge.Sub_1.GeLength.Gt_1
 public import Lemma.List.GtLength_0.In_CartesianProduct
 public import Lemma.List.EqConsGet_0Tail.GtLength_0
-public import Lemma.List.LengthTake.gt.Zero.of.LengthTake.gt.Zero
+public import Lemma.List.GtLength_0.GtLengthTake
 public import Lemma.List.In_CartesianProduct.In_CartesianProductCons
-public import Lemma.List.Lt.of.In_CartesianProductCons
+public import Lemma.List.Lt.In_CartesianProductCons
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 public import Lemma.Tensor.GtLength_0.of.GtLength_0
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength
@@ -50,10 +52,10 @@ def Tensor.getElem (base : Tensor α s) (indices : List ℕ) (h : indices ∈ (s
     base
   | index :: indices =>
     have h_pos := GtLength_0.In_CartesianProduct h
-    have h_pos := LengthTake.gt.Zero.of.LengthTake.gt.Zero h_pos
+    have h_pos := GtLength_0.GtLengthTake h_pos
     have h_in : index :: indices ∈ (s[0] :: s.tail.take indices.length).cartesianProduct := by rwa [← EqConsGet_0Tail.GtLength_0 h_pos] at h
     have h := In_CartesianProduct.In_CartesianProductCons h_in
-    have := Lt.of.In_CartesianProductCons h_in
+    have := Lt.In_CartesianProductCons h_in
     cast (by simp) (getElem (base.get ⟨index, by rwa [Length.eq.Get_0.of.GtLength_0 h_pos base]⟩) indices h)
 
 /--
@@ -121,7 +123,7 @@ def Tensor.getSlices
           have : i < X.length := by
             simp_all [Length.eq.Get_0.of.GtLength (by assumption) X]
           let ti : Tensor α (s.drop 1) := ⟨(X.get ⟨i.val, this⟩).data.val, by simp⟩
-          have h_shape : slices.length ≤ (s.drop 1).length := LengthDrop_1.ge.Sub_1.of.GeLength.Gt_1 (by simp_all) h_shape
+          have h_shape : slices.length ≤ (s.drop 1).length := LengthDrop_1.ge.Sub_1.GeLength.Gt_1 (by simp_all) h_shape
           let sliced : Tensor α (shape ++ s_rest) := getSlices ti slices (h_shape := h_shape)
           have h_eq : (shape ++ s_rest).prod = shape.prod * s_rest.prod := by
             simp
@@ -140,7 +142,7 @@ def Tensor.getSlices
           intro i a
           simp [f]
           simp [g]
-        have := MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq h_all index
+        have := MapEnumerateCons.eq.Cons_MapEnumerate.All_Eq h_all index
         simp [f] at this
         rw [this]
       have h_prod : index.length s[0] * shape.prod = ((index :: slices).enumerate.map (fun ⟨i, index⟩ => index.length s[i])).prod := by

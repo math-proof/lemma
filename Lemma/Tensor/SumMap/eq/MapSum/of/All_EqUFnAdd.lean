@@ -7,7 +7,9 @@ import Lemma.Vector.FlattenMap.eq.MapFlatten
 import Lemma.Vector.MapMap.eq.Map_Comp
 import Lemma.Vector.MapSum.eq.SumMap.of.All_EqUFnAdd
 import Lemma.Vector.SplitAtMap.eq.MapSplitAt
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Init.Data.List.Nat.Prod

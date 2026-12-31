@@ -1,4 +1,4 @@
-import Lemma.List.DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength
+import Lemma.List.DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength
 open List
 
 
@@ -12,7 +12,7 @@ private lemma main
   (((s.insertIdx i 1).drop i).take 1).prod = 1 := by
 -- proof
   if h_i : i ≤ s.length then
-    rw [DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength (by grind) (by grind)]
+    rw [DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength (by grind) (by grind)]
     simp
   else
     have h_i : i > s.length := by grind

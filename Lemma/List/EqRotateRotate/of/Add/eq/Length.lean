@@ -1,4 +1,4 @@
-import Lemma.Nat.EqSub.of.EqAdd
+import Lemma.Nat.EqSub.EqAdd
 import Lemma.List.EqRotateRotate.of.GeLength.Eq_Length
 open Nat List
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   (s.rotate i).rotate j = s := by
 -- proof
-  rw [← EqSub.of.EqAdd.left h]
+  rw [← EqSub.EqAdd.left h]
   apply EqRotateRotate.of.GeLength.Eq_Length rfl (by omega)
 
 

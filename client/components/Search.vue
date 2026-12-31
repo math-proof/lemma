@@ -155,6 +155,27 @@ function writeInitialState(state) {
   try { localStorage.setItem(SEARCH_SIDEBAR_KEY, JSON.stringify(state)); } catch { /* private mode */ }
 }
 
+function historyEntry(key, item) {
+  // Legacy queries have no saved scope. Never inherit the previous query's filters.
+  if (typeof item === 'string') {
+    if (!item.trim()) return null;
+    if (key !== SEARCH_HISTORY_KEY) return item;
+    return {
+      query: item, include: '', exclude: '',
+      caseSensitive: false, wholeWord: false, regex: false,
+      useExcludeSettings: true, onlyOpenEditors: false, onlyChangedFiles: false,
+    };
+  }
+  if (key !== SEARCH_HISTORY_KEY || typeof item?.query !== 'string' || !item.query.trim()) return null;
+  const entry = { query: item.query };
+  for (const field of ['include', 'exclude', 'caseSensitive', 'wholeWord', 'regex',
+                       'useExcludeSettings', 'onlyOpenEditors', 'onlyChangedFiles']) {
+    if (typeof item[field] !== (field === 'include' || field === 'exclude' ? 'string' : 'boolean')) return null;
+    entry[field] = item[field];
+  }
+  return entry;
+}
+
 function readSearchHistory(key) {
   try {
     const raw = JSON.parse(localStorage.getItem(key) || '[]');
@@ -162,9 +183,11 @@ function readSearchHistory(key) {
     const seen = new Set();
     const list = [];
     for (const item of raw) {
-      if (typeof item !== 'string' || !item.trim() || seen.has(item)) continue;
-      seen.add(item);
-      list.push(item);
+      const entry = historyEntry(key, item);
+      const id = JSON.stringify(entry);
+      if (!entry || seen.has(id)) continue;
+      seen.add(id);
+      list.push(entry);
       if (list.length >= 50) break;
     }
     return list;
@@ -428,6 +451,7 @@ const self = new Vue({
       const q = this.query.trim();
       if (!q) { this.clearResults(); return; }
       if (record) this.rememberSearch();
+      const request = this._searchRequest = {};
       this.loading = true;
       try {
         const { data } = await axios.get('api/search.json', { params: {
@@ -439,6 +463,7 @@ const self = new Vue({
           exc: this.exclude.trim(),
           noIgnore: this.useExcludeSettings ? 0 : 1,
         } });
+        if (this._searchRequest !== request) return;
         if (data && data.ok) {
           this.results = this.filterResults(data);
           this.error = '';
@@ -447,10 +472,11 @@ const self = new Vue({
           this.error = (data && data.error) || 'Search failed';
         }
       } catch (e) {
+        if (this._searchRequest !== request) return;
         this.results = null;
         this.error = `Search failed: ${String(e?.message || e)}`;
       } finally {
-        this.loading = false;
+        if (this._searchRequest === request) this.loading = false;
       }
     },
     /* Replace All across the repo, using the current query + filters
@@ -532,24 +558,42 @@ const self = new Vue({
       return { ...data, files, total, fileCount: files.length };
     },
     rememberSearch() {
-      for (const field of ['query', 'include', 'exclude'])
+      this.rememberField('query', { query: this.query.trim(), ...this.searchOptions() });
+      for (const field of ['include', 'exclude'])
         this.rememberField(field, this[field].trim());
     },
     rememberField(field, value) {
       const history = this.histories[field];
       history.index = -1;
       history.draft = '';
-      if (!value.trim()) return;
-      history.entries = [value, ...history.entries.filter(entry => entry !== value)].slice(0, 50);
+      value = historyEntry(history.key, value);
+      if (!value) return;
+      const id = JSON.stringify(value);
+      history.entries = [value, ...history.entries.filter(entry => JSON.stringify(entry) !== id)].slice(0, 50);
       try { localStorage.setItem(history.key, JSON.stringify(history.entries)); } catch { /* private mode */ }
     },
     moveHistory(field, step) {
       const history = this.histories[field];
-      const next = history.index + step;
+      let next = history.index + step;
+      if (history.index === -1 && step === 1) {
+        history.draft = field === 'query'
+          ? { query: this.query, ...this.searchOptions() } : this[field];
+        const latest = history.entries[0];
+        // Skip the current search on ArrowUp. ArrowDown returns to the draft.
+        if (field === 'query' && latest &&
+            Object.keys(latest).every(key => latest[key] === history.draft[key])) next++;
+      }
       if (next < -1 || next >= history.entries.length) return;
-      if (history.index === -1) history.draft = this[field];
       history.index = next;
-      this[field] = next === -1 ? history.draft : history.entries[next];
+      const entry = next === -1 ? history.draft : history.entries[next];
+      if (field === 'query') {
+        Object.assign(this, entry);
+        this.histories.include.index = this.histories.exclude.index = -1;
+        if (this.include || this.exclude || this.onlyOpenEditors || this.onlyChangedFiles || !this.useExcludeSettings)
+          this.detailsOpen = true;
+      } else {
+        this[field] = entry;
+      }
       if (field === 'query' || (field !== 'replaceQuery' && this.query.trim())) this.runSearch(false);
     },
     toggleCase() {
@@ -565,6 +609,8 @@ const self = new Vue({
       if (this.query.trim()) this.runSearch(false);
     },
     clearResults() {
+      this._searchRequest = null;
+      this.loading = false;
       this.results = null;
       this.error = '';
       this.collapsed = {};

@@ -1,5 +1,5 @@
 import Lemma.Int.EqSubAdd
-import Lemma.Hyperreal.InfinitesimalDiv.of.Infinite
+import Lemma.Hyperreal.InfinitesimalDiv.Infinite
 import Lemma.Hyperreal.NeInfty0
 import Lemma.Hyperreal.NotInfinitesimalInfty
 import Lemma.Hyperreal.XEq.is.OrAndS
@@ -20,7 +20,7 @@ private lemma main
   ·
     rw [DivAdd.eq.AddDiv.of.Ne_0 NeInfty0]
     simp only [EqSubAdd]
-    apply InfinitesimalDiv.of.Infinite
+    apply InfinitesimalDiv.Infinite
     apply InfiniteInfty
   ·
     exact NotInfinitesimalInfty

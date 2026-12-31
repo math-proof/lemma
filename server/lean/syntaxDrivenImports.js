@@ -6,7 +6,7 @@
  * recursive deps (`importSyntaxDeps.js`) or filesystem `contains_module`.
  */
 import { compile, LeanModule } from '../../server/parser/lean.js';
-import { transitiveProvidesImport } from './importSyntaxDeps.js';
+import { TENSOR_IMPORTS, transitiveProvidesImport } from './importSyntaxDeps.js';
 
 /**
  * @param {string[]} imports dotted import paths (no `import ` prefix), e.g. `Theorem.Logic.SEq`
@@ -78,7 +78,7 @@ export async function mergeSyntaxDrivenImports(imports, leanSource) {
         break;
       case 'Tensor':
         if (!has('Instance.Data.Tensor.Tensor') && !has('Syntax.Data.Tensor.Stack')) {
-          await maybeUnshift('Def.Data.Tensor.Defs.Part3');
+          for (const provider of TENSOR_IMPORTS) await maybeUnshift(provider);
         }
         break;
       case 'IntegerRing':

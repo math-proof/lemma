@@ -1,4 +1,6 @@
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.DataMul.eq.MulDataS
 import Lemma.Vector.MapMul.eq.MulMapS.of.All_Eq_Mul

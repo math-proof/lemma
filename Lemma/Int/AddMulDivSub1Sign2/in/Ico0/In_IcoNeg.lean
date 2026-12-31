@@ -27,7 +27,7 @@ private lemma main
     else
       simp at h_i
       have := EqDivSub_Sign_21.Lt_0 h_i
-      have := Le0Sub.of.Ge h_le
+      have := Le0Sub.Le h_le
       simp_all
 
 

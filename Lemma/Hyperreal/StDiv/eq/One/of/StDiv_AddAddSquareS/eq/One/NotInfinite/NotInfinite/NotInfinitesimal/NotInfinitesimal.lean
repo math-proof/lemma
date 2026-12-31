@@ -1,6 +1,6 @@
 import Lemma.Hyperreal.Infinite.is.InfiniteAdd
-import Lemma.Hyperreal.Infinite.of.InfiniteDiv.NotInfinitesimal
-import Lemma.Hyperreal.Infinite.of.InfinitesimalDiv.NotInfinitesimal
+import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfiniteDiv
+import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfinitesimalDiv
 import Lemma.Hyperreal.NotInfiniteMul.of.NotInfinite.NotInfinite
 import Lemma.Hyperreal.NotInfinitesimalAdd.of.NotInfinitesimal.NotInfinitesimal.Le0Mul
 import Lemma.Hyperreal.StAdd.eq.AddStS.of.NotInfinite.NotInfinite
@@ -34,7 +34,7 @@ private lemma main
   have h_b_ne_0 := Ne_0.of.NotInfinitesimal h_b
   rw [Div_AddAddSquareS.eq.Div_Add_AddDivS.of.Ne_0.Ne_0 h_a_ne_0 h_b_ne_0] at h
   have h_ab_inf := NotInfiniteMul.of.NotInfinite.NotInfinite h_a_inf h_b_inf
-  have h_ab_eps := NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a h_b
+  have h_ab_eps := NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal h_a h_b
   have h_eq_st_add_inv : stdPart ((a * b)⁻¹ + 2) = stdPart (a * b)⁻¹ + 2 := by
     rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite]
     ·
@@ -43,14 +43,14 @@ private lemma main
       apply NotInfiniteInv.of.NotInfinitesimal h_ab_eps
     ·
       apply NotInfinite
-  have h_inf_div_ab := NotInfiniteDiv.of.NotInfinite.NotInfinitesimal h_b h_a_inf
-  have h_inf_div_ba := NotInfiniteDiv.of.NotInfinite.NotInfinitesimal h_a h_b_inf
+  have h_inf_div_ab := Infinitesimal.NotInfinite.InfiniteDiv h_b h_a_inf
+  have h_inf_div_ba := Infinitesimal.NotInfinite.InfiniteDiv h_a h_b_inf
   have h_eq_st_add_inv' : stdPart ((a * b)⁻¹ + (a / b + b / a)) = stdPart (a * b)⁻¹ + stdPart (a / b + b / a) := by
     rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite]
     ·
       apply NotInfiniteInv.of.NotInfinitesimal h_ab_eps
     ·
-      apply NotInfiniteAdd.of.NotInfinite.NotInfinite h_inf_div_ab h_inf_div_ba
+      apply NotInfiniteAdd.NotInfinite.NotInfinite h_inf_div_ab h_inf_div_ba
   rw [StDiv.eq.DivStS.of.NotInfinite.NotInfinitesimal] at h
   ·
     rw [h_eq_st_add_inv, h_eq_st_add_inv'] at h
@@ -91,10 +91,10 @@ private lemma main
         simp [MulDivS.eq.One.of.Ne_0.Ne_0 h_a_ne_0 h_b_ne_0]
       ·
         have : NeZero b := ⟨h_b_ne_0⟩
-        apply NotInfinitesimalDiv.of.NotInfinite.NotInfinitesimal h_a h_b_inf
+        apply Infinitesimal.NotInfinite.InfinitesimalDiv h_a h_b_inf
       ·
         have : NeZero a := ⟨h_a_ne_0⟩
-        apply NotInfinitesimalDiv.of.NotInfinite.NotInfinitesimal h_b h_a_inf
+        apply Infinitesimal.NotInfinite.InfinitesimalDiv h_b h_a_inf
 
 
 -- created on 2025-12-20

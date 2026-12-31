@@ -13,11 +13,13 @@ public import Mathlib.Algebra.Exact
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section35.Part2
+public import Instance.Preorder.RelNbhdPair
+public import Instance.IsDirected.RelNbhdPair.Le
+public import Instance.Nonempty.RelNbhdPair
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section35.lean -/
 /-
@@ -37,7 +39,7 @@ variable {X : Type} [TopologicalSpace X]
 neighborhood pair `(U, V)`, viewed as a morphism in `TopCat`. -/
 def relNbhdInclusion {K L : Set X} (pair : RelNbhdPair K L) :
     TopCat.of ↑pair.V.1 ⟶ TopCat.of ↑pair.U.1 :=
-  ⟨fun x => ⟨x.1, pair.hVU x.2⟩, continuous_inclusion pair.hVU⟩
+  TopCat.ofHom ⟨fun x => ⟨x.1, pair.hVU x.2⟩, continuous_inclusion pair.hVU⟩
 
 /-- Relative singular cohomology $H^p(U, V; \mathbb{Z})$ of the pair of open
 sets `(U, V)` associated to a relative neighborhood pair. -/

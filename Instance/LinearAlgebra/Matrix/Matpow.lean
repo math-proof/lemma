@@ -8,7 +8,8 @@ public import Notation.Data.Dot
 public import Def.Function_Matrix_Fin.Matrix_Fin
 public meta import Lean
 public import Instance.Data.Tensor.Tensor
-public import Def.Data.Tensor.Defs.Part3
+public import Def.Tensor.Tensor.Function
+public import Def.Tensor.Tensor.Tensor.Function_Function
 public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.Stack.Unexpander
 public import Def.Tensor.Unexpander

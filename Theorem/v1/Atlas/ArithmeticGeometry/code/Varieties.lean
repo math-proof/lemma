@@ -26,6 +26,7 @@ variable (k : Type*) [Field k]
 theorem coordinateRingBar_isDomain {n : ℕ} {V : Set (AffineSpace_k k n)}
     (hV : IsAffineVariety k n V) :
     IsDomain (AffineCoordinateRingBar V) := by
-  have hprime := (isIrreducibleAlgebraicSet_iff_isPrime k hV.1).mp hV.2
-  exact Ideal.Quotient.isDomain (idealOfAlgebraicSet V)
+  have hV' : IsAlgebraicSubset k n V ∧ IsIrreducibleAlgebraicSet k n V := hV
+  have hprime := (isIrreducibleAlgebraicSet_iff_isPrime k hV'.1).mp hV'.2
+  exact (Ideal.Quotient.isDomain_iff_prime (idealOfAlgebraicSet V)).2 hprime
 

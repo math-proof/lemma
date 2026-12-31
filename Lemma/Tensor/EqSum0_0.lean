@@ -6,7 +6,9 @@ import Lemma.Tensor.EqData0'0
 import Lemma.Vector.EqSplitAt0_0
 import Lemma.Vector.EqSum_0
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Init.Data.List.Nat.Prod

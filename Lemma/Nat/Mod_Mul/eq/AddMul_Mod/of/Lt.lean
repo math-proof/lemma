@@ -1,6 +1,6 @@
 import Lemma.Nat.Add
 import Lemma.Nat.Div.eq.Zero.of.Lt
-import Lemma.Nat.DivAddMul.eq.Add_Div.of.Ne_0
+import Lemma.Nat.DivAddMul.eq.Add_Div.Ne_0
 import Lemma.Nat.EqMod.of.Lt
 import Lemma.Nat.Mod_Mul.eq.Add_Mul_ModDiv
 open Nat
@@ -21,7 +21,7 @@ private lemma ord
   simp [Add.comm, EqMod.of.Lt h]
   left
   rw [Add.comm]
-  rw [DivAddMul.eq.Add_Div.of.Ne_0.left (by omega)]
+  rw [DivAddMul.eq.Add_Div.Ne_0.left (by omega)]
   simp [Div.eq.Zero.of.Lt h]
 
 @[path]

@@ -1,5 +1,5 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
-import Def.Data.Tensor.Repeat
+import Def.Tensor.Tensor_Set.Nat.FinLength
 import Lemma.List.EqProd_0.of.Eq0Get
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq

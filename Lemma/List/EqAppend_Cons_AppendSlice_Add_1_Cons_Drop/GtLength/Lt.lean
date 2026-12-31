@@ -1,6 +1,6 @@
 import Lemma.List.TakeSwap.eq.Take.of.Lt
 import Lemma.List.SliceSwap.eq.Slice.of.Lt
-import Lemma.List.DropSwap.eq.Drop.of.Lt
+import Lemma.List.Drop_Add_1.Lt
 import Lemma.List.EqAppendTake__Drop
 import Lemma.List.DropDrop.eq.Drop_Add
 import Lemma.Nat.LeAdd_1.of.Lt
@@ -21,7 +21,7 @@ private lemma main
   intro s'
   rw [TakeSwap.eq.Take.of.Lt h₀]
   rw [SliceSwap.eq.Slice.of.Lt h₀]
-  rw [DropSwap.eq.Drop.of.Lt h₀]
+  rw [Drop_Add_1.Lt h₀]
   simp
   unfold List.slice
   unfold List.array_slice

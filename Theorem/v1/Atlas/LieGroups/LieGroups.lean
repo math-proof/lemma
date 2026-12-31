@@ -62,7 +62,7 @@ public import Theorem.Fin.StarRingEnd_GetTraceVToLinearMap.eq.GetTraceVToLinearM
 public import Theorem.Real.GetToMonoidHom.in.SmoothSubspace.of.In_SmoothSubspace
 public import Lemma.Real.IsSmoothVector0
 public import Lemma.Ideal.IsHomogeneous_AugmentationIdealGraded
-public import Lemma.Int.Surjective_Comp.of.Surjective
+public import Lemma.Int.SurjectiveFun_Comp.Surjective
 public import Theorem.Int.IsCategoryOA.of.IsCategoryOB
 public import Lemma.Submodule.Le.of.LeSpan.SurjectiveFun.InjectiveFun
 public import Theorem.Int.Mul

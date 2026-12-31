@@ -60,7 +60,7 @@ private lemma ndarray
     apply XEqSumS.of.XEq.OrAll_NotInfinite.fun
     · exact Or.inr (Or.inl h_pos_data)
     · exact XEqDataS.of.XEq.ndarray h
-  have h_not_sum_y := NotInfinitesimal.of.NotInfinitesimal.XEq h_sum h_not_sum
+  have h_not_sum_y := NotInfinitesimal.of.NotInfinitesimal h_sum h_not_sum
   have h_data := XEqDataS.of.XEq.ndarray h
   have h_den_y : den_y.data ⟨0, by simp⟩ = y.data.sum := by
     change (y.sum 0).data ⟨0, by simp⟩ = y.data.sum
@@ -75,7 +75,7 @@ private lemma ndarray
   have h_i := h_data i
   simp only [HDiv.hDiv, h_den_y, h_den_x]
   if hi : y.data i → 0 then
-    have hi' := Infinitesimal.of.Infinitesimal.XEq h_i hi
+    have hi' := Infinitesimal.of.Infinitesimal h_i hi
     apply XEq.of.OrAndS
     left
     constructor

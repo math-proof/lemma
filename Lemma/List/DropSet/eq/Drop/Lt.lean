@@ -1,0 +1,42 @@
+module
+public import Lemma.List.DropAppend.eq.Drop.of.LeLength
+public import Lemma.List.DropCons.eq.Drop_Sub_1.of.Gt_0
+public import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
+public import Lemma.Nat.EqMin.of.Le
+open List Nat
+public section
+
+
+@[path]
+private lemma main
+-- given
+  (h : i < j)
+  (s : List α)
+  (a : α) :
+-- imply
+  (s.set i a).drop j = s.drop j := by
+-- proof
+  if h_j : j ≤ s.length then
+    rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by omega)]
+    rw [DropAppend.eq.Drop.of.LeLength]
+    ·
+      rw [DropCons.eq.Drop_Sub_1.of.Gt_0]
+      ·
+        simp
+        rw [EqMin.of.Le (by omega)]
+        omega
+      ·
+        simp
+        left
+        omega
+    ·
+      simp
+      left
+      omega
+  else
+    repeat rw [EqDrop.LeLength]
+    repeat grind
+
+
+-- created on 2025-11-18
+-- updated on 2026-11-29

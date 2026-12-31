@@ -25,6 +25,20 @@ import {
 } from "./lemmaSection.js";
 import { collapseEqSelf } from "../server/lean/modulePath.js";
 
+// Syntax.Analysis.Real.Limits uses literal 0 and ∞ after the arrow.
+// The parser groups ¬a → 0 as (¬a) → 0, but Lean negates the predicate.
+function limitPredicate(node) {
+  let arrow = unwrapParen(node);
+  const outerNot = cls(arrow) === "Lean_lnot";
+  if (outerNot) arrow = unwrapParen(arrow.args[0]);
+  if (cls(arrow) !== "Lean_rightarrow") return null;
+  const [lhs, rhs] = arrow.args;
+  if (cls(rhs) !== "LeanToken" || !["0", "∞"].includes(rhs.text)) return null;
+  const predicate = rhs.text === "∞" ? "Infinite" : "Infinitesimal";
+  const innerNot = cls(lhs) === "Lean_lnot";
+  return { predicate, operand: innerNot ? lhs.args[0] : lhs, outerNot, innerNot };
+}
+
 function isPropHyp(typeNode) {
   if (!typeNode) return false;
   if (indepAtom(typeNode)) return true;
@@ -33,7 +47,7 @@ function isPropHyp(typeNode) {
   if (["Lean_forall","Lean_exists","Lean_lt","Lean_gt","Lean_le","Lean_ge","LeanEq","Lean_ne","LeanNe","Lean_leftrightarrow","Lean_land","Lean_lor","Lean_lnot","Lean_in","LeanIn","Lean_notin","Lean_subseteq","LeanDvd","LeanDistributed"].includes(name)) return true;
   if (name === "Lean_rightarrow") {
     const args = typeNode.args || [];
-    return isPropHyp(args[0]) || isPropHyp(args[1]);
+    return !!limitPredicate(typeNode) || isPropHyp(args[0]) || isPropHyp(args[1]);
   }
   if (name === "LeanArgsSpaceSeparated") {
     let head = typeNode.args?.[0];
@@ -116,6 +130,14 @@ function getLemmaName(lemma) {
 
 function extractLemma(ast, lemmaName) {
   return selectLemma(ast, lemmaName).lemma;
+}
+
+// Match Name.constructor_order on the selected declaration's docstring.
+function constructorOrder(ast, lemma) {
+  let i = ast.args.indexOf(lemma) - 1;
+  while (i >= 0 && ["LeanCaret", "LeanLineComment", "LeanBlockComment"].includes(cls(ast.args[i]))) i--;
+  const doc = ast.args[i];
+  return cls(doc) === "LeanDocString" && String(doc).includes("constructor order");
 }
 
 /**
@@ -313,7 +335,7 @@ function readPathSignature(filePath, lemmaName, options) {
       `Topic/unknown or illegal section "${section}" - leave in Definitions (not a Lemma/ rename candidate)`
     );
   }
-  return { sig, section, givens, lemma, score: picked.score };
+  return { sig, section, givens, lemma, constructorOrder: constructorOrder(ast, lemma), score: picked.score };
 }
 
 /** Classify the signature without building the expression naming DAG. */
@@ -744,8 +766,14 @@ function integralPathShape(value) {
 
 function expressionPathPart(node) {
   const expr = unwrapParen(node);
+  const limit = limitPredicate(expr);
   const relation = expressionRelation(expr);
-  const fingerprint = integralPathShape(expr.toJSON());
+  let fingerprint = integralPathShape((limit?.operand ?? expr).toJSON());
+  if (limit) {
+    fingerprint = { [limit.predicate]: fingerprint };
+    if (limit.innerNot) fingerprint = { Not: fingerprint };
+    if (limit.outerNot) fingerprint = { Not: fingerprint };
+  }
   const json = relation === "ae" && fingerprint.Eq ? { MEq: fingerprint.Eq } : fingerprint;
   const patterns = json2pathPatterns(json);
   const named = patterns.filter((pattern) => validModuleComponentBasic(pattern.token));
@@ -953,7 +981,7 @@ function isRealPathToken(token) {
 
 /** Suggest a dotted lemma path using the base and plural expression DAGs. */
 export function suggestExpressionPath(filePath, lemmaName, options = {}) {
-  const { sig, section, givens, lemma } = readPathSignature(filePath, lemmaName, options);
+  const { sig, section, givens, lemma, constructorOrder } = readPathSignature(filePath, lemmaName, options);
   annotateLemmaArrows(sig, givens);
   const conclusion = conclusionNode(sig.colon);
   if (!conclusion) throw new Error("Could not find the lemma conclusion");
@@ -962,10 +990,11 @@ export function suggestExpressionPath(filePath, lemmaName, options = {}) {
     if (!relation) return { flat };
     return { flat, relation, left, right };
   });
-  const givenParts = [...givens].reverse().map(({ name, typeNode }) => ({
+  const givenParts = givens.map(({ name, typeNode }) => ({
     name,
     ...expressionPathPart(typeNode),
   }));
+  if (!constructorOrder) givenParts.reverse();
   for (const part of implyParts) {
     if (!relationPathToken(part)) throw new Error("Could not generate a path token for a conclusion");
   }

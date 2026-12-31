@@ -20,14 +20,22 @@ export const HOME_FOOTER_HTML = [
 
 /** Fills `#count` and `#lines` after the landing page is mounted. Paths are relative to `/lean/`. */
 export const HOME_COUNT_SCRIPT = `
+async function updateStat(element, url) {
+  if (!element) return;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return;
+    const value = (await response.text()).trim();
+    if (/^\\d+$/.test(value) && Number.isSafeInteger(Number(value))) element.textContent = value;
+  } catch {
+    // Keep the estimate printed in the home page.
+  }
+}
 for (let i = 0; i < 40; i++) {
   const count = document.querySelector('#count');
   const lines = document.querySelector('#lines');
   if (count || lines) {
-    if (count)
-      count.textContent = await (await fetch('request/count')).text();
-    if (lines)
-      lines.textContent = await (await fetch('request/lines')).text();
+    await Promise.all([updateStat(count, 'request/count'), updateStat(lines, 'request/lines')]);
     break;
   }
   await new Promise((resolve) => setTimeout(resolve, 50));

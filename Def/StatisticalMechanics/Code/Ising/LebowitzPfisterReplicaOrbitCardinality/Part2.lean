@@ -1,6 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitGateFamily
-public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCardinality.Part2
+public import Instance.Fintype.LPReplicaOrbitConfiguration
 open Finset
 open scoped symmDiff
 

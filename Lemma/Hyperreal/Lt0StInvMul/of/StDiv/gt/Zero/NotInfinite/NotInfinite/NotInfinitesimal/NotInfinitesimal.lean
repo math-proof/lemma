@@ -1,7 +1,7 @@
-import Lemma.Hyperreal.GtSt_0.of.Gt_0.NotInfinite.NotInfinitesimal
-import Lemma.Hyperreal.Gt_0.of.GtSt_0
+import Lemma.Hyperreal.GtStdPart_0.Gt_0.FunctionNot_Infty.NotInfinitesimal
+import Lemma.Hyperreal.Gt_0.GtStdPart_0
 import Lemma.Hyperreal.NotInfiniteMul.of.NotInfinite.NotInfinite
-import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalMul.NotInfinitesimal
+import Lemma.Hyperreal.Infinitesimal.InfinitesimalMul.NotInfinitesimal
 import Lemma.Hyperreal.StInv.eq.InvSt
 import Lemma.Rat.Lt0Div.is.Lt0Mul
 open Hyperreal Rat ArchimedeanClass
@@ -21,14 +21,14 @@ private lemma main
 -- proof
   rw [StInv.eq.InvSt]
   simp
-  apply GtSt_0.of.Gt_0.NotInfinite.NotInfinitesimal
+  apply GtStdPart_0.Gt_0.FunctionNot_Infty.NotInfinitesimal
   ·
-    apply NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a h_b
+    apply NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal h_a h_b
   ·
     apply NotInfiniteMul.of.NotInfinite.NotInfinite h_a_inf h_b_inf
   ·
     apply Lt0Mul.of.Lt0Div
-    apply Gt_0.of.GtSt_0 h
+    apply Gt_0.GtStdPart_0 h
 
 
 -- created on 2025-12-18

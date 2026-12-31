@@ -43,7 +43,8 @@ public import Lemma.List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqV
 public import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
 public import Lemma.List.ProdTake_1.eq.HeadD_1
 public import Lemma.List.Rotate.eq.AppendDrop__Take
-public import Def.Data.Tensor.Defs.Part3
+public import Def.Tensor.Tensor.Function
+public import Def.Tensor.Tensor.Tensor.Function_Function
 public import Instance.Coe.Type.Tensor
 public import Structure.Data.Tensor.Defs
 public import Instance.Coe.Tensor.Tensor

@@ -35,6 +35,7 @@ def isingPrimalPrimitiveLaplacian (A B C D : Complex) : Real :=
     isingPrimitiveSquareCombination A B C D).im
 
 
+@[expose]
 def isingDualPrimitiveLaplacian (A B C D : Complex) : Real :=
   -isingPrimalPrimitiveLaplacian A B C D
 

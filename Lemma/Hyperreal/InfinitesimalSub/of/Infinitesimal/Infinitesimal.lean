@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.InfinitesimalAdd.of.Infinitesimal.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalAdd.Infinitesimal.Infinitesimal
 import Lemma.Hyperreal.Infinitesimal.is.InfinitesimalNeg
 import Lemma.Int.Sub.eq.Add_Neg
 open Hyperreal Int
@@ -14,7 +14,7 @@ private lemma main
   (a - b) → 0:= by
 -- proof
   rw [Sub.eq.Add_Neg]
-  apply InfinitesimalAdd.of.Infinitesimal.Infinitesimal h_a
+  apply InfinitesimalAdd.Infinitesimal.Infinitesimal h_a
   apply InfinitesimalNeg.of.Infinitesimal h_b
 
 

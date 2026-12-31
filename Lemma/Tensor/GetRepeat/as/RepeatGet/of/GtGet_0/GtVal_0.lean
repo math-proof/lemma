@@ -76,7 +76,7 @@ private lemma main
           ·
             have h_t' : t < (s.tail.take (d - 1)).prod * (n * (s.tail.drop (d - 1)).prod) := by
               rwa [MulProd_Mul_Prod.eq.Mul_Prod s.tail n (d - 1)]
-            obtain ⟨i', j', h_eq⟩ := Any_EqAddMul.of.Lt_Mul h_t'
+            obtain ⟨i', j', h_eq⟩ := Fin.Any_EqAddMul.Lt_Mul h_t'
             obtain ⟨h_i'_eq, h_j'_eq⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_eq.symm
             rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_eq.symm]
             simp [ProdTailSet.eq.Mul_ProdTail.LtLength_0.Gt_0 h_d]
@@ -86,15 +86,15 @@ private lemma main
             rw [← Prod.eq.Mul_ProdTail.of.GtLength_0 (by linarith)] at h_it
             rw [mul_comm (a := s.prod)] at h_it
             rw [← MulProd_Mul_Prod.eq.Mul_Prod s n d] at h_it
-            obtain ⟨i'', j'', h_eq⟩ := Any_EqAddMul.of.Lt_Mul h_it
+            obtain ⟨i'', j'', h_eq⟩ := Fin.Any_EqAddMul.Lt_Mul h_it
             obtain ⟨h_i''_eq, h_j''_eq⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_eq.symm
             rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_eq.symm]
             have h_j' := j'.isLt
-            obtain ⟨j_i', j_j', h_eq⟩ := Any_EqAddMul.of.Lt_Mul h_j'
+            obtain ⟨j_i', j_j', h_eq⟩ := Fin.Any_EqAddMul.Lt_Mul h_j'
             obtain ⟨h_j_i'_eq, h_j_j'_eq⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_eq.symm
             simp [GetRepeat_AddMul.eq.Get.of.Eq_AddMul.fin h_eq.symm]
             have h_j'' := j''.isLt
-            obtain ⟨j_i'', j_j'', h_eq⟩ := Any_EqAddMul.of.Lt_Mul h_j''
+            obtain ⟨j_i'', j_j'', h_eq⟩ := Fin.Any_EqAddMul.Lt_Mul h_j''
             obtain ⟨h_j_i''_eq, h_j_j''_eq⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_eq.symm
             simp [GetRepeat_AddMul.eq.Get.of.Eq_AddMul.fin h_eq.symm]
             simp [Get]
@@ -220,9 +220,9 @@ private lemma ndarray
       have hP : P = Q * (n * R) := by
         exact ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength d'.isLt n
       have hQs : s.prod = Q * R := Prod.eq.MulProdS s d
-      obtain ⟨q, r, hj⟩ := Any_EqAddMul.of.Lt_Mul
+      obtain ⟨q, r, hj⟩ := Fin.Any_EqAddMul.Lt_Mul
         (show j.val < Q * (n * R) from hP ▸ j.isLt)
-      obtain ⟨p, t, hr⟩ := Any_EqAddMul.of.Lt_Mul r.isLt
+      obtain ⟨p, t, hr⟩ := Fin.Any_EqAddMul.Lt_Mul r.isLt
       have hu_lt : q.val * R + t.val < s.prod := hsplit_lt q t
       let u : Fin s.prod := ⟨q.val * R + t.val, hu_lt⟩
       let v : Fin (a :: s).prod := ⟨i * s.prod + u.val, hget_lt i0 u⟩
@@ -270,4 +270,4 @@ private lemma ndarray
 
 
 -- created on 2025-07-05
--- updated on 2026-12-16
+-- updated on 2026-12-31

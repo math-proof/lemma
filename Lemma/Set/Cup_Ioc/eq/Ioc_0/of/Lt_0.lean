@@ -1,5 +1,5 @@
 import Lemma.Set.CupIcoNeg_0.eq.IocNeg_0
-import Lemma.Int.ToNatNeg.eq.Neg.of.Lt_0
+import Lemma.Int.ToNatNeg.eq.Neg.Lt_0
 open Set Int
 
 
@@ -14,11 +14,11 @@ private lemma main
 -- proof
   have h_n := CupIcoNeg_0.eq.IocNeg_0 (R := R)
   specialize h_n (-n).toNat
-  rw [ToNatNeg.eq.Neg.of.Lt_0 h] at h_n
+  rw [ToNatNeg.eq.Neg.Lt_0 h] at h_n
   rw [EqNegNeg] at h_n
   rw [h_n]
   rw [Coe.eq.CoeCoe]
-  rw [ToNatNeg.eq.Neg.of.Lt_0 h]
+  rw [ToNatNeg.eq.Neg.Lt_0 h]
   simp
 
 

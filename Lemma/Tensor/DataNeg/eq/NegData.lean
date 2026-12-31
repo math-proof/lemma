@@ -1,6 +1,8 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Def.Data.Tensor.Defs.Part3
+public import Def.Tensor.Tensor.Function
+public import Def.Tensor.Tensor.Tensor.Function_Function
+public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.ListNat.ListNat.ListNat
 public import Batteries.Data.List.Lemmas
 public import Def.Data.Nat.Nat
@@ -36,7 +38,7 @@ public import Lemma.List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqV
 public import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
 public import Lemma.List.ProdTake_1.eq.HeadD_1
 public import Lemma.List.Rotate.eq.AppendDrop__Take
-public import Def.Data.Tensor.Defs.Part2
+public import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
 public import Instance.Zero.Tensor
 public import Instance.One.Tensor
 public import Instance.NatCast.Tensor

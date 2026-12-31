@@ -1,6 +1,6 @@
 import Notation.Logic.SEq
 import Def.Data.Tensor.Resize
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual

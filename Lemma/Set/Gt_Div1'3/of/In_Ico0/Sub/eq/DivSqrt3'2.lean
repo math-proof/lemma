@@ -1,4 +1,4 @@
-import Lemma.Nat.Gt.of.Lt
+import Lemma.Nat.Gt.Lt
 import Lemma.Set.Lt.of.LtUFn.In_Ico.In_Ico
 import Lemma.Real.Lt_Sqrt.is.LtSquare.of.Ge_0
 open Set Rat Nat Real
@@ -25,7 +25,7 @@ private lemma main
   have h_f : f x = 3 * x - 4 * x³ := rfl
   rw [← h_f] at h₁
   rw [← h₁] at h_Lt
-  have h_Gt := Gt.of.Lt h_Lt
+  have h_Gt := Gt.Lt h_Lt
   have h_Mem : 1 / 3 ∈ Ico 0 ((1 : ℝ) / 2) := by norm_num
   apply Lt.of.LtUFn.In_Ico.In_Ico h_Mem h₀ h_Gt
 

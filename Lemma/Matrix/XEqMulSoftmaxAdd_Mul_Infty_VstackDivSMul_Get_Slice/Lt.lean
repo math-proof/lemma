@@ -1,4 +1,4 @@
-import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get
+import Lemma.Matrix.XEqSoftmaxSub_Mul_InftyDiv_TSum₁.All_Any_Get
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Theorem.Matrix.EqSum₁.Type
@@ -26,7 +26,7 @@ The block-diagonal mask keeps packed sequences from cross-contamination
 xformers [`BlockDiagonalMask`](https://facebookresearch.github.io/xformers/components/ops.html?highlight=blockdiagonalmask#xformers.ops.fmha.attn_bias.BlockDiagonalMask));
 here the diagonal blocks are masked instead, so each query attends only to the
 other block. The packed-sequence form, which keeps the self-attention diagonal,
-is [the Matrix packed-sequence lemma](?lemma=Matrix.XEqMulSoftmaxAdd_MulSubAdd_1_Infty_VstackDivSAdd_SMulT_Get_Slice.Le).
+is [the Matrix packed-sequence lemma](?lemma=Matrix.XEqMulSoftmaxSub_MulSub_Add_1Infty_VstackDivSAdd_SMulT_Get_Slice.Le).
 The hypothesis is \(k < n\). At \(k = n\) the other block is empty, every visible
 key vanishes, and every entry is masked to \(-\infty\). Scaling is absorbed into \(A\).
 -/
@@ -88,8 +88,18 @@ private lemma main
   let M : ℝ ^ (n × n) := E / ((E.sum₁ : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   have hsoft :
     ((A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
-      (M : ℝ* ^ (n × n)) :=
-    XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get A hΞ
+      (M : ℝ* ^ (n × n)) := by
+    have hbr :
+      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (Ξ : ℝ* ^ (n × n))) * ∞) =
+        ((A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) := by
+      ext i j
+      change (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (Ξ : ℝ* ^ (n × n))) i j * ∞ =
+        (A : ℝ* ^ (n × n)) i j + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞
+      simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+      ring
+    have hh := XEqSoftmaxSub_Mul_InftyDiv_TSum₁.All_Any_Get A hΞ
+    rw [hbr] at hh
+    exact hh
   intro i a
   have hmul :
     (((A : ℝ* ^ (n × n)) + ((Ξ : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) i a ≈ ↑((M * V) i a) := by

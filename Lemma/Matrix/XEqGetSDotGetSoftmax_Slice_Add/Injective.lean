@@ -19,7 +19,8 @@ import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
 import Instance.Transpose.Matrix.Matrix
 import Notation.Transpose
 import Instance.Data.Tensor.Tensor
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
 import Def.Stack.Unexpander
 import Def.Tensor.Unexpander
 import Syntax.Data.Tensor.Notation

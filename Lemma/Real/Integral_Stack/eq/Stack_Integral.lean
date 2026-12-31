@@ -10,7 +10,8 @@ import Instance.Data.Tensor.Tensor
 import Def.MeasureTheory.Integral.IntervalIntegral.Integrals.Part4
 import Instance.FiniteDimensional.Real.TensorReal
 import Lean
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
 import Def.Stack.Unexpander
 import Def.Tensor.Unexpander
 import Lemma.Tensor.GetAdd.eq.AddGetS

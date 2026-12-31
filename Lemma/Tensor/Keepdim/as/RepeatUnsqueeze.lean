@@ -1,5 +1,5 @@
 import Def.Data.Tensor.Unsqueeze
-import Def.Data.Tensor.Repeat
+import Def.Tensor.Tensor_Set.Nat.FinLength
 import Def.Data.Tensor.Utils
 import Lemma.Bool.SEqCast.of.Eq
 import Theorem.Data.Tensor.Functions

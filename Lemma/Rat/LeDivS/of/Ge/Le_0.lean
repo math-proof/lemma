@@ -15,9 +15,10 @@ private lemma main
   a / x ≤ b / x := by
 -- proof
   have := LeInv_0.of.Le_0 h₁
-  have := GeMulS.of.Le.Le_0 h₀ this
+  have := LeMulS.Le_0.Ge h₀ this
   repeat rw [Mul_Inv.eq.Div] at this
   assumption
 
 
 -- created on 2025-03-30
+-- updated on 2026-12-31

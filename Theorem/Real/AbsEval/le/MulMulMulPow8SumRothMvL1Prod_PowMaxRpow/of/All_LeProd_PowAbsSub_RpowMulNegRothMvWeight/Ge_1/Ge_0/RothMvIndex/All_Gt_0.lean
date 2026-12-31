@@ -5,7 +5,7 @@ public import Def.NumberTheory.RothAuxiliary.Part7
 public import Lemma.Fin.EvalRothTranslateM.eq.Eval_Add
 public import Lemma.MvPolynomial.MapRothMvHasse.eq.RothMvHasse_Map.MvPolynomialFin.RothMvIndex
 public import Lemma.MvPolynomial.RothMvVanishesBelowRothMvHasse.RothMvIndex
-public import Lemma.Nat.Add_1.le.Pow2.of.Gt_0
+public import Lemma.Nat.Add_1.le.Pow2.Gt_0
 public import Theorem.Real.RothFiniteDeps
 open MathlibExt.NumberTheory.RothAuxiliary
 open MvPolynomial Fin Nat Real
@@ -196,7 +196,7 @@ private theorem main
     calc
       _ ≤ ∏ h, 2 ^ r h := by
         gcongr with h
-        exact Add_1.le.Pow2.of.Gt_0 (hr h)
+        exact Add_1.le.Pow2.Gt_0 (hr h)
       _ = 2 ^ (∑ h, r h) := Finset.prod_pow_eq_pow_sum Finset.univ r 2
   have hcard : R.support.card ≤ 2 ^ (∑ h, r h) :=
     (roth_support_card_le_box_h hRDeg).trans hbox

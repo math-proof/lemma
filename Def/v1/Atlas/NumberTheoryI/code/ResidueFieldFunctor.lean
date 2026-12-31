@@ -34,7 +34,7 @@ public import Mathlib.RingTheory.LocalRing.Quotient
 public import Theorem.v1.Atlas.NumberTheoryI.code.ResidueFieldFunctor
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean -/
 /-
@@ -50,7 +50,14 @@ open Polynomial IsLocalRing
 
 section HenselRoots
 
-variable {A : Type*} [CommRing A] [IsLocalRing A] [HenselianLocalRing A]
+variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+  [HenselianLocalRing A]
+
+variable {B₁ : Type*} [CommRing B₁] [IsDomain B₁] [IsDiscreteValuationRing B₁]
+  [Algebra A B₁] [IsLocalHom (algebraMap A B₁)] [Module.Finite A B₁]
+
+variable {B₂ : Type*} [CommRing B₂] [IsDomain B₂] [IsDiscreteValuationRing B₂]
+  [Algebra A B₂] [IsLocalHom (algebraMap A B₂)] [Module.Finite A B₂]
 
 def residueFieldFunctorAlg (φ : B₁ →ₐ[A] B₂) :
     ResidueField B₁ →ₐ[ResidueField A] ResidueField B₂ :=

@@ -647,6 +647,10 @@ export class LeanParenthesis extends LeanPairedGroup {
      */
     latexParenLoadBearing() {
         const child = this.arg;
+        // A following projection or infix operator would otherwise become
+        // part of the multiline lambda body or its type annotation.
+        if (child instanceof L.LeanFun && this.parent instanceof L.LeanBinary && this.parent.lhs === this)
+            return true;
         // Infix grouping depends on precedence and on whether the term is applied.
         if (!(child instanceof L.LeanBinary) || typeof child.operator !== 'string') return false;
         const childPriority = child.constructor.input_priority;

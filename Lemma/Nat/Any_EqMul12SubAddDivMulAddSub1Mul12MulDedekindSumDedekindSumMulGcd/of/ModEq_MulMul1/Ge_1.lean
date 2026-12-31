@@ -178,7 +178,7 @@ private lemma  six_mul_dedekindSum_sq (h k : ℕ) (hk : 0 < k) :
       Finset.card_range, nsmul_eq_mul]
     ring
   rw [key, Finset.mul_sum, Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, hmain, hcorr]
-  linear_combination (-(3 / 2) * (k : ℚ)) * two_mul_sum_range_natCast k
+  linear_combination -(3 / 2) * (k : ℚ) * two_mul_sum_range_natCast k
 
 private lemma  dedekindSum_one_left (k : ℕ) :
   dedekindSum 1 k = ((k : ℚ) - 1) * ((k : ℚ) - 2) / (12 * k) := by
@@ -366,7 +366,7 @@ private lemma  swap_count (h k : ℕ) (hco : Nat.Coprime h k) (hh : 0 < h) (hk :
   have hD : ∀ m : ℕ, 2 * ∑ r ∈ Finset.range (m + 1), r = m ^ 2 + m := by
     intro m
     calc 2 * ∑ r ∈ Finset.range (m + 1), r = (∑ r ∈ Finset.range (m + 1), r) * 2 := mul_comm _ _
-      _ = (m + 1) * ((m + 1) - 1) := Finset.sum_range_id_mul_two (m + 1)
+      _ = m + 1 * (m + 1 - 1) := Finset.sum_range_id_mul_two (m + 1)
       _ = (m + 1) * m := by rw [Nat.add_sub_cancel]
       _ = m ^ 2 + m := by ring
   have hzero : (k * 0 / h) = 0 := by simp
@@ -430,7 +430,7 @@ private lemma  dedekindSum_add_dedekindSum (h k : ℕ) (hh : 0 < h) (hk : 0 < k)
     + ∑ r ∈ Finset.range k, ((h * r / k : ℕ) : ℚ) * ((h * r % k : ℕ) : ℚ) := by
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun r _ => by
-      linear_combination (-((h * r / k : ℕ) : ℚ)) * hdm r
+      linear_combination -((h * r / k : ℕ) : ℚ) * hdm r
   have e7 : (h : ℚ) * (∑ r ∈ Finset.range k, (r : ℚ)) = (k : ℚ) * (∑ r ∈ Finset.range k, ((h * r / k : ℕ) : ℚ))
     + ∑ r ∈ Finset.range k, ((h * r % k : ℕ) : ℚ) := by
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -544,23 +544,23 @@ private lemma  twelve_mul_mul_dedekindSum_eq_sq_add_one_add_mul (d : ℤ) (c : �
     linear_combination hw0 - (q : ℚ) * (c : ℚ) * ht
 
 private lemma closure3 : ∀ A B C Q R : ZMod 3, A * R - (B - Q * A) * C = 1 →
-    ((A + (C * Q + R)) * C - B * (C * Q + R) * (C ^ 2 - 1))
-      - (((B - Q * A) + -C) * R - (-A) * (-C) * (R ^ 2 - 1)) - 3 - Q = 0 := by decide
+    (A + (C * Q + R)) * C - B * (C * Q + R) * (C ^ 2 - 1)
+      - ((B - Q * A + -C) * R - -A * -C * (R ^ 2 - 1)) - 3 - Q = 0 := by decide
 
 private lemma closure4_oo : ∀ A B T Q U : ZMod 4,
     A * (2 * U + 1) - (B - Q * A) * (2 * T + 1) = 1 →
     ((A + ((2 * T + 1) * Q + (2 * U + 1))) * (2 * T + 1)
         - B * ((2 * T + 1) * Q + (2 * U + 1)) * ((2 * T + 1) ^ 2 - 1) - 3 * (2 * T + 1) + 3)
-      - (((B - Q * A) + -(2 * T + 1)) * (2 * U + 1)
-        - (-A) * (-(2 * T + 1)) * ((2 * U + 1) ^ 2 - 1) - 3 * (2 * U + 1) + 3) - 3 - Q = 0 := by
+      - ((B - Q * A + -(2 * T + 1)) * (2 * U + 1)
+        - -A * -(2 * T + 1) * ((2 * U + 1) ^ 2 - 1) - 3 * (2 * U + 1) + 3) - 3 - Q = 0 := by
   decide
 
 private lemma closure4_oe : ∀ A B T Q U : ZMod 4,
     A * (2 * U) - (B - Q * A) * (2 * T + 1) = 1 →
     ((A + ((2 * T + 1) * Q + 2 * U)) * (2 * T + 1)
         - B * ((2 * T + 1) * Q + 2 * U) * ((2 * T + 1) ^ 2 - 1) - 3 * (2 * T + 1) + 3)
-      - (((B - Q * A) + -(2 * T + 1)) * (2 * U)
-        - (-A) * (-(2 * T + 1)) * ((2 * U) ^ 2 - 1) + 3 * -(2 * T + 1)
+      - ((B - Q * A + -(2 * T + 1)) * (2 * U)
+        - -A * -(2 * T + 1) * ((2 * U) ^ 2 - 1) + 3 * -(2 * T + 1)
         - 3 * (2 * U) * -(2 * T + 1))
       - 3 - Q = 0 := by decide
 
@@ -569,8 +569,8 @@ private lemma closure4_eo : ∀ A B T Q U : ZMod 4,
     ((A + (2 * T * Q + (2 * U + 1))) * (2 * T)
         - B * (2 * T * Q + (2 * U + 1)) * ((2 * T) ^ 2 - 1)
         + 3 * (2 * T * Q + (2 * U + 1)) - 3 * (2 * T) * (2 * T * Q + (2 * U + 1)))
-      - (((B - Q * A) + -(2 * T)) * (2 * U + 1)
-        - (-A) * (-(2 * T)) * ((2 * U + 1) ^ 2 - 1) - 3 * (2 * U + 1) + 3) - 3 - Q = 0 := by
+      - ((B - Q * A + -(2 * T)) * (2 * U + 1)
+        - -A * -(2 * T) * ((2 * U + 1) ^ 2 - 1) - 3 * (2 * U + 1) + 3) - 3 - Q = 0 := by
   decide
 
 private lemma radPhi_descent_key (c : ℕ) (hc2 : 2 ≤ c) (a b d : ℤ)
@@ -659,9 +659,9 @@ private lemma  radPhi_modThree : ∀ (c : ℕ), 0 < c → ∀ a b d : ℤ, a * d
       obtain ⟨m0, hm0⟩ := ih rn hrnc hrnpos (b - q * a) (-a) (-(c : ℤ))
         (by linear_combination hdet3)
       have hdvd : (3 : ℤ) ∣ ((a + d) * c - b * d * ((c : ℤ) ^ 2 - 1)
-          - ((b - q * a + -(c : ℤ)) * rn - (-a) * (-(c : ℤ)) * ((rn : ℤ) ^ 2 - 1)) - 3 - q) := by
+          - ((b - q * a + -(c : ℤ)) * rn - -a * -(c : ℤ) * ((rn : ℤ) ^ 2 - 1)) - 3 - q) := by
         have h0 : (((a + d) * c - b * d * ((c : ℤ) ^ 2 - 1)
-            - ((b - q * a + -(c : ℤ)) * rn - (-a) * (-(c : ℤ)) * ((rn : ℤ) ^ 2 - 1)) - 3 - q : ℤ)
+            - ((b - q * a + -(c : ℤ)) * rn - -a * -(c : ℤ) * ((rn : ℤ) ^ 2 - 1)) - 3 - q : ℤ)
             : ZMod 3) = 0 := by
           have hd3c : ((d : ℤ) : ZMod 3) = (c : ZMod 3) * ((q : ℤ) : ZMod 3) + (rn : ZMod 3) := by
             have h := congrArg (fun t : ℤ => (t : ZMod 3)) hd3
@@ -709,7 +709,7 @@ private lemma  radPhi_modFour : ∀ (c : ℕ), 0 < c → ∀ a b d : ℤ, a * d 
       have hc2 : 2 ≤ c := h2
       obtain ⟨q, rn, hd3, hrnpos, hrnc, hdet3⟩ := radPhi_descent_setup c hc2 a b d hdet
       have hkey := radPhi_descent_key c hc2 a b d hdet hd3 hrnpos hrnc
-      have hdet4 : (b - q * a) * (-(c : ℤ)) - (-a) * rn = 1 := by linear_combination hdet3
+      have hdet4 : (b - q * a) * -(c : ℤ) - -a * rn = 1 := by linear_combination hdet3
       constructor
       ·
         intro hodd
@@ -727,11 +727,11 @@ private lemma  radPhi_modFour : ∀ (c : ℕ), 0 < c → ∀ a b d : ℤ, a * d 
             push_cast at h
             linear_combination h
           have hdvd : (4 : ℤ) ∣ ((a + d) * c - b * d * ((c : ℤ) ^ 2 - 1) - 3 * c + 3
-              - ((b - q * a + -(c : ℤ)) * rn - (-a) * (-(c : ℤ)) * ((rn : ℤ) ^ 2 - 1)
-                 + 3 * (-(c : ℤ)) - 3 * rn * (-(c : ℤ))) - 3 - q) := by
+              - ((b - q * a + -(c : ℤ)) * rn - -a * -(c : ℤ) * ((rn : ℤ) ^ 2 - 1)
+                 + 3 * -(c : ℤ) - 3 * rn * -(c : ℤ)) - 3 - q) := by
             have h0 : (((a + d) * c - b * d * ((c : ℤ) ^ 2 - 1) - 3 * c + 3
-                - ((b - q * a + -(c : ℤ)) * rn - (-a) * (-(c : ℤ)) * ((rn : ℤ) ^ 2 - 1)
-                   + 3 * (-(c : ℤ)) - 3 * rn * (-(c : ℤ))) - 3 - q : ℤ) : ZMod 4) = 0 := by
+                - ((b - q * a + -(c : ℤ)) * rn - -a * -(c : ℤ) * ((rn : ℤ) ^ 2 - 1)
+                   + 3 * -(c : ℤ) - 3 * rn * -(c : ℤ)) - 3 - q : ℤ) : ZMod 4) = 0 := by
               have hd3c : ((d : ℤ) : ZMod 4) = (c : ZMod 4) * ((q : ℤ) : ZMod 4) + (rn : ZMod 4) := by
                 have h := congrArg (fun t : ℤ => (t : ZMod 4)) hd3
                 push_cast at h ⊢
@@ -763,10 +763,10 @@ private lemma  radPhi_modFour : ∀ (c : ℕ), 0 < c → ∀ a b d : ℤ, a * d 
             push_cast at h
             linear_combination h
           have hdvd : (4 : ℤ) ∣ ((a + d) * c - b * d * ((c : ℤ) ^ 2 - 1) - 3 * c + 3
-              - ((b - q * a + -(c : ℤ)) * rn - (-a) * (-(c : ℤ)) * ((rn : ℤ) ^ 2 - 1)
+              - ((b - q * a + -(c : ℤ)) * rn - -a * -(c : ℤ) * ((rn : ℤ) ^ 2 - 1)
                  - 3 * rn + 3) - 3 - q) := by
             have h0 : (((a + d) * c - b * d * ((c : ℤ) ^ 2 - 1) - 3 * c + 3
-                - ((b - q * a + -(c : ℤ)) * rn - (-a) * (-(c : ℤ)) * ((rn : ℤ) ^ 2 - 1)
+                - ((b - q * a + -(c : ℤ)) * rn - -a * -(c : ℤ) * ((rn : ℤ) ^ 2 - 1)
                    - 3 * rn + 3) - 3 - q : ℤ) : ZMod 4) = 0 := by
               have hd3c : ((d : ℤ) : ZMod 4) = (c : ZMod 4) * ((q : ℤ) : ZMod 4) + (rn : ZMod 4) := by
                 have h := congrArg (fun t : ℤ => (t : ZMod 4)) hd3
@@ -826,10 +826,10 @@ private lemma  radPhi_modFour : ∀ (c : ℕ), 0 < c → ∀ a b d : ℤ, a * d 
           push_cast at h
           linear_combination h
         have hdvd : (4 : ℤ) ∣ ((a + d) * c - b * d * ((c : ℤ) ^ 2 - 1) + 3 * d - 3 * c * d
-            - ((b - q * a + -(c : ℤ)) * rn - (-a) * (-(c : ℤ)) * ((rn : ℤ) ^ 2 - 1)
+            - ((b - q * a + -(c : ℤ)) * rn - -a * -(c : ℤ) * ((rn : ℤ) ^ 2 - 1)
                - 3 * rn + 3) - 3 - q) := by
           have h0 : (((a + d) * c - b * d * ((c : ℤ) ^ 2 - 1) + 3 * d - 3 * c * d
-              - ((b - q * a + -(c : ℤ)) * rn - (-a) * (-(c : ℤ)) * ((rn : ℤ) ^ 2 - 1)
+              - ((b - q * a + -(c : ℤ)) * rn - -a * -(c : ℤ) * ((rn : ℤ) ^ 2 - 1)
                  - 3 * rn + 3) - 3 - q : ℤ) : ZMod 4) = 0 := by
             have hd3c : ((d : ℤ) : ZMod 4) = (c : ZMod 4) * ((q : ℤ) : ZMod 4) + (rn : ZMod 4) := by
               have h := congrArg (fun t : ℤ => (t : ZMod 4)) hd3
@@ -875,17 +875,17 @@ private lemma  twelve_mul_etaPhase_eq_gcd_mul (ℓ c' : ℕ) (hℓ : 1 ≤ ℓ) 
     have hdet : a * d - b * (ℓ * c' : ℕ) = 1 := by
       rw [hb]
       linear_combination -he
-    have hdet' : a * d - (b * ℓ) * (c' : ℕ) = 1 := by
+    have hdet' : a * d - b * ℓ * (c' : ℕ) = 1 := by
       rw [← hdet]
       push_cast
       ring
     obtain ⟨m3, hm3⟩ := radPhi_modThree (ℓ * c') hcpos a b d hdet
     obtain ⟨m3', hm3'⟩ := radPhi_modThree c' hc'pos a (b * ℓ) d hdet'
     set P3 : ℤ := (a + d) * (ℓ * c' : ℕ) - b * d * (((ℓ * c' : ℕ) : ℤ) ^ 2 - 1) with hP3
-    set P3' : ℤ := (a + d) * (c' : ℕ) - (b * ℓ) * d * (((c' : ℕ) : ℤ) ^ 2 - 1) with hP3'
-    set X : ℤ := (P3 + 3 * m3) - (P3' + 3 * m3') with hX
+    set P3' : ℤ := (a + d) * (c' : ℕ) - b * ℓ * d * (((c' : ℕ) : ℤ) ^ 2 - 1) with hP3'
+    set X : ℤ := P3 + 3 * m3 - (P3' + 3 * m3') with hX
     have hbridge : 12 * (((a + d : ℤ) : ℚ) * (1 - (ℓ : ℚ)) / (12 * ((ℓ * c' : ℕ) : ℚ))
-        + dedekindSum d c' - dedekindSum d (ℓ * c')) = (((a + d : ℤ) : ℚ) / (ℓ * c' : ℕ) - 12 * dedekindSum d (ℓ * c'))
+        + dedekindSum d c' - dedekindSum d (ℓ * c')) = ((a + d : ℤ) : ℚ) / (ℓ * c' : ℕ) - 12 * dedekindSum d (ℓ * c')
           - (((a + d : ℤ) : ℚ) / (c' : ℕ) - 12 * dedekindSum d c') := by
       field_simp
       push_cast
@@ -946,7 +946,7 @@ private lemma  twelve_mul_etaPhase_eq_gcd_mul (ℓ c' : ℕ) (hℓ : 1 ≤ ℓ) 
           have he1 : P3 + 3 * m3 = (a + d) * (ℓ * c' : ℕ) - b * d * (((ℓ * c' : ℕ) : ℤ) ^ 2 - 1)
             + 3 * d - 3 * (ℓ * c' : ℕ) * d + 4 * m4 :=
             Int.cast_injective (hm3.symm.trans hm4)
-          have he2 : P3' + 3 * m3' = (a + d) * (c' : ℕ) - (b * ℓ) * d * (((c' : ℕ) : ℤ) ^ 2 - 1)
+          have he2 : P3' + 3 * m3' = (a + d) * (c' : ℕ) - b * ℓ * d * (((c' : ℕ) : ℤ) ^ 2 - 1)
             + 3 * d - 3 * (c' : ℕ) * d + 4 * m4' :=
             Int.cast_injective (hm3'.symm.trans hm4')
           have hX4 : X = ((ℓ : ℤ) - 1) * ((a + d) * c'
@@ -968,7 +968,7 @@ private lemma  twelve_mul_etaPhase_eq_gcd_mul (ℓ c' : ℕ) (hℓ : 1 ≤ ℓ) 
           have he1 : P3 + 3 * m3 = (a + d) * (ℓ * c' : ℕ) - b * d * (((ℓ * c' : ℕ) : ℤ) ^ 2 - 1)
             - 3 * (ℓ * c' : ℕ) + 3 + 4 * m4 :=
             Int.cast_injective (hm3.symm.trans hm4)
-          have he2 : P3' + 3 * m3' = (a + d) * (c' : ℕ) - (b * ℓ) * d * (((c' : ℕ) : ℤ) ^ 2 - 1)
+          have he2 : P3' + 3 * m3' = (a + d) * (c' : ℕ) - b * ℓ * d * (((c' : ℕ) : ℤ) ^ 2 - 1)
             - 3 * (c' : ℕ) + 3 + 4 * m4' :=
             Int.cast_injective (hm3'.symm.trans hm4')
           have hX4 : X = ((ℓ : ℤ) - 1) * ((a + d) * c'
@@ -997,7 +997,7 @@ private lemma  twelve_mul_etaPhase_generator (ℓ b bs : ℕ) (hℓ : 1 ≤ ℓ)
   ∃ z : ℤ, 12 * ((((b : ℤ) - (bs : ℤ) : ℤ) : ℚ) * (1 - (ℓ : ℚ)) / (12 * ((b * bs + 1 : ℕ) : ℚ))
       + dedekindSum b ((b * bs + 1) / ℓ) - dedekindSum b (b * bs + 1)) = ((Nat.gcd (ℓ - 1) 12 : ℕ) : ℚ) * z := by
   have hc : ℓ * ((b * bs + 1) / ℓ) = b * bs + 1 := Nat.mul_div_cancel' h
-  have hmod : (-(bs : ℤ)) * (b : ℤ) ≡ 1 [ZMOD ((ℓ * ((b * bs + 1) / ℓ) : ℕ) : ℤ)] := by
+  have hmod : -(bs : ℤ) * (b : ℤ) ≡ 1 [ZMOD ((ℓ * ((b * bs + 1) / ℓ) : ℕ) : ℤ)] := by
     rw [hc]
     refine Int.modEq_iff_dvd.2 ⟨1, ?_⟩
     push_cast
@@ -1013,11 +1013,11 @@ private lemma  twelve_mul_etaPhase_generator (ℓ b bs : ℕ) (hℓ : 1 ≤ ℓ)
 private lemma  etaPhase_witness_eleven (j : ℕ) :
   12 * ((((4 * j + 4 : ℕ) + 3 : ℤ) : ℚ) * (1 - ((12 * j + 11 : ℕ) : ℚ))
         / (12 * ((12 * j + 11 : ℕ) : ℚ))
-      + dedekindSum 3 1 - dedekindSum 3 (12 * j + 11)) = ((Nat.gcd ((12 * j + 11) - 1) 12 : ℕ) : ℚ) * (-(4 * (j : ℤ) + 4)) ∧
+      + dedekindSum 3 1 - dedekindSum 3 12 * j + 11) = ((Nat.gcd (12 * j + 11 - 1) 12 : ℕ) : ℚ) * -(4 * (j : ℤ) + 4) ∧
   Nat.Coprime (Int.natAbs (-(4 * (j : ℤ) + 4)))
-    (((12 * j + 11) - 1) / Nat.gcd ((12 * j + 11) - 1) 12) := by
-  have hgcd : Nat.gcd ((12 * j + 11) - 1) 12 = 2 := by
-    rw [show (12 * j + 11) - 1 = 10 + j * 12 from by omega, Nat.gcd_add_mul_right_left]
+    ((12 * j + 11 - 1) / Nat.gcd (12 * j + 11 - 1) 12) := by
+  have hgcd : Nat.gcd (12 * j + 11 - 1) 12 = 2 := by
+    rw [show 12 * j + 11 - 1 = 10 + j * 12 from by omega, Nat.gcd_add_mul_right_left]
     decide
   have hL : ((12 * j + 11 : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
   constructor
@@ -1045,7 +1045,7 @@ private lemma  etaPhase_witness_eleven (j : ℕ) :
     field_simp
     ring
   ·
-    rw [hgcd, show ((12 * j + 11) - 1) / 2 = 6 * j + 5 from by omega,
+    rw [hgcd, show (12 * j + 11 - 1) / 2 = 6 * j + 5 from by omega,
       show (-(4 * (j : ℤ) + 4)) = -((4 * j + 4 : ℕ) : ℤ) from by push_cast; ring,
       Int.natAbs_neg, Int.natAbs_natCast]
     have ha := Nat.gcd_dvd_left (4 * j + 4) (6 * j + 5)
@@ -1063,11 +1063,11 @@ private lemma  etaPhase_witness_eleven (j : ℕ) :
 private lemma  etaPhase_witness_five (j : ℕ) :
   12 * ((((4 * j + 2 : ℕ) + 3 : ℤ) : ℚ) * (1 - ((12 * j + 5 : ℕ) : ℚ))
         / (12 * ((12 * j + 5 : ℕ) : ℚ))
-      + dedekindSum 3 1 - dedekindSum 3 (12 * j + 5)) = ((Nat.gcd ((12 * j + 5) - 1) 12 : ℕ) : ℚ) * (-(2 * (j : ℤ) + 1)) ∧
+      + dedekindSum 3 1 - dedekindSum 3 12 * j + 5) = ((Nat.gcd (12 * j + 5 - 1) 12 : ℕ) : ℚ) * -(2 * (j : ℤ) + 1) ∧
   Nat.Coprime (Int.natAbs (-(2 * (j : ℤ) + 1)))
-    (((12 * j + 5) - 1) / Nat.gcd ((12 * j + 5) - 1) 12) := by
-  have hgcd : Nat.gcd ((12 * j + 5) - 1) 12 = 4 := by
-    rw [show (12 * j + 5) - 1 = 4 + j * 12 from by omega, Nat.gcd_add_mul_right_left]
+    ((12 * j + 5 - 1) / Nat.gcd (12 * j + 5 - 1) 12) := by
+  have hgcd : Nat.gcd (12 * j + 5 - 1) 12 = 4 := by
+    rw [show 12 * j + 5 - 1 = 4 + j * 12 from by omega, Nat.gcd_add_mul_right_left]
     decide
   have hL : ((12 * j + 5 : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
   constructor
@@ -1095,7 +1095,7 @@ private lemma  etaPhase_witness_five (j : ℕ) :
     field_simp
     ring
   ·
-    rw [hgcd, show ((12 * j + 5) - 1) / 4 = 3 * j + 1 from by omega,
+    rw [hgcd, show (12 * j + 5 - 1) / 4 = 3 * j + 1 from by omega,
       show (-(2 * (j : ℤ) + 1)) = -((2 * j + 1 : ℕ) : ℤ) from by push_cast; ring,
       Int.natAbs_neg, Int.natAbs_natCast]
     have ha := Nat.gcd_dvd_left (2 * j + 1) (3 * j + 1)
@@ -1108,11 +1108,11 @@ private lemma  etaPhase_witness_five (j : ℕ) :
 private lemma  etaPhase_witness_seven (j : ℕ) :
   12 * ((((3 * j + 2 : ℕ) + 4 : ℤ) : ℚ) * (1 - ((12 * j + 7 : ℕ) : ℚ))
         / (12 * ((12 * j + 7 : ℕ) : ℚ))
-      + dedekindSum 4 1 - dedekindSum 4 (12 * j + 7)) = ((Nat.gcd ((12 * j + 7) - 1) 12 : ℕ) : ℚ) * (-((j : ℤ) + 1)) ∧
+      + dedekindSum 4 1 - dedekindSum 4 12 * j + 7) = ((Nat.gcd (12 * j + 7 - 1) 12 : ℕ) : ℚ) * -((j : ℤ) + 1) ∧
   Nat.Coprime (Int.natAbs (-((j : ℤ) + 1)))
-    (((12 * j + 7) - 1) / Nat.gcd ((12 * j + 7) - 1) 12) := by
-  have hgcd : Nat.gcd ((12 * j + 7) - 1) 12 = 6 := by
-    rw [show (12 * j + 7) - 1 = 6 + j * 12 from by omega, Nat.gcd_add_mul_right_left]
+    ((12 * j + 7 - 1) / Nat.gcd (12 * j + 7 - 1) 12) := by
+  have hgcd : Nat.gcd (12 * j + 7 - 1) 12 = 6 := by
+    rw [show 12 * j + 7 - 1 = 6 + j * 12 from by omega, Nat.gcd_add_mul_right_left]
     decide
   have hL : ((12 * j + 7 : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
   constructor
@@ -1140,7 +1140,7 @@ private lemma  etaPhase_witness_seven (j : ℕ) :
     field_simp
     ring
   ·
-    rw [hgcd, show ((12 * j + 7) - 1) / 6 = 2 * j + 1 from by omega,
+    rw [hgcd, show (12 * j + 7 - 1) / 6 = 2 * j + 1 from by omega,
       show (-((j : ℤ) + 1)) = -((j + 1 : ℕ) : ℤ) from by push_cast; ring,
       Int.natAbs_neg, Int.natAbs_natCast]
     have ha := Nat.gcd_dvd_left (j + 1) (2 * j + 1)
@@ -1152,7 +1152,7 @@ private lemma  etaPhase_witness_seven (j : ℕ) :
 
 private lemma  etaPhase_witness_thirtySeven :
   12 * (((15 + 5 : ℤ) : ℚ) * (1 - ((37 : ℕ) : ℚ)) / (12 * ((37 : ℕ) : ℚ))
-      + dedekindSum 5 1 - dedekindSum 5 37) = ((Nat.gcd (37 - 1) 12 : ℕ) : ℚ) * (-2) ∧
+      + dedekindSum 5 1 - dedekindSum 5 37) = ((Nat.gcd (37 - 1) 12 : ℕ) : ℚ) * -2 ∧
   Nat.Coprime (Int.natAbs (-2)) ((37 - 1) / Nat.gcd (37 - 1) 12) := by
   constructor
   ·

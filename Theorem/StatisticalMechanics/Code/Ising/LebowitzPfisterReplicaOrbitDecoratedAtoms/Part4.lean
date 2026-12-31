@@ -1,7 +1,7 @@
 module
 import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAtoms
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAtoms.Part3
-public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitDecoratedAtoms.Part4
+public import Instance.Fintype.LPReplicaDecoratedOrbitAtom
 open Finset
 open scoped symmDiff
 

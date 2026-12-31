@@ -1,10 +1,10 @@
-import Lemma.Hyperreal.InfiniteDiv.of.NotInfinitesimal.Infinitesimal
+import Lemma.Hyperreal.InfiniteDiv.NotInfinitesimal.Infinitesimal
 import Lemma.Hyperreal.EqSt_0.of.NotInfinite.Infinite
-import Lemma.Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite
-import Lemma.Hyperreal.Infinitesimal.of.EqSt_0.NotInfinite
-import Lemma.Hyperreal.Infinite.of.InfiniteDiv.Infinite
+import Lemma.Hyperreal.Infinite.is.InfiniteSub.NotInfinite
+import Lemma.Hyperreal.Infinitesimal.EqStdPart_0.NotInfinite
+import Lemma.Hyperreal.Infinite.Infinite.InfiniteDiv
 import Lemma.Hyperreal.NotInfiniteMul.of.NotInfinite.NotInfinite
-import Lemma.Hyperreal.Infinite.of.InfiniteDiv.NotInfinitesimal
+import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfiniteDiv
 import Lemma.Hyperreal.StAdd.eq.Add_St.of.NotInfinite
 import Lemma.Hyperreal.St.of.XEq
 import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal
@@ -49,7 +49,7 @@ private lemma main
     obtain ⟨hx, hy⟩ | ⟨hxy, hy⟩ := OrAndS.of.XEq h₁
     ·
       left
-      exact ⟨InfinitesimalAdd.of.Infinitesimal.Infinitesimal ha hx, InfinitesimalAdd.of.Infinitesimal.Infinitesimal hb hy⟩
+      exact ⟨InfinitesimalAdd.Infinitesimal.Infinitesimal ha hx, InfinitesimalAdd.Infinitesimal.Infinitesimal hb hy⟩
     ·
       if h : b + y = 0 then
         exfalso
@@ -163,32 +163,32 @@ private lemma main
             have h_by_finite : ¬(b / (b + y)) → ∞ := by
               grind
             have : NeZero (b + y) := ⟨by grind⟩
-            have := InfiniteDiv.of.NotInfinitesimal.Infinitesimal hb h
+            have := InfiniteDiv.NotInfinitesimal.Infinitesimal hb h
             contradiction
           else
-            have h_by_infty := Hyperreal.InfiniteAdd.of.Infinite.NotInfinite h_b_infty h_y_infty
+            have h_by_infty := Hyperreal.InfiniteAdd.Infinite.NotInfinite h_b_infty h_y_infty
             have := Hyperreal.NotInfinitesimal.of.Infinite h_by_infty
             contradiction
         else if h_b_infty : b → ∞ then
-          have h_by_infty := Hyperreal.InfiniteAdd.of.Infinite.NotInfinite h_y_infty h_b_infty
+          have h_by_infty := Hyperreal.InfiniteAdd.Infinite.NotInfinite h_y_infty h_b_infty
           rw [Add.comm] at h_by_infty
           have := Hyperreal.NotInfinitesimal.of.Infinite h_by_infty
           contradiction
         else
           rw [h_eq]
-          apply Infinitesimal.of.EqSt_0.NotInfinite
+          apply Infinitesimal.EqStdPart_0.NotInfinite
           ·
             rw [show a / b * b + x / y * y = a / b * (b + y) + (x / y - a / b) * y by grind]
-            apply NotInfiniteAdd.of.NotInfinite.NotInfinite
+            apply NotInfiniteAdd.NotInfinite.NotInfinite
             ·
               apply NotInfiniteMul.of.NotInfinite.NotInfinite
               ·
                 apply NotInfinite.of.NeSt_0 (by grind)
               ·
-                apply NotInfiniteAdd.of.NotInfinite.NotInfinite h_b_infty h_y_infty
+                apply NotInfiniteAdd.NotInfinite.NotInfinite h_b_infty h_y_infty
             ·
               apply NotInfiniteMul.of.NotInfinite.NotInfinite _ h_y_infty
-              apply NotInfiniteSub.of.NotInfinite.NotInfinite
+              apply NotInfiniteSub.NotInfinite.NotInfinite
               ·
                 apply NotInfinite.of.NeSt_0 (by grind)
               ·
@@ -229,7 +229,7 @@ private lemma main
                 grind
               have h_yb_finite : ¬(y / (b + y)) → ∞ := by
                 grind
-              apply NotInfiniteAdd.of.NotInfinite.NotInfinite
+              apply NotInfiniteAdd.NotInfinite.NotInfinite
               ·
                 apply NotInfiniteMul.of.NotInfinite.NotInfinite _ h_by_finite
                 apply NotInfinite.of.NeSt_0 (by grind)
@@ -245,18 +245,18 @@ private lemma main
                 rw [StDiv.eq.InvStInv]
                 grind
               rw [show (a + x) / (b + y) = (a / y + x / y) / (1 + b / y) by grind]
-              apply NotInfiniteDiv.of.NotInfinite.NotInfinitesimal
+              apply Infinitesimal.NotInfinite.InfiniteDiv
               ·
                 rw [Add.comm]
                 apply NotInfinitesimalAdd.of.NotInfinitesimal.Infinitesimal (by simp)
                 apply InfinitesimalDiv.of.NotInfinite.Infinite h_b_infty h_y_infty
               ·
                 rw [Add.comm]
-                apply NotInfiniteAdd.of.NotInfinite.NotInfinite
+                apply NotInfiniteAdd.NotInfinite.NotInfinite
                 ·
                   apply NotInfinite.of.NeSt_0 (by grind)
                 ·
-                  apply NotInfiniteDiv.of.NotInfinite.NotInfinitesimal hy h_a_infty
+                  apply Infinitesimal.NotInfinite.InfiniteDiv hy h_a_infty
           else if h_b_infty : b → ∞ then
             have h_x_infty : ¬x → ∞ := by
               apply NotInfinite.of.NotInfinite.NeSt_0 h_y_infty
@@ -266,20 +266,20 @@ private lemma main
               apply Infinite.of.NeSt_0.Infinite _ h_b_infty
               grind
             rw [show (a + x) / (b + y) = (a / b + x / b) / (1 + y / b) by grind]
-            apply NotInfiniteDiv.of.NotInfinite.NotInfinitesimal
+            apply Infinitesimal.NotInfinite.InfiniteDiv
             ·
               rw [Add.comm]
               apply NotInfinitesimalAdd.of.NotInfinitesimal.Infinitesimal (by simp)
               apply InfinitesimalDiv.of.NotInfinite.Infinite h_y_infty h_b_infty
             ·
-              apply NotInfiniteAdd.of.NotInfinite.NotInfinite
+              apply NotInfiniteAdd.NotInfinite.NotInfinite
               ·
                 apply NotInfinite.of.NeSt_0 (by grind)
               ·
-                apply NotInfiniteDiv.of.NotInfinite.NotInfinitesimal hb h_x_infty
+                apply Infinitesimal.NotInfinite.InfiniteDiv hb h_x_infty
           else
-            apply NotInfiniteDiv.of.NotInfinite.NotInfinitesimal h
-            apply NotInfiniteAdd.of.NotInfinite.NotInfinite
+            apply Infinitesimal.NotInfinite.InfiniteDiv h
+            apply NotInfiniteAdd.NotInfinite.NotInfinite
             ·
               apply NotInfinite.of.NotInfinite.NeSt_0 h_b_infty
               rw [StDiv.eq.InvStInv]
@@ -319,8 +319,8 @@ private lemma main
                 apply NotInfinite.of.NeSt_0 (by grind)
             else
               have h_by_finite : ¬(b / (b + y)) → ∞ := by
-                apply NotInfiniteDiv.of.NotInfinite.Infinite _ h_b_infty
-                apply InfiniteAdd.of.Infinite.NotInfinite h_b_infty h_y_infty
+                apply NotInfinite.NotInfinite.InfiniteDiv _ h_b_infty
+                apply InfiniteAdd.Infinite.NotInfinite h_b_infty h_y_infty
               have h_yb_finite : ¬(y / (b + y)) → ∞ := by
                 rw [Div.eq.DivDivS.of.Ne_0 (Ne_0.of.NotInfinitesimal hy)]
                 rw [DivAdd.eq.AddDivS]
@@ -330,7 +330,7 @@ private lemma main
                 rw [StInv.eq.InvSt]
                 apply NeInv_0.of.Ne_0
                 rw [show (1 : ℝ*) = (1 : ℝ) by rfl]
-                rw [StAdd.eq.AddSt.of.NotInfinite (NotInfiniteDiv.of.NotInfinite.Infinite h_y_infty h_b_infty)]
+                rw [StAdd.eq.AddSt.of.NotInfinite (NotInfinite.NotInfinite.InfiniteDiv h_y_infty h_b_infty)]
                 simp [EqSt_0.of.NotInfinite.Infinite h_b_infty h_y_infty]
               rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite]
               ·
@@ -358,12 +358,12 @@ private lemma main
               rw [StInv.eq.InvSt]
               apply NeInv_0.of.Ne_0
               rw [show (1 : ℝ*) = (1 : ℝ) by rfl]
-              rw [StAdd.eq.Add_St.of.NotInfinite _ (NotInfiniteDiv.of.NotInfinite.Infinite h_b_infty h_y_infty)]
+              rw [StAdd.eq.Add_St.of.NotInfinite _ (NotInfinite.NotInfinite.InfiniteDiv h_b_infty h_y_infty)]
               simp [EqSt_0.of.NotInfinite.Infinite h_y_infty h_b_infty]
             have h_yb_finite : ¬(y / (b + y)) → ∞ := by
-              apply NotInfiniteDiv.of.NotInfinite.Infinite _ h_y_infty
+              apply NotInfinite.NotInfinite.InfiniteDiv _ h_y_infty
               rw [Add.comm]
-              apply InfiniteAdd.of.Infinite.NotInfinite h_y_infty h_b_infty
+              apply InfiniteAdd.Infinite.NotInfinite h_y_infty h_b_infty
             rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite]
             ·
               rw [StMul.eq.MulStS.of.NotInfinite.NotInfinite (NotInfinite.of.NeSt_0 (by grind)) h_by_finite]
@@ -383,16 +383,16 @@ private lemma main
             rw [h_eq]
             have h_a_finite : ¬(a / b * b) → ∞ := by
               rw [EqMulDiv.of.Ne_0 (Ne_0.of.NotInfinitesimal hb)]
-              apply NotInfinite.of.NotInfinite.XEq h₀ h_b_infty
+              apply NotImp_Infty.of.NotImp_Infty h₀ h_b_infty
             have h_x_finite : ¬(x / y * y) → ∞ := by
               rw [EqMulDiv.of.Ne_0 (Ne_0.of.NotInfinitesimal hy)]
-              apply NotInfinite.of.NotInfinite.XEq h₁ h_y_infty
+              apply NotImp_Infty.of.NotImp_Infty h₁ h_y_infty
             rw [StDiv.eq.DivStS.of.NotInfinite.NotInfinitesimal _ h]
             ·
               apply EqDiv.of.Eq_Mul.Ne_0
               ·
                 apply NeSt_0.of.NotInfinite.NotInfinitesimal
-                have := NotInfiniteAdd.of.NotInfinite.NotInfinite h_b_infty h_y_infty
+                have := NotInfiniteAdd.NotInfinite.NotInfinite h_b_infty h_y_infty
                 grind
               ·
                 simp
@@ -401,7 +401,7 @@ private lemma main
                 repeat rw [StMul.eq.MulStS.of.NotInfinite.NotInfinite (NotInfinite.of.NeSt_0 (by grind)) (by assumption)]
                 simp [h_st_ab, h_st_xy]
             ·
-              apply NotInfiniteAdd.of.NotInfinite.NotInfinite h_a_finite h_x_finite
+              apply NotInfiniteAdd.NotInfinite.NotInfinite h_a_finite h_x_finite
 
 
 -- created on 2026-07-25

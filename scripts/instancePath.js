@@ -58,8 +58,6 @@ const PATH_SYMBOLS = [
   ["∑", "Sum"],
   ["∏", "Prod"],
   ["∫", "Integral"],
-  ["Σ", "Sigma"],
-  ["Π", "Pi"],
 ];
 
 /**
@@ -77,6 +75,13 @@ const PATH_GLYPHS = [
   // Longest glyph first: a lone `ᵐ` (left module action, `X ◁ᵐ f`) is also
   // a modifier letter, so `Instance/IsIso/ᵐ` is not a Lake module.
   ["ᵐ", "LeftModAct"],
+  // Greek capitals `Π`/`Σ` are `\p{L}` but Lean's lexer rejects them as
+  // identifier characters: `Instance.Epi.FΠ` parses as `Instance.Epi.F`.
+  // `Πʳ` is the restricted-product notation (its `ʳ` modifier letter is also
+  // rejected), so longest first.
+  ["Πʳ", "PiRestricted"],
+  ["Π", "Pi"],
+  ["Σ", "Sigma"],
 ];
 
 const VALID_PATH_COMPONENT = /^[\p{L}_][\p{L}\p{N}_'!?]*$/u;
@@ -440,25 +445,19 @@ function maskAliasDeclarations(source) {
  * Parse with positions intact. The original source is preferred: blanking a
  * modifier that the parser already accepts can change its command shape.
  * Masking is only a fallback for unsupported instance modifiers and `alias`
- * declarations, clearing whole lines so lines and columns do not move.
+ * declarations. Alias lines are cleared in place; instance modifiers are
+ * removed rather than blanked so `instance` starts at the line's original
+ * indentation (padding it with spaces makes the command look indented and
+ * detaches its binders and return type into sibling nodes).
  */
 export function compileInstanceSource(source) {
   try {
     return compileForDefPath(source);
   } catch (originalError) {
-    const masked = maskAliasDeclarations(source)
-      .replace(
-        /^(\s*(?:(?:public|private|protected|unsafe|partial|nonrec)\s+)*)noncomputable(?=\s+(?:local\s+|scoped\s+)?instance\b)/gm,
-        "$1             ",
-      )
-      .replace(
-        /^(\s*(?:(?:public|private|protected|unsafe|partial|nonrec|noncomputable)\s+)*)local(?=\s+instance\b)/gm,
-        "$1     ",
-      )
-      .replace(
-        /^(\s*(?:(?:public|private|protected|unsafe|partial|nonrec|noncomputable)\s+)*)scoped(?=\s+instance\b)/gm,
-        "$1      ",
-      );
+    const masked = maskAliasDeclarations(source).replace(
+      /^([ \t]*)(?:(?:public|private|protected|unsafe|partial|nonrec|noncomputable|local|scoped)[ \t]+)+(?=instance\b)/gm,
+      "$1",
+    );
     if (masked === source) throw originalError;
     try {
       return compileForDefPath(masked);

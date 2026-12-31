@@ -1,7 +1,7 @@
 import Mathlib.Data.Vector.MapLemmas
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.Set_0.eq.Cons_Tail.of.GtLength_0
-import Lemma.Nat.DivMulS.eq.Div.of.Ne_0
+import Lemma.Nat.DivMulS.eq.Div.Ne_0
 import Lemma.Nat.Ne_0.of.GtMul
 import Lemma.Tensor.DataRepeat.as.FlattenMapSplitAtData
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
@@ -58,7 +58,7 @@ private lemma main
         ·
           erw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
           simp
-          rw [DivMulS.eq.Div.of.Ne_0 (by grind)] at h_lt
+          rw [DivMulS.eq.Div.Ne_0 (by grind)] at h_lt
           erw [GetAppend.eq.Get.of.Lt.fin (i := t) _ (X.repeat 0 (n / k)).data]
           ·
             rw [DataRepeat.eq.Cast_FlattenMapSplitAtData]
@@ -75,7 +75,7 @@ private lemma main
             simp
             grind
         ·
-          rw [DivMulS.eq.Div.of.Ne_0 (by grind)] at h_lt
+          rw [DivMulS.eq.Div.Ne_0 (by grind)] at h_lt
           erw [GetAppend.eq.Get_Sub.of.Lt_Add.Ge.fin (by grind) (by simpa [← Nat.add_mul, EqAddMulDiv])]
           rw [EqGet0_0.fin]
       ·
@@ -204,7 +204,7 @@ private lemma ndarray
         have hcut : n * s.prod / (k :: s).prod * (k :: s).prod =
             qN * k * s.prod := by
           have hdiv : n * s.prod / (k * s.prod) = qN :=
-            DivMulS.eq.Div.of.Ne_0 hsprod
+            DivMulS.eq.Div.Ne_0 hsprod
           simp only [List.prod_cons]
           rw [hdiv]
           ring

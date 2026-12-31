@@ -34,7 +34,7 @@ public import Lemma.List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqV
 public import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
 public import Lemma.List.ProdTake_1.eq.HeadD_1
 public import Lemma.List.Rotate.eq.AppendDrop__Take
-public import Def.Data.Tensor.Defs
+public import Def.Tensor.Nat
 @[expose] public section
 
 open Bool Nat Int List Lean

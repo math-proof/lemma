@@ -1,12 +1,5 @@
 import Lemma.Tensor.GetSoftmax.eq.SoftmaxGet.of.GtGet_0.LtAdd_1Length
-import Lean
-import Instance.Data.Tensor.Tensor
-import Def.Data.Tensor.Defs.Part3
-import Def.FunctionFin_Tensor.Tensor_Cons
-import Def.Stack.Unexpander
-import Def.Tensor.Unexpander
 open Bool Tensor
-
 
 @[path]
 private lemma main
@@ -25,6 +18,21 @@ private lemma main
   simp [GetElem.getElem]
   erw [EqGetStack.fin]
 
+@[path]
+private lemma ndarray
+  [Exp α]
+-- given
+  (h : s.length > d)
+  (f : Fin n → NDArray α s) :
+-- imply
+  ([k : n] f[k]).softmax (d + 1) = [k : n] f[k].softmax d := by
+-- proof
+  apply Eq.of.All_EqGetS.ndarray
+  intro i
+  refine Eq.trans ?_ (EqGetStack.ndarray (fun k => f[k].softmax d) i).symm
+  erw [GetSoftmax.eq.SoftmaxGet.of.GtGet_0.LtAdd_1Length.ndarray (i := i) (d := d) (by simpa using Nat.succ_lt_succ h) (by simp) ([k : n] f[k])]
+  exact congrArg (fun z : NDArray α s => z.softmax d) (EqGetStack.ndarray f i)
+
 
 -- created on 2025-11-30
--- updated on 2026-12-27
+-- updated on 2026-12-31

@@ -17,8 +17,9 @@ private lemma main
   rw [EraseIdx.eq.Append_Drop_Add_1]
   rw [ProdAppend.eq.MulProdS]
   rw [Mul_Mul.eq.MulMul]
-  rw [Mul_ProdTake.eq.ProdTake.of.GtLength]
+  rw [Mul_ProdTake.eq.ProdTake_Add_1.GtLength h]
   apply Prod.eq.MulProdS
 
 
 -- created on 2025-11-03
+-- updated on 2026-12-31

@@ -1,4 +1,4 @@
-import Lemma.List.DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength
+import Lemma.List.DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength
 import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
 import Lemma.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
 import Lemma.List.TakeInsertIdx.eq.Take.of.Ge
@@ -24,11 +24,11 @@ private lemma main
     rw [EqMin.of.Le (by omega)]
     rw [TakeInsertIdx.eq.Take.of.Ge (by simp; omega)]
     simp
-    rw [DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength (by omega) (by omega)]
+    rw [DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength (by omega) (by omega)]
     rw [SubSub.eq.Sub_Add]
     rw [Add.comm]
   else
-    repeat rw [EqInsertIdx.of.LtLength]
+    repeat rw [EqInsertIdx.LtLength]
     ·
       rw [LengthEraseIdx.eq.SubLength_1.of.GtLength h_d]
       omega

@@ -1,6 +1,8 @@
 import Lemma.Bool.SEq.is.Eq
-import Def.Data.Tensor.Defs.Part3
-import Def.Data.Tensor.Defs
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual

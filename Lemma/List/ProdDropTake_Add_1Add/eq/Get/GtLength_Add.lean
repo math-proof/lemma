@@ -1,4 +1,4 @@
-import Lemma.List.DropTakePermute.eq.ListGet.of.GtLength_Add
+import Lemma.List.DropTake_Add_1Add.eq.Get.GtLength_Add
 open List
 
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   (((s.permute i d).take (i + d + 1)).drop (i + d)).prod = s[i] := by
 -- proof
-  simp [DropTakePermute.eq.ListGet.of.GtLength_Add h]
+  simp [DropTake_Add_1Add.eq.Get.GtLength_Add h]
 
 
 -- created on 2025-10-24

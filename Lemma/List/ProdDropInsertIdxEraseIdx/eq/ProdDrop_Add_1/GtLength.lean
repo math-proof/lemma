@@ -1,5 +1,5 @@
 import Lemma.List.DropEraseIdx.eq.Drop.of.Le
-import Lemma.List.DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength
+import Lemma.List.DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength
 open List
 
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   (((s.eraseIdx d).insertIdx d 1).drop d).prod = (s.drop (d + 1)).prod := by
 -- proof
-  rw [DropInsertIdx.eq.InsertIdxDrop.of.Ge.GeLength (by grind) (by rfl)]
+  rw [DropInsertIdx.eq.InsertIdxDrop.Ge.GeLength (by grind) (by rfl)]
   simp
   rw [DropEraseIdx.eq.Drop.of.Le (by rfl)]
 

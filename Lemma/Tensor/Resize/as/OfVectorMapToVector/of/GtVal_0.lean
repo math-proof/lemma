@@ -1,5 +1,5 @@
 import Lemma.List.ProdTail.eq.MulProdTakeTail
-import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
+import Lemma.Nat.DivAdd.eq.AddDivS.Dvd
 import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Nat.ModMod.eq.Mod.of.Dvd
 import Lemma.Nat.LtMod.of.Lt_Mul
@@ -107,7 +107,7 @@ private lemma main
                   conv_lhs =>
                     pattern (_ * (_ * _) + _) / _
                     rw [Mul_Mul.eq.MulMul]
-                    rw [DivAdd.eq.AddDivS.of.Dvd (by simp)]
+                    rw [DivAdd.eq.AddDivS.Dvd (by simp)]
                     simp
                     rw [EqDivMul.of.Ne_0 (Ne_0.of.GtMul h_t)]
                   grind
@@ -140,7 +140,7 @@ private lemma main
             rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
             rw [ProdSet.eq.MulProd_Mul_Prod.of.GtLength (by grind)]
             simp [Mul_Mul.eq.MulMul]
-            rw [Mul_ProdTakeTail.eq.ProdTake.of.GtLength_0]
+            rw [MulGet_0ProdTakeTail.eq.ProdTake_Succ.GtLength_0]
             grind
           ·
             grind
@@ -343,4 +343,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-10
--- updated on 2026-12-28
+-- updated on 2026-12-31

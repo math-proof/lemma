@@ -1,4 +1,4 @@
-import Lemma.Nat.Ge.of.Ge.Ge
+import Lemma.Nat.Ge.Ge.Ge
 import Lemma.Nat.Ge.of.Gt
 open Nat
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   a ≥ c := by
 -- proof
-  apply Ge.of.Ge.Ge _ h₁
+  apply Ge.Ge.Ge _ h₁
   apply Ge.of.Gt h₀
 
 

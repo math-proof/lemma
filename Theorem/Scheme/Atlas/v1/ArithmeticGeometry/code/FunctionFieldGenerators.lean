@@ -38,7 +38,8 @@ public theorem function_field_generators
     simp only [t, Set.range_comp, Equiv.range_eq_univ, Set.image_univ]
     exact Subtype.range_coe
   have h_alg : Algebra.IsAlgebraic (adjoin k (Set.range t)) F := by
-    rwa [ht_range, ← h_range]
+    rw [ht_range, ← h_range]
+    exact hs_basis.isAlgebraic_field
   haveI : Algebra.EssFiniteType (adjoin k (Set.range t)) F := by
     rw [ht_range]; exact Algebra.EssFiniteType.of_comp k _ _
   haveI : FiniteDimensional (adjoin k (Set.range t)) F :=

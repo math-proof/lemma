@@ -93,6 +93,7 @@ theorem dominantPullbackSubstHom_kills_ideal
         MvPolynomial.eval (evalTupleAt φ.components P hP hreg_comp) p *
           evalBarAtPoint k X P hP g₀ = evalBarAtPoint k X P hP f₀ := by
     intro P hP hreg_comp p
+    change ∀ i : Fin n_cod, IsRegularAt (φ.components i) P hP at hreg_comp
     induction p using MvPolynomial.induction_on with
     | C c =>
       refine ⟨1, Ideal.Quotient.mk _ (MvPolynomial.C c), ?_, ?_, ?_⟩
@@ -172,6 +173,7 @@ theorem dominantPullbackSubstHom_kills_ideal
     push Not at hdP
 
     have hreg_comp : IsTupleRegularAt φ.components P hP := by
+      change ∀ i : Fin n_cod, IsRegularAt (φ.components i) P hP
       intro j
       exact ⟨((cd_j j).2 : AffineCoordinateRingBar X), hdP j,
         ⟨(cd_j j).1, ((hcd_j j).symm.trans (mul_comm _ _))⟩⟩

@@ -19,12 +19,12 @@ private lemma main
 -- given
   (hM : IsStarNormal M) :
 -- imply
-  ∃ (P : Matrix n n ℂ) (_ : P ∈ Matrix.unitaryGroup n ℂ) (d : n → ℂ), (star P) * M * P = diagonal d := by
+  ∃ (P : Matrix n n ℂ) (_ : P ∈ Matrix.unitaryGroup n ℂ) (d : n → ℂ), star P * M * P = diagonal d := by
 -- proof
   have hN : M.conjTranspose * M = M * M.conjTranspose := by
     have h := hM.star_comm_self; simp only [star_eq_conjTranspose] at h; exact h
   set H := (1/2 : ℂ) • (M + M.conjTranspose) with hH_def
-  set K := (-(I)/2 : ℂ) • (M - M.conjTranspose) with hK_def
+  set K := (-I/2 : ℂ) • (M - M.conjTranspose) with hK_def
   have hH_herm : H.IsHermitian := by
     ext i j
     simp only [hH_def, conjTranspose_apply, Matrix.smul_apply, Matrix.add_apply,
@@ -92,7 +92,7 @@ private lemma main
     (EuclideanSpace.basisFun n ℂ).toMatrix_orthonormalBasis_mem_unitary basis
   have hstarP_P : star P * P = 1 := mem_unitaryGroup_iff'.mp hP_mem
   refine ⟨P, hP_mem, ev, ?_⟩
-  have hMbasis : ∀ j, toEuclideanLin M (basis j) = ev j • (basis j) := by
+  have hMbasis : ∀ j, toEuclideanLin M basis j = ev j • basis j := by
     intro j
     set j' := (Fintype.equivFin n) j
     set s := hdecomp'.subordinateOrthonormalBasisIndex (finrank_euclideanSpace (ι := n)) j' horth'
@@ -120,7 +120,7 @@ private lemma main
     simp [Finset.sum_ite_eq', Finset.mem_univ, mul_comm]
   calc star P * M * P = star P * (M * P) := by rw [Matrix.mul_assoc]
     _ = star P * (P * diagonal ev) := by rw [h1]
-    _ = (star P * P) * diagonal ev := by rw [← Matrix.mul_assoc]
+    _ = star P * P * diagonal ev := by rw [← Matrix.mul_assoc]
     _ = 1 * diagonal ev := by rw [hstarP_P]
     _ = diagonal ev := Matrix.one_mul _
 
@@ -140,7 +140,7 @@ private lemma spectral_theorem_path
   [Fintype n]
   [DecidableEq n] :
 -- imply
-  (∀ (M : Matrix n n ℂ), IsStarNormal M → ∃ (P : Matrix n n ℂ) (_ : P ∈ Matrix.unitaryGroup n ℂ) (d : n → ℂ), (star P) * M * P = diagonal d) ∧ (∀ (M : Matrix n n ℝ), M.IsSymm → ∃ (P : Matrix n n ℝ) (_ : P ∈ Matrix.unitaryGroup n ℝ) (d : n → ℝ), (star P) * M * P = diagonal d) ∧ (∀ (M : Matrix n n ℂ), M.IsHermitian → spectrum ℂ M ⊆ Set.range Complex.ofReal) := by
+  (∀ (M : Matrix n n ℂ), IsStarNormal M → ∃ (P : Matrix n n ℂ) (_ : P ∈ Matrix.unitaryGroup n ℂ) (d : n → ℂ), star P * M * P = diagonal d) ∧ (∀ (M : Matrix n n ℝ), M.IsSymm → ∃ (P : Matrix n n ℝ) (_ : P ∈ Matrix.unitaryGroup n ℝ) (d : n → ℝ), star P * M * P = diagonal d) ∧ (∀ (M : Matrix n n ℂ), M.IsHermitian → spectrum ℂ M ⊆ Set.range Complex.ofReal) := by
 -- proof
   refine ⟨?_, ?_, ?_⟩
   · exact fun M hM => main (M := M) hM
@@ -160,7 +160,7 @@ private lemma spectral_theorem_path
       rfl
     rw [hM_eq]
     have hassoc : star U * (U * diagonal d * star U) * U
-      = (star U * U) * diagonal d * (star U * U) := by
+      = star U * U * diagonal d * (star U * U) := by
       simp only [Matrix.mul_assoc]
     rw [hassoc, hUU', Matrix.one_mul, Matrix.mul_one]
   · intro M hM

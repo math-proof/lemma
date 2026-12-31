@@ -1,5 +1,5 @@
 import Lemma.Nat.Ge.of.Gt
-import Lemma.Nat.Gt.of.Gt.Gt
+import Lemma.Nat.Gt.Gt.Gt
 open Nat
 
 
@@ -14,7 +14,7 @@ private lemma main
   a ≥ c := by
 -- proof
   apply Ge.of.Gt
-  apply Gt.of.Gt.Gt h₀ h₁
+  apply Gt.Gt.Gt h₀ h₁
 
 
 -- created on 2025-05-18

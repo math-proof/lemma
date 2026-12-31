@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.Infinite.is.InfiniteAdd.of.NotInfinite
+import Lemma.Hyperreal.Infinite.is.InfiniteAdd.NotInfinite
 import Lemma.Hyperreal.NotInfinite
 open Hyperreal Nat
 
@@ -12,9 +12,8 @@ private lemma mp
   (x + r) → ∞ := by
 -- proof
   rw [Add.comm]
-  apply InfiniteAdd.of.Infinite.NotInfinite _ h
+  apply InfiniteAdd.Infinite.NotInfinite _ h
   apply NotInfinite
-
 
 /--
 attribute generated:
@@ -42,7 +41,6 @@ private lemma main
     simp at h
     exact h
 
-
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma left
 -- given
@@ -56,4 +54,4 @@ private lemma left
 
 
 -- created on 2025-12-11
--- updated on 2025-12-19
+-- updated on 2026-12-31

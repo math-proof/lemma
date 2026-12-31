@@ -1,4 +1,4 @@
-import Lemma.Int.ToNatNeg.eq.Neg.of.Le_0
+import Lemma.Int.ToNatNeg.eq.Neg.Le_0
 open Int
 
 
@@ -10,7 +10,7 @@ private lemma main
 -- imply
   -(-z).toNat = z := by
 -- proof
-  simp [ToNatNeg.eq.Neg.of.Le_0 h]
+  simp [ToNatNeg.eq.Neg.Le_0 h]
 
 
 -- created on 2025-10-30

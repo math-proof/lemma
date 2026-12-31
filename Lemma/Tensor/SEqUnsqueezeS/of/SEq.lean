@@ -1,6 +1,6 @@
 import Lemma.Vector.SEq.SEq.SEqUFnS
 import Def.Data.Tensor.Unsqueeze
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual

@@ -1,4 +1,4 @@
-import Lemma.List.EqInsertIdx.of.LtLength
+import Lemma.List.EqInsertIdx.LtLength
 import Lemma.List.InsertIdx.ne.Nil.of.Ne_Nil
 import Lemma.Tensor.GetUnsqueeze.as.UnsqueezeGet.of.GtGet_0.Gt_0.GtLength_0
 import Lemma.Tensor.SEq.of.All_SEqGetS.Eq.Ne_Nil
@@ -18,7 +18,7 @@ private lemma main
   induction s generalizing d with
   | nil =>
     simp at h_d
-    have h_nil := EqInsertIdx.of.LtLength (by simpa) 1 (s := []) (i := d)
+    have h_nil := EqInsertIdx.LtLength (by simpa) 1 (s := []) (i := d)
     constructor
     ·
       assumption
@@ -53,7 +53,7 @@ private lemma main
         simp at h_d
         apply ih (by omega) (X.get ⟨i, h_i⟩)
       ·
-        rw [EqInsertIdx.of.LtLength h_d]
+        rw [EqInsertIdx.LtLength h_d]
 
 @[path]
 private lemma ndarray
@@ -68,7 +68,7 @@ private lemma ndarray
   induction s generalizing d with
   | nil =>
     simp at h_d
-    have h_nil := EqInsertIdx.of.LtLength (by simpa) 1 (s := []) (i := d)
+    have h_nil := EqInsertIdx.LtLength (by simpa) 1 (s := []) (i := d)
     constructor
     ·
       assumption
@@ -102,7 +102,7 @@ private lemma ndarray
         simp at h_d
         apply ih (by omega) (X.get ⟨i, h_i⟩)
       ·
-        rw [EqInsertIdx.of.LtLength h_d]
+        rw [EqInsertIdx.LtLength h_d]
 
 
 -- created on 2025-10-10

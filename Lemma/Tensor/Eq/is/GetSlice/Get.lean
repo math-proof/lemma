@@ -32,7 +32,7 @@ private lemma main
     have hi : (i : ℕ) < n + 1 := by
       simpa [Tensor.length] using i.isLt
     if hlt : (i : ℕ) < n then
-      have h_bound := Lt_Min.of.Lt.Lt hlt hi
+      have h_bound := lt_min hlt hi
       have hi_slice : (i : ℕ) < X[:n].length := by
         simp [LengthSlice.eq.Min, Tensor.length]
         exact hlt
@@ -74,7 +74,7 @@ private lemma ndarray
     have hi : (i : ℕ) < n + 1 := by
       simpa [NDArray.length] using i.isLt
     if hlt : (i : ℕ) < n then
-      have h_bound := Lt_Min.of.Lt.Lt hlt hi
+      have h_bound := lt_min hlt hi
       have hi_slice : (i : ℕ) < X[:n].length := by
         simp [NDArray.length, LengthSlice.eq.Min]
         exact hlt
@@ -99,4 +99,4 @@ private lemma ndarray
 
 
 -- created on 2023-03-22
--- updated on 2026-12-20
+-- updated on 2026-12-31

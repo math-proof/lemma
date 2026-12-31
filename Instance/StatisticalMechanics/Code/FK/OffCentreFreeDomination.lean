@@ -32,7 +32,7 @@ variable (Gout : SimpleGraph Vout) [DecidableRel Gout.Adj]
 variable (iota : Vin -> Vout)
 
 instance : DecidablePred (falseBoundary : Vout -> Prop) :=
-  fun _ => isFalse id
+  fun _ => Classical.propDecidable _
 
 end
 end StatMech.FK

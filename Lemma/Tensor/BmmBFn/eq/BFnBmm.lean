@@ -2,7 +2,7 @@ import Lemma.List.EraseIdxAppend.eq.Append_EraseIdx.of.LeLength
 import Lemma.Tensor.MapCast.as.MapBFn.of.Eq
 import Lemma.Tensor.RepeatBFn.eq.BFnRepeat
 import Lemma.Tensor.UnsqueezeBFn.eq.BFnUnsqueeze
-import Def.Data.Tensor.Bmm
+import Def.Tensor_Append.Tensor_Append.Tensor_Append
 open List Tensor
 
 

@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.GeSt_0.of.Ge_0
+import Lemma.Hyperreal.GeStdPart_0.Ge_0
 open Hyperreal ArchimedeanClass
 
 
@@ -11,7 +11,7 @@ private lemma main
   x < 0 := by
 -- proof
   contrapose! h
-  have := GeSt_0.of.Ge_0 h
+  have := GeStdPart_0.Ge_0 h
   linarith
 
 

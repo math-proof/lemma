@@ -8,7 +8,7 @@ import Theorem.LinearAlgebra.Matrix.OfFun
 import Syntax.Term.Stack
 import Def.Matrix.Unexpander
 import Syntax.Term.Pow_Prod
-import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get
+import Lemma.Matrix.XEqSoftmaxSub_Mul_InftyDiv_TSum₁.All_Any_Get
 import Instance.CoeDep.FunctionFin.Type.FunctionFin
 import Lemma.Vector.GetAppend.eq.Ite_Get
 import Lemma.Vector.GetCast.eq.Get.of.Eq
@@ -80,7 +80,16 @@ private lemma main
   let B : Bool ^ (n × m) := [_ < n] [k < m] decide (d[k] < i ∨ i ≤ d[(0 : Fin m)])
   have hb : ∀ r : Fin n, ∃ k : Fin m, B[r][k] := by
     exact fun _ => ⟨0, decide_eq_true (lt_or_ge d[(0 : Fin m)] i)⟩
-  have hs := XEqSoftmaxAdd_Mul_InftyDiv_TSum₁.All_Any_Get A hb i j
+  have hs := XEqSoftmaxSub_Mul_InftyDiv_TSum₁.All_Any_Get A hb i j
+  have hbr :
+    ((A : ℝ* ^ (n × m)) - ((𝟙[n, m] : ℝ* ^ (n × m)) - (B : ℝ* ^ (n × m))) * ∞) =
+      ((A : ℝ* ^ (n × m)) + ((B : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞) := by
+    ext i j
+    change (A : ℝ* ^ (n × m)) i j - ((𝟙[n, m] : ℝ* ^ (n × m)) - (B : ℝ* ^ (n × m))) i j * ∞ =
+      (A : ℝ* ^ (n × m)) i j + ((B : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) i j * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  rw [hbr] at hs
   let S := fun b : Fin m → Bool => (fun k => (A i k : ℝ*) + (((b k).toNat : ℝ*) - ↑(1 : ℕ)) * ∞).softmax
   let E := fun b : Fin m → Bool => fun k => A.exp i k * ((b k).toNat : ℝ)
   change S (B i) j ≈ ↑(E (B i) j / (E (B i)).sum) at hs

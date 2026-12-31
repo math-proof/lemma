@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.Nat.Ge.of.Ge.Ge
+public import Lemma.Nat.Ge.Ge.Ge
 public import Lemma.Nat.Ge.of.Gt
 open Nat
 public section
@@ -16,7 +16,7 @@ private lemma main
 -- imply
   a ≥ c := by
 -- proof
-  apply Ge.of.Ge.Ge h₀
+  apply Ge.Ge.Ge h₀
   apply Ge.of.Gt h₁
 
 

@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Reshape
+import Def.Tensor.Tensor.DvdProdS.ListNat
 import Lemma.Tensor.EqData0'0
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.EqCast_0'0.of.Eq

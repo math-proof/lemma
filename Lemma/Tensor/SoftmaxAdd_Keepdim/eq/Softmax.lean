@@ -58,7 +58,7 @@ private lemma main
       ·
         simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength h]
         simp [GetExp.eq.ExpGet.fin]
-        rw [DivMulS.eq.Div.of.Ne_0]
+        rw [DivMulS.eq.Div.Ne_0]
         apply Real.NeExp_0
       repeat rw [ProdInsertIdx.eq.Prod]
     ·
@@ -139,7 +139,7 @@ private lemma ndarray
   let b := (Exp.exp δ).keepdim.data i
   let c := ((Exp.exp X).sum d).keepdim.data i
   change a * b / (c * b) = a / c
-  apply DivMulS.eq.Div.of.Ne_0
+  apply DivMulS.eq.Div.Ne_0
   change (Exp.exp δ).keepdim.data i ≠ 0
   rw [← ExpKeepdim.eq.KeepdimExp.ndarray (X := δ) (d := d)]
   change Exp.exp (δ.keepdim.data i) ≠ 0

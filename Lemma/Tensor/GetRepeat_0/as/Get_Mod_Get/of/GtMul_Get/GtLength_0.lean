@@ -114,7 +114,7 @@ private lemma main
   ·
     rw [EqProdTakeSet__1.of.GtLength_0 h_s]
     rw [HeadD.eq.Get_0.GtLength_0 (by grind)]
-    rw [EqGetSet.of.GtLength h_s]
+    rw [EqGetSet.GtLength h_s]
 
 @[path, cast]
 private lemma ndarray
@@ -167,7 +167,7 @@ private lemma ndarray
     intro h_i' hmod
     have h_i_na : i < n * a := by rwa [hlenR] at h_i'
     have hmoda : i % a < a := by rwa [hXlen] at hmod
-    obtain ⟨q, r, hqr⟩ := Any_EqAddMul.of.Lt_Mul h_i_na
+    obtain ⟨q, r, hqr⟩ := Fin.Any_EqAddMul.Lt_Mul h_i_na
     have hrval : i % a = r.val := by
       rw [← hqr, ModAddMul.eq.Mod, Nat.mod_eq_of_lt r.isLt]
     let rm : Fin a := ⟨i % a, hmoda⟩
@@ -228,4 +228,4 @@ private lemma ndarray
 
 
 -- created on 2025-07-10
--- updated on 2026-12-20
+-- updated on 2026-12-31

@@ -19,7 +19,7 @@ private lemma main
   have h_i := i.isLt
   simp [LengthSlice.eq.Min] at h_i
   simp [Tensor.length] at h_i
-  have h_i := Lt_Min.of.Lt.Lt h_i.left h_i.right
+  have h_i := lt_min h_i.left h_i.right
   simp only [GetElem.getElem]
   have := GetGetSlice.eq.Get.of.Lt_Min.fin X h_i
   simp at this
@@ -47,4 +47,4 @@ private lemma ndarray
 
 
 -- created on 2025-09-29
--- updated on 2026-12-20
+-- updated on 2026-12-31

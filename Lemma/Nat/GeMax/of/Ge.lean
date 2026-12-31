@@ -1,5 +1,5 @@
 import Lemma.Nat.GeMax
-import Lemma.Nat.Ge.of.Ge.Ge
+import Lemma.Nat.Ge.Ge.Ge
 open Nat
 
 
@@ -14,7 +14,7 @@ private lemma main
   a ⊔ c ≥ b := by
 -- proof
   have h_ge := GeMax.left a c
-  apply Ge.of.Ge.Ge h_ge h
+  apply Ge.Ge.Ge h_ge h
 
 
 -- created on 2025-05-28

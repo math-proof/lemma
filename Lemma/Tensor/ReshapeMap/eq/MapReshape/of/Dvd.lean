@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Reshape
+import Def.Tensor.Tensor.DvdProdS.ListNat
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.MapCast.as.Map.of.Eq
 import Lemma.Vector.RepeatMap.eq.MapRepeat

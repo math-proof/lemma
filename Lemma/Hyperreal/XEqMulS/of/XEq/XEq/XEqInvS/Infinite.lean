@@ -1,8 +1,8 @@
-import Lemma.Hyperreal.Infinite.is.Infinite.of.XEq
-import Lemma.Hyperreal.InfiniteMul.of.Infinite.Infinite
+import Lemma.Hyperreal.Imp_Infty.is.Imp_Infty
+import Lemma.Hyperreal.InfiniteMul.Infinite.Infinite
 import Lemma.Hyperreal.Infinitesimal.is.InfiniteInv
-import Lemma.Hyperreal.Infinitesimal.is.Infinitesimal.of.XEq
-import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalMul.NotInfinitesimal
+import Lemma.Hyperreal.Infinitesimal.is.Infinitesimal
+import Lemma.Hyperreal.Infinitesimal.InfinitesimalMul.NotInfinitesimal
 import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.NotInfinite
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.Ne_0.of.NotInfinitesimal
@@ -56,7 +56,7 @@ private lemma main
         have hy_ne : y ≠ 0 := by
           simpa using Ne_0.of.NotInfinitesimal h_yinv_not
         have hx_ne : x ≠ 0 := by
-          simpa using Ne_0.of.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal.XEq h_inv h_yinv_not)
+          simpa using Ne_0.of.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal h_inv h_yinv_not)
         have : NeZero x := ⟨hx_ne⟩
         have : NeZero y := ⟨hy_ne⟩
         have h_yx' : (y / x - 1) → 0 := by
@@ -71,7 +71,7 @@ private lemma main
         have hxy' : (x / y - 1) → 0 :=
           InfinitesimalSub.of.EqSt.NotInfinite h_xy_fin h_st_xy
         have h_st_ab := EqStdPart hab
-        have ha0' := Ne_0.of.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal.XEq h₀ hb)
+        have ha0' := Ne_0.of.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal h₀ hb)
         have hb0' := Ne_0.of.NotInfinitesimal hb
         have h_ab_fin : ¬(a / b) → ∞ := fun h => by
           have := EqStdPart_0 h
@@ -124,9 +124,9 @@ private lemma main
         left
         exfalso
         if h_y_infty : y → ∞ then
-          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.of.Infinite.Infinite h_b h_y_infty)
+          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.Infinite.Infinite h_b h_y_infty)
         else
-          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.of.Infinite.NotInfinitesimal (a := b) (b := y) h_b hy)
+          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.Infinite.NotInfinitesimal (a := b) (b := y) h_b hy)
       else
         right
         constructor
@@ -140,7 +140,7 @@ private lemma main
             rw [StMul.eq.MulStS.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin]
             simp [h_st_ab, h_st_xy]
         ·
-          exact NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal hb hy
+          exact NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal hb hy
 
 
 -- created on 2026-07-30

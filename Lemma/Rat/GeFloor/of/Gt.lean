@@ -1,6 +1,6 @@
 import Lemma.Rat.Floor.gt.Sub_1
 import Lemma.Int.LtSubS.is.Lt
-import Lemma.Nat.Gt.of.Gt.Gt
+import Lemma.Nat.Gt.Gt.Gt
 import Lemma.Nat.LeAdd_1.of.Lt
 import Instance.Data.Int.Integers
 open Nat Int Rat
@@ -19,7 +19,7 @@ private lemma main
 -- proof
   have := Floor.gt.Sub_1 x
   have h := GtSubS.of.Gt 1 h
-  have h := Gt.of.Gt.Gt this h
+  have h := Gt.Gt.Gt this h
   norm_cast at h
   have h := Ge_Add_1.of.Gt h
   linarith

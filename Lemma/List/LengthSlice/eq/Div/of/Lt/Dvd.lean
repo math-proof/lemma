@@ -1,5 +1,5 @@
 import Lemma.Nat.EqLength_Mul.Lt
-import Lemma.Nat.Any_Eq_Mul.of.Dvd
+import Lemma.Nat.Any_Eq_Mul.Dvd
 import Def.Data.List.Slice
 open Nat List
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   (⟨i, n, d⟩ : Slice).length n = n / d := by
 -- proof
-  let ⟨m, h_n⟩ := Any_Eq_Mul.of.Dvd.left h_d
+  let ⟨m, h_n⟩ := Any_Eq_Mul.Dvd.left h_d
   subst h_n
   rw [EqDivMul.of.Ne_0 (by omega)]
   rwa [EqLength_Mul.Lt]

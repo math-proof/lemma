@@ -1,4 +1,4 @@
-import Lemma.List.DropInsertIdx.eq.Drop.of.Lt
+import Lemma.List.DropInsertIdx.eq.Drop_Sub_1.Lt
 import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
 import Lemma.List.InsertIdxAppend.eq.AppendInsertIdx.of.GeLength
 import Lemma.List.TakeInsertIdx.eq.InsertIdxTake.of.Lt.GeLength
@@ -18,7 +18,7 @@ private lemma main
 -- proof
   repeat rw [EraseIdx.eq.Append_Drop_Add_1]
   rw [InsertIdxAppend.eq.AppendInsertIdx.of.GeLength (by simp; omega)]
-  rw [DropInsertIdx.eq.Drop.of.Lt (by omega)]
+  rw [DropInsertIdx.eq.Drop_Sub_1.Lt (by omega)]
   rw [EqAddSub.of.Ge (by omega)]
   simp
   rw [TakeInsertIdx.eq.InsertIdxTake.of.Lt.GeLength h_k h]

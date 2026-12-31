@@ -291,6 +291,13 @@ const self = new Vue({
   },
 
   watch: {
+    scmVisible(visible) {
+      if (visible) {
+        this.revealSelected();
+        if (this.selectedStaged != null) this.focusGroups();
+      }
+    },
+    selectedStaged() { this.revealSelected(); },
     selected: {
       deep: true,
       handler() { this.revealSelected(); },
@@ -307,6 +314,18 @@ const self = new Vue({
     /* Active editor file; owned by vscode.vue and read through $parent. */
     selected() {
       return this.$parent?.selected ?? null;
+    },
+    scmVisible() {
+      return this.$parent?.currentActivity === 'scm';
+    },
+    // Plain editor tabs have no diff side. Prefer working changes when both exist.
+    selectedStaged() {
+      const file = this.selected;
+      if (!file || file.untitled) return null;
+      const matches = entry => entry.path === file.path;
+      if ((file.plain || !file.staged) && this.status.changes.some(matches)) return false;
+      if ((file.plain || file.staged) && this.status.staged.some(matches)) return true;
+      return null;
     },
     /* Total changed files (staged + working tree). Authoritative count: the
        commit-button state and the ActivityBar badge both derive from it. */
@@ -466,11 +485,14 @@ const self = new Vue({
     },
     isSelected(path, staged) {
       if (this.scmFocus) return this.isScmFocus('file', path, staged);
-      return this.selected?.path === path && this.selected?.staged === staged;
+      return this.selected?.path === path && this.selectedStaged === staged;
     },
     revealSelected() {
+      if (!this.scmVisible) return;
       this.scmFocus = null;
-      if (!this.selected) return;
+      if (this.selectedStaged == null) return;
+      if (this.selectedStaged) this.stagedOpen = true;
+      else this.changesOpen = true;
       // A newly selected file may be under folders that were collapsed earlier.
       if (this.viewAsTree) {
         const parts = String(this.selected.path).split('/');
@@ -602,7 +624,7 @@ const self = new Vue({
         if (i >= 0) return i;
       }
       if (this.selected) {
-        return rows.findIndex((row) => row.kind === 'file' && row.path === this.selected.path && row.staged === !!this.selected.staged);
+        return rows.findIndex((row) => row.kind === 'file' && row.path === this.selected.path && row.staged === this.selectedStaged);
       }
       return -1;
     },

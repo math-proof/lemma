@@ -8,7 +8,7 @@ public import Lemma.Int.EqToNat.Gt_0
 public import Lemma.Nat.LeMulS.of.Le.Gt_0
 public import Lemma.Rat.EqMulDiv.of.Gt_0
 public import Lemma.Nat.Coe.is.Eq
-public import Lemma.List.LengthSlicedIndices'.eq.CeilDivSub.of.Gt_0.Le.Gt.Sub.le.Mul
+public import Lemma.Rat.LengthSlicedIndices'.eq.CeilDivSubStartStopStep.GtStep0.LeStart.GtStartStop.LeSubStartStopMul_Step
 open List Int Nat Rat
 public section
 
@@ -40,7 +40,7 @@ private lemma main
   rw [SubCoeS.eq.CoeSub.of.Gt h_stop] at h_Le
   have h_Le : start - stop ≤ ⌈((start - stop : ℕ) : ℚ) / step⌉.toNat * step := by
     norm_cast at h_Le ⊢
-  apply LengthSlicedIndices'.eq.CeilDivSub.of.Gt_0.Le.Gt.Sub.le.Mul h_Le h_stop h_start h_step
+  apply LengthSlicedIndices'.eq.CeilDivSubStartStopStep.GtStep0.LeStart.GtStartStop.LeSubStartStopMul_Step h_Le h_stop h_start h_step
 
 
 -- created on 2025-05-04

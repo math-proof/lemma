@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc34ray
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc34ray.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.bc67supervertex.Part2

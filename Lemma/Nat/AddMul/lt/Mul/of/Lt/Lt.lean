@@ -1,7 +1,7 @@
 module
-public import Lemma.Nat.AddMul.lt.Mul.of.Lt
+public import Lemma.Fin.AddMul.lt.Mul.Lt
 public import Initialize.Tactic.Attr.Basic
-open Nat
+open Nat Fin
 public section
 
 
@@ -15,7 +15,7 @@ private lemma main
   i * n + j < m * n := by
 -- proof
   let j : Fin n := ⟨j, h₁⟩
-  have := AddMul.lt.Mul.of.Lt h₀ j
+  have := AddMul.lt.Mul.Lt h₀ j
   simp_all
   assumption
 

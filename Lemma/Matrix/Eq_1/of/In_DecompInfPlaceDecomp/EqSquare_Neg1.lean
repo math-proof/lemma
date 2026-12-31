@@ -35,7 +35,7 @@ private lemma main
       have h2 : starRingEnd ℂ (w.embedding i) = w.embedding i := by
 -- proof
         simpa [ComplexEmbedding.conjugate_coe_eq] using RingHom.congr_fun hconj i
-      have h1 : (w.embedding i) ^ 2 = -1 := by rw [← map_pow, hi, map_neg, map_one]
+      have h1 : w.embedding i ^ 2 = -1 := by rw [← map_pow, hi, map_neg, map_one]
       have hre : ((w.embedding i).re : ℂ) = w.embedding i := Complex.conj_eq_iff_re.1 h2
       rw [← hre, ← Complex.ofReal_pow, ← Complex.ofReal_one, ← Complex.ofReal_neg, Complex.ofReal_inj] at h1
       nlinarith [sq_nonneg (w.embedding i).re]

@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Defs.Part2
+import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.Vector.HEq.SEq
 import Lemma.Vector.GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0

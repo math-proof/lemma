@@ -7,7 +7,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripGeo
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointVertex
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/HexEndpointVertex.lean -/
 /-

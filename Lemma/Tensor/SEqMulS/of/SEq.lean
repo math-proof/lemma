@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Tensor.Mul.of.Eq
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 import Def.Logic.SEq
 import Notation.Logic.HEqual
 import Instance.HEqual.Tensor.Tensor

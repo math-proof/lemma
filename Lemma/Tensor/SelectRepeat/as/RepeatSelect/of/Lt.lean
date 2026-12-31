@@ -93,7 +93,7 @@ private lemma main
         ·
           have h_prod_take := ProdTake_Add_1.eq.MulProdTake.GtLength d.isLt
           have h_lt : (↑q * s[d] + i) * ((s.set k (n * s[k])).drop (d + 1)).prod + ↑r < (s.take k).prod * (n * (s.drop k).prod) := by
-            simp [DropSet.eq.Drop.of.Lt (show k < d + 1 by omega)] at ⊢ h_r
+            simp [DropSet.eq.Drop.Lt (show k < d + 1 by omega)] at ⊢ h_r
             rw [Mul_Mul.eq.MulMul]
             rw [MulMul.comm]
             simp
@@ -132,7 +132,7 @@ private lemma main
           rw [Mul_Mul.eq.MulMul] at h_qₑ_div
           rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_qₑ_div
           simp [h_rₑ_mod]
-          simp [DropSet.eq.Drop.of.Lt (show k < d + 1 by omega)] at h_qₐ_div h_rₐ_mod h_q_div h_r_mod h_r
+          simp [DropSet.eq.Drop.Lt (show k < d + 1 by omega)] at h_qₐ_div h_rₐ_mod h_q_div h_r_mod h_r
           rw [MulAdd.eq.AddMulS, MulMul.eq.Mul_Mul] at h_qₐ_div h_rₐ_mod ⊢
           rw [Mul_ProdDrop_Add_1.eq.ProdDrop.of.GtLength] at h_qₐ_div h_rₐ_mod ⊢
           have h_prod_drop := ProdDrop.eq.MulProdSDrop.Le (i := k) (j := d) (by omega) s
@@ -355,7 +355,7 @@ private lemma ndarray
     rw [Mul_Mul.eq.MulMul] at h_qₑ_div
     rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_qₑ_div
     simp [h_rₑ_mod]
-    simp [h_set_d, DropSet.eq.Drop.of.Lt (show k < d + 1 by omega)] at h_qₐ_div h_rₐ_mod h_q_div h_r_mod h_r
+    simp [h_set_d, DropSet.eq.Drop.Lt (show k < d + 1 by omega)] at h_qₐ_div h_rₐ_mod h_q_div h_r_mod h_r
     rw [MulAdd.eq.AddMulS, MulMul.eq.Mul_Mul] at h_qₐ_div h_rₐ_mod ⊢
     rw [Mul_ProdDrop_Add_1.eq.ProdDrop.of.GtLength] at h_qₐ_div h_rₐ_mod ⊢
     have h_prod_drop := ProdDrop.eq.MulProdSDrop.Le (i := k) (j := d) (by omega) s
@@ -397,4 +397,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-18
--- updated on 2026-12-29
+-- updated on 2026-12-31

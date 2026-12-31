@@ -1435,11 +1435,8 @@ export class Lean extends IndentedNode {
                     parent.replace(this, newNode);
                     return newNode;
                 }
-                if (tokens[self.start_idx + 1] === '_') {
-                    self.start_idx++;
-                    token += '_';
-                } else if (/^[A-Za-z]/.test(tokens[self.start_idx + 1] ?? '')) {
-                    // named metavariable `?N` / `?hN` is one identifier
+                // Keep the hole spelling intact, including anonymous ?_ and Unicode names.
+                if (L.LeanToken.isHoleName(tokens[self.start_idx + 1] ?? '')) {
                     while (isIdentContinueToken(tokens[self.start_idx + 1] ?? '')) token += tokens[++self.start_idx];
                 }
                 return this.parent.insert_word(this, token);

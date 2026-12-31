@@ -1,9 +1,11 @@
-import Def.Data.Tensor.Defs.Part3
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
 import Def.Data.Vector.Basic.Part2
 import Init.Data.List.Nat.Prod
 import Def.Tensor.Tensor_EraseIdx.Nat
-import Def.Data.Tensor.Defs
+import Def.Tensor.Nat
 
 
 @[path]

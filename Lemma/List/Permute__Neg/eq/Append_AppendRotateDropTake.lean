@@ -5,7 +5,7 @@ public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.List.Permute.eq.Append_Rotate_Min_SubLength_1.GtLength_0
 public import Lemma.List.SliceTake.eq.Slice.of.Ge
 public import Lemma.List.TakeDrop.eq.Slice
-public import Lemma.Nat.EqSub.of.EqAdd
+public import Lemma.Nat.EqSub.EqAdd
 public import Lemma.Fin.Eq_Fin.of.EqVal
 public import Lemma.Nat.Ge_1
 public import Lemma.Nat.LeAdd_1
@@ -26,7 +26,7 @@ private lemma main
 -- proof
   have h_i := LeAdd_1 i
   if h_i' : i + 1 = s.length then
-    have h_i' := Eq_Fin.of.EqVal (Eq_Sub.of.EqAdd h_i')
+    have h_i' := Eq_Fin.of.EqVal (Eq_Sub.EqAdd h_i')
     rw [h_i']
     rw [Permute.eq.Append_Rotate_Min_SubLength_1.GtLength_0]
     ·

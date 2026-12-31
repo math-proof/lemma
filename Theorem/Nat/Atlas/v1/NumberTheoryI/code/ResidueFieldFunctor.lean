@@ -2,15 +2,20 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.NumberTheoryI.code.ResidueFieldFunctor
-open Polynomial IsLocalRing IntermediateField in
+open Polynomial IsLocalRing IntermediateField
 
 
-public section
+public section HenselRootBijection
+
+private noncomputable def adjoinRootLiftHom
+    {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
+    (g : A[X]) (α : B) (h : Polynomial.aeval α g = 0) : AdjoinRoot g →ₐ[A] B :=
+  AdjoinRoot.liftAlgHom g (Algebra.ofId A B) α (by
+    simpa [Polynomial.aeval_def] using h)
 
 /--
 [aeval_eq_eval_residue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem aeval_eq_eval_residue
   [CommRing A]
   [IsLocalRing A]
@@ -25,7 +30,6 @@ theorem aeval_eq_eval_residue
 /--
 [hensel_root_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem hensel_root_lift
   [CommRing A]
   [IsLocalRing A]
@@ -39,7 +43,7 @@ theorem hensel_root_lift
 -- imply
   ∃ a : A, f.IsRoot a ∧ residue A a = a₀ := by
 -- proof
-  have hensel := ((HenselianLocalRing.TFAE (R := A)).out 0 1).mp ‹HenselianLocalRing A›
+  have hensel := ((HenselianLocalRing.TFAE A).out 1 2).mp ‹HenselianLocalRing A›
   have h1 : aeval a₀ f = 0 := by
     have : aeval a₀ f = eval a₀ (map (residue A) f) := by
       simp [aeval_def, eval_map, ResidueField.algebraMap_eq]
@@ -60,7 +64,6 @@ theorem hensel_root_lift
 /--
 [root_maps_to_residue_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem root_maps_to_residue_root
   [CommRing A]
   [IsLocalRing A]
@@ -78,7 +81,6 @@ theorem root_maps_to_residue_root
 /--
 [hensel_root_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem hensel_root_injective
   [CommRing A]
   [IsLocalRing A]
@@ -134,6 +136,7 @@ theorem hensel_root_injective
   exact (eq_of_sub_eq_zero hab_zero).symm
 end HenselRootBijection
 
+
 /--
 [adjoinRoot_isLocalRing_of_irred_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
@@ -169,9 +172,12 @@ theorem adjoinRoot_isLocalRing_of_irred_map
   exact ⟨J, hJ_max, fun M hM => by
     haveI : Algebra.IsIntegral A B := Algebra.IsIntegral.of_finite A B
     haveI : M.IsMaximal := hM
-    have hcomap_max := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := A) (S := B) M
+    have hcomap_max : (M.under A).IsMaximal :=
+      Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A) M
     have hcomap_eq := IsLocalRing.eq_maximalIdeal hcomap_max
-    have h_le : maximalIdeal A ≤ Ideal.comap (algebraMap A B) M := hcomap_eq ▸ le_refl _
+    have h_le : maximalIdeal A ≤ Ideal.comap (algebraMap A B) M := by
+      change maximalIdeal A ≤ M.under A
+      exact hcomap_eq ▸ le_rfl
     have hJ_le_M : J ≤ M := Ideal.map_le_iff_le_comap.mpr h_le
     exact (hJ_max.eq_of_le hM.ne_top hJ_le_M).symm⟩
 
@@ -283,11 +289,11 @@ theorem adjoinRoot_isDVR_of_irred_map
     haveI : Algebra.IsIntegral A B := Algebra.IsIntegral.of_finite A B
     exact IsDiscreteValuationRing.not_isField A
       (isField_of_isIntegral_of_isField hinj hfield)
-  have hJ_max := adjoinRoot_map_maximalIdeal_isMaximal A g hg_irred_map
+  have hJ_max := adjoinRoot_map_maximalIdeal_isMaximal hg_irred_map
   have h_max_eq : maximalIdeal B = Ideal.map (AdjoinRoot.of g) (maximalIdeal A) :=
     (IsLocalRing.eq_maximalIdeal hJ_max).symm
   have hprinc : Submodule.IsPrincipal (maximalIdeal B) := h_max_eq ▸ inferInstance
-  exact ((IsDiscreteValuationRing.TFAE B hnotfield).out 4 0).mp hprinc
+  exact ((IsDiscreteValuationRing.TFAE B hnotfield).out 5 1).mp hprinc
 
 /--
 [adjoinRoot_isLocalHom_of_irred_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
@@ -308,12 +314,19 @@ theorem adjoinRoot_isLocalHom_of_irred_map
 -- imply
   IsLocalHom (AdjoinRoot.of g) := by
 -- proof
-  apply ((local_hom_TFAE (AdjoinRoot.of g)).out 3 0).mp
-  have hJ_max := adjoinRoot_map_maximalIdeal_isMaximal A g hg_irred_map
+  have hJ_max := adjoinRoot_map_maximalIdeal_isMaximal hg_irred_map
   have h_max_eq : maximalIdeal (AdjoinRoot g) =
     Ideal.map (AdjoinRoot.of g) (maximalIdeal A) :=
     (IsLocalRing.eq_maximalIdeal hJ_max).symm
-  rwa [h_max_eq]
+  refine IsLocalHom.mk ?_
+  intro a ha
+  by_contra hnot
+  have ha_mem : a ∈ maximalIdeal A :=
+    (IsLocalRing.mem_maximalIdeal a).2 (mem_nonunits_iff.mpr hnot)
+  have hfa_mem : (AdjoinRoot.of g) a ∈ maximalIdeal (AdjoinRoot g) := by
+    rw [h_max_eq]
+    exact Ideal.mem_map_of_mem _ ha_mem
+  exact (mem_nonunits_iff.mp ((IsLocalRing.mem_maximalIdeal ((AdjoinRoot.of g) a)).1 hfa_mem)) ha
 
 /--
 [adjoinRoot_maxIdeal_eq_map_of_irred](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
@@ -335,7 +348,7 @@ theorem adjoinRoot_maxIdeal_eq_map_of_irred
   IsLocalRing.maximalIdeal (AdjoinRoot g) = Ideal.map (AdjoinRoot.of g) (IsLocalRing.maximalIdeal A) := by
 -- proof
   exact (IsLocalRing.eq_maximalIdeal
-    (adjoinRoot_map_maximalIdeal_isMaximal A g hg_irred_map)).symm
+    (adjoinRoot_map_maximalIdeal_isMaximal hg_irred_map)).symm
 
 /--
 [adjoinRoot_dvr_of_irreducible_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
@@ -368,25 +381,28 @@ theorem adjoinRoot_dvr_of_irreducible_lift
   haveI hdom : IsDomain (AdjoinRoot g) := AdjoinRoot.isDomain_of_prime hg_prime
   haveI hfin : Module.Finite A (AdjoinRoot g) := hg_monic.finite_adjoinRoot
   haveI : IsLocalRing (AdjoinRoot g) :=
-    adjoinRoot_isLocalRing_of_irred_map A g hg_monic hg_irred_map
+    adjoinRoot_isLocalRing_of_irred_map hg_monic hg_irred_map
   have hDVR : IsDiscreteValuationRing (AdjoinRoot g) :=
-    adjoinRoot_isDVR_of_irred_map A g hg_monic hg_irred_map
+    adjoinRoot_isDVR_of_irred_map hg_monic hg_irred_map
   have hLH : IsLocalHom (AdjoinRoot.of g) :=
-    adjoinRoot_isLocalHom_of_irred_map A g hg_monic hg_irred_map
+    adjoinRoot_isLocalHom_of_irred_map hg_monic hg_irred_map
   have h_max_eq : maximalIdeal (AdjoinRoot g) =
     Ideal.map (AdjoinRoot.of g) (maximalIdeal A) :=
-    adjoinRoot_maxIdeal_eq_map_of_irred A g hg_monic hg_irred_map
+    adjoinRoot_maxIdeal_eq_map_of_irred hg_monic hg_irred_map
   set B := AdjoinRoot g
   have e1 : B ⧸ maximalIdeal B ≃+* B ⧸ Ideal.map (AdjoinRoot.of g) (maximalIdeal A) :=
     Ideal.quotEquivOfEq h_max_eq
   have e2 : (B ⧸ Ideal.map (AdjoinRoot.of g) (maximalIdeal A)) ≃+*
     (Polynomial (ResidueField A) ⧸
-      Ideal.span {g.map (Ideal.Quotient.mk (maximalIdeal A))}) :=
+      Ideal.span {g.map (residue A)}) :=
     (AdjoinRoot.quotientIso A g).toRingEquiv
+  have hmap' : Polynomial.map (residue A) g = gbar := hmap
+  have hspan_eq : Ideal.span ({Polynomial.map (residue A) g} :
+      Set ((ResidueField A)[X])) = Ideal.span ({gbar} : Set ((ResidueField A)[X])) := by
+    rw [hmap']
   have e3 : (Polynomial (ResidueField A) ⧸
-    Ideal.span {g.map (Ideal.Quotient.mk (maximalIdeal A))}) ≃+*
-    AdjoinRoot gbar :=
-    Ideal.quotEquivOfEq (congr_arg (fun p => Ideal.span {p}) hmap)
+    Ideal.span {g.map (residue A)}) ≃+* AdjoinRoot gbar :=
+    Ideal.quotEquivOfEq hspan_eq
   have iso : ResidueField B ≃+* AdjoinRoot gbar := e1.trans (e2.trans e3)
   set k := ResidueField A
   haveI : Fact (Irreducible gbar) := ⟨hgbar_irred⟩
@@ -425,8 +441,9 @@ theorem adjoinRoot_dvr_of_irreducible_lift
           show iso (iso.symm ((algebraMap k (AdjoinRoot gbar)) x)) =
             (algebraMap k (AdjoinRoot gbar)) x
           simp)
-    exact @Algebra.IsSeparable.of_algHom k _ (ResidueField B) (AdjoinRoot gbar)
-      _ _ hAlg _ algEquiv.toAlgHom _
+    exact ⟨fun x => IsSeparable.of_algHom (F := k) (K := ResidueField B)
+      (E := AdjoinRoot gbar) algEquiv.toAlgHom
+      (Algebra.IsSeparable.isSeparable k (algEquiv x))⟩
   exact ⟨g, hg_monic, hmap, hdom, hDVR, hLH, hfin, hAlg, hFD, hSep, ⟨iso⟩⟩
 
 /--
@@ -449,7 +466,7 @@ theorem henselian_dvr_extension_of_henselian
 -- imply
   HenselianLocalRing B := by
 -- proof
-  exact ((HenselianLocalRing.TFAE B).out 1 0).mp <| by
+  exact ((HenselianLocalRing.TFAE B).out 2 1).mp <| by
     open Polynomial in
     intro f hf a₀ hroot hderiv
     set fbar := f.map (IsLocalRing.residue B) with hfbar_def
@@ -466,7 +483,9 @@ theorem henselian_dvr_extension_of_henselian
     have hcoprime : IsCoprime (X - C a₀) qbar :=
       isCoprime_of_is_root_of_eval_derivative_ne_zero fbar a₀ hderiv'
     have hfbar_factor' : map (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)) f =
-      (X - C a₀) * qbar := by convert hfbar_factor using 1
+      (X - C a₀) * qbar := by
+      change fbar = (X - C a₀) * qbar
+      exact hfbar_factor
     obtain ⟨g, h, hfgh, hg_map, _, hg_deg⟩ :=
       hensel_lemma_III f (X - C a₀) qbar hfbar_factor' hcoprime
     have hg_natdeg : g.natDegree = 1 := by
@@ -599,6 +618,7 @@ theorem finrank_adjoinRoot_of_monic
 -/
 @[path]
 theorem surjective_of_range_sup_maximalIdeal_smul_eq_top
+  {C : Type*}
   [CommRing A]
   [IsLocalRing A]
   [CommRing C]
@@ -628,6 +648,7 @@ theorem surjective_of_range_sup_maximalIdeal_smul_eq_top
 -/
 @[path]
 theorem injective_of_surjective_of_finrank_eq_of_domain
+  {C : Type*}
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
@@ -718,13 +739,13 @@ theorem surjective_adjoinRoot_to_quotient
   (hg_irr : Irreducible (g.map (IsLocalRing.residue A)))
   (hfinrank : Module.finrank A (AdjoinRoot g) = Module.finrank A B) :
 -- imply
-  Function.Surjective ((Ideal.Quotient.mk (Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A))).comp (AdjoinRoot.liftHom g α hα_aeval).toRingHom) := by
+  Function.Surjective ((Ideal.Quotient.mk (Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A))).comp (adjoinRootLiftHom g α hα_aeval).toRingHom) := by
 -- proof
   haveI : Fact (Irreducible (g.map (IsLocalRing.residue A))) := ⟨hg_irr⟩
   set m := IsLocalRing.maximalIdeal A with hm_def
   set J := Ideal.map (algebraMap A B) m with hJ_def
   set q : B →+* B ⧸ J := Ideal.Quotient.mk J
-  set phi := AdjoinRoot.liftHom g α hα_aeval
+  set phi := adjoinRootLiftHom g α hα_aeval
   have hkill : ∀ a ∈ m, (q.comp (algebraMap A B)) a = 0 := fun a ha => by
     show q (algebraMap A B a) = 0
     rw [Ideal.Quotient.eq_zero_iff_mem]; exact Ideal.mem_map_of_mem _ ha
@@ -747,7 +768,7 @@ theorem surjective_adjoinRoot_to_quotient
       ext a; simp only [RingHom.comp_apply]; exact Ideal.Quotient.lift_mk _ _ _
     rw [hcomp, ← Polynomial.hom_eval₂ g (algebraMap A B) q α,
       show g.eval₂ (algebraMap A B) α = 0 from by rwa [← Polynomial.aeval_def], map_zero]
-  set f := AdjoinRoot.liftHom gbar (q α) haeval
+  set f := adjoinRootLiftHom gbar (q α) haeval
   haveI : Nontrivial (B ⧸ J) := by
     rw [Ideal.Quotient.nontrivial_iff]; intro hJ
     have h1 : (⊤ : Submodule A B) ≤ m • ⊤ := by
@@ -813,10 +834,11 @@ theorem surjective_adjoinRoot_to_quotient
     Ideal.Quotient.mk_surjective p
   refine ⟨AdjoinRoot.mk g P, ?_⟩
   rw [RingHom.comp_apply, ← hx, ← hP]
-  show q ((AdjoinRoot.liftHom g α hα_aeval) (AdjoinRoot.mk g P)) =
-    (AdjoinRoot.liftHom gbar (q α) haeval) (AdjoinRoot.mk gbar (Polynomial.map (IsLocalRing.residue A) P))
-  erw [AdjoinRoot.liftHom_mk (f := g) (g := P), AdjoinRoot.liftHom_mk (f := gbar)]
-  simp only [Polynomial.aeval_def]
+  show q ((adjoinRootLiftHom g α hα_aeval) (AdjoinRoot.mk g P)) =
+    (adjoinRootLiftHom gbar (q α) haeval) (AdjoinRoot.mk gbar (Polynomial.map (IsLocalRing.residue A) P))
+  change q (Polynomial.eval₂ (algebraMap A B) α P) =
+    Polynomial.eval₂ (algebraMap (IsLocalRing.ResidueField A) (B ⧸ J)) (q α)
+      (Polynomial.map (IsLocalRing.residue A) P)
   rw [Polynomial.eval₂_map]
   have hcomp : (algebraMap (IsLocalRing.ResidueField A) (B ⧸ J)).comp
     (IsLocalRing.residue A) = q.comp (algebraMap A B) := by
@@ -843,9 +865,9 @@ theorem range_sup_maximalIdeal_smul_eq_top_of_adjoinRoot_liftHom
   (hg_irr : Irreducible (g.map (IsLocalRing.residue A)))
   (hfinrank : Module.finrank A (AdjoinRoot g) = Module.finrank A B) :
 -- imply
-  LinearMap.range (AdjoinRoot.liftHom g α hα_aeval).toLinearMap ⊔ IsLocalRing.maximalIdeal A • ⊤ = ⊤ := by
+  LinearMap.range (adjoinRootLiftHom g α hα_aeval).toLinearMap ⊔ IsLocalRing.maximalIdeal A • ⊤ = ⊤ := by
 -- proof
-  set φ := AdjoinRoot.liftHom g α hα_aeval
+  set φ := adjoinRootLiftHom g α hα_aeval
   set m := IsLocalRing.maximalIdeal A
   rw [show (m • ⊤ : Submodule A B) = Submodule.restrictScalars A
     (Ideal.map (algebraMap A B) m) from Ideal.smul_top_eq_map m]
@@ -855,7 +877,7 @@ theorem range_sup_maximalIdeal_smul_eq_top_of_adjoinRoot_liftHom
   set J := Ideal.map (algebraMap A B) m
   set q : B →+* B ⧸ J := Ideal.Quotient.mk J
   have hsurj : Function.Surjective (q.comp φ.toRingHom) :=
-    surjective_adjoinRoot_to_quotient g α hα_aeval hg_monic hg_irr hfinrank
+    surjective_adjoinRoot_to_quotient (g := g) (α := α) hα_aeval hg_monic hg_irr hfinrank
   obtain ⟨c, hc⟩ := hsurj (q b)
   refine ⟨φ c, LinearMap.mem_range.mpr ⟨c, rfl⟩, b - φ c, ?_, by ring⟩
   rw [Submodule.restrictScalars_mem]
@@ -889,8 +911,8 @@ theorem dvr_unramified_monogenicity
   set l := ResidueField B
   haveI hsep := IsUnramifiedDVRExtension.residue_separable (A := A) (B := B)
   have hdeg := IsUnramifiedDVRExtension.degree_eq (A := A) (B := B)
-  haveI hfinl : FiniteDimensional k l := finiteDimensional_residueField_of_finite_dvr A B
-  haveI hBH : HenselianLocalRing B := henselian_dvr_extension_of_henselian (A := A) B
+  haveI hfinl : FiniteDimensional k l := finiteDimensional_residueField_of_finite_dvr
+  haveI hBH : HenselianLocalRing B := henselian_dvr_extension_of_henselian (A := A) (B := B)
   obtain ⟨αbar, hαbar_top⟩ := Field.exists_primitive_element k l
   have hαbar_int : IsIntegral k αbar := Algebra.IsIntegral.isIntegral αbar
   set gbar := minpoly k αbar with hgbar_def
@@ -939,11 +961,11 @@ theorem dvr_unramified_monogenicity
   obtain ⟨α, hα_root, _⟩ := HenselianLocalRing.is_henselian gB hgB_monic α₀ heval_mem hderiv_unit
   have hα_aeval : aeval α g = 0 := by
     rwa [aeval_def, ← Polynomial.eval_map]
-  let φ := AdjoinRoot.liftHom g α hα_aeval
-  haveI := adjoinRoot_module_finite_of_monic g hg_monic
-  haveI := adjoinRoot_isDomain_of_irreducible_mod g hg_monic hg_irr
+  let φ := adjoinRootLiftHom g α hα_aeval
+  haveI := adjoinRoot_module_finite_of_monic hg_monic
+  haveI := adjoinRoot_isDomain_of_irreducible_mod hg_monic hg_irr
   have hfinrank : Module.finrank A (AdjoinRoot g) = Module.finrank A B := by
-    rw [finrank_adjoinRoot_of_monic g hg_monic, hg_natdeg]
+    rw [finrank_adjoinRoot_of_monic hg_monic, hg_natdeg]
     have hnd : gbar.natDegree = Module.finrank k l := by
       rw [← IntermediateField.adjoin.finrank hαbar_int, hαbar_top,
         IntermediateField.finrank_top']
@@ -951,11 +973,11 @@ theorem dvr_unramified_monogenicity
   have hsup : LinearMap.range φ.toLinearMap ⊔
     IsLocalRing.maximalIdeal A • ⊤ = ⊤ := by
     exact range_sup_maximalIdeal_smul_eq_top_of_adjoinRoot_liftHom
-      g α hα_aeval hg_monic hg_irr hfinrank
+      (g := g) (α := α) hα_aeval hg_monic hg_irr hfinrank
   have hsurj : Function.Surjective φ :=
-    surjective_of_range_sup_maximalIdeal_smul_eq_top φ hsup
+    surjective_of_range_sup_maximalIdeal_smul_eq_top (φ := φ) hsup
   have hinj : Function.Injective φ :=
-    injective_of_surjective_of_finrank_eq_of_domain φ hfinrank hsurj
+    injective_of_surjective_of_finrank_eq_of_domain (φ := φ) hfinrank hsurj
   exact ⟨g, hg_monic, hg_sep, ⟨(AlgEquiv.ofBijective φ ⟨hinj, hsurj⟩).symm⟩⟩
 
 /--
@@ -975,7 +997,7 @@ theorem adjoinRoot_minpoly_ringEquiv
   Nonempty (AdjoinRoot (minpoly k α) ≃+* l) := by
 -- proof
   haveI : Fact (Irreducible (minpoly k α)) := ⟨minpoly.irreducible hint⟩
-  let φ := AdjoinRoot.liftHom (minpoly k α) α (minpoly.aeval k α)
+  let φ := adjoinRootLiftHom (minpoly k α) α (minpoly.aeval k α)
   have hinj : Function.Injective φ := φ.toRingHom.injective
   have _hfinA : FiniteDimensional k (AdjoinRoot (minpoly k α)) :=
     (AdjoinRoot.powerBasis' (minpoly.monic hint)).finite
@@ -987,7 +1009,7 @@ theorem adjoinRoot_minpoly_ringEquiv
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
       (f := φ.toLinearMap)).mp hinj
   exact ⟨(AlgEquiv.ofBijective φ ⟨hinj, hsurj⟩).toRingEquiv⟩
-section ResidueHelpers
+public section ResidueHelpers
 variable {A : Type*} [CommRing A] [IsLocalRing A]
   {B : Type*} [CommRing B] [IsLocalRing B]
   [Algebra A B] [IsLocalHom (algebraMap A B)]
@@ -995,10 +1017,7 @@ variable {A : Type*} [CommRing A] [IsLocalRing A]
 /--
 [residue_comp_algebraMap_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
-theorem residue_comp_algebraMap_eq
-  [CommRing A]
-  [IsLocalRing A] :
+theorem residue_comp_algebraMap_eq :
 -- imply
   (residue B).comp (algebraMap A B) = (algebraMap (ResidueField A) (ResidueField B)).comp (residue A) := by
 -- proof
@@ -1007,10 +1026,7 @@ theorem residue_comp_algebraMap_eq
 /--
 [residue_aeval_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem residue_aeval_eq
-  [CommRing A]
-  [IsLocalRing A]
   {p : A[X]}
   {b : B} :
 -- imply
@@ -1022,18 +1038,15 @@ theorem residue_aeval_eq
 /--
 [adjoin_residue_top_of_adjoin_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoin_residue_top_of_adjoin_top
-  [CommRing A]
-  [IsLocalRing A]
   {α : B}
 -- given
   (htop : Algebra.adjoin A ({α} : Set B) = ⊤) :
 -- imply
   Algebra.adjoin (ResidueField A) ({residue B α} : Set (ResidueField B)) = ⊤ := by
 -- proof
-  rw [eq_top_iff]
-  intro x _
+  rw [Algebra.eq_top_iff]
+  intro x
   obtain ⟨b, rfl⟩ := residue_surjective x
   have hb : b ∈ Algebra.adjoin A ({α} : Set B) := htop ▸ Algebra.mem_top
   rw [Algebra.adjoin_singleton_eq_range_aeval] at hb ⊢
@@ -1042,7 +1055,7 @@ theorem adjoin_residue_top_of_adjoin_top
   rw [residue_aeval_eq]
   exact ⟨p.map (residue A), rfl⟩
 end ResidueHelpers
-section ResidueFieldFunctorFullFaithfulness
+public section ResidueFieldFunctorFullFaithfulness
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [HenselianLocalRing A]
 variable {B₁ : Type*} [CommRing B₁] [IsDomain B₁] [IsDiscreteValuationRing B₁]
@@ -1055,17 +1068,7 @@ variable {B₂ : Type*} [CommRing B₂] [IsDomain B₂] [IsDiscreteValuationRing
 /--
 [dvr_extension_henselian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem dvr_extension_henselian
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  [CommRing B₁]
-  [IsDomain B₁]
-  [IsDiscreteValuationRing B₁]
-  [CommRing B₂]
-  [IsDomain B₂]
-  [IsDiscreteValuationRing B₂]
   {B : Type*}
   [CommRing B]
   [IsDomain B]
@@ -1086,24 +1089,14 @@ theorem dvr_extension_henselian
 /--
 [residueFieldFunctor_full_faithfulness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem residueFieldFunctor_full_faithfulness
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  [CommRing B₁]
-  [IsDomain B₁]
-  [IsDiscreteValuationRing B₁]
-  [CommRing B₂]
-  [IsDomain B₂]
-  [IsDiscreteValuationRing B₂]
   [IsUnramifiedDVRExtension A B₁]
   [IsUnramifiedDVRExtension A B₂] :
 -- imply
   Function.Bijective (residueFieldFunctorAlg (A := A) (B₁ := B₁) (B₂ := B₂)) := by
 -- proof
-  obtain ⟨g, hg_monic, hg_sep, ⟨iso⟩⟩ := dvr_unramified_monogenicity A B₁
-  haveI : HenselianLocalRing B₂ := dvr_extension_henselian B₂
+  obtain ⟨g, hg_monic, hg_sep, ⟨iso⟩⟩ := dvr_unramified_monogenicity (A := A) (B := B₁)
+  haveI : HenselianLocalRing B₂ := dvr_extension_henselian (B := B₂)
   set g' := g.map (algebraMap A B₂) with hg'_def
   have hg'_monic : g'.Monic := hg_monic.map (algebraMap A B₂)
   have hg'_sep : (g'.map (residue B₂)).Separable := by
@@ -1131,7 +1124,7 @@ theorem residueFieldFunctor_full_faithfulness
       rw [h2, AlgEquiv.symm_apply_apply]⟩
   set β_bar := residue B₁ α with hβ_bar_def
   have hβ_gen : Algebra.adjoin (ResidueField A) ({β_bar} : Set (ResidueField B₁)) = ⊤ :=
-    adjoin_residue_top_of_adjoin_top α hα_top
+    adjoin_residue_top_of_adjoin_top hα_top
   have h_α_root : aeval α g = 0 := by
     rw [show aeval α g = iso.symm (aeval (AdjoinRoot.root g) g) from
       by simp [hα_def, aeval_algHom_apply]]
@@ -1215,7 +1208,7 @@ theorem residueFieldFunctor_full_faithfulness
       have := hb₀_root
       simp only [Polynomial.IsRoot, hg'_def, Polynomial.eval_map, ← aeval_def] at this
       exact this
-    let ψ : AdjoinRoot g →ₐ[A] B₂ := AdjoinRoot.liftHom g b₀ hb₀_aeval
+    let ψ : AdjoinRoot g →ₐ[A] B₂ := adjoinRootLiftHom g b₀ hb₀_aeval
     let φ : B₁ →ₐ[A] B₂ := ψ.comp iso.toAlgHom
     refine ⟨φ, ?_⟩
     apply AlgHom.ext_of_adjoin_eq_top hβ_gen
@@ -1229,8 +1222,8 @@ theorem residueFieldFunctor_full_faithfulness
     show residue B₂ (ψ (iso α)) = f β_bar
     rw [show iso α = AdjoinRoot.root g from by simp [hα_def]]
     show residue B₂ (ψ (AdjoinRoot.root g)) = f β_bar
-    have : ψ (AdjoinRoot.root g) = b₀ :=
-      AdjoinRoot.liftHom_root (f := g) (a := b₀) (hfx := hb₀_aeval)
+    have : ψ (AdjoinRoot.root g) = b₀ := by
+      simpa [ψ, adjoinRootLiftHom]
     rw [this, hb₀_res]
 end ResidueFieldFunctorFullFaithfulness
 section ResidueFieldFunctorEssentialSurjectivity
@@ -1242,10 +1235,6 @@ variable {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 -/
 @[path]
 theorem residueFieldFunctor_essential_surjectivity
-  {A : Type}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
   {l : Type}
   [Field l]
   [Algebra (ResidueField A) l]
@@ -1261,9 +1250,9 @@ theorem residueFieldFunctor_essential_surjectivity
   have hgbar_sep : (minpoly (ResidueField A) α).Separable :=
     (Algebra.IsSeparable.isSeparable' α : IsSeparable (ResidueField A) α)
   obtain ⟨g, _, _, hID, hDVR, hLH, hMF, hAlg, hFD, hSep, ⟨e1⟩⟩ :=
-    adjoinRoot_dvr_of_irreducible_lift A (minpoly (ResidueField A) α)
+    adjoinRoot_dvr_of_irreducible_lift (gbar := minpoly (ResidueField A) α)
       hgbar_monic hgbar_irred hgbar_sep
-  obtain ⟨e2⟩ := adjoinRoot_minpoly_ringEquiv α hα hint
+  obtain ⟨e2⟩ := adjoinRoot_minpoly_ringEquiv (α := α) hα hint
   exact ⟨AdjoinRoot g, inferInstance, hID, hDVR, inferInstance, hLH, hMF,
     hAlg, hFD, hSep, ⟨e1.trans e2⟩⟩
 end ResidueFieldFunctorEssentialSurjectivity
@@ -1282,15 +1271,6 @@ variable {B₂ : Type*} [CommRing B₂] [IsDomain B₂] [IsDiscreteValuationRing
 -/
 @[path]
 theorem residueFieldFunctor_injectivity
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  [CommRing B₁]
-  [IsDomain B₁]
-  [IsDiscreteValuationRing B₁]
-  [CommRing B₂]
-  [IsDomain B₂]
-  [IsDiscreteValuationRing B₂]
   [IsUnramifiedDVRExtension A B₁]
   [IsUnramifiedDVRExtension A B₂]
   {e : ResidueField B₁ ≃ₐ[ResidueField A] ResidueField B₂} :
@@ -1381,26 +1361,14 @@ variable {B₂ : Type} [CommRing B₂] [IsDomain B₂] [IsDiscreteValuationRing 
 -/
 @[path]
 theorem residueFieldFunctor_isEquivalence
-  {A : Type}
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  {B₁ : Type}
-  [CommRing B₁]
-  [IsDomain B₁]
-  [IsDiscreteValuationRing B₁]
-  {B₂ : Type}
-  [CommRing B₂]
-  [IsDomain B₂]
-  [IsDiscreteValuationRing B₂]
   [IsUnramifiedDVRExtension A B₁]
   [IsUnramifiedDVRExtension A B₂] :
 -- imply
   (Function.Bijective (residueFieldFunctorAlg (A := A) (B₁ := B₁) (B₂ := B₂))) ∧ (∀ (l : Type) [Field l] [Algebra (ResidueField A) l] [FiniteDimensional (ResidueField A) l] [Algebra.IsSeparable (ResidueField A) l], ∃ (B : Type) (_ : CommRing B) (_ : IsDomain B) (_ : IsDiscreteValuationRing B) (_ : Algebra A B) (_ : IsLocalHom (algebraMap A B)) (_ : Module.Finite A B), ∃ (hAlg : Algebra (ResidueField A) (ResidueField B)) (_ : @FiniteDimensional (ResidueField A) (ResidueField B) _ _ hAlg.toModule) (_ : @Algebra.IsSeparable (ResidueField A) (ResidueField B) _ _ hAlg), Nonempty (ResidueField B ≃+* l)) ∧ (∀ (_ : ResidueField B₁ ≃ₐ[ResidueField A] ResidueField B₂), Nonempty (B₁ ≃ₐ[A] B₂)) :=
 -- proof
   ⟨residueFieldFunctor_full_faithfulness,
-    fun l => residueFieldFunctor_essential_surjectivity l,
-    residueFieldFunctor_injectivity⟩
+    fun l => residueFieldFunctor_essential_surjectivity (l := l),
+    (fun e => residueFieldFunctor_injectivity (e := e))⟩
 end ResidueFieldFunctorEquivalence
 
 /--
@@ -1429,20 +1397,17 @@ private theorem dvr_ker_algebraMap_absurd_eq
 -/
 @[path]
 private theorem algHom_dvr_isLocalHom_eq
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
-  [CommRing B₁]
-  [IsDomain B₁]
-  [IsDiscreteValuationRing B₁]
-  [CommRing B₂]
-  [IsDomain B₂]
-  [IsDiscreteValuationRing B₂]
+  {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+  {B₁ : Type*} [CommRing B₁] [IsDomain B₁] [IsDiscreteValuationRing B₁]
+  [Algebra A B₁] [IsLocalHom (algebraMap A B₁)] [Module.Finite A B₁]
+  {B₂ : Type*} [CommRing B₂] [IsDomain B₂] [IsDiscreteValuationRing B₂]
+  [Algebra A B₂] [IsLocalHom (algebraMap A B₂)] [Module.Finite A B₂]
   {φ : B₁ →ₐ[A] B₂} :
 -- imply
   IsLocalHom φ.toRingHom := by
 -- proof
-  apply algHom_dvr_isLocalHom φ
+  apply algHom_dvr_isLocalHom (A := A) (B₁ := B₁) (B₂ := B₂) φ
 
 
 -- created on 2026-10-23
+

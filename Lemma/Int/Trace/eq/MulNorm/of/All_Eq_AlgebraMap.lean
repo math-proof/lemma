@@ -69,7 +69,7 @@ private lemma deriv_F_smul
   (hd : ∀ x : F, d' (algebraMap F F' x) = algebraMap F F' (d x))
   (c : F) (x : F') :
 -- imply
-  d' (c • x) = c • d' x + (d c) • x := by
+  d' (c • x) = c • d' x + d c • x := by
 -- proof
   rw [Algebra.smul_def, d'.leibniz, hd, smul_eq_mul, smul_eq_mul, ← Algebra.smul_def,
     mul_comm x, ← Algebra.smul_def]
@@ -92,7 +92,7 @@ private lemma leftMulMatrix_deriv
   rw [eq_sub_iff_add_eq]
   ext i j
   have heq : d' h * b j + h * d' (b j) =
-    (∑ k, (d (M k j)) • b k) + ∑ k, (M k j) • d' (b k) := by
+    (∑ k, d M k j • b k) + ∑ k, M k j • d' (b k) := by
     have hleib : d' h * b j + h * d' (b j) = d' (h * b j) := by
       rw [d'.leibniz, smul_eq_mul, smul_eq_mul]
       ring
@@ -110,13 +110,13 @@ private lemma leftMulMatrix_deriv
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finsupp.smul_apply, smul_eq_mul, ← Algebra.leftMulMatrix_eq_repr_mul, mul_comm]
     rfl
-  have hEM : b.repr (∑ k, (M k j) • d' (b k)) i = (E * M) i j := by
+  have hEM : b.repr (∑ k, M k j • d' (b k)) i = (E * M) i j := by
     simp only [map_sum, LinearEquiv.map_smul]
     rw [Finset.sum_apply', Matrix.mul_apply]
     exact Finset.sum_congr rfl fun k _ => by
       rw [Finsupp.smul_apply, smul_eq_mul, mul_comm]
       rfl
-  have hdM : b.repr (∑ k, (d (M k j)) • b k) i = d (M i j) := by
+  have hdM : b.repr (∑ k, d (M k j) • b k) i = d (M i j) := by
     simp only [map_sum, LinearEquiv.map_smul, b.repr_self]
     rw [Finset.sum_apply']
     simp only [Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]

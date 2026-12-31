@@ -3,7 +3,7 @@ public import Mathlib
 public import Abbrev.StatisticalMechanics.Code.Exact3D.Intervals
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Exact3D/Intervals.lean -/
 /-
