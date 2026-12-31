@@ -10,7 +10,7 @@ def apply(A):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     n = 6
     A = Symbol(shape=(n, n), complex=True)
@@ -84,7 +84,7 @@ def prove(Eq):
 
     Eq << Tensor.Dot.of.Eq.left.apply(Eq[-1], AddMatrix(n, 5, 0, -1))
 
-    Eq << Eq[-1].apply(Tensor.Det.of.Eq)
+    Eq << Eq[-1].apply(Matrix.Det.Eq)
 
     Eq << Eq[-1].this.lhs.apply(Tensor.DetDot.eq.MulDetS.trois)
 

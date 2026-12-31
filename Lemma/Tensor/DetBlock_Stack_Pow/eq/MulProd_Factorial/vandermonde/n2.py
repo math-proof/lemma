@@ -13,6 +13,7 @@ def apply(self):
 @prove
 def prove(Eq):
     from Lemma import Finset, Tensor, Nat, Real, Int
+    from Lemma import Matrix as LemmaMatrix
 
     r = Symbol(real=True)
     n = Symbol(integer=True, positive=True)
@@ -75,7 +76,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Mul[Matrix]).apply(Tensor.Mul.eq.Tensor)
 
-    Eq << Tensor.Det.of.Eq.apply(Eq[-1])
+    Eq << LemmaMatrix.Det.Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Tensor.DetDot.eq.MulDetS.trois)
 

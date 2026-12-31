@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, *, simplify=True):
     lhs, rhs = given.of(Equal)
     if simplify:

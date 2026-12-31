@@ -13,7 +13,7 @@ def apply(a, b):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     n = 5
     a, b = Symbol(shape=(n,), complex=True, zero=False)
@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << MulMatrix(n, n - 1, b[n - 2]) @ Eq[-1]
 
-    Eq << Eq[-1].apply(Tensor.Det.of.Eq)
+    Eq << Eq[-1].apply(Matrix.Det.Eq)
     Eq << Eq[-1].this.lhs.apply(Tensor.DetDot.eq.MulDetS.trois)
 
     Eq << Eq[-1].subs(Eq[1])

@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(MatMul).apply(Tensor.DotAppendSHstackS.eq.AppendHstackSAddSDotS)
 
-    Eq << Tensor.Det.of.Eq.apply(Eq[-1])
+    Eq << Matrix.Det.Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Tensor.DetDot.eq.MulPowNeg1Mul)
 

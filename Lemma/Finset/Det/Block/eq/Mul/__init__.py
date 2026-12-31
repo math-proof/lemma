@@ -85,7 +85,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Tensor
+    from Lemma import Finset, Tensor, Matrix
 
     n = Symbol(integer=True, positive=True)
     A = Symbol(shape=(n, n), complex=True)
@@ -115,7 +115,7 @@ def prove(Eq):
 
     Eq << Eq[-4].subs(Eq[-1].reversed)
 
-    Eq << Tensor.Det.of.Eq.apply(Eq[-1])
+    Eq << Matrix.Det.Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Tensor.DetAppendHstackS.eq.MulPowNeg1Mul)
 

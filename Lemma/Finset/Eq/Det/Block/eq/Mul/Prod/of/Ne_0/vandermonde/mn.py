@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Matrix.Stack_Ite_Get.eq.Hstack)
 
-    Eq << Tensor.Det.of.Eq.apply(Eq[-1])
+    Eq << Matrix.Det.Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Finset.DetBlock_Stack_Pow.eq.Mul_Prod.vandermonde.ratio)
 

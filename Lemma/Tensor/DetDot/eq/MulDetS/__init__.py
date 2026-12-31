@@ -10,7 +10,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Nat
+    from Lemma import Tensor, Nat, Matrix
 
     n = Symbol(integer=True, positive=True)
     A, B = Symbol(shape=(n, n), complex=True)
@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << (BlockMatrix([[A, Zeros(n, n)], [Identity(n), B]]) @ BlockMatrix([[Identity(n), -B], [Zeros(n, n), Identity(n)]])).this.apply(Tensor.DotAppendSHstackS.eq.AppendHstackSAddSDotS, deep=True)
 
-    Eq << Tensor.Det.of.Eq.apply(Eq[-1])
+    Eq << Matrix.Det.Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Tensor.DetDot_AppendHstackS.eq.Det)
 

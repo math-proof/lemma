@@ -9,7 +9,7 @@ def apply(n, a):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Tensor, Nat, Set
+    from Lemma import Finset, Bool, Tensor, Nat, Set, Matrix
 
     n = Symbol(integer=True, positive=True, given=False)
     a = Symbol(shape=(oo,), complex=True, zero=False)
@@ -120,7 +120,7 @@ def prove(Eq):
 
     Eq.det_lamda = Eq[-2].subs((Eq[-1] / Eq[-1].rhs.args[0]).reversed)
 
-    Eq << Eq.column_transformation.apply(Tensor.Det.of.Eq)
+    Eq << Eq.column_transformation.apply(Matrix.Det.Eq)
 
     Eq << Eq[-1].this.lhs.apply(Tensor.DetDot.eq.MulDetS.trois)
 
