@@ -3,13 +3,11 @@ import Initialize.Tactic.Attr.Basic
 import Def.NumberTheory.Padics.HilbertSymbol
 
 
-namespace hilbertSymbol
-
 /--
 [eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_one_iff
+private lemma eq_one_iff
   {F : Type*}
   [Field F]
   {a b : Fˣ} :
@@ -22,7 +20,7 @@ lemma eq_one_iff
 [eq_neg_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_neg_one_iff
+private lemma eq_neg_one_iff
   {F : Type*}
   [Field F]
   {a b : Fˣ} :
@@ -35,7 +33,7 @@ lemma eq_neg_one_iff
 [eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_one_or_neg_one
+private lemma eq_one_or_neg_one
   {F : Type*}
   [Field F]
 -- given
@@ -46,15 +44,13 @@ lemma eq_one_or_neg_one
   unfold hilbertSymbol
   split_ifs <;> simp
 
-end hilbertSymbol
 
-namespace padicHilbertSymbol
 
 /--
 [eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_one_iff
+private lemma eq_one_iff
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ} :
@@ -68,7 +64,7 @@ lemma eq_one_iff
 [eq_neg_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_neg_one_iff
+private lemma eq_neg_one_iff
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {a b : ℚ_[p]ˣ} :
@@ -82,7 +78,7 @@ lemma eq_neg_one_iff
 [eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol.lean)
 -/
 @[path]
-lemma eq_one_or_neg_one
+private lemma eq_one_or_neg_one
   {p : ℕ}
   [Fact (Nat.Prime p)]
 -- given
@@ -96,7 +92,7 @@ lemma eq_one_or_neg_one
 [sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol.lean)
 -/
 @[path]
-lemma sq
+private lemma sq
   {p : ℕ}
   [Fact (Nat.Prime p)]
 -- given
@@ -110,7 +106,7 @@ lemma sq
 [ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/HilbertSymbol.lean)
 -/
 @[path]
-lemma ne_zero
+private lemma ne_zero
   {p : ℕ}
   [Fact (Nat.Prime p)]
 -- given
@@ -120,8 +116,13 @@ lemma ne_zero
 -- proof
   rcases eq_one_or_neg_one a b with h | h <;> simp [h]
 
-end padicHilbertSymbol
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-28
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-28
 -- created on 2026-10-20
 -- updated on 2026-10-28

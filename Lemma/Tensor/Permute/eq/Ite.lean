@@ -24,7 +24,7 @@ private lemma main
         ⟨cast (by have h_nat := show (d.toNat : ℤ) = d from (by omega); have h_size := show d.toNat + 1 = (d + 1).toNat from (by omega); simpa only [h_nat, h_size] using congrArg (List.Vector α) (ProdPermute.eq.MulProd_ProdAppend i d.toNat).symm) ((X.data.splitAt i).map fun data => ((⟨data⟩ : Tensor α (s.drop i)).permuteHead (d + 1).toNat).data).flatten⟩
     else
       if h_d : i.val = s.length - 1 then
-        cast (by have h_nat := show -(↑(-d).toNat : ℤ) = d from (by omega); have h_size := show (-d).toNat + 1 = (1 - d).toNat from (by omega); simpa only [h_nat, h_size] using congrArg (Tensor α) (Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h_d (-d).toNat).symm) ((X.permuteTail (1 - d).toNat))
+        cast (by have h_nat := show -(↑(-d).toNat : ℤ) = d from (by omega); have h_size := show (-d).toNat + 1 = (1 - d).toNat from (by omega); simpa only [h_nat, h_size] using congrArg (Tensor α) (Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 h_d (-d).toNat).symm) ((X.permuteTail (1 - d).toNat))
       else
         ⟨cast (by have h_nat := show -(↑(-d).toNat : ℤ) = d from (by omega); have h_size := show (-d).toNat + 1 = (1 - d).toNat from (by omega); simpa only [h_nat, h_size] using congrArg (List.Vector α) (ProdPermute__Neg.eq.MulProd_ProdDrop i (-d).toNat).symm) ((⟨X.data.splitAt (i + 1)⟩ : Tensor (List.Vector α (s.drop (i + 1)).prod) (s.take (i + 1))).permuteTail (1 - d).toNat).data.flatten⟩ := by
 -- proof
@@ -53,7 +53,7 @@ private lemma main
       apply Cast.of.SEq.Eq.left
       ·
         rw [NegSucc.eq.NegCoeAdd_1]
-        rwa [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1]
+        rwa [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1]
       ·
         rw [h_size]
     ·
@@ -89,7 +89,7 @@ private lemma ndarray
               (X := ⟨Function.splitAt X.data i j⟩) (d + 1).toNat).data)⟩
     else
       if h_d : i.val = s.length - 1 then
-        cast (by have h_nat := show -(↑(-d).toNat : ℤ) = d from (by omega); have h_size := show (-d).toNat + 1 = (1 - d).toNat from (by omega); simpa only [h_nat, h_size] using congrArg (NDArray α) (Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h_d (-d).toNat).symm) ((X.permuteTail (1 - d).toNat))
+        cast (by have h_nat := show -(↑(-d).toNat : ℤ) = d from (by omega); have h_size := show (-d).toNat + 1 = (1 - d).toNat from (by omega); simpa only [h_nat, h_size] using congrArg (NDArray α) (Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 h_d (-d).toNat).symm) ((X.permuteTail (1 - d).toNat))
       else
         ⟨cast (by have h_nat := show -(↑(-d).toNat : ℤ) = d from (by omega); have h_size := show (-d).toNat + 1 = (1 - d).toNat from (by omega); simpa only [h_nat, h_size] using congrArg (fun n => Fin n → α) (ProdPermute__Neg.eq.MulProd_ProdDrop i (-d).toNat).symm)
           (Function.flatten
@@ -121,7 +121,7 @@ private lemma ndarray
       apply Cast.of.SEq.Eq.left
       ·
         rw [NegSucc.eq.NegCoeAdd_1]
-        rwa [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1]
+        rwa [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1]
       ·
         rw [h_size]
     ·

@@ -28,7 +28,7 @@
 \author{LiZhi Zhou\\[0.3em]
 \small Project artifact: \url{https://github.com/math-proof/lemma}\\[0.2em]
 \small KV-cache:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice}{Lean~4}}
+\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice\#slide_window}{Lean~4}}
 \date{}
 
 \begin{document}
@@ -325,8 +325,8 @@ Composing with softmax-scale-matmul yields $\rowop$, giving~\eqref{eq:conc}.
 \label{sec:artifact}
 
 The interactive visualization is
-\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice}{the incremental KV-cache lemma}.
-The Lean page displays \texttt{@[path] private lemma main} with ordinary binders \texttt{\{l n d\_z : $\mathbb{N}$\}}, universal hypothesis on $Z(n)$, the \texttt{let} chain \texttt{KT, kT, block}, and conclusion $Z(n+1)\;\XEq\;\operatorname{vstack}(Z(n),\,\operatorname{block})$.
+\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice\#slide_window}{the incremental KV-cache lemma}.
+Theorem~\ref{thm:kv-cache} is the sliding-window recurrence \texttt{slide\_window}. The declaration \texttt{main} covers the full context.
 
 Source: \url{https://github.com/math-proof/lemma} (Lean~4 on \texttt{main}).
 
@@ -334,7 +334,7 @@ Source: \url{https://github.com/math-proof/lemma} (Lean~4 on \texttt{main}).
 \label{sec:deps}
 
 The Lean proof of Theorem~\ref{thm:kv-cache} imports the lemmas shown in
-\href{http://www.lemma.cn/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice}{the caller graph of the main lemma}
+\href{http://www.lemma.cn/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice}{the caller graph of the module}
 (private helpers in the same file omitted).
 
 \section{Discussion and limitations}

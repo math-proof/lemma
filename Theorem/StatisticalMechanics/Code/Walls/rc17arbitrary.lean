@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc10core.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.rc16sliceunion
 public import Theorem.StatisticalMechanics.Code.Walls.rc9core.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc8core.Part2

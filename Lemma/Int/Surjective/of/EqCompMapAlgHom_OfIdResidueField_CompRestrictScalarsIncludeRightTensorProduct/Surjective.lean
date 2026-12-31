@@ -52,7 +52,7 @@ private lemma main
     rw [← AddMonoidAlgebra.sum_coeff_single z]
     refine Submodule.sum_mem _ (fun m _ => ?_)
     show AddMonoidAlgebra.single m (z.coeff m) ∈ maximalIdeal R • (⊤ : Submodule R (AddMonoidAlgebra R M))
-    have h : AddMonoidAlgebra.single m (z.coeff m) = (z.coeff m) • AddMonoidAlgebra.single m (1 : R) := by
+    have h : AddMonoidAlgebra.single m z.coeff m = z.coeff m • AddMonoidAlgebra.single m (1 : R) := by
       rw [AddMonoidAlgebra.smul_single', mul_one]
     rw [h]
     exact Submodule.smul_mem_smul (hcoef m) Submodule.mem_top

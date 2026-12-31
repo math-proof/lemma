@@ -1,18 +1,18 @@
-import Mathlib
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Initialize.Tactic.Attr.Basic
-import Theorem.RingTheory.DedekindDomain.AdicCompletionIntegers
+
+
 open IsDedekindDomain.HeightOneSpectrum
 
 
-namespace IsDedekindDomain.HeightOneSpectrum
 
 /--
 [map_asIdeal_eq_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DedekindDomain/AdicCompletionIntegers.lean)
 -/
 @[path]
-lemma map_asIdeal_eq_maximalIdeal
+private lemma map_asIdeal_eq_maximalIdeal
   [CommRing A] [IsDedekindDomain A] [Field K] [Algebra A K] [IsFractionRing A K]
-  {v : HeightOneSpectrum A} :
+  {v : IsDedekindDomain.HeightOneSpectrum A} :
 -- imply
   Ideal.map (algebraMap A ↥(v.adicCompletionIntegers K)) v.asIdeal =
     IsLocalRing.maximalIdeal ↥(v.adicCompletionIntegers K) := by
@@ -45,9 +45,9 @@ lemma map_asIdeal_eq_maximalIdeal
     intro r hr
     exact hmem r hr
   · have hspan : Ideal.span {(algebraMap A ↥(v.adicCompletionIntegers K)) π} ≤
-    Ideal.map (algebraMap A ↥(v.adicCompletionIntegers K)) v.asIdeal := by
-    rw [Ideal.span_singleton_le_iff_mem]
-    exact Ideal.mem_map_of_mem _ hπmem
+      Ideal.map (algebraMap A ↥(v.adicCompletionIntegers K)) v.asIdeal := by
+      rw [Ideal.span_singleton_le_iff_mem]
+      exact Ideal.mem_map_of_mem _ hπmem
     have hsub : IsLocalRing.maximalIdeal ↥(v.adicCompletionIntegers K) ≤
       Ideal.span {(algebraMap A ↥(v.adicCompletionIntegers K)) π} := by
       intro x hx
@@ -86,8 +86,13 @@ lemma map_asIdeal_eq_maximalIdeal
         exact Ideal.mem_span_singleton'.mpr ⟨u, mul_comm _ _⟩
     exact hsub.trans hspan
 
-end IsDedekindDomain.HeightOneSpectrum
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

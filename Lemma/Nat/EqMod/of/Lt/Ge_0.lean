@@ -1,7 +1,7 @@
 import Lemma.Nat.EqAddMulDiv
-import Lemma.Int.Mul.eq.Zero.of.OrAndSEq_0Ge_0
+import Lemma.Rat.EqMul.OrAndSEq_0Ge
 import Lemma.Nat.Ge.of.Ge.Gt
-open Nat Int
+open Nat Int Rat
 
 
 @[path]
@@ -20,7 +20,7 @@ private lemma main
   suffices k / n * n = 0 by
     rw [this]
     simp
-  apply Mul.eq.Zero.of.OrAndSEq_0Ge_0
+  apply EqMul.OrAndSEq_0Ge
   left
   constructor
   ·

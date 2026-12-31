@@ -2,13 +2,15 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 
 
-namespace MetaMathlibExt
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [meshPatternGeneratingFunction_eq_factorial_mul_prod_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternGeneratingFunction.lean)
 -/
 @[path]
-lemma meshPatternGeneratingFunction_eq_factorial_mul_prod_general
+private lemma meshPatternGeneratingFunction_eq_factorial_mul_prod_general
   [CommSemiring R]
   {P : ℕ → ℕ → R}
   {n k : ℕ}
@@ -49,15 +51,12 @@ lemma meshPatternGeneratingFunction_eq_factorial_mul_prod_general
     rw [hprod, hcast]
     ring
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [meshPatternGeneratingFunction_eq_factorial_mul_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/MeshPatternGeneratingFunction.lean)
 -/
 @[path]
-lemma meshPatternGeneratingFunction_eq_factorial_mul_prod
+private lemma meshPatternGeneratingFunction_eq_factorial_mul_prod
   {P : ℕ → ℕ → ℝ → ℝ}
   {n k : ℕ}
   {x : ℝ}
@@ -72,10 +71,8 @@ lemma meshPatternGeneratingFunction_eq_factorial_mul_prod
         ∏ i ∈ Finset.range (n - k + 1),
           (x + ((k - 1 + i : ℕ) : ℝ)) := by
 -- proof
-  exact meshPatternGeneratingFunction_eq_factorial_mul_prod_general (fun m r => P m r x) n k x
-    hk hnk hbase hstep
-
-end MetaMathlibExt
+  exact meshPatternGeneratingFunction_eq_factorial_mul_prod_general
+    (P := fun m r => P m r x) hk hnk hbase hstep
 
 
 -- created on 2026-10-20

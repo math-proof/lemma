@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.RealAnalysis.code.Derivatives.Taylor
 open Finset BigOperators
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [taylor_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Taylor.lean)
 -/
 @[path]
-lemma taylor_theorem
+private lemma taylor_theorem
   {f : ℝ → ℝ}
   {n : ℕ}
   {x₀ x : ℝ}
@@ -19,9 +22,16 @@ lemma taylor_theorem
 -- imply
   ∃ c ∈ Set.Ioo x₀ x, f x = (∑ k ∈ Finset.range (n + 1), iteratedDerivWithin k f (Set.Icc x₀ x) x₀ / k.factorial * (x - x₀) ^ k) + iteratedDerivWithin (n + 1) f (Set.Icc x₀ x) c / (n + 1).factorial * (x - x₀) ^ (n + 1) := by
 -- proof
-  obtain ⟨c, hc_mem, hc_eq⟩ := taylor_mean_remainder_lagrange hx hf hf'
-  refine ⟨c, hc_mem, ?_⟩
+  obtain ⟨c, hc_mem, hc_eq⟩ :=
+    taylor_mean_remainder_lagrange (f := f) (x := x) (x₀ := x₀) (n := n) hx.ne
+      (by simpa [Set.uIcc_comm, Set.uIcc_of_le hx.le] using hf)
+      (by simpa [Set.uIcc_comm, Set.uIoo_comm, Set.uIcc_of_le hx.le, Set.uIoo_of_le hx.le]
+        using hf')
+  have hc_mem' : c ∈ Set.Ioo x₀ x := by
+    simpa [Set.uIoo_comm, Set.uIoo_of_le hx.le] using hc_mem
+  refine ⟨c, hc_mem', ?_⟩
   rw [taylor_within_apply] at hc_eq
+  simp only [Set.uIcc_of_le hx.le] at hc_eq
   have hsum_eq : (∑ k ∈ Finset.range (n + 1),
     ((↑k.factorial)⁻¹ * (x - x₀) ^ k) • iteratedDerivWithin k f (Set.Icc x₀ x) x₀) =
     (∑ k ∈ Finset.range (n + 1),
@@ -35,7 +45,7 @@ lemma taylor_theorem
 [second_derivative_test_min](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Derivatives/Taylor.lean)
 -/
 @[path]
-lemma second_derivative_test_min
+private lemma second_derivative_test_min
   {f : ℝ → ℝ}
   {x₀ : ℝ}
 -- given

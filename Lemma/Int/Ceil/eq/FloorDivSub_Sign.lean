@@ -4,8 +4,8 @@ import Lemma.Nat.Add.of.Eq.Eq
 import Lemma.Int.FDivAdd.eq.Add1FDiv.Ne_0
 import Lemma.Int.AddFModS.eq.FModNegSign
 import Lemma.Nat.AddMul.eq.MulAdd_1
-import Lemma.Int.Eq_0.of.Mul.eq.Zero.Ne_0
-import Lemma.Int.Eq_Neg.of.Add.eq.Zero
+import Lemma.Int.Eq_0.Ne_0.EqMul
+import Lemma.Int.Eq_Neg.EqAdd
 open Bool Int Nat Rat
 
 
@@ -59,8 +59,8 @@ private lemma main
     simp at this
     have := this.symm
     rw [AddMul.eq.MulAdd_1] at this
-    have := Eq_0.of.Mul.eq.Zero.Ne_0 this h
-    have := Eq_Neg.of.Add.eq.Zero this
+    have := Eq_0.Ne_0.EqMul this h
+    have := Eq_Neg.EqAdd this
     repeat rw [FDiv.eq.FloorDiv (α := α)] at this
     rw [CoeNeg.eq.NegCoe] at this
     rw [DivNeg.eq.NegDiv] at this

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter9.WeightedCertificates
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter9.WeightedCertificates
 open MeasureTheory Real Finset TalagrandWeightedCertificates
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TalagrandWeightedCertificates
 
 /--
 [median_argument](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/WeightedCertificates.lean)
 -/
 @[path]
-lemma median_argument
+private lemma main
   {n : ℕ}
   {Ω : Fin n → Type*}
   {prob_le_m prob_ge_mt prob_le_mt prob_ge_m : ℝ}
@@ -27,11 +28,7 @@ lemma median_argument
   have h2 : prob_ge_mt ≤ 2 * Real.exp (-(t ^ 2) / K ^ 2) := by nlinarith
   have h4 : prob_le_mt ≤ 2 * Real.exp (-(t ^ 2) / K ^ 2) := by nlinarith
   linarith
-/-- Theorem 9.5.14 (Talagrand's inequality with weighted certificates): if $f$ has
-weighted certificates with constant $K$ and $m$ is a median of $f$, then
-$\mu(\{x : |f(x) - m| \geq t\}) \leq 4 e^{-t^2 / K^2}$. -/
-
-end TalagrandWeightedCertificates
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

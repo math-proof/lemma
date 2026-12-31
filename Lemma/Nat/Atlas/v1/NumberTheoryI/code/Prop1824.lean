@@ -4,13 +4,16 @@ import Def.v1.Atlas.NumberTheoryI.code.StieltjesIntegral.Part2
 import Lemma.Nat.Atlas.v1.NumberTheoryI.code.StieltjesIntegral
 
 
-namespace RiemannStieltjes
+open RiemannStieltjes
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [stieltjesSum_linear_integrand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop1824.lean)
 -/
 @[path]
-lemma stieltjesSum_linear_integrand
+private lemma stieltjesSum_linear_integrand
   {a b : ℝ}
   [NormedField 𝕜]
   {PT : TaggedPartition a b}
@@ -22,15 +25,12 @@ lemma stieltjesSum_linear_integrand
 -- proof
   simp only [stieltjesSum, add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum]
 
-end RiemannStieltjes
-
-namespace RiemannStieltjes
 
 /--
 [stieltjesSum_linear_integrator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop1824.lean)
 -/
 @[path]
-lemma stieltjesSum_linear_integrator
+private lemma stieltjesSum_linear_integrator
   {a b : ℝ}
   [NormedField 𝕜]
   {PT : TaggedPartition a b}
@@ -48,15 +48,12 @@ lemma stieltjesSum_linear_integrator
   · exact Finset.sum_congr rfl (fun k _ => by ring)
   · rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
 
-end RiemannStieltjes
-
-namespace RiemannStieltjes
 
 /--
 [norm_linear_combo_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop1824.lean)
 -/
 @[path]
-lemma norm_linear_combo_sub
+private lemma norm_linear_combo_sub
   {_a _b : ℝ}
   [NormedField 𝕜]
   {c₁ c₂ A B S₁ S₂ : 𝕜} :
@@ -70,15 +67,12 @@ lemma norm_linear_combo_sub
     ≤ ‖c₁ * (A - S₁)‖ + ‖c₂ * (B - S₂)‖ := norm_add_le _ _
     _ = ‖c₁‖ * ‖A - S₁‖ + ‖c₂‖ * ‖B - S₂‖ := by rw [norm_mul, norm_mul]
 
-end RiemannStieltjes
-
-namespace RiemannStieltjes
 
 /--
 [eps_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop1824.lean)
 -/
 @[path]
-lemma eps_bound
+private lemma eps_bound
   {_a _b : ℝ}
   [NormedField 𝕜]
   {c₁ c₂ : 𝕜}
@@ -96,15 +90,12 @@ lemma eps_bound
       mul_lt_mul_of_pos_right h (div_pos hε hden)
     _ = ε := mul_div_cancel₀ ε (ne_of_gt hden)
 
-end RiemannStieltjes
-
-namespace RiemannStieltjes
 
 /--
 [refinement_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop1824.lean)
 -/
 @[path]
-lemma refinement_trans
+private lemma refinement_trans
   {a b : ℝ}
   {PT : TaggedPartition a b}
   {R P : IntervalPartition a b}
@@ -119,15 +110,12 @@ lemma refinement_trans
   obtain ⟨i', hi'⟩ := hPT ⟨i, by omega⟩
   exact ⟨i', by rw [hi', hi]⟩
 
-end RiemannStieltjes
-
-namespace RiemannStieltjes
 
 /--
 [abel_summation_tagged_partitions](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Prop1824.lean)
 -/
 @[path]
-lemma abel_summation_tagged_partitions
+private lemma abel_summation_tagged_partitions
   {a b : ℝ}
   [NormedField 𝕜]
   {P : IntervalPartition a b}
@@ -177,8 +165,6 @@ lemma abel_summation_tagged_partitions
     simp only [hh_def, show P.n < P.n + 1 from Nat.lt_succ_iff.mpr le_rfl,
       show 0 < P.n + 1 from Nat.zero_lt_succ P.n, dite_true]
     rw [P.last, P.first]
-
-end RiemannStieltjes
 
 
 -- created on 2026-10-23

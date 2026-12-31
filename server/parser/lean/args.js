@@ -32,6 +32,16 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     static { this.register(); }
 
     static input_priority = 80; // exp x ^ n where exp x evaluates first
+
+    // Qualified calls take their indented arguments before a trailing infix binds.
+    static continueQualifiedCall(parent, head, indent, newlineCount) {
+        const app = head instanceof LeanArgsSpaceSeparated ? head : null;
+        if (!((app ? app.args[0] : head) instanceof L.LeanProperty)) return null;
+        const arg = new L.LeanCaret(indent, head.level).stampFollowingLine(newlineCount - 1);
+        if (app) app.push(arg);
+        else parent.replace(head, new LeanArgsSpaceSeparated([head, arg], head.indent, head.level));
+        return arg;
+    }
     constructor(args, indent, level, parent = null) {
         super(args, indent, level, parent);
         this.cache = null;
@@ -1577,14 +1587,8 @@ export class LeanArgsNewLineSeparated extends LeanArgs {
             // A qualified function on its own RHS line takes the indented
             // parenthesized operands before a trailing infix operator binds.
             if (this.parent instanceof L.LeanAssign && this.args.length === 1 && next === '(') {
-                const head = this.args[0];
-                const app = head instanceof LeanArgsSpaceSeparated ? head : null;
-                if ((app ? app.args[0] : head) instanceof L.LeanProperty) {
-                    const c = new L.LeanCaret(indent, caret.level).stampFollowingLine(newline_count - 1);
-                    if (app) app.push(c);
-                    else this.replace(head, new LeanArgsSpaceSeparated([head, c], head.indent, head.level));
-                    return c;
-                }
+                const arg = LeanArgsSpaceSeparated.continueQualifiedCall(this, this.args[0], indent, newline_count);
+                if (arg) return arg;
             }
             // Multiline app already has ≥2 lines: next indented line is another arg,
             // not nested under a bare Property/Parenthesis (e.g. `(x).isLt` then more args).

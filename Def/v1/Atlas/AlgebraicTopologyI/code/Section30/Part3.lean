@@ -20,7 +20,7 @@ public import Instance.IsManifold.ModelWithCornersSelfRealEuclideanSpace_Fin2.T0
 open Matrix
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section30.lean -/
 /-

@@ -1,5 +1,5 @@
 import Theorem.Data.Set.Sets
-import Lemma.Int.LeNegS.of.Ge
+import Lemma.Int.LeNegS.Ge
 import Lemma.Int.LtNegS.Gt
 open Int
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   -x ∈ Ico (-b) (-a) :=
 -- proof
-  ⟨LeNegS.of.Ge h.right, LtNegS.Gt h.left⟩
+  ⟨LeNegS.Ge h.right, LtNegS.Gt h.left⟩
 
 
 -- created on 2025-10-01

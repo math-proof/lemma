@@ -35,7 +35,7 @@ noncomputable def lpReplicaProfileOrbitBaseWeight
         Nat.factorial (q e)
 
 
-noncomputable def lpReplicaProfileOrbitMultiplicity
+@[expose] noncomputable def lpReplicaProfileOrbitMultiplicity
     (G : SimpleGraph V) (sites : I -> V)
     (q m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) : Nat :=
   ∏ e ∈ lpReplicaCurrentEdgeOrbitStrictReps G sites,

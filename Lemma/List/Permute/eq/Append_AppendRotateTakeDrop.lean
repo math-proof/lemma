@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
 public import Lemma.List.LengthDrop.eq.SubLength
-public import Lemma.List.Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0
+public import Lemma.List.Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0
 public import Lemma.List.SliceDrop.eq.Slice_AddS
 open List Nat
 public section
@@ -21,7 +21,7 @@ private lemma main
   have h_i := Sub.gt.Zero.of.Gt h_i
   have h_length := LengthDrop.eq.SubLength s i
   rw [← h_length] at h_i
-  have := Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0 h_i d
+  have := Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0 h_i d
   rw [← this]
   unfold List.permute
   simp

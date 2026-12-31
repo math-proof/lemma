@@ -7,6 +7,9 @@ public import Def.ListChar.ListChar
 /--
 Module-name tokens for an `mp.left` / `mp.right` projection.
 
+Compact paths `Section.LHS.is.A.et.B` project to `Section.A.LHS` or
+`Section.B.LHS`. Extra premises follow LHS. An explicit `of` stays before LHS.
+
 Given source tokens `[Section, LHS, "is", T1, T2]` (a biconditional whose right-hand
 side is a conjunction `T1 ∧ T2`), `List.mp` produces
 `[Section, T1, T2, "of", LHS]`. Then:
@@ -21,7 +24,7 @@ When `T1 = T2` both targets coincide, so a `.fst` / `.snd` suffix is appended.
 def List.mpProjTokens (tokens : List String) (left : Bool) : List String :=
   if let [ns, lhs, "is", a, "et", b] := tokens.take 6 then
     let rest := tokens.drop 6
-    let sep := if rest.isEmpty || rest.head? == some "of" then ["of"] else []
+    let sep := if rest.head? == some "of" then ["of"] else []
     [ns, if left then a else b] ++ sep ++ [lhs] ++ rest.drop sep.length
   else
   let mpTokens := (if tokens.contains "of" then tokens else tokens ++ ["of"]).mp

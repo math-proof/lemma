@@ -4,7 +4,7 @@ public import Abbrev.Analysis.Section_7_2.Part5
 public import Theorem.Analysis.Section_7_3
 public import Abbrev.Analysis.Section_7_4
 public import Theorem.Analysis.Section_8_1.Part4
-public import Abbrev.Analysis.Section_8_2.Part2
+public import Abbrev.Chapter8.Real.Function_Real
 
 
 public section

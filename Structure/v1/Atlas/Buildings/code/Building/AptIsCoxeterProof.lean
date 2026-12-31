@@ -12,7 +12,7 @@ module
 
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
 public import Lemma.Finset.Any_AndAllS_ImpIsMaximal.IsMaximal.In_Faces.In_Apartments
-public import Lemma.List.All.of.All.IsChain.Ne
+public import Lemma.List.All.All_Imp_Imp.IsChain.Ne
 public import Lemma.Nat.NotChamberAdjacent
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2

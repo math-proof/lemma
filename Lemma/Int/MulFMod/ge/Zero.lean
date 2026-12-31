@@ -1,5 +1,5 @@
-import Lemma.Int.MulFMod.ge.Zero.of.Gt_0
-import Lemma.Int.MulFMod.ge.Zero.of.Lt_0
+import Lemma.Int.Le0MulFmod.Gt_0
+import Lemma.Int.Le0MulFmod.Lt_0
 import Lemma.Nat.Eq.of.NotLt.NotGt
 open Int Nat
 
@@ -11,9 +11,9 @@ private lemma main
   n.fmod d * d ≥ 0 := by
 -- proof
   by_cases h : d > 0
-  apply MulFMod.ge.Zero.of.Gt_0 h
+  apply Le0MulFmod.Gt_0 h
   by_cases h' : d < 0
-  apply MulFMod.ge.Zero.of.Lt_0 h'
+  apply Le0MulFmod.Lt_0 h'
   have := Eq.of.NotLt.NotGt h' h
   rw [this]
   simp

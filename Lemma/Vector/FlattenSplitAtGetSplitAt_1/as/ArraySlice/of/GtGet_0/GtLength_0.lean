@@ -13,7 +13,7 @@ private lemma main
   (v : List.Vector α s.prod)
   (d : ℕ) :
 -- imply
-  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
+  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   ((v.splitAt 1)[i].splitAt d).flatten ≃ v.array_slice (i * s.tail.prod) s.tail.prod := by
 -- proof
   intro h_i
@@ -31,7 +31,7 @@ private lemma Fun
   (v : Fin s.prod → α)
   (d : ℕ) :
 -- imply
-  have : i < (s.take 1).prod := by simpa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s] using h_i
+  have : i < (s.take 1).prod := by simpa [ProdTake_1.eq.Get_0.GtLength_0 h_s] using h_i
   Function.flatten ((v.splitAt 1)[i].splitAt d) ＝
     (v.array_slice (i * s.tail.prod) s.tail.prod) := by
 -- proof

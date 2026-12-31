@@ -1,15 +1,16 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+
+
 open SimpleGraph Finset
 
 
-namespace HighGirthChromatic
 
 /--
 [induce_compl_no_short_cycles](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/HighGirthChromatic.lean)
 -/
 @[path]
-lemma induce_compl_no_short_cycles
+private lemma induce_compl_no_short_cycles
   {n : ℕ}
   {G : SimpleGraph (Fin n)}
   [DecidableRel G.Adj]
@@ -35,16 +36,20 @@ lemma induce_compl_no_short_cycles
     have hι_eq : ι.toHom y = (y : Fin n) := by
       show ι y = (y : Fin n)
       simp only [ι, Embedding.comap, RelEmbedding.coe_mk, Function.Embedding.subtype_apply]
-    rwa [hι_eq]
+    rw [hι_eq]
+    exact y.2
   have hunotS : u ∉ S := by
     simp only [T, Finset.coe_sdiff, Finset.coe_univ, Set.mem_diff, Set.mem_univ,
       true_and, Finset.mem_coe] at huT
     exact huT
   exact hunotS hu_S
-/-- The probabilistic step of Erdős' construction: for every $k$ and every $g > 2$, there
+/- The probabilistic step of Erdős' construction: for every $k$ and every $g > 2$, there
 is a finite graph $G$ that is not $k$-colorable and has girth greater than $g$. -/
 
-end HighGirthChromatic
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

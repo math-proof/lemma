@@ -2,13 +2,16 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 
 
-namespace DirichletCharacter
+open DirichletCharacter
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [conductor_eq_of_isPrimitive_changeLevel](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/PrimitiveUniqueness.lean)
 -/
 @[path]
-lemma conductor_eq_of_isPrimitive_changeLevel
+private lemma conductor_eq_of_isPrimitive_changeLevel
   [CommMonoidWithZero R]
   {n : ℕ} [NeZero n]
   {d : ℕ}
@@ -26,15 +29,12 @@ lemma conductor_eq_of_isPrimitive_changeLevel
   rw [h] at hcond
   exact hprim'.symm.trans hcond.symm
 
-end DirichletCharacter
-
-namespace DirichletCharacter
 
 /--
 [eq_primitiveCharacter_of_changeLevel_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/PrimitiveUniqueness.lean)
 -/
 @[path]
-lemma eq_primitiveCharacter_of_changeLevel_eq
+private lemma eq_primitiveCharacter_of_changeLevel_eq
   [CommMonoidWithZero R]
   {n : ℕ} [NeZero n]
   {d : ℕ}
@@ -54,15 +54,12 @@ lemma eq_primitiveCharacter_of_changeLevel_eq
     rw [h, hcanon]
   exact changeLevel_injective hd heq
 
-end DirichletCharacter
-
-namespace DirichletCharacter
 
 /--
 [primitiveCharacter_isPrimitive_and_unique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/PrimitiveUniqueness.lean)
 -/
 @[path]
-lemma primitiveCharacter_isPrimitive_and_unique
+private lemma primitiveCharacter_isPrimitive_and_unique
   [CommMonoidWithZero R]
   {n : ℕ} [NeZero n]
   {χ : DirichletCharacter R n} :
@@ -77,8 +74,6 @@ lemma primitiveCharacter_isPrimitive_and_unique
     fun d χ' hprim hd h => ?_⟩
   have hlev := conductor_eq_of_isPrimitive_changeLevel χ hprim hd h
   exact ⟨hlev, eq_primitiveCharacter_of_changeLevel_eq χ hlev hd h⟩
-
-end DirichletCharacter
 
 
 -- created on 2026-10-20

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Mathlib.Topology.Instances.Irrational
 public import Theorem.Analysis.Section_11_6
-public import Abbrev.Analysis.Section_11_8.Part6
+public import Abbrev.Chapter11.Real.FunctionRealS.BoundedInterval.FunctionRealS
 set_option doc.verso.suggestions false
 
 

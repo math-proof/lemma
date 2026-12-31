@@ -45,7 +45,7 @@ private lemma main
     have hδ := LogPos.exp_log_eq_abs hδ
     simp [show LogPos.exp (Log.log (δ : ℝ*)) = Exp.exp (Log.log (δ : ℝ*)) by rfl] at hδ
     simp [hδ]
-    rw [Int.EqAbs.of.Gt_0]
+    rw [Int.EqAbs.Gt_0]
     simpa
   ·
     intro δ

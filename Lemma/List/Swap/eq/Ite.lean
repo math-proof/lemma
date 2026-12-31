@@ -21,10 +21,10 @@ private lemma of_Lt
 -- proof
   have h_i : i < s.length := Lt.of.Lt.Lt h_ij h_j
   rw [List.swap_eq_of_lt h_i h_j]
-  rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by simpa [LengthSet.eq.Length])]
+  rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by simpa [LengthSet.eq.Length])]
   rw [DropSet.eq.Drop.of.Lt (by linarith)]
   rw [TakeSet.eq.SetTake.of.Lt h_ij]
-  rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by simp; omega)]
+  rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by simp; omega)]
   rw [TakeTake.eq.Take.of.Ge (Le.of.Lt h_ij)]
   rw [← Slice.eq.DropTake]
 

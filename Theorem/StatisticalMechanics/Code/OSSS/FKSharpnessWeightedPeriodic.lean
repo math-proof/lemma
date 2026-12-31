@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeighted
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre.Part4

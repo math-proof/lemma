@@ -1,5 +1,5 @@
 import Lemma.List.Get.dvd.ProdTake.of.GtLength
-import Lemma.Nat.Dvd_Mul.of.Dvd
+import Lemma.Nat.Dvd_Mul.Dvd
 open List Nat
 
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   s[i] ∣ n * (s.take (i + 1)).prod := by
 -- proof
-  apply Dvd_Mul.of.Dvd
+  apply Dvd_Mul.Dvd
   apply Get.dvd.ProdTake.of.GtLength h
 
 

@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.Lec19GradedQuotient
 open DirectSum BigOperators
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [initialForm_nonZeroDivisor_intersection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec19GradedQuotient.lean)
 -/
 @[path]
-lemma initialForm_nonZeroDivisor_intersection
+private lemma initialForm_nonZeroDivisor_intersection
   [CommRing A]
   {m : Ideal A}
   {a : A}
@@ -37,7 +40,7 @@ lemma initialForm_nonZeroDivisor_intersection
 [lemma32_graded_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec19GradedQuotient.lean)
 -/
 @[path]
-lemma lemma32_graded_quotient
+private lemma lemma32_graded_quotient
   [CommRing A]
   {m : Ideal A}
   {a : A}
@@ -56,7 +59,8 @@ lemma lemma32_graded_quotient
   constructor
   ·
     rintro ⟨⟨c, rfl⟩, hx⟩
-    exact ⟨c, initialForm_nonZeroDivisor_intersection m a p hnd n hn c hx, rfl⟩
+    exact ⟨c, initialForm_nonZeroDivisor_intersection (a := a) (p := p) (n := n) (c := c)
+      hnd hn hx, rfl⟩
   ·
     rintro ⟨c, hc, rfl⟩
     refine ⟨⟨c, rfl⟩, ?_⟩

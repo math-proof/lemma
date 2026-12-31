@@ -44,7 +44,7 @@ private theorem roth_abs_eval₂_le_l1_h {m : ℕ} (P : MvPolynomial (Fin m) ℤ
       norm_cast
 
 
-private theorem AbsCoeffRothTranslate.le.MulMulPow4SumRothMvL1Prod_PowMax.of.RothMvIndex
+private theorem AbsCoeffRothTranslate.le.MulMulPow4_RothMvL1_Prod_PowMax_Abs.RothMvIndex.MvPolynomialFin_Int
   {m : ℕ}
   (P : MvPolynomial (Fin m) ℤ) (x : Fin m → ℝ) (r : Fin m → ℕ)
   (hP : rothDegreeBound P r) (i l : RothMvIndex m) :
@@ -214,7 +214,7 @@ private theorem main
     intro l hl
     have hcoeff : |R.coeff l| ≤ C := by
       dsimp [R, Pi, PR, C]
-      exact AbsCoeffRothTranslate.le.MulMulPow4SumRothMvL1Prod_PowMax.of.RothMvIndex
+      exact AbsCoeffRothTranslate.le.MulMulPow4_RothMvL1_Prod_PowMax_Abs.RothMvIndex.MvPolynomialFin_Int
         P x r hP i l
     have hweight : T - rothMvWeight r i ≤ rothMvWeight r l := by
       have hv := MvPolynomial.RothMvVanishesBelowRothMvHasse.RothMvIndex hvan i

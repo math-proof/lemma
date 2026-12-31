@@ -76,8 +76,8 @@ private lemma injective_block_of_injective_sq_sub_mul'
   have h0 : c • z₀ + A z₁ = 0 := congrArg Prod.fst hz
   have h1 : B z₀ + c • z₁ = 0 := congrArg Prod.snd hz
   have hz₀ : (c ^ 2 • (1 : Module.End R W) - A * B) z₀ = 0 := by
-    have e1 : c • z₁ = -(B z₀) := eq_neg_of_add_eq_zero_right h1
-    have e2 : c • (c • z₀) = -(A (c • z₁)) := by rw [map_smul, ← smul_neg, ← eq_neg_of_add_eq_zero_left h0]
+    have e1 : c • z₁ = -B z₀ := eq_neg_of_add_eq_zero_right h1
+    have e2 : c • (c • z₀) = -A (c • z₁) := by rw [map_smul, ← smul_neg, ← eq_neg_of_add_eq_zero_left h0]
     rw [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, Module.End.mul_apply, pow_two, mul_smul, e2, e1,
       map_neg, neg_neg, sub_self]
   have hz₀' : z₀ = 0 := hinj (by rw [hz₀, map_zero])
@@ -122,7 +122,7 @@ private lemma main
   (hK : Function.Injective (algebraMap ℤ_[p] K))
   (hc : c ≠ 0)
   (hAB : Commute A B)
-  (h : ∀ (v : K ⊗[ℤ_[p]] T) (a b : K), v ≠ 0 → A.baseChange K v = a • v → B.baseChange K v = b • v → a * b ≠ (algebraMap ℤ_[p] K c) ^ 2) :
+  (h : ∀ (v : K ⊗[ℤ_[p]] T) (a b : K), v ≠ 0 → A.baseChange K v = a • v → B.baseChange K v = b • v → a * b ≠ algebraMap ℤ_[p] K c ^ 2) :
 -- imply
   Function.Injective (fun z : T × T => (c • z.1 + A z.2, B z.1 + c • z.2)) := by
 -- proof
@@ -143,7 +143,7 @@ private lemma main
     show A.baseChange K * B.baseChange K = B.baseChange K * A.baseChange K
     rw [← LinearMap.baseChange_mul, ← LinearMap.baseChange_mul, hAB.eq]
   have hS : (c ^ 2 • (1 : Module.End ℤ_[p] T) - A * B).baseChange K =
-      (algebraMap ℤ_[p] K c) ^ 2 • (1 : Module.End K (K ⊗[ℤ_[p]] T)) - A.baseChange K * B.baseChange K := by
+      algebraMap ℤ_[p] K c ^ 2 • (1 : Module.End K (K ⊗[ℤ_[p]] T)) - A.baseChange K * B.baseChange K := by
     rw [LinearMap.baseChange_sub, LinearMap.baseChange_smul, LinearMap.baseChange_one, LinearMap.baseChange_mul,
       ← algebraMap_smul K (c ^ 2) (1 : Module.End K (K ⊗[ℤ_[p]] T)), map_pow]
   rw [hS]

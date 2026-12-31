@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre
 public import Theorem.StatisticalMechanics.Code.OSSS.CenteredFirstHit
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
@@ -32,7 +34,7 @@ open WiredBoxLocalized
 @[simp] theorem zeroWithinToBoxHom_val (d m R : Nat) (hmR : m <= R)
     (omega : ConfigSpace (Sym2 (Site d)))
     (y : centeredClosedBox (0 : Site d) m) :
-    ((zeroWithinToBoxHom d m R hmR omega y : boxVerts d R) : Site d) = y := rfl
+    ((zeroWithinToBoxHom d m R hmR omega y : boxVerts d R) : Site d) = y := by rfl
 
 @[simp] theorem zeroWithinToBoxHom_origin (d m R : Nat) (hmR : m <= R)
     (omega : ConfigSpace (Sym2 (Site d))) :

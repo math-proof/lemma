@@ -7,13 +7,16 @@ open Fintype (card)
 open scoped BigOperators
 
 
-namespace FourierFF
+open FourierFF
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [fourierChar_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/FourierFF.lean)
 -/
 @[path]
-lemma fourierChar_apply
+private lemma fourierChar_apply
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -25,15 +28,12 @@ lemma fourierChar_apply
 -- proof
   rfl
 
-end FourierFF
-
-namespace FourierFF
 
 /--
 [dft_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/FourierFF.lean)
 -/
 @[path]
-lemma dft_apply
+private lemma dft_apply
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -46,15 +46,12 @@ lemma dft_apply
 -- proof
   simp [dft, fourierChar, dotProd, AddChar.inv_apply]
 
-end FourierFF
-
-namespace FourierFF
 
 /--
 [fourierChar_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/FourierFF.lean)
 -/
 @[path]
-lemma fourierChar_eq_zero_iff
+private lemma fourierChar_eq_zero_iff
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -84,15 +81,12 @@ lemma fourierChar_eq_zero_iff
     exact (hprim hai) key
   · intro ha; subst ha; ext ξ; simp [fourierChar, dotProd]
 
-end FourierFF
-
-namespace FourierFF
 
 /--
 [sum_fourierChar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/FourierFF.lean)
 -/
 @[path]
-lemma sum_fourierChar
+private lemma sum_fourierChar
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -107,17 +101,15 @@ lemma sum_fourierChar
   by_cases ha : a = 0
   · subst ha; simp [fourierChar, dotProd]
   · rw [ite_eq_right ha]
-    exact AddChar.sum_eq_zero_iff_ne_zero.mpr ((fourierChar_eq_zero_iff e he a).not.mpr ha)
+    exact AddChar.sum_eq_zero_iff_ne_zero.mpr
+      ((fourierChar_eq_zero_iff (e := e) (a := a) he).not.mpr ha)
 
-end FourierFF
-
-namespace FourierFF
 
 /--
 [fourier_inversion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/FourierFF.lean)
 -/
 @[path]
-lemma fourier_inversion
+private lemma fourier_inversion
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -151,7 +143,7 @@ lemma fourier_inversion
       AddMonoidHom.coe_mk, ZeroHom.coe_mk]
     congr 1; apply Finset.sum_congr rfl; intros; ring
   simp_rw [step3]
-  simp_rw [sum_fourierChar e he]
+  simp_rw [sum_fourierChar (e := e) he]
   simp only [sub_eq_zero, mul_ite, mul_zero, @eq_comm _ x]
   rw [Finset.sum_ite_eq' Finset.univ x]
   simp only [Finset.mem_univ, ite_true]
@@ -159,8 +151,6 @@ lemma fourier_inversion
     have : 0 < card (Fin d → F) := Fintype.card_pos
     exact_mod_cast this.ne'
   field_simp
-
-end FourierFF
 
 
 -- created on 2026-10-23

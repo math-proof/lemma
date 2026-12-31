@@ -5,13 +5,13 @@ open MeasureTheory ProbabilityTheory Filter KolmogorovThreeSeries
 open KolmogorovThreeSeries
 
 
-namespace KolmogorovThreeSeries
+open KolmogorovThreeSeries
 
 /--
 [ae_tendsto_centered_of_indep_summableVar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma ae_tendsto_centered_of_indep_summableVar
+private lemma ae_tendsto_centered_of_indep_summableVar
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -133,15 +133,13 @@ lemma ae_tendsto_centered_of_indep_summableVar
   have h := ae_tendsto_sum_of_indep_centered_L1bdd hZ_sm hZ_indep hZ_mean hZ_int hR_bdd
   filter_upwards [h] with ω ⟨c, hc⟩
   exact ⟨c, (Filter.tendsto_add_atTop_iff_nat 1).mp hc⟩
-end KolmogorovThreeSeries
 
-namespace KolmogorovThreeSeries
 
 /--
 [ae_eventually_truncation_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma ae_eventually_truncation_eq
+private lemma ae_eventually_truncation_eq
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -160,15 +158,12 @@ lemma ae_eventually_truncation_eq
     have hle : |X n ω| ≤ A := not_lt.mp hn
     simp [hle, mul_one]
 
-end KolmogorovThreeSeries
-
-namespace KolmogorovThreeSeries
 
 /--
 [ae_tendsto_of_ae_eventually_eq_and_ae_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma ae_tendsto_of_ae_eventually_eq_and_ae_tendsto
+private lemma ae_tendsto_of_ae_eventually_eq_and_ae_tendsto
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {f g : ℕ → Ω → ℝ}
@@ -202,15 +197,12 @@ lemma ae_tendsto_of_ae_eventually_eq_and_ae_tendsto
     atTop (nhds L) then h.choose else 0,
     key.mono fun ω hω => by simp only; rw [dif_pos hω]; exact hω.choose_spec⟩
 
-end KolmogorovThreeSeries
-
-namespace KolmogorovThreeSeries
 
 /--
 [ae_tendsto_truncated_of_conditions](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma ae_tendsto_truncated_of_conditions
+private lemma ae_tendsto_truncated_of_conditions
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -247,15 +239,12 @@ lemma ae_tendsto_truncated_of_conditions
     truncatedRV X A i ω) atTop (nhds L) then h.choose else 0,
     key.mono fun ω hω => by simp only; rw [dif_pos hω]; exact hω.choose_spec⟩
 
-end KolmogorovThreeSeries
-
-namespace KolmogorovThreeSeries
 
 /--
 [truncatedRV_eq_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma truncatedRV_eq_comp
+private lemma truncatedRV_eq_comp
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {X : ℕ → Ω → ℝ}
@@ -266,15 +255,13 @@ lemma truncatedRV_eq_comp
 -- proof
   ext ω
   simp only [truncatedRV, Function.comp, Set.indicator, Set.mem_setOf_eq, Pi.one_apply]
-end KolmogorovThreeSeries
 
-namespace KolmogorovThreeSeries
 
 /--
 [measurable_truncation_fun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma measurable_truncation_fun
+private lemma measurable_truncation_fun
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {A : ℝ} :
@@ -284,15 +271,12 @@ lemma measurable_truncation_fun
   measurable_id.mul (Measurable.indicator measurable_one
     (measurableSet_le measurable_norm measurable_const))
 
-end KolmogorovThreeSeries
-
-namespace KolmogorovThreeSeries
 
 /--
 [iIndepFun_truncatedRV](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma iIndepFun_truncatedRV
+private lemma iIndepFun_truncatedRV
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {X : ℕ → Ω → ℝ}
@@ -304,19 +288,18 @@ lemma iIndepFun_truncatedRV
 -- proof
   have heq : (fun n => truncatedRV X A n) = fun n =>
     (fun x => x * Set.indicator {x : ℝ | |x| ≤ A} 1 x) ∘ X n := by
-    funext n; exact truncatedRV_eq_comp X A n
+    funext n; exact truncatedRV_eq_comp (μ := μ) (X := X) (A := A) (n := n)
   rw [heq]
-  exact hX_indep.comp _ (fun _ => measurable_truncation_fun A)
+  exact iIndepFun.comp (β := fun _ => ℝ) (γ := fun _ => ℝ) hX_indep
+    (fun (_ : ℕ) (x : ℝ) => x * Set.indicator {x : ℝ | |x| ≤ A} 1 x)
+    (fun _ => measurable_truncation_fun (Ω := Ω) (μ := μ) (A := A))
 
-end KolmogorovThreeSeries
-
-namespace KolmogorovThreeSeries
 
 /--
 [abs_truncatedRV_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma abs_truncatedRV_le
+private lemma abs_truncatedRV_le
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {X : ℕ → Ω → ℝ}
@@ -333,15 +316,13 @@ lemma abs_truncatedRV_le
   split_ifs with h
   · simp only [mul_one]; exact h
   · simp only [mul_zero, abs_zero]; exact hA
-end KolmogorovThreeSeries
 
-namespace KolmogorovThreeSeries
 
 /--
 [truncated_indicator_eq_of_bdd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma truncated_indicator_eq_of_bdd
+private lemma truncated_indicator_eq_of_bdd
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {Y : ℕ → Ω → ℝ}
@@ -355,15 +336,13 @@ lemma truncated_indicator_eq_of_bdd
   ext ω
   have h : ω ∈ {ω' : Ω | |Y n ω'| ≤ A} := hY_bdd n ω
   simp [Set.indicator_of_mem h]
-end KolmogorovThreeSeries
 
-namespace KolmogorovThreeSeries
 
 /--
 [truncatedRV_eq_of_bdd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma truncatedRV_eq_of_bdd
+private lemma truncatedRV_eq_of_bdd
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {Y : ℕ → Ω → ℝ}
@@ -380,15 +359,12 @@ lemma truncatedRV_eq_of_bdd
   simp [Set.indicator_of_mem h]
 set_option maxHeartbeats 800000 in
 
-end KolmogorovThreeSeries
-
-namespace KolmogorovThreeSeries
 
 /--
 [ae_tendsto_truncatedRV_of_bdd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma ae_tendsto_truncatedRV_of_bdd
+private lemma ae_tendsto_truncatedRV_of_bdd
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {Y : ℕ → Ω → ℝ}
@@ -404,18 +380,16 @@ lemma ae_tendsto_truncatedRV_of_bdd
   have heq : (fun n => (Finset.range n).sum (fun i => truncatedRV Y A i ω)) =
     (fun n => (Finset.range n).sum (fun i => Y i ω)) := by
     ext n
-    exact Finset.sum_congr rfl (fun i _ => congr_fun (truncatedRV_eq_of_bdd hY_bdd i) ω)
+    exact Finset.sum_congr rfl (fun i _ =>
+      congr_fun (truncatedRV_eq_of_bdd (μ := μ) (Y := Y) (A := A) (n := i) hY_bdd) ω)
   rwa [heq]
 
-end KolmogorovThreeSeries
-
-namespace KolmogorovThreeSeries
 
 /--
 [summable_tail_prob_of_ae_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/KolmogorovThreeSeries.lean)
 -/
 @[path]
-lemma summable_tail_prob_of_ae_tendsto
+private lemma summable_tail_prob_of_ae_tendsto
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -473,15 +447,10 @@ lemma summable_tail_prob_of_ae_tendsto
     exact h_ae_not_limsup
   rw [h_freq_zero] at h_limsup
   exact absurd h_limsup (by norm_num)
-end KolmogorovThreeSeries
 open KolmogorovThreeSeries
-/-- **Kolmogorov's three-series theorem.** Let `X₁, X₂, …` be independent random variables
-and fix `A > 0`. Write `Yᵢ = Xᵢ · 1_{|Xᵢ| ≤ A}` for the truncations. Then `∑ Xₙ` converges
-almost surely if and only if all three of the following series converge:
-(1) `∑ₙ P{|Xₙ| > A}`,
-(2) `∑ₙ E[Yₙ]`, and
-(3) `∑ₙ Var(Yₙ)`. -/
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 -- created on 2026-10-23

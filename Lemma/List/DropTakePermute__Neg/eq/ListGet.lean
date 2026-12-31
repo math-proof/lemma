@@ -1,5 +1,5 @@
 import Lemma.List.DropTakePermute__Neg.eq.RotateDropTake
-import Lemma.List.Permute__Neg.of.Ge
+import Lemma.List.Permute.Ge
 import Lemma.List.TakeDrop.eq.DropTake
 import Lemma.List.TakePermute__Neg.eq.ListGet
 import Lemma.Nat.SubAdd.eq.AddSub.of.Ge
@@ -37,7 +37,7 @@ private lemma main
       omega
   else
     simp at h_d
-    rw [Permute__Neg.of.Ge (by omega)]
+    rw [Permute.Ge (by omega)]
     simp [Sub.eq.Zero.of.Lt h_d]
     apply TakePermute__Neg.eq.ListGet
 

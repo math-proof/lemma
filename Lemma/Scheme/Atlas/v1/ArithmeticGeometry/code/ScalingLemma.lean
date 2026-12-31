@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.ArithmeticGeometry.code.ScalingLemma
 open ValuationSubring
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [scaling_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ScalingLemma.lean)
 -/
 @[path]
-lemma scaling_lemma
+private lemma scaling_lemma
   [Field K]
   {A : ValuationSubring K}
   {n : ℕ}
@@ -29,7 +32,7 @@ lemma scaling_lemma
     rw [this]; exact isUnit_one
   | succ m ih =>
     have hx' : ∀ i : Fin (m + 1), (x ∘ Fin.castSucc) i ≠ 0 := fun i => hx _
-    obtain ⟨l, hl, hmem_old, i₀, hunit_old⟩ := ih (x ∘ Fin.castSucc) hx'
+    obtain ⟨l, hl, hmem_old, i₀, hunit_old⟩ := ih (x := x ∘ Fin.castSucc) hx'
     by_cases hlast : l * x (Fin.last (m + 1)) ∈ A
     ·
       have hmem : ∀ i : Fin (m + 2), l * x i ∈ A := fun i =>

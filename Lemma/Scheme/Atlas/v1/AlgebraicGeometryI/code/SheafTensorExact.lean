@@ -4,13 +4,16 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.SheafTensorExact
 open SheafTensorExact
 
 
-namespace SheafTensorExact
+open SheafTensorExact
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [locally_free_isFlat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafTensorExact.lean)
 -/
 @[path]
-lemma locally_free_isFlat
+private lemma locally_free_isFlat
   {R : Type*}
   [CommRing R]
   {M : Type*}
@@ -32,15 +35,12 @@ lemma locally_free_isFlat
     IsLocalization.flat (Localization.Away f) (Submonoid.powers f)
   exact Module.Flat.trans R (Localization.Away f) (LocalizedModule.Away f M)
 
-end SheafTensorExact
-
-namespace SheafTensorExact
 
 /--
 [locally_free_tensor_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafTensorExact.lean)
 -/
 @[path]
-lemma locally_free_tensor_exact
+private lemma locally_free_tensor_exact
   {R : Type*}
   [CommRing R]
   {L : Type*}
@@ -61,18 +61,15 @@ lemma locally_free_tensor_exact
 -- imply
   Function.Exact (f.rTensor L) (g.rTensor L) := by
 -- proof
-  haveI : Module.Flat R L := locally_free_isFlat R L n hlf
+  haveI : Module.Flat R L := locally_free_isFlat (M := L) (n := n) hlf
   exact Module.Flat.rTensor_exact L hex
 
-end SheafTensorExact
-
-namespace SheafTensorExact
 
 /--
 [locally_free_tensor_short_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafTensorExact.lean)
 -/
 @[path]
-lemma locally_free_tensor_short_exact
+private lemma locally_free_tensor_short_exact
   {R : Type*}
   [CommRing R]
   {L : Type*}
@@ -95,20 +92,17 @@ lemma locally_free_tensor_short_exact
 -- imply
   Function.Injective (f.rTensor L) ∧ Function.Exact (f.rTensor L) (g.rTensor L) ∧ Function.Surjective (g.rTensor L) := by
 -- proof
-  haveI : Module.Flat R L := locally_free_isFlat R L n hlf
+  haveI : Module.Flat R L := locally_free_isFlat (M := L) (n := n) hlf
   exact ⟨Module.Flat.rTensor_preserves_injective_linearMap f hinj,
     Module.Flat.rTensor_exact L hex,
     LinearMap.rTensor_surjective L hsurj⟩
 
-end SheafTensorExact
-
-namespace SheafTensorExact
 
 /--
 [locally_free_lTensor_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafTensorExact.lean)
 -/
 @[path]
-lemma locally_free_lTensor_exact
+private lemma locally_free_lTensor_exact
   {R : Type*}
   [CommRing R]
   {L : Type*}
@@ -129,18 +123,15 @@ lemma locally_free_lTensor_exact
 -- imply
   Function.Exact (f.lTensor L) (g.lTensor L) := by
 -- proof
-  haveI : Module.Flat R L := locally_free_isFlat R L n hlf
+  haveI : Module.Flat R L := locally_free_isFlat (M := L) (n := n) hlf
   exact Module.Flat.lTensor_exact L hex
 
-end SheafTensorExact
-
-namespace SheafTensorExact
 
 /--
 [invertible_sheaf_tensor_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafTensorExact.lean)
 -/
 @[path]
-lemma invertible_sheaf_tensor_exact
+private lemma invertible_sheaf_tensor_exact
   {R : Type*}
   [CommRing R]
   {L : Type*}
@@ -160,9 +151,7 @@ lemma invertible_sheaf_tensor_exact
 -- imply
   Function.Exact (f.rTensor L) (g.rTensor L) :=
 -- proof
-  locally_free_tensor_exact R L 1 hlf f g hex
-
-end SheafTensorExact
+  locally_free_tensor_exact (L := L) (n := 1) (f := f) (g := g) hlf hex
 
 
 -- created on 2026-10-23

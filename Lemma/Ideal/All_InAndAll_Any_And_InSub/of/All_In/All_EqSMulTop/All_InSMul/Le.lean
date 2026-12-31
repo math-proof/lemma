@@ -26,7 +26,7 @@ private lemma main
       intro b hb hbP
       apply hinf
       intro g
-      have : g • b = (g • b - b) + b := by abel
+      have : g • b = g • b - b + b := by abel
       rw [this]
       exact P.add_mem (hIP (hb g)) hbP
     ·
@@ -63,7 +63,7 @@ private lemma main
         let Q' : ι := ⟨g⁻¹ • Q.1, g⁻¹ * gsel Q, by show (g⁻¹ * gsel Q) • P = g⁻¹ • Q.1; rw [mul_smul, hgsel Q]⟩
         have h1 : g • r - (g * gsel Q') • s ∈ Q.1 := by
           have := Ideal.smul_mem_pointwise_smul g _ _ (hr Q')
-          have hQ : g • (Q'.1) = Q.1 := by
+          have hQ : g • Q'.1 = Q.1 := by
             change g • (g⁻¹ • Q.1) = Q.1
             rw [smul_inv_smul]
           rwa [hQ, smul_sub, ← mul_smul] at this
@@ -75,7 +75,7 @@ private lemma main
           have := Ideal.smul_mem_pointwise_smul (gsel Q) _ _ (hs _ hstab)
           rwa [smul_sub, smul_smul, mul_inv_cancel_left, hgsel Q] at this
         have h3 := hr Q
-        have : g • r - r = (g • r - (g * gsel Q') • s) + ((g * gsel Q') • s - gsel Q • s) - (r - gsel Q • s) := by
+        have : g • r - r = g • r - (g * gsel Q') • s + ((g * gsel Q') • s - gsel Q • s) - (r - gsel Q • s) := by
           abel
         rw [this]
         apply Q.1.sub_mem (Q.1.add_mem h1 h2) h3
@@ -83,7 +83,7 @@ private lemma main
       let Q₀ : ι := ⟨P, 1, one_smul _ _⟩
       have h1 := hr Q₀
       have h2 : gsel Q₀ • s - s ∈ P := hs _ (hgsel Q₀)
-      have : r - s = (r - gsel Q₀ • s) + (gsel Q₀ • s - s) := by abel
+      have : r - s = r - gsel Q₀ • s + (gsel Q₀ • s - s) := by abel
       rw [this]
       exact P.add_mem h1 h2
 

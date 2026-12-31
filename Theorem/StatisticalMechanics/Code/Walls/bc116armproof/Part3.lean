@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc116armproof.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc116armproof
+import all Def.StatisticalMechanics.Code.Walls.bc114haschild
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc114haschild.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bc101mengergap

@@ -1,4 +1,4 @@
-import Lemma.Int.Eq_Neg.of.Add.eq.Zero
+import Lemma.Int.Eq_Neg.EqAdd
 import Lemma.Nat.Mul.is.Eq.of.Ne_0
 import Lemma.Rat.EqMul_Div.of.Ne_0
 open Int Nat Rat
@@ -21,7 +21,7 @@ private lemma main
     simp
     apply Eq.of.Mul.Ne_0 h
     simp [EqMul_Div.of.Ne_0 h]
-    apply Eq_Neg.of.Add.eq.Zero
+    apply Eq_Neg.EqAdd
     exact h_In.symm
   ·
     intro h_In

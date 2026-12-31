@@ -87,7 +87,7 @@ private lemma main
               rw [Prod.eq.MulProdS s (d + 1)]
               apply AddMul.lt.Mul.of.Lt.Lt _ h_r
               simp [GetInsertIdx.eq.Get.of.Gt.GeLength h_d h_k]
-              simp [ProdTake.eq.MulProdTake.of.GtLength (show d < s.length by omega)]
+              simp [ProdTake_Add_1.eq.MulProdTake.GtLength (show d < s.length by omega)]
               apply AddMul.lt.Mul.of.Lt.Lt _ i.isLt
               rw [LengthSlice.eq.ProdTake.of.GtGet.GtLength (by grind) (by grind)] at h_q
               rwa [TakeInsertIdx.eq.Take.of.Ge (show k ≥ d by omega)] at h_q

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc38sharp
+import all Def.StatisticalMechanics.Code.Walls.gc37hdom.Part3
+import all Def.StatisticalMechanics.Code.Walls.gc15core.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc37hdom.Part4
 public import Def.StatisticalMechanics.Code.Walls.gc38sharp
@@ -171,7 +174,6 @@ theorem gc38_perSuperposition_assembly (β : ℝ) (J : Sym2 V → ℝ) (m : ↥G
     rw [hneg] at hparity
     
     have key := congrArg (fun t => t * c) hparity
-    simp only at key
     linarith [key]
   · rw [if_neg hAm]
     simp only [zero_mul, mul_zero, add_zero, sub_zero]

@@ -11,8 +11,6 @@ public import Mathlib.Topology.Algebra.Group.Compact
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 public import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
-public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part10
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Adeles
 
 
 public section

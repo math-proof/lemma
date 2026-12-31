@@ -1,5 +1,5 @@
 import Lemma.Nat.Lt0Mul.of.Gt_0.Gt_0
-import Lemma.Int.Gt_0.of.Lt_0.Lt_0
+import Lemma.Nat.GtMul.Lt_0.Lt_0
 import Lemma.Nat.Le.of.Eq
 import Lemma.Nat.Le.of.Lt
 import Lemma.Bool.Or.is.NotAndNotS
@@ -46,7 +46,7 @@ private lemma main
   ·
     have := Le.of.Lt ha
     have := h_ab this
-    exact Gt_0.of.Lt_0.Lt_0 ha this
+    exact GtMul.Lt_0.Lt_0 ha this
 
 
 -- created on 2025-03-29

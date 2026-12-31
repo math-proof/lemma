@@ -3,9 +3,9 @@ import Lemma.List.DropEraseIdx.eq.AppendDropTake.of.Ge
 import Lemma.List.DropEraseIdx.eq.Drop.of.Lt
 import Lemma.List.EraseIdxEraseIdx.of.Gt.GtLength
 import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
-import Lemma.List.ProdDropTake.eq.MulProdDropTake.of.Gt.GtLength
-import Lemma.List.ProdEraseIdx.eq.MulProdS.of.Lt
-import Lemma.List.ProdEraseIdxTake.eq.MulProd.of.Gt.GtLength
+import Lemma.List.ProdDropTake_Add_1.eq.MulProdDrop_Add_1Get.Gt.GtLength
+import Lemma.List.ProdEraseIdx.eq.MulProdS.Lt
+import Lemma.List.ProdEraseIdxTake_Add_1.eq.MulProdTake_Sub_1Get.Gt.GtLength
 import Lemma.List.TakeEraseIdx.eq.Take.of.Ge
 import Lemma.Nat.Mod_Mul.eq.AddMul_Mod.of.Lt
 import Lemma.Nat.ValCast.eq.Val.of.Eq
@@ -238,9 +238,9 @@ private lemma main
                   let h_lt : (↑q' * s[k] + ↑j) * (s.drop (k + 1)).prod + ↑r' < (⟨↑↑i, ↑(s.take (↑d + 1)).prod, s[d]⟩ : Slice).length (s.take (↑d + 1)).prod * (s.drop (↑d + 1)).prod := by
                     simp
                     rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength d.isLt i.isLt]
-                    rw [ProdEraseIdx.eq.MulProdS.of.Lt (show ↑d < k + 1 by omega)]
+                    rw [ProdEraseIdx.eq.MulProdS.Lt (show ↑d < k + 1 by omega)]
                     apply AddMul.lt.Mul.of.Lt.Lt _ h_r'
-                    rw [ProdEraseIdxTake.eq.MulProd.of.Gt.GtLength h_k h_d]
+                    rw [ProdEraseIdxTake_Add_1.eq.MulProdTake_Sub_1Get.Gt.GtLength h_k h_d]
                     apply AddMul.lt.Mul.of.Lt.Lt h_q' h_j
                   let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
                   have h_qₑ := qₑ.isLt
@@ -253,8 +253,8 @@ private lemma main
                   rw [GetGetSlice.eq.Get.of.GtGet.GtLength (by grind) (by grind)]
                   rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
                   apply congrArg
-                  simp [ProdDrop.eq.MulProdSDrop.of.Le (show k + 1 ≥ d + 1 by omega) s] at ⊢ h_qₑ_div h_rₑ_mod
-                  rw [ProdDropTake.eq.MulProdDropTake.of.Gt.GtLength h_k h_d] at ⊢ h_qₑ_div h_rₑ_mod
+                  simp [ProdDrop.eq.MulProdSDrop.Le (show k + 1 ≥ d + 1 by omega) s] at ⊢ h_qₑ_div h_rₑ_mod
+                  rw [ProdDropTake_Add_1.eq.MulProdDrop_Add_1Get.Gt.GtLength h_k h_d] at ⊢ h_qₑ_div h_rₑ_mod
                   repeat rw [Div_Mul.eq.DivDiv.comm] at h_qₑ_div
                   rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)] at h_qₑ_div
                   rw [AddAdd.eq.Add_Add] at h_qₑ_div

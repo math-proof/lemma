@@ -4,13 +4,16 @@ import Theorem.v1.Atlas.AlgebraNotes.code.CommutativeAlgebra
 open MvPolynomial Ideal CommutativeAlgebra
 
 
-namespace CommutativeAlgebra
+open CommutativeAlgebra
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [hilbert_nullstellensatz_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/CommutativeAlgebra.lean)
 -/
 @[path]
-lemma hilbert_nullstellensatz_base
+private lemma hilbert_nullstellensatz_base
   {n : ℕ}
   {I : Ideal (MvPolynomial (Fin n) ℂ)} :
 -- imply
@@ -18,15 +21,12 @@ lemma hilbert_nullstellensatz_base
 -- proof
   MvPolynomial.isMaximal_iff_eq_vanishingIdeal_singleton
 
-end CommutativeAlgebra
-
-namespace CommutativeAlgebra
 
 /--
 [vanishingIdeal_singleton_eq_ker_aeval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/CommutativeAlgebra.lean)
 -/
 @[path]
-lemma vanishingIdeal_singleton_eq_ker_aeval
+private lemma vanishingIdeal_singleton_eq_ker_aeval
   {n : ℕ}
   {a : Fin n → ℂ} :
 -- imply
@@ -35,15 +35,12 @@ lemma vanishingIdeal_singleton_eq_ker_aeval
   ext p
   simp [RingHom.mem_ker]
 
-end CommutativeAlgebra
-
-namespace CommutativeAlgebra
 
 /--
 [hilbert_nullstellensatz_weak_ker](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/CommutativeAlgebra.lean)
 -/
 @[path]
-lemma hilbert_nullstellensatz_weak_ker
+private lemma hilbert_nullstellensatz_weak_ker
   {n : ℕ}
   {I : Ideal (MvPolynomial (Fin n) ℂ)} :
 -- imply
@@ -52,19 +49,16 @@ lemma hilbert_nullstellensatz_weak_ker
   rw [hilbert_nullstellensatz_base]
   constructor
   · rintro ⟨a, ha⟩
-    exact ⟨a, ha.trans (vanishingIdeal_singleton_eq_ker_aeval n a)⟩
+    exact ⟨a, ha.trans (vanishingIdeal_singleton_eq_ker_aeval (a := a))⟩
   · rintro ⟨a, ha⟩
-    exact ⟨a, ha.trans (vanishingIdeal_singleton_eq_ker_aeval n a).symm⟩
+    exact ⟨a, ha.trans (vanishingIdeal_singleton_eq_ker_aeval (a := a)).symm⟩
 
-end CommutativeAlgebra
-
-namespace CommutativeAlgebra
 
 /--
 [hilbert_nullstellensatz_weak](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/CommutativeAlgebra.lean)
 -/
 @[path]
-lemma hilbert_nullstellensatz_weak
+private lemma hilbert_nullstellensatz_weak
   {n m : ℕ}
   {P : Fin m → MvPolynomial (Fin n) ℂ}
   {J : Ideal (MvPolynomial (Fin n) ℂ ⧸ Ideal.span (Set.range P))} :
@@ -84,7 +78,9 @@ lemma hilbert_nullstellensatz_weak
         Ideal.comap (Ideal.Quotient.mk (Ideal.span (Set.range P))) J := by
         intro x hx
         rw [Ideal.mem_comap]
-        rwa [Ideal.Quotient.eq_zero_iff_mem.mpr hx]
+        rw [show Ideal.Quotient.mk (Ideal.span (Set.range P)) x = 0 from
+          Ideal.Quotient.eq_zero_iff_mem.mpr hx]
+        exact J.zero_mem
       have hPiV : P i ∈ vanishingIdeal ℂ ({a} : Set (Fin n → ℂ)) := ha ▸ hle hPi
       simp [vanishingIdeal] at hPiV
       exact hPiV
@@ -105,8 +101,6 @@ lemma hilbert_nullstellensatz_weak
       vanishingIdeal ℂ ({a} : Set (Fin n → ℂ)) := by
       rwa [Ideal.mk_ker]
     exact Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective hker
-
-end CommutativeAlgebra
 
 
 -- created on 2026-10-23

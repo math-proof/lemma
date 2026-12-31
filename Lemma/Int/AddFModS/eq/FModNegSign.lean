@@ -4,7 +4,7 @@ import Lemma.Int.FmodSub.eq.FmodNeg.EqFmod
 import Lemma.Int.FModAddMul.eq.FMod
 import Lemma.Int.FModNegSign.eq.Sub_Sign
 import Lemma.Int.EqFmod.Ge0Mul_Add_Sign
-import Lemma.Int.LeSign.of.Gt_0
+import Lemma.Int.LeSign.Gt_0
 import Lemma.Set.MulSubS.le.Zero.of.In_Icc
 import Lemma.Set.FMod.in.IccSign.of.FMod.ne.Zero.Gt_0
 import Lemma.Set.FMod.in.Icc_Sign.of.FMod.ne.Zero.Lt_0

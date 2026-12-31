@@ -13,7 +13,8 @@ public import Mathlib.RingTheory.HahnSeries.Summable
 public import Mathlib.RingTheory.HahnSeries.Valuation
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Theorem.Polynomial.HenselFactorization
-public import Abbrev.FieldTheory.PuiseuxTheorem.Part2
+public import Def.FieldTheory.PuiseuxTheorem.Part3
+public import Abbrev.MetaMathlibExt.ValuationSubringHahnSeriesRat.Type
 
 @[expose] public section
 

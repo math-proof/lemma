@@ -1,4 +1,18 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.LocalizedCrossTree
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodicRepair
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedStrict
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedLocalized
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part2
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedStrict
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedLocalized
 open scoped BigOperators Classical
@@ -87,7 +101,7 @@ theorem weighted_outer_inner_hcov
       (boxActiveEnd_adj d n) (k : Nat) n hk1 hkn 0 (ho (k : Nat) hk1)
       l hl (disc0 (k : Nat)) (hdisc0sup (k : Nat)) (hoB (k : Nat))
       (restrictConfig iota omega)
-    simpa [innerCrossInd, iota] using heval
+    exact heval
   have hJbox : forall e : Sym2 (boxVerts d (2 * n)),
       0 < boxCoupling J (2 * n) e :=
     fun e => hJ (Sym2.map Subtype.val e)
@@ -162,7 +176,7 @@ theorem weighted_outer_inner_hcov_geom
     have hs : 1 <= ∑ j ∈ Finset.range n, conn 0 j := by
       rw [← hconnzero]
       apply Finset.single_le_sum (fun j _ => hconn0 0 j)
-      simpa using hn
+      exact Finset.mem_range.mpr hn
     have hsup := Finset.le_sup'
       (fun x => ∑ j ∈ Finset.range n, conn x j)
       (origin_mem_osssBoxFinset d n)
@@ -332,7 +346,7 @@ theorem weighted_outer_inner_differential_phaseEnvelope
           (8 * weightedPhaseEnvelopeSig d n phaseJ q beta / (n : Real)) <=
       ∑ e, activeBCCov G C (betaParams Jbox beta) q f
         (Lindeberg.coord e) := by
-    simpa [G, C, Jbox, mu, f] using
+    exact
       weighted_outer_inner_hcov_phaseEnvelope d n hn J hJ phase phaseJ
         hsurj hcovPhase q beta hq hbeta
   have hpos : forall omega, 0 < mu omega :=
@@ -358,7 +372,7 @@ theorem weighted_outer_inner_differential_phaseEnvelope
           (1 - Real.exp (-(beta * Jbox e.1)))) *
             activeBCCov G C (betaParams Jbox beta) q f
               (Lindeberg.coord e) := by
-    simpa using hderiv.deriv
+    exact hderiv.deriv
   obtain ⟨cR, hcR, hRusso⟩ :=
     rp_differential_lower_weighted_beta
       (fun e : G.edgeSet => Jbox e.1)
@@ -402,7 +416,7 @@ theorem weighted_outer_inner_differential_phaseEnvelope_uniform
           (8 * weightedPhaseEnvelopeSig d n phaseJ q beta / (n : Real)) <=
       ∑ e, activeBCCov G C (betaParams Jbox beta) q f
         (Lindeberg.coord e) := by
-    simpa [G, C, Jbox, mu, f] using
+    exact
       weighted_outer_inner_hcov_phaseEnvelope d n hn J
         (fun e => hJmin.trans_le (hJlo e)) phase phaseJ
         hsurj hcovPhase q beta hq hbeta
@@ -429,7 +443,7 @@ theorem weighted_outer_inner_differential_phaseEnvelope_uniform
           (1 - Real.exp (-(beta * Jbox e.1)))) *
             activeBCCov G C (betaParams Jbox beta) q f
               (Lindeberg.coord e) := by
-    simpa using hderiv.deriv
+    exact hderiv.deriv
   have hpref : forall e : G.edgeSet,
       Jmin <= Jbox e.1 / (1 - Real.exp (-(beta * Jbox e.1))) := by
     intro e

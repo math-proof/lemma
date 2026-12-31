@@ -1,5 +1,5 @@
-import Lemma.Int.Ge0Mul.of.Le_0.Ge_0
-import Lemma.Int.Le_0.of.Ge_0.Le_0
+import Lemma.Int.LeMul.Ge_0.Le_0
+import Lemma.Int.LeMul.Le_0.Ge_0
 open Int
 
 
@@ -16,9 +16,9 @@ private lemma main
 -- proof
   cases h with
   | inl h =>
-    apply Ge0Mul.of.Le_0.Ge_0 h.left h.right
+    apply LeMul.Ge_0.Le_0 h.left h.right
   | inr h =>
-    apply Le_0.of.Ge_0.Le_0 h.right h.left
+    apply LeMul.Le_0.Ge_0 h.right h.left
 
 
 -- created on 2025-03-29

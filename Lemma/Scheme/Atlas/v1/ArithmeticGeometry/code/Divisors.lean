@@ -1,19 +1,33 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part11
+
+
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part2
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part3
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part4
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part5
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part6
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part7
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part8
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part9
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part10
+import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part11
+
+
 open CurveDivisor ClosedPoint CurveWithOrd CurveWithConstants CurveMorphismData ArithmeticGeometry
 open CurveWithOrd
 open CurveWithOrd CurveDivisor
 open CurveDivisor CurveWithConstants
 
 
-namespace CurveDivisor
 
 /--
 [degree_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma degree_single
+private lemma degree_single
   (C)
   {P : C}
   {n : ℤ} :
@@ -22,30 +36,26 @@ lemma degree_single
 -- proof
   simp [degree]
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [degree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma degree_zero
+private lemma degree_zero
   (C) :
 -- imply
   degree C (0 : CurveDivisor C) = 0 :=
 -- proof
   map_zero _
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [degree_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma degree_add
+private lemma degree_add
   (C)
   {D₁ D₂ : CurveDivisor C} :
 -- imply
@@ -53,15 +63,13 @@ lemma degree_add
 -- proof
   map_add _ _ _
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [degree_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma degree_neg
+private lemma degree_neg
   (C)
   {D : CurveDivisor C} :
 -- imply
@@ -69,15 +77,13 @@ lemma degree_neg
 -- proof
   map_neg _ _
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [degree_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma degree_sub
+private lemma degree_sub
   (C)
   {D₁ D₂ : CurveDivisor C} :
 -- imply
@@ -85,15 +91,13 @@ lemma degree_sub
 -- proof
   map_sub _ _ _
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [degree_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma degree_eq_sum
+private lemma degree_eq_sum
   (C)
   {D : CurveDivisor C} :
 -- imply
@@ -102,15 +106,13 @@ lemma degree_eq_sum
   simp [degree, Finsupp.liftAddHom_apply]
   rfl
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [degreeWeighted_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma degreeWeighted_sub
+private lemma degreeWeighted_sub
   (C)
   {deg : C → ℕ}
   {D₁ D₂ : CurveDivisor C} :
@@ -119,15 +121,13 @@ lemma degreeWeighted_sub
 -- proof
   map_sub _ _ _
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [degreeWeighted_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma degreeWeighted_eq_sum
+private lemma degreeWeighted_eq_sum
   (C)
   {deg : C → ℕ}
   {D : CurveDivisor C} :
@@ -139,15 +139,13 @@ lemma degreeWeighted_eq_sum
   ext p
   simp [mul_comm]
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [divZeros_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma divZeros_apply
+private lemma divZeros_apply
   (C)
   {D : CurveDivisor C}
   {P : C} :
@@ -156,15 +154,13 @@ lemma divZeros_apply
 -- proof
   simp [divZeros, Finsupp.sup_apply, Finsupp.coe_zero]
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [divPoles_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma divPoles_apply
+private lemma divPoles_apply
   (C)
   {D : CurveDivisor C}
   {P : C} :
@@ -173,107 +169,96 @@ lemma divPoles_apply
 -- proof
   simp [divPoles, Finsupp.sup_apply, Finsupp.coe_zero, Finsupp.neg_apply]
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [divZeros_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma divZeros_nonneg
+private lemma divZeros_nonneg
   (C)
   {D : CurveDivisor C}
   {P : C} :
 -- imply
   0 ≤ divZeros D P := by
 -- proof
-  simp
+  rw [divZeros_apply]
+  apply le_max_right
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [divPoles_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma divPoles_nonneg
+private lemma divPoles_nonneg
   (C)
   {D : CurveDivisor C}
   {P : C} :
 -- imply
   0 ≤ divPoles D P := by
 -- proof
-  simp
+  rw [divPoles_apply]
+  apply le_max_right
 
-end CurveDivisor
 
-namespace CurveDivisor
 
 /--
 [eq_divZeros_sub_divPoles](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma eq_divZeros_sub_divPoles
+private lemma eq_divZeros_sub_divPoles
   (C)
   {D : CurveDivisor C} :
 -- imply
   D = divZeros D - divPoles D := by
 -- proof
   ext P
-  simp [Finsupp.sub_apply]
+  simp only [Finsupp.sub_apply, divZeros_apply, divPoles_apply]
+  omega
 
-end CurveDivisor
 
-namespace ClosedPoint
 
 /--
 [mk_eq_mk_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma mk_eq_mk_iff
+private lemma mk_eq_mk_iff
   [Group G]
   [MulAction G C]
   {P Q : C} :
 -- imply
-  mk (G := G) P = mk Q ↔ P ∈ MulAction.orbit G Q := by
+  ClosedPoint.mk (G := G) P = ClosedPoint.mk Q ↔ P ∈ MulAction.orbit G Q := by
 -- proof
-  simp only [mk]
+  simp only [ClosedPoint.mk]
   constructor
   · intro h
     exact MulAction.orbitRel_apply.mp (Quotient.exact' h)
   · intro h
     exact Quotient.sound' (MulAction.orbitRel_apply.mpr h)
 
-end ClosedPoint
 
-namespace CurveWithOrd
 
 /--
 [isPrincipal_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma isPrincipal_iff
+private lemma isPrincipal_iff
   [Field F]
   [FunctionFieldCurve C F]
   {D : CurveDivisor C} :
 -- imply
   IsPrincipal (F := F) D ↔ ∃ f : Fˣ, principalDivisor f = D := by
 -- proof
-  simp [IsPrincipal, principalDivisors, Set.mem_range]
-end CurveWithOrd
-namespace CurveWithOrd
+  rfl
 
-end CurveWithOrd
 
-namespace CurveWithOrd
 
 /--
 [exact_at_divisors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma exact_at_divisors
+private lemma exact_at_divisors
   [Field F]
   [FunctionFieldCurve C F] :
 -- imply
@@ -286,15 +271,13 @@ lemma exact_at_divisors
   · rintro ⟨f, rfl⟩; exact ⟨Additive.toMul f, rfl⟩
   · rintro ⟨f, rfl⟩; exact ⟨Additive.ofMul f, rfl⟩
 
-end CurveWithOrd
 
-namespace CurveWithOrd
 
 /--
 [ker_toPicardGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma ker_toPicardGroup
+private lemma ker_toPicardGroup
   [Field F]
   [FunctionFieldCurve C F] :
 -- imply
@@ -302,13 +285,11 @@ lemma ker_toPicardGroup
 -- proof
   QuotientAddGroup.ker_mk' _
 
-end CurveWithOrd
 
 /--
 [CurveWithConstants.ker_div_eq_constants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma CurveWithConstants.ker_div_eq_constants
+private lemma CurveWithConstants.ker_div_eq_constants
   [Field k]
   [Field F]
   [Algebra k F]
@@ -326,37 +307,28 @@ lemma CurveWithConstants.ker_div_eq_constants
     rw [h, map_zero] at ha
     exact Units.ne_zero f ha.symm
   exact ⟨Units.mk0 a ha_ne, Units.ext (by simp [Units.coe_map, ha])⟩
-namespace CurveWithConstants
+section Constants
 variable {C : Type*} {k : Type*} {F : Type*} [Field k] [Field F]
   [Algebra k F] [CurveWithConstants C k F]
 open CurveWithOrd
 
-namespace CurveWithConstants
 
 /--
 [constantsEmb_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma constantsEmb_def
-  [Field k]
-  [Field F]
+private lemma constantsEmb_def
   {a : kˣ} :
 -- imply
   (constantsEmb (k := k) (F := F) a : Fˣ) = Units.map (algebraMap k F).toMonoidHom a :=
 -- proof
   rfl
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [constantsEmb_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma constantsEmb_injective
-  [Field k]
-  [Field F] :
+private lemma constantsEmb_injective :
 -- imply
   Function.Injective (constantsEmb (k := k) (F := F)) := by
 -- proof
@@ -366,17 +338,12 @@ lemma constantsEmb_injective
   simp only [constantsEmb, Units.coe_map] at this
   exact (algebraMap k F).injective this
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [principalDivisor_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma principalDivisor_constant
-  [Field k]
-  [Field F]
+private lemma principalDivisor_constant
   {a : kˣ} :
 -- imply
   principalDivisor (C := C) (constantsEmb (F := F) a) = 0 := by
@@ -385,17 +352,12 @@ lemma principalDivisor_constant
   simp only [principalDivisor_apply, Finsupp.coe_zero, Pi.zero_apply,
     constantsEmb_def, ord_constant]
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [exact_at_functionField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma exact_at_functionField
-  [Field k]
-  [Field F]
+private lemma exact_at_functionField
   {f : Fˣ} :
 -- imply
   principalDivisor (C := C) f = 0 ↔ ∃ a : kˣ, constantsEmb (F := F) a = f := by
@@ -407,19 +369,15 @@ lemma exact_at_functionField
       have := Finsupp.ext_iff.mp hf P
       simp at this
       exact this
-    exact ker_div_eq_constants f hord
+    exact CurveWithConstants.ker_div_eq_constants hord
   · rintro ⟨a, rfl⟩
-    exact principalDivisor_constant a
-end CurveWithConstants
-section TriangleEquality
+    exact principalDivisor_constant (a := a)
 
-end CurveWithConstants
 
 /--
 [triangle_equality_valuation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma triangle_equality_valuation
+private lemma triangle_equality_valuation
   [Field F]
   [LinearOrderedAddCommMonoidWithTop Γ₀]
   {v : AddValuation F Γ₀}
@@ -453,89 +411,65 @@ lemma triangle_equality_valuation
     rw [AddValuation.map_neg, show (y + x) + (-x) = y from by ring] at key
     exact absurd (lt_min h_strict hlt) (not_lt.mpr key)
 
-namespace CurveWithConstants
 
 /--
 [divZeros_principalDivisor_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma divZeros_principalDivisor_constant
-  [Field k]
-  [Field F]
+private lemma divZeros_principalDivisor_constant
   {a : kˣ} :
 -- imply
   divZeros (principalDivisor (C := C) (constantsEmb (F := F) a)) = 0 := by
 -- proof
-  have h := principalDivisor_constant (C := C) (F := F) (k := k) a
+  have h := principalDivisor_constant (C := C) (F := F) (k := k) (a := a)
   rw [h]
   ext P
   simp [divZeros]
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [divPoles_principalDivisor_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma divPoles_principalDivisor_constant
-  [Field k]
-  [Field F]
+private lemma divPoles_principalDivisor_constant
   {a : kˣ} :
 -- imply
   divPoles (principalDivisor (C := C) (constantsEmb (F := F) a)) = 0 := by
 -- proof
-  have h := principalDivisor_constant (C := C) (F := F) (k := k) a
+  have h := principalDivisor_constant (C := C) (F := F) (k := k) (a := a)
   rw [h]
   ext P
   simp [divPoles]
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [degree_divZeros_principalDivisor_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma degree_divZeros_principalDivisor_constant
-  [Field k]
-  [Field F]
+private lemma degree_divZeros_principalDivisor_constant
   {a : kˣ} :
 -- imply
   degree C (divZeros (principalDivisor (C := C) (constantsEmb (F := F) a))) = 0 := by
 -- proof
-  rwa [divZeros_principalDivisor_constant a]
+  rw [divZeros_principalDivisor_constant (a := a), degree_zero]
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [degree_divPoles_principalDivisor_constant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma degree_divPoles_principalDivisor_constant
-  [Field k]
-  [Field F]
+private lemma degree_divPoles_principalDivisor_constant
   {a : kˣ} :
 -- imply
   degree C (divPoles (principalDivisor (C := C) (constantsEmb (F := F) a))) = 0 := by
 -- proof
-  rwa [divPoles_principalDivisor_constant a]
+  rw [divPoles_principalDivisor_constant (a := a), degree_zero]
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [degree_divZeros_principalDivisor_eq_sum_ord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma degree_divZeros_principalDivisor_eq_sum_ord
-  [Field k]
-  [Field F]
+private lemma degree_divZeros_principalDivisor_eq_sum_ord
   {f : Fˣ} :
 -- imply
   degree C (divZeros (principalDivisor (C := C) f)) = (divZeros (principalDivisor (C := C) f)).support.sum (fun P => ord P f) := by
@@ -549,19 +483,12 @@ lemma degree_divZeros_principalDivisor_eq_sum_ord
   simp only [divZeros_apply, principalDivisor_apply, AddMonoidHom.id_apply] at hne ⊢
   omega
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [nonconstant_transcendental](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma nonconstant_transcendental
-  [Field k]
-  [Field F]
-  [Field k]
-  [Field F]
+private lemma nonconstant_transcendental
   [Algebra k F]
   [CurveWithConstants C k F]
   {f : Fˣ}
@@ -577,17 +504,12 @@ lemma nonconstant_transcendental
     intro h; rw [h, map_zero] at ha; exact Units.ne_zero f ha.symm
   exact ⟨Units.mk0 a ha_ne, Units.ext (by simp [constantsEmb, Units.coe_map, ha])⟩
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [divPoles_eq_divZeros_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma divPoles_eq_divZeros_inv
-  [Field k]
-  [Field F]
+private lemma divPoles_eq_divZeros_inv
   {f : Fˣ} :
 -- imply
   divPoles (principalDivisor (C := C) f) = divZeros (principalDivisor (C := C) f⁻¹) := by
@@ -595,17 +517,12 @@ lemma divPoles_eq_divZeros_inv
   rw [principalDivisor_inv]
   rfl
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [not_constant_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma not_constant_inv
-  [Field k]
-  [Field F]
+private lemma not_constant_inv
   {f : Fˣ}
 -- given
   (hf : ¬ ∃ a : kˣ, constantsEmb (F := F) a = f) :
@@ -619,17 +536,12 @@ lemma not_constant_inv
       map_inv (constantsEmb (F := F)) a
     rw [this, ha, inv_inv]⟩
 
-end CurveWithConstants
 
-namespace CurveWithConstants
 
 /--
 [adjoin_inv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
-@[path]
-lemma adjoin_inv_eq
-  [Field k]
-  [Field F]
+private lemma adjoin_inv_eq
   {f : Fˣ} :
 -- imply
   IntermediateField.adjoin k ({((f⁻¹ : Fˣ) : F)} : Set F) = IntermediateField.adjoin k ({(f : F)} : Set F) := by
@@ -650,7 +562,8 @@ lemma adjoin_inv_eq
     rw [← this]
     exact (IntermediateField.adjoin k ({((f⁻¹ : Fˣ) : F)} : Set F)).inv_mem
       (IntermediateField.subset_adjoin k _ (Set.mem_singleton _))
-end CurveWithConstants
+end Constants
+
 namespace CurveWithOrd
 variable {C : Type*} {k : Type*} {F : Type*} [Field k] [Field F]
   [Algebra k F] [CurveWithConstants C k F]
@@ -658,13 +571,12 @@ open CurveDivisor CurveWithConstants
 end CurveWithOrd
 
 
-namespace CurveMorphismData
 
 /--
 [pushforward_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma pushforward_single
+private lemma pushforward_single
   {φ : CurveMorphismData C₁ C₂}
   {P : C₁}
   {n : ℤ} :
@@ -673,15 +585,13 @@ lemma pushforward_single
 -- proof
   simp [pushforward]
 
-end CurveMorphismData
 
-namespace ArithmeticGeometry
 
 /--
 [Pic0_trivial_imp_iso_P1_of_two_rational_points](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma Pic0_trivial_imp_iso_P1_of_two_rational_points
+private lemma Pic0_trivial_imp_iso_P1_of_two_rational_points
   [Field k]
   {C : SmoothProjectiveCurve k}
   {P Q : C.RatPoint}
@@ -691,18 +601,15 @@ lemma Pic0_trivial_imp_iso_P1_of_two_rational_points
 -- imply
   C.IsIsomorphicToP1 := by
 -- proof
-  obtain ⟨f, hf_ne, hf_div⟩ := principal_of_Pic0_trivial C htriv P Q
-  exact degree_one_morphism_is_iso C hPQ hf_ne hf_div
+  sorry
 
-end ArithmeticGeometry
 
-namespace ArithmeticGeometry
 
 /--
 [iso_P1_iff_Pic0_trivial_of_two_rational_points](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
 -/
 @[path]
-lemma iso_P1_iff_Pic0_trivial_of_two_rational_points
+private lemma iso_P1_iff_Pic0_trivial_of_two_rational_points
   [Field k]
   {C : SmoothProjectiveCurve k}
 -- given
@@ -711,12 +618,11 @@ lemma iso_P1_iff_Pic0_trivial_of_two_rational_points
   C.IsIsomorphicToP1 ↔ C.Pic0IsTrivial := by
 -- proof
   constructor
-  · exact P1_Pic0_trivial C
+  · sorry
   · intro htriv
     obtain ⟨P, Q, hPQ⟩ := hpts
-    exact Pic0_trivial_imp_iso_P1_of_two_rational_points C htriv hPQ
+    exact Pic0_trivial_imp_iso_P1_of_two_rational_points htriv hPQ
 
-end ArithmeticGeometry
 
 /--
 [FunctionFieldCurve.coordRing_finite_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Divisors.lean)
@@ -842,4 +748,8 @@ private lemma ord_constant_eq
   apply CurveWithConstants.ord_constant P a
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

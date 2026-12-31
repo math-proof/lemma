@@ -1,4 +1,4 @@
-import Lemma.Int.FormallyEtale.of.Bijective
+import Lemma.Int.FormallyEtale.BijectiveMapBaseChange
 import Mathlib
 open Int KaehlerDifferential
 
@@ -48,7 +48,7 @@ private lemma main
   have : Algebra.IsStandardSmooth R T :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
   have : Algebra.FormallyEtale S T := by
-    refine FormallyEtale.of.Bijective (R := R) ?_
+    refine FormallyEtale.BijectiveMapBaseChange (R := R) ?_
     have hsurj := mapBaseChange_surjective_of_formallyUnramified (R := R) (S := S) (T := T)
     obtain hT | hT := subsingleton_or_nontrivial T
     ·

@@ -1,4 +1,4 @@
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.List.DivAddMul_Mul_ProdTail.lt.ProdTake.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0
 import Lemma.List.ModAddMulProdTail.lt.ProdDrop.of.Lt_Mul_ProdTail.GtGet_0.GtLength_0
 import Lemma.List.Div_Mul_ProdDrop.lt.ProdTakeDrop_1Sub.Lt_Mul_ProdTail.Gt_0
@@ -7,7 +7,7 @@ import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop
 import Lemma.Vector.Get.of.Eq.Lt
 import Lemma.Nat.DivDiv.eq.Div_Mul
 import Lemma.Nat.MulDiv.eq.Sub_Mod
-import Lemma.List.ProdDrop.dvd.ProdTail.of.Gt_0
+import Lemma.List.ProdDrop.dvd.ProdTail.Gt_0
 import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
 import Lemma.Nat.DivMul.eq.Mul_Div.of.Dvd
 import Lemma.Nat.EqDivMul.of.Ne_0
@@ -30,7 +30,7 @@ private lemma main
 -- imply
   have := DivAddMul_Mul_ProdTail.lt.ProdTake.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0 h_s h_i h_t d
   have := ModAddMulProdTail.lt.ProdDrop.of.Lt_Mul_ProdTail.GtGet_0.GtLength_0 h_s h_i h_t d
-  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
+  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   have := Div_Mul_ProdDrop.lt.ProdTakeDrop_1Sub.Lt_Mul_ProdTail.Gt_0 h_d h_t
   have := ModProdDrop.lt.ProdDropDrop_1.of.Lt_Mul_ProdTail.GtVal_0 h_d h_t
   (v.splitAt d)[(i * (n * s.tail.prod) + t) / (n * (s.drop d).prod)][(i * (n * s.tail.prod) + t) % (s.drop d).prod] = ((v.splitAt 1)[i].splitAt (d - 1))[t / (n * (s.drop d).prod)][t % (s.drop d).prod] := by
@@ -44,7 +44,7 @@ private lemma main
   rw [MulDiv.eq.Sub_Mod]
   have := Dvd_Mul.left n s.tail.prod
   have := Gt_0.of.GtMul.left h_t
-  have := ProdDrop.dvd.ProdTail.of.Gt_0 h_d s
+  have := ProdDrop.dvd.ProdTail.Gt_0 h_d s
   rw [DivAdd.eq.AddDivS.of.Dvd]
   ·
     rw [DivMul.eq.Mul_Div.of.Dvd (by assumption)]
@@ -61,13 +61,13 @@ private lemma main
       ·
         apply Ge_Mod
     ·
-      repeat apply Dvd_Mul.of.Dvd
+      repeat apply Dvd_Mul.Dvd
       assumption
     ·
-      apply Dvd_Mul.of.Dvd
+      apply Dvd_Mul.Dvd
       assumption
   ·
-    apply Dvd_Mul.of.Dvd
+    apply Dvd_Mul.Dvd
     assumption
 
 @[path]
@@ -82,7 +82,7 @@ private lemma Fun
 -- imply
   have := DivAddMul_Mul_ProdTail.lt.ProdTake.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0 h_s h_i h_t d
   have := ModAddMulProdTail.lt.ProdDrop.of.Lt_Mul_ProdTail.GtGet_0.GtLength_0 h_s h_i h_t d
-  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
+  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   have := Div_Mul_ProdDrop.lt.ProdTakeDrop_1Sub.Lt_Mul_ProdTail.Gt_0 h_d h_t
   have := ModProdDrop.lt.ProdDropDrop_1.of.Lt_Mul_ProdTail.GtVal_0 h_d h_t
   (v.splitAt d)[(i * (n * s.tail.prod) + t) / (n * (s.drop d).prod)][(i * (n * s.tail.prod) + t) % (s.drop d).prod] = ((v.splitAt 1)[i].splitAt (d - 1))[t / (n * (s.drop d).prod)][t % (s.drop d).prod] := by
@@ -98,7 +98,7 @@ private lemma Fun
   rw [MulDiv.eq.Sub_Mod]
   have := Dvd_Mul.left n s.tail.prod
   have := Gt_0.of.GtMul.left h_t
-  have := ProdDrop.dvd.ProdTail.of.Gt_0 h_d s
+  have := ProdDrop.dvd.ProdTail.Gt_0 h_d s
   rw [DivAdd.eq.AddDivS.of.Dvd]
   ·
     rw [DivMul.eq.Mul_Div.of.Dvd (by assumption)]
@@ -115,15 +115,15 @@ private lemma Fun
       ·
         apply Ge_Mod
     ·
-      repeat apply Dvd_Mul.of.Dvd
+      repeat apply Dvd_Mul.Dvd
       assumption
     ·
-      apply Dvd_Mul.of.Dvd
+      apply Dvd_Mul.Dvd
       assumption
   ·
-    apply Dvd_Mul.of.Dvd
+    apply Dvd_Mul.Dvd
     assumption
 
 
 -- created on 2025-07-07
--- updated on 2026-12-09
+-- updated on 2026-12-31

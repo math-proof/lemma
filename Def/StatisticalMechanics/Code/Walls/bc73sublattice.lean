@@ -28,6 +28,6 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
-def bc73_onSublattice (L : ℕ) (y : Site d) : Prop := ∀ i, ((2 * L + 1 : ℤ) ∣ y i)
+@[expose] def bc73_onSublattice (L : ℕ) (y : Site d) : Prop := ∀ i, ((2 * L + 1 : ℤ) ∣ y i)
 
 end StatMech.Walls

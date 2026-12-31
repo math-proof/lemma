@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFourFunctions
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part3
 open Finset
@@ -50,6 +52,7 @@ theorem lpReplicaRowCopies_toggle
     lpReplicaRowCopies G sites m (lpReplicaToggleRows G sites m P tag) row =
       lpReplicaRowCopies G sites m tag row ∆ P := by
   ext c
+  refine (Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))).trans ?_
   by_cases hc : c ∈ P <;> cases hrow : (tag c).1 <;> cases row <;>
     simp [lpReplicaRowCopies, lpReplicaToggleRows, hc, hrow,
       Finset.mem_symmDiff]
@@ -65,6 +68,7 @@ theorem lpReplicaCurrentCopies_toggle
       lpReplicaCurrentCopies G sites m tag row current ∆
         P.filter (fun c => (tag c).2 = current) := by
   ext c
+  refine (Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))).trans ?_
   simp only [lpReplicaCurrentCopies, lpReplicaToggleRows, mem_filter,
     mem_univ, true_and, Finset.mem_symmDiff]
   by_cases hc : c ∈ P

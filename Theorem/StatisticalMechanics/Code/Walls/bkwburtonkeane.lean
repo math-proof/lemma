@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bkmmerge
 public import Theorem.StatisticalMechanics.Code.Walls.bc120closure

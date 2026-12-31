@@ -3,7 +3,11 @@ public import Def.Set.Simeq_Function
 import all Def.Analysis.Section_3_6
 public import Mathlib
 public import Abbrev.Analysis.Section_3_3_api
-public import Abbrev.Analysis.Section_3_5.Part9
+public import Abbrev.Analysis.Section_3_1_api
+public import Abbrev.Analysis.Section_3_2_api
+public import Theorem.Analysis.Section_3_4.Part8
+public import Theorem.Analysis.Section_3_5.Part11
+public import Abbrev.Set.Set.Function
 public import Theorem.Set.Iff_AndFinite_EqCard_0
 
 

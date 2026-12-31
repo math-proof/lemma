@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Lemma.Set.FiniteSetOfLeAbsQAndLeDen
-public import Lemma.Real.Abs.le.AddAbs1.of.LtAbsSub_Div1RpowDen.Gt_0
+public import Lemma.Real.Abs.le.AddAbs_1.LtAbs_Div1RpowDen.Lt0
 open Set Real
 public section
 
@@ -19,7 +19,7 @@ private lemma main
 -- proof
   refine (FiniteSetOfLeAbsQAndLeDen (|α| + 1) N).subset ?_
   rintro q ⟨hq, hden⟩
-  exact ⟨Abs.le.AddAbs1.of.LtAbsSub_Div1RpowDen.Gt_0 q hp hq, hden⟩
+  exact ⟨Abs.le.AddAbs_1.LtAbs_Div1RpowDen.Lt0 q hp hq, hden⟩
 
 
 -- created on 2026-10-21

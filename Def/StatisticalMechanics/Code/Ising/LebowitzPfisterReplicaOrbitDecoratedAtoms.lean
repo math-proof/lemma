@@ -26,7 +26,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def LPReplicaCollisionSplitLabel
+@[expose] def LPReplicaCollisionSplitLabel
     (G : SimpleGraph V) (sites : I -> V)
     (m K : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :=
   ↑((Finset.univ : Finset

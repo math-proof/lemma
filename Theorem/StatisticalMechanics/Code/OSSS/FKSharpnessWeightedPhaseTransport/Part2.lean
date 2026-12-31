@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume.Part4
+import all Def.StatisticalMechanics.Code.FK.TwoPointPositiveFull
+import all Def.StatisticalMechanics.Code.Percolation.Theta
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedCoherentLimit
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteFiniteEnergy.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.GridBoxConnected.Part2
@@ -59,7 +63,7 @@ theorem phasePositivityTransport_of_coherentFiniteEnergy
       clusterInfiniteEvent d ((g⁻¹ : Multiplicative (Site d)) • origin d) := by
     have hs := shift_preimage_clusterInfiniteEvent
       (d := d) g ((g⁻¹ : Multiplicative (Site d)) • origin d)
-    simpa [percolationEvent] using hs
+    simpa [percolationEvent, clusterInfiniteEvent] using hs
   change 0 < (mu (phase x) : Measure (ConfigSpace (Sym2 (Site d)))).real
       (percolationEvent d) <->
     0 < (mu (phase y) : Measure (ConfigSpace (Sym2 (Site d)))).real

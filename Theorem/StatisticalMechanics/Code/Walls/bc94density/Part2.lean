@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc94density
+import all Def.StatisticalMechanics.Code.Walls.bc94density.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc93badbox
 public import Theorem.StatisticalMechanics.Code.Walls.bc90boxopenforest

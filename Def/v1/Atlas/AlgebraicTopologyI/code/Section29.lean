@@ -20,7 +20,7 @@ public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section29
 open DirectSum GradedMonoid
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section29.lean -/
 /-

@@ -8,7 +8,7 @@ import Lemma.Hyperreal.Infinite.of.InfinitesimalDiv.NotInfinitesimal
 import Lemma.Hyperreal.LeSt.of.Le.NotInfinite
 import Lemma.Hyperreal.NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite
 import Lemma.Int.AbsSub
-import Lemma.Int.Gt0Add.of.Lt_0.Lt_0
+import Lemma.Nat.Gt0Add.Lt_0.Lt_0
 import Lemma.Rat.DivSquareSub.eq.DivSubAddDivS.Ne_0.Ne_0
 import Lemma.Rat.Gt0Div.of.Lt_0
 import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0

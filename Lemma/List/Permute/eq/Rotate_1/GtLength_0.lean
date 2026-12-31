@@ -1,0 +1,18 @@
+import Lemma.List.Permute.eq.AppendRotateTake___Drop.of.EqVal_0
+open List Nat
+
+
+@[path, comm]
+private lemma main
+  {s : List ℕ}
+-- given
+  (h : s.length > 0) :
+-- imply
+  s.permute ⟨0, h⟩ (s.length - 1 : ℕ) = s.rotate 1 := by
+-- proof
+  simp [Permute.eq.AppendRotateTake___Drop.of.EqVal_0]
+  rw [EqAddSub.of.Ge (by omega)]
+  simp
+
+
+-- created on 2025-10-18

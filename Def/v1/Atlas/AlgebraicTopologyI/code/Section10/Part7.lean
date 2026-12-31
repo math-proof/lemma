@@ -12,7 +12,7 @@ public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section10.Part5
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section10.lean -/
 /-

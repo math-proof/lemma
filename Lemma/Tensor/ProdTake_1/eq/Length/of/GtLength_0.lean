@@ -1,5 +1,5 @@
 import Lemma.Tensor.GtLength_0.of.GtLength_0
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 open Tensor List
 
@@ -18,7 +18,7 @@ private lemma main
   (s.take 1).prod = X.length := by
 -- proof
   have h_s := GtLength_0.of.GtLength_0 h
-  rw [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
+  rw [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   rw [Length.eq.Get_0.of.GtLength_0]
 
 @[path, comm]
@@ -30,7 +30,7 @@ private lemma ndarray
   (s.take 1).prod = X.length := by
 -- proof
   have h_s := GtLength_0.of.GtLength_0.ndarray h
-  rw [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
+  rw [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   rw [Length.eq.Get_0.of.GtLength_0.ndarray h_s X]
 
 

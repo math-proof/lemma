@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc121trifcount.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc69count
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc112sepcontract.Part7
 public import Theorem.StatisticalMechanics.Code.Walls.bc118pathmember

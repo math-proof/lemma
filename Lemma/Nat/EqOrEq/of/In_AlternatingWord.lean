@@ -3,7 +3,10 @@ import Initialize.Tactic.Attr.Basic
 import Abbrev.v1.Atlas.Buildings.code.CoxeterGroup.Words
 
 
-namespace CoxeterSystem
+open CoxeterSystem
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [mem_alternatingWord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicDecomp.lean)
@@ -33,9 +36,6 @@ private lemma mem_alternatingWord
     · exact (ih (i := j) (j := i) hb).symm
     · exact Or.inr hb
 
-end CoxeterSystem
-
-namespace CoxeterSystem
 
 /--
 [parabolic_decomp_rank2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicDecomp.lean)
@@ -89,8 +89,6 @@ private lemma parabolic_decomp_rank2
         exact hb.elim (hmem b) (fun h => Or.inl h)
       ·
         simp only [List.length_append, List.length_singleton]; omega
-
-end CoxeterSystem
 
 
 -- created on 2026-10-24

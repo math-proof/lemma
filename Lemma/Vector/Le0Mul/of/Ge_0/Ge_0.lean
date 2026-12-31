@@ -1,7 +1,7 @@
-import Lemma.Int.Le0Mul.of.Ge_0.Ge_0
+import Lemma.Nat.GeMul.Ge_0.Ge_0
 import Lemma.Vector.EqGet0_0
 import Lemma.Vector.GetMul.eq.MulGetS
-open Int Vector
+open Int Vector Nat
 
 
 @[path]
@@ -18,7 +18,7 @@ private lemma main
   have h₀i := h₀ i
   have h₁i := h₁ i
   simp [GetElem.getElem, EqGet0_0.fin, GetMul.eq.MulGetS.fin] at h₀i h₁i ⊢
-  exact Le0Mul.of.Ge_0.Ge_0 h₀i h₁i
+  exact GeMul.Ge_0.Ge_0 h₀i h₁i
 
 @[path]
 private lemma Fun
@@ -31,7 +31,7 @@ private lemma Fun
   a * b ≥ 0 := by
 -- proof
   intro i
-  exact Le0Mul.of.Ge_0.Ge_0 (h₀ i) (h₁ i)
+  exact GeMul.Ge_0.Ge_0 (h₀ i) (h₁ i)
 
 
 -- created on 2026-07-27

@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodicRepair
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedStrict
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseClose
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedStrict
 open scoped BigOperators Classical
@@ -177,7 +186,7 @@ theorem weightedStrictDenom_pos
     rw [← weightedOuterInnerConn_zero d n J hJ q beta hq hbeta 0]
     apply Finset.single_le_sum
       (fun j _ => weightedOuterInnerConn_nonneg d n J hJ q beta hq hbeta 0 j)
-    simpa using hn
+    exact Finset.mem_range.mpr hn
   have hsup := Finset.le_sup'
     (fun x => ∑ j ∈ Finset.range n,
       weightedOuterInnerConn d n J q beta x j)

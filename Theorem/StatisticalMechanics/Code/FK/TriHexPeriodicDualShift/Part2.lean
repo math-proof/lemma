@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part2
+import all Def.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part3
+import all Def.StatisticalMechanics.Code.FK.TriHexPeriodicDualShift
 public import Theorem.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part7
 public import Def.StatisticalMechanics.Code.FK.TriHexPeriodicDualShift
 open SimpleGraph

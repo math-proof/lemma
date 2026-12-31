@@ -12,7 +12,7 @@ import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.List.EqProdTakeSet__1.of.GtLength_0
 import Lemma.List.AddMulAddMul_Get_0_ProdTail.lt.Mul_Prod.Lt_ProdTailSet_0Mul_Get.Lt.Lt_Get_0.GtLength_0
-import Lemma.List.ProdSet__MulGet.eq.Mul_Prod.of.GtLength
+import Lemma.List.ProdSet.eq.Mul_Prod.GtLength
 open Tensor Vector List Bool Nat
 
 
@@ -101,7 +101,7 @@ private lemma main
               ·
                 assumption
             ·
-              simp [ProdSet__MulGet.eq.Mul_Prod.of.GtLength h_s n]
+              simp [ProdSet.eq.Mul_Prod.GtLength h_s n]
           ·
             simp [TailSet_0.eq.Tail]
   ·

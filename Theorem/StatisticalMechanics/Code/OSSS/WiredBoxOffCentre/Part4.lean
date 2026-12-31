@@ -1,4 +1,24 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part2
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part4
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part6
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
+import all Def.StatisticalMechanics.Code.OSSS.ActiveEdgeDifferential
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part4
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part2
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre.Part2
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.CenteredFirstHit
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
@@ -35,7 +55,7 @@ open WiredBoxLocalized
     (rho : ConfigSpace (Sym2 (boxVerts d (2 * n))))
     (y : centeredClosedBox x k) :
     ((centeredWithinToTransHom d n k x hsub rho y :
-      fvs_transBoxVerts d (2 * k) x) : Site d) = y := rfl
+      fvs_transBoxVerts d (2 * k) x) : Site d) = y := by rfl
 
 @[simp] theorem centeredWithinToTransHom_center
     (d n k : Nat) (x : Site d)
@@ -564,8 +584,7 @@ theorem wired_outer_inner_differential_sharp_uniform
       (fun e : G.edgeSet => J e.1 / (1 - Real.exp (-(beta * J e.1))))
       (fun e => activeBCCov G C (betaParams J beta) q f
         (Lindeberg.coord e)) 1 hpref hcov0
-  have hmain := hcov.trans (by
-    simpa [ActiveBoundaryDifferential.cov_activeBC_eq] using hRusso)
+  have hmain := hcov.trans hRusso
   simpa [G, C, J, mu, f] using hmain
 
 

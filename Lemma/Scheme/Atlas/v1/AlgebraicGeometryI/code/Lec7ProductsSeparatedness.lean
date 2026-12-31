@@ -5,13 +5,16 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Lec7
 open scoped TensorProduct
 
 
-namespace Lec7
+open Lec7
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [separated_of_open_immersion_to_separated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProductsSeparatedness.lean)
 -/
 @[path]
-lemma separated_of_open_immersion_to_separated
+private lemma separated_of_open_immersion_to_separated
   {X Y : Scheme.{u}}
   {f : X ⟶ Y}
   [IsOpenImmersion f]
@@ -25,15 +28,12 @@ lemma separated_of_open_immersion_to_separated
   rw [show terminal.from X = f ≫ terminal.from Y from terminal.hom_ext _ _]
   infer_instance
 
-end Lec7
-
-namespace Lec7
 
 /--
 [prop9_forward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProductsSeparatedness.lean)
 -/
 @[path]
-lemma prop9_forward
+private lemma prop9_forward
   {X : Scheme.{u}}
   [X.IsSeparated]
   {U V : X.Opens}
@@ -45,15 +45,12 @@ lemma prop9_forward
 -- proof
   hU.inf hV
 
-end Lec7
-
-namespace Lec7
 
 /--
 [prop9_separated_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProductsSeparatedness.lean)
 -/
 @[path]
-lemma prop9_separated_iff
+private lemma prop9_separated_iff
   {X : Scheme.{u}} :
 -- imply
   X.IsSeparated ↔ (∀ (U V : X.Opens), IsAffineOpen U → IsAffineOpen V → IsAffineOpen (U ⊓ V)) ∧ (∀ (W : (pullback (terminal.from X) (terminal.from X)).Opens), IsAffineOpen W → Function.Surjective ((pullback.diagonal (terminal.from X)).app W)) := by
@@ -73,15 +70,12 @@ lemma prop9_separated_iff
       exact hAff V₁ V₂ hV₁ hV₂
     · exact hSurj
 
-end Lec7
-
-namespace Lec7
 
 /--
 [proj_is_separated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProductsSeparatedness.lean)
 -/
 @[path]
-lemma proj_is_separated
+private lemma proj_is_separated
   {A : Type u}
   {σ : Type u}
   [CommRing A]
@@ -94,15 +88,12 @@ lemma proj_is_separated
 -- proof
   Proj.isSeparated 𝒜
 
-end Lec7
-
-namespace Lec7
 
 /--
 [separated_of_closed_immersion_to_separated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProductsSeparatedness.lean)
 -/
 @[path]
-lemma separated_of_closed_immersion_to_separated
+private lemma separated_of_closed_immersion_to_separated
   {X Y : Scheme.{u}}
   {f : X ⟶ Y}
   [IsClosedImmersion f]
@@ -114,15 +105,12 @@ lemma separated_of_closed_immersion_to_separated
   rw [show terminal.from X = f ≫ terminal.from Y from terminal.hom_ext _ _]
   infer_instance
 
-end Lec7
-
-namespace Lec7
 
 /--
 [separated_of_locally_closed_immersion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7ProductsSeparatedness.lean)
 -/
 @[path]
-lemma separated_of_locally_closed_immersion
+private lemma separated_of_locally_closed_immersion
   {X Z Y : Scheme.{u}}
   {f : X ⟶ Z}
   {g : Z ⟶ Y}
@@ -132,10 +120,8 @@ lemma separated_of_locally_closed_immersion
 -- imply
   X.IsSeparated := by
 -- proof
-  have : Z.IsSeparated := separated_of_open_immersion_to_separated g
-  exact separated_of_closed_immersion_to_separated f
-
-end Lec7
+  have : Z.IsSeparated := separated_of_open_immersion_to_separated (f := g)
+  exact separated_of_closed_immersion_to_separated (f := f)
 
 
 -- created on 2026-10-23

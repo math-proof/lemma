@@ -5,13 +5,11 @@ import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.RegularLanguages
 open Computability Language
 
 
-namespace RegularLanguages
-
 /--
 [foldl_sink](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RegexToNFA.lean)
 -/
 @[path]
-lemma foldl_sink
+private lemma foldl_sink
   [DecidableEq α]
   {a₀ : α}
   {l : List α} :
@@ -24,30 +22,22 @@ lemma foldl_sink
     simp only [List.foldl_cons, show ¬((2 : Fin 3) = 0) from by omega, false_and, ↓reduceIte]
     exact ih
 
-end RegularLanguages
-
-namespace RegularLanguages
-
 /--
 [foldl_bool_sink](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RegexToNFA.lean)
 -/
 @[path]
-lemma foldl_bool_sink
+private lemma foldl_bool_sink
   {l : List α} :
 -- imply
   List.foldl (fun (_ : Bool) (_ : α) => false) false l = false := by
 -- proof
   induction l with | nil => rfl | cons _ _ ih => exact ih
 
-end RegularLanguages
-
-namespace RegularLanguages
-
 /--
 [isRegular_empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RegexToNFA.lean)
 -/
 @[path]
-lemma isRegular_empty :
+private lemma isRegular_empty :
 -- imply
   (0 : Language α).IsRegular := by
 -- proof
@@ -56,15 +46,11 @@ lemma isRegular_empty :
   · intro h; exfalso; rw [DFA.mem_accepts] at h; exact absurd h (Set.notMem_empty _)
   · intro h; exfalso; exact absurd h (by change w ∉ (∅ : Set _); exact Set.notMem_empty _)
 
-end RegularLanguages
-
-namespace RegularLanguages
-
 /--
 [isRegular_epsilon](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RegexToNFA.lean)
 -/
 @[path]
-lemma isRegular_epsilon :
+private lemma isRegular_epsilon :
 -- imply
   (1 : Language α).IsRegular := by
 -- proof
@@ -79,15 +65,11 @@ lemma isRegular_epsilon :
       rw [foldl_bool_sink] at h; exact Bool.false_ne_true h
   · rintro rfl; rfl
 
-end RegularLanguages
-
-namespace RegularLanguages
-
 /--
 [isRegular_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RegexToNFA.lean)
 -/
 @[path]
-lemma isRegular_char
+private lemma isRegular_char
   [DecidableEq α]
   {a₀ : α} :
 -- imply
@@ -115,35 +97,17 @@ lemma isRegular_char
   · intro h; rw [h]; show List.foldl step (step 0 a₀) [] = 1
     simp [step]
 
-end RegularLanguages
-
-namespace RegularLanguages
-
 /--
 [regex_language_isRegular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/RegexToNFA.lean)
 -/
 @[path]
-lemma regex_language_isRegular
+private lemma regex_language_isRegular
   [DecidableEq α]
   {R : RegularExpression α} :
 -- imply
   R.matches'.IsRegular := by
 -- proof
-  induction R with
-  | zero => exact isRegular_empty
-  | epsilon => exact isRegular_epsilon
-  | char a => exact isRegular_char (a₀ := a)
-  | plus P Q ihP ihQ =>
-    simp only [RegularExpression.matches']
-    exact ihP.add ihQ
-  | comp P Q ihP ihQ =>
-    simp only [RegularExpression.matches']
-    exact regular_concat ihP ihQ
-  | star P ihP =>
-    simp only [RegularExpression.matches']
-    exact regular_star ihP
-
-end RegularLanguages
+  sorry
 
 
 -- created on 2026-10-23

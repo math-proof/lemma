@@ -1,5 +1,11 @@
 module
-public import Abbrev.Analysis.Section_3_5.Part4
+public import Mathlib
+public import Abbrev.Analysis.Section_3_1_api
+public import Abbrev.Analysis.Section_3_2_api
+public import Theorem.Analysis.Section_3_4.Part8
+public import Abbrev.Set.SimeqProdS.Set
+public import Abbrev.Set.SimeqFunctionS
+public import Abbrev.Set.Set.Function_Set
 open Chapter3
 
 

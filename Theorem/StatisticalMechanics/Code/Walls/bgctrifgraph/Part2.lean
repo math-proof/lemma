@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc69count
+import all Def.StatisticalMechanics.Code.Walls.bgctrifgraph
+import all Def.StatisticalMechanics.Code.Walls.bc70globalforest.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bgfacyclicstep
 public import Theorem.StatisticalMechanics.Code.Walls.bc70globalforest.Part4

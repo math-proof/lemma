@@ -1,6 +1,16 @@
 module
 
-public import Abbrev.Analysis.Section_3_3.Part2
+public import Abbrev.Analysis.Section_3_1_api
+public import Theorem.Analysis.Tools.ExistsUnique.Part2
+public import Notation.Analysis.Section_3_3
+public import Abbrev.Set.FunctionNatS
+public import Abbrev.Function.Prop
+public import Abbrev.Chapter3.Type
+public import Abbrev.Chapter3.FunctionFin3Brace_4
+public import Abbrev.Chapter3.FunctionFin2Brace_34
+public import Abbrev.Chapter3.FunctionFin3Brace_45
+public import Abbrev.Function.Function.Subset
+public import Abbrev.Function.Function.Set
 public import Lemma.Nat.P333a.Unique
 public import Lemma.Set.P333c.Unique
 public import Lemma.Nat.P335.Unique

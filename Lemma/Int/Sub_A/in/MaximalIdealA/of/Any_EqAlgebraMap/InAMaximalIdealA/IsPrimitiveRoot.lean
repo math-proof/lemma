@@ -63,10 +63,10 @@ private lemma main
       apply CharP.ringChar_of_prime_eq_zero hpr
       rwa [← map_natCast (Ideal.Quotient.mk _), Ideal.Quotient.eq_zero_iff_mem]
     have hπm : π ∈ IsLocalRing.maximalIdeal A := by
-      have hpow : (φ hζ.toInteger) ^ p = 1 := by
+      have hpow : φ hζ.toInteger ^ p = 1 := by
         rw [map_pow, hφ, map_one]
         apply hζ.pow_eq_one
-      have hzp : (φ hζ.toInteger) ^ p = 1 := hinj hpow
+      have hzp : φ hζ.toInteger ^ p = 1 := hinj hpow
       rw [hπ, hlam, map_sub, map_one, ← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one]
       have h1 : (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A) (φ hζ.toInteger) - 1) ^ p = 0 := by
         rw [sub_pow_char, ← map_pow, hzp, map_one, one_pow, sub_self]
@@ -135,7 +135,7 @@ private lemma main
           have hpns : ¬ (p : ℤ) ∣ ns := by
             rintro ⟨t, rfl⟩
             apply (IsLocalRing.mem_maximalIdeal _).mp _ hus
-            have : φ s' = (φ s' - ((p : ℤ) * t : ℤ)) + (p : A) * t := by push_cast; ring
+            have : φ s' = φ s' - ((p : ℤ) * t : ℤ) + (p : A) * t := by push_cast; ring
             rw [this]
             exact Ideal.add_mem _ hns (Ideal.mul_mem_right _ _ hAp)
           have hns0 : ((ns : ℤ) : ZMod p) ≠ 0 := fun h => hpns ((ZMod.intCast_zmod_eq_zero_iff_dvd ns p).mp h)
@@ -153,12 +153,12 @@ private lemma main
             have hpt : ((1 - m * ns : ℤ) : A) ∈ IsLocalRing.maximalIdeal A := by
               rw [ht]; push_cast; exact Ideal.mul_mem_right _ _ hAp
             have : (a - (nx * m : ℤ)) * φ s' =
-                (φ x' - nx) - (nx * m : A) * (φ s' - ns) + (nx : A) * ((1 - m * ns : ℤ) : A) := by
+                φ x' - nx - (nx * m : A) * (φ s' - ns) + (nx : A) * ((1 - m * ns : ℤ) : A) := by
               rw [sub_mul, h2]; push_cast; ring
             rw [this]
             exact Ideal.add_mem _ (Ideal.sub_mem _ hnx (Ideal.mul_mem_left _ _ hns)) (Ideal.mul_mem_left _ _ hpt)
           obtain ⟨u, hu⟩ := hus
-          have : a - (nx * m : ℤ) = ((a - (nx * m : ℤ)) * φ s') * ↑u⁻¹ := by
+          have : a - (nx * m : ℤ) = (a - (nx * m : ℤ)) * φ s' * ↑u⁻¹ := by
             rw [← hu, mul_assoc, Units.mul_inv, mul_one]
           rw [Int.cast_mul] at this ⊢
           rw [this]
@@ -172,7 +172,7 @@ private lemma main
             rw [pow_succ]
             exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ hπm)
           obtain ⟨u, hu⟩ := hus
-          have : a = (a * φ s') * ↑u⁻¹ := by rw [← hu, mul_assoc, Units.mul_inv, mul_one]
+          have : a = a * φ s' * ↑u⁻¹ := by rw [← hu, mul_assoc, Units.mul_inv, mul_one]
           rw [this]
           exact Ideal.mul_mem_right _ _ hmem
 

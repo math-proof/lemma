@@ -37,7 +37,8 @@ theorem adicCompletionMap_comp_algebraMap
   ext x
   simp only [RingHom.comp_apply, adicCompletionMap]
   rw [HeightOneSpectrum.algebraMap_adicCompletion]
-  simp only [Function.comp]
+  simp only [Function.comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
+    HeightOneSpectrum.adicCompletion.equiv_apply, HeightOneSpectrum.adicCompletion.toCompletion_ofCompletion]
   rw [Completion.extensionHom_coe]
   simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   simp [WithVal.equiv]

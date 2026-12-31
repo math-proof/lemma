@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ArithmeticGeometry.code.FiniteFields
+
+
 open Finset MvPolynomial
 open MvPolynomial
 
@@ -9,7 +11,7 @@ open MvPolynomial
 [finite_subgroup_of_field_isCyclic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma finite_subgroup_of_field_isCyclic
+private lemma finite_subgroup_of_field_isCyclic
   {k : Type*}
   [Field k]
   {G : Subgroup kˣ}
@@ -24,7 +26,7 @@ open Finset
 [card_filter_quadraticChar_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma card_filter_quadraticChar_neg_one
+private lemma card_filter_quadraticChar_neg_one
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -43,7 +45,7 @@ lemma card_filter_quadraticChar_neg_one
     exact quadraticChar_eq_zero_iff
   have hpart' : univ (α := F) = Szero ∪ (Spos ∪ Sneg) := by
     ext a; simp only [Szero, Spos, Sneg, mem_union, mem_filter, mem_univ, true_and]
-    obtain h | h | h <;> simp [show χ a = _ from h] := quadraticChar_isQuadratic F a
+    rcases quadraticChar_isQuadratic F a with h | h | h <;> simp [show χ a = _ from h]
   have hdzp : Disjoint Szero Spos := disjoint_filter.mpr fun a _ h0 h1 => by linarith
   have hdzn : Disjoint Szero Sneg := disjoint_filter.mpr fun a _ h0 h1 => by linarith
   have hdpn : Disjoint Spos Sneg := disjoint_filter.mpr fun a _ h1 hm1 => by linarith
@@ -71,7 +73,7 @@ lemma card_filter_quadraticChar_neg_one
 [phi_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma phi_injective
+private lemma phi_injective
   [Field F]
   {α β : F}
   {a₁ a₂ : F}
@@ -96,7 +98,7 @@ lemma phi_injective
 [rabin_different_type_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma rabin_different_type_count
+private lemma rabin_different_type_count
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -111,7 +113,7 @@ lemma rabin_different_type_count
   set S := univ.filter fun δ : F =>
     α + δ ≠ 0 ∧ β + δ ≠ 0 ∧ (quadraticChar F) (α + δ) ≠ (quadraticChar F) (β + δ)
   set T := univ.filter fun γ : F => (quadraticChar F) γ = -1
-  suffices hST : S.card = T.card by rw [hST]; exact card_filter_quadraticChar_neg_one F hF
+  suffices hST : S.card = T.card by rw [hST]; exact card_filter_quadraticChar_neg_one (F := F) hF
   apply card_bij (fun δ _ => (α + δ) * (β + δ)⁻¹)
   ·
     intro δ hδ
@@ -190,7 +192,7 @@ open MvPolynomial
 [eval_diagonal_quadratic_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma eval_diagonal_quadratic_form
+private lemma eval_diagonal_quadratic_form
   [Field K]
   {a b c : K}
   {v : Fin 3 → K} :
@@ -204,7 +206,7 @@ set_option maxHeartbeats 800000 in
 [conic_has_rational_point_of_finite_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma conic_has_rational_point_of_finite_field
+private lemma conic_has_rational_point_of_finite_field
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -269,7 +271,7 @@ lemma conic_has_rational_point_of_finite_field
 [diag_binary_form_trivial_of_not_square](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma diag_binary_form_trivial_of_not_square
+private lemma diag_binary_form_trivial_of_not_square
   [Field K]
   {a b : K}
   {x y : K}
@@ -301,7 +303,7 @@ lemma diag_binary_form_trivial_of_not_square
 [quadChar_jacobi_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma quadChar_jacobi_sum
+private lemma quadChar_jacobi_sum
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -326,7 +328,7 @@ lemma quadChar_jacobi_sum
 [quadChar_sum_sq_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma quadChar_sum_sq_add
+private lemma quadChar_sum_sq_add
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -372,13 +374,13 @@ lemma quadChar_sum_sq_add
       have h : d * a * (d * a - d) = d ^ 2 * (a * (a - 1)) := by ring
       rw [h, map_mul χ (d ^ 2) _, map_pow, quadraticChar_sq_one hd, one_mul])
   rw [subst_eq]
-  exact quadChar_jacobi_sum K hodd
+  exact quadChar_jacobi_sum (K := K) hodd
 
 /--
 [quadChar_sum_ec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma quadChar_sum_ec
+private lemma quadChar_sum_ec
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -396,13 +398,13 @@ lemma quadChar_sum_ec
   simp_rw [factor, map_mul χ, ← Finset.mul_sum]
   have hec : e * c⁻¹ ≠ 0 := mul_ne_zero he (inv_ne_zero hc)
   simp_rw [show ∀ z : K, e * c⁻¹ + z ^ 2 = z ^ 2 + e * c⁻¹ from fun z => by ring]
-  rw [quadChar_sum_sq_add K hodd _ hec]; ring
+  rw [quadChar_sum_sq_add (K := K) (d := e * c⁻¹) hodd hec]; ring
 
 /--
 [fiber_card_chi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma fiber_card_chi
+private lemma fiber_card_chi
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -433,7 +435,7 @@ lemma fiber_card_chi
 [double_sum_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma double_sum_vanish
+private lemma double_sum_vanish
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -465,7 +467,8 @@ lemma double_sum_vanish
   have h_nonzero : ∀ y ∈ Finset.univ.erase (0 : K),
     ∑ z : K, χ (b * y ^ 2 + c * z ^ 2) = -χ c := by
     intro y hy; rw [Finset.mem_erase] at hy
-    exact quadChar_sum_ec K hodd (b * y ^ 2) c (mul_ne_zero hb (pow_ne_zero 2 hy.1)) hc
+    exact quadChar_sum_ec (K := K) (e := b * y ^ 2) (c := c) hodd
+      (mul_ne_zero hb (pow_ne_zero 2 hy.1)) hc
   rw [Finset.sum_congr rfl h_nonzero, Finset.sum_const, nsmul_eq_mul]
   have hcard : (Finset.univ.erase (0 : K)).card = q - 1 := by
     rw [Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_univ]
@@ -476,7 +479,7 @@ lemma double_sum_vanish
 [affineSolCount_irred_char2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma affineSolCount_irred_char2
+private lemma affineSolCount_irred_char2
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -529,7 +532,7 @@ set_option maxHeartbeats 400000 in
 [affineSolCount_irred_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma affineSolCount_irred_odd
+private lemma affineSolCount_irred_odd
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -550,7 +553,7 @@ lemma affineSolCount_irred_odd
     exact_mod_cast key
   rw [Fintype.card_congr (fiberEquivOdd K a b c), Fintype.card_sigma]
   push_cast
-  simp_rw [fiber_card_chi K hodd a _ ha]
+  simp_rw [fiber_card_chi (K := K) (a := a) hodd ha]
   rw [Finset.sum_add_distrib]
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
   rw [show (Fintype.card (K × K) : ℤ) = (q : ℤ) ^ 2 from by
@@ -562,13 +565,13 @@ lemma affineSolCount_irred_odd
     (-a⁻¹) * (b * p.1 ^ 2 + c * p.2 ^ 2) from fun p => by ring]
   simp_rw [map_mul (quadraticChar K), ← Finset.mul_sum]
   rw [Fintype.sum_prod_type]
-  rw [double_sum_vanish K hodd b c hb hc, mul_zero]
+  rw [double_sum_vanish (K := K) (b := b) (c := c) hodd hb hc, mul_zero]
 
 /--
 [affineSolCount_irred](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma affineSolCount_irred
+private lemma affineSolCount_irred
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -584,16 +587,16 @@ lemma affineSolCount_irred
   obtain h2 | hodd := eq_or_ne (ringChar K) 2
   ·
     haveI : CharP K 2 := by rw [← h2]; exact ringChar.charP K
-    exact affineSolCount_irred_char2 K a b c ha hb hc
+    exact affineSolCount_irred_char2 (K := K) (a := a) (b := b) (c := c) ha hb hc
   ·
-    exact affineSolCount_irred_odd K hodd a b c ha hb hc
+    exact affineSolCount_irred_odd (K := K) (a := a) (b := b) (c := c) hodd ha hb hc
 set_option maxRecDepth 2048 in
 
 /--
 [affineSolCount_double_line_char2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma affineSolCount_double_line_char2
+private lemma affineSolCount_double_line_char2
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -648,17 +651,17 @@ lemma affineSolCount_double_line_char2
     · exact hy
     · exact hz
   · intro ⟨y, z⟩
-    exact ⟨⟨![d * y, y, z], (hform _).mpr
-      (by simp [Matrix.cons_val_zero, Matrix.cons_val_one])⟩,
-      by simp only [Prod.mk.injEq]
-        exact ⟨by simp [Matrix.cons_val_one],
-          by simp [Matrix.cons_val_two, Matrix.head_cons]⟩⟩
+    refine ⟨⟨![d * y, y, z], (hform ![d * y, y, z]).mpr
+      (by simp [Matrix.cons_val_zero, Matrix.cons_val_one])⟩, ?_⟩
+    simp only [Prod.mk.injEq]
+    exact ⟨by simp [Matrix.cons_val_one],
+      by simp [Matrix.cons_val_two, Matrix.head_cons]⟩
 
 /--
 [affineSolCount_split_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma affineSolCount_split_base
+private lemma affineSolCount_split_base
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -751,7 +754,7 @@ lemma affineSolCount_split_base
 [geom_irred_conic_has_q_plus_one_points](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma geom_irred_conic_has_q_plus_one_points
+private lemma geom_irred_conic_has_q_plus_one_points
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -765,7 +768,7 @@ lemma geom_irred_conic_has_q_plus_one_points
   projConicCount K a b c = Fintype.card K + 1 := by
 -- proof
   unfold projConicCount
-  rw [affineSolCount_irred K a b c ha hb hc]
+  rw [affineSolCount_irred (K := K) (a := a) (b := b) (c := c) ha hb hc]
   set q := Fintype.card K
   have hq : q ≥ 2 := Fintype.one_lt_card (α := K)
   have hq1 : 0 < q - 1 := by omega
@@ -779,7 +782,7 @@ lemma geom_irred_conic_has_q_plus_one_points
 [double_line_conic_has_q_plus_one_points_char2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma double_line_conic_has_q_plus_one_points_char2
+private lemma double_line_conic_has_q_plus_one_points_char2
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -793,7 +796,7 @@ lemma double_line_conic_has_q_plus_one_points_char2
   projConicCount K a b 0 = Fintype.card K + 1 := by
 -- proof
   unfold projConicCount
-  rw [affineSolCount_double_line_char2 K a b ha hb]
+  rw [affineSolCount_double_line_char2 (K := K) (a := a) (b := b) ha hb]
   set q := Fintype.card K
   have hq : q ≥ 2 := Fintype.one_lt_card (α := K)
   have hq1 : 0 < q - 1 := by omega
@@ -807,7 +810,7 @@ lemma double_line_conic_has_q_plus_one_points_char2
 [split_base_conic_has_2q_plus_one_points](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma split_base_conic_has_2q_plus_one_points
+private lemma split_base_conic_has_2q_plus_one_points
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -822,7 +825,7 @@ lemma split_base_conic_has_2q_plus_one_points
   projConicCount K a b 0 = 2 * Fintype.card K + 1 := by
 -- proof
   unfold projConicCount
-  rw [affineSolCount_split_base K a b ha hb hsq hchar]
+  rw [affineSolCount_split_base (K := K) (a := a) (b := b) ha hb hsq hchar]
   set q := Fintype.card K
   have hq : q ≥ 2 := Fintype.one_lt_card (α := K)
   have hq1 : 0 < q - 1 := by omega
@@ -837,7 +840,7 @@ lemma split_base_conic_has_2q_plus_one_points
 [split_ext_conic_has_one_point](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma split_ext_conic_has_one_point
+private lemma split_ext_conic_has_one_point
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -859,8 +862,12 @@ lemma split_ext_conic_has_one_point
       simp only at h
       have hv_eq : a * (v 0) ^ 2 + b * (v 1) ^ 2 = 0 := by linear_combination hv
       have hw_eq : a * (w 0) ^ 2 + b * (w 1) ^ 2 = 0 := by linear_combination hw
-      have ⟨hv0, hv1⟩ := diag_binary_form_trivial_of_not_square a b ha hb hnsq hv_eq
-      have ⟨hw0, hw1⟩ := diag_binary_form_trivial_of_not_square a b ha hb hnsq hw_eq
+      have ⟨hv0, hv1⟩ :=
+        diag_binary_form_trivial_of_not_square (a := a) (b := b) (x := v 0) (y := v 1)
+          ha hb hnsq hv_eq
+      have ⟨hw0, hw1⟩ :=
+        diag_binary_form_trivial_of_not_square (a := a) (b := b) (x := w 0) (y := w 1)
+          ha hb hnsq hw_eq
       exact Subtype.ext (funext fun i => by fin_cases i <;> simp_all)
     · intro z
       exact ⟨⟨![0, 0, z], by simp⟩, by simp⟩
@@ -871,7 +878,7 @@ lemma split_ext_conic_has_one_point
 [conic_projective_point_count_trichotomy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma conic_projective_point_count_trichotomy
+private lemma conic_projective_point_count_trichotomy
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -887,15 +894,18 @@ lemma conic_projective_point_count_trichotomy
   by_cases hc : c = 0
   · subst hc
     by_cases hsq : IsSquare (-b * a⁻¹)
-    · exact Or.inr (Or.inl ⟨⟨rfl, hsq⟩, split_base_conic_has_2q_plus_one_points K a b ha hb hsq hchar⟩)
-    · exact Or.inr (Or.inr ⟨⟨rfl, hsq⟩, split_ext_conic_has_one_point K a b ha hb hsq⟩)
-  · exact Or.inl ⟨hc, geom_irred_conic_has_q_plus_one_points K a b c ha hb hc⟩
+    · exact Or.inr (Or.inl ⟨⟨rfl, hsq⟩,
+        split_base_conic_has_2q_plus_one_points (K := K) (a := a) (b := b) ha hb hsq hchar⟩)
+    · exact Or.inr (Or.inr ⟨⟨rfl, hsq⟩,
+        split_ext_conic_has_one_point (K := K) (a := a) (b := b) ha hb hsq⟩)
+  · exact Or.inl ⟨hc,
+      geom_irred_conic_has_q_plus_one_points (K := K) (a := a) (b := b) (c := c) ha hb hc⟩
 
 /--
 [conic_projective_point_count_trichotomy_all_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma conic_projective_point_count_trichotomy_all_char
+private lemma conic_projective_point_count_trichotomy_all_char
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -912,18 +922,20 @@ lemma conic_projective_point_count_trichotomy_all_char
     obtain h2 | hodd := eq_or_ne (ringChar K) 2
     ·
       haveI : CharP K 2 := by rw [← h2]; exact ringChar.charP K
-      exact Or.inl (double_line_conic_has_q_plus_one_points_char2 K a b ha hb)
+      exact Or.inl (double_line_conic_has_q_plus_one_points_char2 (K := K) (a := a) (b := b) ha hb)
     ·
       by_cases hsq : IsSquare (-b * a⁻¹)
-      · exact Or.inr (Or.inl (split_base_conic_has_2q_plus_one_points K a b ha hb hsq hodd))
-      · exact Or.inr (Or.inr (split_ext_conic_has_one_point K a b ha hb hsq))
-  · exact Or.inl (geom_irred_conic_has_q_plus_one_points K a b c ha hb hc)
+      · exact Or.inr (Or.inl (split_base_conic_has_2q_plus_one_points (K := K) (a := a) (b := b)
+          ha hb hsq hodd))
+      · exact Or.inr (Or.inr (split_ext_conic_has_one_point (K := K) (a := a) (b := b) ha hb hsq))
+  · exact Or.inl (geom_irred_conic_has_q_plus_one_points (K := K) (a := a) (b := b) (c := c)
+      ha hb hc)
 
 /--
 [conic_point_count_cong_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma conic_point_count_cong_one
+private lemma conic_point_count_cong_one
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -936,7 +948,8 @@ lemma conic_point_count_cong_one
   projConicCount K a b c ≡ 1 [MOD Fintype.card K] := by
 -- proof
   set q := Fintype.card K
-  obtain h | h | h := conic_projective_point_count_trichotomy_all_char K a b c ha hb
+  obtain h | h | h :=
+    conic_projective_point_count_trichotomy_all_char (K := K) (a := a) (b := b) (c := c) ha hb
   ·
     rw [h, Nat.ModEq.comm]
     exact (Nat.modEq_iff_dvd' (by omega)).mpr (dvd_refl q)
@@ -950,7 +963,7 @@ lemma conic_point_count_cong_one
 [q_dvd_projConicCount_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FiniteFields.lean)
 -/
 @[path]
-lemma q_dvd_projConicCount_sub_one
+private lemma q_dvd_projConicCount_sub_one
   {K : Type*}
   [Field K]
   [Fintype K]
@@ -963,9 +976,14 @@ lemma q_dvd_projConicCount_sub_one
   Fintype.card K ∣ projConicCount K a b c - 1 := by
 -- proof
   have h_le : 1 ≤ projConicCount K a b c := by
-    obtain h | h | h <;> omega := conic_projective_point_count_trichotomy_all_char K a b c ha hb
+    rcases conic_projective_point_count_trichotomy_all_char (K := K) (a := a) (b := b) (c := c)
+      ha hb with h | h | h <;> omega
   exact (Nat.modEq_iff_dvd' h_le).mp
-    (conic_point_count_cong_one K a b c ha hb).symm
+    (conic_point_count_cong_one (K := K) (a := a) (b := b) (c := c) ha hb).symm
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

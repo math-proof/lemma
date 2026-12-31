@@ -254,7 +254,7 @@ private lemma  exists_pow_lt_withZero
   rw [← WithZero.exp_nsmul, WithZero.exp_lt_exp, nsmul_eq_mul]
   push_cast
   have ha : a ≤ -1 := by omega
-  have h1 : (|b| + 1) * a ≤ (|b| + 1) * (-1) := mul_le_mul_of_nonneg_left ha (by positivity)
+  have h1 : (|b| + 1) * a ≤ (|b| + 1) * -1 := mul_le_mul_of_nonneg_left ha (by positivity)
   linarith [neg_abs_le b]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -311,7 +311,7 @@ private lemma  completeSpace_fractionRing
   refine ⟨M k, fun n hn => hγ ?_⟩
   simp only [Set.mem_ofPred_eq, Valuation.restrict_lt_iff_lt_embedding]
   have e1 : u n - (u (M 0) + algebraMap W (FractionRing W) Lim) =
-      (u n - u (M k)) + algebraMap W (FractionRing W) (y k - Lim) := by
+      u n - u (M k) + algebraMap W (FractionRing W) (y k - Lim) := by
     rw [map_sub, hy]; ring
   rw [e1]
   refine lt_of_le_of_lt (Valued.v.map_add _ _) (lt_of_le_of_lt (max_le (hN k (M k) (hMN le_rfl) n ((hMN le_rfl).trans hn)).le ?_) ?_)

@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [weak_duality_standard](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/WeakDualityStandard.lean)
 -/
 @[path]
-lemma weak_duality_standard
+private lemma main
   {m n : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -21,8 +24,8 @@ lemma weak_duality_standard
 -- imply
   dotProduct c x ≤ dotProduct b y := by
 -- proof
-  calc dotProduct c x
-    ≤ dotProduct (Aᵀ *ᵥ y) x := by
+  calc
+    dotProduct c x ≤ dotProduct (Aᵀ *ᵥ y) x := by
       apply Finset.sum_le_sum
       intro i _
       exact mul_le_mul_of_nonneg_right (hATy i) (hx i)
@@ -34,3 +37,4 @@ lemma weak_duality_standard
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

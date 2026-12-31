@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedThreshold.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedThreshold.Part3
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedIntegration
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedStrict
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedThreshold
+import all Def.StatisticalMechanics.Code.OSSS.IntegrationSubcriticalAssembly
+import all Def.StatisticalMechanics.Code.OSSS.BetaThresholdBound
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedIntegration.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.BetaThresholdBound
 public import Theorem.StatisticalMechanics.Code.OSSS.BetaCMatch.Part2
@@ -77,9 +84,7 @@ theorem weightedNormalizedPhaseSum_hasDerivAt
       beta := by
   have hd := weightedPhaseSum_differentiableAt
     d n hn phaseJ hJ q beta hq hbeta
-  simpa [weightedNormalizedPhaseSum, weightedNormalizedPhaseSumPrime,
-    div_eq_mul_inv, mul_comm] using hd.hasDerivAt.const_mul
-      (weightedPhaseSharpConstant d Jmin Jmax beta0)⁻¹
+  exact hd.hasDerivAt.div_const (weightedPhaseSharpConstant d Jmin Jmax beta0)
 
 theorem weightedNormalizedPhaseSum_differential
     (d n : Nat) (hn : 1 <= n)

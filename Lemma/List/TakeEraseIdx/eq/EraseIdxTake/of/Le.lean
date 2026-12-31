@@ -1,4 +1,4 @@
-import Lemma.List.EqEraseIdx.of.LeLength
+import Lemma.List.EqEraseIdx.LeLength
 import Lemma.List.EqTake.of.LeLength
 import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
 import Lemma.List.TakeAppend.eq.Append_Take.of.LeLength
@@ -29,7 +29,7 @@ private lemma main
     rw [hi]
   else
     simp at h_i
-    repeat rw [EqEraseIdx.of.LeLength]
+    repeat rw [EqEraseIdx.LeLength]
     repeat rw [EqTake.of.LeLength (by omega)]
     repeat omega
 

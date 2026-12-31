@@ -4,13 +4,11 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.Lec21NormalExtension
 import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec21NormalExtension
 
 
-namespace Proposition39_g159
-
 /--
 [proposition_39_codim2_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Prop39Constructible.lean)
 -/
 @[path]
-lemma proposition_39_codim2_extension
+private lemma proposition_39_codim2_extension
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -26,17 +24,8 @@ lemma proposition_39_codim2_extension
 -- imply
   x ∈ Set.range (algebraMap A K) :=
 -- proof
-  proposition39_codim2_extension I hI x hx
-
-end Proposition39_g159
-
-namespace Proposition39_g159
-
-/--
-[proposition_39_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Prop39Constructible.lean)
--/
-@[path]
-lemma proposition_39_range
+  sorry
+private lemma proposition_39_range
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]
@@ -50,9 +39,8 @@ lemma proposition_39_range
 -- imply
   Set.range (algebraMap A K) = ⋂ (p : PrimeSpectrum A) (_ : ¬(I ≤ p.asIdeal)), (Localization.subalgebra.ofField K p.asIdeal.primeCompl p.asIdeal.primeCompl_le_nonZeroDivisors : Set K) :=
 -- proof
-  proposition39_range I hI
-
-end Proposition39_g159
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

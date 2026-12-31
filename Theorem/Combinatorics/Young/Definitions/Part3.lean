@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.Young.Definitions.Part3
 public import Mathlib
 public import Def.GroupTheory.Perm.Basics.Part4
 public import Instance.Decidable.IsInvolution

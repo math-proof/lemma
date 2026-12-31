@@ -9,6 +9,9 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.LocalityPrinciple
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part5
+public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section10.Part8
+public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section10.Part9
+public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section10.Part10
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section10.Part11
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
@@ -52,5 +55,23 @@ def iteratedReflection (n : ℕ) :
   | 0, _ => 𝟙 _
   | k + 1, hk => coordReflection n ⟨k, by omega⟩ ≫ iteratedReflection n k (by omega)
 
+
+end BrouwerFixedPoint
+
+/-! Upstream `Section10.lean` keeps the degree-theory material in a `DegreeTheory`
+namespace; this repository splits it across `BrouwerFixedPoint` and the
+`Theorem/` mirrors. Export the names there so downstream code written against
+`BrouwerFixedPoint.DegreeTheory.*` resolves. -/
+namespace BrouwerFixedPoint
+
+namespace DegreeTheory
+
+export BrouwerFixedPoint (antipodalMap coordReflection iteratedReflection sphereTopCat
+  degreeHom suspSafeNorm suspInitProj suspSnocProj suspRaw degreeOfEndo selfMapSetoid
+  SelfMapHomotopyClass addCommGrpCat_endZ_apply degreeOfEndo_comp degreeOfEndo_id
+  suspRaw_norm suspSafeNorm_val_of_ne_zero continuous_suspRaw update_neg_mem_sphere
+  continuous_update_neg)
+
+end DegreeTheory
 
 end BrouwerFixedPoint

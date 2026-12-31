@@ -35,7 +35,7 @@ private lemma main
   simp at h_q
   rw [LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength d.isLt h_i] at h_q
   let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
-  have h_prod := ProdTake.eq.Mul_ProdTake.of.GtLength d.isLt
+  have h_prod := ProdTake_Add_1.eq.Mul_ProdTake.GtLength d.isLt
   rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
   rw [GetGetSlice.eq.Get.of.GtGet.GtLength (by grind) (by grind)]
   simp [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]

@@ -2,6 +2,7 @@ module
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualContour.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part4
 public import Instance.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle
 open Finset SimpleGraph Set
 
 

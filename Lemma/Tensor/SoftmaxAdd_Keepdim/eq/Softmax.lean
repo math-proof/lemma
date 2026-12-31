@@ -1,4 +1,4 @@
-import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength
+import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength
 import Lemma.Tensor.DataKeepdim.as.FlattenMapSplitAtCast_Data
 import Lemma.Tensor.ExpAdd.eq.MulExpS
 import Lemma.Tensor.KeepdimExp.eq.ExpKeepdim
@@ -56,7 +56,7 @@ private lemma main
       simp [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
       repeat rw [GetCast.eq.Get.of.Eq.fin]
       ·
-        simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength h]
+        simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength h]
         simp [GetExp.eq.ExpGet.fin]
         rw [DivMulS.eq.Div.of.Ne_0]
         apply Real.NeExp_0

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitWeight
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRepresentatives.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitWeight
 open Finset

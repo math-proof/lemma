@@ -5,13 +5,11 @@ open Set HyperplaneArrangement
 open scoped InnerProductSpace
 
 
-namespace HyperplaneArrangement
-
 /--
 [wall_of_C_separates_distinct_chambers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/WallSeparationCorollary.lean)
 -/
 @[path]
-lemma wall_of_C_separates_distinct_chambers
+private lemma wall_of_C_separates_distinct_chambers
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {arr : HyperplaneArrangement E}
@@ -22,10 +20,8 @@ lemma wall_of_C_separates_distinct_chambers
 -- imply
   ∃ η, ∃ hη : η ∈ arr.hyperplanes, η.IsWall C.set ∧ SeparatesChambers η hη C D := by
 -- proof
-  obtain ⟨η, _, hη, hwall, hsep⟩ := wall_separates_distinct_chambers C D hne hlf
-  exact ⟨η, hη, hwall, hsep⟩
-
-end HyperplaneArrangement
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Instance.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter2.Sampling
+
+
 open Finset Nat Sampling
 
 
-namespace Sampling
 
 /--
 [card_four_supersets](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/Sampling.lean)
 -/
 @[path]
-lemma card_four_supersets
+private lemma card_four_supersets
   {n : ℕ}
   {e : Finset (Fin n)}
 -- given
@@ -71,15 +72,13 @@ lemma card_four_supersets
           have hvw : v = w := mem_singleton.mp (hw ▸ hv)
           exact hxw.trans hvw.symm
 
-end Sampling
 
-namespace Sampling
 
 /--
 [tetrahedron_free_below](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/Sampling.lean)
 -/
 @[path]
-lemma tetrahedron_free_below
+private lemma tetrahedron_free_below
   {n : ℕ}
   {E : Finset (Finset (Fin n))}
   {S : Finset (Fin n)}
@@ -100,15 +99,13 @@ lemma tetrahedron_free_below
   · intro ⟨⟨heS, _⟩, heE⟩
     exact ⟨heE, heS⟩
 
-end Sampling
 
-namespace Sampling
 
 /--
 [cheap_sampling_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/Sampling.lean)
 -/
 @[path]
-lemma cheap_sampling_bound
+private lemma cheap_sampling_bound
   {n : ℕ}
   {E : Finset (Finset (Fin n))}
 -- given
@@ -122,17 +119,18 @@ lemma cheap_sampling_bound
   set fourSets := powersetCard 4 (univ : Finset (Fin n))
   have dc_eq : (∑ e ∈ E, (fourSets.bipartiteAbove (· ⊆ ·) e).card) =
     ∑ S ∈ fourSets, (E.bipartiteBelow (· ⊆ ·) S).card :=
-    Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (· ⊆ ·)
+    Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow
+      (r := fun a b : Finset (Fin n) => a ⊆ b)
   have lhs_eq : ∑ e ∈ E, (fourSets.bipartiteAbove (· ⊆ ·) e).card = E.card * (n - 3) := by
     apply Finset.sum_eq_card_nsmul
     intro e he
     simp only [Finset.bipartiteAbove, fourSets]
-    exact card_four_supersets e (hUnif e he) hn
+    exact card_four_supersets (hUnif e he) hn
   have rhs_le : ∑ S ∈ fourSets, (E.bipartiteBelow (· ⊆ ·) S).card ≤ fourSets.card * 3 := by
     apply Finset.sum_le_card_nsmul
     intro S hS
     simp only [Finset.bipartiteBelow]
-    exact tetrahedron_free_below E hUnif hFree S hS
+    exact tetrahedron_free_below hUnif hFree hS
   have fourSets_card : fourSets.card = n.choose 4 := by
     simp only [fourSets, card_powersetCard, Finset.card_univ, Fintype.card_fin]
   have h1 : E.card * (n - 3) ≤ n.choose 4 * 3 := by
@@ -144,7 +142,10 @@ lemma cheap_sampling_bound
   have hpos : 0 < n - 3 := by omega
   nlinarith
 
-end Sampling
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

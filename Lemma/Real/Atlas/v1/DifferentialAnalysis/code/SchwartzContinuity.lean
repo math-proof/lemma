@@ -5,13 +5,16 @@ open SchwartzMap TemperedDistributions
 open scoped SchwartzMap
 
 
-namespace TemperedDistributions
+open TemperedDistributions
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [continuous_of_isBounded_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzContinuity.lean)
 -/
 @[path]
-lemma continuous_of_isBounded_schwartz
+private lemma continuous_of_isBounded_schwartz
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup G]
@@ -25,15 +28,12 @@ lemma continuous_of_isBounded_schwartz
   WithSeminorms.continuous_of_isBounded (schwartz_withSeminorms ℝ E G)
     (schwartz_withSeminorms ℝ E G) T hbound
 
-end TemperedDistributions
-
-namespace TemperedDistributions
 
 /--
 [isBounded_schwartz_of_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzContinuity.lean)
 -/
 @[path]
-lemma isBounded_schwartz_of_continuous
+private lemma isBounded_schwartz_of_continuous
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup G]
@@ -51,15 +51,12 @@ lemma isBounded_schwartz_of_continuous
       ((schwartzSeminormFamily ℝ E G i).comp T.toLinearMap) hcont
   exact ⟨s, C, hle⟩
 
-end TemperedDistributions
-
-namespace TemperedDistributions
 
 /--
 [continuous_linearMap_schwartz_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzContinuity.lean)
 -/
 @[path]
-lemma continuous_linearMap_schwartz_iff
+private lemma continuous_linearMap_schwartz_iff
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup G]
@@ -70,10 +67,9 @@ lemma continuous_linearMap_schwartz_iff
 -- proof
   constructor
   · intro hcont
-    exact isBounded_schwartz_of_continuous ⟨T, hcont⟩
-  · exact continuous_of_isBounded_schwartz T
-end TemperedDistributions
-
+    exact isBounded_schwartz_of_continuous (T := ⟨T, hcont⟩)
+  · intro hbound
+    exact continuous_of_isBounded_schwartz hbound
 
 
 -- created on 2026-10-23

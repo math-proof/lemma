@@ -1,5 +1,5 @@
-import Lemma.Int.Lt.of.LtAbs
-import Lemma.Int.Gt.of.LtAbs
+import Lemma.Int.Lt.LtAbs
+import Lemma.Int.Gt_Neg.LtAbs
 import Lemma.Set.In.Icc.of.Lt.Gt
 import Lemma.Real.Eq_0.Lim.of.In_Icc.GtInftySup.negative
 open Filter Topology
@@ -16,14 +16,14 @@ private lemma main
   lim[n → ∞] ℓ ^ n * x n = 0 := by
 -- proof
   rcases lt_trichotomy ℓ 0 with h_lt | h_eq | h_gt
-  · have h₂ := Int.Gt.of.LtAbs h₀
+  · have h₂ := Int.Gt_Neg.LtAbs h₀
     have h₃ := Set.In.Icc.of.Lt.Gt h_lt h₂
     exact Real.Eq_0.Lim.of.In_Icc.GtInftySup.negative h₃ h₁
   · subst h_eq
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop 1] with n hn
     simp [zero_pow (by omega : n ≠ 0)]
-  · have h₂ := Int.Lt.of.LtAbs h₀
+  · have h₂ := Int.Lt.LtAbs h₀
     have h₃ := Set.In.Icc.of.Lt.Gt h₂ h_gt
     exact Real.Eq_0.Lim.of.In_Icc.GtInftySup h₃ h₁
 

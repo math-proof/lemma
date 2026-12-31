@@ -1,9 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-open scoped ComplexOrder
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+open Matrix
+open scoped ComplexOrder Matrix
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Matrix
 
 variable [Fintype n] [DecidableEq n]
 omit [DecidableEq n] in
@@ -12,54 +14,64 @@ omit [DecidableEq n] in
 same as pairing one vector against the `(Aᴴ * A)`-image of the other.
 -/
 @[path]
-private lemma aux_star_mulVec_dotProduct (A : Matrix n n ℂ) (a b : n → ℂ) :
+private lemma main (A : Matrix n n ℂ) (a b : n → ℂ) :
   star (A *ᵥ a) ⬝ᵥ (A *ᵥ b) = star a ⬝ᵥ ((Aᴴ * A) *ᵥ b) := by
   rw [star_mulVec, dotProduct_mulVec, vecMul_vecMul, ← dotProduct_mulVec]
 
-end Matrix
-
-namespace Matrix
 
 variable [Fintype n] [DecidableEq n]
+
+
+/--
+[aux_star_mulVec_dotProduct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Factorizations/SVD.lean)
+same as pairing one vector against the `(Aᴴ * A)`-image of the other.
+-/
+public abbrev Matrix.aux_star_mulVec_dotProduct := @_root_.main
 /--
 [aux_bridge_star_dotProduct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Factorizations/SVD.lean)
 -/
 @[path]
-private lemma aux_bridge_star_dotProduct (A : Matrix n n ℂ) (hB : (Aᴴ * A).IsHermitian)
+private lemma aux_bridge_star_dotProduct_path (A : Matrix n n ℂ) (hB : (Aᴴ * A).IsHermitian)
   (i j : n) :
   star (hB.eigenvectorBasis i).ofLp ⬝ᵥ (hB.eigenvectorBasis j).ofLp
     = (if i = j then (1 : ℂ) else 0) := by
   have h := orthonormal_iff_ite.mp hB.eigenvectorBasis.orthonormal i j
   rwa [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm] at h
 
-end Matrix
-
-namespace Matrix
 
 variable [Fintype n] [DecidableEq n]
+
+
+/--
+[aux_bridge_star_dotProduct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Factorizations/SVD.lean)
+-/
+public abbrev Matrix.aux_bridge_star_dotProduct := @_root_.aux_bridge_star_dotProduct_path
 /--
 [aux_inner_toLp_mulVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Factorizations/SVD.lean)
 -/
 @[path]
-private lemma aux_inner_toLp_mulVec (A : Matrix n n ℂ) (hB : (Aᴴ * A).IsHermitian)
+private lemma aux_inner_toLp_mulVec_path (A : Matrix n n ℂ) (hB : (Aᴴ * A).IsHermitian)
   (i j : n) :
   inner ℂ (WithLp.toLp 2 (A *ᵥ (hB.eigenvectorBasis i).ofLp))
     (WithLp.toLp 2 (A *ᵥ (hB.eigenvectorBasis j).ofLp))
     = ((hB.eigenvalues j : ℂ)) * (if i = j then (1 : ℂ) else 0) := by
   have hconv : ∀ (r : ℝ) (z : ℂ), r • z = (r : ℂ) * z := fun r z => by simp
-  rw [EuclideanSpace.inner_toLp_toLp, dotProduct_comm, aux_star_mulVec_dotProduct,
+  rw [EuclideanSpace.inner_toLp_toLp, dotProduct_comm, main,
     hB.mulVec_eigenvectorBasis j, dotProduct_smul,
-    aux_bridge_star_dotProduct A hB i j, hconv _ _]
+    aux_bridge_star_dotProduct_path A hB i j, hconv _ _]
 
-end Matrix
 
-namespace Matrix
+/--
+[aux_inner_toLp_mulVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Factorizations/SVD.lean)
+-/
+public abbrev Matrix.aux_inner_toLp_mulVec := @_root_.aux_inner_toLp_mulVec_path
+
 
 /--
 [exists_unitaryGroup_diagonal_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Factorizations/SVD.lean)
 -/
 @[path]
-lemma exists_unitaryGroup_diagonal_nonneg
+private lemma exists_unitaryGroup_diagonal_nonneg_path
   [Fintype n] [DecidableEq n]
   {A : Matrix n n ℂ} :
 -- imply
@@ -94,7 +106,7 @@ lemma exists_unitaryGroup_diagonal_nonneg
     = (starRingEnd ℂ) ((σ i : ℂ))⁻¹
       * ((((σ j : ℂ))⁻¹ * ((hBherm.eigenvalues j : ℂ) * (if i = j then (1 : ℂ) else 0)))) := by
     intro i j
-    have e := aux_inner_toLp_mulVec A hBherm i j
+    have e := aux_inner_toLp_mulVec_path A hBherm i j
     simp only [hw_def]
     rw [inner_smul_left, inner_smul_right, e]
   have hci : ∀ k : n, (starRingEnd ℂ) ((σ k : ℂ))⁻¹ = ((σ k : ℂ))⁻¹ := by
@@ -153,7 +165,7 @@ lemma exists_unitaryGroup_diagonal_nonneg
       have hnorm :
         star (A *ᵥ (hBherm.eigenvectorBasis j).ofLp)
           ⬝ᵥ (A *ᵥ (hBherm.eigenvectorBasis j).ofLp) = 0 := by
-        rw [aux_star_mulVec_dotProduct, hBherm.mulVec_eigenvectorBasis j, heig0,
+        rw [main, hBherm.mulVec_eigenvectorBasis j, heig0,
           zero_smul, dotProduct_zero]
       have hA0 : A *ᵥ (hBherm.eigenvectorBasis j).ofLp = 0 :=
         dotProduct_star_self_eq_zero.mp hnorm
@@ -178,8 +190,6 @@ lemma exists_unitaryGroup_diagonal_nonneg
   calc A = (A * V) * Vᴴ := by rw [mul_assoc, hVV, mul_one]
     _ = U * diagonal (fun i => ((σ i : ℂ))) * Vᴴ := by rw [hAV]
 
-end Matrix
-
 
 -- created on 2026-10-20
--- updated on 2026-11-16
+-- updated on 2026-12-30

@@ -8,13 +8,16 @@ import Structure.MoserCorrectness.EntropyCompression.FinsetFinPow2Mul.LeCardFail
 open Finset MoserCorrectness
 
 
-namespace MoserCorrectness
+open MoserCorrectness
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [entropy_compression_arith](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/MoserCorrectness.lean)
 -/
 @[path]
-lemma entropy_compression_arith
+private lemma entropy_compression_arith
   {n k : ℕ}
 -- given
   (hk : k ≥ 3) :
@@ -30,15 +33,12 @@ lemma entropy_compression_arith
       _ = k * (n + 2) := by ring
   linarith
 
-end MoserCorrectness
-
-namespace MoserCorrectness
 
 /--
 [entropy_compression_pow_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/MoserCorrectness.lean)
 -/
 @[path]
-lemma entropy_compression_pow_bound
+private lemma entropy_compression_pow_bound
   {n k : ℕ}
 -- given
   (hk : k ≥ 3) :
@@ -46,17 +46,14 @@ lemma entropy_compression_pow_bound
   2 ^ n * 2 ^ ((n + 2) * (k - 1) + 1) < 2 ^ (k * (n + 2)) := by
 -- proof
   rw [← Nat.pow_add]
-  exact Nat.pow_lt_pow_right (by norm_num : 1 < 2) (entropy_compression_arith n k hk)
+  exact Nat.pow_lt_pow_right (by norm_num : 1 < 2) (entropy_compression_arith (n := n) (k := k) hk)
 
-end MoserCorrectness
-
-namespace MoserCorrectness
 
 /--
 [recover_prev_state](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/MoserCorrectness.lean)
 -/
 @[path]
-lemma recover_prev_state
+private lemma recover_prev_state
   {n k : ℕ}
   {vars_seq : ℕ → Fin k → Fin n}
   {σ₀ : Fin n → Bool}
@@ -75,12 +72,10 @@ lemma recover_prev_state
   · obtain ⟨i, hi⟩ := hv
     rw [← hi, hviol₁ t i, hviol₂ t i]
   · have h1 : stepSt vars_seq σ₀ bits₁ (t + 1) v = stepSt vars_seq σ₀ bits₁ t v := by
-    simp only [stepSt, resampleFn, dif_neg hv]
+      simp only [stepSt, resampleFn, dif_neg hv]
     have h2 : stepSt vars_seq σ₀ bits₂ (t + 1) v = stepSt vars_seq σ₀ bits₂ t v := by
       simp only [stepSt, resampleFn, dif_neg hv]
     rw [← h1, ← h2, heq_next]
-
-end MoserCorrectness
 
 
 -- created on 2026-10-23

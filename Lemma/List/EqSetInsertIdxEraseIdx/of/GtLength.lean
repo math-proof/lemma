@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
-public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+public import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
 public import Lemma.List.TakeInsertIdx.eq.Take.of.Ge
 public import Lemma.List.TakeEraseIdx.eq.Take.of.Ge
 public import Lemma.List.DropInsertIdx.eq.Drop.of.Lt
@@ -20,7 +20,7 @@ private lemma main
 -- imply
   ((s.eraseIdx d).insertIdx d a).set d s[d] = s := by
 -- proof
-  rw [Set.eq.AppendTake__Cons_Drop.of.GtLength]
+  rw [Set.eq.Append_Cons_Drop_Add_1.GtLength]
   .
     rw [TakeInsertIdx.eq.Take.of.Ge (by simp)]
     rw [TakeEraseIdx.eq.Take.of.Ge (by simp)]

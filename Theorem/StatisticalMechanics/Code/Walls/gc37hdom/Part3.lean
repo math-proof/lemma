@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc37hdom
+import all Def.StatisticalMechanics.Code.Walls.gc37hdom.Part3
+import all Def.StatisticalMechanics.Code.Walls.gc15core.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc24deltabridge.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc28ghsrigid

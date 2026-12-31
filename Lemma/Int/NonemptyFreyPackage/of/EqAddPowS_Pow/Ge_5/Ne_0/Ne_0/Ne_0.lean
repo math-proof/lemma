@@ -4,19 +4,19 @@ import Theorem.WeierstrassCurve.FreyPackage
 open FreyPackage
 
 
-private lemma  of_counterexample (a b c : ℤ) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (p : ℕ) (pp : p.Prime) (hp5 : 5 ≤ p) (H : a ^ p + b ^ p = c ^ p) : Nonempty FreyPackage := by
-  have p_odd := pp.odd_of_ne_two (by omega)
+private lemma  of_counterexample (a b c : ℤ) (h₀ : a ≠ 0) (h₁ : b ≠ 0) (h₂ : c ≠ 0) (p : ℕ) (h₃ : p.Prime) (h₄ : p ≥ 5) (H : a ^ p + b ^ p = c ^ p) : Nonempty FreyPackage := by
+  have p_odd := h₃.odd_of_ne_two (by omega)
   have ⟨a, b, c, a0, b0, c0, ab, H⟩ :
     ∃ (a b c : ℤ), a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ Int.gcd a b = 1 ∧ a ^ p + b ^ p = c ^ p := by
     obtain ⟨d, a', b', d0, cop, a_eq, b_eq⟩ :=
-      Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_left b ha)
+      Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_left b h₀)
     simp only [a_eq, mul_pow, b_eq] at H
     rw [← add_mul, mul_comm] at H
-    obtain ⟨c', rfl⟩ := (Int.pow_dvd_pow_iff pp.ne_zero).1 ⟨_, H.symm⟩
+    obtain ⟨c', rfl⟩ := (Int.pow_dvd_pow_iff h₃.ne_zero).1 ⟨_, H.symm⟩
     rw [mul_pow] at H
-    have a0' := left_ne_zero_of_mul (a_eq ▸ ha)
-    have b0' := left_ne_zero_of_mul (b_eq ▸ hb)
-    have c0' := right_ne_zero_of_mul hc
+    have a0' := left_ne_zero_of_mul (a_eq ▸ h₀)
+    have b0' := left_ne_zero_of_mul (b_eq ▸ h₁)
+    have c0' := right_ne_zero_of_mul h₂
     refine ⟨a', b', c', a0', b0', c0', cop,
       mul_left_cancel₀ (pow_ne_zero _ (mod_cast d0.ne')) H⟩
   have ⟨a, b, c, a0, b0, c0, ab, eb, H⟩ :
@@ -30,7 +30,7 @@ private lemma  of_counterexample (a b c : ℤ) (ha : a ≠ 0) (hb : b ≠ 0) (hc
       refine ⟨a, -c, -b, a0, neg_ne_zero.2 c0, neg_ne_zero.2 b0, ?_, even_neg.2 ?_, ?_⟩
       ·
         refine Int.gcd_neg.trans (.trans (.symm ?_) ab)
-        exact Nat.cast_inj.1 (gcdab_eq_gcdac pp.pos H)
+        exact Nat.cast_inj.1 (gcdab_eq_gcdac h₃.pos H)
       ·
         refine ((Int.even_pow (n := p)).1 (H.symm ▸ Int.even_add.2 (iff_of_false ?_ ?_))).1
         · exact fun h => ea (Int.even_pow.1 h).1
@@ -50,7 +50,7 @@ private lemma  of_counterexample (a b c : ℤ) (ha : a ≠ 0) (hb : b ≠ 0) (hc
     · cases a_odd' a_mod (by decide)
     · exact ⟨a, b, c, a0, b0, c0, ab, a_mod, eb, H⟩
   exact ⟨{
-    a, b, c, ha0, hb0, hc0, p, pp, hp5, hFLT
+    a, b, c, ha0, hb0, hc0, p, h₃, h₄, hFLT
     hgcdab := by simp [gcd, ab]
     ha4 := (ZMod.intCast_eq_intCast_iff ..).2 ha3
     hb2 := (ZMod.intCast_zmod_eq_zero_iff_dvd ..).2 (even_iff_two_dvd.1 eb)
@@ -62,17 +62,17 @@ private lemma  of_counterexample (a b c : ℤ) (ha : a ≠ 0) (hb : b ≠ 0) (hc
 private lemma main
   {a b c : ℤ}
   {p : ℕ}
-  {pp : p.Prime}
+  {h₃ : p.Prime}
 -- given
-  (ha : a ≠ 0)
-  (hb : b ≠ 0)
-  (hc : c ≠ 0)
-  (hp5 : 5 ≤ p)
+  (h₀ : a ≠ 0)
+  (h₁ : b ≠ 0)
+  (h₂ : c ≠ 0)
+  (h₄ : p ≥ 5)
   (H : a ^ p + b ^ p = c ^ p) :
 -- imply
   Nonempty FreyPackage :=
 -- proof
-  of_counterexample a b c ha hb hc p pp hp5 H
+  of_counterexample a b c h₀ h₁ h₂ p h₃ h₄ H
 
 
 -- created on 2026-10-23

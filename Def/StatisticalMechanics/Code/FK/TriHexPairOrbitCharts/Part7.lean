@@ -19,6 +19,6 @@ namespace StatMech.FK.PeriodicPlanar
 open Lattice
 
 
-def boolOrdered (b c : Bool) : Prop := b = false ∨ c = true
+@[expose] def boolOrdered (b c : Bool) : Prop := b = false ∨ c = true
 
 end StatMech.FK.PeriodicPlanar

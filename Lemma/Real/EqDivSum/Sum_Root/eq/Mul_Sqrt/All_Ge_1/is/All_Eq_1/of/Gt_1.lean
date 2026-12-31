@@ -5,7 +5,7 @@ import Lemma.Nat.LtCoeS.is.Lt
 import Lemma.Nat.Gt.of.Gt.Gt
 import Lemma.Nat.All_Eq.of.All_Eq.Eq
 import Lemma.Nat.All_Eq.of.All_Eq.Lt
-import Lemma.Nat.Eq.of.All_Eq.Lt
+import Lemma.Nat.Eq.All_Eq.Lt
 import Lemma.Nat.Ge.of.Eq
 open Real Finset Nat Rat
 
@@ -35,7 +35,7 @@ private lemma main
     intro h'
     have h_Lt : n < n + 1 := by norm_num
     have h_All_Eq := All_Eq.of.All_Eq.Lt.is_constant h_Lt h'
-    have h_Eq := Eq.of.All_Eq.Lt.is_constant h_Lt h'
+    have h_Eq := Eq.All_Eq.Lt.is_constant h_Lt h'
     split_ands
     ·
       have := Sum.eq.Mul.of.All_Eq.range h_All_Eq

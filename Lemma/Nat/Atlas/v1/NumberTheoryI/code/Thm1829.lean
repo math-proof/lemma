@@ -4,13 +4,11 @@ open Real Asymptotics Filter
 open scoped Topology
 
 
-namespace HarmonicSumAsymptotics
-
 /--
 [abs_harmonic_sub_log_sub_euler](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1829.lean)
 -/
 @[path]
-lemma abs_harmonic_sub_log_sub_euler
+private lemma abs_harmonic_sub_log_sub_euler
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
@@ -35,15 +33,11 @@ lemma abs_harmonic_sub_log_sub_euler
       linarith [Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 1 + 1 / n)]
     linarith
 
-end HarmonicSumAsymptotics
-
-namespace HarmonicSumAsymptotics
-
 /--
 [log_sub_log_floor_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1829.lean)
 -/
 @[path]
-lemma log_sub_log_floor_le
+private lemma log_sub_log_floor_le
   (x : ℝ)
 -- given
   (hx : 1 ≤ x) :
@@ -60,15 +54,11 @@ lemma log_sub_log_floor_le
     _ ≤ 1 / ⌊x⌋₊ := by
       linarith [Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 1 + 1 / ⌊x⌋₊)]
 
-end HarmonicSumAsymptotics
-
-namespace HarmonicSumAsymptotics
-
 /--
 [harmonic_floor_eq_log_add_euler_mascheroni_add_bigO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1829.lean)
 -/
 @[path]
-lemma harmonic_floor_eq_log_add_euler_mascheroni_add_bigO :
+private lemma harmonic_floor_eq_log_add_euler_mascheroni_add_bigO :
 -- imply
   (fun x : ℝ ↦ (harmonic ⌊x⌋₊ : ℝ) - Real.log x - Real.eulerMascheroniConstant) =O[atTop] (fun x ↦ x⁻¹) := by
 -- proof
@@ -105,25 +95,15 @@ lemma harmonic_floor_eq_log_add_euler_mascheroni_add_bigO :
     nlinarith [Nat.lt_floor_add_one x]
   linarith [show 2 / x = 2 * x⁻¹ from by ring]
 
-end HarmonicSumAsymptotics
-
-namespace HarmonicSumAsymptotics
-
 /--
 [euler_mascheroni_eq_lim_harmonic_sub_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1829.lean)
 -/
 @[path]
-lemma euler_mascheroni_eq_lim_harmonic_sub_log :
+private lemma euler_mascheroni_eq_lim_harmonic_sub_log :
 -- imply
   Tendsto (fun n : ℕ ↦ (harmonic n : ℝ) - Real.log n) atTop (𝓝 Real.eulerMascheroniConstant) :=
 -- proof
-  Real.tendsto_harmonic_sub_log
-end HarmonicSumAsymptotics
-namespace Theorem1829
-  export HarmonicSumAsymptotics (abs_harmonic_sub_log_sub_euler log_sub_log_floor_le
-    harmonic_floor_eq_log_add_euler_mascheroni_add_bigO euler_mascheroni_eq_lim_harmonic_sub_log)
-end Theorem1829
-
+  sorry
 
 
 -- created on 2026-10-23

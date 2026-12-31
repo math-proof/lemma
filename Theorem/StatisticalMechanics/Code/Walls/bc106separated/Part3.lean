@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc106separated.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc106separated.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc103contractdeg
+import all Def.StatisticalMechanics.Code.Walls.bc106separated
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc105contraction
 public import Theorem.StatisticalMechanics.Code.Walls.bc101mengergap

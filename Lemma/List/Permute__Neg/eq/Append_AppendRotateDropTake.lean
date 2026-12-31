@@ -2,7 +2,7 @@ module
 public import Lemma.List.Cons_Append.eq.AppendCons
 public import Lemma.List.DropTake.eq.ListGet
 public import Lemma.List.LengthTake.eq.Min_Length
-public import Lemma.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
+public import Lemma.List.Permute.eq.Append_Rotate_Min_SubLength_1.GtLength_0
 public import Lemma.List.SliceTake.eq.Slice.of.Ge
 public import Lemma.List.TakeDrop.eq.Slice
 public import Lemma.Nat.EqSub.of.EqAdd
@@ -28,7 +28,7 @@ private lemma main
   if h_i' : i + 1 = s.length then
     have h_i' := Eq_Fin.of.EqVal (Eq_Sub.of.EqAdd h_i')
     rw [h_i']
-    rw [Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+    rw [Permute.eq.Append_Rotate_Min_SubLength_1.GtLength_0]
     ·
       simp [EqAddSub.of.Ge (Ge_1 i)]
     ·
@@ -52,14 +52,14 @@ private lemma main
           rw [Append_Append.eq.AppendAppend]
           rw [Cons.eq.Append]
           repeat rw [Append_Append.eq.AppendAppend]
-          apply Append.of.Eq
+          apply Append.Eq
           rw [TakeDrop.eq.Slice]
           rw [EqAddSub.of.Ge (by assumption)]
           rw [TakeTake.eq.Take.of.Ge (by simp_all; linarith)]
           repeat rw [AppendAppend.eq.Append_Append]
-          apply Append.of.Eq.left
+          apply Append.Eq.left
           rw [DropTake.eq.ListGet]
-          apply Append.of.Eq.left
+          apply Append.Eq.left
           rw [SliceTake.eq.Slice.of.Ge]
           linarith
         ·
@@ -75,13 +75,13 @@ private lemma main
         simp [Sub.eq.Zero.of.Lt h_d]
         rw [Slice_0.eq.Take]
         rw [Cons_Append.eq.AppendCons]
-        apply Append.of.Eq
+        apply Append.Eq
         rw [EqMin.of.Gt (by omega)]
         rw [Rotate.eq.AppendDrop__Take.of.GeLength]
         ·
           rw [TakeTake.eq.Take.of.Ge (by linarith)]
           rw [Cons.eq.Append]
-          apply Append.of.Eq
+          apply Append.Eq
           simp [DropTake.eq.ListGet]
         ·
           simp_all

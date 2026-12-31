@@ -1,15 +1,16 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-open CategoryTheory
 
 
-namespace AlgebraicGeometry
+open CategoryTheory AlgebraicGeometry
+
+
 
 /--
 [exists_maximal_extension_of_irreducible_separated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MaximalExtension.lean)
 -/
 @[path]
-lemma exists_maximal_extension_of_irreducible_separated
+private lemma exists_maximal_extension_of_irreducible_separated
   {X Y : Scheme.{u}}
   [IrreducibleSpace X]
   [IsReduced X]
@@ -28,7 +29,10 @@ lemma exists_maximal_extension_of_irreducible_separated
       _ = f.toRationalMap.domain := by rw [htoRational]
       _ = f.toRationalMap.toPartialMap.domain := rfl
 
-end AlgebraicGeometry
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

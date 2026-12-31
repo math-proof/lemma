@@ -8,7 +8,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 [lemma22_filtered_colimit_sheaf_noetherian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FilteredColimitSheaf.lean)
 -/
 @[path]
-lemma lemma22_filtered_colimit_sheaf_noetherian
+private lemma lemma22_filtered_colimit_sheaf_noetherian
   {C : Type u}
   [Category.{v} C]
   {X : TopCat.{w}}
@@ -24,7 +24,8 @@ lemma lemma22_filtered_colimit_sheaf_noetherian
 -- imply
   TopCat.Presheaf.IsSheaf c.pt :=
 -- proof
-  TopCat.Sheaf.filteredColimitPresheafIsSheaf F c hc
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

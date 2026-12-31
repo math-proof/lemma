@@ -132,7 +132,7 @@ private lemma ndarray
     rw [PermuteTailMul.eq.MulPermuteTailS.ndarray]
     symm
     apply MulCastS.eq.Cast_Mul.of.Eq.ndarray
-    rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h_end d]
+    rw [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 h_end d]
     have h_toNat : (1 + (d : ℤ)).toNat = d + 1 := by omega
     simp [h_toNat]
   ·

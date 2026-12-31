@@ -5,8 +5,8 @@ import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropTail.eq.Drop
 import Lemma.List.GetSet.eq.Get_0.of.Gt_0.GtLength_0
-import Lemma.List.ProdTake.eq.Mul_ProdTakeTail.of.Gt_0.GtLength_0
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake.eq.MulGet_0ProdTakeTail_Sub_1.Gt_0.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.List.TailSet.eq.SetTail.of.Gt_0
 import Lemma.Tensor.GtLength.of.GtLength_0
 import Lemma.Tensor.LengthResize.eq.Length.of.GtVal_0
@@ -96,8 +96,8 @@ private lemma main
                 split_ifs with h? h_lt h_lt'
                 ·
                   simp only [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
-                  refine Eq.trans ?_ (GetCast.eq.Get.of.Eq.fin (by simp) ((X.splitAt 1).get ⟨i, by rwa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]⟩) _).symm
-                  refine Eq.trans ?_ (GetSplitAt.eq.Get_AddMul_ProdDrop.fin (d := 1) X ⟨i, by rwa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]⟩ _).symm
+                  refine Eq.trans ?_ (GetCast.eq.Get.of.Eq.fin (by simp) ((X.splitAt 1).get ⟨i, by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]⟩) _).symm
+                  refine Eq.trans ?_ (GetSplitAt.eq.Get_AddMul_ProdDrop.fin (d := 1) X ⟨i, by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]⟩ _).symm
                   congr 1
                   simp
                   rw [EqAddSub.of.Ge (by grind)]
@@ -135,7 +135,7 @@ private lemma main
               ·
                 simp
                 rw [Drop.eq.DropTail s d]
-                rw [ProdTake.eq.Mul_ProdTakeTail.of.Gt_0.GtLength_0 h_s h_d]
+                rw [ProdTake.eq.MulGet_0ProdTakeTail_Sub_1.Gt_0.GtLength_0 h_s h_d]
                 rw [_root_.mul_assoc]
                 rw [TailSet.eq.SetTail.of.Gt_0 (by grind)]
                 rw [← h_prodset]
@@ -148,13 +148,13 @@ private lemma main
             rw [EqAddSub.of.Ge (by grind)]
             rwa [Drop.eq.DropTail s d]
         ·
-          rwa [ProdTake_1.eq.Get_0.of.GtLength_0]
+          rwa [ProdTake_1.eq.Get_0.GtLength_0]
         ·
           rw [ProdTake_1.eq.HeadD_1]
   ·
     rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
     rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 h_s h_d]
-    rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by simpa)]
+    rw [ProdTake_1.eq.Get_0.GtLength_0 (by simpa)]
     rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 h_s h_d]
 
 @[path]

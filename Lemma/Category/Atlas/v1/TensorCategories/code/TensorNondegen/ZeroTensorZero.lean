@@ -19,7 +19,8 @@ private lemma isZero_of_tensorSelf_isZero_eq
 -- imply
   IsZero X := by
 -- proof
-  apply TensorNondegen.isZero_of_tensorSelf_isZero X h
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

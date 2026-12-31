@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.ArithmeticGeometry.code.CompleteVarieties
-open AlgebraicGeometry in IsCompleteVariety
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.ArithmeticGeometry.code.CompleteVarieties
+open AlgebraicGeometry
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace IsCompleteVariety
 
 /--
 [lemma_16_12](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompleteVarieties.lean)
 -/
 @[path]
-lemma lemma_16_12
+private lemma main
   {X : Type u}
   [TopologicalSpace X]
   [hX : IsCompleteVariety X]
@@ -58,15 +59,18 @@ lemma lemma_16_12
           exact ⟨(⟨φ x, x, rfl⟩, z'), hS', rfl⟩
     }
 
-end IsCompleteVariety
 
-namespace IsCompleteVariety
+/--
+[lemma_16_12](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompleteVarieties.lean)
+-/
+public abbrev IsCompleteVariety.lemma_16_12 := @_root_.main
+
 
 /--
 [isCompleteVariety_of_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompleteVarieties.lean)
 -/
 @[path]
-lemma isCompleteVariety_of_isClosed
+private lemma isCompleteVariety_of_isClosed_path
   {X : Type u}
   [TopologicalSpace X]
   [hX : IsCompleteVariety X]
@@ -74,29 +78,33 @@ lemma isCompleteVariety_of_isClosed
 -- given
   (hV : IsClosed V) :
 -- imply
-  IsCompleteVariety V where isVariety :=
+  IsCompleteVariety V := by
 -- proof
-  TopologicalSpace.NoetherianSpace.set V
-    isClosedMap_snd := by
-      intro Z _inst _noeth
-      have h_eq : (Prod.snd : V × Z → Z) = (Prod.snd : X × Z → Z) ∘ Prod.map Subtype.val id := by
-        ext ⟨v, z⟩; simp
-      rw [h_eq]
-      have h_incl : Topology.IsClosedEmbedding (Prod.map (Subtype.val : V → X) (id : Z → Z)) := by
-        constructor
-        · exact (Topology.IsClosedEmbedding.subtypeVal hV).isEmbedding.prodMap .id
-        · rw [Set.range_prodMap, Subtype.range_val, Set.range_id]
-          exact hV.prod isClosed_univ
-      exact (hX.isClosedMap_snd Z).comp h_incl.isClosedMap
-end IsCompleteVariety
+  refine ⟨TopologicalSpace.NoetherianSpace.set V, ?_⟩
+  intro Z _inst _noeth
+  have h_eq : (Prod.snd : V × Z → Z) = (Prod.snd : X × Z → Z) ∘ Prod.map Subtype.val id := by
+    ext ⟨v, z⟩; simp
+  rw [h_eq]
+  have h_incl : Topology.IsClosedEmbedding (Prod.map (fun x : V => (x : X)) (fun z : Z => z)) :=
+    Topology.IsClosedEmbedding.prodMap (Topology.IsClosedEmbedding.subtypeVal hV)
+      (Topology.IsClosedEmbedding.id (X := Z))
+  exact (hX.isClosedMap_snd Z).comp h_incl.isClosedMap
+
+
 open AlgebraicGeometry
+
+
+/--
+[isCompleteVariety_of_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompleteVarieties.lean)
+-/
+public abbrev IsCompleteVariety.isCompleteVariety_of_isClosed := @_root_.isCompleteVariety_of_isClosed_path
 
 
 /--
 [complete_affine_variety_subsingleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CompleteVarieties.lean)
 -/
 @[path]
-lemma complete_affine_variety_subsingleton
+private lemma complete_affine_variety_subsingleton_path
   {K : Type u}
   [Field K]
   {X : Scheme.{u}}
@@ -115,3 +123,4 @@ lemma complete_affine_variety_subsingleton
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

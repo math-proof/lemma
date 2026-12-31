@@ -6,7 +6,8 @@ public import Theorem.StatisticalMechanics.Code.Ising.KWDualBijection.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.BoxGraphPath.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardStar.Part4
 public import Theorem.StatisticalMechanics.Code.FK.EdgeConfigZ.Part15
-public import Abbrev.StatisticalMechanics.Code.Onsager.SignedLoopPlusRectCutCycle.Part2
+public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusRectCutCycle.Part9
+public import Abbrev.Onsager.Type.Nat
 open Finset SimpleGraph
 open scoped symmDiff
 

@@ -1,5 +1,5 @@
 import Lemma.Tensor.DataCast.as.Data.of.Eq
-import Lemma.List.Permute.of.Add.ge.SubLength_1
+import Lemma.List.Permute.Ge_SubLength_1
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.Nat.Add_1.ge.Mod1
 import Lemma.Nat.Eq.of.Sub.eq.Zero.Ge
@@ -84,7 +84,7 @@ private lemma main
     ·
       apply SEq.of.SEqDataS.Eq
       ·
-        rw [Permute.of.Add.ge.SubLength_1 (by omega)]
+        rw [Permute.Ge_SubLength_1 (by omega)]
       ·
         simp
         apply SEqCast.of.SEq.Eq
@@ -306,8 +306,8 @@ private lemma permute_succ_pos
       omega
     have h'2 : (i : ℕ) + (k + 2) ≥ s.length - 1 := by omega
     have hshape : s.permute i ((k + 1 : ℕ) : ℤ) = s.permute i ((k + 2 : ℕ) : ℤ) :=
-      (Permute.of.Add.ge.SubLength_1 (s := s) (i := i) (d := k + 1) h'1).trans
-        (Permute.of.Add.ge.SubLength_1 (s := s) (i := i) (d := k + 2) h'2).symm
+      (Permute.Ge_SubLength_1 (s := s) (i := i) (d := k + 1) h'1).trans
+        (Permute.Ge_SubLength_1 (s := s) (i := i) (d := k + 2) h'2).symm
     apply SEq.of.SEqDataS.Eq.ndarray hshape
     have hprod : (s.permute i ((k + 1 : ℕ) : ℤ)).prod = (s.permute i ((k + 2 : ℕ) : ℤ)).prod :=
       congrArg List.prod hshape
@@ -426,8 +426,8 @@ private lemma permute_succ_zero
       omega
     have h'1 : (i : ℕ) + 1 ≥ s.length - 1 := by omega
     have hshape : s.permute i ((0 : ℕ) : ℤ) = s.permute i ((1 : ℕ) : ℤ) :=
-      (Permute.of.Add.ge.SubLength_1 (s := s) (i := i) (d := 0) h'0).trans
-        (Permute.of.Add.ge.SubLength_1 (s := s) (i := i) (d := 1) h'1).symm
+      (Permute.Ge_SubLength_1 (s := s) (i := i) (d := 0) h'0).trans
+        (Permute.Ge_SubLength_1 (s := s) (i := i) (d := 1) h'1).symm
     apply SEq.of.SEqDataS.Eq.ndarray hshape
     have hdataL : Function.SEq (X.permute i (0 : ℤ)).data X.data := by
       simp only [NDArray.permute]

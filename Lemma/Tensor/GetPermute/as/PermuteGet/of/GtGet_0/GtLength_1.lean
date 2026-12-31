@@ -1,7 +1,7 @@
 import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.ProdPermute.eq.Prod
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.List.TailPermute.eq.PermuteTail.of.GtLength_Add_1
 import Lemma.Nat.Div.eq.Zero.of.Lt
 import Lemma.Nat.DivAddMul.eq.Add_Div.of.Gt_0
@@ -40,14 +40,14 @@ private lemma main
   ·
     apply SEq_Cast.of.SEq.Eq
     ·
-      rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+      rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
     ·
       unfold permuteHead
       simp
       apply SEq.of.SEqDataS.Eq
       ·
         rw [TailPermute.eq.PermuteTail.of.GtLength_Add_1 h]
-        rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+        rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
       ·
         simp
         rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (by simp; omega) (X.permute ⟨1, h⟩ d) ⟨k, by rwa [GetPermute.eq.Get.of.Gt (by simp)]⟩]
@@ -60,7 +60,7 @@ private lemma main
           simp
           have h_prod : ((s.permute ⟨1, h⟩ ↑d).drop 1).prod = ((s.tail.take (d + 1)).rotate 1).prod * (s.tail.drop (d + 1)).prod := by
             simp [TailPermute.eq.PermuteTail.of.GtLength_Add_1 h]
-            simp [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+            simp [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
           apply SEq.of.All_EqGetS.Eq.fin h_prod
           intro t
           have h_t := t.isLt
@@ -223,7 +223,7 @@ private lemma ndarray
     let d := e + 1
     apply SEq_Cast.of.SEq.Eq
     ·
-      rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+      rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
     ·
       unfold NDArray.permuteHead
       simp
@@ -232,15 +232,15 @@ private lemma ndarray
         have hcast : ((e + 1 : ℕ) : ℤ) = (↑e + 1 : ℤ) := by push_cast; rfl
         rw [← hcast]
         rw [TailPermute.eq.PermuteTail.of.GtLength_Add_1 h]
-        rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+        rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
       ·
         have h_kp : k < ((s.permute ⟨1, h⟩ (↑e + 1)).take 1).prod := by
-          rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by simp; omega)]
+          rw [ProdTake_1.eq.Get_0.GtLength_0 (by simp; omega)]
           have hget := GetPermute.eq.Get.of.Gt (s := s) (i := ⟨1, h⟩) (j := 0) (by simp) (e + 1)
           simp only [Int.natCast_add, Int.natCast_one] at hget
           rwa [hget]
         have h_split := DataGet.as.GetSplitAtData.of.GtLength_0.ndarray (by simp; omega)
-          (X.permute ⟨1, h⟩ (↑e + 1)) ⟨k, by rwa [← ProdTake_1.eq.Get_0.of.GtLength_0 (s := s.permute ⟨1, h⟩ (↑e + 1)) (by simp; omega)]⟩
+          (X.permute ⟨1, h⟩ (↑e + 1)) ⟨k, by rwa [← ProdTake_1.eq.Get_0.GtLength_0 (s := s.permute ⟨1, h⟩ (↑e + 1)) (by simp; omega)]⟩
         simp only [GetElem.getElem] at h_split
         rw [SEq.cast.comm (V := fun n => Fin n → α) h_split]
         apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
@@ -251,7 +251,7 @@ private lemma ndarray
         ·
           have h_prod : ((s.permute ⟨1, h⟩ ↑d).drop 1).prod = ((s.tail.take (d + 1)).rotate 1).prod * (s.tail.drop (d + 1)).prod := by
             simp [TailPermute.eq.PermuteTail.of.GtLength_Add_1 h]
-            simp [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+            simp [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
           apply SEq.of.All_EqGetS.Eq.fun h_prod
           intro t
           have h_t := t.isLt

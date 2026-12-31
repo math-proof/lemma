@@ -1,5 +1,5 @@
 import Lemma.Int.EqNegNeg
-import Lemma.Int.Lt.of.GtNegS
+import Lemma.Int.Lt.GtNegS
 open Int
 
 
@@ -15,7 +15,7 @@ private lemma main
 -- imply
   -x < -y := by
 -- proof
-  apply Lt.of.GtNegS
+  apply Lt.GtNegS
   repeat rw [EqNegNeg]
   assumption
 

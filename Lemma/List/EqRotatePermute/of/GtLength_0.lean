@@ -1,5 +1,5 @@
 import Def.Data.List.List.Basic
-import Lemma.List.Permute.eq.Rotate.of.GtLength_0
+import Lemma.List.Permute.eq.Rotate_1.GtLength_0
 import Lemma.List.EqRotateRotate.of.GeLength
 open List
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   (s.permute ⟨0, h⟩ (s.length - 1 : ℕ)).rotate (s.length - 1) = s := by
 -- proof
-  rw [Permute.eq.Rotate.of.GtLength_0]
+  rw [Permute.eq.Rotate_1.GtLength_0]
   rw [EqRotateRotate.of.GeLength]
   omega
 

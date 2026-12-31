@@ -1,6 +1,6 @@
 module
 public import Lemma.List.LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength
-public import Lemma.List.ProdTake.eq.MulProdTake.of.GtLength
+public import Lemma.List.ProdTake_Add_1.eq.MulProdTake.GtLength
 open List
 
 
@@ -13,7 +13,7 @@ private lemma simp
 -- imply
   (⟨i, (s.take (d + 1)).prod, s[d]⟩ : Slice).length (s.take (d + 1)).prod = (s.take d).prod := by
 -- proof
-  repeat rw [ProdTake.eq.MulProdTake.of.GtLength]
+  repeat rw [ProdTake_Add_1.eq.MulProdTake.GtLength]
   .
     simp_all [LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength h_d h_i]
   .
@@ -33,4 +33,4 @@ private lemma main
 
 
 -- created on 2025-11-15
--- updated on 2026-12-10
+-- updated on 2026-12-31

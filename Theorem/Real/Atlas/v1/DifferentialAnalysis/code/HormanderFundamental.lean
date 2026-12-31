@@ -1,35 +1,43 @@
 module
-
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.DifferentialAnalysis.code.HormanderFundamental
-
 public section
 
-open Distribution DifferentialOperators
-open scoped SchwartzMap LineDeriv Pointwise Manifold
 
+/-
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+-/
+
+open scoped SchwartzMap LineDeriv Pointwise Manifold
+open Distribution
+
+noncomputable section
 
 namespace DifferentialOperators
 
-/--
-[hormander_convolution_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
--/
-@[path]
-lemma hormander_convolution_smooth
-  {n : ℕ}
-  {n : ℕ}
-  {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
-  {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)} :
--- imply
-  ContDiff ℝ (⊤ : ℕ∞) (temperedConvolution u φ) := by
--- proof
+variable {n : ℕ}
+
+
+/-- Hörmander Theorem 4.1.1 (Melrose Theorem 11.6) — smoothness: the convolution `u ∗ φ` of a tempered distribution with a Schwartz function is `C^∞`. -/
+theorem hormander_convolution_smooth
+    {n : ℕ}
+    (u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ))
+    (φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)) :
+    ContDiff ℝ (⊤ : ℕ∞) (temperedConvolution u φ) := by
+
+
   set φ_neg := SchwartzMap.compCLMOfContinuousLinearEquiv ℂ
-    (ContinuousLinearEquiv.neg ℝ) φ with hφ_neg_def
+      (ContinuousLinearEquiv.neg ℝ) φ with hφ_neg_def
+
   suffices h : temperedConvolution u φ =
-    fun x => u (SchwartzMap.compSubConstCLM ℂ x φ_neg) by
+      fun x => u (SchwartzMap.compSubConstCLM ℂ x φ_neg) by
     rw [h]
     exact SmoothingOperators.smoothing_produces_smooth u φ_neg
+
   funext x
   show u (schwartzTranslateReflect φ x) = u (SchwartzMap.compSubConstCLM ℂ x φ_neg)
   congr 1
@@ -39,156 +47,161 @@ lemma hormander_convolution_smooth
     ContinuousLinearEquiv.coe_neg, Function.comp]
   congr 1
   simp [sub_eq_add_neg]
-set_option maxHeartbeats 800000
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+set_option maxHeartbeats 800000 in
+/-- The convolution `u ∗ φ` has polynomial growth: there exist `C > 0` and `k : ℕ` with `‖(u ∗ φ)(x)‖ ≤ C · ⟨x⟩^k`. -/
+theorem hormander_convolution_polynomial_growth
+    {n : ℕ}
+    (u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ))
+    (φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)) :
+    ∃ (C : ℝ) (k : ℕ), 0 < C ∧
+      ∀ x : EuclideanSpace ℝ (Fin n),
+        ‖temperedConvolution u φ x‖ ≤ C * (1 + ‖x‖ ^ 2) ^ ((k : ℝ) / 2) := by
 
-/--
-[hormander_convolution_polynomial_growth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
--/
-@[path]
-lemma hormander_convolution_polynomial_growth
-  {n : ℕ}
-  {n : ℕ}
-  {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
-  {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)} :
--- imply
-  ∃ (C : ℝ) (k : ℕ), 0 < C ∧ ∀ x : EuclideanSpace ℝ (Fin n), ‖temperedConvolution u φ x‖ ≤ C * (1 + ‖x‖ ^ 2) ^ ((k : ℝ) / 2) := by
--- proof
-  obtain ⟨s, C₀, hle⟩ := TemperedDistributions.seminorm_bound_of_continuous u
+
+  obtain ⟨s, C₀, hle⟩ := TemperedDistributions.seminorm_bound_of_continuous (F := ℂ) (u := u)
+
   have hu_bound : ∀ ψ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ),
-    ‖u ψ‖ ≤ C₀ * (s.sup (schwartzSeminormFamily ℂ
-      (EuclideanSpace ℝ (Fin n)) ℂ)) ψ := by
+      ‖u ψ‖ ≤ C₀ * (s.sup (schwartzSeminormFamily ℂ
+        (EuclideanSpace ℝ (Fin n)) ℂ)) ψ := by
     intro ψ
     have := Seminorm.le_def.mp hle ψ
     simp only [Seminorm.comp_apply, Seminorm.smul_apply,
       NNReal.smul_def, smul_eq_mul] at this
     exact this
+
+
   set K := s.sup (fun p => p.1) with hK_def
+
+
   let B := s.sum (fun p => 2 ^ K * (SchwartzMap.seminorm ℝ 0 p.2 φ +
     SchwartzMap.seminorm ℝ p.1 p.2 φ))
   have hB_nn : 0 ≤ B := Finset.sum_nonneg (fun _ _ => by positivity)
+
   have hB_mem : ∀ p ∈ s, 2 ^ K * (SchwartzMap.seminorm ℝ 0 p.2 φ +
-    SchwartzMap.seminorm ℝ p.1 p.2 φ) ≤ B := by
+      SchwartzMap.seminorm ℝ p.1 p.2 φ) ≤ B := by
     intro p hp
     apply Finset.single_le_sum _ hp
     intro q _
     exact mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) _)
       (add_nonneg (apply_nonneg _ _) (apply_nonneg _ _))
+
+
   refine ⟨↑C₀ * B + 1, 2 * K, by positivity, fun x => ?_⟩
   have hx2_pos : (0 : ℝ) < 1 + ‖x‖ ^ 2 := by positivity
   have hx2_ge1 : (1 : ℝ) ≤ (1 + ‖x‖ ^ 2) ^ K :=
     one_le_pow₀ (show (1 : ℝ) ≤ 1 + ‖x‖ ^ 2 by nlinarith [sq_nonneg ‖x‖])
+
+
   have hrpow_eq : (1 + ‖x‖ ^ 2) ^ ((↑(2 * K) : ℝ) / 2) = (1 + ‖x‖ ^ 2) ^ K := by
     have : ((↑(2 * K) : ℝ)) / 2 = (K : ℝ) := by push_cast; ring
     rw [this, Real.rpow_natCast]
   rw [hrpow_eq]
+
   show ‖u (schwartzTranslateReflect φ x)‖ ≤ (↑C₀ * B + 1) * (1 + ‖x‖ ^ 2) ^ K
+
   calc ‖u (schwartzTranslateReflect φ x)‖
-    ≤ ↑C₀ * (s.sup (schwartzSeminormFamily ℂ (EuclideanSpace ℝ (Fin n)) ℂ))
-      (schwartzTranslateReflect φ x) := hu_bound _
+      ≤ ↑C₀ * (s.sup (schwartzSeminormFamily ℂ (EuclideanSpace ℝ (Fin n)) ℂ))
+          (schwartzTranslateReflect φ x) := hu_bound _
     _ ≤ ↑C₀ * (B * (1 + ‖x‖ ^ 2) ^ K) := by
-      apply mul_le_mul_of_nonneg_left _ (by positivity : (0 : ℝ) ≤ ↑C₀)
-      apply Seminorm.finset_sup_apply_le (by positivity)
-      intro ⟨k, l⟩ hkl
-      rw [SchwartzMap.schwartzSeminormFamily_apply]
-      apply le_trans (SchwartzMap.seminorm_le_bound ℂ k l
-        (schwartzTranslateReflect φ x)
-        (by positivity : 0 ≤ 2 ^ (k - 1) * (‖x‖ ^ k *
-          SchwartzMap.seminorm ℝ 0 l φ + SchwartzMap.seminorm ℝ k l φ))
-        (fun y => ?_))
-      ·
-        calc 2 ^ (k - 1) * (‖x‖ ^ k * SchwartzMap.seminorm ℝ 0 l φ +
-          SchwartzMap.seminorm ℝ k l φ)
-          ≤ 2 ^ K * (‖x‖ ^ k * SchwartzMap.seminorm ℝ 0 l φ +
-            SchwartzMap.seminorm ℝ k l φ) := by
-            apply mul_le_mul_of_nonneg_right _ (by positivity)
-            exact pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (Nat.sub_le k 1 |>.trans
-              (Finset.le_sup (f := fun p => p.1) hkl))
-          _ ≤ 2 ^ K * ((1 + ‖x‖ ^ 2) ^ K * SchwartzMap.seminorm ℝ 0 l φ +
-            (1 + ‖x‖ ^ 2) ^ K * SchwartzMap.seminorm ℝ k l φ) := by
-            apply mul_le_mul_of_nonneg_left _ (by positivity)
-            apply add_le_add
-            · apply mul_le_mul_of_nonneg_right _ (by positivity)
-              calc ‖x‖ ^ k ≤ (1 + ‖x‖ ^ 2) ^ k :=
-                pow_le_pow_left₀ (norm_nonneg _)
-                  (by nlinarith [sq_nonneg (‖x‖ - 1)]) k
-                _ ≤ (1 + ‖x‖ ^ 2) ^ K :=
-                  pow_le_pow_right₀ (by nlinarith [sq_nonneg ‖x‖])
-                    (Finset.le_sup (f := fun p => p.1) hkl)
-            · exact le_mul_of_one_le_left (by positivity) hx2_ge1
-          _ = 2 ^ K * (SchwartzMap.seminorm ℝ 0 l φ + SchwartzMap.seminorm ℝ k l φ) *
-            (1 + ‖x‖ ^ 2) ^ K := by ring
-          _ ≤ B * (1 + ‖x‖ ^ 2) ^ K := by
-            apply mul_le_mul_of_nonneg_right _ (by positivity)
-            exact hB_mem ⟨k, l⟩ hkl
-      ·
-        have hnorm_eq : ∀ z, ‖iteratedFDeriv ℝ l (⇑(schwartzTranslateReflect φ x)) z‖ =
-          ‖iteratedFDeriv ℝ l (↑φ) (x - z)‖ := by
-          intro z
-          show ‖iteratedFDeriv ℝ l (fun z => φ (x - z)) z‖ =
-            ‖iteratedFDeriv ℝ l (↑φ) (x - z)‖
-          have hfg : (fun z => φ (x - z)) =
-            (fun w => (↑φ : EuclideanSpace ℝ (Fin n) → ℂ) (x + w)) ∘
-              (LinearIsometryEquiv.neg ℝ) := by
-            ext z; simp [Function.comp, sub_eq_add_neg]
-          rw [hfg, LinearIsometryEquiv.norm_iteratedFDeriv_comp_right,
-            iteratedFDeriv_comp_add_left]
-          simp [sub_eq_add_neg]
-        simp_rw [hnorm_eq]
-        have hS₀ := SchwartzMap.le_seminorm ℝ 0 l φ (x - y)
-        rw [pow_zero, one_mul] at hS₀
-        have hSk := SchwartzMap.le_seminorm ℝ k l φ (x - y)
-        have htri : ‖y‖ ≤ ‖x‖ + ‖x - y‖ := by
-          calc ‖y‖ = ‖x - (x - y)‖ := by congr 1; abel
-            _ ≤ ‖x‖ + ‖x - y‖ := norm_sub_le _ _
-        have hpow : ‖y‖ ^ k ≤ (‖x‖ + ‖x - y‖) ^ k :=
-          pow_le_pow_left₀ (norm_nonneg _) htri k
-        have hbin : (‖x‖ + ‖x - y‖) ^ k ≤
-          2 ^ (k - 1) * (‖x‖ ^ k + ‖x - y‖ ^ k) :=
-          add_pow_le (norm_nonneg _) (norm_nonneg _) k
-        calc ‖y‖ ^ k * ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖
-          ≤ (‖x‖ + ‖x - y‖) ^ k * ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖ :=
-            mul_le_mul_of_nonneg_right hpow (norm_nonneg _)
-          _ ≤ 2 ^ (k - 1) * (‖x‖ ^ k + ‖x - y‖ ^ k) *
-            ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖ :=
-            mul_le_mul_of_nonneg_right hbin (norm_nonneg _)
-          _ = 2 ^ (k - 1) * (‖x‖ ^ k * ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖ +
-            ‖x - y‖ ^ k * ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖) := by ring
-          _ ≤ 2 ^ (k - 1) * (‖x‖ ^ k * SchwartzMap.seminorm ℝ 0 l φ +
-            SchwartzMap.seminorm ℝ k l φ) := by
-            apply mul_le_mul_of_nonneg_left _ (by positivity)
-            exact add_le_add
-              (mul_le_mul_of_nonneg_left hS₀ (by positivity))
-              hSk
+        apply mul_le_mul_of_nonneg_left _ (by positivity : (0 : ℝ) ≤ ↑C₀)
+
+        apply Seminorm.finset_sup_apply_le (by positivity)
+        intro ⟨k, l⟩ hkl
+        rw [SchwartzMap.schwartzSeminormFamily_apply]
+
+        apply le_trans (SchwartzMap.seminorm_le_bound ℂ k l
+          (schwartzTranslateReflect φ x)
+          (by positivity : 0 ≤ 2 ^ (k - 1) * (‖x‖ ^ k *
+            SchwartzMap.seminorm ℝ 0 l φ + SchwartzMap.seminorm ℝ k l φ))
+          (fun y => ?_))
+        ·
+          calc 2 ^ (k - 1) * (‖x‖ ^ k * SchwartzMap.seminorm ℝ 0 l φ +
+                SchwartzMap.seminorm ℝ k l φ)
+              ≤ 2 ^ K * (‖x‖ ^ k * SchwartzMap.seminorm ℝ 0 l φ +
+                SchwartzMap.seminorm ℝ k l φ) := by
+                apply mul_le_mul_of_nonneg_right _ (by positivity)
+                exact pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (Nat.sub_le k 1 |>.trans
+                  (Finset.le_sup (f := fun p => p.1) hkl))
+            _ ≤ 2 ^ K * ((1 + ‖x‖ ^ 2) ^ K * SchwartzMap.seminorm ℝ 0 l φ +
+                (1 + ‖x‖ ^ 2) ^ K * SchwartzMap.seminorm ℝ k l φ) := by
+                apply mul_le_mul_of_nonneg_left _ (by positivity)
+                apply add_le_add
+                · apply mul_le_mul_of_nonneg_right _ (by positivity)
+                  calc ‖x‖ ^ k ≤ (1 + ‖x‖ ^ 2) ^ k :=
+                        pow_le_pow_left₀ (norm_nonneg _)
+                          (by nlinarith [sq_nonneg (‖x‖ - 1)]) k
+                    _ ≤ (1 + ‖x‖ ^ 2) ^ K :=
+                        pow_le_pow_right₀ (by nlinarith [sq_nonneg ‖x‖])
+                          (Finset.le_sup (f := fun p => p.1) hkl)
+                · exact le_mul_of_one_le_left (by positivity) hx2_ge1
+            _ = 2 ^ K * (SchwartzMap.seminorm ℝ 0 l φ + SchwartzMap.seminorm ℝ k l φ) *
+                (1 + ‖x‖ ^ 2) ^ K := by ring
+            _ ≤ B * (1 + ‖x‖ ^ 2) ^ K := by
+                apply mul_le_mul_of_nonneg_right _ (by positivity)
+                exact hB_mem ⟨k, l⟩ hkl
+        ·
+
+
+          have hnorm_eq : ∀ z, ‖iteratedFDeriv ℝ l (⇑(schwartzTranslateReflect φ x)) z‖ =
+              ‖iteratedFDeriv ℝ l (↑φ) (x - z)‖ := by
+            intro z
+            show ‖iteratedFDeriv ℝ l (fun z => φ (x - z)) z‖ =
+              ‖iteratedFDeriv ℝ l (↑φ) (x - z)‖
+            have hfg : (fun z => φ (x - z)) =
+                (fun w => (↑φ : EuclideanSpace ℝ (Fin n) → ℂ) (x + w)) ∘
+                  (LinearIsometryEquiv.neg ℝ) := by
+              ext z; simp [Function.comp, sub_eq_add_neg]
+            rw [hfg, LinearIsometryEquiv.norm_iteratedFDeriv_comp_right,
+              iteratedFDeriv_comp_add_left]
+            simp [sub_eq_add_neg]
+          simp_rw [hnorm_eq]
+          have hS₀ := SchwartzMap.le_seminorm ℝ 0 l φ (x - y)
+          rw [pow_zero, one_mul] at hS₀
+          have hSk := SchwartzMap.le_seminorm ℝ k l φ (x - y)
+          have htri : ‖y‖ ≤ ‖x‖ + ‖x - y‖ := by
+            calc ‖y‖ = ‖x - (x - y)‖ := by congr 1; abel
+                 _ ≤ ‖x‖ + ‖x - y‖ := norm_sub_le _ _
+          have hpow : ‖y‖ ^ k ≤ (‖x‖ + ‖x - y‖) ^ k :=
+            pow_le_pow_left₀ (norm_nonneg _) htri k
+          have hbin : (‖x‖ + ‖x - y‖) ^ k ≤
+              2 ^ (k - 1) * (‖x‖ ^ k + ‖x - y‖ ^ k) :=
+            add_pow_le (norm_nonneg _) (norm_nonneg _) k
+          calc ‖y‖ ^ k * ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖
+              ≤ (‖x‖ + ‖x - y‖) ^ k * ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖ :=
+                mul_le_mul_of_nonneg_right hpow (norm_nonneg _)
+            _ ≤ 2 ^ (k - 1) * (‖x‖ ^ k + ‖x - y‖ ^ k) *
+                  ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖ :=
+                mul_le_mul_of_nonneg_right hbin (norm_nonneg _)
+            _ = 2 ^ (k - 1) * (‖x‖ ^ k * ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖ +
+                  ‖x - y‖ ^ k * ‖iteratedFDeriv ℝ l (↑φ) (x - y)‖) := by ring
+            _ ≤ 2 ^ (k - 1) * (‖x‖ ^ k * SchwartzMap.seminorm ℝ 0 l φ +
+                  SchwartzMap.seminorm ℝ k l φ) := by
+                apply mul_le_mul_of_nonneg_left _ (by positivity)
+                exact add_le_add
+                  (mul_le_mul_of_nonneg_left hS₀ (by positivity))
+                  hSk
     _ = ↑C₀ * B * (1 + ‖x‖ ^ 2) ^ K := by ring
     _ ≤ (↑C₀ * B + 1) * (1 + ‖x‖ ^ 2) ^ K := by
-      apply mul_le_mul_of_nonneg_right _ (by positivity)
-      linarith
+        apply mul_le_mul_of_nonneg_right _ (by positivity)
+        linarith
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/-- Differentiating the convolution on the right: `∂_m (u ∗ φ)(x) = (u ∗ (∂_m φ))(x)`. -/
+theorem hormander_convolution_deriv_right
+    {n : ℕ}
+    (u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ))
+    (φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ))
+    (m : EuclideanSpace ℝ (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    lineDeriv ℝ (temperedConvolution u φ) x m =
+      temperedConvolution u (∂_{m} φ) x := by
 
-/--
-[hormander_convolution_deriv_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
--/
-@[path]
-lemma hormander_convolution_deriv_right
-  {n : ℕ}
-  {n : ℕ}
-  {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
-  {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
-  {m : EuclideanSpace ℝ (Fin n)}
-  {x : EuclideanSpace ℝ (Fin n)} :
--- imply
-  lineDeriv ℝ (temperedConvolution u φ) x m = temperedConvolution u (∂_{m} φ) x := by
--- proof
+
   have hconv_gen : ∀ (ψ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)) (z : EuclideanSpace ℝ (Fin n)),
-    temperedConvolution u ψ z = u (SchwartzMap.compSubConstCLM ℂ z
-      (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (ContinuousLinearEquiv.neg ℝ) ψ)) := by
+      temperedConvolution u ψ z = u (SchwartzMap.compSubConstCLM ℂ z
+        (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (ContinuousLinearEquiv.neg ℝ) ψ)) := by
     intro ψ z
     show u (schwartzTranslateReflect ψ z) = _
     congr 1; ext y
@@ -197,49 +210,55 @@ lemma hormander_convolution_deriv_right
       SchwartzMap.compSubConstCLM_apply, ContinuousLinearEquiv.coe_neg, Function.comp]
     congr 1; simp [sub_eq_add_neg]
   set φ_neg := SchwartzMap.compCLMOfContinuousLinearEquiv ℂ
-    (ContinuousLinearEquiv.neg ℝ) φ
+      (ContinuousLinearEquiv.neg ℝ) φ
+
+
   have hψ_eq : SchwartzMap.compCLMOfContinuousLinearEquiv ℂ
-    (ContinuousLinearEquiv.neg ℝ) (∂_{m} φ) = ∂_{-m} φ_neg := by
+      (ContinuousLinearEquiv.neg ℝ) (∂_{m} φ) = ∂_{-m} φ_neg := by
     have h := SchwartzMap.lineDerivOp_compCLMOfContinuousLinearEquiv ℂ (-m)
       (ContinuousLinearEquiv.neg ℝ) φ
     simp only [ContinuousLinearEquiv.neg_apply, neg_neg] at h
     exact h.symm
+
+
   have : temperedConvolution u φ = fun z => u (SchwartzMap.compSubConstCLM ℂ z φ_neg) :=
     funext (hconv_gen φ)
   rw [show lineDeriv ℝ (temperedConvolution u φ) x m =
-    lineDeriv ℝ (fun z => u (SchwartzMap.compSubConstCLM ℂ z φ_neg)) x m from
+      lineDeriv ℝ (fun z => u (SchwartzMap.compSubConstCLM ℂ z φ_neg)) x m from
     congr_arg (lineDeriv ℝ · x m) this]
   rw [hconv_gen (∂_{m} φ) x, hψ_eq]
   exact SmoothingOperators.smoothing_lineDeriv u φ_neg m x
 
-end DifferentialOperators
 
-namespace DifferentialOperators
+/-- Differentiating the convolution on the left equals differentiating on the right: `((∂_m u) ∗ φ)(x) = ∂_m (u ∗ φ)(x)`. -/
+theorem hormander_convolution_deriv_left
+    {n : ℕ}
+    (u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ))
+    (φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ))
+    (m : EuclideanSpace ℝ (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    temperedConvolution
+      (TemperedDistributions.distribDerivCLM m u) φ x =
+    lineDeriv ℝ (temperedConvolution u φ) x m := by
 
-/--
-[hormander_convolution_deriv_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
--/
-@[path]
-lemma hormander_convolution_deriv_left
-  {n : ℕ}
-  {n : ℕ}
-  {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
-  {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
-  {m : EuclideanSpace ℝ (Fin n)}
-  {x : EuclideanSpace ℝ (Fin n)} :
--- imply
-  temperedConvolution (TemperedDistributions.distribDerivCLM m u) φ x = lineDeriv ℝ (temperedConvolution u φ) x m := by
--- proof
   rw [hormander_convolution_deriv_right u φ m x]
+
+
   show (TemperedDistributions.distribDerivCLM m u) (schwartzTranslateReflect φ x) =
     u (schwartzTranslateReflect (∂_{m} φ) x)
   rw [TemperedDistributions.distribDerivCLM_apply]
+
   congr 1
+
   ext y
+
+
   simp only [SchwartzMap.neg_apply]
   rw [SchwartzMap.lineDerivOp_apply]
   show -(lineDeriv ℝ (fun y => φ (x - y)) y m) = (∂_{m} φ) (x - y)
   rw [SchwartzMap.lineDerivOp_apply]
+
+
   have hd : DifferentiableAt ℝ (⇑φ) (x - y) := φ.differentiableAt
   have hcomp : DifferentiableAt ℝ (fun y => φ (x - y)) y :=
     hd.comp y ((differentiableAt_const x).sub differentiableAt_id)
@@ -249,37 +268,24 @@ lemma hormander_convolution_deriv_left
   simp only [ContinuousLinearMap.comp_apply]
   have : fderiv ℝ (HSub.hSub x) y = -ContinuousLinearMap.id ℝ _ := by
     rw [show HSub.hSub x = (fun y => x - (id y)) from rfl,
-      fderiv_const_sub (f := id), fderiv_id]
+        fderiv_const_sub (f := id), fderiv_id]
   rw [this]
   simp
 
-end DifferentialOperators
 
-namespace DifferentialOperators
-
-/--
-[tempered_vanishing_outside_dsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
--/
-@[path]
-lemma tempered_vanishing_outside_dsupport
-  {n : ℕ}
-  [NormedAddCommGroup E]
-  [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E]
-  [NormedAddCommGroup F]
-  [NormedSpace ℂ F]
-  {u : 𝓢'(E, F)}
-  {ψ : 𝓢(E, ℂ)}
--- given
-  (hψ : HasCompactSupport ψ)
-  (hψ_disj : Disjoint (tsupport (⇑ψ)) (dsupport u)) :
--- imply
-  u ψ = 0 := by
--- proof
+/-- A tempered distribution `u` vanishes on a compactly supported Schwartz test function whose support is disjoint from the distributional support of `u`. -/
+theorem tempered_vanishing_outside_dsupport
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (u : 𝓢'(E, F))
+    (ψ : 𝓢(E, ℂ))
+    (hψ : HasCompactSupport ψ)
+    (hψ_disj : Disjoint (tsupport (⇑ψ)) (dsupport u)) :
+    u ψ = 0 := by
   classical
   have hts_closed : IsClosed (tsupport (⇑ψ)) := isClosed_tsupport _
   have h_van_data : ∀ y, y ∉ dsupport (⇑u) →
-    ∃ s : Set E, IsVanishingOn (⇑u) s ∧ IsOpen s ∧ y ∈ s := by
+      ∃ s : Set E, IsVanishingOn (⇑u) s ∧ IsOpen s ∧ y ∈ s := by
     intro y hy; rwa [notMem_dsupport_iff] at hy
   let S : E → Set E := fun y =>
     if hy : y ∈ dsupport (⇑u) then (tsupport (⇑ψ))ᶜ
@@ -335,11 +341,11 @@ lemma tempered_vanishing_outside_dsupport
       have heq : ∀ x, (g i) x = (↑(ρ i x) : ℂ) * ψ x :=
         (hprod_cs i).toSchwartzMap_toFun (hprod_smooth i)
       calc tsupport ⇑(g i) ⊆ tsupport (ρ i : E → ℝ) := by
-        apply closure_mono
-        intro x hx
-        rw [Function.mem_support] at hx ⊢
-        intro hρx; apply hx; simp [heq, hρx]
-        _ ⊆ S i := hρ_sub i
+              apply closure_mono
+              intro x hx
+              rw [Function.mem_support] at hx ⊢
+              intro hρx; apply hx; simp [heq, hρx]
+           _ ⊆ S i := hρ_sub i
   have hψ_eq : ψ = ∑ i ∈ s, g i := by
     ext x
     have hsum_app : (∑ i ∈ s, g i) x = ∑ i ∈ s, (g i) x := by
@@ -365,67 +371,50 @@ lemma tempered_vanishing_outside_dsupport
   rw [hψ_eq, map_sum]
   exact Finset.sum_eq_zero (fun i _ => hg_vanish i)
 
-end DifferentialOperators
+/-- Support of `u ∗ φ` (when `φ` has compact support) is contained in `dsupport u + tsupport φ`. -/
+theorem hormander_convolution_support
+    {n : ℕ}
+    (u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ))
+    (φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ))
+    (hφ : HasCompactSupport φ) :
+    Function.support (temperedConvolution u φ) ⊆
+      dsupport u + tsupport (↑φ : EuclideanSpace ℝ (Fin n) → ℂ) := by
 
-namespace DifferentialOperators
 
-/--
-[hormander_convolution_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
--/
-@[path]
-lemma hormander_convolution_support
-  {n : ℕ}
-  {n : ℕ}
-  {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
-  {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
--- given
-  (hφ : HasCompactSupport φ) :
--- imply
-  Function.support (temperedConvolution u φ) ⊆ dsupport u + tsupport (↑φ : EuclideanSpace ℝ (Fin n) → ℂ) := by
--- proof
   intro x hx
   by_contra hx_not_mem
+
   rw [Function.mem_support] at hx
+
+
   apply hx
+
   set ψ := schwartzTranslateReflect φ x with hψ_def
   show u ψ = 0
+
   have hψ_cs : HasCompactSupport ψ := by
+
     change IsCompact (tsupport (⇑ψ))
     have heq : (⇑ψ : EuclideanSpace ℝ (Fin n) → ℂ) =
-      ⇑φ ∘ Homeomorph.subLeft x := by
+        ⇑φ ∘ Homeomorph.subLeft x := by
       ext y; rfl
     rw [heq]
     exact hφ.comp_homeomorph _
+
   have hψ_disj : Disjoint (tsupport (⇑ψ)) (dsupport u) := by
     rw [Set.disjoint_iff]
     intro y hy
     obtain ⟨hy_ts, hy_ds⟩ := hy
     have heq : (⇑ψ : EuclideanSpace ℝ (Fin n) → ℂ) =
-      ⇑φ ∘ Homeomorph.subLeft x := by ext z; rfl
+        ⇑φ ∘ Homeomorph.subLeft x := by ext z; rfl
     rw [heq, tsupport_comp_eq_preimage] at hy_ts
+
     have hxy : x - y ∈ tsupport (⇑φ) := hy_ts
     apply hx_not_mem
     have : x = y + (x - y) := by abel
     rw [this]
     exact Set.add_mem_add hy_ds hxy
+
   exact tempered_vanishing_outside_dsupport u ψ hψ_cs hψ_disj
 
 end DifferentialOperators
-
-/--
-[schwartzTranslateReflect_decay](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HormanderFundamental.lean)
--/
-@[path]
-private lemma schwartzTranslateReflect_decay_eq
-  {n : ℕ}
-  {n : ℕ}
-  {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
-  {x : EuclideanSpace ℝ (Fin n)} :
--- imply
-  ∀ k l : ℕ, ∃ C : ℝ, ∀ y : EuclideanSpace ℝ (Fin n), ‖y‖ ^ k * ‖iteratedFDeriv ℝ l (fun z => φ (x - z)) y‖ ≤ C := by
--- proof
-  apply DifferentialOperators.schwartzTranslateReflect_decay φ x
-
-
--- created on 2026-10-23
-end

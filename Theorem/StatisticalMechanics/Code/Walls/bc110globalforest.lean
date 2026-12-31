@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc67supervertex.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc103contractdeg
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc103contractdeg.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc108sublatticeforest

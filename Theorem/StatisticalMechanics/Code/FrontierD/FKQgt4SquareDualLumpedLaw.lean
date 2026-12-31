@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualLumpedLaw
+import all Def.StatisticalMechanics.Code.FK.IndexedEdgeLumping
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualBundles.Part2
 public import Theorem.StatisticalMechanics.Code.FK.IndexedEdgeLumping.Part2
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3
@@ -24,11 +27,11 @@ noncomputable section
 
 @[simp] theorem pfdEdgeComplement_apply (P : PlanarZ2Subgraph)
     (omega : ConfigSpace P.G.edgeSet) (e : P.G.edgeSet) :
-    pfdEdgeComplement P omega e = !(omega e) := rfl
+    pfdEdgeComplement P omega e = !(omega e) := by simp [pfdEdgeComplement]
 
 @[simp] theorem pfdEdgeComplement_symm_apply (P : PlanarZ2Subgraph)
     (omega : ConfigSpace P.G.edgeSet) (e : P.G.edgeSet) :
-    (pfdEdgeComplement P).symm omega e = !(omega e) := rfl
+    (pfdEdgeComplement P).symm omega e = !(omega e) := by simp [pfdEdgeComplement]
 
 @[simp] theorem pfdEdgeComplement_involutive (P : PlanarZ2Subgraph)
     (omega : ConfigSpace P.G.edgeSet) :
@@ -43,9 +46,6 @@ theorem openCount_complement {V : Type*} [Fintype V]
   have hclosed : openCount G (fun e => !(omega e)) = closedCount G omega := by
     unfold openCount closedCount
     congr 1
-    ext e
-    simp only [Finset.mem_filter]
-    cases omega e <;> simp
   rw [hclosed]
   have hsum := openCount_add_closedCount G omega
   omega

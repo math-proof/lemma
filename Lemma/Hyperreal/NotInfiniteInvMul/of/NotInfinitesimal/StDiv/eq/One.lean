@@ -1,5 +1,5 @@
-import Lemma.Hyperreal.Infinite.of.Infinite.StDiv.ne.Zero
-import Lemma.Hyperreal.Infinitesimal.of.Infinitesimal.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinite.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinitesimal.Infinitesimal.StDiv.ne.Zero
 import Lemma.Hyperreal.InfiniteMul.of.Infinite.Infinite
 import Lemma.Hyperreal.NotInfiniteInv.of.Infinite
 import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalMul.NotInfinitesimal
@@ -18,7 +18,7 @@ private lemma main
   if h_a_inf : a → ∞ then
     apply NotInfiniteInv.of.Infinite
     apply InfiniteMul.of.Infinite.Infinite h_a_inf
-    apply Infinite.of.Infinite.StDiv.ne.Zero.left (by linarith) h_a_inf
+    apply Infinite.StDiv.ne.Zero.left (by linarith) h_a_inf
   else
     apply NotInfiniteInv.of.NotInfinitesimal
     apply NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a

@@ -2,11 +2,11 @@ module
 public import Instance.Data.Tensor.Tensor
 public import Instance.Data.Vector.Functions
 public import Lemma.Nat.Lt_Sub.of.LtAdd
-public import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
-public import Lemma.List.ProdTake.ne.Zero.of.NeProd_0
-public import Lemma.List.ProdTail.ne.Zero.of.NeProd_0
+public import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
+public import Lemma.List.NeProdTake.NeProd_0
+public import Lemma.List.NeProdTail_0.NeProd_0
 public import Lemma.List.EraseIdx.eq.Cons_EraseIdxTail.of.GtLengthTail
-public import Lemma.List.EqEraseIdx.of.LeLength
+public import Lemma.List.EqEraseIdx.LeLength
 open List Tensor Nat
 
 
@@ -20,13 +20,13 @@ def Tensor.aminmax [NeZero s.prod] (X : Tensor α s) (cmp : α → α → Prop) 
   if h_dim : dim < s.length then
     match h : dim with
     | 0 =>
-      have : NeZero (s.take 1).prod := ⟨ProdTake.ne.Zero.of.NeProd_0 (NeZero.ne s.prod) 1⟩
+      have : NeZero (s.take 1).prod := ⟨NeProdTake.NeProd_0 (NeZero.ne s.prod) 1⟩
       ⟨cast (by simp only [List.eraseIdx_zero, List.drop_one]) ((X.data.splitAt 1).aminmax cmp)⟩
     | dim + 1 =>
       have h_lt : dim < s.tail.length := by
         simp only [List.length_tail]
         apply Lt_Sub.of.LtAdd h_dim
-      have : NeZero s.tail.prod := ⟨ProdTail.ne.Zero.of.NeProd_0 (NeZero.ne s.prod)⟩
+      have : NeZero s.tail.prod := ⟨NeProdTail_0.NeProd_0 (NeZero.ne s.prod)⟩
       cast
         (by simp_all only [EraseIdx.eq.Cons_EraseIdxTail.of.GtLengthTail h_lt 1])
         (Tensor.OfVector (X.toVector.map (·.aminmax cmp dim)))
@@ -38,13 +38,13 @@ def NDArray.aminmax [NeZero s.prod] (X : NDArray α s) (cmp : α → α → Prop
   if h_dim : dim < s.length then
     match h : dim with
     | 0 =>
-      have : NeZero (s.take 1).prod := ⟨ProdTake.ne.Zero.of.NeProd_0 (NeZero.ne s.prod) 1⟩
+      have : NeZero (s.take 1).prod := ⟨NeProdTake.NeProd_0 (NeZero.ne s.prod) 1⟩
       ⟨fun q => ((X.data.splitAt 1).aminmax cmp) (Fin.cast (by simp only [List.eraseIdx_zero, List.drop_one]) q)⟩
     | dim + 1 =>
       have h_lt : dim < s.tail.length := by
         simp only [List.length_tail]
         apply Lt_Sub.of.LtAdd h_dim
-      have : NeZero s.tail.prod := ⟨ProdTail.ne.Zero.of.NeProd_0 (NeZero.ne s.prod)⟩
+      have : NeZero s.tail.prod := ⟨NeProdTail_0.NeProd_0 (NeZero.ne s.prod)⟩
       cast
         (by simp_all only [EraseIdx.eq.Cons_EraseIdxTail.of.GtLengthTail h_lt 1])
         (NDArray.OfVector (fun i => (X.toVector i).aminmax cmp dim))
@@ -58,16 +58,16 @@ Analogous to `Tensor.aminmax` but returns indices.
 def Tensor.argAminmax [NeZero s.prod] (X : Tensor α s) (cmp : α → α → Prop) [DecidableRel cmp] (dim : Fin s.length) : Tensor (Fin s[dim]) (s.eraseIdx dim) :=
   match h : dim with
   | ⟨0, h_dim⟩ =>
-    have : NeZero (s.take 1).prod := ⟨ProdTake.ne.Zero.of.NeProd_0 (NeZero.ne s.prod) 1⟩
+    have : NeZero (s.take 1).prod := ⟨NeProdTake.NeProd_0 (NeZero.ne s.prod) 1⟩
     ⟨cast (by
         subst h
-        simp only [ProdTake_1.eq.Get_0.of.GtLength_0 h_dim, List.eraseIdx_zero, List.drop_one]
+        simp only [ProdTake_1.eq.Get_0.GtLength_0 h_dim, List.eraseIdx_zero, List.drop_one]
         rfl) ((X.data.splitAt 1).argAminmax cmp)⟩
   | ⟨dim + 1, h_dim⟩ =>
     have h_lt : dim < s.tail.length := by
       simp only [List.length_tail]
       apply Lt_Sub.of.LtAdd h_dim
-    have : NeZero s.tail.prod := ⟨ProdTail.ne.Zero.of.NeProd_0 (NeZero.ne s.prod)⟩
+    have : NeZero s.tail.prod := ⟨NeProdTail_0.NeProd_0 (NeZero.ne s.prod)⟩
     cast
       (by
         subst h
@@ -80,15 +80,15 @@ def Tensor.argAminmax [NeZero s.prod] (X : Tensor α s) (cmp : α → α → Pro
 def NDArray.argAminmax [NeZero s.prod] (X : NDArray α s) (cmp : α → α → Prop) [DecidableRel cmp] (dim : Fin s.length) : NDArray (Fin s[dim]) (s.eraseIdx dim) :=
   match h : dim with
   | ⟨0, h_dim⟩ =>
-    have : NeZero (s.take 1).prod := ⟨ProdTake.ne.Zero.of.NeProd_0 (NeZero.ne s.prod) 1⟩
+    have : NeZero (s.take 1).prod := ⟨NeProdTake.NeProd_0 (NeZero.ne s.prod) 1⟩
     ⟨fun q =>
-      Fin.cast (ProdTake_1.eq.Get_0.of.GtLength_0 h_dim)
+      Fin.cast (ProdTake_1.eq.Get_0.GtLength_0 h_dim)
         (((X.data.splitAt 1).argAminmax cmp) (Fin.cast (by simp only [List.eraseIdx_zero, List.drop_one]) q))⟩
   | ⟨dim + 1, h_dim⟩ =>
     have h_lt : dim < s.tail.length := by
       simp only [List.length_tail]
       apply Lt_Sub.of.LtAdd h_dim
-    have : NeZero s.tail.prod := ⟨ProdTail.ne.Zero.of.NeProd_0 (NeZero.ne s.prod)⟩
+    have : NeZero s.tail.prod := ⟨NeProdTail_0.NeProd_0 (NeZero.ne s.prod)⟩
     cast
       (by
         subst h

@@ -8,7 +8,7 @@ open PrimeSpectrum Ideal
 [gc_zeroLocus_vanishingIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma gc_zeroLocus_vanishingIdeal
+private lemma gc_zeroLocus_vanishingIdeal
   {R : Type*}
   [CommSemiring R] :
 -- imply
@@ -20,7 +20,7 @@ lemma gc_zeroLocus_vanishingIdeal
 [abstract_nullstellensatz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma abstract_nullstellensatz
+private lemma abstract_nullstellensatz
   {R : Type*}
   [CommSemiring R]
   {I : Ideal R} :
@@ -33,7 +33,7 @@ lemma abstract_nullstellensatz
 [vanishingIdeal_zeroLocus_of_isRadical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma vanishingIdeal_zeroLocus_of_isRadical
+private lemma vanishingIdeal_zeroLocus_of_isRadical
   {R : Type*}
   [CommSemiring R]
   {I : Ideal R}
@@ -48,7 +48,7 @@ lemma vanishingIdeal_zeroLocus_of_isRadical
 [zeroLocus_vanishingIdeal_eq_closure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma zeroLocus_vanishingIdeal_eq_closure
+private lemma zeroLocus_vanishingIdeal_eq_closure
   {R : Type*}
   [CommSemiring R]
   {t : Set (PrimeSpectrum R)} :
@@ -61,7 +61,7 @@ lemma zeroLocus_vanishingIdeal_eq_closure
 [zeroLocus_eq_iff_radical_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma zeroLocus_eq_iff_radical_eq
+private lemma zeroLocus_eq_iff_radical_eq
   {R : Type*}
   [CommSemiring R]
   {I J : Ideal R} :
@@ -74,7 +74,7 @@ lemma zeroLocus_eq_iff_radical_eq
 [isRadical_vanishingIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma isRadical_vanishingIdeal
+private lemma isRadical_vanishingIdeal
   {R : Type*}
   [CommSemiring R]
   {s : Set (PrimeSpectrum R)} :
@@ -87,7 +87,7 @@ lemma isRadical_vanishingIdeal
 [nullstellensatz_galois_connection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma nullstellensatz_galois_connection
+private lemma nullstellensatz_galois_connection
   [Field k]
   [Field K]
   [Algebra k K] :
@@ -100,7 +100,7 @@ lemma nullstellensatz_galois_connection
 [nullstellensatz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma nullstellensatz
+private lemma nullstellensatz
   [Field k]
   [Field K]
   [Algebra k K]
@@ -116,7 +116,7 @@ lemma nullstellensatz
 [nullstellensatz_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma nullstellensatz_prime
+private lemma nullstellensatz_prime
   [Field k]
   [Field K]
   [Algebra k K]
@@ -133,7 +133,7 @@ lemma nullstellensatz_prime
 [weak_nullstellensatz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma weak_nullstellensatz
+private lemma weak_nullstellensatz
   [Field k]
   [Field K]
   [Algebra k K]
@@ -153,7 +153,7 @@ variable {R : Type*} [CommSemiring R]
 [irreducible_zeroLocus_iff_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma irreducible_zeroLocus_iff_prime
+private lemma irreducible_zeroLocus_iff_prime
   [CommSemiring R]
   {I : Ideal R} :
 -- imply
@@ -165,7 +165,7 @@ lemma irreducible_zeroLocus_iff_prime
 [irreducible_zeroLocus_iff_prime_of_radical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma irreducible_zeroLocus_iff_prime_of_radical
+private lemma irreducible_zeroLocus_iff_prime_of_radical
   [CommSemiring R]
   {I : Ideal R}
 -- given
@@ -179,7 +179,7 @@ lemma irreducible_zeroLocus_iff_prime_of_radical
 [isIrreducible_iff_vanishingIdeal_isPrime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma isIrreducible_iff_vanishingIdeal_isPrime
+private lemma isIrreducible_iff_vanishingIdeal_isPrime
   [CommSemiring R]
   {s : Set (PrimeSpectrum R)} :
 -- imply
@@ -191,7 +191,7 @@ lemma isIrreducible_iff_vanishingIdeal_isPrime
 [vanishingIdeal_irreducible_eq_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma vanishingIdeal_irreducible_eq_primes
+private lemma vanishingIdeal_irreducible_eq_primes
   [CommSemiring R] :
 -- imply
   PrimeSpectrum.vanishingIdeal (R := R) '' {s | IsIrreducible s} = {P | P.IsPrime} :=
@@ -202,7 +202,7 @@ lemma vanishingIdeal_irreducible_eq_primes
 [vanishingIdeal_closed_irreducible_eq_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma vanishingIdeal_closed_irreducible_eq_primes
+private lemma vanishingIdeal_closed_irreducible_eq_primes
   [CommSemiring R] :
 -- imply
   PrimeSpectrum.vanishingIdeal (R := R) '' {s | IsClosed s ∧ IsIrreducible s} = {P | P.IsPrime} :=
@@ -213,7 +213,7 @@ lemma vanishingIdeal_closed_irreducible_eq_primes
 [specIrreducible_iff_isPrime_nilradical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma specIrreducible_iff_isPrime_nilradical
+private lemma specIrreducible_iff_isPrime_nilradical
   [CommSemiring R] :
 -- imply
   IrreducibleSpace (PrimeSpectrum R) ↔ (nilradical R).IsPrime :=
@@ -227,7 +227,7 @@ variable {R : Type*} [CommRing R]
 [specIrreducible_iff_isDomain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma specIrreducible_iff_isDomain
+private lemma specIrreducible_iff_isDomain
   [CommRing R]
   [IsReduced R] :
 -- imply
@@ -240,7 +240,7 @@ lemma specIrreducible_iff_isDomain
 [specIrreducible_of_isDomain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma specIrreducible_of_isDomain
+private lemma specIrreducible_of_isDomain
   [CommRing R]
   [IsDomain R] :
 -- imply
@@ -251,11 +251,14 @@ end IrreducibleDomain
 section RadicalDecomposition
 variable {R : Type*} [CommSemiring R]
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 /--
 [radical_eq_sInf_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma radical_eq_sInf_primes
+private lemma radical_eq_sInf_primes
   [CommSemiring R]
   {I : Ideal R} :
 -- imply
@@ -267,7 +270,7 @@ lemma radical_eq_sInf_primes
 [radical_eq_sInf_minimalPrimes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma radical_eq_sInf_minimalPrimes
+private lemma radical_eq_sInf_minimalPrimes
   [CommSemiring R]
   {I : Ideal R} :
 -- imply
@@ -279,7 +282,7 @@ lemma radical_eq_sInf_minimalPrimes
 [finite_minimalPrimes_of_noetherian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma finite_minimalPrimes_of_noetherian
+private lemma finite_minimalPrimes_of_noetherian
   [CommSemiring R]
   [IsNoetherianRing R]
   {I : Ideal R} :
@@ -292,7 +295,7 @@ lemma finite_minimalPrimes_of_noetherian
 [radical_eq_finite_iInf_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma radical_eq_finite_iInf_primes
+private lemma radical_eq_finite_iInf_primes
   [CommSemiring R]
   [IsNoetherianRing R]
   {I : Ideal R} :
@@ -302,7 +305,8 @@ lemma radical_eq_finite_iInf_primes
   have hfin := Ideal.finite_minimalPrimes_of_isNoetherianRing R I
   refine ⟨hfin.toFinset, ?_, ?_⟩
   · intro J hJ
-    rwa [Set.Finite.mem_toFinset] at hJ
+    rw [Set.Finite.mem_toFinset] at hJ
+    exact Ideal.IsMinimalPrime.isPrime hJ
   · rw [← Ideal.sInf_minimalPrimes]
     conv_lhs => rw [show I.minimalPrimes = ↑hfin.toFinset from (hfin.coe_toFinset).symm]
     exact (Finset.inf_id_eq_sInf hfin.toFinset).symm
@@ -311,7 +315,7 @@ lemma radical_eq_finite_iInf_primes
 [isRadical_eq_finite_iInf_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma isRadical_eq_finite_iInf_primes
+private lemma isRadical_eq_finite_iInf_primes
   [CommSemiring R]
   [IsNoetherianRing R]
   {I : Ideal R}
@@ -320,14 +324,14 @@ lemma isRadical_eq_finite_iInf_primes
 -- imply
   ∃ (S : Finset (Ideal R)), (∀ J ∈ S, J.IsPrime) ∧ I = S.inf id := by
 -- proof
-  obtain ⟨S, hS, heq⟩ := radical_eq_finite_iInf_primes I
+  obtain ⟨S, hS, heq⟩ := radical_eq_finite_iInf_primes (I := I)
   exact ⟨S, hS, hI.radical ▸ heq⟩
 
 /--
 [finite_minimalPrimes_of_noetherian_ring](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RadicalIdealCorrespondence.lean)
 -/
 @[path]
-lemma finite_minimalPrimes_of_noetherian_ring
+private lemma finite_minimalPrimes_of_noetherian_ring
   [CommSemiring R]
   [IsNoetherianRing R] :
 -- imply

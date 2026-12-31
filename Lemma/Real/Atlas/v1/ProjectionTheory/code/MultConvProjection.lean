@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ProjectionTheory.code.MultConvProjection
+
+
 open Finset Complex Nat BigOperators MultiplicativeConvolution
 
 
-namespace MultiplicativeConvolution
 
 /--
 [sum_comm4](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma sum_comm4
+private lemma sum_comm4
   {N q : ℕ}
   [NeZero q]
 -- given
@@ -29,15 +30,13 @@ lemma sum_comm4
   · exact Finset.sum_comm
   · rfl
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [mulConv_ZMod_eq_double_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma mulConv_ZMod_eq_double_sum
+private lemma mulConv_ZMod_eq_double_sum
   {N q : ℕ}
   [NeZero q]
   {f g : ℕ → ℂ}
@@ -92,15 +91,13 @@ lemma mulConv_ZMod_eq_double_sum
       else 0) from by split_ifs <;> tauto]
   simp_rw [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [sum_product_eq_sum_divisorsAntidiagonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma sum_product_eq_sum_divisorsAntidiagonal
+private lemma sum_product_eq_sum_divisorsAntidiagonal
   {N : ℕ}
   {f g : ℕ → ℂ}
   {n : ℕ}
@@ -138,19 +135,17 @@ lemma sum_product_eq_sum_divisorsAntidiagonal
         exact ⟨⟨h1, h2⟩, hd.1⟩
       by_cases hd1 : d1 < N
       · have hd2 : N ≤ d2 := by
-        by_contra hlt; push Not at hlt; exact h ⟨hd1, hlt⟩
+          by_contra hlt; push Not at hlt; exact h ⟨hd1, hlt⟩
         simp [hg d2 hd2]
       · simp [hf d1 (by omega)]
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [modProjection_mulConv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma modProjection_mulConv
+private lemma modProjection_mulConv
   {N q : ℕ}
   [NeZero q]
   {f g : ℕ → ℂ}
@@ -183,19 +178,18 @@ lemma modProjection_mulConv
   rw [Finset.sum_congr rfl h_ind]
   split_ifs with ha
   ·
-    exact (sum_product_eq_sum_divisorsAntidiagonal N f g hf hg hf0 hg0 n hn).symm
+    exact (sum_product_eq_sum_divisorsAntidiagonal (N := N) (f := f) (g := g) (n := n)
+      hf hg hf0 hg0 hn).symm
   ·
     simp
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [modProjection_mulConv_arithFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma modProjection_mulConv_arithFun
+private lemma modProjection_mulConv_arithFun
   {N q : ℕ}
   [NeZero q]
   {f g : ArithmeticFunction ℂ}
@@ -206,21 +200,19 @@ lemma modProjection_mulConv_arithFun
 -- imply
   modProjection_arith (N * N) q (fun n => (f * g) n) a = mulConv_ZMod q (modProjection_arith N q f) (modProjection_arith N q g) a := by
 -- proof
-  have key := modProjection_mulConv N q (fun n => f n) (fun n => g n) hf hg
-    f.map_zero g.map_zero a
+  have key := modProjection_mulConv (N := N) (q := q) (f := fun n => f n) (g := fun n => g n)
+    (a := a) hf hg f.map_zero g.map_zero
   simp only [show (fun n => (f * g) n) = mulConv (fun n => f n) (fun n => g n) from by
     ext n; rw [← mulConv_eq_arithmeticFunction_mul]] at key ⊢
   exact key
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [modProjection_mulConv_arithFun'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma modProjection_mulConv_arithFun'
+private lemma modProjection_mulConv_arithFun'
   {N q : ℕ}
   [NeZero q]
   {f g : ℕ → ℂ}
@@ -233,32 +225,28 @@ lemma modProjection_mulConv_arithFun'
   modProjection_arith (N * N) q (mulConv f g) = mulConv_ZMod q (modProjection_arith N q f) (modProjection_arith N q g) := by
 -- proof
   funext a
-  exact modProjection_mulConv N q f g hf hg hf0 hg0 a
+  exact modProjection_mulConv (N := N) (q := q) (f := f) (g := g) (a := a) hf hg hf0 hg0
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [zeroAt0_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma zeroAt0_zero
+private lemma zeroAt0_zero
   {f : ℕ → ℂ} :
 -- imply
   zeroAt0 f 0 = 0 :=
 -- proof
   if_pos rfl
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [zeroAt0_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma zeroAt0_support
+private lemma zeroAt0_support
   {f : ℕ → ℂ}
   {N : ℕ}
 -- given
@@ -272,15 +260,13 @@ lemma zeroAt0_support
   · rfl
   · exact hf n hn
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [modProjection_pos_eq_arith_zeroAt0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma modProjection_pos_eq_arith_zeroAt0
+private lemma modProjection_pos_eq_arith_zeroAt0
   {N q : ℕ}
   [NeZero q]
   {f : ℕ → ℂ}
@@ -296,15 +282,13 @@ lemma modProjection_pos_eq_arith_zeroAt0
         split_ifs <;> simp_all]
   rw [Finset.sum_filter]
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [mulConv_pos_eq_zeroAt0](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma mulConv_pos_eq_zeroAt0
+private lemma mulConv_pos_eq_zeroAt0
   {f g : ℕ → ℂ}
   {n : ℕ}
 -- given
@@ -320,15 +304,13 @@ lemma mulConv_pos_eq_zeroAt0
   have hd2 : d2 ≠ 0 := by intro h; rw [h, mul_zero] at hd; exact hn hd.1.symm
   simp [hd1, hd2]
 
-end MultiplicativeConvolution
 
-namespace MultiplicativeConvolution
 
 /--
 [modProjection_mulConv_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MultConvProjection.lean)
 -/
 @[path]
-lemma modProjection_mulConv_pos
+private lemma modProjection_mulConv_pos
   {N q : ℕ}
   [NeZero q]
   {f g : ℕ → ℂ}
@@ -345,7 +327,7 @@ lemma modProjection_mulConv_pos
     congr 1; funext n
     simp only [zeroAt0]; split_ifs with h
     · subst h; simp [mulConv, Nat.divisorsAntidiagonal_zero]
-    · exact mulConv_pos_eq_zeroAt0 f g n h
+    · exact mulConv_pos_eq_zeroAt0 (f := f) (g := g) (n := n) h
   have rhs_eq : ∀ a, mulConv_ZMod q (modProjection_pos N q f) (modProjection_pos N q g) a =
     mulConv_ZMod q (modProjection_arith N q (zeroAt0 f))
       (modProjection_arith N q (zeroAt0 g)) a := by
@@ -354,16 +336,20 @@ lemma modProjection_mulConv_pos
     congr 1; ext b; congr 1; ext c
     split_ifs with h
     · congr 1
-      · exact modProjection_pos_eq_arith_zeroAt0 N q f b
-      · exact modProjection_pos_eq_arith_zeroAt0 N q g c
+      · exact modProjection_pos_eq_arith_zeroAt0 (N := N) (q := q) (f := f) (a := b)
+      · exact modProjection_pos_eq_arith_zeroAt0 (N := N) (q := q) (f := g) (a := c)
     · rfl
   funext a
   rw [lhs_eq, rhs_eq]
-  exact congr_fun (modProjection_mulConv_arithFun' N q (zeroAt0 f) (zeroAt0 g)
-    (zeroAt0_support f N hf) (zeroAt0_support g N hg)
-    (zeroAt0_zero f) (zeroAt0_zero g)) a
-end MultiplicativeConvolution
+  exact congr_fun (modProjection_mulConv_arithFun' (N := N) (q := q)
+    (f := zeroAt0 f) (g := zeroAt0 g)
+    (zeroAt0_support (f := f) (N := N) hf) (zeroAt0_support (f := g) (N := N) hg)
+    (zeroAt0_zero (f := f)) (zeroAt0_zero (f := g))) a
 
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

@@ -1,4 +1,4 @@
-import Lemma.Int.Eq_Neg.of.Add.eq.Zero
+import Lemma.Int.Eq_Neg.EqAdd
 import Lemma.Rat.Eq_Div.is.EqMul.of.Ne_0
 open Int Rat
 
@@ -14,7 +14,7 @@ private lemma main
   x = -b / a := by
 -- proof
   apply Eq_Div.of.EqMul.Ne_0.left h₀
-  apply Eq_Neg.of.Add.eq.Zero h₁
+  apply Eq_Neg.EqAdd h₁
 
 
 -- created on 2018-08-16

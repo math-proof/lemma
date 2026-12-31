@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part2
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedStrict
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedLocalized
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.ActiveEdgeDifferential
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedLocalized
 open scoped BigOperators Classical
 open Finset Set
@@ -69,7 +78,7 @@ theorem weightedLocalizedTheta_one_sub_lower
     (0 : Site d) (vertexBoundary d n) hoB
   have hfull' : I.prod (fun e => Real.exp (-(beta0 * Jbox e.1))) <=
       1 - Lindeberg.mean mu full := by
-    simpa [G, C, Jbox, mu, full, I] using hfull
+    exact hfull
   have hmean : Lindeberg.mean mu (innerCrossInd d n) <=
       Lindeberg.mean mu full := by
     unfold Lindeberg.mean
@@ -99,7 +108,7 @@ theorem weightedLocalizedTheta_one_sub_lower
   have hkprod : Real.exp (-(beta0 * Jmax)) ^ (2 * d) <=
       I.prod (fun e => Real.exp (-(beta0 * Jbox e.1))) :=
     hkpow.trans (by
-      simpa [Finset.prod_const] using Finset.prod_le_prod
+      simpa [Finset.prod_const] using Finset.prod_le_prod₀
         (fun e he => hkbase0.le) hterm)
   exact hkprod.trans (hfull'.trans (by
     simpa [weightedLocalizedTheta, G, C, Jbox, mu, full] using
@@ -269,7 +278,8 @@ theorem weightedPhaseProfile_differential_integration
     funext b
     have hb := weightedLocalizedTheta_eq_phaseProfile_origin
       d n hn K phaseX phaseJ hcovX q b
-    simpa [weightedLocalizedTheta, horigin] using hb
+    rw [horigin] at hb
+    exact hb
   rw [hfun] at hmain
   rw [htheta, horigin] at hmain
   exact hmain

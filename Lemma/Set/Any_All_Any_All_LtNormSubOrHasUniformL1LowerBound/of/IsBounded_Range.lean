@@ -2,10 +2,12 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.NormedSpace.RosenthalL1.Part20
 
-open FunctionalAnalysis.RosenthalL1Wanted
+open FunctionalAnalysis.RosenthalL1Wanted (HasUniformL1LowerBound RosenthalDualBall RosenthalFusionState rosenthalAccepts rosenthalAssignmentIndices rosenthalCellPair rosenthalDualBallStrong rosenthalDualEval rosenthalFusionNext rosenthalFusionPoints rosenthalFusionStates rosenthalFusionStep rosenthalGap rosenthalInitialSegment rosenthalPairLift rosenthalPaired rosenthalRejects rosenthal_l1)
 
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
+
+
+
 
 /--
 [rosenthal_not_mem_of_rejects](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -20,9 +22,7 @@ private lemma rosenthal_not_mem_of_rejects
     exact ⟨0, by simpa [rosenthalInitialSegment] using hs⟩
   exact h id strictMono_id (by simpa using ha)
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_fusionStates_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -35,9 +35,7 @@ private lemma rosenthal_fusionStates_succ
   rw [show n + 1 = n.succ from rfl]
   exact Function.iterate_succ_apply' (rosenthalFusionNext 𝒜) n st
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_fusionStates_chosen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -57,9 +55,7 @@ private lemma rosenthal_fusionStates_chosen
     rw [ih]
     simp [rosenthalInitialSegment, List.range_succ]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_fusionPoints_strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -82,9 +78,7 @@ private lemma rosenthal_fusionPoints_strictMono
   rw [hstate, ← hj]
   exact step.above j
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_range_fusionState_tail_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -100,9 +94,7 @@ private lemma rosenthal_range_fusionState_tail_subset
     rw [rosenthal_fusionStates_succ]
     exact (rosenthalFusionStep 𝒜 (rosenthalFusionStates 𝒜 st n)).tail_subset.trans ih
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_range_fusionPoints_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -115,9 +107,7 @@ private lemma rosenthal_range_fusionPoints_subset
   apply rosenthal_range_fusionState_tail_subset 𝒜 st n
   exact (rosenthalFusionStep 𝒜 (rosenthalFusionStates 𝒜 st n)).point_mem
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_initialSegment_comp_sublist](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -146,9 +136,7 @@ private lemma rosenthal_initialSegment_comp_sublist
       exact (List.range_sublist.mpr hbound).map φ
     exact h₁.trans h₂
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_exists_finite_pair_obstruction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -182,9 +170,7 @@ private lemma rosenthal_exists_finite_pair_obstruction
     Nat.lt_succ_of_le (Finset.le_sup (f := id) hnmem)
   exact hnU (hk n hnlt)
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_pairLift_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -196,9 +182,7 @@ private lemma rosenthal_pairLift_even (η : ℕ → ℕ) (n : ℕ) :
   have hmod : 2 * n % 2 = 0 := by omega
   simp only [rosenthalPairLift, hdiv, hmod, add_zero]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_pairLift_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -210,9 +194,7 @@ private lemma rosenthal_pairLift_odd (η : ℕ → ℕ) (n : ℕ) :
   have hmod : (2 * n + 1) % 2 = 1 := by omega
   simp only [rosenthalPairLift, hdiv, hmod]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_pairLift_strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -231,9 +213,7 @@ private lemma rosenthal_pairLift_strictMono
     have h : η k < η (k + 1) := by simpa using hη (Nat.lt_succ_self k)
     omega
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_exists_finite_scalar_net](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -257,9 +237,7 @@ private lemma rosenthal_exists_finite_scalar_net
   obtain ⟨u, hut, hzu⟩ := hzt
   exact ⟨u, hut, (Metric.mem_ball.mp hzu).le⟩
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_assignmentIndices_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -272,9 +250,7 @@ private lemma rosenthal_assignmentIndices_even (P : Finset ℕ) (n : ℕ) :
   have hmod : 2 * n % 2 = 0 := by omega
   simp [rosenthalAssignmentIndices, hdiv, hmod]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_assignmentIndices_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -287,9 +263,7 @@ private lemma rosenthal_assignmentIndices_odd (P : Finset ℕ) (n : ℕ) :
   have hmod : (2 * n + 1) % 2 = 1 := by omega
   simp [rosenthalAssignmentIndices, hdiv, hmod]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_assignmentIndices_strictMono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -307,9 +281,7 @@ private lemma rosenthal_assignmentIndices_strictMono (P : Finset ℕ) :
     rosenthal_assignmentIndices_even]
     split <;> split <;> omega
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_cell_pair_assignments](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -349,9 +321,7 @@ private lemma rosenthal_cell_pair_assignments
     simpa [rosenthalCellPair, Function.comp_def, sparse,
       rosenthal_assignmentIndices_odd, hnot] using hpair
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_norm_le_abs_re_add_abs_im](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -365,9 +335,7 @@ private lemma rosenthal_norm_le_abs_re_add_abs_im
   rw [RCLike.norm_ofReal, norm_mul, RCLike.norm_ofReal, RCLike.norm_I]
   split <;> simp [abs_nonneg]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_exists_large_quadrant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -458,9 +426,7 @@ private lemma rosenthal_exists_large_quadrant
   push Not at h h' h'' h'''
   linarith
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_dualBallStrong_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -472,9 +438,7 @@ private lemma rosenthal_dualBallStrong_norm_le
   (g : RosenthalDualBall 𝕜 E) : ‖rosenthalDualBallStrong g‖ ≤ 1 := by
   simpa [rosenthalDualBallStrong, Metric.mem_closedBall, dist_eq_norm] using g.2
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_dualEval_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -486,9 +450,7 @@ private lemma rosenthal_dualEval_continuous
   (x : ℕ → E) (n : ℕ) : Continuous (rosenthalDualEval (𝕜 := 𝕜) x n) :=
   (WeakDual.eval_continuous (x n)).comp continuous_subtype_val
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_dualEval_eq_strong](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -502,9 +464,7 @@ private lemma rosenthal_dualEval_eq_strong
     rosenthalDualBallStrong (𝕜 := 𝕜) g (x n) :=
 (WeakDual.toStrongDual_apply g.1 (x n)).symm
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_dual_sum_error](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -535,7 +495,7 @@ private lemma rosenthal_dual_sum_error
     intro i hi
     by_cases hiP : i ∈ P
     · have hFv : ‖F (y i) - v‖ ≤ delta := by
-      simpa [F, dist_eq_norm, rosenthal_dualEval_eq_strong] using hgv i hiP
+        simpa [F, dist_eq_norm, rosenthal_dualEval_eq_strong] using hgv i hiP
       have hGu : ‖G (y i) - u‖ ≤ delta := by
         simpa [G, dist_eq_norm, rosenthal_dualEval_eq_strong] using hhu i hi
       rw [show target i = v - u by simp [target, hiP]]
@@ -592,9 +552,7 @@ private lemma rosenthal_dual_sum_error
       ∑ i ∈ P, a i * (v - u)‖ ≤ _
   rwa [heq]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_uniform_lower_bound_of_assignments](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -660,9 +618,7 @@ private lemma rosenthal_uniform_lower_bound_of_assignments
   change epsilon / 16 * total ≤ ‖S‖
   nlinarith
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_dualEval_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -689,9 +645,7 @@ private lemma rosenthal_dualEval_bounded
       (rosenthal_dualBallStrong_norm_le g) (norm_nonneg _)
     _ ≤ B := by simpa using hxn
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_weakCauchy_of_dualBall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -746,9 +700,7 @@ private lemma rosenthal_weakCauchy_of_dualBall
           ‖f‖ * (epsilon * ‖f‖⁻¹) = epsilon * (‖f‖ * ‖f‖⁻¹) := by ring
           _ = epsilon := by rw [mul_inv_cancel₀ (ne_of_gt hfnorm), mul_one]
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_exists_paired_subsequence_of_not_eventually_close](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -805,9 +757,7 @@ private lemma rosenthal_exists_paired_subsequence_of_not_eventually_close
       omega
   exact ⟨φ, hφ, fun j => by rw [hφeven, hφodd]; exact hgap _⟩
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [rosenthal_eventually_close_of_no_gap_paired](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -828,7 +778,6 @@ private lemma rosenthal_eventually_close_of_no_gap_paired
   apply hno θ hθ
   exact ⟨k, fun j => by simpa [rosenthalGap, Function.comp_def] using hgap j⟩
 
-end MathlibExt.Analysis.FunctionalAnalysis.RosenthalL1Wanted
 
 /--
 [RosenthalL1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/FunctionalAnalysis/RosenthalL1.lean)
@@ -849,5 +798,11 @@ private lemma rosenthal_l1_eq
   apply rosenthal_l1 x hx
 
 
+-- created on 2026-10-10
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-10
+-- updated on 2026-10-26
 -- created on 2026-10-10
 -- updated on 2026-10-26

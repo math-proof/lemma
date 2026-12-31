@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.Eq
 import Def.Data.Tensor.Bmm
-import Lemma.List.Eq.of.Append.Length
+import Lemma.List.Eq.EqAppendS.EqLengthS
 import Def.Data.Tensor.Defs
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
@@ -24,11 +24,11 @@ private lemma main
   have h_s := h_A.left
   have h_s' := h_B.left
   have h_bz_len : bz.length = bz'.length := by simpa using congrArg length h_s
-  have h_bz := Eq.of.Append.Length h_bz_len h_s
-  have h_mk := Eq.of.Append.Length.drop h_bz_len h_s
+  have h_bz := Eq.EqAppendS.EqLengthS h_bz_len h_s
+  have h_mk := Eq.EqAppendS.EqLengthS.drop h_bz_len h_s
   injection h_mk with h_m h_k_tail
   injection h_k_tail with h_k
-  have h_kn := Eq.of.Append.Length.drop h_bz_len h_s'
+  have h_kn := Eq.EqAppendS.EqLengthS.drop h_bz_len h_s'
   injection h_kn with _ h_n_tail
   injection h_n_tail with h_n
   subst h_bz h_m h_k h_n
@@ -54,11 +54,11 @@ private lemma ndarray
   have h_s := h_A.left
   have h_s' := h_B.left
   have h_bz_len : bz.length = bz'.length := by simpa using congrArg length h_s
-  have h_bz := Eq.of.Append.Length h_bz_len h_s
-  have h_mk := Eq.of.Append.Length.drop h_bz_len h_s
+  have h_bz := Eq.EqAppendS.EqLengthS h_bz_len h_s
+  have h_mk := Eq.EqAppendS.EqLengthS.drop h_bz_len h_s
   injection h_mk with h_m h_k_tail
   injection h_k_tail with h_k
-  have h_kn := Eq.of.Append.Length.drop h_bz_len h_s'
+  have h_kn := Eq.EqAppendS.EqLengthS.drop h_bz_len h_s'
   injection h_kn with _ h_n_tail
   injection h_n_tail with h_n
   subst h_bz h_m h_k h_n

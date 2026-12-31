@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part14
 public import Theorem.StatisticalMechanics.Code.FK.TriHexPeriodicDualShift.Part3
 public import Def.StatisticalMechanics.Code.FK.TriHexPeriodicVertexGeometry.Part8
 open Set

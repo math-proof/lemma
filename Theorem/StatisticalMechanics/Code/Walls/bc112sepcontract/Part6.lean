@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc112sepcontract
+import all Def.StatisticalMechanics.Code.Walls.bc112sepcontract.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc112sepcontract.Part5
+import all Def.StatisticalMechanics.Code.Walls.bc112sepcontract.Part6
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc110globalforest
 public import Theorem.StatisticalMechanics.Code.Walls.bc106separated.Part3

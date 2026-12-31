@@ -1,5 +1,5 @@
 import Lemma.Int.EqSubAdd
-import Lemma.Hyperreal.Eq_0.of.InfinitesimalAdd.Infinitesimal
+import Lemma.Hyperreal.Eq_0.InfinitesimalAdd.Infinitesimal
 import Lemma.Hyperreal.Infinite.is.InfiniteAbs
 import Lemma.Hyperreal.Infinite.is.InfiniteSub
 import Lemma.Hyperreal.InfinitesimalDiv.of.NotInfinite.Infinite

@@ -4,13 +4,16 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.RamificationClosedProp7
 open PrimeSpectrum Proposition7
 
 
-namespace Proposition7
+open Proposition7
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [ramificationLocus_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationClosedProp7.lean)
 -/
 @[path]
-lemma ramificationLocus_isClosed
+private lemma ramificationLocus_isClosed
   {A B : Type*}
   [CommRing A]
   [CommRing B]
@@ -22,15 +25,12 @@ lemma ramificationLocus_isClosed
 -- proof
   PrimeSpectrum.isClosed_zeroLocus _
 
-end Proposition7
-
-namespace Proposition7
 
 /--
 [ramificationLocus_ne_univ_of_discr_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationClosedProp7.lean)
 -/
 @[path]
-lemma ramificationLocus_ne_univ_of_discr_ne_zero
+private lemma ramificationLocus_ne_univ_of_discr_ne_zero
   {A B : Type*}
   [CommRing A]
   [IsDomain A]
@@ -49,15 +49,12 @@ lemma ramificationLocus_ne_univ_of_discr_ne_zero
   rw [nilradical_eq_zero] at hmem
   exact hd hmem
 
-end Proposition7
-
-namespace Proposition7
 
 /--
 [discr_ne_zero_of_separable_functionField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationClosedProp7.lean)
 -/
 @[path]
-lemma discr_ne_zero_of_separable_functionField
+private lemma discr_ne_zero_of_separable_functionField
   {A : Type*}
   {K : Type*}
   {B : Type*}
@@ -93,15 +90,12 @@ lemma discr_ne_zero_of_separable_functionField
   rw [hlocal] at hne
   exact fun h => hne (by rw [h, map_zero])
 
-end Proposition7
-
-namespace Proposition7
 
 /--
 [ramificationLocus_ne_univ_of_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RamificationClosedProp7.lean)
 -/
 @[path]
-lemma ramificationLocus_ne_univ_of_separable
+private lemma ramificationLocus_ne_univ_of_separable
   {A : Type*}
   {K : Type*}
   {B : Type*}
@@ -129,10 +123,8 @@ lemma ramificationLocus_ne_univ_of_separable
 -- imply
   ramificationLocus A B ≠ Set.univ :=
 -- proof
-  ramificationLocus_ne_univ_of_discr_ne_zero A B
-    (discr_ne_zero_of_separable_functionField A K B L)
-
-end Proposition7
+  ramificationLocus_ne_univ_of_discr_ne_zero (A := A) (B := B)
+    (discr_ne_zero_of_separable_functionField (A := A) (K := K) (B := B) (L := L))
 
 
 -- created on 2026-10-23

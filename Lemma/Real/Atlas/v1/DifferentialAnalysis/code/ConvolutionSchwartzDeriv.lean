@@ -1,17 +1,18 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Instance.v1.Atlas.DifferentialAnalysis.code.ConvolutionSchwartzDeriv
+
+
 open MeasureTheory Filter Topology Metric Set ConvolutionDensity
 open scoped ZeroAtInfty ContDiff
 
 
-namespace ConvolutionDensity
 
 /--
 [integrable_one_add_norm_sub_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSchwartzDeriv.lean)
 -/
 @[path]
-lemma integrable_one_add_norm_sub_rpow
+private lemma integrable_one_add_norm_sub_rpow
   {n : ℕ}
   {x₀ : EuclideanSpace ℝ (Fin n)} :
 -- imply
@@ -20,15 +21,13 @@ lemma integrable_one_add_norm_sub_rpow
   exact (integrable_one_add_norm (E := EuclideanSpace ℝ (Fin n))
     (μ := volume) (r := ↑n + 1) (by simp [EuclideanSpace])).comp_sub_left x₀
 
-end ConvolutionDensity
 
 namespace ConvolutionDensity
 
 /--
 [schwartz_norm_le_of_mem_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSchwartzDeriv.lean)
 -/
-@[path]
-lemma schwartz_norm_le_of_mem_ball
+private lemma schwartz_norm_le_of_mem_ball
   {n : ℕ}
   {φ : SchwartzMap (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n) →L[ℝ] ℂ)}
   {x₀ x y : EuclideanSpace ℝ (Fin n)}
@@ -85,8 +84,7 @@ namespace ConvolutionDensity
 /--
 [schwartz_norm_le_of_mem_ball_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSchwartzDeriv.lean)
 -/
-@[path]
-lemma schwartz_norm_le_of_mem_ball_gen
+private lemma schwartz_norm_le_of_mem_ball_gen
   {n : ℕ}
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -137,8 +135,7 @@ namespace ConvolutionDensity
 /--
 [hasFDerivAt_smul_convolution_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSchwartzDeriv.lean)
 -/
-@[path]
-lemma hasFDerivAt_smul_convolution_schwartz
+private lemma hasFDerivAt_smul_convolution_schwartz
   {n : ℕ}
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -170,14 +167,16 @@ lemma hasFDerivAt_smul_convolution_schwartz
         rw [norm_smul]
         exact mul_le_mul_of_nonneg_right (v.toBCF.norm_coe_le_norm y) (norm_nonneg _))
   · exact v.continuous.aestronglyMeasurable.smul
-    (ψ'.continuous.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
+      (ψ'.continuous.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
   · filter_upwards with y; intro x hx; rw [norm_smul]
     calc ‖v y‖ * ‖(ψ' : _ → _) (x - y)‖
       ≤ ‖v.toBCF‖ * ‖(ψ' : _ → _) (x - y)‖ :=
         mul_le_mul (v.toBCF.norm_coe_le_norm y) le_rfl (norm_nonneg _) (norm_nonneg _)
       _ ≤ ‖v.toBCF‖ * (C₀_bound * (1 + ‖x₀₀ - y‖) ^ (-(↑n + 1 : ℝ))) :=
-        mul_le_mul_of_nonneg_left (schwartz_norm_le_of_mem_ball_gen ψ' x₀₀ x y hx) (norm_nonneg _)
-  · have := (integrable_one_add_norm_sub_rpow x₀₀).const_mul (‖v.toBCF‖ * C₀_bound)
+        mul_le_mul_of_nonneg_left
+          (schwartz_norm_le_of_mem_ball_gen (φ := ψ') (x₀ := x₀₀) (x := x) (y := y) hx)
+          (norm_nonneg _)
+  · have := (integrable_one_add_norm_sub_rpow (x₀ := x₀₀)).const_mul (‖v.toBCF‖ * C₀_bound)
     convert this using 1; ext y; ring
   · apply ae_of_all; intro y x _
     have hψ_at := ψ.hasFDerivAt (x - y)
@@ -192,13 +191,12 @@ set_option maxHeartbeats 800000
 
 end ConvolutionDensity
 
-namespace ConvolutionDensity
 
 /--
 [contDiff_smul_convolution_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSchwartzDeriv.lean)
 -/
 @[path]
-lemma contDiff_smul_convolution_schwartz
+private lemma contDiff_smul_convolution_schwartz
   {n : ℕ}
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -227,8 +225,9 @@ lemma contDiff_smul_convolution_schwartz
       apply ae_of_all; intro y
       rw [norm_smul]
       exact mul_le_mul (v.toBCF.norm_coe_le_norm y)
-        (schwartz_norm_le_of_mem_ball_gen ψ x₀ x y hx) (norm_nonneg _) (norm_nonneg _)
-    · exact (((integrable_one_add_norm_sub_rpow x₀).const_mul _).const_mul _)
+        (schwartz_norm_le_of_mem_ball_gen (φ := ψ) (x₀ := x₀) (x := x) (y := y) hx)
+        (norm_nonneg _) (norm_nonneg _)
+    · exact (((integrable_one_add_norm_sub_rpow (x₀ := x₀)).const_mul _).const_mul _)
     · apply ae_of_all; intro y
       exact continuousAt_const.smul
         (ψ.continuous.continuousAt.comp (continuousAt_id.sub continuousAt_const))
@@ -236,18 +235,16 @@ lemma contDiff_smul_convolution_schwartz
     simp only [Nat.cast_succ]
     rw [contDiff_succ_iff_hasFDerivAt]
     exact ⟨fun x₀ => ∫ y, v y • (SchwartzMap.fderivCLM ℝ _ F ψ : _ → _) (x₀ - y) ∂volume,
-      ih (SchwartzMap.fderivCLM ℝ _ F ψ),
-      fun x₀ => hasFDerivAt_smul_convolution_schwartz v ψ x₀⟩
+      ih (ψ := SchwartzMap.fderivCLM ℝ _ F ψ),
+      fun x₀ => hasFDerivAt_smul_convolution_schwartz (v := v) (ψ := ψ) (x₀₀ := x₀)⟩
 
-end ConvolutionDensity
 
-namespace ConvolutionDensity
 
 /--
 [contDiff_convolution_zeroAtInfty_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSchwartzDeriv.lean)
 -/
 @[path]
-lemma contDiff_convolution_zeroAtInfty_schwartz
+private lemma contDiff_convolution_zeroAtInfty_schwartz
   {n : ℕ}
   {v : C₀(EuclideanSpace ℝ (Fin n), ℂ)}
   {ψ : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ} :
@@ -255,19 +252,16 @@ lemma contDiff_convolution_zeroAtInfty_schwartz
   ContDiff ℝ ∞ (fun x => ∫ y, v y * ψ (x - y) ∂(volume : Measure (EuclideanSpace ℝ (Fin n)))) := by
 -- proof
   exact contDiff_infty.mpr fun k => by
-    have h := contDiff_smul_convolution_schwartz v ψ k
+    have h := contDiff_smul_convolution_schwartz (v := v) (ψ := ψ) (k := k)
     convert h using 2
 
-end ConvolutionDensity
 
-namespace ConvolutionDensity
 
 /--
 [tendsto_convolution_zeroAtInfty_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSchwartzDeriv.lean)
 -/
 @[path]
-lemma tendsto_convolution_zeroAtInfty_schwartz
-  {n : ℕ}
+private lemma tendsto_convolution_zeroAtInfty_schwartz
   {n : ℕ}
   {v : C₀(EuclideanSpace ℝ (Fin n), ℂ)}
   {ψ : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ} :
@@ -301,25 +295,26 @@ lemma tendsto_convolution_zeroAtInfty_schwartz
     rw [show (0 : ℂ) = 0 * ψ z from by ring]
     exact hv_tendsto.mul tendsto_const_nhds
 
-end ConvolutionDensity
 
-namespace ConvolutionDensity
 
 /--
 [prop_8_1_smooth_zeroAtInfty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSchwartzDeriv.lean)
 -/
 @[path]
-lemma prop_8_1_smooth_zeroAtInfty
+private lemma prop_8_1_smooth_zeroAtInfty
   {n : ℕ}
   {v : C₀(EuclideanSpace ℝ (Fin n), ℂ)}
   {ψ : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ} :
 -- imply
   ContDiff ℝ ∞ (fun x => ∫ y, v y * ψ (x - y) ∂(volume : Measure (EuclideanSpace ℝ (Fin n)))) ∧ Tendsto (fun x => ∫ y, v y * ψ (x - y) ∂(volume : Measure (EuclideanSpace ℝ (Fin n)))) (cocompact (EuclideanSpace ℝ (Fin n))) (𝓝 0) :=
 -- proof
-  ⟨contDiff_convolution_zeroAtInfty_schwartz v ψ,
-    tendsto_convolution_zeroAtInfty_schwartz v ψ⟩
-
-end ConvolutionDensity
+  ⟨contDiff_convolution_zeroAtInfty_schwartz (v := v) (ψ := ψ),
+    tendsto_convolution_zeroAtInfty_schwartz (v := v) (ψ := ψ)⟩
 
 
+
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

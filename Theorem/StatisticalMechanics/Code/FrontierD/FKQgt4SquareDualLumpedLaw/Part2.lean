@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualLumpedLaw.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualLumpedLaw
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualBundles.Part2
+import all Def.StatisticalMechanics.Code.FK.IndexedEdgeLumping
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualBundles
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualBundles.Part2
 public import Theorem.StatisticalMechanics.Code.FK.IndexedEdgeLumping.Part2
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3

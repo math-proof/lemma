@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc83genuinetrif
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc81gncutae
 public import Theorem.StatisticalMechanics.Code.Walls.bc78mergedichotomy

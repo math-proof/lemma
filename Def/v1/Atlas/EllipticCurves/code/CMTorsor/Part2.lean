@@ -21,7 +21,7 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Colon
 public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import Mathlib.NumberTheory.NumberField.Basic
-public import Abbrev.v1.Atlas.EllipticCurves.code.CMTorsor.Part2
+public import Structure.v1.Atlas.EllipticCurves.code.CMTorsor
 
 
 public section

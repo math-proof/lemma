@@ -2,13 +2,11 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 
 
-namespace Ideal
-
 /--
 [quotient_algebraMap_surjective_of_adjoin_singleton_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/ResidueGenerator.lean)
 -/
 @[path]
-lemma quotient_algebraMap_surjective_of_adjoin_singleton_eq_top
+private lemma quotient_algebraMap_surjective_of_adjoin_singleton_eq_top
   [CommRing A] [CommRing B] [Algebra A B]
   {q : Ideal B}
   {π : B}
@@ -28,15 +26,13 @@ lemma quotient_algebraMap_surjective_of_adjoin_singleton_eq_top
   rw [Polynomial.hom_eval₂, Ideal.Quotient.eq_zero_iff_mem.mpr hπ, Polynomial.eval₂_at_zero]
   rfl
 
-end Ideal
 
-namespace Ideal
 
 /--
 [inertiaDeg_eq_one_of_adjoin_singleton_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/ResidueGenerator.lean)
 -/
 @[path]
-lemma inertiaDeg_eq_one_of_adjoin_singleton_eq_top
+private lemma inertiaDeg_eq_one_of_adjoin_singleton_eq_top
   [CommRing A] [CommRing B] [Algebra A B]
   {q : Ideal B} [q.IsMaximal] [(q.under A).IsMaximal]
   {π : B}
@@ -46,12 +42,21 @@ lemma inertiaDeg_eq_one_of_adjoin_singleton_eq_top
 -- imply
   q.inertiaDeg A = 1 := by
 -- proof
-  rwa [Ideal.inertiaDeg_eq_of_isMaximal (q.under A) q]
+  rw [Ideal.inertiaDeg_eq_of_isMaximal (q := q) (p := q.under A)]
+  have hbij : Function.Bijective (algebraMap (A ⧸ q.under A) (B ⧸ q)) :=
     ⟨Ideal.algebraMap_quotient_injective,
-      quotient_algebraMap_surjective_of_adjoin_singleton_eq_top q π hπ hgen⟩
+      quotient_algebraMap_surjective_of_adjoin_singleton_eq_top (q := q) (π := π) hπ hgen⟩
+  let e : (A ⧸ q.under A) ≃ₗ[A ⧸ q.under A] (B ⧸ q) :=
+    LinearEquiv.ofBijective (Algebra.linearMap (A ⧸ q.under A) (B ⧸ q)) hbij
+  rw [← e.finrank_eq, Module.finrank_self]
 
-end Ideal
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

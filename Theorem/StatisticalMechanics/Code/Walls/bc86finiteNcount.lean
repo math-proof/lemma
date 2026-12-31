@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc73sublattice.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc85bootstrap
 public import Theorem.StatisticalMechanics.Code.Walls.bc84leafboundary

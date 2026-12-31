@@ -4,7 +4,7 @@ public import Instance.Data.Tensor.Tensor
 public import Lemma.Nat.NotLt.is.Ge
 public import Lemma.List.EqSetInsertIdxEraseIdx.of.GtLength
 public import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
-public import Lemma.List.EqEraseIdx.of.LeLength
+public import Lemma.List.EqEraseIdx.LeLength
 
 @[expose] public section
 

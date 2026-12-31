@@ -3,7 +3,8 @@ public meta import Lean
 public import Mathlib
 public import Mathlib.Topology.Instances.Irrational
 public import Theorem.Analysis.Section_11_6
-public import Abbrev.Analysis.Section_11_8.Part3
+public import Theorem.Analysis.Section_11_8.Part2
+public import Abbrev.Chapter11.Real.BoundedInterval.FunctionRealS
 public meta section
 set_option doc.verso.suggestions false
 

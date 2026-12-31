@@ -1,9 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+
+
 open scoped BigOperators
 
 
-namespace MetaMathlibExt
 
 /--
 [pow_eq_sum_stirlingSecond_mul_factorial_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
@@ -17,9 +18,7 @@ private lemma pow_eq_sum_stirlingSecond_mul_factorial_choose (t n : ℕ) :
   push_cast at h
   simpa only [Nat.descFactorial_eq_factorial_mul_choose, Nat.cast_mul, mul_assoc] using h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fwdDiff_iter_pow_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
@@ -45,8 +44,8 @@ private lemma fwdDiff_iter_pow_zero (t k : ℕ) :
       simp [Ne.symm hlk]
     · exact fun h => (h hk).elim
   · have htk : t < k := by
-    simp only [Finset.mem_range, not_lt] at hk
-    omega
+      simp only [Finset.mem_range, not_lt] at hk
+      omega
     rw [Nat.stirlingSecond_eq_zero_of_lt htk, Nat.cast_zero, zero_mul]
     apply Finset.sum_eq_zero
     intro l hl
@@ -56,15 +55,13 @@ private lemma fwdDiff_iter_pow_zero (t k : ℕ) :
       exact hk hl
     simp [hkl]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [stirlingSecond_mul_factorial_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
 -/
 @[path]
-lemma stirlingSecond_mul_factorial_eq_sum
+private lemma stirlingSecond_mul_factorial_eq_sum
   {t k : ℕ} :
 -- imply
   (Nat.stirlingSecond t k : ℝ) * (k.factorial : ℝ) =
@@ -75,9 +72,7 @@ lemma stirlingSecond_mul_factorial_eq_sum
   rw [fwdDiff_iter_eq_sum_shift]
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [choose_succ_absorb_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
@@ -88,9 +83,7 @@ private lemma choose_succ_absorb_real (a b : ℕ) :
     ((a : ℝ) + 1) * (Nat.choose a b : ℝ) := by
   exact_mod_cast (Nat.add_one_mul_choose_eq a b).symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [stirlingSecond_succ_mul_factorial_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
@@ -100,7 +93,7 @@ private lemma stirlingSecond_succ_mul_factorial_eq_sum (n j : ℕ) :
   (Nat.stirlingSecond (n + 1) (j + 1) : ℝ) * (j.factorial : ℝ) =
     ∑ i ∈ Finset.range (j + 1),
       (-1 : ℝ) ^ (j - i) * (Nat.choose j i : ℝ) * ((i : ℝ) + 1) ^ n := by
-  have h := stirlingSecond_mul_factorial_eq_sum (n + 1) (j + 1)
+  have h := stirlingSecond_mul_factorial_eq_sum (t := n + 1) (k := j + 1)
   rw [Finset.sum_range_succ'] at h
   simp only [Nat.cast_zero, zero_pow (Nat.succ_ne_zero n), mul_zero, add_zero] at h
   have hsum :
@@ -133,9 +126,7 @@ private lemma stirlingSecond_succ_mul_factorial_eq_sum (n j : ℕ) :
     _ = ((j : ℝ) + 1) * ∑ i ∈ Finset.range (j + 1),
       (-1 : ℝ) ^ (j - i) * (Nat.choose j i : ℝ) * ((i : ℝ) + 1) ^ n := h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hasSum_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
@@ -146,9 +137,7 @@ private lemma hasSum_exp (x : ℝ) :
   rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
   exact (Real.summable_pow_div_factorial x).hasSum
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hasSum_finset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
@@ -164,9 +153,7 @@ private lemma hasSum_finset {ι : Type*} (s : Finset ι)
     simpa [Finset.sum_insert ha] using (h a (Finset.mem_insert_self a s)).add
       (ih (fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [binomial_exp_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
@@ -195,15 +182,13 @@ private lemma binomial_exp_sum (j : ℕ) (x : ℝ) :
       intro i hi
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hasSum_stirlingSecond_succ_egf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondExplicit.lean)
 -/
 @[path]
-lemma hasSum_stirlingSecond_succ_egf
+private lemma hasSum_stirlingSecond_succ_egf
   {j : ℕ}
   {x : ℝ} :
 -- imply
@@ -266,8 +251,13 @@ lemma hasSum_stirlingSecond_succ_egf
   rw [← hlimit]
   exact hs.congr_fun hterm
 
-end MetaMathlibExt
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

@@ -1,6 +1,6 @@
 module
 public import Theorem.ZMod.Any_Nonempty_ZModPow
-public import Lemma.Ideal.Any_And_Le.of.Ne_Top
+public import Lemma.Complex.Any_AndIsMaximal_LeI.NeI
 public import Lemma.Fin.Any_EqToBilin'AndIsSymm.is.IsSymmToMatrix'
 public import Theorem.Nat.IsPGroupG.is.CardG.eq.Pow
 public import Theorem.Set.SMul.of.In_SMul
@@ -33,13 +33,13 @@ public import Theorem.Matrix.IsSeparable.is.All_SeparableMinpoly
 public import Theorem.Matrix.Card.le.Finrank
 public import Theorem.Nat.Card.eq.Sum_CardOrbit
 public import Theorem.Nat.Eq_1.of.All_Eq_Mul
-public import Lemma.Ideal.All_PrimeAndAssociatedProdNormalizedFactors.of.Ne_Bot
+public import Lemma.Complex.All_Prime.et.AssociatedProdNormalizedFactors_I.NeI
 public import Theorem.Ideal.IsMaximal.is.Ne_TopAndAll_EqOrEq_Top
 public import Theorem.Real.Plane.eq.AddLinearIsometryEquiv
 public import Lemma.MvPolynomial.All_Eq.Unique
 public import Lemma.Nat.EqMulS
 public import Theorem.MonoidAlgebra.Any_IsCompl
-public import Lemma.Int.Eq_1.of.IsUnit
+public import Lemma.Int.Eq01.IsUnit0
 public import Theorem.Matrix.A.eq.SubMulS
 public import Theorem.Nat.Any_EqCardPow_FactorizationCard.All_EqToSubgroupMapToSubgroupAndAll_All_Any_Le_MapToSubgroupAndCard.dvd.DivCardPow_FactorizationCardAndCard
 public import Lemma.Fin.IsConj.is.CycleType

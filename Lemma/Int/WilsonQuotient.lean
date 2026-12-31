@@ -4,13 +4,16 @@ import Def.NumberTheory.WilsonQuotient
 open Int
 
 
-namespace Int
+open Int
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [mul_wilsonQuotient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/WilsonQuotient.lean)
 -/
 @[path]
-lemma mul_wilsonQuotient
+private lemma mul_wilsonQuotient
   {p : ℕ}
 -- given
   (hp : Nat.Prime p) :
@@ -26,25 +29,20 @@ lemma mul_wilsonQuotient
     simp
   exact Int.mul_ediv_cancel' h_dvd
 
-end Int
-
-namespace Int
 
 /--
 [factorial_eq_mul_wilsonQuotient_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/WilsonQuotient.lean)
 -/
 @[path]
-lemma factorial_eq_mul_wilsonQuotient_sub_one
+private lemma factorial_eq_mul_wilsonQuotient_sub_one
   {p : ℕ}
 -- given
   (hp : Nat.Prime p) :
 -- imply
   (Nat.factorial (p - 1) : ℤ) = (p : ℤ) * wilsonQuotient p - 1 := by
 -- proof
-  have h := mul_wilsonQuotient p hp
+  have h := mul_wilsonQuotient hp
   omega
-
-end Int
 
 
 -- created on 2026-10-20

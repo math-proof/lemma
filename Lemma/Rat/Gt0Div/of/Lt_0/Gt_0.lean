@@ -1,9 +1,9 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Rat.GtInv_0.is.Gt_0
-public import Lemma.Int.Gt0Mul.of.Lt_0.Gt_0
+public import Lemma.Nat.Gt0Mul.Gt_0.Lt_0
 public import Lemma.Rat.Div.eq.Mul_Inv
-open Int Rat
+open Int Rat Nat
 public section
 
 
@@ -18,7 +18,7 @@ private lemma main
   x / y < 0 := by
 -- proof
   have h₁ := GtInv_0.of.Gt_0 h₁
-  have := Gt0Mul.of.Lt_0.Gt_0 h₀ h₁
+  have := Gt0Mul.Gt_0.Lt_0 h₀ h₁
   rwa [Mul_Inv.eq.Div] at this
 
 

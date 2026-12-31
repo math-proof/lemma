@@ -137,7 +137,7 @@ private lemma main
                     rw [Add.comm]
                   rw [AddAdd.eq.Add_Add (a := q * (s.drop (i + 1)).prod)]
                   simp only [DropTail.eq.Drop] at h_q_div h_r_mod
-                  simp only [← Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0 (show (s.drop (i + 1)).length > 0 by simp; omega)] at h_q_div h_q'_div h_r_mod h_r'_mod
+                  simp only [← Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0 (show (s.drop (i + 1)).length > 0 by simp; omega)] at h_q_div h_q'_div h_r_mod h_r'_mod
                   rw [ProdPermute.eq.Prod] at h_q_div h_q'_div h_r_mod h_r'_mod
                   rw [TailPermute.eq.PermuteTail.of.GtLength_Add_1 (by simp; omega)] at h_q'_div h_r'_mod
                   rw [ProdPermute.eq.Prod] at h_q'_div h_r'_mod
@@ -258,7 +258,7 @@ private lemma ndarray
           have h_r := r.isLt
           simp only [ProdAppend.eq.MulProdS] at h_r
           have h_i₀ : k < ((s.permute ⟨i + 1, h_i⟩ ↑d).take 1).prod := by
-            rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by simp; omega)]
+            rw [ProdTake_1.eq.Get_0.GtLength_0 (by simp; omega)]
             rwa [GetPermute.eq.Get.of.Gt (by simp)]
           let i₀ : Fin ((s.permute ⟨i + 1, h_i⟩ ↑d).take 1).prod := ⟨k, h_i₀⟩
           change Function.splitAt (X.permute ⟨i + 1, h_i⟩ ↑d).data 1 i₀ t = _
@@ -347,7 +347,7 @@ private lemma ndarray
                           rw [Add.comm]
                         rw [AddAdd.eq.Add_Add (a := q * (s.drop (i + 1)).prod)]
                         simp only [DropTail.eq.Drop] at h_q_div h_r_mod
-                        simp only [← Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0 (show (s.drop (i + 1)).length > 0 by simp; omega)] at h_q_div h_q'_div h_r_mod h_r'_mod
+                        simp only [← Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0 (show (s.drop (i + 1)).length > 0 by simp; omega)] at h_q_div h_q'_div h_r_mod h_r'_mod
                         rw [ProdPermute.eq.Prod] at h_q_div h_q'_div h_r_mod h_r'_mod
                         rw [TailPermute.eq.PermuteTail.of.GtLength_Add_1 (by simp; omega)] at h_q'_div h_r'_mod
                         rw [ProdPermute.eq.Prod] at h_q'_div h_r'_mod

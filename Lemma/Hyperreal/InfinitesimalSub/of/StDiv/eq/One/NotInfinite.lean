@@ -1,6 +1,6 @@
-import Lemma.Hyperreal.Infinite.of.Infinite.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinite.StDiv.ne.Zero
 import Lemma.Hyperreal.Infinite.of.InfiniteDiv.NotInfinitesimal
-import Lemma.Hyperreal.Infinitesimal.of.Infinitesimal.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinitesimal.Infinitesimal.StDiv.ne.Zero
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.InfinitesimalSub.of.Infinitesimal.Infinitesimal
 import Lemma.Hyperreal.Ne_0.of.NotInfinitesimal
@@ -27,7 +27,7 @@ private lemma main
 -- proof
   if h_a_eps : a → 0 then
     apply InfinitesimalSub.of.Infinitesimal.Infinitesimal h_a_eps
-    apply Infinitesimal.of.Infinitesimal.StDiv.ne.Zero.left (b := b) (by linarith) h_a_eps
+    apply Infinitesimal.Infinitesimal.StDiv.ne.Zero.left (b := b) (by linarith) h_a_eps
   else
     have h_b := NotInfinite.of.NotInfinite.StDiv.ne.Zero (by linarith) h_a (b := b)
     have h_b_eps := NotInfinitesimal.of.NotInfinitesimal.StDiv.ne.Zero (b := b) (by linarith) h_a_eps

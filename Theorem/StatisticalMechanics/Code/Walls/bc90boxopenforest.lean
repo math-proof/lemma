@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc89genuinetrifae
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount
+import all Def.StatisticalMechanics.Code.Percolation.CanonForestCount
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonForestCount
 public import Theorem.StatisticalMechanics.Code.Walls.bc89genuinetrifae

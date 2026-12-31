@@ -1,22 +1,23 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.Finite.Polynomial
-import Mathlib.FieldTheory.Perfect
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Div
-import Def.v1.Atlas.EllipticCurves.code.BerlekampRabin.Part3
-import Structure.BerlekampRabin.IsIrreducibleFactorization.All_IrreducibleFactors.Eq_Prod_PowFactors_Multiplicities.All_Lt0Multiplicities.All_Imp_NotAssociatedFactorsS
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.Finite.Polynomial
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Div
+public import Def.v1.Atlas.EllipticCurves.code.BerlekampRabin.Part3
+public import Structure.BerlekampRabin.IsIrreducibleFactorization.All_IrreducibleFactors.Eq_Prod_PowFactors_Multiplicities.All_Lt0Multiplicities.All_Imp_NotAssociatedFactorsS
 open Polynomial Finset BerlekampRabin
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace BerlekampRabin
 
 /--
 [phi_psi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma phi_psi
+private lemma main
   [Field F]
   {α β γ : F}
 -- given
@@ -38,15 +39,18 @@ lemma phi_psi
   field_simp
   ring
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[phi_psi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.phi_psi := @_root_.main
+
 
 /--
 [psi_phi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma psi_phi
+private lemma psi_phi_path
   [Field F]
   {α β δ : F}
 -- given
@@ -63,15 +67,18 @@ lemma psi_phi
   field_simp
   ring
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[psi_phi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.psi_phi := @_root_.psi_phi_path
+
 
 /--
 [phi_ne_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma phi_ne_one
+private lemma phi_ne_one_path
   [Field F]
   {α β δ : F}
 -- given
@@ -83,15 +90,18 @@ lemma phi_ne_one
   unfold phi
   intro h; exact hαβ (add_right_cancel (div_eq_one_iff_eq hβδ |>.mp h))
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[phi_ne_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.phi_ne_one := @_root_.phi_ne_one_path
+
 
 /--
 [psi_add_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma psi_add_ne_zero
+private lemma psi_add_ne_zero_path
   [Field F]
   {α β γ : F}
 -- given
@@ -107,15 +117,18 @@ lemma psi_add_ne_zero
   rw [add_mul, div_mul_cancel₀ _ h1γ] at this
   exact (sub_ne_zero.mpr (Ne.symm hαβ)) (by linear_combination this)
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[psi_add_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.psi_add_ne_zero := @_root_.psi_add_ne_zero_path
+
 
 /--
 [card_pow_eq_const_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma card_pow_eq_const_le
+private lemma card_pow_eq_const_le_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -130,26 +143,29 @@ lemma card_pow_eq_const_le
     intro h; have := congr_arg natDegree h
     rw [natDegree_X_pow_sub_C, natDegree_zero] at this; omega
   have hinc : Finset.univ.filter (fun x : F => x ^ s = c) ⊆
-    (X ^ s - C c : F[X]).roots.toFinset := by
+      (X ^ s - C c : F[X]).roots.toFinset := by
     intro x hx
     rw [Multiset.mem_toFinset, mem_roots hp, IsRoot.def, eval_sub, eval_pow, eval_X, eval_C,
-      sub_eq_zero]
+        sub_eq_zero]
     exact (mem_filter.mp hx).2
   calc (Finset.univ.filter (fun x : F => x ^ s = c)).card
-    ≤ (X ^ s - C c : F[X]).roots.toFinset.card := card_le_card hinc
+      ≤ (X ^ s - C c : F[X]).roots.toFinset.card := card_le_card hinc
     _ ≤ (X ^ s - C c : F[X]).roots.card := Multiset.toFinset_card_le _
     _ ≤ (X ^ s - C c : F[X]).natDegree := card_roots' _
     _ = s := natDegree_X_pow_sub_C
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[card_pow_eq_const_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.card_pow_eq_const_le := @_root_.card_pow_eq_const_le_path
+
 
 /--
 [card_pow_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma card_pow_eq_neg_one
+private lemma card_pow_eq_neg_one_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -162,41 +178,44 @@ lemma card_pow_eq_neg_one
   have hq_gt : 1 < Fintype.card F := Fintype.one_lt_card
   have hs_pos : 0 < Fintype.card F / 2 := Nat.div_pos (by omega) (by norm_num)
   have hone_ne : (1 : F) ≠ -1 := (Ring.neg_one_ne_one_of_char_ne_two hF).symm
-  have hA_le := card_pow_eq_const_le (F := F) (Fintype.card F / 2) hs_pos 1
-  have hB_le := card_pow_eq_const_le (F := F) (Fintype.card F / 2) hs_pos (-1)
+  have hA_le := card_pow_eq_const_le_path (F := F) (s := Fintype.card F / 2) (c := 1) hs_pos
+  have hB_le := card_pow_eq_const_le_path (F := F) (s := Fintype.card F / 2) (c := -1) hs_pos
   suffices h : (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = 1)).card +
-    (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = -1)).card =
-    Fintype.card F - 1 by omega
+      (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = -1)).card =
+      Fintype.card F - 1 by omega
   have hAB_union : (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = 1)) ∪
-    (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = -1)) =
-    Finset.univ.erase 0 := by
+      (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = -1)) =
+      Finset.univ.erase 0 := by
     ext x
     simp only [mem_union, mem_filter, mem_univ, true_and, mem_erase, ne_eq]
     constructor
     · intro hx
       refine ⟨fun hx0 => ?_, trivial⟩
       subst hx0
-      obtain h | h := hx
+      rcases hx with h | h
       · exact zero_ne_one (show (0 : F) = 1 by rwa [zero_pow hs_pos.ne'] at h)
       · exact (neg_ne_zero.mpr (one_ne_zero (α := F)))
-        (show (0 : F) = -1 by rwa [zero_pow hs_pos.ne'] at h).symm
+          (show (0 : F) = -1 by rwa [zero_pow hs_pos.ne'] at h).symm
     · exact fun ⟨hne, _⟩ => FiniteField.pow_dichotomy hF hne
   have hAB_disj : Disjoint (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = 1))
-    (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = -1)) := by
+      (Finset.univ.filter (fun x : F => x ^ (Fintype.card F / 2) = -1)) := by
     rw [Finset.disjoint_filter]
     intro x _ h1 h2; exact hone_ne (h1 ▸ h2)
   rw [← card_union_of_disjoint hAB_disj, hAB_union, card_erase_of_mem (mem_univ 0),
-    card_univ]
+      card_univ]
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[card_pow_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.card_pow_eq_neg_one := @_root_.card_pow_eq_neg_one_path
+
 
 /--
 [rabin_card_differentTypeSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma rabin_card_differentTypeSet
+private lemma rabin_card_differentTypeSet_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -208,9 +227,9 @@ lemma rabin_card_differentTypeSet
   (differentTypeSet F α β).card = Fintype.card F / 2 := by
 -- proof
   set s := Fintype.card F / 2 with hs_def
-  set S := differentTypeSet F α β
+  set S := differentTypeSet F α β with hS_def
   set T := Finset.univ.filter (fun γ : F => γ ^ s = -1)
-  have hT_card : T.card = s := card_pow_eq_neg_one hF
+  have hT_card : T.card = s := card_pow_eq_neg_one_path hF
   have hone_ne : (1 : F) ≠ -1 := (Ring.neg_one_ne_one_of_char_ne_two hF).symm
   have hs_pos : 0 < s := by
     have := FiniteField.odd_card_of_char_ne_two hF
@@ -220,24 +239,36 @@ lemma rabin_card_differentTypeSet
   apply Finset.card_bij (fun δ _ => phi α β δ)
   ·
     intro δ hδ
-    simp only [S, differentTypeSet, mem_filter, mem_univ, true_and, DifferentType] at hδ
-    obtain ⟨hαδ, hβδ, hne⟩ := hδ
+    have hmem : δ ∈ Finset.univ.filter (fun δ => DifferentType F (α + δ) (β + δ)) := hδ
+    rw [Finset.mem_filter] at hmem
+    simp only [Finset.mem_univ, true_and] at hmem
+    simp only [DifferentType] at hmem
+    obtain ⟨hαδ, hβδ, hne⟩ := hmem
     simp only [T, mem_filter, mem_univ, true_and]
     unfold phi
     rw [div_pow]
-    obtain ha | ha <;> := FiniteField.pow_dichotomy hF hαδ
-      obtain hb | hb := FiniteField.pow_dichotomy hF hβδ
+
+
+    rcases FiniteField.pow_dichotomy hF hαδ with ha | ha <;>
+      rcases FiniteField.pow_dichotomy hF hβδ with hb | hb
     · exact absurd (ha ▸ hb.symm) hne
     · rw [ha, hb]; ring
     · rw [ha, hb]; simp [div_one]
+
     · exact absurd (ha ▸ hb.symm) hne
+
   ·
     intro δ₁ hδ₁ δ₂ hδ₂ hφ
-    simp only [S, differentTypeSet, mem_filter, mem_univ, true_and, DifferentType] at hδ₁ hδ₂
-    have hβδ₁ : β + δ₁ ≠ 0 := hδ₁.2.1
-    have hβδ₂ : β + δ₂ ≠ 0 := hδ₂.2.1
-    have h1 := psi_phi α β δ₁ hαβ hβδ₁
-    have h2 := psi_phi α β δ₂ hαβ hβδ₂
+    have hmem₁ : δ₁ ∈ Finset.univ.filter (fun δ => DifferentType F (α + δ) (β + δ)) := hδ₁
+    have hmem₂ : δ₂ ∈ Finset.univ.filter (fun δ => DifferentType F (α + δ) (β + δ)) := hδ₂
+    rw [Finset.mem_filter] at hmem₁ hmem₂
+    simp only [Finset.mem_univ, true_and] at hmem₁ hmem₂
+    simp only [DifferentType] at hmem₁ hmem₂
+    clear hδ₁ hδ₂
+    have hβδ₁ : β + δ₁ ≠ 0 := (hmem₁.2).1
+    have hβδ₂ : β + δ₂ ≠ 0 := (hmem₂.2).1
+    have h1 := psi_phi_path (α := α) (β := β) (δ := δ₁) hαβ hβδ₁
+    have h2 := psi_phi_path (α := α) (β := β) (δ := δ₂) hαβ hβδ₂
     rw [← h1, ← h2, hφ]
   ·
     intro γ hγ
@@ -249,39 +280,51 @@ lemma rabin_card_differentTypeSet
       exact (neg_ne_zero.mpr (one_ne_zero (α := F))) hγ.symm
     refine ⟨psi α β γ, ?_, ?_⟩
     ·
-      simp only [S, differentTypeSet, mem_filter, mem_univ, true_and, DifferentType]
-      have hβψ := psi_add_ne_zero α β γ hαβ hγ_ne_1
+      change psi α β γ ∈ Finset.univ.filter (fun δ => DifferentType F (α + δ) (β + δ))
+      rw [Finset.mem_filter]
+      refine ⟨Finset.mem_univ _, ?_⟩
+      simp only [DifferentType]
+      have hβψ := psi_add_ne_zero_path (α := α) (β := β) (γ := γ) hαβ hγ_ne_1
       constructor
       ·
         intro h
+
         have : phi α β (psi α β γ) = 0 := by
           unfold phi; rw [h, zero_div]
-        rw [phi_psi α β γ hαβ hγ_ne_1] at this
+        rw [main (α := α) (β := β) (γ := γ) hαβ hγ_ne_1] at this
         exact hγ_ne_0 this
       constructor
       · exact hβψ
       ·
         intro heq
-        have hphipsi : phi α β (psi α β γ) = γ := phi_psi α β γ hαβ hγ_ne_1
+
+
+        have hphipsi : phi α β (psi α β γ) = γ := main (α := α) (β := β) (γ := γ) hαβ hγ_ne_1
         have hrat : (α + psi α β γ) ^ s / (β + psi α β γ) ^ s = γ ^ s := by
           rw [← div_pow]
           show phi α β (psi α β γ) ^ s = γ ^ s
           rw [hphipsi]
+
         rw [heq, div_self (pow_ne_zero _ hβψ)] at hrat
+
         rw [hγ] at hrat
         exact hone_ne hrat
+
     ·
-      exact phi_psi α β γ hαβ hγ_ne_1
+      exact main (α := α) (β := β) (γ := γ) hαβ hγ_ne_1
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[rabin_card_differentTypeSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.rabin_card_differentTypeSet := @_root_.rabin_card_differentTypeSet_path
+
 
 /--
 [berlekampRabinStep_root_of_g](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma berlekampRabinStep_root_of_g
+private lemma berlekampRabinStep_root_of_g_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -296,15 +339,18 @@ lemma berlekampRabinStep_root_of_g
 -- proof
   hr.dvd (EuclideanDomain.gcd_dvd_left g _)
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[berlekampRabinStep_root_of_g](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.berlekampRabinStep_root_of_g := @_root_.berlekampRabinStep_root_of_g_path
+
 
 /--
 [berlekampRabinInit_root_of_f](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma berlekampRabinInit_root_of_f
+private lemma berlekampRabinInit_root_of_f_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -318,15 +364,18 @@ lemma berlekampRabinInit_root_of_f
 -- proof
   hr.dvd (EuclideanDomain.gcd_dvd_left f _)
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[berlekampRabinInit_root_of_f](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.berlekampRabinInit_root_of_f := @_root_.berlekampRabinInit_root_of_f_path
+
 
 /--
 [berlekampRabinInit_root_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma berlekampRabinInit_root_complete
+private lemma berlekampRabinInit_root_complete_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -348,15 +397,18 @@ lemma berlekampRabinInit_root_complete
   rw [IsRoot.def]
   exact dvd_iff_isRoot.mp hrgcd
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[berlekampRabinInit_root_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.berlekampRabinInit_root_complete := @_root_.berlekampRabinInit_root_complete_path
+
 
 /--
 [berlekampRabinStep_shift_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma berlekampRabinStep_shift_pow
+private lemma berlekampRabinStep_shift_pow_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -371,18 +423,21 @@ lemma berlekampRabinStep_shift_pow
 -- proof
   have h2 := hr.dvd (EuclideanDomain.gcd_dvd_right g _)
   rw [IsRoot.def, eval_sub, eval_one, eval_pow, eval_add, eval_X, eval_C,
-    sub_eq_zero] at h2
+      sub_eq_zero] at h2
   exact h2
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[berlekampRabinStep_shift_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.berlekampRabinStep_shift_pow := @_root_.berlekampRabinStep_shift_pow_path
+
 
 /--
 [extractRoot_isRoot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma extractRoot_isRoot
+private lemma extractRoot_isRoot_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -413,15 +468,18 @@ lemma extractRoot_isRoot
   simp [eval_add, eval_X, eval_C]
 set_option linter.unusedSectionVars false in
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[extractRoot_isRoot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.extractRoot_isRoot := @_root_.extractRoot_isRoot_path
+
 
 /--
 [chooseFactor_root_of_g](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma chooseFactor_root_of_g
+private lemma chooseFactor_root_of_g_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -440,15 +498,18 @@ lemma chooseFactor_root_of_g
   · exact hr.dvd (EuclideanDomain.div_dvd_of_dvd hd)
   · exact hr
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[chooseFactor_root_of_g](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.chooseFactor_root_of_g := @_root_.chooseFactor_root_of_g_path
+
 
 /--
 [sq_dvd_imp_dvd_gcd_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma sq_dvd_imp_dvd_gcd_derivative
+private lemma sq_dvd_imp_dvd_gcd_derivative_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -463,15 +524,18 @@ lemma sq_dvd_imp_dvd_gcd_derivative
   · have := Polynomial.pow_sub_one_dvd_derivative_of_pow_dvd h
     simpa using this
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[sq_dvd_imp_dvd_gcd_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.sq_dvd_imp_dvd_gcd_derivative := @_root_.sq_dvd_imp_dvd_gcd_derivative_path
+
 
 /--
 [irreducible_sq_dvd_iff_dvd_gcd_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma irreducible_sq_dvd_iff_dvd_gcd_derivative
+private lemma irreducible_sq_dvd_iff_dvd_gcd_derivative_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -482,7 +546,7 @@ lemma irreducible_sq_dvd_iff_dvd_gcd_derivative
   g ^ 2 ∣ f ↔ g ∣ EuclideanDomain.gcd f (Polynomial.derivative f) := by
 -- proof
   constructor
-  · exact sq_dvd_imp_dvd_gcd_derivative g f
+  · exact sq_dvd_imp_dvd_gcd_derivative_path
   · intro h
     have hgf : g ∣ f := dvd_trans h (EuclideanDomain.gcd_dvd_left f _)
     have hgf' : g ∣ Polynomial.derivative f :=
@@ -499,15 +563,18 @@ lemma irreducible_sq_dvd_iff_dvd_gcd_derivative
     exact mul_dvd_mul_left g hgq
 set_option linter.unusedSectionVars false in
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[irreducible_sq_dvd_iff_dvd_gcd_derivative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.irreducible_sq_dvd_iff_dvd_gcd_derivative := @_root_.irreducible_sq_dvd_iff_dvd_gcd_derivative_path
+
 
 /--
 [finite_field_separable_iff_squarefree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma finite_field_separable_iff_squarefree
+private lemma finite_field_separable_iff_squarefree_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -518,15 +585,18 @@ lemma finite_field_separable_iff_squarefree
   PerfectField.separable_iff_squarefree
 set_option linter.unusedSectionVars false in
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[finite_field_separable_iff_squarefree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.finite_field_separable_iff_squarefree := @_root_.finite_field_separable_iff_squarefree_path
+
 
 /--
 [yunInit_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma yunInit_dvd
+private lemma yunInit_dvd_path
   [Field F]
   [Fintype F]
   [DecidableEq F]
@@ -536,15 +606,18 @@ lemma yunInit_dvd
 -- proof
   EuclideanDomain.gcd_dvd_left f _
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[yunInit_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.yunInit_dvd := @_root_.yunInit_dvd_path
+
 
 /--
 [equalDegreeSplitStep_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma equalDegreeSplitStep_dvd
+private lemma equalDegreeSplitStep_dvd_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -559,15 +632,18 @@ lemma equalDegreeSplitStep_dvd
   split_ifs <;> [exact EuclideanDomain.gcd_dvd_left g u;
     exact EuclideanDomain.gcd_dvd_left g _; exact dvd_refl g]
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[equalDegreeSplitStep_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.equalDegreeSplitStep_dvd := @_root_.equalDegreeSplitStep_dvd_path
+
 
 /--
 [equalDegreeSplitStep_root_of_g](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma equalDegreeSplitStep_root_of_g
+private lemma equalDegreeSplitStep_root_of_g_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -580,17 +656,20 @@ lemma equalDegreeSplitStep_root_of_g
 -- imply
   g.IsRoot r :=
 -- proof
-  hr.dvd (equalDegreeSplitStep_dvd F g u j)
+  hr.dvd (equalDegreeSplitStep_dvd_path (F := F) (g := g) (u := u) (j := j))
 
-end BerlekampRabin
 
-namespace BerlekampRabin
+/--
+[equalDegreeSplitStep_root_of_g](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
+-/
+public abbrev BerlekampRabin.equalDegreeSplitStep_root_of_g := @_root_.equalDegreeSplitStep_root_of_g_path
+
 
 /--
 [distinctDegreeStep_fst_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/BerlekampRabin.lean)
 -/
 @[path]
-lemma distinctDegreeStep_fst_dvd
+private lemma distinctDegreeStep_fst_dvd_path
   {F : Type*}
   [Field F]
   [Fintype F]
@@ -602,7 +681,6 @@ lemma distinctDegreeStep_fst_dvd
 -- proof
   EuclideanDomain.gcd_dvd_left g _
 
-end BerlekampRabin
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

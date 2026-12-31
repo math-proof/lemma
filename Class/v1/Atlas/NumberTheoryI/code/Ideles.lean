@@ -22,8 +22,7 @@ public import Mathlib.Topology.Algebra.Group.Compact
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 public import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
-public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part10
-public import Abbrev.v1.Atlas.NumberTheoryI.code.Ideles.Part3
+public import Abbrev.Ideles.Type.Type
 public section
 
 noncomputable section

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc12reimerinjection
 public import Theorem.StatisticalMechanics.Code.Walls.rc11core.Part3
 public import Def.StatisticalMechanics.Code.Walls.rc12reimerinjection
 open Finset

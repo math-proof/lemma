@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+public import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
 public import Lemma.List.ProdAppend.eq.MulProdS
 public import Lemma.List.ProdCons.eq.Mul_Prod
 public import Lemma.Nat.Mul.of.Eq
@@ -19,7 +19,7 @@ private lemma main
 -- imply
   (s.set i a).prod = (s.take i).prod * (a * (s.drop (i + 1)).prod) := by
 -- proof
-  rw [Set.eq.AppendTake__Cons_Drop.of.GtLength h]
+  rw [Set.eq.Append_Cons_Drop_Add_1.GtLength h]
   rw [ProdAppend.eq.MulProdS]
   apply Mul.of.Eq.left
   rw [ProdCons.eq.Mul_Prod]

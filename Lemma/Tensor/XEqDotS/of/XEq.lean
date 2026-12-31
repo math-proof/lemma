@@ -1,5 +1,4 @@
 import Lemma.Tensor.NotInfiniteGetDataMul
-import Notation.Data.Tensor.Permute
 import Lemma.Tensor.TMap.eq.MapT
 import Lemma.Tensor.GetData.eq.HeadDataGet.of.Lt
 import Lemma.Tensor.GetDot.eq.Dot_GetT
@@ -30,6 +29,21 @@ private lemma get_col
   erw [Head.eq.Get_0.fin]
   rfl
 
+private lemma ndarray_get_col
+-- given
+  (A : NDArray ℝ* [n]) (X : NDArray ℝ [n, m])
+  (j : Fin m) :
+-- imply
+  (A ⬝ᵥ (X : NDArray ℝ* [n, m])).get ⟨j, j.isLt⟩ = A ⬝ᵥ (id (α := NDArray ℝ [n]) (X.T.get j) : NDArray ℝ* [n]) := by
+-- proof
+  have h := GetDot.eq.Dot_GetT.ndarray A (X : NDArray ℝ* [n, m]) j
+  simp only [GetElem.getElem] at h
+  apply h.trans
+  have ht : (X : NDArray ℝ* [n, m]).T = X.T.map Hyperreal.ofReal :=
+    TMap.eq.MapT.ndarray X
+  rw [ht]
+  apply congrArg (fun V : NDArray ℝ* [n] => A ⬝ᵥ V)
+  exact GetMap.eq.MapGet.ndarray (X := X.T) Hyperreal.ofReal j
 
 private lemma get_row
 -- given
@@ -50,6 +64,17 @@ private lemma get_row
   conv_lhs => erw [GetMap.eq.MapGet.fin]
   rfl
 
+private lemma ndarray_get_row
+-- given
+  (X : NDArray ℝ [m, n])
+  (A : NDArray ℝ* [n])
+  (i : Fin m) :
+-- imply
+  ((X : NDArray ℝ* [m, n]) ⬝ᵥ A).get ⟨i, i.isLt⟩ = (id (α := NDArray ℝ [n]) X[i] : NDArray ℝ* [n]) ⬝ᵥ A := by
+-- proof
+  have h := GetDot.eq.DotGet.ndarray_une (X : NDArray ℝ* [m, n]) A i
+  simp only [GetElem.getElem] at h
+  exact h
 
 @[path]
 private lemma main
@@ -71,6 +96,25 @@ private lemma main
   .
     apply NotInfiniteGetDataMul B Xᵀ[j] ⟨i, by grind⟩
 
+@[path]
+private lemma ndarray
+  {A : NDArray ℝ* [n]}
+  {B : NDArray ℝ [n]}
+  {X : NDArray ℝ [n, m]}
+-- given
+  (h : A ≈ (B : NDArray ℝ* [n])) :
+-- imply
+  A ⬝ᵥ (X : NDArray ℝ* [n, m]) ≈ (B : NDArray ℝ* [n]) ⬝ᵥ (X : NDArray ℝ* [n, m]) := by
+-- proof
+  let B' : NDArray ℝ* [n] := B
+  apply XEq.of.All_XEqGetS.GtLength_0.ndarray (h := by simp [List.matmul_shape])
+  intro j
+  rw [ndarray_get_col A X j, ndarray_get_col B' X j]
+  refine XEqDotS.of.XEq.OrAll_NotInfinite.All_Imp_XEqInvS.ndarray (fun i h_inf => absurd h_inf ?_) (Or.inl fun i => ?_) (by simpa [B'] using h)
+  .
+    apply NotInfiniteGetData.ndarray X.T[j] ⟨i, by simp⟩
+  .
+    apply NotInfiniteGetDataMul.ndarray B X.T[j] ⟨i, by grind⟩
 
 @[path]
 private lemma left
@@ -94,6 +138,28 @@ private lemma left
   .
     apply NotInfiniteGetDataMul B X[i] ⟨j, by grind⟩
 
+@[path]
+private lemma ndarray_left
+  {A : NDArray ℝ* [n]}
+  {B : NDArray ℝ [n]}
+  {X : NDArray ℝ [m, n]}
+-- given
+  (h : A ≈ (B : NDArray ℝ* [n])) :
+-- imply
+  (X : NDArray ℝ* [m, n]) ⬝ᵥ A ≈ (X : NDArray ℝ* [m, n]) ⬝ᵥ (B : NDArray ℝ* [n]) := by
+-- proof
+  let B' : NDArray ℝ* [n] := B
+  apply XEq.of.All_XEqGetS.GtLength_0.ndarray (h := by simp [List.matmul_shape])
+  intro i
+  rw [ndarray_get_row X A i, ndarray_get_row X B' i]
+  rw [Tensor.Dot.ndarray_Comm]
+  conv_rhs => rw [Tensor.Dot.ndarray_Comm]
+  refine XEqDotS.of.XEq.OrAll_NotInfinite.All_Imp_XEqInvS.ndarray (fun j h_inf => absurd h_inf ?_) (Or.inl fun j => ?_) (by simpa [B'] using h)
+  .
+    apply NotInfiniteGetData.ndarray X[i] ⟨j, by grind⟩
+  .
+    apply NotInfiniteGetDataMul.ndarray B X[i] ⟨j, by grind⟩
+
 
 -- created on 2026-07-29
--- updated on 2026-12-29
+-- updated on 2026-12-31

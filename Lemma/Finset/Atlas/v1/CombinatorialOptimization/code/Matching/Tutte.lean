@@ -4,13 +4,16 @@ import Def.v1.Atlas.CombinatorialOptimization.code.Matching.Tutte
 open SimpleGraph
 
 
-namespace SimpleGraph
+open SimpleGraph
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [oddComponentCount_le_ncard_of_isPerfectMatching](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/Tutte.lean)
 -/
 @[path]
-lemma oddComponentCount_le_ncard_of_isPerfectMatching
+private lemma oddComponentCount_le_ncard_of_isPerfectMatching
   [Finite V]
   {G : SimpleGraph V}
   {M : G.Subgraph}
@@ -25,15 +28,12 @@ lemma oddComponentCount_le_ncard_of_isPerfectMatching
   unfold oddComponentCount
   omega
 
-end SimpleGraph
-
-namespace SimpleGraph
 
 /--
 [isPerfectMatching_of_oddComponentCount_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/Tutte.lean)
 -/
 @[path]
-lemma isPerfectMatching_of_oddComponentCount_le
+private lemma isPerfectMatching_of_oddComponentCount_le
   [Finite V]
   {G : SimpleGraph V}
 -- given
@@ -48,15 +48,12 @@ lemma isPerfectMatching_of_oddComponentCount_le
   unfold oddComponentCount at this
   omega
 
-end SimpleGraph
-
-namespace SimpleGraph
 
 /--
 [tutte_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/Tutte.lean)
 -/
 @[path]
-lemma tutte_theorem
+private lemma tutte_theorem
   [Finite V]
   {G : SimpleGraph V} :
 -- imply
@@ -64,10 +61,8 @@ lemma tutte_theorem
 -- proof
   constructor
   · intro ⟨M, hM⟩ X
-    exact oddComponentCount_le_ncard_of_isPerfectMatching hM X
+    exact oddComponentCount_le_ncard_of_isPerfectMatching hM
   · exact isPerfectMatching_of_oddComponentCount_le
-
-end SimpleGraph
 
 
 -- created on 2026-10-23

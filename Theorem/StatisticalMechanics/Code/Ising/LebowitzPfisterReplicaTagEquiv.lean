@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaTagEquiv
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaTagEquiv
 open Finset
@@ -36,6 +39,7 @@ theorem lpReplicaCurrentCopies_transportTag
         (lpReplicaTransportTag G sites E tag) row current =
       (lpReplicaCurrentCopies G sites m tag row current).map E.toEmbedding := by
   ext c
+  rw [lpReplicaCurrentCopies, Finset.mem_filter]
   simp [lpReplicaCurrentCopies, lpReplicaTransportTag]
 
 
@@ -50,6 +54,7 @@ theorem lpReplicaRowCopies_transportTag
         (lpReplicaTransportTag G sites E tag) row =
       (lpReplicaRowCopies G sites m tag row).map E.toEmbedding := by
   ext c
+  rw [lpReplicaRowCopies, Finset.mem_filter]
   simp [lpReplicaRowCopies, lpReplicaTransportTag]
 
 

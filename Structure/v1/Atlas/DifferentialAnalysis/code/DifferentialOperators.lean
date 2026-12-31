@@ -38,6 +38,8 @@ variable (n : ℕ)
 
 section OperatorProperties
 
+open Filter Topology
+
 variable {n : ℕ}
 
 /-- A **smooth function vanishing at infinity** (with all derivatives):

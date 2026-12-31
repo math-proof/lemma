@@ -8,7 +8,8 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.LocalityPrinciple
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part5
-public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section10.Part6
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section10.Part19
+public import Abbrev.BrouwerFixedPoint.TopCat_AddCommGrpCat.Nat
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
 

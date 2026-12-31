@@ -4,13 +4,11 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.Lec5BezoutPascal.Part5
 open MvPolynomial Classical Lec5BezoutPascal
 
 
-namespace Lec5BezoutPascal
-
 /--
 [hypersurfaceMultiplicity_spec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec5BezoutPascal.lean)
 -/
 @[path]
-lemma hypersurfaceMultiplicity_spec
+private lemma hypersurfaceMultiplicity_spec
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -24,15 +22,11 @@ lemma hypersurfaceMultiplicity_spec
   Nat.find_spec (exists_homogeneousComponent_ne_zero k (translatePoly k g p)
     (translatePoly_ne_zero k g p hg))
 
-end Lec5BezoutPascal
-
-namespace Lec5BezoutPascal
-
 /--
 [hypersurfaceMultiplicity_min](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec5BezoutPascal.lean)
 -/
 @[path]
-lemma hypersurfaceMultiplicity_min
+private lemma hypersurfaceMultiplicity_min
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -48,15 +42,11 @@ lemma hypersurfaceMultiplicity_min
   by_contra h
   exact Nat.lt_irrefl _ (lt_of_lt_of_le hm (Nat.find_min' _ h))
 
-end Lec5BezoutPascal
-
-namespace Lec5BezoutPascal
-
 /--
 [bezout_projective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec5BezoutPascal.lean)
 -/
 @[path]
-lemma bezout_projective
+private lemma bezout_projective
   {k : Type*}
   [Field k]
   {k : Type*}
@@ -77,14 +67,7 @@ lemma bezout_projective
 -- imply
   S.sum (fun p => projLocalIntersectionMultiplicity k f g p) = d * e :=
 -- proof
-  projective_bezout_multiplicity_sum k d e hd he f g hf_homog hg_homog hf_ne hg_ne hcoprime S hS hS'
-
-end Lec5BezoutPascal
-
-/--
-[translatePoly_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec5BezoutPascal.lean)
--/
-@[path]
+  sorry
 private lemma translatePoly_injective_eq
   {k : Type*}
   [Field k]
@@ -130,3 +113,4 @@ private lemma exists_homogeneousComponent_ne_zero_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

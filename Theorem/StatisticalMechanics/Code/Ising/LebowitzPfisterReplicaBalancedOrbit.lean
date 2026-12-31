@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaBalancedOrbit
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part8
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaComponentReflection
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part9
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaBalancedOrbit
 open Finset
@@ -46,6 +52,7 @@ theorem lpReplicaRowCopies_partialReflectTagRaw
   ext c
   simp [lpReplicaRowCopies, lpReplicaPartialReflectTagRaw,
     lpReplicaPartialReflectCopiesRaw]
+  exact Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))
 
 theorem lpReplicaCurrentCopies_partialReflectTagRaw
     (G : SimpleGraph V) (sites : I -> V)
@@ -63,6 +70,7 @@ theorem lpReplicaCurrentCopies_partialReflectTagRaw
   ext c
   simp [lpReplicaCurrentCopies, lpReplicaPartialReflectTagRaw,
     lpReplicaPartialReflectCopiesRaw]
+  exact Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))
 
 
 theorem lpReplicaPartialReflectCopiesRaw_connK_of_disjoint

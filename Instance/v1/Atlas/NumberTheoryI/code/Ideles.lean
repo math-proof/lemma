@@ -1,4 +1,6 @@
 module
+public import Instance.LocallyCompactSpace.AdeleRing
+public import Instance.T2Space.AdeleRing
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.FieldTheory.Galois.Infinite
@@ -11,9 +13,7 @@ public import Mathlib.Topology.Algebra.Group.Compact
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 public import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
-public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part10
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Adeles
-public import Abbrev.v1.Atlas.NumberTheoryI.code.Ideles.Part2
+public import Abbrev.Ideles.Type.Type.IdeleClassGroup
 
 
 public section

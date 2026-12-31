@@ -4,13 +4,16 @@ open Set
 open scoped ENNReal
 
 
-namespace MeasureTheory
+open MeasureTheory
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [exists_gt_not_mem_of_volume_lt_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Lebesgue/Empty.Finite.lean)
 -/
 @[path]
-lemma exists_gt_not_mem_of_volume_lt_top
+private lemma exists_gt_not_mem_of_volume_lt_top
   {E : Set ℝ}
   {X : ℝ}
 -- given
@@ -23,8 +26,6 @@ lemma exists_gt_not_mem_of_volume_lt_top
   have htop : (∞ : ENNReal) ≤ volume E := by
     simpa only [Real.volume_Ioi] using hmono
   exact (not_lt_of_ge htop) hE
-
-end MeasureTheory
 
 
 -- created on 2026-10-20

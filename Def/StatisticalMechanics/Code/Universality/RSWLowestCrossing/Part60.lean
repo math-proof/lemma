@@ -1,5 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part8
 public import Theorem.StatisticalMechanics.Code.Percolation.OffClusterIndep.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly
 public import Theorem.StatisticalMechanics.Code.RSW.Defs.Part7

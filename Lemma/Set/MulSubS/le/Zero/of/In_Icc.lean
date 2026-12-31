@@ -1,7 +1,7 @@
 import Theorem.Data.Set.Sets
 import Lemma.Int.Le0Sub.is.Ge
 import Lemma.Int.Ge0Sub.is.Le
-import Lemma.Int.Le_0.of.Ge_0.Le_0
+import Lemma.Int.LeMul.Le_0.Ge_0
 open Int
 
 
@@ -17,7 +17,7 @@ private lemma main
   let ⟨h₀, h₁⟩ := h
   have h₀ := Le0Sub.of.Ge h₀
   have h₁ := Ge0Sub.of.Le h₁
-  have := Le_0.of.Ge_0.Le_0 h₀ h₁
+  have := LeMul.Le_0.Ge_0 h₀ h₁
   assumption
 
 

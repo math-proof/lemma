@@ -1597,10 +1597,17 @@ export function moveDef(filePath, defName, options = {}) {
   // privately, and only when its remaining text still mentions the declaration.
   const incoming = importEntries(existingTarget ?? "").filter(e => e.module === srcModule);
   const consolidate = incoming.length > 0;
+  const retire = !isPrivate && isImportOnly(newSource);
+  const partial = consolidate && !retire;
   if (consolidate && (!defName || options.force || options.build === false || isPrivate ||
-      !sourceIsModule || !isImportOnly(newSource) || incoming.length !== 1 ||
+      !sourceIsModule || incoming.length !== 1 ||
       incoming[0].prefix !== "public import" || importEntries(source).some(e => e.prefix !== "public import")))
-    throw Error("Consolidation requires explicit --def, strict builds, public imports and an import-only residual source");
+    throw Error("Consolidation requires explicit --def, strict builds and public imports");
+  if (partial) {
+    const siblings = defPaths(abs, { source, ast }).defs;
+    if (options.to != null || siblings.length < 2 || siblings.some(d => d.expected !== targetRel))
+      throw Error("Partial consolidation requires declarations sharing one canonical destination");
+  }
   const alreadyPublic = importEntries(source).some(entry =>
     entry.module === tgtModule && entry.prefix === "public import");
   const publicBridge = sourceIsModule && !isPrivate && (!targetHasDeclarations || consolidate || alreadyPublic);
@@ -1671,22 +1678,27 @@ export function moveDef(filePath, defName, options = {}) {
     tgt = verified.target;
   }
 
-  let callers = !isPrivate && isImportOnly(newSource)
+  let callers = retire
     ? expandImportOnlyModule(srcModule, consolidate ? `module\npublic import ${tgtModule}\n` : sourceWithImport)
     : null;
-  if (consolidate) {
+  if (consolidate && retire) {
     if (!callers?.some(e => e.abs === targetAbs && e.original === existingTarget))
       throw Error("Destination changed or import expansion is unsafe");
     callers = callers.filter(e => e.abs !== targetAbs);
   }
+  // Before: caller → target → source. After: caller → source → target.
+  // Follow the public bridge until the last declaration moves. Use the normal
+  // import expander so visibility, legacy syntax and comments are preserved.
+  const bridge = module => `module\npublic import ${module}\n`;
+  const sourceCallers = partial ? expandImportOnlyModule(srcModule, bridge(tgtModule)) : [];
+  if (!sourceCallers) throw Error("Cannot safely enumerate source importers");
   const directCallers = !isPrivate && sourceIsModule && !publicBridge
     ? callersNeedingDirectImport(srcModule, info.name, tgtModule, [abs, targetAbs])
     : [];
-  const callerEdits = mergeCallerEdits(callers ?? [], directCallers, tgtModule);
-  // Existing destination importers also see the enlarged public surface.
-  // Enumerate them for validation only; their imports stay unchanged.
-  const targetCallers = consolidate ? expandImportOnlyModule(tgtModule, existingTarget) : [];
+  const targetCallers = consolidate ? expandImportOnlyModule(tgtModule, partial ? bridge(srcModule) : existingTarget) : [];
   if (!targetCallers) throw Error("Cannot safely enumerate existing destination importers");
+  const rerouted = partial ? targetCallers.filter(c => c.updated !== c.original) : [];
+  const callerEdits = mergeCallerEdits(callers ?? rerouted, directCallers, tgtModule);
   let buildResult = null;
   if (!options.dryRun) {
     const edits = [
@@ -1700,6 +1712,7 @@ export function moveDef(filePath, defName, options = {}) {
           ...(callers ? callers.map(caller => caller.module) : [srcModule]),
           ...directCallers.map(caller => caller.module),
           ...targetCallers.map(caller => caller.module),
+          ...sourceCallers.map(caller => caller.module),
           tgtModule,
         ];
         const r = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
@@ -1713,7 +1726,7 @@ export function moveDef(filePath, defName, options = {}) {
           status: r.status,
           output: [r.error?.message, r.stdout, r.stderr].filter(Boolean).join("\n"),
         };
-        if ((callers || directCallers.length) && !buildResult.ok) {
+        if ((consolidate || callers || directCallers.length) && !buildResult.ok) {
           throw new Error(`Import expansion failed to build. Restoring the original files.\n${buildResult.output}`);
         }
       }
@@ -1734,7 +1747,8 @@ export function moveDef(filePath, defName, options = {}) {
     from: path.relative(REPO_ROOT, abs),
     to: targetRel,
     block: trimmedBlock,
-    ...(options.dryRun ? { target: tgt } : {}),
+    ...(options.dryRun ? { target: tgt, source: sourceWithImport } : {}),
+    rerouted: rerouted.map(c => c.file),
     build: buildResult,
     retired: callers !== null,
     callers: callers?.map(caller => caller.file) ?? [],
@@ -1757,6 +1771,7 @@ export function renderMove(report) {
     out.push("  verification: skipped (--force)");
   }
   for (const file of report.targetCallers ?? []) out.push(`  check destination caller: ${file}`);
+  for (const file of report.rerouted ?? []) out.push(`  ${report.dryRun ? "would route" : "routed"} through residual source: ${file}`);
   if (report.prunedUnderForce) {
     out.push("  imports: pruned under --force");
     out.push(`  target imports: ${report.targetImports?.length ? report.targetImports.join(", ") : "(none)"}`);

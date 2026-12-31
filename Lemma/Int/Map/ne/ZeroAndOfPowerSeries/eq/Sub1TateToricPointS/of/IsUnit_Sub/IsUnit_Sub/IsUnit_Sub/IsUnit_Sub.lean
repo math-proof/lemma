@@ -42,8 +42,8 @@ private lemma  isUnit_coeff_zero_tateToricPoint_fst_sub
     have e1 : (u : K) * (↑u⁻¹ : K) = 1 := Units.mul_inv u
     have e2 : (u' : K) * (↑u'⁻¹ : K) = 1 := Units.mul_inv u'
     rw [hu] at e1; rw [hu'] at e2
-    linear_combination ((c' : K) * (↑u'⁻¹ : K) ^ 2 * (1 + (1 - (c : K)) * (↑u⁻¹ : K))) * e1
-      + (-((c : K) * (↑u⁻¹ : K) ^ 2 * (1 + (1 - (c' : K)) * (↑u'⁻¹ : K)))) * e2
+    linear_combination (c' : K) * (↑u'⁻¹ : K) ^ 2 * (1 + (1 - (c : K)) * (↑u⁻¹ : K)) * e1
+      + -((c : K) * (↑u⁻¹ : K) ^ 2 * (1 + (1 - (c' : K)) * (↑u'⁻¹ : K))) * e2
   rw [key]
   exact (((Units.isUnit _).mul (Units.isUnit _)).pow 2).mul (hsub.mul hmul)
 p2m_open "ModularCurve P2MW.S_ModularCurve_exists_powerSeries_map_residue_ne_zero_ofPowerSeries_eq_tateToricPoint_sub_tateToricPoint_sq.ModularCurve"
@@ -97,7 +97,7 @@ private lemma main
       · rwa [Units.val_pow_eq_pow_val]
       ·
         rwa [Units.val_pow_eq_pow_val, ← pow_succ']
-    rw [tateToricPoint_fst_eq, tateToricPoint_fst_eq, show ((0 : ℤ)) = ((0 : ℕ) : ℤ) from rfl,
+    rw [tateToricPoint_fst_eq, tateToricPoint_fst_eq, show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl,
       HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff] at hu
     exact (hu.map (IsLocalRing.residue A)).ne_zero hcoef
   · rw [map_sub, map_sub, map_toricX _ N c hc, map_toricX _ N (c ^ 2) hc2', ← tateToricPoint_fst_eq, ← tateToricPoint_fst_eq,

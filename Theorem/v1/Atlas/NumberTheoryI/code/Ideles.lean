@@ -11,9 +11,7 @@ public import Mathlib.Topology.Algebra.Group.Compact
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 public import Mathlib.GroupTheory.FiniteIndexNormalSubgroup
-public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part10
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Adeles
-public import Instance.v1.Atlas.NumberTheoryI.code.Ideles
+public import Abbrev.Ideles.Type.Type.IdeleClassGroup
 
 
 public section
@@ -46,7 +44,7 @@ lemma adeleRing_unit_fin_norm_finMulSupport (a : IdeleGroup K) :
   apply Set.Finite.subset (ha.union hai)
   intro v hv
   rw [Function.mem_mulSupport] at hv
-  simp only [Set.mem_union, Set.mem_setOf_eq]
+  simp only [Set.mem_union, Set.mem_ofPred_eq]
   by_contra h
   push Not at h
   obtain ⟨hv1, hv2⟩ := h

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc64coarseembed.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc112sepcontract.Part7
 public import Theorem.StatisticalMechanics.Code.Walls.bc69count.Part2

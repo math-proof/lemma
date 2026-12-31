@@ -1,7 +1,14 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicTopologyI.code.ContractibleHomology.Part2
+import Theorem.v1.Atlas.AlgebraicTopologyI.code.ContractibleHomology
 open ContractibleHomology
+open AlgebraicTopology CategoryTheory CategoryTheory.Limits HomologicalComplex
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 800000
 
 
 /--
@@ -9,10 +16,7 @@ open ContractibleHomology
 -/
 @[path]
 private lemma singularHomology_isZero_of_contractible_eq
-  {X Y : Type}
-  [TopologicalSpace X]
-  [TopologicalSpace Y]
-  {X : Type}
+  (X : Type)
   [TopologicalSpace X]
   [ContractibleSpace X]
   {n : ℕ}

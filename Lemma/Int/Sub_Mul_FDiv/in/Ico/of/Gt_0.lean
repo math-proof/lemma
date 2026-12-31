@@ -1,6 +1,6 @@
 import Lemma.Int.FMod.eq.Sub_MulFDiv
 import Lemma.Int.GeFmod.Gt_0
-import Lemma.Int.LtFMod.of.Gt_0
+import Lemma.Int.LtFmod.Gt_0
 import Lemma.Set.In_Ico.is.Le.Lt
 open Int Set
 
@@ -18,7 +18,7 @@ private lemma main
   ·
     exact GeFmod.Gt_0 h n
   ·
-    exact LtFMod.of.Gt_0 h
+    exact LtFmod.Gt_0 h
 
 
 -- created on 2026-08-03

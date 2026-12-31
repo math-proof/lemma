@@ -8,7 +8,7 @@ import Lemma.Tensor.SEq.of.All_SEqGetS.Eq.Eq
 import Lemma.List.EraseIdxSet.eq.EraseIdx
 import Lemma.Tensor.GetOfVector.eq.Get
 import Lemma.Tensor.SelectCast.as.Select.of.Eq
-import Lemma.List.EqCons_Tail.of.Eq_Get_0.GtLength_0
+import Lemma.List.EqCons_Tail.Eq_Get_0.GtLength_0
 open Tensor List Vector Bool Nat
 
 
@@ -37,19 +37,19 @@ private lemma main
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
-      apply EqCons_Tail.of.Eq_Get_0.GtLength_0
+      apply EqCons_Tail.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
       simp
     ·
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
-      apply EqCons_Tail.of.Eq_Get_0.GtLength_0
+      apply EqCons_Tail.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
     .
       rw [ToVectorRepeat.as.Map_FunRepeatGet.of.GtGet_0.GtVal_0 (by simp)]
       simp
       have h_d := Lt_Sub.of.LtAdd h_d
-      have ih := ih (s := s.tail) (by simp [h_d]) (by rwa [GetTail.eq.Get_Add_1.of.Lt_SubLength_1 (by omega)])
+      have ih := ih (s := s.tail) (by simp [h_d]) (by rwa [GetTail.eq.Get_Add_1.Lt_SubLength_1 (by omega)])
       simp only [show s.tail.length > 0 by grind] at ih
       simp at ih
       ·
@@ -106,19 +106,19 @@ private lemma ndarray
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
-      apply EqCons_Tail.of.Eq_Get_0.GtLength_0
+      apply EqCons_Tail.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
       simp
     ·
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
-      apply EqCons_Tail.of.Eq_Get_0.GtLength_0
+      apply EqCons_Tail.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
     .
       rw [ToVectorRepeat.as.Map_FunRepeatGet.of.GtGet_0.GtVal_0.ndarray (by simp)]
       simp
       have h_d := Lt_Sub.of.LtAdd h_d
-      have ih := ih (s := s.tail) (by simp [h_d]) (by rwa [GetTail.eq.Get_Add_1.of.Lt_SubLength_1 (by omega)])
+      have ih := ih (s := s.tail) (by simp [h_d]) (by rwa [GetTail.eq.Get_Add_1.Lt_SubLength_1 (by omega)])
       simp only [show s.tail.length > 0 by grind] at ih
       simp at ih
       ·
@@ -145,7 +145,7 @@ private lemma ndarray
           have h_s0 : (s.tail.set d (n * s.tail[d]'h_d_tail)) = (s.set (d + 1) (n * s[d + 1])).tail := by
             rw [TailSet.eq.SetTail.of.Gt_0 (show d + 1 > 0 by omega)]
             simp only [EqSubAdd]
-            rw [GetTail.eq.Get_Add_1.of.Lt_SubLength_1 (by omega)]
+            rw [GetTail.eq.Get_Add_1.Lt_SubLength_1 (by omega)]
           exact SEq.trans
             (SEq.of.Eq (SelectCast.eq.Cast_Select.of.Eq.ndarray (s' := (s.set (d + 1) (n * s[d + 1])).tail) (d := ⟨d, by simp; omega⟩) (h_s := h_s0) ((X.get ⟨t, by assumption⟩).repeat ⟨d, by simp; omega⟩ n) ⟨i, by simp; omega⟩))
             (SEqCast.of.Eq (congrArg (fun k => k.eraseIdx d) h_s0) _)

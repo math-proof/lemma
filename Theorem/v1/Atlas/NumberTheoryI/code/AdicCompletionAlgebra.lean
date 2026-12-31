@@ -19,7 +19,41 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-set_option maxHeartbeats 1600000 in
+namespace AdicCompletionAlgebra
+
+private theorem continuous_of_valuation_pow
+    {K : Type*} {L : Type*} [Field K] [Field L]
+    {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
+    [v : Valued K Γ] [w : Valued L Γ]
+    (hsurj : Function.Surjective v.v)
+    (e : ℕ) (he : e ≠ 0)
+    (f : K →+* L)
+    (hfv : ∀ x, w.v (f x) = v.v x ^ e) :
+    Continuous f := by
+  apply continuous_of_continuousAt_zero f.toAddMonoidHom
+  simp_rw [ContinuousAt, map_zero, (Valued.hasBasis_nhds_zero _ _).tendsto_iff
+    (Valued.hasBasis_nhds_zero _ _), true_and, forall_const]
+  intro γ
+  let M : Γ := MonoidWithZeroHom.ValueGroup₀.embedding γ.1
+  have hM : M ≠ 0 := by
+    simp only [M, ne_eq, map_eq_zero]
+    exact γ.ne_zero
+  obtain ⟨y, hy⟩ := hsurj (min M 1)
+  have hpos : 0 < v.v.restrict y := by
+    rw [Valuation.restrict_pos_iff, hy]
+    exact lt_min (zero_lt_iff.mpr hM) zero_lt_one
+  use Units.mk0 _ hpos.ne'
+  intro x hx
+  simp only [Set.mem_ofPred_eq, Units.val_mk0, Valuation.restrict_lt_iff] at hx
+  rw [hy] at hx
+  obtain ⟨hxM, hx1⟩ := lt_min_iff.mp hx
+  rw [Set.mem_ofPred_eq, Valuation.restrict_lt_iff_lt_embedding]
+  change w.v (f x) < M
+  rw [hfv]
+  exact lt_of_le_of_lt (pow_le_of_le_one zero_le hx1.le he) hxM
+
+end AdicCompletionAlgebra
+
 theorem algebraMap_withVal_continuous_general
     {A : Type*} [CommRing A] [IsDedekindDomain A] [IsDomain A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
@@ -81,82 +115,11 @@ theorem algebraMap_withVal_continuous_general
       (algebraMap K L ((WithVal.equiv (𝔭.valuation K)) x)))) = _
     rw [RingEquiv.apply_symm_apply, hval, ← WithVal.val_apply_equiv (𝔭.valuation K)]
 
-  apply continuous_of_continuousAt_zero f.toAddMonoidHom
-  simp_rw [ContinuousAt, map_zero, (Valued.hasBasis_nhds_zero _ _).tendsto_iff
-    (Valued.hasBasis_nhds_zero _ _), true_and, forall_const]
-
-  intro γ
-
-  let M := MonoidWithZeroHom.ValueGroup₀.embedding (γ.1 : MonoidWithZeroHom.ValueGroup₀
-    (@Valued.v (WithVal (𝔮.valuation L)) _ _ _ _))
-  have hM_ne : M ≠ 0 := by
-    simp only [M, ne_eq, map_eq_zero]
-    exact Units.ne_zero γ
-
-
-  have multiplicative_toAdd_pow : ∀ (h : Multiplicative ℤ) (n : ℕ),
-      Multiplicative.toAdd (h ^ n) = n * Multiplicative.toAdd h := by
-    intro h n
-    induction n with
-    | zero => simp
-    | succ k ih => simp [pow_succ, ih, add_mul, one_mul]
-
-  obtain ⟨g, hgM⟩ := WithZero.ne_zero_iff_exists.mp hM_ne
-  set n := Multiplicative.toAdd g
-  set d : WithZero (Multiplicative ℤ) := ↑(Multiplicative.ofAdd (n / (e : ℤ))) with hd_def
-  have hd_ne : d ≠ 0 := WithZero.coe_ne_zero
-  have hd_pow : ∀ a : WithZero (Multiplicative ℤ), a < d → a ^ e < M := by
-    intro a ha
-    cases a with
-    | zero => rw [zero_pow he]; rw [← hgM]; exact WithZero.zero_lt_coe g
-    | coe h =>
-      rw [WithZero.coe_lt_coe] at ha
-      rw [← hgM, ← WithZero.coe_pow, WithZero.coe_lt_coe]
-      suffices (e : ℤ) * Multiplicative.toAdd h < n by
-        rwa [show h ^ e < g ↔ Multiplicative.toAdd (h ^ e) < n from Iff.rfl,
-             multiplicative_toAdd_pow]
-      have he_pos : (0 : ℤ) < e := Nat.cast_pos.mpr (Nat.pos_of_ne_zero he)
-      have hle : Multiplicative.toAdd h ≤ n / (e : ℤ) - 1 :=
-        Int.le_sub_one_of_lt ha
-      calc (e : ℤ) * Multiplicative.toAdd h
-          ≤ (e : ℤ) * (n / (e : ℤ) - 1) := mul_le_mul_of_nonneg_left hle he_pos.le
-        _ = (e : ℤ) * (n / (e : ℤ)) - (e : ℤ) := by ring
-        _ ≤ n - 1 := by linarith [Int.ediv_mul_le n he_pos.ne']
-        _ < n := by omega
-
+  refine AdicCompletionAlgebra.continuous_of_valuation_pow ?_ e he f hfv
+  intro d
   obtain ⟨y, hy⟩ := 𝔭.valuation_surjective K d
-  set y' : WithVal (𝔭.valuation K) := (WithVal.equiv (𝔭.valuation K)).symm y with hy'_def
-  set δ_vg := MonoidWithZeroHom.ValueGroup₀.restrict₀
-    (@Valued.v (WithVal (𝔭.valuation K)) _ _ _ _) y' with hδ_vg_def
-  have hδ_emb : MonoidWithZeroHom.ValueGroup₀.embedding δ_vg = d := by
-    rw [hδ_vg_def, MonoidWithZeroHom.ValueGroup₀.embedding_restrict₀]
-    show @Valued.v (WithVal (𝔭.valuation K)) _ _ _ _ y' = d
-    rw [← WithVal.val_apply_equiv (𝔭.valuation K), hy'_def]
-    simp [hy]
-  have hδ_ne : δ_vg ≠ 0 := by
-    intro h; rw [h, map_zero] at hδ_emb; exact hd_ne hδ_emb.symm
-  have hy0 : y ≠ 0 := by
-    intro h; rw [h, map_zero] at hy; exact hd_ne hy.symm
-  set y'_inv : WithVal (𝔭.valuation K) := (WithVal.equiv (𝔭.valuation K)).symm y⁻¹
-  have hδ_unit : IsUnit δ_vg := by
-    rw [isUnit_iff_exists_inv]
-    use MonoidWithZeroHom.ValueGroup₀.restrict₀
-      (@Valued.v (WithVal (𝔭.valuation K)) _ _ _ _) y'_inv
-    rw [← map_mul]
-    have : y' * y'_inv = 1 := by
-      show (WithVal.equiv (𝔭.valuation K)).symm y *
-        (WithVal.equiv (𝔭.valuation K)).symm y⁻¹ = 1
-      rw [← map_mul, mul_inv_cancel₀ hy0, map_one]
-    rw [this, map_one]
-  obtain ⟨δ, hδ⟩ := hδ_unit
-  use δ
-  intro x hx
-  simp only [Set.mem_setOf_eq] at hx ⊢
-  rw [Valuation.restrict_lt_iff_lt_embedding] at hx ⊢
-  rw [hδ, hδ_emb] at hx
-  change @Valued.v (WithVal (𝔮.valuation L)) _ _ _ _ (f x) < M
-  rw [hfv]
-  exact hd_pow _ hx
+  refine ⟨(WithVal.equiv (𝔭.valuation K)).symm y, ?_⟩
+  rw [← WithVal.val_apply_equiv (𝔭.valuation K), RingEquiv.apply_symm_apply, hy]
 
 namespace AdicCompletionAlgebra
 

@@ -2,6 +2,8 @@ module
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualContour.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part4
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part3
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part2
 open Finset SimpleGraph Set
 
 
@@ -20,6 +22,7 @@ namespace StatMech.Onsager
 open StatMech.Ising StatMech.Lattice
 
 noncomputable section
+open scoped Classical
 
 noncomputable def ons_plusDualFaceEdgeEquivGraphEdge (n : Nat) :
     {edge // edge ∈ ons_plusDualFaceEdgeSet n} ≃

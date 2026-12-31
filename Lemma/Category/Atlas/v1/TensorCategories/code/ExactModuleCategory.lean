@@ -1,17 +1,52 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
+import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory
+import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
+import Abbrev.v1.Atlas.TensorCategories.code.FiniteAbelianCategoryDef
+import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+import Mathlib.CategoryTheory.Limits.Preserves.Finite
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+import Mathlib.CategoryTheory.Simple
+import Mathlib.CategoryTheory.Preadditive.Schur
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.CategoryTheory.Noetherian
+import Mathlib.RingTheory.Finiteness.Defs
+import Class.CategoryTheory.ExactModuleCategory.QuasiFrobeniusProperty.Type.Category
+import Instance.Injective.Type
+import Instance.Projective.Type
+import Class.CategoryTheory.ExactModuleCategory.ModuleRigidityCompat.Type.Category.MonoidalCategory.LeftRigidCategory.Type.Category.ExactModuleCategory
+import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part2
+
+
 open CategoryTheory CategoryTheory.ExactModuleCategory
 open Category MonoidalCategory LeftModCat Limits
 
 
 namespace CategoryTheory.ExactModuleCategory
 
+/-- The hom-set adjunction  extracted from the
+ data. Inlined here because Def.v1....ExactModuleCategory
+(the root that originally defined this) is still classic. -/
+private def modHomTensorAdj
+    {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [LeftRigidCategory C]
+    {M : Type u₂} [Category.{v₂} M] [ExactModuleCategory C M]
+    [ModuleRigidityCompat C M]
+    (P : C) (N A : M) : (A ⟶ P ⊗ᵐ N) ≃ ((ᘁP) ⊗ᵐ A ⟶ N) where
+  toFun := ModuleRigidityCompat.modRigidForward P N A
+  invFun := ModuleRigidityCompat.modRigidBackward P N A
+  left_inv := ModuleRigidityCompat.modRigid_right_inv P N A
+  right_inv := ModuleRigidityCompat.modRigid_left_inv P N A
+
 /--
 [enoughProjectives_of_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
-@[path]
-lemma enoughProjectives_of_exact
+private lemma enoughProjectives_of_exact
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -22,33 +57,26 @@ lemma enoughProjectives_of_exact
 -- given
   (hEpi : ∀ {X Y : C} (f : X ⟶ Y) (N : M), Epi f → Epi (f ▷ᵐ N)) :
 -- imply
-  EnoughProjectives M where presentation N := by
--- proof
-  obtain ⟨pp⟩ := EnoughProjectives.presentation (𝟙_ C)
-  exact ⟨{
-    p := pp.p ⊗ᵐ N
-    projective := @action_preserves_projective _ _ _ _ _ _ pp.p N pp.projective
-    f := pp.f ▷ᵐ N ≫ (actℓ_ N).hom
-    epi := by
-      have : Epi (pp.f ▷ᵐ N) := hEpi pp.f N pp.epi
-      exact epi_comp (pp.f ▷ᵐ N) (actℓ_ N).hom
-  }⟩
+  EnoughProjectives M where
+    presentation N := by
+      obtain ⟨pp⟩ := EnoughProjectives.presentation (𝟙_ C)
+      exact ⟨{
+        p := pp.p ⊗ᵐ N
+        projective := @action_preserves_projective _ _ _ _ _ _ pp.p N pp.projective
+        f := pp.f ▷ᵐ N ≫ (actℓ_ N).hom
+        epi := by
+          have : Epi (pp.f ▷ᵐ N) := hEpi pp.f N pp.epi
+          exact epi_comp (pp.f ▷ᵐ N) (actℓ_ N).hom
+      }⟩
 
 end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [modHomTensorAdj_natural](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma modHomTensorAdj_natural
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
-  {M : Type u₂}
-  [Category.{v₂} M]
-  [ExactModuleCategory C M]
+private lemma modHomTensorAdj_natural
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -57,31 +85,23 @@ lemma modHomTensorAdj_natural
   [Category.{v₂} M]
   [ExactModuleCategory C M]
   [ModuleRigidityCompat C M]
-  {P : C}
-  {N : M}
+  (P : C)
+  (N : M)
   {A B : M}
-  {e : A ⟶ B}
-  {g : B ⟶ P ⊗ᵐ N} :
+  (e : A ⟶ B)
+  (g : B ⟶ P ⊗ᵐ N) :
 -- imply
   modHomTensorAdj P N A (e ≫ g) = ((ᘁP) ◁ᵐ e) ≫ modHomTensorAdj P N B g :=
--- proof
+  -- proof
   ModuleRigidityCompat.modRigidForward_natural P N e g
 
-end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [action_injective_of_rigid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma action_injective_of_rigid
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
-  {M : Type u₂}
-  [Category.{v₂} M]
-  [ExactModuleCategory C M]
+private lemma action_injective_of_rigid
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -92,63 +112,52 @@ lemma action_injective_of_rigid
   [ModuleRigidityCompat C M]
   [Abelian M]
   [ActionRightExact C M]
-  {P : C}
+  (P : C)
   [Projective P]
-  {N : M} :
+  (N : M) :
 -- imply
-  Injective (P ⊗ᵐ N) where factors {A B} f e _ := by
--- proof
-  let sm := action_dual_split_mono (C := C) (M := M) P e
-  let r := sm.retraction
-  have hr := sm.id
-  let adj := modHomTensorAdj (C := C) (M := M) P N
-  refine ⟨(adj B).symm (r ≫ adj A f), ?_⟩
-  apply (adj A).injective
-  show modHomTensorAdj P N A
-    (e ≫ (modHomTensorAdj P N B).symm (r ≫
-      modHomTensorAdj P N A f)) =
-    modHomTensorAdj P N A f
-  rw [modHomTensorAdj_natural P N e]
-  rw [Equiv.apply_symm_apply]
-  rw [← assoc, hr, id_comp]
+  Injective (P ⊗ᵐ N) where
+    factors {A B} f e _ := by
+      let sm := action_dual_split_mono (C := C) (M := M) P e
+      let r := sm.retraction
+      have hr := sm.id
+      let adj := modHomTensorAdj (C := C) (M := M) P N
+      refine ⟨(adj B).symm (r ≫ adj A f), ?_⟩
+      apply (adj A).injective
+      show modHomTensorAdj P N A
+        (e ≫ (modHomTensorAdj P N B).symm (r ≫
+          modHomTensorAdj P N A f)) =
+        modHomTensorAdj P N A f
+      rw [modHomTensorAdj_natural P N e]
+      rw [Equiv.apply_symm_apply]
+      rw [← assoc, hr, id_comp]
 
-end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [injective_of_retract](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma injective_of_retract
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
-  {M : Type u₂}
-  [Category.{v₂} M]
-  [ExactModuleCategory C M]
+private lemma injective_of_retract
   [Category A]
   {I X : A}
   [Injective I]
-  {s : X ⟶ I}
-  {r : I ⟶ X}
--- given
+  (s : X ⟶ I)
+  (r : I ⟶ X)
   (hr : s ≫ r = 𝟙 X) :
 -- imply
-  Injective X where factors {B D} g f _ := by
--- proof
-  obtain ⟨h, hh⟩ := Injective.factors (g ≫ s) f
-  exact ⟨h ≫ r, by rw [← assoc, hh, assoc, hr, comp_id]⟩
+  Injective X where
+    factors {B D} g f _ := by
+      obtain ⟨h, hh⟩ := Injective.factors (g ≫ s) f
+      exact ⟨h ≫ r, by rw [← assoc, hh, assoc, hr, comp_id]⟩
 
-end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [projective_is_injective_of_exact_rigid](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma projective_is_injective_of_exact_rigid
+private lemma projective_is_injective_of_exact_rigid
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -172,7 +181,7 @@ lemma projective_is_injective_of_exact_rigid
   (hEpi : ∀ {X Y : C} (f : X ⟶ Y) (N : M), Epi f → Epi (f ▷ᵐ N)) :
 -- imply
   Injective X := by
--- proof
+  -- proof
   obtain ⟨pp⟩ := EnoughProjectives.presentation (𝟙_ C)
   have hEpi_f : Epi (pp.f ▷ᵐ X) := hEpi pp.f X pp.epi
   let e : pp.p ⊗ᵐ X ⟶ X := pp.f ▷ᵐ X ≫ (actℓ_ X).hom
@@ -182,27 +191,20 @@ lemma projective_is_injective_of_exact_rigid
   haveI : Injective (pp.p ⊗ᵐ X) := action_injective_of_rigid pp.p X
   exact injective_of_retract s e hs
 
-end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [isModSubquotient_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma isModSubquotient_trans
-  {C : Type u₁}
-  [Category.{v₁} C]
-  [MonoidalCategory C]
-  {M : Type u₂}
-  [Category.{v₂} M]
-  [ExactModuleCategory C M]
+private lemma isModSubquotient_trans
+  {A : Type*}
   [Category A]
   [Abelian A]
   {X Y Z : A} :
 -- imply
   IsModSubquotient Y X → IsModSubquotient Z Y → IsModSubquotient Z X := by
--- proof
+  -- proof
   intro ⟨W₁, i₁, p₁, hi₁, hp₁⟩ ⟨W₂, i₂, p₂, hi₂, hp₂⟩
   haveI := hi₁; haveI := hp₁; haveI := hi₂; haveI := hp₂
   refine ⟨pullback p₁ i₂, pullback.fst p₁ i₂ ≫ i₁, pullback.snd p₁ i₂ ≫ p₂, ?_, ?_⟩
@@ -210,15 +212,13 @@ lemma isModSubquotient_trans
     exact mono_comp _ _
   · exact epi_comp _ _
 
-end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [irrRelated_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma irrRelated_refl
+private lemma irrRelated_refl
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -234,19 +234,17 @@ lemma irrRelated_refl
   {X : M} :
 -- imply
   IrrRelated C M X X :=
--- proof
+  -- proof
   ⟨𝟙_ C, X, (actℓ_ X).inv, 𝟙 X,
     inferInstance, inferInstance⟩
 
-end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [irrRelated_trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma irrRelated_trans
+private lemma irrRelated_trans
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -264,7 +262,7 @@ lemma irrRelated_trans
   {X Y Z : M} :
 -- imply
   IrrRelated C M X Y → IrrRelated C M Y Z → IrrRelated C M X Z := by
--- proof
+  -- proof
   intro ⟨L₁, hXY⟩ ⟨L₂, hYZ⟩
   refine ⟨L₂ ⊗ L₁, ?_⟩
   have hL₂Y : IsModSubquotient (L₂ ⊗ᵐ Y) (L₂ ⊗ᵐ (L₁ ⊗ᵐ X)) := by
@@ -278,15 +276,13 @@ lemma irrRelated_trans
   exact ⟨W, i ≫ (actμ_ L₂ L₁ X).inv, p,
     mono_comp i (actμ_ L₂ L₁ X).inv, hp⟩
 
-end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [nonzero_hom_yields_subquotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma nonzero_hom_yields_subquotient
+private lemma nonzero_hom_yields_subquotient
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -302,19 +298,17 @@ lemma nonzero_hom_yields_subquotient
   (hf : f ≠ 0) :
 -- imply
   IsModSubquotient X T := by
--- proof
+  -- proof
   haveI : Mono f := mono_of_nonzero_from_simple hf
   exact ⟨X, f, 𝟙 X, inferInstance, inferInstance⟩
 
-end CategoryTheory.ExactModuleCategory
 
-namespace CategoryTheory.ExactModuleCategory
 
 /--
 [lemma_2_7_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
 -/
 @[path]
-lemma lemma_2_7_3
+private lemma lemma_2_7_3
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -336,10 +330,9 @@ lemma lemma_2_7_3
   {N : M} :
 -- imply
   Injective (P ⊗ᵐ N) :=
--- proof
+  -- proof
   action_injective_of_rigid P N
 
-end CategoryTheory.ExactModuleCategory
 
 /--
 [leftDualOfProjectiveIsProjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
@@ -359,9 +352,8 @@ private lemma leftDualOfProjectiveIsProjective_eq
   {P : C}
   [Projective P] :
 -- imply
-  Projective (HasLeftDual.leftDual P) where factors {E X} f e _ := by
--- proof
-  apply CategoryTheory.ExactModuleCategory.leftDualOfProjectiveIsProjective P
+  Projective (HasLeftDual.leftDual P) :=
+    CategoryTheory.ExactModuleCategory.leftDualOfProjectiveIsProjective P
 
 /--
 [actWhiskerLeft_preserves_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ExactModuleCategory.lean)
@@ -388,7 +380,7 @@ private lemma actWhiskerLeft_preserves_mono_eq
   [Mono f] :
 -- imply
   Mono (L ◁ᵐ f) := by
--- proof
+  -- proof
   apply CategoryTheory.ExactModuleCategory.actWhiskerLeft_preserves_mono L f
 
 /--
@@ -416,8 +408,12 @@ private lemma actWhiskerLeft_preserves_epi_eq
   [Epi f] :
 -- imply
   Epi (L ◁ᵐ f) := by
--- proof
+  -- proof
   apply CategoryTheory.ExactModuleCategory.actWhiskerLeft_preserves_epi L f
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

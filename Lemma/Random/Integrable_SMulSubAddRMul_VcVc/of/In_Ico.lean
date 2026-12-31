@@ -13,15 +13,15 @@ private lemma delta_meas
   {V : 𝒮 → ℝ}
 -- given
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
-  (hV : Measurable V)
+  (h₂ : Measurable V)
   (γ : ℝ)
   (j : ℕ) :
 -- imply
   Measurable (fun ω : ℕ → ℝ × 𝒮 × 𝒜 => r j ω + γ * V (s (j + 1) ω) - V (s j ω)) :=
 -- proof
   ((Random.Measurable.of.All_Eq.fst h₀ j).add
-      ((hV.comp (Random.Measurable.of.All_Eq.snd.fst h₀ (j + 1))).const_mul γ)).sub
-    (hV.comp (Random.Measurable.of.All_Eq.snd.fst h₀ j))
+      ((h₂.comp (Random.Measurable.of.All_Eq.snd.fst h₀ (j + 1))).const_mul γ)).sub
+    (h₂.comp (Random.Measurable.of.All_Eq.snd.fst h₀ j))
 
 /--
 `δ[j] • ψ(s[t], a[t])` is integrable under the trajectory model.
@@ -40,9 +40,9 @@ private lemma main
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hπ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 ↦ M.prob θ z.1 z.2))
-  (hψ : StronglyMeasurable (Function.uncurry ψ))
-  (hMs : ∃ Ms : ℝ, ∀ y u, ‖ψ y u‖ ≤ Ms)
+  (h₃ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 ↦ M.prob θ z.1 z.2))
+  (h₄ : StronglyMeasurable (Function.uncurry ψ))
+  (h₅ : ∃ Ms : ℝ, ∀ y u, ‖ψ y u‖ ≤ Ms)
   (θ : Θ)
   (t j : ℕ) :
 -- imply
@@ -53,19 +53,19 @@ private lemma main
   extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  obtain ⟨Ms, hMs⟩ := hMs
-  have hV : Measurable (M.V0 R θ γ) := MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ
+  obtain ⟨Ms, h₅⟩ := h₅
+  have h₂ : Measurable (M.V0 R θ γ) := MeasurableV0.All_MeasurableFun_Prob (M := M) h₃ R γ θ
   have hX : Measurable (fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (s t ω, a t ω)) :=
     (Random.Measurable.of.All_Eq.snd.fst h₁ t).prodMk
       (Random.Measurable.of.All_Eq.snd.snd h₁ t)
   refine Integrable.of_bound (C := (3 / (1 - γ) - 1) * |R| * Ms)
-    ((delta_meas h₁ hV γ j).stronglyMeasurable.smul
-      (hψ.comp_measurable hX)).aestronglyMeasurable ?_
+    ((delta_meas h₁ h₂ γ j).stronglyMeasurable.smul
+      (h₄.comp_measurable hX)).aestronglyMeasurable ?_
   filter_upwards [AeNormSub.le.DeltaBound.of.In_Ico.All_EqWithDensity (M := M) h₀ h₁ θ] with ω h
   rw [norm_smul]
-  exact mul_le_mul (h j) (hMs (s t ω) (a t ω)) (norm_nonneg _)
+  exact mul_le_mul (h j) (h₅ (s t ω) (a t ω)) (norm_nonneg _)
     ((norm_nonneg _).trans (h j))
 
 
 -- created on 2026-10-06
--- updated on 2026-12-27
+-- updated on 2026-12-31

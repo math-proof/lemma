@@ -4,13 +4,16 @@ import Instance.v1.Atlas.AlgebraicGeometryI.code.OpenSubvariety
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 
-namespace AlgebraicGeometry
+open AlgebraicGeometry
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [isSeparated_openSubscheme](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/OpenSubvariety.lean)
 -/
 @[path]
-lemma isSeparated_openSubscheme
+private lemma isSeparated_openSubscheme
   {S : Scheme.{u}}
   {X : Scheme.{u}}
   [X.IsSeparated]
@@ -22,15 +25,12 @@ lemma isSeparated_openSubscheme
   rw [show terminal.from (↑U : Scheme) = U.ι ≫ terminal.from X from terminal.hom_ext _ _]
   infer_instance
 
-end AlgebraicGeometry
-
-namespace AlgebraicGeometry
 
 /--
 [locallyOfFiniteType_openSubscheme](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/OpenSubvariety.lean)
 -/
 @[path]
-lemma locallyOfFiniteType_openSubscheme
+private lemma locallyOfFiniteType_openSubscheme
   {S : Scheme.{u}}
   {X : Scheme.{u}}
   [X.Over S]
@@ -42,15 +42,12 @@ lemma locallyOfFiniteType_openSubscheme
   show LocallyOfFiniteType (U.ι ≫ (X ↘ S))
   infer_instance
 
-end AlgebraicGeometry
-
-namespace AlgebraicGeometry
 
 /--
 [quasiCompact_openSubscheme](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/OpenSubvariety.lean)
 -/
 @[path]
-lemma quasiCompact_openSubscheme
+private lemma quasiCompact_openSubscheme
   {S : Scheme.{u}}
   {X : Scheme.{u}}
   [X.Over S]
@@ -65,15 +62,12 @@ lemma quasiCompact_openSubscheme
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ S)
   infer_instance
 
-end AlgebraicGeometry
-
-namespace AlgebraicGeometry
 
 /--
 [isAlgebraicVariety_openSubscheme](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/OpenSubvariety.lean)
 -/
 @[path]
-lemma isAlgebraicVariety_openSubscheme
+private lemma isAlgebraicVariety_openSubscheme
   {S : Scheme.{u}}
   {X : Scheme.{u}}
   [X.Over S]
@@ -81,14 +75,11 @@ lemma isAlgebraicVariety_openSubscheme
   [hX : IsAlgebraicVariety (S := S) X]
   {U : X.Opens} :
 -- imply
-  @IsAlgebraicVariety S (↑U : Scheme) (openSubschemeOver X U) ‹_› where isReduced :=
--- proof
-  isReduced_openSubscheme X U
-    isSeparated := isSeparated_openSubscheme X U
-    locallyOfFiniteType := locallyOfFiniteType_openSubscheme X U
-    quasiCompact := quasiCompact_openSubscheme X U
-
-end AlgebraicGeometry
+  @IsAlgebraicVariety S (↑U : Scheme) (openSubschemeOver X U) ‹_› where
+    isReduced := isReduced_openSubscheme X U
+    isSeparated := isSeparated_openSubscheme (S := S) (X := X) (U := U)
+    locallyOfFiniteType := locallyOfFiniteType_openSubscheme (X := X) (U := U)
+    quasiCompact := quasiCompact_openSubscheme (X := X) (U := U)
 
 
 -- created on 2026-10-23

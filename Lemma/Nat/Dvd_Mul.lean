@@ -1,4 +1,4 @@
-import Lemma.Nat.Dvd_Mul.of.Dvd
+import Lemma.Nat.Dvd_Mul.Dvd
 import Lemma.Nat.EqMul_1
 open Nat
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   a ∣ x * a := by
 -- proof
-  apply Dvd_Mul.of.Dvd
+  apply Dvd_Mul.Dvd
   use 1
   rw [EqMul_1]
 
@@ -24,7 +24,7 @@ private lemma left
 -- imply
   a ∣ a * x := by
 -- proof
-  apply Dvd_Mul.of.Dvd.left
+  apply Dvd_Mul.Dvd.left
   use 1
   rw [EqMul_1]
 

@@ -15,7 +15,7 @@ import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop
 import Lemma.List.DropRotate.eq.Take.of.GeLength
 import Lemma.List.ProdRotate.eq.Prod
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.List.TakeRotate.eq.Drop.of.GeLength
 import Lemma.Nat.EqMod.of.Lt
 open Vector Tensor List Bool Nat Fin Set
@@ -73,7 +73,7 @@ private lemma main
           rw [GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop.fin]
           simp [DropRotate.eq.Take.of.GeLength (s := s) (n := 1) (by omega)]
           simp [ProdRotate.eq.Prod]
-          simp [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)]
+          simp [ProdTake_1.eq.Get_0.GtLength_0 (by omega)]
           have h_q := q.isLt
           simp at h_q
           simp [h_q]
@@ -82,14 +82,14 @@ private lemma main
             simp [s', s₀]
           rw [DropRotate.eq.Take.of.GeLength (by omega)] at h_q'
           have := h_q'
-          rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)] at h_q'
+          rw [ProdTake_1.eq.Get_0.GtLength_0 (by omega)] at h_q'
           have h_r' := r'.isLt
           conv_rhs at h_r' =>
             simp [s', s₀]
           rw [TakeRotate.eq.Drop.of.GeLength (by omega)] at h_r'
           simp at h_r'
           have h_prod : r' * s[0] + q' < (s.rotate 1).prod := by
-            simp [Rotate.eq.AppendDrop__Take.of.GeLength (s := s) (n := 1) (by omega), ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)]
+            simp [Rotate.eq.AppendDrop__Take.of.GeLength (s := s) (n := 1) (by omega), ProdTake_1.eq.Get_0.GtLength_0 (by omega)]
             apply AddMul.lt.Mul.of.Lt.Lt <;>
               assumption
           rw [GetCast.eq.Get.of.Eq.fin]
@@ -112,7 +112,7 @@ private lemma main
               ·
                 simp [EqMod.of.Lt h]
                 left
-                rw [ProdTake_1.eq.Get_0.of.GtLength_0]
+                rw [ProdTake_1.eq.Get_0.GtLength_0]
             ·
               rw [MulProdS.eq.ProdAppend]
               apply congrArg
@@ -196,7 +196,7 @@ private lemma ndarray
           simp [DropRotate.eq.Take.of.GeLength (s := s) (n := 1) (by omega)]
           simp [ProdRotate.eq.Prod]
           have hs0 : s.length > 0 := by omega
-          simp [ProdTake_1.eq.Get_0.of.GtLength_0 hs0]
+          simp [ProdTake_1.eq.Get_0.GtLength_0 hs0]
           have h_q := q.isLt
           simp at h_q
           simp [h_q]
@@ -205,14 +205,14 @@ private lemma ndarray
             simp [s', s₀]
           rw [DropRotate.eq.Take.of.GeLength (by omega)] at h_q'
           have := h_q'
-          rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)] at h_q'
+          rw [ProdTake_1.eq.Get_0.GtLength_0 (by omega)] at h_q'
           have h_r' := r'.isLt
           conv_rhs at h_r' =>
             simp [s', s₀]
           rw [TakeRotate.eq.Drop.of.GeLength (by omega)] at h_r'
           simp at h_r'
           have h_prod : r' * s[0] + q' < (s.rotate 1).prod := by
-            simp [Rotate.eq.AppendDrop__Take.of.GeLength (s := s) (n := 1) (by omega), ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)]
+            simp [Rotate.eq.AppendDrop__Take.of.GeLength (s := s) (n := 1) (by omega), ProdTake_1.eq.Get_0.GtLength_0 (by omega)]
             apply AddMul.lt.Mul.of.Lt.Lt <;>
               assumption
           rw [hcastEval]
@@ -233,7 +233,7 @@ private lemma ndarray
           simp [h_qr, h_q'r']
           have hmod1 : 1 % s.length = 1 := EqMod.of.Lt h
           rw [hmod1]
-          rw [ProdTake_1.eq.Get_0.of.GtLength_0 hs0]
+          rw [ProdTake_1.eq.Get_0.GtLength_0 hs0]
           have hs00 : 0 < s[0] := Nat.lt_of_le_of_lt (Nat.zero_le _) h_q'
           rw [Nat.mul_comm (↑r') s[0]]
           rw [Nat.mul_add_mod]

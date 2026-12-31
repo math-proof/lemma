@@ -1,4 +1,22 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part4
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part4
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part2
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.CenteredFirstHit
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
@@ -56,7 +74,7 @@ theorem centeredShellEvent_eq_connToBdryEventLE (d k : Nat) (hk1 : 1 <= k) :
     have hamb : Connected d omega 0 (y : Site d) := by
       have hc := connected_of_boxConnected (2 * k) omega
         (by simpa [houter] using hreach)
-      simpa [IsingFK.boxOrigin, Percolation.origin] using hc
+      simpa [IsingFK.boxOrigin, Percolation.origin] using! hc
     have hyCentered : (y : Site d) ∈ centeredBoundary 0 k := by
       change centeredRadius 0 (y : Site d) = k
       rw [centeredRadius_zero]
@@ -76,14 +94,14 @@ theorem centeredShellEvent_eq_connToBdryEventLE (d k : Nat) (hk1 : 1 <= k) :
         rw [centeredRadius_zero] at hz
         omega
     refine ⟨hom z, hzBdry, ?_⟩
-    simpa [hinner, hom] using hreachBox
+    simpa [hinner, hom] using! hreachBox
   · rintro ⟨y, hy, hreach⟩
     have hreach' :
         (openSub (boxGraph d k) (boxRestrict d k omega)).Reachable
           (IsingFK.boxOrigin d k) y := by
-      simpa [hinner] using hreach
+      simpa [hinner] using! hreach
     have hamb : Connected d omega 0 (y : Site d) := by
-      simpa [IsingFK.boxOrigin, Percolation.origin] using
+      simpa [IsingFK.boxOrigin, Percolation.origin] using!
         connected_of_boxConnected k omega hreach'
     have hyCentered : (y : Site d) ∈ centeredBoundary 0 k := by
       rw [boxBoundary, mem_vertexBoundary] at hy
@@ -194,7 +212,7 @@ theorem activeCrossInd_eq_connToBdry_indicator
       have hamb := connected_of_boxConnected R omega hreach'
       refine ⟨(y : Site d), ?_, ?_⟩
       · simpa [boxBoundary] using hy
-      · simpa [IsingFK.boxOrigin, Percolation.origin, omega] using hamb
+      · simpa [IsingFK.boxOrigin, Percolation.origin, omega] using! hamb
   unfold AdaptiveCovLowerGeom.crossIndG
   rw [Set.indicator_apply, Set.indicator_apply]
   change (if ConnectedToSet d omega 0 (vertexBoundary d R) then 1 else 0) =

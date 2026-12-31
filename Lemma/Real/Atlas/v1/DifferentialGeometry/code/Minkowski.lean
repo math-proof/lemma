@@ -8,16 +8,17 @@ import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Def.v1.Atlas.DifferentialGeometry.code.Minkowski.Part2
 import Structure.Minkowski.IsGaussNormal.EqMinkowskiInner.All_EqMinkowskiInner.GtDetOrientationMatrixF
+
+
 open Finset Minkowski
 
 
-namespace Minkowski
 
 /--
 [minkowskiInner_smul_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Minkowski.lean)
 -/
 @[path]
-lemma minkowskiInner_smul_self
+private lemma minkowskiInner_smul_self
   {n : ℕ}
   {n : ℕ}
   {c : ℝ}
@@ -33,15 +34,13 @@ lemma minkowskiInner_smul_self
     rw [← Finset.mul_sum]
   linarith
 
-end Minkowski
 
-namespace Minkowski
 
 /--
 [minkowskiInner_smul_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Minkowski.lean)
 -/
 @[path]
-lemma minkowskiInner_smul_left
+private lemma minkowskiInner_smul_left
   {n : ℕ}
   {n : ℕ}
   {c : ℝ}
@@ -57,15 +56,13 @@ lemma minkowskiInner_smul_left
       rw [← Finset.mul_sum]
   linarith
 
-end Minkowski
 
-namespace Minkowski
 
 /--
 [minkowski_orthogonal_complement_positive_definite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Minkowski.lean)
 -/
 @[path]
-lemma minkowski_orthogonal_complement_positive_definite
+private lemma minkowski_orthogonal_complement_positive_definite
   {n : ℕ}
   {n : ℕ}
   {X : Fin (n + 1) → ℝ}
@@ -117,16 +114,7 @@ lemma minkowski_orthogonal_complement_positive_definite
     have hY_zero : Y = 0 := by
       ext j
       simp only [Pi.zero_apply]
-      by_cases hj : j = Fin.last n
-      · rw [hj]; exact hYn_zero
-      · have : ∃ i : Fin n, Fin.castSucc i = j := by
-        have hlt : j.val < n := by
-          obtain ⟨val, hval⟩ := j
-          simp only [Fin.last, Fin.ext_iff] at hj
-          exact Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp hval) hj
-        exact ⟨⟨j.val, hlt⟩, by simp [Fin.castSucc]⟩
-        obtain ⟨i, rfl⟩ := this
-        exact hYi_zero i
+      exact Fin.lastCases (motive := fun k => Y k = 0) hYn_zero hYi_zero j
     exact absurd hY_zero hY
   have hCS : sXY ^ 2 ≤ sXX * sYY := by
     have := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
@@ -143,7 +131,10 @@ lemma minkowski_orthogonal_complement_positive_definite
     have := hCS; rw [sq] at this; exact this
   nlinarith
 
-end Minkowski
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

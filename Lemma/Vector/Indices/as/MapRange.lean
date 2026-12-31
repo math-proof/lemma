@@ -1,4 +1,4 @@
-import Lemma.List.EqLengthSlice_CoeMul.of.Lt
+import Lemma.Nat.EqLength_Mul.Lt
 import Lemma.Nat.AddMul.lt.Mul
 import Lemma.Fin.Eq_Fin.of.EqVal
 import Lemma.Vector.EqGetRange.of.Lt
@@ -31,7 +31,7 @@ private lemma main
     simp only [GetElem.getElem]
     rw [GetIndices.eq.AddMul ⟨t, h_t⟩ j]
   ·
-    apply EqLengthSlice_CoeMul.of.Lt
+    apply EqLength_Mul.Lt
     simp
 
 @[path, cast]
@@ -44,7 +44,7 @@ private lemma Fun
   SEq (Vector := fun k => Fin k → Fin (m * n)) (Slice.indices ⟨j, m * n, n⟩ (m * n)) ((Function.range m).map fun i : Fin m => ⟨↑i * n + j, AddMul.lt.Mul i j⟩) := by
 -- proof
   have h_len : (⟨j, m * n, n⟩ : Slice).length (m * n) = m :=
-    EqLengthSlice_CoeMul.of.Lt j.isLt m
+    EqLength_Mul.Lt j.isLt m
   apply SEq.of.All_EqGetS.Eq.fun h_len
   intro t
   apply Eq_Fin.of.EqVal
@@ -70,7 +70,7 @@ private lemma Comm
     simp only [GetElem.getElem]
     rw [GetIndices.eq.AddMul.comm ⟨t, h_t⟩ j]
   ·
-    apply EqLengthSlice_CoeMul.of.Lt.comm
+    apply EqLength_Mul.Lt.comm
     simp
 
 @[path, cast]
@@ -83,7 +83,7 @@ private lemma Fun_Comm
   SEq (Vector := fun k => Fin k → Fin (n * m)) (Slice.indices ⟨j, n * m, n⟩ (n * m)) ((Function.range m).map fun i : Fin m => ⟨↑i * n + j, AddMul.lt.Mul.comm i j⟩) := by
 -- proof
   have h_len : (⟨j, n * m, n⟩ : Slice).length (n * m) = m :=
-    EqLengthSlice_CoeMul.of.Lt.comm j.isLt m
+    EqLength_Mul.Lt.comm j.isLt m
   apply SEq.of.All_EqGetS.Eq.fun h_len
   intro t
   apply Eq_Fin.of.EqVal

@@ -4,12 +4,15 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.Lec12CoherentFiberSemicont
 open TensorProduct
 open scoped TensorProduct
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [fiberDim_eq_rankAtStalk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma fiberDim_eq_rankAtStalk
+private lemma fiberDim_eq_rankAtStalk
   [CommRing R]
   [AddCommGroup M]
   [Module R M]
@@ -25,7 +28,7 @@ lemma fiberDim_eq_rankAtStalk
 [lemma25_fiber_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma lemma25_fiber_finite
+private lemma lemma25_fiber_finite
   [CommRing R]
   [AddCommGroup M]
   [Module R M]
@@ -41,7 +44,7 @@ lemma lemma25_fiber_finite
 [lemma25_fiber_zero_iff_not_mem_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma lemma25_fiber_zero_iff_not_mem_support
+private lemma lemma25_fiber_zero_iff_not_mem_support
   [CommRing R]
   [AddCommGroup M]
   [Module R M]
@@ -60,7 +63,7 @@ lemma lemma25_fiber_zero_iff_not_mem_support
 [lemma25_support_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma lemma25_support_isClosed
+private lemma lemma25_support_isClosed
   [CommRing R]
   [AddCommGroup M]
   [Module R M]
@@ -75,7 +78,7 @@ lemma lemma25_support_isClosed
 [spanFinrank_top_eq_of_linearEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma spanFinrank_top_eq_of_linearEquiv
+private lemma spanFinrank_top_eq_of_linearEquiv
   {M N : Type u}
   [CommRing R]
   [AddCommGroup M]
@@ -98,7 +101,7 @@ lemma spanFinrank_top_eq_of_linearEquiv
 [finrank_residueField_tensor_eq_spanFinrank_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma finrank_residueField_tensor_eq_spanFinrank_top
+private lemma finrank_residueField_tensor_eq_spanFinrank_top
   {R : Type u}
   [CommRing R]
   [IsLocalRing R]
@@ -121,7 +124,7 @@ lemma finrank_residueField_tensor_eq_spanFinrank_top
 [fiberDim_eq_spanFinrank_stalk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma fiberDim_eq_spanFinrank_stalk
+private lemma fiberDim_eq_spanFinrank_stalk
   {R : Type u}
   [CommRing R]
   {M : Type u}
@@ -149,7 +152,7 @@ lemma fiberDim_eq_spanFinrank_stalk
 [lemma25_fiber_upper_semicontinuity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma lemma25_fiber_upper_semicontinuity
+private lemma lemma25_fiber_upper_semicontinuity
   {R : Type u}
   [CommRing R]
   [IsNoetherianRing R]
@@ -177,13 +180,14 @@ lemma lemma25_fiber_upper_semicontinuity
   haveI : SMulCommClass R𝔮 R𝔭 R𝔭 := Algebra.to_smulCommClass
   haveI : Module.Finite R𝔭 M𝔭 := Module.Finite.base_change R R𝔭 M
   haveI : Module.Finite R𝔮 M𝔮 := Module.Finite.base_change R R𝔮 M
-  rw [fiberDim_eq_spanFinrank_stalk 𝔭, fiberDim_eq_spanFinrank_stalk 𝔮]
+  rw [fiberDim_eq_spanFinrank_stalk (M := M) (𝔭 := 𝔭),
+    fiberDim_eq_spanFinrank_stalk (M := M) (𝔭 := 𝔮)]
   have cbc := AlgebraTensorModule.cancelBaseChange R R𝔮 R𝔭 R𝔭 M
   calc (⊤ : Submodule R𝔭 M𝔭).spanFinrank
     = (⊤ : Submodule R𝔭 (R𝔭 ⊗[R𝔮] M𝔮)).spanFinrank :=
-      spanFinrank_top_eq_of_linearEquiv cbc.symm
+      spanFinrank_top_eq_of_linearEquiv (e := cbc.symm)
     _ = (⊤ : Submodule R𝔭 (R𝔭 ⊗[R𝔮] ↥(⊤ : Submodule R𝔮 M𝔮))).spanFinrank :=
-      spanFinrank_top_eq_of_linearEquiv (topEquivTensor R𝔭 R𝔮 M𝔮).symm
+      spanFinrank_top_eq_of_linearEquiv (e := (topEquivTensor R𝔭 R𝔮 M𝔮).symm)
     _ ≤ (⊤ : Submodule R𝔮 M𝔮).spanFinrank :=
       TensorProduct.spanFinrank_top_le_of_fg (⊤ : Submodule R𝔮 M𝔮) Module.Finite.fg_top
 
@@ -191,7 +195,7 @@ lemma lemma25_fiber_upper_semicontinuity
 [lemma25_locally_free_criterion_mp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec12CoherentFiberSemicont.lean)
 -/
 @[path]
-lemma lemma25_locally_free_criterion_mp
+private lemma lemma25_locally_free_criterion_mp
   {R : Type u}
   [CommRing R]
   [IsNoetherianRing R]
@@ -212,8 +216,6 @@ lemma lemma25_locally_free_criterion_mp
   have h2 : Module.finrank (FractionRing R) (FractionRing R ⊗[R] M) = Module.finrank R M :=
     Module.finrank_baseChange
   rw [h1, h2]
-/-- Reverse direction of the local-free criterion: over a local Noetherian domain, if
-the fiber dimensions at the closed and generic points coincide, then `M` is free. -/
 
 
 -- created on 2026-10-23

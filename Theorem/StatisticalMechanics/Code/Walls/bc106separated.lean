@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc106separated
+import all Def.StatisticalMechanics.Code.Walls.bc73sublattice.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc105contraction
 public import Theorem.StatisticalMechanics.Code.Walls.bc101mengergap

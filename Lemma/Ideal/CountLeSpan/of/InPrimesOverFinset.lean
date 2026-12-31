@@ -788,7 +788,7 @@ private lemma  gapsw47_t5_p1_adjoin_eq_top_of_residue_lift
         have hpow : π ^ n ∈ Algebra.adjoin A {π} := Subalgebra.pow_mem _ hπa n
         exact Subalgebra.add_mem _ hy (Subalgebra.mul_mem _ hmap hpow)
       · calc b - (y + algebraMap A B a * π ^ n)
-            = (b - y) - algebraMap A B a * π ^ n := by ring
+            = b - y - algebraMap A B a * π ^ n := by ring
           _ = π ^ n * c - algebraMap A B a * π ^ n := by rw [hc]
           _ = π ^ n * (c - algebraMap A B a) := by ring
           _ = π ^ n * (π * d) := by rw [hd]
@@ -798,7 +798,7 @@ private lemma  gapsw47_t5_p1_adjoin_eq_top_of_residue_lift
   have hjac : IsLocalRing.maximalIdeal A ≤ Ideal.jacobson (⊥ : Ideal A) :=
     IsLocalRing.maximalIdeal_le_jacobson ⊥
   have hNN : (⊤ : Submodule A B) ≤ Subalgebra.toSubmodule (Algebra.adjoin A {π})
-      ⊔ (IsLocalRing.maximalIdeal A) • (⊤ : Submodule A B) := by
+      ⊔ IsLocalRing.maximalIdeal A • (⊤ : Submodule A B) := by
     rintro b -
     obtain ⟨y, hy, c, hc⟩ := key e b
     have hπe : (π : B) ^ e = ((u0⁻¹ : Bˣ) : B) * algebraMap A B ϖ := by
@@ -806,12 +806,12 @@ private lemma  gapsw47_t5_p1_adjoin_eq_top_of_residue_lift
     have hsm : b - y = ϖ • (((u0⁻¹ : Bˣ) : B) * c) := by
       rw [Algebra.smul_def, hc, hπe]
       ring
-    have hmem : b - y ∈ (IsLocalRing.maximalIdeal A) • (⊤ : Submodule A B) := by
+    have hmem : b - y ∈ IsLocalRing.maximalIdeal A • (⊤ : Submodule A B) := by
       rw [hsm]
       exact Submodule.smul_mem_smul hϖm Submodule.mem_top
     have hsum : y + (b - y) ∈
         Subalgebra.toSubmodule (Algebra.adjoin A {π})
-          ⊔ (IsLocalRing.maximalIdeal A) • (⊤ : Submodule A B) :=
+          ⊔ IsLocalRing.maximalIdeal A • (⊤ : Submodule A B) :=
       Submodule.add_mem _
         (Submodule.mem_sup_left
           (show y ∈ Subalgebra.toSubmodule (Algebra.adjoin A {π}) from hy))
@@ -1367,10 +1367,10 @@ private lemma  trace_eq_trace_restrict_add_trace_mapQ
   obtain ⟨s, hs⟩ := Module.projective_lifting_property p.mkQ LinearMap.id p.mkQ_surjective
 
   have hsplit : trace k V f
-      = trace k V ((f ∘ₗ s) ∘ₗ p.mkQ) + trace k V (f - (f ∘ₗ s) ∘ₗ p.mkQ) := by
+      = trace k V (f ∘ₗ s ∘ₗ p.mkQ) + trace k V (f - f ∘ₗ s ∘ₗ p.mkQ) := by
     rw [map_sub]; ring
 
-  have hQ : trace k V ((f ∘ₗ s) ∘ₗ p.mkQ)
+  have hQ : trace k V (f ∘ₗ s ∘ₗ p.mkQ)
       = trace k (V ⧸ p) (p.mapQ p f fun x hx => hp x hx) := by
     rw [trace_comp_comm']
     congr 1
@@ -1383,16 +1383,16 @@ private lemma  trace_eq_trace_restrict_add_trace_mapQ
       simpa using this
     have : p.mkQ (v - s (p.mkQ v)) = 0 := by rw [map_sub, hmk, sub_self]
     rwa [← LinearMap.mem_ker, Submodule.ker_mkQ] at this
-  have hmem : ∀ v : V, (f - (f ∘ₗ s) ∘ₗ p.mkQ) v ∈ p := by
+  have hmem : ∀ v : V, (f - f ∘ₗ s ∘ₗ p.mkQ) v ∈ p := by
     intro v
-    have hval : (f - (f ∘ₗ s) ∘ₗ p.mkQ) v = f (v - s (p.mkQ v)) := by
+    have hval : (f - f ∘ₗ s ∘ₗ p.mkQ) v = f (v - s (p.mkQ v)) := by
       simp [LinearMap.sub_apply, LinearMap.comp_apply, map_sub]
     rw [hval]
     exact hp _ (hmemp v)
 
-  have hP : trace k V (f - (f ∘ₗ s) ∘ₗ p.mkQ) = trace k p (f.restrict hp) := by
-    have hfact : f - (f ∘ₗ s) ∘ₗ p.mkQ
-        = p.subtype ∘ₗ LinearMap.codRestrict p (f - (f ∘ₗ s) ∘ₗ p.mkQ) hmem :=
+  have hP : trace k V (f - f ∘ₗ s ∘ₗ p.mkQ) = trace k p (f.restrict hp) := by
+    have hfact : f - f ∘ₗ s ∘ₗ p.mkQ
+        = p.subtype ∘ₗ LinearMap.codRestrict p (f - f ∘ₗ s ∘ₗ p.mkQ) hmem :=
       (LinearMap.subtype_comp_codRestrict _ _ _).symm
     rw [hfact, trace_comp_comm']
     congr 1
@@ -1943,7 +1943,7 @@ lemma exists_adicValued_sub_lt_of_adicValued_le_one
     (v : HeightOneSpectrum A)
     {x : (WithVal (v.valuation K))}
     (γ : ((WithZero (Multiplicative ℤ)))ˣ) (hx : Valued.v x ≤ 1) :
-    ∃a, Valued.v ((algebraMap A K a) - (x : v.adicCompletion K)) < γ.val := by
+    ∃a, Valued.v (algebraMap A K a - (x : v.adicCompletion K)) < γ.val := by
 
   obtain ⟨⟨n, d, hd⟩, hnd⟩ := IsLocalization.surj (nonZeroDivisors A) x
   dsimp only at hnd
@@ -2016,7 +2016,7 @@ private lemma  closureAlgebraMapIntegers_eq_integers
     exact coe_mem_adicCompletionIntegers v a
 
   · let f := fun (k : WithVal (v.valuation K)) => (k : v.adicCompletion K)
-    suffices h : closure (f '' (f ⁻¹' (adicCompletionIntegers K v))) ⊆
+    suffices h : closure (f '' (f ⁻¹' adicCompletionIntegers K v)) ⊆
         closure (algebraMap A (adicCompletion K v)).range by
       apply Set.Subset.trans _ h
       exact DenseRange.subset_closure_image_preimage_of_isOpen
@@ -2057,7 +2057,7 @@ private lemma  exists_adicValued_sub_lt_of_adicCompletionInteger
     [IsDedekindDomain A]
     (v : HeightOneSpectrum A)
     (x : v.adicCompletionIntegers K) (γ : ℤᵐ⁰ˣ) :
-    ∃a, Valued.v ((algebraMap A K a) - (x : v.adicCompletion K)) < γ.val := by
+    ∃a, Valued.v (algebraMap A K a - (x : v.adicCompletion K)) < γ.val := by
   have h := closureAlgebraMapIntegers_eq_integers K v
   rw [Set.ext_iff] at h
   specialize h x
@@ -2226,11 +2226,11 @@ private lemma  eq_pow_uniformizer_mul_unit
   have hm₀ : 0 ≤ m := by
     simp_rw [m, Right.nonneg_neg_iff, ← toAdd_one, Multiplicative.toAdd_le]
     rw [← WithZero.coe_le_coe]; exact (WithZero.coe_unzero _).symm ▸ x.2
-  have hpow : Valued.v (π ^ (-m) * x.val) = 1 := by
+  have hpow : Valued.v (π ^ -m * x.val) = 1 := by
     rw [Valued.v.map_mul, map_zpow₀, hπ, ofAdd_neg, WithZero.coe_inv,
       inv_zpow', neg_neg, ← WithZero.coe_zpow, ← Int.ofAdd_mul, one_mul, ofAdd_neg, ofAdd_toAdd,
       WithZero.coe_inv, WithZero.coe_unzero, inv_mul_cancel₀ hx']
-  let a : v.adicCompletionIntegers K := ⟨π ^ (-m) * x.val, le_of_eq hpow⟩
+  let a : v.adicCompletionIntegers K := ⟨π ^ -m * x.val, le_of_eq hpow⟩
   refine ⟨m.toNat, (ValuationSubring.isUnit_of_valued_eq_one a hpow).unit, Subtype.ext ?_⟩
   simp only [zpow_neg, IsUnit.unit_spec, MulMemClass.coe_mul, SubmonoidClass.coe_pow, a,
     ← zpow_natCast, m.toNat_of_nonneg hm₀, ← mul_assoc]
@@ -2310,11 +2310,11 @@ lemma mem_completionIdeal_pow
     (v : HeightOneSpectrum A)
     {K}
     {n : ℕ} (x : v.adicCompletionIntegers K) :
-    x ∈ (v.completionIdeal K) ^ n ↔ Valued.v x.val ≤ ↑(Multiplicative.ofAdd (-(n : ℤ))) := by
+    x ∈ v.completionIdeal K ^ n ↔ Valued.v x.val ≤ ↑(Multiplicative.ofAdd (-(n : ℤ))) := by
   obtain ⟨π, hπ⟩ := exists_uniformizer K v
   unfold completionIdeal
   rw [maximalIdeal_eq_span_uniformizer K v hπ, Ideal.span_singleton_pow, Ideal.mem_span_singleton']
-  have hvalπ_pow : (Valued.v π.val) ^ n = (Multiplicative.ofAdd (-n : ℤ)) := by
+  have hvalπ_pow : Valued.v π.val ^ n = (Multiplicative.ofAdd (-n : ℤ)) := by
     rw [hπ]
     norm_num
     norm_cast
@@ -2325,7 +2325,7 @@ lemma mem_completionIdeal_pow
       WithZero.coe_inv]
     apply mul_le_of_le_one_of_le a.prop <| le_of_eq hvalπ_pow
   · intro hx
-    set a := x.val / (π ^ n) with ha'
+    set a := x.val / π ^ n with ha'
     have ha : Valued.v a ≤ 1 := by
       rwa [ha', Valuation.map_div, Valuation.map_pow, hvalπ_pow,
         div_le_one₀ (WithZero.zero_lt_coe _)]
@@ -2694,7 +2694,7 @@ private lemma  gapsw54_t3_wild_three_unit_uniformizer_factorisation
       Valued.v (π : v.adicCompletion K) = WithZero.exp (-1 : ℤ) ∧
       (3 : v.adicCompletionIntegers K) =
         (u0 : v.adicCompletionIntegers K)
-          * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) := by
+          * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal := by
   have _em := Classical.em
   have hval3 : Valued.v ((3 : v.adicCompletionIntegers K) : v.adicCompletion K)
       = WithZero.exp (-((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal : ℤ)) := by
@@ -2922,7 +2922,7 @@ private lemma  gapsw37t2_not_pow_dvd_differentIdeal_of_tame
     exact mul_ne_zero htame hx₀
 
   letI eqv : (B ⧸ Ideal.map (algebraMap A B) p)
-      ≃ₐ[A ⧸ p] ((B ⧸ P ^ p.ramificationIdx' P) × B ⧸ Q) :=
+      ≃ₐ[A ⧸ p] (B ⧸ P ^ p.ramificationIdx' P × B ⧸ Q) :=
     { __ := (Ideal.quotEquivOfEq hQ.symm).trans
         (Ideal.quotientMulEquivQuotientProd (P ^ p.ramificationIdx' P) Q hcop),
       commutes' := Quotient.ind fun _ ↦ rfl }
@@ -2981,7 +2981,7 @@ private lemma  gapsw37t2_count_normalizedFactors_differentIdeal_le_ramificationI
       ℤ ⧸ Ideal.span {(3 : ℤ)}) ≠ 0 := by
     intro h0
     apply he
-    have h1 : ((((Ideal.span {(3 : ℤ)}).ramificationIdx' P : ℕ) : ℤ))
+    have h1 : (((Ideal.span {(3 : ℤ)}).ramificationIdx' P : ℕ) : ℤ)
         ∈ Ideal.span {(3 : ℤ)} := by
       rwa [← Ideal.Quotient.eq_zero_iff_mem, map_natCast]
     rw [Ideal.mem_span_singleton] at h1
@@ -2999,7 +2999,7 @@ private lemma  gapsw37t2_count_normalizedFactors_differentIdeal_le_ramificationI
   have hD0 : differentIdeal ℤ (𝓞 K) ≠ 0 := by
     simpa using (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 K))
   have hPirr : Irreducible P := (Ideal.prime_of_isPrime hPbot hPprime).irreducible
-  have hdvd : P ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' P) ∣ differentIdeal ℤ (𝓞 K) := by
+  have hdvd : P ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' P ∣ differentIdeal ℤ (𝓞 K) := by
     rw [pow_dvd_iff_le_emultiplicity,
       UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors hPirr hD0,
       normalize_eq]
@@ -3091,7 +3091,7 @@ private lemma  gapsw67_t5_eisenstein_unit_exists
     ∃ u0 : (↥(v.adicCompletionIntegers K))ˣ,
       (3 : v.adicCompletionIntegers K) =
         (u0 : v.adicCompletionIntegers K)
-          * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) := by
+          * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal := by
   have _em := Classical.em
   obtain ⟨π₀, u0, hπ₀, h3fac⟩ :=
     gapsw54_t3_wild_three_unit_uniformizer_factorisation K v
@@ -3125,7 +3125,7 @@ private lemma  gapsw67_t5_eisenstein_unit_exists_algebraMap
     ∃ u0 : (↥(v.adicCompletionIntegers K))ˣ,
       algebraMap A (v.adicCompletionIntegers K) 3 =
         (u0 : v.adicCompletionIntegers K)
-          * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) := by
+          * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal := by
   have _em := Classical.em
   obtain ⟨u0, h3fac⟩ := gapsw67_t5_eisenstein_unit_exists K v π hπ
   refine ⟨u0, ?_⟩
@@ -3383,10 +3383,10 @@ scoped instance (priority := 80) instIsAdicCompleteMaximalIdealOfCompactSpace :
 
     have hSmono : ∀ n, S (n + 1) ⊆ S n := by
       intro n x ⟨y, hy, hxy⟩
-      have hcauchy : f (n + 1) - f n ∈ (maximalIdeal R) ^ n := by
+      have hcauchy : f (n + 1) - f n ∈ maximalIdeal R ^ n := by
         have h := hf (Nat.le_succ n)
         rwa [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top, ← neg_sub, neg_mem_iff] at h
-      exact ⟨(f (n + 1) - f n) + y,
+      exact ⟨f (n + 1) - f n + y,
         Ideal.add_mem _ hcauchy (Ideal.pow_le_pow_right (Nat.le_succ n) hy),
         by simp only [vadd_eq_add] at hxy ⊢; linear_combination hxy⟩
 
@@ -3552,7 +3552,7 @@ private lemma  gapsw63_t4_mem_span_range_of_complete
     with hP
 
   have hsmul : ∀ (m : ℕ) (x : A) (y : B),
-      (t ^ m * x) • y = algebraMap A B t ^ m * (x • y) := by
+      (t ^ m * x) • y = algebraMap A B t ^ m * x • y := by
     intro m x y
     rw [Algebra.smul_def, Algebra.smul_def, map_mul, map_pow, mul_assoc]
 
@@ -3801,7 +3801,7 @@ private lemma  gapsw63_t4_maximalIdeal_pow_ramificationIdx_le_span_three
     (K : Type) [Field K] [NumberField K]
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) :
     IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)
-        ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) ≤
+        ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal ≤
       Ideal.span {(3 : v.adicCompletionIntegers K)} := by
   have _em := Classical.em
   obtain ⟨π, u0, hπ, h3⟩ :=
@@ -3811,30 +3811,30 @@ private lemma  gapsw63_t4_maximalIdeal_pow_ramificationIdx_le_span_three
   have hmax : IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)
       = Ideal.span {π} :=
     maximalIdeal_eq_span_uniformizer K v hπ'
-  have hmem : π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) ∈
+  have hmem : π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal ∈
       Ideal.span {(3 : v.adicCompletionIntegers K)} := by
     rw [Ideal.mem_span_singleton]
     refine ⟨(↑u0⁻¹ : v.adicCompletionIntegers K), ?_⟩
-    calc π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal)
-        = 1 * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) :=
+    calc π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal
+        = 1 * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal :=
           (one_mul _).symm
       _ = ((↑u0⁻¹ : v.adicCompletionIntegers K) * ↑u0)
-            * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) := by
+            * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal := by
           rw [Units.inv_mul]
       _ = (↑u0⁻¹ : v.adicCompletionIntegers K)
-            * (↑u0 * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal))
+            * (↑u0 * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal)
           := by ring
       _ = (↑u0⁻¹ : v.adicCompletionIntegers K)
             * (3 : v.adicCompletionIntegers K) := by rw [← h3]
       _ = (3 : v.adicCompletionIntegers K)
             * (↑u0⁻¹ : v.adicCompletionIntegers K) := by ring
   calc IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)
-      ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal)
+      ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal
       = Ideal.span {π}
-          ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) := by
+          ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal := by
         rw [hmax]
     _ = Ideal.span
-          {π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal)} :=
+          {π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal} :=
         Ideal.span_singleton_pow π _
     _ ≤ Ideal.span {(3 : v.adicCompletionIntegers K)} := by
         refine Ideal.span_le.mpr ?_
@@ -3881,7 +3881,7 @@ private lemma  gapsw63_t4_moduleFinite_carrier_of_ramification
       ∃ a : ι → WittVector 3 ((𝓞 K) ⧸ v.asIdeal),
         b - ∑ i, a i • s i ∈
           IsLocalRing.maximalIdeal (v.adicCompletionIntegers K)
-            ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal)) :
+            ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) :
     Module.Finite (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
       (v.adicCompletionIntegers K) := by
   have _em := Classical.em
@@ -4253,7 +4253,7 @@ private lemma  gapsw60_t2_teichmuller_root_exists
       K v] at hpow
     refine ⟨ω, ?_, ?_⟩
     · calc ω ^ Nat.card ((𝓞 K) ⧸ v.asIdeal)
-          = ω ^ ((Nat.card ((𝓞 K) ⧸ v.asIdeal) - 1) + 1) := by
+          = ω ^ (Nat.card ((𝓞 K) ⧸ v.asIdeal) - 1 + 1) := by
             rw [Nat.sub_add_cancel hq.le]
         _ = ω ^ (Nat.card ((𝓞 K) ⧸ v.asIdeal) - 1) * ω := pow_succ ω _
         _ = 1 * ω := by rw [hpow]
@@ -4906,7 +4906,7 @@ private lemma  gapsw62_t2_term_mem_pow
   have hπ : π ∈ IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) :=
     gapsw62_t2_pi_mem_maximalIdeal K v π hspan
   have hkey : gapsw61_t2_teichmullerSection K v c * π ^ (m + d)
-      = (gapsw61_t2_teichmullerSection K v c * π ^ d) * π ^ m := by ring
+      = gapsw61_t2_teichmullerSection K v c * π ^ d * π ^ m := by ring
   rw [hkey]
   exact Ideal.mul_mem_left _ _ (Ideal.pow_mem_pow hπ m)
 
@@ -5025,7 +5025,7 @@ private lemma  gapsw62_t2_digit_separation
     (hπ0 : π ≠ 0) :
     ∀ (n : ℕ) (a b : ℕ → (𝓞 K) ⧸ v.asIdeal),
       (∑ i ∈ Finset.range n, gapsw61_t2_teichmullerSection K v (a i) * π ^ i)
-        - (∑ i ∈ Finset.range n, gapsw61_t2_teichmullerSection K v (b i) * π ^ i) ∈
+        - ∑ i ∈ Finset.range n, gapsw61_t2_teichmullerSection K v (b i) * π ^ i ∈
         IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n →
       ∀ i < n, a i = b i := by
   have _em := Classical.em
@@ -5814,7 +5814,7 @@ private lemma  gapsw67_t4_moduleFinite_carrier_of_unitFactorisation
     (hu0 : algebraMap (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
         (v.adicCompletionIntegers K) a
       = (u0 : v.adicCompletionIntegers K)
-        * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal)) :
+        * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) :
     Module.Finite (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
       (v.adicCompletionIntegers K) := by
   have _em := Classical.em
@@ -5852,7 +5852,7 @@ private lemma  gapsw67_t4_wittLift_body_of_residue_and_eisensteinCoeff
     (hu0 : algebraMap (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
         (v.adicCompletionIntegers K) a
       = (u0 : v.adicCompletionIntegers K)
-        * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal)) :
+        * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) :
     ∃ (_ : Algebra (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
         (v.adicCompletionIntegers K))
       (_ : Module.Finite (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
@@ -5891,7 +5891,7 @@ private lemma  gapsw67_t4_wittLift_body_of_residue_and_h3fac
     (hu0 : algebraMap (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
         (v.adicCompletionIntegers K) 3
       = (u0 : v.adicCompletionIntegers K)
-        * π ^ ((Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal)) :
+        * π ^ (Ideal.span {(3 : ℤ)}).ramificationIdx' v.asIdeal) :
     ∃ (_ : Algebra (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
         (v.adicCompletionIntegers K))
       (_ : Module.Finite (WittVector 3 ((𝓞 K) ⧸ v.asIdeal))
@@ -6220,11 +6220,11 @@ private lemma  gapsw69_t2_ghostComponent_sub_mem
       IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ i :=
     Ideal.pow_mem_pow h3 i
   have hdiff : X.coeff i ^ 3 ^ (n - i) - Y.coeff i ^ 3 ^ (n - i) ∈
-      IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ ((n - i) + 1) :=
+      IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ (n - i + 1) :=
     gapsw67_t3_pow_pow_three_sub_mem K v h3 (h i) (n - i)
   have hmem := Ideal.mul_mem_mul hpow hdiff
   rw [← pow_add] at hmem
-  have harith : i + ((n - i) + 1) = n + 1 := by omega
+  have harith : i + (n - i + 1) = n + 1 := by omega
   rwa [harith] at hmem
 
 set_option maxHeartbeats 1600000 in
@@ -6512,7 +6512,7 @@ private lemma  gapsw69_t3_fmul_exact_of_limit_approx
   · rw [hN, pow_zero, Ideal.one_eq_top]
     exact Submodule.mem_top
   have hsplit : f (a * b) - f a * f b =
-      (f (a * b) - gapsw67_t3_teichmullerPartialSum K v h1 (a * b) N) +
+      f (a * b) - gapsw67_t3_teichmullerPartialSum K v h1 (a * b) N +
         (gapsw67_t3_teichmullerPartialSum K v h1 (a * b) N -
           gapsw67_t3_teichmullerPartialSum K v h1 a N *
             gapsw67_t3_teichmullerPartialSum K v h1 b N) +
@@ -6562,11 +6562,11 @@ private lemma  gapsw69_t3_fadd_exact_of_limit_approx
   · rw [hN, pow_zero, Ideal.one_eq_top]
     exact Submodule.mem_top
   have hsplit : f (a + b) - (f a + f b) =
-      (f (a + b) - gapsw67_t3_teichmullerPartialSum K v h1 (a + b) N) +
+      f (a + b) - gapsw67_t3_teichmullerPartialSum K v h1 (a + b) N +
         (gapsw67_t3_teichmullerPartialSum K v h1 (a + b) N -
           (gapsw67_t3_teichmullerPartialSum K v h1 a N +
             gapsw67_t3_teichmullerPartialSum K v h1 b N)) +
-        -((f a - gapsw67_t3_teichmullerPartialSum K v h1 a N) +
+        -(f a - gapsw67_t3_teichmullerPartialSum K v h1 a N +
           (f b - gapsw67_t3_teichmullerPartialSum K v h1 b N)) := by
     ring
   rw [hsplit]
@@ -6753,7 +6753,7 @@ private lemma  gapsw79_t1_pieceIResidual_of_localMonogenicResidueGen
             IsUnit (Polynomial.aeval
                 (algebraMap (𝓞 K)
                   ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ)
-              (((minpoly ℤ ξ).map (Int.castRingHom A)) /ₘ
+              ((minpoly ℤ ξ).map (Int.castRingHom A) /ₘ
                 minpoly A (algebraMap (𝓞 K)
                   ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ)))) :
     Gapsw48T5CompletionTransportPieceIResidual := by
@@ -6890,7 +6890,7 @@ private lemma  gapsw79_t1_pieceIResidual_of_localMonogenicResidueGen
     Valued.v.map_mul, hvalq, mul_one] at hle
 
   have habs : WithZero.exp (-(d : ℤ))
-      ≤ WithZero.exp (-(((e + e * padicValNat 3 e : ℕ) : ℤ))) :=
+      ≤ WithZero.exp (-((e + e * padicValNat 3 e : ℕ) : ℤ)) :=
     hvalfA.trans hle
   rw [WithZero.exp_le_exp] at habs
   have he1 : 1 ≤ e :=
@@ -6997,7 +6997,7 @@ private lemma  gapsw79_t2_adjoin_top_of_frobFix_notin_sq
             ⧸ gapsw7X1mCompletionIdeal K P hP))
       - algebraMap (𝓞 K)
           ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ
-      ∉ (gapsw7X1mCompletionIdeal K P hP) ^ 2) :
+      ∉ gapsw7X1mCompletionIdeal K P hP ^ 2) :
     Algebra.adjoin A
         {(algebraMap (𝓞 K)
           ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ)} = ⊤ := by
@@ -7097,7 +7097,7 @@ private lemma  gapsw79_t2_adjoin_top_of_frobFix_notin_sq
       (((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ⧸ 𝔪)
 
   have hstep3 : ξP ^ q
-      - (algebraMap A ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) a) ^ q
+      - algebraMap A ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) a ^ q
       ∈ 𝔪 ^ 2 :=
     gapsw79_t2_pow_sub_pow_mem_sq 𝔪 ξP _ q hηmem hqmem
 
@@ -7289,7 +7289,7 @@ private lemma  gapsw79_t2_isUnit_cofactor_of_residuePoly_nondvd
     IsUnit (Polynomial.aeval
         (algebraMap (𝓞 K)
           ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ)
-      (((minpoly ℤ ξ).map (Int.castRingHom A)) /ₘ
+      ((minpoly ℤ ξ).map (Int.castRingHom A) /ₘ
         minpoly A (algebraMap (𝓞 K)
           ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ))) := by
   have _em := Classical.em
@@ -7589,7 +7589,7 @@ private lemma  gapsw79_t2_isUnit_cofactor_of_residuePoly_nondvd
 
   have hsum0 : ∑ j ∈ Finset.range (e + 1),
         algebraMap A ((gapsw7X1mPlace K P hP).adicCompletionIntegers K)
-          ((minpoly A η).coeff j) * η ^ j = 0 := by
+          (minpoly A η).coeff j * η ^ j = 0 := by
     have := minpoly.aeval A η
     rw [Polynomial.aeval_eq_sum_range, hdegη] at this
     simpa [Algebra.smul_def] using this
@@ -7604,11 +7604,11 @@ private lemma  gapsw79_t2_isUnit_cofactor_of_residuePoly_nondvd
 
     have hsplit : algebraMap A
           ((gapsw7X1mPlace K P hP).adicCompletionIntegers K)
-          ((minpoly A η).coeff i) * η ^ i
+          (minpoly A η).coeff i * η ^ i
         = -(∑ j ∈ Finset.range (e + 1) \ {i},
             algebraMap A
               ((gapsw7X1mPlace K P hP).adicCompletionIntegers K)
-              ((minpoly A η).coeff j) * η ^ j) := by
+              (minpoly A η).coeff j * η ^ j) := by
       have hmem : i ∈ Finset.range (e + 1) := Finset.mem_range.mpr (by omega)
       have hsplit' := hsum0
       rw [← Finset.sum_sdiff (Finset.singleton_subset_iff.mpr hmem),
@@ -7617,7 +7617,7 @@ private lemma  gapsw79_t2_isUnit_cofactor_of_residuePoly_nondvd
     have hrest : ∑ j ∈ Finset.range (e + 1) \ {i},
           algebraMap A
             ((gapsw7X1mPlace K P hP).adicCompletionIntegers K)
-            ((minpoly A η).coeff j) * η ^ j ∈ 𝔪 ^ (i + 1) := by
+            (minpoly A η).coeff j * η ^ j ∈ 𝔪 ^ (i + 1) := by
       refine Ideal.sum_mem _ fun j hj => ?_
       obtain ⟨hj1, hji⟩ := Finset.mem_sdiff.mp hj
       simp only [Finset.mem_singleton] at hji
@@ -7635,7 +7635,7 @@ private lemma  gapsw79_t2_isUnit_cofactor_of_residuePoly_nondvd
               exact Ideal.mem_span_singleton_self _))
     have hterm : algebraMap A
           ((gapsw7X1mPlace K P hP).adicCompletionIntegers K)
-          ((minpoly A η).coeff i) * η ^ i ∈ 𝔪 ^ (i + 1) := by
+          (minpoly A η).coeff i * η ^ i ∈ 𝔪 ^ (i + 1) := by
       rw [hsplit]; exact neg_mem hrest
 
     have hηi : η ^ i ∈ 𝔪 ^ (i + 1) := by
@@ -7711,7 +7711,7 @@ private lemma  gapsw79_t2_isUnit_cofactor_of_residuePoly_nondvd
 
   set ξPbar := Ideal.Quotient.mk 𝔪 ξP with hξPbar
   set fA := minpoly A ξP with hfA
-  set qA := ((minpoly ℤ ξ).map (Int.castRingHom A)) /ₘ fA with hqA
+  set qA := (minpoly ℤ ξ).map (Int.castRingHom A) /ₘ fA with hqA
   have hfAmonic : fA.Monic := minpoly.monic (IsIntegral.of_finite A ξP)
   have haeval0 : Polynomial.aeval ξP ((minpoly ℤ ξ).map (Int.castRingHom A)) = 0 := by
     rw [show Int.castRingHom A = algebraMap ℤ A from rfl,
@@ -7865,7 +7865,7 @@ private lemma  gapsw79_t2_pieceIResidual_of_residueGenPrimitive
                 ⧸ gapsw7X1mCompletionIdeal K P hP))
           - algebraMap (𝓞 K)
               ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ
-          ∉ (gapsw7X1mCompletionIdeal K P hP) ^ 2) ∧
+          ∉ gapsw7X1mCompletionIdeal K P hP ^ 2) ∧
           Polynomial.rootMultiplicity
               (Ideal.Quotient.mk (gapsw7X1mCompletionIdeal K P hP)
                 (algebraMap (𝓞 K)
@@ -8029,7 +8029,7 @@ private lemma  gapsw79_t3_rootMultiplicity_le_of_not_dvd_pow
         (Ideal.Quotient.mk (gapsw7X1mCompletionIdeal K P hP)
           (algebraMap (𝓞 K)
             ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ)) μ = 0)
-    (hdvd : ¬ (μ.map (Int.castRingHom (ZMod 3))) ^
+    (hdvd : ¬ μ.map (Int.castRingHom (ZMod 3)) ^
           ((Ideal.span {(3 : ℤ)}).ramificationIdx' P + 1)
         ∣ (minpoly ℤ ξ).map (Int.castRingHom (ZMod 3))) :
     Polynomial.rootMultiplicity
@@ -8120,7 +8120,7 @@ private lemma  gapsw79_t3_rootMultiplicity_le_of_not_dvd_pow
       rw [Polynomial.aeval_def, ← Polynomial.eval_map, ← hι]; exact hroot
     exact hμ3_ndvd_r (hmin_eq ▸ minpoly.dvd (ZMod 3) ξPbar hrroot)
 
-  have hg3map : g3.map ι = (μ3.map ι) ^ m * (r.map ι) := by
+  have hg3map : g3.map ι = μ3.map ι ^ m * r.map ι := by
     rw [hr, Polynomial.map_mul, Polynomial.map_pow]
   rw [hg3map, rootMultiplicity_mul (hg3map ▸ hg3map_ne), hrm_r, add_zero,
     ← count_roots, roots_pow, Multiset.count_nsmul, count_roots, hrm_μ, mul_one]
@@ -8158,7 +8158,7 @@ private lemma  gapsw79_t3_pieceIResidual_of_residueDvdZMod3
                 ⧸ gapsw7X1mCompletionIdeal K P hP))
           - algebraMap (𝓞 K)
               ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ
-          ∉ (gapsw7X1mCompletionIdeal K P hP) ^ 2) ∧
+          ∉ gapsw7X1mCompletionIdeal K P hP ^ 2) ∧
           ∃ μ : ℤ[X], μ.Monic ∧
             Irreducible (μ.map (Int.castRingHom (ZMod 3))) ∧
             Polynomial.aeval
@@ -8166,7 +8166,7 @@ private lemma  gapsw79_t3_pieceIResidual_of_residueDvdZMod3
                 (algebraMap (𝓞 K)
                   ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ)) μ
               = 0 ∧
-            ¬ (μ.map (Int.castRingHom (ZMod 3))) ^
+            ¬ μ.map (Int.castRingHom (ZMod 3)) ^
                 ((Ideal.span {(3 : ℤ)}).ramificationIdx' P + 1)
               ∣ (minpoly ℤ ξ).map (Int.castRingHom (ZMod 3))) :
     Gapsw48T5CompletionTransportPieceIResidual := by
@@ -8241,7 +8241,7 @@ private lemma  gapsw79_t4_minpoly_eq_charpoly_lmul
   obtain ⟨r, hr⟩ := hdvd
   have hr_mon : r.Monic := (Polynomial.Monic.of_mul_monic_left hmin_mon (hr ▸ hcp_mon))
   have hr_deg : r.natDegree = 0 := by
-    have h1 : ((minpoly ℤ ξ) * r).natDegree ≤ (minpoly ℤ ξ).natDegree := hr ▸ hge
+    have h1 : (minpoly ℤ ξ * r).natDegree ≤ (minpoly ℤ ξ).natDegree := hr ▸ hge
     rw [hmin_mon.natDegree_mul hr_mon] at h1; omega
   rw [hr, hr_mon.natDegree_eq_zero.mp hr_deg, mul_one]
 p2m_reactivate "P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve.AdaptedFamily P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.ModularCurve P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsLocalRing P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.Polynomial.PhiGen P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum.adicCompletion P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.IsDedekindDomain.HeightOneSpectrum P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.NumberField"
@@ -8336,7 +8336,7 @@ private lemma  gapsw79_t4_not_dvd_minpoly_map_of_residueSep
     (hd : ∀ Q ∈ IsDedekindDomain.primesOverFinset
         (Ideal.span {(3 : ℤ)}) (𝓞 K), Q ≠ P →
       Polynomial.aeval (Ideal.Quotient.mk Q ξ) μ ≠ 0) :
-    ¬ (μ.map (Int.castRingHom (ZMod 3))) ^
+    ¬ μ.map (Int.castRingHom (ZMod 3)) ^
           ((Ideal.span {(3 : ℤ)}).ramificationIdx' P + 1)
         ∣ (minpoly ℤ ξ).map (Int.castRingHom (ZMod 3)) := by
   have _em := Classical.em
@@ -8368,7 +8368,7 @@ private lemma  gapsw79_t4_not_dvd_minpoly_map_of_residueSep
           = (minpoly ℤ ξ).map (Int.castRingHom (ZMod 3)) := by
         rw [hgF, Polynomial.map_map, hσcomp]
       have h2 : (μF ^ (e + 1)).map (σ : F →+* ZMod 3)
-          = (μ.map (Int.castRingHom (ZMod 3))) ^ (e + 1) := by
+          = μ.map (Int.castRingHom (ZMod 3)) ^ (e + 1) := by
         rw [Polynomial.map_pow, hμF, Polynomial.map_map, hσcomp]
       rw [h1, h2]; exact hcontra
     exact (Polynomial.map_dvd_map _ σ.injective
@@ -8384,7 +8384,7 @@ private lemma  gapsw79_t4_not_dvd_minpoly_map_of_residueSep
   have hμFdeg : μF.natDegree = fP := by
     rw [hμF, hμmon.natDegree_map, ← ha', hμmon.natDegree_map]
 
-  let V := F ⊗[ℤ] (𝓞 K)
+  let V := F ⊗[ℤ] 𝓞 K
   let bV : Module.Basis _ F V := (Module.Free.chooseBasis ℤ (𝓞 K)).baseChange F
   haveI : Module.Finite F V := Module.Finite.of_basis bV
   haveI : Module.Free F V := Module.Free.of_basis bV
@@ -8435,7 +8435,7 @@ private lemma  gapsw79_t4_not_dvd_minpoly_map_of_residueSep
     induction v using TensorProduct.induction_on with
     | zero => simp
     | tmul a m =>
-        show a ⊗ₜ[ℤ] (ξ * m) = (1 ⊗ₜ[ℤ] ξ) * (a ⊗ₜ[ℤ] m)
+        show a ⊗ₜ[ℤ] (ξ * m) = 1 ⊗ₜ[ℤ] ξ * a ⊗ₜ[ℤ] m
         rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
     | add x y hx hy => simp [map_add, hx, hy]
 
@@ -8445,7 +8445,7 @@ private lemma  gapsw79_t4_not_dvd_minpoly_map_of_residueSep
       (LinearMap.proj Q))
   have hTconj : εL.conj T = Tpi := by
     refine LinearMap.ext (fun v => funext (fun Q => ?_))
-    have h1 : (εL.conj T) v = εR ((1 ⊗ₜ[ℤ] ξ) * (εR.symm v)) := by
+    have h1 : (εL.conj T) v = εR (1 ⊗ₜ[ℤ] ξ * εR.symm v) := by
       show εR (T (εR.symm v)) = _
       rw [hTlmul]; rfl
     rw [h1, map_mul, RingEquiv.apply_symm_apply, hεξ]
@@ -8492,7 +8492,7 @@ private lemma  gapsw79_t4_not_dvd_minpoly_map_of_residueSep
         = Algebra.lmul F _ (Ideal.Quotient.mk _ ξ) (b Q)
       have : ε3.symm (a, b) Q.1 = b Q := dif_neg Q.2
       rw [this]
-  have hcp_split : gF = (LinearMap.charpoly T_P) * (LinearMap.charpoly T_J) := by
+  have hcp_split : gF = LinearMap.charpoly T_P * LinearMap.charpoly T_J := by
     rw [hgFcp, ← εL.charpoly_conj T, hTconj, ← ε3.charpoly_conj Tpi, hε3conj,
       LinearMap.charpoly_prodMap]
 
@@ -8600,7 +8600,7 @@ private lemma  gapsw79_t4_pieceIResidual_of_residueSepGen
                 ⧸ gapsw7X1mCompletionIdeal K P hP))
           - algebraMap (𝓞 K)
               ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ
-          ∉ (gapsw7X1mCompletionIdeal K P hP) ^ 2) ∧
+          ∉ gapsw7X1mCompletionIdeal K P hP ^ 2) ∧
           ∃ μ : ℤ[X], μ.Monic ∧
             Irreducible (μ.map (Int.castRingHom (ZMod 3))) ∧
             Polynomial.aeval
@@ -8645,11 +8645,11 @@ private lemma  gapsw79_t5_mem_completionIdeal_pow_iff_mem_pow
     (hP : P ∈ IsDedekindDomain.primesOverFinset
       (Ideal.span {(3 : ℤ)}) (𝓞 K)) (x : 𝓞 K) (n : ℕ) :
     algebraMap (𝓞 K) ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) x
-      ∈ (gapsw7X1mCompletionIdeal K P hP) ^ n
+      ∈ gapsw7X1mCompletionIdeal K P hP ^ n
     ↔ x ∈ P ^ n := by
   have _em := Classical.em
   set v := gapsw7X1mPlace K P hP with hv
-  show algebraMap (𝓞 K) (v.adicCompletionIntegers K) x ∈ (v.completionIdeal K) ^ n
+  show algebraMap (𝓞 K) (v.adicCompletionIntegers K) x ∈ v.completionIdeal K ^ n
     ↔ x ∈ P ^ n
   rw [mem_completionIdeal_pow K v,
     algebraMap_completionIntegers, v.valuedAdicCompletion_eq_valuation,
@@ -8896,7 +8896,7 @@ private lemma  gapsw79_t5_exists_crt_approximant
           (by simpa using hπP1) hqmemP
       intro hcontra
       have hcalc : πP
-          = ((β + πP) ^ q - β ^ q) + (β ^ q - β) - ((β + πP) ^ q - (β + πP)) := by
+          = (β + πP) ^ q - β ^ q + (β ^ q - β) - ((β + πP) ^ q - (β + πP)) := by
         ring
       exact hπP2 (hcalc ▸ sub_mem (add_mem hkey hβb) hcontra)
     · exact ⟨β, sub_self β ▸ P.zero_mem, hβb⟩
@@ -8949,7 +8949,7 @@ private lemma  gapsw79_t5_exists_crt_approximant
   refine ⟨ξ₁, ?_, ?_, ?_⟩
   ·
     have h1 : ξ₁ - β'' ∈ P := Ideal.pow_le_self two_ne_zero hξ₁P
-    have heq : ξ₁ - β = (ξ₁ - β'') + (β'' - β) := by ring
+    have heq : ξ₁ - β = ξ₁ - β'' + (β'' - β) := by ring
     rw [heq]; exact P.add_mem h1 hβ''P
   ·
     intro hcontra
@@ -8957,7 +8957,7 @@ private lemma  gapsw79_t5_exists_crt_approximant
     have hkey : ξ₁ ^ q - β'' ^ q ∈ P ^ 2 :=
       gapsw79_t2_pow_sub_pow_mem_sq P ξ₁ β'' q hdiff hqmemP
     have hcalc : β'' ^ q - β''
-        = (ξ₁ ^ q - ξ₁) - (ξ₁ ^ q - β'' ^ q) + (ξ₁ - β'') := by ring
+        = ξ₁ ^ q - ξ₁ - (ξ₁ ^ q - β'' ^ q) + (ξ₁ - β'') := by ring
     exact hβ''b (hcalc ▸ add_mem (sub_mem hcontra hkey) hξ₁P)
   ·
     intro Q hQ hQP
@@ -8982,7 +8982,7 @@ private lemma  gapsw79_t5_residueSepGen_holds :
               ⧸ gapsw7X1mCompletionIdeal K P hP))
         - algebraMap (𝓞 K)
             ((gapsw7X1mPlace K P hP).adicCompletionIntegers K) ξ
-        ∉ (gapsw7X1mCompletionIdeal K P hP) ^ 2) ∧
+        ∉ gapsw7X1mCompletionIdeal K P hP ^ 2) ∧
         ∃ μ : ℤ[X], μ.Monic ∧
           Irreducible (μ.map (Int.castRingHom (ZMod 3))) ∧
           Polynomial.aeval
@@ -9058,12 +9058,12 @@ private lemma  gapsw79_t5_residueSepGen_holds :
     have hkey : ξ ^ q - ξ₁ ^ q ∈ P ^ 2 :=
       gapsw79_t2_pow_sub_pow_mem_sq P ξ ξ₁ q hξξ₁P hqmemP
     have hcalc : ξ₁ ^ q - ξ₁
-        = (ξ ^ q - ξ) - (ξ ^ q - ξ₁ ^ q) + (ξ - ξ₁) := by ring
+        = ξ ^ q - ξ - (ξ ^ q - ξ₁ ^ q) + (ξ - ξ₁) := by ring
     exact hξ₁b (hcalc ▸ add_mem (sub_mem hcontra hkey) hξξ₁Psq)
 
   have hξβP : Ideal.Quotient.mk P ξ = Ideal.Quotient.mk P β := by
     refine Ideal.Quotient.eq.mpr ?_
-    have : ξ - β = (ξ - ξ₁) + (ξ₁ - β) := by ring
+    have : ξ - β = ξ - ξ₁ + (ξ₁ - β) := by ring
     rw [this]; exact P.add_mem hξξ₁P hξ₁P
 
   refine ⟨ξ, ?_, ?_, μ, hμmon, hμirr, ?_, ha', ?_⟩

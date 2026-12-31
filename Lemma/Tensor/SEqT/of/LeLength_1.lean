@@ -23,7 +23,7 @@ private lemma main
       apply SEqCast.of.SEq.Eq
       ·
         simp
-        erw [Permute__Neg.of.Le (by grind)]
+        erw [Permute.Le (by grind)]
         simp [EqPermute]
       ·
         simp
@@ -32,7 +32,7 @@ private lemma main
         apply SEqCast.of.SEq.Eq
         ·
           simp [EqPermute]
-          erw [Permute__Neg.of.Le (by grind)]
+          erw [Permute.Le (by grind)]
           simp [EqPermute]
         ·
           apply SEqPermute
@@ -62,7 +62,7 @@ private lemma ndarray
       apply SEqCast.of.SEq.Eq
       ·
         simp
-        erw [Permute__Neg.of.Le (by grind)]
+        erw [Permute.Le (by grind)]
         simp [EqPermute]
       ·
         simp
@@ -71,7 +71,7 @@ private lemma ndarray
         apply SEqCast.of.SEq.Eq
         ·
           simp [EqPermute]
-          erw [Permute__Neg.of.Le (by grind)]
+          erw [Permute.Le (by grind)]
           simp [EqPermute]
         ·
           apply SEqPermute.ndarray

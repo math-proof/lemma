@@ -45,6 +45,8 @@ continuous linear endomorphism of `𝓢'(E, F)`. -/
 def distribMulCLM (g : E → ℂ) : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F) :=
   TemperedDistribution.smulLeftCLM F g
 
+variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+
 /-- Continuous linear operator on `𝓢(ℝ, G)` given by `f ↦ x^α · f^(β)`, i.e. the multiplication
 by the monomial `xᵅ` composed with `β`-fold differentiation. -/
 def SchwartzMap.polyMulDerivCLM (α β : ℕ) :

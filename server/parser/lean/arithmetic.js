@@ -40,6 +40,10 @@ export class LeanArithmetic extends LeanBinary {
             this.pendingOpLead = indent;
             return this;
         }
+        if (caret === this.rhs && next === '(' && indent > caret.indent) {
+            const arg = L.LeanArgsSpaceSeparated.continueQualifiedCall(this, caret, indent, newline_count);
+            if (arg) return arg;
+        }
         return this.parent.insert_newline(this, newline_count, indent, next);
     }
 

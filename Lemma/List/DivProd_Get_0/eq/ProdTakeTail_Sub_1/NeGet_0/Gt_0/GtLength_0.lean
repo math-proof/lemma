@@ -1,4 +1,4 @@
-import Lemma.List.ProdTake.eq.Mul_ProdTakeTail.of.Gt_0.GtLength_0
+import Lemma.List.ProdTake.eq.MulGet_0ProdTakeTail_Sub_1.Gt_0.GtLength_0
 import Lemma.Nat.EqDivMul.of.Ne_0
 open List Nat
 
@@ -17,7 +17,7 @@ private lemma main
 -- imply
   (s.take i).prod / s[0] = (s.tail.take (i - 1)).prod := by
 -- proof
-  rw [ProdTake.eq.Mul_ProdTakeTail.of.Gt_0.GtLength_0 h h_i]
+  rw [ProdTake.eq.MulGet_0ProdTakeTail_Sub_1.Gt_0.GtLength_0 h h_i]
   rw [EqDivMul.of.Ne_0.left h_0]
 
 

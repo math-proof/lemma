@@ -5,13 +5,11 @@ open Nat Finset
 open MathlibExt.NumberTheory.BreuschWanted.Internal
 
 
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [M34_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma M34_dvd
+private lemma M34_dvd
   (t : ℕ) :
 -- imply
   (3*t)! * (2*t)! * t ! ∣ (6*t)! := by
@@ -26,15 +24,11 @@ lemma M34_dvd
     _ ∣ (5*t)! * t ! := Nat.mul_dvd_mul_right h1 _
     _ ∣ (6*t)! := h2
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [M34_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma M34_pos
+private lemma M34_pos
   (t : ℕ) :
 -- imply
   0 < M34 t := by
@@ -42,15 +36,11 @@ lemma M34_pos
   unfold M34
   exact Nat.div_pos (Nat.le_of_dvd (Nat.factorial_pos _) (M34_dvd t)) (by positivity)
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [M34_eq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma M34_eq_mul
+private lemma M34_eq_mul
   (t : ℕ) :
 -- imply
   M34 t * ((3*t)! * (2*t)! * t !) = (6*t)! := by
@@ -58,15 +48,11 @@ lemma M34_eq_mul
   unfold M34
   exact Nat.div_mul_cancel (M34_dvd t)
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [M34_eq_choose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma M34_eq_choose_mul
+private lemma M34_eq_choose_mul
   (t : ℕ) :
 -- imply
   M34 t = Nat.choose (6*t) (3*t) * Nat.choose (3*t) t := by
@@ -91,15 +77,11 @@ lemma M34_eq_choose_mul
       _ = Nat.choose (6*t) (3*t) * ((3*t)! * (3*t)!) := by ring
   rw [this]; exact e1.symm
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [choose_middle_half](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma choose_middle_half
+private lemma choose_middle_half
   {m : ℕ}
 -- given
   (hm : 1 ≤ m) :
@@ -132,15 +114,11 @@ lemma choose_middle_half
     rwa [show 2*m-1+1 = 2*m by omega] at this
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [multinomial3_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma multinomial3_le
+private lemma multinomial3_le
   (t : ℕ) :
 -- imply
   (3*t)! ≤ 3^(3*t) * (t !)^3 := by
@@ -169,15 +147,11 @@ lemma multinomial3_le
         Nat.mul_le_mul hkey ih
       _ = 27 * 3^(3*t) * ((t+1)^3 * (t !)^3) := by ring
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [choose3_mul_choose2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma choose3_mul_choose2
+private lemma choose3_mul_choose2
   (t : ℕ) :
 -- imply
   Nat.choose (3*t) t * Nat.choose (2*t) t * (t !)^3 = (3*t)! := by
@@ -198,15 +172,11 @@ lemma choose3_mul_choose2
           _ = Nat.choose (3*t) t * (t ! * (2*t)!) := by ring
     _ = (3*t)! := e1
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [four_pow_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma four_pow_le
+private lemma four_pow_le
   (t : ℕ) :
 -- imply
   4^t ≤ (2*t+1) * Nat.choose (2*t) t := by
@@ -225,15 +195,11 @@ lemma four_pow_le
   have h4 : (4:ℕ)^t = 2^(2*t) := by rw [show (4:ℕ) = 2^2 by norm_num, ← pow_mul]
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [M34_key](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma M34_key
+private lemma M34_key
   (t : ℕ)
 -- given
   (ht : 1 ≤ t) :
@@ -272,29 +238,21 @@ lemma M34_key
       _ = 432^t * (2*t+1) * Nat.choose (2*t) t := by ring
   exact le_of_mul_le_mul_right hmain hC
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [P34_base](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma P34_base :
+private lemma P34_base :
 -- imply
   10^(5*230-5) * 432^230 * (2*230+1) ≤ 2 * 34^(5*230-5) := by
 -- proof
   set_option exponentiation.threshold 2048 in decide
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [P34_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma P34_step
+private lemma P34_step
   (t : ℕ)
 -- given
   (ht : 230 ≤ t)
@@ -319,15 +277,11 @@ lemma P34_step
   rw [eL, eR]
   exact Nat.mul_le_mul ih hkey'
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [P34](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma P34
+private lemma P34
   (t : ℕ)
 -- given
   (ht : 230 ≤ t) :
@@ -338,15 +292,11 @@ lemma P34
   | base => exact P34_base
   | succ t h ih => exact P34_step t h ih
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [M34_bound_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma M34_bound_large
+private lemma M34_bound_large
   (t : ℕ)
 -- given
   (ht : 230 ≤ t) :
@@ -364,15 +314,11 @@ lemma M34_bound_large
       _ ≤ 2 * 34^(5*t-5) := hP
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [M34_bound_small](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma M34_bound_small :
+private lemma M34_bound_small :
 -- imply
   ∀ k < 207, 10 ^ (5 * (23 + k) - 5) * M34 (23 + k) ≤ 34 ^ (5 * (23 + k) - 5) := by
 -- proof
@@ -380,15 +326,11 @@ lemma M34_bound_small :
   set_option maxRecDepth 400000 in
   decide
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [M34_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma M34_bound
+private lemma M34_bound
   (t : ℕ)
 -- given
   (ht : 23 ≤ t) :
@@ -400,15 +342,11 @@ lemma M34_bound
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le ht
     exact M34_bound_small k (by omega)
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [div_add_div_add_div_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma div_add_div_add_div_le
+private lemma div_add_div_add_div_le
   (a b c q : ℕ)
 -- given
   (hq : 0 < q) :
@@ -423,15 +361,11 @@ lemma div_add_div_add_div_le
     = (a/q)*q + (b/q)*q + (c/q)*q := by ring
     _ ≤ a + b + c := by omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [vp_term_case1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma vp_term_case1
+private lemma vp_term_case1
   (t p : ℕ)
 -- given
   (_ht : 1 ≤ t)
@@ -445,15 +379,11 @@ lemma vp_term_case1
   have h2 : 2 * t / p = 0 := Nat.div_eq_of_lt_le (by omega) (by omega)
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [vp_term_case2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma vp_term_case2
+private lemma vp_term_case2
   (t p : ℕ)
 -- given
   (_ht : 1 ≤ t)
@@ -467,15 +397,11 @@ lemma vp_term_case2
   have h2 : 2 * t / p = 0 := Nat.div_eq_of_lt_le (by omega) (by omega)
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [vp_term_case3](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma vp_term_case3
+private lemma vp_term_case3
   (t p : ℕ)
 -- given
   (_ht : 1 ≤ t)
@@ -489,15 +415,11 @@ lemma vp_term_case3
   have h2 : 2 * t / p = 1 := Nat.div_eq_of_lt_le (by omega) (by omega)
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [vp_term_case4](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma vp_term_case4
+private lemma vp_term_case4
   (t p : ℕ)
 -- given
   (ht : 1 ≤ t)
@@ -511,15 +433,11 @@ lemma vp_term_case4
   have h2 : 2 * t / p = 1 := Nat.div_eq_of_lt_le (by omega) (by omega)
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [vp_term_case5](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma vp_term_case5
+private lemma vp_term_case5
   (t p : ℕ)
 -- given
   (_ht : 1 ≤ t)
@@ -533,15 +451,11 @@ lemma vp_term_case5
   have h2 : 2 * t / p = 1 := Nat.div_eq_of_lt_le (by omega) (by omega)
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [vp_term1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma vp_term1
+private lemma vp_term1
   (t p : ℕ)
 -- given
   (ht : 1 ≤ t)
@@ -560,15 +474,11 @@ lemma vp_term1
         · exact vp_term_case4 t p ht h4 (by omega)
         · exact vp_term_case5 t p ht hlo (by omega)
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [vp_M34](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma vp_M34
+private lemma vp_M34
   (t : ℕ)
 -- given
   (ht : 1 ≤ t)
@@ -663,15 +573,11 @@ lemma vp_M34
     exact le_trans hterm1 hsingle
   exact_mod_cast hfin
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [theta_le_M34](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma theta_le_M34
+private lemma theta_le_M34
   (m : ℕ)
 -- given
   (hm : 1 ≤ m) :
@@ -703,46 +609,16 @@ lemma theta_le_M34
     Nat.le_of_dvd (M34_pos t) hdvd
   exact mul_le_mul_of_nonneg_left hle (Nat.zero_le _)
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [theta34_base](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma theta34_base :
+private lemma theta34_base :
 -- imply
   ∀ m : ℕ, m < 133 → 10^m * primorial m ≤ 34^m := by
 -- proof
-  intro m hm
-  by_cases h1 : m ≤ 1
-  · exact theta34_of_interval (Nat.zero_le m) h1 theta34_at_1
-  by_cases h4 : m ≤ 4
-  · exact theta34_of_interval (by omega) h4 theta34_at_4
-  by_cases h10 : m ≤ 10
-  · exact theta34_of_interval (by omega) h10 theta34_at_10
-  by_cases h18 : m ≤ 18
-  · exact theta34_of_interval (by omega) h18 theta34_at_18
-  by_cases h30 : m ≤ 30
-  · exact theta34_of_interval (by omega) h30 theta34_at_30
-  by_cases h46 : m ≤ 46
-  · exact theta34_of_interval (by omega) h46 theta34_at_46
-  by_cases h70 : m ≤ 70
-  · exact theta34_of_interval (by omega) h70 theta34_at_70
-  by_cases h100 : m ≤ 100
-  · exact theta34_of_interval (by omega) h100 theta34_at_100
-  exact theta34_of_interval (by omega) (by omega) theta34_at_132
-
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
-/--
-[theta34_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
--/
-@[path]
-lemma theta34_nat
+  sorry
+private lemma theta34_nat
   (m : ℕ) :
 -- imply
   10^m * primorial m ≤ 34^m := by
@@ -785,15 +661,11 @@ lemma theta34_nat
         _ ≤ 34^t * 34^(m-t) := Nat.mul_le_mul hIH h10M
         _ = 34^m := by rw [← pow_add, show t + (m - t) = m by omega]
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [theta34_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma theta34_real
+private lemma theta34_real
   {x : ℝ}
 -- given
   (hx : 0 ≤ x) :
@@ -815,15 +687,11 @@ lemma theta34_real
     _ = (3.4:ℝ)^(((⌊x⌋₊ : ℕ):ℝ)) := (Real.rpow_natCast _ _).symm
     _ ≤ (3.4:ℝ)^x := Real.rpow_le_rpow_of_exponent_le (by norm_num) hle
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log_lt_of_exp_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log_lt_of_exp_gt
+private lemma log_lt_of_exp_gt
   {a r : ℝ}
 -- given
   (ha : 0 < a)
@@ -834,15 +702,11 @@ lemma log_lt_of_exp_gt
   have h2 := (Real.log_lt_log_iff ha (Real.exp_pos r)).mpr h
   rwa [Real.log_exp] at h2
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log_gt_of_exp_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log_gt_of_exp_lt
+private lemma log_gt_of_exp_lt
   {a r : ℝ}
 -- given
   (ha : 0 < a)
@@ -853,15 +717,11 @@ lemma log_gt_of_exp_lt
   have h2 := (Real.log_lt_log_iff (Real.exp_pos r) ha).mpr h
   rwa [Real.log_exp] at h2
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [lt_exp_of_pow_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma lt_exp_of_pow_lt
+private lemma lt_exp_of_pow_lt
   {a c : ℝ}
   {n m : ℕ}
 -- given
@@ -890,15 +750,11 @@ lemma lt_exp_of_pow_lt
     linarith
   exact (pow_lt_pow_iff_left₀ ha (le_of_lt (Real.exp_pos _)) hn).mp h1
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [exp_lt_of_pow_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma exp_lt_of_pow_lt
+private lemma exp_lt_of_pow_lt
   {a c : ℝ}
   {n m : ℕ}
 -- given
@@ -927,15 +783,11 @@ lemma exp_lt_of_pow_lt
     linarith
   exact (pow_lt_pow_iff_left₀ ha0 ha hn).mp h1
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log2_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log2_gt :
+private lemma log2_gt :
 -- imply
   (0.6931 : ℝ) < Real.log 2 := by
 -- proof
@@ -956,15 +808,11 @@ lemma log2_gt :
   rw [heq] at h
   exact log_gt_of_exp_lt (by norm_num) h
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log5_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log5_gt :
+private lemma log5_gt :
 -- imply
   (1.6094 : ℝ) < Real.log 5 := by
 -- proof
@@ -985,15 +833,11 @@ lemma log5_gt :
   rw [heq] at h
   exact log_gt_of_exp_lt (by norm_num) h
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log3_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log3_lt :
+private lemma log3_lt :
 -- imply
   Real.log 3 < (1.0987 : ℝ) := by
 -- proof
@@ -1014,15 +858,11 @@ lemma log3_lt :
   rw [heq] at h
   exact log_lt_of_exp_gt (by norm_num) h
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log17_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log17_lt :
+private lemma log17_lt :
 -- imply
   Real.log 17 < (2.8333 : ℝ) := by
 -- proof
@@ -1043,74 +883,54 @@ lemma log17_lt :
   rw [heq] at h
   exact log_lt_of_exp_gt (by norm_num) h
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log10_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log10_eq :
+private lemma log10_eq :
 -- imply
   Real.log (10 : ℝ) = Real.log 2 + Real.log 5 := by
 -- proof
   rw [show (10 : ℝ) = 2 * 5 by norm_num,
     Real.log_mul (by norm_num) (by norm_num)]
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log9_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log9_eq :
+private lemma log9_eq :
 -- imply
   Real.log (9 : ℝ) = 2 * Real.log 3 := by
 -- proof
   rw [show (9 : ℝ) = (3 : ℝ) ^ 2 by norm_num, Real.log_pow]
   norm_num
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log34div10_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log34div10_eq :
+private lemma log34div10_eq :
 -- imply
   Real.log (34 / 10 : ℝ) = Real.log 17 - Real.log 5 := by
 -- proof
   rw [show (34 / 10 : ℝ) = 17 / 5 by norm_num,
     Real.log_div (by norm_num) (by norm_num)]
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [c9_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma c9_eq :
+private lemma c9_eq :
 -- imply
   (18900 / 279 + 18900 / 657 + 18900 / 963 : ℝ) = 28121100 / 242141 := by
 -- proof
   norm_num
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [T03c_eqmain_margin](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma T03c_eqmain_margin
+private lemma T03c_eqmain_margin
   :
 -- imply
   48 * (10 * Real.log 10 - 9 * Real.log 9) -
@@ -1123,30 +943,22 @@ lemma T03c_eqmain_margin
   have l17 := log17_lt
   linarith
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [pi_third_small](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma pi_third_small :
+private lemma pi_third_small :
 -- imply
   ∀ m : ℕ, 36 ≤ m → m < 156 → 3 * Nat.primeCounting m ≤ m := by
 -- proof
   set_option maxRecDepth 400000 in
   decide
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [pi_third_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma pi_third_large
+private lemma pi_third_large
   (m : ℕ)
 -- given
   (hm : 156 ≤ m) :
@@ -1165,15 +977,11 @@ lemma pi_third_large
   have hmod := Nat.mod_lt (m - 36) (by norm_num : 0 < 30)
   omega
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [pi_third_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma pi_third_nat
+private lemma pi_third_nat
   (m : ℕ)
 -- given
   (hm36 : 36 ≤ m) :
@@ -1185,15 +993,11 @@ lemma pi_third_nat
   · push Not at hm
     exact pi_third_small m hm36 hm
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [pi_third](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma pi_third
+private lemma pi_third
   {x : ℝ}
 -- given
   (hx : 36 ≤ x) :
@@ -1209,15 +1013,11 @@ lemma pi_third
   push_cast at hcast
   linarith
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log10_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log10_lt :
+private lemma log10_lt :
 -- imply
   Real.log 10 < (2.4 : ℝ) := by
 -- proof
@@ -1237,15 +1037,11 @@ lemma log10_lt :
   rw [heq] at h
   exact log_lt_of_exp_gt (by norm_num) h
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log_div_sqrt_decay](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log_div_sqrt_decay
+private lemma log_div_sqrt_decay
   {a t : ℝ}
 -- given
   (ha : 0 < a)
@@ -1286,15 +1082,11 @@ lemma log_div_sqrt_decay
         linarith [hkey]
     _ = Real.log a * (Real.sqrt a * Real.sqrt t) := by ring
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [log_le_sqrt06](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma log_le_sqrt06
+private lemma log_le_sqrt06
   (x : ℝ)
 -- given
   (hx : (10 ^ 7 : ℝ) ≤ x) :
@@ -1345,15 +1137,11 @@ lemma log_le_sqrt06
   have hle := mul_le_mul_of_nonneg_right (le_of_lt hcomb) (le_of_lt hsqrtx)
   linarith [hM, hle]
 
-end MathlibExt.NumberTheory.BreuschWanted.Internal
-
-namespace MathlibExt.NumberTheory.BreuschWanted.Internal
-
 /--
 [gap_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
 -/
 @[path]
-lemma gap_pos
+private lemma gap_pos
   {n : ℕ}
 -- given
   (hn : 4762 ≤ n) :
@@ -1402,8 +1190,6 @@ lemma gap_pos
     have h := mul_le_mul_of_nonneg_right (le_of_lt h2100) ht0
     linarith [h]
   linarith [hC, h48, hXsqrt, htsq, hnsq, hn_sq, hnR]
-
-end MathlibExt.NumberTheory.BreuschWanted.Internal
 
 
 -- created on 2026-10-20

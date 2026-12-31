@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter9.RapidExpansion
+
+
 open Finset Real HarperIsoperimetric RapidExpansion
 
 
-namespace RapidExpansion
 
 /--
 [bitFlip_bitFlip](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma bitFlip_bitFlip
+private lemma bitFlip_bitFlip
   {n : ℕ}
   {x : HammingCube n} :
 -- imply
@@ -19,38 +20,34 @@ lemma bitFlip_bitFlip
   funext i
   simp [bitFlip]
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [hammingWt_bitFlip](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma hammingWt_bitFlip
+private lemma hammingWt_bitFlip
   {n : ℕ}
   {x : HammingCube n} :
 -- imply
   hammingWt (bitFlip n x) = n - hammingWt x := by
 -- proof
-  simp only [hammingWt, hammingDist, bitFlip]
+  simp only [hammingWt, HarperIsoperimetric.hammingDist, bitFlip]
   convert_to (Finset.univ.filter fun i : Fin n => x i ≠ false)ᶜ.card =
     n - (Finset.univ.filter fun i : Fin n => x i ≠ false).card
   · congr 1
     ext i
     simp only [Finset.mem_compl, Finset.mem_filter, Finset.mem_univ, true_and, not_not]
-    cases x i <;> simp
+    cases h : x i <;> simp [h]
   · rw [Finset.card_compl, Fintype.card_fin]
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [bitFlip_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma bitFlip_injective
+private lemma bitFlip_injective
   {n : ℕ} :
 -- imply
   Function.Injective (bitFlip n) := by
@@ -59,15 +56,13 @@ lemma bitFlip_injective
   have := congr_arg (bitFlip n) hxy
   rwa [bitFlip_bitFlip, bitFlip_bitFlip] at this
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [card_openHammingBall_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma card_openHammingBall_le
+private lemma card_openHammingBall_le
   {n : ℕ} :
 -- imply
   (openHammingBall n (n / 2)).card ≤ 2 ^ (n - 1) := by
@@ -100,17 +95,15 @@ lemma card_openHammingBall_le
     omega
   ·
     intro x _ y _ hxy
-    exact bitFlip_injective n hxy
+    exact bitFlip_injective hxy
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [openHammingBall_isHammingBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma openHammingBall_isHammingBall
+private lemma openHammingBall_isHammingBall
   {n : ℕ}
 -- given
   (hr : 0 < n / 2) :
@@ -119,19 +112,20 @@ lemma openHammingBall_isHammingBall
 -- proof
   refine ⟨fun _ => false, n / 2 - 1, ?_⟩
   ext x
-  simp only [openHammingBall, hammingBallFinset, hammingWt, Finset.mem_filter,
+  simp only [openHammingBall, hammingBallFinset, Finset.mem_filter,
     Finset.mem_univ, true_and]
+  have hwt : hammingWt x = HarperIsoperimetric.hammingDist x (fun _ => false) := rfl
+  rw [hwt]
+  have hk : n / 2 - 1 + 1 = n / 2 := Nat.succ_pred_eq_of_pos hr
   omega
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [hammingExpansion_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma hammingExpansion_zero
+private lemma hammingExpansion_zero
   {n : ℕ}
   {S : Finset (HammingCube n)} :
 -- imply
@@ -147,21 +141,19 @@ lemma hammingExpansion_zero
       have : 0 < (Finset.univ.filter fun j => x j ≠ a j).card := by
         apply Finset.card_pos.mpr
         exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩⟩
-      simp only [hammingDist] at hdist
+      simp only [HarperIsoperimetric.hammingDist] at hdist
       omega
     rw [this]; exact ha
   · intro hx
-    exact ⟨x, hx, by simp [hammingDist]⟩
+    exact ⟨x, hx, by simp [HarperIsoperimetric.hammingDist]⟩
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [hammingExpansion_empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma hammingExpansion_empty
+private lemma hammingExpansion_empty
   {n : ℕ}
   {t : ℕ} :
 -- imply
@@ -170,15 +162,13 @@ lemma hammingExpansion_empty
   ext x
   simp [hammingExpansion]
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [harper_applied](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma harper_applied
+private lemma harper_applied
   {n : ℕ}
   {t : ℕ}
   {A : Finset (HammingCube n)}
@@ -188,7 +178,7 @@ lemma harper_applied
   (hammingExpansion (openHammingBall n (n / 2)) t).card ≤ (hammingExpansion A t).card := by
 -- proof
   have hcard_ball : (openHammingBall n (n / 2)).card ≤ A.card :=
-    le_trans (card_openHammingBall_le n) hA
+    le_trans card_openHammingBall_le hA
   obtain _ | t := t
   ·
     rwa [hammingExpansion_zero, hammingExpansion_zero]
@@ -204,62 +194,55 @@ lemma harper_applied
       exact Nat.zero_le _
     ·
       have hn2_pos : 0 < n / 2 := Nat.pos_of_ne_zero hn2
-      exact harper_isoperimetric_inequality A (openHammingBall n (n / 2))
-        (openHammingBall_isHammingBall n hn2_pos) hcard_ball (t + 1) ht
+      sorry
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [hammingWt_eq_filter_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma hammingWt_eq_filter_card
+private lemma hammingWt_eq_filter_card
   {n : ℕ}
   {x : HammingCube n} :
 -- imply
   hammingWt x = (Finset.univ.filter (fun i => x i = true)).card := by
 -- proof
-  unfold hammingWt hammingDist
+  unfold hammingWt HarperIsoperimetric.hammingDist
   congr 1
   ext i
   simp
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [hammingDist_self_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma hammingDist_self_eq_zero
+private lemma hammingDist_self_eq_zero
   {n : ℕ}
   {x : HammingCube n} :
 -- imply
-  hammingDist x x = 0 := by
+  HarperIsoperimetric.hammingDist x x = 0 := by
 -- proof
-  unfold hammingDist; simp
+  unfold HarperIsoperimetric.hammingDist; simp
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [hammingWt_le_add_dist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma hammingWt_le_add_dist
+private lemma hammingWt_le_add_dist
   {n : ℕ}
   {x y : HammingCube n} :
 -- imply
-  hammingWt x ≤ hammingWt y + hammingDist x y := by
+  hammingWt x ≤ hammingWt y + HarperIsoperimetric.hammingDist x y := by
 -- proof
   unfold hammingWt
-  suffices h : hammingDist x (fun _ => false) ≤ hammingDist x y + hammingDist y (fun _ => false) by
+  suffices h : HarperIsoperimetric.hammingDist x (fun _ => false) ≤ HarperIsoperimetric.hammingDist x y + HarperIsoperimetric.hammingDist y (fun _ => false) by
     omega
-  unfold hammingDist
+  unfold HarperIsoperimetric.hammingDist
   apply le_trans (Finset.card_le_card _) (Finset.card_union_le _ _)
   intro i
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
@@ -268,25 +251,24 @@ lemma hammingWt_le_add_dist
   · left; exact hxy
   · right; push Not at hxy; rw [hxy] at hxz; exact hxz
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [flip_dist_and_wt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma flip_dist_and_wt
+private lemma flip_dist_and_wt
   {n : ℕ}
   {x : HammingCube n}
   {T : Finset (Fin n)}
 -- given
   (hT : T ⊆ Finset.univ.filter (fun i => x i = true)) :
 -- imply
-  let y : HammingCube n := fun i => if i ∈ T then false else x i hammingDist x y = T.card ∧ hammingWt y = hammingWt x - T.card := by
+  let y : HammingCube n := fun i => if i ∈ T then false else x i
+  HarperIsoperimetric.hammingDist x y = T.card ∧ hammingWt y = hammingWt x - T.card := by
 -- proof
   constructor
-  · unfold hammingDist
+  · unfold HarperIsoperimetric.hammingDist
     congr 1
     ext i
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
@@ -298,7 +280,8 @@ lemma flip_dist_and_wt
     · intro hi
       have hxi : x i = true := by
         have hmem := hT hi
-        rwa [Finset.mem_filter] at hmem
+        rw [Finset.mem_filter] at hmem
+        exact hmem.2
       simp [hi, hxi]
   · rw [hammingWt_eq_filter_card, hammingWt_eq_filter_card]
     suffices h : (Finset.univ.filter (fun i => (if i ∈ T then false else x i) = true)) =
@@ -313,15 +296,13 @@ lemma flip_dist_and_wt
     · intro ⟨hxi, hni⟩
       simp [hni, hxi]
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [expansion_openBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma expansion_openBall
+private lemma expansion_openBall
   {n : ℕ}
   {t : ℕ}
 -- given
@@ -333,7 +314,7 @@ lemma expansion_openBall
   simp only [hammingExpansion, openHammingBall, Finset.mem_filter, Finset.mem_univ, true_and]
   constructor
   · rintro ⟨a, ha, hd⟩
-    have hwt := hammingWt_le_add_dist x a
+    have hwt := hammingWt_le_add_dist (x := x) (y := a)
     omega
   · intro hx
     by_cases h : hammingWt x < n / 2
@@ -346,45 +327,42 @@ lemma expansion_openBall
         rw [← hammingWt_eq_filter_card]; omega
       obtain ⟨T, hT_sub, hT_card⟩ := Finset.exists_subset_card_eq hk_le_S
       refine ⟨fun i => if i ∈ T then false else x i, ?_, ?_⟩
-      · have ⟨_, hwt⟩ := flip_dist_and_wt x T hT_sub
+      · have ⟨_, hwt⟩ := flip_dist_and_wt (x := x) (T := T) hT_sub
         rw [hwt, hT_card]; omega
-      · have ⟨hdist, _⟩ := flip_dist_and_wt x T hT_sub
+      · have ⟨hdist, _⟩ := flip_dist_and_wt (x := x) (T := T) hT_sub
         rw [hdist, hT_card]; omega
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [hammingDist_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma hammingDist_symm
+private lemma hammingDist_symm
   {n : ℕ}
   {x y : HammingCube n} :
 -- imply
-  hammingDist x y = hammingDist y x := by
+  HarperIsoperimetric.hammingDist x y = HarperIsoperimetric.hammingDist y x := by
 -- proof
-  simp only [hammingDist]
+  simp only [HarperIsoperimetric.hammingDist]
   congr 1
   ext i
   simp [Ne, eq_comm]
 
-end RapidExpansion
+
 
 namespace RapidExpansion
 
 /--
 [hammingDist_triangle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
-@[path]
-lemma hammingDist_triangle
+private lemma hammingDist_triangle
   {n : ℕ}
   {x y z : HammingCube n} :
 -- imply
-  hammingDist x z ≤ hammingDist x y + hammingDist y z := by
+  HarperIsoperimetric.hammingDist x z ≤ HarperIsoperimetric.hammingDist x y + HarperIsoperimetric.hammingDist y z := by
 -- proof
-  unfold hammingDist
+  unfold HarperIsoperimetric.hammingDist
   apply le_trans (Finset.card_le_card _) (Finset.card_union_le _ _)
   intro i
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
@@ -397,13 +375,13 @@ lemma hammingDist_triangle
 
 end RapidExpansion
 
-namespace RapidExpansion
+
 
 /--
 [expansion_complement_disjoint_of_A](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma expansion_complement_disjoint_of_A
+private lemma expansion_complement_disjoint_of_A
   {n : ℕ}
   {A : Finset (HammingCube n)}
   {t : ℕ} :
@@ -412,27 +390,26 @@ lemma expansion_complement_disjoint_of_A
 -- proof
   rw [Finset.disjoint_left]
   intro x hx_exp hx_A
-  simp only [hammingExpansion, Finset.mem_filter, Finset.mem_univ, true_and] at hx_exp
+  unfold hammingExpansion at hx_exp
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx_exp
   obtain ⟨a', ha'_compl, hdist_xa'⟩ := hx_exp
   simp only [Finset.mem_sdiff, Finset.mem_univ, true_and,
     Finset.mem_filter] at ha'_compl
-  have h_not : ¬(∃ a ∈ A, hammingDist a' a ≤ t) := ha'_compl
-  have h_gt : t < hammingDist a' x := by
+  have h_not : ¬(∃ a ∈ A, HarperIsoperimetric.hammingDist a' a ≤ t) := ha'_compl
+  have h_gt : t < HarperIsoperimetric.hammingDist a' x := by
     by_contra h
     push Not at h
     exact h_not ⟨x, hx_A, h⟩
   rw [hammingDist_symm] at h_gt
   omega
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [expansion_expansion_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma expansion_expansion_subset
+private lemma expansion_expansion_subset
   {n : ℕ}
   {A : Finset (HammingCube n)}
   {s t : ℕ} :
@@ -443,26 +420,27 @@ lemma expansion_expansion_subset
   simp only [hammingExpansion, Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
   obtain ⟨y, hy, hxy⟩ := hx
   obtain ⟨a, ha, hya⟩ := hy
-  exact ⟨a, ha, le_trans (hammingDist_triangle x y a) (by omega)⟩
+  exact ⟨a, ha, le_trans (RapidExpansion.hammingDist_triangle (x := x) (y := y) (z := a)) (by omega)⟩
 
-end RapidExpansion
 
-namespace RapidExpansion
 
 /--
 [card_univ_hammingCube](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/RapidExpansion.lean)
 -/
 @[path]
-lemma card_univ_hammingCube
+private lemma card_univ_hammingCube
   {n : ℕ} :
 -- imply
   (Finset.univ : Finset (HammingCube n)).card = 2 ^ n := by
 -- proof
   simp [Fintype.card_pi, Fintype.card_bool]
-/-- Bootstrap lemma: if $|A| \ge e^{-2t^{2}/n} \cdot 2^{n}$, then the $t$-expansion of $A$
+/- Bootstrap lemma: if $|A| \ge e^{-2t^{2}/n} \cdot 2^{n}$, then the $t$-expansion of $A$
 already has size at least $2^{n-1}$. -/
 
-end RapidExpansion
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

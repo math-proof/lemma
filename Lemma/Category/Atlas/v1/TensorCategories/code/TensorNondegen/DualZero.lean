@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.TensorCategories.code.TensorNondegen.DualZero
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.TensorCategories.code.TensorNondegen.DualZero
 open CategoryTheory MonoidalCategory Limits
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CategoryTheory
 
 /--
 [isZero_of_isZero_leftDual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorNondegen/DualZero.lean)
 -/
 @[path]
-lemma isZero_of_isZero_leftDual
+private lemma main
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -43,15 +44,18 @@ lemma isZero_of_isZero_leftDual
     _ = 0 ≫ (λ_ X).hom := by rw [hlambda_inv]
     _ = 0 := zero_comp
 
-end CategoryTheory
 
-namespace CategoryTheory
+/--
+[isZero_of_isZero_leftDual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorNondegen/DualZero.lean)
+-/
+public abbrev CategoryTheory.isZero_of_isZero_leftDual := @_root_.main
+
 
 /--
 [isZero_leftDual_of_isZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorNondegen/DualZero.lean)
 -/
 @[path]
-lemma isZero_leftDual_of_isZero
+private lemma isZero_leftDual_of_isZero_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -77,8 +81,8 @@ lemma isZero_leftDual_of_isZero
   have htri := ExactPairing.evaluation_coevaluation (ᘁX : C) X
   rw [h_whisker, comp_zero, comp_zero] at htri
   have hrho_inv : (ρ_ (ᘁX : C)).inv = 0 := by
-    calc (ρ_ (ᘁX : C)).inv
-      = (λ_ (ᘁX : C)).inv ≫ ((λ_ (ᘁX : C)).hom ≫ (ρ_ (ᘁX : C)).inv) := by
+    calc
+      (ρ_ (ᘁX : C)).inv = (λ_ (ᘁX : C)).inv ≫ ((λ_ (ᘁX : C)).hom ≫ (ρ_ (ᘁX : C)).inv) := by
         rw [Iso.inv_hom_id_assoc]
       _ = (λ_ (ᘁX : C)).inv ≫ 0 := by rw [htri]
       _ = 0 := comp_zero
@@ -86,13 +90,18 @@ lemma isZero_leftDual_of_isZero
     _ = 0 ≫ (ρ_ (ᘁX : C)).hom := by rw [hrho_inv]
     _ = 0 := zero_comp
 
-end CategoryTheory
+
+/--
+[isZero_leftDual_of_isZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorNondegen/DualZero.lean)
+-/
+public abbrev CategoryTheory.isZero_leftDual_of_isZero := @_root_.isZero_leftDual_of_isZero_path
+
 
 /--
 [isZero_of_isZero_rightDual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorNondegen/DualZero.lean)
 -/
 @[path]
-private lemma isZero_of_isZero_rightDual_eq
+private lemma isZero_of_isZero_rightDual_eq_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -107,11 +116,17 @@ private lemma isZero_of_isZero_rightDual_eq
 -- proof
   apply CategoryTheory.isZero_of_isZero_rightDual h
 
+
+/--
+[isZero_of_isZero_rightDual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorNondegen/DualZero.lean)
+-/
+public abbrev isZero_of_isZero_rightDual_eq := @_root_.isZero_of_isZero_rightDual_eq_path
+
 /--
 [isZero_rightDual_of_isZero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorNondegen/DualZero.lean)
 -/
 @[path]
-private lemma isZero_rightDual_of_isZero_eq
+private lemma isZero_rightDual_of_isZero_eq_path
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -128,3 +143,4 @@ private lemma isZero_rightDual_of_isZero_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

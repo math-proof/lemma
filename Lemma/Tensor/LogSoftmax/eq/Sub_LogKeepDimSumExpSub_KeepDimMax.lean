@@ -191,7 +191,7 @@ private lemma main
         have h_q := q.isLt
         simp [TakeInsertIdxEraseIdx.eq.Take] at h_q
         have h_r := r.isLt
-        have h_prod_insertIdx := ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength h
+        have h_prod_insertIdx := ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength h
         simp [h_prod_insertIdx] at h_r
         simp [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
         simp [GetRepeat.eq.Get_Mod.fin]

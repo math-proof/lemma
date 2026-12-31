@@ -1,31 +1,30 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.SheafificationProperties
+
+
 open CategoryTheory CategoryTheory.Limits TopCat Proposition15
 
 
-namespace Proposition15
 
 /--
 [sheafification_isLeftAdjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafificationProperties.lean)
 -/
 @[path]
-lemma sheafification_isLeftAdjoint
+private lemma sheafification_isLeftAdjoint
   {X : TopCat.{u}} :
 -- imply
   (presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).IsLeftAdjoint :=
 -- proof
   inferInstance
 
-end Proposition15
 
-namespace Proposition15
 
 /--
 [sheafification_universal_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafificationProperties.lean)
 -/
 @[path]
-lemma sheafification_universal_factorization
+private lemma sheafification_universal_factorization
   {C : Type u}
   [Category.{u} C]
   {J : GrothendieckTopology C}
@@ -40,15 +39,13 @@ lemma sheafification_universal_factorization
 -- proof
   toSheafify_sheafifyLift J η hQ
 
-end Proposition15
 
-namespace Proposition15
 
 /--
 [sheafification_universal_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafificationProperties.lean)
 -/
 @[path]
-lemma sheafification_universal_uniqueness
+private lemma sheafification_universal_uniqueness
   {C : Type u}
   [Category.{u} C]
   {J : GrothendieckTopology C}
@@ -65,15 +62,13 @@ lemma sheafification_universal_uniqueness
 -- proof
   sheafifyLift_unique J η hQ γ h
 
-end Proposition15
 
-namespace Proposition15
 
 /--
 [sheafification_iso_of_isSheaf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafificationProperties.lean)
 -/
 @[path]
-lemma sheafification_iso_of_isSheaf
+private lemma sheafification_iso_of_isSheaf
   {C : Type u}
   [Category.{u} C]
   {J : GrothendieckTopology C}
@@ -87,59 +82,51 @@ lemma sheafification_iso_of_isSheaf
 -- proof
   isIso_toSheafify J hP
 
-end Proposition15
 
-namespace Proposition15
 
 /--
 [sheafification_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafificationProperties.lean)
 -/
 @[path]
-lemma sheafification_exact
+private lemma sheafification_exact
   {X : TopCat.{u}} :
 -- imply
   (presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).PreservesHomology := by
 -- proof
   set F := presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}
-  have hfl : PreservesFiniteLimits F := inferInstance
-  have hpc : PreservesColimitsOfSize.{0, 0} F :=
+  haveI hfl : PreservesFiniteLimits F := inferInstance
+  haveI hpc : PreservesColimitsOfSize.{0, 0} F :=
     (sheafificationAdjunction (Opens.grothendieckTopology X)
       AddCommGrpCat.{u}).leftAdjoint_preservesColimits
-  have hfc : PreservesFiniteColimits F := hpc.preservesFiniteColimits
-  exact ((F.exact_tfae.out 3 2).mp
-    (show PreservesFiniteLimits F ∧ PreservesFiniteColimits F from ⟨hfl, hfc⟩))
+  haveI hfc : PreservesFiniteColimits F := hpc.preservesFiniteColimits
+  exact Functor.preservesHomologyOfExact (F := F)
 
-end Proposition15
 
-namespace Proposition15
 
 /--
 [stalkFunctor_preservesHomology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafificationProperties.lean)
 -/
 @[path]
-lemma stalkFunctor_preservesHomology
+private lemma stalkFunctor_preservesHomology
   {X : TopCat.{u}}
   {x : X} :
 -- imply
   (Sheaf.forget AddCommGrpCat.{u} X ⋙ Presheaf.stalkFunctor AddCommGrpCat.{u} x).PreservesHomology := by
 -- proof
   set F := Sheaf.forget AddCommGrpCat.{u} X ⋙ Presheaf.stalkFunctor AddCommGrpCat.{u} x
-  have hfl : PreservesFiniteLimits F := inferInstance
-  have hpc : PreservesColimitsOfSize.{0, 0} F :=
+  haveI hfl : PreservesFiniteLimits F := inferInstance
+  haveI hpc : PreservesColimitsOfSize.{0, 0} F :=
     (Adjunction.ofIsLeftAdjoint F).leftAdjoint_preservesColimits
-  have hfc : PreservesFiniteColimits F := hpc.preservesFiniteColimits
-  exact ((F.exact_tfae.out 3 2).mp
-    (show PreservesFiniteLimits F ∧ PreservesFiniteColimits F from ⟨hfl, hfc⟩))
+  haveI hfc : PreservesFiniteColimits F := hpc.preservesFiniteColimits
+  exact Functor.preservesHomologyOfExact (F := F)
 
-end Proposition15
 
-namespace Proposition15
 
 /--
 [exact_iff_stalkwise_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SheafificationProperties.lean)
 -/
 @[path]
-lemma exact_iff_stalkwise_exact
+private lemma exact_iff_stalkwise_exact
   {X : TopCat.{u}}
   {S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{u} X)} :
 -- imply
@@ -147,7 +134,10 @@ lemma exact_iff_stalkwise_exact
 -- proof
   TopCat.Sheaf.exact_iff_stalkFunctor_map_exact S
 
-end Proposition15
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

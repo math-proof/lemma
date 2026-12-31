@@ -36,9 +36,9 @@ private lemma main
       ·
         simp
         rw [Append_Append.eq.AppendAppend]
-        apply Append.of.Eq
+        apply Append.Eq
         rw [ZipWith__Append.eq.AppendZipWithS]
-        apply Append.of.Eq
+        apply Append.Eq
         simp
     ·
       rfl
@@ -73,9 +73,9 @@ private lemma ndarray
       ·
         simp
         rw [Append_Append.eq.AppendAppend]
-        apply Append.of.Eq
+        apply Append.Eq
         rw [ZipWith__Append.eq.AppendZipWithS]
-        apply Append.of.Eq
+        apply Append.Eq
         simp
     ·
       rfl

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TriHexPeriodicDual
+import all Def.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part2
+import all Def.StatisticalMechanics.Code.FK.TriHexPeriodicDual.Part3
+import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part12
 public import Def.StatisticalMechanics.Code.FK.TriHexPeriodicPlaneEmbedding.Part2
 open Set SimpleGraph
 

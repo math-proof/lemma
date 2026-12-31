@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.PascalCurves.Part2
 open Polynomial in
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [irreducible_dvd_or_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma irreducible_dvd_or_coprime
+private lemma irreducible_dvd_or_coprime
   [CommRing R]
   [IsBezout R]
   {Q : R}
@@ -24,7 +27,7 @@ lemma irreducible_dvd_or_coprime
 [irreducible_dvd_of_not_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma irreducible_dvd_of_not_coprime
+private lemma irreducible_dvd_of_not_coprime
   [CommRing R]
   [IsBezout R]
   {Q P : R}
@@ -40,7 +43,7 @@ lemma irreducible_dvd_of_not_coprime
 [irreducible_dvd_iff_not_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma irreducible_dvd_iff_not_coprime
+private lemma irreducible_dvd_iff_not_coprime
   [CommRing R]
   [IsBezout R]
   {Q P : R}
@@ -55,7 +58,7 @@ lemma irreducible_dvd_iff_not_coprime
 [irreducible_dvd_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma irreducible_dvd_mul
+private lemma irreducible_dvd_mul
   [CommRing R]
   [IsBezout R]
   {Q a b : R}
@@ -74,7 +77,7 @@ lemma irreducible_dvd_mul
 [natDegree_mul_three_linear_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma natDegree_mul_three_linear_le
+private lemma natDegree_mul_three_linear_le
   [CommRing R]
   {L₁ L₃ L₅ : Polynomial R}
 -- given
@@ -94,7 +97,7 @@ lemma natDegree_mul_three_linear_le
 [pascal_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma pascal_theorem
+private lemma pascal_theorem
   [Field k]
   {Q : Polynomial k}
   {F G : Polynomial k}
@@ -107,13 +110,13 @@ lemma pascal_theorem
 -- imply
   Q ∣ (F - G) :=
 -- proof
-  (irreducible_dvd_or_coprime hQ (F - G)).resolve_right h_not_coprime
+  (irreducible_dvd_or_coprime (P := F - G) hQ).resolve_right h_not_coprime
 
 /--
 [pascal_collinearity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma pascal_collinearity
+private lemma pascal_collinearity
   [Field k]
   {Q F G : Polynomial k}
 -- given
@@ -134,7 +137,7 @@ lemma pascal_collinearity
 [pascal_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma pascal_full
+private lemma pascal_full
   [Field k]
   {Q : Polynomial k}
   {L₁ L₂ L₃ L₄ L₅ L₆ : Polynomial k}
@@ -153,7 +156,7 @@ lemma pascal_full
   Q ∣ (L₁ * L₃ * L₅ - L₂ * L₄ * L₆) ∧ ((L₁ * L₃ * L₅ - L₂ * L₄ * L₆) /ₘ Q).natDegree ≤ 1 := by
 -- proof
   refine ⟨?_, ?_⟩
-  · exact (irreducible_dvd_or_coprime hQ _).resolve_right h_not_coprime
+  · exact (irreducible_dvd_or_coprime (P := L₁ * L₃ * L₅ - L₂ * L₄ * L₆) hQ).resolve_right h_not_coprime
   · rw [Polynomial.natDegree_divByMonic _ hQm, hQd]
     have hFG : (L₁ * L₃ * L₅ - L₂ * L₄ * L₆).natDegree ≤ 3 :=
       (Polynomial.natDegree_sub_le _ _).trans
@@ -165,7 +168,7 @@ lemma pascal_full
 [krullDimLE_one_of_ringKrullDim_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma krullDimLE_one_of_ringKrullDim_eq_one
+private lemma krullDimLE_one_of_ringKrullDim_eq_one
   [CommRing A]
 -- given
   (hdim : ringKrullDim A = 1) :
@@ -180,7 +183,7 @@ lemma krullDimLE_one_of_ringKrullDim_eq_one
 [dim_one_prime_is_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma dim_one_prime_is_maximal
+private lemma dim_one_prime_is_maximal
   [CommRing A]
   [IsDomain A]
   {p : Ideal A}
@@ -198,7 +201,7 @@ lemma dim_one_prime_is_maximal
 [dim_one_proper_closed_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
 -/
 @[path]
-lemma dim_one_proper_closed_finite
+private lemma dim_one_proper_closed_finite
   [CommRing A]
   [IsDomain A]
   [IsNoetherianRing A]

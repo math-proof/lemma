@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.RealAnalysis.code.Integration.Fourier
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.RealAnalysis.code.Integration.Fourier
 open Integration
 open MeasureTheory Real Filter Set intervalIntegral Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Integration
 
 /--
 [riemann_lebesgue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/Integration/Fourier.lean)
 -/
 @[path]
-lemma riemann_lebesgue
+private lemma main
   {f : ℝ → ℝ}
 -- given
   (hf : ContDiffOn ℝ 1 f (Set.Icc (-Real.pi) Real.pi)) :
@@ -32,7 +33,7 @@ lemma riemann_lebesgue
   ·
     set C := ‖f Real.pi‖ + ‖f (-Real.pi)‖ + ∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖
     suffices h : Tendsto (fun n : ℕ => ∫ x in (-Real.pi)..Real.pi, f x * Real.sin (↑n * x))
-      atTop (nhds 0) by
+        atTop (nhds 0) by
       have h2 := h.const_mul (1 / Real.pi)
       simp only [mul_zero] at h2; exact h2
     apply squeeze_zero_norm (a := fun n : ℕ => C / ↑n)
@@ -68,44 +69,44 @@ lemma riemann_lebesgue
           rw [Real.norm_eq_abs]; exact Real.abs_cos_le_one _
         have ibp := hf_ac.integral_mul_deriv_eq_deriv_mul hg_ac
         have hrw : ∫ x in (-Real.pi)..Real.pi, f x * Real.sin (↑n * x) =
-          ∫ x in (-Real.pi)..Real.pi, f x * deriv g x := by
+            ∫ x in (-Real.pi)..Real.pi, f x * deriv g x := by
           congr 1; ext x; rw [hg_deriv]
         rw [hrw, ibp]
         calc ‖f Real.pi * g Real.pi - f (-Real.pi) * g (-Real.pi) -
-          ∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖
-          ≤ ‖f Real.pi * g Real.pi‖ + ‖f (-Real.pi) * g (-Real.pi)‖ +
-            ‖∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖ := by
-            calc _ ≤ ‖f Real.pi * g Real.pi - f (-Real.pi) * g (-Real.pi)‖ +
-              ‖∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖ := norm_sub_le _ _
-              _ ≤ _ := by gcongr; exact norm_sub_le _ _
+                ∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖
+            ≤ ‖f Real.pi * g Real.pi‖ + ‖f (-Real.pi) * g (-Real.pi)‖ +
+              ‖∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖ := by
+              calc _ ≤ ‖f Real.pi * g Real.pi - f (-Real.pi) * g (-Real.pi)‖ +
+                  ‖∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖ := norm_sub_le _ _
+                _ ≤ _ := by gcongr; exact norm_sub_le _ _
           _ ≤ ‖f Real.pi‖ / ↑n + ‖f (-Real.pi)‖ / ↑n +
-            (∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖) / ↑n := by
-            gcongr
-            · calc ‖f Real.pi * g Real.pi‖ = ‖f Real.pi‖ * ‖g Real.pi‖ := norm_mul _ _
-              _ ≤ ‖f Real.pi‖ * (1 / ↑n) := by gcongr; exact hg_bound _
-              _ = ‖f Real.pi‖ / ↑n := by ring
-            · calc ‖f (-Real.pi) * g (-Real.pi)‖ =
-              ‖f (-Real.pi)‖ * ‖g (-Real.pi)‖ := norm_mul _ _
-              _ ≤ ‖f (-Real.pi)‖ * (1 / ↑n) := by gcongr; exact hg_bound _
-              _ = ‖f (-Real.pi)‖ / ↑n := by ring
-            · calc ‖∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖
-              ≤ ∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖ * (1 / ↑n) := (by
-                apply intervalIntegral.norm_integral_le_of_norm_le hpi
-                · filter_upwards with x; intro _
-                  calc ‖deriv f x * g x‖ = ‖deriv f x‖ * ‖g x‖ := norm_mul _ _
-                    _ ≤ ‖deriv f x‖ * (1 / ↑n) := by gcongr; exact hg_bound _
-                · exact hf_deriv_int.norm.mul_const _)
-              _ = (∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖) * (1 / ↑n) :=
-                intervalIntegral.integral_mul_const _ _
-              _ = (∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖) / ↑n := by ring
+              (∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖) / ↑n := by
+              gcongr
+              · calc ‖f Real.pi * g Real.pi‖ = ‖f Real.pi‖ * ‖g Real.pi‖ := norm_mul _ _
+                  _ ≤ ‖f Real.pi‖ * (1 / ↑n) := by gcongr; exact hg_bound _
+                  _ = ‖f Real.pi‖ / ↑n := by ring
+              · calc ‖f (-Real.pi) * g (-Real.pi)‖ =
+                      ‖f (-Real.pi)‖ * ‖g (-Real.pi)‖ := norm_mul _ _
+                  _ ≤ ‖f (-Real.pi)‖ * (1 / ↑n) := by gcongr; exact hg_bound _
+                  _ = ‖f (-Real.pi)‖ / ↑n := by ring
+              · calc ‖∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖
+                    ≤ ∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖ * (1 / ↑n) := by
+                      apply intervalIntegral.norm_integral_le_of_norm_le hpi
+                      · filter_upwards with x; intro _
+                        calc ‖deriv f x * g x‖ = ‖deriv f x‖ * ‖g x‖ := norm_mul _ _
+                          _ ≤ ‖deriv f x‖ * (1 / ↑n) := by gcongr; exact hg_bound _
+                      · exact hf_deriv_int.norm.mul_const _
+                  _ = (∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖) * (1 / ↑n) :=
+                      intervalIntegral.integral_mul_const _ _
+                  _ = (∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖) / ↑n := by ring
           _ = C / ↑n := by ring
     · have : Tendsto (fun n : ℕ => C * (1 / (↑n : ℝ))) atTop (nhds (C * 0)) :=
-      tendsto_one_div_atTop_nhds_zero_nat.const_mul C
+        tendsto_one_div_atTop_nhds_zero_nat.const_mul C
       simp only [mul_zero, mul_one_div] at this; exact this
   ·
     set C := ‖f Real.pi‖ + ‖f (-Real.pi)‖ + ∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖
     suffices h : Tendsto (fun n : ℕ => ∫ x in (-Real.pi)..Real.pi, f x * Real.cos (↑n * x))
-      atTop (nhds 0) by
+        atTop (nhds 0) by
       have h2 := h.const_mul (1 / Real.pi)
       simp only [mul_zero] at h2; exact h2
     apply squeeze_zero_norm' (a := fun n : ℕ => C / ↑n)
@@ -114,6 +115,7 @@ lemma riemann_lebesgue
       have hn' : 0 < n := Nat.lt_of_lt_of_le Nat.zero_lt_one hn
       have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn'
       have hn_ne : (n : ℝ) ≠ 0 := ne_of_gt hn_pos
+
       let g := fun x : ℝ => Real.sin (↑n * x) / (↑n : ℝ)
       have hg_deriv : deriv g = fun x => Real.cos (↑n * x) := by
         ext x
@@ -136,34 +138,35 @@ lemma riemann_lebesgue
         simp only [g, norm_div, Real.norm_natCast]
         apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg n)
         rw [Real.norm_eq_abs]; exact Real.abs_sin_le_one _
+
       have hg_pi : g Real.pi = 0 := by
         simp [g, Real.sin_nat_mul_pi]
       have hg_neg_pi : g (-Real.pi) = 0 := by
         simp [g, Real.sin_nat_mul_pi, mul_neg]
       have ibp := hf_ac.integral_mul_deriv_eq_deriv_mul hg_ac
       have hrw : ∫ x in (-Real.pi)..Real.pi, f x * Real.cos (↑n * x) =
-        ∫ x in (-Real.pi)..Real.pi, f x * deriv g x := by
+          ∫ x in (-Real.pi)..Real.pi, f x * deriv g x := by
         congr 1; ext x; rw [hg_deriv]
       rw [hrw, ibp, hg_pi, hg_neg_pi]
       simp only [mul_zero, sub_zero, zero_sub, norm_neg]
+
       calc ‖∫ x in (-Real.pi)..Real.pi, deriv f x * g x‖
-        ≤ ∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖ * (1 / ↑n) := (by
-          apply intervalIntegral.norm_integral_le_of_norm_le hpi
-          · filter_upwards with x; intro _
-            calc ‖deriv f x * g x‖ = ‖deriv f x‖ * ‖g x‖ := norm_mul _ _
-              _ ≤ ‖deriv f x‖ * (1 / ↑n) := by gcongr; exact hg_bound _
-          · exact hf_deriv_int.norm.mul_const _)
+          ≤ ∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖ * (1 / ↑n) := by
+            apply intervalIntegral.norm_integral_le_of_norm_le hpi
+            · filter_upwards with x; intro _
+              calc ‖deriv f x * g x‖ = ‖deriv f x‖ * ‖g x‖ := norm_mul _ _
+                _ ≤ ‖deriv f x‖ * (1 / ↑n) := by gcongr; exact hg_bound _
+            · exact hf_deriv_int.norm.mul_const _
         _ = (∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖) * (1 / ↑n) :=
-          intervalIntegral.integral_mul_const _ _
+            intervalIntegral.integral_mul_const _ _
         _ = (∫ x in (-Real.pi)..Real.pi, ‖deriv f x‖) / ↑n := by ring
         _ ≤ C / ↑n := by
-          apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg n)
-          linarith [norm_nonneg (f Real.pi), norm_nonneg (f (-Real.pi))]
+            apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg n)
+            linarith [norm_nonneg (f Real.pi), norm_nonneg (f (-Real.pi))]
     · have : Tendsto (fun n : ℕ => C * (1 / (↑n : ℝ))) atTop (nhds (C * 0)) :=
-      tendsto_one_div_atTop_nhds_zero_nat.const_mul C
+        tendsto_one_div_atTop_nhds_zero_nat.const_mul C
       simp only [mul_zero, mul_one_div] at this; exact this
-
-end Integration
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

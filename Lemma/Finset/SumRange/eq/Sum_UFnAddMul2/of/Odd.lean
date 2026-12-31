@@ -38,7 +38,7 @@ private lemma main
           rw [Int.toNat_of_nonneg hba] at this
           omega
         else
-          rw [EqToNat_0.of.Lt_0 (by omega : b - a < 0)] at this
+          rw [EqToNat_0.Lt_0 (by omega : b - a < 0)] at this
           omega
     ·
       intro ⟨hle, hlt⟩

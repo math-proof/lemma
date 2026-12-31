@@ -3,7 +3,7 @@ import Lemma.Nat.Add.is.Eq
 import Lemma.Int.FDiv.eq.FloorDiv
 import Lemma.Int.CoeAdd.eq.AddCoeS
 import Lemma.Rat.DivAdd.eq.Add1Div.of.Ne_0
-import Lemma.Int.NeCoeS.of.Ne
+import Lemma.Int.Ne.Ne
 import Lemma.Rat.FloorAdd1.eq.Add1Floor
 open Int Nat Rat
 
@@ -27,7 +27,7 @@ private lemma main
     repeat rw [FDiv.eq.FloorDiv (α := ℚ)]
     rw [CoeAdd.eq.AddCoeS]
     rw [Add.comm]
-    have h := NeCoeS.of.Ne (R := ℚ) h
+    have h := Ne.Ne (R := ℚ) h
     rw [DivAdd.eq.Add1Div.of.Ne_0 h]
     rw [FloorAdd1.eq.Add1Floor]
     rw [MulAdd.eq.AddMulS]

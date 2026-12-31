@@ -2,12 +2,15 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.RingTheory.DedekindDomain.ElementDifferent
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [elementDifferent_of_adjoin_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DedekindDomain/ElementDifferent.lean)
 -/
 @[path]
-lemma elementDifferent_of_adjoin_eq_top
+private lemma elementDifferent_of_adjoin_eq_top
   [CommRing A] [Field K] [CommRing B] [Field L] [Algebra A B] [Algebra B L] [Algebra K L]
   {α : B}
 -- given
@@ -24,7 +27,7 @@ lemma elementDifferent_of_adjoin_eq_top
 [elementDifferent_of_adjoin_ne_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DedekindDomain/ElementDifferent.lean)
 -/
 @[path]
-lemma elementDifferent_of_adjoin_ne_top
+private lemma elementDifferent_of_adjoin_ne_top
   [CommRing A] [Field K] [CommRing B] [Field L] [Algebra A B] [Algebra B L] [Algebra K L]
   {α : B}
 -- given
@@ -40,7 +43,7 @@ lemma elementDifferent_of_adjoin_ne_top
 [elementDifferent_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DedekindDomain/ElementDifferent.lean)
 -/
 @[path]
-lemma elementDifferent_eq_zero_iff
+private lemma elementDifferent_eq_zero_iff
   [CommRing A] [Field K] [CommRing B] [Field L] [Algebra A B] [Algebra B L] [Algebra K L]
   {α : B} :
 -- imply
@@ -58,7 +61,7 @@ lemma elementDifferent_eq_zero_iff
 [elementDifferent_mem_differentIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DedekindDomain/ElementDifferent.lean)
 -/
 @[path]
-lemma elementDifferent_mem_differentIdeal
+private lemma elementDifferent_mem_differentIdeal
   [CommRing A] [Field K] [CommRing B] [Field L] [Algebra A B] [Algebra B L] [Algebra K L] [Algebra A K] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L] [IsDomain A] [IsFractionRing A K] [FiniteDimensional K L] [Algebra.IsSeparable K L] [IsIntegralClosure B A L] [IsFractionRing B L] [IsIntegrallyClosed A] [IsDedekindDomain B] [Module.IsTorsionFree A B]
   {α : B}
 -- given
@@ -66,14 +69,14 @@ lemma elementDifferent_mem_differentIdeal
 -- imply
   elementDifferent A K L α ∈ differentIdeal A B := by
 -- proof
-  rw [elementDifferent_of_adjoin_eq_top A K L α hα]
+  rw [elementDifferent_of_adjoin_eq_top (A := A) (K := K) (L := L) (α := α) hα]
   exact aeval_derivative_mem_differentIdeal A K L α hα
 
 /--
 [differentIdeal_eq_span_derivative_of_adjoin_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DedekindDomain/ElementDifferent.lean)
 -/
 @[path]
-lemma differentIdeal_eq_span_derivative_of_adjoin_eq_top
+private lemma differentIdeal_eq_span_derivative_of_adjoin_eq_top
   [CommRing A] [Field K] [CommRing B] [Field L] [Algebra A B] [Algebra B L] [Algebra K L] [Algebra A K] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L] [IsDomain A] [IsFractionRing A K] [FiniteDimensional K L] [Algebra.IsSeparable K L] [IsIntegralClosure B A L] [IsFractionRing B L] [IsIntegrallyClosed A] [IsDedekindDomain B] [Module.IsTorsionFree A B]
   {α : B}
 -- given

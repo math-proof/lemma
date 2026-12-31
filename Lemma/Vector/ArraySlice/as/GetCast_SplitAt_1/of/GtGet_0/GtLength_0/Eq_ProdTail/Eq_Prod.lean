@@ -20,7 +20,7 @@ private lemma main
   (v : List.Vector α m) :
 -- imply
   let h := congrArg (List.Vector α) h_m
-  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
+  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   v.array_slice (i * n) n ≃ ((cast h v).splitAt 1)[i] := by
 -- proof
   intro h h_i'
@@ -45,7 +45,7 @@ private lemma Fun
   (v : Fin m → α) :
 -- imply
   let h := congrArg (fun k => Fin k → α) h_m
-  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
+  have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   SEq (Vector := fun k => Fin k → α) (v.array_slice (i * n) n) ((cast h v).splitAt 1)[i] := by
 -- proof
   intro h h_i'

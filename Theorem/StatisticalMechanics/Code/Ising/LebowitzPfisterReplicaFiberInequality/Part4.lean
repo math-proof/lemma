@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterFiveCurrentPairing.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
 public import Theorem.StatisticalMechanics.Code.Sharpness.GhostCurrentRep
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part4
@@ -208,7 +211,7 @@ theorem lpReplicaMatchingDisconn_le_of_profileOrbit
       exact summable_finset_sum_apply Finset.univ (rr i) fun j _ => hrr i j
   rw [hswapL, hswapR]
   apply Summable.tsum_le_tsum
-  · simpa only [l, rr, o, Si, T] using horbit
+  · exact horbit
   · exact summable_finset_sum_apply Finset.univ
       (fun i q => ∑ j : I, l i j q) fun i _ =>
         summable_finset_sum_apply Finset.univ (l i) fun j _ => hl i j

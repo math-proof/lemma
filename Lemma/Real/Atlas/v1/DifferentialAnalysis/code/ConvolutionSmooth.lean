@@ -1,19 +1,20 @@
-import Syntax.Order.Sup
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.DifferentialAnalysis.code.ConvolutionSmooth
+module
+public import Syntax.Order.Sup
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.DifferentialAnalysis.code.ConvolutionSmooth
 open MeasureTheory Filter Topology Function Set TestFunctions ContinuousLinearMap ConvolutionSmooth
 open scoped ZeroAtInfty Convolution SchwartzMap ContDiff
 open ContinuousLinearMap
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ConvolutionSmooth
 
 /--
 [hasFDerivAt_convolution_bdd_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
 -/
 @[path]
-lemma hasFDerivAt_convolution_bdd_schwartz
+private lemma main
   {n : ℕ}
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -36,11 +37,12 @@ lemma hasFDerivAt_convolution_bdd_schwartz
     obtain ⟨M, hM⟩ := hv_bdd
     exact ⟨max M 0, le_max_right _ _, fun x => (hM ⟨x, rfl⟩).trans (le_max_left _ _)⟩
   have hLM : 0 ≤ ‖L‖ * M := mul_nonneg L.opNorm_nonneg hM_pos
+
   set p := (volume : Measure E).integrablePower
   have peetre_bound : ∀ (V : Type _) [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (f : 𝓢(E, V)), ∃ Cf, 0 ≤ Cf ∧
-    (∀ x ∈ Metric.ball x₀ 1, ∀ t : E, ‖(f : E → V) (x - t)‖ ≤ Cf / (1 + ‖t‖) ^ p) ∧
-    Integrable (fun t : E => Cf / (1 + ‖t‖) ^ p) volume := by
+      (f : 𝓢(E, V)), ∃ Cf, 0 ≤ Cf ∧
+      (∀ x ∈ Metric.ball x₀ 1, ∀ t : E, ‖(f : E → V) (x - t)‖ ≤ Cf / (1 + ‖t‖) ^ p) ∧
+      Integrable (fun t : E => Cf / (1 + ‖t‖) ^ p) volume := by
     intro V _ _ f
     set Sf := (2 : ℝ) ^ p *
       ((Finset.Iic (p, (0 : ℕ))).sup fun m => SchwartzMap.seminorm ℝ m.1 m.2) f
@@ -66,42 +68,42 @@ lemma hasFDerivAt_convolution_bdd_schwartz
         linarith
       rw [le_div_iff₀ ht_pos]
       calc ‖(f : E → V) (x - t)‖ * (1 + ‖t‖) ^ p
-        ≤ (Sf / (1 + ‖x - t‖) ^ p) * ((1 + ‖x - t‖) ^ p * (2 + ‖x₀‖) ^ p) := by
-          apply mul_le_mul
-          · rw [le_div_iff₀ hxt_pos, mul_comm]; exact hSf (x - t)
-          · rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity)
-            (h1.trans (mul_le_mul_of_nonneg_left h2 (by positivity))) p
-          · positivity
-          · exact div_nonneg hSf_nn hxt_pos.le
+          ≤ (Sf / (1 + ‖x - t‖) ^ p) * ((1 + ‖x - t‖) ^ p * (2 + ‖x₀‖) ^ p) := by
+            apply mul_le_mul
+            · rw [le_div_iff₀ hxt_pos, mul_comm]; exact hSf (x - t)
+            · rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity)
+                (h1.trans (mul_le_mul_of_nonneg_left h2 (by positivity))) p
+            · positivity
+            · exact div_nonneg hSf_nn hxt_pos.le
         _ = Sf * (2 + ‖x₀‖) ^ p := by field_simp
     · exact ((Measure.integrable_pow_neg_integrablePower volume).congr
-      (ae_of_all _ fun t => by
-        simp only [p]; rw [Real.rpow_neg (by positivity : (0:ℝ) ≤ 1 + ‖t‖),
-          Real.rpow_natCast])).const_mul _
+        (ae_of_all _ fun t => by
+          simp only [p]; rw [Real.rpow_neg (by positivity : (0:ℝ) ≤ 1 + ‖t‖),
+            Real.rpow_natCast])).const_mul _
   obtain ⟨C₀, hC₀_nn, hC₀_bd, hC₀_int⟩ := peetre_bound F ψ
   obtain ⟨C₁, hC₁_nn, hC₁_bd, hC₁_int⟩ := peetre_bound (E →L[ℝ] F) ψ'
   apply hasFDerivAt_integral_of_dominated_of_fderiv_le (Metric.ball_mem_nhds x₀ one_pos)
   · exact Eventually.of_forall fun x =>
-    hv_cont.aestronglyMeasurable.convolution_integrand_snd L ψ.continuous.aestronglyMeasurable x
+      hv_cont.aestronglyMeasurable.convolution_integrand_snd L ψ.continuous.aestronglyMeasurable x
   · exact (hC₀_int.const_mul (‖L‖ * M)).mono'
-    (hv_cont.aestronglyMeasurable.convolution_integrand_snd L ψ.continuous.aestronglyMeasurable x₀)
-    (ae_of_all _ fun t => by
-      calc ‖L (v t) ((ψ : E → F) (x₀ - t))‖
-        ≤ ‖L‖ * ‖v t‖ * ‖(ψ : E → F) (x₀ - t)‖ := L.le_opNorm₂ _ _
-        _ ≤ ‖L‖ * M * ‖(ψ : E → F) (x₀ - t)‖ := by gcongr; exact hM t
-        _ ≤ ‖L‖ * M * (C₀ / (1 + ‖t‖) ^ p) := by
-          gcongr; exact hC₀_bd x₀ (Metric.mem_ball_self one_pos) t)
+      (hv_cont.aestronglyMeasurable.convolution_integrand_snd L ψ.continuous.aestronglyMeasurable x₀)
+      (ae_of_all _ fun t => by
+        calc ‖L (v t) ((ψ : E → F) (x₀ - t))‖
+            ≤ ‖L‖ * ‖v t‖ * ‖(ψ : E → F) (x₀ - t)‖ := L.le_opNorm₂ _ _
+          _ ≤ ‖L‖ * M * ‖(ψ : E → F) (x₀ - t)‖ := by gcongr; exact hM t
+          _ ≤ ‖L‖ * M * (C₀ / (1 + ‖t‖) ^ p) := by
+              gcongr; exact hC₀_bd x₀ (Metric.mem_ball_self one_pos) t)
   · exact hv_cont.aestronglyMeasurable.convolution_integrand_snd L'
-    ψ'.continuous.aestronglyMeasurable x₀
+      ψ'.continuous.aestronglyMeasurable x₀
   · filter_upwards with t x hx
     have fderiv_eq := (SchwartzMap.fderivCLM_apply ℝ ψ (x - t)).symm
     calc ‖L' (v t) (fderiv ℝ (ψ : E → F) (x - t))‖
-      = ‖(L (v t)).comp (fderiv ℝ (ψ : E → F) (x - t))‖ := rfl
+        = ‖(L (v t)).comp (fderiv ℝ (ψ : E → F) (x - t))‖ := rfl
       _ ≤ ‖L (v t)‖ * ‖fderiv ℝ (ψ : E → F) (x - t)‖ := opNorm_comp_le _ _
       _ ≤ (‖L‖ * M) * ‖(ψ' : E → E →L[ℝ] F) (x - t)‖ := by
-        rw [fderiv_eq]; gcongr
-        calc ‖L (v t)‖ ≤ ‖L‖ * ‖v t‖ := L.le_opNorm _
-          _ ≤ ‖L‖ * M := by gcongr; exact hM t
+          rw [fderiv_eq]; gcongr
+          calc ‖L (v t)‖ ≤ ‖L‖ * ‖v t‖ := L.le_opNorm _
+            _ ≤ ‖L‖ * M := by gcongr; exact hM t
       _ ≤ (‖L‖ * M) * (C₁ / (1 + ‖t‖) ^ p) := by gcongr; exact hC₁_bd x hx t
       _ = ‖L‖ * M * (C₁ / (1 + ‖t‖) ^ p) := by ring
   · exact (hC₁_int.const_mul (‖L‖ * M)).congr (ae_of_all _ fun t => by ring)
@@ -112,15 +114,18 @@ lemma hasFDerivAt_convolution_bdd_schwartz
         |>.congr_fderiv (by ext; simp))
 set_option maxHeartbeats 800000
 
-end ConvolutionSmooth
 
-namespace ConvolutionSmooth
+/--
+[hasFDerivAt_convolution_bdd_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
+-/
+public abbrev ConvolutionSmooth.hasFDerivAt_convolution_bdd_schwartz := @_root_.main
+
 
 /--
 [contDiff_convolution_bdd_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
 -/
 @[path]
-lemma contDiff_convolution_bdd_schwartz
+private lemma contDiff_convolution_bdd_schwartz_path
   {n : ℕ}
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -144,24 +149,32 @@ lemma contDiff_convolution_bdd_schwartz
     simp only [Nat.cast_add, Nat.cast_one] at *
     rw [contDiff_succ_iff_hasFDerivAt]
     let E := EuclideanSpace ℝ (Fin n)
+
     let ψ' : 𝓢(E, E →L[ℝ] F) := SchwartzMap.fderivCLM ℝ E F ψ
     refine ⟨fun x₀ => (v ⋆[L.precompR E] (ψ' : E → E →L[ℝ] F)) x₀, ?_, ?_⟩
     ·
-      exact ih (L.precompR E) ψ'
+      exact ih (L := L.precompR E) (ψ := ψ')
     ·
       intro x₀
-      have key := hasFDerivAt_convolution_bdd_schwartz L v hv_bdd hv_cont ψ x₀
+      have key := main (L := L) (v := v) (ψ := ψ) (x₀ := x₀) hv_bdd hv_cont
+
+
       convert key using 1
+      have hψ' : ⇑ψ' = (fun y => fderiv ℝ (⇑ψ) y) := rfl
+      rw [hψ']
 
-end ConvolutionSmooth
 
-namespace ConvolutionSmooth
+/--
+[contDiff_convolution_bdd_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
+-/
+public abbrev ConvolutionSmooth.contDiff_convolution_bdd_schwartz := @_root_.contDiff_convolution_bdd_schwartz_path
+
 
 /--
 [convolution_c0_schwartz_contDiff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
 -/
 @[path]
-lemma convolution_c0_schwartz_contDiff
+private lemma convolution_c0_schwartz_contDiff_path
   {n : ℕ}
   {v : C₀(EuclideanSpace ℝ (Fin n), ℂ)}
   {ψ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -169,19 +182,23 @@ lemma convolution_c0_schwartz_contDiff
 -- imply
   ContDiff ℝ k (c0ConvSchwartz v ψ) :=
 -- proof
-  contDiff_convolution_bdd_schwartz mulBilin (v : EuclideanSpace ℝ (Fin n) → ℂ)
+  contDiff_convolution_bdd_schwartz_path (L := mulBilin)
+    (v := (v : EuclideanSpace ℝ (Fin n) → ℂ))
     ⟨‖v.toBCF‖, by rintro _ ⟨x, rfl⟩; exact v.toBCF.norm_coe_le_norm x⟩
-    v.continuous ψ k
+    v.continuous (ψ := ψ) (k := k)
 
-end ConvolutionSmooth
 
-namespace ConvolutionSmooth
+/--
+[convolution_c0_schwartz_contDiff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
+-/
+public abbrev ConvolutionSmooth.convolution_c0_schwartz_contDiff := @_root_.convolution_c0_schwartz_contDiff_path
+
 
 /--
 [tendsto_sub_cocompact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
 -/
 @[path]
-lemma tendsto_sub_cocompact
+private lemma tendsto_sub_cocompact_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [ProperSpace E]
@@ -191,15 +208,18 @@ lemma tendsto_sub_cocompact
 -- proof
   (Homeomorph.subRight t).isClosedEmbedding.tendsto_cocompact
 
-end ConvolutionSmooth
 
-namespace ConvolutionSmooth
+/--
+[tendsto_sub_cocompact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
+-/
+public abbrev ConvolutionSmooth.tendsto_sub_cocompact := @_root_.tendsto_sub_cocompact_path
+
 
 /--
 [tendsto_convolution_bdd_schwartz_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
 -/
 @[path]
-lemma tendsto_convolution_bdd_schwartz_zero
+private lemma tendsto_convolution_bdd_schwartz_zero_path
   {n : ℕ}
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -226,26 +246,29 @@ lemma tendsto_convolution_bdd_schwartz_zero
   · apply Eventually.of_forall; intro x
     apply Eventually.of_forall; intro t
     calc ‖L.flip ((ψ : E → F) t) (v (x - t))‖
-      ≤ ‖L.flip‖ * ‖(ψ : E → F) t‖ * ‖v (x - t)‖ := L.flip.le_opNorm₂ _ _
+        ≤ ‖L.flip‖ * ‖(ψ : E → F) t‖ * ‖v (x - t)‖ := L.flip.le_opNorm₂ _ _
       _ ≤ ‖L.flip‖ * ‖(ψ : E → F) t‖ * M := by gcongr; exact hM ⟨x - t, rfl⟩
       _ = ‖L.flip‖ * M * ‖(ψ : E → F) t‖ := by ring
   · exact (ψ.integrable.norm).const_mul _
   · apply Eventually.of_forall; intro t
     have hv_sub : Tendsto (fun x => v (x - t)) (cocompact E) (𝓝 0) :=
-      hv_zero.comp (tendsto_sub_cocompact t)
+      hv_zero.comp (tendsto_sub_cocompact_path (t := t))
     rw [← map_zero (L.flip ((ψ : E → F) t))]
     exact (L.flip ((ψ : E → F) t)).continuous.continuousAt.tendsto.comp hv_sub
 set_option maxHeartbeats 1600000
 
-end ConvolutionSmooth
 
-namespace ConvolutionSmooth
+/--
+[tendsto_convolution_bdd_schwartz_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
+-/
+public abbrev ConvolutionSmooth.tendsto_convolution_bdd_schwartz_zero := @_root_.tendsto_convolution_bdd_schwartz_zero_path
+
 
 /--
 [iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
 -/
 @[path]
-lemma iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty
+private lemma iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty_path
   {n : ℕ}
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -267,35 +290,41 @@ lemma iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty
   | zero =>
     simp only [iteratedFDeriv_zero_eq_comp, comp_apply]
     rw [show (fun x => ‖(continuousMultilinearCurryFin0 ℝ E G).symm
-      ((v ⋆[L] (ψ : E → F)) x)‖) =
+        ((v ⋆[L] (ψ : E → F)) x)‖) =
       (fun x => ‖(v ⋆[L] (ψ : E → F)) x‖) from by
         ext x; simp]
     exact tendsto_zero_iff_norm_tendsto_zero.mp
-      (tendsto_convolution_bdd_schwartz_zero L v hv_bdd hv_cont hv_zero ψ)
+      (tendsto_convolution_bdd_schwartz_zero_path (L := L) (v := v) hv_bdd hv_cont hv_zero
+        (ψ := ψ))
   | succ m ih =>
+
     have norm_eq : ∀ x : E, ‖iteratedFDeriv ℝ (m + 1) (v ⋆[L] (ψ : E → F)) x‖ =
-      ‖iteratedFDeriv ℝ m (fderiv ℝ (v ⋆[L] (ψ : E → F))) x‖ :=
+        ‖iteratedFDeriv ℝ m (fderiv ℝ (v ⋆[L] (ψ : E → F))) x‖ :=
       fun x => norm_iteratedFDeriv_fderiv.symm
     simp_rw [norm_eq]
+
     let ψ' : 𝓢(E, E →L[ℝ] F) := SchwartzMap.fderivCLM ℝ E F ψ
     have hfderiv : fderiv ℝ (v ⋆[L] (ψ : E → F)) =
-      (v ⋆[L.precompR E] (ψ' : E → E →L[ℝ] F)) := by
+        (v ⋆[L.precompR E] (ψ' : E → E →L[ℝ] F)) := by
       ext x
-      have hfd := hasFDerivAt_convolution_bdd_schwartz L v hv_bdd hv_cont ψ x
+      have hfd := main (L := L) (v := v) (ψ := ψ) (x₀ := x) hv_bdd hv_cont
       rw [hfd.fderiv]
       congr
     simp_rw [hfderiv]
-    exact ih (L.precompR E) ψ'
+    exact ih (L := L.precompR E) (ψ := ψ')
 
-end ConvolutionSmooth
 
-namespace ConvolutionSmooth
+/--
+[iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
+-/
+public abbrev ConvolutionSmooth.iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty := @_root_.iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty_path
+
 
 /--
 [convolution_c0_schwartz_iteratedFDeriv_zeroAtInfty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ConvolutionSmooth.lean)
 -/
 @[path]
-lemma convolution_c0_schwartz_iteratedFDeriv_zeroAtInfty
+private lemma convolution_c0_schwartz_iteratedFDeriv_zeroAtInfty_path
   {n : ℕ}
   {v : C₀(EuclideanSpace ℝ (Fin n), ℂ)}
   {ψ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -303,14 +332,13 @@ lemma convolution_c0_schwartz_iteratedFDeriv_zeroAtInfty
 -- imply
   Tendsto (fun x => ‖iteratedFDeriv ℝ m (c0ConvSchwartz v ψ) x‖) (cocompact (EuclideanSpace ℝ (Fin n))) (𝓝 0) :=
 -- proof
-  iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty mulBilin
-    (v : EuclideanSpace ℝ (Fin n) → ℂ)
+  iteratedFDeriv_convolution_bdd_schwartz_zeroAtInfty_path (L := mulBilin)
+    (v := (v : EuclideanSpace ℝ (Fin n) → ℂ))
     ⟨‖v.toBCF‖, by rintro _ ⟨x, rfl⟩; exact v.toBCF.norm_coe_le_norm x⟩
     v.continuous
     v.zero_at_infty'
-    ψ m
-end ConvolutionSmooth
-
+    (ψ := ψ) (m := m)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

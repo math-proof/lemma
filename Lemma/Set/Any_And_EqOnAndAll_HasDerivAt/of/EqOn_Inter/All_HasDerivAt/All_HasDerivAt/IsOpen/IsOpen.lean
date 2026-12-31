@@ -1,50 +1,13 @@
 import Mathlib
-import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.ODE.MaximalSolution.Part2
+
 
 open Set
 open Filter Function Metric Set
 open scoped NNReal Topology
+open ODE.MaximalSolutionWanted (OdeMaximalCandidate OdeMaximalSolutionOn)
 
-
-/--
-[MaximalSolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
--/
-@[path]
-lemma hasDerivAt_piecewise_union_of_eqOn
--- given
-  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {v : ℝ → E → E} {x y : ℝ → E} {I J : Set ℝ}
-  (hI : IsOpen I)
-  (hJ : IsOpen J)
-  (hx : ∀ t ∈ I, HasDerivAt x (v t (x t)) t)
-  (hy : ∀ t ∈ J, HasDerivAt y (v t (y t)) t)
-  (hxy : EqOn x y (I ∩ J)) :
--- imply
-  ∃ z : ℝ → E, EqOn z x I ∧ EqOn z y J ∧ ∀ t ∈ I ∪ J, HasDerivAt z (v t (z t)) t := by
--- proof
-  classical
-  refine ⟨I.piecewise x y, Set.piecewise_eqOn I x y, ?_, ?_⟩
-  · intro t ht
-    by_cases htI : t ∈ I
-    · simp [Set.piecewise, htI, hxy ⟨htI, ht⟩]
-    · simp [Set.piecewise, htI]
-  intro t ht
-  by_cases htI : t ∈ I
-  · have heq : I.piecewise x y =ᶠ[𝓝 t] x := by
-    filter_upwards [hI.mem_nhds htI] with u hu
-    simp [Set.piecewise, hu]
-    simpa [Set.piecewise, htI] using (hx t htI).congr_of_eventuallyEq heq
-  · have htJ : t ∈ J := ht.resolve_left htI
-    have heq : I.piecewise x y =ᶠ[𝓝 t] y := by
-      filter_upwards [hJ.mem_nhds htJ] with u hu
-      by_cases huI : u ∈ I
-      · simp [Set.piecewise, huI, hxy ⟨huI, hu⟩]
-      · simp [Set.piecewise, huI]
-    simpa [Set.piecewise, htI] using (hy t htJ).congr_of_eventuallyEq heq
-
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalLocalFlow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -146,9 +109,7 @@ private lemma odeMaximalLocalFlow
     nth_rw 1 [← hα]
     rw [ODE.FunSpace.compProj_of_mem ht', ODE.FunSpace.next_apply]
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalLocalUnique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -180,9 +141,7 @@ private lemma odeMaximalLocalUnique
     exact ⟨hy.hasDerivAt u hu, hus, hy.graph_mem u hu⟩
   · exact heq
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalUniqueOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -225,9 +184,7 @@ private lemma odeMaximalUniqueOn
   have huA : (⟨u, hu⟩ : D) ∈ A := by rw [hAuniv]; trivial
   exact huA
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalSolutionOnGlue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -256,9 +213,7 @@ private lemma odeMaximalSolutionOnGlue
     · simpa only [hzx hu] using hx.graph_mem u hu
     · simpa only [hzy hu] using hy.graph_mem u hu
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalCandidateNonempty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -285,9 +240,7 @@ private lemma odeMaximalCandidateNonempty
     mem_domain := by simp [hε]
     initial := hx₀ }⟩
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalGreatestCandidate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -347,9 +300,7 @@ private lemma odeMaximalGreatestCandidate
     mem_domain := hsubset c₀ c₀.mem_domain
     initial := (hxeq c₀ c₀.mem_domain).trans c₀.initial }, hsubset⟩
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalNoRightCluster](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -398,9 +349,7 @@ private lemma odeMaximalNoRightCluster
   have hvM : u n + ε / 2 ∈ m.I := hc (Or.inr hvJ)
   linarith [hb _ hvM]
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalNoLeftCluster](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -449,9 +398,7 @@ private lemma odeMaximalNoLeftCluster
   have hvM : u n - ε / 2 ∈ m.I := hc (Or.inr hvJ)
   linarith [hb _ hvM]
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalExitRight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -469,9 +416,8 @@ private lemma odeMaximalExitRight
   (K : Set (ℝ × E)) (hK : IsCompact K) (hKU : K ⊆ U) :
   ∃ c ∈ m.I, ∀ t ∈ m.I, c ≤ t → (t, m.x t) ∉ K := by
   classical
-  by_cases hbd : sup[t : ℝ | t ∈ m.I] t < ∞
-  · simp only [Set.image_id', Set.ofPred_mem_eq] at hbd
-    let b := sSup m.I
+  by_cases hbd : BddAbove m.I
+  · let b := sSup m.I
     have hb : ∀ t ∈ m.I, t ≤ b := fun t ht ↦ le_csSup hbd ht
     by_contra hno
     push Not at hno
@@ -497,15 +443,13 @@ private lemma odeMaximalExitRight
     · exact hKU hpK
   · have hproj : IsCompact (Prod.fst '' K) := hK.image continuous_fst
     obtain ⟨B, hB⟩ := hproj.bddAbove
-    rw [Set.image_id', Set.ofPred_mem_eq, not_bddAbove_iff] at hbd
+    rw [not_bddAbove_iff] at hbd
     obtain ⟨c, hc, hBc⟩ := hbd B
     refine ⟨c, hc, fun t ht hct htK ↦ ?_⟩
     have htB : t ≤ B := hB ⟨(t, m.x t), htK, rfl⟩
     linarith
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalExitLeft](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -556,9 +500,7 @@ private lemma odeMaximalExitLeft
     have hBt : B ≤ t := hB ⟨(t, m.x t), htK, rfl⟩
     linarith
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [odeMaximalGlobalNotBddAbove](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
@@ -571,9 +513,8 @@ private lemma odeMaximalGlobalNotBddAbove
   (m : OdeMaximalCandidate Set.univ (Function.uncurry f) t₀ x₀)
   (hmax : ∀ c : OdeMaximalCandidate Set.univ (Function.uncurry f) t₀ x₀,
     c.I ⊆ m.I) :
-  ¬ (sup[t : ℝ | t ∈ m.I] t < ∞) := by
+  ¬BddAbove m.I := by
   intro hbounded
-  simp only [Set.image_id', Set.ofPred_mem_eq] at hbounded
   let b := sSup m.I
   have hb : ∀ t ∈ m.I, t ≤ b := fun t ht ↦ le_csSup hbounded ht
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp
@@ -676,15 +617,13 @@ private lemma odeMaximalGlobalNotBddAbove
   · simpa only [Function.comp_apply] using hut.prodMk_nhds hy
   · trivial
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [MaximalSolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
 -/
 @[path]
-lemma ode_global_exists_of_global_lipschitz
+private lemma ode_global_exists_of_global_lipschitz
 -- given
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   (f : ℝ → E → E)
@@ -757,10 +696,10 @@ lemma ode_global_exists_of_global_lipschitz
   have hall : ∀ t : ℝ, t ∈ m.I ∪ J := by
     intro t
     by_cases ht : t₀ ≤ t
-    · rw [Set.image_id', Set.ofPred_mem_eq, not_bddAbove_iff] at hmUnbounded
+    · rw [not_bddAbove_iff] at hmUnbounded
       obtain ⟨u, hu, htu⟩ := hmUnbounded t
       exact Or.inl (m.solution.ordConnected.out m.mem_domain hu ⟨ht, htu.le⟩)
-    · rw [Set.image_id', Set.ofPred_mem_eq, not_bddAbove_iff] at hmrUnbounded
+    · rw [not_bddAbove_iff] at hmrUnbounded
       obtain ⟨u, hu, htu⟩ := hmrUnbounded (-t)
       have hnegu : -u ∈ J := by
         change -(-u) ∈ mr.I
@@ -776,15 +715,13 @@ lemma ode_global_exists_of_global_lipschitz
   · exact fun t ↦ ⟨hzderiv t, trivial⟩
   · exact hw.1.trans hzinitial.symm
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
-namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 /--
 [MaximalSolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
 -/
 @[path]
-lemma ode_maximal_solution_exit_compact
+private lemma ode_maximal_solution_exit_compact
 -- given
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   (U : Set (ℝ × E))
@@ -815,8 +752,13 @@ lemma ode_maximal_solution_exit_compact
     exact ⟨odeMaximalExitRight hU hf hlip m hmax K hK hKU,
       odeMaximalExitLeft hU hf hlip m hmax K hK hKU⟩
 
-end MathlibExt.Analysis.ODE.MaximalSolutionWanted
 
 
+-- created on 2026-10-10
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-10
+-- updated on 2026-10-26
 -- created on 2026-10-10
 -- updated on 2026-10-26

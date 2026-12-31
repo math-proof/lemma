@@ -3,13 +3,11 @@ import Initialize.Tactic.Attr.Basic
 open scoped Asymptotics
 
 
-namespace Chebyshev
-
 /--
 [primeCounting_sub_theta_div_log_isLittleO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/Chebyshev.lean)
 -/
 @[path]
-lemma primeCounting_sub_theta_div_log_isLittleO
+private lemma primeCounting_sub_theta_div_log_isLittleO
   :
 -- imply
   (fun x : ℝ => (Nat.primeCounting ⌊x⌋₊ : ℝ) - Chebyshev.theta x / Real.log x)
@@ -26,15 +24,11 @@ lemma primeCounting_sub_theta_div_log_isLittleO
     field
   exact Chebyshev.primeCounting_sub_theta_div_log_isBigO.trans_isLittleO haux
 
-end Chebyshev
-
-namespace Chebyshev
-
 /--
 [primeCounting_isEquivalent_of_theta_isEquivalent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/Chebyshev.lean)
 -/
 @[path]
-lemma primeCounting_isEquivalent_of_theta_isEquivalent
+private lemma primeCounting_isEquivalent_of_theta_isEquivalent
 -- given
   (h : Chebyshev.theta ~[Filter.atTop] fun x : ℝ => x) :
 -- imply
@@ -51,15 +45,11 @@ lemma primeCounting_isEquivalent_of_theta_isEquivalent
   refine hadd.congr_left ?_
   exact Filter.Eventually.of_forall fun x => sub_add_cancel _ _
 
-end Chebyshev
-
-namespace Chebyshev
-
 /--
 [theta_isEquivalent_of_primeCounting_isEquivalent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/Chebyshev.lean)
 -/
 @[path]
-lemma theta_isEquivalent_of_primeCounting_isEquivalent
+private lemma theta_isEquivalent_of_primeCounting_isEquivalent
 -- given
   (h : (fun x : ℝ => (Nat.primeCounting ⌊x⌋₊ : ℝ)) ~[Filter.atTop] (fun x : ℝ => x / Real.log x)) :
 -- imply
@@ -91,15 +81,11 @@ lemma theta_isEquivalent_of_primeCounting_isEquivalent
   rw [sub_mul, div_mul_cancel₀ _ hx]
   abel
 
-end Chebyshev
-
-namespace Chebyshev
-
 /--
 [primeCounting_isEquivalent_iff_theta_isEquivalent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/Chebyshev.lean)
 -/
 @[path]
-lemma primeCounting_isEquivalent_iff_theta_isEquivalent
+private lemma primeCounting_isEquivalent_iff_theta_isEquivalent
   :
 -- imply
   ((fun x : ℝ => (Nat.primeCounting ⌊x⌋₊ : ℝ))
@@ -108,8 +94,6 @@ lemma primeCounting_isEquivalent_iff_theta_isEquivalent
 -- proof
   ⟨theta_isEquivalent_of_primeCounting_isEquivalent,
     primeCounting_isEquivalent_of_theta_isEquivalent⟩
-
-end Chebyshev
 
 
 -- created on 2026-10-20

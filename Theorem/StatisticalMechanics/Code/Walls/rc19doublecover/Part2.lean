@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc18nonmono
+import all Def.StatisticalMechanics.Code.Walls.rc10core
+import all Def.StatisticalMechanics.Code.Walls.rc19doublecover
 public import Theorem.StatisticalMechanics.Code.Walls.rc18nonmono.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerButterflyStep
 public import Def.StatisticalMechanics.Code.Walls.rc19doublecover

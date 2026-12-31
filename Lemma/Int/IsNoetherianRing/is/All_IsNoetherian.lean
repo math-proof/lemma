@@ -2,8 +2,6 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 
 
-namespace NoetherianModules
-
 /--
 [noetherian_iff_fg_modules_noetherian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/NoetherianModules.lean)
 -/
@@ -21,9 +19,7 @@ private lemma noetherian_iff_fg_modules_noetherian
     have : IsNoetherian R R := h R
     exact isNoetherianRing_iff.mpr this
 
-end NoetherianModules
 
-namespace NoetherianModules
 
 /--
 [finitePresentation_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/NoetherianModules.lean)
@@ -53,7 +49,7 @@ private lemma finitePresentation_iff
       rw [show e c = Finsupp.equivFunOnFinite.symm c from rfl]
       rw [Finsupp.linearCombination_apply]
       rw [Finsupp.sum_fintype]
-      · simp [Finsupp.equivFunOnFinite, hc]
+      · simpa only [Finsupp.coe_equivFunOnFinite_symm] using hc
       · intro i; simp
     have hφ_ker : (LinearMap.ker φ).FG :=
       Module.FinitePresentation.fg_ker φ hφ_surj
@@ -61,9 +57,7 @@ private lemma finitePresentation_iff
   · intro ⟨n, f, hf_surj, hf_ker⟩
     exact Module.finitePresentation_of_surjective f hf_surj hf_ker
 
-end NoetherianModules
 
-namespace NoetherianModules
 
 /--
 [fg_module_finitely_presented](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/NoetherianModules.lean)
@@ -81,9 +75,7 @@ private lemma fg_module_finitely_presented
 -- proof
   Module.finitePresentation_of_finite R M
 
-end NoetherianModules
 
-namespace NoetherianModules
 
 /--
 [noetherian_ring_iff_acc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/NoetherianModules.lean)
@@ -95,11 +87,10 @@ private lemma noetherian_ring_iff_acc
 -- imply
   IsNoetherianRing R ↔ ∀ f : ℕ →o Ideal R, ∃ n, ∀ m, n ≤ m → f n = f m := by
 -- proof
-  rwa [isNoetherianRing_iff]
+  rw [isNoetherianRing_iff]
+  exact monotone_stabilizes_iff_noetherian.symm
 
-end NoetherianModules
 
-namespace NoetherianModules
 
 /--
 [surjective_hom_fg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/NoetherianModules.lean)
@@ -123,13 +114,18 @@ private lemma surjective_hom_fg
   · intro hN hker
     rw [Module.finite_def]
     have h1 : (Submodule.map f ⊤).FG := by
-      rwa [Submodule.map_top, LinearMap.range_eq_top.mpr hf]
+      rwa [Submodule.map_top, LinearMap.range_eq_top.mpr hf, ← Module.finite_def]
     have h2 : (⊤ ⊓ LinearMap.ker f).FG := by
       rwa [top_inf_eq]
     exact Submodule.fg_of_fg_map_of_fg_inf_ker f h1 h2
 
-end NoetherianModules
 
 
+-- created on 2026-10-23
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-23
+-- updated on 2026-10-26
 -- created on 2026-10-23
 -- updated on 2026-10-26

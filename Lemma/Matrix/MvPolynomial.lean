@@ -5,7 +5,10 @@ open Polynomial
 open Matrix
 
 
-namespace Matrix
+open Matrix
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [det_one_add_vecMulVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MvPolynomial.lean)
@@ -19,9 +22,6 @@ private lemma det_one_add_vecMulVec {n R : Type*} [Fintype n] [DecidableEq n] [C
     simp [vecMulVec, mul_apply, replicateCol, replicateRow]]
   exact det_one_add_replicateCol_mul_replicateRow u v
 
-end Matrix
-
-namespace Matrix
 
 /--
 [exists_det_add_smul_vecMulVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MvPolynomial.lean)
@@ -80,7 +80,7 @@ private lemma exists_det_add_smul_vecMulVec {n K : Type*}
       change D + t • vecMulVec (Pi.single i (u i)) v =
         updateRow D i (D i + (t * u i) • v)
       ext j k
-      simp only [add_apply, smul_apply, vecMulVec_apply]
+      simp only [Matrix.add_apply, Matrix.smul_apply, vecMulVec_apply]
       by_cases hji : j = i
       · subst j
         rw [updateRow_self]
@@ -96,15 +96,12 @@ private lemma exists_det_add_smul_vecMulVec {n K : Type*}
     rw [det_updateRow_smul]
     ring
 
-end Matrix
-
-namespace Matrix
 
 /--
 [det_add_smul_vecMulVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MvPolynomial.lean)
 -/
 @[path]
-lemma det_add_smul_vecMulVec
+private lemma det_add_smul_vecMulVec
   [Fintype n] [DecidableEq n] [Field K]
   {B : Matrix n n K}
   {u v : n → K}
@@ -119,15 +116,12 @@ lemma det_add_smul_vecMulVec
   rw [hc, h1]
   ring
 
-end Matrix
-
-namespace Matrix
 
 /--
 [coeff_one_det_add_X_smul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MvPolynomial.lean)
 -/
 @[path]
-lemma coeff_one_det_add_X_smul
+private lemma coeff_one_det_add_X_smul
   [Fintype n] [DecidableEq n] [CommRing R]
   {B A : Matrix n n R} :
 -- imply
@@ -211,15 +205,12 @@ lemma coeff_one_det_add_X_smul
     simp
   · simp [hji]
 
-end Matrix
-
-namespace Matrix
 
 /--
 [detLinear_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MvPolynomial.lean)
 -/
 @[path]
-lemma detLinear_add
+private lemma detLinear_add
   [Fintype n] [DecidableEq n] [CommRing R]
   {B A C : Matrix n n R} :
 -- imply
@@ -230,15 +221,12 @@ lemma detLinear_add
     det_updateRow_add]
   exact Finset.sum_add_distrib
 
-end Matrix
-
-namespace Matrix
 
 /--
 [detLinear_smul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MvPolynomial.lean)
 -/
 @[path]
-lemma detLinear_smul
+private lemma detLinear_smul
   [Fintype n] [DecidableEq n] [CommRing R]
   {B A : Matrix n n R}
   {a : R} :
@@ -251,8 +239,6 @@ lemma detLinear_smul
   intro i hi
   rw [← det_updateRow_smul B i a (fun j ↦ A i j)]
   congr
-
-end Matrix
 
 
 -- created on 2026-10-20

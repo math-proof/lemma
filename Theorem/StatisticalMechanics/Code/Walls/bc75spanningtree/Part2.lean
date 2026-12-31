@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc67supervertex
+import all Def.StatisticalMechanics.Code.Walls.bc75spanningtree.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc74disjointforest.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.OpenSpanningForestClose.Part4
@@ -36,6 +38,7 @@ theorem bc75_arm_adjacent_hub {ω : ConfigSpace (Sym2 (Site d))} {L R : ℕ}
     (hane : bc75_collapseFiber ω L R c a = a) (hay : a ≠ y) :
     (bc75_fiberQuot ω L R c).Adj y a := by
   obtain ⟨b, hbbox, hadj⟩ := hinc
+  rw [bc75_fiberQuot, bc72_quotGraph_adj]
   refine ⟨hay.symm, b, a, ?_, hane, hadj⟩
   exact bc75_collapseFiber_eq hy hbbox
 
@@ -45,7 +48,7 @@ theorem bc75_fiberQuot_adj_iff {ω : ConfigSpace (Sym2 (Site d))} {L R : ℕ}
     (bc75_fiberQuot ω L R c).Adj u v ↔
       u ≠ v ∧ ∃ p q, bc75_collapseFiber ω L R c p = u ∧
         bc75_collapseFiber ω L R c q = v ∧ (openSubgraph d ω).Adj p q :=
-  Iff.rfl
+  bc72_quotGraph_adj _ _ u v
 
 
 theorem bc75_gnCut_of_doubleInduce {ω : ConfigSpace (Sym2 (Site d))} {L R : ℕ}

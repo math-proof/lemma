@@ -1,4 +1,4 @@
-import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength
+import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength
 import Lemma.List.InsertIdx.eq.Append_Cons_Drop.GeLength
 import Lemma.List.TakeInsertIdxEraseIdx.eq.Take
 import Lemma.Real.GtExp_0
@@ -29,7 +29,7 @@ private lemma main
     intro i
     simp [DataKeepdim.eq.Cast_FlattenMapSplitAtCast_Data (d := ⟨d, h_d⟩)]
     have h_prod : (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) = s.prod := by
-      rw [ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength h_d]
+      rw [ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength h_d]
       rw [TakeInsertIdxEraseIdx.eq.Take]
       simp [Mul_ProdDrop_Add_1.eq.ProdDrop.of.GtLength h_d]
     rw [GetCast.eq.Get.of.Eq.fin h_prod]
@@ -59,7 +59,7 @@ private lemma main
         ·
           have h_q := q.isLt
           have h_r := r.isLt
-          simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength h_d] at ⊢ h_r
+          simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength h_d] at ⊢ h_r
           simp [TakeInsertIdxEraseIdx.eq.Take] at h_q
           have := GetFlatten_AddMul.eq.Get.fin
             (((exp X).data.splitAt (d + 1)).getSlice ⟨↑↑i, ↑(s.take (d + 1)).prod, ↑s[d]⟩)

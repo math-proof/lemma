@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.AlgebraicGeometryI.code.AdjunctionSheaf
+
+
 open KaehlerDifferential Module
 open scoped TensorProduct
 
@@ -9,7 +11,7 @@ open scoped TensorProduct
 [conormal_ker_eq_ideal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
 @[path]
-lemma conormal_ker_eq_ideal
+private lemma conormal_ker_eq_ideal
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -28,7 +30,7 @@ lemma conormal_ker_eq_ideal
 [conormal_ker_eq_ideal_cotangent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
 @[path]
-lemma conormal_ker_eq_ideal_cotangent
+private lemma conormal_ker_eq_ideal_cotangent
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -48,7 +50,7 @@ lemma conormal_ker_eq_ideal_cotangent
 [quotient_algebraMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
 @[path]
-lemma quotient_algebraMap_surjective
+private lemma quotient_algebraMap_surjective
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -61,13 +63,14 @@ lemma quotient_algebraMap_surjective
 -- imply
   Function.Surjective (algebraMap R (R ⧸ I)) := by
 -- proof
-  rwa [Ideal.Quotient.algebraMap_eq]
+  rw [Ideal.Quotient.algebraMap_eq]
+  exact Ideal.Quotient.mk_surjective
 
 /--
 [conormal_exact_sequence_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
 @[path]
-lemma conormal_exact_sequence_quotient
+private lemma conormal_exact_sequence_quotient
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -78,13 +81,14 @@ lemma conormal_exact_sequence_quotient
   Function.Exact (KaehlerDifferential.kerCotangentToTensor k R (R ⧸ I)) (KaehlerDifferential.mapBaseChange k R (R ⧸ I)) := by
 -- proof
   apply KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange
-  rwa [Ideal.Quotient.algebraMap_eq]
+  rw [Ideal.Quotient.algebraMap_eq]
+  exact Ideal.Quotient.mk_surjective
 
 /--
 [conormal_mapBaseChange_surjective_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
 @[path]
-lemma conormal_mapBaseChange_surjective_quotient
+private lemma conormal_mapBaseChange_surjective_quotient
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -95,13 +99,14 @@ lemma conormal_mapBaseChange_surjective_quotient
   Function.Surjective (KaehlerDifferential.mapBaseChange k R (R ⧸ I)) := by
 -- proof
   apply KaehlerDifferential.mapBaseChange_surjective
-  rwa [Ideal.Quotient.algebraMap_eq]
+  rw [Ideal.Quotient.algebraMap_eq]
+  exact Ideal.Quotient.mk_surjective
 
 /--
 [conormal_map_surjective_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
 @[path]
-lemma conormal_map_surjective_quotient
+private lemma conormal_map_surjective_quotient
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -117,7 +122,7 @@ lemma conormal_map_surjective_quotient
 [cotangent_first_exact_sequence_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
 @[path]
-lemma cotangent_first_exact_sequence_quotient
+private lemma cotangent_first_exact_sequence_quotient
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -134,8 +139,7 @@ variable (k : Type*) [Field k]
 /--
 [kahler_mvpoly_rank_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma kahler_mvpoly_rank_two
+private lemma kahler_mvpoly_rank_two
   {k : Type*}
   [Field k] :
 -- imply
@@ -147,8 +151,7 @@ lemma kahler_mvpoly_rank_two
 /--
 [kahler_mvpoly_rank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma kahler_mvpoly_rank
+private lemma kahler_mvpoly_rank
   {k : Type*}
   [Field k]
   {n : ℕ} :
@@ -161,8 +164,7 @@ lemma kahler_mvpoly_rank
 /--
 [kahler_mvpoly_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma kahler_mvpoly_free
+private lemma kahler_mvpoly_free
   {k : Type*}
   [Field k]
   {n : ℕ} :
@@ -174,8 +176,7 @@ lemma kahler_mvpoly_free
 /--
 [conormal_exact_mvpoly_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_exact_mvpoly_quotient
+private lemma conormal_exact_mvpoly_quotient
   {k : Type*}
   [Field k]
   {I : Ideal (MvPolynomial (Fin 2) k)} :
@@ -183,13 +184,13 @@ lemma conormal_exact_mvpoly_quotient
   Function.Exact (KaehlerDifferential.kerCotangentToTensor k (MvPolynomial (Fin 2) k) (MvPolynomial (Fin 2) k ⧸ I)) (KaehlerDifferential.mapBaseChange k (MvPolynomial (Fin 2) k) (MvPolynomial (Fin 2) k ⧸ I)) := by
 -- proof
   apply KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange
-  rwa [Ideal.Quotient.algebraMap_eq]
+  rw [Ideal.Quotient.algebraMap_eq]
+  exact Ideal.Quotient.mk_surjective
 
 /--
 [conormal_surj_mvpoly_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_surj_mvpoly_quotient
+private lemma conormal_surj_mvpoly_quotient
   {k : Type*}
   [Field k]
   {I : Ideal (MvPolynomial (Fin 2) k)} :
@@ -197,13 +198,13 @@ lemma conormal_surj_mvpoly_quotient
   Function.Surjective (KaehlerDifferential.mapBaseChange k (MvPolynomial (Fin 2) k) (MvPolynomial (Fin 2) k ⧸ I)) := by
 -- proof
   apply KaehlerDifferential.mapBaseChange_surjective
-  rwa [Ideal.Quotient.algebraMap_eq]
+  rw [Ideal.Quotient.algebraMap_eq]
+  exact Ideal.Quotient.mk_surjective
 
 /--
 [conormal_exact_mvpoly_quotient_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_exact_mvpoly_quotient_general
+private lemma conormal_exact_mvpoly_quotient_general
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -212,26 +213,25 @@ lemma conormal_exact_mvpoly_quotient_general
   Function.Exact (KaehlerDifferential.kerCotangentToTensor k (MvPolynomial (Fin n) k) (MvPolynomial (Fin n) k ⧸ I)) (KaehlerDifferential.mapBaseChange k (MvPolynomial (Fin n) k) (MvPolynomial (Fin n) k ⧸ I)) := by
 -- proof
   apply KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange
-  rwa [Ideal.Quotient.algebraMap_eq]
+  rw [Ideal.Quotient.algebraMap_eq]
+  exact Ideal.Quotient.mk_surjective
 end PolynomialQuotient
 section NumericalAdjunction
 
 /--
 [adjunction_formula_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma adjunction_formula_int
+private lemma adjunction_formula_int
   {d : ℤ} :
 -- imply
   d * (d - 3) = (d - 1) * (d - 2) - 2 := by
 -- proof
-ring
+  ring
 
 /--
 [adjunction_formula_genus_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma adjunction_formula_genus_degree
+private lemma adjunction_formula_genus_degree
   {d : ℕ}
 -- given
   (hd : 3 ≤ d) :
@@ -244,8 +244,7 @@ lemma adjunction_formula_genus_degree
 /--
 [adjunction_formula_numerical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma adjunction_formula_numerical
+private lemma adjunction_formula_numerical
   {d : ℕ} :
 -- imply
   (d : ℤ) * (d - 3) = 2 * (((d : ℤ) - 1) * ((d : ℤ) - 2) / 2) - 2 := by
@@ -262,8 +261,7 @@ section ConormalRankBridge
 /--
 [finrank_le_of_surjective_lm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma finrank_le_of_surjective_lm
+private lemma finrank_le_of_surjective_lm
   [CommRing R]
   [Nontrivial R]
   [AddCommGroup M]
@@ -287,8 +285,7 @@ variable (k : Type*) [Field k]
 /--
 [conormal_basechange_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_basechange_finrank
+private lemma conormal_basechange_finrank
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -304,8 +301,7 @@ lemma conormal_basechange_finrank
 /--
 [conormal_rank_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_rank_bound
+private lemma conormal_rank_bound
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -317,22 +313,23 @@ lemma conormal_rank_bound
   have hsurj : Function.Surjective
     (KaehlerDifferential.mapBaseChange k (MvPolynomial (Fin n) k) (MvPolynomial (Fin n) k ⧸ I)) := by
     apply KaehlerDifferential.mapBaseChange_surjective
-    rwa [Ideal.Quotient.algebraMap_eq]
+    rw [Ideal.Quotient.algebraMap_eq]
+    exact Ideal.Quotient.mk_surjective
   haveI : Module.Finite (MvPolynomial (Fin n) k ⧸ I)
     ((MvPolynomial (Fin n) k ⧸ I) ⊗[MvPolynomial (Fin n) k] Ω[MvPolynomial (Fin n) k⁄k]) :=
     Module.Finite.of_basis
       ((KaehlerDifferential.mvPolynomialBasis k (Fin n)).baseChange (MvPolynomial (Fin n) k ⧸ I))
-  calc Module.finrank (MvPolynomial (Fin n) k ⧸ I) (Ω[MvPolynomial (Fin n) k ⧸ I⁄k])
-    ≤ Module.finrank (MvPolynomial (Fin n) k ⧸ I)
-      ((MvPolynomial (Fin n) k ⧸ I) ⊗[MvPolynomial (Fin n) k] Ω[MvPolynomial (Fin n) k⁄k]) :=
-      finrank_le_of_surjective_lm _ hsurj
-    _ = n := conormal_basechange_finrank k n I
+  have hmain : Module.finrank (MvPolynomial (Fin n) k ⧸ I) (Ω[MvPolynomial (Fin n) k ⧸ I⁄k])
+      ≤ Module.finrank (MvPolynomial (Fin n) k ⧸ I)
+        ((MvPolynomial (Fin n) k ⧸ I) ⊗[MvPolynomial (Fin n) k] Ω[MvPolynomial (Fin n) k⁄k]) :=
+    finrank_le_of_surjective_lm hsurj
+  rw [conormal_basechange_finrank (k := k) (n := n) (I := I)] at hmain
+  exact hmain
 
 /--
 [conormal_rank_bridge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_rank_bridge
+private lemma conormal_rank_bridge
   {k : Type*}
   [Field k]
   {I : Ideal (MvPolynomial (Fin 2) k)}
@@ -340,13 +337,12 @@ lemma conormal_rank_bridge
 -- imply
   Module.finrank (MvPolynomial (Fin 2) k ⧸ I) (Ω[MvPolynomial (Fin 2) k ⧸ I⁄k]) ≤ 2 :=
 -- proof
-  conormal_rank_bound k 2 I
+  conormal_rank_bound (k := k) (n := 2) (I := I)
 
 /--
 [adjunction_degree_from_exact_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma adjunction_degree_from_exact_sequence
+private lemma adjunction_degree_from_exact_sequence
   {k : Type*}
   [Field k]
   {n : ℕ}
@@ -363,8 +359,7 @@ lemma adjunction_degree_from_exact_sequence
 /--
 [adjunction_formula_from_sequence_and_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma adjunction_formula_from_sequence_and_genus
+private lemma adjunction_formula_from_sequence_and_genus
   {k : Type*}
   [Field k]
   {d : ℤ} :
@@ -381,8 +376,7 @@ variable (I : Ideal R)
 /--
 [conormal_exact_sequence_prop35](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_exact_sequence_prop35
+private lemma conormal_exact_sequence_prop35
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -394,15 +388,14 @@ lemma conormal_exact_sequence_prop35
 -- proof
   refine ⟨?_, ?_⟩
   · exact KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange k R (R ⧸ I)
-    (by rw [Ideal.Quotient.algebraMap_eq]; exact Ideal.Quotient.mk_surjective)
+      (by rw [Ideal.Quotient.algebraMap_eq]; exact Ideal.Quotient.mk_surjective)
   · exact KaehlerDifferential.mapBaseChange_surjective k R (R ⧸ I)
-    (by rw [Ideal.Quotient.algebraMap_eq]; exact Ideal.Quotient.mk_surjective)
+      (by rw [Ideal.Quotient.algebraMap_eq]; exact Ideal.Quotient.mk_surjective)
 
 /--
 [conormal_injective_iff_smooth_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_injective_iff_smooth_quotient
+private lemma conormal_injective_iff_smooth_quotient
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -419,8 +412,7 @@ lemma conormal_injective_iff_smooth_quotient
 /--
 [conormal_injective_when_both_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_injective_when_both_smooth
+private lemma conormal_injective_when_both_smooth
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -443,8 +435,7 @@ lemma conormal_injective_when_both_smooth
 /--
 [conormal_split_when_both_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma conormal_split_when_both_smooth
+private lemma conormal_split_when_both_smooth
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -464,8 +455,7 @@ lemma conormal_split_when_both_smooth
 /--
 [corollary_26](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma corollary_26
+private lemma corollary_26
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -481,7 +471,7 @@ lemma corollary_26
     rw [Ideal.Quotient.algebraMap_eq]; exact Ideal.Quotient.mk_surjective
   refine ⟨?_, ?_, ?_, ?_⟩
   · obtain ⟨l, hl⟩ := (Algebra.FormallySmooth.iff_split_injection hsurj).mp
-    (inferInstance : Algebra.FormallySmooth k (R ⧸ I))
+      (inferInstance : Algebra.FormallySmooth k (R ⧸ I))
     have h : Function.LeftInverse l (KaehlerDifferential.kerCotangentToTensor k R (R ⧸ I)) :=
       fun x => DFunLike.congr_fun hl x
     exact h.injective
@@ -492,8 +482,7 @@ lemma corollary_26
 /--
 [corollary_26_adjunction_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/AdjunctionSheaf.lean)
 -/
-@[path]
-lemma corollary_26_adjunction_formula
+private lemma corollary_26_adjunction_formula
   {k : Type u}
   [CommRing k]
   {R : Type v}
@@ -505,20 +494,24 @@ lemma corollary_26_adjunction_formula
   (∀ (deg_Ω_P2_C deg_conormal : ℤ), deg_Ω_P2_C = -(2 + 1) * d → deg_conormal = -(d * d) → deg_Ω_P2_C - deg_conormal = d * (d - 3)) ∧ d * (d - 3) = (d - 1) * (d - 2) - 2 := by
 -- proof
   exact ⟨fun _ _ h1 h2 => by rw [h1, h2]; ring, by ring⟩
-/-- Adjunction formula for a principal divisor: `ω_D ≃ ω_X(-D)|_D`. In algebraic terms,
+/- Adjunction formula for a principal divisor: `ω_D ≃ ω_X(-D)|_D`. In algebraic terms,
 `⋀^{n-1} Ω_{(R/I)/k} ≃ ((R/I) ⊗ ⋀^n Ω_{R/k}) ⊗ (I/I²)*` when `I` is principal and both
 `R` and `R/I` are formally smooth (Cor 24, Lec 19). -/
 end Prop35
-/-- Exterior powers commute with base change for free modules:
+/- Exterior powers commute with base change for free modules:
 `S ⊗_R ⋀^n M ≃ ⋀^n_S (S ⊗_R M)`. -/
 section AdjunctionFormulaSheaf
 variable (k : Type u) [CommRing k]
 variable (R : Type v) [CommRing R] [Algebra k R]
 variable (I : Ideal R)
-/-- Algebraic adjunction formula: when both `R` and `R/I` are formally smooth over `k` and
+/- Algebraic adjunction formula: when both `R` and `R/I` are formally smooth over `k` and
 `Ω_{R/k}` is free, the restriction of the top exterior power of `Ω_{R/k}` to `R/I` is isomorphic
 to `⋀^{n-1} Ω_{(R/I)/k} ⊗ (I/I²)`. This is the algebraic form of `ω_X|_D ≃ ω_D ⊗ N_{D/X}`. -/
 end AdjunctionFormulaSheaf
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

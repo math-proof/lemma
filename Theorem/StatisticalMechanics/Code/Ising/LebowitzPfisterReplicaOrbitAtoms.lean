@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCardinality.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAtoms
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitWeight.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAtoms
 open Finset

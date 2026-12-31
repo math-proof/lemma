@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv.Part2
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBeta
+import all Def.StatisticalMechanics.Code.FK.DomainMarkov.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part3
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part3

@@ -15,3 +15,8 @@ open IsLocalRing in
 Zariski cotangent space; equivalently, derivations `R → k`. -/
 abbrev ZariskiTangentSpace (R : Type u) [CommRing R] [IsLocalRing R] : Type u :=
   Module.Dual (ResidueField R) (ZariskiCotangentSpace R)
+
+/-- The *absolute Galois group* $\mathrm{Gal}(\bar k/k)$ of a field $k$, realized as $k$-algebra
+automorphisms of an algebraic closure of $k$. -/
+abbrev AbsGaloisGroup (k : Type*) [Field k] :=
+  AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k

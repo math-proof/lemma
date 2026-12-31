@@ -1,5 +1,6 @@
 module
 public import Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part9
+public import Abbrev.Type.Type
 @[expose] public section
 
 

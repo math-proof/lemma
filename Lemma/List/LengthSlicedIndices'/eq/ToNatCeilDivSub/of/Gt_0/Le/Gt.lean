@@ -4,7 +4,7 @@ public import Lemma.Rat.LtDivS.of.Lt.Gt_0
 public import Lemma.Int.LtCoeS.is.Lt
 public import Lemma.Int.GeCeil
 public import Lemma.Nat.Gt.of.Ge.Gt
-public import Lemma.Int.EqToNat.of.Gt_0
+public import Lemma.Int.EqToNat.Gt_0
 public import Lemma.Nat.LeMulS.of.Le.Gt_0
 public import Lemma.Rat.EqMulDiv.of.Gt_0
 public import Lemma.Nat.Coe.is.Eq
@@ -31,7 +31,7 @@ private lemma main
   have h_Le := GeCeil (x := (start - stop : ℚ) / step)
   have h_pos := Gt.of.Ge.Gt h_Le h_pos
   have h_pos := Gt.of.GtCoeS h_pos
-  have h_Eq := EqToNat.of.Gt_0 h_pos
+  have h_Eq := EqToNat.Gt_0 h_pos
   apply Eq.of.Coe (R := ℤ)
   rw [h_Eq]
   have h_Le := LeMulS.of.Le.Gt_0 h_Le h_step'

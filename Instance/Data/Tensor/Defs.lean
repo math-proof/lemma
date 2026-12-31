@@ -27,10 +27,10 @@ public import Lemma.List.EqDrop.LeLength
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.List.Swap.eq.PermutePermute.of.Lt.GtLength
 public import Lemma.List.Swap.of.Prod.eq.IteGt
-public import Lemma.List.EqEraseIdx.of.LeLength
+public import Lemma.List.EqEraseIdx.LeLength
 public import Lemma.List.Permute.eq.AppendRotateTake___Drop.of.EqVal_0
 public import Lemma.List.ProdPermute.eq.MulProd_ProdAppend
-public import Lemma.List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
+public import Lemma.List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1
 public import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
 public import Lemma.List.ProdTake_1.eq.HeadD_1
 public import Lemma.List.Rotate.eq.AppendDrop__Take

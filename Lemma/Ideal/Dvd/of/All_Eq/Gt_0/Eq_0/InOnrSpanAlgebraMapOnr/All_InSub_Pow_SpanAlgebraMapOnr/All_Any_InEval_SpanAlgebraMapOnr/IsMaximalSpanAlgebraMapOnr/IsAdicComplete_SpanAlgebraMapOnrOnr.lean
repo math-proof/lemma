@@ -62,7 +62,7 @@ private lemma main
   (hr : ((r : ℕ) : Onr) ∈ Ideal.span {algebraMap 𝒪 Onr π})
   (hψ : ψ (algebraMap 𝒪 Onr π) = 0)
   (hd : 0 < d)
-  (h : ∀ y : Onr, (Fr ^ (d : ℤ)) y = y → ψ ((Fr ^ (-v)) y) = ψ y) :
+  (h : ∀ y : Onr, (Fr ^ (d : ℤ)) y = y → ψ ((Fr ^ -v) y) = ψ y) :
 -- imply
   (d : ℤ) ∣ v := by
 -- proof
@@ -78,7 +78,7 @@ private lemma main
     have : CharP (Onr ⧸ I) r := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hrκ
     have hφ : ∀ x : Onr, Ideal.Quotient.mk I (Fr x) = Ideal.Quotient.mk I x ^ r := fun x => by
       rw [← map_pow, Ideal.Quotient.eq]; exact hFr x
-    have hφn : ∀ (j : ℕ) (x : Onr), Ideal.Quotient.mk I ((Fr ^ j) x) = Ideal.Quotient.mk I x ^ (r ^ j) := by
+    have hφn : ∀ (j : ℕ) (x : Onr), Ideal.Quotient.mk I ((Fr ^ j) x) = Ideal.Quotient.mk I x ^ r ^ j := by
       intro j
       induction j with
       | zero => intro x; simp
@@ -90,13 +90,13 @@ private lemma main
       intro x y hxy
       rw [Ideal.Quotient.eq, hker, RingHom.mem_ker, map_sub, hxy, sub_self]
     have hd0 : (d : ℤ) ≠ 0 := by exact_mod_cast hd.ne'
-    set n : ℕ := ((-v) % (d : ℤ)).toNat with hndef
-    have hn_nonneg : 0 ≤ (-v) % (d : ℤ) := Int.emod_nonneg _ hd0
-    have hncast : (n : ℤ) = (-v) % (d : ℤ) := by rw [hndef, Int.toNat_of_nonneg hn_nonneg]
+    set n : ℕ := (-v % (d : ℤ)).toNat with hndef
+    have hn_nonneg : 0 ≤ -v % (d : ℤ) := Int.emod_nonneg _ hd0
+    have hncast : (n : ℤ) = -v % (d : ℤ) := by rw [hndef, Int.toNat_of_nonneg hn_nonneg]
     have hnlt : n < d := by
       have := Int.emod_lt_of_pos (-v) (by exact_mod_cast hd : (0 : ℤ) < d)
       omega
-    have hdecomp : -v = (n : ℤ) + (d : ℤ) * ((-v) / (d : ℤ)) := by rw [hncast]; exact (Int.emod_add_mul_ediv _ _).symm
+    have hdecomp : -v = (n : ℤ) + (d : ℤ) * (-v / (d : ℤ)) := by rw [hncast]; exact (Int.emod_add_mul_ediv _ _).symm
     if hn0 : n = 0 then
       rw [hn0, Int.natCast_zero, zero_add] at hdecomp
       have : (d : ℤ) ∣ -v := ⟨_, hdecomp⟩
@@ -115,7 +115,7 @@ private lemma main
       set N : ℕ := r ^ d with hNdef
       have hN1 : 1 < N := Nat.one_lt_pow hd.ne' hr1
       have hrn1 : 1 < r ^ n := Nat.one_lt_pow hnpos.ne' hr1
-      obtain ⟨abar, habar, habar'⟩ : ∃ abar : Onr ⧸ I, abar ^ N = abar ∧ abar ^ (r ^ n) ≠ abar := by
+      obtain ⟨abar, habar, habar'⟩ : ∃ abar : Onr ⧸ I, abar ^ N = abar ∧ abar ^ r ^ n ≠ abar := by
         by_contra hall
         push Not at hall
         have hS : (X ^ N - X : (Onr ⧸ I)[X]).roots.card = N := by
@@ -123,10 +123,10 @@ private lemma main
           rwa [FiniteField.X_pow_card_sub_X_natDegree_eq (Onr ⧸ I) hN1] at h1
         have hSnd : (X ^ N - X : (Onr ⧸ I)[X]).roots.Nodup :=
           Polynomial.nodup_roots (galois_poly_separable r N (dvd_pow_self r hd.ne'))
-        have hT : (X ^ (r ^ n) - X : (Onr ⧸ I)[X]).roots.card ≤ r ^ n := by
-          have := Polynomial.card_roots' (X ^ (r ^ n) - X : (Onr ⧸ I)[X])
+        have hT : (X ^ r ^ n - X : (Onr ⧸ I)[X]).roots.card ≤ r ^ n := by
+          have := Polynomial.card_roots' (X ^ r ^ n - X : (Onr ⧸ I)[X])
           rwa [FiniteField.X_pow_card_sub_X_natDegree_eq (Onr ⧸ I) hrn1] at this
-        have hsub : (X ^ N - X : (Onr ⧸ I)[X]).roots ≤ (X ^ (r ^ n) - X : (Onr ⧸ I)[X]).roots := by
+        have hsub : (X ^ N - X : (Onr ⧸ I)[X]).roots ≤ (X ^ r ^ n - X : (Onr ⧸ I)[X]).roots := by
           rw [Multiset.le_iff_subset hSnd]
           intro a ha
           rw [Polynomial.mem_roots (FiniteField.X_pow_card_sub_X_ne_zero (Onr ⧸ I) hN1), Polynomial.IsRoot,
@@ -162,7 +162,7 @@ private lemma main
         · rw [← map_pow, hωN]
       have hfixz : (Fr ^ (d : ℤ)) ω = ω := by rwa [zpow_natCast]
       have hh := h ω hfixz
-      have hzv : (Fr ^ (-v)) ω = (Fr ^ n) ω := by
+      have hzv : (Fr ^ -v) ω = (Fr ^ n) ω := by
         rw [hdecomp, zpow_add, zpow_mul, zpow_natCast, AlgEquiv.mul_apply,
           zpow_apply_of_apply_eq (Fr ^ (d : ℤ)) hfixz]
       rw [hzv] at hh

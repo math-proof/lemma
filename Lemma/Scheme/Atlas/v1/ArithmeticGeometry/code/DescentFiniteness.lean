@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Structure.v1.Atlas.ArithmeticGeometry.code.DescentFiniteness
 open Int in
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [squarefree_dvd_B_of_descent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/DescentFiniteness.lean)
 -/
 @[path]
-lemma squarefree_dvd_B_of_descent
+private lemma squarefree_dvd_B_of_descent
   {A B r ℓ m σ : ℤ}
 -- given
   (hr_sq : Squarefree r)
@@ -64,7 +67,7 @@ lemma squarefree_dvd_B_of_descent
 [lemma_25_5](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/DescentFiniteness.lean)
 -/
 @[path]
-lemma lemma_25_5
+private lemma lemma_25_5
   {A B : ℤ}
 -- given
   (hB : B ≠ 0) :
@@ -74,7 +77,8 @@ lemma lemma_25_5
   apply Set.Finite.subset (Set.Finite.subset (Set.finite_Icc (-|B|) |B|) _)
   ·
     intro r ⟨hr_sq, ℓ, m, σ, hcop, heq⟩
-    exact squarefree_dvd_B_of_descent A B r ℓ m σ hr_sq hcop heq
+    exact squarefree_dvd_B_of_descent (A := A) (B := B) (r := r) (ℓ := ℓ) (m := m)
+      (σ := σ) hr_sq hcop heq
   ·
     intro r hr
     simp only [Set.mem_Icc]
@@ -86,7 +90,7 @@ lemma lemma_25_5
 [lemma_25_5_image_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/DescentFiniteness.lean)
 -/
 @[path]
-lemma lemma_25_5_image_finite
+private lemma lemma_25_5_image_finite
   {E'Q : Type}
   [AddCommGroup E'Q]
   {π : E'Q →+ Additive (ℚˣ ⧸ Subgroup.square ℚˣ)}

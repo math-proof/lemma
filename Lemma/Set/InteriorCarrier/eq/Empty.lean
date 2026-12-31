@@ -4,19 +4,18 @@ import Def.v1.Atlas.Buildings.code.Reflection.HyperplaneChambers.Part4
 import Theorem.v1.Atlas.Buildings.code.Reflection.WallSeparationCorollary
 import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroups.Part3
 import Structure.AffineWeylGroup.AffineWeylGroupData.AffineReflectionGroup.EqArrangementReflGroupAffineArrangementData.EqLinearPartGroupReflGroupWeylGroupData
+
+
 open Set AffineReflectionGroup
 open scoped InnerProductSpace
 
 
-namespace AffineReflectionGroup
 
 /--
 [hyperplane_carrier_interior_empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma hyperplane_carrier_interior_empty
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma hyperplane_carrier_interior_empty
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {η : AffineHyperplane E} :
@@ -49,17 +48,13 @@ lemma hyperplane_carrier_interior_empty
   rw [inner_add_right, inner_smul_right, real_inner_self_eq_norm_sq, h_base] at h_on_hyp
   linarith [mul_pos ht_pos (pow_pos hn_norm_pos 2)]
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [hyperplane_carrier_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma hyperplane_carrier_isClosed
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma hyperplane_carrier_isClosed
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {η : AffineHyperplane E} :
@@ -69,17 +64,13 @@ lemma hyperplane_carrier_isClosed
   simp only [AffineHyperplane.carrier]
   exact isClosed_eq (Continuous.inner continuous_const continuous_id) continuous_const
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [finite_iUnion_empty_interior](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma finite_iUnion_empty_interior
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma finite_iUnion_empty_interior
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [TopologicalSpace X]
@@ -115,7 +106,7 @@ lemma finite_iUnion_empty_interior
     have hU_diff_open : IsOpen (U \ new) := hU_open.sdiff hc_new
     by_cases h_diff_ne : (U \ new).Nonempty
     · have hU_diff_sub : U \ new ⊆ ⋃ s ∈ rest, s := by
-      intro y hy; exact (hU_sub hy.1).resolve_left hy.2
+        intro y hy; exact (hU_sub hy.1).resolve_left hy.2
       have hsub : U \ new ⊆ interior (⋃ s ∈ rest, s) :=
         interior_maximal hU_diff_sub hU_diff_open
       rw [ih_result] at hsub
@@ -125,17 +116,13 @@ lemma finite_iUnion_empty_interior
       rw [hi_new] at hsub
       exact Set.Nonempty.ne_empty ⟨x, hx_mem⟩ (Set.subset_eq_empty hsub rfl)
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [exists_generic_point_on_hyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma exists_generic_point_on_hyperplane
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma exists_generic_point_on_hyperplane
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -149,7 +136,10 @@ lemma exists_generic_point_on_hyperplane
   set p := η.basePoint
   set n := η.normal
   set c_η := η.offset
-  have hp : p ∈ η.carrier := η.basePoint_mem_carrier
+  have hp : p ∈ η.carrier := by
+    simp only [p, AffineHyperplane.basePoint, AffineHyperplane.carrier, Set.mem_setOf_eq,
+      inner_smul_right, real_inner_self_eq_norm_sq]
+    exact div_mul_cancel₀ _ (pow_ne_zero 2 (norm_ne_zero_iff.mpr η.normal_ne_zero))
   have hn_ne : n ≠ 0 := η.normal_ne_zero
   have hnn_pos : (0 : ℝ) < ⟪n, n⟫_ℝ := by
     rw [real_inner_self_eq_norm_sq]; exact sq_pos_of_pos (norm_pos_iff.mpr hn_ne)
@@ -167,7 +157,7 @@ lemma exists_generic_point_on_hyperplane
     intro s hs
     simp only [avoid_sets, carrier_sets, proj_bad_sets, Finset.mem_union, Finset.mem_image] at hs
     obtain ⟨η', _, rfl⟩ | ⟨η', _, rfl⟩ := hs
-    · exact hyperplane_carrier_isClosed η'
+    · exact hyperplane_carrier_isClosed (η := η')
     · show IsClosed (proj_bad_set η')
       simp only [proj_bad_set]
       apply isClosed_eq
@@ -184,7 +174,7 @@ lemma exists_generic_point_on_hyperplane
     intro s hs
     simp only [avoid_sets, carrier_sets, proj_bad_sets, Finset.mem_union, Finset.mem_image] at hs
     obtain ⟨η', hη'_mem, rfl⟩ | ⟨η', hη'_mem, rfl⟩ := hs
-    · exact hyperplane_carrier_interior_empty η'
+    · exact hyperplane_carrier_interior_empty (η := η')
     ·
       simp only [other_nearby, Finset.mem_filter] at hη'_mem
       obtain ⟨_, hη'_ne⟩ := hη'_mem
@@ -231,10 +221,11 @@ lemma exists_generic_point_on_hyperplane
           rw [this, interior_empty] at h_ne_empty
           exact h_ne_empty rfl
       · have h_hyp := hyperplane_carrier_interior_empty
-        (AffineHyperplane.mk m (η'.offset - d) hm)
+          (η := AffineHyperplane.mk m (η'.offset - d) hm)
         simp only [AffineHyperplane.carrier] at h_hyp
         exact h_ne_empty h_hyp
-  have h_union_int := finite_iUnion_empty_interior avoid_sets h_avoid_closed h_avoid_int
+  have h_union_int := finite_iUnion_empty_interior (E := E) (S := avoid_sets)
+    h_avoid_closed h_avoid_int
   have h_ball_open : IsOpen (Metric.ball p (ε / 3)) := Metric.isOpen_ball
   have h_ball_ne : (Metric.ball p (ε / 3)).Nonempty := ⟨p, Metric.mem_ball_self hε3_pos⟩
   have h_ball_diff : (Metric.ball p (ε / 3) \ ⋃ s ∈ avoid_sets, s).Nonempty := by
@@ -264,9 +255,10 @@ lemma exists_generic_point_on_hyperplane
       rw [ht₀_eq, norm_smul, Real.norm_eq_abs, abs_div, abs_of_pos hnn_pos,
         div_mul_eq_mul_div]
       rw [div_le_iff₀ hnn_pos]
-      calc |⟪n, p - y⟫_ℝ| * ‖n‖
-        ≤ ‖n‖ * ‖p - y‖ * ‖n‖ := by
-          gcongr; exact abs_real_inner_le_norm n (p - y)
+      calc
+        |⟪n, p - y⟫_ℝ| * ‖n‖ ≤ ‖n‖ * ‖p - y‖ * ‖n‖ := by
+          gcongr
+          exact abs_real_inner_le_norm n (p - y)
         _ = ‖p - y‖ * (‖n‖ * ‖n‖) := by ring
         _ = ‖p - y‖ * ⟪n, n⟫_ℝ := by rw [real_inner_self_eq_norm_sq, sq]
     rw [Metric.mem_ball, dist_eq_norm]
@@ -305,17 +297,13 @@ lemma exists_generic_point_on_hyperplane
     exact hy_avoids (Set.mem_biUnion h_in_avoid hy_in_proj)
   exact ⟨z₀, hz₀_on, hz₀_avoids⟩
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [half_ball_in_one_chamber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma half_ball_in_one_chamber
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma half_ball_in_one_chamber
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {arr : HyperplaneArrangement E}
@@ -390,17 +378,13 @@ lemma half_ball_in_one_chamber
   exact hS_conn.isPreconnected.subset_connectedComponentIn
     hy₀_mem_S hS_compl
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [hyperplane_is_wall_of_some_chamber](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma hyperplane_is_wall_of_some_chamber
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma hyperplane_is_wall_of_some_chamber
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -417,7 +401,7 @@ lemma hyperplane_is_wall_of_some_chamber
   have hnn_pos : (0 : ℝ) < ⟪n, n⟫_ℝ := by
     rw [real_inner_self_eq_norm_sq]; exact sq_pos_of_pos (norm_pos_iff.mpr hn)
   have hn_pos : (0 : ℝ) < ‖n‖ := norm_pos_iff.mpr hn
-  obtain ⟨z₀, hz₀_on, hz₀_generic⟩ := exists_generic_point_on_hyperplane W η hη
+  obtain ⟨z₀, hz₀_on, hz₀_generic⟩ := exists_generic_point_on_hyperplane (W := W) (η := η) hη
   obtain ⟨ε, hε_pos, hε_fin⟩ := W.locallyFinite z₀
   set nearby_other : Set (AffineHyperplane E) :=
     {η' ∈ arr.hyperplanes | (Metric.ball z₀ ε ∩ η'.carrier).Nonempty ∧
@@ -428,8 +412,11 @@ lemma hyperplane_is_wall_of_some_chamber
     0 < Metric.infDist z₀ η'.carrier := by
     intro η' ⟨hη'_mem, _, hη'_ne⟩
     have : z₀ ∉ η'.carrier := hz₀_generic η' hη'_mem hη'_ne
-    exact ((hyperplane_carrier_isClosed η').notMem_iff_infDist_pos
-      ⟨η'.basePoint, η'.basePoint_mem_carrier⟩).mp this
+    exact ((hyperplane_carrier_isClosed (η := η')).notMem_iff_infDist_pos
+      ⟨η'.basePoint, by
+        simp only [AffineHyperplane.basePoint, AffineHyperplane.carrier, Set.mem_setOf_eq,
+          inner_smul_right, real_inner_self_eq_norm_sq]
+        exact div_mul_cancel₀ _ (pow_ne_zero 2 (norm_ne_zero_iff.mpr η'.normal_ne_zero))⟩).mp this
   set nearby_finset := h_nearby_fin.toFinset
   have h_mem_iff : ∀ η', η' ∈ nearby_finset ↔ η' ∈ nearby_other :=
     fun η' => h_nearby_fin.mem_toFinset
@@ -483,7 +470,8 @@ lemma hyperplane_is_wall_of_some_chamber
         Metric.ball_subset_ball hδ_le_ε hx_ball
       have : x ∈ Metric.ball z₀ ε ∩ η'.carrier := ⟨hx_in_big, hx_carrier⟩
       rwa [h_meets] at this
-  obtain ⟨C, hC⟩ := half_ball_in_one_chamber arr η hη z₀ hz₀_on hz₀_generic δ hδ_pos hδ_small
+  obtain ⟨C, hC⟩ := half_ball_in_one_chamber (arr := arr) (η := η) (z₀ := z₀) (δ := δ)
+    hη hz₀_on hz₀_generic hδ_pos hδ_small
   refine ⟨C, Metric.ball z₀ δ, Metric.isOpen_ball, ⟨z₀, ?_, hz₀_on⟩, ?_⟩
   ·
     exact Metric.mem_ball_self hδ_pos
@@ -528,23 +516,20 @@ lemma hyperplane_is_wall_of_some_chamber
     have hy_dist : dist y x < ε' := by
       rw [dist_eq_norm, y_def, add_sub_cancel_left, norm_smul,
         Real.norm_eq_abs, abs_of_pos ht_pos]
-      calc t * ‖n‖ ≤ (ε' / (2 * ‖n‖)) * ‖n‖ := by
-        nlinarith [min_le_left (ε' / (2 * ‖n‖)) (gap / (2 * ‖n‖))]
+      calc
+        t * ‖n‖ ≤ (ε' / (2 * ‖n‖)) * ‖n‖ := by
+          nlinarith [min_le_left (ε' / (2 * ‖n‖)) (gap / (2 * ‖n‖))]
         _ = ε' / 2 := by have := ne_of_gt hn_pos; field_simp
         _ < ε' := by linarith
     exact ⟨y, hy_C, by rwa [dist_comm]⟩
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [conjugate_wall_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma conjugate_wall_reflection
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma conjugate_wall_reflection
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -629,17 +614,13 @@ lemma conjugate_wall_reflection
     rw [h_ss]
     exact w.symm_apply_apply x
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [conjugate_in_wall_closure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma conjugate_in_wall_closure
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma conjugate_in_wall_closure
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -663,11 +644,12 @@ lemma conjugate_in_wall_closure
   induction hw' using Subgroup.closure_induction with
   | mem t ht =>
     obtain ⟨ht_group, ζ, hζ_mem, hζ_wall, ht_fix, ht_inv⟩ := ht
-    have h := conjugate_wall_reflection W C D' s hs_group hs_maps
-      t ht_group ζ hζ_mem hζ_wall ht_fix ht_inv
+    have h := conjugate_wall_reflection (W := W) (C := C) (D := D') (w := s) (s := t) (η := ζ)
+      hs_group hs_maps ht_group hζ_mem hζ_wall ht_fix ht_inv
     rwa [sinv] at h
   | one =>
-    rwa [mul_one, hs_inv]
+    rw [mul_one, hs_inv]
+    exact WC.one_mem
   | mul x y _ _ hx hy =>
     have key : s * (x * y) * s = (s * x * s) * (s * y * s) := by
       simp only [mul_assoc]
@@ -681,17 +663,13 @@ lemma conjugate_in_wall_closure
     rw [key]
     exact WC.inv_mem hx
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [wall_closure_compose_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma wall_closure_compose_step
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma wall_closure_compose_step
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -714,7 +692,8 @@ lemma wall_closure_compose_step
     apply Subgroup.subset_closure
     exact ⟨hs_group, hs_wall⟩
   have h_conj : s * w' * s ∈ WC :=
-    conjugate_in_wall_closure W C s hs_group hs_wall D' hs_maps w' hw'_mem
+    conjugate_in_wall_closure (W := W) (C := C) (s := s) (D' := D') (w' := w')
+      hs_group hs_wall hs_maps hw'_mem
   have h_prod : s * (s * w' * s) ∈ WC := WC.mul_mem hs_in_WC h_conj
   have hs_inv : s * s = 1 := by
     obtain ⟨_, _, _, _, h⟩ := hs_wall; exact h
@@ -727,17 +706,13 @@ lemma wall_closure_compose_step
   simp only [AffineIsometryEquiv.coe_mul, Function.comp]
   exact hw'_maps (s x) (hs_maps x hx)
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [linear_part_fixes_hyperplane_direction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma linear_part_fixes_hyperplane_direction
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma linear_part_fixes_hyperplane_direction
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {s : E ≃ᵃⁱ[ℝ] E}
@@ -751,23 +726,21 @@ lemma linear_part_fixes_hyperplane_direction
   intro v hv
   set p := η.basePoint
   have h_pv_mem : p + v ∈ η.carrier := by
-    simp only [AffineHyperplane.carrier, Set.mem_setOf_eq, inner_add_right, hv, add_zero]
-    exact η.basePoint_mem_carrier
+    simp only [AffineHyperplane.carrier, Set.mem_setOf_eq, inner_add_right, hv, add_zero,
+      p, AffineHyperplane.basePoint, inner_smul_right, real_inner_self_eq_norm_sq]
+    exact div_mul_cancel₀ _ (pow_ne_zero 2 (norm_ne_zero_iff.mpr η.normal_ne_zero))
   have h_spv : s (p + v) = p + v := hs_fix (p + v) h_pv_mem
   have h_lin := (AffineIsometryEquiv.map_vsub s (p + v) p).symm
-  rwa [vsub_eq_sub, vsub_eq_sub, add_sub_cancel_left, hsp, h_spv, add_sub_cancel_left] at h_lin
+  rw [vsub_eq_sub, vsub_eq_sub, add_sub_cancel_left, hsp, h_spv, add_sub_cancel_left] at h_lin
+  exact h_lin.symm
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [involutive_isometry_normal_eigenvalue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma involutive_isometry_normal_eigenvalue
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma involutive_isometry_normal_eigenvalue
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {f : E ≃ₗᵢ[ℝ] E}
@@ -803,17 +776,13 @@ lemma involutive_isometry_normal_eigenvalue
   · right; rw [← hc]; simp
   · left; rw [← hc]; simp
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [reflection_fixes_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma reflection_fixes_iff
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma reflection_fixes_iff
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {s : E ≃ᵃⁱ[ℝ] E}
@@ -827,17 +796,19 @@ lemma reflection_fixes_iff
 -- proof
   set n := η.normal with hn
   set p := η.basePoint with hp_def
-  have hp_mem : p ∈ η.carrier := η.basePoint_mem_carrier
+  have hp_mem : p ∈ η.carrier := by
+    simp only [p, AffineHyperplane.basePoint, AffineHyperplane.carrier, Set.mem_setOf_eq,
+      inner_smul_right, real_inner_self_eq_norm_sq]
+    exact div_mul_cancel₀ _ (pow_ne_zero 2 (norm_ne_zero_iff.mpr η.normal_ne_zero))
   have hsp : s p = p := hs_fix p hp_mem
   have h_fix_hyp : ∀ v : E, ⟪n, v⟫_ℝ = 0 → s.linearIsometryEquiv v = v :=
-    linear_part_fixes_hyperplane_direction s η hs_fix hsp
+    linear_part_fixes_hyperplane_direction hs_fix hsp
   have h_aff : ∀ x, s x = p + s.linearIsometryEquiv (x - p) := by
     intro x
     have h := (AffineIsometryEquiv.map_vsub s x p).symm
     rw [vsub_eq_sub, vsub_eq_sub, hsp] at h
     rw [← h, add_comm, sub_add_cancel]
-  have h_eigen := involutive_isometry_normal_eigenvalue s.linearIsometryEquiv n
-    η.normal_ne_zero h_fix_hyp
+  have h_eigen := involutive_isometry_normal_eigenvalue η.normal_ne_zero h_fix_hyp
   intro x
   constructor
   ·
@@ -887,17 +858,13 @@ lemma reflection_fixes_iff
       rw [← inner_add_right, show p + (x - p) = x from by abel]
     rw [h_split, h_inner_zero, add_zero, hp_inner]
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [chamber_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma chamber_exists
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma chamber_exists
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {arr : HyperplaneArrangement E}
@@ -915,13 +882,14 @@ lemma chamber_exists
     intro s hs
     simp only [carrier_set_def, Finset.mem_image] at hs
     obtain ⟨η, _, rfl⟩ := hs
-    exact hyperplane_carrier_isClosed η
+    exact hyperplane_carrier_isClosed (η := η)
   have h_carrier_int : ∀ s ∈ carrier_set, interior s = ∅ := by
     intro s hs
     simp only [carrier_set_def, Finset.mem_image] at hs
     obtain ⟨η, _, rfl⟩ := hs
-    exact hyperplane_carrier_interior_empty η
-  have h_union_int := finite_iUnion_empty_interior carrier_set h_carrier_closed h_carrier_int
+    exact hyperplane_carrier_interior_empty (η := η)
+  have h_union_int := finite_iUnion_empty_interior (E := E) (S := carrier_set)
+    h_carrier_closed h_carrier_int
   have h_ball_diff : (Metric.ball (0 : E) ε \ ⋃ s ∈ carrier_set, s).Nonempty := by
     rw [Set.nonempty_iff_ne_empty]
     intro h_empty
@@ -952,17 +920,13 @@ lemma chamber_exists
       exact hS_conn.isPreconnected.subset_connectedComponentIn hy_in_S hS_sub
   }⟩
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [reflection_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma reflection_unique
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma reflection_unique
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {s₁ s₂ : E ≃ᵃⁱ[ℝ] E}
@@ -979,17 +943,18 @@ lemma reflection_unique
 -- proof
   set n := η.normal
   set p := η.basePoint
-  have hp_mem : p ∈ η.carrier := η.basePoint_mem_carrier
+  have hp_mem : p ∈ η.carrier := by
+    simp only [p, AffineHyperplane.basePoint, AffineHyperplane.carrier, Set.mem_setOf_eq,
+      inner_smul_right, real_inner_self_eq_norm_sq]
+    exact div_mul_cancel₀ _ (pow_ne_zero 2 (norm_ne_zero_iff.mpr η.normal_ne_zero))
   have hs₁p : s₁ p = p := h₁_fix p hp_mem
   have hs₂p : s₂ p = p := h₂_fix p hp_mem
   have h₁_fix_dir : ∀ v : E, ⟪n, v⟫_ℝ = 0 → s₁.linearIsometryEquiv v = v :=
-    linear_part_fixes_hyperplane_direction s₁ η h₁_fix hs₁p
+    linear_part_fixes_hyperplane_direction h₁_fix hs₁p
   have h₂_fix_dir : ∀ v : E, ⟪n, v⟫_ℝ = 0 → s₂.linearIsometryEquiv v = v :=
-    linear_part_fixes_hyperplane_direction s₂ η h₂_fix hs₂p
-  have h₁_eigen := involutive_isometry_normal_eigenvalue s₁.linearIsometryEquiv n
-    η.normal_ne_zero h₁_fix_dir
-  have h₂_eigen := involutive_isometry_normal_eigenvalue s₂.linearIsometryEquiv n
-    η.normal_ne_zero h₂_fix_dir
+    linear_part_fixes_hyperplane_direction h₂_fix hs₂p
+  have h₁_eigen := involutive_isometry_normal_eigenvalue η.normal_ne_zero h₁_fix_dir
+  have h₂_eigen := involutive_isometry_normal_eigenvalue η.normal_ne_zero h₂_fix_dir
   have h_nn_pos : (0 : ℝ) < ⟪n, n⟫_ℝ := by
     rw [real_inner_self_eq_norm_sq]
     exact sq_pos_of_pos (norm_pos_iff.mpr η.normal_ne_zero)
@@ -1047,22 +1012,18 @@ lemma reflection_unique
     rw [vsub_eq_sub, vsub_eq_sub, hs₂p] at h
     rw [← h, add_comm, sub_add_cancel]
   rw [h₁_aff, h₂_aff, h_lin_eq]
-/-- Main result: an essential, indecomposable affine reflection group has a finite set $S$
+/- Main result: an essential, indecomposable affine reflection group has a finite set $S$
 of wall reflections of any chosen alcove that satisfies the defining property of a Coxeter
 system — each element is an involution in $W$, the set generates $W$, and each element is
 the unique reflection across some hyperplane of the arrangement. -/
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [goodPoint_iff_not_on_hyperplanes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma goodPoint_iff_not_on_hyperplanes
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma goodPoint_iff_not_on_hyperplanes
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -1079,17 +1040,13 @@ lemma goodPoint_iff_not_on_hyperplanes
   · intro h ⟨η, hη, hx⟩
     exact h η hη hx
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
 
 /--
 [translationSubgroup_le_group](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma translationSubgroup_le_group
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma translationSubgroup_le_group
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E} :
@@ -1098,15 +1055,12 @@ lemma translationSubgroup_le_group
 -- proof
   inf_le_left
 
-end AffineReflectionGroup
 
 /--
 [inner_root_specialPoint_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylGroups.lean)
 -/
 @[path]
-lemma inner_root_specialPoint_int
-  [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+private lemma inner_root_specialPoint_int
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {Wa : AffineWeylGroup E}
@@ -1142,4 +1096,8 @@ lemma inner_root_specialPoint_int
     exact ⟨-k', by push_cast; linarith⟩
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

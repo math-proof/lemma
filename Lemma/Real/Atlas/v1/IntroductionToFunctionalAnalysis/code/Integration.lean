@@ -4,13 +4,13 @@ open ENNReal Filter Set
 open scoped Topology
 
 
-namespace MeasureTheory
+open MeasureTheory
 
 /--
 [triangle_inequality_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma triangle_inequality_integral
+private lemma triangle_inequality_integral
   [MeasurableSpace α]
   {μ : Measure α}
   [NormedAddCommGroup F]
@@ -21,15 +21,12 @@ lemma triangle_inequality_integral
 -- proof
   norm_integral_le_integral_norm f
 
-end MeasureTheory
-
-namespace MeasureTheory
 
 /--
 [integral_properties](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma integral_properties
+private lemma integral_properties
   [MeasurableSpace α]
   {μ : Measure α} :
 -- imply
@@ -41,15 +38,12 @@ lemma integral_properties
     fun _ _ hg hfg => ⟨hg.congr hfg.symm, integral_congr_ae hfg⟩,
     fun _ _ hf hg hle => integral_mono_ae hf hg hle⟩
 
-end MeasureTheory
-
-namespace MeasureTheory
 
 /--
 [lintegral_add_of_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma lintegral_add_of_measurable
+private lemma lintegral_add_of_measurable
   [MeasurableSpace α]
   {μ : Measure α}
   {f g : α → ENNReal}
@@ -61,15 +55,12 @@ lemma lintegral_add_of_measurable
 -- proof
   lintegral_add_left hf g
 
-end MeasureTheory
-
-namespace MeasureTheory
 
 /--
 [monotone_convergence_lintegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma monotone_convergence_lintegral
+private lemma monotone_convergence_lintegral
   [MeasurableSpace α]
   {μ : Measure α}
   {f : ℕ → α → ENNReal}
@@ -81,15 +72,12 @@ lemma monotone_convergence_lintegral
 -- proof
   lintegral_iSup hf h_mono
 
-end MeasureTheory
-
-namespace MeasureTheory
 
 /--
 [monotone_convergence_lintegral_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma monotone_convergence_lintegral_tendsto
+private lemma monotone_convergence_lintegral_tendsto
   [MeasurableSpace α]
   {μ : Measure α}
   {f : ℕ → α → ENNReal}
@@ -110,15 +98,12 @@ lemma monotone_convergence_lintegral_tendsto
   simp_rw [monotone_convergence_lintegral hf h_mono]
   exact tendsto_atTop_iSup (fun n m hnm => lintegral_mono (h_mono hnm))
 
-end MeasureTheory
-
-namespace MeasureTheory
 
 /--
 [fatou_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma fatou_lemma
+private lemma fatou_lemma
   [MeasurableSpace α]
   {μ : Measure α}
   {f : ℕ → α → ENNReal}
@@ -129,15 +114,12 @@ lemma fatou_lemma
 -- proof
   lintegral_liminf_le hf
 
-end MeasureTheory
-
-namespace MeasureTheory
 
 /--
 [measure_setOf_eq_top_of_lintegral_lt_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma measure_setOf_eq_top_of_lintegral_lt_top
+private lemma measure_setOf_eq_top_of_lintegral_lt_top
   [MeasurableSpace α]
   {μ : Measure α}
   {f : α → ENNReal}
@@ -149,15 +131,12 @@ lemma measure_setOf_eq_top_of_lintegral_lt_top
 -- proof
   measure_eq_top_of_lintegral_ne_top hf.aemeasurable hfint.ne
 
-end MeasureTheory
-
-namespace MeasureTheory
 
 /--
 [riemann_lebesgue_agree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma riemann_lebesgue_agree
+private lemma riemann_lebesgue_agree
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
   {f : ℝ → F}
@@ -173,15 +152,12 @@ lemma riemann_lebesgue_agree
   refine ⟨hf.integrableOn_Icc, hf.intervalIntegrable_of_Icc hab.le, ?_⟩
   rw [intervalIntegral.integral_of_le hab.le, integral_Icc_eq_integral_Ioc]
 
-end MeasureTheory
-
-namespace MeasureTheory
 
 /--
 [dominated_convergence_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma dominated_convergence_theorem
+private lemma dominated_convergence_theorem
   [MeasurableSpace α]
   {μ : Measure α}
   [NormedAddCommGroup G]
@@ -206,15 +182,15 @@ lemma dominated_convergence_theorem
   exact ⟨hg_integrable.mono' hf_meas hf_bound,
     tendsto_integral_of_dominated_convergence g hF_meas hg_integrable h_bound h_lim⟩
 
-end MeasureTheory
 
-namespace Integration
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [integral_eq_posPart_sub_negPart](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/Integration.lean)
 -/
 @[path]
-lemma integral_eq_posPart_sub_negPart
+private lemma integral_eq_posPart_sub_negPart
   [MeasurableSpace α]
   {μ : MeasureTheory.Measure α}
   {f : α → ℝ}
@@ -224,8 +200,6 @@ lemma integral_eq_posPart_sub_negPart
   ∫ x, f x ∂μ = ∫ x, (f x)⁺ ∂μ - ∫ x, (f x)⁻ ∂μ :=
 -- proof
   MeasureTheory.integral_eq_integral_pos_part_sub_integral_neg_part hf
-
-end Integration
 
 
 -- created on 2026-10-23

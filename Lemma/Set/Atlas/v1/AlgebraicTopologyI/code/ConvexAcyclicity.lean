@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.AlgebraicTopologyI.code.ConvexAcyclicity.Part2
+
+
 open Finset BigOperators AlgebraicTopologyI
 
 
-namespace AlgebraicTopologyI
 
 /--
 [singularSimplex_punit_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
 @[path]
-lemma singularSimplex_punit_unique
+private lemma singularSimplex_punit_unique
   {n : ℕ}
   {σ τ : SingularSimplex n PUnit} :
 -- imply
@@ -18,15 +19,13 @@ lemma singularSimplex_punit_unique
 -- proof
   ContinuousMap.ext fun _ => Subsingleton.elim _ _
 
-end AlgebraicTopologyI
 
-namespace AlgebraicTopologyI
 
 /--
 [singularChains_punit_multiple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
 @[path]
-lemma singularChains_punit_multiple
+private lemma singularChains_punit_multiple
   {n : ℕ}
   {σ₀ : SingularSimplex n PUnit}
   {c : SingularChains n PUnit} :
@@ -34,22 +33,20 @@ lemma singularChains_punit_multiple
   ∃ m : ℤ, c = m • FreeAbelianGroup.of σ₀ := by
 -- proof
   induction c using FreeAbelianGroup.induction_on with
-  | zero => exact ⟨0, by simp⟩
-  | of a => exact ⟨1, by rw [one_smul, singularSimplex_punit_unique n a σ₀]⟩
-  | neg a => exact ⟨-1, by simp [singularSimplex_punit_unique n a σ₀]⟩
+  | zero => exact ⟨0, by simp <;> rfl⟩
+  | of a => exact ⟨1, by rw [one_smul, singularSimplex_punit_unique (σ := a) (τ := σ₀)]⟩
+  | neg a => exact ⟨-1, by simp [singularSimplex_punit_unique (σ := a) (τ := σ₀)] <;> rfl⟩
   | add a b ha hb =>
     obtain ⟨m, rfl⟩ := ha; obtain ⟨k, rfl⟩ := hb
     exact ⟨m + k, by rw [add_smul]⟩
 
-end AlgebraicTopologyI
 
-namespace AlgebraicTopologyI
 
 /--
 [freeAbelianGroup_smul_of_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
 @[path]
-lemma freeAbelianGroup_smul_of_eq_zero
+private lemma freeAbelianGroup_smul_of_eq_zero
   {a : T}
   {m : ℤ}
 -- given
@@ -62,15 +59,13 @@ lemma freeAbelianGroup_smul_of_eq_zero
   rw [map_zsmul, FreeAbelianGroup.lift_apply_of] at this
   simpa using this
 
-end AlgebraicTopologyI
 
-namespace AlgebraicTopologyI
 
 /--
 [alternating_sum_range_parity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
 @[path]
-lemma alternating_sum_range_parity
+private lemma alternating_sum_range_parity
   {N : ℕ} :
 -- imply
   ∑ i ∈ Finset.range N, (-1 : ℤ) ^ i = if Odd N then 1 else 0 := by
@@ -84,15 +79,13 @@ lemma alternating_sum_range_parity
     · simp only [hk, not_false_eq_true, ite_false, ite_true]
       rw [(Nat.not_odd_iff_even.mp hk).neg_one_pow]; ring
 
-end AlgebraicTopologyI
 
-namespace AlgebraicTopologyI
 
 /--
 [alternating_sum_fin_parity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
 @[path]
-lemma alternating_sum_fin_parity
+private lemma alternating_sum_fin_parity
   {n : ℕ} :
 -- imply
   (∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ)) = if Odd n then 1 else 0 := by
@@ -101,15 +94,13 @@ lemma alternating_sum_fin_parity
   simp only [show Odd (n + 2) ↔ Odd n from
     ⟨fun ⟨k, hk⟩ => ⟨k - 1, by omega⟩, fun ⟨k, hk⟩ => ⟨k + 1, by omega⟩⟩]
 
-end AlgebraicTopologyI
 
-namespace AlgebraicTopologyI
 
 /--
 [boundaryMap_punit_gen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
 -/
 @[path]
-lemma boundaryMap_punit_gen
+private lemma boundaryMap_punit_gen
   {n : ℕ}
   {σ : SingularSimplex (n + 1) PUnit}
   {σ₀ : SingularSimplex n PUnit} :
@@ -123,9 +114,8 @@ lemma boundaryMap_punit_gen
   conv_rhs => rw [show (∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ)) • FreeAbelianGroup.of σ₀ =
     ∑ i : Fin (n + 2), ((-1 : ℤ) ^ (i : ℕ)) • FreeAbelianGroup.of σ₀
     from by rw [← Finset.sum_smul]]
-  simp_rw [singularSimplex_punit_unique n _ σ₀]
+  simp_rw [singularSimplex_punit_unique (τ := σ₀)]
 
-end AlgebraicTopologyI
 
 /--
 [stdSimplex_coord_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/ConvexAcyclicity.lean)
@@ -247,4 +237,8 @@ private lemma stdSimplex_prod_acyclic_eq
   apply AlgebraicTopologyI.stdSimplex_prod_acyclic p q n c hc
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

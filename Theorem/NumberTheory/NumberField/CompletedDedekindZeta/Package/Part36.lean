@@ -4,7 +4,9 @@ import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part17
 import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part32
 public import Mathlib
 public import Theorem.Int.P2MUtil
-public import Abbrev.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part5
+public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part32
+public import Theorem.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part35
+public import Abbrev.Gapsw80T8MellinGammaPartialZeta.FunctionRealSpaceS.RealSpace.Type
 
 
 public section

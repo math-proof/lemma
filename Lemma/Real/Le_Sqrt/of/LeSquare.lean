@@ -1,6 +1,6 @@
 import Lemma.Real.GeSqrt_0
 import Lemma.Nat.Ge.of.Ge.Ge
-import Lemma.Int.Eq_0.of.LeSquare_0
+import Lemma.Int.Eq_0.LeSquare_0
 import Lemma.Real.Le_Sqrt.is.LeSquare.of.Ge_0.Ge_0
 open Nat Int Real
 
@@ -26,7 +26,7 @@ private lemma main
       rw [this]
       rw [this] at h
       norm_num
-      have := Eq_0.of.LeSquare_0 h
+      have := Eq_0.LeSquare_0 h
       linarith
   ·
     have := GeSqrt_0 (x := y)

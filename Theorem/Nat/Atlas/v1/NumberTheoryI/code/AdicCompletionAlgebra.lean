@@ -12,7 +12,6 @@ open IsDedekindDomain UniformSpace AdicCompletionAlgebra
 /--
 [algebraMap_withVal_continuous_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AdicCompletionAlgebra.lean)
 -/
-@[path]
 public theorem algebraMap_withVal_continuous_general_eq
   [CommRing A]
   [IsDedekindDomain A]
@@ -45,7 +44,6 @@ public theorem algebraMap_withVal_continuous_general_eq
 /--
 [continuous_algebraMap_adicCompletion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AdicCompletionAlgebra.lean)
 -/
-@[path]
 public theorem continuous_algebraMap_adicCompletion_eq
   [CommRing A]
   [IsDedekindDomain A]
@@ -78,7 +76,6 @@ public theorem continuous_algebraMap_adicCompletion_eq
 /--
 [adicCompletionMap_comp_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AdicCompletionAlgebra.lean)
 -/
-@[path]
 public theorem adicCompletionMap_comp_algebraMap_eq
   [CommRing A]
   [IsDedekindDomain A]
@@ -111,7 +108,6 @@ public theorem adicCompletionMap_comp_algebraMap_eq
 /--
 [isScalarTower_adicCompletion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AdicCompletionAlgebra.lean)
 -/
-@[path]
 public theorem isScalarTower_adicCompletion_eq
   [CommRing A]
   [IsDedekindDomain A]

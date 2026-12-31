@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc116armproof
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc116armproof.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bc110globalforest

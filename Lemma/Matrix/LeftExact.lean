@@ -2,13 +2,16 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 
 
-namespace LinearMap
+open LinearMap
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [exact_and_surjective_iff_forall_lcomp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/LeftExact.lean)
 -/
 @[path]
-lemma exact_and_surjective_iff_forall_lcomp
+private lemma exact_and_surjective_iff_forall_lcomp
   {R : Type u} [CommRing R]
   {M : Type v} [AddCommGroup M] [Module R M]
   {N : Type w} [AddCommGroup N] [Module R N]
@@ -48,8 +51,6 @@ lemma exact_and_surjective_iff_forall_lcomp
       have hinj := (h (P ⧸ range ψ)).1
       exact hinj huv
     exact ⟨exact_iff.mpr (le_antisymm hker (range_le_ker_iff.mpr hcomp)), hsurj⟩
-
-end LinearMap
 
 
 -- created on 2026-10-20

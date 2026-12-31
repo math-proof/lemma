@@ -1,5 +1,5 @@
 import Lemma.Rat.EqMulDiv.of.Ne_0
-import Lemma.Int.LeMulS.of.Ge.Lt_0
+import Lemma.Int.LeMulS.Lt_0.Ge
 import Lemma.Nat.Ne.of.Lt
 open Nat Rat Int
 
@@ -14,7 +14,7 @@ private lemma main
 -- imply
   a ≤ b := by
 -- proof
-  have := LeMulS.of.Ge.Lt_0 h₀ h₁
+  have := LeMulS.Lt_0.Ge h₀ h₁
   have h₁ := Ne.of.Lt h₁
   repeat rw [EqMulDiv.of.Ne_0 h₁] at this
   assumption

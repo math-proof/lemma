@@ -24,7 +24,7 @@ set_option maxRecDepth 100000
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 
-def rc12_isUpperFin (n : ℕ) (𝒜 : Finset (Finset (Fin n))) : Prop :=
+@[expose] def rc12_isUpperFin (n : ℕ) (𝒜 : Finset (Finset (Fin n))) : Prop :=
   ∀ S ∈ 𝒜, ∀ T : Finset (Fin n), S ⊆ T → T ∈ 𝒜
 
 end StatMech.Walls

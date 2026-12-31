@@ -10,7 +10,7 @@ public import Def.Combinatorics.Young.PieriJacobiTrudi.Part2
 open Finset BigOperators Matrix MvPolynomial
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

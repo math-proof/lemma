@@ -17,21 +17,21 @@ private lemma main
   {π : A}
   {z : L}
 -- given
-  (hp : p = Ideal.span {π})
-  (hq : q ≠ ⊥)
-  (hpq : Ideal.map (algebraMap A B) p ≤ q)
-  (he : Ideal.ramificationIdx' p q = 1)
-  (hz : z ≠ 0) :
+  (h₀ : p = Ideal.span {π})
+  (h₁ : q ≠ ⊥)
+  (h₂ : Ideal.map (algebraMap A B) p ≤ q)
+  (h₃ : Ideal.ramificationIdx' p q = 1)
+  (h₄ : z ≠ 0) :
 -- imply
   ∃ (n : ℤ) (b s : B), b ∉ q ∧ s ∉ q ∧
-      z * (algebraMap B L s) = (algebraMap A L π) ^ n * algebraMap B L b := by
+      z * algebraMap B L s = algebraMap A L π ^ n * algebraMap B L b := by
   classical
-    let v : HeightOneSpectrum B := ⟨q, inferInstance, hq⟩
+    let v : HeightOneSpectrum B := ⟨q, inferInstance, h₁⟩
     have hv : v.asIdeal = q := rfl
     set πB : B := algebraMap A B π with hπB
     have hmap : Ideal.map (algebraMap A B) p = Ideal.span {πB} := by
 -- proof
-      rw [hp, Ideal.map_span, Set.image_singleton]
+      rw [h₀, Ideal.map_span, Set.image_singleton]
     have hπB0 : πB ≠ 0 := by
       intro h0
       have hbot : Ideal.map (algebraMap A B) p = ⊥ := by rw [hmap, h0, Ideal.span_singleton_eq_bot]
@@ -42,7 +42,7 @@ private lemma main
       rwa [hmap, Ne, Ideal.span_singleton_eq_bot]
     have hvπ : v.intValuation πB = exp (-1 : ℤ) := by
       rw [v.intValuation_eq_exp_neg_multiplicity hπB0, hv, ← hmap,
-        ← Ideal.IsDedekindDomain.ramificationIdx'_eq_multiplicity hmap0 (inferInstance : q.IsPrime), he]
+        ← Ideal.IsDedekindDomain.ramificationIdx'_eq_multiplicity hmap0 (inferInstance : q.IsPrime), h₃]
       rfl
     have hπL : algebraMap A L π = algebraMap B L πB := by
       rw [hπB, ← IsScalarTower.algebraMap_apply]
@@ -50,10 +50,10 @@ private lemma main
       rw [hπL, HeightOneSpectrum.valuation_of_algebraMap, hvπ]
     have hπL0 : algebraMap A L π ≠ 0 := by
       rw [hπL]; apply (map_ne_zero_iff _ (IsFractionRing.injective B L)).mpr hπB0
-    have hwz0 : v.valuation L z ≠ 0 := (Valuation.ne_zero_iff _).mpr hz
+    have hwz0 : v.valuation L z ≠ 0 := (Valuation.ne_zero_iff _).mpr h₄
     set k : ℤ := log (v.valuation L z) with hk
     have hwz : v.valuation L z = exp k := by rw [hk, exp_log hwz0]
-    set y : L := z * (algebraMap A L π) ^ k with hy
+    set y : L := z * algebraMap A L π ^ k with hy
     have hwy : v.valuation L y = 1 := by
       rw [hy, map_mul, map_zpow₀, hwz, hwπ, ← exp_zsmul, ← exp_add]
       simp
@@ -72,4 +72,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-12-22
+-- updated on 2026-12-31

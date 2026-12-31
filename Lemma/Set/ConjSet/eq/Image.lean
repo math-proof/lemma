@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Structure.v1.Atlas.Buildings.code.Building.GroupApplicationsCh17
+
+
 open Set Topology Filter
 
 
@@ -8,7 +10,7 @@ open Set Topology Filter
 [conjSet_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
 @[path]
-lemma conjSet_eq
+private lemma conjSet_eq
   [Group G]
   [TopologicalSpace G]
   [IsTopologicalGroup G]
@@ -23,7 +25,7 @@ lemma conjSet_eq
 [isCompact_conjSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
 @[path]
-lemma isCompact_conjSet
+private lemma isCompact_conjSet
   [Group G]
   [TopologicalSpace G]
   [IsTopologicalGroup G]
@@ -40,7 +42,7 @@ lemma isCompact_conjSet
 [isOpen_conjSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
 @[path]
-lemma isOpen_conjSet
+private lemma isOpen_conjSet
   [Group G]
   [TopologicalSpace G]
   [IsTopologicalGroup G]
@@ -57,7 +59,7 @@ lemma isOpen_conjSet
 [isClosed_conjSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
 @[path]
-lemma isClosed_conjSet
+private lemma isClosed_conjSet
   [Group G]
   [TopologicalSpace G]
   [IsTopologicalGroup G]
@@ -69,14 +71,12 @@ lemma isClosed_conjSet
   IsClosed (conjSet g S) :=
 -- proof
   (conjHomeomorph g).isClosedMap _ hS
-end OpenImpliesClosed
 section BuildingFixer
 
 /--
 [one_mem_pointwiseFixer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma one_mem_pointwiseFixer
+private lemma one_mem_pointwiseFixer
   [Group G]
   {act : G → X → X}
   {Y : Set X}
@@ -90,8 +90,7 @@ lemma one_mem_pointwiseFixer
 /--
 [inv_mem_pointwiseFixer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma inv_mem_pointwiseFixer
+private lemma inv_mem_pointwiseFixer
   [Group G]
   {act : G → X → X}
   {Y : Set X}
@@ -112,8 +111,7 @@ lemma inv_mem_pointwiseFixer
 /--
 [pointwiseFixer_iUnion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma pointwiseFixer_iUnion
+private lemma pointwiseFixer_iUnion
   {act : G → X → X}
   {C : ι → Set X} :
 -- imply
@@ -128,8 +126,7 @@ lemma pointwiseFixer_iUnion
 /--
 [pointwiseFixer_image_eq_conj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma pointwiseFixer_image_eq_conj
+private lemma pointwiseFixer_image_eq_conj
   [Group G]
   {act : G → X → X}
   {C₀ : Set X}
@@ -163,8 +160,7 @@ section PointwiseFixer
 /--
 [pointwise_fixer_compact_open](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma pointwise_fixer_compact_open
+private lemma pointwise_fixer_compact_open
   [Group G]
   [TopologicalSpace G]
   [IsTopologicalGroup G]
@@ -202,17 +198,17 @@ lemma pointwise_fixer_compact_open
     ⋂ (i : Fin n), conjSet (h_conj i) (B : Set G) := by
     rw [hY_fixer_eq, pointwiseFixer_iUnion]
     congr 1; ext i
-    rw [h_transit i, pointwiseFixer_image_eq_conj act hact_mul hact_one,
+    rw [h_transit i, pointwiseFixer_image_eq_conj hact_mul hact_one (h_conj i),
       hB_fixer, conjSet_eq]
   rw [key]
   constructor
   ·
-    exact isOpen_iInter_of_finite (fun i => isOpen_conjSet (h_conj i) _ hB_open)
+    exact isOpen_iInter_of_finite (fun i => isOpen_conjSet (g := h_conj i) hB_open)
   ·
     have hB_closed : IsClosed (B : Set G) := Subgroup.isClosed_of_isOpen B hB_open
     apply IsCompact.of_isClosed_subset
-      (isCompact_conjSet (h_conj (⟨0, hn⟩ : Fin n)) _ hB_compact)
-    · exact isClosed_iInter (fun i => isClosed_conjSet (h_conj i) _ hB_closed)
+      (isCompact_conjSet (g := h_conj (⟨0, hn⟩ : Fin n)) hB_compact)
+    · exact isClosed_iInter (fun i => isClosed_conjSet (g := h_conj i) hB_closed)
     · exact Set.iInter_subset _ (⟨0, hn⟩ : Fin n)
 end PointwiseFixer
 section ClusterPoint
@@ -220,8 +216,7 @@ section ClusterPoint
 /--
 [compact_subgroup_cluster_point](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma compact_subgroup_cluster_point
+private lemma compact_subgroup_cluster_point
   [Group G]
   [TopologicalSpace G]
   [IsTopologicalGroup G]
@@ -240,8 +235,7 @@ lemma compact_subgroup_cluster_point
 /--
 [mapClusterPt_frequently_in_nhds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma mapClusterPt_frequently_in_nhds
+private lemma mapClusterPt_frequently_in_nhds
   [TopologicalSpace G]
   {β : G}
   {u : ℕ → G}
@@ -262,8 +256,7 @@ section FixerCoset
 /--
 [act_eq_of_mul_fixer](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma act_eq_of_mul_fixer
+private lemma act_eq_of_mul_fixer
   [Group G]
   {act : G → X → X}
   {bⱼ f : G}
@@ -281,8 +274,7 @@ lemma act_eq_of_mul_fixer
 /--
 [image_sub_from_fixer_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma image_sub_from_fixer_chain
+private lemma image_sub_from_fixer_chain
   [Group G]
   {act : G → X → X}
   {Y : ℕ → Set X}
@@ -299,7 +291,7 @@ lemma image_sub_from_fixer_chain
   intro x hx
   obtain ⟨i, hi⟩ := mem_iUnion.mp hx
   obtain ⟨j, hj, f, hf, hg_eq⟩ := hg_coset i
-  rw [hg_eq, act_eq_of_mul_fixer act hact_mul (b j) f hf hi]
+  rw [hg_eq, act_eq_of_mul_fixer hact_mul hf hi]
   exact hb_maps i j hj x hi
 end FixerCoset
 section StrongTransitivityTheorem
@@ -307,8 +299,7 @@ section StrongTransitivityTheorem
 /--
 [maximally_strong_transitivity_core](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma maximally_strong_transitivity_core
+private lemma maximally_strong_transitivity_core
   [Group G]
   [TopologicalSpace G]
   [IsTopologicalGroup G]
@@ -341,14 +332,14 @@ lemma maximally_strong_transitivity_core
   ∃ g : G, g ∈ (B : Set G) ∧ (fun x => act g x) '' A' = A₀ := by
 -- proof
   have hF_one : ∀ i, (1 : G) ∈ pointwiseFixer act (Y i) :=
-    fun i => one_mem_pointwiseFixer act hact_one (Y i)
+    fun i => one_mem_pointwiseFixer (Y := Y i) hact_one
   have hF_inv : ∀ i x, x ∈ pointwiseFixer act (Y i) → x⁻¹ ∈ pointwiseFixer act (Y i) :=
-    fun i x hx => inv_mem_pointwiseFixer act hact_mul hact_one hx
+    fun i x hx => inv_mem_pointwiseFixer hact_mul hact_one hx
   have hb_maps : ∀ i j, i ≤ j → ∀ x ∈ Y i, act (b j) x ∈ A₀ :=
     fun i j hij x hx => hb_maps_apt j x (hY_in_Aj i j hij hx)
   have hseq : ∀ i, (b 0)⁻¹ * b i ∈ B := fun i => B.mul_mem (B.inv_mem (hb 0)) (hb i)
-  obtain ⟨β, hβ_mem, hβ_cluster⟩ := compact_subgroup_cluster_point B hB_compact
-    (fun i => (b 0)⁻¹ * b i) hseq
+  obtain ⟨β, hβ_mem, hβ_cluster⟩ := compact_subgroup_cluster_point (B := B) (u := fun i => (b 0)⁻¹ * b i)
+    hB_compact hseq
   set g := b 0 * β with hg_def
   have hg_mem : g ∈ (B : Set G) := B.mul_mem (hb 0) hβ_mem
   have hg_coset : ∀ i, ∃ j ≥ i, ∃ f ∈ pointwiseFixer act (Y i), g = b j * f := by
@@ -357,24 +348,24 @@ lemma maximally_strong_transitivity_core
       (Homeomorph.mulLeft β).isOpenMap _ (hF_open i)
     have hU_nhds : (fun x => β * x) '' (pointwiseFixer act (Y i)) ∈ nhds β :=
       hU_open.mem_nhds ⟨1, hF_one i, by simp⟩
-    obtain ⟨j, hj, u, hu_mem, hu_eq⟩ :=
-      mapClusterPt_frequently_in_nhds hβ_cluster hU_nhds i
-    refine ⟨j, hj, u⁻¹, hF_inv i u hu_mem, ?_⟩
+    obtain ⟨j, hj, hu_mem⟩ :=
+      mapClusterPt_frequently_in_nhds (N := i) hβ_cluster hU_nhds
+    obtain ⟨u, hu_fixer, hu_eq⟩ := hu_mem
+    refine ⟨j, hj, u⁻¹, hF_inv i u hu_fixer, ?_⟩
     show b 0 * β = b j * u⁻¹
-    have h1 : β * u = (b 0)⁻¹ * b j := by exact_mod_cast hu_eq
+    have h1 : β * u = (b 0)⁻¹ * b j := hu_eq
     have h2 : b 0 * (β * u) = b j := by rw [h1]; group
     calc b 0 * β = b 0 * (β * u) * u⁻¹ := by group
       _ = b j * u⁻¹ := by rw [h2]
   have hg_maps : ∀ x ∈ A', act g x ∈ A₀ := by
     rw [hY_union]
-    exact image_sub_from_fixer_chain act hact_mul hb_maps hg_coset
+    exact image_sub_from_fixer_chain hact_mul hb_maps hg_coset
   exact ⟨g, hg_mem, hapt_surj g hg_maps⟩
 
 /--
 [maximally_strong_transitivity_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma maximally_strong_transitivity_theorem
+private lemma maximally_strong_transitivity_theorem
   [Group G]
   [TopologicalSpace G]
   [IsTopologicalGroup G]
@@ -395,9 +386,10 @@ lemma maximally_strong_transitivity_theorem
     hY_in_Aj, hF_open, hapt_surj, _⟩ :=
     Δ.exhaustion_data A'' hA''_max hC₀_sub_A''
   obtain ⟨g₀, hg₀_mem, hg₀_img⟩ := maximally_strong_transitivity_core
-    Δ.B Δ.B_compact Δ.B_open Δ.act Δ.act_mul Δ.act_one Δ.A₀ Δ.C₀
-    Δ.chamber_sub_apt Δ.B_eq_fixer A'' hC₀_sub_A''
-    Y hY_mono hC₀_in_Y hY_union A_chain hY_in_A b hb hb_maps hY_in_Aj
+    (B := Δ.B) (act := Δ.act) (A₀ := Δ.A₀) (C₀ := Δ.C₀) (A' := A'')
+    (Y := Y) (A_chain := A_chain) (b := b)
+    Δ.B_compact Δ.B_open Δ.act_mul Δ.act_one Δ.chamber_sub_apt Δ.B_eq_fixer
+    hC₀_sub_A'' hY_mono hC₀_in_Y hY_union hY_in_A hb hb_maps hY_in_Aj
     hF_open hapt_surj
   refine ⟨g₀ * h⁻¹, ?_, ?_⟩
   ·
@@ -439,8 +431,7 @@ section AscendingChain
 /--
 [ascending_chain_fixer_property](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma ascending_chain_fixer_property
+private lemma ascending_chain_fixer_property
   [Group G]
   {act : G → Apt → Apt}
   {A₀ : Apt}
@@ -465,8 +456,7 @@ section MaximalCorollary
 /--
 [preimage_of_image_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/GroupApplicationsCh17.lean)
 -/
-@[path]
-lemma preimage_of_image_eq
+private lemma preimage_of_image_eq
   [Group G]
   {act : G → X → X}
   {g : G}
@@ -489,9 +479,12 @@ lemma preimage_of_image_eq
       have h : act g⁻¹ (act g z) = x := hyx
       rw [← hact_mul, inv_mul_cancel, hact_one] at h; exact h.symm
     rwa [this]
-/-- Strong transitivity on apartments: every apartment of the maximal system
+/- Strong transitivity on apartments: every apartment of the maximal system
 is $G$-translated to the base apartment $A_0$. -/
-end MaximalCorollary
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

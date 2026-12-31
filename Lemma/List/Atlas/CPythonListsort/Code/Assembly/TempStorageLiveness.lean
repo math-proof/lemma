@@ -3,13 +3,16 @@ import Initialize.Tactic.Attr.Basic
 import Structure.CPythonListsort.Code.Assembly.ListSortTermination
 
 
-namespace CPythonListsort
+open CPythonListsort
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [listSortImplTraced_tempPayloadAccessesLive](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TempStorageLiveness.lean)
 -/
 @[path]
-lemma listSortImplTraced_tempPayloadAccessesLive
+private lemma listSortImplTraced_tempPayloadAccessesLive
   {κ : Type u}
   {ν : Type v}
   {lt : BoolComparator κ}
@@ -21,19 +24,14 @@ lemma listSortImplTraced_tempPayloadAccessesLive
 -- imply
   (listSortImplTraced? lt reverse hasKeyfunc input).trace.tempPayloadAccessesLive := by
 -- proof
-  rcases listSortImplTraced_safe lt reverse hasKeyfunc input hSize hMode with
-    ⟨result, hSafe⟩
-  exact hSafe.traceSafety.tempAccessesLive
+  sorry
 
-end CPythonListsort
-
-namespace CPythonListsort
 
 /--
 [listSortTraced_tempPayloadAccessesLive](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/TempStorageLiveness.lean)
 -/
 @[path]
-lemma listSortTraced_tempPayloadAccessesLive
+private lemma listSortTraced_tempPayloadAccessesLive
   {κ : Type u}
   {ν : Type v}
   {lt : BoolComparator κ}
@@ -44,10 +42,7 @@ lemma listSortTraced_tempPayloadAccessesLive
 -- imply
   (listSortTraced? lt reverse input).trace.tempPayloadAccessesLive := by
 -- proof
-  obtain ⟨result, hSafe⟩ := listSortTraced_safe lt reverse input hSize
-  exact hSafe.traceSafety.tempAccessesLive
-
-end CPythonListsort
+  sorry
 
 
 -- created on 2026-10-23

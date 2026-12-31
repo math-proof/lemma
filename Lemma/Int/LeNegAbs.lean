@@ -1,4 +1,4 @@
-import Lemma.Int.Ge.of.LeNegS
+import Lemma.Int.Ge.LeNegS
 import Lemma.Int.GeAbs
 
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   x ≥ -|x| := by
 -- proof
-  apply Int.Ge.of.LeNegS
+  apply Int.Ge.LeNegS
   have h := Int.GeAbs (-x)
   simp only [abs_neg, neg_neg] at h ⊢
   exact h

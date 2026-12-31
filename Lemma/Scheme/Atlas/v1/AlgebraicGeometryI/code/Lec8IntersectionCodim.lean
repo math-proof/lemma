@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.Lec8IntersectionCodim
 open Ideal
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [height_minPrime_sup_le_spanRank_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8IntersectionCodim.lean)
 -/
 @[path]
-lemma height_minPrime_sup_le_spanRank_add
+private lemma height_minPrime_sup_le_spanRank_add
   [CommRing R]
   [IsNoetherianRing R]
   {I J : Ideal R}
@@ -30,7 +33,7 @@ lemma height_minPrime_sup_le_spanRank_add
 [height_minPrime_sup_le_spanFinrank_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8IntersectionCodim.lean)
 -/
 @[path]
-lemma height_minPrime_sup_le_spanFinrank_add
+private lemma height_minPrime_sup_le_spanFinrank_add
   [CommRing R]
   [IsNoetherianRing R]
   {I J : Ideal R}
@@ -40,7 +43,7 @@ lemma height_minPrime_sup_le_spanFinrank_add
 -- imply
   P.height ≤ ↑(Submodule.spanFinrank I + Submodule.spanFinrank J) := by
 -- proof
-  have h := height_minPrime_sup_le_spanRank_add I J P hP
+  have h := height_minPrime_sup_le_spanRank_add (I := I) (J := J) (P := P) hP
   have hfgI : I.FG := IsNoetherian.noetherian I
   have hfgJ : J.FG := IsNoetherian.noetherian J
   have hltI := Submodule.spanRank_finite_iff_fg.mpr hfgI

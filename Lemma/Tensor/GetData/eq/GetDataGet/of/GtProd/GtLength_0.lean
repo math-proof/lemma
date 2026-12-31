@@ -1,5 +1,5 @@
 import Instance.Data.Tensor.Tensor
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.List.GtProdTail_0.GtProd_0
 import Lemma.Nat.LtDiv.of.Lt_Mul
 import Lemma.Vector.GetSplitAt_1.eq.GetUnflattenCast
@@ -47,7 +47,7 @@ private lemma main
         simp
         grind
       .
-        simpa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
+        simpa [ProdTake_1.eq.Get_0.GtLength_0 h_s]
     .
       simp
   .

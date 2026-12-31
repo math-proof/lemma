@@ -62,11 +62,12 @@ theorem bc102_leaf_boundary_free_on_subtype {p : Site d → Prop} (S : Set (Subt
   bc69_subtypeVal_injOn S
 
 
+open Classical in
 theorem bc102_spanForest_branch_le_leaf (ω : ConfigSpace (Sym2 (Site d))) (L R : ℕ)
     (c : Fin d → Fin (2 * L + 1)) (S : Set (Site d)) [Fintype (↑S : Type)] [Nonempty (↑S : Type)]
     (hmin : ∀ v : (↑S : Type), 1 ≤ (bc75_spanForest ω L R c S).degree v) :
     (bc80_branchFinset ω L R c S).card ≤ (bc80_leafFinset ω L R c S).card :=
-  bc80_branch_le_leaf ω L R c S (fun v => by convert hmin v using 2)
+  bc80_branch_le_leaf ω L R c S hmin
 
 
 theorem bc102_bc64_crossSV_refuted (L : ℕ) :

@@ -4,13 +4,16 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.CurveGenusGeometric
 open CurveGenusGeometric
 
 
-namespace CurveGenusGeometric
+open CurveGenusGeometric
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [cor29_arithmetic_eq_geometric_genus](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurveGenusGeometric.lean)
 -/
 @[path]
-lemma cor29_arithmetic_eq_geometric_genus
+private lemma cor29_arithmetic_eq_geometric_genus
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -29,15 +32,12 @@ lemma cor29_arithmetic_eq_geometric_genus
   unfold arithmeticGenus geometricGenus
   rw [LinearEquiv.finrank_eq hSD, Subspace.dual_finrank_eq]
 
-end CurveGenusGeometric
-
-namespace CurveGenusGeometric
 
 /--
 [genus_eq_finrank_kahler](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurveGenusGeometric.lean)
 -/
 @[path]
-lemma genus_eq_finrank_kahler
+private lemma genus_eq_finrank_kahler
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -56,15 +56,12 @@ lemma genus_eq_finrank_kahler
   unfold arithmeticGenus
   rw [LinearEquiv.finrank_eq hSD, Subspace.dual_finrank_eq]
 
-end CurveGenusGeometric
-
-namespace CurveGenusGeometric
 
 /--
 [euler_char_structure_sheaf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurveGenusGeometric.lean)
 -/
 @[path]
-lemma euler_char_structure_sheaf
+private lemma euler_char_structure_sheaf
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -85,15 +82,12 @@ lemma euler_char_structure_sheaf
   rw [h_h0, h_h1]
   simp
 
-end CurveGenusGeometric
-
-namespace CurveGenusGeometric
 
 /--
 [serre_duality_euler_char](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurveGenusGeometric.lean)
 -/
 @[path]
-lemma serre_duality_euler_char
+private lemma serre_duality_euler_char
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -105,15 +99,12 @@ lemma serre_duality_euler_char
 -- proof
   ring
 
-end CurveGenusGeometric
-
-namespace CurveGenusGeometric
 
 /--
 [geometricGenus_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurveGenusGeometric.lean)
 -/
 @[path]
-lemma geometricGenus_nonneg
+private lemma geometricGenus_nonneg
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -124,15 +115,12 @@ lemma geometricGenus_nonneg
 -- proof
   Int.natCast_nonneg _
 
-end CurveGenusGeometric
-
-namespace CurveGenusGeometric
 
 /--
 [genus_zero_iff_rational](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurveGenusGeometric.lean)
 -/
 @[path]
-lemma genus_zero_iff_rational
+private lemma genus_zero_iff_rational
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -149,17 +137,13 @@ lemma genus_zero_iff_rational
 -- imply
   arithmeticGenus k H1_O = 0 := by
 -- proof
-  rw [cor29_arithmetic_eq_geometric_genus k A H1_O hSD, hg]
-
-end CurveGenusGeometric
-
-namespace CurveGenusGeometric
+  rw [cor29_arithmetic_eq_geometric_genus (A := A) (H1_O := H1_O) hSD, hg]
 
 /--
 [genus_one_elliptic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CurveGenusGeometric.lean)
 -/
 @[path]
-lemma genus_one_elliptic
+private lemma genus_one_elliptic
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -176,9 +160,7 @@ lemma genus_one_elliptic
 -- imply
   arithmeticGenus k H1_O = 1 := by
 -- proof
-  rw [cor29_arithmetic_eq_geometric_genus k A H1_O hSD, hg]
-
-end CurveGenusGeometric
+  rw [cor29_arithmetic_eq_geometric_genus (A := A) (H1_O := H1_O) hSD, hg]
 
 
 -- created on 2026-10-23

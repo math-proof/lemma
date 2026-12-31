@@ -1,4 +1,4 @@
-import Lemma.Int.Eq_Neg.of.Add.eq.Zero
+import Lemma.Int.Eq_Neg.EqAdd
 import Lemma.Rat.Eq_Div.is.EqMul.of.Ne_0
 open Int Rat
 
@@ -19,7 +19,7 @@ private lemma main
     simp_all
   ·
     apply Eq_Div.of.EqMul.Ne_0.left ha
-    apply Eq_Neg.of.Add.eq.Zero h
+    apply Eq_Neg.EqAdd h
 
 
 -- created on 2024-07-01

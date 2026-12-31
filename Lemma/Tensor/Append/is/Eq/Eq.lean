@@ -1,7 +1,7 @@
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.DataAppend.as.AppendDataS
 import Lemma.Bool.SEq.is.Eq
-import Lemma.List.Eq.of.Append.Length
+import Lemma.List.Eq.EqAppendS.EqLengthS
 import Lemma.Vector.Eq.is.ToList
 open Tensor Bool Vector List
 
@@ -37,10 +37,10 @@ private lemma main
     constructor
     ·
       apply Eq.of.EqDataS
-      exact Eq.of.ToList (Eq.of.Append.Length hlen hval)
+      exact Eq.of.ToList (Eq.EqAppendS.EqLengthS hlen hval)
     ·
       apply Eq.of.EqDataS
-      exact Eq.of.ToList (Eq.of.Append.Length.drop hlen hval)
+      exact Eq.of.ToList (Eq.EqAppendS.EqLengthS.drop hlen hval)
   ·
     intro ⟨h₀, h₁⟩
     rw [h₀, h₁]

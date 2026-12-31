@@ -4,13 +4,16 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.ResidueSum
 open Polynomial Finset BigOperators ResidueSum
 
 
-namespace ResidueSum
+open ResidueSum
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [prod_erase_eval_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma prod_erase_eval_zero
+private lemma prod_erase_eval_zero
   [Field k]
   {n : ℕ}
   {a : Fin n → k}
@@ -23,15 +26,12 @@ lemma prod_erase_eval_zero
   simp only [eval_prod, eval_sub, eval_X, eval_C]
   exact Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hij.symm, Finset.mem_univ j⟩) (by simp)
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [coeff_summand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma coeff_summand
+private lemma coeff_summand
   [Field k]
   {n : ℕ}
   {c a : Fin n → k}
@@ -50,15 +50,12 @@ lemma coeff_summand
     exact hm.leadingCoeff
   rw [this, mul_one]
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residue_of_simple_pole](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residue_of_simple_pole
+private lemma residue_of_simple_pole
   [Field k]
   {c a : k} :
 -- imply
@@ -66,15 +63,12 @@ lemma residue_of_simple_pole
 -- proof
   simp [residueAtPole, derivative_sub, derivative_X, derivative_C]
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [partialFracNumer_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma partialFracNumer_eval
+private lemma partialFracNumer_eval
   [Field k]
   {n : ℕ}
   {c a : Fin n → k}
@@ -93,15 +87,12 @@ lemma partialFracNumer_eval
     rw [this]; ring
   · intro hj; exact absurd (Finset.mem_univ j) hj
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [poleProd_derivative_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma poleProd_derivative_eval
+private lemma poleProd_derivative_eval
   [Field k]
   {n : ℕ}
   {a : Fin n → k}
@@ -115,19 +106,16 @@ lemma poleProd_derivative_eval
   rw [Finset.sum_eq_single j]
   · simp [eval_prod, eval_sub, eval_X, eval_C]
   · intro i _ hij
-    have := prod_erase_eval_zero a i j hij
+    have := prod_erase_eval_zero (a := a) (i := i) (j := j) hij
     simp [this]
   · intro hj; exact absurd (Finset.mem_univ j) hj
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [partialFracNumer_coeff_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma partialFracNumer_coeff_top
+private lemma partialFracNumer_coeff_top
   [Field k]
   {n : ℕ}
   {c a : Fin n → k} :
@@ -136,17 +124,14 @@ lemma partialFracNumer_coeff_top
 -- proof
   unfold partialFracNumer
   simp only [Polynomial.finset_sum_coeff]
-  exact Finset.sum_congr rfl (fun i _ => coeff_summand c a i)
+  exact Finset.sum_congr rfl (fun i _ => coeff_summand (c := c) (a := a) (i := i))
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [derivative_at_simple_root](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma derivative_at_simple_root
+private lemma derivative_at_simple_root
   [Field k]
   {a : k}
   {R : k[X]} :
@@ -155,15 +140,12 @@ lemma derivative_at_simple_root
 -- proof
   simp [derivative_mul, derivative_sub, derivative_X, derivative_C]
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residue_eq_eval_div_cofactor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residue_eq_eval_div_cofactor
+private lemma residue_eq_eval_div_cofactor
   [Field k]
   {P R : k[X]}
   {a : k}
@@ -174,15 +156,12 @@ lemma residue_eq_eval_div_cofactor
 -- proof
   unfold residueAtPole; rw [derivative_at_simple_root]
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residue_partial_frac_eq_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residue_partial_frac_eq_coeff
+private lemma residue_partial_frac_eq_coeff
   [Field k]
   {n : ℕ}
   {c a : Fin n → k}
@@ -200,15 +179,12 @@ lemma residue_partial_frac_eq_coeff
     exact sub_ne_zero.mpr (fun h => hi.1 (hdist h.symm))
   field_simp
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residueAtInf_eq_neg_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residueAtInf_eq_neg_sum
+private lemma residueAtInf_eq_neg_sum
   [Field k]
   {n : ℕ}
   {c a : Fin n → k} :
@@ -217,15 +193,12 @@ lemma residueAtInf_eq_neg_sum
 -- proof
   unfold residueAtInfPartialFrac; rw [partialFracNumer_coeff_top]
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residue_sum_partial_frac](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residue_sum_partial_frac
+private lemma residue_sum_partial_frac
   [Field k]
   {n : ℕ}
   {c : Fin n → k}
@@ -236,18 +209,15 @@ lemma residue_sum_partial_frac
   (∑ i, residuePartialFrac c a i) + residueAtInfPartialFrac c a = 0 := by
 -- proof
   have h1 : ∀ i, residuePartialFrac c a i = c i :=
-    fun i => residue_partial_frac_eq_coeff c a i hdist
+    fun i => residue_partial_frac_eq_coeff (c := c) (a := a) (j := i) hdist
   simp_rw [h1, residueAtInf_eq_neg_sum, add_neg_cancel]
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residue_sum_const_over_two_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residue_sum_const_over_two_linear
+private lemma residue_sum_const_over_two_linear
   [Field k]
   {a b c : k}
 -- given
@@ -261,15 +231,12 @@ lemma residue_sum_const_over_two_linear
   have h2 : b - a ≠ 0 := sub_ne_zero.mpr (Ne.symm hab)
   field_simp; ring
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residue_sum_poly_two_poles](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residue_sum_poly_two_poles
+private lemma residue_sum_poly_two_poles
   [Field k]
   {P : k[X]}
   {a b : k}
@@ -294,15 +261,12 @@ lemma residue_sum_poly_two_poles
       simp [this]
   rw [hP_eq]; simp [eval_add, eval_mul, eval_C, eval_X]; field_simp; ring
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residue_sum_linear_over_two_poles](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residue_sum_linear_over_two_poles
+private lemma residue_sum_linear_over_two_poles
   [Field k]
   {a b d e : k}
 -- given
@@ -314,15 +278,12 @@ lemma residue_sum_linear_over_two_poles
   have h2 : b - a ≠ 0 := sub_ne_zero.mpr (Ne.symm hab)
   field_simp; ring
 
-end ResidueSum
-
-namespace ResidueSum
 
 /--
 [residue_sum_logarithmic_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ResidueSum.lean)
 -/
 @[path]
-lemma residue_sum_logarithmic_form
+private lemma residue_sum_logarithmic_form
   [Field k]
   {n m : ℕ}
   {_zeros : Fin n → k}
@@ -331,8 +292,6 @@ lemma residue_sum_logarithmic_form
   (∑ _i : Fin n, (1 : k)) + (∑ _j : Fin m, (-1 : k)) + ((↑m : k) - (↑n : k)) = 0 := by
 -- proof
   simp [Finset.sum_const]; ring
-
-end ResidueSum
 
 
 -- created on 2026-10-23

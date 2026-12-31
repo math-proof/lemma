@@ -9,7 +9,7 @@ private lemma main :
   Hyperreal.omega → ∞ := by
   apply Infinite.of.All_GtAbs
   intro ⟨δ, hδ⟩
-  simp [EqAbs.of.Gt_0 GtInfty0]
+  simp [EqAbs.Gt_0 GtInfty0]
   exact coe_lt_omega δ
 
 

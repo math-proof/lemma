@@ -1,5 +1,5 @@
-import Lemma.Hyperreal.Infinite.of.Infinite.StDiv.ne.Zero
-import Lemma.Hyperreal.Infinitesimal.of.Infinitesimal.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinite.StDiv.ne.Zero
+import Lemma.Hyperreal.Infinitesimal.Infinitesimal.StDiv.ne.Zero
 import Lemma.Hyperreal.InfiniteMul.of.Infinite.Infinite
 import Lemma.Hyperreal.StInv.eq.Inv.of.EqSt
 import Lemma.Hyperreal.Lt0StInvMul.of.StDiv.gt.Zero.NotInfinite.NotInfinite.NotInfinitesimal.NotInfinitesimal
@@ -16,7 +16,7 @@ private lemma main
   stdPart (a * b)⁻¹ ≥ 0 := by
 -- proof
   if h_a_inf : a → ∞ then
-    have h_b_inf := Infinite.of.Infinite.StDiv.ne.Zero.left (by linarith) h_a_inf (b := b)
+    have h_b_inf := Infinite.StDiv.ne.Zero.left (by linarith) h_a_inf (b := b)
     have h_ab_inf := InfiniteMul.of.Infinite.Infinite h_a_inf h_b_inf
     have h_nonneg_st_inv_ab := EqStdPart_0 h_ab_inf
     have h_nonneg_st_inv_ab := StInv.eq.Inv.of.EqSt h_nonneg_st_inv_ab

@@ -5,13 +5,16 @@ open WeakMordellWeil
 open scoped Classical
 
 
-namespace WeakMordellWeil
+open WeakMordellWeil
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [lemma_25_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/MordellWeil.lean)
 -/
 @[path]
-lemma lemma_25_3
+private lemma lemma_25_3
   {a b X Y : ℚ}
 -- given
   (hb : b ≠ 0)
@@ -94,15 +97,12 @@ lemma lemma_25_3
       ·
         rw [hY0]; ring
 
-end WeakMordellWeil
-
-namespace WeakMordellWeil
 
 /--
 [sqfree_divisors_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/MordellWeil.lean)
 -/
 @[path]
-lemma sqfree_divisors_finite
+private lemma sqfree_divisors_finite
   {B : ℤ}
 -- given
   (hB : B ≠ 0) :
@@ -116,15 +116,12 @@ lemma sqfree_divisors_finite
     infer_instance
   · intro x ⟨_, hd⟩; exact hd
 
-end WeakMordellWeil
-
-namespace WeakMordellWeil
 
 /--
 [corollary_25_6](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/MordellWeil.lean)
 -/
 @[path]
-lemma corollary_25_6
+private lemma corollary_25_6
   {a b : ℤ}
 -- given
   (hb : b ≠ 0)
@@ -132,9 +129,8 @@ lemma corollary_25_6
 -- imply
   Set.Finite {r : ℤ | Squarefree r ∧ r ∣ (a ^ 2 - 4 * b)} ∧ Set.Finite {r : ℤ | Squarefree r ∧ r ∣ (16 * b)} :=
 -- proof
-  ⟨sqfree_divisors_finite _ hdisc, sqfree_divisors_finite _ (by omega)⟩
-
-end WeakMordellWeil
+  ⟨sqfree_divisors_finite (B := a ^ 2 - 4 * b) hdisc,
+    sqfree_divisors_finite (B := 16 * b) (by omega)⟩
 
 
 -- created on 2026-10-23

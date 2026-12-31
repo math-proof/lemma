@@ -1,17 +1,20 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Instance.v1.Atlas.NumberTheoryI.code.HenselLemmas
-open Polynomial IsLocalRing Ring
+
+
+open Polynomial IsLocalRing Ring IsDiscreteValuationRing
 
 
 /--
 [hensel_simple_root_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma hensel_simple_root_lift
+private lemma hensel_simple_root_lift
   [CommRing A]
   [IsDomain A]
   [IsDiscreteValuationRing A]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
   {f : A[X]}
   {a_bar : ResidueField A}
 -- given
@@ -21,30 +24,28 @@ lemma hensel_simple_root_lift
 -- imply
   ∃ a : A, f.IsRoot a ∧ residue A a = a_bar := by
 -- proof
-  have := (HenselianLocalRing.TFAE A).out 0 1
+  have := (HenselianLocalRing.TFAE A).out 1 2
   exact this.mp inferInstance f hf a_bar hroot hsimple
 section NewtonIteration
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-  [IsAdicComplete (maximalIdeal A) A]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
 
 /--
 [hensel_newton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma hensel_newton
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma hensel_newton
   {f : A[X]}
   {a₀ : A}
 -- given
-  (h₁ : f.eval a₀ ∈ maximalIdeal A)
+  (h₁ : f.eval a₀ ∈ IsLocalRing.maximalIdeal A)
   (h₂ : IsUnit (f.derivative.eval a₀)) :
 -- imply
-  ∃ a : A, f.IsRoot a ∧ a - a₀ ∈ maximalIdeal A := by
+  ∃ a : A, f.IsRoot a ∧ a - a₀ ∈ IsLocalRing.maximalIdeal A := by
 -- proof
   classical
-  set I := maximalIdeal A
+  set I := IsLocalRing.maximalIdeal A
+  letI : IsAdicComplete I A := by dsimp [I]; infer_instance
   set f' := derivative f
   let c : ℕ → A := fun n =>
     Nat.recOn n a₀ fun _ b => b - f.eval b * Ring.inverse (f'.eval b)
@@ -70,7 +71,7 @@ lemma hensel_newton
   have hfcI : ∀ n, f.eval (c n) ∈ I ^ (n + 1) := by
     intro n
     induction n with
-    | zero => simpa only [Nat.rec_zero, zero_add, pow_one] using h₁
+    | zero => simpa only [c, Nat.rec_zero, zero_add, pow_one] using h₁
     | succ n ih =>
       rw [← taylor_eval_sub (c n), hc, sub_eq_add_neg, sub_eq_add_neg, add_neg_cancel_comm]
       rw [eval_eq_sum, sum_over_range' _ _ _ (lt_add_of_pos_right _ zero_lt_two),
@@ -106,7 +107,7 @@ lemma hensel_newton
       symm
       rw [SModEq.zero, Ideal.neg_mem_iff]
       refine Ideal.mul_mem_right _ _ (Ideal.pow_le_pow_right ?_ (hfcI _))
-      rwa [add_assoc]
+      omega
   obtain ⟨a, ha⟩ := IsPrecomplete.prec' c (cauchy _ _)
   refine ⟨a, ?_, ?_⟩
   ·
@@ -130,22 +131,19 @@ lemma hensel_newton
 end NewtonIteration
 section HenselNewtonConvergence
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-  [IsAdicComplete (maximalIdeal A) A]
+  [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
 
 /--
 [hensel_newton_valuation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma hensel_newton_valuation
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma hensel_newton_valuation
   {f : A[X]}
   {a₀ : A}
 -- given
   (hval : addVal A (f.eval a₀) > 2 * addVal A (f.derivative.eval a₀)) :
 -- imply
-  ∃ a : A, f.IsRoot a ∧ a - a₀ ∈ maximalIdeal A := by
+  ∃ a : A, f.IsRoot a ∧ a - a₀ ∈ IsLocalRing.maximalIdeal A := by
 -- proof
   have hf'ne : f.derivative.eval a₀ ≠ 0 := by
     intro h; rw [h, addVal_eq_top_iff.mpr rfl] at hval; simp at hval
@@ -154,7 +152,7 @@ lemma hensel_newton_valuation
     rw [sq, ← addVal_le_iff_dvd, addVal_mul]
     exact le_of_lt (by rwa [two_mul] at hval)
   obtain ⟨q₀, hq₀⟩ := hdvd
-  have hq₀_mem : q₀ ∈ maximalIdeal A := by
+  have hq₀_mem : q₀ ∈ IsLocalRing.maximalIdeal A := by
     by_cases hq0 : q₀ = 0
     · rw [hq0]; exact Ideal.zero_mem _
     rw [mem_maximalIdeal, mem_nonunits_iff]
@@ -177,7 +175,7 @@ lemma hensel_newton_valuation
   have htaylor : f = C (f.eval a₀) + C d * (X - C a₀) + g * (X - C a₀) ^ 2 := by
     linear_combination hq1 + (X - C a₀) * hg
   set H := C q₀ + X + g.comp (C a₀ + C d * X) * X ^ 2 with hH_def
-  have hH0 : H.eval 0 ∈ maximalIdeal A := by
+  have hH0 : H.eval 0 ∈ IsLocalRing.maximalIdeal A := by
     simp [hH_def, eval_add, eval_mul, eval_comp, eval_pow, eval_C, eval_X]
     exact hq₀_mem
   have hH'0 : IsUnit (H.derivative.eval 0) := by
@@ -185,7 +183,7 @@ lemma hensel_newton_valuation
       simp [hH_def, derivative_add, derivative_C, derivative_X, derivative_mul,
         derivative_comp, derivative_pow, eval_add, eval_mul, eval_comp, eval_pow, eval_C, eval_X]
     rw [this]; exact isUnit_one
-  obtain ⟨b, hHb, hb_mem⟩ := hensel_newton H 0 hH0 hH'0
+  obtain ⟨b, hHb, hb_mem⟩ := hensel_newton (f := H) (a₀ := 0) hH0 hH'0
   rw [sub_zero] at hb_mem
   have hkey : d ^ 2 * H.eval b = f.eval (a₀ + d * b) := by
     have heval : ∀ x, f.eval x = f.eval a₀ + d * (x - a₀) + g.eval x * (x - a₀) ^ 2 := by
@@ -208,21 +206,18 @@ lemma hensel_newton_valuation
 [isUnit_one_add_mul_of_mem_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma isUnit_one_add_mul_of_mem_maximalIdeal
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma isUnit_one_add_mul_of_mem_maximalIdeal
   {c b : A}
 -- given
-  (hb : b ∈ maximalIdeal A) :
+  (hb : b ∈ IsLocalRing.maximalIdeal A) :
 -- imply
   IsUnit (1 + c * b) := by
 -- proof
   by_contra h
-  have hmem : 1 + c * b ∈ maximalIdeal A := by
+  have hmem : 1 + c * b ∈ IsLocalRing.maximalIdeal A := by
     rw [mem_maximalIdeal, mem_nonunits_iff]; exact h
-  have h1 : (1 : A) ∈ maximalIdeal A := by
-    have := (maximalIdeal A).sub_mem hmem (Ideal.mul_mem_left _ c hb)
+  have h1 : (1 : A) ∈ IsLocalRing.maximalIdeal A := by
+    have := (IsLocalRing.maximalIdeal A).sub_mem hmem (Ideal.mul_mem_left _ c hb)
     rwa [show (1 + c * b) - c * b = 1 from by ring] at this
   exact (IsLocalRing.maximalIdeal.isMaximal (R := A)).ne_top
     ((Ideal.eq_top_iff_one _).mpr h1)
@@ -231,10 +226,7 @@ lemma isUnit_one_add_mul_of_mem_maximalIdeal
 [addVal_add_eq_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma addVal_add_eq_of_lt
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma addVal_add_eq_of_lt
   {a b : A}
 -- given
   (h : IsDiscreteValuationRing.addVal A a < IsDiscreteValuationRing.addVal A b) :
@@ -248,10 +240,7 @@ lemma addVal_add_eq_of_lt
 [addVal_eval_sub_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma addVal_eval_sub_ge
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma addVal_eval_sub_ge
   {p : A[X]}
   {a a₀ : A} :
 -- imply
@@ -270,10 +259,7 @@ lemma addVal_eval_sub_ge
 [hensel_newton_derivative_stability](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma hensel_newton_derivative_stability
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma hensel_newton_derivative_stability
   {f : A[X]}
   {a a₀ : A}
 -- given
@@ -284,16 +270,13 @@ lemma hensel_newton_derivative_stability
   rw [show f.derivative.eval a =
     f.derivative.eval a₀ + (f.derivative.eval a - f.derivative.eval a₀) from by ring]
   apply addVal_add_eq_of_lt
-  exact lt_of_lt_of_le hva (addVal_eval_sub_ge _ a a₀)
+  exact lt_of_lt_of_le hva (addVal_eval_sub_ge (p := f.derivative) (a := a) (a₀ := a₀))
 
 /--
 [hensel_newton_root_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma hensel_newton_root_unique
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma hensel_newton_root_unique
   {f : A[X]}
   {a a' a₀ : A}
 -- given
@@ -335,17 +318,15 @@ lemma hensel_newton_root_unique
       have hsub : min (addVal A (a' - a₀)) (addVal A (a - a₀)) ≤
         addVal A (a' - a) := by
         rw [show a' - a = (a' - a₀) + (-(a - a₀)) from by ring]
-        calc min (addVal A (a' - a₀)) (addVal A (a - a₀))
-          = min (addVal A (a' - a₀)) (addVal A (-(a - a₀))) := by
-            rw [AddValuation.map_neg]
-          _ ≤ addVal A ((a' - a₀) + -(a - a₀)) := (addVal A).map_add _ _
+        rw [← AddValuation.map_neg (addVal A) (a - a₀)]
+        exact (addVal A).map_add _ _
       exact lt_of_lt_of_le (lt_min hva' hva) hsub
     have hderiv_eq :
       addVal A (f.derivative.eval a) = addVal A (f.derivative.eval a₀) := by
       rw [show f.derivative.eval a =
         f.derivative.eval a₀ + (f.derivative.eval a - f.derivative.eval a₀) from by ring]
       apply addVal_add_eq_of_lt
-      exact lt_of_lt_of_le hva (addVal_eval_sub_ge _ a a₀)
+      exact lt_of_lt_of_le hva (addVal_eval_sub_ge (p := f.derivative) (a := a) (a₀ := a₀))
     have heq_neg : f.derivative.eval a = -(g_taylor.eval a' * (a' - a)) :=
       eq_neg_of_add_eq_zero_left h
     have hge : addVal A (f.derivative.eval a₀) < addVal A (f.derivative.eval a) := by
@@ -360,14 +341,11 @@ lemma hensel_newton_root_unique
 [addVal_lt_addVal_mul_of_mem_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma addVal_lt_addVal_mul_of_mem_maximalIdeal
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma addVal_lt_addVal_mul_of_mem_maximalIdeal
   {d q : A}
 -- given
   (hd : d ≠ 0)
-  (hq : q ∈ maximalIdeal A)
+  (hq : q ∈ IsLocalRing.maximalIdeal A)
   (_hq0 : q ≠ 0) :
 -- imply
   addVal A d < addVal A d + addVal A q := by
@@ -387,16 +365,13 @@ lemma addVal_lt_addVal_mul_of_mem_maximalIdeal
 [hensel_newton_valuation_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/HenselLemmas.lean)
 -/
 @[path]
-lemma hensel_newton_valuation_full
-  [CommRing A]
-  [IsDomain A]
-  [IsDiscreteValuationRing A]
+private lemma hensel_newton_valuation_full
   {f : A[X]}
   {a₀ : A}
 -- given
   (hval : addVal A (f.eval a₀) > 2 * addVal A (f.derivative.eval a₀)) :
 -- imply
-  ∃ a : A, f.IsRoot a ∧ a - a₀ ∈ maximalIdeal A ∧ addVal A (a - a₀) + 2 * addVal A (f.derivative.eval a₀) ≥ addVal A (f.eval a₀) ∧ (∀ a' : A, f.IsRoot a' → addVal A (f.derivative.eval a₀) < addVal A (a' - a₀) → a' = a) ∧ addVal A (f.derivative.eval a) = addVal A (f.derivative.eval a₀) := by
+  ∃ a : A, f.IsRoot a ∧ a - a₀ ∈ IsLocalRing.maximalIdeal A ∧ addVal A (a - a₀) + 2 * addVal A (f.derivative.eval a₀) ≥ addVal A (f.eval a₀) ∧ (∀ a' : A, f.IsRoot a' → addVal A (f.derivative.eval a₀) < addVal A (a' - a₀) → a' = a) ∧ addVal A (f.derivative.eval a) = addVal A (f.derivative.eval a₀) := by
 -- proof
   have hf'ne : f.derivative.eval a₀ ≠ 0 := by
     intro h; rw [h, addVal_eq_top_iff.mpr rfl] at hval; simp at hval
@@ -405,7 +380,7 @@ lemma hensel_newton_valuation_full
     rw [sq, ← addVal_le_iff_dvd, addVal_mul]
     exact le_of_lt (by rwa [two_mul] at hval)
   obtain ⟨q₀, hq₀⟩ := hdvd
-  have hq₀_mem : q₀ ∈ maximalIdeal A := by
+  have hq₀_mem : q₀ ∈ IsLocalRing.maximalIdeal A := by
     by_cases hq0 : q₀ = 0
     · rw [hq0]; exact Ideal.zero_mem _
     rw [mem_maximalIdeal, mem_nonunits_iff]
@@ -427,14 +402,14 @@ lemma hensel_newton_valuation_full
   have htaylor : f = C (f.eval a₀) + C d * (X - C a₀) + g * (X - C a₀) ^ 2 := by
     linear_combination hq1 + (X - C a₀) * hg
   set H := C q₀ + X + g.comp (C a₀ + C d * X) * X ^ 2 with hH_def
-  have hH0 : H.eval 0 ∈ maximalIdeal A := by
+  have hH0 : H.eval 0 ∈ IsLocalRing.maximalIdeal A := by
     simp [hH_def, eval_add, eval_mul, eval_comp, eval_pow, eval_C, eval_X]; exact hq₀_mem
   have hH'0 : IsUnit (H.derivative.eval 0) := by
     have : H.derivative.eval 0 = 1 := by
       simp [hH_def, derivative_add, derivative_C, derivative_X, derivative_mul,
         derivative_comp, derivative_pow, eval_add, eval_mul, eval_comp, eval_pow, eval_C, eval_X]
     rw [this]; exact isUnit_one
-  obtain ⟨b, hHb, hb_mem⟩ := hensel_newton H 0 hH0 hH'0
+  obtain ⟨b, hHb, hb_mem⟩ := hensel_newton (f := H) (a₀ := 0) hH0 hH'0
   rw [sub_zero] at hb_mem
   have hkey : d ^ 2 * H.eval b = f.eval (a₀ + d * b) := by
     have heval : ∀ x, f.eval x = f.eval a₀ + d * (x - a₀) + g.eval x * (x - a₀) ^ 2 := by
@@ -446,7 +421,7 @@ lemma hensel_newton_valuation_full
     rw [heval, hq₀]; ring
   have hroot : f.IsRoot (a₀ + d * b) := by
     show f.eval (a₀ + d * b) = 0; rw [← hkey, hHb, mul_zero]
-  have hmem : (a₀ + d * b) - a₀ ∈ maximalIdeal A := by
+  have hmem : (a₀ + d * b) - a₀ ∈ IsLocalRing.maximalIdeal A := by
     simp only [add_sub_cancel_left]; exact Ideal.mul_mem_left _ d hb_mem
   have hHb_elem : q₀ + b + g.eval (a₀ + d * b) * b ^ 2 = 0 := by
     have := hHb
@@ -481,9 +456,13 @@ lemma hensel_newton_valuation_full
   set a := a₀ + d * b
   refine ⟨a, hroot, hmem, hbound, ?_, ?_⟩
   · intro a' hroot' hva'
-    exact (hensel_newton_root_unique f a a' a₀ hroot hroot' hva_gt hva').symm
-  · exact hensel_newton_derivative_stability f a a₀ hva_gt
+    exact (hensel_newton_root_unique (f := f) (a := a) (a' := a') (a₀ := a₀) hroot hroot' (by simpa [d] using hva_gt) (by simpa [d] using hva')).symm
+  · exact hensel_newton_derivative_stability (f := f) (a := a) (a₀ := a₀) (by simpa [d] using hva_gt)
 end HenselNewtonConvergence
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

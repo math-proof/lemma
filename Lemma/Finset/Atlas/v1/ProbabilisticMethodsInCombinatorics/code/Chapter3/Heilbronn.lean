@@ -4,13 +4,16 @@ import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter3.Heilbronn
 open Set Finset Heilbronn
 
 
-namespace Heilbronn
+open Heilbronn
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [intDetFin_cast_eq_vandermonde](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/Heilbronn.lean)
 -/
 @[path]
-lemma intDetFin_cast_eq_vandermonde
+private lemma intDetFin_cast_eq_vandermonde
   {p : ℕ}
   {a b c : Fin p} :
 -- imply
@@ -18,15 +21,12 @@ lemma intDetFin_cast_eq_vandermonde
 -- proof
   simp only [intDetFin]; push_cast; ring
 
-end Heilbronn
-
-namespace Heilbronn
 
 /--
 [fin_eq_of_zmod_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/Heilbronn.lean)
 -/
 @[path]
-lemma fin_eq_of_zmod_eq
+private lemma fin_eq_of_zmod_eq
   {p : ℕ}
   {a b : Fin p}
 -- given
@@ -37,15 +37,12 @@ lemma fin_eq_of_zmod_eq
   Fin.ext (ZMod.val_natCast_of_lt a.isLt ▸ ZMod.val_natCast_of_lt b.isLt ▸
     congr_arg ZMod.val h)
 
-end Heilbronn
-
-namespace Heilbronn
 
 /--
 [intDetFin_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/Heilbronn.lean)
 -/
 @[path]
-lemma intDetFin_ne_zero
+private lemma intDetFin_ne_zero
   {p : ℕ}
   {a b c : Fin p}
 -- given
@@ -61,19 +58,16 @@ lemma intDetFin_ne_zero
   rw [intDetFin_cast_eq_vandermonde] at h1
   haveI : Fact (Nat.Prime p) := ⟨hp⟩
   exact (mul_ne_zero (mul_ne_zero
-    (sub_ne_zero.mpr (fun heq => hab (fin_eq_of_zmod_eq b a heq).symm))
-    (sub_ne_zero.mpr (fun heq => hac (fin_eq_of_zmod_eq c a heq).symm)))
-    (sub_ne_zero.mpr (fun heq => hbc (fin_eq_of_zmod_eq c b heq).symm))) h1
+    (sub_ne_zero.mpr (fun heq => hab (fin_eq_of_zmod_eq (a := b) (b := a) heq).symm))
+    (sub_ne_zero.mpr (fun heq => hac (fin_eq_of_zmod_eq (a := c) (b := a) heq).symm)))
+    (sub_ne_zero.mpr (fun heq => hbc (fin_eq_of_zmod_eq (a := c) (b := b) heq).symm))) h1
 
-end Heilbronn
-
-namespace Heilbronn
 
 /--
 [cross_product_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/Heilbronn.lean)
 -/
 @[path]
-lemma cross_product_formula
+private lemma cross_product_formula
   {p : ℕ}
   {a b c : Fin p}
 -- given
@@ -85,15 +79,12 @@ lemma cross_product_formula
   have hpne : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.pos_iff_ne_zero.mp hp)
   field_simp; norm_cast
 
-end Heilbronn
-
-namespace Heilbronn
 
 /--
 [triangleArea_parabolaPoint_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/Heilbronn.lean)
 -/
 @[path]
-lemma triangleArea_parabolaPoint_bound
+private lemma triangleArea_parabolaPoint_bound
   {p : ℕ}
   {a b c : Fin p}
 -- given
@@ -106,22 +97,19 @@ lemma triangleArea_parabolaPoint_bound
 -- proof
   have hpp : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp.pos
   simp only [triangleArea]
-  rw [cross_product_formula p hp.pos a b c, abs_div,
+  rw [cross_product_formula (a := a) (b := b) (c := c) hp.pos, abs_div,
     abs_of_pos (show (0:ℝ) < (p:ℝ)^2 from by positivity), div_div]
   have hdet_abs : (1 : ℝ) ≤ |(intDetFin a b c : ℝ)| := by
-    exact_mod_cast Int.one_le_abs (intDetFin_ne_zero hp a b c hab hac hbc)
+    exact_mod_cast Int.one_le_abs (intDetFin_ne_zero (a := a) (b := b) (c := c) hp hab hac hbc)
   rw [ge_iff_le, show 2 * (p : ℝ) ^ 2 = (p : ℝ) ^ 2 * 2 from by ring]
   exact div_le_div_of_nonneg_right hdet_abs (by positivity)
 
-end Heilbronn
-
-namespace Heilbronn
 
 /--
 [parabolaPoint_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/Heilbronn.lean)
 -/
 @[path]
-lemma parabolaPoint_injective
+private lemma parabolaPoint_injective
   {p : ℕ}
 -- given
   (hp : 0 < p) :
@@ -135,15 +123,12 @@ lemma parabolaPoint_injective
   rw [div_eq_div_iff hpp hpp] at h1
   exact Fin.ext (Nat.cast_injective (mul_right_cancel₀ hpp h1))
 
-end Heilbronn
-
-namespace Heilbronn
 
 /--
 [parabolaPoint_mem_unitSquare](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/Heilbronn.lean)
 -/
 @[path]
-lemma parabolaPoint_mem_unitSquare
+private lemma parabolaPoint_mem_unitSquare
   {p : ℕ}
   {i : Fin p}
 -- given
@@ -158,15 +143,12 @@ lemma parabolaPoint_mem_unitSquare
     ⟨(div_le_one hpp).mpr (by exact_mod_cast (Fin.is_lt i).le),
       (div_le_one hpp).mpr (by exact_mod_cast (Nat.mod_lt _ hp.pos).le)⟩⟩
 
-end Heilbronn
-
-namespace Heilbronn
 
 /--
 [heilbronn_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter3/Heilbronn.lean)
 -/
 @[path]
-lemma heilbronn_lower_bound
+private lemma heilbronn_lower_bound :
 -- imply
   ∃ c : ℝ, c > 0 ∧ ∀ n : ℕ, n ≥ 3 → ∃ S : Finset (ℝ × ℝ), S.card = n ∧ (↑S : Set (ℝ × ℝ)) ⊆ unitSquare ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x ≠ y → x ≠ z → y ≠ z → triangleArea x y z ≥ c / (n : ℝ) ^ 2 := by
 -- proof
@@ -187,7 +169,7 @@ lemma heilbronn_lower_bound
     have hxf : x ∈ S_full := hS_sub hx
     simp only [S_full, Finset.mem_image, Finset.mem_univ, true_and] at hxf
     obtain ⟨i, rfl⟩ := hxf
-    exact parabolaPoint_mem_unitSquare hp_prime i
+    exact parabolaPoint_mem_unitSquare (p := p) hp_prime (i := i)
   · intro x hx y hy z hz hxy hxz hyz
     have hxf : x ∈ S_full := hS_sub hx
     have hyf : y ∈ S_full := hS_sub hy
@@ -199,7 +181,8 @@ lemma heilbronn_lower_bound
     have hij : i ≠ j := fun h => hxy (congrArg _ h)
     have hik : i ≠ k := fun h => hxz (congrArg _ h)
     have hjk : j ≠ k := fun h => hyz (congrArg _ h)
-    have h_area := triangleArea_parabolaPoint_bound hp_prime i j k hij hik hjk
+    have h_area := triangleArea_parabolaPoint_bound (p := p) hp_prime (a := i) (b := j) (c := k)
+      hij hik hjk
     have h_bound : (1 : ℝ) / (2 * (p : ℝ) ^ 2) ≥ 1 / 8 / (n : ℝ) ^ 2 := by
       rw [ge_iff_le, div_div,
         div_le_div_iff₀ (by positivity : (0:ℝ) < 8 * (n:ℝ)^2)
@@ -207,8 +190,6 @@ lemma heilbronn_lower_bound
       have h : (p : ℝ) ≤ 2 * n := by exact_mod_cast hp2n
       nlinarith [sq_nonneg ((p : ℝ)), sq_nonneg ((n : ℝ))]
     linarith
-
-end Heilbronn
 
 
 -- created on 2026-10-23

@@ -32,9 +32,9 @@ private lemma main
       ·
         simp
         rw [List.Append_Append.eq.AppendAppend]
-        apply List.Append.of.Eq
+        apply List.Append.Eq
         rw [List.ZipWith_Append.eq.AppendZipWithS]
-        apply List.Append.of.Eq
+        apply List.Append.Eq
         simp
     rw [EqCast_0'0.of.Eq hp]
   ·
@@ -55,9 +55,9 @@ private lemma main
       ·
         simp
         rw [List.Append_Append.eq.AppendAppend]
-        apply List.Append.of.Eq
+        apply List.Append.Eq
         rw [List.ZipWith__Append.eq.AppendZipWithS]
-        apply List.Append.of.Eq
+        apply List.Append.Eq
         simp
     rw [EqCast_0'0.of.Eq hp]
   ·
@@ -91,9 +91,9 @@ private lemma ndarray
       ·
         simp
         rw [List.Append_Append.eq.AppendAppend]
-        apply List.Append.of.Eq
+        apply List.Append.Eq
         rw [List.ZipWith_Append.eq.AppendZipWithS]
-        apply List.Append.of.Eq
+        apply List.Append.Eq
         simp
     rw [EqCast_0'0.of.Eq.ndarray hp]
   ·
@@ -114,9 +114,9 @@ private lemma ndarray
       ·
         simp
         rw [List.Append_Append.eq.AppendAppend]
-        apply List.Append.of.Eq
+        apply List.Append.Eq
         rw [List.ZipWith__Append.eq.AppendZipWithS]
-        apply List.Append.of.Eq
+        apply List.Append.Eq
         simp
     rw [EqCast_0'0.of.Eq.ndarray hp]
   ·

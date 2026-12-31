@@ -18,7 +18,7 @@ namespace StatMech.FK.PeriodicPlanar
 open Lattice
 
 
-def siteLexNonnegative (d : Site 2) : Prop :=
+@[expose] def siteLexNonnegative (d : Site 2) : Prop :=
   0 < d 0 ∨ d 0 = 0 ∧ 0 <= d 1
 
 end StatMech.FK.PeriodicPlanar

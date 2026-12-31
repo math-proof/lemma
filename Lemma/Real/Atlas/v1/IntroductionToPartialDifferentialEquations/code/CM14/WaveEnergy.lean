@@ -1,85 +1,78 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM14.WaveEnergy.Part3
+
+
 open MeasureTheory Set Finset Classical CM14
 
 
-namespace CM14
 
 /--
 [partialDeriv_eq_fderiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_eq_fderiv
+private lemma partialDeriv_eq_fderiv
   {n : ℕ}
-  {φ : WaveScalarField n}
+  (φ : WaveScalarField n)
   {p : WaveSpacetime n}
-  {μ : Fin (n + 1)}
 -- given
-  (hφ : DifferentiableAt ℝ φ p) :
--- imply
+  (hφ : DifferentiableAt ℝ φ p)
+  (μ : Fin (n + 1)) :
   partialDeriv φ μ p = fderiv ℝ φ p (basisDir μ) := by
 -- proof
   simp only [partialDeriv, basisDir]
   split_ifs with h
   · have hcomp : HasFDerivAt (fun s => φ (s, p.2))
-    (fderiv ℝ φ p ∘L ContinuousLinearMap.inl ℝ ℝ (Fin n → ℝ)) p.1 :=
-    hφ.hasFDerivAt.comp p.1 (hasFDerivAt_prodMk_left p.1 p.2)
+        (fderiv ℝ φ p ∘L ContinuousLinearMap.inl ℝ ℝ (Fin n → ℝ)) p.1 :=
+      hφ.hasFDerivAt.comp p.1 (hasFDerivAt_prodMk_left p.1 p.2)
     rw [hcomp.fderiv]; simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
   · have hcomp : HasFDerivAt (fun y => φ (p.1, y))
-    (fderiv ℝ φ p ∘L ContinuousLinearMap.inr ℝ ℝ (Fin n → ℝ)) p.2 :=
-    hφ.hasFDerivAt.comp p.2 (hasFDerivAt_prodMk_right p.1 p.2)
+        (fderiv ℝ φ p ∘L ContinuousLinearMap.inr ℝ ℝ (Fin n → ℝ)) p.2 :=
+      hφ.hasFDerivAt.comp p.2 (hasFDerivAt_prodMk_right p.1 p.2)
     rw [hcomp.fderiv]; simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
 
-end CM14
 
-namespace CM14
 
 /--
 [EMT_product_rule_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma EMT_product_rule_expansion
+private lemma EMT_product_rule_expansion
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (_hφ : ContDiff ℝ 2 φ) :
--- imply
+  (_hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (ν : Fin (n + 1)) :
   divEnergyMomentumTensor φ p ν = waveOp φ p * (∑ α : Fin (n + 1), minkowskiInverse n ν α * partialDeriv φ α p) + EMT_remainder φ p ν := by
 -- proof
   unfold EMT_remainder
   ring
 
-end CM14
 
-namespace CM14
 
 /--
 [minkowskiInverse_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma minkowskiInverse_symm
-  {n : ℕ}
-  {μ ν : Fin (n + 1)} :
+private lemma minkowskiInverse_symm
+  (n : ℕ)
+  (μ ν : Fin (n + 1)) :
 -- imply
   minkowskiInverse n μ ν = minkowskiInverse n ν μ := by
 -- proof
   simp only [minkowskiInverse, waveMinkowskiMetric]
   split_ifs with h1 h2 h3 <;> simp_all [eq_comm]
 
-end CM14
 
-namespace CM14
 
 /--
 [triple_sum_swap_13](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma triple_sum_swap_13
+private lemma triple_sum_swap_13
   {N : ℕ}
-  {f : Fin N → Fin N → Fin N → ℝ} :
+  (f : Fin N → Fin N → Fin N → ℝ) :
 -- imply
   ∑ μ : Fin N, ∑ α : Fin N, ∑ β : Fin N, f μ α β = ∑ μ : Fin N, ∑ α : Fin N, ∑ β : Fin N, f β α μ := by
 -- proof
@@ -92,22 +85,20 @@ lemma triple_sum_swap_13
     ∑ β : Fin N, ∑ α : Fin N, ∑ μ : Fin N, f μ α β := Finset.sum_comm
   linarith
 
-end CM14
 
-namespace CM14
 
 /--
 [partialDeriv_schwarz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_schwarz
+private lemma partialDeriv_schwarz
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {μ β : Fin (n + 1)}
-  {p : WaveSpacetime n}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (β : Fin (n + 1))
+  (μ : Fin (n + 1))
+  (p : WaveSpacetime n) :
   partialDeriv (fun q => partialDeriv φ β q) μ p = partialDeriv (fun q => partialDeriv φ μ q) β p := by
 -- proof
   have hDiff : Differentiable ℝ φ := hφ.differentiable two_ne_zero
@@ -147,19 +138,17 @@ lemma partialDeriv_schwarz
   rw [key_β, key_μ]
   exact (hφ.contDiffAt.isSymmSndFDerivAt (by norm_num)).eq (basisDir μ) (basisDir β)
 
-end CM14
 
-namespace CM14
 
 /--
 [partialDeriv_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_mul
+private lemma partialDeriv_mul
   {n : ℕ}
-  {f g : WaveScalarField n}
-  {μ : Fin (n + 1)}
-  {p : WaveSpacetime n}
+  (f g : WaveScalarField n)
+  (μ : Fin (n + 1))
+  (p : WaveSpacetime n)
 -- given
   (hf : DifferentiableAt ℝ f p)
   (hg : DifferentiableAt ℝ g p) :
@@ -176,20 +165,18 @@ lemma partialDeriv_mul
   simp [add_apply, ContinuousLinearMap.smul_apply]
   ring
 
-end CM14
 
-namespace CM14
 
 /--
 [partialDeriv_const_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_const_mul
+private lemma partialDeriv_const_mul
   {n : ℕ}
-  {c : ℝ}
-  {f : WaveScalarField n}
-  {μ : Fin (n + 1)}
-  {p : WaveSpacetime n}
+  (c : ℝ)
+  (f : WaveScalarField n)
+  (μ : Fin (n + 1))
+  (p : WaveSpacetime n)
 -- given
   (hf : DifferentiableAt ℝ f p) :
 -- imply
@@ -202,20 +189,18 @@ lemma partialDeriv_const_mul
   rw [hmul.fderiv]
   simp [ContinuousLinearMap.smul_apply]
 
-end CM14
 
-namespace CM14
 
 /--
 [partialDeriv_finset_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_finset_sum
+private lemma partialDeriv_finset_sum
   {n : ℕ}
-  {s : Finset ι}
-  {f : ι → WaveScalarField n}
-  {μ : Fin (n + 1)}
-  {p : WaveSpacetime n}
+  (s : Finset ι)
+  (f : ι → WaveScalarField n)
+  (μ : Fin (n + 1))
+  (p : WaveSpacetime n)
 -- given
   (hf : ∀ i ∈ s, DifferentiableAt ℝ (f i) p) :
 -- imply
@@ -227,19 +212,17 @@ lemma partialDeriv_finset_sum
   intro i hi
   rw [← partialDeriv_eq_fderiv _ (hf i hi) μ]
 
-end CM14
 
-namespace CM14
 
 /--
 [partialDeriv_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_sub
+private lemma partialDeriv_sub
   {n : ℕ}
-  {f g : WaveScalarField n}
-  {μ : Fin (n + 1)}
-  {p : WaveSpacetime n}
+  (f g : WaveScalarField n)
+  (μ : Fin (n + 1))
+  (p : WaveSpacetime n)
 -- given
   (hf : DifferentiableAt ℝ f p)
   (hg : DifferentiableAt ℝ g p) :
@@ -251,22 +234,19 @@ lemma partialDeriv_sub
     sub_apply,
     ← partialDeriv_eq_fderiv _ hf μ, ← partialDeriv_eq_fderiv _ hg μ]
 
-end CM14
 
-namespace CM14
 
 /--
 [divEMT_potential_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma divEMT_potential_expansion
+private lemma divEMT_potential_expansion
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {μ : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (μ : Fin (n + 1)) :
   partialDeriv (fun q => ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n α β * partialDeriv φ α q * partialDeriv φ β q) μ p = ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n α β * (partialDeriv (fun q => partialDeriv φ α q) μ p * partialDeriv φ β p + partialDeriv φ α p * partialDeriv (fun q => partialDeriv φ β q) μ p) := by
 -- proof
   have hDiff : Differentiable ℝ φ := hφ.differentiable two_ne_zero
@@ -309,22 +289,19 @@ lemma divEMT_potential_expansion
   rw [partialDeriv_const_mul _ _ _ _ (hprod α β)]
   rw [partialDeriv_mul _ _ _ _ (hpd α) (hpd β)]
 
-end CM14
 
-namespace CM14
 
 /--
 [divEMT_explicit_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma divEMT_explicit_expansion
+private lemma divEMT_explicit_expansion
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (ν : Fin (n + 1)) :
   divEnergyMomentumTensor φ p ν = waveOp φ p * (∑ α : Fin (n + 1), minkowskiInverse n ν α * partialDeriv φ α p) + (∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ α * minkowskiInverse n ν β * partialDeriv φ α p * partialDeriv (fun q => partialDeriv φ β q) μ p) + (-(1/2) * ∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ ν * minkowskiInverse n α β * partialDeriv (fun q => partialDeriv φ α q) μ p * partialDeriv φ β p) + (-(1/2) * ∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ ν * minkowskiInverse n α β * partialDeriv φ α p * partialDeriv (fun q => partialDeriv φ β q) μ p) := by
 -- proof
   have hDiff : Differentiable ℝ φ := hφ.differentiable two_ne_zero
@@ -516,59 +493,51 @@ lemma divEMT_explicit_expansion
   rw [hkin1, hkin2, hpot_simp, hpot_split]
   ring
 
-end CM14
 
-namespace CM14
 
 /--
 [EMT_remainder_eq_three_terms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma EMT_remainder_eq_three_terms
+private lemma EMT_remainder_eq_three_terms
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (ν : Fin (n + 1)) :
   EMT_remainder φ p ν = (∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ α * minkowskiInverse n ν β * partialDeriv φ α p * partialDeriv (fun q => partialDeriv φ β q) μ p) + (-(1/2) * ∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ ν * minkowskiInverse n α β * partialDeriv (fun q => partialDeriv φ α q) μ p * partialDeriv φ β p) + (-(1/2) * ∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ ν * minkowskiInverse n α β * partialDeriv φ α p * partialDeriv (fun q => partialDeriv φ β q) μ p) := by
 -- proof
   unfold EMT_remainder
   have h := divEMT_explicit_expansion φ hφ p ν
   linarith
 
-end CM14
 
-namespace CM14
 
 /--
 [divEMT_product_rule_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma divEMT_product_rule_expansion
+private lemma divEMT_product_rule_expansion
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (ν : Fin (n + 1)) :
   divEnergyMomentumTensor φ p ν = waveOp φ p * (∑ α : Fin (n + 1), minkowskiInverse n ν α * partialDeriv φ α p) + (∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ α * minkowskiInverse n ν β * partialDeriv φ α p * partialDeriv (fun q => partialDeriv φ β q) μ p) + (-(1/2) * ∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ ν * minkowskiInverse n α β * partialDeriv (fun q => partialDeriv φ α q) μ p * partialDeriv φ β p) + (-(1/2) * ∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), minkowskiInverse n μ ν * minkowskiInverse n α β * partialDeriv φ α p * partialDeriv (fun q => partialDeriv φ β q) μ p) := by
 -- proof
   have h_rem := EMT_remainder_eq_three_terms φ hφ p ν
   unfold EMT_remainder at h_rem
   linarith
 
-end CM14
 
-namespace CM14
 
 /--
 [three_term_schwarz_cancellation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma three_term_schwarz_cancellation
+private lemma three_term_schwarz_cancellation
   {n : ℕ}
   {φ : WaveScalarField n}
   {p : WaveSpacetime n}
@@ -592,109 +561,95 @@ lemma three_term_schwarz_cancellation
       (∑ μ, ∑ α, ∑ β, minkowskiInverse n μ ν * minkowskiInverse n α β *
     partialDeriv φ α p * partialDeriv (fun q => partialDeriv φ β q) μ p) := by
     congr 1; ext μ
-    conv_lhs => arg 2; ext α; arg 2; ext β; rw [partialDeriv_schwarz φ hφ μ α p]
+    conv_lhs => arg 2; ext α; arg 2; ext β; rw [← partialDeriv_schwarz φ hφ μ α p]
     rw [Finset.sum_comm]
     congr 1; ext α; congr 1; ext β
     rw [minkowskiInverse_symm n β α, partialDeriv_schwarz φ hφ β μ p]
     ring
   linarith
 
-end CM14
 
-namespace CM14
 
 /--
 [EMT_schwarz_cancellation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma EMT_schwarz_cancellation
+private lemma EMT_schwarz_cancellation
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (ν : Fin (n + 1)) :
   EMT_remainder φ p ν = 0 := by
 -- proof
   unfold EMT_remainder
   have h1 := divEMT_product_rule_expansion φ hφ p ν
-  have h2 := three_term_schwarz_cancellation φ hφ p ν
+  have h2 := three_term_schwarz_cancellation (φ := φ) (p := p) (ν := ν) hφ
   linarith
 
-end CM14
 
-namespace CM14
 
 /--
 [emt_core_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma emt_core_identity
+private lemma emt_core_identity
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (ν : Fin (n + 1)) :
   divEnergyMomentumTensor φ p ν = waveOp φ p * (∑ α : Fin (n + 1), minkowskiInverse n ν α * partialDeriv φ α p) := by
 -- proof
   have h1 := EMT_product_rule_expansion φ hφ p ν
   have h2 := EMT_schwarz_cancellation φ hφ p ν
   linarith
 
-end CM14
 
-namespace CM14
 
 /--
 [energy_momentum_conserved](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energy_momentum_conserved
+private lemma energy_momentum_conserved
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (ν : Fin (n + 1)) :
   divEnergyMomentumTensor φ p ν = waveOp φ p * ∑ α : Fin (n + 1), minkowskiInverse n ν α * partialDeriv φ α p :=
 -- proof
   emt_core_identity φ hφ p ν
 
-end CM14
 
-namespace CM14
 
 /--
 [energy_momentum_divergence_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energy_momentum_divergence_free
+private lemma energy_momentum_divergence_free
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
   (hφ_smooth : ContDiff ℝ 2 φ)
-  (hφ : ∀ p, waveOp φ p = 0) :
--- imply
+  (hφ : ∀ p, waveOp φ p = 0)
+  (p : WaveSpacetime n)
+  (ν : Fin (n + 1)) :
   divEnergyMomentumTensor φ p ν = 0 := by
 -- proof
   rw [energy_momentum_conserved φ hφ_smooth]
   simp [hφ p]
 
-end CM14
 
-namespace CM14
 
 /--
 [energy_momentum_divergence_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energy_momentum_divergence_lemma
+private lemma energy_momentum_divergence_lemma
   {n : ℕ}
   {φ : WaveScalarField n}
 -- given
@@ -705,37 +660,33 @@ lemma energy_momentum_divergence_lemma
   ⟨fun p ν => energy_momentum_conserved φ hφ p ν,
     fun hw p ν => energy_momentum_divergence_free φ hφ hw p ν⟩
 
-end CM14
 
-namespace CM14
 
 /--
 [compatible_current_product_rule_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma compatible_current_product_rule_expansion
+private lemma compatible_current_product_rule_expansion
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {X : SpacetimeVectorField n}
-  {p : WaveSpacetime n} :
+  (φ : WaveScalarField n)
+  (X : SpacetimeVectorField n)
+  (p : WaveSpacetime n) :
 -- imply
   divCompatibleCurrent φ X p = divEMT_contracted_X φ X p + ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), (∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1), minkowskiInverse n α γ * minkowskiInverse n β δ * energyMomentumTensor φ p γ δ) * deformationTensor X p α β := by
 -- proof
   unfold divEMT_contracted_X
   ring
 
-end CM14
 
-namespace CM14
 
 /--
 [symm_sum_eq_half_deformation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma symm_sum_eq_half_deformation
+private lemma symm_sum_eq_half_deformation
   [Fintype ι]
-  {S : ι → ι → ℝ}
-  {F : ι → ι → ℝ}
+  (S : ι → ι → ℝ)
+  (F : ι → ι → ℝ)
 -- given
   (hS : ∀ i j, S i j = S j i) :
 -- imply
@@ -752,19 +703,17 @@ lemma symm_sum_eq_half_deformation
     simp [Finset.sum_add_distrib, Finset.mul_sum]
   rw [h1, key]; ring
 
-end CM14
 
-namespace CM14
 
 /--
 [energyMomentumTensor_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energyMomentumTensor_symm
+private lemma energyMomentumTensor_symm
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {μ ν : Fin (n + 1)} :
+  (φ : WaveScalarField n)
+  (p : WaveSpacetime n)
+  (μ ν : Fin (n + 1)) :
 -- imply
   energyMomentumTensor φ p μ ν = energyMomentumTensor φ p ν μ := by
 -- proof
@@ -773,19 +722,17 @@ lemma energyMomentumTensor_symm
     unfold waveMinkowskiMetric; split_ifs with h1 h2 h2 <;> simp_all
   rw [hm]; ring
 
-end CM14
 
-namespace CM14
 
 /--
 [raised_EMT_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma raised_EMT_symm
+private lemma raised_EMT_symm
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {α β : Fin (n + 1)} :
+  (φ : WaveScalarField n)
+  (p : WaveSpacetime n)
+  (α β : Fin (n + 1)) :
 -- imply
   (∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1), minkowskiInverse n α γ * minkowskiInverse n β δ * energyMomentumTensor φ p γ δ) = (∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1), minkowskiInverse n β γ * minkowskiInverse n α δ * energyMomentumTensor φ p γ δ) := by
 -- proof
@@ -793,20 +740,18 @@ lemma raised_EMT_symm
   rw [Finset.sum_comm]
   congr 1; ext δ; congr 1; ext γ; ring
 
-end CM14
 
-namespace CM14
 
 /--
 [partialDeriv_sum_product](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_sum_product
+private lemma partialDeriv_sum_product
   {n : ℕ}
   {N : ℕ}
-  {f g : Fin N → WaveScalarField n}
-  {μ : Fin (n + 1)}
-  {p : WaveSpacetime n}
+  (f g : Fin N → WaveScalarField n)
+  (μ : Fin (n + 1))
+  (p : WaveSpacetime n)
 -- given
   (hf : ∀ i, DifferentiableAt ℝ (f i) p)
   (hg : ∀ i, DifferentiableAt ℝ (g i) p) :
@@ -852,21 +797,18 @@ lemma partialDeriv_sum_product
       smul_eq_mul, smul_eq_mul]
     ring
 
-end CM14
 
-namespace CM14
 
 /--
 [partialDeriv_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_differentiable
+private lemma partialDeriv_differentiable
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {ν : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (ν : Fin (n + 1)) :
   Differentiable ℝ (fun q => partialDeriv φ ν q) := by
 -- proof
   have hDiff : Differentiable ℝ φ := hφ.differentiable two_ne_zero
@@ -877,22 +819,20 @@ lemma partialDeriv_differentiable
   rw [heq]
   exact (ContinuousLinearMap.apply ℝ ℝ (basisDir ν)).differentiable.comp hDiff_fderiv
 
-end CM14
 
-namespace CM14
 
 /--
 [emt_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma emt_differentiableAt
+private lemma emt_differentiableAt
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {γ δ : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (γ : Fin (n + 1))
+  (δ : Fin (n + 1)) :
   DifferentiableAt ℝ (fun q => energyMomentumTensor φ q γ δ) p := by
 -- proof
   simp only [energyMomentumTensor]
@@ -922,22 +862,20 @@ lemma emt_differentiableAt
     intro b _
     exact ((differentiableAt_const _).mul (hpd a)).mul (hpd b)
 
-end CM14
 
-namespace CM14
 
 /--
 [raised_EMT_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma raised_EMT_differentiableAt
+private lemma raised_EMT_differentiableAt
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n}
-  {μ α : Fin (n + 1)}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
+  (μ : Fin (n + 1))
+  (α : Fin (n + 1)) :
   DifferentiableAt ℝ (fun q => ∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1), minkowskiInverse n μ γ * minkowskiInverse n α δ * energyMomentumTensor φ q γ δ) p := by
 -- proof
   have h1 : (fun q => ∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1),
@@ -962,22 +900,19 @@ lemma raised_EMT_differentiableAt
   intro δ _
   exact (differentiableAt_const _).mul (emt_differentiableAt φ hφ p γ δ)
 
-end CM14
 
-namespace CM14
 
 /--
 [lowerIndex_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma lowerIndex_differentiableAt
+private lemma lowerIndex_differentiableAt
   {n : ℕ}
-  {X : SpacetimeVectorField n}
-  {p : WaveSpacetime n}
-  {α : Fin (n + 1)}
+  (X : SpacetimeVectorField n)
+  (p : WaveSpacetime n)
+  (α : Fin (n + 1))
 -- given
   (hX : ∀ β, DifferentiableAt ℝ (fun q => X q β) p) :
--- imply
   DifferentiableAt ℝ (fun q => lowerIndex X q α) p := by
 -- proof
   unfold lowerIndex
@@ -987,23 +922,20 @@ lemma lowerIndex_differentiableAt
   rw [this]
   exact DifferentiableAt.sum (fun β _ => (hX β).const_mul _)
 
-end CM14
 
-namespace CM14
 
 /--
 [divCC_product_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma divCC_product_rule
+private lemma divCC_product_rule
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {X : SpacetimeVectorField n}
-  {p : WaveSpacetime n}
+  (φ : WaveScalarField n)
+  (X : SpacetimeVectorField n)
 -- given
   (hφ_smooth : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
   (hX_diff : ∀ β, DifferentiableAt ℝ (fun q => X q β) p) :
--- imply
   divCompatibleCurrent φ X p = ∑ α : Fin (n + 1), divEnergyMomentumTensor φ p α * lowerIndex X p α + ∑ μ : Fin (n + 1), ∑ α : Fin (n + 1), (∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1), minkowskiInverse n μ γ * minkowskiInverse n α δ * energyMomentumTensor φ p γ δ) * partialDeriv (fun q => lowerIndex X q α) μ p := by
 -- proof
   simp only [divCompatibleCurrent, compatibleCurrent, divEnergyMomentumTensor]
@@ -1036,23 +968,20 @@ lemma divCC_product_rule
   rw [Finset.sum_comm]
   congr 1; ext α; rw [Finset.sum_mul]
 
-end CM14
 
-namespace CM14
 
 /--
 [divEMT_contracted_X_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma divEMT_contracted_X_eq
+private lemma divEMT_contracted_X_eq
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {X : SpacetimeVectorField n}
-  {p : WaveSpacetime n}
+  (φ : WaveScalarField n)
+  (X : SpacetimeVectorField n)
 -- given
   (hφ_smooth : ContDiff ℝ 2 φ)
+  (p : WaveSpacetime n)
   (hX_diff : ∀ β, DifferentiableAt ℝ (fun q => X q β) p) :
--- imply
   divEMT_contracted_X φ X p = ∑ α : Fin (n + 1), divEnergyMomentumTensor φ p α * lowerIndex X p α := by
 -- proof
   unfold divEMT_contracted_X
@@ -1076,62 +1005,54 @@ lemma divEMT_contracted_X_eq
     (fun μ α => partialDeriv (fun q => lowerIndex X q α) μ p)
     (fun μ α => raised_EMT_symm φ p μ α)
 
-end CM14
 
-namespace CM14
 
 /--
 [divEMT_contracted_X_vanishes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma divEMT_contracted_X_vanishes
+private lemma divEMT_contracted_X_vanishes
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {X : SpacetimeVectorField n}
-  {p : WaveSpacetime n}
+  (φ : WaveScalarField n)
+  (X : SpacetimeVectorField n)
 -- given
   (hφ_smooth : ContDiff ℝ 2 φ)
   (hφ : ∀ p, waveOp φ p = 0)
+  (p : WaveSpacetime n)
   (hX_diff : ∀ β, DifferentiableAt ℝ (fun q => X q β) p) :
--- imply
   divEMT_contracted_X φ X p = 0 := by
 -- proof
   rw [divEMT_contracted_X_eq φ X hφ_smooth p hX_diff]
   simp [energy_momentum_divergence_free φ hφ_smooth hφ]
 
-end CM14
 
-namespace CM14
 
 /--
 [compatible_current_divergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma compatible_current_divergence
+private lemma compatible_current_divergence
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {X : SpacetimeVectorField n}
-  {p : WaveSpacetime n}
+  (φ : WaveScalarField n)
+  (X : SpacetimeVectorField n)
 -- given
   (hφ_smooth : ContDiff ℝ 2 φ)
   (hφ : ∀ p, waveOp φ p = 0)
+  (p : WaveSpacetime n)
   (hX_diff : ∀ β, DifferentiableAt ℝ (fun q => X q β) p) :
--- imply
   divCompatibleCurrent φ X p = ∑ α : Fin (n + 1), ∑ β : Fin (n + 1), (∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1), minkowskiInverse n α γ * minkowskiInverse n β δ * energyMomentumTensor φ p γ δ) * deformationTensor X p α β := by
 -- proof
   have h1 := compatible_current_product_rule_expansion φ X p
   have h2 := divEMT_contracted_X_vanishes φ X hφ_smooth hφ p hX_diff
   linarith
 
-end CM14
 
-namespace CM14
 
 /--
 [compatible_current_divergence_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma compatible_current_divergence_free
+private lemma compatible_current_divergence_free
   {n : ℕ}
   {φ : WaveScalarField n}
   {X : SpacetimeVectorField n}
@@ -1147,35 +1068,31 @@ lemma compatible_current_divergence_free
   rw [compatible_current_divergence φ X hφ_smooth hφ p hX_diff]
   simp [hX]
 
-end CM14
 
-namespace CM14
 
 /--
 [waveEuclidNormSq_component_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma waveEuclidNormSq_component_le
+private lemma waveEuclidNormSq_component_le
   {n : ℕ}
-  {x : Fin n → ℝ}
-  {i : Fin n} :
+  (x : Fin n → ℝ)
+  (i : Fin n) :
 -- imply
   x i ^ 2 ≤ waveEuclidNormSq x :=
 -- proof
   Finset.single_le_sum (fun j _ => sq_nonneg (x j)) (Finset.mem_univ i)
 
-end CM14
 
-namespace CM14
 
 /--
 [norm_le_of_waveEuclidNormSq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma norm_le_of_waveEuclidNormSq_le
+private lemma norm_le_of_waveEuclidNormSq_le
   {n : ℕ}
-  {x : Fin n → ℝ}
-  {R : ℝ}
+  (x : Fin n → ℝ)
+  (R : ℝ)
 -- given
   (hR : 0 ≤ R)
   (h : waveEuclidNormSq x ≤ R ^ 2) :
@@ -1189,24 +1106,21 @@ lemma norm_le_of_waveEuclidNormSq_le
   calc (x i) ^ 2 ≤ waveEuclidNormSq x := waveEuclidNormSq_component_le x i
     _ ≤ R ^ 2 := h
 
-end CM14
 
-namespace CM14
 
 /--
 [truncatedBackwardsCone_isBounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma truncatedBackwardsCone_isBounded
+private lemma truncatedBackwardsCone_isBounded
   {n : ℕ}
-  {x₀ : Fin n → ℝ}
-  {R : ℝ}
-  {t : ℝ}
+  (x₀ : Fin n → ℝ)
+  (R : ℝ)
 -- given
   (hR : 0 < R)
+  (t : ℝ)
   (_ht : 0 ≤ t)
   (htR : t ≤ R) :
--- imply
   Bornology.IsBounded (truncatedBackwardsCone x₀ R 0 t) := by
 -- proof
   apply Metric.isBounded_closedBall (x := (0, x₀)) (r := R) |>.subset
@@ -1221,15 +1135,13 @@ lemma truncatedBackwardsCone_isBounded
     calc waveEuclidNormSq (y - x₀) ≤ (R - τ) ^ 2 := h3
       _ ≤ R ^ 2 := by nlinarith
 
-end CM14
 
-namespace CM14
 
 /--
 [truncatedBackwardsCone_isRegularDomain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma truncatedBackwardsCone_isRegularDomain
+private lemma truncatedBackwardsCone_isRegularDomain
   {n : ℕ}
   {x₀ : Fin n → ℝ}
   {R : ℝ}
@@ -1245,15 +1157,13 @@ lemma truncatedBackwardsCone_isRegularDomain
     (truncatedBackwardsCone_isBounded x₀ R hR t ht htR).subset interior_subset
   exact ⟨isOpen_interior, hbdd, hbdd.isCompact_closure⟩
 
-end CM14
 
-namespace CM14
 
 /--
 [partialDeriv_lowerIndex_killing_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma partialDeriv_lowerIndex_killing_eq_zero
+private lemma partialDeriv_lowerIndex_killing_eq_zero
   {n : ℕ}
   {ν μ : Fin (n + 1)}
   {p : WaveSpacetime n} :
@@ -1273,15 +1183,13 @@ lemma partialDeriv_lowerIndex_killing_eq_zero
       ext y; simp [lowerIndex, pastTimelikeKillingField]
     rw [this]; simp
 
-end CM14
 
-namespace CM14
 
 /--
 [pastTimelikeKillingField_isKilling](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma pastTimelikeKillingField_isKilling
+private lemma pastTimelikeKillingField_isKilling
   {n : ℕ}
   {p : WaveSpacetime n}
   {μ ν : Fin (n + 1)} :
@@ -1293,15 +1201,13 @@ lemma pastTimelikeKillingField_isKilling
     partialDeriv_lowerIndex_killing_eq_zero]
   ring
 
-end CM14
 
-namespace CM14
 
 /--
 [mantleFace_flux_eq_mantleFlux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma mantleFace_flux_eq_mantleFlux
+private lemma mantleFace_flux_eq_mantleFlux
   {n : ℕ}
   {φ : WaveScalarField n}
   {x₀ : Fin n → ℝ}
@@ -1313,19 +1219,20 @@ lemma mantleFace_flux_eq_mantleFlux
   (_ht : 0 ≤ t)
   (_htR : t ≤ R) :
 -- imply
-  let Ω := interior (truncatedBackwardsCone x₀ R 0 t) let X := pastTimelikeKillingField n let M := coneMantle x₀ R t ∫ σ in M, (∑ α : Fin (n + 1), outwardUnitNormal Ω σ α * compatibleCurrent φ X σ α) ∂(Measure.hausdorffMeasure n) = mantleFlux φ x₀ R t := by
+  let Ω := interior (truncatedBackwardsCone x₀ R 0 t)
+  let X := pastTimelikeKillingField n
+  let M := coneMantle x₀ R t
+  ∫ σ in M, (∑ α : Fin (n + 1), outwardUnitNormal Ω σ α * compatibleCurrent φ X σ α) ∂(Measure.hausdorffMeasure n) = mantleFlux φ x₀ R t := by
 -- proof
   simp only [mantleFlux]
 
-end CM14
 
-namespace CM14
 
 /--
 [waveMinkowskiMetric_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma waveMinkowskiMetric_symm
+private lemma waveMinkowskiMetric_symm
   {n : ℕ}
   {μ ν : Fin (n + 1)} :
 -- imply
@@ -1333,15 +1240,13 @@ lemma waveMinkowskiMetric_symm
 -- proof
   simp only [waveMinkowskiMetric]; split_ifs <;> simp_all [eq_comm]
 
-end CM14
 
-namespace CM14
 
 /--
 [waveMinkowskiMetric_sq_diag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma waveMinkowskiMetric_sq_diag
+private lemma waveMinkowskiMetric_sq_diag
   {n : ℕ}
   {k : Fin (n + 1)} :
 -- imply
@@ -1349,47 +1254,47 @@ lemma waveMinkowskiMetric_sq_diag
 -- proof
   simp only [waveMinkowskiMetric, ite_true]; split_ifs <;> ring
 
-end CM14
 
-namespace CM14
 
 /--
 [waveMinkowskiMetric_row_select](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma waveMinkowskiMetric_row_select
+private lemma waveMinkowskiMetric_row_select
   {n : ℕ}
-  {k : Fin (n + 1)}
-  {f : Fin (n + 1) → ℝ} :
+  (k : Fin (n + 1))
+  (f : Fin (n + 1) → ℝ) :
 -- imply
   ∑ β : Fin (n + 1), waveMinkowskiMetric n k β * f β = waveMinkowskiMetric n k k * f k := by
 -- proof
-  simp_rw [waveMinkowskiMetric_symm n k]
+  simp_rw [show ∀ β : Fin (n + 1), waveMinkowskiMetric n k β = waveMinkowskiMetric n β k from
+      fun β => waveMinkowskiMetric_symm (n := n) (μ := k) (ν := β)]
   rw [show ∑ β, waveMinkowskiMetric n β k * f β =
     ∑ β ∈ Finset.univ, waveMinkowskiMetric n β k * f β from rfl]
   rw [Finset.sum_eq_single_of_mem k (Finset.mem_univ _)]
   intro b _ hb; simp [waveMinkowskiMetric, hb]
 
-end CM14
 
-namespace CM14
 
 /--
 [mantleFlux_integrand_eq_DEC](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma mantleFlux_integrand_eq_DEC
+private lemma mantleFlux_integrand_eq_DEC
   {n : ℕ}
   {φ : WaveScalarField n}
   {x₀ : Fin n → ℝ}
   {R t : ℝ}
   {σ : WaveSpacetime n} :
 -- imply
-  let Ω := interior (truncatedBackwardsCone x₀ R 0 t) let N := outwardUnitNormal Ω σ let X := pastTimelikeKillingField n ∑ α : Fin (n + 1), N α * compatibleCurrent φ X σ α = ∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1), energyMomentumTensor φ σ γ δ * raiseIndex N γ * (X σ δ) := by
+  let Ω := interior (truncatedBackwardsCone x₀ R 0 t)
+  let N := outwardUnitNormal Ω σ
+  let X := pastTimelikeKillingField n
+  ∑ α : Fin (n + 1), N α * compatibleCurrent φ X σ α = ∑ γ : Fin (n + 1), ∑ δ : Fin (n + 1), energyMomentumTensor φ σ γ δ * raiseIndex N γ * (X σ δ) := by
 -- proof
   intro Ω N X
   simp only [compatibleCurrent, lowerIndex, raiseIndex, minkowskiInverse]
-  simp_rw [waveMinkowskiMetric_row_select n _ (X σ)]
+  simp_rw [waveMinkowskiMetric_row_select _ (X σ)]
   have h2 : ∀ (α a γ : Fin (n + 1)),
     ∑ δ : Fin (n + 1), waveMinkowskiMetric n α γ * waveMinkowskiMetric n a δ *
       energyMomentumTensor φ σ γ δ =
@@ -1404,7 +1309,7 @@ lemma mantleFlux_integrand_eq_DEC
           (waveMinkowskiMetric n a δ * energyMomentumTensor φ σ γ δ) by ring]
     rw [← Finset.mul_sum]
     congr 1
-    exact waveMinkowskiMetric_row_select n a (energyMomentumTensor φ σ γ)
+    exact waveMinkowskiMetric_row_select a (energyMomentumTensor φ σ γ)
   simp_rw [h2]
   have h3 : ∀ (α a : Fin (n + 1)),
     (∑ γ, waveMinkowskiMetric n α γ *
@@ -1427,40 +1332,36 @@ lemma mantleFlux_integrand_eq_DEC
           X σ a by ring,
       waveMinkowskiMetric_sq_diag, one_mul]
   simp_rw [h3]
-  simp_rw [waveMinkowskiMetric_row_select n _ (fun γ => energyMomentumTensor φ σ γ _)]
-  simp_rw [waveMinkowskiMetric_row_select n _ N]
+  simp_rw [waveMinkowskiMetric_row_select _ (fun γ => energyMomentumTensor φ σ γ _)]
+  simp_rw [waveMinkowskiMetric_row_select _ N]
   congr 1; ext x
   rw [Finset.mul_sum]
   congr 1; ext i
   ring
 
-end CM14
 
-namespace CM14
 
 /--
 [waveMinkowskiMetric_off_diag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma waveMinkowskiMetric_off_diag
+private lemma waveMinkowskiMetric_off_diag
   {n : ℕ}
-  {α β : Fin (n + 1)}
+  (α : Fin (n + 1))
+  (β : Fin (n + 1))
 -- given
   (h : α ≠ β) :
--- imply
   waveMinkowskiMetric n α β = 0 := by
 -- proof
   simp [waveMinkowskiMetric, h]
 
-end CM14
 
-namespace CM14
 
 /--
 [raiseIndex_eq_diag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma raiseIndex_eq_diag
+private lemma raiseIndex_eq_diag
   {n : ℕ}
   {N : Fin (n + 1) → ℝ}
   {γ : Fin (n + 1)} :
@@ -1477,15 +1378,13 @@ lemma raiseIndex_eq_diag
       · simp [waveMinkowskiMetric_off_diag γ μ h]]
   simp
 
-end CM14
 
-namespace CM14
 
 /--
 [minkowskiProduct_raiseIndex_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma minkowskiProduct_raiseIndex_self
+private lemma minkowskiProduct_raiseIndex_self
   {n : ℕ}
   {N : Fin (n + 1) → ℝ} :
 -- imply
@@ -1500,15 +1399,13 @@ lemma minkowskiProduct_raiseIndex_self
     split_ifs <;> ring
   · simp [waveMinkowskiMetric_off_diag α β hab]
 
-end CM14
 
-namespace CM14
 
 /--
 [pastTimelikeKillingField_isPastCausal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma pastTimelikeKillingField_isPastCausal
+private lemma pastTimelikeKillingField_isPastCausal
   {n : ℕ}
   {σ : WaveSpacetime n} :
 -- imply
@@ -1522,66 +1419,59 @@ lemma pastTimelikeKillingField_isPastCausal
     unfold minkowskiProduct waveMinkowskiMetric pastTimelikeKillingField
     simp
 
-end CM14
 
-namespace CM14
 
 /--
 [diff_outer_t'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma diff_outer_t'
+private lemma diff_outer_t'
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {x₀ : Fin n → ℝ}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (x₀ : Fin n → ℝ) :
   Differentiable ℝ (fun s => (fderiv ℝ (fun r => φ (r, x₀)) s) 1) := by
 -- proof
   have h : ContDiff ℝ 2 (fun r : ℝ => φ (r, x₀)) := hφ.comp₂ contDiff_id contDiff_const
   have heq : (fun s => (fderiv ℝ (fun r => φ (r, x₀)) s) 1) = deriv (fun r => φ (r, x₀)) := by ext s; simp
-  rw [heq]; have h2 : ContDiff ℝ (1 + 1) (fun r : ℝ => φ (r, x₀)) := by convert h using 2
+  rw [heq]; have h2 : ContDiff ℝ (1 + 1) (fun r : ℝ => φ (r, x₀)) := by
+    convert h using 2
+    norm_num
   exact h2.deriv'.differentiable (by decide)
 
-end CM14
 
-namespace CM14
 
 /--
 [diff_outer_x'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma diff_outer_x'
+private lemma diff_outer_x'
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {t₀ : ℝ}
-  {i : Fin n}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (t₀ : ℝ)
+  (i : Fin n) :
   Differentiable ℝ (fun y => (fderiv ℝ (fun z => φ (t₀, z)) y) (Pi.single i 1)) := by
 -- proof
   have h_fderiv_smooth : ContDiff ℝ 1 (fun y : Fin n → ℝ => fderiv ℝ (fun z => φ (t₀, z)) y) :=
     ContDiff.fderiv (hφ.comp₂ contDiff_const contDiff_snd) contDiff_id (by decide)
   exact ((ContinuousLinearMap.apply ℝ ℝ (Pi.single i (1 : ℝ))).contDiff.fun_comp h_fderiv_smooth).differentiable (by decide)
 
-end CM14
 
-namespace CM14
 
 /--
 [waveOp_linearity_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma waveOp_linearity_sub
+private lemma waveOp_linearity_sub
   {n : ℕ}
-  {φ₁ φ₂ : WaveScalarField n}
-  {p : WaveSpacetime n}
+  (φ₁ φ₂ : WaveScalarField n)
 -- given
   (hφ₁ : ContDiff ℝ 2 φ₁)
-  (hφ₂ : ContDiff ℝ 2 φ₂) :
--- imply
+  (hφ₂ : ContDiff ℝ 2 φ₂)
+  (p : WaveSpacetime n) :
   waveOp (fun q => φ₁ q - φ₂ q) p = waveOp φ₁ p - waveOp φ₂ p := by
 -- proof
   unfold waveOp
@@ -1623,17 +1513,15 @@ lemma waveOp_linearity_sub
   rw [houter_t]; simp_rw [houter_x, Finset.sum_sub_distrib]
   ring
 
-end CM14
 
-namespace CM14
 
 /--
 [fderiv_sub_energy_density](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma fderiv_sub_energy_density
+private lemma fderiv_sub_energy_density
   {n : ℕ}
-  {φ₁ φ₂ : WaveScalarField n}
+  (φ₁ φ₂ : WaveScalarField n)
   {x : Fin n → ℝ}
 -- given
   (hφ₁ : ContDiff ℝ 2 φ₁)
@@ -1659,15 +1547,13 @@ lemma fderiv_sub_energy_density
     show (fderiv ℝ ((fun y => φ₁ (0, y)) - fun y => φ₂ (0, y)) x) (Pi.single i 1) = _
     rw [fderiv_sub hd1 hd2, sub_apply]
 
-end CM14
 
-namespace CM14
 
 /--
 [same_data_spatial_deriv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma same_data_spatial_deriv_eq
+private lemma same_data_spatial_deriv_eq
   {n : ℕ}
   {φ₁ φ₂ : WaveScalarField n}
   {x₀ : Fin n → ℝ}
@@ -1745,15 +1631,13 @@ lemma same_data_spatial_deriv_eq
       rw [hF_zero_int _ (hγ_int t₀ ht₀_pos ht₀_lt_1)] at h1
       simp at h1
 
-end CM14
 
-namespace CM14
 
 /--
 [same_data_zero_energy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma same_data_zero_energy
+private lemma same_data_zero_energy
   {n : ℕ}
   {φ₁ φ₂ : WaveScalarField n}
   {x₀ : Fin n → ℝ}
@@ -1779,29 +1663,26 @@ lemma same_data_zero_energy
       have hspatial : ∀ i : Fin n,
         fderiv ℝ (fun y => φ₁ (0, y)) x (Pi.single i 1) =
         fderiv ℝ (fun y => φ₂ (0, y)) x (Pi.single i 1) :=
-        fun i => same_data_spatial_deriv_eq φ₁ φ₂ hφ₁ hφ₂ x₀ R hR h_data x hx i
+        fun i => same_data_spatial_deriv_eq (φ₁ := φ₁) (φ₂ := φ₂) (x₀ := x₀) (R := R) (x := x) (i := i) hφ₁ hφ₂ hR h_data hx
       simp [hvel, hspatial]
     · rfl
   rw [h_integrand_zero]
   simp
 
-end CM14
 
-namespace CM14
 
 /--
 [energyDensity_integrable_on_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energyDensity_integrable_on_ball
+private lemma energyDensity_integrable_on_ball
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {t : ℝ}
-  {x₀ : Fin n → ℝ}
-  {R : ℝ}
+  (φ : WaveScalarField n)
 -- given
-  (hφ : ContDiff ℝ 2 φ) :
--- imply
+  (hφ : ContDiff ℝ 2 φ)
+  (t : ℝ)
+  (x₀ : Fin n → ℝ)
+  (R : ℝ) :
   Integrable (fun x : Fin n → ℝ => if waveEuclidNormSq (x - x₀) ≤ R ^ 2 then energyDensity φ (t, x) else 0) := by
 -- proof
   set S := {x : Fin n → ℝ | waveEuclidNormSq (x - x₀) ≤ R ^ 2} with hS_def
@@ -1857,15 +1738,13 @@ lemma energyDensity_integrable_on_ball
   rw [integrable_indicator_iff hS_closed.measurableSet]
   exact ContinuousOn.integrableOn_compact hS_compact hcont.continuousOn
 
-end CM14
 
-namespace CM14
 
 /--
 [continuous_zero_of_ae_imp_on_interior](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma continuous_zero_of_ae_imp_on_interior
+private lemma continuous_zero_of_ae_imp_on_interior
   {n : ℕ}
   {f : (Fin n → ℝ) → ℝ}
   {S : Set (Fin n → ℝ)}
@@ -1885,17 +1764,15 @@ lemma continuous_zero_of_ae_imp_on_interior
   rw [ae_iff] at hae
   have hsub : {y | f y ≠ 0} ∩ interior S ⊆ {a | ¬(a ∈ S → f a = 0)} :=
     fun y ⟨hy1, hy2⟩ => fun hc => hy1 (hc (interior_subset hy2))
-  exact absurd (le_antisymm (le_trans (measure_mono hsub) hae.le) (zero_le _)) (ne_of_gt hpos)
+  exact absurd (le_antisymm (le_trans (measure_mono hsub) hae.le) (by positivity)) (ne_of_gt hpos)
 
-end CM14
 
-namespace CM14
 
 /--
 [mem_interior_of_waveEuclidNormSq_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma mem_interior_of_waveEuclidNormSq_lt
+private lemma mem_interior_of_waveEuclidNormSq_lt
   {n : ℕ}
   {x₀ : Fin n → ℝ}
   {r : ℝ}
@@ -1914,15 +1791,13 @@ lemma mem_interior_of_waveEuclidNormSq_lt
     (fun y (hy : waveEuclidNormSq (y - x₀) < r ^ 2) => le_of_lt hy)
     (hopen.subset_interior_iff.mpr le_rfl hx)
 
-end CM14
 
-namespace CM14
 
 /--
 [zero_derivs_ae_imply_zero_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma zero_derivs_ae_imply_zero_field
+private lemma zero_derivs_ae_imply_zero_field
   {n : ℕ}
   {φ : WaveScalarField n}
   {x₀ : Fin n → ℝ}
@@ -1966,18 +1841,16 @@ lemma zero_derivs_ae_imply_zero_field
   simp at hftc
   linarith
 
-end CM14
 
-namespace CM14
 
 /--
 [energyDensity_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energyDensity_nonneg
+private lemma energyDensity_nonneg
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {p : WaveSpacetime n} :
+  (φ : WaveScalarField n)
+  (p : WaveSpacetime n) :
 -- imply
   0 ≤ energyDensity φ p := by
 -- proof
@@ -1986,19 +1859,17 @@ lemma energyDensity_nonneg
   · norm_num
   · exact add_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun i _ => sq_nonneg _))
 
-end CM14
 
-namespace CM14
 
 /--
 [energyDensity_zero_derivs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energyDensity_zero_derivs
+private lemma energyDensity_zero_derivs
   {n : ℕ}
-  {φ : WaveScalarField n}
-  {t : ℝ}
-  {x : Fin n → ℝ}
+  (φ : WaveScalarField n)
+  (t : ℝ)
+  (x : Fin n → ℝ)
 -- given
   (h : energyDensity φ (t, x) = 0) :
 -- imply
@@ -2022,15 +1893,13 @@ lemma energyDensity_zero_derivs
         (Finset.mem_univ i)
     nlinarith [this]
 
-end CM14
 
-namespace CM14
 
 /--
 [energy_coercivity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energy_coercivity
+private lemma energy_coercivity
   {n : ℕ}
   {φ : WaveScalarField n}
   {x₀ : Fin n → ℝ}
@@ -2075,17 +1944,15 @@ lemma energy_coercivity
     filter_upwards [h_density_zero t ht0 htR] with x hx hball
     exact (energyDensity_zero_derivs φ t x (hx hball)).2
   intro t ht0 htR x hx
-  exact zero_derivs_ae_imply_zero_field φ hφ x₀ R hR hφ_zero_init hdt hdx t ht0 htR x hx
+  exact zero_derivs_ae_imply_zero_field (φ := φ) (x₀ := x₀) (R := R) (t := t) (x := x) hφ hR hφ_zero_init hdt hdx ht0 htR hx
 
-end CM14
 
-namespace CM14
 
 /--
 [waveOp_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma waveOp_sub
+private lemma waveOp_sub
   {n : ℕ}
   {φ₁ φ₂ : WaveScalarField n}
   {p : WaveSpacetime n}
@@ -2097,15 +1964,13 @@ lemma waveOp_sub
 -- proof
   waveOp_linearity_sub φ₁ φ₂ hφ₁ hφ₂ p
 
-end CM14
 
-namespace CM14
 
 /--
 [energyOnBall_zero_of_same_data](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energyOnBall_zero_of_same_data
+private lemma energyOnBall_zero_of_same_data
   {n : ℕ}
   {φ₁ φ₂ : WaveScalarField n}
   {x₀ : Fin n → ℝ}
@@ -2119,17 +1984,15 @@ lemma energyOnBall_zero_of_same_data
 -- imply
   energyOnBall (fun q => φ₁ q - φ₂ q) 0 x₀ R = 0 :=
 -- proof
-  same_data_zero_energy φ₁ φ₂ hφ₁ hφ₂ x₀ R hR h_data h_vel
+  same_data_zero_energy (φ₁ := φ₁) (φ₂ := φ₂) (x₀ := x₀) (R := R) hφ₁ hφ₂ hR h_data h_vel
 
-end CM14
 
-namespace CM14
 
 /--
 [energyOnBall_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma energyOnBall_nonneg
+private lemma energyOnBall_nonneg
   {n : ℕ}
   {φ : WaveScalarField n}
   {t : ℝ}
@@ -2149,15 +2012,13 @@ lemma energyOnBall_nonneg
     exact Finset.sum_nonneg (fun i _ => sq_nonneg _)
   · exact le_refl _
 
-end CM14
 
-namespace CM14
 
 /--
 [zero_energy_implies_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM14/WaveEnergy.lean)
 -/
 @[path]
-lemma zero_energy_implies_zero
+private lemma zero_energy_implies_zero
   {n : ℕ}
   {φ : WaveScalarField n}
   {x₀ : Fin n → ℝ}
@@ -2170,9 +2031,12 @@ lemma zero_energy_implies_zero
 -- imply
   ∀ t, 0 ≤ t → t ≤ R → ∀ x, waveEuclidNormSq (x - x₀) ≤ (R - t) ^ 2 → φ (t, x) = 0 :=
 -- proof
-  energy_coercivity φ hφ x₀ R hR hφ_zero_init hE
-
-end CM14
+  energy_coercivity (φ := φ) (x₀ := x₀) (R := R) hφ hR hφ_zero_init hE
 
 
+
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

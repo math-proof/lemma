@@ -78,7 +78,7 @@ lemma rpow_mul_exp_neg_div_sq_le (β c : ℝ) (hc : 0 < c) :
   have hw2 : 0 < w ^ 2 := by positivity
   have s1 : w ^ β ≤ (w ^ (2 * N))⁻¹ := by
     have h := Real.rpow_le_rpow_of_exponent_ge hw hw1 (show -(2 * (N : ℝ)) ≤ β by linarith)
-    have e : w ^ (-(2 * (N : ℝ))) = (w ^ (2 * N))⁻¹ := by
+    have e : w ^ -(2 * (N : ℝ)) = (w ^ (2 * N))⁻¹ := by
       rw [Real.rpow_neg hw.le, show (2 * (N : ℝ)) = ((2 * N : ℕ) : ℝ) by push_cast; ring,
         Real.rpow_natCast]
     rwa [e] at h
@@ -96,7 +96,7 @@ lemma rpow_mul_exp_neg_div_sq_le (β c : ℝ) (hc : 0 < c) :
 
 lemma k_bound (b : ℝ) (N : ℕ) :
   ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ s : ℝ, 0 < s →
-    s ^ b * (1 + s⁻¹) ^ N * Real.exp (-(Real.pi * (s ^ 2)⁻¹)) ≤ C₀ * (1 + s ^ (max b 0)) := by
+    s ^ b * (1 + s⁻¹) ^ N * Real.exp (-(Real.pi * (s ^ 2)⁻¹)) ≤ C₀ * (1 + s ^ max b 0) := by
   obtain ⟨C, hC⟩ := rpow_mul_exp_neg_div_sq_le (b - N) Real.pi Real.pi_pos
   have hC0 : 0 ≤ C := by
     have := hC 1 one_pos le_rfl
@@ -110,7 +110,7 @@ lemma k_bound (b : ℝ) (N : ℕ) :
       apply pow_le_pow_left₀ (by positivity)
       have : 1 ≤ s⁻¹ := one_le_inv_iff₀.mpr ⟨hs, hs1⟩
       linarith
-    have h2 : s ^ b * (s⁻¹) ^ N = s ^ (b - N) := by
+    have h2 : s ^ b * s⁻¹ ^ N = s ^ (b - N) := by
       rw [Real.rpow_sub hs, ← Real.rpow_natCast, Real.inv_rpow hs.le, div_eq_mul_inv]
     have h3 : s ^ (b - N) * Real.exp (-(Real.pi * (s ^ 2)⁻¹)) ≤ C := by
       have := hC s hs hs1
@@ -119,9 +119,9 @@ lemma k_bound (b : ℝ) (N : ℕ) :
       _ = 2 ^ N * (s ^ (b - N) * Real.exp (-(Real.pi * (s ^ 2)⁻¹))) := by
         rw [mul_pow, ← h2]; ring
       _ ≤ 2 ^ N * C := by gcongr
-      _ ≤ 2 ^ N * (C + 1) * (1 + s ^ (max b 0)) := by
-        have : 0 ≤ s ^ (max b 0) := Real.rpow_nonneg hs.le _
-        have h4 : 0 ≤ (2:ℝ) ^ N * (C + 1) * s ^ (max b 0) := by positivity
+      _ ≤ 2 ^ N * (C + 1) * (1 + s ^ max b 0) := by
+        have : 0 ≤ s ^ max b 0 := Real.rpow_nonneg hs.le _
+        have h4 : 0 ≤ (2:ℝ) ^ N * (C + 1) * s ^ max b 0 := by positivity
         have h5 : (0:ℝ) ≤ 2 ^ N := by positivity
         linarith
   ·
@@ -129,14 +129,14 @@ lemma k_bound (b : ℝ) (N : ℕ) :
       apply pow_le_pow_left₀ (by positivity)
       have : s⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hs1.le
       linarith
-    have h2 : s ^ b ≤ s ^ (max b 0) := Real.rpow_le_rpow_of_exponent_le hs1.le (le_max_left _ _)
+    have h2 : s ^ b ≤ s ^ max b 0 := Real.rpow_le_rpow_of_exponent_le hs1.le (le_max_left _ _)
     have h3 : Real.exp (-(Real.pi * (s ^ 2)⁻¹)) ≤ 1 := by
       rw [Real.exp_le_one_iff, neg_nonpos]; positivity
-    calc s ^ b * (1 + s⁻¹) ^ N * Real.exp (-(Real.pi * (s ^ 2)⁻¹)) ≤ s ^ (max b 0) * 2 ^ N * 1 := by gcongr
-      _ ≤ 2 ^ N * (C + 1) * (1 + s ^ (max b 0)) := by
-        have : 0 ≤ s ^ (max b 0) := Real.rpow_nonneg hs.le _
+    calc s ^ b * (1 + s⁻¹) ^ N * Real.exp (-(Real.pi * (s ^ 2)⁻¹)) ≤ s ^ max b 0 * 2 ^ N * 1 := by gcongr
+      _ ≤ 2 ^ N * (C + 1) * (1 + s ^ max b 0) := by
+        have : 0 ≤ s ^ max b 0 := Real.rpow_nonneg hs.le _
         have h6 : 0 ≤ (2:ℝ) ^ N * (C + 1) := by positivity
-        have h7 : 0 ≤ (2:ℝ) ^ N * C * s ^ (max b 0) := by positivity
+        have h7 : 0 ≤ (2:ℝ) ^ N * C * s ^ max b 0 := by positivity
         linarith
 
 lemma integrableOn_y2 (c : ℝ) (hc : c < -1) (N : ℕ) :
@@ -165,7 +165,7 @@ lemma integrableOn_y2 (c : ℝ) (hc : c < -1) (N : ℕ) :
       have hnn : 0 ≤ y ^ c * (1 + y⁻¹) ^ N * Real.exp (-(Real.pi * (y ^ 2)⁻¹)) := by positivity
       rw [Real.norm_eq_abs, abs_of_nonneg hnn]
       refine (hk y hy0).trans ?_
-      have : y ^ (max c 0) ≤ 1 := Real.rpow_le_one hy0.le hy.2 (le_max_right _ _)
+      have : y ^ max c 0 ≤ 1 := Real.rpow_le_one hy0.le hy.2 (le_max_right _ _)
       nlinarith
   ·
     have hmaj : IntegrableOn (fun y : ℝ => 2 ^ N * y ^ c) (Ioi 1) :=
@@ -231,11 +231,11 @@ lemma integrable_ts (a b : ℝ) (N : ℕ) (ha : max b 0 < a) :
     have hB : 0 ≤ Real.exp (-(Real.pi * (t * s) ^ 2)) * (1 + t * s) ^ N := by positivity
     calc t ^ a * Real.exp (-(2 * Real.pi * t)) *
           (s ^ b * (1 + s⁻¹) ^ N * Real.exp (-(Real.pi * (s ^ 2)⁻¹)) *
-            Real.exp (-(Real.pi * (t * s) ^ 2)) * (1 + t * s) ^ N) = (t ^ a * Real.exp (-(2 * Real.pi * t))) *
-            ((s ^ b * (1 + s⁻¹) ^ N * Real.exp (-(Real.pi * (s ^ 2)⁻¹))) *
+            Real.exp (-(Real.pi * (t * s) ^ 2)) * (1 + t * s) ^ N) = t ^ a * Real.exp (-(2 * Real.pi * t)) *
+            (s ^ b * (1 + s⁻¹) ^ N * Real.exp (-(Real.pi * (s ^ 2)⁻¹)) *
               (Real.exp (-(Real.pi * (t * s) ^ 2)) * (1 + t * s) ^ N)) := by ring
-      _ ≤ (t ^ a * Real.exp (-(2 * Real.pi * t))) *
-            ((C₀ * (1 + s ^ b')) * (Real.exp (-(Real.pi * (t * s) ^ 2)) * (1 + t * s) ^ N)) := by
+      _ ≤ t ^ a * Real.exp (-(2 * Real.pi * t)) *
+            (C₀ * (1 + s ^ b') * (Real.exp (-(Real.pi * (t * s) ^ 2)) * (1 + t * s) ^ N)) := by
           gcongr
       _ = C₀ * (t ^ a * Real.exp (-(2 * Real.pi * t))) *
             ((1 + s ^ b') * (1 + t * s) ^ N * Real.exp (-(Real.pi * (t * s) ^ 2))) := by ring
@@ -363,7 +363,7 @@ private lemma main
 -- given
   (hg : Measurable g)
   (hσg : 0 ≤ σg)
-  (hgb : ∀ τ : ℝ, τ ≠ 0 → ‖g τ‖ ≤ Cg * (1 + |τ| ^ (-σg)))
+  (hgb : ∀ τ : ℝ, τ ≠ 0 → ‖g τ‖ ≤ Cg * (1 + |τ| ^ -σg))
   (hB : Measurable fun x : ℝ × ℝ × ℝ × ℝ => B x.1 x.2.1 x.2.2.1 x.2.2.2)
   (hBb : ∀ p q r z : ℝ, ‖B p q r z‖ ≤ CB * (1 + |p|) ^ N * (1 + |q|) ^ N * (1 + |r|) ^ N * (1 + |z|) ^ N) :
 -- imply
@@ -402,7 +402,7 @@ private lemma main
   have hΨ1 : Integrable (Ψ (c + σg)) μ2 := integrableOn_y2 (c + σg) hc1 N
   have hΦ0 : Integrable (Φ a b) (μt.prod μ1) := integrable_ty a b N ha0
   have hΦ1 : Integrable (Φ (a - σg) (b - σg)) (μt.prod μ1) := integrable_ty (a - σg) (b - σg) N ha1
-  set G' : (ℝ × ℝ) × (ℝ × ℝ) → ℝ := fun q =>
+  set G' : ℝ × ℝ × ℝ × ℝ → ℝ := fun q =>
       Φ a b q.1 * (Ψ c q.2.1 * Z q.2.2) + Φ (a - σg) (b - σg) q.1 * (Ψ (c + σg) q.2.1 * Z q.2.2) with hG'
   have hG'i : Integrable G' ((μt.prod μ1).prod (μ2.prod (volume : Measure ℝ))) :=
     (hΦ0.mul_prod (hΨ0.mul_prod hZi)).add (hΦ1.mul_prod (hΨ1.mul_prod hZi))
@@ -417,7 +417,7 @@ private lemma main
     simp only [hG, Function.comp, MeasurableEquiv.prodAssoc, MeasurableEquiv.coe_mk, Equiv.prodAssoc_apply]
   have hCg : 0 ≤ Cg := by
     have h := hgb 1 one_ne_zero
-    have h2 : (0 : ℝ) < 1 + |(1:ℝ)| ^ (-σg) := by positivity
+    have h2 : (0 : ℝ) < 1 + |(1:ℝ)| ^ -σg := by positivity
     nlinarith [norm_nonneg (g 1)]
   have hCB : 0 ≤ CB := by
     have h := hBb 0 0 0 0
@@ -458,7 +458,7 @@ private lemma main
           ((|x.2.1| : ℝ) : ℂ) ^ β * ((x.2.2.1 : ℝ) : ℂ) ^ γ *
           (Real.exp (-(Real.pi * ((x.2.1 ^ 2)⁻¹ + x.1 ^ 2 * x.2.1 ^ 2 + (x.2.2.1 ^ 2)⁻¹))) : ℂ) *
           g (x.1 * |x.2.1| / x.2.2.1) *
-          (B (x.2.1⁻¹) (x.2.2.1⁻¹) (x.1 * x.2.1) x.2.2.2 * (Real.exp (-(Real.pi * x.2.2.2 ^ 2)) : ℂ))‖ ≤ (Cg * CB) * G x := by
+          (B (x.2.1⁻¹) (x.2.2.1⁻¹) (x.1 * x.2.1) x.2.2.2 * (Real.exp (-(Real.pi * x.2.2.2 ^ 2)) : ℂ))‖ ≤ Cg * CB * G x := by
     rintro ⟨t, y, w, z⟩ ht hy hw
     simp only at ht hy hw
     have hs : 0 < |y| := abs_pos.mpr hy.ne
@@ -467,25 +467,25 @@ private lemma main
       Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.norm_cpow_eq_rpow_re_of_pos hs,
       Complex.norm_cpow_eq_rpow_re_of_pos hw, Complex.norm_real, Complex.norm_real, Complex.norm_real,
       Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs, Real.abs_exp, Real.abs_exp, Real.abs_exp]
-    have hgτ : ‖g (t * |y| / w)‖ ≤ Cg * (1 + (t * |y| / w) ^ (-σg)) := by
+    have hgτ : ‖g (t * |y| / w)‖ ≤ Cg * (1 + (t * |y| / w) ^ -σg) := by
       have h := hgb (t * |y| / w) hτ.ne'
       rwa [abs_of_pos hτ] at h
     have hBx : ‖B y⁻¹ w⁻¹ (t * y) z‖ ≤ CB * (1 + |y|⁻¹) ^ N * (1 + w⁻¹) ^ N * (1 + t * |y|) ^ N * (1 + |z|) ^ N := by
       have h := hBb y⁻¹ w⁻¹ (t * y) z
       rwa [abs_inv, abs_inv, abs_of_pos hw, abs_mul, abs_of_pos ht] at h
-    have r1 : (t * |y| / w) ^ (-σg) = t ^ (-σg) * |y| ^ (-σg) * w ^ σg := by
+    have r1 : (t * |y| / w) ^ -σg = t ^ -σg * |y| ^ -σg * w ^ σg := by
       rw [Real.div_rpow (by positivity) hw.le, Real.mul_rpow ht.le hs.le, Real.rpow_neg hw.le, div_inv_eq_mul]
-    have r2 : t ^ (a - σg) = t ^ a * t ^ (-σg) := by rw [sub_eq_add_neg, Real.rpow_add ht]
-    have r3 : |y| ^ (b - σg) = |y| ^ b * |y| ^ (-σg) := by rw [sub_eq_add_neg, Real.rpow_add hs]
+    have r2 : t ^ (a - σg) = t ^ a * t ^ -σg := by rw [sub_eq_add_neg, Real.rpow_add ht]
+    have r3 : |y| ^ (b - σg) = |y| ^ b * |y| ^ -σg := by rw [sub_eq_add_neg, Real.rpow_add hs]
     have r4 : w ^ (c + σg) = w ^ c * w ^ σg := by rw [Real.rpow_add hw]
     have r5 : Real.exp (-(Real.pi * ((y ^ 2)⁻¹ + t ^ 2 * y ^ 2 + (w ^ 2)⁻¹))) = Real.exp (-(Real.pi * (y ^ 2)⁻¹)) * Real.exp (-(Real.pi * (t ^ 2 * y ^ 2))) *
           Real.exp (-(Real.pi * (w ^ 2)⁻¹)) := by
       rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
-    have hG : (Cg * CB) * G (t, y, w, z) =
+    have hG : Cg * CB * G (t, y, w, z) =
         t ^ a * Real.exp (-(2 * Real.pi * t)) * |y| ^ b * w ^ c *
           (Real.exp (-(Real.pi * (y ^ 2)⁻¹)) * Real.exp (-(Real.pi * (t ^ 2 * y ^ 2))) *
             Real.exp (-(Real.pi * (w ^ 2)⁻¹))) *
-          (Cg * (1 + t ^ (-σg) * |y| ^ (-σg) * w ^ σg)) *
+          (Cg * (1 + t ^ -σg * |y| ^ -σg * w ^ σg)) *
           (CB * (1 + |y|⁻¹) ^ N * (1 + w⁻¹) ^ N * (1 + t * |y|) ^ N * (1 + |z|) ^ N *
             Real.exp (-(Real.pi * z ^ 2))) := by
       simp only [hG, hG', hΦ, hΨ, hZ, ha, hb, hc]
@@ -502,8 +502,8 @@ private lemma main
       _ ≤ (t ^ a * Real.exp (-(2 * Real.pi * t)) * |y| ^ b * w ^ c *
           (Real.exp (-(Real.pi * (y ^ 2)⁻¹)) * Real.exp (-(Real.pi * (t ^ 2 * y ^ 2))) *
             Real.exp (-(Real.pi * (w ^ 2)⁻¹)))) *
-          (Cg * (1 + (t * |y| / w) ^ (-σg))) *
-          ((CB * (1 + |y|⁻¹) ^ N * (1 + w⁻¹) ^ N * (1 + t * |y|) ^ N * (1 + |z|) ^ N) *
+          (Cg * (1 + (t * |y| / w) ^ -σg)) *
+          (CB * (1 + |y|⁻¹) ^ N * (1 + w⁻¹) ^ N * (1 + t * |y|) ^ N * (1 + |z|) ^ N *
             Real.exp (-(Real.pi * z ^ 2))) := by
         gcongr
       _ = _ := by ring

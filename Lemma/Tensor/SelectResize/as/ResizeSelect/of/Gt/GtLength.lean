@@ -6,8 +6,8 @@ import Lemma.List.DropEraseIdx.eq.Drop.of.Le
 import Lemma.List.EraseIdxSet.eq.SetEraseIdx.of.Gt
 import Lemma.List.GetSet.eq.Get.of.Gt.GtLength
 import Lemma.List.AddMul_ProdDrop.lt.Prod.Lt_ProdDrop.Lt_ProdTake
-import Lemma.List.ProdDrop.eq.MulProdSDrop.of.Le
-import Lemma.List.ProdDropSet.eq.MulProdDropTake.of.Ge.GtLength
+import Lemma.List.ProdDrop.eq.MulProdSDrop.Le
+import Lemma.List.ProdDropSet.eq.MulMulProdDropTake.Ge.GtLength
 import Lemma.List.TakeSet.eq.Take.of.Ge
 import Lemma.Nat.DivDiv.eq.Div_Mul
 import Lemma.Nat.DivMod.eq.Zero
@@ -88,9 +88,9 @@ private lemma main
         simp [List.Vector.length]
         have h_lt : (↑q * s[d] + i) * ((s.set k n).drop (d + 1)).prod + ↑r < (s.take k).prod * (n * (s.drop (k + 1)).prod) := by
           have h_prod_take' : ((s.set k n).take (d + 1)).prod = (s.take (d + 1)).prod := by
-            simp [TakeSet.eq.Take.of.Ge (show k ≥ d + 1 by omega) n, ProdTake.eq.MulProdTake.of.GtLength h_d_length]
+            simp [TakeSet.eq.Take.of.Ge (show k ≥ d + 1 by omega) n, ProdTake_Add_1.eq.MulProdTake.GtLength h_d_length]
           have h_row₀ : (↑q * s[d] + ↑i) < (s.take (d + 1)).prod := by
-            rw [ProdTake.eq.MulProdTake.of.GtLength h_d_length]
+            rw [ProdTake_Add_1.eq.MulProdTake.GtLength h_d_length]
             apply AddMul.lt.Mul.of.Lt.Lt _ i.isLt
             rwa [← TakeSet.eq.Take.of.Ge (show k ≥ d by omega) n]
           have h_row : (↑q * s[d] + ↑i) < ((s.set k n).take (d + 1)).prod := Nat.lt_of_lt_of_eq h_row₀ h_prod_take'.symm
@@ -102,7 +102,7 @@ private lemma main
         simp [GetResize.eq.Ite_Get_Mod.fin]
         simp only [DropEraseIdx.eq.Drop.of.Le (show d ≤ k by omega), show k - 1 + 1 = k by omega] at h_rₐ_mod h_r'_mod
         rw [MulAdd.eq.AddMulS] at h_qₐrₐ
-        simp [ProdDropSet.eq.MulProdDropTake.of.Ge.GtLength h_k (show k ≥ d + 1 by omega) n] at h_qₐrₐ h_qr
+        simp [ProdDropSet.eq.MulMulProdDropTake.Ge.GtLength h_k (show k ≥ d + 1 by omega) n] at h_qₐrₐ h_qr
         rw [MulMul.eq.Mul_Mul (b := n), Mul_Mul.eq.MulMul] at h_qₐrₐ h_qr
         rw [Mul_Mul.eq.MulMul (a := i.val), AddMulS.eq.MulAdd] at h_qₐrₐ
         have h_mod_r := ModEq.of.AddMul h_qₐrₐ
@@ -131,7 +131,7 @@ private lemma main
           simp
           simp [EqAddSub.of.Ge (show k ≥ 1 by omega)] at h_r'_mod h_q'_div h_qₕ_div h_rₕ_mod
           simp [DropEraseIdx.eq.Drop.of.Le (show d ≤ k - 1 by omega)] at h_qₕ_div h_rₕ_mod h_q'_div
-          simp [ProdDrop.eq.MulProdSDrop.of.Le (show d + 1 ≤ k by omega) s] at *
+          simp [ProdDrop.eq.MulProdSDrop.Le (show d + 1 ≤ k by omega) s] at *
           simp [Div_Mul.eq.DivDiv.comm] at h_qₕ_div
           conv_rhs => rw [MulProdSDrop.eq.ProdDrop.of.Le (show d + 1 ≤ k by omega)]
           rw [MulAdd.eq.AddMulS]
@@ -143,7 +143,7 @@ private lemma main
           rw [Mod_Mul.eq.AddMul_Mod.of.Ne_0 (by grind)] at h_rₕ_mod
           rw [MulMul.eq.Mul_Mul]
           rw [Mul_ProdDrop_Add_1.eq.ProdDrop.of.GtLength (by grind)]
-          simp [ProdDropSet.eq.MulProdDropTake.of.Ge.GtLength h_k (show k ≥ d + 1 by omega) n] at h_qₐ_div h_rₐ_mod h_q_div h_r_mod
+          simp [ProdDropSet.eq.MulMulProdDropTake.Ge.GtLength h_k (show k ≥ d + 1 by omega) n] at h_qₐ_div h_rₐ_mod h_q_div h_r_mod
           simp [h_qₐ_div, h_rₐ_mod]
           rw [AddAdd.comm]
           rw [MulMul.eq.Mul_Mul (b := n)]
@@ -294,7 +294,7 @@ private lemma ndarray
     simp only [h_set_d] at *
     simp only [DropEraseIdx.eq.Drop.of.Le (show d ≤ k by omega), show k - 1 + 1 = k by omega] at h_rₐ_mod h_r'_mod
     rw [MulAdd.eq.AddMulS] at h_qₐrₐ
-    simp [ProdDropSet.eq.MulProdDropTake.of.Ge.GtLength h_k (show k ≥ d + 1 by omega) n] at h_qₐrₐ h_qr
+    simp [ProdDropSet.eq.MulMulProdDropTake.Ge.GtLength h_k (show k ≥ d + 1 by omega) n] at h_qₐrₐ h_qr
     rw [MulMul.eq.Mul_Mul (b := n), Mul_Mul.eq.MulMul] at h_qₐrₐ h_qr
     rw [Mul_Mul.eq.MulMul (a := i.val), AddMulS.eq.MulAdd] at h_qₐrₐ
     have h_mod_r := ModEq.of.AddMul h_qₐrₐ
@@ -373,7 +373,7 @@ private lemma ndarray
       simp only [jl]
       simp [EqAddSub.of.Ge (show k ≥ 1 by omega)] at h_r'_mod h_q'_div h_qₑ_div h_rₑ_mod
       simp [DropEraseIdx.eq.Drop.of.Le (show d ≤ k - 1 by omega)] at h_qₑ_div h_rₑ_mod h_q'_div
-      simp [ProdDrop.eq.MulProdSDrop.of.Le (show d + 1 ≤ k by omega) s] at *
+      simp [ProdDrop.eq.MulProdSDrop.Le (show d + 1 ≤ k by omega) s] at *
       simp [Div_Mul.eq.DivDiv.comm] at h_qₑ_div
       conv_rhs => rw [MulProdSDrop.eq.ProdDrop.of.Le (show d + 1 ≤ k by omega)]
       rw [MulAdd.eq.AddMulS]
@@ -387,7 +387,7 @@ private lemma ndarray
       rw [Mod_Mul.eq.AddMul_Mod.of.Ne_0 (by grind)] at h_rₑ_mod
       rw [MulMul.eq.Mul_Mul]
       rw [Mul_ProdDrop_Add_1.eq.ProdDrop.of.GtLength (by grind)]
-      simp [ProdDropSet.eq.MulProdDropTake.of.Ge.GtLength h_k (show k ≥ d + 1 by omega) n] at h_qₐ_div h_rₐ_mod h_q_div h_r_mod
+      simp [ProdDropSet.eq.MulMulProdDropTake.Ge.GtLength h_k (show k ≥ d + 1 by omega) n] at h_qₐ_div h_rₐ_mod h_q_div h_r_mod
       simp [h_qₐ_div, h_rₐ_mod]
       rw [AddAdd.comm]
       rw [MulMul.eq.Mul_Mul (b := n)]

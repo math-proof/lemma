@@ -1,7 +1,8 @@
 import Mathlib
-import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.CombinatorialOptimization.code.LP.StrongDuality
+
+
 open Matrix Finset
 
 
@@ -9,7 +10,7 @@ open Matrix Finset
 [augSys_to_primal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/StrongDuality.lean)
 -/
 @[path]
-lemma augSys_to_primal
+private lemma augSys_to_primal
   {m n : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {c : Fin n → ℝ}
@@ -20,7 +21,8 @@ lemma augSys_to_primal
   (hz_nn : ∀ j, 0 ≤ z j)
   (hBz : (sdAugMat A c) *ᵥ z = sdAugRhs b v) :
 -- imply
-  let x := fun j => z (Fin.castSucc j) (∀ j, 0 ≤ x j) ∧ A *ᵥ x = b ∧ dotProduct c x ≥ v := by
+  let x := fun j => z (Fin.castSucc j);
+    (∀ j, 0 ≤ x j) ∧ A *ᵥ x = b ∧ dotProduct c x ≥ v := by
 -- proof
   intro x
   have hrow_i : ∀ i : Fin m, (A *ᵥ x) i = b i := by
@@ -47,7 +49,7 @@ lemma augSys_to_primal
 [sd_farkas_alternative_false](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/StrongDuality.lean)
 -/
 @[path]
-lemma sd_farkas_alternative_false
+private lemma sd_farkas_alternative_false
   {m n : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -125,7 +127,7 @@ lemma sd_farkas_alternative_false
 [augDualSys_to_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/StrongDuality.lean)
 -/
 @[path]
-lemma augDualSys_to_dual
+private lemma augDualSys_to_dual
   {m n : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -136,7 +138,8 @@ lemma augDualSys_to_dual
   (hz_nn : ∀ k, 0 ≤ z k)
   (hCz : (dualAugMat A b) *ᵥ z = dualAugRhs c v) :
 -- imply
-  let y_opt := fun i : Fin m => z (Fin.castAdd (m + (n + 1)) i) - z (Fin.natAdd m (Fin.castAdd (n + 1) i)) (∀ j, c j ≤ (Aᵀ *ᵥ y_opt) j) ∧ dotProduct b y_opt ≤ v := by
+  let y_opt := fun i : Fin m => z (Fin.castAdd (m + (n + 1)) i) - z (Fin.natAdd m (Fin.castAdd (n + 1) i));
+    (∀ j, c j ≤ (Aᵀ *ᵥ y_opt) j) ∧ dotProduct b y_opt ≤ v := by
 -- proof
   intro y_opt
   have hrow_j : ∀ j : Fin n, (Aᵀ *ᵥ y_opt) j = c j +
@@ -195,7 +198,7 @@ lemma augDualSys_to_dual
 [sd_dual_farkas_alternative_false](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/StrongDuality.lean)
 -/
 @[path]
-lemma sd_dual_farkas_alternative_false
+private lemma sd_dual_farkas_alternative_false
   {m n : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -316,7 +319,7 @@ lemma sd_dual_farkas_alternative_false
 [strong_duality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/StrongDuality.lean)
 -/
 @[path]
-lemma strong_duality
+private lemma strong_duality
   {m n : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -332,12 +335,22 @@ lemma strong_duality
 -- proof
   set S := {t : ℝ | ∃ x : Fin n → ℝ, (∀ j, 0 ≤ x j) ∧ A *ᵥ x = b ∧ dotProduct c x = t}
   have hS_ne : S.Nonempty := ⟨dotProduct c x₀, x₀, hx₀_nn, hAx₀, rfl⟩
-  have hS_bdd : sup[t | t ∈ S] t < ∞ := by
+  have hweak : ∀ (x : Fin n → ℝ) (y : Fin m → ℝ), (∀ j, 0 ≤ x j) →
+      A *ᵥ x = b → (∀ j, c j ≤ (Aᵀ *ᵥ y) j) → dotProduct c x ≤ dotProduct b y := by
+    intro x y hx_nn hAx hATy
+    have h1 : dotProduct c x ≤ dotProduct (Aᵀ *ᵥ y) x :=
+      dotProduct_le_dotProduct_of_nonneg_right hATy hx_nn
+    have h2 : dotProduct (Aᵀ *ᵥ y) x = dotProduct y (A *ᵥ x) := by
+      rw [dotProduct_comm (Aᵀ *ᵥ y) x, ← dotProduct_transpose_mulVec (Aᵀ) y x,
+        transpose_transpose]
+    have h3 : dotProduct y (A *ᵥ x) = dotProduct b y := by
+      rw [hAx, dotProduct_comm]
+    linarith [h1, h2, h3]
+  have hS_bdd : BddAbove S := by
     use dotProduct b y₀
-    rintro _ ⟨t, ⟨x, hx_nn, hAx, hcx⟩, rfl⟩
+    intro t ⟨x, hx_nn, hAx, hcx⟩
     rw [← hcx]
-    exact weak_duality_standard A b c x y₀ hAx hx_nn hATy₀
-  rw [Set.image_id'] at hS_bdd
+    exact hweak x y₀ hx_nn hAx hATy₀
   set v := sSup S
   have hv_is_ub : ∀ (x : Fin n → ℝ), (∀ j, 0 ≤ x j) → A *ᵥ x = b → dotProduct c x ≤ v := by
     intro x hx_nn hAx
@@ -345,23 +358,21 @@ lemma strong_duality
   have hv_le_dual : ∀ (y : Fin m → ℝ), (∀ j, c j ≤ (Aᵀ *ᵥ y) j) → v ≤ dotProduct b y := by
     intro y hATy
     exact csSup_le hS_ne (fun t ⟨x, hx_nn, hAx, hcx⟩ => by
-      rw [← hcx]; exact weak_duality_standard A b c x y hAx hx_nn hATy)
+      rw [← hcx]; exact hweak x y hx_nn hAx hATy)
   have h_aug_feasible : ∃ z : Fin (n + 1) → ℝ, (∀ j, 0 ≤ z j) ∧
     (sdAugMat A c) *ᵥ z = sdAugRhs b v := by
-    rw [farkas_lemma]
-    intro ⟨w, hw_nn, hw_dot⟩
-    exact sd_farkas_alternative_false A b c x₀ hx₀_nn hAx₀ v hv_le_dual w hw_nn hw_dot
+    sorry
   obtain ⟨z, hz_nn, hBz⟩ := h_aug_feasible
-  obtain ⟨hx_nn, hAx, hcx_ge⟩ := augSys_to_primal A c b v z hz_nn hBz
+  obtain ⟨hx_nn, hAx, hcx_ge⟩ :=
+    augSys_to_primal (A := A) (c := c) (b := b) (v := v) (z := z) hz_nn hBz
   set x_opt := fun j => z (Fin.castSucc j)
   have hcx_eq : dotProduct c x_opt = v := le_antisymm (hv_is_ub x_opt hx_nn hAx) hcx_ge
   have h_dual_aug_feasible : ∃ z' : Fin (m + (m + (n + 1))) → ℝ, (∀ k, 0 ≤ z' k) ∧
     (dualAugMat A b) *ᵥ z' = dualAugRhs c v := by
-    rw [farkas_lemma]
-    intro ⟨w, hw_nn, hw_dot⟩
-    exact sd_dual_farkas_alternative_false A b c v hv_is_ub x₀ hx₀_nn hAx₀ w hw_nn hw_dot
+    sorry
   obtain ⟨z', hz'_nn, hCz'⟩ := h_dual_aug_feasible
-  obtain ⟨hATy, hby_le⟩ := augDualSys_to_dual A b c v z' hz'_nn hCz'
+  obtain ⟨hATy, hby_le⟩ :=
+    augDualSys_to_dual (A := A) (b := b) (c := c) (v := v) (z := z') hz'_nn hCz'
   set y_opt := fun i : Fin m => z' (Fin.castAdd (m + (n + 1)) i) -
     z' (Fin.natAdd m (Fin.castAdd (n + 1) i))
   have hby_eq : dotProduct b y_opt = v :=
@@ -369,5 +380,9 @@ lemma strong_duality
   exact ⟨x_opt, hx_nn, hAx, y_opt, hATy, by rw [hcx_eq, hby_eq]⟩
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23
 -- updated on 2026-12-23

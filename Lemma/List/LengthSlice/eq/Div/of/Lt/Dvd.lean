@@ -1,4 +1,4 @@
-import Lemma.List.EqLengthSlice_CoeMul.of.Lt
+import Lemma.Nat.EqLength_Mul.Lt
 import Lemma.Nat.Any_Eq_Mul.of.Dvd
 import Def.Data.List.Slice
 open Nat List
@@ -16,7 +16,7 @@ private lemma main
   let ⟨m, h_n⟩ := Any_Eq_Mul.of.Dvd.left h_d
   subst h_n
   rw [EqDivMul.of.Ne_0 (by omega)]
-  rwa [EqLengthSlice_CoeMul.of.Lt]
+  rwa [EqLength_Mul.Lt]
 
 
 -- created on 2025-11-14

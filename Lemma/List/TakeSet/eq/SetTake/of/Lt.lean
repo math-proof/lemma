@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.EqTake.of.LeLength
 public import Lemma.List.LengthSet.eq.Length
-public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+public import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
 public import Lemma.List.TakeAppend.eq.Append_Take.of.LeLength
 public import Lemma.List.TakeCons.eq.Cons_Take.of.Gt_0
 public import Lemma.List.TakeDrop.eq.DropTake
@@ -24,10 +24,10 @@ private lemma main
   (s.set i a).take j = (s.take j).set i a := by
 -- proof
   if h_j : j ≤ s.length then
-    rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by omega)]
+    rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by omega)]
     rw [TakeAppend.eq.Append_Take.of.LeLength]
     ·
-      rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by simp; omega)]
+      rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by simp; omega)]
       rw [TakeTake.eq.Take.of.Ge (by omega)]
       simp
       rw [EqMin.of.Le (by omega)]

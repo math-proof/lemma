@@ -6,6 +6,7 @@ public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.FieldTheory.SeparableClosure
 public import Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part7
 public import Instance.AddCommGroup.ECurvePointsAlgClosure
+public import Abbrev.Type.Type
 open groupCohomology
 
 

@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.EllipticCurves.code.Divisors.Part5
+
+
 open Finsupp CurveDiv
 
 
-namespace CurveDiv
 
 /--
 [coeff_of_same](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma coeff_of_same
+private lemma coeff_of_same
   [DecidableEq P]
   {p : P} :
 -- imply
@@ -18,15 +19,13 @@ lemma coeff_of_same
 -- proof
   simp [coeff, of]
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [coeff_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma coeff_of_ne
+private lemma coeff_of_ne
   [DecidableEq P]
   {p q : P}
 -- given
@@ -36,15 +35,13 @@ lemma coeff_of_ne
 -- proof
   simp [coeff, of, h]
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [mem_supp_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma mem_supp_iff
+private lemma mem_supp_iff
   {D : CurveDiv P}
   {p : P} :
 -- imply
@@ -52,15 +49,13 @@ lemma mem_supp_iff
 -- proof
   simp [supp, coeff, Finsupp.mem_support_iff]
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [deg_of](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma deg_of
+private lemma deg_of
   [DecidableEq P]
   {p : P} :
 -- imply
@@ -68,15 +63,13 @@ lemma deg_of
 -- proof
   simp [of, deg_single]
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [abelJacobiDivAt_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma abelJacobiDivAt_coe
+private lemma abelJacobiDivAt_coe
   {Φ : FunctionFieldDiv P}
   {O p : P} :
 -- imply
@@ -84,15 +77,13 @@ lemma abelJacobiDivAt_coe
 -- proof
   rfl
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [abelJacobiDivAt_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma abelJacobiDivAt_self
+private lemma abelJacobiDivAt_self
   {Φ : FunctionFieldDiv P}
   {O : P} :
 -- imply
@@ -100,15 +91,13 @@ lemma abelJacobiDivAt_self
 -- proof
   apply Subtype.ext; simp [abelJacobiDivAt_coe]
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [pointSumHom_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma pointSumHom_apply
+private lemma pointSumHom_apply
   {Φ : FunctionFieldDiv P}
   [AddCommGroup P]
   {D : CurveDiv P} :
@@ -117,15 +106,13 @@ lemma pointSumHom_apply
 -- proof
   rfl
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [pointSum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma pointSum_zero
+private lemma pointSum_zero
   {Φ : FunctionFieldDiv P}
   [AddCommGroup P] :
 -- imply
@@ -133,15 +120,13 @@ lemma pointSum_zero
 -- proof
   (pointSumHom P).map_zero
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [pointSum_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma pointSum_single
+private lemma pointSum_single
   {Φ : FunctionFieldDiv P}
   [DecidableEq P]
   [AddCommGroup P]
@@ -152,15 +137,13 @@ lemma pointSum_single
 -- proof
   simp [pointSum, Finsupp.sum_single_index, zero_zsmul]
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [pointSum_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma pointSum_sub
+private lemma pointSum_sub
   {Φ : FunctionFieldDiv P}
   [AddCommGroup P]
   {D₁ D₂ : CurveDiv P} :
@@ -169,15 +152,13 @@ lemma pointSum_sub
 -- proof
   map_sub (pointSumHom P) D₁ D₂
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [pointSum_of](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma pointSum_of
+private lemma pointSum_of
   {Φ : FunctionFieldDiv P}
   [DecidableEq P]
   [AddCommGroup P]
@@ -185,19 +166,17 @@ lemma pointSum_of
 -- imply
   (of p).pointSum = p := by
 -- proof
-  simp [of, pointSum_single]
-/-- A principal divisor sums (under the group law of `P`) to `0`. This is one
+  simpa [of] using pointSum_single (Φ := Φ) (p := p) (n := (1 : ℤ))
+/- A principal divisor sums (under the group law of `P`) to `0`. This is one
 direction of the Abel-Jacobi isomorphism (Theorem 23.17) for elliptic curves. -/
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [abelJacobiDiv_coe](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma abelJacobiDiv_coe
+private lemma abelJacobiDiv_coe
   {Φ : FunctionFieldDiv P}
   [AddCommGroup P]
   {Φ' : FunctionFieldDiv P}
@@ -207,30 +186,27 @@ lemma abelJacobiDiv_coe
 -- proof
   rfl
 
-end CurveDiv
 
-namespace CurveDiv
 
 /--
 [abelJacobiDiv_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma abelJacobiDiv_zero
+private lemma abelJacobiDiv_zero
   {Φ : FunctionFieldDiv P}
   [AddCommGroup P]
   {Φ' : FunctionFieldDiv P} :
 -- imply
   abelJacobiDiv (0 : P) = (0 : DivZero P) :=
 -- proof
-  abelJacobiDivAt_self 0
+  abelJacobiDivAt_self (Φ := Φ) (O := 0)
 
-end CurveDiv
 
 /--
 [rational_map_is_morphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Divisors.lean)
 -/
 @[path]
-lemma rational_map_is_morphism
+private lemma rational_map_is_morphism
   {C : SmoothProjectiveCurve}
   {m : ℕ}
   {φ : RationalMap C m}
@@ -316,4 +292,8 @@ private lemma mem_divZero_iff_eq
   apply CurveDiv.mem_divZero_iff D
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

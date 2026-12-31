@@ -4,7 +4,7 @@ public import Abbrev.StatisticalMechanics.Code.FK.TriHexPairOrbitCharts
 open SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/TriHexPairOrbitCharts.lean -/
 /-

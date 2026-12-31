@@ -19,7 +19,7 @@ private lemma main
   {ϖ : PseudoUniformizer K₀ K}
   {n : ℕ}
 -- given
-  (hfin : ∃ T : Finset K₀, ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ ^ n → ∃ t ∈ T, Valued.v (algebraMap K₀ K a - algebraMap K₀ K t) < (Valued.v (algebraMap K₀ K ϖ.ϖ)) ^ n) :
+  (hfin : ∃ T : Finset K₀, ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ Valued.v (algebraMap K₀ K ϖ.ϖ)⁻¹ ^ n → ∃ t ∈ T, Valued.v (algebraMap K₀ K a - algebraMap K₀ K t) < Valued.v (algebraMap K₀ K ϖ.ϖ) ^ n) :
 -- imply
   (affinoid ϖ n).Nonempty := by
 -- proof
@@ -111,7 +111,7 @@ private lemma main
     rw [← neg_sub, Valuation.map_neg]
     rw [← neg_sub, Valuation.map_neg] at hat
     exact hat.trans_le (hpn1.trans (hzt t ht))
-  have heq : z - algebraMap K₀ K a = (z - algebraMap K₀ K t) + (algebraMap K₀ K t - algebraMap K₀ K a) := by
+  have heq : z - algebraMap K₀ K a = z - algebraMap K₀ K t + (algebraMap K₀ K t - algebraMap K₀ K a) := by
     ring
   rw [heq, Valuation.map_add_eq_of_lt_left _ hlt]
   exact hpn1.trans (hzt t ht)

@@ -42,7 +42,7 @@ private lemma main
       rw [Append_Append.eq.AppendAppend]
       congr
       rw [ZipWith__Append.eq.AppendZipWithS]
-      apply Append.of.Eq
+      apply Append.Eq
       simp
     ·
       have := GetMatmul.as.MatmulCastS_Get.of.Eq.Length.GtLength_0 (by grind) (by grind) (by grind) X (Y.reshape (s.take (s.length - s'.length) ++ s' ++ [n, k]) (by grind)) i
@@ -77,9 +77,9 @@ private lemma main
     repeat omega
     simp
     rw [Append_Append.eq.AppendAppend]
-    apply Append.of.Eq
+    apply Append.Eq
     rw [ZipWith__Append.eq.AppendZipWithS]
-    apply Append.of.Eq
+    apply Append.Eq
     simp
   ·
     simp [List.broadcast_shape]

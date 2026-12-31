@@ -50,7 +50,7 @@ private lemma main
   apply SEqCast.of.Eq.Eq
   ·
     rw [TailSet.eq.SetTail.of.Gt_0 (by assumption)]
-    rw [GetTail.eq.Get_Add_1.of.Lt_SubLength_1]
+    rw [GetTail.eq.Get_Add_1.Lt_SubLength_1]
     ·
       have h_d := Ge_1.of.Gt_0 h
       simp [EqAddSub.of.Ge h_d]

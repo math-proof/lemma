@@ -6,8 +6,8 @@ import Lemma.Nat.LtMod.of.Lt_Mul
 import Lemma.Nat.Ne_0.of.GtMul
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.DropTail.eq.Drop
-import Lemma.List.ProdTake.eq.Mul_ProdTakeTail.of.Gt_0.GtLength_0
-import Lemma.List.Set.eq.Cons_Set.of.GtLength_0
+import Lemma.List.ProdTake.eq.MulGet_0ProdTakeTail_Sub_1.Gt_0.GtLength_0
+import Lemma.List.Set_Add_1.eq.ConsGet_0SetTail.GtLength_0
 import Lemma.List.TailSet.eq.SetTail.of.Gt_0
 import Lemma.Tensor.DataOfVector.eq.FlattenMapData
 import Lemma.Tensor.DataGet.as.GetSplitAtData.of.GtLength_0
@@ -49,7 +49,7 @@ private lemma main
     simp
     apply SEq.of.SEqDataS.Eq
     ·
-      rw [Set.eq.Cons_Set.of.GtLength_0 (by grind)]
+      rw [Set_Add_1.eq.ConsGet_0SetTail.GtLength_0 (by grind)]
       congr 1
       rw [HeadD.eq.Get_0.GtLength_0]
     ·
@@ -71,7 +71,7 @@ private lemma main
             have h_Xs := Length.eq.Get_0.list X i
             have h_t_div : t / (s.set (j + 1) n).tail.prod < s[0] := by
               apply LtDiv.of.Lt_Mul
-              simp [ProdTake.eq.Mul_ProdTakeTail.of.GtLength_0 (by grind) j (s := s)] at h_t
+              simp [ProdTake_Succ.eq.MulGet_0ProdTakeTail.GtLength_0 (by grind) j (s := s)] at h_t
               rw [MulMul.eq.Mul_Mul] at h_t
               convert h_t
               rw [TailSet.eq.SetTail.of.Gt_0 (by grind)]
@@ -131,7 +131,7 @@ private lemma main
                 simp [h_prodset]
                 apply LtMod.of.Lt_Mul (k := s[0])
                 simp [Mul_Mul.eq.MulMul]
-                rw [← ProdTake.eq.Mul_ProdTakeTail.of.GtLength_0 (by grind) j]
+                rw [← ProdTake_Succ.eq.MulGet_0ProdTakeTail.GtLength_0 (by grind) j]
                 simp [MulMul.eq.Mul_Mul]
             ·
               rw [ProdSet.eq.MulProd_Mul_Prod.of.GtLength (by grind)]
@@ -150,7 +150,7 @@ private lemma main
           simp [Mul_Mul.eq.MulMul]
           left
           left
-          rw [ProdTake.eq.Mul_ProdTakeTail.of.Gt_0.GtLength_0 (by grind) (by grind)]
+          rw [ProdTake.eq.MulGet_0ProdTakeTail_Sub_1.Gt_0.GtLength_0 (by grind) (by grind)]
           congr 1
 
 @[path, cast]

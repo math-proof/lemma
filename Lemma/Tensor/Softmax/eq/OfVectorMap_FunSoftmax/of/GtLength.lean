@@ -1,7 +1,7 @@
 import Lemma.Fin.Sum.All_Eq.Eq
 import Lemma.List.Get.dvd.Mul_ProdTake.of.GtLength
 import Lemma.List.ProdDrop.dvd.Prod
-import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength
+import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength
 import Lemma.List.TakeEraseIdx.eq.Take
 import Lemma.List.TakeInsertIdx.eq.Take
 import Lemma.Nat.DivMul.eq.Mul_Div.of.Dvd
@@ -402,7 +402,7 @@ private lemma main_keep
   conv_lhs => erw [GetMap.eq.UFnGet.fin]
   repeat erw [GetRepeat.eq.Get_Mod.fin]
   repeat erw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
-  simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength h] at ⊢ h_rₐ h_q'_div h_r'_mod h_qₐ_div h_rₐ_mod
+  simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength h] at ⊢ h_rₐ h_q'_div h_r'_mod h_qₐ_div h_rₐ_mod
   rw [DataSum.eq.Sum_DataSelect (d := ⟨d + 1, by grind⟩)]
   rw [DataSum.eq.Sum_DataSelect (d := ⟨d, by grind⟩)]
   have h_prod : (s.eraseIdx d).prod = ((s.eraseIdx d).insertIdx d 1).prod := by
@@ -551,7 +551,7 @@ private lemma ndarray_main_keep
   unfold Function.splitAt
   erw [GetCast.eq.Get.of.Eq.fun (Prod.eq.ProdInsertIdx ((n :: s).eraseIdx (d + 1)) (d + 1))]
   erw [GetCast.eq.Get.of.Eq.fun (Prod.eq.ProdInsertIdx (s.eraseIdx d) d)]
-  simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength h] at ⊢ h_rₐ h_q'_div h_r'_mod h_qₐ_div h_rₐ_mod
+  simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength h] at ⊢ h_rₐ h_q'_div h_r'_mod h_qₐ_div h_rₐ_mod
   rw [DataSum.eq.Sum_DataSelect.ndarray (s := n :: s) (d := ⟨d + 1, Nat.succ_lt_succ h⟩)]
   rw [DataSum.eq.Sum_DataSelect.ndarray (s := s) (d := ⟨d, h⟩)]
   have hdrop_pos' : 0 < (s.drop (d + 1)).prod := by

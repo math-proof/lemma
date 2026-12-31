@@ -9,13 +9,13 @@ open scoped InnerProductSpace
 open Finset
 
 
-namespace HighDimensional
+open HighDimensional
 
 /--
 [projFirstK_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HighDimensional.lean)
 -/
 @[path]
-lemma projFirstK_lipschitz
+private lemma projFirstK_lipschitz
   {n k : ℕ}
   {x y : EuclideanSpace ℝ (Fin n)}
 -- given
@@ -41,15 +41,12 @@ lemma projFirstK_lipschitz
   · exact Finset.subset_univ _
   · intro i _ _; positivity
 
-end HighDimensional
-
-namespace HighDimensional
 
 /--
 [sphereProjNorm_lipschitzWith](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HighDimensional.lean)
 -/
 @[path]
-lemma sphereProjNorm_lipschitzWith
+private lemma sphereProjNorm_lipschitzWith
   {n k : ℕ}
 -- given
   (hk : k ≤ n) :
@@ -62,18 +59,15 @@ lemma sphereProjNorm_lipschitzWith
   rw [Real.dist_eq]
   calc |‖projFirstK n k hk ↑x‖ - ‖projFirstK n k hk ↑y‖|
     ≤ ‖projFirstK n k hk ↑x - projFirstK n k hk ↑y‖ := abs_norm_sub_norm_le _ _
-    _ ≤ ‖(↑x : EuclideanSpace ℝ (Fin n)) - ↑y‖ := projFirstK_lipschitz n k hk ↑x ↑y
+    _ ≤ ‖(↑x : EuclideanSpace ℝ (Fin n)) - ↑y‖ := projFirstK_lipschitz hk
     _ = dist x y := by rw [Subtype.dist_eq, dist_eq_norm]
 
-end HighDimensional
-
-namespace HighDimensional
 
 /--
 [cthickening_sublevel_of_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HighDimensional.lean)
 -/
 @[path]
-lemma cthickening_sublevel_of_lipschitz
+private lemma cthickening_sublevel_of_lipschitz
   [PseudoMetricSpace α]
   {f : α → ℝ}
   {M ε : ℝ}
@@ -108,15 +102,12 @@ lemma cthickening_sublevel_of_lipschitz
       (le_abs_self _).trans ((Real.dist_eq _ _).symm ▸ hLip)]
   linarith
 
-end HighDimensional
-
-namespace HighDimensional
 
 /--
 [cthickening_superlevel_of_lipschitz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/HighDimensional.lean)
 -/
 @[path]
-lemma cthickening_superlevel_of_lipschitz
+private lemma cthickening_superlevel_of_lipschitz
   [PseudoMetricSpace α]
   {f : α → ℝ}
   {M ε : ℝ}
@@ -151,11 +142,11 @@ lemma cthickening_superlevel_of_lipschitz
       (show f a - f y ≤ |f y - f a| by linarith [neg_abs_le (f y - f a)]).trans
         ((Real.dist_eq _ _).symm ▸ hLip)]
   linarith
-end HighDimensional
 open ProbabilityTheory Finset
 open scoped ENNReal NNReal
-namespace ChernoffHoeffding
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 -- created on 2026-10-23

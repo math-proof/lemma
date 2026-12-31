@@ -4,13 +4,16 @@ import Def.v1.Atlas.ProjectionTheory.code.MainLemmaReal.Part2
 open MeasureTheory Metric Set
 
 
-namespace FrequencyDecomposition
+open FrequencyDecomposition
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [littlewoodPaleyPieceK_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma littlewoodPaleyPieceK_sum
+private lemma littlewoodPaleyPieceK_sum
   {f : ℝ2 → ℂ}
   {K : ℕ}
   {x : ℝ2} :
@@ -26,15 +29,12 @@ lemma littlewoodPaleyPieceK_sum
   rw [Finset.sum_neg_distrib, Finset.sum_range_sub]
   simp only [g, if_true]; ring
 
-end FrequencyDecomposition
-
-namespace FrequencyDecomposition
 
 /--
 [nat_log_two_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma nat_log_two_pow
+private lemma nat_log_two_pow
   {k : ℕ} :
 -- imply
   Nat.log 2 ⌊((2 : ℝ) ^ k)⌋₊ = k := by
@@ -42,15 +42,12 @@ lemma nat_log_two_pow
   rw [show ((2:ℝ) ^ k) = ((2:ℕ) ^ k : ℕ) from by push_cast; ring, Nat.floor_natCast]
   exact Nat.log_pow (by norm_num : 1 < 2) k
 
-end FrequencyDecomposition
-
-namespace FrequencyDecomposition
 
 /--
 [two_pow_le_of_mem_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma two_pow_le_of_mem_range
+private lemma two_pow_le_of_mem_range
   {k : ℕ}
   {R : ℝ}
 -- given
@@ -67,15 +64,12 @@ lemma two_pow_le_of_mem_range
     _ ≤ (⌊R⌋₊ : ℝ) := by exact_mod_cast h2k
     _ ≤ R := Nat.floor_le (by linarith)
 
-end FrequencyDecomposition
-
-namespace FrequencyDecomposition
 
 /--
 [two_pow_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma two_pow_injective :
+private lemma two_pow_injective :
 -- imply
   Function.Injective (fun k : ℕ => (2:ℝ) ^ k) := by
 -- proof
@@ -83,15 +77,12 @@ lemma two_pow_injective :
   have h2 : ((2:ℕ)^a : ℝ) = ((2:ℕ)^b : ℝ) := by push_cast; exact h
   exact Nat.pow_right_injective (by norm_num : 2 ≥ 2) (by exact_mod_cast h2)
 
-end FrequencyDecomposition
-
-namespace FrequencyDecomposition
 
 /--
 [littlewoodPaley_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma littlewoodPaley_decomposition
+private lemma littlewoodPaley_decomposition
   {𝒯 : Finset Tube}
   {R : ℝ}
   {φ : Tube → ℝ2 → ℂ}
@@ -107,23 +98,21 @@ lemma littlewoodPaley_decomposition
   set f : ℝ2 → ℂ := fun x => ∑ T ∈ 𝒯, φ T x
   rw [show f x = ∑ k ∈ Finset.range (Nat.log 2 ⌊R⌋₊ + 1),
     littlewoodPaleyPieceK f (Nat.log 2 ⌊R⌋₊) k x
-    from (littlewoodPaleyPieceK_sum f (Nat.log 2 ⌊R⌋₊) x).symm]
+    from (littlewoodPaleyPieceK_sum (f := f) (K := Nat.log 2 ⌊R⌋₊) (x := x)).symm]
   simp only [littlewoodPaleyPiece, dyadicRange]
   rw [Finset.sum_filter, Finset.sum_image (fun k₁ _ k₂ _ h => two_pow_injective h)]
   apply Finset.sum_congr rfl
   intro k hk
-  simp only [two_pow_le_of_mem_range k R hR (Finset.mem_range.mp hk), ite_true, nat_log_two_pow]
+  simp only [two_pow_le_of_mem_range (k := k) (R := R) hR (Finset.mem_range.mp hk), ite_true,
+    nat_log_two_pow]
   rfl
 
-end FrequencyDecomposition
-
-namespace FrequencyDecomposition
 
 /--
 [annular_support_in_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma annular_support_in_ball
+private lemma annular_support_in_ball
   {f : ℝ2 → ℂ}
   {k : ℕ} :
 -- imply
@@ -144,15 +133,12 @@ lemma annular_support_in_ball
   simp only [h1, h2, ite_false, mul_zero, sub_self] at hξ
   exact hξ rfl
 
-end FrequencyDecomposition
-
-namespace FrequencyDecomposition
 
 /--
 [pos_of_mem_dyadicRange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma pos_of_mem_dyadicRange
+private lemma pos_of_mem_dyadicRange
   {R r : ℝ}
 -- given
   (hr : r ∈ dyadicRange R) :
@@ -163,15 +149,12 @@ lemma pos_of_mem_dyadicRange
   obtain ⟨⟨k, _, hk⟩, _⟩ := hr
   rw [← hk]; positivity
 
-end FrequencyDecomposition
-
-namespace FrequencyDecomposition
 
 /--
 [norm_sq_sum_eq_sum_re_tube](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma norm_sq_sum_eq_sum_re_tube
+private lemma norm_sq_sum_eq_sum_re_tube
   {𝒯 : Finset Tube}
   {g : Tube → ℂ} :
 -- imply
@@ -184,15 +167,12 @@ lemma norm_sq_sum_eq_sum_re_tube
   rw [h2, map_sum (starRingEnd ℂ), Finset.sum_mul]
   simp only [Complex.re_sum]
 
-end FrequencyDecomposition
-
-namespace FrequencyDecomposition
 
 /--
 [l2NormSq_sum_eq_sum_interaction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemmaReal.lean)
 -/
 @[path]
-lemma l2NormSq_sum_eq_sum_interaction
+private lemma l2NormSq_sum_eq_sum_interaction
   {𝒯 : Finset Tube}
   {g : Tube → ℝ2 → ℂ}
 -- given
@@ -201,12 +181,10 @@ lemma l2NormSq_sum_eq_sum_interaction
   l2NormSq (fun x => ∑ T ∈ 𝒯, g T x) = ∑ T ∈ 𝒯, tubeInteraction (g T) (fun x => ∑ T' ∈ 𝒯, g T' x) := by
 -- proof
   unfold l2NormSq tubeInteraction
-  simp_rw [norm_sq_sum_eq_sum_re_tube 𝒯 (fun T => g T _)]
+  simp_rw [norm_sq_sum_eq_sum_re_tube (𝒯 := 𝒯) (g := fun T => g T _)]
   exact integral_finset_sum 𝒯 hint
 -- The pairwise interaction $\langle P_{\leq 1/r}\varphi_T, P_{\leq 1/r}\varphi_{T'}\rangle$
 -- between two tube projections is integrable.
-
-end FrequencyDecomposition
 
 
 -- created on 2026-10-23

@@ -6,7 +6,7 @@ import Def.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 open Polynomial
 
 
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
+open MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 variable {K : Type u} [Field K]
 /--
@@ -23,9 +23,6 @@ private lemma common_dvd_isUnit_of_isCoprime {p a b : K[X]}
     p * (u * a' + v * b') = u * (p * a') + v * (p * b') := by ring
     _ = 1 := by rw [← ha, ← hb, huv]
 
-end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
-
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 variable {K : Type u} [Field K]
 /--
@@ -48,13 +45,12 @@ private lemma gcd_three_isUnit_of_no_common_irreducible {a b c : K[X]}
   · exact hpg.trans ((EuclideanDomain.gcd_dvd_right _ _).trans
     (EuclideanDomain.gcd_dvd_right _ _))
 
-end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 /--
 [primitiveTriple_of_no_common_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinProjectiveDegree.lean)
 -/
 @[path]
-lemma primitiveTriple_of_no_common_irreducible
+private lemma primitiveTriple_of_no_common_irreducible
   [Field K]
 -- given
   {a b c : K[X]}
@@ -65,7 +61,6 @@ lemma primitiveTriple_of_no_common_irreducible
 -- proof
   EllipticCurve.ManinProjectiveDegree.primitiveTriple_of_no_common_irreducible hc h
 
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 variable {K : Type u} [Field K]
 /--
@@ -77,9 +72,6 @@ private lemma primitiveTriple_linearCombination {a b c : K[X]}
   ∃ u v w : K[X], u * a + v * b + w * c = 1 :=
 h
 
-end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
-
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 variable {K : Type u} [Field K]
 /--
@@ -99,9 +91,6 @@ private lemma dvd_of_primitiveTriple {a b c p x : K[X]}
       _ = x := by rw [huv, mul_one]
   rwa [heq] at hdvd
 
-end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
-
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 variable {K : Type u} [Field K]
 /--
@@ -137,9 +126,6 @@ private lemma primitive_numeratorTriple {a b c d : K[X]}
       · exact hp.not_isUnit (common_dvd_isUnit_of_isCoprime hcd hpc hpd)
     · exact hp.not_isUnit (common_dvd_isUnit_of_isCoprime hcd hpc hpd)
 
-end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
-
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 variable {K : Type u} [Field K]
 /--
@@ -152,11 +138,11 @@ private lemma ratFunc_num_denom_mul (x y : RatFunc K) :
   rw [map_mul, map_mul, ← div_mul_div_comm]
   rw [RatFunc.num_div_denom, RatFunc.num_div_denom]
 
-end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
-
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 variable {K : Type u} [Field K]
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 /--
 [ratFunc_num_denom_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinProjectiveDegree.lean)
 -/
@@ -176,13 +162,12 @@ private lemma ratFunc_num_denom_add (x y : RatFunc K) :
     _ = x + y := by
       rw [RatFunc.num_div_denom, RatFunc.num_div_denom]
 
-end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 
 /--
 [projective_first_natDegree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinProjectiveDegree.lean)
 -/
 @[path]
-lemma projective_first_natDegree
+private lemma projective_first_natDegree
   [Field K]
 -- given
   {u v h : K[X]}

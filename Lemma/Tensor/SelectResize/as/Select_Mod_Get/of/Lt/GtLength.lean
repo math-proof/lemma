@@ -1,4 +1,4 @@
-import Lemma.List.EqCons_Tail.of.Eq_Get_0.GtLength_0
+import Lemma.List.EqCons_Tail.Eq_Get_0.GtLength_0
 import Lemma.List.EraseIdxSet.eq.EraseIdx
 import Lemma.List.HeadDSet.eq.Get_0.of.Gt_0.LtLength
 import Lemma.Tensor.GetResize_0.as.Get.of.GtLength_0
@@ -39,19 +39,19 @@ private lemma main
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
-      apply EqCons_Tail.of.Eq_Get_0.GtLength_0
+      apply EqCons_Tail.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
       simp
     ·
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
-      apply EqCons_Tail.of.Eq_Get_0.GtLength_0
+      apply EqCons_Tail.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
     ·
       rw [ToVectorResize.eq.Map_FunResizeGet.of.GtVal_0 (by simp)]
       simp
       have h_d := Lt_Sub.of.LtAdd h_d
-      have ih := ih (s := s.tail) (by simp [h_d]) (by rwa [GetTail.eq.Get_Add_1.of.Lt_SubLength_1 (by omega)])
+      have ih := ih (s := s.tail) (by simp [h_d]) (by rwa [GetTail.eq.Get_Add_1.Lt_SubLength_1 (by omega)])
       simp only [show s.tail.length > 0 by grind] at ih
       simp at ih
       ·
@@ -112,19 +112,19 @@ private lemma ndarray
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
-      apply EqCons_Tail.of.Eq_Get_0.GtLength_0
+      apply EqCons_Tail.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
       simp
     ·
       rw [EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (by grind)]
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
-      apply EqCons_Tail.of.Eq_Get_0.GtLength_0
+      apply EqCons_Tail.Eq_Get_0.GtLength_0
       rw [GetEraseIdx.eq.Get.of.Gt.GtLength (by simpa) (by simp)]
     ·
       rw [ToVectorResize.eq.Map_FunResizeGet.of.GtVal_0.ndarray (by simp)]
       simp
       have h_d := Lt_Sub.of.LtAdd h_d
-      have ih := ih (s := s.tail) (by simp [h_d]) (by rwa [GetTail.eq.Get_Add_1.of.Lt_SubLength_1 (by omega)])
+      have ih := ih (s := s.tail) (by simp [h_d]) (by rwa [GetTail.eq.Get_Add_1.Lt_SubLength_1 (by omega)])
       simp only [show s.tail.length > 0 by grind] at ih
       simp at ih
       ·

@@ -1,5 +1,5 @@
 import Lemma.List.EqSet.of.LeLength
-import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
 open List
 
 
@@ -14,7 +14,7 @@ private lemma main
   (head :: tail).set (i + 1) a = head :: tail.set i a := by
 -- proof
   if h_i : i < tail.length then
-    repeat rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by grind)]
+    repeat rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by grind)]
     grind
   else
     repeat rw [EqSet.of.LeLength (by grind)]

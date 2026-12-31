@@ -1,31 +1,30 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter5.Discrepancy
+
+
 open Finset BigOperators Real Discrepancy
 
 
-namespace Discrepancy
 
 /--
 [boolSign_not](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma boolSign_not
+private lemma boolSign_not
   {b : Bool} :
 -- imply
   boolSign (!b) = -boolSign b := by
 -- proof
-  cases b <;> simp
+  cases b <;> simp [boolSign]
 
-end Discrepancy
 
-namespace Discrepancy
 
 /--
 [disc_not](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma disc_not
+private lemma disc_not
   {n : ℕ}
   {f : Fin n → Bool}
   {S : Finset (Fin n)} :
@@ -34,15 +33,13 @@ lemma disc_not
 -- proof
   simp only [disc, boolSign_not, Finset.sum_neg_distrib]
 
-end Discrepancy
 
-namespace Discrepancy
 
 /--
 [exp_disc_eq_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma exp_disc_eq_prod
+private lemma exp_disc_eq_prod
   {n : ℕ}
   {s : ℝ}
   {S : Finset (Fin n)}
@@ -53,22 +50,20 @@ lemma exp_disc_eq_prod
   simp only [disc, Int.cast_sum, Finset.mul_sum]
   exact exp_sum S (fun i => s * ↑(boolSign (f i)))
 
-end Discrepancy
 
-namespace Discrepancy
 
 /--
 [exp_moment_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma exp_moment_eq
+private lemma exp_moment_eq
   {n : ℕ}
   {s : ℝ}
   {S : Finset (Fin n)} :
 -- imply
   ∑ f : Fin n → Bool, exp (s * ↑(disc f S)) = 2 ^ n * (cosh s) ^ S.card := by
 -- proof
-  simp_rw [exp_disc_eq_prod s S]
+  simp_rw [exp_disc_eq_prod (s := s) (S := S)]
   conv_lhs =>
     arg 2; ext f
     rw [show (∏ i ∈ S, exp (s * ↑(boolSign (f i)))) =
@@ -79,8 +74,8 @@ lemma exp_moment_eq
   simp_rw [show ∀ i : Fin n, (∑ j : Bool, if i ∈ S then exp (s * ↑(boolSign j)) else 1) =
     if i ∈ S then 2 * cosh s else 2 from fun i => by
       split_ifs with h
-      · simp only [Fintype.sum_bool, boolSign_true, boolSign_false,
-        Int.cast_one, Int.cast_neg, mul_one, mul_neg_one, cosh_eq]; ring
+      · simp [Fintype.sum_bool, boolSign, cosh_eq]
+        ring
       · simp]
   conv_lhs =>
     arg 2; ext i
@@ -98,15 +93,13 @@ lemma exp_moment_eq
   rw [Finset.prod_congr rfl h1, Finset.prod_congr rfl h2]
   simp [Finset.prod_const, Finset.filter_mem_eq_inter, Finset.univ_inter]
 
-end Discrepancy
 
-namespace Discrepancy
 
 /--
 [one_sided_chernoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma one_sided_chernoff
+private lemma one_sided_chernoff
   {n : ℕ}
   {S : Finset (Fin n)}
   {t : ℝ}
@@ -121,7 +114,8 @@ lemma one_sided_chernoff
   have hn_pos : (0 : ℝ) < ↑n := Nat.cast_pos.mpr hn
   have markov : ((Finset.univ.filter (fun f => t ≤ ↑(disc f S))).card : ℝ) * exp (s * t) ≤
     ∑ f : Fin n → Bool, exp (s * ↑(disc f S)) := by
-    calc ((Finset.univ.filter (fun f => t ≤ ↑(disc f S))).card : ℝ) * exp (s * t)
+    calc
+      ((Finset.univ.filter (fun f => t ≤ ↑(disc f S))).card : ℝ) * exp (s * t)
       = ∑ f ∈ Finset.univ.filter (fun f => t ≤ ↑(disc f S)), exp (s * t) := by
         simp [mul_comm]
       _ ≤ ∑ f ∈ Finset.univ.filter (fun f => t ≤ ↑(disc f S)), exp (s * ↑(disc f S)) := by
@@ -130,7 +124,7 @@ lemma one_sided_chernoff
         exact exp_le_exp_of_le (mul_le_mul_of_nonneg_left hf hs.le)
       _ ≤ ∑ f, exp (s * ↑(disc f S)) :=
         Finset.sum_le_univ_sum_of_nonneg (fun f => (exp_pos _).le)
-  rw [exp_moment_eq s S] at markov
+  rw [exp_moment_eq (s := s) (S := S)] at markov
   have hScard : S.card ≤ n :=
     S.card_le_univ.trans (by simp [Fintype.card_fin])
   have cosh_bound : (cosh s) ^ S.card ≤ exp (t ^ 2 / (2 * ↑n)) := by
@@ -153,15 +147,13 @@ lemma one_sided_chernoff
     _ = 2 ^ n * exp (t ^ 2 / (2 * ↑n) - t ^ 2 / ↑n) := by rw [← exp_sub]
     _ = 2 ^ n * exp (-(t ^ 2 / (2 * ↑n))) := by congr 1; field_simp; ring
 
-end Discrepancy
 
-namespace Discrepancy
 
 /--
 [card_filter_disc_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma card_filter_disc_neg
+private lemma card_filter_disc_neg
   {n : ℕ}
   {S : Finset (Fin n)}
   {t : ℝ} :
@@ -179,15 +171,13 @@ lemma card_filter_disc_neg
     refine ⟨fun i => !(f i), ?_, by funext i; simp⟩
     rw [disc_not]; push_cast; linarith
 
-end Discrepancy
 
-namespace Discrepancy
 
 /--
 [two_sided_chernoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma two_sided_chernoff
+private lemma two_sided_chernoff
   {n : ℕ}
   {S : Finset (Fin n)}
   {t : ℝ}
@@ -208,21 +198,19 @@ lemma two_sided_chernoff
     ((Finset.univ.filter (fun f => t ≤ ↑(disc f S))).card : ℝ) +
     ((Finset.univ.filter (fun f => ↑(disc f S) ≤ -t)).card : ℝ) := by
     exact_mod_cast (Finset.card_le_card hsplit).trans (Finset.card_union_le _ _)
-  rw [card_filter_disc_neg S t] at hcard
-  have h1 := one_sided_chernoff hn S t ht
+  rw [card_filter_disc_neg (S := S) (t := t)] at hcard
+  have h1 := one_sided_chernoff (S := S) hn ht
   calc _ ≤ 2 * ((Finset.univ.filter (fun f => t ≤ ↑(disc f S))).card : ℝ) := by linarith
     _ ≤ 2 * (2 ^ n * exp (-(t ^ 2 / (2 * ↑n)))) := by linarith
     _ = 2 ^ (n + 1) * exp (-(t ^ 2 / (2 * ↑n))) := by ring
 
-end Discrepancy
 
-namespace Discrepancy
 
 /--
 [mul_exp_neg_two_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma mul_exp_neg_two_log
+private lemma mul_exp_neg_two_log
   {m : ℕ}
 -- given
   (hm : 0 < m) :
@@ -235,15 +223,13 @@ lemma mul_exp_neg_two_log
       exp_log (by positivity)]
   rw [h1]; field_simp
 
-end Discrepancy
 
-namespace Discrepancy
 
 /--
 [discrepancy_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
 -/
 @[path]
-lemma discrepancy_bound
+private lemma discrepancy_bound
   {n : ℕ}
   {F : Finset (Finset (Fin n))}
 -- given
@@ -271,7 +257,8 @@ lemma discrepancy_bound
   have bad_card_bound :
     ((Finset.univ.filter (fun f => ∃ S ∈ F, t ≤ |↑(disc f S)|)).card : ℝ)
     ≤ ↑m * (2 ^ (n + 1) * exp (-(2 * log ↑m))) := by
-    calc ((Finset.univ.filter (fun f => ∃ S ∈ F, t ≤ |↑(disc f S)|)).card : ℝ)
+    calc
+      ((Finset.univ.filter (fun f => ∃ S ∈ F, t ≤ |↑(disc f S)|)).card : ℝ)
       ≤ ((F.biUnion (fun S => Finset.univ.filter (fun f => t ≤ |↑(disc f S)|))).card : ℝ) := by
         exact_mod_cast Finset.card_le_card bad_subset
       _ ≤ ∑ S ∈ F, ((Finset.univ.filter (fun f => t ≤ |↑(disc f S)|)).card : ℝ) := by
@@ -279,7 +266,7 @@ lemma discrepancy_bound
       _ ≤ ∑ S ∈ F, (2 ^ (n + 1) * exp (-(t ^ 2 / (2 * ↑n)))) := by
         apply Finset.sum_le_sum
         intro S _
-        exact two_sided_chernoff hn S t ht_pos
+        exact two_sided_chernoff hn ht_pos
       _ = ↑m * (2 ^ (n + 1) * exp (-(t ^ 2 / (2 * ↑n)))) := by
         simp [Finset.sum_const, hm_def]
       _ = ↑m * (2 ^ (n + 1) * exp (-(2 * log ↑m))) := by
@@ -288,7 +275,7 @@ lemma discrepancy_bound
     ↑m * (2 ^ (n + 1) * exp (-(2 * log ↑m))) = 2 ^ (n + 1) / ↑m := by
     rw [show ↑m * (2 ^ (n + 1) * exp (-(2 * log ↑m))) =
       2 ^ (n + 1) * (↑m * exp (-(2 * log ↑m))) from by ring]
-    rw [mul_exp_neg_two_log m hm_pos]
+    rw [mul_exp_neg_two_log hm_pos]
     ring
   have total_bound :
     ((Finset.univ.filter (fun f => ∃ S ∈ F, t ≤ |↑(disc f S)|)).card : ℝ)
@@ -319,7 +306,6 @@ lemma discrepancy_bound
   push Not at hf
   exact ⟨f, fun S hS => le_of_lt (hf S hS)⟩
 
-end Discrepancy
 
 /--
 [boolSign_true](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
@@ -329,7 +315,7 @@ private lemma boolSign_true_eq :
 -- imply
   boolSign true = 1 := by
 -- proof
-  apply Discrepancy.boolSign_true
+  simp [boolSign]
 
 /--
 [boolSign_false](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Discrepancy.lean)
@@ -339,7 +325,11 @@ private lemma boolSign_false_eq :
 -- imply
   boolSign false = -1 := by
 -- proof
-  apply Discrepancy.boolSign_false
+  simp [boolSign]
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

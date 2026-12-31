@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusRectCutCycle
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusRectCutCycle.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopAnchoredCutInjective
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusWiredCut.Part5
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part4

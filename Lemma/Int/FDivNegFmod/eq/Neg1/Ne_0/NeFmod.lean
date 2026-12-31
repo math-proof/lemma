@@ -2,11 +2,11 @@ import Lemma.Int.FDiv.eq.FloorDiv
 import Lemma.Rat.DivNeg.eq.NegDiv
 import Lemma.Int.DivInt.eq.Div
 import Lemma.Int.CoeNeg.eq.NegCoe
-import Lemma.Int.LeNegS.of.Ge
+import Lemma.Int.LeNegS.Ge
 import Lemma.Int.LtNeg_0.Gt_0
 import Lemma.Nat.Gt.is.Ge.et.Ne
 import Lemma.Rat.Div.ne.Zero.of.Ne_0.Ne_0
-import Lemma.Int.NeCoeS.of.Ne
+import Lemma.Int.Ne.Ne
 import Lemma.Bool.Ne.is.NotEq
 open Bool Int Rat Nat
 
@@ -33,7 +33,7 @@ private lemma main
     rw [DivInt.eq.Div]
     rw [CoeNeg.eq.NegCoe]
     rw [DivNeg.eq.NegDiv]
-    apply LeNegS.of.Ge
+    apply LeNegS.Ge
     have := DivFMod.lt.One n d (α := ℚ)
     rw [h_r] at this
     linarith
@@ -49,9 +49,9 @@ private lemma main
     apply Gt.of.Ge.et.Ne this
     rw [h_r] at h
     apply Div.ne.Zero.of.Ne_0.Ne_0
-    exact NeCoeS.of.Ne h
+    exact Ne.Ne h
     have := Ne.of.NotEq h_d
-    exact NeCoeS.of.Ne this
+    exact Ne.Ne this
 
 
 -- created on 2025-03-30

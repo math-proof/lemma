@@ -1,14 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace FareySeparation
 
 /--
 [farey_separation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/FareySeparation.lean)
 -/
 @[path]
-lemma farey_separation
+private lemma main
   {a₁ a₂ : ℤ}
   {p₁ p₂ M : ℕ}
 -- given
@@ -40,8 +41,8 @@ lemma farey_separation
       _ = (M : ℝ) ^ 2 := (sq (M : ℝ)).symm
   suffices h : (1 : ℝ) / ((p₁ : ℝ) * (p₂ : ℝ)) ≤
     |((a₁ : ℝ) / (p₁ : ℝ)) - ((a₂ : ℝ) / (p₂ : ℝ))| by
-    calc (1 : ℝ) / (M : ℝ) ^ 2
-      ≤ 1 / ((p₁ : ℝ) * (p₂ : ℝ)) := by
+    calc
+      (1 : ℝ) / (M : ℝ) ^ 2 ≤ 1 / ((p₁ : ℝ) * (p₂ : ℝ)) := by
         apply div_le_div_of_nonneg_left (by linarith : (0 : ℝ) ≤ 1)
           (mul_pos hp₁pos hp₂pos) hdenom
       _ ≤ _ := h
@@ -52,7 +53,6 @@ lemma farey_separation
   rw [h, ← Int.cast_abs]
   exact_mod_cast hnum_int
 
-end FareySeparation
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

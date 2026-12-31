@@ -1,7 +1,7 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.DropPermute.eq.Drop.of.GtLength_0
 import Lemma.List.EqPermutePermute.of.In_Ioo_Length
-import Lemma.List.ProdDropTakePermute.eq.Get_0.of.GtLength
+import Lemma.List.ProdDropTakePermute.eq.Get_0.GtLength
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.List.TakePermute.eq.TailTake.of.GtLength
 import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
@@ -151,9 +151,9 @@ private lemma main
                     simp [EqMin.of.Lt h_lt_add_1]
                     simp [h_drop]
                     left
-                    rw [ProdDropTakePermute.eq.Get_0.of.GtLength (by omega)] at h_qₚ_div
+                    rw [ProdDropTakePermute.eq.Get_0.GtLength (by omega)] at h_qₚ_div
                     simp [h_qₜ_div, h_rₜ_mod, h_qₚ_div]
-                    rw [ProdDropTakePermute.eq.Get_0.of.GtLength (by omega)] at h_q'
+                    rw [ProdDropTakePermute.eq.Get_0.GtLength (by omega)] at h_q'
                     simp [EqDivAddMul.of.Lt h_q', EqMod.of.Lt h_q']
                     left
                     rw [TakeTake.eq.Take.of.Ge (by omega)]

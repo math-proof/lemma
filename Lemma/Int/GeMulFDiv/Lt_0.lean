@@ -1,0 +1,39 @@
+import Lemma.Int.FDiv.eq.Ite__Ite__Ite__Ite__Ite
+import Lemma.Int.GeMulSubDivSub_1.Lt_0
+import Lemma.Int.GeNeg_0.Le_0
+import Lemma.Int.LeMulDiv.Ge_0
+import Lemma.Int.GeNeg.Le_Neg
+open Bool Int Nat
+
+
+@[path]
+private lemma main
+  {d : ℤ}
+-- given
+  (h : d < 0)
+  (n : ℤ) :
+-- imply
+  n // d * d ≥ n := by
+-- proof
+  rw [FDiv.eq.Ite__Ite__Ite__Ite__Ite]
+  have := Iff_True h
+  simp [this]
+  have : d ≥ 0 ↔ False := iff_false_intro (not_le.mpr h)
+  simp [this]
+  have := Eq.is.False.of.Lt h
+  simp [this]
+  have := Gt.is.False.of.Lt h
+  simp [this]
+  split_ifs with h'
+  ·
+    rw [AddNeg.eq.Sub]
+    apply GeMulSubDivSub_1.Lt_0 h
+  ·
+    have h := Le.of.NotGt h'
+    have := GeNeg_0.Le_0 h
+    apply GeNeg.Le_Neg
+    apply LeMulDiv.Ge_0 this d
+
+
+-- created on 2025-03-21
+-- updated on 2026-12-30

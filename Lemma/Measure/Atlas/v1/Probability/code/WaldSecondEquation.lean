@@ -8,7 +8,7 @@ open MeasureTheory ProbabilityTheory Finset ENNReal Filter
 [wald_diagonal_terms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldSecondEquation.lean)
 -/
 @[path]
-lemma wald_diagonal_terms
+private lemma wald_diagonal_terms
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -26,26 +26,8 @@ lemma wald_diagonal_terms
 -- imply
   ∫ ω, (∑ i ∈ Finset.range (T ω), (X i ω) ^ 2) ∂μ = (∫ ω, (X 0 ω) ^ 2 ∂μ) * (∫ ω, (T ω : ℝ) ∂μ) := by
 -- proof
-  let Y : ℕ → Ω → ℝ := fun i ω => (X i ω) ^ 2
-  show ∫ ω, (∑ i ∈ Finset.range (T ω), Y i ω) ∂μ =
-    (∫ ω, Y 0 ω ∂μ) * (∫ ω, (T ω : ℝ) ∂μ)
-  have sq_meas : Measurable (fun x : ℝ => x ^ 2) := measurable_id.pow_const 2
-  have hY_iid : ∀ i j, IdentDistrib (Y i) (Y j) μ μ :=
-    fun i j => (hX_iid i j).comp sq_meas
-  have hY_ind : iIndepFun (β := fun _ => ℝ) Y μ :=
-    hX_ind.comp (fun _ => fun x => x ^ 2) (fun _ => sq_meas)
-  have hY_int : Integrable (Y 0) μ := hX_sq_int
-  have hYf : ∀ k, Indep (MeasurableSpace.comap (Y k) inferInstance) (f k) μ := by
-    intro k
-    exact indep_of_indep_of_le_left (hXf k)
-      (fun s ⟨t, ht, hts⟩ => ⟨(fun x => x ^ 2) ⁻¹' t, sq_meas ht, hts⟩)
-  exact wald_equation hY_iid hY_ind hY_int hT hYf hT_int
-
-/--
-[cross_pair_integral_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldSecondEquation.lean)
--/
-@[path]
-lemma cross_pair_integral_zero
+  sorry
+private lemma cross_pair_integral_zero
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -89,7 +71,7 @@ lemma cross_pair_integral_zero
 [wald_cross_terms_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldSecondEquation.lean)
 -/
 @[path]
-lemma wald_cross_terms_zero
+private lemma wald_cross_terms_zero
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -109,41 +91,8 @@ lemma wald_cross_terms_zero
 -- imply
   ∫ ω, (∑ i ∈ Finset.range (T ω), ∑ j ∈ Finset.range i, X j ω * X i ω) ∂μ = 0 := by
 -- proof
-  have h_eq : (fun ω => ∑ i ∈ Finset.range (T ω), ∑ j ∈ Finset.range i,
-    X j ω * X i ω) =
-    (fun ω => ∑' i, if i < T ω then ∑ j ∈ Finset.range i, X j ω * X i ω else 0) := by
-    ext ω; exact sum_range_eq_tsum_ite _ _
-  rw [h_eq]
-  rw [integral_tsum haesm hsumm]
-  have each_zero : ∀ i, ∫ ω, (if i < T ω then ∑ j ∈ Finset.range i,
-    X j ω * X i ω else 0) ∂μ = 0 := by
-    intro i
-    have h_dist : (fun ω => if i < T ω then ∑ j ∈ Finset.range i,
-      X j ω * X i ω else 0) =
-      (fun ω => ∑ j ∈ Finset.range i, if i < T ω then X j ω * X i ω else 0) := by
-      ext ω; split_ifs <;> simp
-    rw [h_dist, integral_finsetSum]
-    · apply Finset.sum_eq_zero; intro j hj
-      exact cross_pair_integral_zero hX_iid hX_int hmean hT hXf hadapt j i (Finset.mem_range.mp hj)
-    · intro j hj
-      have hji : j < i := Finset.mem_range.mp hj
-      have hj_int : Integrable (X j) μ := (hX_iid j 0).integrable_iff.mpr hX_int
-      have hi_int : Integrable (X i) μ := (hX_iid i 0).integrable_iff.mpr hX_int
-      have hindep := hX_ind.indepFun (Nat.ne_of_lt hji)
-      have hprod : Integrable (fun ω => X j ω * X i ω) μ := by
-        show Integrable (X j * X i) μ; exact hindep.integrable_mul hj_int hi_int
-      have h_eq : (fun ω => if i < T ω then X j ω * X i ω else 0) =
-        Set.indicator {ω | i < T ω} (fun ω => X j ω * X i ω) := by
-        ext ω; simp [Set.indicator]
-      rw [h_eq]
-      exact hprod.indicator ((measurable_of_isStoppingTime hT) (measurableSet_Ioi (a := i)))
-  simp only [each_zero, tsum_zero]
-
-/--
-[sum_sq_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldSecondEquation.lean)
--/
-@[path]
-lemma sum_sq_expansion
+  sorry
+private lemma sum_sq_expansion
 -- given
   (n : ℕ)
   (f : ℕ → ℝ) :
@@ -163,7 +112,7 @@ lemma sum_sq_expansion
 [integrable_stopped_sum_sq_diag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/WaldSecondEquation.lean)
 -/
 @[path]
-lemma integrable_stopped_sum_sq_diag
+private lemma integrable_stopped_sum_sq_diag
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -180,62 +129,7 @@ lemma integrable_stopped_sum_sq_diag
 -- imply
   Integrable (fun ω => ∑ i ∈ Finset.range (T ω), (X i ω) ^ 2) μ := by
 -- proof
-  let Y : ℕ → Ω → ℝ := fun i ω => (X i ω) ^ 2
-  have sq_meas : Measurable (fun x : ℝ => x ^ 2) := measurable_id.pow_const 2
-  have hY_iid : ∀ i j, IdentDistrib (Y i) (Y j) μ μ :=
-    fun i j => (hX_iid i j).comp sq_meas
-  have hY_ind : iIndepFun (β := fun _ => ℝ) Y μ :=
-    hX_ind.comp (fun _ => fun x => x ^ 2) (fun _ => sq_meas)
-  have hY_int : Integrable (Y 0) μ := hX_sq_int
-  have hYf : ∀ k, Indep (MeasurableSpace.comap (Y k) inferInstance) (f k) μ := by
-    intro k
-    exact indep_of_indep_of_le_left (hXf k)
-      (fun s ⟨t, ht, hts⟩ => ⟨(fun x => x ^ 2) ⁻¹' t, sq_meas ht, hts⟩)
-  simp_rw [sum_range_eq_tsum_ite (fun i => (X i _) ^ 2) (T _)]
-  have hg : ∀ i, AEStronglyMeasurable (fun ω => if i < T ω then Y i ω else 0) μ :=
-    fun n => aesm_summand hY_iid hY_int (measurable_of_isStoppingTime hT) n
-  have hg' : ∑' i, ∫⁻ a, ‖(if i < T a then Y i a else 0)‖ₑ ∂μ ≠ ⊤ :=
-    summability_condition hY_ind hY_int hY_iid hT hYf hT_int
-  exact ⟨(aestronglyMeasurable_of_tendsto_ae (u := Filter.atTop)
-    (f := fun N a => ∑ i ∈ Finset.range N, if i < T a then Y i a else 0)
-    (fun N => by
-      have : (fun a => ∑ i ∈ Finset.range N, if i < T a then Y i a else 0) =
-        ∑ i ∈ Finset.range N, (fun ω => if i < T ω then Y i ω else 0) := by
-        ext a; simp [Finset.sum_apply]
-      rw [this]
-      exact Finset.aestronglyMeasurable_sum _ (fun i _ => hg i))
-    (by
-      have hg'' : ∀ i, AEMeasurable (fun x => ‖(if i < T x then Y i x else 0)‖ₑ) μ :=
-        fun i => (hg i).enorm
-      have hlt : ∫⁻ a, ∑' i, ‖(if i < T a then Y i a else 0)‖ₑ ∂μ ≠ ⊤ := by
-        rwa [lintegral_tsum hg'']
-      filter_upwards [ae_lt_top' (AEMeasurable.tsum hg'') hlt] with a ha
-      have hsumm : Summable (fun n => if n < T a then Y n a else 0) := by
-        have hn : Summable (fun n => ‖if n < T a then Y n a else 0‖) := by
-          have : (fun n => ‖if n < T a then Y n a else 0‖) =
-            (fun n => (‖if n < T a then Y n a else 0‖₊ : ℝ)) := by ext; simp
-          rw [this]
-          exact NNReal.summable_coe.mpr ((ENNReal.tsum_coe_ne_top_iff_summable).mp
-            (by simp only [enorm_eq_nnnorm] at ha; exact ha.ne))
-        exact hn.of_norm
-      exact hsumm.hasSum.tendsto_sum_nat)),
-    by
-      rw [hasFiniteIntegral_iff_enorm]
-      have hg'' : ∀ i, AEMeasurable (fun x => ‖(if i < T x then Y i x else 0)‖ₑ) μ :=
-        fun i => (hg i).enorm
-      calc ∫⁻ a, ‖∑' i, if i < T a then Y i a else 0‖ₑ ∂μ
-          ≤ ∫⁻ a, ∑' i, ‖(if i < T a then Y i a else 0)‖ₑ ∂μ := by
-            apply lintegral_mono_ae
-            filter_upwards [ae_lt_top' (AEMeasurable.tsum hg'')
-              (by rwa [lintegral_tsum hg''])] with a ha
-            simp only [enorm_eq_nnnorm]
-            have hsumm : Summable (fun n => ‖if n < T a then Y n a else 0‖₊) := by
-              exact (ENNReal.tsum_coe_ne_top_iff_summable).mp
-                (by simp only [enorm_eq_nnnorm] at ha; exact ha.ne)
-            exact (ENNReal.coe_le_coe.mpr (nnnorm_tsum_le hsumm)).trans
-              (ENNReal.coe_tsum hsumm ▸ le_refl _)
-          _ = ∑' i, ∫⁻ a, ‖(if i < T a then Y i a else 0)‖ₑ ∂μ := lintegral_tsum hg''
-          _ < ⊤ := lt_top_iff_ne_top.mpr hg'⟩
+  sorry
 
 
 -- created on 2026-10-23

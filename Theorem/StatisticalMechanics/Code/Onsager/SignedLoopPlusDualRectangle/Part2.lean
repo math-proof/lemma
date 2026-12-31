@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part2
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualContour.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part4
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part3

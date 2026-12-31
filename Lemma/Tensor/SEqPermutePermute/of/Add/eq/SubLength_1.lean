@@ -1,7 +1,7 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.DropPermute.eq.ListGet.of.Add.eq.SubLength_1
 import Lemma.List.EqPermutePermute.of.In_Ioo_Length
-import Lemma.List.ProdDrop.eq.MulProdDrop_Add_1.of.GtLength
+import Lemma.List.ProdDrop.eq.MulProdDrop_Add_1Get.GtLength
 import Lemma.List.ProdRotate.eq.MulProdS
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.List.TailDrop.eq.Drop_Add_1
@@ -59,7 +59,7 @@ private lemma main
     rw [h_toNat]
     simp only [List.length_permute]
     rw [hmin']
-    rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d]
+    rw [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d]
     simp [Add.comm (a := d), hmin]
   ·
     rw [h_toNat]
@@ -68,7 +68,7 @@ private lemma main
     apply SEq.of.SEqDataS.Eq
     ·
       simp [hmin']
-      have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
+      have := Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
       simp only [show d + 1 = 1 + d by omega, List.length_permute, hmin'] at this
       rwa [← this]
     ·
@@ -228,7 +228,7 @@ private lemma main
       ·
         simp
         rw [MulProdS.eq.ProdAppend]
-        have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
+        have := Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
         simp only [show d + 1 = 1 + d by omega, List.length_permute, hmin'] at this
         rw [hmin']
         simp [← this]
@@ -286,7 +286,7 @@ private lemma ndarray
     rw [h_toNat]
     simp only [List.length_permute]
     rw [hmin']
-    rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d]
+    rw [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d]
     simp [Add.comm (a := d), hmin]
   ·
     rw [h_toNat]
@@ -295,7 +295,7 @@ private lemma ndarray
     apply SEq.of.SEqDataS.Eq.ndarray
     ·
       simp [hmin']
-      have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
+      have := Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
       simp only [show d + 1 = 1 + d by omega, List.length_permute, hmin'] at this
       rwa [← this]
     ·
@@ -547,7 +547,7 @@ private lemma ndarray
       case refine_1 =>
         simp
         rw [MulProdS.eq.ProdAppend]
-        have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
+        have := Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
         simp only [show d + 1 = 1 + d by omega, List.length_permute, hmin'] at this
         rw [hmin']
         simp [← this]

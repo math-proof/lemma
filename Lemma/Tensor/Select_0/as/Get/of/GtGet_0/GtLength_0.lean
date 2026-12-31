@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.LengthSlice.eq.One.of.Lt
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.Nat.Div.eq.Zero.of.Lt
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
 import Lemma.Tensor.DataGet.eq.GetUnflattenData
@@ -48,7 +48,7 @@ private lemma main
   let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
   rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
   rw [GetGetSlice.eq.Get.of.GtGet.GtLength h_s h_i]
-  have h_prod := ProdTake_1.eq.Get_0.of.GtLength_0 h_s
+  have h_prod := ProdTake_1.eq.Get_0.GtLength_0 h_s
   have h_slice_nat : (⟨↑i, (s.take 1).prod, s[0]⟩ : Slice).length (s.take 1).prod = 1 := by
     rw [h_prod]
     exact LengthSlice.eq.One.of.Lt (n := s[0]) h_i

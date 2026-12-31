@@ -1,6 +1,6 @@
 import Lemma.Tensor.DataCast.as.Data.of.Eq
-import Lemma.List.Permute__Neg.of.Le
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.Permute.Le
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.Nat.EqMod_1'0
 import Lemma.Nat.ToNatSub_Neg.eq.Add_1
 import Lemma.Tensor.Permute.eq.Ite
@@ -79,7 +79,7 @@ private lemma main
     ·
       apply SEq.of.SEqDataS.Eq
       ·
-        apply Permute__Neg.of.Le
+        apply Permute.Le
         omega
       ·
         simp
@@ -113,7 +113,7 @@ private lemma main
               have h_permute : s = (s.permute i (-i)) := by
                 simp [h_i0, EqPermute]
               simp [DataCast.eq.Cast_Data.of.Eq h_permute]
-              simp [h_i0, ProdTake_1.eq.Get_0.of.GtLength_0 (Gt_0 i), ← Prod.eq.Mul_ProdTail.of.GtLength_0] at h_t
+              simp [h_i0, ProdTake_1.eq.Get_0.GtLength_0 (Gt_0 i), ← Prod.eq.Mul_ProdTail.of.GtLength_0] at h_t
               simp [GetElem.getElem]
               repeat rw [GetCast.eq.Get.of.Eq.fin]
               ·
@@ -290,7 +290,7 @@ private lemma ndarray
     ·
       apply SEq.of.SEqDataS.Eq.ndarray
       ·
-        apply Permute__Neg.of.Le
+        apply Permute.Le
         omega
       ·
         simp
@@ -345,7 +345,7 @@ private lemma ndarray
               have h_permute : s = (s.permute i (-i)) := by
                 simp [h_i0, EqPermute]
               rw [DataCast.eq.Cast_Data.of.Eq.ndarray h_permute]
-              simp [h_i0, ProdTake_1.eq.Get_0.of.GtLength_0 (Gt_0 i), ← Prod.eq.Mul_ProdTail.of.GtLength_0] at h_t
+              simp [h_i0, ProdTake_1.eq.Get_0.GtLength_0 (Gt_0 i), ← Prod.eq.Mul_ProdTail.of.GtLength_0] at h_t
               repeat rw [GetCast.eq.Get.of.Eq.fun]
               ·
                 let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_q

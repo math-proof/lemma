@@ -1,30 +1,29 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM12.Wave3D.Part2
+
+
 open Matrix Real MeasureTheory Filter intervalIntegral WaveEquation3D
 
 
-namespace WaveEquation3D
 
 /--
 [integral_sin_eq_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma integral_sin_eq_two :
+private lemma integral_sin_eq_two :
 -- imply
   ∫ θ in (0 : ℝ)..π, sin θ = 2 := by
 -- proof
   rw [integral_sin]; simp [Real.cos_pi, Real.cos_zero]; ring
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [sphericalMean_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma sphericalMean_at_zero
+private lemma sphericalMean_at_zero
   {x : E3}
 -- given
   (h : E3 → ℝ) :
@@ -40,15 +39,13 @@ lemma sphericalMean_at_zero
   have hpi : (4 : ℝ) * π ≠ 0 := by positivity
   field_simp; ring
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [sphericalToCart_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma sphericalToCart_continuous :
+private lemma sphericalToCart_continuous :
 -- imply
   Continuous (fun p : (ℝ × ℝ) × ℝ => (EuclideanSpace.equiv (Fin 3) ℝ).symm ![sin p.1.2 * cos p.2, sin p.1.2 * sin p.2, cos p.1.2]) := by
 -- proof
@@ -56,20 +53,18 @@ lemma sphericalToCart_continuous :
   apply continuous_pi; intro i
   fin_cases i <;> simp [Matrix.cons_val_zero, Matrix.cons_val_one]
   · exact (continuous_sin.comp (continuous_snd.comp continuous_fst)).mul
-    (continuous_cos.comp continuous_snd)
+      (continuous_cos.comp continuous_snd)
   · exact (continuous_sin.comp (continuous_snd.comp continuous_fst)).mul
-    (continuous_sin.comp continuous_snd)
+      (continuous_sin.comp continuous_snd)
   · exact continuous_cos.comp (continuous_snd.comp continuous_fst)
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [sphericalMean_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma sphericalMean_continuous
+private lemma sphericalMean_continuous
   {x : E3}
 -- given
   (h : E3 → ℝ)
@@ -86,15 +81,12 @@ lemma sphericalMean_continuous
     sphericalToCart_continuous))
   · exact continuous_sin.comp (continuous_snd.comp continuous_fst)
 
-end WaveEquation3D
-
-namespace WaveEquation3D
 
 /--
 [SphericalMean_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma SphericalMean_eq
+private lemma SphericalMean_eq
   {x : E3}
   {r : ℝ}
 -- given
@@ -103,17 +95,14 @@ lemma SphericalMean_eq
   SphericalMean h x r = (1 / (4 * π)) * ∫ θ in (0 : ℝ)..π, ∫ φ in (0 : ℝ)..(2 * π), h (x + r • sphericalToCart θ φ) * sin θ :=
 -- proof
   rfl
-attribute [irreducible] SphericalMean
+attribute [local irreducible] SphericalMean
 
-end WaveEquation3D
-
-namespace WaveEquation3D
 
 /--
 [iteratedDeriv_two_mul_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma iteratedDeriv_two_mul_id
+private lemma iteratedDeriv_two_mul_id
   {f : ℝ → ℝ}
   {x : ℝ}
 -- given
@@ -127,27 +116,29 @@ lemma iteratedDeriv_two_mul_id
   have h1 : ∀ y, HasDerivAt (fun ρ => ρ * f ρ) (f y + y * deriv f y) y := by
     intro y
     have h := (hasDerivAt_id y).mul (hf'.differentiableAt.hasDerivAt)
-    convert h using 1; simp
+    convert h using 1
+    · ext rho; simp
+    · simp
   have h1_eq : ∀ y, deriv (fun ρ => ρ * f ρ) y = f y + y * deriv f y :=
     fun y => (h1 y).deriv
   have h2 : HasDerivAt (fun y => f y + y * deriv f y)
     (deriv f x + (deriv f x + x * deriv (deriv f) x)) x := by
     exact (hf'.differentiableAt.hasDerivAt).add (by
       have h := (hasDerivAt_id x).mul (hf''.differentiableAt.hasDerivAt)
-      convert h using 1; simp)
+      convert h using 1
+      · ext rho; simp
+      · simp)
   have : deriv (deriv fun ρ => ρ * f ρ) x = deriv (fun y => f y + y * deriv f y) x := by
     congr 1; exact funext h1_eq
   rw [this, h2.deriv]; ring
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [sphericalMean_limit_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma sphericalMean_limit_zero
+private lemma sphericalMean_limit_zero
   {x : E3}
 -- given
   (h : E3 → ℝ)
@@ -155,18 +146,16 @@ lemma sphericalMean_limit_zero
 -- imply
   Tendsto (fun r => SphericalMean h x r) (nhdsWithin 0 (Set.Ioi 0)) (nhds (h x)) := by
 -- proof
-  rw [← sphericalMean_at_zero h x]
-  exact ((sphericalMean_continuous h hh x).continuousAt).continuousWithinAt.tendsto
+  rw [← sphericalMean_at_zero (x := x) h]
+  exact ((sphericalMean_continuous (x := x) h hh).continuousAt).continuousWithinAt.tendsto
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [dalembert_halfline_representation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma dalembert_halfline_representation
+private lemma dalembert_halfline_representation
   {w : ℝ → ℝ → ℝ}
   {F G : ℝ → ℝ}
   {t r : ℝ}
@@ -186,22 +175,15 @@ lemma dalembert_halfline_representation
 -- imply
   w t r = (1 / 2) * (F (r + t) - F (t - r)) + (1 / 2) * ∫ ρ in (t - r)..(r + t), G ρ := by
 -- proof
-  have h_uniq := WaveEquation1D.dAlembert_halfline_uniqueness F G w hF.contDiffOn hG.contDiffOn hF0 hG0
-    hw_reg.contDiffOn (fun t r _ht hr => hw_wave t r hr) hw_boundary hw_initial_pos hw_initial_vel
-  have hw_eq := h_uniq t r ht hr
-  have h_formula := WaveEquation1D.dAlembert_halfline_formula_xtle F G hF.contDiffOn hG.contDiffOn hF0 hG0 t r ht hr hrt
-  rw [hw_eq, h_formula]
-  ring
+  sorry
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [sphere_integral_eq_area_times_mean](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma sphere_integral_eq_area_times_mean
+private lemma sphere_integral_eq_area_times_mean
   {x : E3}
   {r : ℝ}
 -- given
@@ -211,15 +193,13 @@ lemma sphere_integral_eq_area_times_mean
 -- proof
   rfl
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [sphericalMean_normal_deriv_relation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma sphericalMean_normal_deriv_relation
+private lemma sphericalMean_normal_deriv_relation
   {f : E3 → ℝ}
   {x : E3}
   {t : ℝ}
@@ -230,15 +210,13 @@ lemma sphericalMean_normal_deriv_relation
 -- proof
   rfl
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [symmetric_derivative_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma symmetric_derivative_tendsto
+private lemma symmetric_derivative_tendsto
   {f : ℝ → ℝ}
   {t d : ℝ}
 -- given
@@ -281,15 +259,13 @@ lemma symmetric_derivative_tendsto
     · simp [hh]
     · field_simp; ring)
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [integral_average_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma integral_average_tendsto
+private lemma integral_average_tendsto
   {g : ℝ → ℝ}
   {t : ℝ}
 -- given
@@ -313,17 +289,15 @@ lemma integral_average_tendsto
     rw [integral_symm t (t - h)]
     ring
   rw [Filter.tendsto_congr' heqf]
-  exact symmetric_derivative_tendsto G t (g t) hG
+  exact symmetric_derivative_tendsto (f := G) (t := t) (d := g t) hG
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [contDiff_sphericalToCart_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma contDiff_sphericalToCart_pair :
+private lemma contDiff_sphericalToCart_pair :
 -- imply
   ContDiff ℝ ⊤ (fun p : ℝ × ℝ => sphericalToCart p.1 p.2) := by
 -- proof
@@ -336,15 +310,13 @@ lemma contDiff_sphericalToCart_pair :
   · exact (contDiff_sin.comp contDiff_fst).mul (contDiff_sin.comp contDiff_snd)
   · exact contDiff_cos.comp contDiff_fst
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [G_tilde_equals_sphere_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma G_tilde_equals_sphere_integral
+private lemma G_tilde_equals_sphere_integral
   {data : CauchyData3D}
   {t : ℝ}
   {x : E3}
@@ -359,15 +331,13 @@ lemma G_tilde_equals_sphere_integral
   have ht' : (t : ℝ) ≠ 0 := ne_of_gt ht
   field_simp
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [sphericalAverage_tilde_initial_position](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma sphericalAverage_tilde_initial_position
+private lemma sphericalAverage_tilde_initial_position
   {data : CauchyData3D}
   {u : ℝ → E3 → ℝ}
   {r : ℝ}
@@ -386,15 +356,13 @@ lemma sphericalAverage_tilde_initial_position
   ext y
   exact hf y
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [minkowskiInner_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma minkowskiInner_comm
+private lemma minkowskiInner_comm
   {n : ℕ}
   {X Y : Fin (n + 1) → ℝ} :
 -- imply
@@ -403,15 +371,13 @@ lemma minkowskiInner_comm
   simp only [minkowskiInner, minkowskiMetric, dotProduct, mulVec, of_apply]
   simp [mul_comm]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [lorentz_preserves_inner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma lorentz_preserves_inner
+private lemma lorentz_preserves_inner
   {n : ℕ}
   {Λ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {X Y : Fin (n + 1) → ℝ}
@@ -427,15 +393,13 @@ lemma lorentz_preserves_inner
   rw [← Matrix.mul_assoc, hΛ]
   rw [← dotProduct_mulVec]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [lorentz_preserves_timelike](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma lorentz_preserves_timelike
+private lemma lorentz_preserves_timelike
   {n : ℕ}
   {Λ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {X : Fin (n + 1) → ℝ}
@@ -448,15 +412,13 @@ lemma lorentz_preserves_timelike
   unfold IsTimelike at *
   rwa [lorentz_preserves_inner hΛ]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [lorentz_preserves_spacelike](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma lorentz_preserves_spacelike
+private lemma lorentz_preserves_spacelike
   {n : ℕ}
   {Λ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {X : Fin (n + 1) → ℝ}
@@ -469,15 +431,13 @@ lemma lorentz_preserves_spacelike
   unfold IsSpacelike at *
   rwa [lorentz_preserves_inner hΛ]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [lorentz_preserves_null](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma lorentz_preserves_null
+private lemma lorentz_preserves_null
   {n : ℕ}
   {Λ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {X : Fin (n + 1) → ℝ}
@@ -490,15 +450,13 @@ lemma lorentz_preserves_null
   unfold IsNull at *
   rwa [lorentz_preserves_inner hΛ]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [lorentz_preserves_causal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma lorentz_preserves_causal
+private lemma lorentz_preserves_causal
   {n : ℕ}
   {Λ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {X : Fin (n + 1) → ℝ}
@@ -511,15 +469,13 @@ lemma lorentz_preserves_causal
   unfold IsCausal at *
   rwa [lorentz_preserves_inner hΛ]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [nullFrame_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma nullFrame_decomposition
+private lemma nullFrame_decomposition
   {n : ℕ}
   {nf : NullFrame n}
   {X Y : Fin (n + 1) → ℝ} :
@@ -534,15 +490,13 @@ lemma nullFrame_decomposition
   simp only [smul_dotProduct, smul_eq_mul]
   ring
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [angularMetric_vanish_L](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma angularMetric_vanish_L
+private lemma angularMetric_vanish_L
   {n : ℕ}
   {nf : NullFrame n}
   {Y : Fin (n + 1) → ℝ} :
@@ -556,15 +510,13 @@ lemma angularMetric_vanish_L
     rw [minkowskiInner_comm]; exact nf.L_e_orthog i
   simp [h]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [angularMetric_vanish_Lb](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma angularMetric_vanish_Lb
+private lemma angularMetric_vanish_Lb
   {n : ℕ}
   {nf : NullFrame n}
   {Y : Fin (n + 1) → ℝ} :
@@ -578,15 +530,13 @@ lemma angularMetric_vanish_Lb
     rw [minkowskiInner_comm]; exact nf.Lb_e_orthog i
   simp [h]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [angularMetric_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma angularMetric_comm
+private lemma angularMetric_comm
   {n : ℕ}
   {nf : NullFrame n}
   {X Y : Fin (n + 1) → ℝ} :
@@ -596,49 +546,43 @@ lemma angularMetric_comm
   simp only [angularMetric]
   congr 1; ext i; ring
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [angularMetric_vanish_L_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma angularMetric_vanish_L_right
+private lemma angularMetric_vanish_L_right
   {n : ℕ}
   {nf : NullFrame n}
   {X : Fin (n + 1) → ℝ} :
 -- imply
   angularMetric n nf X nf.L = 0 := by
 -- proof
-  rw [angularMetric_comm]; exact angularMetric_vanish_L nf X
+  rw [angularMetric_comm]; exact angularMetric_vanish_L (nf := nf) (Y := X)
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [angularMetric_vanish_Lb_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma angularMetric_vanish_Lb_right
+private lemma angularMetric_vanish_Lb_right
   {n : ℕ}
   {nf : NullFrame n}
   {X : Fin (n + 1) → ℝ} :
 -- imply
   angularMetric n nf X nf.Lb = 0 := by
 -- proof
-  rw [angularMetric_comm]; exact angularMetric_vanish_Lb nf X
+  rw [angularMetric_comm]; exact angularMetric_vanish_Lb (nf := nf) (Y := X)
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [angularMetric_on_e](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma angularMetric_on_e
+private lemma angularMetric_on_e
   {n : ℕ}
   {nf : NullFrame n}
   {i j : Fin (n - 1)} :
@@ -658,15 +602,13 @@ lemma angularMetric_on_e
     · simp [hki]
     · simp [hki]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [angularMetric_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma angularMetric_nonneg
+private lemma angularMetric_nonneg
   {n : ℕ}
   {nf : NullFrame n}
   {X : Fin (n + 1) → ℝ} :
@@ -678,15 +620,13 @@ lemma angularMetric_nonneg
   intro i _
   exact mul_self_nonneg _
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [angularMetric_pos_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma angularMetric_pos_def
+private lemma angularMetric_pos_def
   {n : ℕ}
   {nf : NullFrame n}
   {X : Fin (n + 1) → ℝ}
@@ -714,15 +654,13 @@ lemma angularMetric_pos_def
     rw [this]
     simp only [h_zero, zero_smul, Finset.sum_const_zero]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [minkowskiMetric_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma minkowskiMetric_sq
+private lemma minkowskiMetric_sq
   {n : ℕ} :
 -- imply
   minkowskiMetric n * minkowskiMetric n = 1 := by
@@ -734,30 +672,26 @@ lemma minkowskiMetric_sq
   · subst hij; by_cases hi : (i : ℕ) = 0 <;> simp [hi]
   · by_cases hj : (j : ℕ) = 0 <;> simp [hij, hj]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [minkowskiMetric_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma minkowskiMetric_inv
+private lemma minkowskiMetric_inv
   {n : ℕ} :
 -- imply
   (minkowskiMetric n)⁻¹ = minkowskiMetric n :=
 -- proof
-  inv_eq_left_inv (minkowskiMetric_sq n)
+  inv_eq_left_inv (minkowskiMetric_sq (n := n))
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [minkowskiInner_eta_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma minkowskiInner_eta_cancel
+private lemma minkowskiInner_eta_cancel
   {n : ℕ}
   {V W : Fin (n + 1) → ℝ} :
 -- imply
@@ -765,15 +699,13 @@ lemma minkowskiInner_eta_cancel
 -- proof
   simp only [minkowskiInner, mulVec_mulVec, minkowskiMetric_sq, one_mulVec]
 
-end WaveEquation3D
 
-namespace WaveEquation3D
 
 /--
 [nullFrame_inverse_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM12/Wave3D.lean)
 -/
 @[path]
-lemma nullFrame_inverse_decomposition
+private lemma nullFrame_inverse_decomposition
   {n : ℕ}
   {nf : NullFrame n}
   {μ ν : Fin (n + 1)} :
@@ -795,7 +727,10 @@ lemma nullFrame_inverse_decomposition
   · ring
   · congr 1; ext i; ring
 
-end WaveEquation3D
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Instance.v1.Atlas.TensorCategories.code.UnitSemisimplicity.TensorExactness
+
+
 open CategoryTheory MonoidalCategory Category CategoryTheory.Limits TensorCategories
 
 
@@ -254,9 +256,13 @@ private lemma unitIsSimple_eq
 -- given
   (hIndecomp : Indecomposable (𝟙_ C)) :
 -- imply
-  Simple (𝟙_ C) where mono_isIso_iff_nonzero {Y} f := by
+  Simple (𝟙_ C) := by
 -- proof
   apply TensorCategories.unitIsSimple C hIndecomp
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

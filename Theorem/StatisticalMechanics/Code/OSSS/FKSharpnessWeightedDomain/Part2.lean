@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part3
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part2

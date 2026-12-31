@@ -1,4 +1,4 @@
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.Nat.EqMin.of.Le
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
@@ -22,7 +22,7 @@ private lemma main
   (h_i : i < s[0])
   (v : List.Vector α s.prod) :
 -- imply
-  have : i < (s.take 1).prod := by simpa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s] using h_i
+  have : i < (s.take 1).prod := by simpa [ProdTake_1.eq.Get_0.GtLength_0 h_s] using h_i
   (v.splitAt 1)[i] ≃ v.array_slice (i * s.tail.prod) s.tail.prod := by
 -- proof
   intro
@@ -53,7 +53,7 @@ private lemma Fun
   (h_i : i < s[0])
   (v : Fin s.prod → α) :
 -- imply
-  have : i < (s.take 1).prod := by simpa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s] using h_i
+  have : i < (s.take 1).prod := by simpa [ProdTake_1.eq.Get_0.GtLength_0 h_s] using h_i
   (v.splitAt 1)[i] ＝ v.array_slice (i * s.tail.prod) s.tail.prod := by
 -- proof
   intro h_i'

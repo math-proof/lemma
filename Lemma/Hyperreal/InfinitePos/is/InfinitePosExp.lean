@@ -31,7 +31,7 @@ private lemma main
       have := LogPos.exp_log_eq_abs (by simp; linarith) (x := (δ : ℝ*))
       simp [show LogPos.exp (Log.log (δ : ℝ*)) = Exp.exp (Log.log (δ : ℝ*)) by rfl] at this
       rw [this] at h
-      rwa [EqAbs.of.Gt_0 (by simp; linarith)] at h
+      rwa [EqAbs.Gt_0 (by simp; linarith)] at h
     else
       simp at h_δ
       have h : x > 0 := by

@@ -1,105 +1,125 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.CalabiYauHypersurface.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CalabiYauHypersurface.Part2
 open CYHyp SmoothProjectiveHypersurface
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CYHyp
 
 /--
 [mkCurve'_elliptic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma mkCurve'_elliptic
+private lemma main :
 -- imply
   (mkCurve' 1).degK = 0 := by
 -- proof
-norm_num [mkCurve']
+  norm_num [mkCurve']
 
-end CYHyp
 
-namespace SmoothProjectiveHypersurface
+/--
+[mkCurve'_elliptic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev CYHyp.mkCurve'_elliptic := @_root_.main
+
 
 /--
 [adjunction_formula_hypersurface](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma adjunction_formula_hypersurface
+private lemma adjunction_formula_hypersurface_path
   {Y : SmoothProjectiveHypersurface} :
 -- imply
   Y.canonicalTwist = (Y.d : ℤ) - (Y.n : ℤ) - 1 :=
 -- proof
   rfl
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[adjunction_formula_hypersurface](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.adjunction_formula_hypersurface := @_root_.adjunction_formula_hypersurface_path
+
 
 /--
 [canonicalTwist_from_euler](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma canonicalTwist_from_euler
+private lemma canonicalTwist_from_euler_path
   {Y : SmoothProjectiveHypersurface} :
 -- imply
   Y.canonicalTwist = -((Y.n : ℤ) + 1) + (Y.d : ℤ) := by
 -- proof
   simp only [canonicalTwist]; ring
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[canonicalTwist_from_euler](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.canonicalTwist_from_euler := @_root_.canonicalTwist_from_euler_path
+
 
 /--
 [adjunction_formula_from_euler_and_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma adjunction_formula_from_euler_and_normal
+private lemma adjunction_formula_from_euler_and_normal_path
   {Y : SmoothProjectiveHypersurface} :
 -- imply
   Y.canonicalTwist = (-(↑Y.n + 1) : ℤ) + (↑Y.d : ℤ) := by
 -- proof
   simp only [canonicalTwist]; ring
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[adjunction_formula_from_euler_and_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.adjunction_formula_from_euler_and_normal := @_root_.adjunction_formula_from_euler_and_normal_path
+
 
 /--
 [degCanonical_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_eq
+private lemma degCanonical_eq_path
   {Y : SmoothProjectiveHypersurface} :
 -- imply
   Y.degCanonical = (Y.d : ℤ) * ((Y.d : ℤ) - (Y.n : ℤ) - 1) :=
 -- proof
   rfl
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+
+/--
+[degCanonical_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_eq := @_root_.degCanonical_eq_path
+
 
 /--
 [degCanonical_expand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_expand
+private lemma degCanonical_expand_path
   {Y : SmoothProjectiveHypersurface} :
 -- imply
   Y.degCanonical = (Y.d : ℤ) ^ 2 - (Y.d : ℤ) * ((Y.n : ℤ) + 1) := by
 -- proof
   simp only [degCanonical, canonicalTwist]; ring
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[degCanonical_expand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_expand := @_root_.degCanonical_expand_path
+
 
 /--
 [canonicalTwist_zero_iff_calabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma canonicalTwist_zero_iff_calabiYau
+private lemma canonicalTwist_zero_iff_calabiYau_path
   {Y : SmoothProjectiveHypersurface} :
 -- imply
   Y.canonicalTwist = 0 ↔ Y.isCalabiYau := by
@@ -108,15 +128,18 @@ lemma canonicalTwist_zero_iff_calabiYau
   · intro h; simp only [canonicalTwist, isCalabiYau] at *; omega
   · intro h; simp only [canonicalTwist, isCalabiYau] at *; omega
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[canonicalTwist_zero_iff_calabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.canonicalTwist_zero_iff_calabiYau := @_root_.canonicalTwist_zero_iff_calabiYau_path
+
 
 /--
 [degCanonical_zero_of_calabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_zero_of_calabiYau
+private lemma degCanonical_zero_of_calabiYau_path
   {Y : SmoothProjectiveHypersurface}
 -- given
   (h : Y.isCalabiYau) :
@@ -124,17 +147,20 @@ lemma degCanonical_zero_of_calabiYau
   Y.degCanonical = 0 := by
 -- proof
   simp only [degCanonical]
-  rw [(canonicalTwist_zero_iff_calabiYau Y).mpr h, mul_zero]
+  rw [(canonicalTwist_zero_iff_calabiYau_path (Y := Y)).mpr h, mul_zero]
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[degCanonical_zero_of_calabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_zero_of_calabiYau := @_root_.degCanonical_zero_of_calabiYau_path
+
 
 /--
 [calabiYau_of_degCanonical_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma calabiYau_of_degCanonical_zero
+private lemma calabiYau_of_degCanonical_zero_path
   {Y : SmoothProjectiveHypersurface}
 -- given
   (h : Y.degCanonical = 0) :
@@ -143,140 +169,167 @@ lemma calabiYau_of_degCanonical_zero
 -- proof
   simp only [degCanonical, canonicalTwist] at h
   have hd_pos : (Y.d : ℤ) ≠ 0 := by have := Y.hd; omega
-  obtain h1 | h1 := mul_eq_zero.mp h
+  rcases mul_eq_zero.mp h with h1 | h1
   · exact absurd h1 hd_pos
   · simp only [isCalabiYau]
     have : (Y.d : ℤ) - (Y.n : ℤ) - 1 = 0 := h1
     omega
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[calabiYau_of_degCanonical_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.calabiYau_of_degCanonical_zero := @_root_.calabiYau_of_degCanonical_zero_path
+
 
 /--
 [ellipticCurve_isCalabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma ellipticCurve_isCalabiYau
+private lemma ellipticCurve_isCalabiYau_path :
 -- imply
   ellipticCurve.isCalabiYau := by
 -- proof
   unfold isCalabiYau ellipticCurve; rfl
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[ellipticCurve_isCalabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.ellipticCurve_isCalabiYau := @_root_.ellipticCurve_isCalabiYau_path
+
 
 /--
 [K3surface_isCalabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma K3surface_isCalabiYau
+private lemma K3surface_isCalabiYau_path :
 -- imply
   K3surface.isCalabiYau := by
 -- proof
   unfold isCalabiYau K3surface; rfl
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[K3surface_isCalabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.K3surface_isCalabiYau := @_root_.K3surface_isCalabiYau_path
+
 
 /--
 [CY3fold_isCalabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma CY3fold_isCalabiYau
+private lemma CY3fold_isCalabiYau_path :
 -- imply
   CY3fold.isCalabiYau := by
 -- proof
   unfold isCalabiYau CY3fold; rfl
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[CY3fold_isCalabiYau](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.CY3fold_isCalabiYau := @_root_.CY3fold_isCalabiYau_path
+
 
 /--
 [ellipticCurve_canonicalTwist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma ellipticCurve_canonicalTwist
+private lemma ellipticCurve_canonicalTwist_path :
 -- imply
   ellipticCurve.canonicalTwist = 0 := by
 -- proof
   simp [canonicalTwist, ellipticCurve]
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[ellipticCurve_canonicalTwist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.ellipticCurve_canonicalTwist := @_root_.ellipticCurve_canonicalTwist_path
+
 
 /--
 [ellipticCurve_degCanonical_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma ellipticCurve_degCanonical_zero
+private lemma ellipticCurve_degCanonical_zero_path :
 -- imply
   ellipticCurve.degCanonical = 0 :=
 -- proof
-  degCanonical_zero_of_calabiYau _ ellipticCurve_isCalabiYau
+  degCanonical_zero_of_calabiYau_path (Y := _) ellipticCurve_isCalabiYau_path
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[ellipticCurve_degCanonical_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.ellipticCurve_degCanonical_zero := @_root_.ellipticCurve_degCanonical_zero_path
+
 
 /--
 [K3surface_degCanonical_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma K3surface_degCanonical_zero
+private lemma K3surface_degCanonical_zero_path :
 -- imply
   K3surface.degCanonical = 0 :=
 -- proof
-  degCanonical_zero_of_calabiYau _ K3surface_isCalabiYau
+  degCanonical_zero_of_calabiYau_path (Y := _) K3surface_isCalabiYau_path
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[K3surface_degCanonical_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.K3surface_degCanonical_zero := @_root_.K3surface_degCanonical_zero_path
+
 
 /--
 [calabiYau_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma calabiYau_general
+private lemma calabiYau_general_path
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
 -- imply
-  let Y : SmoothProjectiveHypersurface := { n := n, d := n + 1, hn := hn, hd := by omega } Y.canonicalTwist = 0 := by
--- proof
+  (let Y : SmoothProjectiveHypersurface := { n := n, d := n + 1, hn := hn, hd := by omega }
+   Y.canonicalTwist = 0) := by
   simp [canonicalTwist]
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[calabiYau_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.calabiYau_general := @_root_.calabiYau_general_path
+
 
 /--
 [degCanonical_plane_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_plane_curve
+private lemma degCanonical_plane_curve_path
   {d : ℕ}
 -- given
   (hd : 1 ≤ d) :
 -- imply
-  let Y : SmoothProjectiveHypersurface := { n := 2, d := d, hn := by omega, hd := hd } Y.degCanonical = (d : ℤ) * ((d : ℤ) - 3) := by
--- proof
+  (let Y : SmoothProjectiveHypersurface := { n := 2, d := d, hn := by omega, hd := hd }
+   Y.degCanonical = (d : ℤ) * ((d : ℤ) - 3)) := by
   simp only [degCanonical, canonicalTwist]
   ring
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[degCanonical_plane_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_plane_curve := @_root_.degCanonical_plane_curve_path
+
 
 /--
 [genus_from_adjunction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma genus_from_adjunction
+private lemma genus_from_adjunction_path
   {d : ℕ}
   {g : ℤ}
 -- given
@@ -289,118 +342,146 @@ lemma genus_from_adjunction
   push_cast at hg ⊢
   nlinarith
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[genus_from_adjunction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.genus_from_adjunction := @_root_.genus_from_adjunction_path
+
 
 /--
 [degCanonical_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_line
+private lemma degCanonical_line_path :
 -- imply
   (mk 2 1 (by omega) (by omega)).degCanonical = -2 := by
 -- proof
   simp [degCanonical, canonicalTwist]
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[degCanonical_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_line := @_root_.degCanonical_line_path
+
 
 /--
 [degCanonical_conic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_conic
+private lemma degCanonical_conic_path :
 -- imply
   (mk 2 2 (by omega) (by omega)).degCanonical = -2 := by
 -- proof
   simp [degCanonical, canonicalTwist]
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[degCanonical_conic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_conic := @_root_.degCanonical_conic_path
+
 
 /--
 [degCanonical_cubic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_cubic
+private lemma degCanonical_cubic_path :
 -- imply
   (mk 2 3 (by omega) (by omega)).degCanonical = 0 := by
 -- proof
   simp [degCanonical, canonicalTwist]
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[degCanonical_cubic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_cubic := @_root_.degCanonical_cubic_path
+
 
 /--
 [degCanonical_quartic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_quartic
+private lemma degCanonical_quartic_path :
 -- imply
   (mk 2 4 (by omega) (by omega)).degCanonical = 4 := by
 -- proof
   simp [degCanonical, canonicalTwist]
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[degCanonical_quartic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_quartic := @_root_.degCanonical_quartic_path
+
 
 /--
 [elliptic_degK_consistent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma elliptic_degK_consistent
+private lemma elliptic_degK_consistent_path :
 -- imply
   ellipticCurve.degCanonical = 0 ∧ (mkCurve' 1).degK = 0 :=
 -- proof
-  ⟨ellipticCurve_degCanonical_zero, mkCurve'_elliptic⟩
+  ⟨ellipticCurve_degCanonical_zero_path, main⟩
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+/--
+[elliptic_degK_consistent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.elliptic_degK_consistent := @_root_.elliptic_degK_consistent_path
+
 
 /--
 [degK_hypersurface_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degK_hypersurface_formula
+private lemma degK_hypersurface_formula_path
   {n d : ℤ} :
 -- imply
   degK_hypersurface n d = d * (d - (n + 1)) :=
 -- proof
   rfl
 
-end SmoothProjectiveHypersurface
 
-namespace SmoothProjectiveHypersurface
+
+/--
+[degK_hypersurface_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degK_hypersurface_formula := @_root_.degK_hypersurface_formula_path
+
 
 /--
 [degCanonical_eq_degK_hypersurface](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-lemma degCanonical_eq_degK_hypersurface
+private lemma degCanonical_eq_degK_hypersurface_path
   {Y : SmoothProjectiveHypersurface} :
 -- imply
   Y.degCanonical = degK_hypersurface (Y.n : ℤ) (Y.d : ℤ) := by
 -- proof
   simp only [degCanonical, degK_hypersurface, canonicalTwist]; ring
-end SmoothProjectiveHypersurface
+
+
+/--
+[degCanonical_eq_degK_hypersurface](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
+-/
+public abbrev SmoothProjectiveHypersurface.degCanonical_eq_degK_hypersurface := @_root_.degCanonical_eq_degK_hypersurface_path
 
 
 /--
 [mkCurve'_degK](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CalabiYauHypersurface.lean)
 -/
 @[path]
-private lemma mkCurve'_degK_eq
+private lemma mkCurve'_degK_eq_path
   {g : ℕ} :
 -- imply
   (mkCurve' g).degK = 2 * (g : ℤ) - 2 := by
 -- proof
-  apply CYHyp.mkCurve'_degK g
+  rfl
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

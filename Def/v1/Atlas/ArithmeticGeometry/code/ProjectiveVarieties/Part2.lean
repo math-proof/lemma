@@ -22,7 +22,8 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part2
+public import Theorem.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties
+public import Abbrev.HomogeneousPolynomial.Prop.IdealMvPolynomial
 
 @[expose] public section
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc57coarsetrif
+import all Def.StatisticalMechanics.Code.Percolation.BKSpanningTreeClose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc83genuinetrif.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc78mergedichotomy

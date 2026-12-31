@@ -39,11 +39,7 @@ namespace DifferentialOperators
 
 variable (n : ℕ)
 
-section OperatorProperties
-
-variable {n : ℕ}
-
-namespace SmoothZeroAtInfty
+section PoissonEquation
 
 variable {n : ℕ}
 
@@ -76,7 +72,7 @@ def IsLaplacianOf_DO (n : ℕ) (f g : EuclideanSpace ℝ (Fin n) → ℂ) : Prop
       (iteratedFDeriv ℝ 2 f x) (fun _ => EuclideanSpace.single j (1 : ℝ))
 
 
-/-- **Integration-by-parts formula for the Laplacian on a smooth
+/- **Integration-by-parts formula for the Laplacian on a smooth
 representative.** If a tempered distribution `u_td` is represented by a
 smooth function `u` vanishing at infinity (with all derivatives), then for
 every Schwartz test function `φ`, applying the distributional Laplacian

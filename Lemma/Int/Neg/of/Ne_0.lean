@@ -14,7 +14,7 @@ private lemma main
 -- given
   (hb: b ≠ 0) :
 -- imply
-  - (a // b) = (-a) // b :=
+  - (a // b) = -a // b :=
 -- proof
   Section_4_2.Rat.neg_eq a hb
 

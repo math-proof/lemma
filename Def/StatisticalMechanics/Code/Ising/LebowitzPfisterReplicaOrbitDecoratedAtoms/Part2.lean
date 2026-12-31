@@ -26,7 +26,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def LPReplicaProfileOrbitLabel
+@[expose] def LPReplicaProfileOrbitLabel
     (G : SimpleGraph V) (sites : I -> V)
     (q m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :=
   ∀ e : ↑(lpReplicaCurrentEdgeOrbitStrictReps G sites),

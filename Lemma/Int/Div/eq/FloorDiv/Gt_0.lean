@@ -1,6 +1,6 @@
 import Lemma.Int.Gt1DivMod.Gt_0
 import Lemma.Int.EqFloor.is.Le.Lt
-import Lemma.Int.GeDivS.of.Gt_0
+import Lemma.Int.GeDivS.Gt_0
 open Int
 
 
@@ -17,7 +17,7 @@ private lemma main
   rw [EqFloor.is.Le.Lt]
   constructor
   ·
-    exact GeDivS.of.Gt_0 h
+    exact GeDivS.Gt_0 h
   ·
     simp [Div.eq.AddDiv___Mod n]
     exact Gt1DivMod.Gt_0 h

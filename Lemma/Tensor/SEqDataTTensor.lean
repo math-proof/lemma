@@ -1,5 +1,5 @@
 import Lemma.List.LengthSlice.eq.Min
-import Lemma.List.Permute__Neg1.eq.Swap.of.GtVal_0
+import Lemma.List.Permute.eq.Swap_Sub_1.GtVal_0
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.List.TailPermute__Neg.eq.EraseIdx
 import Lemma.Tensor.GetData.eq.GetDataGet.of.GtProd.GtLength_0
@@ -102,7 +102,7 @@ private lemma ndarray
   have h_s0pos : s0.length > 0 := by rw [hlen0]; decide
   have h_k0 : 0 < s0[s0.length - 1] := by simp [hs0]
   have hP1shape : s0.permute i1 (-1) = [1, n] := by
-    have h1 := Permute__Neg1.eq.Swap.of.GtVal_0 (s := s0) (i := i1) (by simp [i1])
+    have h1 := Permute.eq.Swap_Sub_1.GtVal_0 (s := s0) (i := i1) (by simp [i1])
     rw [h1]
     simp [hs0, i1]
   have hY1 : XT ≃ P1 := by
@@ -312,7 +312,7 @@ private lemma ndarray_row
   let P1 : NDArray α (s0.permute i1 (-1)) := Xc.permute i1 (-1)
   have h_s0pos : s0.length > 0 := by rw [hlen0]; decide
   have hP1shape : s0.permute i1 (-1) = [n, 1] := by
-    have h1 := Permute__Neg1.eq.Swap.of.GtVal_0 (s := s0) (i := i1) (by simp [i1])
+    have h1 := Permute.eq.Swap_Sub_1.GtVal_0 (s := s0) (i := i1) (by simp [i1])
     rw [h1]
     simp [hs0, i1]
   have hY1 : XT ≃ P1 := by

@@ -4,13 +4,16 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.MultiplicityDef
 open MvPolynomial
 
 
-namespace MvPolynomial
+open MvPolynomial
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [translate_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MultiplicityDef.lean)
 -/
 @[path]
-lemma translate_def
+private lemma translate_def
   [CommRing k]
   {p : σ → k}
   {f : MvPolynomial σ k} :
@@ -19,15 +22,12 @@ lemma translate_def
 -- proof
   rfl
 
-end MvPolynomial
-
-namespace MvPolynomial
 
 /--
 [minTotalDegree_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MultiplicityDef.lean)
 -/
 @[path]
-lemma minTotalDegree_zero
+private lemma minTotalDegree_zero
   [CommRing k] :
 -- imply
   (0 : MvPolynomial σ k).minTotalDegree = 0 := by
@@ -35,15 +35,12 @@ lemma minTotalDegree_zero
   classical
   simp [minTotalDegree, support_zero]
 
-end MvPolynomial
-
-namespace MvPolynomial
 
 /--
 [minTotalDegree_le_totalDegree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MultiplicityDef.lean)
 -/
 @[path]
-lemma minTotalDegree_le_totalDegree
+private lemma minTotalDegree_le_totalDegree
   [CommRing k]
   {f : MvPolynomial σ k} :
 -- imply
@@ -60,60 +57,49 @@ lemma minTotalDegree_le_totalDegree
     exact le_totalDegree hs
   · exact Nat.zero_le _
 
-end MvPolynomial
-
-namespace MvPolynomial
 
 /--
 [translate_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MultiplicityDef.lean)
 -/
 @[path]
-lemma translate_zero
+private lemma mvPoly_translate_zero
   [CommRing k]
   {f : MvPolynomial σ k} :
 -- imply
   f.translate 0 = f := by
 -- proof
-  simp only [translate, Pi.zero_apply, map_zero, add_zero]
+  simp only [MvPolynomial.translate, Pi.zero_apply, map_zero, add_zero]
   change (aeval X) f = f
   rw [aeval_X_left]
   rfl
 
-end MvPolynomial
-
-namespace MvPolynomial
 
 /--
 [translate_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MultiplicityDef.lean)
 -/
 @[path]
-lemma translate_add
+private lemma mvPoly_translate_add
   [CommRing k]
   {p : σ → k}
   {f g : MvPolynomial σ k} :
 -- imply
   (f + g).translate p = f.translate p + g.translate p := by
 -- proof
-  simp [translate]
+  simp [MvPolynomial.translate]
 
-end MvPolynomial
-
-namespace MvPolynomial
 
 /--
 [translate_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/MultiplicityDef.lean)
 -/
 @[path]
-lemma translate_mul
+private lemma mvPoly_translate_mul
   [CommRing k]
   {p : σ → k}
   {f g : MvPolynomial σ k} :
 -- imply
   (f * g).translate p = f.translate p * g.translate p := by
 -- proof
-  simp [translate]
-
-end MvPolynomial
+  simp [MvPolynomial.translate]
 
 
 -- created on 2026-10-23

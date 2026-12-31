@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bpeprobcount
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bkwburtonkeane
 public import Theorem.StatisticalMechanics.Code.Walls.bfcforestacyclic

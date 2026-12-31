@@ -6,21 +6,21 @@ import Initialize.Tactic.Attr.Basic
 [dim_affine_space_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionTheoryLight.lean)
 -/
 @[path]
-lemma dim_affine_space_eq
+private lemma dim_affine_space_eq
   {k : Type*}
   [Field k]
   {n : ℕ} :
 -- imply
   ringKrullDim (MvPolynomial (Fin n) k) = ↑n := by
 -- proof
-  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field,
-    zero_add, Nat.card_fin]
+  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add]
+  simp [ENat.card_eq_coe_natCard]
 
 /--
 [variety_finite_krullDim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionTheoryLight.lean)
 -/
 @[path]
-lemma variety_finite_krullDim
+private lemma variety_finite_krullDim
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -38,4 +38,8 @@ lemma variety_finite_krullDim
   exact absurd h (by nofun)
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

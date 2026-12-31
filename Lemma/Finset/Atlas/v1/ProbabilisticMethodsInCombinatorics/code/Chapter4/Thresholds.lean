@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.Thresholds
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.Thresholds
 open Filter Real SimpleGraph Classical Thresholds
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Thresholds
 
 /--
 [indicator_exists_le_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/Thresholds.lean)
 -/
 @[path]
-lemma indicator_exists_le_sum
+private lemma main
   [Fintype V]
   {n : ℕ}
   {H : SimpleGraph V}
@@ -32,11 +33,7 @@ lemma indicator_exists_le_sum
     apply Finset.sum_nonneg
     intro i _
     split_ifs <;> linarith
-/-- The Bernoulli probability that $G$ contains the image of $H$ under a fixed injection
-$f : V(H) \hookrightarrow [n]$ is at most $p^{|E(H)|}$, since all $|E(H)|$ edges of $H$
-must appear independently. -/
-
-end Thresholds
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

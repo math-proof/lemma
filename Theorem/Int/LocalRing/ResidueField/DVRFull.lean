@@ -1,9 +1,7 @@
 module
-
 public import Mathlib
 public import Theorem.RingTheory.LocalRing.ResidueField.DVR.Part2
 public import Theorem.AlgHom.LocalRing.ResidueField.DVR
-
 public section
 
 
@@ -12,20 +10,20 @@ namespace DVRResidue
 /--
 [exists_root_lift_of_adjoin_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/LocalRing/ResidueField/DVRFull.lean)
 -/
-public theorem exists_root_lift_of_adjoin_eq_top
+theorem exists_root_lift_of_adjoin_eq_top
   [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [CommRing C] [IsDomain C] [IsDiscreteValuationRing C] [Algebra A B] [Algebra A C] [Module.Finite A B] [Module.Finite A C] [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)] [Algebra.Etale A B] [HenselianLocalRing C]
-  {beta : B}
+  {b : B}
   {f : IsLocalRing.ResidueField B →ₐ[IsLocalRing.ResidueField A] IsLocalRing.ResidueField C}
 -- given
-  (hbeta : Algebra.adjoin A {beta} = ⊤) :
+  (h_b : Algebra.adjoin A {b} = ⊤) :
 -- imply
-  exists gamma : C, Polynomial.aeval gamma (minpoly A beta) = 0 /\
-    IsLocalRing.residue C gamma = f (IsLocalRing.residue B beta) := by
+  exists gamma : C, Polynomial.aeval gamma (minpoly A b) = 0 /\
+    IsLocalRing.residue C gamma = f (IsLocalRing.residue B b) := by
 -- proof
-  have hInt : IsIntegral A beta := Algebra.IsIntegral.isIntegral beta
-  let q : Polynomial A := minpoly A beta
+  have hInt : IsIntegral A b := Algebra.IsIntegral.isIntegral b
+  let q : Polynomial A := minpoly A b
   let P : Polynomial C := q.map (algebraMap A C)
-  let rB : IsLocalRing.ResidueField B := IsLocalRing.residue B beta
+  let rB : IsLocalRing.ResidueField B := IsLocalRing.residue B b
   let a0 : IsLocalRing.ResidueField C := f rB
   let : Module.Free A B := Module.free_of_flat_of_isLocalRing
   have hPmonic : P.Monic := (minpoly.monic hInt).map _
@@ -41,7 +39,7 @@ public theorem exists_root_lift_of_adjoin_eq_top
     (minpoly (IsLocalRing.ResidueField A) rB).map
       (algebraMap (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField C)) := by
     simp only [P, q, Polynomial.map_map]
-    rw [hcomp, ← Polynomial.map_map, IsLocalRing.minpoly_map_residue hbeta]
+    rw [hcomp, ← Polynomial.map_map, IsLocalRing.minpoly_map_residue h_b]
   have hmin : Polynomial.aeval rB (minpoly (IsLocalRing.ResidueField A) rB) = 0 :=
     minpoly.aeval _ _
   have hrootB : ((minpoly (IsLocalRing.ResidueField A) rB).map
@@ -71,12 +69,11 @@ public theorem exists_root_lift_of_adjoin_eq_top
     exact h
   have hP : (P.map (IsLocalRing.residue C)).IsRoot a0 := by
     rwa [hred]
-  have hroot0 : Polynomial.aeval a0 P = 0 := by
+  have hroot0 : P.aeval a0 = 0 := by
     have hPeval : (P.map (IsLocalRing.residue C)).eval a0 = 0 :=
       Polynomial.IsRoot.def.mp hP
-    rw [Polynomial.aeval_def, IsLocalRing.ResidueField.algebraMap_eq,
+    rwa [Polynomial.aeval_def, IsLocalRing.ResidueField.algebraMap_eq,
       ← Polynomial.eval_map]
-    exact hPeval
   have hsep : (minpoly (IsLocalRing.ResidueField A) rB).Separable :=
     Algebra.IsSeparable.isSeparable _ _
   have hsepC : ((minpoly (IsLocalRing.ResidueField A) rB).map
@@ -102,18 +99,18 @@ namespace DVRResidue
 /--
 [residueFieldMapAlgHom_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/LocalRing/ResidueField/DVRFull.lean)
 -/
-public theorem residueFieldMapAlgHom_surjective
+theorem residueFieldMapAlgHom_surjective
   [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [CommRing C] [IsDomain C] [IsDiscreteValuationRing C] [Algebra A B] [Algebra A C] [Module.Finite A B] [Module.Finite A C] [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)] [Algebra.Etale A B] [HenselianLocalRing C] :
 -- imply
-  Function.Surjective
-    (residueFieldMapAlgHom (A := by
+  ∀ f : IsLocalRing.ResidueField B →ₐ[IsLocalRing.ResidueField A] IsLocalRing.ResidueField C,
+    ∃ phi : B →ₐ[A] C, residueFieldMapAlgHom phi = f := by
 -- proof
   classical
   let : Module.Free A B := Module.free_of_flat_of_isLocalRing
   obtain ⟨beta, hbeta⟩ := IsLocalRing.exists_adjoin_eq_top (R := A) (S := B)
   intro f
   obtain ⟨gamma, hgamma, hres⟩ :=
-    exists_root_lift_of_adjoin_eq_top hbeta f
+    exists_root_lift_of_adjoin_eq_top (f := f) hbeta
   let hRoot := IsAdjoinRootMonic.mkOfAdjoinEqTop' hbeta
   let phi : B →ₐ[A] C := hRoot.liftHom gamma hgamma
   refine ⟨phi, ?_⟩

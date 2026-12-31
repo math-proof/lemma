@@ -59,7 +59,10 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.RingTheory.Coalgebra.Hom
-public import Abbrev.v1.Atlas.TensorCategories.code.CoradicalFiltration.Part4
+public import Lemma.Category.Atlas.v1.TensorCategories.code.CoalgebraBialgebra
+public import Theorem.Category.Atlas.v1.TensorCategories.code.HopfAlgebra
+public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
+public import Abbrev.Submodule.Prop
 @[expose] public section
 open scoped TensorProduct
 open Coalgebra

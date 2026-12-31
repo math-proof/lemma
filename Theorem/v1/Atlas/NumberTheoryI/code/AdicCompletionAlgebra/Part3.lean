@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.NumberTheoryI.code.AdicCompletionAlgebra.Part2
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 public import Mathlib
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
@@ -36,7 +37,8 @@ theorem isScalarTower_adicCompletion
     instAlgebraAdicCompletionOfLiesOver K 𝔭 𝔮 h𝔮_over_𝔭
   apply IsScalarTower.of_algebraMap_eq' (R := K) (S := 𝔭.adicCompletion K)
     (A := 𝔮.adicCompletion L)
-  ext x
+  apply RingHom.ext
+  intro x
   change (algebraMap K (𝔮.adicCompletion L)) x =
     (AdicCompletionAlgebra.adicCompletionMap K 𝔭 𝔮 h𝔮_over_𝔭)
       ((algebraMap K (𝔭.adicCompletion K)) x)

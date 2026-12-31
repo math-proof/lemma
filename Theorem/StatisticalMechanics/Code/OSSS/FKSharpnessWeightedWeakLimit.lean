@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedSelectedLaws.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQTranslation.Part2
 open MeasureTheory Set Filter Topology
@@ -77,9 +90,7 @@ theorem liftActive_mem_multiOpen_iff
   have hrestrict :
       ocd_innerRestrict (flc_incl (box_mono d hNR)) rho =
         boxRestrictLE d hNR rho := by
-    funext e
-    simp [ocd_innerRestrict, ocd_innerEdge, flc_incl, boxRestrictLE,
-      innerEdgeLE, boxVertInclLE]
+    rfl
   rw [hrestrict]
   constructor <;> intro h e he
   · have hh := h e he
@@ -155,11 +166,9 @@ theorem weightedPhaseFiniteMeasure_multiOpen_mono
     intro omega eta homega hmem e he
     have hcoord := homega (innerEdgeLE d hNr e)
     have hm : omega (innerEdgeLE d hNr e) = true := by
-      simpa [A, iotaNr, ocd_innerRestrict, ocd_innerEdge, flc_incl,
-        innerEdgeLE, boxVertInclLE] using hmem e he
+      exact hmem e he
     rw [hm] at hcoord
-    simpa [A, iotaNr, ocd_innerRestrict, ocd_innerEdge, flc_incl,
-      innerEdgeLE, boxVertInclLE] using (le_antisymm (by simp) hcoord)
+    exact le_antisymm (by simp) hcoord
   have hpre :
       ocd_innerRestrict (flc_incl (box_mono d (Nat.le_of_lt hrR))) ⁻¹' A =
         ocd_innerRestrict
@@ -344,8 +353,6 @@ theorem weightedPhaseFiniteMeasure_tendsto_selected
       dsimp [y]
       exact measure_ne_top munu _
     exact (ENNReal.toReal_eq_toReal_iff' hx hy).mp hreal
-  change (xi : Measure _).real (cdc_multiOpenEvent T) =
-    (nu : Measure _).real (cdc_multiOpenEvent T)
   by_cases hT : forall e, e ∈ T -> e ∈ (hypercubicLattice d).edgeSet
   · obtain ⟨N, hN, t, ht, hrep⟩ :=
       lattice_finset_in_positive_box (d := d) T hT

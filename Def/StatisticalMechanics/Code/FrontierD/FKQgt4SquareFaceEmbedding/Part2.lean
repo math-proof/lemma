@@ -22,7 +22,7 @@ open StatMech.Lattice StatMech.BeffaraDC StatMech.Ising StatMech.FK
 
 noncomputable section
 
-noncomputable def fkSquareBoxFullDualGraph (m : Nat) :
+@[expose] noncomputable def fkSquareBoxFullDualGraph (m : Nat) :
     SimpleGraph (kwg_Face (fkSquareBoxPlanar m)) :=
   pfdClosedDual (fkSquareBoxPlanar m) ⊥
 

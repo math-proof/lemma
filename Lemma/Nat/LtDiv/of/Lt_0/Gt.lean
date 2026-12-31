@@ -1,5 +1,5 @@
 import Lemma.Rat.Div.lt.Zero.of.Lt_0
-import Lemma.Int.LtMulS.of.Gt.Lt_0
+import Lemma.Int.LtMulS.Lt_0.Gt
 
 
 @[path]
@@ -16,7 +16,7 @@ private lemma main
     have h1 := Rat.Div.lt.Zero.of.Lt_0 hx one_pos
     rwa [one_div] at h1
   rw [div_eq_mul_inv, div_eq_mul_inv]
-  exact Int.LtMulS.of.Gt.Lt_0 h hi
+  exact Int.LtMulS.Lt_0.Gt h hi
 
 
 -- created on 2019-12-15

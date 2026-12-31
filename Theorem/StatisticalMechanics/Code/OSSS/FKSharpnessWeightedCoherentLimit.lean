@@ -1,4 +1,24 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part4
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume.Part3
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part4
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.FK.BoxTailLimit
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part4
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part2
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume.Part5
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4
 open MeasureTheory
@@ -215,7 +235,7 @@ theorem weighted_boxEvent_domain_dominated
     (betaParams_lt_one _ beta)
     (betaParams_pos (fun e => hJ (Sym2.map Subtype.val e)) hbeta)
     (betaParams_lt_one _ beta) hq hA
-  simpa [iota, hsub, pfIn, pfOut] using hdom
+  exact hdom
 
 
 theorem ocd_innerRestrict_box_comp
@@ -227,6 +247,7 @@ theorem ocd_innerRestrict_box_comp
   funext e
   simp [boxRestrictLE, ocd_innerRestrict, ocd_innerEdge, flc_incl,
     innerEdgeLE, boxVertInclLE, Sym2.map_map]
+  rfl
 
 
 theorem connToBdryEventLE_outer_eq_preimage
@@ -419,7 +440,7 @@ theorem weightedPhaseWiredTheta_tendsto_infiniteTheta
         exact tendsto_atTop_mono hle tendsto_id
       have houter : Tendsto outerMass atTop (nhds (shell k)) := by
         have hc := (hfixed k hk).comp hindex
-        simpa [outerMass, Function.comp_apply] using hc
+        exact hc
       have hbound : forall j, theta (k + j) <= outerMass j := by
         intro j
         unfold theta outerMass

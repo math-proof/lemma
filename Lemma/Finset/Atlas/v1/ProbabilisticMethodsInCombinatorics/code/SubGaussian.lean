@@ -1,33 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.SubGaussian
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.SubGaussian
 open MeasureTheory ProbabilityTheory Real ENNReal MeasureTheory.Measure Set SubGaussian
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SubGaussian
 
 /--
 [log2_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
 -/
 @[path]
-lemma log2_lt_one
-  [MeasurableSpace Ω] :
+private lemma main :
 -- imply
   Real.log 2 < 1 := by
 -- proof
   rw [← Real.log_exp 1]
   exact Real.log_lt_log (by norm_num) (by linarith [exp_one_gt_d9])
 
-end SubGaussian
 
-namespace SubGaussian
+/--
+[log2_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
+-/
+public abbrev SubGaussian.log2_lt_one := @_root_.main
+
 
 /--
 [two_mul_exp_neg_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
 -/
 @[path]
-lemma two_mul_exp_neg_lt_half
-  [MeasurableSpace Ω]
+private lemma two_mul_exp_neg_lt_half_path
   {r : ℝ}
 -- given
   (hr : 2 * Real.log 2 < r) :
@@ -42,16 +44,18 @@ lemma two_mul_exp_neg_lt_half
     norm_num]
   exact Real.exp_strictMono (by linarith)
 
-end SubGaussian
 
-namespace SubGaussian
+/--
+[two_mul_exp_neg_lt_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
+-/
+public abbrev SubGaussian.two_mul_exp_neg_lt_half := @_root_.two_mul_exp_neg_lt_half_path
+
 
 /--
 [one_le_two_mul_exp_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
 -/
 @[path]
-lemma one_le_two_mul_exp_neg
-  [MeasurableSpace Ω]
+private lemma one_le_two_mul_exp_neg_path
   {r : ℝ}
 -- given
   (hr : r ≤ Real.log 2) :
@@ -64,15 +68,18 @@ lemma one_le_two_mul_exp_neg
     rw [Real.exp_neg, Real.exp_log (by norm_num : (2:ℝ) > 0)]; norm_num
   linarith
 
-end SubGaussian
 
-namespace SubGaussian
+/--
+[one_le_two_mul_exp_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
+-/
+public abbrev SubGaussian.one_le_two_mul_exp_neg := @_root_.one_le_two_mul_exp_neg_path
+
 
 /--
 [median_close_to_center](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
 -/
 @[path]
-lemma median_close_to_center
+private lemma median_close_to_center_path
   [MeasurableSpace Ω]
   {X : Ω → ℝ}
   {m K : ℝ}
@@ -98,48 +105,51 @@ lemma median_close_to_center
   have hsq_ineq : 2 * Real.log 2 < |med - m| ^ 2 / K ^ 2 := by
     rw [lt_div_iff₀ hK2_pos]
     calc 2 * Real.log 2 * K ^ 2
-      = (Real.sqrt (2 * Real.log 2) * K) ^ 2 := by
-        rw [mul_pow, sq_sqrt (le_of_lt hlog2_pos)]
+        = (Real.sqrt (2 * Real.log 2) * K) ^ 2 := by
+          rw [mul_pow, sq_sqrt (le_of_lt hlog2_pos)]
       _ < |med - m| ^ 2 := sq_lt_sq' (by linarith) h
   have hexp_lt : 2 * Real.exp (-(|med - m| ^ 2 / K ^ 2)) < 1/2 :=
-    two_mul_exp_neg_lt_half hsq_ineq
-  obtain hcase | hcase := le_or_gt m med
+    two_mul_exp_neg_lt_half_path hsq_ineq
+  rcases le_or_gt m med with hcase | hcase
   · have hsub : {ω : Ω | med ≤ X ω} ⊆ {ω : Ω | |med - m| ≤ |X ω - m|} := by
-    intro ω hω
-    simp only [mem_setOf_eq] at hω ⊢
-    calc |med - m| = med - m := abs_of_nonneg (by linarith)
-      _ ≤ X ω - m := by linarith
-      _ ≤ |X ω - m| := le_abs_self _
+      intro ω hω
+      simp only [mem_setOf_eq] at hω ⊢
+      calc |med - m| = med - m := abs_of_nonneg (by linarith)
+        _ ≤ X ω - m := by linarith
+        _ ≤ |X ω - m| := le_abs_self _
     have h_half_le : ENNReal.ofReal (1/2) ≤ μ {ω | |med - m| ≤ |X ω - m|} :=
       le_trans hmed.1 (measure_mono hsub)
     have h_lt : ENNReal.ofReal (2 * Real.exp (-(|med - m| ^ 2 / K ^ 2))) <
-      ENNReal.ofReal (1/2) := by
+        ENNReal.ofReal (1/2) := by
       rwa [ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0:ℝ) < 1/2)]
     exact not_lt.mpr (le_trans h_half_le htail_at) h_lt
   · have hsub : {ω : Ω | X ω ≤ med} ⊆ {ω : Ω | |med - m| ≤ |X ω - m|} := by
-    intro ω hω
-    simp only [mem_setOf_eq] at hω ⊢
-    calc |med - m| = -(med - m) := by rw [abs_of_neg (by linarith)]
-      _ = m - med := by ring
-      _ ≤ m - X ω := by linarith
-      _ = -(X ω - m) := by ring
-      _ ≤ |X ω - m| := neg_le_abs _
+      intro ω hω
+      simp only [mem_setOf_eq] at hω ⊢
+      calc |med - m| = -(med - m) := by rw [abs_of_neg (by linarith)]
+        _ = m - med := by ring
+        _ ≤ m - X ω := by linarith
+        _ = -(X ω - m) := by ring
+        _ ≤ |X ω - m| := neg_le_abs _
     have h_half_le : ENNReal.ofReal (1/2) ≤ μ {ω | |med - m| ≤ |X ω - m|} :=
       le_trans hmed.2 (measure_mono hsub)
     have h_lt : ENNReal.ofReal (2 * Real.exp (-(|med - m| ^ 2 / K ^ 2))) <
-      ENNReal.ofReal (1/2) := by
+        ENNReal.ofReal (1/2) := by
       rwa [ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0:ℝ) < 1/2)]
     exact not_lt.mpr (le_trans h_half_le htail_at) h_lt
 
-end SubGaussian
 
-namespace SubGaussian
+/--
+[median_close_to_center](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
+-/
+public abbrev SubGaussian.median_close_to_center := @_root_.median_close_to_center_path
+
 
 /--
 [mean_close_to_center](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
 -/
 @[path]
-lemma mean_close_to_center
+private lemma mean_close_to_center_path
   [MeasurableSpace Ω]
   {X : Ω → ℝ}
   {m K : ℝ}
@@ -158,9 +168,10 @@ lemma mean_close_to_center
   rw [h1]
   have h2 : |∫ ω, (X ω - m) ∂μ| ≤ ∫ ω, |X ω - m| ∂μ := by
     calc |∫ ω, (X ω - m) ∂μ|
-      = ‖∫ ω, (X ω - m) ∂μ‖ := (Real.norm_eq_abs _).symm
+        = ‖∫ ω, (X ω - m) ∂μ‖ := (Real.norm_eq_abs _).symm
       _ ≤ ∫ ω, ‖X ω - m‖ ∂μ := norm_integral_le_integral_norm _
       _ = ∫ ω, |X ω - m| ∂μ := by simp_rw [Real.norm_eq_abs]
+
   suffices h3 : ∫ ω, |X ω - m| ∂μ ≤ Real.sqrt Real.pi * K from le_trans h2 h3
   rw [integral_eq_lintegral_of_nonneg_ae
     (Filter.Eventually.of_forall (fun ω => abs_nonneg (X ω - m)))
@@ -168,13 +179,15 @@ lemma mean_close_to_center
   rw [lintegral_eq_lintegral_meas_le μ
     (Filter.Eventually.of_forall (fun ω => abs_nonneg (X ω - m)))
     hX_mble]
+
   have h_bound : ∫⁻ (t : ℝ) in Ioi 0, μ {a | t ≤ |X a - m|} ≤
-    ∫⁻ (t : ℝ) in Ioi 0, ENNReal.ofReal (2 * exp (-(t ^ 2 / K ^ 2))) := by
+      ∫⁻ (t : ℝ) in Ioi 0, ENNReal.ofReal (2 * exp (-(t ^ 2 / K ^ 2))) := by
     apply setLIntegral_mono_ae' measurableSet_Ioi
     exact Filter.Eventually.of_forall (fun t ht => by
       simp only [mem_Ioi] at ht; exact htail t (le_of_lt ht))
+
   have h_gauss : ∫⁻ (t : ℝ) in Ioi (0:ℝ), ENNReal.ofReal (2 * exp (-(t ^ 2 / K ^ 2))) =
-    ENNReal.ofReal (Real.sqrt Real.pi * K) := by
+      ENNReal.ofReal (Real.sqrt Real.pi * K) := by
     have hb : (0:ℝ) < 1 / K ^ 2 := by positivity
     have hf_nn : ∀ t : ℝ, 0 ≤ 2 * exp (-(t ^ 2 / K ^ 2)) := by
       intro t; exact mul_nonneg (by norm_num) (le_of_lt (exp_pos _))
@@ -194,21 +207,20 @@ lemma mean_close_to_center
     rw [Real.sqrt_mul (le_of_lt Real.pi_pos), Real.sqrt_sq (le_of_lt hK)]
     ring
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) (le_trans h_bound (le_of_eq h_gauss))
-end SubGaussian
-/-- Moment bound for sub-Gaussian random variables: $\mathbb{E}|X - m|^p \le (3K\sqrt{p})^p$
-for every $p \ge 1$. -/
-namespace SubGaussian
 open MeasureTheory ProbabilityTheory Real ENNReal MeasureTheory.Measure Set
 
-end SubGaussian
 
-namespace SubGaussian
+/--
+[mean_close_to_center](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
+-/
+public abbrev SubGaussian.mean_close_to_center := @_root_.mean_close_to_center_path
+
 
 /--
 [tail_recentering](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SubGaussian.lean)
 -/
 @[path]
-lemma tail_recentering
+private lemma tail_recentering_path
   [MeasurableSpace Ω]
   {X : Ω → ℝ}
   {m K : ℝ}
@@ -228,35 +240,38 @@ lemma tail_recentering
   have hc_le_quarter : c ≤ 1/4 := by
     rw [hc_def]
     calc Real.log 2 / (4 * (A ^ 2 + 1))
-      ≤ Real.log 2 / 4 := by
-        exact div_le_div_of_nonneg_left (by linarith) (by norm_num) (by nlinarith [sq_nonneg A])
+        ≤ Real.log 2 / 4 := by
+          exact div_le_div_of_nonneg_left (by linarith) (by norm_num) (by nlinarith [sq_nonneg A])
       _ ≤ 1 / 4 := by
-        exact div_le_div_of_nonneg_right (le_of_lt log2_lt_one) (by norm_num : (0:ℝ) ≤ 4)
+          exact div_le_div_of_nonneg_right (le_of_lt main) (by norm_num : (0:ℝ) ≤ 4)
+
   have hsmall_bound : ∀ t : ℝ, 0 ≤ t → t ≤ 2 * A * K →
-    c * t ^ 2 / K ^ 2 ≤ Real.log 2 := by
+      c * t ^ 2 / K ^ 2 ≤ Real.log 2 := by
     intro t _ ht_le
     have hK2 : (0:ℝ) < K ^ 2 := by positivity
     rw [div_le_iff₀ hK2]
     calc c * t ^ 2 ≤ c * (2 * A * K) ^ 2 := by
-      apply mul_le_mul_of_nonneg_left _ (le_of_lt hc_pos)
-      exact sq_le_sq' (by linarith) ht_le
+          apply mul_le_mul_of_nonneg_left _ (le_of_lt hc_pos)
+          exact sq_le_sq' (by linarith) ht_le
       _ = Real.log 2 / (4 * (A ^ 2 + 1)) * (4 * A ^ 2 * K ^ 2) := by rw [hc_def]; ring
       _ = Real.log 2 * (A ^ 2 / (A ^ 2 + 1)) * K ^ 2 := by
-        field_simp
+          field_simp
       _ ≤ Real.log 2 * 1 * K ^ 2 := by
-        gcongr
-        rw [div_le_one (by positivity : (0:ℝ) < A ^ 2 + 1)]
-        linarith
+          gcongr
+          rw [div_le_one (by positivity : (0:ℝ) < A ^ 2 + 1)]
+          linarith
       _ = Real.log 2 * K ^ 2 := by ring
   refine ⟨c, hc_pos, fun m' hm' t ht => ?_⟩
-  obtain hsmall | hlarge := le_or_gt t (2 * A * K)
+  rcases le_or_gt t (2 * A * K) with hsmall | hlarge
   ·
     calc μ {ω | t ≤ |X ω - m'|} ≤ μ Set.univ := measure_mono (subset_univ _)
       _ = 1 := measure_univ
       _ ≤ ENNReal.ofReal (2 * Real.exp (-(c * t ^ 2 / K ^ 2))) := by
-        rw [← ENNReal.ofReal_one]
-        exact ENNReal.ofReal_le_ofReal (one_le_two_mul_exp_neg (hsmall_bound t ht hsmall))
+          rw [← ENNReal.ofReal_one]
+          exact ENNReal.ofReal_le_ofReal (one_le_two_mul_exp_neg_path (hsmall_bound t ht hsmall))
   ·
+
+
     have hsub : {ω : Ω | t ≤ |X ω - m'|} ⊆ {ω : Ω | t / 2 ≤ |X ω - m|} := by
       intro ω hω
       simp only [mem_setOf_eq] at hω ⊢
@@ -268,26 +283,21 @@ lemma tail_recentering
         linarith
       have hAK : A * K < t / 2 := by linarith
       linarith
+
     have htail_half := htail (t / 2) (by linarith)
     calc μ {ω | t ≤ |X ω - m'|}
-      ≤ μ {ω | t / 2 ≤ |X ω - m|} := measure_mono hsub
+        ≤ μ {ω | t / 2 ≤ |X ω - m|} := measure_mono hsub
       _ ≤ ENNReal.ofReal (2 * Real.exp (-((t / 2) ^ 2 / K ^ 2))) := htail_half
       _ ≤ ENNReal.ofReal (2 * Real.exp (-(c * t ^ 2 / K ^ 2))) := by
-        apply ENNReal.ofReal_le_ofReal
-        apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 2)
-        apply Real.exp_le_exp.mpr
-        apply neg_le_neg
-        apply div_le_div_of_nonneg_right _ (by positivity : (0:ℝ) ≤ K ^ 2)
-        calc c * t ^ 2 ≤ (1/4) * t ^ 2 := by
-          exact mul_le_mul_of_nonneg_right hc_le_quarter (sq_nonneg t)
-          _ = (t / 2) ^ 2 := by ring
-/-- Lemma 9.4.20 (combined statement). For a $K$-sub-Gaussian tail bound about $m$:
-(i) any median is within $\sqrt{2 \log 2}\, K$ of $m$;
-(ii) the mean is within $\sqrt{\pi}\, K$ of $m$;
-(iii) the $L^p$ norm $\|X - m\|_{L^p}$ is bounded by $C K \sqrt{p}$;
-(iv) the tail bound persists when recentering to any nearby $m'$. -/
-
-end SubGaussian
+          apply ENNReal.ofReal_le_ofReal
+          apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 2)
+          apply Real.exp_le_exp.mpr
+          apply neg_le_neg
+          apply div_le_div_of_nonneg_right _ (by positivity : (0:ℝ) ≤ K ^ 2)
+          calc c * t ^ 2 ≤ (1/4) * t ^ 2 := by
+                exact mul_le_mul_of_nonneg_right hc_le_quarter (sq_nonneg t)
+            _ = (t / 2) ^ 2 := by ring
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.SteinerTriple
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.SteinerTriple
 open MeasureTheory Filter Topology Real Set
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [integral_log_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
 -/
 @[path]
-lemma integral_log_sq
+private lemma main :
 -- imply
   ∫ (t : ℝ) in (0:ℝ)..1, Real.log (t ^ 2) = -2 := by
 -- proof
@@ -21,11 +24,17 @@ lemma integral_log_sq
   rw [h1, intervalIntegral.integral_const_mul, integral_log_from_zero]
   simp [Real.log_one]
 
+
+/--
+[integral_log_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
+-/
+public abbrev integral_log_sq := @_root_.main
+
 /--
 [antitone_log_inv_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
 -/
 @[path]
-lemma antitone_log_inv_add_sq
+private lemma antitone_log_inv_add_sq_path
   {t : ℝ} :
 -- imply
   Antitone (fun n : ℕ => Real.log (1/(↑n + 4 : ℝ) + t ^ 2)) := by
@@ -36,11 +45,17 @@ lemma antitone_log_inv_add_sq
   have hm_pos : (0 : ℝ) < ↑m + 4 := by positivity
   linarith [div_le_div_of_nonneg_left (by linarith : (0:ℝ) ≤ 1) hm_pos h]
 
+
+/--
+[antitone_log_inv_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
+-/
+public abbrev antitone_log_inv_add_sq := @_root_.antitone_log_inv_add_sq_path
+
 /--
 [tendsto_log_inv_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
 -/
 @[path]
-lemma tendsto_log_inv_add_sq
+private lemma tendsto_log_inv_add_sq_path
   {t : ℝ}
 -- given
   (ht : t ≠ 0) :
@@ -56,11 +71,17 @@ lemma tendsto_log_inv_add_sq
     simpa using h2.add (tendsto_const_nhds (x := t^2))
   · exact pow_ne_zero 2 ht
 
+
+/--
+[tendsto_log_inv_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
+-/
+public abbrev tendsto_log_inv_add_sq := @_root_.tendsto_log_inv_add_sq_path
+
 /--
 [integrableOn_log_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
 -/
 @[path]
-lemma integrableOn_log_sq
+private lemma integrableOn_log_sq_path :
 -- imply
   IntegrableOn (fun t : ℝ => Real.log (t ^ 2)) (Ioc 0 1) volume := by
 -- proof
@@ -73,11 +94,17 @@ lemma integrableOn_log_sq
       intervalIntegral.integral_const_mul _ _]
     rw [integral_log_from_zero]; simp [Real.log_one])
 
+
+/--
+[integrableOn_log_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
+-/
+public abbrev integrableOn_log_sq := @_root_.integrableOn_log_sq_path
+
 /--
 [integrableOn_log_inv_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
 -/
 @[path]
-lemma integrableOn_log_inv_add_sq
+private lemma integrableOn_log_inv_add_sq_path
   {n : ℕ} :
 -- imply
   IntegrableOn (fun t => Real.log (1/(↑n + 4 : ℝ) + t ^ 2)) (Ioc 0 1) volume := by
@@ -88,28 +115,40 @@ lemma integrableOn_log_inv_add_sq
   · exact continuousOn_const.add (continuous_pow 2).continuousOn
   · intro x _; positivity
 
+
+/--
+[integrableOn_log_inv_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
+-/
+public abbrev integrableOn_log_inv_add_sq := @_root_.integrableOn_log_inv_add_sq_path
+
 /--
 [tendsto_integral_log_inv_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
 -/
 @[path]
-lemma tendsto_integral_log_inv_add_sq
+private lemma tendsto_integral_log_inv_add_sq_path :
 -- imply
   Tendsto (fun n : ℕ => ∫ (t : ℝ) in (0:ℝ)..1, Real.log (1/(↑n + 4 : ℝ) + t ^ 2)) atTop (nhds (-2)) := by
 -- proof
-  rw [← integral_log_sq]
+  rw [← main]
   simp_rw [intervalIntegral.integral_of_le (by linarith : (0:ℝ) ≤ 1)]
   apply integral_tendsto_of_tendsto_of_antitone
-  · exact fun n => (integrableOn_log_inv_add_sq n).integrable
-  · exact integrableOn_log_sq.integrable
-  · exact ae_of_all _ (fun t => antitone_log_inv_add_sq t)
+  · exact fun n => (integrableOn_log_inv_add_sq_path (n := n)).integrable
+  · exact integrableOn_log_sq_path.integrable
+  · exact ae_of_all _ (fun t => antitone_log_inv_add_sq_path (t := t))
   · rw [ae_restrict_iff' measurableSet_Ioc]
-    exact ae_of_all _ (fun t ht => tendsto_log_inv_add_sq (ne_of_gt ht.1))
+    exact ae_of_all _ (fun t ht => tendsto_log_inv_add_sq_path (ne_of_gt ht.1))
+
+
+/--
+[tendsto_integral_log_inv_add_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
+-/
+public abbrev tendsto_integral_log_inv_add_sq := @_root_.tendsto_integral_log_inv_add_sq_path
 
 /--
 [integral_log_one_add_mul_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/SteinerTriple.lean)
 -/
 @[path]
-lemma integral_log_one_add_mul_sq
+private lemma integral_log_one_add_mul_sq_path
   {c : ℝ}
 -- given
   (hc : 0 < c) :
@@ -129,8 +168,7 @@ lemma integral_log_one_add_mul_sq
     apply ContinuousOn.log
     · exact continuousOn_const.add (continuous_pow 2).continuousOn
     · intro x _; positivity
-/-- Entropy upper bound on Steiner triple systems: for $n \ge 4$,
-$\log |\mathrm{STS}(n)| \le \tfrac{n(n-1)}{6} \int_0^1 \log(1 + (n-3) t^2) \, dt$. -/
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,6 +1,6 @@
 import Lemma.Rat.Div.eq.Mul_Inv
 import Lemma.Rat.LtInv_0.is.Lt_0
-import Lemma.Int.Gt0Mul.of.Gt_0.Lt_0
+import Lemma.Int.LtMul.Lt_0.Gt_0
 open Int Rat
 
 
@@ -15,7 +15,7 @@ private lemma main
   x / y < 0 := by
 -- proof
   have h₁ := LtInv_0.of.Lt_0 h₁
-  have := Gt0Mul.of.Gt_0.Lt_0 h₀ h₁
+  have := LtMul.Lt_0.Gt_0 h₀ h₁
   rwa [Mul_Inv.eq.Div] at this
 
 

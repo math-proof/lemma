@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCoverageExchange.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferQuadrangle.Part2
 open Finset
 open scoped symmDiff
 

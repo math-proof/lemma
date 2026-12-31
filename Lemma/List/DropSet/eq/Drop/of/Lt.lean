@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.DropAppend.eq.Drop.of.LeLength
 public import Lemma.List.DropCons.eq.Drop_Sub_1.of.Gt_0
 public import Lemma.List.LengthSet.eq.Length
-public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+public import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
 public import Lemma.Nat.EqAdd_Sub.of.Ge
 public import Lemma.Nat.EqMin.of.Le
 public import Lemma.Nat.Sub_Add.eq.SubSub
@@ -21,7 +21,7 @@ private lemma main
   (s.set i a).drop j = s.drop j := by
 -- proof
   if h_j : j ≤ s.length then
-    rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by omega)]
+    rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by omega)]
     rw [DropAppend.eq.Drop.of.LeLength]
     ·
       rw [DropCons.eq.Drop_Sub_1.of.Gt_0]

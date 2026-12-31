@@ -1,5 +1,5 @@
 import Def.Data.List.Range
-import Lemma.Int.EqToNat_0.of.Lt_0
+import Lemma.Int.EqToNat_0.Lt_0
 open Int
 
 
@@ -51,7 +51,7 @@ private lemma main
       simp only [Int.sign_one, abs_one, mul_one]
       ring_nf
       by_cases hn : b - a < 0
-      · exact EqToNat_0.of.Lt_0 (by omega : (b - a) / 1 < 0)
+      · exact EqToNat_0.Lt_0 (by omega : (b - a) / 1 < 0)
       · have heq : b - a = 0 := by omega
         rw [heq]
         rfl

@@ -16,7 +16,7 @@ private lemma main
 -- imply
   ∃ C, ∀ t, specific_angular_momentum ρ θ t = C := by
 -- proof
-  have hfun : specific_angular_momentum ρ θ = (ρ * ρ) * deriv θ := by
+  have hfun : specific_angular_momentum ρ θ = ρ * ρ * deriv θ := by
     ext s
     simp [specific_angular_momentum, pow_two, Pi.mul_apply]
   refine ⟨specific_angular_momentum ρ θ 0, fun t => ?_⟩

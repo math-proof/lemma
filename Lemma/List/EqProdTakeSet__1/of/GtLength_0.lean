@@ -1,4 +1,4 @@
-import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.List.EqGetSet.of.GtLength
 open List
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   ((s.set 0 a).take 1).prod = a := by
 -- proof
-  rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by grind)]
+  rw [ProdTake_1.eq.Get_0.GtLength_0 (by grind)]
   rw [EqGetSet.of.GtLength h]
 
 

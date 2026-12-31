@@ -1,5 +1,5 @@
 module
-public import Lemma.List.EqEraseIdx.of.LeLength
+public import Lemma.List.EqEraseIdx.LeLength
 public import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
 public import Lemma.List.DropAppend.eq.Drop.of.LeLength
 public import Lemma.List.LengthTake.eq.Min_Length
@@ -35,7 +35,7 @@ private lemma main
       apply Ge_Min.of.Ge h
   else
     simp at h_i
-    rw [EqEraseIdx.of.LeLength h_i]
+    rw [EqEraseIdx.LeLength h_i]
     repeat rw [EqDrop.LeLength (by linarith)]
 
 

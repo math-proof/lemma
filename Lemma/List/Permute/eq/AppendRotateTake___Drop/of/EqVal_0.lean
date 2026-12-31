@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0
+public import Lemma.List.Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0
 public import Lemma.Nat.Gt_0
 public import Lemma.Fin.Eq_Fin
 open List Nat Fin
@@ -17,7 +17,7 @@ private lemma main
 -- imply
   s.permute i d = (s.take (d + 1)).rotate 1 ++ s.drop (d + 1) := by
 -- proof
-  rw [← Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+  rw [← Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
   have h_mk := Eq_Fin i
   simp [h] at h_mk
   rw [h_mk]

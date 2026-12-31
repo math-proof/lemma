@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Analysis.LaplaceTransform.Basic
+
+
 open MeasureTheory Set Real Filter Topology Asymptotics
 -- open-positive-ray (piecewise continuity on `ℝ_{>0}`) wording does not control the
 
@@ -52,8 +54,7 @@ private lemma integrableOn_mul_exp_neg_Ioi' {r : ℝ} (hr : 0 < r) :
 [laplaceConvergent_of_norm_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/LaplaceTransform/ExponentialBound.lean)
 -/
 @[path]
-lemma laplaceConvergent_of_norm_le_exp
-  [NormedAddCommGroup E] [NormedSpace ℂ E]
+private lemma laplaceConvergent_of_norm_le_exp
   {f : ℝ → E}
   {a C : ℝ}
   {s : ℂ}
@@ -106,7 +107,7 @@ lemma laplaceConvergent_of_norm_le_exp
 [laplaceConvergent_of_isBigO_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/LaplaceTransform/ExponentialBound.lean)
 -/
 @[path]
-lemma laplaceConvergent_of_isBigO_exp
+private lemma laplaceConvergent_of_isBigO_exp
   [NormedAddCommGroup E] [NormedSpace ℂ E]
   {f : ℝ → E}
   {a : ℝ}
@@ -161,8 +162,8 @@ lemma laplaceConvergent_of_isBigO_exp
 [differentiableOn_laplace_of_norm_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/LaplaceTransform/ExponentialBound.lean)
 -/
 @[path]
-lemma differentiableOn_laplace_of_norm_le_exp
-  [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+private lemma differentiableOn_laplace_of_norm_le_exp
+  [CompleteSpace E]
   {f : ℝ → E}
   {a C : ℝ}
 -- given
@@ -206,8 +207,8 @@ lemma differentiableOn_laplace_of_norm_le_exp
     exact hexp.smul hf
   have hF_int : Integrable
     (fun t : ℝ => Complex.exp (-s₀ * (t : ℂ)) • f t) μ := by
-    have hconv := laplaceConvergent_of_norm_le_exp f a C hf hC hbound
-      (show a < s₀.re from hs₀)
+    have hconv := laplaceConvergent_of_norm_le_exp (f := f) (a := a) (C := C) (s := s₀)
+      hf hC hbound (show a < s₀.re from hs₀)
     unfold LaplaceConvergent at hconv
     rwa [hμ_def]
   have hmeas_deriv : AEStronglyMeasurable
@@ -219,7 +220,7 @@ lemma differentiableOn_laplace_of_norm_le_exp
       apply Continuous.mul
       · exact Complex.continuous_ofReal.neg
       · exact Complex.continuous_exp.comp
-        (continuous_const.mul Complex.continuous_ofReal)
+          (continuous_const.mul Complex.continuous_ofReal)
     rw [hμ_def]
     exact hcont.aestronglyMeasurable.smul hf
   have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le
@@ -249,13 +250,14 @@ lemma differentiableOn_laplace_of_norm_le_exp
     have hht : ‖f t‖ ≤ C * Real.exp (a * t) := hbound t (le_of_lt ht)
     have hb : b ≤ z.re := hball_re z hz
     calc |t| * Real.exp (-z.re * t) * ‖f t‖
-      ≤ |t| * Real.exp (-b * t) * ‖f t‖ := by
-        apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-        exact mul_le_mul_of_nonneg_left
-          (Real.exp_le_exp_of_le
-            (mul_le_mul_of_nonneg_right (neg_le_neg hb)
-              (le_of_lt ht)))
-          (abs_nonneg t)
+      ≤ |t| * Real.exp (-b * t) * ‖f t‖ :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left
+            (Real.exp_le_exp_of_le
+              (mul_le_mul_of_nonneg_right (neg_le_neg hb)
+                (le_of_lt ht)))
+            (abs_nonneg t))
+          (norm_nonneg _)
       _ ≤ |t| * Real.exp (-b * t) * (C * Real.exp (a * t)) := by
         apply mul_le_mul_of_nonneg_left hht
         exact mul_nonneg (abs_nonneg t) (Real.exp_nonneg _)
@@ -293,8 +295,8 @@ lemma differentiableOn_laplace_of_norm_le_exp
 [differentiableOn_laplace_of_isBigO_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/LaplaceTransform/ExponentialBound.lean)
 -/
 @[path]
-lemma differentiableOn_laplace_of_isBigO_exp
-  [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+private lemma differentiableOn_laplace_of_isBigO_exp
+  [CompleteSpace E]
   {f : ℝ → E}
   {a : ℝ}
 -- given
@@ -340,7 +342,7 @@ lemma differentiableOn_laplace_of_isBigO_exp
     exact hexp.smul hfIoi.aestronglyMeasurable
   have hF_int : Integrable
     (fun t : ℝ => Complex.exp (-s₀ * (t : ℂ)) • f t) μ := by
-    have hconv := laplaceConvergent_of_isBigO_exp f a hf hO
+    have hconv := laplaceConvergent_of_isBigO_exp (f := f) (a := a) (s := s₀) hf hO
       (show a < s₀.re from hs₀)
     unfold LaplaceConvergent at hconv
     rwa [hμ_def]
@@ -353,7 +355,7 @@ lemma differentiableOn_laplace_of_isBigO_exp
       apply Continuous.mul
       · exact Complex.continuous_ofReal.neg
       · exact Complex.continuous_exp.comp
-        (continuous_const.mul Complex.continuous_ofReal)
+          (continuous_const.mul Complex.continuous_ofReal)
     rw [hμ_def]
     exact hcont.aestronglyMeasurable.smul hfIoi.aestronglyMeasurable
   have hB_loc : LocallyIntegrableOn
@@ -441,5 +443,11 @@ lemma differentiableOn_laplace_of_isBigO_exp
     rwa [heq] at h2
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

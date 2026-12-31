@@ -70,7 +70,7 @@ def IsTemperedFundamentalSolution (P : MvPolynomial (Fin n) ℂ)
   constCoeffDiffOp n P E = TemperedDistribution.delta (0 : EuclideanSpace ℝ (Fin n))
 
 
-/-- **Theorem 11.4 (Melrose).** Every nonzero constant-coefficient differential
+/- **Theorem 11.4 (Melrose).** Every nonzero constant-coefficient differential
 operator `P(D)` admits a tempered fundamental solution. -/
 
 section SingularSupport

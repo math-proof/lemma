@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
 public import Theorem.StatisticalMechanics.Code.Sharpness.GhostCurrentRep
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part5

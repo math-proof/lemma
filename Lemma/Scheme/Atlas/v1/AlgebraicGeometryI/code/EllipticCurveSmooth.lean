@@ -1,33 +1,32 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.EllipticCurveSmooth.Part2
+
+
 open Polynomial EllipticCurveSmooth
 open scoped Polynomial.Bivariate
 
 
-namespace EllipticCurveSmooth
 
 /--
 [weierstrass_irreducible_via_mathlib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
 -/
 @[path]
-lemma weierstrass_irreducible_via_mathlib
+private lemma weierstrass_irreducible_via_mathlib
   [Field k]
   {a b : k} :
 -- imply
   Irreducible (weierstrass a b) := by
 -- proof
-  rwa [weierstrass_eq_polynomial]
+  exact EllipticCurveSmooth.weierstrass_irreducible a b
 
-end EllipticCurveSmooth
 
-namespace EllipticCurveSmooth
 
 /--
 [shortWeierstrass_disc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
 -/
 @[path]
-lemma shortWeierstrass_disc
+private lemma shortWeierstrass_disc
   [Field k]
   {a b : k} :
 -- imply
@@ -37,15 +36,13 @@ lemma shortWeierstrass_disc
     WeierstrassCurve.b₆, WeierstrassCurve.b₈]
   ring
 
-end EllipticCurveSmooth
 
-namespace EllipticCurveSmooth
 
 /--
 [shortWeierstrass_disc_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
 -/
 @[path]
-lemma shortWeierstrass_disc_ne_zero
+private lemma shortWeierstrass_disc_ne_zero
   [Field k]
   {a b : k}
 -- given
@@ -63,15 +60,13 @@ lemma shortWeierstrass_disc_ne_zero
     exact pow_eq_zero_iff (by norm_num : 4 ≠ 0) |>.mp h
   exact mul_ne_zero (neg_ne_zero.mpr h16) hdisc
 
-end EllipticCurveSmooth
 
-namespace EllipticCurveSmooth
 
 /--
 [shortWeierstrass_equation_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
 -/
 @[path]
-lemma shortWeierstrass_equation_iff
+private lemma shortWeierstrass_equation_iff
   [Field k]
   {a b x₀ y₀ : k} :
 -- imply
@@ -80,15 +75,13 @@ lemma shortWeierstrass_equation_iff
   rw [WeierstrassCurve.Affine.equation_iff]
   simp [shortWeierstrass]
 
-end EllipticCurveSmooth
 
-namespace EllipticCurveSmooth
 
 /--
 [weierstrass_jacobian_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
 -/
 @[path]
-lemma weierstrass_jacobian_smooth
+private lemma weierstrass_jacobian_smooth
   [Field k]
   {a b : k}
   {x₀ y₀ : k}
@@ -106,15 +99,13 @@ lemma weierstrass_jacobian_smooth
   have hb : b = 2 * x₀ ^ 3 := by rw [ha] at hcurve; linear_combination -hcurve
   exact hdisc (by rw [ha, hb]; ring)
 
-end EllipticCurveSmooth
 
-namespace EllipticCurveSmooth
 
 /--
 [weierstrass_smooth_at_point](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
 -/
 @[path]
-lemma weierstrass_smooth_at_point
+private lemma weierstrass_smooth_at_point
   [Field k]
   {a b : k}
   {x₀ y₀ : k}
@@ -127,17 +118,16 @@ lemma weierstrass_smooth_at_point
 -- proof
   by_contra h
   push Not at h
-  exact weierstrass_jacobian_smooth a b hchar2 hdisc x₀ y₀ hcurve ⟨h.1, h.2⟩
+  exact weierstrass_jacobian_smooth (a := a) (b := b) (x₀ := x₀) (y₀ := y₀)
+    hchar2 hdisc hcurve ⟨h.1, h.2⟩
 
-end EllipticCurveSmooth
 
-namespace EllipticCurveSmooth
 
 /--
 [shortWeierstrass_nonsingular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
 -/
 @[path]
-lemma shortWeierstrass_nonsingular
+private lemma shortWeierstrass_nonsingular
   [Field k]
   {a b : k}
   {x₀ y₀ : k}
@@ -149,19 +139,17 @@ lemma shortWeierstrass_nonsingular
   (shortWeierstrass a b).toAffine.Nonsingular x₀ y₀ := by
 -- proof
   have heq : (shortWeierstrass a b).toAffine.Equation x₀ y₀ :=
-    (shortWeierstrass_equation_iff a b x₀ y₀).mpr hcurve
+    (shortWeierstrass_equation_iff (a := a) (b := b) (x₀ := x₀) (y₀ := y₀)).mpr hcurve
   exact (WeierstrassCurve.Affine.equation_iff_nonsingular_of_Δ_ne_zero
-    (shortWeierstrass_disc_ne_zero a b hchar2 hdisc)).mp heq
+    (shortWeierstrass_disc_ne_zero (a := a) (b := b) hchar2 hdisc)).mp heq
 
-end EllipticCurveSmooth
 
-namespace EllipticCurveSmooth
 
 /--
 [shortWeierstrass_nonsingular_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
 -/
 @[path]
-lemma shortWeierstrass_nonsingular_iff
+private lemma shortWeierstrass_nonsingular_iff
   [Field k]
   {a b x₀ y₀ : k} :
 -- imply
@@ -170,7 +158,6 @@ lemma shortWeierstrass_nonsingular_iff
   rw [WeierstrassCurve.Affine.nonsingular_iff']
   simp [shortWeierstrass]
 
-end EllipticCurveSmooth
 
 /--
 [weierstrass_eq_polynomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/EllipticCurveSmooth.lean)
@@ -234,4 +221,8 @@ private lemma weierstrass_irreducible_eq
   apply EllipticCurveSmooth.weierstrass_irreducible a b
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

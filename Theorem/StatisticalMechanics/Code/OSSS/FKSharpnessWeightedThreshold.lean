@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedThreshold
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedIntegration.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.BetaThresholdBound
 public import Theorem.StatisticalMechanics.Code.OSSS.BetaCMatch.Part2

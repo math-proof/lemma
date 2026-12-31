@@ -29,7 +29,7 @@ private lemma main
       apply SEq_Cast.of.SEq.Eq
       ·
         simp [h_1]
-        erw [Permute__Neg.of.Le (i := ⟨0, by grind⟩) (by grind)]
+        erw [Permute.Le (i := ⟨0, by grind⟩) (by grind)]
         simp
       ·
         symm
@@ -91,7 +91,7 @@ private lemma ndarray
       apply SEq_Cast.of.SEq.Eq
       ·
         simp [h_1]
-        erw [Permute__Neg.of.Le (i := ⟨0, by grind⟩) (by grind)]
+        erw [Permute.Le (i := ⟨0, by grind⟩) (by grind)]
         simp
       ·
         symm

@@ -1,4 +1,4 @@
-import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
+import Lemma.List.ProdSet.eq.MulProd_Mul_ProdDrop_Add_1.GtLength
 import Lemma.Nat.Dvd_Mul
 open List Nat
 
@@ -13,8 +13,8 @@ private lemma main
 -- imply
   a ∣ (s.set i a).prod := by
 -- proof
-  rw [ProdSet.eq.MulProd_Mul_Prod.of.GtLength h]
-  apply Dvd_Mul.of.Dvd
+  rw [ProdSet.eq.MulProd_Mul_ProdDrop_Add_1.GtLength h]
+  apply Dvd_Mul.Dvd
   apply Dvd_Mul.left
 
 

@@ -1,5 +1,5 @@
 module
-public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Gt
+public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.Gt
 public import Lemma.Nat.Gt.is.Ge.et.Ne
 public import Lemma.Nat.LtSubS.of.Lt.Le
 open List Nat
@@ -25,7 +25,7 @@ private lemma main
       <;> rw [EqMin.of.Le h_i]
       simp
     else
-      apply InsertIdx.eq.Append_InsertIdxDrop.of.Gt ∘ Gt.of.Ge.et.Ne h
+      apply InsertIdx.eq.Append_InsertIdxDrop.Gt ∘ Gt.of.Ge.et.Ne h
       assumption
   else
     rw [EqInsertIdx.of.LtLength (by omega)]

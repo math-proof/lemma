@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part6
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part7
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaComponentReflection.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part6
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part7
@@ -33,10 +38,7 @@ theorem lpReplicaCollisionLeftCopyEmbedding_ends
         (lpReplicaCollisionLeftCopyEmbedding G sites a b c) =
       StatMech.Sharpness.FluxEdgeCopy.endsM
         (lpReplicaCurrentGraph G sites) a c := by
-  rcases c with ⟨e, k⟩
-  simp [lpReplicaCollisionLeftCopyEmbedding,
-    StatMech.Sharpness.FluxEdgeCopy.endsM,
-    lpReplicaCollisionCopyEquiv]
+  rfl
 
 theorem lpReplicaCollisionRightCopyEmbedding_ends
     (G : SimpleGraph V) (sites : I -> V)
@@ -50,11 +52,7 @@ theorem lpReplicaCollisionRightCopyEmbedding_ends
       Sym2.map lpReplicaCurrentReflect
         (StatMech.Sharpness.FluxEdgeCopy.endsM
           (lpReplicaCurrentGraph G sites) b c) := by
-  rcases c with ⟨e, k⟩
-  simp [lpReplicaCollisionRightCopyEmbedding,
-    StatMech.Sharpness.FluxEdgeCopy.endsM,
-    lpReplicaCollisionCopyEquiv,
-    lpReplicaReflectCopyEquiv]
+  rfl
 
 theorem randomCurrent_sources_map_embedding
     {K L W : Type*} [Fintype W] [DecidableEq W]

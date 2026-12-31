@@ -4,13 +4,16 @@ import Def.v1.Atlas.RealAnalysis.code.ContinuousFunctions.Limits
 open Filter Topology Set ContinuousFunctions
 
 
-namespace ContinuousFunctions
+open ContinuousFunctions
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [cluster_point_iff_acc_point](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/Limits.lean)
 -/
 @[path]
-lemma cluster_point_iff_acc_point
+private lemma cluster_point_iff_acc_point
   {S : Set ℝ}
   {x : ℝ} :
 -- imply
@@ -32,15 +35,12 @@ lemma cluster_point_iff_acc_point
     rw [Real.dist_eq] at this
     linarith [abs_sub_comm y x]
 
-end ContinuousFunctions
-
-namespace ContinuousFunctions
 
 /--
 [function_limit_iff_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/Limits.lean)
 -/
 @[path]
-lemma function_limit_iff_tendsto
+private lemma function_limit_iff_tendsto
   {f : ℝ → ℝ}
   {S : Set ℝ}
   {c L : ℝ} :
@@ -65,15 +65,12 @@ lemma function_limit_iff_tendsto
     have := hfx hxmem hdist'
     rwa [Real.dist_eq] at this
 
-end ContinuousFunctions
-
-namespace ContinuousFunctions
 
 /--
 [function_limit_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/ContinuousFunctions/Limits.lean)
 -/
 @[path]
-lemma function_limit_unique
+private lemma function_limit_unique
   {f : ℝ → ℝ}
   {S : Set ℝ}
   {c L₁ L₂ : ℝ}
@@ -87,10 +84,8 @@ lemma function_limit_unique
   have hne : (nhdsWithin c (S \ {c})).NeBot := by
     rwa [← accPt_principal_iff_nhdsWithin, ← cluster_point_iff_acc_point]
   exact tendsto_nhds_unique
-    ((function_limit_iff_tendsto f S c L₁).mp hL₁)
-    ((function_limit_iff_tendsto f S c L₂).mp hL₂)
-
-end ContinuousFunctions
+    ((function_limit_iff_tendsto (f := f) (S := S) (c := c) (L := L₁)).mp hL₁)
+    ((function_limit_iff_tendsto (f := f) (S := S) (c := c) (L := L₂)).mp hL₂)
 
 
 -- created on 2026-10-23

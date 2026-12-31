@@ -3,7 +3,9 @@ public import Mathlib
 public import Abbrev.Analysis.Section_3_1_api
 public import Abbrev.Analysis.Section_3_2_api
 public import Theorem.Analysis.Section_3_4.Part8
-public import Abbrev.Analysis.Section_3_5.Part5
+public import Abbrev.Set.SimeqProdS.Set.Set
+public import Abbrev.Set.SimeqIProd_Pi_Fun.Function_Set
+public import Abbrev.Set.Set.Nat
 
 
 public section

@@ -190,7 +190,7 @@ public import Lemma.Fin.RothMvVanishesBelowNeg
 public import Lemma.Real.All_LeAndAntitoneAndAll_Le_MulAndAll_LePowAndSum.le.Mul2AndAll_LePowRpow.of.GeMul_2.LeMul_1.Gt_0.Le.Gt_0.All_LtPow.Monotone.All_Ge_2
 public import Lemma.Fin.RothKronecker.eq.Sum_Monomial
 public import Lemma.Fin.RothMvL1Mul.le.MulRothSMvL1
-public import Lemma.MvPolynomial.AbsCoeffRothTranslate.le.MulMulPow4SumRothMvL1Prod_PowMax.of.RothMvIndex
+public import Lemma.MvPolynomial.AbsCoeffRothTranslate.le.MulMulPow4_RothMvL1_Prod_PowMax_Abs.RothMvIndex.MvPolynomialFin_Int
 public import Lemma.Matrix.RothMvL1Det.le.MulFactorial_Pow.All_LeRothMvL1
 public import Lemma.Polynomial.IsPrimitivePow.of.IsPrimitive
 public import Lemma.Polynomial.Eval_LastCasesRothMvHasse_RothLastIndex.eq.MulEvalRothMvHasseEvalHasseDeriv.of.RothMvIndex.EqRothLastEquiv_MulCMapC
@@ -248,7 +248,7 @@ public import Lemma.Polynomial.Eval_MapRothIntPolynomialAlgebraMap.eq.Zero
 public import Lemma.Real.AbsSub.le.RpowDivNeg.of.LtAbsSub_Div1RpowDen.Le_PowDen.Gt_0.Ge_0.Gt_0
 public import Lemma.Polynomial.DvdPowSubXC.of.All_EqEvalHasseDeriv_0
 public import Lemma.Fin.CardRothLowIndex.lt.CardRothBox.of.Lt_MulMul4Square.Gt_0.Gt_0.All_Gt_0
-public import Lemma.Real.Abs.le.AddAbs1.of.LtAbsSub_Div1RpowDen.Gt_0
+public import Lemma.Real.Abs.le.AddAbs_1.LtAbs_Div1RpowDen.Lt0
 public import Theorem.MvPolynomial.All_RightarrowLe_Eval₂AlgebraMap__Fun__EqRothMvHasse__0.of.LtMulRothDenProduct__MulMulPow8Sum__RothMvL1_Prod_PowMax__Rpow_Add_Mul_Sub.All_RightarrowLe__Any_AndLe__Dvd_RothClearEval.All_LeProd_PowAbs_Rpow_MulNeg_RothMvWeight.Lt.Le.All_Lt
 public import Lemma.MvPolynomial.RothMvHasse_Sum.eq.Sum_RothMvHasse.Function_MvPolynomialFin.RothMvIndex
 public import Lemma.Nat.RothLastIndex.eq.AddRothSLastIndex.of.RothMvIndex

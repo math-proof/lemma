@@ -1,7 +1,7 @@
-import Lemma.Int.GtNeg_0.of.Lt_0
+import Lemma.Int.GtNeg_0.Lt_0
 import Lemma.Rat.LtDivS.of.Lt.Gt_0
 import Lemma.Rat.Div_Neg.eq.NegDiv
-import Lemma.Int.Lt.of.GtNegS
+import Lemma.Int.Lt.GtNegS
 open Rat Int
 
 
@@ -15,10 +15,10 @@ private lemma main
 -- imply
   a / x < b / x := by
 -- proof
-  have h₁ := GtNeg_0.of.Lt_0 h₁
+  have h₁ := GtNeg_0.Lt_0 h₁
   have := GtDivS.of.Gt.Gt_0 h₀ h₁
   repeat rw [Div_Neg.eq.NegDiv] at this
-  exact Lt.of.GtNegS this
+  exact Lt.GtNegS this
 
 
 -- created on 2025-03-29

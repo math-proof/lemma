@@ -1,10 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+
+
 open PowerSeries
 open scoped PowerSeries.WithPiTopology
 
 
-namespace MetaMathlibExt
 
 /--
 [amp_coeff_genFun_indicator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -17,9 +18,7 @@ private lemma amp_coeff_genFun_indicator (q : ℕ → ℕ → Prop) [DecidableRe
   simp_rw [Nat.Partition.coeff_genFun, Finsupp.prod, Finset.prod_boole]
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_ncard_setOf_eq_card_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -33,9 +32,7 @@ private lemma amp_ncard_setOf_eq_card_filter (n : ℕ) (P : Nat.Partition n → 
   ext p
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_odd_imp_iff_even_or](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -52,9 +49,7 @@ private lemma amp_odd_imp_iff_even_or (s c : ℕ) :
     · exact (Nat.not_even_iff_odd.mpr hodd heven).elim
     · exact hle
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_geom_ne_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -72,9 +67,7 @@ private lemma amp_geom_ne_one (d : ℕ) (hd : d ≠ 0) :
     (PowerSeries.WithPiTopology.continuous_coeff ℤ d)] at hc
   simp [PowerSeries.coeff_X_pow, hd] at hc
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_hasProd_even_counts](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -116,9 +109,7 @@ private lemma amp_hasProd_even_counts : HasProd
       ring)).mp
   simpa [f] using Nat.Partition.hasProd_powerSeriesMk_card_restricted ℤ Even
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_lhs_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -182,9 +173,7 @@ private lemma amp_lhs_factor (s i : ℕ) (hs : Odd s) (hi : i ≠ 0) :
   rw [hevenF, hevenY, show F 0 = 1 by simp [F]]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_continuous_expand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -201,9 +190,7 @@ private lemma amp_continuous_expand (s : ℕ) (hs : s ≠ 0) :
     (PowerSeries.WithPiTopology.continuous_coeff ℤ (n / s)).tendsto f
   · simp [PowerSeries.coeff_expand, h]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_hasProd_scaled_distinct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -224,9 +211,7 @@ private lemma amp_hasProd_scaled_distinct (s : ℕ) (hs : s ≠ 0) :
   rw [mul_comm (i + 1) s]
   rw [pow_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_hasProd_scaled_odds](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -245,9 +230,9 @@ private lemma amp_hasProd_scaled_odds (s : ℕ) (hs : s ≠ 0) :
   split_ifs with hi
   · rw [map_one]
   · have hsum : Summable (fun j : ℕ ↦ (X : ℤ⟦X⟧) ^ ((i + 1) * j)) := by
-    simpa only [pow_mul] using
-      (PowerSeries.WithPiTopology.summable_pow_of_constantCoeff_eq_zero
-        (f := (X : ℤ⟦X⟧) ^ (i + 1)) (by simp))
+      simpa only [pow_mul] using
+        (PowerSeries.WithPiTopology.summable_pow_of_constantCoeff_eq_zero
+          (f := (X : ℤ⟦X⟧) ^ (i + 1)) (by simp))
     rw [hsum.map_tsum (PowerSeries.expand s hs) (amp_continuous_expand s hs)]
     apply tsum_congr
     intro j
@@ -255,9 +240,7 @@ private lemma amp_hasProd_scaled_odds (s : ℕ) (hs : s ≠ 0) :
     congr 1
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_hasProd_odd_multiples](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -322,9 +305,7 @@ private lemma amp_hasProd_odd_multiples (s : ℕ) (hs : Odd s) : HasProd
       rw [hidx])).mpr
   simpa [g] using amp_hasProd_scaled_odds s hs0
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_oddMultiple_iff_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -355,9 +336,7 @@ private lemma amp_oddMultiple_iff_mod (s m : ℕ) (hs : Odd s) :
     · rw [hm]
       simp [hs0]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_odd_imp_mod_iff_even_or](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -374,9 +353,7 @@ private lemma amp_odd_imp_mod_iff_even_or (s m : ℕ) (hs : Odd s) :
     · exact (Nat.not_even_iff_odd.mpr hodd heven).elim
     · exact (amp_oddMultiple_iff_mod s m hs).mp hmultiple
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_scaled_euler](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -392,9 +369,7 @@ private lemma amp_scaled_euler (s : ℕ) (hs : s ≠ 0) :
     (Nat.Partition.powerSeriesMk_card_restricted_eq_powerSeriesMk_card_countRestricted ℤ
       (by norm_num : 0 < 2)).symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [amp_genFun_eq_restricted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
@@ -447,10 +422,10 @@ private lemma amp_genFun_eq_restricted (s : ℕ) (hs : Odd s) :
     funext i
     by_cases he : Even (i + 1)
     · have hnq : ¬(s ∣ i + 1 ∧ Odd ((i + 1) / s)) := by
-      rintro ⟨hdiv, hodd⟩
-      apply Nat.not_even_iff_odd.mpr ?_ he
-      rw [← Nat.div_mul_cancel hdiv]
-      exact hodd.mul hs
+        rintro ⟨hdiv, hodd⟩
+        apply Nat.not_even_iff_odd.mpr ?_ he
+        rw [← Nat.div_mul_cancel hdiv]
+        exact hodd.mul hs
       simp [he, hnq]
     · by_cases hq : s ∣ i + 1 ∧ Odd ((i + 1) / s)
       · simp [he, hq]
@@ -469,15 +444,13 @@ private lemma amp_genFun_eq_restricted (s : ℕ) (hs : Odd s) :
       ((Nat.Partition.restricted n fun m ↦ Even m ∨ (s ∣ m ∧ Odd (m / s))).card : ℤ) :=
       hRseries.symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [andrews_macmahon_partition_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/Partition/AndrewsMacMahonPartition.lean)
 -/
 @[path]
-lemma andrews_macmahon_partition_identity
+private lemma andrews_macmahon_partition_identity
   {r n : ℕ} :
 -- imply
   Set.ncard { p : Nat.Partition n |
@@ -525,8 +498,13 @@ lemma andrews_macmahon_partition_identity
       ∀ m ∈ p.parts, Odd m → m % (4 * r + 2) = 2 * r + 1 } :=
       (amp_ncard_setOf_eq_card_filter n _).symm
 
-end MetaMathlibExt
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

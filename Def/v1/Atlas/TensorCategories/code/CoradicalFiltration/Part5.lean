@@ -73,7 +73,7 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.RingTheory.Coalgebra.Hom
-public import Abbrev.v1.Atlas.TensorCategories.code.CoradicalFiltration.Part2
+public import Abbrev.Submodule.Prop.Conjecture_1_32_1
 
 @[expose] public section
 

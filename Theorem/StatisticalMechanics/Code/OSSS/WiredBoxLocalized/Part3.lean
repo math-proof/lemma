@@ -1,4 +1,24 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.RussoDerivative
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.Inequalities.OSSS.Part4
+import all Def.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part4
+import all Def.StatisticalMechanics.Code.OSSS.DecisionTreeReindex
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.LocalizedCrossTree
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentCrossBox.Part6
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part2
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part4
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part2
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.LocalizedCrossTree
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part5
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4
@@ -237,7 +257,7 @@ theorem wiredOuterInnerDenom_pos
     rw [← wiredOuterInnerConn_zero d n q beta hq hbeta 0]
     apply Finset.single_le_sum
       (fun j _ => wiredOuterInnerConn_nonneg d n q beta hq hbeta 0 j)
-    simpa using hn
+    exact Finset.mem_range.mpr hn
   have hsup := Finset.le_sup'
     (fun x => ∑ j ∈ Finset.range n,
       wiredOuterInnerConn d n q beta x j)
@@ -259,7 +279,7 @@ theorem wiredOuterInnerSig_pos
       ∑ k ∈ Finset.range n, wiredOuterInnerTheta d q beta k := by
     apply Finset.single_le_sum
       (fun k _ => wiredOuterInnerTheta_nonneg d q beta hq hbeta k)
-    simpa using hn
+    exact Finset.mem_range.mpr hn
   unfold wiredOuterInnerSig
   linarith
 
@@ -324,7 +344,7 @@ theorem wired_outer_inner_hcov
       (boxActiveEnd_adj d n) (k : Nat) n hk1 hkn 0 (ho (k : Nat) hk1)
       l hl (disc0 (k : Nat)) (hdisc0sup (k : Nat)) (hoB (k : Nat))
       (restrictConfig iota omega)
-    simpa [innerCrossInd, iota] using heval
+    simpa [innerCrossInd, crossIndG, crossEvent, Set.indicator_apply, iota] using heval
   have hJ : forall e : Sym2 (boxVerts d (2 * n)),
       0 < (fun _ => (1 : Real)) e := fun _ => by norm_num
   have hq0 : 0 < q := zero_lt_one.trans_le hq
@@ -403,7 +423,7 @@ theorem wired_outer_inner_hcov_geom
     have hs : 1 <= ∑ j ∈ Finset.range n, conn 0 j := by
       rw [← hconnzero]
       apply Finset.single_le_sum (fun j _ => hconn0 0 j)
-      simpa using hn
+      exact Finset.mem_range.mpr hn
     have hsup := Finset.le_sup'
       (fun x => ∑ j ∈ Finset.range n, conn x j)
       (origin_mem_osssBoxFinset d n)

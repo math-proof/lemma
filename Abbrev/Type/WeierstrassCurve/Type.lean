@@ -1,5 +1,6 @@
 module
 public import Instance.ContinuousSMul.AbsGaloisGroup.ECurvePointsAlgClosure
+public import Abbrev.Type.Type
 @[expose] public section
 
 

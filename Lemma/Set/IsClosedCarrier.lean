@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.Buildings.code.Reflection.UniqueAdjacentChamber
+
+
 open Set
 open scoped InnerProductSpace
 
@@ -9,7 +11,7 @@ open scoped InnerProductSpace
 [hyperplane_carrier_isClosed'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/UniqueAdjacentChamber.lean)
 -/
 @[path]
-lemma hyperplane_carrier_isClosed'
+private lemma hyperplane_carrier_isClosed'
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {η : AffineHyperplane E} :
@@ -23,7 +25,7 @@ lemma hyperplane_carrier_isClosed'
 [hyperplane_carrier_interior_empty'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/UniqueAdjacentChamber.lean)
 -/
 @[path]
-lemma hyperplane_carrier_interior_empty'
+private lemma hyperplane_carrier_interior_empty'
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {η : AffineHyperplane E} :
@@ -60,7 +62,7 @@ lemma hyperplane_carrier_interior_empty'
 [finite_iUnion_empty_interior'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/UniqueAdjacentChamber.lean)
 -/
 @[path]
-lemma finite_iUnion_empty_interior'
+private lemma finite_iUnion_empty_interior'
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [TopologicalSpace X]
@@ -96,7 +98,7 @@ lemma finite_iUnion_empty_interior'
     have hU_diff_open : IsOpen (U \ new) := hU_open.sdiff hc_new
     by_cases h_diff_ne : (U \ new).Nonempty
     · have hU_diff_sub : U \ new ⊆ ⋃ s ∈ rest, s := by
-      intro y hy; exact (hU_sub hy.1).resolve_left hy.2
+        intro y hy; exact (hU_sub hy.1).resolve_left hy.2
       have hsub : U \ new ⊆ interior (⋃ s ∈ rest, s) :=
         interior_maximal hU_diff_sub hU_diff_open
       rw [ih_result] at hsub
@@ -110,7 +112,7 @@ lemma finite_iUnion_empty_interior'
 [interior_hyperplane_eq_empty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/UniqueAdjacentChamber.lean)
 -/
 @[path]
-lemma interior_hyperplane_eq_empty
+private lemma interior_hyperplane_eq_empty
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {n : E}
@@ -143,7 +145,7 @@ lemma interior_hyperplane_eq_empty
 [dense_compl_hyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/UniqueAdjacentChamber.lean)
 -/
 @[path]
-lemma dense_compl_hyperplane
+private lemma dense_compl_hyperplane
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {n : E}
@@ -153,13 +155,13 @@ lemma dense_compl_hyperplane
 -- imply
   Dense ({x : E | ⟪n, x⟫_ℝ = d}ᶜ) :=
 -- proof
-  interior_eq_empty_iff_dense_compl.mp (interior_hyperplane_eq_empty n d hn)
+  interior_eq_empty_iff_dense_compl.mp (interior_hyperplane_eq_empty (n := n) (d := d) hn)
 
 /--
 [connected_subset_halfspace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/UniqueAdjacentChamber.lean)
 -/
 @[path]
-lemma connected_subset_halfspace
+private lemma connected_subset_halfspace
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {C : Set E}
@@ -202,7 +204,7 @@ lemma connected_subset_halfspace
 [chamber_of_mem_complement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/UniqueAdjacentChamber.lean)
 -/
 @[path]
-lemma chamber_of_mem_complement
+private lemma chamber_of_mem_complement
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {arr : HyperplaneArrangement E}
@@ -244,7 +246,7 @@ lemma chamber_of_mem_complement
 [avoidance_list](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/UniqueAdjacentChamber.lean)
 -/
 @[path]
-lemma avoidance_list
+private lemma avoidance_list
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] :
 -- imply
@@ -263,7 +265,7 @@ lemma avoidance_list
       fun p hp => h_ne p (List.mem_cons_of_mem hd hp)
     set cs := {x : E | ⟪hd.1, x⟫_ℝ = hd.2}
     have hdense : Dense csᶜ :=
-      dense_compl_hyperplane hd.1 hd.2 hhd_ne
+      dense_compl_hyperplane (n := hd.1) (d := hd.2) hhd_ne
     have hW_open : IsOpen (V ∩ csᶜ) := hV_open.inter
       ((isClosed_eq (continuous_const.inner continuous_id) continuous_const).isOpen_compl)
     obtain ⟨x, hxW, hx_avoid⟩ := ih (V ∩ csᶜ) hW_open
@@ -272,10 +274,14 @@ lemma avoidance_list
       obtain rfl | h := List.mem_cons.mp hp
       · exact hxW.2
       · exact hx_avoid p h⟩
-/-- *Boundary point on a hyperplane belongs to the closure*: if $D$ is open, $p \in D$ does
+/- *Boundary point on a hyperplane belongs to the closure*: if $D$ is open, $p \in D$ does
 not lie on the hyperplane $\eta$, and $z$ does lie on $\eta$, then $z \in \overline{D}$. The
 idea is that approaching $z$ along the segment from $p$ stays in the open half-space of $p$
 and eventually inside $D$. (Currently this lemma is left as `sorry`.) -/
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

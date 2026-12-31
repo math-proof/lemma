@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFourFunctions
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part4
 open Finset

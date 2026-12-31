@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.DModulesII.Part6
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.DModulesII.Part6
 open CategoryTheory DModulesII
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DModulesII
 
 /--
 [torsion_is_DSubmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
 -/
 @[path]
-private lemma torsion_is_DSubmodule
+private lemma main
   [CommRing R]
   [Ring D]
   {ι : R →+* D}
@@ -45,15 +46,18 @@ private lemma torsion_is_DSubmodule
     intro d v ⟨n, hn⟩
     exact IsLeibnizCompatible.smul_torsion d f v n hn
 
-end DModulesII
 
-namespace DModulesII
+/--
+[torsion_is_DSubmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
+-/
+public abbrev DModulesII.torsion_is_DSubmodule := @_root_.main
+
 
 /--
 [sheafSupport_subset_implies_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
 -/
 @[path]
-private lemma sheafSupport_subset_implies_supported
+private lemma sheafSupport_subset_implies_supported_path
   [CommRing R]
   [Ring D]
   {ι : R →+* D}
@@ -77,8 +81,8 @@ private lemma sheafSupport_subset_implies_supported
     obtain ⟨N, hN⟩ := hfrad
     rw [Submodule.mem_annihilator_span_singleton] at hN
     exact ⟨N, hN⟩
-  calc PrimeSpectrum.zeroLocus ((Submodule.span R {v}).annihilator : Set R)
-    ⊆ DModSheafSupport ι M := by
+  calc
+    PrimeSpectrum.zeroLocus ((Submodule.span R {v}).annihilator : Set R) ⊆ DModSheafSupport ι M := by
       intro p hp
       simp only [DModSheafSupport, sheafSupport, Set.mem_iInter]
       intro J hJ
@@ -90,15 +94,18 @@ private lemma sheafSupport_subset_implies_supported
       exact p.2.mem_of_pow_mem N (hp hmem)
     _ ⊆ PrimeSpectrum.zeroLocus (I : Set R) := h
 
-end DModulesII
 
-namespace DModulesII
+/--
+[sheafSupport_subset_implies_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
+-/
+public abbrev DModulesII.sheafSupport_subset_implies_supported := @_root_.sheafSupport_subset_implies_supported_path
+
 
 /--
 [simple_DModule_support_preirreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
 -/
 @[path]
-private lemma simple_DModule_support_preirreducible
+private lemma simple_DModule_support_preirreducible_path
   [CommRing R]
   [Ring D]
   {ι : R →+* D}
@@ -123,7 +130,7 @@ private lemma simple_DModule_support_preirreducible
     rw [PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, hz₂.closure_eq]
   rw [hz₁_eq, hz₂_eq] at hsub ⊢
   rw [← PrimeSpectrum.zeroLocus_inf] at hsub
-  have hsupp := sheafSupport_subset_implies_supported ι M (I₁ ⊓ I₂) hsub
+  have hsupp := sheafSupport_subset_implies_supported_path hsub
   by_cases h₁ : @IsSupportedOn R _ M _ (rModuleOf ι M) I₁
   ·
     left; exact Set.iInter₂_subset I₁ h₁
@@ -131,7 +138,7 @@ private lemma simple_DModule_support_preirreducible
     have h₁' : ∃ f₁ : R, f₁ ∈ I₁ ∧ ∃ v₀ : M, ∀ N : ℕ, ι (f₁ ^ N) • v₀ ≠ 0 := by
       by_contra h; push Not at h; exact h₁ (fun f hf v => h f hf v)
     obtain ⟨f₁, hf₁, v₀, hv₀⟩ := h₁'
-    obtain ⟨T₁, hT₁⟩ := torsion_is_DSubmodule ι M f₁
+    obtain ⟨T₁, hT₁⟩ := main (ι := ι) (M := M) (f := f₁)
     have hv₀_notin : v₀ ∉ T₁ := by
       rw [hT₁]; push Not; intro n
       have := hv₀ n; rwa [map_pow] at this
@@ -153,15 +160,18 @@ private lemma simple_DModule_support_preirreducible
     rw [hT₁_bot, Submodule.mem_bot] at hmem
     exact ⟨N, by show ι (f₂ ^ N) • v = 0; rw [map_pow]; exact hmem⟩
 
-end DModulesII
 
-namespace DModulesII
+/--
+[simple_DModule_support_preirreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
+-/
+public abbrev DModulesII.simple_DModule_support_preirreducible := @_root_.simple_DModule_support_preirreducible_path
+
 
 /--
 [irreducible_DModule_support_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
 -/
 @[path]
-private lemma irreducible_DModule_support_irreducible
+private lemma irreducible_DModule_support_irreducible_path
   [CommRing R]
   [Ring D]
   {ι : R →+* D}
@@ -203,56 +213,64 @@ private lemma irreducible_DModule_support_irreducible
   ·
     rw [isPreirreducible_iff_isClosed_union_isClosed]
     intro z₁ z₂ hz₁ hz₂ hsub
-    exact simple_DModule_support_preirreducible ι M z₁ z₂ hz₁ hz₂ hsub
+    exact simple_DModule_support_preirreducible_path (z₁ := z₁) (z₂ := z₂) hz₁ hz₂ hsub
 
-end DModulesII
 
-namespace DModulesII
+/--
+[irreducible_DModule_support_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
+-/
+public abbrev DModulesII.irreducible_DModule_support_irreducible := @_root_.irreducible_DModule_support_irreducible_path
+
 
 /--
 [isKEquivDModBB_eq_strongKEquivDModPred](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
 -/
 @[path]
-private lemma isKEquivDModBB_eq_strongKEquivDModPred
+private lemma isKEquivDModBB_eq_strongKEquivDModPred_path
   {k : Type u_aag}
   [Field k]
   {k' : Type u_aag}
   [Field k']
   {bd : BBLocalizationData k'} :
 -- imply
+  letI : LieRing bd.D := LieRing.ofAssociativeRing
   IsKEquivDModBB bd = StrongKEquivDModPred k' bd.K bd.𝔨 bd.D (bd.lieToD.comp bd.ι𝔨) := by
 -- proof
+  letI : LieRing bd.D := LieRing.ofAssociativeRing
   ext M
   simp only [IsKEquivDModBB, StrongKEquivDModPred]
   constructor
   · rintro ⟨ga, hDlin, la, hlie, hact⟩; exact ⟨ga, hDlin, la, hlie, hact⟩
   · rintro ⟨ga, hDlin, la, hlie, hact⟩; exact ⟨ga, hDlin, la, hlie, hact⟩
 
-end DModulesII
 
-namespace DModulesII
+/--
+[isKEquivDModBB_eq_strongKEquivDModPred](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
+-/
+public abbrev DModulesII.isKEquivDModBB_eq_strongKEquivDModPred := @_root_.isKEquivDModBB_eq_strongKEquivDModPred_path
+
 
 /--
 [isGKModBB_eq_compatibleKActionPred](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DModulesII.lean)
 -/
 @[path]
-private lemma isGKModBB_eq_compatibleKActionPred
+private lemma isGKModBB_eq_compatibleKActionPred_path
   {k : Type u_aag}
   [Field k]
   {k' : Type u_aag}
   [Field k']
   {bd : BBLocalizationData k'} :
 -- imply
+  letI : LieRing bd.D := LieRing.ofAssociativeRing
   IsGKModBB bd = CompatibleKActionPred k' bd.K bd.𝔨 bd.D (bd.lieToD.comp bd.ι𝔨) bd.Ad_K := by
 -- proof
+  letI : LieRing bd.D := LieRing.ofAssociativeRing
   ext M
   simp only [IsGKModBB, CompatibleKActionPred]
   constructor
   · rintro ⟨ga, hfin, la, hcoinc, hcompat⟩; exact ⟨ga, hfin, la, hcoinc, hcompat⟩
   · rintro ⟨ga, hfin, la, hcoinc, hcompat⟩; exact ⟨ga, hfin, la, hcoinc, hcompat⟩
 
-end DModulesII
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-30

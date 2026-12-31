@@ -1,7 +1,7 @@
 import Lemma.List.DropPermute.eq.AppendRotateTakeDrop
 import Lemma.List.DropTake.eq.TakeDrop
 import Lemma.List.EqTake.of.LeLength
-import Lemma.List.Permute.of.Add.ge.SubLength_1
+import Lemma.List.Permute.Ge_SubLength_1
 import Lemma.List.TakeAppend.eq.Take.of.GeLength
 import Lemma.List.TakeDrop.eq.DropTake
 import Lemma.List.TakeTake.eq.Take.of.Le
@@ -47,7 +47,7 @@ private lemma main
   else
     simp at h
     have := congrArg (·.take (s.length - i)) this
-    rw [Permute.of.Add.ge.SubLength_1 (by omega)] at this ⊢
+    rw [Permute.Ge_SubLength_1 (by omega)] at this ⊢
     rw [EqTake.of.LeLength (by rw [List.length_drop, List.length_permute])] at this
     rw [this]
     rw [EqDrop.LeLength (i := i + d + 1) (by omega)]

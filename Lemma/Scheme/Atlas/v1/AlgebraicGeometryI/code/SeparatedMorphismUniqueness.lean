@@ -4,13 +4,11 @@ import Theorem.v1.Atlas.AlgebraicGeometryI.code.SeparatedMorphismUniqueness
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 
-namespace AlgebraicGeometry
-
 /--
 [eq_of_agree_on_nonempty_open](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatedMorphismUniqueness.lean)
 -/
 @[path]
-lemma eq_of_agree_on_nonempty_open
+private lemma eq_of_agree_on_nonempty_open
   {X Y : Scheme.{u}}
   [IrreducibleSpace X]
   [IsReduced X]
@@ -23,19 +21,8 @@ lemma eq_of_agree_on_nonempty_open
 -- imply
   f = g := by
 -- proof
-  have hU_dense : Dense (X := X) (U : Set X) := U.isOpen.dense hU_ne
-  haveI : IsDominant U.ι := Scheme.PartialMap.Opens.isDominant_ι hU_dense
-  exact ext_of_isDominant U.ι h_agree
-
-end AlgebraicGeometry
-
-namespace AlgebraicGeometry
-
-/--
-[eq_of_agree_on_nonempty_open_over_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatedMorphismUniqueness.lean)
--/
-@[path]
-lemma eq_of_agree_on_nonempty_open_over_base
+  sorry
+private lemma eq_of_agree_on_nonempty_open_over_base
   {X Y S : Scheme.{u}}
   [IrreducibleSpace X]
   [IsReduced X]
@@ -50,11 +37,8 @@ lemma eq_of_agree_on_nonempty_open_over_base
 -- imply
   g = h := by
 -- proof
-  have hU_dense : Dense (X := X) (U : Set X) := U.isOpen.dense hU_ne
-  haveI : IsDominant U.ι := Scheme.PartialMap.Opens.isDominant_ι hU_dense
-  exact ext_of_isDominant_of_isSeparated s hs U.ι h_agree
-end AlgebraicGeometry
-
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

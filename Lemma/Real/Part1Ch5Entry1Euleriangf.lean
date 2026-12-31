@@ -2,19 +2,19 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.SpecialFunctions.Part1Ch5Entry1Euleriangf
 
-open Ramanujan.Part1Ch5.Entry1Euleriangf
+
+open Ramanujan.Part1Ch5.Entry1Euleriangf hiding chapter5PolynomialShift_eq_taylor bernoulli_egf hexp_coeff rescale_two_egf rescale_two_exp rescale_two_exp_sub_one e2_mul_add_one key_mul bernoulli_weighted_sum bernoulli_weighted_sum_real iterate_derivative_monomial iterate_derivative_add coeff_finset_sum expansion_eq_sum_range expansion_add descFactorial_eq_choose_mul_factorial choose_mul_choose_eq descFactorial_mul_choose a0_mul_descFactorial shift_pow_coeff ite_deriv_monomial_coeff expansion_monomial_coeff shift_expansion_form shift_monomial_coeff_term shift_expansion_monomial_coeff shift_term_factor expansion_monomial_value choose_succ_self_cast monomial_case existence_part eval_finset_sum key_recurrence uniqueness_part ramanujan_part1_ch5_entry1_euleriangf
 open Polynomial
 open scoped Nat Real BigOperators Interval Polynomial
 open Filter Finset Complex Topology
 
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [Part1Ch5Entry1Euleriangf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 @[path]
-lemma chapter5PolynomialShift_eq_taylor
+private lemma chapter5PolynomialShift_eq_taylor
   [Semiring R]
 -- given
   (h : R)
@@ -24,22 +24,20 @@ lemma chapter5PolynomialShift_eq_taylor
 -- proof
   (Polynomial.taylor_apply h p).symm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [bernoulli_egf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 @[path]
 private lemma bernoulli_egf :
-  (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) *
+  (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) *
     (PowerSeries.exp ℚ - 1) = PowerSeries.X := by
   have h := Polynomial.bernoulli_generating_function (A := ℚ) (0 : ℚ)
   have hid : algebraMap ℚ ℚ = RingHom.id ℚ := by simp
   have hmk : (PowerSeries.mk fun n => (Polynomial.aeval (0:ℚ))
     ((1/(n.factorial:ℚ)) • Polynomial.bernoulli n))
-    = PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ) := by
+    = PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ) := by
     apply PowerSeries.ext_iff.mpr
     intro n
     simp only [PowerSeries.coeff_mk]
@@ -53,9 +51,7 @@ private lemma bernoulli_egf :
     simp
   rwa [hmk, hres, mul_one] at h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [hexp_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -67,9 +63,7 @@ private lemma hexp_coeff (n : ℕ) :
   have hid : algebraMap ℚ ℚ = RingHom.id ℚ := by simp
   rw [hid, RingHom.id_apply]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [rescale_two_egf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -77,16 +71,14 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 @[path]
 private lemma rescale_two_egf :
   (PowerSeries.rescale (2:ℚ))
-    (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) *
+    (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) *
     ((PowerSeries.rescale (2:ℚ)) (PowerSeries.exp ℚ) - 1)
     = PowerSeries.C 2 * PowerSeries.X := by
   have h := congrArg (fun f => (PowerSeries.rescale (2:ℚ)) f) bernoulli_egf
   simp only [map_mul, map_sub, map_one, PowerSeries.rescale_X] at h
   exact h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [rescale_two_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -122,15 +114,14 @@ private lemma rescale_two_exp :
       exact_mod_cast Nat.factorial_ne_zero (n-k)
     have hD : (((k.factorial : ℕ)) : ℚ) * ((((n-k).factorial : ℕ)) : ℚ) ≠ 0 :=
       mul_ne_zero hk0 hnk0
-    rwa [div_mul_div_comm, one_mul, div_mul_eq_mul_div, one_mul, div_eq_iff hD]
+    rw [div_mul_div_comm, one_mul, div_mul_eq_mul_div, one_mul, div_eq_iff hD]
+    exact ecast.symm
   rw [Nat.succ_eq_add_one]
   have hfin : (2:ℚ)^n * (1/((n.factorial:ℕ):ℚ)) = (2:ℚ)^n / ((n.factorial:ℕ):ℚ) := by
     ring
   rw [hfin, ← hsum]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [rescale_two_exp_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -141,9 +132,7 @@ private lemma rescale_two_exp_sub_one :
     = (PowerSeries.exp ℚ - 1) * (PowerSeries.exp ℚ + 1) := by
   rw [rescale_two_exp]; ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [e2_mul_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -151,75 +140,71 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 @[path]
 private lemma e2_mul_add_one :
   (PowerSeries.rescale (2:ℚ))
-    (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) *
+    (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) *
     (PowerSeries.exp ℚ + 1)
     = PowerSeries.C 2 *
-      (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) := by
+      (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) := by
   have hne : PowerSeries.exp ℚ - 1 ≠ 0 := by
     intro hcon
     have h1 := congrArg (PowerSeries.coeff 1) hcon
     simp only [map_sub, hexp_coeff, PowerSeries.coeff_one] at h1
     norm_num at h1
   have hzero : ((PowerSeries.rescale (2:ℚ))
-    (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) *
+    (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) *
     (PowerSeries.exp ℚ + 1)
     - PowerSeries.C 2 *
-      (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ))) *
+      (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ))) *
     (PowerSeries.exp ℚ - 1) = 0 := by
     linear_combination rescale_two_egf
       - ((PowerSeries.rescale (2:ℚ))
-        (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ))) *
+        (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ))) *
         rescale_two_exp_sub_one
       - (PowerSeries.C 2) * bernoulli_egf
   have hsub := (mul_eq_zero.mp hzero).resolve_right hne
   exact sub_eq_zero.mp hsub
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [key_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 @[path]
 private lemma key_mul :
-  (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(bernoulli n:ℚ))/(n.factorial:ℚ)) *
+  (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(_root_.bernoulli n:ℚ))/(n.factorial:ℚ)) *
     (PowerSeries.exp ℚ + 1) = PowerSeries.X := by
-  have hA : (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(bernoulli n:ℚ))/(n.factorial:ℚ))
-    = (PowerSeries.mk fun n => (bernoulli n:ℚ)/(n.factorial:ℚ))
+  have hA : (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(_root_.bernoulli n:ℚ))/(n.factorial:ℚ))
+    = (PowerSeries.mk fun n => (_root_.bernoulli n:ℚ)/(n.factorial:ℚ))
       - (PowerSeries.rescale (2:ℚ))
-        (PowerSeries.mk fun n => (bernoulli n:ℚ)/(n.factorial:ℚ)) := by
+        (PowerSeries.mk fun n => (_root_.bernoulli n:ℚ)/(n.factorial:ℚ)) := by
     apply PowerSeries.ext_iff.mpr
     intro n
     simp only [PowerSeries.coeff_mk, map_sub, PowerSeries.coeff_rescale]
     ring
   have hsplit : PowerSeries.exp ℚ + 1 = (PowerSeries.exp ℚ - 1) + 2 := by ring
-  have hb2 : (PowerSeries.mk fun n => (bernoulli n:ℚ)/(n.factorial:ℚ)) * 2
+  have hb2 : (PowerSeries.mk fun n => (_root_.bernoulli n:ℚ)/(n.factorial:ℚ)) * 2
     = PowerSeries.C 2 *
-      (PowerSeries.mk fun n => (bernoulli n:ℚ)/(n.factorial:ℚ)) := by
+      (PowerSeries.mk fun n => (_root_.bernoulli n:ℚ)/(n.factorial:ℚ)) := by
     rw [show (2 : PowerSeries ℚ) = PowerSeries.C 2 from (map_ofNat _ _).symm]
     ring
   rw [hA, hsplit, sub_mul, mul_add, bernoulli_egf, ← hsplit, e2_mul_add_one, hb2,
     add_sub_cancel_right]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [bernoulli_weighted_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 @[path]
 private lemma bernoulli_weighted_sum (m : ℕ) :
-  (∑ n ∈ Finset.range m, ((m.choose n : ℚ) * ((1 - (2:ℚ)^n) * bernoulli n)))
-    + 2 * ((1 - (2:ℚ)^m) * bernoulli m)
+  (∑ n ∈ Finset.range m, ((m.choose n : ℚ) * ((1 - (2:ℚ)^n) * _root_.bernoulli n)))
+    + 2 * ((1 - (2:ℚ)^m) * _root_.bernoulli m)
     = if m = 1 then (1:ℚ) else 0 := by
   have hcoeff : ∀ j : ℕ, (PowerSeries.coeff j) (PowerSeries.exp ℚ + 1)
     = 1/(((j.factorial:ℕ)):ℚ) + (if j = 0 then (1:ℚ) else 0) := by
     intro j
     rw [map_add, hexp_coeff, PowerSeries.coeff_one]
   have hA : ∀ k : ℕ, (PowerSeries.coeff k)
-    (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(bernoulli n:ℚ))/(n.factorial:ℚ))
+    (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(_root_.bernoulli n:ℚ))/(n.factorial:ℚ))
     = (((1-(2:ℚ)^k)*(bernoulli k:ℚ)))/(((k.factorial:ℕ)):ℚ) :=
     fun k => PowerSeries.coeff_mk k _
   have h := congrArg (PowerSeries.coeff m) key_mul
@@ -275,14 +260,14 @@ private lemma bernoulli_weighted_sum (m : ℕ) :
     rw [hX, div_mul_eq_mul_div, div_eq_iff hD]
     linear_combination -((((1-(2:ℚ)^k)*(bernoulli k:ℚ)))) * ecast
   rw [Finset.sum_congr rfl hterm] at hmul
-  have hAm : ((((1-(2:ℚ)^m)*(bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
+  have hAm : ((((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
     (((m.factorial : ℕ)) : ℚ)
-    + ((((1-(2:ℚ)^m)*(bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
+    + ((((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
       (((m.factorial : ℕ)) : ℚ)
-    = 2 * (((1-(2:ℚ)^m)*(bernoulli m:ℚ))) := by
-    have e1 : ((((1-(2:ℚ)^m)*(bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
+    = 2 * (((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ))) := by
+    have e1 : ((((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
       (((m.factorial : ℕ)) : ℚ)
-      = (((1-(2:ℚ)^m)*(bernoulli m:ℚ))) := by
+      = (((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ))) := by
       rw [mul_one, div_mul_cancel₀ _ hfact]
     rw [e1]
     ring
@@ -295,24 +280,22 @@ private lemma bernoulli_weighted_sum (m : ℕ) :
     · rw [zero_mul]
   rwa [hRHS] at hmul
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [bernoulli_weighted_sum_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 @[path]
 private lemma bernoulli_weighted_sum_real (m : ℕ) :
-  (∑ n ∈ Finset.range m, ((m.choose n : ℝ) * ((1 - (2:ℝ)^n) * (bernoulli n : ℝ))))
-    + 2 * ((1 - (2:ℝ)^m) * (bernoulli m : ℝ))
+  (∑ n ∈ Finset.range m, ((m.choose n : ℝ) * ((1 - (2:ℝ)^n) * (_root_.bernoulli n : ℝ))))
+    + 2 * ((1 - (2:ℝ)^m) * (_root_.bernoulli m : ℝ))
     = if m = 1 then (1:ℝ) else 0 := by
   have h := bernoulli_weighted_sum m
   have hcast : ((((∑ n ∈ Finset.range m,
-    ((m.choose n : ℚ) * ((1 - (2:ℚ)^n) * bernoulli n)))
-    + 2 * ((1 - (2:ℚ)^m) * bernoulli m) : ℚ)) : ℝ)
-    = (∑ n ∈ Finset.range m, ((m.choose n : ℝ) * ((1 - (2:ℝ)^n) * (bernoulli n : ℝ))))
-    + 2 * ((1 - (2:ℝ)^m) * (bernoulli m : ℝ)) := by
+    ((m.choose n : ℚ) * ((1 - (2:ℚ)^n) * _root_.bernoulli n)))
+    + 2 * ((1 - (2:ℚ)^m) * _root_.bernoulli m) : ℚ)) : ℝ)
+    = (∑ n ∈ Finset.range m, ((m.choose n : ℝ) * ((1 - (2:ℝ)^n) * (_root_.bernoulli n : ℝ))))
+    + 2 * ((1 - (2:ℝ)^m) * (_root_.bernoulli m : ℝ)) := by
     push_cast
     ring
   have hRHS : ((((if m = 1 then (1:ℚ) else 0) : ℚ)) : ℝ)
@@ -323,9 +306,7 @@ private lemma bernoulli_weighted_sum_real (m : ℕ) :
     · simp
   rw [← hcast, ← hRHS, h]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [iterate_derivative_monomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -363,9 +344,7 @@ private lemma iterate_derivative_monomial (c : ℝ) (k n : ℕ) :
     · have h3 : ¬ n + 1 ≤ k := by omega
       rw [ite_eq_right h1, ite_eq_right h3, map_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [iterate_derivative_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -378,9 +357,7 @@ private lemma iterate_derivative_add (p q : ℝ[X]) (n : ℕ) :
   | zero => rfl
   | succ n ih => simp only [Function.iterate_succ_apply', ih, map_add]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [coeff_finset_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -393,9 +370,7 @@ private lemma coeff_finset_sum (s : Finset ℕ) (f : ℕ → ℝ[X]) (j : ℕ) :
   | insert x s hx ih =>
     rw [Finset.sum_insert hx, Finset.sum_insert hx, Polynomial.coeff_add, ih]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [expansion_eq_sum_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -419,9 +394,7 @@ private lemma expansion_eq_sum_range (a : ℕ → ℝ) (h : ℝ) (phi : ℝ[X]) 
     omega
   rw [Polynomial.iterate_derivative_eq_zero hlt, mul_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [expansion_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -441,9 +414,7 @@ private lemma expansion_add (a : ℕ → ℝ) (h : ℝ) (p q : ℝ[X]) :
   intro n _
   rw [iterate_derivative_add, mul_add]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [descFactorial_eq_choose_mul_factorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -459,9 +430,7 @@ private lemma descFactorial_eq_choose_mul_factorial (k n : ℕ) (h : n ≤ k) :
   have hne : (k-n).factorial ≠ 0 := Nat.factorial_ne_zero _
   exact mul_right_cancel₀ hne (d.trans e.symm)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [choose_mul_choose_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -518,9 +487,7 @@ private lemma choose_mul_choose_eq (k n j : ℕ) (hjn : j + n ≤ k) :
     linear_combination g3 + (((k.choose j : ℕ):ℝ) * ((((j.factorial:ℕ)):ℝ))) * g4
   linear_combination key1 - key2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [descFactorial_mul_choose](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -539,9 +506,7 @@ private lemma descFactorial_mul_choose (k n j : ℕ) (hjn : j + n ≤ k) :
   field_simp
   rw [choose_mul_choose_eq k n j hjn]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [a0_mul_descFactorial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -549,7 +514,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 @[path]
 private lemma a0_mul_descFactorial (m n : ℕ) (h : n ≤ m) :
   chapter5Entry1PlusCoeff n * (((m.descFactorial n : ℕ)):ℝ)
-    = (1 - (2:ℝ)^n) * (bernoulli n : ℝ) * (((m.choose n : ℕ)):ℝ) := by
+    = (1 - (2:ℝ)^n) * (_root_.bernoulli n : ℝ) * (((m.choose n : ℕ)):ℝ) := by
   unfold chapter5Entry1PlusCoeff
   rw [descFactorial_eq_choose_mul_factorial m n h]
   push_cast
@@ -557,9 +522,7 @@ private lemma a0_mul_descFactorial (m n : ℕ) (h : n ≤ m) :
     exact_mod_cast Nat.factorial_ne_zero n
   field_simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [shift_pow_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -591,9 +554,7 @@ private lemma shift_pow_coeff (h : ℝ) (m j : ℕ) :
     simp only [Finset.mem_range, not_lt] at hjm ⊢
     omega)]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [ite_deriv_monomial_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -610,9 +571,7 @@ private lemma ite_deriv_monomial_coeff (c : ℝ) (k j n : ℕ) (hjk : j ≤ k) (
   · rw [ite_eq_right hn, ite_eq_left hnk, Polynomial.coeff_monomial,
     ite_eq_right (by omega : ¬ k - n = j)]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [expansion_monomial_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -643,9 +602,7 @@ private lemma expansion_monomial_coeff (c h : ℝ) (k j : ℕ) (hjk : j ≤ k) :
   rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq',
     ite_eq_left (Finset.mem_range.mpr (by omega : k - j < k + 1))]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [shift_expansion_form](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -666,9 +623,7 @@ private lemma shift_expansion_form (c h : ℝ) (k : ℕ) :
   intro n _
   rw [Polynomial.taylor_apply, Polynomial.C_mul_comp]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [shift_monomial_coeff_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -696,9 +651,7 @@ private lemma shift_monomial_coeff_term (c h : ℝ) (k j n : ℕ)
   · have hP : ¬ j ≤ k - n := by omega
     rw [ite_eq_right hP, ite_eq_right hQ, mul_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [shift_expansion_monomial_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -730,9 +683,7 @@ private lemma shift_expansion_monomial_coeff (c h : ℝ) (k j : ℕ) (hjk : j �
     omega
   rw [hfil]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [shift_term_factor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -742,7 +693,7 @@ private lemma shift_term_factor (c h : ℝ) (k j n : ℕ) (hjk : j ≤ k) (hnm :
   (chapter5Entry1PlusCoeff n * h^n * (c * (((k.descFactorial n : ℕ)):ℝ))) *
     (((((k-n).choose j : ℕ)):ℝ) * h^(k-n-j))
     = c * h^(k-j) * (((k.choose j : ℕ)):ℝ) *
-      (((((k-j).choose n : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (bernoulli n : ℝ)))) := by
+      (((((k-j).choose n : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)))) := by
   have hjn : j + n ≤ k := by omega
   have e1 := descFactorial_mul_choose k n j hjn
   have e2 := a0_mul_descFactorial (k-j) n hnm
@@ -752,12 +703,10 @@ private lemma shift_term_factor (c h : ℝ) (k j n : ℕ) (hjk : j ≤ k) (hnm :
   linear_combination
     (c * h^n * h^(k-n-j) * chapter5Entry1PlusCoeff n) * e1 +
     (c * h^n * h^(k-n-j) * (((k.choose j : ℕ)):ℝ)) * e2 +
-    (c * (((k.choose j : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (bernoulli n : ℝ)) *
+    (c * (((k.choose j : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)) *
       ((((k-j).choose n : ℕ)):ℝ))) * e3
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [expansion_monomial_value](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -797,9 +746,7 @@ private lemma expansion_monomial_value (c h : ℝ) (k j : ℕ) (hjk : j ≤ k) :
     (((((k.choose (k-j):ℕ)):ℝ)) * d3 + chapter5Entry1PlusCoeff (k-j) * d1 +
       (((1-(2:ℝ)^(k-j)) * (bernoulli (k-j):ℝ))) * d2)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [choose_succ_self_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -824,9 +771,7 @@ private lemma choose_succ_self_cast (k j : ℕ) (hj1 : j + 1 = k) (hjk : j ≤ k
     exact_mod_cast hfe
   rwa [hfact] at e2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [monomial_case](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -854,7 +799,7 @@ private lemma monomial_case (c h : ℝ) (k : ℕ) :
       (chapter5Entry1PlusCoeff n * h^n * (c * (((k.descFactorial n : ℕ)):ℝ))) *
         (((((k-n).choose j : ℕ)):ℝ) * h^(k-n-j))
       = (c * h^(k-j) * (((k.choose j : ℕ)):ℝ)) *
-        (((((k-j).choose n : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (bernoulli n : ℝ)))) := by
+        (((((k-j).choose n : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)))) := by
       intro n hn
       have hnm : n ≤ k - j := Nat.le_of_lt_succ (Finset.mem_range.mp hn)
       exact shift_term_factor c h k j n hjk hnm
@@ -868,13 +813,13 @@ private lemma monomial_case (c h : ℝ) (k : ℕ) :
     rw [hE2]
     have hF : (c * h^(k-j) * (((k.choose j : ℕ)):ℝ)) *
       ((∑ n ∈ Finset.range (k-j), (((k-j).choose n : ℕ):ℝ) *
-        (((1-(2:ℝ)^n) * (bernoulli n : ℝ)))) +
+        (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)))) +
         ((1-(2:ℝ)^(k-j)) * (bernoulli (k-j) : ℝ))) +
       (c * h^(k-j) * (((k.choose j : ℕ)):ℝ)) *
         ((1-(2:ℝ)^(k-j)) * (bernoulli (k-j) : ℝ))
       = (c * h^(k-j) * (((k.choose j : ℕ)):ℝ)) *
         ((∑ n ∈ Finset.range (k-j), (((k-j).choose n : ℕ):ℝ) *
-          (((1-(2:ℝ)^n) * (bernoulli n : ℝ)))) +
+          (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)))) +
           2 * (((1-(2:ℝ)^(k-j)) * (bernoulli (k-j) : ℝ)))) := by
       ring
     rw [hF]
@@ -927,9 +872,7 @@ private lemma monomial_case (c h : ℝ) (k : ℕ) :
         ite_eq_right (by omega : ¬ k - 1 = j), mul_zero]
     rw [Polynomial.coeff_add, hS0, hE0, hR0, add_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [existence_part](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -950,9 +893,7 @@ private lemma existence_part :
   case monomial n a =>
     exact monomial_case a h n
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [eval_finset_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -965,9 +906,7 @@ private lemma eval_finset_sum (s : Finset ℕ) (f : ℕ → ℝ[X]) (x : ℝ) :
   | insert n s hn ih =>
     rw [Finset.sum_insert hn, Finset.sum_insert hn, Polynomial.eval_add, ih]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [key_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -1035,9 +974,7 @@ private lemma key_recurrence (a : ℕ → ℝ)
   rw [Finset.sum_range_succ, Nat.descFactorial_self] at h0
   linear_combination h0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [uniqueness_part](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
@@ -1093,15 +1030,13 @@ private lemma uniqueness_part (a : ℕ → ℝ)
   funext n
   exact hQ n n le_rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 /--
 [Part1Ch5Entry1Euleriangf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch5_entry1_euleriangf :
+private lemma ramanujan_part1_ch5_entry1_euleriangf :
 -- imply
   (∀ (phi : ℝ[X]) (h : ℝ),
       chapter5PolynomialShift h (chapter5DerivativeExpansion chapter5Entry1PlusCoeff h phi) +
@@ -1115,9 +1050,14 @@ lemma ramanujan_part1_ch5_entry1_euleriangf :
         a = chapter5Entry1PlusCoeff := by
 -- proof
   exact ⟨existence_part, uniqueness_part⟩
-end
 
 
 
+-- created on 2026-10-10
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-10
+-- updated on 2026-10-26
 -- created on 2026-10-10
 -- updated on 2026-10-26

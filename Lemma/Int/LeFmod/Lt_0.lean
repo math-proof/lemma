@@ -1,6 +1,6 @@
 import Lemma.Int.FMod.eq.Sub_MulFDiv
 import Lemma.Int.Ge0Sub.is.Le
-import Lemma.Int.GeMulFDiv.of.Lt_0
+import Lemma.Int.GeMulFDiv.Lt_0
 open Int
 
 
@@ -16,7 +16,7 @@ private lemma main
   have := FMod.eq.Sub_MulFDiv (n := n) (d := d)
   rw [this]
   apply Ge0Sub.of.Le
-  apply GeMulFDiv.of.Lt_0 h
+  apply GeMulFDiv.Lt_0 h
 
 
 -- created on 2025-03-21

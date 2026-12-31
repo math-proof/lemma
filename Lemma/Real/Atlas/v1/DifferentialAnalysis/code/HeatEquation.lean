@@ -5,13 +5,13 @@ open TemperedDistribution LineDeriv DifferentialOperators
 open scoped SchwartzMap
 
 
-namespace DifferentialOperators
+open DifferentialOperators
 
 /--
 [distributionVanishesOn_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HeatEquation.lean)
 -/
 @[path]
-lemma distributionVanishesOn_sub
+private lemma distributionVanishesOn_sub
   {n : ℕ}
   {u v : 𝓢'(SpaceTime n, ℂ)}
   {U : Set (SpaceTime n)}
@@ -24,15 +24,12 @@ lemma distributionVanishesOn_sub
   intro φ hφ
   rw [show (u - v) φ = u φ - v φ from rfl, hu φ hφ, hv φ hφ, sub_self]
 
-end DifferentialOperators
-
-namespace DifferentialOperators
 
 /--
 [distributionalSupport_sub_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HeatEquation.lean)
 -/
 @[path]
-lemma distributionalSupport_sub_subset
+private lemma distributionalSupport_sub_subset
   {n : ℕ}
   {u v : 𝓢'(SpaceTime n, ℂ)} :
 -- imply
@@ -46,19 +43,16 @@ lemma distributionalSupport_sub_subset
   obtain ⟨U₁, hU₁_open, hx_U₁, hU₁⟩ := hnu
   obtain ⟨U₂, hU₂_open, hx_U₂, hU₂⟩ := hnv
   exact hx ⟨U₁ ∩ U₂, hU₁_open.inter hU₂_open, ⟨hx_U₁, hx_U₂⟩,
-    distributionVanishesOn_sub n
+    distributionVanishesOn_sub (n := n)
       (fun φ hφ => hU₁ φ (hφ.trans Set.inter_subset_left))
       (fun φ hφ => hU₂ φ (hφ.trans Set.inter_subset_right))⟩
 
-end DifferentialOperators
-
-namespace DifferentialOperators
 
 /--
 [supportedInTimeGeq_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HeatEquation.lean)
 -/
 @[path]
-lemma supportedInTimeGeq_sub
+private lemma supportedInTimeGeq_sub
   {n : ℕ}
   {u v : 𝓢'(SpaceTime n, ℂ)}
   {a b : ℝ}
@@ -69,22 +63,19 @@ lemma supportedInTimeGeq_sub
   SupportedInTimeGeq n (u - v) (min a b) := by
 -- proof
   intro x hx
-  have hsub := distributionalSupport_sub_subset n u v hx
+  have hsub := distributionalSupport_sub_subset (n := n) (u := u) (v := v) hx
   simp only [Set.mem_union] at hsub
   simp only [Set.mem_ofPred_eq]
   obtain hu | hv := hsub
   · exact le_trans (min_le_left a b) (ha hu)
   · exact le_trans (min_le_right a b) (hb hv)
 
-end DifferentialOperators
-
-namespace DifferentialOperators
 
 /--
 [compact_support_time_bounded_below](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HeatEquation.lean)
 -/
 @[path]
-lemma compact_support_time_bounded_below
+private lemma compact_support_time_bounded_below
   {n : ℕ}
   {f : 𝓢'(SpaceTime n, ℂ)}
 -- given
@@ -99,22 +90,20 @@ lemma compact_support_time_bounded_below
       PiLp.continuous_apply 2 (fun _ : Fin (n + 1) => ℝ) 0
     obtain ⟨x₀, _, hx₀_min⟩ := hf.exists_isMinOn hne hcont.continuousOn
     exact ⟨timeCoord n x₀, fun x hx => hx₀_min hx⟩
-end DifferentialOperators
 open DifferentialOperators
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 -- The forward fundamental solution of the heat operator on `SpaceTime n`: a
 -- tempered distribution `E` such that `(∂ₜ − Δ) E = δ₀` and `E` is supported
 -- in `{t ≥ 0}`.
-namespace DifferentialOperators
 
-end DifferentialOperators
-
-namespace DifferentialOperators
 
 /--
 [heatOperator_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/HeatEquation.lean)
 -/
 @[path]
-lemma heatOperator_sub
+private lemma heatOperator_sub
   {n : ℕ}
   {u v : 𝓢'(SpaceTime n, ℂ)} :
 -- imply
@@ -123,8 +112,6 @@ lemma heatOperator_sub
   simp only [heatOperator, positiveSpatialLaplacian, sub_eq_add_neg,
     lineDerivOp_add, lineDerivOp_neg, Finset.sum_add_distrib, Finset.sum_neg_distrib]
   abel
-end DifferentialOperators
-
 
 
 -- created on 2026-10-23

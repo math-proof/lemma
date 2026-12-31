@@ -8,7 +8,7 @@ public import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 public import Lemma.Hyperreal.EqStdPart_0
 public import Lemma.Hyperreal.StInv.eq.Inv.of.EqSt
 public import Lemma.Hyperreal.Infinitesimal0
-public import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalSubDiv.Infinitesimal
+public import Lemma.Hyperreal.Function_0
 public import Lemma.Nat.NotLt.is.Ge
 public import Instance.Analysis.Real.Relational
 open Hyperreal Rat Nat Int

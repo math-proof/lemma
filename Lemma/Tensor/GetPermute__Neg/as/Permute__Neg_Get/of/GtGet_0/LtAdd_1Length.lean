@@ -1,5 +1,5 @@
-import Lemma.List.ProdDropTake.eq.MulProdDropTake.of.Gt.GtLength
-import Lemma.List.ProdTail.eq.MulProdTakeTailTake.of.Ge
+import Lemma.List.ProdDropTake_Add_1.eq.MulProdDrop_Add_1Get.Gt.GtLength
+import Lemma.List.ProdTail.eq.MulProdTakeTailTake_Add_1_MulProdSDrop.Ge
 import Lemma.List.TailPermute__Neg.eq.PermuteTail.of.Gt
 import Lemma.List.TakeDropTake.eq.DropTake
 import Lemma.Nat.DivMod_Mul.eq.ModDiv
@@ -53,7 +53,7 @@ private lemma main
       apply SEq_Cast.of.SEq.Eq
       ·
         simp only [h_toNat]
-        rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (by simp; omega)]
+        rw [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 (by simp; omega)]
       ·
         rw [h_toNat]
         have := Permute__Neg.as.PermuteTail.of.Val.eq.SubLength_1 (by simp; omega) X (i := ⟨i + 1, h_i⟩) (d := d)
@@ -205,7 +205,7 @@ private lemma main
                 rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)]
                 simp [MulAdd.eq.AddMulS]
                 simp [MulMul.eq.Mul_Mul]
-                rw [← ProdTail.eq.MulProdTakeTailTake.of.Ge h_d]
+                rw [← ProdTail.eq.MulProdTakeTailTake_Add_1_MulProdSDrop.Ge h_d]
                 simp [AddAdd.eq.Add_Add]
                 simp only [DropTail.eq.Drop] at h_r_mod h_q_div
                 simp [h_r'_mod, h_r_mod]
@@ -217,7 +217,7 @@ private lemma main
                 simp [h_rₐ_mod] at h_qₕ_div h_rₕ_mod
                 simp [h_rₑ_mod] at h_qᵢ_div h_rᵢ_mod
                 rw [show i + 1 - d = (i - d + 1) by omega] at h_qᵢ_div h_rᵢ_mod
-                rw [ProdDropTake.eq.MulProdDropTake.of.Gt.GtLength h_i (by omega)] at h_qₕ_div h_rₕ_mod h_qᵢ_div h_rᵢ_mod
+                rw [ProdDropTake_Add_1.eq.MulProdDrop_Add_1Get.Gt.GtLength h_i (by omega)] at h_qₕ_div h_rₕ_mod h_qᵢ_div h_rᵢ_mod
                 simp [show (i - d + 1) = i + 1 - d by omega] at h_qₕ_div h_rₕ_mod
                 rw [DivMod_Mul.eq.ModDiv] at h_qₕ_div h_qᵢ_div
                 simp [h_q_div] at h_qₕ_div h_rₕ_mod h_qₐ_div h_rₐ_mod
@@ -311,7 +311,7 @@ private lemma ndarray
       apply SEq_Cast.of.SEq.Eq
       ·
         simp only [h_toNat]
-        rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (by simp; omega)]
+        rw [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 (by simp; omega)]
       ·
         rw [h_toNat]
         have := Permute__Neg.as.PermuteTail.of.Val.eq.SubLength_1.ndarray (by simp; omega) X (i := ⟨i + 1, h_i⟩) (d := d)
@@ -337,7 +337,7 @@ private lemma ndarray
       rw [TailPermute__Neg.eq.PermuteTail.of.Gt (by simp; omega)]
       simp
     apply SEq.of.SEqDataS.Eq.ndarray h_shape
-    have htake := ProdTake_1.eq.Get_0.of.GtLength_0 h_s1 (s := s.permute ⟨i + 1, h_i⟩ (-↑d))
+    have htake := ProdTake_1.eq.Get_0.GtLength_0 h_s1 (s := s.permute ⟨i + 1, h_i⟩ (-↑d))
     let i₁ : Fin ((s.permute ⟨i + 1, h_i⟩ (-↑d)).take 1).prod := Fin.cast htake.symm ⟨k, h_k'⟩
     have h_split := DataGet.as.GetSplitAtData.of.GtLength_0.ndarray
       (s := s.permute ⟨i + 1, h_i⟩ (-↑d)) (X := X.permute ⟨i + 1, h_i⟩ (-↑d)) h_s1 ⟨k, h_k'⟩
@@ -501,7 +501,7 @@ private lemma ndarray
           rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)]
           simp [MulAdd.eq.AddMulS]
           simp [MulMul.eq.Mul_Mul]
-          rw [← ProdTail.eq.MulProdTakeTailTake.of.Ge h_d]
+          rw [← ProdTail.eq.MulProdTakeTailTake_Add_1_MulProdSDrop.Ge h_d]
           simp [AddAdd.eq.Add_Add]
           simp only [DropTail.eq.Drop] at h_r_mod h_q_div
           simp [h_r'_mod, h_r_mod]
@@ -513,7 +513,7 @@ private lemma ndarray
           simp [h_rₐ_mod] at h_qₕ_div h_rₕ_mod
           simp [h_rₑ_mod] at h_qᵢ_div h_rᵢ_mod
           rw [show i + 1 - d = (i - d + 1) by omega] at h_qᵢ_div h_rᵢ_mod
-          rw [ProdDropTake.eq.MulProdDropTake.of.Gt.GtLength h_i (by omega)] at h_qₕ_div h_rₕ_mod h_qᵢ_div h_rᵢ_mod
+          rw [ProdDropTake_Add_1.eq.MulProdDrop_Add_1Get.Gt.GtLength h_i (by omega)] at h_qₕ_div h_rₕ_mod h_qᵢ_div h_rᵢ_mod
           simp [show (i - d + 1) = i + 1 - d by omega] at h_qₕ_div h_rₕ_mod
           rw [DivMod_Mul.eq.ModDiv] at h_qₕ_div h_qᵢ_div
           simp [h_q_div] at h_qₕ_div h_rₕ_mod h_qₐ_div h_rₐ_mod

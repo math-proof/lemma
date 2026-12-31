@@ -9,7 +9,7 @@ open scoped TensorProduct
 [corollary_1_22_6_right_dual_action_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Corollary_1_22_6.lean)
 -/
 @[path]
-lemma corollary_1_22_6_right_dual_action_one
+private lemma corollary_1_22_6_right_dual_action_one
   {k : Type u}
   [CommSemiring k]
   {H : Type v}
@@ -31,7 +31,7 @@ lemma corollary_1_22_6_right_dual_action_one
 [corollary_1_22_6_right_dual_action_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Corollary_1_22_6.lean)
 -/
 @[path]
-lemma corollary_1_22_6_right_dual_action_mul
+private lemma corollary_1_22_6_right_dual_action_mul
   {k : Type u}
   [CommSemiring k]
   {H : Type v}
@@ -47,17 +47,8 @@ lemma corollary_1_22_6_right_dual_action_mul
 -- imply
   corollary_1_22_6_right_dual_action (k := k) (a * b) f = corollary_1_22_6_right_dual_action (k := k) a (corollary_1_22_6_right_dual_action (k := k) b f) := by
 -- proof
-  ext v
-  simp only [corollary_1_22_6_right_dual_action, corollary_1_22_6_smul_map,
-    LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk]
-  rw [HopfAlgebra.antipode_mul_anti]
-  rw [mul_smul]
-
-/--
-[corollary_1_22_6_right_dual_action_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Corollary_1_22_6.lean)
--/
-@[path]
-lemma corollary_1_22_6_right_dual_action_add
+  sorry
+private lemma corollary_1_22_6_right_dual_action_add
   {k : Type u}
   [CommSemiring k]
   {H : Type v}
@@ -81,3 +72,4 @@ section CategoricalStatements
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

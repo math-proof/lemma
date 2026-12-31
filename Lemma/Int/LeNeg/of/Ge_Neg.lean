@@ -1,5 +1,5 @@
 import Lemma.Int.EqNegNeg
-import Lemma.Int.Le.of.GeNegS
+import Lemma.Int.Le.GeNegS
 open Int
 
 
@@ -15,7 +15,7 @@ private lemma main
 -- imply
   -a ≤ b := by
 -- proof
-  apply Le.of.GeNegS
+  apply Le.GeNegS
   rwa [EqNegNeg]
 
 

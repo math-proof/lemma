@@ -1,0 +1,21 @@
+import Initialize.Tactic.Attr.Basic
+import Theorem.Analysis.Section_8_2.Part4
+open Chapter7 Chapter7.Series Finset Function Filter Chapter8 Chapter8.Finset
+
+
+/--
+[Finset.Icc_empty](https://github.com/teorth/analysis/blob/main/Analysis/Section_8_2.lean)
+-/
+@[path]
+private lemma main
+  {N:ℤ}
+-- given
+  (h: ¬ N ≥ 0) :
+-- imply
+  Icc 0 N = ∅ :=
+-- proof
+  Chapter8.Finset.Icc_empty h
+
+
+-- created on 2026-10-22
+-- updated on 2026-12-31

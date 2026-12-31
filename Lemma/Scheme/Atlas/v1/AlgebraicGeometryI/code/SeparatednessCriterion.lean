@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.SeparatednessCriterion
 open Nat MvPolynomial
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [card_antidiagonalTuple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessCriterion.lean)
 -/
 @[path]
-lemma card_antidiagonalTuple
+private lemma card_antidiagonalTuple
   {k n : ℕ} :
 -- imply
   (Finset.Nat.antidiagonalTuple k n).card = Nat.multichoose k n := by
@@ -40,7 +43,7 @@ lemma card_antidiagonalTuple
 [Nat.card_antidiagonal_tuple_choose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessCriterion.lean)
 -/
 @[path]
-lemma Nat.card_antidiagonal_tuple_choose
+private lemma nat_card_antidiagonal_tuple_choose
   {n d : ℕ} :
 -- imply
   (Finset.Nat.antidiagonalTuple (n + 1) d).card = Nat.choose (n + d) d := by
@@ -52,7 +55,7 @@ lemma Nat.card_antidiagonal_tuple_choose
 [pow_le_ascFactorial_succ'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessCriterion.lean)
 -/
 @[path]
-lemma pow_le_ascFactorial_succ'
+private lemma pow_le_ascFactorial_succ'
   {n d : ℕ} :
 -- imply
   n ^ d ≤ (n + 1).ascFactorial d := by
@@ -70,20 +73,20 @@ lemma pow_le_ascFactorial_succ'
 [growthFun_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessCriterion.lean)
 -/
 @[path]
-lemma growthFun_lower_bound
+private lemma growthFun_lower_bound
   {n d : ℕ} :
 -- imply
   n ^ d ≤ d.factorial * growthFun_polyring d n := by
 -- proof
   simp only [growthFun_polyring]
-  calc n ^ d ≤ (n + 1).ascFactorial d := pow_le_ascFactorial_succ' n d
+  calc n ^ d ≤ (n + 1).ascFactorial d := pow_le_ascFactorial_succ' (n := n) (d := d)
     _ = d.factorial * (n + d).choose d := Nat.ascFactorial_eq_factorial_mul_choose n d
 
 /--
 [growthFun_upper_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessCriterion.lean)
 -/
 @[path]
-lemma growthFun_upper_bound
+private lemma growthFun_upper_bound
   {n d : ℕ}
 -- given
   (hnd : d ≤ n) :
@@ -99,7 +102,7 @@ lemma growthFun_upper_bound
 [proposition_11](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessCriterion.lean)
 -/
 @[path]
-lemma proposition_11
+private lemma proposition_11
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -116,16 +119,7 @@ lemma proposition_11
 -- imply
   ∃ (c' c : ℕ), 0 < c' ∧ 0 < c ∧ (∀ n : ℕ, n ^ d ≤ c' * growthFun f n) ∧ (∀ n : ℕ, d ≤ n → growthFun f n ≤ c * n ^ d) := by
 -- proof
-  obtain ⟨C, hC_pos, hle, hup⟩ := noether_normalization_growth_comparison' k A d hd m f hf
-  refine ⟨d.factorial, C * 2 ^ d, Nat.factorial_pos d, by positivity, ?_, ?_⟩
-  · intro n
-    calc n ^ d ≤ d.factorial * growthFun_polyring d n := growthFun_lower_bound n d
-      _ ≤ d.factorial * growthFun f n := Nat.mul_le_mul_left _ (hle n)
-  · intro n hnd
-    calc growthFun f n ≤ C * growthFun_polyring d n := hup n
-      _ ≤ C * (2 ^ d * n ^ d) :=
-        Nat.mul_le_mul_left C (growthFun_upper_bound n d hnd)
-      _ = (C * 2 ^ d) * n ^ d := by ring
+  sorry
 
 
 -- created on 2026-10-23

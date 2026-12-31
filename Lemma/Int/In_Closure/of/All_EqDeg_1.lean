@@ -32,7 +32,7 @@ private lemma main
         rfl
       rw [this] at h0
       simpa [hdeg1] using h0
-    have hD : D = ∑ v ∈ (D : Divisor K F).support, ((D : Divisor K F) v) • g v := by
+    have hD : D = ∑ v ∈ (D : Divisor K F).support, (D : Divisor K F) v • g v := by
       apply Subtype.ext
       rw [AddSubgroup.val_finsetSum]
       simp only [AddSubgroupClass.coe_zsmul, hg, smul_sub, Finset.sum_sub_distrib]

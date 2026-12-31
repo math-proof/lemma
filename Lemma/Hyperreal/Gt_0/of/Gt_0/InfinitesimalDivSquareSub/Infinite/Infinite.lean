@@ -2,7 +2,7 @@ import Lemma.Hyperreal.Infinite.of.InfiniteDiv.NotInfinitesimal
 import Lemma.Hyperreal.Infinite.of.InfinitesimalDiv.NotInfinitesimal
 import Lemma.Hyperreal.LeSt.of.Le.NotInfinite
 import Lemma.Hyperreal.NotInfiniteDiv.of.InfinitesimalDivSquareSub.Infinite.Infinite
-import Lemma.Int.Gt0Add.of.Lt_0.Lt_0
+import Lemma.Nat.Gt0Add.Lt_0.Lt_0
 import Lemma.Nat.Ne.of.Lt
 import Lemma.Rat.DivSquareSub.eq.DivSubAddDivS.Ne_0.Ne_0
 import Lemma.Rat.Gt0Div.of.Lt_0
@@ -39,7 +39,7 @@ private lemma main
     have h_le : a / b + b / a - 2 ≤ (-2 : ℝ) := by
       simp
       apply Le.of.Lt
-      apply Gt0Add.of.Lt_0.Lt_0 h_div_ab_neg h_div_ba_neg
+      apply Gt0Add.Lt_0.Lt_0 h_div_ab_neg h_div_ba_neg
     have h_inf_sub_add_divs : ¬(a / b + b / a - 2) → ∞ := NotInfiniteSub.of.NotInfinite h_inf_add_divs (r := 2)
     have h_st_le := LeSt.of.Le.NotInfinite h_inf_sub_add_divs h_le
     apply NotInfinitesimal.of.NeSt_0
@@ -55,9 +55,9 @@ private lemma main
   have : NeZero (a / b + b / a + 1 / (b * a)) := ⟨
     by
       apply Ne.of.Lt
-      apply Gt0Add.of.Lt_0.Lt_0
+      apply Gt0Add.Lt_0.Lt_0
       ·
-        apply Gt0Add.of.Lt_0.Lt_0 h_div_ab_neg h_div_ba_neg
+        apply Gt0Add.Lt_0.Lt_0 h_div_ab_neg h_div_ba_neg
       ·
         have := Gt0Div.of.Lt_0.left (d := 1) h_mul_ba_neg
         simp at this

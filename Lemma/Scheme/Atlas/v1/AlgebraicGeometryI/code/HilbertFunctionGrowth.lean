@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.HilbertFunctionGrowth
 open Nat MvPolynomial
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [pow_le_ascFactorial_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/HilbertFunctionGrowth.lean)
 -/
 @[path]
-lemma pow_le_ascFactorial_succ
+private lemma pow_le_ascFactorial_succ
   {n d : ℕ} :
 -- imply
   n ^ d ≤ (n + 1).ascFactorial d := by
@@ -26,19 +29,19 @@ lemma pow_le_ascFactorial_succ
 [pow_le_factorial_mul_choose_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/HilbertFunctionGrowth.lean)
 -/
 @[path]
-lemma pow_le_factorial_mul_choose_add
+private lemma pow_le_factorial_mul_choose_add
   {n d : ℕ} :
 -- imply
   n ^ d ≤ d.factorial * (n + d).choose d := by
 -- proof
-  calc n ^ d ≤ (n + 1).ascFactorial d := pow_le_ascFactorial_succ n d
+  calc n ^ d ≤ (n + 1).ascFactorial d := pow_le_ascFactorial_succ
     _ = d.factorial * (n + d).choose d := Nat.ascFactorial_eq_factorial_mul_choose n d
 
 /--
 [choose_add_le_two_pow_mul_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/HilbertFunctionGrowth.lean)
 -/
 @[path]
-lemma choose_add_le_two_pow_mul_pow
+private lemma choose_add_le_two_pow_mul_pow
   {n d : ℕ}
 -- given
   (hnd : d ≤ n) :

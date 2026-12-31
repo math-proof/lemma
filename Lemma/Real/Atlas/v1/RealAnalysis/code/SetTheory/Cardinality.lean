@@ -4,13 +4,16 @@ import Def.v1.Atlas.RealAnalysis.code.SetTheory.Cardinality
 open SetTheory SetTheory.Cardinality
 
 
-namespace SetTheory.Cardinality
+open SetTheory.Cardinality
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [n_lt_two_pow_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Cardinality.lean)
 -/
 @[path]
-lemma n_lt_two_pow_n
+private lemma n_lt_two_pow_n
   {n : ℕ} :
 -- imply
   n < 2 ^ n := by
@@ -24,15 +27,12 @@ lemma n_lt_two_pow_n
       _ ≤ 2 ^ n + 2 ^ n := by omega
       _ = 2 ^ (n + 1) := by rw [pow_succ]; omega
 
-end SetTheory.Cardinality
-
-namespace SetTheory.Cardinality
 
 /--
 [cantor_cardinal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Cardinality.lean)
 -/
 @[path]
-lemma cantor_cardinal
+private lemma cantor_cardinal
   {α : Type*} :
 -- imply
   Cardinal.mk α < Cardinal.mk (Set α) := by
@@ -40,15 +40,13 @@ lemma cantor_cardinal
   rw [Cardinal.mk_set]
   exact Cardinal.cantor (Cardinal.mk α)
 
-end SetTheory.Cardinality
-
-namespace SetTheory.Cardinality
 
 /--
 [cantor_schroeder_bernstein](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/RealAnalysis/code/SetTheory/Cardinality.lean)
 -/
 @[path]
-lemma cantor_schroeder_bernstein
+private lemma cantor_schroeder_bernstein
+  {α β : Type}
   {f : α → β}
   {g : β → α}
 -- given
@@ -58,8 +56,6 @@ lemma cantor_schroeder_bernstein
   Nonempty (α ≃ β) :=
 -- proof
   Function.Embedding.antisymm ⟨f, hf⟩ ⟨g, hg⟩
-
-end SetTheory.Cardinality
 
 
 -- created on 2026-10-23

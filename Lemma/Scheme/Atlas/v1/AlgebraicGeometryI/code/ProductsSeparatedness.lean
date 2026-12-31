@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 open Topology Set
 open scoped TensorProduct
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [closedEmbedding_prodMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProductsSeparatedness.lean)
 -/
 @[path]
-lemma closedEmbedding_prodMap
+private lemma closedEmbedding_prodMap
   [TopologicalSpace X₁]
   [TopologicalSpace Y₁]
   [TopologicalSpace X₂]
@@ -19,9 +22,8 @@ lemma closedEmbedding_prodMap
   (hf : IsClosedEmbedding f)
   (hg : IsClosedEmbedding g) :
 -- imply
-  IsClosedEmbedding (Prod.map f g) where toIsEmbedding :=
--- proof
-  hf.toIsEmbedding.prodMap hg.toIsEmbedding
+  IsClosedEmbedding (Prod.map f g) where
+    toIsEmbedding := hf.toIsEmbedding.prodMap hg.toIsEmbedding
     isClosed_range := by
       rw [Set.range_prodMap]
       exact hf.isClosed_range.prod hg.isClosed_range
@@ -30,7 +32,7 @@ lemma closedEmbedding_prodMap
 [isClosed_prod_of_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProductsSeparatedness.lean)
 -/
 @[path]
-lemma isClosed_prod_of_isClosed
+private lemma isClosed_prod_of_isClosed
   [TopologicalSpace Y₁]
   [TopologicalSpace Y₂]
   {S₁ : Set Y₁}
@@ -47,7 +49,7 @@ lemma isClosed_prod_of_isClosed
 [tensorProduct_map_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProductsSeparatedness.lean)
 -/
 @[path]
-lemma tensorProduct_map_surjective
+private lemma tensorProduct_map_surjective
   [CommSemiring R]
   [AddCommMonoid M]
   [Module R M]
@@ -71,7 +73,7 @@ lemma tensorProduct_map_surjective
 [algHom_tensorProduct_map_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProductsSeparatedness.lean)
 -/
 @[path]
-lemma algHom_tensorProduct_map_surjective
+private lemma algHom_tensorProduct_map_surjective
   [CommSemiring R]
   [CommSemiring A₁]
   [CommSemiring B₁]
@@ -95,7 +97,7 @@ lemma algHom_tensorProduct_map_surjective
 [ringHom_eq_of_crossRatio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProductsSeparatedness.lean)
 -/
 @[path]
-lemma ringHom_eq_of_crossRatio
+private lemma ringHom_eq_of_crossRatio
   [CommRing A]
   [CommRing B]
   [NoZeroDivisors B]
@@ -117,7 +119,7 @@ lemma ringHom_eq_of_crossRatio
 [ringHom_eq_of_eq_on_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProductsSeparatedness.lean)
 -/
 @[path]
-lemma ringHom_eq_of_eq_on_base
+private lemma ringHom_eq_of_eq_on_base
   [CommSemiring R]
   {M : Submonoid R}
   [CommSemiring S]
@@ -136,7 +138,7 @@ lemma ringHom_eq_of_eq_on_base
 [fieldHom_eq_of_eq_on_domain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProductsSeparatedness.lean)
 -/
 @[path]
-lemma fieldHom_eq_of_eq_on_domain
+private lemma fieldHom_eq_of_eq_on_domain
   [CommRing A]
   [IsDomain A]
   [Field K]

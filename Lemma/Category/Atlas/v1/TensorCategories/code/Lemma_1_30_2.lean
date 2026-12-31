@@ -7,7 +7,7 @@ import Def.v1.Atlas.TensorCategories.code.Lemma_1_30_2
 [mem_invariantsSubmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Lemma_1_30_2.lean)
 -/
 @[path]
-lemma mem_invariantsSubmodule
+private lemma mem_invariantsSubmodule
   {k : Type u}
   [Field k]
   {V : Type v}
@@ -24,7 +24,7 @@ lemma mem_invariantsSubmodule
 [invariants_G_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Lemma_1_30_2.lean)
 -/
 @[path]
-lemma invariants_G_invariant
+private lemma invariants_G_invariant
   {k : Type u}
   [Field k]
   {V : Type v}
@@ -52,7 +52,7 @@ lemma invariants_G_invariant
 [invariant_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Lemma_1_30_2.lean)
 -/
 @[path]
-lemma invariant_of_le
+private lemma invariant_of_le
   {k : Type u}
   [Field k]
   {V : Type v}
@@ -72,7 +72,7 @@ lemma invariant_of_le
 [trivial_of_invariants_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Lemma_1_30_2.lean)
 -/
 @[path]
-lemma trivial_of_invariants_eq_top
+private lemma trivial_of_invariants_eq_top
   {k : Type u}
   [Field k]
   {V : Type v}
@@ -90,11 +90,14 @@ lemma trivial_of_invariants_eq_top
   have : v ∈ invariantsSubmodule k V N := by rw [h]; trivial
   rw [mem_invariantsSubmodule] at this
   have := this g hg
-  simp at this
-  exact this
-/-- Easy direction of Lemma 1.30.2. If `G` acts completely reducibly on `V`, then `G` is
+  simpa using this
+/- Easy direction of Lemma 1.30.2. If `G` acts completely reducibly on `V`, then `G` is
 reductive: any unipotent normal subgroup has a `G`-invariant complement to its fixed subspace,
 but the complement must be trivial by Kolchin's theorem. -/
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

@@ -1,4 +1,4 @@
-import Lemma.List.Permute.of.Eq.Val.Eq
+import Lemma.List.Permute.Eq.EqValS.Eq
 import Lemma.List.EqSwap.of.OrLeSLength
 import Lemma.Tensor.LengthCast.eq.Length.of.Eq
 import Lemma.Tensor.LengthPermute.eq.Length.of.Ge_0.GtVal_0
@@ -46,7 +46,7 @@ private lemma main
       rw [Swap]
       rw [Swap.eq.PermutePermute.of.Lt.GtLength]
       ·
-        repeat rw [Permute.of.Eq.Val.Eq]
+        repeat rw [Permute.Eq.EqValS.Eq]
         ·
           rfl
         ·
@@ -81,7 +81,7 @@ private lemma main
       simp [h_gt]
       rw [Swap.eq.PermutePermute.of.Lt.GtLength]
       ·
-        repeat rw [Permute.of.Eq.Val.Eq]
+        repeat rw [Permute.Eq.EqValS.Eq]
         ·
           rfl
         ·
@@ -137,7 +137,7 @@ private lemma ndarray
       rw [Swap]
       rw [Swap.eq.PermutePermute.of.Lt.GtLength]
       ·
-        repeat rw [Permute.of.Eq.Val.Eq]
+        repeat rw [Permute.Eq.EqValS.Eq]
         ·
           rfl
         ·
@@ -172,7 +172,7 @@ private lemma ndarray
       simp [h_gt]
       rw [Swap.eq.PermutePermute.of.Lt.GtLength]
       ·
-        repeat rw [Permute.of.Eq.Val.Eq]
+        repeat rw [Permute.Eq.EqValS.Eq]
         ·
           rfl
         ·

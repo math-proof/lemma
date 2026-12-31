@@ -4,13 +4,16 @@ import Def.v1.Atlas.CombinatorialOptimization.code.Flow.MaxFlowMinCut.Part2
 open Finset BigOperators Classical NetworkFlow
 
 
-namespace NetworkFlow
+open NetworkFlow
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [resCap'_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma resCap'_nonneg
+private lemma resCap'_nonneg
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -22,15 +25,12 @@ lemma resCap'_nonneg
   unfold resCap'
   linarith [fl.flow_nonneg v u, fl.flow_cap u v]
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [ResReachable_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma ResReachable_step
+private lemma ResReachable_step
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -44,15 +44,12 @@ lemma ResReachable_step
 -- proof
   hu.tail hadj
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [maxFlowCut_S](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma maxFlowCut_S
+private lemma maxFlowCut_S
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -64,15 +61,12 @@ lemma maxFlowCut_S
 -- proof
   rfl
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [not_resAdj_of_reach_nonreach](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma not_resAdj_of_reach_nonreach
+private lemma not_resAdj_of_reach_nonreach
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -87,15 +81,12 @@ lemma not_resAdj_of_reach_nonreach
   intro hadj
   exact hv (ResReachable_step hu hadj)
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [resCap'_eq_zero_of_cross](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma resCap'_eq_zero_of_cross
+private lemma resCap'_eq_zero_of_cross
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -109,18 +100,15 @@ lemma resCap'_eq_zero_of_cross
 -- proof
   have hnadj := not_resAdj_of_reach_nonreach hu hv
   unfold resAdj' at hnadj
-  have hge := resCap'_nonneg N fl u v
+  have hge := resCap'_nonneg (N := N) (fl := fl) (u := u) (v := v)
   linarith
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [flow_eq_cap_of_cross](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma flow_eq_cap_of_cross
+private lemma flow_eq_cap_of_cross
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -138,15 +126,12 @@ lemma flow_eq_cap_of_cross
   have hfc := fl.flow_cap u v
   linarith
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [flow_eq_zero_of_cross](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma flow_eq_zero_of_cross
+private lemma flow_eq_zero_of_cross
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -164,15 +149,12 @@ lemma flow_eq_zero_of_cross
   have hfn := fl.flow_nonneg v u
   linarith
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [flowValue_eq_cross](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma flowValue_eq_cross
+private lemma flowValue_eq_cross
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -214,15 +196,12 @@ lemma flowValue_eq_cross
     linarith
   linarith
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [max_flow_min_cut](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)
 -/
 @[path]
-lemma max_flow_min_cut
+private lemma max_flow_min_cut
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -233,7 +212,7 @@ lemma max_flow_min_cut
   ∃ C : STCut N, flowValue N fl = cutCapacity N C := by
 -- proof
   use maxFlowCut N fl hmax
-  have heq := flowValue_eq_cross N fl (maxFlowCut N fl hmax)
+  have heq := flowValue_eq_cross (N := N) (fl := fl) (C := maxFlowCut N fl hmax)
   rw [heq]
   have hfwd : ∑ u ∈ (maxFlowCut N fl hmax).S, ∑ v ∈ (maxFlowCut N fl hmax).Sᶜ, fl.f u v =
     cutCapacity N (maxFlowCut N fl hmax) := by
@@ -265,7 +244,6 @@ lemma max_flow_min_cut
     exact flow_eq_zero_of_cross hu_reach hv_not_reach
   linarith
 
-end NetworkFlow
 
 /--
 [mem_resReachableSet_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/MaxFlowMinCut.lean)

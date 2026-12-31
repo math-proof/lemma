@@ -1,4 +1,4 @@
-import Lemma.List.ProdTake.eq.Mul_ProdTake.of.GtLength
+import Lemma.List.ProdTake_Add_1.eq.Mul_ProdTake.GtLength
 import Lemma.Nat.EqDivMul.of.Ne_0
 open List Nat
 
@@ -15,7 +15,7 @@ private lemma main
 -- imply
   (s.take i).prod = (s.take (i + 1)).prod / s[i] := by
 -- proof
-  rw [ProdTake.eq.Mul_ProdTake.of.GtLength h]
+  rw [ProdTake_Add_1.eq.Mul_ProdTake.GtLength h]
   rw [EqDivMul.of.Ne_0.left]
   grind
 

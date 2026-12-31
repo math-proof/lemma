@@ -1,7 +1,7 @@
 import Lemma.List.DropPermute.eq.AppendRotateTakeDrop
 import Lemma.List.EqTake.of.LeLength
 import Lemma.List.EqTakeAppend.of.Eq_Length
-import Lemma.List.Permute.of.Add.ge.SubLength_1
+import Lemma.List.Permute.Ge_SubLength_1
 import Theorem.Data.List.List.Part2
 open List
 
@@ -26,7 +26,7 @@ private lemma main
     have h_permute := congrArg (·.take (s.length - i)) h_permute
     rw [EqTakeAppend.of.Eq_Length] at h_permute
     ·
-      rw [Permute.of.Add.ge.SubLength_1 (by omega)] at h_permute ⊢
+      rw [Permute.Ge_SubLength_1 (by omega)] at h_permute ⊢
       have hlen_s : ((s.permute i ↑(s.length - 1 - ↑i)).drop i).length ≤ s.length - i := by
         rw [List.length_drop, List.length_permute]
       have hlen_d : ((s.permute i ↑(s.length - 1 - ↑i)).drop i).length ≤ d + 1 := by

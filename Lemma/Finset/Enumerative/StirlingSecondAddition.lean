@@ -2,8 +2,6 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 
 
-namespace MetaMathlibExt
-
 /--
 [inner_Icc_eq_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondAddition.lean)
 -/
@@ -23,9 +21,7 @@ private lemma inner_Icc_eq_range (n k' v : ℕ) :
       exact hnm ⟨Nat.le_of_not_lt hcon, by omega⟩
     rw [Nat.stirlingSecond_eq_zero_of_lt hlt, mul_zero, zero_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [outer_Icc_eq_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondAddition.lean)
@@ -49,9 +45,7 @@ private lemma outer_Icc_eq_range (u k : ℕ) (hu : 0 < u) (f : ℕ → ℕ) :
     obtain ⟨u', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : u ≠ 0)
     rw [Nat.stirlingSecond_succ_zero, zero_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [inner_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondAddition.lean)
@@ -123,9 +117,7 @@ private lemma inner_succ (n K v : ℕ) :
   rw [hA, hB]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [inner_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondAddition.lean)
@@ -140,9 +132,7 @@ private lemma inner_zero (n v : ℕ) :
     rw [Nat.stirlingSecond_succ_zero, mul_zero, zero_mul]
   · simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [inner_zero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondAddition.lean)
@@ -154,9 +144,7 @@ private lemma inner_zero_succ (n v : ℕ) :
   n * ∑ m ∈ Finset.range (v + 1), Nat.choose v m * Nat.stirlingSecond m 0 * n ^ (v - m) := by
   rw [inner_zero n (v + 1), inner_zero n v, pow_succ']
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [inner_one_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondAddition.lean)
@@ -173,9 +161,7 @@ private lemma inner_one_zero (n k' : ℕ) :
   · intro hcon
     exact absurd (Finset.mem_range.mpr (by omega : (0 : ℕ) < 1)) hcon
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [stirlingSecond_addition_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondAddition.lean)
@@ -211,8 +197,8 @@ private lemma stirlingSecond_addition_range (u v : ℕ) (hu : 0 < u) (k : ℕ) :
       rw [e, Nat.stirlingSecond_succ_zero]
       rw [Finset.sum_eq_single 0]
       · have hu0 : Nat.stirlingSecond u 0 = 0 := by
-        obtain ⟨u', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : u ≠ 0)
-        exact Nat.stirlingSecond_succ_zero u'
+          obtain ⟨u', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : u ≠ 0)
+          exact Nat.stirlingSecond_succ_zero u'
         rw [hu0, zero_mul]
       · intro n hn hnn
         simp only [Finset.mem_range] at hn
@@ -266,15 +252,13 @@ private lemma stirlingSecond_addition_range (u v : ℕ) (hu : 0 < u) (k : ℕ) :
         e0, inner_zero_succ (K + 1) v, ih (K + 1), ih K, hF1]
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [stirlingSecond_addition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/StirlingSecondAddition.lean)
 -/
 @[path]
-lemma stirlingSecond_addition
+private lemma stirlingSecond_addition
   {u v k : ℕ}
 -- given
   (hu : 0 < u) :
@@ -310,8 +294,13 @@ lemma stirlingSecond_addition
   rw [h1, houter]
   exact stirlingSecond_addition_range u v hu k
 
-end MetaMathlibExt
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

@@ -5,13 +5,16 @@ open scoped BigOperators
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
+open MetaMathlibExt
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [jacobiStirlingFirst_initial_row](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JacobiStirlingFirstKind.lean)
 -/
 @[path]
-lemma jacobiStirlingFirst_initial_row
+private lemma jacobiStirlingFirst_initial_row
   [CommRing R]
   {k : ℕ}
   {ζ : R} :
@@ -21,15 +24,12 @@ lemma jacobiStirlingFirst_initial_row
   unfold jacobiStirlingFirst jacobiStirlingFirstPoly
   simp [Polynomial.coeff_one]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [jacobiStirlingFirst_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JacobiStirlingFirstKind.lean)
 -/
 @[path]
-lemma jacobiStirlingFirst_recurrence
+private lemma jacobiStirlingFirst_recurrence
   [CommRing R]
   {n k : ℕ}
   {ζ : R} :
@@ -48,15 +48,12 @@ lemma jacobiStirlingFirst_recurrence
     Polynomial.coeff_mul_C,
     mul_comm ((jacobiStirlingFirstPoly n ζ).coeff (k + 1)) _]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [jacobiStirlingFirst_support](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JacobiStirlingFirstKind.lean)
 -/
 @[path]
-lemma jacobiStirlingFirst_support
+private lemma jacobiStirlingFirst_support
   [CommRing R]
   {n k : ℕ}
   {ζ : R}
@@ -68,25 +65,22 @@ lemma jacobiStirlingFirst_support
   induction n generalizing k with
   | zero =>
     have hk : k ≠ 0 := by omega
-    have h0 := jacobiStirlingFirst_initial_row k ζ
+    have h0 := jacobiStirlingFirst_initial_row (k := k) (ζ := ζ)
     rwa [ite_eq_right hk] at h0
   | succ n ih =>
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
     have h1 : n < m := by omega
     have h2 : n < m + 1 := by omega
-    have e1 : jacobiStirlingFirst n m ζ = 0 := ih m h1
-    have e2 : jacobiStirlingFirst n (m + 1) ζ = 0 := ih (m + 1) h2
+    have e1 : jacobiStirlingFirst n m ζ = 0 := ih (k := m) h1
+    have e2 : jacobiStirlingFirst n (m + 1) ζ = 0 := ih (k := m + 1) h2
     rw [jacobiStirlingFirst_recurrence, e1, e2, mul_zero, sub_self]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [jacobiStirlingFirst_diagonal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/JacobiStirlingFirstKind.lean)
 -/
 @[path]
-lemma jacobiStirlingFirst_diagonal
+private lemma jacobiStirlingFirst_diagonal
   [CommRing R]
   {n : ℕ}
   {ζ : R} :
@@ -95,13 +89,11 @@ lemma jacobiStirlingFirst_diagonal
 -- proof
   induction n with
   | zero =>
-    have h0 := jacobiStirlingFirst_initial_row 0 ζ
+    have h0 := jacobiStirlingFirst_initial_row (k := 0) (ζ := ζ)
     rwa [ite_eq_left rfl] at h0
   | succ n ih =>
     rw [jacobiStirlingFirst_recurrence, ih,
-      jacobiStirlingFirst_support n (n + 1) ζ (by omega), mul_zero, sub_zero]
-
-end MetaMathlibExt
+      jacobiStirlingFirst_support (n := n) (k := n + 1) (ζ := ζ) (by omega), mul_zero, sub_zero]
 
 
 -- created on 2026-10-20

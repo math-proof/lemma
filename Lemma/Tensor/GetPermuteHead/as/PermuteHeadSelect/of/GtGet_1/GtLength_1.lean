@@ -6,12 +6,12 @@ import Lemma.List.EraseIdxTail.eq.Drop_2
 import Lemma.List.Get_0.dvd.ProdTakeEraseIdx.Gt_0.Gt_0.GtLength_1
 import Lemma.List.LengthEraseIdx.ge.SubLength_1
 import Lemma.List.Prod.eq.Mul_ProdEraseIdx.of.GtLength
-import Lemma.List.ProdEraseIdx.eq.MulProdS.of.Lt
-import Lemma.List.ProdProd.dvd.ProdEraseIdx.of.Gt
+import Lemma.List.ProdEraseIdx.eq.MulProdS.Lt
+import Lemma.List.ProdDrop.dvd.ProdEraseIdx.Gt
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.List.ProdTakeEraseIdx.eq.MulProdTakeDrop_2.of.Gt_0.GtLength_0
 import Lemma.List.ProdTakeEraseIdx_1.eq.Get_0.of.GtLength_0
-import Lemma.List.TailPermute.eq.PermuteEraseIdx.of.GtLength_1
+import Lemma.List.TailPermute.eq.PermuteEraseIdx_1.GtLength_1
 import Lemma.List.TailRotateTake.eq.RotateTakeEraseIdx.of.GtLength_1
 import Lemma.List.TailTakeEraseIdx.eq.TakeDrop.of.Gt_0
 import Lemma.Nat.EqMin.of.Ge
@@ -177,7 +177,7 @@ private lemma main
                       rw [h_tail_drop]
                       rw [← Prod.eq.MulProdS]
                       simp
-                      rw [ProdEraseIdx.eq.MulProdS.of.Lt (d := d + 1) (by omega)] at h_q'_div
+                      rw [ProdEraseIdx.eq.MulProdS.Lt (d := d + 1) (by omega)] at h_q'_div
                       rw [Mul_Mul.eq.MulMul] at h_q'_div
                       rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_q'_div
                       simp [← h_q_div] at h_q'_div
@@ -190,7 +190,7 @@ private lemma main
                       have h_length_ge := LengthEraseIdx.ge.SubLength_1 s 1
                       have h_prod := ProdDrop.eq.MulProdS (s := s) 2 (d - 1)
                       simp [show 2 + (d - 1) = d + 1 by omega] at h_prod
-                      rw [ProdEraseIdx.eq.Mul_ProdDrop_2.of.GtLength_0 (by omega)] at h_t
+                      rw [ProdEraseIdx_1.eq.MulGet_0ProdDrop_2.GtLength_0 (by omega)] at h_t
                       if h_d : d = 1 then
                         subst h_d
                         simp
@@ -206,7 +206,7 @@ private lemma main
                         rw [TailTail.eq.Drop_2] at h_qₕ_div
                         rw [ProdTakeEraseIdx_1.eq.Get_0.of.GtLength_0 (by omega)] at *
                         simp [h_rₐ] at ⊢ h_qₕ_div
-                        rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)] at *
+                        rw [ProdTake_1.eq.Get_0.GtLength_0 (by omega)] at *
                         rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_qₕ_div h_qₑ_div
                         rw [Div.eq.Zero.of.Lt (by assumption)] at h_qₕ_div h_qₑ_div
                         simp at h_rₑ_mod
@@ -229,7 +229,7 @@ private lemma main
                         rw [TakeTake.eq.Take.of.Ge (show d + 1 ≥ 1 by omega)] at h_rₑ
                         rw [TailTail.eq.Drop_2] at *
                         simp [h_rₐ] at *
-                        rw [ProdTake_1.eq.Get_0.of.GtLength_0 (show s.length > 0 by omega)] at *
+                        rw [ProdTake_1.eq.Get_0.GtLength_0 (show s.length > 0 by omega)] at *
                         simp [h_qₐ_div] at *
                         simp [← h_qr] at h_qₕ_div h_rₕ_mod
                         rw [ProdTakeEraseIdx.eq.MulProdTakeDrop_2.of.Gt_0.GtLength_0 (by omega) (by omega)] at h_qₑ_div
@@ -248,7 +248,7 @@ private lemma main
                           simp [h_rₑ_mod, h_qₕ_div, h_q_div, h_rₕ_mod]
                           simp [h_r, Div.eq.Zero.of.Lt h_t, Nat.mod_one]
                         ·
-                          apply Dvd_Mul.of.Dvd
+                          apply Dvd_Mul.Dvd
                           apply Get_0.dvd.ProdTakeEraseIdx.Gt_0.Gt_0.GtLength_1
                           repeat omega
                       else
@@ -266,7 +266,7 @@ private lemma main
                         simp [h_mod_eq_1] at *
                         rw [TakeTake.eq.Take.of.Ge (show d + 1 ≥ 1 by omega)] at *
                         rw [TailTail.eq.Drop_2] at *
-                        rw [ProdTake_1.eq.Get_0.of.GtLength_0 (show s.length > 0 by omega)] at *
+                        rw [ProdTake_1.eq.Get_0.GtLength_0 (show s.length > 0 by omega)] at *
                         rw [ProdTakeEraseIdx_1.eq.Get_0.of.GtLength_0 (by omega)] at *
                         rw [ProdTakeEraseIdx.eq.MulProdTakeDrop_2.of.Gt_0.GtLength_0 (by omega) (by omega)] at *
                         rw [Mul_Mul.eq.MulMul] at h_qₑ_div
@@ -293,11 +293,11 @@ private lemma main
                           rw [h_rₑ_eq, ← h_qₐ_div, h_qₕ_eq, ← h_rₕ_eq]
                           ring
                         ·
-                          apply Dvd_Mul.of.Dvd
+                          apply Dvd_Mul.Dvd
                           apply Dvd_Mul
                     ·
-                      apply Dvd_Mul.of.Dvd
-                      apply ProdProd.dvd.ProdEraseIdx.of.Gt
+                      apply Dvd_Mul.Dvd
+                      apply ProdDrop.dvd.ProdEraseIdx.Gt
                       omega
                   ·
                     apply ProdTake_1.eq.HeadD_1
@@ -318,12 +318,12 @@ private lemma main
         ·
           rw [MulProdS.eq.ProdAppend]
           apply congrArg
-          rw [← Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0 (by omega)]
-          have := Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0 (s := s.eraseIdx 1) (by rw [LengthEraseIdx.eq.SubLength_1.of.GtLength (by omega)]; omega) (d - 1)
+          rw [← Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0 (by omega)]
+          have := Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0 (s := s.eraseIdx 1) (by rw [LengthEraseIdx.eq.SubLength_1.of.GtLength (by omega)]; omega) (d - 1)
           rw [EqAddSub.of.Ge (by omega)] at this
           rw [← this]
           simp
-          exact TailPermute.eq.PermuteEraseIdx.of.GtLength_1.pos h
+          exact TailPermute.eq.PermuteEraseIdx_1.GtLength_1.pos h
 
 @[path]
 private lemma ndarray
@@ -409,7 +409,7 @@ private lemma ndarray
     have hsh0 : sh[0] = s[1] := hlen0.symm.trans hlen
     have hk0 : k < sh[0] := by rwa [hsh0]
     let i₀ : Fin sh[0] := ⟨k, hk0⟩
-    have htake := ProdTake_1.eq.Get_0.of.GtLength_0 h0 (s := sh)
+    have htake := ProdTake_1.eq.Get_0.GtLength_0 h0 (s := sh)
     let i₁ := Fin.cast htake.symm i₀
     have h_split := DataGet.as.GetSplitAtData.of.GtLength_0.ndarray
       (X := X.permuteHead (d + 1)) (i := i₀) h0
@@ -427,11 +427,11 @@ private lemma ndarray
         rw [← Tail.eq.Drop_1]
         rw [MulProdS.eq.ProdAppend]
         apply congrArg
-        rw [← Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0 (by omega)]
-        have := Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0 (s := s.eraseIdx 1) (by rw [LengthEraseIdx.eq.SubLength_1.of.GtLength (by omega)]; omega) (d - 1)
+        rw [← Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0 (by omega)]
+        have := Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0 (s := s.eraseIdx 1) (by rw [LengthEraseIdx.eq.SubLength_1.of.GtLength (by omega)]; omega) (d - 1)
         rw [EqAddSub.of.Ge (by omega)] at this
         rw [← this]
-        exact TailPermute.eq.PermuteEraseIdx.of.GtLength_1.pos h
+        exact TailPermute.eq.PermuteEraseIdx_1.GtLength_1.pos h
       have h_shape_tail : ((s.take (d + 1)).rotate 1 ++ s.drop (d + 1)).tail =
           ((s.eraseIdx 1).take d).rotate 1 ++ (s.eraseIdx 1).drop d := by
         rw [TailAppend.eq.AppendTail.of.GtLength_0]
@@ -566,7 +566,7 @@ private lemma ndarray
           rw [h_tail_drop]
           rw [← Prod.eq.MulProdS]
           simp
-          rw [ProdEraseIdx.eq.MulProdS.of.Lt (d := d + 1) (by omega)] at h_q'_div
+          rw [ProdEraseIdx.eq.MulProdS.Lt (d := d + 1) (by omega)] at h_q'_div
           rw [Mul_Mul.eq.MulMul] at h_q'_div
           rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_q'_div
           simp [← h_q_div] at h_q'_div
@@ -579,7 +579,7 @@ private lemma ndarray
           have h_length_ge := LengthEraseIdx.ge.SubLength_1 s 1
           have h_prod := ProdDrop.eq.MulProdS (s := s) 2 (d - 1)
           simp [show 2 + (d - 1) = d + 1 by omega] at h_prod
-          rw [ProdEraseIdx.eq.Mul_ProdDrop_2.of.GtLength_0 (by omega)] at h_t
+          rw [ProdEraseIdx_1.eq.MulGet_0ProdDrop_2.GtLength_0 (by omega)] at h_t
           if h_d : d = 1 then
             subst h_d
             simp
@@ -595,7 +595,7 @@ private lemma ndarray
             rw [TailTail.eq.Drop_2] at h_qₕ_div
             rw [ProdTakeEraseIdx_1.eq.Get_0.of.GtLength_0 (by omega)] at *
             simp [h_rₐ] at ⊢ h_qₕ_div
-            rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)] at *
+            rw [ProdTake_1.eq.Get_0.GtLength_0 (by omega)] at *
             rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_qₕ_div h_qₑ_div
             rw [Div.eq.Zero.of.Lt (by assumption)] at h_qₕ_div h_qₑ_div
             simp at h_rₑ_mod
@@ -618,7 +618,7 @@ private lemma ndarray
             rw [TakeTake.eq.Take.of.Ge (show d + 1 ≥ 1 by omega)] at h_rₑ
             rw [TailTail.eq.Drop_2] at *
             simp [h_rₐ] at *
-            rw [ProdTake_1.eq.Get_0.of.GtLength_0 (show s.length > 0 by omega)] at *
+            rw [ProdTake_1.eq.Get_0.GtLength_0 (show s.length > 0 by omega)] at *
             simp [h_qₐ_div] at *
             simp [← h_qr] at h_qₕ_div h_rₕ_mod
             rw [ProdTakeEraseIdx.eq.MulProdTakeDrop_2.of.Gt_0.GtLength_0 (by omega) (by omega)] at h_qₑ_div
@@ -637,7 +637,7 @@ private lemma ndarray
               simp [h_rₑ_mod, h_qₕ_div, h_q_div, h_rₕ_mod]
               simp [h_r, Div.eq.Zero.of.Lt h_t, Nat.mod_one]
             ·
-              apply Dvd_Mul.of.Dvd
+              apply Dvd_Mul.Dvd
               apply Get_0.dvd.ProdTakeEraseIdx.Gt_0.Gt_0.GtLength_1
               repeat omega
           else
@@ -655,7 +655,7 @@ private lemma ndarray
             simp [h_mod_eq_1] at *
             rw [TakeTake.eq.Take.of.Ge (show d + 1 ≥ 1 by omega)] at *
             rw [TailTail.eq.Drop_2] at *
-            rw [ProdTake_1.eq.Get_0.of.GtLength_0 (show s.length > 0 by omega)] at *
+            rw [ProdTake_1.eq.Get_0.GtLength_0 (show s.length > 0 by omega)] at *
             rw [ProdTakeEraseIdx_1.eq.Get_0.of.GtLength_0 (by omega)] at *
             rw [ProdTakeEraseIdx.eq.MulProdTakeDrop_2.of.Gt_0.GtLength_0 (by omega) (by omega)] at *
             rw [Mul_Mul.eq.MulMul] at h_qₑ_div
@@ -682,11 +682,11 @@ private lemma ndarray
               rw [h_rₑ_eq, ← h_qₐ_div, h_qₕ_eq, ← h_rₕ_eq]
               ring
             ·
-              apply Dvd_Mul.of.Dvd
+              apply Dvd_Mul.Dvd
               apply Dvd_Mul
         ·
-          apply Dvd_Mul.of.Dvd
-          apply ProdProd.dvd.ProdEraseIdx.of.Gt
+          apply Dvd_Mul.Dvd
+          apply ProdDrop.dvd.ProdEraseIdx.Gt
           omega
       ·
         change k * (((s.take (d + 1)).rotate 1 ++ s.drop (d + 1)).drop 1).prod + ↑t =

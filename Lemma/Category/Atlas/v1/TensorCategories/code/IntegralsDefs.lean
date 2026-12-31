@@ -1,6 +1,44 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Abbrev.v1.Atlas.TensorCategories.code.IntegralsDefs
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Coalgebra.Convolution
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+import Mathlib.CategoryTheory.Simple
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.CategoryTheory.Adjunction.Unique
+import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+import Mathlib.CategoryTheory.Limits.Preserves.Finite
+import Mathlib.RingTheory.Finiteness.Basic
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.LinearAlgebra.Dual.Defs
+import Mathlib.CategoryTheory.Yoneda
+import Instance.v1.Atlas.TensorCategories.code.InvertibleObjects
+import Theorem.Category.Atlas.v1.TensorCategories.code.InvertibleObjects
+import Theorem.Category.Atlas.v1.TensorCategories.code.PivotalSpherical
+import Mathlib.CategoryTheory.Preadditive.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
+import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import Abbrev.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+import Structure.TensorCategories.Proposition_1_37_3.All_Eq_AddLeftQuantumTraceS.All_Eq_AddRightQuantumTraceS
+import Def.v1.Atlas.TensorCategories.code.CategoricalFreeness.Part2
+import Def.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part5
+import Instance.HasDistinguishedInvertibleData.Type
+import Lemma.Category.Atlas.v1.TensorCategories.code.DistinguishedInvertible
+import Class.v1.Atlas.TensorCategories.code.IntegralsDefs
+import Structure.DistinguishedCharacter.Function.IsLeftIntegral.All_Eq_SMul
+import Def.v1.Atlas.TensorCategories.code.IntegralsDefs.Part2
+
+
 open Coalgebra
 open scoped TensorProduct
 open CategoryTheory MonoidalCategory
@@ -11,7 +49,7 @@ open CategoryTheory
 [isLeftIntegral_iff_def_1_52_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma isLeftIntegral_iff_def_1_52_1
+private lemma isLeftIntegral_iff_def_1_52_1
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -28,7 +66,7 @@ lemma isLeftIntegral_iff_def_1_52_1
 [isRightIntegral_iff_def_1_52_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma isRightIntegral_iff_def_1_52_1
+private lemma isRightIntegral_iff_def_1_52_1
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -47,7 +85,7 @@ variable {R : Type u} [CommSemiring R] {H : Type v} [Semiring H] [Algebra R H] [
 [isLeftIntegral_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma isLeftIntegral_zero
+private lemma isLeftIntegral_zero
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -63,7 +101,7 @@ lemma isLeftIntegral_zero
 [isRightIntegral_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma isRightIntegral_zero
+private lemma isRightIntegral_zero
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -79,7 +117,7 @@ lemma isRightIntegral_zero
 [IsLeftIntegral.smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsLeftIntegral.smul
+private lemma isLeftIntegral_smul
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -99,7 +137,7 @@ lemma IsLeftIntegral.smul
 [IsRightIntegral.smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsRightIntegral.smul
+private lemma isRightIntegral_smul
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -119,7 +157,7 @@ lemma IsRightIntegral.smul
 [IsLeftIntegral.add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsLeftIntegral.add
+private lemma isLeftIntegral_add
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -139,7 +177,7 @@ lemma IsLeftIntegral.add
 [IsRightIntegral.add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsRightIntegral.add
+private lemma isRightIntegral_add
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -162,7 +200,7 @@ variable (k : Type u) [CommSemiring k] (H : Type v) [Semiring H] [Algebra k H] [
 [mem_leftIntSubmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma mem_leftIntSubmodule
+private lemma mem_leftIntSubmodule
   {k : Type u}
   [CommSemiring k]
   {H : Type v}
@@ -179,7 +217,7 @@ lemma mem_leftIntSubmodule
 [mem_rightIntSubmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma mem_rightIntSubmodule
+private lemma mem_rightIntSubmodule
   {k : Type u}
   [CommSemiring k]
   {H : Type v}
@@ -197,7 +235,7 @@ end IntegralSubmodules
 [exists_nonzero_spanning_of_finrank_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma exists_nonzero_spanning_of_finrank_one
+private lemma exists_nonzero_spanning_of_finrank_one
   {k : Type u}
   [Field k]
   {H : Type v}
@@ -232,7 +270,7 @@ variable (k : Type u) [Field k] (H : Type v) [Ring H] [Algebra k H] [Coalgebra k
 [IsLeftIntegral.sq_eq_counit_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsLeftIntegral.sq_eq_counit_smul
+private lemma isLeftIntegral_sq_eq_counit_smul
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -251,7 +289,7 @@ lemma IsLeftIntegral.sq_eq_counit_smul
 [IsRightIntegral.sq_eq_counit_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsRightIntegral.sq_eq_counit_smul
+private lemma isRightIntegral_sq_eq_counit_smul
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -270,7 +308,7 @@ lemma IsRightIntegral.sq_eq_counit_smul
 [counit_ne_zero_of_sq_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma counit_ne_zero_of_sq_ne_zero
+private lemma counit_ne_zero_of_sq_ne_zero
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -285,13 +323,13 @@ lemma counit_ne_zero_of_sq_ne_zero
   Coalgebra.counit (R := R) I ≠ 0 := by
 -- proof
   intro hε
-  exact hsq (by rw [hI.sq_eq_counit_smul, hε, zero_smul])
+  exact hsq (by rw [isLeftIntegral_sq_eq_counit_smul hI, hε, zero_smul])
 
 /--
 [sq_ne_zero_of_idempotent_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma sq_ne_zero_of_idempotent_ne_zero
+private lemma sq_ne_zero_of_idempotent_ne_zero
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -306,6 +344,7 @@ lemma sq_ne_zero_of_idempotent_ne_zero
   I * I ≠ 0 := by
 -- proof
   rwa [hI]
+end Prop1523
 section IntegralNormalization
 variable {k : Type u} [Field k] {A : Type v} [Semiring A] [Algebra k A] [Coalgebra k A]
 
@@ -313,7 +352,7 @@ variable {k : Type u} [Field k] {A : Type v} [Semiring A] [Algebra k A] [Coalgeb
 [isLeftIntegral_normalize](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma isLeftIntegral_normalize
+private lemma isLeftIntegral_normalize
   {k : Type u}
   [Field k]
   {A : Type v}
@@ -325,7 +364,8 @@ lemma isLeftIntegral_normalize
   (hI : IsLeftIntegral k A I)
   (_hε : Coalgebra.counit (R := k) I ≠ 0) :
 -- imply
-  let J := (Coalgebra.counit (R := k) I)⁻¹ • I IsLeftIntegral k A J ∧ J * J = J := by
+  let J := (Coalgebra.counit (R := k) I)⁻¹ • I
+  IsLeftIntegral k A J ∧ J * J = J := by
 -- proof
   set c := Coalgebra.counit (R := k) I with hc_def
   refine ⟨⟨fun x => ?_⟩, ?_⟩
@@ -345,7 +385,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 [prop_1_52_5_ii_implies_i](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma prop_1_52_5_ii_implies_i
+private lemma prop_1_52_5_ii_implies_i
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -368,7 +408,7 @@ lemma prop_1_52_5_ii_implies_i
 [prop_1_52_5_iii_iff_ii](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma prop_1_52_5_iii_iff_ii
+private lemma prop_1_52_5_iii_iff_ii
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -388,23 +428,17 @@ lemma prop_1_52_5_iii_iff_ii
   constructor
   · exact counit_ne_zero_of_sq_ne_zero hI
   · intro hε
-    rw [hI.sq_eq_counit_smul]
+    rw [isLeftIntegral_sq_eq_counit_smul hI]
     exact smul_ne_zero hε hne
 end Prop1525_ii_implies_i
 section DistinguishedCharacter
-variable (R : Type u) [CommSemiring R] (H : Type v) [Semiring H] [Algebra R H] [Coalgebra R H]
+variable {R : Type u} [CommSemiring R] {H : Type v} [Semiring H] [Algebra R H] [Coalgebra R H]
 
 /--
 [IsLeftIntegral.right_mul_isLeftIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsLeftIntegral.right_mul_isLeftIntegral
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type v}
-  [Semiring H]
-  [Algebra R H]
-  [Coalgebra R H]
+private lemma isLeftIntegral_right_mul_isLeftIntegral
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -425,7 +459,7 @@ lemma IsLeftIntegral.right_mul_isLeftIntegral
 [distinguished_char_eq_counit_of_unimodular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma distinguished_char_eq_counit_of_unimodular
+private lemma distinguished_char_eq_counit_of_unimodular
   {k : Type u}
   [Field k]
   {H : Type v}
@@ -433,10 +467,10 @@ lemma distinguished_char_eq_counit_of_unimodular
   [Algebra k H]
   [Coalgebra k H]
   {I : H}
-  {dc : DistinguishedCharacter k H I}
+  {dc : DistinguishedCharacter I}
 -- given
   (hI_ne : I ≠ 0)
-  (huni : IsUnimodularAlgebra k H) :
+  (huni : IsUnimodularAlgebra (R := k) (H := H)) :
 -- imply
   ∀ x : H, dc.χ x = Coalgebra.counit (R := k) x := by
 -- proof
@@ -457,7 +491,7 @@ lemma distinguished_char_eq_counit_of_unimodular
 [left_integral_is_right_of_char_eq_counit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma left_integral_is_right_of_char_eq_counit
+private lemma left_integral_is_right_of_char_eq_counit
   {k : Type u}
   [Field k]
   {H : Type v}
@@ -465,13 +499,14 @@ lemma left_integral_is_right_of_char_eq_counit
   [Algebra k H]
   [Coalgebra k H]
   {I : H}
-  {dc : DistinguishedCharacter k H I}
+  {dc : DistinguishedCharacter I}
 -- given
   (hχε : ∀ x : H, dc.χ x = Coalgebra.counit (R := k) x) :
 -- imply
   IsRightIntegral k H I :=
 -- proof
   ⟨fun x => by rw [dc.right_law x, hχε x]⟩
+end DistinguishedCharacter
 section BialgebraIntegrals
 variable {R : Type u} [CommSemiring R] {H : Type v} [Semiring H] [Bialgebra R H]
 
@@ -479,7 +514,7 @@ variable {R : Type u} [CommSemiring R] {H : Type v} [Semiring H] [Bialgebra R H]
 [IsLeftIntegral.unit_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsLeftIntegral.unit_mul
+private lemma isLeftIntegral_unit_mul
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -497,7 +532,7 @@ lemma IsLeftIntegral.unit_mul
 [IsLeftIntegral.counit_smul_self_eq_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
 @[path]
-lemma IsLeftIntegral.counit_smul_self_eq_sq
+private lemma isLeftIntegral_counit_smul_self_eq_sq
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -509,13 +544,15 @@ lemma IsLeftIntegral.counit_smul_self_eq_sq
 -- imply
   Coalgebra.counit (R := R) I • I = I * I :=
 -- proof
-  (hI.sq_eq_counit_smul).symm
+  (isLeftIntegral_sq_eq_counit_smul hI).symm
 end BialgebraIntegrals
 section Prop1525Full
 variable {k : Type u} [Field k] {H : Type v} [Ring H] [Algebra k H] [Coalgebra k H]
-/-- Equivalence (i) ↔ (ii) of Proposition 1.52.5: `H` is semisimple iff `ε(I) ≠ 0`
-for a nonzero left integral `I`. -/
 end Prop1525Full
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

@@ -18,8 +18,8 @@ private lemma main
     apply Lt0Mul.of.Gt_0.Gt_0 h_a_0
     apply Gt_0.of.Gt_0.InfinitesimalDivSquareSub.Infinite.Infinite h_a h_b h h_a_0
   else if h_a_0 : a < 0 then
-    apply Lt0Mul.of.Lt_0.Lt_0 h_a_0
-    have h_a_0 := GtNeg_0.of.Lt_0 h_a_0
+    apply Lt0Mul.Lt_0.Lt_0 h_a_0
+    have h_a_0 := GtNeg_0.Lt_0 h_a_0
     have h_a := InfiniteNeg.of.Infinite h_a
     have h_b := InfiniteNeg.of.Infinite h_b
     have h : ((-a - -b)² / ((-a)² + (-b)² + 1)) → 0 := by

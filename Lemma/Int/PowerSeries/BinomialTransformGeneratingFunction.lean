@@ -3,13 +3,15 @@ import Initialize.Tactic.Attr.Basic
 open scoped BigOperators
 
 
-namespace MetaMathlibExt
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [mk_sum_choose_mul_eq_inv_one_sub_mul_subst](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PowerSeries/BinomialTransformGeneratingFunction.lean)
 -/
 @[path]
-lemma mk_sum_choose_mul_eq_inv_one_sub_mul_subst
+private lemma mk_sum_choose_mul_eq_inv_one_sub_mul_subst
   [Field K]
   {a : ℕ → K} :
 -- imply
@@ -179,15 +181,12 @@ lemma mk_sum_choose_mul_eq_inv_one_sub_mul_subst
   have hfin := congrArg (u * ·) key
   rwa [← mul_assoc, hcancel, one_mul] at hfin
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [ordinary_generating_function_binomial_transform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PowerSeries/BinomialTransformGeneratingFunction.lean)
 -/
 @[path]
-lemma ordinary_generating_function_binomial_transform
+private lemma ordinary_generating_function_binomial_transform
   {a : ℕ → ℝ} :
 -- imply
   PowerSeries.mk
@@ -197,9 +196,7 @@ lemma ordinary_generating_function_binomial_transform
     (PowerSeries.mk a).subst
     ((PowerSeries.X : PowerSeries ℝ) * (1 - PowerSeries.X)⁻¹) :=
 -- proof
-  mk_sum_choose_mul_eq_inv_one_sub_mul_subst a
-
-end MetaMathlibExt
+  mk_sum_choose_mul_eq_inv_one_sub_mul_subst
 
 
 -- created on 2026-10-20

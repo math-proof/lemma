@@ -4,13 +4,16 @@ import Theorem.v1.Atlas.AlgebraicGeometryI.code.CohomologyP1.Part2
 open CohomologyP1
 
 
-namespace CohomologyP1
+open CohomologyP1
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [H0_O_neg1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CohomologyP1.lean)
 -/
 @[path]
-lemma H0_O_neg1
+private lemma H0_O_neg1
   {k : Type}
   [Field k] :
 -- imply
@@ -18,15 +21,12 @@ lemma H0_O_neg1
 -- proof
   H0_vanishes_neg k (-1) (by norm_num)
 
-end CohomologyP1
-
-namespace CohomologyP1
 
 /--
 [finrank_H1_O_neg1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CohomologyP1.lean)
 -/
 @[path]
-lemma finrank_H1_O_neg1
+private lemma finrank_H1_O_neg1
   {k : Type}
   [Field k] :
 -- imply
@@ -35,15 +35,12 @@ lemma finrank_H1_O_neg1
   have := finrank_H1_neg k (-1) (by norm_num : (-1 : ℤ) < 0)
   simpa using this
 
-end CohomologyP1
-
-namespace CohomologyP1
 
 /--
 [finrank_H1_O_neg2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CohomologyP1.lean)
 -/
 @[path]
-lemma finrank_H1_O_neg2
+private lemma finrank_H1_O_neg2
   {k : Type}
   [Field k] :
 -- imply
@@ -52,7 +49,6 @@ lemma finrank_H1_O_neg2
   have := finrank_H1_neg k (-2) (by norm_num : (-2 : ℤ) < 0)
   simpa using this
 
-end CohomologyP1
 
 /--
 [cechH0_eq_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CohomologyP1.lean)
@@ -91,7 +87,7 @@ private lemma complement_union_eq
 -- imply
   (Set.Ici (0 : ℤ) ∪ Set.Iic n)ᶜ = Set.Ioo n 0 := by
 -- proof
-  apply CohomologyP1.complement_union k n
+  apply CohomologyP1.complement_union n
 
 /--
 [finrank_supported_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CohomologyP1.lean)
@@ -170,11 +166,11 @@ private lemma finrank_H1_neg_eq
   [Field k]
   {n : ℤ}
 -- given
-  (_ : n < 0) :
+  (hn : n < 0) :
 -- imply
   Module.finrank k ((ℤ →₀ k) ⧸ (NonNeg k ⊔ AtMost k n)) = (-n - 1).toNat := by
 -- proof
-  apply CohomologyP1.finrank_H1_neg k n _
+  apply CohomologyP1.finrank_H1_neg k n hn
 
 
 -- created on 2026-10-23

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.SpaceFillingCurve
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.SpaceFillingCurve
 open Finset NNReal ENNReal SpaceFillingCurve
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SpaceFillingCurve
 
 /--
 [holderWith_of_dist_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SpaceFillingCurve.lean)
 -/
 @[path]
-lemma holderWith_of_dist_bound
+private lemma main
   [PseudoMetricSpace X]
   [PseudoMetricSpace Y]
   {f : X → Y}
@@ -25,18 +26,22 @@ lemma holderWith_of_dist_bound
   rw [edist_nndist, edist_nndist,
     ← ENNReal.coe_rpow_of_nonneg _ (NNReal.coe_nonneg r), ← ENNReal.coe_mul]
   exact ENNReal.coe_le_coe.mpr
-    (by rw [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_rpow, coe_nndist, coe_nndist]
+    (by
+      rw [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_rpow, coe_nndist, coe_nndist]
       exact h x y)
 
-end SpaceFillingCurve
 
-namespace SpaceFillingCurve
+/--
+[holderWith_of_dist_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SpaceFillingCurve.lean)
+-/
+public abbrev SpaceFillingCurve.holderWith_of_dist_bound := @_root_.main
+
 
 /--
 [holder_half_sq_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SpaceFillingCurve.lean)
 -/
 @[path]
-lemma holder_half_sq_bound
+private lemma holder_half_sq_bound_path
   [PseudoMetricSpace X]
   [PseudoMetricSpace Y]
   {C : NNReal}
@@ -51,8 +56,8 @@ lemma holder_half_sq_bound
   have hr : ((2⁻¹ : NNReal) : ℝ) = (1/2 : ℝ) := by norm_num
   rw [hr] at h
   have hdist : (0 : ℝ) ≤ dist x y := dist_nonneg
-  calc dist (f x) (f y) ^ 2
-    ≤ (↑C * dist x y ^ (1/2 : ℝ)) ^ 2 := by
+  calc
+    dist (f x) (f y) ^ 2 ≤ (↑C * dist x y ^ (1/2 : ℝ)) ^ 2 := by
       apply sq_le_sq'
       · linarith [dist_nonneg (α := Y) (x := f x) (y := f y)]
       · exact h
@@ -61,15 +66,18 @@ lemma holder_half_sq_bound
       rw [← Real.rpow_natCast (dist x y ^ (1/2 : ℝ)) 2, ← Real.rpow_mul hdist]; norm_num
     _ = C ^ 2 * dist x y := by norm_num
 
-end SpaceFillingCurve
 
-namespace SpaceFillingCurve
+/--
+[holder_half_sq_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SpaceFillingCurve.lean)
+-/
+public abbrev SpaceFillingCurve.holder_half_sq_bound := @_root_.holder_half_sq_bound_path
+
 
 /--
 [fin_telescoping_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SpaceFillingCurve.lean)
 -/
 @[path]
-lemma fin_telescoping_sum
+private lemma fin_telescoping_sum_path
   {m : ℕ}
   {f : Fin (m + 1) → ℝ} :
 -- imply
@@ -83,15 +91,18 @@ lemma fin_telescoping_sum
   rw [hsum, Fin.sum_univ_eq_sum_range (fun k => g (k + 1) - g k) m,
     Finset.sum_range_sub g m, hg m (by omega), hg 0 (by omega)]
 
-end SpaceFillingCurve
 
-namespace SpaceFillingCurve
+/--
+[fin_telescoping_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SpaceFillingCurve.lean)
+-/
+public abbrev SpaceFillingCurve.fin_telescoping_sum := @_root_.fin_telescoping_sum_path
+
 
 /--
 [monotone_cyclic_sum_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SpaceFillingCurve.lean)
 -/
 @[path]
-lemma monotone_cyclic_sum_le_two
+private lemma monotone_cyclic_sum_le_two_path
   {n : ℕ}
   {f : Fin n → ℝ}
 -- given
@@ -99,7 +110,7 @@ lemma monotone_cyclic_sum_le_two
   (hf_lo : ∀ i, 0 ≤ f i)
   (hf_hi : ∀ i, f i ≤ 1) :
 -- imply
-  ∑ i : Fin n, := by
+  ∑ i : Fin n, |f i - f ⟨(i.val + 1) % n, Nat.mod_lt _ (Fin.pos i)⟩| ≤ 2 := by
 -- proof
   obtain _ | m := n
   · simp
@@ -137,13 +148,8 @@ lemma monotone_cyclic_sum_le_two
     intro i; split_ifs with hi
     · simp only [Fin.val_castSucc] at hi ⊢; rfl
     · exfalso; exact hi i.isLt
-  simp_rw [h_int]; linarith [fin_telescoping_sum m f]
-/-- Lemma 9.6.9 (space-filling curve heuristic for TSP). There exists an absolute constant
-$C$ such that for any $n$ points in the unit square one can find a Hamilton cycle (i.e. a
-permutation $\sigma$) with
-$\sum_{i=1}^{n} \| x_{\sigma(i)} - x_{\sigma(i+1)} \|^2 \le C$. -/
-
-end SpaceFillingCurve
+  simp_rw [h_int]; linarith [fin_telescoping_sum_path (m := m) (f := f)]
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

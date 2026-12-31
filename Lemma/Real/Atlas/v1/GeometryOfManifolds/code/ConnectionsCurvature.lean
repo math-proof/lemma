@@ -1,27 +1,30 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Tactic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
-import Def.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part8
-import Structure.ChernConnection.Function.Function.Function.Type.Type.EqMul.EqMul.All_Eq_AddDel_Dbar.Type.Eq_Mul_Del.Eq_Del
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.Ring.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Tactic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
+public import Def.v1.Atlas.GeometryOfManifolds.code.ConnectionsCurvature.Part8
+public import Structure.ChernConnection.Function.Function.Function.Type.Type.EqMul.EqMul.All_Eq_AddDel_Dbar.Type.Eq_Mul_Del.Eq_Del
 open Bundle NormedSpace DifferentialFormSpace
 open scoped Manifold ContDiff Topology
 open DifferentialFormSpace
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [gauge_transformation_curvature](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
 -/
 @[path]
-lemma gauge_transformation_curvature
+private lemma main
   [Ring R]
   {d : R → R}
   {g g_inv A A' dg : R}
@@ -45,23 +48,29 @@ lemma gauge_transformation_curvature
       _ = (d A * g - A * dg) - dg * A' := by rw [h1]
       _ = d A * g - A * dg - dg * A' := by noncomm_ring
   have step2 : g * (d A' + A' * A') = (d A + A * A) * g := by
-    calc g * (d A' + A' * A')
-      = g * d A' + g * A' * A' := by rw [mul_add, mul_assoc]
+    calc
+      g * (d A' + A' * A') = g * d A' + g * A' * A' := by rw [mul_add, mul_assoc]
       _ = (d A * g - A * dg - dg * A') + (A * g + dg) * A' := by rw [step1, h_gauge]
       _ = d A * g - A * dg + A * (g * A') := by noncomm_ring
       _ = d A * g - A * dg + A * (A * g + dg) := by rw [h_gauge]
       _ = (d A + A * A) * g := by noncomm_ring
-  calc d A' + A' * A'
-    = g_inv * (g * (d A' + A' * A')) := by
+  calc
+    d A' + A' * A' = g_inv * (g * (d A' + A' * A')) := by
       rw [← mul_assoc, hg_left, one_mul]
     _ = g_inv * ((d A + A * A) * g) := by rw [step2]
     _ = g_inv * (d A + A * A) * g := by rw [mul_assoc]
+
+
+/--
+[gauge_transformation_curvature](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
+-/
+public abbrev gauge_transformation_curvature := @_root_.main
 
 /--
 [totalChernForm_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
 -/
 @[path]
-lemma totalChernForm_def
+private lemma totalChernForm_def_path
   {r : ℕ}
   [CommRing R]
   {curvMatrix : Matrix (Fin r) (Fin r) R}
@@ -71,11 +80,17 @@ lemma totalChernForm_def
 -- proof
   rfl
 
+
+/--
+[totalChernForm_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
+-/
+public abbrev totalChernForm_def := @_root_.totalChernForm_def_path
+
 /--
 [totalChernFormWithScalar_eq_totalChernForm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
 -/
 @[path]
-lemma totalChernFormWithScalar_eq_totalChernForm
+private lemma totalChernFormWithScalar_eq_totalChernForm_path
   {r : ℕ}
   [CommRing R]
   [Algebra ℂ R]
@@ -85,11 +100,17 @@ lemma totalChernFormWithScalar_eq_totalChernForm
 -- proof
   rfl
 
+
+/--
+[totalChernFormWithScalar_eq_totalChernForm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
+-/
+public abbrev totalChernFormWithScalar_eq_totalChernForm := @_root_.totalChernFormWithScalar_eq_totalChernForm_path
+
 /--
 [totalChernFormWithScalar_rank_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
 -/
 @[path]
-lemma totalChernFormWithScalar_rank_one
+private lemma totalChernFormWithScalar_rank_one_path
   [CommRing R]
   [Algebra ℂ R]
   {curvMatrix : Matrix (Fin 1) (Fin 1) R} :
@@ -99,11 +120,17 @@ lemma totalChernFormWithScalar_rank_one
   simp only [totalChernFormWithScalar, totalChernForm, Matrix.det_fin_one, Matrix.smul_apply,
     Matrix.add_apply, Matrix.one_apply_eq, smul_eq_mul]
 
+
+/--
+[totalChernFormWithScalar_rank_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
+-/
+public abbrev totalChernFormWithScalar_rank_one := @_root_.totalChernFormWithScalar_rank_one_path
+
 /--
 [chernClass_homog](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
 -/
 @[path]
-lemma chernClass_homog
+private lemma chernClass_homog_path
   {r : ℕ}
   [CommRing R]
   [IsGradedFormAlgebra R]
@@ -119,11 +146,17 @@ lemma chernClass_homog
   unfold chernClass
   exact IsGradedFormAlgebra.proj_homog (2 * j) _
 
+
+/--
+[chernClass_homog](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
+-/
+public abbrev chernClass_homog := @_root_.chernClass_homog_path
+
 /--
 [chernClassWithScalar_homog](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
 -/
 @[path]
-lemma chernClassWithScalar_homog
+private lemma chernClassWithScalar_homog_path
   {r : ℕ}
   [CommRing R]
   [Algebra ℂ R]
@@ -136,13 +169,20 @@ lemma chernClassWithScalar_homog
 -- imply
   IsGradedFormAlgebra.IsHomog (chernClassWithScalar curvMatrix j) (2 * j) :=
 -- proof
-  chernClass_homog curvMatrix _ j ht hR
+  chernClass_homog_path (curvMatrix := curvMatrix) (t := algebraMap ℂ R chernScalar)
+    (j := j) ht hR
+
+
+/--
+[chernClassWithScalar_homog](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
+-/
+public abbrev chernClassWithScalar_homog := @_root_.chernClassWithScalar_homog_path
 
 /--
 [firstChernClassRep_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
 -/
 @[path]
-lemma firstChernClassRep_def
+private lemma firstChernClassRep_def_path
   {Ω : ℕ → Type*}
   [DifferentialFormSpace Ω VF]
   {curvature : Ω 2} :
@@ -151,11 +191,17 @@ lemma firstChernClassRep_def
 -- proof
   rfl
 
+
+/--
+[firstChernClassRep_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
+-/
+public abbrev firstChernClassRep_def := @_root_.firstChernClassRep_def_path
+
 /--
 [first_chern_form_closed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ConnectionsCurvature.lean)
 -/
 @[path]
-lemma first_chern_form_closed
+private lemma first_chern_form_closed_path
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {curvature : Ω 2}
@@ -164,8 +210,9 @@ lemma first_chern_form_closed
 -- imply
   inst.d (firstChernClassRep (VF := VF) curvature) = 0 := by
 -- proof
-  simp only [firstChernClassRep_def]
+  simp only [firstChernClassRep_def_path]
   rw [inst.d_smul, hcurv, smul_zero]
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

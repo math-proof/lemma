@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.IncreasingEvent
+import all Def.StatisticalMechanics.Code.Walls.rc10core.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc10core.Part3
+import all Def.StatisticalMechanics.Code.Walls.rc5_reflectinvolution.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc10core.Part4
 open Finset
 open scoped FinsetFamily StatMech NNReal

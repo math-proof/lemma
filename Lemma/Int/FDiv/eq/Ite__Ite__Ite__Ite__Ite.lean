@@ -1,5 +1,5 @@
 import Lemma.Bool.BFn_Ite.is.Imp.Imp
-import Lemma.Int.FDiv.eq.Div.of.Ge_0
+import Lemma.Int.FDiv.eq.Div.Ge_0
 import Lemma.Bool.NotAnd.is.OrNotS
 import Lemma.Nat.NotLe.is.Gt
 import Lemma.Bool.Eq_Ite.Eq.NotAnd
@@ -10,8 +10,8 @@ import Lemma.Nat.Eq.is.False.of.Lt
 import Lemma.Nat.Gt.is.False.of.Lt
 import Lemma.Nat.Sub.eq.AddNeg
 import Lemma.Int.SubNeg
-import Lemma.Int.FDiv.eq.Ite.of.Lt_0
-import Lemma.Int.FDiv.eq.Ite__Ite.of.Lt_0
+import Lemma.Int.FDiv.eq.IteGt_0Sub_1NegDivNeg.Lt_0
+import Lemma.Int.FDiv.eq.IteEq_0_Ite_SubNegDivSubNeg_1.Lt_0
 open Bool Int Nat
 
 
@@ -35,7 +35,7 @@ private lemma main
   constructor
   ·
     intro ⟨_, h⟩
-    apply FDiv.eq.Div.of.Ge_0 (n := n) h
+    apply FDiv.eq.Div.Ge_0 (n := n) h
   ·
     intro h
     rw [NotAnd.is.OrNotS] at h
@@ -50,7 +50,7 @@ private lemma main
       simp [this]
       rw [Add_Neg.eq.Sub]
       rw [SubNeg.comm]
-      apply FDiv.eq.Ite__Ite.of.Lt_0 h_neg
+      apply FDiv.eq.IteEq_0_Ite_SubNegDivSubNeg_1.Lt_0 h_neg
     | inr h_neg =>
       have := Iff_True h_neg
       simp [this]
@@ -59,7 +59,7 @@ private lemma main
       have := Gt.is.False.of.Lt h_neg
       simp [this]
       rw [AddNeg.eq.Sub]
-      apply FDiv.eq.Ite.of.Lt_0 h_neg
+      apply FDiv.eq.IteGt_0Sub_1NegDivNeg.Lt_0 h_neg
 
 
 -- created on 2025-03-21

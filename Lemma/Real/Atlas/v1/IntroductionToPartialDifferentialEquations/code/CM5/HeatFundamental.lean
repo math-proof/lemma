@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM5.HeatFundamental
+
+
 open Set MeasureTheory Filter Topology Real HeatFundamental
 
 
-namespace HeatFundamental
 
 /--
 [norm_sq_le_euclidNormSq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma norm_sq_le_euclidNormSq
+private lemma norm_sq_le_euclidNormSq
   {n : ℕ}
   {x : Fin n → ℝ} :
 -- imply
@@ -29,15 +30,13 @@ lemma norm_sq_le_euclidNormSq
     rw [this, sq_abs]
     exact Finset.single_le_sum (fun i _ => sq_nonneg (x i)) (Finset.mem_univ i₀)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_time_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_time_deriv
+private lemma heatKernel_time_deriv
   {n : ℕ}
   {D : ℝ}
   {t : ℝ}
@@ -95,15 +94,13 @@ lemma heatKernel_time_deriv
   field_simp
   ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [euclidNormSq_update](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma euclidNormSq_update
+private lemma euclidNormSq_update
   {n : ℕ}
   {x : Fin n → ℝ}
   {i : Fin n}
@@ -119,19 +116,17 @@ lemma euclidNormSq_update
     · simp
     · apply Finset.sum_congr rfl
       intro j hj; simp [(Finset.mem_erase.mp hj).1]
-  · have : ∑ j : Fin n, x j ^ 2 = x i ^ 2 + ∑ j ∈ Finset.univ.erase i, x j ^ 2 := by
-    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+  · have hsplit : ∑ j : Fin n, x j ^ 2 = x i ^ 2 + ∑ j ∈ Finset.univ.erase i, x j ^ 2 := by
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
     linarith
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [fderiv_eq_deriv_update](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma fderiv_eq_deriv_update
+private lemma fderiv_eq_deriv_update
   {n : ℕ}
   {f : (Fin n → ℝ) → ℝ}
   {x : Fin n → ℝ}
@@ -160,15 +155,13 @@ lemma fderiv_eq_deriv_update
   simp [Pi.single_apply]
   split <;> simp
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [differentiableAt_euclidNormSq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma differentiableAt_euclidNormSq
+private lemma differentiableAt_euclidNormSq
   {n : ℕ}
   {x : Fin n → ℝ} :
 -- imply
@@ -176,32 +169,28 @@ lemma differentiableAt_euclidNormSq
 -- proof
   unfold euclidNormSq; fun_prop
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [differentiableAt_heatKernel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma differentiableAt_heatKernel
+private lemma differentiableAt_heatKernel
   {n : ℕ}
   {D t : ℝ}
   {x : Fin n → ℝ} :
 -- imply
   DifferentiableAt ℝ (@heatKernel n D t) x := by
 -- proof
-  unfold heatKernel; fun_prop
+  unfold heatKernel euclidNormSq; fun_prop
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [hasDerivAt_gaussianExp_exponent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma hasDerivAt_gaussianExp_exponent
+private lemma hasDerivAt_gaussianExp_exponent
   {n : ℕ}
   {x : Fin n → ℝ}
   {i : Fin n}
@@ -216,15 +205,13 @@ lemma hasDerivAt_gaussianExp_exponent
   exact (HasDerivAt.div_const ((hasDerivAt_const _ _).sub
     (by simpa using hasDerivAt_pow 2 (x i))) _).congr_deriv (by ring)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [hasDerivAt_gaussianExp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma hasDerivAt_gaussianExp
+private lemma hasDerivAt_gaussianExp
   {n : ℕ}
   {x : Fin n → ℝ}
   {i : Fin n}
@@ -235,19 +222,17 @@ lemma hasDerivAt_gaussianExp
 -- imply
   HasDerivAt (fun s => exp (-(euclidNormSq (Function.update x i s)) / (4 * D * t))) (exp (-(euclidNormSq x) / (4 * D * t)) * (-(x i) / (2 * D * t))) (x i) := by
 -- proof
-  have h_exp := (hasDerivAt_gaussianExp_exponent x i D t).exp
+  have h_exp := (hasDerivAt_gaussianExp_exponent (x := x) (i := i) (D := D) (t := t)).exp
   simp only [Function.update_eq_self] at h_exp
   exact h_exp.congr_deriv (by field_simp; ring)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [hasDerivAt_update_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma hasDerivAt_update_linear
+private lemma hasDerivAt_update_linear
   {n : ℕ}
   {x : Fin n → ℝ}
   {i : Fin n}
@@ -261,15 +246,13 @@ lemma hasDerivAt_update_linear
   rw [h_eq]
   exact ((hasDerivAt_id (x i)).neg.div_const _).congr_deriv (by ring)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [hasDerivAt_gaussianExp_second](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma hasDerivAt_gaussianExp_second
+private lemma hasDerivAt_gaussianExp_second
   {n : ℕ}
   {x : Fin n → ℝ}
   {i : Fin n}
@@ -280,21 +263,19 @@ lemma hasDerivAt_gaussianExp_second
 -- imply
   HasDerivAt (fun s => exp (-(euclidNormSq (Function.update x i s)) / (4 * D * t)) * (-(Function.update x i s i) / (2 * D * t))) (exp (-(euclidNormSq x) / (4 * D * t)) * ((x i) ^ 2 / (2 * D * t) ^ 2 - 1 / (2 * D * t))) (x i) := by
 -- proof
-  have hf := hasDerivAt_gaussianExp x i D t hD ht
-  have hg := hasDerivAt_update_linear x i D t
+  have hf := hasDerivAt_gaussianExp (x := x) (i := i) (D := D) (t := t) hD ht
+  have hg := hasDerivAt_update_linear (x := x) (i := i) (D := D) (t := t)
   have h_prod := hf.mul hg
   simp only [Function.update_eq_self] at h_prod
   exact h_prod.congr_deriv (by field_simp; ring)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [hasDerivAt_heatKernel_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma hasDerivAt_heatKernel_coord
+private lemma hasDerivAt_heatKernel_coord
   {n : ℕ}
   {y : Fin n → ℝ}
   {i : Fin n}
@@ -306,19 +287,17 @@ lemma hasDerivAt_heatKernel_coord
   HasDerivAt (fun s => heatKernel D t (Function.update y i s)) (heatKernel D t y * (-(y i) / (2 * D * t))) (y i) := by
 -- proof
   unfold heatKernel
-  have h_gauss := hasDerivAt_gaussianExp y i D t hD ht
+  have h_gauss := hasDerivAt_gaussianExp (x := y) (i := i) (D := D) (t := t) hD ht
   have h := h_gauss.const_mul (1 / (4 * π * D * t) ^ ((n : ℝ) / 2))
   convert h using 1; ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_fderiv_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_fderiv_single
+private lemma heatKernel_fderiv_single
   {n : ℕ}
   {D t : ℝ}
   {y : Fin n → ℝ}
@@ -329,18 +308,16 @@ lemma heatKernel_fderiv_single
 -- imply
   fderiv ℝ (heatKernel D t) y (Pi.single i 1) = heatKernel D t y * (-(y i) / (2 * D * t)) :=
 -- proof
-  fderiv_eq_deriv_update _ y i _ (hasDerivAt_heatKernel_coord y i D t hD ht)
-    (differentiableAt_heatKernel D t y)
+  fderiv_eq_deriv_update (x := y) (i := i) (hasDerivAt_heatKernel_coord (y := y) (i := i) (D := D) (t := t) hD ht)
+    (differentiableAt_heatKernel (D := D) (t := t) (x := y))
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_partial_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_partial_eq
+private lemma heatKernel_partial_eq
   {n : ℕ}
   {D t : ℝ}
   {i : Fin n}
@@ -350,17 +327,15 @@ lemma heatKernel_partial_eq
 -- imply
   (fun y => fderiv ℝ (heatKernel D t) y (Pi.single i 1)) = (fun y => heatKernel D t y * (-(y i) / (2 * D * t))) := by
 -- proof
-  ext y; exact heatKernel_fderiv_single D t hD ht y i
+  ext y; exact heatKernel_fderiv_single (D := D) (t := t) (y := y) (i := i) hD ht
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [hasDerivAt_heatKernel_second_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma hasDerivAt_heatKernel_second_coord
+private lemma hasDerivAt_heatKernel_second_coord
   {n : ℕ}
   {y : Fin n → ℝ}
   {i : Fin n}
@@ -372,22 +347,20 @@ lemma hasDerivAt_heatKernel_second_coord
   HasDerivAt (fun s => heatKernel D t (Function.update y i s) * (-(Function.update y i s i) / (2 * D * t))) (heatKernel D t y * ((y i) ^ 2 / (2 * D * t) ^ 2 - 1 / (2 * D * t))) (y i) := by
 -- proof
   unfold heatKernel
-  have h_gauss := hasDerivAt_gaussianExp_second y i D t hD ht
+  have h_gauss := hasDerivAt_gaussianExp_second (x := y) (i := i) (D := D) (t := t) hD ht
   set P := 1 / (4 * π * D * t) ^ ((n : ℝ) / 2)
   have h := h_gauss.const_mul P
   convert h using 1
   · ext s; ring
   · ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [differentiableAt_heatKernel_partial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma differentiableAt_heatKernel_partial
+private lemma differentiableAt_heatKernel_partial
   {n : ℕ}
   {D t : ℝ}
   {x : Fin n → ℝ}
@@ -396,18 +369,16 @@ lemma differentiableAt_heatKernel_partial
   DifferentiableAt ℝ (fun y : Fin n → ℝ => heatKernel D t y * (-(y i) / (2 * D * t))) x := by
 -- proof
   apply DifferentiableAt.mul
-  · exact differentiableAt_heatKernel D t x
+  · exact differentiableAt_heatKernel (D := D) (t := t) (x := x)
   · fun_prop
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_second_fderiv_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_second_fderiv_single
+private lemma heatKernel_second_fderiv_single
   {n : ℕ}
   {D t : ℝ}
   {x : Fin n → ℝ}
@@ -420,20 +391,18 @@ lemma heatKernel_second_fderiv_single
 -- proof
   rw [show (fun y => fderiv ℝ (heatKernel D t) y (Pi.single i 1)) =
     (fun y => heatKernel D t y * (-(y i) / (2 * D * t))) from
-    heatKernel_partial_eq D t hD ht i]
-  exact fderiv_eq_deriv_update _ x i _
-    (hasDerivAt_heatKernel_second_coord x i D t hD ht)
-    (differentiableAt_heatKernel_partial D t x i)
+    heatKernel_partial_eq (D := D) (t := t) (i := i) hD ht]
+  exact fderiv_eq_deriv_update (x := x) (i := i)
+    (hasDerivAt_heatKernel_second_coord (y := x) (i := i) (D := D) (t := t) hD ht)
+    (differentiableAt_heatKernel_partial (D := D) (t := t) (x := x) (i := i))
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_laplacian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_laplacian
+private lemma heatKernel_laplacian
   {n : ℕ}
   {D : ℝ}
   {t : ℝ}
@@ -445,7 +414,7 @@ lemma heatKernel_laplacian
   laplacian (heatKernel D t) x = heatKernel D t x * (euclidNormSq x / (4 * D ^ 2 * t ^ 2) - ↑n / (2 * D * t)) := by
 -- proof
   unfold laplacian
-  simp_rw [heatKernel_second_fderiv_single D t hD ht x]
+  simp_rw [heatKernel_second_fderiv_single (D := D) (t := t) (x := x) hD ht]
   rw [← Finset.mul_sum]
   congr 1
   rw [Finset.sum_sub_distrib]
@@ -458,15 +427,13 @@ lemma heatKernel_laplacian
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
     simp; ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_solves_heat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_solves_heat
+private lemma heatKernel_solves_heat
   {n : ℕ}
   {D : ℝ}
   {t : ℝ}
@@ -478,21 +445,19 @@ lemma heatKernel_solves_heat
   heatOperator D (fun s (y : Fin n → ℝ) => heatKernel D s y) t x = 0 := by
 -- proof
   unfold heatOperator
-  rw [heatKernel_time_deriv hD ht x, heatKernel_laplacian hD ht x]
+  rw [heatKernel_time_deriv (x := x) hD ht, heatKernel_laplacian (x := x) hD ht]
   have hD' : D ≠ 0 := ne_of_gt hD
   have ht' : t ≠ 0 := ne_of_gt ht
   field_simp
   ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_pos
+private lemma heatKernel_pos
   {n : ℕ}
   {D : ℝ}
   {t : ℝ}
@@ -511,15 +476,13 @@ lemma heatKernel_pos
     positivity
   · exact exp_pos _
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [euclidNormSq_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma euclidNormSq_pos
+private lemma euclidNormSq_pos
   {n : ℕ}
   {x : Fin n → ℝ}
 -- given
@@ -533,15 +496,13 @@ lemma euclidNormSq_pos
   · obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
     exact ⟨i, Finset.mem_univ _, sq_pos_of_ne_zero hi⟩
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_eq_rpow_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_eq_rpow_exp
+private lemma heatKernel_eq_rpow_exp
   {n : ℕ}
   {D : ℝ}
   {x : Fin n → ℝ}
@@ -563,15 +524,13 @@ lemma heatKernel_eq_rpow_exp
   rw [h1, h2, one_div, mul_inv, ← inv_rpow ht.le, ← one_div]
   ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_limit_zero_away](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_limit_zero_away
+private lemma heatKernel_limit_zero_away
   {n : ℕ}
   {D : ℝ}
   {x : Fin n → ℝ}
@@ -600,15 +559,13 @@ lemma heatKernel_limit_zero_away
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact (heatKernel_eq_rpow_exp hD ht).symm
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_limit_infinity_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_limit_infinity_at_zero
+private lemma heatKernel_limit_infinity_at_zero
   {n : ℕ}
   {D : ℝ}
 -- given
@@ -643,15 +600,13 @@ lemma heatKernel_limit_infinity_at_zero
     have h4piDt_nonneg : 0 ≤ 4 * π * D * t := le_of_lt (mul_pos h4piD_pos ht)
     rw [rpow_neg h4piDt_nonneg, one_div]
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [one_d_gaussian_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma one_d_gaussian_integral
+private lemma one_d_gaussian_integral
   {D t : ℝ}
 -- given
   (hD : 0 < D)
@@ -670,15 +625,13 @@ lemma one_d_gaussian_integral
   rw [Real.sqrt_eq_rpow, div_mul_cancel₀]
   exact ne_of_gt (rpow_pos_of_pos h4piDt_pos _)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [gaussian_integral_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma gaussian_integral_eq_one
+private lemma gaussian_integral_eq_one
   {n : ℕ}
   {D : ℝ}
   {t : ℝ}
@@ -710,18 +663,16 @@ lemma gaussian_integral_eq_one
       congr 1
       simp [Finset.sum_neg_distrib]
   rw [h_eq, integral_fintype_prod_volume_eq_pow f]
-  rw [show ∫ (x : ℝ), f x = 1 from one_d_gaussian_integral D t hD ht]
+  rw [show ∫ (x : ℝ), f x = 1 from one_d_gaussian_integral (D := D) (t := t) hD ht]
   simp [one_pow]
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_integral_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_integral_one
+private lemma heatKernel_integral_one
   {n : ℕ}
   {D : ℝ}
   {t : ℝ}
@@ -733,15 +684,13 @@ lemma heatKernel_integral_one
 -- proof
   gaussian_integral_eq_one hD ht
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_lemma_1_0_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_lemma_1_0_2
+private lemma heatKernel_lemma_1_0_2
   {n : ℕ}
   {D : ℝ}
 -- given
@@ -754,15 +703,13 @@ lemma heatKernel_lemma_1_0_2
     heatKernel_limit_infinity_at_zero hn hD,
     fun t ht => heatKernel_integral_one hD ht⟩
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [wider_gaussian_1d](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma wider_gaussian_1d
+private lemma wider_gaussian_1d
   {D t : ℝ}
 -- given
   (hD : 0 < D)
@@ -784,15 +731,13 @@ lemma wider_gaussian_1d
   rw [mul_div_assoc, div_self (ne_of_gt (rpow_pos_of_pos h4piDt_pos _))]
   ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [wider_gaussian_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma wider_gaussian_integral
+private lemma wider_gaussian_integral
   {n : ℕ}
   {D : ℝ}
   {t : ℝ}
@@ -820,21 +765,19 @@ lemma wider_gaussian_integral
       simp [Finset.sum_neg_distrib]
   rw [h_eq, integral_fintype_prod_volume_eq_pow f]
   rw [show ∫ (x : ℝ), f x = (2 : ℝ) ^ ((1 : ℝ) / 2) from
-    wider_gaussian_1d D t hD ht]
+    wider_gaussian_1d (D := D) (t := t) hD ht]
   simp only [Fintype.card_fin]
   rw [← rpow_natCast ((2 : ℝ) ^ ((1:ℝ)/2)) n,
     ← rpow_mul (by linarith : (0:ℝ) ≤ 2)]
   congr 1; ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heat_tail_exp_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heat_tail_exp_bound
+private lemma heat_tail_exp_bound
   {n : ℕ}
   {D : ℝ}
   {δ : ℝ}
@@ -849,7 +792,7 @@ lemma heat_tail_exp_bound
   have hS : MeasurableSet {x : Fin n → ℝ | δ < ‖x‖} :=
     measurableSet_lt measurable_const measurable_norm
   have hΓ_nn : ∀ x ∈ {x : Fin n → ℝ | δ < ‖x‖}, 0 ≤ heatKernel D t x :=
-    fun x _ => le_of_lt (heatKernel_pos hD ht x)
+    fun x _ => le_of_lt (heatKernel_pos (x := x) hD ht)
   rw [abs_of_nonneg (setIntegral_nonneg hS hΓ_nn)]
   have hΓ_int : Integrable (fun x : Fin n → ℝ => heatKernel D t x) :=
     .of_integral_ne_zero (by rw [gaussian_integral_eq_one hD ht]; exact one_ne_zero)
@@ -862,52 +805,51 @@ lemma heat_tail_exp_bound
   set g := fun x : Fin n → ℝ =>
     rexp (-(δ ^ 2 / (8 * D * t))) * W x with hg_def
   have hg_int : Integrable g := hW_int.const_mul _
-  calc ∫ x in {x : Fin n → ℝ | δ < ‖x‖}, heatKernel D t x
-    ≤ ∫ x in {x : Fin n → ℝ | δ < ‖x‖}, g x := by
-      apply setIntegral_mono_on hΓ_int.integrableOn hg_int.integrableOn hS
-      intro x hx; simp only [Set.mem_ofPred_eq] at hx
-      simp only [g, W, heatKernel]
-      have h4p : 0 < 4 * π * D * t := by positivity
-      have hp : 0 < 1 / (4 * π * D * t) ^ ((n : ℝ) / 2) :=
-        div_pos one_pos (rpow_pos_of_pos h4p _)
-      rw [show rexp (-(δ ^ 2 / (8 * D * t))) *
-        (1 / (4 * π * D * t) ^ ((n : ℝ) / 2) *
-          exp (-(euclidNormSq x) / (8 * D * t))) =
-        1 / (4 * π * D * t) ^ ((n : ℝ) / 2) *
-        (rexp (-(δ ^ 2 / (8 * D * t))) *
-          exp (-(euclidNormSq x) / (8 * D * t))) from by ring]
-      apply mul_le_mul_of_nonneg_left _ (le_of_lt hp)
-      rw [← exp_add]; apply exp_le_exp.mpr
-      have hδ_sq : δ ^ 2 ≤ euclidNormSq x :=
-        le_of_lt (lt_of_lt_of_le (sq_lt_sq' (by linarith) hx)
-          (norm_sq_le_euclidNormSq x))
-      set E := euclidNormSq x
-      show -E / (4 * D * t) ≤ -(δ ^ 2 / (8 * D * t)) + -E / (8 * D * t)
-      have h8 : (0 : ℝ) < 8 * D * t := by positivity
-      have key : -E / (4 * D * t) = -E / (8 * D * t) + -E / (8 * D * t) := by
-        field_simp; ring
-      rw [key]; gcongr; rw [neg_div]
-      exact neg_le_neg (div_le_div_of_nonneg_right hδ_sq (le_of_lt h8))
-    _ ≤ ∫ x, g x := by
-      apply setIntegral_le_integral hg_int
-      exact Eventually.of_forall fun x =>
-        mul_nonneg (le_of_lt (exp_pos _))
-          (mul_nonneg (le_of_lt (div_pos one_pos
-            (rpow_pos_of_pos (by positivity) _))) (le_of_lt (exp_pos _)))
-    _ = rexp (-(δ ^ 2 / (8 * D * t))) * (2 : ℝ) ^ ((n : ℝ) / 2) := by
-      simp only [g, W]
-      rw [integral_const_mul]; congr 1
-      exact wider_gaussian_integral hD ht
+  calc
+    ∫ x in {x : Fin n → ℝ | δ < ‖x‖}, heatKernel D t x
+      ≤ ∫ x in {x : Fin n → ℝ | δ < ‖x‖}, g x := by
+        apply setIntegral_mono_on hΓ_int.integrableOn hg_int.integrableOn hS
+        intro x hx; simp only [Set.mem_ofPred_eq] at hx
+        simp only [g, W, heatKernel]
+        have h4p : 0 < 4 * π * D * t := by positivity
+        have hp : 0 < 1 / (4 * π * D * t) ^ ((n : ℝ) / 2) :=
+          div_pos one_pos (rpow_pos_of_pos h4p _)
+        rw [show rexp (-(δ ^ 2 / (8 * D * t))) *
+          (1 / (4 * π * D * t) ^ ((n : ℝ) / 2) *
+            exp (-(euclidNormSq x) / (8 * D * t))) =
+          1 / (4 * π * D * t) ^ ((n : ℝ) / 2) *
+          (rexp (-(δ ^ 2 / (8 * D * t))) *
+            exp (-(euclidNormSq x) / (8 * D * t))) from by ring]
+        apply mul_le_mul_of_nonneg_left _ (le_of_lt hp)
+        rw [← exp_add]; apply exp_le_exp.mpr
+        have hδ_sq : δ ^ 2 ≤ euclidNormSq x :=
+          le_of_lt (lt_of_lt_of_le (sq_lt_sq' (by linarith) hx)
+            (norm_sq_le_euclidNormSq (x := x)))
+        set E := euclidNormSq x
+        show -E / (4 * D * t) ≤ -(δ ^ 2 / (8 * D * t)) + -E / (8 * D * t)
+        have h8 : (0 : ℝ) < 8 * D * t := by positivity
+        have key : -E / (4 * D * t) = -E / (8 * D * t) + -E / (8 * D * t) := by
+          field_simp; ring
+        rw [key]; gcongr; rw [neg_div]
+        exact neg_le_neg (div_le_div_of_nonneg_right hδ_sq (le_of_lt h8))
+      _ ≤ ∫ x, g x := by
+        apply setIntegral_le_integral hg_int
+        exact Eventually.of_forall fun x =>
+          mul_nonneg (le_of_lt (exp_pos _))
+            (mul_nonneg (le_of_lt (div_pos one_pos
+              (rpow_pos_of_pos (by positivity) _))) (le_of_lt (exp_pos _)))
+      _ = rexp (-(δ ^ 2 / (8 * D * t))) * (2 : ℝ) ^ ((n : ℝ) / 2) := by
+        simp only [g, W]
+        rw [integral_const_mul]; congr 1
+        exact wider_gaussian_integral hD ht
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [exp_neg_large](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma exp_neg_large
+private lemma exp_neg_large
   {target : ℝ}
 -- given
   (htarget : target > 0) :
@@ -921,15 +863,13 @@ lemma exp_neg_large
   rw [Real.exp_neg, inv_lt_comm₀ (exp_pos x) htarget]
   rw [one_div] at h2; linarith
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_concentration
+private lemma heatKernel_concentration
   {n : ℕ}
   {D : ℝ}
   {δ : ℝ}
@@ -945,7 +885,7 @@ lemma heatKernel_concentration
   have hC_pos : C > 0 := by positivity
   set target := ε / C
   have htarget_pos : target > 0 := div_pos hε hC_pos
-  obtain ⟨x₀, hx₀_pos, hx₀⟩ := exp_neg_large target htarget_pos
+  obtain ⟨x₀, hx₀_pos, hx₀⟩ := exp_neg_large (target := target) htarget_pos
   set c := δ ^ 2 / (8 * D) with hc_def
   have hc_pos : c > 0 := by positivity
   use c / x₀, div_pos hc_pos hx₀_pos
@@ -954,7 +894,7 @@ lemma heatKernel_concentration
   have ht_lt : t < c / x₀ := by
     rwa [Real.dist_eq, sub_zero, abs_of_pos ht_pos] at ht_dist
   rw [Real.dist_eq, sub_zero]
-  have bound := heat_tail_exp_bound (n := n) hD δ hδ t ht_pos
+  have bound := heat_tail_exp_bound (n := n) (δ := δ) (t := t) hD hδ ht_pos
   have hct : c / t > x₀ := by
     rw [lt_div_iff₀ hx₀_pos] at ht_lt
     rw [gt_iff_lt, lt_div_iff₀ ht_pos]
@@ -967,15 +907,13 @@ lemma heatKernel_concentration
     _ < target * C := mul_lt_mul_of_pos_right hexp hC_pos
     _ = ε := div_mul_cancel₀ ε (ne_of_gt hC_pos)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [integrable_gauss_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma integrable_gauss_nD
+private lemma integrable_gauss_nD
   {n : ℕ}
   {c : ℝ}
 -- given
@@ -990,15 +928,13 @@ lemma integrable_gauss_nD
     from volume_pi.symm]
   exact Integrable.fintype_prod (fun _ => integrable_exp_neg_mul_sq hc)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_mul_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_mul_integrable
+private lemma heatKernel_mul_integrable
   {n : ℕ}
   {D : ℝ}
   {φ : (Fin n → ℝ) → ℝ}
@@ -1047,15 +983,13 @@ lemma heatKernel_mul_integrable
           -(euclidNormSq x) / (4 * D * t) + b * euclidNormSq x from by ring]
         rw [exp_add]; ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [prefactor_identity_weighted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma prefactor_identity_weighted
+private lemma prefactor_identity_weighted
   {n : ℕ}
   {D t : ℝ}
 -- given
@@ -1069,15 +1003,13 @@ lemma prefactor_identity_weighted
     one_div, one_div, mul_inv, ← mul_assoc,
     mul_inv_cancel₀ (by positivity : (2:ℝ) ^ ((n:ℝ)/2) ≠ 0), one_mul]
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [exp_bound_weighted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma exp_bound_weighted
+private lemma exp_bound_weighted
   {s D b t : ℝ}
 -- given
   (hs : 0 ≤ s)
@@ -1098,15 +1030,13 @@ lemma exp_bound_weighted
   rw [div_le_div_iff_of_pos_right h8Dt_pos]
   nlinarith [mul_nonneg hs (show 1 - b * (8 * D * t) ≥ 0 from by linarith)]
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_weighted_pointwise](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_weighted_pointwise
+private lemma heatKernel_weighted_pointwise
   {n : ℕ}
   {D : ℝ}
   {a b : ℝ}
@@ -1120,7 +1050,7 @@ lemma heatKernel_weighted_pointwise
 -- imply
   heatKernel D t x * (a * exp (b * euclidNormSq x)) ≤ a * (2:ℝ) ^ ((n:ℝ)/2) * heatKernel (2*D) t x := by
 -- proof
-  have hK_nn : 0 ≤ heatKernel D t x := le_of_lt (heatKernel_pos hD ht x)
+  have hK_nn : 0 ≤ heatKernel D t x := le_of_lt (heatKernel_pos (x := x) hD ht)
   have hns : 0 ≤ euclidNormSq x := Finset.sum_nonneg (fun i _ => sq_nonneg _)
   unfold heatKernel
   set P := (4 * π * D * t) ^ ((n:ℝ)/2) with hP_def
@@ -1136,21 +1066,19 @@ lemma heatKernel_weighted_pointwise
     rw [show -(euclidNormSq x) / (4 * (2 * D) * t) = -(euclidNormSq x) / (8 * D * t) from by ring]
     rw [show a * (2:ℝ) ^ ((n:ℝ)/2) * (1 / (4 * π * (2 * D) * t) ^ ((n:ℝ)/2) * exp (-(euclidNormSq x) / (8 * D * t))) =
       (2:ℝ) ^ ((n:ℝ)/2) * (1 / (4 * π * (2 * D) * t) ^ ((n:ℝ)/2)) * (a * exp (-(euclidNormSq x) / (8 * D * t))) from by ring]
-    rw [prefactor_identity_weighted n D t hD ht]
+    rw [prefactor_identity_weighted (n := n) (D := D) (t := t) hD ht]
     ring
   rw [step1, step2]
   apply mul_le_mul_of_nonneg_left _ (div_nonneg ha (le_of_lt hP_pos))
-  exact exp_bound_weighted (euclidNormSq x) D b t hns hD ht htb
+  exact exp_bound_weighted (s := euclidNormSq x) (D := D) (b := b) (t := t) hns hD ht htb
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_weighted_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_weighted_concentration
+private lemma heatKernel_weighted_concentration
   {n : ℕ}
   {D : ℝ}
   {φ : (Fin n → ℝ) → ℝ}
@@ -1176,7 +1104,7 @@ lemma heatKernel_weighted_concentration
   · apply eventually_nhdsWithin_of_forall
     intro t ht_pos
     apply setIntegral_nonneg hS_meas (fun x _ =>
-      mul_nonneg (le_of_lt (heatKernel_pos hD ht_pos x)) (abs_nonneg _))
+      mul_nonneg (le_of_lt (heatKernel_pos (x := x) hD ht_pos)) (abs_nonneg _))
   ·
     set t₀ := if b = 0 then (1 : ℝ) else 1 / (8 * D * b) with ht₀_def
     have ht₀_pos : 0 < t₀ := by
@@ -1215,24 +1143,22 @@ lemma heatKernel_weighted_concentration
     intro x
     calc heatKernel D t x * |φ x|
       ≤ heatKernel D t x * (a * exp (b * euclidNormSq x)) :=
-        mul_le_mul_of_nonneg_left (hbound x) (le_of_lt (heatKernel_pos hD ht_pos x))
+        mul_le_mul_of_nonneg_left (hbound x) (le_of_lt (heatKernel_pos (x := x) hD ht_pos))
       _ ≤ C * heatKernel (2 * D) t x :=
-        heatKernel_weighted_pointwise hD ha ht_pos htb_bound x
-  · have h_conc := heatKernel_concentration (n := n) h2D_pos δ hδ
+        heatKernel_weighted_pointwise (x := x) hD ha ht_pos htb_bound
+  · have h_conc := heatKernel_concentration (n := n) (δ := δ) h2D_pos hδ
     have : Tendsto (fun t => C * ∫ x in S, heatKernel (2 * D) t x)
       (nhdsWithin 0 (Ioi 0)) (nhds (C * 0)) :=
       h_conc.const_mul C
     simpa using this
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_ball_integral_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_ball_integral_bound
+private lemma heatKernel_ball_integral_bound
   {n : ℕ}
   {D : ℝ}
   {φ : (Fin n → ℝ) → ℝ}
@@ -1275,25 +1201,24 @@ lemma heatKernel_ball_integral_bound
     exact (ae_restrict_mem measurableSet_ball).mono (fun x hx => hpw x hx)
   have h2 : ∫ x in Metric.ball (0 : Fin n → ℝ) δ,
     heatKernel D t x * ε ≤ ε := by
-    calc ∫ x in Metric.ball (0 : Fin n → ℝ) δ, heatKernel D t x * ε
-      ≤ ∫ x, heatKernel D t x * ε := by
-        apply setIntegral_le_integral (hΓint.mul_const ε)
-        exact Eventually.of_forall (fun x => mul_nonneg (hΓnn x) (le_of_lt hε))
-      _ = (∫ x, heatKernel D t x) * ε := integral_mul_const ε _
-      _ = 1 * ε := by rw [hint_eq_one]
-      _ = ε := one_mul ε
+    calc
+      ∫ x in Metric.ball (0 : Fin n → ℝ) δ, heatKernel D t x * ε
+        ≤ ∫ x, heatKernel D t x * ε := by
+          apply setIntegral_le_integral (hΓint.mul_const ε)
+          exact Eventually.of_forall (fun x => mul_nonneg (hΓnn x) (le_of_lt hε))
+        _ = (∫ x, heatKernel D t x) * ε := integral_mul_const ε _
+        _ = 1 * ε := by rw [hint_eq_one]
+        _ = ε := one_mul ε
   rw [Real.norm_eq_abs] at h1
   linarith
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_compl_integral_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_compl_integral_bound
+private lemma heatKernel_compl_integral_bound
   {n : ℕ}
   {D : ℝ}
   {φ : (Fin n → ℝ) → ℝ}
@@ -1320,20 +1245,22 @@ lemma heatKernel_compl_integral_bound
     rw [this]; exact hΓφ.sub (hΓint.mul_const _)
   have h1 : |∫ x in S, heatKernel D t x * (φ x - φ 0)| ≤
     ∫ x in S, (heatKernel D t x * |φ x| + heatKernel D t x * |φ 0|) := by
-    calc |∫ x in S, heatKernel D t x * (φ x - φ 0)|
-      ≤ ∫ x in S, ‖heatKernel D t x * (φ x - φ 0)‖ := by
-        rw [← Real.norm_eq_abs]; exact norm_integral_le_integral_norm _
-      _ ≤ ∫ x in S, (heatKernel D t x * |φ x| + heatKernel D t x * |φ 0|) := by
-        apply setIntegral_mono hΓφ_sub.norm.integrableOn
-          (hΓabsφ.integrableOn.add (hΓint.mul_const _).integrableOn)
-        intro x
-        show ‖heatKernel D t x * (φ x - φ 0)‖ ≤
-          heatKernel D t x * |φ x| + heatKernel D t x * |φ 0|
-        rw [Real.norm_eq_abs, abs_mul, abs_of_pos (hΓpos x)]
-        calc heatKernel D t x * |φ x - φ 0|
-          ≤ heatKernel D t x * (|φ x| + |φ 0|) :=
-            mul_le_mul_of_nonneg_left (abs_sub (φ x) (φ 0)) (hΓle x)
-          _ = heatKernel D t x * |φ x| + heatKernel D t x * |φ 0| := by ring
+    calc
+      |∫ x in S, heatKernel D t x * (φ x - φ 0)|
+        ≤ ∫ x in S, ‖heatKernel D t x * (φ x - φ 0)‖ := by
+          rw [← Real.norm_eq_abs]; exact norm_integral_le_integral_norm _
+        _ ≤ ∫ x in S, (heatKernel D t x * |φ x| + heatKernel D t x * |φ 0|) := by
+          apply setIntegral_mono hΓφ_sub.norm.integrableOn
+            (hΓabsφ.integrableOn.add (hΓint.mul_const _).integrableOn)
+          intro x
+          show ‖heatKernel D t x * (φ x - φ 0)‖ ≤
+            heatKernel D t x * |φ x| + heatKernel D t x * |φ 0|
+          rw [Real.norm_eq_abs, abs_mul, abs_of_pos (hΓpos x)]
+          calc
+            heatKernel D t x * |φ x - φ 0|
+              ≤ heatKernel D t x * (|φ x| + |φ 0|) := by
+                exact mul_le_mul_of_nonneg_left (abs_sub (φ x) (φ 0)) (hΓle x)
+              _ = heatKernel D t x * |φ x| + heatKernel D t x * |φ 0| := by ring
   have h2 : ∫ x in S, (heatKernel D t x * |φ x| + heatKernel D t x * |φ 0|) =
     (∫ x in S, heatKernel D t x * |φ x|) + ∫ x in S, heatKernel D t x * |φ 0| :=
     integral_add hΓabsφ.integrableOn (hΓint.mul_const _).integrableOn
@@ -1343,15 +1270,13 @@ lemma heatKernel_compl_integral_bound
     rw [heq]; exact integral_const_mul _ _
   linarith
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_approx_pointwise_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_approx_pointwise_bound
+private lemma heatKernel_approx_pointwise_bound
   {n : ℕ}
   {D : ℝ}
   {φ : (Fin n → ℝ) → ℝ}
@@ -1378,7 +1303,7 @@ lemma heatKernel_approx_pointwise_bound
   have hint_eq_one := gaussian_integral_eq_one (n := n) hD ht
   have hΓint : Integrable (fun x : Fin n → ℝ => heatKernel D t x) :=
     Integrable.of_integral_ne_zero (by rw [hint_eq_one]; exact one_ne_zero)
-  have hΓpos : ∀ x : Fin n → ℝ, 0 < heatKernel D t x := heatKernel_pos hD ht
+  have hΓpos : ∀ x : Fin n → ℝ, 0 < heatKernel D t x := fun x => heatKernel_pos (x := x) hD ht
   have hΓdiff : Integrable (fun x : Fin n → ℝ => heatKernel D t x * (φ x - φ 0)) := by
     have : (fun x => heatKernel D t x * (φ x - φ 0)) =
       (fun x => heatKernel D t x * φ x - heatKernel D t x * φ 0) := by ext x; ring
@@ -1402,22 +1327,20 @@ lemma heatKernel_approx_pointwise_bound
     ext x; simp [S, Metric.mem_closedBall, dist_zero_right, not_le]
   have hsplit := integral_add_compl hS_meas hΓdiff
   rw [← hsplit, hSc_eq]
-  have hball := heatKernel_ball_integral_bound hΓint hint_eq_one hΓpos ε hε δ hδ hcont
-  have hcompl := heatKernel_compl_integral_bound hΓint hΓφ hΓpos δ hδ (φ := φ)
+  have hball := heatKernel_ball_integral_bound (ε := ε) (δ := δ) hΓint hint_eq_one hΓpos hε hδ hcont
+  have hcompl := heatKernel_compl_integral_bound (δ := δ) (φ := φ) hΓint hΓφ hΓpos hδ
   have h_tri := abs_add_le
     (∫ x in S, heatKernel D t x * (φ x - φ 0))
     (∫ x in {x : Fin n → ℝ | δ < ‖x‖}, heatKernel D t x * (φ x - φ 0))
   linarith
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_approx_identity_estimate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_approx_identity_estimate
+private lemma heatKernel_approx_identity_estimate
   {n : ℕ}
   {D : ℝ}
   {φ : (Fin n → ℝ) → ℝ}
@@ -1436,8 +1359,8 @@ lemma heatKernel_approx_identity_estimate
 -- imply
   ∀ᶠ t in nhdsWithin 0 (Ioi 0), |(∫ x, heatKernel D t x * φ x) - φ 0| < 2 * ε := by
 -- proof
-  have h_conc := heatKernel_concentration (n := n) hD δ hδ
-  have h_wconc := heatKernel_weighted_concentration hD hφ ha hb hbound δ hδ
+  have h_conc := heatKernel_concentration (n := n) (δ := δ) hD hδ
+  have h_wconc := heatKernel_weighted_concentration (δ := δ) hD hφ ha hb hbound hδ
   have h1 : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0),
     |φ 0| * (∫ x in {x : Fin n → ℝ | δ < ‖x‖}, heatKernel D t x) < ε / 2 := by
     by_cases hφ0 : φ 0 = 0
@@ -1468,18 +1391,16 @@ lemma heatKernel_approx_identity_estimate
       exact (isOpen_lt (by fun_prop) (by fun_prop)).mem_nhds this
     exact this.filter_mono nhdsWithin_le_nhds
   filter_upwards [h1, h2, h3, h4] with t ht1 ht2 ht3 ht4
-  have hpw := heatKernel_approx_pointwise_bound hD hφ ha hb hbound ε hε δ hδ hcont ht3 ht4
+  have hpw := heatKernel_approx_pointwise_bound (ε := ε) (δ := δ) hD hφ ha hb hbound hε hδ hcont ht3 ht4
   linarith
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_approx_identity_inner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_approx_identity_inner
+private lemma heatKernel_approx_identity_inner
   {n : ℕ}
   {D : ℝ}
 -- given
@@ -1493,7 +1414,8 @@ lemma heatKernel_approx_identity_inner
   have hφ_cont_at : ContinuousAt φ 0 := hφ_cont.continuousAt
   rw [Metric.continuousAt_iff] at hφ_cont_at
   obtain ⟨δ, hδ, hcont_δ⟩ := hφ_cont_at (ε / 2) (half_pos hε)
-  have hest := heatKernel_approx_identity_estimate hD hφ_cont ha hb hbound (ε / 2) (half_pos hε) δ hδ
+  have hest := heatKernel_approx_identity_estimate (ε := ε / 2) (δ := δ)
+    hD hφ_cont ha hb hbound (half_pos hε) hδ
     (fun x hx => by
       have h1 : dist x 0 < δ := by simpa [dist_zero_right] using hx
       have h2 := hcont_δ h1
@@ -1502,15 +1424,13 @@ lemma heatKernel_approx_identity_inner
   rw [Real.dist_eq]
   linarith
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_approx_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_approx_identity
+private lemma heatKernel_approx_identity
   {n : ℕ}
   {D : ℝ}
   {φ : (Fin n → ℝ) → ℝ}
@@ -1532,17 +1452,15 @@ lemma heatKernel_approx_identity
     _ ≤ a * Real.exp (b * euclidNormSq x) := by
       apply mul_le_mul_of_nonneg_left _ ha
       apply Real.exp_le_exp_of_le
-      exact mul_le_mul_of_nonneg_left (norm_sq_le_euclidNormSq x) hb
+      exact mul_le_mul_of_nonneg_left (norm_sq_le_euclidNormSq (x := x)) hb
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_properties](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_properties
+private lemma heatKernel_properties
   {n : ℕ}
   {D : ℝ}
 -- given
@@ -1550,21 +1468,19 @@ lemma heatKernel_properties
 -- imply
   (∀ t > 0, ∀ x : Fin n → ℝ, 0 < heatKernel D t x) ∧ (∀ t > 0, ∫ x : Fin n → ℝ, heatKernel D t x = 1) ∧ (∀ δ > 0, Tendsto (fun t => ∫ x in {x : Fin n → ℝ | δ < ‖x‖}, heatKernel D t x) (nhdsWithin 0 (Ioi 0)) (nhds 0)) ∧ (∀ t > 0, ∀ x : Fin n → ℝ, heatOperator D (fun s (y : Fin n → ℝ) => heatKernel D s y) t x = 0) ∧ (∀ (φ : (Fin n → ℝ) → ℝ), Continuous φ → ∀ (a b : ℝ), 0 ≤ a → 0 ≤ b → (∀ x, |φ x| ≤ a * exp (b * euclidNormSq x)) → Tendsto (fun t => ∫ x, heatKernel D t x * φ x) (nhdsWithin 0 (Ioi 0)) (nhds (φ 0))) :=
 -- proof
-  ⟨fun _ ht x => heatKernel_pos hD ht x,
+  ⟨fun _ ht x => heatKernel_pos (x := x) hD ht,
     fun _ ht => heatKernel_integral_one hD ht,
-    fun _ hδ => heatKernel_concentration hD _ hδ,
-    fun _ ht x => heatKernel_solves_heat hD ht x,
+    fun _ hδ => heatKernel_concentration (δ := _) hD hδ,
+    fun _ ht x => heatKernel_solves_heat (x := x) hD ht,
     heatKernel_approx_identity_inner hD⟩
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [leibniz_integral_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma leibniz_integral_rule
+private lemma leibniz_integral_rule
   {I : ℝ → ℝ → ℝ}
   {b₀ : ℝ}
   {s : Set ℝ}
@@ -1589,15 +1505,13 @@ lemma leibniz_integral_rule
   exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le hs_b hI_meas_b hb_integrable
     (hI'_meas b (interior_subset hb_int_s)) h_bound bound_int h_diff).2
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [laplacian_const_mul'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma laplacian_const_mul'
+private lemma laplacian_const_mul'
   {n : ℕ}
   {A : ℝ}
   {f : (Fin n → ℝ) → ℝ}
@@ -1615,15 +1529,13 @@ lemma laplacian_const_mul'
   simp_rw [fderiv_const_smul_field (𝕜 := ℝ) A]
   simp [Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [laplacian_translate'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma laplacian_translate'
+private lemma laplacian_translate'
   {n : ℕ}
   {f : (Fin n → ℝ) → ℝ}
   {x₀ x : Fin n → ℝ} :
@@ -1636,15 +1548,13 @@ lemma laplacian_translate'
   exact congr_arg (· (Pi.single i 1))
     (@fderiv_comp_sub ℝ _ _ _ _ ℝ _ _ (fun y => (fderiv ℝ f y) (Pi.single i 1)) x x₀)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [laplacian_smul'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma laplacian_smul'
+private lemma laplacian_smul'
   {n : ℕ}
   {f : (Fin n → ℝ) → ℝ}
   {l : ℝ}
@@ -1666,15 +1576,13 @@ lemma laplacian_smul'
     @fderiv_comp_smul ℝ _ _ _ _ ℝ _ _ (fun y => (fderiv ℝ f y) (Pi.single i 1)) x l
   rw [eq2]; simp only [ContinuousLinearMap.coe_smul', Pi.smul_apply, smul_eq_mul]; ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heat_invariance_translation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heat_invariance_translation
+private lemma heat_invariance_translation
   {n : ℕ}
   {D : ℝ}
   {u : ℝ → (Fin n → ℝ) → ℝ}
@@ -1696,20 +1604,18 @@ lemma heat_invariance_translation
     rw [deriv_const_mul_field A]
     congr 1
     exact deriv_comp_sub_const (fun s => u s (x - x₀)) t₀ t
-  rw [htime, laplacian_const_mul' A, laplacian_translate']
+  rw [htime, laplacian_const_mul' (A := A), laplacian_translate']
   have h := hu (t - t₀) (x - x₀)
   unfold heatOperator at h
   linear_combination A * h
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heat_invariance_parabolic_dilation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heat_invariance_parabolic_dilation
+private lemma heat_invariance_parabolic_dilation
   {n : ℕ}
   {D : ℝ}
   {u : ℝ → (Fin n → ℝ) → ℝ}
@@ -1733,21 +1639,19 @@ lemma heat_invariance_parabolic_dilation
     have := @deriv_comp_mul_left ℝ ℝ _ _ _ (l ^ 2) (fun s => u s (l • x)) t
     simp [smul_eq_mul] at this
     exact this
-  rw [htime, laplacian_const_mul' A, laplacian_smul']
+  rw [htime, laplacian_const_mul' (A := A), laplacian_smul']
   have hl2t : l ^ 2 * t > 0 := mul_pos (sq_pos_of_pos hl) ht
   have h := hu (l ^ 2 * t) hl2t (l • x)
   unfold heatOperator at h
   linear_combination A * l ^ 2 * h
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [euclidNormSq_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma euclidNormSq_nonneg
+private lemma euclidNormSq_nonneg
   {n : ℕ}
   {x : Fin n → ℝ} :
 -- imply
@@ -1755,15 +1659,13 @@ lemma euclidNormSq_nonneg
 -- proof
   Finset.sum_nonneg (fun i _ => sq_nonneg (x i))
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [euclidNormSq_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma euclidNormSq_sub_le
+private lemma euclidNormSq_sub_le
   {n : ℕ}
   {x z : Fin n → ℝ} :
 -- imply
@@ -1778,15 +1680,13 @@ lemma euclidNormSq_sub_le
     _ = 2 * ∑ i, (x i) ^ 2 + 2 * ∑ i, (z i) ^ 2 := by
       simp [Finset.sum_add_distrib, ← Finset.mul_sum]
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heatKernel_nonneg_pos_time](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heatKernel_nonneg_pos_time
+private lemma heatKernel_nonneg_pos_time
   {n : ℕ}
   {D t : ℝ}
   {x : Fin n → ℝ}
@@ -1801,15 +1701,13 @@ lemma heatKernel_nonneg_pos_time
   · rw [one_div]; exact inv_nonneg.mpr (rpow_nonneg (by positivity) _)
   · exact (exp_pos _).le
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [cauchySolution_zero_pos_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma cauchySolution_zero_pos_dim
+private lemma cauchySolution_zero_pos_dim
   {n : ℕ}
   {D : ℝ}
   {g : (Fin n → ℝ) → ℝ}
@@ -1824,15 +1722,13 @@ lemma cauchySolution_zero_pos_dim
   have : (0 : ℝ) ^ ((n : ℝ) / 2) = 0 := by apply zero_rpow; positivity
   simp [this]
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [cinv_sub_b_pos_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma cinv_sub_b_pos_aux
+private lemma cinv_sub_b_pos_aux
   {c b : ℝ}
 -- given
   (hc : 0 < c)
@@ -1842,15 +1738,13 @@ lemma cinv_sub_b_pos_aux
 -- proof
   rw [sub_pos, inv_eq_one_div]; rwa [lt_div_iff₀ hc, mul_comm]
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [completing_square_identity_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma completing_square_identity_aux
+private lemma completing_square_identity_aux
   {c b a y : ℝ}
 -- given
   (hc : 0 < c)
@@ -1860,18 +1754,16 @@ lemma completing_square_identity_aux
 -- proof
   have hc_ne : c ≠ 0 := ne_of_gt hc
   have h1_sub_cb : (1 - c * b) ≠ 0 := ne_of_gt (by linarith)
-  have hα_ne : c⁻¹ - b ≠ 0 := ne_of_gt (cinv_sub_b_pos_aux c b hc hcb)
+  have hα_ne : c⁻¹ - b ≠ 0 := ne_of_gt (cinv_sub_b_pos_aux (c := c) (b := b) hc hcb)
   field_simp; ring
 
-end HeatFundamental
 
 namespace HeatFundamental
 
 /--
 [one_d_completing_square_integral_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
-@[path]
-lemma one_d_completing_square_integral_aux
+private lemma one_d_completing_square_integral_aux
   {c b a : ℝ}
 -- given
   (hc : 0 < c)
@@ -1881,13 +1773,13 @@ lemma one_d_completing_square_integral_aux
   ∫ y : ℝ, (1 / (π * c) ^ ((1:ℝ)/2) * exp (-(a - y) ^ 2 / c + b * y ^ 2)) = (1 / (1 - c * b)) ^ ((1:ℝ)/2) * exp (b / (1 - c * b) * a ^ 2) := by
 -- proof
   have h1_sub_cb : 0 < 1 - c * b := by linarith
-  have hα_pos := cinv_sub_b_pos_aux c b hc hcb
+  have hα_pos := cinv_sub_b_pos_aux (c := c) (b := b) hc hcb
   have hπc_pos : 0 < π * c := by positivity
   set K := b / (1 - c * b) * a ^ 2; set α := c⁻¹ - b; set s := a * c⁻¹ / α
   have hfun_eq : (fun y => 1 / (π * c) ^ ((1:ℝ)/2) * exp (-(a - y) ^ 2 / c + b * y ^ 2)) =
     fun y => (1 / (π * c) ^ ((1:ℝ)/2) * exp K) * exp (-(α * (y - s) ^ 2)) := by
     ext y; simp only [K, α, s]
-    rw [completing_square_identity_aux c b a y hc hcb,
+    rw [completing_square_identity_aux (c := c) (b := b) (a := a) (y := y) hc hcb,
       show b / (1 - c * b) * a ^ 2 - (c⁻¹ - b) * (y - a * c⁻¹ / (c⁻¹ - b)) ^ 2 =
         b / (1 - c * b) * a ^ 2 + (-((c⁻¹ - b) * (y - a * c⁻¹ / (c⁻¹ - b)) ^ 2)) from by ring,
       exp_add]; ring
@@ -1914,8 +1806,7 @@ namespace HeatFundamental
 /--
 [heatKernel_exp_prod_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
-@[path]
-lemma heatKernel_exp_prod_aux
+private lemma heatKernel_exp_prod_aux
   {n : ℕ}
   {D t b : ℝ}
   {x : Fin n → ℝ}
@@ -1950,8 +1841,7 @@ namespace HeatFundamental
 /--
 [gaussian_nD_integral_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
-@[path]
-lemma gaussian_nD_integral_eq
+private lemma gaussian_nD_integral_eq
   {n : ℕ}
   {D t b : ℝ}
   {x : Fin n → ℝ}
@@ -1967,10 +1857,10 @@ lemma gaussian_nD_integral_eq
   have hc_pos : 0 < c := by positivity
   have hcb' : c * b < 1 := by linarith
   have h1_sub_cb_pos : 0 < 1 - c * b := by linarith
-  rw [heatKernel_exp_prod_aux D t b hD ht x,
+  rw [heatKernel_exp_prod_aux (D := D) (t := t) (b := b) (x := x) hD ht,
     MeasureTheory.integral_fintype_prod_volume_eq_prod
       (fun i s => 1 / (π * c) ^ ((1:ℝ)/2) * exp (-(x i - s) ^ 2 / c + b * s ^ 2))]
-  simp_rw [one_d_completing_square_integral_aux c b _ hc_pos hb hcb']
+  simp_rw [one_d_completing_square_integral_aux (c := c) (b := b) (a := _) hc_pos hb hcb']
   rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   congr 1
   · rw [← rpow_natCast, ← rpow_mul (le_of_lt (div_pos one_pos h1_sub_cb_pos))]; congr 1; ring
@@ -1979,13 +1869,12 @@ set_option maxHeartbeats 800000
 
 end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [gaussian_integral_completing_square](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma gaussian_integral_completing_square
+private lemma gaussian_integral_completing_square
   {n : ℕ}
   {D : ℝ}
   {b : ℝ}
@@ -2007,7 +1896,7 @@ lemma gaussian_integral_completing_square
   have h4Dtb_lt : 4 * D * t * b < 1 := by nlinarith [htT']
   have h1_t : 0 < 1 - 4 * D * t * b := by linarith
   have h1_T' : 0 < 1 - 4 * D * T' * b := by linarith
-  rw [gaussian_nD_integral_eq D t b hD ht hb h4Dtb_lt x]
+  rw [gaussian_nD_integral_eq (D := D) (t := t) (b := b) (x := x) hD ht hb h4Dtb_lt]
   have hmono : 1 - 4 * D * T' * b ≤ 1 - 4 * D * t * b := by nlinarith [htT']
   have hmono_coeff : 1 / (1 - 4 * D * t * b) ≤ 1 / (1 - 4 * D * T' * b) :=
     div_le_div_of_nonneg_left (le_of_lt one_pos) h1_T' hmono
@@ -2015,20 +1904,18 @@ lemma gaussian_integral_completing_square
   apply mul_le_mul
   · exact rpow_le_rpow (le_of_lt (div_pos one_pos h1_t)) hmono_coeff (by positivity)
   · apply exp_le_exp.mpr
-    apply mul_le_mul_of_nonneg_right _ (euclidNormSq_nonneg x)
+    apply mul_le_mul_of_nonneg_right _ (euclidNormSq_nonneg (x := x))
     exact div_le_div_of_nonneg_left (le_of_lt hb) h1_T' hmono
   · exact le_of_lt (exp_pos _)
   · exact le_of_lt (rpow_pos_of_pos hmono_coeff_T_pos _)
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [integrable_majorant_heatKernel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma integrable_majorant_heatKernel
+private lemma integrable_majorant_heatKernel
   {n : ℕ}
   {D : ℝ}
   {a : ℝ}
@@ -2051,20 +1938,18 @@ lemma integrable_majorant_heatKernel
       fun y => a * (heatKernel D t (x - y) * exp (b * euclidNormSq y)) := by ext; ring
     rw [this]; exact h.const_mul a
   exact Integrable.of_integral_ne_zero (by
-    rw [gaussian_nD_integral_eq D t b hD ht hb h4Dtb x]
+    rw [gaussian_nD_integral_eq (D := D) (t := t) (b := b) (x := x) hD ht hb h4Dtb]
     apply mul_ne_zero
     · exact ne_of_gt (rpow_pos_of_pos (div_pos one_pos (by linarith)) _)
     · exact ne_of_gt (exp_pos _))
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [gaussian_convolution_uniform_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma gaussian_convolution_uniform_bound
+private lemma gaussian_convolution_uniform_bound
   {n : ℕ}
   {D : ℝ}
   {g : (Fin n → ℝ) → ℝ}
@@ -2120,41 +2005,42 @@ lemma gaussian_convolution_uniform_bound
     have htb : t < 1 / (4 * D * b) := lt_of_le_of_lt htT' hT'bound
     rw [show |∫ y, g y * heatKernel D t (x - y)|
       = ‖∫ y, g y * heatKernel D t (x - y)‖ from (Real.norm_eq_abs _).symm]
-    calc ‖∫ y, g y * heatKernel D t (x - y)‖
-      ≤ ∫ y, ‖g y * heatKernel D t (x - y)‖ := norm_integral_le_integral_norm _
-      _ = ∫ y, |g y| * heatKernel D t (x - y) := by
-        congr 1; ext y
-        rw [Real.norm_eq_abs, abs_mul,
-          abs_of_nonneg (heatKernel_nonneg_pos_time hD ht_pos (x - y))]
-      _ ≤ ∫ y, a * exp (b * euclidNormSq y) * heatKernel D t (x - y) := by
-        apply integral_mono_of_nonneg
-        · exact ae_of_all _ (fun y =>
-          mul_nonneg (abs_nonneg _) (heatKernel_nonneg_pos_time hD ht_pos _))
-        · exact integrable_majorant_heatKernel hD hb ht_pos htb x
-        · exact ae_of_all _ (fun y =>
-          mul_le_mul_of_nonneg_right (hg_bound y)
-            (heatKernel_nonneg_pos_time hD ht_pos (x - y)))
-      _ = a * ∫ y, exp (b * euclidNormSq y) * heatKernel D t (x - y) := by
-        rw [← integral_const_mul]; congr 1; ext y; ring
-      _ ≤ a * ((1 / (1 - 4 * D * T' * b)) ^ ((n : ℝ) / 2) *
-        exp (b / (1 - 4 * D * T' * b) * euclidNormSq x)) := by
-        apply mul_le_mul_of_nonneg_left _ ha.le
-        rw [show ∫ y : Fin n → ℝ, exp (b * euclidNormSq y) * heatKernel D t (x - y) =
-          ∫ y : Fin n → ℝ, heatKernel D t (x - y) * exp (b * euclidNormSq y) from by
-          congr 1; ext y; ring]
-        exact gaussian_integral_completing_square hD hb ht_pos htT' hT'bound x
-      _ = a * (1 / (1 - 4 * D * T' * b)) ^ ((n : ℝ) / 2) *
-        exp (b / (1 - 4 * D * T' * b) * euclidNormSq x) := by ring
+    calc
+      ‖∫ y, g y * heatKernel D t (x - y)‖
+        ≤ ∫ y, ‖g y * heatKernel D t (x - y)‖ := by
+          exact norm_integral_le_integral_norm _
+        _ = ∫ y, |g y| * heatKernel D t (x - y) := by
+          congr 1; ext y
+          have hKnn : 0 ≤ heatKernel D t (x - y) :=
+            heatKernel_nonneg_pos_time (x := x - y) hD ht_pos
+          rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hKnn]
+        _ ≤ ∫ y, a * exp (b * euclidNormSq y) * heatKernel D t (x - y) := by
+          apply integral_mono_of_nonneg
+          · exact ae_of_all _ (fun y =>
+            mul_nonneg (abs_nonneg _) (heatKernel_nonneg_pos_time (x := _) hD ht_pos))
+          · exact integrable_majorant_heatKernel (x := x) hD hb ht_pos htb
+          · exact ae_of_all _ (fun y =>
+            mul_le_mul_of_nonneg_right (hg_bound y)
+              (heatKernel_nonneg_pos_time (x := x - y) hD ht_pos))
+        _ = a * ∫ y, exp (b * euclidNormSq y) * heatKernel D t (x - y) := by
+          rw [← integral_const_mul]; congr 1; ext y; ring
+        _ ≤ a * ((1 / (1 - 4 * D * T' * b)) ^ ((n : ℝ) / 2) *
+          exp (b / (1 - 4 * D * T' * b) * euclidNormSq x)) := by
+          apply mul_le_mul_of_nonneg_left _ ha.le
+          rw [show ∫ y : Fin n → ℝ, exp (b * euclidNormSq y) * heatKernel D t (x - y) =
+            ∫ y : Fin n → ℝ, heatKernel D t (x - y) * exp (b * euclidNormSq y) from by
+            congr 1; ext y; ring]
+          exact gaussian_integral_completing_square (x := x) hD hb ht_pos htT' hT'bound
+        _ = a * (1 / (1 - 4 * D * T' * b)) ^ ((n : ℝ) / 2) *
+          exp (b / (1 - 4 * D * T' * b) * euclidNormSq x) := by ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [gaussian_integral_growth_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma gaussian_integral_growth_bound
+private lemma gaussian_integral_growth_bound
   {n : ℕ}
   {D : ℝ}
   {g : (Fin n → ℝ) → ℝ}
@@ -2178,15 +2064,13 @@ lemma gaussian_integral_growth_bound
     by positivity, by positivity,
     gaussian_convolution_uniform_bound hD hg_cont ha hb hg_bound hT' hT'bound⟩
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [cauchy_solution_growth_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma cauchy_solution_growth_bound
+private lemma cauchy_solution_growth_bound
   {n : ℕ}
   {D : ℝ}
   {g : (Fin n → ℝ) → ℝ}
@@ -2203,15 +2087,13 @@ lemma cauchy_solution_growth_bound
 -- proof
   gaussian_integral_growth_bound hD hg_cont ha hb hg_bound
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [cauchy_convolution_change_of_var](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma cauchy_convolution_change_of_var
+private lemma cauchy_convolution_change_of_var
   {n : ℕ}
   {D : ℝ}
   {g : (Fin n → ℝ) → ℝ}
@@ -2227,15 +2109,13 @@ lemma cauchy_convolution_change_of_var
   exact integral_sub_left_eq_self (fun z => heatKernel D t z * g (x - z))
     (MeasureTheory.MeasureSpace.volume) x
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [translated_growth_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma translated_growth_bound
+private lemma translated_growth_bound
   {n : ℕ}
   {g : (Fin n → ℝ) → ℝ}
   {a : ℝ}
@@ -2254,7 +2134,7 @@ lemma translated_growth_bound
   · intro z
     have h1 : |g (x - z)| ≤ a * exp (b * euclidNormSq (x - z)) := hg_bound (x - z)
     have h2 : euclidNormSq (x - z) ≤ 2 * euclidNormSq x + 2 * euclidNormSq z :=
-      euclidNormSq_sub_le x z
+      euclidNormSq_sub_le (x := x) (z := z)
     have h3 : b * euclidNormSq (x - z) ≤ b * (2 * euclidNormSq x + 2 * euclidNormSq z) :=
       mul_le_mul_of_nonneg_left h2 (le_of_lt hb)
     have h4 : exp (b * euclidNormSq (x - z)) ≤
@@ -2270,15 +2150,13 @@ lemma translated_growth_bound
         rw [exp_add]
       _ = a * exp (2 * b * euclidNormSq x) * exp (2 * b * euclidNormSq z) := by ring
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heat_cauchy_initial_condition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heat_cauchy_initial_condition
+private lemma heat_cauchy_initial_condition
   {n : ℕ}
   {D : ℝ}
   {g : (Fin n → ℝ) → ℝ}
@@ -2296,24 +2174,22 @@ lemma heat_cauchy_initial_condition
   intro x
   have h_eq : (fun t => cauchySolution D g t x) =
     (fun t => ∫ z, heatKernel D t z * g (x - z)) := by
-    ext t; exact cauchy_convolution_change_of_var t x
+    ext t; exact cauchy_convolution_change_of_var (t := t) (x := x)
   rw [h_eq]
   have hφ_cont : Continuous (fun z => g (x - z)) :=
     hg_cont.comp (continuous_const.sub continuous_id)
-  obtain ⟨a', b', ha', hb', hbound'⟩ := translated_growth_bound ha hb hg_bound x
+  obtain ⟨a', b', ha', hb', hbound'⟩ := translated_growth_bound (x := x) ha hb hg_bound
   have h_limit := heatKernel_approx_identity_inner hD (fun z => g (x - z)) hφ_cont a' b' ha' hb' hbound'
   simp only [sub_zero] at h_limit
   exact h_limit
 
-end HeatFundamental
 
-namespace HeatFundamental
 
 /--
 [heat_cauchy_growth_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM5/HeatFundamental.lean)
 -/
 @[path]
-lemma heat_cauchy_growth_bound
+private lemma heat_cauchy_growth_bound
   {n : ℕ}
   {D : ℝ}
   {g : (Fin n → ℝ) → ℝ}
@@ -2332,8 +2208,11 @@ lemma heat_cauchy_growth_bound
 -- Uniqueness part of Theorem 1.1: any other solution $v$ of the heat equation matching
 -- the initial data $g$ and satisfying a Gaussian growth bound $|v(t, x)| \le A \exp(B|x|^2)$
 -- must coincide with the Cauchy convolution solution on $(0, 1/(4Db)) \times \mathbb R^n$.
-end HeatFundamental
 
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

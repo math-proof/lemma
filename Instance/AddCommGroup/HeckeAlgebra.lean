@@ -6,7 +6,8 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Def.v1.Atlas.LieGroups.code.CompositionSeries
 public import Lemma.Int.StandardFiltrationMultiplicity.eq.DimHomProjectiveContragredientVerma
-public import Abbrev.v1.Atlas.LieGroups.code.HeckeKL.Part3
+public import Instance.v1.Atlas.LieGroups.code.HeckeKL
+public import Abbrev.Type.CoxeterGroupData
 @[expose] public section
 
 noncomputable section

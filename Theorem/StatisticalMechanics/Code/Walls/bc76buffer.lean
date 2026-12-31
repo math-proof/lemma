@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc76buffer
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc75spanningtree.Part4
 public import Def.StatisticalMechanics.Code.Walls.bc76buffer
@@ -79,6 +80,7 @@ theorem bc76_fiberQuotEdge_lifts {ω : ConfigSpace (Sym2 (Site d))} {L R : ℕ}
     ∃ p q, p ∉ bc61_boxAround d L y ∧ q ∉ bc61_boxAround d L y ∧
       bc75_collapseFiber ω L R c p = s ∧ bc75_collapseFiber ω L R c q = t ∧
       (openSubgraph d ω).Adj p q := by
+  rw [bc75_fiberQuot_adj_iff] at hadj
   obtain ⟨_, p, q, hp, hq, hpq⟩ := hadj
   refine ⟨p, q, ?_, ?_, hp, hq, hpq⟩
   · intro hpbox

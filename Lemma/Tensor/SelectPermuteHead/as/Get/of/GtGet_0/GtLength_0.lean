@@ -3,9 +3,9 @@ import Lemma.List.EraseIdxAppend.eq.AppendEraseIdx.of.GtLength
 import Lemma.List.EraseIdxRotate.eq.Append_EraseIdxTake.of.LeLength_Add.GeLength
 import Lemma.List.GetRotate.eq.Get_0.of.Gt_0.GeLength
 import Lemma.List.Get_0.dvd.Prod.GtLength_0
-import Lemma.List.Prod.eq.MulProdTail.of.GtLength_0
+import Lemma.List.Prod.eq.MulProdTail_Get_0.GtLength_0
 import Lemma.List.ProdRotate.eq.Prod
-import Lemma.List.ProdTail.eq.DivProd.of.GtLength_0.Gt_0
+import Lemma.List.ProdTail.eq.DivProd_Get_0.GtGet_0.GtLength_0
 import Lemma.List.TakeRotate.eq.Tail
 import Lemma.Nat.EqDivAddMul.of.Lt
 import Lemma.Tensor.DataGet.as.GetSplitAtData.of.GtLength_0
@@ -87,7 +87,7 @@ private lemma main
             simp at h_q
             rw [h_length_slice] at h_q
             rw [TakeRotate.eq.Tail] at h_q
-            rw [ProdTail.eq.DivProd.of.GtLength_0.Gt_0 (by grind) (by grind)] at h_q
+            rw [ProdTail.eq.DivProd_Get_0.GtGet_0.GtLength_0 (by grind) (by grind)] at h_q
             simp [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
             rw [GetGetSlice.eq.Get.of.GtGet.GtLength]
             ·
@@ -114,8 +114,8 @@ private lemma main
                 have h_s_mod : 1 % s.length = 1 := EqMod.of.Lt h_s
                 have h_q' : q' < ((s.take s.length).drop (1 % (s.take s.length).length)).prod * ((s.take s.length).take (1 % (s.take s.length).length)).prod := by
                   simp [h_s_mod]
-                  rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)]
-                  rwa [← Prod.eq.MulProdTail.of.GtLength_0]
+                  rw [ProdTake_1.eq.Get_0.GtLength_0 (by omega)]
+                  rwa [← Prod.eq.MulProdTail_Get_0.GtLength_0]
                 let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_q'
                 let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
                 simp at h_q'_div h_qₐ_div h_rₐ_mod
@@ -128,7 +128,7 @@ private lemma main
                 simp [h_r']
                 simp [h_qₐ_div, h_rₐ_mod]
                 rw [h_s_mod]
-                rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)]
+                rw [ProdTake_1.eq.Get_0.GtLength_0 (by omega)]
                 simp [h_EqAddSub]
                 simp [EqMod.of.Lt h_k]
                 apply EqDivAddMul.of.Lt h_k
@@ -229,7 +229,7 @@ private lemma ndarray
         simp at h_q
         rw [h_length_slice] at h_q
         rw [TakeRotate.eq.Tail] at h_q
-        rw [ProdTail.eq.DivProd.of.GtLength_0.Gt_0 (by grind) (by grind)] at h_q
+        rw [ProdTail.eq.DivProd_Get_0.GtGet_0.GtLength_0 (by grind) (by grind)] at h_q
         have h_s_drop : (s.rotate 1).drop (s.length - 1 + 1) = [] := by simp [h_EqAddSub]
         have h_r := r.isLt
         simp [h_s_drop] at h_r
@@ -257,8 +257,8 @@ private lemma ndarray
           have h_s_mod : 1 % s.length = 1 := EqMod.of.Lt h_s
           have h_q'_lt : q' < ((s.take s.length).drop (1 % (s.take s.length).length)).prod * ((s.take s.length).take (1 % (s.take s.length).length)).prod := by
             simp [h_s_mod]
-            rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)]
-            rwa [← Prod.eq.MulProdTail.of.GtLength_0]
+            rw [ProdTake_1.eq.Get_0.GtLength_0 (by omega)]
+            rwa [← Prod.eq.MulProdTail_Get_0.GtLength_0]
           let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_q'_lt
           let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
           simp at h_q'_div h_qₐ_div h_rₐ_mod

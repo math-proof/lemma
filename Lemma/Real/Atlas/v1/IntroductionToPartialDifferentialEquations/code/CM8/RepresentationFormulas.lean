@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM8.RepresentationFormulas
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM8.RepresentationFormulas
 open Real Set MeasureTheory CM8
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace CM8
 
 /--
 [unitSphereArea_three](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
 @[path]
-lemma unitSphereArea_three :
+private lemma main :
 -- imply
   unitSphereArea 3 = 4 * Real.pi := by
 -- proof
@@ -27,33 +28,39 @@ lemma unitSphereArea_three :
   field_simp
   ring
 
-end CM8
 
-namespace CM8
+/--
+[unitSphereArea_three](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
+-/
+public abbrev CM8.unitSphereArea_three := @_root_.main
+
 
 /--
 [FundSolN_eq_Phi3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
 @[path]
-lemma FundSolN_eq_Phi3 :
+private lemma FundSolN_eq_Phi3_path :
 -- imply
   ∀ [inst : Fact (2 ≤ 3)] (x : Fin 3 → ℝ), @FundSolN 3 inst x = Phi3 x := by
 -- proof
   intro inst x
   simp only [FundSolN, show (3 : ℕ) ≠ 2 from by omega, ↓reduceIte,
     show (3 : ℕ) - 2 = 1 from by omega, pow_one]
-  rw [unitSphereArea_three]
+  rw [main]
   simp only [Phi3]
 
-end CM8
 
-namespace CM8
+/--
+[FundSolN_eq_Phi3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
+-/
+public abbrev CM8.FundSolN_eq_Phi3 := @_root_.FundSolN_eq_Phi3_path
+
 
 /--
 [FundSolN_norm_on_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
 @[path]
-lemma FundSolN_norm_on_sphere
+private lemma FundSolN_norm_on_sphere_path
   {n : ℕ}
   [Fact (2 ≤ n)]
 -- given
@@ -98,15 +105,18 @@ lemma FundSolN_norm_on_sphere
     (mul_pos hω_pos (pow_pos hε _))
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hε.le hEN_ge _) hω_pos.le)
 
-end CM8
 
-namespace CM8
+/--
+[FundSolN_norm_on_sphere](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
+-/
+public abbrev CM8.FundSolN_norm_on_sphere := @_root_.FundSolN_norm_on_sphere_path
+
 
 /--
 [sup_sphere_oscillation_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
 @[path]
-lemma sup_sphere_oscillation_tendsto_zero
+private lemma sup_sphere_oscillation_tendsto_zero_path
   {n : ℕ}
   [Fact (2 ≤ n)]
   {u : (Fin n → ℝ) → ℝ}
@@ -144,15 +154,18 @@ lemma sup_sphere_oscillation_tendsto_zero
   rw [Real.norm_eq_abs, abs_of_nonneg h_nonneg]
   linarith
 
-end CM8
 
-namespace CM8
+/--
+[sup_sphere_oscillation_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
+-/
+public abbrev CM8.sup_sphere_oscillation_tendsto_zero := @_root_.sup_sphere_oscillation_tendsto_zero_path
+
 
 /--
 [surfaceIntegral_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
 @[path]
-lemma surfaceIntegral_eq
+private lemma surfaceIntegral_eq_path
   {n : ℕ}
   {Ω : Set (Fin n → ℝ)}
   {f : (Fin n → ℝ) → ℝ} :
@@ -161,15 +174,18 @@ lemma surfaceIntegral_eq
 -- proof
   rfl
 
-end CM8
 
-namespace CM8
+/--
+[surfaceIntegral_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
+-/
+public abbrev CM8.surfaceIntegral_eq := @_root_.surfaceIntegral_eq_path
+
 
 /--
 [surfaceIntegral_congr_frontier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
 @[path]
-lemma surfaceIntegral_congr_frontier
+private lemma surfaceIntegral_congr_frontier_path
   {n : ℕ}
   {Ω : Set (Fin n → ℝ)}
   {f g : (Fin n → ℝ) → ℝ}
@@ -178,18 +194,21 @@ lemma surfaceIntegral_congr_frontier
 -- imply
   surfaceIntegral Ω f = surfaceIntegral Ω g := by
 -- proof
-  rw [surfaceIntegral_eq, surfaceIntegral_eq]
+  rw [surfaceIntegral_eq_path, surfaceIntegral_eq_path]
   exact setIntegral_congr_fun isClosed_frontier.measurableSet (fun σ hσ => h σ hσ)
 
-end CM8
 
-namespace CM8
+/--
+[surfaceIntegral_congr_frontier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
+-/
+public abbrev CM8.surfaceIntegral_congr_frontier := @_root_.surfaceIntegral_congr_frontier_path
+
 
 /--
 [volume_integral_G_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/RepresentationFormulas.lean)
 -/
 @[path]
-lemma volume_integral_G_decomp
+private lemma volume_integral_G_decomp_path
   {n : ℕ}
   [Fact (2 ≤ n)]
   {Ω : Set (Fin n → ℝ)}
@@ -208,9 +227,7 @@ lemma volume_integral_G_decomp
     ring
   simp_rw [h_integrand]
   rw [MeasureTheory.integral_sub hPhi_int hcorr_int]
-/-- Differentiability of $z \mapsto \Phi(x - z)$ at any point $\sigma$. -/
-
-end CM8
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

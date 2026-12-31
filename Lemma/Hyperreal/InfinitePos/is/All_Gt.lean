@@ -3,7 +3,7 @@ import Notation.Analysis.Real.Numbers
 import Lemma.Int.GeAbs
 import Lemma.Int.GeAbs_0
 import Lemma.Nat.Lt.of.Lt.Le
-import Lemma.Int.EqAbs.of.Gt_0
+import Lemma.Int.EqAbs.Gt_0
 open Nat Int
 
 
@@ -22,7 +22,7 @@ private lemma main
   ·
     have hx : 0 < x := h 0
     refine ⟨h 0, fun n ↦ ?_⟩
-    simpa [EqAbs.of.Gt_0 hx] using! h n
+    simpa [EqAbs.Gt_0 hx] using! h n
 
 
 @[path, comm, mp and, mpr]

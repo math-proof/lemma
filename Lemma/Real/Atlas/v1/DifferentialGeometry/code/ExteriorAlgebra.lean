@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.DifferentialGeometry.code.ExteriorAlgebra.Part2
+
+
 open Matrix Finset Module ExteriorAlgebra
 
 
-namespace ExteriorAlgebra
 
 /--
 [wedge_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/ExteriorAlgebra.lean)
 -/
 @[path]
-lemma wedge_apply
+private lemma wedge_apply
   [CommRing R]
   {n : ℕ}
   {v w : Fin n → R}
@@ -20,49 +21,45 @@ lemma wedge_apply
 -- proof
   rfl
 
-end ExteriorAlgebra
 
-namespace ExteriorAlgebra
 
 /--
 [wedge_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/ExteriorAlgebra.lean)
 -/
 @[path]
-lemma wedge_transpose
+private lemma wedge_transpose
   [CommRing R]
   {n : ℕ}
   {v w : Fin n → R} :
 -- imply
   (wedge v w)ᵀ = -(wedge v w) := by
 -- proof
-  ext i j; simp only [transpose_apply, wedge_apply, neg_apply]; ring
+  ext i j
+  rw [transpose_apply, Matrix.neg_apply, wedge_apply, wedge_apply]
+  ring
 
-end ExteriorAlgebra
 
-namespace ExteriorAlgebra
 
 /--
 [wedge_mem_antisymm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/ExteriorAlgebra.lean)
 -/
 @[path]
-lemma wedge_mem_antisymm
+private lemma wedge_mem_antisymm
   [CommRing R]
   {n : ℕ}
   {v w : Fin n → R} :
 -- imply
   wedge v w ∈ antisymmMatrices n R :=
 -- proof
-  wedge_transpose v w
+  wedge_transpose (v := v) (w := w)
 
-end ExteriorAlgebra
 
-namespace ExteriorAlgebra
 
 /--
 [wedge_stdBasis_upper](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/ExteriorAlgebra.lean)
 -/
 @[path]
-lemma wedge_stdBasis_upper
+private lemma wedge_stdBasis_upper
   [CommRing R]
   {n : ℕ}
   [DecidableEq (Fin n)]
@@ -82,7 +79,6 @@ lemma wedge_stdBasis_upper
           simp_all [Subtype.ext_iff, Prod.ext_iff]
       exact fun ⟨ha, hb⟩ => h1 ⟨hb, ha⟩
     exact fun ⟨ha, hb⟩ => not_lt.mpr (le_of_lt hp) (ha ▸ hb ▸ q.2)
-end ExteriorAlgebra
 open ExteriorAlgebra
 
 
@@ -91,8 +87,7 @@ namespace ExteriorSquare
 /--
 [sum_sum_eq_two_sum_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/ExteriorAlgebra.lean)
 -/
-@[path]
-lemma sum_sum_eq_two_sum_lt
+private lemma sum_sum_eq_two_sum_lt
   [CommRing R]
   {n : ℕ}
   {f : Fin n → Fin n → R}
@@ -150,13 +145,12 @@ set_option maxHeartbeats 800000
 
 end ExteriorSquare
 
-namespace ExteriorSquare
 
 /--
 [trace_exteriorSquare](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/ExteriorAlgebra.lean)
 -/
 @[path]
-lemma trace_exteriorSquare
+private lemma trace_exteriorSquare
   [CommRing R]
   {n : ℕ}
   {L : Matrix (Fin n) (Fin n) R} :
@@ -166,12 +160,15 @@ lemma trace_exteriorSquare
   simp only [Matrix.trace, Matrix.diag, matrix, Matrix.mul_apply]
   rw [sq, Fintype.sum_mul_sum, ← Finset.sum_sub_distrib]
   simp_rw [← Finset.sum_sub_distrib]
-  rw [sum_sum_eq_two_sum_lt]
+  rw [ExteriorSquare.sum_sum_eq_two_sum_lt]
   · intro i; ring
   · intro i j; ring
-end ExteriorSquare
 open ExteriorAlgebra
 
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

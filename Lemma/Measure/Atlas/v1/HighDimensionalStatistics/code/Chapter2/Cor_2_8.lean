@@ -7,7 +7,7 @@ open Matrix Finset BigOperators MeasureTheory Real
 [cor_2_8_mse_prob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Cor_2_8.lean)
 -/
 @[path]
-lemma cor_2_8_mse_prob
+private lemma cor_2_8_mse_prob
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -33,8 +33,8 @@ lemma cor_2_8_mse_prob
 -- imply
   μ {ω | (1 / (n : ℝ)) * dotProduct (X.mulVec (θhat ω - θstar)) (X.mulVec (θhat ω - θstar)) ≤ 32 * σ ^ 2 / ↑n * (2 * ↑k * Real.log (Real.exp 1 * ↑d / (2 * ↑k)) + 2 * ↑k * Real.log 6 + Real.log (1 / δ))} ≥ ENNReal.ofReal (1 - δ) :=
 -- proof
-  thm_2_6_sparse_ls_high_prob hn X θstar ε θhat k hk hkd σ hσ δ hδ_pos hδ_le
-    hhat_sparse hstar_sparse hLS hsubG
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

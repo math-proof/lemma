@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc17arbitrary.Part3
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerButterflyInjClose.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc16sliceunion
 public import Theorem.StatisticalMechanics.Code.Walls.rc9core.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc8core.Part2

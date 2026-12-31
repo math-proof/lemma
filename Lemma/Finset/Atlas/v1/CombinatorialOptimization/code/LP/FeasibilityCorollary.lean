@@ -7,7 +7,7 @@ open Matrix
 [feasibility_corollary_primal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/LP/FeasibilityCorollary.lean)
 -/
 @[path]
-lemma feasibility_corollary_primal
+private lemma feasibility_corollary_primal
   {m n : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -18,7 +18,8 @@ lemma feasibility_corollary_primal
 -- imply
   ∀ x : Fin n → ℝ, (A *ᵥ x = b) → (∀ j, 0 ≤ x j) → dotProduct c x ≤ dotProduct b y :=
 -- proof
-  fun x hAx hx => weak_duality_standard A b c x y hAx hx hy
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

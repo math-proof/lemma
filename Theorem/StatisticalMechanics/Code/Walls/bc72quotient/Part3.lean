@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc71spanningtree
+import all Def.StatisticalMechanics.Code.Walls.bc72quotient.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc71spanningtree.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.SingleLeafHallClose.Part2

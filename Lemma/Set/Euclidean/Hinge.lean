@@ -2,7 +2,8 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 
 
-namespace MetaMathlibExt
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [hinge_opposite_side_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Hinge.lean)
@@ -15,9 +16,6 @@ private lemma hinge_opposite_side_sq {V : Type*} [NormedAddCommGroup V]
   rw [show C - B = (C - A) - (B - A) by abel]
   exact norm_sub_sq_real (C - A) (B - A)
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [hinge_sq_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Hinge.lean)
@@ -33,9 +31,6 @@ private lemma hinge_sq_lt {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 
   rw [← hAC, ← hAB]
   linarith
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [hinge_norm_lt_of_sq_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Hinge.lean)
@@ -46,15 +41,12 @@ private lemma hinge_norm_lt_of_sq_lt {V : Type*} [NormedAddCommGroup V]
   (h : ‖x‖ ^ 2 < ‖y‖ ^ 2) : ‖x‖ < ‖y‖ :=
   (sq_lt_sq₀ (norm_nonneg x) (norm_nonneg y)).mp h
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [hinge_theorem_of_inner_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Hinge.lean)
 -/
 @[path]
-lemma hinge_theorem_of_inner_lt
+private lemma hinge_theorem_of_inner_lt
   [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {A B C D E F : V}
 -- given
@@ -66,15 +58,12 @@ lemma hinge_theorem_of_inner_lt
 -- proof
   hinge_norm_lt_of_sq_lt (hinge_sq_lt A B C D E F hAB hAC hinner)
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [hinge_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/Hinge.lean)
 -/
 @[path]
-lemma hinge_theorem
+private lemma hinge_theorem
   :
 -- imply
   ∀ (A B C D E F : EuclideanSpace ℝ (Fin 2)),
@@ -85,9 +74,8 @@ lemma hinge_theorem
     inner ℝ (B - A) (C - A) < inner ℝ (E - D) (F - D) →
     ‖F - E‖ < ‖C - B‖ :=
 -- proof
-  fun A B C D E F _ _ _ _ _ _ _ _ => hinge_theorem_of_inner_lt A B C D E F
-
-end MetaMathlibExt
+  fun A B C D E F _ _ _ _ _ _ _ _ =>
+    hinge_theorem_of_inner_lt (A := A) (B := B) (C := C) (D := D) (E := E) (F := F)
 
 
 -- created on 2026-10-20

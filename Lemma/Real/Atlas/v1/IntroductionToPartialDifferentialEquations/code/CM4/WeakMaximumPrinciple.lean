@@ -1,17 +1,17 @@
-import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM4.WeakMaximumPrinciple
+
+
 open Set WeakMaximumPrinciple
 
 
-namespace WeakMaximumPrinciple
 
 /--
 [ParabolicBoundary_subset_ClosedCylinder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma ParabolicBoundary_subset_ClosedCylinder
+private lemma ParabolicBoundary_subset_ClosedCylinder
   {T a b : ℝ}
 -- given
   (hT : 0 < T)
@@ -28,15 +28,13 @@ lemma ParabolicBoundary_subset_ClosedCylinder
     · exact ⟨⟨ht.1.le, ht.2⟩, ⟨le_refl _, hab⟩⟩
     · exact ⟨⟨ht.1.le, ht.2⟩, ⟨hab, le_refl _⟩⟩
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [ClosedCylinder_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma ClosedCylinder_nonempty
+private lemma ClosedCylinder_nonempty
   {T a b : ℝ}
 -- given
   (hT : 0 ≤ T)
@@ -46,15 +44,13 @@ lemma ClosedCylinder_nonempty
 -- proof
   ⟨(0, a), by simp [ClosedCylinder, mem_Icc, hT, hab]⟩
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [ParabolicBoundary_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma ParabolicBoundary_nonempty
+private lemma ParabolicBoundary_nonempty
   {T a b : ℝ}
 -- given
   (hab : a ≤ b) :
@@ -63,30 +59,26 @@ lemma ParabolicBoundary_nonempty
 -- proof
   ⟨(0, a), by simp [ParabolicBoundary, mem_union, mem_prod, mem_Icc, hab]⟩
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [ClosedCylinder_isCompact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma ClosedCylinder_isCompact
+private lemma ClosedCylinder_isCompact
   {T a b : ℝ} :
 -- imply
   IsCompact (ClosedCylinder T a b) :=
 -- proof
   isCompact_Icc.prod isCompact_Icc
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [HeatOp_fderiv_sub_const_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma HeatOp_fderiv_sub_const_eq
+private lemma HeatOp_fderiv_sub_const_eq
   {f : ℝ → ℝ}
   {c : ℝ}
   {x : ℝ} :
@@ -97,20 +89,18 @@ lemma HeatOp_fderiv_sub_const_eq
   · rw [show (fun t => f t - c) = f - fun _ => c from rfl,
     fderiv_sub hd (differentiableAt_const c)]
     simp
-  · have : ¬ DifferentiableAt ℝ (fun t => f t - c) x := by
-    intro h; apply hd
-    convert h.add (differentiableAt_const c) using 1; ext t; simp [sub_add_cancel]
-    rw [fderiv_zero_of_not_differentiableAt hd, fderiv_zero_of_not_differentiableAt this]
+  · have hnc : ¬ DifferentiableAt ℝ (fun t => f t - c) x := by
+      intro h; apply hd
+      convert h.add (differentiableAt_const c) using 1; ext t; simp [sub_add_cancel]
+    rw [fderiv_zero_of_not_differentiableAt hd, fderiv_zero_of_not_differentiableAt hnc]
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [time_deriv_nonneg_at_interior_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma time_deriv_nonneg_at_interior_max
+private lemma time_deriv_nonneg_at_interior_max
   {T a b : ℝ}
   {u : ℝ × ℝ → ℝ}
   {t₀ x₀ : ℝ}
@@ -155,15 +145,13 @@ lemma time_deriv_nonneg_at_interior_max
   ·
     rw [deriv_zero_of_not_differentiableAt hd]
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [spatial_second_deriv_nonpos_at_interior_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma spatial_second_deriv_nonpos_at_interior_max
+private lemma spatial_second_deriv_nonpos_at_interior_max
   {T a b : ℝ}
   {u : ℝ × ℝ → ℝ}
   {t₀ x₀ : ℝ}
@@ -219,15 +207,13 @@ lemma spatial_second_deriv_nonpos_at_interior_max
     exact deriv_const x₀ (0 : ℝ)
   linarith
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [interior_max_HeatOp_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma interior_max_HeatOp_nonneg
+private lemma interior_max_HeatOp_nonneg
   {T a b D : ℝ}
   {u : ℝ × ℝ → ℝ}
   {t₀ x₀ : ℝ}
@@ -245,19 +231,19 @@ lemma interior_max_HeatOp_nonneg
   HeatOp u D (t₀, x₀) ≥ 0 := by
 -- proof
   unfold HeatOp
-  have h_ut := time_deriv_nonneg_at_interior_max hT hab u hu_cont t₀ x₀ ht₀ ht₀T hx₀a hx₀b hmax
-  have h_uxx := spatial_second_deriv_nonpos_at_interior_max hT hab u hu_cont t₀ x₀ ht₀ ht₀T hx₀a hx₀b hmax
+  have h_ut := time_deriv_nonneg_at_interior_max hT hab (u := u) (t₀ := t₀) (x₀ := x₀)
+    hu_cont ht₀ ht₀T hx₀a hx₀b hmax
+  have h_uxx := spatial_second_deriv_nonpos_at_interior_max hT hab (u := u) (t₀ := t₀) (x₀ := x₀)
+    hu_cont ht₀ ht₀T hx₀a hx₀b hmax
   linarith [mul_nonneg hD.le (neg_nonneg.mpr h_uxx)]
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [HeatOp_sub_eps_time](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma HeatOp_sub_eps_time
+private lemma HeatOp_sub_eps_time
   {w : ℝ × ℝ → ℝ}
   {D ε : ℝ}
   {p : ℝ × ℝ}
@@ -280,19 +266,17 @@ lemma HeatOp_sub_eps_time
   have h_space : (fun x => fderiv ℝ (fun x' => (fun q => w q - ε * q.1) (p.1, x')) x (1 : ℝ)) =
     (fun x => fderiv ℝ (fun x' => w (p.1, x')) x (1 : ℝ)) := by
     ext x; congr 1
-    exact HeatOp_fderiv_sub_const_eq (fun x' => w (p.1, x')) (ε * p.1) x
+    exact HeatOp_fderiv_sub_const_eq (f := fun x' => w (p.1, x')) (c := ε * p.1) (x := x)
   rw [h_space]
   ring
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [HeatOp_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma HeatOp_sub
+private lemma HeatOp_sub
   {w v : ℝ × ℝ → ℝ}
   {D : ℝ}
   {p : ℝ × ℝ}
@@ -340,15 +324,13 @@ lemma HeatOp_sub
   simp [sub_apply]
   ring
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [HeatOp_sub_time_const](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma HeatOp_sub_time_const
+private lemma HeatOp_sub_time_const
   {u : ℝ × ℝ → ℝ}
   {D M : ℝ}
   {p : ℝ × ℝ}
@@ -372,19 +354,17 @@ lemma HeatOp_sub_time_const
   have h_space : (fun x => fderiv ℝ (fun x' => (fun q => u q - q.1 * M) (p.1, x')) x (1 : ℝ)) =
     (fun x => fderiv ℝ (fun x' => u (p.1, x')) x (1 : ℝ)) := by
     ext x; congr 1
-    exact HeatOp_fderiv_sub_const_eq (fun x' => u (p.1, x')) (p.1 * M) x
+    exact HeatOp_fderiv_sub_const_eq (f := fun x' => u (p.1, x')) (c := p.1 * M) (x := x)
   rw [h_space]
   ring
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [strict_max_on_ParabolicBoundary](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma strict_max_on_ParabolicBoundary
+private lemma strict_max_on_ParabolicBoundary
   {T a b D : ℝ}
   {u : ℝ × ℝ → ℝ}
 -- given
@@ -402,7 +382,7 @@ lemma strict_max_on_ParabolicBoundary
   obtain ⟨t₀, x₀⟩ := p₀
   simp only [ClosedCylinder, mem_prod, mem_Icc] at hp₀_mem
   obtain ⟨⟨h0t₀, ht₀T⟩, ⟨hax₀, hx₀b⟩⟩ := hp₀_mem
-  have hbdd : (sup[z | z ∈ ParabolicBoundary T a b] u z < ∞) :=
+  have hbdd : BddAbove (u '' ParabolicBoundary T a b) :=
     (ClosedCylinder_isCompact.image_of_continuousOn hu_cont).bddAbove.mono
       (image_mono (ParabolicBoundary_subset_ClosedCylinder hT hab.le))
   suffices hp₀_pb : (t₀, x₀) ∈ ParabolicBoundary T a b by
@@ -421,18 +401,17 @@ lemma strict_max_on_ParabolicBoundary
   have hx₀a : a < x₀ := lt_of_le_of_ne hax₀ (Ne.symm hx₀_ne_a)
   have hx₀b' : x₀ < b := lt_of_le_of_ne hx₀b hx₀_ne_b
   have hge : HeatOp u D (t₀, x₀) ≥ 0 :=
-    interior_max_HeatOp_nonneg hT hab hD u hu_cont t₀ x₀ ht₀_pos ht₀T hx₀a hx₀b' hp₀_le
+    interior_max_HeatOp_nonneg hT hab hD (u := u) (t₀ := t₀) (x₀ := x₀)
+      hu_cont ht₀_pos ht₀T hx₀a hx₀b' hp₀_le
   exact absurd hge (not_le.mpr (hL_neg t₀ x₀ ht₀_pos ht₀T hx₀a hx₀b'))
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [weak_maximum_principle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma weak_maximum_principle
+private lemma weak_maximum_principle
   {T a b D : ℝ}
   {w : ℝ × ℝ → ℝ}
 -- given
@@ -463,14 +442,15 @@ lemma weak_maximum_principle
   have hL_u_neg : ∀ t x, 0 < t → t ≤ T → a < x → x < b →
     HeatOp u D (t, x) < 0 := by
     intro t' x' ht' ht'T hx'a hx'b
-    rw [hu_def, HeatOp_sub_eps_time w D ε (t', x') (hw_diff_t t' x' ht' ht'T hx'a hx'b)]
+    rw [hu_def, HeatOp_sub_eps_time (w := w) (D := D) (ε := ε) (p := (t', x'))
+      (hw_diff_t t' x' ht' ht'T hx'a hx'b)]
     linarith [hL t' x' ht' ht'T hx'a hx'b]
-  have h_strict := strict_max_on_ParabolicBoundary hT hab hD u hu_cont hL_u_neg
+  have h_strict := strict_max_on_ParabolicBoundary hT hab hD (u := u) hu_cont hL_u_neg
   have hu_p := h_strict p hp
   have hw_eq : w p = u p + ε * p.1 := by simp [hu_def]
   have hp1 : p.1 ≤ T := by
     simp only [ClosedCylinder, mem_prod, mem_Icc] at hp; exact hp.1.2
-  have hbdd_w : (sup[z | z ∈ ParabolicBoundary T a b] w z < ∞) :=
+  have hbdd_w : BddAbove (w '' ParabolicBoundary T a b) :=
     (ClosedCylinder_isCompact.image_of_continuousOn hw_cont).bddAbove.mono
       (image_mono (ParabolicBoundary_subset_ClosedCylinder hT hab.le))
   have hu_le_w : sSup (u '' ParabolicBoundary T a b) ≤
@@ -492,15 +472,13 @@ lemma weak_maximum_principle
     linarith [hu_p]
   _ ≤ sSup (w '' ParabolicBoundary T a b) + ε * T := by linarith [hu_le_w]
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [comparison_principle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma comparison_principle
+private lemma comparison_principle
   {T a b D : ℝ}
   {v w : ℝ × ℝ → ℝ}
 -- given
@@ -522,9 +500,9 @@ lemma comparison_principle
   have hL_u : ∀ t x, 0 < t → t ≤ T → a < x → x < b →
     HeatOp u D (t, x) ≤ 0 := by
     intro t x ht htT hxa hxb
-    rw [hu_def, HeatOp_sub w v hw_smooth hv_smooth]
+    rw [hu_def, HeatOp_sub (w := w) (v := v) hw_smooth hv_smooth]
     linarith [hfg t x ht htT hxa hxb]
-  have h_wmp := weak_maximum_principle hT hab hD u (hu_smooth.contDiffOn) hu_cont hL_u
+  have h_wmp := weak_maximum_principle hT hab hD (w := u) (hu_smooth.contDiffOn) hu_cont hL_u
     (fun t x ht htT hxa hxb => (hu_smooth.comp (by fun_prop)).differentiable (by decide) |>.differentiableAt)
   have h_sup_le : sSup (u '' ParabolicBoundary T a b) ≤ 0 := by
     apply csSup_le
@@ -538,15 +516,13 @@ lemma comparison_principle
   simp only [hu_def] at this
   linarith
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [stability_estimate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma stability_estimate
+private lemma stability_estimate
   {T a b D : ℝ}
   {v w : ℝ × ℝ → ℝ}
   {M : ℝ}
@@ -561,7 +537,9 @@ lemma stability_estimate
   (hM_nonneg : 0 ≤ M)
   (hM : ∀ p ∈ ClosedCylinder T a b, |HeatOp w D p - HeatOp v D p| ≤ M) :
 -- imply
-  ∀ p ∈ ClosedCylinder T a b, := by
+  ∀ p ∈ ClosedCylinder T a b,
+    |v p - w p| ≤
+      sSup ((fun q => |v q - w q|) '' ParabolicBoundary T a b) + T * M := by
 -- proof
   have hq1_nonneg : ∀ q ∈ ParabolicBoundary T a b, (0 : ℝ) ≤ q.1 := by
     intro q hq
@@ -570,7 +548,7 @@ lemma stability_estimate
     obtain ⟨h1, _⟩ | ⟨ht, _⟩ := hq
     · linarith
     · linarith
-  have hbdd_abs : (sup[z | z ∈ ParabolicBoundary T a b] |v z - w z| < ∞) := by
+  have hbdd_abs : BddAbove ((fun q => |v q - w q|) '' ParabolicBoundary T a b) := by
     exact (ClosedCylinder_isCompact.image_of_continuousOn
       (ContinuousOn.abs (hv_cont.sub hw_cont))).bddAbove.mono
       (image_mono (ParabolicBoundary_subset_ClosedCylinder hT hab.le))
@@ -588,11 +566,11 @@ lemma stability_estimate
       simp [ClosedCylinder, mem_Icc, ht'.le, ht'T, hx'a.le, hx'b.le]
     rw [hu₁_def, show (fun q : ℝ × ℝ => w q - v q - q.1 * M) =
       (fun q => (fun q => w q - v q) q - q.1 * M) from rfl,
-      HeatOp_sub_time_const _ (hw_smooth.sub hv_smooth),
-      HeatOp_sub w v hw_smooth hv_smooth]
+      HeatOp_sub_time_const (u := fun q => w q - v q) (hw_smooth.sub hv_smooth),
+      HeatOp_sub (w := w) (v := v) hw_smooth hv_smooth]
     have := hM (t', x') hmem
     rw [abs_le] at this; linarith
-  have h1 := weak_maximum_principle hT hab hD u₁ (hu₁_smooth.contDiffOn) hu₁_cont hL_u₁
+  have h1 := weak_maximum_principle hT hab hD (w := u₁) (hu₁_smooth.contDiffOn) hu₁_cont hL_u₁
     (fun t x ht htT hxa hxb => (hu₁_smooth.comp (by fun_prop)).differentiable (by decide) |>.differentiableAt) p hp
   have h1_le : sSup (u₁ '' ParabolicBoundary T a b) ≤
     sSup ((fun q => |v q - w q|) '' ParabolicBoundary T a b) := by
@@ -623,11 +601,11 @@ lemma stability_estimate
       simp [ClosedCylinder, mem_Icc, ht'.le, ht'T, hx'a.le, hx'b.le]
     rw [hu₂_def, show (fun q : ℝ × ℝ => v q - w q - q.1 * M) =
       (fun q => (fun q => v q - w q) q - q.1 * M) from rfl,
-      HeatOp_sub_time_const _ (hv_smooth.sub hw_smooth),
-      HeatOp_sub v w hv_smooth hw_smooth]
+      HeatOp_sub_time_const (u := fun q => v q - w q) (hv_smooth.sub hw_smooth),
+      HeatOp_sub (w := v) (v := w) hv_smooth hw_smooth]
     have := hM (t', x') hmem
     rw [abs_le] at this; linarith
-  have h2 := weak_maximum_principle hT hab hD u₂ (hu₂_smooth.contDiffOn) hu₂_cont hL_u₂
+  have h2 := weak_maximum_principle hT hab hD (w := u₂) (hu₂_smooth.contDiffOn) hu₂_cont hL_u₂
     (fun t x ht htT hxa hxb => (hu₂_smooth.comp (by fun_prop)).differentiable (by decide) |>.differentiableAt) p hp
   have h2_le : sSup (u₂ '' ParabolicBoundary T a b) ≤
     sSup ((fun q => |v q - w q|) '' ParabolicBoundary T a b) := by
@@ -648,15 +626,13 @@ lemma stability_estimate
   rw [abs_le]
   exact ⟨by linarith, by linarith⟩
 
-end WeakMaximumPrinciple
 
-namespace WeakMaximumPrinciple
 
 /--
 [corollary_1_0_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM4/WeakMaximumPrinciple.lean)
 -/
 @[path]
-lemma corollary_1_0_1
+private lemma corollary_1_0_1
   {T a b D : ℝ}
   {v w : ℝ × ℝ → ℝ}
   {M : ℝ}
@@ -675,10 +651,14 @@ lemma corollary_1_0_1
 -- imply
   (∀ p ∈ ClosedCylinder T a b, v p ≥ w p) ∧ (∀ p ∈ ClosedCylinder T a b, |v p - w p| ≤ sSup ((fun q => |v q - w q|) '' ParabolicBoundary T a b) + T * M) :=
 -- proof
-  ⟨comparison_principle hT hab hD v w hv_smooth hw_smooth hv_cont hw_cont hfg hbdry,
-    stability_estimate hT hab hD v w hv_smooth hw_smooth hv_cont hw_cont M hM_nonneg hM⟩
+  ⟨comparison_principle hT hab hD (v := v) (w := w) hv_smooth hw_smooth hv_cont hw_cont hfg hbdry,
+    stability_estimate hT hab hD (v := v) (w := w) (M := M) hv_smooth hw_smooth hv_cont hw_cont
+      hM_nonneg hM⟩
 
-end WeakMaximumPrinciple
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.GSW
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.GSW
 open Classical ProjectionTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProjectionTheory
 
 /--
 [gsw_two_ends_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/GSW.lean)
 -/
 @[path]
-lemma gsw_two_ends_bound :
+private lemma main :
 -- imply
   ∃ (C₁ : ℝ), C₁ > 0 ∧ ∀ (δ : ℝ), 0 < δ → δ ≤ 1 → ∀ (E : Finset (EuclideanSpace ℝ (Fin 2))), 0 < E.card → (∀ x ∈ E, ‖x‖ ≤ 1) → (∀ x ∈ E, ∀ y ∈ E, x ≠ y → δ ≤ dist x y) → ∀ (R : ℝ), R > 0 → R ≤ (E.card : ℝ) → ∀ (Rtilde : ℝ), δ ≤ Rtilde → Rtilde ≤ 1 → ∀ (𝒯_sub : Finset DeltaTube), (∀ T ∈ 𝒯_sub, T.width = δ) → (∀ T ∈ 𝒯_sub, (T.richness E : ℝ) ≥ R) → (∃ (E_sub : Finset (EuclideanSpace ℝ (Fin 2))), E_sub ⊆ E ∧ (E_sub.card : ℝ) ≤ Rtilde ∧ (∃ (witnesses : DeltaTube → Finset (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))), (∀ T ∈ 𝒯_sub, witnesses T ⊆ E_sub ×ˢ E_sub) ∧ (∀ T ∈ 𝒯_sub, (witnesses T).card ≥ ⌈R ^ 2 / 4⌉₊) ∧ (∀ T₁ ∈ 𝒯_sub, ∀ T₂ ∈ 𝒯_sub, T₁ ≠ T₂ → Disjoint (witnesses T₁) (witnesses T₂)))) → (𝒯_sub.card : ℝ) ≤ C₁ * Rtilde ^ 2 / R ^ 2 := by
 -- proof
@@ -38,8 +39,8 @@ lemma gsw_two_ends_bound :
   have hR2_pos : R ^ 2 > 0 := by positivity
   have h_ceil_ge : (⌈R ^ 2 / 4⌉₊ : ℝ) ≥ R ^ 2 / 4 := Nat.le_ceil _
   have h_key_real : (𝒯_sub.card : ℝ) * (R ^ 2 / 4) ≤ (E_sub.card : ℝ) ^ 2 := by
-    calc (𝒯_sub.card : ℝ) * (R ^ 2 / 4)
-      ≤ (𝒯_sub.card : ℝ) * (⌈R ^ 2 / 4⌉₊ : ℝ) := by
+    calc
+      (𝒯_sub.card : ℝ) * (R ^ 2 / 4) ≤ (𝒯_sub.card : ℝ) * (⌈R ^ 2 / 4⌉₊ : ℝ) := by
         apply mul_le_mul_of_nonneg_left h_ceil_ge (Nat.cast_nonneg _)
       _ = ((𝒯_sub.card * ⌈R ^ 2 / 4⌉₊ : ℕ) : ℝ) := by push_cast; ring
       _ ≤ ((E_sub.card ^ 2 : ℕ) : ℝ) := by exact_mod_cast h_key
@@ -51,21 +52,24 @@ lemma gsw_two_ends_bound :
     apply sq_le_sq'
     · linarith [Nat.cast_nonneg (α := ℝ) E_sub.card]
     · exact hE_sub_card
-  calc (𝒯_sub.card : ℝ)
-    ≤ 4 * (E_sub.card : ℝ) ^ 2 / R ^ 2 := h_bound
+  calc
+    (𝒯_sub.card : ℝ) ≤ 4 * (E_sub.card : ℝ) ^ 2 / R ^ 2 := h_bound
     _ ≤ 4 * Rtilde ^ 2 / R ^ 2 := by
       apply div_le_div_of_nonneg_right _ (by positivity : (0 : ℝ) ≤ R ^ 2)
       linarith
 
-end ProjectionTheory
 
-namespace ProjectionTheory
+/--
+[gsw_two_ends_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/GSW.lean)
+-/
+public abbrev ProjectionTheory.gsw_two_ends_bound := @_root_.main
+
 
 /--
 [log_dominated_by_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/GSW.lean)
 -/
 @[path]
-lemma log_dominated_by_rpow
+private lemma log_dominated_by_rpow_path
   {ε : ℝ}
   {δ : ℝ}
 -- given
@@ -100,8 +104,7 @@ lemma log_dominated_by_rpow
 -- essentially distinct `δ`-tubes with `|T ∩ E|_δ ≥ R`, and assume `R > δ^(-ε) · δ · |E|_δ`.
 -- Then $|\mathcal T_R(E)| \lessapprox N^2 / R^3$, formalised here as
 -- $|\mathcal T| \le C_\varepsilon \, \delta^{-\varepsilon} |E|^2 / R^3$.
-end ProjectionTheory
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

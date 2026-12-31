@@ -29,11 +29,11 @@ private lemma main
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
   (h₁ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (g : 𝒮 → 𝒜 → ℝ)
-  (hg : StronglyMeasurable (Function.uncurry g))
-  (hC : ∀ y u, ‖g y u‖ ≤ C)
-  (hφ : StronglyMeasurable
+  (h₂ : StronglyMeasurable (Function.uncurry g))
+  (h₃ : ∀ y u, ‖g y u‖ ≤ C)
+  (h₄ : StronglyMeasurable
     (fun z : 𝒮 × 𝒜 => fderiv ℝ (fun θ' => Real.log (M.prob θ' z.1 z.2)) θ))
-  (hB : ∀ y u, ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ B)
+  (h₅ : ∀ y u, ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ B)
   (t : ℕ) :
 -- imply
   ∫ ω, g (s t ω) (a t ω) • fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ
@@ -44,12 +44,12 @@ private lemma main
   have hφm : StronglyMeasurable
     (Function.uncurry fun y u => g y u •
       fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ) :=
-    hg.smul hφ
+    h₂.smul h₄
   have hφC : ∀ y u,
     ‖g y u • fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ C * B :=
     fun y u => by
       rw [norm_smul]
-      exact mul_le_mul (hC y u) (hB y u) (norm_nonneg _) ((norm_nonneg _).trans (hC y u))
+      exact mul_le_mul (h₃ y u) (h₅ y u) (norm_nonneg _) ((norm_nonneg _).trans (h₃ y u))
   rw [Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity h₀ hφm hφC θ t]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
   have hassoc : ∀ u,
@@ -70,4 +70,4 @@ private lemma main
 
 
 -- created on 2026-11-14
--- updated on 2026-12-11
+-- updated on 2026-12-31

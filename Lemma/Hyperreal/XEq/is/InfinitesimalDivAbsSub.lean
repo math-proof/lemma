@@ -3,7 +3,7 @@ import Lemma.Int.EqSub.is.Eq_Add
 import Lemma.Rat.Div.ne.Zero.of.Ne_0.Ne_0
 import Lemma.Hyperreal.GeSt.of.Ge.NotInfinite
 import Lemma.Hyperreal.Lt0Mul.of.InfinitesimalDivAbsSub.Infinite.Infinite
-import Lemma.Hyperreal.Eq_0.of.Infinitesimal
+import Lemma.Hyperreal.Eq_0.Infinitesimal
 import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.Ne_0
 import Lemma.Hyperreal.Lt0Mul.is.InfinitesimalDivSquareSub.Infinite.Infinite

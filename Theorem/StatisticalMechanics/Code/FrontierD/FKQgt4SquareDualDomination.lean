@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualDomination
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomainActive
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualLumpedLaw.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomainActive
 public import Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualDomination

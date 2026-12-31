@@ -5,7 +5,10 @@ open CategoryTheory
 open TateCohomology
 
 
-namespace TateCohomology
+open TateCohomology
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [tateCohomologyCard_eq_natCast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RepresentationTheory/Homological/TateCohomology/HerbrandQuotient.lean)
@@ -20,9 +23,6 @@ private lemma tateCohomologyCard_eq_natCast
 -- proof
   Nat.cast_card.symm
 
-end TateCohomology
-
-namespace TateCohomology
 
 /--
 [herbrandQuotient_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RepresentationTheory/Homological/TateCohomology/HerbrandQuotient.lean)
@@ -39,9 +39,6 @@ private lemma herbrandQuotient_eq
 -- proof
   rfl
 
-end TateCohomology
-
-namespace TateCohomology
 
 /--
 [herbrandQuotient_den_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RepresentationTheory/Homological/TateCohomology/HerbrandQuotient.lean)
@@ -58,9 +55,6 @@ private lemma herbrandQuotient_den_pos
   have := h.2
   exact Nat.card_pos
 
-end TateCohomology
-
-namespace TateCohomology
 
 /--
 [herbrandQuotient_den_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RepresentationTheory/Homological/TateCohomology/HerbrandQuotient.lean)
@@ -74,11 +68,8 @@ private lemma herbrandQuotient_den_ne_zero
 -- imply
   Nat.card ↥(tateCohomology M (-1)) ≠ 0 :=
 -- proof
-  ne_of_gt (herbrandQuotient_den_pos M h)
+  ne_of_gt (herbrandQuotient_den_pos h)
 
-end TateCohomology
-
-namespace TateCohomology
 
 /--
 [herbrandQuotient_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RepresentationTheory/Homological/TateCohomology/HerbrandQuotient.lean)
@@ -97,9 +88,6 @@ private lemma herbrandQuotient_pos
   rw [herbrandQuotient_eq]
   exact div_pos (Nat.cast_pos.mpr Nat.card_pos) (Nat.cast_pos.mpr Nat.card_pos)
 
-end TateCohomology
-
-namespace TateCohomology
 
 /--
 [herbrandQuotient_congr](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RepresentationTheory/Homological/TateCohomology/HerbrandQuotient.lean)
@@ -119,7 +107,6 @@ private lemma herbrandQuotient_congr
   rw [herbrandQuotient_eq, herbrandQuotient_eq, Nat.card_congr e₀,
     Nat.card_congr e₁]
 
-end TateCohomology
 
 /--
 [tateHomologyCard_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RepresentationTheory/Homological/TateCohomology/HerbrandQuotient.lean)

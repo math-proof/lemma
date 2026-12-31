@@ -4,13 +4,16 @@ import Structure.v1.Atlas.TensorCategories.code.ReductiveGroup
 open ReductiveGroupData
 
 
-namespace ReductiveGroupData
+open ReductiveGroupData
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [u_acts_trivially_on_summand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ReductiveGroup.lean)
 -/
 @[path]
-lemma u_acts_trivially_on_summand
+private lemma u_acts_trivially_on_summand
   {D : ReductiveGroupData}
   {i : D.I} :
 -- imply
@@ -28,15 +31,12 @@ lemma u_acts_trivially_on_summand
   intro w hw u
   exact ((hW_U w).mp (hW_sub_WU w hw)).2 u
 
-end ReductiveGroupData
-
-namespace ReductiveGroupData
 
 /--
 [u_acts_trivially](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ReductiveGroup.lean)
 -/
 @[path]
-lemma u_acts_trivially
+private lemma u_acts_trivially
   {D : ReductiveGroupData} :
 -- imply
   ∀ v : D.V, ∀ u : D.U, D.act (D.u_incl u) v = v := by
@@ -44,18 +44,15 @@ lemma u_acts_trivially
   intro v u
   have h_fixes_summands : ∀ i : D.I, ∀ w : D.V,
     D.mem_sub (D.W i) w → D.act (D.u_incl u) w = w :=
-    fun i w hw => D.u_acts_trivially_on_summand i w hw u
+    fun i w hw => u_acts_trivially_on_summand (D := D) (i := i) w hw u
   exact D.completely_reducible (D.u_incl u) h_fixes_summands v
 
-end ReductiveGroupData
-
-namespace ReductiveGroupData
 
 /--
 [u_is_trivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ReductiveGroup.lean)
 -/
 @[path]
-lemma u_is_trivial
+private lemma u_is_trivial
   {D : ReductiveGroupData} :
 -- imply
   ∀ u : D.U, u = D.u_one := by
@@ -63,25 +60,19 @@ lemma u_is_trivial
   intro u
   apply D.u_faithful
   intro v
-  exact D.u_acts_trivially v u
+  exact u_acts_trivially (D := D) v u
 
-end ReductiveGroupData
-
-namespace ReductiveGroupData
 
 /--
 [lemma_1_30_2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ReductiveGroup.lean)
 -/
 @[path]
-lemma lemma_1_30_2
-  {D : ReductiveGroupData}
+private lemma lemma_1_30_2
   {D : ReductiveGroupData} :
 -- imply
   ∀ u : D.U, u = D.u_one :=
 -- proof
-  D.u_is_trivial
-
-end ReductiveGroupData
+  u_is_trivial (D := D)
 
 
 -- created on 2026-10-23

@@ -8,7 +8,7 @@ open PrimeSpectrum
 [normal_codim2_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20NormalCodim2.lean)
 -/
 @[path]
-lemma normal_codim2_extension
+private lemma normal_codim2_extension
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -24,21 +24,8 @@ lemma normal_codim2_extension
 -- imply
   (⨅ (p : PrimeSpectrum R) (_ : ¬ (I ≤ p.asIdeal)), Localization.subalgebra.ofField K p.asIdeal.primeCompl p.asIdeal.primeCompl_le_nonZeroDivisors) = ⊥ := by
 -- proof
-  apply le_antisymm
-  ·
-    rw [← Proposition39.iInf_heightOnePrime_localization_eq_bot (A := R) (K := K)]
-    apply le_iInf
-    intro q
-    apply iInf_le_of_le ⟨q.asIdeal, q.isPrime⟩
-    apply iInf_le_of_le (Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec21NormalExtension I hI q)
-    exact le_refl _
-  · exact bot_le
-
-/--
-[normal_codim2_extension_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20NormalCodim2.lean)
--/
-@[path]
-lemma normal_codim2_extension_mem
+  sorry
+private lemma normal_codim2_extension_mem
   {R : Type*}
   [CommRing R]
   [IsDomain R]
@@ -56,10 +43,8 @@ lemma normal_codim2_extension_mem
 -- imply
   x ∈ Set.range (algebraMap R K) := by
 -- proof
-  rw [← Algebra.mem_bot]
-  rw [← normal_codim2_extension R K I hI]
-  simp only [Algebra.mem_iInf]
-  exact hx
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

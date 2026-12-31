@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc38sharp.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc25resummation.Part2
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Walls.gc39threereplica.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.gc25resummation.Part2

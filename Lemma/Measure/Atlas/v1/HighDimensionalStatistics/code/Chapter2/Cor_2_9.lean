@@ -1,13 +1,16 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-open Real Finset BigOperators MeasureTheory Matrix in
+import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter2.Thm_2_6
+
+
+open Real Finset BigOperators MeasureTheory Matrix
 
 
 /--
 [layer_cake_choose_H](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Cor_2_9.lean)
 -/
 @[path]
-lemma layer_cake_choose_H
+private lemma layer_cake_choose_H
   {C_tail : ℝ}
   {α : ℝ}
   {expected_val : ℝ}
@@ -36,7 +39,7 @@ lemma layer_cake_choose_H
 [layer_cake_exp_tail_to_integral_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Cor_2_9.lean)
 -/
 @[path]
-lemma layer_cake_exp_tail_to_integral_bound
+private lemma layer_cake_exp_tail_to_integral_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
   [MeasureTheory.IsProbabilityMeasure μ]
@@ -132,7 +135,7 @@ lemma layer_cake_exp_tail_to_integral_bound
 [layer_cake_expected_mse_from_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Cor_2_9.lean)
 -/
 @[path]
-lemma layer_cake_expected_mse_from_tail_bound
+private lemma layer_cake_expected_mse_from_tail_bound
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -179,21 +182,21 @@ lemma layer_cake_expected_mse_from_tail_bound
     have hnu_eq : ↑n * u = 4 * (↑n * u / 4) := by ring
     rw [hnu_eq]
     have ht_pos : 0 < ↑n * u / 4 := by positivity
-    have hbound := sparse_ls_tail_bound X θstar ε θhat k hk hkd σ hσ
-      hhat_sparse hstar_sparse hLS hsubG (↑n * u / 4) ht_pos
+    have hbound := sparse_ls_tail_bound (X := X) (θstar := θstar) (ε := ε) (θhat := θhat)
+      (k := k) (σ := σ) (t := ↑n * u / 4) hk hkd hσ hhat_sparse hstar_sparse hLS hsubG ht_pos
     calc μ {ω | X.mulVec (θhat ω - θstar) ⬝ᵥ X.mulVec (θhat ω - θstar) > 4 * (↑n * u / 4)}
       ≤ ENNReal.ofReal (↑(d.choose (2 * k)) * 6 ^ (2 * k) *
         Real.exp (-(↑n * u / 4) / (8 * σ ^ 2))) := hbound
       _ = ENNReal.ofReal (C_tail * Real.exp (-(α * u))) := by
         congr 1; rw [hC_tail, hα_def]; congr 1; field_simp; ring
-  exact layer_cake_exp_tail_to_integral_bound Z hZ_nn C_tail α
+  exact layer_cake_exp_tail_to_integral_bound (f := Z) (C := C_tail) (α := α) hZ_nn
     (le_of_lt (lt_of_lt_of_le zero_lt_one hC_ge_1)) hα_pos htail_Z
 
 /--
 [log_tail_const_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Cor_2_9.lean)
 -/
 @[path]
-lemma log_tail_const_bound
+private lemma log_tail_const_bound
   {d k : ℕ}
   {C_tail : ℝ}
 -- given
@@ -229,7 +232,7 @@ lemma log_tail_const_bound
 [cor_2_9_expected_mse_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Cor_2_9.lean)
 -/
 @[path]
-lemma cor_2_9_expected_mse_bound
+private lemma cor_2_9_expected_mse_bound
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -265,13 +268,16 @@ lemma cor_2_9_expected_mse_bound
     have hchoose_ge_1 : 1 ≤ (d.choose (2 * k) : ℝ) := by exact_mod_cast hchoose_pos
     have h6_ge_1 : 1 ≤ (6 : ℝ) ^ (2 * k) := one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 6)
     exact one_le_mul_of_one_le_of_one_le (by linarith) h6_ge_1
-  have hlayer := layer_cake_expected_mse_from_tail_bound hn hd X θstar ε θhat k hk hkd σ hσ
-    hhat_sparse hstar_sparse hLS hsubG C_tail rfl hC_ge_1 α rfl hα_pos
+  have hlayer := layer_cake_expected_mse_from_tail_bound (X := X) (θstar := θstar)
+    (ε := ε) (θhat := θhat) (k := k) (σ := σ) (C_tail := C_tail) (α := α)
+    hn hd hk hkd hσ hhat_sparse hstar_sparse hLS hsubG rfl hC_ge_1 rfl hα_pos
   set E_mse := ∫ ω, (1 / (↑n : ℝ)) * dotProduct (X.mulVec (θhat ω - θstar))
     (X.mulVec (θhat ω - θstar)) ∂μ with hE_def
   have hopt : E_mse ≤ (Real.log C_tail + 1) / α :=
-    layer_cake_choose_H C_tail hC_ge_1 α hα_pos E_mse hlayer
-  obtain ⟨C₀, hC₀_pos, hlog_bound⟩ := log_tail_const_bound d k hk hkd C_tail rfl hC_ge_1
+    layer_cake_choose_H (C_tail := C_tail) (α := α) (expected_val := E_mse)
+      hC_ge_1 hα_pos hlayer
+  obtain ⟨C₀, hC₀_pos, hlog_bound⟩ :=
+    log_tail_const_bound (d := d) (k := k) (C_tail := C_tail) hk hkd rfl hC_ge_1
   refine ⟨32 * C₀, mul_pos (by norm_num) hC₀_pos, ?_⟩
   calc E_mse
     ≤ (Real.log C_tail + 1) / α := hopt
@@ -285,4 +291,8 @@ lemma cor_2_9_expected_mse_bound
     _ = 32 * C₀ * σ ^ 2 * (↑k / ↑n) * Real.log (Real.exp 1 * ↑d / ↑k) := by ring
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

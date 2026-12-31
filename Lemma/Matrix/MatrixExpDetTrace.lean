@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.LinearAlgebra.Matrix.MatrixExpDetTrace
+
+
 open scoped BigOperators
 open MathlibExt.LinearAlgebra.Matrix.MatrixExpDetTraceWanted
 
@@ -11,7 +13,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_exp_eq_sum_of_pow_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_exp_eq_sum_of_pow_eq_zero (A : Matrix n n ℂ) {m : ℕ}
   (hA : A ^ m = 0) :
   NormedSpace.exp A = ∑ k ∈ Finset.range m, (Nat.factorial k : ℂ)⁻¹ • A ^ k := by
@@ -29,7 +30,6 @@ omit [Fintype n] [DecidableEq n] in
 /--
 [matrixExp_exp_pi_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_exp_pi_apply [Finite n] (v : n → ℂ) (i : n) :
   NormedSpace.exp v i = Complex.exp (v i) := by
   let _ := Fintype.ofFinite n
@@ -44,7 +44,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_det_exp_diagonal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_det_exp_diagonal (v : n → ℂ) :
   Matrix.det (NormedSpace.exp (Matrix.diagonal v)) =
     Complex.exp (Matrix.trace (Matrix.diagonal v)) := by
@@ -60,7 +59,6 @@ omit [Fintype n] [DecidableEq n] in
 /--
 [matrixExp_dfinsupp_basis_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_dfinsupp_basis_apply
   {R ι : Type*} [Semiring R] [DecidableEq ι] {M : ι → Type*}
   [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] {η : ι → Type*}
@@ -87,7 +85,6 @@ omit [Fintype n] [DecidableEq n] in
 /--
 [matrixExp_eigenbasis_apply_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_eigenbasis_apply_mem {V : Type*} [AddCommGroup V] [Module ℂ V]
   (f : Module.End ℂ V) (h : ⨆ z, f.eigenspace z = ⊤)
   (i : Σ z, Module.Basis.ofVectorSpaceIndex ℂ (f.eigenspace z)) :
@@ -106,7 +103,6 @@ omit [Fintype n] [DecidableEq n] in
 /--
 [matrixExp_diagonalizingBasis_apply_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_diagonalizingBasis_apply_mem
   {V ι : Type*} [AddCommGroup V] [Module ℂ V] (b₀ : Module.Basis ι ℂ V)
   (f : Module.End ℂ V) (h : ⨆ z, f.eigenspace z = ⊤) (i : ι) :
@@ -124,7 +120,6 @@ omit [Fintype n] [DecidableEq n] in
 /--
 [matrixExp_toMatrix_diagonalizingBasis](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_toMatrix_diagonalizingBasis
   {V ι : Type*} [AddCommGroup V] [Module ℂ V] [Fintype ι] [DecidableEq ι]
   (b₀ : Module.Basis ι ℂ V) (f : Module.End ℂ V) (h : ⨆ z, f.eigenspace z = ⊤) :
@@ -150,7 +145,6 @@ open scoped Matrix.Norms.Operator in
 /--
 [matrixExp_changeBasis_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_changeBasis_exp (b : Module.Basis n ℂ (n → ℂ))
   (A : Matrix n n ℂ) :
   matrixExp_changeBasisAlgEquiv b (NormedSpace.exp A) =
@@ -171,7 +165,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_det_changeBasis](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_det_changeBasis (b : Module.Basis n ℂ (n → ℂ))
   (A : Matrix n n ℂ) :
   Matrix.det (matrixExp_changeBasisAlgEquiv b A) = Matrix.det A := by
@@ -188,7 +181,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_trace_changeBasis](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_trace_changeBasis (b : Module.Basis n ℂ (n → ℂ))
   (A : Matrix n n ℂ) :
   Matrix.trace (matrixExp_changeBasisAlgEquiv b A) = Matrix.trace A := by
@@ -203,7 +195,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_det_exp_of_isSemisimple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_det_exp_of_isSemisimple (A : Matrix n n ℂ)
   (hA : Module.End.IsSemisimple (Matrix.toLin' A)) :
   Matrix.det (NormedSpace.exp A) = Complex.exp (Matrix.trace A) := by
@@ -233,7 +224,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_det_one_add_of_isNilpotent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_det_one_add_of_isNilpotent (A : Matrix n n ℂ)
   (hA : IsNilpotent A) : Matrix.det (1 + A) = 1 := by
   obtain ⟨r, -, hchar⟩ := Polynomial.isUnit_iff.mp
@@ -255,7 +245,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_normed_exp_eq_nilpotent_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_normed_exp_eq_nilpotent_exp (A : Matrix n n ℂ)
   (hA : IsNilpotent A) : NormedSpace.exp A = IsNilpotent.exp A := by
   obtain ⟨m, hm⟩ := hA
@@ -272,7 +261,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_det_exp_of_isNilpotent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_det_exp_of_isNilpotent (A : Matrix n n ℂ)
   (hA : IsNilpotent A) : Matrix.det (NormedSpace.exp A) = 1 := by
   have h : IsNilpotent (NormedSpace.exp A - 1) := by
@@ -288,7 +276,6 @@ variable [Fintype n] [DecidableEq n]
 /--
 [matrixExp_exists_isNilpotent_isSemisimple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
-@[path]
 private lemma matrixExp_exists_isNilpotent_isSemisimple (A : Matrix n n ℂ) :
   ∃ N S : Matrix n n ℂ, IsNilpotent N ∧
     Module.End.IsSemisimple (Matrix.toLin' S) ∧ Commute N S ∧ A = N + S := by
@@ -312,13 +299,12 @@ private lemma matrixExp_exists_isNilpotent_isSemisimple (A : Matrix n n ℂ) :
 
 end MathlibExt.LinearAlgebra.Matrix.MatrixExpDetTraceWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.MatrixExpDetTraceWanted
 
 /--
 [matrix_det_exp_eq_exp_trace](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
 @[path]
-lemma matrix_det_exp_eq_exp_trace
+private lemma matrix_det_exp_eq_exp_trace
   [Fintype n] [DecidableEq n]
   {A : Matrix n n ℂ} :
 -- imply
@@ -331,15 +317,13 @@ lemma matrix_det_exp_eq_exp_trace
     matrixExp_det_exp_of_isNilpotent N hN, matrixExp_det_exp_of_isSemisimple S hS,
     Matrix.trace_add, htraceN, zero_add, one_mul]
 
-end MathlibExt.LinearAlgebra.Matrix.MatrixExpDetTraceWanted
 
-namespace MathlibExt.LinearAlgebra.Matrix.MatrixExpDetTraceWanted
 
 /--
 [matrix_exp_eq_sum_of_isNilpotent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/MatrixExpDetTrace.lean)
 -/
 @[path]
-lemma matrix_exp_eq_sum_of_isNilpotent
+private lemma matrix_exp_eq_sum_of_isNilpotent
   [Fintype n] [DecidableEq n]
   {A : Matrix n n ℂ}
 -- given
@@ -350,8 +334,13 @@ lemma matrix_exp_eq_sum_of_isNilpotent
   obtain ⟨m, hm⟩ := h
   exact ⟨m, matrixExp_exp_eq_sum_of_pow_eq_zero A hm⟩
 
-end MathlibExt.LinearAlgebra.Matrix.MatrixExpDetTraceWanted
 
 
+-- created on 2026-10-20
+-- updated on 2026-11-16
+
+
+-- created on 2026-10-20
+-- updated on 2026-11-16
 -- created on 2026-10-20
 -- updated on 2026-11-16

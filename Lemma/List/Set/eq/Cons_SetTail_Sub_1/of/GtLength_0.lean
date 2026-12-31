@@ -1,4 +1,4 @@
-import Lemma.List.Set.eq.Cons_Set.of.GtLength_0
+import Lemma.List.Set_Add_1.eq.ConsGet_0SetTail.GtLength_0
 open List
 
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   s.set i a = s[0] :: s.tail.set (i - 1) a := by
 -- proof
-  rw [← Set.eq.Cons_Set.of.GtLength_0 h_s]
+  rw [← Set_Add_1.eq.ConsGet_0SetTail.GtLength_0 h_s]
   grind
 
 

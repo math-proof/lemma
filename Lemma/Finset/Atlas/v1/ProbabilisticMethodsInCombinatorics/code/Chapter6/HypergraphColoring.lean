@@ -4,13 +4,16 @@ import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter6.Hypergraph
 open Set Topology HypergraphColoring
 
 
-namespace HypergraphColoring
+open HypergraphColoring
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [isClosed_not_all_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/HypergraphColoring.lean)
 -/
 @[path]
-lemma isClosed_not_all_eq
+private lemma isClosed_not_all_eq
   {e : Finset V}
   {b : Bool} :
 -- imply
@@ -21,15 +24,12 @@ lemma isClosed_not_all_eq
   rw [heq]
   exact (isOpen_set_pi e.finite_toSet (fun _ _ => @isOpen_discrete Bool _ _ {b})).isClosed_compl
 
-end HypergraphColoring
-
-namespace HypergraphColoring
 
 /--
 [isClosed_goodColorings](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/HypergraphColoring.lean)
 -/
 @[path]
-lemma isClosed_goodColorings
+private lemma isClosed_goodColorings
   {edges : Set (Finset V)}
   {X : Finset V} :
 -- imply
@@ -44,17 +44,15 @@ lemma isClosed_goodColorings
   apply isClosed_iInter; intro e
   apply isClosed_iInter; intro _
   apply isClosed_iInter; intro _
-  exact IsClosed.inter (isClosed_not_all_eq e true) (isClosed_not_all_eq e false)
+  exact IsClosed.inter (isClosed_not_all_eq (e := e) (b := true))
+    (isClosed_not_all_eq (e := e) (b := false))
 
-end HypergraphColoring
-
-namespace HypergraphColoring
 
 /--
 [goodColorings_anti](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/HypergraphColoring.lean)
 -/
 @[path]
-lemma goodColorings_anti
+private lemma goodColorings_anti
   {edges : Set (Finset V)}
   {X Y : Finset V}
 -- given
@@ -65,15 +63,12 @@ lemma goodColorings_anti
   intro c hc e he hes
   exact hc e he (hes.trans (Finset.coe_subset.mpr hYX))
 
-end HypergraphColoring
-
-namespace HypergraphColoring
 
 /--
 [edge_degree_bound_of_regular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/HypergraphColoring.lean)
 -/
 @[path]
-lemma edge_degree_bound_of_regular
+private lemma edge_degree_bound_of_regular
   {edges : Set (Finset V)}
   {k : ℕ}
 -- given
@@ -105,15 +100,12 @@ lemma edge_degree_bound_of_regular
       rw [Set.ncard_diff_singleton_of_mem hmem, hregular v]
     _ = k * (k - 1) := by rw [huniform e he, smul_eq_mul]
 
-end HypergraphColoring
-
-namespace HypergraphColoring
 
 /--
 [lll_numerical_bound_k_ge_9](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/HypergraphColoring.lean)
 -/
 @[path]
-lemma lll_numerical_bound_k_ge_9
+private lemma lll_numerical_bound_k_ge_9
   {k : ℕ}
 -- given
   (hk : k ≥ 9) :
@@ -147,10 +139,6 @@ lemma lll_numerical_bound_k_ge_9
       _ = 2 * (Real.exp 1 * ((↑((m + 9) * (m + 8)) : ℝ) + 1)) := by ring
       _ ≤ 2 * (2 : ℝ) ^ (m + 9 - 1 : ℕ) :=
         mul_le_mul_of_nonneg_left hm9 (by norm_num : (0:ℝ) ≤ 2)
-/-- Corollary 6.2.2: every $k$-uniform $k$-regular hypergraph with $k \ge 9$ is properly
-2-colorable. -/
-
-end HypergraphColoring
 
 
 -- created on 2026-10-23

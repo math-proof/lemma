@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport.Part3
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume.Part4
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedCoherentLimit
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteFiniteEnergy.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.GridBoxConnected.Part2

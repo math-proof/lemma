@@ -1,4 +1,4 @@
-import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
 import Initialize.Tactic.Attr.Basic
 open List
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   s.set 0 a = a :: s.tail := by
 -- proof
-  rw [Set.eq.AppendTake__Cons_Drop.of.GtLength h]
+  rw [Set.eq.Append_Cons_Drop_Add_1.GtLength h]
   simp
 
 

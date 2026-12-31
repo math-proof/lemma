@@ -2,12 +2,12 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.SpecialFunctions.Part1Ch7Entry13Bernoullipolyadd
 
-open Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
+
+open Ramanujan.Part1Ch7.Entry13Bernoullipolyadd hiding stieltjesFun_nonneg tendsto_stieltjesFun sum_Icc_stieltjesFun hasDerivAt_stieltjesInt integral_stieltjesFun continuousOn_stieltjesFun antitoneOn_stieltjesFun approx_eq_sum_sub_int cauchySeq_stieltjesApprox ramanujan_part1_ch7_entry13_bernoullipolyadd
 open scoped Nat Real BigOperators Interval Polynomial ContDiff
 open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [stieltjesFun_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -18,9 +18,7 @@ private lemma stieltjesFun_nonneg (k : ℕ) {x : ℝ} (hx : 1 ≤ x) :
   refine div_nonneg (pow_nonneg (Real.log_nonneg hx) k) ?_
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [tendsto_stieltjesFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -33,9 +31,7 @@ private lemma tendsto_stieltjesFun (k : ℕ) :
   refine Filter.Tendsto.congr (fun n => ?_) h
   simp [chapter7StieltjesFun]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [sum_Icc_stieltjesFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -53,9 +49,7 @@ private lemma sum_Icc_stieltjesFun (k m : ℕ) :
       show Real.log ((n + 1 : ℕ) : ℝ) ^ k / ((n + 1 : ℕ) : ℝ) =
         chapter7StieltjesFun k ((n + 1 : ℕ) : ℝ) from rfl]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [hasDerivAt_stieltjesInt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -83,9 +77,7 @@ private lemma hasDerivAt_stieltjesInt (k : ℕ) {x : ℝ} (hx : x ≠ 0) :
     field_simp
   rwa [hfun, hval]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [integral_stieltjesFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -120,9 +112,7 @@ private lemma integral_stieltjesFun (k : ℕ) {a b : ℝ} (ha : 1 ≤ a) (hab : 
   rw [← hftc]
   exact intervalIntegral.integral_congr (fun x hx => (hdeq x hx).symm)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [continuousOn_stieltjesFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -134,9 +124,7 @@ private lemma continuousOn_stieltjesFun (k : ℕ) {s : Set ℝ} (hs : ∀ x ∈ 
   refine ContinuousOn.div ?_ continuousOn_id (fun x hx => hs x hx)
   exact (Real.continuousOn_log.mono (fun x hx => by simpa using hs x hx)).pow k
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [antitoneOn_stieltjesFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -199,9 +187,7 @@ private lemma antitoneOn_stieltjesFun (k : ℕ) :
         linarith [hLk]
       exact div_nonpos_of_nonpos_of_nonneg hE (by positivity)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [approx_eq_sum_sub_int](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -214,9 +200,7 @@ private lemma approx_eq_sum_sub_int (k m : ℕ) :
   unfold chapter7StieltjesApprox chapter7StieltjesInt
   rw [sum_Icc_stieltjesFun k m]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [cauchySeq_stieltjesApprox](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
@@ -300,19 +284,19 @@ private lemma cauchySeq_stieltjesApprox (k : ℕ) : CauchySeq (chapter7Stieltjes
       rw [abs_le]
       constructor
       · have hle1 : (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k ((i + 1 : ℕ) : ℝ)) -
-        ∫ x in (m1 : ℝ)..(m2 : ℝ), chapter7StieltjesFun k x ≥
-        (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k ((i + 1 : ℕ) : ℝ)) -
-        (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k (i : ℝ)) := by
-        linarith [hhigh]
+            ∫ x in (m1 : ℝ)..(m2 : ℝ), chapter7StieltjesFun k x ≥
+            (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k ((i + 1 : ℕ) : ℝ)) -
+            (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k (i : ℝ)) := by
+          linarith [hhigh]
         have heq2 : (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k ((i + 1 : ℕ) : ℝ)) -
-          (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k (i : ℝ)) =
-          -((∑ i ∈ Ico m1 m2, chapter7StieltjesFun k (i : ℝ)) -
-          (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k ((i + 1 : ℕ) : ℝ))) := by ring
+            (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k (i : ℝ)) =
+            -((∑ i ∈ Ico m1 m2, chapter7StieltjesFun k (i : ℝ)) -
+            (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k ((i + 1 : ℕ) : ℝ))) := by ring
         rw [heq2, hSS'] at hle1
         linarith [hnn2]
       · have hle2 : (∑ i ∈ Ico m1 m2, chapter7StieltjesFun k ((i + 1 : ℕ) : ℝ)) -
-        ∫ x in (m1 : ℝ)..(m2 : ℝ), chapter7StieltjesFun k x ≤ 0 := by
-        linarith [hlow]
+            ∫ x in (m1 : ℝ)..(m2 : ℝ), chapter7StieltjesFun k x ≤ 0 := by
+          linarith [hlow]
         linarith [hnn1]
     calc dist (chapter7StieltjesApprox k m1) (chapter7StieltjesApprox k m2)
       = |chapter7StieltjesApprox k m1 - chapter7StieltjesApprox k m2| :=
@@ -328,15 +312,13 @@ private lemma cauchySeq_stieltjesApprox (k : ℕ) : CauchySeq (chapter7Stieltjes
   · rw [dist_comm]
     exact main m2 m1 hm2 hm1 hle
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry13Bernoullipolyadd
 
 /--
 [Part1Ch7Entry13Bernoullipolyadd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry13Bernoullipolyadd.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch7_entry13_bernoullipolyadd :
+private lemma ramanujan_part1_ch7_entry13_bernoullipolyadd :
 -- imply
   ∃! c : ℕ → ℝ,
     (∀ k : ℕ, Filter.Tendsto (chapter7StieltjesApprox k) Filter.atTop (nhds (c k))) ∧
@@ -346,23 +328,23 @@ lemma ramanujan_part1_ch7_entry13_bernoullipolyadd :
   · intro k
     exact (cauchySeq_stieltjesApprox k).tendsto_limUnder
   · have h0 : chapter7StieltjesApprox 0 =
-    fun n : ℕ => ((harmonic n : ℚ) : ℝ) - Real.log (n : ℝ) := by
-    ext m
-    show chapter7StieltjesApprox 0 m = ((harmonic m : ℚ) : ℝ) - Real.log (m : ℝ)
-    have hA : chapter7StieltjesApprox 0 m =
-      (∑ j ∈ Icc 1 m, Real.log (j : ℝ) ^ 0 / (j : ℝ)) -
-        Real.log (m : ℝ) ^ (0 + 1) / (((0 : ℕ) : ℝ) + 1) := rfl
-    have e2 : ((harmonic m : ℚ) : ℝ) =
-      ∑ i ∈ range m, chapter7StieltjesFun 0 ((i + 1 : ℕ) : ℝ) := by
-      unfold harmonic
-      push_cast
-      apply Finset.sum_congr rfl
-      intro i _
-      unfold chapter7StieltjesFun
-      simp
-    rw [hA, sum_Icc_stieltjesFun 0 m, e2,
-      show Real.log (m : ℝ) ^ (0 + 1) / (((0 : ℕ) : ℝ) + 1) =
-        Real.log (m : ℝ) from by simp]
+        fun n : ℕ => ((harmonic n : ℚ) : ℝ) - Real.log (n : ℝ) := by
+      ext m
+      show chapter7StieltjesApprox 0 m = ((harmonic m : ℚ) : ℝ) - Real.log (m : ℝ)
+      have hA : chapter7StieltjesApprox 0 m =
+          (∑ j ∈ Icc 1 m, Real.log (j : ℝ) ^ 0 / (j : ℝ)) -
+            Real.log (m : ℝ) ^ (0 + 1) / (((0 : ℕ) : ℝ) + 1) := rfl
+      have e2 : ((harmonic m : ℚ) : ℝ) =
+          ∑ i ∈ range m, chapter7StieltjesFun 0 ((i + 1 : ℕ) : ℝ) := by
+        unfold harmonic
+        push_cast
+        apply Finset.sum_congr rfl
+        intro i _
+        unfold chapter7StieltjesFun
+        simp
+      rw [hA, sum_Icc_stieltjesFun 0 m, e2,
+        show Real.log (m : ℝ) ^ (0 + 1) / (((0 : ℕ) : ℝ) + 1) =
+          Real.log (m : ℝ) from by simp]
     have hlim0 : Tendsto (fun n : ℕ => ((harmonic n : ℚ) : ℝ) - Real.log (n : ℝ)) atTop
       (𝓝 (Filter.atTop.limUnder (chapter7StieltjesApprox 0))) :=
       Filter.Tendsto.congr (fun n => congrFun h0 n)
@@ -376,9 +358,14 @@ lemma ramanujan_part1_ch7_entry13_bernoullipolyadd :
     funext k
     exact (tendsto_nhds_unique (cauchySeq_stieltjesApprox k).tendsto_limUnder
       (hlim' k)).symm
-end
 
 
 
+-- created on 2026-10-10
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-10
+-- updated on 2026-10-26
 -- created on 2026-10-10
 -- updated on 2026-10-26

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.FaithfulnessAudit
+import all Def.StatisticalMechanics.Code.Walls.ghc_urselleqgap
+import all Def.StatisticalMechanics.Code.Percolation.RootedForestPeelClose.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Ising.GKS.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.GKS2.Part4
@@ -85,7 +88,6 @@ theorem fa_exp_odd_vanish_h0 (β : ℝ) (f : ConfigSpace V → ℝ)
       (fun s => isingProb G β 0 s * f s)
       (fun s => isingProb G β 0 (fa_flipAll s) * f (fa_flipAll s))
       (fun s => by
-        simp only []
         have hinv : fa_flipAll (fa_flipAll s) = s := by funext i; unfold fa_flipAll; simp
         rw [hinv])
   have hrw : ∑ s : ConfigSpace V, isingProb G β 0 (fa_flipAll s) * f (fa_flipAll s)

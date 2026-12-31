@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM17.Lagrangian
+
+
 open Real Set MeasureTheory CM17Lagrangian
 
 
@@ -9,8 +11,7 @@ namespace CM17Lagrangian
 /--
 [ibp_fundamental_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM17/Lagrangian.lean)
 -/
-@[path]
-lemma ibp_fundamental_lemma
+private lemma ibp_fundamental_lemma
   {n : ℕ}
   {f : Spacetime n → ℝ}
 -- given
@@ -81,10 +82,8 @@ lemma ibp_fundamental_lemma
       (mul_eq_zero.mp hint).resolve_left hx₀
     have hg_cont : Continuous (fun x => f x₀ * f x * (b : Spacetime n → ℝ) x) :=
       (continuous_const.mul hf_cont).mul b.continuous
-    have hg_compact : HasCompactSupport (fun x => f x₀ * f x * (b : Spacetime n → ℝ) x) := by
-      have : (fun x => f x₀ * f x * (b : Spacetime n → ℝ) x) =
-        (fun x => (f x₀ * f x) * (b : Spacetime n → ℝ) x) := by ext; ring
-      rwa [this]
+    have hg_compact : HasCompactSupport (fun x => f x₀ * f x * (b : Spacetime n → ℝ) x) :=
+      hb_compact.mul_left (f := fun x => f x₀ * f x)
     have hg_nonneg : 0 ≤ (fun x => f x₀ * f x * (b : Spacetime n → ℝ) x) := by
       intro x
       by_cases hxb : (b : Spacetime n → ℝ) x = 0
@@ -123,4 +122,8 @@ lemma ibp_fundamental_lemma
 end CM17Lagrangian
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

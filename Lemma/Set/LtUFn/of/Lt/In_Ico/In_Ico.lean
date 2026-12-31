@@ -4,7 +4,7 @@ import Lemma.Int.SubSub
 import Lemma.Int.Mul_Sub.eq.SubMulS
 import Lemma.Int.SubCubeS.eq.MulSub__AddSquareS
 import Lemma.Nat.MulMul.eq.Mul_Mul
-import Lemma.Int.Gt0Mul.of.Lt_0.Gt_0
+import Lemma.Nat.Gt0Mul.Gt_0.Lt_0
 import Lemma.Int.Sub.gt.Zero.is.Lt
 import Lemma.Set.AddAddSquareS.lt.Div3'4.of.In_Ico0.In_Ico0
 import Lemma.Nat.LtMulS.of.Gt_0.Lt
@@ -39,7 +39,7 @@ private lemma main
   rw [mul_comm (a := 4)]
   rw [MulMul.eq.Mul_Mul]
   rw [SubMulS.eq.Mul_Sub]
-  apply Gt0Mul.of.Lt_0.Gt_0
+  apply Gt0Mul.Gt_0.Lt_0
   .
     apply Gt0Sub.of.Lt h₂
   .

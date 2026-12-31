@@ -171,11 +171,11 @@ section NPartitionEquiv
 variable {N : ℕ}
 
 /-- Convert a local `SymmetricFunctions.NPartition` to the shared `_root_.NPartition`. -/
-def NPartition.toShared (μ : NPartition N) : _root_.NPartition N :=
+@[expose] def NPartition.toShared (μ : NPartition N) : _root_.NPartition N :=
   _root_.NPartition.mk' μ.parts μ.weaklyDecreasing
 
 /-- Convert a shared `_root_.NPartition` to the local `SymmetricFunctions.NPartition`. -/
-def NPartition.ofShared (μ : _root_.NPartition N) : NPartition N where
+@[expose] def NPartition.ofShared (μ : _root_.NPartition N) : NPartition N where
   parts := μ.parts
   weaklyDecreasing := μ.weaklyDecreasing
 

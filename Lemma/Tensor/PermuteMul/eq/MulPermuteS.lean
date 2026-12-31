@@ -42,7 +42,7 @@ private lemma main
       split_ifs
       rw [PermuteHeadMul.eq.MulPermuteHeadS]
       rw [Cast_Mul.eq.MulCastS.of.Eq]
-      rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+      rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
     ·
       omega
     ·
@@ -90,7 +90,7 @@ private lemma ndarray
       split_ifs
       rw [PermuteHeadMul.eq.MulPermuteHeadS.ndarray]
       rw [Cast_Mul.eq.MulCastS.of.Eq.ndarray]
-      rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+      rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
     ·
       omega
     ·

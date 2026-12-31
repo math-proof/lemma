@@ -5,7 +5,7 @@ import Lemma.Int.In_Range.is.Any_Eq_AddMul
 import Lemma.Int.In_Range.is.Gt.Le
 import Lemma.Int.In_Range.is.Le.Lt
 import Lemma.Int.LtToNat.is.Lt.Ge_0
-import Lemma.Int.Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0
+import Lemma.Int.EqMod.EqModS.Ne_0
 open Int
 
 
@@ -69,14 +69,14 @@ private lemma main
               have hlt : b - a + d - 1 < d := by omega
               by_cases hn : 0 ≤ b - a + d - 1
               · rw [Int.ediv_eq_zero_of_lt hn hlt, Int.toNat_zero]
-              · rw [EqToNat_0.of.Lt_0 (Int.ediv_neg_of_neg_of_pos (by omega) hpos)]
+              · rw [EqToNat_0.Lt_0 (Int.ediv_neg_of_neg_of_pos (by omega) hpos)]
             simp [hlen] at hk
       ·
         rintro ⟨hmod, ⟨hle, hlt⟩⟩
         by_cases hab : a < b
         ·
           have hj_mod : (x - a) % d = 0 :=
-            Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0 hd0 (by
+            EqMod.EqModS.Ne_0 hd0 (by
               calc (a + (x - a)) % d = x % d := by congr 1; ring
               _ = a % d := hmod)
           obtain ⟨k, hk⟩ := Any_Eq_Mul.EqMod hj_mod
@@ -158,14 +158,14 @@ private lemma main
               have hlt : -1 - b + a - d < -d := by omega
               by_cases hn : 0 ≤ -1 - b + a - d
               · rw [Int.ediv_eq_zero_of_lt hn hlt, Int.toNat_zero]
-              · rw [EqToNat_0.of.Lt_0 (Int.ediv_neg_of_neg_of_pos (by omega) (by omega : 0 < -d))]
+              · rw [EqToNat_0.Lt_0 (Int.ediv_neg_of_neg_of_pos (by omega) (by omega : 0 < -d))]
             simp [hlen] at hk
       ·
         rintro ⟨hmod, ⟨hgt, hle⟩⟩
         by_cases hba : b < a
         ·
           have hj_mod : (a - x) % d = 0 :=
-            Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0 hd0 (by
+            EqMod.EqModS.Ne_0 hd0 (by
               calc (x + (a - x)) % d = a % d := by congr 1; ring
               _ = x % d := hmod.symm)
           obtain ⟨k, hk⟩ := Any_Eq_Mul.EqMod hj_mod

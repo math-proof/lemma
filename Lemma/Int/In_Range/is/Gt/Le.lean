@@ -1,5 +1,5 @@
 import Def.Data.List.Range
-import Lemma.Int.EqToNat_0.of.Lt_0
+import Lemma.Int.EqToNat_0.Lt_0
 import Lemma.Int.Sign.eq.Neg1.Lt_0
 open Int
 
@@ -52,7 +52,7 @@ private lemma main
       simp only [Sign.eq.Neg1.Lt_0 (by omega : (-1 : ℤ) < 0), abs_neg]
       ring_nf
       by_cases hn : a - b < 0
-      · exact EqToNat_0.of.Lt_0 (by omega : (-b + a) / 1 < 0)
+      · exact EqToNat_0.Lt_0 (by omega : (-b + a) / 1 < 0)
       · have heq : a - b = 0 := by omega
         have h0 : -b + a = 0 := by linarith [heq]
         rw [h0]

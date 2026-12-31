@@ -2,7 +2,7 @@ import Lemma.Hyperreal.Infinitesimal.of.Infinitesimal.InfinitesimalDivSquareSub
 import Lemma.Hyperreal.InfinitesimalSub
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.NotInfiniteDiv_AddAddSquareS.of.StDiv.eq.One
-import Lemma.Hyperreal.Eq_0.of.InfinitesimalAdd.Infinitesimal
+import Lemma.Hyperreal.Eq_0.InfinitesimalAdd.Infinitesimal
 import Lemma.Hyperreal.XEq.is.OrAndS
 import Lemma.Hyperreal.StDiv.eq.One.of.InfinitesimalDivSquareSub.NotInfinitesimal.NotInfinitesimal
 import Lemma.Rat.DivSquareSub.eq.Sub1DivAddS

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitGateFamily
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCardinality
 open Finset

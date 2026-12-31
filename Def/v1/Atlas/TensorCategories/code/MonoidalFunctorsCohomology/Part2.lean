@@ -7,7 +7,7 @@ set_option maxHeartbeats 800000
 open CategoryTheory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/MonoidalFunctorsCohomology.lean -/
 /-

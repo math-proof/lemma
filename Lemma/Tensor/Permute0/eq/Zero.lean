@@ -40,7 +40,7 @@ private lemma main
       rw [PermuteTail0.eq.Zero]
       rw [Tensor.EqCast_0'0.of.Eq (by
         rw [Int.NegSucc.eq.NegAdd_1]
-        exact (List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
+        exact (List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1
           h_il (d + 1)).symm)]
     · -- i.val ≠ s.length - 1
       simp only [EqData0'0, EqSplitAt0_0, EqTensor0'0,
@@ -99,7 +99,7 @@ private lemma ndarray
     split_ifs with h_il
     ·
       rw [PermuteTail0.eq.Zero.ndarray]
-      have hperm := (List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
+      have hperm := (List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1
         h_il (d + 1)).symm
       rw [EqCast_0'0.of.Eq.ndarray hperm]
     ·

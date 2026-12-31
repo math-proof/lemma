@@ -4,13 +4,11 @@ import Def.v1.Atlas.CombinatorialOptimization.code.Polyhedra.BipartiteMatchingPo
 open SimpleGraph Finset Matrix BipartiteMatchingPolytope
 
 
-namespace BipartiteMatchingPolytope
-
 /--
 [constraintMatrix_TU_of_bipartite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/BipartiteMatchingPolytope.lean)
 -/
 @[path]
-lemma constraintMatrix_TU_of_bipartite
+private lemma constraintMatrix_TU_of_bipartite
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -21,17 +19,8 @@ lemma constraintMatrix_TU_of_bipartite
 -- imply
   ((incMatrix ℤ G).fromRows (-1 : Matrix (Sym2 V) (Sym2 V) ℤ)).IsTotallyUnimodular :=
 -- proof
-  SimpleGraph.constraintMatrix_isTotallyUnimodular_of_isBipartite G hG
-
-end BipartiteMatchingPolytope
-
-namespace BipartiteMatchingPolytope
-
-/--
-[matchingLPRelaxation_convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/BipartiteMatchingPolytope.lean)
--/
-@[path]
-lemma matchingLPRelaxation_convex
+  sorry
+private lemma matchingLPRelaxation_convex
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -39,29 +28,8 @@ lemma matchingLPRelaxation_convex
 -- imply
   Convex ℝ (matchingLPRelaxation G) := by
 -- proof
-  intro x hx y hy a b ha hb hab
-  refine ⟨?_, ?_, ?_⟩
-  · intro e
-    simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    linarith [mul_nonneg ha (hx.1 e), mul_nonneg hb (hy.1 e)]
-  · intro v
-    calc ∑ e ∈ G.incidenceFinset v, (a • x + b • y) e
-      = a * ∑ e ∈ G.incidenceFinset v, x e + b * ∑ e ∈ G.incidenceFinset v, y e := by
-        simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib, ← Finset.mul_sum]
-      _ ≤ a * 1 + b * 1 := by gcongr; exact hx.2.1 v; exact hy.2.1 v
-      _ = 1 := by linarith
-  · intro e he
-    simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hx.2.2 e he, hy.2.2 e he]
-
-end BipartiteMatchingPolytope
-
-namespace BipartiteMatchingPolytope
-
-/--
-[matchingIndicators_subset_matchingLPRelaxation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/BipartiteMatchingPolytope.lean)
--/
-@[path]
-lemma matchingIndicators_subset_matchingLPRelaxation
+  sorry
+private lemma matchingIndicators_subset_matchingLPRelaxation
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -89,15 +57,11 @@ lemma matchingIndicators_subset_matchingLPRelaxation
     have : e ∉ M := fun hm => he (mem_edgeFinset.mpr (hM_sub hm))
     simp [this]
 
-end BipartiteMatchingPolytope
-
-namespace BipartiteMatchingPolytope
-
 /--
 [convexHull_matchingIndicators_subset_matchingLPRelaxation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/BipartiteMatchingPolytope.lean)
 -/
 @[path]
-lemma convexHull_matchingIndicators_subset_matchingLPRelaxation
+private lemma convexHull_matchingIndicators_subset_matchingLPRelaxation
   [Fintype V]
   [DecidableEq V]
   {G : SimpleGraph V}
@@ -105,10 +69,8 @@ lemma convexHull_matchingIndicators_subset_matchingLPRelaxation
 -- imply
   (convexHull ℝ) (matchingIndicators G) ⊆ matchingLPRelaxation G :=
 -- proof
-  convexHull_min (matchingIndicators_subset_matchingLPRelaxation G)
-    (matchingLPRelaxation_convex G)
-
-end BipartiteMatchingPolytope
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

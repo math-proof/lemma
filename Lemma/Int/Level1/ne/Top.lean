@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.LieGroups.code.JantzenFiltration.Part2
 open Classical
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [VermaJantzenFiltration.level_one_ne_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/JantzenFiltration.lean)
 -/
 @[path]
-private lemma VermaJantzenFiltration.level_one_ne_top
+private lemma level_one_ne_top
   {R : Type*}
   [CommRing R]
   {𝔤 : Type*}
@@ -20,7 +23,7 @@ private lemma VermaJantzenFiltration.level_one_ne_top
   [LieRingModule 𝔤 M]
   [LieModule R 𝔤 M]
   {wt : Δ.𝔥 →ₗ[R] R}
-  {hVM : IsVermaModule Δ M wt}
+  {hVM : TriangularDecomposition.IsVermaModule Δ M wt}
   {filt : VermaJantzenFiltration R 𝔤 M wt hVM} :
 -- imply
   filt.level 1 ≠ ⊤ :=
@@ -31,7 +34,7 @@ private lemma VermaJantzenFiltration.level_one_ne_top
 [VermaJantzenFiltration.level_one_max](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/JantzenFiltration.lean)
 -/
 @[path]
-private lemma VermaJantzenFiltration.level_one_max
+private lemma level_one_max
   {R : Type*}
   [CommRing R]
   {𝔤 : Type*}
@@ -43,7 +46,7 @@ private lemma VermaJantzenFiltration.level_one_max
   [LieRingModule 𝔤 M]
   [LieModule R 𝔤 M]
   {wt : Δ.𝔥 →ₗ[R] R}
-  {hVM : IsVermaModule Δ M wt}
+  {hVM : TriangularDecomposition.IsVermaModule Δ M wt}
   {filt : VermaJantzenFiltration R 𝔤 M wt hVM}
   {N : LieSubmodule R 𝔤 M}
 -- given

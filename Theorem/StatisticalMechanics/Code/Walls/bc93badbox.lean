@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc93badbox
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc85bootstrap
 public import Theorem.StatisticalMechanics.Code.Walls.bc81gncutae
@@ -113,7 +114,7 @@ theorem bc93_no_badBox_ae_of_uniqueness (μ : Measure (ConfigSpace (Sym2 (Site d
     exact bc93_not_le_one_of_badBox ω L hω
   
   have hms : MeasurableSet {ω : ConfigSpace (Sym2 (Site d)) | numInfiniteClusters d ω ≤ 1} :=
-    measurable_numInfiniteClusters (MeasurableSet.of_discrete)
+    measurable_numInfiniteClusters (MeasurableSet.of_discrete (s := Set.Iic 1))
   have hzero : μ {ω | ¬ numInfiniteClusters d ω ≤ 1} = 0 := by
     have heq : {ω : ConfigSpace (Sym2 (Site d)) | ¬ numInfiniteClusters d ω ≤ 1}
         = {ω | numInfiniteClusters d ω ≤ 1}ᶜ := rfl

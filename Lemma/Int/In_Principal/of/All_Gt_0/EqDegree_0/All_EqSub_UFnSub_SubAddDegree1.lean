@@ -25,7 +25,7 @@ private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem
   obtain ⟨n, u, hu⟩ :=
     IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
       (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
+  have hcoe : f = ((u : v.toValuationSubring) : F) * (π : F) ^ (n : ℤ) := by
     have h := congrArg (Subtype.val) hu
     push_cast at h
     rw [zpow_natCast]
@@ -111,13 +111,13 @@ private theorem ell_le_ell_sub_single_add_deg
   have ht0 : t ≠ 0 := by
     simpa [ht, ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have ht1 : P.ord t = 1 := P.ord_coe_irreducible hπ
-  have htn0 : t ^ (D P) ≠ 0 := zpow_ne_zero _ ht0
+  have htn0 : t ^ D P ≠ 0 := zpow_ne_zero _ ht0
 
-  have hordmul : ∀ {g : F}, g ≠ 0 → P.ord (t ^ (D P) * g) = D P + P.ord g := by
+  have hordmul : ∀ {g : F}, g ≠ 0 → P.ord (t ^ D P * g) = D P + P.ord g := by
     intro g hg
     rw [P.ord_mul htn0 hg, P.ord_zpow, ht1, mul_one]
 
-  have hmem : ∀ g : F, g ∈ LSpace D → t ^ (D P) * g ∈ P.toValuationSubring := by
+  have hmem : ∀ g : F, g ∈ LSpace D → t ^ D P * g ∈ P.toValuationSubring := by
     intro g hg
     rcases eq_or_ne g 0 with rfl | hg0
     · simp
@@ -127,7 +127,7 @@ private theorem ell_le_ell_sub_single_add_deg
       linarith
 
   let ψ : LSpace D →ₗ[K] P.toValuationSubring :=
-    { toFun := fun f => ⟨t ^ (D P) * (f : F), hmem _ f.2⟩
+    { toFun := fun f => ⟨t ^ D P * (f : F), hmem _ f.2⟩
       map_add' := by intro f g; apply Subtype.ext; push_cast; ring
       map_smul' := by
         intro c f; apply Subtype.ext
@@ -145,10 +145,10 @@ private theorem ell_le_ell_sub_single_add_deg
   let φ : LSpace D →ₗ[K] P.ResidueField := res.comp ψ
 
   have hphi : ∀ f : LSpace D, φ f = 0 ↔
-      (⟨t ^ (D P) * (f : F), hmem _ f.2⟩ : P.toValuationSubring)
+      (⟨t ^ D P * (f : F), hmem _ f.2⟩ : P.toValuationSubring)
         ∈ IsLocalRing.maximalIdeal P.toValuationSubring := by
     intro f
-    rw [show φ f = IsLocalRing.residue P.toValuationSubring ⟨t ^ (D P) * (f : F), hmem _ f.2⟩
+    rw [show φ f = IsLocalRing.residue P.toValuationSubring ⟨t ^ D P * (f : F), hmem _ f.2⟩
           from hres (ψ f),
       IsLocalRing.residue_eq_zero_iff]
 

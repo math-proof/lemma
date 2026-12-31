@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part17
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part5

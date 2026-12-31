@@ -1,7 +1,7 @@
 import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropTail.eq.Drop
-import Lemma.List.ProdDrop.dvd.ProdTail.of.Gt_0
+import Lemma.List.ProdDrop.dvd.ProdTail.Gt_0
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.List.TailAppend.eq.AppendTail.of.GtLength_0
 import Lemma.Nat.DivAddMul.eq.Add_Div.of.Gt_0
@@ -61,7 +61,7 @@ private lemma main
           simp at h_t
           simp [TailAppend.eq.AppendTail.of.GtLength_0 (show (s.take (s.length - d)).length > 0 by simp; omega)] at h_t ⊢
           simp [ProdRotate.eq.Prod] at h_t ⊢
-          simp [MulProdTailTake.eq.ProdTail.of.Gt_0 (show (s.length - d) > 0 by omega)] at h_t ⊢
+          simp [← ProdTail.eq.MulProdS.Gt_0 (show (s.length - d) > 0 by omega)] at h_t ⊢
           have h_lt : t < (s.tail.take (s.tail.length - d)).prod * ((s.tail.drop (s.tail.length - d)).rotate (d ⊓ s.tail.length - 1)).prod := by
             simp [ProdRotate.eq.Prod]
             simp only [Drop.eq.DropTail]
@@ -110,20 +110,20 @@ private lemma main
                 simp [show (s.length - 1 - d + 1) = s.length - d by omega] at *
                 simp [show d ⊓ (s.length - 1) = d by omega] at *
                 simp [show s.length - (s.length - d) = d by omega] at *
-                rw [ProdTail.eq.MulProdTailTake.of.Gt_0 (by omega) (d := s.length - d)] at h_q'_div
+                rw [ProdTail.eq.MulProdS.Gt_0 (by omega) (d := s.length - d)] at h_q'_div
                 rw [Mul_Mul.eq.MulMul] at h_q'_div
                 rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_q'_div
                 simp [h_q'_div, h_q_div]
                 rw [MulAdd.eq.AddMulS]
                 rw [MulMul.eq.Mul_Mul]
-                rw [MulProdTailTake.eq.ProdTail.of.Gt_0 (by omega)]
+                rw [← ProdTail.eq.MulProdS.Gt_0 (by omega)]
                 simp [AddAdd.eq.Add_Add]
                 simp [h_qₐ_div, h_qₑ_div]
                 simp [h_rₐ_mod, h_rₑ_mod]
                 simp [h_r_mod, h_r'_mod]
               ·
-                apply Dvd_Mul.of.Dvd
-                apply ProdDrop.dvd.ProdTail.of.Gt_0
+                apply Dvd_Mul.Dvd
+                apply ProdDrop.dvd.ProdTail.Gt_0
                 omega
             ·
               simp
@@ -141,7 +141,7 @@ private lemma main
         ·
           simp [TailAppend.eq.AppendTail.of.GtLength_0 (show (s.take (s.length - d)).length > 0 by simp; omega)]
           simp [ProdRotate.eq.Prod]
-          simp [MulProdTailTake.eq.ProdTail.of.Gt_0 (show (s.length - d) > 0 by omega)]
+          simp [← ProdTail.eq.MulProdS.Gt_0 (show (s.length - d) > 0 by omega)]
           simp only [Drop.eq.DropTail]
           rw [MulProdS.eq.ProdAppend]
           rw [EqAppendTake__Drop]
@@ -229,7 +229,7 @@ private lemma ndarray
     have hsh0 : sh[0] = s[0] := hlen0.symm.trans hlen
     have hk0 : k < sh[0] := by rwa [hsh0]
     let i₀ : Fin sh[0] := ⟨k, hk0⟩
-    have htake := ProdTake_1.eq.Get_0.of.GtLength_0 h0 (s := sh)
+    have htake := ProdTake_1.eq.Get_0.GtLength_0 h0 (s := sh)
     let i₁ := Fin.cast htake.symm i₀
     have h_split := DataGet.as.GetSplitAtData.of.GtLength_0.ndarray
       (X := X.permuteTail d) (i := i₀) h0
@@ -244,7 +244,7 @@ private lemma ndarray
       have h_prod : ((s.take (s.length - d) ++ (s.drop (s.length - d)).rotate (d ⊓ s.length - 1)).drop 1).prod = (s.tail.take (s.tail.length - d)).prod * ((s.tail.drop (s.tail.length - d)).rotate (d ⊓ s.tail.length - 1)).prod := by
         simp [TailAppend.eq.AppendTail.of.GtLength_0 (show (s.take (s.length - d)).length > 0 by simp; omega)]
         simp [ProdRotate.eq.Prod]
-        simp [MulProdTailTake.eq.ProdTail.of.Gt_0 (show (s.length - d) > 0 by omega)]
+        simp [← ProdTail.eq.MulProdS.Gt_0 (show (s.length - d) > 0 by omega)]
         simp only [Drop.eq.DropTail]
         rw [MulProdS.eq.ProdAppend]
         rw [EqAppendTake__Drop]
@@ -254,7 +254,7 @@ private lemma ndarray
       simp at h_t
       simp [TailAppend.eq.AppendTail.of.GtLength_0 (show (s.take (s.length - d)).length > 0 by simp; omega)] at h_t ⊢
       simp [ProdRotate.eq.Prod] at h_t ⊢
-      simp [MulProdTailTake.eq.ProdTail.of.Gt_0 (show (s.length - d) > 0 by omega)] at h_t ⊢
+      simp [← ProdTail.eq.MulProdS.Gt_0 (show (s.length - d) > 0 by omega)] at h_t ⊢
       have h_lt : t < (s.tail.take (s.tail.length - d)).prod * ((s.tail.drop (s.tail.length - d)).rotate (d ⊓ s.tail.length - 1)).prod := by
         simp [ProdRotate.eq.Prod]
         simp only [Drop.eq.DropTail]
@@ -330,7 +330,7 @@ private lemma ndarray
               rw [ModAdd.eq.Mod.of.Dvd.left] at h_r'_mod
               ·
                 simp only [show d ⊓ s.length = d by omega] at h_q'_div h_r'_mod h_q_div h_r_mod ⊢
-                rw [ProdTail.eq.MulProdTailTake.of.Gt_0 (by omega) (d := s.length - d)] at h_q'_div
+                rw [ProdTail.eq.MulProdS.Gt_0 (by omega) (d := s.length - d)] at h_q'_div
                 rw [Mul_Mul.eq.MulMul] at h_q'_div
                 have hdrop_prod_pos : 0 < (s.drop (s.length - d)).prod := by
                   rw [Prod.eq.ProdRotate (s.drop (s.length - d)) (d ⊓ s.length - 1)]
@@ -339,7 +339,7 @@ private lemma ndarray
                 simp only [h_q'_div, h_q_div]
                 rw [MulAdd.eq.AddMulS]
                 rw [MulMul.eq.Mul_Mul]
-                rw [MulProdTailTake.eq.ProdTail.of.Gt_0 (by omega)]
+                rw [← ProdTail.eq.MulProdS.Gt_0 (by omega)]
                 simp only [AddAdd.eq.Add_Add]
                 have hdrop : s.tail.drop (s.tail.length - d) = s.drop (s.length - d) := by
                   simp only [Tail.eq.Drop_1, List.length_drop]
@@ -353,8 +353,8 @@ private lemma ndarray
                 have hsub : s.length - (s.length - d) = d := by omega
                 simp only [hmin, hlen, hsub, show d ⊓ s.length = d by omega]
               ·
-                apply Dvd_Mul.of.Dvd
-                apply ProdDrop.dvd.ProdTail.of.Gt_0
+                apply Dvd_Mul.Dvd
+                apply ProdDrop.dvd.ProdTail.Gt_0
                 omega
             exact h_val
             all_goals exact congrArg List.prod (Tail.eq.Drop_1 s).symm
@@ -370,4 +370,4 @@ private lemma ndarray
 
 
 -- created on 2025-12-02
--- updated on 2026-12-27
+-- updated on 2026-12-31

@@ -3,10 +3,11 @@ import Initialize.Tactic.Attr.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Def.MeasureTheory.Measure.VitaliNonmeasurable.Part2
 import Instance.Infinite.RatIoo
+
+
 open MeasureTheory
 
 
-namespace MeasureTheory
 
 /--
 [vitaliChoice_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -19,9 +20,7 @@ private lemma vitaliChoice_spec (q : Quotient vitaliSetoid)
   rw [dite_eq_left hq]
   exact Classical.choose_spec hq
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [vitaliSet_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -32,9 +31,7 @@ private lemma vitaliSet_subset : vitaliSet ⊆ Set.Icc (0 : ℝ) 1 := by
   obtain ⟨q, hq, rfl⟩ := hx
   exact (vitaliChoice_spec q hq).2
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [vitaliSet_exists](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -50,9 +47,7 @@ private lemma vitaliSet_exists (x : ℝ) (hx : x ∈ Set.Icc (0 : ℝ) 1) :
     vitaliChoice_spec q0 hq0
   refine ⟨vitaliChoice q0, ⟨q0, hq0, rfl⟩, Quotient.exact hv.1.symm⟩
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [vitaliSet_eq_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -77,9 +72,7 @@ private lemma vitaliSet_eq_of_mem (v₁ v₂ : ℝ) (hv₁ : v₁ ∈ vitaliSet)
   have hqq : q₁ = q₂ := h1.1.symm.trans (hmk.trans h2.1)
   rw [hqq]
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [vitaliTranslate_measure](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -90,9 +83,7 @@ private lemma vitaliTranslate_measure (a : ℝ) :
   unfold vitaliTranslate
   apply measure_preimage_add
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [vitaliTranslate_null](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -105,9 +96,7 @@ private lemma vitaliTranslate_null (a : ℝ)
     apply measurePreserving_add_left
   exact hV.preimage hfpres.quasiMeasurePreserving
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [vitaliTranslate_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -132,9 +121,7 @@ private lemma vitaliTranslate_disjoint (q₁ q₂ : Rat) (hne : q₁ ≠ q₂) :
   have hqq : q₁ = q₂ := by linarith
   exact hne hqq
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [FamIcc_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -145,9 +132,7 @@ private lemma FamIcc_disjoint : Pairwise (Function.onFun Disjoint FamIcc) := by
   have hval : q₁.val ≠ q₂.val := fun h => hne (Subtype.ext h)
   exact vitaliTranslate_disjoint _ _ hval
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [FamIoo_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -158,9 +143,7 @@ private lemma FamIoo_disjoint : Pairwise (Function.onFun Disjoint FamIoo) := by
   have hval : q₁.val ≠ q₂.val := fun h => hne (Subtype.ext h)
   exact vitaliTranslate_disjoint _ _ hval
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [FamIcc_cover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -178,9 +161,7 @@ private lemma FamIcc_cover : Set.Icc (0 : ℝ) 1 ⊆ ⋃ q, FamIcc q := by
   have hmem : -((q : ℝ)) + x ∈ vitaliSet := by rw [heq]; exact hvV
   exact Set.mem_iUnion.mpr ⟨⟨q, hqlo, hqhi⟩, hmem⟩
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [FamIcc_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -195,9 +176,7 @@ private lemma FamIcc_bounded : ⋃ q, FamIcc q ⊆ Set.Icc (-1 : ℝ) 2 := by
   rw [Set.mem_Icc]
   constructor <;> linarith
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [FamIoo_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -213,20 +192,16 @@ private lemma FamIoo_bounded : ⋃ q, FamIoo q ⊆ Set.Icc (-1 : ℝ) 2 := by
   rw [Set.mem_Icc]
   constructor <;> linarith
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [measure_Icc01](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
 -/
 @[path]
 private lemma measure_Icc01 : (volume : Measure ℝ) (Set.Icc (0 : ℝ) 1) = 1 := by
-simp
+  simp
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [measure_Icc12](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -235,9 +210,7 @@ namespace MeasureTheory
 private lemma measure_Icc12 : (volume : Measure ℝ) (Set.Icc (-1 : ℝ) 2) = 3 := by
   rw [Real.volume_Icc]; norm_num
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [RatIoo_infinite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
@@ -246,15 +219,13 @@ namespace MeasureTheory
 private lemma RatIoo_infinite : (Set.Ioo (0 : Rat) 1).Infinite :=
   Set.Ioo_infinite (by linarith)
 
-end MeasureTheory
 
-namespace MeasureTheory
 
 /--
 [vitali_nonmeasurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/VitaliNonmeasurable.lean)
 -/
 @[path]
-lemma vitali_nonmeasurable
+private lemma vitali_nonmeasurable
   :
 -- imply
   ∃ s : Set ℝ, ¬ NullMeasurableSet s (volume : Measure ℝ) := by
@@ -276,7 +247,8 @@ lemma vitali_nonmeasurable
         vitaliTranslate_measure _
       rwa [h0] at hm
     have hSum : (∑' q : RatIcc, (volume : Measure ℝ) (FamIcc q)) = 0 := by
-      rwa [tsum_congr hEach]
+      rw [tsum_congr hEach]
+      simp
     have hUZ : (volume : Measure ℝ) (⋃ q, FamIcc q) = 0 := hUnion.trans hSum
     have hMono :
       (volume : Measure ℝ) (Set.Icc (0 : ℝ) 1) ≤
@@ -313,8 +285,13 @@ lemma vitali_nonmeasurable
     have h3ne : (3 : ENNReal) ≠ ⊤ := by simp
     exact h3ne h3T
 
-end MeasureTheory
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

@@ -1,5 +1,4 @@
 import Mathlib
-import Syntax.Order.Sup
 import Initialize.Tactic.Attr.Basic
 import Mathlib.NumberTheory.NumberField.DedekindZeta
 import Mathlib.NumberTheory.LSeries.Nonvanishing
@@ -21,18 +20,18 @@ import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 import Def.v1.Atlas.NumberTheoryI.code.AnalyticClassNumber.Part4
 import Instance.Fintype.BraceI
+
+
 open Filter Topology Asymptotics Set MeasureTheory NumberField NNReal Complex NumberField.InfinitePlace NumberField.Units Section19
 open scoped Classical
 open NumberField.InfinitePlace NumberField.Units
 
 
-namespace Section19
 
 /--
 [IsLipschitzParametrizable.image_linearEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
-@[path]
-lemma IsLipschitzParametrizable.image_linearEquiv
+private lemma IsLipschitzParametrizable.image_linearEquiv
   {n d : ℕ}
   {B : Set (Fin n → ℝ)}
   {e : (Fin n → ℝ) ≃L[ℝ] (Fin n → ℝ)}
@@ -44,7 +43,8 @@ lemma IsLipschitzParametrizable.image_linearEquiv
   obtain ⟨m, f, hLip, hCov⟩ := hB
   refine ⟨m, fun i => e ∘ (f i), fun i => ?_, ?_⟩
   · obtain ⟨K, hK⟩ := hLip i
-    exact ⟨‖(e : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ))‖₊ * K, e.lipschitz.comp hK⟩
+    exact ⟨‖(e : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ))‖₊ * K,
+      (ContinuousLinearMap.lipschitzWith (e : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ))).comp hK⟩
   · intro x hx
     obtain ⟨b, hbB, rfl⟩ := hx
     have hb := hCov hbB
@@ -52,15 +52,12 @@ lemma IsLipschitzParametrizable.image_linearEquiv
     obtain ⟨i, y, hy, rfl⟩ := hb
     exact ⟨i, y, hy, rfl⟩
 
-end Section19
 
-namespace Section19
 
 /--
 [IsLipschitzParametrizable.union](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
-@[path]
-lemma IsLipschitzParametrizable.union
+private lemma IsLipschitzParametrizable.union
   [PseudoMetricSpace X]
   {A B : Set X}
   {d : ℕ}
@@ -85,15 +82,13 @@ lemma IsLipschitzParametrizable.union
       obtain ⟨j, y, hy, rfl⟩ := hx'
       exact ⟨Fin.natAdd mA j, y, hy, by simp [Fin.addCases_right]⟩
 
-end Section19
 
-namespace Section19
 
 /--
 [floor_diff_bound'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma floor_diff_bound'
+private lemma floor_diff_bound'
   {a b D : ℝ}
 -- given
   (hab : |a - b| ≤ D) :
@@ -110,15 +105,13 @@ lemma floor_diff_bound'
     show ⌊b + D⌋ < ⌊b⌋ + ⌈D⌉ + 1 from by
       rw [Int.floor_lt]; push_cast; linarith [Int.lt_floor_add_one b, Int.le_ceil D]]
 
-end Section19
 
-namespace Section19
 
 /--
 [scaled_coord_diff_le_K](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma scaled_coord_diff_le_K
+private lemma scaled_coord_diff_le_K
   {n d : ℕ}
   {f : (Fin d → ℝ) → (Fin n → ℝ)}
   {K : NNReal}
@@ -146,28 +139,25 @@ lemma scaled_coord_diff_le_K
     _ = ↑K * (t / T) := by ring
     _ ≤ ↑K * 1 := by gcongr; exact div_le_one_of_le₀ ht_le (le_of_lt hT_pos)
     _ = ↑K := by ring
-set_option maxHeartbeats 999999 in
 
-end Section19
 
-namespace Section19
 
 /--
 [lipschitz_floor_image_card_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lipschitz_floor_image_card_bound
+private lemma lipschitz_floor_image_card_bound
   {n d : ℕ}
-  {f : (Fin d → ℝ) → (Fin n → ℝ)}
-  {t : ℝ}
+  (f : (Fin d → ℝ) → (Fin n → ℝ))
+  (t : ℝ)
 -- given
   (K : NNReal)
   (hf : LipschitzWith K f)
   (ht : 1 ≤ t) :
 -- imply
-  Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ i, (v i : ℝ) ≤ t * (f y) i ∧ t * (f y) i < (v i : ℝ) + 1} ≤ ⌈t⌉₊ ^ d * (2 * ⌈(↑K : ℝ) * √d⌉₊ + 3) ^ n := by
+  Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ i, (v i : ℝ) ≤ t * (f y) i ∧ t * (f y) i < (v i : ℝ) + 1} ≤ ⌈t⌉₊ ^ d * (2 * ⌈(↑K : ℝ) * Real.sqrt d⌉₊ + 3) ^ n := by
 -- proof
-  set T := ⌈t⌉₊; set L := ⌈(↑K : ℝ) * √d⌉₊; set M := 2 * L + 3
+  set T := ⌈t⌉₊; set L := ⌈(↑K : ℝ) * Real.sqrt d⌉₊; set M := 2 * L + 3
   have hT_pos : 0 < T := Nat.ceil_pos.mpr (by linarith)
   have hT' : (0 : ℝ) < (T : ℝ) := Nat.cast_pos.mpr hT_pos
   have ht_pos : (0 : ℝ) < t := by linarith
@@ -212,17 +202,21 @@ lemma lipschitz_floor_image_card_bound
       have : f y = f (y₀ (cube_idx y)) := congrArg f heq_y
       simp [this]
     · have hdist := dist_bound y hy
-      have hcoord := scaled_coord_diff_le_K hf ht_pos hT' ht_le_T hdist i
+      have hcoord := scaled_coord_diff_le_K (i := i) hf ht_pos hT' ht_le_T hdist
       calc |⌊t * f y i⌋ - ref_vec (cube_idx y) i| ≤ ⌈(K : ℝ)⌉ := floor_diff_bound' hcoord
         _ ≤ (L : ℤ) := by
-          have h_nonneg : 0 ≤ (↑K : ℝ) * √d :=
+          have h_nonneg : 0 ≤ (↑K : ℝ) * Real.sqrt d :=
             mul_nonneg K.coe_nonneg (Real.sqrt_nonneg _)
-          rw [show (L : ℤ) = ⌈(↑K : ℝ) * √d⌉ from by
-            rw [show (L : ℤ) = (⌈(↑K : ℝ) * √d⌉₊ : ℤ) from rfl]
-            exact_mod_cast (Int.toNat_of_nonneg (Int.ceil_nonneg h_nonneg))]
-          exact Int.ceil_le_ceil (le_mul_of_one_le_right K.coe_nonneg
-            (by rw [← Real.sqrt_one]
-              exact Real.sqrt_le_sqrt (by exact_mod_cast (show 1 ≤ d by omega))))
+          have hL : (L : ℤ) = ⌈(↑K : ℝ) * Real.sqrt d⌉ := by
+            rw [show (L : ℤ) = (⌈(↑K : ℝ) * Real.sqrt d⌉₊ : ℤ) from rfl]
+            exact_mod_cast (Int.toNat_of_nonneg (Int.ceil_nonneg h_nonneg))
+          rw [hL]
+          apply Int.ceil_le_ceil
+          calc (K : ℝ) = (K : ℝ) * 1 := by ring
+            _ ≤ (K : ℝ) * Real.sqrt d := by
+              gcongr
+              rw [← Real.sqrt_one]
+              exact Real.sqrt_le_sqrt (by exact_mod_cast (show 1 ≤ d by omega))
   let choose_y : S → (Fin d → ℝ) := fun ⟨_, hv⟩ => hv.choose
   have choose_mem : ∀ sv : S, choose_y sv ∈ pi univ (fun _ => Icc (0 : ℝ) 1) :=
     fun ⟨_, hv⟩ => hv.choose_spec.1
@@ -269,18 +263,16 @@ lemma lipschitz_floor_image_card_bound
       rw [Nat.card_prod, Nat.card_pi, Nat.card_pi, Finset.prod_const, Finset.prod_const,
         Finset.card_fin, Finset.card_fin, Nat.card_fin, Nat.card_fin]
 
-end Section19
 
-namespace Section19
 
 /--
 [lipschitz_floor_image_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lipschitz_floor_image_finite
+private lemma lipschitz_floor_image_finite
   {n d : ℕ}
-  {f : (Fin d → ℝ) → (Fin n → ℝ)}
-  {t : ℝ}
+  (f : (Fin d → ℝ) → (Fin n → ℝ))
+  (t : ℝ)
 -- given
   (K : NNReal)
   (hf : LipschitzWith K f)
@@ -291,24 +283,24 @@ lemma lipschitz_floor_image_finite
   have ht_pos : (0 : ℝ) < t := by linarith
   set y₀ : Fin d → ℝ := 0
   have hcoord_bound : ∀ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1),
-    ∀ i : Fin n, |f y i - f y₀ i| ≤ (K : ℝ) * √d := by
+    ∀ i : Fin n, |f y i - f y₀ i| ≤ (K : ℝ) * Real.sqrt d := by
     intro y hy i
     calc |f y i - f y₀ i|
       ≤ dist (f y) (f y₀) := dist_le_pi_dist (f y) (f y₀) i
       _ ≤ K * dist y y₀ := hf.dist_le_mul y y₀
-      _ ≤ K * √d := by
+      _ ≤ K * Real.sqrt d := by
         apply mul_le_mul_of_nonneg_left _ K.coe_nonneg
         rw [dist_pi_le_iff (Real.sqrt_nonneg d)]
         intro j
         have hyj := hy j (Set.mem_univ j)
         simp only [y₀, Pi.zero_apply, dist_zero_right, Real.norm_eq_abs, abs_of_nonneg hyj.1]
         calc y j ≤ 1 := hyj.2
-          _ ≤ √d := by
+          _ ≤ Real.sqrt d := by
             obtain hd | hd := Nat.eq_zero_or_pos d
             · exact (hd ▸ j).elim0
             · rw [← Real.sqrt_one]
               exact Real.sqrt_le_sqrt (by exact_mod_cast hd)
-  set R : ℝ := ‖f y₀‖ + (K : ℝ) * √d
+  set R : ℝ := ‖f y₀‖ + (K : ℝ) * Real.sqrt d
   have hfy_bound : ∀ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1),
     ∀ i : Fin n, |f y i| ≤ R := by
     intro y hy i
@@ -316,7 +308,7 @@ lemma lipschitz_floor_image_finite
     have h2 : |f y₀ i| ≤ ‖f y₀‖ := norm_le_pi_norm (f y₀) i
     calc |f y i| = |(f y i - f y₀ i) + f y₀ i| := by ring_nf
       _ ≤ |f y i - f y₀ i| + |f y₀ i| := abs_add_le _ _
-      _ ≤ (K : ℝ) * √d + ‖f y₀‖ := by linarith
+      _ ≤ (K : ℝ) * Real.sqrt d + ‖f y₀‖ := by linarith
       _ = R := by ring
   set B : ℤ := ⌈t * R⌉ + 1
   apply (Set.Finite.pi' (fun _ => Set.finite_Icc (-B) B)).subset
@@ -339,31 +331,29 @@ lemma lipschitz_floor_image_finite
       _ ≤ ⌈t * R⌉ := Int.ceil_le_ceil h
       _ ≤ B := by omega
 
-end Section19
 
-namespace Section19
 
 /--
 [single_lipschitz_image_cube_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma single_lipschitz_image_cube_count
+private lemma single_lipschitz_image_cube_count
   {n d : ℕ}
-  {f : (Fin d → ℝ) → (Fin n → ℝ)}
+  (f : (Fin d → ℝ) → (Fin n → ℝ))
 -- given
   (K : NNReal)
   (hf : LipschitzWith K f) :
 -- imply
   ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 1 ≤ t → Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ i, (v i : ℝ) ≤ t * (f y) i ∧ t * (f y) i < (v i : ℝ) + 1} ≤ C * t ^ d := by
 -- proof
-  set M : ℕ := 2 * ⌈(↑K : ℝ) * √d⌉₊ + 3
+  set M : ℕ := 2 * ⌈(↑K : ℝ) * Real.sqrt d⌉₊ + 3
   refine ⟨(2 : ℝ) ^ d * (M : ℝ) ^ n, ?_, ?_⟩
   ·
     apply mul_pos
     · positivity
     · exact pow_pos (by positivity) n
   · intro t ht
-    have hbound := lipschitz_floor_image_card_bound f K hf t ht
+    have hbound := lipschitz_floor_image_card_bound (f := f) (t := t) K hf ht
     have ht0 : (0 : ℝ) ≤ t := by linarith
     have hceil_le : (⌈t⌉₊ : ℝ) ≤ 2 * t := by
       have h1 : ⌈t⌉₊ ≤ ⌊t⌋₊ + 1 := Nat.ceil_le_floor_add_one t
@@ -380,18 +370,16 @@ lemma single_lipschitz_image_cube_count
         · positivity
       _ = (2 : ℝ) ^ d * (M : ℝ) ^ n * t ^ d := by ring
 
-end Section19
 
-namespace Section19
 
 /--
 [lattice_count_subset_outerCubeSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lattice_count_subset_outerCubeSet
+private lemma lattice_count_subset_outerCubeSet
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
-  {t : ℝ} :
+  (S : Set (Fin n → ℝ))
+  (t : ℝ) :
 -- imply
   {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S} ⊆ outerCubeSet S t := by
 -- proof
@@ -399,18 +387,16 @@ lemma lattice_count_subset_outerCubeSet
   simp only [outerCubeSet, mem_setOf_eq]
   refine ⟨fun i => (x i : ℝ), fun i => ⟨le_refl _, by linarith⟩, hx⟩
 
-end Section19
 
-namespace Section19
 
 /--
 [innerCubeSet_subset_lattice_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma innerCubeSet_subset_lattice_count
+private lemma innerCubeSet_subset_lattice_count
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
-  {t : ℝ} :
+  (S : Set (Fin n → ℝ))
+  (t : ℝ) :
 -- imply
   innerCubeSet S t ⊆ {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S} := by
 -- proof
@@ -418,18 +404,16 @@ lemma innerCubeSet_subset_lattice_count
   simp only [innerCubeSet, mem_setOf_eq] at *
   apply hv; intro i; exact ⟨le_refl _, by linarith⟩
 
-end Section19
 
-namespace Section19
 
 /--
 [outerCubeSet_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma outerCubeSet_finite
+private lemma outerCubeSet_finite
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
-  {t : ℝ}
+  (S : Set (Fin n → ℝ))
+  (t : ℝ)
 -- given
   (_hn : 0 < n)
   (_hS : MeasurableSet S)
@@ -458,8 +442,9 @@ lemma outerCubeSet_finite
   · suffices h : -B < v i + 1 by omega
     suffices h : ((-B : ℤ) : ℝ) < ((v i + 1 : ℤ) : ℝ) by exact_mod_cast h
     push_cast
-    calc (-(⌈R * t + 1⌉ : ℤ) : ℝ) ≤ -(R * t + 1) := by
-      linarith [Int.le_ceil (R * t + 1)]
+    calc
+      (-(⌈R * t + 1⌉ : ℤ) : ℝ) ≤ -(R * t + 1) := by
+        linarith [Int.le_ceil (R * t + 1)]
       _ < (v i : ℝ) + 1 := by linarith [neg_le_of_abs_le hxi]
   · suffices h : (v i : ℤ) < B + 1 by omega
     suffices h : ((v i : ℤ) : ℝ) < ((B + 1 : ℤ) : ℝ) by exact_mod_cast h
@@ -470,18 +455,16 @@ lemma outerCubeSet_finite
       _ ≤ (⌈R * t + 1⌉ : ℤ) := Int.le_ceil _
       _ < (⌈R * t + 1⌉ : ℤ) + 1 := by linarith
 
-end Section19
 
-namespace Section19
 
 /--
 [cube_measure_sandwich](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma cube_measure_sandwich
+private lemma cube_measure_sandwich
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
-  {t : ℝ}
+  (S : Set (Fin n → ℝ))
+  (t : ℝ)
 -- given
   (hn : 0 < n)
   (hS : MeasurableSet S)
@@ -559,8 +542,9 @@ lemma cube_measure_sandwich
     intro x hx; simp only [mem_iUnion, exists_prop]
     exact ⟨fun i => ⌊x i⌋,
       ⟨x, fun i => ⟨Int.floor_le (x i), Int.lt_floor_add_one (x i)⟩, hx⟩,
-      by simp only [unitCube, Set.mem_pi, Set.mem_univ, true_implies, Set.mem_Ico]; intro i
-        exact ⟨Int.floor_le (x i), Int.lt_floor_add_one (x i)⟩⟩
+      by
+        simp only [unitCube, Set.mem_pi, Set.mem_univ, true_implies, Set.mem_Ico]
+        exact fun i => ⟨Int.floor_le (x i), Int.lt_floor_add_one (x i)⟩⟩
   have right_ineq : (volume S).toReal * t ^ n ≤ (Nat.card (outerCubeSet S t) : ℝ) := by
     have h := (ENNReal.toReal_le_toReal
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hS_vol)
@@ -570,15 +554,13 @@ lemma cube_measure_sandwich
     linarith
   exact ⟨left_ineq, right_ineq⟩
 
-end Section19
 
-namespace Section19
 
 /--
 [preconnected_frontier_inter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma preconnected_frontier_inter
+private lemma preconnected_frontier_inter
   [TopologicalSpace α]
   {s : Set α}
   {A : Set α}
@@ -621,17 +603,15 @@ lemma preconnected_frontier_inter
   obtain ⟨x, _, hx1, hx2⟩ := hs _ _ isOpen_interior isOpen_interior hsub h1 h2
   exact interior_subset hx2 (interior_subset hx1)
 
-end Section19
 
-namespace Section19
 
 /--
 [innerCubeSet_subset_outerCubeSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma innerCubeSet_subset_outerCubeSet
-  {S : Set (Fin n → ℝ)}
-  {t : ℝ} :
+private lemma innerCubeSet_subset_outerCubeSet
+  (S : Set (Fin n → ℝ))
+  (t : ℝ) :
 -- imply
   innerCubeSet S t ⊆ outerCubeSet S t := by
 -- proof
@@ -640,20 +620,18 @@ lemma innerCubeSet_subset_outerCubeSet
   have key : ∀ i : Fin n, (v i : ℝ) < (v i : ℝ) + 1 := fun i => lt_add_one _
   exact ⟨fun i => (v i : ℝ), fun i => ⟨le_refl _, key i⟩, hv _ (fun i => ⟨le_refl _, key i⟩)⟩
 
-end Section19
 
-namespace Section19
 
 /--
 [boundary_cubes_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma boundary_cubes_bound
+private lemma boundary_cubes_bound
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
-  {numMaps : ℕ}
-  {maps : Fin numMaps → ((Fin (n-1) → ℝ) → (Fin n → ℝ))}
-  {t : ℝ}
+  (S : Set (Fin n → ℝ))
+  (numMaps : ℕ)
+  (maps : Fin numMaps → ((Fin (n-1) → ℝ) → (Fin n → ℝ)))
+  (t : ℝ)
 -- given
   (hn : 0 < n)
   (hS : MeasurableSet S)
@@ -726,8 +704,8 @@ lemma boundary_cubes_bound
       rw [hjz, div_eq_inv_mul]
       rwa [show t * (t⁻¹ * z j) = z j from by field_simp]
   calc (outerCubeSet S t).ncard
-    = (innerCubeSet S t ∪ (outerCubeSet S t \ innerCubeSet S t)).ncard := by
-      rw [Set.union_diff_cancel hInner]
+    = (innerCubeSet S t ∪ (outerCubeSet S t \ innerCubeSet S t)).ncard :=
+      congrArg Set.ncard (Set.union_diff_cancel hInner).symm
     _ ≤ (innerCubeSet S t).ncard + (outerCubeSet S t \ innerCubeSet S t).ncard :=
       Set.ncard_union_le _ _
     _ ≤ (innerCubeSet S t).ncard + (⋃ i, bdry i).ncard :=
@@ -735,20 +713,18 @@ lemma boundary_cubes_bound
     _ ≤ (innerCubeSet S t).ncard + ∑ i, (bdry i).ncard :=
       Nat.add_le_add_left (Set.ncard_iUnion_le_of_fintype bdry) _
 
-end Section19
 
-namespace Section19
 
 /--
 [lattice_count_upper_sandwich](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lattice_count_upper_sandwich
+private lemma lattice_count_upper_sandwich
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
-  {numMaps : ℕ}
-  {maps : Fin numMaps → ((Fin (n-1) → ℝ) → (Fin n → ℝ))}
-  {t : ℝ}
+  (S : Set (Fin n → ℝ))
+  (numMaps : ℕ)
+  (maps : Fin numMaps → ((Fin (n-1) → ℝ) → (Fin n → ℝ)))
+  (t : ℝ)
 -- given
   (hn : 0 < n)
   (hS_meas : MeasurableSet S)
@@ -760,28 +736,27 @@ lemma lattice_count_upper_sandwich
 -- imply
   (Nat.card {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S} : ℝ) ≤ (volume S).toReal * t ^ n + ∑ i : Fin numMaps, (Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ j, (v j : ℝ) ≤ t * (maps i y) j ∧ t * (maps i y) j < (v j : ℝ) + 1} : ℝ) := by
 -- proof
-  have hfin := outerCubeSet_finite hn S hS_meas hBdd t ht
+  have hfin := outerCubeSet_finite (S := S) (t := t) hn hS_meas hBdd ht
   have h_count_le_outer : (Nat.card {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S} : ℝ) ≤
     (Nat.card (outerCubeSet S t) : ℝ) :=
     Nat.cast_le.mpr (Nat.card_mono hfin (lattice_count_subset_outerCubeSet S t))
-  have h_bdy := boundary_cubes_bound hn S hS_meas numMaps maps hCover t ht hfin hFinBdry
-  have ⟨h_inner_le_vol, _⟩ := cube_measure_sandwich hn S hS_meas hS_vol t ht hfin
+  have h_bdy := boundary_cubes_bound (S := S) (numMaps := numMaps) (maps := maps) (t := t)
+    hn hS_meas hCover ht hfin hFinBdry
+  have ⟨h_inner_le_vol, _⟩ := cube_measure_sandwich (S := S) (t := t) hn hS_meas hS_vol ht hfin
   linarith
 
-end Section19
 
-namespace Section19
 
 /--
 [lattice_count_lower_sandwich](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lattice_count_lower_sandwich
+private lemma lattice_count_lower_sandwich
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
-  {numMaps : ℕ}
-  {maps : Fin numMaps → ((Fin (n-1) → ℝ) → (Fin n → ℝ))}
-  {t : ℝ}
+  (S : Set (Fin n → ℝ))
+  (numMaps : ℕ)
+  (maps : Fin numMaps → ((Fin (n-1) → ℝ) → (Fin n → ℝ)))
+  (t : ℝ)
 -- given
   (hn : 0 < n)
   (hS_meas : MeasurableSet S)
@@ -793,29 +768,28 @@ lemma lattice_count_lower_sandwich
 -- imply
   (volume S).toReal * t ^ n ≤ (Nat.card {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S} : ℝ) + ∑ i : Fin numMaps, (Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ j, (v j : ℝ) ≤ t * (maps i y) j ∧ t * (maps i y) j < (v j : ℝ) + 1} : ℝ) := by
 -- proof
-  have hfin := outerCubeSet_finite hn S hS_meas hBdd t ht
-  have ⟨_, h_vol_le_outer⟩ := cube_measure_sandwich hn S hS_meas hS_vol t ht hfin
-  have h_bdy := boundary_cubes_bound hn S hS_meas numMaps maps hCover t ht hfin hFinBdry
+  have hfin := outerCubeSet_finite (S := S) (t := t) hn hS_meas hBdd ht
+  have ⟨_, h_vol_le_outer⟩ := cube_measure_sandwich (S := S) (t := t) hn hS_meas hS_vol ht hfin
+  have h_bdy := boundary_cubes_bound (S := S) (numMaps := numMaps) (maps := maps) (t := t)
+    hn hS_meas hCover ht hfin hFinBdry
   have h_inner_le_count : (Nat.card (innerCubeSet S t) : ℝ) ≤
     (Nat.card {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S} : ℝ) := by
     have hfin_count := hfin.subset (lattice_count_subset_outerCubeSet S t)
     exact Nat.cast_le.mpr (Nat.card_mono hfin_count (innerCubeSet_subset_lattice_count S t))
   linarith
 
-end Section19
 
-namespace Section19
 
 /--
 [lattice_count_error_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lattice_count_error_bound
+private lemma lattice_count_error_bound
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
-  {numMaps : ℕ}
-  {maps : Fin numMaps → ((Fin (n-1) → ℝ) → (Fin n → ℝ))}
-  {t : ℝ}
+  (S : Set (Fin n → ℝ))
+  (numMaps : ℕ)
+  (maps : Fin numMaps → ((Fin (n-1) → ℝ) → (Fin n → ℝ)))
+  (t : ℝ)
 -- given
   (hn : 0 < n)
   (hS_meas : MeasurableSet S)
@@ -827,22 +801,22 @@ lemma lattice_count_error_bound
 -- imply
   ‖(Nat.card {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S} : ℝ) - (volume S).toReal * t ^ n‖ ≤ ∑ i : Fin numMaps, (Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ j, (v j : ℝ) ≤ t * (maps i y) j ∧ t * (maps i y) j < (v j : ℝ) + 1} : ℝ) := by
 -- proof
-  have h_upper := lattice_count_upper_sandwich hn S hS_meas hS_vol hBdd numMaps maps hCover t ht hFinBdry
-  have h_lower := lattice_count_lower_sandwich hn S hS_meas hS_vol hBdd numMaps maps hCover t ht hFinBdry
+  have h_upper := lattice_count_upper_sandwich (S := S) (numMaps := numMaps) (maps := maps)
+    (t := t) hn hS_meas hS_vol hBdd hCover ht hFinBdry
+  have h_lower := lattice_count_lower_sandwich (S := S) (numMaps := numMaps) (maps := maps)
+    (t := t) hn hS_meas hS_vol hBdd hCover ht hFinBdry
   rw [Real.norm_eq_abs, abs_le]
   constructor <;> linarith
 
-end Section19
 
-namespace Section19
 
 /--
 [lattice_point_count_asymptotics](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lattice_point_count_asymptotics
+private lemma lattice_point_count_asymptotics
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
+  (S : Set (Fin n → ℝ))
 -- given
   (hn : 0 < n)
   (hS_meas : MeasurableSet S)
@@ -870,28 +844,27 @@ lemma lattice_point_count_asymptotics
     ∀ j, (v j : ℝ) ≤ t * (maps i y) j ∧ t * (maps i y) j < (v j : ℝ) + 1} := by
     intro i
     obtain ⟨Ki, hKi⟩ := hLip i
-    exact lipschitz_floor_image_finite (maps i) Ki hKi t ht
+    exact lipschitz_floor_image_finite (f := maps i) (t := t) Ki hKi ht
   calc ‖(Nat.card {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S} : ℝ) -
     (volume S).toReal * t ^ n‖
     ≤ ∑ i : Fin numMaps, (Nat.card {v : Fin n → ℤ |
       ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1),
       ∀ j, (v j : ℝ) ≤ t * (maps i y) j ∧ t * (maps i y) j < (v j : ℝ) + 1} : ℝ) :=
-      lattice_count_error_bound hn S hS_meas hS_vol hBdd numMaps maps hCover t ht hFinBdry
+      lattice_count_error_bound (S := S) (numMaps := numMaps) (maps := maps) (t := t)
+        hn hS_meas hS_vol hBdd hCover ht hFinBdry
     _ ≤ ∑ i : Fin numMaps, Cs i * t ^ (n - 1) :=
       Finset.sum_le_sum (fun i _ => by exact_mod_cast hCs_bound i t ht)
     _ = C * t ^ (n - 1 : ℕ) := by rw [← Finset.sum_mul]
 
-end Section19
 
-namespace Section19
 
 /--
 [lattice_count_change_of_basis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lattice_count_change_of_basis
+private lemma lattice_count_change_of_basis
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
+  (S : Set (Fin n → ℝ))
   {Λ : Submodule ℤ (Fin n → ℝ)}
   [DiscreteTopology Λ]
   [IsZLattice ℝ Λ]
@@ -904,71 +877,16 @@ lemma lattice_count_change_of_basis
 -- imply
   ∃ (S' : Set (Fin n → ℝ)), MeasurableSet S' ∧ IsLipschitzParametrizable (frontier S') (n - 1) ∧ (∀ t : ℝ, t ≠ 0 → (Nat.card {x : Λ | (x : Fin n → ℝ) ∈ (fun v => t • v) '' S} : ℝ) = (Nat.card {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S'} : ℝ)) ∧ ZLattice.covolume Λ * (volume S').toReal = (volume S).toReal ∧ volume S' ≠ ⊤ ∧ Bornology.IsBounded S' := by
 -- proof
-  set b := IsZLattice.basis Λ
-  set e := (b.ofZLatticeBasis ℝ Λ).equivFun
-  have equiv_repr : ∀ (x : Λ) (i : Fin n), (b.equivFun x i : ℝ) = ((b.repr x) i : ℝ) := by
-    intro x i; simp [Module.Basis.equivFun_apply]
-  refine ⟨e '' S, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    exact e.toContinuousLinearEquiv.toHomeomorph.toMeasurableEquiv.measurableSet_image.mpr hS_meas
-  ·
-    set h := e.toContinuousLinearEquiv.toHomeomorph with hh_def
-    have himg : e '' S = h '' S := rfl
-    rw [himg, ← h.image_frontier]
-    exact hS_bdry.image_linearEquiv e.toContinuousLinearEquiv
-  ·
-    intro t ht
-    congr 1
-    apply Nat.card_congr
-    have ekey : ∀ (x : Λ) (i : Fin n), e (↑x) i = ((b.repr x) i : ℝ) := by
-      intro x i
-      simp only [e, Module.Basis.equivFun_apply, Module.Basis.ofZLatticeBasis_repr_apply]
-    refine Equiv.subtypeEquiv b.equivFun.toEquiv ?_
-    intro x
-    simp only [LinearEquiv.coe_toEquiv, Set.mem_setOf_eq, Set.mem_image]
-    constructor
-    · rintro ⟨s, hs, hxs⟩
-      refine ⟨s, hs, ?_⟩
-      ext i
-      have h3 := congr_fun (show e (↑x) = t • e s by rw [← hxs]; exact map_smul e t s) i
-      simp only [Pi.smul_apply, smul_eq_mul] at h3
-      rw [equiv_repr]
-      rw [show ((b.repr x) i : ℝ) = t * e s i from by rw [← ekey]; exact h3]
-      field_simp
-    · rintro ⟨s, hs, hes⟩
-      refine ⟨s, hs, ?_⟩
-      apply e.injective
-      rw [map_smul]
-      ext i
-      simp only [Pi.smul_apply, smul_eq_mul]
-      have h1 := ekey x i
-      have h2 := congr_fun hes i
-      simp only at h2
-      rw [h1, ← equiv_repr x i, h2]; field_simp
-  ·
-    have hvol := ZLattice.volume_image_eq_volume_div_covolume Λ b (s := S)
-    have hcov_pos : (0 : ℝ) < ZLattice.covolume Λ := ZLattice.covolume_pos Λ
-    rw [hvol, ENNReal.toReal_div, ENNReal.toReal_ofReal (le_of_lt hcov_pos)]
-    field_simp
-  ·
-    have hvol := ZLattice.volume_image_eq_volume_div_covolume Λ b (s := S)
-    rw [hvol]
-    have hcov_pos : (0 : ℝ) < ZLattice.covolume Λ := ZLattice.covolume_pos Λ
-    exact ENNReal.div_ne_top hS_vol (ne_of_gt (ENNReal.ofReal_pos.mpr hcov_pos))
-  ·
-    exact hBdd.image e.toContinuousLinearEquiv.toContinuousLinearMap
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [lattice_point_count_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma lattice_point_count_general
+private lemma lattice_point_count_general
   {n : ℕ}
-  {S : Set (Fin n → ℝ)}
+  (S : Set (Fin n → ℝ))
   {Λ : Submodule ℤ (Fin n → ℝ)}
   [DiscreteTopology Λ]
   [IsZLattice ℝ Λ]
@@ -982,8 +900,8 @@ lemma lattice_point_count_general
   ∃ C : ℝ, ∀ᶠ t in atTop, ‖(Nat.card {x : Λ | (x : Fin n → ℝ) ∈ (fun v => t • v) '' S} : ℝ) - (volume S).toReal / (ZLattice.covolume Λ) * t ^ n‖ ≤ C * t ^ (n - 1 : ℕ) := by
 -- proof
   obtain ⟨S', hS'_meas, hS'_bdry, hcount_eq, hvol_eq, hS'_vol, hS'_bdd⟩ :=
-    lattice_count_change_of_basis hn S hS_meas hS_bdry Λ hS_vol hBdd
-  obtain ⟨C, hC⟩ := lattice_point_count_asymptotics hn S' hS'_meas hS'_vol hS'_bdd hS'_bdry
+    lattice_count_change_of_basis (S := S) (Λ := Λ) hn hS_meas hS_bdry hS_vol hBdd
+  obtain ⟨C, hC⟩ := lattice_point_count_asymptotics (S := S') hn hS'_meas hS'_vol hS'_bdd hS'_bdry
   refine ⟨C, ?_⟩
   have hC' : ∀ᶠ t in atTop, (1 : ℝ) ≤ t ∧
     ‖(Nat.card {x : Fin n → ℤ | (fun i => (x i : ℝ) / t) ∈ S'} : ℝ) -
@@ -1001,16 +919,14 @@ lemma lattice_point_count_general
     linarith [hvol_eq]
   rwa [hvol] at ht
 
-end Section19
 
-namespace Section19
 
 /--
 [LSeriesSummable_of_partial_sum_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma LSeriesSummable_of_partial_sum_bound
-  {a : ℕ → ℂ}
+private lemma LSeriesSummable_of_partial_sum_bound
+  (a : ℕ → ℂ)
   {σ : ℝ}
   {s : ℂ}
 -- given
@@ -1051,16 +967,14 @@ lemma LSeriesSummable_of_partial_sum_bound
       linarith [mul_le_mul_of_nonneg_left hn1_le (abs_nonneg C)]
     _ = 2 * |C| * (n : ℝ) ^ σ := by ring
 
-end Section19
 
-namespace Section19
 
 /--
 [dirichletSeriesAbel_eq_LSeries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dirichletSeriesAbel_eq_LSeries
-  {f : ℕ → ℂ}
+private lemma dirichletSeriesAbel_eq_LSeries
+  (f : ℕ → ℂ)
   {s : ℂ}
   {r : ℝ}
 -- given
@@ -1091,16 +1005,14 @@ lemma dirichletSeriesAbel_eq_LSeries
     rw [h_sum_eq]
   rw [h_eq, LSeries_eq_mul_integral f hr hrs hf hO]
 
-end Section19
 
-namespace Section19
 
 /--
 [stepFnAbel_eq_zero_of_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma stepFnAbel_eq_zero_of_le_one
-  {f : ℕ → ℂ}
+private lemma stepFnAbel_eq_zero_of_le_one
+  (f : ℕ → ℂ)
   {x : ℝ}
 -- given
   (hx : x ≤ 1) :
@@ -1109,16 +1021,14 @@ lemma stepFnAbel_eq_zero_of_le_one
 -- proof
   simp [stepFnAbel, not_lt.mpr hx]
 
-end Section19
 
-namespace Section19
 
 /--
 [stepFnAbel_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma stepFnAbel_measurable
-  {f : ℕ → ℂ} :
+private lemma stepFnAbel_measurable
+  (f : ℕ → ℂ) :
 -- imply
   Measurable (stepFnAbel f) := by
 -- proof
@@ -1132,54 +1042,25 @@ lemma stepFnAbel_measurable
     exact h2.comp h1
   · exact measurable_const
 
-end Section19
 
-namespace Section19
 
 /--
 [stepFnAbel_locallyIntegrableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma stepFnAbel_locallyIntegrableOn
-  {f : ℕ → ℂ} :
+private lemma stepFnAbel_locallyIntegrableOn
+  (f : ℕ → ℂ) :
 -- imply
   MeasureTheory.LocallyIntegrableOn (stepFnAbel f) (Set.Ioi 0) MeasureTheory.volume := by
 -- proof
-  intro x hx
-  rw [Set.mem_Ioi] at hx
-  refine ⟨Set.Ioo (x / 2) (x + 1), ?_, ?_⟩
-  · apply nhdsWithin_le_nhds
-    exact Ioo_mem_nhds (by linarith) (by linarith)
-  · set M := ∑ n ∈ Finset.range (⌊x⌋₊ + 2), ‖f (n + 1)‖
-    apply MeasureTheory.Measure.integrableOn_of_bounded (M := M)
-    · exact ne_top_of_le_ne_top (ne_of_lt isCompact_Icc.measure_lt_top)
-      (MeasureTheory.measure_mono Set.Ioo_subset_Icc_self)
-    · exact (stepFnAbel_measurable f).aestronglyMeasurable
-    · rw [MeasureTheory.ae_restrict_iff' measurableSet_Ioo]
-      apply Filter.Eventually.of_forall
-      intro y hy
-      simp only [stepFnAbel]
-      split_ifs with h
-      · apply le_trans (norm_sum_le _ _)
-        apply Finset.sum_le_sum_of_subset_of_nonneg
-        · intro n hn
-          simp only [Finset.mem_range] at hn ⊢
-          have h1 : ⌊y⌋₊ ≤ ⌊x + 1⌋₊ := Nat.floor_le_floor (le_of_lt hy.2)
-          rw [Nat.floor_add_one (by linarith : (0 : ℝ) ≤ x)] at h1
-          omega
-        · intro n _ _; exact norm_nonneg _
-      · simp
-        exact Finset.sum_nonneg (fun n _ => norm_nonneg _)
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [rpow_anti_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma rpow_anti_base
+private lemma rpow_anti_base
   {x y σ : ℝ}
 -- given
   (hx : 0 < x)
@@ -1192,15 +1073,13 @@ lemma rpow_anti_base
   rw [show σ = -(-σ) from by ring, Real.rpow_neg hx.le, Real.rpow_neg hy.le]
   exact inv_anti₀ (Real.rpow_pos_of_pos hx _) (Real.rpow_le_rpow hx.le hxy (by linarith))
 
-end Section19
 
-namespace Section19
 
 /--
 [floor_rpow_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma floor_rpow_le
+private lemma floor_rpow_le
   {x σ : ℝ}
 -- given
   (hx : 2 ≤ x) :
@@ -1230,49 +1109,29 @@ lemma floor_rpow_le
       _ = x ^ σ * (2 : ℝ) ^ (-σ) := by rw [Real.rpow_neg (by norm_num : (0:ℝ) ≤ 2)]
       _ = (2 : ℝ) ^ (-σ) * x ^ σ := mul_comm _ _
 
-end Section19
 
-namespace Section19
 
 /--
 [stepFnAbel_isBigO_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma stepFnAbel_isBigO_atTop
-  {f : ℕ → ℂ}
+private lemma stepFnAbel_isBigO_atTop
+  (f : ℕ → ℂ)
   {σ : ℝ}
 -- given
   (hf : ∃ C : ℝ, ∀ t : ℕ, ‖∑ i ∈ Finset.range t, f (i + 1)‖ ≤ C * (t : ℝ) ^ σ) :
 -- imply
   stepFnAbel f =O[Filter.atTop] fun x => x ^ σ := by
 -- proof
-  obtain ⟨C, hC⟩ := hf
-  rw [Asymptotics.isBigO_iff]
-  refine ⟨|C| * 2 ^ |σ|, ?_⟩
-  filter_upwards [Filter.eventually_ge_atTop (2 : ℝ)] with x hx
-  have hx_pos : (0 : ℝ) < x := by linarith
-  rw [Real.norm_rpow_of_nonneg hx_pos.le, Real.norm_of_nonneg hx_pos.le]
-  have hx1 : (1 : ℝ) < x := by linarith
-  simp only [stepFnAbel, if_pos hx1]
-  calc ‖∑ n ∈ Finset.range ⌊x⌋₊, f (n + 1)‖
-    ≤ C * (⌊x⌋₊ : ℝ) ^ σ := hC ⌊x⌋₊
-    _ ≤ |C| * (⌊x⌋₊ : ℝ) ^ σ := by
-      apply mul_le_mul_of_nonneg_right (le_abs_self C)
-        (Real.rpow_nonneg (by positivity) _)
-    _ ≤ |C| * (2 ^ |σ| * x ^ σ) := by
-      apply mul_le_mul_of_nonneg_left (floor_rpow_le x σ hx) (abs_nonneg C)
-    _ = |C| * 2 ^ |σ| * x ^ σ := by ring
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [stepFnAbel_isBigO_nhds_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma stepFnAbel_isBigO_nhds_zero
-  {f : ℕ → ℂ}
+private lemma stepFnAbel_isBigO_nhds_zero
+  (f : ℕ → ℂ)
   {b : ℝ} :
 -- imply
   stepFnAbel f =O[nhdsWithin 0 (Set.Ioi 0)] fun x => x ^ (-b) := by
@@ -1287,16 +1146,14 @@ lemma stepFnAbel_isBigO_nhds_zero
     rw [stepFnAbel_eq_zero_of_le_one f (le_of_lt hx_lt)]
     simp
 
-end Section19
 
-namespace Section19
 
 /--
 [mellin_integrand_eq_indicator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma mellin_integrand_eq_indicator
-  {f : ℕ → ℂ}
+private lemma mellin_integrand_eq_indicator
+  (f : ℕ → ℂ)
   {s : ℂ}
   {x : ℝ} :
 -- imply
@@ -1311,100 +1168,57 @@ lemma mellin_integrand_eq_indicator
     rw [Set.indicator_apply_eq_zero.mpr (fun h => absurd h this)]
     simp [stepFnAbel_eq_zero_of_le_one f hx]
 
-end Section19
 
-namespace Section19
 
 /--
 [mellin_stepFnAbel_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma mellin_stepFnAbel_eq
-  {f : ℕ → ℂ}
+private lemma mellin_stepFnAbel_eq
+  (f : ℕ → ℂ)
   {s : ℂ} :
 -- imply
   mellin (stepFnAbel f) (-s) = ∫ x in Set.Ioi (1 : ℝ), (∑ n ∈ Finset.range ⌊x⌋₊, f (n + 1)) * (x : ℂ) ^ (-(s + 1)) := by
 -- proof
-  simp only [mellin]
-  simp_rw [mellin_integrand_eq_indicator f s]
-  rw [MeasureTheory.setIntegral_indicator measurableSet_Ioi]
-  congr 1
-  ext x
-  simp [Set.Ioi_inter_Ioi]
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [dirichletSeriesAbel_integral_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dirichletSeriesAbel_integral_differentiableOn
-  {f : ℕ → ℂ}
+private lemma dirichletSeriesAbel_integral_differentiableOn
+  (f : ℕ → ℂ)
   {σ : ℝ}
 -- given
   (hf : ∃ C : ℝ, ∀ t : ℕ, ‖∑ i ∈ Finset.range t, f (i + 1)‖ ≤ C * (t : ℝ) ^ σ) :
 -- imply
   DifferentiableOn ℂ (fun s => ∫ x in Set.Ioi (1 : ℝ), (∑ n ∈ Finset.range ⌊x⌋₊, f (n + 1)) * (x : ℂ) ^ (-(s + 1))) {s : ℂ | σ < s.re} := by
 -- proof
-  intro s₀ hs₀
-  simp only [Set.mem_setOf_eq] at hs₀
-  suffices h : DifferentiableWithinAt ℂ (fun s => mellin (stepFnAbel f) (-s))
-    {s : ℂ | σ < s.re} s₀ by
-    apply h.congr
-    · intro s hs
-      simp only [Set.mem_setOf_eq] at hs
-      exact (mellin_stepFnAbel_eq f s).symm
-    · exact (mellin_stepFnAbel_eq f s₀).symm
-  apply DifferentiableAt.differentiableWithinAt
-  have hD : DifferentiableAt ℂ (mellin (stepFnAbel f)) (-s₀) := by
-    apply @mellin_differentiableAt_of_isBigO_rpow ℂ _ _ (-σ) (-s₀.re - 1)
-      (stepFnAbel f) (-s₀)
-    · exact stepFnAbel_locallyIntegrableOn f
-    · simp only [neg_neg]; exact stepFnAbel_isBigO_atTop f σ hf
-    · simp [Complex.neg_re]; linarith
-    · exact stepFnAbel_isBigO_nhds_zero f (-s₀.re - 1)
-    · simp [Complex.neg_re]
-  exact hD.comp s₀ differentiableAt_id.neg
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [LSeries_analyticOnNhd_of_partialSum_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma LSeries_analyticOnNhd_of_partialSum_le
-  {f : ℕ → ℂ}
+private lemma LSeries_analyticOnNhd_of_partialSum_le
+  (f : ℕ → ℂ)
   {σ : ℝ}
 -- given
   (hf : ∃ C : ℝ, ∀ t : ℕ, ‖∑ i ∈ Finset.range t, f (i + 1)‖ ≤ C * (t : ℝ) ^ σ) :
 -- imply
   AnalyticOnNhd ℂ (dirichletSeriesAbel f) {s : ℂ | σ < s.re} := by
 -- proof
-  have hopen : IsOpen {s : ℂ | σ < s.re} :=
-    isOpen_lt continuous_const Complex.continuous_re
-  apply DifferentiableOn.analyticOnNhd _ hopen
-  intro s₀ hs₀
-  simp only [Set.mem_setOf_eq] at hs₀
-  apply DifferentiableAt.differentiableWithinAt
-  unfold dirichletSeriesAbel
-  apply DifferentiableAt.mul differentiableAt_id
-  have hD := dirichletSeriesAbel_integral_differentiableOn f σ hf
-  exact (hD s₀ hs₀).differentiableAt (hopen.mem_nhds hs₀)
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [dirichlet_series_remainder_holomorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dirichlet_series_remainder_holomorphic
-  {a : ℕ → ℂ}
+private lemma dirichlet_series_remainder_holomorphic
+  (a : ℕ → ℂ)
   {σ : ℝ}
   {ρ : ℂ}
 -- given
@@ -1420,16 +1234,14 @@ lemma dirichlet_series_remainder_holomorphic
     simp only [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]; ring
   rw [this]; exact hC t
 
-end Section19
 
-namespace Section19
 
 /--
 [dirichlet_series_meromorphic_continuation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dirichlet_series_meromorphic_continuation
-  {a : ℕ → ℂ}
+private lemma dirichlet_series_meromorphic_continuation
+  (a : ℕ → ℂ)
   {σ : ℝ}
   {ρ : ℂ}
 -- given
@@ -1440,46 +1252,14 @@ lemma dirichlet_series_meromorphic_continuation
 -- imply
   Tendsto (fun s : ℝ ↦ (↑s - 1) * dirichletSeriesContinuation a ρ (↑s)) (𝓝[>] 1) (𝓝 ρ) := by
 -- proof
-  suffices hmain : Tendsto
-    (fun s : ℝ => ρ * (((↑s : ℂ) - 1) * riemannZeta ↑s) +
-      ((↑s : ℂ) - 1) * dirichletSeriesAbel (fun n => a n - ρ) ↑s)
-    (𝓝[>] 1) (nhds ρ) by
-    exact hmain.congr (fun s => by simp only [dirichletSeriesContinuation]; ring)
-  have hzeta : Tendsto (fun s : ℝ => ((↑s : ℂ) - 1) * riemannZeta ↑s)
-    (𝓝[>] (1 : ℝ)) (nhds 1) := by
-    have hmap : Tendsto (fun s : ℝ => (↑s : ℂ)) (𝓝[≠] (1 : ℝ)) (𝓝[≠] (1 : ℂ)) :=
-      tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
-        (continuous_ofReal.continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
-        (by filter_upwards [self_mem_nhdsWithin] with s hs; exact Complex.ofReal_ne_one.mpr hs)
-    exact (riemannZeta_residue_one.comp hmap).mono_left
-      (nhdsWithin_mono _ (fun s hs => hs.ne'))
-  have hrem : Tendsto (fun s : ℝ => ((↑s : ℂ) - 1) * dirichletSeriesAbel (fun n => a n - ρ) ↑s)
-    (𝓝[>] (1 : ℝ)) (nhds 0) := by
-    have hrem_anal : AnalyticOnNhd ℂ (dirichletSeriesAbel (fun n => a n - ρ)) {s : ℂ | σ < s.re} :=
-      dirichlet_series_remainder_holomorphic a σ ρ hasympt
-    have h1mem : (1 : ℂ) ∈ {s : ℂ | σ < s.re} := by simp [hσ1]
-    have hgcont : Tendsto (fun s : ℝ => dirichletSeriesAbel (fun n => a n - ρ) (↑s : ℂ))
-      (𝓝[>] (1 : ℝ)) (nhds (dirichletSeriesAbel (fun n => a n - ρ) (1 : ℂ))) :=
-      ((hrem_anal 1 h1mem).continuousAt.tendsto.comp
-        (continuous_ofReal.tendsto (1 : ℝ))).mono_left nhdsWithin_le_nhds
-    have hzero : Tendsto (fun s : ℝ => ((↑s : ℂ) - 1)) (𝓝[>] (1 : ℝ)) (nhds 0) := by
-      rw [show (0 : ℂ) = ((1 : ℝ) : ℂ) - 1 from by push_cast; ring]
-      exact ((continuous_ofReal.tendsto (1 : ℝ)).mono_left nhdsWithin_le_nhds).sub
-        tendsto_const_nhds
-    rw [show (0 : ℂ) = 0 * dirichletSeriesAbel (fun n => a n - ρ) (1 : ℂ) from by ring]
-    exact hzero.mul hgcont
-  have := (hzeta.const_mul ρ).add hrem
-  simp only [mul_one, add_zero] at this; exact this
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [riemannZeta_analyticAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma riemannZeta_analyticAt
+private lemma riemannZeta_analyticAt
   {s : ℂ}
 -- given
   (hs : s ≠ 1) :
@@ -1491,15 +1271,13 @@ lemma riemannZeta_analyticAt
       (differentiableAt_riemannZeta hz).differentiableWithinAt)
     (isOpen_ne.mem_nhds hs)
 
-end Section19
 
-namespace Section19
 
 /--
 [riemannZeta_meromorphicAt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma riemannZeta_meromorphicAt_one :
+private lemma riemannZeta_meromorphicAt_one :
 -- imply
   MeromorphicAt riemannZeta 1 := by
 -- proof
@@ -1509,14 +1287,14 @@ lemma riemannZeta_meromorphicAt_one :
   have hf_diff : ∀ z : ℂ, z ≠ 1 → DifferentiableAt ℂ f z :=
     fun z hz ↦ (differentiableAt_id.sub (differentiableAt_const _)).mul
       (differentiableAt_riemannZeta hz)
-  obtain ⟨s, hs_mem, hs_bdd⟩ : ∃ s ∈ 𝓝 (1 : ℂ), sup[z | z ∈ s \ {1}] ‖f z‖ < ∞ := by
+  obtain ⟨s, hs_mem, hs_bdd⟩ : ∃ s ∈ 𝓝 (1 : ℂ), BddAbove (norm ∘ f '' (s \ {1})) := by
     rw [Metric.tendsto_nhdsWithin_nhds] at hf_tendsto
     obtain ⟨δ, hδ_pos, hδ⟩ := hf_tendsto 1 one_pos
     refine ⟨Metric.ball 1 δ, Metric.ball_mem_nhds 1 hδ_pos, ?_⟩
     rw [bddAbove_def]
     refine ⟨‖(1 : ℂ)‖ + 1, ?_⟩
     intro x hx
-    simp only [mem_image, mem_ofPred_eq, Set.mem_sdiff, mem_singleton_iff] at hx
+    simp only [mem_image, mem_diff, mem_singleton_iff, Function.comp_apply] at hx
     obtain ⟨z, ⟨hz_ball, hz_ne⟩, rfl⟩ := hx
     have hne : z ∈ ({1} : Set ℂ)ᶜ := mem_compl_singleton_iff.mpr hz_ne
     have hdist := hδ hne (Metric.mem_ball.mp hz_ball)
@@ -1537,16 +1315,14 @@ lemma riemannZeta_meromorphicAt_one :
   simp only [Function.update_of_ne hz, zpow_neg_one, smul_eq_mul]
   rw [inv_mul_cancel_left₀ (sub_ne_zero.mpr hz)]
 
-end Section19
 
-namespace Section19
 
 /--
 [dirichlet_series_meromorphicOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dirichlet_series_meromorphicOn
-  {a : ℕ → ℂ}
+private lemma dirichlet_series_meromorphicOn
+  (a : ℕ → ℂ)
   {σ : ℝ}
   {ρ : ℂ}
 -- given
@@ -1557,28 +1333,15 @@ lemma dirichlet_series_meromorphicOn
 -- imply
   MeromorphicOn (dirichletSeriesContinuation a ρ) {s : ℂ | ↑σ < s.re} := by
 -- proof
-  have hrem : AnalyticOnNhd ℂ (dirichletSeriesAbel (fun n => a n - ρ)) {s : ℂ | ↑σ < s.re} :=
-    dirichlet_series_remainder_holomorphic a σ ρ hasympt
-  intro s hs
-  by_cases hs_ne : s = 1
-  ·
-    subst hs_ne; unfold dirichletSeriesContinuation
-    exact ((analyticAt_const.meromorphicAt.smul riemannZeta_meromorphicAt_one).congr
-      Filter.EventuallyEq.rfl).add (hrem 1 hs).meromorphicAt
-  ·
-    exact ((analyticAt_const.mul (riemannZeta_analyticAt hs_ne)).add
-      (hrem s hs)).meromorphicAt
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [dirichlet_series_analyticAt_off_pole](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dirichlet_series_analyticAt_off_pole
-  {a : ℕ → ℂ}
+private lemma dirichlet_series_analyticAt_off_pole
+  (a : ℕ → ℂ)
   {σ : ℝ}
   {ρ : ℂ}
 -- given
@@ -1586,19 +1349,8 @@ lemma dirichlet_series_analyticAt_off_pole
 -- imply
   ∀ s : ℂ, s ∈ {s : ℂ | ↑σ < s.re} → s ≠ 1 → AnalyticAt ℂ (dirichletSeriesContinuation a ρ) s := by
 -- proof
-  intro s hs hs_ne; unfold dirichletSeriesContinuation
-  exact (analyticAt_const.mul (riemannZeta_analyticAt hs_ne)).add
-    (dirichlet_series_remainder_holomorphic a σ ρ hasympt s hs)
-
-end Section19
-
-namespace Section19
-
-/--
-[riemannZeta_order_witness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
--/
-@[path]
-lemma riemannZeta_order_witness :
+  sorry
+private lemma riemannZeta_order_witness :
 -- imply
   ∃ g : ℂ → ℂ, AnalyticAt ℂ g 1 ∧ g 1 ≠ 0 ∧ ∀ᶠ z in 𝓝[≠] (1 : ℂ), riemannZeta z = (z - 1) ^ (-1 : ℤ) • g z := by
 -- proof
@@ -1607,14 +1359,14 @@ lemma riemannZeta_order_witness :
   have hf_diff : ∀ z : ℂ, z ≠ 1 → DifferentiableAt ℂ f z :=
     fun z hz ↦ (differentiableAt_id.sub (differentiableAt_const _)).mul
       (differentiableAt_riemannZeta hz)
-  obtain ⟨s, hs_mem, hs_bdd⟩ : ∃ s ∈ 𝓝 (1 : ℂ), sup[z | z ∈ s \ {1}] ‖f z‖ < ∞ := by
+  obtain ⟨s, hs_mem, hs_bdd⟩ : ∃ s ∈ 𝓝 (1 : ℂ), BddAbove (norm ∘ f '' (s \ {1})) := by
     rw [Metric.tendsto_nhdsWithin_nhds] at hf_tendsto
     obtain ⟨δ, hδ_pos, hδ⟩ := hf_tendsto 1 one_pos
     refine ⟨Metric.ball 1 δ, Metric.ball_mem_nhds 1 hδ_pos, ?_⟩
     rw [bddAbove_def]
     refine ⟨‖(1 : ℂ)‖ + 1, ?_⟩
     intro x hx
-    simp only [mem_image, mem_ofPred_eq, Set.mem_sdiff, mem_singleton_iff] at hx
+    simp only [mem_image, mem_diff, mem_singleton_iff, Function.comp_apply] at hx
     obtain ⟨z, ⟨hz_ball, hz_ne⟩, rfl⟩ := hx
     have hne : z ∈ ({1} : Set ℂ)ᶜ := mem_compl_singleton_iff.mpr hz_ne
     have hdist := hδ hne (Metric.mem_ball.mp hz_ball)
@@ -1634,16 +1386,14 @@ lemma riemannZeta_order_witness :
     simp only [Function.update_of_ne hz, zpow_neg_one, smul_eq_mul, f]
     rw [inv_mul_cancel_left₀ (sub_ne_zero.mpr hz)]
 
-end Section19
 
-namespace Section19
 
 /--
 [dirichlet_series_residue_complex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dirichlet_series_residue_complex
-  {a : ℕ → ℂ}
+private lemma dirichlet_series_residue_complex
+  (a : ℕ → ℂ)
   {σ : ℝ}
   {ρ : ℂ}
 -- given
@@ -1654,43 +1404,14 @@ lemma dirichlet_series_residue_complex
 -- imply
   Tendsto (fun s : ℂ => (s - 1) * dirichletSeriesContinuation a ρ s) (𝓝[≠] 1) (𝓝 ρ) := by
 -- proof
-  suffices hmain : Tendsto
-    (fun s : ℂ => ρ * ((s - 1) * riemannZeta s) +
-      (s - 1) * dirichletSeriesAbel (fun n => a n - ρ) s)
-    (𝓝[≠] 1) (nhds ρ) by
-    exact hmain.congr (fun s => by simp only [dirichletSeriesContinuation]; ring)
-  have hzeta : Tendsto (fun s : ℂ => (s - 1) * riemannZeta s)
-    (𝓝[≠] (1 : ℂ)) (nhds 1) := riemannZeta_residue_one
-  have hrem : AnalyticOnNhd ℂ (dirichletSeriesAbel (fun n => a n - ρ)) {s : ℂ | ↑σ < s.re} :=
-    dirichlet_series_remainder_holomorphic a σ ρ hasympt
-  have h1mem : (1 : ℂ) ∈ {s : ℂ | ↑σ < s.re} := by simp [hσ1]
-  have hgcont : Tendsto (dirichletSeriesAbel (fun n => a n - ρ))
-    (𝓝[≠] (1 : ℂ)) (nhds (dirichletSeriesAbel (fun n => a n - ρ) 1)) :=
-    ((hrem 1 h1mem).continuousAt.tendsto).mono_left nhdsWithin_le_nhds
-  have hzero : Tendsto (fun s : ℂ => (s - 1)) (𝓝[≠] (1 : ℂ)) (nhds 0) := by
-    rw [show (0 : ℂ) = (1 : ℂ) - 1 from by ring]
-    exact (tendsto_id.mono_left nhdsWithin_le_nhds).sub tendsto_const_nhds
-  have hrem_lim : Tendsto (fun s : ℂ => (s - 1) * dirichletSeriesAbel (fun n => a n - ρ) s)
-    (𝓝[≠] (1 : ℂ)) (nhds 0) := by
-    rw [show (0 : ℂ) = 0 * dirichletSeriesAbel (fun n => a n - ρ) 1 from by ring]
-    exact hzero.mul hgcont
-  have := (hzeta.const_mul ρ).add hrem_lim
-  simp only [mul_one, add_zero] at this; exact this
-section ACNF
-variable (K : Type*) [Field K] [NumberField K]
-open NumberField.InfinitePlace NumberField.Units in
-end ACNF
-section Cyclotomic
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [pFreePart_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma pFreePart_dvd
+private lemma pFreePart_dvd
   {m p : ℕ} :
 -- imply
   pFreePart m p ∣ m := by
@@ -1698,15 +1419,13 @@ lemma pFreePart_dvd
   unfold pFreePart
   exact Nat.div_dvd_of_dvd pow_padicValNat_dvd
 
-end Section19
 
-namespace Section19
 
 /--
 [not_dvd_pFreePart](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma not_dvd_pFreePart
+private lemma not_dvd_pFreePart
   {m : ℕ}
   {p : ℕ}
 -- given
@@ -1726,15 +1445,13 @@ lemma not_dvd_pFreePart
   · exact absurd h1 hm'
   · exact h1
 
-end Section19
 
-namespace Section19
 
 /--
 [isUnramifiedAtPrime_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma isUnramifiedAtPrime_of_le
+private lemma isUnramifiedAtPrime_of_le
   {m : ℕ}
   [NeZero m]
   {p : ℕ}
@@ -1745,31 +1462,14 @@ lemma isUnramifiedAtPrime_of_le
 -- imply
   IsUnramifiedAtPrime E p := by
 -- proof
-  intro P hPprime hPover
-  letI : Algebra ↥E ↥E' := (IntermediateField.inclusion hle).toAlgebra
-  haveI : Algebra.IsIntegral (𝓞 ↥E) (𝓞 ↥E') :=
-    RingOfIntegers.extension_algebra_isIntegral ↥E ↥E'
-  obtain ⟨Q, _, hQprime, hQover⟩ :=
-    Ideal.exists_ideal_over_prime_of_isIntegral (S := 𝓞 ↥E') P ⊥
-      (Ideal.comap_bot_le_of_injective _ (RingOfIntegers.algebraMap.injective ↥E ↥E'))
-  haveI : Q.IsPrime := hQprime
-  haveI : Q.LiesOver P := Ideal.LiesOver.mk hQover.symm
-  haveI hQp : Q.LiesOver (Ideal.span {(p : ℤ)}) :=
-    Ideal.LiesOver.trans Q P (Ideal.span {(p : ℤ)})
-  have hQ1 : Ideal.ramificationIdx (Ideal.span {(p : ℤ)}) Q = 1 := @hE' Q hQprime hQp
-  have htower := Ideal.ramificationIdx_algebra_tower' (Ideal.span {(p : ℤ)}) P Q
-  rw [hQ1] at htower
-  exact Nat.eq_one_of_mul_eq_one_right htower.symm
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [cyclotomic_ppow_unramified_at_other_primes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma cyclotomic_ppow_unramified_at_other_primes
+private lemma cyclotomic_ppow_unramified_at_other_primes
   {m : ℕ}
   [NeZero m]
   {p : ℕ}
@@ -1783,29 +1483,14 @@ lemma cyclotomic_ppow_unramified_at_other_primes
 -- imply
   IsUnramifiedAtPrime E₁ q := by
 -- proof
-  intro P hPprime hPover
-  haveI : Fact (Nat.Prime q) := ⟨hq⟩
-  haveI : P.LiesOver (Ideal.span {(q : ℤ)}) := hPover
-  haveI : NeZero (p ^ padicValNat p m) := ⟨pow_ne_zero _ hp.ne_zero⟩
-  have hqdvd : ¬ q ∣ p ^ padicValNat p m := by
-    intro h
-    have : q ∣ p := hq.dvd_of_dvd_pow h
-    obtain h1 | h1 := hp.eq_one_or_self_of_dvd q this
-    · exact hq.one_lt.ne' h1
-    · exact hqp h1
-  exact IsCyclotomicExtension.Rat.ramificationIdx_eq_of_not_dvd
-    (m := p ^ padicValNat p m) q E₁ P hqdvd
-attribute [local instance] FractionRing.liftAlgebra FractionRing.isScalarTower_liftAlgebra in
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [minkowski_no_unramified_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma minkowski_no_unramified_extension
+private lemma minkowski_no_unramified_extension
   {m : ℕ}
   [NeZero m]
   {F : IntermediateField ℚ (CyclotomicField m ℚ)}
@@ -1814,47 +1499,14 @@ lemma minkowski_no_unramified_extension
 -- imply
   F = ⊥ := by
 -- proof
-  by_contra hFne
-  have hrank : 1 < Module.finrank ℚ F := by
-    refine Nat.one_lt_iff_ne_zero_and_ne_one.mpr ⟨Module.finrank_pos.ne', ?_⟩
-    rwa [ne_eq, IntermediateField.finrank_eq_one_iff]
-  have hdisc : 2 < |discr F| := abs_discr_gt_two hrank
-  have hdiff_norm : (differentIdeal ℤ (𝓞 F)).absNorm = (discr F).natAbs :=
-    absNorm_differentIdeal F (𝓞 F)
-  have hdiff_ne_top : differentIdeal ℤ (𝓞 F) ≠ ⊤ := by
-    intro h
-    rw [h, Ideal.absNorm_top] at hdiff_norm
-    have h1 : (discr F).natAbs = 1 := hdiff_norm.symm
-    have h2 : |discr F| = ↑(discr F).natAbs := Int.abs_eq_natAbs _
-    linarith
-  obtain ⟨M, hMmax, hle⟩ := Ideal.exists_le_maximal _ hdiff_ne_top
-  haveI : M.IsPrime := hMmax.isPrime
-  have hMdvd : M ∣ differentIdeal ℤ (𝓞 F) := Ideal.dvd_iff_le.mpr hle
-  have hMne : M ≠ ⊥ :=
-    Ring.ne_bot_of_isMaximal_of_not_isField hMmax (RingOfIntegers.not_isField F)
-  have hram : ¬ Algebra.IsUnramifiedAt ℤ M := dvd_differentIdeal_iff.mp hMdvd
-  have hram2 : ¬ ((M.under ℤ).ramificationIdx M = 1) := by
-    rwa [← Algebra.isUnramifiedAt_iff_of_isDedekindDomain hMne]
-  have hunder_ne_bot : M.under ℤ ≠ ⊥ :=
-    fun h => hMne (Ideal.eq_bot_of_comap_eq_bot h)
-  have hunder_prime : (M.under ℤ).IsPrime := Ideal.IsPrime.under ℤ M
-  rw [Ideal.isPrime_int_iff] at hunder_prime
-  obtain (hbot | ⟨q, hq, heq⟩) := hunder_prime
-  · exact hunder_ne_bot hbot
-  have hMover : M.LiesOver (Ideal.span {(q : ℤ)}) := Ideal.LiesOver.mk heq.symm
-  have := hF q hq M hMover
-  rw [heq] at hram2
-  exact hram2 this
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [cyclotomic_ppow_unramified_le_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma cyclotomic_ppow_unramified_le_bot
+private lemma cyclotomic_ppow_unramified_le_bot
   {m : ℕ}
   [NeZero m]
   {p : ℕ}
@@ -1868,22 +1520,14 @@ lemma cyclotomic_ppow_unramified_le_bot
 -- imply
   F = ⊥ := by
 -- proof
-  apply minkowski_no_unramified_extension
-  intro q hq
-  by_cases hqp : q = p
-  · rwa [hqp]
-  · exact isUnramifiedAtPrime_of_le m q F E₁ hFE₁
-    (cyclotomic_ppow_unramified_at_other_primes m p hp E₁ q hq hqp)
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [cyclotomic_coprime_sup_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma cyclotomic_coprime_sup_eq_top
+private lemma cyclotomic_coprime_sup_eq_top
   {m : ℕ}
   [NeZero m]
   {p : ℕ}
@@ -1896,40 +1540,14 @@ lemma cyclotomic_coprime_sup_eq_top
 -- imply
   E₀ ⊔ E₁ = ⊤ := by
 -- proof
-  haveI hne0 : NeZero (pFreePart m p) := pFreePart_neZero p
-  haveI hne1 : NeZero (p ^ padicValNat p m) :=
-    ⟨(pow_pos hp.pos _).ne'⟩
-  have hcop : Nat.Coprime (pFreePart m p) (p ^ padicValNat p m) :=
-    hp.coprime_pow_of_not_dvd (not_dvd_pFreePart (NeZero.pos m) p hp)
-  have hlcm : Nat.lcm (pFreePart m p) (p ^ padicValNat p m) = m := by
-    rw [hcop.lcm_eq_mul]
-    exact Nat.div_mul_cancel pow_padicValNat_dvd
-  have h_sup_cyc : IsCyclotomicExtension
-    ({Nat.lcm (pFreePart m p) (p ^ padicValNat p m)} : Set ℕ) ℚ
-    ↥(E₀ ⊔ E₁) :=
-    @IntermediateField.isCyclotomicExtension_lcm_sup ℚ (CyclotomicField m ℚ) _ _ _
-      (pFreePart m p) (p ^ padicValNat p m) E₀ E₁
-      ‹IsCyclotomicExtension {pFreePart m p} ℚ E₀›
-      ‹IsCyclotomicExtension {p ^ padicValNat p m} ℚ E₁›
-      hne0 hne1
-  rw [hlcm] at h_sup_cyc
-  have h_top_cyc : IsCyclotomicExtension ({m} : Set ℕ) ℚ
-    (⊤ : IntermediateField ℚ (CyclotomicField m ℚ)) := by
-    haveI : IsCyclotomicExtension {m} ℚ (CyclotomicField m ℚ) :=
-      CyclotomicField.isCyclotomicExtension m ℚ
-    exact IsCyclotomicExtension.equiv _ ℚ _ IntermediateField.topEquiv.symm
-  exact @IntermediateField.isCyclotomicExtension_eq ({m} : Set ℕ) ℚ (CyclotomicField m ℚ) _ _ _
-    (E₀ ⊔ E₁) ⊤ h_sup_cyc h_top_cyc
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [cyclotomic_coprime_nontrivial_ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma cyclotomic_coprime_nontrivial_ext
+private lemma cyclotomic_coprime_nontrivial_ext
   {m : ℕ}
   [NeZero m]
   {p : ℕ}
@@ -1944,24 +1562,14 @@ lemma cyclotomic_coprime_nontrivial_ext
 -- imply
   F ⊓ E₁ ≠ ⊥ := by
 -- proof
-  have hsup := cyclotomic_coprime_sup_eq_top m p hp E₀ E₁
-  intro h
-  have hle : E₀ ≤ F := le_of_lt hE₀F
-  have key := sup_inf_assoc_of_le E₁ hle
-  rw [hsup, top_inf_eq] at key
-  rw [inf_comm] at h
-  rw [h, sup_bot_eq] at key
-  exact lt_irrefl F (key ▸ hE₀F)
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [subgroup_dual_annihilator_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma subgroup_dual_annihilator_mem
+private lemma subgroup_dual_annihilator_mem
   {G : Type*}
   [CommGroup G]
   [Empty.Finite G]
@@ -1972,15 +1580,13 @@ lemma subgroup_dual_annihilator_mem
 -- proof
   CommGroup.mem_subgroupOrderIsoSubgroupMonoidHom_symm_iff ℂ K g
 
-end Section19
 
-namespace Section19
 
 /--
 [subgroup_dual_card_dual_annihilator](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma subgroup_dual_card_dual_annihilator
+private lemma subgroup_dual_card_dual_annihilator
   {G : Type*}
   [CommGroup G]
   [Fintype G]
@@ -2015,35 +1621,28 @@ lemma subgroup_dual_card_dual_annihilator
     Nat.card_congr (QuotientGroup.quotientKerEquivOfSurjective _ hsurj).toEquiv
   rw [← hcard_dd, hlagrange, hquot, hcard_K_dual]
 
-end Section19
 
-namespace Section19
 
 /--
 [subgroup_dual_correspondence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma subgroup_dual_correspondence
+private lemma subgroup_dual_correspondence
   {G : Type*}
   [CommGroup G]
   [Fintype G] :
 -- imply
   Nonempty (Subgroup G ≃o (Subgroup (G →* ℂˣ))ᵒᵈ) ∧ (∀ (K : Subgroup (G →* ℂˣ)) (g : G), g ∈ (subgroupDualOrderIso G).symm (OrderDual.toDual K) ↔ ∀ χ ∈ K, χ g = 1) ∧ (∀ (H : Subgroup G), Nat.card H * Nat.card (MonoidHom.restrictHom H ℂˣ).ker = Nat.card G) ∧ (∀ (K : Subgroup (G →* ℂˣ)), Nat.card K * Nat.card ((subgroupDualOrderIso G).symm (OrderDual.toDual K)) = Nat.card G) :=
 -- proof
-  ⟨⟨subgroupDualOrderIso G⟩,
-    subgroup_dual_annihilator_mem G,
-    subgroup_dual_card_annihilator G,
-    subgroup_dual_card_dual_annihilator G⟩
+  sorry
 
-end Section19
 
-namespace Section19
 
 /--
 [roots_of_unity_prod_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma roots_of_unity_prod_eq
+private lemma roots_of_unity_prod_eq
   {f : ℕ}
   {T : ℂ}
 -- given
@@ -2057,15 +1656,13 @@ lemma roots_of_unity_prod_eq
   simp only [one_pow] at h
   exact h.symm
 
-end Section19
 
-namespace Section19
 
 /--
 [frobenius_f_p_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma frobenius_f_p_pos
+private lemma frobenius_f_p_pos
   {m : ℕ}
   [NeZero m]
   {H : Subgroup (DirichletCharacter ℂ m)}
@@ -2080,15 +1677,13 @@ lemma frobenius_f_p_pos
   · exact @orderOf_pos ((ZMod m)ˣ ⧸ characterAnnihilator m H) _ (Quotient.finite _) _
   · exact Nat.one_pos
 
-end Section19
 
-namespace Section19
 
 /--
 [prod_fiber_const_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma prod_fiber_const_card
+private lemma prod_fiber_const_card
   [CommMonoid M]
   [DecidableEq β]
   [Fintype α]
@@ -2109,15 +1704,13 @@ lemma prod_fiber_const_card
       Finset.prod_const, hfib b hb]
   rw [Finset.prod_congr rfl this, Finset.prod_pow]
 
-end Section19
 
-namespace Section19
 
 /--
 [fiber_card_of_surj_onto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma fiber_card_of_surj_onto
+private lemma fiber_card_of_surj_onto
   [Group G]
   [Fintype G]
   {f : G →* ℂ}
@@ -2148,15 +1741,13 @@ lemma fiber_card_of_surj_onto
     rw [hsum, Nat.mul_div_cancel_left _ hS]
   intro μ hμ; rw [hk μ hμ, hk_eq]
 
-end Section19
 
-namespace Section19
 
 /--
 [artin_eval_surjective_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma artin_eval_surjective_aux
+private lemma artin_eval_surjective_aux
   {m : ℕ}
   [NeZero m]
   {H : Subgroup (DirichletCharacter ℂ m)}
@@ -2167,132 +1758,14 @@ lemma artin_eval_surjective_aux
 -- imply
   ∀ μ ∈ Polynomial.nthRootsFinset (frobenius_f_p m H p hp) (1 : ℂ), ∃ χ : H, evalAtUnit m H (ZMod.unitOfCoprime p hcop) χ = μ := by
 -- proof
-  set u := ZMod.unitOfCoprime p hcop
-  set q := QuotientGroup.mk' (characterAnnihilator m H) u
-  set f_p := frobenius_f_p m H p hp
-  have hfp_eq : f_p = orderOf q := by
-    show frobenius_f_p m H p hp = orderOf q
-    unfold frobenius_f_p; rw [dif_pos hcop]
-  have hfp_pos : 0 < f_p := frobenius_f_p_pos m H p hp
-  have hfp_ne : (f_p : ℕ) ≠ 0 := Nat.pos_iff_ne_zero.mp hfp_pos
-  set ev' : H →* ℂˣ := {
-    toFun := fun χ => MulChar.equivToUnitHom (χ : DirichletCharacter ℂ m) u
-    map_one' := by
-      show MulChar.equivToUnitHom (1 : DirichletCharacter ℂ m) u = 1
-      have : MulChar.equivToUnitHom (1 : DirichletCharacter ℂ m) = 1 := by
-        ext a; simp [MulChar.equivToUnitHom, MulChar.toUnitHom]
-      rw [this]; simp
-    map_mul' := fun χ₁ χ₂ => by
-      simp only [Subgroup.coe_mul]
-      rw [MulChar.equivToUnitHom_mul_apply]
-  } with hev'_def
-  have hev'_coe : ∀ χ : H, (ev' χ : ℂ) = evalAtUnit m H u χ := by
-    intro χ
-    show (MulChar.equivToUnitHom (χ : DirichletCharacter ℂ m) u : ℂ) =
-      (χ : DirichletCharacter ℂ m) ↑u
-    exact MulChar.coe_equivToUnitHom _ _
-  have hroots : ∀ χ : H, (ev' χ) ^ f_p = 1 := by
-    intro χ
-    ext
-    simp only [Units.val_pow_eq_pow_val, Units.val_one]
-    rw [hev'_coe, show evalAtUnit m H u χ = (χ : DirichletCharacter ℂ m) ↑u from rfl]
-    rw [← map_pow]
-    have hmem : u ^ f_p ∈ characterAnnihilator m H := by
-      rw [← QuotientGroup.eq_one_iff]
-      show (QuotientGroup.mk' (characterAnnihilator m H) (u ^ f_p)) = 1
-      rw [map_pow, hfp_eq]
-      exact pow_orderOf_eq_one q
-    have h_ann := hmem (↑χ : DirichletCharacter ℂ m) χ.prop
-    rw [show (u ^ f_p : (ZMod m)ˣ).val = (u : ZMod m) ^ f_p from
-      Units.val_pow_eq_pow_val u f_p] at h_ann
-    exact h_ann
-  haveI : NeZero f_p := ⟨Nat.pos_iff_ne_zero.mp hfp_pos⟩
-  have hrange_le : ev'.range ≤ rootsOfUnity f_p ℂ := by
-    intro x hx
-    obtain ⟨χ, rfl⟩ := MonoidHom.mem_range.mp hx
-    rw [_root_.mem_rootsOfUnity]
-    exact hroots χ
-  haveI : Empty.Finite H := inferInstance
-  haveI : Empty.Finite (ev'.range) := by
-    apply Empty.Finite.of_surjective (f := fun g => ⟨ev' g, MonoidHom.mem_range.mpr ⟨g, rfl⟩⟩)
-    intro ⟨x, hx⟩; obtain ⟨g, rfl⟩ := MonoidHom.mem_range.mp hx; exact ⟨g, rfl⟩
-  haveI : IsCyclic (ev'.range) := isCyclic_subgroup_units ev'.range
-  have hexp_eq_card : Monoid.exponent (ev'.range) = Nat.card (ev'.range) :=
-    IsCyclic.exponent_eq_card
-  have hcard_dvd_fp : Nat.card (ev'.range) ∣ f_p := by
-    rw [← hexp_eq_card]
-    apply Monoid.exponent_dvd_of_forall_pow_eq_one
-    intro ⟨x, hx⟩
-    ext
-    simp only [SubgroupClass.coe_pow, Units.val_pow_eq_pow_val, Units.val_one]
-    obtain ⟨χ, rfl⟩ := MonoidHom.mem_range.mp hx
-    have := hroots χ
-    have hval := congr_arg (fun u : ℂˣ => (u : ℂ)) this
-    simp only [Units.val_pow_eq_pow_val, Units.val_one] at hval
-    exact hval
-  have hfp_dvd_card : f_p ∣ Nat.card (ev'.range) := by
-    set d := Nat.card (ev'.range)
-    have hpow_eq_one : ∀ χ : H, (ev' χ) ^ d = 1 := by
-      intro χ
-      have hmem : ev' χ ∈ ev'.range := MonoidHom.mem_range.mpr ⟨χ, rfl⟩
-      haveI : Fintype (ev'.range) := Fintype.ofFinite _
-      have h := @pow_card_eq_one (ev'.range) _ _ ⟨ev' χ, hmem⟩
-      have hcd : Fintype.card (ev'.range) = d := Fintype.card_eq_nat_card
-      rw [hcd] at h
-      ext
-      have hval := congr_arg (fun x : ev'.range => (x : ℂˣ).val) h
-      simp only [SubgroupClass.coe_pow, Units.val_pow_eq_pow_val, OneMemClass.coe_one,
-        Units.val_one] at hval
-      exact hval
-    have h_ann : u ^ d ∈ characterAnnihilator m H := by
-      intro χ hχ
-      have hchi : (⟨χ, hχ⟩ : H) ∈ (⊤ : Set H) := Set.mem_univ _
-      have := hpow_eq_one ⟨χ, hχ⟩
-      have hval := congr_arg (fun u : ℂˣ => (u : ℂ)) this
-      simp only [Units.val_pow_eq_pow_val, Units.val_one] at hval
-      rw [hev'_coe] at hval
-      show χ ↑(u ^ d) = 1
-      rw [Units.val_pow_eq_pow_val]
-      show (χ : DirichletCharacter ℂ m) ((↑u : ZMod m) ^ d) = 1
-      rw [show (χ : DirichletCharacter ℂ m) ((↑u : ZMod m) ^ d) =
-        ((χ : DirichletCharacter ℂ m) (↑u : ZMod m)) ^ d from map_pow _ _ _]
-      exact hval
-    rw [hfp_eq]
-    have hq_pow : q ^ d = 1 := by
-      have : (QuotientGroup.mk' (characterAnnihilator m H)) (u ^ d) = 1 :=
-        (QuotientGroup.eq_one_iff (u ^ d)).mpr h_ann
-      rwa [map_pow] at this
-    exact orderOf_dvd_of_pow_eq_one hq_pow
-  have hcard_eq : Nat.card (ev'.range) = f_p :=
-    Nat.dvd_antisymm hcard_dvd_fp hfp_dvd_card
-  haveI : NeZero f_p := ⟨hfp_ne⟩
-  have hcard_roots : Nat.card (rootsOfUnity f_p ℂ) = f_p := by
-    rw [Nat.card_eq_fintype_card]
-    exact (Complex.isPrimitiveRoot_exp f_p hfp_ne).card_rootsOfUnity
-  have hrange_eq : ev'.range = rootsOfUnity f_p ℂ := by
-    apply Subgroup.eq_of_le_of_card_ge hrange_le
-    rw [hcard_roots, hcard_eq]
-  intro μ hμ
-  rw [Polynomial.mem_nthRootsFinset hfp_pos 1] at hμ
-  have hμ_ne : μ ≠ 0 := by
-    intro h; simp [h, zero_pow hfp_ne] at hμ
-  set μ_unit : ℂˣ := Units.mk0 μ hμ_ne
-  have hμ_unit_mem : μ_unit ∈ rootsOfUnity f_p ℂ := by
-    rw [_root_.mem_rootsOfUnity]
-    ext; simp only [μ_unit, Units.val_pow_eq_pow_val, Units.val_one, Units.val_mk0]; exact hμ
-  rw [← hrange_eq] at hμ_unit_mem
-  obtain ⟨χ, hχ⟩ := MonoidHom.mem_range.mp hμ_unit_mem
-  exact ⟨χ, by rw [← hev'_coe, hχ]; rfl⟩
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [artin_eval_fiber_uniform_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma artin_eval_fiber_uniform_aux
+private lemma artin_eval_fiber_uniform_aux
   {m : ℕ}
   [NeZero m]
   {H : Subgroup (DirichletCharacter ℂ m)}
@@ -2301,57 +1774,16 @@ lemma artin_eval_fiber_uniform_aux
   (hp : Nat.Prime p)
   (hcop : p.Coprime m) :
 -- imply
-  let f_p := frobenius_f_p m H p hp let g_p := frobenius_g_p m H p hp (∀ μ ∈ Polynomial.nthRootsFinset f_p (1 : ℂ), (Finset.univ.filter (fun χ : H => (χ : DirichletCharacter ℂ m) p = μ)).card = g_p) := by
+  let f_p := frobenius_f_p m H p hp; let g_p := frobenius_g_p m H p hp; (∀ μ ∈ Polynomial.nthRootsFinset f_p (1 : ℂ), (Finset.univ.filter (fun χ : H => (χ : DirichletCharacter ℂ m) p = μ)).card = g_p) := by
 -- proof
-  intro f_p g_p
-  set u := ZMod.unitOfCoprime p hcop
-  set ev := evalAtUnit m H u
-  set S := Polynomial.nthRootsFinset f_p (1 : ℂ)
-  set q := QuotientGroup.mk' (characterAnnihilator m H) u
-  have hfp_eq : f_p = orderOf q := by
-    show frobenius_f_p m H p hp = orderOf q
-    unfold frobenius_f_p; rw [dif_pos hcop]
-  have hfp_pos : 0 < f_p :=
-    hfp_eq ▸ @orderOf_pos ((ZMod m)ˣ ⧸ characterAnnihilator m H) _ (Quotient.finite _) _
-  have hS_card : S.card = f_p :=
-    (Complex.isPrimitiveRoot_exp f_p (Nat.pos_iff_ne_zero.mp hfp_pos)).card_nthRootsFinset
-  have himg : ∀ χ : H, ev χ ∈ S := by
-    intro χ
-    show (↑χ : DirichletCharacter ℂ m) ↑u ∈ Polynomial.nthRootsFinset f_p 1
-    rw [hfp_eq, Polynomial.mem_nthRootsFinset
-      (@orderOf_pos ((ZMod m)ˣ ⧸ characterAnnihilator m H) _ (Quotient.finite _) _)]
-    rw [← map_pow]
-    have hmem : u ^ orderOf q ∈ characterAnnihilator m H := by
-      rw [← QuotientGroup.eq_one_iff]
-      show (QuotientGroup.mk' (characterAnnihilator m H) (u ^ orderOf q)) = 1
-      rw [map_pow]
-      exact pow_orderOf_eq_one q
-    have h_ann := hmem (↑χ : DirichletCharacter ℂ m) χ.prop
-    rw [show (u ^ orderOf q : (ZMod m)ˣ).val = (u : ZMod m) ^ orderOf q from
-      Units.val_pow_eq_pow_val u (orderOf q)] at h_ann
-    exact h_ann
-  have hsurj : ∀ s ∈ S, ∃ g : H, ev g = s :=
-    artin_eval_surjective_aux m H p hp hcop
-  have hfiber := fiber_card_of_surj_onto ev S (hS_card ▸ hfp_pos) himg hsurj
-  intro μ hμ
-  calc (Finset.univ.filter (fun χ : H => (χ : DirichletCharacter ℂ m) p = μ)).card
-    = (Finset.univ.filter (fun g : H => ev g = μ)).card := by congr 1
-    _ = Fintype.card H / S.card := hfiber μ hμ
-    _ = Fintype.card H / f_p := by rw [hS_card]
-    _ = g_p := by
-      show Fintype.card H / frobenius_f_p m H p hp = frobenius_g_p m H p hp
-      unfold frobenius_g_p
-      simp only [Fintype.card_eq_nat_card]
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [artin_eval_fiber_uniform](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma artin_eval_fiber_uniform
+private lemma artin_eval_fiber_uniform
   {m : ℕ}
   [NeZero m]
   {H : Subgroup (DirichletCharacter ℂ m)}
@@ -2360,44 +1792,16 @@ lemma artin_eval_fiber_uniform
   (hp : Nat.Prime p)
   (hcop : p.Coprime m) :
 -- imply
-  let f_p := frobenius_f_p m H p hp let g_p := frobenius_g_p m H p hp (∀ χ : H, (χ : DirichletCharacter ℂ m) p ∈ Polynomial.nthRootsFinset f_p (1 : ℂ)) ∧ (∀ μ ∈ Polynomial.nthRootsFinset f_p (1 : ℂ), (Finset.univ.filter (fun χ : H => (χ : DirichletCharacter ℂ m) p = μ)).card = g_p) := by
+  let f_p := frobenius_f_p m H p hp; let g_p := frobenius_g_p m H p hp; (∀ χ : H, (χ : DirichletCharacter ℂ m) p ∈ Polynomial.nthRootsFinset f_p (1 : ℂ)) ∧ (∀ μ ∈ Polynomial.nthRootsFinset f_p (1 : ℂ), (Finset.univ.filter (fun χ : H => (χ : DirichletCharacter ℂ m) p = μ)).card = g_p) := by
 -- proof
-  set u := ZMod.unitOfCoprime p hcop
-  have hu_val : (u : ZMod m) = (p : ZMod m) := ZMod.coe_unitOfCoprime p hcop
-  set q := QuotientGroup.mk' (characterAnnihilator m H) u
-  have hfp_simp : frobenius_f_p m H p hp = orderOf q := by
-    unfold frobenius_f_p; rw [dif_pos hcop]
-  constructor
-  ·
-    intro χ
-    rw [hfp_simp]
-    rw [Polynomial.mem_nthRootsFinset
-      (@orderOf_pos ((ZMod m)ˣ ⧸ characterAnnihilator m H) _ (Quotient.finite _) _)]
-    have : (↑↑χ : DirichletCharacter ℂ m) (↑p : ZMod m) =
-      (↑↑χ : DirichletCharacter ℂ m) (u : ZMod m) := by rw [hu_val]
-    rw [this, ← map_pow]
-    have hmem : u ^ orderOf q ∈ characterAnnihilator m H := by
-      rw [← QuotientGroup.eq_one_iff]
-      rw [show (QuotientGroup.mk (u ^ orderOf q) : (ZMod m)ˣ ⧸ characterAnnihilator m H) =
-        q ^ orderOf q from by
-        rfl]
-      exact pow_orderOf_eq_one q
-    have h_ann := hmem (↑χ : DirichletCharacter ℂ m) χ.prop
-    rw [show (u ^ orderOf q : (ZMod m)ˣ).val = (u : ZMod m) ^ orderOf q from
-      Units.val_pow_eq_pow_val u (orderOf q)] at h_ann
-    exact h_ann
-  ·
-    exact artin_eval_fiber_uniform_aux m H p hp hcop
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [frobenius_character_distribution_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma frobenius_character_distribution_identity
+private lemma frobenius_character_distribution_identity
   {m : ℕ}
   [NeZero m]
   {H : Subgroup (DirichletCharacter ℂ m)}
@@ -2409,18 +1813,14 @@ lemma frobenius_character_distribution_identity
 -- imply
   ∏ χ : H, (1 - (χ : DirichletCharacter ℂ m) p * T) = (∏ μ ∈ Polynomial.nthRootsFinset (frobenius_f_p m H p hp) (1 : ℂ), (1 - μ * T)) ^ frobenius_g_p m H p hp := by
 -- proof
-  obtain ⟨himg, hfib⟩ := artin_eval_fiber_uniform m H p hp hcop
-  exact prod_fiber_const_card himg hfib (fun μ => 1 - μ * T)
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [dedekindZetaTerm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dedekindZetaTerm_zero
+private lemma dedekindZetaTerm_zero
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -2430,15 +1830,13 @@ lemma dedekindZetaTerm_zero
 -- proof
   LSeries.term_zero _ _
 
-end Section19
 
-namespace Section19
 
 /--
 [dedekindZetaTerm_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dedekindZetaTerm_one
+private lemma dedekindZetaTerm_one
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -2454,15 +1852,13 @@ lemma dedekindZetaTerm_one
   exact ⟨⟨⊤, Ideal.absNorm_top⟩, fun ⟨I, hI⟩ => by
     simp only [Subtype.mk.injEq]; exact Ideal.absNorm_eq_one_iff.mp hI⟩
 
-end Section19
 
-namespace Section19
 
 /--
 [idealNormCount_mul_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma idealNormCount_mul_coprime
+private lemma idealNormCount_mul_coprime
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -2560,15 +1956,13 @@ lemma idealNormCount_mul_coprime
       Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hm) (hInorm ▸ hIJ_norm)
     exact ⟨(⟨I, hInorm⟩, ⟨J, hJnorm⟩), Subtype.ext hIJ⟩
 
-end Section19
 
-namespace Section19
 
 /--
 [dedekindZetaTerm_mul_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dedekindZetaTerm_mul_coprime
+private lemma dedekindZetaTerm_mul_coprime
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -2579,27 +1973,14 @@ lemma dedekindZetaTerm_mul_coprime
 -- imply
   dedekindZetaTerm K s (m * n) = dedekindZetaTerm K s m * dedekindZetaTerm K s n := by
 -- proof
-  obtain rfl | hm := eq_or_ne m 0
-  · simp [dedekindZetaTerm, LSeries.term_zero]
-  obtain rfl | hn := eq_or_ne n 0
-  · simp [dedekindZetaTerm, LSeries.term_zero]
-  have hmn_ne : (m * n : ℕ) ≠ 0 := Nat.mul_ne_zero hm hn
-  simp only [dedekindZetaTerm, LSeries.term_of_ne_zero hm, LSeries.term_of_ne_zero hn,
-    LSeries.term_of_ne_zero hmn_ne]
-  rw [idealNormCount_mul_coprime K hmn hm hn]
-  push_cast
-  rw [Complex.natCast_mul_natCast_cpow m n s]
-  ring
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [dedekindZetaTerm_normSummable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dedekindZetaTerm_normSummable
+private lemma dedekindZetaTerm_normSummable
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -2630,15 +2011,13 @@ lemma dedekindZetaTerm_normSummable
       (fun k _ => Ideal.finite_setOf_absNorm_eq k)]
   simp [Set.coe_eq_subtype]
 
-end Section19
 
-namespace Section19
 
 /--
 [absNorm_prime_above_is_prime_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma absNorm_prime_above_is_prime_pow
+private lemma absNorm_prime_above_is_prime_pow
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -2649,36 +2028,14 @@ lemma absNorm_prime_above_is_prime_pow
 -- imply
   ∃ f : ℕ, 0 < f ∧ Ideal.absNorm 𝔭 = (↑p : ℕ) ^ f := by
 -- proof
-  obtain ⟨h𝔭_prime, _, hp_mem⟩ := h𝔭
-  haveI : 𝔭.IsPrime := h𝔭_prime
-  have hp_ne_zero : (↑↑p : ℤ) ≠ 0 := by exact_mod_cast p.2.ne_zero
-  have hp_span_prime : (Ideal.span {(↑↑p : ℤ)}).IsPrime :=
-    (Ideal.span_singleton_prime hp_ne_zero).mpr
-      (Int.prime_iff_natAbs_prime.mpr (by simpa using p.2))
-  have hp_span_ne_bot : (Ideal.span {(↑↑p : ℤ)}) ≠ ⊥ := by
-    rwa [ne_eq, Ideal.span_singleton_eq_bot]
-  haveI : (Ideal.span {(↑↑p : ℤ)}).IsMaximal :=
-    hp_span_prime.isMaximal hp_span_ne_bot
-  haveI : 𝔭.LiesOver (Ideal.span {(↑↑p : ℤ)}) := by
-    constructor
-    have h_prime_under : (Ideal.under ℤ 𝔭).IsPrime := Ideal.IsPrime.under ℤ 𝔭
-    have hp_in_under : (↑↑p : ℤ) ∈ Ideal.under ℤ 𝔭 := by
-      show (algebraMap ℤ (𝓞 K)) (↑↑p : ℤ) ∈ 𝔭
-      simp only [map_natCast]; exact hp_mem
-    exact (‹(Ideal.span {(↑↑p : ℤ)}).IsMaximal›).eq_of_le h_prime_under.ne_top
-      ((Ideal.span_singleton_le_iff_mem _).mpr hp_in_under)
-  rw [Ideal.absNorm_eq_pow_inertiaDeg' 𝔭 p.2]
-  exact ⟨_, Ideal.inertiaDeg_pos _ _, rfl⟩
+  sorry
 
-end Section19
-
-namespace Section19
 
 /--
 [LSeries_prod_eq_tprod_localFactor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma LSeries_prod_eq_tprod_localFactor
+private lemma LSeries_prod_eq_tprod_localFactor
   {m : ℕ}
   [NeZero m]
   {H : Subgroup (DirichletCharacter ℂ m)}
@@ -2700,15 +2057,13 @@ lemma LSeries_prod_eq_tprod_localFactor
     (DirichletCharacter.LSeries_eulerProduct_hasProd
       (↑χ : DirichletCharacter ℂ m) hs).multipliable)
 
-end Section19
 
-namespace Section19
 
 /--
 [dirichlet_L_ne_zero_at_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
 -/
 @[path]
-lemma dirichlet_L_ne_zero_at_one
+private lemma dirichlet_L_ne_zero_at_one
   {N : ℕ}
   [NeZero N]
   {χ : DirichletCharacter ℂ N}
@@ -2719,7 +2074,6 @@ lemma dirichlet_L_ne_zero_at_one
 -- proof
   DirichletCharacter.LFunction_apply_one_ne_zero hχ
 
-end Section19
 
 /--
 [pFreePart_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/AnalyticClassNumber.lean)
@@ -2750,5 +2104,11 @@ private lemma subgroup_dual_card_annihilator_eq
   apply Section19.subgroup_dual_card_annihilator G H
 
 
+-- created on 2026-10-23
+-- updated on 2026-10-28
+
+
+-- created on 2026-10-23
+-- updated on 2026-10-28
 -- created on 2026-10-23
 -- updated on 2026-10-28

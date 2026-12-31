@@ -24,7 +24,7 @@ def Tensor.permute (X : Tensor α s) (i : Fin s.length) (d : ℤ) : Tensor α (s
         ⟨cast (by simp_all) ((X.data.splitAt i).map fun data => ((⟨data⟩ : Tensor α (s.drop i)).permuteHead (d + 2)).data).flatten⟩
   | .negSucc d =>
     if h : i.val = s.length - 1 then
-      have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h d.succ
+      have := Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 h d.succ
       cast (by simp_all [NegSucc.eq.NegAdd_1]) (X.permuteTail (d + 2))
     else
       have h1 := ProdPermute__Neg.eq.MulProd_ProdDrop i d.succ
@@ -49,7 +49,7 @@ def NDArray.permute (X : NDArray α s) (i : Fin s.length) (d : ℤ) : NDArray α
           (row.permuteHead (d + 2)).data).flatten⟩
   | .negSucc d =>
     if h : i.val = s.length - 1 then
-      have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h d.succ
+      have := Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 h d.succ
       cast (by simp_all [NegSucc.eq.NegAdd_1]) (X.permuteTail (d + 2))
     else
       have h1 := ProdPermute__Neg.eq.MulProd_ProdDrop i d.succ

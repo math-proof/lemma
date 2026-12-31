@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.AlgebraicGeometryI.code.HypersurfaceDim
 open Ideal Polynomial
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [maximal_height_eq_of_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/HypersurfaceDim.lean)
 -/
 @[path]
-lemma maximal_height_eq_of_field
+private lemma maximal_height_eq_of_field
   {k : Type*}
   [Field k] :
 -- imply
@@ -39,7 +42,7 @@ lemma maximal_height_eq_of_field
 [hypersurface_dim_n_minus_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/HypersurfaceDim.lean)
 -/
 @[path]
-lemma hypersurface_dim_n_minus_one
+private lemma hypersurface_dim_n_minus_one
   {k : Type*}
   [Field k]
   {n : Nat}
@@ -55,7 +58,7 @@ lemma hypersurface_dim_n_minus_one
   have hfM' : f ∈ M := hfM (subset_span (Set.mem_singleton f))
   have hf_nzd : f ∈ nonZeroDivisors (MvPolynomial (Fin n) k) :=
     mem_nonZeroDivisors_of_ne_zero hf0
-  have hM_height : M.height = ↑n := maximal_height_eq_of_field k n M hMmax
+  have hM_height : M.height = ↑n := maximal_height_eq_of_field n M hMmax
   have hdim : ringKrullDim (MvPolynomial (Fin n) k) = ↑n := by
     rw [MvPolynomial.ringKrullDim_of_isNoetherianRing]; simp
   haveI : M.IsPrime := hMmax.isPrime

@@ -1,5 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+
+
 open IntermediateField
 
 
@@ -7,7 +9,7 @@ open IntermediateField
 [function_field_generators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/FunctionFieldGenerators.lean)
 -/
 @[path]
-lemma function_field_generators
+private lemma function_field_generators
   {k F : Type*}
   [Field k]
   [Field F]
@@ -35,7 +37,8 @@ lemma function_field_generators
     simp only [t, Set.range_comp, Equiv.range_eq_univ, Set.image_univ]
     exact Subtype.range_coe
   have h_alg : Algebra.IsAlgebraic (adjoin k (Set.range t)) F := by
-    rwa [ht_range, ← h_range]
+    rw [ht_range]
+    exact hs_sep.isAlgebraic
   haveI : Algebra.EssFiniteType (adjoin k (Set.range t)) F := by
     rw [ht_range]; exact Algebra.EssFiniteType.of_comp k _ _
   haveI : FiniteDimensional (adjoin k (Set.range t)) F :=
@@ -51,4 +54,8 @@ lemma function_field_generators
   ext x; simp [restrictScalars]
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

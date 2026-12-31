@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc73sublattice.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc73sublattice.Part5
+import all Def.StatisticalMechanics.Code.Walls.bc74disjointforest
+import all Def.StatisticalMechanics.Code.Walls.bc75spanningtree.Part3
+import all Def.StatisticalMechanics.Code.Walls.bc75spanningtree.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc74disjointforest.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.OpenSpanningForestClose.Part4
@@ -84,6 +89,7 @@ theorem bc75_emptyFiber_box_adj (ω : ConfigSpace (Sym2 (Site d))) (L R : ℕ)
   have hne : z₀ ≠ z₁ := (openSubgraph d ω).ne_of_adj hopen
   
   change (bc75_fiberQuot ω L R c).Adj z₀ z₁
+  rw [bc75_fiberQuot_adj_iff]
   exact ⟨hne, z₀, z₁, bc75_emptyFiber_collapse_id ω L R c hempty z₀,
     bc75_emptyFiber_collapse_id ω L R c hempty z₁, hopen⟩
 

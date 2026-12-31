@@ -1,4 +1,4 @@
-import Lemma.Int.FDiv.eq.Zero.of.Lt_0.IccAdd_1'0
+import Lemma.Int.EqFDiv.In_IccAdd_10.Lt_0
 open Nat Int
 
 
@@ -16,7 +16,7 @@ private lemma main
   rw [Add.comm]
   apply Eq_Add.of.EqSub
   rw [Sub.eq.Zero]
-  have := FDiv.eq.Zero.of.Lt_0.IccAdd_1'0 h₀ h₁
+  have := EqFDiv.In_IccAdd_10.Lt_0 h₀ h₁
   rw [this]
   simp
 

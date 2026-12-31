@@ -1,4 +1,11 @@
 module
+import all Def.Combinatorics.Young.Definitions.Part2
+import all Def.Combinatorics.Young.Definitions.Part3
+import all Def.Combinatorics.Young.Definitions.Part4
+import all Def.Combinatorics.Young.Definitions.Part5
+import all Def.Combinatorics.Young.Definitions.Part6
+import all Def.Combinatorics.Young.Definitions.Part7
+import all Def.Combinatorics.Young.Definitions.Part8
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.Combinatorics.Young.Definitions.Part8
@@ -105,7 +112,7 @@ theorem permAction_inv (σ : Equiv.Perm (Fin N)) (f : P K N) :
 /-- The permutation action equals the automorphism applied to the polynomial.
     Label: prop.sf.SN-acts-by-alg-auts -/
 theorem permAction_eq_permAutomorphism (σ : Equiv.Perm (Fin N)) (f : P K N) :
-    σ •ₚ f = permAutomorphism σ f := rfl
+    σ •ₚ f = permAutomorphism σ f := by rfl
 
 /-- The permutation automorphism preserves zero.
     Label: prop.sf.SN-acts-by-alg-auts -/

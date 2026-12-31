@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc89genuinetrifae
+import all Def.StatisticalMechanics.Code.Walls.bc95forestdensity.Part2
+import all Def.StatisticalMechanics.Code.Percolation.MengerCorridors
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc95forestdensity.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bc87prune

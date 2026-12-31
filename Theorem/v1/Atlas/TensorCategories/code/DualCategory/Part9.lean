@@ -19,7 +19,11 @@ public import Mathlib.CategoryTheory.Simple
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon_
-public import Structure.v1.Atlas.TensorCategories.code.DualCategory.Part3
+public import Def.v1.Atlas.TensorCategories.code.DualCategory.Part10
+public import Structure.CategoryTheory.DualCatObj.LeftModObj.OTimes.EqGgGgInv_One.GgEqGg_ActMul
+public import Structure.CategoryTheory.DualCatObj.RightModObj.OTimes.EqGgGgInvΡ.GgEqGgGgInv_Act
+public import Structure.CategoryTheory.DrinfeldCenterHalfBraidingObj.Type.All.All_GgEqGg_HomHalfBraiding.All_GgGgGg_Inv_HomHalfBraiding
+public import Structure.CategoryTheory.DrinfeldCenterHalfBraidingHom.X.All_GgEqGg_HomHalfBraiding
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 800000
 

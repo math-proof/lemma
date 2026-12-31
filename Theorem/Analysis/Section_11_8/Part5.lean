@@ -2,7 +2,10 @@ module
 public import Mathlib
 public import Mathlib.Topology.Instances.Irrational
 public import Theorem.Analysis.Section_11_6
-public import Abbrev.Analysis.Section_11_8.Part5
+public import Theorem.Analysis.Section_11_8.Part4
+public import Abbrev.Chapter11.Real.Real
+public import Abbrev.Chapter11.PartitionIcc13
+public import Abbrev.PiecewiseConstantOn.Real.FunctionRealS.BoundedInterval.FunctionRealS
 set_option doc.verso.suggestions false
 
 

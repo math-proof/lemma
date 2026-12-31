@@ -19,7 +19,7 @@ private lemma main
   {word : List B}
   {j : ℕ}
 -- given
-  (hred : cs.IsReduced word) :
+  (h₀ : cs.IsReduced word) :
 -- imply
   cs.IsReduced (word.drop j) := by
 -- proof
@@ -33,8 +33,8 @@ private lemma main
     rw [hprod]; exact cs.length_mul_le _ _
   have hlen : word.length = (word.take j).length + (word.drop j).length := by
     rw [← List.length_append, List.take_append_drop]
-  rw [hred] at hcat; omega
+  rw [h₀] at hcat; omega
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2026-12-31

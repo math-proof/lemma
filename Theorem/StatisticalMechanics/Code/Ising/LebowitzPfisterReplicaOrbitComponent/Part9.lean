@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part8
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaComponentReflection
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part17
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part8
@@ -456,7 +461,7 @@ theorem lpReplicaPartialReflect_rowComponent_ghost_disconn
     obtain ⟨x, hxc, hxg0⟩ := hdg0
     have hx : x = (lpReplicaCurrentGhost1 : LPReplicaCurrentVertex V) := by
       apply lpReplicaCurrentReflect.injective
-      simpa [lpReplicaCurrentGhost1] using hxg0
+      simpa [lpReplicaCurrentGhost0, lpReplicaCurrentGhost1] using hxg0
     subst x
     change c ∈ edgeComponent e K lpReplicaCurrentGhost0 at hcP
     rw [edgeComponent, Finset.mem_filter] at hcP

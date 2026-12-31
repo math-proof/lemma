@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.TwoReplica.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
 public import Theorem.StatisticalMechanics.Code.Sharpness.GhostCurrentRep
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part2

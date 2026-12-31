@@ -38,7 +38,7 @@ private lemma main
       apply SEq.of.Eq
       rw [PermuteHeadMap.eq.MapPermuteHead]
       rw [MapCast.eq.Cast_Map.of.Eq]
-      rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+      rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
     ·
       omega
     ·
@@ -86,7 +86,7 @@ private lemma ndarray
       apply SEq.of.Eq
       rw [PermuteHeadMap.eq.MapPermuteHead.ndarray]
       rw [MapCast.eq.Cast_Map.of.Eq.ndarray]
-      rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+      rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
     ·
       omega
     ·

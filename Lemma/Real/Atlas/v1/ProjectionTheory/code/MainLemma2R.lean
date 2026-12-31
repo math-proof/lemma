@@ -10,13 +10,16 @@ open MeasureTheory Metric Set Finset ProjectionTheory
 open scoped Classical InnerProductSpace
 
 
-namespace ProjectionTheory
+open ProjectionTheory
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [l2_norm_bilinear_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2R.lean)
 -/
 @[path]
-lemma l2_norm_bilinear_expansion
+private lemma l2_norm_bilinear_expansion
   {ι : Type}
   [Fintype ι]
   {φ : ι → EuclideanSpace ℝ (Fin 2) → ℝ}
@@ -34,15 +37,12 @@ lemma l2_norm_bilinear_expansion
   congr 1; ext i
   rw [integral_finset_sum _ (fun j _ => hφ i j)]
 
-end ProjectionTheory
-
-namespace ProjectionTheory
 
 /--
 [tube_inner_product_multiplicity_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2R.lean)
 -/
 @[path]
-lemma tube_inner_product_multiplicity_bound
+private lemma tube_inner_product_multiplicity_bound
   {S : TubeCollection}
   {r : ℝ}
   {φ : S.ι → EuclideanSpace ℝ (Fin 2) → ℝ}
@@ -85,15 +85,12 @@ lemma tube_inner_product_multiplicity_bound
       · exact_mod_cast hφ_sparse i
       · exact hRr
 
-end ProjectionTheory
-
-namespace ProjectionTheory
 
 /--
 [per_scale_l2_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2R.lean)
 -/
 @[path]
-lemma per_scale_l2_bound
+private lemma per_scale_l2_bound
   {S : TubeCollection}
   {r : ℝ}
   {f_r : EuclideanSpace ℝ (Fin 2) → ℝ}
@@ -107,8 +104,9 @@ lemma per_scale_l2_bound
   obtain ⟨φ, _, hφ_prod_int, hφ_freq, hφ_sum, hφ_inner, hφ_sparse⟩ := h_tube_decomp
   have h_expand : ∫ x, (f_r x) ^ 2 = ∑ i : S.ι, ∑ j : S.ι, ∫ x, φ i x * φ j x := by
     conv_lhs => rw [show f_r = fun x => ∑ i : S.ι, φ i x from funext hφ_sum]
-    exact l2_norm_bilinear_expansion φ hφ_prod_int
-  have h_ortho := tube_inner_product_multiplicity_bound S r hr_scale φ hφ_freq hφ_inner hφ_sparse
+    exact l2_norm_bilinear_expansion (φ := φ) hφ_prod_int
+  have h_ortho := tube_inner_product_multiplicity_bound (S := S) (r := r) (φ := φ)
+    hr_scale hφ_freq hφ_inner hφ_sparse
   rw [h_expand]
   calc ∑ i : S.ι, ∑ j : S.ι, ∫ x, φ i x * φ j x
     ≤ ∑ i : S.ι, ∑ j : S.ι, |∫ x, φ i x * φ j x| := (by
@@ -121,15 +119,12 @@ lemma per_scale_l2_bound
     _ = (Fintype.card S.ι : ℝ) * (S.multiplicity r : ℝ) * (S.R / r) := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
 
-end ProjectionTheory
-
-namespace ProjectionTheory
 
 /--
 [abs_integral_mul_le_of_sq_integral_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2R.lean)
 -/
 @[path]
-lemma abs_integral_mul_le_of_sq_integral_le
+private lemma abs_integral_mul_le_of_sq_integral_le
   [MeasurableSpace α]
   {μ : MeasureTheory.Measure α}
   {f g : α → ℝ}
@@ -161,15 +156,12 @@ lemma abs_integral_mul_le_of_sq_integral_le
     linarith
   linarith
 
-end ProjectionTheory
-
-namespace ProjectionTheory
 
 /--
 [self_norm_from_amplitude](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/MainLemma2R.lean)
 -/
 @[path]
-lemma self_norm_from_amplitude
+private lemma self_norm_from_amplitude
   {ι : Type}
   [Fintype ι]
   {φ : ι → EuclideanSpace ℝ (Fin 2) → ℝ}
@@ -184,15 +176,12 @@ lemma self_norm_from_amplitude
   ∀ i, ∫ x, (φ i x) ^ 2 ≤ R / r := by
 -- proof
   intro i
-  calc ∫ x, (φ i x) ^ 2 ≤ ∫ x, g i x := by
-    apply integral_mono (hφ_sq_int i) (hg_int i)
-    intro x; exact h_pw i x
+  calc ∫ x, (φ i x) ^ 2 ≤ ∫ x, g i x :=
+      integral_mono (hφ_sq_int i) (hg_int i) (h_pw i)
     _ ≤ R / r := h_integral_bound i
 -- Angular Fourier disjointness: if the directions of tubes $i, j$ make a large enough
 -- angle (so $|\langle d_i, d_j\rangle| < 1 - (r/R)^2/2$), then the Fourier supports of
 -- their pieces $\varphi_i$ and $\varphi_j$ are disjoint.
-end ProjectionTheory
-
 
 
 -- created on 2026-10-23

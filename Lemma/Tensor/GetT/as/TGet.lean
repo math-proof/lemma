@@ -36,7 +36,7 @@ private lemma main
     rw [Swap.eq.PermutePermute.of.Lt.GtLength]
     ·
       simp
-      repeat rw [Permute.of.Eq.Val.Eq]
+      repeat rw [Permute.Eq.EqValS.Eq]
       ·
         rfl
       ·
@@ -99,7 +99,7 @@ private lemma main
           rw [Swap.eq.PermutePermute.of.Lt.GtLength]
           ·
             simp [bz', args, args', bz'1]
-            repeat rw [Permute.of.Eq.Val.Eq]
+            repeat rw [Permute.Eq.EqValS.Eq]
             ·
               rfl
             ·
@@ -164,7 +164,7 @@ private lemma main
         rw [Swap.eq.PermutePermute.of.Lt.GtLength]
         ·
           simp [bz', args, args', bz'1]
-          repeat rw [Permute.of.Eq.Val.Eq]
+          repeat rw [Permute.Eq.EqValS.Eq]
           ·
             rfl
           ·
@@ -201,7 +201,7 @@ private lemma ndarray
     rw [Swap.eq.PermutePermute.of.Lt.GtLength]
     ·
       simp
-      repeat rw [Permute.of.Eq.Val.Eq]
+      repeat rw [Permute.Eq.EqValS.Eq]
       ·
         rfl
       ·
@@ -263,7 +263,7 @@ private lemma ndarray
           rw [Swap.eq.PermutePermute.of.Lt.GtLength]
           ·
             simp [bz', args, args', bz'1]
-            repeat rw [Permute.of.Eq.Val.Eq]
+            repeat rw [Permute.Eq.EqValS.Eq]
             ·
               rfl
             ·
@@ -329,7 +329,7 @@ private lemma ndarray
         rw [Swap.eq.PermutePermute.of.Lt.GtLength]
         ·
           simp [bz', args, args', bz'1]
-          repeat rw [Permute.of.Eq.Val.Eq]
+          repeat rw [Permute.Eq.EqValS.Eq]
           ·
             rfl
           ·

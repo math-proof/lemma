@@ -55,11 +55,11 @@ private lemma congr_idx
   simp [TakeDrop.eq.DropTake] at h_qₕ_div h_rₕ_mod
   rw [EqAddSub.of.Ge h_d] at *
   rw [@Nat.EqSubAdd.left]
-  rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by simp)]
+  rw [ProdTake_1.eq.Get_0.GtLength_0 (by simp)]
   simp
   simp [Mul_Mul.eq.MulMul] at h_rₐ_mod
   simp [ProdRotate.eq.Prod] at *
-  rw [ProdTake.eq.Mul_ProdTake.of.GtLength (by simp; omega)] at ⊢ h_qₑ_div h_rₑ_mod
+  rw [ProdTake_Add_1.eq.Mul_ProdTake.GtLength (by simp; omega)] at ⊢ h_qₑ_div h_rₑ_mod
   simp at ⊢ h_qₑ_div h_rₑ_mod
   simp [TakeDrop.eq.DropTake] at ⊢ h_qₑ_div h_rₑ_mod
   simp [EqAddSub.of.Ge h_d] at ⊢ h_qₑ_div h_rₑ_mod
@@ -344,7 +344,7 @@ private lemma main
             conv_rhs => simp [DropTake.eq.TakeDrop]
             rw [Sub_Sub.eq.Add.of.Ge.comm]
             have := Lt_Sub_Sub.of.Ge.Gt i.isLt h_d
-            rw [ProdTake.eq.Mul_ProdTake.of.GtLength (show d < (s.drop (i - d)).length by simpa)]
+            rw [ProdTake_Add_1.eq.Mul_ProdTake.GtLength (show d < (s.drop (i - d)).length by simpa)]
             simp [TakeDrop.eq.DropTake]
             simp [EqAddSub.of.Ge h_d]
             repeat conv_rhs => rw [Mul_Mul.eq.MulMul]
@@ -514,7 +514,7 @@ private lemma ndarray_data_eq
       conv_rhs => simp [DropTake.eq.TakeDrop]
       rw [Sub_Sub.eq.Add.of.Ge.comm]
       have := Lt_Sub_Sub.of.Ge.Gt i.isLt h_d
-      rw [ProdTake.eq.Mul_ProdTake.of.GtLength (show d < (s.drop (i - d)).length by simpa)]
+      rw [ProdTake_Add_1.eq.Mul_ProdTake.GtLength (show d < (s.drop (i - d)).length by simpa)]
       simp [TakeDrop.eq.DropTake]
       simp [EqAddSub.of.Ge h_d]
       repeat conv_rhs => rw [Mul_Mul.eq.MulMul]

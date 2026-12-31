@@ -6,7 +6,7 @@ import Lemma.Int.CoeAdd.eq.AddCoeS
 import Lemma.Rat.DivAdd.eq.AddDivS
 import Lemma.Int.CoeMul.eq.MulCoeS
 import Lemma.Bool.Ne.is.NotEq
-import Lemma.Int.NeCoeS.of.Ne
+import Lemma.Int.Ne.Ne
 import Lemma.Int.FloorAdd.eq.AddFloor
 import Lemma.Int.SubSub.eq.Neg
 open Bool Int Nat Rat
@@ -41,7 +41,7 @@ private lemma main
     rw [CoeAdd.eq.AddCoeS]
     rw [DivAdd.eq.AddDivS]
     rw [CoeMul.eq.MulCoeS]
-    have := NeCoeS.of.Ne (R := ℚ) h_d
+    have := Ne.Ne (R := ℚ) h_d
     rw [EqDivMul.of.Ne_0 this]
     rw [FloorAdd.eq.AddFloor]
     rw [MulAdd.eq.AddMulS]

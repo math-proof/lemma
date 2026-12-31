@@ -1,4 +1,5 @@
 module
+import all Def.Combinatorics.Young.OmegaInvolution
 public import Mathlib
 public import Def.Combinatorics.Young.Definitions.Part8
 public import Lemma.PowerSeries.InfiniteProducts2

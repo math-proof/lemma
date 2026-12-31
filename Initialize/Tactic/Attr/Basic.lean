@@ -679,13 +679,14 @@ initialize registerBuiltinAttribute {
 `@[mp.left]` applies `@[mp]` to an equivalence and then projects the LEFT
 conjunct of the resulting `∧`-conclusion.
 
-For `theorem Section.Type1.is.Type2.Type3 (…): A ↔ (B ∧ C)` generates
-`theorem Section.Type2.of.Type1 (…): A → B`, proved by `.mp.left`.
+For `A ↔ (B ∧ C)`, the projection proves `A → B`.
+`Section.Type1.is.Type2.et.Type3.G` generates `Section.Type2.Type1.G`.
+The legacy path `Section.Type1.is.Type2.Type3.of.G` generates `Section.Type2.of.Type1.G`.
 When `Type2 = Type3` the generated name carries a `.fst` suffix.
 -/
 initialize registerBuiltinAttribute {
   name := `mp.left
-  descr := "Apply mp to an equivalence, then project the LEFT conjunct (Int.LtAbs.is.LtNeg.Lt → Int.LtNeg.LtAbs)"
+  descr := "Apply mp to an equivalence, then project the LEFT conjunct (Int.LtAbs.is.LtNeg.et.Lt → Int.LtNeg.LtAbs)"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
     let decl ← withoutExporting do getConstInfo declName
@@ -709,13 +710,14 @@ initialize registerBuiltinAttribute {
 `@[mp.right]` applies `@[mp]` to an equivalence and then projects the RIGHT
 conjunct of the resulting `∧`-conclusion.
 
-For `theorem Section.Type1.is.Type2.Type3 (…): A ↔ (B ∧ C)` generates
-`theorem Section.Type3.of.Type1 (…): A → C`, proved by `.mp.right`.
+For `A ↔ (B ∧ C)`, the projection proves `A → C`.
+`Section.Type1.is.Type2.et.Type3.G` generates `Section.Type3.Type1.G`.
+The legacy path `Section.Type1.is.Type2.Type3.of.G` generates `Section.Type3.of.Type1.G`.
 When `Type2 = Type3` the generated name carries a `.snd` suffix.
 -/
 initialize registerBuiltinAttribute {
   name := `mp.right
-  descr := "Apply mp to an equivalence, then project the RIGHT conjunct (Int.LtAbs.is.LtNeg.Lt → Int.Lt.of.LtAbs)"
+  descr := "Apply mp to an equivalence, then project the RIGHT conjunct (Int.LtAbs.is.LtNeg.et.Lt → Int.Lt.LtAbs)"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
     let decl ← withoutExporting do getConstInfo declName

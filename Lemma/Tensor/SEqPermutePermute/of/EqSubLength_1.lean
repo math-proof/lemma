@@ -48,13 +48,13 @@ private lemma main
         apply SEqCast.of.SEq.Eq
         ·
           simp [h_cancel]
-          simp [Permute.eq.Rotate.of.GtLength_0]
+          simp [Permute.eq.Rotate_1.GtLength_0]
         ·
           rw [h_cancel]
           apply SEqPermuteTailPermuteHead
       ·
         simp [h_cancel]
-        simp [Permute.eq.Rotate.of.GtLength_0]
+        simp [Permute.eq.Rotate_1.GtLength_0]
     ·
       omega
     ·
@@ -101,13 +101,13 @@ private lemma ndarray
         apply SEqCast.of.SEq.Eq
         ·
           simp [h_cancel]
-          simp [Permute.eq.Rotate.of.GtLength_0]
+          simp [Permute.eq.Rotate_1.GtLength_0]
         ·
           rw [h_cancel]
           apply SEqPermuteTailPermuteHead.ndarray
       ·
         simp [h_cancel]
-        simp [Permute.eq.Rotate.of.GtLength_0]
+        simp [Permute.eq.Rotate_1.GtLength_0]
     ·
       omega
     ·

@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part6
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReflectedMatchingCut
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part17
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part2
@@ -105,7 +112,7 @@ theorem lpReplicaCurrentReflect_seamSource
       (lpReplicaCurrentLeft sites) (lpReplicaCurrentRight sites) i := by
   let R := lpReplicaCurrent_reflectedMatchingCut G
     (fun _ => 0) (fun _ => 0) sites 0
-  simpa [lpReflectSource, R] using lpReflectSource_seam R i
+  exact lpReflectSource_seam R i
 
 
 theorem lpReplicaCurrentReflect_ghostSource
@@ -118,7 +125,7 @@ theorem lpReplicaCurrentReflect_ghostSource
         lpReplicaCurrentGhost1 := by
   let R := lpReplicaCurrent_reflectedMatchingCut G
     (fun _ => 0) (fun _ => 0) sites 0
-  simpa [lpReflectSource, R] using lpReflectSource_ghost R
+  exact lpReflectSource_ghost R
 
 
 theorem lpReplicaCurrentReflect_offdiagSource
@@ -140,7 +147,7 @@ theorem lpReplicaCurrentReflect_offdiagSource
           lpReplicaCurrentGhost1 := by
   let R := lpReplicaCurrent_reflectedMatchingCut G
     (fun _ => 0) (fun _ => 0) sites 0
-  simpa [lpReflectSource, R] using
+  exact
     lpReflectSource_matchingCommonSource R i j
 
 

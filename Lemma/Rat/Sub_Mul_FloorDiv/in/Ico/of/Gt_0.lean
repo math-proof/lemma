@@ -7,7 +7,7 @@ import Lemma.Nat.LeMulS.of.Le.Gt_0
 import Lemma.Nat.LtMulS.of.Lt.Gt_0
 import Lemma.Int.FMod.eq.Sub_MulFDiv
 import Lemma.Int.GeFmod.Gt_0
-import Lemma.Int.LtFMod.of.Gt_0
+import Lemma.Int.LtFmod.Gt_0
 open Set Rat Nat Int
 
 

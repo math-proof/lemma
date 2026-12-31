@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualBundles
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareFaceEmbedding.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part5
 public import Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualBundles

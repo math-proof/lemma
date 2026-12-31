@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec22GenericSmoothness.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec22GenericSmoothness.Part2
 open Lec22
 open MvPolynomial
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Lec22
 
 /--
 [veroneseTargetDim_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec22GenericSmoothness.lean)
 -/
 @[path]
-lemma veroneseTargetDim_pos
+private lemma main
   {n d : ℕ}
 -- given
   (hn : 0 < n)
@@ -28,10 +29,7 @@ lemma veroneseTargetDim_pos
     have hnd : n + d - n = d := by omega
     rw [hnd] at this; exact this.symm
   omega
-/-- Corollary 28 (generic smooth hypersurface): Over an algebraically closed field,
-a generic degree-`d` hypersurface in `ℙⁿ` is smooth. -/
-end Lec22
-
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -3,7 +3,7 @@ public import Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineCoxeterHypProof
 public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
 public import Instance.ChamberChasingProperty.Type
 public import Theorem.Real.Ge_0.of.In_pos
-public import Lemma.Real.Any_All_GeNormGetE0.of.All_All_EqGetEAdd_GetE0.All_Disjoint.NonemptySet.IsOpenSet
+public import Lemma.Set.Any_All_ImpNe_1GeNorm.All_Eq_Add.All_ImpNe_1DisjointSet.NonemptySet.IsOpenSet
 public import Lemma.Real.IsWInvariantEuclideanDist
 public import Theorem.Matrix.Any_Gt_0AndAll_EqEuclideanDist_Mul_EuclideanDistAndEqChamberDiameter_Mul_ChamberDiameter.of.All_Eq_VertexMap
 public import Theorem.Real.Zero.notin.AffineHyperplane.of.All_Gt_0
@@ -111,7 +111,7 @@ public import Lemma.Nat.IsLiftable_SigmaLinearEquiv
 public import Lemma.Nat.OrderOfMul.of.All_EqMul_1
 public import Theorem.Nat.Any_And_EqAdd_1AndAll_Eq_Add_1.of.Gt.All_Eq_Add_1OrEqAdd_1.Eq_0
 public import Lemma.Set.InjectiveDeletionCanonicalHom.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1
-public import Lemma.List.AddLengthEraseIdxEraseIdx2.eq.Length.of.Lt_Length.Lt
+public import Lemma.List.AddLengthEraseIdxEraseIdx.eq.Length.Lt_Length.Lt
 public import Lemma.Real.IsPositive_Sigma.of.Eq_0.All_Eq_0.IsPositive.Ne
 public import Lemma.Real.SinMulAdd_2.eq.SubMulMul2CosSinMulAdd_1SinMul
 public import Theorem.Nat.SatisfiesExchangeCondition
@@ -121,10 +121,10 @@ public import Theorem.Nat.Any_And_EqAdd1AndEqAdd1.of.Gt.EqAdd_1OrEqAdd1.Eq0
 public import Theorem.Real.BilinFormAdd.eq.AddBilinSForm
 public import Lemma.List.BilinInversions_ListB.eq.Empty
 public import Lemma.Nat.SigmaWord.eq.SigmaLin
-public import Lemma.List.WordSigma.eq.AddSSMul.of.All_Eq_0.Ne
+public import Lemma.List.WordSigma.eq.AddSMulS_WordSigma.All_Imp_Imp_Eq_0.Ne
 public import Theorem.Int.Pow.eq.OneOrEqPow.of.EqMul_1
 public import Theorem.Nat.ParitySign.eq.PowNeg1Length
-public import Lemma.List.WordSigma.eq.AddMulS_WordSigma_E.of.All_Eq_0.Ne
+public import Lemma.List.WordSigma.eq.Fun_AddMulS_WordSigma.All_Imp_Imp_Eq_0.Ne
 public import Theorem.Nat.StrongExchangeForBruhat
 public import Lemma.List.IsReduced_Drop.of.IsReduced
 public import Lemma.Real.IsRoot_Sigma
@@ -140,7 +140,7 @@ public import Theorem.Set.Closure_RangeAdjTransp.eq.Top
 public import Lemma.Fin.All_EqGetLift1
 public import Theorem.Fin.PermCoxeterMulEquiv_AdjTransposition.eq.Simple_A
 public import Theorem.List.Any_And_IsReduced_EraseIdx.of.LtLengthMulWordProdSimple_Length_WordProd.IsReduced
-public import Lemma.List.ProdMap.eq.PowMul.of.All_EqGet_GetAdd_2.Ge_1.EqLength_Mul2
+public import Lemma.List.ProdMap.eq.PowMul.All_EqGetS.Ge_1.EqLength_Mul2
 public import Lemma.List.EqWordSSigma.of.WordProd
 public import Lemma.Submodule.Any_AndEq_1AndEqS.Eq_0.Ne_0.IsSymm.Nondegenerate
 public import Lemma.Fin.IsFormPreserving1
@@ -160,8 +160,8 @@ public import Theorem.Submodule.Any_All_EqMapSpacesSpacesAndAll_EqMapSpacesSpace
 public import Lemma.Submodule.IsFormedSpaceIso.All_Eq.IsFormedSpaceIso_OrthogonalSumForm.IsNondegenerate'
 public import Lemma.Submodule.Eq.Ne_0.All_Eq
 public import Lemma.Nat.BorelInLabelPreserving
-public import Lemma.Int.LengthMulMulSimpleSimple.gt.LengthMulSimple.of.GtLengthMul_Simple_Length.LtLengthMulSimple_Length
-public import Lemma.Int.Basis.of.Basis
+public import Lemma.Nat.Length_MulMulSimple.gt.Length_MulSimple.GtLengthS.LtLengthS
+public import Lemma.Int.Basis.EqBasisS
 public import Theorem.Int.InjectiveAlgHomOmega
 public import Theorem.Finsupp.LambdaLift.eq.SMul
 public import Lemma.Real.All_All_Eq
@@ -187,7 +187,7 @@ public import Theorem.Nat.TypeA_CoxeterMatrixA
 public import Lemma.Nat.InjectiveJoinSub
 public import Lemma.Fin.LinearIndependent_GetBasisFunFinVal
 public import Theorem.List.Lt.of.Lt.Lt_Length.Lt_Length.IsChainLt
-public import Lemma.List.InsertIdx.eq.Take.of.Le_Length
+public import Lemma.List.InsertIdx.eq.Append_Cons_Drop.Le_Length
 public import Theorem.Set.Simplices.of.In_StandardApartments.In_StandardApartments
 public import Theorem.Fin.JhLine.in.SpacesAddVal1.of.IsStrictFlag.IsStrictFlag
 public import Theorem.Fin.LeFinrank.of.Le.GtVal_0
@@ -237,7 +237,7 @@ public import Theorem.Finset.Adjacent.of.Adjacent
 public import Theorem.List.NeChambers
 public import Theorem.Finset.Any_All_RightarrowIsMaximal_RightarrowEq_IsFacet.of.IsMaximal.IsFacet.All_RightarrowIsFacet__RightarrowIsMaximal_Any_And.All_RightarrowIsMaximal_Rightarrow_Rightarrow.All_Rightarrow.All_Any_And.All_RightarrowIsMaximal_All_Rightarrow
 public import Lemma.Fin.Any_EqAndEqAndAll_BruhatLTAndEqAddLengthToCoxeterSystem1LengthToCoxeterSystem.of.BruhatLTToCoxeterSystem.ReducedSublistPropertyToCoxeterSystem.StrongExchangeConditionToCoxeterSystem
-public import Lemma.List.ProdRotate.eq.One.of.EqProd_1
+public import Lemma.List.EqProdRotate.EqProd_1
 public import Theorem.Nat.Injective.of.All_NeMul_1.All_EqMul_1
 public import Theorem.List.WordSigma.of.WordProd
 public import Theorem.Real.Pi_AlternatingWordAdd_Mul_2.eq.Pi_AlternatingWord
@@ -249,7 +249,7 @@ public import Lemma.Real.EqSigma.of.Ne
 public import Theorem.Real.GetCoxeterRepresentationMulMul_Simple.eq.GeneralizedReflection_CoxeterRepresentation_E
 public import Theorem.List.EqGeneralizedReflection.of.ConjSimple
 public import Theorem.List.IsReduced.of.IsReduced
-public import Lemma.List.IsReduced.of.IsReducedA
+public import Lemma.List.IsReduced.IsReduced_Cons
 public import Lemma.Submodule.All_Eq_0.IsHyperbolic.IsAnisotropic
 public import Lemma.Submodule.Nondegenerate.EqOrthogonalBilinForm.IsRefl
 public import Lemma.Submodule.Eq_Neg.IsAlt

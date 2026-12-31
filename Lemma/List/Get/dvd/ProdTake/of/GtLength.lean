@@ -1,4 +1,4 @@
-import Lemma.List.ProdTake.eq.MulProdTake.of.GtLength
+import Lemma.List.ProdTake_Add_1.eq.MulProdTake.GtLength
 open List
 
 
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   s[i] ∣ (s.take (i + 1)).prod := by
 -- proof
-  simp [ProdTake.eq.MulProdTake.of.GtLength h]
+  simp [ProdTake_Add_1.eq.MulProdTake.GtLength h]
 
 
 -- created on 2025-11-15

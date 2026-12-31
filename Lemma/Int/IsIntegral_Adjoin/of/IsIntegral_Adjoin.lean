@@ -10,7 +10,7 @@ private lemma main
   {K L F : Type*} [CommRing K] [CommRing L] [CommRing F] [Algebra K L] [Algebra K F] [Algebra L F] [IsScalarTower K L F]
   {j x : F}
 -- given
-  (hx : IsIntegral (Algebra.adjoin K {j}) x) :
+  (h₀ : IsIntegral (Algebra.adjoin K {j}) x) :
 -- imply
   IsIntegral (Algebra.adjoin L {j}) x := by
 -- proof
@@ -23,7 +23,8 @@ private lemma main
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  exact IsIntegral.map_of_comp_eq φ' (RingHom.id F) (by ext a; rfl) hx
+  exact IsIntegral.map_of_comp_eq φ' (RingHom.id F) (by ext a; rfl) h₀
 
 
 -- created on 2026-10-05
+-- updated on 2026-12-31

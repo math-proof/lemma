@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail
+import all Def.StatisticalMechanics.Code.FrontierB.BoundaryCurrentTail.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.BoxCurrentLaws.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.FiniteCurrentParity
+import all Def.StatisticalMechanics.Code.FrontierB.PlusBoxCurrentParity
+import all Def.StatisticalMechanics.Code.FrontierB.PlusBoxCurrentParity.Part2
+import all Def.StatisticalMechanics.Code.IsingFK.IsingBoxEncoding.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.BoundaryCurrentParity.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeBoxEvenLimit.Part6
 public import Theorem.StatisticalMechanics.Code.IsingFK.HisingBoxClose.Part3

@@ -13,6 +13,7 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.GaloisCohomology.Part9
 public import Abbrev.Type.WeierstrassCurve.Type
 public import Def.v1.Atlas.ArithmeticGeometry.code.WCGroupH1
 public import Instance.AddCommGroup.GaloisCohomologyH1
+public import Abbrev.Type.Type
 
 
 public section

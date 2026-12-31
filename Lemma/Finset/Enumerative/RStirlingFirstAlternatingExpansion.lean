@@ -1,10 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Combinatorics.Enumerative.RStirlingFirstAlternatingExpansion
+
+
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
 
 /--
 [stirlingFirst_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RStirlingFirstAlternatingExpansion.lean)
@@ -22,9 +23,7 @@ private lemma stirlingFirst_step (n j : ℕ) (hn : 1 ≤ n) :
     rw [Nat.stirlingFirst_succ_succ, Nat.add_sub_cancel]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [shifted_stirling_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RStirlingFirstAlternatingExpansion.lean)
@@ -50,9 +49,7 @@ private lemma shifted_stirling_sum (N : ℕ) (F : ℕ → ℤ) :
     simp [Nat.stirlingFirst_eq_zero_of_lt (Nat.lt_succ_self N)]
   linear_combination e1 - e2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [vanish_stirling_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RStirlingFirstAlternatingExpansion.lean)
@@ -161,19 +158,18 @@ private lemma vanish_stirling_sum : ∀ (N t s : ℕ), t < N →
           rw [hB0]
           ring
         · have hNT : (↑N' + 1 : ℤ) = (↑t' + 1 : ℤ) := by
-          exact_mod_cast (by omega : N' + 1 = t' + 1)
+            have hEq : N' = t' := by omega
+            omega
           rw [hNT]
           ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [rStirlingFirst_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RStirlingFirstAlternatingExpansion.lean)
 -/
 @[path]
-lemma rStirlingFirst_self
+private lemma rStirlingFirst_self
   {m r : ℕ} :
 -- imply
   rStirlingFirst r m r = if m = r then 1 else 0 := by
@@ -182,15 +178,13 @@ lemma rStirlingFirst_self
   rw [Finset.Ico_self, Finset.prod_empty, mul_one]
   exact Polynomial.coeff_X_pow r m
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [rStirlingFirst_zero_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RStirlingFirstAlternatingExpansion.lean)
 -/
 @[path]
-lemma rStirlingFirst_zero_of_pos
+private lemma rStirlingFirst_zero_of_pos
   {N r : ℕ}
 -- given
   (hr : 1 ≤ r) :
@@ -202,15 +196,13 @@ lemma rStirlingFirst_zero_of_pos
   rw [Polynomial.coeff_zero_eq_eval_zero]
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [rStirlingFirst_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RStirlingFirstAlternatingExpansion.lean)
 -/
 @[path]
-lemma rStirlingFirst_succ
+private lemma rStirlingFirst_succ
   {n m r : ℕ}
 -- given
   (hr : 1 ≤ r)
@@ -255,22 +247,20 @@ lemma rStirlingFirst_succ
     have hQ0 : (((Polynomial.X : Polynomial ℕ) ^ r *
       ∏ k ∈ Finset.Ico r n,
         ((Polynomial.X : Polynomial ℕ) + Polynomial.C k))).coeff 0 = 0 :=
-      rStirlingFirst_zero_of_pos n r hr
+      rStirlingFirst_zero_of_pos (N := n) (r := r) hr
     rw [hQX0, hQ0]
     ring
   | succ m' =>
     rw [Nat.add_sub_cancel, Polynomial.coeff_mul_X]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [rStirlingFirst_eq_alternating_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/RStirlingFirstAlternatingExpansion.lean)
 -/
 @[path]
-lemma rStirlingFirst_eq_alternating_sum
+private lemma rStirlingFirst_eq_alternating_sum
   {n m r : ℕ}
 -- given
   (hr : 0 < r)
@@ -304,7 +294,12 @@ lemma rStirlingFirst_eq_alternating_sum
       ring
     · by_cases hlt : m < r
       · have hLHS0 : (-1 : Int) ^ r * (rStirlingFirst r m r : Int) = 0 := by
-        simp [rStirlingFirst_self m r, heq]
+          have hself : rStirlingFirst r m r = if m = r then 1 else 0 := by
+            unfold rStirlingFirst
+            rw [Finset.Ico_self, Finset.prod_empty, mul_one]
+            exact Polynomial.coeff_X_pow r m
+          rw [hself]
+          simp [heq]
         have hbij : (∑ k ∈ Finset.Icc r (r + r - m),
           ((Nat.stirlingFirst r (m + (k - r)) : Int) *
             (Nat.stirlingSecond (k - 1) (r - 1) : Int) * (-1 : Int) ^ k)) =
@@ -373,7 +368,12 @@ lemma rStirlingFirst_eq_alternating_sum
         simp
       · have hgt : r < m := by omega
         have hLHS0 : (-1 : Int) ^ r * (rStirlingFirst r m r : Int) = 0 := by
-          simp [rStirlingFirst_self m r, heq]
+          have hself : rStirlingFirst r m r = if m = r then 1 else 0 := by
+            unfold rStirlingFirst
+            rw [Finset.Ico_self, Finset.prod_empty, mul_one]
+            exact Polynomial.coeff_X_pow r m
+          rw [hself]
+          simp [heq]
         have hempty : Finset.Icc r (r + r - m) = ∅ :=
           Finset.Icc_eq_empty (by omega)
         rw [hLHS0, hempty, Finset.sum_empty]
@@ -387,7 +387,7 @@ lemma rStirlingFirst_eq_alternating_sum
     by_cases hm0 : m = 0
     · subst hm0
       have hL0 : (-1 : Int) ^ r * (rStirlingFirst (n + 1) 0 r : Int) = 0 := by
-        rw [rStirlingFirst_zero_of_pos (n + 1) r hr1, Nat.cast_zero, mul_zero]
+        rw [rStirlingFirst_zero_of_pos (N := n + 1) (r := r) hr1, Nat.cast_zero, mul_zero]
       rw [hL0]
       have hb0 : n + 1 + r - 0 = (n + 1) + r := by omega
       rw [hb0]
@@ -436,7 +436,7 @@ lemma rStirlingFirst_eq_alternating_sum
       simp
     · obtain ⟨m', hm'⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
       rw [hm']
-      have h5 := rStirlingFirst_succ n (m' + 1) r hr1 hnr
+      have h5 := rStirlingFirst_succ (n := n) (m := m' + 1) (r := r) hr1 hnr
       rw [Nat.add_sub_cancel] at h5
       have hL : (-1 : Int) ^ r * (rStirlingFirst (n + 1) (m' + 1) r : Int) =
         (-1 : Int) ^ r * (rStirlingFirst n m' r : Int) +
@@ -499,8 +499,13 @@ lemma rStirlingFirst_eq_alternating_sum
       have ih1 := ih (m' + 1)
       rw [hL, hR, hA, hB, ← ih0, ← ih1]
 
-end MetaMathlibExt
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

@@ -4,13 +4,16 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.HomSheafCoherent
 open HomSheafCoherent
 
 
-namespace HomSheafCoherent
+open HomSheafCoherent
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [hom_module_finite_of_noetherian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/HomSheafCoherent.lean)
 -/
 @[path]
-lemma hom_module_finite_of_noetherian
+private lemma hom_module_finite_of_noetherian
   [CommRing R]
   [IsNoetherianRing R]
   {M N : Type*}
@@ -40,15 +43,12 @@ lemma hom_module_finite_of_noetherian
   haveI : IsNoetherian R ((Fin n → R) →ₗ[R] N) := inferInstance
   exact Module.Finite.of_injective φ hφ
 
-end HomSheafCoherent
-
-namespace HomSheafCoherent
 
 /--
 [sheafHom_coherent_on_affine](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/HomSheafCoherent.lean)
 -/
 @[path]
-lemma sheafHom_coherent_on_affine
+private lemma sheafHom_coherent_on_affine
   [CommRing R]
   [IsNoetherianRing R]
   {M N : Type*}
@@ -61,10 +61,8 @@ lemma sheafHom_coherent_on_affine
 -- imply
   Module.Finite R (M →ₗ[R] N) ∧ ∀ (S : Submonoid R), Nonempty (LocalizedModule S (M →ₗ[R] N) ≃ₗ[R] (LocalizedModule S M →ₗ[R] LocalizedModule S N)) := by
 -- proof
-  refine ⟨hom_module_finite_of_noetherian M N, fun S => ⟨?_⟩⟩
-  exact hom_localization_equiv_noetherian M N S
-
-end HomSheafCoherent
+  refine ⟨hom_module_finite_of_noetherian (R := R) (M := M) (N := N), fun S => ⟨?_⟩⟩
+  exact hom_localization_equiv_noetherian (R := R) (M := M) (N := N) (S := S)
 
 
 -- created on 2026-10-23

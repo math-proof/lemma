@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.DifferentialAnalysis.code.SmoothPartitionOfUnity
+
+
 open Set Filter Topology Function Finset SmoothPartitionOfUnity
 open scoped Manifold ContDiff
 
@@ -9,7 +11,7 @@ open scoped Manifold ContDiff
 [exists_continuous_partition_of_isCompact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SmoothPartitionOfUnity.lean)
 -/
 @[path]
-lemma exists_continuous_partition_of_isCompact
+private lemma exists_continuous_partition_of_isCompact
   [TopologicalSpace X]
   [LocallyCompactSpace X]
   [T2Space X]
@@ -47,6 +49,7 @@ private lemma exists_smooth_finitePartition_of_isCompact_eq
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
+  {A : Type*}
   {U : A → Set E}
   {K : Set E}
 -- given
@@ -59,4 +62,8 @@ private lemma exists_smooth_finitePartition_of_isCompact_eq
   apply SmoothPartitionOfUnity.exists_smooth_finitePartition_of_isCompact hU hK hKU
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

@@ -1,8 +1,8 @@
 import Lemma.List.InsertIdxCons.eq.Cons_InsertIdx.of.Gt_0
-import Lemma.List.PermuteCons.eq.Cons_Permute.of.Ge
-import Lemma.List.PermuteInsertIdx.eq.InsertIdx.of.GtLength_0
-import Lemma.List.Permute__Neg1.eq.Swap.of.GtVal_0
-import Lemma.List.ProdDropCons_Append_List.eq.MulGet.of.GtLength_0
+import Lemma.List.PermuteCons.eq.Cons_Permute.Ge
+import Lemma.List.PermuteInsertIdx_Length.eq.InsertIdx_SubLength_1.GtLength_0
+import Lemma.List.Permute.eq.Swap_Sub_1.GtVal_0
+import Lemma.List.ProdDropCons_Append.eq.MulGet_SubLength_1.GtLength_0
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.List.ProdRotate.eq.MulProdS
 import Lemma.Tensor.DataUnsqueeze.as.Data
@@ -40,7 +40,7 @@ private lemma main
     ·
       erw [@Tensor.Permute.eq.Ite]
       simp
-      have h_s := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
+      have h_s := Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1
         (s := n :: s.insertIdx s.length 1)
         (i := ⟨(s.insertIdx s.length 1).length, by grind⟩)
         (by grind) 1
@@ -55,10 +55,10 @@ private lemma main
         if h_s : s = [] then
           subst h_s
           simp
-          rw [Permute__Neg1.eq.Swap.of.GtVal_0 (by grind)]
+          rw [Permute.eq.Swap_Sub_1.GtVal_0 (by grind)]
           simp
         else
-          have := PermuteCons.eq.Cons_Permute.of.Ge
+          have := PermuteCons.eq.Cons_Permute.Ge
             (s := s.insertIdx s.length 1)
             (i := ⟨s.length, by grind⟩)
             (d := 1)
@@ -68,7 +68,7 @@ private lemma main
           rw [this]
           rw [InsertIdxCons.eq.Cons_InsertIdx.of.Gt_0 (by grind)]
           congr 1
-          apply PermuteInsertIdx.eq.InsertIdx.of.GtLength_0
+          apply PermuteInsertIdx_Length.eq.InsertIdx_SubLength_1.GtLength_0
           grind
       ·
         simp
@@ -117,7 +117,7 @@ private lemma main
             simp at h_q'
             simp [h_q']
             simp [ProdRotate.eq.Prod] at h_qr
-            simp [ProdDropCons_Append_List.eq.MulGet.of.GtLength_0 (show s.length > 0 by grind) n 1] at h_qr ⊢
+            simp [ProdDropCons_Append.eq.MulGet_SubLength_1.GtLength_0 (show s.length > 0 by grind) n 1] at h_qr ⊢
             have h_r : r = (r' : ℕ) := by simpa [h_q', Nat.mul_zero, Nat.zero_add] using h_q'r'
             simpa [← h_r]
         ·
@@ -153,7 +153,7 @@ private lemma ndarray
     ·
       erw [@Tensor.Permute.eq.Ite.ndarray]
       simp
-      have h_s := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
+      have h_s := Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1
         (s := n :: s.insertIdx s.length 1)
         (i := ⟨(s.insertIdx s.length 1).length, by grind⟩)
         (by grind) 1
@@ -168,10 +168,10 @@ private lemma ndarray
         if h_s : s = [] then
           subst h_s
           simp
-          rw [Permute__Neg1.eq.Swap.of.GtVal_0 (by grind)]
+          rw [Permute.eq.Swap_Sub_1.GtVal_0 (by grind)]
           simp
         else
-          have := PermuteCons.eq.Cons_Permute.of.Ge
+          have := PermuteCons.eq.Cons_Permute.Ge
             (s := s.insertIdx s.length 1)
             (i := ⟨s.length, by grind⟩)
             (d := 1)
@@ -181,7 +181,7 @@ private lemma ndarray
           rw [this]
           rw [InsertIdxCons.eq.Cons_InsertIdx.of.Gt_0 (by grind)]
           congr 1
-          apply PermuteInsertIdx.eq.InsertIdx.of.GtLength_0
+          apply PermuteInsertIdx_Length.eq.InsertIdx_SubLength_1.GtLength_0
           grind
       ·
         simp
@@ -241,7 +241,7 @@ private lemma ndarray
             simp at h_q'
             simp [h_q']
             simp [ProdRotate.eq.Prod] at h_qr
-            simp [ProdDropCons_Append_List.eq.MulGet.of.GtLength_0 (show s.length > 0 by grind) n 1] at h_qr ⊢
+            simp [ProdDropCons_Append.eq.MulGet_SubLength_1.GtLength_0 (show s.length > 0 by grind) n 1] at h_qr ⊢
             have h_r : r = (r' : ℕ) := by simpa [h_q', Nat.mul_zero, Nat.zero_add] using h_q'r'
             rw [← h_r]
             simpa [Nat.add_comm, Nat.mul_comm] using h_qr

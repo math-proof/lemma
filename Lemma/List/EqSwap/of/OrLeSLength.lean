@@ -1,4 +1,4 @@
-import Lemma.List.EqSwap.of.LeLength
+import Lemma.List.EqSwap.LeLength
 open List
 
 
@@ -13,9 +13,9 @@ private lemma main
 -- proof
   obtain h_i | h_j := h
   ·
-    rw [EqSwap.of.LeLength.left h_i]
+    rw [EqSwap.LeLength.left h_i]
   ·
-    rw [EqSwap.of.LeLength h_j]
+    rw [EqSwap.LeLength h_j]
 
 
 -- created on 2026-07-03

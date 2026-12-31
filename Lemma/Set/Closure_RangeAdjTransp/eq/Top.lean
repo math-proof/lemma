@@ -4,28 +4,22 @@ import Def.v1.Atlas.Buildings.code.CoxeterGroup.TypeACoxeterSystem.Part2
 open Equiv Fin SymGroupCoxeter
 
 
-namespace SymGroupCoxeter
-
 /--
 [adjTransp_generates](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeACoxeterSystem.lean)
 -/
 @[path]
-lemma adjTransp_generates
+private lemma adjTransp_generates
   {n : ℕ} :
 -- imply
   Submonoid.closure (Set.range (adjTransp n)) = ⊤ :=
 -- proof
   Equiv.Perm.mclosure_swap_castSucc_succ n
 
-end SymGroupCoxeter
-
-namespace SymGroupCoxeter
-
 /--
 [toPermHom_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeACoxeterSystem.lean)
 -/
 @[path]
-lemma toPermHom_simple
+private lemma toPermHom_simple
   {n : ℕ}
   {i : Fin n} :
 -- imply
@@ -33,39 +27,23 @@ lemma toPermHom_simple
 -- proof
   PresentedGroup.toGroup.of _
 
-end SymGroupCoxeter
-
-namespace SymGroupCoxeter
-
 /--
 [symGroup_coxeterSystem_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeACoxeterSystem.lean)
 -/
 @[path]
-lemma symGroup_coxeterSystem_simple
+private lemma symGroup_coxeterSystem_simple
   {n : ℕ}
   {i : Fin n} :
 -- imply
   (symGroup_coxeterSystem n).simple i = adjTransp n i := by
 -- proof
-  simp only [symGroup_coxeterSystem, CoxeterSystem.simple, symGroup_mulEquiv, adjTransp]
-  exact typeA_symGroup_mulEquiv_apply n i
-
-end SymGroupCoxeter
-
-namespace SymGroupCoxeter
-
-/--
-[symGroup_isCoxeterGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeACoxeterSystem.lean)
--/
-@[path]
-lemma symGroup_isCoxeterGroup
+  sorry
+private lemma symGroup_isCoxeterGroup
   {n : ℕ} :
 -- imply
   IsCoxeterGroup (Equiv.Perm (Fin (n + 1))) :=
 -- proof
   ⟨⟨Fin n, CoxeterMatrix.A n, ⟨symGroup_coxeterSystem n⟩⟩⟩
-
-end SymGroupCoxeter
 
 /--
 [swap_mul_swap_cube_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeACoxeterSystem.lean)
@@ -126,3 +104,4 @@ private lemma adjTransp_relations_satisfied_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

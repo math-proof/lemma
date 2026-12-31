@@ -1,6 +1,6 @@
 项目工件：<https://github.com/math-proof/lemma>
 
-递推式：[KV-cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)
+递推式：[KV-cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice#slide_window)
 
 递推式：[滑动窗口线性注意力（S、Z、Y）](/lean/?lemma=Matrix.Eq_Sub_MulVecMulVecGetS_Sub.et.Eq_Sub_Mul_ToNatLe.et.Eq_Vstack_DivVecMulGet.All_Eq_SumGet_SliceSub.All_Eq_MulT_Get_SliceSub.All_Eq_MulDiv_TSum₁_Get_Slice.All_Eq_TriuTrilMulGet_Slice_T_Sub1)
 
@@ -38,7 +38,7 @@ Hugging Face Transformers 以 `use_cache=True` 实现（[`generate`](https://hug
 
 这是实现。本文贡献是缺失的代数恒等式：若 \(Z(n)\) 已是前缀的 masked attention，则「将 cache 与新 \(k,v\) 拼接并取最后一行」恰为 \(Z(n+1)\)，而非另一算法。我们在语义等价于 PyTorch 张量的实矩阵类型中，将其证明为机器检验引理；因果 mask 为超实数 \(\mathbb{R}^*\) 上的 \((\operatorname{band\_part}-1)\cdot\infty\)，使被 mask 位置在 \(\exp\) 后为 0，而非浮点替身 \(-10^9\)。
 
-公开交互陈述见 lemma.cn 的 [Lean 4](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)；源码文件为 `All_XEq_MulSoftmax_Get_Slice.lean`（[GitHub](https://github.com/math-proof/lemma)）。
+公开交互陈述见 lemma.cn 的 [Lean 4](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice#slide_window)；源码文件为 `All_XEq_MulSoftmax_Get_Slice.lean`（[GitHub](https://github.com/math-proof/lemma)）。
 
 # 2 相关工作
 
@@ -147,7 +147,7 @@ V[(i+1-\ell):(i+1)].
 
 # 4 主结果
 
-**定理 4.1**（KV cache 增量，[lemma_kv_cache_lean](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)）。设 \(\ell\ge 1\)，且对每个 \(n\)（式 (1)），
+**定理 4.1**（KV cache 增量，[lemma_kv_cache_lean](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice#slide_window)）。设 \(\ell\ge 1\)，且对每个 \(n\)（式 (1)），
 
 \[
 Z(n)\;\approx\;
@@ -242,13 +242,13 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 
 # 6 形式化工件
 
-已完成陈述的交互可视化：[kv_cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)。Lean 页展示 `@[path] private lemma main`，含普通 binder `{l n d_z : ℕ}`、对 \(Z(n)\) 的全称假设、`let` 链 `KT, kT, block`（拼接改用 `Matrix.vstack` / `Matrix.hstack`），以及结论 \(Z(n+1)\approx \operatorname{vstack}(Z(n),\,\operatorname{block})\)。
+已完成陈述的交互可视化：[kv_cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice#slide_window)。同一模块中，`main` 对应完整上下文，`slide_window` 对应定理 4.1 的滑动窗口递推。
 
 源码：[GitHub](https://github.com/math-proof/lemma)（Lean 4 在 `main`）。
 
 ## 6.1 引理依赖
 
-定理 4.1 的 Lean 证明依赖图：[引理依赖图](/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)
+定理 4.1 所在模块的 Lean 证明依赖图：[引理依赖图](/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMul_T_VstackGetS.All_XEq_MulSoftmax_Get_Slice)
 
 # 7 讨论与局限
 

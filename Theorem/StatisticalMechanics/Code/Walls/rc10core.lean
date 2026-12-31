@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Inequalities.ReimerIterationClose.Part2
+import all Def.StatisticalMechanics.Code.Walls.rmr_reflectinvolution
 public import Theorem.StatisticalMechanics.Code.Walls.rc9core.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerCompressLib.Part2
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerIterationClose.Part4

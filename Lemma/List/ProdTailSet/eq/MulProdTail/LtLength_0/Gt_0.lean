@@ -1,4 +1,4 @@
-import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+import Lemma.List.Set.eq.Append_Cons_Drop_Add_1.GtLength
 import Lemma.List.TailAppend.eq.AppendTail.of.GtLength_0
 import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
@@ -19,7 +19,7 @@ private lemma main
 -- imply
   (s.set d (s[d] * n)).tail.prod = s.tail.prod * n := by
 -- proof
-  rw [Set.eq.AppendTake__Cons_Drop.of.GtLength]
+  rw [Set.eq.Append_Cons_Drop_Add_1.GtLength]
   ·
     rw [TailAppend.eq.AppendTail.of.GtLength_0]
     ·

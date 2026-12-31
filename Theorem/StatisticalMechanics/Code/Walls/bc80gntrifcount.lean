@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc80gntrifcount
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc75spanningtree.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.ForestLeafCountClose.Part4

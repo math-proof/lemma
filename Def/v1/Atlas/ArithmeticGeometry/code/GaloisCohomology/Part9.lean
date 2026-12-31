@@ -12,6 +12,7 @@ public import Instance.TopologicalSpace.ECurvePointsAlgClosure
 public import Instance.DiscreteTopology.ECurvePointsAlgClosure
 public import Instance.ContinuousAdd.ECurvePointsAlgClosure
 public import Instance.ContinuousNeg.ECurvePointsAlgClosure
+public import Abbrev.Type.Type
 open groupCohomology
 open scoped Classical
 

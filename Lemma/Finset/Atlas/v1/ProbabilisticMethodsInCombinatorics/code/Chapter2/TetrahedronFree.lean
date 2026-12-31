@@ -1,15 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option maxHeartbeats 400000
 
-
-namespace TetrahedronFreeHypergraph
 
 /--
 [card_five_supersets](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/TetrahedronFree.lean)
 -/
 @[path]
-lemma card_five_supersets
+private lemma main
   {n : ℕ}
   {e : Finset (Fin n)}
 -- given
@@ -50,15 +52,18 @@ lemma card_five_supersets
     exact ⟨⟨union_subset (hT.1.trans (sdiff_subset.trans (subset_univ _))) (subset_univ e),
       by rw [card_union_of_disjoint hTe, hT.2, he]⟩, subset_union_right⟩
 
-end TetrahedronFreeHypergraph
 
-namespace TetrahedronFreeHypergraph
+/--
+[card_five_supersets](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/TetrahedronFree.lean)
+-/
+public abbrev TetrahedronFreeHypergraph.card_five_supersets := @_root_.main
+
 
 /--
 [card_four_in_five](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/TetrahedronFree.lean)
 -/
 @[path]
-lemma card_four_in_five
+private lemma card_four_in_five_path
   {n : ℕ}
   {S : Finset (Fin n)}
   {e : Finset (Fin n)}
@@ -107,15 +112,18 @@ lemma card_four_in_five
     · intro hxT
       exact ⟨hTS hxT, fun hxv => hvT (hxv ▸ hxT)⟩
 
-end TetrahedronFreeHypergraph
 
-namespace TetrahedronFreeHypergraph
+/--
+[card_four_in_five](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/TetrahedronFree.lean)
+-/
+public abbrev TetrahedronFreeHypergraph.card_four_in_five := @_root_.card_four_in_five_path
+
 
 /--
 [five_set_edges_le_seven](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/TetrahedronFree.lean)
 -/
 @[path]
-lemma five_set_edges_le_seven
+private lemma five_set_edges_le_seven_path
   {n : ℕ}
   {E : Finset (Finset (Fin n))}
   {S : Finset (Fin n)}
@@ -135,48 +143,51 @@ lemma five_set_edges_le_seven
     (r := fun (e : Finset (Fin n)) (T : Finset (Fin n)) => e ⊆ T)
     (s := edgesInS) (t := fourSetsOfS)
   have lhs_eq : ∑ e ∈ edgesInS, (fourSetsOfS.bipartiteAbove (· ⊆ ·) e).card =
-    edgesInS.card * 2 := by
+      edgesInS.card * 2 := by
     apply Finset.sum_eq_card_nsmul
     intro e he
     simp only [Finset.bipartiteAbove, fourSetsOfS]
-    exact card_four_in_five S hScard e (hUnif e (mem_filter.mp he).1) (mem_filter.mp he).2
+    exact card_four_in_five_path (S := S) (e := e) hScard (hUnif e (mem_filter.mp he).1) (mem_filter.mp he).2
   have rhs_le : ∑ T ∈ fourSetsOfS, (edgesInS.bipartiteBelow (· ⊆ ·) T).card ≤ 15 := by
     calc ∑ T ∈ fourSetsOfS, (edgesInS.bipartiteBelow (· ⊆ ·) T).card
-      ≤ fourSetsOfS.card * 3 := by
-        apply Finset.sum_le_card_nsmul
-        intro T hT
-        simp only [Finset.bipartiteBelow]
-        have hsub : edgesInS.filter (· ⊆ T) ⊆ E.filter (· ⊆ T) := by
-          intro e he
-          rw [mem_filter] at he ⊢
-          exact ⟨(mem_filter.mp he.1).1, he.2⟩
-        have hTuniv : T ∈ powersetCard 4 (univ : Finset (Fin n)) :=
-          mem_powersetCard.mpr ⟨(mem_powersetCard.mp hT).1.trans hSuniv,
-            (mem_powersetCard.mp hT).2⟩
-        have hTeq : E.filter (· ⊆ T) = (T.powersetCard 3).filter (· ∈ E) := by
-          ext e
-          simp only [mem_filter, mem_powersetCard]
-          exact ⟨fun ⟨h1, h2⟩ => ⟨⟨h2, hUnif e h1⟩, h1⟩,
-            fun ⟨⟨h1, _⟩, h2⟩ => ⟨h2, h1⟩⟩
-        calc (edgesInS.filter (· ⊆ T)).card
-          ≤ (E.filter (· ⊆ T)).card := card_le_card hsub
-          _ = ((T.powersetCard 3).filter (· ∈ E)).card := by rw [hTeq]
-          _ ≤ 3 := hFree T hTuniv
+        ≤ fourSetsOfS.card * 3 := by
+          apply Finset.sum_le_card_nsmul
+          intro T hT
+          simp only [Finset.bipartiteBelow]
+          have hsub : edgesInS.filter (· ⊆ T) ⊆ E.filter (· ⊆ T) := by
+            intro e he
+            rw [mem_filter] at he ⊢
+            exact ⟨(mem_filter.mp he.1).1, he.2⟩
+          have hTuniv : T ∈ powersetCard 4 (univ : Finset (Fin n)) :=
+            mem_powersetCard.mpr ⟨(mem_powersetCard.mp hT).1.trans hSuniv,
+              (mem_powersetCard.mp hT).2⟩
+          have hTeq : E.filter (· ⊆ T) = (T.powersetCard 3).filter (· ∈ E) := by
+            ext e
+            simp only [mem_filter, mem_powersetCard]
+            exact ⟨fun ⟨h1, h2⟩ => ⟨⟨h2, hUnif e h1⟩, h1⟩,
+              fun ⟨⟨h1, _⟩, h2⟩ => ⟨h2, h1⟩⟩
+          calc (edgesInS.filter (· ⊆ T)).card
+              ≤ (E.filter (· ⊆ T)).card := card_le_card hsub
+            _ = ((T.powersetCard 3).filter (· ∈ E)).card := by rw [hTeq]
+            _ ≤ 3 := hFree T hTuniv
       _ = 15 := by
-        simp only [fourSetsOfS, card_powersetCard, hScard]
-        norm_num
+          simp only [fourSetsOfS, card_powersetCard, hScard]
+          norm_num
   have h2 : edgesInS.card * 2 ≤ 15 := by linarith [lhs_eq, dc, rhs_le]
   omega
 
-end TetrahedronFreeHypergraph
 
-namespace TetrahedronFreeHypergraph
+/--
+[five_set_edges_le_seven](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/TetrahedronFree.lean)
+-/
+public abbrev TetrahedronFreeHypergraph.five_set_edges_le_seven := @_root_.five_set_edges_le_seven_path
+
 
 /--
 [improved_sampling_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/TetrahedronFree.lean)
 -/
 @[path]
-lemma improved_sampling_bound
+private lemma improved_sampling_bound_path
   {n : ℕ}
   {E : Finset (Finset (Fin n))}
 -- given
@@ -189,24 +200,26 @@ lemma improved_sampling_bound
   classical
   set fiveSets := powersetCard 5 (univ : Finset (Fin n))
   have dc_eq : (∑ e ∈ E, (fiveSets.bipartiteAbove (· ⊆ ·) e).card) =
-    ∑ S ∈ fiveSets, (E.bipartiteBelow (· ⊆ ·) S).card :=
-    Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (· ⊆ ·)
+      ∑ S ∈ fiveSets, (E.bipartiteBelow (· ⊆ ·) S).card :=
+    Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow
+      (r := fun (e : Finset (Fin n)) (T : Finset (Fin n)) => e ⊆ T)
+      (s := E) (t := fiveSets)
   have lhs_eq : ∑ e ∈ E, (fiveSets.bipartiteAbove (· ⊆ ·) e).card =
-    E.card * (n - 3).choose 2 := by
+      E.card * (n - 3).choose 2 := by
     apply Finset.sum_eq_card_nsmul
     intro e he
     simp only [Finset.bipartiteAbove, fiveSets]
-    exact card_five_supersets e (hUnif e he)
+    exact main (e := e) (hUnif e he)
   have rhs_le : ∑ S ∈ fiveSets, (E.bipartiteBelow (· ⊆ ·) S).card ≤ fiveSets.card * 7 := by
     apply Finset.sum_le_card_nsmul
     intro S hS
     simp only [Finset.bipartiteBelow]
-    exact five_set_edges_le_seven E hUnif hFree S hS
+    exact five_set_edges_le_seven_path (E := E) hUnif hFree (S := S) hS
   have fiveSets_card : fiveSets.card = n.choose 5 := by
     simp only [fiveSets, card_powersetCard, Finset.card_univ, Fintype.card_fin]
   have h1 : E.card * (n - 3).choose 2 ≤ n.choose 5 * 7 := by
     calc E.card * (n - 3).choose 2
-      = ∑ e ∈ E, (fiveSets.bipartiteAbove (· ⊆ ·) e).card := lhs_eq.symm
+        = ∑ e ∈ E, (fiveSets.bipartiteAbove (· ⊆ ·) e).card := lhs_eq.symm
       _ = ∑ S ∈ fiveSets, (E.bipartiteBelow (· ⊆ ·) S).card := dc_eq
       _ ≤ fiveSets.card * 7 := rhs_le
       _ = n.choose 5 * 7 := by rw [fiveSets_card]
@@ -223,7 +236,6 @@ lemma improved_sampling_bound
   have hpos : 0 < (n - 3).choose 2 := Nat.choose_pos (by omega : 2 ≤ n - 3)
   nlinarith
 
-end TetrahedronFreeHypergraph
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

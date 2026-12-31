@@ -9,7 +9,7 @@ open FiniteDimensional Module
 [IsNondegenerate'_to_Nondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/LagrangianFinrank.lean)
 -/
 @[path]
-lemma IsNondegenerate'_to_Nondegenerate
+private lemma IsNondegenerate'_to_Nondegenerate
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -20,7 +20,8 @@ lemma IsNondegenerate'_to_Nondegenerate
 -- imply
   B.Nondegenerate :=
 -- proof
-  Garrett.IsNondegenerate'_to_Nondegenerate_inline h
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

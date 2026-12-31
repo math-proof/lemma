@@ -1,11 +1,12 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.RingTheory.Polynomial.HilbertSyzygy
+
+
 open CategoryTheory Polynomial TensorProduct
 open MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_mapX_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -17,9 +18,7 @@ private lemma hs_mapX_apply {R : Type u} [CommRing R] {L L' : Type v}
   hs_mapX f q = PolynomialModule.map R f q :=
   rfl
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_mapX_single](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -32,9 +31,7 @@ private lemma hs_mapX_single {R : Type u} [CommRing R] {L L' : Type v}
   rw [hs_mapX_apply]
   exact PolynomialModule.map_single R _ _ _
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_coeff_map](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -52,9 +49,7 @@ private lemma hs_coeff_map {R : Type u} [CommRing R] {L L' : Type v}
     simp only [PolynomialModule.coeff_single, Finsupp.single_apply]
     split_ifs with h <;> simp_all
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_symm_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -65,9 +60,7 @@ private lemma hs_symm_coeff {R : Type u} [CommRing R] {L : Type v}
   ((PolynomialModule.coeffLinearEquiv R R).symm c).coeff = c :=
   LinearEquiv.apply_symm_apply (PolynomialModule.coeffLinearEquiv R R) c
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_mapX_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -84,9 +77,7 @@ private lemma hs_mapX_injective {R : Type u} [CommRing R] {L L' : Type v}
   rw [hs_coeff_map, hs_coeff_map] at h2
   exact hf h2
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_mapX_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -106,9 +97,7 @@ private lemma hs_mapX_surjective {R : Type u} [CommRing R] {L L' : Type v}
   simp only [Finsupp.mapRange_apply] at hcn
   exact hcn
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_mapX_exact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -154,9 +143,7 @@ private lemma hs_mapX_exact {R : Type u} [CommRing R] {K L L' : Type v}
       exact LinearMap.mem_ker.mp hmem
     exact PolynomialModule.coeff_eq_zero.mp hzero
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_projective_polynomialModule_module](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -168,9 +155,7 @@ private lemma hs_projective_polynomialModule_module {R : Type u} [CommRing R]
   Module.Projective.of_equiv'
     (PolynomialModule.polynomialTensorProductLEquivPolynomialModule R L)
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_projective_polynomialModule](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -181,9 +166,7 @@ private lemma hs_projective_polynomialModule {R : Type u} [CommRing R] [Small.{v
   Projective (ModuleCat.of R[X] (PolynomialModule R L)) :=
   (IsProjective.iff_projective _).mp hs_projective_polynomialModule_module
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_baseChange_pd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -229,9 +212,7 @@ private lemma hs_baseChange_pd {R : Type u} [CommRing R] [Small.{v} R] [Small.{v
         (hs_mapX_surjective _ hsurj)
     exact (T'_exact.hasProjectiveDimensionLT_X₃_iff d hPX₂).mpr ihK
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_coeff_X_smul_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -243,9 +224,7 @@ private lemma hs_coeff_X_smul_succ {R : Type u} [CommRing R] {N : Type v}
   rw [← Polynomial.monomial_one_one_eq_X, PolynomialModule.monomial_smul_apply]
   simp
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_equiv_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -265,11 +244,7 @@ private lemma hs_equiv_tmul {R : Type u} [CommRing R] {N : Type v}
     simp [Finsupp.single_apply]
   rw [hls, ← Polynomial.monomial_one_right_eq_X_pow,
     PolynomialModule.monomial_smul_single, add_zero, one_smul]
-section hs_char
-variable {R : Type u} [CommRing R] {N : Type v}
-  [AddCommGroup N] [Module R[X] N] [Module R N] [IsScalarTower R R[X] N]
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
@@ -277,7 +252,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_xAct_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_xAct_apply (m : N) :
   hs_xAct (R := R) m = (Polynomial.X : R[X]) • m :=
   rfl
@@ -290,7 +264,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_phi_single](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_phi_single (i : ℕ) (m : N) :
   hs_phi (PolynomialModule.single R i m) = (Polynomial.X : R[X]) ^ i • m := by
   have hsymm : (PolynomialModule.polynomialTensorProductLEquivPolynomialModule R N).symm
@@ -309,7 +282,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_psi_single](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_psi_single (i : ℕ) (m : N) :
   hs_psi (PolynomialModule.single R i m) = PolynomialModule.single R (i + 1) m
     - PolynomialModule.single R i ((Polynomial.X : R[X]) • m) := by
@@ -333,7 +305,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_phi_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_phi_surjective : Function.Surjective (hs_phi (R := R) (N := N)) := by
   intro m
   refine ⟨PolynomialModule.single R 0 m, ?_⟩
@@ -347,7 +318,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_phi_psi_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_phi_psi_apply (q : PolynomialModule R N) : hs_phi (hs_psi q) = 0 := by
   induction q using PolynomialModule.induction_linear with
   | zero => simp
@@ -364,7 +334,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_phi_comp_psi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_phi_comp_psi :
   (hs_phi (R := R) (N := N)).comp (hs_psi (R := R) (N := N)) = 0 := by
   apply LinearMap.ext
@@ -380,7 +349,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_psi_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_psi_injective : Function.Injective (hs_psi (R := R) (N := N)) := by
   rw [injective_iff_map_eq_zero]
   intro q hq
@@ -436,7 +404,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_sub_single_mem_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_sub_single_mem_range (p : PolynomialModule R N) :
   p - PolynomialModule.single R 0 (hs_phi (R := R) (N := N) p)
     ∈ LinearMap.range (hs_psi (R := R) (N := N)) := by
@@ -476,7 +443,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_exact_psi_phi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_exact_psi_phi :
   Function.Exact (hs_psi (R := R) (N := N)) (hs_phi (R := R) (N := N)) := by
   rw [LinearMap.exact_iff]
@@ -496,7 +462,6 @@ variable {R : Type u} [CommRing R] {N : Type v} [AddCommGroup N] [Module R[X] N]
 /--
 [hs_char_shortExact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_char_shortExact :
   (ShortComplex.mk (ModuleCat.ofHom (hs_psi (R := R) (N := N)))
     (ModuleCat.ofHom (hs_phi (R := R) (N := N)))
@@ -506,7 +471,6 @@ private lemma hs_char_shortExact :
 
 end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_polynomial_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -533,16 +497,15 @@ private lemma hs_polynomial_step {R : Type u} [CommRing R] [Small.{v} R] [Small.
   have h3 : HasProjectiveDimensionLT (ModuleCat.of R[X] (N : Type v)) (d + 2) :=
     hS.hasProjectiveDimensionLT_X₃ (d + 1) hNLT h2
   exact h3
-attribute [local instance] RingHomInvPair.of_ringEquiv
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
+
+attribute [local instance] RingHomInvPair.of_ringEquiv
 
 /--
 [hs_ringEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
-@[path]
 private lemma hs_ringEquiv {A B : Type u} [CommRing A] [CommRing B]
   [Small.{v} A] [Small.{v} B] (e : A ≃+* B) (d : ℕ)
   (h : hs_AllLE.{u, v} (R := B) d) : hs_AllLE.{u, v} (R := A) d := by
@@ -562,7 +525,6 @@ private lemma hs_ringEquiv {A B : Type u} [CommRing A] [CommRing B]
 
 end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_field](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -576,9 +538,7 @@ private lemma hs_field (k : Type u) [Field k] [Small.{v} k] :
   exact (projective_iff_hasProjectiveDimensionLE_zero _).mp
     ((IsProjective.iff_projective (N : Type v)).mp hproj)
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_mvPolynomial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -596,9 +556,7 @@ private lemma hs_mvPolynomial (k : Type u) [Field k] [Small.{v} k] (n : ℕ) :
     have hpoly := hs_polynomial_step (R := MvPolynomial (Fin n) k) n ih
     exact hs_ringEquiv (MvPolynomial.finSuccEquiv k n).toRingEquiv (n + 1) hpoly
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_small_of_nontrivial](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -626,23 +584,19 @@ private lemma hs_small_of_nontrivial {k : Type u} [Field k] {n : ℕ} {M : Type 
       rwa [← map_mul, inv_mul_cancel₀ (sub_ne_zero.mpr hne), map_one, one_smul] at hmul
     exact hm₀ h2
   exact small_of_injective hinj
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 /-!
 # Hilbert syzygy theorem
 Hilbert's syzygy theorem: finitely generated modules over
 `MvPolynomial (Fin n) k` have projective dimension at most `n`.
 -/
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
-namespace MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hilbert_syzygy](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
 -/
 @[path]
-lemma hilbert_syzygy
+private lemma hilbert_syzygy
   [Field k] [AddCommGroup M]
   {n : ℕ} [Module (MvPolynomial (Fin n) k) M] [Module.Finite (MvPolynomial (Fin n) k) M] :
 -- imply
@@ -658,7 +612,6 @@ lemma hilbert_syzygy
     have hksmallI := hksmall
     exact hs_mvPolynomial k n (ModuleCat.of _ M)
 
-end MathlibExt.RingTheory.Polynomial.HilbertSyzygyWanted
 
 /--
 [hs_coeff_X_smul_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Polynomial/HilbertSyzygy.lean)
@@ -672,5 +625,11 @@ private lemma hs_coeff_X_smul_zero {R : Type u} [CommRing R] {N : Type v}
 
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

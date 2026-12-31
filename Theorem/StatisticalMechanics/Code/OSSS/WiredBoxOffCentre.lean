@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentTranslation
 public import Theorem.StatisticalMechanics.Code.OSSS.CenteredFirstHit
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13

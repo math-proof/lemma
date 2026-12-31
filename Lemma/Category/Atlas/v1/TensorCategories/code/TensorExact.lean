@@ -4,13 +4,16 @@ import Def.v1.Atlas.TensorCategories.code.TensorExact.Part3
 open CategoryTheory MonoidalCategory Limits Opposite
 
 
-namespace CategoryTheory
+open CategoryTheory
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [tensor_biexact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorExact.lean)
 -/
 @[path]
-lemma tensor_biexact
+private lemma tensor_biexact
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -21,15 +24,12 @@ lemma tensor_biexact
 -- proof
   ⟨tensorLeft_exact X, tensorRight_exact X⟩
 
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [proposition_1_13_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorExact.lean)
 -/
 @[path]
-lemma proposition_1_13_1
+private lemma proposition_1_13_1
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -38,17 +38,14 @@ lemma proposition_1_13_1
 -- imply
   exactFunctor C C (tensorLeft X) ∧ exactFunctor C C (tensorRight X) :=
 -- proof
-  tensor_biexact X
+  tensor_biexact
 
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [dualization_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorExact.lean)
 -/
 @[path]
-lemma dualization_exact
+private lemma dualization_exact
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -58,15 +55,12 @@ lemma dualization_exact
 -- proof
   ⟨rightDualizationFunctor_exact, leftDualizationFunctor_exact⟩
 
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [prop_1_13_5](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorExact.lean)
 -/
 @[path]
-lemma prop_1_13_5
+private lemma prop_1_13_5
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -76,7 +70,6 @@ lemma prop_1_13_5
 -- proof
   dualization_exact
 
-end CategoryTheory
 
 /--
 [rightAdjointMateEquiv_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorExact.lean)

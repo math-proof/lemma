@@ -9,7 +9,10 @@ public import Abbrev.Analysis.Section_9_8
 public import Theorem.Analysis.Section_10_1.Part2
 public import Abbrev.Analysis.Section_10_2
 public import Theorem.Analysis.Section_11_6
-public import Abbrev.Analysis.Section_11_8.Part7
+public import Mathlib.Topology.Instances.Irrational
+public import Theorem.Analysis.Section_11_8.Part6
+public import Abbrev.Chapter11.Real.FunctionRealS.BoundedInterval.FunctionRealS
+public import Abbrev.Chapter11.Prop.FunctionRealS.BoundedInterval.FunctionRealS
 public import Theorem.Analysis.Section_11_9.Part3
 public import Abbrev.Chapter11.FunctionRealS
 

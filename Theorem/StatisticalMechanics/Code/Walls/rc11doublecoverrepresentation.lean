@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc10core
 public import Theorem.StatisticalMechanics.Code.Walls.rc10core.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.ReimerDoubled.Part6
 open Finset

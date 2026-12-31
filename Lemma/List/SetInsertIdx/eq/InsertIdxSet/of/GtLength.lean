@@ -21,7 +21,7 @@ private lemma main
     match i with
     | 0 =>
       rw [InsertIdx.eq.Append_Cons_Drop.GeLength (by simp)]
-      rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by simp)]
+      rw [Set.eq.Append_Cons_Drop_Add_1.GtLength (by simp)]
       rw [InsertIdx.eq.Append_Cons_Drop.GeLength (by simp)]
       simp
     | i + 1 =>

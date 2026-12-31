@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc97precursor.Part2
+import all Def.StatisticalMechanics.Code.Percolation.MengerCorridors
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationExistence2.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc97precursor.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.TrifurcationFiniteEnergy.Part3

@@ -5,16 +5,17 @@ import Theorem.v1.Atlas.AlgebraicGeometryI.code.ChevalleyImage
 import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyImage
 import Def.v1.Atlas.AlgebraicGeometryI.code.BertiniDimensionCount.Part2
 import Structure.BertiniArithmetic.BertiniThm221.EqAdd_SubSubN_D_1Sub.LtSubN_1.Any_IsSmoothSection
+
+
 open BertiniArithmetic
 
 
-namespace BertiniArithmetic
 
 /--
 [incidence_dim_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniDimensionCount.lean)
 -/
 @[path]
-lemma incidence_dim_eq
+private lemma incidence_dim_eq
   {d n : ℕ}
 -- given
   (hdn : d < n) :
@@ -23,15 +24,13 @@ lemma incidence_dim_eq
 -- proof
   simp [incidenceDim, fiberDim]; omega
 
-end BertiniArithmetic
 
-namespace BertiniArithmetic
 
 /--
 [incidence_dim_lt_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniDimensionCount.lean)
 -/
 @[path]
-lemma incidence_dim_lt_dual
+private lemma incidence_dim_lt_dual
   {d n : ℕ}
 -- given
   (hdn : d < n) :
@@ -40,15 +39,13 @@ lemma incidence_dim_lt_dual
 -- proof
   simp [incidenceDim, fiberDim, dualDim]; omega
 
-end BertiniArithmetic
 
-namespace BertiniArithmetic
 
 /--
 [bertini_codimension_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniDimensionCount.lean)
 -/
 @[path]
-lemma bertini_codimension_bound
+private lemma bertini_codimension_bound
   {d n : ℕ}
 -- given
   (hdn : d < n) :
@@ -57,30 +54,27 @@ lemma bertini_codimension_bound
 -- proof
   simp [dualDim, incidenceDim, fiberDim]; omega
 
-end BertiniArithmetic
 
-namespace BertiniArithmetic
 
 /--
 [pred_lt_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniDimensionCount.lean)
 -/
 @[path]
-lemma pred_lt_of_pos
+private lemma pred_lt_of_pos
   {n : ℕ}
 -- given
   (hn : 0 < n) :
 -- imply
   n - 1 < n := by
 -- proof
-omega
+  omega
 
-end BertiniArithmetic
 
 /--
 [exists_not_mem_of_ne_univ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniDimensionCount.lean)
 -/
 @[path]
-lemma exists_not_mem_of_ne_univ
+private lemma exists_not_mem_of_ne_univ
   {Z : Set X}
 -- given
   (hne : Z ≠ Set.univ) :
@@ -96,7 +90,7 @@ set_option linter.unusedVariables false in
 [bertini_projective_chevalley_gap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BertiniDimensionCount.lean)
 -/
 @[path]
-lemma bertini_projective_chevalley_gap
+private lemma bertini_projective_chevalley_gap
   {HyperplaneIndex : Type}
   {n d : ℕ}
 -- given
@@ -111,4 +105,8 @@ lemma bertini_projective_chevalley_gap
   exists_not_mem_of_ne_univ h_bad_proper
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

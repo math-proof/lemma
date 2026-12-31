@@ -1,5 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+
+
 open Finset Matrix BigOperators
 
 
@@ -7,7 +9,7 @@ open Finset Matrix BigOperators
 [exists_t_of_fm_constraints](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/MinkowskiWeyl.lean)
 -/
 @[path]
-lemma exists_t_of_fm_constraints
+private lemma exists_t_of_fm_constraints
   {m : ℕ}
   {c : Fin m → ℝ}
   {d : Fin m → ℝ}
@@ -25,8 +27,8 @@ lemma exists_t_of_fm_constraints
     intro i
     obtain hci | hci | hci := lt_trichotomy (c i) 0
     · suffices h : d i / c i ≤ P.inf' hP_ne (fun j => d j / c j) by
-      have := mul_le_mul_of_nonpos_left h hci.le
-      rwa [mul_div_cancel₀ (d i) (ne_of_lt hci)] at this
+        have := mul_le_mul_of_nonpos_left h hci.le
+        rwa [mul_div_cancel₀ (d i) (ne_of_lt hci)] at this
       apply Finset.le_inf'
       intro j hj; simp [P] at hj
       have hpair := hfm_pair j i hj hci
@@ -70,7 +72,7 @@ lemma exists_t_of_fm_constraints
 [polyhedron_projection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/MinkowskiWeyl.lean)
 -/
 @[path]
-lemma polyhedron_projection
+private lemma polyhedron_projection
   {n m : ℕ}
   {C : Matrix (Fin m) (Fin n) ℝ}
   {c : Fin m → ℝ}
@@ -98,7 +100,7 @@ lemma polyhedron_projection
     show ∑ j : Fin n, A' idx j * y j ≤ b' idx
     rcases h : e.symm idx with ⟨i, hi⟩ | ⟨⟨i, hi⟩, ⟨k, hk⟩⟩
     · have hA_eq : ∀ j, A' idx j = C i j := by
-      intro j; simp only [A']; rw [show e.symm idx = Sum.inl ⟨i, hi⟩ from h]
+        intro j; simp only [A']; rw [show e.symm idx = Sum.inl ⟨i, hi⟩ from h]
       have hb_eq : b' idx = d i := by
         simp only [b']; rw [show e.symm idx = Sum.inl ⟨i, hi⟩ from h]
       rw [show ∑ j, A' idx j * y j = ∑ j, C i j * y j from by
@@ -107,7 +109,7 @@ lemma polyhedron_projection
       have := ht i
       rwa [hi, zero_mul, add_zero] at this
     · have hA_eq : ∀ j, A' idx j = (-c k) * C i j + (c i) * C k j := by
-      intro j; simp only [A']; rw [show e.symm idx = Sum.inr (⟨i, hi⟩, ⟨k, hk⟩) from h]
+        intro j; simp only [A']; rw [show e.symm idx = Sum.inr (⟨i, hi⟩, ⟨k, hk⟩) from h]
       have hb_eq : b' idx = (-c k) * d i + (c i) * d k := by
         simp only [b']; rw [show e.symm idx = Sum.inr (⟨i, hi⟩, ⟨k, hk⟩) from h]
       rw [show ∑ j, A' idx j * y j = ∑ j, ((-c k) * C i j + (c i) * C k j) * y j from by
@@ -131,7 +133,7 @@ lemma polyhedron_projection
     suffices h : ∃ t : ℝ, ∀ i : Fin m, c i * t ≤ d i - ∑ j, C i j * y j by
       obtain ⟨t, ht⟩ := h
       exact ⟨t, fun i => by linarith [ht i]⟩
-    apply exists_t_of_fm_constraints c (fun i => d i - ∑ j, C i j * y j)
+    apply exists_t_of_fm_constraints (c := c) (d := fun i => d i - ∑ j, C i j * y j)
     · intro k hk
       have := hy (e (Sum.inl ⟨k, hk⟩ : I))
       simp only [A', b'] at this
@@ -152,7 +154,7 @@ lemma polyhedron_projection
 [convexHull_polyhedron_point_eq_projection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/MinkowskiWeyl.lean)
 -/
 @[path]
-lemma convexHull_polyhedron_point_eq_projection
+private lemma convexHull_polyhedron_point_eq_projection
   {n m : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -240,13 +242,13 @@ lemma convexHull_polyhedron_point_eq_projection
     simp only [Set.mem_iUnion]
     by_cases ht0 : t = 0
     · have hd : ∀ i : Fin m, ∑ j, A i j * ((y - v) j) ≤ 0 := by
-      intro i
-      have := hconstr i
-      simp only [ht0, mul_zero, add_zero] at this
-      simp only [PiLp.sub_apply]
-      have heq : ∑ j, A i j * (y j - v j) = (∑ j, A i j * y j) - (∑ j, A i j * v j) := by
-        rw [← Finset.sum_sub_distrib]; congr 1; funext j; ring
-      linarith [heq]
+        intro i
+        have := hconstr i
+        simp only [ht0, mul_zero, add_zero] at this
+        simp only [PiLp.sub_apply]
+        have heq : ∑ j, A i j * (y j - v j) = (∑ j, A i j * y j) - (∑ j, A i j * v j) := by
+          rw [← Finset.sum_sub_distrib]; congr 1; funext j; ring
+        linarith [heq]
       have heq := hbdd (y - v) hd
       have hy_eq : y = v := eq_of_sub_eq_zero heq
       obtain ⟨x₀, hx₀P⟩ := hPne
@@ -284,7 +286,7 @@ lemma convexHull_polyhedron_point_eq_projection
 [polyhedron_convex_hull_point](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/MinkowskiWeyl.lean)
 -/
 @[path]
-lemma polyhedron_convex_hull_point
+private lemma polyhedron_convex_hull_point
   {n m : ℕ}
   {A : Matrix (Fin m) (Fin n) ℝ}
   {b : Fin m → ℝ}
@@ -295,15 +297,16 @@ lemma polyhedron_convex_hull_point
 -- imply
   ∃ (m' : ℕ) (A' : Matrix (Fin m') (Fin n) ℝ) (b' : Fin m' → ℝ), (convexHull ℝ ({x : EuclideanSpace ℝ (Fin n) | ∀ i, ∑ j, A i j * (x j) ≤ b i} ∪ {v})) = {x | ∀ i : Fin m', ∑ j, A' i j * (x j) ≤ b' i} := by
 -- proof
-  obtain ⟨m₁, C, c, d, hconv⟩ := convexHull_polyhedron_point_eq_projection A b v hP hbdd
-  obtain ⟨m', A', b', hproj⟩ := polyhedron_projection C c d
+  obtain ⟨m₁, C, c, d, hconv⟩ :=
+    convexHull_polyhedron_point_eq_projection (A := A) (b := b) (v := v) hP hbdd
+  obtain ⟨m', A', b', hproj⟩ := polyhedron_projection (C := C) (c := c) (d := d)
   exact ⟨m', A', b', by rw [hconv, hproj]⟩
 
 /--
 [polytope_trivial_recession_cone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/MinkowskiWeyl.lean)
 -/
 @[path]
-lemma polytope_trivial_recession_cone
+private lemma polytope_trivial_recession_cone
   {n : ℕ}
   {S : Finset (EuclideanSpace ℝ (Fin n))}
   {m : ℕ}
@@ -377,7 +380,7 @@ lemma polytope_trivial_recession_cone
 [minkowski_weyl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Polyhedra/MinkowskiWeyl.lean)
 -/
 @[path]
-lemma minkowski_weyl
+private lemma minkowski_weyl
   {n : ℕ}
   {S : Finset (EuclideanSpace ℝ (Fin n))}
 -- given
@@ -424,12 +427,17 @@ lemma minkowski_weyl
           rw [← hA']; exact subset_convexHull ℝ _ (Finset.mem_coe.mpr hs₀)
         exact this i⟩
     have hbdd' : ∀ d : EuclideanSpace ℝ (Fin n), (∀ i, ∑ j, A' i j * d j ≤ 0) → d = 0 :=
-      polytope_trivial_recession_cone s hs A' b' hA'
-    obtain ⟨m'', A'', b'', hfinal⟩ := polyhedron_convex_hull_point A' b' a hP' hbdd'
+      polytope_trivial_recession_cone (S := s) (A := A') (b := b') hs hA'
+    obtain ⟨m'', A'', b'', hfinal⟩ :=
+      polyhedron_convex_hull_point (A := A') (b := b') (v := a) hP' hbdd'
     refine ⟨m'', A'', b'', ?_⟩
     have hcoe : (↑(cons a s ha) : Set (EuclideanSpace ℝ (Fin n))) = (↑s : Set _) ∪ {a} := by
       ext x; simp
     rw [hcoe, ← convexHull_convexHull_union_left (↑s) {a}, hA', hfinal]
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

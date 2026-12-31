@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec21Chevalley
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec21Chevalley
 open PrimeSpectrum Topology
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [fiberDimGeInImage_eq_inter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec21Chevalley.lean)
 -/
 @[path]
-lemma fiberDimGeInImage_eq_inter
+private lemma main
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -19,11 +22,17 @@ lemma fiberDimGeInImage_eq_inter
   ext q
   simp [fiberDimGeInImage, fiberDimGe, Set.mem_inter_iff, Set.mem_setOf_eq]
 
+
+/--
+[fiberDimGeInImage_eq_inter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec21Chevalley.lean)
+-/
+public abbrev fiberDimGeInImage_eq_inter := @_root_.main
+
 /--
 [chevalley_thm21_2_part1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec21Chevalley.lean)
 -/
 @[path]
-lemma chevalley_thm21_2_part1
+private lemma chevalley_thm21_2_part1_path
   {B A : Type*}
   [CommRing B]
   [CommRing A]
@@ -37,8 +46,7 @@ lemma chevalley_thm21_2_part1
     RingHom.finitePresentation_algebraMap.mpr
       (Algebra.FinitePresentation.of_finiteType.mp ‹Algebra.FiniteType B A›)
   exact PrimeSpectrum.isConstructible_range_comap hfp
-/-- Upper-semicontinuity of fiber dimension: the locus of points in `Spec B` where the fiber
-of a dominant finite-type morphism has dimension at least `d` is closed. -/
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

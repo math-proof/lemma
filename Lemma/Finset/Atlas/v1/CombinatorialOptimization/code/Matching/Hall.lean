@@ -1,15 +1,15 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-open Set
+open Set SimpleGraph
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SimpleGraph
 
 /--
 [hall_marriage_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Matching/Hall.lean)
 -/
 @[path]
-lemma hall_marriage_theorem
+private lemma hall_marriage_theorem
   {G : SimpleGraph V}
   [G.LocallyFinite]
   {A B : Set V}
@@ -48,8 +48,6 @@ lemma hall_marriage_theorem
       exact Nat.zero_le _
   ·
     exact exists_isMatching_of_forall_ncard_le hBip
-
-end SimpleGraph
 
 
 -- created on 2026-10-23

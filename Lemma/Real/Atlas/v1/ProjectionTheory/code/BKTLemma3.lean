@@ -5,13 +5,16 @@ open BKTProof
 open Finset Complex
 
 
-namespace BKTProof
+open BKTProof
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [l2NormSqHighFreq_mono_of_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/BKTLemma3.lean)
 -/
 @[path]
-lemma l2NormSqHighFreq_mono_of_subset
+private lemma l2NormSqHighFreq_mono_of_subset
   [DecidableEq α]
   {S T : Finset α}
   {f : α → ℂ}
@@ -51,15 +54,12 @@ lemma l2NormSqHighFreq_mono_of_subset
     sum_le_sum_of_subset_of_nonneg hST (fun _ _ _ => by positivity)
   linarith
 
-end BKTProof
-
-namespace BKTProof
 
 /--
 [l2NormHighFreq_mono_of_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/BKTLemma3.lean)
 -/
 @[path]
-lemma l2NormHighFreq_mono_of_subset
+private lemma l2NormHighFreq_mono_of_subset
   [DecidableEq α]
   {S T : Finset α}
   {f : α → ℂ}
@@ -70,27 +70,22 @@ lemma l2NormHighFreq_mono_of_subset
   l2NormHighFreq S f ≤ l2NormHighFreq T f := by
 -- proof
   unfold l2NormHighFreq
-  exact Real.sqrt_le_sqrt (l2NormSqHighFreq_mono_of_subset hST hS f)
+  exact Real.sqrt_le_sqrt (l2NormSqHighFreq_mono_of_subset (f := f) hST hS)
 
-end BKTProof
-
-namespace BKTProof
 
 /--
 [bkt_lemma3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/BKTLemma3.lean)
 -/
 @[path]
-lemma bkt_lemma3
+private lemma bkt_lemma3
   {q : ℕ}
   [NeZero q]
   {f : ZMod q → ℂ} :
 -- imply
   l2NormHighFreq (univ.filter (fun x : ZMod q => IsUnit x)) f ≤ l2NormHighFreq (univ : Finset (ZMod q)) f :=
 -- proof
-  l2NormHighFreq_mono_of_subset (filter_subset _ _)
-    ⟨1, mem_filter.mpr ⟨mem_univ _, isUnit_one⟩⟩ f
-
-end BKTProof
+  l2NormHighFreq_mono_of_subset (f := f) (filter_subset _ _)
+    ⟨1, mem_filter.mpr ⟨mem_univ (1 : ZMod q), isUnit_one⟩⟩
 
 
 -- created on 2026-10-23

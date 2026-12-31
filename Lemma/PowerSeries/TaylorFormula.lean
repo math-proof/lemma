@@ -1,14 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+open PowerSeries
+open scoped PowerSeries
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace PowerSeries
 
 /--
 [taylorFormula](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/PowerSeries/TaylorFormula.lean)
 -/
 @[path]
-lemma taylorFormula
+private lemma main
   [CommRing R] [Algebra ℚ R]
   {f : PowerSeries R} :
 -- imply
@@ -26,11 +29,10 @@ lemma taylorFormula
     ← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul ℚ,
     inv_smul_smul₀ (by exact_mod_cast (d 1).factorial_ne_zero)]
   have h : (d 0 + d 1).choose (d 1) = (d 0 + d 1).choose (d 0) := by
-    rwa [add_comm (d 0) (d 1)]
+    rw [add_comm (d 0) (d 1)]
+    exact Nat.choose_symm_add
   rw [h]
-
-end PowerSeries
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

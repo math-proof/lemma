@@ -40,10 +40,10 @@ private lemma eq_of_valuationSubring_eq_aux
   else
     have hvx0 : v x ≠ 0 := (v.ne_zero_iff).mpr hx
     set k := WithZero.log (v x) with hk
-    have hvx : v x = v (π ^ (-k)) := by
+    have hvx : v x = v (π ^ -k) := by
       rw [map_zpow₀, hπ, ← WithZero.exp_zsmul, smul_eq_mul, mul_neg, mul_one, neg_neg, hk,
         WithZero.exp_log hvx0]
-    have hwx : w x = w (π ^ (-k)) := heq.eq_iff.mp hvx
+    have hwx : w x = w (π ^ -k) := heq.eq_iff.mp hvx
     rw [hwx, map_zpow₀, hwπ, hvx, map_zpow₀, hπ]
 private lemma valuationSubring_comap
   {L : Type*}

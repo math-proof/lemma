@@ -30,6 +30,34 @@ section HenselIII
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [IsAdicComplete (maximalIdeal A) A]
 
+theorem hensel_lemma_III
+    (f : A[X])
+    (g_bar h_bar : (A ⧸ maximalIdeal A)[X])
+    (hfact : Polynomial.map (Ideal.Quotient.mk (maximalIdeal A)) f = g_bar * h_bar)
+    (hcoprime : IsCoprime g_bar h_bar)
+    (hg : g_bar ≠ 0 := by exact Polynomial.X_sub_C_ne_zero _) :
+    ∃ (g h : A[X]),
+      f = g * h ∧
+      Polynomial.map (Ideal.Quotient.mk (maximalIdeal A)) g = g_bar ∧
+      Polynomial.map (Ideal.Quotient.mk (maximalIdeal A)) h = h_bar ∧
+      g.natDegree = g_bar.natDegree := by sorry
+
+theorem irreducible_no_coprime_factor_mod
+    {f : A[X]}
+    (hirr : Irreducible f)
+    (g_bar h_bar : (A ⧸ maximalIdeal A)[X])
+    (hfact : Polynomial.map (Ideal.Quotient.mk (maximalIdeal A)) f = g_bar * h_bar)
+    (hcoprime : IsCoprime g_bar h_bar) :
+    IsUnit g_bar ∨ IsUnit h_bar := by
+  by_cases hg : g_bar = 0
+  · exact Or.inr (isCoprime_zero_left.mp (hg ▸ hcoprime))
+  obtain ⟨g, h, hgh, hg_map, hh_map, _⟩ := hensel_lemma_III f g_bar h_bar hfact hcoprime hg
+  rcases hirr.isUnit_or_isUnit hgh with hgu | hhu
+  · exact Or.inl (hg_map ▸ (Polynomial.mapRingHom
+      (Ideal.Quotient.mk (maximalIdeal A))).isUnit_map hgu)
+  · exact Or.inr (hh_map ▸ (Polynomial.mapRingHom
+      (Ideal.Quotient.mk (maximalIdeal A))).isUnit_map hhu)
+
 end HenselIII
 
 

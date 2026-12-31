@@ -48,7 +48,7 @@ private lemma main
     Module.mem_support_iff_of_finite]
   intro hle
   apply hsq
-  have hann : algebraMap S (R' ⊗[R] S) s ∈ Module.annihilator (R' ⊗[R] S) ((R' ⊗[R] S) ⊗[S] Ω[S⁄R]) := by
+  have hann : algebraMap S R' ⊗[R] S s ∈ Module.annihilator R' ⊗[R] S (R' ⊗[R] S ⊗[S] Ω[S⁄R]) := by
     rw [Module.mem_annihilator]
     intro x
     induction x using TensorProduct.inductionOn with

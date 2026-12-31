@@ -1,33 +1,32 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.NumberTheory.Ramanujan.Part1Ch3Entry14LagrangeSeries
+
+
 open scoped Interval Topology
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Entry14LagrangeSeries
 
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [lagrangeSeriesCoefficient_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
 -/
 @[path]
-lemma lagrangeSeriesCoefficient_zero
+private lemma lagrangeSeriesCoefficient_zero
   {p q n : ℝ} :
 -- imply
   lagrangeSeriesCoefficient p q n 0 = 1 := by
 -- proof
   simp [lagrangeSeriesCoefficient]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [lagrangeSeriesCoefficient_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
 -/
 @[path]
-lemma lagrangeSeriesCoefficient_of_ne_zero
+private lemma lagrangeSeriesCoefficient_of_ne_zero
   {p q n : ℝ}
   {k : ℕ}
 -- given
@@ -39,9 +38,7 @@ lemma lagrangeSeriesCoefficient_of_ne_zero
 -- proof
   simp [lagrangeSeriesCoefficient, hk]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Coeff_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -50,9 +47,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 private lemma ch3E14Coeff_zero (p q n : ℝ) : ch3E14Coeff p q n 0 = 1 := by
   simp [ch3E14Coeff]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Coeff_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -101,9 +96,7 @@ private lemma ch3E14Coeff_sub (p q y : ℝ) (k : ℕ) :
     field_simp
     ring_nf
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Polynomial_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -130,9 +123,7 @@ private lemma ch3E14Polynomial_eval (p q n : ℝ) (k : ℕ) :
     rw [hprod, div_eq_mul_inv]
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Coeff_zero_param](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -146,9 +137,7 @@ private lemma ch3E14Coeff_zero_param (p q : ℝ) (k : ℕ) :
   · rw [ch3E14Coeff, lagrangeSeriesCoefficient_of_ne_zero p q 0 hk]
     simp [hk]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Convolution_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -170,9 +159,7 @@ private lemma ch3E14Convolution_sub (p q r s : ℝ) (m : ℕ) :
   rw [Nat.add_sub_add_right]
   ring_nf
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Coeff_add_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -234,9 +221,7 @@ private lemma ch3E14Coeff_add_of_ne_zero (p q r s : ℝ) (hq : q ≠ 0) (m : ℕ
     rw [hevalP, hevalQ] at h
     simpa only [Nat.succ_eq_add_one] using h
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [lagrangeSeriesCoefficient_add_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -264,15 +249,13 @@ private lemma lagrangeSeriesCoefficient_add_zero (p r s : ℝ) (m : ℕ) :
   push_cast
   exact h
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [lagrangeSeriesCoefficient_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
 -/
 @[path]
-lemma lagrangeSeriesCoefficient_add
+private lemma lagrangeSeriesCoefficient_add
   {p q r s : ℝ}
   {m : ℕ} :
 -- imply
@@ -304,9 +287,7 @@ lemma lagrangeSeriesCoefficient_add
       rw [ch3E14Coeff, ch3E14Coeff, ← hfactorial]
       field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Coeff_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -339,9 +320,7 @@ private lemma ch3E14Coeff_add (p q r s : ℝ) (m : ℕ) :
       rw [h]
     _ = ch3E14Coeff p q (r + s) m := rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_factorial_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -349,23 +328,21 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 @[path]
 private lemma ch3E14_factorial_le (n : ℕ) (hn : 1 ≤ n) :
   (Nat.factorial n : ℝ) ≤ Real.exp 1 *
-    (√(2 * n) * ((n : ℝ) / Real.exp 1) ^ n) := by
+    (Real.sqrt (2 * n) * ((n : ℝ) / Real.exp 1) ^ n) := by
   have hmono : Stirling.stirlingSeq n ≤ Stirling.stirlingSeq 1 := by
     have h := Stirling.stirlingSeq'_antitone (Nat.zero_le (n - 1))
     simpa [Function.comp_apply, Nat.sub_add_cancel hn] using h
   rw [Stirling.stirlingSeq, Stirling.stirlingSeq_one] at hmono
-  have hden : 0 < √(2 * n) * ((n : ℝ) / Real.exp 1) ^ n := by positivity
+  have hden : 0 < Real.sqrt (2 * n) * ((n : ℝ) / Real.exp 1) ^ n := by positivity
   rw [div_le_iff₀ hden] at hmono
-  have hsqrt : 1 ≤ √2 := by
+  have hsqrt : 1 ≤ Real.sqrt 2 := by
     nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_nonneg 2]
-  have hconst : Real.exp 1 / √2 ≤ Real.exp 1 := by
+  have hconst : Real.exp 1 / Real.sqrt 2 ≤ Real.exp 1 := by
     rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 2))]
     nlinarith [Real.exp_pos 1]
   exact hmono.trans (mul_le_mul_of_nonneg_right hconst hden.le)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_Gamma_le_interpolate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -401,9 +378,7 @@ private lemma ch3E14_Gamma_le_interpolate (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
       congr 1
       ring_nf
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_Gamma_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -411,7 +386,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 @[path]
 private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
   Real.Gamma y ≤ Real.exp 2 *
-    (√(2 * y) * (y / Real.exp 1) ^ (y - 1)) := by
+    (Real.sqrt (2 * y) * (y / Real.exp 1) ^ (y - 1)) := by
   let c : ℕ := ⌈y⌉₊
   let n : ℕ := c - 1
   let x : ℝ := y - n
@@ -442,7 +417,7 @@ private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
   have hpow : (((n - 1 : ℕ) : ℝ) / Real.exp 1) ^ (n - 1) ≤
     (y / Real.exp 1) ^ (n - 1) := by
     exact pow_le_pow_left₀ (by positivity) hbase (n - 1)
-  have hsqrt : √(2 * ((n - 1 : ℕ) : ℝ)) ≤ √(2 * y) := by
+  have hsqrt : Real.sqrt (2 * ((n - 1 : ℕ) : ℝ)) ≤ Real.sqrt (2 * y) := by
     exact Real.sqrt_le_sqrt (by nlinarith)
   have hnx : (n : ℝ) ^ x ≤ y ^ x := by
     exact Real.rpow_le_rpow (Nat.cast_nonneg n) hny hx0.le
@@ -453,14 +428,14 @@ private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
   calc
     Real.Gamma y ≤ (Nat.factorial (n - 1) : ℝ) * (n : ℝ) ^ x := hinterp
     _ ≤ (Real.exp 1 *
-      (√(2 * ((n - 1 : ℕ) : ℝ)) *
+      (Real.sqrt (2 * ((n - 1 : ℕ) : ℝ)) *
         (((n - 1 : ℕ) : ℝ) / Real.exp 1) ^ (n - 1))) * (n : ℝ) ^ x := by
       gcongr
     _ ≤ (Real.exp 1 *
-      (√(2 * y) * (y / Real.exp 1) ^ (n - 1))) * y ^ x := by
+      (Real.sqrt (2 * y) * (y / Real.exp 1) ^ (n - 1))) * y ^ x := by
       gcongr
     _ ≤ Real.exp 2 *
-      (√(2 * y) * (y / Real.exp 1) ^ (y - 1)) := by
+      (Real.sqrt (2 * y) * (y / Real.exp 1) ^ (y - 1)) := by
       rw [← Real.rpow_natCast]
       have hypos : 0 < y := by linarith
       have hquot : 0 < y / Real.exp 1 := div_pos hypos (Real.exp_pos 1)
@@ -478,10 +453,10 @@ private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
         rw [Real.rpow_add hquot]
       have hrearrange :
         Real.exp 1 *
-          (√(2 * y) * (y / Real.exp 1) ^ ((n - 1 : ℕ) : ℝ)) *
+          (Real.sqrt (2 * y) * (y / Real.exp 1) ^ ((n - 1 : ℕ) : ℝ)) *
             ((y / Real.exp 1) ^ x * (Real.exp 1) ^ x) =
           Real.exp 1 * (Real.exp 1) ^ x *
-            (√(2 * y) *
+            (Real.sqrt (2 * y) *
               (y / Real.exp 1) ^ (((n - 1 : ℕ) : ℝ) + x)) := by
         rw [← hcombine]
         ring
@@ -494,9 +469,7 @@ private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
       rw [hexp, show Real.exp 2 = Real.exp 1 * Real.exp 1 by rw [← Real.exp_add]; norm_num]
       gcongr
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_inv_Gamma_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -510,9 +483,7 @@ private lemma ch3E14_inv_Gamma_add_one (s : ℝ) :
   · rw [Real.Gamma_add_one hs, mul_inv]
     rw [← mul_assoc, mul_inv_cancel₀ hs, one_mul]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_inv_Gamma_sub_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -532,9 +503,7 @@ private lemma ch3E14_inv_Gamma_sub_nat (x : ℝ) (m : ℕ) :
     push_cast
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_inv_Gamma_reflection](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -567,9 +536,7 @@ private lemma ch3E14_inv_Gamma_reflection {s : ℝ} (hs : s < 1) :
             rw [hreflect']
       _ = Real.Gamma (1 - s) * Real.sin (Real.pi * s) := by field_simp [hzero]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_abs_inv_Gamma_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -588,9 +555,7 @@ private lemma ch3E14_abs_inv_Gamma_le {s : ℝ} (hs : s < 1) :
       rw [div_le_iff₀ Real.pi_pos]
       nlinarith [Real.Gamma_pos_of_pos (sub_pos.mpr hs)]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_abs_prod_le_Gamma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -623,9 +588,7 @@ private lemma ch3E14_abs_prod_le_Gamma (x : ℝ) (k : ℕ)
   rw [hsame] at hinv
   exact mul_le_mul_of_nonneg_left hinv (Real.Gamma_pos_of_pos hx).le
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_shift_ratio_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -652,9 +615,7 @@ private lemma ch3E14_shift_ratio_le (u v B : ℝ) (hv : 0 < v) (hB : 0 ≤ B)
       rw [div_mul_eq_mul_div, div_le_iff₀ hv]
       nlinarith
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_shifted_entropy_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -762,9 +723,7 @@ private lemma ch3E14_shifted_entropy_le (α b β B : ℝ) (k : ℕ)
         mul_le_mul hratios hshifts hshift0 (Real.exp_pos _).le
       exact mul_le_mul_of_nonneg_right (by nlinarith [hpair]) (Real.rpow_nonneg hKE.le _)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_radius_mul_q_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -798,9 +757,7 @@ private lemma ch3E14_radius_mul_q_of_lt (p q : ℝ) (hp : 0 < p) (hq : 0 < q)
       rw [Real.rpow_add hq, Real.rpow_add hq]
     _ = _ := by rw [hzero, Real.rpow_zero, one_mul]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_product_scale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -826,9 +783,7 @@ private lemma ch3E14_product_scale (p q n : ℝ) (k : ℕ) (hq : q ≠ 0) :
       Finset.prod_mul_distrib
     _ = _ := by rw [Finset.prod_const, Finset.card_range]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_stirling_ratio_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -836,7 +791,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 @[path]
 private lemma ch3E14_stirling_ratio_le (k : ℕ) (hk : 1 ≤ k) :
   ((k : ℝ) * ((k : ℝ) / Real.exp 1) ^ ((k : ℝ) - 2)) /
-    (√(2 * Real.pi * k) * ((k : ℝ) / Real.exp 1) ^ (k : ℝ)) ≤
+    (Real.sqrt (2 * Real.pi * k) * ((k : ℝ) / Real.exp 1) ^ (k : ℝ)) ≤
     Real.exp 2 * (k : ℝ) ^ (-(3 / 2 : ℝ)) := by
   let K : ℝ := k
   let t : ℝ := K / Real.exp 1
@@ -844,8 +799,8 @@ private lemma ch3E14_stirling_ratio_le (k : ℕ) (hk : 1 ≤ k) :
     simp only [K]
     exact_mod_cast (Nat.zero_lt_of_lt hk)
   have ht : 0 < t := div_pos hK (Real.exp_pos 1)
-  have hsqrtK : 0 < √K := Real.sqrt_pos.2 hK
-  have hsqrt : √K ≤ √(2 * Real.pi * K) := by
+  have hsqrtK : 0 < Real.sqrt K := Real.sqrt_pos.2 hK
+  have hsqrt : Real.sqrt K ≤ Real.sqrt (2 * Real.pi * K) := by
     apply Real.sqrt_le_sqrt
     nlinarith [Real.two_le_pi]
   have hpowquot : t ^ (K - 2) / t ^ K = t ^ (-2 : ℝ) := by
@@ -861,30 +816,28 @@ private lemma ch3E14_stirling_ratio_le (k : ℕ) (hk : 1 ≤ k) :
   have hexp2 : (Real.exp 1) ^ (2 : ℕ) = Real.exp 2 := by
     rw [← Real.exp_nat_mul]
     norm_num
-  have hKpow : K ^ (-(3 / 2 : ℝ)) = (K * √K)⁻¹ := by
+  have hKpow : K ^ (-(3 / 2 : ℝ)) = (K * Real.sqrt K)⁻¹ := by
     have hexponent : -(3 / 2 : ℝ) = -(1 + 1 / 2) := by norm_num
     rw [hexponent, Real.rpow_neg hK.le, Real.rpow_add hK, Real.rpow_one,
       ← Real.sqrt_eq_rpow]
-  change (K * t ^ (K - 2)) / (√(2 * Real.pi * K) * t ^ K) ≤
+  change (K * t ^ (K - 2)) / (Real.sqrt (2 * Real.pi * K) * t ^ K) ≤
     Real.exp 2 * K ^ (-(3 / 2 : ℝ))
   have hrearrange :
-    (K * t ^ (K - 2)) / (√(2 * Real.pi * K) * t ^ K) =
-      (K / √(2 * Real.pi * K)) * (t ^ (K - 2) / t ^ K) := by
+    (K * t ^ (K - 2)) / (Real.sqrt (2 * Real.pi * K) * t ^ K) =
+      (K / Real.sqrt (2 * Real.pi * K)) * (t ^ (K - 2) / t ^ K) := by
     field_simp
   rw [hrearrange, hpowquot, htneg, hexp2, hKpow]
   have hleft :
-    K / √(2 * Real.pi * K) * (Real.exp 2 / K ^ 2) =
-      Real.exp 2 / (K * √(2 * Real.pi * K)) := by
+    K / Real.sqrt (2 * Real.pi * K) * (Real.exp 2 / K ^ 2) =
+      Real.exp 2 / (K * Real.sqrt (2 * Real.pi * K)) := by
     field_simp
-  have hright : Real.exp 2 * (K * √K)⁻¹ =
-    Real.exp 2 / (K * √K) := by rw [div_eq_mul_inv]
+  have hright : Real.exp 2 * (K * Real.sqrt K)⁻¹ =
+    Real.exp 2 / (K * Real.sqrt K) := by rw [div_eq_mul_inv]
   rw [hleft, hright]
   exact div_le_div_of_nonneg_left (Real.exp_pos 2).le (mul_pos hK hsqrtK)
     (mul_le_mul_of_nonneg_left hsqrt hK.le)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_coeff_radius_le_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1073,9 +1026,7 @@ private lemma ch3E14_coeff_radius_le_of_lt (p q N n : ℝ) (k : ℕ)
     _ = ((N / q) * Real.exp 4 * 2 * C₀ * Real.exp 2) *
       (k : ℝ) ^ (-(3 / 2 : ℝ)) := by ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_summable_norm_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1126,9 +1077,7 @@ private lemma ch3E14_summable_norm_of_lt (p q N n : ℝ) (a : ℂ)
       mul_le_mul_of_nonneg_left hapow (abs_nonneg _)
     _ ≤ C * (k : ℝ) ^ (-(3 / 2 : ℝ)) := by simpa only [C] using hcoeff
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_Gamma_add_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1143,9 +1092,7 @@ private lemma ch3E14_Gamma_add_nat (x : ℝ) (n : ℕ) (hx : 0 < x) :
       Real.Gamma_add_one (by positivity), ih, Finset.prod_range_succ]
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_shifted_factorial_le_prod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1189,9 +1136,7 @@ private lemma ch3E14_shifted_factorial_le_prod (x : ℝ) (n : ℕ)
         (x + ((n : ℝ) + 1)) := hmul
       _ = _ := by push_cast; ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_exists_Gamma_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1199,7 +1144,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 @[path]
 private lemma ch3E14_exists_Gamma_lower :
   ∃ c : ℝ, 0 < c ∧ ∀ y : ℝ, 4 ≤ y →
-    c * (√(2 * Real.pi * y) * (y / Real.exp 1) ^ (y - 1)) ≤
+    c * (Real.sqrt (2 * Real.pi * y) * (y / Real.exp 1) ^ (y - 1)) ≤
       Real.Gamma y := by
   obtain ⟨z, hz, hzmin⟩ := Real.exists_isMinOn_Gamma_Ioi
   let c₀ : ℝ := Real.Gamma z
@@ -1265,13 +1210,13 @@ private lemma ch3E14_exists_Gamma_lower :
   have hnmpow : ((m : ℝ) + 1) ^ θ ≥ (m : ℝ) ^ θ :=
     Real.rpow_le_rpow hmpos.le (by linarith) hθ₀
   have hraw : c₀ *
-    (√(2 * Real.pi * m) *
+    (Real.sqrt (2 * Real.pi * m) *
       (((m : ℝ) / Real.exp 1) ^ (y - 1))) ≤ Real.Gamma y := by
     rw [hrec]
     calc
-      c₀ * (√(2 * Real.pi * m) *
+      c₀ * (Real.sqrt (2 * Real.pi * m) *
         ((m : ℝ) / Real.exp 1) ^ (y - 1)) ≤
-        c₀ * (√(2 * Real.pi * m) *
+        c₀ * (Real.sqrt (2 * Real.pi * m) *
           ((((m : ℝ) / Real.exp 1) ^ m) * (m : ℝ) ^ θ)) := by
             exact mul_le_mul_of_nonneg_left
               (mul_le_mul_of_nonneg_left hpowers (Real.sqrt_nonneg _)) hc₀.le
@@ -1293,10 +1238,10 @@ private lemma ch3E14_exists_Gamma_lower :
     push_cast
     linarith
   have hshifted : c₀ *
-    (√(2 * Real.pi * (y - 2)) *
+    (Real.sqrt (2 * Real.pi * (y - 2)) *
       (((y - 2) / Real.exp 1) ^ (y - 1))) ≤ Real.Gamma y := by
-    have hsqrtm : √(2 * Real.pi * (y - 2)) ≤
-      √(2 * Real.pi * m) := by
+    have hsqrtm : Real.sqrt (2 * Real.pi * (y - 2)) ≤
+      Real.sqrt (2 * Real.pi * m) := by
       apply Real.sqrt_le_sqrt
       exact mul_le_mul_of_nonneg_left hmy (mul_nonneg (by norm_num) Real.pi_pos.le)
     have hpowm : ((y - 2) / Real.exp 1) ^ (y - 1) ≤
@@ -1330,29 +1275,27 @@ private lemma ch3E14_exists_Gamma_lower :
         Real.exp (-4) *
           (Real.exp 4 * ((y - 2) / Real.exp 1) ^ (y - 1)) := by gcongr
       _ = _ := by rw [← mul_assoc, hexpinv, one_mul]
-  have hsqrtcompare : √(2 * Real.pi * y) / 2 ≤
-    √(2 * Real.pi * (y - 2)) := by
+  have hsqrtcompare : Real.sqrt (2 * Real.pi * y) / 2 ≤
+    Real.sqrt (2 * Real.pi * (y - 2)) := by
     have hrad : 2 * Real.pi * y ≤ 4 * (2 * Real.pi * (y - 2)) := by
       nlinarith [Real.pi_pos]
     have hs := Real.sqrt_le_sqrt hrad
     rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)] at hs
-    have hs4 : √(4 : ℝ) = 2 := by
+    have hs4 : Real.sqrt (4 : ℝ) = 2 := by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
     rw [hs4] at hs
     linarith
   simp only [c]
   calc
     c₀ * Real.exp (-4) / 2 *
-      (√(2 * Real.pi * y) * (y / Real.exp 1) ^ (y - 1)) =
-      c₀ * ((√(2 * Real.pi * y) / 2) *
+      (Real.sqrt (2 * Real.pi * y) * (y / Real.exp 1) ^ (y - 1)) =
+      c₀ * ((Real.sqrt (2 * Real.pi * y) / 2) *
         (Real.exp (-4) * (y / Real.exp 1) ^ (y - 1))) := by ring
-    _ ≤ c₀ * (√(2 * Real.pi * (y - 2)) *
+    _ ≤ c₀ * (Real.sqrt (2 * Real.pi * (y - 2)) *
       ((y - 2) / Real.exp 1) ^ (y - 1)) := by gcongr
     _ ≤ Real.Gamma y := hshifted
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_inverse_shift_ratio_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1373,9 +1316,7 @@ private lemma ch3E14_inverse_shift_ratio_le (u v B : ℝ) (hu : 0 < u) (hv : 0 <
       _ ≤ Real.exp (2 * B) :=
         ch3E14_shift_ratio_le u v B hv hB huv hBv hu_one
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_radius_mul_q_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1408,9 +1349,7 @@ private lemma ch3E14_radius_mul_q_of_gt (p q : ℝ) (hp : 0 < p) (hq : 0 < q)
       rw [Real.rpow_add hq, Real.rpow_add hq]
     _ = _ := by rw [hzero, Real.rpow_zero, one_mul]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_prod_eq_Gamma_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1434,9 +1373,7 @@ private lemma ch3E14_prod_eq_Gamma_div (x : ℝ) (k : ℕ) (hk : 1 ≤ k) (hx : 
     field_simp
   simpa only [div_eq_mul_inv] using hprod
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_shifted_entropy_div_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1552,9 +1489,7 @@ private lemma ch3E14_shifted_entropy_div_le (α d β B : ℝ) (k : ℕ)
     mul_le_mul hratios hshifts (by positivity) (Real.exp_pos _).le
   exact mul_le_mul_of_nonneg_right (by nlinarith [hpair]) (Real.rpow_nonneg hKE.le _)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_sqrt_ratio_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1563,51 +1498,49 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 private lemma ch3E14_sqrt_ratio_gt (α d X Z : ℝ) (k : ℕ)
   (hα : 0 < α) (hd : 0 < d) (hZ : 0 < Z)
   (hXle : X ≤ 2 * α * k) (hdle : d * k ≤ 2 * Z) (hk : 1 ≤ k) :
-  √(2 * X) /
-    (√(2 * Real.pi * Z) * √(2 * Real.pi * k)) ≤
-    (2 * √α / √d) * (k : ℝ) ^ (-(1 / 2 : ℝ)) := by
+  Real.sqrt (2 * X) /
+    (Real.sqrt (2 * Real.pi * Z) * Real.sqrt (2 * Real.pi * k)) ≤
+    (2 * Real.sqrt α / Real.sqrt d) * (k : ℝ) ^ (-(1 / 2 : ℝ)) := by
   let K : ℝ := k
   have hK : 0 < K := by simp only [K]; exact_mod_cast (Nat.zero_lt_of_lt hk)
-  have hnum : √(2 * X) ≤ 2 * √α * √K := by
+  have hnum : Real.sqrt (2 * X) ≤ 2 * Real.sqrt α * Real.sqrt K := by
     have hs := Real.sqrt_le_sqrt (show 2 * X ≤ 4 * (α * K) by
       simp only [K] at hXle ⊢
       nlinarith)
-    have hs4 : √(4 : ℝ) = 2 := by
+    have hs4 : Real.sqrt (4 : ℝ) = 2 := by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    have heq : √(4 * (α * K)) = 2 * √α * √K := by
+    have heq : Real.sqrt (4 * (α * K)) = 2 * Real.sqrt α * Real.sqrt K := by
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), Real.sqrt_mul hα.le, hs4]
       ring
     rwa [heq] at hs
-  have hdenZ : √d * √K ≤ √(2 * Real.pi * Z) := by
+  have hdenZ : Real.sqrt d * Real.sqrt K ≤ Real.sqrt (2 * Real.pi * Z) := by
     rw [← Real.sqrt_mul hd.le]
     apply Real.sqrt_le_sqrt
     have hpi : 1 ≤ Real.pi := by linarith [Real.two_le_pi]
     simp only [K] at hdle ⊢
     have hpiZ := mul_le_mul_of_nonneg_right hpi (show 0 ≤ 2 * Z by positivity)
     nlinarith
-  have hdenK : √K ≤ √(2 * Real.pi * K) := by
+  have hdenK : Real.sqrt K ≤ Real.sqrt (2 * Real.pi * K) := by
     apply Real.sqrt_le_sqrt
     nlinarith [Real.two_le_pi]
-  have hden : √d * K ≤
-    √(2 * Real.pi * Z) * √(2 * Real.pi * K) := by
+  have hden : Real.sqrt d * K ≤
+    Real.sqrt (2 * Real.pi * Z) * Real.sqrt (2 * Real.pi * K) := by
     have hmul := mul_le_mul hdenZ hdenK (Real.sqrt_nonneg _) (by positivity)
     rwa [mul_assoc, Real.mul_self_sqrt hK.le] at hmul
-  change √(2 * X) /
-    (√(2 * Real.pi * Z) * √(2 * Real.pi * K)) ≤
-    (2 * √α / √d) * K ^ (-(1 / 2 : ℝ))
+  change Real.sqrt (2 * X) /
+    (Real.sqrt (2 * Real.pi * Z) * Real.sqrt (2 * Real.pi * K)) ≤
+    (2 * Real.sqrt α / Real.sqrt d) * K ^ (-(1 / 2 : ℝ))
   calc
-    √(2 * X) /
-      (√(2 * Real.pi * Z) * √(2 * Real.pi * K)) ≤
-      (2 * √α * √K) / (√d * K) :=
+    Real.sqrt (2 * X) /
+      (Real.sqrt (2 * Real.pi * Z) * Real.sqrt (2 * Real.pi * K)) ≤
+      (2 * Real.sqrt α * Real.sqrt K) / (Real.sqrt d * K) :=
         div_le_div₀ (by positivity) hnum (mul_pos (Real.sqrt_pos.2 hd) hK) hden
-    _ = (2 * √α / √d) * K ^ (-(1 / 2 : ℝ)) := by
+    _ = (2 * Real.sqrt α / Real.sqrt d) * K ^ (-(1 / 2 : ℝ)) := by
       rw [Real.rpow_neg hK.le, ← Real.sqrt_eq_rpow]
       field_simp
       rw [Real.sq_sqrt hK.le]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_power_ratio_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1627,9 +1560,7 @@ private lemma ch3E14_power_ratio_gt (k : ℕ) (hk : 1 ≤ k) :
   simp only [t]
   field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_inv_sqrt_mul_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1646,9 +1577,7 @@ private lemma ch3E14_inv_sqrt_mul_inv (k : ℕ) (hk : 1 ≤ k) :
     Real.rpow_add hK, Real.rpow_neg_one]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_coeff_radius_le_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1826,9 +1755,7 @@ private lemma ch3E14_coeff_radius_le_of_gt (p q N n c : ℝ) (k : ℕ)
       (2 * Real.sqrt α / Real.sqrt d) * Real.exp 1) *
       (k : ℝ) ^ (-(3 / 2 : ℝ)) := by ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_summable_norm_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1845,7 +1772,7 @@ private lemma ch3E14_summable_norm_of_gt (p q N n : ℝ) (a : ℂ)
   let C : ℝ := (N / q) * c⁻¹ * Real.exp 2 *
     (Real.exp (4 * (N / q) + 2) * (p / q) ^ (N / q - 1) *
       (((p - q) / q) ^ (N / q) + ((p - q) / q) ^ (-(N / q)))) *
-    (2 * √(p / q) / √((p - q) / q)) * Real.exp 1
+    (2 * Real.sqrt (p / q) / Real.sqrt ((p - q) / q)) * Real.exp 1
   have hα : 0 < α := by simp only [α]; positivity
   have hd : 0 < d := by simp only [d]; positivity
   have hB : 0 ≤ B := by simp only [B]; positivity
@@ -1883,9 +1810,7 @@ private lemma ch3E14_summable_norm_of_gt (p q N n : ℝ) (a : ℂ)
       mul_le_mul_of_nonneg_left hapow (abs_nonneg _)
     _ ≤ C * (k : ℝ) ^ (-(3 / 2 : ℝ)) := by simpa only [C] using hcoeff
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_summable_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1899,9 +1824,7 @@ private lemma ch3E14_summable_norm (p q N n : ℝ) (a : ℂ)
   · exact ch3E14_summable_norm_of_lt p q N n a hp hq hpq hN hn ha
   · exact ch3E14_summable_norm_of_gt p q N n a hp hq hpq hN hn ha
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_coeff_crude](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -1970,9 +1893,7 @@ private lemma ch3E14_coeff_crude (p q N n : ℝ) (k : ℕ)
           (pow_nonneg (zero_le_one.trans hM) _) (by linarith)
       _ = _ := rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14_exists_uniform_majorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2053,7 +1974,7 @@ private lemma ch3E14_exists_uniform_majorant (p q N : ℝ) (a : ℂ)
     let C : ℝ := (N / q) * c⁻¹ * Real.exp 2 *
       (Real.exp (4 * (N / q) + 2) * (p / q) ^ (N / q - 1) *
         (((p - q) / q) ^ (N / q) + ((p - q) / q) ^ (-(N / q)))) *
-      (2 * √(p / q) / √((p - q) / q)) * Real.exp 1
+      (2 * Real.sqrt (p / q) / Real.sqrt ((p - q) / q)) * Real.exp 1
     have hα : 0 < α := by simp only [α]; positivity
     have hd : 0 < d := by simp only [d]; positivity
     have hB : 0 ≤ B := by simp only [B]; positivity
@@ -2071,9 +1992,7 @@ private lemma ch3E14_exists_uniform_majorant (p q N : ℝ) (a : ℂ)
     simpa only [R, C, B, α, d] using
       ch3E14_coeff_radius_le_of_gt p q N n c k hp hq hpq hN hn hc hGamma hαk hdk
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Term_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2087,9 +2006,7 @@ private lemma ch3E14Term_continuous (p q : ℝ) (a : ℂ) (k : ℕ) :
     exact (ch3E14Polynomial_eval p q n k).symm
   exact (Complex.continuous_ofReal.comp hcoeff).mul continuous_const
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Term_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2102,9 +2019,7 @@ private lemma ch3E14Term_hasSum (p q : ℝ) (a : ℂ)
   apply Summable.hasSum
   exact (ch3E14_summable_norm p q |n| n a hp hq hpq (abs_nonneg n) le_rfl ha).of_norm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14F_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2130,9 +2045,7 @@ private lemma ch3E14F_continuous (p q : ℝ) (a : ℂ)
   · simp only [N]
     nlinarith [le_abs_self x]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14F_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2148,9 +2061,7 @@ private lemma ch3E14F_zero (p q : ℝ) (a : ℂ) : ch3E14F p q a 0 = 1 := by
         by_cases hk : k = 0 <;> simp [ch3E14Term, ch3E14Coeff_zero_param, hk]
     _ = 1 := tsum_ite_eq 0 1
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14F_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2189,9 +2100,7 @@ private lemma ch3E14F_add (p q : ℝ) (a : ℂ)
       rw [ch3E14Coeff_add p q r s m]
       rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Coeff_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2204,9 +2113,7 @@ private lemma ch3E14Coeff_shift (p q : ℝ) (m : ℕ) :
   rw [sub_self, harg, ch3E14Coeff_zero_param] at h
   simpa using h
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Term_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2217,9 +2124,7 @@ private lemma ch3E14Term_shift (p q : ℝ) (a : ℂ) (m : ℕ) :
   simp only [ch3E14Term, ch3E14Coeff_shift, Complex.ofReal_mul, pow_succ]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14F_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2243,9 +2148,7 @@ private lemma ch3E14F_shift (p q : ℝ) (a : ℂ)
       rw [tsum_mul_left]
       rfl
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ch3E14Term_eq_frozen_summand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
@@ -2265,15 +2168,13 @@ private lemma ch3E14Term_eq_frozen_summand (p q n : ℝ) (a : ℂ) (k : ℕ) :
     push_cast
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 /--
 [ramanujan_part1_ch3_entry14_lagrange_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry14LagrangeSeries.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_entry14_lagrange_series
+private lemma ramanujan_part1_ch3_entry14_lagrange_series
   {p q : ℝ}
   {a : ℂ}
 -- given
@@ -2303,8 +2204,13 @@ lemma ramanujan_part1_ch3_entry14_lagrange_series
     funext k
     exact ch3E14Term_eq_frozen_summand p q n a k
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

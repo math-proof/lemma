@@ -39,7 +39,7 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
         let X := X.reshape ((batch_size' ++ [1, n ⊔ n'])) (by simp)
         let Y : Tensor α (batch_size' ++ [n', k']) := cast (by
           rw [← List.take_append_drop (s'.length - 2) s']
-          rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) Y
+          rw [List.EqDrop_SubLength_2.GeLength_2 (by omega)]) Y
         let Y : Tensor α (batch_size' ++ [n ⊔ n', k']) := cast (congrArg (Tensor α) (by simp)) (Y.resize ⟨batch_size'.length, by grind⟩ (n ⊔ n'))
         cast
           (by
@@ -63,7 +63,7 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
       let n := s[s.length - 1]
       let X : Tensor α (batch_size ++ [k, n]) := cast (by
         rw [← List.take_append_drop (s.length - 2) s]
-        rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) X
+        rw [List.EqDrop_SubLength_2.GeLength_2 (by omega)]) X
       let X : Tensor α (batch_size ++ [k, n ⊔ n']) := cast (congrArg (Tensor α) (by simp)) (X.resize ⟨batch_size.length + 1, by grind⟩ (n ⊔ n'))
       let Y : Tensor α [n ⊔ n'] := Y.resize ⟨0, by grind⟩ (n ⊔ n')
       let Y := Y.reshape ((batch_size ++ [n ⊔ n', 1])) (by simp)
@@ -93,11 +93,11 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
     let k := s'[s'.length - 1]
     let X : Tensor α (batch_size ++ [m, n]) := cast (by
       rw [← List.take_append_drop (s.length - 2) s]
-      rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) X
+      rw [List.EqDrop_SubLength_2.GeLength_2 (by omega)]) X
     let X : Tensor α (batch_size ++ [m, n ⊔ n']) := cast (congrArg (Tensor α) (by simp)) (X.resize ⟨batch_size.length + 1, by grind⟩ (n ⊔ n'))
     let Y : Tensor α (batch_size' ++ [n', k]) := cast (by
       rw [← List.take_append_drop (s'.length - 2) s']
-      rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) Y
+      rw [List.EqDrop_SubLength_2.GeLength_2 (by omega)]) Y
     let Y : Tensor α (batch_size' ++ [n ⊔ n', k]) := cast (congrArg (Tensor α) (by simp)) (Y.resize ⟨batch_size'.length, by grind⟩ (n ⊔ n'))
     cast
       (by
@@ -132,7 +132,7 @@ def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α
         let X := X.reshape ((batch_size' ++ [1, n ⊔ n'])) (by simp)
         let Y : NDArray α (batch_size' ++ [n', k']) := cast (by
           rw [← List.take_append_drop (s'.length - 2) s']
-          rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) Y
+          rw [List.EqDrop_SubLength_2.GeLength_2 (by omega)]) Y
         let Y : NDArray α (batch_size' ++ [n ⊔ n', k']) := cast (congrArg (NDArray α) (by simp)) (Y.resize ⟨batch_size'.length, by grind⟩ (n ⊔ n'))
         cast
           (by
@@ -156,7 +156,7 @@ def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α
       let n := s[s.length - 1]
       let X : NDArray α (batch_size ++ [k, n]) := cast (by
         rw [← List.take_append_drop (s.length - 2) s]
-        rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) X
+        rw [List.EqDrop_SubLength_2.GeLength_2 (by omega)]) X
       let X : NDArray α (batch_size ++ [k, n ⊔ n']) := cast (congrArg (NDArray α) (by simp)) (X.resize ⟨batch_size.length + 1, by grind⟩ (n ⊔ n'))
       let Y : NDArray α [n ⊔ n'] := Y.resize ⟨0, by grind⟩ (n ⊔ n')
       let Y := Y.reshape ((batch_size ++ [n ⊔ n', 1])) (by simp)
@@ -186,11 +186,11 @@ def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α
     let k := s'[s'.length - 1]
     let X : NDArray α (batch_size ++ [m, n]) := cast (by
       rw [← List.take_append_drop (s.length - 2) s]
-      rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) X
+      rw [List.EqDrop_SubLength_2.GeLength_2 (by omega)]) X
     let X : NDArray α (batch_size ++ [m, n ⊔ n']) := cast (congrArg (NDArray α) (by simp)) (X.resize ⟨batch_size.length + 1, by grind⟩ (n ⊔ n'))
     let Y : NDArray α (batch_size' ++ [n', k]) := cast (by
       rw [← List.take_append_drop (s'.length - 2) s']
-      rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) Y
+      rw [List.EqDrop_SubLength_2.GeLength_2 (by omega)]) Y
     let Y : NDArray α (batch_size' ++ [n ⊔ n', k]) := cast (congrArg (NDArray α) (by simp)) (Y.resize ⟨batch_size'.length, by grind⟩ (n ⊔ n'))
     cast
       (by
@@ -221,7 +221,7 @@ def Torch.Tensor.einsum.{u} {α : Type u} {s s' : List Nat} [Mul α] [Add α] [Z
       let B := s'.take (s'.length - 2)
       have split (t : List Nat) (ht : t.length ≥ 2) :
           t = t.take (t.length - 2) ++ [t[t.length - 2], t[t.length - 1]] := by
-        rw [← List.Drop.eq.ListGetS.of.GeLength_2 ht, List.take_append_drop]
+        rw [← List.EqDrop_SubLength_2.GeLength_2 ht, List.take_append_drop]
       exact if heq : s[s.length - 1] = s'[s'.length - 2] then by
         have ha := split s h.1
         have hb := split s' h.2

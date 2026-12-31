@@ -1,8 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry.Part34
-import Def.Nat.Prop.FKIsingMedialDartFkSquareBoxPlanar.ConfigSpaceSym2VFkSquareBoxPlanar.Lt0
-open StatMech StatMech.Universality
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry.Part34
+public import Def.Nat.Prop.FKIsingMedialDartFkSquareBoxPlanar.ConfigSpaceSym2VFkSquareBoxPlanar.Lt0
+public import Abbrev.Universality.Type.Nat
+open StatMech StatMech.Universality StatMech.FrontierD StatMech.FK StatMech.Lattice
 open Nat (fkIsingSquareWiredMacroGauge)
 
 
@@ -497,7 +499,7 @@ private lemma fkIsingSquareWiredExpandedAdj_symm_eq
 -- given
   (hn : 0 < n) :
 -- imply
-  Symmetric (fkIsingSquareWiredExpandedAdj n hn omega) := by
+  Std.Symm (fkIsingSquareWiredExpandedAdj n hn omega) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredExpandedAdj_symm n hn omega
 
@@ -511,7 +513,7 @@ private lemma fkIsingSquareWiredExpandedAdj_irrefl_eq
 -- given
   (hn : 0 < n) :
 -- imply
-  Irreflexive (fkIsingSquareWiredExpandedAdj n hn omega) := by
+  ∀ x, ¬ fkIsingSquareWiredExpandedAdj n hn omega x x := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredExpandedAdj_irrefl n hn omega
 
@@ -756,7 +758,7 @@ private lemma fkIsingSquareWiredExpandedCyclePhaseSign_eq
 -- imply
   StatMech.FrontierA.KWStraightLineCyclePhaseSign (fkIsingSquareWiredExpandedGraph n hn omega) (fkIsingSquareWiredExpandedEmbedding n hn omega) := by
 -- proof
-  apply StatMech.Universality.fkIsingSquareWiredExpandedCyclePhaseSign n hn omega
+  exact StatMech.Universality.fkIsingSquareWiredExpandedCyclePhaseSign n hn omega
 
 /--
 [fkIsingSquareWiredExpandedCycle_phase_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Universality/IsingFermionicSquareWiredPortGeometry.lean)
@@ -766,12 +768,13 @@ private lemma fkIsingSquareWiredExpandedCycle_phase_eq_neg_one_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {root : FKIsingSquareWiredExpandedCarrier n}
-  {p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk root root}
 -- given
   (hn : 0 < n)
+  {p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk root root}
   (hp : p.IsCycle) :
 -- imply
-  letI : NeZero p.darts.length := ⟨Nat.ne_of_gt (List.length_pos_of_ne_nil (SimpleGraph.Walk.darts_eq_nil.not.mpr hp.not_nil))⟩ StatMech.FrontierA.kwLoopPhaseProduct (fkIsingSquareWiredExpandedEmbedding n hn omega).turnPhase (StatMech.FrontierA.kwGraphCycleDartLoop p) = -1 := by
+    letI : NeZero p.darts.length := ⟨Nat.ne_of_gt (List.length_pos_of_ne_nil (SimpleGraph.Walk.darts_eq_nil.not.mpr hp.not_nil))⟩
+    StatMech.FrontierA.kwLoopPhaseProduct (fkIsingSquareWiredExpandedEmbedding n hn omega).turnPhase (StatMech.FrontierA.kwGraphCycleDartLoop p) = -1 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredExpandedCycle_phase_eq_neg_one n hn omega p hp
 
@@ -783,12 +786,14 @@ private lemma fkIsingSquareWiredExpandedCycle_turn_mod_sixteen_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {root : FKIsingSquareWiredExpandedCarrier n}
-  {p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk root root}
   {turn : Int}
 -- given
   (hn : 0 < n)
+  {p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk root root}
   (hp : p.IsCycle)
-  (hphase : letI : NeZero p.darts.length := ⟨Nat.ne_of_gt (List.length_pos_of_ne_nil (SimpleGraph.Walk.darts_eq_nil.not.mpr hp.not_nil))⟩ Complex.exp (((((turn : Real) * (Real.pi / 8) : Real) : Complex) * Complex.I)) = StatMech.FrontierA.kwLoopPhaseProduct (fkIsingSquareWiredExpandedEmbedding n hn omega).turnPhase (StatMech.FrontierA.kwGraphCycleDartLoop p)) :
+  (hphase :
+    letI : NeZero p.darts.length := ⟨Nat.ne_of_gt (List.length_pos_of_ne_nil (SimpleGraph.Walk.darts_eq_nil.not.mpr hp.not_nil))⟩
+    Complex.exp (((((turn : Real) * (Real.pi / 8) : Real) : Complex) * Complex.I)) = StatMech.FrontierA.kwLoopPhaseProduct (fkIsingSquareWiredExpandedEmbedding n hn omega).turnPhase (StatMech.FrontierA.kwGraphCycleDartLoop p)) :
 -- imply
   turn ≡ 8 [ZMOD 16] := by
 -- proof
@@ -802,9 +807,9 @@ private lemma fkIsingSquareWired_one_visit_west_carrierCycle_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {e : FKIsingMedialVertex (fkSquareBoxPlanar n)}
-  {r : ((fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).deleteEdges {s((.dart (e, .south) : FKIsingSquareWiredCarrier n), .dart (e, .west)), s((.dart (e, .north) : FKIsingSquareWiredCarrier n), .dart (e, .east))}).Walk (.dart (e, .east)) (.dart (e, .north))}
 -- given
   (hn : 0 < n)
+  {r : ((fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).deleteEdges {s((.dart (e, .south) : FKIsingSquareWiredCarrier n), .dart (e, .west)), s((.dart (e, .north) : FKIsingSquareWiredCarrier n), .dart (e, .east))}).Walk (.dart (e, .east)) (.dart (e, .north))}
   (hr : r.IsPath) :
 -- imply
   ∃ p : (fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).Walk (.dart (e, .east)) (.dart (e, .east)), p.IsCycle ∧ p.support = (.dart (e, .east) : FKIsingSquareWiredCarrier n) :: r.reverse.support := by
@@ -819,9 +824,9 @@ private lemma fkIsingSquareWired_one_visit_east_carrierCycle_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {e : FKIsingMedialVertex (fkSquareBoxPlanar n)}
-  {r : ((fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).deleteEdges {s((.dart (e, .north) : FKIsingSquareWiredCarrier n), .dart (e, .east)), s((.dart (e, .south) : FKIsingSquareWiredCarrier n), .dart (e, .west))}).Walk (.dart (e, .west)) (.dart (e, .south))}
 -- given
   (hn : 0 < n)
+  {r : ((fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).deleteEdges {s((.dart (e, .north) : FKIsingSquareWiredCarrier n), .dart (e, .east)), s((.dart (e, .south) : FKIsingSquareWiredCarrier n), .dart (e, .west))}).Walk (.dart (e, .west)) (.dart (e, .south))}
   (hr : r.IsPath) :
 -- imply
   ∃ p : (fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).Walk (.dart (e, .west)) (.dart (e, .west)), p.IsCycle ∧ p.support = (.dart (e, .west) : FKIsingSquareWiredCarrier n) :: r.reverse.support := by
@@ -987,9 +992,9 @@ private lemma fkIsingSquareWiredUnitDiagonal_turnPhase_eq
 private lemma fkIsingSquareWiredExpandedDartStepIndex_spec_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
-  {d : (fkIsingSquareWiredExpandedGraph n hn omega).Dart}
 -- given
-  (hn : 0 < n) :
+  (hn : 0 < n)
+  {d : (fkIsingSquareWiredExpandedGraph n hn omega).Dart} :
 -- imply
   fkIsingSquareWiredExpandedIntPosition n hn d.snd = fkIsingSquareWiredExpandedIntPosition n hn d.fst + fkIsingSquareWiredUnitDiagonalStep (fkIsingSquareWiredExpandedDartStepIndex n hn omega d) := by
 -- proof
@@ -1002,9 +1007,9 @@ private lemma fkIsingSquareWiredExpandedDartStepIndex_spec_eq
 private lemma fkIsingSquareWiredExpandedDart_vector_eq_step_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
-  {d : (fkIsingSquareWiredExpandedGraph n hn omega).Dart}
 -- given
-  (hn : 0 < n) :
+  (hn : 0 < n)
+  {d : (fkIsingSquareWiredExpandedGraph n hn omega).Dart} :
 -- imply
   (fkIsingSquareWiredExpandedEmbedding n hn omega).vertex d.snd - (fkIsingSquareWiredExpandedEmbedding n hn omega).vertex d.fst = fkIsingSquareWiredIntPoint (fkIsingSquareWiredUnitDiagonalStep (fkIsingSquareWiredExpandedDartStepIndex n hn omega d)) := by
 -- proof
@@ -1031,12 +1036,21 @@ private lemma fkIsingSquareWiredExpandedCycle_step_not_opposite_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {root : FKIsingSquareWiredExpandedCarrier n}
-  {p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk root root}
 -- given
   (hn : 0 < n)
+  {p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk root root}
   (hp : p.IsCycle) :
 -- imply
-  letI : NeZero p.darts.length := ⟨Nat.ne_of_gt (List.length_pos_of_ne_nil (SimpleGraph.Walk.darts_eq_nil.not.mpr hp.not_nil))⟩ ∀ k : Fin p.darts.length, fkIsingSquareWiredUnitDiagonalAxis (fkIsingSquareWiredExpandedDartStepIndex n hn omega (StatMech.FrontierA.kwGraphCycleDartLoop p (k + 1))) ≠ fkIsingSquareWiredUnitDiagonalAxis (fkIsingSquareWiredExpandedDartStepIndex n hn omega (StatMech.FrontierA.kwGraphCycleDartLoop p k)) + 2 := by
+    letI : NeZero p.darts.length :=
+      ⟨Nat.ne_of_gt (List.length_pos_of_ne_nil
+        (SimpleGraph.Walk.darts_eq_nil.not.mpr hp.not_nil))⟩
+    ∀ k : Fin p.darts.length,
+      fkIsingSquareWiredUnitDiagonalAxis
+          (fkIsingSquareWiredExpandedDartStepIndex n hn omega
+            (StatMech.FrontierA.kwGraphCycleDartLoop p (k + 1))) ≠
+        fkIsingSquareWiredUnitDiagonalAxis
+            (fkIsingSquareWiredExpandedDartStepIndex n hn omega
+              (StatMech.FrontierA.kwGraphCycleDartLoop p k)) + 2 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredExpandedCycle_step_not_opposite n hn omega p hp
 
@@ -1048,12 +1062,21 @@ private lemma fkIsingSquareWiredExpandedCycle_direction_turn_mod_sixteen_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {root : FKIsingSquareWiredExpandedCarrier n}
-  {p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk root root}
 -- given
   (hn : 0 < n)
+  {p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk root root}
   (hp : p.IsCycle) :
 -- imply
-  letI : NeZero p.darts.length := ⟨Nat.ne_of_gt (List.length_pos_of_ne_nil (SimpleGraph.Walk.darts_eq_nil.not.mpr hp.not_nil))⟩ let loop := StatMech.FrontierA.kwGraphCycleDartLoop p let direction := fkIsingSquareWiredExpandedDartStepIndex n hn omega (∑ k : Fin p.darts.length, fkIsingSquareSignedEighthTurn (fkIsingSquareWiredUnitDiagonalTangentCode (direction (loop k))) (fkIsingSquareWiredUnitDiagonalTangentCode (direction (loop (k + 1))))) ≡ 8 [ZMOD 16] := by
+    letI : NeZero p.darts.length :=
+      ⟨Nat.ne_of_gt (List.length_pos_of_ne_nil
+        (SimpleGraph.Walk.darts_eq_nil.not.mpr hp.not_nil))⟩
+    let loop := StatMech.FrontierA.kwGraphCycleDartLoop p
+    let direction := fkIsingSquareWiredExpandedDartStepIndex n hn omega
+    (∑ k : Fin p.darts.length,
+      fkIsingSquareSignedEighthTurn
+        (fkIsingSquareWiredUnitDiagonalTangentCode (direction (loop k)))
+        (fkIsingSquareWiredUnitDiagonalTangentCode
+          (direction (loop (k + 1))))) ≡ 8 [ZMOD 16] := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredExpandedCycle_direction_turn_mod_sixteen n hn omega p hp
 
@@ -1373,7 +1396,14 @@ private lemma fkIsingSquareWiredForwardRingSlotWord_dropLast_head_eq
   {u : (fkSquareBoxPlanar n).V}
   {d : FKIsingSquareDirection} :
 -- imply
-  (fkIsingSquareWiredForwardRingSlotWord n u d).dropLast.head (by intro hnil have hlen := congrArg List.length hnil simp at hlen have hcases := fkIsingSquareWiredBondArcLength_eq_one_or_three_or_five n u d rcases hcases with h | h | h <;> simp [h] at hlen) = (u, fkIsingSquareWiredPortSlot d .counterclockwise) := by
+  (fkIsingSquareWiredForwardRingSlotWord n u d).dropLast.head (by
+      intro hnil
+      have hlen := congrArg List.length hnil
+      simp at hlen
+      have hcases :=
+        fkIsingSquareWiredBondArcLength_eq_one_or_three_or_five n u d
+      rcases hcases with h | h | h <;> simp [h] at hlen) =
+      (u, fkIsingSquareWiredPortSlot d .counterclockwise) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredForwardRingSlotWord_dropLast_head n u d
 
@@ -1432,7 +1462,15 @@ private lemma fkIsingSquareWiredOrdinaryBondSlotVertexWord_step_eq
   (hside : d.2 = .south ∨ d.2 = .north)
   (hi : i < (fkIsingSquareWiredOrdinaryBondSlotVertexWord n hn d).length) :
 -- imply
-  let word := fkIsingSquareWiredOrdinaryBondSlotVertexWord n hn d let next := if h : i + 1 < word.length then word[i + 1] else fkIsingSquareWiredDartSlot n (fkIsingSquareBondMate n hn d) fkIsingSquareWiredSlotIntPosition n next = fkIsingSquareWiredSlotIntPosition n word[i] + fkIsingSquareWiredUnitDiagonalStep (getElem (fkIsingSquareWiredOrdinaryBondStepWord n hn d) i (by rw [← fkIsingSquareWiredOrdinaryBondSlotVertexWord_length] exact hi)) := by
+    let word := fkIsingSquareWiredOrdinaryBondSlotVertexWord n hn d
+    let next := if h : i + 1 < word.length then word[i + 1]
+      else fkIsingSquareWiredDartSlot n (fkIsingSquareBondMate n hn d)
+    fkIsingSquareWiredSlotIntPosition n next =
+        fkIsingSquareWiredSlotIntPosition n word[i] +
+        fkIsingSquareWiredUnitDiagonalStep
+          (getElem (fkIsingSquareWiredOrdinaryBondStepWord n hn d) i (by
+            rw [← fkIsingSquareWiredOrdinaryBondSlotVertexWord_length]
+            exact hi)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredOrdinaryBondSlotVertexWord_step n hn d hside i hi
 
@@ -1462,7 +1500,11 @@ private lemma fkIsingSquareWiredForwardRingSlotWord_reverse_eq
   {u : (fkSquareBoxPlanar n).V}
   {dir : FKIsingSquareDirection} :
 -- imply
-  let L := fkIsingSquareWiredBondArcLength n u dir let start := fkIsingSquareWiredPortSlot dir .counterclockwise (fkIsingSquareWiredForwardRingSlotWord n u dir).reverse = List.ofFn (fun j : Fin L.val => (u, start + ⟨L.val - j.val, by omega⟩)) ++ [(u, start)] := by
+    let L := fkIsingSquareWiredBondArcLength n u dir
+    let start := fkIsingSquareWiredPortSlot dir .counterclockwise
+    (fkIsingSquareWiredForwardRingSlotWord n u dir).reverse =
+      List.ofFn (fun j : Fin L.val =>
+        (u, start + ⟨L.val - j.val, by omega⟩)) ++ [(u, start)] := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredForwardRingSlotWord_reverse n u dir
 
@@ -1817,7 +1859,17 @@ private lemma fkIsingSquareWiredExpandedGraph_exists_portNext_iterate_walk_direc
   (hsource : ∀ i < k, (fkIsingSquareWiredPortNext n hn omega)^[i] d ≠ fkIsingSquareWiredSourceDart n hn)
   (hterminal : ∀ i < k, (fkIsingSquareWiredPortNext n hn omega)^[i] d ≠ fkIsingSquareWiredTerminalDart n hn) :
 -- imply
-  ∃ p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk (.inl (fkIsingSquareWiredDartSlot n d)) (.inl (fkIsingSquareWiredDartSlot n ((fkIsingSquareWiredPortNext n hn omega)^[k] d))), let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k p.support = darts.flatMap (fkIsingSquareWiredPortMacroVertexWord n hn omega) ++ [.inl (fkIsingSquareWiredDartSlot n ((fkIsingSquareWiredPortNext n hn omega)^[k] d))] ∧ p.darts.map (fkIsingSquareWiredExpandedDartStepIndex n hn omega) = darts.flatMap (fkIsingSquareWiredPortMacroStepWord n hn omega) := by
+  ∃ p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk
+        (.inl (fkIsingSquareWiredDartSlot n d))
+        (.inl (fkIsingSquareWiredDartSlot n
+          ((fkIsingSquareWiredPortNext n hn omega)^[k] d))),
+      let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k
+      p.support = darts.flatMap
+          (fkIsingSquareWiredPortMacroVertexWord n hn omega) ++
+        [.inl (fkIsingSquareWiredDartSlot n
+          ((fkIsingSquareWiredPortNext n hn omega)^[k] d))] ∧
+      p.darts.map (fkIsingSquareWiredExpandedDartStepIndex n hn omega) =
+        darts.flatMap (fkIsingSquareWiredPortMacroStepWord n hn omega) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredExpandedGraph_exists_portNext_iterate_walk_direction n hn omega d k hsource hterminal
 
@@ -1865,9 +1917,9 @@ private lemma fkIsingSquareWired_carrierAdjacentSum_add_reverse_mod_sixteen_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {x y : FKIsingSquareWiredCarrier n}
-  {p : (fkIsingSquareWiredLoopGraph n hn omega).Walk x y}
 -- given
-  (hn : 0 < n) :
+  (hn : 0 < n)
+  {p : (fkIsingSquareWiredLoopGraph n hn omega).Walk x y} :
 -- imply
   carrierAdjacentSum (fkIsingSquareWiredTransitionTurn n hn omega) p.support + carrierAdjacentSum (fkIsingSquareWiredTransitionTurn n hn omega) p.reverse.support ≡ 0 [ZMOD 16] := by
 -- proof
@@ -1903,7 +1955,20 @@ private lemma fkIsingSquareWired_macro_turn_coboundary_eq
   (hsourceNext : fkIsingSquareWiredPortNext n hn omega d ≠ fkIsingSquareWiredSourceDart n hn)
   (hterminalNext : fkIsingSquareWiredPortNext n hn omega d ≠ fkIsingSquareWiredTerminalDart n hn) :
 -- imply
-  let code := fkIsingSquareWiredPortMacroCodeWord n hn omega let f := fkIsingSquareWiredPortNext n hn omega carrierAdjacentSum fkIsingSquareSignedEighthTurn (code d) + fkIsingSquareSignedEighthTurn ((code d).getLast (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega d)) ((code (f d)).head (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega (f d))) ≡ fkIsingSquareWiredTransitionTurn n hn omega (fkIsingSquareWiredBlackOfDart n d).1 (fkIsingSquareWiredTransitionMate n hn omega (fkIsingSquareWiredBlackOfDart n d).1) + fkIsingSquareWiredMacroGauge n hn omega (f d) - fkIsingSquareWiredMacroGauge n hn omega d [ZMOD 16] := by
+    let code := fkIsingSquareWiredPortMacroCodeWord n hn omega
+    let f := fkIsingSquareWiredPortNext n hn omega
+    carrierAdjacentSum fkIsingSquareSignedEighthTurn (code d) +
+        fkIsingSquareSignedEighthTurn
+          ((code d).getLast
+            (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega d))
+          ((code (f d)).head
+            (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega (f d))) ≡
+      fkIsingSquareWiredTransitionTurn n hn omega
+          (fkIsingSquareWiredBlackOfDart n d).1
+          (fkIsingSquareWiredTransitionMate n hn omega
+            (fkIsingSquareWiredBlackOfDart n d).1) +
+        fkIsingSquareWiredMacroGauge n hn omega (f d) -
+        fkIsingSquareWiredMacroGauge n hn omega d [ZMOD 16] := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWired_macro_turn_coboundary n hn omega d hsource hterminal hsourceNext hterminalNext
 
@@ -1922,10 +1987,23 @@ private lemma fkIsingSquareWired_macroCode_cycle_turn_mod_sixteen_eq
   (hterminal : ∀ d ∈ darts, d ≠ fkIsingSquareWiredTerminalDart n hn)
   (hsourceNext : ∀ d ∈ darts, fkIsingSquareWiredPortNext n hn omega d ≠ fkIsingSquareWiredSourceDart n hn)
   (hterminalNext : ∀ d ∈ darts, fkIsingSquareWiredPortNext n hn omega d ≠ fkIsingSquareWiredTerminalDart n hn)
-  (hchain : darts.Chain' fun d e => e = fkIsingSquareWiredPortNext n hn omega d)
+  (hchain : darts.IsChain fun d e => e = fkIsingSquareWiredPortNext n hn omega d)
   (hclose : fkIsingSquareWiredPortNext n hn omega (darts.getLast hdarts) = darts.head hdarts) :
 -- imply
-  let code := fkIsingSquareWiredPortMacroCodeWord n hn omega let word := darts.flatMap code carrierAdjacentSum fkIsingSquareSignedEighthTurn word + fkIsingSquareSignedEighthTurn (word.getLast (List.flatMap_ne_nil_of_ne_nil code (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega) darts hdarts)) (word.head (List.flatMap_ne_nil_of_ne_nil code (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega) darts hdarts)) ≡ (darts.map fun d => fkIsingSquareWiredTransitionTurn n hn omega (fkIsingSquareWiredBlackOfDart n d).1 (fkIsingSquareWiredTransitionMate n hn omega (fkIsingSquareWiredBlackOfDart n d).1)).sum [ZMOD 16] := by
+    let code := fkIsingSquareWiredPortMacroCodeWord n hn omega
+    let word := darts.flatMap code
+    carrierAdjacentSum fkIsingSquareSignedEighthTurn word +
+        fkIsingSquareSignedEighthTurn
+          (word.getLast (List.flatMap_ne_nil_of_ne_nil code
+            (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega)
+            darts hdarts))
+          (word.head (List.flatMap_ne_nil_of_ne_nil code
+            (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega)
+            darts hdarts)) ≡
+      (darts.map fun d => fkIsingSquareWiredTransitionTurn n hn omega
+        (fkIsingSquareWiredBlackOfDart n d).1
+        (fkIsingSquareWiredTransitionMate n hn omega
+          (fkIsingSquareWiredBlackOfDart n d).1)).sum [ZMOD 16] := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWired_macroCode_cycle_turn_mod_sixteen n hn omega darts hdarts hsource hterminal hsourceNext hterminalNext hchain hclose
 
@@ -1945,7 +2023,23 @@ private lemma fkIsingSquareWired_portNext_iterate_macroCode_cycle_turn_mod_sixte
   (hsource : ∀ i < k, (fkIsingSquareWiredPortNext n hn omega)^[i] d ≠ fkIsingSquareWiredSourceDart n hn)
   (hterminal : ∀ i < k, (fkIsingSquareWiredPortNext n hn omega)^[i] d ≠ fkIsingSquareWiredTerminalDart n hn) :
 -- imply
-  let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k let code := fkIsingSquareWiredPortMacroCodeWord n hn omega let word := darts.flatMap code carrierAdjacentSum fkIsingSquareSignedEighthTurn word + fkIsingSquareSignedEighthTurn (word.getLast (by exact List.flatMap_ne_nil_of_ne_nil code (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega) darts (by simp [darts, hk.ne']))) (word.head (by exact List.flatMap_ne_nil_of_ne_nil code (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega) darts (by simp [darts, hk.ne']))) ≡ (darts.map fun q => fkIsingSquareWiredTransitionTurn n hn omega (fkIsingSquareWiredBlackOfDart n q).1 (fkIsingSquareWiredTransitionMate n hn omega (fkIsingSquareWiredBlackOfDart n q).1)).sum [ZMOD 16] := by
+    let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k
+    let code := fkIsingSquareWiredPortMacroCodeWord n hn omega
+    let word := darts.flatMap code
+    carrierAdjacentSum fkIsingSquareSignedEighthTurn word +
+        fkIsingSquareSignedEighthTurn
+          (word.getLast (by
+            exact List.flatMap_ne_nil_of_ne_nil code
+              (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega)
+              darts (by simp [darts, hk.ne'])))
+          (word.head (by
+            exact List.flatMap_ne_nil_of_ne_nil code
+              (fkIsingSquareWiredPortMacroCodeWord_ne_nil n hn omega)
+              darts (by simp [darts, hk.ne']))) ≡
+      (darts.map fun q => fkIsingSquareWiredTransitionTurn n hn omega
+        (fkIsingSquareWiredBlackOfDart n q).1
+        (fkIsingSquareWiredTransitionMate n hn omega
+          (fkIsingSquareWiredBlackOfDart n q).1)).sum [ZMOD 16] := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWired_portNext_iterate_macroCode_cycle_turn_mod_sixteen n hn omega d k hk hclose hsource hterminal
 
@@ -2094,7 +2188,9 @@ private lemma fkIsingSquareWiredExpandedGraph_reachable_portNext_iterate_delete_
   (hn : 0 < n)
   (hsource : ∀ i < k, (fkIsingSquareWiredPortNext n hn omega)^[i] d ≠ fkIsingSquareWiredSourceDart n hn)
   (hterminal : ∀ i < k, (fkIsingSquareWiredPortNext n hn omega)^[i] d ≠ fkIsingSquareWiredTerminalDart n hn)
-  (hdifferent : ∀ i < k, let q := (fkIsingSquareWiredPortNext n hn omega)^[i] d (q.2 = .west ∨ q.2 = .east) → s((.inl (fkIsingSquareWiredDartSlot n localDart) : FKIsingSquareWiredExpandedCarrier n), .inl (fkIsingSquareWiredDartSlot n (FKIsingMedialDart.localMate omega localDart))) ≠ s((.inl (fkIsingSquareWiredDartSlot n q) : FKIsingSquareWiredExpandedCarrier n), .inl (fkIsingSquareWiredDartSlot n (fkIsingSquareWiredPortNext n hn omega q)))) :
+  (hdifferent : ∀ i < k,
+    let q := (fkIsingSquareWiredPortNext n hn omega)^[i] d
+    (q.2 = .west ∨ q.2 = .east) → s((.inl (fkIsingSquareWiredDartSlot n localDart) : FKIsingSquareWiredExpandedCarrier n), .inl (fkIsingSquareWiredDartSlot n (FKIsingMedialDart.localMate omega localDart))) ≠ s((.inl (fkIsingSquareWiredDartSlot n q) : FKIsingSquareWiredExpandedCarrier n), .inl (fkIsingSquareWiredDartSlot n (fkIsingSquareWiredPortNext n hn omega q)))) :
 -- imply
   ((fkIsingSquareWiredExpandedGraph n hn omega).deleteEdges {s((.inl (fkIsingSquareWiredDartSlot n localDart) : FKIsingSquareWiredExpandedCarrier n), .inl (fkIsingSquareWiredDartSlot n (FKIsingMedialDart.localMate omega localDart)))}).Reachable (.inl (fkIsingSquareWiredDartSlot n d)) (.inl (fkIsingSquareWiredDartSlot n ((fkIsingSquareWiredPortNext n hn omega)^[k] d))) := by
 -- proof
@@ -2200,7 +2296,15 @@ private lemma fkIsingSquareWiredExpandedGraph_exists_direction_cycle_of_local_bl
   (hn : 0 < n)
   (hroot : ¬(fkIsingSquareWiredCompletedLoopGraph n hn omega).Reachable (fkIsingSquareWiredBlackOfDart n d).1 .source) :
 -- imply
-  let sigma := fkIsingSquareWiredBlackBoundaryPerm n hn omega let k := (sigma.cycleOf (fkIsingSquareWiredBlackOfDart n d)).support.card let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k ∃ p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk (.inl (fkIsingSquareWiredDartSlot n d)) (.inl (fkIsingSquareWiredDartSlot n d)), p.IsCycle ∧ p.darts.map (fkIsingSquareWiredExpandedDartStepIndex n hn omega) = darts.flatMap (fkIsingSquareWiredPortMacroStepWord n hn omega) := by
+    let sigma := fkIsingSquareWiredBlackBoundaryPerm n hn omega
+    let k := (sigma.cycleOf (fkIsingSquareWiredBlackOfDart n d)).support.card
+    let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k
+    ∃ p : (fkIsingSquareWiredExpandedGraph n hn omega).Walk
+        (.inl (fkIsingSquareWiredDartSlot n d))
+        (.inl (fkIsingSquareWiredDartSlot n d)),
+      p.IsCycle ∧
+      p.darts.map (fkIsingSquareWiredExpandedDartStepIndex n hn omega) =
+        darts.flatMap (fkIsingSquareWiredPortMacroStepWord n hn omega) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredExpandedGraph_exists_direction_cycle_of_local_black_orbit n hn omega d hroot
 
@@ -2216,7 +2320,13 @@ private lemma fkIsingSquareWired_local_black_orbit_transition_turn_mod_sixteen_e
   (hn : 0 < n)
   (hroot : ¬(fkIsingSquareWiredCompletedLoopGraph n hn omega).Reachable (fkIsingSquareWiredBlackOfDart n d).1 .source) :
 -- imply
-  let sigma := fkIsingSquareWiredBlackBoundaryPerm n hn omega let k := (sigma.cycleOf (fkIsingSquareWiredBlackOfDart n d)).support.card let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k (darts.map fun q => fkIsingSquareWiredTransitionTurn n hn omega (fkIsingSquareWiredBlackOfDart n q).1 (fkIsingSquareWiredTransitionMate n hn omega (fkIsingSquareWiredBlackOfDart n q).1)).sum ≡ 8 [ZMOD 16] := by
+    let sigma := fkIsingSquareWiredBlackBoundaryPerm n hn omega
+    let k := (sigma.cycleOf (fkIsingSquareWiredBlackOfDart n d)).support.card
+    let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k
+    (darts.map fun q => fkIsingSquareWiredTransitionTurn n hn omega
+      (fkIsingSquareWiredBlackOfDart n q).1
+      (fkIsingSquareWiredTransitionMate n hn omega
+        (fkIsingSquareWiredBlackOfDart n q).1)).sum ≡ 8 [ZMOD 16] := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWired_local_black_orbit_transition_turn_mod_sixteen n hn omega d hroot
 
@@ -2297,7 +2407,21 @@ private lemma fkIsingSquareWiredCompletedGraph_exists_portNext_iterate_carrier_w
   (hsource : ∀ i < k, (fkIsingSquareWiredPortNext n hn omega)^[i] d ≠ fkIsingSquareWiredSourceDart n hn)
   (hterminal : ∀ i < k, (fkIsingSquareWiredPortNext n hn omega)^[i] d ≠ fkIsingSquareWiredTerminalDart n hn) :
 -- imply
-  ∃ p : (fkIsingSquareWiredCompletedLoopGraph n hn omega).Walk (fkIsingSquareWiredBlackOfDart n d).1 (fkIsingSquareWiredBlackOfDart n ((fkIsingSquareWiredPortNext n hn omega)^[k] d)).1, let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k p.support = darts.flatMap (fkIsingSquareWiredCarrierMacroVertexWord n hn omega) ++ [(fkIsingSquareWiredBlackOfDart n ((fkIsingSquareWiredPortNext n hn omega)^[k] d)).1] ∧ carrierAdjacentSum (fkIsingSquareWiredTransitionTurn n hn omega) p.support = (darts.map fun q => fkIsingSquareWiredTransitionTurn n hn omega (fkIsingSquareWiredBlackOfDart n q).1 (fkIsingSquareWiredTransitionMate n hn omega (fkIsingSquareWiredBlackOfDart n q).1)).sum := by
+  ∃ p : (fkIsingSquareWiredCompletedLoopGraph n hn omega).Walk
+        (fkIsingSquareWiredBlackOfDart n d).1
+        (fkIsingSquareWiredBlackOfDart n
+          ((fkIsingSquareWiredPortNext n hn omega)^[k] d)).1,
+      let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k
+      p.support = darts.flatMap
+          (fkIsingSquareWiredCarrierMacroVertexWord n hn omega) ++
+        [(fkIsingSquareWiredBlackOfDart n
+          ((fkIsingSquareWiredPortNext n hn omega)^[k] d)).1] ∧
+      carrierAdjacentSum (fkIsingSquareWiredTransitionTurn n hn omega)
+          p.support =
+        (darts.map fun q => fkIsingSquareWiredTransitionTurn n hn omega
+          (fkIsingSquareWiredBlackOfDart n q).1
+          (fkIsingSquareWiredTransitionMate n hn omega
+            (fkIsingSquareWiredBlackOfDart n q).1)).sum := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredCompletedGraph_exists_portNext_iterate_carrier_walk n hn omega d k hsource hterminal
 
@@ -2327,7 +2451,21 @@ private lemma fkIsingSquareWiredCompletedGraph_exists_carrier_cycle_of_local_bla
   (hn : 0 < n)
   (hroot : ¬(fkIsingSquareWiredCompletedLoopGraph n hn omega).Reachable (fkIsingSquareWiredBlackOfDart n d).1 .source) :
 -- imply
-  let sigma := fkIsingSquareWiredBlackBoundaryPerm n hn omega let k := (sigma.cycleOf (fkIsingSquareWiredBlackOfDart n d)).support.card let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k ∃ p : (fkIsingSquareWiredCompletedLoopGraph n hn omega).Walk (fkIsingSquareWiredBlackOfDart n d).1 (fkIsingSquareWiredBlackOfDart n d).1, p.IsCycle ∧ p.snd = fkIsingSquareWiredTransitionMate n hn omega (fkIsingSquareWiredBlackOfDart n d).1 ∧ carrierAdjacentSum (fkIsingSquareWiredTransitionTurn n hn omega) p.support = (darts.map fun q => fkIsingSquareWiredTransitionTurn n hn omega (fkIsingSquareWiredBlackOfDart n q).1 (fkIsingSquareWiredTransitionMate n hn omega (fkIsingSquareWiredBlackOfDart n q).1)).sum := by
+    let sigma := fkIsingSquareWiredBlackBoundaryPerm n hn omega
+    let k := (sigma.cycleOf (fkIsingSquareWiredBlackOfDart n d)).support.card
+    let darts := List.iterate (fkIsingSquareWiredPortNext n hn omega) d k
+    ∃ p : (fkIsingSquareWiredCompletedLoopGraph n hn omega).Walk
+        (fkIsingSquareWiredBlackOfDart n d).1
+        (fkIsingSquareWiredBlackOfDart n d).1,
+      p.IsCycle ∧
+      p.snd = fkIsingSquareWiredTransitionMate n hn omega
+        (fkIsingSquareWiredBlackOfDart n d).1 ∧
+      carrierAdjacentSum (fkIsingSquareWiredTransitionTurn n hn omega)
+          p.support =
+        (darts.map fun q => fkIsingSquareWiredTransitionTurn n hn omega
+          (fkIsingSquareWiredBlackOfDart n q).1
+          (fkIsingSquareWiredTransitionMate n hn omega
+            (fkIsingSquareWiredBlackOfDart n q).1)).sum := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredCompletedGraph_exists_carrier_cycle_of_local_black_orbit n hn omega d hroot
 
@@ -2339,9 +2477,9 @@ private lemma fkIsingSquareWired_one_visit_west_cycle_turn_mod_sixteen_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {e : FKIsingMedialVertex (fkSquareBoxPlanar n)}
-  {r : ((fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).deleteEdges {s((.dart (e, .south) : FKIsingSquareWiredCarrier n), .dart (e, .west)), s((.dart (e, .north) : FKIsingSquareWiredCarrier n), .dart (e, .east))}).Walk (.dart (e, .east)) (.dart (e, .north))}
 -- given
   (hn : 0 < n)
+  {r : ((fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).deleteEdges {s((.dart (e, .south) : FKIsingSquareWiredCarrier n), .dart (e, .west)), s((.dart (e, .north) : FKIsingSquareWiredCarrier n), .dart (e, .east))}).Walk (.dart (e, .east)) (.dart (e, .north))}
   (hwest : fkIsingSquareWiredPathUsesLocalSide n hn (setClosed e.1 omega) e .west)
   (heast : ¬fkIsingSquareWiredPathUsesLocalSide n hn (setClosed e.1 omega) e .east)
   (hr : r.IsPath) :
@@ -2358,9 +2496,9 @@ private lemma fkIsingSquareWired_one_visit_east_cycle_turn_mod_sixteen_eq
   {n : Nat}
   {omega : ConfigSpace (Sym2 (fkSquareBoxPlanar n).V)}
   {e : FKIsingMedialVertex (fkSquareBoxPlanar n)}
-  {r : ((fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).deleteEdges {s((.dart (e, .north) : FKIsingSquareWiredCarrier n), .dart (e, .east)), s((.dart (e, .south) : FKIsingSquareWiredCarrier n), .dart (e, .west))}).Walk (.dart (e, .west)) (.dart (e, .south))}
 -- given
   (hn : 0 < n)
+  {r : ((fkIsingSquareWiredLoopGraph n hn (setClosed e.1 omega)).deleteEdges {s((.dart (e, .north) : FKIsingSquareWiredCarrier n), .dart (e, .east)), s((.dart (e, .south) : FKIsingSquareWiredCarrier n), .dart (e, .west))}).Walk (.dart (e, .west)) (.dart (e, .south))}
   (hwest : ¬fkIsingSquareWiredPathUsesLocalSide n hn (setClosed e.1 omega) e .west)
   (heast : fkIsingSquareWiredPathUsesLocalSide n hn (setClosed e.1 omega) e .east)
   (hr : r.IsPath) :
@@ -2473,3 +2611,4 @@ private lemma fkIsingSquareWired_one_visit_east_exists_expanded_cycle_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

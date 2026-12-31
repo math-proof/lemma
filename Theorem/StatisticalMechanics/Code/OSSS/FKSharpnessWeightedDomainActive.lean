@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomainActive
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part5
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomainActive
 open Finset Set SimpleGraph
@@ -64,8 +67,7 @@ theorem ocd_free_inner_dominated_activeBCMean
       hpfOut hpfOut1 (zero_lt_one.trans_le hq),
     activeBCMean_eq_bcProbW_lift Gin ⊥
       hpfIn hpfIn1 (zero_lt_one.trans_le hq)]
-  simpa only [Afull, Set.mem_preimage, Set.indicator_apply,
-    ocd_innerRestrictActive_restrictActive] using hdom
+  exact hdom
 
 
 theorem ocd_wired_inner_dominated_activeBCMean
@@ -101,8 +103,7 @@ theorem ocd_wired_inner_dominated_activeBCMean
     activeBCMean_eq_bcProbW_lift Gin
       (StatMech.Lattice.boundaryCliqueGraph bdryIn)
       hpfIn hpfIn1 (zero_lt_one.trans_le hq)]
-  simpa only [Afull, Set.mem_preimage, Set.indicator_apply,
-    ocd_innerRestrictActive_restrictActive] using hdom
+  exact hdom
 
 end
 end StatMech.FK

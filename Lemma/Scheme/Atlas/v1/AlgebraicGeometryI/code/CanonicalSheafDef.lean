@@ -4,13 +4,16 @@ import Abbrev.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef.Part2
 open KaehlerDifferential CanonicalSheafDef
 
 
-namespace CanonicalSheafDef
+open CanonicalSheafDef
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [smooth_relDim_rank_kaehler](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalSheafDef.lean)
 -/
 @[path]
-lemma smooth_relDim_rank_kaehler
+private lemma smooth_relDim_rank_kaehler
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -24,15 +27,12 @@ lemma smooth_relDim_rank_kaehler
 -- proof
   Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n
 
-end CanonicalSheafDef
-
-namespace CanonicalSheafDef
 
 /--
 [smooth_kaehler_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalSheafDef.lean)
 -/
 @[path]
-lemma smooth_kaehler_free
+private lemma smooth_kaehler_free
   {R : Type u}
   {S : Type v}
   [CommRing R]
@@ -44,15 +44,12 @@ lemma smooth_kaehler_free
 -- proof
   Algebra.IsStandardSmooth.free_kaehlerDifferential
 
-end CanonicalSheafDef
-
-namespace CanonicalSheafDef
 
 /--
 [canonicalModule_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalSheafDef.lean)
 -/
 @[path]
-lemma canonicalModule_free
+private lemma canonicalModule_free
   {k : Type u}
   {A : Type v}
   [CommRing k]
@@ -68,15 +65,12 @@ lemma canonicalModule_free
   show Module.Free A ↥(⋀[A]^d (Ω[A⁄k]))
   exact inferInstance
 
-end CanonicalSheafDef
-
-namespace CanonicalSheafDef
 
 /--
 [canonicalModule_finrank_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalSheafDef.lean)
 -/
 @[path]
-lemma canonicalModule_finrank_eq_one
+private lemma canonicalModule_finrank_eq_one
   {k : Type u}
   {A : Type v}
   [CommRing k]
@@ -93,15 +87,12 @@ lemma canonicalModule_finrank_eq_one
   show Module.finrank A ↥(⋀[A]^d (Ω[A⁄k])) = 1
   rw [exteriorPower.finrank_eq, h.finrank_eq, Nat.choose_self]
 
-end CanonicalSheafDef
-
-namespace CanonicalSheafDef
 
 /--
 [conormalModule_isNoetherian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalSheafDef.lean)
 -/
 @[path]
-lemma conormalModule_isNoetherian
+private lemma conormalModule_isNoetherian
   {A : Type u}
   [CommRing A]
   [IsNoetherianRing A]
@@ -112,15 +103,12 @@ lemma conormalModule_isNoetherian
   change IsNoetherian A (↥I ⧸ (I • ⊤ : Submodule A ↥I))
   exact isNoetherian_quotient _
 
-end CanonicalSheafDef
-
-namespace CanonicalSheafDef
 
 /--
 [conormalModule_finite_of_noetherian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CanonicalSheafDef.lean)
 -/
 @[path]
-lemma conormalModule_finite_of_noetherian
+private lemma conormalModule_finite_of_noetherian
   {A : Type u}
   [CommRing A]
   [IsNoetherianRing A]
@@ -128,10 +116,8 @@ lemma conormalModule_finite_of_noetherian
 -- imply
   Module.Finite A (conormalModule A I) := by
 -- proof
-  haveI := conormalModule_isNoetherian A I
+  haveI := conormalModule_isNoetherian (A := A) (I := I)
   infer_instance
-end CanonicalSheafDef
-
 
 
 -- created on 2026-10-23

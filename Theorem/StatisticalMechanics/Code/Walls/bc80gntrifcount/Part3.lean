@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc80gntrifcount.Part3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc75spanningtree.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.ForestLeafCountClose.Part4
@@ -94,6 +95,7 @@ theorem bc80_upperLines_ambient_coarseTrif {L : ℕ} (hL : 3 ≤ L) :
   bc61_wholeBox_severs_upperLines hL
 
 
+open scoped Classical in
 theorem bc80_status :
     
     (∀ (ω : ConfigSpace (Sym2 (Site 2))) (L R : ℕ) (c : Fin 2 → Fin (2 * L + 1))

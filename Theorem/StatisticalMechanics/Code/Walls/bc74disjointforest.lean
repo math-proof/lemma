@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc73sublattice.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc73sublattice.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc73sublattice.Part5
 public import Theorem.StatisticalMechanics.Code.Walls.bc69count.Part2

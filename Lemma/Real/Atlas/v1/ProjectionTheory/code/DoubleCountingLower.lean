@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.DoubleCountingLower
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.DoubleCountingLower
 open Finset ProjectionTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace ProjectionTheory
 
 /--
 [double_counting_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/DoubleCountingLower.lean)
 -/
 @[path]
-lemma double_counting_ineq
+private lemma main
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {X : Finset (ZMod p × ZMod p)}
@@ -23,8 +24,9 @@ lemma double_counting_ineq
   X.card * D.card ≤ S * (D.card + X.card) := by
 -- proof
   classical
+
   have hCS : ∀ t, X.card ^ 2 ≤ (projImage p t X).card *
-    ((X ×ˢ X).filter (fun pair => projMap p t pair.1 = projMap p t pair.2)).card := by
+      ((X ×ˢ X).filter (fun pair => projMap p t pair.1 = projMap p t pair.2)).card := by
     intro t
     set img := projImage p t X; set f := projMap p t
     have h1 : X.card = ∑ y ∈ img, (X.filter (fun x => f x = y)).card :=
@@ -39,72 +41,76 @@ lemma double_counting_ineq
       ((X ×ˢ X).filter (fun p => f p.1 = f p.2)).card := by
       rw [card_filter]; simp_rw [Finset.sum_product_right, ← card_filter]
     nlinarith [h1, h2, h3, h4]
+
+
   have hUB : ∑ t ∈ D, ((X ×ˢ X).filter
-    (fun pair => projMap p t pair.1 = projMap p t pair.2)).card
-    ≤ X.card * D.card + X.card ^ 2 := by
+      (fun pair => projMap p t pair.1 = projMap p t pair.2)).card
+      ≤ X.card * D.card + X.card ^ 2 := by
     simp_rw [card_filter, Finset.sum_product]
     conv_lhs => rw [Finset.sum_comm (s := D) (t := X)]
     simp_rw [Finset.sum_comm (s := D), ← card_filter]
     calc ∑ x₁ ∈ X, ∑ x₂ ∈ X,
-      (D.filter (fun t => projMap p t x₁ = projMap p t x₂)).card
-      ≤ ∑ x₁ ∈ X, ∑ x₂ ∈ X, (if x₁ = x₂ then D.card else 1) := by
-          apply Finset.sum_le_sum
-          intro x₁ _
-          apply Finset.sum_le_sum
-          intro x₂ _
-        split_ifs with heq
-        · subst heq; exact Finset.card_filter_le _ _
-        ·
-          calc (D.filter (fun t => projMap p t x₁ = projMap p t x₂)).card
-            ≤ (Finset.univ.filter
-              (fun t => projMap p t x₁ = projMap p t x₂)).card :=
-              Finset.card_le_card
-                (Finset.filter_subset_filter _ (Finset.subset_univ _))
-            _ ≤ 1 := by
-              unfold projMap; apply Finset.card_le_one.mpr
-              intro θ₁ hθ₁ θ₂ hθ₂
-              simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hθ₁ hθ₂
-              have hsub : (θ₁ - θ₂) * (x₁.2 - x₂.2) = 0 := by
-                linear_combination hθ₁ - hθ₂
-              obtain hh | hh := mul_eq_zero.mp hsub
-              · exact sub_eq_zero.mp hh
-              · exfalso; apply heq
-                exact Prod.ext
-                  (add_right_cancel (hθ₁.trans (by rw [sub_eq_zero.mp hh])))
-                  (sub_eq_zero.mp hh)
+          (D.filter (fun t => projMap p t x₁ = projMap p t x₂)).card
+        ≤ ∑ x₁ ∈ X, ∑ x₂ ∈ X, (if x₁ = x₂ then D.card else 1) := by
+          apply Finset.sum_le_sum; intro x₁ _
+          apply Finset.sum_le_sum; intro x₂ _
+          split_ifs with heq
+          · subst heq; exact Finset.card_filter_le _ _
+          ·
+            calc (D.filter (fun t => projMap p t x₁ = projMap p t x₂)).card
+                ≤ (Finset.univ.filter
+                    (fun t => projMap p t x₁ = projMap p t x₂)).card :=
+                  Finset.card_le_card
+                    (Finset.filter_subset_filter _ (Finset.subset_univ _))
+              _ ≤ 1 := by
+                  unfold projMap; apply Finset.card_le_one.mpr
+                  intro θ₁ hθ₁ θ₂ hθ₂
+                  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hθ₁ hθ₂
+                  have hsub : (θ₁ - θ₂) * (x₁.2 - x₂.2) = 0 := by
+                    linear_combination hθ₁ - hθ₂
+                  rcases mul_eq_zero.mp hsub with hh | hh
+                  · exact sub_eq_zero.mp hh
+                  · exfalso; apply heq
+                    exact Prod.ext
+                      (add_right_cancel (hθ₁.trans (by rw [sub_eq_zero.mp hh])))
+                      (sub_eq_zero.mp hh)
       _ = X.card * D.card + X.card * (X.card - 1) := by
-        have inner : ∀ x₁ ∈ X, ∑ x₂ ∈ X, (if x₁ = x₂ then D.card else 1) =
-          D.card + (X.card - 1) := by
-          intro x₁ hx₁
-          rw [← Finset.add_sum_erase X _ hx₁]; simp only [if_true]; congr 1
-          have h2 : ∀ x₂ ∈ X.erase x₁, (if x₁ = x₂ then D.card else 1) = 1 :=
-            fun x₂ hx₂ => if_neg (fun h => (Finset.ne_of_mem_erase hx₂) h.symm)
-          rw [Finset.sum_congr rfl h2, Finset.sum_const, smul_eq_mul, mul_one,
-            Finset.card_erase_of_mem hx₁]
-        rw [Finset.sum_congr rfl inner, Finset.sum_const, smul_eq_mul]; ring
+          have inner : ∀ x₁ ∈ X, ∑ x₂ ∈ X, (if x₁ = x₂ then D.card else 1) =
+              D.card + (X.card - 1) := by
+            intro x₁ hx₁
+            rw [← Finset.add_sum_erase X _ hx₁]; simp only [if_true]; congr 1
+            have h2 : ∀ x₂ ∈ X.erase x₁, (if x₁ = x₂ then D.card else 1) = 1 :=
+              fun x₂ hx₂ => if_neg (fun h => (Finset.ne_of_mem_erase hx₂) h.symm)
+            rw [Finset.sum_congr rfl h2, Finset.sum_const, smul_eq_mul, mul_one,
+                Finset.card_erase_of_mem hx₁]
+          rw [Finset.sum_congr rfl inner, Finset.sum_const, smul_eq_mul]; ring
       _ ≤ X.card * D.card + X.card ^ 2 := by nlinarith [Nat.sub_le X.card 1]
+
   have hXpos : 0 < X.card := Finset.card_pos.mpr hX
   have hComb : D.card * X.card ^ 2 ≤ S * (X.card * D.card + X.card ^ 2) := by
     calc D.card * X.card ^ 2
-      = ∑ t ∈ D, X.card ^ 2 := by simp [Finset.sum_const, smul_eq_mul]
+        = ∑ t ∈ D, X.card ^ 2 := by simp [Finset.sum_const, smul_eq_mul]
       _ ≤ ∑ t ∈ D, (S * ((X ×ˢ X).filter
-        (fun pair => projMap p t pair.1 = projMap p t pair.2)).card) :=
-        Finset.sum_le_sum
-          (fun t ht => le_trans (hCS t) (Nat.mul_le_mul_right _ (hS t ht)))
+          (fun pair => projMap p t pair.1 = projMap p t pair.2)).card) :=
+          Finset.sum_le_sum
+            (fun t ht => le_trans (hCS t) (Nat.mul_le_mul_right _ (hS t ht)))
       _ = S * ∑ t ∈ D, _ := by rw [← Finset.mul_sum]
       _ ≤ S * (X.card * D.card + X.card ^ 2) := Nat.mul_le_mul_left _ hUB
   exact Nat.le_of_mul_le_mul_left
     (by nlinarith : X.card * (X.card * D.card) ≤ X.card * (S * (D.card + X.card))) hXpos
 
-end ProjectionTheory
 
-namespace ProjectionTheory
+/--
+[double_counting_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/DoubleCountingLower.lean)
+-/
+public abbrev ProjectionTheory.double_counting_ineq := @_root_.main
+
 
 /--
 [double_counting_lower_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/DoubleCountingLower.lean)
 -/
 @[path]
-lemma double_counting_lower_bound :
+private lemma double_counting_lower_bound_path :
 -- imply
   ∃ C : ℚ, C > 0 ∧ ∀ (p : ℕ) (_ : Nat.Prime p) (X : Finset (ZMod p × ZMod p)) (D : Finset (ZMod p)), D.Nonempty → ∃ t ∈ D, C * min (X.card : ℚ) (D.card : ℚ) ≤ ((projImage p t X).card : ℚ) := by
 -- proof
@@ -119,7 +125,7 @@ lemma double_counting_lower_bound :
   by_cases hX : X.Nonempty
   ·
     have h_main : X.card * D.card ≤ S * (D.card + X.card) :=
-      double_counting_ineq p X D hX S ht₀max
+      main (p := p) (X := X) (D := D) (S := S) hX ht₀max
     have h_min : min X.card D.card ≤ 2 * S := by
       obtain hab | hab := Nat.le_or_le X.card D.card
       · simp only [Nat.min_eq_left hab]
@@ -139,7 +145,6 @@ lemma double_counting_lower_bound :
     have hXe : X = ∅ := Finset.not_nonempty_iff_eq_empty.mp hX
     subst hXe; simp
 
-end ProjectionTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

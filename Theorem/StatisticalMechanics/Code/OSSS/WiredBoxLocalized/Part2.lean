@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.LocalizedCrossTree
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part5
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4

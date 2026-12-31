@@ -1,4 +1,4 @@
-import Lemma.Nat.Dvd_Mul.of.Dvd
+import Lemma.Nat.Dvd_Mul.Dvd
 import Lemma.Nat.EqMul_1
 open Nat
 

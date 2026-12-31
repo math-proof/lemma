@@ -4,6 +4,7 @@ public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
 public import Theorem.StatisticalMechanics.Code.FK.CylinderDecayClose.Part6
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre.Part2
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part4
 open scoped BigOperators Classical
 
 

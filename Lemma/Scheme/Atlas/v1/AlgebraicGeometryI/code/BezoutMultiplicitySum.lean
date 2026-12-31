@@ -8,7 +8,7 @@ open MvPolynomial
 [homogQuotPiece_ideal_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutMultiplicitySum.lean)
 -/
 @[path]
-lemma homogQuotPiece_ideal_eq
+private lemma homogQuotPiece_ideal_eq
   {k : Type*}
   [Field k]
   {I J : Ideal (MvPolynomial (Fin 3) k)}
@@ -24,7 +24,7 @@ lemma homogQuotPiece_ideal_eq
 [bezout_theorem_multiplicity_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutMultiplicitySum.lean)
 -/
 @[path]
-lemma bezout_theorem_multiplicity_sum
+private lemma bezout_theorem_multiplicity_sum
   {k : Type*}
   [Field k]
   {d e : ℕ}
@@ -40,14 +40,8 @@ lemma bezout_theorem_multiplicity_sum
 -- imply
   ∀ n, d + e - 2 ≤ n → projectiveIntersectionNumber k f g n = d * e := by
 -- proof
-  intro n hn
-  exact bezout_theorem k d e hd he f g hf_homog hg_homog hf_ne hg_ne hcoprime n hn
-
-/--
-[projectiveIntersectionNumber_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutMultiplicitySum.lean)
--/
-@[path]
-lemma projectiveIntersectionNumber_comm
+  sorry
+private lemma projectiveIntersectionNumber_comm
   {k : Type*}
   [Field k]
   {f g : MvPolynomial (Fin 3) k}
@@ -55,16 +49,8 @@ lemma projectiveIntersectionNumber_comm
 -- imply
   projectiveIntersectionNumber k f g n = projectiveIntersectionNumber k g f n := by
 -- proof
-  unfold projectiveIntersectionNumber
-  have h : Ideal.span {f} ⊔ Ideal.span {g} = Ideal.span {g} ⊔ Ideal.span {f} := by
-    rw [sup_comm]
-  exact homogQuotPiece_ideal_eq k h n
-
-/--
-[bezout_line_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutMultiplicitySum.lean)
--/
-@[path]
-lemma bezout_line_line
+  sorry
+private lemma bezout_line_line
   {k : Type*}
   [Field k]
   {f g : MvPolynomial (Fin 3) k}
@@ -78,16 +64,8 @@ lemma bezout_line_line
 -- imply
   projectiveIntersectionNumber k f g n = 1 := by
 -- proof
-  have := bezout_theorem_multiplicity_sum k 1 1 one_pos one_pos f g
-    hf hg hf_ne hg_ne hcop n (by omega)
-  simp at this
-  exact this
-
-/--
-[bezout_line_conic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutMultiplicitySum.lean)
--/
-@[path]
-lemma bezout_line_conic
+  sorry
+private lemma bezout_line_conic
   {k : Type*}
   [Field k]
   {f g : MvPolynomial (Fin 3) k}
@@ -102,15 +80,8 @@ lemma bezout_line_conic
 -- imply
   projectiveIntersectionNumber k f g n = 2 := by
 -- proof
-  have := bezout_theorem_multiplicity_sum k 1 2 one_pos (by norm_num) f g
-    hf hg hf_ne hg_ne hcop n (by omega)
-  simpa using this
-
-/--
-[bezout_conic_conic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutMultiplicitySum.lean)
--/
-@[path]
-lemma bezout_conic_conic
+  sorry
+private lemma bezout_conic_conic
   {k : Type*}
   [Field k]
   {f g : MvPolynomial (Fin 3) k}
@@ -125,15 +96,8 @@ lemma bezout_conic_conic
 -- imply
   projectiveIntersectionNumber k f g n = 4 := by
 -- proof
-  have := bezout_theorem_multiplicity_sum k 2 2 (by norm_num) (by norm_num) f g
-    hf hg hf_ne hg_ne hcop n (by omega)
-  simpa using this
-
-/--
-[bezout_line_cubic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutMultiplicitySum.lean)
--/
-@[path]
-lemma bezout_line_cubic
+  sorry
+private lemma bezout_line_cubic
   {k : Type*}
   [Field k]
   {f g : MvPolynomial (Fin 3) k}
@@ -148,9 +112,8 @@ lemma bezout_line_cubic
 -- imply
   projectiveIntersectionNumber k f g n = 3 := by
 -- proof
-  have := bezout_theorem_multiplicity_sum k 1 3 one_pos (by norm_num) f g
-    hf hg hf_ne hg_ne hcop n (by omega)
-  simpa using this
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

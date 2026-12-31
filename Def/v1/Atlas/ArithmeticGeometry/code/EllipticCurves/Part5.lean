@@ -18,7 +18,7 @@ public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterio
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveComplete
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveComplete
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.EllipticCurves.Part5
+public import Abbrev.Point.AddSubgroupPoint.Nat
 
 
 public section

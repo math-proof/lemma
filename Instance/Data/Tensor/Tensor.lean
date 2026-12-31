@@ -34,7 +34,7 @@ public import Lemma.List.EqConsGet_0Tail.GtLength_0
 public import Lemma.List.LengthTake.gt.Zero.of.LengthTake.gt.Zero
 public import Lemma.List.EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1
 public import Lemma.List.Sub_1.lt.LengthTail.of.In_Ioo0Length
-public import Lemma.List.GetTail.eq.Get_Add_1.of.Lt_SubLength_1
+public import Lemma.List.GetTail.eq.Get_Add_1.Lt_SubLength_1
 public import Lemma.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
 public import Lemma.List.GetEraseIdx.eq.Get.of.Gt.GtLength
 public import Lemma.List.In_CartesianProduct.In_CartesianProductCons

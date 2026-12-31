@@ -31,7 +31,7 @@ private lemma main
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hP : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
+  (h₂ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
   (aₜ : 𝒜)
   (y : 𝒮) :
 -- imply
@@ -125,7 +125,7 @@ private lemma main
       apply mul_pos
       ·
         apply mul_pos
-        · exact lt_of_le_of_ne measureReal_nonneg (Ne.symm hP)
+        · exact lt_of_le_of_ne measureReal_nonneg (Ne.symm h₂)
         exact lt_of_le_of_ne
           (mul_nonneg (hStoch.nonneg θ sₜ aₜ) measureReal_nonneg)
           (fun h0 => hz (by rw [← h0, zero_mul]))
@@ -210,4 +210,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-19
+-- updated on 2026-12-31

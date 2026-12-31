@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.BollobasTwoFamilies
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.BollobasTwoFamilies
 open Finset Nat BigOperators BollobasTwoFamilies
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace BollobasTwoFamilies
 
 /--
 [disjoint_goodPerms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BollobasTwoFamilies.lean)
 -/
 @[path]
-lemma disjoint_goodPerms
+private lemma main
   [DecidableEq α]
   [Fintype α]
   {S₁ T₁ S₂ T₂ : Finset α}
@@ -30,15 +31,18 @@ lemma disjoint_goodPerms
   have hyx := hσ₂ y hy.1 x hx.2
   exact absurd (lt_trans hxy hyx) (lt_irrefl _)
 
-end BollobasTwoFamilies
 
-namespace BollobasTwoFamilies
+/--
+[disjoint_goodPerms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BollobasTwoFamilies.lean)
+-/
+public abbrev BollobasTwoFamilies.disjoint_goodPerms := @_root_.main
+
 
 /--
 [choose_pos_of_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/BollobasTwoFamilies.lean)
 -/
 @[path]
-lemma choose_pos_of_add
+private lemma choose_pos_of_add_path
   [DecidableEq α]
   [Fintype α]
   {a b : ℕ} :
@@ -46,11 +50,7 @@ lemma choose_pos_of_add
   0 < (a + b).choose a :=
 -- proof
   Nat.choose_pos (Nat.le_add_right a b)
-/-- (Theorem 1.2.4, Bollobás Two Families Theorem, weighted form) Given families
-$(A_i)_{i < m}$ and $(B_i)_{i < m}$ with $A_i \cap B_j = \varnothing$ iff $i = j$, then
-$$\sum_{i < m} \binom{|A_i| + |B_i|}{|A_i|}^{-1} \le 1.$$ -/
-
-end BollobasTwoFamilies
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

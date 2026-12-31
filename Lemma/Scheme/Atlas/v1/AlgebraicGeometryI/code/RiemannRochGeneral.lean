@@ -1,17 +1,18 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannRochGeneral
+
+
 open nonZeroDivisors RiemannRochGeneral
 open scoped TensorProduct
 
 
-namespace RiemannRochGeneral
 
 /--
 [kaehler_polynomial_rank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochGeneral.lean)
 -/
 @[path]
-lemma kaehler_polynomial_rank
+private lemma kaehler_polynomial_rank
   {k : Type*}
   [Field k] :
 -- imply
@@ -20,15 +21,13 @@ lemma kaehler_polynomial_rank
   rw [LinearEquiv.finrank_eq (KaehlerDifferential.polynomialEquiv k),
     Module.finrank_self]
 
-end RiemannRochGeneral
 
-namespace RiemannRochGeneral
 
 /--
 [idealDegree_bot_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochGeneral.lean)
 -/
 @[path]
-lemma idealDegree_bot_field
+private lemma idealDegree_bot_field
   {k : Type*}
   [Field k] :
 -- imply
@@ -38,15 +37,13 @@ lemma idealDegree_bot_field
   rw [LinearEquiv.finrank_eq (AlgEquiv.quotientBot k k).toLinearEquiv,
     Module.finrank_self]
 
-end RiemannRochGeneral
 
-namespace RiemannRochGeneral
 
 /--
 [lineBundleDegree_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochGeneral.lean)
 -/
 @[path]
-lemma lineBundleDegree_top
+private lemma lineBundleDegree_top
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -60,15 +57,13 @@ lemma lineBundleDegree_top
   haveI : Subsingleton (A ⧸ (⊤ : Ideal A)) := Ideal.Quotient.subsingleton_iff.mpr rfl
   exact Module.finrank_zero_of_subsingleton
 
-end RiemannRochGeneral
 
-namespace RiemannRochGeneral
 
 /--
 [lineBundleDegree_eq_idealDegree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochGeneral.lean)
 -/
 @[path]
-lemma lineBundleDegree_eq_idealDegree
+private lemma lineBundleDegree_eq_idealDegree
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -82,31 +77,27 @@ lemma lineBundleDegree_eq_idealDegree
 -- proof
   rfl
 
-end RiemannRochGeneral
 
-namespace RiemannRochGeneral
 
 /--
 [riemann_roch_rank_one_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochGeneral.lean)
 -/
 @[path]
-lemma riemann_roch_rank_one_identity
+private lemma riemann_roch_rank_one_identity
   {d : ℤ}
   {g : ℕ} :
 -- imply
   d + (1 : ℤ) * (1 - (g : ℤ)) = d + 1 - g := by
 -- proof
-ring
+  ring
 
-end RiemannRochGeneral
 
-namespace RiemannRochGeneral
 
 /--
 [lineBundleDegree_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannRochGeneral.lean)
 -/
 @[path]
-lemma lineBundleDegree_bot
+private lemma lineBundleDegree_bot
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -119,7 +110,10 @@ lemma lineBundleDegree_bot
   unfold lineBundleDegree
   rw [LinearEquiv.finrank_eq (AlgEquiv.quotientBot k A).toLinearEquiv]
 
-end RiemannRochGeneral
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

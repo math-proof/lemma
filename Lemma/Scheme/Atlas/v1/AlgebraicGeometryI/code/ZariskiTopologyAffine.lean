@@ -8,7 +8,7 @@ open MvPolynomial Set in
 [exists_zariskiTopology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ZariskiTopologyAffine.lean)
 -/
 @[path]
-lemma exists_zariskiTopology
+private lemma exists_zariskiTopology
   {k : Type*}
   [Field k]
   [IsAlgClosed k]
@@ -90,3 +90,4 @@ lemma exists_zariskiTopology
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

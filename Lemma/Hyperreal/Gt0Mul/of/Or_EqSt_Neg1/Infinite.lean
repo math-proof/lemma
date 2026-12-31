@@ -3,7 +3,7 @@ import Lemma.Hyperreal.EqStdPart_0
 import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 import Lemma.Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg
 import Lemma.Nat.GtSquare_0.of.Ne_0
-import Lemma.Int.Gt0Mul.of.Lt_0.Gt_0
+import Lemma.Nat.Gt0Mul.Gt_0.Lt_0
 import Lemma.Int.LtNeg_0.Gt_0
 import Lemma.Int.Mul_Neg.eq.NegSquare
 import Lemma.Rat.Div.gt.Zero.of.Gt_0.Gt_0
@@ -51,11 +51,11 @@ private lemma main
             exact absurd h_eps (NotInfinitesimalAdd.of.Ge_0.Gt_0
               (le_of_lt (Div.gt.Zero.of.Gt_0.Gt_0 hb_gt h_pos)) (by norm_num))
         rw [mul_comm]
-        exact Gt0Mul.of.Lt_0.Gt_0 h_y_neg hb_gt
+        exact Gt0Mul.Gt_0.Lt_0 h_y_neg hb_gt
       ·
         rw [InfiniteNeg.is.Infinite.Lt_0] at h_b_neg
         have hb_lt : b < 0 := h_b_neg.right
-        apply Gt0Mul.of.Lt_0.Gt_0 hb_lt
+        apply Gt0Mul.Gt_0.Lt_0 hb_lt
         by_contra h_not
         have h_nonpos : y ≤ 0 := le_of_not_gt h_not
         obtain h_eq | h_neg := eq_or_lt_of_le h_nonpos

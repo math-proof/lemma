@@ -5,7 +5,7 @@ public import Lemma.Nat.LeCoeS.is.Le
 public import Lemma.Int.Ge0Sub.is.Le
 public import Lemma.Rat.Div.le.Zero.of.Le_0.Ge_0
 public import Lemma.Nat.LeCeil.is.Le
-public import Lemma.Int.EqToNat_0.of.Le_0
+public import Lemma.Int.EqToNat_0.Le_0
 open Int Nat Rat
 
 
@@ -23,7 +23,7 @@ private lemma main
   have h := Ge0Sub.of.Le h
   have h_Ge_0 : (d : α) ≥ 0 := by simp
   have h_Le := Div.le.Zero.of.Le_0.Ge_0 h h_Ge_0
-  apply EqToNat_0.of.Le_0
+  apply EqToNat_0.Le_0
   apply Nat.LeCeil.of.Le
   rwa [OfNat.eq.Cast] at h_Le
 

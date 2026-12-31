@@ -12,7 +12,7 @@ import Lemma.Nat.NotLe.is.Gt
 import Lemma.Nat.LtCoeS.is.Lt
 import Lemma.Int.Lt.is.Gt0Sub
 import Lemma.Rat.Gt0Div.of.Lt_0.Gt_0
-import Lemma.Int.EqToNat_0.of.Le_0
+import Lemma.Int.EqToNat_0.Le_0
 open Bool Int Nat Rat Matrix
 
 
@@ -48,7 +48,7 @@ private lemma main
       have h := h.le
       rw [OfNat.eq.Cast] at h
       have h := LeCeil.of.Le h
-      have h := EqToNat_0.of.Le_0 h
+      have h := EqToNat_0.Le_0 h
       simp [h]
 
 

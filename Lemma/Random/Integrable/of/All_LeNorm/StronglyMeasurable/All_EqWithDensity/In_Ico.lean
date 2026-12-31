@@ -24,8 +24,8 @@ private lemma main
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hψ : StronglyMeasurable fun p : 𝒮 × 𝒜 => ψ p.1 p.2)
-  (hC : ∀ y u, ‖ψ y u‖ ≤ C)
+  (h₂ : StronglyMeasurable fun p : 𝒮 × 𝒜 => ψ p.1 p.2)
+  (h₃ : ∀ y u, ‖ψ y u‖ ≤ C)
   (θ : Θ)
   (t : ℕ) :
 -- imply
@@ -56,7 +56,7 @@ private lemma main
     simpa using hm.const_mul ((γ ^ (id : ℕ → ℕ)) k)
   have hG : Measurable G := hfG.comp hpR
   have hψω : StronglyMeasurable fun ω => ψ (s t ω) (a t ω) :=
-    hψ.comp_measurable hX
+    h₂.comp_measurable hX
   have hbound : ∀ᵐ ω ∂(M θ), ‖G ω‖ ≤ (1 - γ)⁻¹ * |R| := by
     filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M)  θ] with ω h
     have hb : ∀ k, ‖γ ^ k * r (t + k) ω‖ ≤ γ ^ k * |R| := fun k => by
@@ -71,8 +71,8 @@ private lemma main
     (hG.aestronglyMeasurable.smul hψω.aestronglyMeasurable) ?_
   filter_upwards [hbound] with ω hGω
   rw [norm_smul]
-  exact mul_le_mul hGω (hC (s t ω) (a t ω)) (norm_nonneg _) ((norm_nonneg _).trans hGω)
+  exact mul_le_mul hGω (h₃ (s t ω) (a t ω)) (norm_nonneg _) ((norm_nonneg _).trans hGω)
 
 
 -- created on 2026-11-14
--- updated on 2026-12-19
+-- updated on 2026-12-31

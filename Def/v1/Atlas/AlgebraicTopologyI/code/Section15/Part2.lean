@@ -15,7 +15,8 @@ public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.UnitInterval
-public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section15.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section15
+public import Abbrev.SphereInfty.Type.l2
 
 @[expose] public section
 

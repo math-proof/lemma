@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.TwoReplica.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3
+import all Def.StatisticalMechanics.Code.Walls.gc37hdom.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc24deltabridge.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gc28ghsrigid

@@ -8,7 +8,7 @@ import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.FourManifoldsSW
 [sw_solution_bochner_constrains_fields](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SWNonVacuousVerification.lean)
 -/
 @[path]
-lemma sw_solution_bochner_constrains_fields
+private lemma sw_solution_bochner_constrains_fields
   [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
   [AddCommGroup Ω1]
@@ -29,7 +29,7 @@ lemma sw_solution_bochner_constrains_fields
 [sw_solution_positive_scalar_forces_reducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SWNonVacuousVerification.lean)
 -/
 @[path]
-lemma sw_solution_positive_scalar_forces_reducible
+private lemma sw_solution_positive_scalar_forces_reducible
   [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
   [AddCommGroup Ω1]
@@ -43,7 +43,7 @@ lemma sw_solution_positive_scalar_forces_reducible
 -- imply
   sol.supNormSq = 0 := by
 -- proof
-  have hbound := sw_solution_bochner_constrains_fields sol
+  have hbound := sw_solution_bochner_constrains_fields (spinc := spinc) (sol := sol)
   have hnn := sol.supNormSq_nonneg
   by_contra h
   push Not at h
@@ -56,7 +56,7 @@ lemma sw_solution_positive_scalar_forces_reducible
 [sw_solution_positive_scalar_is_reducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SWNonVacuousVerification.lean)
 -/
 @[path]
-lemma sw_solution_positive_scalar_is_reducible
+private lemma sw_solution_positive_scalar_is_reducible
   [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
   [AddCommGroup Ω1]
@@ -71,9 +71,11 @@ lemma sw_solution_positive_scalar_is_reducible
   sol.isReducible := by
 -- proof
   exact (sol.isReducible_iff_supNormSq_zero).mpr
-    (sw_solution_positive_scalar_forces_reducible sol hs)
-end HasGaugeActionNonVacuous
+    (sw_solution_positive_scalar_forces_reducible (spinc := spinc) (sol := sol) hs)
 section CrossStructureConsistency
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 end CrossStructureConsistency
 
 

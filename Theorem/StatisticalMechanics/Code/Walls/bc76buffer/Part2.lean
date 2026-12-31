@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc72quotient
+import all Def.StatisticalMechanics.Code.Walls.bc57coarsetrif
+import all Def.StatisticalMechanics.Code.Walls.bc76buffer.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc75spanningtree.Part4
 public import Def.StatisticalMechanics.Code.Walls.bc76buffer.Part2
@@ -176,13 +179,13 @@ theorem bc76_gnCut_reconnect_upperLines {L : ℕ} (hL : 3 ≤ L) :
       ⟨bc57_pt ((L : ℤ) + 1) 1, by simpa using bc76_pt_ne_zero_of_height (by norm_num)⟩
       ⟨bc57_pt (3 * (L : ℤ)) 1, by simpa using bc76_pt_ne_zero_of_height (by norm_num)⟩ := by
     have := bc76_line_reach_right (h := 1) (by norm_num) jn hjlt
-    rw [hjcol] at this; exact this
+    simpa only [hjcol] using this
   
   have hreach3 : ((bc76_twoBoxGn L).induce ({(0 : Site 2)}ᶜ : Set (Site 2))).Reachable
       ⟨bc57_pt ((L : ℤ) + 1) 3, by simpa using bc76_pt_ne_zero_of_height (by norm_num)⟩
       ⟨bc57_pt (3 * (L : ℤ)) 3, by simpa using bc76_pt_ne_zero_of_height (by norm_num)⟩ := by
     have := bc76_line_reach_right (h := 3) (by norm_num) jn hjlt
-    rw [hjcol] at this; exact this
+    simpa only [hjcol] using this
   
   have hL1 : (1 : ℤ).natAbs ≤ L := by simp only [Int.natAbs_one]; omega
   have hL3 : (3 : ℤ).natAbs ≤ L := by rw [show (3 : ℤ).natAbs = 3 from rfl]; omega

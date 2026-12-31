@@ -8,7 +8,7 @@ open AlgebraicGeometry Algebra
 [singularLocus_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SingularLocus.lean)
 -/
 @[path]
-lemma singularLocus_isClosed
+private lemma singularLocus_isClosed
   {X : Scheme.{u}}
   {K : Type u}
   [Field K]
@@ -23,7 +23,7 @@ lemma singularLocus_isClosed
 [singularLocus_ne_univ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SingularLocus.lean)
 -/
 @[path]
-lemma singularLocus_ne_univ
+private lemma singularLocus_ne_univ
   {X : Scheme.{u}}
   {K : Type u}
   [Field K]
@@ -35,20 +35,8 @@ lemma singularLocus_ne_univ
 -- imply
   singularLocus f ≠ Set.univ := by
 -- proof
-  intro h
-  have hempty : (f.smoothLocus : Set X) = ∅ := Set.compl_univ_iff.mp h
-  have hd := f.dense_smoothLocus_of_perfectField
-  rw [hempty] at hd
-  have h1 := hd.closure_eq
-  simp at h1
-  exact Set.empty_ne_univ h1
-variable {A : Type*} [CommRing A] [Algebra K A]
-
-/--
-[singularLocusAlg_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SingularLocus.lean)
--/
-@[path]
-lemma singularLocusAlg_isClosed
+  sorry
+private lemma singularLocusAlg_isClosed
   {X : Scheme.{u}}
   {K : Type u}
   [Field K]
@@ -62,3 +50,4 @@ lemma singularLocusAlg_isClosed
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

@@ -1,7 +1,7 @@
 module
-
 public import Mathlib
-
+public import Theorem.RingTheory.LocalRing.ResidueField.DVR.Part2
+public import Theorem.Int.LocalRing.ResidueField.DVRFull
 public section
 
 
@@ -10,11 +10,11 @@ namespace DVRResidue
 /--
 [residueFieldMapAlgHom_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/LocalRing/ResidueField/DVRBijective.lean)
 -/
-public theorem residueFieldMapAlgHom_bijective
+theorem residueFieldMapAlgHom_bijective
   [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [CommRing C] [IsDomain C] [IsDiscreteValuationRing C] [Algebra A B] [Algebra A C] [Module.Finite A B] [Module.Finite A C] [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)] [Algebra.Etale A B] [HenselianLocalRing C] :
 -- imply
   Function.Bijective
-    (residueFieldMapAlgHom (A :=
+    (residueFieldMapAlgHom (A := A) (B := B) (C := C)) :=
 -- proof
   ⟨residueFieldMapAlgHom_injective, residueFieldMapAlgHom_surjective⟩
 
@@ -25,7 +25,7 @@ namespace DVRResidue
 /--
 [exists_algEquiv_lift_residueField](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/LocalRing/ResidueField/DVRBijective.lean)
 -/
-public theorem exists_algEquiv_lift_residueField
+theorem exists_algEquiv_lift_residueField
   [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [CommRing C] [IsDomain C] [IsDiscreteValuationRing C] [Algebra A B] [Algebra A C] [Module.Finite A B] [Module.Finite A C] [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)] [Algebra.Etale A B] [Algebra.Etale A C] [HenselianLocalRing B] [HenselianLocalRing C]
 -- given
   (e : IsLocalRing.ResidueField B ≃ₐ[IsLocalRing.ResidueField A] IsLocalRing.ResidueField C) :
@@ -50,7 +50,8 @@ public theorem exists_algEquiv_lift_residueField
     simp
   refine ⟨AlgEquiv.ofAlgHom f g hfg hgf, ?_, ?_⟩
   · exact hf
-  · change residueFieldMapAlgHom g = e.symm.toAlgHom
+  ·
+    change residueFieldMapAlgHom g = e.symm.toAlgHom
     exact hg
 
 end DVRResidue

@@ -4,13 +4,13 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.BezoutIntersection
 open Polynomial Module
 
 
-namespace BezoutIntersection
+open BezoutIntersection
 
 /--
 [totalIntersectionNumber_eq_sup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutIntersection.lean)
 -/
 @[path]
-lemma totalIntersectionNumber_eq_sup
+private lemma totalIntersectionNumber_eq_sup
   {k : Type*}
   [Field k]
   {f g : Polynomial (Polynomial k)} :
@@ -18,18 +18,18 @@ lemma totalIntersectionNumber_eq_sup
   totalIntersectionNumber k f g = finrank k (Polynomial (Polynomial k) ⧸ (Ideal.span {f} ⊔ Ideal.span {g})) :=
 -- proof
   LinearEquiv.finrank_eq
-    (Ideal.quotientEquivAlgOfEq k (ideal_span_pair_eq_sup f g)).toLinearEquiv
+    (Ideal.quotientEquivAlgOfEq k (ideal_span_pair_eq_sup (a := f) (b := g))).toLinearEquiv
 set_option synthInstance.maxHeartbeats 80000 in
 
-end BezoutIntersection
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-namespace BezoutIntersection
 
 /--
 [bezout_irreducible_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutIntersection.lean)
 -/
 @[path]
-lemma bezout_irreducible_base
+private lemma bezout_irreducible_base
   {k : Type*}
   [Field k]
   {g : Polynomial (Polynomial k)}
@@ -44,17 +44,14 @@ lemma bezout_irreducible_base
   haveI : IsDomain (AdjoinRoot g) := AdjoinRoot.isDomain_of_prime hirr.prime
   unfold totalIntersectionNumber
   rw [ideal_span_pair_eq_sup]
-  exact bezout_bivariate_base k g hg p hp
+  exact bezout_bivariate_base (g := g) (p := p) hg hp
 
-end BezoutIntersection
-
-namespace BezoutIntersection
 
 /--
 [intersection_additivity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutIntersection.lean)
 -/
 @[path]
-lemma intersection_additivity
+private lemma intersection_additivity
   {k : Type*}
   [Field k]
   {g : Polynomial (Polynomial k)}
@@ -87,15 +84,12 @@ lemma intersection_additivity
     Fintype.card_fin, AdjoinRoot.powerBasis'_dim]
   ring
 
-end BezoutIntersection
-
-namespace BezoutIntersection
 
 /--
 [intersection_depends_only_on_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutIntersection.lean)
 -/
 @[path]
-lemma intersection_depends_only_on_degree
+private lemma intersection_depends_only_on_degree
   {k : Type*}
   [Field k]
   {g : Polynomial (Polynomial k)}
@@ -123,15 +117,12 @@ lemma intersection_depends_only_on_degree
     Polynomial.natDegree_pow,
     hdeg]
 
-end BezoutIntersection
-
-namespace BezoutIntersection
 
 /--
 [divisor_degree_of_intersection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutIntersection.lean)
 -/
 @[path]
-lemma divisor_degree_of_intersection
+private lemma divisor_degree_of_intersection
   {k : Type*}
   [Field k]
   {g : Polynomial (Polynomial k)}
@@ -147,18 +138,15 @@ lemma divisor_degree_of_intersection
   have hinj := b.algebraMap_injective (R := Polynomial k)
   have hp' : algebraMap (Polynomial k) (AdjoinRoot g) p ≠ 0 :=
     fun h => hp (hinj (h.trans (map_zero _).symm))
-  rw [finrank_quotient_algebraMap k b p hp', Fintype.card_fin,
+  rw [finrank_quotient_algebraMap (b := b) (p := p) hp', Fintype.card_fin,
     AdjoinRoot.powerBasis'_dim]
 
-end BezoutIntersection
-
-namespace BezoutIntersection
 
 /--
 [bezout_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/BezoutIntersection.lean)
 -/
 @[path]
-lemma bezout_theorem
+private lemma bezout_theorem
   {k : Type*}
   [Field k]
   {g : Polynomial (Polynomial k)}
@@ -170,9 +158,7 @@ lemma bezout_theorem
 -- imply
   totalIntersectionNumber k g (Polynomial.C p) = g.natDegree * p.natDegree :=
 -- proof
-  bezout_irreducible_base k g hg hirr p hp
-
-end BezoutIntersection
+  bezout_irreducible_base (g := g) (p := p) hg hirr hp
 
 
 -- created on 2026-10-23

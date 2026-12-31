@@ -77,7 +77,7 @@ theorem thm_9_22_integralClosure_isDVR
     integral_closure_isNoetherianRing A K E
 
   haveI : Ring.DimensionLEOne ↥(integralClosure A E) :=
-    Ring.DimensionLEOne.isIntegralClosure A E (integralClosure A E)
+    Ring.DimensionLEOne.isIntegralClosure A ↥(integralClosure A E)
 
   haveI : IsIntegrallyClosed ↥(integralClosure A E) :=
     integralClosure.isIntegrallyClosedOfFiniteExtension K

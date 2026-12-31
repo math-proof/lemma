@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc11core
 public import Theorem.StatisticalMechanics.Code.Walls.rc11bkriffincinc
 public import Theorem.StatisticalMechanics.Code.Walls.rc11boxsuppupper
 public import Theorem.StatisticalMechanics.Code.Walls.rc11reflinterstructure

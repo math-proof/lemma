@@ -1,4 +1,4 @@
-import Lemma.List.ProdSet__MulGet.eq.MulProd.of.GtLength
+import Lemma.List.ProdSet.eq.MulProd.GtLength
 open List Nat
 
 
@@ -17,8 +17,8 @@ private lemma main
 -- imply
   (s.set i (t * s[i])).prod = t * s.prod := by
 -- proof
-  simpa [mul_comm] using ProdSet__MulGet.eq.MulProd.of.GtLength h t
+  simpa [mul_comm] using ProdSet.eq.MulProd.GtLength h t
 
 
 -- created on 2025-07-12
--- updated on 2026-12-04
+-- updated on 2026-12-31

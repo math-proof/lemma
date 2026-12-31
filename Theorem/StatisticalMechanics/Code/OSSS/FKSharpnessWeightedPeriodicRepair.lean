@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part2
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBeta
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part5
 open scoped BigOperators Classical

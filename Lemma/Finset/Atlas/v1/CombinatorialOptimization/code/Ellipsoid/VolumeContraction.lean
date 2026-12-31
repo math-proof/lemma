@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.CombinatorialOptimization.code.Ellipsoid.VolumeContraction
+
+
 open Matrix Real EllipsoidMethod
 
 
-namespace EllipsoidMethod
 
 /--
 [quadForm_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Ellipsoid/VolumeContraction.lean)
 -/
 @[path]
-lemma quadForm_pos
+private lemma quadForm_pos
   {n : ℕ}
   {D : Matrix (Fin n) (Fin n) ℝ}
   {a : Fin n → ℝ}
@@ -23,15 +24,13 @@ lemma quadForm_pos
   have h := hD.dotProduct_mulVec_pos ha
   rwa [star_trivial] at h
 
-end EllipsoidMethod
 
-namespace EllipsoidMethod
 
 /--
 [det_sub_smul_vecMulVec_of_isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Ellipsoid/VolumeContraction.lean)
 -/
 @[path]
-lemma det_sub_smul_vecMulVec_of_isUnit
+private lemma det_sub_smul_vecMulVec_of_isUnit
   {n : ℕ}
   {A : Matrix (Fin n) (Fin n) ℝ}
   {t : ℝ}
@@ -49,18 +48,23 @@ lemma det_sub_smul_vecMulVec_of_isUnit
   congr 1
   have h1 : t • vecMulVec (A⁻¹.mulVec u) v = vecMulVec (t • A⁻¹.mulVec u) v := by
     ext i j; simp [vecMulVec, mul_assoc]
-  rw [h1, vecMulVec_eq (Fin 1), det_one_sub_mul_comm]
-  simp [det_unique, replicateRow, replicateCol, dotProduct, mul_apply]
+  rw [h1, vecMulVec_eq (Fin 1)]
+  have hcol : replicateCol (Fin 1) (-(t • A⁻¹.mulVec u)) =
+      -replicateCol (Fin 1) (t • A⁻¹.mulVec u) := by
+    ext i j; simp [replicateCol]
+  rw [sub_eq_add_neg, ← Matrix.neg_mul, ← hcol, det_one_add_replicateCol_mul_replicateRow]
+  congr 1
+  simp only [dotProduct, Pi.neg_apply, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
+  exact Finset.sum_congr rfl fun i _ => by ring
 
-end EllipsoidMethod
 
-namespace EllipsoidMethod
 
 /--
 [updateMatrix_det_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Ellipsoid/VolumeContraction.lean)
 -/
 @[path]
-lemma updateMatrix_det_ratio
+private lemma updateMatrix_det_ratio
   {n : ℕ}
   {D : Matrix (Fin n) (Fin n) ℝ}
   {a : Fin n → ℝ}
@@ -73,7 +77,7 @@ lemma updateMatrix_det_ratio
 -- proof
   have hDetUnit : IsUnit D.det := by
     rw [isUnit_iff_ne_zero]; exact ne_of_gt hD.det_pos
-  have haDa_pos := quadForm_pos D hD a ha
+  have haDa_pos := quadForm_pos (D := D) (a := a) hD ha
   have haDa_ne : dotProduct a (D.mulVec a) ≠ 0 := ne_of_gt haDa_pos
   have hdet_pos : (0 : ℝ) < D.det := hD.det_pos
   unfold updateMatrix
@@ -84,7 +88,8 @@ lemma updateMatrix_det_ratio
       vecMulVec (D.mulVec a) (D.mulVec a) := by
     rw [smul_smul]; ring_nf
   rw [hcoeff]
-  rw [det_sub_smul_vecMulVec_of_isUnit D hDetUnit _ (D.mulVec a) (D.mulVec a)]
+  rw [det_sub_smul_vecMulVec_of_isUnit (A := D) (t := 2 / ((n : ℝ) + 1) / dotProduct a (D.mulVec a))
+    (u := D.mulVec a) (v := D.mulVec a) hDetUnit]
   have hinv : D⁻¹.mulVec (D.mulVec a) = a := by
     rw [mulVec_mulVec, nonsing_inv_mul D hDetUnit, one_mulVec]
   rw [hinv, dotProduct_comm (D.mulVec a) a]
@@ -97,15 +102,13 @@ lemma updateMatrix_det_ratio
   field_simp
   ring
 
-end EllipsoidMethod
 
-namespace EllipsoidMethod
 
 /--
 [volume_ratio_numerical_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Ellipsoid/VolumeContraction.lean)
 -/
 @[path]
-lemma volume_ratio_numerical_bound
+private lemma volume_ratio_numerical_bound
   {n : ℕ}
 -- given
   (hn : 1 < n) :
@@ -168,15 +171,13 @@ lemma volume_ratio_numerical_bound
     ≤ (n : ℝ) / ((n : ℝ) ^ 2 - 1) + (-2 / (n : ℝ)) := add_le_add hstep1 hstep2
     _ ≤ -1 / ((n : ℝ) + 1) := hstep3
 
-end EllipsoidMethod
 
-namespace EllipsoidMethod
 
 /--
 [ellipsoid_volume_ratio_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Ellipsoid/VolumeContraction.lean)
 -/
 @[path]
-lemma ellipsoid_volume_ratio_le_exp
+private lemma ellipsoid_volume_ratio_le_exp
   {n : ℕ}
   {D : Matrix (Fin n) (Fin n) ℝ}
   {a : Fin n → ℝ}
@@ -187,7 +188,7 @@ lemma ellipsoid_volume_ratio_le_exp
 -- imply
   ((updateMatrix D a).det / D.det) ^ ((1 : ℝ) / 2) ≤ Real.exp (-1 / (2 * ((n : ℝ) + 1))) := by
 -- proof
-  have hdet_eq := updateMatrix_det_ratio hn D hD a ha
+  have hdet_eq := updateMatrix_det_ratio (D := D) (a := a) hn hD ha
   have hbound := volume_ratio_numerical_bound hn
   have hx : 0 ≤ (updateMatrix D a).det / D.det := by
     rw [hdet_eq]
@@ -195,9 +196,9 @@ lemma ellipsoid_volume_ratio_le_exp
     · apply pow_nonneg
       apply div_nonneg
       · positivity
-      · have : (1 : ℝ) < (n : ℝ) ^ 2 := by
-        have hn' : (1 : ℝ) < (n : ℝ) := by exact_mod_cast hn
-        nlinarith
+      · have hsq : (1 : ℝ) < (n : ℝ) ^ 2 := by
+          have hn' : (1 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+          nlinarith
         linarith
     · apply div_nonneg
       · have : (1 : ℝ) < (n : ℝ) := by exact_mod_cast hn
@@ -205,18 +206,23 @@ lemma ellipsoid_volume_ratio_le_exp
       · have : (0 : ℝ) < (n : ℝ) := by positivity
         linarith
   rw [hdet_eq]
-  calc ((↑n ^ 2 / (↑n ^ 2 - 1)) ^ n * ((↑n - 1) / (↑n + 1))) ^ ((1 : ℝ) / 2)
-    ≤ (Real.exp (-1 / ((n : ℝ) + 1))) ^ ((1 : ℝ) / 2) := by
-      apply Real.rpow_le_rpow
-      · rwa [← hdet_eq]
-      · exact hbound
-      · positivity
-    _ = Real.exp ((-1 / ((n : ℝ) + 1)) * (1 / 2)) := by
-      rw [rpow_def_of_pos (exp_pos _), Real.log_exp, mul_comm]
-    _ = Real.exp (-1 / (2 * ((n : ℝ) + 1))) := by
-      congr 1; field_simp
+  have hstep1 : ((↑n ^ 2 / (↑n ^ 2 - 1)) ^ n * ((↑n - 1) / (↑n + 1))) ^ ((1 : ℝ) / 2) ≤
+      (Real.exp (-1 / ((n : ℝ) + 1))) ^ ((1 : ℝ) / 2) := by
+    apply Real.rpow_le_rpow
+    · rwa [← hdet_eq]
+    · exact hbound
+    · positivity
+  have hstep2 : (Real.exp (-1 / ((n : ℝ) + 1))) ^ ((1 : ℝ) / 2) =
+      Real.exp (-1 / (2 * ((n : ℝ) + 1))) := by
+    rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp, mul_comm]
+    congr 1
+    field_simp
+  linarith [hstep1, hstep2]
 
-end EllipsoidMethod
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

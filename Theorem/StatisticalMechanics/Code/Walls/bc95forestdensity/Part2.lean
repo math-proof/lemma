@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc95forestdensity
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc94density.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4

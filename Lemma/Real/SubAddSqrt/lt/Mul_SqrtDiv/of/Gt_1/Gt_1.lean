@@ -1,6 +1,6 @@
 import Lemma.Nat.MulMul
-import Lemma.Int.Lt.of.LtSquareS.Ge_0
-import Lemma.Int.Le0Mul.of.Ge_0.Ge_0
+import Lemma.Nat.Lt.Ge_0.LtSquareS
+import Lemma.Nat.GeMul.Ge_0.Ge_0
 import Lemma.Nat.SquareMul.eq.MulSquareS
 import Lemma.Rat.Div.ge.Zero.of.Ge_0.Gt_0
 import Lemma.Nat.Mul_Add.eq.AddMulS
@@ -24,7 +24,7 @@ private lemma main
 -- imply
   √x + n - 1 < n * √((x + n - 1) / n) := by
 -- proof
-  apply Lt.of.LtSquareS.Ge_0
+  apply Lt.Ge_0.LtSquareS
   ·
     rw [SquareMul.eq.MulSquareS]
     rw [EqSquareSqrt.of.Ge_0]
@@ -62,7 +62,7 @@ private lemma main
         norm_cast
         linarith [h₀]
   ·
-    apply Le0Mul.of.Ge_0.Ge_0
+    apply GeMul.Ge_0.Ge_0
     ·
       simp
     ·

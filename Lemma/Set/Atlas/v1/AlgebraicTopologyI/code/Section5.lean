@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
+
+
 open CategoryTheory HomotopyInvariance HomotopyTheory
 open ContinuousMap unitInterval
 open ContinuousMap
@@ -10,13 +12,12 @@ open unitInterval ContinuousMap
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex
 
 
-namespace HomotopyInvariance
 
 /--
 [homotopy_invariance_of_homology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section5.lean)
 -/
 @[path]
-lemma homotopy_invariance_of_homology
+private lemma homotopy_invariance_of_homology
   {V : Type u}
   [Category.{v} V]
   [Preadditive V]
@@ -40,18 +41,14 @@ lemma homotopy_invariance_of_homology
     Functor.whiskeringRight_obj_obj, Functor.comp_map]
   rw [HomologicalComplex.homologyFunctor_map, HomologicalComplex.homologyFunctor_map]
   exact H.congr_homologyMap_singularChainComplexFunctor R n
-end HomotopyInvariance
 namespace HomotopyTheory
 open CategoryTheory AlgebraicTopology HomologicalComplex Limits
-
-
-namespace HomotopyTheory
 
 /--
 [isZero_singularHomology_of_contractibleSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section5.lean)
 -/
-@[path]
-lemma isZero_singularHomology_of_contractibleSpace
+private lemma isZero_singularHomology_of_contractibleSpace
+  {C : Type*}
   [Category C]
   [HasCoproducts.{0} C]
   [Preadditive C]
@@ -81,13 +78,12 @@ lemma isZero_singularHomology_of_contractibleSpace
 
 end HomotopyTheory
 
-namespace HomotopyInvariance
 
 /--
 [nonempty_singularChainHomotopy_of_homotopy](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section5.lean)
 -/
 @[path]
-lemma nonempty_singularChainHomotopy_of_homotopy
+private lemma nonempty_singularChainHomotopy_of_homotopy
   {C : Type u'}
   [Category.{v'} C]
   [Preadditive C]
@@ -97,11 +93,10 @@ lemma nonempty_singularChainHomotopy_of_homotopy
   {H : TopCat.Homotopy f₀ f₁}
   {R : C} :
 -- imply
-  Nonempty (Homotopy (((singularChainComplexFunctor C).obj R).map f₀) (((singularChainComplexFunctor C).obj R).map f₁)) :=
+  Nonempty (_root_.Homotopy (((singularChainComplexFunctor C).obj R).map f₀) (((singularChainComplexFunctor C).obj R).map f₁)) :=
 -- proof
   ⟨singularChainHomotopy_of_homotopy H R⟩
 
-end HomotopyInvariance
 
 /--
 [chainHomotopy_homologyMap_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section5.lean)
@@ -125,4 +120,8 @@ private lemma chainHomotopy_homologyMap_eq_eq
   apply HomotopyInvariance.chainHomotopy_homologyMap_eq h i
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

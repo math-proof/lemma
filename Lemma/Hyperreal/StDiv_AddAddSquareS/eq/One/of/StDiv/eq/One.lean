@@ -2,7 +2,7 @@ import Lemma.Hyperreal.GeStInv_0.of.NotInfinitesimal.StDiv.eq.One
 import Lemma.Hyperreal.Infinite.is.InfiniteAdd
 import Lemma.Hyperreal.Ne_0.Ne_0.of.NotInfinitesimal.StDiv.eq.One
 import Lemma.Hyperreal.NotInfiniteInvMul.of.NotInfinitesimal.StDiv.eq.One
-import Lemma.Hyperreal.NotInfiniteMul.of.NotInfinite
+import Lemma.Hyperreal.FunctionNot_Infty.FunctionNot_Infty
 import Lemma.Hyperreal.StAdd.eq.Add_St.of.NotInfinite
 import Lemma.Hyperreal.StDiv.eq.DivStS.of.NotInfinite.NotInfinitesimal
 import Lemma.Hyperreal.StDiv.eq.Inv.of.EqSt
@@ -25,7 +25,7 @@ private lemma main
   stdPart ((2 * a * b + 1) / (a² + b² + 1)) = 1 := by
 -- proof
   if h_a : a → 0 then
-    have h_b := Infinitesimal.of.Infinitesimal.StDiv.ne.Zero.left (by linarith) h_a (b := b)
+    have h_b := Infinitesimal.Infinitesimal.StDiv.ne.Zero.left (by linarith) h_a (b := b)
     have h_a₀ := EqSt_0.of.Infinitesimal h_a
     have h_b₀ := EqSt_0.of.Infinitesimal h_b
     have h_a' := NotInfinite.of.Infinitesimal h_a
@@ -38,7 +38,7 @@ private lemma main
     rw [h_a₀, h_b₀] at h_ab
     have h_ab' := NotInfiniteMul.of.NotInfinite.NotInfinite h_a' h_b'
     have h_2ab := StMul.eq.Mul_St.of.NotInfinite 2 h_ab'
-    have h_2ab' := NotInfiniteMul.of.NotInfinite.left 2 h_ab'
+    have h_2ab' := FunctionNot_Infty.FunctionNot_Infty.left 2 h_ab'
     have h_add_2ab_1 := StAdd.eq.AddSt.of.NotInfinite h_2ab' 1
     rw [h_2ab, Mul_Mul.eq.MulMul, h_ab] at h_add_2ab_1
     simp at h_add_2ab_1

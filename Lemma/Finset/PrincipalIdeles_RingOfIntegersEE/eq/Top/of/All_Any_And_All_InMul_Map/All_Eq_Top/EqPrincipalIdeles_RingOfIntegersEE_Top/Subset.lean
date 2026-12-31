@@ -107,7 +107,7 @@ private lemma main
   obtain ⟨e, he, y, hy, rfl⟩ := Subgroup.mem_sup.mp hx
   have hyout : ∀ v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E), v ∉ S →
       (y : NumberField.AdeleRing (NumberField.RingOfIntegers E) E).2 v ∈ v.adicCompletionIntegers E ∧
-        ((↑y⁻¹ : NumberField.AdeleRing (NumberField.RingOfIntegers E) E)).2 v ∈ v.adicCompletionIntegers E := by
+        (↑y⁻¹ : NumberField.AdeleRing (NumberField.RingOfIntegers E) E).2 v ∈ v.adicCompletionIntegers E := by
     intro v hv
     rw [← NumberField.AdeleRing.ideleBox_top_top, NumberField.AdeleRing.mem_ideleBox_iff] at hy
     exact hy.1.2 v (fun h => hv (Finset.mem_coe.mp h))

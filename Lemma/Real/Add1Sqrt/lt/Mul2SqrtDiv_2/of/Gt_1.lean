@@ -1,5 +1,5 @@
-import Lemma.Int.Lt.of.LtSquareS.Ge_0
-import Lemma.Int.Le0Mul.of.Ge_0.Ge_0
+import Lemma.Nat.Lt.Ge_0.LtSquareS
+import Lemma.Nat.GeMul.Ge_0.Ge_0
 import Lemma.Nat.SquareMul.eq.MulSquareS
 import Lemma.Rat.Div.ge.Zero.of.Ge_0.Gt_0
 import Lemma.Int.Lt_Sub.is.LtAdd
@@ -16,7 +16,7 @@ private lemma main
 -- imply
   1 + √x < 2 * √((x + 1) / 2) := by
 -- proof
-  apply Lt.of.LtSquareS.Ge_0
+  apply Lt.Ge_0.LtSquareS
   ·
     rw [SquareMul.eq.MulSquareS]
     rw [EqSquareSqrt.of.Ge_0]
@@ -39,7 +39,7 @@ private lemma main
       ·
         norm_num
   ·
-    apply Le0Mul.of.Ge_0.Ge_0
+    apply GeMul.Ge_0.Ge_0
     ·
       norm_num
     ·

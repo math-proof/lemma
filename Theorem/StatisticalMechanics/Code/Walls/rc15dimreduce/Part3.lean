@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc10core.Part2
+import all Def.StatisticalMechanics.Code.Walls.rc15dimreduce.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc14reimerinduct
 public import Def.StatisticalMechanics.Code.Walls.rc15dimreduce.Part2
 open Finset

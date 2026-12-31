@@ -1,6 +1,6 @@
 module
 public import Lemma.Finset.CardFilterUniv.le.PowAdd_1Card
-public import Lemma.Real.AbsAddMulInvLogSum_MulDivLog.le.DivMulCardAddDivLog2'1.of.All_Gt_0.EqSum.Gt_0
+public import Lemma.Real.AbsAddMulInv_LogMulMultinomialUniv_Prod_Pow.le.DivMulCard_AddDivLog_21.All_ImpLtS0.EqSum.Lt0
 open Finset Real
 
 
@@ -107,7 +107,7 @@ private lemma abs_log_union
   have hrate (c : α → ℕ) (hc : c ∈ s) :
     |(n : ℝ)⁻¹ * log (f c) + kl c| ≤ (Fintype.card α : ℝ) * (log n / 2 + 1) / n := by
     simpa [f, kl, typeMass, typeKL] using
-      AbsAddMulInvLogSum_MulDivLog.le.DivMulCardAddDivLog2'1.of.All_Gt_0.EqSum.Gt_0
+      AbsAddMulInv_LogMulMultinomialUniv_Prod_Pow.le.DivMulCard_AddDivLog_21.All_ImpLtS0.EqSum.Lt0
         (Nat.pos_of_ne_zero (NeZero.ne n)) (h_s c hc) (h_μ c hc)
   have hsmall : (Fintype.card α : ℝ) * (log n / 2 + 1) / n ≤
       (Fintype.card α : ℝ) * (log (n + 1) + log n / 2 + 1) / n := by

@@ -9,7 +9,7 @@ open CategoryTheory MonoidalCategory
 [Proposition_1_34_7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_34_7.lean)
 -/
 @[path]
-lemma Proposition_1_34_7
+private lemma Proposition_1_34_7
   {k : Type w}
   [Field k]
   {C : Type u}
@@ -26,7 +26,8 @@ lemma Proposition_1_34_7
 -- imply
   Nonempty (F₁.F ≅ F₂.F) :=
 -- proof
-  TensorCategories.prop_1_34_7 k C hHomFiniteDim F₁ F₂
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

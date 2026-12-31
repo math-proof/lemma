@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFourFunctions
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged
 open Finset
@@ -43,7 +44,9 @@ theorem lpReplicaRowCopies_reflectTag
       lpReplicaReflectCopies G sites m
         (lpReplicaRowCopies G sites m tag row) := by
   ext c
-  simp [lpReplicaRowCopies, lpReplicaReflectTag]
+  rw [mem_lpReplicaReflectCopies]
+  simp only [lpReplicaRowCopies, lpReplicaReflectTag, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))
 
 theorem lpReplicaCurrentCopies_reflectTag
     (G : SimpleGraph V) (sites : I -> V)
@@ -56,7 +59,9 @@ theorem lpReplicaCurrentCopies_reflectTag
       lpReplicaReflectCopies G sites m
         (lpReplicaCurrentCopies G sites m tag row current) := by
   ext c
-  simp [lpReplicaCurrentCopies, lpReplicaReflectTag]
+  rw [mem_lpReplicaReflectCopies]
+  simp only [lpReplicaCurrentCopies, lpReplicaReflectTag, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact Finset.mem_filter.trans (and_iff_right (Finset.mem_univ _))
 
 theorem lpReplicaCurrentSources_reflectTag
     (G : SimpleGraph V) (sites : I -> V)

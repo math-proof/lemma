@@ -1,4 +1,4 @@
-import Lemma.List.ProdDrop.gt.Zero.of.GtProd_0
+import Lemma.List.GtProdDrop.GtProd_0
 open List
 
 
@@ -10,7 +10,7 @@ private lemma main
 -- imply
   s.tail.prod > 0 := by
 -- proof
-  have := ProdDrop.gt.Zero.of.GtProd_0 h 1
+  have := GtProdDrop.GtProd_0 h 1
   simp_all
 
 

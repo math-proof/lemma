@@ -1,18 +1,19 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Instance.v1.Atlas.DifferentialAnalysis.code.TestFunctions
+
+
 open Filter Topology TestFunctions TestFunctions.SchwartzTestFunctionSpace
 open scoped ZeroAtInfty
 open ContinuousLinearMap
 
 
-namespace TestFunctions
 
 /--
 [restrictDual_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma restrictDual_apply
+private lemma restrictDual_apply
   {n : ℕ}
   [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup V]
@@ -26,15 +27,13 @@ lemma restrictDual_apply
 -- proof
   rfl
 
-end TestFunctions
 
-namespace TestFunctions
 
 /--
 [norm_restrictDual_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma norm_restrictDual_le
+private lemma norm_restrictDual_le
   {n : ℕ}
   [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup V]
@@ -54,15 +53,13 @@ lemma norm_restrictDual_le
     _ ≤ ‖L‖ * C := by gcongr
     _ = C * ‖L‖ := mul_comm _ _
 
-end TestFunctions
 
-namespace TestFunctions
 
 /--
 [restrictDual_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma restrictDual_injective
+private lemma restrictDual_injective
   {n : ℕ}
   [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup V]
@@ -83,15 +80,13 @@ lemma restrictDual_injective
   exact ContinuousLinearMap.ext
     (fun u => congr_fun (DenseRange.equalizer hd L₁.continuous L₂.continuous heq) u)
 
-end TestFunctions
 
-namespace TestFunctions
 
 /--
 [restrictDual_norm_bound_and_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma restrictDual_norm_bound_and_injective
+private lemma restrictDual_norm_bound_and_injective
   {n : ℕ}
   [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup V]
@@ -105,19 +100,15 @@ lemma restrictDual_norm_bound_and_injective
 -- imply
   (∀ L : U →L[𝕜] 𝕜, ‖restrictDual ι L‖ ≤ C * ‖L‖) ∧ (DenseRange ι → Function.Injective (restrictDual ι)) :=
 -- proof
-  ⟨fun L => norm_restrictDual_le ι L hC, fun hd => restrictDual_injective ι hd⟩
+  ⟨fun L => norm_restrictDual_le (n := n) (ι := ι) (L := L) hC, fun hd => restrictDual_injective (n := n) (ι := ι) hd⟩
 
-end TestFunctions
 
-namespace TestFunctions
 
 /--
 [japaneseBracket_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma japaneseBracket_ne_zero
-  {n : ℕ}
-  {n}
+private lemma japaneseBracket_ne_zero
   {n : ℕ}
   {x : EuclideanSpace ℝ (Fin n)} :
 -- imply
@@ -125,18 +116,13 @@ lemma japaneseBracket_ne_zero
 -- proof
   ne_of_gt (japaneseBracket_pos n x)
 
-end TestFunctions
 
-namespace TestFunctions.SchwartzTestFunctionSpace
 
 /--
 [ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma ext
-  {n : ℕ}
-  {n}
-  {n : ℕ}
+private lemma ext
   {n : ℕ}
   {f g : SchwartzTestFunctionSpace n}
 -- given
@@ -146,18 +132,13 @@ lemma ext
 -- proof
   DFunLike.ext f g h
 
-end TestFunctions.SchwartzTestFunctionSpace
 
-namespace TestFunctions.SchwartzTestFunctionSpace
 
 /--
 [coe_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma coe_mk
-  {n : ℕ}
-  {n}
-  {n : ℕ}
+private lemma coe_mk
   {n : ℕ}
   {f : EuclideanSpace ℝ (Fin n) → ℂ}
   (hf) :
@@ -167,19 +148,13 @@ lemma coe_mk
   rfl
 -- Equivalence between our concrete `SchwartzTestFunctionSpace n` and Mathlib's
 -- `SchwartzMap (ℝⁿ, ℂ)`, expressing Melrose's characterisation of Schwartz space.
-section UniformConvergenceCLM
 
-end TestFunctions.SchwartzTestFunctionSpace
-
-namespace TestFunctions
 
 /--
 [euclideanSpace_norm_coord_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma euclideanSpace_norm_coord_le
-  {n : ℕ}
-  {n}
+private lemma euclideanSpace_norm_coord_le
   {n : ℕ}
   {x : EuclideanSpace ℝ (Fin n)}
   {j : Fin n} :
@@ -191,17 +166,13 @@ lemma euclideanSpace_norm_coord_le
   exact Finset.single_le_sum (f := fun i => ‖x i‖ ^ 2) (fun _ _ => by positivity)
     (Finset.mem_univ j)
 
-end TestFunctions
 
-namespace TestFunctions
 
 /--
 [opNorm_le_sum_basis_norms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 @[path]
-lemma opNorm_le_sum_basis_norms
-  {n : ℕ}
-  {n}
+private lemma opNorm_le_sum_basis_norms
   {n : ℕ}
   {T : EuclideanSpace ℝ (Fin n) →L[ℝ] ℂ} :
 -- imply
@@ -226,10 +197,9 @@ lemma opNorm_le_sum_basis_norms
     _ ≤ ∑ j : Fin n, ‖x‖ * ‖T (EuclideanSpace.single j 1)‖ := by
       apply Finset.sum_le_sum
       intro j _
-      exact mul_le_mul_of_nonneg_right (euclideanSpace_norm_coord_le x j) (norm_nonneg _)
+      exact mul_le_mul_of_nonneg_right (euclideanSpace_norm_coord_le (x := x) (j := j)) (norm_nonneg _)
     _ = (∑ j : Fin n, ‖T (EuclideanSpace.single j 1)‖) * ‖x‖ := by
       rw [← Finset.mul_sum]; ring
-end TestFunctions
 
 
 /--
@@ -238,13 +208,15 @@ end TestFunctions
 @[path]
 private lemma japaneseBracket_pos_eq
   {n : ℕ}
-  {n}
-  {n : ℕ}
   {x : EuclideanSpace ℝ (Fin n)} :
 -- imply
   0 < japaneseBracket n x := by
 -- proof
-  apply TestFunctions.japaneseBracket_pos n n x
+  apply TestFunctions.japaneseBracket_pos n x
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

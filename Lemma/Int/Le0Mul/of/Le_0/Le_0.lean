@@ -16,10 +16,10 @@ private lemma main
   (h₀ : a ≤ 0)
   (h₁ : b ≤ 0) :
 -- imply
-  a * b ≥ 0 := by
+  0 ≤ a * b :=
 -- proof
-  rw [Le0Mul.is.AndGeS_0.ou.AndLeS_0]
-  exact Or.inr ⟨h₀, h₁⟩
+  Le0Mul.is.AndGeS_0.ou.AndLeS_0.mpr (.inr ⟨h₀, h₁⟩)
 
 
 -- created on 2025-03-23
+-- updated on 2026-12-31

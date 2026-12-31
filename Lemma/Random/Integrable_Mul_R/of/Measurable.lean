@@ -19,7 +19,7 @@ private lemma main
   {X : (ℕ → ℝ × 𝒮 × 𝒜) → B}
 -- given
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
-  (hX : Measurable X)
+  (h₁ : Measurable X)
   (θ : Θ)
   (φ : B → ℝ)
   (t : ℕ) :
@@ -30,7 +30,7 @@ private lemma main
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   refine Integrable.of_bound (C := (∑ b, ‖φ b‖) * |R|) ?_ ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) θ t).mono fun ω h => ?_)
-  · exact (((StronglyMeasurable.of_discrete (f := φ)).comp_measurable hX).mul
+  · exact (((StronglyMeasurable.of_discrete (f := φ)).comp_measurable h₁).mul
       (Random.Measurable.of.All_Eq.fst h₀ t).stronglyMeasurable).aestronglyMeasurable
   ·
     rw [norm_mul, h]
@@ -40,4 +40,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-19
+-- updated on 2026-12-31

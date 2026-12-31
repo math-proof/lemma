@@ -45,7 +45,7 @@ end WeierstrassCurve.Affine.Point
 -/
 
 private lemma zsmul_pow_nat_eq_zero {P : Type*} [AddCommGroup P] {p m : ℕ}
-  {x : P} (hx : p ^ m • x = 0) : ((p : ℤ) ^ m) • x = 0 := by
+  {x : P} (hx : p ^ m • x = 0) : (p : ℤ) ^ m • x = 0 := by
   have : ((p : ℤ) ^ m) = ((p ^ m : ℕ) : ℤ) := by push_cast; ring
   rw [this, natCast_zsmul, hx]
 @[path]
@@ -54,7 +54,7 @@ private lemma main
   {W : WeierstrassCurve ℤ}
   {A : ValuationSubring (AlgebraicClosure ℚ)}
   {m : ℕ}
-  {K F : AddSubgroup ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point}
+  {K F : AddSubgroup ((W.map (Int.castRingHom ℚ))⁄AlgebraicClosure ℚ).Point}
 -- given
   (hA : A.LiesOverPrime p)
   (hm : 1 ≤ m)
@@ -63,7 +63,7 @@ private lemma main
   (hKtors : ∀ x ∈ K, p ^ m • x = 0)
   (hKstab : ∀ σ ∈ A.inertiaSubgroupIn ℚ, ∀ x ∈ K, σ • x ∈ K)
   (hNontriv : ∃ τ ∈ A.inertiaSubgroupIn ℚ, ∃ x ∈ K, p • x = 0 ∧ τ • x ≠ x)
-  (hFabs : ∀ σ ∈ A.inertiaSubgroupIn ℚ, ∀ y : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point, p ^ m • y = 0 → σ • y - y ∈ F) :
+  (hFabs : ∀ σ ∈ A.inertiaSubgroupIn ℚ, ∀ y : ((W.map (Int.castRingHom ℚ))⁄AlgebraicClosure ℚ).Point, p ^ m • y = 0 → σ • y - y ∈ F) :
 -- imply
   K ≤ F := by
 -- proof
@@ -75,7 +75,7 @@ private lemma main
   obtain ⟨τ, hτ, x₀, hx₀K, hpx₀, hτx₀⟩ := hNontriv
 
   obtain ⟨g, hg⟩ := hK1.exists_generator
-  set k := (g : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point)
+  set k := (g : ((W.map (Int.castRingHom ℚ))⁄AlgebraicClosure ℚ).Point)
   have hkK : k ∈ K := g.2
 
   have hKk : ∀ y ∈ K, ∃ n : ℤ, n • k = y := by
@@ -92,7 +92,7 @@ private lemma main
     obtain ⟨n, rfl⟩ := hKk y hy
     exact F.zsmul_mem hkF n
 
-  have hk0 : ((p : ℤ) ^ m) • k = 0 := zsmul_pow_nat_eq_zero (hKtors k hkK)
+  have hk0 : (p : ℤ) ^ m • k = 0 := zsmul_pow_nat_eq_zero (hKtors k hkK)
 
   obtain ⟨a, ha⟩ := hKk (τ • k) (hKstab τ hτ k hkK)
 

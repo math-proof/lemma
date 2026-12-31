@@ -7,7 +7,10 @@ import Abbrev.Analysis.Section_9_8
 import Theorem.Analysis.Section_10_1.Part2
 import Abbrev.Analysis.Section_10_2
 import Theorem.Analysis.Section_11_6
-import Abbrev.Analysis.Section_11_8.Part7
+import Mathlib.Topology.Instances.Irrational
+import Theorem.Analysis.Section_11_8.Part6
+import Abbrev.Chapter11.Real.FunctionRealS.BoundedInterval.FunctionRealS
+import Abbrev.Chapter11.Prop.FunctionRealS.BoundedInterval.FunctionRealS
 import Theorem.Analysis.Section_11_9.Part3
 import Abbrev.Chapter11.FunctionRealS
 open Chapter9 Chapter10 Chapter11.BoundedInterval

@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.SegreEmbedding
 open MvPolynomial
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [segre_relation_in_kernel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SegreEmbedding.lean)
 -/
 @[path]
-lemma segre_relation_in_kernel
+private lemma segre_relation_in_kernel
   {k : Type*}
   [CommRing k] :
 -- imply
@@ -21,7 +24,8 @@ lemma segre_relation_in_kernel
 [segre_algebraic_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SegreEmbedding.lean)
 -/
 @[path]
-lemma segre_algebraic_identity
+private lemma segre_algebraic_identity
+  {R : Type*}
   [CommRing R]
   {x₀ x₁ y₀ y₁ : R} :
 -- imply

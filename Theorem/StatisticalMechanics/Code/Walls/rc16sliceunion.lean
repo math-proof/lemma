@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc15dimreduce.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.rc15dimreduce.Part3
 open Finset
 open scoped FinsetFamily StatMech NNReal

@@ -1,4 +1,16 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeighted
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.SharpnessUncond
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part3
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part2
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part3
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeighted
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre.Part4
@@ -209,8 +221,7 @@ theorem weighted_wired_box_differential_uniform_bounds
         (crossEvent edge 0 (vertexBoundary d n))) beta := by
     have hs := mul_le_mul_of_nonneg_left hcov hJmin.le
     apply hs.trans
-    simpa [G, C, edge, mu, f, theta, D, weightedWiredActiveTheta,
-      weightedWiredActiveDenom, Lambda] using hRusso
+    exact hRusso
   have htheta0 : 0 <= theta := by
     unfold theta weightedWiredActiveTheta Lindeberg.mean
     apply Finset.sum_nonneg
@@ -241,7 +252,7 @@ theorem weighted_wired_box_differential_uniform_bounds
   have hkprod : kappa <= I.prod
       (fun e => Real.exp (-(beta0 * J e.1))) := by
     exact hkpow.trans (by
-      simpa [Finset.prod_const] using Finset.prod_le_prod (fun e he =>
+      simpa [Finset.prod_const] using Finset.prod_le_prod₀ (fun e he =>
         hkbase0.le) hterm)
   have hoBoundary : (0 : Site d) ∉ vertexBoundary d n := by
     intro h

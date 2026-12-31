@@ -1,47 +1,44 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.DifferentialGeometry.code.SchwarzPick
+
+
 open Complex Metric Set Function Filter SchwarzPick
 open scoped Topology ComplexConjugate
 
 
-namespace SchwarzPick
 
 /--
 [mobiusMap_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma mobiusMap_self
+private lemma mobiusMap_self
   {a : ℂ} :
 -- imply
   mobiusMap a a = 0 := by
 -- proof
   simp [mobiusMap, sub_self]
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [mobiusInv_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma mobiusInv_zero
+private lemma mobiusInv_zero
   {a : ℂ} :
 -- imply
   mobiusInv a 0 = a := by
 -- proof
   simp [mobiusInv]
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [norm_conj_mul_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma norm_conj_mul_lt_one
+private lemma norm_conj_mul_lt_one
   {a w : ℂ}
 -- given
   (ha : ‖a‖ < 1)
@@ -52,15 +49,13 @@ lemma norm_conj_mul_lt_one
   rw [norm_mul, RCLike.norm_conj]
   exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) ha hw.le
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [one_sub_conj_mul_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma one_sub_conj_mul_ne_zero
+private lemma one_sub_conj_mul_ne_zero
   {a w : ℂ}
 -- given
   (ha : ‖a‖ < 1)
@@ -73,15 +68,13 @@ lemma one_sub_conj_mul_ne_zero
   have h2 : ‖conj a * w‖ = 1 := by rw [h1, norm_one]
   exact absurd h2 (ne_of_lt (norm_conj_mul_lt_one ha hw))
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [norm_sq_lt_one_of_norm_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma norm_sq_lt_one_of_norm_lt_one
+private lemma norm_sq_lt_one_of_norm_lt_one
   {z : ℂ}
 -- given
   (hz : ‖z‖ < 1) :
@@ -91,15 +84,13 @@ lemma norm_sq_lt_one_of_norm_lt_one
   have h0 : (0 : ℝ) ≤ ‖z‖ := norm_nonneg z
   nlinarith [mul_lt_one_of_nonneg_of_lt_one_left h0 hz (le_of_lt hz)]
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [one_sub_norm_sq_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma one_sub_norm_sq_pos
+private lemma one_sub_norm_sq_pos
   {z : ℂ}
 -- given
   (hz : ‖z‖ < 1) :
@@ -108,15 +99,13 @@ lemma one_sub_norm_sq_pos
 -- proof
   linarith [norm_sq_lt_one_of_norm_lt_one hz]
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [mobiusMap_mem_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma mobiusMap_mem_ball
+private lemma mobiusMap_mem_ball
   {a w : ℂ}
 -- given
   (ha : ‖a‖ < 1)
@@ -147,15 +136,13 @@ lemma mobiusMap_mem_ball
     rw [Complex.normSq_eq_norm_sq]; exact one_sub_norm_sq_pos hw
   linarith [mul_pos h1 h2]
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [mobiusInv_mem_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma mobiusInv_mem_ball
+private lemma mobiusInv_mem_ball
   {a w : ℂ}
 -- given
   (ha : ‖a‖ < 1)
@@ -168,15 +155,13 @@ lemma mobiusInv_mem_ball
   rw [this]
   exact mobiusMap_mem_ball (by rwa [norm_neg]) hw
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [differentiableOn_mobiusMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma differentiableOn_mobiusMap
+private lemma differentiableOn_mobiusMap
   {a : ℂ}
 -- given
   (ha : ‖a‖ < 1) :
@@ -191,15 +176,13 @@ lemma differentiableOn_mobiusMap
   · exact (differentiableAt_const 1).sub ((differentiableAt_const (conj a)).mul differentiableAt_id)
   · exact one_sub_conj_mul_ne_zero ha hw_norm
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [differentiableOn_mobiusInv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma differentiableOn_mobiusInv
+private lemma differentiableOn_mobiusInv
   {a : ℂ}
 -- given
   (ha : ‖a‖ < 1) :
@@ -211,15 +194,13 @@ lemma differentiableOn_mobiusInv
   rw [heq]
   exact differentiableOn_mobiusMap (by rwa [norm_neg])
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [schwarz_pick](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma schwarz_pick
+private lemma schwarz_pick
   {z : ℂ}
 -- given
   (h : ℂ → ℂ)
@@ -273,7 +254,7 @@ lemma schwarz_pick
     have hne : (1 : ℂ) + conj z * (0 : ℂ) ≠ 0 := by simp
     have hdiv := hnum.div hden hne
     simp only [zero_add, mul_zero, add_zero, one_pow, mul_one] at hdiv
-    convert hdiv using 1
+    convert hdiv using 1 <;> try rfl
     ring
   have hd_map : HasDerivAt (mobiusMap (h z)) (1 / (1 - conj (h z) * h z)) (h z) := by
     have hne : (1 : ℂ) - conj (h z) * h z ≠ 0 := one_sub_conj_mul_ne_zero hhz_norm hhz_norm
@@ -287,7 +268,7 @@ lemma schwarz_pick
       exact h
     have hdiv := hnum.div hden hne
     simp only [sub_self, zero_mul, sub_zero, one_mul] at hdiv
-    convert hdiv using 1
+    convert hdiv using 1 <;> try rfl
     rw [one_div, sq]
     field_simp [hne]
   have hd_at_z : DifferentiableAt ℂ h z := hd.differentiableAt (isOpen_ball.mem_nhds hz)
@@ -319,15 +300,13 @@ lemma schwarz_pick
   rw [hderiv_eq, norm_mul, norm_mul, norm_div, norm_one, hnorm_map, hnorm_inv]
   rw [one_div, div_eq_mul_inv, mul_comm]
 
-end SchwarzPick
 
-namespace SchwarzPick
 
 /--
 [hyperbolic_dist_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/SchwarzPick.lean)
 -/
 @[path]
-lemma hyperbolic_dist_formula
+private lemma hyperbolic_dist_formula
   {z w : ℂ}
 -- given
   (hz : ‖z‖ < 1)
@@ -337,7 +316,10 @@ lemma hyperbolic_dist_formula
 -- proof
   rfl
 
-end SchwarzPick
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

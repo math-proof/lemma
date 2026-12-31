@@ -1,8 +1,8 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropLast.dvd.Prod
 import Lemma.List.Get.dvd.Prod.of.GtLength
-import Lemma.List.ProdDrop.eq.Get.of.GtLength_0
-import Lemma.List.ProdDropLast.eq.DivProd.of.GtLength_0.Gt_0
+import Lemma.List.ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0
+import Lemma.List.ProdDropLast.eq.DivProd_Get_SubLength_1.GtGet_SubLength_10.GtLength_0
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.List.TailRotate.eq.DropLast.of.GtLength_0
 import Lemma.Nat.DivMod_Mul.eq.ModDiv
@@ -101,12 +101,12 @@ private lemma main
                 ·
                   apply DropLast.dvd.Prod
                 ·
-                  rw [ProdDropLast.eq.DivProd.of.GtLength_0.Gt_0 (by grind) (by grind)]
+                  rw [ProdDropLast.eq.DivProd_Get_SubLength_1.GtGet_SubLength_10.GtLength_0 (by grind) (by grind)]
                   rwa [EqDiv_Div.of.Ne_0.Dvd]
                   ·
                     apply Get.dvd.Prod.of.GtLength
                   ·
-                    rw [Prod.eq.MulProdDropLast.of.GtLength_0 (by grind)]
+                    rw [Prod.eq.MulProdDropLast_Get_SubLength_1.GtLength_0 (by grind)]
                     apply Mul.ne.Zero.of.Ne_0.Ne_0
                     repeat grind
                 ·
@@ -138,8 +138,8 @@ private lemma main
                 simp [h_q', h_r]
                 simp [h_qₐ_div, h_rₐ_mod, h_q_div]
                 simp [EqAddSub.of.Ge (show s.length ≥ 1 by omega)]
-                rw [ProdDrop.eq.Get.of.GtLength_0 (by omega)]
-                rw [Prod.eq.MulProdDropLast.of.GtLength_0 (by grind) (s := s)]
+                rw [ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
+                rw [Prod.eq.MulProdDropLast_Get_SubLength_1.GtLength_0 (by grind) (s := s)]
                 simp [DivMod_Mul.eq.ModDiv]
                 rw [EqDivAddMul.of.Lt (by grind)]
                 repeat rw [EqMod.of.Lt (by grind)]
@@ -266,12 +266,12 @@ private lemma ndarray
             ·
               apply DropLast.dvd.Prod
             ·
-              rw [ProdDropLast.eq.DivProd.of.GtLength_0.Gt_0 (by grind) (by grind)]
+              rw [ProdDropLast.eq.DivProd_Get_SubLength_1.GtGet_SubLength_10.GtLength_0 (by grind) (by grind)]
               rwa [EqDiv_Div.of.Ne_0.Dvd]
               ·
                 apply Get.dvd.Prod.of.GtLength
               ·
-                rw [Prod.eq.MulProdDropLast.of.GtLength_0 (by grind)]
+                rw [Prod.eq.MulProdDropLast_Get_SubLength_1.GtLength_0 (by grind)]
                 apply Mul.ne.Zero.of.Ne_0.Ne_0
                 repeat grind
             ·
@@ -317,8 +317,8 @@ private lemma ndarray
             simp [h_r]
             simp [h_qₐ_div, h_rₐ_mod, h_q_div]
             simp [EqAddSub.of.Ge (show s.length ≥ 1 by omega)]
-            rw [ProdDrop.eq.Get.of.GtLength_0 (by omega)]
-            rw [Prod.eq.MulProdDropLast.of.GtLength_0 (by grind) (s := s)]
+            rw [ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
+            rw [Prod.eq.MulProdDropLast_Get_SubLength_1.GtLength_0 (by grind) (s := s)]
             simp [DivMod_Mul.eq.ModDiv]
             rw [EqDivAddMul.of.Lt (by grind)]
             repeat rw [EqMod.of.Lt (by grind)]

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.SetSystems
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter1.SetSystems
 open Finset Nat SetSystems
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace SetSystems
 
 /--
 [lym_inequality_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/SetSystems.lean)
 -/
 @[path]
-lemma lym_inequality_general
+private lemma main
   [Fintype α]
   {F : Finset (Finset α)}
 -- given
@@ -20,15 +21,18 @@ lemma lym_inequality_general
 -- proof
   Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose hF
 
-end SetSystems
 
-namespace SetSystems
+/--
+[lym_inequality_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/SetSystems.lean)
+-/
+public abbrev SetSystems.lym_inequality_general := @_root_.main
+
 
 /--
 [lym_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/SetSystems.lean)
 -/
 @[path]
-lemma lym_inequality
+private lemma lym_inequality_path
   {n : ℕ}
   {F : Finset (Finset (Fin n))}
 -- given
@@ -37,19 +41,22 @@ lemma lym_inequality
   ∑ A ∈ F, (1 : ℚ) / (n.choose A.card) ≤ 1 := by
 -- proof
   simp only [one_div]
-  have h := lym_inequality_general hF
+  have h := main hF
   convert h using 2 with A
   simp [Fintype.card_fin]
 
-end SetSystems
 
-namespace SetSystems
+/--
+[lym_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/SetSystems.lean)
+-/
+public abbrev SetSystems.lym_inequality := @_root_.lym_inequality_path
+
 
 /--
 [sperner_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/SetSystems.lean)
 -/
 @[path]
-lemma sperner_theorem
+private lemma sperner_theorem_path
   {n : ℕ}
   {F : Finset (Finset (Fin n))}
 -- given
@@ -58,14 +65,14 @@ lemma sperner_theorem
   F.card ≤ n.choose (n / 2) := by
 -- proof
   have hLYM : ∑ A ∈ F, ((n.choose A.card : ℚ))⁻¹ ≤ 1 := by
-    have h := lym_inequality_general hF
+    have h := main hF
     simp only [Fintype.card_fin] at h
     exact h
   have hpos : (0 : ℚ) < (n.choose (n / 2)) := by
     exact_mod_cast Nat.choose_pos (Nat.div_le_self n 2)
   have hstep : ∑ _A ∈ F, ((n.choose (n / 2) : ℚ))⁻¹ ≤ 1 := by
-    calc ∑ _A ∈ F, ((n.choose (n / 2) : ℚ))⁻¹
-      ≤ ∑ A ∈ F, ((n.choose A.card : ℚ))⁻¹ := by
+    calc
+      ∑ _A ∈ F, ((n.choose (n / 2) : ℚ))⁻¹ ≤ ∑ A ∈ F, ((n.choose A.card : ℚ))⁻¹ := by
         apply Finset.sum_le_sum
         intro A _hA
         have hAcard : A.card ≤ n := by
@@ -79,7 +86,6 @@ lemma sperner_theorem
   simp only [mul_one] at hstep
   exact_mod_cast hstep
 
-end SetSystems
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

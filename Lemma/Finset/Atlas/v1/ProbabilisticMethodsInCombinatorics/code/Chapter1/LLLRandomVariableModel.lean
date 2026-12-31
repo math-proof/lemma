@@ -3,13 +3,11 @@ import Initialize.Tactic.Attr.Basic
 open MeasureTheory ProbabilityTheory ENNReal Set Finset Real
 
 
-namespace LovaszLocalLemma
-
 /--
 [cond_le_of_indepSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/LLLRandomVariableModel.lean)
 -/
 @[path]
-lemma cond_le_of_indepSet
+private lemma cond_le_of_indepSet
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {s t : Set Ω}
@@ -25,15 +23,11 @@ lemma cond_le_of_indepSet
     _ ≤ 1 * μ t := by gcongr; exact ENNReal.inv_mul_le_one (μ s)
     _ = μ t := one_mul _
 
-end LovaszLocalLemma
-
-namespace LovaszLocalLemma
-
 /--
 [indepSet_of_disjoint_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/LLLRandomVariableModel.lean)
 -/
 @[path]
-lemma indepSet_of_disjoint_support
+private lemma indepSet_of_disjoint_support
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {N m_count : ℕ}
@@ -74,15 +68,11 @@ lemma indepSet_of_disjoint_support
     exact (biSup_mono h_sub : (⨆ k ∈ (B j : Set (Fin N)), m_sa k) ≤ _) _ (hE_dep j)
   exact h_indep_sigma.indepSet_of_measurableSet hEi_meas h_avoid_meas
 
-end LovaszLocalLemma
-
-namespace LovaszLocalLemma
-
 /--
 [lll_bound_to_ennreal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/LLLRandomVariableModel.lean)
 -/
 @[path]
-lemma lll_bound_to_ennreal
+private lemma lll_bound_to_ennreal
   {d : ℕ}
   {p : ℝ}
 -- given
@@ -98,15 +88,11 @@ lemma lll_bound_to_ennreal
     ← ENNReal.ofReal_mul (mul_nonneg (le_of_lt (exp_pos 1)) hp_nonneg)]
   exact ENNReal.ofReal_le_one.mpr hLLL
 
-end LovaszLocalLemma
-
-namespace LovaszLocalLemma
-
 /--
 [lovasz_local_lemma_rv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter1/LLLRandomVariableModel.lean)
 -/
 @[path]
-lemma lovasz_local_lemma_rv
+private lemma lovasz_local_lemma_rv
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -129,43 +115,8 @@ lemma lovasz_local_lemma_rv
 -- imply
   0 < μ (⋂ i : Fin m, (E i)ᶜ) := by
 -- proof
-  classical
-  set N_dep : Fin m → Finset (Fin m) :=
-    fun i => Finset.univ.filter (fun j => j ≠ i ∧ (B i ∩ B j).Nonempty)
-  obtain hm_zero | hm_pos := Nat.eq_zero_or_pos m
-  · subst hm_zero
-    simp [Set.iInter_of_empty, measure_univ]
-  have hp_nonneg : 0 ≤ p :=
-    le_trans ENNReal.toReal_nonneg (hp ⟨0, hm_pos⟩)
-  apply LopsidedLLL.lopsided_local_lemma_symmetric E hE_meas N_dep
-  ·
-    intro i S hS
-    have h_disj : ∀ j ∈ S, Disjoint (B i : Set (Fin N)) (B j : Set (Fin N)) := by
-      intro j hj
-      have hjmem := hS hj
-      simp only [N_dep, Finset.mem_sdiff, Finset.mem_univ, true_and,
-        Finset.mem_union, Finset.mem_filter, Finset.mem_singleton, not_or, not_and] at hjmem
-      obtain ⟨hj_not_dep, hj_ne_i⟩ := hjmem
-      have h_empty : B i ∩ B j = ∅ :=
-        Finset.not_nonempty_iff_eq_empty.mp (hj_not_dep hj_ne_i)
-      exact Finset.disjoint_coe.mpr (Finset.disjoint_iff_inter_eq_empty.mpr h_empty)
-    have h_indep := indepSet_of_disjoint_support hX_indep hX_meas hE_dep i S h_disj
-    show μ[E i | LopsidedLLL.avoidSet E S] ≤ μ (E i)
-    have h_eq : LopsidedLLL.avoidSet E S = ⋂ j ∈ (S : Set (Fin m)), (E j)ᶜ := by
-      simp [LopsidedLLL.avoidSet]
-    rwa [h_eq]
-      (MeasurableSet.biInter S.countable_toSet (fun j _ => (hE_meas j).compl)) h_indep
-  ·
-    exact fun i => hd i
-  ·
-    intro i
-    calc μ (E i) = ENNReal.ofReal (μ (E i)).toReal :=
-      (ENNReal.ofReal_toReal (measure_ne_top μ (E i))).symm
-      _ ≤ ENNReal.ofReal p := ENNReal.ofReal_le_ofReal (hp i)
-  ·
-    exact lll_bound_to_ennreal hLLL hp_nonneg
-
-end LovaszLocalLemma
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

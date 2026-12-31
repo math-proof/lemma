@@ -37,7 +37,7 @@ private lemma integralClosure_existsUnique_primesOver_of_pow_eq_mul
     apply Subtype.ext
     show algebraMap R L π * u = ϖ ^ n
     rw [hϖ]
-  have hmap : Ideal.map (algebraMap R ↥S) p = (Ideal.span {ϖS}) ^ n := by
+  have hmap : Ideal.map (algebraMap R ↥S) p = Ideal.span {ϖS} ^ n := by
     rw [hpπ, Ideal.map_span, Set.image_singleton, Ideal.span_singleton_pow]
     apply Ideal.span_singleton_eq_span_singleton.mpr
     rw [← hπS]
@@ -381,7 +381,7 @@ private lemma main
       apply Subtype.ext
       show algebraMap R L π * u = ϖ ^ n
       rw [hϖ]
-    have hmap : Ideal.map (algebraMap R ↥(integralClosure R L)) (maximalIdeal R) = (Ideal.span {ϖS}) ^ n := by
+    have hmap : Ideal.map (algebraMap R ↥(integralClosure R L)) (maximalIdeal R) = Ideal.span {ϖS} ^ n := by
       rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ, Ideal.map_span, Set.image_singleton, Ideal.span_singleton_pow]
       apply Ideal.span_singleton_eq_span_singleton.mpr
       rw [← hπS]
@@ -481,9 +481,9 @@ private lemma main
         rw [← map_mul, Units.mul_inv, map_one]
       have hnum : s - t * algebraMap R _ (rs * ((v⁻¹ : Rˣ) : R)) ∈ P := by
         have e1 : s - t * algebraMap R _ (rs * ((v⁻¹ : Rˣ) : R)) =
-            (s - algebraMap R _ rs) - (t - algebraMap R _ rt) * algebraMap R _ (rs * ((v⁻¹ : Rˣ) : R)) := by
+            s - algebraMap R _ rs - (t - algebraMap R _ rt) * algebraMap R _ (rs * ((v⁻¹ : Rˣ) : R)) := by
           rw [← hv, map_mul]
-          linear_combination (-(algebraMap R ↥(integralClosure R L) rs)) * hvv
+          linear_combination -algebraMap R ↥(integralClosure R L) rs * hvv
         rw [e1]
         exact P.sub_mem hrs (P.mul_mem_right _ hrt)
       have hprod : (w - ⟨algebraMap R L (rs * ((v⁻¹ : Rˣ) : R)), hRW _⟩) * ⟨(t : L), hSW t⟩ =

@@ -1,4 +1,4 @@
-import Lemma.Int.EqToNat_0.of.Lt_0
+import Lemma.Int.EqToNat_0.Lt_0
 open Int
 
 
@@ -14,11 +14,11 @@ private lemma main
     grind
   else
     have hnneg : n < 0 := lt_of_not_ge hn
-    rw [EqToNat_0.of.Lt_0 hnneg, Nat.zero_div]
+    rw [EqToNat_0.Lt_0 hnneg, Nat.zero_div]
     if hd : d = 0 then
       simp [hd]
     else
-      apply EqToNat_0.of.Lt_0 (Int.ediv_neg_of_neg_of_pos hnneg ?_)
+      apply EqToNat_0.Lt_0 (Int.ediv_neg_of_neg_of_pos hnneg ?_)
       apply Nat.cast_pos.mpr (Nat.pos_of_ne_zero hd)
 
 

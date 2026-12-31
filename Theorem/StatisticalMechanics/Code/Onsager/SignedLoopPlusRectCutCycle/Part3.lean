@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusRectCutCycle.Part3
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopAnchoredCutInjective
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusWiredCut.Part5
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part4
@@ -35,8 +37,12 @@ noncomputable section
   simp only [ons_plusDualContourFace, Finset.mem_image, Finset.mem_map,
     Finset.mem_attach, true_and]
   constructor
-  · rintro ⟨lifted, ⟨source, hsource, rfl⟩, rfl⟩
-    simpa using hsource
+  · rintro ⟨lifted, ⟨source, rfl⟩, rfl⟩
+    change Sym2.map Subtype.val (ons_plusDualFaceEdgeLift n
+      ⟨source.1, ons_plusDualContour_subset_plusDualFaceEdgeSet n tau source.1 source.2⟩) ∈
+      ons_plusDualContour n tau
+    rw [ons_plusDualFaceEdgeLift_map_val]
+    exact source.property
   · intro hedge
     let source : {edge // edge ∈ ons_plusDualContour n tau} := ⟨edge, hedge⟩
     refine ⟨ons_plusDualFaceEdgeLift n

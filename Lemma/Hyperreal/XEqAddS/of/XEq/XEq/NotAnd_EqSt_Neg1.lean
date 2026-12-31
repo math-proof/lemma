@@ -8,15 +8,15 @@ import Lemma.Hyperreal.Infinite.of.InfiniteDiv.NotInfinitesimal
 import Lemma.Hyperreal.StAdd.eq.Add_St.of.NotInfinite
 import Lemma.Hyperreal.St.of.XEq
 import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal
-import Lemma.Hyperreal.EqStDiv.is.InfiniteDiv_Add.of.Ne_Neg.Infinite
+import Lemma.Hyperreal.StdPartDiv.eq.Neg1.is.ImpDiv_Add.Ne_Neg
 import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 import Lemma.Nat.EqAdd0
 import Lemma.Rat.DivMul.eq.Mul_Div
 import Lemma.Rat.DivNeg.eq.NegDiv
 import Lemma.Rat.Div_Neg.eq.NegDiv
-import Lemma.Int.Eq_Neg.of.Add.eq.Zero
+import Lemma.Int.Eq_Neg.EqAdd
 open Hyperreal Nat Rat Int ArchimedeanClass
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 500000
 
 
 @[path]
@@ -31,39 +31,18 @@ private lemma main
 -- proof
   have h_or : ¬((b → ∞) ∧ y → ∞ ∧ (b + y = 0 ∨ ((b / (b + y)) → ∞) ∨ (y / (b + y)) → ∞)) := by
     intro ⟨h_b, h_y, h_bad⟩
-    rcases h_bad with h_by | h_div_by | h_div_yb
-    ·
-      have h_st : stdPart (b / y) = -1 := by
-        have hxy : b / y = -1 := by
-          have hy : y = -b := by
-            rw [add_comm] at h_by
-            exact Eq_Neg.of.Add.eq.Zero h_by
-          rw [hy, Div_Neg.eq.NegDiv]
-          rw [Div.eq.One.of.Ne_0 (Ne_0.of.Infinite h_b)]
-        simp [hxy]
-      exact h_and ⟨h_b, h_st⟩
-    ·
-      have h_st : stdPart (b / y) = -1 := by
-        by_cases h_eq : b = -y
-        ·
-          have hxy : b / y = -1 := by
-            rw [h_eq, DivNeg.eq.NegDiv]
-            rw [Div.eq.One.of.Ne_0 (Ne_0.of.Infinite h_y)]
-          simp [hxy]
-        ·
-          exact EqStDiv.of.InfiniteDiv_Add.Ne_Neg.Infinite.left h_b h_eq h_div_by
-      exact h_and ⟨h_b, h_st⟩
-    ·
-      have h_st : stdPart (b / y) = -1 := by
-        by_cases h_eq : b = -y
-        ·
-          have hxy : b / y = -1 := by
-            rw [h_eq, DivNeg.eq.NegDiv]
-            rw [Div.eq.One.of.Ne_0 (Ne_0.of.Infinite h_y)]
-          simp [hxy]
-        ·
-          exact EqStDiv.of.InfiniteDiv_Add.Ne_Neg.Infinite h_y h_eq h_div_yb
-      exact h_and ⟨h_b, h_st⟩
+    refine h_and ⟨h_b, ?_⟩
+    if h_eq : b = -y then
+      rw [h_eq, DivNeg.eq.NegDiv, Div.eq.One.of.Ne_0 (Ne_0.of.Infinite h_y)]
+      simp
+    else
+      obtain h_by | h_div_by | h_div_yb := h_bad
+      ·
+        exact (h_eq (Eq_Neg.EqAdd h_by)).elim
+      ·
+        exact StdPartDiv.eq.Neg1.ImpDiv_Add.Ne_Neg.left h_b h_eq h_div_by
+      ·
+        exact StdPartDiv.eq.Neg1.ImpDiv_Add.Ne_Neg h_y h_eq h_div_yb
   apply XEq.of.OrAndS
   obtain ⟨ha, hb⟩ | ⟨hab, hb⟩ := OrAndS.of.XEq h₀
   ·
@@ -75,7 +54,7 @@ private lemma main
       if h : b + y = 0 then
         exfalso
         have : y → 0 := by
-          rw [show y = (b + y) - b by ring, h]
+          rw [show y = b + y - b by ring, h]
           simpa using hb
         exact hy this
       else
@@ -124,7 +103,7 @@ private lemma main
       if h : b + y = 0 then
         exfalso
         have : b → 0 := by
-          rw [show b = (b + y) - y by ring, h]
+          rw [show b = b + y - y by ring, h]
           simpa using hy
         exact hb this
       else
@@ -184,7 +163,7 @@ private lemma main
             have h_by_finite : ¬(b / (b + y)) → ∞ := by
               grind
             have : NeZero (b + y) := ⟨by grind⟩
-            have := Hyperreal.InfiniteDiv.of.NotInfinitesimal.Infinitesimal hb h
+            have := InfiniteDiv.of.NotInfinitesimal.Infinitesimal hb h
             contradiction
           else
             have h_by_infty := Hyperreal.InfiniteAdd.of.Infinite.NotInfinite h_b_infty h_y_infty
@@ -426,4 +405,4 @@ private lemma main
 
 
 -- created on 2026-07-25
--- updated on 2026-10-26
+-- updated on 2026-12-31

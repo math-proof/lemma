@@ -2,7 +2,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
-public import Abbrev.Geometry.Manifold.CollarNeighborhood.Part8
+public import Abbrev.CollarNeighborhoodWanted.Type
 
 
 public section

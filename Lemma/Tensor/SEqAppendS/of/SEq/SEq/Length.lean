@@ -1,5 +1,5 @@
 import Lemma.Bool.SEq.is.Eq
-import Lemma.List.Eq.of.Append.Length
+import Lemma.List.Eq.EqAppendS.EqLengthS
 import Batteries.Data.List.Lemmas
 import Def.Data.Nat.Nat
 import Instance.Data.Vector.Vector
@@ -27,10 +27,10 @@ import Lemma.List.EqDrop.LeLength
 import Lemma.List.LengthDrop.eq.SubLength
 import Lemma.List.Swap.eq.PermutePermute.of.Lt.GtLength
 import Lemma.List.Swap.of.Prod.eq.IteGt
-import Lemma.List.EqEraseIdx.of.LeLength
+import Lemma.List.EqEraseIdx.LeLength
 import Lemma.List.Permute.eq.AppendRotateTake___Drop.of.EqVal_0
 import Lemma.List.ProdPermute.eq.MulProd_ProdAppend
-import Lemma.List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
+import Lemma.List.Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1
 import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdDrop
 import Lemma.List.ProdTake_1.eq.HeadD_1
 import Lemma.List.Rotate.eq.AppendDrop__Take
@@ -83,9 +83,9 @@ private lemma main
 -- proof
   have h_s := h.left
   have h_s' := h'.left
-  have h_bz' := Eq.of.Append.Length h_bz h_s
-  have h_s := Eq.of.Append.Length.drop h_bz h_s
-  have h_s' := Eq.of.Append.Length.drop h_bz h_s'
+  have h_bz' := Eq.EqAppendS.EqLengthS h_bz h_s
+  have h_s := Eq.EqAppendS.EqLengthS.drop h_bz h_s
+  have h_s' := Eq.EqAppendS.EqLengthS.drop h_bz h_s'
   injection h_s with h_n h_s_eq
   injection h_s' with h_n' h_s_eq
   subst h_n h_n' h_s_eq h_bz'
@@ -109,9 +109,9 @@ private lemma ndarray
   change SEq _ _ at h h' ⊢
   have h_s := h.left
   have h_s' := h'.left
-  have h_bz' := Eq.of.Append.Length h_bz h_s
-  have h_s := Eq.of.Append.Length.drop h_bz h_s
-  have h_s' := Eq.of.Append.Length.drop h_bz h_s'
+  have h_bz' := Eq.EqAppendS.EqLengthS h_bz h_s
+  have h_s := Eq.EqAppendS.EqLengthS.drop h_bz h_s
+  have h_s' := Eq.EqAppendS.EqLengthS.drop h_bz h_s'
   injection h_s with h_n h_s_eq
   injection h_s' with h_n' h_s_eq
   subst h_n h_n' h_s_eq h_bz'

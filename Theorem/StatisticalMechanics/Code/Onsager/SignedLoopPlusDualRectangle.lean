@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.PeierlsContourClose2.Part4
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualContour.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part4
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part2

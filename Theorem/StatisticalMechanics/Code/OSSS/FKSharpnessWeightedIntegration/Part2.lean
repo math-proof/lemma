@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedIntegration
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedStrict
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedLocalized
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedIntegration
 open scoped BigOperators Classical

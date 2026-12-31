@@ -49,7 +49,7 @@ private lemma main
     else
       have h_d := Ne.of.NotEq h_d
       rw [NegMul.eq.MulNeg (b := (d : ℚ))]
-      rw [EqDivMul.of.Ne_0 (NeCoeS.of.Ne h_d)]
+      rw [EqDivMul.of.Ne_0 (Ne.Ne h_d)]
       rw [Sub.eq.Add_Neg (a := -(q : ℚ))]
       norm_cast
       rw [FloorAdd.eq.Add_Floor]

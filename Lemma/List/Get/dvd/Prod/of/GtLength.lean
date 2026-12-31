@@ -13,7 +13,7 @@ private lemma main
   s[i] ∣ s.prod := by
 -- proof
   rw [Prod.eq.MulProdS s i]
-  apply Dvd_Mul.of.Dvd
+  apply Dvd_Mul.Dvd
   apply Get.dvd.ProdDrop.of.GtLength h
 
 

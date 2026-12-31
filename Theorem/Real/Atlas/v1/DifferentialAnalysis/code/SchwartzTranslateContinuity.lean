@@ -1,30 +1,33 @@
 module
 
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzTranslateContinuity
 
-public section
-
-open Metric Filter SchwartzMap
 open scoped SchwartzMap Topology
+open Metric Filter
 
+public noncomputable section
+
+/-
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+-/
 
 namespace SchwartzMap
 
-/--
-[seminorm_translate_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzTranslateContinuity.lean)
--/
-@[path]
-lemma seminorm_translate_sub_le
-  {φ : 𝓢(E, ℂ)}
-  {k n : ℕ}
--- given
-  (h : E)
-  (hh : ‖h‖ ≤ 1) :
--- imply
-  SchwartzMap.seminorm ℂ k n (SchwartzMap.compSubConstCLM ℂ h φ - φ) ≤ 2 ^ k * (Finset.Iic (k, n + 1)).sup (fun m => SchwartzMap.seminorm ℂ m.1 m.2) φ * ‖h‖ := by
--- proof
+variable
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Quantitative continuity of translation on Schwartz space: for any `(k, n)`, the Schwartz
+`(k,n)`-seminorm of the difference `τ_h φ − φ` is controlled linearly by `‖h‖` for `‖h‖ ≤ 1`,
+with constant given by a finite supremum of Schwartz seminorms of `φ`. Used to deduce
+continuity of `h ↦ τ_h φ` in `h`. -/
+theorem seminorm_translate_sub_le (φ : 𝓢(E, ℂ)) (k n : ℕ) (h : E) (hh : ‖h‖ ≤ 1) :
+    SchwartzMap.seminorm ℂ k n (SchwartzMap.compSubConstCLM ℂ h φ - φ) ≤
+      2 ^ k * (Finset.Iic (k, n + 1)).sup (fun m => SchwartzMap.seminorm ℂ m.1 m.2) φ * ‖h‖ := by
   set S := (Finset.Iic (k, n + 1)).sup (fun m => SchwartzMap.seminorm ℂ m.1 m.2) φ
   apply SchwartzMap.seminorm_le_bound ℂ k n
   · positivity
@@ -53,11 +56,11 @@ lemma seminorm_translate_sub_le
       rw [this, norm_neg] at mvt0
       calc ‖g (y - h) - g y‖ ≤ SchwartzMap.seminorm ℂ 0 (n + 1) φ * ‖h‖ := mvt0
         _ ≤ S * ‖h‖ := by
-          apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-          have hsle := Finset.le_sup
-            (f := fun m => SchwartzMap.seminorm (𝕜 := ℂ) (E := E) (F := ℂ) m.1 m.2)
-            (Finset.mem_Iic.mpr (le_refl (0, n + 1)))
-          exact hsle φ
+            apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+            have hsle := Finset.le_sup
+              (f := fun m => SchwartzMap.seminorm (𝕜 := ℂ) (E := E) (F := ℂ) m.1 m.2)
+              (Finset.mem_Iic.mpr (le_refl (0, n + 1)))
+            exact hsle φ
     · simp only [hyk, zero_pow (Nat.pos_of_ne_zero hk).ne', zero_mul]
       positivity
   have hy_pos : 0 < ‖y‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hyk)
@@ -66,7 +69,7 @@ lemma seminorm_translate_sub_le
     intro z _; exact (φ.smooth (n + 1)).differentiable_iteratedFDeriv
       (by exact_mod_cast Nat.lt_succ_of_le le_rfl) z
   have hfderiv_bound : ∀ z ∈ closedBall y 1,
-    ‖fderiv ℝ g z‖ ≤ 2 ^ k * S / ‖y‖ ^ k := by
+      ‖fderiv ℝ g z‖ ≤ 2 ^ k * S / ‖y‖ ^ k := by
     intro z hz
     rw [norm_fderiv_iteratedFDeriv (f := ⇑φ)]
     have hsup : (1 + ‖z‖) ^ k * ‖iteratedFDeriv ℝ (n + 1) (⇑φ) z‖ ≤ 2 ^ k * S :=
@@ -81,8 +84,8 @@ lemma seminorm_translate_sub_le
     have hpow : ‖y‖ ^ k ≤ (1 + ‖z‖) ^ k := pow_le_pow_left₀ (norm_nonneg _) hzy k
     rw [le_div_iff₀ hyk_pos]
     calc ‖iteratedFDeriv ℝ (n + 1) (⇑φ) z‖ * ‖y‖ ^ k
-      ≤ ‖iteratedFDeriv ℝ (n + 1) (⇑φ) z‖ * (1 + ‖z‖) ^ k :=
-        mul_le_mul_of_nonneg_left hpow (norm_nonneg _)
+        ≤ ‖iteratedFDeriv ℝ (n + 1) (⇑φ) z‖ * (1 + ‖z‖) ^ k :=
+          mul_le_mul_of_nonneg_left hpow (norm_nonneg _)
       _ = (1 + ‖z‖) ^ k * ‖iteratedFDeriv ℝ (n + 1) (⇑φ) z‖ := by ring
       _ ≤ 2 ^ k * S := hsup
   have hyh_mem : y - h ∈ closedBall y 1 := by
@@ -92,31 +95,18 @@ lemma seminorm_translate_sub_le
   have : y - h - y = -h := by abel
   rw [this, norm_neg] at mvt
   calc ‖y‖ ^ k * ‖g (y - h) - g y‖
-    ≤ ‖y‖ ^ k * (2 ^ k * S / ‖y‖ ^ k * ‖h‖) :=
-      mul_le_mul_of_nonneg_left mvt (by positivity)
+      ≤ ‖y‖ ^ k * (2 ^ k * S / ‖y‖ ^ k * ‖h‖) :=
+        mul_le_mul_of_nonneg_left mvt (by positivity)
     _ = 2 ^ k * S * ‖h‖ := by field_simp
 
-end SchwartzMap
-
-namespace SchwartzMap
-
-/--
-[compSubConstCLM_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzTranslateContinuity.lean)
--/
-@[path]
-lemma compSubConstCLM_sub_eq
-  {φ : 𝓢(E, ℂ)}
-  {x x₀ : E} :
--- imply
-  SchwartzMap.compSubConstCLM ℂ x φ - SchwartzMap.compSubConstCLM ℂ x₀ φ = SchwartzMap.compSubConstCLM ℂ x₀ (SchwartzMap.compSubConstCLM ℂ (x - x₀) φ - φ) := by
--- proof
+/-- Cocycle identity for Schwartz translation: the difference of two translates of `φ` at
+points `x` and `x₀` factors through translation by `x₀` of the difference `τ_{x − x₀} φ − φ`. -/
+theorem compSubConstCLM_sub_eq (φ : 𝓢(E, ℂ)) (x x₀ : E) :
+    SchwartzMap.compSubConstCLM ℂ x φ - SchwartzMap.compSubConstCLM ℂ x₀ φ =
+    SchwartzMap.compSubConstCLM ℂ x₀ (SchwartzMap.compSubConstCLM ℂ (x - x₀) φ - φ) := by
   have : SchwartzMap.compSubConstCLM ℂ x φ =
-    SchwartzMap.compSubConstCLM ℂ x₀ (SchwartzMap.compSubConstCLM ℂ (x - x₀) φ) := by
+      SchwartzMap.compSubConstCLM ℂ x₀ (SchwartzMap.compSubConstCLM ℂ (x - x₀) φ) := by
     rw [SchwartzMap.compSubConstCLM_comp]; congr 1; abel
   rw [this, map_sub]
+
 end SchwartzMap
-
-
-
--- created on 2026-10-23
-end

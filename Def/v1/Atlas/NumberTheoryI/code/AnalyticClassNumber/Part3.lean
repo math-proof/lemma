@@ -28,7 +28,7 @@ public import Mathlib.Algebra.Group.Subgroup.Order
 public import Mathlib.RingTheory.Ideal.NatInt
 public import Mathlib.Data.Set.Card.Arithmetic
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-public import Abbrev.v1.Atlas.NumberTheoryI.code.AnalyticClassNumber.Part2
+public import Abbrev.Section19.EqMulCardS
 
 @[expose] public section
 

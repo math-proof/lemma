@@ -1,17 +1,18 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM16.FourierTransform
+
+
 open MeasureTheory Complex Finset SchwartzMap FourierAnalysis
 open scoped FourierTransform RealInnerProductSpace
 
 
-namespace FourierAnalysis
 
 /--
 [fourierTransform_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransform_bound
+private lemma fourierTransform_bound
   {f : ℝ → ℂ}
   {ξ : ℝ}
 -- given
@@ -27,15 +28,13 @@ lemma fourierTransform_bound
       congr 1; ext x
       rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransform_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransform_continuous
+private lemma fourierTransform_continuous
   {f : ℝ → ℂ}
 -- given
   (hf : Integrable f) :
@@ -47,11 +46,7 @@ lemma fourierTransform_continuous
   ·
     intro ξ
     apply AEStronglyMeasurable.mul hf.aestronglyMeasurable
-    apply (Complex.continuous_exp.comp ?_).aestronglyMeasurable
-    apply Continuous.mul
-    · exact Complex.continuous_ofReal.comp
-      (((continuous_const.mul continuous_const).mul continuous_const).mul continuous_id)
-    · exact continuous_const
+    exact (by fun_prop : Continuous fun x : ℝ => cexp (↑(-2 * Real.pi * ξ * x) * I)).aestronglyMeasurable
   ·
     intro ξ
     exact ae_of_all _ (fun x => by
@@ -60,21 +55,15 @@ lemma fourierTransform_continuous
     exact hf.norm
   ·
     exact ae_of_all _ (fun x => by
-      apply Continuous.mul continuous_const
-      apply Complex.continuous_exp.comp
-      apply Continuous.mul _ continuous_const
-      apply Complex.continuous_ofReal.comp
-      exact (continuous_const.mul continuous_id).mul continuous_const)
+      exact Continuous.mul continuous_const (by fun_prop))
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransform_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransform_tendsto_zero
+private lemma fourierTransform_tendsto_zero
   {f : ℝ → ℂ}
 -- given
   (_hf : Integrable f) :
@@ -90,42 +79,38 @@ lemma fourierTransform_tendsto_zero
   rw [heq]
   exact Real.zero_at_infty_fourier f
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_L1_properties](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_L1_properties
+private lemma fourier_L1_properties
   {f : ℝ → ℂ}
 -- given
   (hf : Integrable f) :
 -- imply
   Continuous (fourierTransform f) ∧ (∀ ξ : ℝ, ‖fourierTransform f ξ‖ ≤ ∫ x : ℝ, ‖f x‖) ∧ Filter.Tendsto (fourierTransform f) (Filter.cocompact ℝ) (nhds 0) :=
 -- proof
-  ⟨fourierTransform_continuous f hf,
-    fourierTransform_bound f hf,
-    fourierTransform_tendsto_zero f hf⟩
+  ⟨fourierTransform_continuous (f := f) hf,
+    fun ξ => fourierTransform_bound (f := f) (ξ := ξ) hf,
+    fourierTransform_tendsto_zero (f := f) hf⟩
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_translate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_translate
+private lemma fourier_translate
   {f : ℝ → ℂ}
   {y ξ : ℝ}
 -- given
   (hf : Integrable f) :
 -- imply
-  fourierTransform (translate y f) ξ = exp (↑(-2 * Real.pi * ξ * y) * I) * fourierTransform f ξ := by
+  fourierTransform (FourierAnalysis.translate y f) ξ = exp (↑(-2 * Real.pi * ξ * y) * I) * fourierTransform f ξ := by
 -- proof
-  unfold fourierTransform translate
+  unfold fourierTransform FourierAnalysis.translate
   have step1 : ∫ x : ℝ, f (x - y) * exp (↑(-2 * Real.pi * ξ * x) * I) =
     ∫ z : ℝ, f z * exp (↑(-2 * Real.pi * ξ * (z + y)) * I) := by
     rw [← integral_sub_right_eq_self (fun z => f z * exp (↑(-2 * Real.pi * ξ * (z + y)) * I)) y]
@@ -142,15 +127,13 @@ lemma fourier_translate
     (exp (↑(-2 * Real.pi * ξ * y) * I))
     (fun z => f z * exp (↑(-2 * Real.pi * ξ * z) * I))
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_modulate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_modulate
+private lemma fourier_modulate
   {f : ℝ → ℂ}
   {η ξ : ℝ}
 -- given
@@ -165,15 +148,13 @@ lemma fourier_modulate
     ← Complex.exp_add]
   congr 1; push_cast; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_dilation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_dilation
+private lemma fourier_dilation
   {f : ℝ → ℂ}
   {t : ℝ}
   {ξ : ℝ}
@@ -181,7 +162,7 @@ lemma fourier_dilation
   (hf : Integrable f)
   (ht : t ≠ 0) :
 -- imply
-  fourierTransform (fun x => f (t⁻¹ * x)) ξ = ↑ := by
+  fourierTransform (fun x => f (t⁻¹ * x)) ξ = ↑|t| * fourierTransform f (t * ξ) := by
 -- proof
   unfold fourierTransform
   simp only []
@@ -198,15 +179,13 @@ lemma fourier_dilation
   show |t| • ∫ y, g y = ↑|t| * ∫ x, f x * cexp (↑(-2 * Real.pi * (t * ξ) * x) * I)
   rw [Complex.real_smul]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_convolution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_convolution
+private lemma fourier_convolution
   {f g : ℝ → ℂ}
   {ξ : ℝ}
 -- given
@@ -259,15 +238,13 @@ lemma fourier_convolution
   · exact integral_mul_const _ _
   · ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_deriv_freq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_deriv_freq
+private lemma fourier_deriv_freq
   {f : ℝ → ℂ}
   {ξ : ℝ}
 -- given
@@ -291,15 +268,13 @@ lemma fourier_deriv_freq
   rw [lhs_eq, congr_fun hmathlib ξ, ← hbridge]
   congr 1; ext x; simp [smul_eq_mul]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_of_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_of_deriv
+private lemma fourier_of_deriv
   {f : ℝ → ℂ}
   {ξ : ℝ}
 -- given
@@ -324,15 +299,13 @@ lemma fourier_of_deriv
   push_cast
   ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_conj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_conj
+private lemma fourier_conj
   {f : ℝ → ℂ}
   {ξ : ℝ}
 -- given
@@ -356,15 +329,13 @@ lemma fourier_conj
   push_cast
   ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_reverse_conj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_reverse_conj
+private lemma fourier_reverse_conj
   {f : ℝ → ℂ}
   {ξ : ℝ}
 -- given
@@ -386,15 +357,13 @@ lemma fourier_reverse_conj
   simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
   push_cast; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_translateND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_translateND
+private lemma fourier_translateND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {y ξ : Fin n → ℝ}
@@ -425,15 +394,13 @@ lemma fourier_translateND
   simp_rw [step2]
   exact integral_const_mul _ _
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_modulateND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_modulateND
+private lemma fourier_modulateND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {η ξ : Fin n → ℝ}
@@ -458,15 +425,13 @@ lemma fourier_modulateND
   rw [hsum]
   push_cast; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_convolutionND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_convolutionND
+private lemma fourier_convolutionND
   {n : ℕ}
   {f g : (Fin n → ℝ) → ℂ}
   {ξ : Fin n → ℝ}
@@ -515,15 +480,13 @@ lemma fourier_convolutionND
   · exact integral_mul_const _ _
   · ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [sum_update_decomp_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma sum_update_decomp_coord
+private lemma sum_update_decomp_coord
   {n : ℕ}
   {ξ : Fin n → ℝ}
   {i : Fin n}
@@ -536,17 +499,16 @@ lemma sum_update_decomp_coord
   congr 1
   · simp [Function.update_self]
   · exact Finset.sum_congr rfl fun j hj => by
-    rw [Function.update_of_ne (Finset.mem_erase.mp hj).1]
+      have hne : j ≠ i := (Finset.mem_erase.mp hj).1
+      simp only [Function.update_apply, if_neg hne]
 
-end FourierAnalysis
 
 namespace FourierAnalysis
 
 /--
 [continuous_cexp_update_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
-@[path]
-lemma continuous_cexp_update_coord
+private lemma continuous_cexp_update_coord
   {n : ℕ}
   {ξ : Fin n → ℝ}
   {i : Fin n}
@@ -560,13 +522,12 @@ set_option maxHeartbeats 3200000
 
 end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [hasDerivAt_fourierTransformND_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma hasDerivAt_fourierTransformND_coord
+private lemma hasDerivAt_fourierTransformND_coord
   {n : ℕ}
   {g : (Fin n → ℝ) → ℂ}
   {i : Fin n}
@@ -593,16 +554,17 @@ lemma hasDerivAt_fourierTransformND_coord
     (F := F) (F' := F') (bound := bound) (s := Set.univ)
     (Filter.univ_mem' (fun _ => trivial))
     (Filter.Eventually.of_forall fun t =>
-      hg_int.aestronglyMeasurable.mul (continuous_cexp_update_coord ξ i t).aestronglyMeasurable)
+      hg_int.aestronglyMeasurable.mul
+        (continuous_cexp_update_coord (ξ := ξ) (i := i) (t := t)).aestronglyMeasurable)
     (hg_int.mono (hg_int.aestronglyMeasurable.mul
-      (continuous_cexp_update_coord ξ i (ξ i)).aestronglyMeasurable)
+      (continuous_cexp_update_coord (ξ := ξ) (i := i) (t := ξ i)).aestronglyMeasurable)
       (Filter.Eventually.of_forall fun x => by
         simp only [F, norm_mul]
         rw [show ↑(-2 * Real.pi) * I * ↑(∑ j, Function.update ξ i (ξ i) j * x j) =
           ↑((-2 * Real.pi) * ∑ j, Function.update ξ i (ξ i) j * x j) * I from by push_cast; ring]
         rw [Complex.norm_exp_ofReal_mul_I, mul_one]))
     (((continuous_const.mul (Complex.continuous_ofReal.comp (continuous_apply i))).aestronglyMeasurable.mul
-      hg_int.aestronglyMeasurable).mul (continuous_cexp_update_coord ξ i (ξ i)).aestronglyMeasurable)
+      hg_int.aestronglyMeasurable).mul (continuous_cexp_update_coord (ξ := ξ) (i := i) (t := ξ i)).aestronglyMeasurable)
     (Filter.Eventually.of_forall fun x t _ => by
       simp only [F', bound]
       rw [show (↑(-2 * Real.pi) : ℂ) * I * ↑(x i) * g x *
@@ -624,7 +586,11 @@ lemma hasDerivAt_fourierTransformND_coord
       convert h1.const_mul (2 * Real.pi) using 1; ext x; ring)
     (Filter.Eventually.of_forall fun x t _ => by
       simp only [F, F']
-      simp_rw [sum_update_decomp_coord ξ i _ x]
+      have hC : ∀ t' : ℝ, (∑ j : Fin n, Function.update ξ i t' j * x j) =
+          t' * x i + ∑ j ∈ Finset.univ.erase i, ξ j * x j := by
+        intro t'
+        rw [sum_update_decomp_coord (ξ := ξ) (i := i) (t := t') (x := x)]
+      simp_rw [hC]
       set C := ∑ j ∈ Finset.univ.erase i, ξ j * x j
       have hlin : ∀ t', (↑(-2 * Real.pi) : ℂ) * I * ↑(t' * x i + C) =
         ↑(-2 * Real.pi) * I * ↑(x i) * ↑t' + ↑(-2 * Real.pi) * I * ↑C := by
@@ -640,17 +606,16 @@ lemma hasDerivAt_fourierTransformND_coord
         exact h1.cexp
       have hfull := hcexp.const_smul (g x)
       simp only [smul_eq_mul] at hfull
-      convert hfull using 1; ring)).2
+      convert hfull using 1
+      · ring)).2
 
-end FourierAnalysis
 
 namespace FourierAnalysis
 
 /--
 [integrable_pow_xi_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
-@[path]
-lemma integrable_pow_xi_mul
+private lemma integrable_pow_xi_mul
   {n : ℕ}
   {i : Fin n}
   {g : (Fin n → ℝ) → ℂ}
@@ -674,13 +639,12 @@ set_option maxHeartbeats 3200000
 
 end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [iteratedPartialDeriv_fourierTransformND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma iteratedPartialDeriv_fourierTransformND
+private lemma iteratedPartialDeriv_fourierTransformND
   {n : ℕ}
   {i : Fin n}
   {k : ℕ}
@@ -704,7 +668,7 @@ lemma iteratedPartialDeriv_fourierTransformND
     set g_k := fun x => (↑(-2 * Real.pi) * I * ↑(x i)) ^ k * g x with hg_k_def
     have hIH : ∀ ξ', iteratedPartialDeriv i k (fourierTransformND n g) ξ' =
       fourierTransformND n g_k ξ' :=
-      fun ξ' => ih (fun j hj => hkg_int j (Nat.le_succ_of_le hj)) ξ'
+      fun ξ' => ih (ξ := ξ') (hkg_int := fun j hj => hkg_int j (Nat.le_succ_of_le hj))
     simp_rw [hIH]
     have hgk_int : Integrable g_k :=
       integrable_pow_xi_mul hg_int (hkg_int k (Nat.le_succ k))
@@ -719,18 +683,16 @@ lemma iteratedPartialDeriv_fourierTransformND
         (ae_of_all _ fun x => by
           simp only [norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_abs]
           exact le_refl _)
-    rw [(hasDerivAt_fourierTransformND_coord g_k i ξ hgk_int hxgk_int).deriv]
+    rw [(hasDerivAt_fourierTransformND_coord (g := g_k) (i := i) (ξ := ξ) hgk_int hxgk_int).deriv]
     congr 1; ext x; simp only [hg_k_def]; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransformND_partialDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransformND_partialDeriv
+private lemma fourierTransformND_partialDeriv
   {n : ℕ}
   {g : (Fin n → ℝ) → ℂ}
   {j : Fin n}
@@ -829,15 +791,13 @@ lemma fourierTransformND_partialDeriv
       congr 1; congr 1; ext x; ring
     _ = ↑(2 * Real.pi) * I * ↑(ξ j) * (∫ x, g x * e x) := by push_cast; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [iteratedPartialDeriv_succ_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma iteratedPartialDeriv_succ_apply
+private lemma iteratedPartialDeriv_succ_apply
   {n : ℕ}
   {j : Fin n}
   {k : ℕ}
@@ -849,15 +809,13 @@ lemma iteratedPartialDeriv_succ_apply
   rw [Function.iterate_succ']
   rfl
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [partialDeriv_eq_fderiv_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma partialDeriv_eq_fderiv_apply
+private lemma partialDeriv_eq_fderiv_apply
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {j : Fin n}
@@ -876,15 +834,13 @@ lemma partialDeriv_eq_fderiv_apply
     h2'.comp_hasDerivAt (x j) h1
   exact h3.deriv
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [contDiff_partialDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma contDiff_partialDeriv
+private lemma contDiff_partialDeriv
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {j : Fin n}
@@ -898,19 +854,17 @@ lemma contDiff_partialDeriv
     apply hf.differentiable
     simp only [ne_eq, Nat.cast_eq_zero]
     omega
-  rw [partialDeriv_eq_fderiv_apply f j hdiff]
-  exact (_root_.contDiff_succ_iff_fderiv_apply (n := ↑m) (f := f) |>.mp (by exact_mod_cast hf)).2.2
+  rw [partialDeriv_eq_fderiv_apply (f := f) (j := j) hdiff]
+  exact (_root_.contDiff_succ_iff_fderiv_apply (n := ↑m) (f := f) |>.mp (by simpa using hf)).2.2
     (Pi.single j 1)
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [contDiff_iteratedPartialDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma contDiff_iteratedPartialDeriv
+private lemma contDiff_iteratedPartialDeriv
   {n : ℕ}
   {j : Fin n}
   {k : ℕ}
@@ -933,17 +887,15 @@ lemma contDiff_iteratedPartialDeriv
       apply ih
       have h : k + (m + 1) = k + 1 + m := by omega
       rw [h]; exact hg
-    exact contDiff_partialDeriv _ j m hk_smooth
+    exact contDiff_partialDeriv (j := j) (m := m) hk_smooth
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [iteratedPartialDeriv_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma iteratedPartialDeriv_differentiable
+private lemma iteratedPartialDeriv_differentiable
   {n : ℕ}
   {j : Fin n}
   {k : ℕ}
@@ -953,18 +905,16 @@ lemma iteratedPartialDeriv_differentiable
 -- imply
   Differentiable ℝ (iteratedPartialDeriv j k g) := by
 -- proof
-  have h := contDiff_iteratedPartialDeriv j k g 1 hg
-  exact h.differentiable (by simp only [ne_eq, Nat.cast_eq_zero]; omega)
+  have h := contDiff_iteratedPartialDeriv (j := j) (k := k) (g := g) (m := 1) hg
+  exact h.differentiable (by simp)
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransformND_iteratedPartialDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransformND_iteratedPartialDeriv
+private lemma fourierTransformND_iteratedPartialDeriv
   {n : ℕ}
   {g : (Fin n → ℝ) → ℂ}
   {j : Fin n}
@@ -983,7 +933,7 @@ lemma fourierTransformND_iteratedPartialDeriv
   | succ k ih =>
     rw [iteratedPartialDeriv_succ_apply]
     have hfk_diff : Differentiable ℝ (iteratedPartialDeriv j k g) :=
-      iteratedPartialDeriv_differentiable j k g hg_smooth
+      iteratedPartialDeriv_differentiable (j := j) (k := k) (g := g) hg_smooth
     have hfk_int : Integrable (iteratedPartialDeriv j k g) :=
       hg_deriv_int k (Nat.le_succ k)
     have hfk_deriv_int : Integrable
@@ -992,7 +942,7 @@ lemma fourierTransformND_iteratedPartialDeriv
       rwa [iteratedPartialDeriv_succ_apply] at h
     have hfk_decay : Filter.Tendsto (iteratedPartialDeriv j k g) (Filter.cocompact _) (nhds 0) :=
       hg_deriv_decay k (by omega)
-    have hstep := fourierTransformND_partialDeriv (iteratedPartialDeriv j k g) j ξ
+    have hstep := fourierTransformND_partialDeriv (g := iteratedPartialDeriv j k g) (j := j) (ξ := ξ)
       hfk_diff hfk_int hfk_deriv_int hfk_decay
     rw [hstep]
     have hih := ih (hg_smooth.of_le (by norm_cast; omega))
@@ -1001,15 +951,13 @@ lemma fourierTransformND_iteratedPartialDeriv
     rw [hih]
     ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_dilationND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_dilationND
+private lemma fourier_dilationND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {t : ℝ}
@@ -1040,15 +988,13 @@ lemma fourier_dilationND
     ↑(|t| ^ n) * ∫ x, f x * cexp (↑(-2 * Real.pi) * I * ↑(∑ x_1, t * ξ x_1 * x x_1))
   rfl
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_reverse_conjND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_reverse_conjND
+private lemma fourier_reverse_conjND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {ξ : Fin n → ℝ}
@@ -1075,15 +1021,13 @@ lemma fourier_reverse_conjND
   simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
   push_cast; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransform_eq_mathlib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransform_eq_mathlib
+private lemma fourierTransform_eq_mathlib
   {f : ℝ → ℂ} :
 -- imply
   fourierTransform f = 𝓕 f := by
@@ -1094,30 +1038,26 @@ lemma fourierTransform_eq_mathlib
   simp only [inner, Inner.inner, starRingEnd_apply, star_trivial, RCLike.re_to_real]
   push_cast; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [mulByPoly_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma mulByPoly_zero
+private lemma mulByPoly_zero
   {f : ℝ → ℂ} :
 -- imply
   mulByPoly f 0 = f := by
 -- proof
-ext x; simp [mulByPoly]
+  ext x; simp [mulByPoly]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [mulByPoly_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma mulByPoly_step
+private lemma mulByPoly_step
   {f : ℝ → ℂ}
   {k : ℕ} :
 -- imply
@@ -1125,15 +1065,13 @@ lemma mulByPoly_step
 -- proof
   ext x; unfold mulByPoly; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [mulByPoly_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma mulByPoly_smooth
+private lemma mulByPoly_smooth
   {f : ℝ → ℂ}
   {k : ℕ}
 -- given
@@ -1143,15 +1081,13 @@ lemma mulByPoly_smooth
 -- proof
   (contDiff_const.mul Complex.ofRealCLM.contDiff).pow k |>.mul hf
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [mulByPoly_compact_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma mulByPoly_compact_support
+private lemma mulByPoly_compact_support
   {f : ℝ → ℂ}
   {k : ℕ}
 -- given
@@ -1163,15 +1099,13 @@ lemma mulByPoly_compact_support
   simp only [Function.mem_support, mulByPoly] at hx ⊢
   intro hfx; apply hx; simp [hfx]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [mulByPoly_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma mulByPoly_integrable
+private lemma mulByPoly_integrable
   {f : ℝ → ℂ}
   {k : ℕ}
 -- given
@@ -1180,18 +1114,16 @@ lemma mulByPoly_integrable
 -- imply
   Integrable (mulByPoly f k) :=
 -- proof
-  (mulByPoly_smooth f hf k).continuous.integrable_of_hasCompactSupport
-    (mulByPoly_compact_support f hsupp k)
+  (mulByPoly_smooth (f := f) (k := k) hf).continuous.integrable_of_hasCompactSupport
+    (mulByPoly_compact_support (f := f) (k := k) hsupp)
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [mulByPoly_x_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma mulByPoly_x_integrable
+private lemma mulByPoly_x_integrable
   {f : ℝ → ℂ}
   {k : ℕ}
 -- given
@@ -1201,20 +1133,18 @@ lemma mulByPoly_x_integrable
   Integrable (fun x : ℝ => (x : ℂ) * mulByPoly f k x) := by
 -- proof
   apply (Complex.ofRealCLM.continuous.mul
-    (mulByPoly_smooth f hf k).continuous).integrable_of_hasCompactSupport
+    (mulByPoly_smooth (f := f) (k := k) hf).continuous).integrable_of_hasCompactSupport
   apply hsupp.mono; intro x hx
   simp only [Function.mem_support] at hx ⊢
   intro hfx; apply hx; simp [mulByPoly, hfx] at *
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [iteratedDeriv_fourierTransform](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma iteratedDeriv_fourierTransform :
+private lemma iteratedDeriv_fourierTransform :
 -- imply
   ∀ (k : ℕ) (f : ℝ → ℂ), ContDiff ℝ (↑(⊤ : ℕ∞)) f → HasCompactSupport f → iteratedDeriv k (fourierTransform f) = fourierTransform (mulByPoly f k) := by
 -- proof
@@ -1227,23 +1157,21 @@ lemma iteratedDeriv_fourierTransform :
     have hxf_int : Integrable (fun x : ℝ => (x : ℂ) * f x) := by
       rw [show (fun x : ℝ => (x : ℂ) * f x) = (fun x : ℝ => (x : ℂ) * mulByPoly f 0 x) from by
         simp [mulByPoly_zero]]
-      exact mulByPoly_x_integrable f hf_smooth hf_supp 0
+      exact mulByPoly_x_integrable (f := f) (k := 0) hf_smooth hf_supp
     have hderiv : deriv (fourierTransform f) = fourierTransform (mulByPoly f 1) := by
-      ext ξ; rw [fourier_deriv_freq f hf_int hxf_int ξ]
-      congr 1; rw [← mulByPoly_step f 0, mulByPoly_zero]
-    rw [hderiv, ih (mulByPoly f 1) (mulByPoly_smooth f hf_smooth 1)
-      (mulByPoly_compact_support f hf_supp 1)]
+      ext ξ; rw [fourier_deriv_freq (f := f) (ξ := ξ) hf_int hxf_int]
+      congr 1; rw [← mulByPoly_step (f := f) (k := 0), mulByPoly_zero]
+    rw [hderiv, ih (mulByPoly f 1) (mulByPoly_smooth (f := f) (k := 1) hf_smooth)
+      (mulByPoly_compact_support (f := f) (k := 1) hf_supp)]
     congr 1; ext x; unfold mulByPoly; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_ft_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_ft_smooth
+private lemma schwartz_ft_smooth
   {f : ℝ → ℂ}
 -- given
   (hf_smooth : ContDiff ℝ (↑(⊤ : ℕ∞)) f)
@@ -1262,15 +1190,13 @@ lemma schwartz_ft_smooth
     intro hfx; apply hx; simp [hfx]
   exact hcont.integrable_of_hasCompactSupport hsupp
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_rapid_decay_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_rapid_decay_aux
+private lemma schwartz_rapid_decay_aux
   {N : ℕ} :
 -- imply
   ∀ (f : ℝ → ℂ), ContDiff ℝ (↑(⊤ : ℕ∞)) f → HasCompactSupport f → ∃ C : ℝ, 0 < C ∧ ∀ ξ : ℝ, ‖fourierTransform f ξ‖ ≤ C * (1 + |ξ|)⁻¹ ^ N := by
@@ -1281,7 +1207,7 @@ lemma schwartz_rapid_decay_aux
     have hf_int : Integrable f := hf_smooth.continuous.integrable_of_hasCompactSupport hf_supp
     refine ⟨(∫ x : ℝ, ‖f x‖) + 1, by positivity, fun ξ => ?_⟩
     simp only [pow_zero, mul_one]
-    linarith [fourierTransform_bound f hf_int ξ]
+    linarith [fourierTransform_bound (f := f) (ξ := ξ) hf_int]
   | succ N ih =>
     intro f hf_smooth hf_supp
     have hf_smooth_deriv : ContDiff ℝ (↑(⊤ : ℕ∞)) (deriv f) := by
@@ -1298,7 +1224,7 @@ lemma schwartz_rapid_decay_aux
     set A := (∫ x : ℝ, ‖f x‖) + 1
     have hA_pos : 0 < A := by positivity
     have hA_bound : ∀ ξ, ‖fourierTransform f ξ‖ ≤ A := fun ξ =>
-      calc ‖fourierTransform f ξ‖ ≤ ∫ x, ‖f x‖ := fourierTransform_bound f hf_int ξ
+      calc ‖fourierTransform f ξ‖ ≤ ∫ x, ‖f x‖ := fourierTransform_bound (f := f) (ξ := ξ) hf_int
         _ ≤ A := le_add_of_nonneg_right one_pos.le
     set C := max (C₁ / Real.pi) (A * 2 ^ (N + 1)) + 1
     have hC_pos : 0 < C := by
@@ -1335,15 +1261,16 @@ lemma schwartz_rapid_decay_aux
           abs_of_pos (show (0 : ℝ) < 2 from by norm_num),
           abs_of_pos Real.pi_pos]
       have hf_differentiable : Differentiable ℝ f := hf_smooth.differentiable (by decide)
-      have hfourier_eq := fourier_of_deriv f hf_int hf'_int hf_decay hf_differentiable ξ
+      have hfourier_eq := fourier_of_deriv (f := f) (ξ := ξ) hf_int hf'_int hf_decay hf_differentiable
       have hprod_bound : 2 * Real.pi * |ξ| * ‖fourierTransform f ξ‖ ≤
         C₁ * (1 + |ξ|)⁻¹ ^ N := by
-        calc 2 * Real.pi * |ξ| * ‖fourierTransform f ξ‖
-          = ‖(↑(2 * Real.pi) * I * ↑ξ : ℂ)‖ * ‖fourierTransform f ξ‖ := by
-            rw [hnorm_coeff]
-          _ = ‖(↑(2 * Real.pi) * I * ↑ξ : ℂ) * fourierTransform f ξ‖ := (norm_mul _ _).symm
-          _ = ‖fourierTransform (deriv f) ξ‖ := by rw [hfourier_eq, mul_assoc]
-          _ ≤ C₁ * (1 + |ξ|)⁻¹ ^ N := hC₁ ξ
+        have e1 : ‖(↑(2 * Real.pi) * I * ↑ξ : ℂ)‖ = 2 * Real.pi * |ξ| := hnorm_coeff
+        have e2 : ‖(↑(2 * Real.pi) * I * ↑ξ : ℂ) * fourierTransform f ξ‖ =
+            ‖(↑(2 * Real.pi) * I * ↑ξ : ℂ)‖ * ‖fourierTransform f ξ‖ := norm_mul _ _
+        have e3 : ‖(↑(2 * Real.pi) * I * ↑ξ : ℂ) * fourierTransform f ξ‖ =
+            ‖fourierTransform (deriv f) ξ‖ := by rw [hfourier_eq, mul_assoc]
+        rw [← e1, ← e2, e3]
+        exact hC₁ ξ
       have hFT_bound : ‖fourierTransform f ξ‖ ≤
         C₁ * (1 + |ξ|)⁻¹ ^ N / (2 * Real.pi * |ξ|) := by
         rwa [le_div_iff₀ h2πξ_pos, mul_comm]
@@ -1357,23 +1284,23 @@ lemma schwartz_rapid_decay_aux
           _ = C * p ^ (N + 1) := by rw [pow_succ']
       rw [show C * p = C / (1 + |ξ|) from by simp [p, div_eq_mul_inv]]
       rw [div_le_div_iff₀ (by positivity) h1pξ_pos]
-      calc C₁ * (1 + |ξ|) ≤ C₁ * (2 * |ξ|) := by
-        apply mul_le_mul_of_nonneg_left _ hC₁_pos.le; linarith
-        _ = C₁ / Real.pi * (2 * Real.pi * |ξ|) := by field_simp
-        _ ≤ C * (2 * Real.pi * |ξ|) := by
-          apply mul_le_mul_of_nonneg_right _ (by positivity)
-          calc C₁ / Real.pi ≤ max (C₁ / Real.pi) (A * 2 ^ (N + 1)) := le_max_left _ _
-            _ ≤ C := le_add_of_nonneg_right one_pos.le
+      have hmul1 : C₁ * (1 + |ξ|) ≤ C₁ * (2 * |ξ|) := by
+        apply mul_le_mul_of_nonneg_left _ hC₁_pos.le
+        linarith
+      have heq1 : C₁ * (2 * |ξ|) = C₁ / Real.pi * (2 * Real.pi * |ξ|) := by field_simp
+      have hmul2 : C₁ / Real.pi * (2 * Real.pi * |ξ|) ≤ C * (2 * Real.pi * |ξ|) := by
+        apply mul_le_mul_of_nonneg_right _ (by positivity)
+        calc C₁ / Real.pi ≤ max (C₁ / Real.pi) (A * 2 ^ (N + 1)) := le_max_left _ _
+          _ ≤ C := le_add_of_nonneg_right one_pos.le
+      linarith [hmul1, heq1, hmul2]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_rapid_decay](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_rapid_decay
+private lemma schwartz_rapid_decay
   {f : ℝ → ℂ}
   {N : ℕ}
 -- given
@@ -1382,17 +1309,15 @@ lemma schwartz_rapid_decay
 -- imply
   ∃ C : ℝ, 0 < C ∧ ∀ ξ : ℝ, ‖fourierTransform f ξ‖ ≤ C * (1 + |ξ|)⁻¹ ^ N :=
 -- proof
-  schwartz_rapid_decay_aux N f hf_smooth hf_supp
+  schwartz_rapid_decay_aux (N := N) f hf_smooth hf_supp
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_rapid_decay_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_rapid_decay_deriv
+private lemma schwartz_rapid_decay_deriv
   {f : ℝ → ℂ}
   {N k : ℕ}
 -- given
@@ -1402,18 +1327,17 @@ lemma schwartz_rapid_decay_deriv
   ∃ C : ℝ, 0 < C ∧ ∀ ξ : ℝ, ‖iteratedDeriv k (fourierTransform f) ξ‖ ≤ C * (1 + |ξ|)⁻¹ ^ N := by
 -- proof
   rw [iteratedDeriv_fourierTransform k f hf_smooth hf_supp]
-  exact schwartz_rapid_decay (mulByPoly f k) (mulByPoly_smooth f hf_smooth k)
-    (mulByPoly_compact_support f hf_supp k) N
+  exact schwartz_rapid_decay (f := mulByPoly f k) (N := N)
+    (mulByPoly_smooth (f := f) (k := k) hf_smooth)
+    (mulByPoly_compact_support (f := f) (k := k) hf_supp)
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_decay_of_compact_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_decay_of_compact_support
+private lemma schwartz_decay_of_compact_support
   {f : ℝ → ℂ}
 -- given
   (hf_smooth : ContDiff ℝ (↑(⊤ : ℕ∞)) f)
@@ -1421,11 +1345,11 @@ lemma schwartz_decay_of_compact_support
 -- imply
   Integrable (fourierTransform f) := by
 -- proof
-  obtain ⟨C, hC_pos, hC_bound⟩ := schwartz_rapid_decay f hf_smooth hf_supp 2
+  obtain ⟨C, hC_pos, hC_bound⟩ := schwartz_rapid_decay (f := f) (N := 2) hf_smooth hf_supp
   apply Integrable.mono
     ((integrable_one_add_norm (show (↑(Module.finrank ℝ ℝ) : ℝ) < 2 from by
       simp [Module.finrank_self])).const_mul C)
-    (schwartz_ft_smooth f hf_smooth hf_supp).continuous.aestronglyMeasurable
+    (schwartz_ft_smooth (f := f) hf_smooth hf_supp).continuous.aestronglyMeasurable
   filter_upwards with ξ
   rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hC_pos.le
     (Real.rpow_nonneg (by linarith [norm_nonneg ξ]) _))]
@@ -1436,15 +1360,13 @@ lemma schwartz_decay_of_compact_support
   calc ‖fourierTransform f ξ‖ ≤ C * (1 + |ξ|)⁻¹ ^ 2 := hC_bound ξ
     _ = C * (1 + ‖ξ‖) ^ (-(2 : ℝ)) := by rw [h_eq]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransformND_eq_fourier_bridge_early](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransformND_eq_fourier_bridge_early
+private lemma fourierTransformND_eq_fourier_bridge_early
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {ξ : Fin n → ℝ} :
@@ -1468,15 +1390,13 @@ lemma fourierTransformND_eq_fourier_bridge_early
   push_cast
   ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [piNorm_le_euclidean](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma piNorm_le_euclidean
+private lemma piNorm_le_euclidean
   {n : ℕ}
   {ξ : Fin n → ℝ} :
 -- imply
@@ -1492,15 +1412,13 @@ lemma piNorm_le_euclidean
       exact Finset.single_le_sum (f := fun j => ‖ξ j‖ ^ 2)
         (fun j _ => by positivity) (Finset.mem_univ i)
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_FT_partial_IBP_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_FT_partial_IBP_bound
+private lemma schwartz_FT_partial_IBP_bound
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {N : ℕ}
@@ -1534,26 +1452,25 @@ lemma schwartz_FT_partial_IBP_bound
   have hC_N_nn : 0 ≤ C_N := by positivity
   rw [show (C_N + 1) * (1 + ‖ξ‖)⁻¹ ^ N = (C_N + 1) / (1 + ‖ξ‖) ^ N from by
     rw [inv_pow, div_eq_mul_inv]]
-  have h_norm_le : ‖ξ‖ ≤ ‖w‖ := piNorm_le_euclidean ξ
+  have h_norm_le : ‖ξ‖ ≤ ‖w‖ := piNorm_le_euclidean (ξ := ξ)
   have h_pow_le : (1 + ‖ξ‖) ^ N ≤ (1 + ‖w‖) ^ N :=
     pow_le_pow_left₀ (by linarith [norm_nonneg ξ]) (by linarith) N
-  calc ‖ψ w‖
-    ≤ C_N / (1 + ‖w‖) ^ N := by
-      rw [le_div_iff₀ h1w]; linarith [mul_comm (‖ψ w‖) ((1 + ‖w‖) ^ N)]
-    _ ≤ C_N / (1 + ‖ξ‖) ^ N :=
-      div_le_div_of_nonneg_left hC_N_nn h1xi h_pow_le
-    _ ≤ (C_N + 1) / (1 + ‖ξ‖) ^ N :=
-      div_le_div_of_nonneg_right (by linarith) (by positivity)
+  have hstep1 : ‖ψ w‖ ≤ C_N / (1 + ‖w‖) ^ N := by
+    rw [le_div_iff₀ h1w]
+    linarith [mul_comm (‖ψ w‖) ((1 + ‖w‖) ^ N)]
+  have hstep2 : C_N / (1 + ‖w‖) ^ N ≤ C_N / (1 + ‖ξ‖) ^ N :=
+    div_le_div_of_nonneg_left hC_N_nn h1xi h_pow_le
+  have hstep3 : C_N / (1 + ‖ξ‖) ^ N ≤ (C_N + 1) / (1 + ‖ξ‖) ^ N :=
+    div_le_div_of_nonneg_right (by linarith) (by positivity)
+  linarith [hstep1, hstep2, hstep3]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_rapid_decayND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_rapid_decayND
+private lemma schwartz_rapid_decayND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {N : ℕ}
@@ -1563,17 +1480,15 @@ lemma schwartz_rapid_decayND
 -- imply
   ∃ C : ℝ, 0 < C ∧ ∀ ξ : Fin n → ℝ, ‖fourierTransformND n f ξ‖ ≤ C * (1 + ‖ξ‖)⁻¹ ^ N :=
 -- proof
-  schwartz_FT_partial_IBP_bound f hf_smooth hf_supp N
+  schwartz_FT_partial_IBP_bound (f := f) (N := N) hf_smooth hf_supp
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_ft_smoothND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_ft_smoothND
+private lemma schwartz_ft_smoothND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
 -- given
@@ -1585,7 +1500,7 @@ lemma schwartz_ft_smoothND
   let g : EuclideanSpace ℝ (Fin n) → ℂ := f ∘ @WithLp.ofLp 2 (Fin n → ℝ)
   suffices h : ContDiff ℝ (↑(⊤ : ℕ∞)) ((𝓕 g) ∘ (WithLp.toLp 2)) by
     have h_eq : fourierTransformND n f = (𝓕 g) ∘ (WithLp.toLp 2) :=
-      funext (fun ξ => fourierTransformND_eq_fourier_bridge_early n f ξ)
+      funext (fun ξ => fourierTransformND_eq_fourier_bridge_early (n := n) (f := f) (ξ := ξ))
     rwa [h_eq]
   apply ContDiff.comp
   · apply Real.contDiff_fourier (N := ⊤)
@@ -1600,15 +1515,13 @@ lemma schwartz_ft_smoothND
         intro hfx; exact hx (by simp [hfx]))))
   · exact PiLp.contDiff_toLp
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [schwartz_decay_of_compact_supportND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma schwartz_decay_of_compact_supportND
+private lemma schwartz_decay_of_compact_supportND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
 -- given
@@ -1617,12 +1530,12 @@ lemma schwartz_decay_of_compact_supportND
 -- imply
   Integrable (fourierTransformND n f) := by
 -- proof
-  obtain ⟨C, hC_pos, hC_bound⟩ := schwartz_rapid_decayND f hf_smooth hf_supp (n + 1)
+  obtain ⟨C, hC_pos, hC_bound⟩ := schwartz_rapid_decayND (f := f) (N := n + 1) hf_smooth hf_supp
   have h_finrank : (Module.finrank ℝ (Fin n → ℝ) : ℝ) < (↑(n + 1) : ℝ) := by simp
   have h_int_dom : Integrable (fun ξ : Fin n → ℝ => (1 + ‖ξ‖) ^ (-(↑(n + 1) : ℝ))) :=
     integrable_one_add_norm h_finrank
   apply Integrable.mono (h_int_dom.const_mul C)
-    (schwartz_ft_smoothND f hf_smooth hf_supp).continuous.aestronglyMeasurable
+    (schwartz_ft_smoothND (f := f) hf_smooth hf_supp).continuous.aestronglyMeasurable
   filter_upwards with ξ
   rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hC_pos.le
     (Real.rpow_nonneg (by linarith [norm_nonneg ξ]) _))]
@@ -1634,15 +1547,13 @@ lemma schwartz_decay_of_compact_supportND
       rw [← Real.rpow_natCast (1 + ‖ξ‖) (n + 1),
         Real.rpow_neg (by linarith [norm_nonneg ξ])]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_gaussian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_gaussian
+private lemma fourier_gaussian
   {a : ℝ}
   {ξ : ℝ}
 -- given
@@ -1682,15 +1593,13 @@ lemma fourier_gaussian
   rw [show (-1 / 2 : ℝ) = -(1 / 2 : ℝ) from by ring]
   rw [Real.rpow_neg (le_of_lt ha)]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_gaussian_real_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_gaussian_real_nD
+private lemma fourier_gaussian_real_nD
   {n : ℕ}
   {a : ℝ}
   {ξ : Fin n → ℝ}
@@ -1716,13 +1625,12 @@ lemma fourier_gaussian_real_nD
   rw [GaussianFourier.integral_cexp_neg_mul_sum_add hb]
   congr 1
   · have h1 : (↑Real.pi / ↑(Real.pi * a) : ℂ) = (↑a : ℂ)⁻¹ := by
-    push_cast; field_simp
-    rw [h1, Fintype.card_fin]
+      push_cast; field_simp
     have harg : (↑a : ℂ).arg ≠ Real.pi := by
       rw [arg_ofReal_of_nonneg ha.le]; exact Real.pi_pos.ne
-    rw [inv_cpow _ _ harg]
+    rw [h1, Fintype.card_fin, Complex.inv_cpow _ _ harg]
     rw [show (-(↑n : ℂ) / 2 : ℂ) = -(↑n / 2 : ℂ) from by ring]
-    rw [cpow_neg]
+    exact (Complex.cpow_neg _ _).symm
   · congr 1
     have h_sq : ∀ i : Fin n,
       (-2 * ↑Real.pi * I * ↑(ξ i)) ^ 2 = -4 * ↑Real.pi ^ 2 * ↑(ξ i) ^ 2 := by
@@ -1735,15 +1643,13 @@ lemma fourier_gaussian_real_nD
       -4 * ↑Real.pi ^ 2 * ∑ x, (↑(ξ x) : ℂ) ^ 2 from by rw [Finset.mul_sum]]
     push_cast; field_simp
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_gaussian_complex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_gaussian_complex
+private lemma fourier_gaussian_complex
   {n : ℕ}
   {z : ℂ}
   {ξ : Fin n → ℝ}
@@ -1772,15 +1678,14 @@ lemma fourier_gaussian_complex
   rw [GaussianFourier.integral_cexp_neg_mul_sum_add hb]
   congr 1
   · have h1 : (↑Real.pi / (↑Real.pi * z) : ℂ) = z⁻¹ := by
-    field_simp [Complex.ofReal_ne_zero.mpr (ne_of_gt Real.pi_pos)]
-    rw [h1, Fintype.card_fin]
+      field_simp [Complex.ofReal_ne_zero.mpr (ne_of_gt Real.pi_pos)]
     have harg : z.arg ≠ Real.pi := by
       intro h
       rw [arg_eq_pi_iff] at h
       linarith [h.1]
-    rw [inv_cpow _ _ harg]
+    rw [h1, Fintype.card_fin, Complex.inv_cpow _ _ harg]
     rw [show (-(↑n : ℂ) / 2 : ℂ) = -(↑n / 2 : ℂ) from by ring]
-    rw [cpow_neg]
+    exact (Complex.cpow_neg _ _).symm
   · congr 1
     have h_sq : ∀ i : Fin n,
       (-2 * ↑Real.pi * I * ↑(ξ i)) ^ 2 = -4 * ↑Real.pi ^ 2 * ↑(ξ i) ^ 2 := by
@@ -1793,15 +1698,13 @@ lemma fourier_gaussian_complex
       -4 * ↑Real.pi ^ 2 * ∑ x, (↑(ξ x) : ℂ) ^ 2 from by rw [Finset.mul_sum]]
     push_cast; field_simp
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_integral_swap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_integral_swap
+private lemma fourier_integral_swap
   {f g : ℝ → ℂ}
 -- given
   (hf : Integrable f)
@@ -1844,15 +1747,13 @@ lemma fourier_integral_swap
       rw [norm_mul, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, norm_mul]
       exact (mul_comm _ _).le
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_inner_swap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_inner_swap
+private lemma fourier_inner_swap
   {f g : ℝ → ℂ}
 -- given
   (hf : Integrable f)
@@ -1864,22 +1765,20 @@ lemma fourier_inner_swap
   have hcg : Integrable (fun x => starRingEnd ℂ (g x)) := by
     apply Integrable.mono hg hg.aestronglyMeasurable.star
     apply ae_of_all; intro x; simp
-  rw [fourier_integral_swap f (fun x => starRingEnd ℂ (g x)) hf hcg]
+  rw [fourier_integral_swap (f := f) (g := fun x => starRingEnd ℂ (g x)) hf hcg]
   congr 1; ext x; congr 1
-  have h1 := fourier_conj (fun x => starRingEnd ℂ (g x)) hcg x
+  have h1 := fourier_conj (f := fun x => starRingEnd ℂ (g x)) (ξ := x) hcg
   simp only [starRingEnd_self_apply] at h1
   rw [← h1]
   simp
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_L2_inner_product_interaction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_L2_inner_product_interaction
+private lemma fourier_L2_inner_product_interaction
   {f g : ℝ → ℂ}
 -- given
   (hf : Integrable f)
@@ -1887,11 +1786,9 @@ lemma fourier_L2_inner_product_interaction
 -- imply
   (∫ x : ℝ, fourierTransform f x * g x = ∫ x : ℝ, f x * fourierTransform g x) ∧ (complexL2Inner (fourierTransform f) g = complexL2Inner f (inverseFourierTransform g)) :=
 -- proof
-  ⟨fourier_integral_swap f g hf hg, fourier_inner_swap f g hf hg⟩
+  ⟨fourier_integral_swap (f := f) (g := g) hf hg, fourier_inner_swap (f := f) (g := g) hf hg⟩
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [real_inner_eq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
@@ -1900,15 +1797,13 @@ namespace FourierAnalysis
 private lemma real_inner_eq_mul (a b : ℝ) : @inner ℝ ℝ _ a b = a * b := by
   simp only [inner, Inner.inner, starRingEnd_apply, star_trivial, RCLike.re_to_real, mul_comm]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransform_eq_mathlib_fourier](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransform_eq_mathlib_fourier
+private lemma fourierTransform_eq_mathlib_fourier
   {f : ℝ → ℂ}
   {ξ : ℝ} :
 -- imply
@@ -1920,15 +1815,13 @@ lemma fourierTransform_eq_mathlib_fourier
   rw [smul_eq_mul, mul_comm]; congr 1; congr 1; congr 1; congr 1
   rw [real_inner_eq_mul]; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [inverseFourierTransform_eq_mathlib_fourierInv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma inverseFourierTransform_eq_mathlib_fourierInv
+private lemma inverseFourierTransform_eq_mathlib_fourierInv
   {f : ℝ → ℂ}
   {x : ℝ} :
 -- imply
@@ -1940,15 +1833,13 @@ lemma inverseFourierTransform_eq_mathlib_fourierInv
   rw [smul_eq_mul, mul_comm]; congr 1; congr 1; congr 1; congr 1
   rw [real_inner_eq_mul]; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_inversion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_inversion
+private lemma fourier_inversion
   {f : ℝ → ℂ}
   {x : ℝ}
 -- given
@@ -1961,20 +1852,18 @@ lemma fourier_inversion
   rw [inverseFourierTransform_eq_mathlib_fourierInv]
   have hf_hat' : Integrable (𝓕 f) := by
     rwa [show (𝓕 f) = fourierTransform f from
-      funext (fun ξ => (fourierTransform_eq_mathlib_fourier f ξ).symm)]
+      funext (fun ξ => (fourierTransform_eq_mathlib_fourier (f := f) (ξ := ξ)).symm)]
   conv_lhs => rw [show fourierTransform f = 𝓕 f from
-    funext (fun ξ => fourierTransform_eq_mathlib_fourier f ξ)]
+    funext (fun ξ => fourierTransform_eq_mathlib_fourier (f := f) (ξ := ξ))]
   exact hf.fourierInv_fourier_eq hf_hat' hf_cont.continuousAt
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_inversion_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_inversion_reverse
+private lemma fourier_inversion_reverse
   {f : ℝ → ℂ}
   {x : ℝ}
 -- given
@@ -1991,7 +1880,7 @@ lemma fourier_inversion_reverse
   have hg_hat : Integrable (𝓕 g) := by
     rw [h_fg]
     rwa [show 𝓕⁻ f = inverseFourierTransform f from
-      funext (fun y => (inverseFourierTransform_eq_mathlib_fourierInv f y).symm)]
+      funext (fun y => (inverseFourierTransform_eq_mathlib_fourierInv (f := f) (x := y)).symm)]
   have h_inv_g : ∀ y, 𝓕⁻ (𝓕 g) y = g y :=
     fun y => hg_int.fourierInv_fourier_eq hg_hat hg_cont.continuousAt
   rw [h_fg] at h_inv_g
@@ -2002,18 +1891,16 @@ lemma fourier_inversion_reverse
   simp only [neg_neg] at h1
   rw [fourierTransform_eq_mathlib_fourier]
   rw [show inverseFourierTransform f = 𝓕⁻ f from
-    funext (fun y => inverseFourierTransform_eq_mathlib_fourierInv f y)]
+    funext (fun y => inverseFourierTransform_eq_mathlib_fourierInv (f := f) (x := y))]
   exact h1
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [plancherel_ft_memLp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma plancherel_ft_memLp
+private lemma plancherel_ft_memLp
   {f : ℝ → ℂ}
 -- given
   (hf : Integrable f)
@@ -2028,17 +1915,15 @@ lemma plancherel_ft_memLp
   · exact (hf_hat.aestronglyMeasurable.norm.pow 2).aemeasurable.aestronglyMeasurable
   · filter_upwards with ξ
     rw [Real.norm_of_nonneg (sq_nonneg _), sq]
-    exact mul_le_mul_of_nonneg_right (fourierTransform_bound f hf ξ) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_right (fourierTransform_bound (f := f) (ξ := ξ) hf) (norm_nonneg _)
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [plancherel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma plancherel
+private lemma plancherel
   {f g : ℝ → ℂ}
 -- given
   (hf : Integrable f)
@@ -2052,20 +1937,18 @@ lemma plancherel
 -- imply
   complexL2Inner (fourierTransform f) (fourierTransform g) = complexL2Inner f g := by
 -- proof
-  rw [fourier_inner_swap f (fourierTransform g) hf hg_hat]
+  rw [fourier_inner_swap (f := f) (g := fourierTransform g) hf hg_hat]
   congr 1
   ext x
-  exact fourier_inversion g hg hg_hat hg_cont x
+  exact fourier_inversion (f := g) (x := x) hg hg_hat hg_cont
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [plancherel_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma plancherel_norm
+private lemma plancherel_norm
   {f : ℝ → ℂ}
 -- given
   (hf : Integrable f)
@@ -2075,17 +1958,15 @@ lemma plancherel_norm
 -- imply
   complexL2Inner (fourierTransform f) (fourierTransform f) = complexL2Inner f f :=
 -- proof
-  plancherel f f hf hf hf2 hf2 hf_hat hf_hat hf_cont hf_cont
+  plancherel (f := f) (g := f) hf hf hf2 hf2 hf_hat hf_hat hf_cont hf_cont
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransformND_eq_fourier_bridge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransformND_eq_fourier_bridge
+private lemma fourierTransformND_eq_fourier_bridge
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {ξ : Fin n → ℝ} :
@@ -2109,15 +1990,13 @@ lemma fourierTransformND_eq_fourier_bridge
   push_cast
   ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [inverseFourierTransformND_eq_fourierInv_bridge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma inverseFourierTransformND_eq_fourierInv_bridge
+private lemma inverseFourierTransformND_eq_fourierInv_bridge
   {n : ℕ}
   {g : (Fin n → ℝ) → ℂ}
   {x : Fin n → ℝ} :
@@ -2141,15 +2020,13 @@ lemma inverseFourierTransformND_eq_fourierInv_bridge
   push_cast
   ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_inversionND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_inversionND
+private lemma fourier_inversionND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {x : Fin n → ℝ}
@@ -2166,7 +2043,7 @@ lemma fourier_inversionND
       (MeasurableEquiv.toLp 2 (Fin n → ℝ)).symm.measurableEmbedding).mpr hf
   have hFg_int : Integrable (𝓕 g) := by
     have h_eq : fourierTransformND n f = (𝓕 g) ∘ (WithLp.toLp 2) :=
-      funext (fun ξ => fourierTransformND_eq_fourier_bridge n f ξ)
+      funext (fun ξ => fourierTransformND_eq_fourier_bridge (n := n) (f := f) (ξ := ξ))
     rw [h_eq] at hf_hat
     exact ((PiLp.volume_preserving_toLp (Fin n)).integrable_comp_emb
       (MeasurableEquiv.toLp 2 (Fin n → ℝ)).measurableEmbedding).mp hf_hat
@@ -2180,15 +2057,13 @@ lemma fourier_inversionND
     rw [fourierTransformND_eq_fourier_bridge]
   rwa [h_comp]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_integral_swapND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_integral_swapND
+private lemma fourier_integral_swapND
   {n : ℕ}
   {f g : (Fin n → ℝ) → ℂ}
 -- given
@@ -2225,13 +2100,9 @@ lemma fourier_integral_swapND
       · apply AEStronglyMeasurable.mul
         · exact hf.aestronglyMeasurable.comp_snd
         · exact hg.aestronglyMeasurable.comp_fst
-      · apply (Complex.continuous_exp.comp ?_).aestronglyMeasurable
-        apply Continuous.mul
-        · exact continuous_const
-        · exact Complex.continuous_ofReal.comp
-          (continuous_finsetSum _ (fun j _ =>
-            ((continuous_apply j).comp continuous_fst).mul
-            ((continuous_apply j).comp continuous_snd)))
+      · have hcont : Continuous fun p : (Fin n → ℝ) × (Fin n → ℝ) =>
+            cexp (↑(-2 * Real.pi) * I * ↑(∑ j, p.1 j * p.2 j)) := by fun_prop
+        exact hcont.aestronglyMeasurable
     · apply ae_of_all
       intro ⟨x, ξ⟩
       simp only [Function.uncurry]
@@ -2241,15 +2112,13 @@ lemma fourier_integral_swapND
         Complex.norm_exp_ofReal_mul_I, mul_one, norm_mul]
       exact (mul_comm _ _).le
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_conjND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_conjND
+private lemma fourier_conjND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {ξ : Fin n → ℝ}
@@ -2274,15 +2143,13 @@ lemma fourier_conjND
     Finset.sum_congr rfl (fun i _ => mul_comm _ _)
   rw [this]; push_cast; ring
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_inner_swapND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_inner_swapND
+private lemma fourier_inner_swapND
   {n : ℕ}
   {f g : (Fin n → ℝ) → ℂ}
 -- given
@@ -2295,22 +2162,20 @@ lemma fourier_inner_swapND
   have hcg : Integrable (fun x => starRingEnd ℂ (g x)) := by
     apply Integrable.mono hg hg.aestronglyMeasurable.star
     apply ae_of_all; intro x; simp
-  rw [fourier_integral_swapND f (fun x => starRingEnd ℂ (g x)) hf hcg]
+  rw [fourier_integral_swapND (f := f) (g := fun x => starRingEnd ℂ (g x)) hf hcg]
   congr 1; ext x; congr 1
-  have h1 := fourier_conjND (fun x => starRingEnd ℂ (g x)) hcg x
+  have h1 := fourier_conjND (f := fun x => starRingEnd ℂ (g x)) (ξ := x) hcg
   simp only [starRingEnd_self_apply] at h1
   rw [← h1]
   simp
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransformND_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransformND_bound
+private lemma fourierTransformND_bound
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
   {ξ : Fin n → ℝ}
@@ -2332,15 +2197,13 @@ lemma fourierTransformND_bound
         exact Complex.norm_exp_ofReal_mul_I _
       rw [this, mul_one]
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransformND_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransformND_continuous
+private lemma fourierTransformND_continuous
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
 -- given
@@ -2350,7 +2213,7 @@ lemma fourierTransformND_continuous
 -- proof
   let g : EuclideanSpace ℝ (Fin n) → ℂ := f ∘ @WithLp.ofLp 2 (Fin n → ℝ)
   have h_eq : fourierTransformND n f = (𝓕 g) ∘ (WithLp.toLp 2) :=
-    funext (fun ξ => fourierTransformND_eq_fourier_bridge n f ξ)
+    funext (fun ξ => fourierTransformND_eq_fourier_bridge (n := n) (f := f) (ξ := ξ))
   rw [h_eq]
   have hg_int : Integrable g :=
     ((PiLp.volume_preserving_ofLp (Fin n)).integrable_comp_emb
@@ -2360,15 +2223,13 @@ lemma fourierTransformND_continuous
       (innerSL ℝ).continuous₂ hg_int
   exact hFg_cont.comp (PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ))
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourierTransformND_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourierTransformND_tendsto_zero
+private lemma fourierTransformND_tendsto_zero
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
 -- given
@@ -2378,20 +2239,18 @@ lemma fourierTransformND_tendsto_zero
 -- proof
   let g : EuclideanSpace ℝ (Fin n) → ℂ := f ∘ @WithLp.ofLp 2 (Fin n → ℝ)
   have h_eq : fourierTransformND n f = (𝓕 g) ∘ (WithLp.toLp 2) :=
-    funext (fun ξ => fourierTransformND_eq_fourier_bridge n f ξ)
+    funext (fun ξ => fourierTransformND_eq_fourier_bridge (n := n) (f := f) (ξ := ξ))
   rw [h_eq]
   exact (tendsto_integral_exp_inner_smul_cocompact g).comp
     (PiLp.homeomorph 2 (fun _ : Fin n => ℝ)).symm.toCocompactMap.cocompact_tendsto'
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [fourier_L1_properties_nD](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma fourier_L1_properties_nD
+private lemma fourier_L1_properties_nD
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
 -- given
@@ -2399,19 +2258,17 @@ lemma fourier_L1_properties_nD
 -- imply
   (∀ ξ, ‖fourierTransformND n f ξ‖ ≤ ∫ x, ‖f x‖) ∧ Continuous (fourierTransformND n f) ∧ Filter.Tendsto (fourierTransformND n f) (Filter.cocompact (Fin n → ℝ)) (nhds 0) :=
 -- proof
-  ⟨fourierTransformND_bound f hf,
-    fourierTransformND_continuous f hf,
-    fourierTransformND_tendsto_zero f hf⟩
+  ⟨fun ξ => fourierTransformND_bound (n := n) (f := f) (ξ := ξ) hf,
+    fourierTransformND_continuous (n := n) (f := f) hf,
+    fourierTransformND_tendsto_zero (n := n) (f := f) hf⟩
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [plancherel_ft_memLpND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma plancherel_ft_memLpND
+private lemma plancherel_ft_memLpND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
 -- given
@@ -2427,17 +2284,16 @@ lemma plancherel_ft_memLpND
   · exact (hf_hat.aestronglyMeasurable.norm.pow 2).aemeasurable.aestronglyMeasurable
   · filter_upwards with ξ
     rw [Real.norm_of_nonneg (sq_nonneg _), sq]
-    exact mul_le_mul_of_nonneg_right (fourierTransformND_bound f hf ξ) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_right (fourierTransformND_bound (n := n) (f := f) (ξ := ξ) hf)
+      (norm_nonneg _)
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [plancherelND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma plancherelND
+private lemma plancherelND
   {n : ℕ}
   {f g : (Fin n → ℝ) → ℂ}
 -- given
@@ -2452,20 +2308,18 @@ lemma plancherelND
 -- imply
   complexL2InnerND (fourierTransformND n f) (fourierTransformND n g) = complexL2InnerND f g := by
 -- proof
-  rw [fourier_inner_swapND f (fourierTransformND n g) hf hg_hat]
+  rw [fourier_inner_swapND (f := f) (g := fourierTransformND n g) hf hg_hat]
   congr 1
   ext x
-  exact fourier_inversionND n g hg hg_hat hg_cont x
+  exact fourier_inversionND (n := n) (f := g) (x := x) hg hg_hat hg_cont
 
-end FourierAnalysis
 
-namespace FourierAnalysis
 
 /--
 [plancherel_normND](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma plancherel_normND
+private lemma plancherel_normND
   {n : ℕ}
   {f : (Fin n → ℝ) → ℂ}
 -- given
@@ -2476,17 +2330,14 @@ lemma plancherel_normND
 -- imply
   complexL2InnerND (fourierTransformND n f) (fourierTransformND n f) = complexL2InnerND f f :=
 -- proof
-  plancherelND n f f hf hf hf2 hf2 hf_hat hf_hat hf_cont hf_cont
+  plancherelND (n := n) (f := f) (g := f) hf hf hf2 hf2 hf_hat hf_hat hf_cont hf_cont
 
-end FourierAnalysis
-
-namespace FourierAnalysis
 
 /--
 [plancherel_theorem_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM16/FourierTransform.lean)
 -/
 @[path]
-lemma plancherel_theorem_full
+private lemma plancherel_theorem_full
   {n : ℕ}
   {f g : (Fin n → ℝ) → ℂ}
 -- given
@@ -2501,48 +2352,22 @@ lemma plancherel_theorem_full
 -- imply
   (MeasureTheory.MemLp (fourierTransformND n f) 2 volume) ∧ (MeasureTheory.MemLp (fourierTransformND n g) 2 volume) ∧ (complexL2InnerND (fourierTransformND n f) (fourierTransformND n g) = complexL2InnerND f g) ∧ (complexL2InnerND (fourierTransformND n f) (fourierTransformND n f) = complexL2InnerND f f) :=
 -- proof
-  ⟨plancherel_ft_memLpND n f hf hf2 hf_hat hf_cont,
-    plancherel_ft_memLpND n g hg hg2 hg_hat hg_cont,
-    plancherelND n f g hf hg hf2 hg2 hf_hat hg_hat hf_cont hg_cont,
-    plancherelND n f f hf hf hf2 hf2 hf_hat hf_hat hf_cont hf_cont⟩
+  ⟨plancherel_ft_memLpND (n := n) (f := f) hf hf2 hf_hat hf_cont,
+    plancherel_ft_memLpND (n := n) (f := g) hg hg2 hg_hat hg_cont,
+    plancherelND (n := n) (f := f) (g := g) hf hg hf2 hg2 hf_hat hg_hat hf_cont hg_cont,
+    plancherelND (n := n) (f := f) (g := f) hf hf hf2 hf2 hf_hat hf_hat hf_cont hf_cont⟩
 -- Proposition 2.0.2: for $f \in C_c^{\infty}(\mathbb{R}^n)$, $\hat{f}$ is smooth, rapidly
 -- decaying at infinity together with all its derivatives, and lies in $L^1$.
-end FourierAnalysis
-namespace CM16
 export FourierAnalysis (MultiIndex MultiIndex.order multiIndexMonomial iteratedPartialDeriv
   multiIndexDeriv IsCk IsC0 supNorm fourierTransform inverseFourierTransform
   complexL2Inner complexL2Norm complexL2InnerND complexL2NormND translate
   complexConvolution complexConvolutionND fourierTransformND inverseFourierTransformND
-  euclidNormSq translateFn fourierTransform_bound fourierTransform_continuous
-  fourier_translate fourier_modulate fourier_dilation fourier_convolution
-  fourier_deriv_freq fourier_of_deriv fourier_conj fourier_reverse_conj
-  fourierTransform_eq_mathlib mulByPoly mulByPoly_zero mulByPoly_step
-  mulByPoly_smooth mulByPoly_compact_support mulByPoly_integrable mulByPoly_x_integrable
-  iteratedDeriv_fourierTransform schwartz_ft_smooth schwartz_rapid_decay_aux
-  schwartz_rapid_decay schwartz_rapid_decay_deriv schwartz_decay_of_compact_support
-  schwartz_FT_partial_IBP_bound ft_deriv_eq_ft_mulND ft_contDiff_of_moments_integrableND
-  schwartz_rapid_decayND schwartz_rapid_decay_derivND
-  schwartz_ft_smoothND schwartz_decay_of_compact_supportND
-  fourier_gaussian fourier_gaussian_real_nD fourier_gaussian_complex
-  fourier_integral_swap fourier_inner_swap fourier_L2_inner_product_interaction
-  fourierTransform_eq_mathlib_fourier inverseFourierTransform_eq_mathlib_fourierInv
-  fourier_inversion fourier_inversion_reverse
-  plancherel_ft_memLp plancherel plancherel_norm
-  fourierTransformND_eq_fourier_bridge inverseFourierTransformND_eq_fourierInv_bridge
-  fourier_inversionND fourier_integral_swapND fourier_conjND fourier_inner_swapND
-  fourierTransformND_bound fourierTransformND_continuous
-  fourierTransformND_tendsto_zero fourier_L1_properties_nD
-  plancherel_ft_memLpND plancherelND plancherel_normND
-  proposition_2_0_2
-  fourier_translateND fourier_modulateND fourier_dilationND fourier_convolutionND
-  ft_of_derivND multiIndexMonomial_mul_smooth_compact fourier_reverse_conjND
-  fourier_transform_properties
-  iteratedPartialDeriv_succ_apply iteratedPartialDeriv_differentiable
-  fourierTransformND_iteratedPartialDeriv
-  iteratedPartialDeriv_fourierTransformND
-  plancherel_theorem_full)
-end CM16
+  euclidNormSq translateFn mulByPoly)
 
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

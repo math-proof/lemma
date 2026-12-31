@@ -5,6 +5,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveClosure
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearPolygonBridge.Part2
 public import Macro.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry
 public import Def.Nat.Prop.FKIsingMedialDartFkSquareBoxPlanar.ConfigSpaceSym2VFkSquareBoxPlanar.Lt0
+public import Abbrev.Universality.Type.Nat
 public section
 
 

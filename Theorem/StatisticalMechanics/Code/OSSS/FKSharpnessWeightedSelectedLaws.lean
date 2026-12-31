@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveEdges.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PlacementClose.Part2
 open MeasureTheory Set Filter Topology

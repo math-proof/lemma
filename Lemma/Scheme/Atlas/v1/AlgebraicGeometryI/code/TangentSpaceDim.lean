@@ -3,12 +3,15 @@ import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.AlgebraicGeometryI.code.TangentSpaceDim
 open IsLocalRing Module
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 
 /--
 [tangentDim_ge_krullDim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TangentSpaceDim.lean)
 -/
 @[path]
-lemma tangentDim_ge_krullDim
+private lemma tangentDim_ge_krullDim
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -23,7 +26,7 @@ lemma tangentDim_ge_krullDim
 [smooth_iff_tangentDim_eq_krullDim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TangentSpaceDim.lean)
 -/
 @[path]
-lemma smooth_iff_tangentDim_eq_krullDim
+private lemma smooth_iff_tangentDim_eq_krullDim
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -37,7 +40,7 @@ lemma smooth_iff_tangentDim_eq_krullDim
 [tangentDim_gt_krullDim_of_not_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TangentSpaceDim.lean)
 -/
 @[path]
-lemma tangentDim_gt_krullDim_of_not_smooth
+private lemma tangentDim_gt_krullDim_of_not_smooth
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -48,14 +51,14 @@ lemma tangentDim_gt_krullDim_of_not_smooth
   ringKrullDim R < ↑(finrank (ResidueField R) (CotangentSpace R)) := by
 -- proof
   rw [lt_iff_le_and_ne]
-  exact ⟨tangentDim_ge_krullDim R,
-    fun heq => h ((smooth_iff_tangentDim_eq_krullDim R).mpr heq.symm)⟩
+  exact ⟨tangentDim_ge_krullDim (R := R),
+    fun heq => h ((smooth_iff_tangentDim_eq_krullDim (R := R)).mpr heq.symm)⟩
 
 /--
 [tangentSpace_dim_characterizes_smoothness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TangentSpaceDim.lean)
 -/
 @[path]
-lemma tangentSpace_dim_characterizes_smoothness
+private lemma tangentSpace_dim_characterizes_smoothness
   {R : Type*}
   [CommRing R]
   [IsLocalRing R]
@@ -63,7 +66,7 @@ lemma tangentSpace_dim_characterizes_smoothness
 -- imply
   ringKrullDim R ≤ ↑(finrank (ResidueField R) (CotangentSpace R)) ∧ (IsRegularLocalRing R ↔ ↑(finrank (ResidueField R) (CotangentSpace R)) = ringKrullDim R) :=
 -- proof
-  ⟨tangentDim_ge_krullDim R, smooth_iff_tangentDim_eq_krullDim R⟩
+  ⟨tangentDim_ge_krullDim (R := R), smooth_iff_tangentDim_eq_krullDim (R := R)⟩
 
 
 -- created on 2026-10-23

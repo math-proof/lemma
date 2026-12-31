@@ -4,7 +4,10 @@ import Def.Combinatorics.AssociatedStirlingSecond
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
+open MetaMathlibExt
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [twoAssoc_succ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/AssociatedStirlingSecond.lean)
@@ -15,9 +18,6 @@ private lemma twoAssoc_succ_zero (n : ℕ) :
   simp only [twoAssocStirlingSecond]
   simp
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [twoAssoc_eq_zero_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/AssociatedStirlingSecond.lean)
@@ -39,9 +39,6 @@ private lemma twoAssoc_eq_zero_of_lt (n k : ℕ) (h : n < k) :
       omega
     simp [hS]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [twoAssoc_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/AssociatedStirlingSecond.lean)
@@ -53,9 +50,6 @@ private lemma twoAssoc_self (n : ℕ) (hn : n ≠ 0) :
     Nat.cast_one, mul_one] using
     Int.alternating_sum_range_choose_of_ne hn
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [pascal_succ_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/AssociatedStirlingSecond.lean)
@@ -70,9 +64,6 @@ private lemma pascal_succ_aux (m u : ℕ) (hu : 1 ≤ u) :
   rw [h, Nat.choose_succ_succ]
   exact add_comm _ _
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [choose_mul_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/AssociatedStirlingSecond.lean)
@@ -85,15 +76,12 @@ private lemma choose_mul_aux (m u : ℕ) (hu : 1 ≤ u) :
   have h := Nat.add_one_mul_choose_eq m v
   exact (mul_comm _ _).trans h.symm
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [twoAssocStirlingSecond_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/AssociatedStirlingSecond.lean)
 -/
 @[path]
-lemma twoAssocStirlingSecond_recurrence
+private lemma twoAssocStirlingSecond_recurrence
   {m k : ℕ}
 -- given
   (hk : 1 ≤ k)
@@ -290,9 +278,6 @@ lemma twoAssocStirlingSecond_recurrence
   rw [hneg]
   ring
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [twoAssoc_near_diagonal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/AssociatedStirlingSecond.lean)
@@ -320,7 +305,8 @@ private lemma twoAssoc_near_diagonal (m : ℕ) (hm : 0 < m) :
       have h := Nat.choose_symm hle
       rwa [harg] at h
     have hm2 : m + 2 - 2 = m := by omega
-    rwa [hsymm1, hm2, hsymm2] at hmul
+    rw [hsymm1, hm2, hsymm2] at hmul
+    exact hmul.symm
   rw [Finset.sum_range_succ]
   have hlast : Nat.stirlingSecond (m + 2 - (m + 1)) (m + 1 - (m + 1)) = 0 := by
     norm_num [Nat.stirlingSecond_succ_zero]
@@ -352,15 +338,12 @@ private lemma twoAssoc_near_diagonal (m : ℕ) (hm : 0 < m) :
     _ = 0 := by
       rw [Int.alternating_sum_range_choose_of_ne (Nat.ne_of_gt hm), mul_zero]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [twoAssocStirlingSecond_eq_zero_of_lt_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/AssociatedStirlingSecond.lean)
 -/
 @[path]
-lemma twoAssocStirlingSecond_eq_zero_of_lt_two_mul
+private lemma twoAssocStirlingSecond_eq_zero_of_lt_two_mul
   {n k : ℕ}
 -- given
   (hnk : n < 2 * k) :
@@ -382,12 +365,10 @@ lemma twoAssocStirlingSecond_eq_zero_of_lt_two_mul
     · subst k
       exact twoAssoc_near_diagonal m (by omega)
     have hkm : k ≤ m := by omega
-    rw [twoAssocStirlingSecond_recurrence m k hk hkm,
-      ih (m + 1) (by omega) k (by omega),
-      ih m (by omega) (k - 1) (by omega)]
+    rw [twoAssocStirlingSecond_recurrence (m := m) (k := k) hk hkm,
+      ih (m + 1) (by omega) (k := k) (by omega),
+      ih m (by omega) (k := k - 1) (by omega)]
     ring
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20

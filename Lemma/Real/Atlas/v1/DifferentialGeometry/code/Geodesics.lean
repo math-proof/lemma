@@ -1,17 +1,18 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Class.v1.Atlas.DifferentialGeometry.code.Geodesics
+
+
 open MeasureTheory intervalIntegral Hypersurface Finset Geodesics
 open scoped InnerProductSpace BigOperators
 
 
-namespace Geodesics
 
 /--
 [deriv_mem_tangentSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma deriv_mem_tangentSpace
+private lemma deriv_mem_tangentSpace
   {n : ℕ}
   {M : Set (EuclideanSpace ℝ (Fin (n + 1)))}
   {γ : ℝ → EuclideanSpace ℝ (Fin (n + 1))}
@@ -24,7 +25,7 @@ lemma deriv_mem_tangentSpace
 -- imply
   deriv γ t ∈ Hypersurface.tangentSpace ψ (γ t) := by
 -- proof
-  rw [mem_tangentSpace_iff]
+  rw [mem_tangentSpace_iff (n := n)]
   obtain ⟨U, hUo, hγtU, _, hψM⟩ := hψ.exists_open_nhd
   have hγcont : Continuous γ := hsmooth.continuous
   have hPreOpen : IsOpen (γ ⁻¹' U) := hγcont.isOpen_preimage U hUo
@@ -38,20 +39,18 @@ lemma deriv_mem_tangentSpace
     simp
   have hγDiff : DifferentiableAt ℝ γ t :=
     (hsmooth.differentiable (by simp)).differentiableAt
-  have hψDiff : DifferentiableAt ℝ ψ (γ t) := hψ.differentiableAt
+  have hψDiff : DifferentiableAt ℝ ψ (γ t) := hψ.differentiableAt (n := n)
   have hchain : HasDerivAt (fun s => ψ (γ s)) (fderiv ℝ ψ (γ t) (deriv γ t)) t :=
     (hψDiff.hasFDerivAt).comp_hasDerivAt t (hγDiff.hasDerivAt)
   linarith [hchain.deriv]
 
-end Geodesics
 
-namespace Geodesics
 
 /--
 [geodesic_constant_speed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma geodesic_constant_speed
+private lemma geodesic_constant_speed
   {n : ℕ}
   {M : Set (EuclideanSpace ℝ (Fin (n + 1)))}
   {γ : ℝ → EuclideanSpace ℝ (Fin (n + 1))}
@@ -87,15 +86,13 @@ lemma geodesic_constant_speed
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
   exact ⟨‖deriv γ 0‖, fun t => h_norm_const t 0⟩
 
-end Geodesics
 
-namespace Geodesics
 
 /--
 [variationField_mem_tangentSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma variationField_mem_tangentSpace
+private lemma variationField_mem_tangentSpace
   {n : ℕ}
   {M : Set (EuclideanSpace ℝ (Fin (n + 1)))}
   {γ : ℝ → EuclideanSpace ℝ (Fin (n + 1))}
@@ -108,7 +105,7 @@ lemma variationField_mem_tangentSpace
 -- imply
   variationField V t ∈ Hypersurface.tangentSpace ψ (γ t) := by
 -- proof
-  rw [mem_tangentSpace_iff]
+  rw [mem_tangentSpace_iff (n := n)]
   obtain ⟨U, hUo, hγtU, _, hψM⟩ := hψ.exists_open_nhd
   have hΓcont : Continuous (fun s => V.Γ s t) := by
     have : (fun s => V.Γ s t) = (fun p : ℝ × ℝ => V.Γ p.1 p.2) ∘ (fun s => (s, t)) := by
@@ -132,7 +129,7 @@ lemma variationField_mem_tangentSpace
     exact (V.smooth.differentiable (by simp)).differentiableAt.comp _
       (Differentiable.prodMk differentiable_id (differentiable_const t)).differentiableAt
   have hψDiff : DifferentiableAt ℝ ψ (V.Γ 0 t) := by
-    rw [V.base t]; exact hψ.differentiableAt
+    rw [V.base t]; exact hψ.differentiableAt (n := n)
   have hchain : HasDerivAt (fun s => ψ (V.Γ s t))
     (fderiv ℝ ψ (V.Γ 0 t) (deriv (fun s => V.Γ s t) 0)) 0 :=
     (hψDiff.hasFDerivAt).comp_hasDerivAt 0 (hΓDiff.hasDerivAt)
@@ -142,15 +139,13 @@ lemma variationField_mem_tangentSpace
   change deriv (fun s => ψ (V.Γ s t)) 0 = (fderiv ℝ ψ (γ t)) (variationField V t) at this
   linarith [hderivComp, this]
 
-end Geodesics
 
-namespace Geodesics
 
 /--
 [metric_christoffel_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma metric_christoffel_identity
+private lemma metric_christoffel_identity
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -160,7 +155,7 @@ lemma metric_christoffel_identity
 -- imply
   ∑ k : Fin n, firstFundamentalForm patch x s k * ChristoffelSymbols.christoffelSymbol patch x i j k = (ChristoffelSymbols.secondPartialDeriv patch x i j) ⬝ᵥ (patch.partialDeriv x s) := by
 -- proof
-  have hG := firstFundamentalForm_posDef patch x hx
+  have hG := firstFundamentalForm_posDef hx
   have hdet : IsUnit (firstFundamentalForm patch x).det :=
     (Matrix.isUnit_iff_isUnit_det _).mp hG.isUnit
   let v : Fin n → ℝ := fun l =>
@@ -175,15 +170,13 @@ lemma metric_christoffel_identity
   simp only [Matrix.mulVec, dotProduct] at this
   exact this
 
-end Geodesics
 
-namespace Geodesics
 
 /--
 [pathLength_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma pathLength_reverse
+private lemma pathLength_reverse
   {n : ℕ}
   {M : Set (EuclideanSpace ℝ (Fin (n + 1)))}
   {p q : EuclideanSpace ℝ (Fin (n + 1))}
@@ -208,15 +201,13 @@ lemma pathLength_reverse
   rw [intervalIntegral.integral_comp_sub_left (fun t => ‖deriv γ.toFun t‖) 1]
   simp
 
-end Geodesics
 
-namespace Geodesics
 
 /--
 [geodesicDist_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma geodesicDist_self
+private lemma geodesicDist_self
   {n : ℕ}
   {M : ConnectedHypersurfaceWithPaths n}
   {p : EuclideanSpace ℝ (Fin (n + 1))}
@@ -237,15 +228,13 @@ lemma geodesicDist_self
       rw [← hγ]
       exact intervalIntegral.integral_nonneg (by norm_num) (fun t _ => norm_nonneg _)
 
-end Geodesics
 
-namespace Geodesics
 
 /--
 [geodesicDist_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma geodesicDist_comm
+private lemma geodesicDist_comm
   {n : ℕ}
   {M : Set (EuclideanSpace ℝ (Fin (n + 1)))}
   {p q : EuclideanSpace ℝ (Fin (n + 1))} :
@@ -259,15 +248,13 @@ lemma geodesicDist_comm
   exact ⟨fun ⟨γ, hγ⟩ => ⟨reversePath γ, by rw [pathLength_reverse, hγ]⟩,
     fun ⟨γ, hγ⟩ => ⟨reversePath γ, by rw [pathLength_reverse, hγ]⟩⟩
 
-end Geodesics
 
-namespace Geodesics
 
 /--
 [geodesicDist_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma geodesicDist_eq_zero_iff
+private lemma geodesicDist_eq_zero_iff
   {n : ℕ}
   {M : ConnectedHypersurfaceWithPaths n}
   {p q : EuclideanSpace ℝ (Fin (n + 1))}
@@ -298,15 +285,13 @@ lemma geodesicDist_eq_zero_iff
         _ ≤ ∫ t in (0 : ℝ)..1, ‖deriv γ.toFun t‖ := norm_integral_le_integral_norm (by norm_num)
   linarith
 
-end Geodesics
 
-namespace Geodesics
 
 /--
 [busemann_unique_geodesic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Geodesics.lean)
 -/
 @[path]
-lemma busemann_unique_geodesic
+private lemma busemann_unique_geodesic
   [MetricSpace X]
   [IsBusemannSpace X]
   {p q : X} :
@@ -329,7 +314,10 @@ lemma busemann_unique_geodesic
       rw [hγ₁q, hγ₂q, dist_self, mul_zero] at h_bus
       exact dist_le_zero.mp h_bus
 
-end Geodesics
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

@@ -8,7 +8,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 [isAffineHom_diagonal_iff_of_affine_target](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7SeparatedCriterion.lean)
 -/
 @[path]
-lemma isAffineHom_diagonal_iff_of_affine_target
+private lemma isAffineHom_diagonal_iff_of_affine_target
   {X : Scheme.{u}}
   {k : Type u}
   [Field k]
@@ -30,7 +30,7 @@ lemma isAffineHom_diagonal_iff_of_affine_target
 [prop9_separated_imp_affine_intersection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7SeparatedCriterion.lean)
 -/
 @[path]
-lemma prop9_separated_imp_affine_intersection
+private lemma prop9_separated_imp_affine_intersection
   {X : Scheme.{u}}
   {k : Type u}
   [Field k]
@@ -51,7 +51,7 @@ lemma prop9_separated_imp_affine_intersection
 [prop9_affine_diagonal_iff_affine_intersection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec7SeparatedCriterion.lean)
 -/
 @[path]
-lemma prop9_affine_diagonal_iff_affine_intersection
+private lemma prop9_affine_diagonal_iff_affine_intersection
   {X : Scheme.{u}}
   {k : Type u}
   [Field k]
@@ -59,10 +59,8 @@ lemma prop9_affine_diagonal_iff_affine_intersection
 -- imply
   IsAffineHom (pullback.diagonal f) ↔ ∀ (U V : X.Opens), IsAffineOpen U → IsAffineOpen V → IsAffineOpen (U ⊓ V) :=
 -- proof
-  isAffineHom_diagonal_iff_of_affine_target
-/-- Lec 7, Prop 9: `f : X → Spec k` is separated iff (i) intersections
-of affine opens of `X` are affine and (ii) on every such intersection
-the restrictions from each side generate the ring of sections. -/
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

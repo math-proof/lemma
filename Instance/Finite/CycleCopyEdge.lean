@@ -18,7 +18,8 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Abbrev.Combinatorics.SimpleGraph.FleischnerStrong.Part4
+public import Def.Combinatorics.SimpleGraph.FleischnerStrong.Part11
+public import Abbrev.Walk.Type.CyclicParityCompletion
 
 
 public section

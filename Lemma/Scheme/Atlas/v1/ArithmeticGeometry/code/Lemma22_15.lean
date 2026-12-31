@@ -4,13 +4,16 @@ import Def.v1.Atlas.ArithmeticGeometry.code.Lemma22_15
 open Lemma22_15
 
 
-namespace Lemma22_15
+open Lemma22_15
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [addPlace_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Lemma22_15.lean)
 -/
 @[path]
-lemma addPlace_self
+private lemma addPlace_self
   [DecidableEq Place]
   {D : Place → ℤ}
   {P : Place} :
@@ -19,15 +22,12 @@ lemma addPlace_self
 -- proof
   simp [addPlace]
 
-end Lemma22_15
-
-namespace Lemma22_15
 
 /--
 [addPlace_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Lemma22_15.lean)
 -/
 @[path]
-lemma addPlace_ne
+private lemma addPlace_ne
   [DecidableEq Place]
   {D : Place → ℤ}
   {P Q : Place}
@@ -38,15 +38,12 @@ lemma addPlace_ne
 -- proof
   simp [addPlace, Function.update_of_ne h]
 
-end Lemma22_15
-
-namespace Lemma22_15
 
 /--
 [le_addPlace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Lemma22_15.lean)
 -/
 @[path]
-lemma le_addPlace
+private lemma le_addPlace
   [DecidableEq Place]
   {D : Place → ℤ}
   {P : Place} :
@@ -56,17 +53,14 @@ lemma le_addPlace
   intro Q
   by_cases h : Q = P
   · subst h; simp [addPlace]
-  · exact le_of_eq (addPlace_ne D P Q h).symm
+  · exact le_of_eq (addPlace_ne (D := D) (P := P) (Q := Q) h).symm
 
-end Lemma22_15
-
-namespace Lemma22_15
 
 /--
 [exists_maximal_divisor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Lemma22_15.lean)
 -/
 @[path]
-lemma exists_maximal_divisor
+private lemma exists_maximal_divisor
   [DecidableEq Place]
   [Zero Ω]
   {ω : Ω}
@@ -88,18 +82,15 @@ lemma exists_maximal_divisor
   obtain ⟨P, hP⟩ := h_not_le
   push_neg at hP
   have h_in : omegaD ω (addPlace m P) := adele_decomp ω m D' P hm.prop hD' hP
-  have h_le : addPlace m P ≤ m := hm.le_of_ge h_in (le_addPlace m P)
-  exact absurd (h_le P) (by simp)
+  have h_le : addPlace m P ≤ m := hm.le_of_ge h_in (le_addPlace (D := m) (P := P))
+  exact absurd (h_le P) (by simp [addPlace])
 
-end Lemma22_15
-
-namespace Lemma22_15
 
 /--
 [unique_maximal_divisor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Lemma22_15.lean)
 -/
 @[path]
-lemma unique_maximal_divisor
+private lemma unique_maximal_divisor
   [DecidableEq Place]
   [Zero Ω]
   {ω : Ω}
@@ -113,15 +104,12 @@ lemma unique_maximal_divisor
 -- proof
   le_antisymm (h₂.2 D₁ h₁.1) (h₁.2 D₂ h₂.1)
 
-end Lemma22_15
-
-namespace Lemma22_15
 
 /--
 [exists_unique_maximal_divisor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Lemma22_15.lean)
 -/
 @[path]
-lemma exists_unique_maximal_divisor
+private lemma exists_unique_maximal_divisor
   [DecidableEq Place]
   [Zero Ω]
   {ω : Ω}
@@ -134,10 +122,8 @@ lemma exists_unique_maximal_divisor
 -- imply
   ∃! D, IsMaximalDivisorFor omegaD ω D := by
 -- proof
-  obtain ⟨D, hD⟩ := exists_maximal_divisor omegaD adele_decomp ω hω hex hfin
-  exact ⟨D, hD, fun D' hD' => unique_maximal_divisor omegaD ω hD' hD⟩
-
-end Lemma22_15
+  obtain ⟨D, hD⟩ := exists_maximal_divisor (ω := ω) omegaD adele_decomp hω hex hfin
+  exact ⟨D, hD, fun D' hD' => unique_maximal_divisor (ω := ω) omegaD hD' hD⟩
 
 
 -- created on 2026-10-23

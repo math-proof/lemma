@@ -1,6 +1,6 @@
 import Lemma.Int.Div.eq.AddFDiv___FMod
 import Lemma.Int.DivFMod.ge.Zero
-import Lemma.Int.Le.of.EqAdd.Ge_0
+import Lemma.Int.Ge.Eq_Add.Ge_0
 open Int
 
 

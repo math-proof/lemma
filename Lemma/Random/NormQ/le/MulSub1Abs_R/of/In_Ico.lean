@@ -24,7 +24,7 @@ private lemma main
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hpos : (M θ) (s t ⁻¹' {sₜ} ∩ a t ⁻¹' {aₜ}) ≠ 0) :
+  (h₂ : (M θ) (s t ⁻¹' {sₜ} ∩ a t ⁻¹' {aₜ}) ≠ 0) :
 -- imply
   let R := M.toStochasticMDP.reward_bdd.choose
   let Q (θ : Θ) (t : ℕ) (sₜ : 𝒮) (aₜ : 𝒜) : ℝ :=
@@ -65,9 +65,9 @@ private lemma main
   have hae : ∀ᵐ ω ∂(M θ)[|s t ⁻¹' {sₜ} ∩ a t ⁻¹' {aₜ}],
       ‖((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω‖ ≤ (1 - γ)⁻¹ * |R| :=
     cond_absolutelyContinuous.ae_le hbound
-  have := cond_isProbabilityMeasure (μ := M θ) hpos
+  have := cond_isProbabilityMeasure (μ := M θ) h₂
   simpa using norm_integral_le_of_norm_le_const hae
 
 
 -- created on 2026-10-06
--- updated on 2026-12-19
+-- updated on 2026-12-31

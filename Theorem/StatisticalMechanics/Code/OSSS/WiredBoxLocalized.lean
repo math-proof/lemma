@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized
 public import Theorem.StatisticalMechanics.Code.OSSS.LocalizedCrossTree
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part5
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4

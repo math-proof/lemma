@@ -22,7 +22,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace AdicCompletionAlgebra
 
-noncomputable def adicCompletionMap
+@[expose] noncomputable def adicCompletionMap
     {A : Type*} [CommRing A] [IsDedekindDomain A] [IsDomain A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
     {L : Type*} [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
@@ -33,9 +33,10 @@ noncomputable def adicCompletionMap
     (𝔮 : HeightOneSpectrum B)
     (h𝔮_over_𝔭 : 𝔭.asIdeal ≤ Ideal.comap (algebraMap A B) 𝔮.asIdeal) :
     𝔭.adicCompletion K →+* 𝔮.adicCompletion L :=
-  Completion.extensionHom
+  (Completion.extensionHom
     ((algebraMap L (𝔮.adicCompletion L)).comp
       ((algebraMap K L).comp (WithVal.equiv (𝔭.valuation K)).toRingHom))
-    (continuous_algebraMap_adicCompletion K 𝔭 𝔮 h𝔮_over_𝔭)
+    (continuous_algebraMap_adicCompletion K 𝔭 𝔮 h𝔮_over_𝔭)).comp
+    (HeightOneSpectrum.adicCompletion.equiv K 𝔭).toRingHom
 
 end AdicCompletionAlgebra

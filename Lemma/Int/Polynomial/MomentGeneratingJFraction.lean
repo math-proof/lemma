@@ -1,21 +1,20 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Algebra.Polynomial.MomentGeneratingJFraction
+
+
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
 
 /--
 [hJ0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
 -/
 @[path]
 private lemma hJ0 (α β : ℕ → ℝ) (m : ℕ) : Jcoeff α β m 0 = 1 := by
-simp [Jcoeff]
+  simp [Jcoeff]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hJsucc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -26,9 +25,7 @@ private lemma hJsucc (α β : ℕ → ℝ) (m k : ℕ) : Jcoeff α β m (k + 1) 
     β (m + 1) * ∑ i : Fin k, Jcoeff α β (m + 1) (i.val) * Jcoeff α β m (k - 1 - i.val) := by
   simp [Jcoeff]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hSS](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -60,9 +57,7 @@ private lemma hSS (α β : ℕ → ℝ) (S : ℕ → PowerSeries ℝ)
   simp only [e1, e2]
   exact mul_comm _ _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hSeq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -129,9 +124,7 @@ private lemma hSeq (α β : ℕ → ℝ) (S : ℕ → PowerSeries ℝ)
       simp only [PowerSeries.coeff_one, hne, ↓reduceIte]
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hCsmul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -141,9 +134,7 @@ private lemma hCsmul (L : Polynomial ℝ →ₗ[ℝ] ℝ) (a : ℝ) (q : Polynom
   L (Polynomial.C a * q) = a * L q := by
   rw [← Polynomial.smul_eq_C_mul, map_smul, smul_eq_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hXp0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -155,9 +146,7 @@ private lemma hXp0 (p : ℕ → Polynomial ℝ) (α : ℕ → ℝ)
   rw [h1, h0]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hXpn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -172,9 +161,7 @@ private lemma hXpn (p : ℕ → Polynomial ℝ) (α β : ℕ → ℝ)
   rw [hrec n hn]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hXk0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -190,9 +177,7 @@ private lemma hXk0 (p : ℕ → Polynomial ℝ) (α : ℕ → ℝ)
   rw [e1, hX]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hXkn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -210,9 +195,7 @@ private lemma hXkn (p : ℕ → Polynomial ℝ) (α β : ℕ → ℝ)
   rw [e1, hX n hn]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hFeq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -264,9 +247,7 @@ private lemma hFeq (L : Polynomial ℝ →ₗ[ℝ] ℝ) (p : ℕ → Polynomial 
         PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul,
         hXn n K hn, map_add, map_add, hC, hC, hF (n + 1) K, hF n K, hF (n - 1) K]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [coeff_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -281,9 +262,7 @@ private lemma coeff_step (H J : PowerSeries ℝ) (c : ℝ) (K : ℕ)
   simp only [hne, ↓reduceIte, sub_zero] at h2
   exact h2
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hPeq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -305,9 +284,7 @@ private lemma hPeq (α β : ℕ → ℝ) (S P : ℕ → PowerSeries ℝ)
   rw [hPn]
   linear_combination key
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hGeq0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -324,9 +301,7 @@ private lemma hGeq0 (α0 : ℝ) (b : ℝ) (S0 T : PowerSeries ℝ) (μ0 : ℝ)
   rw [hG0, hG1]
   linear_combination PowerSeries.C μ0 * e
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [hGeq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
@@ -352,15 +327,13 @@ private lemma hGeq (α β : ℕ → ℝ) (S : ℕ → PowerSeries ℝ) (μ0 : �
   linear_combination
     (PowerSeries.C μ0 * W m * PowerSeries.C (β (m + 1)) * PowerSeries.X ^ (m + 1)) * eP
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [moment_generating_function_as_J_fraction_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
 -/
 @[path]
-lemma moment_generating_function_as_J_fraction_general
+private lemma moment_generating_function_as_J_fraction_general
   {p : ℕ → Polynomial ℝ}
   {L : Polynomial ℝ →ₗ[ℝ] ℝ}
   {α β μ : ℕ → ℝ}
@@ -514,15 +487,13 @@ lemma moment_generating_function_as_J_fraction_general
     rw [← hF0eq, hFG0, hG0eq]
   exact ⟨S, hS0, hGfinal, fun n => (mul_comm _ _).trans (hSeq α β S hS n)⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [moment_generating_function_as_J_fraction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/MomentGeneratingJFraction.lean)
 -/
 @[path]
-lemma moment_generating_function_as_J_fraction
+private lemma moment_generating_function_as_J_fraction
   {p : ℕ → Polynomial ℝ}
   {L : Polynomial ℝ →ₗ[ℝ] ℝ}
   {α β μ : ℕ → ℝ}
@@ -551,11 +522,17 @@ lemma moment_generating_function_as_J_fraction
   have hLp : ∀ n : ℕ, 1 ≤ n → L (p n) = 0 := fun n hn => by
     simpa [h0] using horth n 0 (by omega)
   obtain ⟨S, hS0, hhead, htail⟩ :=
-    moment_generating_function_as_J_fraction_general p L α β μ h0 h1 hrec hμ hLp
+    moment_generating_function_as_J_fraction_general (p := p) (L := L) (α := α) (β := β)
+      (μ := μ) h0 h1 hrec hμ hLp
   exact ⟨S, hS0, hhead, fun n => (mul_comm _ _).trans (htail n)⟩
 
-end MetaMathlibExt
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

@@ -1,4 +1,4 @@
-import Lemma.List.EqEraseIdx.of.LeLength
+import Lemma.List.EqEraseIdx.LeLength
 import Lemma.List.GetEraseIdx.eq.Get.of.Gt.GtLength
 import Lemma.List.Get_0.dvd.ProdTake.Gt_0.GtLength_0
 open List
@@ -25,7 +25,7 @@ private lemma main
       grind
   else
     simp at h_length
-    rw [EqEraseIdx.of.LeLength h_length]
+    rw [EqEraseIdx.LeLength h_length]
     exact Get_0.dvd.ProdTake.Gt_0.GtLength_0 _ h_d
 
 

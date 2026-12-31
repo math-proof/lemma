@@ -1,7 +1,7 @@
 import Lemma.Int.EqSubAdd
 import Lemma.Hyperreal.Infinitesimal.is.InfinitesimalNeg
 import Lemma.Int.SubSub.eq.Neg
-import Lemma.Hyperreal.Eq_0.of.InfinitesimalAdd.Infinitesimal
+import Lemma.Hyperreal.Eq_0.InfinitesimalAdd.Infinitesimal
 import Lemma.Hyperreal.Infinite.is.InfiniteSquare
 import Lemma.Hyperreal.Infinite.is.InfiniteSub
 import Lemma.Hyperreal.InfinitesimalDiv.of.NotInfinite.Infinite

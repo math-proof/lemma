@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part6
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part3
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part4
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part5
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part3
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part5
@@ -555,7 +565,7 @@ theorem weighted_transShellEvent_domain_dominated
     hmargin (flc_hbdryIn_transBox (show 1 <= 2 * k by omega) x)
     hparam hpfIn hpfIn1 hpfOut hpfOut1 hq
     (A := transShellEvent d k x) (transShellEvent_increasing d k x)
-  simpa [pfIn, pfOut] using hdom
+  exact hdom
 
 end FKSharpnessWeightedDomain
 end OSSS

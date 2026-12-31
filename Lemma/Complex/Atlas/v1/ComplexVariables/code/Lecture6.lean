@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ComplexVariables.code.Lecture6.Part3
+
+
 open Lecture6
 open Complex
 
@@ -9,7 +11,7 @@ open Complex
 [circle_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma circle_nonempty
+private lemma circle_nonempty
   {C : Lecture6.Circle} :
 -- imply
   (C.toSet).Nonempty := by
@@ -22,7 +24,7 @@ lemma circle_nonempty
 [circle_exists_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma circle_exists_ne
+private lemma circle_exists_ne
   {C : Lecture6.Circle}
   {p : ℂ} :
 -- imply
@@ -54,7 +56,7 @@ lemma circle_exists_ne
 [inv_circle_line_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma inv_circle_line_re
+private lemma inv_circle_line_re
   {z p c₀ : ℂ}
 -- given
   (hcirc : Complex.normSq (z - c₀) = Complex.normSq (p - c₀))
@@ -78,7 +80,7 @@ lemma inv_circle_line_re
 [normSq_add_inv_of_re_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma normSq_add_inv_of_re_eq
+private lemma normSq_add_inv_of_re_eq
   {d w : ℂ}
 -- given
   (hw : w ≠ 0)
@@ -100,7 +102,7 @@ lemma normSq_add_inv_of_re_eq
 [invTranslation_maps_circle_through_pole_to_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma invTranslation_maps_circle_through_pole_to_line
+private lemma invTranslation_maps_circle_through_pole_to_line
   {C : Lecture6.Circle}
   {p : ℂ}
 -- given
@@ -165,7 +167,7 @@ lemma invTranslation_maps_circle_through_pole_to_line
 [invTranslation_apply_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma invTranslation_apply_eq
+private lemma invTranslation_apply_eq
   {p z : ℂ} :
 -- imply
   (invTranslation p).apply z = 1 / (z - p) := by
@@ -177,7 +179,7 @@ lemma invTranslation_apply_eq
 [invTranslation_denom_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma invTranslation_denom_eq
+private lemma invTranslation_denom_eq
   {p z : ℂ} :
 -- imply
   (invTranslation p).c * z + (invTranslation p).d = z - p := by
@@ -189,7 +191,7 @@ lemma invTranslation_denom_eq
 [key_normSq_fwd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma key_normSq_fwd
+private lemma key_normSq_fwd
   {w d : ℂ}
   {R : ℝ}
 -- given
@@ -207,7 +209,7 @@ lemma key_normSq_fwd
 [normSq_image_fwd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma normSq_image_fwd
+private lemma normSq_image_fwd
   {w d : ℂ}
   {R : ℝ}
 -- given
@@ -231,7 +233,7 @@ lemma normSq_image_fwd
 [normSq_preimage_bwd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma normSq_preimage_bwd
+private lemma normSq_preimage_bwd
   {w d : ℂ}
   {R : ℝ}
 -- given
@@ -268,7 +270,7 @@ lemma normSq_preimage_bwd
 [norm_eq_of_normSq_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma norm_eq_of_normSq_eq
+private lemma norm_eq_of_normSq_eq
   {x : ℂ}
   {r : ℝ}
 -- given
@@ -284,7 +286,7 @@ lemma norm_eq_of_normSq_eq
 [normSq_of_norm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma normSq_of_norm_eq
+private lemma normSq_of_norm_eq
   {x : ℂ}
   {r : ℝ}
 -- given
@@ -299,7 +301,7 @@ lemma normSq_of_norm_eq
 [invTranslation_maps_circle_away_from_pole_to_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma invTranslation_maps_circle_away_from_pole_to_circle
+private lemma invTranslation_maps_circle_away_from_pole_to_circle
   {C : Lecture6.Circle}
   {p : ℂ}
 -- given
@@ -361,7 +363,7 @@ lemma invTranslation_maps_circle_away_from_pole_to_circle
 [ipc_normSq_eq_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma ipc_normSq_eq_line
+private lemma ipc_normSq_eq_line
   {u v a b α' β' : ℝ}
 -- given
   (hline : α' * u + β' * v = -(a + b) * (α' ^ 2 + β' ^ 2) / 2) :
@@ -375,7 +377,7 @@ lemma ipc_normSq_eq_line
 [ipc_normSq_ratio_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma ipc_normSq_ratio_circle
+private lemma ipc_normSq_ratio_circle
   {u v a b α' β' rsq : ℝ}
 -- given
   (hcirc : u ^ 2 + v ^ 2 = rsq)
@@ -390,7 +392,7 @@ lemma ipc_normSq_ratio_circle
 [ipc_line_from_normSq_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma ipc_line_from_normSq_eq
+private lemma ipc_line_from_normSq_eq
   {u v a b α' β' : ℝ}
 -- given
   (hab : a ≠ b)
@@ -410,7 +412,7 @@ lemma ipc_line_from_normSq_eq
 [ipc_circle_normSq_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma ipc_circle_normSq_identity
+private lemma ipc_circle_normSq_identity
   {wr wi a b N2 rsq : ℝ}
 -- given
   (hnsw : a = b * (wr ^ 2 + wi ^ 2))
@@ -425,7 +427,7 @@ lemma ipc_circle_normSq_identity
 [ipc_disjoint_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma ipc_disjoint_bound
+private lemma ipc_disjoint_bound
   {α β γ : ℝ}
   {c : ℂ}
   {r : ℝ}
@@ -441,7 +443,7 @@ lemma ipc_disjoint_bound
   have hN2_ne : N2 ≠ 0 := ne_of_gt hN
   have harg : 0 ≤ (r ^ 2 * N2 - (D - γ) ^ 2) / N2 ^ 2 := by
     apply div_nonneg _ (sq_nonneg N2); linarith
-  set t := √((r ^ 2 * N2 - (D - γ) ^ 2) / N2 ^ 2)
+  set t := Real.sqrt ((r ^ 2 * N2 - (D - γ) ^ 2) / N2 ^ 2)
   have ht_sq : t ^ 2 = (r ^ 2 * N2 - (D - γ) ^ 2) / N2 ^ 2 := Real.sq_sqrt harg
   set δ := (D - γ) / N2
   set z : ℂ := ⟨c.re - δ * α - t * β, c.im - δ * β + t * α⟩
@@ -468,7 +470,7 @@ lemma ipc_disjoint_bound
 [ipc_normSq_components](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma ipc_normSq_components
+private lemma ipc_normSq_components
   {z c : ℂ}
   {t α' β' : ℝ} :
 -- imply
@@ -488,7 +490,7 @@ lemma ipc_normSq_components
 [ipc_n_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma ipc_n_ne_zero
+private lemma ipc_n_ne_zero
   {α β : ℝ}
 -- given
   (hN : 0 < α ^ 2 + β ^ 2) :
@@ -507,7 +509,7 @@ lemma ipc_n_ne_zero
 [ipc_normSq_n](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma ipc_normSq_n
+private lemma ipc_normSq_n
   {α β : ℝ} :
 -- imply
   Complex.normSq ((↑α : ℂ) + (↑β : ℂ) * Complex.I) = α ^ 2 + β ^ 2 := by
@@ -522,7 +524,7 @@ set_option maxHeartbeats 800000 in
 [inverse_points_maps_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma inverse_points_maps_circle
+private lemma inverse_points_maps_circle
   {α β γ : ℝ}
   {B₁ : Lecture6.Circle}
 -- given
@@ -551,7 +553,7 @@ lemma inverse_points_maps_circle
       ring_nf at h2 ⊢; linarith
     rw [hsq]; rw [lt_div_iff₀ hN]; linarith
   have ht_arg : 0 < δ ^ 2 - r ^ 2 / N2 := by linarith
-  set t := √(δ ^ 2 - r ^ 2 / N2)
+  set t := Real.sqrt (δ ^ 2 - r ^ 2 / N2)
   have ht_pos : 0 < t := Real.sqrt_pos_of_pos ht_arg
   have ht_sq : t ^ 2 = δ ^ 2 - r ^ 2 / N2 := Real.sq_sqrt (le_of_lt ht_arg)
   set a := δ - t; set b := δ + t
@@ -570,7 +572,7 @@ lemma inverse_points_maps_circle
     · exact div_pos ha hb
     · exact div_pos_of_neg_of_neg ha hb
   set p₁ := c - (↑a : ℂ) * n; set p₂ := c - (↑b : ℂ) * n
-  set ρ := √(a / b)
+  set ρ := Real.sqrt (a / b)
   have hp_ne : p₁ ≠ p₂ := by
     intro heq
     have h1 : (↑a : ℂ) * n = (↑b : ℂ) * n := by
@@ -691,7 +693,7 @@ lemma inverse_points_maps_circle
 [line_nondeg_of_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma line_nondeg_of_disjoint
+private lemma line_nondeg_of_disjoint
   {α β γ : ℝ}
   {B₁ : Lecture6.Circle}
 -- given
@@ -722,7 +724,7 @@ lemma line_nondeg_of_disjoint
 [moebius_line_circle_to_concentric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma moebius_line_circle_to_concentric
+private lemma moebius_line_circle_to_concentric
   {L : GeneralizedCircle}
   {B₁ : Lecture6.Circle}
 -- given
@@ -811,7 +813,7 @@ lemma moebius_line_circle_to_concentric
 [comp_denom_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma comp_denom_factor
+private lemma comp_denom_factor
   {T₁ T₂ : MoebiusTransformation}
   {z : ℂ}
 -- given
@@ -828,7 +830,7 @@ lemma comp_denom_factor
 [comp_apply_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma comp_apply_eq
+private lemma comp_apply_eq
   {T₁ T₂ : MoebiusTransformation}
   {z : ℂ}
 -- given
@@ -845,7 +847,7 @@ lemma comp_apply_eq
 [moebius_comp_maps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma moebius_comp_maps
+private lemma moebius_comp_maps
   {T₁ T₂ : MoebiusTransformation}
   {S₁ S₂ S₃ : Set ℂ}
 -- given
@@ -880,7 +882,7 @@ lemma moebius_comp_maps
 [moebiusTransformation_apply_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma moebiusTransformation_apply_injective
+private lemma moebiusTransformation_apply_injective
   {T : MoebiusTransformation}
   {z₁ z₂ : ℂ}
 -- given
@@ -902,7 +904,7 @@ lemma moebiusTransformation_apply_injective
 [moebius_preserves_nonintersecting_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma moebius_preserves_nonintersecting_line
+private lemma moebius_preserves_nonintersecting_line
   {T₁ : MoebiusTransformation}
   {A B : Lecture6.Circle}
   {L : GeneralizedCircle}
@@ -927,7 +929,7 @@ lemma moebius_preserves_nonintersecting_line
 [nonintersecting_circles_concentric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ComplexVariables/code/Lecture6.lean)
 -/
 @[path]
-lemma nonintersecting_circles_concentric
+private lemma nonintersecting_circles_concentric
   {A B : Lecture6.Circle}
 -- given
   (h : Lecture6.Circle.Nonintersecting A B) :
@@ -1016,5 +1018,11 @@ lemma nonintersecting_circles_concentric
 
 
 
+-- created on 2026-10-23
+-- updated on 2026-11-23
+
+
+-- created on 2026-10-23
+-- updated on 2026-11-23
 -- created on 2026-10-23
 -- updated on 2026-11-22

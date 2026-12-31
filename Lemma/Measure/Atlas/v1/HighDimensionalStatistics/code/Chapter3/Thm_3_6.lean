@@ -5,13 +5,16 @@ import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Remark_3_1
 open Matrix Finset BigOperators
 
 
-namespace Chapter3
+open Chapter3
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [prod_dist_factorize](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma prod_dist_factorize
+private lemma prod_dist_factorize
   {S : Type}
   [Fintype S]
   [DecidableEq S]
@@ -25,15 +28,12 @@ lemma prod_dist_factorize
     (f := fun l j => h l j)).symm
   rwa [Fintype.piFinset_univ] at this
 
-end Chapter3
-
-namespace Chapter3
 
 /--
 [product_weight_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma product_weight_sum
+private lemma product_weight_sum
   {S : Type}
   [Fintype S]
   [DecidableEq S]
@@ -50,15 +50,12 @@ lemma product_weight_sum
   rw [← Finset.prod_univ_sum (t := fun _ => Finset.univ) (f := fun _ j => w j)]
   simp only [Finset.prod_const, Finset.card_fin, hw_sum, one_pow]
 
-end Chapter3
-
-namespace Chapter3
 
 /--
 [product_marginal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma product_marginal
+private lemma product_marginal
   {S : Type}
   [Fintype S]
   [DecidableEq S]
@@ -88,15 +85,12 @@ lemma product_marginal
     intro l hl; rw [Finset.mem_erase] at hl; simp [hl.1]
   rw [Finset.prod_congr rfl this, hw_sum, Finset.prod_const_one, mul_one]
 
-end Chapter3
-
-namespace Chapter3
 
 /--
 [product_cross_marginal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma product_cross_marginal
+private lemma product_cross_marginal
   {S : Type}
   [Fintype S]
   [DecidableEq S]
@@ -140,15 +134,12 @@ lemma product_cross_marginal
     have hl2 := hl.1; have hl1 := (Finset.mem_erase.mp hl.2).1; simp [hl1, hl2]
   rw [Finset.prod_congr rfl this, hw_sum, Finset.prod_const_one, mul_one]
 
-end Chapter3
-
-namespace Chapter3
 
 /--
 [expected_sum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma expected_sum_sq
+private lemma expected_sum_sq
   {S : Type}
   [Fintype S]
   [DecidableEq S]
@@ -197,15 +188,12 @@ lemma expected_sum_sq
       have := @Nat.cast_sub ℝ _ 1 k hk; simp only [Nat.cast_one] at this; linarith
     simp_rw [h5, Finset.sum_const, Finset.card_fin, nsmul_eq_mul]; ring
 
-end Chapter3
-
-namespace Chapter3
 
 /--
 [exists_le_of_weighted_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma exists_le_of_weighted_sum
+private lemma exists_le_of_weighted_sum
   [Fintype ι]
   {w : ι → ℝ}
   {f : ι → ℝ}
@@ -234,15 +222,12 @@ lemma exists_le_of_weighted_sum
     rwa [← Finset.sum_mul] at hh
   linarith
 
-end Chapter3
-
-namespace Chapter3
 
 /--
 [product_averaging_existence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma product_averaging_existence
+private lemma product_averaging_existence
   {n : ℕ}
   {S : Type}
   [Fintype S]
@@ -337,15 +322,12 @@ lemma product_averaging_existence
       _ = B := by rw [← Finset.sum_mul, hw_sum, one_mul]
   linarith
 
-end Chapter3
-
-namespace Chapter3
 
 /--
 [maurey_sparse_approx](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma maurey_sparse_approx
+private lemma maurey_sparse_approx
   {n M : ℕ}
   {Φ : Matrix (Fin n) (Fin M) ℝ}
   {f : Fin n → ℝ}
@@ -523,15 +505,12 @@ lemma maurey_sparse_approx
       field_simp
     linarith
 
-end Chapter3
-
-namespace Chapter3
 
 /--
 [theorem_3_6_maurey](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_6.lean)
 -/
 @[path]
-lemma theorem_3_6_maurey
+private lemma theorem_3_6_maurey
   {n M : ℕ}
   {Φ : Matrix (Fin n) (Fin M) ℝ}
   {f : Fin n → ℝ}
@@ -567,8 +546,6 @@ lemma theorem_3_6_maurey
       _ ≤ MSE (Φ.mulVec θ₀) f + D ^ 2 * R ^ 2 / k := hθ'_mse
   linarith [le_ciInf (fun θ₀ : {θ : Fin M → ℝ // l1norm θ ≤ R} =>
     sub_le_iff_le_add.mpr (key θ₀))]
-
-end Chapter3
 
 
 -- created on 2026-10-23

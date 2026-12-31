@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.ArithmeticGeometry.code.AffineCurve
+
+
 open MvPolynomial Algebra
 open scoped Cardinal
 
@@ -9,7 +11,7 @@ open scoped Cardinal
 [dim_affine_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineCurve.lean)
 -/
 @[path]
-lemma dim_affine_space
+private lemma dim_affine_space
   {k : Type}
   [Field k]
   {n : ℕ} :
@@ -22,7 +24,7 @@ lemma dim_affine_space
 [quotient_eval_ker_isAlgebraic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/AffineCurve.lean)
 -/
 @[path]
-lemma quotient_eval_ker_isAlgebraic
+private lemma quotient_eval_ker_isAlgebraic
   {k : Type}
   [Field k]
   {n : ℕ}
@@ -39,7 +41,12 @@ lemma quotient_eval_ker_isAlgebraic
     show _ = (Ideal.Quotient.mk _) (MvPolynomial.C (MvPolynomial.eval p f))
     rw [Ideal.Quotient.eq]
     simp [RingHom.mem_ker, map_sub, MvPolynomial.eval_C]
-  rwa [this]
+  rw [this]
+  exact isIntegral_algebraMap
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part2
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part4
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualContour.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopRectangularDualPath.Part4
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopPlusDualRectangle.Part4
@@ -27,6 +30,7 @@ noncomputable section
   rw [ons_plusDualFaceEdgeLift, Sym2.map_mk]
   exact edge.1.out_eq
 
+open scoped Classical in
 theorem ons_plusDualFaceEdgeLift_mem_edgeFinset (n : Nat)
     (edge : {edge // edge ∈ ons_plusDualFaceEdgeSet n}) :
     ons_plusDualFaceEdgeLift n edge ∈ (ons_plusDualFaceGraph n).edgeFinset := by

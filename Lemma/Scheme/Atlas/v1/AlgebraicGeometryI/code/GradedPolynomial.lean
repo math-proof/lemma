@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.AlgebraicGeometryI.code.GradedPolynomial
+
+
 open MvPolynomial
 
 
@@ -8,7 +10,7 @@ open MvPolynomial
 [card_degree_eq_choose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma card_degree_eq_choose
+private lemma card_degree_eq_choose
   {n d : ℕ} :
 -- imply
   Fintype.card {s : Fin n →₀ ℕ | s.degree = d} = (n + d - 1).choose d := by
@@ -19,21 +21,23 @@ lemma card_degree_eq_choose
 [homogeneousSubmodule_finiteDimensional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma homogeneousSubmodule_finiteDimensional
+private lemma homogeneousSubmodule_finiteDimensional
   {k : Type*}
   [Field k]
   {n d : ℕ} :
 -- imply
   Module.Finite k (homogeneousSubmodule (Fin n) k d) := by
 -- proof
-  rwa [homogeneousSubmodule_eq_finsupp_supported]
-    (Finsupp.supportedEquivFinsupp (M := k) (R := k) {s : Fin n →₀ ℕ | s.degree = d}).symm
+  rw [homogeneousSubmodule_eq_finsupp_supported]
+  exact Module.Finite.equiv
+    (AddMonoidAlgebra.supportedEquivFinsupp (R := k) (S := k)
+      {s : Fin n →₀ ℕ | s.degree = d}).symm
 
 /--
 [homogeneousSubmodule_finrank_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma homogeneousSubmodule_finrank_eq_card
+private lemma homogeneousSubmodule_finrank_eq_card
   {k : Type*}
   [Field k]
   {n d : ℕ} :
@@ -42,15 +46,16 @@ lemma homogeneousSubmodule_finrank_eq_card
 -- proof
   rw [homogeneousSubmodule_eq_finsupp_supported]
   let S : Set (Fin n →₀ ℕ) := {s | s.degree = d}
-  show Module.finrank k ↥(Finsupp.supported k k S) = _
-  rw [LinearEquiv.finrank_eq (Finsupp.supportedEquivFinsupp (M := k) (R := k) S),
+  show Module.finrank k ↥(AddMonoidAlgebra.supported k k S) = _
+  rw [LinearEquiv.finrank_eq
+      (AddMonoidAlgebra.supportedEquivFinsupp (R := k) (S := k) S),
     Module.finrank_finsupp_self]
 
 /--
 [homogeneousSubmodule_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma homogeneousSubmodule_finrank
+private lemma homogeneousSubmodule_finrank
   {k : Type*}
   [Field k]
   {n d : ℕ} :
@@ -63,7 +68,7 @@ lemma homogeneousSubmodule_finrank
 [hilbert_fun_eq_choose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma hilbert_fun_eq_choose
+private lemma hilbert_fun_eq_choose
   {k : Type*}
   [Field k]
   {n d : ℕ} :
@@ -79,7 +84,7 @@ lemma hilbert_fun_eq_choose
 [hilbert_fun_is_polynomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma hilbert_fun_is_polynomial
+private lemma hilbert_fun_is_polynomial
   {k : Type*}
   [Field k]
   {n : ℕ} :
@@ -88,14 +93,14 @@ lemma hilbert_fun_is_polynomial
 -- proof
   refine ⟨Polynomial.preHilbertPoly ℚ n 0, ?_, Polynomial.natDegree_preHilbertPoly ℚ n 0⟩
   intro d
-  rw [hilbert_fun_eq_choose, Polynomial.preHilbertPoly_eq_choose_sub_add ℚ n (Nat.zero_le d)]
+  rw [hilbert_fun_eq_choose, Polynomial.preHilbertPoly_eq_choose_add_sub ℚ n (Nat.zero_le (d + n))]
   simp [add_comm]
 
 /--
 [hilbert_polynomial_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma hilbert_polynomial_degree
+private lemma hilbert_polynomial_degree
   {n : ℕ} :
 -- imply
   (Polynomial.preHilbertPoly ℚ n 0).natDegree = n :=
@@ -106,7 +111,7 @@ lemma hilbert_polynomial_degree
 [hilbert_polynomial_leading_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma hilbert_polynomial_leading_coeff
+private lemma hilbert_polynomial_leading_coeff
   {n : ℕ} :
 -- imply
   (Polynomial.preHilbertPoly ℚ n 0).leadingCoeff = (↑(Nat.factorial n) : ℚ)⁻¹ :=
@@ -117,7 +122,7 @@ lemma hilbert_polynomial_leading_coeff
 [hilbert_fun_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
 -/
 @[path]
-lemma hilbert_fun_mono
+private lemma hilbert_fun_mono
   {k : Type*}
   [Field k]
   {n d : ℕ} :
@@ -128,4 +133,8 @@ lemma hilbert_fun_mono
   exact Nat.choose_le_choose n (by omega)
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

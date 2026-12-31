@@ -11,16 +11,17 @@ import Mathlib.AlgebraicGeometry.AffineScheme
 import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
 import Def.v1.Atlas.AlgebraicGeometryI.code.Lec1ZariskiNullstellensatz.Part4
 import Instance.IsAffine.Spec
+
+
 open MvPolynomial AlgebraicGeometry CategoryTheory Lec1ZariskiNullstellensatz
 
 
-namespace Lec1ZariskiNullstellensatz
 
 /--
 [thm1_1_essential_nullstellensatz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
 -/
 @[path]
-lemma thm1_1_essential_nullstellensatz
+private lemma thm1_1_essential_nullstellensatz
   {k K : Type*}
   [Field k]
   [Field K]
@@ -32,15 +33,13 @@ lemma thm1_1_essential_nullstellensatz
   have : Module.Finite k K := finite_of_finite_type_of_isJacobsonRing k K
   exact Algebra.IsAlgebraic.of_finite k K
 
-end Lec1ZariskiNullstellensatz
 
-namespace Lec1ZariskiNullstellensatz
 
 /--
 [thm1_1_essential_nullstellensatz_algClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
 -/
 @[path]
-lemma thm1_1_essential_nullstellensatz_algClosed
+private lemma thm1_1_essential_nullstellensatz_algClosed
   {k K : Type*}
   [Field k]
   [IsAlgClosed k]
@@ -55,15 +54,13 @@ lemma thm1_1_essential_nullstellensatz_algClosed
   have : Algebra.IsIntegral k K := Algebra.IsAlgebraic.isIntegral
   exact IsAlgClosed.algebraMap_bijective_of_isIntegral
 
-end Lec1ZariskiNullstellensatz
 
-namespace Lec1ZariskiNullstellensatz
 
 /--
 [isZariskiClosed_iff_exists_ideal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
 -/
 @[path]
-lemma isZariskiClosed_iff_exists_ideal
+private lemma isZariskiClosed_iff_exists_ideal
   {k : Type*}
   [Field k]
   {σ : Type*}
@@ -77,15 +74,13 @@ lemma isZariskiClosed_iff_exists_ideal
   · rintro ⟨I, rfl⟩
     exact ⟨I, rfl⟩
 
-end Lec1ZariskiNullstellensatz
 
-namespace Lec1ZariskiNullstellensatz
 
 /--
 [nullstellensatz_correspondence_eq_radical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
 -/
 @[path]
-lemma nullstellensatz_correspondence_eq_radical
+private lemma nullstellensatz_correspondence_eq_radical
   {k : Type*}
   [Field k]
   [IsAlgClosed k]
@@ -97,15 +92,13 @@ lemma nullstellensatz_correspondence_eq_radical
 -- proof
   MvPolynomial.vanishingIdeal_zeroLocus_eq_radical I
 
-end Lec1ZariskiNullstellensatz
 
-namespace Lec1ZariskiNullstellensatz
 
 /--
 [nullstellensatz_radical_inverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
 -/
 @[path]
-lemma nullstellensatz_radical_inverse
+private lemma nullstellensatz_radical_inverse
   {k : Type*}
   [Field k]
   [IsAlgClosed k]
@@ -119,15 +112,13 @@ lemma nullstellensatz_radical_inverse
 -- proof
   rw [MvPolynomial.vanishingIdeal_zeroLocus_eq_radical, hI.radical]
 
-end Lec1ZariskiNullstellensatz
 
-namespace Lec1ZariskiNullstellensatz
 
 /--
 [nullstellensatz_closed_inverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
 -/
 @[path]
-lemma nullstellensatz_closed_inverse
+private lemma nullstellensatz_closed_inverse
   {k : Type*}
   [Field k]
   [IsAlgClosed k]
@@ -139,15 +130,13 @@ lemma nullstellensatz_closed_inverse
 -- proof
   rw [MvPolynomial.vanishingIdeal_zeroLocus_eq_radical (K := k) I, zeroLocus_radical_eq]
 
-end Lec1ZariskiNullstellensatz
 
-namespace Lec1ZariskiNullstellensatz
 
 /--
 [zariskiTopology_isClosed_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
 -/
 @[path]
-lemma zariskiTopology_isClosed_iff
+private lemma zariskiTopology_isClosed_iff
   {k : Type*}
   [Field k]
   {σ : Type*}
@@ -169,15 +158,13 @@ lemma zariskiTopology_isClosed_iff
     rw [compl_compl]
     exact ⟨Ideal.span S, by rw [hS, MvPolynomial.zeroLocus_span]⟩
 
-end Lec1ZariskiNullstellensatz
 
-namespace Lec1ZariskiNullstellensatz
 
 /--
 [isAffineVariety_of_finiteType](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
 -/
 @[path]
-lemma isAffineVariety_of_finiteType
+private lemma isAffineVariety_of_finiteType
   {k : Type*}
   [Field k]
   {A : Type*}
@@ -186,12 +173,12 @@ lemma isAffineVariety_of_finiteType
 -- given
   (hfin : Algebra.FiniteType k A) :
 -- imply
-  IsAffineVariety' k A where finiteType :=
+  IsAffineVariety' k A where
+  finiteType :=
 -- proof
-  hfin
-    yoneda_bijective := fun X => Equiv.bijective (affine_variety_yoneda (CommRingCat.of A) X)
+    hfin
+  yoneda_bijective := fun X => Equiv.bijective (affine_variety_yoneda (CommRingCat.of A) X)
 
-end Lec1ZariskiNullstellensatz
 
 /--
 [vanishingIdeal_isRadical](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec1ZariskiNullstellensatz.lean)
@@ -222,4 +209,8 @@ private lemma zeroLocus_radical_eq_eq
   apply Lec1ZariskiNullstellensatz.zeroLocus_radical_eq k σ I
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

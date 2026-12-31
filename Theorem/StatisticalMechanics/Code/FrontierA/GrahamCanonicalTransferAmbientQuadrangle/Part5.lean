@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferCoverageExchange.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part6
 open Finset
@@ -23,7 +25,7 @@ variable {I W : Type*} [Fintype I] [DecidableEq I]
   [Fintype W] [DecidableEq W]
 
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 500000 in
 @[simp] theorem mem_canonicalCoverageExclusiveBadQuadrangles_iff
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (p : Finset I × Finset I)

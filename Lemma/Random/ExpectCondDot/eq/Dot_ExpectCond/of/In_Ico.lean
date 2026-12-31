@@ -29,8 +29,8 @@ private lemma main
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hy : Measurable y)
-  (hpos : (M θ) (y ⁻¹' {«\sf{y}»}) ≠ 0)
+  (h₂ : Measurable y)
+  (h₃ : (M θ) (y ⁻¹' {«\sf{y}»}) ≠ 0)
   (t : ℕ) :
 -- imply
   𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | y = «\sf{y}») =
@@ -42,18 +42,18 @@ private lemma main
   have hr : Measurable (fun ω k ↦ r k ω) :=
     Measurable.of_eval (Random.Measurable.of.All_Eq.fst h₁)
   have hmap : (M θ).map y {«\sf{y}»} ≠ 0 := by
-    rwa [Measure.map_apply hy (measurableSet_singleton _)]
+    rwa [Measure.map_apply h₂ (measurableSet_singleton _)]
   have h : ∀ k, 𝔼[r : M θ](r (t + k) | y = «\sf{y}») =
       ∫ ω, r (t + k) ω ∂(M θ)[|y ⁻¹' {«\sf{y}»}] := fun k =>
-    Expectation.condEval_eq_integral hr hy (measurable_pi_apply (t + k)) hmap
+    Expectation.condEval_eq_integral hr h₂ (measurable_pi_apply (t + k)) hmap
   simp only [h]
   simp only [Expectation.asRV_process]
   have hG : Measurable (fun integ : ℕ → ℝ ↦ (γ ^ (id : ℕ → ℕ)) ⬝ᵥ integ[t:]) :=
     Measurable.tsum fun k => (measurable_pi_apply (t + k)).const_mul _
-  rw [Expectation.condEval_eq_integral hr hy hG hmap]
+  rw [Expectation.condEval_eq_integral hr h₂ hG hmap]
   show ∫ ω, ∑' k, γ ^ k * r (t + k) ω ∂(M θ)[|y ⁻¹' {«\sf{y}»}] =
     ∑' k, γ ^ k * ∫ ω, r (t + k) ω ∂(M θ)[|y ⁻¹' {«\sf{y}»}]
-  have := cond_isProbabilityMeasure (μ := M θ) hpos
+  have := cond_isProbabilityMeasure (μ := M θ) h₃
   have hae : ∀ᵐ ω ∂(M θ)[|y ⁻¹' {«\sf{y}»}], ∀ k, ‖r k ω‖ ≤ |R| := by
     apply cond_absolutelyContinuous.ae_le
     exact ae_all_iff.2 fun k =>
@@ -89,4 +89,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-19
+-- updated on 2026-12-31

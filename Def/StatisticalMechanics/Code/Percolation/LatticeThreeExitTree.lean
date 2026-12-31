@@ -21,7 +21,7 @@ namespace StatMech.Percolation
 variable {d n : ℕ}
 
 
-def threeExitGraph (inside : Fin 3 → Site d) :
+@[expose] def threeExitGraph (inside : Fin 3 → Site d) :
     SimpleGraph (ThreeExitVertex d n) where
   Adj a b := match a, b with
     | Sum.inl x, Sum.inl y => (hypercubicLattice d).Adj x.1 y.1

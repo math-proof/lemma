@@ -3,14 +3,14 @@ import Initialize.Tactic.Attr.Basic
 open NumberField
 
 
-private lemma exists_pos_forall_le {ι : Type*} (s : Finset ι) (f : ι → ℝ) (hf : ∀ i ∈ s, 0 < f i) :
-  ∃ δ : ℝ, 0 < δ ∧ ∀ i ∈ s, δ ≤ f i := by
+private lemma exists_pos_forall_le {ι : Type*} (s : Finset ι) (f : ι → ℝ) (h₀ : ∀ i ∈ s, f i > 0) :
+  ∃ δ : ℝ, δ > 0 ∧ ∀ i ∈ s, δ ≤ f i := by
   classical
   induction s using Finset.induction_on with
   | empty => exact ⟨1, one_pos, by simp⟩
   | insert a s ha ih =>
-    obtain ⟨δ, hδ, h⟩ := ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-    refine ⟨min δ (f a), lt_min hδ (hf a (Finset.mem_insert_self a s)), fun i hi => ?_⟩
+    obtain ⟨δ, hδ, h⟩ := ih (fun i hi => h₀ i (Finset.mem_insert_of_mem hi))
+    refine ⟨min δ (f a), lt_min hδ (h₀ a (Finset.mem_insert_self a s)), fun i hi => ?_⟩
     obtain rfl | hi := Finset.mem_insert.mp hi
     · exact min_le_right _ _
     · exact (min_le_left _ _).trans (h i hi)
@@ -104,7 +104,7 @@ private lemma exists_integer_lt_zero_iff_mem
   [Field K]
   [NumberField K]
   (N : Finset (K →+* ℝ)) :
-  ∃ γ : 𝓞 K, ∀ φ : K →+* ℝ, (φ (algebraMap (𝓞 K) K γ) < 0 ↔ φ ∈ N) ∧
+  ∃ γ : 𝓞 K, ∀ φ : K →+* ℝ, (0 > φ (algebraMap (𝓞 K) K γ) ↔ φ ∈ N) ∧
     φ (algebraMap (𝓞 K) K γ) ≠ 0 := by
   obtain ⟨β, hβ⟩ := exists_lt_zero_iff_mem N
   have halg : IsAlgebraic ℤ β :=
@@ -136,9 +136,9 @@ private lemma helper_main
   {K : Type*}
   [Field K]
   [NumberField K]
-  (𝔪 : Ideal (𝓞 K)) (h𝔪 : 𝔪 ≠ ⊥) (N : Finset (K →+* ℝ)) :
+  (𝔪 : Ideal (𝓞 K)) (h₁ : 𝔪 ≠ ⊥) (N : Finset (K →+* ℝ)) :
   ∃ α : 𝓞 K, α ≠ 0 ∧ α - 1 ∈ 𝔪 ∧
-    ∀ φ : K →+* ℝ, φ (algebraMap (𝓞 K) K α) < 0 ↔ φ ∈ N := by
+    ∀ φ : K →+* ℝ, 0 > φ (algebraMap (𝓞 K) K α) ↔ φ ∈ N := by
   classical
   obtain hK | hK := isEmpty_or_nonempty (K →+* ℝ)
   · exact ⟨1, one_ne_zero, by simp, fun φ => (IsEmpty.false φ).elim⟩
@@ -147,7 +147,7 @@ private lemma helper_main
   have hnmem : (n : 𝓞 K) ∈ 𝔪 := Ideal.absNorm_mem 𝔪
   have hn0 : n ≠ 0 := by
     rw [hn]
-    exact Ideal.absNorm_eq_zero_iff.not.mpr h𝔪
+    exact Ideal.absNorm_eq_zero_iff.not.mpr h₁
   have hnpos : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn0
   obtain ⟨δ, hδ, hδle⟩ := exists_pos_forall_le (Finset.univ : Finset (K →+* ℝ))
     (fun φ => (n : ℝ) * |φ (algebraMap (𝓞 K) K γ)|)
@@ -192,7 +192,7 @@ private lemma helper_main
       linarith
     ·
       intro h
-      have hneg : φ (algebraMap (𝓞 K) K γ) < 0 := (hγ φ).1.mpr h
+      have hneg : 0 > φ (algebraMap (𝓞 K) K γ) := (hγ φ).1.mpr h
       rw [abs_of_neg hneg] at hb
       have : ((M * n : ℕ) : ℝ) * φ (algebraMap (𝓞 K) K γ) < -1 := by push_cast; nlinarith
       linarith
@@ -205,13 +205,13 @@ private lemma main
   {𝔪 : Ideal (𝓞 K)}
   {N : Set (K →+* ℝ)}
 -- given
-  (h𝔪 : 𝔪 ≠ ⊥) :
+  (h₁ : 𝔪 ≠ ⊥) :
 -- imply
   ∃ α : 𝓞 K, α ≠ 0 ∧ α - 1 ∈ 𝔪 ∧
-      ∀ φ : K →+* ℝ, φ (algebraMap (𝓞 K) K α) < 0 ↔ φ ∈ N := by
+      ∀ φ : K →+* ℝ, 0 > φ (algebraMap (𝓞 K) K α) ↔ φ ∈ N := by
 -- proof
   classical
-    obtain ⟨α, h0, h1, h⟩ := helper_main 𝔪 h𝔪 (Set.toFinset N)
+    obtain ⟨α, h0, h1, h⟩ := helper_main 𝔪 h₁ (Set.toFinset N)
     exact ⟨α, h0, h1, fun φ => by rw [h φ, Set.mem_toFinset]⟩
 
 

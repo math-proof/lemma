@@ -1,17 +1,18 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.CliqueNumber.Part2
+
+
 open Finset BigOperators Filter Topology CliqueNumber
 open scoped Classical
 
 
-namespace CliqueNumber
 
 /--
 [expectedKCliques_eq_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/CliqueNumber.lean)
 -/
 @[path]
-lemma expectedKCliques_eq_div
+private lemma expectedKCliques_eq_div
   {n k : ℕ} :
 -- imply
   expectedKCliques n k = (n.choose k : ℝ) / (2 : ℝ) ^ (k.choose 2) := by
@@ -19,30 +20,26 @@ lemma expectedKCliques_eq_div
   unfold expectedKCliques
   rw [zpow_neg, zpow_natCast, div_eq_mul_inv]
 
-end CliqueNumber
 
-namespace CliqueNumber
 
 /--
 [probCliqueGe_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/CliqueNumber.lean)
 -/
 @[path]
-lemma probCliqueGe_nonneg
+private lemma probCliqueGe_nonneg
   {n k : ℕ} :
 -- imply
   0 ≤ probCliqueGe n k := by
 -- proof
   unfold probCliqueGe; positivity
 
-end CliqueNumber
 
-namespace CliqueNumber
 
 /--
 [card_eq_Iic_mul_Ici](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/CliqueNumber.lean)
 -/
 @[path]
-lemma card_eq_Iic_mul_Ici
+private lemma card_eq_Iic_mul_Ici
   [BooleanAlgebra α]
   [Fintype α]
   {a : α} :
@@ -53,15 +50,11 @@ lemma card_eq_Iic_mul_Ici
   rw [← Fintype.card_prod]
   exact Fintype.card_congr (boolAlgDecomp a)
 
-end CliqueNumber
-
-namespace CliqueNumber
 
 /--
 [card_Iic_eq_pow_edgeFinset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/CliqueNumber.lean)
 -/
-@[path]
-lemma card_Iic_eq_pow_edgeFinset
+private lemma card_Iic_eq_pow_edgeFinset
   [Fintype V]
   [DecidableEq V]
   {a : SimpleGraph V} :
@@ -69,18 +62,14 @@ lemma card_Iic_eq_pow_edgeFinset
   Fintype.card (Set.Iic a) = 2 ^ a.edgeFinset.card := by
 -- proof
   rw [Fintype.card_congr (iicEquivBoolFn a)]
-  simp [Fintype.card_bool]
-set_option maxHeartbeats 600000 in
+  simp [Fintype.card_bool, SimpleGraph.edgeFinset, Set.toFinset_card]
 
-end CliqueNumber
-
-namespace CliqueNumber
 
 /--
 [markov_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/CliqueNumber.lean)
 -/
 @[path]
-lemma markov_bound
+private lemma markov_bound
   {n k : ℕ} :
 -- imply
   probCliqueGe n k ≤ expectedKCliques n k := by
@@ -95,8 +84,9 @@ lemma markov_bound
     2 ^ (k.choose 2) ≤ n.choose k * Fintype.card (SimpleGraph (Fin n)) by
     exact_mod_cast hnat
   let completeOn (s : Finset (Fin n)) : SimpleGraph (Fin n) :=
-    ⟨fun u v => u ∈ s ∧ v ∈ s ∧ u ≠ v,
-      fun _ _ ⟨hu, hv, huv⟩ => ⟨hv, hu, huv.symm⟩, ⟨fun _ h => h.2.2 rfl⟩⟩
+    { Adj := fun u v => u ∈ s ∧ v ∈ s ∧ u ≠ v
+      symm := ⟨fun _ _ ⟨hu, hv, huv⟩ => ⟨hv, hu, huv.symm⟩⟩
+      loopless := ⟨fun _ h => h.2.2 rfl⟩ }
   have hunion : (Finset.univ.filter (fun G : SimpleGraph (Fin n) => ¬G.CliqueFree k)).card ≤
     ∑ s ∈ (Finset.univ : Finset (Fin n)).powersetCard k,
       (Finset.univ.filter (fun G : SimpleGraph (Fin n) => completeOn s ≤ G)).card := by
@@ -122,9 +112,10 @@ lemma markov_bound
       exact Fintype.card_congr (Equiv.subtypeEquivRight (by
         intro G; simp [Finset.mem_filter, Set.mem_Ici]))
     rw [hfilt_eq]
-    have hdecomp := card_eq_Iic_mul_Ici (completeOn s)
-    have hIic := card_Iic_eq_pow_edgeFinset (completeOn s)
-    calc Fintype.card (Set.Ici (completeOn s)) * 2 ^ k.choose 2
+    have hdecomp := card_eq_Iic_mul_Ici (a := completeOn s)
+    have hIic := card_Iic_eq_pow_edgeFinset (a := completeOn s)
+    calc
+      Fintype.card (Set.Ici (completeOn s)) * 2 ^ k.choose 2
       ≤ Fintype.card (Set.Ici (completeOn s)) * Fintype.card (Set.Iic (completeOn s)) := by
         apply Nat.mul_le_mul_left
         rw [hIic]
@@ -163,15 +154,13 @@ lemma markov_bound
     _ = n.choose k * Fintype.card (SimpleGraph (Fin n)) := by
       congr 1; rw [Finset.card_powersetCard]; simp [Fintype.card_fin]
 
-end CliqueNumber
 
-namespace CliqueNumber
 
 /--
 [clique_number_first_moment_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/CliqueNumber.lean)
 -/
 @[path]
-lemma clique_number_first_moment_bound
+private lemma clique_number_first_moment_bound
   {k : ℕ → ℕ}
 -- given
   (hf : Tendsto (fun n => expectedKCliques n (k n)) atTop (𝓝 0)) :
@@ -179,12 +168,12 @@ lemma clique_number_first_moment_bound
   Tendsto (fun n => probCliqueGe n (k n)) atTop (𝓝 0) :=
 -- proof
   tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hf
-    (fun n => probCliqueGe_nonneg n (k n)) (fun n => markov_bound n (k n))
-/-- Second moment direction (Theorem 4.4.2): if the expected number of $k(n)$-cliques
+    (fun n => probCliqueGe_nonneg (n := n) (k := k n))
+    (fun n => markov_bound (n := n) (k := k n))
+/- Second moment direction (Theorem 4.4.2): if the expected number of $k(n)$-cliques
   tends to infinity, then $G(n, 1/2)$ contains a $k(n)$-clique with probability tending
   to $1$. -/
 
-end CliqueNumber
 
 /--
 [ba_sup_inf_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/CliqueNumber.lean)
@@ -217,4 +206,8 @@ private lemma ba_sup_inf_compl_eq
   apply CliqueNumber.ba_sup_inf_compl hH hK
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

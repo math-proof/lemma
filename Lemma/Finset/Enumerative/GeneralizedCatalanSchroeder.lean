@@ -1,15 +1,16 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+
+
 open scoped BigOperators
 
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_coeff_square](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
-private lemma generalizedCatalanSchroeder_coeff_square {R : Type} [CommRing R]
+private lemma generalizedCatalanSchroeder_coeff_square {R : Type*} [CommRing R]
   (a : ℕ → R) (ha0 : a 0 = 1) (n : ℕ) :
   PowerSeries.coeff (n + 1) ((PowerSeries.mk a - 1) ^ 2) =
     ∑ k ∈ Finset.range n, a (k + 1) * a (n - k) := by
@@ -26,15 +27,13 @@ private lemma generalizedCatalanSchroeder_coeff_square {R : Type} [CommRing R]
     omega
   simp [PowerSeries.coeff_one, hnk]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_recurrence_functionalEquation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
-lemma generalizedCatalanSchroeder_recurrence_functionalEquation
+private lemma generalizedCatalanSchroeder_recurrence_functionalEquation
   [CommRing R]
   {s t p : R}
   {a : ℕ → R}
@@ -85,16 +84,14 @@ lemma generalizedCatalanSchroeder_recurrence_functionalEquation
         PowerSeries.C t * PowerSeries.X * (PowerSeries.mk a - 1) ^ 2 := by
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_catalan_equation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
 private lemma generalizedCatalanSchroeder_catalan_equation
-  (R : Type) [CommRing R] :
+  (R : Type*) [CommRing R] :
   PowerSeries.mk (fun n => (catalan n : R)) =
     1 + PowerSeries.X * PowerSeries.mk (fun n => (catalan n : R)) ^ 2 := by
   let castHom : ℕ →+* R := Nat.castRingHom R
@@ -111,16 +108,14 @@ private lemma generalizedCatalanSchroeder_catalan_equation
       PowerSeries.mk (fun n => (catalan n : R)) ^ 2 * PowerSeries.X + 1 := h.symm
     _ = 1 + PowerSeries.X * PowerSeries.mk (fun n => (catalan n : R)) ^ 2 := by ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_constantCoeff_f](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
 private lemma generalizedCatalanSchroeder_constantCoeff_f
-  {R : Type} [CommRing R] (s t p : R) (f : PowerSeries R)
+  {R : Type*} [CommRing R] (s t p : R) (f : PowerSeries R)
   (hf : (1 - PowerSeries.C (s - 2 * t) * PowerSeries.X) ^ 2 * f =
     PowerSeries.C t * PowerSeries.X *
       (1 + PowerSeries.C (p - s + t) * PowerSeries.X)) :
@@ -128,16 +123,14 @@ private lemma generalizedCatalanSchroeder_constantCoeff_f
   have h := congrArg (PowerSeries.constantCoeff (R := R)) hf
   simpa using h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_subst_catalan_equation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
 private lemma generalizedCatalanSchroeder_subst_catalan_equation
-  {R : Type} [CommRing R] (f : PowerSeries R)
+  {R : Type*} [CommRing R] (f : PowerSeries R)
   (hf0 : PowerSeries.constantCoeff f = 0) :
   PowerSeries.subst f (PowerSeries.mk (fun n => (catalan n : R))) =
     1 + f * PowerSeries.subst f (PowerSeries.mk (fun n => (catalan n : R))) ^ 2 := by
@@ -148,16 +141,14 @@ private lemma generalizedCatalanSchroeder_subst_catalan_equation
     congrArg (PowerSeries.substAlgHom hs)
       (generalizedCatalanSchroeder_catalan_equation R)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_key_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
 private lemma generalizedCatalanSchroeder_key_identity
-  {R : Type} [CommRing R] (s t p : R) (g f y : PowerSeries R)
+  {R : Type*} [CommRing R] (s t p : R) (g f y : PowerSeries R)
   (hg : (1 - PowerSeries.C (s - 2 * t) * PowerSeries.X) * g =
     1 + PowerSeries.C (p - s + t) * PowerSeries.X)
   (hf : (1 - PowerSeries.C (s - 2 * t) * PowerSeries.X) ^ 2 * f =
@@ -190,16 +181,14 @@ private lemma generalizedCatalanSchroeder_key_identity
       rw [hy']
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_candidate_functionalEquation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
 private lemma generalizedCatalanSchroeder_candidate_functionalEquation
-  {R : Type} [CommRing R] (s t p : R) (g y : PowerSeries R)
+  {R : Type*} [CommRing R] (s t p : R) (g y : PowerSeries R)
   (hg : (1 - PowerSeries.C (s - 2 * t) * PowerSeries.X) * g =
     1 + PowerSeries.C (p - s + t) * PowerSeries.X)
   (hkey : PowerSeries.C t * PowerSeries.X * (g * y) ^ 2 =
@@ -211,16 +200,14 @@ private lemma generalizedCatalanSchroeder_candidate_functionalEquation
   simp only [map_sub, map_add, map_mul, map_ofNat] at hg hkey ⊢
   linear_combination y * hg - hkey
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_coeff_square_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
 private lemma generalizedCatalanSchroeder_coeff_square_eq
-  {R : Type} [CommRing R] {B B' : PowerSeries R} (n : ℕ)
+  {R : Type*} [CommRing R] {B B' : PowerSeries R} (n : ℕ)
   (h : ∀ k, k ≤ n → PowerSeries.coeff k B = PowerSeries.coeff k B') :
   PowerSeries.coeff n (B ^ 2) = PowerSeries.coeff n (B' ^ 2) := by
   rw [pow_two, pow_two, PowerSeries.coeff_mul, PowerSeries.coeff_mul]
@@ -230,16 +217,14 @@ private lemma generalizedCatalanSchroeder_coeff_square_eq
     Finset.HasAntidiagonal.mem_antidiagonal.mp hij
   rw [h ij.1 (by omega), h ij.2 (by omega)]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [generalizedCatalanSchroeder_functionalEquation_unique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
 private lemma generalizedCatalanSchroeder_functionalEquation_unique
-  {R : Type} [CommRing R] (s t p : R) (B B' : PowerSeries R)
+  {R : Type*} [CommRing R] (s t p : R) (B B' : PowerSeries R)
   (hB : B = PowerSeries.C p * PowerSeries.X +
     PowerSeries.C s * PowerSeries.X * B + PowerSeries.C t * PowerSeries.X * B ^ 2)
   (hB' : B' = PowerSeries.C p * PowerSeries.X +
@@ -289,15 +274,15 @@ private lemma generalizedCatalanSchroeder_functionalEquation_unique
         generalizedCatalanSchroeder_coeff_square_eq n fun k hk => ih k (by omega)
       rw [eB, eB', hprev, hsq]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
+
+set_option maxHeartbeats 800000
 
 /--
 [generalizedCatalanSchroeder_generatingFunction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/GeneralizedCatalanSchroeder.lean)
 -/
 @[path]
-lemma generalizedCatalanSchroeder_generatingFunction
+private lemma generalizedCatalanSchroeder_generatingFunction
   [CommRing R]
   {s t p : R}
   {a : ℕ → R}
@@ -313,7 +298,7 @@ lemma generalizedCatalanSchroeder_generatingFunction
 -- proof
   let y := PowerSeries.subst f (PowerSeries.mk (fun n => (catalan n : R)))
   have hA := generalizedCatalanSchroeder_recurrence_functionalEquation
-    R s t p a ha0 ha1 hrec
+    (s := s) (t := t) (p := p) (a := a) ha0 ha1 hrec
   have hf0 : PowerSeries.constantCoeff f = 0 :=
     generalizedCatalanSchroeder_constantCoeff_f s t p f hf
   have hy : y = 1 + f * y ^ 2 := by
@@ -332,8 +317,13 @@ lemma generalizedCatalanSchroeder_generatingFunction
   change PowerSeries.mk a = g * y
   linear_combination hsame
 
-end MetaMathlibExt
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

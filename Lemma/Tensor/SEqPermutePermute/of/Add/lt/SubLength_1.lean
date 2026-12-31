@@ -4,8 +4,8 @@ import Lemma.List.DropTakePermute.eq.ListGet.of.GtLength_Add
 import Lemma.List.EqPermutePermute.of.In_Ioo_Length
 import Lemma.List.ProdDrop.eq.MulProdS
 import Lemma.List.ProdPermute.eq.Prod
-import Lemma.List.ProdTakeDrop.eq.Get.of.GtLength
-import Lemma.List.ProdTakeDrop.eq.MulProdTakeDrop.of.GtLength
+import Lemma.List.ProdTakeDrop.eq.Get.GtLength
+import Lemma.List.ProdTake_Add_1.eq.MulProdTakeDrop_Add_1_Get.GtLength
 import Lemma.List.TakeDropTakePermute.eq.TakeDrop.of.GtLength_Add
 import Lemma.List.TakePermute.eq.Take
 import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
@@ -236,7 +236,7 @@ private lemma main
                       simp [EqMin.of.Le (show d + 1 ≤ s.length - i by omega)] at h_qₓ_div h_rₓ_mod
                       rw [EqMod.of.Lt (show 1 < d + 1 by omega)] at h_qₓ_div h_rₓ_mod
                       simp [TakeTake.eq.Take.of.Ge (show d + 1 ≥ 1 by omega)] at h_qₓ_div h_rₓ_mod
-                      simp [ProdTakeDrop.eq.Get.of.GtLength h_i] at h_qₓ_div h_rₓ_mod
+                      simp [ProdTakeDrop.eq.Get.GtLength h_i] at h_qₓ_div h_rₓ_mod
                       simp [h_qₑ_div] at h_qₓ_div h_rₓ_mod
                       simp [Add_Add.eq.AddAdd] at h_qₓ_div h_rₓ_mod
                       simp [h_qₓ_div, h_rₓ_mod]

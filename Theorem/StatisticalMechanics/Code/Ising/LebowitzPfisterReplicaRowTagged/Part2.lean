@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFourFunctions
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part2
 open Finset
@@ -354,7 +358,8 @@ theorem lpReplicaCollision_rightSources
             (fun e => b (lpReplicaCurrentEdgeReflect G sites e)))
           (lpReplicaReflectCopies G sites b T) := by
           symm
-          exact randomCurrent_sources_map_embedding _ _ _
+          exact randomCurrent_sources_map_embedding _ _
+            (lpReplicaReflectCopyEquiv G sites b).toEmbedding
             (lpReplicaReflectCopyEquiv_ends G sites b) T
       _ = (RandomCurrent.sources
           (endsM (lpReplicaCurrentGraph G sites) b) T).map

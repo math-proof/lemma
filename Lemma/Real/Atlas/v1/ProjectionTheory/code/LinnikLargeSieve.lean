@@ -4,13 +4,16 @@ import Def.v1.Atlas.ProjectionTheory.code.LinnikLargeSieve
 open Finset Complex LinnikLargeSieve
 
 
-namespace LinnikLargeSieve
+open LinnikLargeSieve
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [fareySet_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/LinnikLargeSieve.lean)
 -/
 @[path]
-lemma fareySet_range
+private lemma fareySet_range
   {M : ℕ} :
 -- imply
   ∀ x ∈ fareySet M, 0 ≤ x ∧ x < 1 := by
@@ -26,15 +29,12 @@ lemma fareySet_range
   · rw [div_lt_one hp_pos]
     exact_mod_cast Nat.lt_of_le_of_lt hα_hi (Nat.sub_lt hp_prime.pos Nat.one_pos)
 
-end LinnikLargeSieve
-
-namespace LinnikLargeSieve
 
 /--
 [fareySet_separated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/LinnikLargeSieve.lean)
 -/
 @[path]
-lemma fareySet_separated
+private lemma fareySet_separated
   {M : ℕ} :
 -- imply
   ∀ x ∈ fareySet M, ∀ y ∈ fareySet M, x ≠ y → (1 : ℝ) / (M ^ 2 : ℝ) ≤ |x - y| := by
@@ -76,15 +76,12 @@ lemma fareySet_separated
     _ = 1 * (M : ℝ) ^ 2 := (one_mul _).symm
     _ ≤ |((α₁ : ℝ) * (p₂ : ℝ) - (α₂ : ℝ) * (p₁ : ℝ))| * (M : ℝ) ^ 2 := by gcongr
 
-end LinnikLargeSieve
-
-namespace LinnikLargeSieve
 
 /--
 [fareySet_pairwiseDisjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/LinnikLargeSieve.lean)
 -/
 @[path]
-lemma fareySet_pairwiseDisjoint
+private lemma fareySet_pairwiseDisjoint
   {M : ℕ} :
 -- imply
   (↑(primesInRange M) : Set ℕ).PairwiseDisjoint fun p => (Finset.Icc 1 (p - 1)).image fun (α : ℕ) => (α : ℝ) / (p : ℝ) := by
@@ -116,22 +113,19 @@ lemma fareySet_pairwiseDisjoint
       · exact hne rfl
   exact absurd (Nat.le_of_dvd (by omega) hdvd) (by omega)
 
-end LinnikLargeSieve
-
-namespace LinnikLargeSieve
 
 /--
 [sum_over_fareySet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/LinnikLargeSieve.lean)
 -/
 @[path]
-lemma sum_over_fareySet
+private lemma sum_over_fareySet
   {M : ℕ}
   {g : ℝ → ℝ} :
 -- imply
   ∑ ξ ∈ fareySet M, g ξ = ∑ p ∈ primesInRange M, ∑ α ∈ Finset.Icc 1 (p - 1), g ((↑α : ℝ) / (↑p : ℝ)) := by
 -- proof
   unfold fareySet
-  rw [Finset.sum_biUnion (fareySet_pairwiseDisjoint M)]
+  rw [Finset.sum_biUnion (fareySet_pairwiseDisjoint (M := M))]
   congr 1; ext p
   apply Finset.sum_image
   intro α₁ hα₁ α₂ _ heq
@@ -141,8 +135,6 @@ lemma sum_over_fareySet
 -- Reduction step: there exists a `1/M^2`-separated set `S ⊆ [0, 1)` (namely the Farey set
 -- `Q_M`) such that
 -- `linnikLHS N M f ≤ (2/M) ∑_{ξ ∈ S} |\widehat{f_H}(ξ)|²`.
-end LinnikLargeSieve
-
 
 
 -- created on 2026-10-23

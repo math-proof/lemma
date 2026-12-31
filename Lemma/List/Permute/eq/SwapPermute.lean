@@ -1,8 +1,8 @@
 import Lemma.List.LengthSwap.eq.Length
 import Lemma.Bool.Eq.is.Eq.Eq
 import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
-import Lemma.List.EqSwap.of.LeLength
-import Lemma.List.Permute.of.Add.ge.SubLength_1
+import Lemma.List.EqSwap.LeLength
+import Lemma.List.Permute.Ge_SubLength_1
 import Lemma.List.GetPermute.eq.Ite.of.GtLength.GtLength
 open List Bool Nat
 
@@ -18,9 +18,9 @@ private lemma main
 -- proof
   have h_length := LengthSwap.eq.Length (s.permute i d) (i + d) (i + d + 1)
   if h : i + d + 1 ≥ s.length then
-    rw [EqSwap.of.LeLength (by simpa)]
-    rw [Permute.of.Add.ge.SubLength_1]
-    rw [Permute.of.Add.ge.SubLength_1.int]
+    rw [EqSwap.LeLength (by simpa)]
+    rw [Permute.Ge_SubLength_1]
+    rw [Permute.Ge_SubLength_1.int]
     repeat grind
   else
     simp at h

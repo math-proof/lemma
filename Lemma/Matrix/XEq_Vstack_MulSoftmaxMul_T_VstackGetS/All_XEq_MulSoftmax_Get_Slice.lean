@@ -124,50 +124,13 @@ private lemma append_step
     simp only [Matrix.vstack, Matrix.of_apply, dite_eq_right hi]
     exact XEq.of.Eq rfl
 
-/-- The factor `/ √(d_z : ℝ*)` is omitted because it can be absorbed into `Q`. -/
-@[path]
-private lemma main
-  {l n d_z : ℕ}
-  {Z : (n : ℕ) → ℝ ^ (n × d_z)}
-  {Q K V : ℕ → Fin d_z → ℝ}
--- given
-  (h : ∀ n,
-    (Z n : ℝ* ^ (n × d_z)) ≈
-      (((Q[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) * ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))ᵀ + ((𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))) :
--- imply
-  (Z (n + 1) : ℝ* ^ (n + 1 × d_z)) ≈
-    (Z n : ℝ* ^ (n × d_z)).vstack
-      (((Q[n] : ℝ* ^ (1 × d_z)) * (Matrix.vstack
-        ((K[n - l:n] :
-              ℝ ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z)) :
-            ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
-        (K[n] : ℝ* ^ (1 × d_z)))ᵀ).softmax * Matrix.vstack
-        ((V[n - l:n] :
-              ℝ ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z)) :
-            ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
-        (V[n] : ℝ* ^ (1 × d_z))) := by
--- proof
-  let lift (X : ℕ → Fin d_z → ℝ) (i : ℕ) (b : Fin d_z) := (X i b : ℝ*)
-  let R (k : ℕ) : ℝ* ^ (k × d_z) := [i < k]
-    (lift Q i ᵥ* ((lift K)[((i : ℕ) - l : ℕ):(i : ℕ) + 1] : ℝ* ^ (_ × d_z))ᵀ).softmax ᵥ* ((lift V)[((i : ℕ) - l : ℕ):(i : ℕ) + 1] : ℝ* ^ (_ × d_z))
-  have hR (k : ℕ) : (Z k : ℝ* ^ (k × d_z)) ≈ R k := masked_rows (l := l) (Z := Z) (Q := Q) (K := K) (V := V) (k := k) (h k)
-  refine append_step (hR n) (hR (n + 1))
-    (Eq_Vstack_VecMulSoftmaxVecMul_T_VstackGetS.All_Eq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
-      (n := n) (l := l) (Z := R) (Q := lift Q) (K := lift K) (V := lift V) (fun _ => rfl)) ?_
-  ext i a
-  let cache (X : ℕ → Fin d_z → ℝ) (s : ℕ) :=
-    ((lift X)[s:n] : ℝ* ^ (_ × d_z)).vstack ((lift X)[n] : Fin 1 → Fin d_z → ℝ*)
-  let row (s : ℕ) := ((lift Q n ᵥ* (cache K s)ᵀ).softmax ᵥ* cache V s) a
-  change row (n - l) = row ((n : ℤ) - l).toNat
-  exact congrArg row (by omega)
-
 /--
 Full-context causal attention keeps every past key and value. Appending a token
 leaves earlier outputs unchanged and adds one row computed from the new query
 and the updated KV cache. The query absorbs the inverse square root scale.
 -/
 @[path]
-private lemma full_context
+private lemma main
   {n d_z : ℕ}
   {Z : (n : ℕ) → ℝ ^ (n × d_z)}
   {Q K V : ℕ → Fin d_z → ℝ}
@@ -201,6 +164,46 @@ private lemma full_context
   exact append_step (hR n) (hR (n + 1))
     (Eq_Vstack_VecMulSoftmaxVecMul_T_VstackGetS.All_Eq_Stack_VecMulSoftmaxVecMul_T_Get_SliceAdd_1
       (n := n) (Z := R) (Q := lift Q) (K := lift K) (V := lift V) (fun _ => rfl)) rfl
+
+/--
+Sliding-window causal attention retains up to l previous keys and values
+and appends the current pair. The query includes the attention scale.
+-/
+@[path]
+private lemma slide_window
+  {l n d_z : ℕ}
+  {Z : (n : ℕ) → ℝ ^ (n × d_z)}
+  {Q K V : ℕ → Fin d_z → ℝ}
+-- given
+  (h : ∀ n,
+    (Z n : ℝ* ^ (n × d_z)) ≈
+      (((Q[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) * ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))ᵀ + ((𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))) :
+-- imply
+  (Z (n + 1) : ℝ* ^ (n + 1 × d_z)) ≈
+    (Z n : ℝ* ^ (n × d_z)).vstack
+      (((Q[n] : ℝ* ^ (1 × d_z)) * (Matrix.vstack
+        ((K[n - l:n] :
+              ℝ ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z)) :
+            ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
+        (K[n] : ℝ* ^ (1 × d_z)))ᵀ).softmax * Matrix.vstack
+        ((V[n - l:n] :
+              ℝ ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z)) :
+            ℝ* ^ ((n : ℤ).toNat - ((n : ℤ) - (l : ℤ)).toNat × d_z))
+        (V[n] : ℝ* ^ (1 × d_z))) := by
+-- proof
+  let lift (X : ℕ → Fin d_z → ℝ) (i : ℕ) (b : Fin d_z) := (X i b : ℝ*)
+  let R (k : ℕ) : ℝ* ^ (k × d_z) := [i < k]
+    (lift Q i ᵥ* ((lift K)[((i : ℕ) - l : ℕ):(i : ℕ) + 1] : ℝ* ^ (_ × d_z))ᵀ).softmax ᵥ* ((lift V)[((i : ℕ) - l : ℕ):(i : ℕ) + 1] : ℝ* ^ (_ × d_z))
+  have hR (k : ℕ) : (Z k : ℝ* ^ (k × d_z)) ≈ R k := masked_rows (l := l) (Z := Z) (Q := Q) (K := K) (V := V) (k := k) (h k)
+  refine append_step (hR n) (hR (n + 1))
+    (Eq_Vstack_VecMulSoftmaxVecMul_T_VstackGetS.All_Eq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1
+      (n := n) (l := l) (Z := R) (Q := lift Q) (K := lift K) (V := lift V) (fun _ => rfl)) ?_
+  ext i a
+  let cache (X : ℕ → Fin d_z → ℝ) (s : ℕ) :=
+    ((lift X)[s:n] : ℝ* ^ (_ × d_z)).vstack ((lift X)[n] : Fin 1 → Fin d_z → ℝ*)
+  let row (s : ℕ) := ((lift Q n ᵥ* (cache K s)ᵀ).softmax ᵥ* cache V s) a
+  change row (n - l) = row ((n : ℤ) - l).toNat
+  exact congrArg row (by omega)
 
 
 -- created on 2024-02-28

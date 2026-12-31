@@ -1,12 +1,12 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.GetPermute__Neg.eq.Get
 import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
-import Lemma.List.Permute__Neg.eq.Rotate_SubLength_1.of.GtLength_0
-import Lemma.List.Prod.eq.Mul_ProdDropLast.of.GtLength_0
-import Lemma.List.ProdDrop.eq.Get.of.GtLength_0
-import Lemma.List.ProdDropTake.eq.Get.of.GtLength
+import Lemma.List.Permute.eq.Rotate_SubLength_1.GtLength_0
+import Lemma.List.Prod.eq.MulGet_SubLength_1ProdDropLast.GtLength_0
+import Lemma.List.ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0
+import Lemma.List.ProdDropTake_Add_1.eq.Get.GtLength
 import Lemma.List.ProdPermute.eq.Prod
-import Lemma.List.ProdRotate.eq.MulProdS.of.GtLength
+import Lemma.List.ProdRotate.eq.MulProdS.GtLength
 import Lemma.List.TailPermute__Neg.eq.EraseIdx
 import Lemma.Nat.Div.eq.Zero.of.Lt
 import Lemma.Nat.DivAddMul.eq.Add_Div.of.Gt_0
@@ -117,10 +117,10 @@ private lemma main
               simp only [h_toNat]
               simp [h_d_succ]
               simp [h_end]
-              rw [ProdRotate.eq.MulProdS.of.GtLength (by omega)]
+              rw [ProdRotate.eq.MulProdS.GtLength (by omega)]
               rw [DropLast.eq.Take_SubLength_1]
               apply AddMul.lt.Mul.of.Lt.Lt _ h_t
-              rw [ProdDrop.eq.Get.of.GtLength_0 (by omega)]
+              rw [ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
               grind
             let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
             have h_q' := q'.isLt
@@ -143,12 +143,12 @@ private lemma main
               simp [EqMod_1'0] at h_r_mod
               simp [h_q_div, h_r_mod]
               simp [h_end] at ⊢ h_q'_div h_r'_mod
-              rw [ProdDrop.eq.Get.of.GtLength_0 (by omega)]
+              rw [ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
               simp [h_rₐ_mod]
               simp [ProdRotate.eq.Prod] at h_q'_div h_r'_mod
               rw [Take_SubLength_1.eq.DropLast] at ⊢ h_t h_qₐ_div
               have h_lt : ↑i * s.dropLast.prod + ↑t < s.prod := by
-                rw [Prod.eq.Mul_ProdDropLast.of.GtLength_0 (s := s) (by omega)]
+                rw [Prod.eq.MulGet_SubLength_1ProdDropLast.GtLength_0 (s := s) (by omega)]
                 apply AddMul.lt.Mul.of.Lt.Lt (by grind) h_t
               rw [EqMod.of.Lt h_lt] at h_r'_mod
               simp [h_q'_div, h_r'_mod]
@@ -211,7 +211,7 @@ private lemma main
                 simp at ⊢ h_qₑ_div h_rₑ_mod
                 apply congrArg
                 simp [h_qₐ]
-                rw [ProdDropTake.eq.Get.of.GtLength (by omega)]
+                rw [ProdDropTake_Add_1.eq.Get.GtLength (by omega)]
                 rw [TakeTake.eq.Take.of.Ge (by omega), ← h_qₐrₐ] at h_qₑ_div h_rₑ_mod
                 rw [ProdEraseIdx.eq.MulProdS, Mul_Mul.eq.MulMul] at h_q'_div h_r'_mod
                 rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_q'_div
@@ -334,7 +334,7 @@ private lemma ndarray
       simp only [Fin.val_cast]
       exact h_qr
     have hq_lt : q.val * s[d] + i.val < (s.take (d + 1)).prod :=
-      (AddMul.lt.Mul ⟨q.val, h_q⟩ i).trans_eq (ProdTake.eq.MulProdTake.of.GtLength d.isLt).symm
+      (AddMul.lt.Mul ⟨q.val, h_q⟩ i).trans_eq (ProdTake_Add_1.eq.MulProdTake.GtLength d.isLt).symm
     have h_getslice : (Function.getSliceFin (Function.splitAt X.data (d + 1)) slice) q =
         (Function.splitAt X.data (d + 1)) ⟨q.val * s[d] + i.val, hq_lt⟩ := by
       have h := GetGetSlice.eq.Get.of.GtGet.GtLength.fun (d := d) (s := s) (j := i.val) d.isLt i.isLt
@@ -401,10 +401,10 @@ private lemma ndarray
         simp only [h_toNat]
         simp [h_d_succ]
         simp [h_end]
-        rw [ProdRotate.eq.MulProdS.of.GtLength (by omega)]
+        rw [ProdRotate.eq.MulProdS.GtLength (by omega)]
         rw [DropLast.eq.Take_SubLength_1]
         apply AddMul.lt.Mul.of.Lt.Lt _ h_t
-        rw [ProdDrop.eq.Get.of.GtLength_0 (by omega)]
+        rw [ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
         grind
       let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
       have h_q' := q'.isLt
@@ -436,12 +436,12 @@ private lemma ndarray
       simp [EqMod_1'0] at h_r_mod
       simp [h_q_div, h_r_mod]
       simp [h_end] at ⊢ h_q'_div h_r'_mod
-      rw [ProdDrop.eq.Get.of.GtLength_0 (by omega)]
+      rw [ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0 (by omega)]
       simp [h_rₐ_mod]
       simp [ProdRotate.eq.Prod] at h_q'_div h_r'_mod
       rw [Take_SubLength_1.eq.DropLast] at ⊢ h_t h_qₐ_div
       have h_lt2 : i.val * s.dropLast.prod + t.val < s.prod := by
-        rw [Prod.eq.Mul_ProdDropLast.of.GtLength_0 (s := s) (by omega)]
+        rw [Prod.eq.MulGet_SubLength_1ProdDropLast.GtLength_0 (s := s) (by omega)]
         apply AddMul.lt.Mul.of.Lt.Lt (by grind) h_t
       rw [EqMod.of.Lt h_lt2] at h_r'_mod
       simp [h_q'_div, h_r'_mod]
@@ -517,7 +517,7 @@ private lemma ndarray
       simp only [h_toNat] at ⊢ h_qₑ_div h_rₑ_mod
       simp at ⊢ h_qₑ_div h_rₑ_mod
       simp [h_qₐ]
-      rw [ProdDropTake.eq.Get.of.GtLength (by omega)]
+      rw [ProdDropTake_Add_1.eq.Get.GtLength (by omega)]
       rw [TakeTake.eq.Take.of.Ge (by omega), ← h_qₐrₐ] at h_qₑ_div h_rₑ_mod
       simp only [ProdEraseIdx.eq.MulProdS, Mul_Mul.eq.MulMul] at h_q'_div h_r'_mod
       rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)] at h_q'_div

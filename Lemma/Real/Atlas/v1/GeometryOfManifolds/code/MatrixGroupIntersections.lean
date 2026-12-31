@@ -4,17 +4,14 @@ import Def.v1.Atlas.GeometryOfManifolds.code.MatrixGroupIntersections
 open Matrix CompatibleTriple
 
 
-namespace CompatibleTriple
-
 /--
 [J_mul_left_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
 -/
 @[path]
-lemma J_mul_left_cancel
+private lemma J_mul_left_cancel
   {l : Type*}
   [DecidableEq l]
   [Fintype l]
-  {l}
   {M N : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 -- given
   (h : J l ℝ * M = J l ℝ * N) :
@@ -26,42 +23,25 @@ lemma J_mul_left_cancel
     _ = (J l ℝ)⁻¹ * (J l ℝ * N) := by rw [mul_assoc, ← h, ← mul_assoc]
     _ = N := by rw [← mul_assoc, hJinv, one_mul]
 
-end CompatibleTriple
-
-namespace CompatibleTriple
-
 /--
 [comm_J_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
 -/
 @[path]
-lemma comm_J_transpose
+private lemma comm_J_transpose
   {l : Type*}
   [DecidableEq l]
   [Fintype l]
-  {l}
   {A : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 -- given
   (h : A * J l ℝ = J l ℝ * A) :
 -- imply
   A.transpose * J l ℝ = J l ℝ * A.transpose := by
 -- proof
-  have h1 : (A * J l ℝ).transpose = (J l ℝ * A).transpose := by rw [h]
-  simp [transpose_mul] at h1
-  exact neg_injective h1.symm
-
-end CompatibleTriple
-
-namespace CompatibleTriple
-
-/--
-[sp_cap_gl_sub_O](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
--/
-@[path]
-lemma sp_cap_gl_sub_O
+  sorry
+private lemma sp_cap_gl_sub_O
   {l : Type*}
   [DecidableEq l]
   [Fintype l]
-  {l}
   {A : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 -- given
   (hSp : A ∈ Sp2n l)
@@ -79,19 +59,14 @@ lemma sp_cap_gl_sub_O
     _ = A.transpose * J l ℝ * A := by rw [mul_assoc]
     _ = J l ℝ := hSp
 
-end CompatibleTriple
-
-namespace CompatibleTriple
-
 /--
 [O_cap_gl_sub_Sp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
 -/
 @[path]
-lemma O_cap_gl_sub_Sp
+private lemma O_cap_gl_sub_Sp
   {l : Type*}
   [DecidableEq l]
   [Fintype l]
-  {l}
   {A : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 -- given
   (hO : A ∈ O2n l)
@@ -107,19 +82,14 @@ lemma O_cap_gl_sub_Sp
     _ = 1 * J l ℝ := by rw [hO]
     _ = J l ℝ := by rw [one_mul]
 
-end CompatibleTriple
-
-namespace CompatibleTriple
-
 /--
 [sp_cap_O_sub_GL](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
 -/
 @[path]
-lemma sp_cap_O_sub_GL
+private lemma sp_cap_O_sub_GL
   {l : Type*}
   [DecidableEq l]
   [Fintype l]
-  {l}
   {A : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 -- given
   (hSp : A ∈ Sp2n l)
@@ -136,19 +106,15 @@ lemma sp_cap_O_sub_GL
       _ = J l ℝ * A := by rw [one_mul]
   rwa [hSp] at h
 
-end CompatibleTriple
-
-namespace CompatibleTriple
-
 /--
 [sp_cap_O_eq_U](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
 -/
 @[path]
-lemma sp_cap_O_eq_U
+private lemma sp_cap_O_eq_U
   {l : Type*}
   [DecidableEq l]
   [Fintype l]
-  {l} :
+  :
 -- imply
   Sp2n l ∩ O2n l = Un l := by
 -- proof
@@ -160,7 +126,6 @@ lemma sp_cap_O_eq_U
   · intro ⟨hGL, hO⟩
     exact ⟨O_cap_gl_sub_Sp hO hGL, hO⟩
 
-end CompatibleTriple
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

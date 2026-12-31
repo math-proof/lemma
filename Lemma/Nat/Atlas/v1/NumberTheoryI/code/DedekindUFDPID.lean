@@ -2,13 +2,11 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 
 
-namespace IsDedekindDomain
-
 /--
 [uniqueFactorizationMonoid_iff_isPrincipalIdealRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DedekindUFDPID.lean)
 -/
 @[path]
-lemma uniqueFactorizationMonoid_iff_isPrincipalIdealRing
+private lemma uniqueFactorizationMonoid_iff_isPrincipalIdealRing
   {R : Type*}
   [CommRing R]
   [IsDedekindDomain R] :
@@ -21,15 +19,11 @@ lemma uniqueFactorizationMonoid_iff_isPrincipalIdealRing
   · intro
     exact PrincipalIdealRing.to_uniqueFactorizationMonoid
 
-end IsDedekindDomain
-
-namespace IsDedekindDomain
-
 /--
 [isPrincipalIdealRing_iff_subsingleton_classGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DedekindUFDPID.lean)
 -/
 @[path]
-lemma isPrincipalIdealRing_iff_subsingleton_classGroup
+private lemma isPrincipalIdealRing_iff_subsingleton_classGroup
   {R : Type*}
   [CommRing R]
   [IsDedekindDomain R] :
@@ -46,15 +40,11 @@ lemma isPrincipalIdealRing_iff_subsingleton_classGroup
     rw [← card_classGroup_eq_one_iff]
     exact Fintype.card_ofSubsingleton _
 
-end IsDedekindDomain
-
-namespace IsDedekindDomain
-
 /--
 [uniqueFactorizationMonoid_iff_subsingleton_classGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DedekindUFDPID.lean)
 -/
 @[path]
-lemma uniqueFactorizationMonoid_iff_subsingleton_classGroup
+private lemma uniqueFactorizationMonoid_iff_subsingleton_classGroup
   {R : Type*}
   [CommRing R]
   [IsDedekindDomain R] :
@@ -63,8 +53,6 @@ lemma uniqueFactorizationMonoid_iff_subsingleton_classGroup
 -- proof
   uniqueFactorizationMonoid_iff_isPrincipalIdealRing.trans
     isPrincipalIdealRing_iff_subsingleton_classGroup
-
-end IsDedekindDomain
 
 
 -- created on 2026-10-23

@@ -1,8 +1,8 @@
 import Lemma.Finset.GeSum.All_Ge_0
 import Lemma.Hyperreal.XEqAddS.of.XEq.XEq.Or_OrNotSInfinite
-import Lemma.Int.Le0Mul.of.Ge_0.Ge_0
+import Lemma.Nat.GeMul.Ge_0.Ge_0
 import Lemma.Int.Le0Mul.of.Le_0.Le_0
-open Hyperreal Finset Int
+open Hyperreal Finset Int Nat
 
 
 @[path]
@@ -36,7 +36,7 @@ private lemma main
         (ih (Or.inr (Or.inl fun i => h_ge (Fin.castSucc i))) (fun i => h_xeq (Fin.castSucc i)))
         (h_xeq (Fin.last n))
       apply Or.inl
-      apply Le0Mul.of.Ge_0.Ge_0
+      apply GeMul.Ge_0.Ge_0
       ·
         apply GeSum.All_Ge_0
         intro i hi

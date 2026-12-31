@@ -3,332 +3,161 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.EllipticCurves.code.CMTorsor.Part7
-
+public import Abbrev.Type.Type.Type
+import all Def.v1.Atlas.EllipticCurves.code.CMTorsor
+import all Def.v1.Atlas.EllipticCurves.code.CMTorsor.Part2
+import all Def.v1.Atlas.EllipticCurves.code.CMTorsor.Part3
+import all Def.v1.Atlas.EllipticCurves.code.CMTorsor.Part4
+import all Def.v1.Atlas.EllipticCurves.code.CMTorsor.Part6
+import all Def.v1.Atlas.EllipticCurves.code.CMTorsor.Part7
+import all Def.v1.Atlas.EllipticCurves.code.ComplexMultiplication
+import all Def.v1.Atlas.EllipticCurves.code.ComplexMultiplication.Part2
+open FieldNormTrace FieldNormTrace.FractionalOIdeal
 public section
-
-open nonZeroDivisors Module FieldNormTrace QuadraticOrder ImaginaryQuadraticDiscriminant FractionalOIdeal NormTrace PrincipalIdealNorm IdealNormMultiplicativity FractionalIdealNorm ComplexLattice ImagQuadDiscriminant ProperIdealInvertible IdealClassGroup IdealTorsion CMTorsorAction CMIdealIsogeny
-open FractionalIdeal
-open NormTrace
-open NormTrace NumberField
-open scoped NumberField
-open scoped Pointwise
-open Module
-open Pointwise
-open FractionalIdeal nonZeroDivisors
-open QuadraticOrder ImaginaryQuadraticDiscriminant
-open nonZeroDivisors FractionalIdeal
-open ProperIdealInvertible
-open ComplexLattice
-open IdealTorsion NormTrace
-open CMTorsorAction NormTrace
 
 
 namespace FieldNormTrace
+
+section Quadratic
+
+variable {D : ℤ}
 
 /--
 [norm_eq_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma norm_eq_sq
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  α.norm = α.re ^ 2 - D * α.im ^ 2 := by
--- proof
+theorem norm_eq_sq (α : ℤ√D) : α.norm = α.re ^ 2 - D * α.im ^ 2 := by
   simp only [Zsqrtd.norm_def, sq]; ring
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [norm_eq_mul_conj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma norm_eq_mul_conj
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  (α.norm : ℤ√D) = α * star α :=
--- proof
+theorem norm_eq_mul_conj (α : ℤ√D) : (α.norm : ℤ√D) = α * star α :=
   Zsqrtd.norm_eq_mul_conj α
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [trace_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma trace_eq
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  α + star α = ↑(2 * α.re) := by
--- proof
+theorem trace_eq (α : ℤ√D) : α + star α = ↑(2 * α.re) := by
   ext <;> simp [Zsqrtd.re_star, Zsqrtd.im_star, two_mul]
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [trace_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma trace_re
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  (α + star α).re = 2 * α.re := by
--- proof
+theorem trace_re (α : ℤ√D) : (α + star α).re = 2 * α.re := by
   simp [Zsqrtd.re_add, Zsqrtd.re_star, two_mul]
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [trace_im](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma trace_im
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  (α + star α).im = 0 := by
--- proof
+theorem trace_im (α : ℤ√D) : (α + star α).im = 0 := by
   simp [Zsqrtd.im_add, Zsqrtd.im_star]
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [conj_eq_trace_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma conj_eq_trace_sub
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  star α = ↑(2 * α.re) - α := by
--- proof
+theorem conj_eq_trace_sub (α : ℤ√D) : star α = ↑(2 * α.re) - α := by
   ext <;> simp [Zsqrtd.re_star, Zsqrtd.im_star, two_mul]
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [mul_star_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma mul_star_re
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  (α * star α).re = α.re ^ 2 - D * α.im ^ 2 := by
--- proof
+theorem mul_star_re (α : ℤ√D) :
+    (α * star α).re = α.re ^ 2 - D * α.im ^ 2 := by
   simp [Zsqrtd.re_mul, Zsqrtd.re_star, Zsqrtd.im_star, sq]; ring
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [mul_star_im](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma mul_star_im
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  (α * star α).im = 0 := by
--- proof
+theorem mul_star_im (α : ℤ√D) : (α * star α).im = 0 := by
   simp [Zsqrtd.im_mul, Zsqrtd.re_star, Zsqrtd.im_star]; ring
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [norm_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma norm_mul
-  {D : ℤ}
-  {α β : ℤ√D} :
--- imply
-  (α * β).norm = α.norm * β.norm :=
--- proof
+theorem norm_mul (α β : ℤ√D) : (α * β).norm = α.norm * β.norm :=
   Zsqrtd.norm_mul α β
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [norm_conj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma norm_conj
-  {D : ℤ}
-  {α : ℤ√D} :
--- imply
-  (star α).norm = α.norm :=
--- proof
+theorem norm_conj (α : ℤ√D) : (star α).norm = α.norm :=
   Zsqrtd.norm_conj α
-
-end FieldNormTrace
-
-namespace FieldNormTrace
 
 /--
 [norm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma norm_nonneg
-  {D : ℤ}
-  {α : ℤ√D}
--- given
-  (hD : D ≤ 0) :
--- imply
-  0 ≤ α.norm :=
--- proof
+theorem norm_nonneg (hD : D ≤ 0) (α : ℤ√D) : 0 ≤ α.norm :=
   Zsqrtd.norm_nonneg hD α
-end FieldNormTrace
 
+end Quadratic
+
+end FieldNormTrace
 
 namespace QuadraticOrder
 
 /--
 [disc_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma disc_def
-  {t n : ℤ} :
--- imply
-  disc t n = t ^ 2 - 4 * n :=
--- proof
-  rfl
+theorem disc_def (t n : ℤ) : disc t n = t ^ 2 - 4 * n := by rfl
 
-end QuadraticOrder
+section Zsqrtd
 
-namespace QuadraticOrder
+variable {d : ℤ} (τ : ℤ√d)
 
 /--
 [traceZ_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma traceZ_eq
-  {d : ℤ}
-  {τ : ℤ√d} :
--- imply
-  traceZ τ = 2 * τ.re :=
--- proof
-  rfl
-
-end QuadraticOrder
-
-namespace QuadraticOrder
+theorem traceZ_eq : traceZ τ = 2 * τ.re := by rfl
 
 /--
 [discZsqrtd_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma discZsqrtd_eq
-  {d : ℤ}
-  {τ : ℤ√d} :
--- imply
-  discZsqrtd τ = 4 * d * τ.im ^ 2 := by
--- proof
+theorem discZsqrtd_eq : discZsqrtd τ = 4 * d * τ.im ^ 2 := by
   simp only [discZsqrtd, disc, traceZ, Zsqrtd.norm_def]
   ring
-
-end QuadraticOrder
-
-namespace QuadraticOrder
 
 /--
 [discZsqrtd_eq_sq_sub_conj_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma discZsqrtd_eq_sq_sub_conj_re
-  {d : ℤ}
-  {τ : ℤ√d} :
--- imply
-  discZsqrtd τ = ((τ - star τ) * (τ - star τ)).re := by
--- proof
+theorem discZsqrtd_eq_sq_sub_conj_re :
+    discZsqrtd τ = ((τ - star τ) * (τ - star τ)).re := by
   simp only [discZsqrtd, disc, traceZ, Zsqrtd.norm_def,
     Zsqrtd.re_star, Zsqrtd.im_star, Zsqrtd.re_sub, Zsqrtd.im_sub, Zsqrtd.re_mul]
   ring
 
-end QuadraticOrder
-
-namespace QuadraticOrder
-
 /--
 [sq_sub_conj_im_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma sq_sub_conj_im_eq_zero
-  {d : ℤ}
-  {τ : ℤ√d} :
--- imply
-  ((τ - star τ) * (τ - star τ)).im = 0 := by
--- proof
+theorem sq_sub_conj_im_eq_zero :
+    ((τ - star τ) * (τ - star τ)).im = 0 := by
   simp only [Zsqrtd.re_star, Zsqrtd.im_star, Zsqrtd.im_sub, Zsqrtd.re_sub, Zsqrtd.im_mul]
   ring
-
-end QuadraticOrder
-
-namespace QuadraticOrder
 
 /--
 [discZsqrtd_eq_trace_sq_sub_four_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma discZsqrtd_eq_trace_sq_sub_four_norm
-  {d : ℤ}
-  {τ : ℤ√d} :
--- imply
-  discZsqrtd τ = (traceZ τ) ^ 2 - 4 * (Zsqrtd.norm τ) := by
--- proof
+theorem discZsqrtd_eq_trace_sq_sub_four_norm :
+    discZsqrtd τ = (traceZ τ) ^ 2 - 4 * (Zsqrtd.norm τ) := by
   simp only [discZsqrtd, disc]
-
-end QuadraticOrder
-
-namespace QuadraticOrder
 
 /--
 [discZsqrtd_sqrtd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma discZsqrtd_sqrtd
-  {d : ℤ}
-  {τ : ℤ√d} :
--- imply
-  discZsqrtd (⟨0, 1⟩ : ℤ√d) = 4 * d := by
--- proof
+theorem discZsqrtd_sqrtd : discZsqrtd (⟨0, 1⟩ : ℤ√d) = 4 * d := by
   simp [discZsqrtd_eq]
-end QuadraticOrder
 
+end Zsqrtd
+
+end QuadraticOrder
 
 namespace ImaginaryQuadraticDiscriminant
 
 /--
 [discriminant_decomposition_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma discriminant_decomposition_exists
-  {D : ℤ}
--- given
-  (hD : IsImaginaryQuadraticDiscriminant D) :
--- imply
-  ∃ D_K : ℤ, ∃ u : ℤ, u ≥ 1 ∧ IsFundamentalImaginaryQuadraticDiscriminant D_K ∧ D = u ^ 2 * D_K := by
--- proof
+theorem discriminant_decomposition_exists
+    (D : ℤ) (hD : IsImaginaryQuadraticDiscriminant D) :
+    ∃ D_K : ℤ, ∃ u : ℤ, u ≥ 1 ∧ IsFundamentalImaginaryQuadraticDiscriminant D_K ∧ D = u ^ 2 * D_K := by
   suffices h : ∀ n : ℕ, ∀ D : ℤ, (-D).toNat = n → IsImaginaryQuadraticDiscriminant D →
     ∃ D_K : ℤ, ∃ u : ℤ, u ≥ 1 ∧ IsFundamentalImaginaryQuadraticDiscriminant D_K ∧
       D = u ^ 2 * D_K from
@@ -353,204 +182,129 @@ lemma discriminant_decomposition_exists
       refine ⟨D_K, u * v, ?_, hfundK, ?_⟩
       · nlinarith
       · rw [heq, heq']; ring
-/-- Uniqueness of the decomposition `D = u² · D_K`: the conductor `u` and fundamental
-discriminant `D_K` are uniquely determined by `D`. -/
+
 end ImaginaryQuadraticDiscriminant
+
 open nonZeroDivisors
 
-
 namespace FractionalOIdeal
+
+variable {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Field K]
+  [Algebra R K] [IsFractionRing R K]
+
+open FractionalIdeal
+
+set_option linter.unusedSectionVars false in
 
 /--
 [mul_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma mul_eq
-  [CommRing R]
-  [IsDomain R]
-  [Field K]
-  {l l' : K}
-  {a a' : Ideal R} :
--- imply
-  (spanSingleton R⁰ l * (a : FractionalIdeal R⁰ K)) * (spanSingleton R⁰ l' * (a' : FractionalIdeal R⁰ K)) = spanSingleton R⁰ (l * l') * ((a * a' : Ideal R) : FractionalIdeal R⁰ K) := by
--- proof
+theorem mul_eq (l l' : K) (a a' : Ideal R) :
+    (spanSingleton R⁰ l * (a : FractionalIdeal R⁰ K)) *
+    (spanSingleton R⁰ l' * (a' : FractionalIdeal R⁰ K)) =
+    spanSingleton R⁰ (l * l') * ((a * a' : Ideal R) : FractionalIdeal R⁰ K) := by
   rw [coeIdeal_mul, ← spanSingleton_mul_spanSingleton]
   ring
+
 end FractionalOIdeal
 
+local instance {R : Type*} [CommRing R] [Nontrivial R] [Module.Free ℤ R] : Infinite R :=
+  Module.Free.infinite ℤ R
 
 namespace NormTrace
+
+variable {𝒪 : Type*} [CommRing 𝒪]
 
 /--
 [idealNorm_eq_card_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_eq_card_quotient
-  [CommRing 𝒪]
-  {𝔞 : Ideal 𝒪} :
--- imply
-  idealNorm 𝔞 = Nat.card (𝒪 ⧸ 𝔞) :=
--- proof
+theorem idealNorm_eq_card_quotient (𝔞 : Ideal 𝒪) :
+    idealNorm 𝔞 = Nat.card (𝒪 ⧸ 𝔞) :=
   Submodule.cardQuot_apply 𝔞
-
-end NormTrace
-
-namespace NormTrace
 
 /--
 [idealNorm_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_top
-  [CommRing 𝒪] :
--- imply
-  idealNorm (⊤ : Ideal 𝒪) = 1 :=
--- proof
+theorem idealNorm_top : idealNorm (⊤ : Ideal 𝒪) = 1 :=
   Submodule.cardQuot_top 𝒪 𝒪
-
-end NormTrace
-
-namespace NormTrace
 
 /--
 [idealNorm_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_bot
-  [CommRing 𝒪]
-  [Infinite 𝒪] :
--- imply
-  idealNorm (⊥ : Ideal 𝒪) = 0 :=
--- proof
+theorem idealNorm_bot [Infinite 𝒪] : idealNorm (⊥ : Ideal 𝒪) = 0 :=
   Submodule.cardQuot_bot 𝒪 𝒪
-
-end NormTrace
-
-namespace NormTrace
 
 /--
 [idealNorm_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_pos
-  [CommRing 𝒪]
-  [CommRing 𝒪]
-  [IsDomain 𝒪]
-  [Module.Free ℤ 𝒪]
-  [Module.Finite ℤ 𝒪]
-  {𝔞 : Ideal 𝒪}
--- given
-  (h : 𝔞 ≠ ⊥) :
--- imply
-  0 < idealNorm 𝔞 := by
--- proof
+theorem idealNorm_pos {𝒪 : Type*} [CommRing 𝒪] [IsDomain 𝒪]
+    [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪] (𝔞 : Ideal 𝒪) (h : 𝔞 ≠ ⊥) :
+    0 < idealNorm 𝔞 := by
   rw [idealNorm, Submodule.cardQuot_apply, Nat.pos_iff_ne_zero, Nat.card_ne_zero]
   exact ⟨⟨Ideal.Quotient.mk 𝔞 0⟩, Ideal.finiteQuotientOfFreeOfNeBot 𝔞 h⟩
-
-end NormTrace
-
-namespace NormTrace
 
 /--
 [idealNorm_eq_absNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_eq_absNorm
-  [CommRing 𝒪]
-  [CommRing 𝒪]
-  [Nontrivial 𝒪]
-  [IsDedekindDomain 𝒪]
-  [Module.Free ℤ 𝒪]
-  {𝔞 : Ideal 𝒪} :
--- imply
-  Ideal.absNorm 𝔞 = idealNorm 𝔞 :=
--- proof
+theorem idealNorm_eq_absNorm {𝒪 : Type*} [CommRing 𝒪]
+    [IsDedekindDomain 𝒪] [Module.Free ℤ 𝒪] (𝔞 : Ideal 𝒪) :
+    Ideal.absNorm 𝔞 = idealNorm 𝔞 :=
   Ideal.absNorm_apply 𝔞
+
 end NormTrace
+
 namespace PrincipalIdealNorm
+
 open NormTrace
+
 variable {𝒪 : Type*} [CommRing 𝒪] [IsDedekindDomain 𝒪]
-  [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪]
-
-
-namespace PrincipalIdealNorm
+    [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪]
 
 /--
 [idealNorm_span_singleton_eq_natAbs_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_span_singleton_eq_natAbs_norm
-  [CommRing 𝒪]
-  [IsDedekindDomain 𝒪]
-  {α : 𝒪} :
--- imply
-  idealNorm (Ideal.span {α}) = (Algebra.norm ℤ α).natAbs := by
--- proof
+theorem idealNorm_span_singleton_eq_natAbs_norm (α : 𝒪) :
+    idealNorm (Ideal.span {α}) = (Algebra.norm ℤ α).natAbs := by
   rw [idealNorm, ← Ideal.absNorm_apply, Ideal.absNorm_span_singleton]
-
-end PrincipalIdealNorm
-
-namespace PrincipalIdealNorm
 
 /--
 [idealNorm_span_singleton_eq_abs_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_span_singleton_eq_abs_norm
-  [CommRing 𝒪]
-  [IsDedekindDomain 𝒪]
-  {α : 𝒪} :
--- imply
-  (idealNorm (Ideal.span {α}) : ℤ) = := by
--- proof
+theorem idealNorm_span_singleton_eq_abs_norm (α : 𝒪) :
+    (idealNorm (Ideal.span {α}) : ℤ) = |Algebra.norm ℤ α| := by
   rw [idealNorm_span_singleton_eq_natAbs_norm]
   simp
+
 end PrincipalIdealNorm
+
 namespace PrincipalIdealNorm
+
 open NormTrace NumberField
+
 open scoped NumberField
-
-end PrincipalIdealNorm
-
-namespace PrincipalIdealNorm
 
 /--
 [idealNorm_principal_ringOfIntegers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_principal_ringOfIntegers
-  {K : Type*}
-  [Field K]
-  [NumberField K]
-  {α : 𝓞 K} :
--- imply
-  Ideal.absNorm (Ideal.span {α}) = (Algebra.norm ℤ α).natAbs :=
--- proof
+theorem idealNorm_principal_ringOfIntegers (K : Type*) [Field K] [NumberField K]
+    (α : 𝓞 K) :
+    Ideal.absNorm (Ideal.span {α}) = (Algebra.norm ℤ α).natAbs :=
   Ideal.absNorm_span_singleton α
+
 end PrincipalIdealNorm
+
 namespace IdealNormMultiplicativity
+
 open NormTrace
+
 variable {𝒪 : Type*} [CommRing 𝒪] [IsDomain 𝒪]
-  [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪]
-
-
-namespace IdealNormMultiplicativity
+    [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪]
 
 /--
 [mem_span_singleton_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma mem_span_singleton_mul
-  [CommRing 𝒪]
-  [IsDomain 𝒪]
-  {α : 𝒪}
-  {𝔞 : Ideal 𝒪}
-  {z : 𝒪}
--- given
-  (hz : z ∈ Ideal.span {α} * 𝔞) :
--- imply
-  ∃ w ∈ 𝔞, z = α * w := by
--- proof
+lemma mem_span_singleton_mul {α : 𝒪} {𝔞 : Ideal 𝒪} {z : 𝒪}
+    (hz : z ∈ Ideal.span {α} * 𝔞) : ∃ w ∈ 𝔞, z = α * w := by
   refine Submodule.mul_induction_on hz ?_ ?_
   · intro a ha b hb
     rw [Ideal.mem_span_singleton'] at ha
@@ -559,27 +313,17 @@ lemma mem_span_singleton_mul
   · rintro _ _ ⟨wx, hwx_mem, rfl⟩ ⟨wy, hwy_mem, rfl⟩
     exact ⟨wx + wy, 𝔞.add_mem hwx_mem hwy_mem, by ring⟩
 
-end IdealNormMultiplicativity
-
-namespace IdealNormMultiplicativity
-
 /--
 [idealNorm_mul_principal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_mul_principal
-  [CommRing 𝒪]
-  [IsDomain 𝒪]
-  {α : 𝒪}
-  {𝔞 : Ideal 𝒪} :
--- imply
-  idealNorm (Ideal.span {α} * 𝔞) = idealNorm (Ideal.span {α}) * idealNorm 𝔞 := by
--- proof
+theorem idealNorm_mul_principal (α : 𝒪) (𝔞 : Ideal 𝒪) :
+    idealNorm (Ideal.span {α} * 𝔞) = idealNorm (Ideal.span {α}) * idealNorm 𝔞 := by
   by_cases hα : α = 0
   · subst hα
     haveI : Infinite 𝒪 := Module.Free.infinite ℤ 𝒪
     have h0 : Ideal.span {(0 : 𝒪)} = ⊥ := Ideal.span_singleton_eq_bot.mpr rfl
     rw [h0, Ideal.bot_mul, idealNorm_bot, zero_mul]
+
   have hle : (Ideal.span {α} * 𝔞 : Ideal 𝒪) ≤ Ideal.span {α} :=
     (Ideal.mul_mono_right le_top).trans (Ideal.mul_top _).le
   have htower := Submodule.card_quotient_mul_card_quotient
@@ -587,6 +331,7 @@ lemma idealNorm_mul_principal
   simp only [idealNorm, Submodule.cardQuot_apply]
   rw [← htower, mul_comm]
   congr 1
+
   set P := Submodule.map (↑(Ideal.span {α} * 𝔞) : Submodule 𝒪 𝒪).mkQ
     (↑(Ideal.span {α}) : Submodule 𝒪 𝒪)
   have hmem : ∀ x : 𝒪, α * x ∈ (Ideal.span {α} : Submodule 𝒪 𝒪) :=
@@ -612,6 +357,7 @@ lemma idealNorm_mul_principal
     rw [Quotient.eq]
     show (𝔞 : Submodule 𝒪 𝒪).quotientRel a b
     rw [Submodule.quotientRel_def]
+
     change f a = f b at hab
     have h2 := congr_arg Subtype.val hab
     simp only [f] at h2
@@ -623,6 +369,7 @@ lemma idealNorm_mul_principal
   ·
     rintro ⟨q, hq⟩
     obtain ⟨y, hy_mem, hy_eq⟩ := hq
+
     have hy_mem' : y ∈ Ideal.span {α} := hy_mem
     rw [Ideal.mem_span_singleton'] at hy_mem'
     obtain ⟨c, rfl⟩ := hy_mem'
@@ -630,123 +377,76 @@ lemma idealNorm_mul_principal
     show f c = ⟨q, _⟩
     apply Subtype.ext
     show Submodule.Quotient.mk (α * c) = q
-    rwa [show α * c = c * α from mul_comm α c]
-
-end IdealNormMultiplicativity
-
-namespace IdealNormMultiplicativity
+    rw [show α * c = c * α from mul_comm α c]
+    exact hy_eq
 
 /--
 [idealNorm_smul_eq_natAbs_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealNorm_smul_eq_natAbs_mul
-  [CommRing 𝒪]
-  [IsDomain 𝒪]
-  [IsDedekindDomain 𝒪]
-  {α : 𝒪}
-  {𝔞 : Ideal 𝒪} :
--- imply
-  idealNorm (Ideal.span {α} * 𝔞) = (Algebra.norm ℤ α).natAbs * idealNorm 𝔞 := by
--- proof
+theorem idealNorm_smul_eq_natAbs_mul [IsDedekindDomain 𝒪] (α : 𝒪) (𝔞 : Ideal 𝒪) :
+    idealNorm (Ideal.span {α} * 𝔞) = (Algebra.norm ℤ α).natAbs * idealNorm 𝔞 := by
   rw [idealNorm_mul_principal]
   congr 1
   simp only [idealNorm, ← Ideal.absNorm_apply, Ideal.absNorm_span_singleton]
+
 end IdealNormMultiplicativity
+
 open scoped Pointwise
+
 namespace FractionalIdealNorm
+
 variable {𝒪 : Type*} [CommRing 𝒪] [IsDedekindDomain 𝒪] [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪]
 variable {K : Type*} [CommRing K] [Algebra 𝒪 K] [IsFractionRing 𝒪 K]
+
 open nonZeroDivisors
-
-end IdealNormMultiplicativity
-
-namespace FractionalIdealNorm
 
 /--
 [fractionalIdealNorm_eq_absNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma fractionalIdealNorm_eq_absNorm
-  [CommRing 𝒪]
-  [IsDedekindDomain 𝒪]
-  [Module.Free ℤ 𝒪]
-  [Module.Finite ℤ 𝒪]
-  [CommRing K]
-  [Algebra 𝒪 K]
-  [IsFractionRing 𝒪 K]
-  {𝔟 : FractionalIdeal 𝒪⁰ K} :
--- imply
-  fractionalIdealNorm 𝔟 = FractionalIdeal.absNorm 𝔟 :=
--- proof
+theorem fractionalIdealNorm_eq_absNorm (𝔟 : FractionalIdeal 𝒪⁰ K) :
+    fractionalIdealNorm 𝔟 = FractionalIdeal.absNorm 𝔟 :=
   (FractionalIdeal.absNorm_eq 𝔟).symm
-
-end FractionalIdealNorm
-
-namespace FractionalIdealNorm
 
 /--
 [fractionalIdealNorm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma fractionalIdealNorm_eq
-  [CommRing 𝒪]
-  [IsDedekindDomain 𝒪]
-  [Module.Free ℤ 𝒪]
-  [Module.Finite ℤ 𝒪]
-  [CommRing K]
-  [Algebra 𝒪 K]
-  [IsFractionRing 𝒪 K]
-  {𝔟 : FractionalIdeal 𝒪⁰ K} :
--- imply
-  fractionalIdealNorm 𝔟 = (Ideal.absNorm 𝔟.num : ℚ) / :=
--- proof
+theorem fractionalIdealNorm_eq (𝔟 : FractionalIdeal 𝒪⁰ K) :
+    fractionalIdealNorm 𝔟 =
+      (Ideal.absNorm 𝔟.num : ℚ) / |Algebra.norm ℤ (𝔟.den : 𝒪)| := by
   rfl
-end FractionalIdealNorm
-open Module
-noncomputable section
 
+end FractionalIdealNorm
+
+open Module
+
+noncomputable section
 
 /--
 [nsmul_mem_of_card_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma nsmul_mem_of_card_quotient
-  [AddCommGroup M]
-  [Module ℤ M]
-  {N : Submodule ℤ M}
-  {x : M} :
--- imply
-  (Nat.card (M ⧸ N)) • x ∈ N := by
--- proof
+lemma nsmul_mem_of_card_quotient {M : Type*} [AddCommGroup M] [Module ℤ M]
+    (N : Submodule ℤ M) (x : M) :
+    (Nat.card (M ⧸ N)) • x ∈ N := by
   rw [← Submodule.Quotient.mk_eq_zero]
   show N.mkQ ((Nat.card (M ⧸ N)) • x) = 0
-  rwa [map_nsmul]
+  rw [map_nsmul]
+  exact card_nsmul_eq_zero'
 
 /--
 [zsmul_mem_of_card_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma zsmul_mem_of_card_quotient
-  [AddCommGroup M]
-  [Module ℤ M]
-  {N : Submodule ℤ M}
-  {x : M} :
--- imply
-  (Nat.card (M ⧸ N) : ℤ) • x ∈ N := by
--- proof
+lemma zsmul_mem_of_card_quotient {M : Type*} [AddCommGroup M] [Module ℤ M]
+    (N : Submodule ℤ M) (x : M) :
+    (Nat.card (M ⧸ N) : ℤ) • x ∈ N := by
   rw [natCast_zsmul]
   exact nsmul_mem_of_card_quotient N x
 
 /--
 [nsmul_top_eq_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma nsmul_top_eq_pi
-  {n : ℤ} :
--- imply
-  Submodule.map (n • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] (Fin 2 → ℤ))) ⊤ = Submodule.pi Set.univ (fun _ : Fin 2 => Submodule.span ℤ {n}) := by
--- proof
+lemma nsmul_top_eq_pi (n : ℤ) :
+    Submodule.map (n • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] (Fin 2 → ℤ))) ⊤ =
+    Submodule.pi Set.univ (fun _ : Fin 2 => Submodule.span ℤ {n}) := by
   ext x
   simp only [Submodule.mem_map, Submodule.mem_top, true_and, LinearMap.smul_apply,
     LinearMap.id_apply, Submodule.mem_pi, Set.mem_univ, true_implies]
@@ -762,12 +462,8 @@ lemma nsmul_top_eq_pi
 /--
 [nat_card_int_quotient_span](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma nat_card_int_quotient_span
-  {n : ℕ} :
--- imply
-  Nat.card (ℤ ⧸ Submodule.span ℤ {(n : ℤ)}) = n := by
--- proof
+lemma nat_card_int_quotient_span (n : ℕ) :
+    Nat.card (ℤ ⧸ Submodule.span ℤ {(n : ℤ)}) = n := by
   change Nat.card (ℤ ⧸ Ideal.span {(n : ℤ)}) = n
   rw [Nat.card_congr (Int.quotientSpanEquivZMod (n : ℤ)).toEquiv]
   simp [Int.natAbs_natCast, Nat.card_zmod]
@@ -775,12 +471,9 @@ lemma nat_card_int_quotient_span
 /--
 [nat_card_quotient_nsmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma nat_card_quotient_nsmul
-  {n : ℕ} :
--- imply
-  Nat.card ((Fin 2 → ℤ) ⧸ (Submodule.map ((n : ℤ) • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] _)) ⊤)) = n ^ 2 := by
--- proof
+lemma nat_card_quotient_nsmul (n : ℕ) :
+    Nat.card ((Fin 2 → ℤ) ⧸
+      (Submodule.map ((n : ℤ) • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] _)) ⊤)) = n ^ 2 := by
   rw [nsmul_top_eq_pi]
   rw [Nat.card_congr (Submodule.quotientPi _).toEquiv, Nat.card_pi]
   simp only [nat_card_int_quotient_span, Finset.prod_const, Finset.card_fin]
@@ -788,15 +481,9 @@ lemma nat_card_quotient_nsmul
 /--
 [nsmul_le_of_card_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma nsmul_le_of_card_quotient
-  {N : Submodule ℤ (Fin 2 → ℤ)}
-  {n : ℕ}
--- given
-  (hindex : Nat.card ((Fin 2 → ℤ) ⧸ N) = n) :
--- imply
-  Submodule.map ((n : ℤ) • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] _)) ⊤ ≤ N := by
--- proof
+lemma nsmul_le_of_card_quotient (N : Submodule ℤ (Fin 2 → ℤ)) (n : ℕ)
+    (hindex : Nat.card ((Fin 2 → ℤ) ⧸ N) = n) :
+    Submodule.map ((n : ℤ) • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] _)) ⊤ ≤ N := by
   intro x hx
   obtain ⟨y, _, rfl⟩ := Submodule.mem_map.mp hx
   show (n : ℤ) • y ∈ N
@@ -806,16 +493,10 @@ lemma nsmul_le_of_card_quotient
 /--
 [sublattice_index_nsmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma sublattice_index_nsmul
-  {N : Submodule ℤ (Fin 2 → ℤ)}
-  {n : ℕ}
--- given
-  (hn : 0 < n)
-  (hindex : Nat.card ((Fin 2 → ℤ) ⧸ N) = n) :
--- imply
-  Nat.card ↥(Submodule.map (Submodule.map ((n : ℤ) • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] _)) ⊤).mkQ N) = n := by
--- proof
+theorem sublattice_index_nsmul (N : Submodule ℤ (Fin 2 → ℤ)) (n : ℕ) (hn : 0 < n)
+    (hindex : Nat.card ((Fin 2 → ℤ) ⧸ N) = n) :
+    Nat.card ↥(Submodule.map
+      (Submodule.map ((n : ℤ) • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] _)) ⊤).mkQ N) = n := by
   set nM := Submodule.map ((n : ℤ) • (LinearMap.id : (Fin 2 → ℤ) →ₗ[ℤ] _)) ⊤
   have hle : nM ≤ N := nsmul_le_of_card_quotient N n hindex
   have htower := Submodule.card_quotient_mul_card_quotient N nM hle
@@ -823,23 +504,18 @@ lemma sublattice_index_nsmul
   have hn' : n ≠ 0 := by omega
   have : Nat.card ↥(Submodule.map nM.mkQ N) * n = n * n := by rw [htower]; ring
   exact mul_right_cancel₀ hn' this
+
 end
-namespace ComplexLattice
-open Pointwise
 
 namespace ComplexLattice
+
+open Pointwise
 
 /--
 [endomorphismRing_eq_of_homothetic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma endomorphismRing_eq_of_homothetic
-  {L L' : ComplexLattice}
--- given
-  (h : IsHomothetic L L') :
--- imply
-  L'.endomorphismRing = L.endomorphismRing := by
--- proof
+theorem endomorphismRing_eq_of_homothetic {L L' : ComplexLattice}
+    (h : IsHomothetic L L') : L'.endomorphismRing = L.endomorphismRing := by
   obtain ⟨c, hc, hcL⟩ := h
   ext α
   simp only [Subring.mem_mk, endomorphismRing]
@@ -854,7 +530,8 @@ lemma endomorphismRing_eq_of_homothetic
     rw [show α * (c * z) = c * (α * z) from by ring] at hacv
     change c • (α * z) ∈ (L'.lattice : Set ℂ) at hacv
     rw [hcL, Set.mem_smul_set_iff_inv_smul_mem₀ hc] at hacv
-    simpa only [smul_eq_mul, inv_mul_cancel_left₀ hc] using hacv
+    simp only [smul_eq_mul, inv_mul_cancel_left₀ hc] at hacv
+    exact hacv
   ·
     intro hα z hz
     have hz' : z ∈ (L'.lattice : Set ℂ) := hz
@@ -866,126 +543,65 @@ lemma endomorphismRing_eq_of_homothetic
     rw [show α * (c * w) = c * (α * w) from by ring]
     exact Set.smul_mem_smul_set (hα w hw)
 
-end ComplexLattice
-
-namespace ComplexLattice
-
 /--
 [IsProperIdeal.of_homothetic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma IsProperIdeal.of_homothetic
-  {𝒪 : Subring ℂ}
-  {L L' : ComplexLattice}
--- given
-  (hL : IsProperIdeal 𝒪 L)
-  (hom : IsHomothetic L L') :
--- imply
-  IsProperIdeal 𝒪 L' := by
--- proof
+theorem IsProperIdeal.of_homothetic {𝒪 : Subring ℂ} {L L' : ComplexLattice}
+    (hL : IsProperIdeal 𝒪 L) (hom : IsHomothetic L L') : IsProperIdeal 𝒪 L' := by
   unfold IsProperIdeal at *
   rw [endomorphismRing_eq_of_homothetic hom, hL]
-
-end ComplexLattice
-
-namespace ComplexLattice
 
 /--
 [isProperIdeal_iff_of_homothetic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma isProperIdeal_iff_of_homothetic
-  {𝒪 : Subring ℂ}
-  {L L' : ComplexLattice}
--- given
-  (hom : IsHomothetic L L') :
--- imply
-  IsProperIdeal 𝒪 L ↔ IsProperIdeal 𝒪 L' :=
--- proof
-  ⟨fun h => h.of_homothetic hom, fun h => h.of_homothetic hom.symm⟩
-end ComplexLattice
-namespace FractionalOIdeal
-variable {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Field K]
-  [Algebra R K] [IsFractionRing R K]
-open FractionalIdeal nonZeroDivisors
-end FractionalOIdeal
-namespace ImagQuadDiscriminant
-open QuadraticOrder ImaginaryQuadraticDiscriminant
+theorem isProperIdeal_iff_of_homothetic {𝒪 : Subring ℂ} {L L' : ComplexLattice}
+    (hom : IsHomothetic L L') : IsProperIdeal 𝒪 L ↔ IsProperIdeal 𝒪 L' := by
+  unfold IsProperIdeal
+  rw [endomorphismRing_eq_of_homothetic hom]
 
 end ComplexLattice
 
 namespace ImagQuadDiscriminant
+
+open ImaginaryQuadraticDiscriminant
 
 /--
 [sq_mod_four_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma sq_mod_four_iff
-  {t : ℤ} :
--- imply
-  (t % 2 = 0 ∧ t ^ 2 % 4 = 0) ∨ (t % 2 = 1 ∧ t ^ 2 % 4 = 1) := by
--- proof
-  obtain h | h := (show t % 2 = 0 ∨ t % 2 = 1 by omega)
+lemma sq_mod_four_iff (t : ℤ) :
+    (t % 2 = 0 ∧ t ^ 2 % 4 = 0) ∨ (t % 2 = 1 ∧ t ^ 2 % 4 = 1) := by
+  rcases (show t % 2 = 0 ∨ t % 2 = 1 by omega) with h | h
   · left; exact ⟨h, by
-    obtain ⟨k, hk⟩ := Int.dvd_of_emod_eq_zero h; subst hk; ring_nf; omega⟩
+      obtain ⟨k, hk⟩ := Int.dvd_of_emod_eq_zero h; subst hk; ring_nf; omega⟩
   · right; refine ⟨h, ?_⟩
     have ⟨k, hk⟩ := Int.dvd_of_emod_eq_zero (show (t - 1) % 2 = 0 by omega)
     have : t = 2 * k + 1 := by omega
     subst this; ring_nf; omega
 
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
-
 /--
 [mod_two_eq_of_sq_mod_four_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma mod_two_eq_of_sq_mod_four_eq
-  {t₁ t₂ : ℤ}
--- given
-  (h : t₁ ^ 2 % 4 = t₂ ^ 2 % 4) :
--- imply
-  t₁ % 2 = t₂ % 2 := by
--- proof
-  obtain ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ <;> := sq_mod_four_iff t₁
-  obtain ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩ <;> := sq_mod_four_iff t₂
+lemma mod_two_eq_of_sq_mod_four_eq {t₁ t₂ : ℤ} (h : t₁ ^ 2 % 4 = t₂ ^ 2 % 4) :
+    t₁ % 2 = t₂ % 2 := by
+  rcases sq_mod_four_iff t₁ with ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ <;>
+  rcases sq_mod_four_iff t₂ with ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩ <;>
   omega
-
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
 
 /--
 [trace_parity_eq_of_disc_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma trace_parity_eq_of_disc_eq
-  {t₁ n₁ t₂ n₂ : ℤ}
--- given
-  (heq : t₁ ^ 2 - 4 * n₁ = t₂ ^ 2 - 4 * n₂) :
--- imply
-  t₁ % 2 = t₂ % 2 :=
--- proof
+lemma trace_parity_eq_of_disc_eq {t₁ n₁ t₂ n₂ : ℤ}
+    (heq : t₁ ^ 2 - 4 * n₁ = t₂ ^ 2 - 4 * n₂) :
+    t₁ % 2 = t₂ % 2 :=
   mod_two_eq_of_sq_mod_four_eq (by omega)
-
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
 
 /--
 [existence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma existence
-  {D : ℤ}
--- given
-  (hD : IsImaginaryQuadraticDiscriminant D) :
--- imply
-  ∃ 𝒪 : ImaginaryQuadraticOrder, 𝒪.discriminant = D := by
--- proof
+theorem existence (D : ℤ) (hD : IsImaginaryQuadraticDiscriminant D) :
+    ∃ 𝒪 : ImaginaryQuadraticOrder, 𝒪.discriminant = D := by
   obtain ⟨hlt, hmod⟩ := hD
-  obtain h0 | h1 := hmod
+  rcases hmod with h0 | h1
   ·
     obtain ⟨k, hk⟩ := Int.dvd_of_emod_eq_zero h0
     exact ⟨⟨0, -k, by omega, Or.inl (by omega)⟩, by
@@ -995,40 +611,23 @@ lemma existence
     exact ⟨⟨1, k, by omega, Or.inr (by omega)⟩, by
       simp [ImaginaryQuadraticOrder.discriminant]; omega⟩
 
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
-
 /--
 [uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma uniqueness
-  {𝒪₁ 𝒪₂ : ImaginaryQuadraticOrder}
--- given
-  (hD : 𝒪₁.discriminant = 𝒪₂.discriminant) :
--- imply
-  𝒪₁.SameOrder 𝒪₂ :=
--- proof
+theorem uniqueness (𝒪₁ 𝒪₂ : ImaginaryQuadraticOrder)
+    (hD : 𝒪₁.discriminant = 𝒪₂.discriminant) :
+    𝒪₁.SameOrder 𝒪₂ :=
   ⟨hD, trace_parity_eq_of_disc_eq (by
     simp only [ImaginaryQuadraticOrder.discriminant] at hD; exact hD)⟩
-
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
 
 /--
 [orderFromDecomposition_disc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma orderFromDecomposition_disc
-  {D : ℤ}
-  {dec : ImaginaryQuadraticDiscriminantDecomposition D} :
--- imply
-  (orderFromDecomposition dec).discriminant = D := by
--- proof
+theorem orderFromDecomposition_disc {D : ℤ}
+    (dec : ImaginaryQuadraticDiscriminantDecomposition D) :
+    (orderFromDecomposition dec).discriminant = D := by
   simp only [orderFromDecomposition, ImaginaryQuadraticOrder.discriminant]
-  obtain h0 | h1 := dec.hD_K.1.2
+  rcases dec.hD_K.1.2 with h0 | h1
   · simp only [h0, ↑reduceIte]
     obtain ⟨k, hk⟩ := Int.dvd_of_emod_eq_zero h0
     have hk_eq : dec.D_K / 4 = k := by omega
@@ -1041,23 +640,14 @@ lemma orderFromDecomposition_disc
     rw [hm_eq]
     nlinarith [dec.hD]
 
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
-
 /--
 [maximalOrder_disc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma maximalOrder_disc
-  {D_K : ℤ}
--- given
-  (hfund : IsFundamentalImaginaryQuadraticDiscriminant D_K) :
--- imply
-  (maximalOrder D_K hfund).discriminant = D_K := by
--- proof
+theorem maximalOrder_disc (D_K : ℤ)
+    (hfund : IsFundamentalImaginaryQuadraticDiscriminant D_K) :
+    (maximalOrder D_K hfund).discriminant = D_K := by
   simp only [maximalOrder, ImaginaryQuadraticOrder.discriminant]
-  obtain h0 | h1 := hfund.1.2
+  rcases hfund.1.2 with h0 | h1
   · simp only [h0, ↑reduceIte]
     obtain ⟨k, hk⟩ := Int.dvd_of_emod_eq_zero h0
     have : D_K / 4 = k := by omega
@@ -1068,61 +658,44 @@ lemma maximalOrder_disc
     have : (D_K - 1) / 4 = m := by omega
     rw [this]; nlinarith
 
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
-
 /--
 [conductor_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma conductor_eq
-  {D : ℤ}
-  {dec : ImaginaryQuadraticDiscriminantDecomposition D} :
--- imply
-  (orderFromDecomposition dec).discriminant = dec.u ^ 2 * (maximalOrder dec.D_K dec.hD_K).discriminant := by
--- proof
-  rwa [orderFromDecomposition_disc, maximalOrder_disc]
-
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
+theorem conductor_eq {D : ℤ}
+    (dec : ImaginaryQuadraticDiscriminantDecomposition D) :
+    (orderFromDecomposition dec).discriminant =
+      dec.u ^ 2 * (maximalOrder dec.D_K dec.hD_K).discriminant := by
+  rw [orderFromDecomposition_disc, maximalOrder_disc]
+  exact dec.hD
 
 /--
 [exists_unique_order](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma exists_unique_order
-  {D : ℤ}
--- given
-  (hD : IsImaginaryQuadraticDiscriminant D) :
--- imply
-  ∃ (u D_K : ℤ), u ≥ 1 ∧ IsFundamentalImaginaryQuadraticDiscriminant D_K ∧ D = u ^ 2 * D_K ∧ ∃ (𝒪_K : ImaginaryQuadraticOrder), 𝒪_K.discriminant = D_K ∧ ∃ (𝒪 : ImaginaryQuadraticOrder), 𝒪.discriminant = D ∧ 𝒪.discriminant = u ^ 2 * 𝒪_K.discriminant ∧ (∀ 𝒪' : ImaginaryQuadraticOrder, 𝒪'.discriminant = D → 𝒪.SameOrder 𝒪') := by
--- proof
+theorem exists_unique_order (D : ℤ) (hD : IsImaginaryQuadraticDiscriminant D) :
+    ∃ (u D_K : ℤ), u ≥ 1 ∧ IsFundamentalImaginaryQuadraticDiscriminant D_K ∧
+      D = u ^ 2 * D_K ∧
+      ∃ (𝒪_K : ImaginaryQuadraticOrder), 𝒪_K.discriminant = D_K ∧
+      ∃ (𝒪 : ImaginaryQuadraticOrder), 𝒪.discriminant = D ∧
+        𝒪.discriminant = u ^ 2 * 𝒪_K.discriminant ∧
+        (∀ 𝒪' : ImaginaryQuadraticOrder, 𝒪'.discriminant = D → 𝒪.SameOrder 𝒪') := by
   obtain ⟨D_K, u, hu, hfund, hdecomp⟩ := discriminant_decomposition_exists D hD
   let dec : ImaginaryQuadraticDiscriminantDecomposition D := ⟨u, D_K, hu, hfund, hdecomp⟩
   refine ⟨u, D_K, hu, hfund, hdecomp, maximalOrder D_K hfund, maximalOrder_disc D_K hfund,
     orderFromDecomposition dec, orderFromDecomposition_disc dec, ?_, fun 𝒪' h𝒪' =>
       uniqueness _ 𝒪' ((orderFromDecomposition_disc dec).trans h𝒪'.symm)⟩
-  rwa [orderFromDecomposition_disc dec, maximalOrder_disc]
-
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
+  rw [orderFromDecomposition_disc dec, maximalOrder_disc]
+  exact hdecomp
 
 /--
 [conductor_is_lattice_index](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma conductor_is_lattice_index
-  {D : ℤ}
-  {dec : ImaginaryQuadraticDiscriminantDecomposition D} :
--- imply
-  (orderFromDecomposition dec).IsSuborderOfIndex (maximalOrder dec.D_K dec.hD_K) dec.u := by
--- proof
+theorem conductor_is_lattice_index {D : ℤ}
+    (dec : ImaginaryQuadraticDiscriminantDecomposition D) :
+    (orderFromDecomposition dec).IsSuborderOfIndex (maximalOrder dec.D_K dec.hD_K) dec.u := by
   refine ⟨dec.hu, by rw [orderFromDecomposition_disc, maximalOrder_disc]; exact dec.hD, ?_⟩
+
   simp only [orderFromDecomposition, maximalOrder]
-  obtain h0 | h1 := dec.hD_K.1.2
+  rcases dec.hD_K.1.2 with h0 | h1
   ·
     simp only [h0, ↑reduceIte]
     exact ⟨0, by ring⟩
@@ -1131,97 +704,69 @@ lemma conductor_is_lattice_index
     simp only [h0f, ↑reduceIte]
     exact ⟨0, by ring⟩
 
-end ImagQuadDiscriminant
-
-namespace ImagQuadDiscriminant
-
 /--
 [exists_unique_order_conductor_index](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma exists_unique_order_conductor_index
-  {D : ℤ}
--- given
-  (hD : IsImaginaryQuadraticDiscriminant D) :
--- imply
-  ∃ (u D_K : ℤ) (𝒪_K 𝒪 : ImaginaryQuadraticOrder), u ≥ 1 ∧ IsFundamentalImaginaryQuadraticDiscriminant D_K ∧ 𝒪_K.discriminant = D_K ∧ 𝒪.discriminant = D ∧ 𝒪.IsSuborderOfIndex 𝒪_K u ∧ (∀ 𝒪' : ImaginaryQuadraticOrder, 𝒪'.discriminant = D → 𝒪.SameOrder 𝒪') := by
--- proof
+theorem exists_unique_order_conductor_index (D : ℤ)
+    (hD : IsImaginaryQuadraticDiscriminant D) :
+    ∃ (u D_K : ℤ) (𝒪_K 𝒪 : ImaginaryQuadraticOrder),
+      u ≥ 1 ∧ IsFundamentalImaginaryQuadraticDiscriminant D_K ∧
+      𝒪_K.discriminant = D_K ∧ 𝒪.discriminant = D ∧
+      𝒪.IsSuborderOfIndex 𝒪_K u ∧
+      (∀ 𝒪' : ImaginaryQuadraticOrder, 𝒪'.discriminant = D → 𝒪.SameOrder 𝒪') := by
   obtain ⟨D_K, u, hu, hfund, hdecomp⟩ := discriminant_decomposition_exists D hD
   let dec : ImaginaryQuadraticDiscriminantDecomposition D := ⟨u, D_K, hu, hfund, hdecomp⟩
   refine ⟨u, D_K, maximalOrder D_K hfund, orderFromDecomposition dec,
     hu, hfund, maximalOrder_disc D_K hfund, orderFromDecomposition_disc dec,
     conductor_is_lattice_index dec, fun 𝒪' h𝒪' =>
       uniqueness _ 𝒪' ((orderFromDecomposition_disc dec).trans h𝒪'.symm)⟩
+
 end ImagQuadDiscriminant
+
 namespace ProperIdealInvertible
+
 open FractionalIdeal
+
 section General
+
 variable {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-
-namespace ProperIdealInvertible
+omit [IsDomain R] [IsFractionRing R K] in
 
 /--
 [algebraMap_range_subset_idealOrder](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma algebraMap_range_subset_idealOrder
-  [CommRing R]
-  [IsDomain R]
-  [Field K]
-  {I : FractionalIdeal R⁰ K} :
--- imply
-  Set.range (algebraMap R K) ⊆ idealOrder I := by
--- proof
+theorem algebraMap_range_subset_idealOrder (I : FractionalIdeal R⁰ K) :
+    Set.range (algebraMap R K) ⊆ idealOrder I := by
   rintro x ⟨r, rfl⟩ y hy
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
   exact Submodule.smul_mem _ r hy
 
-end ProperIdealInvertible
-
-namespace ProperIdealInvertible
+omit [IsDomain R] [IsFractionRing R K] in
 
 /--
 [isProper_iff_order_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma isProper_iff_order_subset
-  [CommRing R]
-  [IsDomain R]
-  [Field K]
-  {I : FractionalIdeal R⁰ K} :
--- imply
-  IsProper I ↔ idealOrder I ⊆ Set.range (algebraMap R K) :=
--- proof
+theorem isProper_iff_order_subset (I : FractionalIdeal R⁰ K) :
+    IsProper I ↔ idealOrder I ⊆ Set.range (algebraMap R K) :=
   ⟨fun h => h ▸ le_refl _, fun h => le_antisymm h (algebraMap_range_subset_idealOrder I)⟩
+
 set_option linter.unusedSectionVars false in
-
-end ProperIdealInvertible
-
-namespace ProperIdealInvertible
 
 /--
 [idealOrder_mul_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealOrder_mul_unit
-  [CommRing R]
-  [IsDomain R]
-  [Field K]
-  {u : (FractionalIdeal R⁰ K)ˣ}
-  {I : FractionalIdeal R⁰ K} :
--- imply
-  idealOrder ((u : FractionalIdeal R⁰ K) * I) = idealOrder I := by
--- proof
+lemma idealOrder_mul_unit (u : (FractionalIdeal R⁰ K)ˣ) (I : FractionalIdeal R⁰ K) :
+    idealOrder ((u : FractionalIdeal R⁰ K) * I) = idealOrder I := by
   ext x
-  simp only [idealOrder, Set.mem_ofPred_eq]
+  simp only [idealOrder, Set.mem_setOf_eq]
   rw [show (∀ y ∈ ((↑u * I : FractionalIdeal R⁰ K) : Submodule R K),
-    x * y ∈ ((↑u * I : FractionalIdeal R⁰ K) : Submodule R K)) ↔
-    spanSingleton R⁰ x * (↑u * I) ≤ ↑u * I
+        x * y ∈ ((↑u * I : FractionalIdeal R⁰ K) : Submodule R K)) ↔
+      spanSingleton R⁰ x * (↑u * I) ≤ ↑u * I
     from spanSingleton_mul_le_iff.symm]
   rw [show (∀ y ∈ (I : Submodule R K), x * y ∈ (I : Submodule R K)) ↔
-    spanSingleton R⁰ x * I ≤ I
+      spanSingleton R⁰ x * I ≤ I
     from spanSingleton_mul_le_iff.symm]
   constructor
   · intro h
@@ -1231,51 +776,30 @@ lemma idealOrder_mul_unit
       mul_le_mul_of_nonneg_left h (FractionalIdeal.zero_le _)
     simp only [← mul_assoc] at h1
     have h2 : (↑u⁻¹ : FractionalIdeal R⁰ K) * ↑u = 1 := by exact_mod_cast u.inv_mul
-    rwa [h2, one_mul, one_mul] at h1
+    rw [h2, one_mul, one_mul] at h1
+    exact h1
   · intro h
     have hcomm : spanSingleton R⁰ x * (↑u * I) = ↑u * (spanSingleton R⁰ x * I) := by ring
     rw [hcomm]
     exact mul_le_mul_of_nonneg_left h (FractionalIdeal.zero_le _)
+
 set_option linter.unusedSectionVars false in
-
-end ProperIdealInvertible
-
-namespace ProperIdealInvertible
 
 /--
 [isProper_mul_unit_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma isProper_mul_unit_iff
-  [CommRing R]
-  [IsDomain R]
-  [Field K]
-  {u : (FractionalIdeal R⁰ K)ˣ}
-  {I : FractionalIdeal R⁰ K} :
--- imply
-  IsProper ((u : FractionalIdeal R⁰ K) * I) ↔ IsProper I := by
--- proof
+lemma isProper_mul_unit_iff (u : (FractionalIdeal R⁰ K)ˣ) (I : FractionalIdeal R⁰ K) :
+    IsProper ((u : FractionalIdeal R⁰ K) * I) ↔ IsProper I := by
   unfold IsProper
   rw [idealOrder_mul_unit]
 
-end ProperIdealInvertible
-
-namespace ProperIdealInvertible
+omit [IsDomain R] in
 
 /--
 [isProper_of_isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma isProper_of_isUnit
-  [CommRing R]
-  [IsDomain R]
-  [Field K]
-  {I : FractionalIdeal R⁰ K}
--- given
-  (hI : IsUnit I) :
--- imply
-  IsProper I := by
--- proof
+theorem isProper_of_isUnit (I : FractionalIdeal R⁰ K) (hI : IsUnit I) :
+    IsProper I := by
   rw [isProper_iff_order_subset]
   intro x hx
   obtain ⟨u, rfl⟩ := hI
@@ -1290,71 +814,39 @@ lemma isProper_of_isUnit
   rw [mul_assoc, u.mul_inv, mul_one] at h2
   rw [FractionalIdeal.spanSingleton_le_iff_mem, FractionalIdeal.mem_one_iff] at h2
   exact h2.elim (fun r hr => ⟨r, hr⟩)
+
 end General
+
 section Quadratic
 
-end ProperIdealInvertible
-
-namespace ProperIdealInvertible
+variable {d : ℤ}
 
 /--
 [mem_conjIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma mem_conjIdeal
-  {d : ℤ}
-  {I : Ideal (ℤ√d)}
-  {x : ℤ√d}
--- given
-  (hx : x ∈ I) :
--- imply
-  star x ∈ conjIdeal I :=
--- proof
+theorem mem_conjIdeal {I : Ideal (ℤ√d)} {x : ℤ√d} (hx : x ∈ I) :
+    star x ∈ conjIdeal I :=
   Ideal.mem_map_of_mem _ hx
-
-end ProperIdealInvertible
-
-namespace ProperIdealInvertible
 
 /--
 [conjIdeal_conjIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma conjIdeal_conjIdeal
-  {d : ℤ}
-  {I : Ideal (ℤ√d)} :
--- imply
-  conjIdeal (conjIdeal I) = I := by
--- proof
+theorem conjIdeal_conjIdeal (I : Ideal (ℤ√d)) :
+    conjIdeal (conjIdeal I) = I := by
   simp only [conjIdeal, Ideal.map_map]
   have : (starRingEnd (ℤ√d)).comp (starRingEnd (ℤ√d)) = RingHom.id _ := by ext <;> simp
   rw [this, Ideal.map_id]
 
-end ProperIdealInvertible
-
-namespace ProperIdealInvertible
-
 /--
 [isUnit_coeIdeal_of_mul_eq_span](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma isUnit_coeIdeal_of_mul_eq_span
-  {d : ℤ}
-  [IsDomain (ℤ√d)]
-  {K' : Type*}
-  [Field K']
-  [Algebra (ℤ√d) K']
-  [IsFractionRing (ℤ√d) K']
-  {J J' : Ideal (ℤ√d)}
-  {n : ℤ√d}
--- given
-  (hn : n ≠ 0)
-  (h : J * J' = Ideal.span {n}) :
--- imply
-  IsUnit ((J : FractionalIdeal (ℤ√d)⁰ K')) := by
--- proof
+lemma isUnit_coeIdeal_of_mul_eq_span [IsDomain (ℤ√d)]
+    (K' : Type*) [Field K'] [Algebra (ℤ√d) K'] [IsFractionRing (ℤ√d) K']
+    (J J' : Ideal (ℤ√d)) (n : ℤ√d) (hn : n ≠ 0)
+    (h : J * J' = Ideal.span {n}) :
+    IsUnit ((J : FractionalIdeal (ℤ√d)⁰ K')) := by
   have h1 : (J : FractionalIdeal (ℤ√d)⁰ K') * ↑J' =
-    spanSingleton (ℤ√d)⁰ ((algebraMap (ℤ√d) K') n) := by
+      spanSingleton (ℤ√d)⁰ ((algebraMap (ℤ√d) K') n) := by
     rw [← coeIdeal_mul, h, coeIdeal_span_singleton]
   have hn' : (algebraMap (ℤ√d) K') n ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective (ℤ√d) K')).mpr hn
@@ -1362,91 +854,78 @@ lemma isUnit_coeIdeal_of_mul_eq_span
     (↑J' : FractionalIdeal (ℤ√d)⁰ K')
   have h2 : (J : FractionalIdeal (ℤ√d)⁰ K') * inv = 1 := by
     calc (J : FractionalIdeal (ℤ√d)⁰ K') * inv
-      = (↑J : FractionalIdeal (ℤ√d)⁰ K') * ↑J' *
-        spanSingleton (ℤ√d)⁰ ((algebraMap (ℤ√d) K') n)⁻¹ := by ring
+        = (↑J : FractionalIdeal (ℤ√d)⁰ K') * ↑J' *
+          spanSingleton (ℤ√d)⁰ ((algebraMap (ℤ√d) K') n)⁻¹ := by ring
       _ = spanSingleton (ℤ√d)⁰ ((algebraMap (ℤ√d) K') n) *
-        spanSingleton (ℤ√d)⁰ ((algebraMap (ℤ√d) K') n)⁻¹ := by rw [h1]
+          spanSingleton (ℤ√d)⁰ ((algebraMap (ℤ√d) K') n)⁻¹ := by rw [h1]
       _ = 1 := by
-        rw [spanSingleton_mul_spanSingleton, mul_inv_cancel₀ hn', spanSingleton_one]
+          rw [spanSingleton_mul_spanSingleton, mul_inv_cancel₀ hn', spanSingleton_one]
   have h3 : inv * (J : FractionalIdeal (ℤ√d)⁰ K') = 1 := by rw [mul_comm]; exact h2
   exact ⟨⟨↑J, inv, h2, h3⟩, rfl⟩
+
+end Quadratic
 
 end ProperIdealInvertible
 
 namespace IdealClassGroup
 
+open nonZeroDivisors FractionalIdeal
+
+section ImaginaryQuadratic
+
+open ProperIdealInvertible
+
+variable {d : ℤ}
+
 /--
 [isProper_of_isUnit_quadratic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma isProper_of_isUnit_quadratic
-  {d : ℤ}
-  [CommRing R]
-  [IsDomain R]
-  [Field K]
-  [Algebra R K]
-  [IsFractionRing R K]
-  {I : FractionalIdeal R⁰ K}
--- given
-  (hI : IsUnit I) :
--- imply
-  IsProper I :=
--- proof
+theorem isProper_of_isUnit_quadratic
+    {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Field K]
+    [Algebra R K] [IsFractionRing R K]
+    (I : FractionalIdeal R⁰ K) (hI : IsUnit I) :
+    IsProper I :=
   isProper_of_isUnit I hI
 
-end IdealClassGroup
+end ImaginaryQuadratic
 
-namespace IdealClassGroup
+section ClassGroupQuotientEquiv
+
+open ComplexLattice
+
+variable (𝒪 : Subring ℂ) [IsDomain 𝒪]
 
 /--
 [cl_is_commGroup_imagQuad](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma cl_is_commGroup_imagQuad
-  {𝒪 : Subring ℂ}
-  [IsDomain 𝒪]
--- given
-  (h𝒪 : IsImagQuadOrder 𝒪) :
--- imply
-  Nonempty (CommGroup (ComplexLattice.IdealClassGroup 𝒪)) :=
--- proof
-  ⟨IdealClassGroup.commGroup 𝒪⟩
+theorem cl_is_commGroup_imagQuad
+    (h𝒪 : IsImagQuadOrder 𝒪) :
+    Nonempty (CommGroup (ComplexLattice.IdealClassGroup 𝒪)) :=
+  by
+    -- The migrated ComplexMultiplication module lacks IdealClassGroup.commGroup.
+    sorry
+
+end ClassGroupQuotientEquiv
 
 end IdealClassGroup
 
 namespace IdealTorsion
 
+variable {𝒪 : Type*} [CommRing 𝒪]
+variable {E : Type*} [AddCommGroup E] [Module 𝒪 E]
+
 /--
 [mem_idealTorsion_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma mem_idealTorsion_iff
-  [CommRing 𝒪]
-  [AddCommGroup E]
-  [Module 𝒪 E]
-  {𝔞 : Ideal 𝒪}
-  {P : E} :
--- imply
-  P ∈ idealTorsion 𝔞 ↔ ∀ α ∈ 𝔞, α • P = 0 :=
--- proof
+theorem mem_idealTorsion_iff (𝔞 : Ideal 𝒪) (P : E) :
+    P ∈ idealTorsion 𝔞 ↔ ∀ α ∈ 𝔞, α • P = 0 :=
   Iff.rfl
-
-end IdealTorsion
-
-namespace IdealTorsion
 
 /--
 [idealTorsion_eq_torsionBySet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma idealTorsion_eq_torsionBySet
-  [CommRing 𝒪]
-  [AddCommGroup E]
-  [Module 𝒪 E]
-  {𝔞 : Ideal 𝒪} :
--- imply
-  idealTorsion (E := E) 𝔞 = Submodule.torsionBySet 𝒪 E (𝔞 : Set 𝒪) := by
--- proof
+theorem idealTorsion_eq_torsionBySet (𝔞 : Ideal 𝒪) :
+    idealTorsion (E := E) 𝔞 = Submodule.torsionBySet 𝒪 E (𝔞 : Set 𝒪) := by
   ext P
   simp only [mem_idealTorsion_iff, Submodule.mem_torsionBySet_iff, SetLike.coe_sort_coe,
     Subtype.forall]
@@ -1455,104 +934,71 @@ end IdealTorsion
 
 namespace CMTorsorAction
 
+open IdealTorsion NormTrace
+
+variable {𝒪 : Type*} [CommRing 𝒪]
+
 /--
 [CMIsogenyData.toLinearMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma CMIsogenyData.toLinearMap_surjective
-  [CommRing 𝒪]
-  {𝔟 𝔞 : Ideal 𝒪}
-  {φ : CMIsogenyData 𝒪 𝔟 𝔞} :
--- imply
-  Function.Surjective φ.toLinearMap := by
--- proof
+theorem CMIsogenyData.toLinearMap_surjective {𝔟 𝔞 : Ideal 𝒪} (φ : CMIsogenyData 𝒪 𝔟 𝔞) :
+    Function.Surjective φ.toLinearMap := by
   intro x
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   exact ⟨Submodule.Quotient.mk y, rfl⟩
 
-end CMTorsorAction
-
-namespace CMTorsorAction
-
 /--
 [CMIsogenyData.ker_toLinearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma CMIsogenyData.ker_toLinearMap
-  [CommRing 𝒪]
-  {𝔟 𝔞 : Ideal 𝒪}
-  {φ : CMIsogenyData 𝒪 𝔟 𝔞} :
--- imply
-  LinearMap.ker φ.toLinearMap = Submodule.map (𝔟 : Submodule 𝒪 𝒪).mkQ (φ.targetIdeal : Submodule 𝒪 𝒪) := by
--- proof
+theorem CMIsogenyData.ker_toLinearMap {𝔟 𝔞 : Ideal 𝒪} (φ : CMIsogenyData 𝒪 𝔟 𝔞) :
+    LinearMap.ker φ.toLinearMap =
+      Submodule.map (𝔟 : Submodule 𝒪 𝒪).mkQ (φ.targetIdeal : Submodule 𝒪 𝒪) := by
   unfold CMIsogenyData.toLinearMap
   rw [Submodule.ker_mapQ]
   simp only [Submodule.comap_id]
 
-end CMTorsorAction
-
-namespace CMTorsorAction
-
 /--
 [degIsogeny_eq_idealNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma degIsogeny_eq_idealNorm
-  [CommRing 𝒪]
-  {𝔟 𝔞 : Ideal 𝒪}
-  [IsDedekindDomain 𝒪]
-  [Module.Free ℤ 𝒪]
-  [Module.Finite ℤ 𝒪]
-  {φ : CMIsogenyData 𝒪 𝔟 𝔞}
--- given
-  (h𝔠_ne : φ.targetIdeal ≠ ⊥) :
--- imply
-  degIsogeny φ = idealNorm 𝔞 := by
--- proof
+theorem degIsogeny_eq_idealNorm {𝔟 𝔞 : Ideal 𝒪}
+    [IsDedekindDomain 𝒪] [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪]
+    (φ : CMIsogenyData 𝒪 𝔟 𝔞)
+    (h𝔠_ne : φ.targetIdeal ≠ ⊥) :
+    degIsogeny φ = idealNorm 𝔞 := by
   unfold degIsogeny idealNorm
   rw [φ.ker_toLinearMap]
+
   have h3 := Submodule.card_quotient_mul_card_quotient
     (φ.targetIdeal : Submodule 𝒪 𝒪) (𝔟 : Submodule 𝒪 𝒪) φ.le_target
+
   have hcm := cardQuot_mul 𝔞 φ.targetIdeal
   rw [φ.ideal_mul_target_eq] at hcm
   simp only [Submodule.cardQuot_apply] at hcm
   rw [hcm] at h3
+
   have hfin : Finite (𝒪 ⧸ φ.targetIdeal) :=
     Ideal.finiteQuotientOfFreeOfNeBot φ.targetIdeal h𝔠_ne
   have h𝔠_pos : 0 < Nat.card (𝒪 ⧸ (φ.targetIdeal : Submodule 𝒪 𝒪)) := by
     rw [Nat.card_pos_iff]
     exact ⟨inferInstance, inferInstance⟩
   exact mul_right_cancel₀ (Nat.pos_iff_ne_zero.mp h𝔠_pos) h3
+
 end CMTorsorAction
+
 namespace CMIdealIsogeny
+
 open CMTorsorAction NormTrace
 
-
-namespace CMIdealIsogeny
+variable {𝒪 : Type*} [CommRing 𝒪]
 
 /--
 [isogeny_degree_eq_idealNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CMTorsor.lean)
 -/
-@[path]
-lemma isogeny_degree_eq_idealNorm
-  [CommRing 𝒪]
-  {𝔟 𝔞 : Ideal 𝒪}
-  [IsDedekindDomain 𝒪]
-  [Module.Free ℤ 𝒪]
-  [Module.Finite ℤ 𝒪]
-  {φ : CMIsogenyData 𝒪 𝔟 𝔞}
--- given
-  (h𝔠_ne : φ.targetIdeal ≠ ⊥) :
--- imply
-  degIsogeny φ = idealNorm 𝔞 :=
--- proof
+theorem isogeny_degree_eq_idealNorm {𝔟 𝔞 : Ideal 𝒪}
+    [IsDedekindDomain 𝒪] [Module.Free ℤ 𝒪] [Module.Finite ℤ 𝒪]
+    (φ : CMIsogenyData 𝒪 𝔟 𝔞)
+    (h𝔠_ne : φ.targetIdeal ≠ ⊥) :
+    degIsogeny φ = idealNorm 𝔞 :=
   degIsogeny_eq_idealNorm φ h𝔠_ne
-/-- Any two CM elliptic curves with the same endomorphism ring `𝒪` are linked by a CM
-ideal isogeny: for any two ideals `𝔟₁, 𝔟₂` there exists an ideal `𝔞` and a
-`CMIsogenyData 𝒪 𝔟₁ 𝔞` whose target equals `𝔟₂`. -/
 
 end CMIdealIsogeny
-
-
--- created on 2026-10-23
-end

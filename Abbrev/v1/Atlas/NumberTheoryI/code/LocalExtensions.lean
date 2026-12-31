@@ -54,18 +54,14 @@ All rights reserved.
 This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
-section MaxUnramifiedInvariance
+noncomputable abbrev AKLB_ramIdx
+    (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+    [Algebra A B] :=
+  (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal B)
 
-variable (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-
-variable (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-
-variable (L : Type*) [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
-
-noncomputable abbrev AKLB_ramIdx :=
-  (IsLocalRing.maximalIdeal A).ramificationIdx (IsLocalRing.maximalIdeal B)
-
-noncomputable abbrev AKLB_resDeg :=
+noncomputable abbrev AKLB_resDeg
+    (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (B : Type*) [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+    [Algebra A B] [IsLocalHom (algebraMap A B)] :=
   Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)
-
-end MaxUnramifiedInvariance

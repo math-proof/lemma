@@ -11,6 +11,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.CrossingTranslation
 public import Theorem.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part13
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 public import Theorem.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part68
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part66
 open Function MeasureTheory Set
 open scoped ENNReal NNReal BigOperators
 

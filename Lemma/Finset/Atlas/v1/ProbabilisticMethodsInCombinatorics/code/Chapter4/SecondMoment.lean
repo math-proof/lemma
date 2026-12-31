@@ -2,15 +2,19 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Abbrev.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.SecondMoment
 open MeasureTheory ProbabilityTheory Filter
+open scoped Topology
 
 
-namespace ProbabilityTheory
+open ProbabilityTheory
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [chebyshev_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/SecondMoment.lean)
 -/
 @[path]
-lemma chebyshev_inequality
+private lemma chebyshev_inequality
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsFiniteMeasure μ]
@@ -24,15 +28,12 @@ lemma chebyshev_inequality
 -- proof
   meas_ge_le_variance_div_sq hX ht
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
 
 /--
 [prob_eq_zero_le_variance_div_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/SecondMoment.lean)
 -/
 @[path]
-lemma prob_eq_zero_le_variance_div_sq
+private lemma prob_eq_zero_le_variance_div_sq
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsFiniteMeasure μ]
@@ -52,15 +53,12 @@ lemma prob_eq_zero_le_variance_div_sq
     _ ≤ ENNReal.ofReal (Var[X; μ] / (∫ ω, X ω ∂μ) ^ 2) :=
       meas_ge_le_variance_div_sq hX hE
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
 
 /--
 [tendsto_prob_eq_zero_of_variance_div_sq_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/SecondMoment.lean)
 -/
 @[path]
-lemma tendsto_prob_eq_zero_of_variance_div_sq_tendsto
+private lemma tendsto_prob_eq_zero_of_variance_div_sq_tendsto
   {m : MeasurableSpace Ω}
   {μ : Measure Ω}
   [IsFiniteMeasure μ]
@@ -76,17 +74,15 @@ lemma tendsto_prob_eq_zero_of_variance_div_sq_tendsto
     have h := ENNReal.tendsto_ofReal hVar
     rwa [ENNReal.ofReal_zero] at h
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup
-    (fun n => zero_le _) (fun n => prob_eq_zero_le_variance_div_sq (hX n) (hE n))
+    (fun n => zero_le)
+    (fun n => prob_eq_zero_le_variance_div_sq (hX n) (hE n))
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
 
 /--
 [second_moment_method](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/SecondMoment.lean)
 -/
 @[path]
-lemma second_moment_method
+private lemma second_moment_method
   {Ω : ℕ → Type*}
   [∀ n, MeasurableSpace (Ω n)]
   {μ : ∀ n, Measure (Ω n)}
@@ -107,9 +103,7 @@ lemma second_moment_method
     ENNReal.ofReal (Var[X n ; μ n] / (μ n)[X n] ^ 2) :=
     fun n => prob_eq_zero_le_variance_div_sq (hX n) (hμ_pos n)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h_upper_tends
-    (fun n => zero_le _) h_bound
-
-end ProbabilityTheory
+    (fun n => zero_le) h_bound
 
 
 -- created on 2026-10-23

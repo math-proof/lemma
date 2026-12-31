@@ -4,13 +4,16 @@ import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter9.Talagrand
 open MeasureTheory Real Set Metric Talagrand
 
 
-namespace Talagrand
+open Talagrand
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [sq_sub_le_half_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Talagrand.lean)
 -/
 @[path]
-lemma sq_sub_le_half_sq
+private lemma sq_sub_le_half_sq
   {n : ℕ}
   {t K : ℝ} :
 -- imply
@@ -18,15 +21,12 @@ lemma sq_sub_le_half_sq
 -- proof
   nlinarith [sq_nonneg (t - 2 * K)]
 
-end Talagrand
-
-namespace Talagrand
 
 /--
 [subgaussian_shift_center](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Talagrand.lean)
 -/
 @[path]
-lemma subgaussian_shift_center
+private lemma subgaussian_shift_center
   {n : ℕ}
   [MeasurableSpace Ω]
   {μ : Measure Ω}
@@ -60,7 +60,7 @@ lemma subgaussian_shift_center
     calc (μ {ω | t ≤ |X ω - a|}).toReal
       ≤ C₁ * Real.exp (-(c₁ * (t - K) ^ 2)) := le_trans h_tr hb
       _ ≤ C₁ * Real.exp (-(c₁ * (t ^ 2 / 2 - K ^ 2))) := by
-        gcongr; linarith [sq_sub_le_half_sq t K]
+        gcongr; linarith [sq_sub_le_half_sq (n := 0) (t := t) (K := K)]
       _ = C₁ * Real.exp (c₁ * K ^ 2 + (-(c₁ / 2 * t ^ 2))) := by
         congr 1; ring_nf
       _ = C₁ * (Real.exp (c₁ * K ^ 2) * Real.exp (-(c₁ / 2 * t ^ 2))) := by
@@ -83,10 +83,6 @@ lemma subgaussian_shift_center
       Real.exp (c₁ * K ^ 2) * Real.exp (-(c₁ / 2 * t ^ 2)) :=
       Real.exp_add _ _
     nlinarith [Real.exp_pos (c₁ * K ^ 2), Real.exp_pos (-(c₁ / 2 * t ^ 2))]
-/-- The distance function $x \mapsto \operatorname{dist}(x, V)$ to a linear subspace $V$
-is convex and $1$-Lipschitz. -/
-
-end Talagrand
 
 
 -- created on 2026-10-23

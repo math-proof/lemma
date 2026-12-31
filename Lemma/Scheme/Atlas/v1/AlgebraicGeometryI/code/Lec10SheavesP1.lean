@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec10SheavesP1.Part3
+
+
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
 
 
@@ -8,7 +9,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeo
 [pushforward_sheaf_of_sheaf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec10SheavesP1.lean)
 -/
 @[path]
-lemma pushforward_sheaf_of_sheaf
+private lemma pushforward_sheaf_of_sheaf
   {C : Type u}
   [Category.{v} C]
   {X Y : TopCat.{w}}
@@ -25,7 +26,7 @@ lemma pushforward_sheaf_of_sheaf
 [sheafification_iso_of_isSheaf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec10SheavesP1.lean)
 -/
 @[path]
-lemma sheafification_iso_of_isSheaf
+private lemma sheafification_iso_of_isSheaf
   {C : Type u}
   [Category.{v} C]
   {J : GrothendieckTopology C}
@@ -43,7 +44,7 @@ lemma sheafification_iso_of_isSheaf
 [stalk_functor_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec10SheavesP1.lean)
 -/
 @[path]
-lemma stalk_functor_exact
+private lemma stalk_functor_exact
   {C : Type v}
   [Category.{u} C]
   [HasColimits C]
@@ -63,4 +64,8 @@ lemma stalk_functor_exact
   TopCat.Sheaf.exact_iff_stalkFunctor_map_exact S
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

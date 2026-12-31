@@ -8,11 +8,11 @@ public import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
 public import Lemma.Hyperreal.EqStdPart_0
 public import Lemma.Hyperreal.StInv.eq.Inv.of.EqSt
 public import Lemma.Hyperreal.Infinitesimal0
-public import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalSubDiv.Infinitesimal
+public import Lemma.Hyperreal.Function_0
 public import Lemma.Nat.NotLt.is.Ge
 public import Abbrev.Analysis.Real.Relational
 import Lemma.Hyperreal.NotInfinite.of.NeSt_0
-import Lemma.Hyperreal.NotInfinitesimalSubDiv.of.NotInfinitesimal.Infinitesimal
+import Lemma.Hyperreal.NotImpSubDiv.NotImp_0
 @[expose] public section
 
 open Hyperreal Rat Nat Int
@@ -51,7 +51,7 @@ instance : XEq ℝ* where
             ·
               assumption
             ·
-              have := NotInfinitesimalSubDiv.of.NotInfinitesimal.Infinitesimal h_a h_b (d := 1)
+              have := NotImpSubDiv.NotImp_0 h_a h_b (d := 1)
               aesop
         else
           simp [h_a] at ⊢ h
@@ -73,10 +73,10 @@ instance : XEq ℝ* where
             if h_c : c → 0 then
               simp [h_c]
             else
-              have := NotInfinitesimalSubDiv.of.NotInfinitesimal.Infinitesimal h_b h_c (d := 1)
+              have := NotImpSubDiv.NotImp_0 h_b h_c (d := 1)
               aesop
           else
-            have := NotInfinitesimalSubDiv.of.NotInfinitesimal.Infinitesimal h_a h_b (d := 1)
+            have := NotImpSubDiv.NotImp_0 h_a h_b (d := 1)
             aesop
         else
           simp [h_a] at ⊢ h_ab

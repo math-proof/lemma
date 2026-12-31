@@ -4,13 +4,16 @@ import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter2.SumFree
 open Finset SumFree
 
 
-namespace SumFree
+open SumFree
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [middleThird_sumFree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/SumFree.lean)
 -/
 @[path]
-lemma middleThird_sumFree
+private lemma middleThird_sumFree
   {p : ℕ}
   [NeZero p]
   {a b : ZMod p}
@@ -41,15 +44,12 @@ lemma middleThird_sumFree
       rw [Nat.mod_eq_sub_mod hge]; exact Nat.mod_eq_of_lt (by omega)
     rw [hmod] at h1 h2; omega
 
-end SumFree
-
-namespace SumFree
 
 /--
 [card_filter_mul_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/SumFree.lean)
 -/
 @[path]
-lemma card_filter_mul_right
+private lemma card_filter_mul_right
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {a : ZMod p}
@@ -68,15 +68,12 @@ lemma card_filter_mul_right
     · intro ⟨y, hy, hyt⟩; rw [← hyt, mul_assoc, inv_mul_cancel₀ ha, mul_one]; exact hy]
   exact Finset.card_map _
 
-end SumFree
-
-namespace SumFree
 
 /--
 [card_filter_val_Ioc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/SumFree.lean)
 -/
 @[path]
-lemma card_filter_val_Ioc
+private lemma card_filter_val_Ioc
   {p : ℕ}
   [NeZero p]
   {a b : ℕ}
@@ -100,15 +97,12 @@ lemma card_filter_val_Ioc
       Nat.mod_eq_of_lt (show x < p by omega), Nat.mod_eq_of_lt (show y < p by omega)] at h)]
   exact Nat.card_Ioc a b
 
-end SumFree
-
-namespace SumFree
 
 /--
 [double_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/SumFree.lean)
 -/
 @[path]
-lemma double_count
+private lemma double_count
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {A : Finset ℤ}
@@ -123,19 +117,16 @@ lemma double_count
   simp_rw [step1, Finset.sum_comm (s := Finset.univ) (t := A)]
   have step2 : ∀ a ∈ A, ∑ t : ZMod p, (if t * (a : ZMod p) ∈ B then 1 else 0 : ℕ) = B.card := by
     intro a ha
-    have h := card_filter_mul_right (hA a ha) B
+    have h := card_filter_mul_right (B := B) (hA a ha)
     rw [Finset.card_filter] at h; exact h
   rw [Finset.sum_congr rfl step2, Finset.sum_const, smul_eq_mul]
 
-end SumFree
-
-namespace SumFree
 
 /--
 [intCast_ne_zero_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/SumFree.lean)
 -/
 @[path]
-lemma intCast_ne_zero_of_lt
+private lemma intCast_ne_zero_of_lt
   {p : ℕ}
   [Fact (Nat.Prime p)]
   {a : ℤ}
@@ -151,15 +142,12 @@ lemma intCast_ne_zero_of_lt
   rw [Int.abs_eq_natAbs] at h1
   exact absurd (show (a.natAbs : ℤ) < (p : ℤ) from by exact_mod_cast hap) (not_lt.mpr h1)
 
-end SumFree
-
-namespace SumFree
 
 /--
 [erdos_sumFree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter2/SumFree.lean)
 -/
 @[path]
-lemma erdos_sumFree
+private lemma erdos_sumFree
   {A : Finset ℤ}
 -- given
   (hA : ∀ a ∈ A, a ≠ 0) :
@@ -180,7 +168,8 @@ lemma erdos_sumFree
   have hAmod : ∀ a ∈ A, (a : ZMod p) ≠ 0 := fun a ha =>
     intCast_ne_zero_of_lt (hA a ha) (Nat.lt_of_le_of_lt (Finset.le_sup' _ ha) hpM)
   set B := Finset.univ.filter (fun x : ZMod p => p / 3 < ZMod.val x ∧ ZMod.val x ≤ 2 * p / 3)
-  have hBcard : B.card = 2 * p / 3 - p / 3 := card_filter_val_Ioc p (p / 3) (2 * p / 3) (by omega)
+  have hBcard : B.card = 2 * p / 3 - p / 3 :=
+    card_filter_val_Ioc (p := p) (a := p / 3) (b := 2 * p / 3) (by omega)
   have h0B : (0 : ZMod p) ∉ B := by
     simp only [B, mem_filter, mem_univ, true_and, ZMod.val_zero]
     omega
@@ -191,7 +180,7 @@ lemma erdos_sumFree
     simp only [mem_filter, zero_mul, not_and_or]
     exact Or.inr h0B
   have hsum : ∑ t : ZMod p, (A.filter (fun a : ℤ => t * (a : ZMod p) ∈ B)).card =
-    A.card * B.card := double_count A B hAmod
+    A.card * B.card := double_count (A := A) (B := B) hAmod
   set f : ZMod p → ℕ := fun t => (A.filter (fun a : ℤ => t * (a : ZMod p) ∈ B)).card
   have hnonzero_sum : ∑ t ∈ (Finset.univ : Finset (ZMod p)).filter (· ≠ 0), f t =
     A.card * B.card := by
@@ -238,8 +227,6 @@ lemma erdos_sumFree
   rw [htc_eq] at hc
   simp only [B, mem_filter, mem_univ, true_and] at ha hb hc
   exact middleThird_sumFree hp3 hp2 ha.2.1 ha.2.2 hb.2.1 hb.2.2 hc.2
-
-end SumFree
 
 
 -- created on 2026-10-23

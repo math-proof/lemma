@@ -25,15 +25,15 @@ private lemma main
   [Module R Y]
   {f : X →ₗ[R] Y}
 -- given
-  (hf : Function.Surjective f) :
+  (h₀ : Function.Surjective f) :
 -- imply
   Function.Surjective (fun (φ : V →ₗ[R] X) => f.comp φ) := by
 -- proof
   intro ψ
   have : Module.Projective R V := Module.Projective.of_free
-  obtain ⟨φ, hφ⟩ := Module.projective_lifting_property f ψ hf
+  obtain ⟨φ, hφ⟩ := Module.projective_lifting_property f ψ h₀
   exact ⟨φ, by ext v; exact LinearMap.congr_fun hφ v⟩
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2026-12-31

@@ -8,10 +8,10 @@ public import Lemma.Nat.EqSubAdd
 public import Lemma.List.GetAppend.eq.Get.of.GtLength
 public import Lemma.Nat.LtSub.is.Lt_Add.of.Ge
 public import Lemma.Nat.Ne_Sub.of.NeAdd.Ge
-public import Lemma.List.GetSwap.eq.Get.of.GtLengthSwap.GtLength
+public import Lemma.List.GetSwap.eq.Get.GtLength.GtLength
 public import Lemma.List.GetElem.eq.None.of.LeLength
 public import Lemma.Bool.NotAnd.is.OrNotS
-public import Lemma.List.EqSwap.of.LeLength
+public import Lemma.List.EqSwap.LeLength
 public import Lemma.List.LengthSwap.eq.Length
 open List Bool Nat
 
@@ -51,10 +51,10 @@ private lemma main
         split_ifs with h_ki h_kj
         ·
           simp [h_ki]
-          rw [GetSwap.eq.Get.of.GtLengthSwap.GtLength (by linarith) (by linarith)]
+          rw [GetSwap.eq.Get.GtLength.GtLength (by linarith) (by linarith)]
         ·
           simp [h_kj]
-          rw [GetSwap.eq.Get.of.GtLengthSwap.GtLength.left (by linarith) (by linarith)]
+          rw [GetSwap.eq.Get.GtLength.GtLength.left (by linarith) (by linarith)]
         ·
           simp_all
           rw [GetSwap.eq.Ite.of.GtLength.GtLength.GtLength (by simp_all) (by simp_all)]
@@ -78,9 +78,9 @@ private lemma main
     simp at h
     obtain h | h := h
     ·
-      repeat rw [EqSwap.of.LeLength.left (by simp_all)]
+      repeat rw [EqSwap.LeLength.left (by simp_all)]
     ·
-      repeat rw [EqSwap.of.LeLength (by simp_all)]
+      repeat rw [EqSwap.LeLength (by simp_all)]
 
 
 -- created on 2025-06-10

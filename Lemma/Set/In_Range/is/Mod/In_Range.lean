@@ -1,6 +1,6 @@
 import Def.Data.List.Slice
 import Lemma.Int.EqSign_1.Gt_0
-import Lemma.Int.Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0
+import Lemma.Int.EqMod.EqModS.Ne_0
 import Lemma.Int.Sign.eq.Neg1.Lt_0
 open Int Slice
 
@@ -391,7 +391,7 @@ private lemma main
           obtain ⟨j, hj⟩ := mem_sliced_indices_pos h_start_lt h_stop_le Nat.one_pos x h_sign
           have h_x_lt_stop := mem_sliced_indices_pos_lt_stop h_start_lt h_stop_le Nat.one_pos x h_sign
           have hj_mod : j % step.succ = 0 := by
-            have hj := Mod.eq.Zero.of.ModAdd.eq.Mod.Ne_0
+            have hj := EqMod.EqModS.Ne_0
               (show (step.succ : ℤ) ≠ 0 from Nat.cast_ne_zero.mpr (Nat.succ_ne_zero step))
               (show ((start : ℤ) + j) % (step.succ : ℤ) = (start : ℤ) % (step.succ : ℤ) by
                 exact_mod_cast (by simpa [hj, Nat.one_mul] using h_mod_nat))

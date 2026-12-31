@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.AlgebraicGeometryI.code.Lec20ConormalSequence
+
+
 open AlgebraicGeometry CategoryTheory KaehlerDifferential
 
 
@@ -8,7 +10,7 @@ open AlgebraicGeometry CategoryTheory KaehlerDifferential
 [closedImmersion_stalkMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
 @[path]
-lemma closedImmersion_stalkMap_surjective
+private lemma closedImmersion_stalkMap_surjective
   {X Z : Scheme.{u}}
   {i : Z ⟶ X}
   [IsClosedImmersion i]
@@ -22,7 +24,7 @@ lemma closedImmersion_stalkMap_surjective
 [conormalSequence_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
 @[path]
-lemma conormalSequence_exact
+private lemma conormalSequence_exact
   {R : Type u}
   [CommRing R]
   {A : Type u}
@@ -44,7 +46,7 @@ lemma conormalSequence_exact
 [conormalSequence_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
 @[path]
-lemma conormalSequence_surjective
+private lemma conormalSequence_surjective
   {R : Type u}
   [CommRing R]
   {A : Type u}
@@ -64,7 +66,7 @@ lemma conormalSequence_surjective
 [jacobiZariski_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
 @[path]
-lemma jacobiZariski_exact
+private lemma jacobiZariski_exact
   {R : Type u}
   [CommRing R]
   {A : Type u}
@@ -84,8 +86,7 @@ section ConormalPart2
 /--
 [conormalSequence_injective_iff_h1Cotangent_subsingleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
-@[path]
-lemma conormalSequence_injective_iff_h1Cotangent_subsingleton
+private lemma conormalSequence_injective_iff_h1Cotangent_subsingleton
   {R : Type u}
   [CommRing R]
   {A : Type u}
@@ -107,8 +108,7 @@ lemma conormalSequence_injective_iff_h1Cotangent_subsingleton
 /--
 [conormalSequence_injective_of_formallySmooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
-@[path]
-lemma conormalSequence_injective_of_formallySmooth
+private lemma conormalSequence_injective_of_formallySmooth
   {R : Type u}
   [CommRing R]
   {A : Type u}
@@ -120,13 +120,13 @@ lemma conormalSequence_injective_of_formallySmooth
 -- imply
   Function.Injective P.cotangentComplex := by
 -- proof
-  rwa [P.cotangentComplex_injective_iff]
+  rw [P.cotangentComplex_injective_iff]
+  infer_instance
 
 /--
 [conormalSequence_ses_iff_smooth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
-@[path]
-lemma conormalSequence_ses_iff_smooth
+private lemma conormalSequence_ses_iff_smooth
   {X Z S : Scheme.{u}}
   {i : Z ⟶ X}
   [IsClosedImmersion i]
@@ -144,8 +144,7 @@ section ConormalPart3
 /--
 [conormalSequence_smoothLocus_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
-@[path]
-lemma conormalSequence_smoothLocus_isOpen
+private lemma conormalSequence_smoothLocus_isOpen
   {X Z S : Scheme.{u}}
   {i : Z ⟶ X}
   [IsClosedImmersion i]
@@ -160,8 +159,7 @@ lemma conormalSequence_smoothLocus_isOpen
 /--
 [conormalSequence_smoothness_propagates](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec20ConormalSequence.lean)
 -/
-@[path]
-lemma conormalSequence_smoothness_propagates
+private lemma conormalSequence_smoothness_propagates
   {X Z S : Scheme.{u}}
   {i : Z ⟶ X}
   [IsClosedImmersion i]
@@ -174,9 +172,13 @@ lemma conormalSequence_smoothness_propagates
 -- imply
   ∃ (U : TopologicalSpace.Opens Z), z₀ ∈ U ∧ ∀ z ∈ U, ((i ≫ f).stalkMap z).hom.FormallySmooth := by
 -- proof
-  have hopen := conormalSequence_smoothLocus_isOpen i f
+  have hopen := conormalSequence_smoothLocus_isOpen (i := i) (f := f)
   exact ⟨⟨{z | ((i ≫ f).stalkMap z).hom.FormallySmooth}, hopen⟩, hz₀, fun z hz => hz⟩
 end ConormalPart3
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

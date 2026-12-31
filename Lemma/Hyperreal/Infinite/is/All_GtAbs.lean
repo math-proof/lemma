@@ -25,13 +25,13 @@ private lemma main
       intro hInf ⟨δ, hδ⟩
       have hPos := InfinitePos.Infinite.Gt_0 hInf h
       have := (InfinitePos.is.All_Gt.pos x).mp hPos ⟨δ, hδ⟩
-      simpa [EqAbs.of.Gt_0 h] using this
+      simpa [EqAbs.Gt_0 h] using this
     ·
       intro hAbs
       refine ((InfinitePos.is.Infinite.Gt_0 x).mp ?_).1
       refine InfinitePos.of.All_Gt.pos ?_
       intro ⟨δ, hδ⟩
-      simpa [EqAbs.of.Gt_0 h] using hAbs ⟨δ, hδ⟩
+      simpa [EqAbs.Gt_0 h] using hAbs ⟨δ, hδ⟩
   else if h : x < 0 then
     constructor
     ·

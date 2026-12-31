@@ -18,7 +18,7 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Abbrev.Combinatorics.SimpleGraph.FleischnerStrong.Part5
+public import Abbrev.EdgeIndexedMultigraph.TypeMax.Function_EdgeTransition
 
 
 public section

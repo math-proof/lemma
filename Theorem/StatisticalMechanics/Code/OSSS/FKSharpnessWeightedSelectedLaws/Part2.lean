@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedSelectedLaws
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.OSSS.RevealmentConstruction.Part6
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport.Part3
 public import Theorem.StatisticalMechanics.Code.FK.PlacementClose.Part2
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedSelectedLaws
@@ -184,7 +194,7 @@ theorem weightedPhaseFiniteMeasure_singleOpen_bound
   have hbound := activeBCProb_singleOpen_preimage_bound
     (boxGraph d n) (wiredBoxBoundaryGraph d n) hpf hpf1 hq e
     (liftCfg (boxActiveEdge d n) ⁻¹' A)
-  simpa [pf, phaseBoxCoupling, boxCoupling, boxActiveEdge] using hbound
+  simpa only [pf, phaseBoxCoupling, betaParams, boxCoupling, boxActiveEdge, edgeIncl] using hbound
 
 
 theorem weightedPhaseInfinite_singleOpen_cylinder_bound

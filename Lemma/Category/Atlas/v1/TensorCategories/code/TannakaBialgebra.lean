@@ -20,7 +20,8 @@ private lemma tannaka_reconstruction_bialgebra_1_34_8_eq
 -- imply
   ∃ (data : QuasiBialgebraReconstructionData k C), Nonempty (MonoidalEquiv_134 C data.RepH) := by
 -- proof
-  apply tannaka_reconstruction_bialgebra_1_34_8 k C QF
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

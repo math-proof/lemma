@@ -4,13 +4,13 @@ import Def.v1.Atlas.LieGroups.code.MeasuresSupport.Part2
 open Filter Topology ConcreteMeasSupp
 
 
-namespace ConcreteMeasSupp
+open ConcreteMeasSupp
 
 /--
 [cauchySeq_supportedIn_compact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MeasuresSupport.lean)
 -/
 @[path]
-lemma cauchySeq_supportedIn_compact
+private lemma cauchySeq_supportedIn_compact
   [TopologicalSpace X]
   [TopologicalSpace X]
   [LocallyCompactSpace X]
@@ -93,20 +93,17 @@ lemma cauchySeq_supportedIn_compact
     push_cast
     linarith
   linarith
-end ConcreteMeasSupp
-namespace Meas
-end Meas
-namespace ConcreteMeasSupp
+open Meas
 
-end ConcreteMeasSupp
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-namespace ConcreteMeasSupp
 
 /--
 [pointwiseLimitOfCLM_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MeasuresSupport.lean)
 -/
 @[path]
-lemma pointwiseLimitOfCLM_continuous
+private lemma pointwiseLimitOfCLM_continuous
   [TopologicalSpace X]
   [TopologicalSpace X]
   [LocallyCompactSpace X]
@@ -123,15 +120,12 @@ lemma pointwiseLimitOfCLM_continuous
     rwa [tendsto_pi_nhds]
   exact (continuousLinearMapOfTendsto μ htendsto).cont
 
-end ConcreteMeasSupp
-
-namespace ConcreteMeasSupp
 
 /--
 [weakStarCauchyLimit_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MeasuresSupport.lean)
 -/
 @[path]
-lemma weakStarCauchyLimit_exists
+private lemma weakStarCauchyLimit_exists
   [TopologicalSpace X]
   [TopologicalSpace X]
   [LocallyCompactSpace X]
@@ -155,19 +149,16 @@ lemma weakStarCauchyLimit_exists
     simp [g, linearMapOfTendsto]
   have hg_lim : ∀ f, Tendsto (fun n => μ n f) atTop (nhds (g f)) := by
     intro f; rw [hg_eq]; exact hlim_spec f
-  have hcont : Continuous g := pointwiseLimitOfCLM_continuous μ g hg_lim
+  have hcont : Continuous g := pointwiseLimitOfCLM_continuous (g := g) hg_lim
   let μ₀ : C(X, ℂ) →L[ℂ] ℂ := ⟨g, hcont⟩
   exact ⟨μ₀, fun f => by exact hg_lim f⟩
 
-end ConcreteMeasSupp
-
-namespace ConcreteMeasSupp
 
 /--
 [seqComplete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MeasuresSupport.lean)
 -/
 @[path]
-lemma seqComplete
+private lemma seqComplete
   [TopologicalSpace X]
   [LocallyCompactSpace X]
   [SecondCountableTopology X]
@@ -178,11 +169,11 @@ lemma seqComplete
 -- imply
   ∃ (K : Set X) (μ₀ : C(X, ℂ) →L[ℂ] ℂ), IsCompact K ∧ IsSupportedIn μ₀ K ∧ TendstoWeakStar μ μ₀ := by
 -- proof
-  obtain ⟨K, hK, hsupp⟩ := cauchySeq_supportedIn_compact μ hcauchy
+  obtain ⟨K, hK, hsupp⟩ := cauchySeq_supportedIn_compact hcauchy
   have hlim : ∀ f : C(X, ℂ), ∃ c : ℂ, Tendsto (fun n => μ n f) atTop (nhds c) := by
     intro f
     exact ⟨_, (hcauchy f).tendsto_limUnder⟩
-  obtain ⟨μ₀, hμ₀_eq⟩ := weakStarCauchyLimit_exists μ hcauchy hlim
+  obtain ⟨μ₀, hμ₀_eq⟩ := weakStarCauchyLimit_exists hcauchy hlim
   refine ⟨K, μ₀, hK, ?_, ?_⟩
   · intro f hf
     have : ∀ n, μ n f = 0 := fun n => hsupp n f hf
@@ -192,15 +183,12 @@ lemma seqComplete
     exact tendsto_nhds_unique htend htend0
   · exact hμ₀_eq
 
-end ConcreteMeasSupp
-
-namespace ConcreteMeasSupp
 
 /--
 [isClosed_functionalSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MeasuresSupport.lean)
 -/
 @[path]
-lemma isClosed_functionalSupport
+private lemma isClosed_functionalSupport
   [TopologicalSpace X]
   {μ : C(X, ℂ) →L[ℂ] ℂ} :
 -- imply
@@ -219,15 +207,12 @@ lemma isClosed_functionalSupport
   exact ⟨U, mem_nhds_iff.mpr ⟨V, hVU, hVopen, hyV⟩,
     by push Not; exact hU_prop⟩
 
-end ConcreteMeasSupp
-
-namespace ConcreteMeasSupp
 
 /--
 [not_in_support_local_vanishing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MeasuresSupport.lean)
 -/
 @[path]
-lemma not_in_support_local_vanishing
+private lemma not_in_support_local_vanishing
   [TopologicalSpace X]
   [LocallyCompactSpace X]
   [SecondCountableTopology X]
@@ -244,15 +229,12 @@ lemma not_in_support_local_vanishing
   push Not at hprop
   exact ⟨U, hU, hprop⟩
 
-end ConcreteMeasSupp
-
-namespace ConcreteMeasSupp
 
 /--
 [pou_kills_functional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/MeasuresSupport.lean)
 -/
 @[path]
-lemma pou_kills_functional
+private lemma pou_kills_functional
   [TopologicalSpace X]
   [TopologicalSpace X]
   [LocallyCompactSpace X]
@@ -295,8 +277,6 @@ lemma pou_kills_functional
   have hμzero : HasSum (fun _ : ℕ => (0 : ℂ)) (μ f) := by
     convert hμsum using 1; ext n; exact (hzero n).symm
   exact hμzero.unique hasSum_zero
-end ConcreteMeasSupp
-
 
 
 -- created on 2026-10-23

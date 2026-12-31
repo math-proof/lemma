@@ -22,6 +22,7 @@ public import Mathlib.RingTheory.Ideal.Colon
 public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Instance.v1.Atlas.EllipticCurves.code.CMTorsor
+public import Abbrev.Type.Type.Type
 
 
 public section

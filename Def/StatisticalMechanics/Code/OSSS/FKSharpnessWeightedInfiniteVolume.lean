@@ -2,6 +2,7 @@ module
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodicRepair.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointPositiveFull
 public import Theorem.StatisticalMechanics.Code.Foundations.Prokhorov
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
 open MeasureTheory
 open scoped BigOperators Classical
 open Set Filter Topology

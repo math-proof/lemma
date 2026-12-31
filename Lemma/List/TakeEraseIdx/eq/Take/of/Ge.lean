@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.List.EqEraseIdx.of.LeLength
+public import Lemma.List.EqEraseIdx.LeLength
 public import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
 open List
 public section
@@ -21,7 +21,7 @@ private lemma main
     rw [EraseIdx.eq.Append_Drop_Add_1]
     rw [List.take_append_of_le_length h_le_length, List.take_take, min_eq_left h]
   else
-    rw [EqEraseIdx.of.LeLength (by linarith)]
+    rw [EqEraseIdx.LeLength (by linarith)]
 
 
 -- created on 2025-10-03

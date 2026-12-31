@@ -1,5 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part5
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
 open Finset Set SimpleGraph
 
 
@@ -35,7 +36,7 @@ def ocd_innerRestrictActive
     have he : e.1 ∈ Gin.edgeSet := e.2
     rw [← e.1.out_eq] at he ⊢
     rw [ocd_innerEdge_mk, SimpleGraph.mem_edgeSet, ← hadjm]
-    simpa only [SimpleGraph.mem_edgeSet] using he⟩
+    exact he⟩
 
 end
 end StatMech.FK

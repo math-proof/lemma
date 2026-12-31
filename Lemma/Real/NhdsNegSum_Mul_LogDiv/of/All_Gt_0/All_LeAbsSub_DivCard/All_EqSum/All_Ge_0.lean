@@ -2,7 +2,7 @@ module
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Nat.Choose.Multinomial
-public import Lemma.Real.AbsAddMulInvLogSum_MulDivLog.le.DivMulCardAddDivLog2'1.of.All_Gt_0.EqSum.Gt_0
+public import Lemma.Real.AbsAddMulInv_LogMulMultinomialUniv_Prod_Pow.le.DivMulCard_AddDivLog_21.All_ImpLtS0.EqSum.Lt0
 public import Lemma.Real.Nhds_Sum_Mul_LogDiv.of.All_Gt_0.All_LeAbsSub_DivCard.All_Ge_0
 public import Initialize.Tactic.Attr.Basic
 open Asymptotics Filter Finset Real
@@ -37,7 +37,7 @@ private lemma tendsto_rate
       (show Tendsto (fun n : ℕ => (Fintype.card α : ℝ) * (log (n : ℝ) / 2 + 1) / n) atTop (nhds 0) from tendsto_err)
     filter_upwards [eventually_gt_atTop 0] with n hn
     have hle :=
-      AbsAddMulInvLogSum_MulDivLog.le.DivMulCardAddDivLog2'1.of.All_Gt_0.EqSum.Gt_0 hn (hsum n hn) (fun a _ => hm a)
+      AbsAddMulInv_LogMulMultinomialUniv_Prod_Pow.le.DivMulCard_AddDivLog_21.All_ImpLtS0.EqSum.Lt0 hn (hsum n hn) (fun a _ => hm a)
     simpa [rate, kl] using hle
   have hkl : Tendsto kl atTop (nhds (∑ a, ν a * log (ν a / m a))) := by
     simpa [kl] using Nhds_Sum_Mul_LogDiv.of.All_Gt_0.All_LeAbsSub_DivCard.All_Ge_0 hν hclose hm

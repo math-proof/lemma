@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part4
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBeta
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.FK.BoxTailLimit
+import all Def.StatisticalMechanics.Code.FK.MonoBC.Part2
+import all Def.StatisticalMechanics.Code.FK.MonoBC.Part3
+import all Def.StatisticalMechanics.Code.FK.MonoBC.Part4
+import all Def.StatisticalMechanics.Code.FK.RandomCluster.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedThreshold.Part2
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedThreshold.Part4
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume.Part4
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedThreshold.Part4
 public import Theorem.StatisticalMechanics.Code.IsingFK.PcUpperAllDimensions
 open scoped BigOperators
@@ -33,7 +46,7 @@ theorem edgeProductW_cross_params
   classical
   unfold edgeProductW
   rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro e he
     apply mul_nonneg
     · split <;> linarith [hpf1 e, hpf1' e]
@@ -181,7 +194,11 @@ theorem wiredFinite_shell_le_weightedPhaseFinite
           (fun _ => (1 : Real)) omega * bcProbW
             (boxGraph d R) (OSSS.WiredBoxDifferential.wiredBoxBoundaryGraph d R)
               pf q omega := by
-      simpa only [bcProbW_const, bcProb_clique_eq_wiredFkProb] using hmono
+      refine le_trans (le_of_eq ?_) hmono
+      apply Finset.sum_congr rfl
+      intro omega _
+      rw [bcProbW_const]
+      exact congrArg (_ * ·) (bcProb_clique_eq_wiredFkProb (boxGraph d R) (boxBoundary d R) p q omega).symm
     _ = ((OSSS.FKSharpnessWeightedInfiniteVolume.weightedPhaseFiniteMeasure
           d R phaseJ a hJ q beta (zero_lt_one.trans_le hq) hbeta :
           ProbabilityMeasure (ConfigSpace (Sym2 (Lattice.Site d)))) :

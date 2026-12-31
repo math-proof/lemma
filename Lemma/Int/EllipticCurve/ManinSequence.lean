@@ -6,13 +6,13 @@ open MathlibExt.AlgebraicGeometry.EllipticCurve
 open ManinDegreeData
 
 
-namespace Int
+open Int
 
 /--
 [eq_quadratic_of_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinSequence.lean)
 -/
 @[path]
-lemma eq_quadratic_of_recurrence
+private lemma eq_quadratic_of_recurrence
   {d : ℤ → ℤ}
   {q N n : ℤ}
 -- given
@@ -47,15 +47,12 @@ lemma eq_quadratic_of_recurrence
       linarith
   exact (hpair n).1
 
-end Int
-
-namespace Int
 
 /--
 [sq_le_four_mul_of_quadratic_nonnegative](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinSequence.lean)
 -/
 @[path]
-lemma sq_le_four_mul_of_quadratic_nonnegative
+private lemma sq_le_four_mul_of_quadratic_nonnegative
   {a q : ℤ}
 -- given
   (hnonneg : ∀ n : ℤ, 0 ≤ n ^ 2 + a * n + q)
@@ -82,17 +79,19 @@ lemma sq_le_four_mul_of_quadratic_nonnegative
     apply hnotTwoZeros (-k - 1) hzleft
     convert hzright using 1
     ring
-end Int
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve
+open MathlibExt.AlgebraicGeometry.EllipticCurve
 
 
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
+open MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [hasse_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinSequence.lean)
 -/
 @[path]
-lemma hasse_bound
+private lemma hasse_bound
   {q N : ℕ}
   {data : ManinDegreeData q N} :
 -- imply
@@ -111,8 +110,8 @@ lemma hasse_bound
     exact_mod_cast data.negOne
   have hquadratic (n : ℤ) :
     dInt n = n ^ 2 + ((q : ℤ) + 1 - (N : ℤ)) * n + q :=
-    Int.eq_quadratic_of_recurrence dInt q N hrec hzero hnegOne n
-  apply Int.sq_le_four_mul_of_quadratic_nonnegative
+    eq_quadratic_of_recurrence (d := dInt) (q := q) (N := N) (n := n) hrec hzero hnegOne
+  apply sq_le_four_mul_of_quadratic_nonnegative
   · intro n
     rw [← hquadratic]
     exact Int.natCast_nonneg _
@@ -122,8 +121,6 @@ lemma hasse_bound
       simpa [dInt, hquadratic n] using hn
     · apply Int.ofNat_injective
       simpa [dInt, hquadratic (n + 1)] using hn1
-end MathlibExt.AlgebraicGeometry.EllipticCurve
-
 
 
 -- created on 2026-10-20

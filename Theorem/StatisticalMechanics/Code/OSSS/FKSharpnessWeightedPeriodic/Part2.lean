@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.OSSS.AdaptiveCovLowerGeom
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic.Part2
+import all Def.StatisticalMechanics.Code.OSSS.Lindeberg
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeighted
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxLocalized.Part3
 public import Theorem.StatisticalMechanics.Code.OSSS.WiredBoxOffCentre.Part4

@@ -1,4 +1,4 @@
-import Lemma.List.EqEraseIdx.of.LeLength
+import Lemma.List.EqEraseIdx.LeLength
 import Lemma.List.EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1
 import Lemma.List.EraseIdx_0.eq.Tail
 import Lemma.List.Tail.eq.Nil.of.LeLength_1
@@ -21,7 +21,7 @@ private lemma main
     ·
       omega
   else
-    rw [EqEraseIdx.of.LeLength (by omega)]
+    rw [EqEraseIdx.LeLength (by omega)]
     rw [EqDrop.LeLength (by omega)]
     rw [Tail.eq.Nil.of.LeLength_1 (by omega)]
 

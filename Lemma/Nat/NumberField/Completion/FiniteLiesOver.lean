@@ -1,17 +1,18 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.NumberTheory.NumberField.Completion.FiniteLiesOver
+
+
 open scoped NumberField
 open IsDedekindDomain.HeightOneSpectrum
 
 
-namespace IsDedekindDomain.HeightOneSpectrum
 
 /--
 [adicCompletionMap_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Completion/FiniteLiesOver.lean)
 -/
 @[path]
-lemma adicCompletionMap_injective
+private lemma adicCompletionMap_injective
   [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
   {v : HeightOneSpectrum (𝓞 K)}
   {w : HeightOneSpectrum (𝓞 L)} [hvw : w.asIdeal.LiesOver v.asIdeal] :
@@ -48,8 +49,13 @@ private lemma continuous_adicCompletionMap_eq
 -- proof
   apply IsDedekindDomain.HeightOneSpectrum.continuous_adicCompletionMap v w
 
-end IsDedekindDomain.HeightOneSpectrum
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

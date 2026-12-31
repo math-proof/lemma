@@ -1,32 +1,31 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.NumberTheory.Rat.Place.Part2
+
+
 open Rat
 open Place
 
 
-namespace Rat.Place
 
 /--
 [completedField_infinite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma completedField_infinite
+private lemma completedField_infinite
   :
 -- imply
   CompletedField .infinite = ℝ :=
 -- proof
   rfl
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [completedField_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma completedField_finite
+private lemma completedField_finite
   {prime : Nat.Primes} :
 -- imply
   letI : Fact prime.1.Prime := ⟨prime.2⟩
@@ -34,30 +33,26 @@ lemma completedField_finite
 -- proof
   rfl
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [absoluteValue_infinite_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma absoluteValue_infinite_apply
+private lemma absoluteValue_infinite_apply
   {q : ℚ} :
 -- imply
   absoluteValue .infinite q = |(q : ℝ)| := by
 -- proof
   simp [absoluteValue, Rat.AbsoluteValue.real]
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [absoluteValue_finite_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma absoluteValue_finite_apply
+private lemma absoluteValue_finite_apply
   {prime : Nat.Primes}
   {q : ℚ} :
 -- imply
@@ -66,15 +61,13 @@ lemma absoluteValue_finite_apply
 -- proof
   rfl
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [embedding_norm_eq_absoluteValue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma embedding_norm_eq_absoluteValue
+private lemma embedding_norm_eq_absoluteValue
   {v : Place}
   {q : ℚ} :
 -- imply
@@ -91,15 +84,13 @@ lemma embedding_norm_eq_absoluteValue
     change ‖(q : Padic prime.1)‖ = (padicNorm prime.1 q : ℝ)
     exact Padic.eq_padicNorm q
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [denseRange_embedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma denseRange_embedding
+private lemma denseRange_embedding
   {v : Place} :
 -- imply
   DenseRange (embedding v) := by
@@ -112,15 +103,13 @@ lemma denseRange_embedding
     have h := Padic.denseRange_ratCast prime.1
     simpa [embedding] using h
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [exists_place_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma exists_place_equiv
+private lemma exists_place_equiv
   {f : AbsoluteValue ℚ ℝ}
 -- given
   (hf : f.IsNontrivial) :
@@ -134,15 +123,13 @@ lemma exists_place_equiv
     let _ := hp
     simpa [absoluteValue] using h⟩
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [exists_unique_place_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma exists_unique_place_equiv
+private lemma exists_unique_place_equiv
   {f : AbsoluteValue ℚ ℝ}
 -- given
   (hf : f.IsNontrivial) :
@@ -182,15 +169,13 @@ lemma exists_unique_place_equiv
       have hprime_eq : prime = ⟨p, hp.out⟩ := Subtype.ext heq
       rw [hprime_eq]
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [withAbsEmbedding_isometry](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma withAbsEmbedding_isometry
+private lemma withAbsEmbedding_isometry
   {v : Place} :
 -- imply
   Isometry (withAbsEmbedding v) := by
@@ -198,17 +183,15 @@ lemma withAbsEmbedding_isometry
   apply AddMonoidHomClass.isometry_of_norm
   intro x
   change ‖embedding v x.ofAbs‖ = ‖x‖
-  rw [embedding_norm_eq_absoluteValue, WithAbs.norm_eq_apply_ofAbs]
+  rw [_root_.embedding_norm_eq_absoluteValue, WithAbs.norm_eq_apply_ofAbs]
 
-end Rat.Place
 
-namespace Rat.Place
 
 /--
 [denseRange_withAbsEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Rat/Place.lean)
 -/
 @[path]
-lemma denseRange_withAbsEmbedding
+private lemma denseRange_withAbsEmbedding
   {v : Place} :
 -- imply
   DenseRange (withAbsEmbedding v) := by
@@ -217,8 +200,15 @@ lemma denseRange_withAbsEmbedding
   rw [(WithAbs.equiv (v.absoluteValue)).surjective.range_comp]
   exact Rat.Place.denseRange_embedding (v := v)
 
-end Rat.Place
 
 
+-- created on 2026-10-20
+-- updated on 2026-11-13
+
+
+-- created on 2026-10-20
+-- updated on 2026-11-13
+-- created on 2026-10-20
+-- updated on 2026-11-13
 -- created on 2026-10-20
 -- updated on 2026-11-13

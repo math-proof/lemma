@@ -1,13 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open AlgebraicGeometry CategoryTheory
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /--
 [prop27_isProper](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Prop27FiniteMap.lean)
 -/
 @[path]
-lemma prop27_isProper
+private lemma main
   {k : Type u}
   [Field k]
   {X Y : Scheme.{u}}
@@ -23,8 +26,7 @@ lemma prop27_isProper
   have h : f ≫ (Y ↘ Spec (.of k)) = X ↘ Spec (.of k) := HomIsOver.comp_over
   haveI : IsProper (f ≫ (Y ↘ Spec (.of k))) := h ▸ inferInstance
   exact IsProper.of_comp f (Y ↘ Spec (.of k))
-/-- Lemma 29: for a dominant proper morphism of integral schemes, the induced map to
-the normalization of `Y` is an isomorphism. -/
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

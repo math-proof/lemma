@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCardinality.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitGateFamily
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCardinality.Part2
 open Finset
@@ -40,7 +41,7 @@ theorem lpReplicaProfileOrbitMass_eq_sum_configurationWeight
   change _ = ∑ x : (Σ m : _, Σ K : _, _),
     lpReplicaOrbitConfigurationWeight
       G sites beta J hf r A B q x
-  rw [Fintype.sum_sigma]
+  erw [Fintype.sum_sigma]
   apply Finset.sum_congr rfl
   intro m _
   rw [Fintype.sum_sigma]

@@ -40,7 +40,7 @@ private lemma main
   ·
     apply SEqCast.of.SEq.Eq <;>
       rw [h_toNat]
-    rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h]
+    rw [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 h]
 
 @[path, cast]
 private lemma ndarray
@@ -73,7 +73,7 @@ private lemma ndarray
   ·
     apply SEqCast.of.SEq.Eq <;>
       rw [h_toNat]
-    rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h]
+    rw [Permute.eq.AppendTake_Sub_Add_1Rotate_SubMin_Length.EqVal_SubLength_1 h]
 
 
 -- created on 2025-12-02

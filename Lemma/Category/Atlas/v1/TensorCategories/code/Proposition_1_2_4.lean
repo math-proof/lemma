@@ -4,13 +4,16 @@ import Def.v1.Atlas.TensorCategories.code.Proposition_1_2_4
 open CategoryTheory MonoidalCategory
 
 
-namespace CategoryTheory
+open CategoryTheory
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [unit_endo_compat_is_id'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_2_4.lean)
 -/
 @[path]
-lemma unit_endo_compat_is_id'
+private lemma unit_endo_compat_is_id'
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -38,15 +41,12 @@ lemma unit_endo_compat_is_id'
     rw [← leftUnitor_naturality b, h_whisk_id, Category.id_comp]
   exact (cancel_epi (λ_ (𝟙_ C)).hom).mp (by rw [h_lambda, Category.comp_id])
 
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [unit_iso_compatible_unique'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_2_4.lean)
 -/
 @[path]
-lemma unit_iso_compatible_unique'
+private lemma unit_iso_compatible_unique'
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -78,15 +78,12 @@ lemma unit_iso_compatible_unique'
     rw [← Category.assoc, hf, Category.assoc]
   rwa [Category.assoc, ← cancel_g]
 
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [Proposition_1_2_4](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_2_4.lean)
 -/
 @[path]
-lemma Proposition_1_2_4
+private lemma Proposition_1_2_4
   {C : Type u}
   [Category.{v} C]
   [MonoidalCategory C]
@@ -97,9 +94,7 @@ lemma Proposition_1_2_4
   Nonempty (𝟙_ C ≅ U) ∧ (∀ (f g : 𝟙_ C ≅ U), (f.hom ⊗ₘ f.hom) ≫ hU.rightUnitor'.hom.app U = (ρ_ (𝟙_ C)).hom ≫ f.hom → (g.hom ⊗ₘ g.hom) ≫ hU.rightUnitor'.hom.app U = (ρ_ (𝟙_ C)).hom ≫ g.hom → f = g) :=
 -- proof
   ⟨⟨unit_object_iso' U hU⟩,
-    fun f g hf hg => unit_iso_compatible_unique' U hU f g hf hg⟩
-
-end CategoryTheory
+    fun f g hf hg => unit_iso_compatible_unique' hU hf hg⟩
 
 
 -- created on 2026-10-23

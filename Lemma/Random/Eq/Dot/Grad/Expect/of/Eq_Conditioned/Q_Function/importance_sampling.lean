@@ -364,15 +364,15 @@ private lemma integral_return_smul_eq_cond
   have hs : Measurable (s t) := Random.Measurable.of.All_Eq.snd.fst h₁ t
   have ha : Measurable (a t) := Random.Measurable.of.All_Eq.snd.snd h₁ t
   have hY : Measurable Y := hs.prodMk ha
-  have hsa3 : Measurable fun p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜)) ↦ (p.2.1 t, p.2.2 t) :=
+  have hsa3 : Measurable fun p : (ℕ → ℝ) × (ℕ → 𝒮) × (ℕ → 𝒜) ↦ (p.2.1 t, p.2.2 t) :=
     ((measurable_pi_apply t).comp (measurable_fst.comp measurable_snd)).prodMk
       ((measurable_pi_apply t).comp (measurable_snd.comp measurable_snd))
-  have hGpath : StronglyMeasurable fun p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜)) ↦
+  have hGpath : StronglyMeasurable fun p : (ℕ → ℝ) × (ℕ → 𝒮) × (ℕ → 𝒜) ↦
       ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun k ↦ p.1 (t + k)) :=
     (MeasurableDotPow_IdGet_Slice.All_Measurable
-      (r := fun j (p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜))) => p.1 j)
+      (r := fun j (p : (ℕ → ℝ) × (ℕ → 𝒮) × (ℕ → 𝒜)) => p.1 j)
       (fun j => (measurable_pi_apply j).comp measurable_fst) γ t).stronglyMeasurable
-  have hψpath3 : StronglyMeasurable fun p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜)) ↦
+  have hψpath3 : StronglyMeasurable fun p : (ℕ → ℝ) × (ℕ → 𝒮) × (ℕ → 𝒜) ↦
       ψ (p.2.1 t) (p.2.2 t) :=
     hψ.comp_measurable hsa3
   have hsa : Measurable fun p : (ℕ → 𝒮) × (ℕ → 𝒜) ↦ (p.1 t, p.2 t) :=

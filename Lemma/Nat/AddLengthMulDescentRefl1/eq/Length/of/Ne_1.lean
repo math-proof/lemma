@@ -10,9 +10,7 @@ open CoxeterGroupData
 open scoped BigOperators
 
 
-namespace Definitions
-end Definitions
-namespace CoxeterGroupData
+open CoxeterGroupData
 
 /--
 [descentRefl_length_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/CoxeterTheory.lean)
@@ -31,9 +29,6 @@ private lemma descentRefl_length_eq
   have hex := C.exchange_left (C.descentRefl y) hs y
   omega
 
-end CoxeterGroupData
-
-namespace CoxeterGroupData
 
 /--
 [length_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/CoxeterTheory.lean)
@@ -57,7 +52,7 @@ private lemma length_mul_le
     · set s := C.descentRefl v with s_def
       have hs := C.descentRefl_simple v hv1
       have hlen_v : C.length (s * v) + 1 = C.length v :=
-        C.descentRefl_length_eq v hv1
+        descentRefl_length_eq (C := C) (y := v) hv1
       have hsq : s * s = 1 := C.simple_sq s hs
       have hv_eq : v = s * (s * v) := by
         calc v = 1 * v := by rw [one_mul]
@@ -72,9 +67,6 @@ private lemma length_mul_le
       rw [hvw_eq]
       omega
 
-end CoxeterGroupData
-
-namespace CoxeterGroupData
 
 /--
 [length_inv_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/CoxeterTheory.lean)
@@ -96,7 +88,8 @@ private lemma length_inv_le
     · subst hw1; simp [inv_one]
     · set s := C.descentRefl w with s_def
       have hs := C.descentRefl_simple w hw1
-      have hlen : C.length (s * w) + 1 = C.length w := C.descentRefl_length_eq w hw1
+      have hlen : C.length (s * w) + 1 = C.length w :=
+        descentRefl_length_eq (C := C) (y := w) hw1
       have hsq : s * s = 1 := C.simple_sq s hs
       have hs_inv : s⁻¹ = s := by
         rw [inv_eq_of_mul_eq_one_right hsq]
@@ -108,14 +101,16 @@ private lemma length_inv_le
         conv_lhs => rw [hw_eq]
         rw [mul_inv_rev, hs_inv]
       have h1 : C.length w⁻¹ ≤ C.length (s * w)⁻¹ + C.length s := by
-        rw [hinv_eq]; exact C.length_mul_le (s * w)⁻¹ s
+        rw [hinv_eq]; exact length_mul_le (C := C) (v := (s * w)⁻¹) (w := s)
       have h2 : C.length s = 1 := C.length_simple s hs
       have hlen_lt : C.length (s * w) < n := by omega
       have h3 : C.length (s * w)⁻¹ ≤ C.length (s * w) :=
         ih (C.length (s * w)) hlen_lt (s * w) rfl
       omega
-end CoxeterGroupData
-namespace WeylGroupData
+open WeylGroupData
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 -- created on 2026-10-24

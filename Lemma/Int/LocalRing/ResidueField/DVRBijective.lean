@@ -1,30 +1,37 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.RingTheory.LocalRing.ResidueField.DVR.Part2
+public import Theorem.Int.LocalRing.ResidueField.DVRFull
+open DVRResidue
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace DVRResidue
 
 /--
 [residueFieldMapAlgHom_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/LocalRing/ResidueField/DVRBijective.lean)
 -/
 @[path]
-lemma residueFieldMapAlgHom_bijective
+private lemma main
   [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [CommRing C] [IsDomain C] [IsDiscreteValuationRing C] [Algebra A B] [Algebra A C] [Module.Finite A B] [Module.Finite A C] [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)] [Algebra.Etale A B] [HenselianLocalRing C] :
 -- imply
   Function.Bijective
-    (residueFieldMapAlgHom (A :=
+    (residueFieldMapAlgHom (A := A) (B := B) (C := C)) :=
 -- proof
   ⟨residueFieldMapAlgHom_injective, residueFieldMapAlgHom_surjective⟩
 
-end DVRResidue
 
-namespace DVRResidue
+/--
+[residueFieldMapAlgHom_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/LocalRing/ResidueField/DVRBijective.lean)
+-/
+public abbrev DVRResidue.residueFieldMapAlgHom_bijective := @_root_.main
+
 
 /--
 [exists_algEquiv_lift_residueField](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/LocalRing/ResidueField/DVRBijective.lean)
 -/
 @[path]
-lemma exists_algEquiv_lift_residueField
+private lemma exists_algEquiv_lift_residueField_path
   [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [CommRing C] [IsDomain C] [IsDiscreteValuationRing C] [Algebra A B] [Algebra A C] [Module.Finite A B] [Module.Finite A C] [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)] [Algebra.Etale A B] [Algebra.Etale A C] [HenselianLocalRing B] [HenselianLocalRing C]
 -- given
   (e : IsLocalRing.ResidueField B ≃ₐ[IsLocalRing.ResidueField A] IsLocalRing.ResidueField C) :
@@ -52,8 +59,6 @@ lemma exists_algEquiv_lift_residueField
   · change residueFieldMapAlgHom g = e.symm.toAlgHom
     exact hg
 
-end DVRResidue
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-30

@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.CombinatorialOptimization.code.Flow.ShortestAugPath
+
+
 open Finset BigOperators NetworkFlow
 
 
-namespace NetworkFlow
 
 /--
 [dirDist_le_of_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma dirDist_le_of_path
+private lemma dirDist_le_of_path
   [Fintype V]
   [DecidableEq V]
   {adj : V → V → Prop}
@@ -28,15 +29,13 @@ lemma dirDist_le_of_path
   have := hp.1
   omega
 
-end NetworkFlow
 
-namespace NetworkFlow
 
 /--
 [isDirectedPath_take](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma isDirectedPath_take
+private lemma isDirectedPath_take
   [Fintype V]
   [DecidableEq V]
   {adj : V → V → Prop}
@@ -75,15 +74,13 @@ lemma isDirectedPath_take
     rw [hget1, hget2]
     exact hadj i hilen
 
-end NetworkFlow
 
-namespace NetworkFlow
 
 /--
 [new_edge_on_reverse_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma new_edge_on_reverse_path
+private lemma new_edge_on_reverse_path
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -126,15 +123,13 @@ lemma new_edge_on_reverse_path
     unfold resAdj resCap at hnew hold
     linarith
 
-end NetworkFlow
 
-namespace NetworkFlow
 
 /--
 [getElem_take_append_drop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma getElem_take_append_drop
+private lemma getElem_take_append_drop
   [Fintype V]
   [DecidableEq V]
   {w : List V}
@@ -144,7 +139,17 @@ lemma getElem_take_append_drop
   (hj_lt : j < w.length)
   (hk : k < (w.take (i + 1) ++ w.drop (j + 1)).length) :
 -- imply
-  (w.take (i + 1) ++ w.drop (j + 1))[k] = if k ≤ i then w[k]'(by have : (w.take (i + 1) ++ w.drop (j + 1)).length = w.length - (j - i) := by simp [List.length_take, List.length_drop]; omega omega) else w[k + (j - i)]'(by have : (w.take (i + 1) ++ w.drop (j + 1)).length = w.length - (j - i) := by simp [List.length_take, List.length_drop]; omega omega) := by
+  (w.take (i + 1) ++ w.drop (j + 1))[k] =
+    if k ≤ i then w[k]'(by
+      have hl : (w.take (i + 1) ++ w.drop (j + 1)).length = w.length - (j - i) := by
+        simp [List.length_take, List.length_drop]; omega
+      rw [hl] at hk
+      omega)
+    else w[k + (j - i)]'(by
+      have hl : (w.take (i + 1) ++ w.drop (j + 1)).length = w.length - (j - i) := by
+        simp [List.length_take, List.length_drop]; omega
+      rw [hl] at hk
+      omega) := by
 -- proof
   have h_take_len : (w.take (i + 1)).length = i + 1 := by
     simp [List.length_take]; omega
@@ -154,29 +159,30 @@ lemma getElem_take_append_drop
     rw [List.getElem_append_right h_ge]
     simp only [List.getElem_drop, h_take_len]; congr 1; omega
 
-end NetworkFlow
 
-namespace NetworkFlow
-
-variable [Fintype V] [DecidableEq V]
 /--
 [eq_of_getElem?_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma eq_of_getElem?_eq (w : List V) (i j : Nat) (hi : i < w.length) (hj : j < w.length)
-  (h : w[i]? = w[j]?) : w[i] = w[j] := by
+private lemma eq_of_getElem?_eq
+  {w : List V}
+  {i j : Nat}
+-- given
+  (hi : i < w.length)
+  (hj : j < w.length)
+  (h : w[i]? = w[j]?) :
+-- imply
+  w[i] = w[j] := by
+-- proof
   rw [List.getElem?_eq_getElem hi, List.getElem?_eq_getElem hj] at h
   exact Option.some_injective _ h
 
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [walk_to_simple_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma walk_to_simple_path
+private lemma walk_to_simple_path
   [Fintype V]
   [DecidableEq V]
   {adj : V → V → Prop}
@@ -206,7 +212,7 @@ lemma walk_to_simple_path
       push_neg at hnodup
       obtain ⟨i, j, hij, hj_lt, heq⟩ := hnodup
       have hi_lt : i < w.length := Nat.lt_trans hij hj_lt
-      have h_eq : w[i] = w[j] := eq_of_getElem?_eq w i j hi_lt hj_lt heq
+      have h_eq : w[i] = w[j] := eq_of_getElem?_eq (w := w) (i := i) (j := j) hi_lt hj_lt heq
       set w' := w.take (i + 1) ++ w.drop (j + 1)
       have hw'_len : w'.length = w.length - (j - i) := by
         simp [w', List.length_take, List.length_drop]; omega
@@ -267,15 +273,13 @@ lemma walk_to_simple_path
       obtain ⟨q, hq, hql⟩ := ih w'.length hw'_lt w' rfl hw'_len2 hw'_head hw'_last hw'_adj
       exact ⟨q, hq, by omega⟩
 
-end NetworkFlow
 
-namespace NetworkFlow
 
 /--
 [dirDist_ge_position_on_shortest_path](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma dirDist_ge_position_on_shortest_path
+private lemma dirDist_ge_position_on_shortest_path
   [Fintype V]
   [DecidableEq V]
   {adj : V → V → Prop}
@@ -337,11 +341,11 @@ lemma dirDist_ge_position_on_shortest_path
           List.getElem_append_right (by omega : q.length ≤ i + 1)]
           simp only [List.getElem_drop]
           have h_idx_lt : j + 1 + (i - q.length) + 1 < p.length := by
-            simp at hi; omega
+            simp [w] at hi; omega
           have := hp.2.2.2.2 (j + 1 + (i - q.length)) h_idx_lt
           simp only [List.get_eq_getElem] at this
           convert this using 2; omega
-    obtain ⟨r, hr_path, hr_len⟩ := walk_to_simple_path w hw_ge2 hw_head hw_last hw_adj hst
+    obtain ⟨r, hr_path, hr_len⟩ := walk_to_simple_path (w := w) hw_ge2 hw_head hw_last hw_adj hst
     have hw_lt_p : w.length < p.length := by omega
     have h1 : dirDist adj s t ≤ ↑(r.length - 1) := dirDist_le_of_path hr_path
     have h2 : r.length - 1 < p.length - 1 := by have := hr_path.1; omega
@@ -366,15 +370,13 @@ lemma dirDist_ge_position_on_shortest_path
     have : p.length - 1 ≤ m := ENat.coe_le_coe.mp hshortest'
     omega
 
-end NetworkFlow
 
-namespace NetworkFlow
 
 /--
 [per_vertex_dist_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma per_vertex_dist_bound
+private lemma per_vertex_dist_bound
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -478,7 +480,7 @@ lemma per_vertex_dist_bound
               have hqi : q.length - 1 = i := by omega
               exact hqi ▸ h
             rwa [hq_last]
-        obtain ⟨r, hr_path, hr_len⟩ := walk_to_simple_path w hw_ge2 hw_head hw_last hw_adj hv_ne_s.symm
+        obtain ⟨r, hr_path, hr_len⟩ := walk_to_simple_path (w := w) hw_ge2 hw_head hw_last hw_adj hv_ne_s.symm
         have h_dist := dirDist_le_of_path hr_path
         have h_rlen : r.length - 1 ≤ k := by
           have := hr_path.1; omega
@@ -487,7 +489,8 @@ lemma per_vertex_dist_bound
           _ ≤ ↑k := ENat.coe_le_coe.mpr h_rlen
     ·
       have h_edge_on_p : EdgeOnPath p v u :=
-        new_edge_on_reverse_path N fl fl' p hp_aug hflow_change hadj_new h_old
+        new_edge_on_reverse_path (N := N) (fl := fl) (fl' := fl') (p := p)
+          hp_aug hflow_change hadj_new h_old
       obtain ⟨i, hi_v, hi_u⟩ := h_edge_on_p
       have hi_bound : i + 1 < p.length := (List.getElem?_eq_some_iff.mp hi_u).1
       have hi_lt : i < p.length := by omega
@@ -509,7 +512,7 @@ lemma per_vertex_dist_bound
           simp [List.get_eq_getElem]; exact this
         rw [hp_head] at hpv
         exact hv_ne_s hpv.symm
-      have h_take_path := isDirectedPath_take hp_aug i hi_ge1 (by omega : i + 1 ≤ p.length)
+      have h_take_path := isDirectedPath_take (j := i) hp_aug hi_ge1 (by omega : i + 1 ≤ p.length)
       rw [hpv] at h_take_path
       have h_dist_v := dirDist_le_of_path h_take_path
       have h_take_len : (p.take (i + 1)).length - 1 = i := by
@@ -517,7 +520,7 @@ lemma per_vertex_dist_bound
       rw [h_take_len] at h_dist_v
       have hp_shortest' : (↑(p.length - 1) : ℕ∞) = dirDist (resAdj N fl) N.s N.t := hp_shortest
       have hi1_ge1 : 1 ≤ i + 1 := by omega
-      have h_ge := dirDist_ge_position_on_shortest_path hp_aug hp_shortest' (i + 1)
+      have h_ge := dirDist_ge_position_on_shortest_path (p := p) (j := i + 1) hp_aug hp_shortest'
         hi1_ge1 hi_bound N.s_ne_t
       rw [hpu] at h_ge
       have ih_u : dirDist (resAdj N fl) N.s u ≤ ↑(k - 1) := by
@@ -544,15 +547,13 @@ lemma per_vertex_dist_bound
         ≤ ↑i := h_dist_v
         _ ≤ ↑k := ENat.coe_le_coe.mpr h_i_le_k
 
-end NetworkFlow
 
-namespace NetworkFlow
 
 /--
 [new_path_length_ge_old_dist](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma new_path_length_ge_old_dist
+private lemma new_path_length_ge_old_dist
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -570,8 +571,8 @@ lemma new_path_length_ge_old_dist
   have hk_pos : 1 ≤ k := by
     have := hp'.1; omega
   have hk_lt : k < p'.length := by omega
-  have h_bound := per_vertex_dist_bound N fl fl' p hp_aug hp_dist hflow_change
-    p' hp' k hk_pos hk_lt
+  have h_bound := per_vertex_dist_bound (N := N) (fl := fl) (fl' := fl') (p := p) (p' := p')
+    (j := k) hp_aug hp_dist hflow_change hp' hk_pos hk_lt
   have h_last : p'.get ⟨k, hk_lt⟩ = N.t := by
     have hlast := hp'.2.2.1
     rw [List.getLast?_eq_getElem?] at hlast
@@ -581,15 +582,13 @@ lemma new_path_length_ge_old_dist
     omega
   rwa [h_last] at h_bound
 
-end NetworkFlow
 
-namespace NetworkFlow
 
 /--
 [shortest_augmenting_path_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
 -/
 @[path]
-lemma shortest_augmenting_path_monotone
+private lemma shortest_augmenting_path_monotone
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -604,9 +603,9 @@ lemma shortest_augmenting_path_monotone
   intro b hb
   obtain ⟨k, p', hp', hlen, hbeq⟩ := hb
   subst hbeq
-  exact new_path_length_ge_old_dist N fl fl' h k p' hp' hlen
+  exact new_path_length_ge_old_dist (N := N) (fl := fl) (fl' := fl') (k := k) (p' := p')
+    h hp' hlen
 
-end NetworkFlow
 
 /--
 [eq_of_getElem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ShortestAugPath.lean)
@@ -624,7 +623,11 @@ private lemma eq_of_getElem_eq
 -- imply
   w[i] = w[j] := by
 -- proof
-  apply NetworkFlow.eq_of_getElem w i j hi hj h
+  exact eq_of_getElem?_eq (w := w) (i := i) (j := j) hi hj h
 
 
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

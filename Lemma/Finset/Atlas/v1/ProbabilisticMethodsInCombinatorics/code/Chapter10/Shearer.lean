@@ -1,16 +1,17 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.Shearer
+
+
 open Finset Real BigOperators Shearer
 
 
-namespace Shearer
 
 /--
 [entropy_subadditive_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/Shearer.lean)
 -/
 @[path]
-lemma entropy_subadditive_two
+private lemma entropy_subadditive_two
   [Fintype β]
   [Fintype γ]
   {q : β × γ → ℝ}
@@ -59,19 +60,17 @@ lemma entropy_subadditive_two
     · simp [← h0, show ∀ c, q (b, c) = 0 from fun c =>
       le_antisymm (by linarith [hq_le_qβ b c]) (hq_nn (b, c))]
     · have hsd : ∑ c : γ, q (b, c) / qβ b = 1 := by
-      rw [← Finset.sum_div, div_self (ne_of_gt hpos)]
+        rw [← Finset.sum_div, div_self (ne_of_gt hpos)]
       rw [hsd, one_mul]
   linarith [hdecomp, hkey]
 
-end Shearer
 
-namespace Shearer
 
 /--
 [cond_sub_pointwise](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/Shearer.lean)
 -/
 @[path]
-lemma cond_sub_pointwise
+private lemma cond_sub_pointwise
   [Fintype β]
   [Fintype γ]
   {f : β × γ → ℝ}
@@ -85,16 +84,16 @@ lemma cond_sub_pointwise
 -- proof
   obtain hm0 | hm_pos := eq_or_lt_of_le hm_nn
   · have hf_zero : ∀ x, f x = 0 := by
-    intro x
-    have h1 : f x ≤ ∑ y : β × γ, f y :=
-      Finset.single_le_sum (fun y _ => hf_nn y) (Finset.mem_univ x)
-    linarith [hf_nn x]
+      intro x
+      have h1 : f x ≤ ∑ y : β × γ, f y :=
+        Finset.single_le_sum (fun y _ => hf_nn y) (Finset.mem_univ x)
+      linarith [hf_nn x]
     simp [hf_zero, ← hm0]
   · set q : β × γ → ℝ := fun x => f x / m
     have hq_nn : ∀ x, 0 ≤ q x := fun x => div_nonneg (hf_nn x) (le_of_lt hm_pos)
     have hq_sum : ∑ x : β × γ, q x = 1 := by
       simp only [q, ← Finset.sum_div, hf_sum, div_self (ne_of_gt hm_pos)]
-    have hsub := entropy_subadditive_two q hq_nn hq_sum
+    have hsub := entropy_subadditive_two hq_nn hq_sum
     have hfq : ∀ x, f x = m * q x := by
       intro x; simp [q, mul_div_cancel₀ (f x) (ne_of_gt hm_pos)]
     have hLHS : ∑ x : β × γ, negMulLog (f x) + negMulLog m =
@@ -120,15 +119,13 @@ lemma cond_sub_pointwise
     rw [hLHS, hRHS]
     linarith [mul_le_mul_of_nonneg_left hsub (le_of_lt hm_pos)]
 
-end Shearer
 
-namespace Shearer
 
 /--
 [entropy_cond_sub_marginal1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter10/Shearer.lean)
 -/
 @[path]
-lemma entropy_cond_sub_marginal1
+private lemma entropy_cond_sub_marginal1
   [Fintype α]
   [Fintype β]
   [Fintype γ]
@@ -154,10 +151,13 @@ lemma entropy_cond_sub_marginal1
   have hfa_sum : ∑ x : β × γ, p (a, x) = ∑ b : β, ∑ c : γ, p (a, b, c) :=
     Fintype.sum_prod_type _
   rw [show ∑ bc : β × γ, negMulLog (p (a, bc)) = ∑ x : β × γ, negMulLog (p (a, x)) from rfl]
-  exact cond_sub_pointwise (fun x => p (a, x)) hfa_nn hma_nn hfa_sum
-/-- Conditional subadditivity around the second variable: $H(X,Y,Z) + H(Y) \le H(X,Y) + H(Y,Z)$. -/
-
-end Shearer
+  exact cond_sub_pointwise (f := fun x => p (a, x)) hfa_nn hma_nn hfa_sum
+/- Conditional subadditivity around the second variable: $H(X,Y,Z) + H(Y) \le H(X,Y) + H(Y,Z)$. -/
 
 
+
+-- created on 2026-10-23
+
+
+-- created on 2026-10-23
 -- created on 2026-10-23

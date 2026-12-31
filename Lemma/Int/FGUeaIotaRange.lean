@@ -3,6 +3,8 @@ import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.LieGroups.code.DufloJoseph.Part8
 
 
+open TriangularDecomposition
+
 /--
 [ueaIotaRange_fg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DufloJoseph.lean)
 -/
@@ -21,7 +23,6 @@ private lemma ueaIotaRange_fg
 /--
 [HomAdEquivariant.finite_of_injection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DufloJoseph.lean)
 -/
-@[path]
 private lemma HomAdEquivariant.finite_of_injection
   [CommRing R]
   [LieRing 𝔤]
@@ -251,7 +252,7 @@ private lemma induction_eq
 -- imply
   motive u := by
 -- proof
-  apply UniversalEnvelopingAlgebra.induction halg hι hmul hadd u
+  exact UniversalEnvelopingAlgebra.induction halg hι hmul hadd u
 
 /--
 [uea_ad_leibniz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/DufloJoseph.lean)
@@ -557,5 +558,11 @@ private lemma isFiniteTypeMap_comp_mk_tensor_eq
   apply isFiniteTypeMap_comp_mk_tensor V v T hT
 
 
+-- created on 2026-10-23
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-23
+-- updated on 2026-10-26
 -- created on 2026-10-23
 -- updated on 2026-10-26

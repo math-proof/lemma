@@ -4,13 +4,16 @@ import Def.v1.Atlas.AlgebraicGeometryI.code.SeparatednessDefinition
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite SeparatednessDefinition
 
 
-namespace SeparatednessDefinition
+open SeparatednessDefinition
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [isSeparatedVariety_iff_diagonal_isClosedImmersion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessDefinition.lean)
 -/
 @[path]
-lemma isSeparatedVariety_iff_diagonal_isClosedImmersion
+private lemma isSeparatedVariety_iff_diagonal_isClosedImmersion
   {k : Type u}
   [Field k]
   {X : Scheme.{u}}
@@ -20,15 +23,12 @@ lemma isSeparatedVariety_iff_diagonal_isClosedImmersion
 -- proof
   isSeparated_iff f
 
-end SeparatednessDefinition
-
-namespace SeparatednessDefinition
 
 /--
 [affine_isSeparated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessDefinition.lean)
 -/
 @[path]
-lemma affine_isSeparated
+private lemma affine_isSeparated
   {k : Type u}
   [Field k]
   {X : Scheme.{u}}
@@ -39,15 +39,12 @@ lemma affine_isSeparated
 -- proof
   inferInstance
 
-end SeparatednessDefinition
-
-namespace SeparatednessDefinition
 
 /--
 [affine_diagonal_isClosedImmersion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/SeparatednessDefinition.lean)
 -/
 @[path]
-lemma affine_diagonal_isClosedImmersion
+private lemma affine_diagonal_isClosedImmersion
   {k : Type u}
   [Field k]
   {X : Scheme.{u}}
@@ -56,9 +53,7 @@ lemma affine_diagonal_isClosedImmersion
 -- imply
   IsClosedImmersion (diagonalMorphism k f) :=
 -- proof
-  (isSeparatedVariety_iff_diagonal_isClosedImmersion k f).mp (affine_isSeparated k f)
-
-end SeparatednessDefinition
+  (isSeparatedVariety_iff_diagonal_isClosedImmersion).mp (affine_isSeparated)
 
 
 -- created on 2026-10-23

@@ -1,14 +1,15 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 
+open Polynomial
+open scoped Polynomial
 
-namespace Polynomial
 
 /--
 [exists_monic_coprime_factorization_of_isAdicComplete](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/HenselFactorization.lean)
 -/
 @[path]
-lemma exists_monic_coprime_factorization_of_isAdicComplete
+private lemma exists_monic_coprime_factorization_of_isAdicComplete
   [CommRing A]
   {I : Ideal A} [IsAdicComplete I A]
   {f : A[X]}
@@ -106,15 +107,13 @@ lemma exists_monic_coprime_factorization_of_isAdicComplete
     exact ⟨f, 1, hf, monic_one, by simp, Subsingleton.elim _ _,
       Subsingleton.elim _ _⟩
 
-end Polynomial
 
-namespace Polynomial
 
 /--
 [exists_monic_coprime_factorization_of_isAdicComplete_natDegree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/HenselFactorization.lean)
 -/
 @[path]
-lemma exists_monic_coprime_factorization_of_isAdicComplete_natDegree
+private lemma exists_monic_coprime_factorization_of_isAdicComplete_natDegree
   [CommRing A]
   {I : Ideal A} [IsAdicComplete I A] [Nontrivial (A ⧸ I)]
   {f : A[X]}
@@ -141,8 +140,13 @@ lemma exists_monic_coprime_factorization_of_isAdicComplete_natDegree
   rw [hr2] at e2
   exact ⟨g, h, hgM, hhM, hgh, hr1, hr2, e1.symm, e2.symm⟩
 
-end Polynomial
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

@@ -4,13 +4,11 @@ import Def.NumberTheory.SelbergSieve
 open MathlibExt.SelbergSieve
 
 
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelSum_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
 @[path]
-lemma levelSum_ge_one
+private lemma levelSum_ge_one
   (s : BoundingSieve)
   (R : ℕ)
 -- given
@@ -35,10 +33,6 @@ lemma levelSum_ge_one
     _ ≤ ∑ l ∈ levelSet s R, s.selbergTerms l :=
       Finset.single_le_sum hnonneg h1mem
     _ = levelSum s R := rfl
-
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
 
 open ArithmeticFunction in
 /--
@@ -126,15 +120,11 @@ private lemma sum_moebius_div_filter_dvd (m l : ℕ) (hm : m ≠ 0) :
       exact hlm dvd_rfl
     simp [hne]
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelWeights_inner](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
 @[path]
-lemma levelWeights_inner
+private lemma levelWeights_inner
   {s : BoundingSieve}
   {R l : ℕ}
 -- given
@@ -214,15 +204,11 @@ lemma levelWeights_inner
   rw [Finset.sum_congr rfl hinner, Finset.sum_ite_eq']
   simp [hlD]
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelWeights_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
 @[path]
-lemma levelWeights_one
+private lemma levelWeights_one
   {s : BoundingSieve}
   {R : ℕ}
 -- given
@@ -289,15 +275,11 @@ lemma levelWeights_one
   change levelSum s R / levelSum s R = 1
   exact div_self hG0
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelWeights_mainSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
 @[path]
-lemma levelWeights_mainSum
+private lemma levelWeights_mainSum
   {s : BoundingSieve}
   {R : ℕ}
 -- given
@@ -363,15 +345,11 @@ lemma levelWeights_mainSum
     1 / levelSum s R
   field_simp
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelWeights_nu_mul_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
 @[path]
-lemma levelWeights_nu_mul_abs_le
+private lemma levelWeights_nu_mul_abs_le
   {s : BoundingSieve}
   {R d : ℕ}
 -- given
@@ -460,10 +438,6 @@ lemma levelWeights_nu_mul_abs_le
       change levelSum s R / levelSum s R = 1
       exact div_self hG0
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [sum_divisors_selbergTerms_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
@@ -476,10 +450,6 @@ private lemma sum_divisors_selbergTerms_eq
   rwa [← Finset.sum_filter,
     Nat.divisors_filter_dvd_of_dvd (BoundingSieve.prodPrimes_ne_zero (s := s)) hd] at h
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [mem_levelSet_filter_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
@@ -489,10 +459,6 @@ private lemma mem_levelSet_filter_dvd {s : BoundingSieve} {R d m : ℕ}
   d ∣ m ∧ m ∣ s.prodPrimes ∧ m ≤ R := by
   simp only [levelSet, Finset.mem_filter, Nat.mem_divisors] at hm
   exact ⟨hm.2, hm.1.1.1, hm.1.2⟩
-
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
 
 /--
 [div_coprime_of_mem_levelSet_filter_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
@@ -505,10 +471,6 @@ private lemma div_coprime_of_mem_levelSet_filter_dvd
   have hdata := mem_levelSet_filter_dvd hm
   have hsq := BoundingSieve.squarefree_of_dvd_prodPrimes (s := s) hdata.2.1
   exact Nat.coprime_of_squarefree_mul ((Nat.div_mul_cancel hdata.1).symm ▸ hsq)
-
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
 
 /--
 [sum_divisors_selbergTerms_mul_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
@@ -537,10 +499,6 @@ private lemma sum_divisors_selbergTerms_mul_div
         ← BoundingSieve.selbergTerms_isMultiplicative.map_mul_of_coprime hcop,
         Nat.div_mul_cancel hdata.1]
       ring
-
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
 
 /--
 [levelSet_product_injective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
@@ -576,10 +534,6 @@ private lemma levelSet_product_injective
   · rw [← Nat.div_mul_cancel hmdata.1, ← Nat.div_mul_cancel hndata.1, hdiv]
   · rfl
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelSet_product_image_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
@@ -602,10 +556,6 @@ private lemma levelSet_product_image_subset
   simp only [levelSet, Finset.mem_filter, Nat.mem_divisors]
   exact ⟨⟨hdiv.trans hdata.2.1, BoundingSieve.prodPrimes_ne_zero⟩,
     hle.trans hdata.2.2⟩
-
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
 
 /--
 [inv_nu_mul_levelSet_filter_sum_le_levelSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
@@ -638,10 +588,6 @@ private lemma inv_nu_mul_levelSet_filter_sum_le_levelSum
     simp only [levelSet, Finset.mem_filter, Nat.mem_divisors] at hm
     exact (BoundingSieve.selbergTerms_pos (s := s) hm.1.1).le
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelY_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
@@ -666,10 +612,6 @@ private lemma levelY_abs_le
         exact_mod_cast ArithmeticFunction.abs_moebius_le_one
       _ = s.selbergTerms m / levelSum s R := by ring
   · rw [ite_eq_right hmem, ite_eq_right hmem, abs_zero]
-
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
 
 /--
 [levelWeights_nu_mul_abs_le_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
@@ -732,15 +674,11 @@ private lemma levelWeights_nu_mul_abs_le_filter
     _ = (∑ m ∈ (levelSet s R).filter (fun n ↦ d ∣ n),
         s.selbergTerms m) / levelSum s R := by rw [Finset.sum_div]
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelWeights_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
 @[path]
-lemma levelWeights_abs_le
+private lemma levelWeights_abs_le
   {s : BoundingSieve}
   {R d : ℕ}
 -- given
@@ -769,10 +707,6 @@ lemma levelWeights_abs_le
       div_le_div_of_nonneg_right hsubset hGpos.le
     _ = 1 := div_self hGpos.ne'
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelWeights_abs_le_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
@@ -796,15 +730,11 @@ private lemma levelWeights_abs_le_nat
     _ = (s.nu d)⁻¹ := one_div _
     _ ≤ (d : ℝ) := hinv
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelWeights_support](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
 @[path]
-lemma levelWeights_support
+private lemma levelWeights_support
   {s : BoundingSieve}
   {R d : ℕ}
 -- given
@@ -842,10 +772,6 @@ lemma levelWeights_support
       exact (hY rfl).elim
   · rw [ite_eq_right hdm] at hterm
     exact (hterm rfl).elim
-
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
 
 /--
 [lambdaSquared_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
@@ -903,10 +829,6 @@ private lemma lambdaSquared_abs_le
       exact mul_le_mul_of_nonneg_right hsq (by positivity)
     _ = (d : ℝ) ^ 4 := by ring
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [lambdaSquared_support](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
@@ -960,15 +882,11 @@ private lemma lambdaSquared_support
   · rw [ite_eq_right heq] at hterm
     exact (hterm rfl).elim
 
-end MathlibExt.SelbergSieve
-
-namespace MathlibExt.SelbergSieve
-
 /--
 [levelWeights_errSum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SelbergSieve.lean)
 -/
 @[path]
-lemma levelWeights_errSum_le
+private lemma levelWeights_errSum_le
   {s : BoundingSieve}
   {R : ℕ}
 -- given
@@ -1030,8 +948,6 @@ lemma levelWeights_errSum_le
       rw [Nat.card_Icc]
       simp only [Nat.add_sub_cancel, Nat.cast_pow]
       ring
-
-end MathlibExt.SelbergSieve
 
 
 -- created on 2026-10-20

@@ -1,6 +1,6 @@
 import Def.Tactic.Logic.Part4
 import Lemma.Bool.OrOr.is.Or_Or
-import Lemma.List.GetSlicedIndices.eq.AddMul.of.Gt_0.Gt_0.Lt.Lt
+import Lemma.Nat.GetSlicedIndices.eq.AddMul.Gt_0.Gt_0.Lt.Lt
 import Lemma.Nat.CoeAdd_1.eq.AddCoe_1
 import Lemma.Nat.Lt0Mul.of.Gt_0.Gt_0
 import Lemma.Vector.Get
@@ -60,7 +60,7 @@ private lemma main
       denote h_step_eq : step = n.succ
       simp [h_start_eq, h_stop_eq]
       erw [Get]
-      apply GetSlicedIndices.eq.AddMul.of.Gt_0.Gt_0.Lt.Lt _ h_j
+      apply GetSlicedIndices.eq.AddMul.Gt_0.Gt_0.Lt.Lt _ h_j
       repeat linarith
 
 @[path]
@@ -114,7 +114,7 @@ private lemma Comm
       denote h_step_eq : step = n.succ
       simp [h_start_eq, h_stop_eq]
       erw [Get]
-      apply GetSlicedIndices.eq.AddMul.of.Gt_0.Gt_0.Lt.Lt.comm _ h_j
+      apply GetSlicedIndices.eq.AddMul.Gt_0.Gt_0.Lt.Lt.comm _ h_j
       repeat linarith
 
 @[path]

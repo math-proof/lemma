@@ -12,11 +12,10 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Topology.Algebra.Module.Equiv
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
-public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.AdicCompletionAlgebra
 public import Theorem.v1.Atlas.NumberTheoryI.code.AdicCompletionAlgebra.Part3
-public import Abbrev.v1.Atlas.NumberTheoryI.code.Adeles
+public import Inductive.v1.Atlas.NumberTheoryI.code.Adeles
+public import Def.Adeles.Real.AdeleRing
 
 
 public section
@@ -48,10 +47,6 @@ def placeNormAdele (v : Place K) (a : adeleRing (K := K)) : ℝ :=
   match v with
   | .finite vi => ‖a.2 vi‖
   | .infinite w => ‖a.1 w‖
-
-def adelicAbsVal (a : adeleRing (K := K)) : ℝ :=
-  (∏ w : InfinitePlace K, ‖a.1 w‖ ^ w.mult) *
-  (∏ᶠ v : HeightOneSpectrum (𝓞 K), ‖a.2 v‖)
 
 end NumberField.Adeles
 end

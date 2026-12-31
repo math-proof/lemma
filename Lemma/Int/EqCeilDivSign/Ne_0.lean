@@ -1,5 +1,5 @@
-import Lemma.Int.GeSign.of.Lt_0
-import Lemma.Int.LeSign.of.Gt_0
+import Lemma.Int.GeSign.Lt_0
+import Lemma.Int.LeSign.Gt_0
 import Lemma.Int.LtCoeS.is.Lt
 import Lemma.Int.LeCoeS.is.Le
 import Lemma.Nat.Lt.is.Le.Ne
@@ -37,7 +37,7 @@ private lemma main
         simpa using GtCoeS.of.Gt (R := α) h₀
     ·
       have h_one_le_d : (1 : ℤ) ≤ d := by
-        have := LeSign.of.Gt_0 h₀
+        have := LeSign.Gt_0 h₀
         rwa [EqSign_1.Gt_0 h₀] at this
       have h_d_pos : (d : α) > 0 := by simpa using GtCoeS.of.Gt (R := α) h₀
       rw [← Div.eq.One.of.Gt_0 h_d_pos]
@@ -46,7 +46,7 @@ private lemma main
     have h_lt : d < 0 := by
       have := Le.of.NotGt h₀
       exact Lt.of.Le.Ne this h
-    have h_ge := GeSign.of.Lt_0 h_lt
+    have h_ge := GeSign.Lt_0 h_lt
     rw [Sign.eq.Neg1.Lt_0 h_lt] at h_ge
     rw [Sign.eq.Neg1.Lt_0 h_lt]
     apply In_Ioc.of.Lt.Le

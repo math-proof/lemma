@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc10core
+import all Def.StatisticalMechanics.Code.Walls.rc11reflinterstructure
 public import Theorem.StatisticalMechanics.Code.Walls.rc10core.Part4
 public import Def.StatisticalMechanics.Code.Walls.rc11reflinterstructure
 open Finset

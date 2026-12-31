@@ -1,4 +1,4 @@
-import Lemma.List.Rotate.eq.AppendDrop__Take.of.GtLength
+import Lemma.List.Rotate.eq.Append_Take.GtLength
 open List
 
 
@@ -9,7 +9,7 @@ private lemma main
 -- imply
   [a, b].rotate 1 = [b, a] := by
 -- proof
-  rw [Rotate.eq.AppendDrop__Take.of.GtLength]
+  rw [Rotate.eq.Append_Take.GtLength]
   repeat simp
 
 

@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.TournamentHamiltonCycles
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.TournamentHamiltonCycles
 open Finset Real TournamentHamiltonCycles
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace TournamentHamiltonCycles
 
 /--
 [outDeg_pos_of_numHamiltonCycles_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/TournamentHamiltonCycles.lean)
 -/
 @[path]
-lemma outDeg_pos_of_numHamiltonCycles_pos
+private lemma main
   {n : ℕ}
   {T : Tournament n}
   {i : Fin n}
@@ -29,10 +30,7 @@ lemma outDeg_pos_of_numHamiltonCycles_pos
   obtain ⟨hedge, _, _⟩ := hσ
   unfold Tournament.outDeg
   exact Finset.card_pos.mpr ⟨σ i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hedge i⟩⟩
-/-- Theorem 10.2.6 (Alon 1990 for cycles). There exists $C > 0$ such that every $n$-vertex
-tournament has at most $C \sqrt{n} \cdot n! / 2^n$ Hamilton cycles. -/
-
-end TournamentHamiltonCycles
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-30

@@ -1,13 +1,14 @@
-import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Analysis.Normed.Module.JamesReflexivity
+import Theorem.Analysis.NormedSpace.BanachSpace
+
+
 open Set Metric
 open Filter
 open MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_dualBall_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -19,9 +20,7 @@ private lemma james_dualBall_convex
   exact (convex_closedBall (0 : StrongDual ℝ E) 1).linear_preimage
     WeakDual.toStrongDual.toLinearMap
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_clusterHull_nonempty_compact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -48,9 +47,7 @@ private lemma james_clusterHull_nonempty_compact
   refine ⟨⟨x, subset_closedConvexHull hxcluster⟩, ?_⟩
   exact hball.of_isClosed_subset isClosed_closedConvexHull hsub
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_clusterHull_subset_dualBall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -67,9 +64,7 @@ private lemma james_clusterHull_subset_dualBall
   exact closedConvexHull_min hclustersub james_dualBall_convex
     (WeakDual.isClosed_closedBall 0 1)
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_clusterHull_comp_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -83,9 +78,7 @@ private lemma james_clusterHull_comp_subset
   intro x hx
   exact hx.of_comp hσ.tendsto_atTop
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_clusterHull_add_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -101,9 +94,7 @@ private lemma james_clusterHull_add_eq
     ClusterPt x (map u atTop)
   rw [← map_map, map_add_atTop_eq_nat]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_refine_clusterHull](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -115,7 +106,7 @@ private lemma james_refine_clusterHull
   (φ : WeakDual ℝ E → ℝ)
   (hclosed : ∀ r, IsClosed {x | φ x ≤ r})
   (hconvex : ∀ r, Convex ℝ {x | φ x ≤ r})
-  (hbounded : (sup[z | z ∈ jamesClusterHull u] φ z < ∞))
+  (hbounded : BddAbove (φ '' jamesClusterHull u))
   {ε : ℝ} (hε : 0 < ε) :
   ∃ σ : ℕ → ℕ, StrictMono σ ∧
     ∀ x ∈ jamesClusterHull (u ∘ σ), ∀ y ∈ jamesClusterHull (u ∘ σ),
@@ -169,9 +160,7 @@ private lemma james_refine_clusterHull
   rw [abs_lt]
   constructor <;> linarith
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_diagonal_clusterHull](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -183,7 +172,7 @@ private lemma james_diagonal_clusterHull
   (φ : ℕ → WeakDual ℝ E → ℝ)
   (hclosed : ∀ m r, IsClosed {x | φ m x ≤ r})
   (hconvex : ∀ m r, Convex ℝ {x | φ m x ≤ r})
-  (hbounded : ∀ m, (sup[z | z ∈ jamesDualBall E] φ m z < ∞)) :
+  (hbounded : ∀ m, BddAbove (φ m '' jamesDualBall E)) :
   ∃ δ : ℕ → ℕ, StrictMono δ ∧
     ∀ m, ∀ x ∈ jamesClusterHull (u ∘ δ), ∀ y ∈ jamesClusterHull (u ∘ δ),
       φ m x = φ m y := by
@@ -195,7 +184,8 @@ private lemma james_diagonal_clusterHull
         ∀ y ∈ jamesClusterHull ((u ∘ s.1) ∘ ρ),
           |φ (Nat.unpair n).1 x - φ (Nat.unpair n).1 y| <
             1 / ((Nat.unpair n).2 + 1 : ℝ) := by
-    have hboundK : sup[z | z ∈ jamesClusterHull (u ∘ s.1)] φ (Nat.unpair n).1 z < ∞ := by
+    have hboundK : BddAbove
+      (φ (Nat.unpair n).1 '' jamesClusterHull (u ∘ s.1)) := by
       apply (hbounded (Nat.unpair n).1).mono
       rintro _ ⟨x, hx, rfl⟩
       exact ⟨x, james_clusterHull_subset_dualBall (u ∘ s.1) (fun k ↦ hu _) hx, rfl⟩
@@ -208,10 +198,8 @@ private lemma james_diagonal_clusterHull
     · exact lt_of_le_of_lt (Nat.zero_le (σ 0)) (hσ Nat.zero_lt_one)
     · intro x hx y hy
       apply hosc x ?_ y ?_
-      · exact james_clusterHull_comp_subset ((u ∘ s.1) ∘ σ)
-        (strictMono_id.add_const 1) hx
-      · exact james_clusterHull_comp_subset ((u ∘ s.1) ∘ σ)
-        (strictMono_id.add_const 1) hy
+      · exact james_clusterHull_comp_subset ((u ∘ s.1) ∘ σ) (strictMono_id.add_const 1) hx
+      · exact james_clusterHull_comp_subset ((u ∘ s.1) ∘ σ) (strictMono_id.add_const 1) hy
   let pick (n : ℕ) (s : Seq) : ℕ → ℕ := Classical.choose (hrefine n s)
   have pick_spec (n : ℕ) (s : Seq) :
     StrictMono (pick n s) ∧ 0 < pick n s 0 ∧
@@ -270,9 +258,7 @@ private lemma james_diagonal_clusterHull
   rw [show Nat.unpair n = (m, k) by simp [n]] at hlt
   exact (not_lt_of_ge hk.le) hlt
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_isClosed_norm_sub_smul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -290,9 +276,7 @@ private lemma james_isClosed_norm_sub_smul
   ext x
   simp [A]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_convex_norm_sub_smul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -313,9 +297,7 @@ private lemma james_convex_norm_sub_smul
   ext x
   simp [A]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_bddAbove_norm_sub_smul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -324,7 +306,8 @@ namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 private lemma james_bddAbove_norm_sub_smul
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (y : StrongDual ℝ E) (a : ℝ) :
-  (sup[x | x ∈ jamesDualBall E] ‖y - a • WeakDual.toStrongDual x‖ < ∞) := by
+  BddAbove ((fun x : WeakDual ℝ E ↦ ‖y - a • WeakDual.toStrongDual x‖) ''
+    jamesDualBall E) := by
   refine ⟨‖y‖ + |a|, ?_⟩
   rintro _ ⟨x, hx, rfl⟩
   have hxnorm : ‖WeakDual.toStrongDual x‖ ≤ 1 := mem_closedBall_zero_iff.mp hx
@@ -336,9 +319,7 @@ private lemma james_bddAbove_norm_sub_smul
       (mul_le_mul_of_nonneg_left hxnorm (abs_nonneg a))
     _ = ‖y‖ + |a| := by rw [mul_one]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_clusterHull_norm_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -395,9 +376,7 @@ private lemma james_clusterHull_norm_eq
   have heq : F = G := hdense.equalizer hF hG heqcomp
   exact congrFun heq (yY, a)
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_clusterHull_apply_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -430,9 +409,7 @@ private lemma james_clusterHull_apply_eq_zero
     exact tendsto_nhds_unique hwlim hzero
   exact closedConvexHull_min hcluster hHconvex hHclosed
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_clusterHull_eq_iInter_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -488,9 +465,7 @@ private lemma james_clusterHull_eq_iInter_tail
     have hxclosureV : x ∈ closure V := hclosureV (hx N)
     exact Set.disjoint_left.1 (hUV.closure_right hUopen) hxU hxclosureV
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_clusterSet_convexBlocks_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -510,9 +485,7 @@ private lemma james_clusterSet_convexBlocks_subset
   apply subset_closure
   exact convexHull_mono (Set.image_mono (Set.Ici_subset_Ici.mpr hm)) (hg m)
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_selection_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -561,8 +534,7 @@ private lemma james_selection_step
         field_simp [hsumpos.ne']
       have hg : (β + γ) * (γ / (β + γ)) = γ := by
         field_simp [hsumpos.ne']
-      rw [smul_add, smul_smul, smul_smul, hb, hg]
-      module
+      rw [smul_add, smul_smul, smul_smul, hb, hg, add_assoc]
     let p : ℝ → ℝ := fun t ↦ ‖(AffineMap.lineMap u (u + v)) t‖
     have hpconv : ConvexOn ℝ Set.univ p := by
       exact convexOn_univ_norm.comp_affineMap (AffineMap.lineMap u (u + v))
@@ -571,12 +543,12 @@ private lemma james_selection_step
     have hp0 : p 0 = ‖u‖ := by simp [p]
     have hpβ : p β = ‖u + β • v‖ := by
       apply congrArg norm
-      simp only [AffineMap.lineMap_apply_module]
-      module
+      simp only [AffineMap.lineMap_apply_module, sub_smul, one_smul, smul_add]
+      abel
     have hpβγ : p (β + γ) = ‖u + (β + γ) • v‖ := by
       apply congrArg norm
-      simp only [AffineMap.lineMap_apply_module]
-      module
+      simp only [AffineMap.lineMap_apply_module, sub_smul, one_smul, smul_add]
+      abel
     rw [hp0, hpβ, hpβγ] at hslope
     norm_num only [sub_zero, add_sub_cancel_left] at hslope
     have hsteep : r + 2 * ε < (‖u + β • v‖ - ‖u‖) / β := by
@@ -596,9 +568,7 @@ private lemma james_selection_step
     linarith
   exact lt_of_lt_of_le (by linarith [mul_pos hγ hε]) hlower
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_selection_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -672,9 +642,7 @@ private lemma james_selection_sequence
   rw [hstate n] at h
   simpa [β, Finset.sum_range_succ] using h
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_convex_tail_norm_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -732,9 +700,7 @@ private lemma james_convex_tail_norm_lower
     _ ≤ ‖h - fLim‖ * 1 := mul_le_mul_of_nonneg_left (hx m) (norm_nonneg _)
     _ = ‖h - fLim‖ := mul_one _
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_exists_separator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -779,15 +745,12 @@ private lemma james_exists_separator
   have hLΦpos : 0 < L Φ := hcpos.trans hcΦ
   exact ⟨L, hLΦpos, fun x ↦ hLzero _ ⟨x, rfl⟩⟩
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [goldstine_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
 -/
-@[path]
-theorem _root_.NormedSpace.goldstine_finite
+private lemma _root_.NormedSpace.goldstine_finite
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   (T : StrongDual ℝ (StrongDual ℝ X)) (hT : ‖T‖ ≤ 1)
   (s : Finset (StrongDual ℝ X)) {ε : ℝ} (hε : 0 < ε) :
@@ -809,7 +772,7 @@ theorem _root_.NormedSpace.goldstine_finite
     change StrongDual.toWeakDual T ∈ closure
       ((StrongDual.toWeakDual ∘ NormedSpace.inclusionInDoubleDual ℝ X) ''
         closedBall (0 : X) 1)
-    rw [MetaMathlibExt.goldstine]
+    rw [FunctionalAnalysis.BanachSpace.goldstine]
     simp only [Set.mem_preimage, StrongDual.toStrongDual_toWeakDual]
     apply Metric.mem_closedBall.mpr
     have e : dist T 0 = ‖T‖ := dist_zero_right T
@@ -820,9 +783,7 @@ theorem _root_.NormedSpace.goldstine_finite
   intro z hz
   exact hwU z hz
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_normalize_functional](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -852,9 +813,7 @@ private lemma james_normalize_functional
     change (C⁻¹ • L) y = 0
     rw [smul_apply, smul_eq_mul, hy, mul_zero]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_build_triangular_sequences](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -931,8 +890,7 @@ private lemma james_build_triangular_sequences
       rw [List.mem_append, List.mem_singleton]
       by_cases h : j < n
       · exact Or.inl (ih h)
-      · have hjn' : j = n := Nat.le_antisymm (Nat.lt_succ_iff.mp hjn)
-        (Nat.le_of_not_gt h)
+      · have hjn' : j = n := Nat.le_antisymm (Nat.lt_succ_iff.mp hjn) (Nat.le_of_not_gt h)
         exact Or.inr (congrArg x hjn')
   have hfmem : ∀ {j n}, j < n → f j ∈ (state n).2 := by
     intro j n hjn
@@ -943,8 +901,7 @@ private lemma james_build_triangular_sequences
       rw [List.mem_append, List.mem_singleton]
       by_cases h : j < n
       · exact Or.inl (ih h)
-      · have hjn' : j = n := Nat.le_antisymm (Nat.lt_succ_iff.mp hjn)
-        (Nat.le_of_not_gt h)
+      · have hjn' : j = n := Nat.le_antisymm (Nat.lt_succ_iff.mp hjn) (Nat.le_of_not_gt h)
         exact Or.inr (congrArg f hjn')
   refine ⟨x, f, θ, hθ, fun n ↦ (chooseX_spec _).1,
     fun n ↦ (chooseF_spec _ _).1, ?_, ?_⟩
@@ -968,9 +925,7 @@ private lemma james_build_triangular_sequences
       · exact Or.inr (by simp [show j = n by omega])
     exact ((chooseF_spec n ((state n).1 ++ [x n])).2.2 (x j) hxjl).le
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_triangular_sequences_of_not_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1025,9 +980,7 @@ private lemma james_triangular_sequences_of_not_surjective
   · simpa only [NormedSpace.dual_def] using htri
   · simpa only [NormedSpace.dual_def] using hzero
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_positive_norm_attainment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1049,9 +1002,7 @@ private lemma james_positive_norm_attainment
     have hneg : f x < 0 := lt_of_not_ge hnonneg
     rw [map_neg, ← hfx, Real.norm_eq_abs, abs_of_neg hneg]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_select_convex_blocks](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1098,9 +1049,7 @@ private lemma james_select_convex_blocks
   refine ⟨g, hg, ?_⟩
   simpa only [hgsub] using hsel
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_sum_smul_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1116,9 +1065,7 @@ private lemma james_sum_smul_sub
   congr 1
   rw [Finset.sum_smul]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_geometric_series_contradiction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1241,9 +1188,7 @@ private lemma james_geometric_series_contradiction
   change θ / 4 ≤ gLimW c - gLimW c at hgLimH
   linarith
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_norm_attainment_restrictScalars](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1265,8 +1210,9 @@ private lemma james_norm_attainment_restrictScalars
   set z : 𝕜 := f.extendRCLike y with hz
   by_cases hz0 : z = 0
   · have hf0 : ‖f‖ = 0 := by
-    rw [← StrongDual.norm_extendRCLike (𝕜 := 𝕜) f, ← hfy, hz0, norm_zero]
-    exact ⟨0, by simp, by simp [hf0]⟩
+      rw [← StrongDual.norm_extendRCLike (𝕜 := 𝕜) f, ← hfy, hz0, norm_zero]
+    refine ⟨0, by simp, ?_⟩
+    simp [hf0]
   · have hzpos : 0 < ‖z‖ := norm_pos_iff.mpr hz0
     set u : 𝕜 := (↑(‖z‖⁻¹) : 𝕜) * starRingEnd 𝕜 z with hu
     have hu_norm : ‖u‖ = 1 := by
@@ -1276,17 +1222,15 @@ private lemma james_norm_attainment_restrictScalars
     · rw [mem_closedBall_zero_iff, norm_smul, hu_norm, one_mul]
       exact mem_closedBall_zero_iff.mp hy
     · have hgz : f.extendRCLike (u • y) = (↑‖z‖ : 𝕜) := by
-      rw [map_smul, smul_eq_mul, ← hz, hu, mul_assoc, RCLike.conj_mul,
-        pow_two, ← RCLike.ofReal_mul]
-      norm_cast
-      rw [← mul_assoc, inv_mul_cancel₀ hzpos.ne', one_mul]
+        rw [map_smul, smul_eq_mul, ← hz, hu, mul_assoc, RCLike.conj_mul,
+          pow_two, ← RCLike.ofReal_mul]
+        norm_cast
+        rw [← mul_assoc, inv_mul_cancel₀ hzpos.ne', one_mul]
       rw [← StrongDual.re_extendRCLike_apply (𝕜 := 𝕜) f (u • y), hgz,
         RCLike.ofReal_re, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg z), hfy,
         StrongDual.norm_extendRCLike (𝕜 := 𝕜) f]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_surjective_inclusionInDoubleDual_of_restrictScalars](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1342,9 +1286,7 @@ private lemma james_surjective_inclusionInDoubleDual_of_restrictScalars
     rw [NormedSpace.dual_def]
     exact (neg_injective hI').symm
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_norm_attainment_of_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1369,18 +1311,16 @@ private lemma james_norm_attainment_of_surjective
         exact congrArg norm hx
       rw [hxnorm, hΦnorm]
     · have hfx : f x = Φ f := by
-      rw [← NormedSpace.dual_def 𝕜 E x f, hx]
+        rw [← NormedSpace.dual_def 𝕜 E x f, hx]
       rw [hfx, hΦeval, RCLike.norm_ofReal, abs_of_nonneg (norm_nonneg f)]
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
-namespace MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [james_reflexivity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
 -/
 @[path]
-lemma james_reflexivity
+private lemma james_reflexivity
   [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] :
 -- imply
   Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 E)
@@ -1430,8 +1370,8 @@ lemma james_reflexivity
         (t := StrongDual.toWeakDual ⁻¹' convexHull ℝ (u '' Set.Ici n)) ?_ ?_) (hg n)
       · rintro z ⟨k, hk, rfl⟩
         exact subset_convexHull ℝ (u '' Set.Ici n) ⟨k, hk, rfl⟩
-      · exact (convex_convexHull ℝ _).linear_preimage
-        StrongDual.toWeakDual.toLinearMap
+      · exact (convex_convexHull ℝ (u '' Set.Ici n)).linear_preimage
+          StrongDual.toWeakDual.toLinearMap
     have hgwmap : Filter.map gw atTop ≤ Filter.principal (jamesDualBall E) := by
       rw [Filter.le_principal_iff, Filter.mem_map]
       exact Filter.Eventually.of_forall hgwBall
@@ -1488,7 +1428,6 @@ lemma james_reflexivity
     exact james_geometric_series_contradiction hattainReal g gLimW θ hθ hθone
       hgNorm hgLimNorm hinc' hgLimCluster
 
-end MathlibExt.Analysis.FunctionalAnalysis.BanachSpaceWanted
 
 /--
 [_root_.NormedSpace.goldstine_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Normed/Module/JamesReflexivity.lean)
@@ -1508,5 +1447,11 @@ private lemma NormedSpace_goldstine_finite_eq
   apply NormedSpace.goldstine_finite T hT s hε
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

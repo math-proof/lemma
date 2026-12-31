@@ -5,13 +5,16 @@ open SidorenkoCompleteBipartite
 open SimpleGraph Finset BigOperators
 
 
-namespace SidorenkoCompleteBipartite
+open SidorenkoCompleteBipartite
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [nat_jensen_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SidorenkoCompleteBipartite.lean)
 -/
 @[path]
-lemma nat_jensen_pow
+private lemma nat_jensen_pow
   {s : Finset ι}
   {f : ι → ℕ}
   {n : ℕ} :
@@ -20,15 +23,12 @@ lemma nat_jensen_pow
 -- proof
   pow_sum_le_card_mul_sum_pow (fun _ _ => Nat.zero_le _) n
 
-end SidorenkoCompleteBipartite
-
-namespace SidorenkoCompleteBipartite
 
 /--
 [key_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SidorenkoCompleteBipartite.lean)
 -/
 @[path]
-lemma key_inequality
+private lemma key_inequality
   [Fintype W]
   [DecidableEq W]
   {G : SimpleGraph W}
@@ -47,9 +47,9 @@ lemma key_inequality
     simp only [pow_one]
     obtain ⟨t', rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, (Nat.succ_pred_eq_of_pos ht).symm⟩
     simp only [Nat.add_sub_cancel]
-    have h := nat_jensen_pow Finset.univ
-      (fun (xs : Fin s → W) =>
-        (Finset.univ.filter fun y => ∀ i : Fin s, G.Adj (xs i) y).card) t'
+    have h := nat_jensen_pow (s := Finset.univ)
+      (f := fun (xs : Fin s → W) =>
+        (Finset.univ.filter fun y => ∀ i : Fin s, G.Adj (xs i) y).card) (n := t')
     simp only [Finset.card_univ] at h
     convert h using 2
     rw [Fintype.card_fun, Fintype.card_fin]
@@ -80,7 +80,7 @@ lemma key_inequality
     obtain ⟨s', rfl⟩ : ∃ s', s = s' + 1 := ⟨s - 1, (Nat.succ_pred_eq_of_pos hs).symm⟩
     simp only [Nat.add_sub_cancel]
     rw [← hhand]
-    exact nat_jensen_pow Finset.univ (fun y => G.degree y) s'
+    exact nat_jensen_pow (s := Finset.univ) (f := fun y => G.degree y) (n := s')
   have h2st_le : s + t ≤ 2 * s * t := by nlinarith [hs, ht]
   have hexp : (s - 1) * t + s * (t - 1) = 2 * s * t - s - t := by
     suffices h : (s - 1) * t + s * (t - 1) + (s + t) = 2 * s * t by
@@ -98,15 +98,12 @@ lemma key_inequality
     _ = n ^ (2 * s * t - s - t) * homCountBip G s t := by
       rw [hexp]
 
-end SidorenkoCompleteBipartite
-
-namespace SidorenkoCompleteBipartite
 
 /--
 [sidorenko_completeBipartite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/SidorenkoCompleteBipartite.lean)
 -/
 @[path]
-lemma sidorenko_completeBipartite
+private lemma sidorenko_completeBipartite
   {s t : ℕ}
   [Fintype W]
   [DecidableEq W]
@@ -126,7 +123,7 @@ lemma sidorenko_completeBipartite
   · simp only [hm, Nat.cast_zero, mul_zero, zero_div,
     zero_pow (Nat.mul_pos hs ht).ne']
     positivity
-  · have key := key_inequality G s t hs ht hW
+  · have key := key_inequality (G := G) (s := s) (t := t) hs ht hW
     have key_real : (2 * (m : ℝ)) ^ (s * t) ≤
       (n : ℝ) ^ (2 * s * t - s - t) * (homCountBip G s t : ℝ) := by
       exact_mod_cast key
@@ -145,8 +142,6 @@ lemma sidorenko_completeBipartite
         congr 2
         have : 2 * s * t = s * t + s * t := by ring
         omega
-
-end SidorenkoCompleteBipartite
 
 
 -- created on 2026-10-23

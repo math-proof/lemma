@@ -1,4 +1,23 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part6
+import all Def.StatisticalMechanics.Code.OSSS.WiredBoxDifferential.Part4
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part2
+import all Def.StatisticalMechanics.Code.FK.FKLimitsClose.Part3
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.RussoDerivativeBetaSum
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPeriodic
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedDomain.Part4
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport.Part3
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseClose
+import all Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedInfiniteVolume
+import all Def.StatisticalMechanics.Code.FK.FKMixingUpperClose
+import all Def.StatisticalMechanics.Code.FK.CylinderDecayClose
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay
+import all Def.StatisticalMechanics.Code.FK.MultiEdgeDecay.Part2
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedWeakLimit
 public import Theorem.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseTransport.Part3
 public import Def.StatisticalMechanics.Code.OSSS.FKSharpnessWeightedPhaseClose
@@ -60,15 +79,13 @@ theorem weightedPhaseFiniteMeasure_relabel
           cdc_boxMultiOpenEvent N t = event := by
     ext omega
     simp only [event, Set.mem_preimage, cdc_boxMultiOpenEvent,
-      med_genericMultiOpenEvent, Set.mem_setOf_eq, Finset.mem_image,
+      med_genericMultiOpenEvent, Set.mem_ofPred_eq, Finset.mem_image,
       forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
     constructor
     · intro h e he
-      simpa [ocd_innerRestrict, ocd_innerEdge, flc_incl, innerEdgeLE,
-        boxVertInclLE] using h e he
+      exact h e he
     · intro h e he
-      simpa [ocd_innerRestrict, ocd_innerEdge, flc_incl, innerEdgeLE,
-        boxVertInclLE] using h e he
+      exact h e he
   rw [hevent]
   have hparam : forall e : Sym2 (boxVerts d m),
       betaParams (transBoxCoupling (phaseJ (phase x)) m (y - x)) beta
@@ -110,7 +127,7 @@ theorem weightedPhaseFiniteMeasure_relabel
       hparam q omega)
     event
   rw [med_reCfgIso_preimage sigma (t.image (innerEdgeLE d hNm))] at hmass
-  simpa [weightedTransBoxMass, event, flc_transEdges] using hmass.symm
+  exact hmass.symm
 
 
 theorem weightedPhaseFiniteMeasure_eq_med
@@ -138,13 +155,13 @@ theorem weightedPhaseFiniteMeasure_eq_med
   · rw [Set.indicator_of_mem h, Set.indicator_of_mem]
     simpa [med_genericMultiOpenEvent, cdc_boxMultiOpenEvent,
       ocd_innerRestrict, ocd_innerEdge, flc_incl, innerEdgeLE,
-      boxVertInclLE] using h
+      boxVertInclLE] using! h
   · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem]
     intro hm
     apply h
     simpa [med_genericMultiOpenEvent, cdc_boxMultiOpenEvent,
       ocd_innerRestrict, ocd_innerEdge, flc_incl, innerEdgeLE,
-      boxVertInclLE] using hm
+      boxVertInclLE] using! hm
 
 
 theorem weightedTransBoxMass_lower
@@ -190,12 +207,11 @@ theorem weightedTransBoxMass_lower
         ((flc_transEdges v N t m hNm).image (ocd_innerEdge iota)) := by
     ext omega
     simp only [A, Set.mem_preimage, med_genericMultiOpenEvent,
-      Set.mem_setOf_eq, Finset.mem_image, forall_exists_index, and_imp,
+      Set.mem_ofPred_eq, Finset.mem_image, forall_exists_index, and_imp,
       forall_apply_eq_imp_iff₂]
     rfl
   rw [hpre] at hdom
-  simpa [weightedTransBoxMass, med_multiMassProb, A, iota, hsub, c,
-    boxGraph, fvs_transBoxGraph] using hdom
+  exact hdom
 
 
 theorem weightedTransBoxMass_upper
@@ -247,12 +263,11 @@ theorem weightedTransBoxMass_upper
     rw [← hkey]
     ext omega
     simp only [A, Set.mem_preimage, med_genericMultiOpenEvent,
-      Set.mem_setOf_eq, Finset.mem_image, forall_exists_index, and_imp,
+      Set.mem_ofPred_eq, Finset.mem_image, forall_exists_index, and_imp,
       forall_apply_eq_imp_iff₂]
     rfl
   rw [hpre] at hdom
-  simpa [weightedTransBoxMass, med_multiMassProb, A, iota, hsub,
-    boxGraph, fvs_transBoxGraph] using hdom
+  exact hdom
 
 theorem translateAmbientEdge_mem_lattice_edgeSet
     (v : Site d) (e : Sym2 (Site d))
@@ -321,7 +336,7 @@ theorem weightedTransBoxMass_tendsto
         Measure _).real
           (cdc_multiOpenEvent (tb.image (edgeIncl d N'))))) :=
     by
-      simpa [Nat.add_comm] using hmass.comp (tendsto_add_atTop_nat N')
+      simpa [Function.comp_def, Nat.add_comm] using hmass.comp (tendsto_add_atTop_nat N')
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo hhi ?_ ?_
   · filter_upwards with k
     let m := M + k
@@ -352,7 +367,7 @@ theorem weightedTransBoxMass_tendsto
     rw [weightedPhaseFiniteMeasure_eq_med d N'
       (m + flc_vrad v + 1) (by omega) phaseJ a hJ q beta
       (zero_lt_one.trans_le hq) hbeta tb htb, ← hedge]
-    simpa [m, Nat.add_assoc] using hlower
+    simpa [m, Nat.add_assoc, phaseBoxCoupling] using hlower
   · filter_upwards with k
     let m := M + k
     let aa := N' + k
@@ -377,7 +392,7 @@ theorem weightedTransBoxMass_tendsto
           (betaParams (boxCoupling (phaseJ a) aa) beta) q) tb' =
           mass aa := by
       symm
-      simpa [mass, aa, tb'] using
+      simpa [phaseBoxCoupling, mass, aa, tb'] using
         (weightedPhaseFiniteMeasure_eq_med d N' aa
           (Nat.le_add_right N' k) phaseJ a hJ q beta
           (zero_lt_one.trans_le hq) hbeta tb htb)

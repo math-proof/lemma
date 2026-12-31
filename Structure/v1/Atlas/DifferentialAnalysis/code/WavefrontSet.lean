@@ -19,7 +19,8 @@ public import Def.v1.Atlas.DifferentialAnalysis.code.DifferentialOperators.Part2
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.DifferentialOperators
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.HormanderFundamental
 public import Def.v1.Atlas.DifferentialAnalysis.code.HormanderFundamental
-public import Abbrev.v1.Atlas.DifferentialAnalysis.code.WavefrontSet.Part2
+public import Def.v1.Atlas.DifferentialAnalysis.code.WavefrontSet
+public import Abbrev.ConeSupport.Function
 
 
 public noncomputable section

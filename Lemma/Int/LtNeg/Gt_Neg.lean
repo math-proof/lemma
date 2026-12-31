@@ -1,4 +1,4 @@
-import Lemma.Int.Lt.of.GtNegS
+import Lemma.Int.Lt.GtNegS
 import Lemma.Int.EqNegNeg
 open Int
 
@@ -15,7 +15,7 @@ private lemma main
 -- imply
   -a < b := by
 -- proof
-  apply Lt.of.GtNegS
+  apply Lt.GtNegS
   rwa [EqNegNeg]
 
 

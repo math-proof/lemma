@@ -48,7 +48,7 @@ private lemma main
           split_ifs
           apply SEq_Cast.of.SEq.Eq
           ·
-            rw [Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0]
+            rw [Permute.eq.AppendRotateTake_Add_1_Drop.GtLength_0]
           ·
             apply SoftmaxPermuteHead.as.PermuteHeadSoftmax.of.GtLength h X
       ·

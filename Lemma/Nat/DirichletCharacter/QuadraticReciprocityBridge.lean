@@ -4,13 +4,16 @@ import Def.NumberTheory.DirichletCharacter.Quadratic
 import Lemma.Nat.DirichletCharacter.QuadraticCharacterAux
 
 
-namespace MetaMathlibExt
+open MetaMathlibExt
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/DirichletCharacter/QuadraticReciprocityBridge.lean)
 -/
 @[path]
-lemma jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_pos
+private lemma jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_pos
   (D : ℤ)
   (p : ℕ)
 -- given
@@ -32,8 +35,6 @@ lemma jacobiSym_natAbs_eq_kroneckerSym_of_prime_ne_two_of_one_mod_four_pos
   rw [hKR]
   conv_rhs => rw [← hcast]
   exact hrec.symm
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20

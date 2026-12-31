@@ -8,7 +8,7 @@ public import Lemma.Nat.Sub.gt.Zero.is.Gt
 public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Gt
 public import Lemma.Nat.Gt.of.Ge.Gt
 public import Lemma.Int.LtCoeS.is.Lt
-public import Lemma.Int.EqToNat.of.Gt_0
+public import Lemma.Int.EqToNat.Gt_0
 public import Lemma.List.LengthSlicedIndices.eq.CeilDivSub.of.Gt_0.Le.Lt.Sub.le.Mul
 public import Lemma.Nat.Coe.is.Eq
 open List Int Nat Rat
@@ -33,7 +33,7 @@ private lemma main
   have h_Le := GeCeil (x := (stop - start : ℚ) / step)
   have h_pos := Gt.of.Ge.Gt h_Le h_pos
   have h_pos := Gt.of.GtCoeS h_pos
-  have h_Eq := EqToNat.of.Gt_0 h_pos
+  have h_Eq := EqToNat.Gt_0 h_pos
   apply Eq.of.Coe (R := ℤ)
   rw [h_Eq]
   have h_Le := LeMulS.of.Le.Gt_0 h_Le h_step'

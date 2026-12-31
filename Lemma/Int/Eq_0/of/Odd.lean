@@ -11,7 +11,7 @@ private lemma main
   {k : ℤ}
   {f : CuspForm (CongruenceSubgroup.Gamma0 N) k}
 -- given
-  (hk : Odd k) :
+  (h₀ : Odd k) :
 -- imply
   f = 0 := by
 -- proof
@@ -23,10 +23,11 @@ private lemma main
   ext z
   have hf := SlashInvariantForm.slash_action_eqn'' f hΓ z
   rw [UpperHalfPlane.neg_smul, one_smul, UpperHalfPlane.denom_neg, UpperHalfPlane.denom_one,
-    Odd.neg_one_zpow hk] at hf
+    Odd.neg_one_zpow h₀] at hf
   have h2 : (2 : ℂ) * f z = 0 := by linear_combination hf
   rw [zero_apply]
   exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
 
 
 -- created on 2026-10-05
+-- updated on 2026-12-31

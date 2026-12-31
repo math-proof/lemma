@@ -1,0 +1,28 @@
+import Lemma.Int.GeMul.Le_0.Lt_0
+open Int Nat
+
+
+@[path]
+private lemma main
+  [Semiring α]
+  [PartialOrder α]
+  [ExistsAddOfLE α]
+  [MulPosStrictMono α]
+  [AddRightStrictMono α]
+  [AddRightReflectLT α]
+  {x y : α}
+-- given
+  (h₀ : x ≤ 0)
+  (h₁ : y ≤ 0) :
+-- imply
+  x * y ≥ 0 := by
+-- proof
+  obtain hx | hx := Lt.ou.Eq.of.Le h₀
+  ·
+    apply GeMul.Le_0.Lt_0 hx h₁
+  ·
+    simp_all
+
+
+-- created on 2019-09-02
+-- updated on 2026-07-19

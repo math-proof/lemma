@@ -1,4 +1,4 @@
-import Lemma.Int.NeCoeS.of.Ne
+import Lemma.Int.Ne.Ne
 open Int
 
 
@@ -14,7 +14,7 @@ private lemma main
 -- proof
   have h' : (a : ℤ) ≠ (b : ℤ) := by
     simp_all
-  have := NeCoeS.of.Ne (R := Z) h'
+  have := Ne.Ne (R := Z) h'
   simp_all
 
 

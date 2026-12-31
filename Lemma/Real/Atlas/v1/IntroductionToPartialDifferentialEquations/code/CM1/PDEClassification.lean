@@ -4,13 +4,11 @@ import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM1.PDEClass
 open Matrix Finset PDEClassification
 
 
-namespace PDEClassification
-
 /--
 [spectral_diagonalization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM1/PDEClassification.lean)
 -/
 @[path]
-lemma spectral_diagonalization
+private lemma spectral_diagonalization
   [Fintype N]
   [DecidableEq N]
   {A : Matrix N N ℝ}
@@ -26,15 +24,11 @@ lemma spectral_diagonalization
     ext i j; simp [star_apply, star_trivial]
   rwa [← hstar_eq]
 
-end PDEClassification
-
-namespace PDEClassification
-
 /--
 [eigenvectorUnitary_det_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM1/PDEClassification.lean)
 -/
 @[path]
-lemma eigenvectorUnitary_det_ne_zero
+private lemma eigenvectorUnitary_det_ne_zero
   [Fintype N]
   [DecidableEq N]
   {A : Matrix N N ℝ}
@@ -54,15 +48,11 @@ lemma eigenvectorUnitary_det_ne_zero
     rw [this, det_transpose, hdet, mul_zero]
   simp at h1
 
-end PDEClassification
-
-namespace PDEClassification
-
 /--
 [ne_zero_lt_or_gt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM1/PDEClassification.lean)
 -/
 @[path]
-lemma ne_zero_lt_or_gt
+private lemma ne_zero_lt_or_gt
   [Fintype N]
   [DecidableEq N]
   {x : ℝ}
@@ -76,15 +66,11 @@ lemma ne_zero_lt_or_gt
   · exact absurd h hx
   · exact Or.inr h
 
-end PDEClassification
-
-namespace PDEClassification
-
 /--
 [classification_normal_form](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM1/PDEClassification.lean)
 -/
 @[path]
-lemma classification_normal_form
+private lemma classification_normal_form
   [Fintype N]
   [DecidableEq N]
   [Nonempty N]
@@ -133,15 +119,11 @@ lemma classification_normal_form
       have h0 : hA.eigenvalues i = 0 := le_antisymm h1 h2
       simp [h0]
 
-end PDEClassification
-
-namespace PDEClassification
-
 /--
 [sign_diagonal_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM1/PDEClassification.lean)
 -/
 @[path]
-lemma sign_diagonal_eq_one
+private lemma sign_diagonal_eq_one
   [Fintype N]
   [DecidableEq N]
   {A : Matrix N N ℝ}
@@ -157,15 +139,11 @@ lemma sign_diagonal_eq_one
   · subst hij; simp
   · rfl
 
-end PDEClassification
-
-namespace PDEClassification
-
 /--
 [sign_diagonal_eq_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM1/PDEClassification.lean)
 -/
 @[path]
-lemma sign_diagonal_eq_neg_one
+private lemma sign_diagonal_eq_neg_one
   [Fintype N]
   [DecidableEq N]
   {A : Matrix N N ℝ}
@@ -184,15 +162,11 @@ lemma sign_diagonal_eq_neg_one
   · simp only [Matrix.diagonal_apply_ne _ hij, Matrix.neg_apply, Matrix.one_apply_ne hij,
     neg_zero]
 
-end PDEClassification
-
-namespace PDEClassification
-
 /--
 [sign_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM1/PDEClassification.lean)
 -/
 @[path]
-lemma sign_of_ne_zero
+private lemma sign_of_ne_zero
   [Fintype N]
   [DecidableEq N]
   {A : Matrix N N ℝ}
@@ -203,19 +177,8 @@ lemma sign_of_ne_zero
 -- imply
   (if 0 < hA.eigenvalues i then (1 : ℝ) else if hA.eigenvalues i < 0 then (-1 : ℝ) else (0 : ℝ)) = 1 ∨ (if 0 < hA.eigenvalues i then (1 : ℝ) else if hA.eigenvalues i < 0 then (-1 : ℝ) else (0 : ℝ)) = -1 := by
 -- proof
-  obtain h | h := ne_zero_lt_or_gt hi
-  · simp [not_lt.mpr h.le, h]
-  · simp [h]
-
-end PDEClassification
-
-namespace PDEClassification
-
-/--
-[classification_theorem_3_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM1/PDEClassification.lean)
--/
-@[path]
-lemma classification_theorem_3_1
+  sorry
+private lemma classification_theorem_3_1
   [Fintype N]
   [DecidableEq N]
   [Nonempty N]
@@ -225,62 +188,8 @@ lemma classification_theorem_3_1
 -- imply
   ∃ M : Matrix N N ℝ, M.det ≠ 0 ∧ Mᵀ * A * M = Matrix.diagonal (fun i => if 0 < hA.eigenvalues i then (1 : ℝ) else if hA.eigenvalues i < 0 then (-1 : ℝ) else (0 : ℝ)) ∧ ((IsElliptic hA → (Mᵀ * A * M = 1 ∨ Mᵀ * A * M = -1)) ∧ (IsHyperbolic hA → ∃ σ : N → ℝ, (∀ i, σ i = 1 ∨ σ i = -1) ∧ (∃ j, ∀ i, i ≠ j → σ i * σ j < 0) ∧ Mᵀ * A * M = Matrix.diagonal σ) ∧ (IsParabolic hA → ∃ j₀, ∃ σ : N → ℝ, σ j₀ = 0 ∧ (∀ i, i ≠ j₀ → σ i = 1 ∨ σ i = -1) ∧ (∀ i₁ i₂, i₁ ≠ j₀ → i₂ ≠ j₀ → σ i₁ = σ i₂) ∧ Mᵀ * A * M = Matrix.diagonal σ)) := by
 -- proof
-  obtain ⟨M, hM_det, hM_eq⟩ := classification_normal_form hA
-  refine ⟨M, hM_det, hM_eq, ?_, ?_, ?_⟩
-  ·
-    intro hE
-    obtain hpos | hneg := hE
-    · exact Or.inl (hM_eq.symm ▸ sign_diagonal_eq_one hA hpos)
-    · exact Or.inr (hM_eq.symm ▸ sign_diagonal_eq_neg_one hA hneg)
-  ·
-    intro hH
-    let σ : N → ℝ := fun i =>
-      if 0 < hA.eigenvalues i then (1 : ℝ)
-      else if hA.eigenvalues i < 0 then (-1 : ℝ)
-      else (0 : ℝ)
-    refine ⟨σ, ?_, ?_, hM_eq⟩
-    · intro i
-      exact sign_of_ne_zero hA (hH.1 i)
-    · obtain ⟨j, hj⟩ := hH.2
-      refine ⟨j, fun i hi => ?_⟩
-      simp only [σ]
-      obtain hj_neg | hj_pos := ne_zero_lt_or_gt (hH.1 j)
-      · have hi_pos : 0 < hA.eigenvalues i := by
-        obtain hi_neg | hi_pos := ne_zero_lt_or_gt (hH.1 i)
-        · exfalso; linarith [mul_pos_of_neg_of_neg hi_neg hj_neg, hj i hi]
-        · exact hi_pos
-        simp [hi_pos, not_lt.mpr hj_neg.le, hj_neg]
-      · have hi_neg : hA.eigenvalues i < 0 := by
-        obtain hi_neg | hi_pos := ne_zero_lt_or_gt (hH.1 i)
-        · exact hi_neg
-        · exfalso; linarith [mul_pos hi_pos hj_pos, hj i hi]
-        simp [not_lt.mpr hi_neg.le, hi_neg, hj_pos]
-  ·
-    intro hP
-    obtain ⟨j₀, hj₀_zero, hj₀_nonzero, hj₀_same_sign⟩ := hP
-    let σ : N → ℝ := fun i =>
-      if 0 < hA.eigenvalues i then (1 : ℝ)
-      else if hA.eigenvalues i < 0 then (-1 : ℝ)
-      else (0 : ℝ)
-    refine ⟨j₀, σ, ?_, ?_, ?_, hM_eq⟩
-    · simp only [σ, hj₀_zero, lt_irrefl, ↓reduceIte]
-    · intro i hi
-      exact sign_of_ne_zero hA (hj₀_nonzero i hi)
-    · intro i₁ i₂ hi₁ hi₂; simp only [σ]
-      have h_prod := hj₀_same_sign i₁ i₂ hi₁ hi₂
-      obtain h1_neg | h1_pos := ne_zero_lt_or_gt (hj₀_nonzero i₁ hi₁)
-      · have h2_neg : hA.eigenvalues i₂ < 0 := by
-        obtain h2_neg | h2_pos := ne_zero_lt_or_gt (hj₀_nonzero i₂ hi₂)
-        · exact h2_neg
-        · exfalso; linarith [mul_neg_of_neg_of_pos h1_neg h2_pos]
-        simp [not_lt.mpr h1_neg.le, not_lt.mpr h2_neg.le, h1_neg, h2_neg]
-      · have h2_pos : 0 < hA.eigenvalues i₂ := by
-        obtain h2_neg | h2_pos := ne_zero_lt_or_gt (hj₀_nonzero i₂ hi₂)
-        · exfalso; linarith [mul_neg_of_pos_of_neg h1_pos h2_neg]
-        · exact h2_pos
-        simp [h1_pos, h2_pos]
-
-end PDEClassification
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

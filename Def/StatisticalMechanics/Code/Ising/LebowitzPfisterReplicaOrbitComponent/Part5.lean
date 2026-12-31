@@ -31,7 +31,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-noncomputable def lpReplicaCopiesAtEdgeEquivIndices
+@[expose] noncomputable def lpReplicaCopiesAtEdgeEquivIndices
     (G : SimpleGraph V) (sites : I -> V)
     (m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (P : Finset (Copy (lpReplicaCurrentGraph G sites) m))
@@ -72,7 +72,7 @@ noncomputable def lpReplicaCopiesAtEdgeEquivIndices
   }
 
 
-def lpReplicaCopySubsetEquivProfile
+@[expose] def lpReplicaCopySubsetEquivProfile
     (G : SimpleGraph V) (sites : I -> V)
     (m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (P : Finset (Copy (lpReplicaCurrentGraph G sites) m)) :

@@ -6,7 +6,7 @@ open List
 /--
 attribute generated:
 - [path](?lemma=List.EqDrop_SubLength_2.GeLength_2)
-- [comm](?lemma=List.Eq_Drop_SubLength_2.GeLength_2)
+- [comm](?lemma=List.ListGetS.eq.Drop.of.GeLength_2)
 -/
 @[path, comm]
 private lemma main
@@ -29,4 +29,5 @@ private lemma main
     omega
 
 
--- created on 2026-12-30
+-- created on 2026-01-03
+-- updated on 2026-12-30

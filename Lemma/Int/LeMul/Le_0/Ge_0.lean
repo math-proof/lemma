@@ -1,0 +1,25 @@
+import Lemma.Int.LeMul.Lt_0.Ge_0
+open Int Nat
+
+
+@[path]
+private lemma main
+  [MulZeroClass α]
+  [PartialOrder α]
+  [PosMulStrictMono α]
+  {x y : α}
+-- given
+  (h₀ : x ≥ 0)
+  (h₁ : y ≤ 0) :
+-- imply
+  x * y ≤ 0 := by
+-- proof
+  obtain hy | hy' := Eq.ou.Lt.of.Ge h₁
+  ·
+    aesop
+  ·
+    apply LeMul.Lt_0.Ge_0 h₀ hy'
+
+
+-- created on 2018-02-10
+-- updated on 2025-04-04

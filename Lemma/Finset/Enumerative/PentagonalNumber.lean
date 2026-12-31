@@ -1,53 +1,48 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Combinatorics.Enumerative.PentagonalNumber
+
+
 open scoped BigOperators
 open scoped PowerSeries.WithPiTopology
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
 
 /--
 [partitionFunction_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
 -/
 @[path]
-lemma partitionFunction_zero
+private lemma partitionFunction_zero
   :
 -- imply
   partitionFunction 0 = 1 :=
 -- proof
   Fintype.card_unique
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [partitionFunction_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
 -/
 @[path]
-lemma partitionFunction_one
+private lemma partitionFunction_one
   :
 -- imply
   partitionFunction 1 = 1 :=
 -- proof
   Fintype.card_unique
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [pentagonal_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
 -/
 @[path]
 private lemma pentagonal_zero : pentagonal 0 = 0 := by
-simp [pentagonal_def]
+  simp [pentagonal_def]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [genFun_one_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -61,15 +56,13 @@ private lemma genFun_one_coeff (n : ℕ) :
   rw [Finset.sum_const, Finset.card_univ]
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [mk_partitionFunction_eq_genFun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
 -/
 @[path]
-lemma mk_partitionFunction_eq_genFun
+private lemma mk_partitionFunction_eq_genFun
   :
 -- imply
   PowerSeries.mk (fun n => ((partitionFunction n : ℕ) : ℤ))
@@ -79,9 +72,7 @@ lemma mk_partitionFunction_eq_genFun
   rw [genFun_one_coeff]
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [factor_rewrite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -104,9 +95,7 @@ private lemma factor_rewrite (i : ℕ) :
   intro j
   rw [one_smul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [factor_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -121,15 +110,13 @@ private lemma factor_mul (i : ℕ) :
     simp
   simpa [pow_mul] using h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [mk_partitionFunction_mul_pentagonalSeries](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
 -/
 @[path]
-lemma mk_partitionFunction_mul_pentagonalSeries
+private lemma mk_partitionFunction_mul_pentagonalSeries
   :
 -- imply
   PowerSeries.mk (fun n => ((partitionFunction n : ℕ) : ℤ)) *
@@ -166,9 +153,7 @@ lemma mk_partitionFunction_mul_pentagonalSeries
     Multipliable.tprod_mul hmult1 hmult2
   rw [hP, hS, ← hprod, h1]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [filter_one_eq_erase](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -181,9 +166,7 @@ private lemma filter_one_eq_erase (n : ℕ) :
   simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_erase]
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [filter_image_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -199,9 +182,7 @@ private lemma filter_image_eq (p : ℤ → Prop) [DecidablePred p] (f : ℕ → 
   · rintro ⟨m, ⟨hm, hpfm⟩, rfl⟩
     exact ⟨⟨m, hm, rfl⟩, hpfm⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [natAbs_le_pentagonal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -221,9 +202,7 @@ private lemma natAbs_le_pentagonal (j : ℤ) (hj : j ≠ 0) :
     have h2' : (0 : ℤ) ≤ 3 * j - 3 := by omega
     nlinarith [mul_nonneg h1 h2', h2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [mem_s0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -238,9 +217,9 @@ private lemma mem_s0 (n : ℕ) (j : ℤ) (hj : pentagonal j ≤ n) :
     apply Finset.mem_union_right
     exact Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ n), by simp⟩
   · have hle : j.natAbs ≤ n := by
-    have h1 := natAbs_le_pentagonal j hj0
-    have h2 : ((pentagonal j : ℕ) : ℤ) ≤ (n : ℕ) := by exact_mod_cast hj
-    exact_mod_cast le_trans h1 h2
+      have h1 := natAbs_le_pentagonal j hj0
+      have h2 : ((pentagonal j : ℕ) : ℤ) ≤ (n : ℕ) := by exact_mod_cast hj
+      exact_mod_cast le_trans h1 h2
     have hm1 : 1 ≤ j.natAbs := Int.natAbs_pos.mpr hj0
     have hmM : j.natAbs ∈ Finset.filter (fun m => 1 ≤ m) (Finset.range (n + 1)) := by
       rw [Finset.mem_filter, Finset.mem_range]
@@ -248,18 +227,16 @@ private lemma mem_s0 (n : ℕ) (j : ℤ) (hj : pentagonal j ≤ n) :
     have hmR : j.natAbs ∈ Finset.range (n + 1) := Finset.mem_range.mpr (by omega)
     obtain hle0 | hle0 := le_total 0 j
     · have hjm : ((j.natAbs : ℕ) : ℤ) = j := by
-      rw [Int.natCast_natAbs, abs_of_nonneg hle0]
+        rw [Int.natCast_natAbs, abs_of_nonneg hle0]
       apply Finset.mem_union_left
       exact Finset.mem_image.mpr ⟨j.natAbs, hmM, hjm⟩
     · have hjm : ((j.natAbs : ℕ) : ℤ) = -j := by
-      rw [Int.natCast_natAbs, abs_of_nonpos hle0]
+        rw [Int.natCast_natAbs, abs_of_nonpos hle0]
       apply Finset.mem_union_right
       refine Finset.mem_image.mpr ⟨j.natAbs, hmR, ?_⟩
       rw [hjm, neg_neg]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [sum_range_conv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -307,9 +284,7 @@ private lemma sum_range_conv (n : ℕ) (f : ℕ → ℤ) :
     rw [PowerSeries.coeff_pentagonalSeries_pentagonal]
     simp only [Int.cast_id]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [sum_s0_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -379,9 +354,7 @@ private lemma sum_s0_split (n : ℕ) (F : ℤ → ℤ) :
   rw [← he, herase1, herase2, hG0]
   rw [add_assoc]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [reflect_help](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -400,9 +373,7 @@ private lemma reflect_help (n : ℕ) (S P : ℕ → ℤ) :
   have e2 : n - (n + 1 - 1 - k) = k := by omega
   rw [e2, e1]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [coeff_conv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -433,9 +404,7 @@ private lemma coeff_conv (n : ℕ) :
   exact h2.trans (reflect_help n (fun k => (PowerSeries.pentagonalSeries ℤ).coeff k)
     (fun k => (PowerSeries.mk (fun j => ((partitionFunction j : ℕ) : ℤ))).coeff k))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [pow_neg_one_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -446,9 +415,7 @@ private lemma pow_neg_one_succ (m : ℕ) (X : ℤ) :
   have hnegpow : (m : ℤ).negOnePow = (-1 : ℤ) ^ m := Int.coe_negOnePow_natCast m
   rw [pow_succ, ← hnegpow, mul_neg, mul_one, neg_mul]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [negOnePow_neg_coe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
@@ -458,15 +425,13 @@ private lemma negOnePow_neg_coe (m : ℕ) :
   ((-(m : ℤ)).negOnePow : ℤ) = ((m : ℤ).negOnePow : ℤ) := by
   rw [Int.negOnePow_neg]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [pentagonal_number_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/PentagonalNumber.lean)
 -/
 @[path]
-lemma pentagonal_number_theorem
+private lemma pentagonal_number_theorem
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
@@ -551,8 +516,13 @@ lemma pentagonal_number_theorem
   rw [hRHS, hAeq, hBeq]
   omega
 
-end MetaMathlibExt
 
 
+-- created on 2026-10-20
+-- updated on 2026-10-26
+
+
+-- created on 2026-10-20
+-- updated on 2026-10-26
 -- created on 2026-10-20
 -- updated on 2026-10-26

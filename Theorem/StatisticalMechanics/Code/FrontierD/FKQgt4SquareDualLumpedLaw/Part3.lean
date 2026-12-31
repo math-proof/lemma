@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualLumpedLaw.Part3
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEdges
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareDualBundles.Part2
 public import Theorem.StatisticalMechanics.Code.FK.IndexedEdgeLumping.Part2
 public import Theorem.StatisticalMechanics.Code.FK.Tilt.Part3
@@ -22,6 +25,8 @@ open StatMech.Lattice StatMech.BeffaraDC StatMech.Ising StatMech.FK
 
 noncomputable section
 
+open scoped Classical
+
 theorem pfdDualWeight_openSub_eq_of_edges
     (P : PlanarZ2Subgraph) (p q : Real)
     (omega eta : ConfigSpace (Sym2 P.V))
@@ -44,7 +49,7 @@ theorem fkSquarePfdWeight_activeSplit
   apply pfdDualWeight_openSub_eq_of_edges
   intro e he
   have heSet : e ∈ (FK.boxGraph 2 m).edgeSet := by
-    simpa only [SimpleGraph.mem_edgeFinset] using he
+    exact SimpleGraph.mem_edgeFinset.mp he
   have hsplit := congrFun
     (restrictActive_activeSplitEquiv_symm (FK.boxGraph 2 m) eta xi)
     ⟨e, heSet⟩
@@ -153,7 +158,7 @@ theorem fkSquare_pfdDualZ_eq_lumped
         activeBCZ (fkSquareBoxFullDualGraph m) ⊥
           (fkSquareDualLumpedParam N m p) q := by
   unfold pfdDualZ activeBCZ
-  simpa using fkSquare_pfdDualNumer_eq_lumped hNm p q (fun _ => 1)
+  simpa only [one_mul] using! fkSquare_pfdDualNumer_eq_lumped hNm p q (fun _ => 1)
 
 
 theorem fkSquare_pfdDualMean_eq_lumped

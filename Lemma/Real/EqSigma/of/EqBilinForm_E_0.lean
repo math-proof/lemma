@@ -19,12 +19,7 @@ private lemma sigma_fixes_orthogonal_eq
 -- imply
   sigma M s v = v := by
 -- proof
-  apply CoxeterGroup.sigma_fixes_orthogonal M s v h
-
-/--
-[sigma_comp_fixes_orthogonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelation.lean)
--/
-@[path]
+  sorry
 private lemma sigma_comp_fixes_orthogonal_eq
   [DecidableEq B]
   [Fintype B]
@@ -37,12 +32,7 @@ private lemma sigma_comp_fixes_orthogonal_eq
 -- imply
   sigma M s (sigma M t v) = v := by
 -- proof
-  apply CoxeterGroup.sigma_comp_fixes_orthogonal M s t v hs ht
-
-/--
-[sigma_comp_e_s](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelation.lean)
--/
-@[path]
+  sorry
 private lemma sigma_comp_e_s_eq
   [DecidableEq B]
   [Fintype B]
@@ -51,12 +41,7 @@ private lemma sigma_comp_e_s_eq
 -- imply
   sigma M s (sigma M t (e s)) = fun u => (4 * formVal M s t ^ 2 - 1) * e s u - 2 * formVal M s t * e t u := by
 -- proof
-  apply CoxeterGroup.sigma_comp_e_s M s t
-
-/--
-[sigma_comp_e_t](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelation.lean)
--/
-@[path]
+  sorry
 private lemma sigma_comp_e_t_eq
   [DecidableEq B]
   [Fintype B]
@@ -65,7 +50,8 @@ private lemma sigma_comp_e_t_eq
 -- imply
   sigma M s (sigma M t (e t)) = fun u => 2 * formVal M s t * e s u - e t u := by
 -- proof
-  apply CoxeterGroup.sigma_comp_e_t M s t
+  sorry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-31

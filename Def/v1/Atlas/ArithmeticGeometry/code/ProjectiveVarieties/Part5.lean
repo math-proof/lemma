@@ -22,7 +22,7 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part4
+public import Abbrev.ProjectiveVarietyDef.Type.SetAffinePoint.Nat.Type
 
 @[expose] public section
 

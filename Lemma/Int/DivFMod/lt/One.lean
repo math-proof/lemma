@@ -1,7 +1,7 @@
-import Lemma.Int.LtFMod.of.Gt_0
+import Lemma.Int.LtFmod.Gt_0
 import Lemma.Int.LtCoeS.is.Lt
 import Lemma.Rat.Div.eq.One.of.Gt_0
-import Lemma.Int.GtFMod.of.Lt_0
+import Lemma.Int.GtFmod.Lt_0
 import Lemma.Nat.NotLt.is.Ge
 import Lemma.Nat.Lt.is.Le.Ne
 import Lemma.Rat.LtDivS.of.Gt.Lt_0
@@ -18,7 +18,7 @@ private lemma main
   (n.fmod d) / (d : α) < 1 := by
 -- proof
   by_cases h : d > 0
-  have := LtFMod.of.Gt_0 (n := n) h
+  have := LtFmod.Gt_0 (n := n) h
   have := LtCoeS.of.Lt (R := α) this
   have h' := GtCoeS.of.Gt (R := α) h
   have := LtDivS.of.Lt.Gt_0 this (by simpa) (x := ↑d)
@@ -29,7 +29,7 @@ private lemma main
   else
     have h := Le.of.NotGt h
     have h := Lt.of.Le.Ne h h_d
-    have := GtFMod.of.Lt_0 (n := n) h
+    have := GtFmod.Lt_0 (n := n) h
     have := GtCoeS.of.Gt (R := α) this
     have h' := LtCoeS.of.Lt (R := α) h
     have := LtDivS.of.Gt.Lt_0 this (by simpa) (x := ↑d)

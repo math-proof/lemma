@@ -194,6 +194,8 @@ variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 
 section QuotientEquiv
 
+variable {R : Type*} [CommRing R] [IsLocalRing R]
+
 /-- Quotient of `AdjoinRoot g` by the coefficient maximal ideal recovers
 `AdjoinRoot gbar`. -/
 noncomputable def adjoinRootQuotientEquivOfMapEq

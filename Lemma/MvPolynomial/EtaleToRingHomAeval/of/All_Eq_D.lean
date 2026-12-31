@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.Int.FormallyEtale.of.Bijective
+import Lemma.Int.FormallyEtale.BijectiveMapBaseChange
 open Int KaehlerDifferential
 open scoped TensorProduct
 
@@ -36,7 +36,7 @@ private lemma main
   have hbij : Function.Bijective (mapBaseChange R (MvPolynomial ι R) A) := by
     rw [heq]
     apply (b'.equiv b (Equiv.refl ι)).bijective
-  have : Algebra.FormallyEtale (MvPolynomial ι R) A := FormallyEtale.of.Bijective hbij
+  have : Algebra.FormallyEtale (MvPolynomial ι R) A := FormallyEtale.BijectiveMapBaseChange hbij
   have : Algebra.FinitePresentation (MvPolynomial ι R) A :=
     Algebra.FinitePresentation.of_restrict_scalars_finitePresentation R (MvPolynomial ι R) A
   have : Algebra.Etale (MvPolynomial ι R) A := ⟨inferInstance, inferInstance⟩

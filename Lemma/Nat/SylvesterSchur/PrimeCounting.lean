@@ -1,16 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped BigOperators
 open Finset Nat
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
-
-namespace Nat.SylvesterSchur
 
 /--
 [exists_large_prime_dvd_choose_of_not_forall_prime_dvd_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_not_forall_prime_dvd_le
+private lemma main
   {N r : ℕ}
 -- given
   (hsmall : ¬ ∀ p : ℕ, p.Prime → p ∣ Nat.choose N r → p ≤ r) :
@@ -20,15 +21,18 @@ lemma exists_large_prime_dvd_choose_of_not_forall_prime_dvd_le
   by_contra h
   exact hsmall fun p hp hdvd => le_of_not_gt fun hgt => h ⟨p, hp, hgt, hdvd⟩
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_not_forall_prime_dvd_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_not_forall_prime_dvd_le := @_root_.main
+
 
 /--
 [exists_large_prime_dvd_choose_of_upper_lt_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
 -/
 @[path]
-lemma exists_large_prime_dvd_choose_of_upper_lt_lower
+private lemma exists_large_prime_dvd_choose_of_upper_lt_lower_path
   {N r U : ℕ}
 -- given
   (hupper : (∀ p : ℕ, p.Prime → p ∣ Nat.choose N r → p ≤ r) → Nat.choose N r ≤ U)
@@ -36,7 +40,7 @@ lemma exists_large_prime_dvd_choose_of_upper_lt_lower
 -- imply
   ∃ p : ℕ, p.Prime ∧ r < p ∧ p ∣ Nat.choose N r := by
 -- proof
-  apply exists_large_prime_dvd_choose_of_not_forall_prime_dvd_le
+  apply main
   intro hsmall
   have hupper_q : ((Nat.choose N r : ℕ) : ℚ) ≤ (U : ℚ) := by
     exact_mod_cast hupper hsmall
@@ -45,15 +49,18 @@ lemma exists_large_prime_dvd_choose_of_upper_lt_lower
     Nat.pow_le_choose (α := ℚ) r N
   exact (not_lt_of_ge (hlower.trans hupper_q)) hbound
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[exists_large_prime_dvd_choose_of_upper_lt_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
+-/
+public abbrev Nat.SylvesterSchur.exists_large_prime_dvd_choose_of_upper_lt_lower := @_root_.exists_large_prime_dvd_choose_of_upper_lt_lower_path
+
 
 /--
 [primeCounting_le_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
 -/
 @[path]
-lemma primeCounting_le_sub_one
+private lemma primeCounting_le_sub_one_path
   {r : ℕ}
 -- given
   (hr : 2 ≤ r) :
@@ -70,15 +77,18 @@ lemma primeCounting_le_sub_one
       omega⟩
   exact (Finset.card_le_card hsubset).trans_eq (by rw [card_Icc]; omega)
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+/--
+[primeCounting_le_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
+-/
+public abbrev Nat.SylvesterSchur.primeCounting_le_sub_one := @_root_.primeCounting_le_sub_one_path
+
 
 /--
 [primeCounting_le_half_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
 -/
 @[path]
-lemma primeCounting_le_half_add_one
+private lemma primeCounting_le_half_add_one_path
   (r : ℕ) :
 -- imply
   Nat.primeCounting r ≤ r / 2 + 1 := by
@@ -99,16 +109,16 @@ lemma primeCounting_le_half_add_one
 /- An explicit prime-counting bound from residue classes modulo `30`.  Beyond the primes below
 `31`, every prime is coprime to `30`, and Mathlib's `Nat.primeCounting'_add_le` counts at most
 one residue-class block plus a tail. -/
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+
+
 
 /--
-[primeCounting_le_mod_thirty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
-`31`, every prime is coprime to `30`, and Mathlib's `Nat.primeCounting'_add_le` counts at most
-one residue-class block plus a tail. -/
+[primeCounting_le_half_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
+-/
+public abbrev Nat.SylvesterSchur.primeCounting_le_half_add_one := @_root_.primeCounting_le_half_add_one_path
 @[path]
-private lemma primeCounting_le_mod_thirty (r : ℕ) :
+private lemma primeCounting_le_mod_thirty_path (r : ℕ) :
   Nat.primeCounting r ≤ 10 + 8 * ((r - 30) / 30 + 1) := by
   by_cases hr : r ≤ 30
   · have hmono : Nat.primeCounting r ≤ Nat.primeCounting 30 :=
@@ -124,15 +134,15 @@ private lemma primeCounting_le_mod_thirty (r : ℕ) :
     change Nat.primeCounting' (r + 1) ≤ 10 + 8 * ((r - 30) / 30 + 1)
     exact h
 
-end Nat.SylvesterSchur
 
-namespace Nat.SylvesterSchur
+public abbrev Nat.SylvesterSchur.primeCounting_le_mod_thirty := @_root_.primeCounting_le_mod_thirty_path
+
 
 /--
 [primeCounting_le_three_mul_div_eight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SylvesterSchur/PrimeCounting.lean)
 -/
 @[path]
-lemma primeCounting_le_three_mul_div_eight
+private lemma primeCounting_le_three_mul_div_eight_path
   {r : ℕ}
 -- given
   (hr : 38 ≤ r) :
@@ -140,12 +150,10 @@ lemma primeCounting_le_three_mul_div_eight
   Nat.primeCounting r ≤ 3 * r / 8 := by
 -- proof
   by_cases h91 : 91 ≤ r
-  · exact (primeCounting_le_mod_thirty r).trans (by omega)
+  · exact (primeCounting_le_mod_thirty_path r).trans (by omega)
   · set_option maxRecDepth 8000 in
     interval_cases r <;> decide
 
-end Nat.SylvesterSchur
-
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-30

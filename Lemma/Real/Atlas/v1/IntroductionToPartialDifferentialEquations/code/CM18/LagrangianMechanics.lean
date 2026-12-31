@@ -4,13 +4,16 @@ import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM18.Lagrang
 open Real Set MeasureTheory CM18
 
 
-namespace CM18
+open CM18
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /--
 [ibp_fundamental_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM18/LagrangianMechanics.lean)
 -/
 @[path]
-lemma ibp_fundamental_lemma
+private lemma ibp_fundamental_lemma
   {n : ℕ}
   {f : Spacetime n → ℝ}
 -- given
@@ -38,15 +41,12 @@ lemma ibp_fundamental_lemma
   have heq : f = 0 := Measure.eq_of_ae_eq hae hcont continuous_const
   exact fun x => congr_fun heq x
 
-end CM18
-
-namespace CM18
 
 /--
 [pointwise_chain_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM18/LagrangianMechanics.lean)
 -/
 @[path]
-lemma pointwise_chain_rule
+private lemma pointwise_chain_rule
   {n : ℕ}
   {L : Lagrangian n}
   {φ ψ : ScalarField n}
@@ -127,15 +127,12 @@ lemma pointwise_chain_rule
     congr 1; ext α; rw [mul_comm]; rfl
   rwa [h_decomp, h_term1, h_term2] at h_chain
 
-end CM18
-
-namespace CM18
 
 /--
 [general_chain_rule_all_eps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM18/LagrangianMechanics.lean)
 -/
 @[path]
-lemma general_chain_rule_all_eps
+private lemma general_chain_rule_all_eps
   {n : ℕ}
   {L : Lagrangian n}
   {φ ψ : ScalarField n}
@@ -176,15 +173,12 @@ lemma general_chain_rule_all_eps
   exact ((hL.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ 2)).differentiable (by norm_num)
     |>.differentiableAt).hasFDerivAt.comp_hasDerivAt ε₀ h_path
 
-end CM18
-
-namespace CM18
 
 /--
 [leibniz_chain_rule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM18/LagrangianMechanics.lean)
 -/
 @[path]
-lemma leibniz_chain_rule
+private lemma leibniz_chain_rule
   {n : ℕ}
   {L : Lagrangian n}
   {φ ψ : ScalarField n}
@@ -211,11 +205,11 @@ lemma leibniz_chain_rule
   have h_all : ∀ x : Spacetime n, ∀ ε : ℝ,
     HasDerivAt (fun ε => L (φ x + ε * ψ x)
       (spacetimeGradient (perturbedField φ ψ ε) x) x) (F' ε x) ε :=
-    fun x ε => general_chain_rule_all_eps L φ ψ x ε hL (hφ_da x) (hψ_da x)
+    fun x ε => general_chain_rule_all_eps (L := L) (φ := φ) (ψ := ψ) (x := x) (ε₀ := ε) hL (hφ_da x) (hψ_da x)
   have h_at_zero : ∀ x : Spacetime n,
     F' 0 x = dL_dφ L φ x * ψ x +
       ∑ α : Fin (n + 1), dL_dgrad L φ x α * spacetimeGradient ψ x α :=
-    fun x => (h_all x 0).unique (pointwise_chain_rule L φ ψ x hL hφ hψ)
+    fun x => (h_all x 0).unique (pointwise_chain_rule (L := L) (φ := φ) (ψ := ψ) (x := x) hL hφ hψ)
   let μ := (volume : Measure (Spacetime n)).restrict K
   haveI hfm : IsFiniteMeasure μ := by
     rw [isFiniteMeasure_restrict]; exact hK.measure_lt_top.ne
@@ -287,8 +281,6 @@ lemma leibniz_chain_rule
 -- Integration by parts in one coordinate direction $\alpha$: since $\psi$ vanishes near
 -- $\partial K$,
 -- $\int_K f\,\partial_\alpha\psi\, d^{1+n}x = -\int_K (\partial_\alpha f)\,\psi\, d^{1+n}x$.
-
-end CM18
 
 
 -- created on 2026-10-23

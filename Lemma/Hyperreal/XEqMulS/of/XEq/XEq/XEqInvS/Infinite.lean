@@ -1,5 +1,3 @@
-import Lemma.Rat.Eq_0.is.EqInv_0
-import Lemma.Hyperreal.Eq_0.of.Infinitesimal
 import Lemma.Hyperreal.Infinite.is.Infinite.of.XEq
 import Lemma.Hyperreal.InfiniteMul.of.Infinite.Infinite
 import Lemma.Hyperreal.Infinitesimal.is.InfiniteInv
@@ -12,7 +10,7 @@ import Lemma.Hyperreal.NotInfiniteMul.of.NotInfinite.NotInfinite
 import Lemma.Hyperreal.StDiv.eq.InvStInv
 import Lemma.Hyperreal.StMul.eq.MulStS.of.NotInfinite.NotInfinite
 import Lemma.Nat.Mul.eq.Zero.is.OrEqS_0
-open Hyperreal Nat Rat ArchimedeanClass
+open Hyperreal Nat ArchimedeanClass
 
 
 @[path]
@@ -55,14 +53,10 @@ private lemma main
         left
         simp
       ·
-        have ha_infty := Infinite.of.Infinite.XEq h₀.symm h_b
         have hy_ne : y ≠ 0 := by
-          intro hy_eq
-          subst hy_eq
-          exact h_yinv_not (by simp [EqInv_0.of.Eq_0])
+          simpa using Ne_0.of.NotInfinitesimal h_yinv_not
         have hx_ne : x ≠ 0 := by
-          intro hx_eq
-          exact (NotInfinitesimal.of.Ne_0 (r := -1) (by norm_num)) (show (-1 : ℝ*) → 0 by grind)
+          simpa using Ne_0.of.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal.XEq h_inv h_yinv_not)
         have : NeZero x := ⟨hx_ne⟩
         have : NeZero y := ⟨hy_ne⟩
         have h_yx' : (y / x - 1) → 0 := by
@@ -150,4 +144,4 @@ private lemma main
 
 
 -- created on 2026-07-30
--- updated on 2026-12-30
+-- updated on 2026-12-31

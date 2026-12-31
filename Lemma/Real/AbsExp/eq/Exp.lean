@@ -1,4 +1,4 @@
-import Lemma.Int.EqAbs.of.Gt_0
+import Lemma.Int.EqAbs.Gt_0
 import Lemma.Real.GtExp_0
 open Int Real Exp
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   |exp x| = exp x :=
 -- proof
-  EqAbs.of.Gt_0 (GtExp_0 x)
+  EqAbs.Gt_0 (GtExp_0 x)
 
 
 -- created on 2025-12-25
