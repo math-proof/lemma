@@ -65,23 +65,25 @@ instance : SMul R (KatzModularForm R k) :=
         rw [F.toFun_variableChange C W hW hW', mul_smul_comm] }⟩
 
 
+attribute [local ext] KatzModularForm
+
 instance : AddCommGroup (KatzModularForm R k) where
-  add_assoc F G H := by ext; simp [add_assoc]
-  zero_add F := by ext; simp
-  add_zero F := by ext; simp
-  add_comm F G := by ext; simp [add_comm]
-  neg_add_cancel F := by ext; simp
-  sub_eq_add_neg F G := by ext; simp [sub_eq_add_neg]
+  add_assoc F G H := by ext; exact add_assoc _ _ _
+  zero_add F := by ext; exact zero_add _
+  add_zero F := by ext; exact add_zero _
+  add_comm F G := by ext; exact add_comm _ _
+  neg_add_cancel F := by ext; exact neg_add_cancel _
+  sub_eq_add_neg F G := by ext; exact sub_eq_add_neg _ _
   nsmul := nsmulRec
   zsmul := zsmulRec
 
 instance : Module R (KatzModularForm R k) where
-  one_smul F := by ext; simp
-  mul_smul a b F := by ext; simp [mul_smul]
-  smul_zero a := by ext; simp
-  smul_add a F G := by ext; simp
-  add_smul a b F := by ext; simp [add_smul]
-  zero_smul F := by ext; simp
+  one_smul F := by ext; exact one_smul R _
+  mul_smul a b F := by ext; exact mul_smul _ _ _
+  smul_zero a := by ext; exact smul_zero _
+  smul_add a F G := by ext; exact smul_add _ _ _
+  add_smul a b F := by ext; exact add_smul _ _ _
+  zero_smul F := by ext; exact zero_smul R _
 
 
 end KatzModularForm

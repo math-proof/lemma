@@ -1,4 +1,3 @@
-import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
 
 
