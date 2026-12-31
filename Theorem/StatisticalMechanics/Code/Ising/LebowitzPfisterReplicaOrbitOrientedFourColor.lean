@@ -1,4 +1,9 @@
 module
+import all Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part6
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part13
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part14
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSplitTag.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part17
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor
@@ -38,7 +43,7 @@ theorem lpReplicaTagFourColor_colorClass_zero
   ext c
   rcases htag : tag c with ⟨r, current⟩
   cases r <;> cases current <;>
-    simp [colorClass, lpReplicaTagFourColor, lpReplicaRowTagEquivFin4,
+    simp [mem_colorClass_at (Finset.mem_univ c), lpReplicaTagFourColor, lpReplicaRowTagEquivFin4,
       lpReplicaCurrentCopies, htag]
 
 theorem lpReplicaTagFourColor_colorClass_one
@@ -51,7 +56,7 @@ theorem lpReplicaTagFourColor_colorClass_one
   ext c
   rcases htag : tag c with ⟨r, current⟩
   cases r <;> cases current <;>
-    simp [colorClass, lpReplicaTagFourColor, lpReplicaRowTagEquivFin4,
+    simp [mem_colorClass_at (Finset.mem_univ c), lpReplicaTagFourColor, lpReplicaRowTagEquivFin4,
       lpReplicaCurrentCopies, htag]
 
 theorem lpReplicaTagFourColor_colorClass_two
@@ -64,7 +69,7 @@ theorem lpReplicaTagFourColor_colorClass_two
   ext c
   rcases htag : tag c with ⟨r, current⟩
   cases r <;> cases current <;>
-    simp [colorClass, lpReplicaTagFourColor, lpReplicaRowTagEquivFin4,
+    simp [mem_colorClass_at (Finset.mem_univ c), lpReplicaTagFourColor, lpReplicaRowTagEquivFin4,
       lpReplicaCurrentCopies, htag]
 
 theorem lpReplicaTagFourColor_colorClass_three
@@ -77,7 +82,7 @@ theorem lpReplicaTagFourColor_colorClass_three
   ext c
   rcases htag : tag c with ⟨r, current⟩
   cases r <;> cases current <;>
-    simp [colorClass, lpReplicaTagFourColor, lpReplicaRowTagEquivFin4,
+    simp [mem_colorClass_at (Finset.mem_univ c), lpReplicaTagFourColor, lpReplicaRowTagEquivFin4,
       lpReplicaCurrentCopies, htag]
 
 theorem lpReplicaTagFourColor_rowClass_zero
@@ -90,7 +95,7 @@ theorem lpReplicaTagFourColor_rowClass_zero
   ext c
   rcases htag : tag c with ⟨r, current⟩
   cases r <;> cases current <;>
-    simp [rowClass, colorClass, lpReplicaTagFourColor,
+    simp [rowClass, mem_colorClass_at (Finset.mem_univ c), lpReplicaTagFourColor,
       lpReplicaRowTagEquivFin4, lpReplicaRowCopies, htag]
 
 theorem lpReplicaTagFourColor_rowClass_one
@@ -103,7 +108,7 @@ theorem lpReplicaTagFourColor_rowClass_one
   ext c
   rcases htag : tag c with ⟨r, current⟩
   cases r <;> cases current <;>
-    simp [rowClass, colorClass, lpReplicaTagFourColor,
+    simp [rowClass, mem_colorClass_at (Finset.mem_univ c), lpReplicaTagFourColor,
       lpReplicaRowTagEquivFin4, lpReplicaRowCopies, htag]
 
 

@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
 public import Theorem.v1.Atlas.NumberTheoryI.code.CompleteFields.Part2
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace

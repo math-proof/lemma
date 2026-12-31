@@ -57,7 +57,7 @@ noncomputable def lpReplicaBalancedSelectorOfComponentExchange
       row1Disconn := hdisconn.2 }
 
 
-noncomputable def lpReplicaDecoratedOrbitAtomOfBalancedSelector
+@[expose] noncomputable def lpReplicaDecoratedOrbitAtomOfBalancedSelector
     (G : SimpleGraph V) (sites : I -> V)
     (Si Sj T : Finset (LPReplicaCurrentVertex V))
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)

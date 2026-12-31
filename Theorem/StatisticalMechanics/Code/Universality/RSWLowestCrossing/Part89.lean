@@ -9,6 +9,7 @@ public import Theorem.StatisticalMechanics.Code.Lattice.ClosedContourSeparation.
 public import Theorem.StatisticalMechanics.Code.Lattice.StraightWalk.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part13
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part87
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 public import Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part87
 open Function MeasureTheory Set

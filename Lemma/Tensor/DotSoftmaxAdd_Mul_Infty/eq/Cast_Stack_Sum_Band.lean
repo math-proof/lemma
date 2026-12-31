@@ -1,7 +1,7 @@
 import Lemma.Tensor.DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Gather
 import Lemma.Fin.SumFilter.eq.Sum
 import Lemma.Finset.Sum.All_Imp_ImpEqModSub_Val.EqModSub_Val.LtVal_Add.Lt0
-import Instance.Data.Vector.Basic.Dot
+import Mathlib.Data.Vector.MapLemmas
 open Tensor
 set_option maxHeartbeats 1000000
 
@@ -121,4 +121,4 @@ private lemma ndarray_dilated
 
 
 -- created on 2026-10-01
--- updated on 2026-12-31
+-- updated on 2027-01-01

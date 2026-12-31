@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfinitesimalDiv
-import Lemma.Hyperreal.NotInfinite.of.Infinitesimal
+import Lemma.Hyperreal.NotInfinite.Infinitesimal
 open Hyperreal
 
 
@@ -24,7 +24,7 @@ private lemma main
   contrapose! h_a
   have this := Infinite.NotInfinitesimal.InfinitesimalDiv (not_lt.mpr h_a) h
   apply le_of_not_gt
-  exact NotInfinitesimal.of.Infinite this
+  exact NotInfinitesimal.Infinite this
 
 
 -- created on 2025-12-20

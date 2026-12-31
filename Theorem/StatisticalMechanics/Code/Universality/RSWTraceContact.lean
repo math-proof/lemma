@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part101
 public import Def.StatisticalMechanics.Code.Universality.RSWTraceContact
 open Function MeasureTheory Set

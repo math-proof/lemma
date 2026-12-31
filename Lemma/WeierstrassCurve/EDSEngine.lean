@@ -1063,6 +1063,12 @@ lemma algebraMap_field_injective :
 abbrev pointedCurve : WeierstrassCurve Univ.Field :=
   baseChange curve Univ.Field
 
+instance : pointedCurve.IsElliptic where
+  isUnit := isUnit_iff_ne_zero.mpr <| by
+
+    simpa only [pointedCurve, baseChange, map_Δ, map_ne_zero_iff _ algebraMap_field_injective]
+      using Δ_curve_ne_zero
+
 open Polynomial in
 lemma equation_point : pointedCurve.toAffine.Equation (polyToField (C X)) (polyToField Y) := by
   simp_rw [Affine.Equation, pointedCurve, baseChange, algebraMap_field_eq_comp, ← map_map,

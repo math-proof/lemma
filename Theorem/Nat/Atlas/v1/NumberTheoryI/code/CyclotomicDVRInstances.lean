@@ -13,7 +13,6 @@ namespace CyclotomicDVR
 /--
 [isLocalRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/CyclotomicDVRInstances.lean)
 -/
-@[path]
 theorem isLocalRing
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
@@ -27,14 +26,9 @@ theorem isLocalRing
   integral_closure_isLocalRing ℤ_[p] ℚ_[p] L
 attribute [local instance] isLocalRing
 
-end CyclotomicDVR
-
-namespace CyclotomicDVR
-
 /--
 [isDVR](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/CyclotomicDVRInstances.lean)
 -/
-@[path]
 theorem isDVR
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
@@ -47,14 +41,9 @@ theorem isDVR
 -- proof
   thm_9_22_integralClosure_isDVR ℤ_[p] ℚ_[p] L
 
-end CyclotomicDVR
-
-namespace CyclotomicDVR
-
 /--
 [isAdicComplete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/CyclotomicDVRInstances.lean)
 -/
-@[path]
 theorem isAdicComplete
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
@@ -65,7 +54,7 @@ theorem isAdicComplete
 -- imply
   IsAdicComplete (IsLocalRing.maximalIdeal ↥(integralClosure ℤ_[p] L)) ↥(integralClosure ℤ_[p] L) :=
 -- proof
-  integral_closure_isAdicComplete ℤ_[p] ℚ_[p] L
+  integral_closure_isAdicComplete (K := ℚ_[p])
 end CyclotomicDVR
 
 

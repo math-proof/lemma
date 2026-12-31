@@ -14,9 +14,9 @@ private lemma main
   {w₀ : ℂ}
 -- given
   (h₀ : (F.map (MvPolynomial.eval z₀)).eval w₀ = 0)
-  (hd : ((Polynomial.derivative F).map (MvPolynomial.eval z₀)).eval w₀ ≠ 0) :
+  (h₁ : ((Polynomial.derivative F).map (MvPolynomial.eval z₀)).eval w₀ ≠ 0) :
 -- imply
-  ∃ (r ρ : ℝ) (φ : (Fin n → ℂ) → ℂ), 0 < r ∧ 0 < ρ ∧ φ z₀ = w₀ ∧
+  ∃ (r ρ : ℝ) (φ : (Fin n → ℂ) → ℂ), r > 0 ∧ ρ > 0 ∧ φ z₀ = w₀ ∧
       DifferentiableOn ℂ φ (Metric.ball z₀ r) ∧ ContDiffOn ℂ ⊤ φ (Metric.ball z₀ r) ∧
       (∀ z ∈ Metric.ball z₀ r, φ z ∈ Metric.ball w₀ ρ ∧ (F.map (MvPolynomial.eval z)).eval (φ z) = 0) ∧
       (∀ z ∈ Metric.ball z₀ r, ∀ w ∈ Metric.ball w₀ ρ, (F.map (MvPolynomial.eval z)).eval w = 0 → w = φ z) := by
@@ -58,10 +58,10 @@ private lemma main
       refine ContinuousLinearMap.IsInvertible.of_inverse (g := ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) c⁻¹) ?_ ?_
       ·
         ext
-        simp [hd]
+        simp [h₁]
       ·
         ext
-        simp [hd]
+        simp [h₁]
     have htop : (⊤ : WithTop ℕ∞) ≠ 0 := by simp
     set ψ : (Fin n → ℂ) → ℂ := hcd.implicitFunction htop hinv with hψ
     have hψ0 : ψ z₀ = w₀ := hcd.implicitFunction_apply_self htop hinv
@@ -97,4 +97,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-12-22
+-- updated on 2027-01-01

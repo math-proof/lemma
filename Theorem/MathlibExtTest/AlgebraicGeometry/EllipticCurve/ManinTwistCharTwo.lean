@@ -4,7 +4,8 @@ public import Theorem.Scheme.EllipticCurve.ManinTwistCharTwo
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.Tactic.NormNum
-public import Instance.MathlibExtTest.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo.Part2
+public import Instance.IsCharTwoJNeZeroNF
+public import Instance.IsElliptic.ManinTwistCharTwo
 
 
 public section

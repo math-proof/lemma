@@ -25,14 +25,14 @@ public import Lemma.Nat.GtIffLt
 public import Lemma.Nat.Le.of.Lt_Nat_le_of_lt
 public import Lemma.Nat.Le.is.LtOrEq
 public import Lemma.Nat.Le_Nat_le_refl
-public import Lemma.Nat.Le.of.Le.Le_Nat_le_trans
+public import Lemma.Nat.Le.Le.Le
 public import Lemma.Nat.Ge.is.Add.ge.Add
 public import Lemma.Nat.Le.is.Add.le.Add
 public import Lemma.Nat.IffLeLeAdd
 public import Lemma.Nat.Ne_Nat_ne_of_lt
 public import Lemma.Nat.Ne_Nat_ne_of_gt
 public import Lemma.Nat.False_Nat_not_lt_of_gt
-public import Lemma.Nat.False.of.Lt
+public import Lemma.Nat.False.Lt
 public import Lemma.Nat.Lt.of.Lt.Le_Nat_lt_of_le_of_lt
 public import Abbrev.Analysis.Section_2_2_api
 @[expose] public section

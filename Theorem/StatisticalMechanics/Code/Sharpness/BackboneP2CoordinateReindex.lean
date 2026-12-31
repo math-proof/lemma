@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateReindex
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackbonePartialP2Reindex.Part3
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateReindex
 open SimpleGraph Finset BigOperators

@@ -3,12 +3,12 @@ import Lemma.Hyperreal.InfiniteMul.Infinite.Infinite
 import Lemma.Hyperreal.Infinitesimal.is.InfiniteInv
 import Lemma.Hyperreal.Infinitesimal.is.Infinitesimal
 import Lemma.Hyperreal.Infinitesimal.InfinitesimalMul.NotInfinitesimal
-import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.NotInfinite
-import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
-import Lemma.Hyperreal.Ne_0.of.NotInfinitesimal
+import Lemma.Hyperreal.InfinitesimalMul.NotInfinite.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalSub.EqStdPart.NotInfinite
+import Lemma.Hyperreal.Ne_0.NotInfinitesimal
 import Lemma.Hyperreal.NotInfiniteMul.of.NotInfinite.NotInfinite
 import Lemma.Hyperreal.StDiv.eq.InvStInv
-import Lemma.Hyperreal.StMul.eq.MulStS.of.NotInfinite.NotInfinite
+import Lemma.Hyperreal.StdPartMul.eq.MulStdPartS.NotInfinite.NotInfinite
 import Lemma.Nat.Mul.eq.Zero.is.OrEqS_0
 open Hyperreal Nat ArchimedeanClass
 
@@ -28,7 +28,7 @@ private lemma main
   obtain ⟨ha, hb⟩ | ⟨hab, hb⟩ := OrAndS.of.XEq h₀
   ·
     exfalso
-    exact (NotInfinitesimal.of.Infinite h_b) hb
+    exact (NotInfinitesimal.Infinite h_b) hb
   ·
     obtain ⟨hx, hy⟩ | ⟨hxy, hy⟩ := OrAndS.of.XEq h₁
     ·
@@ -41,22 +41,22 @@ private lemma main
           ·
             exfalso
             have : NeZero x := ⟨hx_ne⟩
-            exact (NotInfinite.of.Infinitesimal h_xinv) (InfiniteInv.of.Infinitesimal hx)
+            exact (NotInfinite.Infinitesimal h_xinv) (InfiniteInv.of.Infinitesimal hx)
         have hy0 : y = 0 := by
           obtain hy0 | hy_ne := eq_or_ne y 0
           · exact hy0
           ·
             exfalso
             have : NeZero y := ⟨hy_ne⟩
-            exact (NotInfinite.of.Infinitesimal h_yinv) (InfiniteInv.of.Infinitesimal hy)
+            exact (NotInfinite.Infinitesimal h_yinv) (InfiniteInv.of.Infinitesimal hy)
         subst hx0 hy0
         left
         simp
       ·
         have hy_ne : y ≠ 0 := by
-          simpa using Ne_0.of.NotInfinitesimal h_yinv_not
+          simpa using Ne_0.NotInfinitesimal h_yinv_not
         have hx_ne : x ≠ 0 := by
-          simpa using Ne_0.of.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal h_inv h_yinv_not)
+          simpa using Ne_0.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal h_inv h_yinv_not)
         have : NeZero x := ⟨hx_ne⟩
         have : NeZero y := ⟨hy_ne⟩
         have h_yx' : (y / x - 1) → 0 := by
@@ -69,10 +69,10 @@ private lemma main
           have := EqStdPart_0 h
           simp [h_st_xy] at this
         have hxy' : (x / y - 1) → 0 :=
-          InfinitesimalSub.of.EqSt.NotInfinite h_xy_fin h_st_xy
+          InfinitesimalSub.EqStdPart.NotInfinite h_xy_fin h_st_xy
         have h_st_ab := EqStdPart hab
-        have ha0' := Ne_0.of.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal h₀ hb)
-        have hb0' := Ne_0.of.NotInfinitesimal hb
+        have ha0' := Ne_0.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal h₀ hb)
+        have hb0' := Ne_0.NotInfinitesimal hb
         have h_ab_fin : ¬(a / b) → ∞ := fun h => by
           have := EqStdPart_0 h
           simp [h_st_ab] at this
@@ -82,7 +82,7 @@ private lemma main
           have h_eq : a * x = b * y * (a / b * (x / y)) := by
             field_simp [hb0', hy_ne, ha0', hx_ne]
           rw [h_eq]
-          apply InfinitesimalMul.of.Infinitesimal.NotInfinite h_by0
+          apply InfinitesimalMul.NotInfinite.Infinitesimal h_by0
           exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
         else
           right
@@ -91,11 +91,11 @@ private lemma main
             have h_div : a * x / (b * y) = a / b * (x / y) := by
               field_simp [hb0', hy_ne, ha0', hx_ne]
             rw [h_div]
-            apply InfinitesimalSub.of.EqSt.NotInfinite
+            apply InfinitesimalSub.EqStdPart.NotInfinite
             ·
               exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
             ·
-              rw [StMul.eq.MulStS.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin]
+              rw [StdPartMul.eq.MulStdPartS.NotInfinite.NotInfinite h_ab_fin h_xy_fin]
               simp [h_st_ab, h_st_xy]
           ·
             exact h_by0
@@ -108,8 +108,8 @@ private lemma main
       have h_xy_fin : ¬(x / y) → ∞ := fun h => by
         have := EqStdPart_0 h
         simp [h_st_xy] at this
-      have hb0 := Ne_0.of.NotInfinitesimal hb
-      have hy0 := Ne_0.of.NotInfinitesimal hy
+      have hb0 := Ne_0.NotInfinitesimal hb
+      have hy0 := Ne_0.NotInfinitesimal hy
       if h_zero : b * y = 0 then
         obtain h_b | h_y := OrEqS_0.of.Mul.eq.Zero h_zero
         ·
@@ -124,20 +124,20 @@ private lemma main
         left
         exfalso
         if h_y_infty : y → ∞ then
-          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.Infinite.Infinite h_b h_y_infty)
+          exact (NotInfinite.Infinitesimal h_prod) (InfiniteMul.Infinite.Infinite h_b h_y_infty)
         else
-          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.Infinite.NotInfinitesimal (a := b) (b := y) h_b hy)
+          exact (NotInfinite.Infinitesimal h_prod) (InfiniteMul.Infinite.NotInfinitesimal (a := b) (b := y) h_b hy)
       else
         right
         constructor
         ·
           have h_div : a * x / (b * y) = a / b * (x / y) := by grind
           rw [h_div]
-          apply InfinitesimalSub.of.EqSt.NotInfinite
+          apply InfinitesimalSub.EqStdPart.NotInfinite
           ·
             exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
           ·
-            rw [StMul.eq.MulStS.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin]
+            rw [StdPartMul.eq.MulStdPartS.NotInfinite.NotInfinite h_ab_fin h_xy_fin]
             simp [h_st_ab, h_st_xy]
         ·
           exact NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal hb hy

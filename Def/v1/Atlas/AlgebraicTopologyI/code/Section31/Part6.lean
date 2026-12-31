@@ -22,7 +22,8 @@ public import Mathlib.RepresentationTheory.Rep.Iso
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homotopy.Path
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section31.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section31.Part5
+public import Abbrev.OrientationHomology.Submodule.Type
 open Topology MulAction CategoryTheory TopologicalSpace
 open CategoryTheory AlgebraicTopology SingularCohomology Limits
 

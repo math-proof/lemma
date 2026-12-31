@@ -5,7 +5,7 @@ public import Def.v1.Atlas.NumberTheoryI.code.ResidueFieldFunctor
 open Polynomial IsLocalRing IntermediateField
 
 
-public section HenselRootBijection
+public section
 
 private noncomputable def adjoinRootLiftHom
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -134,13 +134,11 @@ theorem hensel_root_injective
     exact (hqa_unit.map (residue A)).ne_zero h1
   have hab_zero : b - a = 0 := by rwa [hqb_unit.mul_left_eq_zero] at hfb
   exact (eq_of_sub_eq_zero hab_zero).symm
-end HenselRootBijection
 
 
 /--
 [adjoinRoot_isLocalRing_of_irred_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_isLocalRing_of_irred_map
   {A : Type*}
   [CommRing A]
@@ -184,7 +182,6 @@ theorem adjoinRoot_isLocalRing_of_irred_map
 /--
 [adjoinRoot_of_injective_of_monic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_of_injective_of_monic
   [CommRing A]
   [IsDomain A]
@@ -215,7 +212,6 @@ theorem adjoinRoot_of_injective_of_monic
 /--
 [natDegree_pos_of_monic_irred_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem natDegree_pos_of_monic_irred_map
   [CommRing A]
   [IsDomain A]
@@ -237,7 +233,6 @@ theorem natDegree_pos_of_monic_irred_map
 /--
 [adjoinRoot_map_maximalIdeal_isMaximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_map_maximalIdeal_isMaximal
   {A : Type*}
   [CommRing A]
@@ -264,7 +259,6 @@ theorem adjoinRoot_map_maximalIdeal_isMaximal
 /--
 [adjoinRoot_isDVR_of_irred_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_isDVR_of_irred_map
   {A : Type*}
   [CommRing A]
@@ -298,7 +292,6 @@ theorem adjoinRoot_isDVR_of_irred_map
 /--
 [adjoinRoot_isLocalHom_of_irred_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_isLocalHom_of_irred_map
   {A : Type*}
   [CommRing A]
@@ -331,7 +324,6 @@ theorem adjoinRoot_isLocalHom_of_irred_map
 /--
 [adjoinRoot_maxIdeal_eq_map_of_irred](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_maxIdeal_eq_map_of_irred
   {A : Type*}
   [CommRing A]
@@ -353,7 +345,6 @@ theorem adjoinRoot_maxIdeal_eq_map_of_irred
 /--
 [adjoinRoot_dvr_of_irreducible_lift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_dvr_of_irreducible_lift
   {A : Type*}
   [CommRing A]
@@ -449,7 +440,6 @@ theorem adjoinRoot_dvr_of_irreducible_lift
 /--
 [henselian_dvr_extension_of_henselian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem henselian_dvr_extension_of_henselian
   [CommRing A]
   [IsDomain A]
@@ -535,7 +525,6 @@ theorem henselian_dvr_extension_of_henselian
 /--
 [finiteDimensional_residueField_of_finite_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem finiteDimensional_residueField_of_finite_dvr
   {A : Type*}
   [CommRing A]
@@ -568,7 +557,6 @@ theorem finiteDimensional_residueField_of_finite_dvr
 /--
 [adjoinRoot_module_finite_of_monic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_module_finite_of_monic
   [CommRing A]
   {g : Polynomial A}
@@ -582,7 +570,6 @@ theorem adjoinRoot_module_finite_of_monic
 /--
 [adjoinRoot_isDomain_of_irreducible_mod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_isDomain_of_irreducible_mod
   [CommRing A]
   [IsDomain A]
@@ -601,7 +588,6 @@ theorem adjoinRoot_isDomain_of_irreducible_mod
 /--
 [finrank_adjoinRoot_of_monic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem finrank_adjoinRoot_of_monic
   [CommRing A]
   [IsDomain A]
@@ -616,7 +602,6 @@ theorem finrank_adjoinRoot_of_monic
 /--
 [surjective_of_range_sup_maximalIdeal_smul_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem surjective_of_range_sup_maximalIdeal_smul_eq_top
   {C : Type*}
   [CommRing A]
@@ -646,7 +631,6 @@ theorem surjective_of_range_sup_maximalIdeal_smul_eq_top
 /--
 [injective_of_surjective_of_finrank_eq_of_domain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem injective_of_surjective_of_finrank_eq_of_domain
   {C : Type*}
   [CommRing A]
@@ -722,7 +706,6 @@ set_option maxHeartbeats 999999 in
 /--
 [surjective_adjoinRoot_to_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem surjective_adjoinRoot_to_quotient
   [CommRing A]
   [IsDomain A]
@@ -848,7 +831,6 @@ theorem surjective_adjoinRoot_to_quotient
 /--
 [range_sup_maximalIdeal_smul_eq_top_of_adjoinRoot_liftHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem range_sup_maximalIdeal_smul_eq_top_of_adjoinRoot_liftHom
   [CommRing A]
   [IsDomain A]
@@ -888,7 +870,6 @@ theorem range_sup_maximalIdeal_smul_eq_top_of_adjoinRoot_liftHom
 /--
 [dvr_unramified_monogenicity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem dvr_unramified_monogenicity
   {A : Type*}
   [CommRing A]
@@ -983,7 +964,6 @@ theorem dvr_unramified_monogenicity
 /--
 [adjoinRoot_minpoly_ringEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem adjoinRoot_minpoly_ringEquiv
   [Field k]
   [Field l]
@@ -1009,7 +989,6 @@ theorem adjoinRoot_minpoly_ringEquiv
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
       (f := φ.toLinearMap)).mp hinj
   exact ⟨(AlgEquiv.ofBijective φ ⟨hinj, hsurj⟩).toRingEquiv⟩
-public section ResidueHelpers
 variable {A : Type*} [CommRing A] [IsLocalRing A]
   {B : Type*} [CommRing B] [IsLocalRing B]
   [Algebra A B] [IsLocalHom (algebraMap A B)]
@@ -1054,8 +1033,6 @@ theorem adjoin_residue_top_of_adjoin_top
   show residue B ((aeval α) p) ∈ (aeval (residue B α)).range
   rw [residue_aeval_eq]
   exact ⟨p.map (residue A), rfl⟩
-end ResidueHelpers
-public section ResidueFieldFunctorFullFaithfulness
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [HenselianLocalRing A]
 variable {B₁ : Type*} [CommRing B₁] [IsDomain B₁] [IsDiscreteValuationRing B₁]
@@ -1233,7 +1210,6 @@ variable {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 /--
 [residueFieldFunctor_essential_surjectivity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem residueFieldFunctor_essential_surjectivity
   {l : Type}
   [Field l]
@@ -1269,7 +1245,6 @@ variable {B₂ : Type*} [CommRing B₂] [IsDomain B₂] [IsDiscreteValuationRing
 /--
 [residueFieldFunctor_injectivity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem residueFieldFunctor_injectivity
   [IsUnramifiedDVRExtension A B₁]
   [IsUnramifiedDVRExtension A B₂]
@@ -1359,7 +1334,6 @@ variable {B₂ : Type} [CommRing B₂] [IsDomain B₂] [IsDiscreteValuationRing 
 /--
 [residueFieldFunctor_isEquivalence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 theorem residueFieldFunctor_isEquivalence
   [IsUnramifiedDVRExtension A B₁]
   [IsUnramifiedDVRExtension A B₂] :
@@ -1374,7 +1348,6 @@ end ResidueFieldFunctorEquivalence
 /--
 [dvr_ker_algebraMap_absurd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 private theorem dvr_ker_algebraMap_absurd_eq
   {A B : Type*}
   [CommRing A]
@@ -1395,7 +1368,6 @@ private theorem dvr_ker_algebraMap_absurd_eq
 /--
 [algHom_dvr_isLocalHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ResidueFieldFunctor.lean)
 -/
-@[path]
 private theorem algHom_dvr_isLocalHom_eq
   {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   {B₁ : Type*} [CommRing B₁] [IsDomain B₁] [IsDiscreteValuationRing B₁]

@@ -11,6 +11,8 @@ import { compileForDefPath, defSignature, laurentNotationWarnings } from './defP
 import { blankLeanComments } from './lint/scan.js';
 import { headerSpacing, openHeader } from './lint/headerRules.js';
 
+export const macroRoot = 'Syntax/Macro';
+
 function isHeaderOption(node) {
   if (cls(node) !== 'LeanParenthesis') return false;
   const option = node.arg;
@@ -188,7 +190,7 @@ function commandPath(declaration) {
   if (!keyword || !/^#?\p{L}[\p{L}\p{N}]*(?:_[\p{L}\p{N}]+)*$/u.test(keyword)) return null;
   const token = keyword.replace(/^#/, '').split('_').map(s => s.replace(/^./u, c => c.toUpperCase())).join('');
   return { category: 'command', grammar: grammarText(nodes) + suffix,
-    expression: keyword, expected: `${macro ? 'Macro' : 'Syntax'}/Command/${token}.lean` };
+    expression: keyword, expected: `${macro ? macroRoot : 'Syntax'}/Command/${token}.lean` };
 }
 
 /** Keep grammar constraints separate from the representative expression. */
@@ -268,7 +270,7 @@ export function syntaxPath(declaration, helpers) {
   const grammar = termGrammar(declaration, '_', helpers);
   if (!grammar) return null;
   const info = { ...grammar };
-  const root = cls(declaration) === 'LeanMacro' ? 'Macro' : 'Syntax';
+  const root = cls(declaration) === 'LeanMacro' ? macroRoot : 'Syntax';
   if (grammar.category === 'tactic') {
     try {
       const tree = compile(`lemma probe : True := by\n  ${grammar.expression}\n`);

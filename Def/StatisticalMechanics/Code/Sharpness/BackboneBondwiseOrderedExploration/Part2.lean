@@ -25,7 +25,7 @@ namespace shb_DynamicEdgeExploration
 variable {D B : Type*} [DecidableEq B]
 
 
-def bondwiseOrdered (X : shb_DynamicEdgeExploration D B) :
+@[expose] def bondwiseOrdered (X : shb_DynamicEdgeExploration D B) :
     shb_OrderedLocalExploration D B B where
   tests := fun d => shb_bondwiseOrderedTests (X.edgeOrder d) (X.edgeOrder_nodup d)
   advance := X.advance

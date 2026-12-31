@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.TheoryOfComputation.code.Complexity.Part2
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Complexity
-public import Abbrev.v1.Atlas.TheoryOfComputation.code.Tableau.Part2
+public import Abbrev.TuringMachine.Prop
 
 
 public section

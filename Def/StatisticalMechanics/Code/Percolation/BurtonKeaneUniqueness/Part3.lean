@@ -8,7 +8,7 @@ open scoped ENNReal BigOperators
 open StatMech.Lattice StatMech.ConfigSpace
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Percolation/BurtonKeaneUniqueness.lean -/
 /-

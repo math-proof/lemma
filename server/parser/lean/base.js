@@ -181,6 +181,8 @@ export class Lean extends IndentedNode {
             visited.add(node);
             if (node.kwargs.line >= at && node.kwargs.line <= through) node.kwargs.line += count;
             if (node._birthLine >= at && node._birthLine <= through) node._birthLine += count;
+            if (typeof node.localLine === 'number' && node.localLine >= at && node.localLine <= through)
+                node.localLine += count;
             for (const child of node.args || []) walk(child);
         };
         walk(root);

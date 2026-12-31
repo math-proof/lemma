@@ -14,7 +14,8 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Analysis.Complex.Basic
-public import Instance.v1.Atlas.LieGroups.code.BernsteinGelfandEquivalence.Part2
+public import Instance.LieRingModule.Type.KerToLinearMap
+public import Instance.LieModule.Type.Type.KerToLinearMap
 
 
 public section

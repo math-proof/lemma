@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitDecoratedAtoms.Part5
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitLabelTransport.Part3
 open Finset
@@ -21,7 +22,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def LPReplicaProfileOrbitSelectedLabel
+@[expose] def LPReplicaProfileOrbitSelectedLabel
     (G : SimpleGraph V) (sites : I -> V)
     (q m p : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :=
   Σ L : LPReplicaProfileOrbitLabel G sites q m,
@@ -127,7 +128,7 @@ def lpReplicaProfileOrbitSelectedLabelEquivSlotFiber
     apply LPReplicaProfileOrbitSlotState.ext <;> rfl
 
 
-def lpReplicaProfileOrbitSelectedLabelPartialReflectEquiv
+@[expose] def lpReplicaProfileOrbitSelectedLabelPartialReflectEquiv
     (G : SimpleGraph V) (sites : I -> V)
     (q m p : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :
     p <= m ->
@@ -166,7 +167,7 @@ def lpReplicaProfileOrbitSelectedLabelPartialReflectEquiv
   exact source.trans (move.trans target.symm)
 
 
-noncomputable def lpReplicaProfileOrbitLabelPartialReflectCopies
+@[expose] noncomputable def lpReplicaProfileOrbitLabelPartialReflectCopies
     (G : SimpleGraph V) (sites : I -> V)
     (q m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (hm : lpReplicaSymmetrizedProfile G sites m = q)

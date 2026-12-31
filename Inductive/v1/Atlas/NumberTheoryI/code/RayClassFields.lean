@@ -11,9 +11,6 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
-public import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
 
 noncomputable section
 

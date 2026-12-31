@@ -161,6 +161,11 @@ function extractProofLines(proof) {
 function buildLemmaBlock(L) {
   const sections = listLemmaTopLevelDirs();
 
+  let wrapper = '';
+  if (L.wrapper != null && String(L.wrapper).trim() !== '') {
+    wrapper = `${String(L.wrapper).trim()}\n`;
+  }
+
   let comment = '';
   if (L.comment) comment = `/--\n${L.comment.trim()}\n-/\n`;
 
@@ -230,7 +235,7 @@ function buildLemmaBlock(L) {
   // `by`/`calc` only unwrap nested lines; plain lists still print under `-- proof`.
   const proofSection = proofBody.trim() !== '' ? proofBody : '';
 
-  return `${comment}${attribute}${accessibility}lemma ${name}${declspec}
+  return `${wrapper}${comment}${attribute}${accessibility}lemma ${name}${declspec}
 -- imply
 ${imply}
 -- proof

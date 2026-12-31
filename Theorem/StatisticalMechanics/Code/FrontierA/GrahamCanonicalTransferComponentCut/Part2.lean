@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferComponentCut
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamRankOneGate
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorUniformMaskSelector
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingFull.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamWeightedComponent.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferComponentCut

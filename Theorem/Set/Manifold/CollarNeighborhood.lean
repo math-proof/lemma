@@ -1,7 +1,14 @@
 module
+import all Def.Geometry.Manifold.CollarNeighborhood.Part6
+import all Def.Geometry.Manifold.CollarNeighborhood.Part11
+import all Def.Geometry.Manifold.CollarNeighborhood.Part12
+import all Def.Geometry.Manifold.CollarNeighborhood.Part32
+import all Def.Geometry.Manifold.CollarNeighborhood.Part33
+import all Def.Geometry.Manifold.CollarNeighborhood.Part34
+import all Def.Geometry.Manifold.CollarNeighborhood.Part38
 public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Theorem.Geometry.Manifold.CollarNeighborhood.Part45
+public import Abbrev.CollarNeighborhoodWanted.SetCollarExternal.Set.Type
 open Filter Function Manifold Set WithLp
 open scoped ContDiff Manifold Topology
 open MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
@@ -14,7 +21,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarIcoToIci_isOpenEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarIcoToIci_isOpenEmbedding (r : ℝ) :
   Topology.IsOpenEmbedding (collarIcoToIci r) := by
   refine Topology.IsOpenEmbedding.inclusion Set.Ico_subset_Ici_self ?_
@@ -34,7 +40,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarModelMap_isOpenEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarModelMap_isOpenEmbedding (n : ℕ) [NeZero n] (r : ℝ) :
   Topology.IsOpenEmbedding (collarModelMap n r) := by
   exact (collarHalfSpaceSplit n).symm.isOpenEmbedding.comp
@@ -47,7 +52,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarChartMap_isOpenEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarChartMap_isOpenEmbedding {n : ℕ} {M : Type*} [TopologicalSpace M] [NeZero n]
   (e : OpenPartialHomeomorph M (EuclideanHalfSpace n)) (r : ℝ) :
   Topology.IsOpenEmbedding (collarChartMap e r) := by
@@ -63,7 +67,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarChartDomain_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarChartDomain_isOpen
   {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   (e : OpenPartialHomeomorph M (EuclideanHalfSpace n)) (r : ℝ) :
@@ -77,7 +80,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarBoundaryChartSource_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarBoundaryChartSource_isOpen
   {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -92,7 +94,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarBoundaryChartTarget_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarBoundaryChartTarget_isOpen
   {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   (e : OpenPartialHomeomorph M (EuclideanHalfSpace n)) :
@@ -106,7 +107,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarBoundaryParamMap_isOpenEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarBoundaryParamMap_isOpenEmbedding
   {n : ℕ} [NeZero n]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
@@ -127,7 +127,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarLocalDomain_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarLocalDomain_isOpen
   {n : ℕ} [NeZero n]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
@@ -144,7 +143,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarLocalMap_isOpenEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarLocalMap_isOpenEmbedding
   {n : ℕ} [NeZero n]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
@@ -163,7 +161,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarBoundary_isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarBoundary_isClosed
   {n : ℕ} [NeZero n]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
@@ -178,7 +175,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarParacompactSpace](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarParacompactSpace
   {n : ℕ} [NeZero n]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
@@ -195,7 +191,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarBoundaryParacompactSpace](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarBoundaryParacompactSpace
   {n : ℕ} [NeZero n]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
@@ -213,7 +208,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarExternalBase_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarExternalBase_continuous
   {X : Type*} [TopologicalSpace X] {A : Set X} :
   Continuous (collarExternalBase A) :=
@@ -226,7 +220,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarExternalNegative_isOpen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarExternalNegative_isOpen
   {X : Type*} [TopologicalSpace X] {A : Set X} :
   IsOpen (collarExternalNegative X A) :=
@@ -239,7 +232,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarExternalNegativeMap_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarExternalNegativeMap_continuous
   {X : Type*} [TopologicalSpace X] {A : Set X} :
   Continuous (collarExternalNegativeMap A) := by
@@ -254,7 +246,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarExternalNegativeMap_isEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarExternalNegativeMap_isEmbedding
   {X : Type*} [TopologicalSpace X] {A : Set X} :
   Topology.IsEmbedding (collarExternalNegativeMap A) := by
@@ -270,7 +261,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarLocalDataShrink](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarLocalDataShrink
   {X : Type*} [TopologicalSpace X] {A : Set X}
   [LocallyCompactSpace A] [RegularSpace A]
@@ -289,7 +279,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarExistsTubeHeight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarExistsTubeHeight
   {X : Type*} [TopologicalSpace X] {A : Set X}
   (d : collarLocalData X A) (K : Set A) (hK : IsCompact K)
@@ -339,7 +328,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarExistsGluingCover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarExistsGluingCover
   {X : Type*} [TopologicalSpace X] {A : Set X}
   [Nonempty A] [LindelofSpace A] [LocallyCompactSpace A] [RegularSpace A]
@@ -372,7 +360,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarExistsControlledCover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarExistsControlledCover
   {X : Type*} [TopologicalSpace X] {A : Set X}
   [ParacompactSpace X] [NormalSpace A] [ParacompactSpace A]
@@ -423,7 +410,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarControlledCover_compact_tsupport](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarControlledCover_compact_tsupport
   {X : Type*} [TopologicalSpace X] {A : Set X}
   (g : collarControlledCover X A) (k : ℕ) : IsCompact (tsupport (g.weight k)) := by
@@ -437,7 +423,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarPrepareCover](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarPrepareCover
   {X : Type*} [TopologicalSpace X] {A : Set X}
   (g : collarControlledCover X A) : Nonempty (collarPreparedCover X A) := by
@@ -473,7 +458,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarPartialPush_succ_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarPartialPush_succ_apply
   {X : Type*} [TopologicalSpace X] [T2Space X] {A : Set X} (hA : IsClosed A)
   (g : collarPreparedCover X A) (k : ℕ) (y : collarExternal X A) :
@@ -488,7 +472,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarShiftInclusion_isEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarShiftInclusion_isEmbedding :
   Topology.IsEmbedding collarShiftInclusion := by
   apply Topology.IsEmbedding.inclusion
@@ -502,7 +485,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarStripMap_isEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarStripMap_isEmbedding
   {X : Type*} [TopologicalSpace X] {A : Set X} :
   Topology.IsEmbedding (collarStripMap A) := by
@@ -517,7 +499,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarPartialWeight_mono_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarPartialWeight_mono_of_le
   {X : Type*} [TopologicalSpace X] {A : Set X}
   (g : collarPreparedCover X A) (a : A) {m k : ℕ} (hmk : m ≤ k) :
@@ -533,7 +514,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarFiniteMap_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarFiniteMap_continuous
   {X : Type*} [TopologicalSpace X] [T2Space X] {A : Set X} (hA : IsClosed A)
   (g : collarPreparedCover X A) (m : ℕ) : Continuous (collarFiniteMap hA g m) := by
@@ -547,7 +527,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarStageHomeomorph_apply_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarStageHomeomorph_apply_val
   {X : Type*} [TopologicalSpace X] [T2Space X] {A : Set X} (hA : IsClosed A)
   (g : collarPreparedCover X A) (m : ℕ) (x : X) :
@@ -562,7 +541,6 @@ namespace MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [collarStageStrip_isEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem collarStageStrip_isEmbedding
   {X : Type*} [TopologicalSpace X] {A : Set X}
   (g : collarPreparedCover X A) (m : ℕ) (W : Set A)
@@ -583,14 +561,15 @@ end MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted
 /--
 [topological_collar_neighborhood_of_smooth_manifold_with_boundary](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/CollarNeighborhood.lean)
 -/
-@[path]
 private theorem topological_collar_neighborhood_of_smooth_manifold_with_boundary_eq
-  [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
-  {n : ℕ} [NeZero n] [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) (⊤ : ℕ∞) M] :
--- imply
-  ∃ (c : (↥(ModelWithCorners.boundary (I := by
--- proof
-  apply MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted.topological_collar_neighborhood_of_smooth_manifold_with_boundary
+    {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M] [T2Space M]
+    [SecondCountableTopology M] [ChartedSpace (EuclideanHalfSpace n) M]
+    [IsManifold (𝓡∂ n) (⊤ : ℕ∞) M] :
+    ∃ c : (↥(ModelWithCorners.boundary (I := 𝓡∂ n) M) × ↥(Set.Ico (0 : ℝ) 1)) → M,
+      Topology.IsOpenEmbedding c ∧
+        ∀ b : ↥(ModelWithCorners.boundary (I := 𝓡∂ n) M),
+          c (b, ⟨(0 : ℝ), by simp [Set.mem_Ico]⟩) = b.val :=
+  MathlibExt.Geometry.Manifold.CollarNeighborhoodWanted.topological_collar_neighborhood_of_smooth_manifold_with_boundary (n := n) (M := M)
 
 
 -- created on 2026-10-20

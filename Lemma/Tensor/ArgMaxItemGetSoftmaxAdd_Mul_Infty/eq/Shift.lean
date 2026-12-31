@@ -1,5 +1,5 @@
 import Lemma.Tensor.ItemGetGetSoftmaxAdd_Mul_Infty.eq.Ite
-import Lemma.Hyperreal.Lt.of.XEqCoe.XEqCoe.Lt
+import Lemma.Hyperreal.Lt.Lt
 import Lemma.Set.EqArgMax.of.All_Lt.In
 open Tensor Hyperreal
 set_option maxHeartbeats 1000000
@@ -43,7 +43,7 @@ private lemma main
   refine ⟨j₀, Set.EqArgMax.of.All_Lt.In (Set.mem_univ _) (fun j _ hj => ?_), Set.EqArgMax.of.All_Lt.In (hS j₀ hP₀) (fun o ho hne => ?_)⟩
   · have h₀ : (((A + (Ξ - 1) * ∞).softmax.get ⟨i, by simp [Tensor.length]⟩).get ⟨j₀, by simp [Tensor.length]⟩ : Tensor ℝ* []).item ≈ ((w i j₀ : ℝ) : ℝ*) := by
       simpa [hP₀] using hitem j₀
-    refine Hyperreal.Lt.of.XEqCoe.XEqCoe.Lt (hitem j) h₀ ?_
+    refine Hyperreal.Lt.Lt (hitem j) h₀ ?_
     by_cases hPj : P i j
     · simp only [hPj, ite_true]
       exact div_lt_div_of_pos_right (Real.exp_lt_exp.mpr (hmax j hPj hj)) hD₀
@@ -89,7 +89,7 @@ private lemma ndarray
   ·
     have h₀ : (((A + (Ξ - 1) * ∞).softmax[i][j₀] : NDArray ℝ* []).item) ≈ ((w i j₀ : ℝ) : ℝ*) := by
       simpa [hP₀] using hitem j₀
-    refine Lt.of.XEqCoe.XEqCoe.Lt (hitem j) h₀ ?_
+    refine Lt.Lt (hitem j) h₀ ?_
     if hPj : P i j then
       simp only [hPj, ite_true]
       exact div_lt_div_of_pos_right (Real.exp_lt_exp.mpr (hmax j hPj hj)) hD₀

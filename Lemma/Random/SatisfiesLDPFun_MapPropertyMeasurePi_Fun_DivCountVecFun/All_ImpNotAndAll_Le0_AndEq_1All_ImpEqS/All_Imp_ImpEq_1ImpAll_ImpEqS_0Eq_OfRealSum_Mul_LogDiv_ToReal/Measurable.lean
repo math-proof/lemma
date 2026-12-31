@@ -1,5 +1,5 @@
 module
-public import Lemma.Measure.SatisfiesLDP_Map_DivCountVecPi_ToMeasure.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal
+public import Lemma.Measure.SatisfiesLDPFun_MapFun_Fun_DivCountVec.All_ImpNotAndAll_Ge_0AndEq_1All_ImpEqS.All_Imp_ImpEq_1ImpAll_ImpEqS_0Eq_OfRealSum_Mul_LogDiv_ToReal
 public import Lemma.Random.MapPropertyMeasurePi_Fun_DivCountVecFun.eq.MapPropertyMeasurePi_Fun_DivCountVec.Measurable
 open ENNReal MeasureTheory Random Real Measure
 
@@ -42,7 +42,7 @@ private lemma main
     refine hbad ⟨h.1, h.2.1, ?_⟩
     intro a ha
     exact h.2.2 a (by simpa [p, Measure.toPMF_apply] using ha)
-  have hfinite := SatisfiesLDP_Map_DivCountVecPi_ToMeasure.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal hOn' hOut'
+  have hfinite := SatisfiesLDPFun_MapFun_Fun_DivCountVec.All_ImpNotAndAll_Ge_0AndEq_1All_ImpEqS.All_Imp_ImpEq_1ImpAll_ImpEqS_0Eq_OfRealSum_Mul_LogDiv_ToReal hOn' hOut'
   have heq : ∀ n, (Measure.pi fun _ : Fin n => μ).map (fun ω a => (countVec (fun i => φ (ω i)) a : ℝ) / n) = Measure.map (fun η : Fin n → α => fun a => (countVec η a : ℝ) / n) (Measure.pi fun _ : Fin n => p.toMeasure) := by
     intro n
     rw [MapPropertyMeasurePi_Fun_DivCountVecFun.eq.MapPropertyMeasurePi_Fun_DivCountVec.Measurable hφ n]

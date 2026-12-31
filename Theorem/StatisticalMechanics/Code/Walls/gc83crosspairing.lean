@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.FieldGhostDict.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc15core
+import all Def.StatisticalMechanics.Code.Walls.gc15core.Part3
+import all Def.StatisticalMechanics.Code.Walls.gc83crosspairing
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc82grahamgeometric.Part2
 public import Instance.StatisticalMechanics.Code.Walls.gc83crosspairing
@@ -46,7 +50,7 @@ theorem gc83_threeGap_eq_fam (β h : ℝ) (o x y : V)
       = (if gc83_fourMark G o x y m then gc83_fam1 G β h o x y m + 2 * gc83_fam2 G β h o x y m
           else 0) := by
   obtain ⟨dOX, dOY, dOg, dXY, dXg, dYg⟩ := gc15_marks_distinct hox hoy hxy
-  unfold gc15_threeGap gc83_fam1 gc83_fam2 gc83_fourMark
+  unfold gc15_threeGap gc83_fam1 gc83_fam2
   
   unfold gc15_tFiber
   rw [gc15_sd0 (some o) (some x) (some y) none,
@@ -54,10 +58,14 @@ theorem gc83_threeGap_eq_fam (β h : ℝ) (o x y : V)
       gc15_sd2 (some o) (some x) (some y) none dOX dOY dOg dXY dXg dYg,
       gc15_sd3 (some o) (some x) (some y) none dOX dOY dOg dXY dXg dYg,
       gc15_sd4 (some o) (some x) (some y) none dOX dOY dOg dXY dXg dYg]
-  by_cases hm : sources (withGhost G) (ofEdgeFun (withGhost G) m)
-      = ({some o, some x, some y, none} : Finset (Option V))
-  · simp only [if_pos hm]
-  · simp only [if_neg hm]; ring
+  by_cases hm : gc83_fourMark G o x y m
+  · rw [if_pos hm]
+    unfold gc83_fourMark at hm
+    simp only [if_pos hm]
+  · rw [if_neg hm]
+    unfold gc83_fourMark at hm
+    simp only [if_neg hm]
+    ring
 
 
 theorem gc83_threeGap_zero_off_fourMark (β h : ℝ) (o x y : V)

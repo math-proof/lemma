@@ -24,7 +24,7 @@ private lemma main
   have h_sq : x² ≤ M² := by
     have h_abs_sq := LeSquareS.of.Le.Ge_0 h_abs_nonneg h_abs
     rwa [← sq_abs x]
-  have h_sub_nonneg : M² - x² ≥ 0 := Le0Sub.Le h_sq
+  have h_sub_nonneg : M² - x² ≥ 0 := Le0Sub.of.Ge h_sq
   have h_sqrt_nonneg : √(M² - x²) ≥ 0 := GeSqrt_0 (M² - x²)
   have h_neg_sq : -x² ≤ 0 := neg_nonpos.mpr (GeSquare_0 x)
   have h_inner_le : M² - x² ≤ M² := by

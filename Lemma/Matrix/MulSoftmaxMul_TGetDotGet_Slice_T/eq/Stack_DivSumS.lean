@@ -1,4 +1,3 @@
-import Syntax.Term.Get_Slice
 import Def.ListNat.SimeqSize_FinProd
 import Notation.Infixr.Dot
 import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
@@ -10,18 +9,9 @@ import Lemma.Matrix.InvRotary.eq.TRotary
 import Lemma.Matrix.InvRotary'.eq.TRotary'
 import Lemma.Matrix.DotMulSRotary'.eq.Dot_MulRotary'Sub
 import Lemma.Matrix.DotMulSRotary.eq.Dot_MulRotarySub
-import Instance.LinearAlgebra.Matrix.SignPow
 import Lemma.Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1
 import Lemma.Matrix.Rotary'Neg.eq.TRotary'
 import Lemma.Matrix.RotaryNeg.eq.TRotary
-import Def.Matrix.Matrix
-import Instance.Analysis.SpecialFunctions.Exponential
-import Lean
-import Theorem.LinearAlgebra.Matrix.OfFun
-import Syntax.Term.Stack
-import Def.Matrix.Unexpander
-import Syntax.Term.Pow_Prod
-import Theorem.Matrix.EqGet.Type
 open Fin Matrix Real
 open scoped Matrix Transpose
 set_option maxHeartbeats 800000
@@ -113,7 +103,7 @@ private lemma interleave
 
 The score between tokens `i` and `j` depends only on the index gaps. Each gap is
 the signed power of `R` at the absolute offset, as in
-[the one-dimensional schedule](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS).
+[the one-dimensional schedule](?lemma=Matrix.MulSoftmaxMul_TGetDotGet_Slice_T.eq.Stack_DivSumS).
 When both gaps are nonnegative this is
 [the grid rotation at the difference](?lemma=Matrix.MulT_Get.eq.Get_Sub.Ge.Ge).
 The temperature \( 1/\sqrt{d} \) is absorbed into \( Q \) (pass \( Q/\sqrt{d} \)).
@@ -132,8 +122,7 @@ private lemma rotary2d
   (((Q[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _)) * ((K[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign
-          * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) /
+        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) /
       ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) := by
 -- proof
   intro R B
@@ -147,13 +136,13 @@ private lemma rotary2d
 
 /--
 Interleaved 2D rotary position encoding, the `Function.rotary'` counterpart of
-[the half-split 2D schedule](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS).
+[the half-split 2D schedule](?lemma=Matrix.MulSoftmaxMul_TGetDotGet_Slice_T.eq.Stack_DivSumS.rotary2d).
 Token `i` sits at row `r[i]` and column `c[i]`, and `R a b` is the interleaved rotary
 embedding of that grid point, whose planes are adjacent index pairs.
 
 The score between tokens `i` and `j` depends only on the index gaps. Each gap is
 the signed power of `R` at the absolute offset, as in
-[the one-dimensional interleaved schedule](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS).
+[the one-dimensional interleaved schedule](?lemma=Matrix.MulSoftmaxMul_TGetDotGet_Slice_T.eq.Stack_DivSumS.interleave).
 The temperature \( 1/\sqrt{d} \) is absorbed into \( Q \) (pass \( Q/\sqrt{d} \)).
 -/
 @[path]
@@ -170,8 +159,7 @@ private lemma rotary'2d
   (((Q[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _)) * ((K[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign
-          * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) /
+        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) /
       ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) := by
 -- proof
   intro R B
@@ -189,7 +177,7 @@ private lemma rotary'2d
 
 The score between tokens `i` and `j` depends only on the index gaps. Each gap is
 the signed power of `R` at the absolute offset along that axis, as in
-[the two-dimensional schedule](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.rotary2d).
+[the two-dimensional schedule](?lemma=Matrix.MulSoftmaxMul_TGetDotGet_Slice_T.eq.Stack_DivSumS.rotary2d).
 When all three gaps are nonnegative this is
 [the grid rotation at the difference](?lemma=Matrix.MulT_Get.eq.Get_Sub.Ge.Ge.Ge).
 The temperature \( 1/\sqrt{d} \) is absorbed into \( Q \) (pass \( Q/\sqrt{d} \)).
@@ -209,9 +197,7 @@ private lemma rotary3d
   (((Q[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _)) * ((K[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign
-          * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign
-          * ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
+        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
       ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) := by
 -- proof
   intro R B
@@ -225,7 +211,7 @@ private lemma rotary3d
 
 /--
 Interleaved 3D rotary position encoding, the `Function.rotary'` counterpart of
-[the half-split 3D schedule](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.rotary3d).
+[the half-split 3D schedule](?lemma=Matrix.MulSoftmaxMul_TGetDotGet_Slice_T.eq.Stack_DivSumS.rotary3d).
 Token `i` sits at `(r[i], c[i], z[i])`, and `R a b c` is the interleaved rotary
 embedding of that grid point, whose planes are adjacent index pairs.
 
@@ -248,9 +234,7 @@ private lemma rotary'3d
   (((Q[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _)) * ((K[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign
-          * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign
-          * ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
+        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
       ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) := by
 -- proof
   intro R B
@@ -264,4 +248,4 @@ private lemma rotary'3d
 
 
 -- created on 2023-06-09
--- updated on 2026-12-31
+-- updated on 2027-01-01

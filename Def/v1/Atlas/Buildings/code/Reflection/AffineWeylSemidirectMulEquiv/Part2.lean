@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylGroupConstruction
 public import Mathlib.GroupTheory.SemidirectProduct
-public import Abbrev.v1.Atlas.Buildings.code.Reflection.AffineWeylSemidirectMulEquiv.Part2
+public import Abbrev.AffineWeylSemidirectData.Type
 
 @[expose] public section
 

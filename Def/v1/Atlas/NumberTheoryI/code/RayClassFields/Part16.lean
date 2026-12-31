@@ -29,7 +29,7 @@ variable {K : Type*} [Field K] [NumberField K]
 
 universe u
 
-noncomputable def instFintypeSignsTimesUnits (K : Type u) [Field K] [NumberField K]
+@[instance] noncomputable def instFintypeSignsTimesUnits (K : Type u) [Field K] [NumberField K]
     (𝔪 : Modulus K) : Fintype (SignsTimesUnits K 𝔪) := by
   classical
   unfold SignsTimesUnits

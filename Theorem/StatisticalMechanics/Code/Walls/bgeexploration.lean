@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bfggenuinecarrier.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bfggenuinecarrier.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc64coarseembed.Part5

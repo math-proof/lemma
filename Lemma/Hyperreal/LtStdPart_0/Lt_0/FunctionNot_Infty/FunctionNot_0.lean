@@ -1,5 +1,5 @@
 import Lemma.Nat.Lt.is.Le.et.Ne
-import Lemma.Hyperreal.LeSt_0.of.Le_0
+import Lemma.Hyperreal.LeStdPart_0.Le_0
 import Lemma.Hyperreal.EqSt_0.is.Infinite.ou.Infinitesimal
 open Hyperreal Nat ArchimedeanClass
 
@@ -16,7 +16,7 @@ private lemma main
 -- proof
   apply Lt.of.Le.Ne
   ·
-    apply LeSt_0.of.Le_0 (by linarith) (x := x)
+    apply LeStdPart_0.Le_0 (by linarith) (x := x)
   ·
     apply NeSt_0.of.NotInfinite.NotInfinitesimal ⟨h₁, h₀⟩
 

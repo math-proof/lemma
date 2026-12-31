@@ -1,12 +1,6 @@
 module
 public import Mathlib
-public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.IdealFactorization
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
-public import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
-public import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
-public import Def.v1.Atlas.NumberTheoryI.code.RayClassFields.Part26
+public import Abbrev.RayClassField.Type.Type
 
 
 public section
@@ -27,11 +21,6 @@ namespace RayClassField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-universe u
-
-attribute [instance] instFintypeSignsTimesUnits
-
-attribute [instance] instFintypeRayClassGroup
 
 instance instFiniteIdealNorm' (K : Type*) [Field K] [NumberField K] (n : ℕ) :
     Finite {I : Ideal (𝓞 K) // Ideal.absNorm I = n} :=

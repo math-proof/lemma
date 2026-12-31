@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConcreteSeed.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part24
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part56
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part58
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part59
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part101
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingReflection.Part4
 public import Def.StatisticalMechanics.Code.Universality.RSWConcreteSeed.Part2

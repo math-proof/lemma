@@ -1,6 +1,6 @@
 module
 public import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
-public import Lemma.Hyperreal.InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+public import Lemma.Hyperreal.InfinitesimalDiv.NotInfinitesimal.Infinitesimal
 public import Lemma.Hyperreal.Coe
 open Hyperreal
 public section
@@ -21,7 +21,7 @@ private lemma main
   have h_d := NeZero.ne d
   by_contra h
   have h_st := EqStdPart (x := a / b) (r := (d : ℝ)) (lt_of_not_ge h)
-  have h_ab := InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal h_a (not_lt.mpr h_b)
+  have h_ab := InfinitesimalDiv.NotInfinitesimal.Infinitesimal h_a (not_lt.mpr h_b)
   have h_ab := EqSt_0.of.Infinitesimal h_ab
   simp [h_ab] at h_st
   symm at h_st

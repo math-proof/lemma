@@ -60,12 +60,12 @@ def MemHs (s : ℝ) (u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)) : Prop :=
 /-- The Sobolev space `H^s(ℝⁿ)` realised as the subtype of tempered
 distributions satisfying `MemHs n s`. -/
 def Hs (s : ℝ) : Type :=
-  { u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ) // MemHs n s u }
+  { u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ) // MemHs (n := n) s u }
 
 /-- The `L²` "witness" function attached to a Sobolev distribution: it is
 the function `g` produced by the existential in `MemHs`. Concretely,
 `𝓕 u = ⟨ξ⟩^{-s} · witnessFunc s u` as distributions. -/
-def Hs.witnessFunc (s : ℝ) (u : Hs n s) : EuclideanSpace ℝ (Fin n) → ℂ :=
+def Hs.witnessFunc (s : ℝ) (u : Hs (n := n) s) : EuclideanSpace ℝ (Fin n) → ℂ :=
   u.2.choose
 
 end Isomorphism

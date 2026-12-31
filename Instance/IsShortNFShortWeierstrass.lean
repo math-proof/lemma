@@ -28,7 +28,9 @@ public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterio
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveComplete
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveComplete
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.EllipticCurves.Part2
+public import Instance.v1.Atlas.ArithmeticGeometry.code.CompleteVarieties
+public import Def.v1.Atlas.ArithmeticGeometry.code.EllipticCurves.Part2
+public import Abbrev.WeierstrassCurve.Prop
 noncomputable section
 @[expose] public section
 

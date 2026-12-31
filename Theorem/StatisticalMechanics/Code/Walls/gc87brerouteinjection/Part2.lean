@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc86brerouteinjection.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc87brerouteinjection.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc87brerouteinjection
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3

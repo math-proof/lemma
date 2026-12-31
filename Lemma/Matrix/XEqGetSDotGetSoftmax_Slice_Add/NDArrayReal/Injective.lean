@@ -140,7 +140,15 @@ private lemma main
     funext i
     ext j k
     exact (gather_entries V' d i j k).2
-  rw [hΞ, hK, hV]
+  have hbr (M : ℝ* ^ (n × n)) :
+    (M + (([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
+      (M - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n))) * ∞) := by
+    ext i j
+    change M i j + (([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
+      M i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n))) i j * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  rw [hΞ, hbr, hK, hV]
   erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
   erw [Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get]
   simp only [Dot.eq.Fun_MulGetS]
@@ -150,4 +158,4 @@ private lemma main
 
 
 -- created on 2022-01-11
--- updated on 2026-12-30
+-- updated on 2027-01-01

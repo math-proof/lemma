@@ -4,7 +4,7 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.DegreePullback
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.Divisors.Part4
+public import Abbrev.CurveWithOrd.Type.Type.Type
 
 
 public section

@@ -35,7 +35,7 @@ private lemma helper_main
         rintro ⟨i, rfl⟩; exact ⟨b' i, ⟨i, rfl⟩, rfl⟩
     have hmap : (Submodule.span 𝕜 (Set.range b')).map V.subtype = Submodule.span 𝕜 (Set.range b) := by
       rw [Submodule.map_span, hrange]
-    have himg : ((↑) : V → E) '' (Submodule.span 𝕜 (Set.range b') : Set V) = (Submodule.span 𝕜 (Set.range b) : Set E) := by
+    have himg : (↑ : V → E) '' (Submodule.span 𝕜 (Set.range b') : Set V) = (Submodule.span 𝕜 (Set.range b) : Set E) := by
       rw [← hmap, Submodule.map_coe]
       rfl
     simp [himg, ← Submodule.topologicalClosure_coe]

@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Abbrev.Analysis.Section_3_1_api
-public import Abbrev.Analysis.Section_3_4.Part6
+public import Theorem.Analysis.Section_3_4.Part6
+public import Abbrev.Set.FunctionBrace123Set
 
 
 public section

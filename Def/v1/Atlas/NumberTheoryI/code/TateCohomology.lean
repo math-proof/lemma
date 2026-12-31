@@ -10,7 +10,7 @@ public import Def.v1.Atlas.NumberTheoryI.code.Cor2328
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2328
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean -/
 /-

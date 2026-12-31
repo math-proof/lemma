@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bskspanningtree
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bctconnectedtree.Part3
 public import Instance.StatisticalMechanics.Code.Walls.bskspanningtree
@@ -36,7 +37,7 @@ theorem bsk_augG_adj_inl_inl {V Leaf : Type*} {H : SimpleGraph V} {par : Leaf �
   constructor
   · rintro ⟨hne, h | h⟩
     · exact h
-    · exact H.symm h
+    · exact H.adj_symm h
   · intro h
     exact ⟨fun hh => (H.ne_of_adj h) (Sum.inl_injective hh), Or.inl h⟩
 

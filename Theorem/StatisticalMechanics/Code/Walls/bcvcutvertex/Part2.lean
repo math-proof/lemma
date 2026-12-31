@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bgnglobalcontract.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bc71spanningtree.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bgnglobalcontract.Part4

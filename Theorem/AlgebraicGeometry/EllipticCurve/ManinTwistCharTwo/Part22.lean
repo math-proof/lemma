@@ -513,9 +513,8 @@ theorem degreeDataAtFour_of_pointCount_bounds (N : ℕ) (hpos : 1 ≤ N) (hle : 
 
 theorem manin_degree_data_of_card_eq_two
   {F : Type u} [Field F] [Finite F]
-  {W : WeierstrassCurve F}
--- given
-  (hF : Nat.card F = 2) :
+  (hF : Nat.card F = 2)
+  (W : WeierstrassCurve F) :
 -- imply
   Nonempty (MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
     (Nat.card F) (Nat.card W.toAffine.Point)) := by
@@ -526,9 +525,8 @@ theorem manin_degree_data_of_card_eq_two
 
 theorem manin_degree_data_of_card_eq_four
   {F : Type u} [Field F] [Finite F]
-  {W : WeierstrassCurve F}
--- given
-  (hF : Nat.card F = 4) :
+  (hF : Nat.card F = 4)
+  (W : WeierstrassCurve F) :
 -- imply
   Nonempty (MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
     (Nat.card F) (Nat.card W.toAffine.Point)) := by
@@ -543,16 +541,16 @@ theorem manin_degree_data_of_isCharTwoNF [Finite F] [CharP F 2]
     Nonempty (MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
       (Nat.card F) (Nat.card W.toAffine.Point)) := by
   by_cases hF : Nat.card F = 2
-  · exact manin_degree_data_of_card_eq_two (W := W) hF
+  · exact manin_degree_data_of_card_eq_two hF W
   · by_cases hF' : Nat.card F = 4
-    · exact manin_degree_data_of_card_eq_four (W := W) hF'
+    · exact manin_degree_data_of_card_eq_four hF' W
     · cases ‹W.IsCharTwoNF› with
       | of_j_ne_zero => exact ordinary_degree_computation W
       | of_j_eq_zero => exact supersingular_degree_computation W
 
 theorem hasse_bound_of_isCharTwoNF
   {F : Type u} [Field F] [Finite F] [CharP F 2]
-  {W : WeierstrassCurve F} [W.IsElliptic] [W.IsCharTwoNF] :
+  (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoNF] :
 -- imply
   (((Nat.card F : ℤ) + 1 - (Nat.card W.toAffine.Point : ℤ)) ^ 2 ≤
     4 * (Nat.card F : ℤ)) :=
@@ -561,7 +559,7 @@ theorem hasse_bound_of_isCharTwoNF
 
 theorem hasse_bound_of_isCharTwoJNeZeroNF
   {F : Type u} [Field F] [Finite F] [CharP F 2]
-  {W : WeierstrassCurve F} [W.IsElliptic] [W.IsCharTwoJNeZeroNF] :
+  (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJNeZeroNF] :
 -- imply
   (((Nat.card F : ℤ) + 1 - (Nat.card W.toAffine.Point : ℤ)) ^ 2 ≤
     4 * (Nat.card F : ℤ)) := by
@@ -571,7 +569,7 @@ theorem hasse_bound_of_isCharTwoJNeZeroNF
 
 theorem hasse_bound_of_isCharTwoJEqZeroNF
   {F : Type u} [Field F] [Finite F] [CharP F 2]
-  {W : WeierstrassCurve F} [W.IsElliptic] [W.IsCharTwoJEqZeroNF] :
+  (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharTwoJEqZeroNF] :
 -- imply
   (((Nat.card F : ℤ) + 1 - (Nat.card W.toAffine.Point : ℤ)) ^ 2 ≤
     4 * (Nat.card F : ℤ)) := by

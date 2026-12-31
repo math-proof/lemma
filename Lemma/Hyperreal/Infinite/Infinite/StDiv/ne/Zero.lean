@@ -1,6 +1,6 @@
 import Lemma.Rat.Eq_0.is.EqInv_0
 import Lemma.Hyperreal.InfiniteDiv.Infinite.NotInfinite
-import Lemma.Hyperreal.NotInfinite.of.NeSt_0
+import Lemma.Hyperreal.NotInfinite.NeStdPart_0
 import Lemma.Hyperreal.StDiv.eq.InvStInv
 open Hyperreal Rat ArchimedeanClass
 
@@ -20,7 +20,7 @@ private lemma left
   else
     have : NeZero b := ⟨h_b⟩
     apply Infinite.Infinite.NotInfiniteDiv h
-    apply NotInfinite.of.NeSt_0 h_st
+    apply NotInfinite.NeStdPart_0 h_st
 
 
 /--

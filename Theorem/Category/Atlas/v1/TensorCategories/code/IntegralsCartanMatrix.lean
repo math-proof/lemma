@@ -1,4 +1,6 @@
 module
+import all Def.v1.Atlas.TensorCategories.code.IntegralsCartanMatrix
+public import Class.v1.Atlas.TensorCategories.code.IntegralsCartanMatrix
 
 public import Mathlib
 public import Abbrev.v1.Atlas.TensorCategories.code.IntegralsDefs
@@ -28,7 +30,10 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-public import Abbrev.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Def.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Structure.TensorCategories.Proposition_1_37_1.All_GgGgEqLeftQuantumTrace.All_EqLeftQuantumTrace_Gg_Hom_AddLeftQuantumTraceS.All_GgEqLeftQuantumTraceS.All_EqLeftQuantumTraceS_Gg.All_EqRightQuantumTraceS_Gg
+public import Structure.TensorCategories.Proposition_1_38_5_IsCharacter.All_GgEqPivotalDimensionS.All_EqPivotalDimension_Biprod.EqPivotalDimension_TensorUnit_Id
+public import Class.TensorCategories.SphericalCategory
 public import Structure.TensorCategories.Proposition_1_37_3.All_Eq_AddLeftQuantumTraceS.All_Eq_AddRightQuantumTraceS
 public import Def.v1.Atlas.TensorCategories.code.CategoricalFreeness.Part2
 public import Def.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part5
@@ -81,7 +86,7 @@ public theorem cartan_matrix_degenerate_of_dim_vanishes
 -- imply
   (cartanMatrixOverField C_mat : Matrix ι ι k).det = 0 := by
 -- proof
-  apply det_eq_zero_of_mulVec_eq_zero_of_ne_zero _ d hd_ne
+  apply det_eq_zero_of_mulVec_eq_zero_of_ne_zero (d := d) hd_ne
   ext i
   simp only [Matrix.mulVec, dotProduct, cartanMatrixOverField, Matrix.of_apply, Pi.zero_apply]
   exact hd_kernel i
@@ -174,7 +179,6 @@ public theorem dim_vec_ne_zero_of_component_ne_zero
   [Field k]
   [Fintype ι]
   [DecidableEq ι]
-  [Field k]
   {d : ι → k}
   {i₀ : ι}
 -- given
@@ -216,7 +220,7 @@ public theorem theorem_1_53_1
 -- proof
   let d : ι → k := fun j => φ (pivotalDim C u (L j))
   have hdP : ∀ i, φ (pivotalDim C u (P i)) = 0 :=
-    fun i => dim_proj_zero_of_not_semisimple u φ h_retract hns (P i)
+    fun i => dim_proj_zero_of_not_semisimple (u := u) (φ := φ) (P := P i) h_retract hns
   have hkernel : ∀ i, ∑ j : ι, (C_mat i j : k) * d j = 0 := by
     intro i
     rw [h_additive i]
@@ -225,8 +229,8 @@ public theorem theorem_1_53_1
     intro h
     apply h_dim_unit
     rwa [← h_dim_iso (L i₀) (𝟙_ C) h_unit]
-  exact cartan_matrix_degenerate_of_dim_vanishes C_mat d
-    (dim_vec_ne_zero_of_component_ne_zero d i₀ hdi₀) hkernel
+  exact cartan_matrix_degenerate_of_dim_vanishes (C_mat := C_mat) (d := d)
+    (dim_vec_ne_zero_of_component_ne_zero (d := d) (i₀ := i₀) hdi₀) hkernel
 
 /--
 [Theorem_1_53_1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsCartanMatrix.lean)
@@ -257,7 +261,7 @@ public theorem Theorem_1_53_1
 -- imply
   (cartanMatrixOverField C_mat : Matrix ι ι k).det = 0 :=
 -- proof
-  theorem_1_53_1 u hns L i₀ h_unit P C_mat φ h_retract h_dim_unit h_dim_iso h_additive
+  theorem_1_53_1 (u := u) (P := P) (L := L) (i₀ := i₀) (φ := φ) (C_mat := C_mat) hns h_unit h_retract h_dim_unit h_dim_iso h_additive
 end Theorem1531
 section Proposition1523
 variable (k : Type u) [Field k] (H : Type v) [Ring H] [Algebra k H] [Coalgebra k H]
@@ -348,7 +352,7 @@ public theorem Proposition_1_52_4
   [FiniteDimensional k H]
   [inst : Prop1524RepData k H C]
   {I : H}
-  {dc : DistinguishedCharacter k H I}
+  {dc : DistinguishedCharacter (R := k) I}
 -- given
   (hI : I ≠ 0) :
 -- imply
@@ -367,14 +371,14 @@ public theorem Proposition_1_52_4_unimodular_implies_char_eq_counit
   [Algebra k H]
   [Coalgebra k H]
   {I : H}
-  {dc : DistinguishedCharacter k H I}
+  {dc : DistinguishedCharacter (R := k) I}
 -- given
   (hI_ne : I ≠ 0)
-  (huni : IsUnimodularAlgebra k H) :
+  (huni : IsUnimodularAlgebra (R := k) (H := H)) :
 -- imply
   ∀ x : H, dc.χ x = Coalgebra.counit (R := k) x :=
 -- proof
-  distinguished_char_eq_counit_of_unimodular k H I dc hI_ne huni
+  distinguished_char_eq_counit_of_unimodular (dc := dc) hI_ne huni
 
 /--
 [Proposition_1_52_4_char_eq_counit_implies_right_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsCartanMatrix.lean)
@@ -387,13 +391,13 @@ public theorem Proposition_1_52_4_char_eq_counit_implies_right_integral
   [Algebra k H]
   [Coalgebra k H]
   {I : H}
-  {dc : DistinguishedCharacter k H I}
+  {dc : DistinguishedCharacter (R := k) I}
 -- given
   (hχε : ∀ x : H, dc.χ x = Coalgebra.counit (R := k) x) :
 -- imply
   IsRightIntegral k H I :=
 -- proof
-  left_integral_is_right_of_char_eq_counit k H I dc hχε
+  left_integral_is_right_of_char_eq_counit (dc := dc) hχε
 end Proposition1524
 section IntegralCointegralPairing
 open scoped TensorProduct
@@ -445,7 +449,7 @@ public theorem exists_idempotent_integral_of_semisimple
         _ = x * 0 := by rw [he0]
         _ = 0 := mul_zero x
     have : (L.linearProjOfIsCompl M hLM x : H) = x := by
-      simp [Submodule.linearProjOfIsCompl_apply_left hLM ⟨x, hx⟩]
+      exact congrArg Subtype.val (Submodule.linearProjOfIsCompl_apply_left hLM ⟨x, hx⟩)
     rw [show π x = (L.linearProjOfIsCompl M hLM x : H) from rfl] at hπx
     rw [this] at hπx; simp [hπx]
   have he_scalar : ∃ c : k, e = c • I₀ := by

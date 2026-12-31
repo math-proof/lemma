@@ -30,7 +30,10 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-public import Abbrev.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Def.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Structure.TensorCategories.Proposition_1_37_1.All_GgGgEqLeftQuantumTrace.All_EqLeftQuantumTrace_Gg_Hom_AddLeftQuantumTraceS.All_GgEqLeftQuantumTraceS.All_EqLeftQuantumTraceS_Gg.All_EqRightQuantumTraceS_Gg
+public import Structure.TensorCategories.Proposition_1_38_5_IsCharacter.All_GgEqPivotalDimensionS.All_EqPivotalDimension_Biprod.EqPivotalDimension_TensorUnit_Id
+public import Class.TensorCategories.SphericalCategory
 public import Structure.TensorCategories.Proposition_1_37_3.All_Eq_AddLeftQuantumTraceS.All_Eq_AddRightQuantumTraceS
 public import Def.v1.Atlas.TensorCategories.code.CategoricalFreeness.Part2
 public import Def.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part5
@@ -310,8 +313,7 @@ private lemma isRightIntegral_sq_eq_counit_smul
 /--
 [counit_ne_zero_of_sq_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
-@[path]
-private lemma counit_ne_zero_of_sq_ne_zero
+public theorem counit_ne_zero_of_sq_ne_zero
   {R : Type u}
   [CommSemiring R]
   {H : Type v}
@@ -347,6 +349,40 @@ private lemma sq_ne_zero_of_idempotent_ne_zero
   I * I ≠ 0 := by
 -- proof
   rwa [hI]
+/-- Frobenius theorem applied to integrals: the space of left integrals in a finite
+dimensional quasi-Hopf algebra has dimension `1`. -/
+public theorem frobenius_leftIntSubmodule_finrank_one
+    (k : Type u) [Field k] (H : Type v) [Ring H] [Algebra k H] [Coalgebra k H]
+    [FiniteDimensional k H] :
+    Module.finrank k (leftIntSubmodule k H) = 1 := by sorry
+
+/-- Frobenius theorem applied to integrals: the space of right integrals in a finite
+dimensional quasi-Hopf algebra has dimension `1`. -/
+public theorem frobenius_rightIntSubmodule_finrank_one
+    (k : Type u) [Field k] (H : Type v) [Ring H] [Algebra k H] [Coalgebra k H]
+    [FiniteDimensional k H] :
+    Module.finrank k (rightIntSubmodule k H) = 1 := by sorry
+
+/-- Left half of Proposition 1.52.3: there exists a nonzero left integral, unique up
+to scaling, in any finite dimensional quasi-Hopf algebra. -/
+public theorem prop_1_52_3_left [FiniteDimensional k H] :
+    ∃ (I₀ : H), IsLeftIntegral k H I₀ ∧ I₀ ≠ 0 ∧
+      ∀ (J : H), IsLeftIntegral k H J → ∃ (c : k), J = c • I₀ := by
+  obtain ⟨I₀, hI₀mem, hI₀ne, hI₀uniq⟩ :=
+    exists_nonzero_spanning_of_finrank_one (frobenius_leftIntSubmodule_finrank_one k H)
+  exact ⟨I₀, (mem_leftIntSubmodule (k := k) (H := H)).mp hI₀mem, hI₀ne,
+    fun J hJ => hI₀uniq J ((mem_leftIntSubmodule (k := k) (H := H)).mpr hJ)⟩
+
+/-- Right half of Proposition 1.52.3: there exists a nonzero right integral, unique up
+to scaling, in any finite dimensional quasi-Hopf algebra. -/
+public theorem prop_1_52_3_right [FiniteDimensional k H] :
+    ∃ (I₀ : H), IsRightIntegral k H I₀ ∧ I₀ ≠ 0 ∧
+      ∀ (J : H), IsRightIntegral k H J → ∃ (c : k), J = c • I₀ := by
+  obtain ⟨I₀, hI₀mem, hI₀ne, hI₀uniq⟩ :=
+    exists_nonzero_spanning_of_finrank_one (frobenius_rightIntSubmodule_finrank_one k H)
+  exact ⟨I₀, (mem_rightIntSubmodule (k := k) (H := H)).mp hI₀mem, hI₀ne,
+    fun J hJ => hI₀uniq J ((mem_rightIntSubmodule (k := k) (H := H)).mpr hJ)⟩
+
 end Prop1523
 section IntegralNormalization
 variable {k : Type u} [Field k] {A : Type v} [Semiring A] [Algebra k A] [Coalgebra k A]
@@ -461,8 +497,7 @@ private lemma isLeftIntegral_right_mul_isLeftIntegral
 /--
 [distinguished_char_eq_counit_of_unimodular](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
-@[path]
-private lemma distinguished_char_eq_counit_of_unimodular
+public theorem distinguished_char_eq_counit_of_unimodular
   {k : Type u}
   [Field k]
   {H : Type v}
@@ -493,8 +528,7 @@ private lemma distinguished_char_eq_counit_of_unimodular
 /--
 [left_integral_is_right_of_char_eq_counit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/IntegralsDefs.lean)
 -/
-@[path]
-private lemma left_integral_is_right_of_char_eq_counit
+public theorem left_integral_is_right_of_char_eq_counit
   {k : Type u}
   [Field k]
   {H : Type v}

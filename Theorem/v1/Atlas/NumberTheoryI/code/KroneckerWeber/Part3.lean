@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.NumberTheoryI.code.AdicCompletionAlgebra.Part2
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.NumberTheory.Cyclotomic.Basic
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
@@ -61,6 +62,7 @@ namespace KroneckerWeber
 section
 
 set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 1600000
 
 universe u_A₈c u_K₈c u_L₈c u_B₈c in
 
@@ -80,9 +82,11 @@ theorem isGalois_adicCompletion
     [IsFractionRing B L]
     [𝔮.asIdeal.LiesOver 𝔭.asIdeal]
     (hgal : IsGalois K L) :
-    letI := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+    letI instAlg : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+      exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
     IsGalois (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
-  letI := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+  letI : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+      exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
 
 
   haveI : (Valued.v : Valuation (𝔭.adicCompletion K)
@@ -99,8 +103,9 @@ theorem isGalois_adicCompletion
 
   haveI : ContinuousSMul (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
     apply continuousSMul_of_algebraMap
-    show Continuous (AdicCompletionAlgebra.adicCompletionMap K 𝔭 𝔮 h𝔮_over_𝔭)
-    exact UniformSpace.Completion.continuous_extension
+    show Continuous (AdicCompletionAlgebra.adicCompletionMap (L := L) K 𝔭 𝔮 h𝔮_over_𝔭)
+    exact UniformSpace.Completion.continuous_extension.comp
+      (HeightOneSpectrum.adicCompletion.continuous_toCompletion K 𝔭)
 
   haveI := isScalarTower_adicCompletion (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
 
@@ -132,21 +137,24 @@ theorem isGalois_adicCompletion
         (fun _ _ => mul_comm _ _)
     have h_surj_alg : Function.Surjective Φ_alg := h_surj
     rw [eq_top_iff]
-    intro x _
+    intro x hx
+    clear hx
     obtain ⟨y, rfl⟩ := h_surj_alg x
-    refine TensorProduct.induction_on y ?_ ?_ ?_
+    induction y using TensorProduct.induction_on
     · simp only [map_zero]; exact Subalgebra.zero_mem _
-    · intro k l
+    · rename_i k l
       show Φ_alg (k ⊗ₜ[K] l) ∈ Algebra.adjoin (𝔭.adicCompletion K)
           (Set.range (algebraMap L (𝔮.adicCompletion L)))
       simp only [Φ_alg, Algebra.TensorProduct.lift_tmul]
       exact Subalgebra.mul_mem _ (Subalgebra.algebraMap_mem _ k)
         (Algebra.subset_adjoin ⟨l, rfl⟩)
-    · exact fun a b ha hb => (map_add Φ_alg a b) ▸ Subalgebra.add_mem _ ha hb
+    · rename_i a b ha hb
+      rw [map_add]
+      exact Subalgebra.add_mem _ ha hb
 
 
   classical
-  obtain ⟨p, hsep, hsplit⟩ := (IsGalois.tfae.out 0 3).mp hgal
+  obtain ⟨p, hsep, hsplit⟩ := (IsGalois.tfae.out 1 4).mp hgal
   set_option maxHeartbeats 800000 in
   haveI : Polynomial.IsSplittingField (𝔭.adicCompletion K) (𝔮.adicCompletion L)
       (Polynomial.map (algebraMap K (𝔭.adicCompletion K)) p) := {
@@ -205,10 +213,12 @@ theorem adjoin_range_algebraMap_adicCompletion_eq_top
     (h𝔮_over_𝔭 : 𝔭.asIdeal ≤ Ideal.comap (algebraMap A B) 𝔮.asIdeal)
     [IsFractionRing B L]
     [𝔮.asIdeal.LiesOver 𝔭.asIdeal] :
-    letI := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+    letI instAlg : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+      exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
     Algebra.adjoin (𝔭.adicCompletion K)
       (Set.range (algebraMap L (𝔮.adicCompletion L))) = ⊤ := by
-  letI := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+  letI : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+      exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
 
   haveI : (Valued.v : Valuation (𝔭.adicCompletion K)
       (WithZero (Multiplicative ℤ))).RankOne :=
@@ -224,8 +234,9 @@ theorem adjoin_range_algebraMap_adicCompletion_eq_top
 
   haveI : ContinuousSMul (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
     apply continuousSMul_of_algebraMap
-    show Continuous (AdicCompletionAlgebra.adicCompletionMap K 𝔭 𝔮 h𝔮_over_𝔭)
-    exact UniformSpace.Completion.continuous_extension
+    show Continuous (AdicCompletionAlgebra.adicCompletionMap (L := L) K 𝔭 𝔮 h𝔮_over_𝔭)
+    exact UniformSpace.Completion.continuous_extension.comp
+      (HeightOneSpectrum.adicCompletion.continuous_toCompletion K 𝔭)
 
   haveI := isScalarTower_adicCompletion (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
 
@@ -292,12 +303,14 @@ theorem thm_11_23_part6_galois_implication
     [IsFractionRing B L]
     [𝔮.asIdeal.LiesOver 𝔭.asIdeal]
     (hgal : IsGalois K L) :
-    letI := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+    letI instAlg : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+      exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
     IsGalois (𝔭.adicCompletion K) (𝔮.adicCompletion L) ∧
     ∃ (φ : (𝔮.adicCompletion L ≃ₐ[𝔭.adicCompletion K] 𝔮.adicCompletion L) →*
           (L ≃ₐ[K] L)),
       Function.Injective φ := by
-  letI inst_alg := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+  letI inst_alg : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+      exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
 
 
   have hIsGalois : IsGalois (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
@@ -311,7 +324,7 @@ theorem thm_11_23_part6_galois_implication
       Function.Injective φ := by
 
     haveI h_sc : IsScalarTower K (𝔭.adicCompletion K) (𝔮.adicCompletion L) :=
-      isScalarTower_adicCompletion K 𝔭 𝔮 h𝔮_over_𝔭
+      isScalarTower_adicCompletion (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
     haveI h_sc2 : IsScalarTower K L (𝔮.adicCompletion L) := inferInstance
     have h_gen : Algebra.adjoin (𝔭.adicCompletion K)
         (Set.range (algebraMap L (𝔮.adicCompletion L))) = ⊤ := by
@@ -322,7 +335,7 @@ theorem thm_11_23_part6_galois_implication
       ⟨⟨fun σ => AlgEquiv.restrictScalars K σ, rfl⟩, fun _ _ => rfl⟩, ?_⟩
 
     intro σ τ hστ
-    simp only [MonoidHom.comp_apply, MonoidHom.coe_mk, OneHom.coe_mk] at hστ
+    simp only [MonoidHom.comp_apply, OneHom.coe_mk] at hστ
 
     have h_eq : ∀ y : L, σ (algebraMap L (𝔮.adicCompletion L) y) =
         τ (algebraMap L (𝔮.adicCompletion L) y) := by
@@ -334,12 +347,12 @@ theorem thm_11_23_part6_galois_implication
       congr 1
       exact AlgEquiv.ext_iff.mp hστ y
 
-    ext x
+    apply AlgEquiv.ext
+    intro x
     have h_alg : ∀ y ∈ Set.range (algebraMap L (𝔮.adicCompletion L)),
         (σ.toAlgHom : 𝔮.adicCompletion L →ₐ[𝔭.adicCompletion K] 𝔮.adicCompletion L) y =
         (τ.toAlgHom : 𝔮.adicCompletion L →ₐ[𝔭.adicCompletion K] 𝔮.adicCompletion L) y := by
       rintro _ ⟨y, rfl⟩
-      simp only [AlgEquiv.toAlgHom_eq_coe]
       exact h_eq y
     exact AlgHom.ext_iff.mp (AlgHom.ext_of_adjoin_eq_top h_gen h_alg) x
   exact ⟨hIsGalois, hInj⟩

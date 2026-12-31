@@ -13,6 +13,7 @@ import Instance.CoeDep.FunctionFin.Type.FunctionFin
 import Lemma.Vector.GetAppend.eq.Ite_Get
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.SoftmaxAdd.eq.Softmax
+import Lemma.Vector.SoftmaxSub.eq.Softmax
 import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice
 open Matrix Hyperreal Finset List Vector
 open scoped Matrix
@@ -45,7 +46,7 @@ private lemma main
     rw [LengthSlice.eq.SubMin]
     omega
   have : Fact (r + (n - r) = n) := ⟨Nat.add_sub_of_le d[(0 : Fin m)].isLt⟩
-  ((A : ℝ* ^ (n × m)) + (([i < n] [j < m] Bool.toNat (d[j] < i) : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × m)) - ((𝟙[n, m] : ℝ* ^ (n × m)) - ([i < n] [j < m] (d[j] < i : Bool).toNat : ℝ* ^ (n × m))) * ∞).softmax ≈
     (↑(Matrix.vstack
       (A[:r] : ℝ ^ (r × m)).softmax
       ([i < n - r] ((A[i + r]'(by omega))[:({j : Fin m | (d[j] : ℕ) < i + r} : Finset _).card].softmax ++ (0 : Fin (m - ({j : Fin m | (d[j] : ℕ) < i + r} : Finset _).card) → ℝ) : Fin m → ℝ)) :
@@ -77,20 +78,11 @@ private lemma main
       apply Fin.ext
       exact Nat.sub_add_cancel (by omega : r ≤ i.val)
   let Ξ : Bool ^ (n × m) := [i < n] [j < m] (d[j] < i)
-  let B : Bool ^ (n × m) := [_ < n] [k < m] decide (d[k] < i ∨ i ≤ d[(0 : Fin m)])
+  let B : Bool ^ (n × m) := [_ < n] [j < m] decide (d[j] < i ∨ i ≤ d[(0 : Fin m)])
   have hb : ∀ r : Fin n, ∃ k : Fin m, B[r][k] := by
     exact fun _ => ⟨0, decide_eq_true (lt_or_ge d[(0 : Fin m)] i)⟩
   have hs := XEqSoftmaxSub_Mul_InftyDiv_TSum₁.All_Any_Get A hb i j
-  have hbr :
-    ((A : ℝ* ^ (n × m)) - ((𝟙[n, m] : ℝ* ^ (n × m)) - (B : ℝ* ^ (n × m))) * ∞) =
-      ((A : ℝ* ^ (n × m)) + ((B : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) * ∞) := by
-    ext i j
-    change (A : ℝ* ^ (n × m)) i j - ((𝟙[n, m] : ℝ* ^ (n × m)) - (B : ℝ* ^ (n × m))) i j * ∞ =
-      (A : ℝ* ^ (n × m)) i j + ((B : ℝ* ^ (n × m)) - (𝟙[n, m] : ℝ* ^ (n × m))) i j * ∞
-    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
-    ring
-  rw [hbr] at hs
-  let S := fun b : Fin m → Bool => (fun k => (A i k : ℝ*) + (((b k).toNat : ℝ*) - ↑(1 : ℕ)) * ∞).softmax
+  let S := fun b : Fin m → Bool => (fun k => (A i k : ℝ*) - (↑(1 : ℕ) - ((b k).toNat : ℝ*)) * ∞).softmax
   let E := fun b : Fin m → Bool => fun k => A.exp i k * ((b k).toNat : ℝ)
   change S (B i) j ≈ ↑(E (B i) j / (E (B i)).sum) at hs
   refine Eq.mpr (congrArg (fun x : ℝ => S (Ξ i) j ≈ ↑x) hsplit) ?_
@@ -105,9 +97,9 @@ private lemma main
     rw [hΞ, ite_eq_left hi]
     rw [hB] at hs
     simp only [S, E, Bool.toNat_true, Bool.toNat_false, Nat.cast_zero, Nat.cast_one, sub_self,
-      MulZeroClass.zero_mul, _root_.add_zero, _root_.mul_one] at hs ⊢
-    change ((fun k => (A i k : ℝ*)) + (0 - 1 : ℝ*) * ∞).softmax j ≈ _
-    rwa [SoftmaxAdd.eq.Softmax.fun (fun k => (A i k : ℝ*)) ((0 - 1) * ∞)]
+      sub_zero, one_mul, MulZeroClass.zero_mul, _root_.mul_one] at hs ⊢
+    change ((fun k => (A i k : ℝ*)) - (∞ : ℝ*)).softmax j ≈ _
+    rwa [SoftmaxSub.eq.Softmax.fun (fun k => (A i k : ℝ*)) ∞]
   else
     have hB : B i = Ξ i := by
       funext k
@@ -163,4 +155,4 @@ private lemma main
 
 
 -- created on 2022-04-26
--- updated on 2026-12-25
+-- updated on 2027-01-01

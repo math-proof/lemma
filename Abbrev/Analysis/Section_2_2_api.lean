@@ -26,14 +26,14 @@ public import Lemma.Nat.GtIffLt
 public import Lemma.Nat.Le.of.Lt_Nat_le_of_lt
 public import Lemma.Nat.Le.is.LtOrEq
 public import Lemma.Nat.Le_Nat_le_refl
-public import Lemma.Nat.Le.of.Le.Le_Nat_le_trans
+public import Lemma.Nat.Le.Le.Le
 public import Lemma.Nat.Ge.is.Add.ge.Add
 public import Lemma.Nat.Le.is.Add.le.Add
 public import Lemma.Nat.IffLeLeAdd
 public import Lemma.Nat.Ne_Nat_ne_of_lt
 public import Lemma.Nat.Ne_Nat_ne_of_gt
 public import Lemma.Nat.False_Nat_not_lt_of_gt
-public import Lemma.Nat.False.of.Lt
+public import Lemma.Nat.False.Lt
 public import Lemma.Nat.Lt.of.Lt.Le_Nat_lt_of_le_of_lt
 
 @[expose] public section
@@ -79,7 +79,7 @@ abbrev Nat.le_iff_lt_or_eq (n m : Nat) : n ≤ m ↔ n < m ∨ n = m := @_root_.
 
 @[refl] abbrev Nat.le_refl (a : Nat) : a ≤ a := @_root_.Nat.Le_Nat_le_refl a
 
-abbrev Nat.le_trans {a b c : Nat} (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := _root_.Nat.Le.of.Le.Le_Nat_le_trans hab hbc
+abbrev Nat.le_trans {a b c : Nat} (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := _root_.Nat.Le.Le.Le hab hbc
 
 abbrev Nat.add_ge_add_left (a b c : Nat) : a ≥ b ↔ c + a ≥ c + b := @_root_.Nat.Ge.is.Add.ge.Add a b c
 
@@ -93,7 +93,7 @@ abbrev Nat.ne_of_gt (a b : Nat) : a > b → a ≠ b := @_root_.Nat.Ne_Nat_ne_of_
 
 abbrev Nat.not_lt_of_gt (a b : Nat) : a < b ∧ a > b → False := @_root_.Nat.False_Nat_not_lt_of_gt a b
 
-abbrev Nat.not_lt_self {a : Nat} (h : a < a) : False := _root_.Nat.False.of.Lt h
+abbrev Nat.not_lt_self {a : Nat} (h : a < a) : False := _root_.Nat.False.Lt h
 
 abbrev Nat.lt_of_le_of_lt {a b c : Nat} (hab : a ≤ b) (hbc : b < c) : a < c :=
   _root_.Nat.Lt.of.Lt.Le_Nat_lt_of_le_of_lt hab hbc

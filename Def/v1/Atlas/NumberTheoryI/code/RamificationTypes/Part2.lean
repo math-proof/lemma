@@ -68,7 +68,7 @@ noncomputable def ramIdx_sub
     (E : IntermediateField K L) : ℕ := by
   haveI : IsDiscreteValuationRing ↥(integralClosure A ↥E) :=
     AKLB_intClE_isDVR A K L E
-  exact (IsLocalRing.maximalIdeal A).ramificationIdx
+  exact (IsLocalRing.maximalIdeal A).ramificationIdx'
     (IsLocalRing.maximalIdeal ↥(integralClosure A ↥E))
 
 noncomputable def ramIdx_over
@@ -88,7 +88,7 @@ noncomputable def ramIdx_over
     AKLB_intClE_isDVR A K L E
   letI : Algebra ↥(integralClosure A ↥E) B :=
     (intClE_to_B_algHom A B E).toAlgebra
-  exact (IsLocalRing.maximalIdeal ↥(integralClosure A ↥E)).ramificationIdx
+  exact (IsLocalRing.maximalIdeal ↥(integralClosure A ↥E)).ramificationIdx'
     (IsLocalRing.maximalIdeal B)
 
 end RamificationTransitivity

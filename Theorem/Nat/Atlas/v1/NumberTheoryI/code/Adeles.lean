@@ -2,8 +2,11 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part10
+import all Def.v1.Atlas.NumberTheoryI.code.Adeles
+import all Def.Adeles.Real.AdeleRing
 open NumberField IsDedekindDomain NumberField.Adeles
 open scoped TensorProduct
+open scoped RestrictedProduct
 open Filter Set Topology
 open NumberField.InfiniteAdeleRing NumberField.InfinitePlace.Completion NumberField.mixedEmbedding NumberField.InfinitePlace in
 
@@ -12,10 +15,61 @@ public section
 
 namespace NumberField.Adeles
 
+open scoped Classical in
+noncomputable def coveringBound (K : Type*) [Field K] [NumberField K] : ℝ :=
+  max 1 (∑ i, ‖mixedEmbedding.latticeBasis K i‖)
+
+private lemma norm_algebraMap_two {K : Type*} [Field K] (w : InfinitePlace K) :
+    ‖(algebraMap K w.Completion (2 : K))‖ = 2 := by
+  change ‖(↑((WithAbs.equiv w.1).symm (2 : K)) : UniformSpace.Completion (WithAbs w.1))‖ = _
+  rw [UniformSpace.Completion.norm_coe]
+  rw [WithAbs.norm_eq_apply_ofAbs]
+  exact w.map_natCast 2
+
+private noncomputable instance infinitePlaceCompletion_nontriviallyNormedField
+    {K : Type*} [Field K] (w : InfinitePlace K) : NontriviallyNormedField w.Completion := by
+  apply NontriviallyNormedField.ofNormNeOne
+  refine ⟨(algebraMap K w.Completion (2 : K)), ?_, ?_⟩
+  · intro h
+    have hnorm := congrArg norm h
+    simp only [norm_zero] at hnorm
+    rw [norm_algebraMap_two] at hnorm
+    norm_num at hnorm
+  · intro h
+    have hnorm := congrArg norm h
+    simp only [norm_one] at hnorm
+    rw [norm_algebraMap_two] at hnorm
+    norm_num at hnorm
+
+private noncomputable instance infinitePlaceCompletion_properSpace
+    {K : Type*} [Field K] (w : InfinitePlace K) : ProperSpace w.Completion := by
+  letI := infinitePlaceCompletion_nontriviallyNormedField w
+  exact ProperSpace.of_nontriviallyNormedField_of_weaklyLocallyCompactSpace _
+
+private lemma adicCompletion_residueField_finite {K : Type*} [Field K] [NumberField K]
+    (v : HeightOneSpectrum (𝓞 K)) :
+    Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) := by
+  haveI : Finite (𝓞 K ⧸ v.asIdeal) := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
+  exact Finite.of_equiv (𝓞 K ⧸ v.asIdeal)
+    (KroneckerWeber.completion_residueFieldEquiv (𝓞 K) K v).symm.toEquiv
+
+private noncomputable instance adicCompletion_compactSpace_integer
+    {K : Type*} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
+    CompactSpace (Valued.integer (v.adicCompletion K)) := by
+  letI := Valued.toNontriviallyNormedField (v.adicCompletion K) (WithZero (Multiplicative ℤ))
+  rw [Valued.integer.compactSpace_iff_completeSpace_and_isDiscreteValuationRing_and_finite_residueField]
+  exact ⟨(Valued.isClosed_integer _).completeSpace_coe,
+    inferInstanceAs (IsDiscreteValuationRing (v.adicCompletionIntegers K)),
+    adicCompletion_residueField_finite v⟩
+
+private noncomputable instance (priority := 10) adeleRingAlgebraOfAlgebra
+    {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] :
+    Algebra K (AdeleRing (𝓞 L) L) :=
+  ((algebraMap L (AdeleRing (𝓞 L) L)).comp (algebraMap K L)).toAlgebra
+
 /--
 [placeNorm_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem placeNorm_mul
   [Field K]
   [NumberField K]
@@ -35,7 +89,6 @@ namespace NumberField.Adeles
 /--
 [placeNorm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem placeNorm_nonneg
   [Field K]
   [NumberField K]
@@ -55,7 +108,6 @@ namespace NumberField.Adeles
 /--
 [placeNorm_eq_placeNormAdele_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem placeNorm_eq_placeNormAdele_algebraMap
   [Field K]
   [NumberField K]
@@ -87,7 +139,6 @@ namespace NumberField.Adeles
 /--
 [restrictedProduct_topology_eq_iSup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem restrictedProduct_topology_eq_iSup
   [Field K]
   [NumberField K]
@@ -107,7 +158,6 @@ namespace NumberField.Adeles
 /--
 [restrictedProduct_inclusion_isEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem restrictedProduct_inclusion_isEmbedding
   [Field K]
   [NumberField K]
@@ -130,7 +180,6 @@ namespace NumberField.Adeles
 /--
 [restrictedProduct_inclusion_isOpenEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem restrictedProduct_inclusion_isOpenEmbedding
   [Field K]
   [NumberField K]
@@ -153,7 +202,6 @@ namespace NumberField.Adeles
 /--
 [restrictedProduct_continuous_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem restrictedProduct_continuous_iff
   [Field K]
   [NumberField K]
@@ -175,7 +223,6 @@ namespace NumberField.Adeles
 /--
 [finiteAdeleRing_topology_eq_iSup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem finiteAdeleRing_topology_eq_iSup
   [Field K]
   [NumberField K] :
@@ -191,7 +238,6 @@ namespace NumberField.Adeles
 /--
 [finiteAdeleRing_inclusion_isOpenEmbedding](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem finiteAdeleRing_inclusion_isOpenEmbedding
   [Field K]
   [NumberField K]
@@ -202,7 +248,7 @@ theorem finiteAdeleRing_inclusion_isOpenEmbedding
   Topology.IsOpenEmbedding (RestrictedProduct.inclusion (fun v : HeightOneSpectrum (𝓞 K) => v.adicCompletion K) (fun v => ↑(v.adicCompletionIntegers K)) hS) :=
 -- proof
   RestrictedProduct.isOpenEmbedding_inclusion_principal
-    (fun v => by convert Valued.isOpen_integer (v.adicCompletion K) using 1) hS
+    (fun v => Valued.isOpen_valuationSubring (v.adicCompletion K)) hS
 
 end NumberField.Adeles
 
@@ -211,7 +257,6 @@ namespace NumberField.Adeles
 /--
 [diag_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem diag_injective
   [Field K]
   [NumberField K] :
@@ -227,7 +272,6 @@ namespace NumberField.Adeles
 /--
 [eq_zero_of_integral_and_inf_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem eq_zero_of_integral_and_inf_lt_one
   [Field K]
   [NumberField K]
@@ -245,12 +289,12 @@ theorem eq_zero_of_integral_and_inf_lt_one
     rw [(Finset.mul_prod_erase Finset.univ
       (fun w : InfinitePlace K => w (algebraMap (𝓞 K) K k) ^ w.mult)
       (Finset.mem_univ w₀)).symm]
-    calc _ ≤ (w₀ (algebraMap (𝓞 K) K k) ^ w₀.mult) * 1 := by
-      apply mul_le_mul_of_nonneg_left
-      · apply Finset.prod_le_one
-        · intro w _; exact pow_nonneg (w.1.nonneg _) _
-        · intro w _; exact pow_le_one₀ (w.1.nonneg _) (le_of_lt (hinf w))
-      · exact le_of_lt (pow_pos (w₀.1.pos hk) _)
+    calc
+      _ ≤ (w₀ (algebraMap (𝓞 K) K k) ^ w₀.mult) * 1 := by
+        apply mul_le_mul_of_nonneg_left
+        · exact Finset.prod_le_one₀ (fun w _ => pow_nonneg (w.1.nonneg _) _)
+            (fun w _ => pow_le_one₀ (w.1.nonneg _) (le_of_lt (hinf w)))
+        · exact le_of_lt (pow_pos (w₀.1.pos hk) _)
       _ = w₀ (algebraMap (𝓞 K) K k) ^ w₀.mult := mul_one _
       _ < 1 := pow_lt_one₀ (w₀.1.nonneg _) (hinf w₀) w₀.mult_pos.ne'
   have h_prod := InfinitePlace.prod_eq_abs_norm (algebraMap (𝓞 K) K k)
@@ -278,7 +322,6 @@ namespace NumberField.Adeles
 /--
 [mem_ringOfIntegers_of_finiteAdele_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem mem_ringOfIntegers_of_finiteAdele_integral
   [Field K]
   [NumberField K]
@@ -292,10 +335,8 @@ theorem mem_ringOfIntegers_of_finiteAdele_integral
   intro v
   obtain ⟨a, ha⟩ := h
   suffices Valued.v (algebraMap K (v.adicCompletion K) x) ≤ 1 by
-    rwa [show Valued.v (algebraMap K (v.adicCompletion K) x) = v.valuation K x from by
-      rw [v.valuedAdicCompletion_def K]
-      show Valued.extensionValuation ((x : v.adicCompletion K)) = _
-      rw [Valued.extensionValuation_apply_coe]; rfl] at this
+    change Valued.v (x : v.adicCompletion K) ≤ 1 at this
+    rwa [v.valuedAdicCompletion_eq_valuation' x] at this
   change Valued.v ((algebraMap K (FiniteAdeleRing (𝓞 K) K) x).val v) ≤ 1
   rw [show (algebraMap K (FiniteAdeleRing (𝓞 K) K) x).val v =
     (RestrictedProduct.structureMap _ _ _ a).val v from
@@ -309,12 +350,11 @@ namespace NumberField.Adeles
 /--
 [principalAdeles_discrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem principalAdeles_discrete
   [Field K]
   [NumberField K] :
 -- imply
-  DiscreteTopology (principalSubgroup (K := K)) := by
+  DiscreteTopology (AdeleRing.principalSubgroup (𝓞 K) K) := by
 -- proof
   rw [discreteTopology_iff_isOpen_singleton_zero, isOpen_induced_iff]
   let U_inf := {f : InfiniteAdeleRing K | ∀ w, ‖f w‖ < 1}
@@ -334,7 +374,7 @@ theorem principalAdeles_discrete
         isOpen_lt (continuous_norm.comp (continuous_apply w)) continuous_const)
     ·
       exact (RestrictedProduct.isOpenEmbedding_structureMap
-        (fun v => by convert Valued.isOpen_integer (v.adicCompletion K) using 1)).isOpen_range
+        (fun v => Valued.isOpen_valuationSubring (v.adicCompletion K))).isOpen_range
   ·
     ext ⟨a, ha⟩
     simp only [Set.mem_preimage, Set.mem_singleton_iff, AddSubgroup.mk_eq_zero]
@@ -358,7 +398,7 @@ theorem principalAdeles_discrete
           rw [show algebraMap K w.Completion x =
             (↑((WithAbs.equiv w.1).symm x) : w.Completion) from rfl]
           rw [InfinitePlace.Completion.norm_coe]; simp] at hw
-      have hk0 := eq_zero_of_integral_and_inf_lt_one k hinf
+      have hk0 := eq_zero_of_integral_and_inf_lt_one (k := k) hinf
       rw [← hx, ← hk, hk0, map_zero, map_zero]
     ·
       intro h0; subst h0
@@ -372,7 +412,6 @@ namespace NumberField.Adeles
 /--
 [isCompact_finiteAdeleRing_integralSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem isCompact_finiteAdeleRing_integralSet
   [Field K]
   [NumberField K] :
@@ -392,7 +431,9 @@ theorem isCompact_finiteAdeleRing_integralSet
   rw [heq]
   haveI : ∀ v : HeightOneSpectrum (𝓞 K),
     CompactSpace ↑(v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
-    intro v; change CompactSpace (Valued.integer (v.adicCompletion K)); infer_instance
+    intro v
+    change CompactSpace (Valued.integer (v.adicCompletion K))
+    infer_instance
   exact isCompact_range RestrictedProduct.isEmbedding_structureMap.continuous
 
 end NumberField.Adeles
@@ -402,7 +443,6 @@ namespace NumberField.Adeles
 /--
 [adeles_integral_set_compact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem adeles_integral_set_compact
   [Field K]
   [NumberField K] :
@@ -420,7 +460,6 @@ namespace NumberField.Adeles
 /--
 [valued_algebraMap_eq_valuation_crt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem valued_algebraMap_eq_valuation_crt
   [Field K]
   [NumberField K]
@@ -442,7 +481,6 @@ namespace NumberField.Adeles
 /--
 [algebraMap_div_mem_adicCompletionIntegers_crt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem algebraMap_div_mem_adicCompletionIntegers_crt
   [Field K]
   [NumberField K]
@@ -467,7 +505,6 @@ namespace NumberField.Adeles
 /--
 [intValuation_le_exp_of_mem_pow_crt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem intValuation_le_exp_of_mem_pow_crt
   [Field K]
   [NumberField K]
@@ -491,7 +528,6 @@ namespace NumberField.Adeles
 /--
 [intValuation_le_of_mem_pow_ge_crt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem intValuation_le_of_mem_pow_ge_crt
   [Field K]
   [NumberField K]
@@ -513,7 +549,7 @@ theorem intValuation_le_of_mem_pow_ge_crt
     rw [← WithZero.exp_log hne] at h1
     rwa [← WithZero.exp_zero, WithZero.exp_le_exp] at h1
   calc v.intValuation r
-    ≤ WithZero.exp (-↑n) := intValuation_le_exp_of_mem_pow_crt v r n hr
+    ≤ WithZero.exp (-↑n) := intValuation_le_exp_of_mem_pow_crt (v := v) (r := r) (n := n) hr
     _ ≤ WithZero.exp (-↑((-WithZero.log (v.intValuation d)).toNat)) := by
       rw [WithZero.exp_le_exp]; omega
     _ = v.intValuation d := by
@@ -527,7 +563,6 @@ namespace NumberField.Adeles
 /--
 [exists_integral_approx_at_place](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem exists_integral_approx_at_place
   [Field K]
   [NumberField K]
@@ -554,10 +589,7 @@ namespace NumberField.Adeles
 /--
 [crt_finite_places_covering](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem crt_finite_places_covering
-  [Field K]
-  [NumberField K]
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -572,7 +604,7 @@ theorem crt_finite_places_covering
   have hdense : ∀ v : HeightOneSpectrum (𝓞 K), ∃ c : K,
     (a v - algebraMap K (v.adicCompletion K) c) ∈
       (v.adicCompletionIntegers K : Set (v.adicCompletion K)) :=
-    fun v => exists_integral_approx_at_place v (a v)
+    fun v => exists_integral_approx_at_place (v := v) (x := a v)
   choose c_all hc_all using hdense
   obtain ⟨⟨d, hd_mem⟩, hd⟩ := IsLocalization.exist_integer_multiples_of_finset
     (nonZeroDivisors (𝓞 K)) (S.image c_all)
@@ -613,15 +645,17 @@ theorem crt_finite_places_covering
       rw [show hn_exists' v hv_in_S - y = -(y - hn_exists' v hv_in_S) from by ring]
       exact neg_mem hy_v
     have hval_le : v.intValuation (hn_exists' v hv_in_S - y) ≤ v.intValuation d :=
-      intValuation_le_of_mem_pow_ge_crt v (hn_exists' v hv_in_S - y) d hd_ne (e v) le_rfl hmem_neg
+      intValuation_le_of_mem_pow_ge_crt (v := v) (r := hn_exists' v hv_in_S - y) (d := d)
+        (n := e v) hd_ne le_rfl hmem_neg
     have hdiv_mem : algebraMap K (v.adicCompletion K)
       ((hn_exists' v hv_in_S - y : 𝓞 K) / (d : K)) ∈
       (v.adicCompletionIntegers K : Set (v.adicCompletion K)) :=
-      algebraMap_div_mem_adicCompletionIntegers_crt v _ d hval_le
+      algebraMap_div_mem_adicCompletionIntegers_crt (v := v) (r := _) (d := d) hval_le
     have hc_v_eq : c_all v = (hn_exists' v hv_in_S : K) / (d : K) := by
       have := hn_spec v hv_in_S
       rw [Algebra.smul_def] at this
-      rwa [eq_div_iff hd_K_ne, mul_comm]
+      rw [eq_div_iff hd_K_ne, mul_comm]
+      exact this.symm
     rw [show (y : K) / (d : K) = c_all v + ((y : K) - (hn_exists' v hv_in_S : K)) / (d : K) from by
       rw [hc_v_eq]; field_simp; ring]
     rw [show a v - algebraMap K (v.adicCompletion K)
@@ -653,12 +687,12 @@ theorem crt_finite_places_covering
       have htarget : target ⟨v, hv_ST⟩ = 0 := dif_neg hv_in_S
       rw [htarget] at hy_v
       simp only [sub_zero] at hy_v
-      exact algebraMap_div_mem_adicCompletionIntegers_crt v y d
-        (intValuation_le_of_mem_pow_ge_crt v y d hd_ne (e v) le_rfl hy_v)
+      exact algebraMap_div_mem_adicCompletionIntegers_crt (v := v) (r := y) (d := d)
+        (intValuation_le_of_mem_pow_ge_crt (v := v) (r := y) (d := d) (n := e v) hd_ne le_rfl hy_v)
     ·
       have hval_d : v.intValuation d = 1 :=
         HeightOneSpectrum.intValuation_eq_one_iff.mpr hv_d
-      exact algebraMap_div_mem_adicCompletionIntegers_crt v y d
+      exact algebraMap_div_mem_adicCompletionIntegers_crt (v := v) (r := y) (d := d)
         (by rw [hval_d]; exact v.intValuation_le_one y)
 
 end NumberField.Adeles
@@ -668,10 +702,7 @@ namespace NumberField.Adeles
 /--
 [one_le_coveringBound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem one_le_coveringBound
-  [Field K]
-  [NumberField K]
   {K : Type*}
   [Field K]
   [NumberField K] :
@@ -687,17 +718,14 @@ namespace NumberField.Adeles
 /--
 [coveringBound_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem coveringBound_pos
-  [Field K]
-  [NumberField K]
   {K : Type*}
   [Field K]
   [NumberField K] :
 -- imply
   0 < coveringBound K :=
 -- proof
-  lt_of_lt_of_le one_pos (one_le_coveringBound K)
+  lt_of_lt_of_le one_pos (one_le_coveringBound (K := K))
 
 end NumberField.Adeles
 
@@ -706,17 +734,14 @@ namespace NumberField.Adeles
 /--
 [coveringBound_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem coveringBound_ne_zero
-  [Field K]
-  [NumberField K]
   {K : Type*}
   [Field K]
   [NumberField K] :
 -- imply
   coveringBound K ≠ 0 :=
 -- proof
-  ne_of_gt (coveringBound_pos K)
+  ne_of_gt (coveringBound_pos (K := K))
 
 end NumberField.Adeles
 
@@ -725,20 +750,14 @@ namespace NumberField.Adeles
 /--
 [coveringBound_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem coveringBound_nonneg
-  [Field K]
-  [NumberField K]
   {K : Type*}
   [Field K]
   [NumberField K] :
 -- imply
   0 ≤ coveringBound K :=
 -- proof
-  le_of_lt (coveringBound_pos K)
-open scoped Classical in
-open NumberField.InfiniteAdeleRing NumberField.InfinitePlace.Completion
-  NumberField.mixedEmbedding NumberField.InfinitePlace in
+  le_of_lt (coveringBound_pos (K := K))
 
 end NumberField.Adeles
 
@@ -747,10 +766,7 @@ namespace NumberField.Adeles
 /--
 [lattice_covering_infinite_places](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem lattice_covering_infinite_places
-  [Field K]
-  [NumberField K]
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -759,6 +775,7 @@ theorem lattice_covering_infinite_places
 -- imply
   ∃ r : 𝓞 K, ∀ w : InfinitePlace K, ‖f w - algebraMap K w.Completion (c₁ + algebraMap (𝓞 K) K r)‖ ≤ coveringBound K := by
 -- proof
+  classical
   set g := ringEquiv_mixedSpace K (f - algebraMap K _ c₁) with hg_def
   set fl := ZSpan.floor (latticeBasis K) g
   have fl_mem : (fl : mixedSpace K) ∈
@@ -808,7 +825,6 @@ namespace NumberField.Adeles
 /--
 [crt_covering](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem crt_covering
   [Field K]
   [NumberField K]
@@ -817,8 +833,8 @@ theorem crt_covering
 -- imply
   ∃ c : K, (∀ w : InfinitePlace K, ‖a.1 w - algebraMap K w.Completion c‖ ≤ coveringBound K) ∧ (∀ v : HeightOneSpectrum (𝓞 K), (a.2 v - algebraMap K (v.adicCompletion K) c) ∈ (v.adicCompletionIntegers K : Set (v.adicCompletion K))) := by
 -- proof
-  obtain ⟨c₁, hfin₁⟩ := crt_finite_places_covering K a.2
-  obtain ⟨r, hinf⟩ := lattice_covering_infinite_places K a.1 c₁
+  obtain ⟨c₁, hfin₁⟩ := crt_finite_places_covering (a := a.2)
+  obtain ⟨r, hinf⟩ := lattice_covering_infinite_places (f := a.1) (c₁ := c₁)
   refine ⟨c₁ + algebraMap (𝓞 K) K r, hinf, fun v => ?_⟩
   rw [map_add]
   have h1 : a.2 v - algebraMap K (v.adicCompletion K) c₁ ∈
@@ -841,7 +857,6 @@ namespace NumberField.Adeles
 /--
 [adeles_compact_fundamental_domain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem adeles_compact_fundamental_domain
   [Field K]
   [NumberField K] :
@@ -870,16 +885,15 @@ namespace NumberField.Adeles
 /--
 [principalAdeles_cocompact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem principalAdeles_cocompact
   [Field K]
   [NumberField K] :
 -- imply
-  CompactSpace ((adeleRing (K := K)) ⧸ (principalSubgroup (K := K))) := by
+  CompactSpace ((adeleRing (K := K)) ⧸ (AdeleRing.principalSubgroup (𝓞 K) K)) := by
 -- proof
   obtain ⟨W, hW_compact, hW_surj⟩ := adeles_compact_fundamental_domain (K := K)
   rw [← isCompact_univ_iff]
-  have himg : Set.univ = (QuotientAddGroup.mk (s := principalSubgroup (K := K))) '' W := by
+  have himg : Set.univ = (QuotientAddGroup.mk (s := AdeleRing.principalSubgroup (𝓞 K) K)) '' W := by
     ext q
     simp only [Set.mem_univ, true_iff, Set.mem_image]
     obtain ⟨a, rfl⟩ := Quotient.mk_surjective q
@@ -898,7 +912,6 @@ namespace NumberField.Adeles
 /--
 [adeleRing_algebra_base_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem adeleRing_algebra_base_algebraMap
   [Field K]
   [NumberField K]
@@ -918,7 +931,6 @@ namespace NumberField.Adeles
 /--
 [mem_adicCompletionIntegers_iff_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem mem_adicCompletionIntegers_iff_norm_le_one
   [Field K]
   [NumberField K]
@@ -938,7 +950,6 @@ namespace NumberField.Adeles
 /--
 [exists_strategic_adele](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem exists_strategic_adele
   [Field K]
   [NumberField K]
@@ -982,7 +993,8 @@ theorem exists_strategic_adele
     have hP_fin_pos : 0 < P_fin := by
       apply Finset.prod_pos
       intro vi hvi
-      simp only [S_fin, Finset.mem_preimage] at hvi
+      change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hvi
+      rw [Finset.mem_preimage] at hvi
       simp only [s_fn, dif_pos hvi]
       letI := Valued.toNontriviallyNormedField (vi.adicCompletion K)
         (WithZero (Multiplicative ℤ))
@@ -1009,14 +1021,18 @@ theorem exists_strategic_adele
       · exact (S_fin.finite_toSet).union (Set.finite_singleton vi_w)
       · intro vi hvi
         simp only [Set.mem_setOf_eq] at hvi
-        by_contra h_not
-        simp only [Set.mem_union, Finset.mem_coe, S_fin, Finset.mem_preimage,
-          Set.mem_singleton_iff] at h_not
-        push Not at h_not
-        have h1 : ¬ Place.finite vi ∈ S := h_not.1
-        have h2 : ¬ vi = vi_w := h_not.2
-        simp only [fin_fn, dif_neg h1, dif_neg h2] at hvi
-        exact hvi ((vi.adicCompletionIntegers K).one_mem')
+        rw [Finset.mem_coe, Finset.mem_union]
+        by_cases hS : Place.finite vi ∈ S
+        · left
+          change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+          rw [Finset.mem_preimage]
+          exact hS
+        · by_cases hw' : vi = vi_w
+          · right
+            simp [hw']
+          · exfalso
+            simp only [fin_fn, dif_neg hS, dif_neg hw'] at hvi
+            exact hvi ((vi.adicCompletionIntegers K).one_mem')
     let z : adeleRing (K := K) := (inf_fn, RestrictedProduct.mk fin_fn fin_mem)
     refine ⟨z, ?_, ?_, ?_, ?_⟩
     ·
@@ -1027,19 +1043,25 @@ theorem exists_strategic_adele
       have hsupp : Function.mulSupport g ⊆ ↑(S_fin ∪ {vi_w}) := by
         intro vi hvi
         simp only [Function.mulSupport, Set.mem_setOf_eq] at hvi
-        simp only [Finset.coe_union, Finset.coe_singleton, Set.mem_union, Finset.mem_coe,
-          S_fin, Finset.mem_preimage, Set.mem_singleton_iff]
-        by_contra h_not
-        push Not at h_not
-        have h1 : ¬ Place.finite vi ∈ S := h_not.1
-        have h2 : ¬ vi = vi_w := h_not.2
-        simp only [g, fin_fn, dif_neg h1, dif_neg h2, norm_one] at hvi
-        exact hvi rfl
+        rw [Finset.mem_coe, Finset.mem_union]
+        by_cases hS : Place.finite vi ∈ S
+        · left
+          change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+          rw [Finset.mem_preimage]
+          exact hS
+        · right
+          have hw' : vi = vi_w := by
+            by_contra hne
+            simp only [g, fin_fn, dif_neg hS, dif_neg hne, norm_one] at hvi
+            exact hvi rfl
+          simp [hw']
       have hfin_eq : ∏ᶠ vi, g vi = ∏ vi ∈ S_fin ∪ {vi_w}, g vi :=
         finprod_eq_prod_of_mulSupport_subset g hsupp
       have hvi_w_notin : vi_w ∉ S_fin := by
-        simp only [S_fin, Finset.mem_preimage]
-        exact hw
+        intro hmem
+        change vi_w ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hmem
+        rw [Finset.mem_preimage] at hmem
+        exact hw hmem
       have hsplit : ∏ vi ∈ S_fin ∪ {vi_w}, g vi =
         (∏ vi ∈ S_fin, g vi) * (∏ vi ∈ ({vi_w} : Finset _), g vi) :=
         Finset.prod_union (Finset.disjoint_singleton_right.mpr hvi_w_notin)
@@ -1048,7 +1070,8 @@ theorem exists_strategic_adele
       have hS_prod : ∏ vi ∈ S_fin, g vi = P_fin := by
         apply Finset.prod_congr rfl
         intro vi hvi
-        simp only [S_fin, Finset.mem_preimage] at hvi
+        change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hvi
+        rw [Finset.mem_preimage] at hvi
         simp only [g, fin_fn, dif_pos hvi]
       have hfinprod_val : ∏ᶠ vi, g vi = P_fin * ‖vi_w_elem‖ := by
         rw [hfin_eq, hsplit, hS_prod, hsingleton]
@@ -1102,14 +1125,18 @@ theorem exists_strategic_adele
       intro vi hvi
       simp only [Function.mulSupport, Set.mem_setOf_eq] at hvi
       change ‖fin_fn vi‖ ≠ 1 at hvi
-      simp only [Finset.coe_union, Finset.coe_singleton, Set.mem_union, Finset.mem_coe,
-        S_fin, Finset.mem_preimage, Set.mem_singleton_iff]
-      by_contra h_not
-      push Not at h_not
-      have h1 : ¬ Place.finite vi ∈ S := h_not.1
-      have h2 : ¬ vi = vi_w := h_not.2
-      simp only [fin_fn, dif_neg h1, dif_neg h2, norm_one] at hvi
-      exact hvi rfl
+      rw [Finset.mem_coe, Finset.mem_union]
+      by_cases hS : Place.finite vi ∈ S
+      · left
+        change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+        rw [Finset.mem_preimage]
+        exact hS
+      · right
+        have hw' : vi = vi_w := by
+          by_contra hne
+          simp only [fin_fn, dif_neg hS, dif_neg hne, norm_one] at hvi
+          exact hvi rfl
+        simp [hw']
   ·
     let inf_S_fn : (w' : InfinitePlace K) → w'.Completion := fun w' =>
       if hS : Place.infinite w' ∈ S then
@@ -1132,7 +1159,8 @@ theorem exists_strategic_adele
     let P_fin : ℝ := ∏ vi ∈ S_fin, ‖fin_fn vi‖
     have hP_fin_pos : 0 < P_fin := by
       apply Finset.prod_pos; intro vi hvi
-      simp only [S_fin, Finset.mem_preimage] at hvi
+      change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hvi
+      rw [Finset.mem_preimage] at hvi
       simp only [fin_fn, dif_pos hvi]
       letI := Valued.toNontriviallyNormedField (vi.adicCompletion K) (WithZero (Multiplicative ℤ))
       exact (Classical.choose_spec (NormedField.exists_norm_lt (vi.adicCompletion K)
@@ -1160,10 +1188,13 @@ theorem exists_strategic_adele
         (fun a _ b _ h => Place.finite.inj h)).finite_toSet
       · intro vi hvi
         simp only [Set.mem_setOf_eq] at hvi
-        by_contra h_not
-        simp only [Finset.mem_coe, Finset.mem_preimage] at h_not
-        simp only [fin_fn, dif_neg h_not] at hvi
-        exact hvi ((vi.adicCompletionIntegers K).one_mem')
+        by_cases hS : Place.finite vi ∈ S
+        · change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+          rw [Finset.mem_preimage]
+          exact hS
+        · exfalso
+          simp only [fin_fn, dif_neg hS] at hvi
+          exact hvi ((vi.adicCompletionIntegers K).one_mem')
     let z : adeleRing (K := K) := (inf_fn, RestrictedProduct.mk fin_fn fin_mem)
     refine ⟨z, ?_, ?_, ?_, ?_⟩
     ·
@@ -1184,15 +1215,20 @@ theorem exists_strategic_adele
       have hsupp : Function.mulSupport g ⊆ ↑S_fin := by
         intro vi hvi
         simp only [Function.mulSupport, Set.mem_setOf_eq] at hvi
-        simp only [Finset.mem_coe, S_fin, Finset.mem_preimage]
-        by_contra h_not
-        simp only [g, fin_fn, dif_neg h_not, norm_one] at hvi
-        exact hvi rfl
+        rw [Finset.mem_coe]
+        by_cases hS : Place.finite vi ∈ S
+        · change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+          rw [Finset.mem_preimage]
+          exact hS
+        · exfalso
+          simp only [g, fin_fn, dif_neg hS, norm_one] at hvi
+          exact hvi rfl
       have hfin_eq : ∏ᶠ vi, g vi = ∏ vi ∈ S_fin, g vi :=
         finprod_eq_prod_of_mulSupport_subset g hsupp
       have hS_prod : ∏ vi ∈ S_fin, g vi = P_fin := by
         apply Finset.prod_congr rfl; intro vi hvi
-        simp only [S_fin, Finset.mem_preimage] at hvi
+        change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hvi
+        rw [Finset.mem_preimage] at hvi
         simp only [g, fin_fn, dif_pos hvi]
       have hfinprod_val : ∏ᶠ vi, g vi = P_fin := by
         rw [hfin_eq, hS_prod]
@@ -1273,10 +1309,14 @@ theorem exists_strategic_adele
       intro vi hvi
       simp only [Function.mulSupport, Set.mem_setOf_eq] at hvi
       change ‖fin_fn vi‖ ≠ 1 at hvi
-      simp only [Finset.mem_coe, S_fin, Finset.mem_preimage]
-      by_contra h_not
-      simp only [fin_fn, dif_neg h_not, norm_one] at hvi
-      exact hvi rfl
+      rw [Finset.mem_coe]
+      by_cases hS : Place.finite vi ∈ S
+      · change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+        rw [Finset.mem_preimage]
+        exact hS
+      · exfalso
+        simp only [fin_fn, dif_neg hS, norm_one] at hvi
+        exact hvi rfl
 
 end NumberField.Adeles
 
@@ -1285,7 +1325,6 @@ namespace NumberField.Adeles
 /--
 [adicAbv_le_one_of_mem_integers_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem adicAbv_le_one_of_mem_integers_algebraMap
   [Field K]
   [NumberField K]
@@ -1311,7 +1350,6 @@ namespace NumberField.Adeles
 /--
 [placeNorm_infinite_eq_norm_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem placeNorm_infinite_eq_norm_algebraMap
   [Field K]
   [NumberField K]
@@ -1331,7 +1369,6 @@ namespace NumberField.Adeles
 /--
 [adeles_K_plus_unit_ball](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem adeles_K_plus_unit_ball
   [Field K]
   [NumberField K]
@@ -1341,6 +1378,7 @@ theorem adeles_K_plus_unit_ball
 -- imply
   ∃ (c : K), (∀ v (hv : v ∈ S), placeNorm v (c - a v hv) ≤ coveringBound K) ∧ (∀ v : Place K, v ∉ S → placeNorm v c ≤ coveringBound K) := by
 -- proof
+  classical
   let finPartFun : ∀ vi : HeightOneSpectrum (𝓞 K), vi.adicCompletion K := fun vi =>
     if h : Place.finite vi ∈ S
     then algebraMap K (vi.adicCompletion K) (a (.finite vi) h)
@@ -1379,8 +1417,9 @@ theorem adeles_K_plus_unit_ball
       simp only [finPartFun, dif_pos hv] at hfin_vi
       rw [show c - a (.finite vi) hv = -(a (.finite vi) hv - c) from by ring]
       rw [(NumberField.HeightOneSpectrum.adicAbv K vi).map_neg]
-      exact le_trans (adicAbv_le_one_of_mem_integers_algebraMap vi (a (.finite vi) hv - c)
-        (by rw [RingHom.map_sub]; exact hfin_vi)) (one_le_coveringBound K)
+      exact le_trans (adicAbv_le_one_of_mem_integers_algebraMap (vi := vi)
+        (x := a (.finite vi) hv - c)
+        (by rw [RingHom.map_sub]; exact hfin_vi)) (one_le_coveringBound (K := K))
   ·
     intro v hv
     match v with
@@ -1403,8 +1442,8 @@ theorem adeles_K_plus_unit_ball
       simp only [finPartFun, dif_neg hv] at hfin_vi
       rw [show c = -(0 - c) from by ring]
       rw [(NumberField.HeightOneSpectrum.adicAbv K vi).map_neg]
-      exact le_trans (adicAbv_le_one_of_mem_integers_algebraMap vi (0 - c)
-        (by rw [RingHom.map_sub, RingHom.map_zero]; exact hfin_vi)) (one_le_coveringBound K)
+      exact le_trans (adicAbv_le_one_of_mem_integers_algebraMap (vi := vi) (x := 0 - c)
+        (by rw [RingHom.map_sub, RingHom.map_zero]; exact hfin_vi)) (one_le_coveringBound (K := K))
 
 end NumberField.Adeles
 
@@ -1413,7 +1452,6 @@ namespace NumberField.Adeles
 /--
 [adelic_scaling_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem adelic_scaling_decomposition
   [Field K]
   [NumberField K]
@@ -1425,7 +1463,7 @@ theorem adelic_scaling_decomposition
 -- imply
   ∃ (x : K), (∀ v (hv : v ∈ S), placeNorm v (x - a v hv) ≤ placeNorm v u * coveringBound K) ∧ (∀ v : Place K, v ∉ S → placeNorm v x ≤ placeNorm v u * coveringBound K) := by
 -- proof
-  obtain ⟨c, hc_S, hc_T⟩ := adeles_K_plus_unit_ball S (fun v hv => u⁻¹ * a v hv)
+  obtain ⟨c, hc_S, hc_T⟩ := adeles_K_plus_unit_ball (S := S) (a := fun v hv => u⁻¹ * a v hv)
   refine ⟨u * c, fun v hv => ?_, fun v hv => ?_⟩
   ·
     have key : u * c - a v hv = u * (c - u⁻¹ * a v hv) := by field_simp
@@ -1442,7 +1480,6 @@ namespace NumberField.Adeles
 /--
 [placeNorm_finite_le_one_imp_mem_integers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem placeNorm_finite_le_one_imp_mem_integers
   [Field K]
   [NumberField K]
@@ -1467,7 +1504,6 @@ namespace NumberField.Adeles
 /--
 [algebraMap_finiteAdeleRing_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem algebraMap_finiteAdeleRing_apply
   [Field K]
   [NumberField K]
@@ -1485,7 +1521,6 @@ namespace NumberField.Adeles
 /--
 [norm_algebraMap_finiteAdeleRing_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem norm_algebraMap_finiteAdeleRing_eq
   [Field K]
   [NumberField K]
@@ -1505,7 +1540,6 @@ namespace NumberField.Adeles
 /--
 [strong_approx_integral_to_mem_integers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem strong_approx_integral_to_mem_integers
   [Field K]
   [NumberField K]
@@ -1516,7 +1550,7 @@ theorem strong_approx_integral_to_mem_integers
 -- imply
   ∀ (v : HeightOneSpectrum (𝓞 K)), v ∉ S → (algebraMap K (FiniteAdeleRing (𝓞 K) K) x) v ∈ (v.adicCompletionIntegers K : Set (v.adicCompletion K)) :=
 -- proof
-  fun v hv => placeNorm_finite_le_one_imp_mem_integers v x (hx v hv)
+  fun v hv => placeNorm_finite_le_one_imp_mem_integers (v := v) (x := x) (hx v hv)
 
 end NumberField.Adeles
 
@@ -1525,7 +1559,6 @@ namespace NumberField.Adeles
 /--
 [norm_algebraMap_finiteAdeleRing_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem norm_algebraMap_finiteAdeleRing_sub
   [Field K]
   [NumberField K]
@@ -1549,7 +1582,6 @@ namespace NumberField.Adeles
 /--
 [algebraMap_finiteAdeleRing_sub_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem algebraMap_finiteAdeleRing_sub_apply
   [Field K]
   [NumberField K]
@@ -1569,7 +1601,6 @@ namespace NumberField.Adeles
 /--
 [adeles_K_plus_unit_ball_finite_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem adeles_K_plus_unit_ball_finite_le_one
   [Field K]
   [NumberField K]
@@ -1579,6 +1610,7 @@ theorem adeles_K_plus_unit_ball_finite_le_one
 -- imply
   ∃ (c : K), (∀ v (hv : v ∈ S), placeNorm v (c - a v hv) ≤ coveringBound K) ∧ (∀ v : Place K, v ∉ S → placeNorm v c ≤ coveringBound K) ∧ (∀ (vi : HeightOneSpectrum (𝓞 K)), Place.finite vi ∉ S → placeNorm (.finite vi) c ≤ 1) := by
 -- proof
+  classical
   let finPartFun : ∀ vi : HeightOneSpectrum (𝓞 K), vi.adicCompletion K := fun vi =>
     if h : Place.finite vi ∈ S
     then algebraMap K (vi.adicCompletion K) (a (.finite vi) h)
@@ -1617,8 +1649,9 @@ theorem adeles_K_plus_unit_ball_finite_le_one
       simp only [finPartFun, dif_pos hv] at hfin_vi
       rw [show c - a (.finite vi) hv = -(a (.finite vi) hv - c) from by ring]
       rw [(NumberField.HeightOneSpectrum.adicAbv K vi).map_neg]
-      exact le_trans (adicAbv_le_one_of_mem_integers_algebraMap vi (a (.finite vi) hv - c)
-        (by rw [RingHom.map_sub]; exact hfin_vi)) (one_le_coveringBound K)
+      exact le_trans (adicAbv_le_one_of_mem_integers_algebraMap (vi := vi)
+        (x := a (.finite vi) hv - c)
+        (by rw [RingHom.map_sub]; exact hfin_vi)) (one_le_coveringBound (K := K))
   ·
     intro v hv
     match v with
@@ -1641,8 +1674,8 @@ theorem adeles_K_plus_unit_ball_finite_le_one
       simp only [finPartFun, dif_neg hv] at hfin_vi
       rw [show c = -(0 - c) from by ring]
       rw [(NumberField.HeightOneSpectrum.adicAbv K vi).map_neg]
-      exact le_trans (adicAbv_le_one_of_mem_integers_algebraMap vi (0 - c)
-        (by rw [RingHom.map_sub, RingHom.map_zero]; exact hfin_vi)) (one_le_coveringBound K)
+      exact le_trans (adicAbv_le_one_of_mem_integers_algebraMap (vi := vi) (x := 0 - c)
+        (by rw [RingHom.map_sub, RingHom.map_zero]; exact hfin_vi)) (one_le_coveringBound (K := K))
   ·
     intro vi hvi
     have hfin_vi := hfin vi
@@ -1652,7 +1685,7 @@ theorem adeles_K_plus_unit_ball_finite_le_one
     simp only [finPartFun, dif_neg hvi] at hfin_vi
     rw [show c = -(0 - c) from by ring]
     rw [(NumberField.HeightOneSpectrum.adicAbv K vi).map_neg]
-    exact adicAbv_le_one_of_mem_integers_algebraMap vi (0 - c)
+    exact adicAbv_le_one_of_mem_integers_algebraMap (vi := vi) (x := 0 - c)
       (by rw [RingHom.map_sub, RingHom.map_zero]; exact hfin_vi)
 
 end NumberField.Adeles
@@ -1662,7 +1695,6 @@ namespace NumberField.Adeles
 /--
 [adelic_scaling_decomposition_finite_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem adelic_scaling_decomposition_finite_le_one
   [Field K]
   [NumberField K]
@@ -1674,7 +1706,8 @@ theorem adelic_scaling_decomposition_finite_le_one
 -- imply
   ∃ (x : K), (∀ v (hv : v ∈ S), placeNorm v (x - a v hv) ≤ placeNorm v u * coveringBound K) ∧ (∀ v : Place K, v ∉ S → placeNorm v x ≤ placeNorm v u * coveringBound K) ∧ (∀ (vi : HeightOneSpectrum (𝓞 K)), Place.finite vi ∉ S → placeNorm (.finite vi) x ≤ placeNorm (.finite vi) u * 1) := by
 -- proof
-  obtain ⟨c, hc_S, hc_T, hc_fin⟩ := adeles_K_plus_unit_ball_finite_le_one S (fun v hv => u⁻¹ * a v hv)
+  obtain ⟨c, hc_S, hc_T, hc_fin⟩ :=
+    adeles_K_plus_unit_ball_finite_le_one (S := S) (a := fun v hv => u⁻¹ * a v hv)
   refine ⟨u * c, fun v hv => ?_, fun v hv => ?_, fun vi hvi => ?_⟩
   · have key : u * c - a v hv = u * (c - u⁻¹ * a v hv) := by field_simp
     rw [key, placeNorm_mul]
@@ -1691,7 +1724,6 @@ namespace NumberField.Adeles
 /--
 [global_field_dense_in_infiniteAdeleRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem global_field_dense_in_infiniteAdeleRing
   [Field K]
   [NumberField K] :
@@ -1707,7 +1739,6 @@ namespace NumberField.Adeles
 /--
 [isOpen_placeIntegerSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem isOpen_placeIntegerSet
   [Field K]
   [NumberField K]
@@ -1726,7 +1757,6 @@ namespace NumberField.Adeles
 /--
 [placeNorm_le_one_imp_mem_placeIntegerSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem placeNorm_le_one_imp_mem_placeIntegerSet
   [Field K]
   [NumberField K]
@@ -1754,7 +1784,6 @@ namespace NumberField.Adeles
 /--
 [infPlace_norm_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem infPlace_norm_algebraMap
   [Field K]
   [NumberField K]
@@ -1774,7 +1803,6 @@ namespace NumberField.Adeles
 /--
 [infPlace_denseRange_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 theorem infPlace_denseRange_algebraMap
   [Field K]
   [NumberField K]
@@ -1795,10 +1823,7 @@ end NumberField.Adeles
 /--
 [adicCompletion_finite_residueField](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 private theorem adicCompletion_finite_residueField_eq
-  [Field K]
-  [NumberField K]
   {K : Type*}
   [Field K]
   [NumberField K]
@@ -1811,7 +1836,6 @@ private theorem adicCompletion_finite_residueField_eq
 /--
 [isCompact_adicCompletionIntegers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 private theorem isCompact_adicCompletionIntegers_eq
   [Field K]
   [NumberField K]
@@ -1824,7 +1848,6 @@ private theorem isCompact_adicCompletionIntegers_eq
 /--
 [localBaseChangeMap_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 private theorem localBaseChangeMap_continuous_eq
   [Field K]
   [NumberField K]
@@ -1844,7 +1867,6 @@ private theorem localBaseChangeMap_continuous_eq
 /--
 [baseChangeAtPrime_mem_integers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 private theorem baseChangeAtPrime_mem_integers_eq
   [Field K]
   [NumberField K]
@@ -1867,7 +1889,6 @@ private theorem baseChangeAtPrime_mem_integers_eq
 /--
 [baseChange_restricted_condition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 private theorem baseChange_restricted_condition_eq
   [Field K]
   [NumberField K]
@@ -1887,7 +1908,6 @@ private theorem baseChange_restricted_condition_eq
 /--
 [baseChange_commutes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Adeles.lean)
 -/
-@[path]
 private theorem baseChange_commutes_eq
   [Field K]
   [NumberField K]

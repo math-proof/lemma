@@ -19,7 +19,8 @@ public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.ZMod.Basic
-public import Abbrev.Combinatorics.SimpleGraph.FleischnerStrong.Part2
+public import Def.Combinatorics.SimpleGraph.FleischnerStrong.Part3
+public import Abbrev.WalkSquareContractOutside.Type
 
 
 public section

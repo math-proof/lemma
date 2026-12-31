@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bkgclassicalforest
+import all Def.StatisticalMechanics.Code.Walls.bkgclassicalforest.Part2
+import all Def.StatisticalMechanics.Code.Walls.bc69count
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bkgclassicalforest.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bskspanningtree.Part3

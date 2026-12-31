@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSameProfileCounterexample
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedSecondTransfer.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSameProfileCounterexample
 open Finset

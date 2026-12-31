@@ -2,8 +2,8 @@ import Lemma.Matrix.SoftmaxSub_MulSubGet1.eq.SoftmaxLogOdotExp_Add_SMul_Get1
 import Lemma.Matrix.All_XEqDivS_SumGet.All_XEqGetS.All_GtSum_Get
 import Lemma.Hyperreal.XEqExpAdd_NegInfty0
 import Lemma.Hyperreal.OfRealExp.eq.ExpOfReal
-import Lemma.Hyperreal.NotInfinitesimalSub.of.Infinitesimal.Ne_0
-import Lemma.Hyperreal.XEq.of.InfinitesimalSub
+import Lemma.Hyperreal.NotInfinitesimalSub.Ne_0.Infinitesimal
+import Lemma.Hyperreal.XEq.InfinitesimalSub
 import Def.Matrix.Function
 import Instance.Coe.FunctionFin.FunctionFin1FunctionFin
 import Instance.HDiv.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
@@ -40,20 +40,20 @@ private lemma main
     simpa [δ] using XEqExpAdd_NegInfty0 (0 : ℝ)
   have hnegδ : (-δ) → 0 := InfinitesimalNeg.of.Infinitesimal hδ
   have h1δ : ¬(1 - δ) → 0 := by
-    have hh := NotInfinitesimalSub.of.Infinitesimal.Ne_0 (x := -δ) (r := -1) hnegδ (by norm_num)
+    have hh := NotInfinitesimalSub.Ne_0.Infinitesimal (x := -δ) (r := -1) hnegδ (by norm_num)
     simpa [sub_eq_add_neg, add_comm] using hh
   have hε : «ε» → 0 := by
     dsimp [«ε»]
-    exact InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hδ h1δ
+    exact InfinitesimalDiv.NotInfinitesimal.Infinitesimal hδ h1δ
   have hEε (i : Fin n) (j : Fin m) : Eε i j ≈ ↑(E i j) := by
-    apply XEq.of.InfinitesimalSub
+    apply XEq.InfinitesimalSub
     have hdiff : Eε i j - ↑(E i j) = (Exp.exp (A i j) : ℝ*) * «ε» := by
       cases hb : Ξ i j <;>
         simp [Eε, E, hb, Matrix.exp, Matrix.hadamard_apply, Matrix.of_apply, smul_eq_mul, OfRealExp.eq.ExpOfReal]
       all_goals ring
     rw [hdiff, mul_comm]
-    apply InfinitesimalMul.of.Infinitesimal.NotInfinite hε
-    apply NotInfinite.of.NeSt_0
+    apply InfinitesimalMul.NotInfinite.Infinitesimal hε
+    apply NotInfinite.NeStdPart_0
     rw [ExpOfReal.eq.OfRealExp, Hyperreal.stdPart_coe]
     exact (Real.exp_pos (A i j)).ne'
   have hpos_all : ∀ i : Fin n, 0 < ∑ p, E i p := by

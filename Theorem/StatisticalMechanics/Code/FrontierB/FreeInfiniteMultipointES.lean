@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierB.FreeInfiniteParityTopology.Part2
+import all Def.StatisticalMechanics.Code.FrontierB.FreeBoxEvenLimit
+import all Def.StatisticalMechanics.Code.FrontierB.FreeMultipointEdwardsSokal.Part3
+import all Def.StatisticalMechanics.Code.FrontierB.FreeParityErrorReduction.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeInfiniteParityTopology.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeBoxCurrentParity
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4

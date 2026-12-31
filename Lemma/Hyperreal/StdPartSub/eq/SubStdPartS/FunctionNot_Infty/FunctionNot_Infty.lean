@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.Infinite.is.InfiniteNeg
-import Lemma.Hyperreal.StAdd.eq.AddStS.of.NotInfinite.NotInfinite
+import Lemma.Hyperreal.StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite
 import Lemma.Hyperreal.StNeg.eq.NegSt
 import Lemma.Int.Sub.eq.Add_Neg
 open Hyperreal Int ArchimedeanClass
@@ -15,7 +15,7 @@ private lemma main
   stdPart (x - y) = stdPart x - stdPart y := by
 -- proof
   rw [Sub.eq.Add_Neg]
-  rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_a]
+  rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite h_a]
   ·
     rw [StNeg.eq.NegSt]
     rw [Sub.eq.Add_Neg]

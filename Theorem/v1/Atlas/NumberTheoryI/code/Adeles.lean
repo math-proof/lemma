@@ -44,9 +44,9 @@ set_option synthInstance.maxHeartbeats 800000 in
 theorem adicCompletion_finite_residueField
     (K : Type*) [Field K] [NumberField K]
     (v : HeightOneSpectrum (𝓞 K)) :
-    Empty.Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) := by
-  haveI : Empty.Finite (𝓞 K ⧸ v.asIdeal) := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
-  exact Empty.Finite.of_equiv (𝓞 K ⧸ v.asIdeal)
+    Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) := by
+  haveI : Finite (𝓞 K ⧸ v.asIdeal) := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
+  exact Finite.of_equiv (𝓞 K ⧸ v.asIdeal)
     (KroneckerWeber.completion_residueFieldEquiv (𝓞 K) K v).symm.toEquiv
 
 end NumberField.Adeles

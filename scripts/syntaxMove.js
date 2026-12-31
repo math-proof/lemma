@@ -2,6 +2,8 @@
  * node scripts/syntaxMove.js [--syntax name|@line] [--to Syntax/Term/X.lean]
  *   [--dry-run] Syntax/Source.lean
  * node scripts/syntaxMove.js [--dry-run] Macro/Source.lean
+ * node scripts/syntaxMove.js --whole-module [--dry-run] Macro/Source.lean
+ *   Preserve the entire module, including import-only files, at Syntax/Macro/Source.lean.
  *
  * Without a selector, move all productions sharing a canonical destination.
  * Keep the source order of their rules, scoped commands and unexpanders.
@@ -18,7 +20,7 @@ import { parseArgs } from 'node:util';
 import { compile } from '../server/parser/lean.js';
 import { REPO_ROOT } from '../server/lean/modulePath.js';
 import { cls } from './lemmaSection.js';
-import { syntaxPath, termGrammar, syntaxName as nameOf, ruleKind, productionPattern } from './syntaxPath.js';
+import { syntaxPath, termGrammar, syntaxName as nameOf, ruleKind, productionPattern, macroRoot } from './syntaxPath.js';
 import { unwrappedCommand } from './defPath.js';
 import { precedingDocLine, nextSiblingLine, extractDefBlock, expandImportOnlyModule, isImportOnly, normalizeModuleHeader, lakeModuleTarget } from './defMove.js';
 import { applyExtraction } from './lemmaMove.js';
@@ -73,7 +75,7 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
   const grouped = selected.length > 1;
   const decl = selected[0];
   const macro = cls(decl) === 'LeanMacro';
-  const root = macro ? 'Macro' : 'Syntax';
+  const root = macro ? macroRoot : 'Syntax';
   const info = syntaxPath(decl);
   if (macro && !decl.production && info?.category !== 'command')
     throw new Error('Cannot isolate macro production and expansion');
@@ -94,8 +96,9 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
   }
   const target = to ?? info?.expected;
   if (!target) throw new Error(`No canonical path for this grammar. Supply --to ${root}/Term/Name.lean`);
-  if (!target.startsWith(root + '/') || !/^(?:[\p{L}_][\p{L}\p{N}_']*\/)+[\p{L}_][\p{L}\p{N}_']*\.lean$/u.test(target))
-    throw new Error(`Invalid ${root} destination`);
+  if (!target.startsWith(root + '/') || (!macro && target.startsWith(macroRoot + '/')) ||
+      !/^(?:[\p{L}_][\p{L}\p{N}_']*\/)+[\p{L}_][\p{L}\p{N}_']*\.lean$/u.test(target))
+    throw new Error(`Invalid ${macro ? 'Macro' : 'Syntax'} destination: expected ${root}/`);
   const module = target.slice(0, -5).replaceAll('/', '.');
   if (splitPrinters) {
     let headerEnd = 0;
@@ -245,8 +248,42 @@ export function syntaxDestination(source, { module, macroLines }) {
   // A quotation can compile with an unresolved identifier. Only expanding it
   // in a caller exposes the lost binding, so a compile probe cannot safely
   // remove imports from either inline macros or macro_rules.
-  if (macroLines.length || module.startsWith('Macro.')) return normalizeModuleHeader(source);
+  if (macroLines.length || /^(?:Syntax\.)?Macro\./.test(module)) return normalizeModuleHeader(source);
   return normalizeModuleHeader(minimizeImportsCompiled(source, { module }).source);
+}
+
+export function renameMacroImports(source, from, to) {
+  const { imports } = moduleHeader(source);
+  let updated = source;
+  for (const entry of imports.reverse()) {
+    if (entry.module !== from) continue;
+    const end = entry.start + entry.command.length;
+    updated = updated.slice(0, end - from.length) + to + updated.slice(end);
+  }
+  return updated;
+}
+
+function macroCallers(from, to) {
+  const result = spawnSync('git', ['grep', '--untracked', '-l', '-z', '-F', '-e', from,
+    '--', '*.lean', ':(exclude)*.echo.lean'], { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+  if (result.error || ![0, 1].includes(result.status))
+    throw result.error ?? Error('Cannot find importers: ' + result.stderr);
+  const callers = [];
+  for (const file of result.stdout.split('\0').filter(Boolean)) {
+    const abs = path.join(REPO_ROOT, file);
+    if (fs.lstatSync(abs).isSymbolicLink()) throw Error('Review symlink: ' + file);
+    const original = fs.readFileSync(abs, 'utf8');
+    const updated = renameMacroImports(original, from, to);
+    if (updated !== original) callers.push({file, abs, original, updated, module: lakeModuleTarget(file)});
+  }
+  return callers;
+}
+
+export function planMacroModule(rel, source) {
+  if (!/^Macro\/(?:[\p{L}_][\p{L}\p{N}_']*\/)*[\p{L}_][\p{L}\p{N}_']*\.lean$/u.test(rel))
+    throw Error('Expected a legacy Macro/ module');
+  const target = 'Syntax/' + rel;
+  return { target, module: lakeModuleTarget(target), targetSource: source, updated: '' };
 }
 
 export function moveSyntax(file, options = {}) {
@@ -255,9 +292,15 @@ export function moveSyntax(file, options = {}) {
   if (!/^(Syntax|Macro)\/.*\.lean$/.test(rel)) throw new Error('Expected a Syntax/ or Macro/ Lean source');
   const source = fs.readFileSync(abs, 'utf8');
   const oldModule = lakeModuleTarget(rel);
+  const whole = options['whole-module'];
+  if (whole && (!rel.startsWith('Macro/') || options.syntax || options.to || rel.endsWith('.echo.lean') ||
+      fs.realpathSync(abs) !== abs))
+    throw Error('--whole-module requires a legacy Macro/ source without --syntax or --to');
   // Allow the same command to finish a previous move that left a re-export.
-  const bridge = !options.syntax && !options.to && /^\s*module\s+public import ((?:Syntax|Macro)\.[\p{L}\p{N}_']+(?:\.[\p{L}\p{N}_']+)*)\s*$/u.exec(source);
-  const { targetSource, updated, ...report } = bridge
+  const bridge = !whole && !options.syntax && !options.to && /^\s*module\s+public import ((?:Syntax|Macro)\.[\p{L}\p{N}_']+(?:\.[\p{L}\p{N}_']+)*)\s*$/u.exec(source);
+  const { targetSource, updated, ...report } = whole
+    ? planMacroModule(rel, source)
+    : bridge
     ? { module: bridge[1], target: bridge[1].replaceAll('.', '/') + '.lean', updated: source }
     : planSyntaxMove(source, options);
   const dest = path.join(REPO_ROOT, report.target);
@@ -265,15 +308,15 @@ export function moveSyntax(file, options = {}) {
     if (abs === dest || !fs.existsSync(dest) || !fs.statSync(dest).isFile())
       throw new Error('Missing or circular re-export: ' + report.target);
   } else if (fs.existsSync(dest)) throw new Error('Destination already exists: ' + report.target);
-  const retire = isImportOnly(updated);
-  const destination = bridge ? null : syntaxDestination(targetSource, report);
+  const retire = whole || isImportOnly(updated);
+  const destination = whole ? source : bridge ? null : syntaxDestination(targetSource, report);
   // When the entire family moves, the old bridge must still expose imports
   // dropped from the destination to callers of the original module.
   const retained = new Set(importEntries(destination ?? '').map(e => e.line));
   const extra = !bridge && retire ? importEntries(source).filter(e => !retained.has(e.line)) : [];
   const expansion = updated + extra.map(e => e.line + '\n').join('');
-  const callers = retire ? expandImportOnlyModule(oldModule, expansion) : [];
-  if (!callers || callers.some(c => c.abs === dest))
+  const callers = whole ? macroCallers(oldModule, report.module) : retire ? expandImportOnlyModule(oldModule, expansion) : [];
+  if (!callers || callers.some(c => c.abs === dest || c.abs === abs))
     throw new Error('Cannot safely redirect all callers of ' + oldModule);
   if (!options.dryRun) {
     const changes = new Map();
@@ -287,11 +330,11 @@ export function moveSyntax(file, options = {}) {
       expected.set(caller.abs, caller.original);
     }
     // Include the source in the transaction so a failed build restores it.
-    changes.set(abs, updated);
+    changes.set(abs, whole ? source : updated);
     applyExtraction(changes, () => {
       if (retire) fs.unlinkSync(abs);
       const result = spawnSync('lake', ['build', report.module, ...(retire ? callers.map(c => c.module) : [oldModule])], {
-        cwd: REPO_ROOT, stdio: 'inherit', env: { ...process.env, LEAN_NUM_THREADS: '2' },
+        cwd: REPO_ROOT, stdio: 'inherit',
       });
       if (result.error || result.status !== 0) throw result.error ?? new Error('Build failed, restored sources');
     }, expected);
@@ -304,6 +347,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const { values, positionals } = parseArgs({ allowPositionals: true, options: {
       syntax: { type: 'string' }, to: { type: 'string' }, 'dry-run': { type: 'boolean' },
+      'whole-module': { type: 'boolean' },
     } });
     if (positionals.length !== 1) throw new Error('Expected one Syntax or Macro file');
     console.log(JSON.stringify(moveSyntax(positionals[0], { ...values, dryRun: values['dry-run'] }), null, 2));

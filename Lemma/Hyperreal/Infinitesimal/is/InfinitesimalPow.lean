@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.Infinitesimal.InfinitesimalMul.NotInfinitesimal
-import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalMul.Infinitesimal.Infinitesimal
 open Hyperreal Nat
 
 
@@ -31,7 +31,7 @@ private lemma main
         simpa
       else
         have ih := ih h_n
-        have := InfinitesimalMul.of.Infinitesimal.Infinitesimal h ih
+        have := InfinitesimalMul.Infinitesimal.Infinitesimal h ih
         rw [pow_succ]
         rwa [mul_comm]
   .
@@ -49,7 +49,7 @@ private lemma main
         rw [mul_comm] at h
         have h := Infinitesimal.InfinitesimalMul.NotInfinitesimal h_x h
         have ih := ih h_n h
-        have := InfinitesimalMul.of.Infinitesimal.Infinitesimal h ih
+        have := InfinitesimalMul.Infinitesimal.Infinitesimal h ih
         grind
 
 

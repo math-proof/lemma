@@ -1,0 +1,39 @@
+import Lemma.Hyperreal.EqStdPartDiv.EqStdPartDivAddS_1.Infinite.NotInfinitesimal.NotInfinitesimal
+import Lemma.Hyperreal.EqStdPartDiv.EqStdPartDivAddS_1.NotInfinite.NotInfinite.NotInfinitesimal.NotInfinitesimal
+import Lemma.Nat.AddAdd
+import Lemma.Nat.MulMul
+open Hyperreal Nat ArchimedeanClass
+
+
+@[path]
+private lemma main
+  {a b : ℝ*}
+-- given
+  (h_a : ¬a → 0)
+  (h_b : ¬b → 0)
+  (h : stdPart ((2 * a * b + 1) / (a² + b² + 1)) = 1) :
+-- imply
+  stdPart (a / b) = 1 := by
+-- proof
+  have h_a_ne_0 := Ne_0.NotInfinitesimal h_a
+  have h_b_ne_0 := Ne_0.NotInfinitesimal h_b
+  have h_ab := Mul.ne.Zero.of.Ne_0.Ne_0 h_a_ne_0 h_b_ne_0
+  if h_a_inf : a → ∞ then
+    exact EqStdPartDiv.EqStdPartDivAddS_1.Infinite.NotInfinitesimal.NotInfinitesimal h_a h_b h_a_inf h
+  else if h_b_inf : b → ∞ then
+    rw [MulMul.comm] at h
+    conv_lhs at h =>
+      arg 1
+      arg 2
+      arg 1
+      rw [Add.comm]
+    have := EqStdPartDiv.EqStdPartDivAddS_1.Infinite.NotInfinitesimal.NotInfinitesimal h_b h_a h_b_inf h
+    rw [StDiv.eq.InvStInv] at this
+    simp at this
+    assumption
+  else
+    exact EqStdPartDiv.EqStdPartDivAddS_1.NotInfinite.NotInfinite.NotInfinitesimal.NotInfinitesimal h_a h_b h_a_inf h_b_inf h
+
+
+-- created on 2025-12-20
+-- updated on 2027-01-01

@@ -55,14 +55,14 @@ private lemma main
   {e : ℕ}
   {j : K}
 -- given
-  (h : j ^ (p ^ e) ∈ ssJSet p K) :
+  (h : j ^ p ^ e ∈ ssJSet p K) :
 -- imply
   j ∈ ssJSet p K := by
   classical
   haveI : ExpChar K p := ExpChar.prime (Fact.out)
   intro W _ hWj P hP
   set f : K →+* K := iterateFrobenius K p e
-  have hj' : (W.map f).j = j ^ (p ^ e) := by
+  have hj' : (W.map f).j = j ^ p ^ e := by
 -- proof
     rw [WeierstrassCurve.map_j, hWj]; rfl
   have hinj := pointMap_injective W f

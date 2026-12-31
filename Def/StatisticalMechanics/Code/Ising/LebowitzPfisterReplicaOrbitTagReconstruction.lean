@@ -23,7 +23,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def lpReplicaTaggedRowProfile
+@[expose] def lpReplicaTaggedRowProfile
     (G : SimpleGraph V) (sites : I -> V)
     (m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (tag : Copy (lpReplicaCurrentGraph G sites) m -> LPReplicaRowTag)
@@ -33,7 +33,7 @@ def lpReplicaTaggedRowProfile
     (lpReplicaRowCopies G sites m tag row)
 
 
-def lpReplicaTaggedOriginProfile
+@[expose] def lpReplicaTaggedOriginProfile
     (G : SimpleGraph V) (sites : I -> V)
     (m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (tag : Copy (lpReplicaCurrentGraph G sites) m -> LPReplicaRowTag)

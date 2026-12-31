@@ -59,14 +59,6 @@ namespace Univ
 open scoped Polynomial Polynomial.Bivariate
 open Coeff
 
-instance : CommRing Poly := Polynomial.commRing
-
-instance : pointedCurve.IsElliptic where
-  isUnit := isUnit_iff_ne_zero.mpr <| by
-
-    simpa only [pointedCurve, baseChange, map_Δ, map_ne_zero_iff _ algebraMap_field_injective]
-      using Δ_curve_ne_zero
-
 open Polynomial (CC)
 
 end Univ
@@ -100,8 +92,6 @@ namespace Univ
 
 variable {m n : ℤ}
 
-open WeierstrassCurve (ψ φ ωe)
-
 namespace Affine
 
 variable (n)
@@ -109,9 +99,6 @@ variable (n)
 variable {n}
 
 open Affine.Point
-
-open WeierstrassCurve.Affine in
-instance : AddGroup (curve⟮Univ.Field⟯) := inferInstance
 
 end Affine
 

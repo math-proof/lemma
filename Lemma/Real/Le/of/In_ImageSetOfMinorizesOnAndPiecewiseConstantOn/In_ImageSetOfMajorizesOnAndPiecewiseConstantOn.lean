@@ -1,8 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_11_3.Part5
-open Chapter11.BoundedInterval Chapter9
-open Chapter11
+import Theorem.Analysis.Section_9_6
+import Theorem.Analysis.Section_11_2.Part6
+import Theorem.Analysis.Section_11_3.Part4
+import Abbrev.Chapter11.Real.Partition.FunctionRealS
+open Chapter11 Chapter9
 
 
 /--
@@ -11,15 +13,16 @@ open Chapter11
 @[path]
 private lemma main
   {f:ℝ → ℝ}
-  {I: BoundedInterval}
+  {I : Chapter11.BoundedInterval}
   {a b:ℝ}
 -- given
-  (ha: a ∈ (PiecewiseConstantOn.integ · I) '' {g | MajorizesOn g f I ∧ PiecewiseConstantOn g I})
-  (hb: b ∈ (PiecewiseConstantOn.integ · I) '' {g | MinorizesOn g f I ∧ PiecewiseConstantOn g I}) :
+  (h₀ : a ∈ (PiecewiseConstantOn.integ · I) '' {g | MajorizesOn g f I ∧ PiecewiseConstantOn g I})
+  (h₁ : b ∈ (PiecewiseConstantOn.integ · I) '' {g | MinorizesOn g f I ∧ PiecewiseConstantOn g I}) :
 -- imply
   b ≤ a :=
 -- proof
-  Chapter11.integral_bound_lower_le_upper ha hb
+  Chapter11.integral_bound_lower_le_upper h₀ h₁
 
 
 -- created on 2026-10-22
+-- updated on 2027-01-01

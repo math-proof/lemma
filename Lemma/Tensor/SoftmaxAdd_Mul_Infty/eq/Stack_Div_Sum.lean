@@ -11,6 +11,10 @@ import Lemma.Tensor.Le0Stack.of.All_Ge_0
 import Lemma.Tensor.Softmax.eq.DivExp_KeepdimSumExp
 import Lemma.Tensor.XEqDivS_Sum_0.of.XEq.NotInfinitesimalSum.Ge_0
 import Lemma.Hyperreal.OfRealExp.eq.ExpOfReal
+import Lemma.Tensor.DataAdd.eq.AddDataS
+import Lemma.Tensor.DataMul.eq.MulData
+import Lemma.Tensor.DataSub.eq.SubDataS
+import Lemma.Tensor.Eq.is.EqDataS
 open Tensor Hyperreal
 set_option maxHeartbeats 800000
 
@@ -240,14 +244,21 @@ private lemma main
   (A + (Ξ - 1) * ∞).softmax ≈ [i < n] Exp.exp A[i] * Ξ[i] / id (α := Tensor ℝ* []) ((Exp.exp A[i] * Ξ[i]).sum 0) := by
 -- proof
   intro Ξ A'
-  have h_Ξ : Exp.exp (A' + (Ξ - 1) * ∞) ≈ Exp.exp A' * Ξ :=
-    ExpAdd_MulInfty.eq.Mul_Stack_Bool.rect p A
+  have hbridge : A' + (Ξ - 1) * ∞ = A' - (1 - Ξ) * ∞ := by
+    apply Eq.of.EqDataS
+    simp only [DataSub.eq.SubDataS, DataAdd.eq.AddDataS, DataMul.eq.MulData]
+    ext i
+    simp only [Vector.GetSub.eq.SubGetS.fin, Vector.GetAdd.eq.AddGetS.fin, Vector.GetMul.eq.MulGet.fin]
+    ring
+  have h_Ξ : Exp.exp (A' + (Ξ - 1) * ∞) ≈ Exp.exp A' * Ξ := by
+    rw [hbridge]
+    exact ExpAdd_MulInfty.eq.Mul_Stack_Bool.rect p A
   generalize A' + (Ξ - 1) * ∞ = a' at h_Ξ ⊢
   apply @Tensor.XEq.of.All_XEqGetS.fin
   intro i
   have hi : (i : ℕ) < n := i.isLt
   have h_Ξᵢ := (Tensor.All_XEqGetS.of.XEq.fin h_Ξ) i
-  rw [GetMul.eq.MulGetS.fin] at h_Ξᵢ
+  rw [Tensor.GetMul.eq.MulGetS.fin] at h_Ξᵢ
   have hΞ0 : Ξ ≥ 0 := ge_zero_mask p
   have hexp : (Exp.exp A').get ⟨i, hi⟩ = Exp.exp (A'.get ⟨i, hi⟩) :=
     GetExp.eq.ExpGet.fin (X := A') ⟨i, hi⟩
@@ -290,8 +301,17 @@ private lemma ndarray
   (A + (Ξ - 1) * ∞).softmax ≈ [i : n] Exp.exp A[i] * Ξ[i] / id (α := NDArray ℝ* []) ((Exp.exp A[i] * Ξ[i]).sum 0) := by
 -- proof
   intro Ξ A'
-  have h_Ξ : Exp.exp (A' + (Ξ - 1) * ∞) ≈ Exp.exp A' * Ξ :=
-    ExpAdd_MulInfty.eq.Mul_Stack_Bool.rect.ndarray p A
+  have hbridge : A' + (Ξ - 1) * ∞ = A' - (1 - Ξ) * ∞ := by
+    apply congrArg NDArray.mk
+    funext i
+    show A'.data i + (Ξ.data i - (1 : NDArray ℝ* [n, m]).data i) * ∞ =
+      A'.data i - ((1 : NDArray ℝ* [n, m]).data i - Ξ.data i) * ∞
+    have h1 : (1 : NDArray ℝ* [n, m]).data i = (1 : ℝ*) := rfl
+    rw [h1]
+    ring
+  have h_Ξ : Exp.exp (A' + (Ξ - 1) * ∞) ≈ Exp.exp A' * Ξ := by
+    rw [hbridge]
+    exact ExpAdd_MulInfty.eq.Mul_Stack_Bool.rect.ndarray p A
   generalize A' + (Ξ - 1) * ∞ = a' at h_Ξ ⊢
   apply (XEq.is.All_XEqGetS.of.GtLength_0.ndarray (s := [n, m]) (by simp)
     a'.softmax ([i : n] Exp.exp A'[i] * Ξ[i] / id (α := NDArray ℝ* []) ((Exp.exp A'[i] * Ξ[i]).sum 0))).mpr
@@ -375,4 +395,4 @@ private lemma ndarray
 
 
 -- created on 2026-10-01
--- updated on 2026-12-30
+-- updated on 2027-01-01

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bptpartitioncount
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bsdsepdegree
 public import Theorem.StatisticalMechanics.Code.Walls.bc69count.Part2

@@ -1,6 +1,5 @@
-import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.MeasureTheory.Section_1_2_1.Part15
+import Theorem.Analysis.MeasureTheory.Section_1_2_1.Part7
 open BoundedInterval
 @[path]
 private lemma main

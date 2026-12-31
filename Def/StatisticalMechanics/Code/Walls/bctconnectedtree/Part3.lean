@@ -29,7 +29,7 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
-def bct_dstarE (i j : Fin 6) : Prop :=
+@[expose] def bct_dstarE (i j : Fin 6) : Prop :=
   (i = 0 ∧ j = 1) ∨ (i = 0 ∧ j = 2) ∨ (i = 0 ∧ j = 3) ∨ (i = 1 ∧ j = 4) ∨ (i = 1 ∧ j = 5)
 
 end StatMech.Walls

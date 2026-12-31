@@ -8,8 +8,11 @@ public section
 
 open Ideal Polynomial
 open scoped Pointwise
+open scoped Classical
 
 
+set_option maxHeartbeats 999999 in
+set_option synthInstance.maxHeartbeats 400000 in
 /--
 [hensel_lift_ramificationIdx_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
 -/
@@ -42,13 +45,16 @@ lemma hensel_lift_ramificationIdx_eq_one
   (hα : IntermediateField.adjoin (IsLocalRing.ResidueField A) {α} = ⊤)
   (β : B)
   (hβ : (Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)) β = α)
-  [IsDiscreteValuationRing ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β}))]
-  [IsLocalHom (algebraMap A ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β})))] :
+  [hDVR : IsDiscreteValuationRing ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β}))]
+  [hLoc : IsLocalHom (algebraMap A ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β})))] :
 -- imply
-  (IsLocalRing.maximalIdeal A).ramificationIdx' (IsLocalRing.maximalIdeal ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β}))) = 1 := by
+  (IsLocalRing.maximalIdeal A).ramificationIdx'
+    (@IsLocalRing.maximalIdeal ↥(integralClosure A ↥(IntermediateField.adjoin K {algebraMap B L β}))
+      _ hDVR.toIsLocalRing) = 1 := by
 -- proof
   set E₀ := IntermediateField.adjoin K {algebraMap B L β}
   set C := integralClosure A ↥E₀
+  haveI : IsDiscreteValuationRing ↥C := hDVR
   haveI : FiniteDimensional K ↥E₀ := IntermediateField.finiteDimensional_left E₀
   haveI : Algebra.IsSeparable K ↥E₀ := IntermediateField.isSeparable_tower_bot K E₀
   haveI hFU : Algebra.FormallyUnramified A ↥C :=
@@ -150,7 +156,7 @@ lemma integralClosure_formallyUnramified_of_hensel_lift
   have hmap : Ideal.map (algebraMap A ↥C) (IsLocalRing.maximalIdeal A) =
     IsLocalRing.maximalIdeal ↥C := by
     exact map_maximalIdeal_eq_of_ramificationIdx_one (A := A) (B := ↥C)
-      (hensel_lift_ramificationIdx_eq_one α hα β hβ)
+      (hensel_lift_ramificationIdx_eq_one (K := K) (L := L) α hα β hβ)
   exact Algebra.FormallyUnramified.of_map_maximalIdeal hmap
 set_option maxHeartbeats 999999 in
 set_option synthInstance.maxHeartbeats 400000 in
@@ -281,7 +287,8 @@ lemma adjoin_degree_eq_resDeg_of_hensel_lift
     rw [show (1 : ℕ) = Module.finrank (IsLocalRing.ResidueField ↥C)
       (IsLocalRing.ResidueField ↥C) from (Module.finrank_self _).symm]
     exact ((AlgEquiv.ofBijective (Algebra.ofId _ _) hbij).toLinearEquiv.finrank_eq).symm
-  rwa [htower, hfCB_eq_one, mul_one]
+  rw [htower, hfCB_eq_one, mul_one]
+  exact hfund.symm
 
 /--
 [thm_10_13_exists_unram_subext_of_degree_f](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1023.lean)
@@ -553,7 +560,7 @@ lemma thm_10_13_unram_le
       algebraMap ↥E L (algebraMap ↥C_E ↥E a)
     have := congr_arg (algebraMap ↥E L) hab
     simp only [map_mul] at this
-    convert this using 1
+    convert this using 1 <;> rfl
   have hab_E₀ : ι_E₀_L a₀ = x * ι_E₀_L b₀ := by
     rw [← hL_compat a, ← hL_compat b, hab_L]
   have ha₀_in_E₀ : ι_E₀_L a₀ ∈ E₀ :=
@@ -1189,7 +1196,7 @@ lemma dvr_card_inertia_subgroupOf_eq
     change (x' : L) * bL = aL
     have := congr_arg (algebraMap ↥E L) hab
     simp only [map_mul] at this
-    convert this using 1
+    convert this using 1 <;> rfl
   have hσ_hab : σ x * bL = aL := by
     calc σ x * bL = σ x * σ bL := by rw [hbL, hfix_L b]
       _ = σ (x * bL) := by rw [map_mul]
@@ -1554,6 +1561,12 @@ lemma cor_7_14_fixedField_inertia_map_and_sep
       exact (IsScalarTower.algebraMap_apply A ↥C B a).symm
     have : IsLocalHom ((algebraMap ↥C B).comp (algebraMap A ↥C)) := hcomp ▸ inferInstance
     exact isLocalHom_of_comp (algebraMap A ↥C) (algebraMap ↥C B)
+  haveI : FiniteDimensional K ↥E := IntermediateField.finiteDimensional_left E
+  haveI : IsFractionRing ↥C ↥E :=
+    integralClosure.isFractionRing_of_finite_extension K ↥E
+  haveI : IsNoetherian A ↥C :=
+    IsIntegralClosure.isNoetherian A K ↥E (integralClosure A ↥E)
+  haveI : Module.Finite A ↥C := inferInstance
   have hramIdx := dvr_ramIdx_fixedField_inertia_eq_one A K B L
   have hmap : Ideal.map (algebraMap A ↥C) (IsLocalRing.maximalIdeal A) =
     IsLocalRing.maximalIdeal ↥C := by

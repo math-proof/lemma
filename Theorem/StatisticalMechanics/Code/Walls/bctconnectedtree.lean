@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bctconnectedtree
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bgeexploration.Part2
 public import Instance.StatisticalMechanics.Code.Walls.bctconnectedtree
@@ -35,7 +36,7 @@ theorem bct_fiberForest_adj_iff {β V : Type} {H : SimpleGraph V} {p q : β × V
   constructor
   · rintro ⟨hne, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
     · exact ⟨h1, h2⟩
-    · exact ⟨h1.symm, H.symm h2⟩
+    · exact ⟨h1.symm, h2.symm⟩
   · rintro ⟨h1, h2⟩
     exact ⟨fun hpq => (H.ne_of_adj h2) (by rw [hpq]), Or.inl ⟨h1, h2⟩⟩
 

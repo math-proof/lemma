@@ -31,7 +31,7 @@ universe u
 
 attribute [instance] instFintypeSignsTimesUnits
 
-noncomputable def instFintypeRayClassGroup (K : Type u) [Field K] [NumberField K]
+@[instance] noncomputable def instFintypeRayClassGroup (K : Type u) [Field K] [NumberField K]
     (𝔪 : Modulus K) : Fintype (RayClassGroup K 𝔪) :=
 
 

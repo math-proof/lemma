@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.GeneralTrifurcationPattern
+import all Def.StatisticalMechanics.Code.Percolation.CanonicalTrifCount
+import all Def.StatisticalMechanics.Code.Percolation.LatticeThreeExitTree.Part2
+import all Def.StatisticalMechanics.Code.Percolation.LatticeThreeExitTree.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.InfiniteClusterTail.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.LatticeThreeExitTree.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.TreeExteriorAmalgam
@@ -89,9 +93,9 @@ theorem three_infinite_clusters_finite_pattern_canonical_trifurcation
     apply StatMech.Lattice.mk_mem_bondFinsetTouch (hTlat a b hab)
     have h := hTG a b hab
     rcases ha : a.1 with qa | ia <;> rcases hb : b.1 with qb | ib
-    · exact Or.inl (by simpa only [boxFinsetBK, Set.Finite.mem_toFinset] using qa.2)
-    · exact Or.inl (by simpa only [boxFinsetBK, Set.Finite.mem_toFinset] using qa.2)
-    · exact Or.inr (by simpa only [boxFinsetBK, Set.Finite.mem_toFinset] using qb.2)
+    · exact Or.inl (by simpa only [threeExitSite, boxFinsetBK, Set.Finite.mem_toFinset] using qa.2)
+    · exact Or.inl (by simpa only [threeExitSite, boxFinsetBK, Set.Finite.mem_toFinset] using qa.2)
+    · exact Or.inr (by simpa only [threeExitSite, boxFinsetBK, Set.Finite.mem_toFinset] using qb.2)
     · simp [threeExitGraph, ha, hb] at h
   have htreeOpen : ∀ {a b : C}, T.Adj a b → U.Adj (embed a) (embed b) := by
     intro a b hab
@@ -155,9 +159,9 @@ theorem three_infinite_clusters_finite_pattern_canonical_trifurcation
       rw [degree_eq_one_iff_existsUnique_adj] at hdeg
       obtain ⟨z, _hz, huniq⟩ := hdeg
       have h0 : (stem 0).1 = z := huniq (stem 0).1 (by
-        simpa only [hh] using hTG hub (stem 0) (hstemAdj 0))
+        simpa only [threeExitTip, hh] using hTG hub (stem 0) (hstemAdj 0))
       have h1 : (stem 1).1 = z := huniq (stem 1).1 (by
-        simpa only [hh] using hTG hub (stem 1) (hstemAdj 1))
+        simpa only [threeExitTip, hh] using hTG hub (stem 1) (hstemAdj 1))
       exact (by decide : (0 : Fin 3) ≠ 1)
         (hstemInj (Subtype.ext (h0.trans h1.symm)))
   obtain ⟨hubCore, hhubCore⟩ := hhubCore

@@ -1,7 +1,7 @@
 import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfiniteDiv
 import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfinitesimalDiv
-import Lemma.Hyperreal.LeSt.of.Le.NotInfinite
-import Lemma.Hyperreal.NotInfiniteDiv.of.InfinitesimalDivSquareSub.Infinite.Infinite
+import Lemma.Hyperreal.LeStdPart.Le.NotInfinite
+import Lemma.Hyperreal.NotInfiniteDiv.InfinitesimalDivSquare_AddAddSquareS_1.Infinite.Infinite
 import Lemma.Nat.Gt0Add.Lt_0.Lt_0
 import Lemma.Nat.Ne.of.Lt
 import Lemma.Rat.DivSquareSub.eq.DivSubAddDivS.Ne_0.Ne_0
@@ -20,12 +20,12 @@ private lemma main
 -- imply
   b > 0 := by
 -- proof
-  have h_inf_ab := NotInfiniteDiv.of.InfinitesimalDivSquareSub.Infinite.Infinite h_a h_b h
+  have h_inf_ab := NotInfiniteDiv.InfinitesimalDivSquare_AddAddSquareS_1.Infinite.Infinite h_a h_b h
   rw [SquareSub.comm] at h
   rw [Add.comm (b := a²)] at h
-  have h_inf_ba := NotInfiniteDiv.of.InfinitesimalDivSquareSub.Infinite.Infinite h_b h_a h
-  have h_a_ne_0 := Ne_0.of.Infinite h_a
-  have h_b_ne_0 := Ne_0.of.Infinite h_b
+  have h_inf_ba := NotInfiniteDiv.InfinitesimalDivSquare_AddAddSquareS_1.Infinite.Infinite h_b h_a h
+  have h_a_ne_0 := Ne_0.Infinite h_a
+  have h_b_ne_0 := Ne_0.Infinite h_b
   rw [DivSquareSub.eq.DivSubAddDivS.Ne_0.Ne_0 h_b_ne_0 h_a_ne_0] at h
   by_contra h_b_0
   simp at h_b_0
@@ -40,14 +40,14 @@ private lemma main
       apply Le.of.Lt
       apply Gt0Add.Lt_0.Lt_0 h_div_ab_neg h_div_ba_neg
     have h_inf_sub_add_divs : ¬(a / b + b / a - 2) → ∞ := NotInfiniteSub.of.NotInfinite h_inf_add_divs (r := 2)
-    have h_st_le := LeSt.of.Le.NotInfinite h_inf_sub_add_divs h_le
-    apply NotInfinitesimal.of.NeSt_0
+    have h_st_le := LeStdPart.Le.NotInfinite h_inf_sub_add_divs h_le
+    apply NotInfinitesimal.NeStdPart_0
     linarith
   have h_inf_add : ¬(a / b + b / a + 1 / (b * a)) → ∞ := by
     apply NotInfiniteAdd.NotInfinite.NotInfinite h_inf_add_divs
     apply Infinitesimal.NotInfinite.InfiniteDiv
     ·
-      apply NotInfinitesimal.of.Infinite
+      apply NotInfinitesimal.Infinite
       apply InfiniteMul.Infinite.Infinite h_b h_a
     ·
       apply NotInfinite

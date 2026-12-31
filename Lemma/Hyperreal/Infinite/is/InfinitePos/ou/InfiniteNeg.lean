@@ -1,7 +1,7 @@
 import Lemma.Bool.And_Or.is.OrAndS
 import Lemma.Hyperreal.InfiniteNeg.is.Infinite.Lt_0
 import Lemma.Hyperreal.InfinitePos.is.Infinite.Gt_0
-import Lemma.Hyperreal.Ne_0.of.Infinite
+import Lemma.Hyperreal.Ne_0.Infinite
 open Bool Hyperreal
 
 
@@ -27,7 +27,7 @@ private lemma main
   rw [OrAndS.is.And_Or]
   simp
   intro h
-  have h := Ne_0.of.Infinite h
+  have h := Ne_0.Infinite h
   aesop
 
 

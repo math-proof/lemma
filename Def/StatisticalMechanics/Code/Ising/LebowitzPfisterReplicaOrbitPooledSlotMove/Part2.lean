@@ -5,7 +5,7 @@ public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrb
 open Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/LebowitzPfisterReplicaOrbitPooledSlotMove.lean -/
 /-

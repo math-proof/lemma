@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWQOneMixedSquare
+import all Def.StatisticalMechanics.Code.RSW.Defs.Part3
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.RSWStripSymmetry.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part101
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4

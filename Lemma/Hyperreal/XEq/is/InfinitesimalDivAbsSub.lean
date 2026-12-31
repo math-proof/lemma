@@ -2,13 +2,13 @@ import Lemma.Rat.Pow1.eq.One
 import Lemma.Int.EqSub.is.Eq_Add
 import Lemma.Rat.Div.ne.Zero.of.Ne_0.Ne_0
 import Lemma.Hyperreal.GeStdPart.Ge.FunctionNot_Infty
-import Lemma.Hyperreal.Lt0Mul.of.InfinitesimalDivAbsSub.Infinite.Infinite
+import Lemma.Hyperreal.Lt0Mul.InfinitesimalDivAbs_AddAddAbsS_1.Infinite.Infinite
 import Lemma.Hyperreal.Eq_0.Infinitesimal
 import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal
-import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.Ne_0
+import Lemma.Hyperreal.InfinitesimalSub.EqStdPart.Ne_0
 import Lemma.Hyperreal.Lt0Mul.is.InfinitesimalDivSquareSub.Infinite.Infinite
-import Lemma.Hyperreal.NotInfinitesimalDivAbsSub.of.Infinite.NotInfinite
-import Lemma.Hyperreal.NotInfinitesimalDivSquareSub.of.Infinite.NotInfinite
+import Lemma.Hyperreal.NotInfinitesimalDivAbs_AddAddAbsS_1.NotInfinite.Infinite
+import Lemma.Hyperreal.NotInfinitesimalDivSquare_AddAddSquareS_1.NotInfinite.Infinite
 import Lemma.Hyperreal.XEq.is.InfinitesimalDivSquareSub
 import Lemma.Real.Eq_1.of.AddInv.eq.Two
 open Hyperreal Int Nat Rat Real ArchimedeanClass
@@ -49,26 +49,26 @@ private lemma main
     if h_inf_a : a → ∞ then
       have h_inf_a_abs := InfiniteAbs.of.Infinite h_inf_a
       if h_inf_b : b → ∞ then
-        have h_a_ne_0 := Ne_0.of.Infinite h_inf_a
-        have h_b_ne_0 := Ne_0.of.Infinite h_inf_b
-        have h_inf_ab := NotInfiniteDiv.of.InfinitesimalDivSquareSub.Infinite.Infinite h_inf_a h_inf_b h
+        have h_a_ne_0 := Ne_0.Infinite h_inf_a
+        have h_b_ne_0 := Ne_0.Infinite h_inf_b
+        have h_inf_ab := NotInfiniteDiv.InfinitesimalDivSquare_AddAddSquareS_1.Infinite.Infinite h_inf_a h_inf_b h
         rw [SquareSub.comm] at h
         rw [Add.comm (b := a²)] at h
-        have h_inf_ba := NotInfiniteDiv.of.InfinitesimalDivSquareSub.Infinite.Infinite h_inf_b h_inf_a h
+        have h_inf_ba := NotInfiniteDiv.InfinitesimalDivSquare_AddAddSquareS_1.Infinite.Infinite h_inf_b h_inf_a h
         have h_mul_pos := Lt0Mul.is.InfinitesimalDivSquareSub.Infinite.Infinite h_inf_b h_inf_a h
         rw [DivSquareSub.eq.DivSubAddDivS.Ne_0.Ne_0 h_b_ne_0 h_a_ne_0] at h
         have h_inf_add_divs := NotInfiniteAdd.NotInfinite.NotInfinite h_inf_ab h_inf_ba
         have h_st_sub_add_divs : stdPart (a / b + b / a - 2) = stdPart (a / b + b / a) - 2 := by
           rw [show (2 : ℝ*) = (2 : ℝ) by rfl]
-          rw [StSub.eq.SubSt.of.NotInfinite h_inf_add_divs]
+          rw [StdPartSub.eq.SubStdPart.NotInfinite h_inf_add_divs]
         have h_st_add_add_divs : stdPart (a / b + b / a + 1 / (b * a)) = stdPart (a / b + b / a) := by
-          rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_inf_add_divs]
+          rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite h_inf_add_divs]
           ·
             apply EqAdd.of.Eq_Sub.left
             conv_lhs => simp
             conv_rhs => simp
             apply EqSt_0.of.Infinitesimal
-            apply InfinitesimalMul.of.Infinitesimal.Infinitesimal
+            apply InfinitesimalMul.Infinitesimal.Infinitesimal
             repeat apply InfinitesimalInv.of.Infinite (by assumption)
           ·
             conv =>
@@ -77,7 +77,7 @@ private lemma main
               arg 1
               simp
             apply NotInfiniteMul.of.NotInfinite.NotInfinite
-            repeat apply NotInfiniteInv.of.Infinite (by assumption)
+            repeat apply NotInfiniteInv.Infinite (by assumption)
         have h := EqSt_0.of.Infinitesimal h
         have h_st_div : stdPart (b / a) > 0 := by
           apply GtStdPart_0.Gt_0.FunctionNot_Infty.NotInfinitesimal _ h_inf_ba
@@ -85,15 +85,15 @@ private lemma main
             apply Lt0Div.of.Lt0Mul h_mul_pos
           ·
             by_contra h_eps_ba
-            have := InfinitesimalMul.of.Infinitesimal.NotInfinite h_eps_ba h_inf_ab
+            have := InfinitesimalMul.NotInfinite.Infinitesimal h_eps_ba h_inf_ab
             rw [MulDivS.eq.One.of.Ne_0.Ne_0 (by assumption) (by assumption)] at this
             have := NotInfinitesimal.Ne_0 (r := 1) (by simp)
             contradiction
         have h_st_add_divs : stdPart (a / b + b / a) ≠ 0 := by
-          rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_inf_ab h_inf_ba]
+          rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite h_inf_ab h_inf_ba]
           rw [StDiv.eq.InvStInv (a := a)]
           linarith [GtInv_0.of.Gt_0 h_st_div]
-        rw [StDiv.eq.DivStS.of.NotInfinite.NotInfinitesimal] at h
+        rw [StdPartDiv.eq.DivStdPartS.NotInfinitesimal.NotInfinite] at h
         ·
           rw [h_st_sub_add_divs, h_st_add_add_divs] at h
           rw [DivSub.eq.SubDivS] at h
@@ -101,10 +101,10 @@ private lemma main
           have h := Eq.of.Sub.eq.Zero h
           have h := EqMul.of.Eq_Div.Ne_0 h_st_add_divs h
           simp at h
-          rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_inf_ab h_inf_ba] at h
+          rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite h_inf_ab h_inf_ba] at h
           rw [StDiv.eq.InvStInv (a := a)] at h
           have h_st := Eq_1.of.AddInv.eq.Two h
-          have h := InfinitesimalSub.of.EqSt.Ne_0 (by simp) h_st
+          have h := InfinitesimalSub.EqStdPart.Ne_0 (by simp) h_st
           have h_a_ne_0 := NeAbs_0.of.Ne_0 h_a_ne_0
           rw [Div.eq.DivDivS.of.Ne_0 h_a_ne_0]
           rw [DivAbsS.eq.AbsDiv]
@@ -112,15 +112,15 @@ private lemma main
           repeat rw [DivAdd.eq.AddDivS]
           repeat rw [Div.eq.One.of.Ne_0 (by assumption)]
           rw [DivAbsS.eq.AbsDiv]
-          apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+          apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal
           ·
             apply InfinitesimalAbs.of.Infinitesimal
             rwa [InfinitesimalSub.comm]
           ·
-            apply NotInfinitesimal.of.NeSt_0
+            apply NotInfinitesimal.NeStdPart_0
             suffices stdPart (1 + |b / a| + 1 / |a|) = 2 by
               linarith
-            rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite]
+            rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite]
             ·
               have h_st_inv : stdPart |a|⁻¹ = 0 := by
                 rw [StInv.eq.InvSt]
@@ -128,7 +128,7 @@ private lemma main
                 apply EqStdPart_0 h_inf_a_abs
               simp [h_st_inv]
               have h_inf_div := NotInfiniteAbs.of.NotInfinite h_inf_ba
-              have := StAdd.eq.Add_St.of.NotInfinite h_inf_div (r := 1)
+              have := StdPartAdd.eq.Add_StdPart.NotInfinite h_inf_div (r := 1)
               simp at this
               rw [this]
               rw [StAbs.eq.AbsSt]
@@ -136,7 +136,7 @@ private lemma main
             ·
               apply NotInfiniteAdd.of.NotInfinite.left
               apply NotInfiniteAbs.of.NotInfinite
-              apply NotInfinite.of.NeSt_0
+              apply NotInfinite.NeStdPart_0
               linarith
             ·
               conv =>
@@ -144,7 +144,7 @@ private lemma main
                 arg 1
                 arg 1
                 simp
-              apply NotInfiniteInv.of.Infinite h_inf_a_abs
+              apply NotInfiniteInv.Infinite h_inf_a_abs
         ·
           apply NotInfiniteSub.of.NotInfinite
           apply NotInfiniteAdd.NotInfinite.NotInfinite h_inf_ab h_inf_ba
@@ -152,19 +152,19 @@ private lemma main
           rw [Add.comm]
           apply NotInfinitesimalAdd.of.NotInfinitesimal.Infinitesimal
           ·
-            apply NotInfinitesimal.of.NeSt_0 h_st_add_divs
+            apply NotInfinitesimal.NeStdPart_0 h_st_add_divs
           ·
-            apply InfinitesimalDiv.of.NotInfinite.Infinite
+            apply InfinitesimalDiv.NotInfinite.Infinite
             ·
               apply NotInfinite
             ·
               apply InfiniteMul.Infinite.Infinite
               repeat assumption
       else
-        have := NotInfinitesimalDivSquareSub.of.Infinite.NotInfinite h_inf_a h_inf_b
+        have := NotInfinitesimalDivSquare_AddAddSquareS_1.NotInfinite.Infinite h_inf_a h_inf_b
         contradiction
     else if h_inf_b : b → ∞ then
-      have h := NotInfinitesimalDivSquareSub.of.Infinite.NotInfinite h_inf_b h_inf_a
+      have h := NotInfinitesimalDivSquare_AddAddSquareS_1.NotInfinite.Infinite h_inf_b h_inf_a
       rw [SquareSub.comm] at h
       rw [Add.comm (b := b²)] at h
       contradiction
@@ -176,33 +176,33 @@ private lemma main
         repeat apply NotInfinitePow.of.NotInfinite (by assumption)
       have h := NotInfinitesimalDiv.NotInfinitesimal.NotInfinite h_inf_add_squares h
       have h := Infinitesimal.of.InfinitesimalPow h
-      apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+      apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal
       ·
         apply InfinitesimalAbs.of.Infinitesimal h
       ·
-        apply NotInfinitesimalAdd.of.Ge_0.Gt_0
+        apply NotInfinitesimalAdd.Gt_0.Ge_0
         repeat linarith
   ·
     if h_inf_a : a → ∞ then
       have h_inf_a_abs := InfiniteAbs.of.Infinite h_inf_a
       if h_inf_b : b → ∞ then
-        have h_a_ne_0 := Ne_0.of.Infinite h_inf_a
-        have h_b_ne_0 := Ne_0.of.Infinite h_inf_b
-        have h_inf_ab := NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite h_inf_a h_inf_b h
+        have h_a_ne_0 := Ne_0.Infinite h_inf_a
+        have h_b_ne_0 := Ne_0.Infinite h_inf_b
+        have h_inf_ab := NotInfiniteDiv.InfinitesimalDivAbs_AddAddAbsS_1.Infinite.Infinite h_inf_a h_inf_b h
         rw [AbsSub.comm] at h
         rw [Add.comm (b := |a|)] at h
-        have h_inf_ba := NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite h_inf_b h_inf_a h
-        have h_mul_pos := Lt0Mul.of.InfinitesimalDivAbsSub.Infinite.Infinite h_inf_b h_inf_a h
+        have h_inf_ba := NotInfiniteDiv.InfinitesimalDivAbs_AddAddAbsS_1.Infinite.Infinite h_inf_b h_inf_a h
+        have h_mul_pos := Lt0Mul.InfinitesimalDivAbs_AddAddAbsS_1.Infinite.Infinite h_inf_b h_inf_a h
         rw [DivAbsSub.eq.DivAbsSubDiv.Ne_0.Ne_0 h_a_ne_0] at h
         have h_st_sub_add_divs : stdPart |b / a - 1| = |stdPart (b / a) - 1| := by
           rw [StAbs.eq.AbsSt]
           rw [show (1 : ℝ*) = (1 : ℝ) by simp]
-          rw [StSub.eq.SubSt.of.NotInfinite h_inf_ba]
+          rw [StdPartSub.eq.SubStdPart.NotInfinite h_inf_ba]
         have h_st_add_add_divs : stdPart (|b / a| + |a|⁻¹ + 1) = |stdPart (b / a)| + 1 := by
-          rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite]
+          rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite]
           ·
             simp
-            rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite]
+            rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite]
             .
               rw [StAbs.eq.AbsSt]
               apply EqAdd.of.Eq_Sub.left
@@ -212,17 +212,17 @@ private lemma main
             .
               apply NotInfiniteAbs.of.NotInfinite h_inf_ba
             .
-              apply NotInfiniteInv.of.Infinite h_inf_a_abs
+              apply NotInfiniteInv.Infinite h_inf_a_abs
           ·
             apply NotInfiniteAdd.NotInfinite.NotInfinite
             .
               apply NotInfiniteAbs.of.NotInfinite h_inf_ba
             .
-              apply NotInfiniteInv.of.Infinite h_inf_a_abs
+              apply NotInfiniteInv.Infinite h_inf_a_abs
           .
             apply NotInfinite
         have h := EqSt_0.of.Infinitesimal h
-        rw [StDiv.eq.DivStS.of.NotInfinite.NotInfinitesimal] at h
+        rw [StdPartDiv.eq.DivStdPartS.NotInfinitesimal.NotInfinite] at h
         ·
           rw [h_st_sub_add_divs, h_st_add_add_divs] at h
           have h_st_add_divs : |stdPart (b / a)| + 1 ≠ 0 := by
@@ -235,7 +235,7 @@ private lemma main
                 apply Lt0Div.of.Lt0Mul h_mul_pos
               ·
                 by_contra h_eps_ba
-                have := InfinitesimalMul.of.Infinitesimal.NotInfinite h_eps_ba h_inf_ab
+                have := InfinitesimalMul.NotInfinite.Infinitesimal h_eps_ba h_inf_ab
                 rw [MulDivS.eq.One.of.Ne_0.Ne_0 h_b_ne_0 h_a_ne_0] at this
                 have := NotInfinitesimal.Ne_0 (r := 1) (by simp)
                 contradiction
@@ -252,14 +252,14 @@ private lemma main
           rw [DivSub.eq.SubDivS]
           repeat rw [Div.eq.One.of.Ne_0 (by assumption)]
           rw [Pow1.eq.One]
-          apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+          apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal
           ·
-            apply InfinitesimalSquare.of.Infinitesimal
+            apply InfinitesimalSquare.Infinitesimal
             rw [InfinitesimalSub.comm]
-            apply InfinitesimalSub.of.EqSt.NotInfinite h_inf_ba h
+            apply InfinitesimalSub.EqStdPart.NotInfinite h_inf_ba h
           ·
             rw [Add.comm]
-            apply NotInfinitesimalAdd.of.Ge_0.Gt_0
+            apply NotInfinitesimalAdd.Gt_0.Ge_0
             .
               apply Le0Add.of.Ge_0.Ge_0
               .
@@ -273,7 +273,7 @@ private lemma main
           apply NotInfiniteAbs.of.NotInfinite
           apply NotInfiniteSub.of.NotInfinite h_inf_ba
         ·
-          apply NotInfinitesimalAdd.of.Ge_0.Gt_0
+          apply NotInfinitesimalAdd.Gt_0.Ge_0
           ·
             apply Le0Add.of.Ge_0.Ge_0
             .
@@ -283,10 +283,10 @@ private lemma main
           ·
             simp
       else
-        have := NotInfinitesimalDivAbsSub.of.Infinite.NotInfinite h_inf_a h_inf_b
+        have := NotInfinitesimalDivAbs_AddAddAbsS_1.NotInfinite.Infinite h_inf_a h_inf_b
         contradiction
     else if h_inf_b : b → ∞ then
-      have h := NotInfinitesimalDivAbsSub.of.Infinite.NotInfinite h_inf_b h_inf_a
+      have h := NotInfinitesimalDivAbs_AddAddAbsS_1.NotInfinite.Infinite h_inf_b h_inf_a
       rw [AbsSub.comm] at h
       rw [Add.comm (b := |b|)] at h
       contradiction
@@ -296,9 +296,9 @@ private lemma main
         apply NotInfiniteAdd.of.NotInfinite
         apply NotInfiniteAdd.NotInfinite.NotInfinite
         repeat apply NotInfiniteAbs.of.NotInfinite (by assumption)
-      apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+      apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal
       .
-        apply InfinitesimalSquare.of.Infinitesimal
+        apply InfinitesimalSquare.Infinitesimal
         apply Infinitesimal.of.InfinitesimalAbs
         apply NotInfinitesimalDiv.NotInfinitesimal.NotInfinite h_inf_add_abss h
       .
@@ -308,7 +308,7 @@ private lemma main
           repeat apply NotInfiniteSquare.of.NotInfinite (by assumption)
         have h_ge_add_add_square : (a² + b² + 1) ≥ 1 := by nlinarith
         have := GeStdPart.Ge.FunctionNot_Infty h_inf_add_squares h_ge_add_add_square
-        apply NotInfinitesimal.of.NeSt_0
+        apply NotInfinitesimal.NeStdPart_0
         linarith
 
 

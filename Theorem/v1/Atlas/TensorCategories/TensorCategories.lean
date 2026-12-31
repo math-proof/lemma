@@ -111,7 +111,13 @@ public import Def.v1.Atlas.TensorCategories.code.Ch1Theorems
 public import Def.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
 public import Structure.CategoryTheory.IsHopfAlgebraFiltration.All_Imp_ImpLeSLoewyLength
 public import Structure.CategoryTheory.IsFullHopfAlgebraFiltration.IsHopfAlgebraFiltration_LD.All_IffLeSLoewyLength
-public import Abbrev.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part4
+public import Mathlib.LinearAlgebra.TensorProduct.Submodule
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+public import Mathlib.CategoryTheory.Linear.FunctorCategory
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import Mathlib.CategoryTheory.Products.Basic
+public import Abbrev.TypeMax.Type.Type
 public import Def.v1.Atlas.TensorCategories.code.ComoduleDuals
 public import Theorem.v1.Atlas.TensorCategories.code.ConcreteInstancesModule
 public import Def.v1.Atlas.TensorCategories.code.CoradicalFiltration.Part8
@@ -293,7 +299,10 @@ public import Def.v1.Atlas.TensorCategories.code.PerronFrobeniusProof.Part2
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
-public import Abbrev.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Def.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
+public import Structure.TensorCategories.Proposition_1_37_1.All_GgGgEqLeftQuantumTrace.All_EqLeftQuantumTrace_Gg_Hom_AddLeftQuantumTraceS.All_GgEqLeftQuantumTraceS.All_EqLeftQuantumTraceS_Gg.All_EqRightQuantumTraceS_Gg
+public import Structure.TensorCategories.Proposition_1_38_5_IsCharacter.All_GgEqPivotalDimensionS.All_EqPivotalDimension_Biprod.EqPivotalDimension_TensorUnit_Id
+public import Class.TensorCategories.SphericalCategory
 public import Structure.TensorCategories.Proposition_1_37_3.All_Eq_AddLeftQuantumTraceS.All_Eq_AddRightQuantumTraceS
 public import Theorem.v1.Atlas.TensorCategories.code.PointedCoalgebras
 public import Abbrev.v1.Atlas.TensorCategories.code.PointedTensorCategory

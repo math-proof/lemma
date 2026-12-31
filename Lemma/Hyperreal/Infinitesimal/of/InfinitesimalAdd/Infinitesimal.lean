@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.InfinitesimalSub.of.Infinitesimal.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalSub.Infinitesimal.Infinitesimal
 import Lemma.Nat.Add
 open Hyperreal Nat
 
@@ -19,7 +19,7 @@ private lemma main
 -- imply
   y → 0 := by
 -- proof
-  have h_sub := InfinitesimalSub.of.Infinitesimal.Infinitesimal h h_x
+  have h_sub := InfinitesimalSub.Infinitesimal.Infinitesimal h h_x
   simp at h_sub
   assumption
 

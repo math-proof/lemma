@@ -1,10 +1,10 @@
 import Lemma.Hyperreal.Infinitesimal.InfinitesimalDivSquare_AddAddSquareS_1.Infinitesimal
 import Lemma.Hyperreal.InfinitesimalSub
-import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
-import Lemma.Hyperreal.NotInfiniteDiv_AddAddSquareS.of.StDiv.eq.One
+import Lemma.Hyperreal.InfinitesimalSub.EqStdPart.NotInfinite
+import Lemma.Hyperreal.NotInfiniteDivAddS_1.EqStdPartDiv
 import Lemma.Hyperreal.Eq_0.InfinitesimalAdd.Infinitesimal
 import Lemma.Hyperreal.XEq.is.OrAndS
-import Lemma.Hyperreal.StDiv.eq.One.of.InfinitesimalDivSquareSub.NotInfinitesimal.NotInfinitesimal
+import Lemma.Hyperreal.EqStdPartDiv.EqStdPartDivAddS_1.NotInfinitesimal.NotInfinitesimal
 import Lemma.Rat.DivSquareSub.eq.Sub1DivAddS
 open Hyperreal Int Nat Rat
 
@@ -23,10 +23,10 @@ private lemma main
     obtain h | h := h
     ·
       let ⟨h_a, h_b⟩ := h
-      apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+      apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal
       ·
         apply InfinitesimalPow.of.Infinitesimal
-        apply InfinitesimalSub.of.Infinitesimal.Infinitesimal h_a h_b
+        apply InfinitesimalSub.Infinitesimal.Infinitesimal h_a h_b
       ·
         apply NotInfinitesimalAdd.Ne_0.Infinitesimal
         ·
@@ -37,18 +37,18 @@ private lemma main
     ·
       let ⟨h_ab, h_b⟩ := h
       if h_a : a → 0 then
-        have h_ab_div := InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal h_a h_b
-        have := NotInfinitesimalSub.of.Infinitesimal.Ne_0 h_ab_div (by simp) (r := 1)
+        have h_ab_div := InfinitesimalDiv.NotInfinitesimal.Infinitesimal h_a h_b
+        have := NotInfinitesimalSub.Ne_0.Infinitesimal h_ab_div (by simp) (r := 1)
         contradiction
       else
         have h := EqStdPart h_ab
         rw [DivSquareSub.eq.Sub1DivAddS]
         rw [InfinitesimalSub.comm]
-        apply InfinitesimalSub.of.EqSt.NotInfinite
+        apply InfinitesimalSub.EqStdPart.NotInfinite
         ·
-          apply NotInfiniteDiv_AddAddSquareS.of.StDiv.eq.One h
+          apply NotInfiniteDivAddS_1.EqStdPartDiv h
         ·
-          apply StDiv_AddAddSquareS.eq.One.of.StDiv.eq.One h
+          apply EqStdPartDivAddS_1.EqStdPartDiv h
   ·
     if h_a : a → 0 then
       simp [h_a]
@@ -74,9 +74,9 @@ private lemma main
         rw [DivSquareSub.eq.Sub1DivAddS] at h
         rw [InfinitesimalSub.comm] at h
         have h := EqStdPart h
-        have h := StDiv.eq.One.of.InfinitesimalDivSquareSub.NotInfinitesimal.NotInfinitesimal h_a h_b h
-        apply InfinitesimalSub.of.EqSt.NotInfinite _ h
-        apply NotInfinite.of.NeSt_0
+        have h := EqStdPartDiv.EqStdPartDivAddS_1.NotInfinitesimal.NotInfinitesimal h_a h_b h
+        apply InfinitesimalSub.EqStdPart.NotInfinite _ h
+        apply NotInfinite.NeStdPart_0
         linarith
 
 

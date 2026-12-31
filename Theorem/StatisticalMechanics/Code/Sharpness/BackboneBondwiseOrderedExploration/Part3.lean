@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneOrderedDeterminedCut.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneExplorationSelector.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneOrderedDeterminedCut.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneActualSelectorSwitching.Part3
@@ -55,7 +56,6 @@ theorem profileFlux_eq_of_outsideCopies_eq
     · rintro ⟨hiU, hie⟩
       refine ⟨⟨hiU, ?_⟩, hie⟩
       simpa [endsM, hie] using he
-  dsimp only at hcard
   rw [hfilter S, hfilter T] at hcard
   exact hcard
 

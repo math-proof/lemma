@@ -1,6 +1,6 @@
 import Lemma.Hyperreal.Imp_Infty.is.Imp_Infty
 import Lemma.Hyperreal.Infinitesimal.is.Infinitesimal
-import Lemma.Hyperreal.InfinitesimalSub.of.StDiv.eq.One.NotInfinite
+import Lemma.Hyperreal.InfinitesimalSub.EqStdPartDiv.NotInfinite
 import Lemma.Hyperreal.XEq.is.OrInfinitesimalSSub
 open Hyperreal Real
 
@@ -21,16 +21,16 @@ private lemma main
     assumption
   ·
     if h_a_eps : a → 0 then
-      apply InfinitesimalSub.of.Infinitesimal.Infinitesimal h_a_eps
+      apply InfinitesimalSub.Infinitesimal.Infinitesimal h_a_eps
       apply Infinitesimal.of.Infinitesimal h h_a_eps
     else
       have h_b_eps := NotInfinitesimal.of.NotInfinitesimal h' h_a_eps
       rw [show (2 : ℝ*) = (2 : ℝ) by rfl] at h_eps
       have h_st := EqStdPart h_eps
       have h_div_ab := Infinitesimal.NotInfinite.InfiniteDiv h_b_eps h_a
-      rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite h_div_ab] at h_st
+      rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite h_div_ab] at h_st
       ·
-        apply InfinitesimalSub.of.StDiv.eq.One.NotInfinite h_a
+        apply InfinitesimalSub.EqStdPartDiv.NotInfinite h_a
         apply Eq_1.of.Add_Inv.eq.Two
         rwa [InvStInv.eq.StDiv]
       ·

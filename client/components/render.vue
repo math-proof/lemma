@@ -8,7 +8,7 @@
             <input type=hidden name=set_option :value=JSON.stringify(set_option) />
             <input type=hidden name=date :value=JSON.stringify(date) />
             <declaration v-for="lean, index in self.declaration" :lean=lean :index=index />
-            <lemma v-for="row, index in self.lemma" :comment=row.comment :attribute=row.attribute :accessibility=row.accessibility :name=row.name :instImplicit=row.instImplicit :strictImplicit=row.strictImplicit :implicit=row.implicit :explicit=row.explicit :given=row.given :default=row.default :imply=row.imply :proof=row.proof :proofOpen="!!self.proofOpen[index]" :index=index />
+            <lemma v-for="row, index in self.lemma" :wrapper=row.wrapper :comment=row.comment :attribute=row.attribute :accessibility=row.accessibility :name=row.name :instImplicit=row.instImplicit :strictImplicit=row.strictImplicit :implicit=row.implicit :explicit=row.explicit :given=row.given :default=row.default :imply=row.imply :proof=row.proof :proofOpen="!!self.proofOpen[index]" :index=index />
         </form>
 
         <template v-if="meta.error.length != 0">

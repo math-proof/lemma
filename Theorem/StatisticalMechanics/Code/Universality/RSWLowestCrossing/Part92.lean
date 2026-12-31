@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part90
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part89
+import all Def.StatisticalMechanics.Code.Universality.FrameChangeIso.Part7
 public import Theorem.StatisticalMechanics.Code.Percolation.Exploration.Part5
 public import Theorem.StatisticalMechanics.Code.Percolation.OffClusterIndep.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.SurfaceReassembly
@@ -48,8 +51,8 @@ theorem rlc_pimsEdgeEquiv_apply (e : Sym2 (Site 2)) :
 theorem rlc_dualReflectConfig_eq_pims
     (omega : ConfigSpace (Sym2 (Site 2))) (e : Sym2 (Site 2)) :
     rlc_dualReflectConfig omega e = !(omega (rlc_pimsEdgeEquiv e)) := by
-  rw [rlc_dualReflectConfig_apply, rlc_pimsEdgeEquiv_apply,
-    fci_faceDualConfig]
+  rw [rlc_dualReflectConfig_apply, rlc_pimsEdgeEquiv_apply]
+  simp only [fci_faceDualConfig]
 
 
 theorem rlc_pimsEdgeEquiv_reflected_mk_of_adj

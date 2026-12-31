@@ -85,7 +85,7 @@ set_option synthInstance.maxHeartbeats 400000
 noncomputable def completion_residueFieldEquiv
     (A : Type u_A₈') [CommRing A] [IsDedekindDomain A] [IsDomain A]
     (K : Type u_K₈') [Field K] [Algebra A K] [IsFractionRing A K]
-    (𝔭 : HeightOneSpectrum A) :
+    (𝔭 : IsDedekindDomain.HeightOneSpectrum A) :
     (↥(𝔭.adicCompletionIntegers K) ⧸
       IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≃+*
     (A ⧸ 𝔭.asIdeal) :=

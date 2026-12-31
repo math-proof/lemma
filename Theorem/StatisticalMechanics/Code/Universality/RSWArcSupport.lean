@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part8
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part31
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part76
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part83
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part91
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part93
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part97
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part98
 public import Theorem.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part101
 open Function MeasureTheory Set
 open scoped ENNReal NNReal BigOperators

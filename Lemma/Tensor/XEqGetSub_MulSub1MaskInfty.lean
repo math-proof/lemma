@@ -1,8 +1,4 @@
-import Lemma.Tensor.Eq_TensorReplicate
-import Lemma.Int.Sub.eq.Zero.is.Eq
-import Lemma.Int.Sub0.eq.Neg
 import Lemma.Hyperreal.XEq.of.Eq
-import Lemma.Nat.Sub.eq.Zero
 import Lemma.Hyperreal.Sub_Infty.to.NegInfty
 import Lemma.Tensor.EqGet1_1
 import Lemma.Tensor.EqMul0_0
@@ -13,9 +9,8 @@ import Lemma.Tensor.DataSub.eq.SubDataS
 import Lemma.Tensor.XEq.is.XEqDataS
 import Lemma.Vector.XEq.is.All_XEqGetS
 import Lemma.Vector.GetSub.eq.SubGetS
-import Batteries.Data.List.Lemmas
-import Def.Data.Nat.Nat
-import Instance.Data.Vector.Vector
+import Mathlib.Tactic
+import Lemma.Vector.EqGet0_0
 import Lemma.Nat.Eq.Eq.UFn
 import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Nat.Lt_Sub.of.LtAdd
@@ -59,8 +54,8 @@ set_option maxHeartbeats 500000
 
 /--
 attribute generated:
-- [path](?lemma=Tensor.GetAdd_MulSub_1.eq.Ite_Get)
-- [fin](?lemma=Tensor.GetAdd_MulSub_1.eq.Ite_Get.fin)
+- [path](?lemma=Tensor.XEqGetSub_MulSub1MaskInfty)
+- [fin](?lemma=Tensor.XEqGetSub_MulSub1MaskInfty.fin)
 -/
 @[path, fin]
 private lemma main
@@ -251,4 +246,4 @@ private lemma ndarray
 
 
 -- created on 2025-12-06
--- updated on 2026-12-31
+-- updated on 2027-01-01

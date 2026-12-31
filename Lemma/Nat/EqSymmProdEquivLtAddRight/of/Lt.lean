@@ -1,9 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part16
-open BoundedInterval
-open Pointwise
-open EuclideanSpace'
+open BoundedInterval Pointwise EuclideanSpace'
 
 
 /--
@@ -16,11 +14,12 @@ private lemma main
   {z : EuclideanSpace' d₂}
   {i : ℕ}
 -- given
-  (hi : i < d₁) :
+  (h₀ : i < d₁) :
 -- imply
-  (EuclideanSpace'.prod_equiv d₁ d₂).symm (y, z) ⟨i, Nat.lt_add_right d₂ hi⟩ = y ⟨i, hi⟩ :=
+  (EuclideanSpace'.prod_equiv d₁ d₂).symm (y, z) ⟨i, Nat.lt_add_right d₂ h₀⟩ = y ⟨i, h₀⟩ :=
 -- proof
-  EuclideanSpace'.prod_equiv_symm_apply_left y z hi
+  EuclideanSpace'.prod_equiv_symm_apply_left y z h₀
 
 
 -- created on 2026-10-22
+-- updated on 2027-01-01

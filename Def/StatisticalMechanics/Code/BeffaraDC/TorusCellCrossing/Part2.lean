@@ -4,7 +4,7 @@ public import Theorem.StatisticalMechanics.Code.BeffaraDC.TorusCellCrossing
 open SimpleGraph
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/BeffaraDC/TorusCellCrossing.lean -/
 /-

@@ -25,9 +25,9 @@ private lemma main
     left
     constructor
     .
-      apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hi h_not_sum_a
+      apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal hi h_not_sum_a
     .
-      apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hi' h_not_sum
+      apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal hi' h_not_sum
   else
     apply XEqDivS.of.XEq.XEq.NotInfinitesimal h_not_sum (All_XEqGetS.of.XEq h i) h_sum
 
@@ -58,9 +58,9 @@ private lemma Fun
     left
     constructor
     .
-      apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hi h_not_sum_a
+      apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal hi h_not_sum_a
     .
-      apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hi' h_not_sum
+      apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal hi' h_not_sum
   else
     apply XEqDivS.of.XEq.XEq.NotInfinitesimal h_not_sum h_i h_sum
 

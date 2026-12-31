@@ -1,11 +1,6 @@
 module
 public import Mathlib
-public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.IdealFactorization
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
-public import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
-public import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
+public import Def.v1.Atlas.NumberTheoryI.code.RayClassFields.Part3
 public import Instance.v1.Atlas.NumberTheoryI.code.RayClassFields.Part2
 
 
@@ -46,7 +41,7 @@ def RayGroup (K : Type u) [Field K] [NumberField K]
     (𝔪 : Modulus K) : Subgroup (FracIdealsCoprime K 𝔪) :=
   Subgroup.closure {I | IsRayGenerator 𝔪 I}
 
-def RayClassGroup (K : Type u) [Field K] [NumberField K]
+@[expose] def RayClassGroup (K : Type u) [Field K] [NumberField K]
     (𝔪 : Modulus K) : Type u :=
   (FracIdealsCoprime K 𝔪) ⧸ (RayGroup K 𝔪)
 

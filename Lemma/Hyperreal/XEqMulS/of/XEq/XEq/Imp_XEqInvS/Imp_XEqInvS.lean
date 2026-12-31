@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalMul.Infinitesimal.Infinitesimal
 import Lemma.Hyperreal.InfinitesimalMul.of.NotInfinite.Infinitesimal
 import Lemma.Hyperreal.XEqMulS.of.XEq.XEq.XEqInvS.Infinite
 open Hyperreal Nat Rat
@@ -22,7 +22,7 @@ private lemma main
     obtain ⟨hx, hy⟩ | ⟨hxy, hy⟩ := OrAndS.of.XEq h₁
     ·
       left
-      exact ⟨InfinitesimalMul.of.Infinitesimal.Infinitesimal ha hx, InfinitesimalMul.of.Infinitesimal.Infinitesimal hb hy⟩
+      exact ⟨InfinitesimalMul.Infinitesimal.Infinitesimal ha hx, InfinitesimalMul.Infinitesimal.Infinitesimal hb hy⟩
     ·
       if h_y_infty : y → ∞ then
         have h := XEqMulS.of.XEq.XEq.XEqInvS.Infinite h_y_infty (h_y h_y_infty) h₁ h₀
@@ -33,7 +33,7 @@ private lemma main
         left
         have h_x_ninfty : ¬x → ∞ := by
           intro h_x_infty
-          have hy0 := Ne_0.of.NotInfinitesimal hy
+          have hy0 := Ne_0.NotInfinitesimal hy
           have : NeZero y := ⟨hy0⟩
           have h_xy_infty : (x / y) → ∞ :=
             InfiniteDiv.Infinite.NotInfinite h_x_infty h_y_infty
@@ -42,8 +42,8 @@ private lemma main
           linarith
         have h_y_ninfty : ¬y → ∞ := h_y_infty
         constructor
-        · exact InfinitesimalMul.of.Infinitesimal.NotInfinite ha h_x_ninfty
-        · exact InfinitesimalMul.of.Infinitesimal.NotInfinite hb h_y_ninfty
+        · exact InfinitesimalMul.NotInfinite.Infinitesimal ha h_x_ninfty
+        · exact InfinitesimalMul.NotInfinite.Infinitesimal hb h_y_ninfty
   ·
     obtain ⟨hx, hy⟩ | ⟨hxy, hy⟩ := OrAndS.of.XEq h₁
     ·
@@ -55,7 +55,7 @@ private lemma main
         left
         have h_a_ninfty : ¬a → ∞ := by
           intro h_a_infty
-          have hb0 := Ne_0.of.NotInfinitesimal hb
+          have hb0 := Ne_0.NotInfinitesimal hb
           have : NeZero b := ⟨hb0⟩
           have h_ab_infty : (a / b) → ∞ :=
             InfiniteDiv.Infinite.NotInfinite h_a_infty h_b_infty
@@ -75,8 +75,8 @@ private lemma main
       have h_xy_fin : ¬(x / y) → ∞ := fun h => by
         have := EqStdPart_0 h
         simp [h_st_xy] at this
-      have hb0 := Ne_0.of.NotInfinitesimal hb
-      have hy0 := Ne_0.of.NotInfinitesimal hy
+      have hb0 := Ne_0.NotInfinitesimal hb
+      have hy0 := Ne_0.NotInfinitesimal hy
       if h_zero : b * y = 0 then
         obtain h_b | h_y := OrEqS_0.of.Mul.eq.Zero h_zero
         ·
@@ -94,20 +94,20 @@ private lemma main
         if h_y_infty : y → ∞ then
           if h_b_infty : b → ∞ then
             exfalso
-            exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.Infinite.Infinite h_b_infty h_y_infty)
+            exact (NotInfinite.Infinitesimal h_prod) (InfiniteMul.Infinite.Infinite h_b_infty h_y_infty)
           else
             exfalso
-            exact NotInfinite.of.Infinitesimal h_prod $ by
+            exact NotInfinite.Infinitesimal h_prod $ by
               rw [show b * y = y * b by ring]
               exact InfiniteMul.Infinite.NotInfinitesimal (a := y) (b := b) h_y_infty hb
         else if h_b_infty : b → ∞ then
           exfalso
-          exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.Infinite.NotInfinitesimal (a := b) (b := y) h_b_infty hy)
+          exact (NotInfinite.Infinitesimal h_prod) (InfiniteMul.Infinite.NotInfinitesimal (a := b) (b := y) h_b_infty hy)
         else
           rw [h_eq]
           constructor
           ·
-            apply InfinitesimalMul.of.Infinitesimal.NotInfinite h_prod
+            apply InfinitesimalMul.NotInfinite.Infinitesimal h_prod
             exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
           ·
             assumption
@@ -116,11 +116,11 @@ private lemma main
         constructor
         ·
           rw [show a * x / (b * y) = a / b * (x / y) by grind]
-          apply InfinitesimalSub.of.EqSt.NotInfinite
+          apply InfinitesimalSub.EqStdPart.NotInfinite
           ·
             exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
           ·
-            rw [StMul.eq.MulStS.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin]
+            rw [StdPartMul.eq.MulStdPartS.NotInfinite.NotInfinite h_ab_fin h_xy_fin]
             simp [h_st_ab, h_st_xy]
         ·
           exact NotInfinitesimalMul.NotInfinitesimal.NotInfinitesimal hb hy

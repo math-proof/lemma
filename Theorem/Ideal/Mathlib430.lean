@@ -20,7 +20,7 @@ public import Mathlib.Tactic.Ring
 public import Notation.Algebra.Ring.Action.Submonoid
 public import Instance.Compat_Mathlib430
 
-public section
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -91,15 +91,38 @@ noncomputable def ofMulActionFinsuppEquiv : (ofMulActionFinsupp k G H).Equiv (of
     ext
     simp
 
+end Bridge
+
+end Representation
+
+/-! ## Block C — Mathlib v4.30.0 Mathlib/RepresentationTheory/Rep/Basic.lean:336-346 and 404-412, names suffixed `Finsupp` -/
+
+namespace Rep
+
+open CategoryTheory
+
+universe w' u v
+
+variable {k : Type u} {G : Type v} [Ring k] [Monoid G]
+
+section
+
+variable (k G)
+
+noncomputable abbrev ofMulActionFinsupp (H : Type w') [MulAction G H] : Rep k G := -- [port] `noncomputable` added (4.30 file had a noncomputable section)
+  of <| Representation.ofMulActionFinsupp k G H
+
 noncomputable abbrev leftRegularFinsupp : Rep k G := -- [port] noncomputable
-  of <| Representation.ofMulActionFinsupp k G G
+  ofMulActionFinsupp k G G
 
 noncomputable abbrev diagonalFinsupp (n : ℕ) : Rep k G := -- [port] noncomputable
-  of <| Representation.ofMulActionFinsupp k G (Fin n → G)
+  ofMulActionFinsupp k G (Fin n → G)
 
 noncomputable def ofMulActionFinsuppIso (H : Type w') [MulAction G H] :
-    of (Representation.ofMulActionFinsupp k G H) ≅ ofMulAction k G H :=
+    ofMulActionFinsupp k G H ≅ ofMulAction k G H :=
   mkIso (Representation.ofMulActionFinsuppEquiv k G H)
+
+end
 
 noncomputable abbrev leftRegularHomFinsupp (A : Rep k G) (x : A) : leftRegularFinsupp k G ⟶ A := -- [port] noncomputable
   Rep.ofHom ⟨Finsupp.lift A k G fun g ↦ A.ρ g x, fun g ↦ by ext; simp⟩
@@ -180,9 +203,6 @@ example (e : AddAut A) : e⁻¹ = -e := rfl
 
 end Compat430
 
-end AddAut
-
-
 @[simp] public protected theorem smul_def' {A : Type*} [AddMonoid A] (f : AddAut A) (a : A) : f • a = f a := rfl
 
 end AddAut
@@ -207,8 +227,6 @@ def DistribMulAction.toAddAut' (G A : Type*) [Group G] [AddMonoid A] [DistribMul
   toFun := DistribMulAction.toAddEquiv A
   map_one' := AddEquiv.ext (one_smul _)
   map_mul' _ _ := AddEquiv.ext (mul_smul _ _)
-
-@[simps! +simpRhs]
 
 @[simps! +simpRhs]
 def AddAut.mulLeft' {R : Type*} [Semiring R] : Rˣ →* AddAut R :=

@@ -1,5 +1,5 @@
 import Def.Analysis.SpecialFunctions.Trigonometric
-import Lemma.Hyperreal.XEq.of.InfinitesimalSub
+import Lemma.Hyperreal.XEq.InfinitesimalSub
 open Filter Hyperreal
 
 
@@ -20,7 +20,7 @@ private lemma main
       apply (ArchimedeanClass.lt_of_lt_stdPart coeRingHom hx (by rwa [hst])).le
     ·
       apply (ArchimedeanClass.lt_of_stdPart_lt coeRingHom hx (by rwa [hst])).le
-  apply XEq.of.InfinitesimalSub
+  apply XEq.InfinitesimalSub
   rw [Hyperreal.cos]
   apply IsSt.of.Le0Mk.EqStdPart
   ·

@@ -26,7 +26,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-noncomputable def lpReplicaDecoratedOrbitAtomOfRowGate
+@[expose] noncomputable def lpReplicaDecoratedOrbitAtomOfRowGate
     (G : SimpleGraph V) (sites : I -> V)
     (m q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (tag : Copy (lpReplicaCurrentGraph G sites) m -> LPReplicaRowTag)

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWQOneRectangleCylinder
+import all Def.StatisticalMechanics.Code.RSW.Defs.Part3
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.RSWQOneInfiniteVolume
 public import Def.StatisticalMechanics.Code.Universality.RSWQOneRectangleCylinder
 open Set SimpleGraph MeasureTheory
@@ -158,7 +161,10 @@ theorem rq1_wiredInfiniteVolume_rectangle_eq
       Measure (ConfigSpace (Sym2 (Site 2)))).real
         (horizontalCrossingEvent a b c d) =
       rba_selfDualMeasure.real (horizontalCrossingEvent a b c d) := by
-  simpa [rba_selfDualMeasure] using
+  have hp : (⟨(1 : ℝ) / 2, by norm_num⟩ : NNReal) = 2⁻¹ := by
+    ext
+    norm_num
+  simpa only [rba_selfDualMeasure, hp] using!
     (rq1_wiredInfiniteVolume_rectangle_eq_bernoulli N a b c d hrect
       (by norm_num : (0 : ℝ) < 1 / 2)
       (by norm_num : (1 : ℝ) / 2 < 1))

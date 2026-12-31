@@ -88,14 +88,14 @@ end Int
 namespace MathlibExt.AlgebraicGeometry.EllipticCurve
 
 
-namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
+namespace ManinDegreeData
 
 /--
 [hasse_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/ManinSequence.lean)
 -/
 public theorem hasse_bound
   {q N : ℕ}
-  {data : ManinDegreeData q N} :
+  {data : MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData q N} :
 -- imply
   (((q : ℤ) + 1 - (N : ℤ)) ^ 2 ≤ 4 * (q : ℤ)) := by
 -- proof
@@ -123,7 +123,7 @@ public theorem hasse_bound
       simpa [dInt, hquadratic n] using hn
     · apply Int.ofNat_injective
       simpa [dInt, hquadratic (n + 1)] using hn1
-end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
+end ManinDegreeData
 end MathlibExt.AlgebraicGeometry.EllipticCurve
 
 

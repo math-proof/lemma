@@ -2,7 +2,6 @@ module
 
 public import Mathlib
 public import Def.NetPairing_Basic
-public import Structure.TateCurve_XMultAlignment
 public import Macro.WeierstrassCurve_DivPolyMulFormula
 
 @[expose] public section

@@ -36,7 +36,7 @@ private lemma main
       ·
         exact zero_mem A
       ·
-        have hkey : z = z ^ n * (z⁻¹) ^ (n - 1) := by
+        have hkey : z = z ^ n * z⁻¹ ^ (n - 1) := by
           rw [inv_pow, eq_comm, mul_inv_eq_iff_eq_mul₀ (pow_ne_zero _ hz0), ← pow_succ']
           congr 1; omega
         rw [hkey]; exact mul_mem hzn (pow_mem hzi _)

@@ -1,9 +1,6 @@
 module
 
-public import Theorem.HahnSeries.X0
-public import Theorem.LaurentSeries.LaurentCoeff
-public import Mathlib.Algebra.Polynomial.BigOperators
-public import Abbrev.ModularCurve_PhiGen
+public import Def.ModularCurve_PhiGen
 
 public noncomputable section
 
@@ -19,20 +16,6 @@ namespace ModularCurve
 section QTwist
 
 variable {R : Type*} [CommRing R]
-
-
-@[simp]
-public theorem qTwistFun_coeff (u : Rˣ) (f : LaurentSeries R) (k : ℤ) :
-    (qTwistFun u f).coeff k = (u ^ k : Rˣ) * f.coeff k := rfl
-
-
-public theorem support_qTwistFun (u : Rˣ) (f : LaurentSeries R) :
-    (qTwistFun u f).support = f.support := by
-  ext k
-  rw [HahnSeries.mem_support, HahnSeries.mem_support, qTwistFun_coeff]
-  exact not_congr (Units.mul_right_eq_zero _)
-
-open Finset renaming antidiagonal → pwoAntidiagonal, mem_antidiagonal → mem_pwoAntidiagonal in
 
 
 @[simp]
@@ -83,9 +66,9 @@ public theorem qTwist_qExpand (v : Rˣ) (N : ℕ) [NeZero N] (f : LaurentSeries 
 
 end QTwist
 
-section CosetSubst
+section EvalAtJqN
 
-variable {K : Type*} [Field K]
+variable (N : ℕ) [NeZero N]
 
 
 @[simp]
@@ -113,6 +96,8 @@ public theorem aeval_toRingHom_X (x : LaurentSeries ℚ) :
   simp
 
 end Symmetry
+
+section SwapBivar
 
 
 @[simp]
@@ -152,6 +137,16 @@ public theorem cosetA_succ (b : Fin ℓ) : cosetA ℓ b.succ = 1 := if_neg (Fin.
 public theorem cosetB_succ (b : Fin ℓ) : cosetB ℓ b.succ = (b : ℕ) := by
   rw [cosetB, if_neg (Fin.succ_ne_zero b), Fin.val_succ, Nat.add_sub_cancel]
 
+
+instance instNeZeroPhiGenCosetA [hℓ : Fact (Nat.Prime ℓ)] (i : Fin (ℓ + 1)) :
+    NeZero (cosetA ℓ i) :=
+  ⟨by unfold cosetA; split <;> simp [hℓ.out.ne_zero]⟩
+
+end CosetIndex
+
+section ConjugateFamily
+
+variable {K : Type*} [Field K]
 
 public theorem cosetSubst_congr (ζ : Kˣ) {a a' b b' : ℕ} [NeZero a] [NeZero a'] (ha : a = a')
     (hb : b = b') (f : LaurentSeries K) : cosetSubst ζ a b f = cosetSubst ζ a' b' f := by
@@ -209,5 +204,8 @@ public theorem tPoleOrderLE_iff_poleOrderLE (f : LaurentSeries ℚ) (n : ℕ) :
     TPoleOrderLE f n ↔ PoleOrderLE f n :=
   Iff.rfl
 
-variable (J : LaurentSeries K)
+end PoleDefs
 
+end PhiGen
+
+end ModularCurve

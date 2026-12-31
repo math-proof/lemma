@@ -25,7 +25,7 @@ public section
 alias Nat.Gt.is.Ge.Ne := Nat.Gt.is.Ge.et.Ne
 alias Nat.Ge.Ne.is.Gt := Nat.Ge.et.Ne.is.Gt
 alias Nat.Ge.Ne.of.Gt := Nat.Ge.et.Ne.of.Gt
-alias Nat.Gt.of.Ge.Ne := Nat.Gt.of.Ge.et.Ne
+alias Real.Lt0.Ne_0.Le0 := Nat.Gt.of.Ge.et.Ne
 end
 
 

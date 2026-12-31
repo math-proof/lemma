@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bfggenuinecarrier
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bgtgenuineforest.Part3
 public import Def.StatisticalMechanics.Code.Walls.bfggenuinecarrier

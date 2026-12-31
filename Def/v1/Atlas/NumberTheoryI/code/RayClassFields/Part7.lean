@@ -1,12 +1,6 @@
 module
 public import Mathlib
-public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.IdealFactorization
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
-public import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
-public import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
-public import Instance.v1.Atlas.NumberTheoryI.code.RayClassFields.Part3
+public import Abbrev.v1.Atlas.NumberTheoryI.code.RayClassFields
 
 
 public section
@@ -29,7 +23,7 @@ variable {K : Type*} [Field K] [NumberField K]
 
 universe u
 
-noncomputable def choosePrimeOver (K : Type u) (L : Type u) [Field K] [Field L]
+@[expose] noncomputable def choosePrimeOver (K : Type u) (L : Type u) [Field K] [Field L]
     [NumberField K] [NumberField L] [Algebra K L]
     (𝔭 : FinitePlace K) : Ideal (NumberField.RingOfIntegers L) :=
   (Ideal.exists_ideal_over_prime_of_isIntegral (S := 𝓞 L) 𝔭.asIdeal ⊥ (by simp)).choose

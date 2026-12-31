@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bkgclassicalforest
+import all Def.StatisticalMechanics.Code.Walls.bgnglobalcontract.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bptpartitioncount.Part2
 public import Instance.StatisticalMechanics.Code.Walls.bgnglobalcontract

@@ -1,10 +1,10 @@
-import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
-import Lemma.Hyperreal.NotInfiniteDiv.of.InfinitesimalSubAddDivS.NotInfinitesimal
+import Lemma.Hyperreal.InfinitesimalSub.EqStdPart.NotInfinite
+import Lemma.Hyperreal.NotInfiniteDiv.InfinitesimalSubAddDivS.NotInfinitesimal
 import Lemma.Hyperreal.Infinitesimal.InfinitesimalSub.Infinitesimal
 import Lemma.Hyperreal.Infinitesimal.Infinitesimal.InfinitesimalSub
 import Lemma.Hyperreal.Infinitesimal.InfinitesimalSubAddDivS.Infinitesimal
 import Lemma.Hyperreal.XEq.is.OrAndS
-import Lemma.Hyperreal.StAdd.eq.AddStS.of.NotInfinite.NotInfinite
+import Lemma.Hyperreal.StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite
 import Lemma.Rat.SubDiv.eq.DivSub.of.Ne_0
 import Lemma.Real.Eq_1.of.Add_Inv.eq.Two
 open Hyperreal Nat Rat Real
@@ -25,7 +25,7 @@ private lemma main
   ·
     let ⟨h_a, h_b⟩ := h
     left
-    apply InfinitesimalSub.of.Infinitesimal.Infinitesimal h_a h_b
+    apply InfinitesimalSub.Infinitesimal.Infinitesimal h_a h_b
   ·
     let ⟨h_r, h_b⟩ := h
     right
@@ -35,8 +35,8 @@ private lemma main
     have h_r := EqStdPart h_r
     rw [StDiv.eq.InvStInv] at h_r
     simp at h_r
-    apply InfinitesimalSub.of.EqSt.NotInfinite _ h_r
-    apply NotInfinite.of.NeSt_0
+    apply InfinitesimalSub.EqStdPart.NotInfinite _ h_r
+    apply NotInfinite.NeStdPart_0
     linarith
   ·
     if h_a : a → 0 then
@@ -53,7 +53,7 @@ private lemma main
         contradiction
       else
         rw [SubDiv.eq.DivSub.of.Ne_0 (by grind)]
-        refine ⟨InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal h h_b, ?_⟩
+        refine ⟨InfinitesimalDiv.NotInfinitesimal.Infinitesimal h h_b, ?_⟩
         apply le_of_not_gt h_b
   ·
     if h_a : a → 0 then
@@ -71,23 +71,23 @@ private lemma main
         contradiction
       else
         have h_st := EqStdPart h
-        rw [StAdd.eq.AddStS.of.NotInfinite.NotInfinite] at h_st
+        rw [StdPartAdd.eq.AddStdPartS.NotInfinite.NotInfinite] at h_st
         ·
           conv_lhs at h_st =>
             arg 2
             rw [StDiv.eq.InvStInv]
           have h := Eq_1.of.Add_Inv.eq.Two h_st
-          refine ⟨InfinitesimalSub.of.EqSt.NotInfinite ?_ h, ?_⟩
+          refine ⟨InfinitesimalSub.EqStdPart.NotInfinite ?_ h, ?_⟩
           .
-            apply NotInfinite.of.NeSt_0
+            apply NotInfinite.NeStdPart_0
             linarith
           .
             apply le_of_not_gt h_b
         ·
-          apply NotInfiniteDiv.of.InfinitesimalSubAddDivS.NotInfinitesimal h_a h
+          apply NotInfiniteDiv.InfinitesimalSubAddDivS.NotInfinitesimal h_a h
         ·
           rw [Add.comm] at h
-          apply NotInfiniteDiv.of.InfinitesimalSubAddDivS.NotInfinitesimal h_b h
+          apply NotInfiniteDiv.InfinitesimalSubAddDivS.NotInfinitesimal h_b h
 
 
 -- created on 2025-12-09

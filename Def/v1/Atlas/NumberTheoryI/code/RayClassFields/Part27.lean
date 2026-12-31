@@ -1,11 +1,7 @@
 module
 public import Mathlib
-public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.IdealFactorization
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
-public import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
-public import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
+public import Def.v1.Atlas.NumberTheoryI.code.RayClassFields.Part8
+public import Def.v1.Atlas.NumberTheoryI.code.RayClassFields.Part26
 public import Instance.v1.Atlas.NumberTheoryI.code.RayClassFields.Part11
 
 
@@ -28,10 +24,6 @@ namespace RayClassField
 variable {K : Type*} [Field K] [NumberField K]
 
 universe u
-
-attribute [instance] instFintypeSignsTimesUnits
-
-attribute [instance] instFintypeRayClassGroup
 
 noncomputable def PolarDensity (K : Type*) [Field K] [NumberField K]
     (S : Set (Prime' K)) : Option ℚ :=
@@ -65,7 +57,7 @@ def SplitsCompletelyGen (K L : Type u) [Field K] [Field L]
     (𝔭 : Prime' K) : Prop :=
   ∀ (𝔔 : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers L)),
     𝔔.asIdeal.LiesOver 𝔭.asIdeal →
-    𝔭.asIdeal.ramificationIdx 𝔔.asIdeal = 1 ∧ 𝔭.asIdeal.inertiaDeg 𝔔.asIdeal = 1
+    𝔔.asIdeal.ramificationIdx (𝓞 K) = 1 ∧ 𝔔.asIdeal.inertiaDeg (𝓞 K) = 1
 
 def SplGen (K L : Type u) [Field K] [Field L]
     [NumberField K] [NumberField L] [Algebra K L] : Set (Prime' K) :=

@@ -1,6 +1,8 @@
 module
 public import Mathlib
-public import Abbrev.Analysis.Section_7_2.Part5
+public import Mathlib.Algebra.Field.Power
+public import Theorem.Analysis.Section_7_2.Part7
+public import Abbrev.Series.Series.Int
 public import Theorem.Analysis.Section_7_3
 public import Abbrev.Analysis.Section_7_4
 public import Theorem.Analysis.Section_8_1.Part4

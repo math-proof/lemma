@@ -1,6 +1,6 @@
 import Lemma.Hyperreal.InfiniteDiv.Infinite.NotInfinite
-import Lemma.Hyperreal.LeSt_0.of.Le_0
-import Lemma.Hyperreal.NotInfiniteNeg.of.Infinitesimal
+import Lemma.Hyperreal.LeStdPart_0.Le_0
+import Lemma.Hyperreal.FunctionNot_NegInfty.Infinitesimal
 import Lemma.Hyperreal.XEq.is.OrAndS
 import Lemma.Rat.Gt0Div.of.Lt_0.Gt_0
 open Hyperreal Rat
@@ -15,7 +15,7 @@ private lemma mp
   b → -∞ := by
 -- proof
   have h_or := OrAndS.of.XEq h
-  have h_a_eps := NotInfinitesimal.of.InfiniteNeg h_a
+  have h_a_eps := NotInfinitesimal.NotFunctionNot_NegInfty h_a
   simp [h_a_eps] at h_or
   let ⟨h_ab, h_b⟩ := h_or
   have h_st := EqStdPart h_ab
@@ -25,7 +25,7 @@ private lemma mp
   else if h_b_pos : b → +∞ then
     have ⟨h_b, h_b_pos⟩ := Infinite.InfinitePos.Gt_0 h_b_pos
     have h_ab := Gt0Div.of.Lt_0.Gt_0 h_a_neg h_b_pos
-    have h_ab_st := LeSt_0.of.Le_0 (by linarith) (x := a / b)
+    have h_ab_st := LeStdPart_0.Le_0 (by linarith) (x := a / b)
     linarith
   else if h_b : b = 0 then
     subst h_b

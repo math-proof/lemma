@@ -29,6 +29,6 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
-def bct_dstarG : SimpleGraph (Fin 6) := SimpleGraph.fromRel bct_dstarE
+@[expose] def bct_dstarG : SimpleGraph (Fin 6) := SimpleGraph.fromRel bct_dstarE
 
 end StatMech.Walls

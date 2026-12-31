@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSplitTag.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaTagEquiv
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitDecoratedAtoms.Part5
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSplitTag.Part2

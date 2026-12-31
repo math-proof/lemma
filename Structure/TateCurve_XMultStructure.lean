@@ -2,9 +2,6 @@ module
 
 public import Mathlib
 public import Def.TateCurve_QShift
-public import Theorem.Thm_TateCurve_pointX_inv
-public import Theorem.Thm_TateCurve_pointX_q_mul
-public import Theorem.Thm_TateCurve_pointX_zpow_mul
 public import Def.TateCurve_XMultStructure
 
 public section

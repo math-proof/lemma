@@ -62,7 +62,7 @@ public import Lemma.Fin.MulRothDenProductEvalAlgebraMap.eq.RothClearEval
 public import Lemma.Fin.Any_And_Det_RothMvHasse.ne.Zero.of.All_RothDegreeBoundOver.LinearIndependent
 public import Lemma.Vector.RothMvWeightFun_Mul.eq.DivRothMvWeight.All_Lt0.Lt0
 public import Lemma.MvPolynomial.Pderiv_RothMvHasse.eq.SMulAdd_1RothMvHasseAdd_Single.MvPolynomialFin_Rat.RothMvIndex
-public import Lemma.Nat.Factorial.le.Pow2Mul.of.Gt_0
+public import Lemma.Nat.Factorial.le.Pow2Mul.Gt_0
 public import Lemma.Vector.EqCoeffRothMvOfCoeff_RothBoxIndex.RothBox.RothCoeff
 public import Lemma.Real.Prod_PowAbsSub.le.RpowMulNegRothMvWeight.of.All_LeAbsSub_RpowDivNeg.Gt_0
 public import Lemma.Polynomial.RothPolyWronskianDerivativeRow0.eq.Zero

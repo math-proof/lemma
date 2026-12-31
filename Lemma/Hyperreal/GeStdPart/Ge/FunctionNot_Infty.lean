@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.GeStdPart_0.Ge_0
-import Lemma.Hyperreal.StSub.eq.SubSt.of.NotInfinite
+import Lemma.Hyperreal.StdPartSub.eq.SubStdPart.NotInfinite
 open Hyperreal ArchimedeanClass
 
 
@@ -14,7 +14,7 @@ private lemma main
   stdPart x ≥ r := by
 -- proof
   suffices stdPart (x - r) ≥ 0 by
-    rw [StSub.eq.SubSt.of.NotInfinite h] at this
+    rw [StdPartSub.eq.SubStdPart.NotInfinite h] at this
     simpa
   apply GeStdPart_0.Ge_0
   simpa

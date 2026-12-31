@@ -3,7 +3,8 @@ public import Mathlib
 public import Def.GroupTheory.Perm.Basics.Part4
 public import Instance.Decidable.IsInvolution
 public import Lemma.PowerSeries.CommutativeRings
-public import Abbrev.Combinatorics.Young.Definitions.Part5
+public import Def.Combinatorics.Young.Definitions.Part7
+public import Abbrev.SymmetricPolynomials.PermFin.FinSub_1
 open scoped Polynomial
 open MvPolynomial Finset
 

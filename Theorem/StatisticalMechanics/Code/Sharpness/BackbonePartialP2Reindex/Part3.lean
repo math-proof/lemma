@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialP2Reindex.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneBondwiseOrderedExploration.Part6
 public import Abbrev.StatisticalMechanics.Code.Sharpness.BackbonePartialP2Reindex
 open SimpleGraph Finset BigOperators

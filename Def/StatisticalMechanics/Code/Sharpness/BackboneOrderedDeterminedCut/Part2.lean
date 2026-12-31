@@ -25,7 +25,7 @@ namespace shb_OrderedLocalExploration
 variable {D E B : Type*} [DecidableEq E]
 
 
-def Selects (X : shb_OrderedLocalExploration D E B)
+@[expose] def Selects (X : shb_OrderedLocalExploration D E B)
     (omega : B -> Bool) : D -> List E -> Prop
   | _, [] => True
   | d, e :: es =>
@@ -33,7 +33,7 @@ def Selects (X : shb_OrderedLocalExploration D E B)
         X.Selects omega (X.advance d e) es
 
 
-def traceCut (X : shb_OrderedLocalExploration D E B) : D -> List E -> Set B
+@[expose] def traceCut (X : shb_OrderedLocalExploration D E B) : D -> List E -> Set B
   | _, [] => ∅
   | d, e :: es =>
       (X.tests d).determinedCut e ∪ X.traceCut (X.advance d e) es

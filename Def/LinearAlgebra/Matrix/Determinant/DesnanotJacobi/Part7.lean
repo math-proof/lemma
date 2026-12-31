@@ -9,7 +9,7 @@ public import Mathlib
 public import Def.Data.Fin.SkipTwo
 public import Def.LinearAlgebra.Matrix.Determinant.PermFinset
 public import Theorem.Finset.PermFinset
-public import Macro.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
+public import Syntax.Macro.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
 
 @[expose] public section
 

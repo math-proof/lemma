@@ -1,0 +1,15 @@
+import Initialize.Tactic.Attr.Basic
+
+
+@[path]
+private lemma main
+  {n : ℤ}
+-- given
+  (h : n % 2 ≠ 1) :
+-- imply
+  n % 2 = 0 := by
+-- proof
+  omega
+
+
+-- created on 2019-10-11

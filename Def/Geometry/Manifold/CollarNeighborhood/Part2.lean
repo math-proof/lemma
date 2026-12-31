@@ -9,7 +9,8 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
-public import Abbrev.Geometry.Manifold.CollarNeighborhood.Part2
+public import Theorem.Geometry.Manifold.CollarNeighborhood
+public import Abbrev.CollarNeighborhoodWanted.SetProdCollarFaceCollarNeighborhoodWantedManifoldGeometry_Ico0.Real.OpenPartialHomeomorph_EuclideanHalfSpace
 
 @[expose] public section
 

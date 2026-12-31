@@ -1,7 +1,7 @@
 module
 
 public import Def.Data.List.Slice
-public import Macro.Term.IsConstant
+public import Syntax.Macro.Term.IsConstant
 
 @[expose] public section
 

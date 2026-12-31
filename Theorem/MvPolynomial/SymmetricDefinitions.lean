@@ -10,6 +10,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.Combinatorics.Young.Definitions.Part8
 public import Theorem.Equiv.Basics
+public import Abbrev.SymmetricPolynomials.Type.Nat
 open MvPolynomial hiding R
 open Finset
 open AlgebraicCombinatorics.SymmetricPolynomials

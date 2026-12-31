@@ -1,5 +1,5 @@
-import Lemma.Hyperreal.InfinitesimalDiv.of.NotInfinite.Infinite
-import Lemma.Hyperreal.NotInfinite.of.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalDiv.NotInfinite.Infinite
+import Lemma.Hyperreal.NotInfinite.Infinitesimal
 open Hyperreal
 
 
@@ -17,8 +17,9 @@ private lemma main
 -- imply
   (a / b) → 0 := by
 -- proof
-  apply InfinitesimalDiv.of.NotInfinite.Infinite _ h_b
-  apply NotInfinite.of.Infinitesimal h_a
+  apply InfinitesimalDiv.NotInfinite.Infinite _ h_b
+  apply NotInfinite.Infinitesimal h_a
 
 
 -- created on 2025-12-20
+-- updated on 2026-12-31

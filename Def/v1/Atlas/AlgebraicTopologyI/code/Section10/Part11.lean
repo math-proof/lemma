@@ -9,7 +9,7 @@ public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part6
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Def.v1.Atlas.AlgebraicTopologyI.code.LocalityPrinciple.Part5
 public import Instance.PreservesMonomorphisms
-public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section10.Part2
+public import Abbrev.SphereHomology.TopCat_ChainComplexAddCommGrpCatNat
 open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 
 

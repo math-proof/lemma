@@ -1,5 +1,8 @@
 module
 
+import all Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber
+import all Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part2
+import all Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part4
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
@@ -7,6 +10,8 @@ public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
 public section
 
 open KroneckerWeber
+open IsDedekindDomain
+open IsDedekindDomain.HeightOneSpectrum
 
 
 namespace KroneckerWeber
@@ -14,7 +19,6 @@ namespace KroneckerWeber
 /--
 [cyclotomic_prime_irreducible_padic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma cyclotomic_prime_irreducible_padic
   {p : ℕ}
   [hp : Fact (Nat.Prime p)] :
@@ -33,8 +37,9 @@ lemma cyclotomic_prime_irreducible_padic
   have hinj : Function.Injective (algebraMap ℤ ℤ_[p]) := Int.cast_injective
   have heis_Zp : g.IsEisensteinAt (IsLocalRing.maximalIdeal ℤ_[p]) := by
     refine ⟨?_, ?_, ?_⟩
-    · have : g.Monic := (Polynomial.cyclotomic.monic p ℤ_[p]).comp (Polynomial.monic_X_add_C 1)
-      (by rw [Polynomial.natDegree_X_add_C]; exact Nat.one_ne_zero)
+    · have : g.Monic :=
+        (Polynomial.cyclotomic.monic p ℤ_[p]).comp (Polynomial.monic_X_add_C 1)
+          (by rw [Polynomial.natDegree_X_add_C]; exact Nat.one_ne_zero)
       rw [this.leadingCoeff]
       exact fun h => (IsLocalRing.maximalIdeal.isMaximal ℤ_[p]).ne_top
         (Ideal.eq_top_of_isUnit_mem _ h isUnit_one)
@@ -92,7 +97,6 @@ namespace KroneckerWeber
 /--
 [hensel_padic_unit_root_p_eq_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma hensel_padic_unit_root_p_eq_two
   {p : ℕ}
   [Fact (Nat.Prime p)]
@@ -132,7 +136,6 @@ namespace KroneckerWeber
 /--
 [cyclotomic_product_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma cyclotomic_product_identity
   [CommRing R]
   [IsDomain R]
@@ -173,7 +176,6 @@ namespace KroneckerWeber
 /--
 [isUnit_geom_sum_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma isUnit_geom_sum_prod
   [Field L]
   {p : ℕ}
@@ -201,7 +203,6 @@ namespace KroneckerWeber
 /--
 [eisenstein_element_generates_cyclotomic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma eisenstein_element_generates_cyclotomic
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
@@ -269,7 +270,7 @@ lemma eisenstein_element_generates_cyclotomic
     ↥(IntermediateField.adjoin ℚ_[p] ({α} : Set L)) = p - 1 := by
     rw [IntermediateField.adjoin.finrank hα_int, ← hminpoly, natDegree_X_pow_add_C]
   have hL_rank : Module.finrank ℚ_[p] L = p - 1 := by
-    rw [IsCyclotomicExtension.finrank L (cyclotomic_prime_irreducible_padic p),
+    rw [IsCyclotomicExtension.finrank L (cyclotomic_prime_irreducible_padic (p := p)),
       Nat.totient_prime hprime]
   have htop : IntermediateField.adjoin ℚ_[p] ({α} : Set L) = ⊤ := by
     rw [IntermediateField.finrank_eq_one_iff_eq_top.symm]
@@ -286,7 +287,6 @@ namespace KroneckerWeber
 /--
 [cor_10_17_tame_decomp_with_input](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma cor_10_17_tame_decomp_with_input
   {p : ℕ}
   [Fact (Nat.Prime p)]
@@ -325,7 +325,6 @@ namespace KroneckerWeber
 /--
 [lemma_20_5_consequence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma lemma_20_5_consequence
   {p : ℕ}
   [Fact (Nat.Prime p)]
@@ -346,7 +345,6 @@ namespace KroneckerWeber
 /--
 [projToLastTwo_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma projToLastTwo_surjective
   {p : ℕ} :
 -- imply
@@ -362,7 +360,6 @@ namespace KroneckerWeber
 /--
 [inertia_decomp_ZpZ3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma inertia_decomp_ZpZ3
   {p : ℕ}
   [Fact (Nat.Prime p)]
@@ -381,7 +378,7 @@ lemma inertia_decomp_ZpZ3
   set H := f.ker with hH_def
   set L := IntermediateField.fixedField H
   have hsurj : Function.Surjective f := by
-    intro y; obtain ⟨z, hz⟩ := projToLastTwo_surjective p y
+    intro y; obtain ⟨z, hz⟩ := (projToLastTwo_surjective (p := p)) y
     exact ⟨φ.symm z, by simp [hf_def, hz]⟩
   have galIso : (↥L ≃ₐ[ℚ_[p]] ↥L) ≃* Multiplicative (ZMod p × ZMod p) :=
     (IsGalois.normalAutEquivQuotient H).symm.trans
@@ -404,7 +401,6 @@ namespace KroneckerWeber
 /--
 [ZMod_square_not_cyclic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma ZMod_square_not_cyclic
   {p : ℕ}
   [Fact (Nat.Prime p)] :
@@ -437,7 +433,6 @@ namespace KroneckerWeber
 /--
 [Z4Z3_cyclic_quartic_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma Z4Z3_cyclic_quartic_count :
 -- imply
   Nat.card {H : Subgroup (Multiplicative (ZMod 4 × ZMod 4 × ZMod 4)) // H.index = 4 ∧ IsCyclic (Multiplicative (ZMod 4 × ZMod 4 × ZMod 4) ⧸ H)} = 28 :=
@@ -451,7 +446,6 @@ namespace KroneckerWeber
 /--
 [galois_quotient_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma galois_quotient_extension
   {F : Type u₁} [Field F]
   {L : Type u₂} [Field L] [Algebra F L] [FiniteDimensional F L] [IsGalois F L]
@@ -478,7 +472,6 @@ namespace KroneckerWeber
 /--
 [liesInCyclotomicExtension_of_finrank_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma liesInCyclotomicExtension_of_finrank_one
   {K : Type*}
   [Field K]
@@ -503,7 +496,6 @@ namespace KroneckerWeber
 /--
 [surjective_of_toMultiplicative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma surjective_of_toMultiplicative
   [AddZeroClass A]
   [AddZeroClass B]
@@ -515,7 +507,10 @@ lemma surjective_of_toMultiplicative
 -- proof
   intro y
   obtain ⟨x, hx⟩ := hf (Multiplicative.toAdd y)
-  exact ⟨Multiplicative.ofAdd x, by simp [AddMonoidHom.toMultiplicative, hx]⟩
+  refine ⟨Multiplicative.ofAdd x, ?_⟩
+  change Multiplicative.ofAdd (f x) = y
+  rw [hx]
+  exact ofAdd_toAdd y
 
 end KroneckerWeber
 
@@ -524,7 +519,6 @@ namespace KroneckerWeber
 /--
 [surjective_prodMap_addMonoidHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma surjective_prodMap_addMonoidHom
   [AddZeroClass A]
   [AddZeroClass B]
@@ -550,7 +544,6 @@ namespace KroneckerWeber
 /--
 [finrank_fixedField_mul_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma finrank_fixedField_mul_card
   {F : Type*}
   [Field F]
@@ -574,7 +567,6 @@ namespace KroneckerWeber
 /--
 [finrank_fixedField_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma finrank_fixedField_lt
   {F : Type*}
   [Field F]
@@ -589,7 +581,7 @@ lemma finrank_fixedField_lt
 -- imply
   Module.finrank F ↥(IntermediateField.fixedField H) < Module.finrank F K := by
 -- proof
-  have hmul := finrank_fixedField_mul_card F K H
+  have hmul := finrank_fixedField_mul_card (F := F) (K := K) (H := H)
   have hfr_pos : 0 < Module.finrank F ↥(IntermediateField.fixedField H) :=
     Module.finrank_pos
   nlinarith
@@ -601,7 +593,6 @@ namespace KroneckerWeber
 /--
 [fixedField_isAbelianExtension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma fixedField_isAbelianExtension
   {F : Type*}
   [Field F]
@@ -615,9 +606,8 @@ lemma fixedField_isAbelianExtension
 -- given
   (hcomm : ∀ σ τ : (K ≃ₐ[F] K), σ * τ = τ * σ) :
 -- imply
-  IsAbelianExtension F ↥(IntermediateField.fixedField H) where isGalois :=
--- proof
-  inferInstance
+  IsAbelianExtension F ↥(IntermediateField.fixedField H) where
+    isGalois := inferInstance
     comm := by
       intro σ τ
       let e := IsGalois.normalAutEquivQuotient H
@@ -638,7 +628,6 @@ namespace KroneckerWeber
 /--
 [fixedField_sup_of_inf_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma fixedField_sup_of_inf_bot
   {F : Type*}
   [Field F]
@@ -671,7 +660,6 @@ namespace KroneckerWeber
 /--
 [adicCompletionIntegers_scalarTower](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma adicCompletionIntegers_scalarTower
   [CommRing A]
   [IsDedekindDomain A]
@@ -700,24 +688,24 @@ lemma adicCompletionIntegers_scalarTower
 -- given
   (h_compat : ∀ x : ↥(𝔭.adicCompletionIntegers K), ((algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L))) x).val = (algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)) x.val) :
 -- imply
-  letI : Algebra (↥(𝔭.adicCompletionIntegers K)) (𝔮.adicCompletion L) := RingHom.toAlgebra ((algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)).comp (algebraMap (↥(𝔭.adicCompletionIntegers K)) (𝔭.adicCompletion K))) IsScalarTower (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L)) (𝔮.adicCompletion L) := by
+  letI : Algebra (↥(𝔭.adicCompletionIntegers K)) (𝔮.adicCompletion L) :=
+    RingHom.toAlgebra ((algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)).comp
+      (algebraMap (↥(𝔭.adicCompletionIntegers K)) (𝔭.adicCompletion K)))
+  IsScalarTower (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L)) (𝔮.adicCompletion L) := by
 -- proof
   letI : Algebra (↥(𝔭.adicCompletionIntegers K)) (𝔮.adicCompletion L) :=
     RingHom.toAlgebra ((algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)).comp
       (algebraMap (↥(𝔭.adicCompletionIntegers K)) (𝔭.adicCompletion K)))
   exact IsScalarTower.of_algebraMap_eq (fun x => (h_compat x).symm)
-end
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 999999 in
-universe u_A₅ u_K₅ u_L₅ u_B₅ in
 
+end KroneckerWeber
+universe u_A₅ u_K₅ u_L₅ u_B₅
 
 namespace KroneckerWeber
 
 /--
 [withZero_mul_eq_exp_neg_one_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma withZero_mul_eq_exp_neg_one_aux
   {x y : WithZero (Multiplicative ℤ)}
 -- given
@@ -743,11 +731,10 @@ lemma withZero_mul_eq_exp_neg_one_aux
     rw [← toAdd_mul, hprod]; rfl
   obtain h | h := eq_or_ne (Multiplicative.toAdd x) 0
   · left; exact_mod_cast show x = (1 : Multiplicative ℤ) by
-    change Multiplicative.ofAdd (Multiplicative.toAdd x) = Multiplicative.ofAdd 0; rw [h]
+      change Multiplicative.ofAdd (Multiplicative.toAdd x) = Multiplicative.ofAdd 0; rw [h]
   · right; have hm0 : Multiplicative.toAdd y = 0 := by omega
     exact_mod_cast show y = (1 : Multiplicative ℤ) by
       change Multiplicative.ofAdd (Multiplicative.toAdd y) = Multiplicative.ofAdd 0; rw [hm0]
-open IsDedekindDomain.HeightOneSpectrum in
 
 end KroneckerWeber
 
@@ -756,7 +743,6 @@ namespace KroneckerWeber
 /--
 [prop_8_11_map_asIdeal_eq_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma prop_8_11_map_asIdeal_eq_maximalIdeal
   [CommRing A]
   [IsDedekindDomain A]
@@ -812,7 +798,6 @@ lemma prop_8_11_map_asIdeal_eq_maximalIdeal
     apply Ideal.span_le.mpr
     simp only [Set.singleton_subset_iff]
     exact Ideal.mem_map_of_mem _ hπ_mem
-set_option synthInstance.maxHeartbeats 200000 in
 
 end KroneckerWeber
 
@@ -821,7 +806,6 @@ namespace KroneckerWeber
 /--
 [prop_8_11_comap_maximalIdeal_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma prop_8_11_comap_maximalIdeal_pow
   [CommRing B]
   [IsDomain B]
@@ -858,8 +842,6 @@ lemma prop_8_11_comap_maximalIdeal_pow
     show (algebraMap (↥(𝔮.adicCompletionIntegers L)) (𝔮.adicCompletion L))
       ⟨↑π, π.2⟩ = (↑π : 𝔮.adicCompletion L) from rfl]
   rw [valuedAdicCompletion_eq_valuation' 𝔮 (algebraMap B L b), valuation_of_algebraMap, hVπn]
-set_option synthInstance.maxHeartbeats 400000 in
-
 end KroneckerWeber
 
 namespace KroneckerWeber
@@ -867,7 +849,6 @@ namespace KroneckerWeber
 /--
 [prop_8_11_ideal_power_completion_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma prop_8_11_ideal_power_completion_iff
   [CommRing A]
   [IsDedekindDomain A]
@@ -892,7 +873,7 @@ lemma prop_8_11_ideal_power_completion_iff
 -- imply
   Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n ↔ Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n := by
 -- proof
-  rw [← prop_8_11_map_asIdeal_eq_maximalIdeal (K := K) 𝔭, Ideal.map_map,
+  rw [← prop_8_11_map_asIdeal_eq_maximalIdeal (K := K) (𝔭 := 𝔭), Ideal.map_map,
     show (algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L))).comp
       (algebraMap A (↥(𝔭.adicCompletionIntegers K))) =
       algebraMap A (↥(𝔮.adicCompletionIntegers L)) from
@@ -902,7 +883,7 @@ lemma prop_8_11_ideal_power_completion_iff
       (algebraMap B (↥(𝔮.adicCompletionIntegers L))).comp (algebraMap A B) from
       IsScalarTower.algebraMap_eq A B (↥(𝔮.adicCompletionIntegers L)),
     ← Ideal.map_map, Ideal.map_le_iff_le_comap,
-    prop_8_11_comap_maximalIdeal_pow (L := L) 𝔮 n]
+    prop_8_11_comap_maximalIdeal_pow (L := L) (𝔮 := 𝔮) (n := n)]
 
 end KroneckerWeber
 
@@ -911,7 +892,6 @@ namespace KroneckerWeber
 /--
 [ch8_10_ramificationIdx_eq_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma ch8_10_ramificationIdx_eq_aux
   [CommRing A]
   [IsDedekindDomain A]
@@ -933,12 +913,12 @@ lemma ch8_10_ramificationIdx_eq_aux
   [IsScalarTower A (𝔭.adicCompletionIntegers K) (𝔮.adicCompletionIntegers L)]
   [IsScalarTower A B (𝔮.adicCompletionIntegers L)] :
 -- imply
-  Ideal.ramificationIdx (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)) (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = Ideal.ramificationIdx 𝔭.asIdeal 𝔮.asIdeal := by
+  Ideal.ramificationIdx' (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)) (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = Ideal.ramificationIdx' 𝔭.asIdeal 𝔮.asIdeal := by
 -- proof
   show sSup {n | _} = sSup {n | _}
   congr 1
   ext n
-  exact prop_8_11_ideal_power_completion_iff 𝔭 𝔮 n
+  exact prop_8_11_ideal_power_completion_iff (𝔭 := 𝔭) (𝔮 := 𝔮) (n := n)
 
 end KroneckerWeber
 
@@ -947,7 +927,6 @@ namespace KroneckerWeber
 /--
 [adicCompletionIntegers_algebraMap_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma adicCompletionIntegers_algebraMap_injective
   [CommRing A]
   [IsDedekindDomain A]
@@ -989,7 +968,6 @@ namespace KroneckerWeber
 /--
 [ch8_10_map_maximalIdeal_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma ch8_10_map_maximalIdeal_ne_bot
   [CommRing A]
   [IsDedekindDomain A]
@@ -1018,7 +996,7 @@ lemma ch8_10_map_maximalIdeal_ne_bot
 -- proof
   haveI : Module.IsTorsionFree (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L)) :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr
-      (adicCompletionIntegers_algebraMap_injective 𝔭 𝔮 h_compat)
+      (adicCompletionIntegers_algebraMap_injective (𝔭 := 𝔭) (𝔮 := 𝔮) h_compat)
   exact Ideal.map_ne_bot_of_ne_bot (IsDiscreteValuationRing.not_a_field _)
 
 end KroneckerWeber
@@ -1028,7 +1006,6 @@ namespace KroneckerWeber
 /--
 [ch8_10_map_asIdeal_ne_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma ch8_10_map_asIdeal_ne_bot
   [CommRing A]
   [IsDedekindDomain A]
@@ -1051,7 +1028,8 @@ lemma ch8_10_map_asIdeal_ne_bot
 -- imply
   Ideal.map (algebraMap A B) 𝔭.asIdeal ≠ ⊥ := by
 -- proof
-  rwa [Ne, Ideal.map_eq_bot_iff_of_injective h_inj]
+  rw [Ne, Ideal.map_eq_bot_iff_of_injective h_inj]
+  exact 𝔭.ne_bot
 
 end KroneckerWeber
 
@@ -1060,7 +1038,6 @@ namespace KroneckerWeber
 /--
 [ch8_10_bddAbove_completion_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma ch8_10_bddAbove_completion_aux
   [CommRing A]
   [IsDedekindDomain A]
@@ -1089,7 +1066,7 @@ lemma ch8_10_bddAbove_completion_aux
 -- proof
   have hne : Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L))
     (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≠ ⊥ :=
-    ch8_10_map_maximalIdeal_ne_bot (K := K) (L := L) 𝔭 𝔮 h_compat
+    ch8_10_map_maximalIdeal_ne_bot (K := K) (L := L) (𝔭 := 𝔭) (𝔮 := 𝔮) h_compat
   have hM : (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ≠ ⊤ :=
     Ideal.IsPrime.ne_top'
   by_contra h_not_bdd
@@ -1111,7 +1088,6 @@ namespace KroneckerWeber
 /--
 [ch8_10_bddAbove_original_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma ch8_10_bddAbove_original_aux
   [CommRing A]
   [IsDedekindDomain A]
@@ -1135,7 +1111,7 @@ lemma ch8_10_bddAbove_original_aux
   BddAbove {n | Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n} := by
 -- proof
   have hne : Ideal.map (algebraMap A B) 𝔭.asIdeal ≠ ⊥ :=
-    ch8_10_map_asIdeal_ne_bot (K := K) (L := L) 𝔭 𝔮 h_inj
+    ch8_10_map_asIdeal_ne_bot (K := K) (L := L) (𝔭 := 𝔭) (𝔮 := 𝔮) h_inj
   have hQ : 𝔮.asIdeal ≠ ⊤ := 𝔮.isPrime.ne_top
   by_contra h_not_bdd
   rw [not_bddAbove_iff] at h_not_bdd
@@ -1154,7 +1130,6 @@ namespace KroneckerWeber
 /--
 [ch8_10_completion_ramificationIdx_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma ch8_10_completion_ramificationIdx_eq
   [CommRing A]
   [IsDedekindDomain A]
@@ -1180,11 +1155,11 @@ lemma ch8_10_completion_ramificationIdx_eq
   (h_compat : ∀ x : ↥(𝔭.adicCompletionIntegers K), ((algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L))) x).val = (algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)) x.val)
   (h_inj : Function.Injective (algebraMap A B)) :
 -- imply
-  Ideal.ramificationIdx (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)) (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = Ideal.ramificationIdx 𝔭.asIdeal 𝔮.asIdeal ∧ BddAbove {n | Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n} ∧ BddAbove {n | Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n} := by
+  Ideal.ramificationIdx' (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)) (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = Ideal.ramificationIdx' 𝔭.asIdeal 𝔮.asIdeal ∧ BddAbove {n | Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n} ∧ BddAbove {n | Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n} := by
 -- proof
-  exact ⟨ch8_10_ramificationIdx_eq_aux (K := K) (L := L) 𝔭 𝔮,
-    ch8_10_bddAbove_completion_aux (K := K) (L := L) 𝔭 𝔮 h_compat,
-    ch8_10_bddAbove_original_aux (K := K) (L := L) 𝔭 𝔮 h_inj⟩
+  exact ⟨ch8_10_ramificationIdx_eq_aux (K := K) (L := L) (𝔭 := 𝔭) (𝔮 := 𝔮),
+    ch8_10_bddAbove_completion_aux (K := K) (L := L) (𝔭 := 𝔭) (𝔮 := 𝔮) h_compat,
+    ch8_10_bddAbove_original_aux (K := K) (L := L) (𝔭 := 𝔭) (𝔮 := 𝔮) h_inj⟩
 
 end KroneckerWeber
 
@@ -1193,7 +1168,6 @@ namespace KroneckerWeber
 /--
 [completion_ideal_power_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma completion_ideal_power_iff
   [CommRing A]
   [IsDedekindDomain A]
@@ -1222,13 +1196,13 @@ lemma completion_ideal_power_iff
 -- imply
   Ideal.map (algebraMap ↥(𝔭.adicCompletionIntegers K) ↥(𝔮.adicCompletionIntegers L)) (IsLocalRing.maximalIdeal ↥(𝔭.adicCompletionIntegers K)) ≤ (IsLocalRing.maximalIdeal ↥(𝔮.adicCompletionIntegers L)) ^ n ↔ Ideal.map (algebraMap A B) 𝔭.asIdeal ≤ 𝔮.asIdeal ^ n := by
 -- proof
-  obtain ⟨h_eq, h_bdd₁, h_bdd₂⟩ := ch8_10_completion_ramificationIdx_eq 𝔭 𝔮 (K := K) (L := L) h_compat h_inj
+  obtain ⟨h_eq, h_bdd₁, h_bdd₂⟩ := ch8_10_completion_ramificationIdx_eq (K := K) (L := L) (𝔭 := 𝔭) (𝔮 := 𝔮) h_compat h_inj
   constructor
   · intro h
     exact Ideal.le_pow_of_le_ramificationIdx (h_eq ▸ le_csSup h_bdd₁ h)
   · intro h
     exact Ideal.le_pow_of_le_ramificationIdx (h_eq.symm ▸ le_csSup h_bdd₂ h)
-universe u_A₆ u_K₆ u_L₆ u_B₆ in
+universe u_A₆ u_K₆ u_L₆ u_B₆
 
 end KroneckerWeber
 
@@ -1237,7 +1211,6 @@ namespace KroneckerWeber
 /--
 [part_3a_ramification_idx_preserved](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma part_3a_ramification_idx_preserved
   {A : Type u_A₆}
   [CommRing A]
@@ -1274,7 +1247,7 @@ lemma part_3a_ramification_idx_preserved
   (h𝔮_over_𝔭 : 𝔭.asIdeal ≤ Ideal.comap (algebraMap A B) 𝔮.asIdeal)
   (h_compat : ∀ x : ↥(𝔭.adicCompletionIntegers K), ((algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L))) x).val = (algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)) x.val) :
 -- imply
-  (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)).ramificationIdx (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = 𝔭.asIdeal.ramificationIdx 𝔮.asIdeal := by
+  (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)).ramificationIdx' (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = 𝔭.asIdeal.ramificationIdx' 𝔮.asIdeal := by
 -- proof
   have h_inj_AB : Function.Injective (algebraMap A B) := by
     have hinj_AL : Function.Injective (algebraMap A L) := by
@@ -1285,10 +1258,8 @@ lemma part_3a_ramification_idx_preserved
   show sSup {n | _} = sSup {n | _}
   congr 1
   ext n
-  exact completion_ideal_power_iff 𝔭 𝔮 h_compat h_inj_AB n
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 999999 in
-universe u_A₇ u_K₇ u_L₇ u_B₇ in
+  exact completion_ideal_power_iff (𝔭 := 𝔭) (𝔮 := 𝔮) h_compat h_inj_AB (n := n)
+universe u_A₇ u_K₇ u_L₇ u_B₇
 
 end KroneckerWeber
 
@@ -1297,7 +1268,6 @@ namespace KroneckerWeber
 /--
 [completion_maximalIdeal_comap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma completion_maximalIdeal_comap
   {A : Type u_A₇}
   [CommRing A]
@@ -1343,15 +1313,13 @@ lemma completion_maximalIdeal_comap
     rw [IsScalarTower.algebraMap_eq A B L] at hinj_AL
     exact Function.Injective.of_comp (f := algebraMap B L) (RingHom.coe_comp _ _ ▸ hinj_AL)
   apply ((IsLocalRing.local_hom_TFAE
-    (algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L)))).out 2 4).mp
+    (algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L)))).out 3 5).mp
   rw [show IsLocalRing.maximalIdeal (↥(𝔮.adicCompletionIntegers L)) =
     (IsLocalRing.maximalIdeal (↥(𝔮.adicCompletionIntegers L))) ^ 1 from (pow_one _).symm]
-  rw [completion_ideal_power_iff 𝔭 𝔮 h_compat h_inj_AB 1]
+  rw [completion_ideal_power_iff (𝔭 := 𝔭) (𝔮 := 𝔮) h_compat h_inj_AB (n := 1)]
   rw [pow_one]
   exact Ideal.map_le_iff_le_comap.mpr h𝔮_over_𝔭
-set_option synthInstance.maxHeartbeats 400000 in
-open IsDedekindDomain in
-universe u_A₈' u_K₈' in
+universe u_A₈' u_K₈'
 
 end KroneckerWeber
 
@@ -1360,7 +1328,6 @@ namespace KroneckerWeber
 /--
 [completion_residueFieldEquiv_compat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma completion_residueFieldEquiv_compat
   {A : Type u_A₈c}
   [CommRing A]
@@ -1435,9 +1402,7 @@ lemma completion_residueFieldEquiv_compat
     (Ideal.Quotient.mk 𝔭.asIdeal a) =
     Ideal.Quotient.mk 𝔮.asIdeal ((algebraMap A B) a)
   rw [Ideal.quotientMap_mk]
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 999999 in
-universe u_A₈ u_K₈ u_L₈ u_B₈ in
+universe u_A₈ u_K₈ u_L₈ u_B₈
 
 end KroneckerWeber
 
@@ -1446,7 +1411,6 @@ namespace KroneckerWeber
 /--
 [completion_residueField_finrank_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma completion_residueField_finrank_eq
   {A : Type u_A₈}
   [CommRing A]
@@ -1490,8 +1454,9 @@ lemma completion_residueField_finrank_eq
     _ _ _ _
     (Ideal.Quotient.algebraQuotientOfLEComap hcomap_original.ge)
     (completion_residueFieldEquiv A K 𝔭) (completion_residueFieldEquiv B L 𝔮)
-    (completion_residueFieldEquiv_compat A K L B 𝔭 𝔮 h𝔮_over_𝔭 hcomap_completion hcomap_original)
-universe u_A₇' u_K₇' u_L₇' u_B₇' in
+    (completion_residueFieldEquiv_compat (K := K) (L := L) (B := B) (𝔭 := 𝔭) (𝔮 := 𝔮)
+      h𝔮_over_𝔭 hcomap_completion hcomap_original)
+universe u_A₇' u_K₇' u_L₇' u_B₇'
 
 end KroneckerWeber
 
@@ -1500,7 +1465,6 @@ namespace KroneckerWeber
 /--
 [part_3b_inertia_deg_preserved](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 lemma part_3b_inertia_deg_preserved
   {A : Type u_A₇'}
   [CommRing A]
@@ -1537,26 +1501,27 @@ lemma part_3b_inertia_deg_preserved
   (h𝔮_over_𝔭 : 𝔭.asIdeal ≤ Ideal.comap (algebraMap A B) 𝔮.asIdeal)
   (h_compat : ∀ x : ↥(𝔭.adicCompletionIntegers K), ((algebraMap (↥(𝔭.adicCompletionIntegers K)) (↥(𝔮.adicCompletionIntegers L))) x).val = (algebraMap (𝔭.adicCompletion K) (𝔮.adicCompletion L)) x.val) :
 -- imply
-  (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)).inertiaDeg (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = 𝔭.asIdeal.inertiaDeg 𝔮.asIdeal := by
+  (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers K)).inertiaDeg' (IsLocalRing.maximalIdeal (𝔮.adicCompletionIntegers L)) = 𝔭.asIdeal.inertiaDeg' 𝔮.asIdeal := by
 -- proof
-  unfold Ideal.inertiaDeg
+  unfold Ideal.inertiaDeg'
   have hRHS : Ideal.comap (algebraMap A B) 𝔮.asIdeal = 𝔭.asIdeal := by
     have hne_top : Ideal.comap (algebraMap A B) 𝔮.asIdeal ≠ ⊤ := by
       intro heq
       exact 𝔮.isPrime.ne_top (Ideal.comap_eq_top_iff.mp heq)
     exact (𝔭.isPrime.isMaximal 𝔭.ne_bot).eq_of_le hne_top h𝔮_over_𝔭 |>.symm
   rw [dif_pos hRHS]
-  have hLHS := completion_maximalIdeal_comap A K L B 𝔭 𝔮 h𝔮_over_𝔭 h_compat
+  have hLHS := completion_maximalIdeal_comap (K := K) (L := L) (B := B) (𝔭 := 𝔭) (𝔮 := 𝔮)
+    h𝔮_over_𝔭 h_compat
   rw [dif_pos hLHS]
-  exact completion_residueField_finrank_eq A K L B 𝔭 𝔮 h𝔮_over_𝔭 hLHS hRHS
-universe u_A u_K u_L u_B in
+  exact completion_residueField_finrank_eq (K := K) (L := L) (B := B) (𝔭 := 𝔭) (𝔮 := 𝔮)
+    h𝔮_over_𝔭 hLHS hRHS
+universe u_A u_K u_L u_B
 
 end KroneckerWeber
 
 /--
 [index_map_mulEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma index_map_mulEquiv_eq
   [Group G]
   [Group G']
@@ -1570,7 +1535,6 @@ private lemma index_map_mulEquiv_eq
 /--
 [index_subgroups_card_eq_of_mulEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma index_subgroups_card_eq_of_mulEquiv_eq
   [Group G]
   [Group G']
@@ -1584,7 +1548,6 @@ private lemma index_subgroups_card_eq_of_mulEquiv_eq
 /--
 [ps4_galois_index2_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma ps4_galois_index2_bound_eq
   {K : Type}
   [Field K]
@@ -1599,7 +1562,6 @@ private lemma ps4_galois_index2_bound_eq
 /--
 [Z2Z4_index2_count](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma Z2Z4_index2_count_eq :
 -- imply
   Nat.card {H : Subgroup (Multiplicative (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) // H.index = 2} = 15 := by
@@ -1609,7 +1571,6 @@ private lemma Z2Z4_index2_count_eq :
 /--
 [lemma_20_11_no_Z2Z4](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma lemma_20_11_no_Z2Z4_eq :
 -- imply
   ¬ ∃ (K : Type) (_ : Field K) (_ : Algebra ℚ_[2] K) (_ : FiniteDimensional ℚ_[2] K) (_ : IsGalois ℚ_[2] K), Nonempty ((K ≃ₐ[ℚ_[2]] K) ≃* Multiplicative (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
@@ -1619,7 +1580,6 @@ private lemma lemma_20_11_no_Z2Z4_eq :
 /--
 [ps5_galois_cyclic_quartic_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma ps5_galois_cyclic_quartic_bound_eq
   {K : Type}
   [Field K]
@@ -1634,7 +1594,6 @@ private lemma ps5_galois_cyclic_quartic_bound_eq
 /--
 [Z4Z3_cyclic_quartic_count_with_normal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma Z4Z3_cyclic_quartic_count_with_normal_eq :
 -- imply
   Nat.card {H : Subgroup (Multiplicative (ZMod 4 × ZMod 4 × ZMod 4)) // H.index = 4 ∧ ∃ (_ : H.Normal), IsCyclic (Multiplicative (ZMod 4 × ZMod 4 × ZMod 4) ⧸ H)} = 28 := by
@@ -1644,7 +1603,6 @@ private lemma Z4Z3_cyclic_quartic_count_with_normal_eq :
 /--
 [cyclic_normal_index_subgroups_card_eq_of_mulEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma cyclic_normal_index_subgroups_card_eq_of_mulEquiv_eq
   {G G' : Type}
   [Group G]
@@ -1659,7 +1617,6 @@ private lemma cyclic_normal_index_subgroups_card_eq_of_mulEquiv_eq
 /--
 [lemma_20_11_no_Z4Z3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma lemma_20_11_no_Z4Z3_eq :
 -- imply
   ¬ ∃ (K : Type) (_ : Field K) (_ : Algebra ℚ_[2] K) (_ : FiniteDimensional ℚ_[2] K) (_ : IsGalois ℚ_[2] K), Nonempty ((K ≃ₐ[ℚ_[2]] K) ≃* Multiplicative (ZMod 4 × ZMod 4 × ZMod 4)) := by
@@ -1669,7 +1626,6 @@ private lemma lemma_20_11_no_Z4Z3_eq :
 /--
 [lemma_20_11](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma lemma_20_11_eq :
 -- imply
   (¬ ∃ (K : Type) (_ : Field K) (_ : Algebra ℚ_[2] K) (_ : FiniteDimensional ℚ_[2] K) (_ : IsGalois ℚ_[2] K), Nonempty ((K ≃ₐ[ℚ_[2]] K) ≃* Multiplicative (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2))) ∧ (¬ ∃ (K : Type) (_ : Field K) (_ : Algebra ℚ_[2] K) (_ : FiniteDimensional ℚ_[2] K) (_ : IsGalois ℚ_[2] K), Nonempty ((K ≃ₐ[ℚ_[2]] K) ≃* Multiplicative (ZMod 4 × ZMod 4 × ZMod 4))) := by
@@ -1679,7 +1635,6 @@ private lemma lemma_20_11_eq :
 /--
 [isGalois_adicCompletion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma isGalois_adicCompletion_eq
   {A : Type u_A}
   [CommRing A]
@@ -1712,14 +1667,15 @@ private lemma isGalois_adicCompletion_eq
   (h𝔮_over_𝔭 : 𝔭.asIdeal ≤ Ideal.comap (algebraMap A B) 𝔮.asIdeal)
   (hgal : IsGalois K L) :
 -- imply
-  letI := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭 IsGalois (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+  letI instAlg : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+    exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+  IsGalois (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
 -- proof
   apply KroneckerWeber.isGalois_adicCompletion A K L B 𝔭 𝔮 h𝔮_over_𝔭 hgal
 
 /--
 [adjoin_range_algebraMap_adicCompletion_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma adjoin_range_algebraMap_adicCompletion_eq_top_eq
   {A : Type u_A}
   [CommRing A]
@@ -1751,14 +1707,15 @@ private lemma adjoin_range_algebraMap_adicCompletion_eq_top_eq
 -- given
   (h𝔮_over_𝔭 : 𝔭.asIdeal ≤ Ideal.comap (algebraMap A B) 𝔮.asIdeal) :
 -- imply
-  letI := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭 Algebra.adjoin (𝔭.adicCompletion K) (Set.range (algebraMap L (𝔮.adicCompletion L))) = ⊤ := by
+  letI instAlg : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+    exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+  Algebra.adjoin (𝔭.adicCompletion K) (Set.range (algebraMap L (𝔮.adicCompletion L))) = ⊤ := by
 -- proof
   apply KroneckerWeber.adjoin_range_algebraMap_adicCompletion_eq_top A K L B 𝔭 𝔮 h𝔮_over_𝔭
 
 /--
 [thm_11_23_part6_galois_implication](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma thm_11_23_part6_galois_implication_eq
   {A : Type u_A}
   [CommRing A]
@@ -1791,14 +1748,15 @@ private lemma thm_11_23_part6_galois_implication_eq
   (h𝔮_over_𝔭 : 𝔭.asIdeal ≤ Ideal.comap (algebraMap A B) 𝔮.asIdeal)
   (hgal : IsGalois K L) :
 -- imply
-  letI := instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭 IsGalois (𝔭.adicCompletion K) (𝔮.adicCompletion L) ∧ ∃ (φ : (𝔮.adicCompletion L ≃ₐ[𝔭.adicCompletion K] 𝔮.adicCompletion L) →* (L ≃ₐ[K] L)), Function.Injective φ := by
+  letI instAlg : Algebra (𝔭.adicCompletion K) (𝔮.adicCompletion L) := by
+    exact instAlgebraAdicCompletionOfLiesOver (L := L) K 𝔭 𝔮 h𝔮_over_𝔭
+  IsGalois (𝔭.adicCompletion K) (𝔮.adicCompletion L) ∧ ∃ (φ : (𝔮.adicCompletion L ≃ₐ[𝔭.adicCompletion K] 𝔮.adicCompletion L) →* (L ≃ₐ[K] L)), Function.Injective φ := by
 -- proof
   apply KroneckerWeber.thm_11_23_part6_galois_implication A K L B 𝔭 𝔮 h𝔮_over_𝔭 hgal
 
 /--
 [theorem_11_23_part1_separable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma theorem_11_23_part1_separable_eq
   {A : Type*}
   [CommRing A]
@@ -1841,7 +1799,6 @@ private lemma theorem_11_23_part1_separable_eq
 /--
 [theorem_11_23_part2_unique_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/KroneckerWeber.lean)
 -/
-@[path]
 private lemma theorem_11_23_part2_unique_prime_eq
   {A : Type*}
   [CommRing A]

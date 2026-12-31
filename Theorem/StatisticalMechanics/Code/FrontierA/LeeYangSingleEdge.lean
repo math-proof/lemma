@@ -26,7 +26,7 @@ theorem twoVertexEdge_edgeFinset :
   induction e using Sym2.ind with
   | _ x y =>
       fin_cases x <;> fin_cases y <;>
-        simp [twoVertexEdge, SimpleGraph.mem_edgeFinset]
+        simp [twoVertexEdge] <;> decide
 
 
 theorem minusSpinCount_finTwo (s : ConfigSpace (Fin 2)) :

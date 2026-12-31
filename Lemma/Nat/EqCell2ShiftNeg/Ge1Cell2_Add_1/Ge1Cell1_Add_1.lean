@@ -1,7 +1,5 @@
-import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Tiling.DominoTilings.Part13
-import Lemma.Nat.DominoTilings
+import Structure.DominoTilings.DominoTiling.FinsetDomino.All_SubsetCells_Rectangle.EqBiUnionDominosCellsRectangle.All_Function_DisjointCellsS
 open DominoTilings Domino DominoTiling Finset
 
 

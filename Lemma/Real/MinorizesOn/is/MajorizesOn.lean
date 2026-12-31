@@ -1,9 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_11_3.Part5
-open Chapter11.BoundedInterval Chapter9
-open Chapter11
-open Chapter11.MinorizesOn
+import Theorem.Analysis.Section_9_6
+import Theorem.Analysis.Section_11_2.Part6
+import Theorem.Analysis.Section_11_3.Part4
+import Abbrev.Chapter11.Real.Partition.FunctionRealS
+open Chapter11 Chapter9
 
 
 /--
@@ -12,7 +13,7 @@ open Chapter11.MinorizesOn
 @[path]
 private lemma main
   {g f:ℝ → ℝ}
-  {I: BoundedInterval} :
+  {I : Chapter11.BoundedInterval} :
 -- imply
   MinorizesOn g f I ↔ MajorizesOn f g I :=
 -- proof
@@ -20,3 +21,4 @@ private lemma main
 
 
 -- created on 2026-10-22
+-- updated on 2027-01-01

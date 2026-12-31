@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.GeneralTrifurcationPattern
 public import Theorem.StatisticalMechanics.Code.Percolation.HrouteDisjointPaths.Part4
 public import Theorem.StatisticalMechanics.Code.Percolation.CanonTrifProb

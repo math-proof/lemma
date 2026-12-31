@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.XEqAddS.of.XEq.XEq.NotAnd_EqSt_Neg1
+import Lemma.Hyperreal.XEqAddS.NotAndImp_InftyEqStdPart_Neg1
 import Lemma.Hyperreal.XEqNegS.of.XEq
 import Lemma.Hyperreal.StNeg.eq.NegSt
 open Hyperreal Rat ArchimedeanClass
@@ -15,7 +15,7 @@ private lemma main
   a - x ≈ b - y := by
 -- proof
   rw [sub_eq_add_neg, sub_eq_add_neg]
-  apply @XEqAddS.of.XEq.XEq.NotAnd_EqSt_Neg1 (x := -x) (y := -y)
+  apply @XEqAddS.NotAndImp_InftyEqStdPart_Neg1 (x := -x) (y := -y)
   ·
     intro ⟨h_b, h_st⟩
     rw [Div_Neg.eq.NegDiv, StNeg.eq.NegSt] at h_st

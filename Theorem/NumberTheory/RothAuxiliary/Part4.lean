@@ -19,7 +19,8 @@ public import Mathlib.RingTheory.Polynomial.GaussLemma
 public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
-public import Abbrev.NumberTheory.RothAuxiliary.Part2
+public import Theorem.NumberTheory.RothAuxiliary.Part3
+public import Abbrev.RothAuxiliary.Type.Real.FunctionFin_Nat
 set_option maxHeartbeats 999999
 open scoped BigOperators
 

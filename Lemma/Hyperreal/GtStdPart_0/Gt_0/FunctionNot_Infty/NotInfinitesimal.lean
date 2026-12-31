@@ -14,7 +14,7 @@ private lemma main
 -- imply
   stdPart x > 0 := by
 -- proof
-  apply Gt.of.Ge.Ne
+  apply Gt.of.Ge.et.Ne
   .
     apply GeStdPart_0.Ge_0 (by linarith) (x := x)
   .
@@ -22,4 +22,4 @@ private lemma main
 
 
 -- created on 2025-12-18
--- updated on 2026-12-31
+-- updated on 2027-01-01

@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Real.Hyperreal
-import Lemma.Hyperreal.XEq.of.InfinitesimalSub
+import Lemma.Hyperreal.XEq.InfinitesimalSub
 import Syntax.Analysis.Real.Limits
 import Initialize.Tactic.Attr.Basic
 set_option maxHeartbeats 400000
@@ -29,7 +29,7 @@ private lemma main
 -- imply
   ((show ℝ* from Germ.map g ((x : ℝ*) + Δx)) - ↑(g x)) / Δx ≈ ↑g' := by
 -- proof
-  apply XEq.of.InfinitesimalSub
+  apply XEq.InfinitesimalSub
   rcases ofSeq_surjective Δx with ⟨d, rfl⟩
   -- `ofSeq d > 0` and infinitesimal.
   have hd_pos : ∀ᶠ n in hyperfilter ℕ, (0 : ℝ) < d n :=

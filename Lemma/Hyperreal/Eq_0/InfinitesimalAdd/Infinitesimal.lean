@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.NotInfinitesimalSub.of.Infinitesimal.Ne_0
+import Lemma.Hyperreal.NotInfinitesimalSub.Ne_0.Infinitesimal
 import Lemma.Nat.Add
 open Hyperreal Nat
 
@@ -19,7 +19,7 @@ private lemma main
   r = 0 := by
 -- proof
   contrapose! h_r
-  have := NotInfinitesimalSub.of.Infinitesimal.Ne_0 h (by simpa) (r := -r)
+  have := NotInfinitesimalSub.Ne_0.Infinitesimal h (by simpa) (r := -r)
   simp at this
   assumption
 

@@ -1,12 +1,6 @@
 module
 public import Mathlib
-public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.IdealFactorization
-public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
-public import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
-public import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
-public import Abbrev.v1.Atlas.NumberTheoryI.code.RayClassFields.Part3
+public import Abbrev.RayClassField.Type.Type
 public import Notation.Data.PNat
 
 
@@ -30,9 +24,7 @@ variable {K : Type*} [Field K] [NumberField K]
 
 universe u
 
-attribute [instance] instFintypeSignsTimesUnits
 
-attribute [instance] instFintypeRayClassGroup
 
 noncomputable def partialDedekindZeta (K : Type*) [Field K] [NumberField K]
     (S : Set (Prime' K)) : ℂ → ℂ := fun s =>

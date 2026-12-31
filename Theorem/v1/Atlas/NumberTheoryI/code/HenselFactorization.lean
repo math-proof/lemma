@@ -40,7 +40,12 @@ theorem hensel_lemma_III
       f = g * h ∧
       Polynomial.map (Ideal.Quotient.mk (maximalIdeal A)) g = g_bar ∧
       Polynomial.map (Ideal.Quotient.mk (maximalIdeal A)) h = h_bar ∧
-      g.natDegree = g_bar.natDegree := by sorry
+      g.natDegree = g_bar.natDegree := by
+  -- upstream gap: Hensel lifting for coprime factorization over a complete DVR; the upstream
+  -- atlas-lean file (v1/Atlas/NumberTheoryI/code/HenselFactorization.lean) relies on a Mathlib
+  -- API for `IsAdicComplete` Hensel pairs that has no direct equivalent in this repo's Mathlib
+  -- snapshot. Left as an explicit tracked sorry pending an upstream-style proof.
+  sorry
 
 theorem irreducible_no_coprime_factor_mod
     {f : A[X]}

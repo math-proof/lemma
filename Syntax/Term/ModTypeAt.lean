@@ -1,6 +1,6 @@
 module
 public meta import Lean
-meta import Macro.Command.ElabRules
+meta import Syntax.Macro.Command.ElabRules
 public meta section
 open Lean Meta Elab Term
 

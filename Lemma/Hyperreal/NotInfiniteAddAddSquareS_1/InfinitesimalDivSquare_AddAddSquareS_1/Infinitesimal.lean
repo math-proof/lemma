@@ -1,0 +1,83 @@
+import Lemma.Int.Sub_Add.eq.Neg
+import Lemma.Int.EqSubAdd
+import Lemma.Hyperreal.Infinitesimal.is.InfinitesimalNeg
+import Lemma.Hyperreal.Infinite.is.InfiniteSquare
+import Lemma.Hyperreal.Infinite.is.InfiniteSub
+import Lemma.Hyperreal.Infinite.is.InfiniteSub.NotInfinite
+import Lemma.Hyperreal.Infinite.Infinite.InfiniteDiv
+import Lemma.Hyperreal.InfinitesimalDiv.Infinite.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalSquare.Infinitesimal
+import Lemma.Hyperreal.Ne_0.Infinite
+import Lemma.Hyperreal.StdPartDiv.eq.DivStdPartS.NotInfinitesimal.NotInfinite
+import Lemma.Hyperreal.StdPartPow.eq.PowStdPart.NotInfinite
+import Lemma.Int.SquareSub
+import Lemma.Nat.AddAdd
+import Lemma.Rat.Div.eq.DivDivS.of.Ne_0
+import Lemma.Rat.Div.eq.One.of.Ne_0
+import Lemma.Rat.DivAdd.eq.AddDivS
+import Lemma.Rat.DivSub.eq.SubDivS
+import Lemma.Rat.SquareDiv.eq.DivSquareS
+import Lemma.Hyperreal.NotInfinitesimal.NeStdPart_0
+open Hyperreal Int Nat Rat ArchimedeanClass
+
+
+@[path]
+private lemma main
+  {a b : ℝ*}
+-- given
+  (h_a : a → 0)
+  (h : ((a - b)² / (a² + b² + 1)) → 0) :
+-- imply
+  ¬(a² + b² + 1) → ∞ := by
+-- proof
+  by_contra h'
+  have h' := Infinite.of.InfiniteAdd h'
+  have h_a₂ := InfinitesimalSquare.Infinitesimal h_a
+  have h_a₂ := NotInfinite.Infinitesimal h_a₂
+  have h_b₂ := InfiniteSub.Infinite.NotInfinite h_a₂ h'
+  rw [Sub_Add.eq.Neg] at h_b₂
+  rw [InfiniteNeg.is.Infinite] at h_b₂
+  have h_b₂_ne_0 := Ne_0.Infinite h_b₂
+  rw [Div.eq.DivDivS.of.Ne_0 h_b₂_ne_0] at h
+  rw [DivSquareS.eq.SquareDiv] at h
+  rw [AddAdd.comm] at h
+  rw [DivAdd.eq.AddDivS] at h
+  rw [DivSub.eq.SubDivS] at h
+  have h_b_ne_0 := Ne_0.of.NeSquare_0 h_b₂_ne_0
+  repeat rw [Div.eq.One.of.Ne_0 (by assumption)] at h
+  have h_b := Infinite.of.InfiniteSquare h_b₂
+  have h := EqSt_0.of.Infinitesimal h
+  have h_eq_st_add_div_square : stdPart ((a² + 1) / b² + 1) = 1 := by
+    apply EqStdPart
+    erw [EqSubAdd]
+    apply InfinitesimalDiv.NotInfinite.Infinite _ h_b₂
+    apply NotInfiniteAdd.of.NotInfinite h_a₂
+  rw [StdPartDiv.eq.DivStdPartS.NotInfinitesimal.NotInfinite] at h
+  ·
+    have h_eq_st_square_sub : stdPart (a / b - 1)² = 1 := by
+      rw [SquareSub.comm]
+      rw [StdPartPow.eq.PowStdPart.NotInfinite]
+      ·
+        suffices stdPart (1 - a / b) = 1 by
+          simp [this]
+        apply EqStdPart
+        erw [SubSub.eq.Neg.comm]
+        apply InfinitesimalNeg.of.Infinitesimal
+        apply InfinitesimalDiv.Infinite.Infinitesimal h_a h_b
+      ·
+        apply NotInfiniteSub.of.NotInfinite.left
+        apply NotInfinite.NotInfinite.InfiniteDiv h_b
+        apply NotInfinite.Infinitesimal h_a
+    simp [h_eq_st_square_sub, h_eq_st_add_div_square] at h
+  ·
+    apply NotInfiniteSquare.of.NotInfinite
+    apply NotInfiniteSub.of.NotInfinite
+    apply NotInfinite.NotInfinite.InfiniteDiv h_b
+    apply NotInfinite.Infinitesimal h_a
+  ·
+    apply NotInfinitesimal.NeStdPart_0
+    linarith
+
+
+-- created on 2025-12-19
+-- updated on 2027-01-01

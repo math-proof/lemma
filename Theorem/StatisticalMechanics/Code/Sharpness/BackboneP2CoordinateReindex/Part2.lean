@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateReindex.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialP2Reindex
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialP2Reindex.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneActualSelectorSwitching.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackbonePartialP2Reindex.Part3
 public import Instance.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateReindex.Part2
 open SimpleGraph Finset BigOperators
@@ -186,6 +192,7 @@ theorem rawPairFiberMass_eq_rawActivePairFiberMass
   · simp [hF]
 
 
+open scoped Classical in
 theorem segmentNum_mul_partialActualMass_eq_pairTsum
     (S : shb_PartialCurrentDynamicSelector (V := V))
     (beta : Real) (J : Sym2 V -> Real)

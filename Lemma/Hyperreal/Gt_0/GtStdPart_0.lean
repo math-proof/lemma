@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.LeSt_0.of.Le_0
+import Lemma.Hyperreal.LeStdPart_0.Le_0
 open Hyperreal ArchimedeanClass
 
 
@@ -11,7 +11,7 @@ private lemma main
   x > 0 := by
 -- proof
   contrapose! h
-  have := LeSt_0.of.Le_0 h
+  have := LeStdPart_0.Le_0 h
   linarith
 
 

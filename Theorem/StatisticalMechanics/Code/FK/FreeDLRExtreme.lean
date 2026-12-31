@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FreeDLRExtreme
+import all Def.StatisticalMechanics.Code.Ising.GibbsSimplexInfinite
 public import Theorem.StatisticalMechanics.Code.FK.FreeDLRKernel.Part2
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteFiniteEnergy.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TrifurcationPatternCapstone

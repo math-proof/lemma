@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bfggenuinecarrier.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bgeexploration.Part2
 public import Instance.StatisticalMechanics.Code.Walls.bctconnectedtree.Part3

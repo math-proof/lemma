@@ -1,8 +1,8 @@
 import Lemma.Hyperreal.Infinite.Infinite.StDiv.ne.Zero
 import Lemma.Hyperreal.Infinitesimal.Infinitesimal.StDiv.ne.Zero
 import Lemma.Hyperreal.InfiniteMul.Infinite.Infinite
-import Lemma.Hyperreal.StInv.eq.Inv.of.EqSt
-import Lemma.Hyperreal.Lt0StInvMul.of.StDiv.gt.Zero.NotInfinite.NotInfinite.NotInfinitesimal.NotInfinitesimal
+import Lemma.Hyperreal.StdPartInv.eq.Inv.EqStdPart
+import Lemma.Hyperreal.Lt0StdPartInvMul.Lt0StdPartDiv.NotInfinite.NotInfinite.NotInfinitesimal.NotInfinitesimal
 open Hyperreal ArchimedeanClass
 
 
@@ -19,13 +19,13 @@ private lemma main
     have h_b_inf := Infinite.Infinite.StDiv.ne.Zero.left (h_st.trans_ne one_ne_zero) h_a_inf
     have h_ab_inf := InfiniteMul.Infinite.Infinite h_a_inf h_b_inf
     have h_nonneg_st_inv_ab := EqStdPart_0 h_ab_inf
-    have h_nonneg_st_inv_ab := StInv.eq.Inv.of.EqSt h_nonneg_st_inv_ab
+    have h_nonneg_st_inv_ab := StdPartInv.eq.Inv.EqStdPart h_nonneg_st_inv_ab
     conv_rhs at h_nonneg_st_inv_ab => simp
     linarith
   else
     have h_b := NotInfinitesimal.NotInfinitesimal.StDiv.ne.Zero (by linarith) h_a (b := b)
     have h_b_inf := NotInfinite.NotInfinite.StDiv.ne.Zero (by linarith) h_a_inf (b := b)
-    linarith [Lt0StInvMul.of.StDiv.gt.Zero.NotInfinite.NotInfinite.NotInfinitesimal.NotInfinitesimal h_a h_b h_a_inf h_b_inf (by linarith)]
+    linarith [Lt0StdPartInvMul.Lt0StdPartDiv.NotInfinite.NotInfinite.NotInfinitesimal.NotInfinitesimal h_a h_b h_a_inf h_b_inf (by linarith)]
 
 
 -- created on 2025-12-18

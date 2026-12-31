@@ -5,7 +5,7 @@ public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrb
 open Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Ising/LebowitzPfisterReplicaOrbitPooledSlotMove.lean -/
 /-
@@ -60,6 +60,8 @@ def lpReplicaPooledSelectedOrbitLabelEquivSlotState
       G sites q m.1 a.1).left_inv L
   right_inv z := by
     apply LPReplicaPooledSelectedSlotState.ext <;> try rfl
+    exact congrArg Subtype.val ((lpReplicaProfileOrbitSelectedLabelEquivSlotFiber
+      G sites q z.profile z.selected).apply_symm_apply ⟨z.slots, z.realizes⟩)
 
 end
 end StatMech.Ising

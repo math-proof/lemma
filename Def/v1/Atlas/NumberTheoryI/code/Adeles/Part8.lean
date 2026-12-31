@@ -12,11 +12,7 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Topology.Algebra.Module.Equiv
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
-public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.AdicCompletionAlgebra
-public import Theorem.v1.Atlas.NumberTheoryI.code.AdicCompletionAlgebra.Part3
-public import Instance.v1.Atlas.NumberTheoryI.code.Adeles.Part8
+public import Inductive.v1.Atlas.NumberTheoryI.code.Adeles
 
 
 public section
@@ -45,7 +41,7 @@ open Filter Set Topology
 
 attribute [local instance] WithAbs.algebraLeft
 
-def placeCompletion : Place K → Type _
+@[reducible, expose] def placeCompletion : Place K → Type _
   | .finite vi => vi.adicCompletion K
   | .infinite w => w.Completion
 

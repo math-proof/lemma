@@ -1,8 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_11_3.Part5
-open Chapter11.BoundedInterval Chapter9
-open Chapter11
+import Theorem.Analysis.Section_9_6
+import Theorem.Analysis.Section_11_2.Part6
+import Theorem.Analysis.Section_11_3.Part4
+import Abbrev.Chapter11.Real.Partition.FunctionRealS
+open Chapter11 Chapter9
 
 
 /--
@@ -11,7 +13,7 @@ open Chapter11
 @[path]
 private lemma main
   {f:ℝ → ℝ}
-  {I: BoundedInterval}
+  {I : Chapter11.BoundedInterval}
 -- given
   (h: BddOn f I) :
 -- imply
@@ -21,3 +23,4 @@ private lemma main
 
 
 -- created on 2026-10-22
+-- updated on 2027-01-01

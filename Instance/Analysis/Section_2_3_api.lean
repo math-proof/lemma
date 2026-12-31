@@ -15,7 +15,7 @@ public import Lemma.Nat.Mul.lt.Mul.of.IsPos.Lt
 public import Lemma.Nat.Mul.gt.Mul.of.IsPos.Gt
 public import Lemma.Nat.LtMulS.of.IsPos.Lt
 public import Lemma.Nat.GtMul.of.IsPos.Gt
-public import Lemma.Nat.Eq.of.IsPos.Mul
+public import Lemma.Nat.Eq.IsPos.EqMulS
 public import Lemma.Nat.EqPow_01
 public import Lemma.Nat.EqPow0_1
 public import Lemma.Nat.AppendPow.eq.MulPow

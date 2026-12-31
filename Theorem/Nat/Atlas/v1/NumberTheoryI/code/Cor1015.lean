@@ -4,6 +4,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.v1.Atlas.NumberTheoryI.code.Cor1015
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalExtensions
+public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ResidueFieldFunctor
 
 public section
 

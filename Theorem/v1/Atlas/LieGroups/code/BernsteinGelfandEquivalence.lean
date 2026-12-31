@@ -97,6 +97,7 @@ theorem homFinBimodule_vermaCarrier_isHC
   letI : Module R M.carrier := M.instModule
   let S' : Submodule R M.carrier :=
     S.comap (HomFin (R := R) (𝔤 := g) (VermaCarrier D wt) N).subtype
+  letI : AddCommMonoid ↥S' := Submodule.addCommMonoid S'
   letI : AddCommGroup ↥S' := Submodule.addCommGroup S'
   letI : Module R ↥S' := Submodule.module S'
   refine ⟨S', ?_, ?_, ?_⟩
@@ -110,9 +111,11 @@ theorem homFinBimodule_vermaCarrier_isHC
       { toFun := fun ⟨⟨f, hf_homfin⟩, hf_S⟩ => ⟨f, hf_S⟩
         map_add' := fun _ _ => by ext; rfl
         map_smul' := fun _ _ => by ext; rfl }
-    have he_inj : Function.Injective e := fun ⟨⟨f₁, _⟩, _⟩ ⟨⟨f₂, _⟩, _⟩ h => by
-      have : f₁ = f₂ := Subtype.mk.inj h
-      subst this; rfl
+    have he_inj : Function.Injective e := by
+      rintro ⟨⟨f₁, _⟩, _⟩ ⟨⟨f₂, _⟩, _⟩ h
+      apply Subtype.ext
+      apply Subtype.ext
+      exact congrArg (fun g : S => (g : VermaCarrier D wt →ₗ[R] N)) h
     have he_surj : Function.Surjective e := fun ⟨f, hf_S⟩ =>
       ⟨⟨⟨f, hS_sub_HomFin f hf_S⟩, hf_S⟩, rfl⟩
     exact Module.Finite.equiv (LinearEquiv.ofBijective e ⟨he_inj, he_surj⟩).symm

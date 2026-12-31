@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolumeTwoPoint
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part5
+import all Def.StatisticalMechanics.Code.FK.PottsInfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokalFull
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part3
+import all Def.StatisticalMechanics.Code.FK.TwoPointPositiveFull
 public import Theorem.StatisticalMechanics.Code.FK.PottsInfiniteVolumePhaseTransport.Part2
 public import Theorem.StatisticalMechanics.Code.FK.EdwardsSokalFull.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierB.FreeInfiniteMultipointES
@@ -108,11 +114,11 @@ theorem freeFiniteMeasure_real_connectedEvent
   by_cases hconn : Connected (boxGraph d n) omega
       (⟨x, hx⟩ : boxVerts d n) (⟨y, hy⟩ : boxVerts d n)
   · have hmem : omega ∈ connEvent (boxGraph d n) xb yb := by
-      simpa [connEvent, xb, yb] using hconn
+      exact hconn
     rw [Set.indicator_of_mem hmem]
     simp [hconn]
   · have hmem : omega ∉ connEvent (boxGraph d n) xb yb := by
-      simpa [connEvent, xb, yb] using hconn
+      exact hconn
     rw [Set.indicator_of_notMem hmem]
     simp [hconn]
 
@@ -146,9 +152,9 @@ theorem freePottsJointLimit_agreement_eq_fkTwoPoint
           exact neg_neg_of_pos (mul_pos hbeta hJ))
         (by linarith [Real.exp_pos (-(beta * J))]))
       atTop (nhds Xi))
-    (hmu : Xi.map continuous_fst.measurable.aemeasurable = mu)
-    (hfk : Xi.map continuous_snd.measurable.aemeasurable =
-      freeInfiniteVolume d
+    (hmu : Xi.map Prod.fst = mu)
+    (hfk : Xi.map Prod.snd =
+      freeInfiniteVolume d (p := 1 - Real.exp (-(beta * J))) (q := (q : ℝ))
         (by
           apply sub_pos.mpr
           rw [Real.exp_lt_one_iff]
@@ -160,7 +166,7 @@ theorem freePottsJointLimit_agreement_eq_fkTwoPoint
           (pottsAgreementEvent d q x y)) - 1 / (q : Real) =
         ((q : Real) - 1) / q *
           infiniteTwoPointReal
-            (freeInfiniteVolume d
+            (freeInfiniteVolume d (p := 1 - Real.exp (-(beta * J))) (q := (q : ℝ))
               (by
                 apply sub_pos.mpr
                 rw [Real.exp_lt_one_iff]
@@ -210,7 +216,7 @@ theorem freePottsJointLimit_agreement_eq_fkTwoPoint
         ProbabilityMeasure (PottsConfig d q)) : Measure _).real
           (pottsAgreementEvent d q x y)) atTop
       (nhds ((mu : Measure _).real (pottsAgreementEvent d q x y))) := by
-    simpa [Measure.real] using
+    simpa only [Function.comp_def, ProbabilityMeasure.coeFn_def, Measure.real, ENNReal.toReal] using
       NNReal.continuous_coe.continuousAt.tendsto.comp hspinMass
   have hedgeWeak : WeakConvergesTo
       (fun n => freeFiniteMeasure d (phi n) hp hp1 hq0)
@@ -272,7 +278,7 @@ theorem freePottsInfiniteVolume_twoPoint_exists
             (pottsAgreementEvent d q x y)) - 1 / (q : Real) =
           ((q : Real) - 1) / q *
             infiniteTwoPointReal
-              (freeInfiniteVolume d
+              (freeInfiniteVolume d (p := 1 - Real.exp (-(beta * J))) (q := (q : ℝ))
                 (by
                   apply sub_pos.mpr
                   rw [Real.exp_lt_one_iff]

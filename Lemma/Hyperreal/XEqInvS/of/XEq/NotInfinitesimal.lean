@@ -1,9 +1,9 @@
 import Lemma.Hyperreal.Imp_Infty.is.Imp_Infty
 import Lemma.Hyperreal.Infinite.is.InfinitesimalInv
-import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.NotInfinite
-import Lemma.Hyperreal.InfinitesimalSub.of.Infinitesimal.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalMul.NotInfinite.Infinitesimal
+import Lemma.Hyperreal.InfinitesimalSub.Infinitesimal.Infinitesimal
 import Lemma.Hyperreal.Infinitesimal.is.Infinitesimal
-import Lemma.Hyperreal.Ne_0.of.NotInfinitesimal
+import Lemma.Hyperreal.Ne_0.NotInfinitesimal
 import Lemma.Rat.InvDiv.eq.Div
 open Hyperreal Rat
 
@@ -30,13 +30,13 @@ private lemma main
       exact ⟨InfinitesimalInv.of.Infinite hx_infty, InfinitesimalInv.of.Infinite hy_infty⟩
     else
       right
-      have hx0 := Ne_0.of.NotInfinitesimal h_not
-      have hy0 := Ne_0.of.NotInfinitesimal h_not_y
+      have hx0 := Ne_0.NotInfinitesimal h_not
+      have hy0 := Ne_0.NotInfinitesimal h_not_y
       constructor
       ·
         rw [show x⁻¹ / y⁻¹ - 1 = y / x - 1 by field_simp [hx0]]
         rw [show y / x - 1 = -(x / y - 1) * (y / x) by field_simp [hx0, hy0]; ring]
-        apply InfinitesimalMul.of.Infinitesimal.NotInfinite
+        apply InfinitesimalMul.NotInfinite.Infinitesimal
         ·
           apply InfinitesimalNeg.of.Infinitesimal hxy
         ·
@@ -46,7 +46,7 @@ private lemma main
             rw [Div.eq.InvDiv (a := y) (b := x)]
             exact InfinitesimalInv.of.Infinite h_yx_infty
           have h_neg : (-1 : ℝ*) → 0 := by
-            have h_sub := InfinitesimalSub.of.Infinitesimal.Infinitesimal hxy h_xy_zero
+            have h_sub := InfinitesimalSub.Infinitesimal.Infinitesimal hxy h_xy_zero
             grind
           simp at h_neg
       ·

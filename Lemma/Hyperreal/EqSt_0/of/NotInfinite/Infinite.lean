@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
-import Lemma.Hyperreal.InfinitesimalDiv.of.NotInfinite.Infinite
+import Lemma.Hyperreal.InfinitesimalDiv.NotInfinite.Infinite
 open Hyperreal ArchimedeanClass
 
 
@@ -21,7 +21,7 @@ private lemma main
   stdPart (a / b) = 0 := by
 -- proof
   apply EqSt_0.of.Infinitesimal
-  apply InfinitesimalDiv.of.NotInfinite.Infinite h_a h_b
+  apply InfinitesimalDiv.NotInfinite.Infinite h_a h_b
 
 
 -- created on 2026-07-25

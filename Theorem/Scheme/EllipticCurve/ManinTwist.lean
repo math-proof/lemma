@@ -9,6 +9,7 @@ open MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist
 
 public section
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -19,7 +20,9 @@ private theorem cubic_monic (W : WeierstrassCurve F) : (cubic W).Monic := by
   unfold cubic
   monicity <;> norm_num
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -30,7 +33,9 @@ private theorem cubic_natDegree (W : WeierstrassCurve F) : (cubic W).natDegree =
   unfold cubic
   compute_degree <;> norm_num
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -46,7 +51,9 @@ private theorem duplicationNumerator_eq (W : WeierstrassCurve F) :
   simp only [C_eq_natCast, C_ofNat, map_mul, map_sub, map_pow]
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -65,7 +72,9 @@ private theorem product_formula {R : Type*} [CommRing R]
   dsimp only
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -77,7 +86,9 @@ private theorem intDegree_cubicRat (W : WeierstrassCurve F) :
   rw [cubicRat, RatFunc.intDegree_polynomial, cubic_natDegree]
   norm_num
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -93,7 +104,9 @@ private theorem intDegree_pow {x : RatFunc F} (hx : x ≠ 0) (n : ℕ) :
     push_cast
     ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -109,7 +122,9 @@ private theorem intDegree_add_le_of_le {x y : RatFunc F} {m : ℤ}
   · simpa [hy0] using hx
   exact (RatFunc.intDegree_add_le hy0 hxy).trans (max_le hx hy)
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -125,7 +140,9 @@ private theorem intDegree_add_sub_le_of_le {x y z : RatFunc F} {m : ℤ}
   · rw [RatFunc.intDegree_neg]
     exact hz
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -142,7 +159,9 @@ private theorem intDegree_mul_le_of_le {x y : RatFunc F} {m n : ℤ}
   rw [RatFunc.intDegree_mul hx0 hy0]
   exact add_le_add hx hy
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -156,7 +175,9 @@ private theorem intDegree_pow_le_zero {x : RatFunc F} (hx : x.intDegree ≤ 0) (
   rw [intDegree_pow hx0]
   exact mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg n) hx
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -179,7 +200,9 @@ private theorem intDegree_cubic_paperX_le_zero (W : WeierstrassCurve F)
   have h₂ := intDegree_add_le_of_le (m := 0) (by norm_num) h₁ ha4
   exact intDegree_add_le_of_le (m := 0) (by norm_num) h₂ (by simp)
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -229,7 +252,9 @@ private theorem intDegree_canceled_numerator_le_two
     (z := 2 * A * s) (m := 2) (by norm_num) hfirst
       (hmiddle.trans (by norm_num)) (hlast.trans (by norm_num))
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -254,7 +279,9 @@ private theorem intDegree_X_sub_eq_one {r : RatFunc F} (hr : r.intDegree ≤ 0) 
     norm_num at hbad
   omega
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -287,7 +314,9 @@ private theorem intDegree_canceled_expression_le_zero
   rw [RatFunc.intDegree_div hn0 (pow_ne_zero 2 hdiffNe), hdenDegree]
   omega
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -303,7 +332,9 @@ private theorem badAtInfinity_neg (W : WeierstrassCurve F)
     rw [WeierstrassCurve.Affine.Point.neg_some]
     rfl
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -316,7 +347,9 @@ private theorem point_add_one [Finite F] (hchar : ringChar F ≠ 2)
   rw [point, point, add_one_zsmul]
   abel
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -327,7 +360,9 @@ private theorem Q_ne_zero (W : WeierstrassCurve F) [W.IsCharNeTwoNF] [W.IsEllipt
   Q W ≠ 0 :=
   WeierstrassCurve.Affine.Point.some_ne_zero _
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -345,7 +380,9 @@ private theorem cubic_pow_card [Finite F] (W : WeierstrassCurve F) :
     Polynomial.expand_C]
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -357,7 +394,9 @@ private theorem natDegree_add_le_of_le {p q : F[X]} {n : ℕ}
   (p + q).natDegree ≤ n :=
   (Polynomial.natDegree_add_le p q).trans (max_le hp hq)
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -369,7 +408,9 @@ private theorem algebraMap_frobeniusPolynomial [Finite F] :
     RatFunc.X ^ Nat.card F - RatFunc.X := by
   simp [frobeniusPolynomial, RatFunc.algebraMap_X]
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -388,7 +429,9 @@ private theorem two_ne_zero_of_ringChar_ne_two (hchar : ringChar F ≠ 2) :
     exact (one_ne_zero : (1 : F) ≠ 0) (by simpa only [Nat.cast_one] using hcast)
   · exact hchar htwoChar
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -408,7 +451,9 @@ private theorem squareFiber_natCard_eq_one [Finite F] (W : WeierstrassCurve F)
     rw [hy, hz]⟩
   exact Nat.card_unique
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -457,7 +502,9 @@ private theorem squareFiber_natCard_eq_two [Finite F]
         cases b <;> simp [hneg] }
   simpa using Nat.card_congr e
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -472,7 +519,9 @@ private theorem squareFiber_natCard_eq_zero [Finite F]
     simpa [pow_two] using y.2.symm⟩⟩
   exact Nat.card_eq_zero.mpr (Or.inl inferInstance)
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -486,7 +535,9 @@ private theorem eval_frobeniusPolynomial [Finite F] (x : F) :
   rw [eval_sub, eval_pow, eval_X, Nat.card_eq_fintype_card,
     FiniteField.pow_card, sub_self]
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -502,7 +553,9 @@ private theorem eval_minusOneNumerator [Finite F]
   rw [eval_frobeniusPolynomial]
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -516,7 +569,9 @@ private theorem eval_derivative_eq_zero_of_sq_dvd {p : F[X]} {x : F}
     derivative_C, eval_add, eval_mul, eval_pow, eval_sub, eval_X, eval_C]
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -530,7 +585,9 @@ private theorem count_roots_frobeniusPolynomial [Finite F] (x : F) :
   rw [Nat.card_eq_fintype_card, FiniteField.roots_X_pow_card_sub_X]
   simp
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -542,7 +599,9 @@ private theorem count_roots_frobeniusPolynomial_sq [Finite F] (x : F) :
   rw [Polynomial.roots_pow, Multiset.count_nsmul,
     count_roots_frobeniusPolynomial]
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -556,7 +615,9 @@ private theorem frobeniusPolynomial_ne_zero [Finite F] :
   rw [hzero] at hcount
   simp at hcount
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -574,7 +635,9 @@ private theorem squareFiber_natCard_le_two [Finite F]
   · rw [squareFiber_natCard_eq_zero W x hsquare]
     omega
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -590,7 +653,9 @@ private theorem frobeniusPolynomial_splits [Finite F] :
     FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]
   simp
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -604,7 +669,9 @@ private theorem pointCount_eq_fiber_sum [Fintype F]
   rw [W.toAffine.natCard_point_eq_natCard_affineSolutions_add_one]
   rw [Nat.card_congr (affineSolutionsEquivSquareFibers W), Nat.card_sigma]
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -629,7 +696,9 @@ private theorem natDegree_num_div (p q : F[X]) (hq : q ≠ 0) :
   rw [RatFunc.num_div, Polynomial.natDegree_C_mul]
   exact inv_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hquotient)
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -647,7 +716,9 @@ private theorem symmetricOutput_zero (W : WeierstrassCurve F)
     WeierstrassCurve.b₆, WeierstrassCurve.b₈]
   simp only [C_ofNat]
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -665,7 +736,9 @@ private theorem symmetricOutput_one (W : WeierstrassCurve F)
     WeierstrassCurve.b₆, WeierstrassCurve.b₈]
   simp only [C_ofNat]
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -678,7 +751,9 @@ private theorem symmetricOutput_two (W : WeierstrassCurve F)
   simp [symmetricOutput, symmetricInput, WeierstrassCurve.addSubMap]
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -691,7 +766,7 @@ private theorem primitive_symmetricOutput (W : WeierstrassCurve F)
   PrimitiveTriple (symmetricOutput W f g 0)
     (symmetricOutput W f g 1) (symmetricOutput W f g 2) := by
   apply primitiveTriple_of_no_common_irreducible
-  · rw [symmetricOutput_two]
+  · rw [MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist.symmetricOutput_two]
     exact pow_ne_zero 2 hh
   · intro p hp hp0 hp1 hp2
     have hout : ∀ i : Fin 3, p ∣ symmetricOutput W f g i := by
@@ -713,7 +788,9 @@ private theorem primitive_symmetricOutput (W : WeierstrassCurve F)
       simpa [symmetricInput] using hdiff
     exact hp.not_isUnit (hfg.isUnit_of_dvd' hpf hpg)
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -773,7 +850,7 @@ private theorem symmetricOutput_zero_natDegree (W : WeierstrassCurve F)
   have hmain : ((X * f) ^ 2).natDegree = 2 * f.natDegree + 2 := by
     rw [Polynomial.natDegree_pow, hXf]
     omega
-  rw [symmetricOutput_zero]
+  rw [MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist.symmetricOutput_zero]
   have heq :
     (X * f) ^ 2 - C (2 * W.a₄) * (X * f) * g -
       C (4 * W.a₆) * (X * g + f) * g -
@@ -789,7 +866,9 @@ private theorem symmetricOutput_zero_natDegree (W : WeierstrassCurve F)
       omega
     _ = 2 * f.natDegree + 2 := hmain
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -803,14 +882,16 @@ private theorem algebraMap_symmetricOutput_zero (W : WeierstrassCurve F)
     algebraMap F[X] (RatFunc F) r.denom ^ 2 * symmetricFirstRat W r := by
   have hden := RatFunc.algebraMap_ne_zero (RatFunc.denom_ne_zero r)
   have hr := (div_eq_iff hden).mp (RatFunc.num_div_denom r)
-  rw [symmetricOutput_zero]
+  rw [MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist.symmetricOutput_zero]
   simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, RatFunc.algebraMap_X,
     RatFunc.algebraMap_C]
   rw [hr]
   unfold symmetricFirstRat
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -831,7 +912,9 @@ private theorem algebraMap_symmetricOutput_one (W : WeierstrassCurve F)
   unfold symmetricSecondRat additionCommon
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -845,13 +928,15 @@ private theorem algebraMap_symmetricOutput_two (W : WeierstrassCurve F)
     algebraMap F[X] (RatFunc F) r.denom ^ 2 * symmetricDenominatorRat r := by
   have hden := RatFunc.algebraMap_ne_zero (RatFunc.denom_ne_zero r)
   have hr := (div_eq_iff hden).mp (RatFunc.num_div_denom r)
-  rw [symmetricOutput_two]
+  rw [MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist.symmetricOutput_two]
   simp only [map_sub, map_mul, map_pow, RatFunc.algebraMap_X]
   rw [hr]
   unfold symmetricDenominatorRat
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -863,10 +948,12 @@ private theorem symmetricOutput_zero_ratio (W : WeierstrassCurve F)
   algebraMap F[X] (RatFunc F) (symmetricOutput W r.num r.denom 0) /
     algebraMap F[X] (RatFunc F) (symmetricOutput W r.num r.denom 2) =
     symmetricFirstRat W r / symmetricDenominatorRat r := by
-  rw [algebraMap_symmetricOutput_zero, algebraMap_symmetricOutput_two]
+  rw [MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist.algebraMap_symmetricOutput_zero, MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist.algebraMap_symmetricOutput_two]
   field_simp [RatFunc.algebraMap_ne_zero (RatFunc.denom_ne_zero r)]
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -878,10 +965,12 @@ private theorem symmetricOutput_one_ratio (W : WeierstrassCurve F)
   algebraMap F[X] (RatFunc F) (symmetricOutput W r.num r.denom 1) /
     algebraMap F[X] (RatFunc F) (symmetricOutput W r.num r.denom 2) =
     symmetricSecondRat W r / symmetricDenominatorRat r := by
-  rw [algebraMap_symmetricOutput_one, algebraMap_symmetricOutput_two]
+  rw [algebraMap_symmetricOutput_one, MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist.algebraMap_symmetricOutput_two]
   field_simp [RatFunc.algebraMap_ne_zero (RatFunc.denom_ne_zero r)]
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -902,7 +991,9 @@ private theorem symmetricOutput_pair_sum (W : WeierstrassCurve F)
   unfold additionCommon
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -916,7 +1007,9 @@ private theorem paperY_negY (W : WeierstrassCurve F)
   unfold paperY
   ring
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -935,7 +1028,9 @@ private theorem X_mul_denom_sub_num_ne_zero {r : RatFunc F}
   apply (mul_eq_zero.mp ?_).resolve_right hden
   linear_combination hmap
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -948,7 +1043,9 @@ private theorem ratFunc_ne_zero_of_num_degree_gt {r : RatFunc F}
   rw [hzero] at hdegree
   simp at hdegree
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -967,7 +1064,9 @@ private theorem four_ne_zero_of_ringChar_ne_two (hchar : ringChar F ≠ 2) :
   · exact htwo hzero
   · exact htwo hzero
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -979,7 +1078,9 @@ private theorem duplicationNumerator_natDegree (W : WeierstrassCurve F) :
   unfold duplicationNumerator
   compute_degree <;> norm_num
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -1005,7 +1106,9 @@ private theorem natDegree_num_div_of_isCoprime (p q : F[X])
   rw [hmul, Polynomial.natDegree_eq_zero_of_isUnit hgUnit, zero_add] at hdegree
   exact hdegree.symm
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -1020,7 +1123,9 @@ private theorem point_sub_one [Finite F] (hchar : ringChar F ≠ 2)
   rw [hstep]
   abel
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -1054,7 +1159,9 @@ private theorem ringChar_ne_two (W : WeierstrassCurve F)
   rw [← W.coe_Δ'] at hdelta
   exact Units.ne_zero W.Δ' hdelta
 
+end
 
+section
 
 variable {F : Type u} [Field F]
 /--
@@ -1078,6 +1185,7 @@ private theorem degreeDataAtThree_of_pointCount_bounds (N : ℕ) (hpos : 1 ≤ N
     norm_num at hn
     nlinarith [sq_nonneg (2 * n + a)]
 
+end
 
 namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist
 
@@ -1086,9 +1194,8 @@ namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist
 -/
 theorem manin_degree_data_of_card_eq_three
   {F : Type u} [Field F] [Finite F]
-  {W : WeierstrassCurve F}
--- given
-  (hF : Nat.card F = 3) :
+  (hF : Nat.card F = 3)
+  (W : WeierstrassCurve F) :
 -- imply
   Nonempty (MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
     (Nat.card F) (Nat.card W.toAffine.Point)) := by
@@ -1106,7 +1213,7 @@ namespace MathlibExt.AlgebraicGeometry.EllipticCurve.ManinTwist
 -/
 theorem hasse_bound_of_isCharNeTwoNF
   {F : Type u} [Field F] [Finite F]
-  {W : WeierstrassCurve F} [W.IsElliptic] [W.IsCharNeTwoNF] :
+  (W : WeierstrassCurve F) [W.IsElliptic] [W.IsCharNeTwoNF] :
 -- imply
   (((Nat.card F : ℤ) + 1 - (Nat.card W.toAffine.Point : ℤ)) ^ 2 ≤
     4 * (Nat.card F : ℤ)) :=

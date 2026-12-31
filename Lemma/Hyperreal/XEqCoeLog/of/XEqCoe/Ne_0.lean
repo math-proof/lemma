@@ -1,7 +1,7 @@
-import Lemma.Hyperreal.InfinitesimalLogSub.of.InfinitesimalSub
+import Lemma.Real.InfinitesimalSubLogS.InfinitesimalSub.Ne_0
 import Lemma.Hyperreal.InfinitesimalSub.of.XEq.NotInfinite
-import Lemma.Hyperreal.XEq.of.InfinitesimalSub
-open Hyperreal
+import Lemma.Hyperreal.XEq.InfinitesimalSub
+open Hyperreal Real
 
 
 /--
@@ -24,7 +24,7 @@ private lemma main
   have hsub' : (x - (r : ℝ*)) → 0 := by
     have h1 := (Infinitesimal.is.InfinitesimalNeg ((r : ℝ*) - x)).mp hsub
     rwa [neg_sub] at h1
-  exact XEq.of.InfinitesimalSub (InfinitesimalLogSub.of.InfinitesimalSub h_r hsub')
+  exact XEq.InfinitesimalSub (InfinitesimalSubLogS.InfinitesimalSub.Ne_0 h_r hsub')
 
 
 -- created on 2026-10-01

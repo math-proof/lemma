@@ -1,5 +1,8 @@
 <template>
     <div class=lemma>
+        <template v-if=wrapper>
+            <textarea class="green lemma-wrapper" :name="`lemma[${index}][wrapper]`" :value=wrapper :rows=wrapper_rows :cols=wrapper_cols @keydown=keydown_textarea @input=inputWrapper></textarea>
+        </template>
         <template v-if=comment>
             <span class=green>/--</span><br>
             <div class=lemma-comment :class=class_comment tabindex=1000 @keydown=keydown_comment @click.left.stop=click_select_comment>
@@ -91,7 +94,7 @@ import MarkdownParser from "../parser/markdown.js";
 
 console.log('import lemma.vue');
 
-const props = defineProps(['comment', 'attribute', 'accessibility', 'name', 'instImplicit', 'strictImplicit', 'implicit', 'explicit', 'given', 'default', 'imply', 'proof', 'proofOpen', 'index']);
+const props = defineProps(['comment', 'attribute', 'accessibility', 'name', 'instImplicit', 'strictImplicit', 'implicit', 'explicit', 'given', 'default', 'imply', 'proof', 'proofOpen', 'index', 'wrapper']);
 
 function splitTopLevelAlignRows(body) {
     const rows = [];
@@ -175,6 +178,16 @@ const self = new Vue({
     comment_cols() {
             var {comment} = this;
 			return max(comment.split('\n').map(arg => max(arg.length, 200)));
+    },
+
+    wrapper_rows() {
+        var {wrapper} = this;
+        return wrapper ? wrapper.split('\n').length : 1;
+    },
+
+    wrapper_cols() {
+        var {wrapper} = this;
+        return wrapper ? max(wrapper.split('\n').map(arg => max(arg.length, 200))) : 200;
     },
 
     lemma() {
@@ -777,6 +790,10 @@ ${latex}
             this.lemma.comment = event.target.value;
         },
 
+        inputWrapper(event) {
+            this.lemma.wrapper = event.target.value;
+        },
+
         rebuildMarkdownComment() {
             if (!this.lemma.comment)
                 return;
@@ -882,6 +899,8 @@ const {
   accessibilities,
   comment_rows,
   comment_cols,
+  wrapper_rows,
+  wrapper_cols,
   module,
   refresh,
   class_imply,
@@ -908,6 +927,7 @@ const {
   click_select_comment,
   keydown_comment,
   inputComment,
+  inputWrapper,
   keydown_textarea,
   class_given,
   style_select,

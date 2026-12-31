@@ -4,14 +4,14 @@ public import Lemma.Rat.Div.eq.One.of.Ne_0
 public import Lemma.Rat.InvDiv.eq.Div
 public import Lemma.Rat.MulDivS.eq.Div.of.Ne_0
 public import Lemma.Hyperreal.EqStdPart
-public import Lemma.Hyperreal.InfinitesimalSub.of.EqSt.NotInfinite
+public import Lemma.Hyperreal.InfinitesimalSub.EqStdPart.NotInfinite
 public import Lemma.Hyperreal.EqStdPart_0
-public import Lemma.Hyperreal.StInv.eq.Inv.of.EqSt
+public import Lemma.Hyperreal.StdPartInv.eq.Inv.EqStdPart
 public import Lemma.Hyperreal.Infinitesimal0
 public import Lemma.Hyperreal.Function_0
 public import Lemma.Nat.NotLt.is.Ge
 public import Abbrev.Analysis.Real.Relational
-import Lemma.Hyperreal.NotInfinite.of.NeSt_0
+import Lemma.Hyperreal.NotInfinite.NeStdPart_0
 import Lemma.Hyperreal.NotImpSubDiv.NotImp_0
 @[expose] public section
 
@@ -59,11 +59,11 @@ instance : XEq ℝ* where
             grind
           else
             have h := EqStdPart h.left
-            have h := StInv.eq.Inv.of.EqSt h
+            have h := StdPartInv.eq.Inv.EqStdPart h
             rw [InvDiv.eq.Div] at h
             simp at h
-            apply InfinitesimalSub.of.EqSt.NotInfinite _ h
-            apply NotInfinite.of.NeSt_0
+            apply InfinitesimalSub.EqStdPart.NotInfinite _ h
+            apply NotInfinite.NeStdPart_0
             linarith
       trans {a b c} h_ab h_bc:= by
         if h_a : a → 0 then
@@ -92,15 +92,15 @@ instance : XEq ℝ* where
               have h_abc := ArchimedeanClass.stdPart_mul
                 (x := a / b)
                 (y := b / c)
-                (Ge.of.NotLt (NotInfinite.of.NeSt_0 (by linarith)))
-                (Ge.of.NotLt (NotInfinite.of.NeSt_0 (by linarith)))
+                (Ge.of.NotLt (NotInfinite.NeStdPart_0 (by linarith)))
+                (Ge.of.NotLt (NotInfinite.NeStdPart_0 (by linarith)))
               rw [MulDivS.eq.Div.of.Ne_0] at h_abc
               .
                 constructor
                 .
-                  apply InfinitesimalSub.of.EqSt.NotInfinite
+                  apply InfinitesimalSub.EqStdPart.NotInfinite
                   .
-                    apply NotInfinite.of.NeSt_0
+                    apply NotInfinite.NeStdPart_0
                     simp_all
                   .
                     simp_all

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bgtgenuineforest
+import all Def.StatisticalMechanics.Code.Walls.bgtgenuineforest.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.btrtrifnotion.Part3
 public import Def.StatisticalMechanics.Code.Walls.bgtgenuineforest.Part2

@@ -6,7 +6,7 @@ open Nat
 /--
 attribute generated:
 - [path](?lemma=Nat.EqSub.EqAdd)
-- [comm](?lemma=Nat.Eq_Sub.of.EqAdd)
+- [comm](?lemma=Int.Eq_Sub.EqAdd)
 -/
 @[path, comm]
 private lemma main

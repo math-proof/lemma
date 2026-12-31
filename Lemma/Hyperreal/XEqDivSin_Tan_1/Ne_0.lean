@@ -1,6 +1,6 @@
 import Def.Analysis.SpecialFunctions.Trigonometric
 import Lemma.Hyperreal.UFn.of.All_UFn
-import Lemma.Hyperreal.XEq.of.InfinitesimalSub
+import Lemma.Hyperreal.XEq.InfinitesimalSub
 open Filter Hyperreal
 
 
@@ -77,7 +77,7 @@ private lemma main
     rw [Real.tan_eq_sin_div_cos, div_eq_mul_inv, inv_div, ← mul_div_assoc]
     apply mul_div_cancel_left₀ _ hsin
   rw [h_eq]
-  apply XEq.of.InfinitesimalSub h_cos
+  apply XEq.InfinitesimalSub h_cos
 
 
 -- created on 2026-11-05

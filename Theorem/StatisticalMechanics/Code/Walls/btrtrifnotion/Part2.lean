@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bfkforestbuild
 public import Def.StatisticalMechanics.Code.Walls.btrtrifnotion

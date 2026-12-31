@@ -29,7 +29,10 @@ section RamificationTransitivity
 
 variable {p e_EK e_EL e_LK : ℕ}
 
-structure IsNthRootOfUniformizer (n : ℕ) (π : B) (πA : A) : Prop where
+structure IsNthRootOfUniformizer
+    (A : Type*) [CommRing A]
+    (B : Type*) [CommRing B] [Algebra A B]
+    (n : ℕ) (π : B) (πA : A) : Prop where
   uniformizer_A : Irreducible πA
   pow_eq : π ^ n = algebraMap A B πA
   adjoin_eq_top : Algebra.adjoin A ({π} : Set B) = ⊤

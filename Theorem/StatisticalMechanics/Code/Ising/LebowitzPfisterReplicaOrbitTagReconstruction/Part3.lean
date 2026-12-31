@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitTagReconstruction.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitDecoratedAtoms.Part5
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitTagReconstruction.Part2
 open Finset
@@ -38,8 +39,7 @@ theorem lpReplicaTaggedRowBackEmbedding_ends
     (lpReplicaRowCopies G sites m tag row)
   have h := lpReplicaCopySubsetEquivProfile_ends G sites m
     (lpReplicaRowCopies G sites m tag row) (E.symm c)
-  simpa only [E, lpReplicaTaggedRowBackEmbedding,
-    Equiv.apply_symm_apply] using h.symm
+  exact h.symm.trans (congrArg (endsM (lpReplicaCurrentGraph G sites) _) (E.apply_symm_apply c))
 
 
 end

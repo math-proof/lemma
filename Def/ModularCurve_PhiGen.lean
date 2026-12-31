@@ -26,6 +26,17 @@ def qTwistFun (u : Rˣ) (f : LaurentSeries R) : LaurentSeries R where
     simp only [Function.mem_support] at hk ⊢
     exact fun h => hk (by rw [h, mul_zero])
 
+@[simp]
+public theorem qTwistFun_coeff (u : Rˣ) (f : LaurentSeries R) (k : ℤ) :
+    (qTwistFun u f).coeff k = (u ^ k : Rˣ) * f.coeff k := rfl
+
+
+public theorem support_qTwistFun (u : Rˣ) (f : LaurentSeries R) :
+    (qTwistFun u f).support = f.support := by
+  ext k
+  rw [HahnSeries.mem_support, HahnSeries.mem_support, qTwistFun_coeff]
+  exact not_congr (Units.mul_right_eq_zero _)
+
 open Finset renaming antidiagonal → pwoAntidiagonal, mem_antidiagonal → mem_pwoAntidiagonal in
 def qTwist (u : Rˣ) : LaurentSeries R →+* LaurentSeries R where
   toFun := qTwistFun u
@@ -140,6 +151,7 @@ variable {K : Type*} [Field K]
 variable [Algebra ℚ K] (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ)
 
 def conj (i : Fin (ℓ + 1)) : LaurentSeries K :=
+  haveI : NeZero (cosetA ℓ i) := ⟨by unfold cosetA; split <;> simp [hℓ.out.ne_zero]⟩
   cosetSubst ζ (cosetA ℓ i) (cosetB ℓ i) (coeffEmb K jq)
 
 end ConjugateFamily

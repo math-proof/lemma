@@ -79,8 +79,8 @@ private lemma ndarray
     apply XEq.of.OrAndS
     left
     constructor
-    · apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hi h_not_sum_y
-    · apply InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hi' h_not_sum
+    · apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal hi h_not_sum_y
+    · apply InfinitesimalDiv.NotInfinitesimal.Infinitesimal hi' h_not_sum
   else
     apply XEqDivS.of.XEq.XEq.NotInfinitesimal h_not_sum h_i h_sum
 

@@ -10,7 +10,14 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Abbrev.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part4
+public import Mathlib.LinearAlgebra.TensorProduct.Submodule
+public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+public import Mathlib.CategoryTheory.Linear.FunctorCategory
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import Mathlib.CategoryTheory.Products.Basic
+public import Abbrev.TypeMax.Type.Type
 public import Lemma.Category.Atlas.v1.TensorCategories.code.CoalgebraBialgebra
 public import Theorem.Category.Atlas.v1.TensorCategories.code.HopfAlgebra
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory

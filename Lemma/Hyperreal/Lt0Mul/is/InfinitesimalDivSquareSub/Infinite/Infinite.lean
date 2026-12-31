@@ -31,7 +31,7 @@ private lemma main
     assumption
   else
     have : a = 0 := by linarith
-    have h_a_ne_0 := Ne_0.of.Infinite h_a
+    have h_a_ne_0 := Ne_0.Infinite h_a
     contradiction
 
 

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Section_8_1.Part3
+public import Abbrev.Nat.Nat.SetNat
 
 @[expose] public section
 

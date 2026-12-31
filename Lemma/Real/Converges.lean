@@ -1,6 +1,8 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_7_2.Part5
+import Mathlib.Algebra.Field.Power
+import Theorem.Analysis.Section_7_2.Part7
+import Abbrev.Series.Series.Int
 open Chapter7
 
 

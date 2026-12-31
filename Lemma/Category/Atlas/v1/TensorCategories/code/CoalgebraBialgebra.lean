@@ -1,7 +1,15 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Abbrev.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part4
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.TensorProduct.Submodule
+public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+public import Mathlib.CategoryTheory.Linear.FunctorCategory
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import Mathlib.CategoryTheory.Products.Basic
+public import Abbrev.TypeMax.Type.Type
 public import Def.v1.Atlas.TensorCategories.code.CoalgebraBialgebra
 public import Def.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part2
 open Coalgebra CategoryTheory MonoidalCategory

@@ -5,7 +5,7 @@ public import Mathlib.Tactic.NormNum
 public import Instance.MathlibExtTest.AlgebraicGeometry.EllipticCurve.HasseBound
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/AlgebraicGeometry/EllipticCurve/HasseBound.lean -/
 namespace MathlibExtTest.AlgebraicGeometry.EllipticCurve.HasseBound

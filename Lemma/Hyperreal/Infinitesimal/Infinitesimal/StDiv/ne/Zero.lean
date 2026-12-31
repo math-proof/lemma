@@ -1,7 +1,7 @@
 import Lemma.Rat.Eq_0.is.EqInv_0
-import Lemma.Hyperreal.InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+import Lemma.Hyperreal.InfinitesimalDiv.NotInfinitesimal.Infinitesimal
 import Lemma.Hyperreal.StDiv.eq.InvStInv
-import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
+import Lemma.Hyperreal.NotInfinitesimal.NeStdPart_0
 open Hyperreal Rat ArchimedeanClass
 
 
@@ -15,8 +15,8 @@ private lemma left
   b → 0 := by
 -- proof
   by_contra h_b
-  exact (NotInfinitesimal.of.NeSt_0 h_st)
-    (InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal h h_b)
+  exact (NotInfinitesimal.NeStdPart_0 h_st)
+    (InfinitesimalDiv.NotInfinitesimal.Infinitesimal h h_b)
 
 /--
 attribute generated:

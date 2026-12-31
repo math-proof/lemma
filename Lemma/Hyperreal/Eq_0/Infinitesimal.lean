@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.EqSt
-import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
+import Lemma.Hyperreal.NotInfinitesimal.NeStdPart_0
 open Hyperreal
 
 
@@ -18,7 +18,7 @@ private lemma main
 -- proof
   contrapose! h
   apply le_of_not_gt
-  exact NotInfinitesimal.of.NeSt_0 (by rwa [EqSt])
+  exact NotInfinitesimal.NeStdPart_0 (by rwa [EqSt])
 
 
 -- created on 2025-12-21

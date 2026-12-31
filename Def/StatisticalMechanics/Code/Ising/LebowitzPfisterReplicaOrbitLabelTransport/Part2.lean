@@ -32,7 +32,7 @@ def lpReplicaProfileOrbitSlotMoveEquiv
   right_inv := lpReplicaProfileOrbitSlotMove_involutive G sites q
 
 
-def LPReplicaProfileOrbitSlotRealizes
+@[expose] def LPReplicaProfileOrbitSlotRealizes
     (G : SimpleGraph V) (sites : I -> V)
     (q m p : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (s : LPReplicaProfileOrbitSlotState G sites q) : Prop :=

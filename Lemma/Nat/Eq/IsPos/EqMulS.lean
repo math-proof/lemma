@@ -1,0 +1,31 @@
+module
+public import Lemma.Nat.Mul.gt.Mul.of.IsPos.Gt
+open Chapter2.Nat Nat
+public section
+
+
+/--
+[Nat.mul_cancel_right](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_3.lean)
+-/
+@[path]
+private lemma main
+  {a b c: Chapter2.Nat}
+-- given
+  (h: a * c = b * c)
+  (h₀: c.IsPos) :
+-- imply
+  a = b := by
+-- proof
+    have := lt_trichotomy a b
+    obtain hlt | rfl | hgt := this
+    ·
+      rw [← GtIffLt] at hlt
+      replace hlt := Mul.gt.Mul.of.IsPos.Gt hlt h₀
+      exact False.elim (ne_of_gt hlt h.symm)
+    · rfl
+    replace hgt := Mul.gt.Mul.of.IsPos.Gt hgt h₀
+    exact False.elim (ne_of_gt hgt h)
+
+
+-- created on 2026-10-22
+-- updated on 2026-12-31

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc85bthreereplicaswitch
+import all Def.StatisticalMechanics.Code.Walls.gh4eq22.Part2
+import all Def.StatisticalMechanics.Code.Walls.gh3weightedcor3
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.gc85bthreereplicaswitch.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.gh3weightedcor3.Part2

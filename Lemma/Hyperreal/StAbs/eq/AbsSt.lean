@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.GeStdPart_0.Ge_0
-import Lemma.Hyperreal.LeSt_0.of.Le_0
+import Lemma.Hyperreal.LeStdPart_0.Le_0
 import Lemma.Hyperreal.StNeg.eq.NegSt
 import Lemma.Int.Abs.eq.Neg.Le_0
 import Lemma.Int.EqAbs.is.Ge_0
@@ -18,7 +18,7 @@ private lemma main
     repeat rw [EqAbs.of.Ge_0 (by assumption)]
   else
     simp at h_x
-    have := LeSt_0.of.Le_0 (by linarith)
+    have := LeStdPart_0.Le_0 (by linarith)
     repeat rw [Abs.eq.Neg.Le_0 (by linarith)]
     rw [StNeg.eq.NegSt]
 

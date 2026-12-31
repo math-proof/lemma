@@ -1,11 +1,11 @@
-import Lemma.Hyperreal.NotInfiniteInv.of.Infinite
+import Lemma.Hyperreal.NotInfiniteInv.Infinite
 import Lemma.Int.GtAbs_0.Lt_0
 import Lemma.Int.GtAbs_0.Gt_0
 import Lemma.Nat.Lt0Add.of.Gt_0.Gt_0
 import Lemma.Rat.DivAbsSub.eq.DivAbsSubDiv.Ne_0.Ne_0
 import Lemma.Hyperreal.Infinite.NotInfinitesimal.InfinitesimalDiv
-import Lemma.Hyperreal.LeSt.of.Le.NotInfinite
-import Lemma.Hyperreal.NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite
+import Lemma.Hyperreal.LeStdPart.Le.NotInfinite
+import Lemma.Hyperreal.NotInfiniteDiv.InfinitesimalDivAbs_AddAddAbsS_1.Infinite.Infinite
 import Lemma.Int.AbsSub
 import Lemma.Rat.Gt0Div.of.Lt_0.Gt_0
 open Hyperreal Int Nat Rat
@@ -22,12 +22,12 @@ private lemma main
 -- imply
   b > 0 := by
 -- proof
-  have h_inf_ab := NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite h_a h_b h
+  have h_inf_ab := NotInfiniteDiv.InfinitesimalDivAbs_AddAddAbsS_1.Infinite.Infinite h_a h_b h
   rw [AbsSub.comm] at h
   rw [add_comm (a := |a|) (b := |b|)] at h
-  have h_inf_ba := NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite h_b h_a h
-  have h_a_ne_0 := Ne_0.of.Infinite h_a
-  have h_b_ne_0 := Ne_0.of.Infinite h_b
+  have h_inf_ba := NotInfiniteDiv.InfinitesimalDivAbs_AddAddAbsS_1.Infinite.Infinite h_b h_a h
+  have h_a_ne_0 := Ne_0.Infinite h_a
+  have h_b_ne_0 := Ne_0.Infinite h_b
   rw [DivAbsSub.eq.DivAbsSubDiv.Ne_0.Ne_0 h_a_ne_0] at h
   by_contra h_b_0
   simp at h_b_0
@@ -39,8 +39,8 @@ private lemma main
     have h_le : b / a - 1 ≤ (-1 : ℝ) := by
       simp
       apply Le.of.Lt h_div_ba_neg
-    have h_st_le := LeSt.of.Le.NotInfinite h_inf_add_divs h_le
-    apply NotInfinitesimal.of.NeSt_0
+    have h_st_le := LeStdPart.Le.NotInfinite h_inf_add_divs h_le
+    apply NotInfinitesimal.NeStdPart_0
     linarith
   have h_inf_add : ¬(|b / a| + |a|⁻¹ + 1) → ∞ := by
     apply NotInfiniteAdd.NotInfinite.NotInfinite
@@ -49,7 +49,7 @@ private lemma main
       .
         apply NotInfiniteAbs.of.NotInfinite h_inf_ba
       .
-        apply NotInfiniteInv.of.Infinite
+        apply NotInfiniteInv.Infinite
         apply InfiniteAbs.of.Infinite h_a
     .
       apply NotInfinite

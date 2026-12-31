@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamWeightedComponent
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingFull.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.gh4eq22.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.ClaimIsing.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.ClaimIsingFull.Part4

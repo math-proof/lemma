@@ -1,6 +1,5 @@
-import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.Misc.erdos_707.Part5
+import Theorem.Analysis.Misc.erdos_707.Part2
 open Mainstep
 
 

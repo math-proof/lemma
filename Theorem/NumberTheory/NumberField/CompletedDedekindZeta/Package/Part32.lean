@@ -1,7 +1,5 @@
 module
 import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part28
-import all Abbrev.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part3
-import all Abbrev.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part4
 import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part23
 import all Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part29
 public import Mathlib

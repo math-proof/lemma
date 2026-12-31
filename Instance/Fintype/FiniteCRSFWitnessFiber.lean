@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialCellularRibbonDuality.Part2
-public import Abbrev.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierA.IsoradialKacWardLaplacian.Part3
+public import Abbrev.FrontierA.Type.Function
 
 
 public section

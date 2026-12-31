@@ -2,7 +2,7 @@ module
 public import Theorem.Scheme.EllipticCurve.HasseBound
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Tactic.NormNum
-public import Instance.MathlibExtTest.AlgebraicGeometry.EllipticCurve.HasseBound.Part2
+public import Instance.IsElliptic.HasseBound
 
 
 public section

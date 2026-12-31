@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
 public import Def.Geometry.Manifold.CollarNeighborhood.Part6
+public import Abbrev.CollarNeighborhoodWanted.SetCollarExternal.Set.Type
 
 
 public section

@@ -1,6 +1,7 @@
 module
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Functor
+public import Class.TensorCategories.SphericalCategory
 @[expose] public section
 
 
@@ -46,5 +47,9 @@ open CategoryTheory MonoidalCategory Category in
 monoidal structure (tensor product, unit, associator, unitors satisfying pentagon and
 triangle). Originally named `Definition_1_2_6` with universe order `.{v₁, u₁}`. -/
 abbrev Definition_1_2_6_MonoidalCategory.{v₁, u₁} (C : Type u₁) [Category.{v₁} C] := MonoidalCategory C
+
+open CategoryTheory MonoidalCategory Category Limits in
+/-- EGNO Definition 1.39.1: synonym for `SphericalCategory`. -/
+abbrev def_1_39_1.{v,u} (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C] := SphericalCategory C
 
 end TensorCategories

@@ -1,0 +1,16 @@
+import Initialize.Tactic.Attr.Basic
+
+
+@[path]
+private lemma main
+  {x y k : ℝ}
+-- given
+  (h : x ≥ y)
+  (hk : k ≥ 0) :
+-- imply
+  x * k ≥ y * k := by
+-- proof
+  exact mul_le_mul_of_nonneg_right h hk
+
+
+-- created on 2019-05-29

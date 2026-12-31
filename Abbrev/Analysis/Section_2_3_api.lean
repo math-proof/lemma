@@ -15,7 +15,7 @@ public import Lemma.Nat.Mul.lt.Mul.of.IsPos.Lt
 public import Lemma.Nat.Mul.gt.Mul.of.IsPos.Gt
 public import Lemma.Nat.LtMulS.of.IsPos.Lt
 public import Lemma.Nat.GtMul.of.IsPos.Gt
-public import Lemma.Nat.Eq.of.IsPos.Mul
+public import Lemma.Nat.Eq.IsPos.EqMulS
 public import Lemma.Nat.EqPow_01
 public import Lemma.Nat.EqPow0_1
 public import Lemma.Nat.AppendPow.eq.MulPow
@@ -55,7 +55,7 @@ abbrev Nat.mul_gt_mul_of_pos_left {a b c : Nat} (h : a > b) (hc : c.IsPos) : c *
   _root_.Nat.GtMul.of.IsPos.Gt h hc
 
 abbrev Nat.mul_cancel_right {a b c : Nat} (h : a * c = b * c) (hc : c.IsPos) : a = b :=
-  _root_.Nat.Eq.of.IsPos.Mul h hc
+  _root_.Nat.Eq.IsPos.EqMulS h hc
 
 @[simp] abbrev Nat.pow_zero (m : Nat) : m ^ (0 : Nat) = 1 := @_root_.Nat.EqPow_01 m
 

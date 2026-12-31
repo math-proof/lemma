@@ -17,6 +17,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.AdicCompletionAlgebra
 public import Theorem.v1.Atlas.NumberTheoryI.code.AdicCompletionAlgebra.Part3
 public import Def.v1.Atlas.NumberTheoryI.code.Adeles
+public import Theorem.v1.Atlas.NumberTheoryI.code.Adeles.Part2
 
 
 public section
@@ -64,7 +65,7 @@ instance finiteAdeleRing_locallyCompactSpace :
       (fun v : HeightOneSpectrum (𝓞 K) => v.adicCompletion K)
       (fun v => ↑(v.adicCompletionIntegers K)) Filter.cofinite) :=
     RestrictedProduct.weaklyLocallyCompactSpace_of_cofinite
-      (fun v => by convert Valued.isOpen_integer (v.adicCompletion K) using 1)
+      (fun v => by convert Valued.isOpen_integer (v.adicCompletion K) using 1; rfl)
       (Filter.Eventually.of_forall (fun v => isCompact_adicCompletionIntegers v))
 
   letI : WeaklyLocallyCompactSpace (FiniteAdeleRing (𝓞 K) K) := wlcs

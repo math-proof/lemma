@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.RSWQOneMixedSquare.Part4
 public import Theorem.StatisticalMechanics.Code.FK.WiredDomChain.Part4
 open Set SimpleGraph MeasureTheory Filter Topology
@@ -169,7 +171,10 @@ theorem rq1_wiredInfiniteVolume_centeredSquare_eq (n : ℕ) :
     (d := 2) n (by norm_num : (0 : ℝ) < 1 / 2)
     (by norm_num : (1 : ℝ) / 2 < 1)
     (rq1_finiteMixedSquareEvent n) (rq1_finiteMixedSquareEvent_dependsOn n)
-  simpa [rba_selfDualMeasure] using h
+  have hp : (⟨(1 : ℝ) / 2, by norm_num⟩ : NNReal) = 2⁻¹ := by
+    ext
+    norm_num
+  simpa only [rba_selfDualMeasure, hp] using! h
 
 
 theorem rq1_wiredInfiniteVolume_centeredSquare_half (n : ℕ) (hn : 0 < n) :

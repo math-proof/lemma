@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Theorem.Int.P2MUtil
-public import Abbrev.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part3
+public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part28
+public import Theorem.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part28
+public import Abbrev.Gapsw80T7ClosedFEWeakPair.Complex.LogSpace.Real.UnitsFractionalIdeal.Type
 
 
 public section

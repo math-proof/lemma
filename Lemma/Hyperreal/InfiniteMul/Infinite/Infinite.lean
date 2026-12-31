@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.InfiniteMul.Infinite.NotInfinitesimal
-import Lemma.Hyperreal.NotInfinite.of.Infinitesimal
+import Lemma.Hyperreal.NotInfinite.Infinitesimal
 open Hyperreal
 
 
@@ -13,7 +13,7 @@ private lemma main
   (a * b) → ∞ := by
 -- proof
   apply InfiniteMul.Infinite.NotInfinitesimal h_a
-  apply NotInfinitesimal.of.Infinite h_b
+  apply NotInfinitesimal.Infinite h_b
 
 
 -- created on 2025-12-16

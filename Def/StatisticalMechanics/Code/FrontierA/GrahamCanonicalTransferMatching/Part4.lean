@@ -2,6 +2,8 @@ module
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferComponentCut.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.gc7componenteven
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part8
 open Finset
 open scoped symmDiff
 

@@ -33,6 +33,6 @@ def bgn_Wedges : Finset (Sym2 (Fin 8)) :=
   {s(0, 1), s(0, 2), s(0, 3), s(0, 6), s(0, 7), s(1, 4), s(1, 5), s(1, 6), s(1, 7)}
 
 
-def bgn_W : SimpleGraph (Fin 8) := SimpleGraph.fromEdgeSet (↑bgn_Wedges)
+@[expose] def bgn_W : SimpleGraph (Fin 8) := SimpleGraph.fromEdgeSet (↑bgn_Wedges)
 
 end StatMech.Walls

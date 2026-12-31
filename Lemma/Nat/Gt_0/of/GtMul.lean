@@ -1,5 +1,5 @@
 import Lemma.Nat.Gt_0.of.Gt
-import Lemma.Nat.Gt_0.of.Lt0Mul
+import Lemma.Nat.Gt_0.Lt0Mul
 open Nat
 
 
@@ -11,7 +11,7 @@ private lemma left
 -- imply
   n > 0 :=
 -- proof
-  (Gt_0.of.Lt0Mul.left ∘ Gt_0.of.Gt) h
+  (Gt_0.Lt0Mul.left ∘ Gt_0.of.Gt) h
 
 @[path]
 private lemma main

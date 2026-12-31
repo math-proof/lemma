@@ -14,7 +14,8 @@ private lemma main
 -- proof
   have := GeSqrt_0 x
   have h_Ne := NeSqrt_0.of.Gt_0 h
-  exact Gt.of.Ge.Ne this h_Ne
+  exact Gt.of.Ge.et.Ne this h_Ne
 
 
 -- created on 2018-07-17
+-- updated on 2027-01-01

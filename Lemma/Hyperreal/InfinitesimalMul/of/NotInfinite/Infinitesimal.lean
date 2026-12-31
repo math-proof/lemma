@@ -1,4 +1,4 @@
-import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.NotInfinite
+import Lemma.Hyperreal.InfinitesimalMul.NotInfinite.Infinitesimal
 open Hyperreal Nat
 
 
@@ -19,7 +19,7 @@ private lemma main
   (a * b) → 0 := by
 -- proof
   rw [mul_comm]
-  apply InfinitesimalMul.of.Infinitesimal.NotInfinite h_b h_a
+  apply InfinitesimalMul.NotInfinite.Infinitesimal h_b h_a
 
 
 -- created on 2025-12-20

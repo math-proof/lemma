@@ -3,7 +3,8 @@ public import Theorem.AlgebraicGeometry.EllipticCurve.ManinTwist.Part15
 public import Theorem.Scheme.EllipticCurve.ManinTwist
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Tactic.NormNum
-public import Instance.MathlibExtTest.AlgebraicGeometry.EllipticCurve.ManinTwist.Part2
+public import Instance.IsCharNeTwoNF
+public import Instance.IsElliptic.ManinTwist
 
 
 public section

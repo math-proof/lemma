@@ -19,14 +19,14 @@ private lemma main
     left
     constructor
     ·
-      exact InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+      exact InfinitesimalDiv.NotInfinitesimal.Infinitesimal
         (Infinitesimal.of.Infinitesimal h₀.symm hb) h_not_x
     ·
-      exact InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hb h_not_y
+      exact InfinitesimalDiv.NotInfinitesimal.Infinitesimal hb h_not_y
   else
-    have hb0 := Ne_0.of.NotInfinitesimal hb
-    have hx0 := Ne_0.of.NotInfinitesimal h_not_x
-    have hy0 := Ne_0.of.NotInfinitesimal h_not_y
+    have hb0 := Ne_0.NotInfinitesimal hb
+    have hx0 := Ne_0.NotInfinitesimal h_not_x
+    have hy0 := Ne_0.NotInfinitesimal h_not_y
     have h_cross := XEqMulS.of.XEq.XEq.Imp_XEqInvS.Imp_XEqInvS
       (fun _ => XEqInvS.of.XEq.NotInfinitesimal (NotInfinitesimal.of.NotInfinitesimal h₀ hb) h₀)
       (fun _ => XEqInvS.of.XEq.NotInfinitesimal h_not_y h₁.symm)
@@ -47,7 +47,7 @@ private lemma main
           rw [show a * y / (b * x) * (b / y) = (a * y / (b * x) - 1) * (b / y) + (b / y) by ring]
           apply InfinitesimalAdd.Infinitesimal.Infinitesimal
           ·
-            apply InfinitesimalMul.of.Infinitesimal.NotInfinite hr
+            apply InfinitesimalMul.NotInfinite.Infinitesimal hr
             intro h_infty
             grind
           ·

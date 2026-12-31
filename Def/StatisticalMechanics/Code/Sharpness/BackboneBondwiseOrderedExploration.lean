@@ -19,7 +19,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Sharpness
 
-def shb_bondwiseOrderedTests {B : Type*} [DecidableEq B]
+@[expose] def shb_bondwiseOrderedTests {B : Type*} [DecidableEq B]
     (order : List B) (hnodup : order.Nodup) : shb_OrderedLocalTests B B where
   order := order
   order_nodup := hnodup

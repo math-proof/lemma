@@ -29,7 +29,7 @@ namespace shb_BackboneExplorationDomain
 variable (d : shb_BackboneExplorationDomain V)
 
 
-noncomputable def advance (d : shb_BackboneExplorationDomain V)
+@[expose] noncomputable def advance (d : shb_BackboneExplorationDomain V)
     (s : shb_AmbientSegment V) : shb_BackboneExplorationDomain V where
   graph := d.graph.deleteEdges s.edgeSet
   active := d.active.filter (compatible s)

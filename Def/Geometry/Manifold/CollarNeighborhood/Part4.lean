@@ -9,7 +9,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.PartitionOfUnity
-public import Abbrev.Geometry.Manifold.CollarNeighborhood.Part4
+public import Abbrev.CollarNeighborhoodWanted.SetProdCollarBoundaryChartSourceCollarNeighborhoodWantedManifoldGeometry_Ico0.Real.In_AtlasEuclideanHalfSpace.OpenPartialHomeomorph_EuclideanHalfSpace
 
 @[expose] public section
 

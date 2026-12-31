@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part76
 public import Theorem.StatisticalMechanics.Code.Universality.RSWOuterArc
 public import Theorem.StatisticalMechanics.Code.Universality.RSWTraceContact.Part4
 open Function MeasureTheory Set

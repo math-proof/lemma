@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part76
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part83
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part93
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part97
 public import Theorem.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part101
 public import Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part2
 open Function MeasureTheory Set

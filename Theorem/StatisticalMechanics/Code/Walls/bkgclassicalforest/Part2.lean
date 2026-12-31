@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc69count
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bgfacyclicstep
 public import Theorem.StatisticalMechanics.Code.Walls.bararmray

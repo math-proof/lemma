@@ -7,7 +7,7 @@ public import Mathlib.Tactic.NormNum
 public import Instance.MathlibExtTest.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/AlgebraicGeometry/EllipticCurve/ManinTwistCharTwo.lean -/
 namespace MathlibExtTest.AlgebraicGeometry.EllipticCurve.ManinTwistCharTwo

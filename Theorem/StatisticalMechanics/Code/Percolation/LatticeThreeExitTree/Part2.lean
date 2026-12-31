@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.LatticeThreeExitTree
+import all Def.StatisticalMechanics.Code.Percolation.LatticeThreeExitTree.Part2
+import all Def.StatisticalMechanics.Code.Percolation.LatticeThreeExitTree.Part3
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneUniqueness.Part3
 public import Theorem.StatisticalMechanics.Code.Percolation.GridBoxConnected.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.ThreePendantTree
 public import Def.StatisticalMechanics.Code.Percolation.LatticeThreeExitTree.Part3

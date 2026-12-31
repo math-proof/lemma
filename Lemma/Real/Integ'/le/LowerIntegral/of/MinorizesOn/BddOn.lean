@@ -1,8 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_11_3.Part5
-open Chapter11.BoundedInterval Chapter9
-open Chapter11
+import Theorem.Analysis.Section_9_6
+import Theorem.Analysis.Section_11_2.Part6
+import Theorem.Analysis.Section_11_3.Part4
+import Abbrev.Chapter11.Real.Partition.FunctionRealS
+open Chapter11 Chapter9
 
 
 /--
@@ -11,15 +13,16 @@ open Chapter11
 @[path]
 private lemma main
   {f h:ℝ → ℝ}
-  {I: BoundedInterval}
+  {I : Chapter11.BoundedInterval}
 -- given
-  (hf: BddOn f I)
-  (hfh: MinorizesOn h f I)
-  (hg: PiecewiseConstantOn h I) :
+  (h₀ : BddOn f I)
+  (h₁ : MinorizesOn h f I)
+  (h₂ : PiecewiseConstantOn h I) :
 -- imply
-  hg.integ' ≤ lower_integral f I :=
+  h₂.integ' ≤ lower_integral f I :=
 -- proof
-  Chapter11.integ_le_lower_integral hf hfh hg
+  Chapter11.integ_le_lower_integral h₀ h₁ h₂
 
 
 -- created on 2026-10-22
+-- updated on 2027-01-01

@@ -25,10 +25,6 @@ variable (k : Type u) [Field k]
 
 section MonoidalCoherence
 
-attribute [-instance] BraidedCategory.rightRigidCategoryOfLeftRigidCategory
-
-attribute [-instance] BraidedCategory.rigidCategoryOfLeftRigidCategory
-
 attribute [-instance] RigidCategory.toRightRigidCategory
 
 /-- The canonical linear equivalence `(V ⊗ W)* ≃ₗ[k] W* ⊗ V*` for finite-dimensional

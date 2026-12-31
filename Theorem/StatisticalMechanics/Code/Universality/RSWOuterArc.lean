@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterArc
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part91
 public import Theorem.StatisticalMechanics.Code.Universality.RSWArcSupport
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Def.StatisticalMechanics.Code.Universality.RSWOuterArc

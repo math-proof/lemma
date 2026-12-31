@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.gc85bthreereplicaswitch.Part2
+import all Def.StatisticalMechanics.Code.Walls.gc85bthreereplicaswitch.Part3
+import all Def.StatisticalMechanics.Code.Walls.gc15core.Part3
+import all Def.StatisticalMechanics.Code.Walls.gc15core
+import all Def.StatisticalMechanics.Code.Walls.gc82grahamgeometric.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.MultiReplica.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.FluxEdgeCopyBridge.Part3

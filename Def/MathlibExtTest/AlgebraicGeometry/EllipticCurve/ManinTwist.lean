@@ -6,7 +6,7 @@ public import Mathlib.Tactic.NormNum
 public import Theorem.MathlibExtTest.AlgebraicGeometry.EllipticCurve.ManinTwist
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/AlgebraicGeometry/EllipticCurve/ManinTwist.lean -/
 namespace MathlibExtTest.AlgebraicGeometry.EllipticCurve.ManinTwist

@@ -1,5 +1,5 @@
 import Lemma.Hyperreal.Gt0Mul.OrEqS_Neg
-import Lemma.Hyperreal.XEqAddS.of.XEq.XEq.NotAnd_EqSt_Neg1
+import Lemma.Hyperreal.XEqAddS.NotAndImp_InftyEqStdPart_Neg1
 open Hyperreal
 
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   a + x ≈ b + y := by
 -- proof
-  apply XEqAddS.of.XEq.XEq.NotAnd_EqSt_Neg1 _ h₀ h₁
+  apply XEqAddS.NotAndImp_InftyEqStdPart_Neg1 _ h₀ h₁
   intro ⟨h_b, h_st⟩
   obtain h_mul | h_b_fin | h_y_fin := h
   ·

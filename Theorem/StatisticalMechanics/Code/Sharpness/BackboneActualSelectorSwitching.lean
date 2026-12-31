@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneActualSelectorSwitching.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneExplorationSelectorAdmissible.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneActualSelectorSwitching
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneExplorationSelectorAdmissible.Part3
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneActualSelectorSwitching.Part2
 open SimpleGraph Finset

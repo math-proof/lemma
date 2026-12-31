@@ -680,6 +680,46 @@ function leanModuleMergeProof(proof, echo, syntax = {}) {
     });
 }
 
+/** True for a local `open … in` / `attribute … in` wrapper that binds the following command. */
+function isLocalWrapper(node) {
+    return (
+        (node instanceof L.LeanOpen || node instanceof L.LeanAttribute) &&
+        Boolean(node.local)
+    );
+}
+
+/** Source prefix of a local wrapper, before its attached command, ending in ` in`. */
+function localWrapperPrefix(node) {
+    if (node instanceof L.LeanOpen)
+        return `${node.operator} ${strStmt(node.args[0])} in`;
+    if (node instanceof L.LeanAttribute)
+        return `attribute ${strStmt(node.args[0])} in`;
+    return strStmt(node);
+}
+
+/** Command bound by a local wrapper: last non-comment, non-caret child. */
+function localWrapperTarget(node) {
+    const children = node.args || [];
+    for (let i = children.length - 1; i > 0; i--) {
+        const child = children[i];
+        if (
+            child instanceof L.LeanCaret ||
+            child instanceof L.LeanLineComment ||
+            child instanceof L.LeanBlockComment
+        )
+            continue;
+        return child;
+    }
+    return null;
+}
+
+/** Whether a local-wrapper chain ends in a `LeanLemma`. */
+function localWrapperWrapsLemma(node) {
+    const target = localWrapperTarget(node);
+    if (!target) return false;
+    return isLocalWrapper(target) ? localWrapperWrapsLemma(target) : target instanceof L.LeanLemma;
+}
+
 function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) {
     if (!echo) mod.relocate_last_comment();
     // `opts.proof === false` omits proof construction: the initial lemma page sends
@@ -695,12 +735,31 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
     let comment = null;
     let commentLines = 0;
 
-    const args = mod.args;
+    // Local `open … in` / `attribute … in` belongs to the following command: a wrapped
+    // lemma renders as that lemma with a `wrapper` prefix, while wrapped non-lemma
+    // commands keep the combined command text in `declaration`.
+    const args = [];
+    const lemmaWrappers = new Map();
+    const flattenLemmaWrapper = (node, prefixes) => {
+        const next = [...prefixes, localWrapperPrefix(node)];
+        for (const child of (node.args || []).slice(1)) {
+            if (isLocalWrapper(child)) flattenLemmaWrapper(child, next);
+            else {
+                if (child instanceof L.LeanLemma) lemmaWrappers.set(child, next.join('\n'));
+                args.push(child);
+            }
+        }
+    };
+    for (const stmt of mod.args) {
+        if (isLocalWrapper(stmt) && localWrapperWrapsLemma(stmt)) flattenLemmaWrapper(stmt, []);
+        else args.push(stmt);
+    }
     for (let idx = 0; idx < args.length; idx++) {
         const stmt = args[idx];
         if (stmt instanceof L.LeanImport)
             $import.push(normalizeImportStr(strStmt(stmt.arg)));
         else if (stmt instanceof L.LeanLemma) {
+            const wrapper = lemmaWrappers.get(stmt) ?? null;
             let assignment = stmt.assignment instanceof L.LeanAssign ? stmt.assignment : null;
 
             let assignIdx = -1;
@@ -1166,6 +1225,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                     lemma.push({
                         comment,
                         ...(commentLines > 1 ? { commentLines } : {}),
+                        ...(wrapper ? { wrapper } : {}),
                         accessibility: String(accessibility),
                         attribute,
                         name: strStmt(name).trim(),
@@ -1293,6 +1353,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                     lemma.push({
                         comment,
                         ...(commentLines > 1 ? { commentLines } : {}),
+                        ...(wrapper ? { wrapper } : {}),
                         accessibility: String(stmt.accessibility),
                         attribute,
                         name: strStmt(name).trim(),
@@ -1342,7 +1403,8 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                 } else open.push(o.args.map((a) => strStmt(a)).filter((s) => s.trim()));
             } else open.push([strStmt(o.text)]);
         } else if (stmt instanceof L.LeanAttribute) {
-            set_option.push(strStmt(stmt));
+            if (stmt.local) declaration.push(strStmt(stmt));
+            else set_option.push(strStmt(stmt));
         } else if (stmt instanceof L.LeanSetOption) {
             const a = stmt.arg;
             if (a instanceof L.LeanArgsSpaceSeparated) set_option.push(a.args.map((x) => strStmt(x)));

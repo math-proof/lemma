@@ -8,7 +8,7 @@ open MvPolynomial
 -/
 
 private lemma  isHomogeneous_iterate_pderiv {σ R : Type*} [CommSemiring R] {φ : MvPolynomial σ R} {n : ℕ} (k : σ)
-    (hφ : φ.IsHomogeneous n) (j : ℕ) : ((pderiv k)^[j] φ).IsHomogeneous (n - j) := by
+    (hφ : φ.IsHomogeneous n) (j : ℕ) : (pderiv k^[j] φ).IsHomogeneous (n - j) := by
   induction j with
   | zero => simpa using hφ
   | succ j ih =>
@@ -16,12 +16,12 @@ private lemma  isHomogeneous_iterate_pderiv {σ R : Type*} [CommSemiring R] {φ 
     simpa [Nat.sub_sub] using ih.pderiv
 
 private lemma  iterate_pderiv_eq_zero_of_lt {σ R : Type*} [CommSemiring R] {φ : MvPolynomial σ R} {n : ℕ}
-    (hφ : φ.IsHomogeneous n) (k : σ) {i : ℕ} (hi : n < i) : (pderiv k)^[i] φ = 0 := by
+    (hφ : φ.IsHomogeneous n) (k : σ) {i : ℕ} (hi : n < i) : pderiv k^[i] φ = 0 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt hi
   rw [show n + m + 1 = m + 1 + n by ring, Function.iterate_add_apply, Function.iterate_succ_apply]
-  have h0 : ((pderiv k)^[n] φ).IsHomogeneous 0 := by
+  have h0 : (pderiv k^[n] φ).IsHomogeneous 0 := by
     simpa using isHomogeneous_iterate_pderiv k hφ n
-  have hC : (pderiv k)^[n] φ = C (((pderiv k)^[n] φ).coeff 0) :=
+  have hC : pderiv k^[n] φ = C ((pderiv k^[n] φ).coeff 0) :=
     totalDegree_eq_zero_iff_eq_C.mp (Nat.eq_zero_of_le_zero h0.totalDegree_le)
   rw [hC, pderiv_C]
   exact Function.iterate_fixed (map_zero _) m
@@ -36,7 +36,7 @@ private lemma main
   (hφ : φ.IsHomogeneous n)
   (hi : n < i) :
 -- imply
-  (MvPolynomial.pderiv k)^[i] φ = 0 :=
+  MvPolynomial.pderiv k^[i] φ = 0 :=
 -- proof
   iterate_pderiv_eq_zero_of_lt hφ k hi
 

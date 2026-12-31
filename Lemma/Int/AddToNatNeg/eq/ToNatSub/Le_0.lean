@@ -23,7 +23,7 @@ private lemma main
     rw [ToNatNeg.eq.Neg.Le_0 h]
     rw [AddNeg.eq.Sub]
   ·
-    apply Le0Sub.Le
+    apply Le0Sub.of.Ge
     linarith
 
 

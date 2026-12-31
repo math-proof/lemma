@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Section_8_1.Part2
+public import Theorem.Analysis.Section_8_1.Part2
+public import Abbrev.Chapter8.Prop.Type
 
 /-!
 # Analysis I, Section 8.1: Countability
