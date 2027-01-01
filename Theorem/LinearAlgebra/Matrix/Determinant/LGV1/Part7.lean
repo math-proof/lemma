@@ -3,9 +3,8 @@ public import Mathlib
 public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part29
 public import Def.LinearAlgebra.Matrix.Determinant.LGV1.Part12
 open Finset BigOperators Matrix
-
-
 public section
+
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

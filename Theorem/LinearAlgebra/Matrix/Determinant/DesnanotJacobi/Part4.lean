@@ -7,9 +7,8 @@ public import Def.LinearAlgebra.Matrix.Determinant.DesnanotJacobi.Part4
 public meta import Def.LinearAlgebra.Matrix.Determinant.DesnanotJacobi.Part4
 public meta import Def.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
 open Matrix BigOperators Finset
-
-
 public section
+
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.
