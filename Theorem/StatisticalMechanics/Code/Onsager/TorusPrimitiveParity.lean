@@ -38,7 +38,7 @@ theorem isChain_closed_ofFn
   · intro x hx y hy
     have hxlast : x = f (Fin.last m) := by
       rw [List.getLast?_eq_getLast (by simp), List.getLast_ofFn] at hx
-      simpa using hx.symm
+      simpa [Fin.last] using hx.symm
     have hyzero : y = f 0 := by simpa using hy.symm
     subst x
     subst y

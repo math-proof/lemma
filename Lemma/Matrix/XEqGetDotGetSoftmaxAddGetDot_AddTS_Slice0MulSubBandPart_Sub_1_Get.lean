@@ -5,7 +5,7 @@ open Matrix Int Hyperreal
 open scoped Transpose Matrix
 attribute [local irreducible] Slice.length
 attribute [-instance] instCoeNDArrayMatrix instCoeTorchTensorMatrix instCoeTensorMatrix -- Keep ∞ scalar in the mask instead of broadcasting it to a square matrix.
-set_option maxHeartbeats 999999
+set_option maxHeartbeats 2000000
 
 
 private lemma unit_start
@@ -154,4 +154,4 @@ private lemma indexed
 
 
 -- created on 2021-12-14
--- updated on 2026-12-30
+-- updated on 2027-01-01

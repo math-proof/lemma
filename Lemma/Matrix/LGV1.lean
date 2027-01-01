@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.Determinant.LGV1.Part18
+import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part29
+import Def.LGV1.SimeqPathTupleS.KVertex.KVertex
 import Lemma.Matrix.LGV2
 open Finset
 open Matrix

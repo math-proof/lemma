@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part9
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamGateDiscrepancy.Part12
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part24
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part5
 open Finset
@@ -235,8 +238,7 @@ theorem canonicalStableOccupiedAlternate_opposingCuts_or_distinctReroute
       apply rawEquiv.injective
       apply Subtype.ext
       change e = (rawEquiv q).1
-      rw [rawEquiv.apply_symm_apply]
-      exact hed
+      exact hed.trans (congrArg Subtype.val (rawEquiv.apply_symm_apply ⟨d.1, hdEdge⟩)).symm
 
 
 theorem canonicalStableOccupiedAlternate_cut_or_free_or_sameSourceNext

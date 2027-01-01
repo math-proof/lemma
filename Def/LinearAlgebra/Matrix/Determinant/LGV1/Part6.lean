@@ -6,7 +6,7 @@ public import Abbrev.LGV1.Type.Nat
 open Finset BigOperators Matrix
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

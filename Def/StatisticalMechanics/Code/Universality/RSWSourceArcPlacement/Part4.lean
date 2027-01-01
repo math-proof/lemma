@@ -26,7 +26,7 @@ open StatMech.Lattice
 open StatMech.RSW.Box
 
 
-def rlc_traceSplitCounterexample_boundaryArc
+@[expose] def rlc_traceSplitCounterexample_boundaryArc
     (omega : ConfigSpace (Sym2 (Site 2)))
     (hK : rlc_mixedWiredReachSet rlc_windingSideCounterexampleGap omega =
       (rlc_pathVertices rlc_traceSplitCounterexampleRight.1 : Set (Site 2))) :

@@ -44,7 +44,9 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
-public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Abbrev.FiniteTensorCategoryFPData.FormalProjectiveSumI
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
 public import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
 public import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity

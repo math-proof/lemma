@@ -1,8 +1,6 @@
 module
-
 public import Mathlib
 public import Def.Topology.InverseLimit
-
 public section
 
 open InverseLimit
@@ -36,13 +34,12 @@ public theorem proj_compat
   {f : ∀ ⦃i j : ι⦄, i ≤ j → X j → X i}
   {x : ∀ i, X i}
 -- given
-  (hx : x ∈ carrier f) :
+  (hx : x ∈ carrier f)
+  ⦃i j : ι⦄ (h : i ≤ j) :
 -- imply
-  ι⦄ (h : i ≤ j) :
-    f h (x j) = x i :=
+  f h (x j) = x i :=
 -- proof
   hx h
-variable [∀ i, TopologicalSpace (X i)]
 
 end InverseLimit
 

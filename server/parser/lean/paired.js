@@ -749,10 +749,6 @@ export class LeanParenthesis extends LeanPairedGroup {
      */
     isLatexRedundantPrecedence() {
         const arg = this.arg;
-        // The transpose already groups its operand. A literal dotted field
-        // can follow the superscript directly, as in (A + B)ᵀ.sum.
-        if (arg instanceof L.LeanTranspose && this.parent instanceof L.LeanProperty && this.parent.lhs === this)
-            return !this.latexParenRequired() && this.parent.latexFormat() === this.parent.dottedLatexFormat;
         if (!(arg instanceof L.LeanArithmetic)) return false;
         if (this.latexParenRequired()) return false; // `(· + 1) * 2`
         // Prefer instance priority (`*ᵥ` 73, `⬝ᵥ` 72) so given latex matches Def Expr.toLatex.

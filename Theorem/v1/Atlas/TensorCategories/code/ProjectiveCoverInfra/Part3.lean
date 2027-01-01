@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.TensorCategories.code.ProjectiveCoverInfra.Part3
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Simple
 public import Mathlib.CategoryTheory.Monoidal.Category
@@ -33,7 +34,9 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
-public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Abbrev.FiniteTensorCategoryFPData.FormalProjectiveSumI
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
 public import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
 public import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity
@@ -85,11 +88,11 @@ section Augmentation
 
 variable {P S : C}
 
-/-- Defining property of `precompScalar`: `a ≫ π = precompScalar a • π`. -/
+/-- Defining property of `precompScalar`: `a.asHom ≫ π = precompScalar a • π`. -/
 theorem precompScalar_spec (hdim : Module.finrank 𝕜 (P ⟶ S) = 1)
     (π : P ⟶ S) (hπ : π ≠ 0) (a : End P) :
-    a ≫ π = precompScalar 𝕜 hdim π hπ a • π :=
-  homScalar_spec 𝕜 hdim π hπ (a ≫ π)
+    a.asHom ≫ π = precompScalar 𝕜 hdim π hπ a • π :=
+  homScalar_spec 𝕜 hdim π hπ (a.asHom ≫ π)
 
 /-- `precompScalar` is multiplicative: `precompScalar (a*b) = precompScalar a *
 precompScalar b`. -/
@@ -112,7 +115,7 @@ theorem precompScalar_add (hdim : Module.finrank 𝕜 (P ⟶ S) = 1)
   rw [add_smul, ← precompScalar_spec 𝕜 hdim π hπ a,
       ← precompScalar_spec 𝕜 hdim π hπ b,
       ← precompScalar_spec 𝕜 hdim π hπ (a + b)]
-  exact Preadditive.add_comp _ _ _ a b π
+  exact Preadditive.add_comp _ _ _ a.asHom b.asHom π
 
 /-- `precompScalar` sends the identity endomorphism to `1`. -/
 theorem precompScalar_one (hdim : Module.finrank 𝕜 (P ⟶ S) = 1)

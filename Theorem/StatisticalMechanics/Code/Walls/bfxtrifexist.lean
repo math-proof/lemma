@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bkgclassicalforest
+import all Def.StatisticalMechanics.Code.Walls.bc47trifarms.Part4
+import all Def.StatisticalMechanics.Code.Walls.bc61coarsebox.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bfefiniteenergy.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bc49finiteenergy

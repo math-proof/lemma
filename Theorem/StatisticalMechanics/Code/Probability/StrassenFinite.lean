@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Probability.StrassenFinite
 public import Theorem.StatisticalMechanics.Code.Foundations.StrassenFull.Part7
 public import Def.StatisticalMechanics.Code.Probability.StrassenFinite
 open Finset

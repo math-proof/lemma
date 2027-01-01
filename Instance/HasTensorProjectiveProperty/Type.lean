@@ -27,7 +27,9 @@ public import Mathlib.Algebra.Module.Projective
 public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
-public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Abbrev.FiniteTensorCategoryFPData.FormalProjectiveSumI
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part2
 public import Class.CategoryTheory.HasTensorProjectiveProperty.Type.Category.MonoidalCategory.HasZeroMorphisms
 @[expose] public section

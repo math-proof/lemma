@@ -1,5 +1,7 @@
 module
-public import Abbrev.Analysis.Section_3_1.Part3
+public import Mathlib
+public import Def.Analysis.Section_3_1
+public import Abbrev.Set.Set.Function_Prop
 @[expose] public section
 
 

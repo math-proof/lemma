@@ -11,7 +11,9 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
-public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part3
+public import Notation.v1.Atlas.TensorCategories.code.ModuleCategory
+public import Abbrev.CategoryTheory.TypeMax.Definition_2_1_2
+public import Abbrev.CategoryTheory.Prop
 public section
 
 set_option maxHeartbeats 800000

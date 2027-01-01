@@ -30,7 +30,10 @@ import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
-import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Abbrev.FiniteTensorCategoryFPData.FormalProjectiveSumI
 import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part7
 import Class.CategoryTheory.FiniteTensorCategory.Type.Field.Type.Category
 import Class.CategoryTheory.HasCartanMatrix.Type.Field.Type.Category.Preadditive.Linear.HasJordanHolderMultiplicity

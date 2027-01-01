@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialClosedCycles
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialPrimalLabel.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusEdgeFinset.Part3

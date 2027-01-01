@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TwoPointPositiveFull
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointInfinite.Part5
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointPositiveFull
 open MeasureTheory SimpleGraph
@@ -43,7 +44,7 @@ theorem measureReal_boxConnEvent_le_infiniteTwoPointReal
         (boxConnEvent d n x y) ≤
       infiniteTwoPointReal
         (mu : Measure (ConfigSpace (Sym2 (Site d)))) x.1 y.1 := by
-  exact measureReal_mono (boxConnEvent_subset_connected d n x y)
+  exact measureReal_mono (boxConnEvent_subset_connected d n x y) (measure_ne_top _ _)
 
 end
 end StatMech.FK

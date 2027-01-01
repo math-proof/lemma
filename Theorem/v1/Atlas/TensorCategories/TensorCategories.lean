@@ -344,7 +344,8 @@ public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Class.CategoryTheory.SurjectiveQuasiTensorFunctor.Type.Field.Type.Category.MonoidalCategory.Abelian.Type.Category.MonoidalCategory.Abelian
 public import Structure.v1.Atlas.TensorCategories.code.ReductiveGroup
 public import Structure.v1.Atlas.TensorCategories.code.RegularElement
-public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Abbrev.FiniteTensorCategoryFPData.FormalProjectiveSumI
 public import Def.v1.Atlas.TensorCategories.code.RigidAbelianDecomp.Part2
 public import Def.v1.Atlas.TensorCategories.code.RigidMonoidalDuality.Part2
 public import Theorem.v1.Atlas.TensorCategories.code.SchurLemma

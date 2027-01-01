@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part18
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part16
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part15
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part13
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part11
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part9
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part18
@@ -208,6 +214,7 @@ theorem lpReplicaOrbitFourColorSlotCrossToggle_ofCopies_color
   rw [lpReplicaOrbitFourColorSlotRowToggle_stateOfTag]
 
 
+open scoped Classical in
 theorem lpReplicaOrbitFourColorSlotEdge_reflect_strict
     (G : SimpleGraph V) (sites : I -> V)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)

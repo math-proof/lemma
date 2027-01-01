@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusNetFull.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusNetMonotonicity
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusConnected.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusNetFull.Part2

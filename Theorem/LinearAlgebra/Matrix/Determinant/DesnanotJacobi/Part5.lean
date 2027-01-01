@@ -3,7 +3,8 @@ public import Mathlib
 public import Def.Data.Fin.SkipTwo
 public import Def.LinearAlgebra.Matrix.Determinant.PermFinset
 public import Theorem.Finset.PermFinset
-public import Def.LinearAlgebra.Matrix.Determinant.DesnanotJacobi.Part6
+public import Abbrev.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
+public import Def.Determinants.Matrix_Fin.Lt.Lt.FinAdd_2.FinAdd_2.FinAdd_2.FinAdd_2.Matrix_FinAdd_2
 open Matrix BigOperators Finset
 
 

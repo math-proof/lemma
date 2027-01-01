@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part19
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part19
@@ -49,9 +53,7 @@ theorem lpReplicaOrbitFourColorSlotLeftPattern_stateOfTag
     (lpReplicaOrbitFourColorSlotEnds_stateOfTag_copy
       G sites q m hm L tag) A B u v
     (lpReplicaTagFourColor G sites m tag) hleft
-  simpa only [LPReplicaOrbitFourColorSlotLeftPattern, s, E,
-    lpReplicaFourColorTransport, lpReplicaOrbitFourColorSlotStateOfTag,
-    lpReplicaTagFourColor] using htransport
+  exact htransport
 
 
 theorem lpReplicaOrbitFourColorSlotLeftPattern_partialReflectCopies

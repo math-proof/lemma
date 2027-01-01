@@ -28,7 +28,7 @@ def ClusterExploredVertex (rho : ConfigSpace (Sym2 V))
   ∃ r ∈ roots, (openSub G rho).Reachable r v
 
 
-def ClusterUnexploredVertex (rho : ConfigSpace (Sym2 V))
+@[expose] def ClusterUnexploredVertex (rho : ConfigSpace (Sym2 V))
     (roots : Finset V) :=
   {v : V // ¬ ClusterExploredVertex G rho roots v}
 

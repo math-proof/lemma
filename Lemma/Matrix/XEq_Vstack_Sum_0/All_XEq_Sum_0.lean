@@ -5,6 +5,7 @@ import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Mathlib.Algebra.BigOperators.Fin
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Matrix.Dot.eq.Fun_MulGetS
+import Instance.Transpose.Matrix.Matrix
 import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
 import Notation.Transpose
 import Instance.Add.Tensor
@@ -433,4 +434,4 @@ private lemma mla_rope
 
 
 -- created on 2026-12-30
--- updated on 2026-12-31
+-- updated on 2027-01-01

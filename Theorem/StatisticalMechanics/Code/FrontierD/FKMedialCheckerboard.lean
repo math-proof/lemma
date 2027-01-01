@@ -18,7 +18,7 @@ namespace StatMech.FrontierD
 variable {T : EvenTorus}
 
 
-theorem even_finitePeriodicSucc_iff (T : EvenTorus)
+theorem EvenTorus.even_finitePeriodicSucc_iff (T : EvenTorus)
     (i : Fin T.width) :
     Even (finitePeriodicSucc T.width_pos i).val ↔ ¬ Even i.val := by
   change Even ((i.val + 1) % T.width) ↔ ¬ Even i.val
@@ -30,12 +30,12 @@ theorem even_finitePeriodicSucc_iff_vertical (T : EvenTorus)
   change Even ((i.val + 1) % T.height) ↔ ¬ Even i.val
   rw [Even.mod_even_iff T.height_even, Nat.even_add_one]
 
-theorem even_cyclicPred_iff (T : EvenTorus)
+theorem EvenTorus.even_cyclicPred_iff (T : EvenTorus)
     (i : Fin T.width) :
     Even (SixVertexArrows.cyclicPred T.width_pos i).val ↔
       ¬ Even i.val := by
   let j := SixVertexArrows.cyclicPred T.width_pos i
-  have h := even_finitePeriodicSucc_iff T j
+  have h := T.even_finitePeriodicSucc_iff j
   rw [finitePeriodicSucc_cyclicPred] at h
   tauto
 
@@ -90,14 +90,14 @@ theorem fkMedialCheckerColor_bondMate_ne
   · have hpar :
         decide (Even (SixVertexArrows.cyclicPred T.width_pos i).val) ≠
           decide (Even i.val) :=
-      decide_ne_of_iff_not (even_cyclicPred_iff T i)
+      decide_ne_of_iff_not (T.even_cyclicPred_iff i)
     simp only [fkMedialBondMate, fkMedialCheckerColor,
       fkMedialVertexParity, fkMedialSideVertical, Bool.xor_false]
     exact bool_xor_right_ne hpar _
   · have hpar :
         decide (Even (finitePeriodicSucc T.width_pos i).val) ≠
           decide (Even i.val) :=
-      decide_ne_of_iff_not (even_finitePeriodicSucc_iff T i)
+      decide_ne_of_iff_not (T.even_finitePeriodicSucc_iff i)
     simp only [fkMedialBondMate, fkMedialCheckerColor,
       fkMedialVertexParity, fkMedialSideVertical, Bool.xor_false]
     exact bool_xor_right_ne hpar _
@@ -122,7 +122,7 @@ theorem fkMedialCheckerColor_bondMate_ne
         (SixVertexArrows.cyclicPred T.width_pos i, j) =
       !fkMedialVertexParity (i, j) := by
   unfold fkMedialVertexParity
-  rw [decide_eq_not_of_iff_not (even_cyclicPred_iff T i)]
+  rw [decide_eq_not_of_iff_not (T.even_cyclicPred_iff i)]
   cases decide (Even i.val) <;> cases decide (Even j.val) <;> rfl
 
 @[simp] theorem fkMedialVertexParity_succ_fst
@@ -130,7 +130,7 @@ theorem fkMedialCheckerColor_bondMate_ne
     fkMedialVertexParity (finitePeriodicSucc T.width_pos i, j) =
       !fkMedialVertexParity (i, j) := by
   unfold fkMedialVertexParity
-  rw [decide_eq_not_of_iff_not (even_finitePeriodicSucc_iff T i)]
+  rw [decide_eq_not_of_iff_not (T.even_finitePeriodicSucc_iff i)]
   cases decide (Even i.val) <;> cases decide (Even j.val) <;> rfl
 
 @[simp] theorem fkMedialVertexParity_cyclicPred_snd

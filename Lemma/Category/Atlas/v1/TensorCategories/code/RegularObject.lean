@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Abbrev.FiniteTensorCategoryFPData.FormalProjectiveSumI
 
 
 open FiniteTensorCategoryFPData

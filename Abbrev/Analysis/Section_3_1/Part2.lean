@@ -81,11 +81,8 @@ becomes relevant when constructing models of set theory in the Chapter 3 epilogu
 
 namespace Chapter3
 
-universe u v
 
-export SetTheory (Set Object)
 
-variable [SetTheory]
 
 open SetTheory.Set
 
@@ -98,6 +95,6 @@ open SetTheory.Set
   The object {name}`x` associated to a subtype element {name}`x'` is recovered as {lean}`x'.val`, and
   the property {name}`hx` that {name}`x` belongs to {name}`A` is recovered as {lean}`x'.property`.
 -/
-abbrev SetTheory.Set.toSubtype (A:Set) := Subtype (fun x ↦ x ∈ A)
+abbrev SetTheory.Set.toSubtype [SetTheory] (A:Set) := Subtype (fun x ↦ x ∈ A)
 
 end Chapter3

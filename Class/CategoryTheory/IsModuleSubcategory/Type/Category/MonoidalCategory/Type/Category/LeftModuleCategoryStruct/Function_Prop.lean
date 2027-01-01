@@ -1,6 +1,7 @@
 module
 public import Mathlib.CategoryTheory.Monoidal.Category
-public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part2
+public import Notation.v1.Atlas.TensorCategories.code.ModuleCategory
+public import Abbrev.CategoryTheory.TypeMax.Definition_2_1_2
 @[expose] public section
 
 

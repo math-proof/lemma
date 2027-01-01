@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.PermOrbitWeightSum
+import all Def.StatisticalMechanics.Code.FrontierD.PermCycleQuotientWeightSum
 public import Theorem.StatisticalMechanics.Code.FrontierD.PermOrbitWeightSum
 public import Theorem.StatisticalMechanics.Code.FrontierA.PermCycleQuotientCount.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.PermCycleQuotientWeightSum

@@ -1,3 +1,4 @@
+import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Lemma.Random.IsHiddenMarkovPrPi.IsDiscreteHMMPi
 import Lemma.Random.Sum.eq.Prob
 import Def.Function.Type
@@ -42,7 +43,7 @@ private lemma main
   [NeZero (n : ℕ)]
   {π : Measure Ω} [IsProbabilityMeasure π]
   {x : ℕ → Ω → X} {y : ℕ → Ω → Y} {«\sf{x}» : ℕ → X}
-  {s : ℕ → (ℕ → Y) → ℝ}
+  {s : (t : ℕ) → (Fin (t + 1) → Y) → ℝ}
   {e : ℕ → Y → ℝ}
   {G : Y → Y → ℝ}
 -- given
@@ -52,19 +53,22 @@ private lemma main
   (h₁ : ∀ «\sf{y}» : ℕ → Y,
     ℙ[π](x[:n] = «\sf{x}»[:n] ∧ y[:n] = «\sf{y}»[:n]) > 0)
   (h₂ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y),
-    s[t] «\sf{y}» = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ).log)
+    s t «\sf{y}»[:(t + 1 : ℕ)] = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ).log)
   (h₃ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y),
     e[t] «\sf{y}»[t] = (ℙ[π](x[t] = «\sf{x}»[t] | y[t] = «\sf{y}»[t]) : ℝ).log)
   (h₄ : ∀ (i : ℕ) («\sf{y}» : ℕ → Y),
     G «\sf{y}»[i + 1] «\sf{y}»[i] = (ℙ[π](y[i + 1] = «\sf{y}»[i + 1] | y[i] = «\sf{y}»[i]) : ℝ).log) :
 -- imply
   have : SinglePSpace π (y[:n], x[:n]) := PSpace_Joint.comm (π := π) (x := x[:n]) (y := y[:n]) inferInstance
-  let z (t : ℕ) (yₜ : Y) : ℝ := ∑ ys : Fin t → Y, (s[t] (fun i => if h : i < t then ys ⟨i, h⟩ else yₜ)).exp
+  let z (t : ℕ) (yₜ : Y) : ℝ := ∑ «\sf{y}» : Fin t → Y, (s t («\sf{y}» ++ ![yₜ])).exp
   let x' (t : ℕ) (yₜ : Y) : ℝ := (z[t] yₜ).log
-  (∀ t, t + 1 < n → x'[t + 1] = ((G + x'[t]).expᵀ).sum.log + e[t + 1]) ∧
-    ∀ («\sf{y}» : ℕ → Y), -(ℙ[π](y[:n] = «\sf{y}»[:n] | x[:n] = «\sf{x}»[:n]) : ℝ).log = x'[n - 1].exp.sum.log - s[n - 1] «\sf{y}» := by
+  have : Coe (FunSlice.Out Y ⟨0, ↑n, 1⟩) (Fin (n - 1 + 1) → Y) :=
+    ⟨fun v => (v : Fin n → Y) ∘ Fin.cast (Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne n)))⟩
+  (∀ t, t + 1 < n → x'[t + 1] = (G + x'[t]).expᵀ.sum.log + e[t + 1]) ∧
+    ∀ «\sf{y}» : ℕ → Y, -(ℙ[π](y[:n] = «\sf{y}»[:n] | x[:n] = «\sf{x}»[:n]) : ℝ).log = x'[n - 1].exp.sum.log - s (n - 1) «\sf{y}»[:n] := by
 -- proof
   intro hYX z x'
+  dsimp only
   have hx := h₀.measurable_x
   have hy := h₀.measurable_y
   have hX : (ReferenceMeasure.measure : Measure X) = Measure.count := CountableMeasure.measure_eq_count
@@ -131,13 +135,25 @@ private lemma main
   have hPr : IsHiddenMarkovPr π x y («\sf{x}») :=
     IsHiddenMarkovPrPi.IsDiscreteHMMPi h₀
   have hFac := IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi (P := P) hPr hPdef
-  have h₂ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), s[t] «\sf{y}» = (P[t] («\sf{y}»)).log := fun t «\sf{y}» => by rw [h₂, hPdef]
+  have hs : ∀ (t : ℕ) (ys : Fin t → Y) (b : Y),
+      s t (ys ++ ![b]) = (P[t] (fun i => if h : i < t then ys ⟨i, h⟩ else b)).log := by
+    intro t ys b
+    have hp : ((fun i : ℕ => if h : i < t then ys ⟨i, h⟩ else b)[:(t + 1 : ℕ)] : Fin (t + 1) → Y) =
+        ys ++ ![b] := by
+      refine Eq.trans ?_ (Fin.append_right_eq_snoc ys ![b]).symm
+      funext i
+      change (if h : i.val < t then ys ⟨i.val, h⟩ else b) = Fin.snoc (α := fun _ => Y) ys b i
+      refine Fin.lastCases ?_ (fun j => ?_) i
+      · simp
+      · simp [j.isLt]
+    rw [← hp, hPdef]
+    exact h₂ t (fun i => if h : i < t then ys ⟨i, h⟩ else b)
   have hpre := All_ImpAll_Eq.IsHiddenMarkovFac hFac
   have hx' : ∀ (t : ℕ) (yₜ : Y), x'[t] yₜ = Real.log (z[t] yₜ) := fun t yₜ => rfl
   have hz : ∀ t ≤ m, ∀ yₜ, z[t] yₜ = ∑ ys0 : Fin t → Y, P[t] (fun i => if h : i < t then ys0 ⟨i, h⟩ else yₜ) := by
     intro t ht yₜ
     refine Finset.sum_congr rfl fun ys0 _ => ?_
-    rw [h₂, Real.exp_log (h₁ t ht (fun i => if h : i < t then ys0 ⟨i, h⟩ else yₜ))]
+    rw [hs, Real.exp_log (h₁ t ht (fun i => if h : i < t then ys0 ⟨i, h⟩ else yₜ))]
   have hzpos : ∀ t ≤ m, ∀ yₜ, 0 < z[t] yₜ := by
     intro t ht yₜ
     have : Nonempty Y := ⟨yₜ⟩
@@ -158,8 +174,8 @@ private lemma main
     have ht : t < m := by omega
     funext yₜ
     have : Nonempty Y := ⟨yₜ⟩
-    show x'[t + 1] yₜ = Real.log (((G + x'[t]).expᵀ).sum yₜ) + e[t + 1] yₜ
-    have hs : ((G + x'[t]).expᵀ).sum yₜ = ∑ b, z[t] b * (ℙ[π](y[t + 1] = yₜ | y[t] = b) : ℝ) := by
+    show x'[t + 1] yₜ = Real.log ((G + x'[t]).expᵀ.sum yₜ) + e[t + 1] yₜ
+    have hs : (G + x'[t]).expᵀ.sum yₜ = ∑ b, z[t] b * (ℙ[π](y[t + 1] = yₜ | y[t] = b) : ℝ) := by
       change (fun b : Y => fun yₜ : Y => Real.exp (G yₜ b + x'[t] b)).sum yₜ = _
       rw [Function.sum, finsum_eq_sum_of_fintype, Finset.sum_apply]
       refine Finset.sum_congr rfl fun b _ => ?_
@@ -214,9 +230,8 @@ private lemma main
         exact Finset.sum_congr rfl fun b _ => by rw [hmYX, hmXY]
       show (ℙ[π](y[:m + 1] = «\sf{y}»[:m + 1] | x[:m + 1] = «\sf{x}»[:m + 1]) : ℝ₊).toReal = _
       rw [hc, ENNReal.toReal_div, ENNReal.toReal_sum fun b _ => hfin b]
-    show -(ℙ[π](y[:m + 1] = «\sf{y}»[:m + 1] | x[:m + 1] = «\sf{x}»[:m + 1]) : ℝ).log = x'[m].exp.sum.log - s[m] «\sf{y}»
-    rw [h₇, Finset.sum_congr rfl (fun ys' _ => e ys'), hD, ← hPdef m («\sf{y}»), Real.log_div (h₁ m le_rfl («\sf{y}»)).ne' hDpos.ne', ← h₂]
-    ring
+    show -(ℙ[π](y[:m + 1] = «\sf{y}»[:m + 1] | x[:m + 1] = «\sf{x}»[:m + 1]) : ℝ).log = x'[m].exp.sum.log - s m «\sf{y}»[:(m + 1 : ℕ)]
+    rw [h₇, Finset.sum_congr rfl (fun ys' _ => e ys'), hD, ← hPdef m («\sf{y}»), Real.log_div (h₁ m le_rfl («\sf{y}»)).ne' hDpos.ne', neg_sub, hPdef, h₂ m «\sf{y}»]
 
 
 -- created on 2018-12-21

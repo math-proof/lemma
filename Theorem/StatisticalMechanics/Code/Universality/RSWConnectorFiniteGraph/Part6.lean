@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part9
+import all Def.StatisticalMechanics.Code.FK.MonoBC
+import all Def.StatisticalMechanics.Code.FK.MonoBC.Part2
+import all Def.StatisticalMechanics.Code.FK.RandomCluster.Part2
+import all Def.StatisticalMechanics.Code.FK.RandomCluster.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -49,11 +54,10 @@ theorem rlc_openSub_augmented_forceTrace {n : Int}
           hfinite ((SimpleGraph.mem_edgeSet
             (rlc_connectorTraceWiring gamma gamma')).mp
               (SimpleGraph.mem_edgeFinset.mp hmem))
-      change (if s(x, y) ∈
-        (rlc_connectorTraceWiring gamma gamma').edgeFinset
-          then true else tau s(x, y)) = true at hopen
-      rw [if_neg hnot] at hopen
-      exact hopen
+      unfold rlc_connectorForceTraceConfig at hopen
+      split at hopen
+      · contradiction
+      · exact hopen
     · exact Or.inr htrace
   · rintro (⟨hfinite, hopen⟩ | htrace)
     · refine ⟨Or.inl hfinite, ?_⟩
@@ -64,21 +68,20 @@ theorem rlc_openSub_augmented_forceTrace {n : Int}
           hfinite ((SimpleGraph.mem_edgeSet
             (rlc_connectorTraceWiring gamma gamma')).mp
               (SimpleGraph.mem_edgeFinset.mp hmem))
-      change (if s(x, y) ∈
-        (rlc_connectorTraceWiring gamma gamma').edgeFinset
-          then true else tau s(x, y)) = true
-      rw [if_neg hnot]
-      exact hopen
+      unfold rlc_connectorForceTraceConfig
+      split
+      · rfl
+      · exact hopen
     · refine ⟨Or.inr htrace, ?_⟩
       have hmem : s(x, y) ∈
           (rlc_connectorTraceWiring gamma gamma').edgeFinset := by
         exact SimpleGraph.mem_edgeFinset.mpr
           ((SimpleGraph.mem_edgeSet
             (rlc_connectorTraceWiring gamma gamma')).mpr htrace)
-      change (if s(x, y) ∈
-        (rlc_connectorTraceWiring gamma gamma').edgeFinset
-          then true else tau s(x, y)) = true
-      rw [if_pos hmem]
+      unfold rlc_connectorForceTraceConfig
+      split
+      · rfl
+      · contradiction
 
 
 theorem rlc_numClusters_augmented_forceTrace_eq_traceBC {n : Int}
@@ -97,11 +100,8 @@ theorem rlc_numClusters_augmented_forceTrace_eq_traceBC {n : Int}
     congrArg (fun H : SimpleGraph (RlcConnectorVertex n) =>
       H.ConnectedComponent) hAB
   unfold FK.numClusters FK.numClustersBC
-  calc
-    Fintype.card A.ConnectedComponent = Nat.card A.ConnectedComponent :=
-      Nat.card_eq_fintype_card.symm
-    _ = Nat.card B.ConnectedComponent :=
-      Nat.card_congr (Equiv.cast htypes)
+  exact (@Nat.card_eq_fintype_card A.ConnectedComponent ?_).symm.trans
+    (Nat.card_congr (Equiv.cast htypes))
 
 
 theorem rlc_connectorForced_clusterEuler {n : Int}
@@ -125,10 +125,10 @@ theorem rlc_connectorForced_clusterEuler {n : Int}
       FK.numClustersBC (rlc_connectorFiniteGraph gamma gamma')
         (rlc_connectorSeparateWiring gamma gamma') tau := by
     calc
-      Nat.card K.ConnectedComponent = Fintype.card K.ConnectedComponent :=
-        Nat.card_eq_fintype_card
-      _ = FK.numClusters P.G
-          (rlc_connectorForceTraceConfig gamma gamma' tau) := rfl
+      Nat.card K.ConnectedComponent = FK.numClusters P.G
+          (rlc_connectorForceTraceConfig gamma gamma' tau) := by
+        unfold FK.numClusters
+        exact @Nat.card_eq_fintype_card K.ConnectedComponent ?_
       _ = FK.numClustersBC (rlc_connectorFiniteGraph gamma gamma')
           (rlc_connectorTraceWiring gamma gamma') tau :=
         rlc_numClusters_augmented_forceTrace_eq_traceBC gamma gamma' tau
@@ -185,7 +185,12 @@ theorem rlc_edgeProduct_augmented_forceTrace {n : Int}
   have hEdges :
       (rlc_connectorAugmentedPlanarDomain gamma gamma').G.edgeFinset =
         G.edgeFinset ∪ T.edgeFinset := by
-    simp [rlc_connectorAugmentedPlanarDomain, G, T]
+    dsimp only [rlc_connectorAugmentedPlanarDomain]
+    apply Finset.ext
+    intro e
+    rw [Finset.mem_union, SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeFinset]
+    exact (@SimpleGraph.mem_edgeFinset _ (G ⊔ T) e ?_).trans
+      (Set.ext_iff.mp (SimpleGraph.edgeSet_sup (G₁ := G) (G₂ := T)) e)
   rw [hEdges]
   calc
     (∏ e ∈ G.edgeFinset ∪ T.edgeFinset,

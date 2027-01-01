@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingSubgroup.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingSubgroup
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusNet.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusNetMonotonicity
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingSubgroup.Part2
 open SimpleGraph

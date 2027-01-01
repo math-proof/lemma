@@ -1117,11 +1117,16 @@ function parenRedundantProj(ctx, node) {
     const receiver = parent?.lhs ?? parent?.args?.[0];
     if (!(parent instanceof LeanProperty) || receiver !== node) return;
     const inner = node.arg ?? node.args?.[0];
-    if (!(inner instanceof LeanProperty || inner instanceof LeanGet)) return;
     const field = parent.rhs ?? parent.args?.[1];
     if (!(field instanceof Lean.classes.LeanToken) || !field.text) return;
-    const before = `${String(node).replace(/\s+/g, ' ').trim()}.${field.text}`;
-    const after = `${String(inner).replace(/\s+/g, ' ').trim()}.${field.text}`;
+    const transposeSum = inner instanceof Lean.classes.LeanTranspose && field.text === 'sum';
+    if (!(inner instanceof LeanProperty || inner instanceof LeanGet || transposeSum)) return;
+    if (transposeSum && node.latexParenRequired()) return;
+    let suffix = '.' + field.text;
+    if (transposeSum && parent.parent instanceof LeanProperty && parent.parent.lhs === parent &&
+        parent.parent.fieldName === 'log') suffix += '.log';
+    const before = String(node).replace(/\s+/g, ' ').trim() + suffix;
+    const after = String(inner).replace(/\s+/g, ' ').trim() + suffix;
     ctx.warnAst('paren-redundant-proj', node,
         `\`${before}\` can be simplified to \`${after}\``,
         1);
@@ -1721,7 +1726,7 @@ function sameShape(a, b) {
  * Untyped binders and binders with `∈` are out of scope. Not an AGENTS.md rule (user request).
  */
 function parenRedundantBinder(ctx, node) {
-    const { Lean_forall, Lean_exists, LeanFun, LeanParenthesis, LeanColon, LeanToken, LeanArgsSpaceSeparated, LeanRightarrow } = Lean.classes;
+    const { Lean_forall, Lean_exists, LeanFun, LeanParenthesis, LeanColon, LeanArgsSpaceSeparated, LeanRightarrow } = Lean.classes;
     let bound;
     // `∀` / `∃` keep the binder in `bound`; a lambda keeps it on the left of its arrow
     if (node instanceof Lean_forall || node instanceof Lean_exists) bound = node.bound;
@@ -1735,9 +1740,9 @@ function parenRedundantBinder(ctx, node) {
     if (!(bound instanceof LeanParenthesis)) return;
     const colon = bound.arg;
     if (!(colon instanceof LeanColon)) return;
-    // binder names must be bare identifiers (`(x : α)` / `(x y : α)`); other shapes keep their parens
+    // Ordinary and quoted identifiers can both form a single binder group.
     const names = colon.lhs instanceof LeanArgsSpaceSeparated ? colon.lhs.args : [colon.lhs];
-    if (!names.length || !names.every((n) => n instanceof LeanToken)) return;
+    if (!names.length || !names.every(n => scopedIdentifier(n) != null)) return;
     if (typeof bound.latexParenRequired === 'function' && bound.latexParenRequired()) return;
     const full = String(node).replace(/\s+$/, '');
     const boundText = String(bound);

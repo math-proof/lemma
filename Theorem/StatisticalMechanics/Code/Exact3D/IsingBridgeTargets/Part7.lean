@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part7
 public import Theorem.StatisticalMechanics.Code.Exact3D.Ising3D.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.ExponentialDecayCriteria
 public import Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part7

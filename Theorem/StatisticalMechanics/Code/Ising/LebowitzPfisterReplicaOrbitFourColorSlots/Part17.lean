@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part17
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part16
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part15
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part9
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part17
@@ -35,20 +39,22 @@ theorem lpReplicaOrbitFourColorSlotRowMask_crossToggle
       lpReplicaOrbitFourColorSlotRowMask G sites q s ∆ P := by
   classical
   ext x
+  unfold lpReplicaOrbitFourColorSlotRowMask
+  rw [Finset.mem_symmDiff, Finset.mem_filter, Finset.mem_filter]
   by_cases hp : x ∈ P
-  · simp only [lpReplicaOrbitFourColorSlotRowMask, Finset.mem_filter,
+  · simp only [
       Finset.mem_univ, true_and, lpReplicaOrbitFourColorSlotCrossToggle,
       lpReplicaOrbitFourColorSlotRowToggle,
       lpReplicaOrbitFourColorSlotReflect, hp, if_pos,
       lpReplicaRowTagEquivFin4_symm_rowToggleFin4_fst,
-      Finset.mem_symmDiff, not_true_eq_false, and_false, true_and]
+      not_true_eq_false, and_false, true_and]
     cases (lpReplicaRowTagEquivFin4.symm
       (s.color ⟨x, Finset.mem_univ _⟩)).1 <;> simp
-  · simp only [lpReplicaOrbitFourColorSlotRowMask, Finset.mem_filter,
+  · simp only [
       Finset.mem_univ, true_and, lpReplicaOrbitFourColorSlotCrossToggle,
       lpReplicaOrbitFourColorSlotRowToggle,
       lpReplicaOrbitFourColorSlotReflect, hp, if_neg,
-      Finset.mem_symmDiff, not_false_eq_true, and_true]
+      not_false_eq_true, and_true]
     tauto
 
 

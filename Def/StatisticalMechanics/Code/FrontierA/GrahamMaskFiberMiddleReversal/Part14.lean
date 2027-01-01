@@ -45,7 +45,7 @@ noncomputable def positiveReversalGateToRightMaskFiber
     ends m j k l zero p).symm ⟨c.1, c.2.2⟩
 
 
-def CanonicalRawGateRelated
+@[expose] def CanonicalRawGateRelated
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (p : Finset I × Finset I)
     (c d : leftSourceMaskFiber ends m j k l zero p) : Prop :=

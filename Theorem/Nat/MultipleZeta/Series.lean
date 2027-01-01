@@ -1,18 +1,14 @@
 module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.MultipleZeta.Series.Part3
 open MetaMathlibExt.MultipleZeta
-
-
 public section
+
 
 namespace MetaMathlibExt.MultipleZeta
 
 /--
 [Index.empty_depth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem Index.empty_depth
   :
 -- imply
@@ -27,7 +23,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [strictSummand_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem strictSummand_empty
   {m : StrictDecreasingTuple Index.empty.depth} :
 -- imply
@@ -47,7 +42,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [strictValue_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem strictValue_empty
 -- given
   (h : Index.empty.IsAdmissibleOrEmpty) :
@@ -58,8 +52,9 @@ theorem strictValue_empty
     simpa only [Index.empty_depth] using StrictDecreasingTuple.empty
   unfold strictValue
   rw [tsum_eq_single m]
-  · exact strictSummand_empty m
-  · intro b hb
+  · exact strictSummand_empty (m := m)
+  ·
+    intro b hb
     exfalso
     apply hb
     apply Subtype.ext
@@ -73,12 +68,11 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [starSummand_toWeaklyDecreasing](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem starSummand_toWeaklyDecreasing
-  {index : Index}
-  {m : StrictDecreasingTuple index.depth} :
+  {k : Index}
+  {m : StrictDecreasingTuple k.depth} :
 -- imply
-  starSummand index m.toWeaklyDecreasing = strictSummand index m :=
+  starSummand k m.toWeaklyDecreasing = strictSummand k m :=
 -- proof
   rfl
 
@@ -89,7 +83,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [starSummand_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem starSummand_empty
   {m : WeaklyDecreasingTuple Index.empty.depth} :
 -- imply
@@ -109,7 +102,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [starValue_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem starValue_empty
 -- given
   (h : Index.empty.IsAdmissibleOrEmpty) :
@@ -120,8 +112,9 @@ theorem starValue_empty
     simpa only [Index.empty_depth] using WeaklyDecreasingTuple.empty
   unfold starValue
   rw [tsum_eq_single m]
-  · exact starSummand_empty m
-  · intro b hb
+  · exact starSummand_empty (m := m)
+  ·
+    intro b hb
     exfalso
     apply hb
     apply Subtype.ext
@@ -133,7 +126,6 @@ end MetaMathlibExt.MultipleZeta
 /--
 [Index.empty_entries](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem Index.empty_entries
   :
 -- imply
@@ -147,7 +139,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [Index.empty_weight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem Index.empty_weight
   :
 -- imply
@@ -162,12 +153,11 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [Index.entry_coe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem Index.entry_coe
-  {index : Index}
-  {i : Fin index.depth} :
+  {k : Index}
+  {i : Fin k.depth} :
 -- imply
-  (index.entry i : ℕ) = index.2.blocksFun i :=
+  (k.entry i : ℕ) = k.2.blocksFun i :=
 -- proof
   rfl
 
@@ -178,7 +168,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [StrictDecreasingTuple.eq_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem StrictDecreasingTuple.eq_empty
   {m : StrictDecreasingTuple 0} :
 -- imply
@@ -195,7 +184,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [WeaklyDecreasingTuple.eq_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/Series.lean)
 -/
-@[path]
 theorem WeaklyDecreasingTuple.eq_empty
   {m : WeaklyDecreasingTuple 0} :
 -- imply
@@ -209,4 +197,4 @@ end MetaMathlibExt.MultipleZeta
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2027-01-01

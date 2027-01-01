@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWSourceArcPlacement.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.RSWContactFreeSourceArc
 public import Theorem.StatisticalMechanics.Code.Universality.RSWAxisOrContactObstruction.Part2
 public import Def.StatisticalMechanics.Code.Universality.RSWSourceArcPlacement.Part3

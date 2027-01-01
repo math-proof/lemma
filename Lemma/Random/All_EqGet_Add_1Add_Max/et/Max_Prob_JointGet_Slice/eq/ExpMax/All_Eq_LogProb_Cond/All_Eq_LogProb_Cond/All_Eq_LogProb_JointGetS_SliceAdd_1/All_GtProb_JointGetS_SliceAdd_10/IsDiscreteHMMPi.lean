@@ -1,3 +1,4 @@
+import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Lemma.Random.IsHiddenMarkovPrPi.IsDiscreteHMMPi
 import Syntax.Order.Max
 import Def.Function.Type
@@ -30,7 +31,7 @@ private lemma main
   [NeZero (n : ℕ)]
   {π : Measure Ω} [IsProbabilityMeasure π]
   {x : ℕ → Ω → X} {y : ℕ → Ω → Y} {«\sf{x}» : ℕ → X}
-  {s : ℕ → (ℕ → Y) → ℝ}
+  {s : (t : ℕ) → (Fin (t + 1) → Y) → ℝ}
   {e : ℕ → Y → ℝ}
   {G : Y → Y → ℝ}
 -- given
@@ -38,19 +39,19 @@ private lemma main
   (h_py : ∀ i : ℕ, SinglePSpace π y[i])
   (h_pyy : ∀ i j : ℕ, SinglePSpace π (y[i], y[j]))
   (h₁ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ) > 0)
-  (h₂ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), s[t] «\sf{y}» = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ).log)
+  (h₂ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), s t «\sf{y}»[:(t + 1 : ℕ)] = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ).log)
   (h₃ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), e[t] «\sf{y}»[t] = (ℙ[π](x[t] = «\sf{x}»[t] | y[t] = «\sf{y}»[t]) : ℝ).log)
   (h₄ : ∀ i («\sf{y}» : ℕ → Y),
     G «\sf{y}»[i + 1] «\sf{y}»[i] = (ℙ[π](y[i + 1] = «\sf{y}»[i + 1] | y[i] = «\sf{y}»[i]) : ℝ).log) :
 -- imply
   let x' (t : ℕ) (yₜ : Y) : ℝ :=
-    max[«\sf{y}» : Fin t → Y] s[t] (fun i => if h : i < t then «\sf{y}» ⟨i, h⟩ else yₜ)
+    max[«\sf{y}» : Fin t → Y] s t («\sf{y}» ++ ![yₜ])
   (∀ t, x'[t + 1] = e[t + 1] + (G + x'[t])ᵀ.max) ∧
     max[«\sf{y}» : Fin n → Y] (ℙ[π](x[:n] = «\sf{x}»[:n] ∧ y[:n] = «\sf{y}») : ℝ) =
       x'[n - 1].max.exp := by
 -- proof
   intro x'
-  have h₅ : ∀ (t : ℕ) (yₜ : Y), x'[t] yₜ = max[«\sf{y}» : Fin t → Y] s[t] (fun i => if h : i < t then «\sf{y}» ⟨i, h⟩ else yₜ) :=
+  have h₅ : ∀ (t : ℕ) (yₜ : Y), x'[t] yₜ = max[«\sf{y}» : Fin t → Y] s t («\sf{y}» ++ ![yₜ]) :=
     fun _ _ => rfl
   have hX : (ReferenceMeasure.measure : Measure X) = Measure.count := CountableMeasure.measure_eq_count
   have hY : (ReferenceMeasure.measure : Measure Y) = Measure.count := CountableMeasure.measure_eq_count
@@ -101,7 +102,19 @@ private lemma main
   obtain ⟨P, hPdef⟩ : ∃ P : ℕ → (ℕ → Y) → ℝ, ∀ (t : ℕ) (ys : ℕ → Y), P[t] ys = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = ys[:t + 1]) : ℝ) := ⟨fun t ys => (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = ys[:t + 1]) : ℝ), fun _ _ => rfl⟩
   have h₁ : ∀ (t : ℕ) (ys : ℕ → Y), P[t] ys > 0 := fun t ys => by rw [hPdef]; exact h₁ t ys
   have h₀ : IsHiddenMarkovFac π x y («\sf{x}») P := IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi (IsHiddenMarkovPrPi.IsDiscreteHMMPi h₀) hPdef
-  have h₂ : ∀ (t : ℕ) (ys : ℕ → Y), s[t] ys = (P[t] ys).log := fun t ys => by rw [h₂, hPdef]
+  have hs : ∀ (t : ℕ) (ys : Fin t → Y) (b : Y),
+      s t (ys ++ ![b]) = (P[t] (fun i => if h : i < t then ys ⟨i, h⟩ else b)).log := by
+    intro t ys b
+    have hp : ((fun i : ℕ => if h : i < t then ys ⟨i, h⟩ else b)[:(t + 1 : ℕ)] : Fin (t + 1) → Y) =
+        ys ++ ![b] := by
+      refine Eq.trans ?_ (Fin.append_right_eq_snoc ys ![b]).symm
+      funext i
+      change (if h : i.val < t then ys ⟨i.val, h⟩ else b) = Fin.snoc (α := fun _ => Y) ys b i
+      refine Fin.lastCases ?_ (fun j => ?_) i
+      · simp
+      · simp [j.isLt]
+    rw [← hp, hPdef]
+    exact h₂ t (fun i => if h : i < t then ys ⟨i, h⟩ else b)
   have hpre := All_ImpAll_Eq.IsHiddenMarkovFac h₀
   have he : ∀ (t : ℕ) (yₜ : Y),
       e[t] yₜ = (ℙ[π](x[t] = «\sf{x}»[t] | y[t] = yₜ) : ℝ).log :=
@@ -111,11 +124,11 @@ private lemma main
   have hTt := hT
   have hGt := hG
   have hstep : ∀ (t : ℕ) yₜ b (ys0 : Fin t → Y),
-      s[t + 1] (fun i => if h : i < t + 1 then Fin.snoc (α := fun _ => Y) ys0 b ⟨i, h⟩ else yₜ) =
-        s[t] (fun i => if h : i < t then ys0 ⟨i, h⟩ else b) + G yₜ b + e[t + 1] yₜ := by
+      s (t + 1) (Fin.snoc (α := fun _ => Y) ys0 b ++ ![yₜ]) =
+        s t (ys0 ++ ![b]) + G yₜ b + e[t + 1] yₜ := by
     intro t yₜ b ys0
-    simp only [GetElem.nat_apply] at hTt hGt he hE h₂ h₁ ⊢
-    rw [h₂, h₂, (h₀ _).2 t, hpre t _ _ fun i hi => IteSnoc.eq.Ite.of.Le hi ys0 b yₜ]
+    simp only [GetElem.nat_apply] at hTt hGt he hE hs h₁ ⊢
+    rw [hs, hs, (h₀ _).2 t, hpre t _ _ fun i hi => IteSnoc.eq.Ite.of.Le hi ys0 b yₜ]
     rw [dite_eq_right (lt_irrefl (t + 1)), dite_eq_left (Nat.lt_succ_self t), Snoc_Last.eq.Last,
       Real.log_mul (h₁ _ _).ne' (mul_pos (hTt t yₜ b) (hE _ yₜ)).ne', Real.log_mul (hTt t yₜ b).ne' (hE _ yₜ).ne', hGt t yₜ b, he]
     ring
@@ -150,7 +163,7 @@ private lemma main
     show _ = Real.exp (x'[m] b)
     rw [h₅, Finset.apply_sup'_eq_sup'_comp _ Real.exp (fun u v => Real.exp_monotone.map_sup u v)]
     refine Finset.sup'_congr _ rfl fun ys0 _ => ?_
-    rw [Function.comp_apply, h₂, Real.exp_log (h₁ _ _)]
+    rw [Function.comp_apply, hs, Real.exp_log (h₁ _ _)]
     exact hpre m _ _ fun i hi => IteSnoc.eq.Ite.of.Le hi ys0 b _
 
 

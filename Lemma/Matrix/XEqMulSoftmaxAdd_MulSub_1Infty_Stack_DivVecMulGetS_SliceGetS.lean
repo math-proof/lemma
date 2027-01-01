@@ -1,4 +1,4 @@
-import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
+import Lemma.Matrix.XEqMulSoftmaxSub_Mul_Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
 open Matrix Hyperreal Vector
 open scoped Matrix
 
@@ -49,7 +49,7 @@ private lemma main
     ext i j
     exact neg_mul (M i j) ∞
   rw [hneg, ← _root_.sub_eq_add_neg]
-  convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
+  convert XEqMulSoftmaxSub_Mul_Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
     (d := 1) (h_dl := one_dvd _) A V using 1
   congr
   funext i j

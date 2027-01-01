@@ -5,7 +5,7 @@ public import Theorem.LinearAlgebra.Matrix.Determinant.LGV1.Part9
 open Finset BigOperators Matrix
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

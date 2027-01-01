@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.EdgeConfigEventLaw
 public import Theorem.StatisticalMechanics.Code.FK.EdgeConfigZ.Part15
 public import Def.StatisticalMechanics.Code.FK.EdgeConfigEventLaw
 open scoped BigOperators

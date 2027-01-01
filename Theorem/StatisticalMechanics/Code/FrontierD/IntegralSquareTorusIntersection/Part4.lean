@@ -36,7 +36,7 @@ theorem zeroFlux_intersection_eq_zero
       (∑ p : ZMod L × ZMod L,
         P (p.1, p.2 - 1) * D.vertical (p.1, p.2 - 1)) =
       ∑ p : ZMod L × ZMod L, P p * D.vertical p := by
-    simpa [sub_eq_add_neg] using
+    simpa [sub_eq_add_neg, Prod.map] using
       (Equiv.sum_comp
         (Equiv.prodCongr (Equiv.refl (ZMod L))
           (Equiv.addRight (-1 : ZMod L)))
@@ -45,7 +45,7 @@ theorem zeroFlux_intersection_eq_zero
       (∑ p : ZMod L × ZMod L,
         P (p.1 - 1, p.2) * D.horizontal (p.1 - 1, p.2)) =
       ∑ p : ZMod L × ZMod L, P p * D.horizontal p := by
-    simpa [sub_eq_add_neg] using
+    simpa [sub_eq_add_neg, Prod.map] using
       (Equiv.sum_comp
         (Equiv.prodCongr (Equiv.addRight (-1 : ZMod L))
           (Equiv.refl (ZMod L)))

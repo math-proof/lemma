@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.HrouteHighDim.Part4
+import all Def.StatisticalMechanics.Code.Walls.brt2routing
+import all Def.StatisticalMechanics.Code.Percolation.BurtonKeaneMerge.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bfxtrifexist
 public import Def.StatisticalMechanics.Code.Walls.brt2routing
