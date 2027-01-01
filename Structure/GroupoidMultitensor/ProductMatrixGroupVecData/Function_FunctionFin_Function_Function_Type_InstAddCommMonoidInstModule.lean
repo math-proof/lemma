@@ -39,4 +39,7 @@ structure ProductMatrixGroupVecData (k : Type w) [Field k]
   [instAddCommMonoid : ∀ i j₁ j₂ g, AddCommMonoid (component i j₁ j₂ g)]
   [instModule : ∀ i j₁ j₂ g, Module k (component i j₁ j₂ g)]
 
+attribute [instance] ProductMatrixGroupVecData.instAddCommMonoid
+attribute [instance] ProductMatrixGroupVecData.instModule
+
 end GroupoidMultitensor
