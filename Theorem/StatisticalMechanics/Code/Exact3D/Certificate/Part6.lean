@@ -198,7 +198,7 @@ theorem Valid.retarget {ι κ : Type*}
   finiteCaseChecks := trivial
   tailBounds := trivial
   fixedPointEnclosure := by
-    simpa [retarget, FixedPointEnclosure] using hC.fixedPointEnclosure
+    exact hC.fixedPointEnclosure
   linearizationEnclosure := (C.retarget N).linearizationEnclosure_of_thermal_gt_one
   hyperbolicSplitting := (C.retarget N).hyperbolicSplitting_of_thermal_gt_one
   orbitEntry := trivial
@@ -214,7 +214,7 @@ theorem Valid.retarget_iff {ι κ : Type*}
       have hback :
           ((C.retarget N).retarget M).Valid correlationLength :=
         hC.retarget hβc.symm
-      simpa [retarget, Valid, FixedPointEnclosure] using hback⟩
+      exact hback⟩
 
 end RGCertificate
 end Exact3D

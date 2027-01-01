@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalEdgeDegreeHall.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightRootCutHallEquivalence
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalEdgeDegreeHall.Part2
 open Finset

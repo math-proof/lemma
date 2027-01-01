@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWRayTransport
 public import Def.StatisticalMechanics.Code.Universality.RSWOuterStraddle.Part2
 public import Def.StatisticalMechanics.Code.Universality.RSWRayTransport
 open Function MeasureTheory Set

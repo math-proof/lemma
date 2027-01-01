@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceContact
 public import Def.StatisticalMechanics.Code.Universality.RSWOuterStraddle.Part2
 open Function MeasureTheory Set
 open scoped ENNReal NNReal BigOperators

@@ -333,7 +333,8 @@ public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalBundleProjective.Par
 public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalDivisorCurves
 public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalDivisorDecomposition.Part4
 public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafCurves.Part2
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef.Part2
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef
+public import Abbrev.CanonicalSheafDef.Type.Ideal.Type
 public import Def.v1.Atlas.AlgebraicGeometryI.code.CartierDivisorGroup.Part2
 public import Def.v1.Atlas.AlgebraicGeometryI.code.CartierDivisorScheme.Part3
 public import Def.v1.Atlas.AlgebraicGeometryI.code.CatenaryVarieties

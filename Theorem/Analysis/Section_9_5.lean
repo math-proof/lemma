@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Mathlib.Data.Real.Sign
-public import Abbrev.Analysis.Section_9_3.Part2
+public import Theorem.Analysis.Section_9_1.Part3
+public import Theorem.Analysis.Section_9_3
 public import Theorem.Analysis.Section_9_4.Part2
 public import Abbrev.Analysis.Section_9_5
 

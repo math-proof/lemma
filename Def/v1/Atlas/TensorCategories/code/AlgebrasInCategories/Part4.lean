@@ -1,7 +1,9 @@
 module
 public import Mathlib.CategoryTheory.Monoidal.Mon_
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
+public import Mathlib.CategoryTheory.Monoidal.Category
+public import Structure.v1.Atlas.TensorCategories.code.ModuleCategory.Part2
+public import Abbrev.CategoryTheory.TypeMax.Definition_2_2_1
 public import Def.v1.Atlas.TensorCategories.code.AlgebrasInCategories.Part3
 public import Instance.LeftModuleCategory.Type.RightMod
 set_option maxHeartbeats 800000

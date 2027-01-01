@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part6
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part11
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part11
@@ -47,20 +49,19 @@ theorem lpReplicaOrbitFourColorSlotEdge_stateOfTag_copy
       (lpReplicaOrbitFourColorSlotStateOfTag G sites q m hm L tag)
       (Q d) = c.1
   rcases d with ⟨fixed | strict, k⟩
-  · rw [lpReplicaOrbitProfileCoordEquivCommonSlot_fixed]
+  · erw [lpReplicaOrbitProfileCoordEquivCommonSlot_fixed]
     change fixed.1 = c.1
     simpa using hedge
   · rcases strict with rep | reflected
-    · rw [lpReplicaOrbitProfileCoordEquivCommonSlot_strict]
+    · erw [lpReplicaOrbitProfileCoordEquivCommonSlot_strict]
       rw [lpReplicaOrbitFourColorSlotEdge]
-      simp only [lpReplicaOrbitFourColorSlotStateOfTag_allocation,
-        lpReplicaProfileOrbitPairedCoordEquivSlot_apply_left_mem, ↓reduceIte]
+      erw [lpReplicaOrbitFourColorSlotStateOfTag_allocation,
+        ite_eq_left (lpReplicaProfileOrbitPairedCoordEquivSlot_apply_left_mem G sites q m hm L rep k)]
       simpa using hedge
-    · rw [lpReplicaOrbitProfileCoordEquivCommonSlot_reflectStrict]
+    · erw [lpReplicaOrbitProfileCoordEquivCommonSlot_reflectStrict]
       rw [lpReplicaOrbitFourColorSlotEdge]
-      simp only [lpReplicaOrbitFourColorSlotStateOfTag_allocation,
-        lpReplicaProfileOrbitPairedCoordEquivSlot_apply_right_not_mem,
-        ↓reduceIte]
+      erw [lpReplicaOrbitFourColorSlotStateOfTag_allocation,
+        ite_eq_right (lpReplicaProfileOrbitPairedCoordEquivSlot_apply_right_not_mem G sites q m hm L reflected k)]
       simpa using hedge
 
 

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMedialCutAlignment.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMedialCutAlignment
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialToggleMerge.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMedialCutAlignment.Part2
 open SimpleGraph

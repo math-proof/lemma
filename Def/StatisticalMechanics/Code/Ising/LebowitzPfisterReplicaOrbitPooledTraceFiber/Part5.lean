@@ -27,7 +27,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def LPReplicaAggregateDecoratedTarget
+@[expose] def LPReplicaAggregateDecoratedTarget
     (G : SimpleGraph V) (sites : I -> V)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :=
   Fin 2 × Sigma fun i : I => Sigma fun j : I =>

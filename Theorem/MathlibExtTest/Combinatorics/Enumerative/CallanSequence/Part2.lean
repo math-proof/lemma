@@ -6,7 +6,8 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Tactic.FinCases
-public import Def.MathlibExtTest.Combinatorics.Enumerative.CallanSequence.Part2
+public import Theorem.MathlibExtTest.Combinatorics.Enumerative.CallanSequence
+public import Def.MetaMathlibExt.CallanSequence_1
 
 public section
 

@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.CarrollIdentity.Part2
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.Tactic.LinearCombination
+import Def.CarrollIdentity.OplusSimeqFinAdd_1Brace_Fin.Ne.OrEqS.OrEqS.FinAdd_2.FinAdd_2.FinAdd_2.FinAdd_2
+import Def.CarrollIdentity.OplusBrace_SimeqFinS.Ne.FinAdd_2.FinAdd_2
 open Matrix
 open MetaMathlibExt.CarrollIdentity
 

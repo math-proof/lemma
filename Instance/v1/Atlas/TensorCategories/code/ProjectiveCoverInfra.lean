@@ -85,7 +85,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear 𝕜 C]
 /-- The endomorphism algebra of a finite-dimensional hom space is finite-dimensional. -/
 instance endFiniteDimensional (X : C) [FiniteDimensional 𝕜 (X ⟶ X)] :
     FiniteDimensional 𝕜 (End X) :=
-  ‹FiniteDimensional 𝕜 (X ⟶ X)›
+  End.linearEquiv.symm.finiteDimensional
 
 end ProjectiveCoverInfra
 end

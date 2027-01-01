@@ -25,7 +25,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def lpReplicaOrbitFourColorSlotRecolor
+@[expose] def lpReplicaOrbitFourColorSlotRecolor
     (G : SimpleGraph V) (sites : I -> V)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (X Y : Finset (LPReplicaOrbitCommonSlot G sites q))
@@ -40,8 +40,9 @@ def lpReplicaOrbitFourColorSelectedStrictSlots
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (P : Finset (LPReplicaOrbitCommonSlot G sites q))
     (e : ↑(lpReplicaCurrentEdgeOrbitStrictReps G sites)) :
-    Finset (Fin (q e.1)) :=
-  Finset.univ.filter fun k =>
+    Finset (Fin (q e.1)) := by
+  classical
+  exact Finset.univ.filter fun k =>
     (Sum.inr ⟨e, k⟩ : LPReplicaOrbitCommonSlot G sites q) ∈ P
 
 

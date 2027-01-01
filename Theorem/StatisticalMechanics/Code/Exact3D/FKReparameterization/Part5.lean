@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FKReparameterization
+import all Def.StatisticalMechanics.Code.Exact3D.FKReparameterization.Part5
 public import Theorem.StatisticalMechanics.Code.Exact3D.Reparameterization.Part2
 public import Theorem.StatisticalMechanics.Code.IsingFK.Q2.Part2
 public import Def.StatisticalMechanics.Code.Exact3D.FKReparameterization.Part5

@@ -267,7 +267,9 @@ export class LeanSetOption extends LeanCommand {
 
     append(func, type) {
         if (typeof func !== 'string') {
-            throw new Error(`append is unexpected for ${this.constructor.name}`);
+            // A word token can reach the option body (set_option ... in followed by a
+            // declaration built from bare words); let the enclosing module place it.
+            return this.parent.append(func, type);
         }
         const Ctor = L[func];
         const level = this.arg.level;

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part11
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparationObstruction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.RSWTraceSeparationObstruction
 open Function MeasureTheory Set

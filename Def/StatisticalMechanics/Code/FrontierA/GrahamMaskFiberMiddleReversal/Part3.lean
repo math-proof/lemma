@@ -27,14 +27,14 @@ variable {I W : Type*} [Fintype I] [DecidableEq I]
   [Fintype W] [DecidableEq W]
 
 
-def leftSourceMaskGateFiber
+@[expose] def leftSourceMaskGateFiber
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (p : Finset I × Finset I) :=
   {c : leftSourceMaskFiber ends m j k l zero p //
     RowsDisconnect ends m c.1 k zero}
 
 
-def reversedRightSourceMaskGateFiber
+@[expose] def reversedRightSourceMaskGateFiber
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (p : Finset I × Finset I) :=
   {c : leftSourceMaskFiber ends m j k l zero p //

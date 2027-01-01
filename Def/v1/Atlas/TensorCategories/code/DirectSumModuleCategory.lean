@@ -10,7 +10,9 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
+public import Mathlib.CategoryTheory.Monoidal.Category
+public import Structure.v1.Atlas.TensorCategories.code.ModuleCategory.Part2
+public import Abbrev.CategoryTheory.TypeMax.Definition_2_2_1
 public import Mathlib.CategoryTheory.Products.Basic
 
 @[expose] public section

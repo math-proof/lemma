@@ -6,7 +6,9 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Abbrev.GroupTheory.Perm.Basics.Part3
+public import Def.GroupTheory.Perm.Basics.Part3
+public import Abbrev.AlgebraicCombinatorics.Prop.Perm
+public import Abbrev.AlgebraicCombinatorics.Finset.Perm
 
 @[expose] public section
 

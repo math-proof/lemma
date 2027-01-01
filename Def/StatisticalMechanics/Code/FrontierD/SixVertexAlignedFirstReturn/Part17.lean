@@ -20,7 +20,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
-noncomputable def doubledAlignedBlackDart
+@[expose] noncomputable def doubledAlignedBlackDart
     {T : EvenTorus} {omega eta : SixVertexArrows T}
     (homega : omega.IceRule) (heta : eta.IceRule)
     (hdegree : SixVertexLocallyDegreeTwo omega eta)

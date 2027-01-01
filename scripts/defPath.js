@@ -389,15 +389,23 @@ function omittedHeaderNode(assignment) {
  *  type is `null` when the declaration omits its type annotation. */
 export function defSignature(defNode) {
   const args = defNode.args || [];
+  // `def x : Foo where …` is structure-instance sugar for `def x : Foo := { … }`.
+  // The parser keeps both as a binary node whose left side is the signature, but
+  // the `where` spelling is a `LeanWhere` rather than a `LeanAssign`. Without it
+  // the declaration has no body node here, so it vanishes from `defPaths` and
+  // defMove.js reports `No classifiable first def`.
   const assignment = args.find(
-    (a) => cls(a) === "LeanAssign" || cls(a) === "LeanRightarrow" || cls(a) === "LeanDeclarationEquations",
+    (a) => cls(a) === "LeanAssign" || cls(a) === "LeanWhere" ||
+      cls(a) === "LeanRightarrow" || cls(a) === "LeanDeclarationEquations",
   );
   // Some equation bodies (notably tactic quotations) are parsed as following
   // top-level nodes, leaving the signature's `LeanColon` directly on the def.
   const directColon = args.find((a) => cls(a) === "LeanColon");
-  // In a := declaration only the left side can contain the signature.
-  // A typed Σ binder or a local annotation on the right belongs to the body.
-  const colon = directColon || (cls(assignment) === "LeanAssign"
+  // In a `:=` or `where` declaration only the left side can contain the
+  // signature. A typed Σ binder or a local annotation on the right belongs to
+  // the body.
+  const signedOnLeft = cls(assignment) === "LeanAssign" || cls(assignment) === "LeanWhere";
+  const colon = directColon || (signedOnLeft
     ? findSignatureColon(assignment.lhs)
     : assignment?.args?.find(a => cls(a) === "LeanColon") || findSignatureColon(assignment));
   if (!colon) {
@@ -587,7 +595,7 @@ function receiverEvidence(node, byName) {
     if (candidate) candidate.evidence |= type === "LeanMatch" ? 2 : 1;
     for (const child of expr.args ?? []) visit(child);
   }
-  const body = node.args.find(a => ["LeanAssign", "LeanDeclarationEquations"].includes(cls(a)));
+  const body = node.args.find(a => ["LeanAssign", "LeanWhere", "LeanDeclarationEquations"].includes(cls(a)));
   for (const expr of body?.args.slice(1) ?? []) visit(expr);
 }
 
@@ -657,7 +665,25 @@ export function compileForDefPath(source) {
   const unsupportedMeta = /^([ \t]*(?:(?:public|private|protected|noncomputable|unsafe|partial|nonrec)[ \t]+)*)meta([ \t]+)((?:(?:partial|unsafe|nonrec|noncomputable)[ \t]+)*(?:def|theorem|lemma|abbrev|instance|structure|class|axiom|opaque|inductive|coinductive|syntax|macro|initialize|import|section))\b/gm;
   // Blanking a leading meta indents the command into the preceding def.
   // Move its padding after the keyword so names retain their columns.
-  return compile(String(source).replace(unsupportedMeta, "$1$3$2    "));
+  const normalized = String(source).replace(unsupportedMeta, "$1$3$2    ");
+  try {
+    return compile(normalized);
+  } catch (error) {
+    // The `let` word case in server/parser/lean/base.js appends the tactic node
+    // and then dereferences it without checking that the append succeeded, so a
+    // line comment heading an `if … then` branch crashes the parse:
+    //     if h : p then
+    //       -- why
+    //       let v := …
+    // Comments never determine a canonical path, so retry with them blanked;
+    // that keeps every line and column. Any other parse error stays visible.
+    if (!(error instanceof TypeError) || !/reading 'parent'/.test(error.message)) throw error;
+    try {
+      return compile(blankLeanComments(normalized));
+    } catch {
+      throw error;
+    }
+  }
 }
 
 function isNamespaceTrivia(node) {

@@ -14,19 +14,11 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Def.v1.Atlas.TensorCategories.code.RegularObject.Part2
+public import Abbrev.FiniteTensorCategoryFPData.FormalProjectiveSumI
 @[expose] public section
 
-attribute [instance] FiniteTensorCategoryFPData.I_fintype
-  FiniteTensorCategoryFPData.I_nonempty
 
 
 namespace FiniteTensorCategoryFPData
-
-variable (D : FiniteTensorCategoryFPData)
-
-/-- Reference abbreviation for Definition 1.47.4 (the regular object of a finite
-tensor category). -/
-noncomputable abbrev Definition_1_47_4 := @FiniteTensorCategoryFPData.regularObject
 
 end FiniteTensorCategoryFPData

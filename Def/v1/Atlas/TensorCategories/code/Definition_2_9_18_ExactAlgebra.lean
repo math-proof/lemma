@@ -62,7 +62,7 @@ public import Instance.RigidCategory.Vec
 public import Instance.Projective.Type
 public import Instance.EnoughProjectives.FGModuleCat
 public import Instance.FiniteTensorCategory.Type.FGModuleCat
-public import Mathlib.CategoryTheory.Monoidal.Mod_
+public import Mathlib.CategoryTheory.Monoidal.Mod
 
 @[expose] public section
 
@@ -82,7 +82,7 @@ variable {C : Type u} [Category.{v} C] [FiniteTensorCategory k C]
 /-- An algebra `A` in a finite tensor category `C` is exact when its category of left
 modules `Mod_C A` is an exact module category over `C`. -/
 def IsExactAlgebra_FiniteTensor (A : C) [MonObj A] : Prop :=
-  Nonempty (ExactModuleCategory C (Mod_ C A))
+  Nonempty (ExactModuleCategory C (Mod C A))
 
 /-- Definition 2.9.18 (exact algebra): an algebra `A ∈ C` is exact in the sense that
 its module category is an exact module category over `C`. -/

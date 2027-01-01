@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.MinimalPeriodLoop.Part2
 public import Structure.StatisticalMechanics.Code.Universality.RSWOuterOrientation

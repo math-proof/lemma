@@ -14,6 +14,7 @@ public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.DegreePullback
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part5
+public import Abbrev.Type.Type.Type
 public section
 attribute [instance] ClosedPointRes.residueFieldField ClosedPointRes.residueFieldAlgebra
     ClosedPointRes.finiteDimensional

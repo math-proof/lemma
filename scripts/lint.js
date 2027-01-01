@@ -12,6 +12,9 @@ import { REPO_ROOT, fileExists } from '../server/lean/modulePath.js';
 import { applyLintFixes, lintLeanFile } from './lint/index.js';
 
 const usage = 'usage: node scripts/lint.js [--fix | --no-compile] <lean-file-or-module>';
+// `--fix` restyles only: a parenthesis is dropped only when that provably cannot change the parse
+// (no token gluing, same re-parse of the enclosing declaration); other fixable warnings are reported
+// and left in place.
 
 async function main() {
   const args = process.argv.slice(2).filter((a) => a !== '--');
@@ -33,15 +36,22 @@ async function main() {
     const { abs, module } = resolveLeanFile(leanInput);
     if (!fileExists(abs)) throw new Error(`file not found: ${abs}`);
     const source = fs.readFileSync(abs, 'utf8');
-    const { source: fixed, applied, stable } = applyLintFixes(source, { file: module });
+    const { source: fixed, applied, stable, skipped } = applyLintFixes(source, { file: module });
     console.log(abs);
     if (fixed === source) {
-      console.log('no fixes');
+      console.log(skipped.length
+        ? `no fixes (${skipped.length} rewrite(s) skipped: not provably parse-preserving)`
+        : 'no fixes');
       return;
     }
     fs.writeFileSync(abs, fixed);
     const rules = [...new Set(applied.map((a) => a.rule))].join(', ');
     console.log(`fixed ${applied.length} occurrence(s): ${rules}`);
+    if (skipped.length) {
+      const skippedRules = [...new Set(skipped.map((a) => a.rule))].join(', ');
+      console.log(`skipped ${skipped.length} rewrite(s) that cannot be proved parse-preserving: ${skippedRules}`);
+      console.log(`  run \`node scripts/lint.js ${leanInput}\` to see them as warnings`);
+    }
     if (!stable) console.log('note: reached the fix round limit; re-run to check for further fixes');
     return;
   }

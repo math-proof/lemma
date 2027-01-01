@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalCollisionSquare
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalEdgeDegreeHall.Part6

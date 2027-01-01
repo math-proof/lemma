@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateReindex.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackbonePartialP2Reindex.Part3
 public import Instance.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateReindex.Part3
 open SimpleGraph Finset BigOperators
@@ -65,7 +66,7 @@ theorem actualMass_active_of_coordinateToggle
     ?_ ?_ path path_sources transport
   · exact partialActualMass_mul_residualCurrentSum_eq_pairTsum
       S beta J d s ss
-  · simpa [stepToggleSource] using
+  · simpa [stepToggleSource] using!
       segmentNum_mul_partialActualMass_eq_pairTsum S beta J d s ss hs
 
 end BackboneP2CoordinateReindex

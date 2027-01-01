@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bgnglobalcontract
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.briraysintree.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.bcvcutvertex.Part3

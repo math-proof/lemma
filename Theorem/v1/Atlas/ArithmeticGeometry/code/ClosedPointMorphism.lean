@@ -11,6 +11,7 @@ module
 
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part11
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Divisors
+public import Abbrev.Type.Type.Type
 open MulAction
 
 public section

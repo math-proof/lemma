@@ -1,6 +1,14 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.Determinant.CauchyBinet.Part5
+import Def.LinearAlgebra.Matrix.Determinant.PermFinset
+import Instance.LinearAlgebra.Matrix.Determinant.CauchyBinet
+import Def.CauchyBinet.FinsetFin.Le.Nat.Nat
+import Def.CauchyBinet.PermFin.PreservesPrefix.PermFin.Le
+import Def.CauchyBinet.PermFinSub.PreservesPrefix.PermFin.Le
+import Def.CauchyBinet.Matrix_Fin.FunctionFin.Type
+import Def.CauchyBinet.FinsetFin.PermFin
+import Def.CauchyBinet.Matrix_Fin.Type
+import Def.CauchyBinet.Matrix_Fin_Nat.Nat
 import Lemma.Finset.PermFinset
 open AlgebraicCombinatorics.CauchyBinet
 open Finset

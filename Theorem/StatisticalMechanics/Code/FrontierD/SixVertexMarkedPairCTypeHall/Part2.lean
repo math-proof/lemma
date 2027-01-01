@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPairReconnectionWitness
 public import Mathlib.Data.Fintype.EquivFin
@@ -36,7 +38,7 @@ theorem sixVertexMarkedPairMultiplicityNat_eq_of_totalC_eq
     (pair : SixVertexMarkedDecoratedPair T left right k) :
     sixVertexMarkedDecoratedPairTotalC pair =
       sixVertexConfigurationPairTotalC pair.1 :=
-  rfl
+  by unfold sixVertexMarkedDecoratedPairTotalC sixVertexConfigurationPairTotalC; rfl
 
 
 end

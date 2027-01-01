@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part99
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part3
+import all Def.StatisticalMechanics.Code.Lattice.MinimalPeriodLoop.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.RSWEulerianWinding
 public import Theorem.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.OuterContourWindingClose.Part3
@@ -54,7 +60,7 @@ theorem rlc_dartFace_step_sharedPrimalEdge (K : Set (Site 2)) (e : Dart) :
   · rw [dartFace_of_dir_up e hd, dartFace_next_of_dir_up K e hd]
     unfold sharedPrimalEdge
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [if_neg (by omega), show max (e.tail 0 - 1) (e.tail 0) = e.tail 0 by omega,
+    erw [if_neg (show e.tail 0 - 1 ≠ e.tail 0 by omega), show max (e.tail 0 - 1) (e.tail 0) = e.tail 0 by omega,
       dart_head_eq e, hd]
     congr 1 <;> ext i <;> fin_cases i <;> simp
   · rw [dartFace_of_dir_down e hd, dartFace_next_of_dir_down K e hd,

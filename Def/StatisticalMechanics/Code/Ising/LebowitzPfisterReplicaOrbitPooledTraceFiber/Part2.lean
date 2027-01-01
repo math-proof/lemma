@@ -83,7 +83,7 @@ noncomputable def lpReplicaOffdiagPooledTargetLeftIntermediate
     cast (congrArg (LPReplicaProfileOrbitLabel G sites q) hs'.1) Lrepaired
   have horbit : lpReplicaSymmetrizedProfile G sites target = q := by
     exact hs'.1 ▸ repaired.orbit
-  simpa only [Si] using lpReplicaDecoratedOrbitAtomOfRowGate
+  simpa only [Si, Finset.map_empty] using lpReplicaDecoratedOrbitAtomOfRowGate
     G sites target q movedTag Si ∅ horbit hs'.2.2 Ltarget
 
 
@@ -170,7 +170,7 @@ noncomputable def lpReplicaOffdiagPooledSourceIntermediate
   · have hswap := lpReplicaRowGate_swapRows
       G sites target ∅ Si movedTag hi
     exact Sum.inl (by
-      simpa only [Si] using lpReplicaDecoratedOrbitAtomOfRowGate
+      simpa only [Si, Finset.map_empty] using lpReplicaDecoratedOrbitAtomOfRowGate
         G sites target q (lpReplicaSwapRowsTag movedTag)
           Si ∅ horbit hswap Ltarget)
   · have hj : LPReplicaRowGate G sites target ∅ Sj movedTag := by
@@ -180,7 +180,7 @@ noncomputable def lpReplicaOffdiagPooledSourceIntermediate
     have hswap := lpReplicaRowGate_swapRows
       G sites target ∅ Sj movedTag hj
     exact Sum.inr (by
-      simpa only [Sj] using lpReplicaDecoratedOrbitAtomOfRowGate
+      simpa only [Sj, Finset.map_empty] using lpReplicaDecoratedOrbitAtomOfRowGate
         G sites target q (lpReplicaSwapRowsTag movedTag)
           Sj ∅ horbit hswap Ltarget)
 

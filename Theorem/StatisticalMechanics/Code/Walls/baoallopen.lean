@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.baoallopen
+import all Def.StatisticalMechanics.Code.Percolation.GridBoxConnected
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bscsupercut.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bfcfaithful

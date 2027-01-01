@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part3
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneConcreteSelectorObstruction
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part3
 open SimpleGraph Finset BigOperators

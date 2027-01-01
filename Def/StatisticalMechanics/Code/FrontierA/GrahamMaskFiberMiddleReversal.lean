@@ -34,7 +34,7 @@ def RightSourcePattern (ends : I -> Sym2 W) (m : Finset I)
     sources ends (colorClass m c 3) = ∅
 
 
-def rightSourceMaskFiber (ends : I -> Sym2 W) (m : Finset I)
+@[expose] def rightSourceMaskFiber (ends : I -> Sym2 W) (m : Finset I)
     (j k l zero : W) (p : Finset I × Finset I) :=
   {c : ↑m -> Fin 4 //
     RightSourcePattern ends m {j, k} {k, l} c ∧

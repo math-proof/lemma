@@ -15,8 +15,9 @@ import Lemma.Finset.SupAdd.eq.AddSup
 import Lemma.Random.All_ImpAll_Eq.IsHiddenMarkovFac
 import Lemma.Random.IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi
 import Instance.GetElem.FunctionNat.Nat.Type.Fun_True
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open Fin Finset MeasureTheory Measure Random IsDiscreteHMM Fun
-open scoped ENNReal.ToRealCoe
+open scoped ENNReal.ToRealCoe Matrix
 set_option maxHeartbeats 800000
 
 
@@ -34,30 +35,30 @@ private lemma main
   {G : Y → Y → ℝ}
 -- given
   (h₀ : IsDiscreteHMM π x y)
-  (hPy : ∀ i, SinglePSpace π (y i))
-  (hPyy : ∀ i j, SinglePSpace π (y i, y j))
-  (h₁ : ∀ t («\sf{y}» : ℕ → Y), (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ) > 0)
-  (h₂ : ∀ t («\sf{y}» : ℕ → Y), s t «\sf{y}» = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ).log)
-  (h₃ : ∀ t («\sf{y}» : ℕ → Y), e t («\sf{y}» t) = (ℙ[π]((x t) = («\sf{x}» t) | (y t) = («\sf{y}» t)) : ℝ).log)
+  (h_py : ∀ i : ℕ, SinglePSpace π y[i])
+  (h_pyy : ∀ i j : ℕ, SinglePSpace π (y[i], y[j]))
+  (h₁ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ) > 0)
+  (h₂ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), s[t] «\sf{y}» = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ).log)
+  (h₃ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), e[t] «\sf{y}»[t] = (ℙ[π](x[t] = «\sf{x}»[t] | y[t] = «\sf{y}»[t]) : ℝ).log)
   (h₄ : ∀ i («\sf{y}» : ℕ → Y),
-    G («\sf{y}» (i + 1)) («\sf{y}» i) = (ℙ[π]((y (i + 1)) = («\sf{y}» (i + 1)) | (y i) = («\sf{y}» i)) : ℝ).log) :
+    G «\sf{y}»[i + 1] «\sf{y}»[i] = (ℙ[π](y[i + 1] = «\sf{y}»[i + 1] | y[i] = «\sf{y}»[i]) : ℝ).log) :
 -- imply
-  let x' : ℕ → Y → ℝ :=
-    fun t a => max[«\sf{y}» : Fin t → Y] s t (fun i => if h : i < t then «\sf{y}» ⟨i, h⟩ else a)
-  (∀ t, x'[t + 1] = e (t + 1) + Function.max (Matrix.transpose (G + x'[t]))) ∧
+  let x' (t : ℕ) (yₜ : Y) : ℝ :=
+    max[«\sf{y}» : Fin t → Y] s[t] (fun i => if h : i < t then «\sf{y}» ⟨i, h⟩ else yₜ)
+  (∀ t, x'[t + 1] = e[t + 1] + (G + x'[t])ᵀ.max) ∧
     max[«\sf{y}» : Fin n → Y] (ℙ[π](x[:n] = «\sf{x}»[:n] ∧ y[:n] = «\sf{y}») : ℝ) =
       x'[n - 1].max.exp := by
 -- proof
   intro x'
-  have h₅ : ∀ (t : ℕ) (a : Y), x'[t] a = max[«\sf{y}» : Fin t → Y] s t (fun i => if h : i < t then «\sf{y}» ⟨i, h⟩ else a) :=
+  have h₅ : ∀ (t : ℕ) (yₜ : Y), x'[t] yₜ = max[«\sf{y}» : Fin t → Y] s[t] (fun i => if h : i < t then «\sf{y}» ⟨i, h⟩ else yₜ) :=
     fun _ _ => rfl
   have hX : (ReferenceMeasure.measure : Measure X) = Measure.count := CountableMeasure.measure_eq_count
   have hY : (ReferenceMeasure.measure : Measure Y) = Measure.count := CountableMeasure.measure_eq_count
-  have := hPy
-  have := hPyy
+  have := h_py
+  have := h_pyy
   have : ∀ k : ℕ, SinglePSpace π (x[:k], y[:k]) := fun k => inferInstance
-  have hQ : ∀ (ys : ℕ → Y) (k : ℕ), (ℙ[π](x[:(k : ℤ)] = «\sf{x}»[:(k : ℤ)] ∧ y[:(k : ℤ)] = ys[:(k : ℤ)]) : ENNReal) =
-      π {ω | (∀ i < k, (x i) ω = («\sf{x}» i)) ∧ ∀ i < k, (y i) ω = ys i} := by
+  have hQ : ∀ (ys : ℕ → Y) (k : ℕ), (ℙ[π](x[:(k : ℤ)] = «\sf{x}»[:(k : ℤ)] ∧ y[:(k : ℤ)] = ys[:(k : ℤ)]) : ℝ₊) =
+      π {ω | (∀ i < k, x[i] ω = «\sf{x}»[i]) ∧ ∀ i < k, y[i] ω = ys[i]} := by
     intro ys k
     rw [EqProb]
     congr 1
@@ -70,65 +71,65 @@ private lemma main
     ·
       intro h
       exact ⟨fun i => h.1 i i.2, fun i => h.2 i i.2⟩
-  have hM : ∀ (t : ℕ) (ys : ℕ → Y), π {ω | (∀ i < t + 1, (x i) ω = («\sf{x}» i)) ∧ ∀ i < t + 1, (y i) ω = ys i} ≠ 0 := fun t ys h0 => by
+  have hM : ∀ (t : ℕ) (ys : ℕ → Y), π {ω | (∀ i < t + 1, x[i] ω = «\sf{x}»[i]) ∧ ∀ i < t + 1, y[i] ω = ys[i]} ≠ 0 := fun t ys h0 => by
     apply (h₁ t ys).ne'
     have h' := hQ ys (t + 1)
     push_cast at h'
     rw [h'.trans h0]
     rfl
-  have hE : ∀ (t : ℕ) (a : Y), (0 : ℝ) < (ℙ[π]((x t) = («\sf{x}» t) | (y t) = a) : ℝ) := by
-    intro t a
-    have hdiv := Prob_Cond.eq.Div.SinglePSpacePi inferInstance (π := π) (x := (x t)) (y := (y t))
-      («\sf{x}» t) a
-    show 0 < ((ℙ[π]((x t) = («\sf{x}» t) | (y t) = a) : ENNReal)).toReal
+  have hE : ∀ (t : ℕ) (yₜ : Y), (0 : ℝ) < (ℙ[π](x[t] = «\sf{x}»[t] | y[t] = yₜ) : ℝ) := by
+    intro t yₜ
+    have hdiv := Prob_Cond.eq.Div.SinglePSpacePi inferInstance (π := π) (x := x[t]) (y := y[t])
+      «\sf{x}»[t] yₜ
+    show 0 < (ℙ[π](x[t] = «\sf{x}»[t] | y[t] = yₜ) : ℝ₊).toReal
     rw [hdiv]
-    have hsub : {ω | (∀ i < t + 1, (x i) ω = («\sf{x}» i)) ∧ ∀ i < t + 1, (y i) ω = (fun _ => a) i} ⊆ (x t) ⁻¹' {(«\sf{x}» t)} ∩ (y t) ⁻¹' {a} :=
+    have hsub : {ω | (∀ i < t + 1, x[i] ω = «\sf{x}»[i]) ∧ ∀ i < t + 1, y[i] ω = (fun _ => yₜ) i} ⊆ x[t] ⁻¹' {«\sf{x}»[t]} ∩ y[t] ⁻¹' {yₜ} :=
       fun ω h => ⟨h.1 t (by omega), h.2 t (by omega)⟩
-    have hne : π ((x t) ⁻¹' {(«\sf{x}» t)} ∩ (y t) ⁻¹' {a}) ≠ 0 := fun h0 => hM t (fun _ => a) (measure_mono_null hsub h0)
+    have hne : π (x[t] ⁻¹' {«\sf{x}»[t]} ∩ y[t] ⁻¹' {yₜ}) ≠ 0 := fun h0 => hM t (fun _ => yₜ) (measure_mono_null hsub h0)
     exact ENNReal.toReal_pos (ENNReal.div_pos_iff.mpr ⟨hne, measure_ne_top _ _⟩).ne'
       (ENNReal.div_lt_top (measure_ne_top _ _) (fun h0 => hne (measure_mono_null Set.inter_subset_right h0))).ne
-  have hT : ∀ (i : ℕ) (a b : Y), (0 : ℝ) < (ℙ[π]((y (i + 1)) = a | (y i) = b) : ℝ) := by
-    intro i a b
-    have hdiv := Prob_Cond.eq.Div.SinglePSpacePi inferInstance (π := π) (x := (y (i + 1))) (y := (y i)) a b
-    show 0 < ((ℙ[π]((y (i + 1)) = a | (y i) = b) : ENNReal)).toReal
+  have hT : ∀ (i : ℕ) (yₜ b : Y), (0 : ℝ) < (ℙ[π](y[i + 1] = yₜ | y[i] = b) : ℝ) := by
+    intro i yₜ b
+    have hdiv := Prob_Cond.eq.Div.SinglePSpacePi inferInstance (π := π) (x := y[i + 1]) (y := y[i]) yₜ b
+    show 0 < (ℙ[π](y[i + 1] = yₜ | y[i] = b) : ℝ₊).toReal
     rw [hdiv]
-    have hsub : {ω | (∀ k < i + 1 + 1, (x k) ω = («\sf{x}» k)) ∧ ∀ k < i + 1 + 1, (y k) ω = (fun k => if k = i + 1 then a else b) k} ⊆ (y (i + 1)) ⁻¹' {a} ∩ (y i) ⁻¹' {b} :=
+    have hsub : {ω | (∀ k < i + 1 + 1, x[k] ω = «\sf{x}»[k]) ∧ ∀ k < i + 1 + 1, y[k] ω = (fun k => if k = i + 1 then yₜ else b) k} ⊆ y[i + 1] ⁻¹' {yₜ} ∩ y[i] ⁻¹' {b} :=
       fun ω h => ⟨by simpa using h.2 (i + 1) (by omega), by simpa using h.2 i (by omega)⟩
-    have hne : π ((y (i + 1)) ⁻¹' {a} ∩ (y i) ⁻¹' {b}) ≠ 0 := fun h0 => hM (i + 1) (fun k => if k = i + 1 then a else b) (measure_mono_null hsub h0)
+    have hne : π (y[i + 1] ⁻¹' {yₜ} ∩ y[i] ⁻¹' {b}) ≠ 0 := fun h0 => hM (i + 1) (fun k => if k = i + 1 then yₜ else b) (measure_mono_null hsub h0)
     exact ENNReal.toReal_pos (ENNReal.div_pos_iff.mpr ⟨hne, measure_ne_top _ _⟩).ne'
       (ENNReal.div_lt_top (measure_ne_top _ _) (fun h0 => hne (measure_mono_null Set.inter_subset_right h0))).ne
-  obtain ⟨P, hPdef⟩ : ∃ P : ℕ → (ℕ → Y) → ℝ, ∀ t (ys : ℕ → Y), P t ys = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = ys[:t + 1]) : ℝ) := ⟨fun t ys => (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = ys[:t + 1]) : ℝ), fun _ _ => rfl⟩
-  have h₁ : ∀ t (ys : ℕ → Y), P t ys > 0 := fun t ys => by rw [hPdef]; exact h₁ t ys
+  obtain ⟨P, hPdef⟩ : ∃ P : ℕ → (ℕ → Y) → ℝ, ∀ (t : ℕ) (ys : ℕ → Y), P[t] ys = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = ys[:t + 1]) : ℝ) := ⟨fun t ys => (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = ys[:t + 1]) : ℝ), fun _ _ => rfl⟩
+  have h₁ : ∀ (t : ℕ) (ys : ℕ → Y), P[t] ys > 0 := fun t ys => by rw [hPdef]; exact h₁ t ys
   have h₀ : IsHiddenMarkovFac π x y («\sf{x}») P := IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi (IsHiddenMarkovPrPi.IsDiscreteHMMPi h₀) hPdef
-  have h₂ : ∀ t (ys : ℕ → Y), s t ys = (P t ys).log := fun t ys => by rw [h₂, hPdef]
+  have h₂ : ∀ (t : ℕ) (ys : ℕ → Y), s[t] ys = (P[t] ys).log := fun t ys => by rw [h₂, hPdef]
   have hpre := All_ImpAll_Eq.IsHiddenMarkovFac h₀
-  have he : ∀ (t : ℕ) (a : Y),
-      e t a = (ℙ[π]((x t) = («\sf{x}» t) | (y t) = a) : ℝ).log :=
-    fun t a => h₃ t (fun _ => a)
-  have hG : ∀ (i : ℕ) (a b : Y), G a b = (ℙ[π]((y (i + 1)) = a | (y i) = b) : ℝ).log := fun i a b => by
-    simpa using h₄ i (fun k => if k = i + 1 then a else b)
+  have he : ∀ (t : ℕ) (yₜ : Y),
+      e[t] yₜ = (ℙ[π](x[t] = «\sf{x}»[t] | y[t] = yₜ) : ℝ).log :=
+    fun t yₜ => h₃ t (fun _ => yₜ)
+  have hG : ∀ (i : ℕ) (yₜ b : Y), G yₜ b = (ℙ[π](y[i + 1] = yₜ | y[i] = b) : ℝ).log := fun i yₜ b => by
+    simpa using h₄ i (fun k => if k = i + 1 then yₜ else b)
   have hTt := hT
   have hGt := hG
-  have hstep : ∀ t a b (ys0 : Fin t → Y),
-      s (t + 1) (fun i => if h : i < t + 1 then Fin.snoc (α := fun _ => Y) ys0 b ⟨i, h⟩ else a) =
-        s t (fun i => if h : i < t then ys0 ⟨i, h⟩ else b) + G a b + e (t + 1) a := by
-    intro t a b ys0
-    rw [h₂, h₂, (h₀ _).2 t, hpre t _ _ fun i hi => IteSnoc.eq.Ite.of.Le hi ys0 b a]
+  have hstep : ∀ (t : ℕ) yₜ b (ys0 : Fin t → Y),
+      s[t + 1] (fun i => if h : i < t + 1 then Fin.snoc (α := fun _ => Y) ys0 b ⟨i, h⟩ else yₜ) =
+        s[t] (fun i => if h : i < t then ys0 ⟨i, h⟩ else b) + G yₜ b + e[t + 1] yₜ := by
+    intro t yₜ b ys0
+    simp only [GetElem.nat_apply] at hTt hGt he hE h₂ h₁ ⊢
+    rw [h₂, h₂, (h₀ _).2 t, hpre t _ _ fun i hi => IteSnoc.eq.Ite.of.Le hi ys0 b yₜ]
     rw [dite_eq_right (lt_irrefl (t + 1)), dite_eq_left (Nat.lt_succ_self t), Snoc_Last.eq.Last,
-      Real.log_mul (h₁ _ _).ne' (mul_pos (hTt t a b) (hE _ a)).ne', Real.log_mul (hTt t a b).ne' (hE _ a).ne', hGt t a b, he]
+      Real.log_mul (h₁ _ _).ne' (mul_pos (hTt t yₜ b) (hE _ yₜ)).ne', Real.log_mul (hTt t yₜ b).ne' (hE _ yₜ).ne', hGt t yₜ b, he]
     ring
   refine ⟨fun t => ?_, ?_⟩
   ·
-    funext a
-    change x'[t + 1] a = e (t + 1) a +
-      (Function.max fun b : Y => fun c : Y => G c b + x'[t] b) a
+    funext yₜ
+    change x'[t + 1] yₜ = e[t + 1] yₜ + (fun b : Y => fun c : Y => G c b + x'[t] b).max yₜ
     rw [Function.max, Finset.sup'_apply]
     rw [h₅, SupUniv.eq.SupUnivSupUnivSnoc]
     simp only [hstep, SupAdd.eq.AddSup]
     rw [add_comm]
     congr 1
     refine Finset.sup'_congr _ rfl fun b _ => ?_
-    show _ = G a b + x'[t] b
+    show _ = G yₜ b + x'[t] b
     rw [h₅, add_comm]
   ·
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, (Nat.succ_pred_eq_of_ne_zero (NeZero.ne n)).symm⟩
@@ -136,9 +137,8 @@ private lemma main
     have pad : ∀ (k : ℕ) (c : Y) (w : Fin k → Y), ((fun i : ℕ => if h : i < k then w ⟨i, h⟩ else c)[:k] : Fin k → Y) = w := by
       intro k c w
       funext i
-      show (if h : i.val + 0 < k then w ⟨i.val + 0, h⟩ else c) = w i
-      simp
-    have e : ∀ «\sf{y}» : Fin (m + 1) → Y, (ℙ[π](x[:(m + 1 : ℕ)] = «\sf{x}»[:(m + 1 : ℕ)] ∧ y[:(m + 1 : ℕ)] = «\sf{y}») : ℝ) = P (m + 1 - 1) (fun i => if h : i < m + 1 then «\sf{y}» ⟨i, h⟩ else Classical.arbitrary Y) := by
+      exact dite_eq_left (show i.val + 0 < k from i.isLt)
+    have e : ∀ «\sf{y}» : Fin (m + 1) → Y, (ℙ[π](x[:(m + 1 : ℕ)] = «\sf{x}»[:(m + 1 : ℕ)] ∧ y[:(m + 1 : ℕ)] = «\sf{y}») : ℝ) = P[m + 1 - 1] (fun i => if h : i < m + 1 then «\sf{y}» ⟨i, h⟩ else Classical.arbitrary Y) := by
       intro «\sf{y}»
       rw [Nat.add_sub_cancel, hPdef]
       exact congrArg (fun w => (ℙ[π](x[:(m + 1 : ℕ)] = «\sf{x}»[:(m + 1 : ℕ)] ∧ y[:(m + 1 : ℕ)] = w) : ℝ)) (pad (m + 1) (Classical.arbitrary Y) «\sf{y}»).symm
@@ -155,4 +155,4 @@ private lemma main
 
 
 -- created on 2020-12-20
--- updated on 2026-12-12
+-- updated on 2027-01-01

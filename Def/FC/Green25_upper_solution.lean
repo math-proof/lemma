@@ -17,6 +17,11 @@ public import Mathlib
 
 open Asymptotics Filter Finset
 
+/-- The restricted sumset of `S`: the sums of two distinct elements of `S`.
+    Ported from `MathlibExt.restrictedSumset` (atlas-lean), which the Atlas source of this
+    file depends on and current Mathlib no longer provides. -/
+def Finset.restrictedSumset {α : Type*} [Add α] [DecidableEq α] (S : Finset α) : Finset α :=
+  S.offDiag.image fun p => p.1 + p.2
 
 namespace Green25
 

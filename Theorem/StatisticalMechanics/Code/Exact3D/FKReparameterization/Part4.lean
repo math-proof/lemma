@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FKReparameterization.Part2
+import all Def.StatisticalMechanics.Code.Exact3D.FKReparameterization
+import all Def.StatisticalMechanics.Code.Exact3D.FKReparameterization.Part4
 public import Theorem.StatisticalMechanics.Code.Exact3D.Reparameterization.Part2
 public import Theorem.StatisticalMechanics.Code.IsingFK.Q2.Part2
 public import Def.StatisticalMechanics.Code.Exact3D.FKReparameterization.Part4
@@ -105,7 +108,7 @@ theorem pOfBeta_leftCriticalReparam (βc : ℝ) :
               Real.log (βc - β))
           L (nhds (1 + 0)) :=
       tendsto_const_nhds.add hlogpref
-    refine Filter.Tendsto.congr' ?_ (by simpa using hlim)
+    refine Filter.Tendsto.congr' ?_ (by simpa [L, ParameterModel] using hlim)
     filter_upwards
       [self_mem_nhdsWithin,
         Ioo_mem_nhdsLT (show βc - 1 < βc by linarith)] with β hβ hβnear

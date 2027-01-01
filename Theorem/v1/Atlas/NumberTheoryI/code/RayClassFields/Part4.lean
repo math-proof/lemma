@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.NumberTheoryI.code.RayClassFields.Part9
 public import Mathlib
 public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
@@ -94,7 +95,9 @@ lemma count_eq_zero_of_isCoprimeTo (K : Type u) [Field K] [NumberField K]
 
 theorem primeCoprime_val (K : Type u) [Field K] [NumberField K]
     (𝔪 : Modulus K) (𝔭 : FinitePlace K) (h𝔭 : 𝔪 (Place.finite 𝔭) = 0) :
-    (primeCoprime K 𝔪 𝔭 h𝔭).val = primeAsUnitFracIdeal K 𝔭 := rfl
+    (primeCoprime K 𝔪 𝔭 h𝔭).val = primeAsUnitFracIdeal K 𝔭 := by
+  unfold primeCoprime
+  rfl
 
 theorem primeAsUnitFracIdeal_val (K : Type u) [Field K] [NumberField K]
     (𝔭 : FinitePlace K) :

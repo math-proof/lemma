@@ -63,7 +63,6 @@ namespace TensorCategories
 /--
 [fpDimFunction_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Corollary_1_45_11.lean)
 -/
-@[path]
 public theorem fpDimFunction_unique
   {C : Type u}
   [Category.{v} C]
@@ -89,7 +88,6 @@ namespace TensorCategories
 /--
 [corollary_1_45_11](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Corollary_1_45_11.lean)
 -/
-@[path]
 public theorem corollary_1_45_11
   {k : Type w}
   [Field k]

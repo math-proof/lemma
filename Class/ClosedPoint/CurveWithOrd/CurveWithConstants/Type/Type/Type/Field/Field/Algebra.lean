@@ -3,6 +3,7 @@ public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.DegreePullback
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part8
+public import Abbrev.Type.Type.Type
 @[expose] public section
 
 

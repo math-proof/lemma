@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Syntax.Macro.Analysis.Section_11_1
 public import Abbrev.Analysis.Section_11_1
-public import Abbrev.Analysis.Section_11_1.Part2
+public import Abbrev.BoundedInterval.Real
 public import Instance.Analysis.Section_11_1
 public import Instance.Membership.Real.BoundedInterval
 public import Theorem.Analysis.Section_11_1.Part4

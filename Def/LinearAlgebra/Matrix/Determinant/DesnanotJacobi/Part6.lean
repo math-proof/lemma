@@ -7,7 +7,7 @@ public import Abbrev.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
 open Matrix BigOperators Finset
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

@@ -20,7 +20,7 @@ private lemma M34_dvd
   have h2 : (5*t)! * t ! ∣ (6*t)! := by
     have := Nat.factorial_mul_factorial_dvd_factorial_add (5*t) t
     rwa [show 5*t + t = 6*t by ring] at this
-  calc (3*t)! * (2*t)! * t ! = ((3*t)! * (2*t)!) * t ! := by ring
+  calc (3*t)! * (2*t)! * t ! = (3*t)! * (2*t)! * t ! := by ring
     _ ∣ (5*t)! * t ! := Nat.mul_dvd_mul_right h1 _
     _ ∣ (6*t)! := h2
 
@@ -64,8 +64,8 @@ private lemma M34_eq_choose_mul
     rw [← mul_assoc]; exact Nat.choose_mul_factorial_mul_factorial (by omega)
   have e2 : Nat.choose (3*t) t * (t ! * ((3*t) - t)!) = (3*t)! := by
     rw [← mul_assoc]; exact Nat.choose_mul_factorial_mul_factorial (by omega)
-  have h63 : (6*t) - (3*t) = 3*t := by omega
-  have h32 : (3*t) - t = 2*t := by omega
+  have h63 : 6*t - 3*t = 3*t := by omega
+  have h32 : 3*t - t = 2*t := by omega
   rw [h63] at e1; rw [h32] at e2
   -- goal: C(6t,3t)*C(3t,t)*X = (6t)! where X = (3t)!(2t)!t !
   have : Nat.choose (6*t) (3*t) * Nat.choose (3*t) t * ((3*t)! * (2*t)! * t !)
@@ -91,7 +91,7 @@ private lemma choose_middle_half
   have pascal : Nat.choose (2*m) m
     = Nat.choose (2*m-1) (m-1) + Nat.choose (2*m-1) m := by
     have e := Nat.choose_succ_succ' (2*m-1) (m-1)
-    rwa [show (2*m-1)+1 = 2*m by omega, show (m-1)+1 = m by omega] at e
+    rwa [show 2*m-1+1 = 2*m by omega, show m-1+1 = m by omega] at e
   have symm : Nat.choose (2*m-1) (m-1) = Nat.choose (2*m-1) m := by
     have h := Nat.choose_symm (show m-1 ≤ 2*m-1 by omega)
     rw [show 2*m-1-(m-1) = m by omega] at h
@@ -121,7 +121,7 @@ private lemma choose_middle_half
 private lemma multinomial3_le
   (t : ℕ) :
 -- imply
-  (3*t)! ≤ 3^(3*t) * (t !)^3 := by
+  (3*t)! ≤ 3^(3*t) * t !^3 := by
 -- proof
   induction t with
   | zero => norm_num
@@ -130,22 +130,22 @@ private lemma multinomial3_le
       have h1 : 3*(t+1) = 3*t+3 := by ring
       rw [h1]
       have e : (3*t+3)! = (3*t+3)*((3*t+2)*((3*t+1)*(3*t)!)) := by
-        rw [show 3*t+3 = (3*t+2)+1 by omega, Nat.factorial_succ,
-          show 3*t+2 = (3*t+1)+1 by omega, Nat.factorial_succ,
-          show 3*t+1 = (3*t)+1 by omega, Nat.factorial_succ]
+        rw [show 3*t+3 = 3*t+2+1 by omega, Nat.factorial_succ,
+          show 3*t+2 = 3*t+1+1 by omega, Nat.factorial_succ,
+          show 3*t+1 = 3*t+1 by omega, Nat.factorial_succ]
       rw [e]; ring
     have hpow : (3:ℕ)^(3*(t+1)) = 27 * 3^(3*t) := by
       rw [show 3*(t+1) = 3*t+3 by ring, pow_add]; ring
-    have hfact : ((t+1)!) ^ 3 = (t+1)^3 * (t !)^3 := by
+    have hfact : (t+1)! ^ 3 = (t+1)^3 * t !^3 := by
       rw [Nat.factorial_succ, mul_pow]
     rw [hexpand, hpow, hfact]
     have hkey : (3*t+1)*(3*t+2)*(3*t+3) ≤ 27*(t+1)^3 := by
       have heq : 27*(t+1)^3 = (3*t+1)*(3*t+2)*(3*t+3) + (27*t^2+48*t+21) := by ring
       omega
     calc (3*t+1)*(3*t+2)*(3*t+3)*(3*t)!
-      ≤ (27*(t+1)^3) * (3^(3*t) * (t !)^3) :=
+      ≤ 27*(t+1)^3 * (3^(3*t) * t !^3) :=
         Nat.mul_le_mul hkey ih
-      _ = 27 * 3^(3*t) * ((t+1)^3 * (t !)^3) := by ring
+      _ = 27 * 3^(3*t) * ((t+1)^3 * t !^3) := by ring
 
 /--
 [choose3_mul_choose2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeInterval/Breusch/Theta.lean)
@@ -154,19 +154,19 @@ private lemma multinomial3_le
 private lemma choose3_mul_choose2
   (t : ℕ) :
 -- imply
-  Nat.choose (3*t) t * Nat.choose (2*t) t * (t !)^3 = (3*t)! := by
+  Nat.choose (3*t) t * Nat.choose (2*t) t * t !^3 = (3*t)! := by
 -- proof
   have e1 : Nat.choose (3*t) t * (t ! * ((3*t) - t)!) = (3*t)! := by
     rw [← mul_assoc]; exact Nat.choose_mul_factorial_mul_factorial (by omega)
   have e2 : Nat.choose (2*t) t * (t ! * ((2*t) - t)!) = (2*t)! := by
     rw [← mul_assoc]; exact Nat.choose_mul_factorial_mul_factorial (by omega)
-  have h32 : (3*t) - t = 2*t := by omega
-  have h22 : (2*t) - t = t := by omega
+  have h32 : 3*t - t = 2*t := by omega
+  have h22 : 2*t - t = t := by omega
   rw [h32] at e1; rw [h22] at e2
-  calc Nat.choose (3*t) t * Nat.choose (2*t) t * (t !)^3
+  calc Nat.choose (3*t) t * Nat.choose (2*t) t * t !^3
       = Nat.choose (3*t) t * (t ! * (2*t)!) := by
         have : Nat.choose (2*t) t * (t ! * t !) = (2*t)! := e2
-        calc Nat.choose (3*t) t * Nat.choose (2*t) t * (t !)^3
+        calc Nat.choose (3*t) t * Nat.choose (2*t) t * t !^3
             = Nat.choose (3*t) t * (Nat.choose (2*t) t * (t ! * t !) * t !) := by ring
           _ = Nat.choose (3*t) t * ((2*t)! * t !) := by rw [this]
           _ = Nat.choose (3*t) t * (t ! * (2*t)!) := by ring
@@ -212,13 +212,13 @@ private lemma M34_key
     have h6 : 2*(3*t) = 6*t := by ring
     rw [h6] at h
     have hpow : (2:ℕ)^(6*t) = 2 * 2^(6*t-1) := by
-      conv_lhs => rw [show 6*t = (6*t-1)+1 by omega, pow_succ']
+      conv_lhs => rw [show 6*t = 6*t-1+1 by omega, pow_succ']
     omega
   have h2 : Nat.choose (3*t) t * Nat.choose (2*t) t ≤ 3^(3*t) := by
     have hmul := multinomial3_le t
     have heq := choose3_mul_choose2 t
-    have hpos : 0 < (t !)^3 := by positivity
-    have : Nat.choose (3*t) t * Nat.choose (2*t) t * (t !)^3 ≤ 3^(3*t) * (t !)^3 := by
+    have hpos : 0 < t !^3 := by positivity
+    have : Nat.choose (3*t) t * Nat.choose (2*t) t * t !^3 ≤ 3^(3*t) * t !^3 := by
       rw [heq]; exact hmul
     exact le_of_mul_le_mul_right this hpos
   have h3 : (2:ℕ)^(6*t) * 3^(3*t) = 432^t * 4^t := by
@@ -230,7 +230,7 @@ private lemma M34_key
   have hM := M34_eq_choose_mul t
   have hmain : 2 * M34 t * Nat.choose (2*t) t ≤ 432^t * (2*t+1) * Nat.choose (2*t) t := by
     calc 2 * M34 t * Nat.choose (2*t) t
-        = (2 * Nat.choose (6*t) (3*t)) * (Nat.choose (3*t) t * Nat.choose (2*t) t) := by
+        = 2 * Nat.choose (6*t) (3*t) * (Nat.choose (3*t) t * Nat.choose (2*t) t) := by
           rw [hM]; ring
       _ ≤ 2^(6*t) * 3^(3*t) := Nat.mul_le_mul h1 h2
       _ = 432^t * 4^t := h3
@@ -265,13 +265,13 @@ private lemma P34_step
     rw [show (34 : ℕ) ^ 5 = 45435424 by norm_num, show (10 : ℕ) ^ 5 = 100000 by norm_num]
     omega
   have eL : 10 ^ (5 * (t + 1) - 5) * 432 ^ (t + 1) * (2 * (t + 1) + 1) * (2 * t + 1)
-    = (10 ^ (5 * t - 5) * 432 ^ t * (2 * t + 1)) * (10 ^ 5 * 432 * (2 * t + 3)) := by
-    rw [show 5 * (t + 1) - 5 = (5 * t - 5) + 5 by omega, show 2 * (t + 1) + 1 = 2 * t + 3 by omega,
+    = 10 ^ (5 * t - 5) * 432 ^ t * (2 * t + 1) * (10 ^ 5 * 432 * (2 * t + 3)) := by
+    rw [show 5 * (t + 1) - 5 = 5 * t - 5 + 5 by omega, show 2 * (t + 1) + 1 = 2 * t + 3 by omega,
       pow_add, pow_succ]
     ring
   have eR : 2 * 34 ^ (5 * (t + 1) - 5) * (2 * t + 1)
-    = (2 * 34 ^ (5 * t - 5)) * (34 ^ 5 * (2 * t + 1)) := by
-    rw [show 5 * (t + 1) - 5 = (5 * t - 5) + 5 by omega, pow_add]
+    = 2 * 34 ^ (5 * t - 5) * (34 ^ 5 * (2 * t + 1)) := by
+    rw [show 5 * (t + 1) - 5 = 5 * t - 5 + 5 by omega, pow_add]
     ring
   apply le_of_mul_le_mul_right _ hpos
   rw [eL, eR]
@@ -358,7 +358,7 @@ private lemma div_add_div_add_div_le
   have h2 := Nat.div_mul_le_self b q
   have h3 := Nat.div_mul_le_self c q
   calc (a / q + b / q + c / q) * q
-    = (a/q)*q + (b/q)*q + (c/q)*q := by ring
+    = a/q*q + b/q*q + c/q*q := by ring
     _ ≤ a + b + c := by omega
 
 /--
@@ -524,10 +524,10 @@ private lemma vp_M34
         Nat.factorization_mul (show (3 * t)! ≠ 0 by positivity)
           (show (2 * t)! ≠ 0 by positivity), Finsupp.add_apply]
     omega
-  have hsub : ∑ j ∈ Finset.Ico 1 B, (((6 * t / p ^ j : ℕ) : ℤ))
-    - ∑ j ∈ Finset.Ico 1 B, (((3 * t / p ^ j : ℕ) : ℤ))
-    - ∑ j ∈ Finset.Ico 1 B, (((2 * t / p ^ j : ℕ) : ℤ))
-    - ∑ j ∈ Finset.Ico 1 B, (((t / p ^ j : ℕ) : ℤ))
+  have hsub : ∑ j ∈ Finset.Ico 1 B, ((6 * t / p ^ j : ℕ) : ℤ)
+    - ∑ j ∈ Finset.Ico 1 B, ((3 * t / p ^ j : ℕ) : ℤ)
+    - ∑ j ∈ Finset.Ico 1 B, ((2 * t / p ^ j : ℕ) : ℤ)
+    - ∑ j ∈ Finset.Ico 1 B, ((t / p ^ j : ℕ) : ℤ)
     = ∑ j ∈ Finset.Ico 1 B, ((((6 * t / p ^ j : ℕ) : ℤ) - ((3 * t / p ^ j : ℕ) : ℤ)
       - ((2 * t / p ^ j : ℕ) : ℤ) - ((t / p ^ j : ℕ) : ℤ))) := by
     rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
@@ -540,10 +540,10 @@ private lemma vp_M34
       = (((6 * t)!).factorization p : ℤ) := by exact_mod_cast hMnat
     rw [hsum6, hsum3, hsum2, hsumt] at hZ
     have hM2 : ((M34 t).factorization p : ℤ)
-      = ∑ j ∈ Finset.Ico 1 B, (((6 * t / p ^ j : ℕ) : ℤ))
-      - ∑ j ∈ Finset.Ico 1 B, (((3 * t / p ^ j : ℕ) : ℤ))
-      - ∑ j ∈ Finset.Ico 1 B, (((2 * t / p ^ j : ℕ) : ℤ))
-      - ∑ j ∈ Finset.Ico 1 B, (((t / p ^ j : ℕ) : ℤ)) := by linarith
+      = ∑ j ∈ Finset.Ico 1 B, ((6 * t / p ^ j : ℕ) : ℤ)
+      - ∑ j ∈ Finset.Ico 1 B, ((3 * t / p ^ j : ℕ) : ℤ)
+      - ∑ j ∈ Finset.Ico 1 B, ((2 * t / p ^ j : ℕ) : ℤ)
+      - ∑ j ∈ Finset.Ico 1 B, ((t / p ^ j : ℕ) : ℤ) := by linarith
     rw [hM2, hsub]
   have hnn : ∀ j ∈ Finset.Ico 1 B, (0 : ℤ) ≤ ((((6 * t / p ^ j : ℕ) : ℤ)
     - ((3 * t / p ^ j : ℕ) : ℤ) - ((2 * t / p ^ j : ℕ) : ℤ) - ((t / p ^ j : ℕ) : ℤ))) := by
@@ -617,7 +617,9 @@ private lemma theta34_base :
 -- imply
   ∀ m : ℕ, m < 133 → 10^m * primorial m ≤ 34^m := by
 -- proof
-  sorry
+  set_option exponentiation.threshold 4096 in
+  set_option maxRecDepth 1000000 in
+  decide
 private lemma theta34_nat
   (m : ℕ) :
 -- imply
@@ -641,23 +643,23 @@ private lemma theta34_nat
       have hM := M34_bound t ht23
       have hgap : 5*t-5 ≤ m-t := by omega
       have h10M : 10^(m-t) * M34 t ≤ 34^(m-t) := by
-        have e1 : m - t = (5*t-5) + (m-t-(5*t-5)) := by omega
+        have e1 : m - t = 5*t-5 + (m-t-(5*t-5)) := by omega
         rw [e1, pow_add, pow_add]
         have h10 : (10:ℕ)^(m-t-(5*t-5)) ≤ 34^(m-t-(5*t-5)) :=
           Nat.pow_le_pow_left (by norm_num) _
         calc 10^(5*t-5) * 10^(m-t-(5*t-5)) * M34 t
-          = (10^(5*t-5) * M34 t) * 10^(m-t-(5*t-5)) := by ring
+          = 10^(5*t-5) * M34 t * 10^(m-t-(5*t-5)) := by ring
           _ ≤ 34^(5*t-5) * 34^(m-t-(5*t-5)) := Nat.mul_le_mul hM h10
       have e2 : m = t + (m-t) := by omega
       calc 10^m * primorial m
-          = (10^t * 10^(m-t)) * primorial m := by
+          = 10^t * 10^(m-t) * primorial m := by
             have hexp : (10:ℕ)^m = 10^t * 10^(m-t) := by
               conv_lhs => rw [show m = t + (m - t) by omega]
               rw [pow_add]
             rw [hexp]
-        _ ≤ (10^t * 10^(m-t)) * (primorial t * M34 t) := by
+        _ ≤ 10^t * 10^(m-t) * (primorial t * M34 t) := by
           apply mul_le_mul_of_nonneg_left hle (by positivity)
-        _ = (10^t * primorial t) * (10^(m-t) * M34 t) := by ring
+        _ = 10^t * primorial t * (10^(m-t) * M34 t) := by ring
         _ ≤ 34^t * 34^(m-t) := Nat.mul_le_mul hIH h10M
         _ = 34^m := by rw [← pow_add, show t + (m - t) = m by omega]
 
@@ -673,18 +675,18 @@ private lemma theta34_real
   (primorial ⌊x⌋₊ : ℝ) ≤ (3.4 : ℝ)^x := by
 -- proof
   have hnat := theta34_nat ⌊x⌋₊
-  have hR : (10:ℝ)^((⌊x⌋₊ : ℕ)) * (primorial ⌊x⌋₊ : ℝ) ≤ (34:ℝ)^((⌊x⌋₊ : ℕ)) := by
+  have hR : (10:ℝ)^(⌊x⌋₊ : ℕ) * (primorial ⌊x⌋₊ : ℝ) ≤ (34:ℝ)^(⌊x⌋₊ : ℕ) := by
     exact_mod_cast hnat
-  have h10 : (0:ℝ) < (10:ℝ)^((⌊x⌋₊ : ℕ)) := by positivity
-  have hcast : (primorial ⌊x⌋₊ : ℝ) ≤ ((34:ℝ)/10)^((⌊x⌋₊ : ℕ)) := by
+  have h10 : (0:ℝ) < (10:ℝ)^(⌊x⌋₊ : ℕ) := by positivity
+  have hcast : (primorial ⌊x⌋₊ : ℝ) ≤ ((34:ℝ)/10)^(⌊x⌋₊ : ℕ) := by
     rw [div_pow]
     rw [le_div_iff₀ h10]
     linarith [hR]
   have h34 : ((34:ℝ)/10) = 3.4 := by norm_num
   rw [h34] at hcast
   have hle : ((⌊x⌋₊ : ℕ):ℝ) ≤ x := Nat.floor_le hx
-  calc (primorial ⌊x⌋₊ : ℝ) ≤ (3.4:ℝ)^((⌊x⌋₊ : ℕ)) := hcast
-    _ = (3.4:ℝ)^(((⌊x⌋₊ : ℕ):ℝ)) := (Real.rpow_natCast _ _).symm
+  calc (primorial ⌊x⌋₊ : ℝ) ≤ (3.4:ℝ)^(⌊x⌋₊ : ℕ) := hcast
+    _ = (3.4:ℝ)^((⌊x⌋₊ : ℕ):ℝ) := (Real.rpow_natCast _ _).symm
     _ ≤ (3.4:ℝ)^x := Real.rpow_le_rpow_of_exponent_le (by norm_num) hle
 
 /--
@@ -735,17 +737,17 @@ private lemma lt_exp_of_pow_lt
   a < Real.exp ((m : ℝ) / n) := by
 -- proof
   have hnn : (n : ℝ) ≠ 0 := by exact_mod_cast hn
-  have e1 : (Real.exp ((m : ℝ) / n)) ^ n = Real.exp (m : ℝ) := by
+  have e1 : Real.exp ((m : ℝ) / n) ^ n = Real.exp (m : ℝ) := by
     rw [← Real.exp_nat_mul]
     congr 1
     field_simp
-  have e2 : Real.exp (m : ℝ) = (Real.exp 1) ^ m := by
+  have e2 : Real.exp (m : ℝ) = Real.exp 1 ^ m := by
     rw [← Real.exp_nat_mul]
     congr 1
     ring
-  have hpow : c ^ m < (Real.exp 1) ^ m :=
+  have hpow : c ^ m < Real.exp 1 ^ m :=
     pow_lt_pow_left₀ hc hc0 hm
-  have h1 : a ^ n < (Real.exp ((m : ℝ) / n)) ^ n := by
+  have h1 : a ^ n < Real.exp ((m : ℝ) / n) ^ n := by
     rw [e1, e2]
     linarith
   exact (pow_lt_pow_iff_left₀ ha (le_of_lt (Real.exp_pos _)) hn).mp h1
@@ -768,17 +770,17 @@ private lemma exp_lt_of_pow_lt
   Real.exp ((m : ℝ) / n) < a := by
 -- proof
   have hnn : (n : ℝ) ≠ 0 := by exact_mod_cast hn
-  have e1 : (Real.exp ((m : ℝ) / n)) ^ n = Real.exp (m : ℝ) := by
+  have e1 : Real.exp ((m : ℝ) / n) ^ n = Real.exp (m : ℝ) := by
     rw [← Real.exp_nat_mul]
     congr 1
     field_simp
-  have e2 : Real.exp (m : ℝ) = (Real.exp 1) ^ m := by
+  have e2 : Real.exp (m : ℝ) = Real.exp 1 ^ m := by
     rw [← Real.exp_nat_mul]
     congr 1
     ring
-  have hpow : (Real.exp 1) ^ m < c ^ m :=
+  have hpow : Real.exp 1 ^ m < c ^ m :=
     pow_lt_pow_left₀ hc (le_of_lt (Real.exp_pos 1)) hm
-  have h1 : (Real.exp ((m : ℝ) / n)) ^ n < a ^ n := by
+  have h1 : Real.exp ((m : ℝ) / n) ^ n < a ^ n := by
     rw [e1, e2]
     linarith
   exact (pow_lt_pow_iff_left₀ ha0 ha hn).mp h1
@@ -1056,7 +1058,7 @@ private lemma log_div_sqrt_decay
   rw [hsq, Real.log_mul (ne_of_gt ha) (ne_of_gt ht0)]
   have hsa : 0 < Real.sqrt a := Real.sqrt_pos.mpr ha
   have hst : 1 < Real.sqrt t := by
-    have htsq : (Real.sqrt t)^2 = t := Real.sq_sqrt (le_of_lt ht0)
+    have htsq : Real.sqrt t^2 = t := Real.sq_sqrt (le_of_lt ht0)
     nlinarith [Real.sqrt_nonneg t, ht, htsq, sq_nonneg (Real.sqrt t)]
   have hlogt : Real.log t < 2 * (Real.sqrt t - 1) := by
     have h1 : Real.log (Real.sqrt t) < Real.sqrt t - 1 :=
@@ -1073,8 +1075,8 @@ private lemma log_div_sqrt_decay
   have hY : (0:ℝ) < Real.sqrt a * Real.sqrt t :=
     mul_pos hsa (Real.sqrt_pos.mpr ht0)
   rw [div_lt_iff₀ hY,
-    show (Real.log a/Real.sqrt a)*(Real.sqrt a*Real.sqrt t)
-      = (Real.log a*(Real.sqrt a*Real.sqrt t))/Real.sqrt a by ring,
+    show Real.log a/Real.sqrt a*(Real.sqrt a*Real.sqrt t)
+      = Real.log a*(Real.sqrt a*Real.sqrt t)/Real.sqrt a by ring,
     lt_div_iff₀ hsa]
   calc (Real.log a + Real.log t) * Real.sqrt a
       < (Real.log a + Real.log a * (Real.sqrt t - 1)) * Real.sqrt a := by
@@ -1116,7 +1118,7 @@ private lemma log_le_sqrt06
       exact le_of_lt (log_div_sqrt_decay (by norm_num) h1 hla7)
   have hsqrt7 : (3162 : ℝ) < Real.sqrt (10 ^ 7 : ℝ) := by
     have h1 : (3162 : ℝ) ^ 2 < (10 ^ 7 : ℝ) := by norm_num
-    have h2 : (Real.sqrt (10 ^ 7 : ℝ)) ^ 2 = (10 ^ 7 : ℝ) :=
+    have h2 : Real.sqrt (10 ^ 7 : ℝ) ^ 2 = (10 ^ 7 : ℝ) :=
       Real.sq_sqrt (by norm_num)
     nlinarith [h1, h2, Real.sqrt_nonneg (10 ^ 7 : ℝ),
       sq_nonneg (Real.sqrt (10 ^ 7 : ℝ) - 3162)]
@@ -1166,8 +1168,8 @@ private lemma gap_pos
   have h48 : 48*Real.log ((2100:ℝ)*n) ≤ 48*(0.006*Real.sqrt ((2100:ℝ)*n)) :=
     mul_le_mul_of_nonneg_left hlog (by norm_num)
   have h2100 : Real.sqrt (2100:ℝ) < 45.83 := by
-    have h1 : (2100:ℝ) < (45.83)^2 := by norm_num
-    have h2 : (Real.sqrt (2100:ℝ))^2 = (2100:ℝ) := Real.sq_sqrt (by norm_num)
+    have h1 : (2100:ℝ) < 45.83^2 := by norm_num
+    have h2 : Real.sqrt (2100:ℝ)^2 = (2100:ℝ) := Real.sq_sqrt (by norm_num)
     nlinarith [h1, h2, Real.sqrt_nonneg (2100:ℝ),
       sq_nonneg (Real.sqrt (2100:ℝ) - 45.83)]
   have hsqrtmul : Real.sqrt ((2100:ℝ)*(n:ℝ)) = Real.sqrt 2100 * Real.sqrt n :=
@@ -1181,8 +1183,8 @@ private lemma gap_pos
     have h3 : (69:ℝ)^2 = ((69^2:ℕ):ℝ) := by norm_num
     linarith [h2, h3]
   have ht0 : (0:ℝ) ≤ Real.sqrt (n:ℝ) := Real.sqrt_nonneg _
-  have htsq : (Real.sqrt (n:ℝ))^2 = (n:ℝ) := Real.sq_sqrt (by positivity)
-  have hnsq : (69:ℝ)*Real.sqrt (n:ℝ) ≤ (Real.sqrt (n:ℝ))^2 := by
+  have htsq : Real.sqrt (n:ℝ)^2 = (n:ℝ) := Real.sq_sqrt (by positivity)
+  have hnsq : (69:ℝ)*Real.sqrt (n:ℝ) ≤ Real.sqrt (n:ℝ)^2 := by
     have h := mul_le_mul_of_nonneg_right hn_sq ht0
     nlinarith [h]
   have hXsqrt : Real.sqrt ((2100:ℝ)*(n:ℝ)) ≤ 45.83 * Real.sqrt (n:ℝ) := by
@@ -1193,4 +1195,4 @@ private lemma gap_pos
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2027-01-01

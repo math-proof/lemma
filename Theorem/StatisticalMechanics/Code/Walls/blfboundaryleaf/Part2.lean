@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.blfboundaryleaf
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bof2leafcount.Part2
 public import Def.StatisticalMechanics.Code.Walls.blfboundaryleaf

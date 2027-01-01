@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.SimonLiebFull.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.SimonLiebFull
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part10
 public import Theorem.StatisticalMechanics.Code.Sharpness.CurrentRep.Part5

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part91
+import all Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part5
 public import Theorem.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.MinimalPeriodLoop.Part2
 public import Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part3
@@ -50,9 +54,9 @@ theorem rlc_outerExit_traceContactsCutOffRelaxedBadEdges_of_straddles
     rlc_reflectedOpenDualCycle_contacts_both_of_straddles
       q gamma gamma' hright hleft
   have hqSupport : q.support = List.map rlc_dualReflect c.support := by
-    simp [q, c, rlc_outerExitReflectedOpenLoop,
-      rlc_dualReflectOpenWalk, SimpleGraph.Walk.support_map,
-      SimpleGraph.Walk.support_mapLe_eq_support, rlc_dualReflectOpenHom]
+    unfold q rlc_outerExitReflectedOpenLoop rlc_dualReflectOpenWalk
+    erw [SimpleGraph.Walk.support_map, SimpleGraph.Walk.support_mapLe_eq_support]
+    try rfl
   rw [hqSupport] at hxrQ hyrQ
   obtain ⟨x, hx, hxr⟩ := List.mem_map.mp hxrQ
   obtain ⟨y, hy, hyr⟩ := List.mem_map.mp hyrQ

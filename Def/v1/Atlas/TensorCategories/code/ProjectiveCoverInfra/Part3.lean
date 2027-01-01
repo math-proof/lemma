@@ -85,10 +85,10 @@ section Augmentation
 
 variable {P S : C}
 
-/-- For an endomorphism `a : End P`, the scalar `c` such that `a ≫ π = c • π`. -/
+/-- For an endomorphism `a : End P`, the scalar `c` such that `a.asHom ≫ π = c • π`. -/
 def precompScalar (hdim : Module.finrank 𝕜 (P ⟶ S) = 1)
     (π : P ⟶ S) (hπ : π ≠ 0) (a : End P) : 𝕜 :=
-  homScalar 𝕜 hdim π hπ (a ≫ π)
+  homScalar 𝕜 hdim π hπ (a.asHom ≫ π)
 
 end Augmentation
 end ProjectiveCoverInfra

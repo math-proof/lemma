@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part2
@@ -28,20 +30,26 @@ variable {V I : Type*} [Fintype V] [DecidableEq V]
 @[simp] theorem lpReplicaCurrentEdgeOrbitCoordEquiv_symm_fixed
     (G : SimpleGraph V) (sites : I -> V)
     (e : ↑(lpReplicaCurrentEdgeOrbitFixed G sites)) :
-    (lpReplicaCurrentEdgeOrbitCoordEquiv G sites).symm (Sum.inl e) = e.1 := rfl
+    (lpReplicaCurrentEdgeOrbitCoordEquiv G sites).symm (Sum.inl e) = e.1 := by
+  unfold lpReplicaCurrentEdgeOrbitCoordEquiv
+  rfl
 
 @[simp] theorem lpReplicaCurrentEdgeOrbitCoordEquiv_symm_strict
     (G : SimpleGraph V) (sites : I -> V)
     (e : ↑(lpReplicaCurrentEdgeOrbitStrictReps G sites)) :
     (lpReplicaCurrentEdgeOrbitCoordEquiv G sites).symm
-        (Sum.inr (Sum.inl e)) = e.1 := rfl
+        (Sum.inr (Sum.inl e)) = e.1 := by
+  unfold lpReplicaCurrentEdgeOrbitCoordEquiv
+  rfl
 
 @[simp] theorem lpReplicaCurrentEdgeOrbitCoordEquiv_symm_reflectStrict
     (G : SimpleGraph V) (sites : I -> V)
     (e : ↑(lpReplicaCurrentEdgeOrbitStrictReps G sites)) :
     (lpReplicaCurrentEdgeOrbitCoordEquiv G sites).symm
         (Sum.inr (Sum.inr e)) =
-      lpReplicaCurrentEdgeReflect G sites e.1 := rfl
+      lpReplicaCurrentEdgeReflect G sites e.1 := by
+  unfold lpReplicaCurrentEdgeOrbitCoordEquiv
+  rfl
 
 
 theorem lpReplicaProfile_eq_half_of_fixed

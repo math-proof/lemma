@@ -4,7 +4,7 @@ public import Theorem.FC.Green25_upper_solution.Part6
 open Asymptotics Filter Finset
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/FC/Green25_upper_solution.lean -/
 /-

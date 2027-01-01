@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.MathlibExtTest.NumberTheory.Cyclotomic.CubicResidueSymbol.Part3
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
+import Def.NumberTheory.Cyclotomic.CubicResidueSymbol
+import Theorem.Nat.Cyclotomic.CubicResidueSymbol
+import Def.MetaMathlibExtTest.RingOfIntegersCyclotomicField3Rat
 open MetaMathlibExtTest
 open MetaMathlibExt Ideal NumberField
 

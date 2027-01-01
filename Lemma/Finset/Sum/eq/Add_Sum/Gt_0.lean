@@ -1,4 +1,4 @@
-import Syntax.Tactic.Denote
+import Syntax.Elab.Tactic.Denote
 import Theorem.Data.Set.Sets
 import Lemma.Nat.EqAddSub.of.Ge
 import Lemma.Nat.Add.is.Eq

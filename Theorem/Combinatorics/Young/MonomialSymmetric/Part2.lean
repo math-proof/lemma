@@ -3,7 +3,9 @@ public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Lemma.PowerSeries.LaurentSeries.LaurentSeries
 public import Lemma.Nat.NPartition
-public import Abbrev.Combinatorics.Young.MonomialSymmetric.Part2
+public import Theorem.Combinatorics.Young.MonomialSymmetric
+public import Abbrev.NPartition.NPartition.LeCardParts.Partition
+public import Abbrev.NPartition.PartitionSize
 open scoped Polynomial
 open MvPolynomial Finset Equiv
 

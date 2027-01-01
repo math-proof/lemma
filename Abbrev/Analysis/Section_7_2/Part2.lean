@@ -27,6 +27,6 @@ namespace Chapter7
 open BigOperators
 
 /-- Definition 7.2.2 (Convergence of series) -/
-noncomputable abbrev Series.partial (s : Series) (N:ℤ) : ℝ := ∑ n ∈ Finset.Icc s.m N, s.seq n
+noncomputable abbrev Series.«partial» (s : Series) (N:ℤ) : ℝ := ∑ n ∈ Finset.Icc s.m N, s.seq n
 
 end Chapter7

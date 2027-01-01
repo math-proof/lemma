@@ -124,7 +124,7 @@ private lemma main
 -- imply
   let K' : ℝ ^ (n × n × d_z) := ([i : n] [j : n] «w^K»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)).toTorch
   let V' : ℝ ^ (n × n × d_z) := ([i : n] [j : n] «w^V»[(((k : ℤ) + clip ((j : ℤ) - i) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)).toTorch
-  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((Kᵀ : Torch.Tensor ℝ [d_z, n]) : ℝ ^ (n × d_z × n)) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + (([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ ((((V : ℝ* ^ (n × d_z)) : Torch.Tensor ℝ* [n, d_z]) : ℝ* ^ (n × n × d_z)) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((Kᵀ : Torch.Tensor ℝ [d_z, n]) : ℝ ^ (n × d_z × n)) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) - (((𝟙[n, n] : ℝ* ^ (n × n)) - ([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ ((((V : ℝ* ^ (n × d_z)) : Torch.Tensor ℝ* [n, d_z]) : ℝ* ^ (n × n × d_z)) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((([j < m] K[d[j]] : ℝ ^ (m × d_z))ᵀ : Torch.Tensor ℝ [d_z, m]) : ℝ ^ (n × d_z × m)) + ((([j : m] K'.toNDArray[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) : ℝ ^ (n × d_z × m))) : Fin n → ℝ ^ (1 × m))[:, 0] : ℝ ^ (n × m)).softmax[:, _] : ℝ ^ (n × 1 × m)) ⬝ (((([j < m] V[d[j]] : ℝ ^ (m × d_z)) : Torch.Tensor ℝ [m, d_z]) : ℝ ^ (n × m × d_z)) + ((([j : m] V'.toNDArray[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) : ℝ ^ (n × m × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) := by
 -- proof
   intro K' V'
@@ -143,15 +143,7 @@ private lemma main
     funext i
     ext j k
     exact (gather_entries V' d i j k).2
-  have hbr (M : ℝ* ^ (n × n)) :
-    (M + (([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
-      (M - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n))) * ∞) := by
-    ext i j
-    change M i j + (([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
-      M i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n))) i j * ∞
-    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
-    ring
-  rw [hΞ, hbr, hK, hV]
+  rw [hΞ, hK, hV]
   erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
   erw [Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get]
   simp only [Dot.eq.Fun_MulGetS]
@@ -180,7 +172,7 @@ private lemma indexed
 -- imply
   let K' : ℝ ^ (n × n × d_z) := ([i : n] [j : n] «w^K»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)).toTorch
   let V' : ℝ ^ (n × n × d_z) := ([i : n] [j : n] «w^V»[(((k : ℤ) + clip (r[j] - r[i]) (-k) k : ℤ) : ℕ)]'(Add_Clip_Neg.lt.AddMul2_1 k _)).toTorch
-  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((Kᵀ : Torch.Tensor ℝ [d_z, n]) : ℝ ^ (n × d_z × n)) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) + (([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ ((((V : ℝ* ^ (n × d_z)) : Torch.Tensor ℝ* [n, d_z]) : ℝ* ^ (n × n × d_z)) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
+  ((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((Kᵀ : Torch.Tensor ℝ [d_z, n]) : ℝ ^ (n × d_z × n)) + ((K' : Fin n → ℝ ^ (n × d_z))ᵀ : ℝ ^ (n × d_z × n))) : Fin n → ℝ ^ (1 × n))[:, 0] : ℝ* ^ (n × n)) - (((𝟙[n, n] : ℝ* ^ (n × n)) - ([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)))) * ∞).softmax[:, _] : ℝ* ^ (n × 1 × n)) ⬝ ((((V : ℝ* ^ (n × d_z)) : Torch.Tensor ℝ* [n, d_z]) : ℝ* ^ (n × n × d_z)) + (((V' : Fin n → ℝ ^ (n × d_z)) : Fin n → ℝ* ^ (n × d_z)) : ℝ* ^ (n × n × d_z))) : Fin n → ℝ* ^ (1 × d_z))[:, 0] ≈
     (↑((((((Q[:, _] : ℝ ^ (n × 1 × d_z)) ⬝ (((([j < m] K[d[j]] : ℝ ^ (m × d_z))ᵀ : Torch.Tensor ℝ [d_z, m]) : ℝ ^ (n × d_z × m)) + ((([j : m] K'.toNDArray[:, d[j]]).permute 0 2 : Fin n → ℝ ^ (d_z × m)) : ℝ ^ (n × d_z × m))) : Fin n → ℝ ^ (1 × m))[:, 0] : ℝ ^ (n × m)).softmax[:, _] : ℝ ^ (n × 1 × m)) ⬝ (((([j < m] V[d[j]] : ℝ ^ (m × d_z)) : Torch.Tensor ℝ [m, d_z]) : ℝ ^ (n × m × d_z)) + ((([j : m] V'.toNDArray[:, d[j]]).permute 0 1 : Fin n → ℝ ^ (m × d_z)) : ℝ ^ (n × m × d_z))) : Fin n → ℝ ^ (1 × d_z))[:, 0] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) := by
 -- proof
   intro K' V'
@@ -199,15 +191,7 @@ private lemma indexed
     funext i
     ext j k
     exact (gather_entries V' d i j k).2
-  have hbr (M : ℝ* ^ (n × n)) :
-    (M + (([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
-      (M - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n))) * ∞) := by
-    ext i j
-    change M i j + (([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
-      M i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n))) i j * ∞
-    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
-    ring
-  rw [hΞ, hbr, hK, hV]
+  rw [hΞ, hK, hV]
   erw [Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get, Add.eq.Fun_Add_Get]
   erw [Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get, Get_Slice.eq.Fun_OfFun_Get]
   simp only [Dot.eq.Fun_MulGetS]

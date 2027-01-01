@@ -1,6 +1,8 @@
 module
 public import Mathlib
-public import Abbrev.Analysis.Section_9_3.Part2
+public import Mathlib.Data.Real.Sign
+public import Theorem.Analysis.Section_9_1.Part3
+public import Theorem.Analysis.Section_9_3
 public import Theorem.Analysis.Section_9_4.Part2
 public import Theorem.Analysis.Section_10_1.Part2
 open Chapter9
@@ -32,7 +34,8 @@ theorem _root_.HasDerivWithinAt.of_inverse {X Y: Set ℝ} {f: ℝ → ℝ} {g:�
   g'y₀ * f'x₀ = 1 := by
   -- This proof is written to follow the structure of the original text.
   have h1 : HasDerivWithinAt id (g'y₀ * f'x₀) X x₀ := by
-    apply (hf.of_comp hfx₀ hfXY _).congr _ (hgf _ hx₀).symm <;> grind
+    exact (hg.comp_of_eq x₀ hf (fun _ hx => hfXY _ hx) hfx₀.symm).congr
+      (fun x hx => (hgf x hx).symm) (hgf x₀ hx₀).symm
   observe h2 : HasDerivWithinAt id 1 X x₀
   solve_by_elim [derivative_unique]
 

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWRayTransport.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterStraddle
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part91
 public import Def.StatisticalMechanics.Code.Universality.RSWOuterStraddle.Part2
 public import Def.StatisticalMechanics.Code.Universality.RSWRayTransport.Part4
 open Function MeasureTheory Set
@@ -95,9 +99,9 @@ theorem rlc_outerExitGoodContactPair_of_endpointSides
     rlc_reflectedOpenDualCycle_contacts_both_of_straddles
       q gamma gamma' hright hleft
   have hqSupport : q.support = List.map rlc_dualReflect c.support := by
-    simp [q, c, rlc_outerExitReflectedOpenLoop,
-      rlc_dualReflectOpenWalk, SimpleGraph.Walk.support_map,
-      SimpleGraph.Walk.support_mapLe_eq_support, rlc_dualReflectOpenHom]
+    unfold q rlc_outerExitReflectedOpenLoop rlc_dualReflectOpenWalk
+    erw [SimpleGraph.Walk.support_map, SimpleGraph.Walk.support_mapLe_eq_support]
+    rfl
   rw [hqSupport] at hxrQ hyrQ
   obtain ⟨x, hx, hxr⟩ := List.mem_map.mp hxrQ
   obtain ⟨y, hy, hyr⟩ := List.mem_map.mp hyrQ

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredLoopPairing.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredLoopPairing.Part12
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTorusBridge
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredLoopPairing.Part12

@@ -197,6 +197,19 @@ export class LeanProperty extends LeanBinary {
         return false;
     }
 
+    // Qualified Real.log uses the ordinary dotted-name renderer.
+    get isLogOperator() {
+        return this.fieldName === 'log' && this.lhs instanceof L.LeanToken &&
+            ['Complex', 'Hyperreal', 'Log', 'Sin', 'Cos', 'Tan', 'Cot', 'Arctan'].includes(this.lhs.text);
+    }
+
+    logReceiver() {
+        const arg = this.lhs;
+        if (arg instanceof L.LeanParenthesis && arg.isLatexArgAscription())
+            return L.LeanParenthesis.peelNestedTermAscription(arg.latexContentArg().lhs);
+        return L.LeanParenthesis.peelLatex(arg);
+    }
+
     get isElementwiseExp() {
         return this.fieldName === 'exp' &&
             !(this.lhs instanceof L.LeanToken && ['Real', 'Complex', 'Exp'].includes(this.lhs.text));
@@ -226,30 +239,10 @@ export class LeanProperty extends LeanBinary {
                         return [base.toLatex(syntax)];
                     }
                     break;
-                case 'log': {
-                    // `Real.log` / `Log.log` are namespace calls;
-                    // `x.log` is the method form. The log argument is always
-                    // grouped, so a multiline or compound receiver cannot escape
-                    // the function's scope.
-                    if (lhs instanceof L.LeanToken) {
-                        switch (lhs.text) {
-                            case 'Real':
-                            case 'Complex':
-                            case 'Hyperreal':
-                            case 'Log':
-                                return [];
-                        }
-                    }
-                    // `Matrix.log` is a namespace call, not the method `A.log`.
-                    if (LeanProperty.isNamespace(lhs))
-                        break;
-                    let arg = this.lhs;
-                    if (arg instanceof L.LeanParenthesis && arg.isLatexArgAscription())
-                        arg = L.LeanParenthesis.peelNestedTermAscription(arg.latexContentArg().lhs);
-                    else
-                        arg = L.LeanParenthesis.peelLatex(arg);
-                    return [arg.toLatex(syntax)];
-                }
+                case 'log':
+                    if (this.isLogOperator) return [];
+                    if (LeanProperty.isNamespace(lhs)) break;
+                    return [this.logReceiver().toLatex(syntax)];
                 case 'cos':
                 case 'sin':
                 case 'tan':
@@ -353,22 +346,12 @@ export class LeanProperty extends LeanBinary {
                 case 'arg':
                     if (!LeanProperty.isNamespace(lhs)) return '\\arg {%s}';
                     break;
-                case 'log': {
-                    // Namespace calls drop the qualifier; the method form keeps
-                    // an explicit group around the complete receiver.
-                    if (lhs instanceof L.LeanToken) {
-                        switch (lhs.text) {
-                            case 'Real':
-                            case 'Complex':
-                            case 'Hyperreal':
-                            case 'Log':
-                                return '\\log';
-                        }
-                    }
-                    if (LeanProperty.isNamespace(lhs))
-                        break;
-                    return '\\log\\left({%s}\\right)';
-                }
+                case 'log':
+                    if (this.isLogOperator) return '\\log';
+                    if (LeanProperty.isNamespace(lhs)) break;
+                    return this.logReceiver() instanceof L.LeanToken
+                        ? '\\log {%s}'
+                        : '\\log\\left({%s}\\right)';
                 case 'cos':
                 case 'sin':
                 case 'tan':

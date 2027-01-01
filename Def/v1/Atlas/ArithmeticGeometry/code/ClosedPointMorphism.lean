@@ -13,6 +13,7 @@ module
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part11
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Divisors
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.ClosedPointMorphism
+public import Abbrev.Type.Type.Type
 
 @[expose] public section
 

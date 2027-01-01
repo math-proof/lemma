@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part3
@@ -24,7 +26,8 @@ noncomputable section
     (decorated : SixVertexMarkedDecoratedPair T left right 0) :
     sixVertexLoopDecoratedPairTotalC
         (sixVertexMarkedDecoratedPairZeroEquivLoop T left right decorated) =
-      sixVertexMarkedDecoratedPairTotalC decorated :=
+      sixVertexMarkedDecoratedPairTotalC decorated := by
+  unfold sixVertexLoopDecoratedPairTotalC sixVertexMarkedDecoratedPairTotalC
   rfl
 
 

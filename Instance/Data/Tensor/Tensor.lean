@@ -42,7 +42,8 @@ public import Def.Tensor.Tensor_Set.Nat.FinLength
 public import Notation.Data.Tensor.Permute
 public import Def.Tensor.Type
 public import Def.Tensor_Cons_Cons.Tensor_Cons_ConsAdd.Tensor_Cons_Cons
-public import Def.Data.Tensor.VStack
+public import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
+public import Def.Tensor_Cons.Tensor_ConsAdd.Tensor_Cons
 public import Lemma.Bool.HEq.All_HEq
 public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Lemma.Nat.LtAddS.is.Lt

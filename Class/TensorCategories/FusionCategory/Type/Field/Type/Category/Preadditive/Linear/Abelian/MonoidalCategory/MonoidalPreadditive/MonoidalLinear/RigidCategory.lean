@@ -10,7 +10,13 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.CategoryTheory.Subobject.Lattice
-public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part2
+public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef
+public import Class.TensorCategories.MultitensorCategory.Type.Field.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear.RigidCategory
+public import Class.TensorCategories.TensorCategory.Type.Field.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear.RigidCategory
+public import Abbrev.TensorCategories.Prop.Type.Type.Definition_1_13_3_MultiringCategory
+public import Abbrev.TensorCategories.Prop.Type.Type.Definition_1_13_3_RingCategory
+public import Abbrev.TensorCategories.Prop.Type.Type.def_1_13_3_multiring_category
+public import Abbrev.TensorCategories.Prop.Type.Type.def_1_13_3_ring_category
 public import Class.TensorCategories.IsSemisimpleCategory.Type.Category.Preadditive.HasZeroMorphisms
 public import Class.TensorCategories.HasFinitelyManySimples.Type.Category.HasZeroMorphisms
 public import Class.TensorCategories.MultifusionCategory.Type.Field.Type.Category.Preadditive.Linear.Abelian.MonoidalCategory.MonoidalPreadditive.MonoidalLinear.RigidCategory

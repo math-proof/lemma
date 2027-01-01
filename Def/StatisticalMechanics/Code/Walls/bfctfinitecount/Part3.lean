@@ -23,6 +23,6 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Walls
 
-def bfct_star : SimpleGraph (Fin 4) := SimpleGraph.fromEdgeSet {s(0, 1), s(0, 2), s(0, 3)}
+@[expose] def bfct_star : SimpleGraph (Fin 4) := SimpleGraph.fromEdgeSet {s(0, 1), s(0, 2), s(0, 3)}
 
 end StatMech.Walls

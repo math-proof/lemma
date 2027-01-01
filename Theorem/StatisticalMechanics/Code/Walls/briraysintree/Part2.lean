@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.briraysintree
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bcaconcreteclose
 public import Theorem.StatisticalMechanics.Code.Walls.bararmray

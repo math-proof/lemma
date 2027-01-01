@@ -3,7 +3,9 @@ module
 public import Mathlib
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
 public import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory
-public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
+public import Mathlib.CategoryTheory.Monoidal.Category
+public import Structure.v1.Atlas.TensorCategories.code.ModuleCategory.Part2
+public import Abbrev.CategoryTheory.TypeMax.Definition_2_2_1
 public import Abbrev.v1.Atlas.TensorCategories.code.FiniteAbelianCategoryDef
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic

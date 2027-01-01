@@ -2,7 +2,9 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
 import Class.v1.Atlas.TensorCategories.code.ExactModuleCategory
-import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
+import Mathlib.CategoryTheory.Monoidal.Category
+import Structure.v1.Atlas.TensorCategories.code.ModuleCategory.Part2
+import Abbrev.CategoryTheory.TypeMax.Definition_2_2_1
 import Abbrev.v1.Atlas.TensorCategories.code.FiniteAbelianCategoryDef
 import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 import Mathlib.CategoryTheory.Preadditive.Injective.Basic

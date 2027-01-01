@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part91
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part97
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part77
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part88
+import all Def.StatisticalMechanics.Code.Universality.RSWContactFreeSourceArc
+import all Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part6
 public import Def.StatisticalMechanics.Code.Universality.RSWContactFreeSourceArc
 open Function MeasureTheory Set
@@ -155,8 +161,7 @@ theorem rlc_dualReflectOpenWalk_edge_not_mem_of_edge_not_mem
     simpa only [SimpleGraph.Walk.edges_mapLe_eq_edges] using he0
   have hmap : Sym2.map (rlc_dualReflectOpenHom eta) e0 =
       rlc_dualReflectEdge e0 := by
-    induction e0 using Sym2.inductionOn with
-    | _ f g => rfl
+    exact (sym2Congr_apply rlc_dualReflect e0).symm
   have heq' : rlc_dualReflectEdge e0 = rlc_dualReflectEdge e := by
     rw [← hmap]
     exact heq

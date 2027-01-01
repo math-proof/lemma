@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWContactFreeAxisBridge
+import all Def.StatisticalMechanics.Code.Universality.RSWContactFreeAxisBridge.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWWindingSideObstruction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
 public import Def.StatisticalMechanics.Code.Universality.RSWContactFreeAxisBridge.Part2
 open Function MeasureTheory Set

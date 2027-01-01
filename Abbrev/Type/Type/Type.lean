@@ -12,3 +12,6 @@ in the fraction field `K`. -/
 abbrev FractionalOIdeal (R : Type*) [CommRing R] [IsDomain R] (K : Type*) [Field K]
     [Algebra R K] [IsFractionRing R K] :=
   FractionalIdeal R⁰ K
+
+abbrev ClosedPoint (G : Type*) (C : Type*) [Group G] [MulAction G C] :=
+  MulAction.orbitRel.Quotient G C

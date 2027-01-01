@@ -62,6 +62,7 @@ public import Instance.FiniteTensorCategory.Type.FGModuleCat
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FittingLemmaLocalEnd
 public import Class.v1.Atlas.TensorCategories.code.FittingLemmaLocalEnd
+public import Instance.HasProjectiveCoversOfSimples.Type
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneConcreteBondProgram.Part3
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part13
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneConcreteBondProgram.Part3
 open SimpleGraph Finset

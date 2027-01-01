@@ -94,9 +94,9 @@ theorem vertices_eq_scanl (path : LatticePath) (start : LatticePoint) :
     path.vertices start = path.scanl (fun p s => s.apply p) start := by
   unfold LatticePath.vertices
   cases path with
-  | nil => simp [List.scanl]
+  | nil => simp [List.scanl_nil]
   | cons step rest =>
-    simp only [List.scanl, List.tail_cons]
+    simp only [List.scanl_cons, List.tail_cons]
 
 /-- scanl[i] = (path.take i).endpoint start -/
 theorem scanl_getElem_eq_take_endpoint (path : LatticePath) (start : LatticePoint)
@@ -106,7 +106,7 @@ theorem scanl_getElem_eq_take_endpoint (path : LatticePath) (start : LatticePoin
   | nil =>
     simp only [List.scanl_nil, List.length_singleton, Nat.lt_one_iff] at hi
     subst hi
-    simp [List.scanl, LatticePath.endpoint]
+    simp [List.scanl_nil, LatticePath.endpoint]
   | cons step rest ih =>
     simp only [List.scanl_cons, List.length_cons] at hi ⊢
     cases i with

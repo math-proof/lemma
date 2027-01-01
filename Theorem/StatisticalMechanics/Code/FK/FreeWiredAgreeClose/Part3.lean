@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FreeWiredAgreeClose
+import all Def.StatisticalMechanics.Code.FK.FreeWiredAgreeClose.Part2
+import all Def.StatisticalMechanics.Code.FK.FreeIVErgodicClose
 public import Theorem.StatisticalMechanics.Code.FK.FreeIVErgodicClose.Part2
 public import Theorem.StatisticalMechanics.Code.FK.EdgeConfigZ.Part15
 public import Theorem.StatisticalMechanics.Code.FK.FKUniquenessSkeleton.Part3

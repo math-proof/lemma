@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part5
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part6
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part31
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction

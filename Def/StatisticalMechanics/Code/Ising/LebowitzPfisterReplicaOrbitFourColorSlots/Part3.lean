@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaFiberInequality.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part2
@@ -42,8 +43,7 @@ noncomputable def lpReplicaProfileOrbitPairedCoordEquivSlot
     have hq := congrFun hm e.1
     unfold lpReplicaSymmetrizedProfile at hq
     rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),
-      Finset.card_univ, Fintype.card_fin, hleft]
-    omega
+      Finset.card_univ, Fintype.card_fin, hleft, ← hq, Nat.add_sub_cancel_left]
   let left : Fin (m e.1) ≃ {x : Fin (q e.1) // x ∈ (L e).1} :=
     (L e).1.orderIsoOfFin hleft
   let right0 : Fin (m (lpReplicaCurrentEdgeReflect G sites e.1)) ≃

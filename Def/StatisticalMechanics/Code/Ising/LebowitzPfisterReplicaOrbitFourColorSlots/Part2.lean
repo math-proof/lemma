@@ -25,7 +25,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-noncomputable def lpReplicaCurrentEdgeOrbitCoordEquiv
+@[expose] noncomputable def lpReplicaCurrentEdgeOrbitCoordEquiv
     (G : SimpleGraph V) (sites : I -> V) :
     (lpReplicaCurrentGraph G sites).edgeFinset ≃
       ↑(lpReplicaCurrentEdgeOrbitFixed G sites) ⊕

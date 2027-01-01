@@ -25,7 +25,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def LPReplicaOrbitCommonSlot
+@[expose] def LPReplicaOrbitCommonSlot
     (G : SimpleGraph V) (sites : I -> V)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :=
   (Σ e : ↑(lpReplicaCurrentEdgeOrbitFixed G sites), Fin (q e.1 / 2)) ⊕

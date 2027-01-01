@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneConcreteSelector.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneConcreteSelector
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneOrderedDeterminedCut.Part4
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateToggleObstruction
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneConcreteSelector.Part2
 open SimpleGraph Finset BigOperators

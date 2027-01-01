@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part8
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferComponentCut.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.gc7componenteven
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part8

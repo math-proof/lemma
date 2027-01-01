@@ -6,7 +6,8 @@ public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.IdealFactorization
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
 public import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
 public import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
-public import Abbrev.v1.Atlas.NumberTheoryI.code.RayClassFields.Part2
+public import Theorem.v1.Atlas.NumberTheoryI.code.RayClassFields.Part4
+public import Abbrev.RayClassField.Type.Modulus.Type
 
 
 public section

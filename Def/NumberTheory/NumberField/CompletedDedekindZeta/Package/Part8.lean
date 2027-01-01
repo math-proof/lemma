@@ -1,7 +1,12 @@
 module
 public import Mathlib
 public import Theorem.Int.P2MUtil
-public import Abbrev.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part2
+public import Theorem.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part7
+public import Def.NumberTheory.NumberField.CompletedDedekindZeta.Package.Part7
+public import Abbrev.Gapsw80T2RankNGaussianPoisson.FunctionFin_Real.FunctionFin_Int
+public import Abbrev.Gapsw80T2RankNGaussianPoisson.Real.FunctionFin_Real.Matrix_Fin_Real
+public import Abbrev.Gapsw80T2RankNGaussianPoisson.Complex.FunctionFin_Complex.Matrix_Fin_Complex
+public import Abbrev.Gapsw80T2RankNGaussianPoisson.Matrix_Fin_Complex.Matrix_Fin_Real
 
 
 public section

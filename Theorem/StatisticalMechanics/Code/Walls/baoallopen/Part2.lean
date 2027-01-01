@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bfcfaithful
+import all Def.StatisticalMechanics.Code.Walls.baoallopen.Part2
+import all Def.StatisticalMechanics.Code.Walls.bgnglobalcontract
+import all Def.StatisticalMechanics.Code.Walls.bscsupercut.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bscsupercut.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bfcfaithful

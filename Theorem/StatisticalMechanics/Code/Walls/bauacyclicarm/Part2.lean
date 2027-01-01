@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bauacyclicarm
+import all Def.StatisticalMechanics.Code.Walls.blfboundaryleaf
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.blfboundaryleaf.Part3
 public import Def.StatisticalMechanics.Code.Walls.bauacyclicarm

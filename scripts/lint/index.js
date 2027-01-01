@@ -11,6 +11,7 @@
  */
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { compile } from '../../server/parser/lean.js';
 import { listLemmaTopLevelDirs } from '../../server/lean/lemmaSections.js';
 import { prepare, findDecls } from './scan.js';
 import { scanImportsAndOpens, headerSpacing, openHeader, attributeHeader, openSection, openDuplicate, openMerge, openPrefix, openHiding, openDottedSelection, attrDocstring, dates, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
@@ -146,6 +147,10 @@ export const RULES = {
     'prefer-sin-cos': null,
     // not an AGENTS.md rule (user request via Matrix): `Nat.factorial i` -> `(i : ℕ).factorial` for a Fin index
     'prefer-factorial-dot': null,
+    // not an AGENTS.md rule (user request): `Function.sum f` -> `f.sum`, `(Function.sum f) a` -> `f.sum a`
+    'prefer-sum-dot': null,
+    // not an AGENTS.md rule (user request): `Function.max f` -> `f.max`, `(Function.max f) a` -> `f.max a`
+    'prefer-max-dot': null,
     'prefer-infix-heq': null,
     // Notation/AGENTS.md: prefer `√` (`Root.sqrt`) over `Real.sqrt` at call sites
     'prefer-sqrt-notation': null,
@@ -235,6 +240,8 @@ export const RULES = {
     'fin-getelem-proof': "Prefer X[i]'(hi) over an explicit Fin constructor in a matrix or function lookup",
     'nat-getelem-app': 'Prefer a[n] for nondependent Nat-indexed functions with GetElem',
     'singleton-row-coercion': 'Prefer a coercion from α to Fin 1 → α for anonymous singleton stacks',
+    // the applied `Matrix.transpose f` → `fᵀ` form carries an opt-in fix only (`fix.mode: 'replace'`
+    // has no local parse proof), like `prefer-sum-dot`
     'matrix-transpose': 'Prefer Aᵀ for matrix transpose',
     'matrix-of-stack': 'Prefer nested stacks for Matrix.of with two Fin indices',
     'matrix-veccons-vstack': 'Prefer Matrix.vstack for prepending a matrix row',
@@ -506,10 +513,154 @@ function dropInnerParens(span, mode = 'inner') {
     return out === span ? null : out;
 }
 
-/** Apply one `fix` to its source line: locate `fixText` by whitespace-free match, then drop the parens. */
-function fixLine(raw, fixText, mode = 'inner') {
-    const want = squash(fixText);
-    if (!want) return null;
+/** Lean identifier characters: `t !` (factorial) and `t!` (one identifier) are different tokens. */
+const IDENT_START = /[\p{L}_]/u;
+const IDENT_CONT = /[\p{L}\p{N}_'!?]/u;
+
+/** Whitespace-free token texts of one source line, so `t !` and `t!` compare unequal. */
+function lineTokens(raw) {
+    const s = String(raw ?? '');
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+        const c = s[i];
+        if (/\s/.test(c)) { i++; continue; }
+        if (s.startsWith('--', i)) break; // line comment: nothing after it is code
+        if (s.startsWith('/-', i)) {
+            const end = s.indexOf('-/', i + 2);
+            i = end < 0 ? s.length : end + 2;
+            continue;
+        }
+        if (c === '"') {
+            let j = i + 1;
+            while (j < s.length && s[j] !== '"') j += s[j] === '\\' ? 2 : 1;
+            out.push(s.slice(i, j + 1));
+            i = j + 1;
+            continue;
+        }
+        if (IDENT_START.test(c)) {
+            let j = i + 1;
+            while (j < s.length && IDENT_CONT.test(s[j])) j++;
+            out.push(s.slice(i, j));
+            i = j;
+            continue;
+        }
+        if (/[0-9]/.test(c)) {
+            let j = i + 1;
+            while (j < s.length && /[0-9A-Za-z_.]/.test(s[j])) j++;
+            out.push(s.slice(i, j));
+            i = j;
+            continue;
+        }
+        out.push(c);
+        i++;
+    }
+    return out;
+}
+
+/** `after` is `before` with nothing but `(` / `)` tokens deleted: no two tokens were glued together. */
+function onlyParensDeleted(before, after) {
+    let i = 0;
+    let removed = 0;
+    for (const tok of after) {
+        while (i < before.length && before[i] !== tok) {
+            if (before[i] !== '(' && before[i] !== ')') return false;
+            removed++;
+            i++;
+        }
+        if (i >= before.length) return false;
+        i++;
+    }
+    for (; i < before.length; i++) {
+        if (before[i] !== '(' && before[i] !== ')') return false;
+        removed++;
+    }
+    return removed >= 2;
+}
+
+const TREE_SKIP = new Set(['parent', 'args', 'kwargs', 'cache', 'structInst', '_birthLine']);
+/** layout only: `level` counts the parenthesis depth, so a dropped pair changes it */
+const KWARG_SKIP = new Set(['line', 'indent', 'level']);
+const isNode = (n) => n != null && typeof n === 'object';
+
+/** a group's contents: a fix only ever deletes `LeanParenthesis` layers, so they are peeled off */
+const peel = (n) => {
+    let x = n;
+    while (x?.constructor?.name === 'LeanParenthesis') x = x.arg ?? x.args?.[0];
+    return x;
+};
+
+/** Same parse tree, ignoring a missing parenthesis layer on either side. */
+function sameTree(a, b) {
+    const x = peel(a);
+    const y = peel(b);
+    if (!isNode(x) || !isNode(y)) return x === y;
+    if (x.constructor?.name !== y.constructor?.name) return false;
+    // `text` / `operator` are getters (`Object.keys` misses them): a token's spelling and an
+    // operator's glyph are the parse. Compared whitespace-free, since the lexical proof already
+    // fixed the token stream and only layout differs between e.g. `⌊,⌋₊` spellings.
+    if (squash(x.text ?? '') !== squash(y.text ?? '')) return false;
+    if (squash(x.operator ?? '') !== squash(y.operator ?? '')) return false;
+    const kx = x.kwargs ?? {};
+    const ky = y.kwargs ?? {};
+    for (const k of new Set([...Object.keys(kx), ...Object.keys(ky)])) {
+        if (KWARG_SKIP.has(k)) continue;
+        const vx = kx[k];
+        const vy = ky[k];
+        if (isNode(vx) || isNode(vy)) continue;
+        if ((vx ?? null) !== (vy ?? null)) return false;
+    }
+    // scalar flags change the printed operator (`ᵥ*`, `×ₖ`, `⊗ₘ`, …); the tree itself lives in `args`
+    for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
+        if (TREE_SKIP.has(k)) continue;
+        const vx = x[k];
+        const vy = y[k];
+        if (isNode(vx) || isNode(vy)) continue;
+        if ((vx ?? null) !== (vy ?? null)) return false;
+    }
+    const ax = Array.isArray(x.args) ? x.args : [];
+    const ay = Array.isArray(y.args) ? y.args : [];
+    return ax.length === ay.length && ax.every((n, i) => sameTree(n, ay[i]));
+}
+
+/** parse cache for the `--fix` safety proof (keyed by the exact text parsed) */
+const SAFETY_PARSE = new Map();
+function parseForSafety(text) {
+    if (SAFETY_PARSE.has(text)) return SAFETY_PARSE.get(text);
+    let tree = null;
+    try {
+        tree = compile(text);
+    } catch {
+        tree = null; // unparseable: the rewrite cannot be proved safe
+    }
+    if (SAFETY_PARSE.size > 256) SAFETY_PARSE.clear();
+    SAFETY_PARSE.set(text, tree);
+    return tree;
+}
+
+/** the blank-line delimited block holding `index` — a complete declaration in this repository */
+function blockScope(lines, index) {
+    let from = index;
+    while (from > 0 && lines[from - 1].trim() !== '') from--;
+    let to = index;
+    while (to < lines.length - 1 && lines[to + 1].trim() !== '') to++;
+    return lines.slice(from, to + 1).join('\n');
+}
+
+/** Does rewriting line `index` to `newLine` leave the parse unchanged? */
+function keepsParse(lines, index, newLine) {
+    const next = lines.slice();
+    next[index] = newLine;
+    for (const scope of [blockScope, (ls) => ls.join('\n')]) {
+        const before = parseForSafety(scope(lines, index));
+        const after = parseForSafety(scope(next, index));
+        if (before && after) return sameTree(before, after);
+    }
+    return false;
+}
+
+/** Every source span of `raw` whose whitespace-free text equals `want`. */
+function squashedSpans(raw, want) {
     let col = '';
     const at = [];
     for (let i = 0; i < raw.length; i++) {
@@ -517,59 +668,116 @@ function fixLine(raw, fixText, mode = 'inner') {
         col += raw[i];
         at.push(i);
     }
-    const idx = col.indexOf(want);
-    let start;
-    let end;
-    if (idx >= 0) {
-        start = at[idx];
-        end = at[idx + want.length - 1] + 1;
-    } else if (mode === 'outer') {
-        // The reprint may add parens the source does not have (`⬝ᵥ (∂[x] F x)`), so the full
-        // text does not match; locate the operand by a shorter prefix and take its balanced pair.
-        for (const n of [40, 24, 12]) {
-            if (n >= want.length) continue;
-            const k = col.indexOf(want.slice(0, n));
-            if (k < 0 || raw[at[k]] !== '(') continue;
-            const close = matchParen(raw, at[k]);
-            if (close < 0) continue;
-            start = at[k];
-            end = close + 1;
-            break;
-        }
-        if (start == null) return null;
-    } else return null;
-    const fixed = dropInnerParens(raw.slice(start, end), mode);
-    if (fixed == null) return null;
-    return raw.slice(0, start) + fixed + raw.slice(end);
+    const spans = [];
+    for (let from = col.indexOf(want); from >= 0; from = col.indexOf(want, from + 1))
+        spans.push({ start: at[from], end: at[from + want.length - 1] + 1 });
+    return spans;
+}
+
+/**
+ * Candidate spans for a `fix.text` rewrite: every occurrence of the quoted text, then (for
+ * `mode: 'outer'`) the prefix fallback below.
+ */
+function fixSpans(raw, fixText, mode) {
+    const want = squash(fixText);
+    if (!want) return [];
+    const spans = squashedSpans(raw, want);
+    if (spans.length || mode !== 'outer') return spans;
+    // The reprint may add parens the source does not have (`⬝ᵥ (∂[x] F x)`), so the full text does
+    // not match; locate the operand by a shorter prefix and take its balanced pair.
+    let col = '';
+    const at = [];
+    for (let i = 0; i < raw.length; i++) {
+        if (/\s/.test(raw[i])) continue;
+        col += raw[i];
+        at.push(i);
+    }
+    for (const n of [40, 24, 12]) {
+        if (n >= want.length) continue;
+        const k = col.indexOf(want.slice(0, n));
+        if (k < 0 || raw[at[k]] !== '(') continue;
+        const close = matchParen(raw, at[k]);
+        if (close < 0) continue;
+        return [{ start: at[k], end: close + 1 }];
+    }
+    return [];
+}
+
+/**
+ * Drop the paren pair of one `fix` on line `index`, but only where the drop provably cannot change
+ * the parse. `fix.text` locates the pair by whitespace-free text, which can hit the wrong occurrence
+ * on a line that repeats the same sub-expression, so every occurrence is tried and the first one
+ * that passes both proofs wins.
+ */
+function applyParenFix(lines, index, fix) {
+    const raw = lines[index] ?? '';
+    for (const { start, end } of fixSpans(raw, fix.text, fix.mode)) {
+        const replacement = dropInnerParens(raw.slice(start, end), fix.mode);
+        if (replacement == null) continue;
+        const next = raw.slice(0, start) + replacement + raw.slice(end);
+        if (next === raw) continue;
+        // 1. never glue two tokens into one (`t !` must not become the identifier `t!`)
+        if (!onlyParensDeleted(lineTokens(raw), lineTokens(next))) continue;
+        // 2. the enclosing declaration must re-parse to the same tree
+        if (!keepsParse(lines, index, next)) continue;
+        lines[index] = next;
+        return true;
+    }
+    return false;
+}
+
+/** Apply one `fix.mode: 'replace'` substitution (no parse proof: opt-in rules only). */
+function applyTextFix(raw, fix) {
+    const span = fixSpans(raw, fix.text, fix.mode)[0];
+    if (!span) return null;
+    return raw.slice(0, span.start) + fix.with + raw.slice(span.end);
 }
 
 /**
  * Apply the lint rules' auto-fixes in memory (no file writes): re-lint and rewrite until stable.
- * Only warnings that carry `fix.text` (in-line rewrite), `fix.blankLines` (normalize the run of blank
- * lines starting at the warning), or `fix.replace` (replace `count` lines starting at the warning line)
- * and a located line can be fixed; others stay untouched.
- * @returns {{source: string, applied: Array<{rule: string, line: number}>, stable: boolean}}
+ *
+ * `--fix` may only restyle source, so every rewrite has to prove that it cannot change the parse:
+ * - `fix.blankLines` (normalize the run of blank lines starting at the warning) only touches whitespace;
+ * - `fix.text` paren drops must delete nothing but `(` / `)` tokens (`t !` keeps its space instead of
+ *   becoming the identifier `t!`) and must re-parse the enclosing declaration to the same tree
+ *   (`6*((m+5)/6)` keeps its pair: dropping it re-associates the division).
+ * `fix.replace` (line splice) and `fix.mode: 'replace'` (text substitution) carry no such local proof,
+ * so they are applied only when the caller names their rule explicitly (`rules: [...]`); by default
+ * they stay warnings.
+ * @returns {{source: string, applied: Array<{rule: string, line: number}>, skipped: Array<{rule: string, line: number}>, stable: boolean}}
  */
 export function applyLintFixes(source, opts = {}) {
+    // naming rules is also the opt-in for a fix kind that carries no local proof (see above)
+    const optedIn = opts.rules != null;
     let text = String(source ?? '');
     const applied = [];
+    const skipped = []; // warnings left alone: the rewrite is not provably parse-preserving
     for (let round = 0; round < 5; round++) {
-        const warnings = lintLean(text, {
-            ...opts,
-            rules: opts.rules ?? ['binder-nezero-fuse', 'header-spacing', 'attr-docstring-spacing', 'paren-redundant-ascription', 'paren-redundant-arith'],
-        });
+        const warnings = lintLean(text, opts);
         const lines = text.split('\n');
         const blankOps = new Map(); // blank-run start line → { rule, want } (run rewritten to `want` lines)
         const replaceOps = new Map(); // warning line → { rule, count, lines } (line splice)
         let changed = 0;
         for (const w of warnings) {
             if (!w.fix || w.line == null) continue;
-            if (w.fix.replace) {
-                replaceOps.set(w.line, {
-                    rule: w.rule,
-                    count: w.fix.replace.count ?? 1,
-                    lines: w.fix.replace.lines ?? [],
-                });
+            if (w.fix.replace || w.fix.mode === 'replace') {
+                if (!optedIn) {
+                    skipped.push({ rule: w.rule, line: w.line });
+                    continue;
+                }
+                if (w.fix.replace) {
+                    replaceOps.set(w.line, {
+                        rule: w.rule,
+                        count: w.fix.replace.count ?? 1,
+                        lines: w.fix.replace.lines ?? [],
+                    });
+                    continue;
+                }
+                const fixed = applyTextFix(lines[w.line - 1] ?? '', w.fix);
+                if (fixed == null || fixed === lines[w.line - 1]) continue;
+                lines[w.line - 1] = fixed;
+                applied.push({ rule: w.rule, line: w.line });
+                changed++;
                 continue;
             }
             if (w.fix.blankLines != null) {
@@ -577,9 +785,10 @@ export function applyLintFixes(source, opts = {}) {
                 continue;
             }
             if (!w.fix.text) continue;
-            const fixed = fixLine(lines[w.line - 1] ?? '', w.fix.text, w.fix.mode);
-            if (fixed == null || fixed === lines[w.line - 1]) continue;
-            lines[w.line - 1] = fixed;
+            if (!applyParenFix(lines, w.line - 1, w.fix)) {
+                skipped.push({ rule: w.rule, line: w.line });
+                continue;
+            }
             applied.push({ rule: w.rule, line: w.line });
             changed++;
         }
@@ -604,10 +813,21 @@ export function applyLintFixes(source, opts = {}) {
             applied.push({ rule: op.rule, line: op.start + 1 });
             changed++;
         }
-        if (!changed) return { source: text, applied, stable: true };
+        if (!changed) return { source: text, applied, skipped: uniqueSkipped(skipped), stable: true };
         text = lines.join('\n');
     }
     // The last edit has not yet gone through the next lint round.
     lintLean(text, opts);
-    return { source: text, applied, stable: false };
+    return { source: text, applied, skipped: uniqueSkipped(skipped), stable: false };
+}
+
+/** `skipped` accumulates per round; report each refusal once */
+function uniqueSkipped(list) {
+    const seen = new Set();
+    return list.filter(({ rule, line }) => {
+        const key = `${rule}:${line}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
 }

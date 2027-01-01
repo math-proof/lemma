@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots
@@ -34,6 +35,7 @@ theorem colorClass_lpReplicaFourColorTransport
       (colorClass Finset.univ color a).map E.toEmbedding := by
   ext x
   simp [colorClass, lpReplicaFourColorTransport]
+  erw [Finset.mem_filter, and_iff_right (Finset.mem_attach _ _)]
 
 
 theorem rowClass_lpReplicaFourColorTransport

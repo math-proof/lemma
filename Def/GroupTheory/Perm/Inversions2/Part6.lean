@@ -7,7 +7,7 @@ public import Def.GroupTheory.Perm.Inversions2.Part5
 public import Abbrev.Perm.Type.Nat
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

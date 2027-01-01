@@ -1,6 +1,8 @@
+import Lemma.Tensor.XEqToTorchS
 import Lemma.Tensor.DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Ite_Mul
 open Tensor
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 900000
+
 
 private lemma sum_image
   {n m : ℕ}
@@ -31,8 +33,6 @@ private lemma key
   rw [sum_image h (fun j => Real.exp (a j) / (∑ k, Real.exp (a' k)) * v j)]
   simp only [h_a, h_v]
 
-private lemma sc_ext {x y : ℝ} (h : x = y) : (x : Tensor ℝ []) = (y : Tensor ℝ []) := by rw [h]
-
 private lemma ndarray_sc_ext
   {x y : ℝ}
 -- given
@@ -49,44 +49,6 @@ private lemma ne_row
   ∀ _ : Fin n, ∃ j : Fin n, j ∈ Finset.univ.image dm := by
   intro _
   exact ⟨dm ⟨0, h_m⟩, Finset.mem_image_of_mem dm (Finset.mem_univ _)⟩
-
-/--
-Gathered form of the hyperreal masked softmax, row by row. The mask keeps exactly the \( m \) distinct columns \( d_0, \dots, d_{m-1} \):
-for logits \( a_{ij} \) and values \( v_{ij\ell} \), with \( a'_{ij} = a_{i, d_j} \) and \( v'_{ij\ell} = v_{i, d_j, \ell} \),
-\[
-\operatorname{softmax}(a + ([j \in \operatorname{im} d] - 1)\infty)_i \, V_i \approx
-\Bigl[ \sum_{j < m} \frac{e^{a'_{ij}}}{\sum_{k < m} e^{a'_{ik}}}\, v'_{ij\ell} \Bigr]_\ell .
-\]
--/
-@[path]
-private lemma row
-  {n m d : ℕ}
-  {dm : Fin m → Fin n}
--- given
-  (h : (Finset.univ.image dm).card = m)
-  (h_m : 0 < m)
-  (a : Fin n → Fin n → ℝ)
-  (v : Fin n → Fin n → Fin d → ℝ)
-  (a' : Fin n → Fin m → ℝ)
-  (v' : Fin n → Fin m → Fin d → ℝ)
-  (h_a : ∀ i j, a i (dm j) = a' i j)
-  (h_v : ∀ i j l, v i (dm j) l = v' i j l)
-  (i : Fin n) :
--- imply
-  let Ξ : Tensor ℝ* [n, n] := [_ < n] [j < n] (Bool.toNat (decide (j ∈ Finset.univ.image dm)))
-  let A : Tensor ℝ* [n, n] := ([i < n] [j < n] (a i j : Tensor ℝ []) : Tensor ℝ [n, n])
-  let Vᵢ : Tensor ℝ [n, d] := [j < n] [l < d] (v i j l : Tensor ℝ [])
-  ((A + (Ξ - 1) * ∞).softmax.get i) ⬝ᵥ (Vᵢ : Tensor ℝ* [n, d]) ≈
-    ((([l < d] ((∑ j, Real.exp (a' i j) / (∑ k, Real.exp (a' i k)) * v' i j l : ℝ) : Tensor ℝ [])) : Tensor ℝ [d]) : Tensor ℝ* [d]) := by
--- proof
-  intro Ξ A Vᵢ
-  have h0 := DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Ite_Mul.row (fun i j => j ∈ Finset.univ.image dm) a
-    (fun i j => Real.exp (a i j) / ∑ k ∈ Finset.univ.filter (fun k => k ∈ Finset.univ.image dm), Real.exp (a i k)) v (ne_row h_m) (fun i j hp => rfl) i
-  refine h0.trans (Tensor.XEq.of.Eq ?_)
-  congr 1
-  congr 1
-  funext l
-  exact sc_ext (key h (a i) (a' i) (v i · l) (v' i · l) (h_a i) (fun j => h_v i j l))
 
 @[path]
 private lemma ndarray_row
@@ -119,38 +81,36 @@ private lemma ndarray_row
   exact ndarray_sc_ext (key h a[i] a'[i] (v i · l) (v' i · l) (h_a i) (fun j => h_v i j l))
 
 /--
-Matrix form of `row` when the values do not depend on the row:
+Gathered form of the hyperreal masked softmax, row by row. The mask keeps exactly the \( m \) distinct columns \( d_0, \dots, d_{m-1} \):
+for logits \( a_{ij} \) and values \( v_{ij\ell} \), with \( a'_{ij} = a_{i, d_j} \) and \( v'_{ij\ell} = v_{i, d_j, \ell} \),
 \[
-\operatorname{softmax}(a + ([j \in \operatorname{im} d] - 1)\infty)\, V \approx
-\Bigl[ \sum_{j < m} \frac{e^{a_{i, d_j}}}{\sum_{k < m} e^{a_{i, d_k}}}\, V_{d_j \ell} \Bigr]_{i\ell} .
+\operatorname{softmax}(a + ([j \in \operatorname{im} d] - 1)\infty)_i \, V_i \approx
+\Bigl[ \sum_{j < m} \frac{e^{a'_{ij}}}{\sum_{k < m} e^{a'_{ik}}}\, v'_{ij\ell} \Bigr]_\ell .
 \]
 -/
 @[path]
-private lemma main
+private lemma row
   {n m d : ℕ}
   {dm : Fin m → Fin n}
 -- given
   (h : (Finset.univ.image dm).card = m)
   (h_m : 0 < m)
   (a : Fin n → Fin n → ℝ)
-  (v : Fin n → Fin d → ℝ) :
+  (v : Fin n → Fin n → Fin d → ℝ)
+  (a' : Fin n → Fin m → ℝ)
+  (v' : Fin n → Fin m → Fin d → ℝ)
+  (h_a : ∀ i j, a i (dm j) = a' i j)
+  (h_v : ∀ i j l, v i (dm j) l = v' i j l)
+  (i : Fin n) :
 -- imply
-  let Ξ : Tensor ℝ* [n, n] := [_i < n] [j < n] (Bool.toNat (decide (j ∈ Finset.univ.image dm)))
-  let A : Tensor ℝ* [n, n] := ([i < n] [j < n] (a i j : Tensor ℝ []) : Tensor ℝ [n, n])
-  let V : Tensor ℝ [n, d] := [j < n] [l < d] (v j l : Tensor ℝ [])
-  (A + (Ξ - 1) * ∞).softmax ⬝ᵥ (V : Tensor ℝ* [n, d]) ≈
-    ((([i < n] [l < d] ((∑ j, Real.exp (a i (dm j)) / (∑ k, Real.exp (a i (dm k))) * v (dm j) l : ℝ) : Tensor ℝ [])) : Tensor ℝ [n, d]) : Tensor ℝ* [n, d]) := by
+  let Ξ : NDArray ℝ* [n, n] := [_ : n] [j : n] ((decide (j ∈ Finset.univ.image dm) : Bool).toNat)
+  let A : NDArray ℝ* [n, n] := ([i : n] [j : n] (a i j : NDArray ℝ []) : NDArray ℝ [n, n])
+  let Vᵢ : NDArray ℝ [n, d] := [j : n] [l : d] (v i j l : NDArray ℝ [])
+  (((A + (Ξ - 1) * ∞).softmax.get i) ⬝ᵥ (Vᵢ : NDArray ℝ* [n, d])).toTorch ≈
+    ((([l : d] ((∑ j, Real.exp (a' i j) / (∑ k, Real.exp (a' i k)) * v' i j l : ℝ) : NDArray ℝ []) : NDArray ℝ [d]) : NDArray ℝ* [d])).toTorch := by
 -- proof
-  intro Ξ A V
-  have h0 := DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Ite_Mul (fun i j => j ∈ Finset.univ.image dm) a
-    (fun i j => Real.exp (a i j) / ∑ k ∈ Finset.univ.filter (fun k => k ∈ Finset.univ.image dm), Real.exp (a i k)) v (ne_row h_m) (fun i j hp => rfl)
-  refine h0.trans (Tensor.XEq.of.Eq ?_)
-  congr 1
-  congr 1
-  funext i
-  congr 1
-  funext l
-  exact sc_ext (key h (a i) (fun j => a i (dm j)) (v · l) (fun j => v (dm j) l) (fun j => rfl) (fun j => rfl))
+  let : NeZero m := ⟨h_m.ne'⟩
+  exact XEqToTorchS (ndarray_row (δ := dm) (a := a) (v := v) (a' := a') (v' := v') i h h_a h_v)
 
 @[path]
 private lemma ndarray
@@ -179,6 +139,32 @@ private lemma ndarray
   funext l
   exact ndarray_sc_ext (key h a[i] (fun j => a i δ[j]) (v · l) (fun j => v δ[j] l) (fun j => rfl) (fun j => rfl))
 
+/--
+Matrix form of `row` when the values do not depend on the row:
+\[
+\operatorname{softmax}(a + ([j \in \operatorname{im} d] - 1)\infty)\, V \approx
+\Bigl[ \sum_{j < m} \frac{e^{a_{i, d_j}}}{\sum_{k < m} e^{a_{i, d_k}}}\, V_{d_j \ell} \Bigr]_{i\ell} .
+\]
+-/
+@[path]
+private lemma main
+  {n m d : ℕ}
+  {dm : Fin m → Fin n}
+-- given
+  (h : (Finset.univ.image dm).card = m)
+  (h_m : 0 < m)
+  (a : Fin n → Fin n → ℝ)
+  (v : Fin n → Fin d → ℝ) :
+-- imply
+  let Ξ : NDArray ℝ* [n, n] := [_ : n] [j : n] ((decide (j ∈ Finset.univ.image dm) : Bool).toNat)
+  let A : NDArray ℝ* [n, n] := ([i : n] [j : n] (a i j : NDArray ℝ []) : NDArray ℝ [n, n])
+  let V : NDArray ℝ [n, d] := [j : n] [l : d] (v j l : NDArray ℝ [])
+  ((A + (Ξ - 1) * ∞).softmax ⬝ᵥ (V : NDArray ℝ* [n, d])).toTorch ≈
+    ((([i : n] [l : d] ((∑ j : Fin m, Real.exp (a i dm[j]) / (∑ k : Fin m, Real.exp (a i dm[k])) * v dm[j] l : ℝ) : NDArray ℝ []) : NDArray ℝ [n, d]) : NDArray ℝ* [n, d])).toTorch := by
+-- proof
+  let : NeZero m := ⟨h_m.ne'⟩
+  exact XEqToTorchS (ndarray (δ := dm) h a v)
+
 
 -- created on 2026-10-01
--- updated on 2026-12-31
+-- updated on 2027-01-01

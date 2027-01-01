@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part7
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part8
+import all Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part9
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Ising.Magnetization.Part3
 public import Def.StatisticalMechanics.Code.Sharpness.TildeBc.Part9

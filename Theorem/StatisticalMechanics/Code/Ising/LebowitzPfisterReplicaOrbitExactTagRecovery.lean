@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSplitTag.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitTagReconstruction.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitTagReconstruction.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCollisionResummation.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagRecovery
 open Finset
@@ -112,7 +116,7 @@ theorem lpReplicaOrbitCollisionSplitTag_of_tag
             lpReplicaOrbitCollisionSplitEquiv_symm_left
               G sites m a P hP d
           _ = c := by
-            simpa only [d, d0, Equiv.cast_symm, Equiv.cast_apply] using
+            simpa only [d, d0, cast_cast, cast_eq] using
               congrArg Subtype.val
                 ((lpReplicaCopySubsetEquivProfile G sites m P).symm_apply_apply
                   ⟨c, hc⟩)
@@ -240,7 +244,7 @@ theorem lpReplicaOrbitCollisionSplitTag_of_tag
               G sites m tag true false := by
           dsimp only [dr0, Sb0]
           rw [mem_lpReplicaReflectCopies]
-          simp only [Equiv.symm_apply_apply]
+          erw [Equiv.symm_apply_apply]
           exact Iff.rfl
         change dr ∈ Sb ↔
           d0 ∈ lpReplicaTaggedRowCurrentSubset G sites m tag true false
@@ -278,6 +282,7 @@ theorem lpReplicaOrbitCollisionSplitTag_of_tag
         have hdr : dr ∈ Sb := hdrSb.mpr hdS1
         exact Finset.mem_map.mpr ⟨right dr,
           Finset.mem_map.mpr ⟨dr, hdr, rfl⟩, hpre⟩
+  change split = tag
   funext c
   apply lpReplicaRowTag_eq_of_false_class_iff
   · simpa only [lpReplicaRowCopies, Finset.mem_filter,

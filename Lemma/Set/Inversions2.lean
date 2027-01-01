@@ -1,6 +1,15 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.GroupTheory.Perm.Inversions2.Part9
+import Def.GroupTheory.Perm.Inversions1
+import Def.GroupTheory.Perm.Basics.Part4
+import Instance.Decidable.IsInvolution
+import Def.Perm.Word.Type.Type
+import Def.Perm.Word.Le_Sub_1.Nat.Nat
+import Def.PermFin.Nat.Fin
+import Def.PermFin.Word
+import Def.PermFin.Nat.Nat.Nat.Fin
+import Def.PermFin.Nat.Fin.Fin
+import Def.PermFin.Nat.Nat.Fin
 import Lemma.Set.Inversions1
 import Theorem.Equiv.Basics
 open Equiv

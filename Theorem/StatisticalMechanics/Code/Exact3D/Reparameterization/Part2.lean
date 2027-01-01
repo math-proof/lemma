@@ -32,7 +32,8 @@ theorem linear {ι κ : Type*} (M : CriticalModel ι) (N : CriticalModel κ)
         (tendsto_betaC_sub_nhdsWithin_Iio M).mono_right nhdsWithin_le_nhds
       have hcont : ContinuousAt (fun d : ℝ => N.betaC - a * d) 0 := by
         fun_prop
-      simpa [linearMap] using hcont.tendsto.comp hd
+      unfold linearMap
+      simpa only [mul_zero, sub_zero, Function.comp_def] using hcont.tendsto.comp hd
     · filter_upwards [self_mem_nhdsWithin] with β hβ
       have hdpos : 0 < M.betaC - β := sub_pos.mpr hβ
       have hprod : 0 < a * (M.betaC - β) := mul_pos ha hdpos
@@ -100,7 +101,7 @@ theorem HasCriticalNu.comp_leftCriticalReparam {ι κ : Type*}
   have hslope :
       Filter.Tendsto (fun β : ℝ => logSlope N correlationLength (φ β))
         L (nhds ν) := by
-    simpa [L] using hν.comp hφ.tendsto_left
+    exact hν.comp hφ.tendsto_left
   have hprod :
       Filter.Tendsto
         (fun β : ℝ =>

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.Ising3D.Part2
+import all Def.StatisticalMechanics.Code.Exact3D.Ising3D.Part3
+import all Def.StatisticalMechanics.Code.Exact3D.CorrelationLength
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Exact3D.CorrelationLength.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
@@ -29,12 +32,12 @@ open StatMech.Lattice
 
 
 theorem Ising3DModel_twoPoint_eq (β : ℝ) (x y : Ising3DSite) :
-    TwoPointFunction Ising3DModel β x y = ising3DPlusTwoPoint β x y :=
+    TwoPointFunction Ising3DModel β x y = ising3DPlusTwoPoint β x y := by
   rfl
 
 
 theorem Ising3DModel_betaC_eq :
-    Ising3DModel.betaC = Ising.betaC 3 :=
+    Ising3DModel.betaC = Ising.betaC 3 := by
   rfl
 
 

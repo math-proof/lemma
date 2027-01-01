@@ -8,21 +8,21 @@ open scoped Topology
 [abs_harmonic_sub_log_sub_euler](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1829.lean)
 -/
 @[path]
-private lemma abs_harmonic_sub_log_sub_euler
+private lemma main
   {n : ℕ}
 -- given
-  (hn : 1 ≤ n) :
+  (h_n : n ≥ 1) :
 -- imply
   |(harmonic n : ℝ) - Real.log n - Real.eulerMascheroniConstant| ≤ 1 / n := by
 -- proof
   have hn_ne : n ≠ 0 := by omega
-  have hn_pos : (0 : ℝ) < n := by exact_mod_cast hn
+  have hn_pos : (0 : ℝ) < n := by exact_mod_cast h_n
   rw [abs_le]
   refine ⟨?_, ?_⟩
   ·
     have h := Real.eulerMascheroniConstant_lt_eulerMascheroniSeq' n
     simp only [Real.eulerMascheroniSeq', hn_ne, ↓reduceIte] at h
-    linarith [show (0 : ℝ) ≤ 1 / n from by positivity]
+    linarith [show (0 : ℝ) ≤ 1 / n by positivity]
   ·
     have h := Real.eulerMascheroniSeq_lt_eulerMascheroniConstant n
     unfold Real.eulerMascheroniSeq at h
@@ -38,18 +38,18 @@ private lemma abs_harmonic_sub_log_sub_euler
 -/
 @[path]
 private lemma log_sub_log_floor_le
-  (x : ℝ)
+  {x : ℝ}
 -- given
-  (hx : 1 ≤ x) :
+  (h_x : x ≥ 1) :
 -- imply
   Real.log x - Real.log ⌊x⌋₊ ≤ 1 / ⌊x⌋₊ := by
 -- proof
-  have hn_pos : (0 : ℝ) < ⌊x⌋₊ := by exact_mod_cast Nat.floor_pos.mpr hx
-  calc Real.log x - Real.log ⌊x⌋₊
-    = Real.log (x / ⌊x⌋₊) := by rw [Real.log_div (by linarith) (by linarith)]
+  have hn_pos : (0 : ℝ) < ⌊x⌋₊ := by exact_mod_cast Nat.floor_pos.mpr h_x
+  calc
+    _ = Real.log (x / ⌊x⌋₊) := by rw [Real.log_div (by linarith) (by linarith)]
     _ ≤ Real.log ((⌊x⌋₊ + 1) / ⌊x⌋₊) := by
-        apply Real.log_le_log (div_pos (by linarith) hn_pos)
-        exact div_le_div_of_nonneg_right (Nat.lt_floor_add_one x).le hn_pos.le
+      apply Real.log_le_log (div_pos (by linarith) hn_pos)
+      exact div_le_div_of_nonneg_right (Nat.lt_floor_add_one x).le hn_pos.le
     _ = Real.log (1 + 1 / ⌊x⌋₊) := by congr 1; field_simp
     _ ≤ 1 / ⌊x⌋₊ := by
       linarith [Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 1 + 1 / ⌊x⌋₊)]
@@ -72,7 +72,7 @@ private lemma harmonic_floor_eq_log_add_euler_mascheroni_add_bigO :
   have hn_pos : (0 : ℝ) < ⌊x⌋₊ := by exact_mod_cast hn
   have part1_lower : 0 ≤ (harmonic ⌊x⌋₊ : ℝ) - Real.log ⌊x⌋₊ - eulerMascheroniConstant := by
     have h := eulerMascheroniConstant_lt_eulerMascheroniSeq' ⌊x⌋₊
-    simp only [eulerMascheroniSeq', show ⌊x⌋₊ ≠ 0 from by omega, ↓reduceIte] at h
+    simp only [eulerMascheroniSeq', show ⌊x⌋₊ ≠ 0 by omega, ↓reduceIte] at h
     linarith
   have part1_upper :
     (harmonic ⌊x⌋₊ : ℝ) - Real.log ⌊x⌋₊ - eulerMascheroniConstant ≤ 1 / ⌊x⌋₊ := by
@@ -87,13 +87,13 @@ private lemma harmonic_floor_eq_log_add_euler_mascheroni_add_bigO :
   have part2_lower : 0 ≤ Real.log x - Real.log ⌊x⌋₊ :=
     sub_nonneg.mpr (Real.log_le_log hn_pos (Nat.floor_le (by linarith)))
   have part2_upper : Real.log x - Real.log ⌊x⌋₊ ≤ 1 / ⌊x⌋₊ :=
-    log_sub_log_floor_le x hx1
+    log_sub_log_floor_le hx1
   have key : |(harmonic ⌊x⌋₊ : ℝ) - Real.log x - eulerMascheroniConstant| ≤ 1 / ⌊x⌋₊ := by
     rw [abs_le]; constructor <;> nlinarith
   have floor_bound : (1 : ℝ) / ⌊x⌋₊ ≤ 2 / x := by
     rw [div_le_div_iff₀ hn_pos hx_pos]
     nlinarith [Nat.lt_floor_add_one x]
-  linarith [show 2 / x = 2 * x⁻¹ from by ring]
+  linarith [show 2 / x = 2 * x⁻¹ by ring]
 
 /--
 [euler_mascheroni_eq_lim_harmonic_sub_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Thm1829.lean)
@@ -103,8 +103,8 @@ private lemma euler_mascheroni_eq_lim_harmonic_sub_log :
 -- imply
   Tendsto (fun n : ℕ ↦ (harmonic n : ℝ) - Real.log n) atTop (𝓝 Real.eulerMascheroniConstant) :=
 -- proof
-  sorry
+  Real.tendsto_harmonic_sub_log
 
 
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2027-01-01

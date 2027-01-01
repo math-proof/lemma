@@ -70,7 +70,7 @@ public section
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
-/-- The category of module functors between two left `C`-module categories carries a
+/- The category of module functors between two left `C`-module categories carries a
 canonical abelian structure. -/
 
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedSourceTrace
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagRecovery
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagProjection
 open Finset
@@ -86,15 +88,7 @@ theorem lpReplicaOrientedFourColorTag_ofRowGate
         (B.map lpReplicaCurrentReflect.toEmbedding) q
         (lpReplicaDecoratedOrbitAtomOfRowGate
           G sites m q tag A B hm hgate L)) = tag := by
-  funext c
-  unfold lpReplicaOrientedFourColorTag
-  dsimp only [lpReplicaDecoratedOrbitAtomEquivOrientedFourColor]
-  simpa only [lpReplicaDecoratedOrbitAtomOfRowGate_profile,
-    lpReplicaDecoratedOrbitAtomOfRowGate_origin,
-    lpReplicaDecoratedOrbitAtomOfRowGate_row0,
-    lpReplicaDecoratedOrbitAtomOfRowGate_currentRow0,
-    lpReplicaDecoratedOrbitAtomOfRowGate_currentRow1] using
-      congrFun (lpReplicaOrbitCollisionSplitTag_of_tag G sites m tag) c
+  exact lpReplicaOrbitCollisionSplitTag_of_tag G sites m tag
 
 
 theorem lpReplicaOffdiagDecoratedSource_orientedTag_eq_rowGateData

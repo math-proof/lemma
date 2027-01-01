@@ -27,6 +27,6 @@ namespace StatMech.Walls
 open StatMech.Percolation
 
 
-def bau_sub : SimpleGraph (Fin 4) := SimpleGraph.fromEdgeSet {s(0,1), s(0,2)}
+@[expose] def bau_sub : SimpleGraph (Fin 4) := SimpleGraph.fromEdgeSet {s(0,1), s(0,2)}
 
 end StatMech.Walls

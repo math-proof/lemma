@@ -10,7 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality
 public import Mathlib.Data.ENNReal.Real
 public import Mathlib.Tactic
-public import Def.MathlibExtTest.Analysis.SpecialFunctions.ClassicalOrthogonalPolynomial.Part2
+public import Theorem.MathlibExtTest.Analysis.SpecialFunctions.ClassicalOrthogonalPolynomial.Part2
+public import Def.MetaMathlibExt.MeasureReal
 
 public section
 

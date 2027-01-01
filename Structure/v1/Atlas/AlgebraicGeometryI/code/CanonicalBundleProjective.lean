@@ -14,9 +14,13 @@ public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalBundleGeneral
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CanonicalBundleGeneral
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CanonicalSheafDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TwistSheaf
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef.Part2
+public import Mathlib.LinearAlgebra.ExteriorPower.Basis
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef
+public import Abbrev.CanonicalSheafDef.Type.Ideal.Type
 public import Def.v1.Atlas.AlgebraicGeometryI.code.TwistSheaf.Part2
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.CanonicalBundleProjective.Part2
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.CanonicalBundleProjective.Part2
+public import Abbrev.CanonicalBundleProj.Type.Int.GradedModuleData.GradedModuleData.Nat.Type
 
 
 public noncomputable section
@@ -25,7 +29,9 @@ open KaehlerDifferential Module CanonicalSheafDef
 
 universe u
 
-section MvPolynomialSmooth
+namespace CanonicalBundleProj
+
+open QCohProjective
 
 variable (k : Type u) [Field k] (n : ℕ)
 
@@ -44,5 +50,5 @@ structure GradedSES where
       (@Zero.zero (right.component d) (right.instACG d).toAddCommMonoid.toZero) ↔
     ∃ a : left.component d, (f d) a = x
 
-end MvPolynomialSmooth
+end CanonicalBundleProj
 end

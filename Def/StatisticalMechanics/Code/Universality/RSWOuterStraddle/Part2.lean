@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWOuterStraddle.Part3
 open Function MeasureTheory Set

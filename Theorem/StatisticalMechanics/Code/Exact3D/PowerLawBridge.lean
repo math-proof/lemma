@@ -23,7 +23,7 @@ theorem tendsto_betaC_sub_nhdsWithin_Iio {ι : Type*} (M : CriticalModel ι) :
   rw [tendsto_nhdsWithin_iff]
   constructor
   · have hcont : ContinuousAt (fun β : ℝ => M.betaC - β) M.betaC := by
-      simpa using (continuous_const.sub continuous_id).continuousAt
+      fun_prop
     simpa using hcont.tendsto.mono_left nhdsWithin_le_nhds
   · filter_upwards [self_mem_nhdsWithin] with β hβ
     exact sub_pos.mpr (show β < M.betaC by simpa using hβ)

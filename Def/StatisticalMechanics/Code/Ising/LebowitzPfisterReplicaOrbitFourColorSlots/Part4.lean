@@ -25,7 +25,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def LPReplicaOrbitProfileCopyCoord
+@[expose] def LPReplicaOrbitProfileCopyCoord
     (G : SimpleGraph V) (sites : I -> V)
     (m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :=
   Σ c : ↑(lpReplicaCurrentEdgeOrbitFixed G sites) ⊕

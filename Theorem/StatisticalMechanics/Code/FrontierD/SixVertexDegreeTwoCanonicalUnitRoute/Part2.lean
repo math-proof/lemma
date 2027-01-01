@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoCanonicalUnitRoute
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCanonicalUnitPrefix.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoCanonicalUnitRoute
 

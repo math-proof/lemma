@@ -5,6 +5,9 @@ public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalEdgeDeg
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part16
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamGateDiscrepancy.Part15
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part7
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part7
 open Finset
 open scoped symmDiff
 

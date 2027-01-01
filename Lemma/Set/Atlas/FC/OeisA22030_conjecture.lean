@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.FC.OeisA22030_conjecture.Part2
+import Theorem.FC.OeisA22030_conjecture
+import Def.OeisA22030.Int.Nat
 open OeisA22030
 
 

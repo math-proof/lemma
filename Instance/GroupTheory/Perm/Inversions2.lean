@@ -6,7 +6,7 @@ public import Instance.Decidable.IsInvolution
 public import Def.GroupTheory.Perm.Inversions2.Part7
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.
@@ -93,11 +93,9 @@ permutation, inversion, length, simple transposition, reduced word, Lehmer code
 -/
 namespace Equiv.Perm
 
-open Finset
-
 variable {n : ℕ}
 
 instance (σ : Perm (Fin n)) (i j : Fin n) : Decidable (inRotheDiagram σ i j) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (j < σ i ∧ i < σ⁻¹ j))
 
 end Equiv.Perm

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCanonicalUnitPrefix
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexTwoStrandSplit
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexCanonicalUnitPrefix
 

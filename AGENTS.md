@@ -2,9 +2,9 @@
 Below are guidelines and prompts for using LLMs to write and refactor Lean 4 proofs in this repository.
 
 ## Folder Agent Rules
-- Each agent is assigned a folder containing AGENTS.md, with agent name = folder name, e.g. Nat → `Lemma/Nat`.
-- A child AGENTS.md inherits the rules of the parent AGENTS.md.
-- If the task session of the required agent $AgentName is not present in the Agents-window session list, notify @[root](./AGENTS.md) to create a top-level new task session titled $AgentName under the current workspace, with initial prompt: You're $AgentName, read AGENTS.md.
+- Each agent is assigned a folder `$AgentFolder` containing `AGENTS.md`, where `$AgentName` is the basename of `$AgentFolder`.
+- A child `AGENTS.md` inherits the rules of the parent `AGENTS.md`.
+- If the required agent `$AgentName` is absent from the Agents-window session list, notify @[root](./AGENTS.md) to create a new top-level task session titled `$AgentName` in the current workspace with the initial prompt: `You're $AgentName, read $AgentFolder/AGENTS.md.`
 
 ## Assignment Rule
 If $Assigner wants to edit files beyond his scoped folder, how does he determine $Assignee for a task?
@@ -63,7 +63,7 @@ report the results of $Assignee's task as inputs to $Assigner's subsequent work.
     - scratch files, probes, bisect scripts and ad-hoc tests.
     - agent-specific temporary files under `tmp/$agentName/`, where `$agentName` is the lowercase form of `$AgentName`:
       - `<task>.md` — task prompt.
-      - `<task>.txt` — ordered todo list, topologically sorted when applicable.
+      - `<task>.txt` — todo list, ordered by `scripts/topological_sort.js` if necessary.
       - Other files — task-specific scripts, logs and intermediate results.
   - Except for `tmp/`, an agent seeking to edit files outside its own scope must either: 
     - coordinate with the responsible folder agent via the inter-session protocol above, or

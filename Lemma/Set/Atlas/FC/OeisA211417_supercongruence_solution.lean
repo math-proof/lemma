@@ -1,6 +1,9 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.FC.OeisA211417_supercongruence_solution.Part3
+import Def.FC.OeisA211417_supercongruence_solution.Part2
+import Instance.DecidableEq.UnitIndex
+import Def.OeisA211417.Nat.Nat.Nat.Nat
+import Def.OeisA211417.SimeqUnitIndexS.Lt0.Lt0.Nat.Nat
 open OeisA211417
 open Nat Int Finset
 

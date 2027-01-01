@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FreeIVErgodicClose.Part2
 public import Theorem.StatisticalMechanics.Code.FK.EdgeConfigZ.Part15
 public import Theorem.StatisticalMechanics.Code.FK.FKUniquenessSkeleton.Part3

@@ -4,6 +4,8 @@ public import Def.Data.Fin.SkipTwo
 public import Def.LinearAlgebra.Matrix.Determinant.PermFinset
 public import Theorem.Finset.PermFinset
 public import Def.LinearAlgebra.Matrix.Determinant.DesnanotJacobi.Part4
+public meta import Def.LinearAlgebra.Matrix.Determinant.DesnanotJacobi.Part4
+public meta import Def.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
 open Matrix BigOperators Finset
 
 

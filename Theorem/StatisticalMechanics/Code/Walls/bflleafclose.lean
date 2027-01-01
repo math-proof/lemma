@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bftfinetrif
+import all Def.StatisticalMechanics.Code.Walls.bc67supervertex.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bftfinetrif.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.briraysintree.Part3

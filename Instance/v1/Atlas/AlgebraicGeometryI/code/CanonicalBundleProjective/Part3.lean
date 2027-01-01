@@ -3,7 +3,10 @@ public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalBundleGeneral
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CanonicalBundleGeneral
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CanonicalSheafDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TwistSheaf
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef.Part2
+public import Mathlib.LinearAlgebra.ExteriorPower.Basis
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef
+public import Abbrev.CanonicalSheafDef.Type.Ideal.Type
 public import Def.v1.Atlas.AlgebraicGeometryI.code.TwistSheaf.Part2
 public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalBundleProjective.Part3
 
@@ -24,7 +27,9 @@ open KaehlerDifferential Module CanonicalSheafDef
 
 universe u
 
-section MvPolynomialSmooth
+namespace CanonicalBundleProj
+
+open QCohProjective TwistSheaf
 
 variable (k : Type u) [Field k] (n : ℕ)
 
@@ -32,5 +37,5 @@ variable (k : Type u) [Field k] (n : ℕ)
 instance : Nonempty (GradedModuleData.{u, u} k n) :=
   ⟨structureSheafData k n⟩
 
-end MvPolynomialSmooth
+end CanonicalBundleProj
 end

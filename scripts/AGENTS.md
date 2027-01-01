@@ -9,7 +9,7 @@ This folder owns the algorithmic tools. A script may rewrite files outside `scri
 `node scripts/lint.js [--fix | --no-compile] <file-or-module>` checks the mechanically enforced style rules and prints `warning:LINE:COL: [rule-id] …`. Warnings do not fail the process and are not stored on the lemma row.
 
 - `--no-compile` skips compilation. Use it when only the style warnings matter.
-- `--fix` rewrites the fixable rules in place and stops before compiling. Fixable today: `attr-docstring-spacing`, `binder-nezero-fuse`, `header-spacing`, `paren-redundant-ascription`, `paren-redundant-arith`.
+- `--fix` rewrites the fixable rules in place and stops before compiling. Fixable today: `attr-docstring-spacing`, `binder-nezero-fuse`, `header-spacing`, `matrix-transpose`, `paren-redundant-ascription`, `paren-redundant-arith`, `prefer-max-dot`, `prefer-sum-dot`. `binder-nezero-fuse`, `matrix-transpose` (the `Matrix.transpose f` → `fᵀ` substitution), `prefer-max-dot` (`Function.max f` → `f.max`) and `prefer-sum-dot` carry no local parse proof, so they are reported as skipped and rewritten only when the rule is named explicitly (`applyLintFixes(source, { rules: [...] })`).
 - Tests: `node --test scripts/lint/*.test.js`.
 
 Lint requires the lean.js AST before running any checks. If parsing fails or lint detects a broken AST, stop and report the reproducer to @parser. Keep layout checks on the original source for columns and whitespace.

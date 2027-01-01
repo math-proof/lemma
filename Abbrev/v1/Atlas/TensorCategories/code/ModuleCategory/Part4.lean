@@ -16,7 +16,6 @@ public import Structure.v1.Atlas.TensorCategories.code.ModuleCategory
 
 set_option maxHeartbeats 800000
 
-universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
 

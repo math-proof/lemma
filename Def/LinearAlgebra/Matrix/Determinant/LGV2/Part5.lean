@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Abbrev.LinearAlgebra.Matrix.Determinant.LGV2.Part2
+public import Theorem.LinearAlgebra.Matrix.Determinant.LGV2.Part3
+public import Abbrev.LGV.Type.KVertex.KVertex
 
 @[expose] public section
 

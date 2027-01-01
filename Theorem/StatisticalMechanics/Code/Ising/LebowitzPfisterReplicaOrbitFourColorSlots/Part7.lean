@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part3
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
@@ -33,7 +34,7 @@ variable {V I : Type*} [Fintype V] [DecidableEq V]
     (tag : StatMech.Sharpness.FluxEdgeCopy.Copy
       (lpReplicaCurrentGraph G sites) m -> LPReplicaRowTag) :
     (lpReplicaOrbitFourColorSlotStateOfTag G sites q m hm L tag).allocation =
-      fun e => (L e).1 := rfl
+      fun e => (L e).1 := by rfl
 
 
 @[simp] theorem lpReplicaOrbitFourColorSlotStateOfTag_color_copy

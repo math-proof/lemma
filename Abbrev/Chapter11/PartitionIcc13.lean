@@ -1,5 +1,10 @@
 module
-public import Abbrev.Analysis.Section_11_1.Part4
+public import Mathlib
+public import Abbrev.Analysis.Section_11_1
+public import Abbrev.BoundedInterval.Prop.BoundedInterval.BoundedInterval.joins
+public import Theorem.Analysis.Section_11_1
+public import Theorem.Analysis.Section_11_1.Part6
+public import Abbrev.Partition.Partition.Joins.Partition
 public import Instance.Bot.PartitionI
 @[expose] public section
 

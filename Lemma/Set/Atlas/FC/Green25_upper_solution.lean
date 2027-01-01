@@ -1,6 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.FC.Green25_upper_solution.Part8
+import Def.Green25.FinpartitionIcc1.Nat
 open Asymptotics Filter Finset Green25
 
 

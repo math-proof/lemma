@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneConcreteBondProgram
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneBondwiseOrderedExploration.Part3
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part13
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneConcreteBondProgram
 open SimpleGraph Finset

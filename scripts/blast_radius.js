@@ -18,6 +18,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { lakeModuleTarget as lakeTarget, moduleHeader, moduleStem } from './prune_import.js';
+import { topologicalSort } from './topological_sort.js';
 
 const ROOT = path.dirname(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))));
 const LIBS = [
@@ -143,7 +144,13 @@ export function deepestCallers(target, reverse) {
     .sort(byName);
 }
 
-export function callerFiles(input, { deep = false } = {}) {
+// Order direct callers through intermediate imports too. Leave cycles to
+// Lake for diagnosis and keep the printed caller list unchanged.
+export function buildOrder(selected, reverse) {
+  return topologicalSort(selected, reverse) ?? selected;
+}
+
+export function callerFiles(input, { deep = false, build = false } = {}) {
   const file = resolveInput(input);
   const target = moduleOf(file);
   const { reverse, paths } = buildCallerGraph();
@@ -154,6 +161,7 @@ export function callerFiles(input, { deep = false } = {}) {
     module: target,
     callers: callers.size,
     files: selected.map((module) => paths.get(module) ?? module),
+    ...(build && !deep ? { ordered: buildOrder(selected, reverse).map(name => paths.get(name)) } : {}),
   };
 }
 
@@ -198,17 +206,29 @@ export function ownerOf(file) {
 
 const LOCK_DIR = path.join(ROOT, 'tmp', 'lean-module-locks');
 
-function lakeBuild(file) {
+function lakeBuild(file, mode) {
   const module = lakeTarget(file);
+  const probe = mode !== 'wait';
   const result = withModuleLock(module, () => {
-    console.error(`lake build ${module}`);
+    console.error(`${probe ? 'trying ' : ''}lake build ${module}`);
     return spawnSync('lake', ['build', module], {
       cwd: ROOT,
-      env: { ...process.env, LEAN_NUM_THREADS: '2' },
-      stdio: 'inherit',
+      env: { ...process.env, LEAN_NUM_THREADS: '2',
+        LEAN_BLAST_PROBE: probe ? module : '', LEAN_BLAST_LOCAL_ONLY: mode === 'local' ? '1' : '0' },
+      stdio: probe ? ['inherit', 'inherit', 'inherit', 'pipe'] : 'inherit',
     });
-  });
+  }, probe);
+  // An Echo owner may still be preparing its build. Its dependency
+  // reservations cannot be inferred from the outer module lock alone.
+  if (result === null) return 'unknown';
   if (result.error) throw new Error(`could not run lake build ${module}: ${result.error.message}`);
+  if (probe && result.status === 75) {
+    const reply = result.output[3]?.toString();
+    if (reply === 'busy\n' || reply === 'unknown\n') {
+      console.error(`deferring ${module} (${reply === 'busy\n' ? 'build lock' : 'unverified dependencies'})`);
+      return reply.trim();
+    }
+  }
   if (result.status === 0) return true;
   const owner = ownerOf(file);
   console.error(`error: lake build ${module} failed`);
@@ -216,7 +236,7 @@ function lakeBuild(file) {
   return false;
 }
 
-function withModuleLock(module, fn) {
+function withModuleLock(module, fn, probe) {
   fs.mkdirSync(LOCK_DIR, { recursive: true });
   const hash = createHash('sha256').update(module, 'utf8').digest('hex');
   // Keep the inode shared with Echo and any waiters after closing the fd.
@@ -226,6 +246,7 @@ function withModuleLock(module, fn) {
       stdio: ['ignore', 'ignore', 'inherit', fd],
     });
     if (result.status === 75) {
+      if (probe) return null;
       console.error(`waiting for the build lock on ${module}...`);
       result = spawnSync('flock', ['-x', '3'], {
         stdio: ['ignore', 'ignore', 'inherit', fd],
@@ -239,10 +260,27 @@ function withModuleLock(module, fn) {
   }
 }
 
-function buildSequentially(files) {
-  for (const file of files) {
-    if (!lakeBuild(file)) process.exitCode = 1;
+export function buildSequentially(files, run = lakeBuild) {
+  const pending = [...files];
+  let success = true;
+  while (pending.length) {
+    let completed = -1;
+    for (let i = 0; pending.length > 1 && i < pending.length; i++) {
+      const result = run(pending[i], i ? 'local' : 'probe');
+      if (result === 'unknown') break;
+      if (result !== 'busy') {
+        if (!result) success = false;
+        completed = i;
+        break;
+      }
+    }
+    if (completed === -1) {
+      completed = 0;
+      if (!run(pending[0], 'wait')) success = false;
+    }
+    pending.splice(completed, 1);
   }
+  return success;
 }
 
 function main(args) {
@@ -255,10 +293,11 @@ function main(args) {
   if (parsed.help) {
     console.log(USAGE);
     console.log('--build builds callers sequentially, or the input if no callers are selected.');
+    console.log('Busy callers may be deferred when the guard verifies local dependencies.');
     console.log('Concurrent runs and Echo share an exclusive lock per target. Different targets can build concurrently.');
     return;
   }
-  const report = callerFiles(parsed.input, { deep: parsed.deep });
+  const report = callerFiles(parsed.input, parsed);
   if (parsed.count) {
     console.log(report.callers);
     return;
@@ -269,7 +308,7 @@ function main(args) {
   for (const file of report.files) console.log(file);
   if (!parsed.build) return;
   const targets = report.files.length ? report.files : [report.file];
-  buildSequentially(targets);
+  if (!buildSequentially(report.ordered?.length ? report.ordered : targets)) process.exitCode = 1;
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {

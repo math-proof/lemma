@@ -20,7 +20,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
-def doubledAlignedVertex
+@[expose] def doubledAlignedVertex
     {T : EvenTorus} {omega eta : SixVertexArrows T}
     (x : DoubledAlignedState omega eta) : T.Vertex :=
   x.1.1.1.1

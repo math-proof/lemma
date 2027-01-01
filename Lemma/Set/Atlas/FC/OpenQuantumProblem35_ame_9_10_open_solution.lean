@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.FC.OpenQuantumProblem35_ame_9_10_open_solution.Part8
+import Def.OpenQuantumProblem35.SimeqPermFirstSet_Fin4.PermFin9
+import Def.OpenQuantumProblem35.SimeqBrace_Fin5.PermFin9
 open OpenQuantumProblem35
 open scoped BigOperators
 

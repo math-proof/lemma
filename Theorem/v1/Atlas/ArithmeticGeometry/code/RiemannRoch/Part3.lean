@@ -22,6 +22,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CanonicalDivisors
 public import Def.v1.Atlas.ArithmeticGeometry.code.CanonicalDivisors.Part2
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.Divisors.Part3
 public import Class.RiemannRochData.Type.Type.Type.Field.Field.Algebra
+public import Abbrev.Type.Type.Type
 open scoped RestrictedProduct
 open ClosedPoint ClosedPoint.CurveWithOrd
 

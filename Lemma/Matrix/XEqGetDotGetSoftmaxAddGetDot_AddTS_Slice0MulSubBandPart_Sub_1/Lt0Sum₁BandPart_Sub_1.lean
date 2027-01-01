@@ -1,4 +1,4 @@
-import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum
+import Lemma.Matrix.XEqMulSoftmaxSub_Mul_Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum₁BandPartGet1
 import Instance.Coe.Int.Nat
 import Instance.Coe.FunctionFin_Function.Matrix_Fin
 import Mathlib.Data.Int.Notation
@@ -186,9 +186,18 @@ private lemma direct_slice
   have hl : ((l - 1 : ℕ) : ℤ) = (l : ℤ) - 1 := by
     rw [Nat.cast_sub (Nat.succ_le_of_lt (NeZero.pos l))]
     norm_num
-  have hmain := XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum
+  have hmain := XEqMulSoftmaxSub_Mul_Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum₁BandPartGet1
     (n := n) (d_z := d_z) (l := l - 1) (u := u - 1) (d := d) (α := ℝ*) h_sum A
     (V + V'[i])
+  have hbr :
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
+      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d) * ∞) := by
+    ext p q
+    change (A : ℝ* ^ (n × n)) p q + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d - (𝟙[n, n] : ℝ* ^ (n × n))) p q * ∞ =
+      (A : ℝ* ^ (n × n)) p q - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) d) p q * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  rw [← hbr] at hmain
   refine HasEquiv.Equiv.trans ?_ ((hmain i s).trans (XEq.of.Eq ?_))
   ·
     apply XEq.of.Eq
@@ -994,4 +1003,4 @@ private lemma compact
 
 
 -- created on 2021-12-26
--- updated on 2026-12-30
+-- updated on 2027-01-01

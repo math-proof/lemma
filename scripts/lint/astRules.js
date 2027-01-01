@@ -22,6 +22,8 @@ AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-pi');
 AST_RULES.add('prefer-sin-cos');
 AST_RULES.add('prefer-factorial-dot');
+AST_RULES.add('prefer-sum-dot');
+AST_RULES.add('prefer-max-dot');
 AST_RULES.add('prefer-infix-heq');
 AST_RULES.add('paren-redundant-proj');
 AST_RULES.add('have-outside-and');
@@ -395,39 +397,43 @@ function instanceVariant(ctx, node) {
 
 /**
  * `let x : A → B := fun a => e` → `let x (a : A) : B := e`.
- * One non-dependent arrow and one `fun` binder. A bare binder takes `A`; a typed
- * binder must already be `A`. Patterns, several binders, `(x : A) → B`, and `→ₗ` stay.
+ * Pair each binder with a non-dependent arrow. Preserve any remaining result type.
  * Not an AGENTS.md rule.
  */
 function letFunBinder(ctx, node) {
     const {
-        LeanAssign, LeanColon, Lean_rightarrow, LeanFun, LeanRightarrow, Lean_mapsto, LeanToken, LeanParenthesis,
+        LeanAssign, LeanColon, Lean_rightarrow, LeanFun, LeanRightarrow, Lean_mapsto, LeanToken, LeanArgsSpaceSeparated,
     } = Lean.classes;
     if (node.operator !== 'let' || node.inst) return;
     const assign = node.args?.[0];
     if (!(assign instanceof LeanAssign)) return;
     const colon = assign.lhs;
     if (!(colon instanceof LeanColon) || !(colon.lhs instanceof LeanToken)) return;
-    let arrow = colon.rhs;
-    while (arrow instanceof LeanParenthesis) arrow = arrow.arg;
-    if (!(arrow instanceof Lean_rightarrow) || arrow.subscript || arrow.modifier) return;
-    // `(x : A) → B` is a dependent arrow, not `A → B`.
-    if (unwrapParens(arrow.lhs) instanceof LeanColon) return;
-    let value = assign.rhs;
-    while (value instanceof LeanParenthesis) value = value.arg;
+    let value = unwrapParens(assign.rhs);
+    while (value instanceof Lean.classes.LeanArgsNewLineSeparated && value.args.length === 1)
+        value = unwrapParens(value.args[0]);
     if (!(value instanceof LeanFun) || value.is_match_lambda) return;
     const lam = value.arg;
     if (!(lam instanceof LeanRightarrow) && !(lam instanceof Lean_mapsto)) return;
-    const binder = singleFunBinder(lam.lhs);
-    if (!binder) return;
-    if (binder.typeNode && collapse(String(binder.typeNode)) !== collapse(String(arrow.lhs))) return;
     const sp = (n) => String(n).replace(/\s+/g, ' ').trim();
     const show = (s) => (s.length > 100 ? `${s.slice(0, 97)}…` : s);
-    const typeText = binder.typeNode ? sp(binder.typeNode) : sp(arrow.lhs);
-    const before = `let ${colon.lhs.text} : ${sp(arrow)} := fun ${sp(lam.lhs)} ${lam.operator} ${sp(lam.rhs)}`;
-    const after = `let ${colon.lhs.text} (${binder.name} : ${typeText}) : ${sp(arrow.rhs)} := ${sp(lam.rhs)}`;
+    const params = [];
+    let result = colon.rhs;
+    for (const arg of lam.lhs instanceof LeanArgsSpaceSeparated ? lam.lhs.args : [lam.lhs]) {
+        const binder = singleFunBinder(arg);
+        const arrow = unwrapParens(result);
+        if (!binder || !(arrow instanceof Lean_rightarrow) || arrow.subscript || arrow.modifier) return;
+        if (unwrapParens(arrow.lhs) instanceof LeanColon) return;
+        if (binder.typeNode && collapse(String(binder.typeNode)) !== collapse(String(arrow.lhs))) return;
+        // Moving a binder into the signature must not capture an outer name.
+        if (mentions(arrow.rhs, binder.name)) return;
+        params.push(`(${binder.name} : ${sp(binder.typeNode ?? arrow.lhs)})`);
+        result = arrow.rhs;
+    }
+    const before = `let ${colon.lhs.text} : ${sp(colon.rhs)} := fun ${sp(lam.lhs)} ${lam.operator} ${sp(lam.rhs)}`;
+    const after = `let ${colon.lhs.text} ${params.join(' ')} : ${sp(result)} := ${sp(lam.rhs)}`;
     ctx.warnAst('let-fun-binder', node,
-        `\`${show(before)}\` → \`${show(after)}\`: write the function parameter on \`let\``,
+        `\`${show(before)}\` → \`${show(after)}\`: write the function ${params.length === 1 ? 'parameter' : 'parameters'} on \`let\``,
         1);
 }
 
@@ -618,23 +624,45 @@ function finGetElemProof(ctx, sink, node, scope) {
         (hints ? `; if the Nat lookup is unavailable, add ${hints}` : ''), 1);
 }
 
-/** Tactics whose space-separated argument list is a list of bound names, not an application. */
+// Keep the original AST for a local function signature. Only plain explicit
+// binders can be treated as arrows without substituting dependent types.
+function localFunctionParams(type) {
+    const { LeanColon, LeanArgsSpaceSeparated, LeanToken, LeanParenthesis } = Lean.classes;
+    if (!(type instanceof LeanColon) || !(type.lhs instanceof LeanArgsSpaceSeparated)) return null;
+    const [name, ...params] = type.lhs.args;
+    if (!(name instanceof LeanToken) || !params.length) return null;
+    const binders = [];
+    for (const param of params) {
+        if (!(param instanceof LeanParenthesis) || !(param.arg instanceof LeanColon)) return null;
+        const group = typedBinders(param);
+        if (!group.length) return null;
+        binders.push(...group);
+    }
+    return binders;
+}
+
 function natGetElemApp(sink, node, scope) {
     const raw = term => String(term).trim();
     const { LeanToken, Lean_rightarrow, LeanColon, LeanRightarrow, LeanTactic } = Lean.classes;
     const [head, index] = node.args;
-    if (node.args.length !== 2 || !(head instanceof LeanToken)) return;
+    const name = scopedIdentifier(head);
+    if (!index || !name || unwrapParens(index) instanceof Lean.classes.LeanAssign) return;
     const parent = node.parent;
     if ((parent instanceof LeanColon || parent instanceof LeanRightarrow) && parent.lhs === node) return;
     if (parent instanceof LeanTactic && INTRO_TACTICS.has(parent.tacticName)) return;
-    const type = unwrapParens(scope.get(head.text));
-    if (!(type instanceof Lean_rightarrow)) return;
+    const type = unwrapParens(scope.get(name));
+    const params = localFunctionParams(type);
+    if (params) {
+        const [first, ...rest] = params;
+        if (rest.some(b => mentions(b.type, first.name)) || mentions(type.rhs, first.name)) return;
+    } else if (!(type instanceof Lean_rightarrow) || type.subscript || type.modifier) return;
     // A dependent domain (n : ℕ) is a colon, not a bare Nat token.
-    const domain = unwrapParens(type.lhs);
+    const domain = unwrapParens(params ? params[0].type : type.lhs);
     if (!(domain instanceof LeanToken) || !['ℕ', 'Nat'].includes(domain.text) || scope.has(domain.text)) return;
     if (['Prop', 'Type', 'Sort'].includes(typeHeadName(type.rhs))) return;
+    const replacement = [`${raw(head)}[${raw(unwrapParens(index))}]`, ...node.args.slice(2).map(raw)].join(' ');
     sink.warnAst('nat-getelem-app', node,
-        `prefer \`${head.text}[${raw(index)}]\` over \`${raw(node)}\` for the Nat-indexed function`, 1);
+        `prefer \`${replacement}\` over \`${raw(node)}\` for the Nat-indexed function`, 1);
 }
 
 const INTRO_TACTICS = new Set(['intro', 'intros', 'rintro', 'rintros', 'obtain', 'rcases', 'introFacts']);
@@ -1002,11 +1030,24 @@ function isRandomNotationBodyParen(node) {
  * (`𝔼[x[k]: π](x[k])` does not parse without them). Not an AGENTS.md rule (user request).
  */
 function parenGetElem(ctx, node) {
-    const { LeanParenthesis, LeanGet, LeanGetElemQuote } = Lean.classes;
+    const { LeanParenthesis, LeanGet, LeanGetElemQuote, LeanGetElemQue, LeanColon, LeanAssign } = Lean.classes;
     if (!(node instanceof LeanParenthesis)) return;
+    const parent = node.parent;
+    // Only the entire index is delimited by brackets. Keep tuples, sections
+    // and ascriptions (a bare colon can turn an index into a slice).
+    if ((parent instanceof LeanGet || parent instanceof LeanGetElemQuote || parent instanceof LeanGetElemQue) &&
+        parent.args[1] === node) {
+        if (!node.arg || node.latexParenRequired() || node.arg instanceof LeanColon || node.arg instanceof LeanAssign) return;
+        const suffix = parent instanceof LeanGetElemQuote ? `'${parent.args[2]}` :
+            parent instanceof LeanGetElemQue ? '?' : '';
+        const suggestion = `${parent.args[0]}[${node.arg}]${suffix}`;
+        ctx.warnAst('paren-getelem', node,
+            `\`${parent}\` → \`${suggestion}\`: parentheses around the entire index are redundant`,
+            1, null, String(parent));
+        return;
+    }
     // `(c)[i]'h₁`: the pair is the base of an enclosing indexing node, not a wrapper
     // around the whole GetElem. Only names / dotted names are safe to unwrap.
-    const parent = node.parent;
     if (parent && parent.args?.[0] === node && parent !== node.arg &&
         (parent instanceof LeanGet || parent instanceof LeanGetElemQuote) && isBareName(node.arg)) {
         const expression = String(parent).trim();
@@ -1949,20 +1990,28 @@ function binderInner(node) {
     }
 }
 
+// Quoting changes the spelling, not the name used for shadowing.
+function scopedIdentifier(node) {
+    const { LeanToken, LeanDoubleAngleQuotation } = Lean.classes;
+    if (node instanceof LeanDoubleAngleQuotation) node = node.arg;
+    return node instanceof LeanToken ? node.text : null;
+}
+
 /**
  * `(a b : T)` / `{d : ℕ}` / `(i : Fin n)` → `[{ name, type }]`; an unannotated binder
  * (`∑ t, …`, `fun t => …`) gives `type: null` — unknown types are never guessed.
  */
 function typedBinders(node) {
-    const { LeanColon, LeanToken, LeanArgsSpaceSeparated } = Lean.classes;
+    const { LeanColon, LeanArgsSpaceSeparated } = Lean.classes;
     const body = binderInner(node);
     if (body instanceof LeanColon) {
         const lhs = body.lhs instanceof LeanArgsSpaceSeparated ? body.lhs.args : [body.lhs];
-        if (!lhs.length || !lhs.every((n) => n instanceof LeanToken)) return [];
-        return lhs.map((n) => ({ name: n.text, type: body.rhs }));
+        const names = lhs.map(scopedIdentifier);
+        if (names.includes(null)) return [];
+        return names.map(name => ({ name, type: body.rhs }));
     }
-    if (body instanceof LeanToken) return [{ name: body.text, type: null }];
-    return [];
+    const name = scopedIdentifier(body);
+    return name == null ? [] : [{ name, type: null }];
 }
 
 /** identifier head of a type node: `Fin d` → `Fin`, `EuclideanSpace ℝ (Fin n)` → `EuclideanSpace` */
@@ -2199,6 +2248,99 @@ function preferFactorialDot(sink, node, scope) {
 }
 
 /**
+ * `Function.sum f` → `f.sum` and `Function.max f` → `f.max`: generalized field notation for
+ * `Function` helpers. The receiver keeps the parentheses it was written with, so
+ * `Function.sum (Matrix.transpose (G + x' t).exp)` becomes
+ * `(Matrix.transpose (G + x' t).exp).sum`, and `Function.max (G + x'[t])ᵀ` becomes
+ * `(G + x'[t])ᵀ.max`. An unparenthesized lambda receives the pair that postfix field notation needs:
+ * `Function.max fun b => …` → `(fun b => …).max`.
+ *
+ * A parenthesized application in head position also moves its extra arguments out:
+ * `(Function.sum f) a` → `f.sum a`; the unparenthesized `Function.sum f a` is the same term
+ * (application is left-associative) and rewrites the same way. A bare `Function.<field>` reference
+ * (`rw [Function.sum]`, `rw [Function.max, …]`, `simp [Function.sum]`) has no argument and is never
+ * flagged, as are `@Function.<field> …` and a locally bound `Function`. A `_` receiver is skipped:
+ * the hole carries no type for the field lookup.
+ *
+ * The replacement is emitted as `fix.mode: 'replace'`, but it has no local parse proof;
+ * `applyLintFixes` therefore leaves it as a warning unless the caller names this rule explicitly.
+ */
+function preferFunctionFieldDot(sink, node, scope, field, rule) {
+    const { LeanArgsSpaceSeparated, LeanFun, LeanParenthesis, LeanProperty, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanArgsSpaceSeparated) || (node.args?.length ?? 0) < 2) return;
+    if (scope.has('Function')) return;
+    // `(Function.field f) a` is reported once, on the enclosing application, which also
+    // moves the extra arguments out of the parentheses.
+    if (node.parent instanceof LeanParenthesis && node.parent.arg === node &&
+        node.parent.parent instanceof LeanArgsSpaceSeparated && node.parent.parent.args?.[0] === node.parent) return;
+    const isTarget = (h) => h instanceof LeanProperty && h.lhs instanceof LeanToken && h.lhs.text === 'Function' &&
+        h.rhs instanceof LeanToken && h.rhs.text === field;
+    let args = node.args;
+    let outer = [];
+    if (!isTarget(args[0])) {
+        // `(Function.field f) a`: the parenthesized application is the head of this one
+        const inner = args[0] instanceof LeanParenthesis ? args[0].arg : null;
+        if (!(inner instanceof LeanArgsSpaceSeparated) || !isTarget(inner.args?.[0])) return;
+        args = inner.args;
+        outer = node.args.slice(1);
+    }
+    const recv = args[1];
+    if (!recv) return;
+    const recvText = String(recv).replace(/\s+/g, ' ').trim();
+    if (!recvText || recvText === '_') return;
+    const dottedReceiver = recv instanceof LeanFun ? `(${recvText})` : recvText;
+    const extra = [...args.slice(2), ...outer].map((a) => String(a).replace(/\s+/g, ' ').trim());
+    const shown = String(node).replace(/\s+/g, ' ').trim();
+    const rewritten = [`${dottedReceiver}.${field}`, ...extra].join(' ');
+    sink.warnAst(rule, node, `\`${shown}\` should be simplified to \`${rewritten}\``,
+        1, null, shown, { fix: { text: shown, with: rewritten, mode: 'replace' } });
+}
+
+function preferSumDot(sink, node, scope) {
+    preferFunctionFieldDot(sink, node, scope, 'sum', 'prefer-sum-dot');
+}
+
+function preferMaxDot(sink, node, scope) {
+    preferFunctionFieldDot(sink, node, scope, 'max', 'prefer-max-dot');
+}
+
+/**
+ * `Matrix.transpose f` → `fᵀ`: `ᵀ` is the postfix spelling of the same function (Mathlib's
+ * `postfix:1024 "ᵀ"` in `scoped[Matrix]`; the repository re-declares it in `Notation/Transpose.lean`).
+ * `matrix-transpose` already reports `A.transpose` when it can track `A`'s matrix type; this branch
+ * catches the applied form, whose receiver is a compound term with no tracked type
+ * (`Matrix.transpose (G + x' t).exp`).
+ *
+ * The pair the source wrote around the application only groups it, so it goes away with the
+ * rewrite: `(Matrix.transpose X).sum.log` → `Xᵀ.sum.log`. `ᵀ` binds tighter than application and
+ * field notation, so the result reads exactly as before. A receiver with a top-level space keeps
+ * its own pair (`Matrix.transpose (f x)` → `(f x)ᵀ`), since `ᵀ` would otherwise attach to the last atom.
+ * Fixable, but **not by default**: a notation substitution has no local parse proof (see "Fix safety"
+ * in `lint/README.md`), so `--fix` reports it as skipped and the rewrite happens only when the rule is
+ * named explicitly (`applyLintFixes(source, { rules: ['matrix-transpose'] })`). Not an AGENTS.md rule
+ * beyond the existing `matrix-transpose` convention quote.
+ */
+function preferTransposeNotation(sink, node, scope) {
+    const { LeanArgsSpaceSeparated, LeanParenthesis, LeanProperty, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanArgsSpaceSeparated) || (node.args?.length ?? 0) < 2) return;
+    if (scope.has('Matrix')) return;
+    const [head, recv, ...rest] = node.args;
+    if (!(head instanceof LeanProperty) || !(head.lhs instanceof LeanToken) || head.lhs.text !== 'Matrix' ||
+        !(head.rhs instanceof LeanToken) || head.rhs.text !== 'transpose') return;
+    const recvText = String(recv ?? '').replace(/\s+/g, ' ').trim();
+    if (!recvText || recvText === '_') return;
+    const operand = hasTopLevelSpace(recvText) ? `(${recvText})ᵀ` : `${recvText}ᵀ`;
+    const postfixed = [operand, ...rest.map((a) => String(a).replace(/\s+/g, ' ').trim())].join(' ');
+    // a grouping pair around the whole application; not the notation's own delimiter (`𝔼[…]`, `ℙ[…]`)
+    const paren = node.parent instanceof LeanParenthesis && (node.parent.arg ?? node.parent.args?.[0]) === node &&
+        !isRandomNotationBodyParen(node.parent) ? node.parent : null;
+    const shown = paren ? `(${String(node).replace(/\s+/g, ' ').trim()})` : String(node).replace(/\s+/g, ' ').trim();
+    sink.warnAst('matrix-transpose', node,
+        `\`${shown}\` can be written \`${postfixed}\` (requires \`open scoped Matrix\`)`,
+        1, null, shown, { fix: { text: shown, with: postfixed, mode: 'replace' } });
+}
+
+/**
  * The two operand types of `A ⊕ B` → `[A, B]`. The grammar nests `A ⊕ B ≃ C` as
  * `A ⊕ (B ≃ C)` (the `≃` lands in the `⊕` right operand), so that shape is normalized
  * back to `A ⊕ B` — the `toFun` of the enclosing equivalence then has scrutinee `A ⊕ B`.
@@ -2260,7 +2402,7 @@ function sumPatternBindings(value, type) {
  * declared type *head* is compared (no elaboration); `simp [Fin.ropeEven]` has no argument and is
  * therefore never flagged. Not an AGENTS.md rule (user request).
  */
-function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqrt, factorialDot, heq, finProof, natApp, transpose, mulvec, product, matrixOf, vecCons }) {
+function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sumDot, maxDot, sqrt, factorialDot, heq, finProof, natApp, transpose, mulvec, product, matrixOf, vecCons }) {
     if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return; // generated by render.js --echo
     const {
         LeanAssign, LeanColon, LeanArgsSpaceSeparated, LeanProperty, LeanToken, LeanGet,
@@ -2388,12 +2530,27 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
     };
 
     // Return the existing type node only when the expression itself is real.
-    // The expected type of Real.exp alone would also accept coerced inputs.
+    // Real.exp and Real.log also accept inputs coerced from other types.
     const realType = (expr, scope) => {
         const term = unwrapParens(expr);
         if (!term) return null;
         const real = type => dotTypeHeadMatches(typeHeadName(type), 'Real', true) ? type : null;
         if (term instanceof LeanToken) return real(scope.get(term.text));
+        if (term instanceof LeanArgsSpaceSeparated) {
+            const [fn, ...args] = term.args;
+            if (!(fn instanceof LeanToken)) return null;
+            let type = scope.get(fn.text);
+            const params = localFunctionParams(type);
+            if (params) return args.length === params.length && !params.some(p => mentions(type.rhs, p.name))
+                ? real(type.rhs) : null;
+            for (const arg of args) {
+                const arrow = unwrapParens(type);
+                if (!(arrow instanceof Lean.classes.Lean_rightarrow) || arrow.subscript || arrow.modifier ||
+                    unwrapParens(arrow.lhs) instanceof LeanColon || unwrapParens(arg) instanceof LeanAssign) return null;
+                type = arrow.rhs;
+            }
+            return real(type);
+        }
         if (term instanceof LeanColon) return real(term.rhs);
         if (term instanceof LeanGet && !(term.rhs instanceof LeanColon)) return realElementType(term.lhs, scope);
         if (term instanceof Lean.classes.LeanNeg) return realType(term.arg, scope);
@@ -2449,13 +2606,15 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         const ns = head.lhs.text;
         const field = head.rhs.text;
         if (!ns || !field || scope.has(ns)) return;
-        if (ns === 'Real' && field === 'exp') {
+        // `Function.sum f` / `Function.max f` have dedicated rules with their own fixers
+        if (ns === 'Function' && (field === 'sum' || field === 'max')) return;
+        if (ns === 'Real' && (field === 'exp' || field === 'log')) {
             if (args.length !== 2 || !realType(args[1], scope)) return;
             const shown = String(node).replace(/\s+/g, ' ').trim();
             const operand = String(args[1]).replace(/\s+/g, ' ').trim();
             const recv = args[1] instanceof LeanToken || args[1] instanceof Lean.classes.LeanParenthesis ||
                 args[1] instanceof LeanGet ? operand : `(${operand})`;
-            sink.warnAst('dot-notation', node, `\`${shown}\` can be written \`${recv}.exp\``, 1, null, shown, null, true);
+            sink.warnAst('dot-notation', node, `\`${shown}\` can be written \`${recv}.${field}\``, 1, null, shown, null, true);
             return;
         }
 
@@ -2585,6 +2744,8 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         if (item instanceof LeanTactic && item.tacticName === 'intro') return item.args.flatMap(typedBinders);
         if (!(item instanceof LeanLet) && !(item instanceof LeanHave)) return [];
         const head = item.args?.[0];
+        if (item instanceof LeanLet && head instanceof LeanAssign && localFunctionParams(head.lhs))
+            return [{ name: head.lhs.lhs.args[0].text, type: head.lhs }];
         if ((dot || transpose || mulvec) && item instanceof LeanLet && head instanceof LeanAssign && head.lhs instanceof LeanToken)
             return [{ name: head.lhs.text, type: realType(head.rhs, scope) ??
                 ((transpose || mulvec) ? matrixType(head.rhs, scope) : null) }];
@@ -2618,6 +2779,9 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         if (node instanceof LeanArgsSpaceSeparated) {
             if (natApp) natGetElemApp(sink, node, scope);
             if (sincos) preferSinCos(sink, node, scope);
+            if (sumDot) preferSumDot(sink, node, scope);
+            if (maxDot) preferMaxDot(sink, node, scope);
+            if (transpose) preferTransposeNotation(sink, node, scope);
             if (factorialDot) preferFactorialDot(sink, node, scope);
             if (sqrt) preferSqrtNotation(ctx, sink, node, scope);
             if (heq && node.args.length === 3) {
@@ -2642,6 +2806,17 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
         if (node instanceof LeanLet || node instanceof LeanHave) {
             const head = node.args?.[0];
             if (head instanceof LeanAssign && head.lhs instanceof LeanColon) {
+                const params = localFunctionParams(head.lhs);
+                if (params) {
+                    const inner = new Map(scope);
+                    for (const b of params) {
+                        walkTerm(b.type, inner);
+                        inner.set(b.name, b.type);
+                    }
+                    walkTerm(head.lhs.rhs, inner);
+                    walkTerm(head.rhs, inner);
+                    return;
+                }
                 const patterns = sumPatternBindings(head.rhs, head.lhs.rhs);
                 if (patterns?.size) {
                     walkTerm(head.lhs, scope);
@@ -2656,9 +2831,15 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
             const binder = node.args?.[0];
             const body = node.args?.[1];
             if (binder != null && body != null) {
-                walkTerm(binder, scope); // the annotation is outside the binder's scope
                 const inner = new Map(scope);
-                for (const b of typedBinders(binder)) inner.set(b.name, b.type);
+                const params = binder instanceof LeanArgsSpaceSeparated &&
+                    (node instanceof Lean_forall || node instanceof Lean_exists) ? binder.args : [binder];
+                for (const param of params) {
+                    const bindings = typedBinders(param);
+                    if (!bindings.length) walkTerm(param, inner);
+                    else if (bindings[0].type) walkTerm(bindings[0].type, inner);
+                    for (const b of bindings) inner.set(b.name, b.type);
+                }
                 walkTerm(body, inner);
                 return;
             }
@@ -2668,7 +2849,8 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sqr
             if (arrow instanceof LeanRightarrow) {
                 walkTerm(arrow.lhs, scope);
                 const inner = new Map(scope);
-                for (const b of typedBinders(arrow.lhs)) inner.set(b.name, b.type);
+                const params = arrow.lhs instanceof LeanArgsSpaceSeparated ? arrow.lhs.args : [arrow.lhs];
+                for (const b of params.flatMap(typedBinders)) inner.set(b.name, b.type);
                 walkTerm(arrow.rhs, inner);
                 return;
             }
@@ -3251,6 +3433,8 @@ export function astRules(ctx, tree) {
         imaginary: enabled('prefer-imaginary-unit'),
         pi: enabled('prefer-pi'),
         sincos: enabled('prefer-sin-cos'),
+        sumDot: enabled('prefer-sum-dot'),
+        maxDot: enabled('prefer-max-dot'),
         factorialDot: enabled('prefer-factorial-dot'),
         sqrt: enabled('prefer-sqrt-notation'),
         heq: enabled('prefer-infix-heq'),

@@ -20,13 +20,13 @@ namespace StatMech.FrontierA
 variable {A B : Type*} [Fintype A] [Fintype B]
 
 
-noncomputable def bipartiteLeftSurplusToken
+@[expose] noncomputable def bipartiteLeftSurplusToken
     [DecidableEq B] (r : A -> B -> Prop) [DecidableRel r]
     (S : Finset A) (base : ↑S -> B) : Type _ :=
   Σ a : ↑S, ↑((Finset.univ.filter (r a.1)).erase (base a))
 
 
-noncomputable def bipartiteRightCollisionToken
+@[expose] noncomputable def bipartiteRightCollisionToken
     [DecidableEq A] (r : A -> B -> Prop) [DecidableRel r]
     (S : Finset A) (N : Finset B) (base : ↑N -> A) : Type _ :=
   Σ b : ↑N, ↑((S.filter fun a => r a b.1).erase (base b))

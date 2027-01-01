@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part83
+import all Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWContactFreeSourceArc
+import all Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part80
 public import Theorem.StatisticalMechanics.Code.Universality.RSWContactFreeSourceArc
 public import Theorem.StatisticalMechanics.Code.Universality.RSWAxisOrContactObstruction.Part2
 open Function MeasureTheory Set

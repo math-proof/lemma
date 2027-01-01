@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialP2Reindex.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part2
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateReindex.Part3
 public import Structure.StatisticalMechanics.Code.Sharpness.BackboneP2CoordinateToggleObstruction
 open SimpleGraph Finset BigOperators

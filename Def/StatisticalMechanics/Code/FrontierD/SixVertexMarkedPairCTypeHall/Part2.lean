@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPairReconnectionWitness
 public import Mathlib.Data.Fintype.EquivFin

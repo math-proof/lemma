@@ -1,6 +1,13 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.FC.Erdos138_dvd_two_pow_solution.Part3
+import Def.FC.Erdos138_dvd_two_pow_solution.Part2
+import Def.Erdos138.LinearRecurrence.Polynomial
+import Def.Erdos138.LinearRecurrence.LinearRecurrence.Function
+import Def.Erdos138.PolynomialZMod2.Nat.FinsetNat
+import Def.Erdos138.ZMod2.Nat.Nat.Nat.FinsetNat
+import Def.Erdos138.ZMod2.Nat.FinsetNat
+import Def.Erdos138.Fin2.Nat.FinsetNat
+import Def.Erdos138.ZMod2.Nat.Nat.Nat.Nat
 open Nat Filter Erdos138
 
 

@@ -1,5 +1,6 @@
 import Lemma.Bool.SEq.is.Eq
-import Def.Data.Tensor.VStack
+import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
+import Def.Tensor_Cons.Tensor_ConsAdd.Tensor_Cons
 open Bool
 
 

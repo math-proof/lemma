@@ -2,7 +2,8 @@ module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.Combinatorics.Young.MonomialSymmetric.Part6
-public import Abbrev.Combinatorics.Young.LittlewoodRichardson.Part3
+public import Def.Combinatorics.Young.LittlewoodRichardson.Part13
+public import Abbrev.AlgebraicCombinatorics.Nat.Nat.LtAddVal_1.Fin.Fin.Tableau
 open Finset Function BigOperators Polynomial MvPolynomial
 
 

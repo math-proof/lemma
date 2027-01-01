@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part10
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part15
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part16
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part18
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part16
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPairSwitchNoUnitCounterexample.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard

@@ -53,7 +53,7 @@ public import Def.Data.Tensor.Triu
 public import Def.Data.Tensor.Inv
 public import Def.Data.Tensor.Det
 public import Def.Data.Tensor.Softmax
-public import Def.Data.Tensor.Sigmoid
+public import Def.Data.Vector.Functions
 public import Def.Tensor.Tensor.Function
 public import Def.Tensor.Tensor.Tensor.Function_Function
 public import Def.FunctionFin_Tensor.Tensor_Cons

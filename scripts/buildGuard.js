@@ -5,6 +5,7 @@ import path from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const slice = 'leanbuild.slice';
@@ -37,7 +38,8 @@ function event(type, pid, { file, label }, detail) {
     const usage = detail.effective == null ? '' : ` (memory: ${(detail.effective / GiB).toFixed(2)} GiB)`;
     const target = label !== file && detail.key?.startsWith('target:') ? detail.key.slice(7) : '';
     const blocker = target.length > 100 ? target.slice(0, 48) + '…' + target.slice(-48) : target;
-    console.error(`[buildGuard] ${type === 'queue' ? 'queued' : 'resuming'} ${label} — ${detail.reason}${blocker ? ' on ' + blocker : ''}${usage}`);
+    const progress = detail.ready ? `, starting ${detail.ready} now` : '';
+    console.error(`[buildGuard] ${type === 'queue' ? 'queued' : 'resuming'} ${label} — ${detail.reason}${blocker ? ' on ' + blocker : ''}${usage}${progress}`);
   } else if (type === 'exit') {
     console.error(`[buildGuard] ${label} — ${detail.signal || 'exit ' + detail.code} — ${detail.reason}`);
   }
@@ -221,28 +223,27 @@ function admit(context, queued) {
 
 // Stay outside the budget and observe the compiler directly. Lake can
 // translate a signal into an ordinary nonzero exit code.
-function supervise(args, context, budget) {
-  fs.mkdirSync(path.dirname(log), { recursive: true });
+async function supervise(args, context, budget, workers) {
   const before = budget ? oomCount() : null;
   const worker = spawn(process.execPath, [launcher, '--compile', ...args], { stdio: 'inherit' });
-  for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP']) {
-    process.once(signal, () => worker.kill(signal));
-  }
-  worker.on('exit', (code, signal) => {
-    process.exitCode = code ?? 1;
-    if (code === 0 && !signal) return;
+  workers.add(worker);
+  try {
+    const [code, signal] = await once(worker, 'exit');
+    if (code === 0) return 0;
     const after = budget ? oomCount() : null;
     const groupOomKills = before == null || after == null ? null : after - before;
-    // Ordinary diagnostics belong to the compiler. The counter is shared
-    // across builds and cannot identify which process the kernel killed.
     const possibleSignal = { 137: 'SIGKILL', 143: 'SIGTERM', 130: 'SIGINT', 129: 'SIGHUP' }[code];
-    if (!signal && !possibleSignal && !(groupOomKills > 0)) return;
-    const reason = groupOomKills > 0
-      ? 'Shared cgroup OOM counter increased; victim PID unknown'
-      : signal ? 'Process terminated by signal; cause unknown' : 'Cause unknown';
-    event('exit', worker.pid, context, { code, signal, groupOomKills,
-      reason: possibleSignal ? `possible ${possibleSignal}, unconfirmed. ${reason}` : reason });
-  });
+    if (signal || possibleSignal || groupOomKills > 0) {
+      const reason = groupOomKills > 0
+        ? 'Shared cgroup OOM counter increased; victim PID unknown'
+        : signal ? 'Process terminated by signal; cause unknown' : 'Cause unknown';
+      event('exit', worker.pid, context, { code, signal, groupOomKills,
+        reason: possibleSignal ? `possible ${possibleSignal}, unconfirmed. ${reason}` : reason });
+    }
+    return code ?? 1;
+  } finally {
+    workers.delete(worker);
+  }
 }
 
 export function withThreadLimit(tool, args) {
@@ -264,37 +265,336 @@ export function withThreadLimit(tool, args) {
   return result;
 }
 
-// flock shares the open file description with this supervisor. Keep each
-// descriptor until supervisor exit, without passing it to the compiler.
-async function acquireLocks(keys, context) {
-  fs.mkdirSync(lakeLockDir, { recursive: true });
-  let queued = false;
-  for (const key of keys) {
-    const hash = createHash('sha256').update(key).digest('hex');
-    const fd = fs.openSync(path.join(lakeLockDir, hash + '.lock'), 'a');
-    const stdio = ['ignore', 'ignore', 'inherit', fd];
-    const lock = spawnSync('/usr/bin/flock', ['-n', '3'], { stdio });
-    if (lock.status === 0) continue;
-    if (lock.status !== 1) throw lock.error ?? Error('Cannot lock ' + key);
-    if (!queued) event('queue', process.pid, context, { reason: 'waiting for build lock', key });
-    queued = true;
-    await new Promise((resolve, reject) => {
-      const waiter = spawn('/usr/bin/flock', ['3'], { stdio });
-      const cancel = signal => {
-        waiter.kill();
-        process.kill(process.pid, signal);
-      };
-      const signals = ['SIGTERM', 'SIGINT', 'SIGHUP'];
-      for (const signal of signals) process.once(signal, cancel);
-      waiter.once('error', reject);
-      waiter.once('exit', code => {
-        for (const signal of signals) process.off(signal, cancel);
-        if (code === 0) resolve();
-        else reject(Error('Cannot lock ' + key));
-      });
+// Lake writes setup files, hashes and traces outside the Lean process.
+// Only split plain module lists. Treat installed package artifacts as stable
+// for the build window, never as evidence that a local module is fresh.
+// --deps-json uses Lake's Lean.parseImports' (including public/meta imports).
+// Unknown package builds, facets and options keep the original invocation.
+const graphLimit = 4096;
+const mtime = file => {
+  const s = fs.statSync(file, {throwIfNoEntry:false});
+  return s?.isFile() && s.size ? s.mtimeMs : 0;
+};
+
+function installedArtifact(name, lean, packages) {
+  const root = name.split('.')[0];
+  const file = name.replaceAll('.', '/') + '.olean';
+  if (['Lean', 'Init', 'Std'].includes(root))
+    return path.resolve(path.dirname(lean), '../lib/lean', file);
+  if (!['Mathlib','Batteries'].includes(root)) return null;
+  const pkg = root.toLowerCase();
+  if (!packages.has(pkg)) return null;
+  return path.join('.lake/packages', pkg, '.lake/build/lib/lean', file);
+}
+
+export function localBuildGraph(binary, args) {
+  if (args[0] !== 'build' || args.length < 2 ||
+      !args.slice(1).every(name => /^[\p{L}_][\p{L}\p{N}_'.]*$/u.test(name)) ||
+      !fs.existsSync('lakefile.toml') || !fs.existsSync('lake-manifest.json') ||
+      fs.existsSync('lakefile.lean')) return null;
+  const config = fs.readFileSync('lakefile.toml', 'utf8');
+  if (/^\s*(?:srcDir|roots|globs|precompileModules|extraDepTargets|defaultFacets|plugins|dynlibs)\s*=/m.test(config))
+    return null;
+  const libraries = new Set([...config.matchAll(/^\s*\[\[lean_lib\]\]\s+name\s*=\s*"(\w+)"/gm)].map(m => m[1]));
+  if (libraries.has('Init') || args.slice(1).some(name => libraries.has(name))) return null;
+  const lean = path.resolve(path.dirname(binary), 'lean.budget-original');
+  if (!fs.existsSync(lean)) return null;
+  const graph = new Map();
+  let manifest;
+  try { manifest = JSON.parse(fs.readFileSync('lake-manifest.json','utf8')); }
+  catch (error) { if (error instanceof SyntaxError) return null; throw error; }
+  const packages = new Set();
+  if (manifest?.packagesDir === '.lake/packages' && Array.isArray(manifest.packages)) {
+    for (const pkg of manifest.packages) {
+      if (!['mathlib','batteries'].includes(pkg?.name) || pkg.type !== 'git' || !pkg.rev) continue;
+      const head = path.join('.lake/packages',pkg.name,'.git/HEAD');
+      if (mtime(head) && fs.readFileSync(head,'utf8').trim() === pkg.rev) packages.add(pkg.name);
+    }
+  }
+  const external = new Map();
+  const deadline = Date.now() + 8000;
+  let pending = new Set(args.slice(1));
+  while (pending.size) {
+    const names = [...pending];
+    if (Date.now() >= deadline || graph.size + names.length > graphLimit ||
+        names.some(name => !libraries.has(name.split('.')[0]))) return null;
+    const files = names.map(name => name.replaceAll('.', '/') + '.lean');
+    if (files.some(file => !fs.statSync(file, {throwIfNoEntry:false})?.isFile() ||
+        fs.realpathSync(file) !== path.resolve(file))) return null;
+    const probe = spawnSync(lean, ['-j', '2', '--deps-json', '--stdin'], {
+      input: files.join('\n') + '\n', encoding: 'utf8', timeout: 5000, maxBuffer: 8 << 20,
+    });
+    if (probe.status !== 0) return null;
+    let rows;
+    try { rows = JSON.parse(probe.stdout).imports; } catch { return null; }
+    if (!Array.isArray(rows) || rows.length !== names.length) return null;
+    pending = new Set();
+    for (const [i, row] of rows.entries()) {
+      if (!Array.isArray(row.result?.imports) || row.errors?.length) return null;
+      const deps = [], artifacts = [];
+      for (const {module: name} of row.result.imports) {
+        if (name === 'Init') continue;
+        if (!name) return null;
+        if (libraries.has(name.split('.')[0])) deps.push(name);
+        else {
+          const file = installedArtifact(name, lean, packages);
+          if (!file || !mtime(file)) return null;
+          artifacts.push(file);
+        }
+      }
+      external.set(names[i], artifacts);
+      graph.set(names[i], deps);
+    }
+    for (const name of names) for (const dep of graph.get(name))
+      if (!graph.has(dep)) pending.add(dep);
+  }
+  graph.inputs = {external, lean, lake: binary + '.budget-original'};
+  return graph;
+}
+
+// A hit is a scheduling hint only. Lake always runs its own freshness checks.
+function freshTrace(name, since) {
+  const stem = name.replaceAll('.', '/');
+  const base = '.lake/build/lib/lean/' + stem;
+  const trace = base + '.trace';
+  const time = mtime(trace);
+  const source = mtime(stem + '.lean');
+  if (!source || !time || time < Math.max(since, source)) return 0;
+  const data = JSON.parse(fs.readFileSync(trace,'utf8'));
+  const out = data?.outputs;
+  if (!data?.depHash || data.synthetic !== false || typeof out?.m !== 'boolean' || !Array.isArray(out.o)) return 0;
+  const entries = [['olean',out.o[0]], ['ilean',out.i], ['c',out.c]];
+  if (out.m) entries.push(['olean.server',out.o[1]], ['olean.private',out.o[2]], ['ir',out.r], ['ir.sig',out.rs]);
+  if (out.b) entries.push(['bc',out.b]);
+  for (const [ext, desc] of entries) {
+    const file = (ext === 'c' || ext === 'bc' ? '.lake/build/ir/' + stem : base) + '.' + ext;
+    const stamp = mtime(file);
+    if (!stamp || stamp > time || !desc || fs.readFileSync(file+'.hash','utf8').trim()+'.'+ext !== desc) return 0;
+  }
+  return time;
+}
+
+export function sharedKeys(graph, keys) {
+  const shared = new Set();
+  if (!graph?.inputs || process.env.LEAN_BUILD_SHARED === '0') return shared;
+  const {external, lean, lake} = graph.inputs;
+  const config = ['lakefile.toml','lake-manifest.json','lean-toolchain',lean,lake].map(mtime);
+  if (config.includes(0)) return shared;
+  const baseline = Math.max(...config);
+  const targets = new Set(keys);
+  const times = new Map();
+  // Iterative postorder handles deep imports and treats cycles as stale.
+  const stack = [...graph.keys()];
+  while (stack.length) {
+    const name = stack.at(-1);
+    const deps = graph.get(name);
+    if (!times.has(name)) {
+      times.set(name, 0);
+      for (const dep of deps) if (!times.has(dep)) stack.push(dep);
+      continue;
+    }
+    stack.pop();
+    const key = 'target:' + name;
+    if (targets.has(key) || times.get(name) || deps.some(dep => !times.get(dep))) continue;
+    try {
+      const inputs = external.get(name).map(mtime);
+      if (inputs.includes(0)) continue;
+      const time = freshTrace(name, Math.max(baseline, ...inputs, ...deps.map(dep => times.get(dep))));
+      if (time) { times.set(name, time); shared.add(key); }
+    } catch (error) {
+      if (!(error instanceof SyntaxError) && !error.code) throw error;
+    }
+  }
+  return shared;
+}
+
+function openLock(key) {
+  const file = createHash('sha256').update(key).digest('hex') + '.lock';
+  return fs.openSync(path.join(lakeLockDir, file), 'a');
+}
+
+function tryLock(key, shared = false) {
+  const fd = openLock(key);
+  const lock = spawnSync('/usr/bin/flock', [shared ? '-s' : '-x','-n', '3'], { stdio: ['ignore', 'ignore', 'inherit', fd] });
+  if (lock.status === 0) return fd;
+  fs.closeSync(fd);
+  if (lock.status === 1) return null;
+  throw lock.error ?? Error('Cannot lock ' + key);
+}
+
+// flock belongs to the open file description, so the parent retains each
+// successful lock after the helper exits, just like /usr/bin/flock above.
+const batchLock = `
+import sys, fcntl
+for fd, mode in enumerate(sys.argv[1], 3):
+    try:
+        fcntl.flock(fd, fcntl.LOCK_NB | (fcntl.LOCK_SH if mode == 's' else fcntl.LOCK_EX))
+        sys.stdout.write('1')
+    except BlockingIOError:
+        sys.stdout.write('0')
+`;
+
+function acquire(all, shared, held, blocked) {
+  for (let i = 0; i < all.length; i += 256) {
+    const chunk = all.slice(i, i + 256);
+    if (chunk.length < 8 || !fs.existsSync('/usr/bin/python3')) {
+      for (const key of chunk) {
+        const fd = tryLock(key, shared.has(key));
+        if (fd == null) blocked.add(key);
+        else held.set(key, fd);
+      }
+      continue;
+    }
+    for (const key of chunk) held.set(key, openLock(key));
+    const modes = chunk.map(k => shared.has(k) ? 's' : 'x').join('');
+    const result = spawnSync('/usr/bin/python3', ['-I','-S','-c',batchLock,modes], {
+      stdio: ['ignore','pipe','inherit', ...chunk.map(k => held.get(k))], encoding:'utf8',
+    });
+    if (result.status !== 0 || result.stdout.length !== chunk.length || /[^01]/.test(result.stdout))
+      throw result.error ?? Error('Cannot acquire Lake lock batch');
+    chunk.forEach((key,j) => {
+      if (result.stdout[j] === '0') {
+        fs.closeSync(held.get(key));
+        held.delete(key);
+        blocked.add(key);
+      }
     });
   }
-  if (queued) event('resume', process.pid, context, { reason: 'build locks acquired' });
+}
+
+// Only retain reservations needed by runnable targets. A queued target
+// never holds a dependency hostage, even if it shares one with a sibling.
+function reserve(keys, graph, split) {
+  const held = new Map();
+  const blocked = new Set();
+  const all = graph ? [...graph.keys()].map(name => 'target:' + name).sort() : keys;
+  const shared = sharedKeys(graph, keys);
+  try {
+    acquire(all, shared, held, blocked);
+    // A writer may have changed the artifacts between inspection and lock.
+    if (shared.size) {
+      const fresh = sharedKeys(graph, keys);
+      for (const key of shared) if (held.has(key) && !fresh.has(key)) {
+        fs.closeSync(held.get(key));
+        held.delete(key);
+        blocked.add(key);
+      }
+    }
+  } catch (error) {
+    for (const fd of held.values()) fs.closeSync(fd);
+    throw error;
+  }
+  const blocker = blocked.values().next().value;
+  if (!blocker) return { held, ready: keys };
+  if (split) {
+    // Propagate contention to consumers, including transitive imports.
+    const parents = new Map();
+    for (const [name, deps] of graph) for (const dep of deps) {
+      const key = 'target:' + dep;
+      if (!parents.has(key)) parents.set(key, []);
+      parents.get(key).push('target:' + name);
+    }
+    for (const key of blocked) for (const parent of parents.get(key) ?? []) blocked.add(parent);
+  }
+  const ready = split ? keys.filter(key => !blocked.has(key)) : [];
+  const needed = closure(graph, ready);
+  for (const [key, fd] of held) if (!needed.has(key.slice(7))) {
+    fs.closeSync(fd);
+    held.delete(key);
+  }
+  return { held, ready, blocker, reader: shared.has(blocker) };
+}
+
+function closure(graph, keys) {
+  const names = new Set(keys.map(key => key.slice(7)));
+  for (const name of names) for (const dep of graph.get(name)) names.add(dep);
+  const subgraph = new Map([...names].map(name => [name, graph.get(name)]));
+  subgraph.inputs = graph?.inputs;
+  return subgraph;
+}
+
+async function runGuarded(invocation, keys, context, budget, graph) {
+  // Private handshake with blast_radius. Never interpret a Lake exit code
+  // as contention. Only a closed graph can safely participate in a bypass.
+  const probe = keys.length === 1 && process.env.LEAN_BLAST_PROBE &&
+    keys[0] === 'target:' + process.env.LEAN_BLAST_PROBE;
+  const localOnly = process.env.LEAN_BLAST_LOCAL_ONLY === '1';
+  delete process.env.LEAN_BLAST_PROBE;
+  delete process.env.LEAN_BLAST_LOCAL_ONLY;
+  if (probe && localOnly && !graph) {
+    fs.writeSync(3, 'unknown\n');
+    process.exitCode = 75;
+    return;
+  }
+  fs.mkdirSync(lakeLockDir, { recursive: true });
+  const workers = new Set();
+  const batches = [];
+  const signals = ['SIGTERM', 'SIGINT', 'SIGHUP'];
+  let cancelled = false;
+  let status = 0;
+  const cancel = signal => {
+    cancelled = true;
+    for (const worker of workers) worker.kill(signal);
+    if (!workers.size) process.kill(process.pid, signal);
+  };
+  const start = async (args, label, held) => {
+    try {
+      const code = await supervise(args, label, budget, workers);
+      if (code && !status) status = code;
+    } catch (error) {
+      console.error('[buildGuard]', error.message);
+      status ||= 1;
+    } finally {
+      for (const fd of held.values()) fs.closeSync(fd);
+    }
+  };
+  for (const signal of signals) process.once(signal, cancel);
+  try {
+    let queued = false;
+    for (;;) {
+      const { held, ready, blocker, reader } = reserve(keys, graph, !!graph && !batches.length);
+      if (probe && graph && blocker && !held.size) {
+        fs.writeSync(3, 'busy\n');
+        status = 75;
+        break;
+      }
+      if (blocker && !queued) {
+        event('queue', process.pid, context, { reason: 'waiting for build lock', key: blocker,
+          ...(ready.length ? { ready: ready.length } : {}) });
+        queued = true;
+      }
+      if (!blocker && queued) event('resume', process.pid, context, { reason: 'build locks acquired' });
+      if (!blocker || ready.length) {
+        const selected = new Set(ready);
+        const args = blocker || batches.length
+          ? [...invocation.slice(0, 3), ...invocation.slice(3).filter(name => selected.has('target:' + name))]
+          : invocation;
+        batches.push(start(args, args === invocation ? context : buildContext(args.slice(2), ready), held));
+        if (!blocker) break;
+        keys = keys.filter(key => !selected.has(key));
+        graph = closure(graph, keys);
+        continue;
+      }
+      // Poll only the blocking key. The ready batch can itself hold a
+      // dependency needed by the deferred batch. Lake checks freshness
+      // after acquiring that dependency, even if its first build failed.
+      while (!cancelled && !status) {
+        await delay(200 + Math.random() * 100);
+        const fd = tryLock(blocker, reader);
+        if (fd != null) { fs.closeSync(fd); break; }
+      }
+      if (cancelled || status) break;
+    }
+  } finally {
+    await Promise.all(batches);
+    for (const signal of signals) process.off(signal, cancel);
+    process.exitCode = status || (cancelled ? 1 : 0);
+  }
+}
+
+function buildContext(args, targets) {
+  const file = args.join(' ');
+  return { file, label: file.length > 120 && targets.length > 1 ? `build (${targets.length} targets)` : file };
 }
 
 async function launch(invocation, compile, enrolled = false) {
@@ -318,15 +618,20 @@ async function launch(invocation, compile, enrolled = false) {
     (budget || process.env.LEAN_LOCK_ROOT !== lakeLockDir);
   const build = tool === 'lake' && args[lakeCommandIndex(args)] === 'build';
   const source = !build && args.findLast(a => a.endsWith('.lean'));
-  const file = source ? path.resolve(source) : args.join(' ');
   const targets = build ? lakeBuildKeys(args) : [];
-  const context = { file, label: file.length > 120 && targets.length > 1
-    ? `build (${targets.length} targets)` : file };
+  const context = buildContext(source ? [path.resolve(source)] : args, targets);
   if (managed && !compile) {
     const keys = build ? targets : compilationKeys(tool, args);
-    if (keys.length) await acquireLocks(keys, context);
     if (v2) selectSlice();
-    return supervise(invocation, context, budget);
+    let graph = null;
+    if (build) {
+      try { graph = localBuildGraph(binary, args); }
+      catch (error) {
+        // A concurrently moved source may have vanished during inspection.
+        if (!['ENOENT', 'ENOTDIR', 'EACCES'].includes(error.code)) throw error;
+      }
+    }
+    return runGuarded(invocation, keys, context, budget, graph);
   }
   if (managed && !budget) {
     process.env.LEAN_LOCK_ROOT = lakeLockDir;

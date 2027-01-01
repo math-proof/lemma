@@ -60,7 +60,7 @@ lemma complemented_digit_partition (Q m r : ℕ) (hQ : 2 ≤ Q) (heven : 2 ∣ Q
       have hv : flipVector Q r v b = flipVector Q r v c := by
         apply finFunctionFinEquiv.injective
         apply Fin.ext
-        simpa [f, encodeVector] using congrArg (fun n => n - 1) hbc
+        simpa [f, encodeVector] using Nat.add_right_cancel hbc
       funext j
       let i : Fin m := ⟨j, lt_of_lt_of_le j.isLt hr⟩
       have hij : i.1 < r := j.isLt

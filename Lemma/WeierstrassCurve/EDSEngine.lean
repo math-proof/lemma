@@ -28,20 +28,9 @@ import Mathlib.Data.Set.Card
 import Mathlib.Algebra.Module.Torsion.Basic
 import Inductive.WeierstrassCurve_EDSEngine_Param
 import Inductive.WeierstrassCurve_Coeff
-import Macro.WeierstrassCurve_EDSEngine
+import Syntax.Macro.WeierstrassCurve_EDSEngine
 import Instance.WeierstrassCurve_EDSEngine
 import Abbrev.WeierstrassCurve_EDSEngine
-
-namespace WeierstrassCurve.Affine
-
-scoped notation3:max W' "⟮" S "⟯" =>
-  WeierstrassCurve.Affine.Point (WeierstrassCurve.Affine.baseChange W' S)
-
-end WeierstrassCurve.Affine
-
-namespace WeierstrassCurve
-
-end WeierstrassCurve
 
 
 section PortEllSequenceCore
@@ -1022,6 +1011,8 @@ namespace Univ
 open scoped Polynomial Polynomial.Bivariate
 open Coeff
 
+local instance polyCommRing : CommRing Poly := Polynomial.commRing
+
 open MvPolynomial (X) in
 
 def curve : Affine (MvPolynomial Coeff ℤ) :=
@@ -1071,12 +1062,11 @@ instance : pointedCurve.IsElliptic where
 
 open Polynomial in
 lemma equation_point : pointedCurve.toAffine.Equation (polyToField (C X)) (polyToField Y) := by
-  simp_rw [Affine.Equation, pointedCurve, baseChange, algebraMap_field_eq_comp, ← map_map,
+  simp_rw [Affine.Equation, pointedCurve, baseChange, algebraMap_field_eq_comp, ← WeierstrassCurve.map_map,
     Affine.map_polynomial, map_mapRingHom_evalEval, evalEval, eval_map,
     eval_C_X_eval₂_map_C_X, polyToField_polynomial]
 
-open Polynomial Affine in
-
+open Polynomial WeierstrassCurve.Affine in
 def Affine.point : curve⟮Univ.Field⟯ :=
   .some (polyToField (C X)) (polyToField Y)
     ((pointedCurve.toAffine.equation_iff_nonsingular_of_Δ_ne_zero
@@ -1275,6 +1265,8 @@ noncomputable section
 variable {x y : R}
 
 namespace Univ
+
+attribute [local instance] polyCommRing
 
 lemma evalEval_ψ₂ : W.ψ₂.evalEval x y = polyEval W x y curve.ψ₂ := by
   simp_rw [polyEval_apply, ← map_ψ₂, map_specialize]
@@ -1514,7 +1506,9 @@ theorem zsmul_point_eq_smulX_smulY : n ≠ 0 →
 
   induction n using Int.negInduction with
   | nat n =>
-    refine n.strong_induction_on fun n ih h0 ↦ ?_
+    induction n using Nat.strong_induction_on
+    rename_i n ih
+    intro h0
     obtain _|_|_|n := n
     · exact (h0 rfl).elim
     · simp_rw [zero_add, Nat.cast_one, one_zsmul, smulX_one, smulY_one]

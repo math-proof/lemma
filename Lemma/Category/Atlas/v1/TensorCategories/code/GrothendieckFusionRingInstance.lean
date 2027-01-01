@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Simple
 public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
@@ -55,8 +55,8 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRingCa
 public import Def.v1.Atlas.TensorCategories.code.GrothendieckRingCategorical.Part4
 public import Def.v1.Atlas.TensorCategories.code.GrothendieckFusionRingInstance.Part2
 public import Instance.HasPerronFrobeniusProperty.Fin1
-open CategoryTheory MonoidalCategory Finset
-public section
+public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckFusionRingInstance
+open CategoryTheory MonoidalCategory
 
 
 /--
@@ -65,8 +65,7 @@ public section
 @[path]
 private lemma jhFpDim_unit_eq
   [Field κ]
-  {C : Type u}
-  [Category.{v} C]
+  {C : Type u} [Category.{v} C] [Abelian C] [Linear κ C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear κ C] [RigidCategory C] [CategoricalFusionData κ C] [HasJordanHolderMultiplicities κ C]
 -- given
   (fpd : (CategoricalFusionData.toFusionRing (κ := κ) (C := C)).FPdimData) :
 -- imply
@@ -80,13 +79,12 @@ private lemma jhFpDim_unit_eq
 @[path]
 private lemma jhFpDim_pos_eq
   [Field κ]
-  {C : Type u}
-  [Category.{v} C]
+  {C : Type u} [Category.{v} C] [Abelian C] [Linear κ C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear κ C] [RigidCategory C] [CategoricalFusionData κ C] [HasJordanHolderMultiplicities κ C]
   {X : C}
 -- given
   (fpd : (CategoricalFusionData.toFusionRing (κ := κ) (C := C)).FPdimData) :
 -- imply
-  jhFpDim fpd X > 0 := by
+  0 < jhFpDim fpd X := by
 -- proof
   apply CategoryTheory.jhFpDim_pos fpd X
 
@@ -96,8 +94,7 @@ private lemma jhFpDim_pos_eq
 @[path]
 private lemma jhFpDim_tensor_eq
   [Field κ]
-  {C : Type u}
-  [Category.{v} C]
+  {C : Type u} [Category.{v} C] [Abelian C] [Linear κ C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear κ C] [RigidCategory C] [CategoricalFusionData κ C] [HasJordanHolderMultiplicities κ C]
   {X Y : C}
 -- given
   (fpd : (CategoricalFusionData.toFusionRing (κ := κ) (C := C)).FPdimData) :
@@ -112,8 +109,7 @@ private lemma jhFpDim_tensor_eq
 @[path]
 private lemma jhFpDim_iso_eq
   [Field κ]
-  {C : Type u}
-  [Category.{v} C]
+  {C : Type u} [Category.{v} C] [Abelian C] [Linear κ C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear κ C] [RigidCategory C] [CategoricalFusionData κ C] [HasJordanHolderMultiplicities κ C]
   {X Y : C}
 -- given
   (fpd : (CategoricalFusionData.toFusionRing (κ := κ) (C := C)).FPdimData)
@@ -125,3 +121,4 @@ private lemma jhFpDim_iso_eq
 
 
 -- created on 2026-10-23
+-- updated on 2027-01-01

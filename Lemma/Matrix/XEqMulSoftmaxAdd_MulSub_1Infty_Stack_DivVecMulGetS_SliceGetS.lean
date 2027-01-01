@@ -44,6 +44,11 @@ private lemma main
     else
       have hle : (i : ℕ) ≤ l := by omega
       rw [Nat.sub_eq_zero_of_le hle, Nat.cast_zero, max_eq_right (by omega)]
+  rw [← neg_sub (𝟙[n, n] : ℝ* ^ (n × n)) _]
+  have hneg (M : ℝ* ^ (n × n)) : -M * ∞ = -(M * ∞) := by
+    ext i j
+    exact neg_mul (M i j) ∞
+  rw [hneg, ← _root_.sub_eq_add_neg]
   convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
     (d := 1) (h_dl := one_dvd _) A V using 1
   congr
@@ -60,4 +65,4 @@ private lemma main
 
 
 -- created on 2020-12-28
--- updated on 2026-12-14
+-- updated on 2027-01-01

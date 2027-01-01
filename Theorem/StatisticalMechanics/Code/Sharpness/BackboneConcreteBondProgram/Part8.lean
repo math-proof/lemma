@@ -1,6 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching.Part5
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part13
-public import Abbrev.StatisticalMechanics.Code.Sharpness.BackboneConcreteBondProgram.Part2
+public import Def.StatisticalMechanics.Code.Sharpness.BackboneConcreteBondProgram.Part8
+public import Abbrev.BackboneConcreteBondProgram.Prop
 open SimpleGraph Finset
 set_option linter.unusedSectionVars false
 

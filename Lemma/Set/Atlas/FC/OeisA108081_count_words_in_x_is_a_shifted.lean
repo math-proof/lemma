@@ -1,6 +1,13 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.FC.OeisA108081_count_words_in_x_is_a_shifted.Part13
+import Theorem.FC.OeisA108081_count_words_in_x_is_a_shifted.Part8
+import Def.OeisA108081.Prop.ListEdgeCoord.EdgeCoord
+import Def.OeisA108081.SetProdListSBool.Nat
+import Def.OeisA108081.ListBool.ProdListSBool
+import Def.OeisA108081.PolynomialNat.Nat
+import Def.OeisA108081.PowerSeriesNat.Nat
+import Def.OeisA108081.Prop.EdgeCoord.EdgeCoord
+import Def.OeisA108081.Prop.ListBool
 open OeisA108081
 open Nat
 open PowerSeries

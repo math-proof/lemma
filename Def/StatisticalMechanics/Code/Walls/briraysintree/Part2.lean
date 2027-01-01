@@ -30,7 +30,7 @@ open StatMech.Percolation
 variable {d : ℕ}
 
 
-def bri_twoHub : SimpleGraph (Fin 7) :=
+@[expose] def bri_twoHub : SimpleGraph (Fin 7) :=
   SimpleGraph.fromEdgeSet {s(0,2), s(0,3), s(0,4), s(1,5), s(1,6), s(1,4)}
 
 end StatMech.Walls

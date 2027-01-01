@@ -7,7 +7,8 @@ public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvarianceTopCa
 public import Mathlib.Algebra.Homology.AlternatingConst
 public import Def.v1.Atlas.AlgebraicTopologyI.code.ContractibleHomology.Part2
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.ContractibleHomology
-public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section5.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section5.Part4
+public import Abbrev.HomotopyInvariance.Type.Hom.Hom
 open CategoryTheory
 
 

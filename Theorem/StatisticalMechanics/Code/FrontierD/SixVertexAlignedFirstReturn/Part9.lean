@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part11
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part16
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPairSwitchNoUnitCounterexample.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard
@@ -23,7 +24,9 @@ namespace StatMech.FrontierD
 @[simp] theorem doubledAlignedBranchSwap_fst
     {T : EvenTorus} {omega eta : SixVertexArrows T}
     (x : DoubledAlignedState omega eta) :
-    (doubledAlignedBranchSwap x).1 = x.1 := rfl
+    (doubledAlignedBranchSwap x).1 = x.1 := by
+  unfold doubledAlignedBranchSwap
+  rfl
 
 @[simp] theorem doubledAlignedBranchSwap_self
     {T : EvenTorus} {omega eta : SixVertexArrows T}

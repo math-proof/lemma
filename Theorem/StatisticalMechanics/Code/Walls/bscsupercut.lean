@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bgnglobalcontract
+import all Def.StatisticalMechanics.Code.Walls.bkgclassicalforest
+import all Def.StatisticalMechanics.Code.Walls.bc34ray
+import all Def.StatisticalMechanics.Code.Walls.bscsupercut
+import all Def.StatisticalMechanics.Code.Walls.bc67supervertex
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bfinfinalclose.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bcvcutvertex.Part3
@@ -38,8 +43,8 @@ theorem bsc_ediv_zero_iff {L : ℕ} {a : ℤ} :
   constructor
   · intro hq
     have h1 : (a + (L : ℤ)) % (2 * (L : ℤ) + 1) = a + (L : ℤ) := by
-      have := Int.emod_add_ediv (a + (L : ℤ)) (2 * (L : ℤ) + 1)
-      rw [hq] at this; omega
+      have := Int.emod_add_mul_ediv (a + (L : ℤ)) (2 * (L : ℤ) + 1)
+      simpa only [hq, mul_zero, add_zero] using this
     have h2 : 0 ≤ (a + (L : ℤ)) % (2 * (L : ℤ) + 1) := Int.emod_nonneg _ (by omega)
     have h3 : (a + (L : ℤ)) % (2 * (L : ℤ) + 1) < 2 * (L : ℤ) + 1 := Int.emod_lt_of_pos _ hb
     rw [h1] at h2 h3; omega

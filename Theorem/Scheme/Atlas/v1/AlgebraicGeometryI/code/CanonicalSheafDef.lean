@@ -1,7 +1,10 @@
 module
 
 public import Mathlib
-public import Abbrev.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef.Part2
+public import Mathlib.LinearAlgebra.ExteriorPower.Basis
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef
+public import Abbrev.CanonicalSheafDef.Type.Ideal.Type
 
 public section
 
@@ -126,7 +129,7 @@ public theorem conormalModule_finite_of_noetherian
 -- imply
   Module.Finite A (conormalModule A I) := by
 -- proof
-  haveI := conormalModule_isNoetherian A I
+  have := conormalModule_isNoetherian (I := I)
   infer_instance
 end CanonicalSheafDef
 

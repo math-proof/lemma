@@ -27,6 +27,6 @@ namespace StatMech.Walls
 open StatMech.Percolation
 
 
-def blf_pathG : SimpleGraph (Fin 3) := SimpleGraph.fromEdgeSet {s(0,1), s(1,2)}
+@[expose] def blf_pathG : SimpleGraph (Fin 3) := SimpleGraph.fromEdgeSet {s(0,1), s(1,2)}
 
 end StatMech.Walls

@@ -1,5 +1,6 @@
 module
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part7
+public import Abbrev.Type.Type.Type
 @[expose] public section
 
 

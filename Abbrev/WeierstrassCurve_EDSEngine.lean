@@ -30,7 +30,7 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Inductive.WeierstrassCurve_EDSEngine_Param
 public import Inductive.WeierstrassCurve_Coeff
-public import Macro.WeierstrassCurve_EDSEngine
+public import Syntax.Macro.WeierstrassCurve_EDSEngine
 public import Instance.WeierstrassCurve_EDSEngine
 
 namespace WeierstrassCurve.Affine
@@ -80,7 +80,6 @@ namespace IsEllSequence'
 
 open EllSequence
 
-variable (ell : IsEllSequence' W)
 end IsEllSequence'
 
 variable (b c d : R)
@@ -104,7 +103,7 @@ end Map
 
 section
 
-variable {b c d} {U : ℤ → R} (ellW : IsEllSequence' W) (ellU : IsEllSequence' U)
+variable {b c d}
 open MvPolynomial
 
 section Divisibility

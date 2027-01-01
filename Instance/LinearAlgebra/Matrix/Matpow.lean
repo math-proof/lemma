@@ -15,7 +15,7 @@ public import Def.Stack.Unexpander
 public import Def.Tensor.Unexpander
 public import Def.Data.Tensor.Inv
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Def.LinearAlgebra.Matrix.Matpow
+public import Def.Tensor.Tensor.Int
 @[expose] public section
 
 noncomputable instance [CommRing α] [CharZero α] : HPow (Tensor α [m, m]) Int (Tensor α [m, m]) := ⟨Tensor.MatPow⟩

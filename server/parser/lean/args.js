@@ -1197,26 +1197,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                 arg = L.LeanParenthesis.peelLatex(arg);
             return [arg.toLatex(syntax)];
         }
-        if (
-            func instanceof L.LeanProperty &&
-            func.lhs instanceof L.LeanToken &&
-            func.rhs instanceof L.LeanToken &&
-            args.length === 2 &&
-            (
-                func.lhs.text === 'Real' ||
-                func.lhs.text === 'Complex' ||
-                func.lhs.text === 'Hyperreal' ||
-                func.lhs.text === 'Sin' ||
-                func.lhs.text === 'Cos' ||
-                func.lhs.text === 'Tan' ||
-                func.lhs.text === 'Cot' ||
-                func.lhs.text === 'Log' ||
-                func.lhs.text === 'Arctan'
-            ) &&
-            func.rhs.text === 'log'
-        ) {
-            // `Real.log x` — drop namespace and group the argument.
-            // Trig namespace calls such as `Real.tan` / `Real.arctan` stay dotted.
+        if (args.length === 2 && func instanceof L.LeanProperty && func.isLogOperator) {
             let arg = args[1];
             if (arg instanceof L.LeanParenthesis && arg.isLatexArgAscription())
                 arg = L.LeanParenthesis.peelNestedTermAscription(arg.latexContentArg().lhs);
@@ -1344,24 +1325,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                 args.length === 2
             )
                 return '\\mathcal{X}^{2}\\left(%s\\right)';
-            // `Real.log x` → `\log` (drop namespace).
-            // Trig namespace calls such as `Real.tan` / `Real.arctan` keep the qualifier.
-            if (
-                args.length === 2 &&
-                func.lhs instanceof L.LeanToken &&
-                (
-                    func.lhs.text === 'Real' ||
-                    func.lhs.text === 'Complex' ||
-                    func.lhs.text === 'Hyperreal' ||
-                    func.lhs.text === 'Sin' ||
-                    func.lhs.text === 'Cos' ||
-                    func.lhs.text === 'Tan' ||
-                    func.lhs.text === 'Cot' ||
-                    func.lhs.text === 'Log' ||
-                    func.lhs.text === 'Arctan'
-                ) &&
-                func.rhs.text === 'log'
-            )
+            if (args.length === 2 && func.isLogOperator)
                 return '\\log\\left({%s}\\right)';
         }
         const n = this.latexPositionalArgs().length;

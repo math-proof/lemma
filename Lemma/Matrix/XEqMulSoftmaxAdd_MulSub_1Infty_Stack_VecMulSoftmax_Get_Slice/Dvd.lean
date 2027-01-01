@@ -1,5 +1,5 @@
 import Lemma.Matrix.Lt0Sum.Dvd
-import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum
+import Lemma.Matrix.XEqMulSoftmaxSub_Mul_Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum₁BandPartGet1
 open Matrix Hyperreal Vector
 open scoped Matrix
 set_option maxHeartbeats 500000
@@ -31,7 +31,7 @@ private lemma main
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
-  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
+  ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
     ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ (n × d_z)) := by
 -- proof
   intro β ζ
@@ -42,10 +42,10 @@ private lemma main
     exact i.elim0
   else
     have : NeZero n := ⟨hn⟩
-    refine (XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum
+    refine (XEqMulSoftmaxSub_Mul_Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum₁BandPartGet1
       (h_sum := Lt0Sum.Dvd (α := ℝ) h_dl) A V).trans (XEq.of.Eq ?_)
     congr
 
 
 -- created on 2026-12-06
--- updated on 2026-12-17
+-- updated on 2027-01-01

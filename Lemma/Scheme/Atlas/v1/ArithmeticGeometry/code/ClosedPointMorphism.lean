@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.ArithmeticGeometry.code.ClosedPointMorphism
+public import Abbrev.Type.Type.Type
 open MulAction ClosedPoint
 public section
 

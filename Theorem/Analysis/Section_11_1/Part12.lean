@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Section_11_1.Part5
+public import Theorem.Analysis.Section_11_1.Part11
+public import Abbrev.Partition.Partition
 
 public section
 /-!

@@ -53,8 +53,6 @@ private lemma eigenvectorUnitary_det_ne_zero
 -/
 @[path]
 private lemma ne_zero_lt_or_gt
-  [Fintype N]
-  [DecidableEq N]
   {x : ℝ}
 -- given
   (hx : x ≠ 0) :
@@ -177,7 +175,10 @@ private lemma sign_of_ne_zero
 -- imply
   (if 0 < hA.eigenvalues i then (1 : ℝ) else if hA.eigenvalues i < 0 then (-1 : ℝ) else (0 : ℝ)) = 1 ∨ (if 0 < hA.eigenvalues i then (1 : ℝ) else if hA.eigenvalues i < 0 then (-1 : ℝ) else (0 : ℝ)) = -1 := by
 -- proof
-  sorry
+  obtain h | h := ne_zero_lt_or_gt hi
+  · simp [not_lt.mpr h.le, h]
+  · simp [h]
+
 private lemma classification_theorem_3_1
   [Fintype N]
   [DecidableEq N]
@@ -188,8 +189,61 @@ private lemma classification_theorem_3_1
 -- imply
   ∃ M : Matrix N N ℝ, M.det ≠ 0 ∧ Mᵀ * A * M = Matrix.diagonal (fun i => if 0 < hA.eigenvalues i then (1 : ℝ) else if hA.eigenvalues i < 0 then (-1 : ℝ) else (0 : ℝ)) ∧ ((IsElliptic hA → (Mᵀ * A * M = 1 ∨ Mᵀ * A * M = -1)) ∧ (IsHyperbolic hA → ∃ σ : N → ℝ, (∀ i, σ i = 1 ∨ σ i = -1) ∧ (∃ j, ∀ i, i ≠ j → σ i * σ j < 0) ∧ Mᵀ * A * M = Matrix.diagonal σ) ∧ (IsParabolic hA → ∃ j₀, ∃ σ : N → ℝ, σ j₀ = 0 ∧ (∀ i, i ≠ j₀ → σ i = 1 ∨ σ i = -1) ∧ (∀ i₁ i₂, i₁ ≠ j₀ → i₂ ≠ j₀ → σ i₁ = σ i₂) ∧ Mᵀ * A * M = Matrix.diagonal σ)) := by
 -- proof
-  sorry
+  obtain ⟨M, hM_det, hM_eq⟩ := classification_normal_form hA
+  refine ⟨M, hM_det, hM_eq, ?_, ?_, ?_⟩
+  ·
+    intro hE
+    obtain hpos | hneg := hE
+    · exact Or.inl (hM_eq.symm ▸ sign_diagonal_eq_one hA hpos)
+    · exact Or.inr (hM_eq.symm ▸ sign_diagonal_eq_neg_one hA hneg)
+  ·
+    intro hH
+    let σ : N → ℝ := fun i =>
+      if 0 < hA.eigenvalues i then (1 : ℝ)
+      else if hA.eigenvalues i < 0 then (-1 : ℝ)
+      else (0 : ℝ)
+    refine ⟨σ, ?_, ?_, hM_eq⟩
+    · intro i
+      exact sign_of_ne_zero hA (hH.1 i)
+    · obtain ⟨j, hj⟩ := hH.2
+      refine ⟨j, fun i hi => ?_⟩
+      simp only [σ]
+      obtain hj_neg | hj_pos := ne_zero_lt_or_gt (hH.1 j)
+      · have hi_pos : 0 < hA.eigenvalues i := by
+          obtain hi_neg | hi_pos := ne_zero_lt_or_gt (hH.1 i)
+          · exfalso; linarith [mul_pos_of_neg_of_neg hi_neg hj_neg, hj i hi]
+          · exact hi_pos
+        simp [hi_pos, not_lt.mpr hj_neg.le, hj_neg]
+      · have hi_neg : hA.eigenvalues i < 0 := by
+          obtain hi_neg | hi_pos := ne_zero_lt_or_gt (hH.1 i)
+          · exact hi_neg
+          · exfalso; linarith [mul_pos hi_pos hj_pos, hj i hi]
+        simp [not_lt.mpr hi_neg.le, hi_neg, hj_pos]
+  ·
+    intro hP
+    obtain ⟨j₀, hj₀_zero, hj₀_nonzero, hj₀_same_sign⟩ := hP
+    let σ : N → ℝ := fun i =>
+      if 0 < hA.eigenvalues i then (1 : ℝ)
+      else if hA.eigenvalues i < 0 then (-1 : ℝ)
+      else (0 : ℝ)
+    refine ⟨j₀, σ, ?_, ?_, ?_, hM_eq⟩
+    · simp only [σ, hj₀_zero, lt_irrefl, ↓reduceIte]
+    · intro i hi
+      exact sign_of_ne_zero hA (hj₀_nonzero i hi)
+    · intro i₁ i₂ hi₁ hi₂; simp only [σ]
+      have h_prod := hj₀_same_sign i₁ i₂ hi₁ hi₂
+      obtain h1_neg | h1_pos := ne_zero_lt_or_gt (hj₀_nonzero i₁ hi₁)
+      · have h2_neg : hA.eigenvalues i₂ < 0 := by
+          obtain h2_neg | h2_pos := ne_zero_lt_or_gt (hj₀_nonzero i₂ hi₂)
+          · exact h2_neg
+          · exfalso; linarith [mul_neg_of_neg_of_pos h1_neg h2_pos]
+        simp [not_lt.mpr h1_neg.le, not_lt.mpr h2_neg.le, h1_neg, h2_neg]
+      · have h2_pos : 0 < hA.eigenvalues i₂ := by
+          obtain h2_neg | h2_pos := ne_zero_lt_or_gt (hj₀_nonzero i₂ hi₂)
+          · exfalso; linarith [mul_neg_of_pos_of_neg h1_pos h2_neg]
+          · exact h2_pos
+        simp [h1_pos, h2_pos]
 
 
 -- created on 2026-10-23
--- updated on 2026-12-31
+-- updated on 2027-01-01

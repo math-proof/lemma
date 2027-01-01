@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bgf2faithcontract.Part2
+import all Def.StatisticalMechanics.Code.Walls.bgf2faithcontract.Part4
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.baoallopen.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bcvcutvertex.Part3

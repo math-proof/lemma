@@ -6,7 +6,8 @@ All rights reserved.
 module
 
 public import Mathlib
-public import Abbrev.LinearAlgebra.Matrix.Determinant.LGV2.Part3
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part23
+public import Abbrev.LGV.Type
 
 @[expose] public section
 

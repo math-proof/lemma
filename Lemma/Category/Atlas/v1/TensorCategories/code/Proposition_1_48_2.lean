@@ -10,7 +10,7 @@ public import Mathlib.CategoryTheory.Simple
 public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
@@ -51,8 +51,8 @@ public import Instance.Projective.Type
 public import Instance.EnoughProjectives.FGModuleCat
 public import Instance.FiniteTensorCategory.Type.FGModuleCat
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
+public import Theorem.CategoryTheory.IffIsIntegral_HasQuasiFiberFunctor.FPdimFunction.Type
 open CategoryTheory MonoidalCategory
-public section
 
 
 /--
@@ -60,15 +60,8 @@ public section
 -/
 @[path]
 private lemma main
-  {k : Type w}
-  [Field k]
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [Abelian C]
-  [EnoughProjectives C]
-  [Linear k C]
-  [RigidCategory C]
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C] [EnoughProjectives C] [Linear k C] [RigidCategory C]
 -- given
   (d : FPdimFunction (C := C)) :
 -- imply
@@ -78,4 +71,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2027-01-01

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialToggleMerge
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialToggleExact
 public import Theorem.StatisticalMechanics.Code.FrontierD.PermSameCycleSplit
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialToggleMerge

@@ -9,6 +9,7 @@ LICENSE file in the root directory of this source tree.
 -/
 
 module
+public import Class.CategoryTheory.IsPointedTensorCategory
 
 public import Def.v1.Atlas.TensorCategories.code.SemisimpleMultitensor.Part6
 public import Theorem.Category.Atlas.v1.TensorCategories.code.SemisimpleMultitensor
@@ -78,12 +79,9 @@ open Coalgebra CategoryTheory MonoidalCategory
 
 section PointedTensorCategory
 
-universe v₃ u₃
-
-variable (C : Type u₃) [Category.{v₃} C] [MonoidalCategory C] [Limits.HasZeroMorphisms C]
-
 /-- EGNO Definition 1.28.3: a pointed tensor category, alias for the underlying
 `IsPointedTensorCategory` predicate on `C`. -/
-abbrev Definition_1_28_3 := _root_.IsPointedTensorCategory C
+abbrev Definition_1_28_3.{v₃, u₃} (C : Type u₃) [Category.{v₃} C] [MonoidalCategory C]
+    [Limits.HasZeroMorphisms C] : Prop := CategoryTheory.IsPointedTensorCategory C
 
 end PointedTensorCategory

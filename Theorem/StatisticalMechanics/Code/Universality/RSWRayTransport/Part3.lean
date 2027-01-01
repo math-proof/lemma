@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWRayTransport.Part2
 public import Def.StatisticalMechanics.Code.Universality.RSWOuterStraddle.Part2
 public import Def.StatisticalMechanics.Code.Universality.RSWRayTransport.Part2
 open Function MeasureTheory Set
@@ -88,7 +89,8 @@ theorem rlc_rayParity_dualReflect_map {a : Site 2}
       induction e using Sym2.inductionOn with
       | _ u v =>
           simp only [Sym2.map_mk, decide_eq_true_eq]
-          exact rlc_rayEdge_dualReflect_iff (w.adj_of_mem_edges he)
+          erw [decide_eq_true_eq]
+          exact rlc_rayEdge_dualReflect_iff (z := z) (w.adj_of_mem_edges he)
     rw [hreflect]
     exact rlc_countP_complement_within w.edges
       (jec_rayEdge z) (bdEdge (jec_belowSet (z 1))) (by

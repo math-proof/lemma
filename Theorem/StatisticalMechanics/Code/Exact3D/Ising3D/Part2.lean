@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.Ising3D.Part2
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Exact3D.CorrelationLength.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17

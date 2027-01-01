@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWArcJordanCyclic
+import all Def.StatisticalMechanics.Code.Universality.RSWArcJordan
+import all Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement
 public import Theorem.StatisticalMechanics.Code.Universality.RSWArcJordanCyclic
 public import Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement
 open Function MeasureTheory Set

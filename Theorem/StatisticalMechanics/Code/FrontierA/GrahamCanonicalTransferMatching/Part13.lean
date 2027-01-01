@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamWeightedComponent
+import all Def.StatisticalMechanics.Code.Sharpness.Claim1IsingFull.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part13
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part12
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part13
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferNormalization
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferComponentCut.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.gc7componenteven
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part13
@@ -204,8 +211,7 @@ theorem canonicalMaskNormalFiberComplete
       Finset.mem_compl, hkAr, hkAc, hkBr, hkBc,
       not_true_eq_false, false_and, and_false, false_or, not_false_eq_true]
   have hKm : K ⊆ m := by
-    simpa only [K, C, Tr] using
-      canonicalTranslatedRow_subset_m hloop hjk hkl r c
+    exact canonicalTranslatedRow_subset_m hloop hjk hkl r c
   have hnormal' : R ∆ Tr = C ∆ Tc := by
     simpa only [R, C, Tr, Tc, canonicalNormalRow] using hnormal
   have hNoRow :

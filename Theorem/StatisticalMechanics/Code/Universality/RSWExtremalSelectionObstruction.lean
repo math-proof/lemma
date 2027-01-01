@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part8
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part11
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part56
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part58
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part59
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparationObstruction.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparationObstruction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Def.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
 open Function MeasureTheory Set

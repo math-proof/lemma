@@ -1,4 +1,5 @@
 module
+import all Def.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
 public import Def.v1.Atlas.TensorCategories.code.SemisimpleMultitensor.Part6
 public import Theorem.Category.Atlas.v1.TensorCategories.code.SemisimpleMultitensor
 public import Def.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
@@ -18,10 +19,10 @@ private lemma main
   {L : LoewyLengthData C}
   {X : C} :
 -- imply
-  L.hasSemisimpleFiltration X (L.loewyLength X) :=
+  L.hasSemisimpleFiltration X (L.loewyLength X) := by
 -- proof
-  @Nat.find_spec _ (L.hasSemisimpleFiltration_dec X)
-    (L.hasSemisimpleFiltration_exists X)
+  let _ := L.hasSemisimpleFiltration_dec X
+  exact Nat.find_spec (L.hasSemisimpleFiltration_exists X)
 
 /--
 [LoewyLengthData.loewyLength_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
@@ -35,10 +36,10 @@ private lemma loewyLength_le_aux
 -- given
   (h : L.hasSemisimpleFiltration X n) :
 -- imply
-  L.loewyLength X ≤ n :=
+  L.loewyLength X ≤ n := by
 -- proof
-  @Nat.find_le _ _ (L.hasSemisimpleFiltration_dec X)
-    (L.hasSemisimpleFiltration_exists X) h
+  let _ := L.hasSemisimpleFiltration_dec X
+  exact Nat.find_le (h := L.hasSemisimpleFiltration_exists X) h
 
 /--
 [LoewyLengthData.loewyLength_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
@@ -148,4 +149,4 @@ public abbrev CategoryTheory.pointed_coradicalFiltration_isHopfAlgebraFiltration
 
 
 -- created on 2026-10-23
--- updated on 2026-12-15
+-- updated on 2027-01-01

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part9
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part14
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part16
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalCollisionSquare
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalEdgeDegreeHall.Part6
@@ -67,6 +70,8 @@ theorem positiveReversalGate_mem_canonicalNegativePositiveNeighborhood_iff
   · rintro ⟨c, hc, hq⟩
     refine ⟨⟨negativeReversalGateToLeftMaskFiber
       ends m j k l zero p c, ⟨c, hc, rfl⟩, hq⟩, ?_⟩
-    simpa [positiveReversalGateToRightMaskFiber] using q.2.1
+    unfold positiveReversalGateToRightMaskFiber
+    erw [Equiv.apply_symm_apply]
+    exact q.2.1
 
 end StatMech.GrahamGHS.FourColor

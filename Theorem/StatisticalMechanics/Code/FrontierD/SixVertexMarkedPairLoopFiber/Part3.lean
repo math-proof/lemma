@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part4
@@ -50,7 +52,7 @@ theorem exists_injective_decoratedZero_of_loopReconnection
       ← sixVertexMarkedDecoratedPairZeroEquivLoop_totalC
         T middle middle
         (targetEquiv.symm (loopMatching (sourceEquiv source)))]
-    simpa [targetEquiv] using h
+    simpa only [targetEquiv, Equiv.apply_symm_apply] using h
 
 
 theorem configurationPairTotalCFiberDominates_of_loopReconnection

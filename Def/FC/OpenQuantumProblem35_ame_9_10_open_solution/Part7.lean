@@ -4,7 +4,7 @@ public import Theorem.FC.OpenQuantumProblem35_ame_9_10_open_solution.Part5
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/FC/OpenQuantumProblem35_ame_9_10_open_solution.lean -/
 /-

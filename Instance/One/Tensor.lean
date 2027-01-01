@@ -8,3 +8,6 @@ instance instTensorPart2_One_Tensor [One α] : One (Tensor α s) := ⟨⟨One.on
 
 instance instTensorPart2_One_NDArray [One α] : One (NDArray α s) where
   one := ⟨fun _ => 1⟩
+
+instance instOneTorchTensor {α : Type _} {s : List Nat} [One α] : One (Torch.Tensor α s) where
+  one := ⟨fun _ => 1⟩

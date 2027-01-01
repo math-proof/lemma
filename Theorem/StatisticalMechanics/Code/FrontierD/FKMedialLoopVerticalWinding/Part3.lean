@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurningFiber.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding.Part3

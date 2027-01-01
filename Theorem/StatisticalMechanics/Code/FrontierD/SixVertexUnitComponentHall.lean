@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexUnitComponentHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexUnitComponentHall
 open Finset
@@ -24,7 +25,7 @@ theorem booleanMiddleLayerAddedElement_mem_source
     (source : BooleanLayer Component (k + 1)) :
     booleanMiddleLayerAddedElement target source ∈ source.1 :=
   (Classical.choose_spec (Finset.exists_mem_notMem_of_card_lt_card
-    (by rw [target.2, source.2]; omega))).1
+    (show target.1.card < source.1.card by rw [target.2, source.2]; omega))).1
 
 theorem booleanMiddleLayerAddedElement_not_mem_target
     {Component : Type*} [Fintype Component]
@@ -32,7 +33,7 @@ theorem booleanMiddleLayerAddedElement_not_mem_target
     (source : BooleanLayer Component (k + 1)) :
     booleanMiddleLayerAddedElement target source ∉ target.1 :=
   (Classical.choose_spec (Finset.exists_mem_notMem_of_card_lt_card
-    (by rw [target.2, source.2]; omega))).2
+    (show target.1.card < source.1.card by rw [target.2, source.2]; omega))).2
 
 theorem booleanMiddleLayer_source_eq_insert_addedElement
     {Component : Type*} [Fintype Component]

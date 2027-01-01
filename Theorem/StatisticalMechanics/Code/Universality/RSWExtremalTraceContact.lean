@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceContact.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part8
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWWindingSideObstruction
 public import Def.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 open Function MeasureTheory Set
@@ -42,7 +47,7 @@ theorem rlc_ambientCrossingWalk_edge_mem_pathEdges
   rw [rlc_pathEdges, Finset.mem_image]
   refine ⟨f, ?_, ?_⟩
   · simpa [p] using hf
-  · simpa [hom] using hfe
+  · exact hfe
 
 
 theorem rlc_tracePreimageRegionSplit_iff_reflectedBoundaryContact

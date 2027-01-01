@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part9
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part14
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part16
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part18
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part20
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalCollisionSquare
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalEdgeDegreeHall.Part6
@@ -137,7 +143,7 @@ theorem card_leftMaskFiber_le_rightMaskFiber_iff_discrepancies
   unfold leftSourceMaskGateFiber reversedRightSourceMaskGateFiber
     negativeReversalGateFiber positiveReversalGateFiber
     ReversalGateNegative ReversalGatePositive
-  rw [Fintype.card_subtype, Fintype.card_subtype,
+  erw [Fintype.card_subtype, Fintype.card_subtype,
     Fintype.card_subtype, Fintype.card_subtype]
   let leftGate := Finset.univ.filter fun
     c : leftSourceMaskFiber ends m j k l zero p =>
@@ -197,8 +203,10 @@ theorem card_leftMaskFiber_le_rightMaskFiber_of_commonClosedRawExpansion
   have hcount :=
     StatMech.FrontierA.card_leftOnly_le_rightOnly_of_commonClosed_expansion
       P Q R T hrel (by
-        simpa only [P, Q, canonicalRawNegativeGateFinset,
-          ReversalGateNegative] using hnegative) (by
+        intro x hx
+        apply hnegative
+        unfold canonicalRawNegativeGateFinset
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hx).2⟩) (by
         simpa only [P] using hleft) (by
         simpa only [P, Q, R] using hclosed) (by
         simpa only [R] using hexpand)
@@ -206,7 +214,7 @@ theorem card_leftMaskFiber_le_rightMaskFiber_of_commonClosedRawExpansion
     ends m j k l zero p).mpr
   unfold negativeReversalGateFiber positiveReversalGateFiber
     ReversalGateNegative ReversalGatePositive
-  rw [Fintype.card_subtype, Fintype.card_subtype]
+  erw [Fintype.card_subtype, Fintype.card_subtype]
   simpa only [P, Q] using hcount
 
 

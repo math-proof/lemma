@@ -14,6 +14,7 @@ import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part8
 import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part9
 import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part10
 import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part11
+import Abbrev.Type.Type.Type
 
 
 open CurveDivisor ClosedPoint CurveWithOrd CurveWithConstants CurveMorphismData ArithmeticGeometry

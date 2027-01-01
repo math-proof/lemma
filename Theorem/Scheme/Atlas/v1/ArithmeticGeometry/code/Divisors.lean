@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part11
+public import Abbrev.Type.Type.Type
 import all Def.v1.Atlas.ArithmeticGeometry.code.Divisors
 import all Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part2
 import all Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part3

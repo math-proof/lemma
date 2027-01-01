@@ -27,7 +27,7 @@ open BackboneConcreteSelector
 
 open BackboneDeterminedCutSwitching
 
-def sourceClass : shb_ExplorationDomain V ->
+@[expose] def sourceClass : shb_ExplorationDomain V ->
     List (shb_ExplorationSegment V) -> Finset V
   | _, [s] => {s.1, s.2.1}
   | _, _ => ∅

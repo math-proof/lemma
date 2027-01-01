@@ -3,7 +3,9 @@ public import Def.AlgebraicGeometry.EllipticCurve.VariableChangePoint.Part3
 public import Lemma.Scheme.EllipticCurve.VariableChangePoint
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Tactic.NormNum
-public import Def.MathlibExtTest.AlgebraicGeometry.EllipticCurve.VariableChangePoint.Part2
+public import Def.MathlibExtTest.AlgebraicGeometry.EllipticCurve.VariableChangePoint
+public import Instance.IsElliptic
+public import Def.VariableChangePoint.VariableChangeZMod5
 
 
 public section

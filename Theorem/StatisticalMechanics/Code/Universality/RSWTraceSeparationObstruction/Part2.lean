@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparationObstruction
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparationObstruction.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part31
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part8
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part19
+import all Def.StatisticalMechanics.Code.Universality.RSWRayTransport
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation
 public import Theorem.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part3
 public import Def.StatisticalMechanics.Code.Universality.RSWTraceSeparationObstruction.Part2
 open Function MeasureTheory Set
@@ -29,7 +36,8 @@ theorem rlc_traceSplitCounterexample_right_vertices :
       {![0, -1], ![1, -1], ![2, -1], ![2, 0]} := by
   simp [rlc_traceSplitCounterexampleRight, rlc_pathVertices,
     tsc_walk, tsc_v0, tsc_v1, tsc_v2, tsc_v3,
-    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass]
+    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass, SimpleGraph.Walk.support,
+    Subtype.ext_iff, Matrix.vecCons_inj]
 
 
 theorem rlc_traceSplitCounterexample_right_edges :
@@ -39,7 +47,9 @@ theorem rlc_traceSplitCounterexample_right_edges :
         s((![2, -1] : Site 2), ![2, 0])} := by
   simp [rlc_traceSplitCounterexampleRight, rlc_pathEdges,
     tsc_walk, tsc_v0, tsc_v1, tsc_v2, tsc_v3,
-    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass]
+    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass, SimpleGraph.Walk.support,
+    SimpleGraph.Walk.edges, SimpleGraph.Walk.darts, Subtype.ext_iff, Matrix.vecCons_inj]
+  rfl
 
 
 theorem rlc_traceSplitCounterexample_left_vertices :

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part31
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation
 public import Theorem.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.MinimalPeriodLoop.Part2
 public import Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation

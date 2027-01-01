@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.PermOrbitWeightSum
 public import Theorem.StatisticalMechanics.Code.FrontierD.PermSameCycleSplit
 public import Theorem.StatisticalMechanics.Code.FrontierD.PermOrbitWeightSum
 open Equiv Finset

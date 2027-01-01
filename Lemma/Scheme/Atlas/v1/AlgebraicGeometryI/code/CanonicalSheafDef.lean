@@ -1,6 +1,9 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef.Part2
+import Mathlib.LinearAlgebra.ExteriorPower.Basis
+import Mathlib.RingTheory.Ideal.Cotangent
+import Def.v1.Atlas.AlgebraicGeometryI.code.CanonicalSheafDef
+import Abbrev.CanonicalSheafDef.Type.Ideal.Type
 open KaehlerDifferential CanonicalSheafDef
 
 

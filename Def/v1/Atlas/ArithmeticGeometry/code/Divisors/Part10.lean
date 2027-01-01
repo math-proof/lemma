@@ -19,6 +19,7 @@ public import Structure.v1.Atlas.ArithmeticGeometry.code.Divisors.Part2
 public import Instance.IsPrincipalIdealRing.ValuationSubring
 public import Instance.IsFractionRing.ValuationSubring.Type
 public import Abbrev.CurveWithOrd.TypeMax.Type.Type
+public import Abbrev.Type.Type.Type
 
 @[expose] public section
 

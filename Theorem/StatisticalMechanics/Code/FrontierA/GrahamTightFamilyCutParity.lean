@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyRootCollision
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalCollisionSquare
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity

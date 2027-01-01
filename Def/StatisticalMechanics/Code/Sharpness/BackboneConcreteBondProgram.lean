@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackbonePartialEdgeCopySwitching
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part13
 public import Structure.StatisticalMechanics.Code.Sharpness.BackboneConcreteBondProgram
 open SimpleGraph Finset

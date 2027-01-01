@@ -1,4 +1,18 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part80
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part2
+import all Def.StatisticalMechanics.Code.Lattice.MinimalPeriodLoop.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWAxisOrContactObstruction
+import all Def.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part77
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part97
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part98
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part99
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWContactFreeAxisBridge
+import all Def.StatisticalMechanics.Code.Universality.RSWContactFreeAxisBridge.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWWindingSideObstruction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWContactFreeAxisBridge.Part2
 public import Def.StatisticalMechanics.Code.Universality.RSWAxisOrContactObstruction
 open Function MeasureTheory Set

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferComponentCut.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.gc7componenteven
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part5
@@ -254,7 +256,7 @@ theorem exists_canonicalMaskRightAugmentedEquiv
   have hset : (↑S : Set (leftMaskFiber ends m j k l zero p)) =
       ↑(insert c (S.erase c)) := by
     rw [Finset.insert_erase hc]
-  let eDomain : ↑S ≃ ↑(insert c (S.erase c)) := Equiv.setCongr hset
+  let eDomain : ↑S ≃ ↑(insert c (S.erase c)) := Set.equivOfEq hset
   let eSplit : ↑(insert c (S.erase c)) ≃ Option ↑(S.erase c) :=
     Finset.subtypeInsertEquivOption (Finset.notMem_erase c S)
   let f := eDomain.trans (eSplit.trans (Equiv.optionCongr e))

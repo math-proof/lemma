@@ -23,7 +23,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Walls
 
-def bfct_starS : Finset (Fin 4) := {0, 1, 2}
+@[expose] def bfct_starS : Finset (Fin 4) := {0, 1, 2}
 
 
 end StatMech.Walls

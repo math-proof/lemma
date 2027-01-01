@@ -17,6 +17,7 @@ public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterio
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part10
 public import Structure.ClosedPoint.CurveWithOrd.CurveWithConstants.CurveMorphismData.Function.Function_Int.Function_Finset.All_EqToFun.All_Imp_In_Fiber.Function_Int
+public import Abbrev.Type.Type.Type
 attribute [instance] ClosedPointRes.residueFieldField ClosedPointRes.residueFieldAlgebra
     ClosedPointRes.finiteDimensional
 

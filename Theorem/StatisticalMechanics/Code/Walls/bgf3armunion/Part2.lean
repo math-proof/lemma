@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bgf3armunion.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bfkforestcount
 public import Def.StatisticalMechanics.Code.Walls.bgf3armunion.Part2

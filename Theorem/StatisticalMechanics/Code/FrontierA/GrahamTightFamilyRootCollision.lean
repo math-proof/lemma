@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalEdgeDegreeHall.Part6
 public import Abbrev.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyRootCollision
 open Finset

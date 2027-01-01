@@ -41,6 +41,7 @@ public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Abbrev.v1.Atlas.TensorCategories.code.RegularObject.Part2
 public import Def.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part5
+public import Abbrev.HasRegularObject.Type
 set_option maxHeartbeats 800000
 
 public section

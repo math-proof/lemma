@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part91
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWRayTransport.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWRayTransport.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.RSWRayTransport.Part5
 open Function MeasureTheory Set
 
@@ -84,11 +88,9 @@ theorem rlc_outerExitReflectedOpenLoop_edges_eq_map {n : ℤ}
             rlc_dualReflectLatticeHom).edges := by
   rw [rlc_outerExitReflectedOpenLoop,
     rlc_dualReflectOpenWalk_underlying_edges]
-  rw [SimpleGraph.Walk.edges_map,
-    SimpleGraph.Walk.edges_mapLe_eq_edges,
-    SimpleGraph.Walk.edges_map,
+  conv_lhs => rw [SimpleGraph.Walk.edges_map, SimpleGraph.Walk.edges_mapLe_eq_edges,
     SimpleGraph.Walk.edges_mapLe_eq_edges]
-  rw [SimpleGraph.Walk.edges_mapLe_eq_edges]
+  rw [SimpleGraph.Walk.edges_map, SimpleGraph.Walk.edges_mapLe_eq_edges]
 
 
 theorem rlc_outerExitReflectedOpenLoop_leftRegion_eq_map {n : ℤ}

@@ -2,14 +2,14 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.GeometryOfManifolds.code.MatrixGroupIntersections
 open Matrix CompatibleTriple
+open scoped Matrix
 
 
 /--
 [J_mul_left_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
 -/
 @[path]
-private lemma J_mul_left_cancel
-  {l : Type*}
+private lemma main
   [DecidableEq l]
   [Fintype l]
   {M N : Matrix (l ⊕ l) (l ⊕ l) ℝ}
@@ -18,8 +18,9 @@ private lemma J_mul_left_cancel
 -- imply
   M = N := by
 -- proof
-  have hJinv : (J l ℝ)⁻¹ * (J l ℝ) = 1 := nonsing_inv_mul _ (isUnit_det_J l ℝ)
-  calc M = ((J l ℝ)⁻¹ * J l ℝ) * M := by rw [hJinv, one_mul]
+  have hJinv : (J l ℝ)⁻¹ * J l ℝ = 1 := nonsing_inv_mul _ (isUnit_det_J l ℝ)
+  calc
+    _ = (J l ℝ)⁻¹ * J l ℝ * M := by rw [hJinv, one_mul]
     _ = (J l ℝ)⁻¹ * (J l ℝ * N) := by rw [mul_assoc, ← h, ← mul_assoc]
     _ = N := by rw [← mul_assoc, hJinv, one_mul]
 
@@ -28,58 +29,38 @@ private lemma J_mul_left_cancel
 -/
 @[path]
 private lemma comm_J_transpose
-  {l : Type*}
   [DecidableEq l]
   [Fintype l]
   {A : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 -- given
   (h : A * J l ℝ = J l ℝ * A) :
 -- imply
-  A.transpose * J l ℝ = J l ℝ * A.transpose := by
+  Aᵀ * J l ℝ = J l ℝ * Aᵀ := by
 -- proof
-  sorry
-private lemma sp_cap_gl_sub_O
-  {l : Type*}
-  [DecidableEq l]
-  [Fintype l]
-  {A : Matrix (l ⊕ l) (l ⊕ l) ℝ}
--- given
-  (hSp : A ∈ Sp2n l)
-  (hGL : A ∈ GLnC l) :
--- imply
-  A ∈ O2n l := by
--- proof
-  simp only [Sp2n, GLnC, O2n, Set.mem_ofPred_eq] at *
-  apply J_mul_left_cancel
-  rw [mul_one]
-  have hcomm_t := comm_J_transpose hGL
-  calc J l ℝ * (A.transpose * A)
-    = (J l ℝ * A.transpose) * A := by rw [mul_assoc]
-    _ = (A.transpose * J l ℝ) * A := by rw [hcomm_t]
-    _ = A.transpose * J l ℝ * A := by rw [mul_assoc]
-    _ = J l ℝ := hSp
+  have h1 : (A * J l ℝ)ᵀ = (J l ℝ * A)ᵀ := by rw [h]
+  simp [transpose_mul] at h1
+  exact h1.symm
 
 /--
 [O_cap_gl_sub_Sp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
 -/
 @[path]
 private lemma O_cap_gl_sub_Sp
-  {l : Type*}
   [DecidableEq l]
   [Fintype l]
   {A : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 -- given
-  (hO : A ∈ O2n l)
-  (hGL : A ∈ GLnC l) :
+  (h_O : A ∈ O2n l)
+  (h_gl : A ∈ GLnC l) :
 -- imply
   A ∈ Sp2n l := by
 -- proof
   simp only [Sp2n, GLnC, O2n, Set.mem_ofPred_eq] at *
-  calc A.transpose * J l ℝ * A
-    = A.transpose * (J l ℝ * A) := by rw [mul_assoc]
-    _ = A.transpose * (A * J l ℝ) := by rw [hGL]
-    _ = (A.transpose * A) * J l ℝ := by rw [mul_assoc]
-    _ = 1 * J l ℝ := by rw [hO]
+  calc
+    _ = Aᵀ * (J l ℝ * A) := by rw [mul_assoc]
+    _ = Aᵀ * (A * J l ℝ) := by rw [h_gl]
+    _ = Aᵀ * A * J l ℝ := by rw [mul_assoc]
+    _ = 1 * J l ℝ := by rw [h_O]
     _ = J l ℝ := by rw [one_mul]
 
 /--
@@ -87,45 +68,43 @@ private lemma O_cap_gl_sub_Sp
 -/
 @[path]
 private lemma sp_cap_O_sub_GL
-  {l : Type*}
   [DecidableEq l]
   [Fintype l]
   {A : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 -- given
-  (hSp : A ∈ Sp2n l)
-  (hO : A ∈ O2n l) :
+  (h_sp : A ∈ Sp2n l)
+  (h_O : A ∈ O2n l) :
 -- imply
   A ∈ GLnC l := by
 -- proof
   simp only [Sp2n, GLnC, O2n, Set.mem_ofPred_eq] at *
-  have hO' : A * A.transpose = 1 := mul_eq_one_comm.mp hO
-  have h : A * (A.transpose * J l ℝ * A) = J l ℝ * A := by
-    calc A * (A.transpose * J l ℝ * A)
-      = A * A.transpose * J l ℝ * A := by simp [Matrix.mul_assoc]
-      _ = 1 * J l ℝ * A := by rw [hO']
-      _ = J l ℝ * A := by rw [one_mul]
-  rwa [hSp] at h
+  have hO' : A * Aᵀ = 1 := mul_eq_one_comm.mp h_O
+  have h : A * (Aᵀ * J l ℝ * A) = J l ℝ * A := calc
+    _ = A * Aᵀ * J l ℝ * A := by simp [Matrix.mul_assoc]
+    _ = 1 * J l ℝ * A := by rw [hO']
+    _ = J l ℝ * A := by rw [one_mul]
+  rwa [h_sp] at h
 
 /--
 [sp_cap_O_eq_U](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/MatrixGroupIntersections.lean)
 -/
 @[path]
 private lemma sp_cap_O_eq_U
-  {l : Type*}
   [DecidableEq l]
-  [Fintype l]
-  :
+  [Fintype l] :
 -- imply
   Sp2n l ∩ O2n l = Un l := by
 -- proof
   ext A
   simp only [Set.mem_inter_iff, Un]
   constructor
-  · intro ⟨hSp, hO⟩
-    exact ⟨sp_cap_O_sub_GL hSp hO, hO⟩
-  · intro ⟨hGL, hO⟩
-    exact ⟨O_cap_gl_sub_Sp hO hGL, hO⟩
+  ·
+    intro ⟨h_sp, h_O⟩
+    exact ⟨sp_cap_O_sub_GL h_sp h_O, h_O⟩
+  ·
+    intro ⟨h_gl, h_O⟩
+    exact ⟨O_cap_gl_sub_Sp h_O h_gl, h_O⟩
 
 
 -- created on 2026-10-23
--- updated on 2026-12-31
+-- updated on 2027-01-01

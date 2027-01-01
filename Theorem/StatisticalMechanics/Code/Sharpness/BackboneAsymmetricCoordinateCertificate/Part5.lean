@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part7
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneConcreteSelectorObstruction
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneAsymmetricCoordinateCertificate.Part7
 open SimpleGraph Finset BigOperators
@@ -44,7 +46,9 @@ variable {D : Type*}
     (m : d.graph.edgeFinset -> Nat) :
     (P.suffixSpec d word).Event d.graph m =
       BondwiseSuffixEvent d.graph P.scan (P.initial d)
-        (P.encode d word) P.bit m := rfl
+        (P.encode d word) P.bit m := by
+  unfold BondwiseSuffixSpec.Event BondwiseSegmentProgram.suffixSpec
+  rfl
 
 
 end BackboneConcreteSelector

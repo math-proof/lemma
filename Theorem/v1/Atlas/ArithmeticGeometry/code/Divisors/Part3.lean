@@ -16,6 +16,7 @@ public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterio
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part8
 public import Class.ClosedPoint.CurveWithOrd.CurveWithConstants.Type.Type.Type.Field.Field.Algebra
+public import Abbrev.Type.Type.Type
 
 public section
 

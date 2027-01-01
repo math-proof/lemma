@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorUniformMaskSelector
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part12
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyRootCollision
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalCollisionSquare
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part4

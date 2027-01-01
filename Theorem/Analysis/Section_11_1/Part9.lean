@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Section_11_1.Part3
+public import Abbrev.Analysis.Section_11_1
+public import Abbrev.BoundedInterval.Prop.BoundedInterval.BoundedInterval.joins
 
 public section
 

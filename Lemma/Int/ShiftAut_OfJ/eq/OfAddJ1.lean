@@ -1,6 +1,16 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.GroupTheory.HNNEmbedding.Part2
+import Mathlib.Algebra.Group.Subgroup.Lattice
+import Mathlib.Basic.Countable.Defs
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.GroupTheory.FreeGroup.Basic
+import Mathlib.GroupTheory.HNNExtension
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Group
+import Def.HNNEmbeddingWanted.FunctionFreeGroupNat.Type
+import Def.HNNEmbeddingWanted.FunctionFreeGroupS
+import Def.HNNEmbeddingWanted.FunctionFreeGroupNat.FunctionNat.Type
 open SemidirectProduct
 open MathlibExt.GroupTheory.HNNEmbeddingWanted
 

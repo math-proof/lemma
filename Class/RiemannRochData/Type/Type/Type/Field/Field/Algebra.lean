@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Def.v1.Atlas.ArithmeticGeometry.code.EffectiveDivisors
 public import Def.v1.Atlas.ArithmeticGeometry.code.CanonicalDivisors.Part2
 public import Def.v1.Atlas.ArithmeticGeometry.code.RiemannRoch.Part3
+public import Abbrev.Type.Type.Type
 @[expose] public section
 open scoped RestrictedProduct
 

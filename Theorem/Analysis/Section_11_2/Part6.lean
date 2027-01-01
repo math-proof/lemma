@@ -15,7 +15,8 @@ public import Theorem.Analysis.Section_11_1.Part6
 public import Theorem.Analysis.Section_11_1.Part7
 public import Instance.LE.PartitionI
 public import Instance.Max.PartitionI
-public import Abbrev.Analysis.Section_11_2.Part6
+public import Abbrev.Chapter11.PartitionIcc14
+public import Abbrev.PiecewiseConstantOn.FunctionPiecewiseConstantOn
 public import Theorem.Analysis.Section_11_2.Part5
 public import Theorem.Analysis.Section_11_2.Part4
 

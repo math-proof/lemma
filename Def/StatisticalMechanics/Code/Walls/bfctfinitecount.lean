@@ -22,7 +22,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.Walls
 
-def bfct_restrict {V : Type*} (G : SimpleGraph V) (S : Finset V) : SimpleGraph {v // v ∈ S} :=
+@[expose] def bfct_restrict {V : Type*} (G : SimpleGraph V) (S : Finset V) : SimpleGraph {v // v ∈ S} :=
   G.comap Subtype.val
 
 end StatMech.Walls

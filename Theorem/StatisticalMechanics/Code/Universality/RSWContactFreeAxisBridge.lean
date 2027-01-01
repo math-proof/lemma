@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWContactFreeAxisBridge
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part80
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part93
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part97
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part98
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part77
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
 public import Def.StatisticalMechanics.Code.Universality.RSWContactFreeAxisBridge
 open Function MeasureTheory Set
@@ -97,9 +103,7 @@ theorem rlc_mixedWiredConnectorEvent_of_axisGapOpen
   change ConnectedWithin 2 eta (rect (-2 * n) (2 * n) (-n) n)
     ⟨G.lowerVertex, _⟩ ⟨G.upperVertex, _⟩
   let qbox := q.induce (rect (-2 * n) (2 * n) (-n) n) hbox
-  exact ⟨by
-    simpa [qbox, q, H, RlcAxisBarrierGap.lowerVertex,
-      RlcAxisBarrierGap.upperVertex] using qbox⟩
+  exact ⟨qbox⟩
 
 
 theorem rlc_mixedWiredConnectorEvent_dualReflect_of_axisGapPreimagesClosed

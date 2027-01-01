@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitTagReconstruction.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSplitTag.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPooledTraceFiber.Part4
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorRecovery
 open Finset
@@ -55,7 +57,7 @@ theorem lpReplicaOrbitCollisionSplitTag_rowCopies_false
     simp [E, left, d, d0, lpReplicaOrbitCollisionSplitEquiv, hc,
       lpReplicaCopySubsetEquivProfile, lpReplicaCopySubsetSigmaEquiv,
       lpReplicaCollisionLeftCopyEmbedding, lpReplicaCollisionCopyEquiv]
-    exact ⟨rfl, HEq.rfl⟩
+    rfl
   · refine ⟨?_, fun h => False.elim (hc h)⟩
     intro hmap
     obtain ⟨x, hx, hxc⟩ := Finset.mem_map.mp hmap
@@ -177,7 +179,7 @@ theorem lpReplicaOrbitCollisionSplitEquiv_symm_taggedRowOne
       lpReplicaTaggedRowBackEmbedding G sites m tag true d := by
   classical
   dsimp only
-  rw [lpReplicaOrbitCollisionSplitEquiv_symm_right]
+  erw [lpReplicaOrbitCollisionSplitEquiv_symm_right]
   have hR := lpReplicaRowCopies_true_eq_compl_false G sites m tag
   have hprofile : lpReplicaTaggedRowProfile G sites m tag true =
       profileFlux (lpReplicaCurrentGraph G sites) m

@@ -7,7 +7,7 @@ public import Lemma.Bool.Imp.is.ImpNotS
 public import Lemma.Bool.Imp.Imp
 public import Def.Lean.Meta.Expr -- using Lean.Expr.is_Prop
 public import Def.Lean.FVarId
-public import Syntax.Tactic.Denote
+public import Syntax.Elab.Tactic.Denote
 public meta import Def.Tactic.Logic.Part3
 
 @[expose] public meta section

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWContactRedesign
 public import Def.StatisticalMechanics.Code.Universality.RSWContactRedesign.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.RSWReflectedRegion
 public import Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part2

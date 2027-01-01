@@ -104,7 +104,7 @@ private lemma corollary_1_45_11_path
   [RigidCategory D]
   [hC : HasGrothendieckFusionRing C]
   [hD : HasGrothendieckFusionRing D]
-  {QTF : QuasiTensorFunctor k C D}
+  {QTF : TensorCategories.QuasiTensorFunctor k C D}
 -- given
   (dC : FPdimFunction (C := C))
   (dD : FPdimFunction (C := D)) :
@@ -130,4 +130,4 @@ private lemma corollary_1_45_11_path
 
 
 -- created on 2026-10-23
--- updated on 2026-12-30
+-- updated on 2027-01-01

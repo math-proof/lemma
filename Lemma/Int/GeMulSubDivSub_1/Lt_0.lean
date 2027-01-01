@@ -1,4 +1,4 @@
-import Syntax.Tactic.Denote
+import Syntax.Elab.Tactic.Denote
 import Lemma.Nat.EqAddMulDiv
 import Lemma.Int.EqSub.is.Eq_Add
 import Lemma.Int.MulSub.eq.SubMulS

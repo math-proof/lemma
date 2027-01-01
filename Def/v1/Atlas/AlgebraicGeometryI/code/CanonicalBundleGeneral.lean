@@ -32,7 +32,7 @@ noncomputable def exteriorPowerKahlerBasis :
       (⋀[MvPolynomial (Fin (n+1)) k]^(n+1) (Ω[MvPolynomial (Fin (n+1)) k⁄k])) :=
   ((mvPolynomialBasis k (Fin (n+1))).exteriorPower (n+1)).reindex
     (Fintype.equivOfCardEq (by
-      rw [← Nat.card_eq_fintype_card, powersetCard.card, Nat.card_fin, Nat.choose_self]; simp))
+      rw [← Nat.card_eq_fintype_card, Set.powersetCard.card, Nat.card_fin, Nat.choose_self]; simp))
 
 /-- Linear equivalence between the canonical bundle of `A^{n+1}_k` and the structure sheaf
 (rank-one free module), arising from the chosen basis. -/

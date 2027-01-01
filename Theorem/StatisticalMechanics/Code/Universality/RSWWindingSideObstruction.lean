@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWWindingSideObstruction
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part77
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part97
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part98
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part99
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterOrientation.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation
+import all Def.StatisticalMechanics.Code.Universality.RSWTraceSeparation.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWRayTransport
+import all Def.StatisticalMechanics.Code.Lattice.MinimalPeriodLoop.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.RSWTraceSeparationObstruction.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.RSWCanonicalOrbitSides
 public import Def.StatisticalMechanics.Code.Universality.RSWWindingSideObstruction
@@ -141,7 +152,7 @@ theorem rlc_windingSideCounterexample_right_preimages_outside_winding
     simpa [K, G] using
       (rlc_mixedWiredReachSet_subset_natBox G (by norm_num) omega)
   have hheadExt : a.1.head ∈ exterior 2 2 := by
-    simpa [a, G] using
+    simpa [a, G, rlc_outerExitAnchor] using
       (rlc_outerExitDart_head_mem_exterior G (by norm_num) omega)
   have hhead : a.1.head ∉ jec_leftRegion (mpl_orbitLoop K a) := by
     simpa [K, a, G, rlc_outerExitWindingRegion, mpl_orbitLoop] using

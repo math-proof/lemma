@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bauacyclicarm
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bsgspantreegn
 public import Theorem.StatisticalMechanics.Code.Walls.bcaconcreteclose

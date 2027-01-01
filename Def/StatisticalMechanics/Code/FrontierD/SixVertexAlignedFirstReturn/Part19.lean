@@ -20,7 +20,7 @@ LICENSE file in the root directory of this source tree.
 -/
 namespace StatMech.FrontierD
 
-def activeBlackDart
+@[expose] def activeBlackDart
     {T : EvenTorus} {omega eta : SixVertexArrows T}
     (d : FKMedialBlackDart T) : Prop :=
   (sixVertexLocalDisagreementSides

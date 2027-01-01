@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bc34ray
+import all Def.StatisticalMechanics.Code.Walls.bkgclassicalforest
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bgf3armunion.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bflleafclose

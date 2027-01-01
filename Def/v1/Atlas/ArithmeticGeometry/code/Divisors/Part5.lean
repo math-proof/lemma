@@ -4,7 +4,9 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.DegreePullback
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
-public import Abbrev.v1.Atlas.ArithmeticGeometry.code.Divisors.Part3
+public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part4
+public import Abbrev.ClosedPoint.Type.Type.Type
+public import Abbrev.Type.Type.Type
 
 
 public section

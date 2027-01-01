@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part9
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part14
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part16
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part17
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferAmbientQuadrangle.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalCollisionSquare
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamCanonicalEdgeDegreeHall.Part6
@@ -81,7 +85,9 @@ theorem card_canonicalNegativePositiveNeighborhood_eq_discrepancy
     (rightMaskFiberEquivReversedSourceMaskGateFiber
       ends m j k l zero p) hqr
   have hval := congrArg Subtype.val h
-  simpa [positiveReversalGateToRightMaskFiber] using hval
+  unfold positiveReversalGateToRightMaskFiber at hval
+  erw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at hval
+  exact hval
 
 
 theorem card_canonicalNegativeFullNeighborhood_eq_discrepancy_add_common

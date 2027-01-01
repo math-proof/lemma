@@ -15,7 +15,8 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Graded.External
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section26.Part2
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section26.Part4
+public import Abbrev.SingularCohomology.Type.TopCat.Nat
 open CategoryTheory AlgebraicTopology Limits AlgebraicTopologyI MonoidalCategory
 open scoped TensorProduct
 open CategoryTheory AlgebraicTopology Limits AlgebraicTopologyI MonoidalCategory

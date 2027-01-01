@@ -6,7 +6,7 @@ public import Instance.Decidable.IsInvolution
 public import Theorem.GroupTheory.Perm.Inversions2.Part2
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

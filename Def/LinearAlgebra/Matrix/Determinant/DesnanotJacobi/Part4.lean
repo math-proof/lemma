@@ -7,7 +7,7 @@ public import Theorem.LinearAlgebra.Matrix.Determinant.DesnanotJacobi.Part3
 open Matrix BigOperators Finset
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

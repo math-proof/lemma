@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Abbrev.Analysis.Section_3_1_api
-public import Abbrev.Analysis.Section_3_4.Part3
+public import Theorem.Analysis.Section_3_4.Part2
+public import Abbrev.Set.Set.Function.preimage
 
 
 public section

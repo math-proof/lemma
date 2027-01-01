@@ -9,7 +9,9 @@ LICENSE file in the root directory of this source tree.
 -/
 module
 
-public import Abbrev.v1.Atlas.TensorCategories.code.ModuleCategory.Part5
+public import Mathlib.CategoryTheory.Monoidal.Category
+public import Structure.v1.Atlas.TensorCategories.code.ModuleCategory.Part2
+public import Abbrev.CategoryTheory.TypeMax.Definition_2_2_1
 public import Def.v1.Atlas.TensorCategories.code.ExactModuleCategory.Part4
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ExactModuleCategory
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
