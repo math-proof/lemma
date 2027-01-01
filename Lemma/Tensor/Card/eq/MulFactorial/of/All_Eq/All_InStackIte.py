@@ -35,7 +35,7 @@ def prove(Eq):
     Eq << apply(All[j:1:n, x:S](Element(Stack[i:n](Piecewise((x[0], Equal(i, j)), (x[j], Equal(i, 0)), (x[i], True))), S)),
                 All[x:S](Equal(Card(x.cup_finset()), n)))
 
-    Eq << Finset.Eq.of.Eq.swap2.general.apply(Eq[0])
+    Eq << Set.All_InFun.All_ImpNe_0InFun_IteEq.apply(Eq[0])
 
     Eq.permutation = Tensor.All_InStack.of.All_InDotSwapMatrix.apply(Eq[-1])
 

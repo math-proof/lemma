@@ -28,7 +28,6 @@ from . import CosVstack
 from . import MulT_RotarySMul
 from . import MulT_Get
 from . import EqMulT
-from . import XEqMulSoftmaxAdd_MulSubAdd_1_Infty_VstackDivSAdd_SMulT_Get_Slice
 from . import XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice
 from . import XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append
 from . import XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append
@@ -53,7 +52,6 @@ from . import All_EqGetS
 from . import SubArgmax1SoftmaxAdd_MulSubBandPart_0Sub_1_InftyId
 from . import SubArgmax1SoftmaxAdd_MulSubBandPart_Sub_1_Get
 from . import XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1_Get
-from . import XEqSoftmaxSAdd_MulSub_Get1
 from . import XEqExpSub_Mul_InftyOdotExp
 from . import XEqSoftmaxAddStack_Add_Mul_Add_1Mul_InftyVstackStackS_Append_0
 from . import All_Imp_AndLt0_AndEq_Sum_SquareNorm_All_Imp_Eq_Sum_Mul
@@ -74,3 +72,6 @@ from . import XEq_Vstack_MulSoftmaxMul_T_VstackGetS
 from . import DetOfVecConsFunS
 from . import Stack_Ite_Get
 from . import Det
+from . import Add_DotProduct_MulVec
+from . import XEqMulSoftmaxSub_MulSub_Add_1Infty_VstackDivSAdd_SMulT_Get_Slice
+from . import XEqSoftmaxSSub_MulSubGet1

@@ -11,7 +11,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Nat, Fin, Rat, Real
+    from Lemma import Finset, Nat, Fin, Rat, Real, Int
 
     k = Symbol(integer=True, nonnegative=True, given=False)
     n = Symbol(integer=True, nonnegative=True)
@@ -33,7 +33,7 @@ def prove(Eq):
 
     j = Symbol(integer=True)
     # Eq << Eq[-1].this.apply(Algebra.eq.rsolve.linear, j)
-    Eq << Finset.Eq.of.Eq.rsolve.apply(Eq[-1], j)
+    Eq << Int.All_Eq_Add_Sum_Mul_Pow_SubSub.All_Eq_AddMul.apply(Eq[-1], j)
 
     Eq << Eq[-1].this.rhs.args[0].args[0].defun()
 

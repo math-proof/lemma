@@ -244,3 +244,6 @@ from . import Any_And_Any
 from . import All_Eq
 from . import EqToNatAll_In
 from . import And_In
+from . import Index_Fun
+from . import InvFunFun
+from . import All_InFun

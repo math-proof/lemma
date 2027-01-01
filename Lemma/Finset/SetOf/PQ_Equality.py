@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Set.All_And_All.All_And.apply(Eq[-1])
 
-    Eq << Eq[-3].this.expr.apply(Finset.Eq.of.Eq.Eq.permutation.push)
+    Eq << Eq[-3].this.expr.apply(Finset.ImageRangeAdd_1.eq.ImageRangeAdd_1Fun.Eq.EqImageSRange)
 
     Eq <<= Eq[-1] & Eq[-3]
 
