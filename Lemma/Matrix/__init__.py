@@ -75,3 +75,4 @@ from . import Det
 from . import Add_DotProduct_MulVec
 from . import XEqMulSoftmaxSub_MulSub_Add_1Infty_VstackDivSAdd_SMulT_Get_Slice
 from . import XEqSoftmaxSSub_MulSubGet1
+from . import XEqSoftmaxSub_MulSub_Stack_ToNat_InftyVstackSoftmaxGet_Slice_Stack_AppendSoftmaxGet_Add
