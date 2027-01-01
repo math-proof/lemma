@@ -95,7 +95,7 @@ public import Theorem.Finset.EqImageRefl.of.Ne.EqImageToFun.EqImageToFun.IsMaxim
 public import Lemma.Finset.Any_AndEqSImage_ToFunMorph.AdjacentToSimplicialComplex.HasSufficientFoldings
 public import Lemma.Finset.Adjacent
 public import Lemma.Nat.NotChamberAdjacent
-public import Lemma.List.All.of.All.IsChain.Ne
+public import Lemma.List.All.All_Imp_Imp.IsChain.Ne
 public import Lemma.Fin.CoxeterHalfGroupMap_CoxeterHalfGroupMap.eq.CoxeterHalfGroupMap
 public import Theorem.Finset.SeparatedByWall.of.AdjacentToSimplicialComplex.HasSufficientReversibleFoldings
 public import Theorem.Set.EqSimpleDeletionImpliesCoxeterSystem.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1

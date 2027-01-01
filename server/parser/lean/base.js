@@ -967,7 +967,7 @@ export class Lean extends IndentedNode {
             for (const k of Object.keys(token2classname)) if (k.length === 1 && k.charCodeAt(0) > 0x7f) set.add(k);
             for (const k of Object.keys(leanInfixContinue)) if (k.length === 1 && k.charCodeAt(0) > 0x7f) set.add(k);
             // non-ASCII `case` labels of `parse` that are not infix operators:
-            for (const ch of '⟨⟩⌈⌉⌊⌋⟦⟧«»⟪⟫‹›←∀∃∑∏⋃⋂⨅⨆∫¬∂∇√∛∜↑⇑²³⁴ᵀᴴᶜ⁺ˣ⁻ᵥ·‖') set.add(ch);
+            for (const ch of '⦃⦄⟨⟩⌈⌉⌊⌋⟦⟧«»⟪⟫‹›←∀∃∑∏⋃⋂⨅⨆∫¬∂∇√∛∜↑⇑²³⁴ᵀᴴᶜ⁺ˣ⁻ᵥ·‖') set.add(ch);
             Lean.unicodeSpecial = set;
         }
         return Lean.unicodeSpecial.has(tok);
@@ -1066,6 +1066,7 @@ export class Lean extends IndentedNode {
             case 'end':
             case 'def':
             case 'abbrev':
+            case 'alias':
             case 'theorem':
             case 'lemma':
             case 'set_option':
@@ -1356,6 +1357,10 @@ export class Lean extends IndentedNode {
                 return this.parent.push_right('LeanBracket');
             case '{':
                 return this.parent.insert_left(this, 'LeanBrace');
+            case '⦃':
+                return this.parent.insert_left(this, 'LeanStrictImplicit');
+            case '⦄':
+                return this.parent.push_right('LeanStrictImplicit');
             case '}':
                 return this.parent.push_right('LeanBrace');
             case '⟨':
@@ -1810,6 +1815,14 @@ export class Lean extends IndentedNode {
                             break;
                         }
                         comment += tokens[self.start_idx];
+                    }
+                    // An inline comment follows the current term. Leave the next
+                    // newline for its enclosing declaration or selection.
+                    if (!docstring && !(this instanceof L.LeanCaret)) {
+                        const node = new L.LeanBlockComment(comment, this.indent, this.level);
+                        node.line = commentLine;
+                        this.parent.replace(this, new L.LeanArgsSpaceSeparated([this, node], this.indent, this.level));
+                        return node;
                     }
                     const ateNewline = tokens[self.start_idx + 1] === '\n' &&
                         !(this.parent?.parent instanceof L.LeanDo);
@@ -2694,6 +2707,7 @@ export class Lean extends IndentedNode {
             case 'LeanParenthesis':
             case 'LeanBracket':
             case 'LeanBrace':
+            case 'LeanStrictImplicit':
             case 'LeanAngleBracket':
             case 'LeanFloor':
             case 'LeanCeil':

@@ -55,8 +55,11 @@ namespace MathlibExt.Geometry.Manifold.OneDimensionalClassification
 
 section BoundaryInterior
 
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
+  [IsManifold (𝓡∂ 1) ∞ M]
+
 theorem omb_mem_ombInterior_iff (x : M) :
-    x ∈ ombInterior M ↔ (𝓡∂ 1).IsInteriorPoint x :=
+    x ∈ ombInterior (M := M) ↔ (𝓡∂ 1).IsInteriorPoint x :=
   Iff.rfl
 
 end BoundaryInterior

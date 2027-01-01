@@ -418,11 +418,11 @@ function exportedPathDeclarations(ast) {
   for (const node of ast?.args ?? []) {
     if (isTriviaNode(node)) continue;
     if (nodeType(node) === 'LeanDecorator') {
-      if (attributeHasPath(node)) pendingPath = true;
+      if (hasAttribute(node)) pendingPath = true;
       continue;
     }
     const firstArg = Array.isArray(node?.args) ? node.args[0] : null;
-    const attachedPath = nodeType(firstArg) === 'LeanDecorator' && attributeHasPath(firstArg);
+    const attachedPath = nodeType(firstArg) === 'LeanDecorator' && hasAttribute(firstArg);
     if (isTrackedDeclaration(node)) {
       const declaration = declarationName(node);
       const suffix = shortDeclarationSuffix(declaration);
@@ -850,13 +850,13 @@ function collectAttributeContents(node, contents) {
   contents.push(node);
 }
 
-function attributeHasPath(attr) {
+function hasAttribute(attr, name = 'path') {
   const contents = [];
   collectAttributeContents(attr, contents);
   return contents.some((content) => {
     const names = [];
     collectAttributeNames(content, names);
-    return names.includes('path');
+    return names.includes(name);
   });
 }
 
@@ -874,14 +874,14 @@ function exportedShortSuffixes(ast) {
   for (const node of ast?.args ?? []) {
     if (isTriviaNode(node)) continue;
     if (nodeType(node) === 'LeanDecorator') {
-      if (attributeHasPath(node)) {
+      if (hasAttribute(node)) {
         sawPath = true;
         pendingPath = true;
       }
       continue;
     }
     const firstArg = Array.isArray(node?.args) ? node.args[0] : null;
-    const attachedPath = nodeType(firstArg) === 'LeanDecorator' && attributeHasPath(firstArg);
+    const attachedPath = nodeType(firstArg) === 'LeanDecorator' && hasAttribute(firstArg);
     if (attachedPath) sawPath = true;
     if (isTrackedDeclaration(node)) {
       const suffix = shortDeclarationSuffix(declarationName(node));
@@ -948,6 +948,25 @@ export function makeInPlaceRewriter(options) {
   };
 }
 
+// A standalone A.of.B can share its name with the mpr of A.is.B or mp of B.is.A.
+function implicationProviders(pkg, short) {
+  const parts = short.split('.of.');
+  if (parts.length !== 2) return [];
+  const [a, b] = parts;
+  const providers = [];
+  for (const [lhs, rhs, attr] of [[a, b, 'mpr'], [b, a, 'mp']]) {
+    const module = `Lemma.${pkg}.${lhs}.is.${rhs}`;
+    const file = path.resolve(root, module.replaceAll('.', '/') + '.lean');
+    if (!isFile(file)) continue;
+    const ast = compileLemmaSource(fs.readFileSync(file, 'utf8'));
+    if (ast.args.some(node => isTrackedDeclaration(node) && declarationName(node) === 'main' &&
+        node.attribute && hasAttribute(node.attribute) && hasAttribute(node.attribute, attr))) {
+      providers.push({ module, file });
+    }
+  }
+  return providers;
+}
+
 export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast }) {
   const srcPattern = escapeRegex(src);
   // Ordinary declarations keep their namespace when only the file moves.
@@ -969,6 +988,7 @@ export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, 
   else if (source !== undefined) {
     allowedShort = exportedShortSuffixes(compileLemmaSource(String(source).replace(/\r/g, '')));
   }
+  const providers = sublemma ? [] : implicationProviders(srcPackage, srcShort);
   const hasShortReference = (content) => {
     hasShort.lastIndex = 0;
     for (let match; (match = hasShort.exec(content));) {
@@ -1008,6 +1028,11 @@ export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, 
   };
   return (original, file) => {
     if (!original.includes(srcShort)) return original;
+    if (providers.length) {
+      const imports = new Set(importEntries(original).map(entry => entry.module));
+      if (!imports.has('Lemma.' + src) && providers.some(provider =>
+        imports.has(provider.module) || (file && path.resolve(root, file) === provider.file))) return original;
+    }
     let content = original;
     // A bare type like Nonempty may occur in hundreds of files that never
     // imported the lemma. Opening the destination is no evidence of use.
@@ -1436,7 +1461,7 @@ export function planLemmaExtraction(file, name, original = fs.readFileSync(file,
   if (matches.length !== 1) throw new Error(`Expected one lemma named ${name}, found ${matches.length}`);
   const index = nodes.indexOf(matches[0]);
   const decl = unwrappedCommand(matches[0]);
-  const published = decl.attribute && attributeHasPath(decl.attribute);
+  const published = decl.attribute && hasAttribute(decl.attribute);
   if (published && name === 'main') throw new Error('Use whole-module move for main');
   if (suffix && !published) throw new Error('--suffix requires a published lemma');
   const { startIdx, endIdx, block } = extractDefBlock(source, matches[0].line,

@@ -1,4 +1,7 @@
-import Def.Data.Tensor.Min
+import Def.Tensor.Tensor_EraseIdx.Nat
+import Instance.Data.Tensor.Tensor
+import Def.Tensor.TensorFin_EraseIdx.FinLength.Function_Function_Prop
+import Instance.Data.Vector.Functions
 open List
 
 

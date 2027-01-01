@@ -58,24 +58,27 @@ attribute [instance] Hs.instInnerProductSpace
 fundamental Hilbert-space identification underlying the definition of
 `H^s`. -/
 noncomputable def fourierWeightEquiv (s : ℝ) :
-    Hs n s ≃ₗᵢ[ℂ] MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) :=
+    Hs (n := n) s ≃ₗᵢ[ℂ] MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) :=
   LinearIsometryEquiv.ofSurjective
     ({ toLinearMap :=
-        { toFun := Hs.witnessL2 n s
-          map_add' := Hs.witnessL2_add n s
-          map_smul' := Hs.witnessL2_smul n s }
-       norm_map' := fun u => (Hs.norm_witnessL2 n s u).symm } : Hs n s →ₗᵢ[ℂ]
+        { toFun := Hs.witnessL2 s
+          map_add' := Hs.witnessL2_add s
+          map_smul' := Hs.witnessL2_smul s }
+       norm_map' := fun u => (Hs.norm_witnessL2 s u).symm } : Hs (n := n) s →ₗᵢ[ℂ]
          MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))))
-    (fun f => ⟨Hs.fromL2 n s f, Hs.fromL2_witnessL2 n s f⟩)
+    (fun f => ⟨Hs.fromL2 s f, Hs.fromL2_witnessL2 s f⟩)
 
 /-- The Sobolev duality identification: `H^{-s} ≃ (H^s)'` as anti-linear
 isometric equivalences, obtained by composing the two Fourier-weight
 isometries with the Riesz representation `H^s ≃ (H^s)'`. This is part of
 Proposition 9.8 of Melrose. -/
 noncomputable def dualIdentification (s : ℝ) :
-    Hs n (-s) ≃ₗᵢ⋆[ℂ] (Hs n s →L[ℂ] ℂ) :=
-  ((fourierWeightEquiv n (-s)).trans (fourierWeightEquiv n s).symm).trans
-    (InnerProductSpace.toDual ℂ (Hs n s))
+    Hs (n := n) (-s) ≃ₗᵢ⋆[ℂ] (Hs (n := n) s →L[ℂ] ℂ) := by
+  letI : CompleteSpace (Hs (n := n) s) :=
+    (completeSpace_congr (e := (fourierWeightEquiv s).toEquiv)
+      (fourierWeightEquiv s).isometry.isUniformEmbedding).mpr inferInstance
+  exact ((fourierWeightEquiv (-s)).trans (fourierWeightEquiv s).symm).trans
+    (InnerProductSpace.toDual ℂ (Hs (n := n) s))
 
 end Isomorphism
 end FourierInversion

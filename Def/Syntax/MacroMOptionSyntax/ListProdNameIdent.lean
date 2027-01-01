@@ -20,12 +20,10 @@ meta def Lean.Syntax.rewriteNestedExpectRA
   let y ← ys.mapM (Expectation.Macro.applyAlias aliases)
   let y0 ← ys.mapM Expectation.Macro.getElemAsApp
   -- Reuse the original prefix through the bar and the closing parenthesis.
-  let head := args.extract 0 8 ++ #[y[0]!.raw, mkAtom "=", y0[0]!.raw]
-  if ys.size == 1 then
-    return some (.node info `«term𝔼[_:_](_|_=_)» (head.push stx[9]))
-  let mut rest := #[]
-  for i in [1:ys.size] do
-    if i > 1 then rest := rest.push (mkAtom "∧")
-    rest := rest.push (mkGroupNode #[y[i]!.raw, mkAtom "=", y0[i]!.raw])
-  return some (.node info `«term𝔼[_:_](_|_=_∧_=_∧)»
-    (head ++ #[mkAtom "∧", mkNullNode rest, stx[9]]))
+  let head := args.extract 0 8
+  let mut observations := #[]
+  for i in [:ys.size] do
+    if i > 0 then observations := observations.push (mkAtom "∧")
+    observations := observations.push (mkGroupNode #[y[i]!.raw, mkAtom "=", y0[i]!.raw])
+  return some (.node info `«term𝔼[_:_](_|_=_∧)»
+    (head ++ #[mkNullNode observations, stx[9]]))

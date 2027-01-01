@@ -213,7 +213,7 @@ def Torch.Tensor.einsum.{u} {α : Type u} {s s' : List Nat} [Mul α] [Add α] [Z
       (⟨fun i => X.data i * Y.data PUnit.unit⟩ : Torch.Tensor α s)
   else
     let resized : Torch.Tensor α (List.matmul_shape s s') :=
-      let width := max (s.getLastD 0) (s'[s'.length - 2]?.getD 0)
+      let width := Nat.max (s.getLastD 0) (s'[s'.length - 2]?.getD 0)
       ⟨fun i => Torch.Tensor.matmul.contract X Y width
         (Torch.Tensor.matmul.coords.{u} (List.matmul_shape s s') i)⟩
     if h : s.length ≥ 2 ∧ s'.length ≥ 2 then by

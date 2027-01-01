@@ -31,7 +31,9 @@ private lemma main
 -- imply
   ∑ i ∈ range n, (x i) ^ (1 / (i + 2) : ℝ) < n * √(x n) := by
 -- proof
-  have h_All := All_LeRoot_Sqrt.of.All_Ge_1 h₁
+  have h_lt : ∀ i < n, x i ≥ 1 := by simpa only [Finset.mem_range] using h₁
+  have h_All := All_LeRoot_Sqrt.of.All_Ge_1 h_lt
+  simp only [← Finset.mem_range] at h_All
   if h : ∃ i ∈ Finset.Ico 1 n, x i > 1 then
     let ⟨i, hi⟩ := h
     let ⟨h_In, h_Gt_1⟩ := hi
@@ -56,7 +58,7 @@ private lemma main
       intro i hi
       rw [Finset.mem_Ico] at hi
       exact this i hi.left hi.right
-    have h_All_Ge_1 := All.All h₁ 1
+    have h_All_Ge_1 := All.All h_lt 1
     have h_All_And := All_And.All.All h_All_Le_1 h_All_Ge_1
     have : ∀ t : ℝ, t ≤ 1 ∧ t ≥ 1 → t = 1 := by
       intro t ht
@@ -95,4 +97,4 @@ private lemma main
 
 
 -- created on 2025-04-06
--- updated on 2026-08-14
+-- updated on 2027-01-01

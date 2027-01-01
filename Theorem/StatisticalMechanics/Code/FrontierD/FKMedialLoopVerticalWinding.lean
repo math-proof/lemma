@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurningFiber.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding
 public import Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding
 open Equiv Finset SimpleGraph
 

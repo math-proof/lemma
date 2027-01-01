@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Theorem.WeierstrassCurve.KatzLevelP
-public import Instance.ModularCurve_KatzLevelPUniversal
+public import Def.ModularCurve_KatzLevelPUniversal.Basic
 
 public noncomputable section
 
@@ -163,6 +163,8 @@ public theorem isLevelPStructure_basisData : IsLevelPStructure (basisCurve W p) 
 
 end TwoPoints
 
+variable (p : ℕ)
+
 
 public theorem isUnit_natCast_mul_Δ_univCurve : IsUnit ((p : UnivBase p) * (univCurve p).Δ) := by
   have h := IsLocalization.Away.algebraMap_isUnit (S := UnivBase p) (pDelta p)
@@ -207,6 +209,11 @@ public theorem isUnit_Δ_univCurveOver (R : Type u) [CommRing R] (p : ℕ) :
 public theorem isLevelPStructure_univDataOver (R : Type u) [CommRing R] (p : ℕ) :
     IsLevelPStructure (univCurveOver R p) p (univDataOver R p) :=
   (LevelP.isLevelPStructure_univData p).map _
+
+
+@[expose] def evalUniv (F : KatzLevelPForm R p k) : R ⊗[ℤ] LevelP.UnivBasisRing p :=
+  F.toFun (univCurveOver R p) (isUnit_Δ_univCurveOver R p) (univDataOver R p)
+    (isLevelPStructure_univDataOver R p)
 
 
 @[simp] public theorem evalUniv_zero : (0 : KatzLevelPForm R p k).evalUniv = 0 := rfl

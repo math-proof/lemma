@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Bool.Eq.is.Eq.Eq
 public import Lemma.List.LengthAppend.eq.AddLengthS
-public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
+public import Lemma.List.GetSwap.eq.Ite_Get.GtLength.GtLength.GtLength
 public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Lemma.Nat.EqSubAdd
 public import Lemma.List.GetAppend.eq.Get.of.GtLength
@@ -35,7 +35,7 @@ private lemma main
       rw [← LengthSwap.eq.Length (a ++ b) (a.length + i) (a.length + j)] at h'
       simp_all
       apply Eq.is.Eq.Eq
-      rw [GetSwap.eq.Ite.of.GtLength.GtLength.GtLength (by simp_all) (by simp_all) (by simp_all)]
+      rw [GetSwap.eq.Ite_Get.GtLength.GtLength.GtLength (by simp_all) (by simp_all) (by simp_all)]
       repeat rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength (by linarith) (by simp_all)]
       if h_k : k < a.length then
         repeat rw [GetAppend.eq.Get.of.GtLength (by simp_all)]
@@ -57,7 +57,7 @@ private lemma main
           rw [GetSwap.eq.Get.GtLength.GtLength.left (by linarith) (by linarith)]
         ·
           simp_all
-          rw [GetSwap.eq.Ite.of.GtLength.GtLength.GtLength (by simp_all) (by simp_all)]
+          rw [GetSwap.eq.Ite_Get.GtLength.GtLength.GtLength (by simp_all) (by simp_all)]
           ·
             have h_ki := Ne_Sub.of.NeAdd.Ge.left (by assumption) (Ne.symm h_ki)
             have h_kj := Ne_Sub.of.NeAdd.Ge.left (by assumption) (Ne.symm h_kj)

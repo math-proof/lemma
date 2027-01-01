@@ -50,7 +50,7 @@ private lemma main
         (pad1 (List.mul_shape s s') r).zipWith Nat.lcm (pad1 s'' r) := by
       rw [mul_shape_eq, hpadn]
     rw [this, hmid]
-    exact Forall₂DvdLeft_ZipWithLcm.of.EqLengthS _ _ (by rw [LengthZipWithLcm.eq.Length.of.EqLengthS _ _ (by rw [pad1_length s r (by simp [r]), pad1_length s' r (by simp [r])]), pad1_length s r (by simp [r]), pad1_length s'' r (by simp [r])])
+    exact Forall₂DvdLeft_ZipWithLcm.of.EqLengthS _ _ (by rw [LengthZipWith_Lcm.eq.Length.EqLengthS _ _ (by rw [pad1_length s r (by simp [r]), pad1_length s' r (by simp [r])]), pad1_length s r (by simp [r]), pad1_length s'' r (by simp [r])])
   have hmid_ne : ((pad1 s r).zipWith Nat.lcm (pad1 s' r)).prod ≠ 0 := by
     simpa only [← hmid, pad1_prod] using h₀
   have hcomp :=

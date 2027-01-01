@@ -15,6 +15,7 @@ public import Mathlib.CategoryTheory.Comma.Final
 public import Mathlib.Topology.Separation.Hausdorff
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section34.Part3
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section34
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section37.Part2
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section37.Part2
 open CategoryTheory
 open CategoryTheory TopologicalSpace Limits
@@ -58,7 +59,8 @@ theorem toNhdsInter_cofinal [T2Space α]
   have hdir : Directed (· ⊇ ·) A :=
     fun i j => ⟨max i j, hA (le_max_left _ _), hA (le_max_right _ _)⟩
   obtain ⟨k, hk⟩ := exists_subset_nhds_of_isCompact hdir hcpt
-    (fun x hx => V.toOpens.isOpen.mem_nhds (V.subset_carrier hx))
+    (mem_nhdsSet_iff_forall.mpr
+      (fun x hx => V.toOpens.isOpen.mem_nhds (V.subset_carrier hx)))
   exact ⟨⟨k, ⟨V.toOpens, hk⟩⟩, le_refl _⟩
 
 /-- Finality of `toNhdsInter` as a functor: cofinality plus monotonicity in a Hausdorff

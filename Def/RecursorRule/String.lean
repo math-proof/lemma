@@ -1,5 +1,5 @@
 module
-public import Macro.Data.String.String
+public import Syntax.Macro.Data.String.String
 @[expose] public section
 
 

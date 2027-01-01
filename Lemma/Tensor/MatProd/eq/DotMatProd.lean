@@ -2,7 +2,14 @@ import Lemma.Tensor.Mul
 import Lemma.Tensor.GetEye.eq.Delta
 import Instance.Coe.Matrix_Fin.Tensor
 import Instance.Coe.Tensor.Matrix_Fin
-import Def.Data.Tensor.Eye
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.ListNat.ListNat.ListNat
+import Lean
+import Instance.Data.Tensor.Tensor
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
 import Instance.LinearAlgebra.Matrix.Matmul
 import Notation.Data.Dot
 import Def.Function_Matrix_Fin.Matrix_Fin
@@ -14,6 +21,7 @@ import Lemma.Tensor.ItemMul.eq.MulItemS
 import Lemma.Vector.GetAdd.eq.AddGetS
 import Mathlib.Data.Matrix.Mul
 import Syntax.Term.Pow_Prod
+import Def.Tensor.Tensor.Nat
 open Tensor Vector
 set_option maxHeartbeats 500000
 

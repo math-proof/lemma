@@ -173,7 +173,8 @@ theorem rq1_wiredInfiniteVolume_centeredSquare_eq (n : ℕ) :
     (rq1_finiteMixedSquareEvent n) (rq1_finiteMixedSquareEvent_dependsOn n)
   have hp : (⟨(1 : ℝ) / 2, by norm_num⟩ : NNReal) = 2⁻¹ := by
     ext
-    norm_num
+    simp [NNReal.coe_inv]
+    rfl
   simpa only [rba_selfDualMeasure, hp] using! h
 
 

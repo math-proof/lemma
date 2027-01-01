@@ -5,7 +5,7 @@ open scoped BigOperators
 open Finset Polynomial
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierA/LeeYangSingleEdge.lean -/
 /-

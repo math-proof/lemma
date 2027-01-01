@@ -21,7 +21,7 @@ private lemma main
   (h : d.Injective)
   (Q K V : ℝ ^ (n × d_z)) :
 -- imply
-  ((Q * Kᵀ : ℝ* ^ (n × n)) + (([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
+  ((Q * Kᵀ : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
     (↑((Q * ([j < m] K[d[j]] : ℝ ^ (m × d_z))ᵀ).softmax * ([j < m] V[d[j]] : ℝ ^ (m × d_z))) : ℝ* ^ (n × d_z)) := by
 -- proof
   have hΞ : ([j < n] (j ∈ Finset.univ.image d : Bool).toNat : Fin n → ℝ*) • (𝟙[n, n] : ℝ* ^ (n × n)) =
@@ -31,15 +31,6 @@ private lemma main
     exact mul_one _
   rw [hΞ]
   intro i a
-  have hbr (M : ℝ* ^ (n × n)) :
-    (M + (([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
-      (M - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n))) * ∞) := by
-    ext i j
-    change M i j + (([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
-      M i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - ([_ < n] [j < n] (j ∈ Finset.univ.image d : Bool).toNat : ℝ* ^ (n × n))) i j * ∞
-    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
-    ring
-  erw [hbr]
   exact XEqSumS_Mul_Get.Injective h (Q * Kᵀ) i (fun j => V[j][a])
 
 

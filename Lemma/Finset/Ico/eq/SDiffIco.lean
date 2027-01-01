@@ -25,9 +25,11 @@ private lemma main
   ·
     intro h_t
     have h_i := Le.In_Ico h_t
-    apply In_SDiff.of.In.NotIn
+    rw [In_SDiff.is.In.NotIn]
+    constructor
     ·
-      apply In_Ico.of.Le.Lt
+      rw [In_Ico.is.Le.Lt]
+      constructor
       ·
         apply Ge.Ge.Ge h_i
         simp
@@ -39,7 +41,8 @@ private lemma main
   ·
     intro h_t
     have h_in := In.In_SDiff h_t
-    apply In_Ico.of.Le.Lt
+    rw [In_Ico.is.Le.Lt]
+    constructor
     .
       apply LeAdd_1.of.Lt
       have h_i := Le.In_Ico h_in
@@ -53,3 +56,4 @@ private lemma main
 
 
 -- created on 2025-12-16
+-- updated on 2027-01-01

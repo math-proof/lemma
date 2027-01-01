@@ -8,10 +8,10 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Def.v1.Atlas.NumberTheoryI.code.Cor2328
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2328
-public import Instance.v1.Atlas.NumberTheoryI.code.TateCohomology.Part2
+public import Instance.Module.Type.TateH0
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean -/
 /-
@@ -34,7 +34,7 @@ variable {k : Type u} [CommRing k] {G : Type u} [Group G] [Fintype G]
 def augInKerNorm (A : Rep k G) : Submodule k (LinearMap.ker (normMap k G A)) :=
   Submodule.comap (LinearMap.ker (normMap k G A)).subtype (augmentationSubmodule k G A)
 
-def tateMinus1 (A : Rep k G) : Type u :=
+abbrev tateMinus1 (A : Rep k G) : Type u :=
   LinearMap.ker (normMap k G A) ⧸ augInKerNorm A
 
 end TateCohomology

@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Bool.Eq.is.Eq.Eq
 public import Lemma.List.LengthSwap.eq.Length
-public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.Lt
+public import Lemma.List.GetSwap.eq.Ite_Get.GtLength.GtLength.Lt
 public import Lemma.List.GetPermute__Neg.eq.Ite.of.GtLength
 public import Lemma.List.GetPermute.eq.Ite.of.GtLength.GtLength
 public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
@@ -36,7 +36,7 @@ private lemma main
       simpa [LengthSwap.eq.Length]
     apply Eq.is.Eq.Eq
     rw [List.getElem?_eq_getElem h_k]
-    rw [GetSwap.eq.Ite.of.GtLength.GtLength.Lt h_ij h_j h_k_length]
+    rw [GetSwap.eq.Ite_Get.GtLength.GtLength.Lt h_ij h_j h_k_length]
     split_ifs with h_ki h_kj
     ·
       simp_all

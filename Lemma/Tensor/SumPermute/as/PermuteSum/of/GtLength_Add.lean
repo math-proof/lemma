@@ -8,7 +8,7 @@ import Lemma.List.Permute.eq.AppendRotateTake___Drop.of.GtLength_0
 import Lemma.Nat.EqAdd0
 import Lemma.Tensor.SumCast.as.Sum.of.Eq
 import Lemma.Tensor.SumPermuteHead.as.Sum_0.of.GtLength
-import Def.Data.Tensor.Shape
+import Def.Tensor.ListNat
 open Bool List Nat Tensor
 
 

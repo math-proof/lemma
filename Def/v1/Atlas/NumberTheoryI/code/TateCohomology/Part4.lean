@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Def.v1.Atlas.NumberTheoryI.code.Cor2328
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2328
-public import Instance.v1.Atlas.NumberTheoryI.code.TateCohomology.Part3
+public import Instance.Module.Type.TateMinus1
 
 
 public section
@@ -58,7 +58,8 @@ def tateMinus1_ind_augRetract {k : Type u} [CommRing k] {G : Type u} [Group G]
     Representation.IndV (⊥ : Subgroup G).subtype B.ρ →ₗ[k] ↑B := by
   apply Representation.Coinvariants.lift _
     (TensorProduct.lift ((LinearMap.lsmul k (↑B : Type u)) ∘ₗ
-      Finsupp.linearCombination k (fun (_ : G) => (1 : k))))
+      (Finsupp.linearCombination k (fun (_ : G) => (1 : k))) ∘ₗ
+      (MonoidAlgebra.coeffLinearEquiv k).toLinearMap))
   intro g
   have : g = 1 := by ext; exact Subgroup.mem_bot.mp g.2
   subst this
@@ -71,7 +72,8 @@ def tateMinus1_ind_proj1 {k : Type u} [CommRing k] {G : Type u} [Group G]
     Representation.IndV (⊥ : Subgroup G).subtype B.ρ →ₗ[k] ↑B := by
   apply Representation.Coinvariants.lift _
     (TensorProduct.lift ((LinearMap.lsmul k (↑B : Type u)) ∘ₗ
-      (Finsupp.lapply (1 : G))))
+      (Finsupp.lapply (1 : G) : (G →₀ k) →ₗ[k] k) ∘ₗ
+      (MonoidAlgebra.coeffLinearEquiv k).toLinearMap))
   intro g
   have : g = 1 := by ext; exact Subgroup.mem_bot.mp g.2
   subst this
@@ -86,7 +88,7 @@ def HerbrandMultiplicative [IsCyclic G] (S : ShortComplex (Rep k G)) : Prop :=
       @herbrandQuotient _ _ _ _ _ _ S.X₁ i₁ i₂ *
       @herbrandQuotient _ _ _ _ _ _ S.X₃ i₅ i₆
 
-def invEquivTrivInt {G₀ : Type} [Group G₀] [Fintype G₀] :
+@[expose] def invEquivTrivInt {G₀ : Type} [Group G₀] [Fintype G₀] :
     (Rep.trivial ℤ G₀ ℤ).ρ.invariants ≃ₗ[ℤ] ℤ :=
   (LinearEquiv.ofEq _ _ (by ext x; simp [Representation.mem_invariants])).trans
     Submodule.topEquiv

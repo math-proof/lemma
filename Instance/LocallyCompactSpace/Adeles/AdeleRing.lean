@@ -2,6 +2,7 @@ module
 public import Mathlib.NumberTheory.NumberField.AdeleRing
 public import Abbrev.v1.Atlas.NumberTheoryI.code.Adeles
 public import Mathlib.Topology.Algebra.Valued.LocallyCompact
+public import Instance.LocallyCompactSpace.Adeles.FiniteAdeleRing
 
 
 public section

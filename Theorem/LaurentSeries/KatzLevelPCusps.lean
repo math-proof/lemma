@@ -4,7 +4,7 @@ public import Mathlib
 public import Theorem.MvPowerSeries.TateSlots
 public import Theorem.Polynomial.PhiGen
 public import Theorem.WeierstrassCurve.KatzLevelP
-public import Abbrev.ModularCurve_KatzLevelPCusps
+public import Def.ModularCurve_KatzLevelPCusps
 
 public noncomputable section
 
@@ -52,6 +52,7 @@ section CuspData
 variable (R : Type*) [CommRing R] (p : ℕ)
 
 
+variable {R p} in
 public theorem cuspPoint_of_eq_zero (ζ : Rˣ) {v : Fin 2 → ZMod p} (hv : v 1 = 0) :
     cuspPoint R p ζ v = tateToricPoint R p (ζ ^ (v 0).val) := if_pos hv
 
@@ -89,14 +90,6 @@ section Twist
 variable (R₀ : Type*) [CommRing R₀] {R : Type*} [CommRing R] [Algebra R₀ R]
 
 
-public theorem algebraMap_laurentSeries_apply (r : R₀) :
-    algebraMap R₀ (LaurentSeries R) r = HahnSeries.C (algebraMap R₀ R r) := by
-  rw [HahnSeries.algebraMap_apply']
-  have h1 : algebraMap R₀ (PowerSeries R) r = PowerSeries.C (algebraMap R₀ R r) := by
-    simp [PowerSeries.algebraMap_apply]
-  rw [h1, HahnSeries.ofPowerSeries_C]
-
-
 @[simp] public theorem qTwistAlgHom_apply (u : Rˣ) (f : LaurentSeries R) :
     qTwistAlgHom R₀ u f = qTwist u f := rfl
 
@@ -119,14 +112,12 @@ public theorem tateBase_map_qTwist (p : ℕ) [NeZero p] (ζ : Rˣ) (hζ : ζ ^ p
 end Twist
 
 
-public theorem isUnit_Δ_tateBase (R : Type*) [CommRing R] (p : ℕ) [NeZero p] : IsUnit (tateBase R p).Δ :=
-  (tateBase R p).isUnit_Δ
-
 namespace KatzLevelPForm
 
 variable {R₀ : Type u} [CommRing R₀] {p : ℕ} [NeZero p] {k : ℤ}
 
-open Classical in
+variable (F : KatzLevelPForm R₀ p k) (R : Type u) [CommRing R] [Algebra R₀ R] (ζ : Rˣ)
+  (v w : Fin 2 → ZMod p)
 
 
 public theorem evalCusp_eq (h : IsLevelPStructure (tateBase R p) p (cuspData R p ζ v w)) :
@@ -170,13 +161,6 @@ section Cycl
 
 variable (R₀ : Type u) [CommRing R₀] (p : ℕ)
 
-
-public theorem cyclRing_root_pow : (AdjoinRoot.root (Polynomial.cyclotomic p R₀)) ^ p = 1 := by
-  have hdvd : Polynomial.cyclotomic p R₀ ∣ X ^ p - 1 := Polynomial.cyclotomic.dvd_X_pow_sub_one p R₀
-  have h0 : AdjoinRoot.mk (Polynomial.cyclotomic p R₀) (X ^ p - 1) = 0 :=
-    AdjoinRoot.mk_eq_zero.mpr hdvd
-  rw [map_sub, map_pow, AdjoinRoot.mk_X, map_one, sub_eq_zero] at h0
-  exact h0
 
 variable [NeZero p]
 

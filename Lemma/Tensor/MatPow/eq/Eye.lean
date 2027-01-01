@@ -1,5 +1,6 @@
 import Lemma.Tensor.MatProd.eq.DotMatProd
 import Instance.LinearAlgebra.Matrix.Matpow
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

@@ -4,7 +4,7 @@ import Lemma.Nat.DivAdd.eq.AddDivS.Dvd
 import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropTail.eq.Drop
-import Lemma.List.GetSet.eq.Get_0.of.Gt_0.GtLength_0
+import Lemma.List.GetSet.eq.Get_0.Gt_0.GtLength_0
 import Lemma.List.ProdTake.eq.MulGet_0ProdTakeTail_Sub_1.Gt_0.GtLength_0
 import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.List.TailSet.eq.SetTail.of.Gt_0
@@ -153,9 +153,9 @@ private lemma main
           rw [ProdTake_1.eq.HeadD_1]
   ·
     rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
-    rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 h_s h_d]
+    rw [GetSet.eq.Get_0.Gt_0.GtLength_0 h_s h_d]
     rw [ProdTake_1.eq.Get_0.GtLength_0 (by simpa)]
-    rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 h_s h_d]
+    rw [GetSet.eq.Get_0.Gt_0.GtLength_0 h_s h_d]
 
 @[path]
 private lemma ndarray

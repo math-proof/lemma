@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Macro.Analysis.Section_11_1
+public import Syntax.Macro.Analysis.Section_11_1
 public import Abbrev.Analysis.Section_11_1
 public import Abbrev.Analysis.Section_11_1.Part2
 public import Instance.Analysis.Section_11_1

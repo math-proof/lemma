@@ -1,10 +1,11 @@
 module
-
 public import Mathlib
 public import Instance.ModularForm_KatzLevelOne
-public import Instance.ModularCurve_KatzLevelP
+public import Structure.ModularCurve.LevelPData.Type.Type.Type.Type
+public import Def.LevelPData.LevelPData.Function
 
 set_option autoImplicit false
+
 
 universe u v w
 
@@ -27,17 +28,6 @@ def InLine (W : WeierstrassCurve A) (p : ℕ) (x₀ x : A) : Prop :=
 
 end Elements
 
-@[ext]
-structure LevelPData (A : Type u) where
-
-  xP : A
-
-  yP : A
-
-  xQ : A
-
-  yQ : A
-
 namespace LevelPData
 
 variable {A : Type u} {B : Type v}
@@ -46,7 +36,7 @@ variable {A : Type u} {B : Type v}
 variable [CommRing A] [CommRing B]
 
 
-def variableChange (C : VariableChange A) (D : LevelPData A) : LevelPData A where
+@[expose] def variableChange (C : VariableChange A) (D : LevelPData A) : LevelPData A where
   xP := ((C.u⁻¹ : Aˣ) : A) ^ 2 * (D.xP - C.r)
   yP := ((C.u⁻¹ : Aˣ) : A) ^ 3 * (D.yP - C.s * (D.xP - C.r) - C.t)
   xQ := ((C.u⁻¹ : Aˣ) : A) ^ 2 * (D.xQ - C.r)
@@ -108,7 +98,7 @@ variable {A : Type u} [CommRing A] [Algebra R A] (W : WeierstrassCurve A) (hW : 
 end simp_lemmas
 
 
-def DependsOnlyOnSndLine (F : KatzLevelPForm R p k) : Prop :=
+@[expose] def DependsOnlyOnSndLine (F : KatzLevelPForm R p k) : Prop :=
   ∀ ⦃A : Type u⦄ [CommRing A] [Algebra R A] (W : WeierstrassCurve A) (hW : IsUnit W.Δ)
     (D D' : LevelPData A) (hD : IsLevelPStructure W p D) (hD' : IsLevelPStructure W p D'),
     InLine W p D.xQ D'.xQ → F.toFun W hW D' hD' = F.toFun W hW D hD

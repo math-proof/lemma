@@ -12,6 +12,48 @@ import { blankLeanComments } from './lint/scan.js';
 import { headerSpacing, openHeader } from './lint/headerRules.js';
 
 export const macroRoot = 'Syntax/Macro';
+export const elabRoot = 'Syntax/Elab';
+const inline = new WeakSet();
+export const isInlineElab = node => inline.has(node);
+const pathRoot = node => isInlineElab(node) ? elabRoot : cls(node) === 'LeanMacro' ? macroRoot : 'Syntax';
+
+// The parser understands inline macro bodies. Parse those to retain command
+// boundaries, then parse the anonymous grammar using the ordinary syntax AST.
+export function compileSyntax(source, parse = compile) {
+  if (!/\belab\b/.test(source)) return parse(source);
+  const mask = blankLeanComments(source);
+  const headers = new Map();
+  const rewritten = source.split('');
+  for (const m of mask.matchAll(/^([ \t]*(?:(?:scoped|local|private|public|meta)[ \t]+)*)elab(?=[:\s])/gm)) {
+    const start = m.index + m[1].length;
+    const line = mask.slice(0, start).split('\n').length;
+    const header = mask.slice(start).match(/^elab\b(?:(?!=>)[\s\S])*?:\s*(term|tactic|command|conv)\b(?:\s*<=\s*[\p{L}_][\p{L}\p{N}_'?!]*)?\s*=>/u);
+    if (!header) continue;
+    const end = header[0].lastIndexOf(':');
+    const binder = header[0].indexOf('<=', end);
+    if (binder >= 0) {
+      for (let i = start + binder; i < start + header[0].length - 2; i++)
+        if (mask[i] !== '\n') rewritten[i] = ' ';
+    }
+    let grammar = source.slice(start + 4, start + end);
+    // Exclude the command precedence and parser precedences (term:51 etc.).
+    const names = header[0].slice(4, end).matchAll(/(?<![:\p{L}\p{N}_'])[\p{L}_][\p{L}\p{N}_'?!]*[ \t]*:(?!=|\s*(?:max|min|lead|arg|\d+)\b)/gu);
+    for (const name of [...names].reverse())
+      grammar = grammar.slice(0, name.index) + grammar.slice(name.index + name[0].length);
+    headers.set(line, 'syntax' + grammar + ': ' + header[1]);
+    rewritten.fill('', start, start + 4);
+    rewritten[start] = 'macro';
+  }
+  const tree = parse(rewritten.join(''));
+  for (let node of tree.args) {
+    while (node.localCommand) node = node.localCommand;
+    if (cls(node) !== 'LeanMacro' || !headers.has(node.line)) continue;
+    const production = compile(headers.get(node.line)).args[0].production;
+    Object.defineProperty(node, 'production', {value: production});
+    inline.add(node);
+  }
+  return tree;
+}
 
 function isHeaderOption(node) {
   if (cls(node) !== 'LeanParenthesis') return false;
@@ -173,7 +215,7 @@ function commandPath(declaration) {
     while (cls(body) === 'LeanAssign') body = body.lhs;
     if (cls(body) === 'LeanRightarrow') production = body.lhs;
   }
-  if (cls(production) !== 'LeanColon' || production.rhs?.text !== 'command') return null;
+  if (cls(production) !== 'LeanColon' || !['command', 'conv'].includes(production.rhs?.text)) return null;
   let lhs = production.lhs;
   let suffix = '';
   // A final binder such as alts:(ppLine ...)+ can parse as a colon
@@ -183,14 +225,15 @@ function commandPath(declaration) {
     suffix = ':' + String(lhs.rhs.lhs) + '+';
     lhs = lhs.lhs;
   }
-  const nodes = atoms(lhs);
-  const head = nodes.find(n => !isHeaderOption(n));
+  const nodes = atoms(lhs).filter(n => !isHeaderOption(n));
+  const head = nodes[0];
   if (cls(head) !== 'LeanDoubleQuotes' || head.prefix) return null;
   const keyword = head.arg?.text?.trim();
   if (!keyword || !/^#?\p{L}[\p{L}\p{N}]*(?:_[\p{L}\p{N}]+)*$/u.test(keyword)) return null;
   const token = keyword.replace(/^#/, '').split('_').map(s => s.replace(/^./u, c => c.toUpperCase())).join('');
-  return { category: 'command', grammar: grammarText(nodes) + suffix,
-    expression: keyword, expected: `${macro ? macroRoot : 'Syntax'}/Command/${token}.lean` };
+  const category = production.rhs.text;
+  return { category, grammar: grammarText(nodes) + suffix,
+    expression: keyword, expected: `${pathRoot(declaration)}/${category === 'conv' ? 'Conv' : 'Command'}/${token}.lean` };
 }
 
 /** Keep grammar constraints separate from the representative expression. */
@@ -202,7 +245,7 @@ export function termGrammar(declaration, placeholder = '_', helpers = precedingH
   let start = 0;
   while (isHeaderOption(nodes[start])) start++;
   if (start === nodes.length) return null;
-  const macro = cls(declaration) === 'LeanMacro';
+  const macro = pathRoot(declaration) === macroRoot;
   const parts = [];
   const detailed = rhs.text === 'tactic' || nodes.some((n, i) => isSepBy1(n, nodes[i + 1]) ||
     groupedQuantifier(n) || grammarHole(n, macro)?.startsWith('ident'));
@@ -267,10 +310,23 @@ function grammarJSON(value) {
 export function syntaxPath(declaration, helpers) {
   const command = commandPath(declaration);
   if (command) return command;
+  const root = pathRoot(declaration);
+  const production = declaration.production;
+  const nodes = atoms(production?.lhs).filter(n => !isHeaderOption(n));
+  const head = nodes[0]?.arg?.text?.trim();
   const grammar = termGrammar(declaration, '_', helpers);
+  if (root !== macroRoot && production?.rhs?.text === 'tactic' &&
+      /^[\p{L}][\p{L}\p{N}_]*$/u.test(head ?? '')) {
+    const token = head.split('_').map(s => s.replace(/^./u, c => c.toUpperCase())).join('');
+    return {...(grammar ?? {category:'tactic', grammar:grammarText(nodes), expression:head}),
+      expected: `${root}/Tactic/${token}.lean`};
+  }
   if (!grammar) return null;
   const info = { ...grammar };
-  const root = cls(declaration) === 'LeanMacro' ? macroRoot : 'Syntax';
+  if (root !== macroRoot && grammar.category === 'term' && /^\p{L}[\p{L}\p{N}]*%$/u.test(head ?? '')) {
+    const token = head.slice(0, -1).replace(/^./u, c => c.toUpperCase());
+    return {...info, expected: `${root}/Term/Mod${token}.lean`};
+  }
   if (grammar.category === 'tactic') {
     try {
       const tree = compile(`lemma probe : True := by\n  ${grammar.expression}\n`);
@@ -314,10 +370,10 @@ export function syntaxPath(declaration, helpers) {
 // For files with elaborators or macro rules, parse just the productions. Use the masked
 // lines to locate commands and the original lines to retain quoted tokens.
 function productionSource(source, keepDefHeaders = false) {
-  if (!/\b(?:elab_rules|macro_rules)\b/.test(source)) return source;
+  if (!/\b(?:elab|elab_rules|macro_rules)\b/.test(source)) return source;
   const lines = source.split('\n');
   const code = blankLeanComments(source, []).split('\n');
-  if (!code.some(line => /^\s*(?:elab_rules|macro_rules)\b/.test(line))) return source;
+  if (!code.some(line => /^\s*(?:(?:scoped|local)\s+)?(?:elab|elab_rules|macro_rules)\b/.test(line))) return source;
   let indent = null;
   return lines.map((line, i) => {
     // Retain declaration locations even if a rule body requires the reduced parser.
@@ -328,7 +384,7 @@ function productionSource(source, keepDefHeaders = false) {
         return 'def ' + def[1] + ' := sorry';
       }
     }
-    if (/^\s*(?:(?:scoped|local)\s+)?(?:syntax|macro)\b/.test(code[i]))
+    if (/^\s*(?:(?:scoped|local)\s+)?(?:syntax|macro|elab)\b/.test(code[i]))
       indent = code[i].search(/\S/);
     else if (indent === null || (code[i].trim() && code[i].search(/\S/) <= indent))
       indent = null;
@@ -484,13 +540,13 @@ export function syntaxGrammars(source, file = '') {
   const inSyntax = file && path.relative(REPO_ROOT, path.resolve(file)).split(path.sep)[0] === 'Syntax';
   let tree;
   try {
-    tree = inSyntax ? compileForDefPath(source) : compile(source);
+    tree = compileSyntax(source, inSyntax ? compileForDefPath : compile);
   } catch (error) {
     // Classification can still use the production when a body is unsupported.
     // Never use this reduced tree for editing.
     const reduced = productionSource(source, inSyntax);
     if (source === reduced) throw error;
-    tree = compile(reduced);
+    tree = compileSyntax(reduced);
     rulesParsed = false;
   }
   const entries = [];

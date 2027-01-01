@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.DropPermute.eq.Get.Eq_SubLength_1
-import Lemma.List.EqPermutePermute.of.In_Ioo_Length
+import Lemma.List.EqPermutePermute.In_Ioo_Length
 import Lemma.List.ProdDrop.eq.MulProdDrop_Add_1Get.GtLength
 import Lemma.List.ProdRotate.eq.MulProdS
 import Lemma.List.ProdRotate.eq.Prod
@@ -44,7 +44,7 @@ private lemma main
   simp
   split_ifs
   repeat omega
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
   simp at h_permute
   rw [EqSubAdd.left] at h_permute
   have h_i := NeZero.pos i
@@ -271,7 +271,7 @@ private lemma ndarray
   simp
   split_ifs
   repeat omega
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
   simp at h_permute
   rw [EqSubAdd.left] at h_permute
   have h_i := NeZero.pos i

@@ -14,12 +14,11 @@ namespace Chapter5.TVNP
 /--
 [measure_toReal_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma measure_toReal_le_one
   [MeasurableSpace Ω]
-  {P : Measure Ω}
+  (P : Measure Ω)
   [IsProbabilityMeasure P]
-  {S : Set Ω} :
+  (S : Set Ω) :
 -- imply
   (P S).toReal ≤ 1 := by
 -- proof
@@ -34,10 +33,9 @@ namespace Chapter5.TVNP
 /--
 [tvDist_bddAbove](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma tvDist_bddAbove
   [MeasurableSpace Ω]
-  {P₀ P₁ : Measure Ω}
+  (P₀ P₁ : Measure Ω)
   [IsProbabilityMeasure P₀]
   [IsProbabilityMeasure P₁] :
 -- imply
@@ -57,13 +55,12 @@ namespace Chapter5.TVNP
 /--
 [tvDist_ge_abs_diff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma tvDist_ge_abs_diff
   [MeasurableSpace Ω]
-  {P₀ P₁ : Measure Ω}
+  (P₀ P₁ : Measure Ω)
   [IsProbabilityMeasure P₀]
   [IsProbabilityMeasure P₁]
-  {S : Set Ω}
+  (S : Set Ω)
 -- given
   (hS : MeasurableSet S) :
 -- imply
@@ -79,14 +76,13 @@ namespace Chapter5.TVNP
 /--
 [neyman_pearson_lower](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma neyman_pearson_lower
-  {_ : MeasurableSpace Ω}
-  {P₀ P₁ : Measure Ω}
-  {ψ : Ω → Bool}
+  [inst : MeasurableSpace Ω]
+  (P₀ P₁ : Measure Ω)
 -- given
   (hP₀ : IsProbabilityMeasure P₀)
   (hP₁ : IsProbabilityMeasure P₁)
+  (ψ : Ω → Bool)
   (hψ : Measurable ψ) :
 -- imply
   (P₀ {ω | ψ ω = true}).toReal + (P₁ {ω | ψ ω = false}).toReal ≥ 1 - tvDist P₀ P₁ := by
@@ -116,17 +112,16 @@ namespace Chapter5.TVNP
 /--
 [measure_sub_le_on_positive_set](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma measure_sub_le_on_positive_set
-  {_ : MeasurableSpace Ω}
-  {P₀ P₁ ν : Measure Ω}
+  [inst : MeasurableSpace Ω]
+  (P₀ P₁ ν : Measure Ω)
   [IsProbabilityMeasure P₀]
   [IsProbabilityMeasure P₁]
   [SigmaFinite ν]
-  {T : Set Ω}
 -- given
   (hν₀ : P₀ ≪ ν)
   (hν₁ : P₁ ≪ ν)
+  (T : Set Ω)
   (hT : MeasurableSet T) :
 -- imply
   (P₀ T).toReal - (P₁ T).toReal ≤ (P₀ {ω | P₁.rnDeriv ν ω < P₀.rnDeriv ν ω}).toReal - (P₁ {ω | P₁.rnDeriv ν ω < P₀.rnDeriv ν ω}).toReal := by
@@ -167,7 +162,6 @@ lemma measure_sub_le_on_positive_set
       simp only [Set.mem_inter_iff, Set.mem_compl_iff, R, Set.mem_setOf_eq, not_lt] at hω_mem
       exact sub_nonpos.mpr (ENNReal.toReal_mono (ne_top_of_lt hω_top) hω_mem.2))
   ]
-set_option maxHeartbeats 1200000 in
 
 end Chapter5.TVNP
 
@@ -176,10 +170,9 @@ namespace Chapter5.TVNP
 /--
 [neyman_pearson_equality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma neyman_pearson_equality
-  {_ : MeasurableSpace Ω}
-  {P₀ P₁ ν : Measure Ω}
+  [inst : MeasurableSpace Ω]
+  (P₀ P₁ ν : Measure Ω)
   [SigmaFinite ν]
 -- given
   (hP₀ : IsProbabilityMeasure P₀)
@@ -248,10 +241,9 @@ namespace Chapter5.TVNP
 /--
 [tvDist_eq_infoTheory](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma tvDist_eq_infoTheory
   [MeasurableSpace Ω]
-  {P Q : Measure Ω} :
+  (P Q : Measure Ω) :
 -- imply
   tvDist P Q = InfoTheory.tvDist P Q :=
 -- proof
@@ -264,10 +256,9 @@ namespace Chapter5.TVNP
 /--
 [klDiv_real_eq_infoTheory](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma klDiv_real_eq_infoTheory
   [MeasurableSpace Ω]
-  {P Q : Measure Ω} :
+  (P Q : Measure Ω) :
 -- imply
   klDiv_real P Q = InfoTheory.klDiv_real P Q :=
 -- proof
@@ -280,10 +271,9 @@ namespace Chapter5.TVNP
 /--
 [tvDist_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma tvDist_nonneg
   [MeasurableSpace Ω]
-  {P Q : Measure Ω}
+  (P Q : Measure Ω)
   [IsProbabilityMeasure P]
   [IsProbabilityMeasure Q] :
 -- imply
@@ -299,10 +289,9 @@ namespace Chapter5.TVNP
 /--
 [tvDist_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma tvDist_le_one
   [MeasurableSpace Ω]
-  {P Q : Measure Ω}
+  (P Q : Measure Ω)
   [IsProbabilityMeasure P]
   [IsProbabilityMeasure Q] :
 -- imply
@@ -325,9 +314,8 @@ namespace Chapter5.TVNP
 /--
 [two_sub_two_sqrt_one_sub_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma two_sub_two_sqrt_one_sub_ge
-  {x : ℝ}
+  (x : ℝ)
 -- given
   (hx1 : x ≤ 1) :
 -- imply
@@ -348,10 +336,9 @@ namespace Chapter5.TVNP
 /--
 [pinsker_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma pinsker_inequality
-  {_ : MeasurableSpace Ω}
-  {P Q : Measure Ω}
+  [inst : MeasurableSpace Ω]
+  (P Q : Measure Ω)
   [IsProbabilityMeasure P]
   [IsProbabilityMeasure Q]
 -- given
@@ -361,7 +348,7 @@ lemma pinsker_inequality
   tvDist P Q ≤ Real.sqrt (klDiv_real P Q) := by
 -- proof
   have h12 : InfoTheory.klDiv_real P Q ≥ 2 - 2 * Real.sqrt (1 - InfoTheory.tvDist P Q ^ 2) :=
-    InfoTheory.kl_ge_two_sub_two_sqrt_one_sub_tv_sq P Q hac hKL
+    InfoTheory.kl_ge_two_sub_two_sqrt_one_sub_tv_sq hac hKL
   rw [← tvDist_eq_infoTheory, ← klDiv_real_eq_infoTheory] at h12
   have htv_nn := tvDist_nonneg P Q
   have htv_le := tvDist_le_one P Q
@@ -371,7 +358,6 @@ lemma pinsker_inequality
   have hkl_ge_tv_sq : klDiv_real P Q ≥ tvDist P Q ^ 2 := by linarith
   rw [← Real.sqrt_sq htv_nn]
   exact Real.sqrt_le_sqrt hkl_ge_tv_sq
-set_option maxHeartbeats 1200000 in
 
 end Chapter5.TVNP
 
@@ -380,10 +366,9 @@ namespace Chapter5.TVNP
 /--
 [neyman_pearson](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter5/Lemma_5_3_5_4_5_8.lean)
 -/
-@[path]
 lemma neyman_pearson
-  {_ : MeasurableSpace Ω}
-  {P₀ P₁ ν : Measure Ω}
+  [inst : MeasurableSpace Ω]
+  (P₀ P₁ ν : Measure Ω)
   [SigmaFinite ν]
 -- given
   (hP₀ : IsProbabilityMeasure P₀)

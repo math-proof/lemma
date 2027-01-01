@@ -30,9 +30,17 @@ const log = path.resolve(path.dirname(launcher), '../tmp/lean-build-guard.log');
 // hold their own module locks while invoking Lake.
 const lakeLockDir = path.join(path.dirname(log), 'lake-build-locks');
 
-function event(type, pid, file, detail) {
+function event(type, pid, { file, label }, detail) {
   const record = { timestamp: new Date().toISOString(), event: type, pid, file, ...detail };
   fs.appendFileSync(log, JSON.stringify(record) + '\n', { mode: 0o600 });
+  if (type === 'queue' || type === 'resume') {
+    const usage = detail.effective == null ? '' : ` (memory: ${(detail.effective / GiB).toFixed(2)} GiB)`;
+    const target = label !== file && detail.key?.startsWith('target:') ? detail.key.slice(7) : '';
+    const blocker = target.length > 100 ? target.slice(0, 48) + '…' + target.slice(-48) : target;
+    console.error(`[buildGuard] ${type === 'queue' ? 'queued' : 'resuming'} ${label} — ${detail.reason}${blocker ? ' on ' + blocker : ''}${usage}`);
+  } else if (type === 'exit') {
+    console.error(`[buildGuard] ${label} — ${detail.signal || 'exit ' + detail.code} — ${detail.reason}`);
+  }
 }
 
 function oomCount() {
@@ -175,7 +183,7 @@ export function compilation(tool, args) {
     && args.some(a => a.endsWith('.lean') || a === '--stdin');
 }
 
-function admit(file, queued) {
+function admit(context, queued) {
   // The open file description is shared with flock and released on close,
   // including on a crash. All PM2 workers and CLI callers share this latch.
   const fd = fs.openSync(state, v2 ? fs.constants.O_CREAT | fs.constants.O_RDWR : 'r+', 0o600);
@@ -196,7 +204,7 @@ function admit(file, queued) {
     const wait = quiescentCgroup(stat, procs) ? false : paused(effective, previous, limit);
     fs.writeSync(fd, wait ? '1' : '0', 0, 'utf8');
     if (wait) {
-      if (!queued) event('queue', process.pid, file, {
+      if (!queued) event('queue', process.pid, context, {
         usage, effective, reason: `${previous ? 'waiting for below' : 'at least'} ${(threshold(previous, limit) / GiB).toFixed(2)} GiB`,
       });
       return false;
@@ -204,7 +212,7 @@ function admit(file, queued) {
     // The kernel resolves 0 to this process. No PID discovery or migration
     // of existing processes. execve preserves membership across exec.
     if (!v2) fs.writeFileSync(group + '/cgroup.procs', '0');
-    if (queued) event('resume', process.pid, file, { usage, effective, reason: 'admission reopened' });
+    if (queued) event('resume', process.pid, context, { usage, effective, reason: 'admission reopened' });
     return true;
   } finally {
     fs.closeSync(fd);
@@ -213,7 +221,7 @@ function admit(file, queued) {
 
 // Stay outside the budget and observe the compiler directly. Lake can
 // translate a signal into an ordinary nonzero exit code.
-function supervise(args, file, budget) {
+function supervise(args, context, budget) {
   fs.mkdirSync(path.dirname(log), { recursive: true });
   const before = budget ? oomCount() : null;
   const worker = spawn(process.execPath, [launcher, '--compile', ...args], { stdio: 'inherit' });
@@ -227,11 +235,13 @@ function supervise(args, file, budget) {
     const groupOomKills = before == null || after == null ? null : after - before;
     // Ordinary diagnostics belong to the compiler. The counter is shared
     // across builds and cannot identify which process the kernel killed.
-    if (!signal && !(groupOomKills > 0)) return;
+    const possibleSignal = { 137: 'SIGKILL', 143: 'SIGTERM', 130: 'SIGINT', 129: 'SIGHUP' }[code];
+    if (!signal && !possibleSignal && !(groupOomKills > 0)) return;
     const reason = groupOomKills > 0
       ? 'Shared cgroup OOM counter increased; victim PID unknown'
-      : 'Process terminated by signal; cause unknown';
-    event('exit', worker.pid, file, { code, signal, groupOomKills, reason });
+      : signal ? 'Process terminated by signal; cause unknown' : 'Cause unknown';
+    event('exit', worker.pid, context, { code, signal, groupOomKills,
+      reason: possibleSignal ? `possible ${possibleSignal}, unconfirmed. ${reason}` : reason });
   });
 }
 
@@ -254,7 +264,40 @@ export function withThreadLimit(tool, args) {
   return result;
 }
 
-async function launch(invocation, compile, locked = false, enrolled = false) {
+// flock shares the open file description with this supervisor. Keep each
+// descriptor until supervisor exit, without passing it to the compiler.
+async function acquireLocks(keys, context) {
+  fs.mkdirSync(lakeLockDir, { recursive: true });
+  let queued = false;
+  for (const key of keys) {
+    const hash = createHash('sha256').update(key).digest('hex');
+    const fd = fs.openSync(path.join(lakeLockDir, hash + '.lock'), 'a');
+    const stdio = ['ignore', 'ignore', 'inherit', fd];
+    const lock = spawnSync('/usr/bin/flock', ['-n', '3'], { stdio });
+    if (lock.status === 0) continue;
+    if (lock.status !== 1) throw lock.error ?? Error('Cannot lock ' + key);
+    if (!queued) event('queue', process.pid, context, { reason: 'waiting for build lock', key });
+    queued = true;
+    await new Promise((resolve, reject) => {
+      const waiter = spawn('/usr/bin/flock', ['3'], { stdio });
+      const cancel = signal => {
+        waiter.kill();
+        process.kill(process.pid, signal);
+      };
+      const signals = ['SIGTERM', 'SIGINT', 'SIGHUP'];
+      for (const signal of signals) process.once(signal, cancel);
+      waiter.once('error', reject);
+      waiter.once('exit', code => {
+        for (const signal of signals) process.off(signal, cancel);
+        if (code === 0) resolve();
+        else reject(Error('Cannot lock ' + key));
+      });
+    });
+  }
+  if (queued) event('resume', process.pid, context, { reason: 'build locks acquired' });
+}
+
+async function launch(invocation, compile, enrolled = false) {
   const wrapped = invocation[0] === '--tool';
   const args = wrapped ? invocation.slice(2) : invocation;
   const binary = wrapped ? invocation[1] : fs.realpathSync(path.join(process.env.LEAN_SYSROOT, 'bin/lean'));
@@ -273,23 +316,17 @@ async function launch(invocation, compile, locked = false, enrolled = false) {
     fs.existsSync(group + '/memory.limit_in_bytes');
   const managed = !inherited && compilation(tool, args) &&
     (budget || process.env.LEAN_LOCK_ROOT !== lakeLockDir);
-  const source = args.findLast(a => a.endsWith('.lean'));
+  const build = tool === 'lake' && args[lakeCommandIndex(args)] === 'build';
+  const source = !build && args.findLast(a => a.endsWith('.lean'));
   const file = source ? path.resolve(source) : args.join(' ');
+  const targets = build ? lakeBuildKeys(args) : [];
+  const context = { file, label: file.length > 120 && targets.length > 1
+    ? `build (${targets.length} targets)` : file };
   if (managed && !compile) {
-    const keys = locked ? [] : compilationKeys(tool, args);
-    if (keys.length) {
-      // Each flock execs the next in place, passing all acquired descriptors
-      // to the supervisor. The worker receives only stdin/stdout/stderr.
-      fs.mkdirSync(lakeLockDir, { recursive: true });
-      const command = [];
-      for (const key of keys) {
-        const hash = createHash('sha256').update(key).digest('hex');
-        command.push('/usr/bin/flock', '--no-fork', path.join(lakeLockDir, hash + '.lock'));
-      }
-      process.execve('/usr/bin/flock', [...command, process.execPath, launcher, '--locked', ...invocation], process.env);
-    }
+    const keys = build ? targets : compilationKeys(tool, args);
+    if (keys.length) await acquireLocks(keys, context);
     if (v2) selectSlice();
-    return supervise(invocation, file, budget);
+    return supervise(invocation, context, budget);
   }
   if (managed && !budget) {
     process.env.LEAN_LOCK_ROOT = lakeLockDir;
@@ -297,7 +334,7 @@ async function launch(invocation, compile, locked = false, enrolled = false) {
     if (v2) selectSlice();
     let queued = false;
     try {
-      while (!admit(file, queued)) {
+      while (!admit(context, queued)) {
         queued = true;
         await delay(1000);
       }
@@ -306,7 +343,7 @@ async function launch(invocation, compile, locked = false, enrolled = false) {
           '--slice=' + slice,'--',process.execPath,launcher,'--enrolled',...invocation], process.env);
       }
     } catch (error) {
-      event('reject', process.pid, file, { reason: error.message });
+      event('reject', process.pid, context, { reason: error.message });
       throw error;
     }
   }
@@ -318,7 +355,6 @@ async function launch(invocation, compile, locked = false, enrolled = false) {
 
 if (process.argv[1] === launcher) {
   const compile = process.argv[2] === '--compile';
-  const locked = process.argv[2] === '--locked';
   const enrolled = process.argv[2] === '--enrolled';
-  await launch(process.argv.slice(compile || locked || enrolled ? 3 : 2), compile, locked, enrolled);
+  await launch(process.argv.slice(compile || enrolled ? 3 : 2), compile, enrolled);
 }

@@ -1,5 +1,13 @@
 import Lemma.Tensor.EqGetStack
-import Def.Data.Tensor.Eye
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.ListNat.ListNat.ListNat
+import Lean
+import Instance.Data.Tensor.Tensor
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

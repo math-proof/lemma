@@ -49,8 +49,9 @@ noncomputable def baseChangeAtPrime (K L : Type*) [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L] [FiniteDimensional K L]
     (w : HeightOneSpectrum (𝓞 L)) :
     (primeBelow K L w).adicCompletion K →+* w.adicCompletion L :=
-  UniformSpace.Completion.extensionHom
-    (localBaseChangeMap K L w) (localBaseChangeMap_continuous K L w)
+  (UniformSpace.Completion.extensionHom
+    (localBaseChangeMap K L w) (localBaseChangeMap_continuous K L w)).comp
+    (HeightOneSpectrum.adicCompletion.equiv K (primeBelow K L w)).toRingHom
 
 end RestrictedProductDirectLimit
 end NumberField.Adeles

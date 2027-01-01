@@ -12,7 +12,6 @@ open Finset SpernerProperty
 /--
 [raise_split](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem raise_split
   [PartialOrder α]
   [Fintype α]
@@ -36,15 +35,14 @@ public theorem raise_split
 /--
 [lower_split](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem lower_split
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
-  {ψ : ℕ → α → α}
-  {start k m : ℕ}
-  {x : α}
+  (ψ : ℕ → α → α)
+  (start k m : ℕ)
+  (x : α)
 -- given
   (hkm : k + m ≤ start) :
 -- imply
@@ -61,19 +59,18 @@ public theorem lower_split
 /--
 [raise_comparable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem raise_comparable
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
-  {φ : ℕ → α → α}
-  {j : ℕ}
-  {x y : α}
+  (φ : ℕ → α → α)
+  (j : ℕ)
 -- given
   (hφ_grade : ∀ i, i < j → ∀ x, grade ℕ x = i → grade ℕ (φ i x) = i + 1)
   (hφ_lt : ∀ i, i < j → ∀ x, grade ℕ x = i → x < φ i x)
   (hφ_inj : ∀ i, i < j → ∀ x y, grade ℕ x = i → grade ℕ y = i → φ i x = φ i y → x = y)
+  (x y : α)
   (hx : grade ℕ x ≤ j)
   (hy : grade ℕ y ≤ j)
   (hxy : grade ℕ x ≤ grade ℕ y)
@@ -119,19 +116,18 @@ public theorem raise_comparable
 /--
 [lower_comparable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem lower_comparable
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
-  {ψ : ℕ → α → α}
-  {j n : ℕ}
-  {x y : α}
+  (ψ : ℕ → α → α)
+  (j n : ℕ)
 -- given
   (hψ_grade : ∀ i, j < i → i ≤ n → ∀ x, grade ℕ x = i → grade ℕ (ψ i x) = i - 1)
   (hψ_lt : ∀ i, j < i → i ≤ n → ∀ x, grade ℕ x = i → ψ i x < x)
   (hψ_inj : ∀ i, j < i → i ≤ n → ∀ x y, grade ℕ x = i → grade ℕ y = i → ψ i x = ψ i y → x = y)
+  (x y : α)
   (hx : j ≤ grade ℕ x)
   (hy : j ≤ grade ℕ y)
   (hxn : grade ℕ x ≤ n)
@@ -180,21 +176,20 @@ public theorem lower_comparable
 /--
 [raise_le_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem raise_le_bounded
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
-  {φ : ℕ → α → α}
-  {start : ℕ}
-  {bound : ℕ}
-  {x : α}
-  {k : ℕ}
+  (φ : ℕ → α → α)
+  (start : ℕ)
+  (bound : ℕ)
 -- given
   (hφ_grade : ∀ i, i < bound → ∀ x, grade ℕ x = i → grade ℕ (φ i x) = i + 1)
   (hφ_lt : ∀ i, i < bound → ∀ x, grade ℕ x = i → x < φ i x)
+  (x : α)
   (hx : grade ℕ x = start)
+  (k : ℕ)
   (hk : start + k ≤ bound) :
 -- imply
   x ≤ raise φ start k x := by
@@ -215,21 +210,20 @@ public theorem raise_le_bounded
 /--
 [lower_le_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem lower_le_bounded
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
-  {ψ : ℕ → α → α}
-  {start : ℕ}
-  {j_bound n_bound : ℕ}
-  {x : α}
-  {k : ℕ}
+  (ψ : ℕ → α → α)
+  (start : ℕ)
+  (j_bound n_bound : ℕ)
 -- given
   (hψ_grade : ∀ i, j_bound < i → i ≤ n_bound → ∀ x, grade ℕ x = i → grade ℕ (ψ i x) = i - 1)
   (hψ_lt : ∀ i, j_bound < i → i ≤ n_bound → ∀ x, grade ℕ x = i → ψ i x < x)
+  (x : α)
   (hx : grade ℕ x = start)
+  (k : ℕ)
   (hk : k ≤ start - j_bound)
   (hn : start ≤ n_bound) :
 -- imply
@@ -251,13 +245,12 @@ public theorem lower_le_bounded
 /--
 [rankCount_le_succ_of_raising](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem rankCount_le_succ_of_raising
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
-  {i : ℕ}
+  (i : ℕ)
 -- given
   (hmatch : HasOrderRaisingMatching (α := α) i) :
 -- imply
@@ -275,13 +268,12 @@ public theorem rankCount_le_succ_of_raising
 /--
 [rankCount_le_pred_of_lowering](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem rankCount_le_pred_of_lowering
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
-  {i : ℕ}
+  (i : ℕ)
 -- given
   (hmatch : HasOrderLoweringMatching (α := α) i) :
 -- imply
@@ -299,14 +291,13 @@ public theorem rankCount_le_pred_of_lowering
 /--
 [rankCount_le_maxRankCount](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem rankCount_le_maxRankCount
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
   [GradedPoset α]
-  {j : ℕ}
+  (j : ℕ)
 -- given
   (hj : j ≤ GradedPoset.rank (α := α)) :
 -- imply
@@ -320,14 +311,13 @@ public theorem rankCount_le_maxRankCount
 /--
 [orderMatchings_imp_unimodal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem orderMatchings_imp_unimodal
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
   [GradedPoset α]
-  {j : ℕ}
+  (j : ℕ)
 -- given
   (hmatch : HasOrderMatchings (α := α) j) :
 -- imply
@@ -355,14 +345,13 @@ public theorem orderMatchings_imp_unimodal
 /--
 [orderMatchings_imp_sperner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem orderMatchings_imp_sperner
   [PartialOrder α]
   [Fintype α]
   [DecidableEq α]
   [GradeMinOrder ℕ α]
   [GradedPoset α]
-  {j : ℕ}
+  (j : ℕ)
 -- given
   (hmatch : HasOrderMatchings (α := α) j) :
 -- imply
@@ -472,7 +461,7 @@ public theorem orderMatchings_imp_sperner
       have hgy : grade ℕ y ≤ n := GradedPoset.grade_le_rank y
       by_cases hle : grade ℕ y ≤ grade ℕ x
       · have hyx_le := lower_comparable ψ j n ψ_grade ψ_lt ψ_inj
-        x y (by omega) (by omega) hgx hgy hle hxy
+          x y (by omega) (by omega) hgx hgy hle hxy
         by_contra hne; exact hA hy hx (Ne.symm hne) hyx_le
       · push_neg at hle
         have hxy_le := lower_comparable ψ j n ψ_grade ψ_lt ψ_inj
@@ -483,7 +472,6 @@ public theorem orderMatchings_imp_sperner
 /--
 [hasSpernerProperty_of_orderIso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem hasSpernerProperty_of_orderIso
   [PartialOrder α]
   [Fintype α]
@@ -562,7 +550,6 @@ public theorem hasSpernerProperty_of_orderIso
 /--
 [isRankUnimodal_of_orderIso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicCombinatorics/code/SpernerProperty.lean)
 -/
-@[path]
 public theorem isRankUnimodal_of_orderIso
   [PartialOrder α]
   [Fintype α]

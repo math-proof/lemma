@@ -17,7 +17,7 @@ public import Class.v1.Atlas.AlgebraicTopologyI.code.Section35
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section35.lean -/
 /-

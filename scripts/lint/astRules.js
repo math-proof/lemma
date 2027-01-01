@@ -4,13 +4,12 @@
  * The tree stamps a 1-based `line` on every node (`server/parser/lean.js`) but has no columns, so these warnings
  * quote the offending statement (`String(node)`, the tree's own reprint) in `stmt` and report `node.line`.
  * A text search (`locate`) remains only as a fallback for synthetic quotes / `paren-redundant-arith`.
- * A parse failure disables the AST rules silently and the text-scan fallbacks run instead (see `AST_RULES`).
+ * Parser failures abort linting before any rule runs.
  */
 import '../../client/js/py.js';
 import { compile, Lean, LeanModule } from '../../server/parser/lean.js';
 import { json2regex } from '../../server/parser/lean/json2regex.js';
 
-/** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 import { defBodyExactWarning } from '../defPath.js';
 import { productShape } from '../lemmaSection.js';
@@ -73,20 +72,19 @@ function parseTermNode(text) {
  *  only to invalidate the entry when that path's contents change. */
 const AST_CACHE = new Map();
 
-/** parse `source`, or null when the parser throws / does not return a module.
- *  `filePath` identifies a real file; source-only callers may omit it. */
-export function parseAst(source, filePath = null) {
+/** Only successful module parses enter the cache. */
+export function parseAst(source, filePath = null, label = filePath) {
     const text = String(source ?? '').replace(/\r/g, ''); // the parser warns on every CR
     if (filePath) {
         const cached = AST_CACHE.get(filePath);
         if (cached?.source === text) return cached.tree;
     }
-    let tree = null;
+    let tree;
     try {
-        const parsed = compile(text);
-        tree = parsed instanceof LeanModule ? parsed : null;
-    } catch {
-        tree = null;
+        tree = compile(text);
+        if (!(tree instanceof LeanModule)) throw new Error('expected a LeanModule');
+    } catch (cause) {
+        throw new Error(`[lean.js] ${label ?? '<input>'}: ${cause.message ?? cause}. Report this to @parser.`, { cause });
     }
     if (filePath) AST_CACHE.set(filePath, { source: text, tree });
     return tree;
@@ -1217,11 +1215,7 @@ const NOT_A_VALUE = new Set(['this', '_']);
 
 function pathRegexOf(node) {
     if (!node || typeof node.toJSON !== 'function') return null;
-    try {
-        return json2regex(node.toJSON());
-    } catch {
-        return null;
-    }
+    return json2regex(node.toJSON());
 }
 
 /** A constant has a path with no variable hole (`0`, `1`, `π`, `√2`, …). */
@@ -2821,10 +2815,7 @@ function redundantPublicTheorem(ctx, tree) {
     }
 }
 
-/**
- * Number of distinct `lemma` / `theorem` declarations in the tree. `lintLean` compares it with the text scan
- * (`ctx.decls`) and leaves `decl-keyword-dir` to the text fallback when they disagree (a mis-parse).
- */
+/** Number of distinct lemma and theorem declarations in the tree. */
 export function countLemmaTheoremNodes(tree) {
     const { LeanLemma, LeanTheorem } = Lean.classes;
     const seen = new Set();
@@ -2928,13 +2919,10 @@ function keywordCol(ctx, line, word) {
 }
 
 /**
- * Tactic checks that are a node, a parent, or the next sibling. The text scans in
- * `proofRules.js` stay as the fallback when the file does not parse. Column rules
- * (`calc` alignment, `hole-question`) stay on the text: the tree has no columns and
- * does not keep the `?name` / `?_` spelling.
+ * Tactic structure comes from the AST. Column checks use the original source.
  */
 function proofStructure(ctx, tree) {
-    const on = (id) => ctx.ruleEnabled(id) && ctx.astCovered.has(id);
+    const on = ctx.ruleEnabled;
     const wantRcases = on('tactic-rcases');
     const wantCases = on('tactic-by-cases');
     const wantByCalc = on('by-calc');
@@ -3081,8 +3069,7 @@ function proofStructure(ctx, tree) {
  * indented past the operator. `*ᵥ` is a `LeanMul` with subscript `ᵥ`. The tree
  * records the split (`rhs.line` after the lhs, `rhs.indent` greater than the
  * operator node). `opLeadIndent` is the column when the operator itself opens
- * the next line (`x * a.cos\n    + b.sin` as one `LeanAdd`). A proof line that
- * already starts with that operator is reported by the proof text scan.
+ * the next line (`x * a.cos\n    + b.sin` as one `LeanAdd`).
  */
 function arithRhsBreak(ctx, tree) {
     if (!ctx.ruleEnabled('proof-binop-newline') || !tree) return;
@@ -3092,6 +3079,8 @@ function arithRhsBreak(ctx, tree) {
         const arith = n instanceof LeanAdd || n instanceof LeanSub || n instanceof LeanDiv || n instanceof LeanMul || n instanceof LeanAppend
             || (!!Lean_cdotp && n instanceof Lean_cdotp);
         if (!arith) continue;
+        if (n instanceof Lean_cdotp && n.lhs instanceof Lean.classes.LeanCaret)
+            throw new Error(`[lean.js] ${ctx.file ?? '<input>'}:${n.line}: missing left operand of ${n.operator}. Report this to @parser.`);
         const lhsEnd = Lean.lastSourceLine(n.lhs);
         const rhsLine = n.rhs?.line;
         const rhsIndent = n.rhs?.indent;
@@ -3290,12 +3279,9 @@ export function astRules(ctx, tree) {
     // each statement with a forward-moving cursor
     const order = new Map();
     const found = [];
-    const wantDeclDir = enabled('decl-keyword-dir') && ctx.astCovered.has('decl-keyword-dir') && ctx.isLemmaFile;
-    const lemmaFile = wantDeclDir && isLemmaPath(ctx.file);
+    const lemmaFile = enabled('decl-keyword-dir') && isLemmaPath(ctx.file);
     const inLemma = isLemmaPath(ctx.file);
     const setOptionBodyLine = enabled('set-option-header') ? firstBodyLine(tree) : Infinity;
-    const declNodes = new Set();
-    const theorems = [];
     // `quoteAs`: text to quote instead of the node's own reprint (the node still fixes the source order)
     const sink = { warnAst(rule, node, msg, maxLines, follow, quoteAs, extra, sequential = false) {
         if (enabled(rule)) found.push({ rule, node, msg, maxLines, follow, quoteAs, extra, sequential });
@@ -3319,10 +3305,7 @@ export function astRules(ctx, tree) {
                 if (hit) ctx.warn(attributeRule, hit.line, null, hit.message);
             }
         }
-        if ((node instanceof LeanLemma || node instanceof LeanTheorem) && !declNodes.has(node)) {
-            declNodes.add(node);
-            if (node instanceof LeanTheorem && lemmaFile) theorems.push(node);
-        }
+        if (lemmaFile && node instanceof LeanTheorem) declKeywordDir(ctx, node);
         if (node instanceof LeanLemma || node instanceof LeanTheorem) {
             if (enabled('public-lemma')) publicLemma(sink, node, inLemma);
             if (enabled('given-implicit-dep') || enabled('given-prop-consecutive')) {
@@ -3428,16 +3411,6 @@ export function astRules(ctx, tree) {
             // a declaration: restart the search at its line (from the text scanner) so repeated binders resolve per lemma
             const d = ctx.decls.find((x) => x.name === f.anchor && x.line >= ctx.astCursor);
             if (d) ctx.astCursor = d.line;
-        }
-    }
-    // Same count `countLemmaTheoremNodes` used to take in its own walk. A mismatch
-    // leaves `decl-keyword-dir` to the text scan (`ctx.declKeywordDirFallback`).
-    if (wantDeclDir) {
-        const textCount = ctx.decls.filter((d) => d.kind === 'lemma' || d.kind === 'theorem').length;
-        if (declNodes.size === textCount) {
-            for (const thm of theorems) declKeywordDir(ctx, thm);
-        } else {
-            ctx.declKeywordDirFallback = true;
         }
     }
 }

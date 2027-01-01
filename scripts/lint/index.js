@@ -13,11 +13,11 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { listLemmaTopLevelDirs } from '../../server/lean/lemmaSections.js';
 import { prepare, findDecls } from './scan.js';
-import { scanImportsAndOpens, headerSpacing, openHeader, attributeHeader, openSection, openDuplicate, openMerge, openPrefix, openHiding, openDottedSelection, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
+import { scanImportsAndOpens, headerSpacing, openHeader, attributeHeader, openSection, openDuplicate, openMerge, openPrefix, openHiding, openDottedSelection, attrDocstring, dates, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
 import { signatureRules } from './signatureRules.js';
 import { indentRules, proofRules, underscoreNameRule } from './proofRules.js';
 import { attrRules } from './attrRules.js';
-import { AST_RULES, parseAst, astRules, quote, locate } from './astRules.js';
+import { AST_RULES, parseAst, countLemmaTheoremNodes, astRules, quote, locate } from './astRules.js';
 
 const Q = {
     indent: 'code layout strictly 2-indented',
@@ -275,7 +275,6 @@ const STEPS = [
     [openPrefix, 'open-prefix'],
     [openHiding, 'open-hiding'],
     [openDottedSelection, 'open-dotted-selection'],
-    [declKeywordDirText, 'decl-keyword-dir'],
     [declKeywordLemmaText, 'decl-keyword-lemma'],
     [pathPrivate, 'path-private'],
     [attrDocstring, 'attr-docstring', 'attr-docstring-prose', 'attr-docstring-spacing'],
@@ -293,10 +292,8 @@ const STEPS = [
     [indentRules, 'indent-odd', 'indent-deep'],
     // term-mode-exact also suppresses overlapping hints from these proof rules.
     [proofRules, 'proof-binop-newline', 'proof-blank-line', 'paren-by-multiline', 'paren-by-semicolon',
-        'tactic-rcases', 'tactic-by-cases', 'tactic-haveI', 'tactic-letI', 'by-calc', 'calc-in-brackets',
-        'calc-start-underscore', 'calc-underscore-align', 'calc-underscore-rhs', 'from-by',
-        'by-exact', 'term-mode-exact', 'bullet-newline', 'have-inline-once', 'have-underscore',
-        'hole-question', 'rw-exact', 'show-multiline', 'joint-random-symbol'],
+        'calc-start-underscore', 'calc-underscore-align', 'calc-underscore-rhs',
+        'bullet-newline', 'hole-question', 'rw-exact', 'show-multiline'],
     [underscoreNameRule, 'binder-underscore-name'],
     [attrRules, 'attr-mp', 'attr-comm'],
 ];
@@ -311,7 +308,6 @@ const STEPS = [
  *   today?: string,         // YYYY-MM-DD (default: local date)
  *   contentChanged?: boolean|null, // real non-footer diff vs HEAD; null means no Git baseline
  *   rules?: Iterable<string>, // only these rule ids
- *   ast?: boolean,          // false: skip the lean.js AST pass (text-scan fallbacks run instead)
  * }} [opts]
  */
 export function lintLean(source, opts = {}) {
@@ -321,9 +317,10 @@ export function lintLean(source, opts = {}) {
 function lint(source, opts, readDateDiff, readHeadSource) {
     const only = opts.rules ? new Set(opts.rules) : null;
     const ruleEnabled = (rule) => only ? only.has(rule) : !DISABLED.has(rule);
-    const runAstRules = opts.ast !== false && [...AST_RULES].some(ruleEnabled);
+    const runAstRules = [...AST_RULES].some(ruleEnabled);
     const steps = STEPS.filter(([, ...rules]) => rules.some(ruleEnabled));
     if (!steps.length && !runAstRules) return [];
+    const tree = parseAst(source, opts.filePath, opts.file);
     const P = prepare(source);
     const warnings = [];
     let sections, decls, scan;
@@ -341,7 +338,6 @@ function lint(source, opts, readDateDiff, readHeadSource) {
         get sections() { return sections ??= new Set(opts.sections ?? listLemmaTopLevelDirs()); },
         get decls() { return decls ??= findDecls(P); },
         get scan() { return scan ??= scanImportsAndOpens(P); },
-        astCovered: new Set(),
         astCursor: 0,
         warnings,
         /** AST rules: quote the statement (`stmt`), find its line in the source when possible */
@@ -383,53 +379,20 @@ function lint(source, opts, readDateDiff, readHeadSource) {
             });
         },
     };
-    // AST pass (lean.js); on a parse failure only the text rules run. The same
-    // tree is shared by the date rule and every AST rule; parseAst also caches
-    // by file path and invalidates when that path's source changes.
-    // Signature and proof rules read binder groups, the conclusion colon, and `:=`.
-    // Build the tree for them too, so `parseSignature` can reuse it instead of
-    // scanning every character of the declaration.
-    const wantSigAst = steps.some(([fn]) => fn === signatureRules || fn === proofRules);
-    const wantAttributeHeader = ruleEnabled('attribute-header') || ruleEnabled('open-header');
-    const tree = opts.ast !== false && (runAstRules || wantSigAst || wantAttributeHeader || DATE_RULES.some(ruleEnabled))
-        ? parseAst(source, opts.filePath ?? null)
-        : null;
-    if (tree) {
-        P.tree = tree;
-        // Lift trailing `-- created on` / `-- updated on` outsiders out of
-        // nested proof statements once per cached tree, before inspecting
-        // their parsed positions.
-        if (!tree.__lintDatesRelocated) {
-            tree.relocate_last_comment?.();
-            Object.defineProperty(tree, '__lintDatesRelocated', { value: true });
-        }
-        ctx.tree = tree;
-        for (const r of AST_RULES) ctx.astCovered.add(r);
+    P.file = opts.filePath ?? opts.file;
+    P.tree = ctx.tree = tree;
+    {
+        const expected = ctx.decls.filter(d => d.kind === 'lemma' || d.kind === 'theorem').length;
+        const actual = countLemmaTheoremNodes(tree);
+        if (actual !== expected)
+            throw new Error(`[lean.js] ${P.file ?? '<input>'}: found ${actual} lemma/theorem nodes for ${expected} declarations. Report this to @parser.`);
     }
-    for (const [step] of steps) {
-        try {
-            step(ctx);
-        } catch (e) {
-            console.warn(`[lemmaLint] ${step.name}: ${e?.message || e}`);
-        }
+    if (!tree.__lintDatesRelocated) {
+        tree.relocate_last_comment?.();
+        Object.defineProperty(tree, '__lintDatesRelocated', { value: true });
     }
-    if (tree && runAstRules) {
-        try {
-            astRules(ctx, tree);
-        } catch (e) {
-            console.warn(`[lemmaLint] astRules: ${e?.message || e}`);
-        }
-    }
-    // The AST walk counted lemma/theorem nodes. A mismatch means the tree is not
-    // trusted, so the text scan reports `theorem` in `Lemma/` instead.
-    if (ctx.declKeywordDirFallback) {
-        ctx.astCovered.delete('decl-keyword-dir');
-        try {
-            declKeywordDirText(ctx);
-        } catch (e) {
-            console.warn(`[lemmaLint] declKeywordDirText: ${e?.message || e}`);
-        }
-    }
+    for (const [step] of steps) step(ctx);
+    if (runAstRules) astRules(ctx, tree);
     // `term-mode-exact` takes precedence inside a single-`exact` proof: the hints to write `apply` (with holes) instead of
     // `exact` (`have-inline-once`, `hole-question` in an `exact`) and a `by-exact` at the same `by` are dropped there
     const tm = ctx.termModeExact ?? [];
@@ -644,5 +607,7 @@ export function applyLintFixes(source, opts = {}) {
         if (!changed) return { source: text, applied, stable: true };
         text = lines.join('\n');
     }
+    // The last edit has not yet gone through the next lint round.
+    lintLean(text, opts);
     return { source: text, applied, stable: false };
 }

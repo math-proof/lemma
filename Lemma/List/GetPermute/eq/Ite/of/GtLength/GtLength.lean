@@ -3,11 +3,11 @@ public import Initialize.Tactic.Attr.Basic
 public import Theorem.Data.List.List.Part2
 public import Lemma.List.Permute.eq.Ite
 public import Lemma.List.GetAppend.eq.Get.of.GtLength
-public import Lemma.List.GetTake.eq.Get.of.GtLengthTake
+public import Lemma.List.GetTake.eq.Get.Lt_LengthTake
 public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.Nat.EqMin.of.Lt
 public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
-public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
+public import Lemma.List.GetSlice.eq.Get_Add.Lt_LengthSlice
 public import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Lemma.Nat.AddAdd.eq.Add_Add
 public import Lemma.Nat.EqSubAdd
@@ -67,14 +67,14 @@ private lemma main
     split_ifs with h_i h_1 h_eq
     ·
       rw [GetAppend.eq.Get.of.GtLength]
-      rw [GetTake.eq.Get.of.GtLengthTake]
+      rw [GetTake.eq.Get.Lt_LengthTake]
       rw [LengthTake.eq.Min_Length]
       simp_all
     ·
       simp at h_i
       rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength]
       rw [GetAppend.eq.Get.of.GtLength]
-      rw [GetSlice.eq.Get_Add.of.GtLengthSlice]
+      rw [GetSlice.eq.Get_Add.Lt_LengthSlice]
       ·
         simp [Add_Sub.eq.SubAdd.of.Ge h_i]
         simp [Add.comm]
@@ -103,8 +103,7 @@ private lemma main
         rw [Add_Add.eq.AddAdd]
         simp [SubSub.eq.Sub_Add]
         rw [EqAdd_Sub.of.Ge]
-        apply Ge_Add_1.of.Gt
-        apply Gt.of.Ge.et.Ne h_1 h_eq
+        omega
       repeat rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength]
       simp [LengthSlice.eq.SubMin_Length]
       simp [h_eq_i]
@@ -127,4 +126,4 @@ private lemma main
 
 
 -- created on 2025-06-08
--- updated on 2026-12-30
+-- updated on 2027-01-01

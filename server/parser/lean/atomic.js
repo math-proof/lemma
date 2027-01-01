@@ -589,7 +589,7 @@ export class LeanBlockComment extends Lean {
     }
 
     is_indented() {
-        return true;
+        return !(this.parent instanceof L.LeanArgsSpaceSeparated);
     }
 
     sep() {

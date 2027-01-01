@@ -1,5 +1,5 @@
 import Lemma.Tensor.EqGetT
-import Def.LinearAlgebra.Matrix.Dense
+import Def.Tensor.Matrix_Fin_Tensor
 open scoped Matrix
 open Tensor
 

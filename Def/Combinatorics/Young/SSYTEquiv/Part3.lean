@@ -6,7 +6,7 @@ public import Lemma.Nat.NPartition
 public import Theorem.Combinatorics.Young.SSYTEquiv.Part2
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

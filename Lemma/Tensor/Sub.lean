@@ -40,8 +40,12 @@ private lemma ndarray
 -- imply
   X - Y = Sub.sub X Y := by
 -- proof
-  rfl
+  simp only [HSub.hSub, Sub.sub, NDArray.mk.injEq]
+  funext i
+  congr 2
+  change (0 : Fin 1) = i
+  exact Subsingleton.elim _ _
 
 
 -- created on 2026-09-02
--- updated on 2026-12-11
+-- updated on 2027-01-01

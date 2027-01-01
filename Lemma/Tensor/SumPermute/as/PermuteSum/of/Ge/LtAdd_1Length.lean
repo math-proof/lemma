@@ -3,7 +3,7 @@ import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropPermute.eq.AppendDropS.Ge.GtLength
 import Lemma.List.EraseIdxPermute__Neg.eq.EraseIdx.of.Ge
 import Lemma.List.GetPermute__Neg.eq.Get.of.Ge
-import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
+import Lemma.List.MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength
 import Lemma.List.ProdRotate.eq.MulProdS
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.List.TakePermute__Neg.eq.Take
@@ -318,7 +318,7 @@ private lemma main
         rw [EraseIdxPermute__Neg.eq.EraseIdx.of.Ge h_d] at h_k
         have h_lt : k < (⟨t, (X.data.splitAt (i + 1)).length, s[i]⟩ : Slice).length (s.take (i + 1)).prod * (s.drop (i + 1)).prod := by
           simp
-          rwa [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (by simp) (by omega)]
+          rwa [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength (by simp) (by omega)]
         obtain ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
         obtain ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
         have h_q' := q'.isLt
@@ -376,7 +376,7 @@ private lemma main
         simp
         rw [MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength]
         ·
-          rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength _ h_t]
+          rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength _ h_t]
           rw [h_eraseIdx]
         ·
           simpa [h_get]
@@ -402,7 +402,7 @@ private lemma ndarray_len_eq
   have h_length_slice := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength
     (s := PS) (d := D) (i := t) h_sub_lt (by simpa [PS, D, h_get] using h_t)
   simp
-  rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (by simp) (by omega)]
+  rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength (by simp) (by omega)]
   rw [h_length_slice]
   rw [h_eraseIdx]
 
@@ -450,7 +450,7 @@ private lemma ndarray_data_eq
     rw [EraseIdxPermute__Neg.eq.EraseIdx.of.Ge h_d] at h_k
     have h_lt : k < (⟨t, (s.take (i + 1)).prod, s[i]⟩ : Slice).length (s.take (i + 1)).prod * (s.drop (i + 1)).prod := by
       simp
-      rwa [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (by simp) (by omega)]
+      rwa [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength (by simp) (by omega)]
     obtain ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
     obtain ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
     have h_q' := q'.isLt

@@ -3,6 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Inequalities.BK.Part4
 public import Theorem.StatisticalMechanics.Code.Inequalities.DisjointOccurrence.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.IncreasingEvent.Part2
 public import Theorem.StatisticalMechanics.Code.Foundations.ProductMeasure.Part2
+import all Def.StatisticalMechanics.Code.Sharpness.BkCriterion
 public import Def.StatisticalMechanics.Code.Sharpness.BkCriterion
 open MeasureTheory Finset
 open scoped NNReal

@@ -8,7 +8,7 @@ public import Theorem.StatisticalMechanics.Code.FrontierD.ScratchSixVertexAligne
 open StatMech.FrontierD
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FrontierD/ScratchSixVertexAlignedFirstReturn.lean -/
 /-

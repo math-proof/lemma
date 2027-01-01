@@ -1,7 +1,7 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
-import Lemma.List.EraseIdxSet.eq.SetEraseIdx.of.Lt
+import Lemma.List.EraseIdxSet.eq.SetEraseIdx.Lt
 import Lemma.List.GetEraseIdx.eq.Get.of.Gt.GtLength
-import Lemma.List.GetSet.eq.Get.of.Lt.GtLength
+import Lemma.List.GetSet.eq.Get.Lt.GtLength
 import Lemma.List.ProdDrop_Add_1.dvd.ProdDropEraseIdx.Ge
 import Lemma.List.ProdDrop.eq.MulProdSDrop.Le
 import Lemma.List.ProdSet__Mul_Get.eq.Mul_Prod.of.GtLength
@@ -75,7 +75,7 @@ private lemma main
         simp only [this] at h_q
         let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
         simp [h_length_slice] at h_t
-        rw [EraseIdxSet.eq.SetEraseIdx.of.Lt h_k] at h_t
+        rw [EraseIdxSet.eq.SetEraseIdx.Lt h_k] at h_t
         rw [h_prod_set] at h_t
         let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_t
         let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
@@ -84,7 +84,7 @@ private lemma main
         rw [GetGetSlice.eq.Get.of.GtGet.GtLength (by grind) (by grind)]
         rw [GetRepeat.eq.Get_Mod.fin]
         repeat rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
-        simp [GetSet.eq.Get.of.Lt.GtLength d.isLt h_k]
+        simp [GetSet.eq.Get.Lt.GtLength d.isLt h_k]
         rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
         simp [DataRepeat.eq.Cast_FlattenMapSplitAtData]
         have h_length_slice := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength (s := s) (d := d) (i := i) (by grind) (by grind)
@@ -106,7 +106,7 @@ private lemma main
             apply AddMul.lt.Mul.of.Lt.Lt _ i.isLt
             rw [TakeSet.eq.SetTake.of.Lt h_k] at h_q
             have := ProdSet__Mul_Get.eq.Mul_Prod.of.GtLength (s := (s.take d)) (i := k) (by simp; grind) n
-            rw [GetTake.eq.Get.of.GtLengthTake (by grind)] at this
+            rw [GetTake.eq.Get.Lt_LengthTake (by grind)] at this
             rwa [this] at h_q
           let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
           let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
@@ -177,7 +177,7 @@ private lemma main
           simp [ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength (Lt.of.Lt.Lt h_k d.isLt)]
       ·
         simp [h_length_slice]
-        rw [EraseIdxSet.eq.SetEraseIdx.of.Lt h_k]
+        rw [EraseIdxSet.eq.SetEraseIdx.Lt h_k]
         rw [h_prod_set]
 
 @[path, cast]
@@ -199,12 +199,12 @@ private lemma ndarray
     rw [List.length_eraseIdx_of_lt d.isLt]; omega
   have h_n : (s.set k (n * s[k])).eraseIdx d = (s.eraseIdx d).set k (n * (s.eraseIdx d)[k]'h_ek) := by
     simp [h_get_eraseIdx]
-    rw [EraseIdxSet.eq.SetEraseIdx.of.Lt h_k]
+    rw [EraseIdxSet.eq.SetEraseIdx.Lt h_k]
   apply SEq.of.SEqDataS.Eq.ndarray
   · exact h_n
   ·
     have h_set_d : (s.set k (n * s[k]))[d.val]'(by simp) = s[d.val]'(by simp) := by
-      simpa using GetSet.eq.Get.of.Lt.GtLength d.isLt h_k (n * s[k])
+      simpa using GetSet.eq.Get.Lt.GtLength d.isLt h_k (n * s[k])
     have h_len1 : ((⟨i, ((s.set k (n * s[k])).take (d + 1)).prod, ((s.set k (n * s[k]))[d.val]'(by simp) : ℕ)⟩ : Slice).length ((s.set k (n * s[k])).take (d + 1)).prod * ((s.set k (n * s[k])).drop (d + 1)).prod) = ((s.set k (n * s[k])).eraseIdx d).prod :=
       MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp (s := s.set k (n * s[k])) (d := d) (i := i) (by simp) (by rwa [h_set_d])
     have h_prod1 : (s.set k (n * s[k])).prod = (s.take k).prod * (n * (s.drop k).prod) :=
@@ -254,7 +254,7 @@ private lemma ndarray
     dsimp only [sl1]
     simp only [GetElem.getElem]
     have h_i1 : ↑i < (s.set k (n * s[k]))[d.val]'(by simp) := by
-      rwa [GetSet.eq.Get.of.Lt.GtLength d.isLt h_k]
+      rwa [GetSet.eq.Get.Lt.GtLength d.isLt h_k]
     have h_bound : ↑q * (s.set k (n * s[k]))[d.val]'(by simp) + ↑i < ((s.set k (n * s[k])).take (d + 1)).prod := by
       exact LtAddMul.of.Lt.Lt_Div.Dvd (Get.dvd.ProdTake.of.GtLength h_d_lt1) (by rwa [List.DivProdTake.eq.ProdTake.of.Ne_0.GtLength h_d_lt1 (by grind), ← LengthSlice.eq.ProdTake.of.GtGet.GtLength.simp h_d_lt1 h_i1]) h_i1
     have h_slice : (Function.getSliceFin (Function.splitAt (F1 ∘ Fin.cast h_prod1) (d + 1)) sl1) q =

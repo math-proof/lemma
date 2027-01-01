@@ -1,6 +1,7 @@
 import Lemma.Nat.Delta.eq.Ite
 import Lemma.Tensor.GetEye.eq.Delta
-import Def.LinearAlgebra.Matrix.Dense
+import Def.Tensor.Matrix_Fin_Tensor
+import Def.Tensor.Tensor.Nat
 open Nat Tensor
 
 

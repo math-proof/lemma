@@ -1,14 +1,5 @@
 module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
-public import Abbrev.Analysis.Section_2_1
-public import Abbrev.Analysis.Section_2_1_api
-public import Def.Analysis.Section_2_2
-public import Instance.LE.Nat
-public import Instance.LT.Nat
-public import Instance.DecidableRel.Le
 public import Lemma.Nat.AddEqAdd
-public import Lemma.Nat.All.of.All_Nat_induction
 public import Lemma.Nat.Eq_Add0
 public import Lemma.Nat.Le.is.Any_Eq_Add
 open Chapter2.Nat Nat

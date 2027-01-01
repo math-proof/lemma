@@ -46,9 +46,9 @@ variable {n : ℕ}
 
 /-- The defining property of `Hs.witnessFunc`: pairing `𝓕 u` against a
 Schwartz function recovers the integral of `⟨ξ⟩^{-s} · witnessFunc · φ`. -/
-lemma Hs.witnessFunc_spec (s : ℝ) (u : Hs n s) :
+lemma Hs.witnessFunc_spec (s : ℝ) (u : Hs (n := n) s) :
     ∀ φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ),
-      (𝓕 u.1) φ = ∫ ξ, (sobolevWeight n s ξ : ℂ)⁻¹ * Hs.witnessFunc n s u ξ * φ ξ :=
+      (𝓕 u.1) φ = ∫ ξ, (sobolevWeight n s ξ : ℂ)⁻¹ * Hs.witnessFunc s u ξ * φ ξ :=
   u.2.choose_spec.2
 
 

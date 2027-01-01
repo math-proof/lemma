@@ -37,7 +37,7 @@ private lemma main
   rw [Or_Or.is.OrOr] at this
   rw [OrOr.comm] at this
   rw [OrOr.is.Or_Or] at this
-  rw [Imp.Not.is.NotOr] at this
+  rw [← NotOr.is.Imp.Not] at this
   rw [← h_Q]
   apply Eq.symm
   rwa [BFn_Ite__Ite.is.And.ou.OrAndS (R := Eq)]

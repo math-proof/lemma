@@ -154,6 +154,15 @@ export class LeanStatements extends LeanArgs {
             return super.push_binary(Ctor, skipBraceShortcut, script, opts);
         }
 
+        // The caret on a declaration's own := line belongs to the assignment,
+        // not to the preceding type (which can end with an inline comment).
+        if (Ctor === L.LeanAssign && parent instanceof L.LeanColon && parent.rhs === this &&
+            parent.parent instanceof L.LeanDef && idx >= 0 && this.args.at(-1) instanceof L.LeanCaret) {
+            const cursor = this.args.pop();
+            parent.pendingOpLead = cursor.indent;
+            cursor.parent = null;
+        }
+
         // `skipBraceShortcut` (from `insert_assign` / `insert_colon`) keeps the old parse for every `:` and for `:=`
         // outside braces. In a brace body (`{⏎ a := 1⏎ b := 2⏎ }`, or the `structInst` body of `{ a := 1⏎ b := 2 }`
         // / `{ s with⏎ … }`) `x := v` starts the next structure-instance field.

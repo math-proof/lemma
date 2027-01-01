@@ -1,4 +1,3 @@
-import Lemma.Nat.Gt.is.Ge.Ne
 import Lemma.Nat.LeAdd_1.of.Lt
 import Lemma.Int.EqSign_1.Gt_0
 import Lemma.Set.In_Icc.is.Le.et.Le
@@ -25,7 +24,7 @@ private lemma main
   apply In_Icc.of.Le.et.Le
   ·
     have := GeFmod.Gt_0 h₀ n
-    have := Gt.of.Ge.Ne this h₁
+    have := lt_of_le_of_ne this h₁.symm
     have := Ge_Add_1.of.Gt this
     simp at this
     rwa [← EqSign_1.Gt_0 h₀] at this
@@ -49,4 +48,4 @@ private lemma main
 
 
 -- created on 2025-03-30
--- updated on 2026-12-30
+-- updated on 2027-01-01

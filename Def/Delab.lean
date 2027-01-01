@@ -1,5 +1,5 @@
 module
-public import Syntax.Term.Grad
+public import Syntax.Elab.Term.Grad
 public import Def.GradSugar.OptionTerm.Term.Ident
 @[expose] public section
 

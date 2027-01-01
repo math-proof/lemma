@@ -163,7 +163,8 @@ theorem rq1_wiredInfiniteVolume_rectangle_eq
       rba_selfDualMeasure.real (horizontalCrossingEvent a b c d) := by
   have hp : (⟨(1 : ℝ) / 2, by norm_num⟩ : NNReal) = 2⁻¹ := by
     ext
-    norm_num
+    simp [NNReal.coe_inv]
+    rfl
   simpa only [rba_selfDualMeasure, hp] using!
     (rq1_wiredInfiniteVolume_rectangle_eq_bernoulli N a b c d hrect
       (by norm_num : (0 : ℝ) < 1 / 2)

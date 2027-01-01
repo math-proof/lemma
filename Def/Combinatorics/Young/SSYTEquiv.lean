@@ -5,7 +5,7 @@ public import Def.Combinatorics.Young.PieriJacobiTrudi.Part32
 public import Lemma.Nat.NPartition
 
 
-public section
+@[expose] public section
 
 /-
 Copyright (c) Meta Platforms, Inc. and affiliates.

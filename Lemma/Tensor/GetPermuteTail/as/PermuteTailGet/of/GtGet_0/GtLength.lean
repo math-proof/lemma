@@ -152,7 +152,7 @@ private lemma main
       rw [GetAppend.eq.Get.of.GtLength]
       ·
         intro _
-        rwa [GetTake.eq.Get.of.GtLengthTake]
+        rwa [GetTake.eq.Get.Lt_LengthTake]
       ·
         simp
         omega

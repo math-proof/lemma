@@ -3,8 +3,8 @@ import Lemma.Nat.ModEq.of.AddMul
 import Lemma.Nat.ModEq.of.EqAddMul
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropEraseIdx.eq.Drop.of.Le
-import Lemma.List.EraseIdxSet.eq.SetEraseIdx.of.Gt
-import Lemma.List.GetSet.eq.Get.of.Gt.GtLength
+import Lemma.List.EraseIdxSet.eq.SetEraseIdx.Gt
+import Lemma.List.GetSet.eq.Get.Gt.GtLength
 import Lemma.List.AddMul_ProdDrop.lt.Prod.Lt_ProdDrop.Lt_ProdTake
 import Lemma.List.ProdDrop.eq.MulProdSDrop.Le
 import Lemma.List.ProdDropSet.eq.MulMulProdDropTake.Ge.GtLength
@@ -45,7 +45,7 @@ private lemma main
   apply SEq.of.SEqDataS.Eq
   ·
     simp
-    rw [EraseIdxSet.eq.SetEraseIdx.of.Gt h_d]
+    rw [EraseIdxSet.eq.SetEraseIdx.Gt h_d]
   ·
     rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
     conv_rhs => rw [DataResize.eq.Cast_FlattenMapSplitAtData]
@@ -72,7 +72,7 @@ private lemma main
         simp at this
         simp [this] at h_q
         simp [h_length_slice] at h_t
-        rw [EraseIdxSet.eq.SetEraseIdx.of.Gt h_d] at h_t
+        rw [EraseIdxSet.eq.SetEraseIdx.Gt h_d] at h_t
         rw [h_prod_set] at h_t
         let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_t
         let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
@@ -80,7 +80,7 @@ private lemma main
         simp
         rw [GetGetSlice.eq.Get.of.GtGet.GtLength (by grind) (by grind)]
         repeat rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
-        simp [GetSet.eq.Get.of.Gt.GtLength h_d_length h_d]
+        simp [GetSet.eq.Get.Gt.GtLength h_d_length h_d]
         simp [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
         simp [DataResize.eq.Cast_FlattenMapSplitAtData]
         have h_length_slice := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength (s := s) (d := d) (i := i) (by grind) (by grind)
@@ -133,7 +133,7 @@ private lemma main
           simp [DropEraseIdx.eq.Drop.of.Le (show d ≤ k - 1 by omega)] at h_qₕ_div h_rₕ_mod h_q'_div
           simp [ProdDrop.eq.MulProdSDrop.Le (show d + 1 ≤ k by omega) s] at *
           simp [Div_Mul.eq.DivDiv.comm] at h_qₕ_div
-          conv_rhs => rw [MulProdSDrop.eq.ProdDrop.of.Le (show d + 1 ≤ k by omega)]
+          conv_rhs => rw [MulProdSDrop.eq.ProdDrop.Le (show d + 1 ≤ k by omega)]
           rw [MulAdd.eq.AddMulS]
           simp [EqAddSub.of.Ge (show k ≥ 1 by omega)] at h_qₕ_div h_rₕ_mod
           rw [DropEraseIdx.eq.Drop.of.Le (show d ≤ k by omega)] at h_q'_div
@@ -152,7 +152,7 @@ private lemma main
           rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)]
           rw [MulAdd.eq.AddMulS]
           rw [MulMul.eq.Mul_Mul]
-          rw [MulProdSDrop.eq.ProdDrop.of.Le (by omega)]
+          rw [MulProdSDrop.eq.ProdDrop.Le (by omega)]
           rw [MulAdd.eq.AddMulS]
           conv_lhs =>
             arg 1
@@ -180,7 +180,7 @@ private lemma main
       ·
         simp
         rw [h_length_slice]
-        rw [EraseIdxSet.eq.SetEraseIdx.of.Gt h_d]
+        rw [EraseIdxSet.eq.SetEraseIdx.Gt h_d]
         rw [h_prod_set]
 
 @[path, cast]
@@ -198,9 +198,9 @@ private lemma ndarray
   have h_i := i.isLt
   have h_d_length : d < s.length := by omega
   have h_set_d : (s.set k n)[d]'(by simp; omega) = s[d] :=
-    GetSet.eq.Get.of.Gt.GtLength h_d_length h_d n
+    GetSet.eq.Get.Gt.GtLength h_d_length h_d n
   have h_n : (s.set k n).eraseIdx d = (s.eraseIdx d).set (k - 1) n := by
-    rw [EraseIdxSet.eq.SetEraseIdx.of.Gt h_d]
+    rw [EraseIdxSet.eq.SetEraseIdx.Gt h_d]
   apply SEq.of.SEqDataS.Eq.ndarray
   · exact h_n
   ·
@@ -375,7 +375,7 @@ private lemma ndarray
       simp [DropEraseIdx.eq.Drop.of.Le (show d ≤ k - 1 by omega)] at h_qₑ_div h_rₑ_mod h_q'_div
       simp [ProdDrop.eq.MulProdSDrop.Le (show d + 1 ≤ k by omega) s] at *
       simp [Div_Mul.eq.DivDiv.comm] at h_qₑ_div
-      conv_rhs => rw [MulProdSDrop.eq.ProdDrop.of.Le (show d + 1 ≤ k by omega)]
+      conv_rhs => rw [MulProdSDrop.eq.ProdDrop.Le (show d + 1 ≤ k by omega)]
       rw [MulAdd.eq.AddMulS]
       simp [EqAddSub.of.Ge (show k ≥ 1 by omega)] at h_qₑ_div h_rₑ_mod
       rw [DropEraseIdx.eq.Drop.of.Le (show d ≤ k by omega)] at h_q'_div
@@ -396,7 +396,7 @@ private lemma ndarray
       rw [DivAddMul.eq.Add_Div.of.Gt_0 (by grind)]
       rw [MulAdd.eq.AddMulS]
       rw [MulMul.eq.Mul_Mul]
-      rw [MulProdSDrop.eq.ProdDrop.of.Le (by omega)]
+      rw [MulProdSDrop.eq.ProdDrop.Le (by omega)]
       rw [MulAdd.eq.AddMulS]
       conv_lhs =>
         arg 1
@@ -423,4 +423,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-30
--- updated on 2026-12-20
+-- updated on 2027-01-01

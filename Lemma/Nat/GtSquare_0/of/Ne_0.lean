@@ -13,8 +13,8 @@ private lemma main
 -- imply
   a² > 0 :=
 -- proof
-  Gt.of.Ge.Ne (sq_nonneg a) (NeSquare_0.of.Ne_0 h)
+  Gt.of.Ge.et.Ne (sq_nonneg a) (NeSquare_0.of.Ne_0 h)
 
 
 -- created on 2024-11-29
--- updated on 2025-03-30
+-- updated on 2027-01-01

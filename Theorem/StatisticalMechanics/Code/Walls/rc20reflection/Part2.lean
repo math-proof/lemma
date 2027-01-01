@@ -1,5 +1,10 @@
 module
 public import Theorem.StatisticalMechanics.Code.Walls.rc19doublecover.Part4
+import all Def.StatisticalMechanics.Code.Walls.rc18nonmono
+public import Def.StatisticalMechanics.Code.Walls.rc18nonmono
+import all Def.StatisticalMechanics.Code.Walls.rc10core
+public import Def.StatisticalMechanics.Code.Walls.rc10core
+import all Def.StatisticalMechanics.Code.Walls.rc20reflection
 public import Def.StatisticalMechanics.Code.Walls.rc20reflection
 open Finset
 open scoped FinsetFamily StatMech NNReal

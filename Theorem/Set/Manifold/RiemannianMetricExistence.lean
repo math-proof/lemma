@@ -264,7 +264,8 @@ public theorem riemannianMetricExistence
     rw [hG_apply, hG_apply, real_inner_comm]
   have hG_nonneg : ∀ (c x : M) (v : TangentSpace I x), 0 ≤ G c x v v := by
     intro c x v
-    rwa [hG_apply]
+    rw [hG_apply]
+    exact real_inner_self_nonneg
   have hG_pos : ∀ (c x : M) (v : TangentSpace I x),
     x ∈ (chartAt H c).source → v ≠ 0 → 0 < G c x v v := by
     intro c x v hx hv

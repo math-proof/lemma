@@ -86,7 +86,7 @@ where
       (width : Nat) (out : List (Nat × Nat)) : α :=
     let a := u.length - 2
     let b := v.length - 2
-    let batch := max a b
+    let batch := Nat.max a b
     let rowEnd := if u.length = 1 then batch else batch + 1
     let l := out.take rowEnd |>.drop (b - a)
     let r := out.take batch |>.drop (a - b)

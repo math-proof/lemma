@@ -27,6 +27,7 @@ public import Mathlib.Analysis.Normed.Module.TransferInstance
 public import Mathlib.Analysis.Fourier.LpSpace
 public import Def.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part5
 open Real MeasureTheory MeasureTheory.Measure
+open TestFunctions
 open scoped FourierTransform ComplexInnerProductSpace SchwartzMap
 
 public section
@@ -49,22 +50,22 @@ variable {n : ℕ}
 supported test functions to conclude the underlying functions are equal a.e. -/
 theorem Hs.fromL2_witnessL2 (s : ℝ)
     (f : MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))) :
-    Hs.witnessL2 n s (Hs.fromL2 n s f) = f := by
+    Hs.witnessL2 s (Hs.fromL2 s f) = f := by
 
   apply MeasureTheory.Lp.ext
 
-  have h_wl2 : ↑↑(Hs.witnessL2 n s (Hs.fromL2 n s f)) =ᵐ[volume]
-      Hs.witnessFunc n s (Hs.fromL2 n s f) :=
+  have h_wl2 : ↑↑(Hs.witnessL2 s (Hs.fromL2 s f)) =ᵐ[volume]
+      Hs.witnessFunc s (Hs.fromL2 s f) :=
     MeasureTheory.MemLp.coeFn_toLp _
 
   refine h_wl2.trans ?_
 
 
-  set u := Hs.fromL2 n s f
-  set g₁ := Hs.witnessFunc n s u
+  set u := Hs.fromL2 s f
+  set g₁ := Hs.witnessFunc s u
   set g₂ : EuclideanSpace ℝ (Fin n) → ℂ := ↑↑f
 
-  have hg₁_spec := Hs.witnessFunc_spec n s u
+  have hg₁_spec := Hs.witnessFunc_spec s u
 
   have hg₂_spec : ∀ φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ),
       (𝓕 u.1) φ = ∫ ξ, (sobolevWeight n s ξ : ℂ)⁻¹ * g₂ ξ * φ ξ := by
@@ -88,7 +89,7 @@ theorem Hs.fromL2_witnessL2 (s : ℝ)
         congr 1
         exact (rpow_neg (le_of_lt (japaneseBracket_pos n ξ)) s).symm
       rw [heq]
-      apply Function.Complex.hasTemperateGrowth_ofReal.comp
+      apply Complex.hasTemperateGrowth_ofReal.comp
       show (fun ξ : EuclideanSpace ℝ (Fin n) => sobolevWeight n (-s) ξ).HasTemperateGrowth
       show (fun ξ => (japaneseBracket n ξ) ^ (-s)).HasTemperateGrowth
       have : (fun ξ : EuclideanSpace ℝ (Fin n) => (1 + ‖ξ‖ ^ 2) ^ ((-s) / 2)).HasTemperateGrowth :=
@@ -115,7 +116,7 @@ theorem Hs.fromL2_witnessL2 (s : ℝ)
 
 
   have hg₁_li : MeasureTheory.LocallyIntegrable g₁ volume :=
-    (Hs.witnessFunc_memLp n s u).locallyIntegrable (by norm_num : (1 : ENNReal) ≤ 2)
+    (Hs.witnessFunc_memLp s u).locallyIntegrable (by norm_num : (1 : ENNReal) ≤ 2)
   have hg₂_li : MeasureTheory.LocallyIntegrable g₂ volume :=
     (MeasureTheory.Lp.memLp f).locallyIntegrable (by norm_num : (1 : ENNReal) ≤ 2)
   apply ae_eq_of_integral_contDiff_smul_eq hg₁_li hg₂_li
@@ -141,24 +142,29 @@ theorem Hs.fromL2_witnessL2 (s : ℝ)
     (hψ_supp.comp_left Complex.ofReal_zero).toSchwartzMap
       (Complex.ofRealCLM.contDiff.comp hψ_smooth)
 
+  have hφ : ∀ x : EuclideanSpace ℝ (Fin n),
+      φ x = Complex.ofReal (g_test x * sobolevWeight n s x) := by
+    intro x
+    rfl
+
   have key := hint_eq φ
 
 
   have heq_lhs : (fun x => g_test x • g₁ x) =
       (fun x => (sobolevWeight n s x : ℂ)⁻¹ * g₁ x * φ x) := by
     ext ξ
-    simp only [φ, HasCompactSupport.toSchwartzMap_toFun, Function.comp,
-      Complex.ofReal_mul, smul_eq_mul, Complex.real_smul]
+    rw [hφ ξ]
+    simp only [Complex.real_smul, smul_eq_mul, Complex.ofReal_mul]
     have hw_ne : (sobolevWeight n s ξ : ℂ) ≠ 0 :=
-      Complex.ofReal_ne_zero.mpr (ne_of_gt (sobolevWeight_pos n s ξ))
+      Complex.ofReal_ne_zero.mpr (ne_of_gt (sobolevWeight_pos s ξ))
     field_simp
   have heq_rhs : (fun x => g_test x • g₂ x) =
       (fun x => (sobolevWeight n s x : ℂ)⁻¹ * g₂ x * φ x) := by
     ext ξ
-    simp only [φ, HasCompactSupport.toSchwartzMap_toFun, Function.comp,
-      Complex.ofReal_mul, smul_eq_mul, Complex.real_smul]
+    rw [hφ ξ]
+    simp only [Complex.real_smul, smul_eq_mul, Complex.ofReal_mul]
     have hw_ne : (sobolevWeight n s ξ : ℂ) ≠ 0 :=
-      Complex.ofReal_ne_zero.mpr (ne_of_gt (sobolevWeight_pos n s ξ))
+      Complex.ofReal_ne_zero.mpr (ne_of_gt (sobolevWeight_pos s ξ))
     field_simp
   calc ∫ x, g_test x • g₁ x
       = ∫ x, (sobolevWeight n s x : ℂ)⁻¹ * g₁ x * φ x := congr_arg _ heq_lhs
@@ -168,8 +174,8 @@ theorem Hs.fromL2_witnessL2 (s : ℝ)
 /-- Left inverse: starting from a Sobolev distribution `u`, taking the
 `L²` witness and then applying `Hs.fromL2` returns `u`. Uses Fourier
 inversion on tempered distributions. -/
-theorem Hs.witnessL2_fromL2 (s : ℝ) (u : Hs n s) :
-    Hs.fromL2 n s (Hs.witnessL2 n s u) = u := by
+theorem Hs.witnessL2_fromL2 (s : ℝ) (u : Hs (n := n) s) :
+    Hs.fromL2 s (Hs.witnessL2 s u) = u := by
   apply Subtype.ext
 
   simp only [Hs.fromL2, Hs.witnessL2]
@@ -178,7 +184,7 @@ theorem Hs.witnessL2_fromL2 (s : ℝ) (u : Hs n s) :
   suffices h : (TemperedDistribution.smulLeftCLM ℂ
       (fun ξ => (sobolevWeight n s ξ : ℂ)⁻¹))
       (MeasureTheory.Lp.toTemperedDistribution
-        (MemLp.toLp (Hs.witnessFunc n s u) (Hs.witnessFunc_memLp n s u))) =
+        (MemLp.toLp (Hs.witnessFunc s u) (Hs.witnessFunc_memLp s u))) =
       𝓕 u.val by
     rw [h]
     exact FourierInversion.fourier_inverse_left u.val
@@ -196,7 +202,7 @@ theorem Hs.witnessL2_fromL2 (s : ℝ) (u : Hs n s) :
       congr 1
       exact (rpow_neg (le_of_lt (japaneseBracket_pos n ξ)) s).symm
     rw [heq]
-    apply Function.Complex.hasTemperateGrowth_ofReal.comp
+    apply Complex.hasTemperateGrowth_ofReal.comp
     show (fun ξ : EuclideanSpace ℝ (Fin n) => sobolevWeight n (-s) ξ).HasTemperateGrowth
     show (fun ξ => (japaneseBracket n ξ) ^ (-s)).HasTemperateGrowth
     have : (fun ξ : EuclideanSpace ℝ (Fin n) => (1 + ‖ξ‖ ^ 2) ^ ((-s) / 2)).HasTemperateGrowth :=
@@ -212,32 +218,32 @@ theorem Hs.witnessL2_fromL2 (s : ℝ) (u : Hs n s) :
 
 
   trans (∫ ξ : EuclideanSpace ℝ (Fin n),
-    (sobolevWeight n s ξ : ℂ)⁻¹ * Hs.witnessFunc n s u ξ * φ ξ)
+    (sobolevWeight n s ξ : ℂ)⁻¹ * Hs.witnessFunc s u ξ * φ ξ)
   ·
     show ((TemperedDistribution.smulLeftCLM ℂ
         (fun ξ => (sobolevWeight n s ξ : ℂ)⁻¹))
         (MeasureTheory.Lp.toTemperedDistribution
-          (MemLp.toLp (Hs.witnessFunc n s u) (Hs.witnessFunc_memLp n s u)))) φ =
+          (MemLp.toLp (Hs.witnessFunc s u) (Hs.witnessFunc_memLp s u)))) φ =
       ∫ ξ : EuclideanSpace ℝ (Fin n),
-        (sobolevWeight n s ξ : ℂ)⁻¹ * Hs.witnessFunc n s u ξ * φ ξ
+        (sobolevWeight n s ξ : ℂ)⁻¹ * Hs.witnessFunc s u ξ * φ ξ
     rw [show ((TemperedDistribution.smulLeftCLM ℂ
         (fun ξ => (sobolevWeight n s ξ : ℂ)⁻¹))
         (MeasureTheory.Lp.toTemperedDistribution
-          (MemLp.toLp (Hs.witnessFunc n s u) (Hs.witnessFunc_memLp n s u)))) φ =
+          (MemLp.toLp (Hs.witnessFunc s u) (Hs.witnessFunc_memLp s u)))) φ =
       (MeasureTheory.Lp.toTemperedDistribution
-        (MemLp.toLp (Hs.witnessFunc n s u) (Hs.witnessFunc_memLp n s u)))
+        (MemLp.toLp (Hs.witnessFunc s u) (Hs.witnessFunc_memLp s u)))
         (SchwartzMap.smulLeftCLM ℂ (fun ξ => (sobolevWeight n s ξ : ℂ)⁻¹) φ) from
       TemperedDistribution.smulLeftCLM_apply_apply _ _ _]
     rw [MeasureTheory.Lp.toTemperedDistribution_apply]
     refine MeasureTheory.integral_congr_ae ?_
     have hae := MeasureTheory.MemLp.coeFn_toLp
-      (f := Hs.witnessFunc n s u) (hf := Hs.witnessFunc_memLp n s u)
+      (f := Hs.witnessFunc s u) (hf := Hs.witnessFunc_memLp s u)
     filter_upwards [hae] with ξ hξ
     simp only [smul_eq_mul]
     rw [SchwartzMap.smulLeftCLM_apply_apply hw_temp, smul_eq_mul, hξ]
     ring
   ·
-    exact (Hs.witnessFunc_spec n s u φ).symm
+    exact (Hs.witnessFunc_spec s u φ).symm
 
 end Isomorphism
 end FourierInversion

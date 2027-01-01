@@ -57,10 +57,13 @@ namespace MathlibExt.Geometry.Manifold.OneDimensionalClassification
 
 section BoundaryInterior
 
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
+  [IsManifold (𝓡∂ 1) ∞ M]
+
 /-- The interior carries `E1` charts: the `H` chart followed by `ι`. -/
 instance ombChartedSpaceInterior :
-    ChartedSpace (EuclideanSpace ℝ (Fin 1)) ↥(ombInterior M) where
-  atlas := Set.range fun x : ↥(ombInterior M) =>
+    ChartedSpace (EuclideanSpace ℝ (Fin 1)) ↥(ombInterior (M := M)) where
+  atlas := Set.range fun x : ↥(ombInterior (M := M)) =>
     (chartAt (EuclideanHalfSpace 1) x).trans omb_interiorModelHomeomorph
   chartAt x := (chartAt (EuclideanHalfSpace 1) x).trans omb_interiorModelHomeomorph
   mem_chart_source := by

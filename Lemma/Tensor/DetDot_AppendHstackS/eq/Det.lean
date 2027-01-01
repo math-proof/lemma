@@ -2,6 +2,7 @@ import Lemma.Tensor.DetAppendHstackS.eq.MulDetS
 import Lemma.Tensor.EqMul1
 import Lemma.Tensor.ToMatrixDot.eq.MulToMatrixS
 import Lemma.Tensor.ToMatrixEye.eq.One
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

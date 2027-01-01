@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.NetPairing_Basic
-public import Macro.WeierstrassCurve_DivPolyMulFormula
+public import Syntax.Macro.WeierstrassCurve_DivPolyMulFormula
 
 @[expose] public section
 

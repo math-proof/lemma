@@ -2,6 +2,8 @@
 # usage:
 #   bash scripts/setup.sh [--clean|-clean] [vX.Y.Z]
 #   bash scripts/setup.sh --links-only
+# The project lean-toolchain selects the release and is never written by setup.
+# An optional version only checks that the project pins that exact release.
 # Rerun after changing lean-toolchain. --links-only uses the installed release
 # and skips package resets, downloads and builds.
 # Run full setup as the regular developer. Only cgroup installation uses sudo.
@@ -11,7 +13,7 @@
 # LEAN_CGROUP_VERSION=auto prefers a delegated systemd user slice on v2,
 # then v1. Set v1 or v2 explicitly to require that backend.
 #
-# Setup for Linux/WSL: Lean toolchain (manual tarball), lean-toolchain, mathlib
+# Setup for Linux/WSL: Lean toolchain (manual tarball), mathlib
 # tag, lake-manifest sync, packages, clean, cache, build.
 # After setup, run `node scripts/run.js` separately to refresh lemma metadata.
 
@@ -21,16 +23,27 @@ export LEAN_NUM_THREADS=2
 SCRIPT_DIR="$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")"
 cd "$SCRIPT_DIR/.."
 [[ -f lean-toolchain ]] || { echo "Missing lean-toolchain" >&2; exit 1; }
-current_tc="$(tr -d '\r' < lean-toolchain)"
+TOOLCHAIN="$(tr -d '\r' < lean-toolchain)"
 versionRegex='^leanprover/lean4:(v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?)$'
+if [[ ! $TOOLCHAIN =~ $versionRegex ]]; then
+  echo "Unsupported Lean toolchain: $TOOLCHAIN" >&2
+  exit 1
+fi
+VERSION=${BASH_REMATCH[1]}
 CLEAN=false
 LINKS_ONLY=false
-VERSION=""
+VERSION_ASSERTED=false
 for arg in "$@"; do
   case "$arg" in
     --clean|-clean) CLEAN=true ;;
     --links-only) LINKS_ONLY=true ;;
-    v[0-9]*) VERSION="$arg" ;;
+    v[0-9]*)
+      if [[ $arg != "$VERSION" ]]; then
+        echo "Requested $arg does not match lean-toolchain ($VERSION)" >&2
+        exit 1
+      fi
+      VERSION_ASSERTED=true
+      ;;
     *)
       echo "usage: bash scripts/setup.sh [--clean|-clean] [vX.Y.Z] | --links-only" >&2
       exit 1
@@ -38,17 +51,10 @@ for arg in "$@"; do
   esac
 done
 
-if $LINKS_ONLY && [[ -n $VERSION || $CLEAN == true ]]; then
+if $LINKS_ONLY && [[ $VERSION_ASSERTED == true || $CLEAN == true ]]; then
   echo "--links-only uses lean-toolchain and cannot be combined with a version or --clean" >&2
   exit 1
 fi
-TOOLCHAIN=$current_tc
-if [[ -n $VERSION ]]; then TOOLCHAIN="leanprover/lean4:$VERSION"; fi
-if [[ ! $TOOLCHAIN =~ $versionRegex ]]; then
-  echo "Unsupported Lean toolchain: $TOOLCHAIN" >&2
-  exit 1
-fi
-VERSION=${BASH_REMATCH[1]}
 VERSION_NUMBER="${VERSION#v}"
 export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
 export PATH="$ELAN_HOME/bin:$PATH"
@@ -126,15 +132,6 @@ elan override unset --path "$PWD"
 unset ELAN_TOOLCHAIN
 if [[ $LINKS_ONLY == true ]]; then exit 0; fi
 elan default "$TOOLCHAIN"
-
-needs_clean=false
-if [[ "$current_tc" == "$TOOLCHAIN" ]]; then
-  echo "leanprover/lean4:${VERSION} is already set in lean-toolchain, skipping"
-else
-  needs_clean=true
-  printf '%s\n' "$TOOLCHAIN" > lean-toolchain
-  echo "✅ lean-toolchain updated to ${TOOLCHAIN}"
-fi
 
 name="mathlib"
 packagePath=".lake/packages/${name}"
@@ -329,8 +326,8 @@ if ! grep -qs "${NODE_DIST}/bin" "$HOME/.bashrc"; then
   echo "hint: add to ~/.bashrc:  export PATH=\"\$HOME/.local/${NODE_DIST}/bin:\$PATH\""
 fi
 
-if [[ "$needs_clean" == true || "$CLEAN" == true ]]; then
-  echo "Lean toolchain changed recently — running lake clean"
+if $CLEAN; then
+  echo "Running lake clean"
   lake clean
 fi
 

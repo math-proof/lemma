@@ -31,7 +31,7 @@ open Finset CategoryTheory
 
 variable {k : Type u} [CommRing k] {G : Type u} [Group G] [Fintype G]
 
-def invEquivTrivFinFun {G₀ : Type} [Group G₀] [Fintype G₀] (n : ℕ) :
+@[expose] def invEquivTrivFinFun {G₀ : Type} [Group G₀] [Fintype G₀] (n : ℕ) :
     (Rep.trivial ℤ G₀ (Fin n → ℤ)).ρ.invariants ≃ₗ[ℤ] (Fin n → ℤ) :=
   (LinearEquiv.ofEq _ _ (by ext x; simp [Representation.mem_invariants])).trans
     Submodule.topEquiv

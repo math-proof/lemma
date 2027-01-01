@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.rc18nonmono
 public import Theorem.StatisticalMechanics.Code.Walls.rc19doublecover.Part4
 open Finset
 open scoped FinsetFamily StatMech NNReal
@@ -95,7 +96,7 @@ open Classical in
 
 theorem rc20_cylBoxSupp_self_mem {A B : Set (ConfigSpace α)} {S : Finset α}
     (hS : S ∈ rc18_cylBoxSupp A B) : supportCfg S ∈ A ∧ supportCfg S ∈ B := by
-  rw [rc18_cylBoxSupp, Finset.mem_filter] at hS
+  simp only [rc18_cylBoxSupp, Finset.mem_filter] at hS
   obtain ⟨_, K, L, _, hKA, hLB⟩ := hS
   exact ⟨hKA (self_mem_cylinder K (supportCfg S)), hLB (self_mem_cylinder L (supportCfg S))⟩
 

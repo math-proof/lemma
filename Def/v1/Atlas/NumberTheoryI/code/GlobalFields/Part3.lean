@@ -14,7 +14,8 @@ public import Theorem.v1.Atlas.NumberTheoryI.code.CompleteFields.Part2
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
 public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Instance.v1.Atlas.NumberTheoryI.code.GlobalFields.Part2
+public import Instance.Algebra.Type.Completion
+public import Instance.Algebra.Type.AdicCompletion
 
 
 public section
@@ -53,19 +54,22 @@ def completionEmbedding {K L : Type*} [Field K] [Field L]
     (v : NumberField.InfinitePlace K)
     (w : NumberField.InfinitePlace L) (hw : w.comap (algebraMap K L) = v) :
     v.Completion →ₐ[K] w.Completion := by
-  haveI : w.1.LiesOver v.1 := ⟨by
-    have : (w.comap (algebraMap K L)).1 = v.1 := by rw [hw]
-    rw [← this]; rfl⟩
-  let iso := LiesOver.isometry_algebraMap w (v := v)
-  let f : v.Completion →+* w.Completion := iso.mapRingHom
+  haveI : w.LiesOver v := ⟨by
+    have h1 : (w.comap (algebraMap K L)).1 = v.1 := by rw [hw]
+    rw [← h1]; rfl⟩
   exact {
-    toRingHom := f
-    commutes' := by
-      intro r
-      show f (algebraMap K v.Completion r) = algebraMap K w.Completion r
-      change f (↑(algebraMap K (WithAbs v.1) r)) = ↑(algebraMap K (WithAbs w.1) r)
-      rw [iso.mapRingHom_coe]
-      congr 1
+    toRingHom := NumberField.LiesOver.completionMap v w
+    commutes' := fun r => by
+      show (NumberField.LiesOver.completionMap v w) (algebraMap K v.Completion r) =
+        (algebraMap L w.Completion) (algebraMap K L r)
+      have h : algebraMap K v.Completion r =
+          ((WithAbs.toAbs v.1 r : WithAbs v.1) : v.Completion) := rfl
+      have hr : ((algebraMap L w.Completion) (algebraMap K L r)).toCompletion =
+          ((WithAbs.toAbs w.1 (algebraMap K L r) : WithAbs w.1) : w.1.Completion) := rfl
+      rw [h, NumberField.LiesOver.completionMap_coe]
+      apply NumberField.InfinitePlace.Completion.ext
+      rw [NumberField.InfinitePlace.Completion.coe_toCompletion, hr]
+      simp [WithAbs.algebraMap_left_apply, WithAbs.algebraMap_right_apply]
   }
 
 def canonicalMap {K L : Type*} [Field K] [Field L]

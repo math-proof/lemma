@@ -3,7 +3,7 @@ import Instance.Analysis.InnerProductSpace.EuclideanVec
 import Instance.LinearAlgebra.Matrix.EuclideanVec
 import Lemma.Real.Grad.eq.Stack
 import Instance.Analysis.SpecialFunctions.Exponential
-import Syntax.Term.Grad
+import Syntax.Elab.Term.Grad
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Def.Function.Function

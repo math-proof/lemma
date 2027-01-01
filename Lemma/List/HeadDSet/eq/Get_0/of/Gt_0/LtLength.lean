@@ -1,4 +1,4 @@
-import Lemma.List.GetSet.eq.Get.of.Ne.GtLength
+import Lemma.List.GetSet.eq.Get.Ne.GtLength
 import Lemma.List.LengthSet.eq.Length
 import Lemma.List.HeadD.eq.Get_0.GtLength_0
 open List Nat
@@ -18,7 +18,7 @@ private lemma main
 -- proof
   intro h_length
   rw [HeadD.eq.Get_0.GtLength_0 h_length]
-  apply GetSet.eq.Get.of.Ne.GtLength
+  apply GetSet.eq.Get.Ne.GtLength
   apply Ne.of.Gt h
 
 

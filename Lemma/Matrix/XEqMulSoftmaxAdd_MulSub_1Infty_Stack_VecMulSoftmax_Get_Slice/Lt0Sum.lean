@@ -1,5 +1,5 @@
 import Lemma.Matrix.BandPart.eq.Stack_IteAnd_And_Dvd_AddSub
-import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyStack_IteAnd_Dvd_AddSub.Lt0Sum
+import Lemma.Matrix.XEqSoftmaxSub_Mul_InftyDiv_TStack_SumExpGet.Lt0Sum₁BandPartGet1
 import Def.Matrix.Matrix
 import Def.Matrix.Function
 import Class.Analysis.SpecialFunctions.Exponential
@@ -28,11 +28,10 @@ set_option maxHeartbeats 800000
 
 
 private lemma sum_filter_shift
-  [AddCommMonoid M]
-  {n l u d β ζ : ℕ}
+  [AddCommMonoid M] [NeZero (d : ℕ)]
+  {n l u β ζ : ℕ}
   {i : Fin n}
 -- given
-  (h_d : d > 0)
   (h_b1 : (i.val : ℤ) < (β : ℤ) + l)
   (h_b2 : ((β : ℤ) - i.val + ((l - 1 : ℕ) : ℤ)) % d = 0)
   (h_b3 : ∀ j : ℕ, ((i.val : ℤ) < j + l) → (∀ _ : ((j : ℤ) - i.val + ((l - 1 : ℕ) : ℤ)) % d = 0, β ≤ j))
@@ -42,14 +41,14 @@ private lemma sum_filter_shift
   ∑ j ∈ Finset.univ.filter (fun j : Fin n => (i.val : ℤ) < (j.val : ℤ) + l ∧ (j.val : ℤ) < (i.val : ℤ) + u ∧
         ((j.val : ℤ) - i.val + ((l - 1 : ℕ) : ℤ)) % d = 0),
     g[j] =
-      ∑ m : Fin ((ζ - β + d - 1) / d), g ⟨β + m * d, Nat.lt_of_lt_of_le (LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 h_d m.2) (by rw [h_ζ]; exact Nat.min_le_left _ _)⟩ := by
+      ∑ m : Fin ((ζ - β + d - 1) / d), g ⟨β + m * d, Nat.lt_of_lt_of_le (LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 (NeZero.pos d) m.2) (by rw [h_ζ]; exact Nat.min_le_left _ _)⟩ := by
 -- proof
   symm
   apply Finset.sum_bij (fun (m : Fin ((ζ - β + d - 1) / d)) _ =>
-    (⟨β + m.val * d, Nat.lt_of_lt_of_le (LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 h_d m.2) (by rw [h_ζ]; exact Nat.min_le_left _ _)⟩ : Fin n))
+    (⟨β + m.val * d, Nat.lt_of_lt_of_le (LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 (NeZero.pos d) m.2) (by rw [h_ζ]; exact Nat.min_le_left _ _)⟩ : Fin n))
   ·
     intro m _
-    have h := LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 h_d m.2
+    have h := LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 (NeZero.pos d) m.2
     have hζle : ζ ≤ i.val + u := by rw [h_ζ]; exact Nat.min_le_right _ _
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     refine ⟨by push_cast; nlinarith [Nat.zero_le (m.val * d), h_b1], by omega, ?_⟩
@@ -59,7 +58,7 @@ private lemma sum_filter_shift
   ·
     intro m _ m' _ h
     simp only [Fin.mk.injEq, add_right_inj] at h
-    exact Fin.ext (Nat.eq_of_mul_eq_mul_right h_d h)
+    exact Fin.ext (Nat.eq_of_mul_eq_mul_right (NeZero.pos d) h)
   ·
     intro j hj
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
@@ -76,23 +75,24 @@ private lemma sum_filter_shift
     have hlt : j.val < ζ := by
       simpa only [h_ζ] using Nat.lt_min.mpr ⟨j.2, by omega⟩
     refine ⟨⟨(j.val - β) / d, ?_⟩, Finset.mem_univ _, Fin.ext (by simp only; omega)⟩
-    rw [Nat.lt_iff_add_one_le, Nat.le_div_iff_mul_le h_d, Nat.add_mul, one_mul, hjb]
+    rw [Nat.lt_iff_add_one_le, Nat.le_div_iff_mul_le (NeZero.pos d), Nat.add_mul, one_mul, hjb]
     omega
   ·
     intros
     rfl
 
 private lemma slice_sum
-  [AddCommMonoid M]
-  {n β ζ d : ℕ}
+  [AddCommMonoid M] [NeZero (d : ℕ)]
+  {n β ζ : ℕ}
 -- given
-  (h_βζ : β ≤ ζ) (h_ζn : ζ ≤ n) (h_d : d > 0)
+  (h_βζ : β ≤ ζ) (h_ζn : ζ ≤ n)
   (g : Fin n → M) :
 -- imply
   (∑ m : Fin ((ζ - β + d - 1) / d),
-      g ⟨β + m * d, by have := LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 h_d m.2; omega⟩)
+      g ⟨β + m * d, by have := LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 (NeZero.pos d) m.2; omega⟩)
     = g[β:ζ:d].sum := by
 -- proof
+  have h_d : 0 < d := NeZero.pos d
   rw [SumGetSlice.eq.Sum_Get_GetIndices.fun g ⟨(β : ℤ), (ζ : ℤ), (d : ℤ)⟩]
   have hlen : (⟨(β : ℤ), (ζ : ℤ), (d : ℤ)⟩ : Slice).length n = (ζ - β + d - 1) / d := by
     unfold Slice.length
@@ -122,7 +122,7 @@ private lemma slice_sum
     intro m _
     congr 1
     apply Fin.ext
-    rw [GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun h_d]
+    rw [GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0.fun (NeZero.pos d)]
     rw [Nat.EqAdd_Mul_DivSub1Sign_2]
     simp only [Int.toNat_natCast]
     rw [Nat.mul_comm]
@@ -179,9 +179,9 @@ private lemma main
     exact LtToNat_Min_AddAdd.of.Lt0Sum (i := i) (h_sum i)
   have h_d : 0 < d := NeZero.pos d
   have hζn' (i : Fin n) : ζ[i] ≤ n := by
-    simpa only [h_ζ i] using Nat.min_le_left n ((i : ℕ) + u + 1)
+    simpa only [h_ζ i] using n.min_le_left ((i : ℕ) + u + 1)
   have hζle' (i : Fin n) : ζ[i] ≤ (i : ℕ) + u + 1 := by
-    simpa only [h_ζ i] using Nat.min_le_right n ((i : ℕ) + u + 1)
+    simpa only [h_ζ i] using n.min_le_right ((i : ℕ) + u + 1)
   have hbound1 : ∀ i : Fin n, (i.val : ℤ) < (β[i] : ℤ) + (l + 1) := by
     intro i
     have hle : ((i.val : ℤ) - l) ≤ (β[i] : ℤ) := by
@@ -217,7 +217,7 @@ private lemma main
     obtain ha0 | ha0 := lt_or_ge a 0
     ·
       have hle : a ≤ a % d := by
-        have := Int.emod_nonneg a (show (d : ℤ) ≠ 0 by omega)
+        have := a.emod_nonneg (show (d : ℤ) ≠ 0 by omega)
         omega
       have hβi : (β[i] : ℤ) = a % d := by rw [hβa, max_eq_right hle]
       have hjeq : (j : ℤ) % d = a % d :=
@@ -228,7 +228,7 @@ private lemma main
           rw [Int.emod_eq_of_lt (by positivity) hlt]
         ·
           have hd0 : (0 : ℤ) < (d : ℤ) := by exact_mod_cast h_d
-          have := Int.emod_lt_of_pos (j : ℤ) hd0
+          have := (j : ℤ).emod_lt_of_pos hd0
           omega
       have : (β[i] : ℤ) ≤ (j : ℤ) := by rwa [hβi, ← hjeq]
       exact_mod_cast this
@@ -239,7 +239,7 @@ private lemma main
           rw [Int.emod_eq_of_lt ha0 hlt]
         ·
           have hd0 : (0 : ℤ) < (d : ℤ) := by exact_mod_cast h_d
-          have := Int.emod_lt_of_pos a hd0
+          have := a.emod_lt_of_pos hd0
           omega
       have hβi : (β[i] : ℤ) = a := by rw [hβa, max_eq_left hle]
       have : (β[i] : ℤ) ≤ (j : ℤ) := by rwa [hβi]
@@ -250,11 +250,20 @@ private lemma main
     apply Lt0Sum.of.LtToNat_Min_AddAdd (i := i)
     simpa only [β, ζ, GetElem.fin] using h_ne i
   let M : ℝ ^ (n × n) :=
-    (A.exp).band_part l u d / (([i < n] (A[i][β[i]:ζ[i]:d].exp).sum : Fin n → ℝ) :
+    A.exp.band_part l u d / (([i < n] A[i][β[i]:ζ[i]:d].exp.sum : Fin n → ℝ) :
       Fin 1 → Fin n → ℝ)ᵀ
   have hnew : ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
     (M : ℝ* ^ (n × n)) := by
-    refine (XEqSoftmaxAdd_Mul_InftyStack_IteAnd_Dvd_AddSub.Lt0Sum (h_pos := h_pos) A).trans
+    have hbr :
+      ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
+        ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d) * ∞) := by
+      ext i j
+      change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
+        (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part l u d) i j * ∞
+      simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+      ring
+    rw [hbr]
+    refine (XEqSoftmaxSub_Mul_InftyDiv_TStack_SumExpGet.Lt0Sum₁BandPartGet1 (h_pos := h_pos) A).trans
       (XEq.of.Eq ?_)
     ext i j
     simp only [Matrix.of_apply]
@@ -326,14 +335,14 @@ private lemma main
     M i k =
         if (k : ℤ) - (i : ℤ) ∈ Set.Icc (-(l : ℤ)) (u : ℤ) ∧
           (d : ℤ) ∣ (k : ℤ) - (i : ℤ) + (l : ℤ) then
-          A[i][k].exp / (A[i][β[i]:ζ[i]:d].exp).sum
+          A[i][k].exp / A[i][β[i]:ζ[i]:d].exp.sum
         else 0 := by
-    change ((A.exp).band_part l u d / (([i < n] (A[i][β[i]:ζ[i]:d].exp).sum : Fin n → ℝ) :
+    change (A.exp.band_part l u d / (([i < n] A[i][β[i]:ζ[i]:d].exp.sum : Fin n → ℝ) :
       Fin 1 → Fin n → ℝ)ᵀ) i k = _
     have hdiv :
-      ((A.exp).band_part l u d / (([i < n] (A[i][β[i]:ζ[i]:d].exp).sum : Fin n → ℝ) :
+      (A.exp.band_part l u d / (([i < n] A[i][β[i]:ζ[i]:d].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ) i k =
-        (A.exp).band_part l u d i k / (A[i][β[i]:ζ[i]:d].exp).sum := rfl
+        A.exp.band_part l u d i k / A[i][β[i]:ζ[i]:d].exp.sum := rfl
     rw [hdiv]
     simp only [BandPart.eq.Stack_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Matrix.exp, Exp.exp, Set.mem_Icc]
     split_ifs <;> simp_all
@@ -342,7 +351,7 @@ private lemma main
         if (i.val : ℤ) < (k.val : ℤ) + (l + 1) ∧
             (k.val : ℤ) < (i.val : ℤ) + (u + 1) ∧
             ((k.val : ℤ) - (i.val : ℤ) + (l : ℤ)) % d = 0 then
-          A[i][k].exp / (A[i][β[i]:ζ[i]:d].exp).sum
+          A[i][k].exp / A[i][β[i]:ζ[i]:d].exp.sum
         else 0 := by
     have hprop :
       ((k : ℤ) - (i : ℤ) ∈ Set.Icc (-(l : ℤ)) (u : ℤ) ∧
@@ -372,8 +381,8 @@ private lemma main
   have hvec : x.exp = A.exp[i][β[i]:ζ[i]:d] := by
     funext t
     simp [x, Function.exp, Function.getSliceFin, Matrix.exp, Exp.exp, Matrix.getElem_apply]
-  have hxexp : (A[i][β[i]:ζ[i]:d].exp).sum = A.exp[i][β[i]:ζ[i]:d].sum := by
-    change (x.exp).sum = _
+  have hxexp : A[i][β[i]:ζ[i]:d].exp.sum = A.exp[i][β[i]:ζ[i]:d].sum := by
+    change x.exp.sum = _
     rw [hvec]
   have hnum :
     (∑ k : Fin n, (if (i.val : ℤ) < (k.val : ℤ) + (l + 1) ∧
@@ -388,29 +397,29 @@ private lemma main
     simp only [ite_mul, MulZeroClass.zero_mul]
     rw [← Finset.sum_filter]
     have hshift := sum_filter_shift (i := i) (l := l + 1) (u := u + 1) (d := d) (β := β[i]) (ζ := ζ[i])
-      h_d h_b1 h_b2 h_b3 (h_ζ := by simp only [h_ζ i, Nat.add_assoc]) (g := fun k : Fin n => Real.exp (A i k) * V k a)
+      h_b1 h_b2 h_b3 (h_ζ := by simp only [h_ζ i, Nat.add_assoc]) (g := fun k : Fin n => Real.exp (A i k) * V k a)
     simp only [GetElem.fin, Nat.add_sub_cancel] at hshift
     push_cast at hshift
     rw [hshift]
-    simpa only [Matrix.exp, Exp.exp, Matrix.getElem_apply, GetElem.fin] using slice_sum h_βζ h_ζn h_d (fun k => A.exp[i][k] * V k a)
+    simpa only [Matrix.exp, Exp.exp, Matrix.getElem_apply, GetElem.fin] using slice_sum h_βζ h_ζn (fun k => A.exp[i][k] * V k a)
   have hden :
     (∑ k : Fin n, if (i.val : ℤ) < (k.val : ℤ) + (l + 1) ∧
           (k.val : ℤ) < (i.val : ℤ) + (u + 1) ∧
           ((k.val : ℤ) - (i.val : ℤ) + (l : ℤ)) % d = 0 then Real.exp (A i k) else 0) =
-      (A[i][β[i]:ζ[i]:d].exp).sum := by
+      A[i][β[i]:ζ[i]:d].exp.sum := by
     rw [hxexp]
     rw [← Finset.sum_filter]
     have hshift := sum_filter_shift (i := i) (l := l + 1) (u := u + 1) (d := d) (β := β[i]) (ζ := ζ[i])
-      h_d h_b1 h_b2 h_b3 (h_ζ := by simp only [h_ζ i, Nat.add_assoc]) (g := fun k : Fin n => Real.exp (A i k))
+      h_b1 h_b2 h_b3 (h_ζ := by simp only [h_ζ i, Nat.add_assoc]) (g := fun k : Fin n => Real.exp (A i k))
     simp only [GetElem.fin, Nat.add_sub_cancel] at hshift
     push_cast at hshift
     rw [hshift]
-    simpa only [Matrix.exp, Exp.exp, Matrix.getElem_apply, GetElem.fin] using slice_sum h_βζ h_ζn h_d A.exp[i]
+    simpa only [Matrix.exp, Exp.exp, Matrix.getElem_apply, GetElem.fin] using slice_sum h_βζ h_ζn A.exp[i]
   have hMsum :
     (M * V) i a =
       (∑ k : Fin n, (if (i.val : ℤ) < (k.val : ℤ) + (l + 1) ∧
           (k.val : ℤ) < (i.val : ℤ) + (u + 1) ∧
-          ((k.val : ℤ) - (i.val : ℤ) + (l : ℤ)) % d = 0 then Real.exp (A i k) else 0) * V k a) / (A[i][β[i]:ζ[i]:d].exp).sum := by
+          ((k.val : ℤ) - (i.val : ℤ) + (l : ℤ)) % d = 0 then Real.exp (A i k) else 0) * V k a) / A[i][β[i]:ζ[i]:d].exp.sum := by
     rw [Matrix.mul_apply, Finset.sum_div]
     apply Finset.sum_congr rfl
     intro k _
@@ -420,7 +429,7 @@ private lemma main
         ((k.val : ℤ) - (i.val : ℤ) + (l : ℤ)) % d = 0 then
       rw [ite_eq_left h, ite_eq_left h]
       rw [show A[i][k].exp = Real.exp (A i k) by simp [Matrix.getElem_apply]]
-      exact div_mul_eq_mul_div₀ (Real.exp (A i k)) (V k a) (A[i][β[i]:ζ[i]:d].exp).sum
+      exact div_mul_eq_mul_div₀ (Real.exp (A i k)) (V k a) A[i][β[i]:ζ[i]:d].exp.sum
     else
       rw [ite_eq_right h, ite_eq_right h]
       simp
@@ -446,4 +455,4 @@ private lemma main
 
 
 -- created on 2021-12-26
--- updated on 2026-12-25
+-- updated on 2027-01-01

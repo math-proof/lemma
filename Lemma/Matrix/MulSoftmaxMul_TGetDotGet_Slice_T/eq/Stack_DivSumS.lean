@@ -1,8 +1,3 @@
-import Def.ListNat.SimeqSize_FinProd
-import Notation.Infixr.Dot
-import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
-import Instance.Transpose.Matrix.Matrix
-import Notation.Transpose
 import Lemma.Matrix.EqRotary01
 import Lemma.Matrix.EqRotary'01
 import Lemma.Matrix.InvRotary.eq.TRotary
@@ -17,26 +12,9 @@ open scoped Matrix Transpose
 set_option maxHeartbeats 800000
 
 
-local instance [Mul α] [AddCommMonoid α] {n m k p : ℕ} :
-  Dot (NDArray α [n, m, k]) (Fin n → α ^ (k × p)) (Fin n → α ^ (m × p)) where
-  dot X Y i := (Matrix.of fun j a => X.data (List.equivFin [n, m, k] ⟨i, j, a, PUnit.unit⟩)) * Y[i]
+-- Keep the vector dot product distinct from batched tensor multiplication.
+local infixl:72 (priority := 2100) " ⬝ᵥ " => dotProduct
 
-private lemma rotate_rows
-  {n m : ℕ}
--- given
-  (R : Fin n → ℝ ^ (m × m)) (Q : ℝ ^ (n × m)) :
--- imply
-  ((Q[:, _] ⬝ Rᵀ)[:, 0] : ℝ ^ (n × m)) = [i < n] (R[i] *ᵥ Q[i]) := by
--- proof
-  ext i j
-  change (∑ k : Fin m, Q[:, _].data (List.equivFin [n, 1, m] ⟨i, 0, k, PUnit.unit⟩) * R i j k) = ∑ k, R i j k * Q i k
-  refine Finset.sum_congr rfl fun k _ => ?_
-  let t := finProdFinEquiv (k, (List.equivFin []) PUnit.unit)
-  let s := finProdFinEquiv ((0 : Fin 1), t)
-  let x := finProdFinEquiv (i, s)
-  rw [mul_comm]
-  change R i j k * Q (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm (finProdFinEquiv.symm (finProdFinEquiv.symm x).2).2).1 = _
-  simp only [x, s, t, Equiv.symm_apply_apply]
 
 /--
 Rotary attention collapses to relative angles when each frequency row is linear in the token index.
@@ -55,16 +33,14 @@ private lemma main
   (Q K V : ℝ ^ (n × d + d)) :
 -- imply
   let R (i : Fin n) := ((i : ℝ) • τ).rotary
-  (((Q[:, _] ⬝ Rᵀ)[:, 0] : ℝ ^ (n × d + d)) * ((K[:, _] ⬝ Rᵀ)[:, 0] : ℝ ^ (n × d + d))ᵀ).softmax * V =
+  ((((Q[:, _] : ℝ ^ (n × 1 × d + d)) ⬝ (Rᵀ : ℝ ^ (n × d + d × d + d)) : Fin n → ℝ ^ (1 × d + d))[:, 0] : ℝ ^ (n × d + d)) * (((K[:, _] : ℝ ^ (n × 1 × d + d)) ⬝ (Rᵀ : ℝ ^ (n × d + d × d + d)) : Fin n → ℝ ^ (1 × d + d))[:, 0] : ℝ ^ (n × d + d))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
         (Q[i] ⬝ᵥ R[(j - i : ℤ).natAbs] ^ (j - i : ℤ).sign *ᵥ K[j]).exp • V[j]) /
       ∑ j : Fin n,
-        (R[i] *ᵥ Q[i] ⬝ᵥ R[j] *ᵥ K[j]).exp := by
+        (R[i] *ᵥ Q[i] ⬝ᵥ R[j] *ᵥ K[j]).exp :=
 -- proof
-  intro R
-  rw [rotate_rows R Q, rotate_rows R K]
-  exact MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1 (τ := τ)
+  MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1 (τ := τ)
     EqRotary01
     (fun φ => (RotaryNeg.eq.TRotary φ).trans (InvRotary.eq.TRotary φ).symm)
     DotMulSRotary.eq.Dot_MulRotarySub Q K V
@@ -83,16 +59,14 @@ private lemma interleave
   (Q K V : ℝ ^ (n × d + d)) :
 -- imply
   let R (i : Fin n) := ((i : ℝ) • τ).rotary'
-  (((Q[:, _] ⬝ Rᵀ)[:, 0] : ℝ ^ (n × d + d)) * ((K[:, _] ⬝ Rᵀ)[:, 0] : ℝ ^ (n × d + d))ᵀ).softmax * V =
+  ((((Q[:, _] : ℝ ^ (n × 1 × d + d)) ⬝ (Rᵀ : ℝ ^ (n × d + d × d + d)) : Fin n → ℝ ^ (1 × d + d))[:, 0] : ℝ ^ (n × d + d)) * (((K[:, _] : ℝ ^ (n × 1 × d + d)) ⬝ (Rᵀ : ℝ ^ (n × d + d × d + d)) : Fin n → ℝ ^ (1 × d + d))[:, 0] : ℝ ^ (n × d + d))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
         (Q[i] ⬝ᵥ R[(j - i : ℤ).natAbs] ^ (j - i : ℤ).sign *ᵥ K[j]).exp • V[j]) /
       ∑ j : Fin n,
-        (R[i] *ᵥ Q[i] ⬝ᵥ R[j] *ᵥ K[j]).exp := by
+        (R[i] *ᵥ Q[i] ⬝ᵥ R[j] *ᵥ K[j]).exp :=
 -- proof
-  intro R
-  rw [rotate_rows R Q, rotate_rows R K]
-  exact MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1 (τ := τ)
+  MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1 (τ := τ)
     EqRotary'01
     (fun φ => (Rotary'Neg.eq.TRotary' φ).trans (InvRotary'.eq.TRotary' φ).symm)
     DotMulSRotary'.eq.Dot_MulRotary'Sub Q K V
@@ -118,16 +92,14 @@ private lemma rotary2d
 -- imply
   let R (a b : Fin n) :=
     ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}»).rotary
-  let B (i : Fin n) := R[r[i]][c[i]]
-  (((Q[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _)) * ((K[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
+  let B (i : Fin n) := R[r[i]][«c»[i]]
+  ((((Q[:, _] : ℝ ^ (n × 1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) ⬝ (Bᵀ : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) : Fin n → ℝ ^ (1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)))[:, 0] : ℝ ^ (n × _)) * (((K[:, _] : ℝ ^ (n × 1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) ⬝ (Bᵀ : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) : Fin n → ℝ ^ (1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)))[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) /
-      ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) := by
+        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((«c»[j] : ℤ) - «c»[i]).natAbs] ^ ((«c»[j] : ℤ) - «c»[i]).sign) *ᵥ K[j]) • V[j]) /
+      ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) :=
 -- proof
-  intro R B
-  rw [rotate_rows B Q, rotate_rows B K]
-  exact MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary2d (r := r) (c := c)
+  MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary2d (r := r) (c := c)
     («τ^{\color{magenta} r}» := «τ^{\color{magenta} r}») («τ^{\color{magenta} c}» := «τ^{\color{magenta} c}»)
     (Q := Q) (K := K) (V := V) (ℛ := Function.rotary)
     EqRotary01
@@ -155,16 +127,14 @@ private lemma rotary'2d
 -- imply
   let R (a b : Fin n) :=
     ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}»).rotary'
-  let B (i : Fin n) := R[r[i]][c[i]]
-  (((Q[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _)) * ((K[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
+  let B (i : Fin n) := R[r[i]][«c»[i]]
+  ((((Q[:, _] : ℝ ^ (n × 1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) ⬝ (Bᵀ : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) : Fin n → ℝ ^ (1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)))[:, 0] : ℝ ^ (n × _)) * (((K[:, _] : ℝ ^ (n × 1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) ⬝ (Bᵀ : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»))) : Fin n → ℝ ^ (1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)))[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs] ^ ((c[j] : ℤ) - c[i]).sign) *ᵥ K[j]) • V[j]) /
-      ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) := by
+        Exp.exp (Q[i] ⬝ᵥ (R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((«c»[j] : ℤ) - «c»[i]).natAbs] ^ ((«c»[j] : ℤ) - «c»[i]).sign) *ᵥ K[j]) • V[j]) /
+      ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) :=
 -- proof
-  intro R B
-  rw [rotate_rows B Q, rotate_rows B K]
-  exact MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary2d (r := r) (c := c)
+  MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary2d (r := r) (c := c)
     («τ^{\color{magenta} r}» := «τ^{\color{magenta} r}») («τ^{\color{magenta} c}» := «τ^{\color{magenta} c}»)
     (Q := Q) (K := K) (V := V) (ℛ := Function.rotary')
     EqRotary'01
@@ -172,7 +142,7 @@ private lemma rotary'2d
     DotMulSRotary'.eq.Dot_MulRotary'Sub
 
 /--
-3D rotary position encoding. Token `i` sits at `(r[i], c[i], z[i])`, and
+3D rotary position encoding. Token `i` sits at `(r[i], «c»[i], z[i])`, and
 `R a b c` is the rotary embedding of that grid point.
 
 The score between tokens `i` and `j` depends only on the index gaps. Each gap is
@@ -193,16 +163,14 @@ private lemma rotary3d
 -- imply
   let R (a b c : Fin n) :=
     ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}» ++ (c : ℝ) • «τ^{\color{magenta} z}»).rotary
-  let B (i : Fin n) := R[r[i]][c[i]][z[i]]
-  (((Q[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _)) * ((K[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
+  let B (i : Fin n) := R[r[i]][«c»[i]][z[i]]
+  ((((Q[:, _] : ℝ ^ (n × 1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) ⬝ (Bᵀ : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) : Fin n → ℝ ^ (1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)))[:, 0] : ℝ ^ (n × _)) * (((K[:, _] : ℝ ^ (n × 1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) ⬝ (Bᵀ : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) : Fin n → ℝ ^ (1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)))[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
-      ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) := by
+        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((«c»[j] : ℤ) - «c»[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((«c»[j] : ℤ) - «c»[i]).sign * ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
+      ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) :=
 -- proof
-  intro R B
-  rw [rotate_rows B Q, rotate_rows B K]
-  exact Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary3d (r := r) (c := c)
+  Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary3d (r := r) (c := c)
     (z := z) («τ^{\color{magenta} r}» := «τ^{\color{magenta} r}») («τ^{\color{magenta} c}» := «τ^{\color{magenta} c}») («τ^{\color{magenta} z}» := «τ^{\color{magenta} z}»)
     (Q := Q) (K := K) (V := V) (ℛ := Function.rotary)
     EqRotary01
@@ -212,7 +180,7 @@ private lemma rotary3d
 /--
 Interleaved 3D rotary position encoding, the `Function.rotary'` counterpart of
 [the half-split 3D schedule](?lemma=Matrix.MulSoftmaxMul_TGetDotGet_Slice_T.eq.Stack_DivSumS.rotary3d).
-Token `i` sits at `(r[i], c[i], z[i])`, and `R a b c` is the interleaved rotary
+Token `i` sits at `(r[i], «c»[i], z[i])`, and `R a b c` is the interleaved rotary
 embedding of that grid point, whose planes are adjacent index pairs.
 
 The score between tokens `i` and `j` depends only on the index gaps. Each gap is
@@ -230,16 +198,14 @@ private lemma rotary'3d
 -- imply
   let R (a b c : Fin n) :=
     ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}» ++ (c : ℝ) • «τ^{\color{magenta} z}»).rotary'
-  let B (i : Fin n) := R[r[i]][c[i]][z[i]]
-  (((Q[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _)) * ((K[:, _] ⬝ Bᵀ)[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
+  let B (i : Fin n) := R[r[i]][«c»[i]][z[i]]
+  ((((Q[:, _] : ℝ ^ (n × 1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) ⬝ (Bᵀ : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) : Fin n → ℝ ^ (1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)))[:, 0] : ℝ ^ (n × _)) * (((K[:, _] : ℝ ^ (n × 1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) ⬝ (Bᵀ : ℝ ^ (n × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}») × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»))) : Fin n → ℝ ^ (1 × «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)))[:, 0] : ℝ ^ (n × _))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
-        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign * ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
-      ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) := by
+        Exp.exp (Q[i] ⬝ᵥ ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign * (R[0]'(Nat.zero_lt_of_lt j.isLt))[((«c»[j] : ℤ) - «c»[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((«c»[j] : ℤ) - «c»[i]).sign * ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
+      ∑ j : Fin n, Exp.exp (B[i] *ᵥ Q[i] ⬝ᵥ B[j] *ᵥ K[j]) :=
 -- proof
-  intro R B
-  rw [rotate_rows B Q, rotate_rows B K]
-  exact Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary3d (r := r) (c := c)
+  Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary3d (r := r) (c := c)
     (z := z) («τ^{\color{magenta} r}» := «τ^{\color{magenta} r}») («τ^{\color{magenta} c}» := «τ^{\color{magenta} c}») («τ^{\color{magenta} z}» := «τ^{\color{magenta} z}»)
     (Q := Q) (K := K) (V := V) (ℛ := Function.rotary')
     EqRotary'01

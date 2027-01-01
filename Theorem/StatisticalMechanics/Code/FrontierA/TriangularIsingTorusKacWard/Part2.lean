@@ -9,8 +9,8 @@ LICENSE file in the root directory of this source tree.
 -/
 module
 
-public import Theorem.StatisticalMechanics.Code.FrontierA.TriangularIsingSymbol.Part2
-public import Macro.StatisticalMechanics.Code.FrontierA.TriangularIsingTorusKacWard
+public import Theorem.StatisticalMechanics.Code.FrontierA.TriangularIsingTorusKacWard
+public import Syntax.Macro.StatisticalMechanics.Code.FrontierA.TriangularIsingTorusKacWard
 
 public section
 

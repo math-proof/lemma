@@ -1,6 +1,6 @@
 import Lemma.Tensor.Select.as.OfVectorMapToVector.of.GtVal_0
 import Lemma.Tensor.DataCast.as.Data.of.Eq
-import Lemma.List.GetRotate.eq.Ite.of.GeLength.GtLength
+import Lemma.List.GetRotate.eq.IteLt_SubLength.GeLength.GtLength
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.EraseIdxTail.eq.Drop_2
 import Lemma.List.Get_0.dvd.ProdTakeEraseIdx.Gt_0.Gt_0.GtLength_1
@@ -58,7 +58,7 @@ private lemma main
     have h_idx : k < ((s.take (d + 1)).rotate 1 ++ s.drop (d + 1))[0]'h_len := by
       rw [GetAppend.eq.Get.of.GtLength]
       ·
-        rw [GetRotate.eq.Ite.of.GeLength.GtLength]
+        rw [GetRotate.eq.IteLt_SubLength.GeLength.GtLength]
         ·
           simp
           split_ifs

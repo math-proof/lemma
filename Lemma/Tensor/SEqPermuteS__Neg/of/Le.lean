@@ -29,7 +29,7 @@ private lemma main
     subst h_d
     rfl
   else
-    have h_d := Gt.of.Ge.Ne h (by omega)
+    have : (i : ℕ) < d := by omega
     rw [@Tensor.Permute.eq.Ite]
     simp
     have h_toNat := ToNatSub_Neg.eq.Add1 d
@@ -240,7 +240,7 @@ private lemma ndarray
     subst h_d
     rfl
   else
-    have h_d := Gt.of.Ge.Ne h (by omega)
+    have : (i : ℕ) < d := by omega
     rw [@Tensor.Permute.eq.Ite.ndarray]
     simp
     have h_toNat := ToNatSub_Neg.eq.Add1 d
@@ -471,4 +471,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-30
--- updated on 2026-12-21
+-- updated on 2027-01-01

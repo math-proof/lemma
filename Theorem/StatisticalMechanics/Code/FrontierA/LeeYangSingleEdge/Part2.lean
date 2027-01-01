@@ -1,5 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.LeeYangDisjointUnion
+import all Def.StatisticalMechanics.Code.FrontierA.LeeYangSingleEdge.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.LeeYangSingleEdge.Part2
 open scoped BigOperators
 open Finset Polynomial
@@ -27,7 +28,7 @@ theorem HasLeeYangCircle.sum {V W : Type*} [Fintype V] [Fintype W]
     (hG : HasLeeYangCircle G beta) (hH : HasLeeYangCircle H beta) :
     HasLeeYangCircle (G ⊕g H) beta := by
   intro z hz
-  rw [leeYangComplexPolynomial_sum G H, Polynomial.eval_mul] at hz
+  rw [leeYangComplexPolynomial_sum G H beta, Polynomial.eval_mul] at hz
   rcases mul_eq_zero.mp hz with hzG | hzH
   · exact hG z hzG
   · exact hH z hzH

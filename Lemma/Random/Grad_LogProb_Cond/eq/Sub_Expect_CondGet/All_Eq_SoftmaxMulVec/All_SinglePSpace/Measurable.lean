@@ -48,8 +48,8 @@ private lemma main
   ∇[θ] (ℙ[π θ](a = «\sf{a}» | s = «\sf{s}») : ℝ).log =
     (φ «\sf{s}»)[«\sf{a}»] - 𝔼[a: π θ]((φ «\sf{s}»)[a] | s = «\sf{s}») := by
 -- proof
-  have h_a : Measurable a := (Measurable.Measurable.of.MeasurableJoint h_as).1
-  have h_s : Measurable s := (Measurable.Measurable.of.MeasurableJoint h_as).2
+  have h_a : Measurable a := h_as.fst
+  have h_s : Measurable s := h_as.snd
   let logits (θ' : EuclideanSpace ℝ (Fin n)) : Fin m → ℝ := φ «\sf{s}» *ᵥ θ'
   have hP (θ' : EuclideanSpace ℝ (Fin n)) (b : Fin m) :
     (ℙ[π θ'](a = b | s = «\sf{s}») : ℝ) = (logits θ').softmax b :=

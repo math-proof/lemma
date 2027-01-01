@@ -23,7 +23,7 @@ public import Lemma.Nat.Le.is.Any_Eq_Add
 public import Lemma.Nat.Lt.is.Any_Eq_AddAndNe
 public import Lemma.Nat.GeIffLe
 public import Lemma.Nat.GtIffLt
-public import Lemma.Nat.Le.of.Lt_Nat_le_of_lt
+public import Lemma.Nat.Le.Lt
 public import Lemma.Nat.Le.is.LtOrEq
 public import Lemma.Nat.Le_Nat_le_refl
 public import Lemma.Nat.Le.Le.Le
@@ -34,7 +34,7 @@ public import Lemma.Nat.Ne_Nat_ne_of_lt
 public import Lemma.Nat.Ne_Nat_ne_of_gt
 public import Lemma.Nat.False_Nat_not_lt_of_gt
 public import Lemma.Nat.False.Lt
-public import Lemma.Nat.Lt.of.Lt.Le_Nat_lt_of_le_of_lt
+public import Lemma.Nat.Lt.Lt.Le
 
 @[expose] public section
 
@@ -73,7 +73,7 @@ abbrev Nat.lt_iff (n m : Nat) : n < m ↔ (∃ a : Nat, m = n + a) ∧ n ≠ m :
 
 @[symm] abbrev Nat.gt_iff_lt (n m : Nat) : n > m ↔ m < n := @_root_.Nat.GtIffLt n m
 
-abbrev Nat.le_of_lt {n m : Nat} (hnm : n < m) : n ≤ m := _root_.Nat.Le.of.Lt_Nat_le_of_lt hnm
+abbrev Nat.le_of_lt {n m : Nat} (hnm : n < m) : n ≤ m := _root_.Nat.Le.Lt hnm
 
 abbrev Nat.le_iff_lt_or_eq (n m : Nat) : n ≤ m ↔ n < m ∨ n = m := @_root_.Nat.Le.is.LtOrEq n m
 
@@ -96,6 +96,6 @@ abbrev Nat.not_lt_of_gt (a b : Nat) : a < b ∧ a > b → False := @_root_.Nat.F
 abbrev Nat.not_lt_self {a : Nat} (h : a < a) : False := _root_.Nat.False.Lt h
 
 abbrev Nat.lt_of_le_of_lt {a b c : Nat} (hab : a ≤ b) (hbc : b < c) : a < c :=
-  _root_.Nat.Lt.of.Lt.Le_Nat_lt_of_le_of_lt hab hbc
+  _root_.Nat.Lt.Lt.Le hab hbc
 
 end Chapter2

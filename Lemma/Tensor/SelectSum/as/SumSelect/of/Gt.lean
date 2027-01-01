@@ -2,7 +2,7 @@ import Lemma.Fin.Sum.All_Eq.Eq
 import Lemma.List.DropEraseIdx.eq.AppendDropS.Ge
 import Lemma.List.DropEraseIdx.eq.Drop.of.Lt
 import Lemma.List.EraseIdxEraseIdx.of.Gt.GtLength
-import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
+import Lemma.List.MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength
 import Lemma.List.ProdDropTake_Add_1.eq.MulProdDrop_Add_1Get.Gt.GtLength
 import Lemma.List.ProdEraseIdx.eq.MulProdS.Lt
 import Lemma.List.ProdEraseIdxTake_Add_1.eq.MulProdTake_Sub_1Get.Gt.GtLength
@@ -237,7 +237,7 @@ private lemma main
                   simp [DropEraseIdx.eq.Drop.of.Le (show d ≤ k by omega)]
                   let h_lt : (↑q' * s[k] + ↑j) * (s.drop (k + 1)).prod + ↑r' < (⟨↑↑i, ↑(s.take (↑d + 1)).prod, s[d]⟩ : Slice).length (s.take (↑d + 1)).prod * (s.drop (↑d + 1)).prod := by
                     simp
-                    rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength d.isLt i.isLt]
+                    rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength d.isLt i.isLt]
                     rw [ProdEraseIdx.eq.MulProdS.Lt (show ↑d < k + 1 by omega)]
                     apply AddMul.lt.Mul.of.Lt.Lt _ h_r'
                     rw [ProdEraseIdxTake_Add_1.eq.MulProdTake_Sub_1Get.Gt.GtLength h_k h_d]
@@ -291,7 +291,7 @@ private lemma main
                   simp [DivDiv.eq.Div_Mul.comm]
                   rw [DivMod_Mul.eq.ModDiv.comm]
                 ·
-                  simp [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength d.isLt i.isLt]
+                  simp [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength d.isLt i.isLt]
               ·
                 exact h_qₐrₐ
             ·

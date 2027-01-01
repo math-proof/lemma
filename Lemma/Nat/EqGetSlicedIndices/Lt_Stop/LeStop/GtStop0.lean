@@ -1,6 +1,6 @@
-import Lemma.List.EqLengthSlicedIndices.of.Le.Gt_0
-import Lemma.List.GetSlicedIndices.eq.Add.of.Lt.LeAddS.Lt_Add
-open List
+import Lemma.Nat.LengthSlicedIndices.eq.Stop.LeStop.GtStop0
+import Lemma.Nat.GetSlicedIndices.eq.Add.Lt.LeAddS.Lt_Add
+open List Nat
 
 
 @[path]
@@ -10,15 +10,11 @@ private lemma main
   (h_stop : stop ≤ n)
   (h_i : i < stop) :
 -- imply
-  have := EqLengthSlicedIndices.of.Le.Gt_0 (by simp_all) h_stop
-  (Nat.sliced_indices (step := 1) h_start h_stop (by simp))[i]'(by simp_all) = i := by
+  have := LengthSlicedIndices.eq.Stop.LeStop.GtStop0 (by simp_all) h_stop
+  (Nat.sliced_indices (step := 1) h_start h_stop (by simp))[i]'(by simp_all) = i :=
 -- proof
-  have h_all : ∀ (h_start : stop > 0) (h_stop : stop ≤ n) (h_i : i < (Nat.sliced_indices (step := 1) h_start h_stop (by simp)).length), (Nat.sliced_indices (step := 1) h_start h_stop (by simp))[i] = i := by
-    intro h_start h_stop h_i
-    apply GetSlicedIndices.eq.Add.of.Lt.LeAddS.Lt_Add
-    rwa [EqLengthGetSlicedIndices.of.LeAddS.Lt_Add] at h_i
-  apply h_all h_start h_stop
+  GetSlicedIndices.eq.Add.Lt.LeAddS.Lt_Add (by simpa using h_start) (by simpa using h_stop) h_i
 
 
 -- created on 2025-08-04
--- updated on 2026-12-31
+-- updated on 2027-01-01

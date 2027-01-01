@@ -1,5 +1,5 @@
 import Lemma.List.DropTake.eq.TakeDrop
-import Lemma.List.GetTake.eq.Get.of.GtLengthTake
+import Lemma.List.GetTake.eq.Get.Lt_LengthTake
 import Lemma.List.ProdEraseIdx_1.eq.MulGet_0ProdDrop_2.GtLength_0
 import Lemma.List.TakeEraseIdx.eq.EraseIdxTake.of.Le
 import Lemma.Nat.Mul.of.Eq
@@ -20,7 +20,7 @@ private lemma main
   ·
     rw [ProdEraseIdx_1.eq.MulGet_0ProdDrop_2.GtLength_0]
     ·
-      rw [GetTake.eq.Get.of.GtLengthTake]
+      rw [GetTake.eq.Get.Lt_LengthTake]
       apply Mul.of.Eq.left
       apply congrArg
       rw [DropTake.eq.TakeDrop]

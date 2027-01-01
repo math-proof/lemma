@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+import all Def.v1.Atlas.ArithmeticGeometry.code.Hilbert2Adic
+import all Def.v1.Atlas.ArithmeticGeometry.code.HilbertSymbol
 public import Def.v1.Atlas.ArithmeticGeometry.code.Hilbert2Adic
 open Polynomial PadicInt HilbertSymbol
 
@@ -10,11 +12,10 @@ public section
 /--
 [PadicInt.toZModPow_surjective'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
 theorem PadicInt.toZModPow_surjective'
   {p : ℕ}
   [Fact (Nat.Prime p)]
-  {n : ℕ} :
+  (n : ℕ) :
 -- imply
   Function.Surjective (toZModPow n : ℤ_[p] →+* ZMod (p ^ n)) := by
 -- proof
@@ -25,12 +26,11 @@ theorem PadicInt.toZModPow_surjective'
 /--
 [PadicInt.toZModPow_eq_zero_iff_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
 theorem PadicInt.toZModPow_eq_zero_iff_dvd
   {p : ℕ}
   [Fact (Nat.Prime p)]
-  {n : ℕ}
-  {x : ℤ_[p]} :
+  (n : ℕ)
+  (x : ℤ_[p]) :
 -- imply
   toZModPow n x = 0 ↔ (p : ℤ_[p]) ^ n ∣ x := by
 -- proof
@@ -39,8 +39,7 @@ theorem PadicInt.toZModPow_eq_zero_iff_dvd
 /--
 [norm_two_padic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
-theorem norm_two_padic
+theorem norm_two_padic :
 -- imply
   ‖(2 : ℤ_[2])‖ = (2 : ℝ)⁻¹ := by
 -- proof
@@ -50,7 +49,6 @@ theorem norm_two_padic
 /--
 [exists_mul_sq_eq_of_mod8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
 theorem exists_mul_sq_eq_of_mod8
   {a c z : ℤ_[2]}
 -- given
@@ -100,7 +98,6 @@ theorem exists_mul_sq_eq_of_mod8
 /--
 [padicUnit_one_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
 theorem padicUnit_one_val
   {u : ℤ_[2]ˣ} :
 -- imply
@@ -111,7 +108,6 @@ theorem padicUnit_one_val
 /--
 [padicUnit_two_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
 theorem padicUnit_two_val
   {u : ℤ_[2]ˣ} :
 -- imply
@@ -122,7 +118,6 @@ theorem padicUnit_two_val
 /--
 [lift_eq_to_Qp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
 theorem lift_eq_to_Qp
   {a b : ℤ_[2]}
 -- given
@@ -135,7 +130,6 @@ theorem lift_eq_to_Qp
 /--
 [lemma_10_8_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
 theorem lemma_10_8_one
   {u v : ℤ_[2]ˣ} :
 -- imply
@@ -223,17 +217,15 @@ theorem lemma_10_8_one
 /--
 [no_prim_sol_two_x_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
-theorem no_prim_sol_two_x_unit
+theorem no_prim_sol_two_x_unit :
 -- imply
   ∀ (u₀ v₀ : (ZMod (2 ^ 3))ˣ) (x₀ y₀ z₀ : ZMod (2 ^ 3)), IsUnit x₀ → ¬IsUnit y₀ → ¬IsUnit z₀ → z₀ ^ 2 = 2 * (↑u₀ : ZMod (2 ^ 3)) * x₀ ^ 2 + (↑v₀ : ZMod (2 ^ 3)) * y₀ ^ 2 → False := by
 -- proof
-decide
+  decide
 
 /--
 [lemma_10_8_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/Hilbert2Adic.lean)
 -/
-@[path]
 theorem lemma_10_8_two
   {u v : ℤ_[2]ˣ} :
 -- imply

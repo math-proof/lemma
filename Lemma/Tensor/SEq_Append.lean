@@ -36,7 +36,7 @@ private lemma main
         rwa [h_len0]
       erw [GetAppend.eq.Get.of.Lt h_lt]
       have h_min : (t : ℕ) < (i : ℕ) ⊓ n :=
-        Nat.Lt_Min.of.Lt.Lt (x := (t : ℕ)) (a := (i : ℕ)) (b := n) h_t (Nat.lt_of_lt_of_le h_t h)
+        lt_min h_t (Nat.lt_of_lt_of_le h_t h)
       symm
       erw [GetGetSlice.eq.Get.of.Lt_Min (n := (i : ℕ)) X h_min]
       simp [GetElem.getElem]
@@ -92,7 +92,7 @@ private lemma ndarray
         rwa [h_len0]
       erw [GetAppend.eq.Get.of.Lt.ndarray h_lt]
       have h_min : (t : ℕ) < (i : ℕ) ⊓ n :=
-        Nat.Lt_Min.of.Lt.Lt (x := (t : ℕ)) (a := (i : ℕ)) (b := n) h_t (Nat.lt_of_lt_of_le h_t h)
+        lt_min h_t (Nat.lt_of_lt_of_le h_t h)
       symm
       erw [GetGetSlice.eq.Get.of.Lt_Min.ndarray (n := (i : ℕ)) X h_min]
       simp [GetElem.getElem]
@@ -121,4 +121,4 @@ private lemma ndarray
 
 
 -- created on 2023-03-31
--- updated on 2026-12-24
+-- updated on 2027-01-01

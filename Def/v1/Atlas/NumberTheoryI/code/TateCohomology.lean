@@ -50,7 +50,7 @@ def augmentationSubmodule (k : Type u) [CommRing k] (G : Type u) [Group G]
     (A : Rep k G) : Submodule k A :=
   Submodule.span k {x : A | ∃ (g : G) (a : A), x = A.ρ g a - a}
 
-def GCoinvariants (k : Type u) [CommRing k] (G : Type u) [Group G]
+abbrev GCoinvariants (k : Type u) [CommRing k] (G : Type u) [Group G]
     (A : Rep k G) : Type u :=
   A ⧸ (augmentationSubmodule k G A)
 

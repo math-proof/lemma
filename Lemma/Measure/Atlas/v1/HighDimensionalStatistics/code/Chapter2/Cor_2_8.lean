@@ -1,5 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter2.Thm_2_6
 open Matrix Finset BigOperators MeasureTheory Real
 
 
@@ -33,7 +34,9 @@ private lemma cor_2_8_mse_prob
 -- imply
   μ {ω | (1 / (n : ℝ)) * dotProduct (X.mulVec (θhat ω - θstar)) (X.mulVec (θhat ω - θstar)) ≤ 32 * σ ^ 2 / ↑n * (2 * ↑k * Real.log (Real.exp 1 * ↑d / (2 * ↑k)) + 2 * ↑k * Real.log 6 + Real.log (1 / δ))} ≥ ENNReal.ofReal (1 - δ) :=
 -- proof
-  sorry
+  thm_2_6_sparse_ls_high_prob (X := X) (θstar := θstar) (ε := ε) (θhat := θhat)
+    (k := k) (σ := σ) (δ := δ) hn hk hkd hσ hδ_pos hδ_le
+    hhat_sparse hstar_sparse hLS hsubG
 
 
 -- created on 2026-10-23

@@ -1,5 +1,6 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexPairSwitchNoUnitCounterexample.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexPairReconnectionWitness
 open Finset Matrix Polynomial
 

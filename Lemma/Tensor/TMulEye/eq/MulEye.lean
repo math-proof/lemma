@@ -1,5 +1,6 @@
 import Lemma.Tensor.GetMulEye_Stack.eq.MulDelta
 import Lemma.Tensor.EqGetT
+import Def.Tensor.Tensor.Nat
 open Nat Tensor
 set_option maxHeartbeats 500000
 

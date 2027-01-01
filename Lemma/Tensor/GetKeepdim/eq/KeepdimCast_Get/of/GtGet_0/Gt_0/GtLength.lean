@@ -1,9 +1,9 @@
 import Lemma.Tensor.LengthKeepdim.eq.Length.of.Gt_0
-import Lemma.List.GetTail.eq.Get_Add_1.of.GtLengthTail
+import Lemma.List.GetTail.eq.Get_Add_1.Lt_LengthTail
 import Lemma.Tensor.Keepdim.as.RepeatUnsqueeze
 import Lemma.Tensor.All_SEqGetS.of.SEq
 import Lemma.Tensor.RepeatCast.as.Repeat.of.Eq
-import Lemma.List.EraseIdxTail.eq.TailEraseIdx.of.Gt_0.Lt_SubLength
+import Lemma.List.EraseIdxTail_Sub_1.eq.TailEraseIdx.Gt_0.GtLength
 import Lemma.List.TailInsertIdx.eq.InsertIdxTail.of.Gt_0.GtLength_0
 import Lemma.Tensor.GetRepeat.as.RepeatGet.of.GtGet_0.GtVal_0
 import Lemma.List.GetInsertIdx.eq.Get.of.Gt.GeLength
@@ -27,7 +27,7 @@ private lemma main
   (X : Tensor α (s.eraseIdx d)) :
 -- imply
   X.keepdim.get ⟨i, by rwa [LengthKeepdim.eq.Length.of.Gt_0 h_d X, Length.eq.Get_0.of.GtLength_0 (by grind), GetEraseIdx.eq.Get.of.Gt.GtLength h_s h_d]⟩ = (cast
-    (congrArg (Tensor α) (TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d))
+    (congrArg (Tensor α) (TailEraseIdx.eq.EraseIdxTail_Sub_1.Gt_0.GtLength h_s h_d))
     (X.get ⟨i, by rw [Length.eq.Get_0.of.GtLength_0 (by grind)]; rwa [GetEraseIdx.eq.Get.of.Gt.GtLength h_s h_d]⟩)).keepdim := by
 -- proof
   have h_d0 : d > 0 := by omega
@@ -57,7 +57,7 @@ private lemma main
     simp
     omega
   have h_lt_length : d - 1 < ((s.eraseIdx d).tail.insertIdx (d - 1) 1).length := by
-    rw [TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d0]
+    rw [TailEraseIdx.eq.EraseIdxTail_Sub_1.Gt_0.GtLength h_s h_d0]
     apply Lt_LengthInsertIdxEraseIdx.GtLength h_lt_length_tail
   rw [RepeatCast.eq.Cast_Repeat.of.Eq h_tail ((X.get ⟨i, h_i⟩).unsqueeze (d - 1)) s[d] ⟨d - 1, h_lt_length⟩] at h
   apply Eq.SEq.SEq h
@@ -67,11 +67,11 @@ private lemma main
     simp [EqAddSub.of.Ge (by omega : d ≥ 1)]
     rw [EqSetInsertIdxEraseIdx.of.GtLength]
   ·
-    have h_eq := TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d0
+    have h_eq := TailEraseIdx.eq.EraseIdxTail_Sub_1.Gt_0.GtLength h_s h_d0
     have h := Keepdim.as.RepeatUnsqueeze (cast (congrArg (Tensor α) h_eq) (X.get ⟨i, h_i⟩)) (d := ⟨d - 1, h_lt_length_tail⟩)
     simp at h
     apply SEq.SEq.SEq _ h
-    rw [GetTail.eq.Get_Add_1.of.GtLengthTail h_lt_length_tail]
+    rw [GetTail.eq.Get_Add_1.Lt_LengthTail h_lt_length_tail]
     rw [UnsqueezeCast.eq.Cast_Unsqueeze.of.Eq h_eq]
     have h_s : (s.eraseIdx d).tail.insertIdx (d - 1) 1 = (s.tail.eraseIdx (d - 1)).insertIdx (d - 1) 1 := by
       simp_all
@@ -98,7 +98,7 @@ private lemma ndarray
   (X : NDArray α (s.eraseIdx d)) :
 -- imply
   X.keepdim.get ⟨i, by rwa [LengthKeepdim.eq.Length.of.Gt_0.ndarray h_d X, Length.eq.Get_0.of.GtLength_0.ndarray (by grind), GetEraseIdx.eq.Get.of.Gt.GtLength h_s h_d]⟩ = (cast
-    (congrArg (NDArray α) (TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d))
+    (congrArg (NDArray α) (TailEraseIdx.eq.EraseIdxTail_Sub_1.Gt_0.GtLength h_s h_d))
     (X.get ⟨i, by rw [Length.eq.Get_0.of.GtLength_0.ndarray (by grind)]; rwa [GetEraseIdx.eq.Get.of.Gt.GtLength h_s h_d]⟩)).keepdim := by
 -- proof
   have h_d0 : d > 0 := by omega
@@ -135,7 +135,7 @@ private lemma ndarray
     simp
     omega
   have h_lt_length : d - 1 < ((s.eraseIdx d).tail.insertIdx (d - 1) 1).length := by
-    rw [TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d0]
+    rw [TailEraseIdx.eq.EraseIdxTail_Sub_1.Gt_0.GtLength h_s h_d0]
     apply Lt_LengthInsertIdxEraseIdx.GtLength h_lt_length_tail
   rw [RepeatCast.eq.Cast_Repeat.of.Eq.ndarray h_tail ((X.get ⟨i, h_i⟩).unsqueeze (d - 1)) s[d] ⟨d - 1, h_lt_length⟩] at h
   apply Eq.SEq.SEq h
@@ -145,11 +145,11 @@ private lemma ndarray
     simp [EqAddSub.of.Ge (by omega : d ≥ 1)]
     rw [EqSetInsertIdxEraseIdx.of.GtLength]
   ·
-    have h_eq := TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d0
+    have h_eq := TailEraseIdx.eq.EraseIdxTail_Sub_1.Gt_0.GtLength h_s h_d0
     have h := Keepdim.as.RepeatUnsqueeze.ndarray (cast (congrArg (NDArray α) h_eq) (X.get ⟨i, h_i⟩)) (d := ⟨d - 1, h_lt_length_tail⟩)
     simp at h
     apply SEq.SEq.SEq _ h
-    rw [GetTail.eq.Get_Add_1.of.GtLengthTail h_lt_length_tail]
+    rw [GetTail.eq.Get_Add_1.Lt_LengthTail h_lt_length_tail]
     rw [UnsqueezeCast.eq.Cast_Unsqueeze.of.Eq.ndarray h_eq]
     have h_s : (s.eraseIdx d).tail.insertIdx (d - 1) 1 = (s.tail.eraseIdx (d - 1)).insertIdx (d - 1) 1 := by
       simp_all
@@ -167,4 +167,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-09
--- updated on 2026-12-24
+-- updated on 2027-01-01

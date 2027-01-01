@@ -1,6 +1,6 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.GetPermute__Neg.eq.Get
-import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
+import Lemma.List.MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength
 import Lemma.List.Permute.eq.Rotate_SubLength_1.GtLength_0
 import Lemma.List.Prod.eq.MulGet_SubLength_1ProdDropLast.GtLength_0
 import Lemma.List.ProdDrop_SubLength_1.eq.Get_SubLength_1.GtLength_0
@@ -54,7 +54,7 @@ private lemma main
     rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨i, by simp [GetPermute__Neg.eq.Get]⟩) (by simpa)]
     apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
-      simp [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+      simp [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength]
     ·
       simp
     ·
@@ -65,7 +65,7 @@ private lemma main
         have h_t := t.isLt
         let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
         simp at h_t
-        rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (by omega) (by omega)] at h_t
+        rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength (by omega) (by omega)] at h_t
         have h_q := q.isLt
         simp at h_q
         rw [LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength (by omega) (by omega)] at h_q
@@ -243,7 +243,7 @@ private lemma main
             simp only [h_toNat]
             simp [Permute__Neg.eq.Append_AppendRotateDropTake]
       ·
-        simp [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+        simp [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength]
         rw [EraseIdx.eq.TailPermute__Neg]
 
 @[path, cast]

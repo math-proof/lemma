@@ -1,4 +1,4 @@
-import Lemma.List.GetRotate.eq.Ite.of.GeLength.GtLength
+import Lemma.List.GetRotate.eq.IteLt_SubLength.GeLength.GtLength
 open List
 
 
@@ -12,7 +12,7 @@ private lemma main
   (s.rotate i)[s.length - i + j]'(by grind [List.length_rotate]) = s[j] := by
 -- proof
   if h_i : s.length > i then
-    rw [GetRotate.eq.Ite.of.GeLength.GtLength]
+    rw [GetRotate.eq.IteLt_SubLength.GeLength.GtLength]
     repeat grind [List.length_rotate]
   else
     have h_i : s.length = i := by omega

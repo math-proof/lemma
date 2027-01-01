@@ -13,11 +13,14 @@ public import Mathlib.Algebra.Exact
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section35.Part6
+public import Instance.Preorder.LesIndexType
+public import Instance.IsDirectedOrder.LesIndexType
+public import Instance.DecidableEq.LesIndexType
+public import Instance.Nonempty.LesIndexType
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section35.lean -/
 /-

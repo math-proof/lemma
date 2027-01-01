@@ -1,7 +1,7 @@
 import Instance.Data.Vector.Vector
 import Lemma.Bool.OrOr.is.Or_Or
 import Lemma.List.EqLengthSlice
-import Lemma.List.GetSlicedIndices.eq.Add.of.Lt.LeAddS.Lt_Add
+import Lemma.Nat.GetSlicedIndices.eq.Add.Lt.LeAddS.Lt_Add
 open List Bool Int Nat
 
 
@@ -28,7 +28,7 @@ private lemma main
   ·
     simp [GetElem.getElem]
     simp [List.Vector.get]
-    rw [← GetSlicedIndices.eq.Add.of.Lt.LeAddS.Lt_Add (show j < n + j by omega) (show n + j ≤ n + j by simp_all) (show i < n by simp_all)]
+    rw [← GetSlicedIndices.eq.Add.Lt.LeAddS.Lt_Add (show j < n + j by omega) (show n + j ≤ n + j by simp_all) (show i < n by simp_all)]
     congr
     .
       simp [EqAdd_Mul_DivSub1Sign_2]

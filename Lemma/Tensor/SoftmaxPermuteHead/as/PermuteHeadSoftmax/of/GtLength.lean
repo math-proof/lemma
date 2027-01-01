@@ -40,7 +40,7 @@ private lemma main
         have h_t := t.isLt
         simp at h_t
         rw [GetAppend.eq.Get.of.GtLength (by simpa)] at h_t
-        rw [GetTake.eq.Get.of.GtLengthTake (by simpa)] at h_t
+        rw [GetTake.eq.Get.Lt_LengthTake (by simpa)] at h_t
         rw [GetSoftmax.eq.SoftmaxGet.of.GtGet_0.Gt_0.GtLength.fin]
         ·
           simp
@@ -72,7 +72,7 @@ private lemma main
         ·
           simp
           rw [GetAppend.eq.Get.of.GtLength (show 0 < (s.take (d + 1)).length by simpa)]
-          rwa [GetTake.eq.Get.of.GtLengthTake (by simpa)]
+          rwa [GetTake.eq.Get.Lt_LengthTake (by simpa)]
 
 @[path]
 private lemma ndarray
@@ -107,10 +107,10 @@ private lemma ndarray
         have h_t := t.isLt
         simp at h_t
         rw [GetAppend.eq.Get.of.GtLength (by simpa)] at h_t
-        rw [GetTake.eq.Get.of.GtLengthTake (by simpa)] at h_t
+        rw [GetTake.eq.Get.Lt_LengthTake (by simpa)] at h_t
         have h_get := GetSoftmax.eq.SoftmaxGet.of.GtGet_0.LtAdd_1Length.ndarray (i := t) (d := d)
           (by simp [EqMin.of.Le h_d])
-          (by simp; rwa [GetAppend.eq.Get.of.GtLength (by simpa), GetTake.eq.Get.of.GtLengthTake (by simpa)])
+          (by simp; rwa [GetAppend.eq.Get.of.GtLength (by simpa), GetTake.eq.Get.Lt_LengthTake (by simpa)])
           (X.permuteHead (d + 1 + 1))
         simp only [GetElem.getElem] at h_get
         rw [h_get]

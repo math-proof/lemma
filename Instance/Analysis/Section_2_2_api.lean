@@ -22,7 +22,7 @@ public import Lemma.Nat.Le.is.Any_Eq_Add
 public import Lemma.Nat.Lt.is.Any_Eq_AddAndNe
 public import Lemma.Nat.GeIffLe
 public import Lemma.Nat.GtIffLt
-public import Lemma.Nat.Le.of.Lt_Nat_le_of_lt
+public import Lemma.Nat.Le.Lt
 public import Lemma.Nat.Le.is.LtOrEq
 public import Lemma.Nat.Le_Nat_le_refl
 public import Lemma.Nat.Le.Le.Le
@@ -33,7 +33,7 @@ public import Lemma.Nat.Ne_Nat_ne_of_lt
 public import Lemma.Nat.Ne_Nat_ne_of_gt
 public import Lemma.Nat.False_Nat_not_lt_of_gt
 public import Lemma.Nat.False.Lt
-public import Lemma.Nat.Lt.of.Lt.Le_Nat_lt_of_le_of_lt
+public import Lemma.Nat.Lt.Lt.Le
 public import Abbrev.Analysis.Section_2_2_api
 @[expose] public section
 

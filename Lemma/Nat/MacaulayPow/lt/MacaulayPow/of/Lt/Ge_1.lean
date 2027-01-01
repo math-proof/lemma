@@ -19,7 +19,7 @@ private lemma  succ_le_choose (d j : ℕ) : j + 1 ≤ (j + d + 1).choose (d + 1)
   | zero => simp
   | succ j ih =>
     have h1 : (j + 1 + d + 1).choose (d + 1) = (j + d + 1).choose d + (j + d + 1).choose (d + 1) := by
-      rw [show j + 1 + d + 1 = (j + d + 1) + 1 by ring, Nat.choose_succ_succ]
+      rw [show j + 1 + d + 1 = j + d + 1 + 1 by ring, Nat.choose_succ_succ]
     have h2 : 1 ≤ (j + d + 1).choose d := Nat.choose_pos (by omega)
     omega
 
@@ -85,7 +85,7 @@ private lemma  strictMono_succ (d : ℕ) : ∀ a b : ℕ, a < b → macaulayPow 
     intro a b hab
     rw [macaulayPow_one, macaulayPow_one]
     have h1 : (a + 1).choose 2 < (a + 2).choose 2 := by
-      rw [show a + 2 = (a + 1) + 1 by ring, Nat.choose_succ_succ (a + 1) 1]
+      rw [show a + 2 = a + 1 + 1 by ring, Nat.choose_succ_succ (a + 1) 1]
       simp
     refine h1.trans_le (Nat.choose_le_choose 2 (by omega))
   | succ d ih =>

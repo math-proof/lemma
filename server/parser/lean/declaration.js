@@ -31,6 +31,14 @@ export class LeanAbbrev extends LeanDef {
     static { this.register(); }
 }
 
+export class LeanAlias extends LeanDef {
+    static { this.register(); }
+
+    declarationFormat(keyword = this.func) {
+        return super.declarationFormat(keyword, this.kwargs.accessibility);
+    }
+}
+
 export class LeanStructure extends LeanDef {
     static { this.register(); }
 }

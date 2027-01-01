@@ -1,7 +1,12 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Instance.v1.Atlas.NumberTheoryI.code.TateCohomology.Part4
+import all Def.v1.Atlas.NumberTheoryI.code.TateCohomology.Part4
+public import Def.v1.Atlas.NumberTheoryI.code.TateCohomology.Part4
+import all Def.v1.Atlas.NumberTheoryI.code.TateCohomology.Part5
+public import Def.v1.Atlas.NumberTheoryI.code.TateCohomology.Part5
+public import Instance.Finite.TateH0TrivialInt_FunctionFin
+public import Instance.Finite.TateMinus1TrivialInt_FunctionFin
 open TateCohomology
 open Finset CategoryTheory
 
@@ -13,7 +18,6 @@ namespace TateCohomology
 /--
 [normMap_range_le_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem normMap_range_le_invariants
   {k : Type u}
   [CommRing k]
@@ -36,7 +40,6 @@ namespace TateCohomology
 /--
 [augmentationSubmodule_le_ker_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem augmentationSubmodule_le_ker_norm
   {k : Type u}
   [CommRing k]
@@ -60,7 +63,6 @@ namespace TateCohomology
 /--
 [finite_of_exact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem finite_of_exact
   {k : Type u}
   [CommRing k]
@@ -82,11 +84,12 @@ theorem finite_of_exact
   rw [AddMonoidHom.finite_iff_finite_ker_range g]
   constructor
   · have hker : g.ker = f.range := by
-    ext b; constructor
-    · intro hb; exact (hex b).mp (AddMonoidHom.mem_ker.mp hb)
-    · rintro ⟨a, rfl⟩; exact AddMonoidHom.mem_ker.mpr ((hex (f a)).mpr ⟨a, rfl⟩)
-    rwa [hker]
-      (fun a => ⟨f a, AddMonoidHom.mem_range.mpr ⟨a, rfl⟩⟩)
+      ext b; constructor
+      · intro hb; exact (hex b).mp (AddMonoidHom.mem_ker.mp hb)
+      · rintro ⟨a, rfl⟩; exact AddMonoidHom.mem_ker.mpr ((hex (f a)).mpr ⟨a, rfl⟩)
+    rw [hker]
+    exact Finite.of_surjective
+      (fun a : A => ⟨f a, AddMonoidHom.mem_range.mpr ⟨a, rfl⟩⟩)
       (fun ⟨b, hb⟩ => by
         obtain ⟨a, ha⟩ := AddMonoidHom.mem_range.mp hb
         exact ⟨a, Subtype.ext ha⟩)
@@ -99,7 +102,6 @@ namespace TateCohomology
 /--
 [card_eq_of_exact_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem card_eq_of_exact_pair
   {k : Type u}
   [CommRing k]
@@ -131,7 +133,6 @@ namespace TateCohomology
 /--
 [exact_hexagon_card_eq_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem exact_hexagon_card_eq_general
   {k : Type u}
   [CommRing k]
@@ -167,9 +168,12 @@ theorem exact_hexagon_card_eq_general
   Fintype.card A₁ * Fintype.card A₃ * Fintype.card A₅ = Fintype.card A₂ * Fintype.card A₄ * Fintype.card A₆ := by
 -- proof
   simp only [Fintype.card_eq_nat_card]
-  rw [card_eq_of_exact_pair f₆ f₁ h₆₁, card_eq_of_exact_pair f₁ f₂ h₁₂,
-    card_eq_of_exact_pair f₂ f₃ h₂₃, card_eq_of_exact_pair f₃ f₄ h₃₄,
-    card_eq_of_exact_pair f₄ f₅ h₄₅, card_eq_of_exact_pair f₅ f₆ h₅₆]
+  rw [card_eq_of_exact_pair (k := k) (G := G) h₆₁,
+    card_eq_of_exact_pair (k := k) (G := G) h₁₂,
+    card_eq_of_exact_pair (k := k) (G := G) h₂₃,
+    card_eq_of_exact_pair (k := k) (G := G) h₃₄,
+    card_eq_of_exact_pair (k := k) (G := G) h₄₅,
+    card_eq_of_exact_pair (k := k) (G := G) h₅₆]
   ring
 
 end TateCohomology
@@ -179,7 +183,6 @@ namespace TateCohomology
 /--
 [tateH0_subsingleton_of_induced](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem tateH0_subsingleton_of_induced
   {k : Type u}
   [CommRing k]
@@ -201,9 +204,13 @@ theorem tateH0_subsingleton_of_induced
   simp only [Submodule.mem_top, iff_true]
   rw [normImageInInvariants, Submodule.mem_comap]
   rw [LinearMap.mem_range]
+  let coordLE : TensorProduct k (MonoidAlgebra k G) (↑B : Type u) ≃ₗ[k] (G →₀ (↑B : Type u)) :=
+    (TensorProduct.congr (MonoidAlgebra.coeffLinearEquiv k)
+      (LinearEquiv.refl k (↑B : Type u))).trans
+      (TensorProduct.finsuppScalarLeft k (↑B : Type u) G)
   have coordMap_def : ∀ (h₀ : G) (a : ↑B),
     (Coinvariants.lift _
-      (TensorProduct.finsuppScalarLeft k (↑B) G)
+      coordLE.toLinearMap
       (fun g => by
         have hg : g = 1 := by ext; exact Subgroup.mem_bot.mp g.2
         subst hg; simp only [map_one]; exact LinearMap.comp_id _) :
@@ -211,10 +218,11 @@ theorem tateH0_subsingleton_of_induced
     (IndV.mk (⊥ : Subgroup G).subtype B.ρ h₀ a) = Finsupp.single h₀ a := by
     intro h₀ a₀
     simp only [Coinvariants.lift_mk, IndV.mk, LinearMap.comp_apply, TensorProduct.mk_apply]
-    ext g; simp [Finsupp.single_apply]
+    ext g
+    simp [coordLE, Finsupp.single_apply]
   set φ : IndV (⊥ : Subgroup G).subtype B.ρ →ₗ[k] (G →₀ ↑B) :=
     Coinvariants.lift _
-      (TensorProduct.finsuppScalarLeft k (↑B) G)
+      coordLE.toLinearMap
       (fun g => by
         have hg : g = 1 := by ext; exact Subgroup.mem_bot.mp g.2
         subst hg; simp only [map_one]; exact LinearMap.comp_id _)
@@ -223,7 +231,7 @@ theorem tateH0_subsingleton_of_induced
     obtain ⟨x₁, rfl⟩ := Coinvariants.mk_surjective _ v₁
     obtain ⟨x₂, rfl⟩ := Coinvariants.mk_surjective _ v₂
     simp only [φ, Coinvariants.lift_mk] at h
-    exact congr_arg _ ((TensorProduct.finsuppScalarLeft k (↑B) G).injective h)
+    exact congr_arg _ (coordLE.injective h)
   have φ_mk : ∀ (h₀ : G) (a : ↑B),
     φ (IndV.mk (⊥ : Subgroup G).subtype B.ρ h₀ a) = Finsupp.single h₀ a :=
     coordMap_def
@@ -234,7 +242,7 @@ theorem tateH0_subsingleton_of_induced
     intro g₀
     apply IndV.hom_ext; intro h₀; ext a₀
     simp only [LinearMap.comp_apply, φ, Coinvariants.lift_mk, IndV.mk, TensorProduct.mk_apply]
-    simp [TensorProduct.finsuppScalarLeft_apply, LinearMap.rTensor_tmul,
+    simp [coordLE, TensorProduct.finsuppScalarLeft_apply, LinearMap.rTensor_tmul,
       Finsupp.lapply_apply, Finsupp.single_apply, mul_inv_eq_one]
   rw [Representation.mem_invariants] at hv_mem
   have hconst : ∀ g₀ : G, (φ v) g₀ = (φ v) 1 := by
@@ -264,7 +272,6 @@ namespace TateCohomology
 /--
 [tateMinus1_ind_augRetract_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem tateMinus1_ind_augRetract_mk
   {k : Type u}
   [CommRing k]
@@ -292,7 +299,6 @@ namespace TateCohomology
 /--
 [tateMinus1_ind_proj1_mk_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem tateMinus1_ind_proj1_mk_inv
   {k : Type u}
   [CommRing k]
@@ -310,11 +316,9 @@ theorem tateMinus1_ind_proj1_mk_inv
 -- imply
   tateMinus1_ind_proj1 B (Representation.IndV.mk (⊥ : Subgroup G).subtype B.ρ g⁻¹ b) = if g = 1 then b else 0 := by
 -- proof
-  simp only [tateMinus1_ind_proj1, Representation.IndV.mk, LinearMap.comp_apply,
-    Representation.Coinvariants.lift_mk, Finsupp.lapply]
-  split_ifs with hg
-  · subst hg; simp
-  · simp [inv_ne_one.mpr hg]
+  simp [tateMinus1_ind_proj1, Representation.IndV.mk, LinearMap.comp_apply,
+    Representation.Coinvariants.lift_mk, Finsupp.lapply_apply, Finsupp.single_apply,
+    inv_eq_one]
 
 end TateCohomology
 
@@ -323,7 +327,6 @@ namespace TateCohomology
 /--
 [tateMinus1_ind_proj1_norm_mk1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem tateMinus1_ind_proj1_norm_mk1
   {k : Type u}
   [CommRing k]
@@ -345,7 +348,7 @@ theorem tateMinus1_ind_proj1_norm_mk1
     ((∑ g : G, Representation.ind (⊥ : Subgroup G).subtype B.ρ g)
       (Representation.IndV.mk (⊥ : Subgroup G).subtype B.ρ 1 b)) = b
   simp only [LinearMap.sum_apply, map_sum, Representation.ind_mk, one_mul]
-  simp only [tateMinus1_ind_proj1_mk_inv]
+  simp only [one_mul, tateMinus1_ind_proj1_mk_inv (k := k) (G := G) (B := B)]
   rw [Finset.sum_ite_eq' Finset.univ (1 : G)]
   simp
 
@@ -356,7 +359,6 @@ namespace TateCohomology
 /--
 [tateMinus1_subsingleton_of_induced](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem tateMinus1_subsingleton_of_induced
   {k : Type u}
   [CommRing k]
@@ -403,14 +405,15 @@ theorem tateMinus1_subsingleton_of_induced
       (Representation.IndV.mk (⊥ : Subgroup G).subtype B.ρ h b) -
       (augmentationSubmodule k G (Rep.ind (⊥ : Subgroup G).subtype B)).mkQ
       (s (r (Representation.IndV.mk (⊥ : Subgroup G).subtype B.ρ h b))) = 0
-    rw [tateMinus1_ind_augRetract_mk, sub_eq_zero,
+    rw [tateMinus1_ind_augRetract_mk (k := k) (G := G), sub_eq_zero,
       ← sub_eq_zero, ← map_sub, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     apply Submodule.subset_span
     exact ⟨h⁻¹, s b, by
       congr 1
       exact ((Representation.ind_mk (⊥ : Subgroup G).subtype B.ρ h⁻¹ 1 b).trans
         (by simp [one_mul])).symm⟩
-  have hAug_le_ker := augmentationSubmodule_le_ker_norm (Rep.ind (⊥ : Subgroup G).subtype B)
+  have hAug_le_ker := augmentationSubmodule_le_ker_norm (k := k) (G := G)
+    (A := Rep.ind (⊥ : Subgroup G).subtype B)
   have hD_ker : normMap k G (Rep.ind (⊥ : Subgroup G).subtype B) (x - s (r x)) = 0 :=
     LinearMap.mem_ker.mp (hAug_le_ker (hD x))
   have hsr_ker : normMap k G (Rep.ind (⊥ : Subgroup G).subtype B) (s (r x)) = 0 := by
@@ -420,8 +423,9 @@ theorem tateMinus1_subsingleton_of_induced
     exact h
   have hr_zero : r x = 0 := by
     have h1 : p ((Representation.ind (⊥ : Subgroup G).subtype B.ρ).norm (s (r x))) = r x :=
-      tateMinus1_ind_proj1_norm_mk1 B (r x)
-    rwa [normMap_eq, hsr_ker, map_zero] at h1
+      tateMinus1_ind_proj1_norm_mk1 (k := k) (G := G) (B := B) (b := r x)
+    rw [normMap_eq, hsr_ker, map_zero] at h1
+    exact h1.symm
   have := hD x
   rwa [hr_zero, map_zero, sub_zero] at this
 
@@ -432,7 +436,6 @@ namespace TateCohomology
 /--
 [card_eq_card_ker_mul_card_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem card_eq_card_ker_mul_card_range
   {k : Type u}
   [CommRing k]
@@ -458,7 +461,6 @@ namespace TateCohomology
 /--
 [ker_rho_sub_one_eq_invariants](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem ker_rho_sub_one_eq_invariants
   {k : Type u}
   [CommRing k]
@@ -483,7 +485,6 @@ namespace TateCohomology
 /--
 [rho_pow_sub_mem_range_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem rho_pow_sub_mem_range_nat
   {k : Type u}
   [CommRing k]
@@ -518,7 +519,6 @@ namespace TateCohomology
 /--
 [rho_inv_pow_sub_mem_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem rho_inv_pow_sub_mem_range
   {k : Type u}
   [CommRing k]
@@ -566,7 +566,6 @@ namespace TateCohomology
 /--
 [rho_zpow_sub_mem_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem rho_zpow_sub_mem_range
   {k : Type u}
   [CommRing k]
@@ -583,11 +582,11 @@ theorem rho_zpow_sub_mem_range
   cases n with
   | ofNat n =>
     simp only [Int.ofNat_eq_natCast, zpow_natCast]
-    exact rho_pow_sub_mem_range_nat A σ n a
+    exact rho_pow_sub_mem_range_nat (A := A) (σ := σ) (n := n) (a := a)
   | negSucc n =>
     simp only [zpow_negSucc]
     rw [← inv_pow]
-    exact rho_inv_pow_sub_mem_range A σ (n + 1) a
+    exact rho_inv_pow_sub_mem_range (A := A) (σ := σ) (n := n + 1) (a := a)
 
 end TateCohomology
 
@@ -596,7 +595,6 @@ namespace TateCohomology
 /--
 [range_rho_sub_one_eq_augmentationSubmodule](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem range_rho_sub_one_eq_augmentationSubmodule
   {k : Type u}
   [CommRing k]
@@ -621,7 +619,7 @@ theorem range_rho_sub_one_eq_augmentationSubmodule
     intro x ⟨g, a, hx⟩
     rw [hx]
     obtain ⟨n, rfl⟩ := hσ g
-    exact rho_zpow_sub_mem_range A σ n a
+    exact rho_zpow_sub_mem_range (A := A) (σ := σ) (n := n) (a := a)
 
 end TateCohomology
 
@@ -630,7 +628,6 @@ namespace TateCohomology
 /--
 [card_invariants_mul_augmentation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem card_invariants_mul_augmentation
   {k : Type u}
   [CommRing k]
@@ -645,9 +642,9 @@ theorem card_invariants_mul_augmentation
 -- proof
   obtain ⟨σ, hσ⟩ := IsCyclic.exists_generator (α := G)
   set f : Module.End k A := A.ρ σ - LinearMap.id
-  have h := card_eq_card_ker_mul_card_range f
-  rw [ker_rho_sub_one_eq_invariants A σ hσ,
-    range_rho_sub_one_eq_augmentationSubmodule A σ hσ] at h
+  have h := card_eq_card_ker_mul_card_range (k := k) (G := G) (f := f)
+  rw [ker_rho_sub_one_eq_invariants (k := k) (G := G) (A := A) (σ := σ) hσ,
+    range_rho_sub_one_eq_augmentationSubmodule (k := k) (G := G) (A := A) (σ := σ) hσ] at h
   exact h
 
 end TateCohomology
@@ -657,7 +654,6 @@ namespace TateCohomology
 /--
 [herbrand_quotient_eq_one_of_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem herbrand_quotient_eq_one_of_finite
   {k : Type u}
   [CommRing k]
@@ -683,12 +679,14 @@ theorem herbrand_quotient_eq_one_of_finite
     AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup nimI.toAddSubgroup
   have h2 : Nat.card kerN = Nat.card (kerN ⧸ aikN) * Nat.card aikN :=
     AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup aikN.toAddSubgroup
-  have h3 := card_eq_card_ker_mul_card_range (normMap k G A)
-  have h4 := card_invariants_mul_augmentation A
+  have h3 := card_eq_card_ker_mul_card_range (k := k) (G := G) (f := normMap k G A)
+  have h4 := card_invariants_mul_augmentation (k := k) (G := G) (A := A)
   have h5 : Nat.card nimI = Nat.card ranN :=
-    Nat.card_congr (Submodule.comapSubtypeEquivOfLe (normMap_range_le_invariants A)).toEquiv
+    Nat.card_congr (Submodule.comapSubtypeEquivOfLe
+      (normMap_range_le_invariants (k := k) (G := G) (A := A))).toEquiv
   have h6 : Nat.card aikN = Nat.card augS :=
-    Nat.card_congr (Submodule.comapSubtypeEquivOfLe (augmentationSubmodule_le_ker_norm A)).toEquiv
+    Nat.card_congr (Submodule.comapSubtypeEquivOfLe
+      (augmentationSubmodule_le_ker_norm (k := k) (G := G) (A := A))).toEquiv
   rw [h5] at h1; rw [h6] at h2; rw [h2] at h3; rw [h1] at h4
   have hr : 0 < Nat.card ranN := Nat.card_pos
   have hs : 0 < Nat.card augS := Nat.card_pos
@@ -703,7 +701,6 @@ namespace TateCohomology
 /--
 [ker_normMap_trivial_int](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem ker_normMap_trivial_int
   {k : Type u}
   [CommRing k]
@@ -733,7 +730,6 @@ namespace TateCohomology
 /--
 [Rep.trivialHom_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem Rep.trivialHom_comp
   {k : Type u}
   [CommRing k]
@@ -759,7 +755,6 @@ namespace TateCohomology
 /--
 [Rep.trivialHom_id](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem Rep.trivialHom_id
   {k : Type u}
   [CommRing k]
@@ -781,7 +776,6 @@ namespace TateCohomology
 /--
 [finite_kernel_of_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem finite_kernel_of_mono
   {k : Type u}
   [CommRing k]
@@ -814,7 +808,6 @@ namespace TateCohomology
 /--
 [card_tateMinus1_trivial_finFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem card_tateMinus1_trivial_finFun
   {k : Type u}
   [CommRing k]
@@ -844,7 +837,6 @@ namespace TateCohomology
 /--
 [card_tateH0_trivial_finFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem card_tateH0_trivial_finFun
   {k : Type u}
   [CommRing k]
@@ -869,7 +861,6 @@ namespace TateCohomology
 /--
 [herbrandQuotient_trivial_finFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 theorem herbrandQuotient_trivial_finFun
   {k : Type u}
   [CommRing k]
@@ -887,7 +878,8 @@ theorem herbrandQuotient_trivial_finFun
   herbrandQuotient (Rep.trivial ℤ G₀ (Fin n → ℤ)) = (Fintype.card G₀ : ℚ) ^ n := by
 -- proof
   simp only [herbrandQuotient,
-    card_tateH0_trivial_finFun G₀ n, card_tateMinus1_trivial_finFun G₀ n,
+    card_tateH0_trivial_finFun (k := ℤ) (G := G₀) (G₀ := G₀) (n := n),
+    card_tateMinus1_trivial_finFun (k := ℤ) (G := G₀) (G₀ := G₀) (n := n),
     Nat.cast_one, div_one, Nat.cast_pow]
 
 end TateCohomology
@@ -895,7 +887,6 @@ end TateCohomology
 /--
 [invEquivTrivInt_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 private theorem invEquivTrivInt_apply_eq
   {k : Type u}
   [CommRing k]
@@ -914,7 +905,6 @@ private theorem invEquivTrivInt_apply_eq
 /--
 [map_normImage_trivInt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 private theorem map_normImage_trivInt_eq
   {k : Type u}
   [CommRing k]
@@ -932,7 +922,6 @@ private theorem map_normImage_trivInt_eq
 /--
 [ker_normMap_trivial_finFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 private theorem ker_normMap_trivial_finFun_eq
   {k : Type u}
   [CommRing k]
@@ -951,7 +940,6 @@ private theorem ker_normMap_trivial_finFun_eq
 /--
 [invEquivTrivFinFun_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 private theorem invEquivTrivFinFun_apply_eq
   {k : Type u}
   [CommRing k]
@@ -971,7 +959,6 @@ private theorem invEquivTrivFinFun_apply_eq
 /--
 [map_normImage_trivFinFun](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 private theorem map_normImage_trivFinFun_eq
   {k : Type u}
   [CommRing k]
@@ -990,7 +977,6 @@ private theorem map_normImage_trivFinFun_eq
 /--
 [range_smul_id_eq_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean)
 -/
-@[path]
 private theorem range_smul_id_eq_pi_eq
   {k : Type u}
   [CommRing k]

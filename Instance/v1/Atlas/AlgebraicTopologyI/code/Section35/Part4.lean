@@ -15,10 +15,10 @@ public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section35.Part5
 open Set
-open CategoryTheory CategoryTheory.Limits SingularCohomology in
 
 
 public section
+open CategoryTheory CategoryTheory.Limits SingularCohomology
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section35.lean -/
 /-

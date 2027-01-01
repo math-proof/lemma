@@ -1,5 +1,6 @@
 import Lemma.Tensor.EqSquareDet_1.of.DotT.eq.Eye
 import Lemma.Tensor.EqAbs_1.of.EqSquare_1
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

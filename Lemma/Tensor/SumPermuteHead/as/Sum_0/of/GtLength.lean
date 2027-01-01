@@ -36,7 +36,7 @@ private lemma main
         have h_t := t.isLt
         simp [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength h_d1] at h_t
         rw [GetAppend.eq.Get.of.GtLength (by simpa)] at h_t
-        rw [GetTake.eq.Get.of.GtLengthTake (by simpa)] at h_t
+        rw [GetTake.eq.Get.Lt_LengthTake (by simpa)] at h_t
         rw [GetSum.eq.Cast_SumGet.of.GtGet_0.Gt_0.GtLength.fin]
         ·
           simp
@@ -74,7 +74,7 @@ private lemma main
         ·
           simp
           rw [GetAppend.eq.Get.of.GtLength (by simpa)]
-          rwa [GetTake.eq.Get.of.GtLengthTake (by simpa)]
+          rwa [GetTake.eq.Get.Lt_LengthTake (by simpa)]
 
 @[path]
 private lemma ndarray
@@ -106,7 +106,7 @@ private lemma ndarray
         have h_t := t.isLt
         simp [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength h_d1] at h_t
         rw [GetAppend.eq.Get.of.GtLength (by simpa)] at h_t
-        rw [GetTake.eq.Get.of.GtLengthTake (by simpa)] at h_t
+        rw [GetTake.eq.Get.Lt_LengthTake (by simpa)] at h_t
         have h_shape :
           (((s₀ :: s).take (d + 1 + 1)).rotate 1 ++ (s₀ :: s).drop (d + 1 + 1)).eraseIdx (d + 1) =
             (s₀ :: s).eraseIdx 0 := by

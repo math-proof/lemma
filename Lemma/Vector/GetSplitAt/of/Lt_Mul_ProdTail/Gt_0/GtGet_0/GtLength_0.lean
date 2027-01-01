@@ -1,8 +1,8 @@
 import Lemma.List.ProdTake_1.eq.Get_0.GtLength_0
 import Lemma.List.DivAddMul_Mul_ProdTail.lt.ProdTake.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0
-import Lemma.List.ModAddMulProdTail.lt.ProdDrop.of.Lt_Mul_ProdTail.GtGet_0.GtLength_0
+import Lemma.List.ModAddMul_Mul_ProdTail.lt.ProdDrop.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0
 import Lemma.List.Div_Mul_ProdDrop.lt.ProdTakeDrop_1Sub.Lt_Mul_ProdTail.Gt_0
-import Lemma.List.ModProdDrop.lt.ProdDropDrop_1.of.Lt_Mul_ProdTail.GtVal_0
+import Lemma.List.Mod_ProdDrop.lt.ProdDropDrop_1Sub.Lt_Mul_ProdTail.Gt_0
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop
 import Lemma.Vector.Get.of.Eq.Lt
 import Lemma.Nat.DivDiv.eq.Div_Mul
@@ -29,10 +29,10 @@ private lemma main
   (v : List.Vector α s.prod) :
 -- imply
   have := DivAddMul_Mul_ProdTail.lt.ProdTake.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0 h_s h_i h_t d
-  have := ModAddMulProdTail.lt.ProdDrop.of.Lt_Mul_ProdTail.GtGet_0.GtLength_0 h_s h_i h_t d
+  have := ModAddMul_Mul_ProdTail.lt.ProdDrop.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0 h_s h_i h_t d
   have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   have := Div_Mul_ProdDrop.lt.ProdTakeDrop_1Sub.Lt_Mul_ProdTail.Gt_0 h_d h_t
-  have := ModProdDrop.lt.ProdDropDrop_1.of.Lt_Mul_ProdTail.GtVal_0 h_d h_t
+  have := Mod_ProdDrop.lt.ProdDropDrop_1Sub.Lt_Mul_ProdTail.Gt_0 h_d h_t
   (v.splitAt d)[(i * (n * s.tail.prod) + t) / (n * (s.drop d).prod)][(i * (n * s.tail.prod) + t) % (s.drop d).prod] = ((v.splitAt 1)[i].splitAt (d - 1))[t / (n * (s.drop d).prod)][t % (s.drop d).prod] := by
 -- proof
   intro h_it h_mod_it h_i' h_t' h_mod_t
@@ -81,10 +81,10 @@ private lemma Fun
   (v : Fin s.prod → α) :
 -- imply
   have := DivAddMul_Mul_ProdTail.lt.ProdTake.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0 h_s h_i h_t d
-  have := ModAddMulProdTail.lt.ProdDrop.of.Lt_Mul_ProdTail.GtGet_0.GtLength_0 h_s h_i h_t d
+  have := ModAddMul_Mul_ProdTail.lt.ProdDrop.Lt_Mul_ProdTail.Lt_Get_0.GtLength_0 h_s h_i h_t d
   have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.GtLength_0 h_s]
   have := Div_Mul_ProdDrop.lt.ProdTakeDrop_1Sub.Lt_Mul_ProdTail.Gt_0 h_d h_t
-  have := ModProdDrop.lt.ProdDropDrop_1.of.Lt_Mul_ProdTail.GtVal_0 h_d h_t
+  have := Mod_ProdDrop.lt.ProdDropDrop_1Sub.Lt_Mul_ProdTail.Gt_0 h_d h_t
   (v.splitAt d)[(i * (n * s.tail.prod) + t) / (n * (s.drop d).prod)][(i * (n * s.tail.prod) + t) % (s.drop d).prod] = ((v.splitAt 1)[i].splitAt (d - 1))[t / (n * (s.drop d).prod)][t % (s.drop d).prod] := by
 -- proof
   intro h_it h_mod_it h_i' h_t' h_mod_t

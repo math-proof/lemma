@@ -269,7 +269,8 @@ public import Theorem.v1.Atlas.NumberTheoryI.code.ResidueFieldHelper
 public import Theorem.v1.Atlas.NumberTheoryI.code.RootOfUnityMonogenicity
 public import Instance.v1.Atlas.NumberTheoryI.code.ScalingStep
 public import Def.v1.Atlas.NumberTheoryI.code.StieltjesIntegral.Part2
-public import Instance.v1.Atlas.NumberTheoryI.code.TateCohomology.Part4
+public import Instance.Finite.TateH0TrivialInt_FunctionFin
+public import Instance.Finite.TateMinus1TrivialInt_FunctionFin
 public import Def.v1.Atlas.NumberTheoryI.code.Theorem2220
 public import Def.v1.Atlas.NumberTheoryI.code.ThetaFunction
 public import Theorem.v1.Atlas.NumberTheoryI.code.Thm1023

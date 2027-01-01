@@ -31,7 +31,7 @@ public theorem relax
   exact le_trans h₀ h₁.le
 
 
-public theorem Nat.Le.of.Le.Lt.subst
+public theorem Real.Le_AddMul.Ge_0.Lt.Le_AddMul
   {t x y b k : ℝ}
 -- given
   (hk : k ≥ 0)

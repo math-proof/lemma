@@ -1,7 +1,9 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
-import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
+import Lemma.List.MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
+import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetGetSlice.eq.Get.of.GtGet.GtLength
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
@@ -23,7 +25,7 @@ private lemma main
   simp [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
   have h_length_slice : (⟨↑↑i, ↑(s.take (↑d + 1)).prod, ↑s[d]⟩ : Slice).length (s.take (↑d + 1)).prod * (s.drop (↑d + 1)).prod = (s.eraseIdx ↑d).prod := by
     simp
-    rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+    rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength]
     grind
   apply EqCast.of.SEq.Eq h_length_slice
   apply SEq.of.All_EqGetS.Eq.fin h_length_slice
@@ -62,7 +64,7 @@ private lemma ndarray
   have h_length_slice : (⟨i.val, (s.take (d.val + 1)).prod, s[d]⟩ : Slice).length
     (s.take (d.val + 1)).prod * (s.drop (d.val + 1)).prod = (s.eraseIdx d).prod := by
     simp
-    rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+    rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength]
     grind
   have hcast {m n : ℕ} (h : m = n) (j : Fin n) :
     cast (congrArg (fun k => Fin k → α) h) (fun _ => a) j = a := by
@@ -72,4 +74,4 @@ private lemma ndarray
 
 
 -- created on 2025-12-01
--- updated on 2026-12-15
+-- updated on 2027-01-01

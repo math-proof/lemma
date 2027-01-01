@@ -1,6 +1,6 @@
 module
 public import Lemma.Nat.Ne.of.Gt
-public import Lemma.List.Ne_Nil.of.NeLength_0
+public import Lemma.List.Ne.NeLength_0
 open List Nat
 
 
@@ -25,7 +25,7 @@ private lemma main
     simp at h
     contradiction
   ·
-    apply Ne_Nil.of.NeLength_0
+    apply Ne.NeLength_0
     exact Ne.of.Gt h
 
 

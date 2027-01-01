@@ -7,7 +7,7 @@ open Polynomial IsLocalRing IntermediateField
 
 public section
 
-private noncomputable def adjoinRootLiftHom
+noncomputable def adjoinRootLiftHom
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (g : A[X]) (α : B) (h : Polynomial.aeval α g = 0) : AdjoinRoot g →ₐ[A] B :=
   AdjoinRoot.liftAlgHom g (Algebra.ofId A B) α (by
@@ -1202,7 +1202,6 @@ theorem residueFieldFunctor_full_faithfulness
     have : ψ (AdjoinRoot.root g) = b₀ := by
       simpa [ψ, adjoinRootLiftHom]
     rw [this, hb₀_res]
-end ResidueFieldFunctorFullFaithfulness
 section ResidueFieldFunctorEssentialSurjectivity
 variable {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [HenselianLocalRing A]

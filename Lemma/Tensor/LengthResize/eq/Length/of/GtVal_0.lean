@@ -1,4 +1,4 @@
-import Lemma.List.GetSet.eq.Get.of.Ne.GtLength
+import Lemma.List.GetSet.eq.Get.Ne.GtLength
 import Instance.Data.Tensor.Tensor
 open List Tensor
 
@@ -17,7 +17,7 @@ private lemma main
   repeat rw [Length.eq.Get_0.of.GtLength_0]
   ·
     have h_ne : i.val ≠ 0 := Nat.ne_of_gt h_i
-    rw [GetSet.eq.Get.of.Ne.GtLength (by grind) h_ne]
+    rw [GetSet.eq.Get.Ne.GtLength (by grind) h_ne]
   ·
     grind
 

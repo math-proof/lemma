@@ -35,9 +35,9 @@ namespace AbsoluteValue
 
 variable {K : Type*} [Field K]
 
-def Place := Quotient (nontrivialAbsValSetoid K)
+def Place := Quotient (nontrivialAbsValSetoid (K := K))
 
-end Place
+end AbsoluteValue
 
 section PlaceExtension
 

@@ -1,5 +1,5 @@
 import Lemma.Nat.EqMin.of.Le
-import Lemma.List.Prod.eq.MulGet_0ProdTail.GtLength_0
+import Lemma.List.Prod.eq.Mul_ProdTail.of.GtLength_0
 import Lemma.Nat.Le_SubMulS.of.Lt
 open List Nat
 
@@ -17,8 +17,9 @@ private lemma main
   ·
     simp
   ·
-    rw [Prod.eq.MulGet_0ProdTail.GtLength_0 h_s]
+    rw [Prod.eq.Mul_ProdTail.of.GtLength_0 h_s]
     apply Le_SubMulS.of.Lt h_i
 
 
 -- created on 2025-07-11
+-- updated on 2027-01-01

@@ -1,4 +1,4 @@
-import Lemma.List.Prod.eq.MulGet_0ProdTail.GtLength_0
+import Lemma.List.Prod.eq.Mul_ProdTail.of.GtLength_0
 open List Nat
 
 
@@ -11,8 +11,8 @@ private lemma main
 -- imply
   s.prod = s.tail.prod * s[0] := by
 -- proof
-  simpa [mul_comm] using Prod.eq.MulGet_0ProdTail.GtLength_0 h
+  simpa [mul_comm] using Prod.eq.Mul_ProdTail.of.GtLength_0 h
 
 
 -- created on 2025-10-20
--- updated on 2026-12-04
+-- updated on 2027-01-01

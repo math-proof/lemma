@@ -2,6 +2,7 @@ import Lemma.Nat.Delta.eq.Ite
 import Lemma.Tensor.Dot.eq.Stack_Sum_MulGetS
 import Lemma.Tensor.GetEye.eq.Delta
 import Lemma.Tensor.Mul
+import Def.Tensor.Tensor.Nat
 open Bool Nat Tensor Vector
 set_option maxHeartbeats 500000
 

@@ -4,6 +4,8 @@ public import Mathlib
 public import Instance.ModularForm_KatzLevelOne
 public import Instance.ModularCurve_KatzLevelP
 public import Structure.ModularCurve_KatzLevelP
+public import Def.ModularCurve_KatzLevelP
+import all Structure.ModularCurve_KatzLevelP
 
 public noncomputable section
 

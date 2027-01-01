@@ -1,5 +1,5 @@
 import Lemma.List.EqGetCons
-import Lemma.List.GetTail.eq.Get_Add_1.of.GtLengthTail
+import Lemma.List.GetTail.eq.Get_Add_1.Lt_LengthTail
 import Lemma.List.EraseIdx.eq.Cons_EraseIdxTail.of.GtLength_0
 import Lemma.Tensor.Cast_SumStack.eq.SumStack_Cast.of.Eq
 import Lemma.Tensor.EqGetStack.of.Lt
@@ -117,14 +117,14 @@ private lemma ndarray_sum_get_select
       ⟨t.val, by simpa only [LengthSelect.eq.Get_0.of.GtGet.GtLength.Gt_0.ndarray (by omega) h k.isLt X] using t.isLt⟩).sum 0) ≃
     (([k : s[i + 1]]
       (X.get ⟨t.val, by simpa only [Length.eq.Get_0.of.GtLength_0.ndarray (by grind) X] using t.isLt⟩).select
-        ⟨i, h_tail⟩ ⟨k.val, by simp [GetTail.eq.Get_Add_1.of.GtLengthTail h_tail]⟩).sum 0) := by
+        ⟨i, h_tail⟩ ⟨k.val, by simp [GetTail.eq.Get_Add_1.Lt_LengthTail h_tail]⟩).sum 0) := by
 -- proof
   let A : Fin s[i + 1] → NDArray α (s.eraseIdx (i + 1)).tail :=
     fun k => (X.select ⟨i + 1, h⟩ ⟨k.val, k.isLt⟩).get
       ⟨t.val, by simpa only [LengthSelect.eq.Get_0.of.GtGet.GtLength.Gt_0.ndarray (by omega) h k.isLt X] using t.isLt⟩
   let B : Fin s[i + 1] → NDArray α (s.tail.eraseIdx i) :=
     fun k => (X.get ⟨t.val, by simpa only [Length.eq.Get_0.of.GtLength_0.ndarray (by grind) X] using t.isLt⟩).select
-      ⟨i, h_tail⟩ ⟨k.val, by simp [GetTail.eq.Get_Add_1.of.GtLengthTail h_tail]⟩
+      ⟨i, h_tail⟩ ⟨k.val, by simp [GetTail.eq.Get_Add_1.Lt_LengthTail h_tail]⟩
   apply SEqSumSStack.of.All_SEq.Eq.Eq.ndarray (X := A) (Y := B)
     (EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (Lt_Sub.of.LtAdd h)).symm
     rfl
@@ -205,7 +205,7 @@ private lemma ndarray
         ·
           simp
         ·
-          simp [GetTail.eq.Get_Add_1.of.GtLengthTail h_lt_length_tail]
+          simp [GetTail.eq.Get_Add_1.Lt_LengthTail h_lt_length_tail]
         ·
           intro t
           rfl

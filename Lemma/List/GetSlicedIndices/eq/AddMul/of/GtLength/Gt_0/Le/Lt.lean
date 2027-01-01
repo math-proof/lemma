@@ -1,6 +1,6 @@
-import Lemma.List.GetSlicedIndices.eq.AddMul.of.Lt.LeSubAddMul.Lt_SubAddMul
+import Lemma.Fin.GetSlicedIndices.eq.AddMul.Lt.LeSubAddMul.Lt_SubAddMul
 import Lemma.Nat.MulToNatCeilDivSub.in.Ico
-open List Nat Slice
+open List Nat Slice Fin
 
 
 @[path, comm]
@@ -22,7 +22,7 @@ private lemma main
   have h_stop_eq : stop = n * step + start - r := by grind
   rw [h_stop_eq] at h_start
   rw [h_stop_eq] at h_stop
-  have := GetSlicedIndices.eq.AddMul.of.Lt.LeSubAddMul.Lt_SubAddMul (j := start) (d := step) (N := N) (n := n) (i := i) (j' := ⟨r, by grind⟩) h_start h_stop h_i
+  have := GetSlicedIndices.eq.AddMul.Lt.LeSubAddMul.Lt_SubAddMul (j := start) (d := step) (N := N) (n := n) (i := i) (j' := ⟨r, by grind⟩) h_start h_stop h_i
   grind
 
 

@@ -47,4 +47,19 @@ structure PreRat where
   denominator : ℤ
   nonzero : denominator ≠ 0
 
+instance PreRat.instSetoid : Setoid PreRat where
+  r a b := a.numerator * b.denominator = b.numerator * a.denominator
+  iseqv := ⟨
+    fun a => rfl,
+    fun h => h.symm,
+    fun {a b c} h h' => by
+      apply mul_left_cancel₀ b.nonzero
+      calc
+        b.denominator * (a.numerator * c.denominator) =
+            (a.numerator * b.denominator) * c.denominator := by ring
+        _ = (b.numerator * a.denominator) * c.denominator := by rw [h]
+        _ = (b.numerator * c.denominator) * a.denominator := by ring
+        _ = (c.numerator * b.denominator) * a.denominator := by rw [h']
+        _ = b.denominator * (c.numerator * a.denominator) := by ring⟩
+
 end Section_4_2

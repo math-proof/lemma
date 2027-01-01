@@ -21,7 +21,7 @@ private lemma main
   ·
     rw [GetAppend.eq.Get.of.GtLength]
     ·
-      rw [GetTake.eq.Get.of.GtLengthTake]
+      rw [GetTake.eq.Get.Lt_LengthTake]
     ·
       simpa using h
   ·
@@ -40,7 +40,7 @@ private lemma ndarray
   ·
     rw [GetAppend.eq.Get.of.GtLength]
     ·
-      rw [GetTake.eq.Get.of.GtLengthTake]
+      rw [GetTake.eq.Get.Lt_LengthTake]
     ·
       simpa using h
   ·

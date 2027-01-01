@@ -1,6 +1,7 @@
 import Lemma.Tensor.GetEye.eq.Delta
 import Lemma.Tensor.GetMul.eq.MulGetS
 import Lemma.Tensor.Mul
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

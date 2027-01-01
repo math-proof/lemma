@@ -11,9 +11,7 @@ private lemma main
 -- imply
   ¬a ≥ b := by
 -- proof
-  let ⟨_, h⟩ := Le.NotGe.of.Lt h
-  intro h
-  contradiction
+  exact (Lt.is.Le.NotGe.mp h).2
 
 
 -- created on 2025-03-21

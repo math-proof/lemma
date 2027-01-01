@@ -2,6 +2,7 @@ import Lemma.Tensor.EqMul0_0
 import Lemma.Tensor.EqMul1
 import Lemma.Tensor.GetDot.eq.Sum_MulGetS
 import Lemma.Tensor.GetEye.eq.Delta
+import Def.Tensor.Tensor.Nat
 open Nat Tensor
 set_option maxHeartbeats 500000
 

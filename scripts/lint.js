@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+/**
+ * lint.js relies on [the Lean parser](../server/parser/lean.js) to interpret
+ * Lean source and preserve source locations. Detected parser failures stop
+ * linting. Report them to @parser with the source and error message.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

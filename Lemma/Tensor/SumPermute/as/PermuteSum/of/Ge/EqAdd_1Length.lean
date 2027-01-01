@@ -3,8 +3,8 @@ import Lemma.List.AppendTakeS.eq.Take.Ge
 import Lemma.List.EraseIdxAppend.eq.Append_EraseIdx.of.LeLength
 import Lemma.List.TailRotate.eq.Take.of.EqLength_Add_1
 import Lemma.List.EraseIdxRotate.eq.AppendEraseIdxDrop.of.GtLength_Add
-import Lemma.List.GetRotate.eq.Ite.of.GeLength.GtLength
-import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
+import Lemma.List.GetRotate.eq.IteLt_SubLength.GeLength.GtLength
+import Lemma.List.MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength
 import Lemma.List.Prod.eq.MulProdEraseIdx.of.GtLength
 import Lemma.List.ProdDrop.eq.Get.EqLength_Add_1
 import Lemma.List.ProdDrop.eq.MulProdS
@@ -520,7 +520,7 @@ private lemma ndarray_len_eq
     rwa [show 1 + d = d + 1 by omega] at this
   have h_get : (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))[↑i - d]'(by simp; omega) = s[i] := by
     rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength (by simp; omega)]
-    rw [GetRotate.eq.Ite.of.GeLength.GtLength (by simp; omega) (by simp; omega)]
+    rw [GetRotate.eq.IteLt_SubLength.GeLength.GtLength (by simp; omega) (by simp; omega)]
     simp_all
     split_ifs with h_lt
     ·
@@ -534,7 +534,7 @@ private lemma ndarray_len_eq
   have h_length_slice := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength (s := (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))) (d := ↑i - d) (i := t) (by simp; omega) (by simpa [h_get] using h_t)
   simp at h_length_slice
   simp
-  rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+  rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength]
   rw [h_length_slice]
   simp_all
   exact h_t
@@ -585,7 +585,7 @@ private lemma ndarray_data_eq
     rwa [show 1 + d = d + 1 by omega] at this
   have h_get : (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))[↑i - d]'(by simp; omega) = s[i] := by
     rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength (by simp; omega)]
-    rw [GetRotate.eq.Ite.of.GeLength.GtLength (by simp; omega) (by simp; omega)]
+    rw [GetRotate.eq.IteLt_SubLength.GeLength.GtLength (by simp; omega) (by simp; omega)]
     simp_all
     split_ifs with h_lt
     ·
@@ -617,7 +617,7 @@ private lemma ndarray_data_eq
   rw [h_lenq] at h_q
   rw [h_length_slice, h_eraseIdx] at h_k
   have h_ltR : (k : ℕ) < (⟨t, (s.take (↑i + 1)).prod, s[i]⟩ : Slice).length (s.take (↑i + 1)).prod * (s.drop (↑i + 1)).prod := by
-    simpa [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength _ h_t]
+    simpa [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength _ h_t]
   let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_ltR
   let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
   have h_sub_min_eq : (d + 1) ⊓ s.length - 1 = d := by omega
@@ -686,7 +686,7 @@ private lemma main
         exact this
       have h_get : (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))[↑i - d]'(by simp; omega) = s[i] := by
         rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength (by simp; omega)]
-        rw [GetRotate.eq.Ite.of.GeLength.GtLength (by simp; omega) (by simp; omega)]
+        rw [GetRotate.eq.IteLt_SubLength.GeLength.GtLength (by simp; omega) (by simp; omega)]
         simp_all
         split_ifs with h_lt
         ·
@@ -716,7 +716,7 @@ private lemma main
             simp_all
           ·
             simp [List.Vector.length]
-            rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+            rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength]
             simp_all
           ·
             apply SEq.of.All_EqGetS.Eq.fin
@@ -733,7 +733,7 @@ private lemma main
               rw [this] at h_q
               rw [h_length_slice, h_eraseIdx] at h_k
               have h_lt : k < (⟨t, (X.data.splitAt (i + 1)).length, s[i.val]⟩ : Slice).length (s.take (i + 1)).prod * (s.drop (↑i + 1)).prod := by
-                simpa [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength _ h_t]
+                simpa [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength _ h_t]
               let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               have h_q' := q'.isLt
               simp [List.Vector.length] at h_q'
@@ -768,7 +768,7 @@ private lemma main
                 apply AddMul.lt.Mul.of.Lt.Lt h_q h_t)
             ·
               simp [List.Vector.length]
-              rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+              rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength]
               rw [h_length_slice]
               simp_all
               exact h_t
@@ -824,7 +824,7 @@ private lemma ndarray
         rwa [show 1 + d = d + 1 by omega] at this
       have h_get : (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))[↑i - d]'(by simp; omega) = s[i] := by
         rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength (by simp; omega)]
-        rw [GetRotate.eq.Ite.of.GeLength.GtLength (by simp; omega) (by simp; omega)]
+        rw [GetRotate.eq.IteLt_SubLength.GeLength.GtLength (by simp; omega) (by simp; omega)]
         simp_all
         split_ifs with h_lt
         ·
@@ -865,7 +865,7 @@ private lemma ndarray
             simp_all
           ·
             simp
-            rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+            rw [MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength]
             simp_all
           ·
             exact ndarray_data_eq X h h_d h_i h_t

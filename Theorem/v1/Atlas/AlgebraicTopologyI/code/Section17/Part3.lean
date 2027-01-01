@@ -7,6 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.ZMod.QuotientGroup
+import all Def.v1.Atlas.AlgebraicTopologyI.code.Section17.Part5
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section17.Part5
 
 

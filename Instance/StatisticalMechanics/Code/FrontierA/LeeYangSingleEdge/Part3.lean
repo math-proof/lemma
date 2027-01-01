@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.LeeYangDisjointUnion
 public import Def.StatisticalMechanics.Code.FrontierA.LeeYangSingleEdge.Part4
+public import Instance.StatisticalMechanics.Code.FrontierA.LeeYangSingleEdge
 open scoped BigOperators
 open Finset Polynomial
 
@@ -20,15 +21,16 @@ namespace StatMech.FrontierA
 open StatMech.Ising StatMech.FrontierB
 
 
-instance finiteMatchingDecidableAdj : (n : ℕ) →
+noncomputable instance finiteMatchingDecidableAdj : (n : ℕ) →
     DecidableRel (finiteMatching n).Adj
   | 0 => by
+      classical
       simp only [finiteMatching]
       infer_instance
   | n + 1 => by
+      classical
       simp only [finiteMatching]
-      letI : DecidableRel (finiteMatching n).Adj := finiteMatchingDecidableAdj n
-      infer_instance
+      exact Classical.decRel _
 
 
 end StatMech.FrontierA

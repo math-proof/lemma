@@ -1,5 +1,5 @@
 import Lemma.List.EqGetCons
-import Lemma.List.GetTail.eq.Get_Add_1.of.GtLengthTail
+import Lemma.List.GetTail.eq.Get_Add_1.Lt_LengthTail
 import Lemma.List.EraseIdx.eq.Cons_EraseIdxTail.of.GtLength_0
 import Lemma.Tensor.Cast_Sum.eq.Sum_Cast.of.Eq
 import Lemma.Tensor.EqGetStack.of.Lt
@@ -61,7 +61,7 @@ private lemma main
           ·
             intro l
             apply SelectGet.as.GetSelect.of.GtGet_0.GtGet_Add_1.LtAdd_1Length h
-              (by simpa [GetTail.eq.Get_Add_1.of.GtLengthTail h_lt_length_tail] using l.isLt)
+              (by simpa [GetTail.eq.Get_Add_1.Lt_LengthTail h_lt_length_tail] using l.isLt)
               h_t
           ·
             simp
@@ -101,7 +101,7 @@ private lemma ndarray_sum_get_select
       ⟨i, h_tail⟩ k
   apply SEqSumS.of.All_SEq.Eq.Eq.ndarray (X := A) (Y := B)
     (EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1 (Lt_Sub.of.LtAdd h)).symm
-    (GetTail.eq.Get_Add_1.of.GtLengthTail h_tail).symm
+    (GetTail.eq.Get_Add_1.Lt_LengthTail h_tail).symm
   intro k
   exact GetSelect.as.SelectGet.of.GtGet_0.GtGet_Add_1.LtAdd_1Length.ndarray
     (d := i) (i := k.val) (h_d := h) (h_i := k.isLt) (h_j := t.isLt) (X := X)

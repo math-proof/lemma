@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+import all Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
+public import Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.Faces
 public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeConvexity.Part3
@@ -17,7 +19,6 @@ namespace AffineCoxeterFaces
 /--
 [zero_not_mem_affineHyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/Faces.lean)
 -/
-@[path]
 private theorem zero_not_mem_affineHyperplane
   [DecidableEq B]
   [Fintype B]
@@ -41,7 +42,6 @@ namespace AffineCoxeterFaces
 /--
 [ne_zero_of_mem_affineHyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/Faces.lean)
 -/
-@[path]
 private theorem ne_zero_of_mem_affineHyperplane
   [DecidableEq B]
   [Fintype B]
@@ -65,7 +65,6 @@ namespace AffineCoxeterFaces
 /--
 [mem_titsCone_sdiff_zero_of_mem_E](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/Faces.lean)
 -/
-@[path]
 private theorem mem_titsCone_sdiff_zero_of_mem_E
   [DecidableEq B]
   [Fintype B]

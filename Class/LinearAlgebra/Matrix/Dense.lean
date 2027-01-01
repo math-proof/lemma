@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Instance.Data.Tensor.Tensor
-public import Def.LinearAlgebra.Matrix.Dense
+public import Def.Tensor.Matrix_Fin_Tensor
 public section
 open scoped Matrix
 

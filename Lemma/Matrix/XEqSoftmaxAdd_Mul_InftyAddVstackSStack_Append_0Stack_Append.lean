@@ -267,6 +267,15 @@ private lemma main
       rw [hstart, hstop]
     rw [hs]
   have hnew := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (n := n) (l := l - 1) (u := u - 1) A
+  have hbr :
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
+      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞) := by
+    ext i j
+    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
+      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) i j * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  rw [hbr]
   refine (hnew i j).trans (XEq.of.Eq ?_)
   apply congrArg Hyperreal.ofReal
   have hband := BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append (l := l) (u := u) A.exp
@@ -491,6 +500,15 @@ private lemma tf
       rw [hstart, hstop]
     rw [hs]
   have hnew := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (n := n) (l := l - 1) (u := u - 1) A
+  have hbr :
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
+      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞) := by
+    ext i j
+    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
+      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) i j * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  rw [hbr]
   refine (hnew i j).trans (XEq.of.Eq ?_)
   apply congrArg Hyperreal.ofReal
   have hband := BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append.tf (l := l) (u := u) A.exp
@@ -771,7 +789,7 @@ private lemma logsumexp
     (h1 : l ⊓ n - 1 ≤ r.val + k.val) (h2 : r.val + k.val < n + (l ⊓ n - 1)) :
     Exp.exp (z r k) = ↑(R r k) := by
     let c := A[r, (r + 1 - l : ℕ): n ⊓ (r + u)].exp.sum
-    have hc : 0 < c := Matrix.Lt0SumExpGet (l := l) (u := u) A r
+    have hc : 0 < c := A.Lt0SumExpGet (l := l) (u := u) r
     change Hyperreal.exp (P r k - ↑(Real.log c)) = ↑(zB r k / c)
     obtain ⟨hP, hB⟩ := hp r k h1 h2
     rw [hP, hB, ← Hyperreal.coe_sub]
@@ -1039,4 +1057,4 @@ private lemma logsumexp_tf
 
 
 -- created on 2022-01-02
--- updated on 2026-12-23
+-- updated on 2027-01-01

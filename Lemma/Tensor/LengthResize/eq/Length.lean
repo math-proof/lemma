@@ -1,4 +1,4 @@
-import Lemma.List.GetSet.eq.Get.of.Ne.GtLength
+import Lemma.List.GetSet.eq.Get.Ne.GtLength
 import Instance.Data.Tensor.Tensor
 open List Tensor
 
@@ -18,7 +18,7 @@ private lemma main
     if h_i : i = ⟨0, by grind⟩ then
       simp [h_i]
     else
-      rw [GetSet.eq.Get.of.Ne.GtLength (by grind)]
+      rw [GetSet.eq.Get.Ne.GtLength (by grind)]
       grind
   ·
     grind

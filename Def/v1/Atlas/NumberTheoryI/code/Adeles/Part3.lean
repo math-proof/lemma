@@ -51,31 +51,24 @@ noncomputable def tensorCompletionToFiberProd
     (v : InfinitePlace K) :
     L ⊗[K] v.Completion →+*
       ((w : { w : InfinitePlace L // w.comap (algebraMap K L) = v }) → w.val.Completion) := by
-  apply Pi.ringHom
+  apply RingHom.pi
   intro ⟨w, hw⟩
-  letI : Algebra K w.Completion := Algebra.restrictScalars K L w.Completion
-  haveI : IsScalarTower K L w.Completion := by
-    constructor; intro x y z; change (x • y) • z = x • (y • z); simp [smul_assoc]
-  haveI : w.1.LiesOver v.1 := ⟨by
+  haveI : w.LiesOver v := ⟨by
     have h1 : (w.comap (algebraMap K L)).1 = v.1 := by rw [hw]
     rw [← h1]; rfl⟩
-  haveI itv : IsTopologicalRing (WithAbs v.1) := inferInstance
-  haveI itw : IsTopologicalRing (WithAbs w.1) := inferInstance
-  haveI uv : IsUniformAddGroup (WithAbs v.1) := inferInstance
-  haveI uw : IsUniformAddGroup (WithAbs w.1) := inferInstance
-  have hiso := InfinitePlace.LiesOver.isometry_algebraMap w (v := v)
   let isoHom : v.Completion →+* w.Completion :=
-    @Isometry.mapRingHom _ _ _ _ itv uv _ _ uw itw
-      (algebraMap (WithAbs v.1) (WithAbs w.1)) hiso
+    NumberField.LiesOver.completionMap v w
   let vToW : v.Completion →ₐ[K] w.Completion := {
     toRingHom := isoHom
-    commutes' := by
-      intro r
-      change @Isometry.mapRingHom _ _ _ _ itv uv _ _ uw itw
-        (algebraMap (WithAbs v.1) (WithAbs w.1)) hiso
-        (↑(algebraMap K (WithAbs v.1) r)) = algebraMap K w.Completion r
-      rw [@Isometry.mapRingHom_coe _ _ _ _ itv uv _ _ uw itw _ hiso]
-      congr 1
+    commutes' := fun r => by
+      show isoHom (algebraMap K v.Completion r) = algebraMap K w.Completion r
+      have h : algebraMap K v.Completion r =
+          ((WithAbs.toAbs v.1 r : WithAbs v.1) : v.Completion) := rfl
+      rw [h, NumberField.LiesOver.completionMap_coe]
+      apply NumberField.InfinitePlace.Completion.ext
+      rw [NumberField.InfinitePlace.Completion.algebraMap_toCompletion,
+        UniformSpace.Completion.algebraMap_def]
+      simp [WithAbs.algebraMap_left_apply, WithAbs.algebraMap_right_apply]
   }
   let lToW : L →ₐ[K] w.Completion := {
     toRingHom := algebraMap L w.Completion

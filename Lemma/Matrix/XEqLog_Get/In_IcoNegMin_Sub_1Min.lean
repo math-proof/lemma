@@ -168,10 +168,20 @@ private lemma main
     simp only [HDiv.hDiv, Transpose.transpose, Function.transpose]
     rw [band_keep (l := l) (u := u) A.exp h₂]
     simp only [Matrix.exp, Exp.exp]
-    rw [hslice, Real.exp_sub, Real.exp_log (Matrix.Lt0SumExpGet (l := l) (u := u) A i)]
+    rw [hslice, Real.exp_sub, Real.exp_log (A.Lt0SumExpGet (l := l) (u := u) i)]
     simp only [HDiv.hDiv]
+  have hX := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := l - 1) (u := u - 1) A i j
+  have hbr :
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
+      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞) := by
+    ext i j
+    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
+      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) i j * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  rw [← hbr] at hX
   have hlog := XEqCoeLog.of.XEqCoe.Ne_0 (Real.exp_ne_zero _)
-    ((XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := l - 1) (u := u - 1) A i j).trans
+    ((hX).trans
       (XEq.of.Eq (congrArg Hyperreal.ofReal hr)))
   have hval : z' i q = A i j - A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log := by
     let B : ℝ ^ (n × l ⊓ n + u ⊓ n - 1) :=
@@ -187,9 +197,9 @@ private lemma main
     have hz' : z' = B - (([t < n]
         (A[t, (t + 1 - l : ℕ): n ⊓ (t + u)].exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ := rfl
     let I (M : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) : ℝ ^ (n × n) :=
-      [r < n] [c < n]
-        if hb : (c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ)) then
-          M[r][l ⊓ n + (c : ℕ) - (r : ℕ) - 1]'(by simp only [Set.mem_Ioo] at hb; grind)
+      [i < n] [j < n]
+        if hb : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + (u : ℤ)) then
+          M[i][l ⊓ n + (j : ℕ) - (i : ℕ) - 1]'(by simp only [Set.mem_Ioo] at hb; grind)
         else 0
     have hIB : I B i j = B i q := by
       dsimp only [I]
@@ -317,4 +327,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2026-12-25
+-- updated on 2027-01-01

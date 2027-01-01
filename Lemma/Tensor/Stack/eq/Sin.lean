@@ -1,6 +1,8 @@
-import Def.Data.Tensor.Sin
+import Def.Tensor.Tensor.Function
+import Class.Analysis.SpecialFunctions.Trigonometric
 import Lemma.Tensor.Eq_Stack
 import Lemma.Tensor.MapStack.eq.Stack_Map
+import Def.Tensor.Tensor
 open Tensor
 
 

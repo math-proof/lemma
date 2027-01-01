@@ -1,4 +1,4 @@
-import Lemma.List.GetRotate.eq.Ite.of.GeLength.GtLength
+import Lemma.List.GetRotate.eq.IteLt_SubLength.GeLength.GtLength
 open List
 
 
@@ -12,7 +12,7 @@ private lemma main
 -- imply
   (s.rotate (s.length - i))[i - j]'(by grind [List.length_rotate]) = s[s.length - j] := by
 -- proof
-  rw [GetRotate.eq.Ite.of.GeLength.GtLength]
+  rw [GetRotate.eq.IteLt_SubLength.GeLength.GtLength]
   repeat grind [List.length_rotate]
 
 

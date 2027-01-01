@@ -11,7 +11,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2328
 public import Instance.v1.Atlas.NumberTheoryI.code.TateCohomology
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/TateCohomology.lean -/
 /-
@@ -34,7 +34,7 @@ variable {k : Type u} [CommRing k] {G : Type u} [Group G] [Fintype G]
 def normImageInInvariants (A : Rep k G) : Submodule k A.ρ.invariants :=
   Submodule.comap A.ρ.invariants.subtype (LinearMap.range (normMap k G A))
 
-def tateH0 (A : Rep k G) : Type u :=
+abbrev tateH0 (A : Rep k G) : Type u :=
   A.ρ.invariants ⧸ normImageInInvariants A
 
 end TateCohomology

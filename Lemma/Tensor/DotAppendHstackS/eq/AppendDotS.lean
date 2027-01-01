@@ -3,6 +3,7 @@ import Lemma.Tensor.DotAppendS.eq.AddDotS
 import Lemma.Tensor.Dot_Hstack.eq.AppendDotS
 import Lemma.Tensor.EqDot_0'0
 import Lemma.Tensor.EqDot_Eye
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

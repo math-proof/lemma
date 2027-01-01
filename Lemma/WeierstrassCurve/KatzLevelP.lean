@@ -53,9 +53,6 @@ def swap (D : LevelPData A) : LevelPData A :=
 
 variable [CommRing A] [CommRing B]
 
-def map (f : A →+* B) (D : LevelPData A) : LevelPData B :=
-  ⟨f D.xP, f D.yP, f D.xQ, f D.yQ⟩
-
 @[simp] theorem map_xP (f : A →+* B) (D : LevelPData A) : (D.map f).xP = f D.xP := rfl
 @[simp] theorem map_yP (f : A →+* B) (D : LevelPData A) : (D.map f).yP = f D.yP := rfl
 @[simp] theorem map_xQ (f : A →+* B) (D : LevelPData A) : (D.map f).xQ = f D.xQ := rfl
@@ -220,7 +217,7 @@ def SwapInvariant (F : KatzLevelPForm R p k) : Prop :=
     F.toFun W hW D.swap hD.swap = F.toFun W hW D hD
 
 theorem swapInvariant_iff_swap_eq (F : KatzLevelPForm R p k) : F.SwapInvariant ↔ F.swap = F :=
-  ⟨fun h => ext fun _ _ _ W hW D hD => h W hW D hD,
+  ⟨fun h => KatzLevelPForm.ext fun _ _ _ W hW D hD => h W hW D hD,
     fun h A _ _ W hW D hD => by rw [← swap_toFun, h]⟩
 
 theorem DependsOnlyOnSndLine.dependsOnlyOnLines {F : KatzLevelPForm R p k}

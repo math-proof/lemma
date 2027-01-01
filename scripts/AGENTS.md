@@ -12,14 +12,14 @@ This folder owns the algorithmic tools. A script may rewrite files outside `scri
 - `--fix` rewrites the fixable rules in place and stops before compiling. Fixable today: `attr-docstring-spacing`, `binder-nezero-fuse`, `header-spacing`, `paren-redundant-ascription`, `paren-redundant-arith`.
 - Tests: `node --test scripts/lint/*.test.js`.
 
-The check has two passes. `scripts/lint/scan.js` blanks comments and strings and walks the source for layout (indentation, blank lines, bullets, `-- given` / `-- imply` / `-- proof` markers, dates). `scripts/lint/astRules.js` uses the lean.js tree when the file parses. A rule that has both forms runs the tree form and skips its text form; if the parse throws, the text form runs. Layout stays on the text, because the reprint drops columns.
+Lint requires the lean.js AST before running any checks. If parsing fails or lint detects a broken AST, stop and report the reproducer to @parser. Keep layout checks on the original source for columns and whitespace.
 
 Rules that read the declaration node instead of scanning the proof character by character:
 
-- `parseSignature` takes binder groups, the conclusion colon, and `:=` from the lemma node. Bracket text still comes from the pairs `prepare` already built. `⦃…⦄`, `.{…}`, and pattern clauses fall back to the character walk.
+- `parseSignature` takes binder groups, the conclusion colon, and `:=` from the lemma node. Bracket text still comes from the pairs `prepare` already built.
 - Binder rules that consume that signature: `binder-order`, `binder-dep-inst`, `binder-grouping`, `binder-combine`, `binder-nezero-fuse`, `binder-auto-bound`, `default-arg-given`, `explicit-above-given`, `inst-under-given`, `implicit-under-given`, `given-inst`, `prop-default-arg`, `given-hyp-index`, `redundant-set-ascription`. `given-unused`, `inst-unused`, and `imply-unused` take the binder list from the node; “is this name used later?” is still a text scan.
 - `binder-combine` folds two binders of the same kind and type. They do not have to be adjacent: `{n d_z : ℕ}` / `{m : Z}` / `{l : ℕ}` becomes `{n d_z l : ℕ}` and `{m : Z}`, unless a binder in between depends on the moved names or the moved binder depends on it.
-- Tactic shape read from the tree, with the text scan as fallback: `tactic-rcases`, `tactic-by-cases`, `by-calc`, `calc-in-brackets`, `from-by`, `by-exact`, `term-mode-exact`, `joint-random-symbol`, `tactic-intro-underscores` (AST-only). `let-fun-binder` rewrites `let x : A → B := fun a => e` to `let x (a : A) : B := e`.
+- Tactic shape read from the tree: `tactic-rcases`, `tactic-by-cases`, `by-calc`, `calc-in-brackets`, `from-by`, `by-exact`, `term-mode-exact`, `joint-random-symbol`, `tactic-intro-underscores` (AST-only). `let-fun-binder` rewrites `let x : A → B := fun a => e` to `let x (a : A) : B := e`.
 - Still text-only, because the tree does not keep the spelling or the columns: `rw-exact`, `hole-question` (`?name` / `?_`), `unicode-type-notation` (`ℝ≥0` / `ℝ≥0∞` / `ℚ≥0` / `ℕ+`), and the `calc` alignment rules.
 
 The rule catalog is `scripts/lint/README.md`.
@@ -34,6 +34,7 @@ The rule catalog is `scripts/lint/README.md`.
 - `node scripts/defMove.js` — move a declaration. `node scripts/regression.js` and `node scripts/lean/regression.js` — JSON / hole-regex and AST / echo regression.
 - `scripts/sql/` is the MySQL schema (`create/`, `insert/`, `select/`). `scripts/deploy.sh` applies `scripts/sql/create/*.sql`. Per-section dumps `scripts/sql/test*` stay local.
 - Offline modules that neither page loads live here too: `scripts/lean/cliInput.js`, `fingerprintPattern.js`, `lemmaFullTextSearch.js`, `parseLeanStub.js`, `readingHtml.js`, `sectionOpenWarnings.js`, and `scripts/parser/lean.open-in.regression.js`.
+- `node scripts/uncIoCheck.js` — the one-command UNC read/write test: runs the WSL-side round trip (read `AGENTS.md`, scratch file `hello` → `world` → read back → delete) and prints the UNC paths a Windows agent pastes into its own Read/Edit tools.
 - `*.test.js` under `scripts/` is the local test suite (gitignored). `node scripts/parser/lean/vecCons.latex.test.js` is one file; `node --test "scripts/parser/**/*.test.js"` runs that tree (a bare directory argument is not discovered on this Node).
 
 For style-only questions, skip `lake build` and `lake env lean`.

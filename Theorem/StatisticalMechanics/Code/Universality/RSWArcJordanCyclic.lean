@@ -1,5 +1,9 @@
 module
 public import Theorem.StatisticalMechanics.Code.Universality.RSWArcJordan.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWArcJordanCyclic
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterArc
+import all Def.StatisticalMechanics.Code.Universality.RSWArcJordan
+import all Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part3
 public import Def.StatisticalMechanics.Code.Universality.RSWArcJordanCyclic
 open Function MeasureTheory Set
 open scoped ENNReal NNReal BigOperators
@@ -57,7 +61,7 @@ theorem rlc_not_contourArcLocalSide_iff_bad_edges_both
         s(f₁, g₁) ≠ s(f₂, g₂) := by
   classical
   simp only [rlc_contourEdgeLocal]
-  rw [RlcContourArcLocalSide]
+  simp only [RlcContourArcLocalSide]
   constructor
   · intro hnot
     push Not at hnot

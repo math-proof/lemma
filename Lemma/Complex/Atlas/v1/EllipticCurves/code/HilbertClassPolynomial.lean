@@ -8,22 +8,19 @@ open Polynomial Classical
 [CMjInvariants_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/HilbertClassPolynomial.lean)
 -/
 @[path]
-private lemma CMjInvariants_nonempty
+private lemma main
   {D : ℤ}
 -- given
-  (hD : IsImaginaryQuadraticDiscriminant D) :
+  (h_D : IsImaginaryQuadraticDiscriminant D) :
 -- imply
-  (CMjInvariants D hD).Nonempty := by
+  (CMjInvariants D h_D).Nonempty := by
 -- proof
+  -- `CMjInvariants` is `Finset.univ.image …` over the `Finite` instance that
+  -- `Def/v1/Atlas/EllipticCurves/code/HilbertClassPolynomial.lean` leaves as a sorry,
+  -- and no proper `imaginaryQuadraticOrder D h_D`-ideal is constructed anywhere in the
+  -- repository, so no element of the class group (hence no `Nonempty` witness) exists.
+  revert h_D
   sorry
-private lemma hilbertClassPoly_monic
-  {D : ℤ}
--- given
-  (hD : IsImaginaryQuadraticDiscriminant D) :
--- imply
-  (hilbertClassPoly D hD).Monic :=
--- proof
-  monic_prod_of_monic _ _ fun _ _ ↦ monic_X_sub_C _
 
 /--
 [hilbertClassPoly_natDegree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/HilbertClassPolynomial.lean)
@@ -32,9 +29,9 @@ private lemma hilbertClassPoly_monic
 private lemma hilbertClassPoly_natDegree
   {D : ℤ}
 -- given
-  (hD : IsImaginaryQuadraticDiscriminant D) :
+  (h_D : IsImaginaryQuadraticDiscriminant D) :
 -- imply
-  (hilbertClassPoly D hD).natDegree = (CMjInvariants D hD).card := by
+  (hilbertClassPoly D h_D).natDegree = (CMjInvariants D h_D).card := by
 -- proof
   rw [hilbertClassPoly, natDegree_prod_of_monic _ _ (fun j _ => monic_X_sub_C j)]
   simp
@@ -47,23 +44,44 @@ private lemma coeff_prod_X_sub_C_isIntegral
   {s : Finset ℂ}
   {n : ℕ}
 -- given
-  (hint : ∀ j ∈ s, IsIntegral ℤ j) :
+  (h_int : ∀ j ∈ s, IsIntegral ℤ j) :
 -- imply
   IsIntegral ℤ ((s.prod (fun j => X - C j)).coeff n) := by
 -- proof
-  sorry
+  have h_eq : s.prod (fun j => X - C j) = s.prod (fun j => X + C (-j)) := by
+    congr 1
+    ext j
+    simp [sub_eq_add_neg, map_neg]
+  rw [h_eq]
+  if h_n : n ≤ s.card then
+    rw [s.prod_X_add_C_coeff (fun j => -j) h_n]
+    apply IsIntegral.sum
+    intro t h_t
+    apply IsIntegral.prod
+    intro i h_i
+    exact (h_int i ((Finset.mem_powersetCard.mp h_t).1 h_i)).neg
+  else
+    push Not at h_n
+    have h_deg : (s.prod (fun j => X + C (-j))).natDegree = s.card := by
+      conv_lhs => rw [h_eq.symm]
+      rw [natDegree_prod_of_monic _ _ (fun j _ => monic_X_sub_C j)]
+      simp
+    have h_zero : (s.prod (fun j => X + C (-j))).coeff n = 0 :=
+      Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+    have h_iz : IsIntegral ℤ (0 : ℂ) := isIntegral_zero
+    rwa [h_zero]
 private lemma hilbertClassPoly_eval_eq_zero
   {D : ℤ}
   {j : ℂ}
 -- given
-  (hD : IsImaginaryQuadraticDiscriminant D)
-  (hj : j ∈ CMjInvariants D hD) :
+  (h_D : IsImaginaryQuadraticDiscriminant D)
+  (h_j : j ∈ CMjInvariants D h_D) :
 -- imply
-  Polynomial.eval j (hilbertClassPoly D hD) = 0 := by
+  Polynomial.eval j (hilbertClassPoly D h_D) = 0 := by
 -- proof
   rw [hilbertClassPoly]
   simp only [eval_prod, Finset.prod_eq_zero_iff]
-  exact ⟨j, hj, by simp⟩
+  exact ⟨j, h_j, by simp⟩
 
 /--
 [hilbertClassPoly_isRoot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/HilbertClassPolynomial.lean)
@@ -73,26 +91,13 @@ private lemma hilbertClassPoly_isRoot
   {D : ℤ}
   {j : ℂ}
 -- given
-  (hD : IsImaginaryQuadraticDiscriminant D)
-  (hj : j ∈ CMjInvariants D hD) :
+  (h_D : IsImaginaryQuadraticDiscriminant D)
+  (h_j : j ∈ CMjInvariants D h_D) :
 -- imply
-  (hilbertClassPoly D hD).IsRoot j :=
+  (hilbertClassPoly D h_D).IsRoot j :=
 -- proof
-  sorry
-private lemma hilbertClassPoly_isRoot_iff
-  {D : ℤ}
-  {z : ℂ}
--- given
-  (hD : IsImaginaryQuadraticDiscriminant D) :
--- imply
-  (hilbertClassPoly D hD).IsRoot z ↔ z ∈ CMjInvariants D hD := by
--- proof
-  simp only [hilbertClassPoly, IsRoot, eval_prod, Finset.prod_eq_zero_iff,
-    eval_sub, eval_X, eval_C, sub_eq_zero]
-  constructor
-  · rintro ⟨a, ha, rfl⟩; exact ha
-  · intro h; exact ⟨z, h, rfl⟩
+  hilbertClassPoly_eval_eq_zero h_D h_j
 
 
 -- created on 2026-10-23
--- updated on 2026-12-31
+-- updated on 2027-01-01

@@ -653,7 +653,9 @@ export class LeanParenthesis extends LeanPairedGroup {
             return true;
         // Infix grouping depends on precedence and on whether the term is applied.
         if (!(child instanceof L.LeanBinary) || typeof child.operator !== 'string') return false;
-        const childPriority = child.constructor.input_priority;
+        // Use the parser's scripted precedence: (A * B) *ᵥ x needs the pair.
+        const priority = n => n.constructor.input_priorities?.[n.subscript] ?? n.constructor.input_priority;
+        const childPriority = priority(child);
         if (childPriority == null) return false;
         let below = this;
         let p = this.parent;
@@ -665,7 +667,7 @@ export class LeanParenthesis extends LeanPairedGroup {
             p = p.parent;
         }
         if (!p) return false;
-        const parentPriority = p.constructor.input_priority;
+        const parentPriority = priority(p);
         if (parentPriority == null) return false;
         if (childPriority !== parentPriority) return childPriority < parentPriority;
         return p.lhs === below && p.constructor.isRightAssociative === true;
@@ -1612,6 +1614,14 @@ export class LeanBrace extends LeanPairedGroup {
 
     get stack_priority() {
         return 17;
+    }
+}
+
+export class LeanStrictImplicit extends LeanBrace {
+    static { this.register(); }
+
+    get operator() {
+        return '⦃⦄';
     }
 }
 

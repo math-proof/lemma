@@ -14,6 +14,7 @@ public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Tactic
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.UniformSpace.HeineCantor
+import all Def.Topology.Homotopy.BorsukUlam
 public import Def.Topology.Homotopy.BorsukUlam
 
 public section
@@ -53,6 +54,19 @@ theorem bu_tkLe_antisymm {n : ℕ} {z w : Fin n → ℤ} (h1 : bu_tkLe z w)
   have hlt := bu_tkLe_height_lt h1 hne
   have hle := bu_tkLe_height h2
   omega
+
+theorem bu_mem_tkSgn {n : ℕ} {z : Fin n → ℤ} {l : Bool × Fin n} :
+  l ∈ bu_tkSgn z ↔ z l.2 ≠ 0 ∧ l.1 = decide (0 < z l.2) := by
+  rw [bu_tkSgn, Finset.mem_image]
+  constructor
+  · rintro ⟨j, hjmem, hjl⟩
+    rw [Finset.mem_filter] at hjmem
+    obtain ⟨_, hj0⟩ := hjmem
+    rw [← hjl]
+    exact ⟨hj0, rfl⟩
+  · rintro ⟨hz, hb⟩
+    exact ⟨l.2, Finset.mem_filter.mpr ⟨Finset.mem_univ l.2, hz⟩,
+      Prod.ext_iff.mpr ⟨hb.symm, rfl⟩⟩
 
 theorem bu_tkSgn_mono {n : ℕ} {z w : Fin n → ℤ} (h : bu_tkLe z w) :
     bu_tkSgn z ⊆ bu_tkSgn w := by

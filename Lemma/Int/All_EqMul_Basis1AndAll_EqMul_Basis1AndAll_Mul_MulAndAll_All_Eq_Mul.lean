@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.GenericAlgebraUniqueness
-import Lemma.Int.Basis.of.Basis
+import Lemma.Int.Basis.EqBasisS
 open scoped Classical
 
 

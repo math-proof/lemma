@@ -4,6 +4,8 @@ public import Initialize.Tactic.Attr.Basic
 public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeConvexity.Part3
 public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeFiniteParabolic.Part4
+import all Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
+public import Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
 public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion
 public import Instance.ChamberChasingProperty.Type
 open Finset BigOperators CoxeterGroup TitsCone

@@ -1,5 +1,6 @@
 module
-public import Instance.v1.Atlas.NumberTheoryI.code.TateCohomology.Part4
+public import Instance.Finite.TateH0TrivialInt_FunctionFin
+public import Instance.Finite.TateMinus1TrivialInt_FunctionFin
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import Mathlib.RingTheory.Noetherian.Basic

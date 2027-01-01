@@ -1,8 +1,9 @@
 import Mathlib
 import Lemma.WeierstrassCurve.AddFormula
+import Lemma.WeierstrassCurve.Basic
 import Def.NetPairing_Basic
 import Structure.TateCurve_XMultAlignment
-import Macro.WeierstrassCurve_DivPolyMulFormula
+import Syntax.Macro.WeierstrassCurve_DivPolyMulFormula
 import Def.WeierstrassCurve_DivPolyMulFormula
 
 set_option autoImplicit false
@@ -866,7 +867,7 @@ theorem mfred_step {m : ℕ} (hm : 1 ≤ m) {x y : F} (h : W.toAffine.Nonsingula
     rw [hrearr, hQeq, Point.neg_some, Point.add_of_X_ne hxqx, Point.xOrZero_some] at h1
     exact h1
 
-  have hsum := addX_add_addX_negY_mul_sq' (W := W) hq.left h.left hxqx
+  have hsum := W.toAffine.addX_add_addX_negY_mul_sq hq.left h.left hxqx
 
   have hpoly := W.X_mul_ΨSq_sub_Φ_sq ((m : ℤ) + 1)
   rw [show ((m : ℤ) + 1 + 1) = (m : ℤ) + 2 by ring,
@@ -1320,13 +1321,13 @@ theorem mfred_double_succ {n : ℕ} (hn : 1 ≤ n) {x y : F} (h : W.toAffine.Non
     rw [Point.neg_some, Point.add_of_X_ne hba] at hxdec
     simpa using congrArg Point.xOrZero hxdec.symm
 
-  have hg3 := addX_add_addX_negY_mul_sq' (W := W) ha.left h.left hax
+  have hg3 := W.toAffine.addX_add_addX_negY_mul_sq ha.left h.left hax
   rw [hbid] at hg3
   have hg3p := addX_mul_addX_negY_mul_sq' (W := W) ha.left h.left hax
   rw [hbid] at hg3p
-  have hg2 := addX_add_addX_negY_mul_sq' (W := W) hb.left h.left hbx
+  have hg2 := W.toAffine.addX_add_addX_negY_mul_sq hb.left h.left hbx
   rw [haid] at hg2
-  have hg1 := addX_add_addX_negY_mul_sq' (W := W) hb.left ha.left hba
+  have hg1 := W.toAffine.addX_add_addX_negY_mul_sq hb.left ha.left hba
   rw [hxid] at hg1
 
   have hD1 : (W.Φ ((n : ℤ) + 2)).eval x * (W.ΨSq ((n : ℤ) + 1)).eval x -
@@ -1488,11 +1489,11 @@ theorem mfred_double {n : ℕ} (hn : 1 ≤ n) {x y : F} (h : W.toAffine.Nonsingu
     rw [Point.add_self_of_Y_ne hy2] at h2dec_dup
     simpa using congrArg Point.xOrZero (h2dec_dup.symm.trans h2eq)
 
-  have hg3 := addX_add_addX_negY_mul_sq' (W := W) ha.left h.left hax
+  have hg3 := W.toAffine.addX_add_addX_negY_mul_sq ha.left h.left hax
   rw [hbid, hgid] at hg3
   have hg3p := addX_mul_addX_negY_mul_sq' (W := W) ha.left h.left hax
   rw [hbid, hgid] at hg3p
-  have hg4 := addX_add_addX_negY_mul_sq' (W := W) hb.left hgc.left hbg
+  have hg4 := W.toAffine.addX_add_addX_negY_mul_sq hb.left hgc.left hbg
   rw [hx2id_pair] at hg4
   have hdup := addX_self_mul_Ψ₂Sq' (W := W) h.left hy2
   rw [hx2id_dup] at hdup

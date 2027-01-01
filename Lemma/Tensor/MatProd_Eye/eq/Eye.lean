@@ -1,5 +1,6 @@
 import Lemma.Tensor.EqDotEye
 import Lemma.Tensor.MatProd.eq.DotMatProd
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

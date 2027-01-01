@@ -1,5 +1,7 @@
 import Lemma.Tensor.GetMap.eq.MapGet
-import Def.Data.Tensor.Sin
+import Def.Tensor.Tensor.Function
+import Class.Analysis.SpecialFunctions.Trigonometric
+import Def.Tensor.Tensor
 open Tensor
 
 

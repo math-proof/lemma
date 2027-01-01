@@ -45,8 +45,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E
 variable {n : ℕ}
 
 /-- The witness function attached to a Sobolev distribution is in `L²`. -/
-lemma Hs.witnessFunc_memLp (s : ℝ) (u : Hs n s) :
-    MemLp (Hs.witnessFunc n s u) 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) :=
+lemma Hs.witnessFunc_memLp (s : ℝ) (u : Hs (n := n) s) :
+    MemLp (Hs.witnessFunc s u) 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) :=
   u.2.choose_spec.1
 
 end Isomorphism

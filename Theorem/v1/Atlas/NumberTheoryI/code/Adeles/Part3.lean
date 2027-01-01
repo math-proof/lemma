@@ -16,6 +16,7 @@ public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.AdicCompletionAlgebra
 public import Theorem.v1.Atlas.NumberTheoryI.code.AdicCompletionAlgebra.Part3
+import all Def.v1.Atlas.NumberTheoryI.code.Adeles.Part4
 public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part4
 
 
@@ -56,11 +57,10 @@ lemma localBaseChangeMap_continuous (K L : Type*) [Field K] [NumberField K]
       ((algebraMap K L).comp
         (WithVal.equiv (HeightOneSpectrum.valuation K v)).toRingHom) with hg_def
 
-  show Continuous (UniformSpace.Completion.coeRingHom.comp g)
-  apply Continuous.comp (UniformSpace.Completion.continuous_coe _)
-
-
-  exact algebraMap_withVal_continuous_general K v w (le_refl _)
+  have hmid : Continuous ⇑(UniformSpace.Completion.coeRingHom.comp g) :=
+    UniformSpace.Completion.continuous_coeRingHom.comp
+      (algebraMap_withVal_continuous_general K v w (le_refl _))
+  exact (HeightOneSpectrum.adicCompletion.continuous_ofCompletion (K := L) (v := w)).comp hmid
 
 end RestrictedProductDirectLimit
 end NumberField.Adeles

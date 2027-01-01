@@ -13,7 +13,7 @@ private lemma main
   i < n ∨ i = n := by
 -- proof
   apply Lt.ou.Eq.of.Le
-  apply Le.of.Lt_Add_1
+  apply Nat.le_of_lt_succ
   apply Lt.of.In_Range h
 
 

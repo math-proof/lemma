@@ -12,7 +12,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopologyI
 open Set
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section10.lean -/
 /-

@@ -20,7 +20,8 @@ import { parseArgs } from 'node:util';
 import { compile } from '../server/parser/lean.js';
 import { REPO_ROOT } from '../server/lean/modulePath.js';
 import { cls } from './lemmaSection.js';
-import { syntaxPath, termGrammar, syntaxName as nameOf, ruleKind, productionPattern, macroRoot } from './syntaxPath.js';
+import { syntaxPath, termGrammar, syntaxName as nameOf, ruleKind, productionPattern, macroRoot,
+  compileSyntax, isInlineElab, elabRoot } from './syntaxPath.js';
 import { unwrappedCommand } from './defPath.js';
 import { precedingDocLine, nextSiblingLine, extractDefBlock, expandImportOnlyModule, isImportOnly, normalizeModuleHeader, lakeModuleTarget } from './defMove.js';
 import { applyExtraction } from './lemmaMove.js';
@@ -59,7 +60,7 @@ const isProduction = node => ['LeanSyntax', 'LeanMacro'].includes(cls(node));
 const isPrinter = node => cls(node) === 'LeanDef' && /^@\[(?:app_unexpander|app_delab|delab)\s/.test(String(node.attribute));
 
 export function planSyntaxMove(source, { syntax, to } = {}) {
-  const { args } = compile(source);
+  const { args } = compileSyntax(source);
   const lines = source.split('\n');
   // A non-public meta import can parse as LeanArgsSpaceSeparated. Accept
   // only complete import commands identified by the module header scanner.
@@ -68,14 +69,15 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
   const isImport = node => cls(node) === 'LeanImport' ||
     (cls(node) === 'LeanArgsSpaceSeparated' && node.height === 1 && importLines.has(node.line));
   const afterImports = insertAt ? source.slice(0, insertAt).split('\n').length : 0;
-  const declarations = args.filter(isProduction);
+  const declarations = args.map(unwrappedCommand).filter(isProduction);
   const selected = declarations.filter(n => !syntax || syntax === nameOf(n) || syntax === '@' + n.line);
   if (!selected.length || (syntax && selected.length !== 1))
     throw new Error('Select exactly one syntax or macro with --syntax name or @line');
   const grouped = selected.length > 1;
   const decl = selected[0];
-  const macro = cls(decl) === 'LeanMacro';
-  const root = macro ? macroRoot : 'Syntax';
+  const inline = isInlineElab(decl);
+  const macro = !inline && cls(decl) === 'LeanMacro';
+  const root = inline ? elabRoot : macro ? macroRoot : 'Syntax';
   const info = syntaxPath(decl);
   if (macro && !decl.production && info?.category !== 'command')
     throw new Error('Cannot isolate macro production and expansion');
@@ -204,7 +206,7 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
     }
     if (isProduction(node) && node !== decl) continue;
     if (isRule(node)) {
-      if (!belongs(node, name, pattern)) continue;
+      if (inline || !belongs(node, name, pattern)) continue;
       if (node.line < decl.line) throw new Error('Rule precedes declaration');
       (kind === 'LeanMacroRules' ? macroLines : elabLines).push(node.line);
     } else if (node !== decl) {
@@ -219,14 +221,14 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
   }
   const ruleCount = args.filter(n => isRule(unwrappedCommand(n))).length;
   const matched = macroLines.length + elabLines.length;
-  if (!macro && !matched && ruleCount) throw new Error('No matching macro_rules or elab_rules found');
+  if (!macro && !inline && !matched && ruleCount) throw new Error('No matching macro_rules or elab_rules found');
   const isModule = !legacy;
-  if (pattern && declarations.some(n => n !== decl && rulePattern(n) === pattern))
+  if (!inline && pattern && declarations.some(n => n !== decl && rulePattern(n) === pattern))
     throw new Error('Ambiguous syntax production');
   const remaining = [...lines];
   for (const { startIdx, endIdx } of [...ranges].reverse()) remaining.splice(startIdx, endIdx - startIdx);
   const onlyFamily = !retained && declarations.length === 1 && matched === ruleCount;
-  const first = args.find(n => isProduction(n) || isRule(unwrappedCommand(n)));
+  const first = args.find(n => isProduction(unwrappedCommand(n)) || isRule(unwrappedCommand(n)));
   const preambleEnd = precedingDocLine(args, args.indexOf(first)) ?? first.line;
   const preamble = lines.slice(0, preambleEnd - 1).join('\n').trimEnd();
   let body = ranges[0].block;
@@ -235,9 +237,15 @@ export function planSyntaxMove(source, { syntax, to } = {}) {
     body += (gap.every(line => !line.trim()) ? '\n'.repeat(gap.length + 1) : '\n\n') + ranges[i].block;
   }
   const ends = namespaces.reverse().map(name => 'end ' + name).join('\n');
-  const targetSource = normalizeModuleHeader(onlyFamily ? source : [preamble, body, ends].filter(Boolean).join('\n\n') + '\n');
+  let targetSource = normalizeModuleHeader(onlyFamily ? source : [preamble, body, ends].filter(Boolean).join('\n\n') + '\n');
   const bridge = (isModule ? 'public ' : '') + 'import ' + module;
-  remaining.splice(afterImports, 0, bridge);
+  const existing = imports.find(i => i.module === module);
+  if (inline && existing) {
+    if (existing.command.trim() !== bridge) throw Error('Review existing import modifiers for ' + module);
+    const entry = moduleHeader(targetSource).imports.find(i => i.module === module);
+    targetSource = normalizeModuleHeader(targetSource.slice(0, entry.start) +
+      targetSource.slice(entry.start + entry.command.length).replace(/^\r?\n/, ''));
+  } else remaining.splice(afterImports, 0, bridge);
   const updated = onlyFamily
     ? (isModule ? 'module\n' : '') + bridge + '\n'
     : remaining.join('\n');
@@ -248,7 +256,7 @@ export function syntaxDestination(source, { module, macroLines }) {
   // A quotation can compile with an unresolved identifier. Only expanding it
   // in a caller exposes the lost binding, so a compile probe cannot safely
   // remove imports from either inline macros or macro_rules.
-  if (macroLines.length || /^(?:Syntax\.)?Macro\./.test(module)) return normalizeModuleHeader(source);
+  if (macroLines.length || /^(?:(?:Syntax\.)?Macro|Syntax\.Elab)\./.test(module)) return normalizeModuleHeader(source);
   return normalizeModuleHeader(minimizeImportsCompiled(source, { module }).source);
 }
 
@@ -286,10 +294,30 @@ export function planMacroModule(rel, source) {
   return { target, module: lakeModuleTarget(target), targetSource: source, updated: '' };
 }
 
+// Only append to a flat family with the same imports and lexical context.
+// In particular, never append past a namespace end or a different open.
+export function appendElab(previous, incoming, target) {
+  function split(text) {
+    const {args} = compileSyntax(text);
+    const i = args.findIndex(n => isInlineElab(unwrappedCommand(n)));
+    if (i < 0 || args.slice(i).some(n => !trivia.has(cls(n)) &&
+        (!isInlineElab(unwrappedCommand(n)) || syntaxPath(unwrappedCommand(n))?.expected !== target)))
+      throw Error('Review nonmatching destination commands in ' + target);
+    const line = precedingDocLine(args, i) ?? args[i].line;
+    const lines = text.split('\n');
+    return {header:lines.slice(0, line - 1).join('\n').trimEnd(), body:lines.slice(line - 1).join('\n')};
+  }
+  const a = split(previous), b = split(incoming);
+  if (a.header !== b.header || a.body.includes(b.body.trim()))
+    throw Error('Review destination scope or duplicate elaborator in ' + target);
+  return previous.trimEnd() + '\n\n' + b.body;
+}
+
 export function moveSyntax(file, options = {}) {
   const abs = path.resolve(file);
   const rel = path.relative(REPO_ROOT, abs).split(path.sep).join('/');
-  if (!/^(Syntax|Macro)\/.*\.lean$/.test(rel)) throw new Error('Expected a Syntax/ or Macro/ Lean source');
+  if (!/^(Syntax|Macro)\/.*\.lean$/.test(rel) && !(options.dryRun && /^tmp\/.*\.lean$/.test(rel)))
+    throw new Error('Expected a Syntax/ or Macro/ Lean source');
   const source = fs.readFileSync(abs, 'utf8');
   const oldModule = lakeModuleTarget(rel);
   const whole = options['whole-module'];
@@ -304,12 +332,20 @@ export function moveSyntax(file, options = {}) {
     ? { module: bridge[1], target: bridge[1].replaceAll('.', '/') + '.lean', updated: source }
     : planSyntaxMove(source, options);
   const dest = path.join(REPO_ROOT, report.target);
+  let previous = null;
   if (bridge) {
     if (abs === dest || !fs.existsSync(dest) || !fs.statSync(dest).isFile())
       throw new Error('Missing or circular re-export: ' + report.target);
-  } else if (fs.existsSync(dest)) throw new Error('Destination already exists: ' + report.target);
+  } else if (fs.existsSync(dest)) {
+    if (!options.syntax || !report.target.startsWith(elabRoot + '/') || abs === dest ||
+        fs.realpathSync(dest) !== dest || !moduleHeader(source).imports.some(i => i.module === report.module))
+      throw new Error('Destination already exists: ' + report.target);
+    previous = fs.readFileSync(dest, 'utf8');
+    report.append = true;
+  }
   const retire = whole || isImportOnly(updated);
-  const destination = whole ? source : bridge ? null : syntaxDestination(targetSource, report);
+  const destination = whole ? source : bridge ? null : previous !== null
+    ? appendElab(previous, targetSource, report.target) : syntaxDestination(targetSource, report);
   // When the entire family moves, the old bridge must still expose imports
   // dropped from the destination to callers of the original module.
   const retained = new Set(importEntries(destination ?? '').map(e => e.line));
@@ -323,7 +359,7 @@ export function moveSyntax(file, options = {}) {
     const expected = new Map([[abs, source]]);
     if (!bridge) {
       changes.set(dest, destination);
-      expected.set(dest, null);
+      expected.set(dest, previous);
     }
     for (const caller of callers) {
       changes.set(caller.abs, caller.updated);

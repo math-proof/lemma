@@ -20,7 +20,7 @@ private lemma main
   have h_d_length : s.length > d := by grind
   apply SEqCast.of.SEq.Eq
   ·
-    simp [EraseIdxSet.eq.SetEraseIdx.of.Gt h_d]
+    simp [EraseIdxSet.eq.SetEraseIdx.Gt h_d]
     simp [EraseIdxInsertIdx.eq.InsertIdxEraseIdx.of.Gt.GtLength h_d_length h_d 1]
   ·
     apply SEqRepeatS.of.SEq
@@ -45,7 +45,7 @@ private lemma ndarray
   have h_d_length : s.length > d := by grind
   apply SEqCast.of.SEq.Eq
   ·
-    simp [EraseIdxSet.eq.SetEraseIdx.of.Gt h_d]
+    simp [EraseIdxSet.eq.SetEraseIdx.Gt h_d]
     simp [EraseIdxInsertIdx.eq.InsertIdxEraseIdx.of.Gt.GtLength h_d_length h_d 1]
   ·
     apply SEqRepeatS.of.SEq.ndarray

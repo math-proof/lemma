@@ -3,7 +3,7 @@ module
 public import Lean.Meta
 public import Lean
 public import Def.Char.ListChar.ListChar
-public import Macro.Data.String.String
+public import Syntax.Macro.Data.String.String
 public import Def.String.String.String.String
 public import Def.String.String
 public import Def.String.Bool.String

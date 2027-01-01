@@ -5,6 +5,7 @@ public import Theorem.MvPowerSeries.TateSlots
 public import Def.ModularCurve_PhiGen
 public import Def.ModularCurve_KatzLevelP
 public import Abbrev.ModularCurve_KatzLevelPCusps
+public import Theorem.LaurentSeries.KatzLevelPCusps.Prerequisites
 
 @[expose] public section
 
@@ -45,8 +46,6 @@ def cuspPoint (ζ : Rˣ) (v : Fin 2 → ZMod p) : LaurentSeries R × LaurentSeri
   if v 1 = 0 then tateToricPoint R p (ζ ^ (v 0).val)
   else nonToricPoint R p (ζ ^ (v 0).val) (v 1).val
 
-variable {R p} in
-variable {R p} in
 def cuspData (ζ : Rˣ) (v w : Fin 2 → ZMod p) : LevelPData (LaurentSeries R) where
   xP := (cuspPoint R p ζ v).1
   yP := (cuspPoint R p ζ v).2

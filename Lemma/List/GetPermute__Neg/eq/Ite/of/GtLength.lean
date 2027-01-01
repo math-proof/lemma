@@ -8,7 +8,7 @@ public import Lemma.List.LengthAppend.eq.AddLengthS
 public import Lemma.List.LengthCons.eq.Add1Length
 public import Lemma.List.Slice.eq.Nil
 public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
-public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
+public import Lemma.List.GetSlice.eq.Get_Add.Lt_LengthSlice
 public import Lemma.Nat.LeSub.is.Le_Add
 public import Lemma.Nat.Lt.is.Le.et.Ne
 public import Lemma.Nat.Sub.ge.One.of.Gt
@@ -60,7 +60,7 @@ private lemma main
       simp [EqMin.of.Lt h_sub]
       rw [GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0 (h₁ := by linarith)]
       rw [GetAppend.eq.Get.of.GtLength]
-      rw [GetSlice.eq.Get_Add.of.GtLengthSlice]
+      rw [GetSlice.eq.Get_Add.Lt_LengthSlice]
       ·
         grind
       ·

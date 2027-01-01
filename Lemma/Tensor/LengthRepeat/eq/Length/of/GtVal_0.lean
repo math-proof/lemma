@@ -1,4 +1,4 @@
-import Lemma.List.GetSet.eq.Get.of.Ne.GtLength
+import Lemma.List.GetSet.eq.Get.Ne.GtLength
 import Def.Tensor.Tensor_Set.Nat.FinLength
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 open List Tensor
@@ -17,7 +17,7 @@ private lemma main
   have h_length : 0 < s.length := Nat.zero_lt_of_lt d.isLt
   have h_set : 0 < (s.set d (n * s[d])).length := by simpa using h_length
   rw [Length.eq.Get_0.of.GtLength_0 h_set, Length.eq.Get_0.of.GtLength_0 h_length]
-  apply GetSet.eq.Get.of.Ne.GtLength h_length (Nat.ne_of_gt h)
+  apply GetSet.eq.Get.Ne.GtLength h_length (Nat.ne_of_gt h)
 
 @[path]
 private lemma ndarray

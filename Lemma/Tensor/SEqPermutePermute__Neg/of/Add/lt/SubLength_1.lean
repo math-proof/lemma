@@ -1,7 +1,7 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.Drop.eq.AppendTakeDrop
 import Lemma.List.DropTakeDrop.eq.DropTake
-import Lemma.List.EqPermutePermute.of.In_Ioo_Length
+import Lemma.List.EqPermutePermute.In_Ioo_Length
 import Lemma.List.EqPermutePermute__Neg.of.In_Ioo_Length
 import Lemma.List.Permute.eq.Append_AppendRotateTake_Add_1_Drop_AddAdd.GtLength_AddAdd
 import Lemma.List.ProdRotate.eq.Prod
@@ -47,7 +47,7 @@ private lemma main
   have h_i_pos := NeZero.pos i
   rw [@Tensor.Permute.eq.Ite (i := ⟨i, by simp; omega⟩) (d := d)]
   simp
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
   simp at h_permute
   rw [EqSubAdd.left] at h_permute
   have h_toNatSub := Cast.eq.OfNat (α := ℤ) 1 ▸ ToNatSub_Neg.eq.Add 1 d
@@ -187,7 +187,7 @@ private lemma main
                 rw [← TakeDrop.eq.DropTake] at h_qₕ_div
                 simp [h_qₕ_div]
                 rw [Mul_Mul.eq.MulMul (a := s[i + d])] at h_qₑ_div
-                rw [Mul_ProdTakeDrop.eq.ProdTakeDrop.of.GtLength_Add] at h_qₑ_div
+                rw [← ProdTake_Add_1.eq.Mul_ProdTakeDrop.Lt_Length h_id] at h_qₑ_div
                 rw [Add_Add.eq.AddAdd] at h_qₑ_div
                 rw [Mul_Mul.eq.MulMul] at h_qₑ_div
                 rw [AddMulS.eq.MulAdd] at h_qₑ_div
@@ -763,4 +763,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-26
--- updated on 2026-12-27
+-- updated on 2027-01-01

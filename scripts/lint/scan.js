@@ -274,21 +274,19 @@ export function findDecls(P) {
  * Signature of a lemma / theorem: binder groups up to the conclusion colon, the conclusion colon and the `:=`.
  * Positions are { line, col } (0-based).
  *
- * When `P.tree` is the lean.js parse, binder groups, the conclusion colon, and `:=` come from that
- * tree. `prepare` has already paired every bracket, so each binder's text is the source slice between
- * its opener and that closer. The character walk remains for a missing tree and for shapes the tree
- * does not represent (`⦃…⦄`, `.{…}`, pattern clauses).
+ * The tree supplies the binder groups and assignment. Source slices supply columns.
  */
 export function parseSignature(P, decl) {
     if (decl.sig) return decl.sig;
-    if (P.tree) {
-        const fromTree = signatureFromTree(P, decl);
-        if (fromTree) return fromTree;
-    }
-    return parseSignatureText(P, decl);
+    const sig = signatureFromTree(P, decl);
+    if (sig) return sig;
+    const node = declAstIndex(P).get(decl.line);
+    if (decl.kind !== 'lemma' && decl.kind !== 'theorem' && node?.assignment?.constructor.name !== 'LeanAssign')
+        return {groups: [], colon: null, assign: null};
+    throw new Error(`[lean.js] ${P.file ?? '<input>'}:${decl.line + 1}: cannot resolve ${decl.kind} ${decl.name} signature from AST. Report this to @parser.`);
 }
 
-const BINDER_OPEN = { LeanParenthesis: '(', LeanBrace: '{', LeanBracket: '[' };
+const BINDER_OPEN = { LeanParenthesis: '(', LeanBrace: '{', LeanStrictImplicit: '⦃', LeanBracket: '[' };
 const BINDER_CONTAINERS = new Set([
     'LeanArgsSpaceSeparated', 'LeanArgsIndented', 'LeanArgsNewLineSeparated', 'LeanArgsCommaSeparated',
 ]);
@@ -358,12 +356,6 @@ function signatureFromTree(P, decl) {
     const colonNode = header.constructor?.name === 'LeanColon' ? header : null;
     const assignLine = assignNode._birthLine - 1;
     if (assignLine < decl.line || assignLine >= P.code.length) return null;
-    const sigEnd = Math.max(assignLine, decl.markers?.proof ?? assignLine);
-    // Strict implicits and universe binders are not binder nodes in this tree.
-    for (let i = decl.line; i <= sigEnd && i < P.code.length; i++) {
-        const l = P.code[i];
-        if (l.includes('⦃') || l.includes('.{') || /^\s*\|/.test(l)) return null;
-    }
     let colon = null;
     if (colonNode) {
         if (typeof colonNode._birthLine !== 'number') return null;
@@ -416,26 +408,7 @@ function signatureFromTree(P, decl) {
         groups.push(g);
         from.set(close.line, Math.max(from.get(close.line) ?? 0, close.col + 1));
     }
-    if (groups.length === 0 && signatureHasBinder(P, decl, colon ? colon.line : assign.line)) return null;
-    // No conclusion colon: the text walk treats every depth-0 bracket before `:=` as a binder,
-    // including parentheses of the conclusion itself. Fall back when those counts differ.
-    if (!colon && depth0Openers(P, decl, assign) !== groups.length) return null;
     return { groups, colon, assign };
-}
-
-/** Depth-0 `(` / `{` / `[` from the declaration name through the character before `assign`. */
-function depth0Openers(P, decl, assign) {
-    const startCol = startColOf(P, decl);
-    let n = 0;
-    for (let i = decl.line; i <= assign.line && i < P.code.length; i++) {
-        const from = i === decl.line ? startCol : 0;
-        const until = i === assign.line ? assign.col : (P.code[i]?.length ?? 0);
-        walk(P.code[i] ?? '', (ch, j, depth) => {
-            if (j >= until) return true;
-            if (j >= from && depth === 0 && (ch === '(' || ch === '{' || ch === '[')) n++;
-        }, P.stackAtLineStart[i] ?? []);
-    }
-    return n;
 }
 
 function startColOf(P, decl) {
@@ -451,78 +424,6 @@ function lastAssignBefore(P, fromLine, toLine, fromCol) {
         if (col >= 0) found = { line: i, col };
     }
     return found;
-}
-
-/** A `(…)` / `{…}` / `[…]` after the declaration name and at or before `endLine`. */
-function signatureHasBinder(P, decl, endLine) {
-    const startCol = startColOf(P, decl);
-    for (let i = decl.line; i <= endLine && i < P.code.length; i++) {
-        const from = i === decl.line ? startCol : 0;
-        if (findOnLine(P, i, from, (l, j) => l[j] === '(' || l[j] === '{' || l[j] === '[') >= 0) return true;
-    }
-    return false;
-}
-
-function parseSignatureText(P, decl) {
-    const { code } = P;
-    const groups = [];
-    let colon = null;
-    const cands = []; // top-level `:=` (after the binders), with the number of have/let-like keywords before each
-    let keywords = 0;
-    const st = [];
-    let cur = null;
-    const m = DECL_RE.exec(code[decl.line]);
-    const startCol = m ? m[0].length : 0;
-    outer: for (let i = decl.line; i < decl.end; i++) {
-        const l = code[i];
-        for (let j = i === decl.line ? startCol : 0; j < l.length; j++) {
-            const ch = l[j];
-            if (st.length === 0) {
-                if (colon && /[a-zA-Z]/.test(ch) && !/[\p{L}\p{N}_'.]/u.test(l[j - 1] ?? ' ')) {
-                    const w = /^(have|haveI|let|letI|obtain|set|generalize)(?![\p{L}\p{N}_'])/u.exec(l.slice(j));
-                    if (w) keywords++;
-                }
-                if (OPEN[ch]) {
-                    cur = colon ? null : { open: ch, line: i, col: j, text: '' };
-                    st.push(ch);
-                    continue;
-                }
-                if (ch === ':' && l[j + 1] === '=') {
-                    cands.push({ line: i, col: j, keywords });
-                    if (!colon) break outer;
-                    j++;
-                    continue;
-                }
-                if (ch === ':' && !colon) colon = { line: i, col: j };
-                if (ch === '|' && !colon) break outer; // pattern-matching definition
-                continue;
-            }
-            if (CLOSE[ch] && st[st.length - 1] === CLOSE[ch]) {
-                st.pop();
-                if (st.length === 0 && cur) {
-                    cur.endLine = i;
-                    cur.endCol = j;
-                    groups.push(cur);
-                    cur = null;
-                    continue;
-                }
-            } else if (OPEN[ch]) st.push(ch);
-            if (cur) cur.text += ch;
-        }
-        if (cur) cur.text += '\n';
-    }
-    let assign = null;
-    if (!colon) assign = cands[0] ?? null;
-    else if (decl.markers.proof != null) {
-        const before = cands.filter((c) => c.line < decl.markers.proof);
-        assign = before[before.length - 1] ?? cands[0] ?? null;
-    } else {
-        // the first `:=` not consumed by a `have` / `let` / … inside the conclusion
-        assign = cands.find((c, k) => c.keywords <= k) ?? cands[0] ?? null;
-    }
-    if (assign) assign = { line: assign.line, col: assign.col };
-    for (const g of groups) Object.assign(g, parseBinder(g));
-    return { groups, colon, assign };
 }
 
 /** `{a b : T := v}` → { kind, names, type, deflt } */

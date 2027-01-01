@@ -161,6 +161,7 @@ export {
 } from './lean/decl.js';
 export {
     LeanAbbrev,
+    LeanAlias,
     LeanStructure,
     LeanNotation,
     LeanInfixr,
@@ -173,7 +174,7 @@ export {
     LeanMacroRules,
     LeanElabRules,
 } from './lean/declaration.js';
-export { LeanDoubleQuotes, LeanParenthesis } from './lean/paired.js';
+export { LeanDoubleQuotes, LeanParenthesis, LeanStrictImplicit } from './lean/paired.js';
 export {
     LeanArithmetic,
     LeanAdd,

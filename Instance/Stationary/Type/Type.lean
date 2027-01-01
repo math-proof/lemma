@@ -11,6 +11,9 @@ variable {S : Type u} [Fintype S] [DecidableEq S] [MeasurableSpace S] [Measurabl
   (MRP : FiniteMRP S)
 variable [Nonempty S]
 
+instance : StochasticVec MRP.μ :=
+  (Matrix.Any_And_Stationary.of.RowStochastic (P := MRP.P)).choose_spec.1
+
 instance : Stationary MRP.μ MRP.P :=
   (Matrix.Any_And_Stationary.of.RowStochastic (P := MRP.P)).choose_spec.2
 

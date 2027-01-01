@@ -26,8 +26,7 @@ private lemma relax
   exact h₁
 
 
-@[path]
-private lemma relax.upper
+lemma Nat.Ge.Eq.relax.upper
   {x y u : ℝ}
 -- given
   (h : x = y)

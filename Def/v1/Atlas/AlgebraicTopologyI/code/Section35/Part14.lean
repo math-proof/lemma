@@ -13,8 +13,14 @@ public import Mathlib.Algebra.Exact
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-public import Instance.v1.Atlas.AlgebraicTopologyI.code.Section35.Part12
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Instance.DirectedSystem.AbsLFamily.Fun_AbsLBond
 open Set
+open CategoryTheory Limits
+open scoped Simplicial
+
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 1000000
 
 
 public section
@@ -49,6 +55,70 @@ noncomputable def CechCohomology.ptRestrict
       (CechCohomology.relNbhdInclusion i)) p).hom.toAddMonoidHom
 
 
+private lemma epi_linearYoneda_map_op_of_splitMono {X Y G : ModuleCat.{0} ℤ}
+    (f : X ⟶ Y) [IsSplitMono f] :
+    CategoryTheory.Epi (((linearYoneda ℤ (ModuleCat ℤ)).obj G).map f.op) := by
+  classical
+  let s : SplitMono f := Classical.choice (IsSplitMono.exists_splitMono (f := f))
+  rw [ModuleCat.epi_iff_surjective]
+  intro ψ
+  change X ⟶ G at ψ
+  refine ⟨s.retraction ≫ ψ, ?_⟩
+  change (Linear.leftComp ℤ G f) (s.retraction ≫ ψ) = ψ
+  change (f ≫ (s.retraction ≫ ψ) : X ⟶ G) = ψ
+  rw [← Category.assoc, s.id, Category.id_comp]
+
+private lemma sigmaMap'_splitMono {α β : Type} (f : α → β) (hf : Function.Injective f) :
+    IsSplitMono (Limits.Sigma.map' (f := fun _ : β => ModuleCat.of ℤ ℤ)
+      (g := fun _ : α => ModuleCat.of ℤ ℤ) f (fun _ => 𝟙 _)) := by
+  classical
+  rcases isEmpty_or_nonempty α with hα | hα
+  · refine IsSplitMono.mk' ⟨0, ?_⟩
+    apply Limits.Sigma.hom_ext
+    intro a
+    exact isEmptyElim a
+  · let g : β → α := Function.invFun f
+    have hg : Function.LeftInverse g f := Function.leftInverse_invFun hf
+    refine IsSplitMono.mk' ⟨Limits.Sigma.map' (f := fun _ : α => ModuleCat.of ℤ ℤ)
+      (g := fun _ : β => ModuleCat.of ℤ ℤ) g (fun _ => 𝟙 _), ?_⟩
+    apply Limits.Sigma.hom_ext
+    intro a
+    simp [Limits.Sigma.ι_comp_map', hg a]
+
+private lemma relNbhdInclusion_mono {X : Type} [TopologicalSpace X] {K L : Set X}
+    (i : CechCohomology.lesIndexType X K L) :
+    Mono (CechCohomology.relNbhdInclusion i) := by
+  rw [TopCat.mono_iff_injective]
+  intro x y h
+  exact Subtype.ext (congrArg (fun z : (i.U.1 : Set X) => (z : X)) h)
+
+private lemma restrictionCochainMap_epi {X : Type} [TopologicalSpace X] {K L : Set X}
+    (i : CechCohomology.lesIndexType X K L) :
+    CategoryTheory.Epi (SingularCohomology.restrictionCochainMap ℤ (ModuleCat.of ℤ ℤ)
+      (CechCohomology.relNbhdInclusion i)) := by
+  apply HomologicalComplex.epi_of_epi_f
+  intro n
+  let fIdx : ((TopCat.toSSet.{0}).obj (TopCat.of ↑i.V.1)).obj (Opposite.op ⦋n⦌) →
+      ((TopCat.toSSet.{0}).obj (TopCat.of ↑i.U.1)).obj (Opposite.op ⦋n⦌) :=
+    fun σ => ((TopCat.toSSet.{0}).map (CechCohomology.relNbhdInclusion i)).app (Opposite.op ⦋n⦌) σ
+  have hfIdx : Function.Injective fIdx := by
+    intro σ τ h
+    letI : Mono (CechCohomology.relNbhdInclusion i) := relNbhdInclusion_mono i
+    dsimp [fIdx, TopCat.toSSet, Presheaf.restrictedULiftYoneda] at h ⊢
+    apply ULift.ext
+    have h' : σ.down ≫ CechCohomology.relNbhdInclusion i =
+        τ.down ≫ CechCohomology.relNbhdInclusion i := ULift.up.inj h
+    exact (cancel_mono (CechCohomology.relNbhdInclusion i)).mp h'
+  let cMap := (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
+    (ModuleCat.of ℤ ℤ)).map (CechCohomology.relNbhdInclusion i)).f n
+  have hcMap : cMap = Limits.Sigma.map'
+      (f := fun _ : ((TopCat.toSSet.{0}).obj (TopCat.of ↑i.U.1)).obj (Opposite.op ⦋n⦌) => ModuleCat.of ℤ ℤ)
+      (g := fun _ : ((TopCat.toSSet.{0}).obj (TopCat.of ↑i.V.1)).obj (Opposite.op ⦋n⦌) => ModuleCat.of ℤ ℤ)
+      fIdx (fun _ => 𝟙 (ModuleCat.of ℤ ℤ)) := rfl
+  letI : IsSplitMono cMap := hcMap.symm ▸ sigmaMap'_splitMono fIdx hfIdx
+  change CategoryTheory.Epi (((linearYoneda ℤ (ModuleCat ℤ)).obj (ModuleCat.of ℤ ℤ)).map cMap.op)
+  exact epi_linearYoneda_map_op_of_splitMono cMap
+
 /-- The restriction-of-cochains map associated to a relative neighborhood pair
 is an epimorphism in the category of cochain complexes of `ℤ`-modules. -/
 noncomputable def CechCohomology.cochainSES
@@ -62,6 +132,8 @@ noncomputable def CechCohomology.cochainSES
         (CechCohomology.relNbhdInclusion i))
       (CategoryTheory.Limits.kernel.condition _)).ShortExact := by
   letI : CategoryTheory.Abelian (CochainComplex (ModuleCat.{0} ℤ) ℕ) := inferInstance
+  letI : CategoryTheory.Epi (SingularCohomology.restrictionCochainMap ℤ (ModuleCat.of ℤ ℤ)
+    (CechCohomology.relNbhdInclusion i)) := restrictionCochainMap_epi i
   exact CategoryTheory.ShortComplex.ShortExact.mk
     (CategoryTheory.ShortComplex.exact_of_f_is_kernel _
       (CategoryTheory.Limits.kernelIsKernel _))

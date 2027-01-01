@@ -2,7 +2,7 @@ import Lemma.List.TakeDrop.eq.DropTake
 import Lemma.List.DropTake.eq.TakeDrop
 import Lemma.List.Drop.eq.Cons_Drop_Add_1.GtLength
 import Lemma.Nat.AddAdd.eq.Add_Add
-import Lemma.List.GetTake.eq.Get.of.GtLengthTake
+import Lemma.List.GetTake.eq.Get.Lt_LengthTake
 open List Nat
 
 
@@ -20,7 +20,7 @@ private lemma main
   ·
     apply congrArg₂
     ·
-      rw [GetTake.eq.Get.of.GtLengthTake]
+      rw [GetTake.eq.Get.Lt_LengthTake]
     ·
       exact congrArg (fun n => drop (i + 1) (take n s)) (by omega)
   ·

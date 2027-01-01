@@ -1,6 +1,6 @@
 import Lemma.List.LengthSwap.eq.Length
 import Lemma.Bool.Eq.is.Eq.Eq
-import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
+import Lemma.List.GetSwap.eq.Ite_Get.GtLength.GtLength.GtLength
 import Lemma.List.EqSwap.LeLength
 import Lemma.List.Permute.Ge_SubLength_1
 import Lemma.List.GetPermute.eq.Ite.of.GtLength.GtLength
@@ -28,7 +28,7 @@ private lemma main
     if h_j : j < s.length then
       simp_all
       apply Eq.is.Eq.Eq
-      rw [GetSwap.eq.Ite.of.GtLength.GtLength.GtLength (by simp; linarith) (by simp_all) (by simp_all)]
+      rw [GetSwap.eq.Ite_Get.GtLength.GtLength.GtLength (by simp; linarith) (by simp_all) (by simp_all)]
       split_ifs <;>
       ·
         try simp_all

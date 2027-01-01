@@ -1,6 +1,6 @@
 import Lemma.Tensor.GetDot.eq.Sum_MulGetS
 import Lemma.Tensor.Mul
-import Def.LinearAlgebra.Matrix.Dense
+import Def.Tensor.Matrix_Fin_Tensor
 open Tensor
 
 

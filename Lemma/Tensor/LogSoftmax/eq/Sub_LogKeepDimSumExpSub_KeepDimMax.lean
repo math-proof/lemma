@@ -186,7 +186,7 @@ private lemma main
         simp
         have h_lt : t < (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) := by
           simp [Mul_Mul.eq.MulMul.comm]
-          rwa [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength h]
+          rwa [MulProdInsertIdxEraseIdx.eq.Prod.GtLength h]
         let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_lt
         have h_q := q.isLt
         simp [TakeInsertIdxEraseIdx.eq.Take] at h_q
@@ -236,7 +236,7 @@ private lemma main
           rw [ProdInsertIdx.eq.Prod]
       ·
         simp [Mul_Mul.eq.MulMul.comm]
-        rw [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength h]
+        rw [MulProdInsertIdxEraseIdx.eq.Prod.GtLength h]
   else
     have h := Le.of.NotGt h
     rw [Softmax.eq.One.of.LeLength h]

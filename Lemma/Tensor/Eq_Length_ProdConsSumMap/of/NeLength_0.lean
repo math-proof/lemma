@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Shape
+import Def.Tensor.ListNat
 import Lemma.List.LengthFlatten.eq.SumMap_FunLength
 open List Nat
 

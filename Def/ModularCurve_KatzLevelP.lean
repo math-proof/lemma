@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Def.LevelPData.LevelPData.Function
 public import Instance.ModularForm_KatzLevelOne
 public import Instance.ModularCurve_KatzLevelP
 public import Structure.ModularCurve_KatzLevelP
@@ -20,15 +21,10 @@ namespace ModularCurve
 
 namespace LevelPData
 
-variable {A : Type u} {B : Type v}
+variable {A : Type u}
 
 def swap (D : LevelPData A) : LevelPData A :=
   ⟨D.xQ, D.yQ, D.xP, D.yP⟩
-
-variable [CommRing A] [CommRing B]
-
-def map (f : A →+* B) (D : LevelPData A) : LevelPData B :=
-  ⟨f D.xP, f D.yP, f D.xQ, f D.yQ⟩
 
 end LevelPData
 
@@ -37,6 +33,9 @@ namespace IsLevelPStructure
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] {W : WeierstrassCurve A} {p : ℕ}
   {D : LevelPData A}
+
+theorem swapProof (h : IsLevelPStructure W p D) : IsLevelPStructure W p D.swap :=
+  ⟨h.equation_Q, h.equation_P, h.preΨ_Q, h.preΨ_P, h.isUnit_indepElt_QP, h.isUnit_indepElt_PQ⟩
 
 end IsLevelPStructure
 
@@ -64,13 +63,13 @@ def mul (F : KatzLevelPForm R p k) (G : KatzLevelPForm R p l) : KatzLevelPForm R
     ring
 
 def swap (F : KatzLevelPForm R p k) : KatzLevelPForm R p k where
-  toFun _ _ _ W hW D hD := F.toFun W hW D.swap hD.swap
+  toFun _ _ _ W hW D hD := F.toFun W hW D.swap hD.swapProof
   map_toFun := by
     intro A B _ _ _ _ f W hW hW' D hD hD'
-    exact F.map_toFun f W hW hW' D.swap hD.swap hD'.swap
+    exact F.map_toFun f W hW hW' D.swap hD.swapProof hD'.swapProof
   toFun_variableChange := by
     intro A _ _ C W hW hW' D hD hD'
-    exact F.toFun_variableChange C W hW hW' D.swap hD.swap hD'.swap
+    exact F.toFun_variableChange C W hW hW' D.swap hD.swapProof hD'.swapProof
 
 def DependsOnlyOnLines (F : KatzLevelPForm R p k) : Prop :=
   ∀ ⦃A : Type u⦄ [CommRing A] [Algebra R A] (W : WeierstrassCurve A) (hW : IsUnit W.Δ)
@@ -80,7 +79,7 @@ def DependsOnlyOnLines (F : KatzLevelPForm R p k) : Prop :=
 def SwapInvariant (F : KatzLevelPForm R p k) : Prop :=
   ∀ ⦃A : Type u⦄ [CommRing A] [Algebra R A] (W : WeierstrassCurve A) (hW : IsUnit W.Δ)
     (D : LevelPData A) (hD : IsLevelPStructure W p D),
-    F.toFun W hW D.swap hD.swap = F.toFun W hW D hD
+    F.toFun W hW D.swap hD.swapProof = F.toFun W hW D hD
 
 end KatzLevelPForm
 
@@ -90,7 +89,10 @@ namespace KatzGamma0Form
 variable {R : Type u} [CommRing R] {p : ℕ} {k l : ℤ}
 
 def mul (F : KatzGamma0Form R p k) (G : KatzGamma0Form R p l) : KatzGamma0Form R p (k + l) :=
-  ⟨F.toKatzLevelPForm.mul G.toKatzLevelPForm, F.dependsOnlyOnSndLine.mul G.dependsOnlyOnSndLine⟩
+  ⟨F.toKatzLevelPForm.mul G.toKatzLevelPForm, by
+    intro A _ _ W hW D D' hD hD' hQ
+    exact congrArg₂ (· * ·) (F.dependsOnlyOnSndLine W hW D D' hD hD' hQ)
+      (G.dependsOnlyOnSndLine W hW D D' hD hD' hQ)⟩
 
 end KatzGamma0Form
 
@@ -110,7 +112,7 @@ def pullbackLevelP (g : KatzModularForm R k) (p : ℕ) : ModularCurve.KatzLevelP
     exact g.toFun_variableChange C W hW hW'
 
 def pullbackGamma0 (g : KatzModularForm R k) (p : ℕ) : ModularCurve.KatzGamma0Form R p k :=
-  ⟨g.pullbackLevelP p, g.dependsOnlyOnSndLine_pullbackLevelP p⟩
+  ⟨g.pullbackLevelP p, fun _ _ _ _ _ _ _ _ _ _ => rfl⟩
 
 end KatzModularForm
 

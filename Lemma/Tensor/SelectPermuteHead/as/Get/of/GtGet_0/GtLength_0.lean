@@ -7,7 +7,7 @@ import Lemma.List.Prod.eq.MulProdTail_Get_0.GtLength_0
 import Lemma.List.ProdRotate.eq.Prod
 import Lemma.List.ProdTail.eq.DivProd_Get_0.GtGet_0.GtLength_0
 import Lemma.List.TakeRotate.eq.Tail
-import Lemma.Nat.EqDivAddMul.of.Lt
+import Lemma.Nat.EqDivAddMul.Lt
 import Lemma.Tensor.DataGet.as.GetSplitAtData.of.GtLength_0
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
 import Lemma.Tensor.SEqPermuteHeadS.of.Eq
@@ -131,7 +131,7 @@ private lemma main
                 rw [ProdTake_1.eq.Get_0.GtLength_0 (by omega)]
                 simp [h_EqAddSub]
                 simp [EqMod.of.Lt h_k]
-                apply EqDivAddMul.of.Lt h_k
+                apply EqDivAddMul.Lt h_k
               ·
                 simp
                 rw [ProdRotate.eq.Prod]
@@ -283,10 +283,11 @@ private lemma ndarray
             simp
             simp [h_r', h_qₐ_div, h_rₐ_mod,
               Nat.mod_eq_of_lt (by omega : 1 < rest.length + 1)]
+            apply Fin.ext
             change (↑t' * n + k) / n + rest.prod * (k % n) = k * rest.prod + ↑t'
             have h_k' : k < n := h_k
             rw [EqMod.of.Lt h_k']
-            rw [EqDivAddMul.of.Lt h_k']
+            rw [EqDivAddMul.Lt h_k']
             ring
         ·
           rw [ProdRotate.eq.Prod]
@@ -296,4 +297,4 @@ private lemma ndarray
 
 
 -- created on 2026-04-09
--- updated on 2026-12-20
+-- updated on 2027-01-01

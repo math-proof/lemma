@@ -30,7 +30,7 @@ private lemma main
     rw [GetAdd.eq.AddGetS.fin]
     have h_prod : (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) = s.prod := by
       simp [Mul_Mul.eq.MulMul.comm]
-      rw [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength]
+      rw [MulProdInsertIdxEraseIdx.eq.Prod.GtLength]
     rw [GetCast.eq.Get.of.Eq.fin h_prod]
     simp only [← h_prod] at h_t
     let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
@@ -102,7 +102,7 @@ private lemma ndarray
         simp only [eqRec_eq_cast]
         have h_prod : (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) = s.prod := by
           simp [Mul_Mul.eq.MulMul.comm]
-          rw [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength h]
+          rw [MulProdInsertIdxEraseIdx.eq.Prod.GtLength h]
         have hd := Lt_LengthInsertIdxEraseIdx.GtLength h 1
         have hget : ((s.eraseIdx d).insertIdx d 1)[d]'hd = 1 := by simp
         have hx : s[d] * ((s.eraseIdx d).insertIdx d 1)[d]'hd = s[d] := by

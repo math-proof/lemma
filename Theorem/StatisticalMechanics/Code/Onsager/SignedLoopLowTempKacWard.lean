@@ -130,14 +130,10 @@ theorem kwg_evenSubgraph_gadget_membership (ends : E -> Sym2 V)
         · intros
           rfl
       _ = 0 := hsum
-  have hparity :
-      (if kwg_subdivLeftEdge ends e ∈ H then (1 : ZMod 2) else 0) +
-        (if kwg_subdivCentralEdge e ∈ H then 1 else 0) = 0 := by
-    rw [Finset.sum_insert (by simp), Finset.sum_singleton] at hsum'
-    simpa only [kwg_subdivLeftEdge, kwg_subdivCentralEdge,
-      Sym2.eq_swap] using hsum'
-  by_cases hl : kwg_subdivLeftEdge ends e ∈ H <;>
-    by_cases hc : kwg_subdivCentralEdge e ∈ H <;> simp [hl, hc] at hparity ⊢
+  rw [Finset.sum_insert (by simp), Finset.sum_singleton] at hsum'
+  by_cases h1 : s(Sum.inr (e, false), Sum.inl (ends e).out.1) ∈ H <;>
+    by_cases h2 : s(Sum.inr (e, false), Sum.inr (e, true)) ∈ H <;>
+      simp [kwg_subdivLeftEdge, kwg_subdivCentralEdge, Sym2.eq_swap, h1, h2] at hsum' ⊢
 
 theorem kwg_evenSubgraph_gadget_membership_right (ends : E -> Sym2 V)
     (H : Finset (kwg_SubdivEdge V E))
@@ -164,14 +160,10 @@ theorem kwg_evenSubgraph_gadget_membership_right (ends : E -> Sym2 V)
         · intros
           rfl
       _ = 0 := hsum
-  have hparity :
-      (if kwg_subdivCentralEdge e ∈ H then (1 : ZMod 2) else 0) +
-        (if kwg_subdivRightEdge ends e ∈ H then 1 else 0) = 0 := by
-    rw [Finset.sum_insert (by simp), Finset.sum_singleton] at hsum'
-    simpa only [kwg_subdivCentralEdge, kwg_subdivRightEdge,
-      Sym2.eq_swap] using hsum'
-  by_cases hr : kwg_subdivRightEdge ends e ∈ H <;>
-    by_cases hc : kwg_subdivCentralEdge e ∈ H <;> simp [hr, hc] at hparity ⊢
+  rw [Finset.sum_insert (by simp), Finset.sum_singleton] at hsum'
+  by_cases h1 : s(Sum.inr (e, false), Sum.inr (e, true)) ∈ H <;>
+    by_cases h2 : s(Sum.inr (e, true), Sum.inl (ends e).out.2) ∈ H <;>
+      simp [kwg_subdivCentralEdge, kwg_subdivRightEdge, Sym2.eq_swap, h1, h2] at hsum' ⊢
 
 
 end

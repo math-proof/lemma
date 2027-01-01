@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopLowTempCorrelation.Part2
 public import Theorem.StatisticalMechanics.Code.Onsager.SignedLoopGeometricDualWeighted
+import all Def.StatisticalMechanics.Code.Onsager.SignedLoopLowTempDual.Part2
 public import Def.StatisticalMechanics.Code.Onsager.SignedLoopLowTempDual.Part2
 open scoped BigOperators
 open Finset SimpleGraph
@@ -34,15 +35,30 @@ theorem kwg_pathDefectCount_cutSet (P : PlanarZ2Subgraph)
         (kwd_sideBoundary config ∘ Subtype.val) := by
       apply List.countP_congr
       intro edge _
-      simp only [Function.comp_apply, kwg_pathEdgeIndex,
-        decide_eq_true_eq]
-      rw [kwg_mem_cutSet]
-      rcases edge with ⟨edge, hedge⟩
-      induction edge using Sym2.ind with
-      | _ x y =>
-          have hadj := path.adj_of_mem_edges hedge
-          rw [kwg_primalEnds, kwg_isSplit_mk, kwd_sideBoundary_mk]
-          cases config x <;> cases config y <;> decide
+      cases hp : decide (kwg_pathEdgeIndex P path edge ∈
+          kwg_cutSet (kwg_primalEnds P) config) with
+      | true =>
+          have hmem : kwg_pathEdgeIndex P path edge ∈
+              kwg_cutSet (kwg_primalEnds P) config := of_decide_eq_true hp
+          rw [kwg_mem_cutSet] at hmem
+          rcases edge with ⟨edge, hedge⟩
+          simp only [Function.comp_apply]
+          induction edge using Sym2.ind with
+          | _ x y =>
+              simp only [kwg_pathEdgeIndex, kwg_primalEnds, kwg_isSplit_mk] at hmem
+              rw [kwd_sideBoundary_mk]
+              cases hcx : config x <;> cases hcy : config y <;> simp_all
+      | false =>
+          have hmem : ¬(kwg_pathEdgeIndex P path edge ∈
+              kwg_cutSet (kwg_primalEnds P) config) := of_decide_eq_false hp
+          rw [kwg_mem_cutSet] at hmem
+          rcases edge with ⟨edge, hedge⟩
+          simp only [Function.comp_apply]
+          induction edge using Sym2.ind with
+          | _ x y =>
+              simp only [kwg_pathEdgeIndex, kwg_primalEnds, kwg_isSplit_mk] at hmem
+              rw [kwd_sideBoundary_mk]
+              cases hcx : config x <;> cases hcy : config y <;> simp_all
     _ = (path.edges.attach.map Subtype.val).countP
         (kwd_sideBoundary config) := by rw [List.countP_map]
     _ = _ := by simp

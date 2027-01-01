@@ -1,5 +1,5 @@
 import Lemma.List.InsertIdx.eq.Cons_InsertIdxTail.of.Gt_0.GtLength_0
-import Lemma.List.Lt0LengthInsertIdx.of.GeLength
+import Lemma.List.Lt0LengthInsertIdx.GeLength
 import Lemma.Tensor.EqGet0_0
 import Lemma.Tensor.EqUnsqueeze0'0
 import Lemma.Tensor.GetAppend.eq.Get.of.Lt
@@ -30,7 +30,7 @@ private lemma main
   (X : Tensor α s)
   (n : ℕ) :
 -- imply
-  (X.unsqueeze d).resize ⟨0, Lt0LengthInsertIdx.of.GeLength h_s 1⟩ n ≃ (X.resize ⟨0, by grind⟩ n).unsqueeze d := by
+  (X.unsqueeze d).resize ⟨0, Lt0LengthInsertIdx.GeLength h_s 1⟩ n ≃ (X.resize ⟨0, by grind⟩ n).unsqueeze d := by
 -- proof
   simp
   apply SEq.of.All_SEqGetS.Eq.GtLength_0
@@ -108,7 +108,7 @@ private lemma ndarray
   (X : NDArray α s)
   (n : ℕ) :
 -- imply
-  (X.unsqueeze d).resize ⟨0, Lt0LengthInsertIdx.of.GeLength h_s 1⟩ n ≃ (X.resize ⟨0, by grind⟩ n).unsqueeze d := by
+  (X.unsqueeze d).resize ⟨0, Lt0LengthInsertIdx.GeLength h_s 1⟩ n ≃ (X.resize ⟨0, by grind⟩ n).unsqueeze d := by
 -- proof
   simp
   apply SEq.of.All_SEqGetS.Eq.GtLength_0.ndarray

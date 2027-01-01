@@ -9,7 +9,7 @@ open Matrix
 
 @[path]
 private lemma main
-  {S : Type*} [Fintype S] [DecidableEq S] [Nonempty S]
+  [Fintype S] [DecidableEq S] [Nonempty S]
   {P : Matrix S S ℝ} [RowStochastic P]
 -- given
   (h₀ : Aperiodic P)
@@ -18,7 +18,7 @@ private lemma main
   GeometricMixing P := by
 -- proof
   obtain ⟨μ, hμ, hμP⟩ := Any_And_Stationary.of.RowStochastic (P := P)
-  obtain ⟨N, hN, hD⟩ := Any_And_DoeblinMinorizationPow.of.Nonempty.Aperiodic (P := P) inferInstance h₀
+  obtain ⟨N, hN, hD⟩ := Any_And_DoeblinMinorizationPow.Nonempty.Aperiodic (P := P) inferInstance h₀
   obtain ⟨K, hK, hf⟩ := Any_And_ContractingWith.of.DoeblinMinorization hD
   let μ' : Simplex S := ⟨ofL1 μ, by simpa [ofL1] using hμ⟩
   have hfix : Function.IsFixedPt (smat_as_operator (P ^ N)) μ' := by
@@ -27,17 +27,17 @@ private lemma main
     exact (Stationary_Pow.of.Stationary hμP (n := N)).stationary
   have hK1 : (K : ℝ) < 1 := hf.1
   have hKpos : (0 : ℝ) < K := hK
-  have hdist : ∀ (x : S → ℝ), StochasticVec x → ∀ q : ℕ, ∑ s, |(x ᵥ* (P ^ N) ^ q - μ) s| ≤ 2 * (K : ℝ) ^ q := by
+  have hdist : ∀ x : S → ℝ, StochasticVec x → ∀ q : ℕ, ∑ s, |(x ᵥ* (P ^ N) ^ q - μ) s| ≤ 2 * (K : ℝ) ^ q := by
     intro x hx q
     let x' : Simplex S := ⟨ofL1 x, by simpa [ofL1] using hx⟩
     have h := (hf.2.iterate q).dist_le_mul x' μ'
     rw [hfix.iterate q, Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm,
       GetIterateSmatAsOperator.eq.ToLp1VecMulOfLp_Pow.of.Simplex] at h
-    have h2 : ‖(x' : l1Space S) - (μ' : l1Space S)‖ ≤ 2 := by
-      calc _ ≤ ‖(x' : l1Space S)‖ + ‖(μ' : l1Space S)‖ := norm_sub_le _ _
-        _ = 2 := by
-          simp only [x', μ', L1Norm.eq.One.of.StochasticVec hx, L1Norm.eq.One.of.StochasticVec hμ]
-          norm_num
+    have h2 : ‖(x' : l1Space S) - (μ' : l1Space S)‖ ≤ 2 := calc
+      _ ≤ ‖(x' : l1Space S)‖ + ‖(μ' : l1Space S)‖ := norm_sub_le _ _
+      _ = 2 := by
+        simp only [x', μ', L1Norm.eq.One.of.StochasticVec hx, L1Norm.eq.One.of.StochasticVec hμ]
+        norm_num
     have h3 := h.trans (mul_le_mul_of_nonneg_left h2 (by positivity))
     rw [Norm.eq.Sum_AbsOfLp] at h3
     simp [x', μ', ofL1] at h3
@@ -72,3 +72,4 @@ private lemma main
 
 
 -- created on 2026-09-26
+-- updated on 2027-01-01

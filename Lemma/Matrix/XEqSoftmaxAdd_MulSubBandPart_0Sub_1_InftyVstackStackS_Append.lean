@@ -146,6 +146,15 @@ private lemma main
         rw [dite_eq_right hcond, dite_eq_right hc]
   rw [← BandPart_0.eq.TriuTril (𝟙[n, n] : ℝ* ^ (n × n))]
   have hband := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := 0) (u := u - 1) A
+  have hbr :
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part 0 (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
+      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part 0 (u - 1)) * ∞) := by
+    ext i j
+    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part 0 (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
+      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part 0 (u - 1)) i j * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  rw [← hbr] at hband
   refine (hband i j).trans (XEq.of.Eq ?_)
   have hite :
     Div.div (((A.exp.tril (u - 1 : ℕ)).triu) i j)
@@ -358,7 +367,17 @@ private lemma tf
     all_goals
       try rfl
   rw [← BandPart_0.eq.TriuTril (𝟙[n, n] : ℝ* ^ (n × n))]
-  refine (XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := 0) (u := u - 1) A i j).trans (XEq.of.Eq ?_)
+  have hX := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := 0) (u := u - 1) A i j
+  have hbr :
+    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part 0 (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
+      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part 0 (u - 1)) * ∞) := by
+    ext i j
+    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part 0 (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
+      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part 0 (u - 1)) i j * ∞
+    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
+    ring
+  rw [← hbr] at hX
+  refine (hX).trans (XEq.of.Eq ?_)
   have hite :
     Div.div (((A.exp.tril (u - 1 : ℕ)).triu) i j)
       (Function.sum (Function.exp (Function.getSliceFin A[i]
@@ -2164,4 +2183,4 @@ private lemma bilinear_matrix_attention_biased_upper_triangle_tf
 
 
 -- created on 2022-01-02
--- updated on 2026-12-27
+-- updated on 2027-01-01

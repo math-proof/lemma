@@ -32,6 +32,7 @@ public import Theorem.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part4
 
 open Real MeasureTheory MeasureTheory.Measure
 open scoped FourierTransform ComplexInnerProductSpace SchwartzMap
+open TestFunctions
 
 
 noncomputable section
@@ -51,7 +52,7 @@ variable {n : ℕ}
 function is `f`: namely, `𝓕⁻¹ (⟨ξ⟩^{-s} f)` as a tempered distribution. -/
 def Hs.fromL2 (s : ℝ)
     (f : MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))) :
-    Hs n s := by
+    Hs (n := n) s := by
 
   set w : EuclideanSpace ℝ (Fin n) → ℂ := fun ξ => (sobolevWeight n s ξ : ℂ)⁻¹
 
@@ -61,7 +62,7 @@ def Hs.fromL2 (s : ℝ)
 
   set u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ) := 𝓕⁻ v
 
-  have hmem : MemHs n s u := by
+  have hmem : MemHs (n := n) s u := by
     refine ⟨↑↑f, Lp.memLp f, fun φ => ?_⟩
 
     have hFu : 𝓕 u = v := FourierInversion.fourier_inverse_right v

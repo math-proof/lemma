@@ -29,11 +29,12 @@ private lemma main :
   have h_Ge_0 := Ge.of.Gt h_pos
   have h_Lt := SinDivPi9.lt.Div1'2
   unfold f at h_f
-  have := In_Ico.of.Le.Lt h_Ge_0 h_Lt
-  have := In_IooDivS.of.In_Ico0.Sub.eq.DivSqrt3'2 this h_f
+  rw [← h_t] at h_Lt
+  have := In_IooDivS.of.In_Ico0.Sub.eq.DivSqrt3'2 ⟨h_Ge_0, h_Lt⟩ h_f
   simp at this
   norm_num at this
   assumption
 
 
 -- created on 2025-03-24
+-- updated on 2027-01-01

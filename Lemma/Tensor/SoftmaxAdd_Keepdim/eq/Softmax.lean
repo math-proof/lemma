@@ -40,7 +40,7 @@ private lemma main
       simp [@Vector.GetMul.eq.MulGetS.fin]
       have h_prod : (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) = s.prod := by
         simp [Mul_Mul.eq.MulMul.comm]
-        rw [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength]
+        rw [MulProdInsertIdxEraseIdx.eq.Prod.GtLength]
       repeat rw [GetCast.eq.Get.of.Eq.fin h_prod]
       simp only [← h_prod] at h_t
       let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
@@ -58,7 +58,7 @@ private lemma main
       ·
         simp [ProdDropInsertIdxEraseIdx.eq.ProdDrop_Add_1.GtLength h]
         simp [GetExp.eq.ExpGet.fin]
-        rw [DivMulS.eq.Div.Ne_0]
+        rw [mul_div_mul_right]
         apply Real.NeExp_0
       repeat rw [ProdInsertIdx.eq.Prod]
     ·
@@ -139,7 +139,7 @@ private lemma ndarray
   let b := (Exp.exp δ).keepdim.data i
   let c := ((Exp.exp X).sum d).keepdim.data i
   change a * b / (c * b) = a / c
-  apply DivMulS.eq.Div.Ne_0
+  apply mul_div_mul_right
   change (Exp.exp δ).keepdim.data i ≠ 0
   rw [← ExpKeepdim.eq.KeepdimExp.ndarray (X := δ) (d := d)]
   change Exp.exp (δ.keepdim.data i) ≠ 0
@@ -147,4 +147,4 @@ private lemma ndarray
 
 
 -- created on 2025-12-04
--- updated on 2026-12-27
+-- updated on 2027-01-01

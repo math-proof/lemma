@@ -5,7 +5,7 @@ public import Instance.ModularCurve_TateSlots
 public import Def.ModularCurve_LaurentCoeff
 public import Theorem.LaurentSeries.KatzLevelPCusps
 public import Def.WeierstrassCurve_Velu
-public import Macro.WeierstrassCurve_VeluPointMap
+public import Syntax.Macro.WeierstrassCurve_VeluPointMap
 public import Def.WeierstrassCurve_VariableChangePointEquiv
 
 @[expose] public section

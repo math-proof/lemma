@@ -1,8 +1,8 @@
+import Lemma.Tensor.XEqToTorchS
 import Lemma.Tensor.DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Band
 open Tensor
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 800000
 
-private lemma sc_ext {x y : ℝ} (h : x = y) : (x : Tensor ℝ []) = (y : Tensor ℝ []) := by rw [h]
 
 private lemma ndarray_sc_ext
   {x y : ℝ}
@@ -12,37 +12,6 @@ private lemma ndarray_sc_ext
   (x : NDArray ℝ []) = (y : NDArray ℝ []) := by
 -- proof
   rw [h]
-
-@[path]
-private lemma main
-  {n d_z : ℕ}
-  {l u : ℕ}
-  {Q K V : Fin n → Fin d_z → ℝ}
-  {K' V' : Fin n → Fin n → Fin d_z → ℝ}
-  {K'' V'' : Fin n → ℕ → Fin d_z → ℝ}
--- given
-  (h₀ : ∀ i j t, K'' i j t = K' i ⟨min (n - 1) (j + (i.val + 1 - l)), by have := i.2; omega⟩ t)
-  (h₁ : ∀ i j t, V'' i j t = V' i ⟨min (n - 1) (j + (i.val + 1 - l)), by have := i.2; omega⟩ t)
-  (h_l : 0 < l)
-  (h_u : 0 < u)
-  (i : Fin n) :
--- imply
-  let Ξ : Tensor ℝ* [n, n] := [i < n] [j < n] (Bool.toNat (decide ((i.val : ℤ) < (j.val : ℤ) + l ∧ (j.val : ℤ) < (i.val : ℤ) + u)))
-  let A₀ : Tensor ℝ* [n, n] := ([i < n] [j < n] ((((∑ t, Q i t * (K j t + K' i j t)) / √(d_z : ℝ)) : ℝ) : Tensor ℝ []) : Tensor ℝ [n, n])
-  let Vᵢ : Tensor ℝ [n, d_z] := [j < n] [s < d_z] ((V j s + V' i j s : ℝ) : Tensor ℝ [])
-  ((A₀ + (Ξ - 1) * ∞).softmax.get i) ⬝ᵥ (Vᵢ : Tensor ℝ* [n, d_z]) ≈
-    ((([s < d_z] ((∑ j' : Fin (min n (i.val + u) - (i.val + 1 - l)), Real.exp ((∑ t, Q i t * (K ⟨i.val + 1 - l + j', by have := j'.2; omega⟩ t + K'' i j' t)) / √(d_z : ℝ)) / (∑ k' : Fin (min n (i.val + u) - (i.val + 1 - l)), Real.exp ((∑ t, Q i t * (K ⟨i.val + 1 - l + k', by have := k'.2; omega⟩ t + K'' i k' t)) / √(d_z : ℝ))) * (V ⟨i.val + 1 - l + j', by have := j'.2; omega⟩ s + V'' i j' s) : ℝ) : Tensor ℝ [])) : Tensor ℝ [d_z]) : Tensor ℝ* [d_z]) := by
--- proof
-  intro Ξ A₀ Vᵢ
-  have h_main := DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Band.window h_l h_u (fun i j => ((∑ t, Q i t * (K j t + K' i j t)) / √(d_z : ℝ))) (fun i j s => V j s + V' i j s) i
-  refine h_main.trans (Tensor.XEq.of.Eq ?_)
-  congr 1
-  congr 1
-  funext s
-  apply sc_ext
-  have e : ∀ j' : Fin (min n (i.val + u) - (i.val + 1 - l)), ((⟨min (n - 1) (j'.val + (i.val + 1 - l)), by have := i.2; omega⟩ : Fin n)) = ⟨i.val + 1 - l + j', by have := j'.2; omega⟩ :=
-    fun j' => Fin.ext (by have := j'.2; simp only; omega)
-  simp only [h₀, h₁, e]
 
 @[path]
 private lemma ndarray
@@ -72,6 +41,29 @@ private lemma ndarray
   have e : ∀ j' : Fin (n ⊓ (i.val + u) - (i.val + 1 - l)), (⟨(n - 1) ⊓ (j'.val + (i.val + 1 - l)), by omega⟩ : Fin n) = ⟨i.val + 1 - l + j', by omega⟩ :=
     fun j' => Fin.ext (by simp only; omega)
   simp only [h₀, h₁, e]
+
+@[path]
+private lemma main
+  {n d_z l u : ℕ}
+  {Q K V : Fin n → Fin d_z → ℝ}
+  {K' V' : Fin n → Fin n → Fin d_z → ℝ}
+  {K'' V'' : Fin n → ℕ → Fin d_z → ℝ}
+-- given
+  (h₀ : ∀ i j t, K'' i j t = K' i ⟨min (n - 1) (j + (i.val + 1 - l)), by have := i.2; omega⟩ t)
+  (h₁ : ∀ i j t, V'' i j t = V' i ⟨min (n - 1) (j + (i.val + 1 - l)), by have := i.2; omega⟩ t)
+  (h_l : 0 < l)
+  (h_u : 0 < u)
+  (i : Fin n) :
+-- imply
+  let Ξ : NDArray ℝ* [n, n] := [i : n] [j : n] ((decide ((i.val : ℤ) < (j.val : ℤ) + l ∧ (j.val : ℤ) < (i.val : ℤ) + u) : Bool).toNat)
+  let A₀ : NDArray ℝ* [n, n] := ([i : n] [j : n] (((∑ t, Q i t * (K j t + K' i j t)) / √(d_z : ℝ) : ℝ) : NDArray ℝ []) : NDArray ℝ [n, n])
+  let Vᵢ : NDArray ℝ [n, d_z] := [j : n] [s : d_z] ((V j s + V' i j s : ℝ) : NDArray ℝ [])
+  (((A₀ + (Ξ - 1) * ∞).softmax.get i) ⬝ᵥ (Vᵢ : NDArray ℝ* [n, d_z])).toTorch ≈
+    ((([s : d_z] ((∑ j' : Fin (n ⊓ (i.val + u) - (i.val + 1 - l)), Real.exp ((∑ t, Q i t * (K ⟨i.val + 1 - l + j', by omega⟩ t + K'' i j' t)) / √(d_z : ℝ)) / (∑ k' : Fin (n ⊓ (i.val + u) - (i.val + 1 - l)), Real.exp ((∑ t, Q i t * (K ⟨i.val + 1 - l + k', by omega⟩ t + K'' i k' t)) / √(d_z : ℝ))) * (V ⟨i.val + 1 - l + j', by omega⟩ s + V'' i j' s) : ℝ) : NDArray ℝ []) : NDArray ℝ [d_z]) : NDArray ℝ* [d_z])).toTorch := by
+-- proof
+  let : NeZero l := ⟨h_l.ne'⟩
+  let : NeZero u := ⟨h_u.ne'⟩
+  exact XEqToTorchS (ndarray (l := l) (u := u) (Q := Q) (K := K) (V := V) h₀ h₁ i)
 
 alias Tensor.EqSoftmax.of.Eq_Relu.Eq_Min.Eq.Eq.bert.position_representation.relative.band_part_mask := main
 

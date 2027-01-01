@@ -2,6 +2,7 @@ import Lemma.Tensor.EqMul_0'0
 import Lemma.Tensor.EqMul_1
 import Lemma.Tensor.GetDot.eq.Sum_MulGetS
 import Lemma.Tensor.GetEye.eq.Delta
+import Def.Tensor.Tensor.Nat
 open Nat Tensor
 
 

@@ -1,10 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FK.BoxTiling
+public import Def.StatisticalMechanics.Code.FK.BoxTiling
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.FK.BoxTiling.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKInterfaceSubadd.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPrimitives
 public import Theorem.StatisticalMechanics.Code.Lattice.BoxSurfaceVolume.Part5
-public import Instance.StatisticalMechanics.Code.FK.SignOrthantTiling.Part2
+public import Instance.Function_DecidableRelAdjSot_repGraph
+public import Instance.IsEmpty.Sym2PEmpty
 open MeasureTheory Set Filter Topology Real
 open scoped BigOperators
 open SimpleGraph

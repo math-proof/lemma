@@ -137,7 +137,7 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.Lemma_2_13_3
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Lemma_2_8_5
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Prop_1_45_10
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Proposition_1_34_7
-public import Theorem.Category.Atlas.v1.TensorCategories.code.Proposition_1_45_15
+public import Lemma.Category.Atlas.v1.TensorCategories.code.Proposition_1_45_15
 public import Lemma.Category.Atlas.v1.TensorCategories.code.Proposition_1_48_2
 public import Lemma.Category.Atlas.v1.TensorCategories.code.Proposition_2_14_14
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Proposition_2_7_7

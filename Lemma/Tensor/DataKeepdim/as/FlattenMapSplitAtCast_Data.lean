@@ -1,5 +1,5 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
-import Lemma.List.MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength
+import Lemma.List.MulProdInsertIdxEraseIdx.eq.Prod.GtLength
 import Lemma.Tensor.DataRepeat.as.FlattenMapSplitAtData
 import Lemma.Tensor.DataUnsqueeze.as.Data
 import Lemma.Tensor.Keepdim.as.RepeatUnsqueeze
@@ -29,7 +29,7 @@ private lemma main
   ·
     simp [Mul_Mul.eq.MulMul.comm]
     simp [EqSetInsertIdxEraseIdx.of.GtLength]
-    apply MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength
+    apply MulProdInsertIdxEraseIdx.eq.Prod.GtLength
   ·
     rw [DataUnsqueeze.eq.Cast_Data]
 
@@ -56,7 +56,7 @@ private lemma ndarray
   ·
     simp [Mul_Mul.eq.MulMul.comm]
     simp [EqSetInsertIdxEraseIdx.of.GtLength]
-    apply MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength
+    apply MulProdInsertIdxEraseIdx.eq.Prod.GtLength
   ·
     rw [Unsqueeze.eq.TensorCast_Data.ndarray]
 

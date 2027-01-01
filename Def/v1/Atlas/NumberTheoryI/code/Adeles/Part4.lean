@@ -57,10 +57,12 @@ noncomputable def localBaseChangeMap (K L : Type*) [Field K] [NumberField K]
     (w : HeightOneSpectrum (𝓞 L)) :
     WithVal (HeightOneSpectrum.valuation K (primeBelow K L w)) →+*
       w.adicCompletion L :=
-  (UniformSpace.Completion.coeRingHom (α := WithVal (HeightOneSpectrum.valuation L w))).comp
-    ((WithVal.equiv (HeightOneSpectrum.valuation L w)).symm.toRingHom.comp
-      ((algebraMap K L).comp
-        (WithVal.equiv (HeightOneSpectrum.valuation K (primeBelow K L w))).toRingHom))
+  (HeightOneSpectrum.adicCompletion.equiv L w).symm.toRingHom.comp
+    ((UniformSpace.Completion.coeRingHom
+        (α := WithVal (HeightOneSpectrum.valuation L w))).comp
+      ((WithVal.equiv (HeightOneSpectrum.valuation L w)).symm.toRingHom.comp
+        ((algebraMap K L).comp
+          (WithVal.equiv (HeightOneSpectrum.valuation K (primeBelow K L w))).toRingHom)))
 
 end RestrictedProductDirectLimit
 end NumberField.Adeles

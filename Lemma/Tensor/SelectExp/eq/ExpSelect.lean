@@ -1,5 +1,5 @@
 import Lemma.Bool.Cast.of.SEq.Eq
-import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
+import Lemma.List.MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength
 import Lemma.Tensor.DataExp.eq.ExpData
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
 import Lemma.Vector.ExpCast.as.Exp.of.Eq
@@ -28,7 +28,7 @@ private lemma main
   conv_rhs => rw [DataExp.eq.ExpData]
   rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
   conv_rhs => rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
-  have h_length_slice := MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength d.isLt i.isLt
+  have h_length_slice := MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength d.isLt i.isLt
   rw [ExpCast.eq.Cast_Exp.of.Eq]
   ·
     apply Cast.of.SEq.Eq
@@ -55,7 +55,7 @@ private lemma ndarray
 -- imply
   (exp X).select d i = exp (X.select d i) := by
 -- proof
-  have h_length_slice := MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
+  have h_length_slice := MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
   apply congrArg NDArray.mk
   funext j
   simp only [NDArray.select]

@@ -379,19 +379,19 @@ private lemma main_keep
   simp
   have h_prod : (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) = s.prod := by
     simp [Mul_Mul.eq.MulMul.comm]
-    apply MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength
+    apply MulProdInsertIdxEraseIdx.eq.Prod.GtLength
   repeat rw [GetCast.eq.Get.of.Eq.fin (by grind)]
   have h_lt : t < n * (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) := by
     simp [Mul_Mul.eq.MulMul.comm]
     simp [MulMul.eq.Mul_Mul]
-    rwa [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength]
+    rwa [MulProdInsertIdxEraseIdx.eq.Prod.GtLength]
   let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
   let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
   have h_q' := q'.isLt
   have h_r' := r'.isLt
   have h_lt : r < (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) := by
     simp [Mul_Mul.eq.MulMul.comm]
-    rwa [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength]
+    rwa [MulProdInsertIdxEraseIdx.eq.Prod.GtLength]
   let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
   let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
   have h_qₐ := qₐ.isLt
@@ -451,12 +451,12 @@ private lemma ndarray_main_keep
   rw [hgetKL, hgetKR]
   have h_prod : (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) = s.prod := by
     simp [Mul_Mul.eq.MulMul.comm]
-    apply MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength
+    apply MulProdInsertIdxEraseIdx.eq.Prod.GtLength
   have h_ltL : (t : ℕ) <
       n * (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) := by
     simp [Mul_Mul.eq.MulMul.comm]
     simp [MulMul.eq.Mul_Mul]
-    rwa [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength]
+    rwa [MulProdInsertIdxEraseIdx.eq.Prod.GtLength]
   let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_ltL
   let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
   have h_q' := q'.isLt
@@ -464,7 +464,7 @@ private lemma ndarray_main_keep
   have h_ltR : (r : ℕ) <
       (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) := by
     simp [Mul_Mul.eq.MulMul.comm]
-    rwa [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength]
+    rwa [MulProdInsertIdxEraseIdx.eq.Prod.GtLength]
   let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_ltR
   let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
   have h_qₐ := qₐ.isLt

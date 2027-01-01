@@ -1,5 +1,5 @@
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
-import Lemma.List.GetSet.eq.Get_0.of.Gt_0.GtLength_0
+import Lemma.List.GetSet.eq.Get_0.Gt_0.GtLength_0
 import Lemma.List.ProdSet__Mul_Get.eq.Mul_Prod.of.GtLength
 import Lemma.List.ProdTailSet.eq.Mul_ProdTailDrop.LtLength_0.Gt_0
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
@@ -120,10 +120,10 @@ private lemma main
         rw [ProdTake_1.eq.HeadD_1]
     ·
       rw [HeadD.eq.Get_0.GtLength_0 (by simpa)]
-      rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 h_s h_d]
+      rw [GetSet.eq.Get_0.Gt_0.GtLength_0 h_s h_d]
       rw [ProdTake_1.eq.Get_0.GtLength_0 (by simpa)]
       simp
-      rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 h_s h_d]
+      rw [GetSet.eq.Get_0.Gt_0.GtLength_0 h_s h_d]
 
 @[path]
 private lemma ndarray

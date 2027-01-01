@@ -33,7 +33,7 @@ private lemma ndarray
 -- proof
   apply ndarray_data_injective
   funext i
-  simp only [NDArray.get, List.tail_cons, List.prod_cons, Fin.val_zero,
+  simp only [NDArray.get, NDArray.toVector, List.tail_cons, List.prod_cons, Fin.val_zero,
     Nat.zero_mul, Nat.zero_add]
   have hi : (⟨i.val, by simpa using i.isLt⟩ : Fin (1 :: s).prod) =
       Fin.cast (by simp) i := by
@@ -50,4 +50,4 @@ private lemma ndarray
 
 
 -- created on 2026-01-10
--- updated on 2026-12-14
+-- updated on 2027-01-01

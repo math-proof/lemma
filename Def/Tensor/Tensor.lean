@@ -51,3 +51,27 @@ def NDArray.cot [Cot α] (x : NDArray α s) : NDArray α s :=
 def Torch.Tensor.cot {α : Type _} {s : List Nat} [Cot α] (x : Torch.Tensor α s) :
     Torch.Tensor α s :=
   x.map Cot.cot
+
+/-- Apply [tangent](https://docs.pytorch.org/docs/stable/generated/torch.tan.html) elementwise. -/
+def Tensor.tan [Tan α] (x : Tensor α s) : Tensor α s :=
+  x.map Tan.tan
+
+/-- Apply [tangent](https://docs.pytorch.org/docs/stable/generated/torch.tan.html) to each flat array entry. -/
+def NDArray.tan [Tan α] (x : NDArray α s) : NDArray α s :=
+  x.map Tan.tan
+
+/-- Apply [tangent](https://docs.pytorch.org/docs/stable/generated/torch.tan.html) at each Torch tensor coordinate. -/
+def Torch.Tensor.tan {α : Type _} {s : List Nat} [Tan α] (x : Torch.Tensor α s) : Torch.Tensor α s :=
+  x.map Tan.tan
+
+/-- Apply [sine](https://docs.pytorch.org/docs/stable/generated/torch.sin.html) elementwise. -/
+def Tensor.sin [Sin α] (x : Tensor α s) : Tensor α s :=
+  x.map Sin.sin
+
+/-- Apply [sine](https://docs.pytorch.org/docs/stable/generated/torch.sin.html) to each flat array entry. -/
+def NDArray.sin [Sin α] (x : NDArray α s) : NDArray α s :=
+  x.map Sin.sin
+
+/-- Apply [sine](https://docs.pytorch.org/docs/stable/generated/torch.sin.html) at each Torch tensor coordinate. -/
+def Torch.Tensor.sin {α : Type _} {s : List Nat} [Sin α] (x : Torch.Tensor α s) : Torch.Tensor α s :=
+  x.map Sin.sin

@@ -16,6 +16,9 @@ public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.AdicCompletionAlgebra
 public import Theorem.v1.Atlas.NumberTheoryI.code.AdicCompletionAlgebra.Part3
+import all Def.v1.Atlas.NumberTheoryI.code.Adeles.Part4
+public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part4
+import all Def.v1.Atlas.NumberTheoryI.code.Adeles.Part5
 public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part5
 
 
@@ -75,8 +78,13 @@ lemma baseChangeAtPrime_mem_integers (K L : Type*) [Field K] [NumberField K]
       exact (Valued.isClopen_valuationSubring
         ((primeBelow K L w).adicCompletion K)).2.isClosed_compl
     ·
-      have hf_cont : Continuous (baseChangeAtPrime K L w) :=
-        UniformSpace.Completion.continuous_extension
+      have hf_cont : Continuous (baseChangeAtPrime K L w) := by
+        have hmid : Continuous ⇑(UniformSpace.Completion.extensionHom
+            (localBaseChangeMap K L w) (localBaseChangeMap_continuous K L w)) :=
+          UniformSpace.Completion.continuous_extension
+        exact hmid.comp
+          (HeightOneSpectrum.adicCompletion.continuous_toCompletion
+            (K := K) (v := primeBelow K L w))
       have : {y : (primeBelow K L w).adicCompletion K |
           Valued.v ((baseChangeAtPrime K L w) y) ≤ 1} =
           (baseChangeAtPrime K L w :
@@ -92,22 +100,27 @@ lemma baseChangeAtPrime_mem_integers (K L : Type*) [Field K] [NumberField K]
       Valued.v (↑k : (primeBelow K L w).adicCompletion K) ≤ 1 →
         Valued.v ((baseChangeAtPrime K L w) (↑k : (primeBelow K L w).adicCompletion K)) ≤ 1 := by
     intro k hk
+    rw [HeightOneSpectrum.adicCompletion.valued_ofCompletion_apply] at hk
     rw [Valued.valuedCompletion_apply] at hk
 
     have hf_coe : (baseChangeAtPrime K L w) (↑k : (primeBelow K L w).adicCompletion K) =
-        localBaseChangeMap K L w k :=
-      UniformSpace.Completion.extensionHom_coe _ (localBaseChangeMap_continuous K L w) k
+        localBaseChangeMap K L w k := by
+      simp only [baseChangeAtPrime, RingHom.coe_comp, Function.comp_apply,
+        RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+        HeightOneSpectrum.adicCompletion.equiv_apply,
+        HeightOneSpectrum.adicCompletion.toCompletion_ofCompletion,
+        UniformSpace.Completion.extensionHom_coe]
     rw [hf_coe]
 
 
     have hval : Valued.v ((localBaseChangeMap K L w) k) =
         HeightOneSpectrum.valuation L w (algebraMap K L
           ((WithVal.equiv (HeightOneSpectrum.valuation K (primeBelow K L w))) k)) := by
-      simp only [localBaseChangeMap, RingHom.coe_comp, Function.comp_apply,
-        RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
-      erw [Valued.valuedCompletion_apply]
-      rw [← WithVal.val_apply_equiv (HeightOneSpectrum.valuation L w)]
-      simp only [RingEquiv.apply_symm_apply]
+      simp [localBaseChangeMap, HeightOneSpectrum.adicCompletion.equiv,
+        HeightOneSpectrum.adicCompletion.equivCompletion,
+        HeightOneSpectrum.adicCompletion.valued_ofCompletion_apply,
+        UniformSpace.Completion.coeRingHom, Valued.valuedCompletion_apply,
+        WithVal.valued_toVal]
     rw [hval]
 
 
@@ -117,7 +130,10 @@ lemma baseChangeAtPrime_mem_integers (K L : Type*) [Field K] [NumberField K]
     exact pow_le_one₀ (WithZero.zero_le _) hk
 
 
-  exact UniformSpace.Completion.induction_on x hclosed (fun k => hdense k) hx
+  exact (HeightOneSpectrum.denseRange_algebraMap (K := K) (v := primeBelow K L w)).induction_on
+    x hclosed (fun k₀ => by
+      simpa [HeightOneSpectrum.algebraMap_adicCompletion] using
+        hdense ((WithVal.equiv (HeightOneSpectrum.valuation K (primeBelow K L w))).symm k₀)) hx
 
 lemma baseChange_restricted_condition (K L : Type*) [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L] [FiniteDimensional K L]
@@ -149,7 +165,7 @@ lemma baseChange_restricted_condition (K L : Type*) [Field K] [NumberField K]
 
     have hinj : Function.Injective (HeightOneSpectrum.asIdeal (R := 𝓞 L)) :=
       fun a b h => HeightOneSpectrum.ext_iff.mpr h
-    apply Set.Finite.subset ((primesOver_finite v.asIdeal (𝓞 L)).preimage hinj.injOn)
+    apply Set.Finite.subset ((_root_.primesOver_finite v.asIdeal (𝓞 L)).preimage hinj.injOn)
     intro w hw
     simp only [Set.mem_setOf_eq, Set.mem_preimage] at hw ⊢
     refine ⟨w.isPrime, ⟨?_⟩⟩
@@ -182,10 +198,23 @@ lemma baseChange_commutes (K L : Type*) [Field K] [NumberField K]
 
   simp only [HeightOneSpectrum.algebraMap_adicCompletion, Function.comp]
 
-  simp only [baseChangeAtPrime, UniformSpace.Completion.extensionHom_coe]
-
-  simp only [localBaseChangeMap, RingHom.comp_apply]
-  simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
+  have hbc : (baseChangeAtPrime K L w)
+      ((algebraMap K ((primeBelow K L w).adicCompletion K)) k) =
+      localBaseChangeMap K L w
+        ((WithVal.equiv (HeightOneSpectrum.valuation K (primeBelow K L w))).symm k) := by
+    simp [baseChangeAtPrime, HeightOneSpectrum.algebraMap_adicCompletion,
+      HeightOneSpectrum.adicCompletion.equiv,
+      HeightOneSpectrum.adicCompletion.equivCompletion,
+      UniformSpace.Completion.extensionHom_coe, WithVal.equiv_symm_apply]
+  change (baseChangeAtPrime K L w) ((algebraMap K ((primeBelow K L w).adicCompletion K)) k) =
+    ((algebraMap K (FiniteAdeleRing (𝓞 L) L)) k) w
+  rw [hbc]
+  simp only [localBaseChangeMap, RingHom.coe_comp, Function.comp_apply,
+    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    RingEquiv.apply_symm_apply, RingHom.comp_apply]
+  simp [HeightOneSpectrum.adicCompletion.equiv,
+    HeightOneSpectrum.adicCompletion.equivCompletion, WithVal.equiv_symm_apply,
+    UniformSpace.Completion.coeRingHom]
   rfl
 
 end RestrictedProductDirectLimit

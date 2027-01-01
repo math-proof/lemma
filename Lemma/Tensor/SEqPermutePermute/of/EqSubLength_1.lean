@@ -1,4 +1,4 @@
-import Lemma.List.EqPermutePermute.of.In_Ioo_Length
+import Lemma.List.EqPermutePermute.In_Ioo_Length
 import Lemma.List.EqRotatePermute.of.GtLength_0
 import Lemma.Nat.ToNatSub_Neg.eq.Add1
 import Lemma.Tensor.Permute.eq.Ite
@@ -23,7 +23,7 @@ private lemma main
   simp
   split_ifs with h_sub h_neg
   repeat omega
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := 0) (j := s.length - 1) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := 0) (j := s.length - 1) ⟨by omega, by omega⟩
   simp at h_permute
   apply SEqCast.of.SEq.Eq
   ·
@@ -76,7 +76,7 @@ private lemma ndarray
   simp
   split_ifs with h_sub h_neg
   repeat omega
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := 0) (j := s.length - 1) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := 0) (j := s.length - 1) ⟨by omega, by omega⟩
   simp at h_permute
   apply SEqCast.of.SEq.Eq
   ·

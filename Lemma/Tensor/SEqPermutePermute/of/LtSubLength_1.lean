@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.DropPermute.eq.Drop_Add_1.GtLength_0
-import Lemma.List.EqPermutePermute.of.In_Ioo_Length
+import Lemma.List.EqPermutePermute.In_Ioo_Length
 import Lemma.List.ProdDropTakePermute.eq.Get_0.GtLength
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.List.TakePermute.eq.TailTake.of.GtLength
@@ -36,7 +36,7 @@ private lemma main
   simp
   split_ifs with h_sub h_pos h_eq_d
   repeat omega
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := 0) (j := d) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := 0) (j := d) ⟨by omega, by omega⟩
   simp at h_permute
   have h_lt_add_1 := LtAdd.of.Lt_Sub h
   apply SEq.of.SEqDataS.Eq
@@ -207,7 +207,7 @@ private lemma ndarray
   have h_i : s.length > 0 := by omega
   rw [Tensor.Permute.eq.Ite.ndarray (X.permute ⟨0, by omega⟩ d) ⟨d, by simp; omega⟩ (-d)]
   simp
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := 0) (j := d) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := 0) (j := d) ⟨by omega, by omega⟩
   simp at h_permute
   have h_toNatSub := Cast.eq.OfNat (α := ℤ) 1 ▸ ToNatSub_Neg.eq.Add 1 d
   split_ifs

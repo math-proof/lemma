@@ -1,5 +1,5 @@
 import Lemma.Tensor.Pad1.eq.AppendReplicateSub1Pad1.of.Le.Le_Length
-import Lemma.List.LengthZipWithLcm.eq.Length.of.EqLengthS
+import Lemma.List.LengthZipWith_Lcm.eq.Length.EqLengthS
 import Lemma.List.ZipWithLcmReplicate1.eq.Replicate1
 open Tensor List
 
@@ -22,7 +22,7 @@ private lemma main
   rw [Pad1.eq.AppendReplicateSub1Pad1.of.Le.Le_Length s hs hm, Pad1.eq.AppendReplicateSub1Pad1.of.Le.Le_Length s' hs' hm,
     List.zipWith_append (by simp), ZipWithLcmReplicate1.eq.Replicate1]
   have hzip_len : ((pad1 s n).zipWith Nat.lcm (pad1 s' n)).length = n := by
-    rw [LengthZipWithLcm.eq.Length.of.EqLengthS _ _ hlen, pad1_length s n hs]
+    rw [LengthZipWith_Lcm.eq.Length.EqLengthS _ _ hlen, pad1_length s n hs]
   change
     List.replicate (m - ((pad1 s n).zipWith Nat.lcm (pad1 s' n)).length) 1 ++
         (pad1 s n).zipWith Nat.lcm (pad1 s' n) =

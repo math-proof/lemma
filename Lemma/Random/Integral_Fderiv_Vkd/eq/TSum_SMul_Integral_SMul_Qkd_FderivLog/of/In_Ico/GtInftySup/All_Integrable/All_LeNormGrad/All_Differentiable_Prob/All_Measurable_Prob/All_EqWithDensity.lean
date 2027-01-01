@@ -173,7 +173,7 @@ private lemma main
           exact hφV.aestronglyMeasurable)).symm
     have hlaw := Map.eq.Trans.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ θ t
     have hInt : Integrable (fun y => fderiv ℝ (fun θ => M.V0 R θ γ y) θ)
-        (M.transK ∘ₘ M θ.map (fun ω ↦ (s t ω, a t ω))) := by
+        (M.transK ∘ₘ (M θ).map (fun ω ↦ (s t ω, a t ω))) := by
       rw [← hlaw]
       exact Integrable.of_bound hgm.aestronglyMeasurable C
         (Filter.Eventually.of_forall hCb)
@@ -183,7 +183,7 @@ private lemma main
       _ = ∫ p : 𝒮 × 𝒜, ∫ y, fderiv ℝ (fun θ => M.V0 R θ γ y) θ ∂(M.trans p)
             ∂((M θ).map (fun ω ↦ (s t ω, a t ω))) := hpath
       _ = ∫ x, fderiv ℝ (fun θ => M.V0 R θ γ x) θ
-            ∂(M.transK ∘ₘ M θ.map (fun ω ↦ (s t ω, a t ω))) :=
+            ∂(M.transK ∘ₘ (M θ).map (fun ω ↦ (s t ω, a t ω))) :=
         (Measure.Integral.eq.Integral_Integral.of.Integrable_Bind hInt).symm
       _ = _ := by rw [hlaw]
   have hI₁ : Integrable

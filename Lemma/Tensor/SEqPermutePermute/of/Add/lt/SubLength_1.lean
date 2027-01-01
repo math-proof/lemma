@@ -1,7 +1,7 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.DropPermute.eq.Drop
 import Lemma.List.DropTake_Add_1Add.eq.Get.GtLength_Add
-import Lemma.List.EqPermutePermute.of.In_Ioo_Length
+import Lemma.List.EqPermutePermute.In_Ioo_Length
 import Lemma.List.ProdDrop.eq.MulProdS
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.List.ProdTakeDrop.eq.Get.GtLength
@@ -45,7 +45,7 @@ private lemma main
   have h_i_pos := NeZero.pos i
   rw [@Tensor.Permute.eq.Ite (i := ⟨i + d, by simp; omega⟩) (d := -d)]
   simp
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
   simp at h_permute
   rw [EqSubAdd.left] at h_permute
   have h_toNatSub := Cast.eq.OfNat (α := ℤ) 1 ▸ ToNatSub_Neg.eq.Add 1 d
@@ -306,7 +306,7 @@ private lemma ndarray
   intro h_d h_i
   rw [Tensor.Permute.eq.Ite.ndarray (X.permute ⟨i, by omega⟩ d) ⟨i + d, by simp; omega⟩ (-d)]
   simp
-  have h_permute := EqPermutePermute.of.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
+  have h_permute := EqPermutePermute.In_Ioo_Length (s := s) (i := i) (j := i + d) ⟨by omega, by omega⟩
   simp at h_permute
   rw [EqSubAdd.left] at h_permute
   have h_toNatSub := Cast.eq.OfNat (α := ℤ) 1 ▸ ToNatSub_Neg.eq.Add 1 d

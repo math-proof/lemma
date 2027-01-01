@@ -17,7 +17,7 @@ private lemma main
 -- imply
   ⌈x⌉ ∈ Ico (⌊a⌋ + 1) (⌈b⌉ + 1) := by
 -- proof
-  apply In_Ico.of.Le.Lt
+  constructor
   ·
     have h_lt : (⌊a⌋ : α) < (⌈x⌉ : α) :=
       lt_of_lt_of_le (lt_of_le_of_lt (LeFloor a) (Lt.of.In_Ioc h)) (Le_Ceil (x := x))

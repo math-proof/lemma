@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Def.Analysis.SpecialFunctions.Trigonometric
 import Instance.Analysis.Hyperreal.Coe
+import Lemma.Hyperreal.EqSt
 import Lemma.Hyperreal.SubMapAddCoe.XEqDiv.of.HasDerivAt.InfinitesimalPos
 import Lemma.Hyperreal.InfinitesimalSub.of.XEq.NotInfinite
 import Lemma.Hyperreal.Ne_0.of.InfinitesimalPos

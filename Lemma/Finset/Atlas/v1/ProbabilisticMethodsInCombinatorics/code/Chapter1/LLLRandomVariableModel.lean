@@ -115,6 +115,12 @@ private lemma lovasz_local_lemma_rv
 -- imply
   0 < μ (⋂ i : Fin m, (E i)ᶜ) := by
 -- proof
+  -- Needs `LopsidedLLL.lopsided_local_lemma_symmetric`, which lives only in
+  -- `Theorem/…/Chapter6/LopsidedLLLSymmetric.lean`; that module and its dependency
+  -- `…/Chapter6/LopsidedLLL.lean` both fail to compile (`public lemma` with `@[path]`,
+  -- `Function expected at` application errors), so the bound `Real.exp 1 * p * (d + 1) ≤ 1`
+  -- cannot be transferred into the lopsided local lemma from here.
+  revert hX_indep hX_meas hE_meas hE_dep hd hp hLLL
   sorry
 
 

@@ -26,7 +26,7 @@ private lemma main
     subst h_d
     rfl
   else
-    have h_d := Gt.of.Ge.Ne h h_d
+    have := lt_of_le_of_ne h (Ne.symm h_d)
     rw [@Tensor.Permute.eq.Ite]
     simp
     split_ifs with h_d0 h_pos? h_i h_length
@@ -540,4 +540,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-29
--- updated on 2026-12-20
+-- updated on 2027-01-01

@@ -41,7 +41,7 @@ private lemma main
       simp [EqSetInsertIdxEraseIdx.of.GtLength]
     have h_length := LengthInsertIdxEraseIdx.eq.Length.of.GtLength h_k_length? 1
     have h_i_lt : i < ((s.eraseIdx k).insertIdx k 1)[d] := by grind
-    have := SelectCast.eq.Cast_Select.of.Eq (i := ⟨i, by simp; rwa [GetSet.eq.Get.of.Gt.GtLength (by omega) (by omega)]⟩) (d := ⟨d, by rw [LengthSet.eq.Length]; omega⟩) h_set (X := ((X.unsqueeze k).repeat ⟨k, by simpa [h_length]⟩ s[k]))
+    have := SelectCast.eq.Cast_Select.of.Eq (i := ⟨i, by simp; rwa [GetSet.eq.Get.Gt.GtLength (by omega) (by omega)]⟩) (d := ⟨d, by rw [LengthSet.eq.Length]; omega⟩) h_set (X := ((X.unsqueeze k).repeat ⟨k, by simpa [h_length]⟩ s[k]))
     simp at this
     rw [this]
     apply Cast.of.SEq.Eq
@@ -64,7 +64,7 @@ private lemma main
         apply SEqCast.of.SEq.Eq
         ·
           simp
-          rw [EraseIdxSet.eq.SetEraseIdx.of.Gt (by omega)]
+          rw [EraseIdxSet.eq.SetEraseIdx.Gt (by omega)]
           rw [GetEraseIdx.eq.Get.of.Lt.GtLength (by omega) (by omega)]
           rw [EqGetInsertIdx.GeLength (by grind)]
           simp
@@ -109,7 +109,7 @@ private lemma ndarray
       simp [EqSetInsertIdxEraseIdx.of.GtLength]
     have h_length := LengthInsertIdxEraseIdx.eq.Length.of.GtLength h_k_length? 1
     have h_i_lt : i < ((s.eraseIdx k).insertIdx k 1)[d] := by grind
-    have := SelectCast.eq.Cast_Select.of.Eq.ndarray (i := ⟨i, by simp; rwa [GetSet.eq.Get.of.Gt.GtLength (by omega) (by omega)]⟩) (d := ⟨d, by rw [LengthSet.eq.Length]; omega⟩) h_set (X := ((X.unsqueeze k).repeat ⟨k, by simpa [h_length]⟩ s[k]))
+    have := SelectCast.eq.Cast_Select.of.Eq.ndarray (i := ⟨i, by simp; rwa [GetSet.eq.Get.Gt.GtLength (by omega) (by omega)]⟩) (d := ⟨d, by rw [LengthSet.eq.Length]; omega⟩) h_set (X := ((X.unsqueeze k).repeat ⟨k, by simpa [h_length]⟩ s[k]))
     simp at this
     rw [this]
     apply Cast.of.SEq.Eq
@@ -132,7 +132,7 @@ private lemma ndarray
         apply SEqCast.of.SEq.Eq
         ·
           simp
-          rw [EraseIdxSet.eq.SetEraseIdx.of.Gt (by omega)]
+          rw [EraseIdxSet.eq.SetEraseIdx.Gt (by omega)]
           rw [GetEraseIdx.eq.Get.of.Lt.GtLength (by omega) (by omega)]
           rw [EqGetInsertIdx.GeLength (by grind)]
           simp

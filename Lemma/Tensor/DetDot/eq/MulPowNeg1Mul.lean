@@ -2,6 +2,7 @@ import Lemma.Tensor.Det.eq.DetToMatrix
 import Lemma.Tensor.DetAppendHstackS.eq.PowNeg1
 import Lemma.Tensor.SEqDotS.of.SEq
 import Lemma.Tensor.ToMatrixDot.eq.MulToMatrixS
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

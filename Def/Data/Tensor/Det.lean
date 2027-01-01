@@ -1,7 +1,7 @@
 module
 
 public import Lemma.List.Take.eq.Cons_TakeTail.of.Gt_0.GtLength_0
-public import Def.LinearAlgebra.Matrix.Dense
+public import Def.Tensor.Matrix_Fin_Tensor
 
 @[expose] public section
 

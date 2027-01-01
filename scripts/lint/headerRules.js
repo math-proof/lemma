@@ -551,9 +551,6 @@ function dateDirectivesFromAst(tree) {
  */
 export function dates(ctx) {
     const today = ctx.today ?? ymd(new Date());
-    // Date directives are read only from the shared parse tree; when parsing
-    // is unavailable this AST-dependent rule stays silent.
-    if (!ctx.tree) return;
     const directives = dateDirectivesFromAst(ctx.tree);
     const created = directives.created;
     const updated = directives.updated;
@@ -616,26 +613,11 @@ export function dates(ctx) {
 }
 
 /**
- * `decl-keyword-dir` (text fallback; the AST rule in `astRules.js` reads the keyword from the node class):
- * `theorem` in a `Lemma/` file. `ctx.decls` comes from the comment/string-blanked source and only matches the keyword
- * at the start of a declaration line (after `@[…]` / modifiers).
- */
-export function declKeywordDirText(ctx) {
-    if (ctx.astCovered.has('decl-keyword-dir')) return;
-    if (!/(^|\/)Lemma\//.test(String(ctx.file ?? '').replace(/\\/g, '/'))) return;
-    for (const d of ctx.decls) {
-        if (d.kind !== 'theorem') continue;
-        ctx.warn('decl-keyword-dir', d.line + 1, 1, `\`theorem${d.name ? ` ${d.name}` : ''}\` in \`Lemma/\`: declare it with \`lemma\``);
-    }
-}
-
-/**
  * `decl-keyword-lemma` (text scan): `instance` / `class` / `structure` / `macro` / `syntax` are not
  * allowed in `Lemma/` files — move the declaration out of `Lemma/`. Scans the comment/string-blanked
  * source (`P.code`) at column 0, mirroring `DECL_RE`'s `@[…]` / modifier prefix. Text-only on purpose:
  * lean.js parses `structure … where` as raw tokens (no declaration node), so an AST rule could never
- * see it, and `macro` / `syntax` are not in `DECL_RE`. It runs on every file (not gated by
- * `astCovered`) so it covers `structure` even when the AST parse succeeds.
+ * see it, and `macro` / `syntax` are not in `DECL_RE`.
  */
 const LEMMA_BANNED_DECL_RE = /^((?:@\[[^\]]*\]\s*)?)((?:(?:private|public|protected|noncomputable|unsafe|partial|nonrec)\s+)*)(instance|class|structure|macro|syntax)\b\s*([^\s:({[⦃]*)/;
 

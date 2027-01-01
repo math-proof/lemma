@@ -4,7 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseSignature, hasWord, isBinderKeywordContext, isIdentChar, splitGivenProposition, givenPropositionRunMessage, findTop } from './scan.js';
+import { parseSignature, hasWord, isBinderKeywordContext, isIdentChar, findTop } from './scan.js';
 import { isMathVariable } from '../../server/parser/lean/utility.js';
 
 const REL = /[=≠<>≤≥∈∉⊆⊂⊇⊃∣↔∧∨¬≈≡]|∀|∃|\bTrue\b|\bFalse\b/;
@@ -169,89 +169,6 @@ function hypLabel(i, preferSub) {
 
 const BIND_KW = new Set(['∀', '∃', '∑', '∏', '⋂', '⋃', 'fun', 'λ']);
 const ID_RE = /[\p{L}_][\p{L}\p{N}_'!?₀-₉ₐ-ₜ]*/uy;
-
-/** Identifiers of `type` that are not bound by `∀` / `∃` / `∑` / `∏` / `fun` / `λ` (text fallback). */
-function freeNames(type, bound = new Set()) {
-    const found = new Set();
-    const text = String(type ?? '');
-    let i = 0;
-    const isId = (c) => c && /[\p{L}\p{N}_'!?₀-₉ₐ-ₜ]/u.test(c);
-    while (i < text.length) {
-        const ch = text[i];
-        if (/\s/.test(ch)) { i++; continue; }
-        let kw = '';
-        if ('∀∃∑∏⋂⋃λ'.includes(ch)) kw = ch;
-        else if (text.startsWith('fun', i) && !isId(text[i + 3])) kw = 'fun';
-        if (kw && BIND_KW.has(kw)) {
-            i += kw.length;
-            const local = new Set();
-            while (i < text.length) {
-                while (i < text.length && /\s/.test(text[i])) i++;
-                if (text.startsWith('=>', i) || text.startsWith('↦', i) || text[i] === ',' || text[i] === '∈' || text[i] === ':' || text[i] === '|') break;
-                if (chOpen(text[i])) {
-                    const close = CLOSE_OF[text[i]];
-                    i++;
-                    while (i < text.length && text[i] !== ':' && text[i] !== close) {
-                        while (i < text.length && /\s/.test(text[i])) i++;
-                        ID_RE.lastIndex = i;
-                        const m = ID_RE.exec(text);
-                        if (!m || m.index !== i) { if (i < text.length) i++; continue; }
-                        local.add(m[0]);
-                        i = ID_RE.lastIndex;
-                    }
-                    let depth = 1;
-                    if (text[i] === ':') i++;
-                    while (i < text.length && depth > 0) {
-                        if (chOpen(text[i])) depth++;
-                        else if (chClose(text[i])) depth--;
-                        if (depth > 0) i++;
-                    }
-                    if (i < text.length && chClose(text[i])) i++;
-                    continue;
-                }
-                ID_RE.lastIndex = i;
-                const m = ID_RE.exec(text);
-                if (m && m.index === i) { local.add(m[0]); i = ID_RE.lastIndex; continue; }
-                break;
-            }
-            while (i < text.length && /\s/.test(text[i])) i++;
-            if (text[i] === '∈' || text[i] === ':' || text[i] === '|') {
-                i++;
-                let depth = 0;
-                while (i < text.length) {
-                    if (chOpen(text[i])) depth++;
-                    else if (chClose(text[i]) && depth > 0) depth--;
-                    else if (depth === 0 && (text[i] === ',' || text.startsWith('=>', i))) break;
-                    i++;
-                }
-            }
-            if (text.startsWith('=>', i)) i += 2;
-            else if (text.startsWith('↦', i)) i += 2;
-            else if (text[i] === ',') i++;
-            const inner = new Set(bound);
-            for (const n of local) inner.add(n);
-            for (const n of freeNames(text.slice(i), inner)) found.add(n);
-            return found;
-        }
-        ID_RE.lastIndex = i;
-        const m = ID_RE.exec(text);
-        if (m && m.index === i) {
-            if (!bound.has(m[0])) found.add(m[0]);
-            i = ID_RE.lastIndex;
-            continue;
-        }
-        i++;
-    }
-    return found;
-}
-
-const CLOSE_OF = { '(': ')', '{': '}', '[': ']', '⦃': '⦄' };
-function chOpen(c) { return c === '(' || c === '{' || c === '[' || c === '⦃'; }
-function chClose(c) { return c === ')' || c === '}' || c === ']' || c === '⦄'; }
-
-function freeMentions(type, name) {
-    return freeNames(type).has(name);
-}
 
 /** `⊆` / `⊂` / `⊇` / `⊃` / `∈` / `∉` — relations whose LHS may be a set literal. */
 const SET_REL = /[⊆⊂⊇⊃∈∉]/;
@@ -1285,50 +1202,6 @@ export function signatureRules(ctx) {
                     `proposition type is taking default argument using \`:=\`: \`${g.open}${g.flat}${closeOf(g.open)}\``,
                 );
             }
-        }
-
-        // ---- given: an explicit binder that a later binder (of any kind) mentions is an implicit above `-- given` ----
-        // Text fallback of the AST rule (`mentions`). Whole-word `freeMentions`; a name rebound by ∀/∃/∑/∏/fun/λ
-        // in the later binder's type does not count. A non-propositional dependent binder uses the "determined by"
-        // wording (showing the whole binder); a later proposition keeps "referenced by".
-        if (given != null && !ctx.astCovered.has('given-implicit-dep')) {
-            for (const g of gg) {
-                if (g.kind !== 'explicit' || g.deflt != null || !g.names.length || propKind(g) === 'prop') continue;
-                if (propKind(g) == null && g.names.every((n) => /^_?h/.test(n))) continue;
-                const hits = g.names.map((n) => {
-                    const hyps = gg.filter((p) => p.line > g.line && p.type && freeMentions(p.type, n));
-                    const prop = hyps.filter((p) => propKind(p) === 'prop');
-                    const dep = hyps.filter((p) => propKind(p) !== 'prop');
-                    return { n, hyps, prop, dep };
-                });
-                const referenced = hits.filter((h) => h.hyps.length);
-                if (!referenced.length) continue;
-                const shown = `(${g.flat})`;
-                const hasDep = referenced.some((h) => h.dep.length);
-                const desc = (h) => {
-                    const parts = [];
-                    if (h.dep.length) parts.push(`determined by ${h.dep.map((p) => `\`(${p.flat})\``).join(', ')}`);
-                    const propNames = [...new Set(h.prop.flatMap((p) => p.names))];
-                    if (propNames.length) parts.push(`referenced by ${propNames.map((n) => `\`${n}\``).join(', ')}`);
-                    return parts.join(' and ');
-                };
-                if (referenced.length === g.names.length) {
-                    const subject = hasDep ? referenced.map((h) => `\`${h.n}\``).join(', ') : `\`${shown}\``;
-                    ctx.warn('given-implicit-dep', g.line + 1, g.col + 1,
-                        `${subject} is ${referenced.map(desc).join('; ')}; it is not a given — change it to \`{${g.flat}}\` above \`-- given\``);
-                } else {
-                    for (const h of referenced) {
-                        const subject = hasDep ? `\`${h.n}\`` : `\`${h.n}\` in \`${shown}\``;
-                        ctx.warn('given-implicit-dep', g.line + 1, g.col + 1,
-                            `${subject} is ${desc(h)}; it is not a given — change \`${h.n}\` to \`{${h.n} : …}\` above \`-- given\``);
-                    }
-                }
-            }
-        }
-
-        if (given != null && !ctx.astCovered.has('given-prop-consecutive')) {
-            const binder = splitGivenProposition(gg, (g) => g.deflt == null ? propKind(g) : null);
-            if (binder) ctx.warn('given-prop-consecutive', binder.line + 1, binder.col + 1, givenPropositionRunMessage);
         }
 
         // ---- given: numbered hyps h₀… / h0… start at 0, no gaps, lower index earlier (descriptive hG/hr OK) ----

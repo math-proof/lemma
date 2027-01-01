@@ -1,6 +1,6 @@
 import Instance.Div.Tensor
 import Lemma.Bool.SEq.is.EqCast.of.Eq
-import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
+import Lemma.List.MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength
 import Lemma.Nat.Any_Eq_AddMul
 import Lemma.Nat.Ne_0
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
@@ -27,7 +27,7 @@ private lemma main
   simp [HDiv.hDiv]
   apply Eq.of.EqDataS
   rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
-  have h_length_slice := MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
+  have h_length_slice := MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
   apply EqCast.of.SEq.Eq (by simp [h_length_slice])
   simp [Div.div]
   apply SEq.of.All_EqGetS.Eq.fin (by simp [h_length_slice])
@@ -62,7 +62,7 @@ private lemma ndarray
 -- imply
   (A / B).select d i = A.select d i / B.select d i := by
 -- proof
-  have h_length_slice := MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
+  have h_length_slice := MulLength_MulProdTake.eq.ProdEraseIdx.Lt_Get.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
   apply congrArg NDArray.mk
   funext j
   simp only [NDArray.select]

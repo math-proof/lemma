@@ -49,9 +49,9 @@ variable {n : ℕ}
 
 /-- The witness function packaged as an honest element of the Hilbert space
 `L²(ℝⁿ; ℂ)`. -/
-def Hs.witnessL2 (s : ℝ) (u : Hs n s) :
+def Hs.witnessL2 (s : ℝ) (u : Hs (n := n) s) :
     MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) :=
-  MemLp.toLp (Hs.witnessFunc n s u) (Hs.witnessFunc_memLp n s u)
+  MemLp.toLp (Hs.witnessFunc s u) (Hs.witnessFunc_memLp s u)
 
 end Isomorphism
 end FourierInversion

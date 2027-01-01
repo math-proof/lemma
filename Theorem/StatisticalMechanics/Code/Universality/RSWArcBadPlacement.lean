@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWOuterArc
+public import Def.StatisticalMechanics.Code.Universality.RSWOuterArc
 public import Theorem.StatisticalMechanics.Code.Universality.RSWArcJordanCyclic
 open Function MeasureTheory Set
 open scoped ENNReal NNReal BigOperators

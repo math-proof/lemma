@@ -1,7 +1,43 @@
 module
 
 public import Mathlib
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified
+import all Def.ArtinUnramified.FunctionUnits_UnitsFixed.Type.Type
+public import Def.ArtinUnramified.FunctionUnits_UnitsFixed.Type.Type
+import all Def.ArtinUnramified.Nat.Type.Type
+public import Def.ArtinUnramified.Nat.Type.Type
+import all Def.ArtinUnramified.Rat.Type.Type
+public import Def.ArtinUnramified.Rat.Type.Type
+import all Def.ArtinUnramified.SubgroupClassGroup.Type.Type
+public import Def.ArtinUnramified.SubgroupClassGroup.Type.Type
+import all Def.ArtinUnramified.SubgroupUnits.Type.Type
+public import Def.ArtinUnramified.SubgroupUnits.Type.Type
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part2
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part3
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part3
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part4
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part4
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part7
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part7
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part8
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part8
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part9
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part9
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part10
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part10
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part11
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part11
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part12
+public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part12
+import all Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part14
 public import Def.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part14
+public import Theorem.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part2
+public import Theorem.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part3
+public import Theorem.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part4
+public import Theorem.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part5
+public import Theorem.v1.Atlas.NumberTheoryI.code.ArtinUnramified.Part8
 
 public section
 
@@ -41,6 +77,7 @@ section CyclicCohomology
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
   [FiniteDimensional K L] [IsGalois K L]
 
+end CyclicCohomology
 end ArtinUnramified
 
 namespace ArtinUnramified
@@ -69,7 +106,6 @@ public theorem zpow_apply_eq_of_apply_eq
       change σ.symm x = x; rw [AlgEquiv.symm_apply_eq]; exact h.symm
     rw [this, ih]
 
-omit [FiniteDimensional K L] [IsGalois K L] in
 end ArtinUnramified
 
 namespace ArtinUnramified
@@ -101,6 +137,8 @@ public theorem finrank_ker_sigmaMinusOneMap_eq_one
   [Field K]
   [Field L]
   [Algebra K L]
+  [IsGalois K L]
+  [FiniteDimensional K L]
   {σ : L ≃ₐ[K] L}
 -- given
   (hσ : ∀ x : L ≃ₐ[K] L, x ∈ Subgroup.zpowers σ) :
@@ -117,7 +155,7 @@ public theorem finrank_ker_sigmaMinusOneMap_eq_one
       have : x ∈ IntermediateField.fixedField (⊤ : Subgroup (L ≃ₐ[K] L)) := by
         rw [IntermediateField.mem_fixedField_iff]
         intro g _; obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.mp (hσ g)
-        exact zpow_apply_eq_of_apply_eq h n
+        exact zpow_apply_eq_of_apply_eq (n := n) h
       rw [IsGalois.fixedField_top] at this; exact this
     · intro h
       have hbot : x ∈ (⊥ : IntermediateField K L) := h
@@ -135,7 +173,9 @@ namespace ArtinUnramified
 public theorem finrank_range_trace
   [Field K]
   [Field L]
-  [Algebra K L] :
+  [Algebra K L]
+  [FiniteDimensional K L]
+  [IsGalois K L] :
 -- imply
   Module.finrank K (LinearMap.range (Algebra.trace K L)) = 1 := by
 -- proof
@@ -150,9 +190,6 @@ namespace ArtinUnramified
 [trace_surjective_cyclic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem trace_surjective_cyclic
-  [Field K]
-  [Field L]
-  [Algebra K L]
   {K L : Type*}
   [Field K]
   [Field L]
@@ -173,9 +210,6 @@ namespace ArtinUnramified
 [ker_trace_eq_range_sigmaMinusOne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem ker_trace_eq_range_sigmaMinusOne
-  [Field K]
-  [Field L]
-  [Algebra K L]
   {K L : Type*}
   [Field K]
   [Field L]
@@ -191,7 +225,7 @@ public theorem ker_trace_eq_range_sigmaMinusOne
 -- imply
   ∃ y : L, σ y - y = x := by
 -- proof
-  have hle := range_sigmaMinusOneMap_le_ker_trace (K := K) (L := L) σ
+  have hle := range_sigmaMinusOneMap_le_ker_trace (K := K) (L := L) (σ := σ)
   have hker1 := finrank_ker_sigmaMinusOneMap_eq_one (K := K) (L := L) hσ
   have hrank_rng : Module.finrank K (LinearMap.range (sigmaMinusOneMap σ)) =
       Module.finrank K L - 1 := by
@@ -220,9 +254,6 @@ namespace ArtinUnramified
 [galois_fixed_point_in_base](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem galois_fixed_point_in_base
-  [Field K]
-  [Field L]
-  [Algebra K L]
   {K L : Type*}
   [Field K]
   [Field L]
@@ -241,7 +272,7 @@ public theorem galois_fixed_point_in_base
   have : x ∈ IntermediateField.fixedField (⊤ : Subgroup (L ≃ₐ[K] L)) := by
     rw [IntermediateField.mem_fixedField_iff]
     intro g _; obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.mp (hσ g)
-    exact zpow_apply_eq_of_apply_eq hx_fixed n
+    exact zpow_apply_eq_of_apply_eq (n := n) hx_fixed
   rw [IsGalois.fixedField_top] at this
   rw [IntermediateField.mem_bot] at this
   exact this
@@ -254,9 +285,6 @@ namespace ArtinUnramified
 [norm_one_iff_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem norm_one_iff_quotient
-  [Field K]
-  [Field L]
-  [Algebra K L]
   {K L : Type}
   [Field K]
   [Field L]
@@ -282,9 +310,6 @@ namespace ArtinUnramified
 [tate_cohomology_cyclic_extension](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem tate_cohomology_cyclic_extension
-  [Field K]
-  [Field L]
-  [Algebra K L]
   {K L : Type}
   [Field K]
   [Field L]
@@ -298,10 +323,10 @@ public theorem tate_cohomology_cyclic_extension
 -- imply
   Function.Surjective (Algebra.trace K L) ∧ (∀ {x : L}, Algebra.trace K L x = 0 → ∃ y : L, σ y - y = x) ∧ (∀ {x : L}, σ x = x → ∃ k : K, algebraMap K L k = x) ∧ (∀ {α : L}, Algebra.norm K α = 1 → ∃ β : Lˣ, (↑β : L) / σ (↑β : L) = α) :=
 -- proof
-  ⟨trace_surjective_cyclic K L,
-    fun hx => ker_trace_eq_range_sigmaMinusOne K L hσ hx,
-    fun hx => galois_fixed_point_in_base K L hσ hx,
-    fun hα => norm_one_iff_quotient K L hσ hα⟩
+  ⟨trace_surjective_cyclic,
+    fun hx => ker_trace_eq_range_sigmaMinusOne hσ hx,
+    fun hx => galois_fixed_point_in_base hσ hx,
+    fun hα => norm_one_iff_quotient hσ hα⟩
 
 end ArtinUnramified
 
@@ -363,7 +388,8 @@ public theorem normIntegerUnits_le_normImageUnits
   [NumberField K]
   [Field L]
   [NumberField L]
-  [Algebra K L] :
+  [Algebra K L]
+  [IsGalois K L] :
 -- imply
   normIntegerUnits K L ≤ normImageUnits K L := by
 -- proof
@@ -513,6 +539,7 @@ section GaloisUnitsAction
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
 
+end GaloisUnitsAction
 end ArtinUnramified
 
 namespace ArtinUnramified
@@ -523,9 +550,9 @@ namespace ArtinUnramified
 public theorem infinitePlace_map_prod
   [Field L]
   [NumberField L]
-  {w : InfinitePlace L}
-  {s : Finset ι}
-  {f : ι → L} :
+  (w : InfinitePlace L)
+  (s : Finset ι)
+  (f : ι → L) :
 -- imply
   w (∏ i ∈ s, f i) = ∏ i ∈ s, w (f i) := by
 -- proof
@@ -584,7 +611,7 @@ namespace ArtinUnramified
 [prop_15_9_raw_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem prop_15_9_raw_units
-  {K L : Type*}
+  (K L : Type*)
   [Field K]
   [NumberField K]
   [Field L]
@@ -648,7 +675,7 @@ namespace ArtinUnramified
 [prop_15_9_and_averaging](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem prop_15_9_and_averaging
-  {K L : Type*}
+  (K L : Type*)
   [Field K]
   [NumberField K]
   [Field L]
@@ -702,10 +729,10 @@ public theorem prop_15_9_and_averaging
     have hD_ne : (D v).Nonempty :=
       ⟨1, Finset.mem_filter.mpr ⟨Finset.mem_univ _, one_smul _ v⟩⟩
     have hfactor_pos : ∀ σ ∈ D v, 0 < w ((algebraMap (𝓞 L) L) ↑(σ • u v)) :=
-      fun σ _ => infinitePlace_unit_pos w (σ • u v)
+      fun σ _ => infinitePlace_unit_pos (w := w) (u := σ • u v)
     have hfactor_lt : ∀ σ ∈ D v, w ((algebraMap (𝓞 L) L) ↑(σ • u v)) < 1 := by
       intro σ hσ
-      rw [infinitePlace_smul_galActsOnUnits K L σ w (u v)]
+      rw [infinitePlace_smul_galActsOnUnits (K := K) (L := L) (σ := σ) (w := w) (u := u v)]
       apply hu
 
 
@@ -717,7 +744,7 @@ public theorem prop_15_9_and_averaging
       rw [← hσv, ← h_eq, smul_inv_smul]
     calc ∏ σ ∈ D v, w ((algebraMap (𝓞 L) L) ↑(σ • u v))
         < ∏ _ ∈ D v, (1 : ℝ) :=
-          Finset.prod_lt_prod_of_nonempty hfactor_pos hfactor_lt hD_ne
+          Finset.prod_lt_prod_of_nonempty₀ hfactor_pos hfactor_lt hD_ne
       _ = 1 := Finset.prod_const_one
 
 end ArtinUnramified
@@ -728,7 +755,7 @@ namespace ArtinUnramified
 [herbrand_equivariant_diagonal_dominant_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem herbrand_equivariant_diagonal_dominant_units
-  {K L : Type*}
+  (K L : Type*)
   [Field K]
   [NumberField K]
   [Field L]
@@ -782,7 +809,7 @@ public theorem herbrand_equivariant_diagonal_dominant_units
 
   · intro v w hw
     show w (σ_w v • α (rep v) : (𝓞 L)ˣ) < 1
-    rw [infinitePlace_smul_galActsOnUnits K L (σ_w v) w (α (rep v))]
+    rw [infinitePlace_smul_galActsOnUnits (K := K) (L := L) (σ := σ_w v) (w := w) (u := α (rep v))]
 
     apply hα_diag
     intro h_eq
@@ -823,7 +850,7 @@ public theorem diag_dom_units_injective
   have hlt : ∏ w : InfinitePlace K, (w (β v₁)) ^ w.mult < 1 := by
     calc ∏ w : InfinitePlace K, (w (β v₁)) ^ w.mult
         < ∏ _w : InfinitePlace K, (1 : ℝ) := by
-          apply Finset.prod_lt_prod_of_nonempty
+          apply Finset.prod_lt_prod_of_nonempty₀
           · intro w _; exact pow_pos (hpos w) _
           · intro w _
             exact pow_lt_one₀ (le_of_lt (hpos w)) (hall w)
@@ -855,10 +882,10 @@ public theorem herbrand_step1_equivariant_units
 
   obtain ⟨β, hβ_equiv, hβ_diag⟩ := herbrand_equivariant_diagonal_dominant_units K L
 
-  have hβ_inj : Function.Injective β := diag_dom_units_injective β hβ_diag
+  have hβ_inj : Function.Injective β := diag_dom_units_injective hβ_diag
 
 
-  exact ⟨β, hβ_equiv, hβ_inj, lemma_24_7 β hβ_diag⟩
+  exact ⟨β, hβ_equiv, hβ_inj, lemma_24_7 hβ_diag⟩
 
 end ArtinUnramified
 
@@ -956,7 +983,7 @@ namespace ArtinUnramified
 [algebraMapToFixed_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem algebraMapToFixed_surjective
-  {K L : Type*}
+  (K L : Type*)
   [Field K]
   [NumberField K]
   [Field L]
@@ -1057,7 +1084,7 @@ public theorem tateH0Units_card_eq_normIntegerUnits_index
     rw [normImageUnitsSubgroup, MonoidHom.mem_range]
     refine ⟨v, ?_⟩
     apply Units.val_injective
-    rw [normMapUnits_val_eq_algebraMap_mk' K L v]
+    rw [normMapUnits_val_eq_algebraMap_mk' (K := K) (L := L) (v := v)]
     simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
     congr 1
     apply IsFractionRing.injective (𝓞 K) K
@@ -1076,7 +1103,7 @@ public theorem tateH0Units_card_eq_normIntegerUnits_index
       MonoidHom.coe_comp, Function.comp_apply]
     have hv_elem : (normMapUnits K L v : 𝓞 L) = (algebraMap (𝓞 K) (𝓞 L)) (u : 𝓞 K) :=
       congr_arg Units.val hv
-    rw [normMapUnits_val_eq_algebraMap_mk' K L v] at hv_elem
+    rw [normMapUnits_val_eq_algebraMap_mk' (K := K) (L := L) (v := v)] at hv_elem
     have := RingOfIntegers.algebraMap.injective K L hv_elem
     have h2 := congr_arg (algebraMap (𝓞 K) K) this
     simp only [IsIntegralClosure.algebraMap_mk'] at h2
@@ -1165,7 +1192,7 @@ namespace ArtinUnramified
 [cohomNormImage_eq_normImage_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem cohomNormImage_eq_normImage_map
-  {d : IdealGroupData} :
+  (d : IdealGroupData) :
 -- imply
   d.cohomNormImage = d.normImage.map d.extensionMap := by
 -- proof
@@ -1191,7 +1218,8 @@ public theorem cohomNormImage_relIndex_extendedIdeals
   d.cohomNormImage.relIndex d.extendedIdeals = d.normImage.index := by
 -- proof
   rw [cohomNormImage_eq_normImage_map d]
-  exact relIndex_map_range_of_injective d.extensionMap d.normImage d.extensionMap_injective
+  exact relIndex_map_range_of_injective (f := d.extensionMap) (K := d.normImage)
+    d.extensionMap_injective
 
 end ArtinUnramified
 
@@ -1209,12 +1237,12 @@ public theorem herbrand_quotient_ideals
 
   change d.cohomNormImage.relIndex d.fixedIdeals = d.e₀ * d.normImage.index
 
-  have h1 : d.cohomNormImage ≤ d.extendedIdeals := cohomNormImage_le_extendedIdeals d
-  have h2 : d.extendedIdeals ≤ d.fixedIdeals := extendedIdeals_le_fixedIdeals d
+  have h1 : d.cohomNormImage ≤ d.extendedIdeals := cohomNormImage_le_extendedIdeals (d := d)
+  have h2 : d.extendedIdeals ≤ d.fixedIdeals := extendedIdeals_le_fixedIdeals (d := d)
   rw [← Subgroup.relIndex_mul_relIndex d.cohomNormImage d.extendedIdeals d.fixedIdeals h1 h2]
 
 
-  rw [cohomNormImage_relIndex_extendedIdeals d]
+  rw [cohomNormImage_relIndex_extendedIdeals (d := d)]
 
   have h3 : d.extendedIdeals.relIndex d.fixedIdeals = d.e₀ := index_fixed_over_extended_eq_e₀ d
   rw [h3]
@@ -1244,7 +1272,7 @@ namespace ArtinUnramified
 [norm_index_inequality_thm22_29](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem norm_index_inequality_thm22_29
-  {d : CyclicExtensionData}
+  (d : CyclicExtensionData)
 -- given
   (hunr : d.ram.IsTotallyUnramified) :
 -- imply
@@ -1260,7 +1288,7 @@ namespace ArtinUnramified
 [norm_index_identity_eq8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem norm_index_identity_eq8
-  {d : CyclicExtensionData} :
+  (d : CyclicExtensionData) :
 -- imply
   d.norm_index_IK * d.ram.e = d.h0_ClL * d.norm_units_index * d.n :=
 -- proof
@@ -1274,7 +1302,7 @@ namespace ArtinUnramified
 [norm_index_ineq_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem norm_index_ineq_unramified
-  {d : CyclicExtensionData}
+  (d : CyclicExtensionData)
 -- given
   (hunr : d.ram.IsTotallyUnramified) :
 -- imply
@@ -1302,7 +1330,7 @@ namespace ArtinUnramified
 [norm_index_equality_consequences](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem norm_index_equality_consequences
-  {d : CyclicExtensionData}
+  (d : CyclicExtensionData)
 -- given
   (hunr : d.ram.IsTotallyUnramified) :
 -- imply
@@ -1337,7 +1365,7 @@ namespace ArtinUnramified
 [norm_units_index_eq_one_unramified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem norm_units_index_eq_one_unramified
-  {d : CyclicExtensionData}
+  (d : CyclicExtensionData)
 -- given
   (hunr : d.ram.IsTotallyUnramified) :
 -- imply
@@ -1349,6 +1377,7 @@ open nonZeroDivisors
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L] [FiniteDimensional K L] [IsCyclic (L ≃ₐ[K] L)]
 
+end NumberFieldIdealGroupData
 end ArtinUnramified
 
 namespace ArtinUnramified
@@ -1361,11 +1390,14 @@ public theorem idealExtensionMonoidHom_injective
   [Field K]
   [NumberField K]
   [Field L]
-  [NumberField L] :
+  [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
+  [IsCyclic (L ≃ₐ[K] L)] :
 -- imply
   Function.Injective (idealExtensionMonoidHom K L) :=
 -- proof
-  Units.map_injective (FractionalIdeal.extendedHomₐ_injective (𝓞 K) K L (𝓞 L))
+  Units.map_injective (FractionalIdeal.extendedHom_injective (𝓞 K) K L (𝓞 L))
 
 end ArtinUnramified
 
@@ -1380,10 +1412,12 @@ public theorem galFracIdeal_extended_eq
   [NumberField K]
   [Field L]
   [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
   {σ : L ≃ₐ[K] L}
   {I : FractionalIdeal (𝓞 K)⁰ K} :
 -- imply
-  galFracIdeal K L σ (FractionalIdeal.extendedHomₐ L (𝓞 L) I) = FractionalIdeal.extendedHomₐ L (𝓞 L) I := by
+  galFracIdeal K L σ (FractionalIdeal.extendedHom L (𝓞 L) I) = FractionalIdeal.extendedHom L (𝓞 L) I := by
 -- proof
   apply FractionalIdeal.coeToSubmodule_injective
   ext x
@@ -1392,7 +1426,7 @@ public theorem galFracIdeal_extended_eq
   ·
     rintro ⟨y, hy, rfl⟩
     simp only [SetLike.mem_coe] at hy
-    rw [FractionalIdeal.coe_extendedHomₐ_eq_span] at hy ⊢
+    rw [FractionalIdeal.coe_extendedHom_eq_span] at hy ⊢
     refine Submodule.span_induction
       (fun z hz => ?_) (by simp)
       (fun a b _ _ ha hb => by rw [map_add]; exact Submodule.add_mem _ ha hb)
@@ -1410,7 +1444,7 @@ public theorem galFracIdeal_extended_eq
     intro hx
     refine ⟨σ⁻¹ x, ?_, by simp⟩
     simp only [SetLike.mem_coe]
-    rw [FractionalIdeal.coe_extendedHomₐ_eq_span] at hx ⊢
+    rw [FractionalIdeal.coe_extendedHom_eq_span] at hx ⊢
     refine Submodule.span_induction
       (fun z hz => ?_) (by simp)
       (fun a b _ _ ha hb => by rw [map_add]; exact Submodule.add_mem _ ha hb)
@@ -1435,7 +1469,11 @@ public theorem galActionOnFracIdealUnits_extensionMap_fixed
   [Field K]
   [NumberField K]
   [Field L]
-  [NumberField L] :
+  [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
+  [FiniteDimensional K L]
+  [IsCyclic (L ≃ₐ[K] L)] :
 -- imply
   (idealExtensionMonoidHom K L).range ≤ @FixedPoints.subgroup (L ≃ₐ[K] L) (FractionalIdeal (𝓞 L)⁰ L)ˣ _ _ (galActionOnFracIdealUnits K L) := by
 -- proof
@@ -1447,7 +1485,7 @@ public theorem galActionOnFracIdealUnits_extensionMap_fixed
 
   ext : 1
 
-  exact galFracIdeal_extended_eq K L σ a.val
+  exact galFracIdeal_extended_eq (K := K) (L := L) (σ := σ) (I := a.val)
 
 
 end ArtinUnramified
@@ -1485,6 +1523,8 @@ public theorem galRingEquiv_mul_eq
   [NumberField K]
   [Field L]
   [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
   {σ τ : L ≃ₐ[K] L} :
 -- imply
   galRingEquiv K L (σ * τ) = (galRingEquiv K L τ).trans (galRingEquiv K L σ) := by
@@ -1499,7 +1539,9 @@ public theorem galRingEquiv_one_eq
   [Field K]
   [NumberField K]
   [Field L]
-  [NumberField L] :
+  [NumberField L]
+  [Algebra K L]
+  [IsGalois K L] :
 -- imply
   galRingEquiv K L 1 = RingEquiv.refl (𝓞 L) := by
 -- proof
@@ -1514,6 +1556,8 @@ public theorem mk0_mapIdealGal_congr_eq
   [NumberField K]
   [Field L]
   [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
   {σ : L ≃ₐ[K] L}
   {I J : nonZeroDivisors (Ideal (𝓞 L))}
 -- given
@@ -1532,6 +1576,8 @@ public theorem actOnClassGroup_mk0_eq
   [NumberField K]
   [Field L]
   [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
   {σ : L ≃ₐ[K] L}
   {I : nonZeroDivisors (Ideal (𝓞 L))} :
 -- imply
@@ -1548,6 +1594,8 @@ public theorem actOnClassGroup_mul_eq
   [NumberField K]
   [Field L]
   [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
   {σ τ : L ≃ₐ[K] L} :
 -- imply
   actOnClassGroup K L (σ * τ) = (actOnClassGroup K L σ).comp (actOnClassGroup K L τ) := by
@@ -1562,14 +1610,16 @@ public theorem actOnClassGroup_one_eq
   [Field K]
   [NumberField K]
   [Field L]
-  [NumberField L] :
+  [NumberField L]
+  [Algebra K L]
+  [IsGalois K L] :
 -- imply
   actOnClassGroup K L 1 = MonoidHom.id _ := by
 -- proof
   apply ArtinUnramified.actOnClassGroup_one K L
 
 /--
-[_root_.Ideal.spanNorm_mem_nonZeroDivisors](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
+[`Ideal.spanNorm_mem_nonZeroDivisors`](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
 -/
 public theorem spanNorm_mem_nonZeroDivisors_eq
   [Field K]
@@ -1577,13 +1627,14 @@ public theorem spanNorm_mem_nonZeroDivisors_eq
   [Field L]
   [NumberField L]
   [Algebra K L]
+  [IsGalois K L]
   {I : Ideal (𝓞 L)}
 -- given
   (hI : I ∈ nonZeroDivisors (Ideal (𝓞 L))) :
 -- imply
   Ideal.spanNorm (𝓞 K) I ∈ nonZeroDivisors (Ideal (𝓞 K)) := by
 -- proof
-  apply ArtinUnramified._root_.Ideal.spanNorm_mem_nonZeroDivisors hI
+  apply Ideal.spanNorm_mem_nonZeroDivisors hI
 
 /--
 [normToClK_well_defined](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
@@ -1594,6 +1645,7 @@ public theorem normToClK_well_defined_eq
   [Field L]
   [NumberField L]
   [Algebra K L]
+  [IsGalois K L]
   {I J : nonZeroDivisors (Ideal (𝓞 L))}
 -- given
   (h : ClassGroup.mk0 I = ClassGroup.mk0 J) :
@@ -1611,6 +1663,7 @@ public theorem normToClK_of_mk0_eq_one_eq
   [Field L]
   [NumberField L]
   [Algebra K L]
+  [IsGalois K L]
   {I : nonZeroDivisors (Ideal (𝓞 L))}
 -- given
   (h : ClassGroup.mk0 I = 1) :
@@ -1644,11 +1697,13 @@ public theorem subgroup_fg_of_comm_fg_eq
   [NumberField K]
   [Field L]
   [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
   {H : Subgroup (𝓞 L)ˣ} :
 -- imply
   H.FG := by
 -- proof
-  apply ArtinUnramified.subgroup_fg_of_comm_fg K L H
+  apply ArtinUnramified.subgroup_fg_of_comm_fg H
 
 /--
 [pow_card_mem_augmentationUnitsSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ArtinUnramified.lean)
@@ -1659,6 +1714,8 @@ public theorem pow_card_mem_augmentationUnitsSubgroup_eq
   [NumberField K]
   [Field L]
   [NumberField L]
+  [Algebra K L]
+  [IsGalois K L]
   [Fintype (L ≃ₐ[K] L)]
   {u : (𝓞 L)ˣ}
 -- given
@@ -1676,7 +1733,7 @@ public theorem index_fixed_over_extended_eq_e_eq
 -- imply
   (d.extendedIdeals.subgroupOf d.fixedIdeals).index = d.e₀ := by
 -- proof
-  apply ArtinUnramified.index_fixed_over_extended_eq_e d
+  apply ArtinUnramified.index_fixed_over_extended_eq_e₀ d
 
 
 -- created on 2026-10-23

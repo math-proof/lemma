@@ -14,7 +14,7 @@ public import Theorem.v1.Atlas.NumberTheoryI.code.CompleteFields.Part2
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeber
 public import Def.v1.Atlas.NumberTheoryI.code.KroneckerWeber.Part5
-public import Instance.v1.Atlas.NumberTheoryI.code.GlobalFields.Part3
+public import Instance.NontriviallyNormedField.Completion
 
 
 public section

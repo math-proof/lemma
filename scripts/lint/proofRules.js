@@ -1,7 +1,7 @@
 /**
  * Indentation and proof-body rules (tactic conventions).
  */
-import { parseSignature, walk, closerOf, countWord, hasWord, isBinderKeywordContext } from './scan.js';
+import { parseSignature, walk, closerOf, isBinderKeywordContext } from './scan.js';
 
 /** code lines of every declaration body (after the signature's `:=`): [{ line, from }] (from: first column) */
 function bodies(ctx) {
@@ -53,8 +53,9 @@ function continuesTerm(P, i) {
 // ---------------------------------------------------------------------------------------------------------------
 // proof body
 
-const BINOPS = ['++', ':', '+', '-', '*', '/', '⬝ᵥ', '⬝', '=', '≠', '>', '<', '≥', '≤'];
-const NOT_BINOP = /^(:=|<;>|<\||<->|<-|<;|=>|->|>>|\*>|\*\]|\*,|\*\)|-\/|-\]|-,|-⟩|\/\\|<>|<\$>|<\*>)/;
+// Arithmetic continuations are checked exclusively by arithRhsBreak.
+const BINOPS = [':', '=', '≠', '>', '<', '≥', '≤'];
+const NOT_BINOP = /^(:=|<;|<\||<->|<-|=>|>>|<>|<\$>|<\*>)/;
 /** a `calc` step head: `_ =`, `_ ≤`, `_ <`, … (not a lone binder `_`) */
 const CALC_STEP = /^_\s*[=≠<>≤≥↔∼≈≃≅]/;
 /** a line that is only the step head (`_ =` / `_ ≤` / …) with no RHS on that line */
@@ -63,55 +64,21 @@ const CALC_STEP_ONLY = /^_\s*[=≠<>≤≥↔∼≈≃≅]+\s*$/;
 export function proofRules(ctx) {
     const { P } = ctx;
     const on = ctx.ruleEnabled;
-    const covered = (id) => ctx.astCovered.has(id);
     const wantRw = on('rw-exact');
     const wantShow = on('show-multiline');
-    const wantJoint = on('joint-random-symbol') && !covered('joint-random-symbol');
     const wantParen = on('paren-by-multiline') || on('paren-by-semicolon');
     const wantBinop = on('proof-binop-newline');
     const wantBlank = on('proof-blank-line');
     const wantBullet = on('bullet-newline');
-    const wantTerm = on('term-mode-exact') && !covered('term-mode-exact');
-    const wantHave = !covered('have-inline-once') && on('have-inline-once');
-    const wantHaveUnderscore = !covered('have-underscore') && on('have-underscore');
     const wantHole = on('hole-question');
-    const wantTokens = wantParen || (on('tactic-rcases') && !covered('tactic-rcases'))
-        || (on('tactic-by-cases') && !covered('tactic-by-cases'))
-        || on('tactic-haveI') || on('tactic-letI')
-        || (on('by-calc') && !covered('by-calc'))
-        || (on('calc-in-brackets') && !covered('calc-in-brackets'))
-        || on('calc-start-underscore') || on('calc-underscore-align') || on('calc-underscore-rhs')
-        || (on('from-by') && !covered('from-by'))
-        || (on('by-exact') && !covered('by-exact'));
-    const wantShared = wantRw || wantShow || wantJoint;
+    const wantTokens = wantParen || on('calc-start-underscore') || on('calc-underscore-align') || on('calc-underscore-rhs');
+    const wantShared = wantRw || wantShow;
     const text = wantShared ? P.code.join('\n') : '';
     const starts = wantShared ? lineStartsOf(P.code) : null;
-    if (wantBinop || wantBlank || wantTokens || wantBullet || wantTerm || wantHave || wantHaveUnderscore || wantHole || wantRw || wantShow) {
+    if (wantBinop || wantBlank || wantTokens || wantBullet || wantHole || wantRw || wantShow) {
         for (const b of bodies(ctx)) {
             const d = b.decl;
             const proofStart = d.markers.proof != null && d.markers.proof > d.sig.assign.line ? d.markers.proof + 1 : d.sig.assign.line + 1;
-
-            // `++`, binary `-`, and `⬝` opening a continuation line in a declaration
-            // statement. Inside parentheses a line-leading `-` is parsed as unary
-            // `LeanNeg`, so the AST `LeanSub` check does not see it. A `-` after a
-            // line that ends with an operator or `:=` stays unary and is silent.
-            // A line-leading `⬝` parses as `Lean_cdotp` with an empty placeholder
-            // LHS, so `arithRhsBreak` does not see the split either.
-            if (wantBinop) {
-                const sigEnd = d.sig.assign.line;
-                for (let i = d.line; i <= sigEnd; i++) {
-                    const t = P.code[i].trim();
-                    if (!t || NOT_BINOP.test(t)) continue;
-                    const op = BINOPS.find((o) => t.startsWith(o));
-                    if (op === '-') {
-                        if (/^-\s*[⟩,|)]/.test(t)) continue;
-                        const pk = prevCode(P, i);
-                        if (pk >= i || /([=≠<>≤≥+\-*/(\[,:]|:=|=>|↦)\s*$/.test(P.code[pk])) continue;
-                    } else if (op !== '++' && op !== '⬝' && op !== '⬝ᵥ') continue;
-                    ctx.warn('proof-binop-newline', i + 1, P.indent[i] + 1,
-                        `line starts with \`${op}\`: keep the binary operator on the previous line (no line break before \`${op}\`)`);
-                }
-            }
 
             // binary operators at the start of a continuation line (proof only)
             if (b.isLemma && (wantBinop || wantBlank)) {
@@ -121,9 +88,6 @@ export function proofRules(ctx) {
                         if (!t || NOT_BINOP.test(t)) continue;
                         const op = BINOPS.find((o) => t.startsWith(o));
                         if (!op) continue;
-                        if (op === '-' && /^-\s*[⟩,|)]/.test(t)) continue; // rintro / rcases clear pattern
-                        const pk = prevCode(P, i);
-                        if (op === '-' && pk < i && /([=≠<>≤≥+\-*/(\[,:]|:=|=>|↦)\s*$/.test(P.code[pk])) continue; // unary minus
                         if (op === '<' && /^<\s*;/.test(t)) continue;
                         ctx.warn('proof-binop-newline', i + 1, P.indent[i] + 1, `line starts with \`${op}\`: keep the binary operator on the previous line (no line break before \`${op}\`)`);
                     }
@@ -162,15 +126,11 @@ export function proofRules(ctx) {
                 }
             }
             if (wantBullet) bulletRule(ctx, d, b.lines);
-            if (b.isLemma && wantTerm) termModeExactRule(ctx, d);
-            if (wantHave) haveOnceRule(ctx, d, b.lines);
-            if (wantHaveUnderscore) haveUnderscoreRule(ctx, d, b.lines);
             if (wantHole) holeRule(ctx, d, b.lines);
             if (wantRw) rwExactRule(ctx, d, text, starts);
             if (wantShow) showMultilineRule(ctx, d, text, starts);
         }
     }
-    if (wantJoint) jointRandomSymbolRule(ctx, text, starts);
 }
 
 /** Parenthesized `by` proof terms; also valid in a declaration's statement. */
@@ -232,10 +192,6 @@ function parenByRules(ctx, i, from = 0, until = -1) {
 function tokenRules(ctx, d, i, from) {
     const { P } = ctx;
     const l = P.code[i];
-    const init = P.stackAtLineStart[i];
-    const stackAt = [];
-    if (ctx.ruleEnabled('by-exact') || ctx.ruleEnabled('calc-in-brackets'))
-        walk(l, (ch, j, depth, top) => { stackAt[j] = top; }, init);
     const at = (re, cb) => {
         re.lastIndex = from;
         let m;
@@ -249,44 +205,10 @@ function tokenRules(ctx, d, i, from) {
         return -1;
     };
 
-    // rcases → obtain (not `rcases h : e with …`, not several targets)
-    if (!ctx.astCovered.has('tactic-rcases') && ctx.ruleEnabled('tactic-rcases')) at(/(?<![\w.'])rcases\b(?!\?)/g, (m) => {
-        const rest = l.slice(m.index + 6);
-        const target = rest.split(/\bwith\b/)[0];
-        if (/^\s*\w[\w'.]*\s*:(?!=)/.test(rest)) return;
-        if (walk(target, (ch, j, depth) => depth === 0 && ch === ',') >= 0) return;
-        ctx.warn('tactic-rcases', i + 1, m.index + 1, 'use `obtain ⟨…⟩ := h` instead of `rcases h with ⟨…⟩`');
-    });
-    // by_cases (not followed by `<;>`) → if … then … else …
-    if (!ctx.astCovered.has('tactic-by-cases') && ctx.ruleEnabled('tactic-by-cases')) at(/(?<![\w.'])by_cases\b/g, (m) => {
-        if (/<;>/.test(l.slice(m.index))) return;
-        const k = nextCode();
-        if (k >= 0 && /^\s*<;>/.test(P.code[k])) return;
-        ctx.warn('tactic-by-cases', i + 1, m.index + 1, 'use `if h : p then … else …` instead of `by_cases h : p`');
-    });
-    // AST versions (parser flag `inst` on LeanHave / LeanLet) run when the file parses
-    if (!ctx.astCovered.has('tactic-haveI') && ctx.ruleEnabled('tactic-haveI')) at(/(?<![\w.'])haveI\b/g, (m) => ctx.warn('tactic-haveI', i + 1, m.index + 1, 'use `have` instead of `haveI`'));
-    if (!ctx.astCovered.has('tactic-letI') && ctx.ruleEnabled('tactic-letI')) at(/(?<![\w.'])letI\b/g, (m) => ctx.warn('tactic-letI', i + 1, m.index + 1, 'use `let` instead of `letI`'));
-
     // calc
-    const wantCalc = ctx.ruleEnabled('by-calc') || ctx.ruleEnabled('calc-in-brackets') || ctx.ruleEnabled('calc-start-underscore')
+    const wantCalc = ctx.ruleEnabled('calc-start-underscore')
         || ctx.ruleEnabled('calc-underscore-align') || ctx.ruleEnabled('calc-underscore-rhs');
     if (wantCalc) at(/(?<![\w.'])calc\b/g, (m) => {
-        const before = l.slice(0, m.index);
-        let prevBy = /(?<![\w.'])by\s*$/.test(before);
-        if (!prevBy && !before.trim()) {
-            // `by` at the end of the previous code line
-            for (let k = i - 1; k >= 0; k--) {
-                if (!P.code[k].trim()) continue;
-                prevBy = /(?<![\w.'])by\s*$/.test(P.code[k]);
-                break;
-            }
-        }
-        if (prevBy && !ctx.astCovered.has('by-calc')) ctx.warn('by-calc', i + 1, m.index + 1, 'use `calc` directly instead of `by calc`');
-        const top = stackAt[m.index];
-        if (!ctx.astCovered.has('calc-in-brackets') && (top === '(' || top === '[')) {
-            ctx.warn('calc-in-brackets', i + 1, m.index + 1, top === '[' ? '`calc` inside the `[…]` of rw/erw/simp: prove it with a separate step' : '`calc` inside `(…)` as an argument: prove it with a separate step');
-        }
         let first = l.slice(m.index + 4).trim();
         if (!first) {
             const k = nextCode();
@@ -332,86 +254,7 @@ function tokenRules(ctx, d, i, from) {
     });
 
     if (ctx.ruleEnabled('paren-by-multiline') || ctx.ruleEnabled('paren-by-semicolon')) parenByRules(ctx, i, from);
-
-    if (!ctx.astCovered.has('from-by') && ctx.ruleEnabled('from-by')) at(/(?<![\w.'])from\s+by\b/g, (m) => ctx.warn('from-by', i + 1, m.index + 1, '`show T from by tac` → `show T by tac` (or `show T from e`)'));
-
-    // `by exact e` → `e` (when the `by` block is exactly `exact e`)
-    if (!ctx.astCovered.has('by-exact') && ctx.ruleEnabled('by-exact')) at(/(?<![\w.'])by\s+exact\b/g, (m) => {
-        const top = stackAt[m.index];
-        let rest = l.slice(m.index);
-        if (top) {
-            // the `by` block ends at the closer of the enclosing bracket (or a `,` at its level)
-            let depth = 0;
-            for (let j = 0; j < rest.length; j++) {
-                const ch = rest[j];
-                if ('([{⟨'.includes(ch)) depth++;
-                else if (')]}⟩'.includes(ch)) { if (depth === 0) { rest = rest.slice(0, j); break; } depth--; }
-                else if (depth === 0 && ch === ',') { rest = rest.slice(0, j); break; }
-            }
-        } else {
-            const k = nextCode();
-            if (k >= 0 && P.indent[k] > P.indent[i]) return; // the by block continues on the next lines
-        }
-        if (/;/.test(rest)) return;
-        ctx.warn('by-exact', i + 1, m.index + 1, '`by exact e` → `e`');
-    });
-
-    // `?_` / `?x` holes: see `holeRule`
 }
-
-/**
- * `term-mode-exact`: the whole proof is a single `exact e` — `… := by exact e`, or `… := by` / `-- proof` / `  exact e`
- * (blank / comment lines in between; `e` may continue on deeper lines) — so it should be the term itself:
- * `… :=` / `-- proof` / `  e` (Lemma/Random/Measurable_R.lean). Not when the block has another tactic (a further line
- * at the tactic's indentation), `;` / `<;>` at the top level, or a `·` / `<;>` continuation line; not `exact?` / `exacts`.
- * Records the proof's line range in `ctx.termModeExact`: `lintLean` drops the `apply`-instead-of-`exact` hints there.
- */
-function termModeExactRule(ctx, d) {
-    const { P } = ctx;
-    const a = d.sig?.assign;
-    if (!a) return;
-    const tail = P.code[a.line].slice(a.col + 2);
-    const m = /^(\s*)by(?![\p{L}\p{N}_'!?.])(\s*)(.*)$/u.exec(tail);
-    if (!m) return;
-    const byCol = a.col + 2 + m[1].length;
-    let exLine = a.line;
-    let exCol = byCol + 2 + m[2].length;
-    let tacCol = P.indent[a.line]; // one-line `:= by exact e`: every later line of the declaration continues `e`
-    if (!m[3].trim()) {
-        exLine = -1;
-        for (let k = a.line + 1; k < d.end; k++) if (P.indent[k] >= 0) { exLine = k; break; }
-        if (exLine < 0) return;
-        exCol = P.indent[exLine];
-        tacCol = exCol; // a later line at (or left of) the `exact` column would be a second tactic
-    }
-    const first = P.code[exLine].slice(exCol);
-    const em = /^exact(?![\p{L}\p{N}_'!?.])\s*/u.exec(first);
-    if (!em || !first.slice(em[0].length).trim()) return;
-    let last = exLine;
-    const parts = [first];
-    for (let k = exLine + 1; k < d.end; k++) {
-        if (P.indent[k] < 0) continue;
-        if (P.indent[k] <= tacCol) return;
-        if (/^\s*(<;>|·)/.test(P.code[k])) return;
-        parts.push(P.code[k]);
-        last = k;
-    }
-    let combined = false;
-    walk(parts.join('\n'), (ch, j, depth) => {
-        if (depth === 0 && ch === ';') combined = true; // `tac; tac` and `tac <;> tac`
-    }, []);
-    if (combined) return;
-    // the term as written (raw source), for the message
-    const at = exCol + em[0].length;
-    const rawFirst = P.raw[exLine].slice(at, at + P.code[exLine].slice(at).trimEnd().length); // no trailing comment
-    let term = rawFirst.length > 60 ? rawFirst.slice(0, 59) + '…' : rawFirst;
-    if (last > exLine && !term.endsWith('…')) term += ' …';
-    (ctx.termModeExact ??= []).push({ from: a.line, to: last, byLine: a.line, byCol });
-    ctx.warn('term-mode-exact', a.line + 1, byCol + 1,
-        `the proof is a single \`exact\`: use term mode — \`… :=\` (no \`by\`) / \`-- proof\` / \`  ${term}\` (the term without \`exact\`, 2-indented, as in Lemma/Random/Measurable_R.lean); this takes precedence over "prefer \`apply\` instead of \`exact\`"`);
-}
-
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // After `·`: a branch with more than one step starts on a new line.
 function bulletRule(ctx, d, lines) {
@@ -444,65 +287,6 @@ function bulletRule(ctx, d, lines) {
 function prevCode(P, k) {
     for (let j = k - 1; j >= 0; j--) if (P.indent[j] >= 0) return j;
     return k;
-}
-
-// `have h : T := …` referenced exactly once, by the very next `exact` / `apply` step: inline it.
-function haveOnceRule(ctx, d, lines) {
-    const { P } = ctx;
-    const first = lines[0]?.line ?? d.end;
-    for (let i = first; i < d.end; i++) {
-        const m = /^(\s*)have\s+([\p{L}_][\p{L}\p{N}_'₀-₉]*)\s*(:(?!=)|:=)/u.exec(P.code[i]);
-        if (!m || m[2] === 'this') continue;
-        const ind = m[1].length;
-        const name = m[2];
-        // end of the have statement / next statement at the same indentation
-        let k = i + 1;
-        while (k < d.end && (P.indent[k] < 0 || P.indent[k] > ind || P.stackAtLineStart[k].length > P.stackAtLineStart[i].length)) k++;
-        if (k >= d.end || P.indent[k] !== ind) continue;
-        const next = k;
-        // typed `have h : T :=` whose type includes `fun`: the ascription may be
-        // required for elaboration (`Measurable.of_eval` / `.comp`).
-        if (m[3] === ':') {
-            let typ = '';
-            for (let t = i; t < k; t++) {
-                typ += (typ ? '\n' : '') + P.code[t];
-                if (/:=/.test(P.code[t])) break;
-            }
-            if (/\bfun\b/.test(typ)) continue;
-        }
-        // the next statement's extent
-        let e = next + 1;
-        while (e < d.end && (P.indent[e] < 0 || P.indent[e] > ind)) e++;
-        // rest of the block (until dedent below `ind`), stopping at a re-definition of the name
-        let total = 0;
-        let blockEnd = next;
-        for (let j = next; j < d.end; j++) {
-            if (P.indent[j] >= 0 && P.indent[j] < ind) break;
-            if (j > next && new RegExp(`^\\s*(have|let|obtain|intro|rintro|set)\\b.*(?<![\\p{L}\\p{N}_'.])${escapeRe(name)}(?![\\p{L}\\p{N}_'])`, 'u').test(P.code[j])) break;
-            total += countWord(P.code[j], name);
-            blockEnd = j;
-        }
-        void blockEnd;
-        let inNext = 0;
-        for (let j = next; j < e; j++) inNext += countWord(P.code[j], name);
-        if (total !== 1 || inNext !== 1) continue;
-        const nt = P.code[next].trim();
-        if (!/^(exact|apply)\b/.test(nt)) continue;
-        if (/\bat\b/.test(nt)) continue;
-        ctx.warn('have-inline-once', i + 1, ind + 1, `\`${name}\` is used only once, by the next \`${nt.split(/\s/)[0]}\`: inline it (e.g. \`apply\` with a hole \`_\` and prove it afterwards) instead of a \`have\``);
-    }
-}
-
-function haveUnderscoreRule(ctx, d, lines) {
-    const { P } = ctx;
-    const first = lines[0]?.line ?? d.end;
-    for (let i = first; i < d.end; i++) {
-        // bare binder `_` only (not `_h`, not pattern binders); `haveI` left to tactic-haveI
-        const m = /^(\s*)have\s+_(?![\p{L}\p{N}_'])\s*(:(?!=)|:=)/u.exec(P.code[i]);
-        if (!m) continue;
-        ctx.warn('have-underscore', i + 1, m[1].length + 1,
-            '`have _ :=` is redundant: the underscore discards the result — inline or drop the `have`');
-    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1015,88 +799,5 @@ function showMultilineRule(ctx, d, text, starts) {
             );
             j = found.at;
         }
-    }
-}
-
-function skipModifiers(s, i) {
-    for (;;) {
-        i = skipWsIdx(s, i);
-        const ch = s[i];
-        if (ch !== '(' && ch !== '{' && ch !== '⦃') return i;
-        const cl = matchBracket(s, i);
-        if (cl < 0) return i;
-        const inner = s.slice(i + 1, cl);
-        const named = /^\s*[\p{L}_][\p{L}\p{N}_'!?₀-₉ₐ-ₜ]*\s*:=/u.test(inner);
-        if (ch === '⦃' || named) { i = cl + 1; continue; }
-        return i;
-    }
-}
-
-/** one juxtaposition argument: a bracket group, or a dotted name (not the following applied arguments) */
-function parseAtomStr(s, i) {
-    i = skipWsIdx(s, i);
-    if (i >= s.length) return null;
-    const ch = s[i];
-    if (BR_OPEN[ch]) {
-        const cl = matchBracket(s, i);
-        if (cl < 0) return null;
-        return { text: s.slice(i, cl + 1), end: cl + 1 };
-    }
-    const m = /^@?[\p{L}_][\p{L}\p{N}_'!?₀-₉ₐ-ₜ]*(?:\.[ \t]*[\p{L}_][\p{L}\p{N}_'!?₀-₉ₐ-ₜ]*)*/u.exec(s.slice(i));
-    if (!m || m.index !== 0) return null;
-    return { text: m[0], end: i + m[0].length };
-}
-
-function stripWrappingParens(s) {
-    let t = s.trim();
-    for (;;) {
-        if (!t.startsWith('(')) break;
-        const cl = matchBracket(t, 0);
-        if (cl !== t.length - 1) break;
-        t = t.slice(1, -1).trim();
-    }
-    return t;
-}
-
-/** two term arguments after a `JointRandomSymbol` head, or null (bare / partial / not a call) */
-function parseJrsArgs(s, i) {
-    const a0 = skipModifiers(s, i);
-    const a = parseAtomStr(s, a0);
-    if (!a || skipModifiers(s, a0) !== a0) return null;
-    const b0 = skipModifiers(s, a.end);
-    const b = parseAtomStr(s, b0);
-    if (!b || skipModifiers(s, b0) !== b0) return null;
-    return [a.text, b.text];
-}
-
-function jrsComponents(text) {
-    const t = stripWrappingParens(text);
-    if (!isKw(t, 0, 'JointRandomSymbol')) return [t];
-    const args = parseJrsArgs(t, 'JointRandomSymbol'.length);
-    if (!args) return [t];
-    return [...jrsComponents(args[0]), ...jrsComponents(args[1])];
-}
-
-/**
- * `joint-random-symbol`: every occurrence, not only an argument of `MeasurableSpace.comap`
- * / `comap_measurable`. A nested spine on either side flattens into one product tuple:
- * `JointRandomSymbol x (JointRandomSymbol a b)` → `(x, a, b)`. Only a real application (two arguments) warns — a bare name such as `simp [JointRandomSymbol]` does not.
- */
-function jointRandomSymbolRule(ctx, text, starts) {
-    const kw = 'JointRandomSymbol';
-    for (let i = 0; i <= text.length - kw.length; i++) {
-        if (!isKw(text, i, kw)) continue;
-        const at = posAt(starts, i);
-        const args = parseJrsArgs(text, i + kw.length);
-        if (!args) { i += kw.length - 1; continue; }
-            const sug = `(${[...jrsComponents(args[0]), ...jrsComponents(args[1])].join(', ')})`;
-            const shown = sug.length > 180 ? `${sug.slice(0, 177)}…` : sug;
-            ctx.warn(
-                'joint-random-symbol',
-                at.line + 1,
-                at.col + 1,
-                `\`JointRandomSymbol\` → \`${shown}\` (any occurrence; a nested spine on either side flattens into one tuple)`,
-            );
-        i += kw.length - 1;
     }
 }

@@ -137,7 +137,7 @@ private lemma main
               rw [MulMul.eq.Mul_Mul]
               apply AddMul.lt.Mul.of.Lt.Lt
               ·
-                rwa [GetTake.eq.Get.of.GtLengthTake (by simp; omega)]
+                rwa [GetTake.eq.Get.Lt_LengthTake (by simp; omega)]
               ·
                 rw [TailTake.eq.TakeTail]
                 rwa [Mul_Mul.eq.MulMul]
@@ -413,7 +413,7 @@ private lemma ndarray
           rw [MulMul.eq.Mul_Mul]
           apply AddMul.lt.Mul.of.Lt.Lt
           ·
-            rwa [GetTake.eq.Get.of.GtLengthTake (by simp; omega)]
+            rwa [GetTake.eq.Get.Lt_LengthTake (by simp; omega)]
           ·
             rw [TailTake.eq.TakeTail]
             rwa [Mul_Mul.eq.MulMul]

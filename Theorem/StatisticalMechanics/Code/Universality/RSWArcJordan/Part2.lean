@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWArcJordan
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part91
 public import Theorem.StatisticalMechanics.Code.Universality.RSWOuterArc
 public import Theorem.StatisticalMechanics.Code.Universality.RSWTraceContact.Part4
 public import Def.StatisticalMechanics.Code.Universality.RSWArcJordan
@@ -90,8 +92,15 @@ theorem rlc_mixedWiredConnectorEvent_dualReflect_of_straddles_of_arcLocalSide
     rlc_reflectedOpenDualCycle_contacts_both_of_straddles
       q gamma gamma' hright hleft
   have hqSupport : q.support = List.map rlc_dualReflect c.support := by
-    simp [q, rlc_dualReflectOpenWalk, SimpleGraph.Walk.support_map,
-      SimpleGraph.Walk.support_mapLe_eq_support, rlc_dualReflectOpenHom]
+    have h1 : (c.mapLe hle).support.map (rlc_dualReflectOpenHom eta)
+        = List.map rlc_dualReflect c.support := by
+      rw [SimpleGraph.Walk.support_mapLe_eq_support]
+      rfl
+    calc q.support
+        = (c.mapLe hle).support.map (rlc_dualReflectOpenHom eta) := by
+          show (rlc_dualReflectOpenWalk eta (c.mapLe hle)).support = _
+          exact SimpleGraph.Walk.support_map (rlc_dualReflectOpenHom eta) (c.mapLe hle)
+      _ = List.map rlc_dualReflect c.support := h1
   rw [hqSupport] at hxrQ hyrQ
   obtain ⟨x, hx, hxr⟩ := List.mem_map.mp hxrQ
   obtain ⟨y, hy, hyr⟩ := List.mem_map.mp hyrQ

@@ -2,6 +2,7 @@ import Lemma.Finset.MulSum.eq.Sum_Mul
 import Lemma.Fin.Sum_MulDeltaS.eq.Delta
 import Lemma.Tensor.GetDot.eq.Sum_MulGetS
 import Lemma.Tensor.GetMulEye_Stack.eq.MulDelta
+import Def.Tensor.Tensor.Nat
 open Finset Nat Tensor Fin
 set_option maxHeartbeats 400000
 

@@ -734,7 +734,14 @@ export class LeanLet extends LeanTacticSyntax {
     }
 
     insert_semicolon(caret) {
-        if (caret === this.args[0] && this.args.length === 1 && this.is_term())
+        // A declaration conclusion after a newline uses a statement list.
+        // Explicit ';' introduces a body here even though aligned newlines
+        // normally keep the conclusion's lets as separate statements.
+        const statements = this.parent;
+        const colon = statements.parent;
+        const conclusion = statements instanceof L.LeanStatements && colon instanceof L.LeanColon &&
+            colon.rhs === statements && colon.parent instanceof LeanDef;
+        if (caret === this.args[0] && this.args.length === 1 && (this.is_term() || conclusion))
             return this.startTermBody(this.indent);
         return super.insert_semicolon(caret);
     }

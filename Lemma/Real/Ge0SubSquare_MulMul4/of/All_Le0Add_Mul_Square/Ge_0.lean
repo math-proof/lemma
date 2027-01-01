@@ -1,6 +1,5 @@
 import Lemma.Rat.Ge0SubSquare_MulMul4.of.All_Le0Add_Mul_Square.Gt_0
-import Lemma.Nat.Gt.is.Ge.Ne
-open Rat Nat
+open Rat
 
 
 @[path]
@@ -26,9 +25,8 @@ private lemma main
     have := h₁ t
     linarith
   else
-    have := Gt.of.Ge.Ne h₀ h
-    apply Ge0SubSquare_MulMul4.of.All_Le0Add_Mul_Square.Gt_0 this h₁
+    exact Ge0SubSquare_MulMul4.of.All_Le0Add_Mul_Square.Gt_0 (h₀.lt_of_ne (Ne.symm h)) h₁
 
 
 -- created on 2025-04-06
--- updated on 2026-09-06
+-- updated on 2027-01-01

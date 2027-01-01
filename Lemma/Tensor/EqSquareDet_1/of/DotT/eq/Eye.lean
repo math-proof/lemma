@@ -3,6 +3,7 @@ import Lemma.Tensor.ToMatrixDot.eq.MulToMatrixS
 import Lemma.Tensor.ToMatrixEye.eq.One
 import Lemma.Tensor.ToMatrixT.eq.TToMatrix
 import Syntax.Term.Pow_Prod
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

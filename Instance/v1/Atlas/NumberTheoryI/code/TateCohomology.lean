@@ -32,7 +32,7 @@ open Finset CategoryTheory
 variable {k : Type u} [CommRing k] {G : Type u} [Group G] [Fintype G]
 
 instance GCoinvariants.module (A : Rep k G) : Module k (GCoinvariants k G A) :=
-  Submodule.Quotient.module _
+  Submodule.Quotient.module (augmentationSubmodule k G A)
 
 end TateCohomology
 end

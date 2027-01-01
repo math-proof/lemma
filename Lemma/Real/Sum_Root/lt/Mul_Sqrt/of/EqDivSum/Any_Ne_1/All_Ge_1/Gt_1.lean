@@ -30,7 +30,8 @@ private lemma main
     rw [h] at h_Gt
     exact Sum_Root.lt.Mul_Sqrt.of.EqDivSum.All_Ge_1.Gt_1.Gt_1 h₀ h₁ h_Gt h₃
   else
-    have h_All := All_LeRoot_Sqrt.of.All_Ge_1 h₁
+    have h_All := All_LeRoot_Sqrt.of.All_Ge_1 (n := n) (x := x) (by simpa only [Finset.mem_range] using h₁)
+    simp only [← Finset.mem_range] at h_All
     have h := Gt_0.of.Ne_0 h
     have h := Root_Add_2.lt.Sqrt.of.Gt_1.Gt_0 h_Gt h
     have h_Any : ∃ i ∈ range n, (x i) ^ (1 / (i + 2) : ℝ) < √(x i) := by
@@ -41,4 +42,4 @@ private lemma main
 
 
 -- created on 2025-04-06
--- updated on 2026-08-14
+-- updated on 2027-01-01

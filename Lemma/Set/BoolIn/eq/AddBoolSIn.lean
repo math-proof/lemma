@@ -26,7 +26,7 @@ private lemma main
   suffices h : Bool.toNat (x ∈ A ∩ B ∧ x ∈ A \ B) = 0 by
     rw [h]
     simp
-  simp only [In.In.is.In_Inter (e := x)]
+  simp only [← Set.mem_inter_iff]
   simp only [InterInter.eq.Inter_Inter]
   simp
 

@@ -2,7 +2,7 @@ module
 
 public import Instance.Coe.Matrix_Fin.Tensor
 public import Instance.Coe.Tensor.Matrix_Fin
-public import Def.Data.Tensor.Eye
+public import Def.ListNat.ListNat.ListNat
 public import Instance.LinearAlgebra.Matrix.Matmul
 public import Notation.Data.Dot
 public import Def.Function_Matrix_Fin.Matrix_Fin

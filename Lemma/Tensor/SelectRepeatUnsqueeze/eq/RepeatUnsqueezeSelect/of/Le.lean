@@ -23,7 +23,7 @@ private lemma main
   have h_i := i.is_lt
   apply SEqCast.of.SEq.Eq
   ·
-    simp [EraseIdxSet.eq.SetEraseIdx.of.Lt h_k_lt]
+    simp [EraseIdxSet.eq.SetEraseIdx.Lt h_k_lt]
     simp [EraseIdxInsertIdx.eq.InsertIdxEraseIdx.of.Lt.GeLength h_k_length h_k_lt]
   ·
     apply SEqRepeatS.of.SEq
@@ -51,7 +51,7 @@ private lemma ndarray
   have h_i := i.isLt
   apply SEqCast.of.SEq.Eq
   ·
-    simp [EraseIdxSet.eq.SetEraseIdx.of.Lt h_k_lt]
+    simp [EraseIdxSet.eq.SetEraseIdx.Lt h_k_lt]
     simp [EraseIdxInsertIdx.eq.InsertIdxEraseIdx.of.Lt.GeLength h_k_length h_k_lt]
   ·
     apply SEqRepeatS.of.SEq.ndarray

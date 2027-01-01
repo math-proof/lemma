@@ -1,9 +1,14 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Def.v1.Atlas.NumberTheoryI.code.Adeles.Part10
+import all Def.v1.Atlas.NumberTheoryI.code.Adeles.Part10
+import all Def.v1.Atlas.NumberTheoryI.code.Adeles.Part9
 import all Def.v1.Atlas.NumberTheoryI.code.Adeles
 import all Def.Adeles.Real.AdeleRing
+public import Theorem.v1.Atlas.NumberTheoryI.code.Adeles
+public import Theorem.v1.Atlas.NumberTheoryI.code.Adeles.Part2
+public import Theorem.v1.Atlas.NumberTheoryI.code.Adeles.Part3
+public import Theorem.v1.Atlas.NumberTheoryI.code.Adeles.Part4
 open NumberField IsDedekindDomain NumberField.Adeles
 open scoped TensorProduct
 open scoped RestrictedProduct
@@ -14,10 +19,6 @@ open NumberField.InfiniteAdeleRing NumberField.InfinitePlace.Completion NumberFi
 public section
 
 namespace NumberField.Adeles
-
-open scoped Classical in
-noncomputable def coveringBound (K : Type*) [Field K] [NumberField K] : ℝ :=
-  max 1 (∑ i, ‖mixedEmbedding.latticeBasis K i‖)
 
 private lemma norm_algebraMap_two {K : Type*} [Field K] (w : InfinitePlace K) :
     ‖(algebraMap K w.Completion (2 : K))‖ = 2 := by
@@ -45,22 +46,6 @@ private noncomputable instance infinitePlaceCompletion_properSpace
     {K : Type*} [Field K] (w : InfinitePlace K) : ProperSpace w.Completion := by
   letI := infinitePlaceCompletion_nontriviallyNormedField w
   exact ProperSpace.of_nontriviallyNormedField_of_weaklyLocallyCompactSpace _
-
-private lemma adicCompletion_residueField_finite {K : Type*} [Field K] [NumberField K]
-    (v : HeightOneSpectrum (𝓞 K)) :
-    Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) := by
-  haveI : Finite (𝓞 K ⧸ v.asIdeal) := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
-  exact Finite.of_equiv (𝓞 K ⧸ v.asIdeal)
-    (KroneckerWeber.completion_residueFieldEquiv (𝓞 K) K v).symm.toEquiv
-
-private noncomputable instance adicCompletion_compactSpace_integer
-    {K : Type*} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
-    CompactSpace (Valued.integer (v.adicCompletion K)) := by
-  letI := Valued.toNontriviallyNormedField (v.adicCompletion K) (WithZero (Multiplicative ℤ))
-  rw [Valued.integer.compactSpace_iff_completeSpace_and_isDiscreteValuationRing_and_finite_residueField]
-  exact ⟨(Valued.isClosed_integer _).completeSpace_coe,
-    inferInstanceAs (IsDiscreteValuationRing (v.adicCompletionIntegers K)),
-    adicCompletion_residueField_finite v⟩
 
 private noncomputable instance (priority := 10) adeleRingAlgebraOfAlgebra
     {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] :
@@ -971,7 +956,10 @@ theorem exists_strategic_adele
       if hS : Place.infinite w' ∈ S then
         Classical.choose (NormedField.exists_norm_lt w'.Completion (hε _ hS))
       else 1
-    let S_fin := S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+    have hfin_inj : Set.InjOn Place.finite (Place.finite ⁻¹' (S : Set (Place K))) := by
+      intro a _ b _ h
+      exact Place.finite.inj h
+    let S_fin := S.preimage Place.finite hfin_inj
     let s_fn : (vi : HeightOneSpectrum (𝓞 K)) → vi.adicCompletion K := fun vi =>
       if hS : Place.finite vi ∈ S then
         letI := Valued.toNontriviallyNormedField (vi.adicCompletion K)
@@ -993,7 +981,7 @@ theorem exists_strategic_adele
     have hP_fin_pos : 0 < P_fin := by
       apply Finset.prod_pos
       intro vi hvi
-      change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hvi
+      change vi ∈ S.preimage Place.finite hfin_inj at hvi
       rw [Finset.mem_preimage] at hvi
       simp only [s_fn, dif_pos hvi]
       letI := Valued.toNontriviallyNormedField (vi.adicCompletion K)
@@ -1021,10 +1009,10 @@ theorem exists_strategic_adele
       · exact (S_fin.finite_toSet).union (Set.finite_singleton vi_w)
       · intro vi hvi
         simp only [Set.mem_setOf_eq] at hvi
-        rw [Finset.mem_coe, Finset.mem_union]
+        simp only [Set.mem_union]
         by_cases hS : Place.finite vi ∈ S
         · left
-          change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+          change vi ∈ S.preimage Place.finite hfin_inj
           rw [Finset.mem_preimage]
           exact hS
         · by_cases hw' : vi = vi_w
@@ -1046,7 +1034,7 @@ theorem exists_strategic_adele
         rw [Finset.mem_coe, Finset.mem_union]
         by_cases hS : Place.finite vi ∈ S
         · left
-          change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+          change vi ∈ S.preimage Place.finite hfin_inj
           rw [Finset.mem_preimage]
           exact hS
         · right
@@ -1059,7 +1047,7 @@ theorem exists_strategic_adele
         finprod_eq_prod_of_mulSupport_subset g hsupp
       have hvi_w_notin : vi_w ∉ S_fin := by
         intro hmem
-        change vi_w ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hmem
+        change vi_w ∈ S.preimage Place.finite hfin_inj at hmem
         rw [Finset.mem_preimage] at hmem
         exact hw hmem
       have hsplit : ∏ vi ∈ S_fin ∪ {vi_w}, g vi =
@@ -1070,7 +1058,7 @@ theorem exists_strategic_adele
       have hS_prod : ∏ vi ∈ S_fin, g vi = P_fin := by
         apply Finset.prod_congr rfl
         intro vi hvi
-        change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hvi
+        change vi ∈ S.preimage Place.finite hfin_inj at hvi
         rw [Finset.mem_preimage] at hvi
         simp only [g, fin_fn, dif_pos hvi]
       have hfinprod_val : ∏ᶠ vi, g vi = P_fin * ‖vi_w_elem‖ := by
@@ -1128,7 +1116,7 @@ theorem exists_strategic_adele
       rw [Finset.mem_coe, Finset.mem_union]
       by_cases hS : Place.finite vi ∈ S
       · left
-        change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+        change vi ∈ S.preimage Place.finite hfin_inj
         rw [Finset.mem_preimage]
         exact hS
       · right
@@ -1142,7 +1130,10 @@ theorem exists_strategic_adele
       if hS : Place.infinite w' ∈ S then
         Classical.choose (NormedField.exists_norm_lt w'.Completion (hε _ hS))
       else 1
-    let S_fin := S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+    have hfin_inj : Set.InjOn Place.finite (Place.finite ⁻¹' (S : Set (Place K))) := by
+      intro a _ b _ h
+      exact Place.finite.inj h
+    let S_fin := S.preimage Place.finite hfin_inj
     let fin_fn : (vi : HeightOneSpectrum (𝓞 K)) → vi.adicCompletion K := fun vi =>
       if hS : Place.finite vi ∈ S then
         letI := Valued.toNontriviallyNormedField (vi.adicCompletion K) (WithZero (Multiplicative ℤ))
@@ -1159,7 +1150,7 @@ theorem exists_strategic_adele
     let P_fin : ℝ := ∏ vi ∈ S_fin, ‖fin_fn vi‖
     have hP_fin_pos : 0 < P_fin := by
       apply Finset.prod_pos; intro vi hvi
-      change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hvi
+      change vi ∈ S.preimage Place.finite hfin_inj at hvi
       rw [Finset.mem_preimage] at hvi
       simp only [fin_fn, dif_pos hvi]
       letI := Valued.toNontriviallyNormedField (vi.adicCompletion K) (WithZero (Multiplicative ℤ))
@@ -1189,7 +1180,7 @@ theorem exists_strategic_adele
       · intro vi hvi
         simp only [Set.mem_setOf_eq] at hvi
         by_cases hS : Place.finite vi ∈ S
-        · change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+        · change vi ∈ S.preimage Place.finite hfin_inj
           rw [Finset.mem_preimage]
           exact hS
         · exfalso
@@ -1217,7 +1208,7 @@ theorem exists_strategic_adele
         simp only [Function.mulSupport, Set.mem_setOf_eq] at hvi
         rw [Finset.mem_coe]
         by_cases hS : Place.finite vi ∈ S
-        · change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+        · change vi ∈ S.preimage Place.finite hfin_inj
           rw [Finset.mem_preimage]
           exact hS
         · exfalso
@@ -1226,10 +1217,10 @@ theorem exists_strategic_adele
       have hfin_eq : ∏ᶠ vi, g vi = ∏ vi ∈ S_fin, g vi :=
         finprod_eq_prod_of_mulSupport_subset g hsupp
       have hS_prod : ∏ vi ∈ S_fin, g vi = P_fin := by
-        apply Finset.prod_congr rfl; intro vi hvi
-        change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h) at hvi
+        apply Finset.prod_congr rfl
+        intro vi hvi
+        change vi ∈ S.preimage Place.finite hfin_inj at hvi
         rw [Finset.mem_preimage] at hvi
-        simp only [g, fin_fn, dif_pos hvi]
       have hfinprod_val : ∏ᶠ vi, g vi = P_fin := by
         rw [hfin_eq, hS_prod]
       have hmk : ∀ vi, ‖(RestrictedProduct.mk fin_fn fin_mem) vi‖ = g vi := by
@@ -1311,7 +1302,7 @@ theorem exists_strategic_adele
       change ‖fin_fn vi‖ ≠ 1 at hvi
       rw [Finset.mem_coe]
       by_cases hS : Place.finite vi ∈ S
-      · change vi ∈ S.preimage Place.finite (fun a _ b _ h => Place.finite.inj h)
+      · change vi ∈ S.preimage Place.finite hfin_inj
         rw [Finset.mem_preimage]
         exact hS
       · exfalso
@@ -1468,10 +1459,10 @@ theorem adelic_scaling_decomposition
   ·
     have key : u * c - a v hv = u * (c - u⁻¹ * a v hv) := by field_simp
     rw [key, placeNorm_mul]
-    exact mul_le_mul_of_nonneg_left (hc_S v hv) (placeNorm_nonneg v u)
+    exact mul_le_mul_of_nonneg_left (hc_S v hv) (placeNorm_nonneg (v := v) (x := u))
   ·
     rw [placeNorm_mul]
-    exact mul_le_mul_of_nonneg_left (hc_T v hv) (placeNorm_nonneg v u)
+    exact mul_le_mul_of_nonneg_left (hc_T v hv) (placeNorm_nonneg (v := v) (x := u))
 
 end NumberField.Adeles
 
@@ -1711,11 +1702,11 @@ theorem adelic_scaling_decomposition_finite_le_one
   refine ⟨u * c, fun v hv => ?_, fun v hv => ?_, fun vi hvi => ?_⟩
   · have key : u * c - a v hv = u * (c - u⁻¹ * a v hv) := by field_simp
     rw [key, placeNorm_mul]
-    exact mul_le_mul_of_nonneg_left (hc_S v hv) (placeNorm_nonneg v u)
+    exact mul_le_mul_of_nonneg_left (hc_S v hv) (placeNorm_nonneg (v := v) (x := u))
   · rw [placeNorm_mul]
-    exact mul_le_mul_of_nonneg_left (hc_T v hv) (placeNorm_nonneg v u)
+    exact mul_le_mul_of_nonneg_left (hc_T v hv) (placeNorm_nonneg (v := v) (x := u))
   · rw [placeNorm_mul]
-    exact mul_le_mul_of_nonneg_left (hc_fin vi hvi) (placeNorm_nonneg (.finite vi) u)
+    exact mul_le_mul_of_nonneg_left (hc_fin vi hvi) (placeNorm_nonneg (v := .finite vi) (x := u))
 
 end NumberField.Adeles
 
@@ -1810,13 +1801,13 @@ theorem infPlace_denseRange_algebraMap
 -- imply
   DenseRange (algebraMap K wi.Completion) := by
 -- proof
-  suffices h : DenseRange (UniformSpace.Completion.coe' ∘
-    (WithAbs.equiv wi.1).symm : K → UniformSpace.Completion (WithAbs wi.1)) from h
-  exact DenseRange.comp
-    (@UniformSpace.Completion.denseRange_coe (WithAbs wi.1) _)
+  have h := DenseRange.comp
+    (NumberField.InfinitePlace.Completion.denseRange_coe (v := wi))
     ((WithAbs.equiv wi.1).symm.surjective.denseRange)
-    (UniformSpace.Completion.continuous_coe _)
-set_option maxHeartbeats 999999 in
+    (NumberField.InfinitePlace.Completion.continuous_coe wi)
+  convert h using 1
+  ext k
+  simp [NumberField.InfinitePlace.Completion.algebraMap_apply]
 
 end NumberField.Adeles
 

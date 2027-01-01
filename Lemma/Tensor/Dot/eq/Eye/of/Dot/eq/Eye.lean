@@ -1,6 +1,7 @@
 import Lemma.Tensor.Eq.is.ToMatrix
 import Lemma.Tensor.ToMatrixDot.eq.MulToMatrixS
 import Lemma.Tensor.ToMatrixEye.eq.One
+import Def.Tensor.Tensor.Nat
 open Tensor
 
 

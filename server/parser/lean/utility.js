@@ -107,7 +107,9 @@ export const leanInfixContinue = Object.freeze({
     '^': 'LeanPow',
     '+': 'LeanAdd',
     '-': 'LeanSub',
+    '*': 'LeanMul',
     '/': 'LeanDiv',
+    '⬝': token2classname['⬝'],
     '⁄': token2classname['⁄'],
     '↪': token2classname['↪'],
     // `term\n    | cond` is one conditional. A caret for that line has no

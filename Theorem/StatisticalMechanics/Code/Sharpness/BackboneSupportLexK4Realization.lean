@@ -1,6 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneSupportLexParityBridge.Part7
 public import Theorem.StatisticalMechanics.Code.Sharpness.BackboneSelectorCompatible.Part5
+import all Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexK4Realization
+public meta import Inductive.StatisticalMechanics.Code.Sharpness.BackboneSupportLexCounterexample
 public import Def.StatisticalMechanics.Code.Sharpness.BackboneSupportLexK4Realization
 open Finset SimpleGraph
 open scoped BigOperators
@@ -20,7 +22,7 @@ LICENSE file in the root directory of this source tree.
 namespace StatMech.Sharpness
 
 theorem shbK4Edge.code_injective : Function.Injective shbK4Edge.code := by
-  decide
+  native_decide
 
 
 end StatMech.Sharpness

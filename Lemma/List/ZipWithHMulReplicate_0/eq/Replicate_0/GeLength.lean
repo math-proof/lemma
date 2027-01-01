@@ -1,4 +1,4 @@
-import Lemma.List.EqLengthTake.of.Ge
+import Lemma.List.EqLengthTake.GeLength
 import Lemma.List.EqLengthReplicate
 import Lemma.List.ZipWithHMul.eq.Replicate_0.of.Eq_Length
 import Lemma.List.ZipWith.eq.ZipWith__Take.of.Le
@@ -18,7 +18,7 @@ private lemma main
   rw [← h_Eq] at h
   have h₁ := ZipWith.eq.ZipWith__Take.of.Le (f := HMul.hMul) h
   rw [h_Eq] at h₁
-  have h_Eq' := EqLengthTake.of.Ge h
+  have h_Eq' := EqLengthTake.GeLength h
   rw [h_Eq] at h_Eq'
   have h₂ := ZipWithHMul.eq.Replicate_0.of.Eq_Length h_Eq'.symm
   rwa [h₂] at h₁

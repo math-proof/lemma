@@ -1,5 +1,5 @@
-import Lemma.List.GetSlicedIndices.eq.AddMul.of.Lt.Gt_0.LeAddSMul.Lt_AddMul
-open List
+import Lemma.Nat.GetSlicedIndices.eq.AddMul.Lt.Gt_0.LeAddMul.Lt_AddMul
+open List Nat
 
 
 @[path]
@@ -12,7 +12,7 @@ private lemma main
   have := EqLengthGetSlicedIndices.of.Gt_0.LeAddMul.Lt_AddMul (j := j) (n := n) (N := n * d + j) (by simp [And.intro h_n h_step]) (by simp) h_step
   (Nat.sliced_indices (start := j) (stop := n * d + j) (n := n * d + j) (by simp [And.intro h_n h_step]) (by simp) h_step)[i]'(by rwa [this]) = i * d + j := by
 -- proof
-  rw [← GetSlicedIndices.eq.AddMul.of.Lt.Gt_0.LeAddSMul.Lt_AddMul _ _ _ h_i]
+  rw [← GetSlicedIndices.eq.AddMul.Lt.Gt_0.LeAddMul.Lt_AddMul _ _ _ h_i]
 
 
 -- created on 2025-11-09

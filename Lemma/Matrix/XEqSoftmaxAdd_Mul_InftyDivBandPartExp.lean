@@ -1,4 +1,4 @@
-import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyStack_IteAnd_Dvd_AddSub.Lt0Sum
+import Lemma.Matrix.XEqSoftmaxSub_Mul_InftyDiv_TStack_SumExpGet.Lt0Sum₁BandPartGet1
 import Lemma.Matrix.Lt0Sum.Dvd
 open Matrix Hyperreal
 open scoped Matrix Transpose
@@ -16,15 +16,15 @@ private lemma main
 -- given
   (A : ℝ ^ (n × n)) :
 -- imply
-  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
-    (A.exp).band_part l u / (([i < n] (A[i][((i : ℕ) - l : ℕ):(n ⊓ ((i : ℕ) + u + 1) : ℕ)].exp).sum : Fin n → ℝ) :
+  ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part l u) * ∞).softmax ≈
+    A.exp.band_part l u / (([i < n] A[i][((i : ℕ) - l : ℕ):(n ⊓ ((i : ℕ) + u + 1) : ℕ)].exp.sum : Fin n → ℝ) :
       Fin 1 → Fin n → ℝ)ᵀ := by
 -- proof
   have h_pos : 0 < ((𝟙[n, n] : ℝ ^ (n × n)).band_part l u).sum₁ := by
     intro i
     have : NeZero n := ⟨(Fin.pos i).ne'⟩
     exact Lt0Sum.Dvd (α := ℝ) (n := n) (l := l) (u := u) (d := 1) (by simp) i
-  refine (XEqSoftmaxAdd_Mul_InftyStack_IteAnd_Dvd_AddSub.Lt0Sum
+  refine (XEqSoftmaxSub_Mul_InftyDiv_TStack_SumExpGet.Lt0Sum₁BandPartGet1
     (d := 1) (h_pos := h_pos) A).trans (XEq.of.Eq ?_)
   congr
   funext i j
@@ -45,3 +45,4 @@ private lemma main
 
 
 -- created on 2026-12-17
+-- updated on 2027-01-01

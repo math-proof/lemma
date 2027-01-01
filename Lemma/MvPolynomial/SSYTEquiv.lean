@@ -1,6 +1,12 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Young.SSYTEquiv.Part4
+import Def.Combinatorics.Young.SchurBasics.Part11
+import Def.Combinatorics.Young.PieriJacobiTrudi.Part32
+import Lemma.Nat.NPartition
+import Def.SSYTEquiv.SimeqSSYTS.NPartition
+import Def.SSYTEquiv.SkewSSYT1SfSkewPartition_to_SchurBasics_2.SkewSSYT
+import Def.SSYTEquiv.FillingSfNPartition_to_SchurBasics.SSYT
+import Def.SSYTEquiv.SSYT.IsSSYTFillingYoungSfNPartition_to_SchurBasics.FillingSfNPartition_to_SchurBasics
 import Lemma.MvPolynomial.SchurBasics
 import Lemma.MvPolynomial.PieriJacobiTrudi
 open SSYTEquiv

@@ -58,7 +58,7 @@ private lemma main
         simp only [List.length_cons] at h_d
         exact Nat.lt_of_succ_lt_succ h_d
       have h_head : ((k :: s₀).set (d + 1) (n * (k :: s₀)[(⟨d + 1, h_d⟩ : Fin (k :: s₀).length)]))[0] = (k :: s₀)[0] := by
-        apply GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simp) (by omega)
+        apply GetSet.eq.Get_0.Gt_0.GtLength_0 (by simp) (by omega)
       rw [GetRepeat.eq.Cast_RepeatGet.of.GtGet_0.GtVal_0.fin h_dim (by grind)]
       rw [GetResize.eq.Cast_ResizeGet.of.GtGet_0.GtVal_0.fin h_dim (by grind)]
       have h_i' : i.val < X.length := by
@@ -119,7 +119,7 @@ private lemma ndarray
         simp only [List.length_cons] at h_d
         exact Nat.lt_of_succ_lt_succ h_d
       have h_head : ((k :: s₀).set (d + 1) (n * (k :: s₀)[(⟨d + 1, h_d⟩ : Fin (k :: s₀).length)]))[0] = (k :: s₀)[0] := by
-        apply GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simp) (by omega)
+        apply GetSet.eq.Get_0.Gt_0.GtLength_0 (by simp) (by omega)
       have h_i : i.val < (k :: s₀)[0] := by
         simpa only [h_head] using i.isLt
       have h_rep := GetRepeat.as.RepeatGet.of.GtGet_0.GtVal_0.ndarray
