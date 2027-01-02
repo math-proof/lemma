@@ -2,7 +2,6 @@ module
 
 public import Mathlib
 public import Structure.AlgebraicGeometry_NeronModelPropertyBundleCarrier
-public import Instance.AlgebraicGeometry_RelativePicardFunctor
 
 set_option autoImplicit false
 
